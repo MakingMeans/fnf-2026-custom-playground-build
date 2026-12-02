@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-41.56,
+				-40.55
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-81.86,
+				-110.75
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.04,
+				-87.35
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-72.76,
+				-153.65
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-61.06,
+				186.95
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cornered/cornered_ghostpap",
+	"position": [
+		200.0,
+		40.0
+	],
+	"healthicon": "cornered-phantom-paps",
+	"flip_x": false,
+	"healthbar_colors": [
+		148,
+		35,
+		88
+	],
+	"camera_position": [
+		808.0,
+		251.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.538462,
+	"vocals_file": ""
+}

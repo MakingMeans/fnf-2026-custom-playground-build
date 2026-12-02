@@ -1,0 +1,103 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idleoptimized",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "downALT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				79.0,
+				-118.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "leftALT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				230.0,
+				95.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "rightALT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				210.0,
+				98.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "upALT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				212.0,
+				97.0
+			]
+		},
+		{
+			"anim": "wink",
+			"name": "wink",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				233.0,
+				129.0
+			]
+		},
+		{
+			"anim": "wink-loop",
+			"name": "wink",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				13
+			],
+			"offsets": [
+				233.0,
+				129.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cornered/cornered_corneredsansalt",
+	"position": [
+		70.0,
+		43.0
+	],
+	"healthicon": "cornered-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		32,
+		36,
+		127
+	],
+	"camera_position": [
+		771.0,
+		284.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

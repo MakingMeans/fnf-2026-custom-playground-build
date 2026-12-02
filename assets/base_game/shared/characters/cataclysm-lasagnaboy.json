@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "LASAGNA GOD IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "LASAGNA GOD DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				67.5,
+				-102.5
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "MISS DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				76.0,
+				-101.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "LASAGNA GOD LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				87.5,
+				15.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "MISS LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				132.0,
+				15.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "LASAGNA GOD RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-80.0,
+				30.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "MISS RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-90.0,
+				31.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "LASAGNA GOD UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-27.5,
+				70.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "MISS UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-27.0,
+				97.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/GOD_LASAGNA",
+	"position": [
+		600.0,
+		-240.0
+	],
+	"healthicon": "gorefield-lb-jon-godfield",
+	"flip_x": true,
+	"healthbar_colors": [
+		52,
+		103,
+		86
+	],
+	"camera_position": [
+		667.0,
+		-175.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

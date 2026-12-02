@@ -1,33 +1,50 @@
-"""Importa "Last Course" y "Bad Day" de Mario's Madness V2 (carpeta mamami) a este juego.
+"""Importa "Last Course", "Bad Day", "Golden Land" y "No Party" de Mario's Madness V2 (carpeta mamami) a este juego.
 
-Uso:  python tools/ports/mario_madness.py [carpeta assets del mod] [--pause]
+Uso:  python tools/ports/mario_madness.py [carpeta assets del mod] [--pause] [--only=<cancion>] [--fonts=<carpeta>]
       (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/mamami/assets)
       --pause: solo copia lo del menu de pausa (substates/MarioPauseSubState.hx), sin rehacer las canciones
+      --only=no-party: solo esa cancion (y lo que comparte: piezas comunes, fuentes, su escenario, semana y listas)
+      --fonts=<carpeta>: busca ahi las fuentes (assets/fonts de una copia del repo del mod) antes de descargarlas
+      Necesita Pillow (el chispazo gris de Golden Land y el marco DS de No Party se generan aqui).
 
 El mod esta hecho sobre Psych 0.4.2 y casi toda su logica esta escrita en su PlayState.hx. Aqui los
 archivos van directos a las carpetas del juego (nada en mods/) y la logica va en Haxe:
   source/states/stages/MarioStage.hx     lo comun de Mario's Madness (camara, HUD, rotulo, eventos)
   source/states/stages/TurmoilSweep.hx   Last Course (ataques de la lengua, esquivar)
   source/states/stages/SuperBad.hx       Bad Day (caparazones, setas, notas veneno, game over)
+  source/states/stages/LandStage.hx      Golden Land (fase .EXE, barra de tiempo trucada, game over)
+  source/states/stages/PiracyStage.hx    No Party (vista DS vertical, HUD, disparadores, game over)
+  source/states/stages/objects/DSWriting.hx   No Party: "Write DS" (calcar palabras con el raton y su nota)
   source/shaders/RippleShader.hx         distorsion de Bad Day
+  source/shaders/VCRBorderShader.hx      pantalla curvada de Golden Land (con TVStaticShader)
 
 Destino de los archivos:
   assets/base_game/shared/data/<cancion>/<cancion>-hard.json   chart convertido a psych_v1
   assets/base_game/shared/characters/<cancion>-*.json          personajes
-  assets/base_game/shared/stages/turmoilsweep.json, superbad.json
-  assets/base_game/shared/images/{last-course,bad-day,mario_madness}/   escenarios, HUD, flechas
+  assets/base_game/shared/stages/turmoilsweep.json, superbad.json, landstage.json, piracy.json
+  assets/base_game/shared/images/{last-course,bad-day,golden-land,no-party,mario_madness}/   escenarios, HUD, flechas
   assets/base_game/shared/images/characters/<cancion>/                 atlas de personajes
+  assets/base_game/shared/images/pixelUI/golden-land/, golden-landUI/  flechas pixel y calificaciones de Golden Land
+  assets/base_game/shared/images/pixelUI/no-party/, no-partyUI/        flechas DS y calificaciones de No Party
+  assets/base_game/shared/images/no-party/ds_frame.png   marco de consola DS alrededor de la columna de 480x720
+                                                          (generado aqui: la ventana del juego no se toca)
   assets/base_game/shared/sounds/<cancion>/, music/<cancion>/, music/mario_madness/
   assets/base_game/songs/<cancion>/   Inst.ogg y Voices.ogg
-  assets/fonts/mariones.ttf, mario2.ttf  (del repo del mod: el juego compilado las lleva dentro)
+  assets/base_game/shared/weeks/world1.json (Last Course, Bad Day), fp_mario_madness.json (Golden Land, No Party:
+  solo Freeplay; la crea este script si no existe)
+  assets/fonts/mariones.ttf, mario2.ttf, BIOSNormal.ttf, arial-rounded-mt-bold.ttf  (del repo del mod: el juego
+  compilado las lleva dentro)
   assets/shared/sounds/freeplay/scroll.ogg, start.ogg   los sonidos de su Freeplay
   assets/base_game/shared/images/mario_madness/pause/, music/mario_madness/breakfast1-3.ogg,
   sounds/mario_madness/restart.ogg, data/<cancion>/desc.txt   su menu de pausa (PauseSubState.hx del mod)
 
 Conversion del chart (Psych 0.4.2 -> psych_v1):
-  - Los eventos iban como notas en el carril -1: pasan a la lista "events".
+  - Los eventos iban como notas en el carril -1: pasan a la lista "events". La lista "events" que traiga
+    el chart se descarta (el mod no la leia: Golden Land traia un "Change Scroll Speed" que nunca sonaba).
   - Los carriles eran relativos a mustHitSection: pasan a 0-3 jugador / 4-7 rival.
-  - "player3" (la GF de verdad del mod) pasa a "gfVersion".
+  - "player3" (la GF de verdad del mod) pasa a "gfVersion"; "Change Character" usa los nombres nuevos.
+  - Si la seccion 0 cambia el BPM, ese es el BPM de la cancion (Psych 0.4.2 lo aplicaba en el primer
+    pulso; Psych 1.0 nunca llama a sectionHit para la seccion 0). Golden Land: 174 -> 148.
   - Flechas y chispazos de Mario's Madness, sin el tinte RGB de Psych 1.0.
 Es idempotente: se puede volver a ejecutar.
 """
@@ -39,6 +56,8 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = next((a for a in sys.argv[1:] if not a.startswith('--')), 'C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/mamami/assets')
+ONLY = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--only=')), None)
+LOCAL_FONTS = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--fonts=')), None)
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 SONGS = os.path.join(ROOT, 'assets', 'base_game', 'songs')
 FONTS = os.path.join(ROOT, 'assets', 'fonts')
@@ -65,7 +84,7 @@ COMMON_FILES.update({'shared/images/%s.png' % name: 'images/mario_madnessUI/%s.p
 COMMON_FILES.update({'shared/images/rating/%s.png' % name: 'images/mario_madnessUI/%s.png' % name
                      for name in ('sick', 'good', 'bad', 'shit', 'combo')})
 COMMON_FILES.update({'images/numbers/num%d.png' % i: 'images/mario_madnessUI/num%d.png' % i for i in range(10)})
-FONT_FILES = ['mariones.ttf', 'mario2.ttf']
+FONT_FILES = ['mariones.ttf', 'mario2.ttf', 'BIOSNormal.ttf', 'arial-rounded-mt-bold.ttf']
 # Sonidos del Freeplay de Mario's Madness (su CustomFreeplayState): cambiar de cancion y elegirla.
 # Van en assets/shared (son del menu, no de una cancion); los usa states/FreeplayState.hx
 MENU_SOUNDS = {
@@ -152,6 +171,110 @@ SONG_DATA = {
             'gameOverEnd': 'bad-day/badoverEND',
         },
     },
+    'golden-land': {
+        'title': 'Golden Land',
+        'week': 'fp_mario_madness',  # de momento solo en Freeplay
+        'week_icon': 'golden-land-mario',
+        'week_color': [148, 148, 148],
+        'stage': 'landstage',
+        'characters': {'bfgbv2': 'golden-land-bf', 'gbv2': 'golden-land-mario', 'gbv2evil': 'golden-land-mario-evil',
+                       'gfland': 'golden-land-gf'},
+        'extra_characters': {},
+        'images': {
+            'characters/BFLand_v2': 'characters/golden-land/BFLand_v2',
+            'characters/GB_Phase1': 'characters/golden-land/GB_Phase1',
+            'characters/GB_Phase2': 'characters/golden-land/GB_Phase2',
+            'characters/gfland': 'characters/golden-land/gfland',
+        },
+        'icons': {'bf-land2': 'golden-land-bf', 'gb': 'golden-land-mario'},
+        # Escenario pixel ("stageUI": "golden-land-pixel"): Psych busca las flechas en pixelUI/<arrowSkin> y las
+        # calificaciones en golden-landUI/<nombre>-pixel (LandStage las devuelve al tamano del mod)
+        'chart': {'arrowSkin': 'golden-land/GB_NOTE_assets', 'splashSkin': 'golden-land/noteSplashes'},
+        'files': dict({
+            'shared/images/mario/EXE2/old/Mario_Phase2_Background_Assets_Static.png': 'images/golden-land/static.png',
+            'shared/images/mario/EXE2/old/Mario_Phase2_Background_Assets_Static.xml': 'images/golden-land/static.xml',
+            'images/modstuff/Mario_Phase2_Background_Assets_Overlay.png': 'images/golden-land/overlay.png',
+            'images/modstuff/Mario_Phase2_Background_Assets_Overlay.xml': 'images/golden-land/overlay.xml',
+            'images/modstuff/gameovers/golden_land_gameover.png': 'images/golden-land/gameover.png',
+            'shared/images/GBhealthBarNEW.png': 'images/golden-land/GBhealthBarNEW.png',
+            'images/pixelUI/GB_NOTE_assets.png': 'images/pixelUI/golden-land/GB_NOTE_assets.png',
+            'images/pixelUI/GB_NOTE_assetsENDS.png': 'images/pixelUI/golden-land/GB_NOTE_assetsENDS.png',
+            'shared/sounds/GBdeath.ogg': 'sounds/golden-land/GBdeath.ogg',
+            'shared/music/GBgameover.ogg': 'music/golden-land/GBgameover.ogg',
+            'shared/music/GBconfirm.ogg': 'music/golden-land/GBconfirm.ogg',
+            'shared/music/GBchuckle.ogg': 'music/golden-land/GBchuckle.ogg',
+        }, **{'shared/images/mario/EXE2/%s/%d.png' % (phase, i): 'images/golden-land/%s/%d.png' % (phase, i)
+              for phase in ('normal', 'bad') for i in range(1, 5)},
+           **{'shared/images/rating/gb%s.png' % name: 'images/golden-landUI/%s-pixel.png' % name
+              for name in ('sick', 'good', 'bad', 'shit', 'combo')},
+           **{'images/numbers/gbnum%d.png' % i: 'images/golden-landUI/num%d-pixel.png' % i for i in range(10)}),
+        # En el mod todas las notas de Golden Land llevaban saturacion -100 (ColorSwap) y sus chispazos la
+        # heredaban: se guarda una copia gris del chispazo del mod (ver port_gray_splash)
+        'gray_splash': ('shared/images/noteSplashes', 'images/golden-land/noteSplashes'),
+        'game_over': {
+            # BF se oculta: el game over es una imagen (LandGameOver en LandStage.hx). Con el mismo nombre que
+            # el jugador, GameOverSubstate reutiliza el BF de la partida en vez de cargar otro.
+            'gameOverChar': 'golden-land-bf',
+            'gameOverSound': 'golden-land/GBdeath',
+            'gameOverLoop': 'golden-land/GBgameover',
+            'gameOverEnd': 'golden-land/GBconfirm',
+        },
+    },
+    'no-party': {
+        'title': 'No Party',
+        'week': 'fp_mario_madness',  # de momento solo en Freeplay
+        'week_icon': 'no-party-hallyboo',
+        'week_color': [42, 85, 170],
+        'stage': 'piracy',
+        'characters': {'djbf': 'no-party-bf', 'djmario': 'no-party-hallyboo', 'gf': 'gf'},
+        'extra_characters': {},
+        'images': {
+            'characters/DJ_Hallyboo_BF_Assetsa': 'characters/no-party/DJ_Hallyboo_BF_Assetsa',
+            'characters/DJ_Hallyboo_Assetsa': 'characters/no-party/DJ_Hallyboo_Assetsa',
+        },
+        'icons': {'bfhally': 'no-party-bf', 'hally': 'no-party-hallyboo'},
+        # Escenario pixel ("stageUI": "no-party-pixel"): flechas DS en pixelUI/no-party/ (PiracyStage pone
+        # PlayState.daPixelZoom a 2.6, como el mod) y calificaciones en no-partyUI/<nombre>-pixel
+        'chart': {'arrowSkin': 'no-party/DS_NOTE_assets', 'splashSkin': 'no-party/noteSplashes'},
+        'files': dict({
+            'shared/images/mario/piracy/%s.png' % name: 'images/no-party/%s.png' % name for name in (
+                'HallyBG1', 'HallyBG2', 'HallyBG3', 'HallyBG4', 'bgbottom', 'paper', 'start', 'Finish', 'bfspotlight',
+                'spotlight')}, **{
+            'images/modstuff/bar1.png': 'images/no-party/bar1.png',  # barra de vida: vacia (morada)
+            'images/modstuff/bar2.png': 'images/no-party/bar2.png',  # y llena (azul)
+            'images/modstuff/gameovers/hallyboodeath.png': 'images/no-party/gameover.png',  # clic = reintentar
+            'images/modstuff/gameovers/hallyboodeath2.png': 'images/no-party/gameover_text.png',
+            'images/cursor.png': 'images/no-party/cursor.png',
+            'images/pixelUI/DS_NOTE_assets.png': 'images/pixelUI/no-party/DS_NOTE_assets.png',
+            'images/pixelUI/DS_NOTE_assetsENDS.png': 'images/pixelUI/no-party/DS_NOTE_assetsENDS.png',
+            'shared/sounds/lightOn.ogg': 'sounds/no-party/lightOn.ogg',
+            'shared/sounds/finish.ogg': 'sounds/no-party/finish.ogg',
+            'shared/sounds/hallyboostart.ogg': 'sounds/no-party/hallyboostart.ogg',
+            'shared/music/hallyboogameover.ogg': 'music/no-party/hallyboogameover.ogg',
+            'shared/music/hallybooretry.ogg': 'music/no-party/hallybooretry.ogg',
+        }, **{'sounds/piracy/line%d.ogg' % i: 'sounds/no-party/line%d.ogg' % i for i in range(1, 7)},
+           # las calificaciones normales de Mario's Madness (el escenario las deja a 0.3, como el mod); los numeros
+           # no se ven, pero Psych los precarga
+           **{'shared/images/rating/%s.png' % name: 'images/no-partyUI/%s-pixel.png' % name
+              for name in ('sick', 'good', 'bad', 'shit', 'combo')},
+           **{'images/numbers/num%d.png' % i: 'images/no-partyUI/num%d-pixel.png' % i for i in range(10)}),
+        # Los chispazos de siempre del mod, a su color y sin pixelar (en un escenario pixel Psych los pixelaria)
+        'color_splash': ('shared/images/noteSplashes', 'images/no-party/noteSplashes'),
+        'ds_frame': 'images/no-party/ds_frame',
+        'game_over': {
+            # BF se oculta: el game over son dos imagenes (PiracyGameOver en PiracyStage.hx). Con el mismo nombre que
+            # el jugador, GameOverSubstate reutiliza el BF de la partida en vez de cargar otro.
+            'gameOverChar': 'no-party-bf',
+            'gameOverSound': 'no-party/hallyboostart',
+            'gameOverLoop': 'no-party/hallyboogameover',
+            'gameOverEnd': 'no-party/hallybooretry',
+        },
+    },
+}
+
+# Semanas que crea este script si no existen (solo Freeplay: ocultas en el modo historia). world1 ya existe.
+NEW_WEEKS = {
+    'fp_mario_madness': "Mario's Madness",
 }
 
 # Escenarios en formato Psych 1.0. Las posiciones de camara fijas de Mario's Madness (los valores
@@ -180,6 +303,37 @@ STAGES = {
         'opponent': [90, -190],
         'hide_girlfriend': False,
         'stageUI': 'mario_madness',
+        'camera_boyfriend': [0, 0],
+        'camera_opponent': [0, 0],
+        'camera_girlfriend': [0, 0],
+        'camera_speed': 1,
+    },
+    'landstage': {
+        'directory': '',
+        'defaultZoom': 0.8,  # el JSON del mod decia 1, pero su PlayState lo ponia a 0.8
+        'isPixelStage': True,
+        'boyfriend': [869, 133],
+        'girlfriend': [400, 100],
+        'opponent': [-21, 103],
+        'hide_girlfriend': False,
+        # termina en -pixel: escenario pixel (flechas de Game Boy) con su carpeta golden-landUI/
+        'stageUI': 'golden-land-pixel',
+        'camera_boyfriend': [0, 0],
+        'camera_opponent': [0, 0],
+        'camera_girlfriend': [0, 0],
+        'camera_speed': 1,
+    },
+    # stages/piracy.json del mod: boyfriend [355, -90, 1300, 600, 1, 5], opponent [600, 100, 1300, 600, 1, 15].
+    # Con upscroll PiracyStage baja a BF (y 280) y a Hallyboo (y 470), como el mod.
+    'piracy': {
+        'directory': '',
+        'defaultZoom': 1,
+        'isPixelStage': True,
+        'boyfriend': [355, -90],
+        'girlfriend': [922, 283],
+        'opponent': [600, 100],
+        'hide_girlfriend': True,  # el mod la creaba invisible
+        'stageUI': 'no-party-pixel',
         'camera_boyfriend': [0, 0],
         'camera_opponent': [0, 0],
         'camera_girlfriend': [0, 0],
@@ -239,6 +393,11 @@ def port_chart(song, info):
     chart['player2'] = names[chart['player2']]
     # Psych 0.4.2 sacaba la GF de "player3"; "gfVersion" era un campo viejo sin uso
     chart['gfVersion'] = names[chart.pop('player3', None) or chart.get('gfVersion') or 'gf']
+    # Psych 0.4.2 aplicaba el BPM de la seccion 0 en el primer pulso; Psych 1.0 no lo aplica nunca (no llama
+    # a sectionHit para la seccion 0), asi que pasa a ser el BPM de la cancion
+    first = chart['notes'][0] if chart['notes'] else {}
+    if first.get('changeBPM') and first.get('bpm') and first['bpm'] != chart['bpm']:
+        chart['bpm'] = first['bpm']
 
     events = {}
     notes_kept = 0
@@ -259,6 +418,8 @@ def port_chart(song, info):
                 # evento guardado como nota del carril -1: [tiempo, -1, nombre, valor1, valor2]
                 value1 = note[3] if len(note) > 3 else ''
                 value2 = note[4] if len(note) > 4 else ''
+                if note[2] == 'Change Character':
+                    value2 = names.get(value2, value2)
                 events.setdefault(note[0], []).append([note[2], str(value1), str(value2)])
                 continue
             player = must_hit if note[1] < 4 else not must_hit
@@ -274,6 +435,7 @@ def port_chart(song, info):
     chart['format'] = 'psych_v1'
     chart['arrowSkin'] = 'mario_madness/Mario_NOTE_assets'
     chart['splashSkin'] = 'mario_madness/noteSplashes'
+    chart.update(info.get('chart', {}))
     chart['disableNoteRGB'] = True
     chart['offset'] = 0
     chart['stage'] = info['stage']
@@ -316,6 +478,10 @@ def port_fonts():
         path = os.path.join(FONTS, name)
         if os.path.exists(path):
             continue
+        if LOCAL_FONTS and os.path.isfile(os.path.join(LOCAL_FONTS, name)):
+            shutil.copyfile(os.path.join(LOCAL_FONTS, name), path)
+            copied.append(path)
+            continue
         print('descargando', FONT_URL + name)
         with urllib.request.urlopen(FONT_URL + name, timeout=60) as response:
             data = response.read()
@@ -324,28 +490,209 @@ def port_fonts():
         copied.append(path)
 
 
-def port_week_and_lists():
-    week_path = os.path.join(SHARED, 'weeks', 'world1.json')
-    with open(week_path, encoding='utf-8') as f:
-        week = json.load(f)
-    for song, info in SONG_DATA.items():
-        if not any(entry[0].lower().replace(' ', '-') == song for entry in week['songs']):
-            week['songs'].append([info['title'], info['week_icon'], info['week_color']])
-    with open(week_path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(json.dumps(week, indent='\t', ensure_ascii=False) + '\n')
+def new_week(name):
+    """Semana solo de Freeplay, con la misma forma que world1.json."""
+    return {
+        'songs': [],
+        'weekCharacters': ['', 'bf', 'gf'],
+        'weekBackground': 'stage',
+        'storyName': name,
+        'weekBefore': '',
+        'weekName': name,
+        'startUnlocked': True,
+        'difficulties': '',
+        'hideStoryMode': True,
+        'hideFreeplay': False,
+    }
 
+
+def selected_songs():
+    """Las canciones que toca importar (todas, o solo la de --only=)."""
+    if ONLY is None:
+        return dict(SONG_DATA)
+    if ONLY not in SONG_DATA:
+        raise SystemExit('Cancion desconocida en --only: %s (hay: %s)' % (ONLY, ', '.join(SONG_DATA)))
+    return {ONLY: SONG_DATA[ONLY]}
+
+
+def port_week_and_lists():
+    weeks = {}
+    songs_now = selected_songs()
+    for song, info in songs_now.items():
+        weeks.setdefault(info.get('week', 'world1'), []).append((song, info))
+    for week_name, songs in weeks.items():
+        week_path = os.path.join(SHARED, 'weeks', week_name + '.json')
+        old_text = None
+        if os.path.exists(week_path):
+            with open(week_path, encoding='utf-8') as f:
+                old_text = f.read()
+            week = json.loads(old_text)
+        else:
+            week = new_week(NEW_WEEKS[week_name])
+        for song, info in songs:
+            if not any(entry[0].lower().replace(' ', '-') == song for entry in week['songs']):
+                week['songs'].append([info['title'], info['week_icon'], info['week_color']])
+        text = json.dumps(week, indent='\t', ensure_ascii=False) + '\n'
+        if text != old_text:  # sin cambios no se reescribe
+            with open(week_path, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(text)
+            copied.append(week_path)
+    # (una semana nueva hay que anadirla a mano a assets/shared/weeks/weekList.txt)
     for stage in STAGES:
-        add_to_list('data/stageList.txt', stage)
-    for info in SONG_DATA.values():
+        if any(info['stage'] == stage for info in songs_now.values()):
+            add_to_list('data/stageList.txt', stage)
+    for info in songs_now.values():
         for name in list(info['characters'].values()) + list(info['extra_characters']):
             if name != 'gf':
                 add_to_list('data/characterList.txt', name)
 
 
+def port_gray_splash(from_rel, to_rel, gray=True):
+    """Copia en gris de un chispazo (atlas Sparrow), como lo pintaba el mod con saturacion -100.
+
+    El ColorSwap del mod pasaba a HSV, ponia la saturacion a 0 y volvia a RGB: cada pixel queda con el
+    valor de su canal mas alto. Con el .xml va un .json para el NoteSplash de Psych 1.0: las mismas
+    animaciones que sin .json, pero sin tinte RGB y sin pixelar (en un escenario pixel Psych pixela los
+    chispazos ×6; los del mod se veian en alta resolucion). Con gray=False se copia a su color (No Party)."""
+    from PIL import Image, ImageChops  # solo hace falta para esto
+
+    dst = os.path.join(SHARED, *to_rel.split('/'))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if gray:
+        image = Image.open(src(from_rel + '.png')).convert('RGBA')
+        r, g, b, a = image.split()
+        gray_channel = ImageChops.lighter(ImageChops.lighter(r, g), b)  # el canal mas alto de cada pixel
+        Image.merge('RGBA', (gray_channel, gray_channel, gray_channel, a)).save(dst + '.png', optimize=True)
+        copied.append(dst + '.png')
+    else:
+        copy(from_rel + '.png', dst + '.png')
+    copy(from_rel + '.xml', dst + '.xml')
+
+    animations = {}
+    for num in (1, 2):
+        for data, color in enumerate(('purple', 'blue', 'green', 'red')):
+            name = color if num == 1 else color + str(num)
+            animations[name] = {'prefix': 'note splash %s %d' % (color, num), 'fps': [22, 26], 'offsets': [0, 0],
+                                'indices': [], 'name': name, 'noteData': data + (num - 1) * 4}
+    write_json(dst + '.json', {'animations': animations, 'scale': 1, 'allowRGB': False, 'allowPixel': False,
+                               'rgb': None})
+
+
 def port_pause():
     port_files(PAUSE_FILES)
-    for song in SONG_DATA:
+    for song in selected_songs():
         copy('data/songData/%s/desc.txt' % song, os.path.join(SHARED, 'data', song, 'desc.txt'))
+
+
+# Marco de No Party. El mod cambiaba la ventana del juego a 512x768 (vista vertical de Nintendo DS); aqui la
+# ventana no se toca: la vista va en una columna de 480x720 en el centro (x 400-880, lo que se veia de cada camara
+# en el mod) y a los lados se ve el cuerpo de una consola DS. Las camaras del juego siguen midiendo 1280 de ancho
+# (asi el zoom y todas las coordenadas del mod salen igual) y este marco, en una camara por encima de ellas, tapa
+# lo que quede fuera de la columna: tiene que ser opaco fuera de ella y transparente dentro.
+DS_COLUMN = (400, 880)
+
+
+def port_ds_frame(to_rel):
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+    width, height = 1280, 720
+    left, right = DS_COLUMN
+
+    def font(size):
+        path = os.path.join(FONTS, 'arial-rounded-mt-bold.ttf')
+        return ImageFont.truetype(path, size) if os.path.exists(path) else ImageFont.load_default()
+
+    # fondo: morado oscuro (la sala de Hallyboo) hacia negro, con un resplandor detras de la consola
+    img = Image.new('RGBA', (width, height))
+    d = ImageDraw.Draw(img)
+    for y in range(height):
+        t = y / (height - 1)
+        d.line([(0, y), (width, y)], fill=(int(24 - 14 * t), int(15 - 9 * t), int(36 - 24 * t), 255))
+    glow = Image.new('L', (width, height), 0)
+    ImageDraw.Draw(glow).ellipse([160, -160, 1120, 880], fill=110)
+    glow = glow.filter(ImageFilter.GaussianBlur(110))
+    img = Image.composite(Image.new('RGBA', (width, height), (78, 44, 120, 255)), img, glow)
+    d = ImageDraw.Draw(img)
+
+    # cuerpo (negro onix), mas alto que la ventana: las pantallas llenan todo el alto
+    bx0, bx1 = 128, 1152
+    d.rounded_rectangle([bx0 + 4, -60, bx1 + 4, height + 60], radius=56, fill=(6, 5, 9, 255))  # sombra
+    d.rounded_rectangle([bx0, -60, bx1, height + 60], radius=56, fill=(34, 32, 41, 255))
+    for i, color in enumerate([(12, 11, 16), (18, 17, 23), (50, 47, 60), (60, 57, 72), (52, 49, 62), (42, 40, 51)]):
+        d.line([(bx0 + i, 0), (bx0 + i, height)], fill=color + (255,))
+        d.line([(bx1 - i, 0), (bx1 - i, height)], fill=color + (255,))
+
+    # bisagra a la altura del cambio de pantalla (y 360)
+    hy0, hy1 = 334, 386
+    d.rectangle([bx0, hy0, bx1, hy1], fill=(22, 21, 28, 255))
+    for y, color in ((hy0, (8, 8, 11)), (hy0 + 1, (8, 8, 11)), (hy0 + 6, (70, 66, 84)), (hy0 + 7, (58, 55, 70)),
+                     (hy0 + 12, (40, 38, 49)), (hy1 - 6, (14, 13, 18)), (hy1 - 1, (8, 8, 11)), (hy1, (8, 8, 11))):
+        d.line([(bx0, y), (bx1, y)], fill=color + (255,))
+    # luces de encendido y de carga en el extremo derecho de la bisagra
+    led_glow = Image.new('L', (width, height), 0)
+    ImageDraw.Draw(led_glow).ellipse([1104, 342, 1132, 370], fill=150)
+    led_glow = led_glow.filter(ImageFilter.GaussianBlur(6))
+    img = Image.composite(Image.new('RGBA', (width, height), (60, 230, 90, 255)), img, led_glow)
+    d = ImageDraw.Draw(img)
+    d.ellipse([1114, 352, 1122, 360], fill=(150, 255, 160, 255))
+    d.ellipse([1114, 366, 1122, 374], fill=(70, 46, 24, 255))
+
+    # cristal alrededor de cada pantalla
+    for y0, y1 in ((-40, hy0 - 6), (hy1 + 6, height + 40)):
+        d.rounded_rectangle([left - 34, y0, right + 34, y1], radius=18, fill=(12, 11, 16, 255),
+                            outline=(62, 59, 75, 255), width=2)
+
+    # altavoces junto a la pantalla de arriba
+    for cx in (248, 1032):
+        for row in range(5):
+            for col in range(5):
+                x, y = cx + (col - 2) * 15, 170 + (row - 2) * 15
+                d.ellipse([x - 3, y - 2, x + 3, y + 4], fill=(56, 53, 67, 255))
+                d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(9, 8, 12, 255))
+
+    def raised(shape, box, radius=0):
+        shadow = [box[0] + 3, box[1] + 4, box[2] + 3, box[3] + 4]
+        if shape == 'ellipse':
+            d.ellipse(shadow, fill=(8, 7, 11, 255))
+            d.ellipse(box, fill=(24, 23, 30, 255), outline=(74, 70, 88, 255), width=2)
+        else:
+            d.rounded_rectangle(shadow, radius=radius, fill=(8, 7, 11, 255))
+            d.rounded_rectangle(box, radius=radius, fill=(24, 23, 30, 255), outline=(74, 70, 88, 255), width=2)
+
+    # cruceta junto a la pantalla de abajo
+    cx, cy, arm, half = 248, 540, 66, 21
+    raised('rect', [cx - arm, cy - half, cx + arm, cy + half], 6)
+    raised('rect', [cx - half, cy - arm, cx + half, cy + arm], 6)
+    d.rectangle([cx - half + 2, cy - half + 2, cx + half - 2, cy + half - 2], fill=(24, 23, 30, 255))
+    d.ellipse([cx - 11, cy - 11, cx + 11, cy + 11], fill=(17, 16, 22, 255))
+    tri = (64, 61, 77, 255)
+    d.polygon([(cx, cy - arm + 10), (cx - 9, cy - arm + 24), (cx + 9, cy - arm + 24)], fill=tri)
+    d.polygon([(cx, cy + arm - 10), (cx - 9, cy + arm - 24), (cx + 9, cy + arm - 24)], fill=tri)
+    d.polygon([(cx - arm + 10, cy), (cx - arm + 24, cy - 9), (cx - arm + 24, cy + 9)], fill=tri)
+    d.polygon([(cx + arm - 10, cy), (cx + arm - 24, cy - 9), (cx + arm - 24, cy + 9)], fill=tri)
+    d.text((cx, 664), 'NO PARTY', font=font(17), fill=(66, 62, 80, 255), anchor='mm')
+
+    # botones A B X Y
+    cx, cy, gap, radius = 1032, 540, 56, 25
+    for label, ox, oy in (('X', 0, -gap), ('A', gap, 0), ('B', 0, gap), ('Y', -gap, 0)):
+        x, y = cx + ox, cy + oy
+        raised('ellipse', [x - radius, y - radius, x + radius, y + radius])
+        d.text((x, y + 1), label, font=font(22), fill=(96, 92, 112, 255), anchor='mm')
+    # SELECT y START
+    for label, x in (('SELECT', 994), ('START', 1070)):
+        raised('rect', [x - 22, 652, x + 22, 666], 7)
+        d.text((x, 684), label, font=font(11), fill=(86, 82, 100, 255), anchor='mm')
+
+    # la columna del juego, transparente (con un filo oscuro a cada lado)
+    px = img.load()
+    for x in range(left - 2, right + 2):
+        for y in range(height):
+            px[x, y] = (0, 0, 0, 0) if left <= x < right else (4, 4, 6, 255)
+
+    dst = os.path.join(SHARED, *to_rel.split('/')) + '.png'
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    img.save(dst, optimize=True)
+    copied.append(dst)
 
 
 def main():
@@ -359,12 +706,20 @@ def main():
     for old, new in MENU_SOUNDS.items():
         copy(old, os.path.join(ROOT, 'assets', 'shared', *new.split('/')))
     port_fonts()
+    songs = selected_songs()
     for stage, data in STAGES.items():
-        write_json(os.path.join(SHARED, 'stages', stage + '.json'), data)
-    for song, info in SONG_DATA.items():
+        if any(info['stage'] == stage for info in songs.values()):
+            write_json(os.path.join(SHARED, 'stages', stage + '.json'), data)
+    for song, info in songs.items():
         notes, events = port_chart(song, info)
         port_characters(info)
         port_files(info['files'])
+        if 'gray_splash' in info:
+            port_gray_splash(*info['gray_splash'])
+        if 'color_splash' in info:
+            port_gray_splash(*info['color_splash'], gray=False)
+        if 'ds_frame' in info:
+            port_ds_frame(info['ds_frame'])
         port_audio(song)
         print('%s: %d notas, %d eventos' % (song, notes, events))
     port_week_and_lists()

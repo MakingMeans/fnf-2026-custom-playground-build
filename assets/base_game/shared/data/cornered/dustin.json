@@ -1,0 +1,114 @@
+{
+	"title": "cOrnered",
+	"subtitle": "* by Skie/pause(0.5)/\n* ft. Mar Mar",
+	"color": "#FFFFFF",
+	"stageZoom": 0.6,
+	"lineZooms": {
+		"0": -1,
+		"1": -1,
+		"2": -1
+	},
+	"linePoints": {},
+	"skins": {
+		"health": "waterfall",
+		"time": "waterfall",
+		"notes": "cornered",
+		"splash": null
+	},
+	"strumRatios": {
+		"0": 0.25,
+		"1": 0.75,
+		"2": 0.53
+	},
+	"pause": {
+		"character": "cornered",
+		"x": 0,
+		"y": 0,
+		"stats": "* SANS 55 ATK 46 DEF\n* He looks weirdly relaxed.\n* You hear him talking to himself.",
+		"isMonster": false
+	},
+	"gameOver": {
+		"isMonster": false,
+		"quote": "I know you can do it, BOYFRIEND!",
+		"voice": "gf",
+		"music": "cornered/gameover",
+		"retry": "cornered/gameover-retry"
+	},
+	"events": [
+		"Bloom Effect",
+		"Camera Bump Modulo",
+		"Camera Flash",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Camera Speed",
+		"Change Character",
+		"Change Character Offset",
+		"Change HUD Alpha",
+		"Change Scroll Speed",
+		"Change Stage Zoom",
+		"Cinematic Bars",
+		"Contrast Effect",
+		"HScript Call",
+		"Play Animation",
+		"Saturation Effect",
+		"Screen Coverer",
+		"Screen Vignette",
+		"Update Pause Infos"
+	],
+	"videos": {},
+	"extraLines": {
+		"2": {
+			"gf": true
+		}
+	},
+	"camOffsets": {
+		"cornered-sans": [
+			272.5,
+			-20.5
+		],
+		"cornered-sans-mad": [
+			245.0,
+			44.0
+		],
+		"cornered-sans-worried": [
+			87.0,
+			-70.0
+		],
+		"cornered-phantom-paps": [
+			190.0,
+			50.0
+		],
+		"cornered-bf": [
+			-450.0,
+			-40.0
+		],
+		"cornered-undyne": [
+			-20.0,
+			110.0
+		],
+		"cornered-undyne-hurt": [
+			-20.0,
+			110.0
+		],
+		"cornered-undyne-undying": [
+			-350.0,
+			140.0
+		],
+		"cornered-undyne-dying": [
+			-260.0,
+			50.0
+		],
+		"cornered-light-beam": [
+			-20.0,
+			110.0
+		]
+	},
+	"iconOffsets": {
+		"cornered-undying": [
+			5.0,
+			2.0
+		]
+	},
+	"textures": {},
+	"songLength": 307629
+}

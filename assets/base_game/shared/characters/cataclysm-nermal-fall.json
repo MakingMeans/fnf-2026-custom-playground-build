@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "NERMALL FALL IDLE",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-52.33,
+				-54.67
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "NERMALL DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-70.33,
+				-82.67
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "NERMALL MISS DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				67.67,
+				-72.67
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "NERMALL LEFT0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-11.33,
+				-69.67
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "NERMALL MISS LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				110.67,
+				-47.67
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "NERMALL RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-112.33,
+				-63.67
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "NERMALL MISS RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				6.67,
+				-60.67
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "NERMALL UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-59.33,
+				-53.67
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "NERMALL MISS UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				45.67,
+				-51.67
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/NERMALL_FALL",
+	"position": [
+		-250.0,
+		-1200.0
+	],
+	"healthicon": "gorefield-nermal-godfield",
+	"flip_x": true,
+	"healthbar_colors": [
+		153,
+		153,
+		153
+	],
+	"camera_position": [
+		-270.5,
+		-1401.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

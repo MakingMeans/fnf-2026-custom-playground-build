@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-7.0,
+				-28.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				105.0,
+				-21.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				7.0,
+				-42.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				28.0,
+				7.0
+			]
+		}
+	],
+	"no_antialiasing": true,
+	"image": "characters/perseverance/perseverance_sans_pixel",
+	"position": [
+		1135.0,
+		560.0
+	],
+	"healthicon": "perseverance-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		0,
+		0
+	],
+	"camera_position": [
+		1205.5,
+		569.0
+	],
+	"sing_duration": 14.545,
+	"scale": 7.0,
+	"vocals_file": ""
+}

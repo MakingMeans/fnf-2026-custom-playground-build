@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="warning.png">
+<SubTexture name="10000" x="0" y="240" width="83" height="83" frameX="-35" frameY="-35" frameWidth="153" frameHeight="153" />
+<SubTexture name="10001" x="218" y="131" width="87" height="87" frameX="-33" frameY="-33" frameWidth="153" frameHeight="153" />
+<SubTexture name="10002" x="0" y="131" width="107" height="107" frameX="-23" frameY="-23" frameWidth="153" frameHeight="153" />
+<SubTexture name="10003" x="0" y="0" width="129" height="129" frameX="-12" frameY="-12" frameWidth="153" frameHeight="153" />
+<SubTexture name="10004" x="0" y="240" width="83" height="83" frameX="-35" frameY="-35" frameWidth="153" frameHeight="153" />
+<SubTexture name="20000" x="85" y="240" width="83" height="83" frameX="-35" frameY="-35" frameWidth="153" frameHeight="153" />
+<SubTexture name="20001" x="218" y="220" width="87" height="87" frameX="-33" frameY="-33" frameWidth="153" frameHeight="153" />
+<SubTexture name="20002" x="109" y="131" width="107" height="107" frameX="-23" frameY="-23" frameWidth="153" frameHeight="153" />
+<SubTexture name="20003" x="131" y="0" width="129" height="129" frameX="-12" frameY="-12" frameWidth="153" frameHeight="153" />
+<SubTexture name="20004" x="85" y="240" width="83" height="83" frameX="-35" frameY="-35" frameWidth="153" frameHeight="153" />
+</TextureAtlas>

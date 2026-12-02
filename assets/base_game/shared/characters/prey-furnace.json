@@ -1,0 +1,328 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [
+				0,
+				0,
+				1,
+				1,
+				2,
+				2,
+				3,
+				3
+			],
+			"fps": 36,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				-96,
+				54
+			],
+			"indices": [
+				0,
+				0,
+				1,
+				1,
+				2,
+				2,
+				3,
+				3,
+				4,
+				4,
+				5,
+				5
+			],
+			"fps": 36,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "left"
+		},
+		{
+			"offsets": [
+				-120,
+				-24
+			],
+			"indices": [
+				0,
+				0,
+				1,
+				1,
+				2,
+				2,
+				3,
+				3,
+				4,
+				4,
+				5,
+				5
+			],
+			"fps": 36,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "down"
+		},
+		{
+			"offsets": [
+				-96,
+				54
+			],
+			"indices": [
+				0,
+				0,
+				1,
+				1,
+				2,
+				2,
+				3,
+				3,
+				4,
+				4,
+				5,
+				5
+			],
+			"fps": 36,
+			"anim": "singUP",
+			"loop": false,
+			"name": "up"
+		},
+		{
+			"offsets": [
+				-96,
+				54
+			],
+			"indices": [
+				0,
+				0,
+				1,
+				1,
+				2,
+				2,
+				3,
+				3,
+				4,
+				4,
+				5,
+				5
+			],
+			"fps": 36,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "right"
+		},
+		{
+			"offsets": [
+				-96,
+				54
+			],
+			"indices": [
+				3,
+				3,
+				4,
+				4,
+				5,
+				5
+			],
+			"fps": 36,
+			"anim": "singLEFT-loop",
+			"loop": true,
+			"name": "left"
+		},
+		{
+			"offsets": [
+				-120,
+				-24
+			],
+			"indices": [
+				3,
+				3,
+				4,
+				4,
+				5,
+				5
+			],
+			"fps": 36,
+			"anim": "singDOWN-loop",
+			"loop": true,
+			"name": "down"
+		},
+		{
+			"offsets": [
+				-96,
+				54
+			],
+			"indices": [
+				3,
+				3,
+				4,
+				4,
+				5,
+				5
+			],
+			"fps": 36,
+			"anim": "singUP-loop",
+			"loop": true,
+			"name": "up"
+		},
+		{
+			"offsets": [
+				-96,
+				54
+			],
+			"indices": [
+				3,
+				3,
+				4,
+				4,
+				5,
+				5
+			],
+			"fps": 36,
+			"anim": "singRIGHT-loop",
+			"loop": true,
+			"name": "right"
+		},
+		{
+			"offsets": [
+				30,
+				-90
+			],
+			"indices": [
+				0,
+				0,
+				1,
+				1,
+				2,
+				2,
+				3,
+				3,
+				4,
+				4,
+				5,
+				5,
+				6,
+				6,
+				7,
+				7,
+				8,
+				8,
+				9,
+				9,
+				10,
+				10,
+				11,
+				11
+			],
+			"fps": 36,
+			"anim": "attack",
+			"loop": false,
+			"name": "attack"
+		},
+		{
+			"offsets": [
+				-36,
+				-24
+			],
+			"indices": [
+				0,
+				0,
+				1,
+				1,
+				2,
+				2,
+				3,
+				3
+			],
+			"fps": 36,
+			"anim": "hit",
+			"loop": true,
+			"name": "hit"
+		},
+		{
+			"offsets": [
+				0,
+				30
+			],
+			"indices": [
+				0,
+				0,
+				1,
+				1,
+				2,
+				2,
+				3,
+				3,
+				4,
+				4,
+				5,
+				5,
+				6,
+				6,
+				7,
+				7,
+				8,
+				8,
+				9,
+				9,
+				10,
+				10,
+				11,
+				11,
+				12,
+				12,
+				13,
+				13,
+				14,
+				14,
+				15,
+				15
+			],
+			"fps": 36,
+			"anim": "fly",
+			"loop": false,
+			"name": "animacceleration"
+		},
+		{
+			"offsets": [
+				0,
+				30
+			],
+			"indices": [
+				30,
+				30,
+				31,
+				31
+			],
+			"fps": 36,
+			"anim": "flyloop",
+			"loop": true,
+			"name": "animacceleration"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/prey/furnace",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "prey-furnace",
+	"flip_x": false,
+	"healthbar_colors": [
+		49,
+		49,
+		49
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 6
+}

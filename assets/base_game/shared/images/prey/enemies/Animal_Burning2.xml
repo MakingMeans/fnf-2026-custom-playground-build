@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="Animal_Burning2.webp">
+<SubTexture name="Animal_Burning20000" x="29" y="0" width="25" height="32" frameX="-11" frameY="-9" frameWidth="50" frameHeight="44" />
+<SubTexture name="Animal_Burning20001" x="0" y="0" width="27" height="35" frameX="-11" frameY="-6" frameWidth="50" frameHeight="44" />
+<SubTexture name="Animal_Burning20002" x="0" y="37" width="28" height="33" frameX="-11" frameY="-8" frameWidth="50" frameHeight="44" />
+<SubTexture name="Animal_Burning20003" x="30" y="61" width="24" height="24" frameX="-12" frameY="-17" frameWidth="50" frameHeight="44" />
+<SubTexture name="Animal_Burning20004" x="30" y="34" width="24" height="25" frameX="-11" frameY="-15" frameWidth="50" frameHeight="44" />
+</TextureAtlas>

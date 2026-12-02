@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "PhantomSans IDLE",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-69.67,
+				-77.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "PhantomSans DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-75.67,
+				-198.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "PhantomSans LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				91.33,
+				-87.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "PhantomSans RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-162.67,
+				-102.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "PhantomSans UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-44.67,
+				100.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/thermal-shock/thermal_phantomsans_assets",
+	"position": [
+		-250.0,
+		220.0
+	],
+	"healthicon": "thermal-shock-papyrus",
+	"flip_x": true,
+	"healthbar_colors": [
+		188,
+		56,
+		58
+	],
+	"camera_position": [
+		378.5,
+		373.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

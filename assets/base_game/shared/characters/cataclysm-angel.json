@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"anim": "appear",
+			"name": "ANGELFIELD APARITION",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				6.0,
+				30.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "ANGELFIELD IDLE",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "ANGELFIELD DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				9.0,
+				-32.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "ANGELFIELD LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				38.0,
+				2.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "ANGELFIELD RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-30.0,
+				9.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "ANGELFIELD UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				20.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/ANGELFIELD",
+	"position": [
+		100.0,
+		-420.0
+	],
+	"healthicon": "gorefield-sansfield-god",
+	"flip_x": false,
+	"healthbar_colors": [
+		211,
+		225,
+		255
+	],
+	"camera_position": [
+		133.0,
+		-447.0
+	],
+	"sing_duration": 4.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

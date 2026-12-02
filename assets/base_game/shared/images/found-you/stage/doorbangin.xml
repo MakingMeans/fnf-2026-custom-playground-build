@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="doorbangin.png">
+	<!-- Created with Adobe Animate version 21.0.7.42652 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="doorbangin0000" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0001" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0002" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0003" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0004" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0005" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0006" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0007" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0008" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0009" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0010" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0011" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0012" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0013" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0014" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0015" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0016" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0017" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0018" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0019" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0020" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0021" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0022" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0023" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0024" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0025" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0026" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0027" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0028" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0029" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0030" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0031" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0032" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0033" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0034" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0035" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0036" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0037" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0038" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0039" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0040" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0041" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0042" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0043" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0044" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0045" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0046" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0047" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0048" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0049" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0050" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0051" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0052" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0053" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0054" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0055" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0056" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0057" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0058" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0059" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0060" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0061" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0062" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0063" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0064" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0065" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0066" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0067" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0068" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0069" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0070" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0071" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0072" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0073" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0074" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0075" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0076" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0077" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0078" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0079" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0080" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0081" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0082" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0083" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0084" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0085" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0086" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0087" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0088" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0089" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0090" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0091" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0092" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0093" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0094" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0095" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0096" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0097" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0098" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0099" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0100" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0101" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0102" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0103" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0104" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0105" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0106" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0107" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0108" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0109" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0110" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0111" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0112" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0113" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0114" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0115" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0116" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0117" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0118" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0119" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0120" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0121" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0122" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0123" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0124" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0125" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0126" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0127" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0128" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0129" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0130" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0131" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0132" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0133" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0134" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0135" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0136" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0137" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0138" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0139" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0140" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0141" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0142" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0143" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0144" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0145" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0146" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0147" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0148" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0149" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0150" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0151" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0152" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0153" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0154" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0155" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0156" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0157" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0158" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0159" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0160" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0161" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0162" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0163" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0164" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0165" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0166" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0167" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0168" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0169" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0170" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0171" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0172" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0173" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0174" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0175" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0176" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0177" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0178" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0179" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0180" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0181" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0182" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0183" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0184" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0185" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0186" x="1141" y="1331" width="460" height="342" frameX="-224" frameY="-1094" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0187" x="3685" y="1292" width="286" height="450" frameX="-229" frameY="-1088" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0188" x="3349" y="815" width="555" height="475" frameX="-188" frameY="-986" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0189" x="3349" y="0" width="732" height="813" frameX="-196" frameY="-775" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0190" x="0" y="1331" width="1139" height="872" frameX="-128" frameY="-704" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0191" x="1755" y="1211" width="1441" height="1033" frameX="-61" frameY="-624" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0192" x="1755" y="0" width="1592" height="1209" frameX="0" frameY="-507" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0193" x="0" y="0" width="1753" height="1329" frameX="0" frameY="-387" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0194" x="3198" y="1292" width="485" height="344" frameX="-1590" frameY="-243" frameWidth="2313" frameHeight="1716" rotated="true" />
+	<SubTexture name="doorbangin0195" x="3198" y="1638" width="460" height="347" frameX="-1700" frameY="-197" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0196" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0197" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0198" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0199" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0200" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0201" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0202" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0203" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0204" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0205" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0206" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0207" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0208" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0209" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0210" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0211" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0212" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0213" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0214" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0215" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0216" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0217" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0218" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0219" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0220" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0221" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0222" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0223" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0224" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0225" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0226" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0227" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0228" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0229" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0230" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0231" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0232" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0233" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+	<SubTexture name="doorbangin0234" x="1141" y="1675" width="460" height="347" frameX="-1849" frameY="-130" frameWidth="2313" frameHeight="1716" />
+</TextureAtlas>

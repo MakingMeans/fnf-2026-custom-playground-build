@@ -1,0 +1,44 @@
+{
+	"songs": [
+		[
+			"Ultra Field",
+			"gorefield-sansfield2",
+			[
+				105,
+				103,
+				230
+			]
+		],
+		[
+			"Mondaylovania",
+			"gorefield-sansfield",
+			[
+				105,
+				103,
+				230
+			]
+		],
+		[
+			"Cataclysm",
+			"gorefield-godfield-true-form",
+			[
+				207,
+				217,
+				255
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Gorefield",
+	"weekBefore": "",
+	"weekName": "Gorefield",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

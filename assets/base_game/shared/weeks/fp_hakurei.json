@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Hakurei II",
+			"hakurei-flandre",
+			[
+				255,
+				45,
+				184
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Hakurei II",
+	"weekBefore": "",
+	"weekName": "Hakurei II",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

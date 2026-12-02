@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="thermal_phantomsans_assets.png">
+	<SubTexture name="PhantomSans DOWN note0000" x="1" y="1" width="417" height="442" frameX="0" frameY="-20" frameWidth="418" frameHeight="462"/>
+	<SubTexture name="PhantomSans DOWN note0001" x="1" y="1" width="417" height="442" frameX="0" frameY="-20" frameWidth="418" frameHeight="462"/>
+	<SubTexture name="PhantomSans DOWN note0002" x="421" y="1" width="416" height="439" frameX="-4" frameY="-14" frameWidth="420" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0003" x="421" y="1" width="416" height="439" frameX="-4" frameY="-14" frameWidth="420" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0004" x="839" y="1" width="413" height="435" frameX="-7" frameY="-7" frameWidth="420" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0005" x="839" y="1" width="413" height="435" frameX="-7" frameY="-7" frameWidth="420" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0006" x="1255" y="1" width="412" height="451" frameX="-8" frameY="-2" frameWidth="420" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0007" x="1255" y="1" width="412" height="451" frameX="-8" frameY="-2" frameWidth="420" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0008" x="1670" y="1" width="410" height="454" frameX="-10" frameY="0" frameWidth="420" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0009" x="1670" y="1" width="410" height="454" frameX="-10" frameY="0" frameWidth="420" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0010" x="2083" y="1" width="411" height="450" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0011" x="2083" y="1" width="411" height="450" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0012" x="2496" y="1" width="411" height="448" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0013" x="2496" y="1" width="411" height="448" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0014" x="2909" y="1" width="411" height="440" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0015" x="2909" y="1" width="411" height="440" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0016" x="3322" y="1" width="412" height="441" frameX="-10" frameY="0" frameWidth="422" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0017" x="3322" y="1" width="412" height="441" frameX="-10" frameY="0" frameWidth="422" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0018" x="3736" y="1" width="411" height="439" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0019" x="3736" y="1" width="411" height="439" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0020" x="4149" y="1" width="411" height="453" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0021" x="4149" y="1" width="411" height="453" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0022" x="1670" y="1" width="410" height="454" frameX="-10" frameY="0" frameWidth="420" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0023" x="1670" y="1" width="410" height="454" frameX="-10" frameY="0" frameWidth="420" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0024" x="2083" y="1" width="411" height="450" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0025" x="2083" y="1" width="411" height="450" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0026" x="2496" y="1" width="411" height="448" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans DOWN note0027" x="2496" y="1" width="411" height="448" frameX="-10" frameY="0" frameWidth="421" frameHeight="454"/>
+	<SubTexture name="PhantomSans IDLE0000" x="4562" y="1" width="332" height="455" frameX="-13" frameY="-11" frameWidth="345" frameHeight="479"/>
+	<SubTexture name="PhantomSans IDLE0001" x="4562" y="1" width="332" height="455" frameX="-13" frameY="-11" frameWidth="345" frameHeight="479"/>
+	<SubTexture name="PhantomSans IDLE0002" x="4896" y="1" width="332" height="455" frameX="-12" frameY="-13" frameWidth="344" frameHeight="479"/>
+	<SubTexture name="PhantomSans IDLE0003" x="4896" y="1" width="332" height="455" frameX="-12" frameY="-13" frameWidth="344" frameHeight="479"/>
+	<SubTexture name="PhantomSans IDLE0004" x="5230" y="1" width="342" height="457" frameX="-1" frameY="-8" frameWidth="343" frameHeight="479"/>
+	<SubTexture name="PhantomSans IDLE0005" x="5230" y="1" width="342" height="457" frameX="-1" frameY="-8" frameWidth="343" frameHeight="479"/>
+	<SubTexture name="PhantomSans IDLE0006" x="1" y="460" width="343" height="476" frameX="0" frameY="-4" frameWidth="343" frameHeight="480"/>
+	<SubTexture name="PhantomSans IDLE0007" x="1" y="460" width="343" height="476" frameX="0" frameY="-4" frameWidth="343" frameHeight="480"/>
+	<SubTexture name="PhantomSans IDLE0008" x="346" y="460" width="337" height="480" frameX="-6" frameY="0" frameWidth="343" frameHeight="480"/>
+	<SubTexture name="PhantomSans IDLE0009" x="346" y="460" width="337" height="480" frameX="-6" frameY="0" frameWidth="343" frameHeight="480"/>
+	<SubTexture name="PhantomSans IDLE0010" x="686" y="460" width="320" height="475" frameX="-22" frameY="0" frameWidth="343" frameHeight="479"/>
+	<SubTexture name="PhantomSans IDLE0011" x="686" y="460" width="320" height="475" frameX="-22" frameY="0" frameWidth="343" frameHeight="479"/>
+	<SubTexture name="PhantomSans IDLE0012" x="1009" y="460" width="303" height="473" frameX="-40" frameY="-2" frameWidth="343" frameHeight="479"/>
+	<SubTexture name="PhantomSans IDLE0013" x="1009" y="460" width="303" height="473" frameX="-40" frameY="-2" frameWidth="343" frameHeight="479"/>
+	<SubTexture name="PhantomSans LEFT note0000" x="1315" y="460" width="455" height="475" frameX="0" frameY="-5" frameWidth="455" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0001" x="1315" y="460" width="455" height="475" frameX="0" frameY="-5" frameWidth="455" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0002" x="1772" y="460" width="453" height="468" frameX="-5" frameY="-3" frameWidth="458" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0003" x="1772" y="460" width="453" height="468" frameX="-5" frameY="-3" frameWidth="458" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0004" x="2228" y="460" width="452" height="462" frameX="-12" frameY="-1" frameWidth="464" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0005" x="2228" y="460" width="452" height="462" frameX="-12" frameY="-1" frameWidth="464" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0006" x="2682" y="460" width="449" height="475" frameX="-17" frameY="0" frameWidth="466" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0007" x="2682" y="460" width="449" height="475" frameX="-17" frameY="0" frameWidth="466" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0008" x="3134" y="460" width="449" height="476" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0009" x="3134" y="460" width="449" height="476" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0010" x="3585" y="460" width="449" height="478" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0011" x="3585" y="460" width="449" height="478" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0012" x="4036" y="460" width="450" height="481" frameX="-18" frameY="0" frameWidth="468" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0013" x="4036" y="460" width="450" height="481" frameX="-18" frameY="0" frameWidth="468" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0014" x="4488" y="460" width="449" height="474" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0015" x="4488" y="460" width="449" height="474" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0016" x="4940" y="460" width="449" height="466" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0017" x="4940" y="460" width="449" height="466" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0018" x="1" y="944" width="449" height="460" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0019" x="1" y="944" width="449" height="460" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0020" x="452" y="944" width="450" height="474" frameX="-18" frameY="0" frameWidth="468" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0021" x="452" y="944" width="450" height="474" frameX="-18" frameY="0" frameWidth="468" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0022" x="3134" y="460" width="449" height="476" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0023" x="3134" y="460" width="449" height="476" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0024" x="3585" y="460" width="449" height="478" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0025" x="3585" y="460" width="449" height="478" frameX="-18" frameY="0" frameWidth="467" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0026" x="4036" y="460" width="450" height="481" frameX="-18" frameY="0" frameWidth="468" frameHeight="481"/>
+	<SubTexture name="PhantomSans LEFT note0027" x="4036" y="460" width="450" height="481" frameX="-18" frameY="0" frameWidth="468" frameHeight="481"/>
+	<SubTexture name="PhantomSans RIGHT note0000" x="904" y="944" width="450" height="462" frameX="-23" frameY="-4" frameWidth="473" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0001" x="904" y="944" width="450" height="462" frameX="-23" frameY="-4" frameWidth="473" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0002" x="1356" y="944" width="434" height="462" frameX="-27" frameY="0" frameWidth="461" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0003" x="1356" y="944" width="434" height="462" frameX="-27" frameY="0" frameWidth="461" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0004" x="1792" y="944" width="408" height="460" frameX="-40" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0005" x="1792" y="944" width="408" height="460" frameX="-40" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0006" x="2202" y="944" width="423" height="451" frameX="-24" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0007" x="2202" y="944" width="423" height="451" frameX="-24" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0008" x="2627" y="944" width="427" height="452" frameX="-20" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0009" x="2627" y="944" width="427" height="452" frameX="-20" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0010" x="3056" y="944" width="434" height="450" frameX="-12" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0011" x="3056" y="944" width="434" height="450" frameX="-12" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0012" x="3493" y="944" width="446" height="465" frameX="0" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0013" x="3493" y="944" width="446" height="465" frameX="0" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0014" x="3941" y="944" width="435" height="466" frameX="-11" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0015" x="3941" y="944" width="435" height="466" frameX="-11" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0016" x="4378" y="944" width="420" height="462" frameX="-26" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0017" x="4378" y="944" width="420" height="462" frameX="-26" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0018" x="4801" y="944" width="408" height="460" frameX="-38" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0019" x="4801" y="944" width="408" height="460" frameX="-38" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0020" x="5211" y="944" width="423" height="451" frameX="-23" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0021" x="5211" y="944" width="423" height="451" frameX="-23" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0022" x="2627" y="944" width="427" height="452" frameX="-20" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0023" x="2627" y="944" width="427" height="452" frameX="-20" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0024" x="3056" y="944" width="434" height="450" frameX="-12" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0025" x="3056" y="944" width="434" height="450" frameX="-12" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0026" x="3493" y="944" width="446" height="465" frameX="0" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans RIGHT note0027" x="3493" y="944" width="446" height="465" frameX="0" frameY="0" frameWidth="450" frameHeight="466"/>
+	<SubTexture name="PhantomSans UP note0000" x="1" y="1420" width="419" height="540" frameX="-26" frameY="0" frameWidth="472" frameHeight="554"/>
+	<SubTexture name="PhantomSans UP note0001" x="1" y="1420" width="419" height="540" frameX="-26" frameY="0" frameWidth="472" frameHeight="554"/>
+	<SubTexture name="PhantomSans UP note0002" x="422" y="1420" width="441" height="536" frameX="-18" frameY="-12" frameWidth="472" frameHeight="554"/>
+	<SubTexture name="PhantomSans UP note0003" x="422" y="1420" width="441" height="536" frameX="-18" frameY="-12" frameWidth="472" frameHeight="554"/>
+	<SubTexture name="PhantomSans UP note0004" x="866" y="1420" width="456" height="536" frameX="-10" frameY="-20" frameWidth="472" frameHeight="556"/>
+	<SubTexture name="PhantomSans UP note0005" x="866" y="1420" width="456" height="536" frameX="-10" frameY="-20" frameWidth="472" frameHeight="556"/>
+	<SubTexture name="PhantomSans UP note0006" x="1324" y="1420" width="473" height="553" frameX="0" frameY="-22" frameWidth="473" frameHeight="575"/>
+	<SubTexture name="PhantomSans UP note0007" x="1324" y="1420" width="473" height="553" frameX="0" frameY="-22" frameWidth="473" frameHeight="575"/>
+	<SubTexture name="PhantomSans UP note0008" x="1799" y="1420" width="473" height="555" frameX="0" frameY="-23" frameWidth="473" frameHeight="578"/>
+	<SubTexture name="PhantomSans UP note0009" x="1799" y="1420" width="473" height="555" frameX="0" frameY="-23" frameWidth="473" frameHeight="578"/>
+	<SubTexture name="PhantomSans UP note0010" x="2274" y="1420" width="472" height="550" frameX="0" frameY="-26" frameWidth="472" frameHeight="576"/>
+	<SubTexture name="PhantomSans UP note0011" x="2274" y="1420" width="472" height="550" frameX="0" frameY="-26" frameWidth="472" frameHeight="576"/>
+	<SubTexture name="PhantomSans UP note0012" x="2749" y="1420" width="472" height="548" frameX="0" frameY="-26" frameWidth="472" frameHeight="574"/>
+	<SubTexture name="PhantomSans UP note0013" x="2749" y="1420" width="472" height="548" frameX="0" frameY="-26" frameWidth="472" frameHeight="574"/>
+	<SubTexture name="PhantomSans UP note0014" x="3224" y="1420" width="472" height="538" frameX="0" frameY="-26" frameWidth="472" frameHeight="564"/>
+	<SubTexture name="PhantomSans UP note0015" x="3224" y="1420" width="472" height="538" frameX="0" frameY="-26" frameWidth="472" frameHeight="564"/>
+	<SubTexture name="PhantomSans UP note0016" x="3698" y="1420" width="473" height="539" frameX="0" frameY="-26" frameWidth="473" frameHeight="565"/>
+	<SubTexture name="PhantomSans UP note0017" x="3698" y="1420" width="473" height="539" frameX="0" frameY="-26" frameWidth="473" frameHeight="565"/>
+	<SubTexture name="PhantomSans UP note0018" x="4173" y="1420" width="473" height="537" frameX="0" frameY="-26" frameWidth="473" frameHeight="563"/>
+	<SubTexture name="PhantomSans UP note0019" x="4173" y="1420" width="473" height="537" frameX="0" frameY="-26" frameWidth="473" frameHeight="563"/>
+	<SubTexture name="PhantomSans UP note0020" x="4648" y="1420" width="472" height="553" frameX="0" frameY="-26" frameWidth="472" frameHeight="579"/>
+	<SubTexture name="PhantomSans UP note0021" x="4648" y="1420" width="472" height="553" frameX="0" frameY="-26" frameWidth="472" frameHeight="579"/>
+	<SubTexture name="PhantomSans UP note0022" x="5122" y="1420" width="473" height="555" frameX="0" frameY="-26" frameWidth="473" frameHeight="581"/>
+	<SubTexture name="PhantomSans UP note0023" x="5122" y="1420" width="473" height="555" frameX="0" frameY="-26" frameWidth="473" frameHeight="581"/>
+	<SubTexture name="PhantomSans UP note0024" x="2274" y="1420" width="472" height="550" frameX="0" frameY="-26" frameWidth="472" frameHeight="576"/>
+	<SubTexture name="PhantomSans UP note0025" x="2274" y="1420" width="472" height="550" frameX="0" frameY="-26" frameWidth="472" frameHeight="576"/>
+	<SubTexture name="PhantomSans UP note0026" x="2749" y="1420" width="472" height="548" frameX="0" frameY="-26" frameWidth="472" frameHeight="574"/>
+	<SubTexture name="PhantomSans UP note0027" x="2749" y="1420" width="472" height="548" frameX="0" frameY="-26" frameWidth="472" frameHeight="574"/>
+</TextureAtlas>

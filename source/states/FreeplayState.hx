@@ -206,6 +206,14 @@ class FreeplayState extends MusicBeatState
 		blackOverlay.alpha = 0;
 		add(blackOverlay);
 
+		#if debug
+		// -freeplay (Main): apunta la lista de canciones en freeplay_songs.txt y empieza en la ultima (las nuevas)
+		if (Sys.args().contains('-freeplay'))
+		{
+			sys.io.File.saveContent('freeplay_songs.txt', [for (song in songs) song.songName + ' (' + song.songCharacter + ')'].join('\n'));
+			curSelected = songs.length - 1;
+		}
+		#end
 		changeSelection();
 		updateTexts();
 		super.create();

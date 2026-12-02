@@ -1,0 +1,101 @@
+{
+	"animations": [
+		{
+			"anim": "gf-disappear-loop",
+			"name": "gf_disappear0056",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-56.67,
+				-82.46
+			]
+		},
+		{
+			"anim": "gf_disappear",
+			"name": "gf_disappear",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-100.37,
+				249.89
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "gf_idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-56.67,
+				-82.46
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "gf_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-73.92,
+				-289.46
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "gf_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				150.33,
+				-289.76
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "gf_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-15.27,
+				-122.46
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "gf_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-48.62,
+				293.59
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/broken-reality/broken_reality_br_soul_gf",
+	"position": [
+		-3920.0,
+		-190.0
+	],
+	"healthicon": "dustin-bf",
+	"flip_x": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"camera_position": [
+		-4620.0,
+		189.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.388889,
+	"vocals_file": ""
+}

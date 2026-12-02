@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "DS!Papyrus IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-136.0,
+				-230.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "DS!Papyrus DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-148.0,
+				-279.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "DS!Papyrus LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				10.0,
+				-304.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "DS!Papyrus RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-250.0,
+				-311.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "DS!Papyrus UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-154.0,
+				-130.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/thermal-shock/thermal_papy_red",
+	"position": [
+		0.0,
+		310.0
+	],
+	"healthicon": "thermal-shock-papyrus",
+	"flip_x": true,
+	"healthbar_colors": [
+		188,
+		56,
+		58
+	],
+	"camera_position": [
+		622.0,
+		570.5
+	],
+	"sing_duration": 3.636,
+	"scale": 2.0,
+	"vocals_file": ""
+}

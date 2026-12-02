@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"anim": "appear",
+			"name": "GF APARITION",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "GF IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				22.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-6.0,
+				-18.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				68.0,
+				6.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-5.0,
+				23.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10.0,
+				35.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/mondaylovania/gf-black",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "gorefield-gf",
+	"flip_x": false,
+	"healthbar_colors": [
+		165,
+		0,
+		77
+	],
+	"camera_position": [
+		287.0,
+		192.0
+	],
+	"sing_duration": 3.182,
+	"scale": 1.0,
+	"vocals_file": ""
+}

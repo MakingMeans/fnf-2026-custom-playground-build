@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="danmaku.png">
+	<SubTexture name="purple0000" x="166" y="165" width="150" height="154" frameX="-5" frameY="-3" frameWidth="160" frameHeight="160"/>
+	<SubTexture name="blue0000" x="280" y="6" width="150" height="154" frameX="-5" frameY="-3" frameWidth="160" frameHeight="160"/>
+	<SubTexture name="green0000" x="117" y="6" width="150" height="154" frameX="-5" frameY="-3" frameWidth="160" frameHeight="160"/>
+	<SubTexture name="red0000" x="6" y="165" width="150" height="154" frameX="-5" frameY="-3" frameWidth="160" frameHeight="160"/>
+</TextureAtlas>

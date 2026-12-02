@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="ring.png">
+<SubTexture name="ring0000" x="0" y="0" width="16" height="16" frameX="0" frameY="0" frameWidth="16" frameHeight="16" />
+<SubTexture name="ring0001" x="18" y="0" width="12" height="16" frameX="-2" frameY="0" frameWidth="16" frameHeight="16" />
+<SubTexture name="ring0002" x="0" y="18" width="6" height="16" frameX="-5" frameY="0" frameWidth="16" frameHeight="16" />
+<SubTexture name="ring0003" x="32" y="0" width="12" height="16" frameX="-2" frameY="0" frameWidth="16" frameHeight="16" />
+<SubTexture name="sparkle0000" x="8" y="18" width="16" height="14" frameX="0" frameY="0" frameWidth="16" frameHeight="16" />
+<SubTexture name="sparkle0001" x="26" y="18" width="16" height="14" frameX="0" frameY="-2" frameWidth="16" frameHeight="16" />
+<SubTexture name="sparkle0002" x="8" y="34" width="16" height="14" frameX="0" frameY="-2" frameWidth="16" frameHeight="16" />
+<SubTexture name="sparkle0003" x="26" y="34" width="16" height="14" frameX="0" frameY="0" frameWidth="16" frameHeight="16" />
+</TextureAtlas>

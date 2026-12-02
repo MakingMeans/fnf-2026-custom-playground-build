@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "ULTRA SANSFIELD IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "ULTRA SANSFIELD DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.0,
+				-58.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "ULTRA SANSFIELD LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				16.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "ULTRA SANSFIELD RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				20.0,
+				24.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "ULTRASANSFIELD UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10.0,
+				110.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/ultra-field/ultrafield",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "gorefield-sansfield2",
+	"flip_x": false,
+	"healthbar_colors": [
+		211,
+		225,
+		255
+	],
+	"camera_position": [
+		532.5,
+		413.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

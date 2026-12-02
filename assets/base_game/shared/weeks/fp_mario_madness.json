@@ -1,0 +1,35 @@
+{
+	"songs": [
+		[
+			"Golden Land",
+			"golden-land-mario",
+			[
+				148,
+				148,
+				148
+			]
+		],
+		[
+			"No Party",
+			"no-party-hallyboo",
+			[
+				42,
+				85,
+				170
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Mario's Madness",
+	"weekBefore": "",
+	"weekName": "Mario's Madness",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

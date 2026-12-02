@@ -1,0 +1,156 @@
+{
+	"animations": [
+		{
+			"anim": "deathConfirm",
+			"name": "BF DEATH CONFIRM",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				160.0,
+				200.0
+			]
+		},
+		{
+			"anim": "deathLoop",
+			"name": "BF DEATH LOOP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				160.0,
+				200.0
+			]
+		},
+		{
+			"anim": "firstDeath",
+			"name": "BF DEATH0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				160.0,
+				200.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "BF IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-5.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-20.0,
+				-51.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "MISS BF DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-11.0,
+				-50.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				25.0,
+				4.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "MISS BF LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				31.0,
+				4.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-48.0,
+				-7.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "MISS RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				-8.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				27.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "MISS BF RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				37.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/ultra-field/bf-black2",
+	"position": [
+		0.0,
+		350.0
+	],
+	"healthicon": "gorefield-bf-sansfield-ingame",
+	"flip_x": true,
+	"healthbar_colors": [
+		90,
+		80,
+		211
+	],
+	"camera_position": [
+		92.0,
+		285.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="gasterblaster.png">
+	<SubTexture name="blaster_blast0000" x="1" y="1" width="692" height="2355" frameX="-857" frameY="0" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0001" x="696" y="1" width="638" height="2362" frameX="-850" frameY="-27" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0002" x="1337" y="1" width="562" height="2186" frameX="-760" frameY="-69" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0003" x="1337" y="1" width="562" height="2186" frameX="-760" frameY="-69" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0004" x="1" y="2366" width="571" height="2312" frameX="-633" frameY="-64" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0005" x="1" y="2366" width="571" height="2312" frameX="-633" frameY="-64" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0006" x="575" y="2366" width="533" height="2645" frameX="-225" frameY="-86" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0007" x="575" y="2366" width="533" height="2645" frameX="-225" frameY="-86" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0008" x="1111" y="2366" width="533" height="2945" frameX="0" frameY="-86" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0009" x="1111" y="2366" width="533" height="2945" frameX="0" frameY="-86" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0010" x="1647" y="2366" width="234" height="2764" frameX="-177" frameY="-366" frameWidth="2960" frameHeight="692" rotated="true"/>
+	<SubTexture name="blaster_blast0011" x="1884" y="2366" width="1" height="1" frameX="-929" frameY="-90" frameWidth="2960" frameHeight="692"/>
+	<SubTexture name="blaster_idle0000" x="1" y="5314" width="491" height="537" frameX="-1" frameY="-1" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0001" x="1" y="5314" width="491" height="537" frameX="-1" frameY="-1" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0002" x="495" y="5314" width="493" height="532" frameX="-1" frameY="0" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0003" x="495" y="5314" width="493" height="532" frameX="-1" frameY="0" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0004" x="991" y="5314" width="495" height="529" frameX="0" frameY="0" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0005" x="991" y="5314" width="495" height="529" frameX="0" frameY="0" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0006" x="991" y="5314" width="495" height="529" frameX="0" frameY="0" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0007" x="991" y="5314" width="495" height="529" frameX="0" frameY="0" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0008" x="495" y="5314" width="493" height="532" frameX="-1" frameY="0" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0009" x="495" y="5314" width="493" height="532" frameX="-1" frameY="0" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0010" x="1" y="5314" width="491" height="537" frameX="-1" frameY="-1" frameWidth="495" frameHeight="537"/>
+	<SubTexture name="blaster_idle0011" x="1" y="5314" width="491" height="537" frameX="-1" frameY="-1" frameWidth="495" frameHeight="537"/>
+</TextureAtlas>

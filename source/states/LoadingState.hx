@@ -44,6 +44,9 @@ class LoadingState extends MusicBeatState
 	static var originalBitmapKeys:Map<String, String> = [];
 	static var requestedBitmaps:Map<String, BitmapData> = [];
 	static var mutex:Mutex;
+	/** `loaded++` desde varios hilos a la vez perdia sumas: la cuenta no llegaba nunca a loadMax y, sin pantalla de carga,
+	 * loadAndSwitchState se quedaba esperando para siempre (el juego "no responde"; lo destapo Cataclysm, 18/11/2026). */
+	static final loadedLock:Mutex = new Mutex();
 	static var threadPool:FixedThreadPool = null;
 
 	function new(target:FlxState, stopMusic:Bool)
@@ -701,9 +704,9 @@ class LoadingState extends MusicBeatState
 			catch(e:Dynamic) {
 				trace('ERROR! fail on preloading $traceData: $e');
 			}
-			// mutex.acquire();
+			loadedLock.acquire();
 			loaded++;
-			// mutex.release();
+			loadedLock.release();
 		});
 	}
 

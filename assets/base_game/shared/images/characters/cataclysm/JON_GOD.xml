@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="JON_GOD.png">
+	<SubTexture name="JON DEATH0000" x="5" y="5" width="390" height="348" frameX="-49" frameY="-162" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0001" x="400" y="5" width="443" height="361" frameX="-27" frameY="-152" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0002" x="848" y="5" width="470" height="367" frameX="0" frameY="-146" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0003" x="1323" y="5" width="392" height="363" frameX="-89" frameY="-150" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0004" x="1323" y="5" width="392" height="363" frameX="-89" frameY="-150" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0005" x="1720" y="5" width="392" height="360" frameX="-88" frameY="-153" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0006" x="1720" y="5" width="392" height="360" frameX="-88" frameY="-153" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0007" x="2117" y="5" width="392" height="360" frameX="-86" frameY="-153" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0008" x="2117" y="5" width="392" height="360" frameX="-86" frameY="-153" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0009" x="2117" y="5" width="392" height="360" frameX="-86" frameY="-153" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0010" x="2117" y="5" width="392" height="360" frameX="-86" frameY="-153" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0011" x="2117" y="5" width="392" height="360" frameX="-86" frameY="-153" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0012" x="2117" y="5" width="392" height="360" frameX="-86" frameY="-153" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0013" x="2117" y="5" width="392" height="360" frameX="-86" frameY="-153" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0014" x="2514" y="5" width="392" height="513" frameX="-86" frameY="0" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0015" x="2911" y="5" width="479" height="447" frameX="-60" frameY="-66" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0016" x="2911" y="5" width="479" height="447" frameX="-60" frameY="-66" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0017" x="3395" y="5" width="403" height="472" frameX="-86" frameY="-41" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0018" x="3395" y="5" width="403" height="472" frameX="-86" frameY="-41" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0019" x="5" y="523" width="415" height="464" frameX="-86" frameY="-49" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0020" x="5" y="523" width="415" height="464" frameX="-86" frameY="-49" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0021" x="425" y="523" width="416" height="464" frameX="-86" frameY="-49" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0022" x="425" y="523" width="416" height="464" frameX="-86" frameY="-49" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0023" x="425" y="523" width="416" height="464" frameX="-86" frameY="-49" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0024" x="425" y="523" width="416" height="464" frameX="-86" frameY="-49" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DEATH0025" x="425" y="523" width="416" height="464" frameX="-86" frameY="-49" frameWidth="539" frameHeight="513"/>
+	<SubTexture name="JON DOWN0000" x="846" y="523" width="349" height="414" frameX="0" frameY="-41" frameWidth="384" frameHeight="455"/>
+	<SubTexture name="JON DOWN0001" x="1200" y="523" width="366" height="438" frameX="-2" frameY="-9" frameWidth="384" frameHeight="455"/>
+	<SubTexture name="JON DOWN0002" x="1200" y="523" width="366" height="438" frameX="-2" frameY="-9" frameWidth="384" frameHeight="455"/>
+	<SubTexture name="JON DOWN0003" x="1571" y="523" width="374" height="441" frameX="-8" frameY="-2" frameWidth="384" frameHeight="455"/>
+	<SubTexture name="JON DOWN0004" x="1950" y="523" width="374" height="441" frameX="-8" frameY="-2" frameWidth="384" frameHeight="455"/>
+	<SubTexture name="JON DOWN0005" x="2329" y="523" width="375" height="443" frameX="-9" frameY="0" frameWidth="384" frameHeight="455"/>
+	<SubTexture name="JON DOWN0006" x="2329" y="523" width="375" height="443" frameX="-9" frameY="0" frameWidth="384" frameHeight="455"/>
+	<SubTexture name="JON IDLE0000" x="2709" y="523" width="376" height="433" frameX="0" frameY="-34" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0001" x="2709" y="523" width="376" height="433" frameX="0" frameY="-34" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0002" x="3090" y="523" width="366" height="442" frameX="-3" frameY="-31" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0003" x="3090" y="523" width="366" height="442" frameX="-3" frameY="-31" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0004" x="3461" y="523" width="368" height="468" frameX="-4" frameY="-12" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0005" x="3461" y="523" width="368" height="468" frameX="-4" frameY="-12" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0006" x="5" y="996" width="369" height="479" frameX="-4" frameY="-5" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0007" x="5" y="996" width="369" height="479" frameX="-4" frameY="-5" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0008" x="379" y="996" width="369" height="484" frameX="-4" frameY="-2" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0009" x="379" y="996" width="369" height="484" frameX="-4" frameY="-2" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0010" x="753" y="996" width="369" height="486" frameX="-4" frameY="-1" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0011" x="753" y="996" width="369" height="486" frameX="-4" frameY="-1" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0012" x="1127" y="996" width="369" height="487" frameX="-4" frameY="0" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON IDLE0013" x="1127" y="996" width="369" height="487" frameX="-4" frameY="0" frameWidth="376" frameHeight="487"/>
+	<SubTexture name="JON LEFT0000" x="1501" y="996" width="438" height="437" frameX="0" frameY="-2" frameWidth="438" frameHeight="458"/>
+	<SubTexture name="JON LEFT0001" x="1944" y="996" width="437" height="434" frameX="0" frameY="-10" frameWidth="438" frameHeight="458"/>
+	<SubTexture name="JON LEFT0002" x="1944" y="996" width="437" height="434" frameX="0" frameY="-10" frameWidth="438" frameHeight="458"/>
+	<SubTexture name="JON LEFT0003" x="2386" y="996" width="423" height="453" frameX="-12" frameY="-3" frameWidth="438" frameHeight="458"/>
+	<SubTexture name="JON LEFT0004" x="2814" y="996" width="421" height="456" frameX="-14" frameY="0" frameWidth="438" frameHeight="458"/>
+	<SubTexture name="JON LEFT0005" x="3240" y="996" width="416" height="458" frameX="-21" frameY="0" frameWidth="438" frameHeight="458"/>
+	<SubTexture name="JON LEFT0006" x="3240" y="996" width="416" height="458" frameX="-21" frameY="0" frameWidth="438" frameHeight="458"/>
+	<SubTexture name="JON MISS DOWN0000" x="3661" y="996" width="379" height="387" frameX="0" frameY="-28" frameWidth="379" frameHeight="415"/>
+	<SubTexture name="JON MISS DOWN0001" x="5" y="1488" width="337" height="415" frameX="-20" frameY="0" frameWidth="379" frameHeight="415"/>
+	<SubTexture name="JON MISS DOWN0002" x="5" y="1488" width="337" height="415" frameX="-20" frameY="0" frameWidth="379" frameHeight="415"/>
+	<SubTexture name="JON MISS DOWN0003" x="347" y="1488" width="349" height="408" frameX="-14" frameY="-7" frameWidth="379" frameHeight="415"/>
+	<SubTexture name="JON MISS DOWN0004" x="347" y="1488" width="349" height="408" frameX="-14" frameY="-7" frameWidth="379" frameHeight="415"/>
+	<SubTexture name="JON MISS LEFT0000" x="701" y="1488" width="443" height="402" frameX="0" frameY="0" frameWidth="461" frameHeight="402"/>
+	<SubTexture name="JON MISS LEFT0001" x="1149" y="1488" width="437" height="397" frameX="-24" frameY="-5" frameWidth="461" frameHeight="402"/>
+	<SubTexture name="JON MISS LEFT0002" x="1149" y="1488" width="437" height="397" frameX="-24" frameY="-5" frameWidth="461" frameHeight="402"/>
+	<SubTexture name="JON MISS LEFT0003" x="1591" y="1488" width="439" height="397" frameX="-18" frameY="-5" frameWidth="461" frameHeight="402"/>
+	<SubTexture name="JON MISS LEFT0004" x="1591" y="1488" width="439" height="397" frameX="-18" frameY="-5" frameWidth="461" frameHeight="402"/>
+	<SubTexture name="JON MISS RIGHT0000" x="2035" y="1488" width="366" height="420" frameX="-8" frameY="0" frameWidth="374" frameHeight="420"/>
+	<SubTexture name="JON MISS RIGHT0001" x="2406" y="1488" width="329" height="420" frameX="0" frameY="0" frameWidth="374" frameHeight="420"/>
+	<SubTexture name="JON MISS RIGHT0002" x="2406" y="1488" width="329" height="420" frameX="0" frameY="0" frameWidth="374" frameHeight="420"/>
+	<SubTexture name="JON MISS RIGHT0003" x="2740" y="1488" width="336" height="420" frameX="-2" frameY="0" frameWidth="374" frameHeight="420"/>
+	<SubTexture name="JON MISS RIGHT0004" x="2740" y="1488" width="336" height="420" frameX="-2" frameY="0" frameWidth="374" frameHeight="420"/>
+	<SubTexture name="JON MISS UP0000" x="3081" y="1488" width="381" height="481" frameX="-13" frameY="0" frameWidth="409" frameHeight="481"/>
+	<SubTexture name="JON MISS UP0001" x="3467" y="1488" width="409" height="449" frameX="0" frameY="-32" frameWidth="409" frameHeight="481"/>
+	<SubTexture name="JON MISS UP0002" x="3467" y="1488" width="409" height="449" frameX="0" frameY="-32" frameWidth="409" frameHeight="481"/>
+	<SubTexture name="JON MISS UP0003" x="5" y="1974" width="399" height="465" frameX="-4" frameY="-16" frameWidth="409" frameHeight="481"/>
+	<SubTexture name="JON MISS UP0004" x="5" y="1974" width="399" height="465" frameX="-4" frameY="-16" frameWidth="409" frameHeight="481"/>
+	<SubTexture name="JON RETRY CONFIRM0000" x="409" y="1974" width="392" height="484" frameX="-133" frameY="0" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0001" x="409" y="1974" width="392" height="484" frameX="-133" frameY="0" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0002" x="806" y="1974" width="578" height="467" frameX="-62" frameY="-18" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0003" x="806" y="1974" width="578" height="467" frameX="-62" frameY="-18" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0004" x="1389" y="1974" width="685" height="470" frameX="-18" frameY="-15" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0005" x="1389" y="1974" width="685" height="470" frameX="-18" frameY="-15" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0006" x="2079" y="1974" width="720" height="466" frameX="-4" frameY="-19" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0007" x="2079" y="1974" width="720" height="466" frameX="-4" frameY="-19" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0008" x="2804" y="1974" width="730" height="465" frameX="0" frameY="-20" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0009" x="3539" y="1974" width="416" height="465" frameX="-133" frameY="-20" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0010" x="5" y="2463" width="416" height="465" frameX="-133" frameY="-20" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0011" x="5" y="2463" width="416" height="465" frameX="-133" frameY="-20" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0012" x="5" y="2463" width="416" height="465" frameX="-133" frameY="-20" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY CONFIRM0013" x="5" y="2463" width="416" height="465" frameX="-133" frameY="-20" frameWidth="730" frameHeight="485"/>
+	<SubTexture name="JON RETRY LOOP0000" x="426" y="2463" width="420" height="466" frameX="-7" frameY="0" frameWidth="427" frameHeight="466"/>
+	<SubTexture name="JON RETRY LOOP0001" x="851" y="2463" width="415" height="458" frameX="0" frameY="-8" frameWidth="427" frameHeight="466"/>
+	<SubTexture name="JON RETRY LOOP0002" x="1271" y="2463" width="416" height="458" frameX="-7" frameY="-8" frameWidth="427" frameHeight="466"/>
+	<SubTexture name="JON RIGHT0000" x="1692" y="2463" width="336" height="467" frameX="-32" frameY="0" frameWidth="368" frameHeight="467"/>
+	<SubTexture name="JON RIGHT0001" x="2033" y="2463" width="355" height="464" frameX="-4" frameY="-3" frameWidth="368" frameHeight="467"/>
+	<SubTexture name="JON RIGHT0002" x="2033" y="2463" width="355" height="464" frameX="-4" frameY="-3" frameWidth="368" frameHeight="467"/>
+	<SubTexture name="JON RIGHT0003" x="2393" y="2463" width="354" height="463" frameX="-1" frameY="-4" frameWidth="368" frameHeight="467"/>
+	<SubTexture name="JON RIGHT0004" x="2752" y="2463" width="354" height="463" frameX="-1" frameY="-4" frameWidth="368" frameHeight="467"/>
+	<SubTexture name="JON RIGHT0005" x="3111" y="2463" width="354" height="464" frameX="0" frameY="-3" frameWidth="368" frameHeight="467"/>
+	<SubTexture name="JON RIGHT0006" x="3111" y="2463" width="354" height="464" frameX="0" frameY="-3" frameWidth="368" frameHeight="467"/>
+	<SubTexture name="JON UP0000" x="3470" y="2463" width="399" height="546" frameX="-2" frameY="0" frameWidth="410" frameHeight="546"/>
+	<SubTexture name="JON UP0001" x="5" y="3014" width="410" height="497" frameX="0" frameY="-22" frameWidth="410" frameHeight="546"/>
+	<SubTexture name="JON UP0002" x="5" y="3014" width="410" height="497" frameX="0" frameY="-22" frameWidth="410" frameHeight="546"/>
+	<SubTexture name="JON UP0003" x="420" y="3014" width="407" height="492" frameX="0" frameY="-27" frameWidth="410" frameHeight="546"/>
+	<SubTexture name="JON UP0004" x="832" y="3014" width="407" height="492" frameX="0" frameY="-27" frameWidth="410" frameHeight="546"/>
+	<SubTexture name="JON UP0005" x="1244" y="3014" width="405" height="491" frameX="-1" frameY="-28" frameWidth="410" frameHeight="546"/>
+	<SubTexture name="JON UP0006" x="1244" y="3014" width="405" height="491" frameX="-1" frameY="-28" frameWidth="410" frameHeight="546"/>
+</TextureAtlas>

@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "transition",
+			"name": "NERMALL CRUCIFICCION",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-105.67,
+				-130.67
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/NERMALL_CRUCIFICCION",
+	"position": [
+		-415.0,
+		-1400.0
+	],
+	"healthicon": "gorefield-nermal-godfield",
+	"flip_x": true,
+	"healthbar_colors": [
+		153,
+		153,
+		153
+	],
+	"camera_position": [
+		127.5,
+		-1547.5
+	],
+	"sing_duration": 2.818,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

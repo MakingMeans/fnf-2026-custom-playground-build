@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "GARFIELD JIPI0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "GARFIELD JIPI DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-12.0,
+				-186.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "GARFIELD JIPI LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				145.5,
+				-10.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "GARFIELD JIPI RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-88.5,
+				-3.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "GARFIELD JIPI UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				103.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/JIPPI",
+	"position": [
+		0.0,
+		-350.0
+	],
+	"healthicon": "gorefield-1-form-godfield",
+	"flip_x": false,
+	"healthbar_colors": [
+		212,
+		77,
+		41
+	],
+	"camera_position": [
+		158.0,
+		-334.0
+	],
+	"sing_duration": 2.091,
+	"scale": 1.5,
+	"vocals_file": ""
+}

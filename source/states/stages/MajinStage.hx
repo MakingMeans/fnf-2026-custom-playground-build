@@ -22,6 +22,7 @@ import substates.GameOverSubstate;
  *    pantalla con un sprite en el colorFlash final.
  * Ademas: la pantalla de inicio (StartScreen.lua, solo la primera vez: al reintentar no hay ni cuenta
  * atras), los splashes de endless al cambiar la skin de las notas y su game over (MajinGameOver).
+ * MazinStage (endless-jp, mismo mod) hereda todo esto.
  */
 @:access(states.PlayState)
 class MajinStage extends SonicStage
@@ -33,8 +34,14 @@ class MajinStage extends SonicStage
 	var filters:Map<ErrorHandledRuntimeShader, ShaderFilter>;
 	var flashValues:Map<String, Float>;
 	var flashTweens:Map<String, FlxTween>;
+	/** Saturacion de shine (1 = neutra). endless-jp la cambia con "mazinEvents saturation". */
+	var shineSaturation:Float;
 	var shadersOn:Bool;
 	var firstPlay:Bool;
+	/** Carpeta de la pantalla de inicio (circle.png y text.png). */
+	var startScreenPath:String;
+	/** Splashes que pone el evento changenoteSkin (NOTE_assets_ENDLESS); null = ese evento no los cambia. */
+	var skinSwapSplashes:Array<String>;
 
 	override function create()
 	{
@@ -49,13 +56,16 @@ class MajinStage extends SonicStage
 		filters = new Map();
 		flashValues = ['shine' => 0, 'chrom' => 0, 'bw' => 0, 'color' => 0];
 		flashTweens = new Map();
+		shineSaturation = 1;
 		shadersOn = ClientPrefs.data.shaders;
+		startScreenPath = 'endless-us/StartScreen';
+		skinSwapSplashes = ['noteSplashes-endless-us', 'noteSplashesHOLD-endless-us'];
 	}
 
 	override function createPost()
 	{
 		super.createPost();
-		SonicSplashes.precache('noteSplashes-endless-us', 'noteSplashesHOLD-endless-us');
+		if (skinSwapSplashes != null) SonicSplashes.precache(skinSwapSplashes[0], skinSwapSplashes[1]);
 		startScreen();
 		if (!shadersOn) return;
 
@@ -78,13 +88,16 @@ class MajinStage extends SonicStage
 		}
 	}
 
-	/** Pone cada filtro solo mientras hace algo (el "pruned" del mod); color va siempre. */
+	/**
+	 * Pone cada filtro solo mientras hace algo (el "pruned" del mod: alguno de sus valores no es el neutro);
+	 * color va siempre.
+	 */
 	function syncFilters()
 	{
 		if (!filters.exists(color)) return;
 		var list:Array<BitmapFilter> = [];
 		if (flashValues['chrom'] != 0) list.push(filters[chrom]);
-		if (flashValues['shine'] != 0) list.push(filters[shine]);
+		if (flashValues['shine'] != 0 || shineSaturation != 1) list.push(filters[shine]);
 		if (flashValues['bw'] != 0) list.push(filters[bw]);
 		list.push(filters[color]);
 		camGame.filters = list;
@@ -100,8 +113,8 @@ class MajinStage extends SonicStage
 		if (!firstPlay) return;
 
 		var black:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
-		var circle:FlxSprite = new FlxSprite(FlxG.width, 0).loadGraphic(Paths.image('endless-us/StartScreen/circle'));
-		var title:FlxSprite = new FlxSprite(-FlxG.width, 0).loadGraphic(Paths.image('endless-us/StartScreen/text'));
+		var circle:FlxSprite = new FlxSprite(FlxG.width, 0).loadGraphic(Paths.image('$startScreenPath/circle'));
+		var title:FlxSprite = new FlxSprite(-FlxG.width, 0).loadGraphic(Paths.image('$startScreenPath/text'));
 		var parts:Array<FlxSprite> = [black, circle, title];
 		for (part in parts)
 		{
@@ -128,8 +141,8 @@ class MajinStage extends SonicStage
 	{
 		super.eventCalled(eventName, value1, value2, flValue1, flValue2, strumTime);
 		// noteSplashGlobal.lua: con la skin de endless, sus splashes
-		if (eventName == 'changenoteSkin' && value1 == 'NOTE_assets_ENDLESS' && splashes != null)
-			splashes.changeSkin('noteSplashes-endless-us', 'noteSplashesHOLD-endless-us');
+		if (eventName == 'changenoteSkin' && value1 == 'NOTE_assets_ENDLESS' && splashes != null && skinSwapSplashes != null)
+			splashes.changeSkin(skinSwapSplashes[0], skinSwapSplashes[1]);
 
 		var key:String = switch (eventName)
 		{

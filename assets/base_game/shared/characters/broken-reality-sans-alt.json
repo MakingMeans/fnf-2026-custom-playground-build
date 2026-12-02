@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "ALTidle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "ALTdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				29.9,
+				-55.72
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "ALTleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				37.95,
+				-59.17
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "ALTright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				90.54,
+				-50.48
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "ALTup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				30.47,
+				-56.58
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/broken-reality/broken_reality_br_altsans",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "broken-reality-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		27,
+		16,
+		59
+	],
+	"camera_position": [
+		274.0,
+		311.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.15,
+	"vocals_file": ""
+}

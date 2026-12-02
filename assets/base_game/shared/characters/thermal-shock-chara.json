@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "US!Chara IDLE dance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-28.85,
+				-46.24
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "US!Chara DOWN Note",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				86.15,
+				-110.24
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "US!Chara LEFT Note",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				70.15,
+				-61.24
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "US!Chara RIGHT note",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-42.85,
+				-75.24
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "US!Chara UP Note",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-23.85,
+				-36.24
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/thermal-shock/thermal_chara_assets",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "thermal-shock-chara",
+	"flip_x": false,
+	"healthbar_colors": [
+		67,
+		184,
+		120
+	],
+	"camera_position": [
+		-107.5,
+		108.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.176471,
+	"vocals_file": ""
+}

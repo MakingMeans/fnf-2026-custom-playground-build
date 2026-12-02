@@ -8,7 +8,8 @@ import openfl.utils.AssetType;
  * esta rehecho con sus piezas (tools/ports/sonic_exe.py --pause): pixel art a x3, el panel negro con borde en
  * sierra (`separator`, 136x241 -> la altura de la pantalla) entra por la derecha con el titulo PAUSE, las
  * cuatro opciones, la raya bajo la elegida y el Sonic en miniatura de la cancion a su lado. Su musica y sus
- * sonidos de menu. Lo abren chaos y endless-us (SonicStage).
+ * sonidos de menu. Lo abren chaos, endless-us, endless-jp y found-you (SonicStage). El escenario puede pedir otro Sonic en
+ * miniatura (`mini`, p. ej. endless-jp-2 durante el anuncio de endless-jp); null = el de la cancion.
  */
 class SonicPauseSubState extends MusicBeatSubstate
 {
@@ -29,6 +30,14 @@ class SonicPauseSubState extends MusicBeatSubstate
 	var music:FlxSound;
 	var curSelected:Int = 0;
 	var leaving:Bool = false;
+	var miniName:String;
+
+	/** @param mini  nombre en sonic_exe/pause/mini/ (null = el de la cancion) */
+	public function new(?mini:String)
+	{
+		super();
+		miniName = mini;
+	}
 
 	override function create()
 	{
@@ -53,7 +62,7 @@ class SonicPauseSubState extends MusicBeatSubstate
 		for (i => item in ITEMS) options.push(pixelSprite(item, TEXT_X, FIRST_Y + i * STEP_Y));
 		underline = pixelSprite('selected', TEXT_X - 12, 0);
 
-		var miniKey:String = 'sonic_exe/pause/mini/' + PlayState.instance.songName;
+		var miniKey:String = 'sonic_exe/pause/mini/' + (miniName != null ? miniName : PlayState.instance.songName);
 		if (Paths.fileExists('images/$miniKey.png', IMAGE))
 		{
 			mini = new FlxSprite().loadGraphic(Paths.image(miniKey));

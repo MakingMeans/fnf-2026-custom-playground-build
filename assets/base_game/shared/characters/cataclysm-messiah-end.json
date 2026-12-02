@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "end",
+			"name": "NERMALL END",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/NERMALL_END",
+	"position": [
+		-149.0,
+		-870.0
+	],
+	"healthicon": "gorefield-nermal-godfield",
+	"flip_x": true,
+	"healthbar_colors": [
+		153,
+		153,
+		153
+	],
+	"camera_position": [
+		-80.5,
+		-1445.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

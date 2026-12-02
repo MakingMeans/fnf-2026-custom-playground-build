@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "dustswap_paps_idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "dustswap_paps_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-23.1,
+				-19.8
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "dustswap_paps_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-6.6,
+				33.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "dustswap_paps_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-9.9,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "dustswap_paps_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-33.0,
+				66.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/thermal-shock/homiecide_papyrus",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "thermal-shock-papyrus",
+	"flip_x": true,
+	"healthbar_colors": [
+		188,
+		56,
+		58
+	],
+	"camera_position": [
+		261.0,
+		211.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.1,
+	"vocals_file": ""
+}

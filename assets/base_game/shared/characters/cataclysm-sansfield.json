@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "SANS IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "SANSFIELD DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				99.0,
+				-47.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "SANSFIELD LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				108.0,
+				27.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "SANSFIELD RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-50.0,
+				34.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "SANSFIELD UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				90.0,
+				40.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/GOD_SANSFIELD_ASSETS",
+	"position": [
+		430.0,
+		-900.0
+	],
+	"healthicon": "gorefield-sansfield-god",
+	"flip_x": false,
+	"healthbar_colors": [
+		211,
+		225,
+		255
+	],
+	"camera_position": [
+		603.0,
+		-746.0
+	],
+	"sing_duration": 4.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

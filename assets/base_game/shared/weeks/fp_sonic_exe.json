@@ -1,0 +1,44 @@
+{
+	"songs": [
+		[
+			"Endless JP",
+			"endless-jp-mazin",
+			[
+				66,
+				113,
+				253
+			]
+		],
+		[
+			"Found You",
+			"found-you-normal",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"Prey",
+			"prey-furnace",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Vs Sonic.exe",
+	"weekBefore": "",
+	"weekName": "Vs Sonic.exe",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

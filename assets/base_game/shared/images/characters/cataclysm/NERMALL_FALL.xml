@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="NERMALL_FALL.png">
+	<SubTexture name="NERMALL DOWN0000" x="4" y="4" width="298" height="328" frameX="-2" frameY="0" frameWidth="314" frameHeight="328"/>
+	<SubTexture name="NERMALL DOWN0001" x="306" y="4" width="300" height="316" frameX="-1" frameY="-10" frameWidth="314" frameHeight="328"/>
+	<SubTexture name="NERMALL DOWN0002" x="610" y="4" width="312" height="306" frameX="0" frameY="-14" frameWidth="314" frameHeight="328"/>
+	<SubTexture name="NERMALL DOWN0003" x="926" y="4" width="314" height="305" frameX="-1" frameY="-14" frameWidth="315" frameHeight="328"/>
+	<SubTexture name="NERMALL FALL IDLE0000" x="1244" y="4" width="336" height="308" frameX="0" frameY="0" frameWidth="340" frameHeight="310"/>
+	<SubTexture name="NERMALL FALL IDLE0001" x="1583" y="4" width="338" height="304" frameX="-1" frameY="-6" frameWidth="340" frameHeight="310"/>
+	<SubTexture name="NERMALL FALL IDLE0002" x="1924" y="4" width="341" height="301" frameX="0" frameY="-2" frameWidth="341" frameHeight="310"/>
+	<SubTexture name="NERMALL FALL IDLE0003" x="2269" y="4" width="337" height="305" frameX="0" frameY="-5" frameWidth="340" frameHeight="310"/>
+	<SubTexture name="NERMALL LEFT0000" x="2609" y="4" width="333" height="318" frameX="0" frameY="0" frameWidth="338" frameHeight="324"/>
+	<SubTexture name="NERMALL LEFT0001" x="4" y="336" width="330" height="306" frameX="0" frameY="-10" frameWidth="338" frameHeight="324"/>
+	<SubTexture name="NERMALL LEFT0002" x="338" y="336" width="330" height="301" frameX="-8" frameY="-22" frameWidth="338" frameHeight="324"/>
+	<SubTexture name="NERMALL LEFT0003" x="671" y="336" width="327" height="303" frameX="-9" frameY="-21" frameWidth="338" frameHeight="324"/>
+	<SubTexture name="NERMALL MISS DOWN0000" x="1001" y="336" width="341" height="289" frameX="-85" frameY="-45" frameWidth="446" frameHeight="334"/>
+	<SubTexture name="NERMALL MISS DOWN0001" x="1346" y="336" width="319" height="334" frameX="-82" frameY="0" frameWidth="446" frameHeight="334"/>
+	<SubTexture name="NERMALL MISS DOWN0002" x="1669" y="336" width="387" height="334" frameX="-29" frameY="0" frameWidth="446" frameHeight="334"/>
+	<SubTexture name="NERMALL MISS DOWN0003" x="2060" y="336" width="442" height="328" frameX="-2" frameY="-5" frameWidth="446" frameHeight="334"/>
+	<SubTexture name="NERMALL MISS DOWN0004" x="2506" y="336" width="446" height="328" frameX="0" frameY="-5" frameWidth="446" frameHeight="334"/>
+	<SubTexture name="NERMALL MISS DOWN0005" x="4" y="674" width="298" height="328" frameX="-105" frameY="-5" frameWidth="446" frameHeight="334"/>
+	<SubTexture name="NERMALL MISS LEFT0000" x="306" y="674" width="304" height="333" frameX="-92" frameY="0" frameWidth="432" frameHeight="350"/>
+	<SubTexture name="NERMALL MISS LEFT0001" x="614" y="674" width="349" height="313" frameX="-82" frameY="-21" frameWidth="432" frameHeight="350"/>
+	<SubTexture name="NERMALL MISS LEFT0002" x="967" y="674" width="402" height="313" frameX="-30" frameY="-21" frameWidth="432" frameHeight="350"/>
+	<SubTexture name="NERMALL MISS LEFT0003" x="1372" y="674" width="424" height="321" frameX="-2" frameY="-16" frameWidth="432" frameHeight="350"/>
+	<SubTexture name="NERMALL MISS LEFT0004" x="1800" y="674" width="426" height="332" frameX="0" frameY="-16" frameWidth="432" frameHeight="350"/>
+	<SubTexture name="NERMALL MISS RIGHT0000" x="2230" y="674" width="331" height="296" frameX="-88" frameY="-32" frameWidth="446" frameHeight="328"/>
+	<SubTexture name="NERMALL MISS RIGHT0001" x="2565" y="674" width="313" height="327" frameX="-82" frameY="0" frameWidth="446" frameHeight="328"/>
+	<SubTexture name="NERMALL MISS RIGHT0002" x="4" y="1011" width="388" height="328" frameX="-29" frameY="0" frameWidth="446" frameHeight="328"/>
+	<SubTexture name="NERMALL MISS RIGHT0003" x="395" y="1011" width="443" height="324" frameX="-2" frameY="-4" frameWidth="446" frameHeight="328"/>
+	<SubTexture name="NERMALL MISS RIGHT0004" x="842" y="1011" width="446" height="324" frameX="0" frameY="-4" frameWidth="446" frameHeight="328"/>
+	<SubTexture name="NERMALL MISS UP0000" x="1292" y="1011" width="354" height="295" frameX="-64" frameY="0" frameWidth="446" frameHeight="336"/>
+	<SubTexture name="NERMALL MISS UP0001" x="1649" y="1011" width="316" height="335" frameX="-82" frameY="-1" frameWidth="446" frameHeight="336"/>
+	<SubTexture name="NERMALL MISS UP0002" x="1969" y="1011" width="387" height="335" frameX="-29" frameY="-1" frameWidth="446" frameHeight="336"/>
+	<SubTexture name="NERMALL MISS UP0003" x="2360" y="1011" width="443" height="331" frameX="-2" frameY="-1" frameWidth="446" frameHeight="336"/>
+	<SubTexture name="NERMALL MISS UP0004" x="4" y="1350" width="446" height="332" frameX="0" frameY="-1" frameWidth="446" frameHeight="336"/>
+	<SubTexture name="NERMALL RIGHT0000" x="454" y="1350" width="284" height="324" frameX="-22" frameY="0" frameWidth="309" frameHeight="333"/>
+	<SubTexture name="NERMALL RIGHT0001" x="742" y="1350" width="286" height="320" frameX="-22" frameY="-4" frameWidth="309" frameHeight="333"/>
+	<SubTexture name="NERMALL RIGHT0002" x="1032" y="1350" width="308" height="333" frameX="0" frameY="0" frameWidth="309" frameHeight="333"/>
+	<SubTexture name="NERMALL RIGHT0003" x="1343" y="1350" width="301" height="332" frameX="0" frameY="-1" frameWidth="309" frameHeight="333"/>
+	<SubTexture name="NERMALL UP0000" x="1648" y="1350" width="318" height="332" frameX="-1" frameY="0" frameWidth="348" frameHeight="332"/>
+	<SubTexture name="NERMALL UP0001" x="1970" y="1350" width="328" height="329" frameX="0" frameY="-2" frameWidth="348" frameHeight="332"/>
+	<SubTexture name="NERMALL UP0002" x="2302" y="1350" width="347" height="313" frameX="-1" frameY="-7" frameWidth="348" frameHeight="332"/>
+	<SubTexture name="NERMALL UP0003" x="2653" y="1350" width="328" height="314" frameX="-1" frameY="-6" frameWidth="348" frameHeight="332"/>
+</TextureAtlas>

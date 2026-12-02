@@ -11,6 +11,8 @@ import objects.HealthIcon;
  * "Score | Misses" (en botplay, "SUNKY IS PLAYING" con los colores del arcoiris).
  * Los tamanos y desplazamientos salen de data/<cancion>/healthProps.json, como en el mod.
  * Sustituye a la barra, los iconos, la puntuacion y el rotulo de botplay de Psych.
+ * Sin marco (frameImage null o ''): las canciones que no estan en la lista del script, como found-you (el
+ * mod pedia hud/hud_general, que no existe, y no se veia nada).
  */
 @:access(states.PlayState)
 class SonicHUD
@@ -21,6 +23,7 @@ class SonicHUD
 	/** hbHealth2: el color del rival, crece desde la izquierda. */
 	public var opponentFill:FlxSprite;
 	public var separator:FlxSprite;
+	/** El marco de la cancion; null = barra sin marco. */
 	public var frame:FlxSprite;
 	public var iconBF:HealthIcon;
 	public var iconOpp:HealthIcon;
@@ -48,7 +51,7 @@ class SonicHUD
 	var opponentBop:Float = 1.2;
 
 	/**
-	 * @param frameImage   el marco (imagen de 3118x564 que se reduce a 0.32x0.3)
+	 * @param frameImage   el marco (imagen de 3118x564 que se reduce a 0.32x0.3); null o '' = sin marco
 	 * @param frameX/Y     su posicion respecto al rectangulo negro (healthBarsBG del script)
 	 */
 	public function new(play:PlayState, frameImage:String, frameX:Float, frameY:Float)
@@ -69,9 +72,12 @@ class SonicHUD
 		opponentFill = new FlxSprite(bg.x + separatorWidth, y + gapSize).makeGraphic(1, innerHeight, FlxColor.WHITE);
 		separator = new FlxSprite(0, y + gapSize).makeGraphic(separatorWidth, innerHeight, FlxColor.WHITE);
 
-		frame = new FlxSprite(bg.x + frameOffset.x, bg.y + frameOffset.y).loadGraphic(Paths.image(frameImage));
-		frame.scale.set(0.32, 0.3);
-		frame.updateHitbox();
+		if (frameImage != null && frameImage.length > 0)
+		{
+			frame = new FlxSprite(bg.x + frameOffset.x, bg.y + frameOffset.y).loadGraphic(Paths.image(frameImage));
+			frame.scale.set(0.32, 0.3);
+			frame.updateHitbox();
+		}
 
 		iconBF = new HealthIcon(play.boyfriend.healthIcon, true);
 		iconBF.scale.set(playerScale, playerScale);
@@ -85,7 +91,10 @@ class SonicHUD
 		scoreText.screenCenter(X);
 		scoreText.x = Math.floor(scoreText.x + barOffset.x);
 
-		var parts:Array<FlxSprite> = [bg, playerFill, opponentFill, separator, frame, iconBF, iconOpp];
+		var parts:Array<FlxSprite> = [bg, playerFill, opponentFill, separator];
+		if (frame != null) parts.push(frame);
+		parts.push(iconBF);
+		parts.push(iconOpp);
 		if (!hideScore) parts.push(scoreText);
 		// detras de las notas y del resto del HUD de Psych (el script los metia detras de los personajes)
 		for (part in parts)
@@ -94,7 +103,8 @@ class SonicHUD
 			if (ClientPrefs.data.hideHud) part.visible = false;
 			play.insert(play.members.indexOf(play.comboGroup), part);
 		}
-		for (part in [bg, playerFill, opponentFill, separator, frame]) part.antialiasing = ClientPrefs.data.antialiasing;
+		for (part in [bg, playerFill, opponentFill, separator, frame])
+			if (part != null) part.antialiasing = ClientPrefs.data.antialiasing;
 
 		play.healthBar.visible = play.scoreTxt.visible = play.iconP1.visible = play.iconP2.visible = false;
 		play.botplayTxt.kill(); // el mod no lo tenia: su rotulo de botplay es la puntuacion
@@ -155,8 +165,11 @@ class SonicHUD
 		opponentFill.updateHitbox();
 		var room:Float = playerFill.width - separatorWidth;
 		separator.x = playerFill.x + FlxMath.bound(FlxMath.lerp(room, 0, Math.abs(lerpHealth / 2)), 0, room);
-		frame.setPosition(bg.x + frameOffset.x, bg.y + frameOffset.y);
-		frame.alpha = bg.alpha;
+		if (frame != null)
+		{
+			frame.setPosition(bg.x + frameOffset.x, bg.y + frameOffset.y);
+			frame.alpha = bg.alpha;
+		}
 
 		if (!hideScore)
 		{
@@ -193,6 +206,13 @@ class SonicHUD
 		iconBF.scale.set(playerScale * playerBop, playerScale * playerBop);
 		iconOpp.scale.set(opponentScale * opponentBop, opponentScale * opponentBop);
 	}
+
+	/**
+	 * Las piezas que los scripts del mod tocaban por su nombre (hbBG, hbHealth, hbHealth2, separatorHealth,
+	 * iconBF, iconOpp y exeScoreTxt), p. ej. para esconderlas o fundirlas. El marco sigue el alpha de bg solo.
+	 */
+	public function healthParts():Array<FlxSprite>
+		return [bg, playerFill, opponentFill, separator, iconBF, iconOpp, scoreText];
 
 	public function destroy()
 	{

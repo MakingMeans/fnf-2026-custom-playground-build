@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="cornered_bf_cornered_2.png">
+	<SubTexture name="down-at0000" x="10" y="10" width="488" height="380" frameX="-10" frameY="-23" frameWidth="498" frameHeight="403"/>
+	<SubTexture name="down-at0001" x="10" y="10" width="488" height="380" frameX="-10" frameY="-23" frameWidth="498" frameHeight="403"/>
+	<SubTexture name="down-at0002" x="512" y="10" width="479" height="393" frameX="-8" frameY="-7" frameWidth="498" frameHeight="403"/>
+	<SubTexture name="down-at0003" x="1005" y="10" width="482" height="400" frameX="0" frameY="0" frameWidth="498" frameHeight="403"/>
+	<SubTexture name="down-at0004" x="1005" y="10" width="482" height="400" frameX="0" frameY="0" frameWidth="498" frameHeight="403"/>
+	<SubTexture name="down-at0005" x="1005" y="10" width="482" height="400" frameX="0" frameY="0" frameWidth="498" frameHeight="403"/>
+	<SubTexture name="down-at0006" x="1005" y="10" width="482" height="400" frameX="0" frameY="0" frameWidth="498" frameHeight="403"/>
+	<SubTexture name="down-at0007" x="1005" y="10" width="482" height="400" frameX="0" frameY="0" frameWidth="498" frameHeight="403"/>
+	<SubTexture name="down-at0008" x="1005" y="10" width="482" height="400" frameX="0" frameY="0" frameWidth="498" frameHeight="403"/>
+	<SubTexture name="down-at0009" x="1005" y="10" width="482" height="400" frameX="0" frameY="0" frameWidth="498" frameHeight="403"/>
+	<SubTexture name="left-at0000" x="1501" y="10" width="665" height="488" frameX="-46" frameY="0" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="left-at0001" x="2180" y="10" width="706" height="474" frameX="0" frameY="-1" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="left-atoo0000" x="2900" y="10" width="388" height="766" frameX="-5" frameY="0" frameWidth="509" frameHeight="814"/>
+	<SubTexture name="left-atoo0001" x="2900" y="10" width="388" height="766" frameX="-5" frameY="0" frameWidth="509" frameHeight="814"/>
+	<SubTexture name="left-atoo0002" x="3302" y="10" width="450" height="745" frameX="-59" frameY="-1" frameWidth="509" frameHeight="814"/>
+	<SubTexture name="left-atoo0003" x="3302" y="10" width="450" height="745" frameX="-59" frameY="-1" frameWidth="509" frameHeight="814"/>
+	<SubTexture name="left-atoo0004" x="10" y="790" width="385" height="627" frameX="-80" frameY="-160" frameWidth="509" frameHeight="814"/>
+	<SubTexture name="left-atoo0005" x="409" y="790" width="434" height="651" frameX="0" frameY="-163" frameWidth="509" frameHeight="814"/>
+	<SubTexture name="left-atoo0006" x="409" y="790" width="434" height="651" frameX="0" frameY="-163" frameWidth="509" frameHeight="814"/>
+	<SubTexture name="left-atoo0007" x="409" y="790" width="434" height="651" frameX="0" frameY="-163" frameWidth="509" frameHeight="814"/>
+	<SubTexture name="left-atoo0008" x="409" y="790" width="434" height="651" frameX="0" frameY="-163" frameWidth="509" frameHeight="814"/>
+	<SubTexture name="left-atoo0009" x="409" y="790" width="434" height="651" frameX="0" frameY="-163" frameWidth="509" frameHeight="814"/>
+	<SubTexture name="right-at0000" x="857" y="790" width="522" height="478" frameX="-1" frameY="0" frameWidth="523" frameHeight="482"/>
+	<SubTexture name="right-at0001" x="857" y="790" width="522" height="478" frameX="-1" frameY="0" frameWidth="523" frameHeight="482"/>
+	<SubTexture name="right-at0002" x="1393" y="790" width="506" height="479" frameX="-2" frameY="-3" frameWidth="523" frameHeight="482"/>
+	<SubTexture name="right-at0003" x="1393" y="790" width="506" height="479" frameX="-2" frameY="-3" frameWidth="523" frameHeight="482"/>
+	<SubTexture name="right-at0004" x="1913" y="790" width="497" height="474" frameX="0" frameY="-8" frameWidth="523" frameHeight="482"/>
+	<SubTexture name="right-at0005" x="1913" y="790" width="497" height="474" frameX="0" frameY="-8" frameWidth="523" frameHeight="482"/>
+	<SubTexture name="right-at0006" x="1913" y="790" width="497" height="474" frameX="0" frameY="-8" frameWidth="523" frameHeight="482"/>
+	<SubTexture name="right-at0007" x="1913" y="790" width="497" height="474" frameX="0" frameY="-8" frameWidth="523" frameHeight="482"/>
+	<SubTexture name="right-at0008" x="1913" y="790" width="497" height="474" frameX="0" frameY="-8" frameWidth="523" frameHeight="482"/>
+	<SubTexture name="right-at0009" x="1913" y="790" width="497" height="474" frameX="0" frameY="-8" frameWidth="523" frameHeight="482"/>
+	<SubTexture name="right-atoo0000" x="2424" y="790" width="522" height="478" frameX="0" frameY="-11" frameWidth="522" frameHeight="499"/>
+	<SubTexture name="right-atoo0001" x="2424" y="790" width="522" height="478" frameX="0" frameY="-11" frameWidth="522" frameHeight="499"/>
+	<SubTexture name="right-atoo0002" x="2960" y="790" width="506" height="479" frameX="-1" frameY="-14" frameWidth="522" frameHeight="499"/>
+	<SubTexture name="right-atoo0003" x="2960" y="790" width="506" height="479" frameX="-1" frameY="-14" frameWidth="522" frameHeight="499"/>
+	<SubTexture name="right-atoo0004" x="3480" y="790" width="474" height="499" frameX="-9" frameY="0" frameWidth="522" frameHeight="499"/>
+	<SubTexture name="right-atoo0005" x="3480" y="790" width="474" height="499" frameX="-9" frameY="0" frameWidth="522" frameHeight="499"/>
+	<SubTexture name="right-atoo0006" x="3480" y="790" width="474" height="499" frameX="-9" frameY="0" frameWidth="522" frameHeight="499"/>
+	<SubTexture name="right-atoo0007" x="3480" y="790" width="474" height="499" frameX="-9" frameY="0" frameWidth="522" frameHeight="499"/>
+	<SubTexture name="right-atoo0008" x="3480" y="790" width="474" height="499" frameX="-9" frameY="0" frameWidth="522" frameHeight="499"/>
+	<SubTexture name="right-atoo0009" x="3480" y="790" width="474" height="499" frameX="-9" frameY="0" frameWidth="522" frameHeight="499"/>
+</TextureAtlas>

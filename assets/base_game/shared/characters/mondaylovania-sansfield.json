@@ -1,0 +1,156 @@
+{
+	"animations": [
+		{
+			"anim": "guitar",
+			"name": "SANS GUITAR AP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				99.0,
+				164.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "SANS IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "idle-alt",
+			"name": "SANSFIELD GUITAR IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-6.0,
+				38.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "SANSFIELD DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				99.0,
+				-47.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "SANSFIELD GUITAR DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				130.0,
+				-80.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "SANSFIELD LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				108.0,
+				27.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "SANSFIELD GUITAR LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				60.0,
+				11.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "SANSFIELD RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-50.0,
+				34.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "SANSFIELD GUITAR RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				120.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "SANSFIELD UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				90.0,
+				40.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "SANSFIELD GUITAR UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				220.0,
+				80.0
+			]
+		},
+		{
+			"anim": "zzz",
+			"name": "SANSFIELD ZZZ",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				60.0,
+				-250.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/mondaylovania/sansfield-black",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "gorefield-sansfield",
+	"flip_x": false,
+	"healthbar_colors": [
+		211,
+		225,
+		255
+	],
+	"camera_position": [
+		204.0,
+		176.5
+	],
+	"sing_duration": 4.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "GOD CAT IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "GOD CAT DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				75.0,
+				-176.25
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "GOD CAT LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				7.5,
+				75.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "GOD CAT RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-22.5,
+				12.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "GOD CAT UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-217.5,
+				352.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/GOD_CAT",
+	"position": [
+		-710.0,
+		-520.0
+	],
+	"healthicon": "gorefield-lb-gorefield-god",
+	"flip_x": false,
+	"healthbar_colors": [
+		52,
+		103,
+		86
+	],
+	"camera_position": [
+		-53.5,
+		-233.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.5,
+	"vocals_file": ""
+}

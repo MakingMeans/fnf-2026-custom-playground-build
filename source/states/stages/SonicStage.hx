@@ -6,6 +6,7 @@ import psychlua.LuaUtils;
 import states.stages.objects.SonicHUD;
 import states.stages.objects.SonicLyrics;
 import states.stages.objects.SonicSplashes;
+import states.stages.objects.SonicSplashes.SonicSplashStyle;
 
 /**
  * Lo comun de las canciones de Vs Sonic.exe (carpeta sanic: un Psych 1.0.4 modificado y compilado).
@@ -20,7 +21,12 @@ import states.stages.objects.SonicSplashes;
  *  - HealthStuff.lua: cada nota (no sostenida) del rival quita vida mientras quede el doble de ese
  *    dano; "Change Health Damage" lo cambia (por defecto 0.007).
  *  - customHealthBar.lua (SonicHUD), "Normal Lyrics" (SonicLyrics) y noteSplashGlobal.lua
- *    (SonicSplashes). Cada cancion elige su marco de la barra con hudFrame/hudFrameOffset. * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
+ *    (SonicSplashes). Cada cancion elige su marco de la barra con hudFrame/hudFrameOffset ('' = barra
+ *    sin marco, null = sin barra del mod) y sus splashes con splashSkin/splashHoldSkin (estilo normal)
+ *    o con splashStyle (otro estilo, p. ej. SonicSplashes.blood()).
+ *  - custom_events/Flash.lua (global del mod): v1 = "color, segundos", v2 = camara (game, camHUD...).
+ *  - Su menu de pausa (SonicPauseSubState), con el Sonic en miniatura de pauseMini (null = el de la cancion).
+ * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 @:access(states.PlayState)
 @:access(backend.MusicBeatState)
@@ -33,9 +39,16 @@ class SonicStage extends BaseStage
 	var hud:SonicHUD;
 	var lyrics:SonicLyrics;
 	var splashes:SonicSplashes;
-	/** Marco de la barra de vida (hud/hud_<...> del mod) y su posicion respecto a ella. */
+	/** Marco de la barra de vida (hud/hud_<...> del mod) y su posicion respecto a ella; '' = sin marco. */
 	var hudFrame:String;
 	var hudFrameOffset:FlxPoint;
+	/** Texturas de los splashes (sonic_exe/splashes/<splashSkin> y holds/<splashHoldSkin>). */
+	var splashSkin:String;
+	var splashHoldSkin:String;
+	/** Otro estilo de splashes (null = el normal con splashSkin y splashHoldSkin). */
+	var splashStyle:SonicSplashStyle;
+	/** Sonic en miniatura de la pausa (sonic_exe/pause/mini/<pauseMini>); null = el de la cancion. */
+	var pauseMini:String;
 
 	// GameplayCamera
 	var bfCam:FlxPoint;
@@ -70,6 +83,10 @@ class SonicStage extends BaseStage
 		hasCameraSettings = false;
 		hudFrame = null;
 		hudFrameOffset = FlxPoint.get(-190, -75);
+		splashSkin = 'noteSplashes';
+		splashHoldSkin = 'noteSplashesHOLD';
+		splashStyle = null;
+		pauseMini = null;
 		loadCameraSettings();
 	}
 
@@ -101,9 +118,9 @@ class SonicStage extends BaseStage
 	override function createPost()
 	{
 		if (hudFrame != null) hud = new SonicHUD(play, hudFrame, hudFrameOffset.x, hudFrameOffset.y);
-		play.pauseMenuFactory = function() return new substates.SonicPauseSubState();
+		play.pauseMenuFactory = function() return new substates.SonicPauseSubState(pauseMini);
 		lyrics = new SonicLyrics(play);
-		splashes = new SonicSplashes(play, 'noteSplashes', 'noteSplashesHOLD');
+		splashes = new SonicSplashes(play, splashSkin, splashHoldSkin, splashStyle);
 
 		// camFollow ya existe aqui (no en create): desde ahora la camara la lleva esta clase
 		if (!hasCameraSettings) return;
@@ -228,6 +245,15 @@ class SonicStage extends BaseStage
 			case 'Change Health Damage':
 				var value:Float = Std.parseFloat(value1);
 				if (!Math.isNaN(value)) healthDamage = value;
+
+			case 'Flash':
+				// Flash.lua: cameraFlash(v2 o 'game', color, segundos, true), solo con destellos activados
+				if (!ClientPrefs.data.flashing) return;
+				var parts:Array<String> = value1.replace(' ', '').split(',');
+				var color:String = parts[0].length > 0 ? parts[0] : 'FFFFFF';
+				var time:Float = parts.length > 1 ? Std.parseFloat(parts[1]) : 1;
+				if (Math.isNaN(time)) time = 1;
+				LuaUtils.cameraFromString(value2.trim().length > 0 ? value2.trim() : 'game').flash(CoolUtil.colorFromString(color), time, null, true);
 		}
 	}
 

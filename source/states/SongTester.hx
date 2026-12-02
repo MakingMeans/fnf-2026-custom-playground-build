@@ -43,6 +43,7 @@ class SongTester extends FlxBasic
 	var pauseTime:Float = -1;
 	var expAt:Float = -1; // -exp: ms de cancion en que se ensena la pantalla de EXP ganada (sin sumar EXP; se captura y se acaba)
 	var expTime:Float = -1;
+	var presses:Array<{time:Float, key:String}> = []; // -press "dodge@12.5,dodge@40": acciones pulsadas por codigo
 	var taken:Array<String> = [];
 	var log:Array<String> = [];
 	var started:Bool = false;
@@ -54,6 +55,22 @@ class SongTester extends FlxBasic
 	var frames:Int = 0;
 	var frameTime:Float = 0;
 	var worstFrame:Float = 0;
+	// FPS reales por segundo de reloj (haxe.Timer.stamp): el elapsed de flixel no siempre refleja los bajones
+	var secStart:Float = -1;
+	var secFrames:Int = 0;
+	var worstSecond:Int = 9999;
+	var worstSecondAt:Float = 0;
+	var slowSeconds:Int = 0;
+	// saltos de camara: fotogramas en que camGame se mueve de golpe (> CAM_JUMP px) en vez de deslizarse
+	var lastScrollX:Float = Math.NaN;
+	var lastScrollY:Float = Math.NaN;
+	var camJumps:Int = 0;
+	var camJumpTimes:Array<String> = [];
+	static inline final CAM_JUMP:Float = 30;
+	// -animlog 2,4: apunta cada fotograma la animacion y el fotograma de BF y del rival entre esos segundos (anim_log.txt)
+	var animLogFrom:Float = -1;
+	var animLogTo:Float = -1;
+	var animLog:Array<String> = [];
 
 	static inline final TIMEOUT:Float = 900; // s de reloj
 
@@ -66,6 +83,8 @@ class SongTester extends FlxBasic
 		// -noshaders: la captura (BitmapData.draw del escenario) no dibuja las camaras con un filtro
 		// de shader, que salen en negro; asi se ve el escenario y los personajes
 		if (args.contains('-noshaders')) ClientPrefs.data.shaders = false;
+		// -downscroll: prueba con las flechas abajo (no se guarda: solo esta partida)
+		if (args.contains('-downscroll')) ClientPrefs.data.downScroll = true;
 
 		var tester:SongTester = new SongTester(song);
 		readTimes(args, '-shots', tester.shots);
@@ -92,6 +111,26 @@ class SongTester extends FlxBasic
 		times = [];
 		readTimes(args, '-exp', times);
 		if (times.length > 0) tester.expAt = times[0];
+		// -press "dodge@12.5,dodge@40": en esos segundos de cancion la accion cuenta como pulsada un fotograma
+		// (Controls.testPresses; sin teclas simuladas). Para probar bombas, esquives, saltos...
+		var animIndex:Int = args.indexOf('-animlog');
+		if (animIndex > -1 && animIndex + 1 < args.length)
+		{
+			var bits:Array<String> = args[animIndex + 1].split(',');
+			tester.animLogFrom = Std.parseFloat(bits[0]) * 1000;
+			tester.animLogTo = Std.parseFloat(bits[bits.length - 1]) * 1000;
+		}
+		var pressIndex:Int = args.indexOf('-press');
+		if (pressIndex > -1 && pressIndex + 1 < args.length)
+		{
+			for (part in args[pressIndex + 1].split(','))
+			{
+				var bits:Array<String> = part.trim().split('@');
+				var seconds:Float = bits.length == 2 ? Std.parseFloat(bits[1]) : Math.NaN;
+				if (!Math.isNaN(seconds)) tester.presses.push({time: seconds * 1000, key: bits[0].trim()});
+			}
+			tester.presses.sort((a, b) -> a.time < b.time ? -1 : (a.time > b.time ? 1 : 0));
+		}
 		FlxG.plugins.addPlugin(tester);
 	}
 
@@ -122,6 +161,16 @@ class SongTester extends FlxBasic
 		if (FlxG.debugger.visible) FlxG.debugger.visible = false;
 
 		wallTime += elapsed;
+
+		// -press: la pulsacion dura un fotograma
+		if (Controls.testPresses.length > 0) Controls.testPresses = [];
+		if (presses.length > 0 && Std.isOfType(FlxG.state, PlayState) && PlayState.instance != null && PlayState.instance.startedCountdown)
+			while (presses.length > 0 && Conductor.songPosition >= presses[0].time)
+			{
+				var press = presses.shift();
+				Controls.testPresses.push(press.key);
+				log.push('PRESS ${press.key} a ${Math.round(Conductor.songPosition) / 1000}s');
+			}
 		if (wallTime > TIMEOUT)
 		{
 			log.push('TIMEOUT: la cancion no termino en ${TIMEOUT}s');
@@ -246,6 +295,46 @@ class SongTester extends FlxBasic
 			frames++;
 			frameTime += elapsed;
 			if (elapsed > worstFrame) worstFrame = elapsed;
+			var now:Float = haxe.Timer.stamp();
+			if (secStart < 0) secStart = now;
+			secFrames++;
+			if (animLogFrom >= 0 && lastPos >= animLogFrom && lastPos <= animLogTo)
+			{
+				inline function describe(char:objects.Character):String
+				{
+					if (char == null || char.isAnimationNull()) return '-';
+					var frame:Int = @:privateAccess (char.isAnimateAtlas ? char.atlas.anim.curFrame : char.animation.curAnim.curFrame);
+					return char.getAnimationName() + '#' + frame;
+				}
+				animLog.push('${Math.round(lastPos)} ms (pulso ${Math.floor(lastPos / Conductor.crochet * 100) / 100}): bf ${describe(play.boyfriend)} | rival ${describe(play.dad)}'
+					+ ' | cam ${Math.round(FlxG.camera.scroll.x + FlxG.camera.width / 2)},${Math.round(FlxG.camera.scroll.y + FlxG.camera.height / 2)}'
+					+ ' -> ${Math.round(play.camFollow.x)},${Math.round(play.camFollow.y)}'
+					+ ' [target ${FlxG.camera.target != null} lerp ${Math.round(FlxG.camera.followLerp * 1000) / 1000} cut ${play.inCutscene} freeze ${play.freezeCamera} speed ${play.cameraSpeed} camGame ${FlxG.camera == play.camGame}]');
+			}
+			var cam:flixel.FlxCamera = FlxG.camera;
+			if (!Math.isNaN(lastScrollX))
+			{
+				var jump:Float = Math.sqrt(Math.pow(cam.scroll.x - lastScrollX, 2) + Math.pow(cam.scroll.y - lastScrollY, 2));
+				if (jump > CAM_JUMP)
+				{
+					camJumps++;
+					if (camJumpTimes.length < 12) camJumpTimes.push('${Math.round(lastPos / 100) / 10}s (${Math.round(jump)} px)');
+				}
+			}
+			lastScrollX = cam.scroll.x;
+			lastScrollY = cam.scroll.y;
+			if (now - secStart >= 1)
+			{
+				var fps:Int = Math.round(secFrames / (now - secStart));
+				if (fps < worstSecond)
+				{
+					worstSecond = fps;
+					worstSecondAt = lastPos / 1000;
+				}
+				if (fps < 60) slowSeconds++;
+				secStart = now;
+				secFrames = 0;
+			}
 		}
 
 		while (shots.length > 0 && lastPos >= shots[0])
@@ -316,6 +405,8 @@ class SongTester extends FlxBasic
 
 	function finish()
 	{
+		if (animLog.length > 0) File.saveContent('anim_log.txt', animLog.join('
+'));
 		if (finished) return;
 		finished = true;
 
@@ -323,6 +414,9 @@ class SongTester extends FlxBasic
 		if (play != null) log.push('Final: segundo ${Math.round(lastPos / 100) / 10}, puntos ${play.songScore}, fallos ${play.songMisses}, vida ${Math.round(play.health * 100) / 100}');
 		if (frames > 0)
 			log.push('Rendimiento: ${Math.round(frames / frameTime)} FPS de media, peor fotograma ${Math.round(worstFrame * 1000)} ms');
+			if (worstSecond < 9999)
+				log.push('FPS reales: peor segundo $worstSecond FPS (cancion ${Math.round(worstSecondAt * 10) / 10}s), $slowSeconds segundos por debajo de 60');
+			log.push('Saltos de camara (> ${CAM_JUMP} px en un fotograma): $camJumps' + (camJumpTimes.length > 0 ? ' -> ' + camJumpTimes.join(', ') : ''));
 		if (shots.length > 0) log.push('Capturas sin hacer (la cancion acabo antes): ${shots.length}');
 
 		File.saveContent('song_test.txt', log.join('\n') + '\n');

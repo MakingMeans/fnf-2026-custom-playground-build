@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.34,
+				-80.73
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				284.98,
+				-119.72
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				47.84,
+				-53.82
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-22.42,
+				354.78
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/broken-reality/broken_reality_ghostpap_br",
+	"position": [
+		200.0,
+		40.0
+	],
+	"healthicon": "broken-reality-phantom-paps",
+	"flip_x": true,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"camera_position": [
+		218.0,
+		252.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.4949999999999999,
+	"vocals_file": ""
+}

@@ -85,8 +85,15 @@ class Controls
 	//Gamepad & Keyboard stuff
 	public var keyboardBinds:Map<String, Array<FlxKey>>;
 	public var gamepadBinds:Map<String, Array<FlxGamepadInputID>>;
+	/**
+	 * Pruebas automaticas (SongTester -press): acciones que cuentan como recien pulsadas en este fotograma. No son
+	 * teclas simuladas (no salen del juego ni llegan a otras ventanas): solo las ve justPressed/pressed.
+	 */
+	public static var testPresses:Array<String> = [];
+
 	public function justPressed(key:String)
 	{
+		if (testPresses.length > 0 && testPresses.contains(key)) return true;
 		var result:Bool = (FlxG.keys.anyJustPressed(keyboardBinds[key]) == true);
 		if(result) controllerMode = false;
 
@@ -95,6 +102,7 @@ class Controls
 
 	public function pressed(key:String)
 	{
+		if (testPresses.length > 0 && testPresses.contains(key)) return true;
 		var result:Bool = (FlxG.keys.anyPressed(keyboardBinds[key]) == true);
 		if(result) controllerMode = false;
 

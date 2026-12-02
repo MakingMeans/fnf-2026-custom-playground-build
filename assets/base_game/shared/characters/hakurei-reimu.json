@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Reimu_Idle",
+			"fps": 50,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				117.03,
+				149.15
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Reimu_Down",
+			"fps": 50,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				117.03,
+				156.35
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Reimu_Left",
+			"fps": 50,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				136.23,
+				149.15
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Reimu_Right",
+			"fps": 50,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				124.23,
+				153.95
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Reimu_Up",
+			"fps": 50,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				117.03,
+				221.15
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/hakurei-ii/ReimuQuartAnimated",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "hakurei-reimu",
+	"flip_x": true,
+	"healthbar_colors": [
+		255,
+		45,
+		184
+	],
+	"camera_position": [
+		326.5,
+		405.0
+	],
+	"sing_duration": 3.636,
+	"scale": 0.625,
+	"vocals_file": ""
+}

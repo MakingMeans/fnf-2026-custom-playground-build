@@ -1,0 +1,87 @@
+{
+	"title": "perseveRance",
+	"subtitle": "* by Chezzar/pause(0.5)/\n* ft. Mar Mar",
+	"color": "#FFFFFF",
+	"stageZoom": 0.6,
+	"lineZooms": {
+		"0": -1,
+		"1": 0.65,
+		"2": -1
+	},
+	"linePoints": {},
+	"skins": {
+		"health": "snowdin",
+		"time": "snowdin",
+		"notes": "default",
+		"splash": null
+	},
+	"strumRatios": {
+		"0": 0.25,
+		"1": 0.75,
+		"2": 0.25
+	},
+	"pause": {
+		"character": "perseverance",
+		"x": 0,
+		"y": 0,
+		"stats": "* SANS 31 ATK 26 DEF\n* He is not ready yet.\n* Something is familiar about him.",
+		"isMonster": false
+	},
+	"gameOver": {
+		"isMonster": false,
+		"quote": "BOYFRIEND, stay DETERMINED!",
+		"voice": "gf",
+		"music": "perseverance/gameover",
+		"retry": "perseverance/gameover-retry"
+	},
+	"events": [
+		"Add Camera Zoom",
+		"BPM Change",
+		"Bloom Effect",
+		"Camera Flash",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Change Char Anim Suffix",
+		"Change Character",
+		"Change Character Offset",
+		"Change Scroll Speed",
+		"Change Stage Zoom",
+		"Change Strum Skin",
+		"Character Ecco",
+		"Cinematic Bars",
+		"HScript Call",
+		"Idle Cam Movement",
+		"Lyrics",
+		"Play Animation",
+		"Saturation Effect",
+		"Screen Coverer",
+		"Screen Vignette"
+	],
+	"videos": {},
+	"extraLines": {
+		"2": {
+			"gf": true
+		}
+	},
+	"camOffsets": {
+		"perseverance-sans": [
+			200.0,
+			-10.0
+		],
+		"perseverance-sans-pixel": [
+			-110.0,
+			70.0
+		],
+		"perseverance-bf": [
+			-180.0,
+			-40.0
+		],
+		"perseverance-gf": [
+			0.0,
+			0.0
+		]
+	},
+	"iconOffsets": {},
+	"textures": {},
+	"songLength": 248804
+}

@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"anim": "euro",
+			"name": "euro",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				47.5,
+				172.5
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "bf_idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "bf_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-3.75,
+				-47.5
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "bf_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				131.25,
+				-67.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "bf_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-165.0,
+				-32.5
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "bf_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.5,
+				86.25
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/broken-reality/broken_reality_br_soul_bf",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "broken-reality-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		45,
+		50,
+		129
+	],
+	"camera_position": [
+		342.0,
+		242.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.25,
+	"vocals_file": ""
+}

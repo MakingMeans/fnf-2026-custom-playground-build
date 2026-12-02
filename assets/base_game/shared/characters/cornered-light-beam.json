@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "UndyneStarEYE",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cornered/cornered_lightbeameye",
+	"position": [
+		-181.0,
+		-260.0
+	],
+	"healthicon": "cornered-genocides-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		255,
+		255
+	],
+	"camera_position": [
+		333.0,
+		116.5
+	],
+	"sing_duration": 2.727,
+	"scale": 1.35,
+	"vocals_file": ""
+}

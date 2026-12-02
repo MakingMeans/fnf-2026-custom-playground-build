@@ -1,0 +1,18 @@
+{
+	"directory": "",
+	"stageUI": "",
+	"defaultZoom": 0.7,
+	"hide_girlfriend": true,
+	"boyfriend": [
+		1500,
+		525
+	],
+	"opponent": [
+		500,
+		610
+	],
+	"girlfriend": [
+		0,
+		0
+	]
+}

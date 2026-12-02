@@ -1,0 +1,57 @@
+{
+	"animations": [
+		{
+			"anim": "deathConfirm",
+			"name": "GOD DEATH CONFIRM",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				92.0,
+				-36.0
+			]
+		},
+		{
+			"anim": "deathLoop",
+			"name": "GOD DEATH LOOP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-0.0,
+				-35.0
+			]
+		},
+		{
+			"anim": "firstDeath",
+			"name": "GOD DEATH0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/GOD_DEATH",
+	"position": [
+		80.0,
+		540.0
+	],
+	"healthicon": "face",
+	"flip_x": true,
+	"healthbar_colors": [
+		90,
+		80,
+		211
+	],
+	"camera_position": [
+		558.5,
+		82.0
+	],
+	"sing_duration": 1.364,
+	"scale": 1.0,
+	"vocals_file": ""
+}

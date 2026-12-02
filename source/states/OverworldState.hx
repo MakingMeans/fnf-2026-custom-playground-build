@@ -283,11 +283,29 @@ class OverworldState extends MusicBeatState
 			if (spr != null) put(spr, overlayNodes.contains(spr) ? OVERLAY_KEY : spr.y + spr.height + NODE_BIAS);
 		if (player != null)
 		{
+			// BF va siempre por encima de los nodos, caminos y puntitos que toca (17/11/2026: al llegar a un nodo
+			// subiendo o bajando se veia un instante por debajo, porque solo se subia con su centro ya dentro)
 			var feet:Float = player.y + player.height;
-			for (spr in nodesGroup.members)
-				if (spr != null && spr.visible && keys.exists(spr) && playerX >= spr.x && playerX < spr.x + spr.width
-					&& playerY >= spr.y && playerY < spr.y + spr.height)
+			var left:Float = player.x;
+			var right:Float = player.x + player.width;
+			var top:Float = player.y;
+			var bottom:Float = player.y + player.height;
+			inline function raiseOver(spr:FlxSprite)
+			{
+				if (spr != null && spr.exists && spr.visible && keys.exists(spr) && spr.x < right && spr.x + spr.width > left
+					&& spr.y < bottom && spr.y + spr.height > top)
 					feet = Math.max(feet, keys.get(spr) + 0.5);
+			}
+			for (spr in nodesGroup.members)
+			{
+				if (spr == null) continue;
+				if (!overlayNodes.contains(spr)) raiseOver(spr);
+				// el vacio de la tienda va encima de todo lo ordenado: BF solo por encima de el si esta en el
+				else if (spr.visible && playerX >= spr.x && playerX < spr.x + spr.width && playerY >= spr.y && playerY < spr.y + spr.height)
+					feet = Math.max(feet, OVERLAY_KEY + 0.5);
+			}
+			for (spr in roadsGroup.members) raiseOver(spr);
+			for (spr in dotsGroup.members) raiseOver(spr);
 			put(player, feet);
 		}
 		haxe.ds.ArraySort.sort(items, function(a:FlxSprite, b:FlxSprite):Int
@@ -745,12 +763,31 @@ class OverworldState extends MusicBeatState
 	public static inline final STAND_ON_RAISE:Float = 3;
 
 	/**
+	 * Imagenes compuestas en las que el nodo (los pies de BF) no va en el centro del dibujo: el punto del fotograma
+	 * que se pone en el nodo (17/11/2026, tools/build_node_sprites.py). La torre de castillo de SMW lleva el sitio
+	 * de su cartel a los dos lados (52x32, torre en x 18..34, se ve de y 8 a 32): BF en el medio de la torre y
+	 * STAND_ON_RAISE mas arriba, como las demas. El castillo de Bowser (72x64): BF al pie de la escalera.
+	 */
+	public static final NODE_ANCHORS:Map<String, Array<Float>> = [
+		'overworld/nodes/smw_castle' => [26, 20 + STAND_ON_RAISE],
+		'overworld/nodes/smw_bowser_castle' => [32, 56],
+	];
+
+	/**
 	 * Pone el sprite de un nodo en su sitio: centrado en el nodo. Las tuberias, castillos y estrellas (BF se
 	 * pone encima, como en SMW) van con su cuerpo, sin la sombra negra de la derecha, centrado bajo BF y
 	 * STAND_ON_RAISE px mas arriba (15/11/2026, a peticion del usuario). Lo usan el juego y el editor.
 	 */
 	public static function placeNodeSprite(spr:FlxSprite, node:OverworldNodeFile)
 	{
+		var anchor:Array<Float> = node.image != null ? NODE_ANCHORS.get(node.image) : null;
+		if (anchor != null && spr.frameWidth > 0)
+		{
+			var sx:Float = spr.width / spr.frameWidth;
+			var sy:Float = spr.height / spr.frameHeight;
+			spr.setPosition(node.x - anchor[0] * sx, node.y - anchor[1] * sy);
+			return;
+		}
 		var x:Float = node.x - spr.width * 0.5;
 		var y:Float = node.y - spr.height * 0.5;
 		if (isStandOnImage(node.image))

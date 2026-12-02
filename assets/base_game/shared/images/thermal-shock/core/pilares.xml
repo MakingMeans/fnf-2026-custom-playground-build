@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="pilares.png">
+	<SubTexture name="second_layer0000" x="1" y="1484" width="1736" height="1080" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080"/>
+	<SubTexture name="second_layer0001" x="1" y="1484" width="1736" height="1080" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080"/>
+	<SubTexture name="second_layer0002" x="1" y="1" width="809" height="1480" frameX="-220" frameY="0" frameWidth="1920" frameHeight="1080" rotated="true"/>
+	<SubTexture name="second_layer0003" x="1" y="1" width="809" height="1480" frameX="-220" frameY="0" frameWidth="1920" frameHeight="1080" rotated="true"/>
+	<SubTexture name="second_layer0004" x="813" y="1" width="809" height="1480" frameX="-220" frameY="0" frameWidth="1920" frameHeight="1080" rotated="true"/>
+	<SubTexture name="second_layer0005" x="813" y="1" width="809" height="1480" frameX="-220" frameY="0" frameWidth="1920" frameHeight="1080" rotated="true"/>
+</TextureAtlas>

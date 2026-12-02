@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="Badnik_3.webp">
+<SubTexture name="Badnik_30000" x="37" y="0" width="25" height="27" frameX="-14" frameY="-4" frameWidth="43" frameHeight="35" />
+<SubTexture name="Badnik_30001" x="34" y="36" width="30" height="31" frameX="-11" frameY="-3" frameWidth="43" frameHeight="35" />
+<SubTexture name="Badnik_30002" x="0" y="0" width="35" height="34" frameX="-8" frameY="-1" frameWidth="43" frameHeight="35" />
+<SubTexture name="Badnik_30003" x="0" y="36" width="32" height="33" frameX="-10" frameY="-2" frameWidth="43" frameHeight="35" />
+</TextureAtlas>

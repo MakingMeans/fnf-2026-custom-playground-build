@@ -7,12 +7,13 @@ import substates.GameOverSubstate;
 
 /**
  * Lo común de las canciones de Mario's Madness V2. El mod (Psych 0.4.2) tenía toda su lógica en su
- * PlayState.hx; esto es el port de la parte que comparten sus canciones:
+ * PlayState.hx; esto es el port de la parte que comparten sus canciones (Last Course, Bad Day, Golden Land):
  *  - Cámara: puntos fijos por lado (BF_CAM / DAD_CAM del mod) con su zoom, y un empujón en la
  *    dirección de cada nota ("extend"). `followChars` / `zoomChars` los apagan los eventos, que
  *    también mueven `camPos` (el camFollowPos del mod) a mano.
  *  - camEst: cámara entre la del juego y la del HUD (rótulo, avisos, fundidos...).
- *  - HUD: fuente mario2, tiempo en rojo (verde con botplay), marco healthBarNEW, bote de iconos.
+ *  - HUD: fuente mario2, tiempo en rojo (verde con botplay), marco healthBarNEW, bote de iconos. El color
+ *    (`hudColor`) y el marco (`healthFrameImage`) los puede cambiar cada escenario (Golden Land: gris).
  *  - Eventos comunes: Triggers Universal, Show Song, Set Cam Zoom, Set Cam Pos, Camera Zoom Chain y
  *    Ocultar HUD. Cada canción añade los suyos (ver TurmoilSweep y SuperBad).
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
@@ -25,7 +26,10 @@ class MarioStage extends BaseStage
 	public static inline var HUD_BOTPLAY:FlxColor = 0xFF25CD49;
 
 	public var camEst:FlxCamera;
+	/** Color del HUD (tiempo, puntuación, rótulo). Cada escenario puede cambiarlo en su create(), tras super.create(). */
 	var hudColor:FlxColor;
+	/** Marco de la barra de vida (imagen). Cada escenario puede cambiarlo en su create(), tras super.create(). */
+	var healthFrameImage:String;
 
 	// Cámara (en el mod: BF_CAM_X, DAD_ZOOM, BF_CAM_EXTEND... y camFollow / camFollowPos)
 	public var followChars:Bool;
@@ -84,6 +88,7 @@ class MarioStage extends BaseStage
 		zoomChainEvery = 1;
 		songAuthor = '';
 		hudColor = play.cpuControlled ? HUD_BOTPLAY : HUD_RED;
+		healthFrameImage = 'mario_madness/healthBarNEW';
 
 		// camEst va entre la cámara del juego y la del HUD
 		camEst = new FlxCamera();
@@ -149,7 +154,7 @@ class MarioStage extends BaseStage
 		bar.barOffset.set(4, 4);
 		bar.barWidth = Std.int(bar.bg.width - 8);
 		bar.barHeight = Std.int(bar.bg.height - 8);
-		healthFrame = new FlxSprite().loadGraphic(Paths.image('mario_madness/healthBarNEW'));
+		healthFrame = new FlxSprite().loadGraphic(Paths.image(healthFrameImage));
 		healthFrame.antialiasing = ClientPrefs.data.antialiasing;
 		healthFrame.screenCenter(X);
 		healthFrame.y = bar.y - 5;

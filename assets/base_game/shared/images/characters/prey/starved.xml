@@ -1,0 +1,539 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="starved_sheet.png">
+	<!-- Created with Adobe Animate version 24.0.7.61 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="starved dialogue0000" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0001" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0002" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0003" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0004" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0005" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0006" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0007" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0008" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0009" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0010" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0011" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0012" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0013" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0014" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0015" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0016" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0017" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0018" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0019" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0020" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0021" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0022" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0023" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0024" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0025" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0026" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0027" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0028" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0029" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0030" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0031" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0032" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0033" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0034" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0035" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0036" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0037" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0038" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0039" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0040" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0041" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0042" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0043" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0044" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0045" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0046" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0047" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0048" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0049" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0050" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0051" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0052" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0053" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0054" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0055" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0056" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0057" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0058" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0059" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0060" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0061" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0062" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0063" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0064" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0065" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0066" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0067" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0068" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0069" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0070" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0071" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0072" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0073" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0074" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0075" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0076" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0077" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0078" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0079" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0080" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0081" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0082" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0083" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0084" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0085" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0086" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0087" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0088" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0089" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0090" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0091" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0092" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0093" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0094" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0095" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0096" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0097" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0098" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0099" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0100" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0101" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0102" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0103" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0104" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0105" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0106" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0107" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0108" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0109" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0110" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0111" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0112" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0113" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0114" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0115" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0116" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0117" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0118" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0119" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0120" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0121" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0122" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0123" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0124" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0125" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0126" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0127" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0128" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0129" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0130" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0131" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0132" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0133" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0134" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0135" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0136" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0137" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0138" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0139" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0140" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0141" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0142" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0143" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0144" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0145" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0146" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0147" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0148" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0149" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0150" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0151" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0152" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0153" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0154" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0155" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0156" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0157" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0158" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0159" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0160" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0161" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0162" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0163" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0164" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0165" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0166" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0167" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0168" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0169" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0170" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0171" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0172" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0173" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0174" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0175" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0176" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0177" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0178" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0179" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0180" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0181" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0182" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0183" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0184" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0185" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0186" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0187" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0188" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0189" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0190" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0191" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0192" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0193" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0194" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0195" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0196" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0197" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0198" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0199" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0200" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0201" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0202" x="244" y="265" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0203" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0204" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0205" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0206" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0207" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0208" x="556" y="200" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0209" x="61" y="390" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0210" x="795" y="264" width="59" height="59" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0211" x="549" y="387" width="59" height="55" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0212" x="0" y="143" width="59" height="62" frameX="-2" frameY="-13" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0213" x="183" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0214" x="612" y="264" width="59" height="60" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0215" x="183" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0216" x="0" y="77" width="59" height="64" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0217" x="488" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0218" x="244" y="202" width="59" height="61" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0219" x="610" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0220" x="800" y="134" width="59" height="64" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0221" x="610" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0222" x="617" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0223" x="366" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0224" x="800" y="67" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0225" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0226" x="678" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0227" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0228" x="373" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0229" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0230" x="678" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0231" x="488" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0232" x="434" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0233" x="488" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0234" x="739" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0235" x="488" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0236" x="434" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0237" x="488" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0238" x="739" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0239" x="488" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0240" x="434" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0241" x="488" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0242" x="739" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0243" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0244" x="373" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0245" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0246" x="678" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0247" x="488" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0248" x="434" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0249" x="305" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0250" x="556" y="135" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0251" x="305" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0252" x="373" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0253" x="305" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0254" x="556" y="135" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0255" x="305" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0256" x="373" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0257" x="305" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0258" x="556" y="135" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0259" x="305" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0260" x="373" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0261" x="305" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0262" x="556" y="135" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0263" x="305" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0264" x="373" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0265" x="305" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0266" x="556" y="135" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0267" x="488" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0268" x="434" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0269" x="488" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0270" x="678" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0271" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0272" x="373" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0273" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0274" x="678" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0275" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0276" x="373" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0277" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0278" x="678" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0279" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0280" x="373" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0281" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0282" x="678" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0283" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0284" x="373" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0285" x="427" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0286" x="61" y="206" width="59" height="61" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0287" x="671" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0288" x="373" y="135" width="59" height="64" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0289" x="732" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0290" x="122" y="206" width="59" height="61" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0291" x="732" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0292" x="617" y="135" width="59" height="63" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0293" x="244" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0294" x="673" y="264" width="59" height="60" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0295" x="244" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0296" x="373" y="135" width="59" height="64" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0297" x="732" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0298" x="122" y="206" width="59" height="61" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0299" x="732" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0300" x="617" y="135" width="59" height="63" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0301" x="244" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0302" x="673" y="264" width="59" height="60" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0303" x="244" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0304" x="373" y="135" width="59" height="64" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0305" x="732" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0306" x="122" y="206" width="59" height="61" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0307" x="732" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0308" x="617" y="135" width="59" height="63" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0309" x="244" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0310" x="673" y="264" width="59" height="60" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0311" x="244" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0312" x="373" y="135" width="59" height="64" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0313" x="732" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0314" x="122" y="206" width="59" height="61" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0315" x="732" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0316" x="617" y="135" width="59" height="63" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0317" x="244" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0318" x="673" y="264" width="59" height="60" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0319" x="244" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0320" x="373" y="135" width="59" height="64" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0321" x="732" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0322" x="122" y="206" width="59" height="61" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0323" x="732" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0324" x="617" y="135" width="59" height="63" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0325" x="244" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0326" x="673" y="264" width="59" height="60" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0327" x="244" y="387" width="59" height="56" frameX="-2" frameY="-12" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0328" x="373" y="135" width="59" height="64" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0329" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0330" x="800" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0331" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0332" x="495" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0333" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0334" x="307" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0335" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0336" x="556" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0337" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0338" x="800" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0339" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0340" x="495" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0341" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0342" x="307" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0343" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0344" x="556" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0345" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0346" x="800" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0347" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0348" x="495" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0349" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0350" x="307" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0351" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0352" x="556" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0353" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0354" x="800" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0355" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0356" x="495" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0357" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0358" x="307" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0359" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0360" x="556" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0361" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0362" x="800" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0363" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0364" x="495" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0365" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0366" x="307" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0367" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0368" x="556" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0369" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0370" x="800" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0371" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0372" x="495" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0373" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0374" x="307" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0375" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0376" x="556" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0377" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0378" x="800" y="200" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0379" x="612" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0380" x="495" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0381" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0382" x="307" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0383" x="673" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0384" x="434" y="135" width="59" height="64" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0385" x="793" y="386" width="59" height="57" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0386" x="0" y="207" width="59" height="61" frameX="-2" frameY="-11" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0387" x="734" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0388" x="434" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0389" x="366" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0390" x="678" y="135" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0391" x="734" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0392" x="617" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0393" x="734" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0394" x="678" y="135" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0395" x="366" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0396" x="434" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0397" x="734" y="326" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0398" x="739" y="135" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0399" x="427" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0400" x="312" y="0" width="59" height="67" frameX="-2" frameY="-8" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0401" x="734" y="264" width="59" height="60" frameX="-2" frameY="-8" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0402" x="495" y="135" width="59" height="64" frameX="-2" frameY="-8" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0403" x="551" y="264" width="59" height="61" frameX="-2" frameY="-7" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0404" x="251" y="0" width="59" height="68" frameX="-2" frameY="-7" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0405" x="551" y="264" width="59" height="61" frameX="-2" frameY="-7" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0406" x="495" y="135" width="59" height="64" frameX="-2" frameY="-8" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0407" x="734" y="264" width="59" height="60" frameX="-2" frameY="-8" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0408" x="312" y="0" width="59" height="67" frameX="-2" frameY="-8" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0409" x="551" y="264" width="59" height="61" frameX="-2" frameY="-7" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0410" x="678" y="68" width="59" height="65" frameX="-2" frameY="-7" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0411" x="551" y="264" width="59" height="61" frameX="-2" frameY="-7" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0412" x="312" y="0" width="59" height="67" frameX="-2" frameY="-8" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0413" x="734" y="264" width="59" height="60" frameX="-2" frameY="-8" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0414" x="495" y="135" width="59" height="64" frameX="-2" frameY="-8" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0415" x="551" y="264" width="59" height="61" frameX="-2" frameY="-7" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0416" x="251" y="0" width="59" height="68" frameX="-2" frameY="-7" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0417" x="734" y="264" width="59" height="60" frameX="-2" frameY="-8" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0418" x="310" y="136" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0419" x="488" y="265" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75"/>
+	<SubTexture name="starved dialogue0420" x="495" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0421" x="183" y="266" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0422" x="368" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0423" x="183" y="327" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0424" x="739" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0425" x="183" y="266" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0426" x="185" y="137" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0427" x="183" y="266" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0428" x="739" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0429" x="183" y="327" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0430" x="368" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0431" x="183" y="266" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0432" x="495" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0433" x="183" y="266" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0434" x="368" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0435" x="183" y="327" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0436" x="739" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0437" x="183" y="266" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0438" x="185" y="137" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0439" x="183" y="266" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0440" x="739" y="68" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0441" x="183" y="327" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0442" x="368" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0443" x="183" y="266" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0444" x="495" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0445" x="183" y="266" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0446" x="368" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0447" x="183" y="327" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0448" x="312" y="69" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0449" x="549" y="327" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0450" x="429" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0451" x="61" y="330" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0452" x="188" y="70" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0453" x="61" y="330" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0454" x="490" y="201" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0455" x="61" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0456" x="556" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0457" x="61" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0458" x="246" y="137" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0459" x="122" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0460" x="556" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0461" x="61" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0462" x="246" y="137" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0463" x="122" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0464" x="556" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0465" x="61" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0466" x="246" y="137" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0467" x="122" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0468" x="556" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0469" x="61" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0470" x="246" y="137" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0471" x="122" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0472" x="556" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0473" x="61" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0474" x="246" y="137" width="59" height="63" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0475" x="122" y="269" width="59" height="59" frameX="-2" frameY="-9" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0476" x="249" y="70" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0477" x="122" y="330" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0478" x="183" y="202" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0479" x="183" y="202" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0480" x="63" y="74" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0481" x="63" y="74" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0482" x="183" y="202" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0483" x="183" y="202" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0484" x="63" y="74" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0485" x="63" y="74" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0486" x="183" y="202" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0487" x="183" y="202" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0488" x="63" y="74" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0489" x="63" y="74" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0490" x="183" y="202" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0491" x="183" y="202" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0492" x="0" y="331" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved dialogue0493" x="63" y="74" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved down0000" x="366" y="386" width="59" height="58" frameX="-2" frameY="-17" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved down0001" x="0" y="391" width="59" height="51" frameX="-2" frameY="-17" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved down0002" x="305" y="387" width="59" height="56" frameX="-2" frameY="-16" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved down0003" x="122" y="390" width="59" height="52" frameX="-2" frameY="-16" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved down0004" x="0" y="270" width="59" height="59" frameX="-2" frameY="-16" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved down0005" x="122" y="390" width="59" height="52" frameX="-2" frameY="-16" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved down0006" x="305" y="387" width="59" height="56" frameX="-2" frameY="-16" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved down0007" x="122" y="390" width="59" height="52" frameX="-2" frameY="-16" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved idle0000" x="63" y="74" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved idle0001" x="0" y="331" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved idle0002" x="183" y="202" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved idle0003" x="0" y="331" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved idle0004" x="63" y="74" width="59" height="65" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved idle0005" x="0" y="331" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved idle0006" x="183" y="202" width="59" height="62" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved idle0007" x="0" y="331" width="59" height="58" frameX="-2" frameY="-10" frameWidth="62" frameHeight="75" />
+	<SubTexture name="starved left0000" x="124" y="74" width="59" height="65" frameX="-2" frameY="-10" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved left0001" x="427" y="386" width="59" height="58" frameX="-2" frameY="-10" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved left0002" x="61" y="141" width="59" height="63" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved left0003" x="795" y="325" width="59" height="59" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved left0004" x="617" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved left0005" x="795" y="325" width="59" height="59" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved left0006" x="61" y="141" width="59" height="63" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved left0007" x="795" y="325" width="59" height="59" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved right0000" x="678" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved right0001" x="244" y="326" width="59" height="59" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved right0002" x="122" y="141" width="59" height="63" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved right0003" x="305" y="326" width="59" height="59" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved right0004" x="739" y="0" width="59" height="66" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved right0005" x="305" y="326" width="59" height="59" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved right0006" x="122" y="141" width="59" height="63" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved right0007" x="305" y="326" width="59" height="59" frameX="-2" frameY="-9" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved up0000" x="126" y="0" width="60" height="72" frameX="-1" frameY="-3" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved up0001" x="800" y="0" width="60" height="65" frameX="-1" frameY="-3" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved up0002" x="63" y="0" width="61" height="72" frameX="0" frameY="0" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved up0003" x="188" y="0" width="61" height="68" frameX="0" frameY="0" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved up0004" x="0" y="0" width="61" height="75"/>
+	<SubTexture name="starved up0005" x="188" y="0" width="61" height="68" frameX="0" frameY="0" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved up0006" x="63" y="0" width="61" height="72" frameX="0" frameY="0" frameWidth="61" frameHeight="75" />
+	<SubTexture name="starved up0007" x="188" y="0" width="61" height="68" frameX="0" frameY="0" frameWidth="61" frameHeight="75" />
+</TextureAtlas>

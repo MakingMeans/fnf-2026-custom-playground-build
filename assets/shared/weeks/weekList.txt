@@ -1,3 +1,8 @@
 tutorial
 test_levels
 world1
+fp_sonic_exe
+fp_mario_madness
+fp_hakurei
+fp_gorefield
+fp_dustin

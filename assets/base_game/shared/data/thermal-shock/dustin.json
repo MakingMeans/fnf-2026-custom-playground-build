@@ -1,0 +1,116 @@
+{
+	"title": "thermal shOck",
+	"subtitle": "* by Audieun/pause(0.5)/\n* ft. Chezzar & Mar Mar",
+	"color": "#FFADD5",
+	"stageZoom": 0.6,
+	"lineZooms": {
+		"0": -1,
+		"1": -1,
+		"2": 0.3
+	},
+	"linePoints": {
+		"2": [
+			2581.5,
+			1228.5
+		]
+	},
+	"skins": {
+		"health": "waterfall",
+		"time": "waterfall",
+		"notes": "cornered",
+		"splash": null
+	},
+	"strumRatios": {
+		"0": 0.75,
+		"1": 0.25,
+		"2": 0.25,
+		"3": 0.25
+	},
+	"pause": {
+		"character": "thermal-shock",
+		"x": 0,
+		"y": 0,
+		"stats": "* CHARA - 32 ATK 26 DEF\n* The fallen human.\n* You can see their true eyes.",
+		"isMonster": true
+	},
+	"gameOver": {
+		"isMonster": true,
+		"quote": "PAPS, YOU STILL HAVE A JOB TO DO.",
+		"voice": "swapsans",
+		"music": "thermal-shock/gameover",
+		"retry": "thermal-shock/gameover-retry"
+	},
+	"events": [
+		"BPM Change",
+		"Bloom Effect",
+		"Camera Bump Modulo",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Camera Speed",
+		"Change Character",
+		"Change HUD Alpha",
+		"Change Scroll Speed",
+		"Change Stage Zoom",
+		"Cinematic Bars",
+		"Contrast Effect",
+		"Lyrics",
+		"New Change HUD Alpha",
+		"Saturation Effect",
+		"Screen Coverer",
+		"Video Cutscene"
+	],
+	"videos": {
+		"thermalshock": "thermal-shock/thermalshock"
+	},
+	"extraLines": {
+		"3": {
+			"slot": "boyfriend",
+			"player": true,
+			"visible": false,
+			"characters": [
+				"thermal-shock-papyrus",
+				"thermal-shock-phantom-sans"
+			]
+		}
+	},
+	"camOffsets": {
+		"thermal-shock-chara": [
+			-450.0,
+			-100.0
+		],
+		"thermal-shock-chara-red": [
+			-450.0,
+			-100.0
+		],
+		"thermal-shock-papyrus": [
+			450.0,
+			-100.0
+		],
+		"thermal-shock-papyrus-red": [
+			450.0,
+			-100.0
+		],
+		"thermal-shock-phantom-sans": [
+			450.0,
+			-50.0
+		],
+		"thermal-shock-papyrus-homiecide": [
+			0.0,
+			0.0
+		],
+		"thermal-shock-homiecide-phantom": [
+			300.0,
+			150.0
+		]
+	},
+	"iconOffsets": {},
+	"textures": {
+		"thermal-shock/core/back": 0.85,
+		"thermal-shock/core/core": 0.85,
+		"thermal-shock/core/lights": 0.85,
+		"thermal-shock/core/tube": 0.85,
+		"thermal-shock/core/floor": 0.85,
+		"thermal-shock/core/rotate": 0.735
+	},
+	"songLength": 270844
+}

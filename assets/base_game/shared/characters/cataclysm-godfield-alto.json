@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "GODFIELD IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "GODFIELD DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-271.5,
+				219.75
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "GODFIELD LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-180.0,
+				-190.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "GODFIELD RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-9.0,
+				45.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "GODFIELD UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-213.0,
+				147.0
+			]
+		},
+		{
+			"anim": "transition",
+			"name": "GODFIELD TRANS",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1.5,
+				-4.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/GODFIELD_ALTO",
+	"position": [
+		-600.0,
+		-980.0
+	],
+	"healthicon": "gorefield-godfield-true-form",
+	"flip_x": false,
+	"healthbar_colors": [
+		52,
+		103,
+		86
+	],
+	"camera_position": [
+		59.5,
+		-478.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.5,
+	"vocals_file": ""
+}

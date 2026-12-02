@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="blue.png">
+	<SubTexture name="0000" x="0" y="83" width="71" height="83" frameX="-10" frameY="0" frameWidth="88" frameHeight="83"/>
+	<SubTexture name="0001" x="79" y="0" width="77" height="83" frameX="-4" frameY="0" frameWidth="88" frameHeight="83"/>
+	<SubTexture name="0002" x="156" y="0" width="77" height="83" frameX="-9" frameY="0" frameWidth="88" frameHeight="83"/>
+	<SubTexture name="0003" x="0" y="0" width="79" height="83" frameX="-8" frameY="0" frameWidth="88" frameHeight="83"/>
+</TextureAtlas>

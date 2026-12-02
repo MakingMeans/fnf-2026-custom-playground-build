@@ -192,6 +192,18 @@ class Main extends Sprite
 			};
 		}
 		else
+		// -freeplay: abre el menu Freeplay directamente (para ver y capturar la lista de canciones)
+		if (launchArgs.contains('-freeplay'))
+		{
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				FlxG.autoPause = false;
+				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); // Freeplay da por hecho que suena la del menu
+				return new states.FreeplayState();
+			};
+		}
+		else
 		// -gaster-shop <tienda>: abre esa tienda de Gaster directamente (para verla y capturarla)
 		if (launchArgs.indexOf('-gaster-shop') > -1 && launchArgs.indexOf('-gaster-shop') + 1 < launchArgs.length)
 		{
@@ -227,6 +239,8 @@ class Main extends Sprite
 			firstState = function():flixel.FlxState
 			{
 				initDirectLaunch();
+				// -botplay: esta partida en botplay sin guardarlo en las opciones (pruebas de la release)
+				if (launchArgs.contains('-botplay')) ClientPrefs.data.gameplaySettings.set('botplay', true);
 				#if debug
 				if (launchArgs.contains('-test')) states.SongTester.start(songToPlay, launchArgs);
 				#end

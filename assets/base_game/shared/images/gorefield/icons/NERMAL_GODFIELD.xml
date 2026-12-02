@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="NERMAL_GODFIELD.png">
+	<!-- Created with Adobe Animate version 21.0.7.42652 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="idle0000" x="0" y="0" width="113" height="120" frameX="0" frameY="-2" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0001" x="0" y="0" width="113" height="120" frameX="0" frameY="-2" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0002" x="113" y="0" width="113" height="120" frameX="0" frameY="-3" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0003" x="113" y="0" width="113" height="120" frameX="0" frameY="-3" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0004" x="226" y="0" width="113" height="120" frameX="0" frameY="-1" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0005" x="226" y="0" width="113" height="120" frameX="0" frameY="-1" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0006" x="339" y="0" width="113" height="120" frameX="0" frameY="-1" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0007" x="339" y="0" width="113" height="120" frameX="0" frameY="-1" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0008" x="339" y="0" width="113" height="120" frameX="0" frameY="0" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0009" x="339" y="0" width="113" height="120" frameX="0" frameY="0" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0010" x="339" y="0" width="113" height="120" frameX="0" frameY="0" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0011" x="339" y="0" width="113" height="120" frameX="0" frameY="0" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="idle0012" x="339" y="0" width="113" height="120" frameX="0" frameY="0" frameWidth="113" frameHeight="123"/>
+	<SubTexture name="losing0000" x="0" y="120" width="152" height="161" frameX="-7" frameY="0" frameWidth="176" frameHeight="166"/>
+	<SubTexture name="losing0001" x="0" y="120" width="152" height="161" frameX="-7" frameY="0" frameWidth="176" frameHeight="166"/>
+	<SubTexture name="losing0002" x="152" y="120" width="150" height="161" frameX="0" frameY="-5" frameWidth="176" frameHeight="166"/>
+	<SubTexture name="losing0003" x="152" y="120" width="150" height="161" frameX="0" frameY="-5" frameWidth="176" frameHeight="166"/>
+	<SubTexture name="losing0004" x="302" y="120" width="151" height="158" frameX="-25" frameY="-2" frameWidth="176" frameHeight="166"/>
+	<SubTexture name="losing0005" x="302" y="120" width="151" height="158" frameX="-25" frameY="-2" frameWidth="176" frameHeight="166"/>
+	<SubTexture name="losing0006" x="0" y="281" width="152" height="160" frameX="-13" frameY="-4" frameWidth="176" frameHeight="166"/>
+	<SubTexture name="losing0007" x="0" y="281" width="152" height="160" frameX="-13" frameY="-4" frameWidth="176" frameHeight="166"/>
+</TextureAtlas>

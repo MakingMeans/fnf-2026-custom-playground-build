@@ -1,0 +1,53 @@
+{
+	"songs": [
+		[
+			"Thermal Shock",
+			"thermal-shock-chara",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"Cornered",
+			"cornered-sans",
+			[
+				32,
+				36,
+				127
+			]
+		],
+		[
+			"Perseverance",
+			"perseverance-sans",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"Broken Reality",
+			"broken-reality-sans",
+			[
+				27,
+				16,
+				59
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Friday Night Dustin'",
+	"weekBefore": "",
+	"weekName": "Friday Night Dustin'",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

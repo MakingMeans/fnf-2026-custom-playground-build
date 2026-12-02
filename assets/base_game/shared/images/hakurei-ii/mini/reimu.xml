@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="reimu.png">
+	<SubTexture name="reimu_fly_down0000" x="0" y="0" width="219" height="223"/>
+	<SubTexture name="reimu_fly_down0001" x="219" y="0" width="220" height="218" frameX="0" frameY="-4" frameWidth="220" frameHeight="223"/>
+	<SubTexture name="reimu_fly_down0002" x="0" y="223" width="219" height="212" frameX="0" frameY="-10" frameWidth="219" frameHeight="223"/>
+	<SubTexture name="reimu_fly_idle0000" x="219" y="223" width="131" height="226"/>
+	<SubTexture name="reimu_fly_idle0001" x="350" y="223" width="130" height="226"/>
+	<SubTexture name="reimu_fly_idle0002" x="480" y="223" width="130" height="226"/>
+	<SubTexture name="reimu_fly_left0000" x="0" y="449" width="202" height="223" frameX="-5" frameY="0" frameWidth="207" frameHeight="223"/>
+	<SubTexture name="reimu_fly_left0001" x="202" y="449" width="204" height="223" frameX="-2" frameY="0" frameWidth="207" frameHeight="223"/>
+	<SubTexture name="reimu_fly_left0002" x="406" y="449" width="207" height="223"/>
+	<SubTexture name="reimu_fly_right0000" x="0" y="672" width="202" height="223" frameX="0" frameY="0" frameWidth="208" frameHeight="223"/>
+	<SubTexture name="reimu_fly_right0001" x="202" y="672" width="204" height="223" frameX="0" frameY="0" frameWidth="208" frameHeight="223"/>
+	<SubTexture name="reimu_fly_right0002" x="406" y="672" width="208" height="223"/>
+	<SubTexture name="reimu_fly_up0000" x="0" y="895" width="190" height="203" frameX="0" frameY="-8" frameWidth="190" frameHeight="211"/>
+	<SubTexture name="reimu_fly_up0001" x="190" y="895" width="190" height="206" frameX="0" frameY="-4" frameWidth="190" frameHeight="211"/>
+	<SubTexture name="reimu_fly_up0002" x="380" y="895" width="189" height="211"/>
+</TextureAtlas>

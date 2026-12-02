@@ -1,0 +1,277 @@
+{
+	"animations": [
+		{
+			"anim": "eye",
+			"name": "eye",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.1,
+				4.4
+			]
+		},
+		{
+			"anim": "eye-loop",
+			"name": "eye0154",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-1.1,
+				5.5
+			]
+		},
+		{
+			"anim": "eyedle",
+			"name": "eye0000",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-1.1,
+				4.4
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-1.1
+			]
+		},
+		{
+			"anim": "idle-mad",
+			"name": "madidle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-0.99
+			]
+		},
+		{
+			"anim": "idle-racist",
+			"name": "racistidle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-1.1
+			]
+		},
+		{
+			"anim": "madvoiceline",
+			"name": "voiceline",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				60.01,
+				-3.0
+			]
+		},
+		{
+			"anim": "madvoiceline-loop",
+			"name": "voiceline0076",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				59.91,
+				-3.0
+			]
+		},
+		{
+			"anim": "red_eye",
+			"name": "red_eye",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-5.0,
+				5.9
+			]
+		},
+		{
+			"anim": "red_eye-loop",
+			"name": "red_eye0011",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-5.0,
+				5.9
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-19.2
+			]
+		},
+		{
+			"anim": "singDOWN-mad",
+			"name": "maddown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				44.0,
+				-50.0
+			]
+		},
+		{
+			"anim": "singDOWN-racist",
+			"name": "racistdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				44.8,
+				-48.2
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				45.1,
+				3.91
+			]
+		},
+		{
+			"anim": "singLEFT-mad",
+			"name": "madleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				107.0,
+				-25.0
+			]
+		},
+		{
+			"anim": "singLEFT-racist",
+			"name": "racistleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				106.0,
+				-23.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-8.0,
+				-2.09
+			]
+		},
+		{
+			"anim": "singRIGHT-mad",
+			"name": "madright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				88.0,
+				-1.0
+			]
+		},
+		{
+			"anim": "singRIGHT-racist",
+			"name": "racistright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				92.0,
+				-1.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-6.05,
+				0.88
+			]
+		},
+		{
+			"anim": "singUP-mad",
+			"name": "madup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				48.0,
+				18.0
+			]
+		},
+		{
+			"anim": "singUP-racist",
+			"name": "racistup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				50.0,
+				19.0
+			]
+		},
+		{
+			"anim": "voiceline",
+			"name": "voiceline",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				60.01,
+				-3.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/perseverance/perseverance_sans",
+	"position": [
+		0.0,
+		170.0
+	],
+	"healthicon": "perseverance-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		57,
+		49,
+		119
+	],
+	"camera_position": [
+		519.5,
+		335.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.1,
+	"vocals_file": ""
+}

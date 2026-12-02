@@ -471,7 +471,7 @@ class ClubStage extends BaseStage
 			return;
 		}
 		if (!eventName.startsWith('WoC ')) return;
-		var params:Array<Dynamic> = try haxe.Json.parse(value1) catch (e:Dynamic) null;
+		var params:Array<Dynamic> = CodenameStage.parseParams(value1);
 		if (params == null) return;
 
 		switch (eventName.substr(4))
@@ -481,7 +481,7 @@ class ClubStage extends BaseStage
 				cameraTarget = Std.int(num(params[0], 1));
 				focusOffset.set(num(params[5]), num(params[6]));
 				updateCamera();
-				if (params[1] == false) camGame.snapToTarget();
+				if (params.length > 1 && params[1] == false) camGame.snapToTarget();
 				else if (params[3] != null && params[3] != 'CLASSIC') tweenCamera(params[2], params[3], params[4]);
 
 			case 'Camera Position':
@@ -495,7 +495,7 @@ class ClubStage extends BaseStage
 					y += camFollow.y;
 				}
 				camFollow.setPosition(x, y);
-				if (params[2] == false) camGame.snapToTarget();
+				if (params.length > 2 && params[2] == false) camGame.snapToTarget();
 				else if (params[4] != null && params[4] != 'CLASSIC') tweenCamera(params[3], params[4], params[5]);
 
 			case 'Camera Zoom':

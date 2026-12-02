@@ -1,0 +1,266 @@
+{
+	"cataclysm-angel": {
+		"icon": "gorefield/icons/icon-sansfield_GOD",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-12.0,
+			-15.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-angel-flip": {
+		"icon": "gorefield/icons/icon-sansfield_GOD",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-12.0,
+			-15.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-angel-flip2": {
+		"icon": "gorefield/icons/icon-sansfield_GOD",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-12.0,
+			-15.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-angel2": {
+		"icon": "gorefield/icons/icon-sansfield_GOD",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-12.0,
+			-15.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-bf": {
+		"icon": "gorefield/icons/BF_sansfield_ingame",
+		"animated": true,
+		"losing": true,
+		"scale": 0.9,
+		"offset": [
+			0.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-godfield-alto": {
+		"icon": "gorefield/icons/GODFIELD_TRUE_FORM",
+		"animated": true,
+		"losing": false,
+		"scale": 1.0,
+		"offset": [
+			10.0,
+			-35.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-gorefield": {
+		"icon": "gorefield/icons/godfield_gore",
+		"animated": true,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-20.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-jippi": {
+		"icon": "gorefield/icons/1_FORM_GODFIELD",
+		"animated": true,
+		"losing": false,
+		"scale": 1.0,
+		"offset": [
+			-30.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-jon": {
+		"icon": "gorefield/icons/godfield_jon",
+		"animated": true,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			20.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-lasagnaboy": {
+		"icon": "gorefield/icons/LB_JON_GODFIELD",
+		"animated": true,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			30.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-lasagnacat": {
+		"icon": "gorefield/icons/LB_GOREFIELD_GOD",
+		"animated": true,
+		"losing": false,
+		"scale": 1.0,
+		"offset": [
+			-30.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-messiah": {
+		"icon": "gorefield/icons/NERMAL_GODFIELD",
+		"animated": true,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			30.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-messiah-end": {
+		"icon": "gorefield/icons/NERMAL_GODFIELD",
+		"animated": true,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			30.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-messiah-trans": {
+		"icon": "gorefield/icons/NERMAL_GODFIELD",
+		"animated": true,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			30.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-nermal": {
+		"icon": "gorefield/icons/NERMAL_GODFIELD",
+		"animated": true,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			30.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-nermal-fall": {
+		"icon": "gorefield/icons/NERMAL_GODFIELD",
+		"animated": true,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			30.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-sansfield": {
+		"icon": "gorefield/icons/icon-sansfield_GOD",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-12.0,
+			-15.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-ultragodfield": {
+		"icon": "gorefield/icons/GODFIELD_TRUE_FORM",
+		"animated": true,
+		"losing": false,
+		"scale": 1.0,
+		"offset": [
+			10.0,
+			-35.0
+		],
+		"antialiasing": true
+	},
+	"cataclysm-ultragodfield-fall": {
+		"icon": "gorefield/icons/GODFIELD_TRUE_FORM",
+		"animated": true,
+		"losing": false,
+		"scale": 1.0,
+		"offset": [
+			10.0,
+			-35.0
+		],
+		"antialiasing": true
+	},
+	"mondaylovania-bf": {
+		"icon": "gorefield/icons/BF_sansfield",
+		"animated": true,
+		"losing": true,
+		"scale": 0.9,
+		"offset": [
+			0.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"mondaylovania-gf": {
+		"icon": "gorefield/icons/icon-gf",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"antialiasing": true
+	},
+	"mondaylovania-sansfield": {
+		"icon": "gorefield/icons/icon-sansfield",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-12.0,
+			-15.0
+		],
+		"antialiasing": true
+	},
+	"ultra-field-bf": {
+		"icon": "gorefield/icons/BF_sansfield_ingame",
+		"animated": true,
+		"losing": true,
+		"scale": 0.9,
+		"offset": [
+			0.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"ultra-field-sansfield": {
+		"icon": "gorefield/icons/icon-sansfield2",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-8.0,
+			-18.0
+		],
+		"antialiasing": true
+	}
+}

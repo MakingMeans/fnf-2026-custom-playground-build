@@ -1,0 +1,29 @@
+{
+	"cataclysm-death": {
+		"camera": [
+			530,
+			900
+		],
+		"zoom": 0.75,
+		"snap": true,
+		"sound": "gorefield/gameover_god"
+	},
+	"mondaylovania-bf": {
+		"camera": [
+			170,
+			500
+		],
+		"zoom": 0.7,
+		"snap": true,
+		"sound": "gorefield/gameover_sansfield"
+	},
+	"ultra-field-bf": {
+		"camera": [
+			100,
+			400
+		],
+		"zoom": 0.7,
+		"snap": true,
+		"sound": "gorefield/gameover_sansfield"
+	}
+}

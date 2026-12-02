@@ -1,0 +1,134 @@
+{
+	"animations": [
+		{
+			"anim": "dodge",
+			"name": "dodge",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				132.0,
+				48.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				49.0,
+				-67.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "dmis",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				49.0,
+				-67.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				126.0,
+				-24.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "leftmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				126.0,
+				-24.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-51.0,
+				-8.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "rightmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-51.0,
+				-8.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-63.0,
+				68.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "upmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-63.0,
+				68.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/perseverance/bf_frisk_1,characters/perseverance/bf_frisk_2",
+	"position": [
+		0.0,
+		310.0
+	],
+	"healthicon": "dustin-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		35,
+		96,
+		158
+	],
+	"camera_position": [
+		-45.0,
+		366.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

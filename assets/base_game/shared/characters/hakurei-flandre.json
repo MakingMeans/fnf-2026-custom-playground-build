@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Flandre_Idle",
+			"fps": 50,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				196.08,
+				144.52
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Flandre_Down",
+			"fps": 50,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				138.48,
+				144.52
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Flandre_Left",
+			"fps": 50,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				126.48,
+				118.12
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Flandre_Right",
+			"fps": 50,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				8.88,
+				199.72
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Flandre_Up",
+			"fps": 50,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				114.48,
+				144.52
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/hakurei-ii/FlandreQuartAnimated",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "hakurei-flandre",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		198,
+		130
+	],
+	"camera_position": [
+		333.0,
+		306.0
+	],
+	"sing_duration": 3.636,
+	"scale": 0.625,
+	"vocals_file": ""
+}

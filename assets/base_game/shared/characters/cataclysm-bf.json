@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-5.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-9.0,
+				-19.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				19.0,
+				11.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-55.0,
+				2.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				22.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cataclysm/GOD_BF_SANS",
+	"position": [
+		830.0,
+		-180.0
+	],
+	"healthicon": "gorefield-bf-sansfield-ingame",
+	"flip_x": true,
+	"healthbar_colors": [
+		90,
+		80,
+		211
+	],
+	"camera_position": [
+		930.0,
+		-147.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

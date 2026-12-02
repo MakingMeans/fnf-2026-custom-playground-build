@@ -1,9 +1,13 @@
-"""Importa "chaos" (FLEETWAY) y "endless-us" (MAJIN) de Vs Sonic.exe (carpeta sanic) a este juego.
+"""Importa "chaos" (FLEETWAY), "endless-us" y "endless-jp" (MAJIN) y "found-you" (NORMALCD) de Vs Sonic.exe
+(carpeta sanic) a este juego.
 
-Uso:  python tools/ports/sonic_exe.py [carpeta sanic] [--pause]
+Uso:  python tools/ports/sonic_exe.py [carpeta sanic] [--pause] [--only=cancion[,cancion]]
       (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/sanic)
       --pause: solo copia lo del menu de pausa (substates/SonicPauseSubState.hx), sin rehacer las canciones
+      --only=endless-jp: solo esas canciones (chaos, endless-us, endless-jp, found-you); la pausa se copia siempre
 Necesita Pillow (para pasar las imagenes .webp a .png) y numpy.
+chaos y endless-us van en la semana del mundo 1 (world1.json); endless-jp y found-you, solo en Freeplay
+(fp_sonic_exe.json).
 
 El mod es un Psych 1.0.4 modificado y compilado. Charts, personajes, escenarios y scripts van DENTRO
 de "Vs Sonic.exe" como recursos de Haxe: este script los saca de la tabla de recursos de hxcpp
@@ -13,7 +17,8 @@ contents/shared/data/image_trims.json con [x, y, ancho original, alto original, 
 se les devuelve su tamano original para que las coordenadas del mod sigan valiendo.
 
 La logica que el mod tenia en su motor (camara por posiciones, esmeraldas, laser, HUD...) va en
-Haxe: source/states/stages/SonicStage.hx, FleetwayStage.hx (chaos) y MajinStage.hx (endless-us).
+Haxe: source/states/stages/SonicStage.hx, FleetwayStage.hx (chaos), MajinStage.hx (endless-us),
+MazinStage.hx (endless-jp) y NCDStage.hx (found-you).
 Los scripts Lua que solo usan funciones normales de Psych se copian como scripts de la cancion.
 Es idempotente: se puede volver a ejecutar.
 """
@@ -415,6 +420,68 @@ def port_atlas(mod, src_folder, dst_folder):
     write('images/%s/spritemap1.png' % dst_folder, mod.image(src_folder + '/spritemap1'))
 
 
+def fix_indices_symbol_clash(data, atlas_rel):
+    """Una animacion por indices que se llama igual que su simbolo (el "idle" de Metal en found-you).
+
+    Nuestro flxanimate guarda cada animacion por indices como un simbolo nuevo con el nombre de la animacion
+    (addBySymbolIndices -> symbolDictionary.set(Name, ...)), que apunta al simbolo del que saca los fotogramas.
+    Si los dos se llaman igual, el nuevo sustituye al original y se apunta a si mismo: al dibujarlo se llamaria
+    a si mismo sin fin. flixel-animate (el del mod) no registra simbolos y no tenia el problema. Se renombra el
+    simbolo en el atlas (y donde se usa) a "<nombre>-symbol" y la animacion lo pide con ese nombre."""
+    clashes = {a['name'] for a in data['animations'] if a.get('indices') and a['anim'] == a['name']}
+    if not clashes:
+        return
+    renames = {old: old + '-symbol' for old in clashes}
+    path = os.path.join(SHARED, 'images', *atlas_rel.split('/'), 'Animation.json')
+    with open(path, encoding='utf-8-sig') as f:
+        anim = json.load(f)
+
+    def walk(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key == 'SN' and value in renames:
+                    node[key] = renames[value]
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(anim)
+    write('images/%s/Animation.json' % atlas_rel, json.dumps(anim, ensure_ascii=False, separators=(',', ':')))
+    for a in data['animations']:
+        if a['name'] in renames:
+            a['name'] = renames[a['name']]
+    print('  %s: simbolo renombrado %s' % (atlas_rel, ', '.join('%s -> %s' % kv for kv in renames.items())))
+
+
+def fix_indices_out_of_range(data, atlas_rel):
+    """Indices que se salen del simbolo (el "idle" de Metal en found-you: el simbolo tiene 14 fotogramas y el JSON del
+    mod pide 0-14 para idle y 15-29 para idle-loop). Nuestro flxanimate vuelve a empezar el simbolo con los que sobran,
+    asi que se colaba otro golpe del rebote justo antes de cada pulso (el usuario, 18/11/2026: "rebota doble vez por
+    tempo"). Se quitan los indices de mas y las animaciones que se quedan sin ninguno."""
+    path = os.path.join(SHARED, 'images', *atlas_rel.split('/'), 'Animation.json')
+    with open(path, encoding='utf-8-sig') as f:
+        anim = json.load(f)
+    lengths = {}
+    for sym in anim.get('SD', {}).get('S', []):
+        lengths[sym['SN']] = max([fr['I'] + fr['DU'] for layer in sym['TL']['L'] for fr in layer.get('FR', [])] or [1])
+    kept = []
+    for a in data['animations']:
+        indices = a.get('indices')
+        length = lengths.get(a['name'])
+        if indices and length:
+            inside = [i for i in indices if i < length]
+            if not inside:
+                print('  %s: fuera %s (indices fuera del simbolo %s, %d fotogramas)' % (atlas_rel, a['anim'], a['name'], length))
+                continue
+            if len(inside) != len(indices):
+                print('  %s: %s recortada a %d fotogramas' % (atlas_rel, a['anim'], len(inside)))
+                a['indices'] = inside
+        kept.append(a)
+    data['animations'] = kept
+
+
 def port_characters(mod, folder, names, images, icons):
     atlases = set()
     for old, new in images.items():
@@ -430,6 +497,8 @@ def port_characters(mod, folder, names, images, icons):
         data['healthicon'] = icons.get(data['healthicon'], data['healthicon'])
         data.pop('_editor_isPlayer', None)
         if data['image'] in atlases:
+            fix_indices_symbol_clash(data, data['image'])
+            fix_indices_out_of_range(data, data['image'])
             convert_atlas_offsets(data, data['image'])
         write_json('characters/%s.json' % new, data)
     for old, new in icons.items():
@@ -464,10 +533,23 @@ def port_audio(mod, folder, song, files):
         write(path, data)
 
 
-def port_week_and_lists(songs, stages, characters):
-    week_path = os.path.join(SHARED, 'weeks', 'world1.json')
-    with open(week_path, encoding='utf-8') as f:
-        week = json.load(f)
+# semanas que crea el script si aun no existen (solo Freeplay: hideStoryMode). Hay que anadirlas a weekList.txt.
+WEEK_TEMPLATES = {
+    'fp_sonic_exe': {
+        'songs': [], 'weekCharacters': ['', 'bf', 'gf'], 'weekBackground': 'stage', 'storyName': 'Vs Sonic.exe',
+        'weekBefore': '', 'weekName': 'Vs Sonic.exe', 'startUnlocked': True, 'difficulties': '',
+        'hideStoryMode': True, 'hideFreeplay': False,
+    },
+}
+
+
+def port_week_and_lists(songs, stages, characters, week_name='world1'):
+    week_path = os.path.join(SHARED, 'weeks', week_name + '.json')
+    if os.path.exists(week_path):
+        with open(week_path, encoding='utf-8') as f:
+            week = json.load(f)
+    else:
+        week = json.loads(json.dumps(WEEK_TEMPLATES[week_name]))
     for title, icon, color in songs:
         folder = title.lower().replace(' ', '-')
         if not any(entry[0].lower().replace(' ', '-') == folder for entry in week['songs']):
@@ -686,12 +768,179 @@ def port_endless(mod):
     print('endless-us: %d notas, %d eventos (+ events.json)' % (notes, events))
 
 
+# ---------------------------------------------------------------- endless-jp (MAJIN)
+# Mismo mod que endless-us; escenario "mazin" (no "majin"). Su logica (stages/mazin.hx, data/endless-jp/
+# shaders.lua y gameOver.hx) va en MazinStage.hx. Se quedan en Lua modchart.lua (solo funciones de Psych) y el
+# evento "sign". custom_events/mazinEvents.lua no se trae: tocaba sprites que ya no existen (sky, city...),
+# los cambios de fondo los hace mazin.hx.
+ENDLESS_JP_CHARACTERS = {'bf jp': 'endless-jp-bf', 'mazin': 'endless-jp-mazin'}
+ENDLESS_JP_CHARACTER_IMAGES = {'characters/BFJP': 'characters/endless-jp/bf', 'characters/MAZIN JP': 'characters/endless-jp/mazin'}
+ENDLESS_JP_ICONS = {'bfjp': 'endless-jp-bf', 'mazin': 'endless-jp-mazin'}
+# capas de newBG (cielo, focos, isla, ciudad, suelo), la sala de las teles (bg-2) y los carteles del evento "sign"
+ENDLESS_JP_STAGE_IMAGES = ['newBG/1', 'newBG/2', 'newBG/3', 'newBG/4', 'newBG/5', 'bg-2', 'futureSign', 'pastSign']
+
+# custom_events/sign.lua del mod con las rutas propias. Cambio: en el mod, onTweenCompleted reaccionaba a todos
+# los tweens que empiezan por "sign" (tambien los del angulo y la escala, y los de salida) e intentaba mover
+# objetos que no existen ("signfuture89600a"...): en debug llenaba la consola de avisos. Aqui solo reacciona al
+# tween de subida, y al acabar el de salida borra el cartel (en el mod se quedaba fuera de la pantalla).
+SIGN_LUA = """-- Evento "sign" de endless-jp (custom_events/sign.lua de Vs Sonic.exe): un cartel "Future" o "Past" sube
+-- desde abajo hasta el centro de la pantalla en 2 pulsos, girando y encogiendo, y se va por arriba en otros 2.
+function onEvent(n, v1)
+	if n == 'sign' then
+		local trg = 'sign'..v1..math.floor(getSongPosition())
+		local time = crochet / (1000 / 2) / playbackRate
+		makeLuaSprite(trg, 'endless-jp/stage/'..v1..'Sign')
+		setObjectCamera(trg, 'hud')
+		scaleObject(trg, 0.75, 0.75, false)
+		screenCenter(trg)
+		setProperty(trg..'.angle', 10)
+		setProperty(trg..'.y', screenHeight)
+		doTweenY(trg, trg, (screenHeight - getProperty(trg..'.height')) / 2, time, 'cubeOut')
+		doTweenAngle(trg..'a', trg, 0, time, 'cubeOut')
+		doTweenX(trg..'x', trg..'.scale', 0.5, time, 'cubeOut')
+		doTweenY(trg..'y', trg..'.scale', 0.5, time, 'cubeOut')
+		addLuaSprite(trg, true)
+	end
+end
+
+function onTweenCompleted(t)
+	if string.match(t, '^sign%a+%d+$') then
+		local time = crochet / (1000 / 2) / playbackRate
+		doTweenY(t..'out', t, -getProperty(t..'.height'), time, 'expoIn')
+		doTweenAngle(t..'outa', t, -10, time, 'expoIn')
+		doTweenX(t..'outx', t..'.scale', 0.75, time, 'expoIn')
+		doTweenY(t..'outy', t..'.scale', 0.75, time, 'expoIn')
+		return
+	end
+	local gone = string.match(t, '^(sign%a+%d+)out$')
+	if gone then removeLuaSprite(gone, true) end
+end
+"""
+
+
+def port_endless_jp_stage(mod):
+    stage = mod.json('contents/MAJIN/stages/mazin.json')
+    stage['directory'] = ''
+    stage.pop('preload', None)
+    stage.pop('_editorMeta', None)
+    write_json('stages/mazin.json', stage)
+    for name in ENDLESS_JP_STAGE_IMAGES:
+        port_image(mod, 'contents/MAJIN/images/mazin/' + name, 'endless-jp/stage/' + name)
+    # el anuncio que sale en la tele de bg-2 (720x480, sin audio); el mod lo cargaba desde images/
+    write(os.path.join(ROOT, 'assets', 'videos', 'endless-jp', 'commercial.mp4'), mod.read('contents/MAJIN/images/mazin/commercial.mp4'))
+
+
+def port_endless_jp_scripts(mod):
+    out = 'data/endless-jp/'
+    for name in ('cameraSettings.json', 'healthProps.json'):
+        write(out + name, mod.read('contents/MAJIN/data/endless-jp/' + name))
+    write(out + 'modchart.lua', mod.text('contents/MAJIN/data/endless-jp/modchart.lua').replace('\r\n', '\n'))
+    write(out + 'event-sign.lua', SIGN_LUA)
+    port_image(mod, 'contents/MAJIN/images/noteSkins/NOTE_assetsJP', 'endless-jp/noteSkins/NOTE_assetsJP')
+    for name in ('noteSplashes-endless-jp', 'holds/noteSplashesHOLD-endless-jp'):
+        port_image(mod, 'contents/images/exeSplashes/' + name, 'sonic_exe/splashes/' + name)
+
+
+def port_endless_jp_game_over(mod):
+    """data/endless-jp/gameOver.hx: mosaico de BF (2), el titulo (1) y su brillo (11); ojojojo y la musica de MAJIN.
+    El BF muerto es el bf-dead general del mod (como en endless-us), escondido: solo marca cuando empieza el bucle."""
+    for name in ('1', '2', '11'):
+        port_image(mod, 'contents/MAJIN/images/gameovers/jp/' + name, 'endless-jp/gameover/' + name)
+    write('sounds/endless-jp/ojojojo.ogg', mod.read('contents/MAJIN/sounds/ojojojo.ogg'))
+    for name in ('gameOver', 'gameOverEnd'):
+        write('music/endless-jp/%s.ogg' % name, mod.read('contents/MAJIN/music/%s.ogg' % name))
+
+
+def port_endless_jp(mod):
+    notes, events = port_chart(mod, 'contents/MAJIN/data/endless-jp/endless-jp.json', 'endless-jp', ENDLESS_JP_CHARACTERS, 'mazin',
+                               'endless-jp/noteSkins/NOTE_assetsJP', {
+                                   # gameOver.hx del mod: bf-dead general (el de endless-us), ojojojo y la musica de MAJIN
+                                   'gameOverChar': 'endless-us-bf-dead', 'gameOverSound': 'endless-jp/ojojojo',
+                                   'gameOverLoop': 'endless-jp/gameOver', 'gameOverEnd': 'endless-jp/gameOverEnd'})
+    port_characters(mod, 'MAJIN', ENDLESS_JP_CHARACTERS, ENDLESS_JP_CHARACTER_IMAGES, ENDLESS_JP_ICONS)
+    port_endless_jp_stage(mod)
+    port_endless_jp_scripts(mod)
+    port_endless_jp_game_over(mod)
+    for name in ('circle', 'text'):
+        port_image(mod, 'contents/images/StartScreens/endless-jp/' + name, 'endless-jp/StartScreen/' + name)
+    port_audio(mod, 'MAJIN', 'endless-jp', ['Inst.ogg', 'Voices.ogg'])
+    print('endless-jp: %d notas, %d eventos' % (notes, events))
+
+
+# ---------------------------------------------------------------- found-you (NORMALCD)
+# Escenario "ncd". Todo lo que el mod tenia en scripts (stages/ncd.lua y ncd.hx, data/found-you/shaders.lua,
+# gameOver.hx, amyIcon.lua y fakeCountdown.lua, custom_events/ScreenBorders.lua, la pantalla de inicio "card" de
+# scripts/StartScreen.lua y la parte de NORMALCD de customHealthBar.lua y noteSplashGlobal.lua) va en
+# NCDStage.hx: no se copia ningun Lua. Las notas "BF Sing" y "BF and GF Sing" (compiladas en el exe) tambien.
+FOUND_YOU_CHARACTERS = {'metal': 'found-you-metal', 'normal': 'found-you-normal', 'amy': 'found-you-amy'}
+FOUND_YOU_CHARACTER_IMAGES = {  # los tres son atlas de Animate
+    'characters/metal': 'characters/found-you/metal',
+    'characters/normalcd': 'characters/found-you/normal',
+    'characters/amycd': 'characters/found-you/amy',
+}
+FOUND_YOU_ICONS = {'metal': 'found-you-metal', 'normal': 'found-you-normal', 'amy': 'found-you-amy'}
+# fondo de ncd.lua (bg/foreground y bg/tv no los usa: la tele es el atlas characters/tv)
+FOUND_YOU_STAGE_IMAGES = ['bg', 'bg2', 'char1', 'char2', 'doorbangin', 'glow', 'shadow', 'shadow2']
+FOUND_YOU_STAGE_ATLASES = {'characters/tv': 'found-you/stage/tv', 'characters/robot': 'found-you/stage/robot'}
+# gameOver.hx: Normal riendose (Sparrow), el bucle y el boton de reintentar ("game over atlas" no se usa)
+FOUND_YOU_GAME_OVER_IMAGES = {'normal cd': 'normal-cd', 'loop': 'loop', 'retry': 'retry'}
+# shaders.lua: los cinco de NORMALCD y pixelsplash, que esta en contents/shaders (global del mod)
+FOUND_YOU_SHADERS = {'contents/NORMALCD/shaders/' + n: n for n in ('chromabber', 'blackwhite', 'brightness', 'wavyDistortion', 'DropShadowShader')}
+FOUND_YOU_SHADERS['contents/shaders/pixelsplash'] = 'pixelsplash'
+
+
+def port_found_you(mod):
+    notes, events = port_chart(mod, 'contents/NORMALCD/data/found-you/found-you.json', 'found-you', FOUND_YOU_CHARACTERS, 'ncd',
+                               # el chart no trae arrowSkin: el mod usaba su skin por defecto (noteSkins/NOTE_assets)
+                               'sonic_exe/NOTE_assets', {
+                                   'gfVersion': 'found-you-amy',
+                                   # gameOver.hx: BF muerto general del mod (escondido: solo marca cuando empieza el
+                                   # bucle; es el de endless-us), su sonido die.ogg y la musica de NORMALCD
+                                   'gameOverChar': 'endless-us-bf-dead', 'gameOverSound': 'found-you/die',
+                                   'gameOverLoop': 'found-you/gameOver', 'gameOverEnd': 'found-you/gameOverEnd'})
+    stage = mod.json('contents/NORMALCD/stages/ncd.json')
+    stage.update({'stageUI': 'normal', 'camera_boyfriend': [0, 0], 'camera_opponent': [0, 0], 'camera_girlfriend': [0, 0], 'camera_speed': 1})
+    write_json('stages/ncd.json', stage)
+    for name in ('cameraSettings.json', 'lyrics.json', 'events.json'):
+        write('data/found-you/' + name, mod.read('contents/NORMALCD/data/found-you/' + name))
+
+    port_characters(mod, 'NORMALCD', FOUND_YOU_CHARACTERS, FOUND_YOU_CHARACTER_IMAGES, FOUND_YOU_ICONS)
+    for name in FOUND_YOU_STAGE_IMAGES:
+        port_image(mod, 'contents/NORMALCD/images/bg/' + name, 'found-you/stage/' + name)
+    for old, new in FOUND_YOU_STAGE_ATLASES.items():
+        port_atlas(mod, 'contents/NORMALCD/images/' + old, new)
+    port_image(mod, 'contents/images/VG', 'found-you/VG')  # la vineta de "activateVignette"
+    # pantalla de inicio "card" de StartScreen.lua (pixel art: se dibuja a x3)
+    port_image(mod, 'contents/images/StartScreens/cardBar', 'found-you/StartScreen/cardBar')
+    port_image(mod, 'contents/images/StartScreens/cardText-normalcd', 'found-you/StartScreen/cardText')
+    for old, new in FOUND_YOU_GAME_OVER_IMAGES.items():
+        port_image(mod, 'contents/NORMALCD/images/characters/' + old, 'found-you/gameover/' + new)
+
+    for src, name in FOUND_YOU_SHADERS.items():
+        write('shaders/found-you-%s.frag' % name, mod.read(src + '.frag'))
+    # noteSplashGlobal.lua: found-you no esta en su lista, asi que usa la de por defecto (BloodSplash)
+    for name in ('BloodSplash', 'holds/BloodSplashHOLD'):
+        port_image(mod, 'contents/images/exeSplashes/' + name, 'sonic_exe/splashes/' + name)
+    port_image(mod, 'assets/shared/images/noteSkins/NOTE_assets', 'sonic_exe/NOTE_assets')
+
+    write('sounds/found-you/die.ogg', mod.read('contents/NORMALCD/sounds/die.ogg'))
+    for i in range(1, 8):
+        write('sounds/found-you/voicelines/cd%d.ogg' % i, mod.read('contents/NORMALCD/sounds/voicelines/cd%d.ogg' % i))
+    for name in ('gameOver', 'gameOverEnd'):
+        write('music/found-you/%s.ogg' % name, mod.read('contents/NORMALCD/music/%s.ogg' % name))
+    port_audio(mod, 'NORMALCD', 'found-you', ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    print('found-you: %d notas, %d eventos (+ events.json)' % (notes, events))
+
+
 # ---------------------------------------------------------------- menu de pausa
 # La pausa del mod va compilada en el exe (states.substates.PauseSubState, sin script): solo quedan sus
 # imagenes (pixel art: titulo PAUSE, panel negro con borde en sierra, opciones, raya de la elegida y un
 # Sonic en miniatura por cancion), su musica y los sonidos de menu. substates/SonicPauseSubState.hx la rehace.
 PAUSE_IMAGES = ['pauseText', 'pauseText-normal', 'separator', 'selected', 'continue', 'restart', 'options', 'exit']
-PAUSE_MINIS = {'chaos': 'chaos', 'endless-us': 'endless-us'}  # cancion -> mini-sonics/<nombre> del mod
+# cancion -> mini-sonics/<nombre> del mod. endless-jp-2 (Sonic en una tele) no es una cancion: MazinStage lo
+# pone mientras sale el anuncio (suposicion: la pausa del mod va compilada y no se sabe cuando lo usaba)
+PAUSE_MINIS = {'chaos': 'chaos', 'endless-us': 'endless-us', 'endless-jp': 'endless-jp', 'endless-jp-2': 'endless-jp-2',
+               'found-you': 'found-you', 'prey': 'prey'}
 PAUSE_SOUNDS = {'assets/shared/sounds/scrollMenu.ogg': 'scrollMenu', 'assets/shared/sounds/confirmMenu.ogg': 'confirmMenu',
                 'assets/shared/sounds/cancelMenu.ogg': 'cancelMenu'}
 
@@ -714,13 +963,32 @@ def main():
     if '--pause' in sys.argv:
         print('Vs Sonic.exe: pausa, %d archivos' % len(set(copied)))
         return
-    port_common(mod)
-    port_chaos(mod)
-    port_endless(mod)
-    port_week_and_lists(
-        [('Chaos', 'chaos-fleetway', [146, 113, 253]), ('Endless US', 'endless-us-majin', [0, 15, 255])],
-        ['fleetw', 'majin'],
-        list(CHAOS_CHARACTERS.values()) + list(ENDLESS_CHARACTERS.values()) + ['endless-us-bf-dead'])
+    only = next((a.split('=', 1)[1].split(',') for a in sys.argv[1:] if a.startswith('--only=')), None)
+
+    def wanted(song):
+        return only is None or song in only
+
+    if wanted('chaos') or wanted('endless-us'):
+        port_common(mod)
+    if wanted('chaos'):
+        port_chaos(mod)
+    if wanted('endless-us'):
+        port_endless(mod)
+    if wanted('chaos') or wanted('endless-us'):
+        port_week_and_lists(
+            [('Chaos', 'chaos-fleetway', [146, 113, 253]), ('Endless US', 'endless-us-majin', [0, 15, 255])],
+            ['fleetw', 'majin'],
+            list(CHAOS_CHARACTERS.values()) + list(ENDLESS_CHARACTERS.values()) + ['endless-us-bf-dead'])
+    if wanted('endless-jp'):
+        # usa el BF muerto de endless-us (endless-us-bf-dead): tiene que estar ya importado
+        port_endless_jp(mod)
+        port_week_and_lists([('Endless JP', 'endless-jp-mazin', [66, 113, 253])], ['mazin'],
+                            list(ENDLESS_JP_CHARACTERS.values()), 'fp_sonic_exe')
+    if wanted('found-you'):
+        # su game over usa el BF muerto de endless-us (endless-us-bf-dead): tiene que estar ya importado
+        port_found_you(mod)
+        port_week_and_lists([('Found You', 'found-you-normal', [146, 113, 253])], ['ncd'],
+                            list(FOUND_YOU_CHARACTERS.values()), 'fp_sonic_exe')
     total = sum(os.path.getsize(path) for path in set(copied))
     print('Vs Sonic.exe: %d archivos, %.1f MB' % (len(set(copied)), total / 1048576))
 

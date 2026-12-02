@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="retry.png">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Símbolo 1 instancia 10000" x="534" y="1032" width="529" height="189" frameX="-41" frameY="-53" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10001" x="0" y="0" width="602" height="271" frameX="0" frameY="0" frameWidth="603" frameHeight="271" />
+	<SubTexture name="Símbolo 1 instancia 10002" x="0" y="0" width="602" height="271" frameX="0" frameY="0" frameWidth="603" frameHeight="271" />
+	<SubTexture name="Símbolo 1 instancia 10003" x="604" y="0" width="580" height="245" frameX="-11" frameY="-19" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10004" x="604" y="0" width="580" height="245" frameX="-11" frameY="-19" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10005" x="1186" y="0" width="553" height="217" frameX="-29" frameY="-32" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10006" x="1186" y="0" width="553" height="217" frameX="-29" frameY="-32" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10007" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10008" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10009" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10010" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10011" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10012" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10013" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10014" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10015" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10016" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="Símbolo 1 instancia 10017" x="1186" y="219" width="551" height="207" frameX="-30" frameY="-40" frameWidth="603" frameHeight="271"/>
+	<SubTexture name="confirm instancia 10000" x="1694" y="554" width="188" height="530" frameX="-11" frameY="-151" frameWidth="556" frameHeight="497" rotated="true" />
+	<SubTexture name="confirm instancia 10001" x="1579" y="1502" width="516" height="239" frameX="-18" frameY="-126" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10002" x="538" y="805" width="534" height="225" frameX="-9" frameY="-133" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10003" x="1741" y="0" width="209" height="552" frameX="0" frameY="-140" frameWidth="556" frameHeight="497" rotated="true" />
+	<SubTexture name="confirm instancia 10004" x="1952" y="0" width="230" height="549" frameX="-2" frameY="-130" frameWidth="556" frameHeight="497" rotated="true" />
+	<SubTexture name="confirm instancia 10005" x="1952" y="551" width="243" height="546" frameX="-3" frameY="-123" frameWidth="556" frameHeight="497" rotated="true" />
+	<SubTexture name="confirm instancia 10006" x="604" y="247" width="544" height="257" frameX="-4" frameY="-116" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10007" x="1150" y="428" width="542" height="270" frameX="-5" frameY="-109" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10008" x="0" y="273" width="540" height="283" frameX="-6" frameY="-103" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10009" x="542" y="506" width="538" height="297" frameX="-7" frameY="-96" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10010" x="0" y="558" width="536" height="310" frameX="-8" frameY="-90" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10011" x="1082" y="700" width="534" height="323" frameX="-9" frameY="-83" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10012" x="0" y="870" width="532" height="337" frameX="-10" frameY="-76" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10013" x="1074" y="1025" width="529" height="350" frameX="-12" frameY="-70" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10014" x="0" y="1209" width="527" height="364" frameX="-13" frameY="-63" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10015" x="529" y="1223" width="526" height="377" frameX="-13" frameY="-56" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10016" x="0" y="1575" width="523" height="388" frameX="-15" frameY="-51" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10017" x="1605" y="1099" width="521" height="401" frameX="-16" frameY="-44" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10018" x="525" y="1602" width="519" height="413" frameX="-17" frameY="-38" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10019" x="0" y="1965" width="517" height="425" frameX="-18" frameY="-32" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10020" x="1579" y="1743" width="513" height="434" frameX="-20" frameY="-27" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10021" x="1046" y="1876" width="510" height="433" frameX="-22" frameY="-26" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10022" x="519" y="2017" width="503" height="383" frameX="-26" frameY="-40" frameWidth="556" frameHeight="497"/>
+	<SubTexture name="confirm instancia 10023" x="1057" y="1377" width="520" height="497" frameX="-18" frameY="0" frameWidth="556" frameHeight="497"/>
+</TextureAtlas>

@@ -1,0 +1,178 @@
+{
+	"animations": [
+		{
+			"anim": "deathConfirm",
+			"name": "BF DEATH CONFIRM",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				80.0,
+				80.0
+			]
+		},
+		{
+			"anim": "deathLoop",
+			"name": "BF DEATH LOOP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				81.0,
+				79.0
+			]
+		},
+		{
+			"anim": "firstDeath",
+			"name": "BF DEATH0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				81.0,
+				80.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "BF IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-5.0,
+				0.0
+			]
+		},
+		{
+			"anim": "idle-alt",
+			"name": "BF GUITAR IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-40.0,
+				0.0
+			]
+		},
+		{
+			"anim": "pipe",
+			"name": "BF PIPE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				61.0,
+				67.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-20.0,
+				-21.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "BF Guitar down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				20.0,
+				-49.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				9.0,
+				11.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "BF GUITAR LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-2.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-48.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "BF GUITAR RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-30.0,
+				-3.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				17.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "BF GUITAR UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				26.0,
+				40.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/mondaylovania/bf-black",
+	"position": [
+		0.0,
+		350.0
+	],
+	"healthicon": "gorefield-bf-sansfield",
+	"flip_x": true,
+	"healthbar_colors": [
+		90,
+		80,
+		211
+	],
+	"camera_position": [
+		-98.0,
+		365.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

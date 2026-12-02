@@ -1,0 +1,145 @@
+{
+	"animations": [
+		{
+			"anim": "attack-right",
+			"name": "right-at0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-21.9,
+				18.11
+			]
+		},
+		{
+			"anim": "attack-right2",
+			"name": "right-atoo0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-22.99,
+				34.21
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				53.9,
+				-73.7
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "downmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				53.9,
+				-73.7
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				138.6,
+				-26.4
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "leftmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				138.6,
+				-26.4
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-56.1,
+				-8.8
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "rightmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-56.1,
+				-8.8
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-69.3,
+				74.8
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "upmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-69.3,
+				74.8
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cornered/cornered_bf_cornered_1,characters/cornered/cornered_bf_cornered_2",
+	"position": [
+		0.0,
+		310.0
+	],
+	"healthicon": "cornered-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		14,
+		70,
+		147
+	],
+	"camera_position": [
+		-321.5,
+		366.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.1,
+	"vocals_file": ""
+}

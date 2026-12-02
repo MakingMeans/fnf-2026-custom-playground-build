@@ -16,6 +16,10 @@
 # -Exp 20: ensena la pantalla de EXP ganada en el segundo 20 (sin sumar EXP), la captura dos veces y acaba.
 # -WallShots "4,6,8": captura la ventana en esos segundos de reloj desde que arranca el juego (para
 # lo que pasa antes de la cancion, como la intro de chaos).
+# -Press "dodge@12.5,dodge@40": en esos segundos la accion cuenta como pulsada (dentro del juego, sin teclas
+# simuladas): bombas, esquives, saltos, ataques.
+# -AnimLog "2,4": apunta en anim_log.txt (junto al exe) la animacion y el fotograma de BF y del rival en cada fotograma.
+# -AutoDraw 70: No Party calca solo las palabras con mas o menos esa nota (no_party_autodraw.txt junto al exe).
 param(
 	[Parameter(Mandatory = $true)][string]$Song,
 	[string]$Shots = "",
@@ -30,7 +34,11 @@ param(
 	[string]$Skip = "",
 	[string]$Pause = "",
 	[string]$Exp = "",
-	[string]$WallShots = ""
+	[string]$WallShots = "",
+	[string]$Press = "",
+	[string]$AutoDraw = "",
+	[switch]$Downscroll,
+	[string]$AnimLog = ""
 )
 Add-Type -AssemblyName System.Drawing
 Add-Type @"
@@ -57,6 +65,10 @@ if ($Skip -ne "") { $gameArgs += @("-skip", "`"$Skip`"") }
 if ($Pause -ne "") { $gameArgs += @("-pause", $Pause) }
 if ($Exp -ne "") { $gameArgs += @("-exp", $Exp) }
 if ($WallShots -ne "") { $gameArgs += @("-wallshots", $WallShots) }
+if ($Press -ne "") { $gameArgs += @("-press", "`"$Press`"") }
+if ($AutoDraw -ne "") { $gameArgs += @("-autodraw", $AutoDraw) }
+if ($Downscroll) { $gameArgs += "-downscroll" }
+if ($AnimLog -ne "") { $gameArgs += @("-animlog", $AnimLog) }
 $log = Join-Path $Out "songtest_$Song.log"
 $p = Start-Process -FilePath "$bin\FNF2026Playground.exe" -ArgumentList $gameArgs -WorkingDirectory $bin -RedirectStandardOutput $log -PassThru
 $start = Get-Date

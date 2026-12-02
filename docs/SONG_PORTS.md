@@ -12,9 +12,15 @@ actualiza):
 
 ```
 python tools/ports/yararara.py [carpeta del mod]
-python tools/ports/mario_madness.py [carpeta assets del mod]   (Last Course y Bad Day)
-python tools/ports/sonic_exe.py [carpeta sanic]                (chaos y endless-us; necesita Pillow)
+python tools/ports/mario_madness.py [carpeta assets del mod]   (Last Course, Bad Day y Golden Land; necesita Pillow)
+python tools/ports/sonic_exe.py [carpeta sanic] [--only=<canción>]   (chaos, endless-us, endless-jp...; necesita Pillow)
 python tools/ports/world_of_chaos.py [carpeta clubpe]          (World of Chaos; necesita Pillow)
+python tools/ports/hakurei.py [carpeta hakurei]               (Hakurei II; necesita Pillow y numpy)
+python tools/ports/gorefield.py [carpeta del mod] [--only=...]  (Ultra Field, Mondaylovania, Cataclysm; Pillow)
+python tools/ports/dustin.py [carpeta del mod] [--only=...]     (Thermal Shock, Cornered, Perseverance, Broken Reality)
+python tools/ports/prey.py [carpeta sanic] [--debug-floors=<carpeta>]   (Prey; usa sonic_exe.py)
+  comunes: tools/ports/codename.py (charts y personajes de Codename, cantantes extra, audio y vídeo)
+           tools/ports/texture_fit.py (reduce atlas solo hasta la resolución a la que se ven)
 ```
 
 Si el mod tenía la lógica de la canción en su código (no en scripts), se reescribe en Haxe como una
@@ -41,7 +47,7 @@ momento: así lo hace chaos.
 | chaos | pantalla de inicio como la de endless pero en amarillo (`slide`, fondo negro), antes de la intro y solo la primera vez: la crea `FleetwayStage`, y la intro de la estatua empieza al fundirse. Las imágenes (`chaos/StartScreen/`) las hace `tools/ports/sonic_exe.py`: el círculo de endless con el tono girado al oro y CHAOS ACT 1 con letras de otras pantallas del mod (C y S de CYCLES, H y A de HAZE, O de TOO SLOW) en el sitio del título de HEDGE |
 | world-of-chaos | tarjeta rosa de Doki Doki con `doki.ttf` |
 | tutorial (y los niveles de prueba) | franja oscura con raya rosa |
-| last-course, bad-day, endless-us | ninguno: ya traen el suyo (evento "Show Song" y pantalla de inicio); sus escenarios ponen `PlayState.songCard = false` |
+| last-course, bad-day, golden-land, endless-us, endless-jp | ninguno: ya traen el suyo (evento "Show Song" y pantalla de inicio); sus escenarios ponen `PlayState.songCard = false` |
 
 Reglas que siguen todas:
 
@@ -56,7 +62,7 @@ Reglas que siguen todas:
 | Sonidos, música, shaders, vídeos | `sounds/<canción>/`, `music/<canción>/`, `shaders/<canción>-*.frag`, `assets/videos/<canción>/` | Nombres únicos |
 | Piezas comunes de un mod | `images/<mod>/`, `music/<mod>/` (p. ej. `mario_madness/`) | Las comparten varias canciones del mismo mod |
 | Fuentes | `assets/fonts/` | Son globales: nombres que no choquen |
-| Semana | `assets/base_game/shared/weeks/world1.json` | Una semana por mundo; sale en Freeplay, no en el modo historia |
+| Semana | `assets/base_game/shared/weeks/world1.json`; las que aún no están en un mundo, `fp_<mod>.json` | Una semana por mundo (o por mod, si solo está en Freeplay); sale en Freeplay, no en el modo historia |
 | Listas | `weekList.txt`, `stageList.txt`, `characterList.txt` (en `assets/shared/`) | Las añade el script |
 
 ## Menú de pausa propio
@@ -69,8 +75,8 @@ con la de Psych lo que hacen sus opciones: `PauseSubState.restartSong()`, `openO
 | Pausa | Canciones | Origen |
 |---|---|---|
 | `substates/WoCPauseSubState.hx` | World of Chaos (`ClubStage`) | `data/scripts/Pausemenu.hx` del mod |
-| `substates/MarioPauseSubState.hx` | Last Course, Bad Day (`MarioStage`) | `source/PauseSubState.hx` del repo de Mario's Madness: panel con estática de TV (`shaders/TVStaticShader.hx`), botones de Mario, modo, canción, autor, créditos y descripción (`data/<canción>/desc.txt`), música breakfast 1-3. Sin "Options", como el mod; "Botplay" (su botón *Call Luigi*) solo fuera del mapa. Piezas: `mario_madness.py --pause` |
-| `substates/SonicPauseSubState.hx` | chaos, endless-us (`SonicStage`) | Va compilada en el exe del mod: rehecha con sus imágenes (pixel art x3, panel en sierra por la derecha, PAUSE, CONTINUE/RESTART/OPTIONS/EXIT, raya bajo la elegida y el Sonic en miniatura de la canción). Piezas: `sonic_exe.py --pause` |
+| `substates/MarioPauseSubState.hx` | Last Course, Bad Day, Golden Land (`MarioStage`) | `source/PauseSubState.hx` del repo de Mario's Madness: panel con estática de TV (`shaders/TVStaticShader.hx`), botones de Mario, modo, canción, autor, créditos y descripción (`data/<canción>/desc.txt`), música breakfast 1-3. Sin "Options", como el mod; "Botplay" (su botón *Call Luigi*) solo fuera del mapa. Piezas: `mario_madness.py --pause` |
+| `substates/SonicPauseSubState.hx` | chaos, endless-us, endless-jp (`SonicStage`; en endless-jp, mientras sale el anuncio, el Sonic de la tele `endless-jp-2`: suposición, la pausa del mod va compilada) | Va compilada en el exe del mod: rehecha con sus imágenes (pixel art x3, panel en sierra por la derecha, PAUSE, CONTINUE/RESTART/OPTIONS/EXIT, raya bajo la elegida y el Sonic en miniatura de la canción). Piezas: `sonic_exe.py --pause` |
 
 yararara no tiene pausa propia (su mod no traía ninguna). Capturas: `run_songtest.ps1 -Song <canción> -Pause 30`.
 
@@ -292,4 +298,231 @@ Diferencias con el mod, todas a propósito:
 - "Salir" de la pausa y BACK en el game over también vuelven al mapa.
 - En downscroll Codename volteaba toda la cámara del HUD; aquí solo se mueven la barra, los iconos y
   los textos arriba.
+
+## Segunda tanda (solo Freeplay, 17/11/2026)
+
+Canciones que de momento solo están en Freeplay, en una semana por mod oculta en el modo historia
+(`fp_sonic_exe`, `fp_mario_madness`, ...). Irán a mundos más adelante.
+
+### Endless JP (Vs Sonic.exe)
+
+Origen: `sanic/contents/MAJIN` (el mismo mod que endless-us). `sonic_exe.py --only=endless-jp`.
+- `endless-jp-bf` (BF japonés) contra `endless-jp-mazin`; flechas `endless-jp/noteSkins/NOTE_assetsJP`, splashes
+  `noteSplashes-endless-jp`, marco de barra de endless-us.
+- Escenario `mazin` (`MazinStage`, hereda de `MajinStage`): ciudad en capas con cuatro focos aditivos que se
+  balancean; con `mazinEvents cfbg` la sala de las teles (`bg-2`) con el anuncio en bucle en la tele
+  (`videos/endless-jp/commercial.mp4`), y con `cpbg` otra vez la ciudad. Empieza mirando al cielo y baja.
+  `mazinEvents saturation` quita color; el `colorFlash` final funde a negro, tiñe a los dos de azul y quita el HUD.
+  `SonicStage` ganó el evento `Flash` del mod.
+- Siguen en Lua: `modchart.lua` (las flechas cambian de sentido y barren la pantalla en los pulsos 228-292 y
+  356-484) y el evento `sign` (carteles Future/Past).
+- Game over (`MazinGameOver`): sin BF; mosaico de BF y título japonés que laten a 97 BPM; "ojojojo"; reintentar =
+  destello morado. Usa `endless-us-bf-dead`: necesita endless-us importada.
+- Diferencias a propósito: el anuncio va en el hueco de la tele (en el mod, en (650, 150), quedaba tapado por
+  `bg-2`); fundido a negro también sin shaders; `sign` sin avisos y borra su cartel; una sola música en el game
+  over; el anuncio se para al volver a la ciudad.
+- Probada con `run_songtest.ps1`: entera en botplay a 144 FPS sin errores, capturas de las dos salas, game over con
+  reintentar y pausa.
+
+### Golden Land (Mario's Madness V2)
+
+`golden-land-bf` contra `golden-land-mario`, que pasa a `golden-land-mario-evil`; GF `golden-land-gf`. Escenario
+`landstage` (`source/states/stages/LandStage.hx`, hereda de `MarioStage`):
+- Escenario pixel de Game Boy (`"stageUI": "golden-land-pixel"`): flechas `pixelUI/golden-land/GB_NOTE_assets`. Las
+  calificaciones y números (`images/golden-landUI/`) son de alta resolución: `LandStage.fixRatings` los deja al
+  tamaño del mod (Psych 1.0 los agrandaría x5,1). Chispazos blancos generados por el script (en el mod las notas
+  llevaban saturación -100), sin pixelar.
+- Cámara del juego con estática de TV y pantalla curvada (`TVStaticShader` + `shaders/VCRBorderShader.hx`), también
+  en el game over; sin ellos si los shaders están desactivados.
+- Sin cuenta atrás: fundido desde negro de 1 s. HUD gris (también con botplay) con el marco `GBhealthBarNEW`
+  (`MarioStage.healthFrameImage`).
+- La barra de tiempo miente: dice que la canción dura 0:43 hasta el evento "Timebar Gimmick" (38,9 s), que en 3 s
+  descubre la duración real.
+- A los 44,9 s ("Triggers Golden Land" 0) Mario se vuelve .EXE: fondo malo, estática encima de todo y GF escondida
+  bajo el suelo; sube temblando a los 68,4 s. Disparadores 5/6: HUD casi invisible y zoom antes del cambio;
+  7/8: la cámara se acerca al Mario que se ríe (106,6 y 108 s).
+- Evento "setProperty" (Lua del mod, aquí en Haxe): apaga y enciende la cámara del juego.
+- Game over propio (`LandGameOver`): sin BF; la imagen de BF tirado bajo la luz aparece en 20 s mientras la cámara
+  pasa de 0.8 a 1. Al reintentar suenan `GBconfirm` y la risa de Mario.
+- Diferencias a propósito: en el game over la cámara se queda centrada (en el mod seguía a un BF invisible y la
+  imagen se iba arriba a la izquierda) y la música empieza una vez; el chart empieza a 148 BPM (el del mod decía
+  174 y lo corregía su sección 0, que Psych 1.0 no lee); `cutscene2.mp4` (solo modo historia) no se usa.
+- Probada con `run_songtest.ps1`: entera en botplay a 144 FPS sin errores, las dos fases, game over con
+  reintentar y pausa.
+
+### Hakurei II (Amazing!Oneshots de OneQuart, Codename Engine)
+
+Carpeta `hakurei`. `tools/ports/hakurei.py`, que usa `codename.py` y `texture_fit.py`: chart "lunatic" a psych_v1
+(140 → 174 BPM justo al empezar la sección 90; eventos como `CNE <nombre>`), personajes con la escala 0.6 × 0.8 del
+escenario, atlas reducidos hasta el tamaño al que se ven (texturas de ~945 MB a ~255 MB; las miniaturas voladoras,
+que se dibujan a 0.1, de 256 MB a 4) con los offsets corregidos (`texture_fit.compensate_offset`), vídeo a 720p 60
+(de 48 a 14 MB) y los dos sonidos que eran WAV con extensión .ogg pasados a OGG Vorbis. Semana `fp_hakurei`.
+- `CodenameStage.hx`: base común de los mods de Codename (cámara y eventos copiados de `ClubStage` y generalizados:
+  qué strumline es cada lado, bops por paso/pulso/compás, colocar u ocultar strumlines, shaders). La usan también
+  Gorefield y Dustin'.
+- `HakureiStage.hx`: marco Touhou (camGame de 800x700 en (200, 10)), fondo con los shaders de raymarching de cada
+  fase, miniaturas voladoras, hadas y danmaku **solo de decorado** (como en el mod: las balas tapan notas pero no
+  hacen daño; la colisión de verdad está en Pendientes), diálogos con retratos, tarjetas de hechizo (Lavatein,
+  Kagome, Maze of Love, Four of a Kind con 4 clones), siluetas, vídeo (precargado en silencio) y `HakureiGameOver`.
+  `objects/HakureiHUD.hx` (estrellas de vida y de bomba, puntuación), `substates/HakureiPauseSubState.hx`.
+- Vida "Lunatic" (decisión del usuario): 5 estrellas al empezar, cada fallo quita una (5 fallos = muerte), las notas
+  normales no curan; `danmaku_NOTE` hay que evitarla (tocarla quita una estrella), `power_NOTE` da una. Una nota
+  larga fallada cuenta una sola vez (el escenario cobra el daño: Psych con "Guitar Hero sustains" no lo hacía).
+- **Bomba con ESPACIO** (acción `dodge`), 3 usos: tarjeta de Reimu y ola blanca, borra las balas, no salen nuevas en
+  3 s y **mientras dura los fallos no quitan vida** (las estrellas laten). Junto a las bombas sale `[SPACE]`.
+- Diferencias a propósito: "High Score" empieza en el récord guardado; con todo fallado Accuracy ya no marca 100 %;
+  el botplay dice "SKILL ISSUE" (lo del `songs/botplay.hx` del mod); no se portan los menús del mod.
+- Probada con `run_songtest.ps1`: entera en botplay a 144 FPS sin errores (capturas de cada fase, tarjetas y vídeo),
+  bomba con `-Press "dodge@24,dodge@40"`, notas de poder (`-Hit "power_NOTE"`: suben las estrellas), danmaku
+  (`-Hit "danmaku_NOTE"`: muere a los 23,6 s), pausa y game over con reintentar.
+
+### Ultra Field y Mondaylovania (Gorefield)
+
+Origen: `field/mods/gorefield` (Gorefield V2, Codename Engine 0.1.0). `tools/ports/gorefield.py` importa las canciones y las
+piezas comunes del mod (`images/gorefield/`, `data/gorefield/icons.json` y `gameover.json`). Semana `fp_gorefield`. Lo que
+hacían los scripts globales del mod está en Haxe:
+
+| Archivo | Qué hace |
+|---|---|
+| `states/stages/GorefieldStage.hx` | Lo común (hereda de `CodenameStage`): la cámara se asoma 15 px hacia la flecha; zoom por lado con "Change Stage Zoom"; bops de "Camera Bop"; notas Blue (no tocar: −0,25 y sonido) y Orange (tocar con media ventana; si pasan, −0,25 sin contar fallo); flechas tintadas antes de esas notas; rótulo de imagen al empezar; eventos de Gorefield; botplay forzado; shaders sobre `FlxG.game`; game over `GorefieldGameOver` con cámara, zoom y sonido por personaje. |
+| `objects/GorefieldHUD.hx` | Barra `healthbar_gray`, iconos animados (idle/losing) y Score / Misses / Accuracy de Codename. |
+| `objects/GorefieldTrail.hx` | Estela (el FlxTrail con caché del mod). |
+| `substates/GorefieldPauseSubState.hx` | Pausa con botones de imagen, Garfield y `Harbinger_Caps.otf`. |
+| `UltraFieldStage.hx` | Las flechas y notas del rival en una cámara girada 90° por debajo de camGame (cruzan la pantalla hacia la derecha), glow, warp y aberración, viñeta tintada, zooms del modchart. |
+| `MondaylovaniaStage.hx` | Bloom y aberración en todo el juego, estelas de colores, botplay forzado (pasos 1172–1200), piel de guitarra, la GF canta desde su strumline oculta (`ExtraSingers`), fundido a blanco. |
+
+Diferencias a propósito: sin cuenta atrás, sin pantalla de carga ni el minijuego tras tres muertes; los aciertos del botplay
+forzado no suman puntuación; las texturas solo se recortan (zoom hasta 1,75: no se pueden reducir sin perder calidad);
+`end-cutscene.mp4` (solo historia) está en Pendientes. Probadas: enteras en botplay sin errores (Mondaylovania tiene algún
+bajón corto: peor segundo 50 FPS), `-Hit "Blue Note"` y `-Skip "Orange Note"` matan, pausa y game over con reintentar.
+
+### Thermal Shock y Cornered (Friday Night Dustin')
+
+Origen: `dustin/mods/dustin` (Codename Engine), `charts/hard.json` (sin "Final Hours"). `tools/ports/dustin.py [--only=...]`
+(Pillow + el ffmpeg de Krita). Semana `fp_dustin`. Base común en `DustinStage` (hereda de `CodenameStage`): cámara que se
+asoma 15 px y se inclina 0,3°, zoom por strumline, "bops" por pulso, flechas a 0,65, aciertos ×0,75 y fallos ×2, eventos
+del mod (HUD Alpha, Screen Coverer, Cinematic Bars, Bloom/Contrast/Saturation/Vignette, Change Stage Zoom, Camera Speed,
+Lyrics, Video Cutscene…), HUD `DustinHUD` (barra con piel, tiempo, Score/Misses/Accuracy en DTM-Mono, calificaciones junto a
+la flecha, rótulo Undertale letra a letra), pausa `DustinPauseSubState` (la UndertalePause) y game over `DustinGameOver`
+(alma que se rompe, frase con la voz del personaje, música propia). Configuración en `data/<canción>/dustin.json`.
+- **Thermal Shock** (`core`, `ThermalShockStage`): Papyrus a la izquierda contra Chara; barra volteada; la strumline oculta
+  (copia de Papyrus y Phantom Sans) canta sola; fase homicida, aviso "rotate", vídeo a los 174,9 s, letras en japonés,
+  plataforma que sube con temblor. Los eventos basura de después del final se descartan.
+- **Cornered** (`waterfall`, `CorneredStage`): Undyne (strumline oculta) es la GF; iconos de Sans y Undyne juntos;
+  partículas de agua, sección de Papyrus fantasma con ola de flechas, botón ATTACK de adorno, Undyne blanca y luego la
+  Inmortal (rayo del ojo, nieve azul, barra de tiempo de 3:19 a 5:35); notas NOTE_undyne que llegan girando.
+- Diferencias a propósito: ventanas de acierto de Psych; vídeo centrado; botón ATTACK animado; la Undyne blanca es la
+  normal teñida (sin la copia de 176 MB); texturas reducidas sin bajar de la resolución a la que se ven (Thermal Shock
+  ~710 → ~468 MB, Cornered ~1000 → ~766 MB).
+- Probadas: enteras en botplay sin errores, pausa y game over con reintentar.
+
+### Found You (Vs Sonic.exe, NORMALCD)
+
+Normal CD (`found-you-normal`) contra Metal Sonic (`found-you-metal`), con Amy como GF (`found-you-amy`); los tres son atlas
+de Animate convertidos como los de chaos. Escenario `ncd` (`NCDStage.hx`); `sonic_exe.py --only=found-you`. Todo lo que el
+mod tenía en scripts va en Haxe: el cuarto (puerta, tele, robot, sombras), la oscuridad de "fadeBG", las flechas fuera de
+pantalla hasta "showNotes", la barra de vida sin marco (`SonicHUD` con `hudFrame = ''`), viñeta que late, barras de cine,
+seis shaders en las cámaras del juego y del HUD con sus eventos `*Flash`, el icono de Amy desde el pulso 648, el rótulo de
+Sonic CD en el pulso 40, las notas "BF Sing" y "BF and GF Sing", splashes de sangre (`SonicSplashes` con estilos `classic`
+y `blood`), letras (`SonicLyrics`). Game over `NCDGameOver`: Normal se ríe, RETRY? y una de 7 frases con subtítulo en
+inglés. El símbolo `idle` de Metal se renombra (`idle-symbol`) para que flxanimate no se llame a sí mismo. Probada entera
+(peor segundo 43 FPS), pausa y game over.
+
+### No Party (Mario's Madness V2)
+
+`no-party-bf` contra `no-party-hallyboo` (DJ Hallyboo), escenario `piracy` (`PiracyStage.hx`, hereda de `MarioStage`).
+`mario_madness.py --only=no-party`.
+- El mod encogía la ventana a 512x768 (una DS en vertical). **Aquí la ventana no se toca** (decisión del usuario): la vista va
+  en una columna de 480x720 en el centro y una cámara más (`bandCam`) dibuja encima el marco de una DS
+  (`images/no-party/ds_frame.png`, lo genera el script). Upscroll: arriba la pantalla de dibujar; downscroll, al revés.
+- Flechas DS pixel a ×2.6 (`PlayState.daPixelZoom`, vuelve a 6 al salir); las notas largas se alargan ×6/2.6.
+- HUD del mod: barra de imagen, puntuación BIOS en mayúsculas, sin iconos ni tiempo, calificaciones a 0.3 sin números.
+- **"Write DS" mejorado** (`objects/DSWriting.hx`; decisión del usuario: mismo daño, mejor sistema): se calca la palabra
+  con el ratón mientras se tocan las notas. Trazo continuo (el pincel se estampa cada 1,5 px entre lecturas del ratón),
+  ratón leído en la cámara donde se dibuja, guía hecha con la misma máscara que puntúa, y nota justa: cobertura del
+  "alma" de las letras (con 5 px de margen) × penalización por la tinta fuera de la palabra; garabatear todo o calcar
+  solo un trozo puntúan bajo. Al acabar cada palabra sale la nota ("87.4%  GREAT!"). Daño sin cambios: (100 − nota)/30
+  ("criminal" /20); con botplay no quita vida. Constantes de ajuste arriba en `DSWriting`.
+- Game over `PiracyGameOver`: cárcel y aviso antipiratería, 6 frases de Hallyboo; reintentar con un clic en la cárcel o con
+  aceptar.
+- Pruebas: `run_songtest.ps1 -AutoDraw 100` (calca solo, nota ~100, no pierde vida) y `-AutoDraw 0` (muere tras "pirate"),
+  lo anota en `no_party_autodraw.txt`; `-Downscroll` prueba con las flechas abajo sin tocar las opciones guardadas.
+
+### Prey (Vs Sonic.exe, STARVED)
+
+`python tools/ports/prey.py [carpeta sanic] [--debug-floors=<carpeta>]`. Runner por Stardust Speedway en pixel ×6. Lógica en
+`PreyStage.hx` y `objects/Prey*.hx` (Floors, Hazards, HUD, Splashes, Lights, SkyParade).
+- La pista: el `SongFloors` del mod solo está compilado en el exe. **El script deduce de los píxeles de cada suelo la altura
+  de la pista** (`data/prey/floors.json`: niveles a 64 px y rampas de 131 px) y BF la sigue (decisión del usuario: probar
+  así; según quede, decide él; está en Pendientes). `--debug-floors` guarda imágenes con el perfil dibujado.
+- Saltar con Esquivar (ESPACIO). Los anillos son la vida: empiezas con 10; un fallo quita 1; un golpe, todos (2 s de
+  invulnerabilidad); sin anillos, fallar o un golpe mata. Peligros al azar: pinchos, badnik que embiste, pájaro con
+  gancho, abeja con caja de fuego. En botplay salta solo.
+- HUD de Sonic (SCORE, TIME, RINGS), rótulo, barras de cine, letras palabra a palabra (en inglés). Las luces de la pista
+  (`MapLights`) y el shader del desfile del cielo se sacaron del exe; el desfile (`SkyParade`) es una versión mínima.
+- Arreglos sobre el mod: la calidad baja ya no revienta; el ghost tapping forzado no se guarda en las opciones.
+- Probada entera en botplay sin morir, salto con `-Press "dodge@40"`, pausa y game over (?CONTINUE?).
+
+### Perseverance y Broken Reality (Friday Night Dustin')
+
+Mismo origen y script (`dustin.py --only=perseverance` / `--only=broken-reality`); van sobre la base `DustinStage`. Nuevo en la
+base: "Change Strum Skin" pixel (17x17 a x6, las largas `_ENDs` 7x6), `DustinZoomSprite` (el zoomFactor de Codename),
+`DustinFollowCamera` (capas con sus propios shaders que copian la cámara del juego) y filtros que solo se ponen cuando hacen
+algo (`setFiltersIfChanged`).
+- **Perseverance** (`ruins_exit`, `PerseveranceStage`): Sans contra BF/Frisk; cinco cámaras como el mod. Siluetas y gris con
+  ruido al principio, el color vuelve hacia los 75 s; sección pixel 113,4-153 s (la cámara gira -120°, solo PILLARS y Sans
+  pixel, BF invisible, flechas y notas pixel); niebla, degradado y nieve que siguen a la cámara; GF fantasma flotando desde
+  203 s; flechas que ondulan. **Gaster Blaster**: se esquiva con Esquivar (ESPACIO) entre 193,4 y 203,27 s (0,8 s de
+  esquive); si no, la vida baja a 0.05. El botplay esquiva solo (salvo que se pulse a mano).
+- **Broken Reality** (`hall`, `BrokenRealityStage`): BF a la izquierda contra Sans; Papyrus fantasma (strumline oculta)
+  canta solo; reflejos en el suelo; Papyrus rojo con estelas y la cabeza en órbita; almas sin escenario; imágenes "cine".
+  Vídeo de entrada (se salta manteniendo ESPACIO 2 s: salta a 32,9 s) y "let's go" (74 s, de 4K a 1080p). **Ataques**: 23
+  barras de Undertale; Esquivar en el centro: PERFECT/GOOD/BAD curan; BF se teletransporta junto a Sans. **Drenaje** por las
+  notas de Sans y Papyrus. **Flechas que cambian de sentido** (49 veces) con transición, tinte azul y el HUD arriba. El
+  botplay ataca solo (PERFECT) salvo que se pulse en ese ataque.
+- Diferencias a propósito: un solo `epicimpact` (el mod lo ejecutaba dos veces); `goLeftScroll` (no existe en el mod) no hace
+  nada; sin destellos no hay parpadeo ni destello del HUD. Texturas: solo recortes (los zooms no dejan reducir), salvo el
+  alma de GF.
+- Probadas: enteras en botplay sin errores; Blaster con `-Press "dodge@202.9"` (se libra) y `"dodge@195"` (vida 0.05);
+  ataque con `-Press "dodge@44.85"` (cura) y `"dodge@44.2"` (fallo); pausa y game over con reintentar.
+
+### Cataclysm (Gorefield)
+
+`gorefield.py --only=cataclysm`. Escenario `gorefield-god` (`CataclysmStage.hx`, hereda de `GorefieldStage`). 7:55 a
+150/180/130/195 BPM y cinco fases: cielo (Jon flota con estela → godfield-alto a los 105,8 s), castigo (164 s), lasaña
+(209,3 s), Undertale (254,7 s) y rayo (371,6 s; crucifixión a los 407,5 s y BF pegado fotograma a fotograma a la mano de
+ultragodfield desde los 411 s). Cada cambio de fase lleva zoom, aberración y fundido a negro. Sin cuenta atrás: el vídeo de
+entrada se abre al empezar y la canción arranca cuando ya avanza (como yararara); los otros dos vídeos se precargan quietos y
+van por encima del HUD.
+- **Memoria** (decisión del usuario): nada se precarga con el "Change Character" de Psych; cada fase se carga en segundo plano
+  (`objects/BackgroundImageLoader.hx`: decodifica en otro hilo y sube una textura por fotograma) en un hueco sin notas, y la
+  anterior se libera. Pico ~640 MB en vez de ~1,9 GB. Atlas recortados; reducidos solo los que se ven pequeños (nermal-fall y
+  la crucifixión x0,75, el cielo x0,77).
+- Los 4 ángeles cantan con `ExtraSingers`. Shaders glow, drunk, chromaticWarp, warp y partículas (`particles.frag` arreglado
+  para GLSL estricto); flechas `god` y chispazos de Godfield. Game over: godnermaldeath con la música de Godfield.
+- Fallos del mod que se mantienen: la transición de godfield-alto no se ve y el sonido de Godfield solo suena con el primer
+  BF (`CataclysmStage.GODFIELD_SOUND_FIRST_BF_ONLY`). `cutscene.mp4` y los créditos (solo historia) están en Pendientes.
+- Probada entera en botplay sin errores (peor segundo 60 FPS), pausa y game over con reintentar.
+
+### Correcciones tras la primera prueba del usuario (18/11/2026)
+
+- **Cámara en Gorefield y Dustin'** (y cualquier escenario sobre `CodenameStage`): los charts traen "Camera Movement"
+  con un solo parámetro (`[1]`). En hxcpp, leer más allá del final del array de `haxe.Json.parse` no da `null` sino 0,
+  así que el evento parecía pedir un salto o un tween de cámara, y el tween le quitaba el objetivo a la cámara, que dejaba
+  de seguir a los personajes. `CodenameStage.parseParams` rellena los parámetros que faltan con `null`: ahora la cámara
+  se desliza hacia quien canta como en vanilla (followLerp de Psych) y solo salta o hace tween si el evento lo pide.
+- **Icono de Sans en Cornered**: `dustin.py` guardaba el icono `genocides-sans` (el del rayo del ojo) con el mismo
+  nombre que `cornered-sans` y lo pisaba. Ahora son `cornered-sans` (el Sans con capucha) y `cornered-genocides-sans`.
+- **Metal Sonic en Found You**: su símbolo de reposo tiene 14 fotogramas y el JSON del mod pedía 0-14 para `idle` y
+  15-29 para `idle-loop`; los que sobran volvían al principio del rebote y se colaba un segundo golpe a destiempo.
+  `sonic_exe.py` (`fix_indices_out_of_range`) quita los índices que se salen del símbolo: `idle` = 0-13 y sin
+  `idle-loop`. Lo mismo en el `endinganim-loop` de Amy.
+- **Vídeos precargados** (Cataclysm, Hakurei II y el evento de vídeo de Dustin'): pausar o mover el vídeo dentro de
+  `onFormatSetup` (hxvlc lo lanza con su `textureMutex` cogido) podía bloquear el juego; se hace al final del fotograma.
+- **Pantalla de carga** (`LoadingState`, fallo de Psych): los hilos sumaban `loaded++` sin candado y la cuenta podía
+  no llegar nunca al total; sin pantalla de carga el juego se quedaba esperando para siempre ("no responde"). Lo
+  destapó Cataclysm en la release; ahora la suma va con `loadedLock`.
+- Pruebas nuevas en `run_songtest.ps1`: `-AnimLog "a,b"` (animación y fotograma de BF y del rival, y posición y
+  objetivo de la cámara, en `anim_log.txt`), el resumen dice los saltos de cámara y los FPS reales por segundo.
+  `-Downscroll` y, en `Main`, `-botplay` (con `-song`) y `-freeplay`.
 

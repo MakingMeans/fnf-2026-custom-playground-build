@@ -1,0 +1,119 @@
+{
+	"title": "broken Reality",
+	"subtitle": "* by Mar Mar, Skie/pause(0.5)/\n* ft. Madhayter, Choma, Chezzar, David0414",
+	"color": null,
+	"stageZoom": 0.455,
+	"lineZooms": {
+		"0": -1,
+		"1": 0.455,
+		"2": 0.2
+	},
+	"linePoints": {
+		"2": [
+			3801.5,
+			2178.5
+		]
+	},
+	"skins": {
+		"health": "br",
+		"time": "br",
+		"notes": "br",
+		"splash": null
+	},
+	"strumRatios": {
+		"0": 0.75,
+		"1": 0.25,
+		"2": 0.5,
+		"3": 0.25
+	},
+	"pause": {
+		"character": "broken-reality",
+		"x": 0,
+		"y": 0,
+		"stats": "* SANS 97 ATK 81 DEF \n* The final battle begins.\n* Moonlight shines through your sins.",
+		"isMonster": false
+	},
+	"gameOver": {
+		"isMonster": false,
+		"quote": "i'll be waiting.",
+		"voice": "sans",
+		"music": "broken-reality/gameover",
+		"retry": "broken-reality/gameover-retry"
+	},
+	"events": [
+		"Add Camera Zoom",
+		"BPM Change",
+		"Bloom Effect",
+		"Camera Flash",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Camera Speed",
+		"Change Character",
+		"Change Character Offset",
+		"Change HUD Alpha",
+		"Change Health Time Bar",
+		"Change Scroll Speed",
+		"Change Stage Zoom",
+		"Change Strum Skin",
+		"Cinematic Bars",
+		"HScript Call",
+		"Lyrics",
+		"New Change HUD Alpha",
+		"Play Animation",
+		"Saturation Effect",
+		"Screen Coverer",
+		"Screen Vignette",
+		"Update Pause Infos",
+		"Video Cutscene"
+	],
+	"videos": {
+		"br_opening": "broken-reality/br_opening",
+		"br-letsgo": "broken-reality/br-letsgo"
+	},
+	"extraLines": {
+		"3": {
+			"slot": "dad",
+			"player": false,
+			"characters": [
+				"broken-reality-phantom-paps"
+			]
+		}
+	},
+	"camOffsets": {
+		"broken-reality-sans": [
+			-340.0,
+			50.0
+		],
+		"broken-reality-sans-alt": [
+			-330.0,
+			50.0
+		],
+		"broken-reality-bf": [
+			-966.0,
+			71.0
+		],
+		"broken-reality-phantom-paps": [
+			-400.0,
+			50.0
+		],
+		"broken-reality-phantom-paps-head": [
+			10.0,
+			0.0
+		],
+		"broken-reality-phantom-paps-body": [
+			190.0,
+			50.0
+		],
+		"broken-reality-bf-soul": [
+			-60.0,
+			35.0
+		],
+		"broken-reality-gf-soul": [
+			-1180.0,
+			0.0
+		]
+	},
+	"iconOffsets": {},
+	"textures": {},
+	"songLength": 455336
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="flandre.png">
+	<SubTexture name="flandre_fly_down0000" x="0" y="0" width="252" height="240" frameX="0" frameY="0" frameWidth="252" frameHeight="240"/>
+	<SubTexture name="flandre_fly_down0001" x="252" y="0" width="251" height="235" frameX="0" frameY="-4" frameWidth="252" frameHeight="240"/>
+	<SubTexture name="flandre_fly_down0002" x="503" y="0" width="252" height="231" frameX="0" frameY="-9" frameWidth="252" frameHeight="240"/>
+	<SubTexture name="flandre_fly_idle0000" x="755" y="0" width="391" height="238"/>
+	<SubTexture name="flandre_fly_idle0001" x="0" y="240" width="391" height="238"/>
+	<SubTexture name="flandre_fly_idle0002" x="391" y="240" width="391" height="238"/>
+	<SubTexture name="flandre_fly_left0000" x="782" y="240" width="267" height="236" frameX="-17" frameY="0" frameWidth="284" frameHeight="236"/>
+	<SubTexture name="flandre_fly_left0001" x="0" y="478" width="275" height="236" frameX="-9" frameY="0" frameWidth="284" frameHeight="236"/>
+	<SubTexture name="flandre_fly_left0002" x="275" y="478" width="284" height="236"/>
+	<SubTexture name="flandre_fly_right0000" x="559" y="478" width="267" height="236" frameX="0" frameY="0" frameWidth="287" frameHeight="236"/>
+	<SubTexture name="flandre_fly_right0001" x="826" y="478" width="277" height="236" frameX="0" frameY="0" frameWidth="287" frameHeight="236"/>
+	<SubTexture name="flandre_fly_right0002" x="0" y="714" width="287" height="236"/>
+	<SubTexture name="flandre_fly_up0000" x="287" y="714" width="251" height="241" frameX="0" frameY="-9" frameWidth="251" frameHeight="250"/>
+	<SubTexture name="flandre_fly_up0001" x="538" y="714" width="251" height="246" frameX="0" frameY="-4" frameWidth="251" frameHeight="250"/>
+	<SubTexture name="flandre_fly_up0002" x="789" y="714" width="251" height="250"/>
+</TextureAtlas>

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "phantom_sans_idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-5.6,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "phantom_sans_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-9.8,
+				-33.6
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "phantom_sans_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				35.0,
+				-3.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "phantom_sans_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-12.6,
+				-3.5
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "phantom_sans_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-5.6,
+				72.1
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/thermal-shock/homiecide_homiecide_phantom",
+	"position": [
+		300.0,
+		-300.0
+	],
+	"healthicon": "thermal-shock-sans",
+	"flip_x": true,
+	"healthbar_colors": [
+		0,
+		130,
+		217
+	],
+	"camera_position": [
+		556.0,
+		149.0
+	],
+	"sing_duration": 5.545,
+	"scale": 0.7,
+	"vocals_file": ""
+}

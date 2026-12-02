@@ -172,7 +172,8 @@ La forma fácil: elige el nodo (V) y pulsa **A** (o el botón *Elegir aspecto (A
 nombre; **un clic** en uno se lo pone al nodo con su animación, su aspecto al superarlo y sus FPS (CTRL+Z
 lo deshace) y los nodos nuevos salen con él. Esa paleta no pinta. Hay: niveles grandes y medianos
 (amarillo, rojo), el blanco, niveles en tierra, el punto de Mario's Madness, casa de Yoshi, casa fantasma,
-casa, castillos (el de MM, el de SMW, fortaleza, castillo de jefe y el de Bowser), los 4 interruptores
+casa, castillos (el de MM; la torre de SMW sola o con su cartel del 1 al 7 a la derecha, *Cast. N*, o a la
+izquierda, *N Cast.*; fortaleza; el castillo de Bowser con o sin el cartel BOWSER), los 4 interruptores
 (pulsados al superarlos), estrellas, tuberías (verde, gris, SMW), puerta azul, el vacío de Game Boy, el
 candado e *Invisible*. La lista está en `NODE_LOOKS` (OverworldEditorState); los de SMW los recorta
 `tools/build_node_sprites.py` de `og_mario/level_tiles` y `level_blocks`, cada uno en su atlas de
@@ -180,6 +181,17 @@ candado e *Invisible*. La lista está en `NODE_LOOKS` (OverworldEditorState); lo
 
 **Sobre cuáles se pone BF de pie** (se centran bajo él y suben 3 px): tuberías, castillos, fortalezas,
 casas, interruptores, estrellas y puertas (lo dice el nombre de la imagen).
+
+**Castillos compuestos de SMW** (17/11/2026): en SMW un castillo del mapa son varios tiles juntos. La torre
+(`overworld/nodes/smw_castle`) es las almenas + el cuerpo con su base verde y el cartel del número, todo en un
+fotograma de 52x32 con el hueco del cartel a los dos lados; al superarla queda derrumbada con la bandera (el
+cartel se queda). El de Bowser (`smw_bowser_castle`, 72x64) se monta de la hoja original con la lava animada y
+el cartel BOWSER dibujado (no está en las hojas). En estas imágenes BF no va en el centro del dibujo: el punto
+que se pone en el nodo está en `OverworldState.NODE_ANCHORS` (la torre: su centro; Bowser: el pie de la
+escalera).
+
+**BF siempre por encima de los nodos, caminos y puntitos que toca** (17/11/2026): antes solo se subía cuando
+su centro ya estaba dentro del nodo, y al llegar subiendo o bajando se veía un instante por debajo.
 
 ### Aspecto de un nodo desde un tile cualquiera de la paleta
 

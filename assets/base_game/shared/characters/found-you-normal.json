@@ -1,0 +1,146 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				-533.1,
+				-235.7
+			],
+			"anim": "danceLeft",
+			"fps": 24,
+			"name": "dance",
+			"indices": [
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20
+			]
+		},
+		{
+			"offsets": [
+				-533.1,
+				-235.7
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "danceRight",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10
+			],
+			"name": "dance"
+		},
+		{
+			"offsets": [
+				-428.7,
+				-255.7
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "left"
+		},
+		{
+			"offsets": [
+				-479.5,
+				-296.6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "down"
+		},
+		{
+			"offsets": [
+				-531.5,
+				-201.5
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "up"
+		},
+		{
+			"offsets": [
+				-577.7,
+				-250.1
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "right"
+		},
+		{
+			"offsets": [
+				-564.5,
+				-208.2
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "dialogue",
+			"indices": [],
+			"name": "bringiton"
+		},
+		{
+			"offsets": [
+				-823.3,
+				-434.2
+			],
+			"loop": false,
+			"fps": 30,
+			"anim": "intro",
+			"indices": [],
+			"name": "cdintro"
+		},
+		{
+			"offsets": [
+				-525.6,
+				-230.6
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "outro",
+			"loop": false,
+			"name": "outro"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/found-you/normal",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "found-you-normal",
+	"flip_x": false,
+	"healthbar_colors": [
+		94,
+		116,
+		163
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 6,
+	"scale": 0.55
+}
