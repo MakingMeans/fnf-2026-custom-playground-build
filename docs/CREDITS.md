@@ -239,3 +239,16 @@ aquí en adelante, `Q/`).
 - Las voces del game over de Bad Day.
 - Los autores del arte y de la música del mapa de Mario's Madness.
 - Por canción en World of Chaos: música, chart, voces y arte.
+
+## Overworld al estilo de Mario's Madness y pantalla de códigos de Gorefield (05/12/2026)
+
+- **Mapa**: estética del `WarpState.hx` de *Mario's Madness* V2 (código de Dewott y el equipo de MM): marco
+  `warpzone/overworld_overlay` y la fuente `smwWORLDS.TTF` (repo de MM; "Super Mario World" de
+  David Fens). El mosaico es nuestro (el de MM usaba
+  openfl.MosaicShader). Super Mario World es de Nintendo.
+- **Códigos**: *Gorefield* V2 (`Q/field`). Panel `MENU_CODE_STATIC`, cursor `carcet`, botón `enter`, hoja `papel`, cuadro
+  `TEXT_BOX`, tele `TV_CODE`, fondo `WEA_ATRAS`, imágenes y vídeos de sus códigos de broma (de su equipo y de youtubers que colaboraron con el mod), sonidos `Code_Write_Song`,
+  `Enter_Code_Sound`, `Open_and_Close_Secret_Menu`, `locked`, `secretsong`, `showPaper`, `hidePaper`, `vineboom`,
+  `confirmMenu`, `cancelMenu`, y las fuentes `pixelart.ttf` y `papercuts-2.ttf`. La lógica está rehecha a partir de su
+  `StoryMenuScreen.hx` (Lunar Cleint, EstoyAburridow y el equipo de Gorefield). Garfield es de Jim Davis.
+

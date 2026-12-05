@@ -1,0 +1,174 @@
+{
+	"codes": [
+		{
+			"code": "LASAGNA",
+			"action": "exp",
+			"value": 500,
+			"message": "Lasagna smells delicious...\n+500 EXP!"
+		},
+		{
+			"code": "CATNIP",
+			"action": "key",
+			"value": "catnip_key",
+			"message": "You found the CATNIP KEY!\nIt does not open anything... yet."
+		},
+		{
+			"code": "TEST",
+			"action": "song",
+			"value": "test",
+			"play": true,
+			"message": "New song unlocked in Freeplay: TEST"
+		},
+		{
+			"code": "MONDAY",
+			"action": "message",
+			"message": "I hate Mondays."
+		},
+		{
+			"code": "HUMUNGOSAURIO",
+			"action": "image",
+			"value": "gorefield_codes/easter/humungosaurio"
+		},
+		{
+			"code": "PERUFIELD",
+			"action": "image",
+			"value": "gorefield_codes/easter/cuy"
+		},
+		{
+			"code": "PIJURRO",
+			"action": "image",
+			"value": "gorefield_codes/easter/pijurro"
+		},
+		{
+			"code": "BUFFIELD",
+			"action": "image",
+			"value": "gorefield_codes/easter/buffield"
+		},
+		{
+			"code": "PENKARU",
+			"action": "image",
+			"value": [
+				"gorefield_codes/easter/penkaru1",
+				"gorefield_codes/easter/penkaru2",
+				"gorefield_codes/easter/penkaru3",
+				"gorefield_codes/easter/penkaru4"
+			]
+		},
+		{
+			"code": "TANUKI",
+			"action": "video",
+			"value": "gorefield_codes/tanuki"
+		},
+		{
+			"code": "CABROS",
+			"action": "video",
+			"value": "gorefield_codes/cabros"
+		},
+		{
+			"code": "CANDEL",
+			"action": "video",
+			"value": "gorefield_codes/candel"
+		},
+		{
+			"code": "MAGO",
+			"action": "video",
+			"value": "gorefield_codes/mago"
+		},
+		{
+			"code": "SOY NOCHE",
+			"action": "video",
+			"value": "gorefield_codes/soy_noche"
+		},
+		{
+			"code": "DASITO",
+			"action": "video",
+			"value": "gorefield_codes/dasito"
+		},
+		{
+			"code": "PEDAZO",
+			"action": "video",
+			"value": "gorefield_codes/pedazo"
+		},
+		{
+			"code": "TAEYAI",
+			"action": "video",
+			"value": "gorefield_codes/taeyai"
+		},
+		{
+			"code": "NIFFIRG",
+			"action": "video",
+			"value": "gorefield_codes/niffirg"
+		},
+		{
+			"code": "CASSETTE",
+			"action": "video",
+			"value": "gorefield_codes/cassette"
+		},
+		{
+			"code": "ESTOY",
+			"action": "video",
+			"value": "gorefield_codes/estoy",
+			"warning": "The music in this video is copyrighted.\nContinue?"
+		},
+		{
+			"code": "RECIPE",
+			"action": "video",
+			"value": "gorefield_codes/recipe"
+		},
+		{
+			"code": "GOKU BLACK",
+			"action": "video",
+			"value": "gorefield_codes/goku_black"
+		},
+		{
+			"code": "CHART",
+			"action": "video",
+			"value": "gorefield_codes/chart"
+		},
+		{
+			"code": "RETURN",
+			"action": "video",
+			"value": "gorefield_codes/return"
+		},
+		{
+			"code": "MANIAS",
+			"action": "video",
+			"value": "gorefield_codes/manias"
+		},
+		{
+			"code": "FREE DIAMOND",
+			"action": "video",
+			"value": "gorefield_codes/free_diamond"
+		},
+		{
+			"code": "SPIDERS",
+			"action": "video",
+			"value": "gorefield_codes/spiders"
+		},
+		{
+			"code": "SANS",
+			"action": "video",
+			"value": "gorefield_codes/sans"
+		},
+		{
+			"code": "JLOOR",
+			"action": "video",
+			"value": "gorefield_codes/jloor"
+		},
+		{
+			"code": "FNF",
+			"action": "video",
+			"value": "gorefield_codes/fnf"
+		},
+		{
+			"code": "TOP 5",
+			"action": "video",
+			"value": "gorefield_codes/top_5"
+		},
+		{
+			"code": "PUEBLO MARRON",
+			"action": "video",
+			"value": "gorefield_codes/pueblo_marron"
+		}
+	]
+}

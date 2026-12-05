@@ -1533,7 +1533,7 @@
 		{"x": 368, "front": false, "y": 112, "fps": 0, "anim": "bush", "scale": 1, "flipX": false, "image": "overworld/world1/props", "flipY": false, "alpha": 1},
 		{"x": 360, "anim": "bush", "fps": 0, "y": 112, "front": false, "scale": 1, "image": "overworld/world1/props", "flipX": false, "flipY": false, "alpha": 1}
 	],
-	"walkSpeed": 60,
+	"walkSpeed": 48,
 	"bgAnim": "idle",
 	"gridSize": 8
 }

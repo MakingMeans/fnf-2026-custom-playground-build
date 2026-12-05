@@ -9,7 +9,7 @@
 	"gridSize": 16,
 	"startNode": "s1",
 	"player": "overworld/overworld_bf",
-	"walkSpeed": 60,
+	"walkSpeed": 48,
 	"nodes": [
 		{"id": "s1", "x": 64, "y": 96, "type": "level", "image": "overworld/og_mario/level_tiles", "anim": "tile0002", "animDone": "tile0003", "fps": 0, "name": "Sub 1", "song": "tutorial1", "week": "test_levels", "difficulty": "", "world": "", "unlocked": true,
 			"unlocks": ["s2"]

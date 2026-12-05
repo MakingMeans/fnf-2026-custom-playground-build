@@ -15,6 +15,8 @@ import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.text.FlxText.FlxTextFormat;
 import flixel.text.FlxText.FlxTextFormatMarkerPair;
 import shaders.IrisShader;
+import shaders.MosaicShader;
+import openfl.filters.ShaderFilter;
 
 /**
  * Mapa estilo Super Mario World: BF camina de nodo en nodo por caminos y entra a los niveles.
@@ -97,8 +99,8 @@ class OverworldState extends MusicBeatState
 	static inline final SFX_WRONG:String = 'overworld/wrong';   // no se puede: cerrado o sin destino
 	static inline final SFX_BACK:String = 'overworld/back';     // salir del mapa
 
-	static inline function sfx(key:String, ?volume:Float = 1)
-		FlxG.sound.play(Paths.sound(key), volume);
+	static inline function sfx(key:String, ?volume:Float = 1):FlxSound
+		return FlxG.sound.play(Paths.sound(key), volume);
 
 	function savePosition()
 	{
@@ -222,7 +224,7 @@ class OverworldState extends MusicBeatState
 	{
 		if (FlxG.sound.music != null) FlxG.sound.music.stop();
 		fromOverworld = false;
-		irisOpenNext = true;
+		fadeOpenNext = true; // Mario's Madness: el negro se aclara a saltos (antes, iris)
 		FlxTransitionableState.skipNextTransOut = true;
 		MusicBeatState.switchState(new OverworldState());
 	}
@@ -391,9 +393,18 @@ class OverworldState extends MusicBeatState
 		#end
 
 		camGame = initPsychCamera();
+		// estilo Mario's Madness: el mapa se ve por la ventana de un marco de SMW (VIEW_*), con bandas negras a los
+		// lados; encima de la ventana va camFx (iris y mosaico) y encima de todo camHUD (marco, nombre, game over)
+		camGame.x = VIEW_X;
+		camGame.y = VIEW_Y;
+		camGame.setSize(VIEW_W, VIEW_H);
+		camFx = new FlxCamera(VIEW_X, VIEW_Y, VIEW_W, VIEW_H);
+		camFx.bgColor.alpha = 0;
+		FlxG.cameras.add(camFx, false);
 		camHUD = new FlxCamera();
 		camHUD.bgColor.alpha = 0;
 		FlxG.cameras.add(camHUD, false);
+		setupMapShaders();
 
 		persistentUpdate = false;
 		FlxG.mouse.visible = false;
@@ -444,6 +455,13 @@ class OverworldState extends MusicBeatState
 			showError('Secret exit!', 0xFFFFD84A);
 		}
 
+		playMapMusic();
+
+		super.create();
+	}
+
+	function playMapMusic()
+	{
 		if (worldFile.music != null && worldFile.music.length > 0)
 		{
 			// se sigue con la que suena solo si es de verdad la del mapa: el menu, Freeplay o el
@@ -453,14 +471,14 @@ class OverworldState extends MusicBeatState
 				&& lastMusicSound != null && @:privateAccess current._sound == lastMusicSound;
 			if (!same)
 			{
-				FlxG.sound.playMusic(Paths.music(worldFile.music));
+				// Mario's Madness: la musica del mapa entra en fundido (de 0 a su volumen en 1 s)
+				FlxG.sound.playMusic(Paths.music(worldFile.music), 0);
+				FlxG.sound.music.fadeIn(1, 0, 1);
 				lastMusic = worldFile.music;
 				lastMusicSound = @:privateAccess FlxG.sound.music._sound;
 			}
-			FlxG.sound.music.volume = 1;
+			else FlxG.sound.music.volume = 1;
 		}
-
-		super.create();
 	}
 
 	static var lastMusicSound:openfl.media.Sound = null;
@@ -1758,7 +1776,7 @@ class OverworldState extends MusicBeatState
 		addPlayerAnim('climb', anims, 'climb');
 
 		if (player.animation.getByName('walk_down') == null && anims.length > 0)
-			player.animation.addByPrefix('walk_down', anims[0], 8, true);
+			player.animation.addByPrefix('walk_down', anims[0], BF_FPS, true);
 
 		// un jugador sin animacion de warp propia (dead_overworld_bf): gira sobre si mismo con el
 		// primer fotograma de cada direccion, que es lo que hace la de overworld_bf
@@ -1770,7 +1788,7 @@ class OverworldState extends MusicBeatState
 				var walk = player.animation.getByName(dir);
 				if (walk != null && walk.frames.length > 0) spin.push(walk.frames[0]);
 			}
-			if (spin.length == 4) player.animation.add('warp', spin, 8, true);
+			if (spin.length == 4) player.animation.add('warp', spin, BF_FPS, true);
 		}
 
 		player.animation.play('walk_down');
@@ -1784,49 +1802,64 @@ class OverworldState extends MusicBeatState
 		for (anim in anims)
 		{
 			if (anim.toLowerCase().indexOf(lower) < 0) continue;
-			player.animation.addByPrefix(name, anim, 8, true);
+			player.animation.addByPrefix(name, anim, BF_FPS, true);
 			return;
 		}
 	}
 
+	/** Las animaciones de BF en el mapa van a 6 fps, como en Mario's Madness. */
+	static inline final BF_FPS:Int = 6;
+
 	function buildHUD()
 	{
-		var bar:FlxSprite = new FlxSprite(0, FlxG.height - 52).makeGraphic(FlxG.width, 52, FlxColor.BLACK);
-		bar.alpha = 0.55;
-		bar.cameras = [camHUD];
-		add(bar);
+		// bandas negras a los lados del marco (la "pantalla de SNES" mide 256 px x3 = 768)
+		for (bandX in [0.0, FRAME_X + FRAME_SIZE])
+		{
+			var band:FlxSprite = new FlxSprite(bandX, 0).makeGraphic(Std.int(FRAME_X) + 2, FlxG.height, FlxColor.BLACK);
+			band.scrollFactor.set();
+			band.cameras = [camHUD];
+			add(band);
+		}
 
-		nameTxt = new FlxText(10, FlxG.height - 48, FlxG.width - 20, '', 24);
-		nameTxt.setFormat(Paths.font('vcr.ttf'), 24, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		// el marco de SMW de Mario's Madness (warpzone/overworld_overlay): borde beige, BF arriba con "x00" y la ventana
+		frame = new FlxSprite();
+		frame.frames = Paths.getSparrowAtlas('overworld/overworld_overlay');
+		frame.animation.addByPrefix('idle', 'overworld overlay idle', 6, true);
+		frame.animation.play('idle');
+		frame.antialiasing = false;
+		frame.setGraphicSize(FRAME_SIZE);
+		frame.updateHitbox();
+		frame.setPosition(FRAME_X, FRAME_Y);
+		frame.scrollFactor.set();
+		frame.cameras = [camHUD];
+		add(frame);
+
+		// el nombre del nivel arriba, en negro con la fuente de SMW (screenText de WarpState)
+		nameTxt = new FlxText(515, 70, 430, '', 24);
+		nameTxt.setFormat(Paths.font(MAP_FONT), 24, FlxColor.BLACK, LEFT);
+		nameTxt.antialiasing = false;
 		nameTxt.cameras = [camHUD];
 		add(nameTxt);
 
+		// las ayudas de teclas ya no se ven (como en MM); el objeto se queda por si algo lo toca
 		var backHint:String = returnToEditor ? 'BACK: back to the editor' : 'BACK: menu';
-		hintTxt = new FlxText(10, FlxG.height - 22, FlxG.width - 20, 'ACCEPT: enter    $backHint    R twice: reset this world and its subworlds', 14);
-		hintTxt.setFormat(Paths.font('vcr.ttf'), 14, 0xFFCCCCCC, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		hintTxt.cameras = [camHUD];
-		add(hintTxt);
+		hintTxt = new FlxText(0, 0, 10, 'ACCEPT: enter    $backHint    R twice: reset this world and its subworlds', 14);
+		hintTxt.visible = false;
 
-		// progreso del mundo, a la derecha de la barra
+		// progreso y secretos: abajo en el borde del marco, pequenos y en negro (MM no los tiene)
+		var parts:Array<String> = [];
 		var count:Array<Int> = OverworldData.levelCount(curWorld, worldFile, parentWorlds());
-		if (count[1] > 0)
+		if (count[1] > 0) parts.push('CLEARED ${count[0]}/${count[1]}');
+		var secrets:Array<Int> = OverworldData.secretCount(curWorld, worldFile);
+		if (secrets[1] > 0) parts.push('SECRETS ${secrets[0]}/${secrets[1]}');
+		if (parts.length > 0)
 		{
-			var progressTxt:FlxText = new FlxText(10, FlxG.height - 44, FlxG.width - 20, 'Cleared: ${count[0]}/${count[1]}', 18);
-			progressTxt.setFormat(Paths.font('vcr.ttf'), 18, count[0] >= count[1] ? DONE_COLOR : FlxColor.WHITE, RIGHT,
-				FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			// mario2.ttf (la del HUD de Mario's Madness): la de SMW no tiene "/" y sus numeros son pequenos
+			var progressTxt:FlxText = new FlxText(VIEW_X, VIEW_Y + VIEW_H + 12, VIEW_W, parts.join('    '), 20);
+			progressTxt.setFormat(Paths.font('mario2.ttf'), 20, FlxColor.BLACK, RIGHT);
+			progressTxt.antialiasing = false;
 			progressTxt.cameras = [camHUD];
 			add(progressTxt);
-		}
-
-		// salidas secretas del mundo, si tiene
-		var secrets:Array<Int> = OverworldData.secretCount(curWorld, worldFile);
-		if (secrets[1] > 0)
-		{
-			var secretTxt:FlxText = new FlxText(10, FlxG.height - 22, FlxG.width - 20, 'Secrets: ${secrets[0]}/${secrets[1]}', 14);
-			secretTxt.setFormat(Paths.font('vcr.ttf'), 14, secrets[0] >= secrets[1] ? SECRET_COLOR : 0xFFCCCCCC, RIGHT,
-				FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-			secretTxt.cameras = [camHUD];
-			add(secretTxt);
 		}
 
 		updateNameText();
@@ -2387,17 +2420,10 @@ class OverworldState extends MusicBeatState
 			return;
 		}
 
+		// como el screenText de Mario's Madness: solo el nombre, en mayusculas; cambia de golpe al llegar al nodo
 		var text:String = node.name != null && node.name.length > 0 ? node.name : node.id;
-		if (node.type == 'world') text += '  >>';
-		if (node.type == 'warp') text += '  (ENTER: travel)';
-		if (node.type == 'shop') text += '  (ENTER: enter)';
-		if (node.type == 'door')
-			text += OverworldData.isCompleted(curWorld, node.id) ? '  <g>OPEN<g>' : '  (locked: needs a key)';
-		else if (OverworldData.canBeCompleted(node) && OverworldData.isCompleted(curWorld, node.id)) text += '  <g>CLEARED<g>';
-		if (OverworldData.hasSecret(worldFile, node))
-			text += OverworldData.isSecretCompleted(curWorld, node.id) ? '  <y>SECRET<y>' : '  <y>?<y>';
-
-		nameTxt.applyMarkup(text, DONE_MARKUP);
+		if (!OverworldData.isUnlocked(curWorld, worldFile, node)) text = '????';
+		nameTxt.text = text.toUpperCase();
 	}
 
 	// ------------------------------------------------------------- entrar
@@ -2477,11 +2503,12 @@ class OverworldState extends MusicBeatState
 			return;
 		}
 		busy = true;
-		sfx(SFX_ENTER);
+		sfx(SFX_ENTER).persist = true;
+		playAnim(enterAnim());
 		savePosition();
 		if (FlxG.sound.music != null && FlxG.sound.music.playing) FlxG.sound.music.fadeOut(0.7, 0);
 		var shop:String = node.shop;
-		irisClose(function()
+		mosaicClose(function() // como entrar a un nivel; la tienda se aclara despues desde negro
 		{
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
@@ -2489,11 +2516,11 @@ class OverworldState extends MusicBeatState
 		});
 	}
 
-	/** Vuelve al mapa desde una tienda (al mismo nodo), abriendo con el iris. */
+	/** Vuelve al mapa desde una tienda (al mismo nodo): el negro se aclara a saltos, como al volver de un nivel. */
 	public static function backFromShop()
 	{
 		if (FlxG.sound.music != null) FlxG.sound.music.stop();
-		switchToMap();
+		switchToMap(true);
 	}
 
 	/**
@@ -2754,17 +2781,18 @@ class OverworldState extends MusicBeatState
 		lastLevelNode = node.id;
 		curNodeId = node.id;
 
-		sfx(SFX_ENTER);
+		// el sonido de entrar (gotolevel de MM) sobrevive al cambio de estado: si no, la carga de la cancion lo corta
+		sfx(SFX_ENTER).persist = true;
 		playAnim(enterAnim());
-		// la musica del mapa se apaga mientras se cierra el iris, como en Mario's Madness
+		// la musica del mapa se apaga mientras se cierra la pantalla, como en Mario's Madness
 		if (FlxG.sound.music != null && FlxG.sound.music.playing) FlxG.sound.music.fadeOut(0.7, 0);
 
-		new FlxTimer().start(0.3, function(_:FlxTimer) irisClose(function()
+		mosaicClose(function()
 		{
 			@:privateAccess
 			if (PlayState._lastLoadedModDirectory != Mods.currentModDirectory) Paths.freeGraphicsFromMemory();
 
-			FlxTransitionableState.skipNextTransIn = true; // ya se ha cerrado con el iris
+			FlxTransitionableState.skipNextTransIn = true; // ya se ha cerrado con el mosaico y el negro
 			LoadingState.prepareToSong();
 			LoadingState.loadAndSwitchState(new PlayState());
 			#if !SHOW_LOADING_SCREEN FlxG.sound.music.stop(); #end
@@ -2774,7 +2802,7 @@ class OverworldState extends MusicBeatState
 			#if (MODS_ALLOWED && DISCORD_ALLOWED)
 			DiscordClient.loadModRPC();
 			#end
-		}));
+		});
 	}
 
 	// ------------------------------------------------------------- iris (transicion de SMW)
@@ -2789,9 +2817,10 @@ class OverworldState extends MusicBeatState
 	function buildIris()
 	{
 		irisShader = new IrisShader();
-		iris = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
+		// el iris solo tapa la ventana del marco (el borde sigue a la vista, como en SMW)
+		iris = new FlxSprite().makeGraphic(VIEW_W, VIEW_H, FlxColor.BLACK);
 		iris.scrollFactor.set();
-		iris.cameras = [camHUD];
+		iris.cameras = [camFx];
 		iris.shader = irisShader;
 		iris.visible = false;
 		add(iris);
@@ -2803,12 +2832,57 @@ class OverworldState extends MusicBeatState
 		add(fade);
 	}
 
+	// ------------------------------------------------------------- estilo Mario's Madness (marco, CRT, mosaico)
+	/** La ventana del marco en pantalla (interior de warpzone/overworld_overlay a x3, centrado). */
+	public static inline final VIEW_X:Int = 307;
+	public static inline final VIEW_Y:Int = 99;
+	public static inline final VIEW_W:Int = 666;
+	public static inline final VIEW_H:Int = 498;
+	static inline final FRAME_SIZE:Int = 768;
+	static inline final FRAME_X:Float = 256;
+	static inline final FRAME_Y:Float = -24;
+	/** La fuente de los textos del mapa (smwWORLDS.TTF del repo de Mario's Madness). */
+	public static inline final MAP_FONT:String = 'smwWORLDS.ttf';
+
+	var camFx:FlxCamera;
+	var frame:FlxSprite;
+	var mosaic:MosaicShader;
+
+	/**
+	 * El mosaico de entrar a un nivel. Sin filtro CRT (el de MM difuminaba el pixel art; el usuario lo quito el
+	 * 05/12/2026) y el mosaico solo se pone en la camara al entrar a un nivel: el resto del tiempo el mapa va sin filtros.
+	 */
+	function setupMapShaders()
+	{
+		if (!ClientPrefs.data.shaders #if debug || Sys.args().contains('-noshaders') #end) return;
+		mosaic = new MosaicShader();
+	}
+
+	/**
+	 * Entrar a un nivel como en Mario's Madness: mosaico de 1 a 20 en 0,7 s y fundido a negro a saltos (opaco a los
+	 * 0,4 s); a los 1 s, la cancion.
+	 */
+	function mosaicClose(onDone:Void->Void)
+	{
+		busy = true;
+		if (mosaic != null)
+		{
+			camGame.filters = [new ShaderFilter(mosaic)];
+			FlxTween.num(1, 20, 0.7, null, function(v:Float) mosaic.setStrength(v, v));
+		}
+		fade.visible = true;
+		fade.alpha = 0;
+		new FlxTimer().start(FADE_STEP_TIME, function(tmr:FlxTimer) fade.alpha = Math.min(1, tmr.elapsedLoops * 0.25), 4);
+		new FlxTimer().start(1, function(_:FlxTimer) onDone());
+	}
+
 	/** Donde esta BF en la pantalla (el centro del circulo), dentro de los bordes. */
 	function irisCenter():Array<Float>
 	{
+		// en pixeles de la ventana (el iris va en camFx, del tamano de la ventana)
 		var x:Float = (playerX - camGame.viewLeft) * camGame.zoom;
 		var y:Float = (playerY - 8 - camGame.viewTop) * camGame.zoom;
-		return [Math.max(0, Math.min(FlxG.width, x)), Math.max(0, Math.min(FlxG.height, y))];
+		return [Math.max(0, Math.min(VIEW_W, x)), Math.max(0, Math.min(VIEW_H, y))];
 	}
 
 	/** El circulo se cierra sobre BF y despues se ejecuta `onDone` (el cambio de pantalla). */
@@ -2866,8 +2940,10 @@ class OverworldState extends MusicBeatState
 	{
 		if (errorTxt == null)
 		{
-			errorTxt = new FlxText(0, 60, FlxG.width, '', 20);
-			errorTxt.setFormat(Paths.font('vcr.ttf'), 20, FlxColor.RED, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			errorTxt = new FlxText(VIEW_X, VIEW_Y + 14, VIEW_W, '', 24);
+			errorTxt.setFormat(Paths.font(MAP_FONT), 24, FlxColor.RED, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			errorTxt.borderSize = 2;
+			errorTxt.antialiasing = false;
 			errorTxt.cameras = [camHUD];
 			add(errorTxt);
 		}

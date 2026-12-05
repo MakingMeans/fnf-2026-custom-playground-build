@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="menu_codes.png">
+	<!-- tools/ports/gorefield_codes.py (fuente papercuts-2 de Gorefield) -->
+	<SubTexture name="codes idle0000" x="1" y="418" width="407" height="126"/>
+	<SubTexture name="codes idle0001" x="1" y="418" width="407" height="126"/>
+	<SubTexture name="codes idle0002" x="1" y="418" width="407" height="126"/>
+	<SubTexture name="codes idle0003" x="1" y="545" width="407" height="126"/>
+	<SubTexture name="codes idle0004" x="1" y="545" width="407" height="126"/>
+	<SubTexture name="codes idle0005" x="1" y="545" width="407" height="126"/>
+	<SubTexture name="codes idle0006" x="1" y="672" width="407" height="126"/>
+	<SubTexture name="codes idle0007" x="1" y="672" width="407" height="126"/>
+	<SubTexture name="codes idle0008" x="1" y="672" width="407" height="126"/>
+	<SubTexture name="codes selected0000" x="1" y="1" width="423" height="138"/>
+	<SubTexture name="codes selected0001" x="1" y="140" width="423" height="138"/>
+	<SubTexture name="codes selected0002" x="1" y="279" width="423" height="138"/>
+</TextureAtlas>

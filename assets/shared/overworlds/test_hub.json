@@ -9,7 +9,7 @@
 	"gridSize": 16,
 	"startNode": "a_graph",
 	"player": "overworld/overworld_bf",
-	"walkSpeed": 60,
+	"walkSpeed": 48,
 	"nodes": [
 		{
 			"id": "a_graph",

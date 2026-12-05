@@ -232,7 +232,7 @@ class OverworldData
 			gridSize: 16,
 			startNode: 'node0',
 			player: 'overworld/overworld_bf',
-			walkSpeed: 60,
+			walkSpeed: 48, // algo mas rapido que Mario's Madness (~35-40 px de mapa por segundo)
 			nodes: [],
 			sprites: [],
 			paths: []
@@ -368,7 +368,7 @@ class OverworldData
 
 		if (file.gridSize < 1) file.gridSize = 16;
 		if (file.zoom <= 0) file.zoom = 3;
-		if (file.walkSpeed <= 0) file.walkSpeed = 60;
+		if (file.walkSpeed <= 0) file.walkSpeed = 48;
 	}
 
 	static inline function isArray(value:Dynamic):Bool

@@ -28,6 +28,7 @@ class MainMenuState extends MusicBeatState
 		'story_mode',
 		'freeplay',
 		#if MODS_ALLOWED 'mods', #end
+		'codes', // pantalla de codigos de Gorefield (CodesState)
 		'credits'
 	];
 
@@ -318,6 +319,8 @@ class MainMenuState extends MusicBeatState
 							MusicBeatState.switchState(new AchievementsMenuState());
 						#end
 
+						case 'codes':
+							MusicBeatState.switchState(new CodesState());
 						case 'credits':
 							MusicBeatState.switchState(new CreditsState());
 						case 'options':

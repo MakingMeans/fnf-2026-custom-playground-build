@@ -218,7 +218,9 @@ class GameOverSubstate extends MusicBeatSubstate
 
 		Mods.loadTopMod();
 		if (states.OverworldState.fromOverworld)
+		{
 			states.OverworldState.backToOverworld(); // el mapa pone su musica
+		}
 		else
 		{
 			if (PlayState.isStoryMode)

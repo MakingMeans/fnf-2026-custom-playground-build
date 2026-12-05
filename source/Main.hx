@@ -192,6 +192,36 @@ class Main extends Sprite
 			};
 		}
 		else
+		// -mainmenu: abre el menu principal directamente (para capturarlo)
+		if (launchArgs.contains('-mainmenu'))
+		{
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				FlxG.autoPause = false;
+				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
+				return new states.MainMenuState();
+			};
+		}
+		else
+		// -codes [-codes-try <codigo>]: abre la pantalla de codigos (y prueba uno sin tocar la partida)
+		if (launchArgs.contains('-codes'))
+		{
+			var tryIndex:Int = launchArgs.indexOf('-codes-try');
+			if (tryIndex > -1 && tryIndex + 1 < launchArgs.length)
+			{
+				states.CodesState.dryRun = true;
+				states.CodesState.autoCode = launchArgs[tryIndex + 1];
+			}
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				FlxG.autoPause = false;
+				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
+				return new states.CodesState();
+			};
+		}
+		else
 		// -freeplay: abre el menu Freeplay directamente (para ver y capturar la lista de canciones)
 		if (launchArgs.contains('-freeplay'))
 		{
@@ -351,6 +381,8 @@ class Main extends Sprite
 		ClientPrefs.loadPrefs();
 		Language.reloadPhrases();
 		if (FlxG.save.data != null && FlxG.save.data.fullscreen) FlxG.fullscreen = FlxG.save.data.fullscreen;
+		// -mute: sin sonido en esta partida (pruebas automaticas mientras el usuario duerme); no se guarda en la partida
+		if (Sys.args().contains('-mute')) FlxG.sound.muted = true;
 	}
 
 	static function resetSpriteCache(sprite:Sprite):Void {

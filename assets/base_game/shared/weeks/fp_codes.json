@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Test",
+			"bf",
+			[
+				144,
+				209,
+				65
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Code Songs",
+	"weekBefore": "",
+	"weekName": "Code Songs",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

@@ -103,8 +103,11 @@ class GasterShopState extends MusicBeatState
 
 		addExpBox();
 		loadLines();
-		FlxG.sound.playMusic(Paths.music('gaster_shop'), 0.7);
+		// se entra desde negro (el mapa se cierra con mosaico y fundido) y la musica entra en fundido
+		FlxG.sound.playMusic(Paths.music('gaster_shop'), 0);
+		FlxG.sound.music.fadeIn(1, 0, 0.7);
 		super.create();
+		FlxG.camera.fade(FlxColor.BLACK, 1, true);
 		nextLine();
 	}
 
@@ -184,6 +187,10 @@ class GasterShopState extends MusicBeatState
 		echo.text = '';
 	}
 
+	#if debug
+	var debugTime:Float = 0;
+	#end
+
 	inline function typing():Bool
 		return shown < fullText.length;
 
@@ -193,6 +200,15 @@ class GasterShopState extends MusicBeatState
 		// la camara centrada en Gaster, como en el mod mientras habla (Psych la recoloca al crear el estado)
 		FlxG.camera.scroll.set(gaster.x + gaster.frameWidth * 0.5 - FlxG.width * 0.5, 0);
 		if (leaving) return;
+		#if debug
+		// -shop-leave: sale sola a los 3 s (para capturar la salida sin teclas simuladas)
+		debugTime += elapsed;
+		if (debugTime > 3 && Sys.args().contains('-shop-leave'))
+		{
+			leave();
+			return;
+		}
+		#end
 
 		if (typing())
 		{
@@ -231,15 +247,21 @@ class GasterShopState extends MusicBeatState
 	function whisper()
 		FlxG.sound.play(Paths.sound('gaster_shop/wingding' + FlxG.random.int(1, 7)), 0.7);
 
-	/** Gaster se desvanece y se vuelve al mapa. */
+	/** Gaster se desvanece, despues su cuadro de texto, la sala se funde a negro y se vuelve al mapa. */
 	function leave()
 	{
 		if (leaving) return;
 		leaving = true;
 		gaster.animation.play('idle', true);
 		FlxG.sound.play(Paths.sound('gaster_shop/vanish'), 0.5);
-		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(1.2, 0);
-		for (spr in [boxBorder, boxFill, text, echo].concat(expParts)) FlxTween.tween(spr, {alpha: 0}, 0.4);
-		FlxTween.tween(gaster, {alpha: 0}, 1.2, {ease: FlxEase.quadIn, onComplete: function(_) OverworldState.backFromShop()});
+		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(2.1, 0);
+		FlxTween.tween(gaster, {alpha: 0}, 1.2, {
+			ease: FlxEase.quadIn,
+			onComplete: function(_)
+			{
+				for (spr in [boxBorder, boxFill, text, echo].concat(expParts)) FlxTween.tween(spr, {alpha: 0}, 0.4);
+				new FlxTimer().start(0.4, function(_) FlxG.camera.fade(FlxColor.BLACK, 0.5, false, OverworldState.backFromShop));
+			}
+		});
 	}
 }

@@ -526,3 +526,23 @@ van por encima del HUD.
   objetivo de la cámara, en `anim_log.txt`), el resumen dice los saltos de cámara y los FPS reales por segundo.
   `-Downscroll` y, en `Main`, `-botplay` (con `-song`) y `-freeplay`.
 
+## Pantalla de códigos (Gorefield, 05/12/2026)
+
+Opción *codes* del menú principal (`states/CodesState.hx`), rehecha a partir del menú de códigos de Gorefield
+(`data/states/gorefield/StoryMenuScreen.hx`): el panel con su pestaña, el cuadro de texto con cursor, el botón ENTER,
+el temblor en rojo al fallar, la hoja con los códigos conseguidos, la tele y el fondo con glow y warp son como en el mod.
+Lo que hace cada código es nuestro y está en `assets/base_game/shared/data/codes.json` (formato en la cabecera de
+`CodesState.hx`): `exp` (EXP de las tiendas), `key` (llaves del mapa), `song` (desbloquea una canción oculta de Freeplay,
+semana `fp_codes`; `CodesState.lockedCodeSongs()` la esconde hasta entonces), `image` (una o una lista seguida),
+`video` (pantalla completa con la música callada; ENTER/ESC lo cortan) y `message`; `warning` = aviso antes (OK / ESC). Partida:
+`gottenCodes` y `codeSongs`. Los archivos los copia `tools/ports/gorefield_codes.py` (no sobrescribe `codes.json` sin
+`--force`); también dibuja el botón `images/mainmenu/menu_codes` con la fuente papercuts-2.
+Nuestros: LASAGNA (+500 EXP), CATNIP (llave `catnip_key`; en el mod abría Breaking Cat), TEST (canción `test`), MONDAY
+(mensaje). Del mod, tal cual: imágenes HUMUNGOSAURIO, PERUFIELD, PIJURRO, BUFFIELD y PENKARU (sus 4 seguidas, sin el
+estado Penkaru del final) y los 23 vídeos de `CodesFunctions.meme` en `assets/videos/gorefield_codes/<código>.mp4`
+(~240 MB): TANUKI, CABROS, CANDEL, MAGO, SOY NOCHE, DASITO, PEDAZO, TAEYAI, NIFFIRG, CASSETTE, ESTOY (con su aviso de
+copyright), RECIPE, GOKU BLACK, CHART, RETURN, MANIAS, FREE DIAMOND, SPIDERS, SANS, JLOOR, FNF, TOP 5, PUEBLO MARRON.
+Sin portar: los de canciones (TAKE ME, LYMAN, CATNIP: canciones que no tenemos), FULLCAT/RESET (progreso del mod),
+CATBOT, MOUSTACHE, el código secreto de Laughter and Cries y la tele con vídeos. Pruebas (debug): `-codes [-codes-try <código>]` (lo escribe y envía solo, sin tocar la
+partida) y `-mainmenu`.
+

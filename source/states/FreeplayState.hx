@@ -90,6 +90,7 @@ class FreeplayState extends MusicBeatState
 
 		// las canciones de los niveles del overworld solo salen cuando su nivel ya esta abierto en el mapa
 		var lockedSongs:Map<String, Bool> = backend.OverworldData.lockedSongs();
+		for (song in CodesState.lockedCodeSongs()) lockedSongs.set(song, true); // canciones de codigos aun sin desbloquear
 		for (i in 0...WeekData.weeksList.length)
 		{
 			if(weekIsLocked(WeekData.weeksList[i])) continue;

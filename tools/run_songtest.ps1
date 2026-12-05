@@ -53,7 +53,7 @@ New-Item -ItemType Directory -Force $shotDir | Out-Null
 Get-ChildItem $shotDir -Filter *.png | Remove-Item -Confirm:$false
 Remove-Item "$bin\song_winshot.txt", "$bin\song_test.txt" -ErrorAction SilentlyContinue
 
-$gameArgs = @("-song", $Song, "-test")
+$gameArgs = @("-song", $Song, "-test", "-mute")  # siempre en silencio
 if ($Shots -ne "") { $gameArgs += @("-shots", $Shots) }
 if ($WinShots -ne "") { $gameArgs += @("-winshots", $WinShots) }
 if ($NoShaders) { $gameArgs += "-noshaders" }

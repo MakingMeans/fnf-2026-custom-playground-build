@@ -1013,3 +1013,34 @@ en `assets/shared/images/overworld/`.
 > Los gráficos de *Super Mario World* son de Nintendo. Este repo guarda las hojas que añadas tú en
 > `art/overworld_source/`; el sistema es agnóstico del asset, así que funciona igual con tiles
 > propios.
+
+## Estilo Mario's Madness (05/12/2026)
+
+El mapa se presenta como el de Mario's Madness V2 (`WarpState.hx` de su repo), en todos los mundos:
+- **Marco de SMW**: `overworld/overworld_overlay` (4 fotogramas a 6 fps, x3, centrado) con el retrato de BF arriba y
+  "x00" (dibujados en la imagen, como en MM: no hay vidas) y bandas negras a los lados (la pantalla de SNES mide 768
+  px). La cámara del mapa solo ocupa la ventana del marco (`OverworldState.VIEW_X/Y/W/H` = 307, 99, 666, 498) y sigue
+  a BF dentro de ella; el iris va en `camFx`, del tamaño de la ventana (el borde se queda a la vista).
+- **Nombre del nivel arriba**, en negro con la fuente de SMW (`assets/fonts/smwWORLDS.ttf`, del repo de MM; constante
+  `MAP_FONT`): solo el nombre en mayúsculas, sin sufijos, y `????` si el nodo está cerrado. Cambia de golpe al llegar.
+  Los contadores (CLEARED, SECRETS) van abajo en el borde, con `mario2.ttf` (la de SMW no tiene "/"). Ya no se ven las
+  ayudas de teclas (MM no las tiene); las teclas siguen igual.
+- **Mosaico** al entrar a un nivel (`shaders/MosaicShader.hx`, solo se pone en la cámara en ese momento): de 1 a 20 en
+  0,7 s con fundido a negro a saltos (opaco a los 0,4 s) y la canción al segundo. Al volver de una canción, el negro se
+  aclara a saltos (antes, iris). Sin shaders, sin mosaico. El filtro CRT de MM se probó y se quitó (05/12/2026, lo pidió
+  el usuario: difuminaba el pixel art); el mapa va sin filtros.
+- **Ritmo**: BF anima a 6 fps (`BF_FPS`, como MM) y anda a 48 px de mapa por segundo (`walkSpeed` de todos los mundos
+  y el valor por defecto; MM va a ~40, el usuario lo quiso un poco más rápido).
+- **Entrar a un nivel** (como `WarpState.hx` de MM): BF hace `level start`, la música se apaga en 0,7 s, mosaico y
+  fundido a saltos y la canción al segundo. Suena `overworld/enter` (el `gotolevel` del mapa antiguo de MM; el nuevo no
+  pone ninguno): es `persist` para que la carga de la canción no lo corte. **Volver**: el fundido de Psych al salir de
+  la canción, el negro del mapa se aclara a saltos y la música del mapa entra en fundido (de 0 a 1 en 1 s, como MM).
+- **Tienda de Gaster**: se entra como a un nivel (mosaico y fundido) y la tienda se aclara desde negro con su música en
+  fundido. Al salir: primero se desvanece Gaster, después su cuadro de texto, la sala se funde a negro y el mapa se
+  aclara a saltos. Debug: `-gaster-shop <tienda> -shop-leave` (sale sola a los 3 s).
+
+Al perder una canción entrada desde el mapa y salir de su game over, se vuelve al mapa sin más, como en MM (se probó
+un game over en el mapa con BF muerto y RETRY / QUIT y el usuario lo quitó el 05/12/2026).
+Pruebas (debug): `-noshaders` quita el mosaico del mapa; `-mute` (cualquier arranque directo) quita el sonido sin
+guardarlo.
+
