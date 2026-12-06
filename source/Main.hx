@@ -249,6 +249,47 @@ class Main extends Sprite
 		}
 		else
 		#end
+		// -danmaku <jefe> [-dm-god] [-dm-bot] [-dm-attack <n>] [-dm-menu <menu> <s>]: abre el minijuego de un castillo como desde Extras
+		// (sin tocar el mapa). -extras [-extras-all]: abre el menu de Extras.
+		if (launchArgs.contains('-danmaku') || launchArgs.contains('-extras'))
+		{
+			var bossIndex:Int = launchArgs.indexOf('-danmaku');
+			var boss:String = bossIndex > -1 && bossIndex + 1 < launchArgs.length ? launchArgs[bossIndex + 1] : null;
+			#if debug
+			states.DanmakuState.godMode = launchArgs.contains('-dm-god');
+			states.DanmakuState.bot = launchArgs.contains('-dm-bot');
+			var attackIndex:Int = launchArgs.indexOf('-dm-attack');
+			if (attackIndex > -1 && attackIndex + 1 < launchArgs.length) states.DanmakuState.startAttackIndex = Std.parseInt(launchArgs[attackIndex + 1]);
+			// -dm-menu <pause|over|clear> <segundos>: abre ese menu (o la victoria) a esa altura, para capturarlo sin teclado
+			var menuIndex:Int = launchArgs.indexOf('-dm-menu');
+			if (menuIndex > -1 && menuIndex + 2 < launchArgs.length)
+			{
+				states.DanmakuState.debugMenu = launchArgs[menuIndex + 1];
+				states.DanmakuState.debugMenuAt = Std.parseFloat(launchArgs[menuIndex + 2]);
+			}
+			states.ExtrasState.showAll = launchArgs.contains('-extras-all');
+			#end
+			states.DanmakuState.noSave = boss != null; // las pruebas directas no tocan la partida
+			// -dm-map <mundo> <nodo>: como si se entrara desde ese castillo (al ganar, su cancion; sin apuntar nada)
+			var mapIndex:Int = launchArgs.indexOf('-dm-map');
+			if (mapIndex > -1 && mapIndex + 2 < launchArgs.length)
+			{
+				states.OverworldState.curWorld = launchArgs[mapIndex + 1];
+				states.OverworldState.curNodeId = launchArgs[mapIndex + 2];
+			}
+			else mapIndex = -1;
+			var forget:Bool = #if debug launchArgs.contains('-dm-forget') #else false #end; // borra la partida del minijuego
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				FlxG.autoPause = false;
+				if (forget) backend.DanmakuData.resetSave();
+				if (boss != null) return new states.DanmakuState(boss, mapIndex > -1);
+				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
+				return new states.ExtrasState();
+			};
+		}
+		else
 		if (editorArg > -1)
 		{
 			var worldToOpen:String = null;
@@ -356,6 +397,9 @@ class Main extends Sprite
 		#if DISCORD_ALLOWED
 		DiscordClient.prepare();
 		#end
+
+		// las musicas con intro (las de Touhou) vuelven a su punto de bucle, no al principio
+		backend.MusicLoops.init();
 
 		// shader coords fix
 		FlxG.signals.gameResized.add(function (w, h) {

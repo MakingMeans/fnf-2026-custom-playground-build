@@ -1,0 +1,315 @@
+{
+	"name": "Tidal Conch",
+	"title": "Herald of the Island Stage",
+	"castle": "Castle 1",
+	"place": "Seaside Keep",
+	"music": "danmaku/conch",
+	"musicTitle": "Akutagawa Ryuunosuke's Kappa ~ Candid Friend (Touhou 10: Mountain of Faith)",
+	"field": "island",
+	"color": "#46D2FF",
+	"shade": 0.1,
+	"waves": [
+		{
+			"at": 1.5,
+			"enemy": "eighth",
+			"count": 5,
+			"gap": 0.35,
+			"x": [
+				50,
+				210
+			],
+			"path": "dive",
+			"y": 60,
+			"stay": 1.6,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.6,
+				"count": 1,
+				"spread": 24,
+				"aim": true,
+				"speed": 80.0,
+				"bullet": "rice",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 5,
+			"enemy": "vortex",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				30,
+				30
+			],
+			"path": "swoop",
+			"side": "left",
+			"y": 90,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.5,
+				"count": 1,
+				"aim": true,
+				"speed": 85.0,
+				"bullet": "dart",
+				"color": "blue"
+			}
+		},
+		{
+			"at": 8.5,
+			"enemy": "vortex",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				230,
+				230
+			],
+			"path": "swoop",
+			"side": "right",
+			"y": 70,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.5,
+				"count": 1,
+				"aim": true,
+				"speed": 85.0,
+				"bullet": "dart",
+				"color": "blue"
+			}
+		},
+		{
+			"at": 11.5,
+			"enemy": "wisp",
+			"count": 3,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "left",
+			"y": 65,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.8,
+				"count": 6,
+				"speed": 55.0,
+				"bullet": "orb",
+				"color": "white"
+			}
+		},
+		{
+			"at": 13.5,
+			"enemy": "wisp",
+			"count": 2,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "right",
+			"y": 105,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.8,
+				"count": 6,
+				"speed": 55.0,
+				"bullet": "orb",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 15.5,
+			"enemy": "eighth",
+			"count": 4,
+			"gap": 0.5,
+			"x": [
+				60,
+				200
+			],
+			"path": "sine",
+			"speed": 38,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 2.0,
+				"count": 1,
+				"spread": 30,
+				"aim": true,
+				"speed": 75.0,
+				"bullet": "bean",
+				"color": "blue"
+			}
+		},
+		{
+			"at": 18,
+			"enemy": "sprout",
+			"count": 1,
+			"x": [
+				130,
+				130
+			],
+			"path": "dive",
+			"y": 80,
+			"stay": 5,
+			"hp": 40,
+			"drop": {
+				"bigpower": 2,
+				"point": 4,
+				"bigpoint": 1
+			},
+			"shoot": {
+				"type": "ring",
+				"every": 0.65,
+				"count": 8,
+				"spin": 11,
+				"speed": 58.0,
+				"bullet": "orb",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 23.5,
+			"enemy": "wisp",
+			"count": 6,
+			"gap": 0.25,
+			"x": [
+				40,
+				220
+			],
+			"path": "fall",
+			"speed": 45,
+			"hp": 4,
+			"shoot": {
+				"type": "fan",
+				"every": 2.2,
+				"count": 1,
+				"aim": true,
+				"speed": 95.0,
+				"bullet": "rice",
+				"color": "white"
+			}
+		}
+	],
+	"bossAt": 28,
+	"attacks": [
+		{
+			"name": "",
+			"hp": 550,
+			"time": 30,
+			"move": 3,
+			"emitters": [
+				{
+					"type": "ring",
+					"every": 1.1,
+					"count": 12,
+					"speed": 55,
+					"spin": 7,
+					"bullet": "orb",
+					"color": "cyan"
+				},
+				{
+					"type": "fan",
+					"every": 2.0,
+					"count": 3,
+					"spread": 30,
+					"aim": true,
+					"speed": 85,
+					"bullet": "rice",
+					"color": "white"
+				}
+			]
+		},
+		{
+			"name": "Tide Sign \"Undertow Rondo\"",
+			"hp": 800,
+			"time": 40,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "spiral",
+					"every": 0.16,
+					"count": 2,
+					"speed": 60,
+					"spin": 14,
+					"curve": 20,
+					"alternate": true,
+					"bullet": "orb",
+					"color": "blue"
+				},
+				{
+					"type": "rain",
+					"every": 0.6,
+					"count": 1,
+					"speed": 45,
+					"speed2": 70,
+					"spread": 15,
+					"bullet": "note",
+					"color": "cyan",
+					"sound": false,
+					"delay": 2
+				}
+			]
+		},
+		{
+			"name": "",
+			"hp": 650,
+			"time": 30,
+			"move": 2.5,
+			"emitters": [
+				{
+					"type": "fan",
+					"every": 0.8,
+					"count": 5,
+					"spread": 100,
+					"angle": -90,
+					"speed": 130,
+					"gravity": 100,
+					"jitter": 4,
+					"bullet": "bean",
+					"color": "cyan"
+				},
+				{
+					"type": "ring",
+					"every": 2.0,
+					"count": 10,
+					"speed": 55,
+					"aim": true,
+					"bullet": "orb",
+					"color": "blue"
+				}
+			]
+		},
+		{
+			"name": "Shell Sign \"Echo of the Deep Sea\"",
+			"hp": 950,
+			"time": 45,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "stopaim",
+					"every": 2.0,
+					"count": 14,
+					"speed": 110,
+					"stop": 0.6,
+					"wait": 0.5,
+					"speed2": 85,
+					"bullet": "orb",
+					"color": "cyan"
+				},
+				{
+					"type": "rise",
+					"every": 0.7,
+					"count": 1,
+					"speed": 30,
+					"speed2": 50,
+					"bullet": "big",
+					"color": "white",
+					"sound": false,
+					"delay": 1.5
+				}
+			]
+		}
+	]
+}

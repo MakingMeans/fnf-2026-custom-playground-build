@@ -101,10 +101,30 @@ class OverworldTerrain
 	 * El tipo de un color: transparente o azul = NONE; marron (rojo > verde > azul, bien separados) =
 	 * CLIFF; casi negro, casi blanco (espuma) y la onda verde de la espuma de SMW = EDGE; lo demas, GROUND.
 	 */
+	/**
+	 * Colores de las paletas de los mundos 3 a 7 (tools/world_kit.py, PALETTES) que la regla general clasificaria mal:
+	 * suelos azulados o grises de la cueva y la fortaleza, la banda morada de la nieve (parecen agua) y los riscos
+	 * morados, grises y de ceniza (no son marrones). Si se cambia una paleta alli, hay que cambiarla aqui.
+	 */
+	static final GROUND_COLORS:Array<Int> = [
+		0x8078D0, // nieve: banda de la costa
+		0x88B8C0, 0x31475F, 0x607890, 0x7088A8, // cueva: suelo, bandas y motitas
+		0x60788F, 0x304860, 0x486078, 0x88A0B0, // fortaleza: suelo, bandas y motitas
+	];
+	static final CLIFF_COLORS:Array<Int> = [
+		0xA088C8, 0x8870B8, // nieve
+		0x586880, 0x405068, // cueva
+		0x505870, 0x384058, // fortaleza
+		0x686070, 0x484050, // ceniza (lava)
+	];
+
 	public static function classify(argb:Int):Int
 	{
 		var a:Int = (argb >>> 24) & 0xFF;
 		if (a < 0x80) return NONE;
+		var rgb:Int = argb & 0xFFFFFF;
+		if (CLIFF_COLORS.contains(rgb)) return CLIFF;
+		if (GROUND_COLORS.contains(rgb)) return GROUND;
 		var r:Int = (argb >> 16) & 0xFF;
 		var g:Int = (argb >> 8) & 0xFF;
 		var b:Int = argb & 0xFF;

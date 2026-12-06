@@ -1329,13 +1329,21 @@ si se abre con una llave, escribela en "Llave"');
 		}, 100);
 		tab.add(nodeTypeDropDown);
 
-		// tienda: cual abre (data/gaster_shop/<tienda>.json)
-		label(tab, x + 240, y - 17, 'Tienda:');
+		// tienda: cual abre (data/gaster_shop/<tienda>.json). En un nivel, el jefe del minijuego danmaku que se juega
+		// antes de su cancion la primera vez (data/danmaku/<jefe>.json: sentinel, metronome, turntable, crystal, amp,
+		// drum, maestro); vacio = sin minijuego.
+		nodeParamLabel = label(tab, x + 240, y - 17, 'Tienda:');
 		nodeParamInput = new PsychUIInputText(x + 240, y, 100, '', 10);
 		nodeParamInput.onChange = function(old:String, cur:String)
 		{
-			if (selectedNode == null || selectedNode.type != 'shop') return;
-			selectedNode.shop = cur;
+			if (selectedNode == null) return;
+			if (selectedNode.type == 'shop') selectedNode.shop = cur;
+			else if (selectedNode.type == 'level')
+			{
+				if (cur.trim().length > 0) selectedNode.danmaku = cur.trim();
+				else Reflect.deleteField(selectedNode, 'danmaku');
+			}
+			else return;
 			unsavedProgress = true;
 			markProblemsDirty();
 		};
@@ -2676,7 +2684,6 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		{label: 'Tierra roja', image: 'overworld/nodes/smw_dirt_level', anim: 'red', done: '', fps: 6},
 		{label: 'Punto MM', image: 'overworld/dot', anim: 'idle', done: '', fps: 6},
 		{label: 'Casa Yoshi', image: 'overworld/nodes/smw_yoshi_house', anim: 'idle', done: '', fps: 0},
-		{label: 'Fantasma', image: 'overworld/nodes/smw_ghost_house', anim: 'idle', done: '', fps: 0},
 		{label: 'Casa', image: 'overworld/nodes/smw_house', anim: 'idle', done: '', fps: 0},
 		{label: 'Castillo', image: 'overworld/castle', anim: 'idle', done: 'dead', fps: 0},
 		// castillos de SMW: torre con su cartel (a la derecha "Cast. N", a la izquierda "N Cast."); derrumbados al superarlos
@@ -2695,7 +2702,6 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		{label: '5 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l5', done: 'dead_l5', fps: 0},
 		{label: '6 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l6', done: 'dead_l6', fps: 0},
 		{label: '7 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l7', done: 'dead_l7', fps: 0},
-		{label: 'Fortaleza', image: 'overworld/nodes/smw_fortress', anim: 'idle', done: 'dead', fps: 0},
 		{label: 'Bowser', image: 'overworld/nodes/smw_bowser_castle', anim: 'idle', done: '', fps: 4},
 		{label: 'Bowser s/c.', image: 'overworld/nodes/smw_bowser_castle', anim: 'nosign', done: '', fps: 4},
 		{label: 'Interr. amar.', image: 'overworld/nodes/smw_switch', anim: 'yellow', done: 'pressed_yellow', fps: 0},
@@ -3235,7 +3241,9 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		{
 			nodeIdInput.text = selectedNode.id;
 			nodeTypeDropDown.selectedLabel = selectedNode.type;
-			nodeParamInput.text = (selectedNode.type == 'shop' && selectedNode.shop != null) ? selectedNode.shop : '';
+			nodeParamInput.text = (selectedNode.type == 'shop' && selectedNode.shop != null) ? selectedNode.shop
+				: ((selectedNode.type == 'level' && selectedNode.danmaku != null) ? selectedNode.danmaku : '');
+			nodeParamLabel.text = selectedNode.type == 'level' ? 'Danmaku:' : 'Tienda:';
 			nodeKeyInput.text = selectedNode.key != null ? selectedNode.key : '';
 			nodeNameInput.text = selectedNode.name;
 			nodeWeekDropDown.selectedLabel = selectedNode.week;
@@ -5331,6 +5339,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 	// ------------------------------------------------------- unir mundos (bloque B)
 	var nodeLinkButton:PsychUIButton;
 	var nodeParamInput:PsychUIInputText;
+	var nodeParamLabel:FlxText;
 	var nodeKeyInput:PsychUIInputText;
 	var nodeGotoButton:PsychUIButton;
 	var nodeNeedStepper:PsychUINumericStepper;

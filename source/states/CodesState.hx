@@ -83,6 +83,9 @@ typedef CodeEntry =
  */
 class CodesState extends MusicBeatState
 {
+	/** Musica de la pantalla (music/codes.ogg). */
+	static inline final MUSIC:String = 'codes';
+
 	/** Lo que deja escribir el cuadro (en minusculas: se pasa a mayusculas al escribir), como en el mod. */
 	static inline final ALPHABET:String = "abcdefghijklmnopqrstuvwxyz ";
 	static inline final NUMBERS:String = "1234567890";
@@ -397,8 +400,9 @@ class CodesState extends MusicBeatState
 		FlxG.mouse.useSystemCursor = true;
 		FlxG.mouse.visible = true;
 
-		if (FlxG.sound.music == null || !FlxG.sound.music.playing)
-			FlxG.sound.playMusic(Paths.music('freakyMenu'), 0.7);
+		// su musica (Higan Retour, de Touhou 9: tools/ports/touhou_music.py), en fundido; al salir vuelve la del menu
+		FlxG.sound.playMusic(Paths.music(MUSIC), 0);
+		FlxG.sound.music.fadeIn(1, 0, 0.7);
 
 		super.create();
 
@@ -1084,6 +1088,8 @@ class CodesState extends MusicBeatState
 		setPanel(false);
 		FlxG.sound.play(Paths.sound('gorefield_codes/cancel'));
 		FlxG.mouse.visible = false;
+		// la del menu principal empieza callada y MainMenuState la sube sola
+		FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
 		MusicBeatState.switchState(new MainMenuState());
 	}
 

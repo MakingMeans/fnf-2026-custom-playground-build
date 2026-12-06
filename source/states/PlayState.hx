@@ -597,7 +597,13 @@ class PlayState extends MusicBeatState
 
 		// SONG SPECIFIC SCRIPTS
 		#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
-		for (folder in Mods.directoriesWithFile(Paths.getSharedPath(), 'data/$songName/'))
+		// Un chart que reutiliza el audio de otra cancion ("song": "Tutorial" en data/tutorial1..5) carga tambien los
+		// scripts de su propia carpeta (p. ej. quick-end.lua, que termina esos niveles de prueba a los 3 s).
+		var scriptFolders:Array<String> = ['data/$songName/'];
+		var chartFolder:String = Song.loadedSongName != null ? Paths.formatToSongPath(Song.loadedSongName) : songName;
+		if (chartFolder != songName) scriptFolders.push('data/$chartFolder/');
+		for (dataFolder in scriptFolders)
+		for (folder in Mods.directoriesWithFile(Paths.getSharedPath(), dataFolder))
 			for (file in FileSystem.readDirectory(folder))
 			{
 				#if LUA_ALLOWED

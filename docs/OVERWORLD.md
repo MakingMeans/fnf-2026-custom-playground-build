@@ -171,16 +171,21 @@ La forma fácil: elige el nodo (V) y pulsa **A** (o el botón *Elegir aspecto (A
 *(aspectos de nodo)* en el desplegable de tilesets). La paleta de la izquierda enseña los aspectos con su
 nombre; **un clic** en uno se lo pone al nodo con su animación, su aspecto al superarlo y sus FPS (CTRL+Z
 lo deshace) y los nodos nuevos salen con él. Esa paleta no pinta. Hay: niveles grandes y medianos
-(amarillo, rojo), el blanco, niveles en tierra, el punto de Mario's Madness, casa de Yoshi, casa fantasma,
+(amarillo, rojo), el blanco, niveles en tierra, el punto de Mario's Madness, casa de Yoshi,
 casa, castillos (el de MM; la torre de SMW sola o con su cartel del 1 al 7 a la derecha, *Cast. N*, o a la
-izquierda, *N Cast.*; fortaleza; el castillo de Bowser con o sin el cartel BOWSER), los 4 interruptores
+izquierda, *N Cast.*; el castillo de Bowser con o sin el cartel BOWSER), los 4 interruptores
 (pulsados al superarlos), estrellas, tuberías (verde, gris, SMW), puerta azul, el vacío de Game Boy, el
 candado e *Invisible*. La lista está en `NODE_LOOKS` (OverworldEditorState); los de SMW los recorta
 `tools/build_node_sprites.py` de `og_mario/level_tiles` y `level_blocks`, cada uno en su atlas de
 `overworld/nodes/`.
 
-**Sobre cuáles se pone BF de pie** (se centran bajo él y suben 3 px): tuberías, castillos, fortalezas,
-casas, interruptores, estrellas y puertas (lo dice el nombre de la imagen).
+**Sobre cuáles se pone BF de pie** (se centran bajo él y suben 3 px): tuberías, castillos, casas,
+interruptores, estrellas y puertas (lo dice el nombre de la imagen).
+
+**Un solo castillo pequeño** (05/12/2026): `overworld/castle` (el de Mario's Madness; superado, derrumbado con la
+bandera). La fortaleza de SMW (`smw_fortress`, tile 8) era el mismo dibujo y se borró. Aparte siguen las torres con
+cartel (`smw_castle`) y el castillo de Bowser. Los sprites sin uso (estrella y tubería SMW, `big`, `dotgb`, puertas,
+`ring`, `selector/`, `test_world/`, `world1/ladder`, `dead_overworld_bf`...) se conservan para los próximos mundos.
 
 **Castillos compuestos de SMW** (17/11/2026): en SMW un castillo del mapa son varios tiles juntos. La torre
 (`overworld/nodes/smw_castle`) es las almenas + el cuerpo con su base verde y el cartel del número, todo en un
@@ -766,10 +771,11 @@ de la build al repo. También existe **Guardar como...** para elegir la ruta a m
 - Un nodo bloqueado no deja pasar (suena el *wrong*). Se desbloquea cuando completas un nodo que
   lo lista en `unlocks`.
 - **Sonidos y música** (los del mapa de Mario's Madness, en `sounds/overworld/`): `move` al llegar a
-  un nodo, `unlock` al abrirse un camino, `enter` al entrar a un nivel o castillo (el `gotolevel` de
-  su mapa antiguo; al entrar, además, la música del mapa se apaga en 0,7 s), `wrong` cuando
+  un nodo, `unlock` al abrirse un camino, al entrar a un nivel, castillo o tienda no suena nada (como en
+  su mapa nuevo; lo pidió el usuario el 05/12/2026): solo la música del mapa se apaga en 0,7 s, `wrong` cuando
   no se puede, `back` al salir con ESC, `pipe` y `smw_feather_get` en tuberías y estrellas. El
-  mundo 1 suena con la música del mundo 1 de Mario's Madness (`music/overworld/world1`). Al volver
+  mundo 1 suena con *Mystic Dream ~ Snow or Cherry Petal* de Touhou 7 (`music/overworld/world1`; ver "Música de
+  Touhou"). Al volver
   de una canción (al acabarla, desde la pausa o desde el game over) no suena la música del menú:
   el mapa pone directamente la suya.
 - ACCEPT: entra al nivel (o al mundo). Al terminar la canción vuelves al mapa y el nodo queda
@@ -894,9 +900,9 @@ dibujo. En el juego, los decorados quietos se juntan en una sola imagen al carga
 | `chaos` | El cruce de 3 caminos. Al superarlo abre la escalera a la meseta; su **salida secreta** (las 7 esmeraldas) abre el camino a nado al norte |
 | `last-course` | En la meseta |
 | `castillo` | World of Chaos. Al superarlo abre la estrella y la tubería |
-| `estrella` | Al final, después del castillo: estrella (warp) al mundo 2, `world2` (aún no existe) |
+| `estrella` | Al final, después del castillo: estrella (warp) al mundo 2, `world2` (como allí no hay ningún warp que vuelva, BF aparece en su nodo inicial) |
 | `endless` | En el islote del norte, a nado |
-| `salida-norte` | Salida invisible fuera de la pantalla, a nado desde Endless: llevará a `world-secret` (aún no existe; BF vuelve) |
+| `salida-norte` | Salida invisible fuera de la pantalla, a nado desde Endless: lleva al bosque, `world2` (BF llega nadando por su `salida-sur`) |
 
 Las canciones se van añadiendo a medida que se portan (ver `docs/SONG_PORTS.md`); hasta entonces
 el editor avisa de los niveles sin canción. Ya tienen todos la suya: `yararara`, `bad-day`, `chaos`,
@@ -910,6 +916,238 @@ bajo BF y suben 3 px (`OverworldState.placeNodeSprite`, igual en el editor). As�
 en el medio de lo que se ve y, en una tubería, justo sobre el agujero. El sonido de la tubería
 (`sounds/overworld/pipe.ogg`) lo puso el usuario: recortado a lo que suena y en OGG Vorbis (el juego
 no reproduce Opus).
+
+## Mundo 2: el bosque (`world2`)
+
+Hecho el 05/12/2026 según el boceto del usuario. Lo genera `tools/build_world2.py` (necesita Pillow y numpy;
+reutiliza funciones de `build_world1.py`): el grafo, el terreno (troceado en `overworld/world2/tiles`) y los árboles
+(decorados enteros de la biblioteca, `props/mm_forest` y `props/smw_forest`). Igual que `build_world1.py`, no
+sobrescribe un `world2.json` guardado desde el editor salvo con `--force`; con `--dry-run <png>` solo hace la vista
+previa. **Si el usuario lo edita, cambiar el JSON a mano o en el editor, no regenerarlo.**
+
+Estética del mundo 2 de Mario's Madness (`warpzone/2/bg1.png`): hierba (120,184,64) con matitas, bosque denso de
+árboles con ojos (las copas se solapan; en el juego se ordenan por altura) y un lago azul con orilla blanca. Una
+meseta grande en L sobre el mar y dos islotes. El acantilado es el marrón del mundo 1 para que `OverworldTerrain`
+ponga solo las escaleras. Mapa de 416x256 (más grande que la ventana: la cámara sigue a BF). Música: *Sealed Gods*,
+el tema del título de Touhou 10 (`music/overworld/world2.ogg`; ver "Música de Touhou").
+
+La salida hacia el mundo 1 está a 48 px por debajo del mapa: al irse, la cámara se queda en el borde y BF sale de la
+pantalla, como al ir del mundo 1 al 2. (Antes se le veía: el juego medía cada árbol de `props/mm_forest` con el primer
+fotograma del atlas, el lago de 106 px, y el mapa le salía más alto de lo que es. `tiledMapSize` usa ahora
+`OverworldData.frameSize`, el fotograma real de cada decorado.)
+
+| Nodo | Qué es |
+|---|---|
+| `salida-sur` | Salida invisible fuera del mapa, por abajo y a nado: vuelve al mundo 1 (por su `salida-norte`, en Endless). Al venir de allí, BF entra nadando por aquí |
+| `w2-1` | Tutorial 1, en un islote. Nodo inicial (abierto) |
+| `w2-2` | Tutorial 2, arriba de la escalera del acantilado de la izquierda. Abre `w2-3` y la tubería |
+| `tuberia` | Tubería verde (warp) a `world2_secret`, un mundo secreto que aún no existe (pendiente) |
+| `w2-3` | Tutorial 3, arriba. Se bifurca: abre `w2-4` y `w2-5` |
+| `w2-4` | Tutorial 4, a la derecha. Abre el cruce y el castillo |
+| `w2-5` | Tutorial 5, abajo. Abre el cruce y `w2-6` |
+| `cruce` | Punto de paso entre las dos ramas, el castillo y el islote |
+| `w2-6` | Tutorial 1 otra vez, en el islote de abajo (por la escalera del acantilado y a nado) |
+| `castillo` | Castle 2: primero el minijuego danmaku (`sentinel`) y luego Tutorial 2. Abre la estrella |
+| `estrella` | Estrella (warp) a `world3`, que aún no existe (pendiente) |
+
+Al principio llevaba canciones de Freeplay (Golden Land, No Party, Mondaylovania, Ultra Field, Endless JP, Thermal
+Shock y Perseverance). El usuario pidió el 05/12/2026 cambiarlas, en este mundo y en los 3 a 7, por los niveles de
+prueba `tutorial1`..`tutorial5`, que se terminan solos a los 3 s (ver "Niveles de prueba de 3 segundos"). Los IDs son
+neutros (`w2-N`) para poder poner las canciones de verdad sin renombrar nada.
+
+## Música de Touhou (05/12/2026)
+
+Las eligió el usuario; salen de sus propios juegos (Touhou 7 a 11, en `Documents/Touhou Lib/Touhou Danmakus`) con
+`python tools/ports/touhou_music.py [--force]`:
+
+| Pista (juego, sala de música) | Archivo | Dónde suena |
+|---|---|---|
+| *Mystic Dream ~ Snow or Cherry Petal* (TH07, n.º 1) | `music/overworld/world1.ogg` | Mapa del mundo 1 |
+| *Sealed Gods* (TH10, n.º 1) | `music/overworld/world2.ogg` | Mapa del bosque |
+| *Eternal Night Vignette ~ Eastern Night* (TH08, n.º 1) | `music/overworld/star_world.ogg` | Mundo de las estrellas |
+| *Awakening of the Earth Spirits* (TH11, n.º 1) | `music/freakyMenu.ogg` | Título y menús (sustituye a la de FNF) |
+| *Flower Viewing Mound ~ Higan Retour* (TH09, n.º 1) | `music/codes.ogg` | Pantalla de códigos |
+
+Cómo: la música de los juegos está en `thbgm.dat` (PCM crudo); dónde empieza cada pista, su intro y su largo vienen en
+`thbgm.fmt`, dentro del `.dat` del juego, cifrado (`tools/ports/thdat.py` lee los formatos PBG4, PBGZ y THA1, como
+thtk). Qué pista es cada una sale de su `musiccmt.txt`. Se pasan a OGG con el ffmpeg de Krita a unos -16 dB de media.
+
+Cada pista es intro + bucle: `music/loops.json` guarda el punto de bucle (ms) y `backend/MusicLoops.hx` se lo pone
+a la música que suene (`loopTime`), así vuelve ahí y no al principio, como en el juego. Vale para cualquier música
+(basta añadir su clave al JSON). La pantalla del título va a 77 BPM (la mitad de los 154 del tema: a 154 el baile de
+GF no cabe en un pulso) con `"offset": 318` (ms hasta el primer pulso) en `images/gfDanceTitle.json`, y cuenta el
+tiempo de corrido al volver al bucle. Los generadores de mapas ya no copian la música de Mario's Madness encima.
+
+## Mundos 3 a 7 (05/12/2026)
+
+Pedidos por el usuario para ver si se pueden diseñar mundos con todos los estilos que faltaban. Los genera
+`python tools/build_worlds.py [world3 ...] [--preview=<carpeta>] [--dry-run] [--force]` con el kit
+`tools/world_kit.py` (el método de los mundos 1 y 2: terreno por código troceado en tiles, decorados enteros de la
+biblioteca y el grafo en el mismo JSON). Igual que los otros, no sobrescribe un mundo guardado desde el editor salvo con
+`--force`.
+
+| Mundo | Estilo | Fondo | Castillo | Secreto (nivel rojo, sin fallos) |
+|---|---|---|---|---|
+| `world3` | Nieve (Star World de SMW de noche): dos mesetas de hielo, luna | `star_sky` | torre de SMW con el 3 | Palacio del interruptor azul |
+| `world4` | Desierto: arena, colinas con ojos, oasis y una mesa | `world1_sea` | torre con el 4 | Ruinas (nivel de tierra) |
+| `world5` | Subterráneo: islas de roca sobre el vacío, puentes, tuberías desde abajo | `cave_dark` | torre con el 5 (cartel a la derecha) | Cueva escondida (castillo clásico) en la roca de arriba |
+| `world6` | Fortaleza: anillo de piedra con torres sobre agua oscura | `fortress_sea` | torre con el 6 | Palacio rojo en el islote de dentro (a nado) |
+| `world7` | Lava: ceniza, lagos de lava, torres en ruinas | `lava_sea` | torre con el 7 y, al final, el castillo de Bowser | Palacio amarillo |
+
+Cada castillo de SMW (con el cartel de su número; los del mundo 1 y 2 también, desde el 05/12/2026) lleva su jefe del minijuego danmaku (campo `danmaku`, ver "Minijuego danmaku"): `metronome`,
+`turntable`, `crystal`, `amp` y `drum`, y el de Bowser `maestro`.
+
+Común: se llega con la estrella del mundo anterior (BF aparece en el nodo inicial, el punto blanco); el castillo abre la
+estrella al siguiente y una tubería gris a la Star Road (`star_world`), que es la pareja de su `estrella-N` (así la Star
+Road une todos los mundos). En world7 el castillo de SMW abre el último tramo y el de Bowser abre la tubería. Canciones
+de relleno: `tutorial1`..`tutorial5` (semana `test_levels`). Música provisional: las de los mapas de Mario's Madness
+que ya no se usan (`warpzone/2B`, `1`, `0`, `4` y `5`), a la espera de que el usuario elija.
+
+Para que las carreteras se pongan solas con estas paletas, `OverworldTerrain.classify` tiene dos listas de colores
+exactos (`GROUND_COLORS`, `CLIFF_COLORS`): los suelos azulados de la cueva y la fortaleza y la banda morada de la nieve
+parecían agua, y los riscos morados, grises o de ceniza no son marrones. Si se cambia una paleta en `world_kit.py`, hay
+que cambiarla allí. Sobre el vacío o el agua, una carretera andando es un puente (los de la cueva).
+
+## Niveles de prueba de 3 segundos
+
+Los mundos 2 a 7 usan `tutorial1`..`tutorial5` (semana `test_levels`) mientras no tengan canciones propias. Cada uno
+lleva `data/tutorialN/quick-end.lua`: sin cuenta atrás y `endSong()` a los 3 s de empezar, así se cruza un mundo
+entero en un momento. Cuentan como superados sin fallos, así que **los niveles rojos (salida secreta "sin fallos")
+también abren su secreto**.
+
+El chart de esas carpetas lleva `"song": "Tutorial"` (reutilizan audio y eventos del tutorial), y PlayState buscaba
+los scripts solo en `data/tutorial/`. Ahora también los carga de la carpeta del chart (`Song.loadedSongName`), así
+cada copia puede tener los suyos.
+
+## Minijuego danmaku (05/12/2026)
+
+Un shoot 'em up de balas en vertical, de diseño propio (inspirado en el género, no copia ningún Touhou: ni personajes
+ni patrones). La interfaz, los fondos, las balas y los menús son los de Touhou Tales of Danmaku (Nyux, MIT). El usuario pidió un jefe distinto por castillo. **Se juega solo la primera vez** que se entra
+en el castillo y luego empieza la canción. Desde el menú principal, **EXTRAS** deja repetirlo cuando se quiera.
+
+**En el mapa.** Un nodo `level` con el campo `danmaku` (id del jefe) pasa primero por `states/DanmakuState.hx` si ese
+jefe aún no está en `danmakuDone`. En el editor, el campo "Danmaku:" de la pestaña Nodo (vacío = sin jefe; en las
+tiendas el mismo campo es "Tienda:"). `checkWorld` avisa si el jefe no existe.
+- Al ganar se apunta el castillo y **no hay menú**: sale el STAGE CLEAR de ToD con su tarjeta de resultados
+  (puntuación, tiempo, fallos, bombas) mientras BF sube trepando hasta salirse por arriba; la música se apaga, se
+  desvanece y se funde a negro (3,4 s + 0,5 + 0,5); luego la canción (desde el mapa) o Extras (`win`,
+  `buildStageClear`, `updateOutro`; pedidos del 05 y 06/12/2026).
+- Balas, enemigos y efectos del jefe salen de ToD; el tercer ataque de cada jefe usa rayos, rebotes, gravedad y
+  balas que se parten (detalle en `docs/specs/danmaku.md`).
+- La pausa y el game over son los de ToD (BACK TO MAP/EXTRAS, RESTART). Tras 3 derrotas, el game over ofrece también
+  "SKIP TO THE SONG" (también lo apunta).
+- R dos veces en el mapa olvida los castillos de ese mundo (`DanmakuData.forgetDone`).
+
+| Jefe | Castillo | Campo | Música (Touhou, de las copias del usuario) |
+|---|---|---|---|
+| `conch` (Tidal Conch) | world1 | isla (mar) | *Akutagawa Ryuunosuke's Kappa ~ Candid Friend* (TH10) |
+| `sentinel` (Speaker Sentinel) | world2 | bosque | *The Dark Side of Fortune* (TH10) |
+| `metronome` (Frost Metronome) | world3 | nieve | *Crystallized Silver* (TH07) |
+| `turntable` (Dune Turntable) | world4 | desierto | *Plain Asia* (TH08) |
+| `crystal` (Echo Crystal) | world5 | cueva | *Green-Eyed Jealousy* (TH11) |
+| `amp` (Iron Amplifier) | world6 | fortaleza | *Phantom Ensemble* (TH07) |
+| `drum` (Magma Drum) | world7 | lava | *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (TH11) |
+| `maestro` (The Dark Maestro) | Bowser (world7) | castillo | *Flight of the Bamboo Cutter ~ Lunatic Princess* (TH08) |
+
+**Cómo se juega.** Unos 25 s de oleadas de enemigos y luego el jefe con 4 ataques (5 el último): normal, carta de
+hechizo, normal, carta.
+- Hay 3 vidas y 3 bombas.
+- El poder (1 a 4) añade micrófonos y disparos.
+- Concentrado (FOCUS) se va más despacio y se ve el punto de impacto. **El choque es tal cual se ve**: una bala
+  da si algún píxel del punto (7x7) pisa un píxel sólido de la bala, girada si gira; el halo semitransparente de las
+  bolas no cuenta (`bulletHits`, máscaras por fotograma). El punto, el anillo y el dibujo de BF van centrados en el
+  mismo píxel (`placePlayer`: el dibujo de BF no está centrado en su fotograma, ver "BF centrado").
+- Rozar balas da puntos.
+- Arriba del todo se recogen solos los objetos.
+- Una carta capturada sin morir ni bombear da bono. Si se acaba el tiempo, se pasa al siguiente ataque.
+- La ventana pierde el foco = pausa.
+
+**Controles.** Sección propia DANMAKU en Opciones > Controles: Up/Left/Down/Right (flechas y WASD), Shoot (Z, J),
+Bomb (X, K), Focus (SHIFT, L); en mando, cruceta/stick, A/gatillo, X/Y y bumpers. Pausa con ACCEPT o BACK. El panel
+de la derecha enseña las teclas que haya configuradas.
+
+**Datos.**
+- Cada jefe es `data/danmaku/<id>.json`: nombre, castillo, sitio, música, campo, colores, oleadas (`waves`), `bossAt`
+  y ataques. Las balas se describen con emisores (`ring`, `spiral`, `fan`, `rain`, `rise`, `sides`, `lanes`,
+  `stopaim`); los campos que faltan toman su valor por defecto (`DanmakuData.num/str/flag`).
+- Arte: `tools/build_danmaku.py` (Pillow y numpy). Genera el atlas `images/danmaku/sprites` (balas, objetos, BF,
+  enemigos y los jefes) y el botón `mainmenu/menu_extras`.
+- Fondos e interfaz: diseño de **Touhou Tales of Danmaku** (ver abajo), con `python tools/ports/tales_of_danmaku.py`.
+
+**Interfaz de Tales of Danmaku** (pedida el 05/12/2026). Diseño tomado de
+https://github.com/NyuxRGB/Touhou-Tales-of-Danmaku (licencia MIT, © 2026 Nyux; sprites de Nyux). Las piezas usadas
+están copiadas en `art/tales_of_danmaku/` con su LICENSE, así que el script no necesita el repositorio.
+- Marco (`danmaku/frame`): su bosque rojo (`menubg`) a x2 y oscurecido al 42 % (`FRAME_DIM`), con el hueco del campo
+  y su borde de 1 px #333. Lo usan el minijuego y Extras.
+- Panel: rótulos en **Sburbits** con los colores de ToD (Hi-Score amarillo, Score y Graze gris, Life lila, Bomb verde,
+  Power rojo, Notes azul) y cifras en **Press Start 2P**; vidas y bombas con sus gemas (`danmaku/gems/*`). Nítidas a
+  32 y a 16 px (cada píxel de la fuente = 2 de pantalla, como el arte).
+- Campo de 320x352 (640x704 en pantalla): lo más grande que cabe a x2 con el panel al lado (pedido el 05/12/2026; antes
+  260x336). Las `x` de las oleadas de los JSON están escritas para 260 de ancho y se escalan (`DATA_W`, `dataX`); los
+  carriles de `lanes` reparten el ancho en 8. Mientras se juega se esconde el contador de FPS (taparía el tiempo).
+- Campo: barra del jefe de 4 px a todo lo ancho (roja; morada en las cartas), tiempo dorado arriba a la izquierda, nombre
+  de la carta y bono arriba a la derecha.
+- Rótulos del centro como su "stage card": franja oscura, etiqueta dorada (CASTLE N, BOSS), raya, nombre y descripción.
+- Al declarar una carta su nombre sale grande en el centro y sube a la esquina; detrás, su fondo gira en dos capas en
+  sentidos contrarios (0,22 y -0,38 rad/s, la segunda al 55 %) con viñeta radial y un destello blanco
+  (`declareSpell`, `updateSpellBg`; son los números de `SpellcardBackground.ts`).
+- Fondos de cada campo (`danmaku/fields/<campo>`, se repiten en vertical a 20 px/s) y de sus cartas
+  (`danmaku/spells/<campo>`). Los que no tienen uno de ToD a juego van recoloreados (degradado sobre la luminancia, con
+  el brillo medio de la imagen de origen):
+
+| Campo | Fondo | Cartas |
+|---|---|---|
+| `island` | lago (stage 2) | flores de Daiyousei, en turquesa |
+| `forest` | bosque (stage 1) | la de la stage 1 |
+| `snow` | lago, helado | copos de Cirno |
+| `desert` | tierra (stage 3), arena | dragones de Meiling |
+| `cave` | bosque, azul oscuro | plumas de Mystia |
+| `fortress` | tierra, gris piedra | la de la stage 1, acero |
+| `lava` | tierra, rojo | dragones, en llamas |
+| `bowser` | lago, rojo sangre | plumas, carmesí y oro |
+
+  La sombra de encima de cada campo (`shade` del JSON del jefe) se bajó: los fondos de ToD ya son oscuros.
+- Efectos de sonido: los de Touhou 10, sacados con `python tools/ports/touhou_sfx.py`. `build_danmaku.py` solo
+  escribe un sonido sintetizado si falta.
+- Música: `python tools/ports/touhou_music.py` (`music/danmaku/<id>`, con su bucle en `music/loops.json`).
+
+**Partida.**
+- `danmakuDone`: castillos que ya no lo piden.
+- `danmakuCleared`: jefes vencidos ("CLEARED" en Extras).
+- `danmakuSeen`: jefes vistos. Los que no se han visto salen como "???" en Extras.
+- `danmakuHiScore`: récord por jefe.
+
+**Arranques directos** (`tests/test-danmaku.bat [jefe]`, `tests/test-extras.bat`). Estos dos valen también en release:
+- `-danmaku <jefe>`: juega ese jefe sin tocar la partida.
+- `-extras`: abre el menú de Extras.
+
+Solo en debug:
+- `-dm-god`: invencible.
+- `-dm-bot`: dispara, esquiva y acepta solo.
+- `-dm-attack <n>`: empieza en ese ataque del jefe.
+- `-dm-map <mundo> <nodo>`: como si se entrara desde ese castillo; al ganar, su canción, sin apuntar nada.
+- `-extras-all`: todos los jefes disponibles.
+- `-dm-forget`: borra de la partida todo lo del minijuego.
+
+## BF centrado (05/12/2026)
+
+El dibujo de BF (`overworld/overworld_bf`, fotogramas de 25 px) no está centrado en su fotograma: según la animación
+va 0,5-2 px a la derecha (andar a la derecha 2 px, nadar y entrar 1,5 px). `OverworldState.bodyCenterX/Y` miden lo opaco
+de todos los fotogramas de la animación que lleva (en caché) y ese centro se pone en el punto del camino o del nodo,
+en píxeles enteros como los nodos. **Se recoloca en cada fotograma** (solo la X, al final de `update`): así, al cambiar
+de animación (llegar a un nodo, girar), el centro del dibujo no se mueve. La primera versión solo lo hacía andando, y al
+pararse BF se quedaba con el ajuste de la animación de andar hasta volver a moverse, y entonces se recolocaba de golpe.
+El minijuego danmaku usa lo mismo.
+
+Al volver al menú principal (desde el mapa, los códigos, el minijuego...) vuelve la música del menú:
+`MainMenuState.ensureMenuMusic()` la pone si la que suena es otra (Extras también la usa).
+
+## Imágenes de los mundos
+
+`art/world_previews/<mundo>.png`: cada mapa entero con todo abierto, a ×3 (como se ve en el juego). Se hacen con la
+build debug: una copia temporal `zz_open_<mundo>` con todos los nodos abiertos (sin llaves ni condiciones) y
+`-overworld zz_open_<mundo> -shot -fullmap`, que pone la cámara a escala 1 sobre todo el mapa, sin HUD, marco ni BF, y
+guarda `world_shot.png`. Luego se amplía ×3 sin suavizar y se borra la copia.
 
 ## Mundo de las estrellas (`star_world`)
 
@@ -949,6 +1187,7 @@ Se lanzan desde `export/debug/windows/bin` (el juego busca `assets\` en su carpe
 | Argumentos | Qué hace |
 |---|---|
 | `-overworld <mundo> -shot` | Abre ese mapa, a los 3 s guarda una captura en `world_shot.png` junto al exe y se cierra. No guarda la posición de BF y no se pausa aunque la ventana arranque sin foco. Con `-shotat <s>` la captura es a esos segundos, y con `-walk <left/right/up/down>` BF echa a andar por código a los 0,5 s (para ver cómo nada o trepa). |
+| `-overworld <mundo> -shot -fullmap` | Captura el mapa entero a escala 1, sin HUD, marco ni BF (ver "Imágenes de los mundos"). |
 | `-check-worlds` | Revisa todos los mundos de la build (también la partida entera), escribe el resultado en `check_worlds.txt` junto al exe y se cierra. |
 | `-song <canción> -test` | Juega una canción entera en botplay con capturas; ver `docs/SONG_PORTS.md` y `tools/run_songtest.ps1`. |
 | `-overworld-editor test_graph -selftest` | Prueba los botones de unir mundos, el aspecto desde la paleta, deshacer (con progreso, tiles y submundos), pintar, grupos, el rectángulo, las capas, el cuentagotas, copiar / cortar / pegar / mover, las piezas, los avisos nuevos, los pendientes y los de la partida entera. Escribe `SELFTEST OK/FAIL` por consola (83 comprobaciones; al acabar deja elegida una pieza, con su barra de acciones, para poder capturar la ventana) y borra sus mundos `zz_*`. |
@@ -1032,8 +1271,8 @@ El mapa se presenta como el de Mario's Madness V2 (`WarpState.hx` de su repo), e
 - **Ritmo**: BF anima a 6 fps (`BF_FPS`, como MM) y anda a 48 px de mapa por segundo (`walkSpeed` de todos los mundos
   y el valor por defecto; MM va a ~40, el usuario lo quiso un poco más rápido).
 - **Entrar a un nivel** (como `WarpState.hx` de MM): BF hace `level start`, la música se apaga en 0,7 s, mosaico y
-  fundido a saltos y la canción al segundo. Suena `overworld/enter` (el `gotolevel` del mapa antiguo de MM; el nuevo no
-  pone ninguno): es `persist` para que la carga de la canción no lo corte. **Volver**: el fundido de Psych al salir de
+  fundido a saltos y la canción al segundo. Sin sonido (el mapa nuevo de MM tampoco pone ninguno; `overworld/enter`
+  queda solo para un warp sin su sonido). **Volver**: el fundido de Psych al salir de
   la canción, el negro del mapa se aclara a saltos y la música del mapa entra en fundido (de 0 a 1 en 1 s, como MM).
 - **Tienda de Gaster**: se entra como a un nivel (mosaico y fundido) y la tienda se aclara desde negro con su música en
   fundido. Al salir: primero se desvanece Gaster, después su cuadro de texto, la sala se funde a negro y el mapa se

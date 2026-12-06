@@ -121,11 +121,13 @@ aquí en adelante, `Q/`).
     (`pipegray`), humo y anillo (`assets/images/warpzone/`).
   - La tienda de Gaster del mundo 1, ya abierta con la llave, es su nivel corrupto de Game Boy
     (`warpzone/4/gbaura` y `gb_level`, montados juntos, con su parpadeo de aparición).
-  - La música del mapa del mundo 1 (`music/warpzone/1.ogg`).
   - El mundo de las estrellas (`star_world`, el de viajar rápido entre mundos) se basa en su Star Road
     (mundo 3): las columnas con estrellas (`warpzone/3/bg2.png`, enteras), la luna y los colores del
-    cielo, de las nubes y del arcoíris (`warpzone/3/bg1.png`, `path.png`) y su música
-    (`music/warpzone/3.ogg`).
+    cielo, de las nubes y del arcoíris (`warpzone/3/bg1.png`, `path.png`).
+  - El bosque (`world2`) imita su mundo 2 (`warpzone/2/bg1.png`): la hierba con matitas, el lago y los
+    árboles con ojos (de la biblioteca de decorados).
+  - La música provisional de los mundos 3 a 7: la de sus mapas que ya no usamos (`music/warpzone/2B`, `1`,
+    `0`, `4` y `5`).
   - La biblioteca de decorados del editor (`images/overworld/props/mm_*`) recorta piezas de sus mapas:
     bosque (`warpzone/2`), Star Road (`warpzone/3`), fortaleza (`warpzone/4`), castillo y lava
     (`warpzone/5`) y tuberías (`warpzone/6`).
@@ -231,6 +233,48 @@ aquí en adelante, `Q/`).
   rocas...) salen de esa hoja, en sus seis paletas.
 - Como referencia de diseño (no está en el juego) se usó el mapa completo de SMW de Rick N. Bruns
   (vgmaps.com / snesmaps.com).
+
+## Música de Touhou Project (ZUN / Team Shanghai Alice)
+
+Sacada de las copias del usuario de los juegos con `tools/ports/touhou_music.py` (lector de `.dat` basado en el formato
+que documenta thtk). Todas son de ZUN:
+
+- *Mystic Dream ~ Snow or Cherry Petal* (Touhou 7, *Perfect Cherry Blossom*): mapa del mundo 1.
+- *Sealed Gods* (Touhou 10, *Mountain of Faith*): mapa del mundo 2.
+- *Eternal Night Vignette ~ Eastern Night* (Touhou 8, *Imperishable Night*): mundo de las estrellas.
+- *Awakening of the Earth Spirits* (Touhou 11, *Subterranean Animism*): título y menús.
+- *Flower Viewing Mound ~ Higan Retour* (Touhou 9, *Phantasmagoria of Flower View*): pantalla de códigos.
+
+Temas de jefe del minijuego danmaku de los castillos (mismo método):
+
+- *Akutagawa Ryuunosuke's Kappa ~ Candid Friend* (Touhou 10): castillo 1.
+- *The Dark Side of Fortune* (Touhou 10): castillo 2.
+- *Crystallized Silver* (Touhou 7): castillo 3.
+- *Plain Asia* (Touhou 8): castillo 4.
+- *Green-Eyed Jealousy* (Touhou 11): castillo 5.
+- *Phantom Ensemble* (Touhou 7): castillo 6.
+- *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (Touhou 11): castillo 7.
+- *Flight of the Bamboo Cutter ~ Lunatic Princess* (Touhou 8): castillo de Bowser.
+
+Efectos de sonido del minijuego: los de Touhou 10 (*Mountain of Faith*, `th10.dat`), sacados con
+`tools/ports/touhou_sfx.py`.
+
+El minijuego en sí (BF, jefes, enemigos y patrones) es de diseño propio, hecho por código en
+`tools/build_danmaku.py` y `tools/danmaku_pixel.py` (los jefes y los enemigos antiguos, dibujados imitando el
+estilo de pixel art de Touhou Tales of Danmaku); no usa personajes de Touhou. Las balas, los objetos y parte de los
+enemigos son los de Touhou Tales of Danmaku (abajo).
+
+### Interfaz, fondos, balas y menús del minijuego: Touhou Tales of Danmaku
+
+- Diseño de la interfaz, fondos de los campos y de las cartas de hechizo, el bosque rojo del marco, las gemas de vida y
+  bomba, las balas (algunos colores recoloreados), los objetos de poder y puntos (pequeños y grandes), los disparos de BF (amuletos), los enemigos (polilla, espíritus,
+  hada, mandrágora, mariposa de hielo y remolino, recoloreados y combinados en enemigos nuevos), los efectos del jefe
+  (carga, golpe, explosión) y su sonido de carga, el diseño de la pausa, el game over y el STAGE CLEAR, y sus sonidos
+  de menú (pausa, mover, elegir, game over): [Touhou Tales of Danmaku](https://github.com/NyuxRGB/Touhou-Tales-of-Danmaku), de **Nyux** (licencia MIT,
+  © 2026 Nyux; copia de la licencia en `art/tales_of_danmaku/LICENSE`). Algunos fondos van recoloreados.
+- Fuente **Sburbits**: JewishDanny (2023), basada en *Courierstuck* de ducdat0507 (FontStruct); Open Font License.
+- Fuente **Press Start 2P**: CodeMan38 (The Press Start 2P Project Authors, 2012); SIL Open Font License 1.1.
+- Importado con `tools/ports/tales_of_danmaku.py` (las balas, con `tools/build_danmaku.py`).
 
 ## Pendiente de confirmar
 

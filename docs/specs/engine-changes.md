@@ -1,0 +1,180 @@
+# Cambios al motor de Psych Engine
+
+Mapa de lo que este proyecto cambió en los archivos **originales** de Psych Engine 1.0 (base: commit `3af9163`).
+Sirve para saber qué comportamiento propio vive en PlayState, los substates o `backend/` antes de tocarlos.
+
+Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2026). `Project.xml` no cambia desde
+`3af9163`: el renombrado (FNF 2026 Custom Playground, `FNF2026Playground`, versión 0.1.0) y `BASE_GAME_FILES` /
+`VIDEOS_ALLOWED` fuera de `officialBuild` ya venían en ese commit base.
+
+## Resumen por archivo
+
+| Archivo | Qué se cambió | Ganchos / flags públicos |
+|---|---|---|
+| `states/PlayState.hx` | Stages vanilla → stages portadas; sin cuenta atrás (rótulo SongCard); fin de canción → overworld; EXP; llaves; scripts de la carpeta del chart | `songCard`, `pauseMenuFactory`, `storyDifficulty = 0`; usa `OverworldState.songSecret/songKeys/fromOverworld` |
+| `substates/GameOverSubstate.hx` | Game over propio por escenario, sonidos `''` = ninguno, BACK vuelve al mapa | `static custom:GameOverCustom`, `exitToMenu()`, `startDeathLoop()`, `isEnding` (lectura pública) |
+| `substates/PauseSubState.hx` | "Options" y "Exit to menu" extraídos a estáticos; salir vuelve al mapa | `static openOptions()`, `static exitToMenu()` |
+| `states/TitleState.hx` | Campo `offset` en el JSON del título; tiempo continuo con bucles de música | `TitleData.offset` |
+| `states/MainMenuState.hx` | Opciones `codes` y `extras`; Story Mode = overworld; asegura `freakyMenu` | `static ensureMenuMusic(fadeIn)` |
+| `states/FreeplayState.hx` | Oculta canciones cerradas; sonidos y salida de Mario's Madness | usa `OverworldData.lockedSongs()`, `CodesState.lockedCodeSongs()` |
+| `states/StoryMenuState.hx` | `OverworldState.fromOverworld = false` al entrar | — |
+| `states/LoadingState.hx` | `loaded++` protegido con mutex | `loadedLock` (privado) |
+| `states/editors/MasterEditorMenu.hx` | Opción "Overworld Editor"; limpia `fromOverworld` | — |
+| `states/editors/ChartingState.hx` | Limpia `fromOverworld` en `create()` | — |
+| `backend/Difficulty.hx` | Solo `Hard`; `loadFromWeek()` ignora la semana | `defaultList = ['Hard']` |
+| `backend/Song.hx` | Si no existe el chart de la dificultad, cae al chart base | `static chartExists(path)` |
+| `backend/StageData.hx` | `vanillaSongStage()` siempre `'stage'` | — |
+| `backend/Achievements.hx` | Fuera `weekN_nomiss`, `weekend1_nomiss`, `roadkill_enthusiast` | — |
+| `backend/BaseStage.hx` | Nuevo gancho al final del update de PlayState | `updatePost(elapsed)` |
+| `backend/ClientPrefs.hx` | Acciones `dodge` y `dm_*` (teclado y mando) | claves `dodge`, `dm_up/left/down/right/shoot/bomb/focus` |
+| `backend/Controls.hx` | Pulsaciones inyectables para pruebas | `static testPresses:Array<String>` |
+| `backend/Paths.hx` | `localTrackedAssets` sin repetidos | — |
+| `backend/ui/PsychUIDropDownMenu.hx` | Registro de listas abiertas para que el clic no atraviese | `static openMenus`, `lastItemClick`, `mouseOnOpenList()` |
+| `backend/ui/PsychUIButton.hx`, `PsychUICheckBox.hx` | Ignoran el clic si cae en una lista abierta | — |
+| `objects/Character.hx` | Atlas: pide el símbolo exacto si existe | — |
+| `options/ControlsSubState.hx` | Filas Dodge y sección DANMAKU | — |
+| `psychlua/FunkinLua.hx` | `songLength` sin música no revienta; en debug, avisos Lua por consola | — |
+| `Main.hx` | Arranques directos por argumentos; `initDirectLaunch()`; `MusicLoops.init()` | `-song`, `-overworld`, `-overworld-editor`, `-danmaku`, `-extras`, `-codes`... |
+
+Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `School`, `SchoolEvil`, `Tank`,
+`PhillyStreets`, `PhillyBlazin` y sus objetos (`ABotSpeaker`, `BackgroundDancer`, `BackgroundGirls`, `BackgroundTank`,
+`DarnellBlazinHandler`, `MallCrowd`, `PhillyGlowGradient`, `PhillyGlowParticle`, `PhillyTrain`, `PicoBlazinHandler`,
+`SpraycanAtlasSprite`).
+
+## Detalle por área
+
+### PlayState
+- **Stages**: el `switch (curStage)` solo conserva `'stage'` (`StageWeek1`) y añade las 18 stages portadas
+  (`turmoilsweep`, `superbad`, `fleetw`, `majin`, `mazin`, `landstage`, `piracy`, `hakurei-ii`,
+  `gorefield-ultrasansfield`, `gorefield-sans`, `gorefield-god`, `ncd`, `prey`, `core`, `waterfall`, `ruins_exit`,
+  `hall`, `club`). Una stage nueva con lógica se registra ahí.
+- **`storyDifficulty`** arranca en `0` (antes `1`): con `Difficulty.defaultList = ['Hard']`, 0 es Hard.
+- **Al crear**: tras `GameOverSubstate.resetVariables()` pone `OverworldState.songSecret = false` (la salida secreta
+  que decide la canción la pone su escenario) y `OverworldState.songKeys = []`.
+- **Scripts de canción**: además de `data/<songName>/`, carga `data/<carpeta del chart>/` si difiere
+  (`Song.loadedSongName`). Caso de uso: `tutorial1..5` llevan `"song": "Tutorial"` y su `quick-end.lua`.
+- **Cuenta atrás eliminada**: `cacheCountdown()` vacío, sin sprites ni sonidos `intro*`; se conserva el tiempo
+  (5 pulsos) y `onCountdownTick`/`countdownTick`. `createCountdownSprite()` borrada; `countdownReady/Set/Go` quedan
+  como campos pero ya no se crean.
+- **SongCard**: en `startCountdown()`, si `songCard && startOnTime <= 0`, llama a `showSongCard()`
+  (`objects/SongCard`, estilo en `data/<canción>/songcard.json`). Las stages con rótulo propio ponen `songCard = false`.
+- **`pauseMenuFactory:Void->FlxSubState`**: si no es null, `openPauseMenu()` abre ese substate en vez de `PauseSubState`
+  (lo usan las pausas propias: Mario, Sonic, WoC, Gorefield, Dustin, Hakurei).
+- **Botplay**: cada fotograma `botplayTxt.visible = cpuControlled` (un script lo ocultaba para siempre). Para ocultarlo
+  un rato, ocultar `uiGroup`.
+- **`stage.updatePost(elapsed)`** se llama al final de `update`, justo antes de `callOnScripts('onUpdatePost')`.
+- **`endSong()`**:
+  1. Si no es `chartingMode`, da las llaves de `OverworldState.songKeys` (`OverworldData.giveKey`) y vacía la lista.
+  2. Nueva rama `else if (OverworldState.fromOverworld)` (tras la de modo historia, antes de Freeplay): sin practice ni
+     botplay llama a `OverworldState.completeCurrentNode(songMisses, ratingPercent)`, que devuelve la EXP ganada;
+     si es > 0, `showExpGain(xp, backToOverworld)`, si no `OverworldState.backToOverworld()`.
+- **`showExpGain(amount, onDone)`**: pantalla de EXP de Friday Night Dustin' (todas las cámaras ocultas, cámara negra,
+  "+ N EXP" en `DTM-Mono.ttf` contando 0,7 s, sonido `gaster_shop/levelup`, `onDone` a los 2,6 s).
+
+### Game over y pausa
+- `GameOverSubstate.custom:GameOverCustom` (null = normal). Lo pone el escenario; `resetVariables()` lo vuelve a null.
+  GameOverSubstate llama a `custom.create()` (tras crear personaje y música), `update()`, `canConfirm()` (ACCEPT),
+  `confirm()`, `leave()` (BACK) y usa `autoLoop` (false = la clase propia lanza `sub.startDeathLoop()`),
+  `endFadeDelay` / `endFadeTime` (por defecto 0,7 / 2 s).
+- `deathSoundName`, `loopSoundName`, `endSoundName` admiten `''` = sin sonido; `coolStartDeath()` no hace nada sin
+  música de bucle.
+- `playAnim('firstDeath')` solo si el personaje tiene esa animación.
+- BACK → `exitToMenu()` (público, protegido por `isEnding`): con `OverworldState.fromOverworld`,
+  `backToOverworld()` (el mapa pone su música); si no, Story Mode/Freeplay + `freakyMenu` como antes.
+- `PauseSubState.openOptions()` y `PauseSubState.exitToMenu()` son estáticos y los comparten todas las pausas propias.
+  `exitToMenu()` vuelve al mapa igual que el game over.
+- `OverworldState.backToOverworld()` para la música, pone `fromOverworld = false`, salta la transición de Psych
+  (`skipNextTransOut`) y abre el mapa con fundido a saltos (`fadeOpenNext`).
+
+### Menús y flujo
+- Título → `MainMenuState` (sin cambios de destino). En el menú, **Story Mode** abre `OverworldState` si existe
+  `OverworldData.DEFAULT_WORLD`; si no, `StoryMenuState`. Sin `OverworldState.menuFromMap` llama antes a
+  `OverworldState.reset()` (BF al nodo inicial); con él, vuelve al mismo mapa y nodo.
+- Opciones nuevas del menú principal: `codes` → `CodesState`, `extras` → `ExtrasState`. BACK va siempre a `TitleState`.
+- `MainMenuState.ensureMenuMusic()` se llama en `create()`: pone `freakyMenu` si suena otra cosa o nada.
+- `OverworldState.fromOverworld` (lo pone `OverworldState` al preparar una canción) se limpia en `FreeplayState`,
+  `StoryMenuState`, `MasterEditorMenu` y `ChartingState`, para no completar un nodo desde otro sitio.
+- **Freeplay**: salta las canciones de `OverworldData.lockedSongs()` (niveles cerrados) y
+  `CodesState.lockedCodeSongs()` (códigos sin desbloquear). Sonidos `freeplay/scroll` y `freeplay/start`; al elegir,
+  `playStartEffect()` (destello, zoom 1.1, fundido a negro, carga a los 3 s; `starting` bloquea el update). En debug,
+  `-freeplay` escribe `freeplay_songs.txt` y empieza en la última canción.
+- `MasterEditorMenu`: opción "Overworld Editor" → `OverworldEditorState(DEFAULT_WORLD)`.
+
+### Dificultad
+- `Difficulty.defaultList = ['Hard']`; `defaultDifficulty` sigue siendo `'Normal'` a propósito (el chart sin sufijo),
+  así que todo carga `<song>-hard.json`.
+- `loadFromWeek()` siempre hace `resetList()`: el campo `difficulties` de las semanas se ignora.
+- `Song.getChart()`: si el chart de la dificultad no existe (`chartExists`), usa `<carpeta>/<carpeta>.json`.
+
+### Controles
+- `dodge`: ESPACIO / gatillos L-R del mando (Last Course, chaos, bomba de Hakurei, Blaster...).
+- `dm_up/left/down/right` (flechas + WASD), `dm_shoot` (Z, J), `dm_bomb` (X, K), `dm_focus` (SHIFT, L), con sus
+  equivalentes de mando; sección DANMAKU en `ControlsSubState`.
+- `Controls.testPresses`: acciones que `justPressed`/`pressed` dan por pulsadas (las usa `SongTester -press`; no son
+  teclas simuladas).
+
+### Audio
+- `Main` llama a `backend.MusicLoops.init()`: las músicas con intro (Touhou) vuelven a su punto de bucle
+  (`music/loops.json`), no al principio.
+- `TitleState`: `Conductor.songPosition` cuenta de corrido aunque la música vuelva al punto de bucle (`loopedTime`) y
+  resta `TitleData.offset` (ms hasta el primer pulso; `gfDanceTitle.json` lo usa con el `freakyMenu` de Touhou).
+
+### Scripts Lua/HScript
+- `FunkinLua`: `songLength = 0` si no hay `FlxG.sound.music`.
+- En `#if debug`, `luaTrace` imprime por consola (`[lua] ...`) los avisos de scripts sin `luaDebugMode`.
+- PlayState carga también los scripts de la carpeta del chart (ver arriba).
+
+### Otros
+- `Main.hx`: arranques directos (`-overworld [mundo] [-from|-warp-from <mundo>] [-shot]`, `-overworld-editor [mundo]`,
+  `-song <c> [-botplay] [-test]`, `-danmaku <jefe>`, `-extras`; solo debug: `-check-worlds`, `-playtest`, `-mainmenu`,
+  `-codes [-codes-try X]`, `-freeplay`, `-gaster-shop <t> [-forget]`, `-test-key`, `-dm-*`). Todos pasan por
+  `initDirectLaunch()` (carga `ClientPrefs`, idioma, pantalla completa y `-mute`), que antes solo hacía `TitleState`.
+- `Character`: con atlas de Animate, si `symbolDictionary` tiene el nombre exacto se pide con `\` final (flxanimate
+  buscaba por prefijo: `1` cogía `1idle`).
+- `Paths`: no repite claves en `localTrackedAssets` (en editores con miles de sprites crecía sin parar).
+- `LoadingState`: `loaded++` desde varios hilos perdía sumas y `loadAndSwitchState` esperaba para siempre (Cataclysm).
+- PsychUI: un clic en una opción de un desplegable ya no marca la casilla ni pulsa el botón de debajo.
+
+## Archivos nuevos
+
+| Carpeta | Archivos | Para qué |
+|---|---|---|
+| `backend/` | `OverworldData`, `OverworldTerrain` | Datos, progreso y validación del overworld; terreno por color de los tiles (carreteras) |
+| `backend/` | `DanmakuData`, `MusicLoops` | Jefes y partida del minijuego danmaku; puntos de bucle de la música |
+| `objects/` | `SongCard` | Rótulo de la canción en lugar de la cuenta atrás |
+| `shaders/` | `IrisShader`, `MosaicShader` | Transiciones del mapa (iris de SMW, mosaico de MM) |
+| `shaders/` | `RippleShader`, `TVStaticShader`, `VCRBorderShader` | Shaders de Mario's Madness (Bad Day, pausa, Golden Land) |
+| `states/` | `OverworldState`, `editors/OverworldEditorState`, `OverworldPlaytest` | Mapa, su editor y su prueba automática (debug) |
+| `states/` | `QuickSongState`, `SongTester` | `-song <c>` directo; prueba automática de canciones (debug) |
+| `states/` | `CodesState`, `GasterShopState`, `DanmakuState`, `ExtrasState` | Códigos de Gorefield, tienda de Gaster, minijuego danmaku y su menú |
+| `states/stages/` | `MarioStage` → `TurmoilSweep`, `SuperBad`, `LandStage`, `PiracyStage` | Mario's Madness (base común + Last Course, Bad Day, Golden Land, No Party) |
+| `states/stages/` | `SonicStage` → `FleetwayStage`, `MajinStage` → `MazinStage`, `NCDStage`, `PreyStage` | Vs Sonic.exe (chaos, endless-us, endless-jp, Found You, Prey) |
+| `states/stages/` | `CodenameStage` → `GorefieldStage` (`UltraFieldStage`, `MondaylovaniaStage`, `CataclysmStage`), `DustinStage` (`ThermalShockStage`, `CorneredStage`, `PerseveranceStage`, `BrokenRealityStage`), `HakureiStage` | Base de Codename Engine y sus mods |
+| `states/stages/` | `ClubStage` | World of Chaos (cámara/eventos de Codename propios) |
+| `states/stages/objects/` | `SonicHUD`, `SonicLyrics`, `SonicSplashes`, `DokiHUD`, `DustinHUD`, `GorefieldHUD`, `GorefieldTrail`, `HakureiHUD` | HUD, letras, splashes y rastros de los mods |
+| `states/stages/objects/` | `Prey*` (`Floors`, `HUD`, `Hazards`, `Lights`, `SkyParade`, `Splashes`), `DSWriting`, `ExtraSingers`, `BackgroundImageLoader` | Piezas de Prey, dibujo de No Party, cantantes extra (`extra-singers.json`), carga por fases en otro hilo (Cataclysm) |
+| `substates/` | `GameOverCustom` | Base de los game over propios (ver arriba) |
+| `substates/` | `MarioPauseSubState`, `SonicPauseSubState`, `WoCPauseSubState`, `GorefieldPauseSubState`, `DustinPauseSubState`, `HakureiPauseSubState` | Pausas propias, vía `PlayState.pauseMenuFactory` |
+
+Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (canciones portadas, códigos).
+
+## Trampas conocidas
+
+- **`create()` de una stage se llama desde el constructor de `BaseStage`**: los campos de las subclases no pueden
+  llevar valor inicial (se pisarían después); se inicializan dentro de `create()` (comentario en casi todas las stages).
+- **`startCountdown()` va antes del `createPost` de las stages** y pone `seenCutscene = true`: "primera vez" se mira
+  en `create()` (comentario en `MajinStage`).
+- **hxcpp + `haxe.Json.parse`**: leer un array más allá de su final da `0`, no `null` (y copiarlo a otro
+  `Array<Dynamic>` tampoco lo arregla). `CodenameStage.parseParams` rellena con null hasta `PARAM_SLOTS`.
+- **hxcpp: nada puede llamarse `SING`** (macro de `math.h` de Windows); por eso `ExtraSingers.SING_ANIMS` y
+  `HakureiStage.SING_ANIMS` (anotado en CLAUDE.md).
+- **PlayState libera las imágenes del mapa al empezar cada canción**; una imagen destruida conserva su `bitmap`, así
+  que una caché de frames debe validar `!isDestroyed` y `FlxG.bitmap.get(key) == parent` (`OverworldState.atlasFrames`).
+- **`fromOverworld` se queda puesto** si no se limpia: cualquier estado nuevo que abra canciones fuera del mapa debe
+  ponerlo a false, o `endSong` completará el nodo del mapa.
+- **`botplayTxt.visible` lo reescribe PlayState cada fotograma**: no se puede ocultar desde un script; ocultar `uiGroup`.
+- **`countdownReady/Set/Go` ya no existen en partida**: scripts o stages que los toquen reciben null.
+- **Atlas de Animate**: flxanimate busca símbolos por prefijo; `Character` lo evita con el sufijo `\`, pero el código
+  propio que llame a `addBySymbol` debe hacer lo mismo.
+- **`GameOverSubstate.custom` y los nombres de sonido `''`** se reinician en `resetVariables()`: la stage debe ponerlos
+  en cada `create()`, no una sola vez.

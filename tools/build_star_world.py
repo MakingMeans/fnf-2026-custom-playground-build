@@ -10,7 +10,7 @@ Escribe:
   assets/shared/images/overworld/star_world/      tiles.* (el suelo de nubes en 8x8) y props.* (el grupo
                                                   de columnas con estrellas y la luna, enteros)
   assets/shared/images/overworld/backgrounds/star_sky.*   el cielo de noche con estrellas que titilan
-  assets/shared/music/overworld/star_world.ogg    la musica de la Star Road de Mario's Madness
+  (su musica, music/overworld/star_world.ogg, la saca tools/ports/touhou_music.py; antes era la de la Star Road de MM)
 y lo copia a las builds que existan (export/*/...).
 
 Diseno: cielo morado oscuro de noche con estrellitas que titilan y la luna; abajo, un suelo de nubes
@@ -272,8 +272,9 @@ def main(args):
     w1.write_packed_atlas('props', [(name + '', img) for name, img in sorted(prop_images.items())], folder=OWN_DIR)
     w1.write_atlas('star_sky', sky_frames(), per_row=2, folder=w1.BG_DIR)
     music = os.path.join(ROOT, 'assets', 'shared', 'music', 'overworld', NAME + '.ogg')
-    os.makedirs(os.path.dirname(music), exist_ok=True)
-    shutil.copyfile(MM_MUSIC, music)
+    if not os.path.exists(music):  # la de verdad es de Touhou (tools/ports/touhou_music.py); esta solo si falta
+        os.makedirs(os.path.dirname(music), exist_ok=True)
+        shutil.copyfile(MM_MUSIC, music)
     text = w1.world_json(world)
     json.loads(text)
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:

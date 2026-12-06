@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="menu_extras.png">
+	<!-- tools/build_danmaku.py (fuente papercuts, como el boton CODES) -->
+	<SubTexture name="extras idle0000" x="1" y="430" width="508" height="128"/>
+	<SubTexture name="extras idle0001" x="1" y="430" width="508" height="128"/>
+	<SubTexture name="extras idle0002" x="1" y="430" width="508" height="128"/>
+	<SubTexture name="extras idle0003" x="1" y="559" width="508" height="128"/>
+	<SubTexture name="extras idle0004" x="1" y="559" width="508" height="128"/>
+	<SubTexture name="extras idle0005" x="1" y="559" width="508" height="128"/>
+	<SubTexture name="extras idle0006" x="1" y="688" width="508" height="128"/>
+	<SubTexture name="extras idle0007" x="1" y="688" width="508" height="128"/>
+	<SubTexture name="extras idle0008" x="1" y="688" width="508" height="128"/>
+	<SubTexture name="extras selected0000" x="1" y="1" width="528" height="142"/>
+	<SubTexture name="extras selected0001" x="1" y="144" width="528" height="142"/>
+	<SubTexture name="extras selected0002" x="1" y="287" width="528" height="142"/>
+</TextureAtlas>

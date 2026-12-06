@@ -30,6 +30,8 @@ typedef OverworldNodeFile =
 	var secretAccuracy:Float; // con 'accuracy': % minimo (0-100)
 	@:optional var key:String;  // la llave que lo abre (se gana en una cancion: OverworldData.giveKey). Una 'door' se
 	                            // abre con ella; cualquier otro nodo sigue cerrado hasta tenerla (isKeyed)
+	@:optional var danmaku:String; // castillo: jefe del minijuego danmaku (data/danmaku/<id>.json) que se juega antes de
+	                               // su cancion la primera vez (states/DanmakuState.hx)
 	@:optional var shop:String; // type 'shop': la tienda que abre (p. ej. 'gaster_w1': data/gaster_shop/gaster_w1.json)
 }
 
@@ -474,6 +476,16 @@ class OverworldData
 		{
 			for (key in progress.keys())
 				if (key.startsWith('$world::')) progress.remove(key);
+		}
+
+		// los castillos vuelven a pedir su minijuego danmaku (vistos, vencidos y records se quedan para Extras)
+		if (world == null) FlxG.save.data.danmakuDone = [];
+		else
+		{
+			var file:OverworldFile = loadCached(world);
+			if (file != null)
+				for (node in file.nodes)
+					if (node.danmaku != null && node.danmaku.length > 0) DanmakuData.forgetDone(node.danmaku, false);
 		}
 
 		FlxG.save.data.overworldProgress = progress;
@@ -1655,6 +1667,8 @@ class OverworldData
 				warn(node.id, '"${node.id}": es una puerta sin "Llave": no se abre nunca.');
 			if (node.type == 'shop' && (node.shop == null || node.shop.length < 1))
 				warn(node.id, '"${node.id}": es una tienda sin "Tienda": no lleva a ninguna.');
+			if (node.danmaku != null && node.danmaku.length > 0 && !DanmakuData.exists(node.danmaku))
+				warn(node.id, '"${node.id}": su jefe danmaku "${node.danmaku}" no existe (data/danmaku/${node.danmaku}.json).');
 
 			if (node.type == 'world')
 			{
@@ -1885,6 +1899,63 @@ class OverworldData
 		animCache.clear();
 		atlasCache.clear();
 		imageCache.clear();
+		frameSizeCache.clear();
+	}
+
+	/** Por imagen: el tamaño sin recortar de cada fotograma de su atlas, por nombre. */
+	static var frameSizeCache:Map<String, Map<String, Array<Int>>> = new Map<String, Map<String, Array<Int>>>();
+
+	/**
+	 * Tamaño [ancho, alto] del fotograma que enseña un sprite con esa animación (el primero cuyo nombre empieza por
+	 * ella, como al cargarlo). imageInfo() da solo el del primer fotograma del atlas, que en una biblioteca de
+	 * decorados de tamaños distintos no vale (en props/mm_forest es el lago, de 106 px: cada arbol hacia crecer el mapa).
+	 */
+	public static function frameSize(key:String, anim:String):Array<Int>
+	{
+		var info:OverworldImageInfo = imageInfo(key);
+		var fallback:Array<Int> = [info.frameWidth, info.frameHeight];
+		if (anim == null || anim.length < 1) return fallback;
+
+		var frames:Map<String, Array<Int>> = frameSizeCache.get(key);
+		if (frames == null)
+		{
+			frames = new Map<String, Array<Int>>();
+			var xml:String = Paths.getTextFromFile('images/$key.xml');
+			if (xml != null && xml.length > 0)
+			{
+				var tagReg:EReg = ~/<SubTexture[^>]*>/;
+				var pos:Int = 0;
+				while (pos < xml.length && tagReg.matchSub(xml, pos))
+				{
+					var tag:String = tagReg.matched(0);
+					var found = tagReg.matchedPos();
+					pos = found.pos + found.len;
+					var name:String = attr(tag, 'name');
+					if (name == null || frames.exists(name)) continue;
+					var w:Null<Int> = Std.parseInt(attr(tag, 'frameWidth'));
+					var h:Null<Int> = Std.parseInt(attr(tag, 'frameHeight'));
+					if (w == null || h == null || w <= 0 || h <= 0)
+					{
+						w = Std.parseInt(attr(tag, 'width'));
+						h = Std.parseInt(attr(tag, 'height'));
+					}
+					if (w != null && h != null) frames.set(name, [w, h]);
+				}
+			}
+			frameSizeCache.set(key, frames);
+		}
+
+		if (frames.exists(anim)) return frames.get(anim);
+		if (frames.exists(anim + '0000')) return frames.get(anim + '0000');
+		for (name => size in frames)
+			if (StringTools.startsWith(name, anim)) return size;
+		return fallback;
+	}
+
+	static function attr(tag:String, name:String):String
+	{
+		var reg:EReg = new EReg('\\s' + name + '="([^"]*)"', '');
+		return reg.match(tag) ? reg.matched(1) : null;
 	}
 
 	/** Tamaño, numero de frames y animaciones de una imagen (con o sin atlas). */

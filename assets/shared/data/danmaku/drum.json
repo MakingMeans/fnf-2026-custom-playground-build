@@ -1,0 +1,327 @@
+{
+	"name": "Magma Drum",
+	"title": "Heartbeat of the Volcano",
+	"castle": "Castle 7",
+	"place": "Molten Keep",
+	"music": "danmaku/drum",
+	"musicTitle": "Solar Sect of Mystic Wisdom ~ Nuclear Fusion (Touhou 11: Subterranean Animism)",
+	"field": "lava",
+	"color": "#FF8C28",
+	"shade": 0.35,
+	"waves": [
+		{
+			"at": 1.5,
+			"enemy": "eighth",
+			"count": 5,
+			"gap": 0.35,
+			"x": [
+				50,
+				210
+			],
+			"path": "dive",
+			"y": 60,
+			"stay": 1.6,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.15,
+				"count": 3,
+				"spread": 24,
+				"aim": true,
+				"speed": 110.9,
+				"bullet": "rice",
+				"color": "orange"
+			}
+		},
+		{
+			"at": 5,
+			"enemy": "moth",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				30,
+				30
+			],
+			"path": "swoop",
+			"side": "left",
+			"y": 90,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.08,
+				"count": 1,
+				"aim": true,
+				"speed": 117.8,
+				"bullet": "dart",
+				"color": "red"
+			}
+		},
+		{
+			"at": 8.5,
+			"enemy": "moth",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				230,
+				230
+			],
+			"path": "swoop",
+			"side": "right",
+			"y": 70,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.08,
+				"count": 1,
+				"aim": true,
+				"speed": 117.8,
+				"bullet": "dart",
+				"color": "red"
+			}
+		},
+		{
+			"at": 11.5,
+			"enemy": "drone",
+			"count": 3,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "left",
+			"y": 65,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.3,
+				"count": 9,
+				"speed": 76.2,
+				"bullet": "orb",
+				"color": "yellow"
+			}
+		},
+		{
+			"at": 13.5,
+			"enemy": "drone",
+			"count": 2,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "right",
+			"y": 105,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.3,
+				"count": 9,
+				"speed": 76.2,
+				"bullet": "orb",
+				"color": "orange"
+			}
+		},
+		{
+			"at": 15.5,
+			"enemy": "eighth",
+			"count": 4,
+			"gap": 0.5,
+			"x": [
+				60,
+				200
+			],
+			"path": "sine",
+			"speed": 38,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.44,
+				"count": 3,
+				"spread": 30,
+				"aim": true,
+				"speed": 103.9,
+				"bullet": "bean",
+				"color": "red"
+			}
+		},
+		{
+			"at": 18,
+			"enemy": "vortex",
+			"count": 1,
+			"x": [
+				130,
+				130
+			],
+			"path": "dive",
+			"y": 80,
+			"stay": 5,
+			"hp": 53,
+			"drop": {
+				"bigpower": 2,
+				"point": 4,
+				"bigpoint": 1
+			},
+			"shoot": {
+				"type": "ring",
+				"every": 0.47,
+				"count": 11,
+				"spin": 11,
+				"speed": 80.4,
+				"bullet": "note",
+				"color": "orange"
+			}
+		},
+		{
+			"at": 23.5,
+			"enemy": "drone",
+			"count": 6,
+			"gap": 0.25,
+			"x": [
+				40,
+				220
+			],
+			"path": "fall",
+			"speed": 45,
+			"hp": 4,
+			"shoot": {
+				"type": "fan",
+				"every": 1.59,
+				"count": 1,
+				"aim": true,
+				"speed": 131.6,
+				"bullet": "rice",
+				"color": "yellow"
+			}
+		}
+	],
+	"bossAt": 28,
+	"attacks": [
+		{
+			"name": "",
+			"hp": 1050,
+			"time": 30,
+			"move": 3,
+			"emitters": [
+				{
+					"type": "ring",
+					"every": 0.5,
+					"count": 18,
+					"spin": 8,
+					"speed": 85,
+					"bullet": "orb",
+					"color": "orange"
+				},
+				{
+					"type": "fan",
+					"every": 1.4,
+					"count": 3,
+					"spread": 30,
+					"aim": true,
+					"speed": 95,
+					"bullet": "big",
+					"color": "red"
+				}
+			]
+		},
+		{
+			"name": "Kick Sign \"Eruption Fill\"",
+			"hp": 1500,
+			"time": 40,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "fan",
+					"every": 0.2,
+					"count": 3,
+					"angle": -90,
+					"spread": 120,
+					"speed": 170,
+					"gravity": 150,
+					"jitter": 8,
+					"bullet": "orb",
+					"color": "orange"
+				},
+				{
+					"type": "ring",
+					"every": 0.8,
+					"count": 14,
+					"speed": 65,
+					"bullet": "orb",
+					"color": "red"
+				}
+			]
+		},
+		{
+			"name": "",
+			"hp": 1150,
+			"time": 30,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "fan",
+					"every": 1.5,
+					"count": 3,
+					"spread": 80,
+					"angle": -90,
+					"speed": 155,
+					"gravity": 140,
+					"bullet": "big",
+					"color": "red",
+					"splitAt": 1.1,
+					"split": {
+						"type": "ring",
+						"count": 8,
+						"speed": 55,
+						"gravity": 60,
+						"spin": 13,
+						"bullet": "bean",
+						"color": "orange"
+					}
+				},
+				{
+					"type": "ring",
+					"every": 0.75,
+					"count": 10,
+					"speed": 65,
+					"spin": 5,
+					"bullet": "orb",
+					"color": "orange"
+				}
+			]
+		},
+		{
+			"name": "Rimshot Sign \"Molten Polyrhythm\"",
+			"hp": 1700,
+			"time": 45,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "ring",
+					"every": 0.9,
+					"count": 20,
+					"speed": 75,
+					"bullet": "big",
+					"color": "orange"
+				},
+				{
+					"type": "ring",
+					"every": 0.55,
+					"count": 12,
+					"speed": 95,
+					"spin": 12,
+					"bullet": "rice",
+					"color": "red"
+				},
+				{
+					"type": "stopaim",
+					"every": 2.2,
+					"count": 10,
+					"speed": 140,
+					"stop": 0.5,
+					"wait": 0.2,
+					"speed2": 160,
+					"bullet": "orb",
+					"color": "yellow"
+				}
+			]
+		}
+	]
+}

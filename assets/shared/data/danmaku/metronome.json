@@ -1,0 +1,327 @@
+{
+	"name": "Frost Metronome",
+	"title": "The Tempo That Freezes",
+	"castle": "Castle 3",
+	"place": "Frozen Keep",
+	"music": "danmaku/metronome",
+	"musicTitle": "Crystallized Silver (Touhou 7: Perfect Cherry Blossom)",
+	"field": "snow",
+	"color": "#78C8FF",
+	"shade": 0.15,
+	"waves": [
+		{
+			"at": 1.5,
+			"enemy": "eighth",
+			"count": 5,
+			"gap": 0.35,
+			"x": [
+				50,
+				210
+			],
+			"path": "dive",
+			"y": 60,
+			"stay": 1.6,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.42,
+				"count": 3,
+				"spread": 24,
+				"aim": true,
+				"speed": 90.3,
+				"bullet": "rice",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 5,
+			"enemy": "frost",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				30,
+				30
+			],
+			"path": "swoop",
+			"side": "left",
+			"y": 90,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.33,
+				"count": 1,
+				"aim": true,
+				"speed": 95.9,
+				"bullet": "dart",
+				"color": "blue"
+			}
+		},
+		{
+			"at": 8.5,
+			"enemy": "frost",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				230,
+				230
+			],
+			"path": "swoop",
+			"side": "right",
+			"y": 70,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.33,
+				"count": 1,
+				"aim": true,
+				"speed": 95.9,
+				"bullet": "dart",
+				"color": "blue"
+			}
+		},
+		{
+			"at": 11.5,
+			"enemy": "wisp",
+			"count": 3,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "left",
+			"y": 65,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.59,
+				"count": 7,
+				"speed": 62.1,
+				"bullet": "orb",
+				"color": "white"
+			}
+		},
+		{
+			"at": 13.5,
+			"enemy": "wisp",
+			"count": 2,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "right",
+			"y": 105,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.59,
+				"count": 7,
+				"speed": 62.1,
+				"bullet": "orb",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 15.5,
+			"enemy": "eighth",
+			"count": 4,
+			"gap": 0.5,
+			"x": [
+				60,
+				200
+			],
+			"path": "sine",
+			"speed": 38,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.77,
+				"count": 3,
+				"spread": 30,
+				"aim": true,
+				"speed": 84.6,
+				"bullet": "bean",
+				"color": "blue"
+			}
+		},
+		{
+			"at": 18,
+			"enemy": "shade",
+			"count": 1,
+			"x": [
+				130,
+				130
+			],
+			"path": "dive",
+			"y": 80,
+			"stay": 5,
+			"hp": 44,
+			"drop": {
+				"bigpower": 2,
+				"point": 4,
+				"bigpoint": 1
+			},
+			"shoot": {
+				"type": "ring",
+				"every": 0.58,
+				"count": 9,
+				"spin": 11,
+				"speed": 65.5,
+				"bullet": "note",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 23.5,
+			"enemy": "wisp",
+			"count": 6,
+			"gap": 0.25,
+			"x": [
+				40,
+				220
+			],
+			"path": "fall",
+			"speed": 45,
+			"hp": 4,
+			"shoot": {
+				"type": "fan",
+				"every": 1.95,
+				"count": 1,
+				"aim": true,
+				"speed": 107.2,
+				"bullet": "rice",
+				"color": "white"
+			}
+		}
+	],
+	"bossAt": 28,
+	"attacks": [
+		{
+			"name": "",
+			"hp": 750,
+			"time": 30,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "fan",
+					"every": 0.2,
+					"count": 3,
+					"spread": 20,
+					"angle": 90,
+					"sweep": 60,
+					"sweepHz": 0.5,
+					"speed": 105,
+					"bullet": "rice",
+					"color": "cyan"
+				},
+				{
+					"type": "ring",
+					"every": 1.4,
+					"count": 10,
+					"speed": 55,
+					"bullet": "orb",
+					"color": "white"
+				}
+			]
+		},
+		{
+			"name": "Tempo Sign \"Pendulum of Ice\"",
+			"hp": 1100,
+			"time": 40,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "fan",
+					"every": 0.25,
+					"count": 2,
+					"spread": 10,
+					"sweep": 70,
+					"sweepHz": 0.4,
+					"speed": 100,
+					"bullet": "rice",
+					"color": "blue",
+					"ox": -40
+				},
+				{
+					"type": "fan",
+					"every": 0.25,
+					"count": 2,
+					"spread": 10,
+					"sweep": 70,
+					"sweepHz": 0.4,
+					"sweepPhase": 0.5,
+					"speed": 100,
+					"bullet": "rice",
+					"color": "cyan",
+					"ox": 40
+				},
+				{
+					"type": "rain",
+					"every": 0.35,
+					"count": 1,
+					"speed": 40,
+					"speed2": 65,
+					"spread": 30,
+					"bullet": "orb",
+					"color": "white",
+					"sound": false
+				}
+			]
+		},
+		{
+			"name": "",
+			"hp": 900,
+			"time": 30,
+			"move": 3,
+			"emitters": [
+				{
+					"type": "fan",
+					"every": 1.1,
+					"count": 5,
+					"spread": 60,
+					"aim": true,
+					"speed": 100,
+					"bounce": 1,
+					"bullet": "dart",
+					"color": "cyan"
+				},
+				{
+					"type": "rain",
+					"every": 0.5,
+					"count": 1,
+					"speed": 50,
+					"speed2": 70,
+					"spread": 10,
+					"bullet": "star",
+					"color": "white"
+				}
+			]
+		},
+		{
+			"name": "Allegro Sign \"Blizzard at 200 BPM\"",
+			"hp": 1250,
+			"time": 45,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "ring",
+					"every": 0.36,
+					"count": 10,
+					"spin": 17,
+					"speed": 90,
+					"bullet": "rice",
+					"color": "white"
+				},
+				{
+					"type": "stopaim",
+					"every": 2.6,
+					"count": 14,
+					"speed": 140,
+					"stop": 0.5,
+					"wait": 0.3,
+					"speed2": 125,
+					"bullet": "big",
+					"color": "blue"
+				}
+			]
+		}
+	]
+}

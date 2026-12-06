@@ -1,0 +1,168 @@
+# Pruebas y arranques de depuración
+
+Argumentos de línea de comandos del juego, scripts de prueba automática y lanzadores `.bat`.
+Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo sacado del código.
+
+## Cómo se leen los argumentos
+
+- `Main.hx` lee `Sys.args()` y elige **un solo** arranque directo, en este orden (el primero que encaje gana):
+  `-check-worlds` > `-playtest` > `-mainmenu` > `-codes` > `-freeplay` > `-gaster-shop` > `-danmaku`/`-extras`
+  > `-overworld-editor` > `-song` > `-overworld`. Sin ninguno: `TitleState` (arranque normal).
+- Los seis primeros están dentro de `#if debug`: en release se ignoran.
+- Todo arranque directo llama a `Main.initDirectLaunch()`: carga las opciones del usuario (`ClientPrefs.loadPrefs`),
+  idioma, pantalla completa y aplica `-mute`. **`-mute` no hace nada en un arranque normal** (al título).
+- Columna "Partida": si escribe en `funkin.sol` (la partida del usuario). "Normal" = lo que haría jugando a mano.
+
+## Arranque directo
+
+| Argumento | Qué hace | Build | Partida |
+|---|---|---|---|
+| `-song <canción>` | `QuickSongState`: la prepara como Freeplay y la abre; al acabar, Freeplay. | debug y release | Normal (récords si no hay botplay) |
+| `-song <c> -botplay` | Esa partida en botplay sin guardarlo en las opciones (para probar la release). | debug y release | No guarda récord (botplay) |
+| `-overworld [mundo]` | Abre ese mapa. Sin mundo o con `DEFAULT_WORLD` (y sin `-from`/`-warp-from`) sigue donde estaba BF (`restorePosition`). | debug y release | **Sí**: posición y progreso, como el juego |
+| `-overworld <m> -from <mundo>` | Entra como si BF llegara de `<mundo>` por una salida `exit` (transiciones laterales). | debug y release | Sí (posición al llegar) |
+| `-overworld <m> -warp-from <mundo>` | Entra como si llegara por un warp (iris abriéndose, como en el juego). | debug y release | Sí |
+| `-overworld-editor [mundo]` | Abre el editor de overworld (con ese mundo). | debug y release | Guarda JSON de mundos al guardar; puede tocar progreso de nodos renombrados/borrados |
+| `-danmaku <jefe>` | Minijuego de un castillo como desde Extras. Jefes: `conch`, `sentinel`, `metronome`, `turntable`, `crystal`, `amp`, `drum`, `maestro` (`assets/shared/data/danmaku/`). | debug y release | **No** (`DanmakuState.noSave`) |
+| `-danmaku <j> -dm-map <mundo> <nodo>` | Como si se entrara desde ese castillo: al ganar, su canción (`fromOverworld = false`, no cuenta para el mapa). | debug y release | No |
+| `-extras` | Menú EXTRAS (`ExtrasState`). | debug y release | Normal si se juega desde ahí (récords) |
+| `-mainmenu` | Menú principal directo (música del menú a volumen 0, `autoPause` off). | solo debug | No por sí mismo |
+| `-codes` | Pantalla de códigos de Gorefield (`CodesState`). | solo debug | Normal si se escribe un código a mano |
+| `-codes -codes-try <código>` | Escribe ese código solo, en `dryRun`: no da EXP, llaves ni desbloquea canciones. | solo debug | No |
+| `-freeplay` | Freeplay directo, empieza en la última canción y escribe `freeplay_songs.txt` junto al exe. | solo debug | No |
+| `-gaster-shop <tienda>` | Tienda de Gaster con `remember = false` (no apunta la visita). | solo debug | No |
+| `-gaster-shop <t> -forget` | Además borra la marca "ya visitada" de esa tienda. | solo debug | **Sí** (borra `gasterShops.<t>`) |
+
+## Capturas y pruebas automáticas
+
+| Argumento | Qué hace | Build | Partida / salida |
+|---|---|---|---|
+| `-song <c> -test` | `SongTester`: canción entera en botplay forzado, `autoPause` off; al acabar (o morir) escribe `song_test.txt` y cierra. Tiempo máx. 900 s. | solo debug | No. Archivos junto al exe |
+| `-shots 10,45.5` | Capturas internas (`BitmapData.draw`) en esos segundos de canción → `song_shots/<c>-<s>.png`. No dibujan vídeos ni cámaras con shader. | solo debug (`-test`) | `song_shots/` |
+| `-winshots 3,27` | En esos segundos escribe `song_winshot.txt`; `run_songtest.ps1` captura la ventana real (PrintWindow, con vídeos y shaders). | solo debug (`-test`) | `song_winshot.txt` |
+| `-wallshots 4,6.5` | Igual, pero en segundos de reloj desde el arranque (intros antes de la canción). | solo debug (`-test`) | idem |
+| `-die <s>` | Vida a 0 en ese segundo de canción (negativo = durante la cuenta atrás). | solo debug (`-test`) | — |
+| `-deathshots 0.5,3` | Capturas de ventana en esos segundos desde que abre el game over. | solo debug (`-test`) | — |
+| `-deathconfirm <s>` | Pulsa "reintentar" a los `<s>` s del game over (si el game over lo permite; se rinde a los +15 s). | solo debug (`-test`) | — |
+| `-hit "Bad Poison"` | El bot también pulsa esas notas (lista con comas). | solo debug (`-test`) | — |
+| `-skip "emerald"` | El bot deja pasar esas notas. | solo debug (`-test`) | — |
+| `-pause <s>` | Abre la pausa en ese segundo, pide captura a los 1,5 s y acaba. | solo debug (`-test`) | — |
+| `-exp <s>` | Enseña la pantalla de EXP (sin sumar EXP), dos capturas (`exp-a`, `exp-b`) y acaba. | solo debug (`-test`) | No |
+| `-press "dodge@12.5,dodge@40"` | En esos segundos la acción cuenta como pulsada un fotograma (`Controls.testPresses`, sin teclas simuladas). | solo debug (`-test`) | — |
+| `-animlog 2,4` | Animación/fotograma de BF y rival, cámara y su objetivo cada fotograma entre esos segundos → `anim_log.txt`. | solo debug (`-test`) | `anim_log.txt` |
+| `-noshaders` | Con `-test`: `ClientPrefs.data.shaders = false` en esta partida. En el mapa: sin shaders del overworld. | solo debug | No se guarda |
+| `-downscroll` | Con `-test`: downscroll solo en esta partida. | solo debug (`-test`) | No se guarda |
+| `-autodraw [nota]` | No Party: calca solo las palabras con esa nota (0-100, por defecto 90); log en `no_party_autodraw.txt`. | solo debug | — |
+| `-overworld <m> -shot` | A los 3 s guarda `world_shot.png` junto al exe y cierra. `autoPause` off. No guarda la posición de BF. | solo debug | **Puede escribir progreso** (revelados, sincronizar castillos/llaves); solo se salta la posición |
+| `-shotat <s>` | Con `-shot`: segundo de la captura (por defecto 3). | solo debug | — |
+| `-walk <left\|right\|up\|down>` | Con `-shot`: a los 0,5 s BF echa a andar por código (ver nadar/trepar). | solo debug | — |
+| `-fullmap` | Con `-shot`: mapa entero a escala 1, sin HUD, marco ni BF (imágenes de `art/world_previews/`). | solo debug | — |
+| `-test-key <llave>` | Con `-overworld`: da esa llave solo en esta ejecución (`OverworldData.testKeys`). | solo debug | Con `-shot`, **al cerrar llama a `resetProgress(mundo)`**: borra el progreso del mundo capturado |
+| `-overworld-editor <m> -tab <Pestaña>` | Abre esa pestaña del editor (para capturar). | solo debug | No |
+| `-select <nodo>` | Editor: deja ese nodo elegido (pestaña Nodo). | solo debug | No |
+| `-palette <atlas>` | Editor: carga esa paleta y entra en modo tiles. | solo debug | No |
+| `-shop-leave` | Con `-gaster-shop`: sale sola a los 3 s (capturar la salida). | solo debug | — |
+| `-check-worlds` | Escribe `check_worlds.txt` (avisos de `checkWorld` + pendientes de todos los mundos) y se cierra. | solo debug | No (solo lee) |
+
+## Solo depuración (pruebas viejas y trucos)
+
+| Argumento | Qué hace | Partida |
+|---|---|---|
+| `-playtest` | `OverworldPlaytest`: monta `zz_demo*` con funciones del editor, los juega por código, escribe `playtest_result.txt` y `playtest_shots/`, los borra y cierra. **No ejecutar salvo petición.** | Escribe y luego resetea el progreso de los `zz_` |
+| `-overworld-editor test_graph -selftest` | Autoprueba del editor: crea mundos `zz_*`, los comprueba y los borra. **No cierra el juego. No ejecutar salvo petición.** | Toca solo `zz_*` |
+| `-dm-god` | Danmaku: invencible. | — |
+| `-dm-bot` | Danmaku: juega solo. | — |
+| `-dm-attack <n>` | Danmaku: empieza en el ataque `n`. | — |
+| `-dm-menu <pause\|over\|clear> <s>` | Danmaku: abre la pausa, el game over o la victoria (STAGE CLEAR, como si cayera el último ataque; necesita `-dm-attack`) a los `s` segundos del minijuego, que empiezan a contar unos 3 s después de abrir la ventana. Para capturarlos sin teclado. | — |
+| `-extras-all` | Extras: enseña todos los jefes aunque no se hayan visto. | — |
+| `-dm-forget` | Borra todos los campos del minijuego de la partida (`DanmakuData.resetSave`). **No usar.** | **Sí, borra récords reales** |
+| `-mute` | Sin sonido en esta ejecución (`FlxG.sound.muted`; solo en arranques directos). También en release. | No se guarda |
+
+## Scripts de prueba (PowerShell, build debug)
+
+Los dos lanzan `export/debug/windows/bin/FNF2026Playground.exe` con `-WorkingDirectory` en esa carpeta.
+
+### `tools/run_songtest.ps1`
+
+Lanza `-song <Song> -test -mute` + lo pedido; vigila `song_winshot.txt` para capturar la ventana con PrintWindow.
+
+| Parámetro | Pasa al juego | Notas |
+|---|---|---|
+| `-Song` (obligatorio) | `-song` | |
+| `-Shots "10,45"` | `-shots` | Capturas internas en `bin/song_shots/` |
+| `-WinShots "3,27"` | `-winshots` | Capturas de ventana real |
+| `-WallShots "4,6"` | `-wallshots` | Segundos de reloj |
+| `-NoShaders` (switch) | `-noshaders` | |
+| `-Die 40` | `-die` | |
+| `-DeathShots "0.5,3"` | `-deathshots` | |
+| `-DeathConfirm 10` | `-deathconfirm` | |
+| `-Hit "Bad Poison"` | `-hit` | |
+| `-Skip "emerald"` | `-skip` | |
+| `-Pause 30` | `-pause` | |
+| `-Exp 20` | `-exp` | |
+| `-Press "dodge@12.5"` | `-press` | |
+| `-AutoDraw 70` | `-autodraw` | Solo No Party |
+| `-Downscroll` (switch) | `-downscroll` | |
+| `-AnimLog "2,4"` | `-animlog` | `bin/anim_log.txt` |
+| `-Out` | — | Por defecto `$env:TEMP\fnf-songtest` |
+| `-TimeoutSec` | — | Por defecto 900; luego mata el proceso |
+
+Produce: `<Out>\winshots_<Song>\*.png` (se vacía al empezar), `<Out>\songtest_<Song>.log` (consola),
+`bin\song_test.txt` (resultado: inicio, capturas, game over, FPS medios, peor segundo real, segundos < 60 FPS,
+saltos de cámara > 30 px). Al acabar imprime el resultado, las líneas de error de scripts (`[lua]`, `Error`,
+`Exception`...) y la lista de capturas.
+
+### `tools/run_playtest.ps1`
+
+Lanza `-playtest` (**sin `-mute`**). Parámetros: `-Out` (por defecto `$env:TEMP\fnf-playtest`, log en
+`playtest_log.txt`) y `-TimeoutSec` (300). Produce `bin\playtest_result.txt` y `bin\playtest_shots\*.png`.
+Es una prueba vieja del grafo: ver reglas.
+
+## Lanzadores `.bat`
+
+Raíz (los que abren el juego pasan por `play.bat`, que hace `start /D <carpeta del exe>`; usa debug y, si no hay, release):
+
+| Archivo | Qué hace |
+|---|---|
+| `check-dependencies.bat` | Verifica/instala Git, Haxe, VS C++ (winget) y rellena `.haxelib/`. |
+| `run.bat [args lime]` | `lime test windows -debug` (compila y abre). |
+| `build-release.bat [args lime]` | `lime build windows -release` → `export/release/windows/bin/`. |
+| `clean.bat` | Borra `export/` (pide confirmación). |
+| `play.bat [args]` | Abre el exe ya compilado con esos argumentos. No compila. |
+| `play-song.bat <canción>` | `play.bat -song <canción>`. |
+| `run-world.bat [mundo]` | `play.bat -overworld [mundo]`. |
+| `run-editor.bat [mundo]` | `play.bat -overworld-editor [mundo]`. |
+| `sync-overworlds.bat` | Copia `export/*/windows/bin/assets/shared/overworlds/*.json` al repo. |
+| `sync-overworld-art.bat` | Copia `assets/shared/images/overworld/` a las dos builds (arte nuevo sin recompilar). |
+
+`tests/` (doble clic):
+
+| Archivo | Abre |
+|---|---|
+| `test-world.bat` / `test-editor.bat` | Mapa / editor con `test_graph` |
+| `test-world1.bat` / `edit-world1.bat` | Mapa / editor con `world1` |
+| `test-pilot-island.bat` | Mapa `pilot_island` |
+| `test-danmaku.bat [jefe]` | `-danmaku <jefe>` (por defecto `sentinel`; sin tocar la partida) |
+| `test-extras.bat` | `-extras` |
+| `test-yararara.bat`, `test-bad-day.bat`, `test-last-course.bat`, `test-chaos.bat`, `test-endless-us.bat`, `test-world-of-chaos.bat` | Canciones del mundo 1 (`play-song.bat`) |
+| `test-endless-jp.bat`, `test-golden-land.bat`, `test-hakurei-ii.bat`, `test-ultra-field.bat`, `test-mondaylovania.bat`, `test-thermal-shock.bat`, `test-cornered.bat`, `test-found-you.bat`, `test-perseverance.bat`, `test-broken-reality.bat`, `test-cataclysm.bat`, `test-no-party.bat`, `test-prey.bat` | Canciones de Freeplay (`play-song.bat`) |
+
+Ninguno pasa `-mute`.
+
+## Reglas de las pruebas
+
+- Nunca simular teclado ni ratón (`keybd_event`/`SendKeys`): la ventana no recibe el foco de forma fiable y las
+  teclas acaban en otra ventana del usuario. Solo capturas con PrintWindow.
+- Lanzar siempre con `-mute` y desde la carpeta del exe (`export/<debug|release>/windows/bin`): el juego busca
+  `assets\` en su carpeta de trabajo.
+- Las pruebas no deben escribir en la partida del usuario (`funkin.sol`); no restaurar copias de la partida encima
+  de la suya. Para capturas del mapa con progreso, usar una copia temporal del mundo con prefijo `zz_`, nunca
+  `world1`. No usar `-dm-forget` (la partida guarda récords reales del danmaku).
+- No ejecutar las pruebas viejas del grafo (`-selftest` del editor sobre `test_graph` ni el playtest `zz_demo`)
+  salvo que el usuario lo pida.
+- La autoprueba del editor no cierra el juego: una instancia abierta ocupa el puerto de depuración 6972 y cuelga
+  la siguiente.
+- En debug no hay `CRASH_HANDLER` (cierre mudo); en release los crashes dejan log en
+  `export/release/windows/bin/crash/`.
+- Compilar: `export HAXELIB_PATH='<raiz>\.haxelib'` antes de `haxelib run lime build windows -debug|-release`
+  (desde Bash); los `.bat` ya lo hacen.

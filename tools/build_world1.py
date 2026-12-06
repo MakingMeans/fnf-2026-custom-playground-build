@@ -70,7 +70,8 @@ LEVEL_MID_LOOK = {'image': 'overworld/level_dot', 'anim': 'mid_yellow', 'animDon
 SECRET_LOOK = {'image': 'overworld/level_dot', 'anim': 'red', 'animDone': '', 'fps': 6}
 # el punto de aparicion: la casa de Yoshi azul de SMW (overworld/nodes, tools/build_node_sprites.py)
 START_LOOK = {'image': 'overworld/nodes/smw_yoshi_house', 'anim': 'idle', 'animDone': '', 'fps': 0}
-CASTLE_LOOK = {'image': 'overworld/castle', 'anim': 'idle', 'animDone': 'dead', 'fps': 0}  # derrumbado al superarlo
+# torre de SMW con el cartel del 1 a la derecha (tools/build_node_sprites.py; derrumbada al superarla). Antes overworld/castle
+CASTLE_LOOK = {'image': 'overworld/nodes/smw_castle', 'anim': 'r1', 'animDone': 'dead_r1', 'fps': 0}
 DOT_LOOK = {'image': 'overworld/dot', 'anim': 'idle', 'animDone': '', 'fps': 6}
 PIPE_LOOK = {'image': 'overworld/pipe', 'anim': 'idle', 'animDone': '', 'fps': 0}
 # Regla del usuario (16/11/2026): la tuberia que abre el castillo de un mundo es gris (warpzone/pipegray de
@@ -128,12 +129,13 @@ def graph():
         # nado al norte. Por tener salida secreta es rojo, como en SMW
         node('chaos', X_STAIRS, CROSS, 'Chaos', song='chaos', look=SECRET_LOOK, unlocks=['last-course'], secret=['endless'], secret_mode='song'),
         node('last-course', X_STAIRS, TOP, 'Last Course', song='last-course', look=LEVEL_MID_LOOK, unlocks=['castillo']),
-        node('castillo', 296, TOP, 'World of Chaos', song='world-of-chaos', look=CASTLE_LOOK, unlocks=['estrella', 'tuberia']),
+        dict(node('castillo', 296, TOP, 'World of Chaos', song='world-of-chaos', look=CASTLE_LOOK, unlocks=['estrella', 'tuberia']),
+             danmaku='conch'),
         # la estrella del final lleva al mundo 2 (cuando exista, con una estrella que apunte de vuelta aqui)
         node('estrella', 376, TOP, 'To World 2', kind='warp', look=STAR_LOOK, world='world2'),
         node('endless', X_NORTH, 42, 'Endless', song='endless-us', look=LEVEL_MID_LOOK, unlocks=['salida-norte']),
         # salida fuera de la pantalla, a nado hacia el norte: lleva a otro mundo que aun no existe (BF vuelve)
-        node('salida-norte', X_NORTH, -24, 'To the North', kind='exit', look=HIDDEN_LOOK, world='world-secret'),
+        node('salida-norte', X_NORTH, -24, 'To the North', kind='exit', look=HIDDEN_LOOK, world='world2'),
     ]
     paths = [
         path('inicio', 'tuberia'),
@@ -478,7 +480,7 @@ MM_AUDIO = [
     # como el resto de efectos del mapa, con el ffmpeg de Krita:
     # - sounds/overworld/pipe.ogg: el que puso el usuario (Opus), recortado a lo que suena, -9,5 dB, OGG Vorbis;
     # - sounds/overworld/smw_feather_get.ogg (estrella): el de owCuts del mod, +11 dB, en estereo.
-    ('music/warpzone/1.ogg', 'music/overworld/world1.ogg'),              # musica del mundo 1
+    # la musica del mundo 1 ya no es la de Mario's Madness (warpzone/1.ogg): la saca tools/ports/touhou_music.py
 ]
 
 

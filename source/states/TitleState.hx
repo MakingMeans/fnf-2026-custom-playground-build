@@ -33,6 +33,8 @@ typedef TitleData =
 	@:optional var dance_left:Array<Int>;
 	@:optional var dance_right:Array<Int>;
 	@:optional var idle:Bool;
+	/** ms desde el principio de la musica hasta su primer pulso (la de Touhou no empieza en un pulso). */
+	@:optional var offset:Float;
 }
 
 class TitleState extends MusicBeatState
@@ -221,6 +223,7 @@ class TitleState extends MusicBeatState
 	
 	var useIdle:Bool = false;
 	var musicBPM:Float = 102;
+	var musicOffset:Float = 0;
 	var danceLeftFrames:Array<Int> = [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
 	var danceRightFrames:Array<Int> = [30, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 
@@ -238,6 +241,7 @@ class TitleState extends MusicBeatState
 					logoPosition.set(titleJSON.titlex, titleJSON.titley);
 					enterPosition.set(titleJSON.startx, titleJSON.starty);
 					musicBPM = titleJSON.bpm;
+					musicOffset = titleJSON.offset != null ? titleJSON.offset : 0;
 					
 					if(titleJSON.animation != null && titleJSON.animation.length > 0) animationName = titleJSON.animation;
 					if(titleJSON.dance_left != null && titleJSON.dance_left.length > 0) danceLeftFrames = titleJSON.dance_left;
@@ -319,11 +323,21 @@ class TitleState extends MusicBeatState
 	
 	var newTitle:Bool = false;
 	var titleTimer:Float = 0;
+	var lastMusicTime:Float = 0;
+	var loopedTime:Float = 0;
 
 	override function update(elapsed:Float)
 	{
 		if (FlxG.sound.music != null)
-			Conductor.songPosition = FlxG.sound.music.time;
+		{
+			// la musica del menu vuelve a su punto de bucle (MusicLoops), no al principio: el tiempo se sigue
+			// contando de corrido para que los pulsos no salten hacia atras
+			var time:Float = FlxG.sound.music.time;
+			if (time + 500 < lastMusicTime && FlxG.sound.music.length > 0)
+				loopedTime += lastMusicTime - FlxG.sound.music.loopTime + (FlxG.sound.music.length - lastMusicTime);
+			lastMusicTime = time;
+			Conductor.songPosition = Math.max(0, time + loopedTime - musicOffset);
+		}
 		// FlxG.watch.addQuick('amp', FlxG.sound.music.amplitude);
 
 		var pressedEnter:Bool = FlxG.keys.justPressed.ENTER || controls.ACCEPT;

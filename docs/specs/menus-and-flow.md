@@ -1,0 +1,59 @@
+# Flujo de pantallas, menús y música
+
+> Estado: hecho; lo del 05/12/2026 pendiente de la prueba del usuario · Última revisión: 05/12/2026
+
+Cómo se pasa de una pantalla a otra y qué música suena en cada una.
+
+## Flujo
+
+```
+TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState (DEFAULT_WORLD o la posición guardada)
+                              │                    ├─ nivel ──▶ (DanmakuState si es castillo) ──▶ PlayState ──▶ mapa
+                              │                    ├─ tienda ──▶ GasterShopState ──▶ mapa
+                              │                    └─ ESC ──▶ MainMenuState (menuFromMap: BACK/Story vuelven al mapa)
+                              ├─ Freeplay ──▶ PlayState ──▶ Freeplay
+                              ├─ codes ──▶ CodesState
+                              ├─ extras ──▶ ExtrasState ──▶ DanmakuState ──▶ Extras
+                              └─ opciones, mods, créditos, editores (MasterEditorMenu: Overworld Editor)
+```
+
+- Sin `world1.json` Story Mode abriría el `StoryMenuState` de Psych.
+- BACK del menú principal va siempre al título (salvo `menuFromMap`).
+- Recién abierto el juego, BF sale del nodo guardado (`overworldPosition`) o del inicial.
+- Desde una canción del mapa: fin, pausa (Exit) y game over vuelven al mapa (`backToOverworld`), no a Freeplay.
+  `OverworldState.fromOverworld` marca que se vino del mapa; Freeplay, Story, editores y ChartingState lo limpian.
+
+## Freeplay
+
+- Esconde las canciones de niveles aún cerrados en la partida (`OverworldData.lockedSongs()`) y las de códigos sin
+  conseguir (`CodesState.lockedCodeSongs()`). Las que no son de ningún nivel salen siempre.
+- Una sola dificultad: Hard (`Difficulty.defaultList = ['Hard']`; carga `<song>-hard.json` o el chart base).
+- Sonidos de Mario's Madness (`sounds/freeplay/scroll`, `start`) y salida al elegir: destello, zoom y fundido en 3 s.
+- Semanas ocultas en Story (`hideStoryMode`) solo para Freeplay: `world1`, `test_levels`, `fp_*`.
+
+## Canciones: entrada y pausa
+
+- Sin cuenta atrás en ninguna canción (se conserva su tiempo y `onCountdownTick`); en su lugar, rótulo `SongCard`
+  con estilo por canción en `data/<canción>/songcard.json` (ver `docs/SONG_PORTS.md`).
+- Pausas propias por canción vía `PlayState.pauseMenuFactory` (Mario, Sonic, World of Chaos, Undertale, Gorefield).
+- Game over propios vía `GameOverSubstate.custom`.
+
+## Música
+
+| Pantalla | Música | Archivo |
+|---|---|---|
+| Título y menús | *Awakening of the Earth Spirits* (TH11) | `music/freakyMenu.ogg` (título a 77 BPM, `offset` 318 en `gfDanceTitle.json`) |
+| Mapas | Por mundo (ver `worlds.md`) | `music/overworld/<mundo>.ogg` |
+| Códigos | *Higan Retour* (TH09) | `music/codes.ogg` |
+| Danmaku | Tema de cada jefe | `music/danmaku/<id>.ogg` |
+| Tienda de Gaster | La del mod | `music/gaster_shop` |
+
+- Toda la música de Touhou sale de los juegos del usuario (`touhou_music.py`). Nunca descargar música.
+- Bucles: `music/loops.json` (punto de bucle en ms) y `backend/MusicLoops.hx` lo aplica a cualquier música.
+- `MainMenuState.ensureMenuMusic()` vuelve a poner `freakyMenu` al volver al menú si sonaba otra.
+- Al volver al mapa no suena `freakyMenu`: el mapa pone la suya en fundido.
+
+## Invariantes
+
+- Lo que ve el jugador, en inglés.
+- `-mute` solo vale en arranques directos y no se guarda.

@@ -537,6 +537,8 @@ semana `fp_codes`; `CodesState.lockedCodeSongs()` la esconde hasta entonces), `i
 `video` (pantalla completa con la música callada; ENTER/ESC lo cortan) y `message`; `warning` = aviso antes (OK / ESC). Partida:
 `gottenCodes` y `codeSongs`. Los archivos los copia `tools/ports/gorefield_codes.py` (no sobrescribe `codes.json` sin
 `--force`); también dibuja el botón `images/mainmenu/menu_codes` con la fuente papercuts-2.
+Música propia: *Flower Viewing Mound ~ Higan Retour* de Touhou 9 (`music/codes.ogg`, en fundido; al salir vuelve la del
+menú). La saca `tools/ports/touhou_music.py` (ver `docs/OVERWORLD.md`, "Música de Touhou").
 Nuestros: LASAGNA (+500 EXP), CATNIP (llave `catnip_key`; en el mod abría Breaking Cat), TEST (canción `test`), MONDAY
 (mensaje). Del mod, tal cual: imágenes HUMUNGOSAURIO, PERUFIELD, PIJURRO, BUFFIELD y PENKARU (sus 4 seguidas, sin el
 estado Penkaru del final) y los 23 vídeos de `CodesFunctions.meme` en `assets/videos/gorefield_codes/<código>.mp4`

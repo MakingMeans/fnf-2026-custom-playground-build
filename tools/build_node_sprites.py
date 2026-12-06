@@ -21,10 +21,10 @@ OUT = os.path.join(IMAGES, 'nodes')
 # nombre -> {animacion: [(atlas, tile), ...]}; 'T' = level_tiles (16x16), 'B' = level_blocks (32x32)
 NODES = {
     'smw_yoshi_house': {'idle': [('T', 7)]},                       # la casa de Yoshi azul (punto de partida)
-    'smw_ghost_house': {'idle': [('T', 41)]},                      # casa fantasma
     'smw_house': {'idle': [('T', 42)]},                            # la casa marron (como la del Top Secret Area)
     # smw_castle (torre con cartel) y smw_bowser_castle se componen de varios tiles: ver build_castles()
-    'smw_fortress': {'idle': [('T', 8)], 'dead': [('T', 23)]},     # fortaleza pequena con puerta; superada, en ruinas
+    # la fortaleza (tile 8) no va aqui: es el mismo dibujo que overworld/castle (el castillo del mapa de Mario's Madness,
+    # derrumbado = bandera), que es el unico castillo pequeno (el usuario los unifico el 05/12/2026)
     'smw_switch': {                                                # palacios de los interruptores; superado, pulsado
         'yellow': [('T', 68)], 'pressed_yellow': [('T', 69)],
         'green': [('T', 77)], 'pressed_green': [('T', 78)],

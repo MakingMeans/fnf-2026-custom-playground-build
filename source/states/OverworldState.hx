@@ -95,7 +95,7 @@ class OverworldState extends MusicBeatState
 	// Sonidos del mapa: los del mapa de Mario's Madness (los copia tools/build_world1.py)
 	static inline final SFX_MOVE:String = 'overworld/move';     // BF llega a un nodo
 	static inline final SFX_UNLOCK:String = 'overworld/unlock'; // se abre un camino
-	static inline final SFX_ENTER:String = 'overworld/enter';   // entrar a un nivel o a un castillo
+	static inline final SFX_ENTER:String = 'overworld/enter';   // solo si un warp no tiene su sonido (entrar ya no suena)
 	static inline final SFX_WRONG:String = 'overworld/wrong';   // no se puede: cerrado o sin destino
 	static inline final SFX_BACK:String = 'overworld/back';     // salir del mapa
 
@@ -567,10 +567,11 @@ class OverworldState extends MusicBeatState
 			// lo que ocupa el dibujo: su fotograma por la escala (64 si la imagen no se puede leer).
 			// Antes se suponian siempre 64 px, y un mapa de tiles de 8 pintado hasta el borde crecia
 			// un fondo entero de mar vacio por la derecha y por abajo
-			var info:OverworldImageInfo = (spr.image != null && spr.image.length > 0) ? OverworldData.imageInfo(spr.image) : null;
+			// (el fotograma de su animacion, no el primero del atlas: en una biblioteca de decorados cambian de tamaño)
+			var size:Array<Int> = (spr.image != null && spr.image.length > 0) ? OverworldData.frameSize(spr.image, spr.anim) : null;
 			var scale:Float = spr.scale > 0 ? spr.scale : 1;
-			var right:Float = spr.x + ((info != null && info.frameWidth > 0) ? info.frameWidth * scale : 64);
-			var bottom:Float = spr.y + ((info != null && info.frameHeight > 0) ? info.frameHeight * scale : 64);
+			var right:Float = spr.x + ((size != null && size[0] > 0) ? size[0] * scale : 64);
+			var bottom:Float = spr.y + ((size != null && size[1] > 0) ? size[1] * scale : 64);
 			if (right > targetWidth) targetWidth = right;
 			if (bottom > targetHeight) targetHeight = bottom;
 		}
@@ -816,13 +817,13 @@ class OverworldState extends MusicBeatState
 		spr.setPosition(x, y);
 	}
 
-	/** Las imagenes de nodo sobre las que BF se pone de pie: tuberias, castillos, fortalezas, casas, interruptores,
-	 * estrellas y puertas (las de overworld/ y las de SMW de overworld/nodes/). */
+	/** Las imagenes de nodo sobre las que BF se pone de pie: tuberias, castillos, casas, interruptores, estrellas y
+	 * puertas (las de overworld/ y las de SMW de overworld/nodes/). */
 	public static function isStandOnImage(image:String):Bool
 	{
 		if (image == null) return false;
 		var lower:String = image.toLowerCase();
-		for (word in ['pipe', 'castle', 'fortress', 'house', 'switch', 'star', 'door'])
+		for (word in ['pipe', 'castle', 'house', 'switch', 'star', 'door'])
 			if (lower.indexOf(word) > -1) return true;
 		return false;
 	}
@@ -1383,6 +1384,7 @@ class OverworldState extends MusicBeatState
 	#if debug
 	var shotTimer:Float = 0;
 	var shotWalked:Bool = false;
+	var fullMapReady:Bool = false;
 	#end
 
 	/** Punto que mira la camara mientras se revela un camino que se sale de la pantalla. */
@@ -1894,6 +1896,11 @@ class OverworldState extends MusicBeatState
 		}
 
 		super.update(elapsed);
+		// BF se recoloca cada fotograma: al cambiar de animacion (llegar a un nodo, girar) el centro de su dibujo
+		// sigue en el mismo punto. Antes solo se hacia andando y al pararse se quedaba con el ajuste de la animacion
+		// de andar hasta volver a moverse (y entonces se recolocaba de golpe). Solo X: las salidas por tuberia y
+		// estrella mueven la Y a mano.
+		if (player != null && player.exists) player.x = Math.floor(playerX - bodyCenterX(player));
 		sortDepth();
 
 		#if debug
@@ -1918,11 +1925,36 @@ class OverworldState extends MusicBeatState
 			}
 			var atArg:Int = args.indexOf('-shotat');
 			var at:Float = atArg > -1 && atArg + 1 < args.length ? Std.parseFloat(args[atArg + 1]) : 3;
-			if (shotTimer > (Math.isNaN(at) ? 3 : at))
+			if (Math.isNaN(at)) at = 3;
+			// -fullmap: el mapa entero a escala 1, sin HUD, sin marco y sin BF (para ver como queda un mundo)
+			var fullMap:Bool = args.contains('-fullmap');
+			if (fullMap && !fullMapReady && shotTimer > at - 0.4)
+			{
+				fullMapReady = true;
+				for (cam in FlxG.cameras.list) if (cam != camGame) cam.visible = false;
+				player.visible = false;
+				if (Main.fpsVar != null) Main.fpsVar.visible = false;
+				camGame.follow(null);
+				camGame.setScrollBounds(null, null, null, null);
+				camGame.zoom = 1;
+				camGame.setPosition(0, 0);
+				camGame.setSize(Std.int(Math.ceil(mapWidth)), Std.int(Math.ceil(mapHeight)));
+				camGame.scroll.set(0, 0);
+			}
+			if (shotTimer > at)
 			{
 				shotTimer = -1;
 				var bmp:openfl.display.BitmapData = new openfl.display.BitmapData(FlxG.stage.stageWidth, FlxG.stage.stageHeight, false, 0xFF000000);
 				bmp.draw(FlxG.stage);
+				if (fullMap)
+				{
+					var s:Float = FlxG.game.scaleX;
+					var w:Int = Std.int(Math.ceil(mapWidth) * s);
+					var h:Int = Std.int(Math.ceil(mapHeight) * s);
+					var crop:openfl.display.BitmapData = new openfl.display.BitmapData(w, h, false, 0xFF000000);
+					crop.copyPixels(bmp, new openfl.geom.Rectangle(FlxG.game.x, FlxG.game.y, w, h), new openfl.geom.Point(0, 0));
+					bmp = crop;
+				}
 				sys.io.File.saveBytes('world_shot.png', bmp.encode(bmp.rect, new openfl.display.PNGEncoderOptions()));
 				// con -test-key, lo que se ha abierto en este mundo (de prueba) no se queda en la partida
 				if (OverworldData.testKeys.length > 0) OverworldData.resetProgress(curWorld);
@@ -2381,7 +2413,54 @@ class OverworldState extends MusicBeatState
 
 	function updatePlayerPosition()
 	{
-		player.setPosition(playerX - player.width * 0.5, playerY - player.height + 4);
+		// el dibujo de BF no esta centrado en su fotograma de 25 px (va 0,5-2 px a la derecha segun la animacion):
+		// se centra lo que se ve, no el recuadro, y en pixeles enteros como los nodos (05/12/2026)
+		player.setPosition(Math.floor(playerX - bodyCenterX(player)), playerY - player.height + 4);
+	}
+
+	static var bodyCenterCache:Map<String, Float> = new Map<String, Float>();
+
+	/**
+	 * Centro (en pixeles del fotograma, ya escalado) de lo opaco de la animacion que lleva el sprite: el de todos
+	 * sus fotogramas juntos, asi no tiembla al cambiar de fotograma. Sin animacion, la mitad del fotograma.
+	 * `vertical` = el centro en Y en vez de en X. Lo usa tambien el minijuego danmaku.
+	 */
+	public static function bodyCenterX(spr:FlxSprite):Float return bodyCenter(spr, false);
+
+	public static function bodyCenterY(spr:FlxSprite):Float return bodyCenter(spr, true);
+
+	static function bodyCenter(spr:FlxSprite, vertical:Bool):Float
+	{
+		var anim = spr.animation.curAnim;
+		var half:Float = vertical ? spr.height * 0.5 : spr.width * 0.5;
+		if (anim == null || spr.frames == null || spr.frame == null || spr.frame.parent == null) return half;
+		var key:String = spr.frame.parent.key + ':' + anim.name + ':' + spr.flipX + ':' + spr.flipY + ':' + vertical;
+		if (bodyCenterCache.exists(key)) return bodyCenterCache.get(key);
+
+		var minV:Float = 99999;
+		var maxV:Float = -99999;
+		for (index in anim.frames)
+		{
+			var frame:flixel.graphics.frames.FlxFrame = spr.frames.frames[index];
+			if (frame == null || frame.parent == null || frame.parent.bitmap == null) continue;
+			var bmp:openfl.display.BitmapData = frame.parent.bitmap;
+			var fx:Int = Std.int(frame.frame.x);
+			var fy:Int = Std.int(frame.frame.y);
+			for (py in 0...Std.int(frame.frame.height))
+				for (px in 0...Std.int(frame.frame.width))
+					if (((bmp.getPixel32(fx + px, fy + py) >>> 24) & 0xFF) >= 128)
+					{
+						var local:Float = vertical ? py + frame.offset.y : px + frame.offset.x;
+						if (local < minV) minV = local;
+						if (local + 1 > maxV) maxV = local + 1;
+					}
+		}
+		var size:Float = vertical ? spr.frameHeight : spr.frameWidth;
+		var center:Float = maxV < minV ? size * 0.5 : (minV + maxV) * 0.5;
+		if (vertical ? spr.flipY : spr.flipX) center = size - center;
+		center *= vertical ? spr.scale.y : spr.scale.x;
+		bodyCenterCache.set(key, center);
+		return center;
 	}
 
 	function getCurrentNode():OverworldNodeFile
@@ -2443,7 +2522,6 @@ class OverworldState extends MusicBeatState
 				}
 
 				busy = true;
-				sfx(SFX_ENTER);
 
 				// Si el destino ya esta en la cadena (un nodo que vuelve a un mapa de mas arriba),
 				// se vuelve a el recortando la pila: apilarlo otra vez la corrompia (el castillo
@@ -2473,7 +2551,8 @@ class OverworldState extends MusicBeatState
 					showError('This level has no song assigned');
 					return;
 				}
-				startLevel(node);
+				if (backend.DanmakuData.pendingFor(node)) startDanmaku(node);
+				else startLevel(node);
 
 			case 'warp':
 				warpTo(node);
@@ -2503,7 +2582,6 @@ class OverworldState extends MusicBeatState
 			return;
 		}
 		busy = true;
-		sfx(SFX_ENTER).persist = true;
 		playAnim(enterAnim());
 		savePosition();
 		if (FlxG.sound.music != null && FlxG.sound.music.playing) FlxG.sound.music.fadeOut(0.7, 0);
@@ -2742,6 +2820,33 @@ class OverworldState extends MusicBeatState
 
 	function startLevel(node:OverworldNodeFile)
 	{
+		var error:String = prepareSong(node);
+		if (error != null)
+		{
+			sfx(SFX_WRONG);
+			showError(error);
+			return;
+		}
+
+		busy = true;
+		// sin sonido al entrar (lo pidio el usuario el 05/12/2026; el mapa nuevo de MM tampoco pone ninguno)
+		playAnim(enterAnim());
+		// la musica del mapa se apaga mientras se cierra la pantalla, como en Mario's Madness
+		if (FlxG.sound.music != null && FlxG.sound.music.playing) FlxG.sound.music.fadeOut(0.7, 0);
+
+		mosaicClose(function()
+		{
+			FlxTransitionableState.skipNextTransIn = true; // ya se ha cerrado con el mosaico y el negro
+			goToSong();
+		});
+	}
+
+	/**
+	 * Deja lista la cancion de un nivel (semana, dificultad, chart) y apunta el nodo como el que se esta jugando.
+	 * Devuelve el error si no se puede cargar. La usa tambien el minijuego del castillo (DanmakuState) al ganarlo.
+	 */
+	public static function prepareSong(node:OverworldNodeFile):String
+	{
 		var songName:String = Paths.formatToSongPath(node.song);
 
 		WeekData.reloadWeekFiles(false);
@@ -2769,39 +2874,49 @@ class OverworldState extends MusicBeatState
 		}
 		catch (e:haxe.Exception)
 		{
-			sfx(SFX_WRONG);
-			showError('Could not load "$songName":\n${e.message}');
-			return;
+			return 'Could not load "$songName":
+${e.message}';
 		}
 
-		busy = true;
 		PlayState.isStoryMode = false;
 		PlayState.storyDifficulty = diff;
 		fromOverworld = true;
 		lastLevelNode = node.id;
 		curNodeId = node.id;
+		return null;
+	}
 
-		// el sonido de entrar (gotolevel de MM) sobrevive al cambio de estado: si no, la carga de la cancion lo corta
-		sfx(SFX_ENTER).persist = true;
+	/** Cambia a la cancion preparada con `prepareSong`. */
+	public static function goToSong()
+	{
+		@:privateAccess
+		if (PlayState._lastLoadedModDirectory != Mods.currentModDirectory) Paths.freeGraphicsFromMemory();
+
+		LoadingState.prepareToSong();
+		LoadingState.loadAndSwitchState(new PlayState());
+		#if !SHOW_LOADING_SCREEN if (FlxG.sound.music != null) FlxG.sound.music.stop(); #end
+		lastMusic = null;
+		FreeplayState.destroyFreeplayVocals();
+
+		#if (MODS_ALLOWED && DISCORD_ALLOWED)
+		DiscordClient.loadModRPC();
+		#end
+	}
+
+	/** Castillo con minijuego danmaku pendiente: primero el minijuego; al ganarlo, su cancion. */
+	function startDanmaku(node:OverworldNodeFile)
+	{
+		busy = true;
+		lastLevelNode = node.id;
+		curNodeId = node.id;
+		savePosition();
 		playAnim(enterAnim());
-		// la musica del mapa se apaga mientras se cierra la pantalla, como en Mario's Madness
 		if (FlxG.sound.music != null && FlxG.sound.music.playing) FlxG.sound.music.fadeOut(0.7, 0);
-
 		mosaicClose(function()
 		{
-			@:privateAccess
-			if (PlayState._lastLoadedModDirectory != Mods.currentModDirectory) Paths.freeGraphicsFromMemory();
-
-			FlxTransitionableState.skipNextTransIn = true; // ya se ha cerrado con el mosaico y el negro
-			LoadingState.prepareToSong();
-			LoadingState.loadAndSwitchState(new PlayState());
-			#if !SHOW_LOADING_SCREEN FlxG.sound.music.stop(); #end
+			FlxTransitionableState.skipNextTransIn = true;
 			lastMusic = null;
-			FreeplayState.destroyFreeplayVocals();
-
-			#if (MODS_ALLOWED && DISCORD_ALLOWED)
-			DiscordClient.loadModRPC();
-			#end
+			MusicBeatState.switchState(new DanmakuState(node.danmaku, true));
 		});
 	}
 

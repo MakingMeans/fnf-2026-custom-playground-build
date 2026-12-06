@@ -29,6 +29,7 @@ class MainMenuState extends MusicBeatState
 		'freeplay',
 		#if MODS_ALLOWED 'mods', #end
 		'codes', // pantalla de codigos de Gorefield (CodesState)
+		'extras', // minijuegos danmaku de los castillos (ExtrasState)
 		'credits'
 	];
 
@@ -39,8 +40,23 @@ class MainMenuState extends MusicBeatState
 	var camFollow:FlxObject;
 
 	static var showOutdatedWarning:Bool = true;
+	/**
+	 * Pone la musica del menu (freakyMenu) si la que suena es otra o no suena nada: al volver del mapa, de los
+	 * codigos, del minijuego... (05/12/2026). Si ya suena, no la reinicia. `fadeIn`: sube sola en 1 s (el menu
+	 * principal ya la sube en su update).
+	 */
+	public static function ensureMenuMusic(fadeIn:Bool = false)
+	{
+		var menu = Paths.music('freakyMenu');
+		@:privateAccess
+		if (FlxG.sound.music != null && FlxG.sound.music.playing && FlxG.sound.music._sound == menu) return;
+		FlxG.sound.playMusic(menu, 0);
+		if (fadeIn) FlxG.sound.music.fadeIn(1, 0, 0.7);
+	}
+
 	override function create()
 	{
+		ensureMenuMusic();
 		super.create();
 
 		#if MODS_ALLOWED
@@ -321,6 +337,8 @@ class MainMenuState extends MusicBeatState
 
 						case 'codes':
 							MusicBeatState.switchState(new CodesState());
+						case 'extras':
+							MusicBeatState.switchState(new ExtrasState());
 						case 'credits':
 							MusicBeatState.switchState(new CreditsState());
 						case 'options':

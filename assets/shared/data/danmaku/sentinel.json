@@ -1,0 +1,308 @@
+{
+	"name": "Speaker Sentinel",
+	"title": "Guardian of the Woodland Stage",
+	"castle": "Castle 2",
+	"place": "Woodland Keep",
+	"music": "danmaku/sentinel",
+	"musicTitle": "The Dark Side of Fortune (Touhou 10: Mountain of Faith)",
+	"field": "forest",
+	"color": "#FF78C8",
+	"shade": 0,
+	"waves": [
+		{
+			"at": 1.5,
+			"enemy": "drone",
+			"count": 5,
+			"gap": 0.35,
+			"x": [
+				50,
+				210
+			],
+			"path": "dive",
+			"y": 60,
+			"stay": 1.6,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.5,
+				"count": 1,
+				"spread": 24,
+				"aim": true,
+				"speed": 85.1,
+				"bullet": "rice",
+				"color": "pink"
+			}
+		},
+		{
+			"at": 5,
+			"enemy": "shade",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				30,
+				30
+			],
+			"path": "swoop",
+			"side": "left",
+			"y": 90,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.41,
+				"count": 1,
+				"aim": true,
+				"speed": 90.5,
+				"bullet": "dart",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 8.5,
+			"enemy": "shade",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				230,
+				230
+			],
+			"path": "swoop",
+			"side": "right",
+			"y": 70,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.41,
+				"count": 1,
+				"aim": true,
+				"speed": 90.5,
+				"bullet": "dart",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 11.5,
+			"enemy": "bat",
+			"count": 3,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "left",
+			"y": 65,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.69,
+				"count": 7,
+				"speed": 58.5,
+				"bullet": "orb",
+				"color": "purple"
+			}
+		},
+		{
+			"at": 13.5,
+			"enemy": "bat",
+			"count": 2,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "right",
+			"y": 105,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.69,
+				"count": 7,
+				"speed": 58.5,
+				"bullet": "orb",
+				"color": "pink"
+			}
+		},
+		{
+			"at": 15.5,
+			"enemy": "drone",
+			"count": 4,
+			"gap": 0.5,
+			"x": [
+				60,
+				200
+			],
+			"path": "sine",
+			"speed": 38,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.88,
+				"count": 1,
+				"spread": 30,
+				"aim": true,
+				"speed": 79.8,
+				"bullet": "bean",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 18,
+			"enemy": "sprout",
+			"count": 1,
+			"x": [
+				130,
+				130
+			],
+			"path": "dive",
+			"y": 80,
+			"stay": 5,
+			"hp": 42,
+			"drop": {
+				"bigpower": 2,
+				"point": 4,
+				"bigpoint": 1
+			},
+			"shoot": {
+				"type": "ring",
+				"every": 0.61,
+				"count": 9,
+				"spin": 11,
+				"speed": 61.7,
+				"bullet": "star",
+				"color": "pink"
+			}
+		},
+		{
+			"at": 23.5,
+			"enemy": "bat",
+			"count": 6,
+			"gap": 0.25,
+			"x": [
+				40,
+				220
+			],
+			"path": "fall",
+			"speed": 45,
+			"hp": 4,
+			"shoot": {
+				"type": "fan",
+				"every": 2.07,
+				"count": 1,
+				"aim": true,
+				"speed": 101.1,
+				"bullet": "rice",
+				"color": "purple"
+			}
+		}
+	],
+	"bossAt": 28,
+	"attacks": [
+		{
+			"name": "",
+			"hp": 650,
+			"time": 30,
+			"move": 3,
+			"emitters": [
+				{
+					"type": "ring",
+					"every": 1.0,
+					"count": 14,
+					"speed": 65,
+					"spin": 7,
+					"bullet": "orb",
+					"color": "pink"
+				},
+				{
+					"type": "fan",
+					"every": 1.6,
+					"count": 3,
+					"spread": 30,
+					"aim": true,
+					"speed": 100,
+					"bullet": "rice",
+					"color": "cyan"
+				}
+			]
+		},
+		{
+			"name": "Beat Sign \"Four-on-the-Floor Barrage\"",
+			"hp": 950,
+			"time": 40,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "lanes",
+					"every": 0.6,
+					"count": 3,
+					"speed": 110,
+					"bullet": "arrow"
+				},
+				{
+					"type": "ring",
+					"every": 2.2,
+					"count": 16,
+					"speed": 55,
+					"bullet": "orb",
+					"color": "pink",
+					"delay": 1
+				}
+			]
+		},
+		{
+			"name": "",
+			"hp": 750,
+			"time": 30,
+			"move": 2.5,
+			"emitters": [
+				{
+					"type": "laser",
+					"every": 3.0,
+					"count": 2,
+					"aim": true,
+					"spread": 60,
+					"warn": 1.0,
+					"duration": 1.0,
+					"width": 10,
+					"bullet": "laser",
+					"color": "green"
+				},
+				{
+					"type": "ring",
+					"every": 0.6,
+					"count": 8,
+					"speed": 65,
+					"spin": 7,
+					"bullet": "bean",
+					"color": "pink"
+				}
+			]
+		},
+		{
+			"name": "Bass Sign \"Subwoofer Shockwave\"",
+			"hp": 1100,
+			"time": 45,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "stopaim",
+					"every": 1.8,
+					"count": 18,
+					"speed": 130,
+					"stop": 0.6,
+					"wait": 0.4,
+					"speed2": 105,
+					"bullet": "orb",
+					"color": "purple"
+				},
+				{
+					"type": "rain",
+					"every": 0.4,
+					"count": 1,
+					"speed": 55,
+					"speed2": 90,
+					"spread": 20,
+					"bullet": "note",
+					"color": "white",
+					"sound": false
+				}
+			]
+		}
+	]
+}

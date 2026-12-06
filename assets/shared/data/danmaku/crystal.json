@@ -1,0 +1,327 @@
+{
+	"name": "Echo Crystal",
+	"title": "The Cave That Sings Back",
+	"castle": "Castle 5",
+	"place": "Resonant Keep",
+	"music": "danmaku/crystal",
+	"musicTitle": "Green-Eyed Jealousy (Touhou 11: Subterranean Animism)",
+	"field": "cave",
+	"color": "#B478FF",
+	"shade": 0.15,
+	"waves": [
+		{
+			"at": 1.5,
+			"enemy": "bat",
+			"count": 5,
+			"gap": 0.35,
+			"x": [
+				50,
+				210
+			],
+			"path": "dive",
+			"y": 60,
+			"stay": 1.6,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.27,
+				"count": 3,
+				"spread": 24,
+				"aim": true,
+				"speed": 100.6,
+				"bullet": "rice",
+				"color": "purple"
+			}
+		},
+		{
+			"at": 5,
+			"enemy": "shade",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				30,
+				30
+			],
+			"path": "swoop",
+			"side": "left",
+			"y": 90,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.19,
+				"count": 1,
+				"aim": true,
+				"speed": 106.9,
+				"bullet": "dart",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 8.5,
+			"enemy": "shade",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				230,
+				230
+			],
+			"path": "swoop",
+			"side": "right",
+			"y": 70,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.19,
+				"count": 1,
+				"aim": true,
+				"speed": 106.9,
+				"bullet": "dart",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 11.5,
+			"enemy": "wisp",
+			"count": 3,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "left",
+			"y": 65,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.43,
+				"count": 8,
+				"speed": 69.1,
+				"bullet": "orb",
+				"color": "pink"
+			}
+		},
+		{
+			"at": 13.5,
+			"enemy": "wisp",
+			"count": 2,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "right",
+			"y": 105,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.43,
+				"count": 8,
+				"speed": 69.1,
+				"bullet": "orb",
+				"color": "purple"
+			}
+		},
+		{
+			"at": 15.5,
+			"enemy": "bat",
+			"count": 4,
+			"gap": 0.5,
+			"x": [
+				60,
+				200
+			],
+			"path": "sine",
+			"speed": 38,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.59,
+				"count": 3,
+				"spread": 30,
+				"aim": true,
+				"speed": 94.3,
+				"bullet": "bean",
+				"color": "cyan"
+			}
+		},
+		{
+			"at": 18,
+			"enemy": "frost",
+			"count": 1,
+			"x": [
+				130,
+				130
+			],
+			"path": "dive",
+			"y": 80,
+			"stay": 5,
+			"hp": 49,
+			"drop": {
+				"bigpower": 2,
+				"point": 4,
+				"bigpoint": 1
+			},
+			"shoot": {
+				"type": "ring",
+				"every": 0.52,
+				"count": 10,
+				"spin": 11,
+				"speed": 72.9,
+				"bullet": "orb",
+				"color": "purple"
+			}
+		},
+		{
+			"at": 23.5,
+			"enemy": "wisp",
+			"count": 6,
+			"gap": 0.25,
+			"x": [
+				40,
+				220
+			],
+			"path": "fall",
+			"speed": 45,
+			"hp": 4,
+			"shoot": {
+				"type": "fan",
+				"every": 1.75,
+				"count": 1,
+				"aim": true,
+				"speed": 119.4,
+				"bullet": "rice",
+				"color": "pink"
+			}
+		}
+	],
+	"bossAt": 28,
+	"attacks": [
+		{
+			"name": "",
+			"hp": 900,
+			"time": 30,
+			"move": 3,
+			"emitters": [
+				{
+					"type": "stopaim",
+					"every": 1.1,
+					"count": 22,
+					"speed": 150,
+					"stop": 0.5,
+					"wait": 0.5,
+					"speed2": 100,
+					"bullet": "orb",
+					"color": "purple"
+				},
+				{
+					"type": "fan",
+					"every": 2.2,
+					"count": 3,
+					"spread": 20,
+					"aim": true,
+					"speed": 110,
+					"bullet": "dart",
+					"color": "cyan"
+				}
+			]
+		},
+		{
+			"name": "Echo Sign \"Resonant Cavern\"",
+			"hp": 1350,
+			"time": 40,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "ring",
+					"every": 0.8,
+					"count": 22,
+					"speed": 45,
+					"accel": 25,
+					"maxSpeed": 150,
+					"bullet": "orb",
+					"color": "cyan"
+				},
+				{
+					"type": "ring",
+					"every": 0.8,
+					"delay": 0.4,
+					"count": 22,
+					"speed": 45,
+					"accel": 25,
+					"maxSpeed": 150,
+					"spin": 6,
+					"bullet": "orb",
+					"color": "purple"
+				}
+			]
+		},
+		{
+			"name": "",
+			"hp": 1050,
+			"time": 30,
+			"move": 2.5,
+			"emitters": [
+				{
+					"type": "ring",
+					"every": 1.2,
+					"count": 8,
+					"speed": 80,
+					"bounce": 2,
+					"spin": 9,
+					"bullet": "star",
+					"color": "purple"
+				},
+				{
+					"type": "fan",
+					"every": 1.8,
+					"count": 5,
+					"spread": 40,
+					"aim": true,
+					"speed": 100,
+					"bullet": "dart",
+					"color": "pink"
+				},
+				{
+					"type": "laser",
+					"every": 4.0,
+					"count": 2,
+					"angle": 90,
+					"turn": 20,
+					"warn": 1.0,
+					"duration": 1.6,
+					"width": 8,
+					"bullet": "laser",
+					"color": "cyan",
+					"delay": 1.5
+				}
+			]
+		},
+		{
+			"name": "Shatter Sign \"Harmonic Overtone\"",
+			"hp": 1550,
+			"time": 45,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "ring",
+					"every": 0.17,
+					"count": 6,
+					"spin": 23,
+					"speed": 100,
+					"curve": 40,
+					"bullet": "note",
+					"color": "cyan"
+				},
+				{
+					"type": "stopaim",
+					"every": 2.2,
+					"count": 12,
+					"speed": 120,
+					"stop": 0.6,
+					"wait": 0.3,
+					"speed2": 150,
+					"bullet": "big",
+					"color": "purple"
+				}
+			]
+		}
+	]
+}

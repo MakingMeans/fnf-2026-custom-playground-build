@@ -1,0 +1,365 @@
+{
+	"name": "The Dark Maestro",
+	"title": "Conductor of the Final Castle",
+	"castle": "Bowser's Castle",
+	"place": "The Last Concert Hall",
+	"music": "danmaku/maestro",
+	"musicTitle": "Flight of the Bamboo Cutter ~ Lunatic Princess (Touhou 8: Imperishable Night)",
+	"field": "bowser",
+	"color": "#C83CFF",
+	"shade": 0.3,
+	"waves": [
+		{
+			"at": 1.5,
+			"enemy": "bat",
+			"count": 5,
+			"gap": 0.35,
+			"x": [
+				50,
+				210
+			],
+			"path": "dive",
+			"y": 60,
+			"stay": 1.6,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.1,
+				"count": 3,
+				"spread": 24,
+				"aim": true,
+				"speed": 116.0,
+				"bullet": "rice",
+				"color": "purple"
+			}
+		},
+		{
+			"at": 5,
+			"enemy": "shade",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				30,
+				30
+			],
+			"path": "swoop",
+			"side": "left",
+			"y": 90,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.03,
+				"count": 1,
+				"aim": true,
+				"speed": 123.2,
+				"bullet": "dart",
+				"color": "pink"
+			}
+		},
+		{
+			"at": 8.5,
+			"enemy": "shade",
+			"count": 5,
+			"gap": 0.4,
+			"x": [
+				230,
+				230
+			],
+			"path": "swoop",
+			"side": "right",
+			"y": 70,
+			"speed": 60,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.03,
+				"count": 1,
+				"aim": true,
+				"speed": 123.2,
+				"bullet": "dart",
+				"color": "pink"
+			}
+		},
+		{
+			"at": 11.5,
+			"enemy": "eighth",
+			"count": 3,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "left",
+			"y": 65,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.24,
+				"count": 10,
+				"speed": 79.8,
+				"bullet": "orb",
+				"color": "red"
+			}
+		},
+		{
+			"at": 13.5,
+			"enemy": "eighth",
+			"count": 2,
+			"gap": 0.9,
+			"path": "cross",
+			"side": "right",
+			"y": 105,
+			"speed": 55,
+			"hp": 10,
+			"shoot": {
+				"type": "ring",
+				"every": 1.24,
+				"count": 10,
+				"speed": 79.8,
+				"bullet": "orb",
+				"color": "purple"
+			}
+		},
+		{
+			"at": 15.5,
+			"enemy": "bat",
+			"count": 4,
+			"gap": 0.5,
+			"x": [
+				60,
+				200
+			],
+			"path": "sine",
+			"speed": 38,
+			"hp": 5,
+			"shoot": {
+				"type": "fan",
+				"every": 1.38,
+				"count": 3,
+				"spread": 30,
+				"aim": true,
+				"speed": 108.8,
+				"bullet": "bean",
+				"color": "pink"
+			}
+		},
+		{
+			"at": 18,
+			"enemy": "moth",
+			"count": 1,
+			"x": [
+				130,
+				130
+			],
+			"path": "dive",
+			"y": 80,
+			"stay": 5,
+			"hp": 55,
+			"drop": {
+				"bigpower": 2,
+				"point": 4,
+				"bigpoint": 1
+			},
+			"shoot": {
+				"type": "ring",
+				"every": 0.45,
+				"count": 12,
+				"spin": 11,
+				"speed": 84.1,
+				"bullet": "big",
+				"color": "purple"
+			}
+		},
+		{
+			"at": 23.5,
+			"enemy": "eighth",
+			"count": 6,
+			"gap": 0.25,
+			"x": [
+				40,
+				220
+			],
+			"path": "fall",
+			"speed": 45,
+			"hp": 4,
+			"shoot": {
+				"type": "fan",
+				"every": 1.52,
+				"count": 1,
+				"aim": true,
+				"speed": 137.8,
+				"bullet": "rice",
+				"color": "red"
+			}
+		}
+	],
+	"bossAt": 28,
+	"attacks": [
+		{
+			"name": "",
+			"hp": 1150,
+			"time": 30,
+			"move": 3,
+			"emitters": [
+				{
+					"type": "ring",
+					"every": 0.32,
+					"count": 12,
+					"spin": 11,
+					"speed": 95,
+					"bullet": "arrow",
+					"color": "lane"
+				},
+				{
+					"type": "fan",
+					"every": 1.2,
+					"count": 5,
+					"spread": 40,
+					"aim": true,
+					"speed": 85,
+					"bullet": "big",
+					"color": "purple"
+				}
+			]
+		},
+		{
+			"name": "Overture \"Raise the Baton\"",
+			"hp": 1600,
+			"time": 40,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "lanes",
+					"every": 0.32,
+					"count": 4,
+					"speed": 150,
+					"bullet": "arrow"
+				},
+				{
+					"type": "stopaim",
+					"every": 1.6,
+					"count": 18,
+					"speed": 145,
+					"stop": 0.5,
+					"wait": 0.4,
+					"speed2": 130,
+					"bullet": "note",
+					"color": "purple"
+				}
+			]
+		},
+		{
+			"name": "",
+			"hp": 1300,
+			"time": 30,
+			"move": 2.5,
+			"emitters": [
+				{
+					"type": "laser",
+					"every": 3.0,
+					"count": 2,
+					"aim": true,
+					"spread": 70,
+					"warn": 0.8,
+					"duration": 1.2,
+					"width": 10,
+					"bullet": "laser",
+					"color": "purple"
+				},
+				{
+					"type": "ring",
+					"every": 1.4,
+					"count": 6,
+					"speed": 90,
+					"bounce": 1,
+					"spin": 13,
+					"bullet": "star",
+					"color": "yellow",
+					"splitAt": 2.0,
+					"split": {
+						"type": "ring",
+						"count": 6,
+						"speed": 60,
+						"spin": 20,
+						"bullet": "note",
+						"color": "cycle"
+					}
+				}
+			]
+		},
+		{
+			"name": "Crescendo \"From Pianissimo to Fortissimo\"",
+			"hp": 1700,
+			"time": 45,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "ring",
+					"every": 0.16,
+					"count": 4,
+					"spin": 7,
+					"speed": 40,
+					"accel": 70,
+					"maxSpeed": 190,
+					"bullet": "rice",
+					"color": "purple"
+				},
+				{
+					"type": "ring",
+					"every": 0.16,
+					"count": 4,
+					"spin": -7,
+					"speed": 40,
+					"accel": 70,
+					"maxSpeed": 190,
+					"bullet": "rice",
+					"color": "pink"
+				},
+				{
+					"type": "fan",
+					"every": 1.6,
+					"count": 3,
+					"spread": 20,
+					"aim": true,
+					"speed": 80,
+					"bullet": "big",
+					"color": "red"
+				}
+			]
+		},
+		{
+			"name": "Grand Finale \"Symphony of the Last Hall\"",
+			"hp": 2050,
+			"time": 55,
+			"move": 0,
+			"emitters": [
+				{
+					"type": "lanes",
+					"every": 0.45,
+					"count": 3,
+					"speed": 145,
+					"bullet": "arrow"
+				},
+				{
+					"type": "ring",
+					"every": 0.1,
+					"count": 3,
+					"spin": 13,
+					"speed": 105,
+					"bullet": "note",
+					"color": "cycle"
+				},
+				{
+					"type": "stopaim",
+					"every": 2.6,
+					"count": 22,
+					"speed": 150,
+					"stop": 0.5,
+					"wait": 0.3,
+					"speed2": 140,
+					"bullet": "big",
+					"color": "purple"
+				}
+			]
+		}
+	]
+}

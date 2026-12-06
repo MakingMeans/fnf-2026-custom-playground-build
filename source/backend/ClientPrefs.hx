@@ -102,6 +102,15 @@ class ClientPrefs {
 		'reset'			=> [R],
 		'dodge'			=> [SPACE], // esquivar (Last Course, chaos...)
 
+		// minijuego danmaku de los castillos (DanmakuState)
+		'dm_up'			=> [UP, W],
+		'dm_left'		=> [LEFT, A],
+		'dm_down'		=> [DOWN, S],
+		'dm_right'		=> [RIGHT, D],
+		'dm_shoot'		=> [Z, J],
+		'dm_bomb'		=> [X, K],
+		'dm_focus'		=> [SHIFT, L],
+
 		'volume_mute'	=> [ZERO],
 		'volume_up'		=> [NUMPADPLUS, PLUS],
 		'volume_down'	=> [NUMPADMINUS, MINUS],
@@ -124,7 +133,15 @@ class ClientPrefs {
 		'back'			=> [B],
 		'pause'			=> [START],
 		'reset'			=> [BACK],
-		'dodge'			=> [LEFT_SHOULDER, RIGHT_SHOULDER]
+		'dodge'			=> [LEFT_SHOULDER, RIGHT_SHOULDER],
+
+		'dm_up'			=> [DPAD_UP, LEFT_STICK_DIGITAL_UP],
+		'dm_left'		=> [DPAD_LEFT, LEFT_STICK_DIGITAL_LEFT],
+		'dm_down'		=> [DPAD_DOWN, LEFT_STICK_DIGITAL_DOWN],
+		'dm_right'		=> [DPAD_RIGHT, LEFT_STICK_DIGITAL_RIGHT],
+		'dm_shoot'		=> [A, RIGHT_TRIGGER],
+		'dm_bomb'		=> [X, Y],
+		'dm_focus'		=> [RIGHT_SHOULDER, LEFT_SHOULDER]
 	];
 	public static var defaultKeys:Map<String, Array<FlxKey>> = null;
 	public static var defaultButtons:Map<String, Array<FlxGamepadInputID>> = null;
