@@ -36,11 +36,11 @@ en `git log`. Fechas en dd/mm/aaaa.
 | Fecha | Commit | Cambio |
 |---|---|---|
 | 05/12/2026 | `5877444` | Mapa al estilo Mario's Madness (marco, mosaico, fuentes, ritmo) y pantalla de códigos de Gorefield |
-| 05/12/2026 | sin commit | Mundo 2 (bosque), mundos 3-7, niveles de prueba de 3 s, música de Touhou con bucles, castillos con cartel, BF centrado |
-| 05/12/2026 | sin commit | Minijuego danmaku (8 jefes), EXTRAS, controles DANMAKU, interfaz de Touhou Tales of Danmaku, campo agrandado, victoria sin menú |
-| 05/12/2026 | sin commit | Documentación reorganizada para ASDD (`docs/README.md`, `docs/specs/`, `docs/guides/`, `docs/history/`) |
-| 06/12/2026 | sin commit | Danmaku: balas, disparos de BF, pausa, game over, STAGE CLEAR y sonidos de menú de ToD; con 0 vidas se sigue jugando; `-dm-menu`; maquetas de enemigos nuevos con piezas de ToD y de tres jefes propios con su estilo |
-| 06/12/2026 | sin commit | Danmaku: enemigos nuevos de ToD en los castillos, balas `bean`/`dart`/`star`/`laser`, gravedad, rebote y partirse, tercer ataque nuevo de cada jefe, efectos del jefe de ToD |
-| 06/12/2026 | sin commit | Danmaku: objetos de poder y puntos de ToD (pequeños y grandes), 4/4 de poder alcanzable en cada nivel; jefes, enemigos antiguos, BF y micrófono redibujados con el estilo de ToD; enemigos antiguos y de ToD mezclados, rutas `sine`/`swoop`; ataques reequilibrados por castillo |
-| 06/12/2026 | sin commit | Danmaku: hitbox de ToD (radio 1, punto blanco y aspas cian) en vez del choque por píxeles; deathbomb de 0,15 s; maquetas de los sprites nuevos y de tres propuestas de BF (`art/mockups/`) |
-| 06/12/2026 | sin commit | Danmaku: vuelven el BF del mapa trepando y sus micrófonos de siempre, que suben con él al ganar (fuera el BF propio de estilo ToD); hitbox centrada en una esquina de píxel en medio de BF, con el choque medido desde el mismo punto |
+| 05/12/2026 | `e62ce8c` | Mundo 2 (bosque), mundos 3-7, niveles de prueba de 3 s, música de Touhou con bucles, castillos con cartel, BF centrado |
+| 05/12/2026 | `e62ce8c` | Minijuego danmaku (8 jefes), EXTRAS, controles DANMAKU, interfaz de Touhou Tales of Danmaku, campo agrandado, victoria sin menú |
+| 05/12/2026 | `e62ce8c` | Documentación reorganizada para ASDD (`docs/README.md`, `docs/specs/`, `docs/guides/`, `docs/history/`) |
+| 06/12/2026 | `e62ce8c` | Danmaku: balas, disparos de BF, pausa, game over, STAGE CLEAR y sonidos de menú de ToD; con 0 vidas se sigue jugando; `-dm-menu`; maquetas de enemigos nuevos con piezas de ToD y de tres jefes propios con su estilo |
+| 06/12/2026 | `e62ce8c` | Danmaku: enemigos nuevos de ToD en los castillos, balas `bean`/`dart`/`star`/`laser`, gravedad, rebote y partirse, tercer ataque nuevo de cada jefe, efectos del jefe de ToD |
+| 06/12/2026 | `e62ce8c` | Danmaku: objetos de poder y puntos de ToD (pequeños y grandes), 4/4 de poder alcanzable en cada nivel; jefes, enemigos antiguos, BF y micrófono redibujados con el estilo de ToD; enemigos antiguos y de ToD mezclados, rutas `sine`/`swoop`; ataques reequilibrados por castillo |
+| 06/12/2026 | `e62ce8c` | Danmaku: hitbox de ToD (radio 1, punto blanco y aspas cian) en vez del choque por píxeles; deathbomb de 0,15 s; maquetas de los sprites nuevos y de tres propuestas de BF (`art/mockups/`) |
+| 06/12/2026 | `e62ce8c` | Danmaku: vuelven el BF del mapa trepando y sus micrófonos de siempre, que suben con él al ganar (fuera el BF propio de estilo ToD); hitbox centrada en una esquina de píxel en medio de BF, con el choque medido desde el mismo punto |

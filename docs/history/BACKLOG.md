@@ -5,7 +5,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Pendiente de la prueba del usuario
 
-- Todo lo del 05-06/12/2026 (sin commitear): mundos 2-7, star_world, música de Touhou, minijuego danmaku y su
+- Todo lo del 05-06/12/2026 (commit `e62ce8c`): mundos 2-7, star_world, música de Touhou, minijuego danmaku y su
   interfaz, balas y menús de ToD, victoria con STAGE CLEAR, Extras, castillos con cartel. La hitbox ya es la de ToD
   (radio 1, mucho más pequeña que el punto de antes): puede que ahora haya que apretar algún ataque.
   Deathbomb (0,15 s) sin probar a mano. Los terceros
