@@ -1,6 +1,6 @@
 # Overworld: formato, partida y validación
 
-> Estado: probado y commiteado (ampliado hasta el 05/12/2026) · Última revisión: 05/12/2026
+> Estado: probado y commiteado (ampliado hasta el 05/12/2026); `overworldVisited` (07/12/2026) sin probar · Última revisión: 07/12/2026
 > Formato comentado campo a campo: `docs/OVERWORLD.md`, sección "5. Formato del JSON"
 
 Todo lo que es dato del mapa: el JSON de cada mundo, lo que se guarda en la partida y las comprobaciones que avisan
@@ -30,6 +30,7 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
 | `overworldProgress` | `"<mundo>::<nodo>"` superado; `#secret` salida secreta; `#key` nodo con llave ya abierto |
 | `overworldPosition` | Mundo, nodo y pila de submundos donde está BF |
 | `overworldKeys` | Llaves que se tienen |
+| `overworldVisited` | Mundos en los que ha estado BF (lo apunta `OverworldState.savePosition`; las partidas viejas cuentan también los mundos con algo superado: `isWorldVisited`) |
 | `overworldXP`, `overworldXPGiven` | EXP y niveles que ya la dieron |
 | `danmakuDone/Cleared/Seen/HiScore` | Minijuego (ver `danmaku.md`) |
 | `gottenCodes`, `codeSongs` | Códigos (ver `codes.md`) |
@@ -38,7 +39,8 @@ La debug y la release comparten partida (`funkin.sol`). El juego la reescribe al
 
 ## Reglas de apertura (funciones clave)
 
-- `isUnlocked(...)` → `openedInWorld` (+ `partnerOpen` para warps, con `loadCached`), `isKeyed`, `needLevels`
+- `isUnlocked(...)` → `openedInWorld` (+ `partnerOpen` para warps, con `loadCached`: la pareja abierta **y su mundo
+  ya visitado**, `isWorldVisited`; así las tuberías de `world0` se abren al llegar a su mundo), `isKeyed`, `needLevels`
   (`completedCount`, que no cuenta los `world` de vuelta: `isBackLink`).
 - `isPathUnlocked` (para `unlockedBy`/`secret`), usado en `isPathOpen`, `tryWalk`, `arrivalPlan` y las simulaciones.
 - `isNodeCompleted`: un `world` cuenta como superado si su mundo está superado (`isWorldCleared`, recursivo; los
@@ -55,7 +57,7 @@ La debug y la release comparten partida (`funkin.sol`). El juego la reescribe al
 - nodos sin caminos, cerrados sin quien los abra (`hasOpener`), niveles sin canción, `world` roto o a sí mismo,
   submundos sin `exit`, bucles de `world`, varios mapas padre, nodo inicial `exit` o cerrado;
 - warps sin pareja, dos warps/salidas al mismo mundo, parejas que se esperan entre sí;
-- castillos que abren una tubería no gris; jefe de danmaku inexistente;
+- tuberías grises que no van al mundo principal (`HUB_WORLD` = `world0`) o más de una gris en un mundo (fuera de world0; desde el 07/12/2026, en lugar de "castillos que abren una tubería no gris"); jefe de danmaku inexistente;
 - lo inalcanzable: `simulateReachable` (este mundo, desde `entryNodes`, completando lo alcanzable hasta un punto fijo)
   y `simulateGame` (la partida entera desde `gameStartWorld()`, siguiendo la pila con `returnTo`).
 - **Pendientes** (`pending`, aparte y sin contorno rojo): warps/salidas hacia mundos que aún no existen.

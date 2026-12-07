@@ -48,7 +48,7 @@ MAX_PEAK = -0.5
 # (carpeta del juego, su .dat, formato del .dat, pista, clave de musica en el juego)
 TRACKS = [
     ('TH07 ~ Perfect Cherry Blossom', 'Th07.dat', 'th07', 'th07_01.wav', 'overworld/world1'),
-    ('TH10 ~ Mountain of Faith', 'th10.dat', 'th95', 'th10_02.wav', 'overworld/world2'),
+    ('TH10 ~ Mountain of Faith', 'th10.dat', 'th95', 'th10_02.wav', 'overworld/world4'),
     ('TH08 ~ Imperishable Night', 'th08.dat', 'th08', 'th08_01.wav', 'overworld/star_world'),
     ('TH11 ~ Subterranean Animism', 'th11.dat', 'th95', 'th11_00.wav', 'freakyMenu'),
     ('TH09 ~ Phantasmagoria of Flower View', 'th09.dat', 'th09', 'th09_00.wav', 'codes'),

@@ -120,6 +120,8 @@ class OverworldData
 	// El mundo que abre el "Story Mode" del menu principal y con el que arranca el editor si no le
 	// pasas otro. Es el primer mundo real (los mundos test_* siguen para las pruebas).
 	public static final DEFAULT_WORLD:String = 'world1';
+	/** El mundo principal (W0): el de las tuberias grises de todos los mundos (07/12/2026). */
+	public static final HUB_WORLD:String = 'world0';
 	public static final DEFAULT_BG:String = 'overworld/backgrounds/sea';
 	public static final DEFAULT_SONG:String = 'tutorial';
 	public static final DEFAULT_WEEK:String = 'tutorial';
@@ -665,12 +667,40 @@ class OverworldData
 	public static inline function opensByPartner(world:String, node:OverworldNodeFile):Bool
 		return world != null && warpPartner(world, node) != null;
 
-	/** Si la pareja de un warp esta abierta en su mundo (sin seguir la cadena: evita el bucle). */
+	/**
+	 * Si la pareja de un warp esta abierta en su mundo (sin seguir la cadena: evita el bucle) y BF ya ha
+	 * estado en ese mundo: las tuberias del mundo principal (world0) se abren al llegar a su mundo por el
+	 * camino normal, aunque la gris de alli este abierta desde el principio (07/12/2026, regla del usuario).
+	 */
 	static function partnerOpen(world:String, node:OverworldNodeFile):Bool
 	{
 		var partner:OverworldNodeFile = warpPartner(world, node);
-		if (partner == null) return false;
+		if (partner == null || !isWorldVisited(node.world)) return false;
 		return openedInWorld(node.world, loadCached(node.world), partner);
+	}
+
+	/**
+	 * Si BF ha estado ya en un mundo: lo apunta OverworldState.savePosition (`overworldVisited`). Las partidas
+	 * de antes de esa lista cuentan tambien los mundos con algo superado.
+	 */
+	public static function isWorldVisited(world:String):Bool
+	{
+		if (world == null || world.length < 1) return false;
+		var list:Dynamic = FlxG.save.data.overworldVisited;
+		if (list != null && Std.isOfType(list, Array) && (list : Array<String>).contains(world)) return true;
+		for (key in getProgress().keys())
+			if (key.startsWith('$world::')) return true;
+		return false;
+	}
+
+	public static function setWorldVisited(world:String)
+	{
+		if (world == null || world.length < 1) return;
+		var list:Dynamic = FlxG.save.data.overworldVisited;
+		var visited:Array<String> = (list != null && Std.isOfType(list, Array)) ? list : [];
+		if (visited.contains(world)) return;
+		visited.push(world);
+		FlxG.save.data.overworldVisited = visited;
 	}
 
 	/**
@@ -868,17 +898,7 @@ class OverworldData
 		return image != null && image.toLowerCase().indexOf('pipe') > -1;
 
 	static function isGrayPipe(image:String):Bool
-		return image != null && (image.toLowerCase().indexOf('gray') > -1 || image.toLowerCase().indexOf('grey') > -1);
-
-	/** Algun castillo (un nodo con imagen de castillo) desbloquea este nodo. */
-	static function openedByCastle(file:OverworldFile, id:String):Bool
-	{
-		for (other in file.nodes)
-			if (other.image != null && other.image.toLowerCase().indexOf('castle') > -1
-				&& ((other.unlocks != null && other.unlocks.contains(id)) || (other.secretUnlocks != null && other.secretUnlocks.contains(id))))
-				return true;
-		return false;
-	}
+		return isPipeImage(image) && (image.toLowerCase().indexOf('gray') > -1 || image.toLowerCase().indexOf('grey') > -1);
 
 	/**
 	 * Un 'level' se completa al acabar su cancion; un 'world', cuando su mundo queda superado
@@ -1189,7 +1209,8 @@ class OverworldData
 			}
 			if (node.needLevels > 0 && countDone(world, file) >= node.needLevels) return true;
 
-			if (viaPartner && node.type == 'warp')
+			// por su pareja, como partnerOpen: solo si BF ya ha llegado a ese mundo
+			if (viaPartner && node.type == 'warp' && Lambda.exists(reachedList, e -> e[0] == node.world))
 			{
 				var dest:OverworldFile = fileOf(node.world);
 				var partner:OverworldNodeFile = dest == null ? null : Lambda.find(dest.nodes, n -> n.type == 'warp' && n.world == world);
@@ -1656,9 +1677,16 @@ class OverworldData
 				else if (partner != null && !node.unlocked && !anyoneUnlocks(file, node.id) && node.needLevels <= 0
 					&& !partner.unlocked && !anyoneUnlocks(dest, partner.id) && partner.needLevels <= 0)
 					warn(node.id, '"${node.id}": ni este warp ni su pareja de "${node.world}" se abren nunca: que algo desbloquee uno de los dos (p. ej. el castillo).');
-				// regla del usuario (16/11/2026): la tuberia que abre el castillo de un mundo es gris
-				if (isPipeImage(node.image) && !isGrayPipe(node.image) && openedByCastle(file, node.id))
-					warn(node.id, '"${node.id}": la abre el castillo, asi que deberia ser una tuberia gris (overworld/pipegray).');
+				// regla del usuario (07/12/2026; sustituye a la del 16/11/2026, "la que abre el castillo es gris"): cada
+				// mundo tiene una sola tuberia gris y es la que va al mundo principal; las verdes van a otros mundos
+				if (isGrayPipe(node.image) && name != HUB_WORLD)
+				{
+					if (node.world != HUB_WORLD && exists(HUB_WORLD))
+						warn(node.id, '"${node.id}": las tuberias grises solo van al mundo principal ("$HUB_WORLD"); para otro mundo, una verde (overworld/pipe).');
+					var first:OverworldNodeFile = Lambda.find(file.nodes, n -> n.type == 'warp' && isGrayPipe(n.image));
+					if (first != null && first != node)
+						warn(node.id, '"${node.id}": ya hay una tuberia gris en este mundo ("${first.id}"); solo puede haber una.');
+				}
 			}
 
 			if (node.type == 'level' && (node.song == null || node.song.length < 1))

@@ -92,6 +92,23 @@ class OverworldState extends MusicBeatState
 	/** Momento del primer R: el progreso solo se borra si se vuelve a pulsar enseguida. */
 	var resetAskedAt:Float = -100;
 
+	// modo explorar (07/12/2026, peticion del usuario): con 'ow_explore' (C/TAB por defecto, en Controles) las
+	// flechas mueven la camara por lo visible del mapa en vez de a BF; la misma tecla (o BACK) vuelve a BF
+	var exploring:Bool = false;
+	var exploreX:Float = 0;
+	var exploreY:Float = 0;
+	// sin texto: cuatro flechas en los bordes de la vista (arriba, abajo, izquierda, derecha); la de un lado se
+	// esconde cuando la camara ya no puede ir mas hacia alli
+	var exploreArrows:Array<FlxSprite> = [];
+	var exploreTime:Float = 0;
+	var exploreMin:Array<Float> = [0, 0];
+	var exploreMax:Array<Float> = [0, 0];
+	var shotExplored:Bool = false; // -shot -explore (solo debug)
+	var shotAnims:Array<String> = []; // -shot -walk: animacion de BF en cada fotograma (solo debug)
+	static inline final EXPLORE_SPEED:Float = 140; // px del mapa por segundo
+	static inline final EXPLORE_ARROW_SCALE:Int = 3;
+	static inline final EXPLORE_ARROW_MARGIN:Float = 10; // px de pantalla desde el borde de la vista
+
 	// Sonidos del mapa: los del mapa de Mario's Madness (los copia tools/build_world1.py)
 	static inline final SFX_MOVE:String = 'overworld/move';     // BF llega a un nodo
 	static inline final SFX_UNLOCK:String = 'overworld/unlock'; // se abre un camino
@@ -115,6 +132,7 @@ class OverworldState extends MusicBeatState
 		if (node == null || node.type == 'exit' || !OverworldData.isUnlocked(curWorld, worldFile, node)) return;
 
 		FlxG.save.data.overworldPosition = {world: curWorld, node: curNodeId, stack: [for (entry in worldStack) entry.copy()]};
+		OverworldData.setWorldVisited(curWorld); // abre su tuberia del mundo principal (OverworldData.partnerOpen)
 		FlxG.save.flush();
 	}
 
@@ -677,10 +695,11 @@ class OverworldState extends MusicBeatState
 			// una puerta que se acaba de abrir sale cerrada y hace su animacion 'unlock' (si su imagen la tiene)
 			var opening:Bool = hasDoneAnim && doorsOpening.contains(node.id) && hasUnlockAnim(node.image);
 			var onArrival:Bool = false;
-			if (OverworldData.isKeyed(node))
+			if (OverworldData.isKeyed(node) || node.type == 'shop')
 			{
 				// un nodo con llave se ve abierto (animDone) cuando, ademas de tener la llave, ya se ve un camino
-				// hasta el; si eso pasa ahora, hace 'unlock' cuando el camino que se revela llega a el
+				// hasta el; si eso pasa ahora, hace 'unlock' cuando el camino que se revela llega a el. Las tiendas
+				// sin llave (07/12/2026: las abre superar el nivel anterior), igual pero sin llave
 				var before:Bool = keyedOpen(node, revealList);
 				var now:Bool = keyedOpen(node, null);
 				opening = hasDoneAnim && now && !before && hasUnlockAnim(node.image);
@@ -1496,7 +1515,8 @@ class OverworldState extends MusicBeatState
 	 * - suelo: franja beis de 8 px con los extremos redondos y una plataforma en cada nodo, recortada a
 	 *   la hierba (no se sale por el borde);
 	 * - acantilado: una escalera (BF trepa por ella);
-	 * - nada (agua o aire): puntitos blancos si el camino es a nado (`move: 'swim'`) y, si no, un puente.
+	 * - nada (agua o aire): puntitos blancos si el camino es a nado (`move: 'swim'`) y, si no, un puente;
+	 * - un puente de tablones dibujado en el terreno (OverworldTerrain.BRIDGE): nada (BF anda por el).
 	 * Sin `terrain` (un mapa sin tiles) hace como antes: `isLand` dice que es tierra (franja) y que agua
 	 * (puntitos); sin ninguno de los dos, todo es franja.
 	 */
@@ -1526,6 +1546,7 @@ class OverworldState extends MusicBeatState
 		var kinds:Array<Int> = useTerrain ? terrain.kindsAlong(samples)
 			: [for (s in samples) (isLand == null || isLand(s[0], s[1])) ? OverworldTerrain.GROUND : OverworldTerrain.NONE];
 		var swim:Bool = pth.move == 'swim';
+		// sobre un puente de tablones (BRIDGE) no se pinta nada: ni franja, ni escalera, ni puntitos
 		var ladder:Array<Bool> = [for (k in kinds) k == OverworldTerrain.CLIFF || (k == OverworldTerrain.NONE && !swim && useTerrain)];
 
 		// peldano de cada muestra de escalera (cuenta desde el principio de su tramo) y puntitos del agua
@@ -1884,14 +1905,16 @@ class OverworldState extends MusicBeatState
 			return;
 		}
 
-		if (revealing) updateReveal(elapsed);
+		if (exploring) updateExplore(elapsed);
+		else if (revealing) updateReveal(elapsed);
 		else if (walking) updateWalk(elapsed);
 		else if (!busy && !entering) updateInput();
 
 		// mientras se revela un camino fuera de pantalla, la camara va a mirarlo
 		if (camFollow != null)
 		{
-			if (revealFocus != null) camFollow.setPosition(revealFocus[0], revealFocus[1]);
+			if (exploring) camFollow.setPosition(exploreX, exploreY);
+			else if (revealFocus != null) camFollow.setPosition(revealFocus[0], revealFocus[1]);
 			else camFollow.setPosition(playerX, playerY);
 		}
 
@@ -1923,6 +1946,18 @@ class OverworldState extends MusicBeatState
 					default: tryWalk(0, 1);
 				}
 			}
+			// -walk: apunta la animacion de BF y lo que pisa en cada fotograma (world_shot_anims.txt al capturar)
+			if (shotWalked && player != null && player.animation.curAnim != null)
+				shotAnims.push('${Math.round(shotTimer * 1000)} ms: ${player.animation.curAnim.name} (${Math.round(playerX)},${Math.round(playerY)}) '
+					+ 'terreno ${terrain != null ? terrain.kindAt(playerX, playerY) : -1} move $walkMove');
+			// -explore: a los 0,5 s entra en el modo explorar y lleva la camara hacia arriba (para capturarlo)
+			if (!shotExplored && shotTimer >= 0.5 && args.contains('-explore'))
+			{
+				shotExplored = true;
+				setExploring(true);
+				exploreY -= 400;
+				clampExplore();
+			}
 			var atArg:Int = args.indexOf('-shotat');
 			var at:Float = atArg > -1 && atArg + 1 < args.length ? Std.parseFloat(args[atArg + 1]) : 3;
 			if (Math.isNaN(at)) at = 3;
@@ -1944,6 +1979,8 @@ class OverworldState extends MusicBeatState
 			if (shotTimer > at)
 			{
 				shotTimer = -1;
+				if (shotAnims.length > 0) sys.io.File.saveContent('world_shot_anims.txt', shotAnims.join('
+'));
 				var bmp:openfl.display.BitmapData = new openfl.display.BitmapData(FlxG.stage.stageWidth, FlxG.stage.stageHeight, false, 0xFF000000);
 				bmp.draw(FlxG.stage);
 				if (fullMap)
@@ -1980,6 +2017,12 @@ class OverworldState extends MusicBeatState
 		{
 			sfx(SFX_BACK);
 			goBack();
+			return;
+		}
+
+		if (controls.justPressed('ow_explore'))
+		{
+			setExploring(true);
 			return;
 		}
 
@@ -2316,6 +2359,7 @@ class OverworldState extends MusicBeatState
 		if (walkRoad && terrain != null && !terrain.empty)
 		{
 			var kind:Int = terrain.kindAt(playerX, playerY);
+			// trepa solo por la escalera del acantilado; por un puente (BRIDGE) anda, como por el suelo
 			if (kind == OverworldTerrain.CLIFF && player.animation.getByName('climb') != null) return 'climb';
 			if (kind == OverworldTerrain.NONE && walkMove == 'swim' && player.animation.getByName('swim_$facing') != null) return 'swim_$facing';
 			return 'walk_$facing';
@@ -2642,21 +2686,19 @@ class OverworldState extends MusicBeatState
 	var playerClip:flixel.math.FlxRect;
 
 	static inline final STAR_SOUND:String = 'overworld/smw_feather_get';
-	/** Opcional: si existe un sonido con este nombre, suena al entrar y salir de una tuberia. */
-	static inline final PIPE_SOUND:String = 'overworld/pipe';
 
-	function playWarpSound(star:Bool, ?orConfirm:Bool = false)
+	/** El sonido de la estrella (sin el archivo, el de entrar a un nivel). Las tuberias no suenan (07/12/2026, el usuario). */
+	function playStarSound()
 	{
-		var key:String = star ? STAR_SOUND : PIPE_SOUND;
-		if (Paths.fileExists('sounds/$key.${Paths.SOUND_EXT}', openfl.utils.AssetType.SOUND)) FlxG.sound.play(Paths.sound(key));
-		else if (orConfirm) sfx(SFX_ENTER);
+		if (Paths.fileExists('sounds/$STAR_SOUND.${Paths.SOUND_EXT}', openfl.utils.AssetType.SOUND)) FlxG.sound.play(Paths.sound(STAR_SOUND));
+		else sfx(SFX_ENTER);
 	}
 
 	/** Estrella (como en Mario's Madness): BF gira con el sonido de la pluma, sale volando hacia arriba y la pantalla se funde. */
 	function starExit(onGone:Void->Void)
 	{
 		playAnim('warp');
-		playWarpSound(true, true);
+		playStarSound();
 		FlxTween.tween(player, {y: camGame.viewTop - player.height - 8}, 0.5, {startDelay: 0.5, ease: FlxEase.quadIn});
 		new FlxTimer().start(2, function(_:FlxTimer) fadeClose(onGone));
 	}
@@ -2701,7 +2743,6 @@ class OverworldState extends MusicBeatState
 	function pipeExit(onGone:Void->Void)
 	{
 		playAnim('enter');
-		playWarpSound(false, true);
 		var mouthY:Float = pipeMouthY();
 		var inHoleY:Float = mouthY - player.height + 2; // de pie dentro del agujero: los pies, bajo el borde
 		FlxTween.tween(player, {y: inHoleY - 8}, 0.16, {ease: FlxEase.quadOut, onComplete: function(_:FlxTween)
@@ -2737,7 +2778,6 @@ class OverworldState extends MusicBeatState
 		clipPlayerAbove(mouthY);
 		player.visible = true;
 		playAnim('enter');
-		playWarpSound(false);
 		FlxTween.tween(player, {y: inHoleY}, 0.5, {
 			ease: FlxEase.quadOut,
 			onUpdate: function(_:FlxTween) clipPlayerAbove(mouthY),
@@ -3050,6 +3090,130 @@ ${e.message}';
 	}
 
 	var errorTimer:FlxTimer;
+
+	/** Entra o sale del modo explorar. Al entrar, la camara empieza donde esta mirando ahora. */
+	function setExploring(on:Bool)
+	{
+		exploring = on;
+		if (on)
+		{
+			exploreX = camGame.scroll.x + camGame.width * 0.5;
+			exploreY = camGame.scroll.y + camGame.height * 0.5;
+			clampExplore();
+			revealFocus = null;
+			exploreTime = 0;
+		}
+		if (exploreArrows.length < 1) buildExploreArrows();
+		placeExploreArrows();
+		sfx(SFX_MOVE, 0.6);
+	}
+
+	/**
+	 * Una flecha pixelada (blanca con contorno negro, como los textos del mapa) apuntando hacia arriba; las otras
+	 * tres son la misma girada. Orden: arriba, abajo, izquierda, derecha.
+	 */
+	function buildExploreArrows()
+	{
+		var w:Int = 15;
+		var h:Int = 10;
+		var bmp:openfl.display.BitmapData = new openfl.display.BitmapData(w, h, true, 0);
+		var white:Array<Array<Bool>> = [for (y in 0...h) [for (x in 0...w) false]];
+		// la punta (un triangulo de 7 filas) y un rabito de 3 px de ancho debajo
+		for (r in 0...6)
+			for (x in 7 - r...8 + r) white[r + 1][x] = true;
+		for (y in 7...9)
+			for (x in 6...9) white[y][x] = true;
+		for (y in 0...h)
+			for (x in 0...w)
+			{
+				if (white[y][x]) bmp.setPixel32(x, y, 0xFFFFFFFF);
+				else
+				{
+					var edge:Bool = false;
+					for (d in [[1, 0], [-1, 0], [0, 1], [0, -1]])
+					{
+						var nx:Int = x + d[0];
+						var ny:Int = y + d[1];
+						if (nx >= 0 && ny >= 0 && nx < w && ny < h && white[ny][nx]) edge = true;
+					}
+					if (edge) bmp.setPixel32(x, y, 0xFF000000);
+				}
+			}
+		var graphic = flixel.graphics.FlxGraphic.fromBitmapData(bmp, false, 'overworld_explore_arrow');
+		for (angle in [0, 180, 270, 90])
+		{
+			var arrow:FlxSprite = new FlxSprite().loadGraphic(graphic);
+			arrow.antialiasing = false;
+			arrow.scale.set(EXPLORE_ARROW_SCALE, EXPLORE_ARROW_SCALE);
+			arrow.updateHitbox();
+			arrow.angle = angle;
+			arrow.cameras = [camHUD];
+			arrow.visible = false;
+			add(arrow);
+			exploreArrows.push(arrow);
+		}
+	}
+
+	/** Las flechas en el centro de cada borde de la vista, con un vaiven hacia fuera; solo las de los lados a los que aun se puede ir. */
+	function placeExploreArrows()
+	{
+		if (exploreArrows.length < 4) return;
+		var bob:Float = Math.round(Math.sin(exploreTime * 6) * 1.5) * EXPLORE_ARROW_SCALE;
+		var cx:Float = VIEW_X + VIEW_W * 0.5;
+		var cy:Float = VIEW_Y + VIEW_H * 0.5;
+		var size:Float = exploreArrows[0].width; // 15x10 escalado; girada ocupa lo mismo alrededor de su centro
+		var depth:Float = exploreArrows[0].height;
+		var m:Float = EXPLORE_ARROW_MARGIN;
+		var centers:Array<Array<Float>> = [
+			[cx, VIEW_Y + m + depth * 0.5 - bob],
+			[cx, VIEW_Y + VIEW_H - m - depth * 0.5 + bob],
+			[VIEW_X + m + depth * 0.5 - bob, cy],
+			[VIEW_X + VIEW_W - m - depth * 0.5 + bob, cy]
+		];
+		var room:Array<Bool> = [
+			exploreY > exploreMin[1] + 0.5, exploreY < exploreMax[1] - 0.5,
+			exploreX > exploreMin[0] + 0.5, exploreX < exploreMax[0] - 0.5
+		];
+		for (i in 0...4)
+		{
+			var arrow:FlxSprite = exploreArrows[i];
+			arrow.x = Math.round(centers[i][0] - size * 0.5);
+			arrow.y = Math.round(centers[i][1] - depth * 0.5);
+			arrow.visible = exploring && room[i];
+		}
+	}
+
+	/** Las flechas mueven el punto que mira la camara, sin salirse de lo que la camara puede enseñar. */
+	function updateExplore(elapsed:Float)
+	{
+		if (controls.justPressed('ow_explore') || controls.BACK)
+		{
+			setExploring(false);
+			return;
+		}
+		var step:Float = EXPLORE_SPEED * elapsed;
+		if (controls.UI_LEFT) exploreX -= step;
+		if (controls.UI_RIGHT) exploreX += step;
+		if (controls.UI_UP) exploreY -= step;
+		if (controls.UI_DOWN) exploreY += step;
+		clampExplore();
+		exploreTime += elapsed;
+		placeExploreArrows();
+	}
+
+	function clampExplore()
+	{
+		var area:Array<Float> = cameraArea(mapWidth, mapHeight, camGame.zoom);
+		var halfW:Float = camGame.width / camGame.zoom * 0.5;
+		var halfH:Float = camGame.height / camGame.zoom * 0.5;
+		// lo que puede mirar la camara (un mapa mas pequeno que la vista: solo su centro)
+		exploreMin = [area[0] + halfW, area[1] + halfH];
+		exploreMax = [area[0] + area[2] - halfW, area[1] + area[3] - halfH];
+		if (area[2] <= halfW * 2) exploreMin[0] = exploreMax[0] = area[0] + area[2] * 0.5;
+		if (area[3] <= halfH * 2) exploreMin[1] = exploreMax[1] = area[1] + area[3] * 0.5;
+		exploreX = FlxMath.bound(exploreX, exploreMin[0], exploreMax[0]);
+		exploreY = FlxMath.bound(exploreY, exploreMin[1], exploreMax[1]);
+	}
 
 	function showError(text:String, ?color:FlxColor = FlxColor.RED)
 	{

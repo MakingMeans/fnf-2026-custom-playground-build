@@ -11,7 +11,8 @@ import openfl.geom.Point;
  * aire: transparente o azul). El contorno negro es la raya entre dos cosas y cuenta como lo de al lado.
  *
  * Las carreteras lo usan para ponerse solas: franja beis sobre el suelo, escalera sobre el acantilado y,
- * sobre el agua, puntitos (a nado) o un puente. BF anda, trepa o nada segun lo que pisa.
+ * sobre el agua, puntitos (a nado) o un puente. Sobre un puente de tablones dibujado en el terreno (BRIDGE, la madera
+ * de tools/world_kit.py) no ponen nada. BF anda, trepa o nada segun lo que pisa (en los puentes, anda).
  */
 class OverworldTerrain
 {
@@ -20,6 +21,8 @@ class OverworldTerrain
 	public static inline final CLIFF:Int = 2;
 	/** Contorno (negro) o espuma: no decide nada por si mismo. */
 	public static inline final EDGE:Int = 3;
+	/** Puente de tablones dibujado en el terreno: se anda por el como por el suelo, pero sin franja beis encima. */
+	public static inline final BRIDGE:Int = 4;
 
 	var bitmap:BitmapData;
 	var left:Int = 0;
@@ -82,7 +85,7 @@ class OverworldTerrain
 		var kind:Int = rawAt(x, y);
 		if (kind != EDGE) return kind;
 
-		var counts:Array<Int> = [0, 0, 0];
+		var counts:Array<Int> = [0, 0, 0, 0, 0];
 		for (radius in 1...3)
 		{
 			for (offset in [[radius, 0], [-radius, 0], [0, radius], [0, -radius]])
@@ -90,8 +93,10 @@ class OverworldTerrain
 				var other:Int = rawAt(x + offset[0], y + offset[1]);
 				if (other != EDGE) counts[other]++;
 			}
-			if (counts[0] + counts[1] + counts[2] > 0) break;
+			if (counts[NONE] + counts[GROUND] + counts[CLIFF] + counts[BRIDGE] > 0) break;
 		}
+		if (counts[BRIDGE] > 0 && counts[BRIDGE] >= counts[GROUND] && counts[BRIDGE] >= counts[CLIFF] && counts[BRIDGE] >= counts[NONE])
+			return BRIDGE;
 		if (counts[CLIFF] > counts[GROUND] && counts[CLIFF] >= counts[NONE]) return CLIFF;
 		if (counts[GROUND] >= counts[NONE] && counts[GROUND] > 0) return GROUND;
 		return counts[NONE] > 0 ? NONE : GROUND;
@@ -110,12 +115,16 @@ class OverworldTerrain
 		0x8078D0, // nieve: banda de la costa
 		0x88B8C0, 0x31475F, 0x607890, 0x7088A8, // cueva: suelo, bandas y motitas
 		0x60788F, 0x304860, 0x486078, 0x88A0B0, // fortaleza: suelo, bandas y motitas
+		0xD88868, 0xB86848, 0x984828, // mundo principal (hub de Mario's Madness): suelo rojizo y sus marcas
 	];
+	/** La madera de los puentes de tablones (tools/world_kit.py, WOOD_*): si se cambia alli, hay que cambiarla aqui. */
+	static final BRIDGE_COLORS:Array<Int> = [0xE8A868, 0xD08848, 0xC47C40, 0xB06830, 0x784820];
 	static final CLIFF_COLORS:Array<Int> = [
 		0xA088C8, 0x8870B8, // nieve
 		0x586880, 0x405068, // cueva
 		0x505870, 0x384058, // fortaleza
 		0x686070, 0x484050, // ceniza (lava)
+		0x786848, // mundo principal: la pared de la meseta
 	];
 
 	public static function classify(argb:Int):Int
@@ -123,6 +132,7 @@ class OverworldTerrain
 		var a:Int = (argb >>> 24) & 0xFF;
 		if (a < 0x80) return NONE;
 		var rgb:Int = argb & 0xFFFFFF;
+		if (BRIDGE_COLORS.contains(rgb)) return BRIDGE;
 		if (CLIFF_COLORS.contains(rgb)) return CLIFF;
 		if (GROUND_COLORS.contains(rgb)) return GROUND;
 		var r:Int = (argb >> 16) & 0xFF;

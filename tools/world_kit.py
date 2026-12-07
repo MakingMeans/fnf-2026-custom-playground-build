@@ -28,6 +28,8 @@ MUSIC_DIR = os.path.join(ROOT, 'assets', 'shared', 'music', 'overworld')
 T = 8
 BLACK = w1.BLACK
 ROAD = (248, 232, 176)
+# la madera de los puentes de tablones (World.bridge): marrones rojizos que el juego toma por acantilado
+WOOD_HI, WOOD_LIGHT, WOOD_ALT, WOOD_MID, WOOD_DARK = (232, 168, 104), (208, 136, 72), (196, 124, 64), (176, 104, 48), (120, 72, 32)
 
 # suelo, sus dos bandas de costa (dark junto al borde negro, mid despues), motitas, acantilado y su sombra, espuma
 PALETTES = {
@@ -151,11 +153,15 @@ class World:
     def edge_distance(self, mask, limit=6):
         dist = np.where(mask, limit, 0).astype(np.int32)
         inside = mask.copy()
+        h, w = mask.shape
         for step in range(1, limit):
             shrunk = inside.copy()
+            # lo de fuera del mapa cuenta como lo del borde (sin dar la vuelta: una tierra que sigue fuera del mapa no
+            # lleva contorno en el borde)
+            padded = np.pad(inside, 1, mode='edge')
             for dy in (-1, 0, 1):
                 for dx in (-1, 0, 1):
-                    shrunk &= np.roll(np.roll(inside, dy, 0), dx, 1)
+                    shrunk &= padded[1 + dy:1 + dy + h, 1 + dx:1 + dx + w]
             dist[inside & ~shrunk] = step
             inside = shrunk
         return dist
@@ -173,10 +179,11 @@ class World:
                 color = pal['speck']
             self.setpx(x, y, color)
         rock = np.zeros_like(mask)
-        if cliff > 0:
+        # cliff: alto del acantilado, o una funcion de x (p. ej. mas alto donde cae al mar que donde cae a otra capa)
+        if callable(cliff) or cliff > 0:
             bottom = mask & ~np.roll(mask, -1, 0)
             for y, x in zip(*np.nonzero(bottom)):
-                length = cliff + int(round(0.9 * abs(math.sin(math.pi * x / 6.0))))
+                length = (cliff(x) if callable(cliff) else cliff) + int(round(0.9 * abs(math.sin(math.pi * x / 6.0))))
                 for k in range(1, length + 1):
                     if y + k >= self.H or mask[y + k, x]:
                         break
@@ -207,6 +214,83 @@ class World:
         for y, x in zip(*np.nonzero(inside)):
             self.setpx(x, y, {1: BLACK, 2: colors[0]}.get(dist[y, x], colors[1]))
         self.blocked[inside] = True
+
+    def bridge(self, points, half=7, seed=7):
+        """Un puente de tablones de madera a lo largo de una linea quebrada (con curvas, si los puntos las siguen): una
+        tarima maciza (tablones de 4 px de traves con juntas marron oscuro, no negras: con rayas negras parecia una
+        escalera), las puntas desiguales con su clavo, una viga a cada lado con postes cada 16 px, contorno negro y, a
+        la derecha, su sombra sobre la pared. Se pinta pixel a pixel segun la distancia a la linea, asi las curvas
+        salen limpias (los tablones se abren en abanico). La madera (WOOD_*) es un terreno propio en el juego
+        (OverworldTerrain.BRIDGE): los caminos normales pasan por encima sin franja ni escalera y BF anda."""
+        from scipy.spatial import cKDTree
+        pts = [np.array(p, float) for p in points]
+        samples, tangents, lengths = [], [], []
+        run = 0.0
+        for a, b in zip(pts, pts[1:]):
+            d = b - a
+            length = float(np.hypot(*d))
+            if length < 1e-6:
+                continue
+            t = d / length
+            n = max(1, int(length * 4))
+            for i in range(n):
+                samples.append(a + d * i / n)
+                tangents.append(t)
+                lengths.append(run + length * i / n)
+            run += length
+        samples.append(pts[-1])
+        tangents.append(tangents[-1])
+        lengths.append(run)
+        samples, tangents, lengths = np.array(samples), np.array(tangents), np.array(lengths)
+        tree = cKDTree(samples)
+        reach = half + 3
+        shadow = 3
+        x0, y0 = np.floor(samples.min(axis=0) - reach - shadow - 1).astype(int)
+        x1, y1 = np.ceil(samples.max(axis=0) + reach + shadow + 1).astype(int)
+        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(self.W, x1), min(self.H, y1)
+        gy, gx = np.mgrid[y0:y1, x0:x1]
+        centers = np.stack([gx.ravel() + 0.5, gy.ravel() + 0.5], axis=1)
+        _, idx = tree.query(centers)
+        rel = centers - samples[idx]
+        t = tangents[idx]
+        along = rel[:, 0] * t[:, 0] + rel[:, 1] * t[:, 1]
+        side = rel[:, 0] * -t[:, 1] + rel[:, 1] * t[:, 0]  # distancia con signo (izquierda negativa)
+        s = lengths[idx] + along
+        rng = np.random.default_rng(seed)
+        ends = rng.integers(0, 2, size=(int(run // 4) + 2, 2))
+        for (cx, cy), d, sl, dx in zip(centers, side, s, rel[:, 0]):
+            if sl < -0.5 or sl > run + 0.5:
+                continue
+            ad = abs(d)
+            x, y = int(cx), int(cy)
+            if ad > reach:
+                # la sombra del puente sobre la pared (a la derecha)
+                if ad <= reach + shadow and dx > 0 and self.cliffs[y, x]:
+                    self.setpx(x, y, self.pal['cliff_shade'])
+                continue
+            si = int(max(0.0, sl))
+            plank = si // 4
+            row = si % 4
+            post = si % 16 < 3 or sl > run - 3
+            if ad > half + 2:
+                color = BLACK
+            elif ad > half + 1:
+                color = WOOD_MID if post else WOOD_DARK  # la viga, por fuera
+            elif ad > half:
+                color = WOOD_HI if post else WOOD_MID  # la viga, por dentro (los postes, claros)
+            elif (d < 0 and ad > half - ends[plank][0]) or (d > 0 and ad > half - ends[plank][1]):
+                color = WOOD_DARK  # punta de tablon mas corta: se ve la viga de debajo
+            elif row == 3:
+                color = WOOD_DARK  # junta entre tablones
+            elif row == 0:
+                color = WOOD_HI
+            elif row == 2:
+                color = WOOD_MID
+            elif ad > half - 2 and ad <= half - 1:
+                color = WOOD_DARK  # clavo
+            else:
+                color = WOOD_LIGHT if plank % 2 == 0 else WOOD_ALT
+            self.setpx(x, y, color)
 
     # ---------------------------------------------------------------------- grafo
     def node(self, node_id, x, y, name, kind='level', song='', look=None, unlocked=False, unlocks=None, world='',

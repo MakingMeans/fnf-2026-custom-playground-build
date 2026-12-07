@@ -1,0 +1,38 @@
+{
+	"first": [
+		{
+			"text": "AH. YOU CAME.",
+			"face": "talk"
+		},
+		{
+			"text": "THE SAND REMEMBERS\nEVERY STEP YOU TAKE.",
+			"face": "focus"
+		},
+		{
+			"text": "MOST OF THEM\nLEAD NOWHERE.",
+			"face": "goofy"
+		},
+		{
+			"text": "YOURS, HOWEVER...",
+			"face": "surprised"
+		},
+		{
+			"text": "YOURS LEAD DOWN.\nFAR BELOW THIS DESERT.",
+			"face": "scary"
+		},
+		{
+			"text": "MY SHELVES ARE STILL EMPTY.\nBE PATIENT.",
+			"face": "talk"
+		}
+	],
+	"return": [
+		{
+			"text": "STILL WALKING?",
+			"face": "talk"
+		},
+		{
+			"text": "THE WAY DOWN IS BEYOND\nTHE CASTLE ON THE CLIFF.",
+			"face": "focus"
+		}
+	]
+}

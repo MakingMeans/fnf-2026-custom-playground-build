@@ -6073,7 +6073,8 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		// 14f. terreno por colores (carreteras automaticas) y paleta de decorados enteros
 		check(OverworldTerrain.classify(0xFF40D020) == OverworldTerrain.GROUND && OverworldTerrain.classify(0xFFD89860) == OverworldTerrain.CLIFF
 			&& OverworldTerrain.classify(0) == OverworldTerrain.NONE && OverworldTerrain.classify(0xFF4088F8) == OverworldTerrain.NONE
-			&& OverworldTerrain.classify(0xFF0D0C0D) == OverworldTerrain.EDGE, 'terreno: hierba, acantilado, agua y contorno por su color');
+			&& OverworldTerrain.classify(0xFF0D0C0D) == OverworldTerrain.EDGE && OverworldTerrain.classify(0xFFD08848) == OverworldTerrain.BRIDGE,
+			'terreno: hierba, acantilado, agua, contorno y puente por su color');
 		// puertas con llave: sin llave no se abren nunca (aviso); con ella cuentan como completables
 		var door:OverworldNodeFile = OverworldData.createNode('zz_door', 0, 0);
 		door.type = 'door';

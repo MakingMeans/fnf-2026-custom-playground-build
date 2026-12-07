@@ -4,9 +4,9 @@
 		},
 		{
 			"anim": "idle",
-			"world": "star_world",
+			"world": "world0",
 			"secretMode": "fc",
-			"unlocked": false,
+			"unlocked": true,
 			"animDone": "",
 			"week": "",
 			"needLevels": 0,
@@ -20,7 +20,7 @@
 			"type": "warp",
 			"id": "tuberia",
 			"image": "overworld/pipegray",
-			"name": "Star World",
+			"name": "Warp Zone",
 			"difficulty": "",
 			"key": "",
 			"secretUnlocks": [],
@@ -171,7 +171,7 @@
 			"difficulty": "",
 			"key": "",
 			"secretUnlocks": [],
-			"unlocks": ["estrella", "tuberia"]
+			"unlocks": ["estrella"]
 		},
 		{
 			"anim": "idle",
@@ -223,7 +223,7 @@
 		},
 		{
 			"anim": "",
-			"world": "world2",
+			"world": "world4",
 			"secretMode": "fc",
 			"unlocked": false,
 			"animDone": "",

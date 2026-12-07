@@ -20,11 +20,28 @@ Lo que el usuario decidió expresamente. Antes de cambiar algo de esta lista, pr
 |---|---|
 | Parado, BF camina en el sitio | 10/11/2026 |
 | Salidas `exit` = al pisar (fuera de cámara); `warp` = con ENTER | 12/11/2026 |
-| El warp de cada mundo lo abre su castillo; el mundo central solo lleva a mundos con el castillo derrumbado | 12/11/2026 |
+| ~~El warp de cada mundo lo abre su castillo; el mundo central solo lleva a mundos con el castillo derrumbado~~ (sustituida el 07/12/2026) | 12/11/2026 |
+| Mundos renumerados W0-W10 (W0 hub con 10 tuberías, W1 pasto, W2 desierto, W3 subterráneo, W4 el bosque actual, W5-W7 copias exactas del bosque, las estrellas y el castillo de MM, W8 lava, W9 fortaleza, W10 sin definir); se hacen uno a uno de W0 a W9 | 07/12/2026 |
+| Flujo: W1 → W2 → W3 → W8 → W9 → W10 y W1 → W4 → W5 → W6 → W7 → W10 | 07/12/2026 |
+| Una sola tubería gris por mundo, la que va a W0; las verdes van a otros mundos | 07/12/2026 |
+| Cada tubería de W0 se abre al llegar a su mundo por el camino normal; la gris de cada mundo, abierta nada más llegar | 07/12/2026 |
+| W0 se queda con la música del hub de Mario's Madness | 07/12/2026 |
+| El castillo final de cada mundo es la torre de SMW con el cartel del número; los demás, el castillo clásico gris (`overworld/castle`) | 07/12/2026 |
+| En los bocetos, lo rayado en morado son paredes de acantilado (el soporte de una superficie), no suelo; ser fiel al boceto y creativo solo en la decoración | 07/12/2026 |
+| Modo explorar en el mapa con una tecla configurable (`ow_explore`) | 07/12/2026 |
+| Un puente es un puente (tablones de madera), no la escalera que el juego pinta sola sobre agua o paredes; en los bocetos, los cuadrados en una subida son la escalera (sin rocas al lado) | 07/12/2026 |
+| En W0 el camino no puede quedar pegado al borde de la meseta: se alarga la meseta | 07/12/2026 |
+| Las tuberías del mapa no suenan | 07/12/2026 |
+| Modo explorar sin texto: cuatro flechas en los bordes | 07/12/2026 |
+| Las vistas previas de los mundos (`art/world_previews/`) tienen que verse como en el juego: se capturan de él | 07/12/2026 |
+| La charca con matorral bajo la tienda de Gaster es solo de W1 | 07/12/2026 |
+| BF trepa por las escaleras y anda por los puentes | 07/12/2026 |
+| Los caminos sobre suelo pueden ir en curva cuando el boceto los dibuja así (no siempre rectos) | 07/12/2026 |
+| W2-W9 con niveles de prueba de 3 s; tiendas de Gaster abiertas al superar el nivel anterior hasta definir su método | 07/12/2026 |
 | world1: diseño A (isla de Mario's Madness), elegido entre cuatro variantes | 14/11/2026 |
 | world1 lo edita él: no regenerarlo con el script | 16/11/2026 |
 | Sin puerta en world1: la llave de Bad Day abre el camino a la tienda (vacío GB) | 16/11/2026 |
-| La tubería que abre un castillo es gris | 16/11/2026 |
+| ~~La tubería que abre un castillo es gris~~ (sustituida el 07/12/2026: una sola gris por mundo, la de W0) | 16/11/2026 |
 | Conservar los prototipos de mundos | 15/11/2026 |
 | Mapa con el estilo de Mario's Madness en todos los mundos y con sus fuentes; sin filtro CRT | 05/12/2026 |
 | Al perder una canción: solo su game over, sin game over del mapa | 05/12/2026 |

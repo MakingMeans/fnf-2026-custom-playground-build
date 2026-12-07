@@ -29,13 +29,13 @@ menú **EXTRAS** del menú principal deja repetir cualquier jefe ya visto.
 | Id | Nombre | Castillo | Campo |
 |---|---|---|---|
 | `conch` | Tidal Conch | world1 | `island` |
-| `sentinel` | Speaker Sentinel | world2 | `forest` |
-| `metronome` | Frost Metronome | world3 | `snow` |
-| `turntable` | Dune Turntable | world4 | `desert` |
-| `crystal` | Echo Crystal | world5 | `cave` |
-| `amp` | Iron Amplifier | world6 | `fortress` |
-| `drum` | Magma Drum | world7 | `lava` |
-| `maestro` | The Dark Maestro | Bowser (world7) | `bowser` |
+| `sentinel` | Speaker Sentinel | world4 (antes world2) | `forest` |
+| `metronome` | Frost Metronome | — (era world3, borrado) | `snow` |
+| `turntable` | Dune Turntable | world2 (Cliff Castle) | `desert` |
+| `crystal` | Echo Crystal | world3 (Crystal Castle) | `cave` |
+| `amp` | Iron Amplifier | — (era world6, borrado) | `fortress` |
+| `drum` | Magma Drum | — (era world7, borrado) | `lava` |
+| `maestro` | The Dark Maestro | — (era Bowser de world7, borrado) | `bowser` |
 
 Orden fijo en `DanmakuData.LIST` (es el de Extras).
 

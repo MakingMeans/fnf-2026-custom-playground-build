@@ -16,6 +16,7 @@ mundo tendra la suya; la del mundo 1 (gaster_w1) solo es charla: avisa de que ex
 """
 import json
 import os
+import sys
 import shutil
 import subprocess
 
@@ -63,6 +64,36 @@ DIALOGUES = {
             {'text': 'SEEK ME IN THE NEXT WORLD.', 'face': 'focus'},
         ],
     },
+    # W2, el desierto (07/12/2026): a la derecha del nivel del centro, que la abre al superarlo. Todavia no vende nada
+    'gaster_w2': {
+        'first': [
+            {'text': 'AH. YOU CAME.', 'face': 'talk'},
+            {'text': 'THE SAND REMEMBERS\nEVERY STEP YOU TAKE.', 'face': 'focus'},
+            {'text': 'MOST OF THEM\nLEAD NOWHERE.', 'face': 'goofy'},
+            {'text': 'YOURS, HOWEVER...', 'face': 'surprised'},
+            {'text': 'YOURS LEAD DOWN.\nFAR BELOW THIS DESERT.', 'face': 'scary'},
+            {'text': 'MY SHELVES ARE STILL EMPTY.\nBE PATIENT.', 'face': 'talk'},
+        ],
+        'return': [
+            {'text': 'STILL WALKING?', 'face': 'talk'},
+            {'text': 'THE WAY DOWN IS BEYOND\nTHE CASTLE ON THE CLIFF.', 'face': 'focus'},
+        ],
+    },
+    # W3, el subterraneo (07/12/2026): al final del puente en arco, que la abre al superar w3-3. Todavia no vende nada
+    'gaster_w3': {
+        'first': [
+            {'text': 'DEEPER.\nYOU KEEP GOING DEEPER.', 'face': 'focus'},
+            {'text': 'DOWN HERE, NOTHING\nREACHES THE LIGHT.', 'face': 'talk'},
+            {'text': 'EXCEPT ME, OF COURSE.', 'face': 'goofy'},
+            {'text': 'THOSE BRIDGES ARE OLDER\nTHAN THEY LOOK.', 'face': 'surprised'},
+            {'text': 'WALK SOFTLY.', 'face': 'scary'},
+            {'text': 'MY SHELVES ARE STILL EMPTY.\nIT WILL NOT BE LONG.', 'face': 'talk'},
+        ],
+        'return': [
+            {'text': 'BACK FROM THE DARK?', 'face': 'talk'},
+            {'text': 'THE CRYSTAL CASTLE WAITS\nACROSS THE HIGH BRIDGE.', 'face': 'focus'},
+        ],
+    },
 }
 
 
@@ -85,7 +116,14 @@ def build_key_get():
     print('-> ' + os.path.relpath(out, ROOT))
 
 
-def main():
+def main(args):
+    """--dialogues: solo escribe los dialogos (sin volver a copiar nada del mod)."""
+    if '--dialogues' not in args:
+        copy_from_mod()
+    write_dialogues()
+
+
+def copy_from_mod():
     for src, kind, dst in COPIES:
         base = os.path.join(ROOT, 'assets', 'fonts') if kind == 'fonts' else SHARED
         out = os.path.join(base, *dst.split('/'))
@@ -93,6 +131,9 @@ def main():
         shutil.copyfile(os.path.join(MOD, *src.split('/')), out)
         print('-> ' + os.path.relpath(out, ROOT))
     build_key_get()
+
+
+def write_dialogues():
     for name, data in DIALOGUES.items():
         out = os.path.join(SHARED, 'data', 'gaster_shop', name + '.json')
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -102,4 +143,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])

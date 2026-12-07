@@ -4,8 +4,11 @@
 > Detalle largo: `docs/OVERWORLD.md`, secciones "Puertas con llave y tiendas" y "EXP"
 
 Las canciones dan **llaves** que abren caminos del mapa, y superar niveles da **EXP**, la moneda de las tiendas. La
-tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés). Hoy solo existe la del mundo 1
-(`gaster_w1`), que todavía no vende nada: enseña la EXP y habla.
+tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés). Hay tres: la del mundo 1
+(`gaster_w1`, con llave), la de W2 (`gaster_w2`) y la de W3 (`gaster_w3`); las dos últimas las abre superar el nivel
+anterior. En el mapa todas son el vacío de Gaster (`overworld/gb_void`, encima de todo): en los generadores, la zona
+del vacío queda sin decorados (si no, asoman por delante). La charca con matorral bajo la de W1 es solo de W1. Todavía no venden nada:
+enseñan la EXP y hablan.
 
 ## Archivos
 
@@ -18,11 +21,13 @@ tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés).
 | `source/states/PlayState.hx` | `endSong` entrega las llaves de la canción (no con `chartingMode`); `showExpGain` (pantalla de EXP de Dustin') |
 | `assets/shared/data/gaster_shop/<tienda>.json` | Diálogos: `first` (primera visita) y `return` |
 | `assets/shared/images/gaster_shop/` | Gaster, fondo, luz, llaves; `sounds/gaster_shop/` (`key_get`, `levelup`...) |
-| `tools/ports/gaster_shop.py` | Copia lo del mod (`dustin`) y escribe el JSON de diálogos |
+| `tools/ports/gaster_shop.py` | Copia lo del mod (`dustin`) y escribe el JSON de diálogos (`--dialogues`: solo los diálogos) |
 
 ## Datos
 
-- Nodo `shop`: campo `shop` (id de la tienda). Aspecto por defecto `overworld/gb_void`.
+- Nodo `shop`: campo `shop` (id de la tienda). Aspecto por defecto `overworld/gb_void`. Sin `key`, se abre como
+  cualquier nodo (`unlocks` de otro) y se ve igual que uno con llave: blanco hasta que se ve su camino, `unlock` y
+  `open` (`OverworldState.buildMap`, desde el 07/12/2026).
 - Nodo con `key` (cualquier tipo salvo `door`): cerrado, con sus caminos ocultos, hasta tener esa llave.
 - Nodo `door` (ya no se usa en ningún mundo): paso cerrado con `key`; se completa solo al volver con la llave.
 - Partida: `overworldKeys` (inventario de llaves), `overworldXP`, `overworldXPGiven` (`"mundo::nodo"` que ya dieron
@@ -32,6 +37,8 @@ tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés).
 
 - **Mundo 1**: `tienda` (364,136) lleva `key: world1_key`. Su camino sale de Bad Day: `bad-day` → (296,168) →
   (296,136) → tienda.
+- **W2**: `tienda` (180,160), sin llave: la abre `w2-4` (el nivel del centro) al superarlo, hasta que el usuario
+  decida el método de cada tienda.
 - La llave sale en Bad Day (cae junto al jarrón; ratón visible; clic para cogerla, con sonido `key_get`). No vuelve a
   salir si ya se tiene.
 - Al volver al mapa con la llave, el camino crece hacia la tienda y, cuando la oleada llega, el vacío GB hace `unlock`
@@ -64,3 +71,5 @@ ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin s
 | 15/11/2026 | Nodos `door` y `shop`, llave en Bad Day, tienda de Gaster |
 | 16/11/2026 | Diálogos en inglés; sin puerta: la llave abre el camino (`isKeyed`, vacío GB); EXP |
 | 05/12/2026 | Entrada y salida de la tienda al estilo Mario's Madness |
+| 07/12/2026 | Tienda de W2 (`gaster_w2`); las tiendas sin llave se abren con su animación |
+| 07/12/2026 | Tienda de W3 (`gaster_w3`) |

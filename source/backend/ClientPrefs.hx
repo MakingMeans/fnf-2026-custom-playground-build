@@ -111,6 +111,9 @@ class ClientPrefs {
 		'dm_bomb'		=> [X, K],
 		'dm_focus'		=> [SHIFT, L],
 
+		// mapa: modo explorar (mover la camara con las flechas; OverworldState)
+		'ow_explore'	=> [C, TAB],
+
 		'volume_mute'	=> [ZERO],
 		'volume_up'		=> [NUMPADPLUS, PLUS],
 		'volume_down'	=> [NUMPADMINUS, MINUS],
@@ -141,7 +144,8 @@ class ClientPrefs {
 		'dm_right'		=> [DPAD_RIGHT, LEFT_STICK_DIGITAL_RIGHT],
 		'dm_shoot'		=> [A, RIGHT_TRIGGER],
 		'dm_bomb'		=> [X, Y],
-		'dm_focus'		=> [RIGHT_SHOULDER, LEFT_SHOULDER]
+		'dm_focus'		=> [RIGHT_SHOULDER, LEFT_SHOULDER],
+		'ow_explore'	=> [Y, RIGHT_STICK_CLICK]
 	];
 	public static var defaultKeys:Map<String, Array<FlxKey>> = null;
 	public static var defaultButtons:Map<String, Array<FlxGamepadInputID>> = null;

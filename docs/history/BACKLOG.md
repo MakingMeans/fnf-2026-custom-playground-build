@@ -17,12 +17,16 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - Del editor, de tandas antiguas: rectángulo de selección, arrastrar grupos, SHIFT en modo L, L como interruptor, ESC
   con cambios sin guardar. Del juego: iris, R dos veces, música.
 
+- Reestructuración de mundos (07/12/2026): W0, W1, W2 y W3 hechos, sin probar; el bosque ya es `world4`. Siguen
+  W4 a W9 en orden, uno a uno. Jefes de danmaku sin castillo: metronome, amp, drum, maestro. Faltan carteles
+  8 y 9 en `smw_castle` (para W8 y W9).
+
 ## Por decidir (él)
 
 - Prey: los suelos deducidos (`python tools/ports/prey.py --debug-floors=<carpeta>`).
 - ¿Borrar los mundos de prueba (`test_graph`, `test_subworld`, `test_world2`, `test_hub`)?
 - Sustituto para `key_door`/`gaster_door` (Mario's Madness no tiene puertas).
-- Música definitiva de world3-7 (hoy provisional de Mario's Madness).
+- Música de W2, W3 y W5-W9 (W2 y W3 llevan de momento la de los mundos 1 y 4 de Mario's Madness).
 - Cuál de los prototipos de `art/world_prototypes/` se convierte en mundo.
 - Montañas en cresta y las paletas de nieve/desierto/cueva en tiles de SMW.
 
@@ -34,7 +38,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - Condiciones de salida secreta dentro de la canción (hoy: fallos, precisión o la canción).
 - Dificultad por nodo (el campo `difficulty` existe pero no se usa).
 - Elegir el mundo inicial desde el editor.
-- Contenido: canciones de verdad para world2-7, `world2_secret`, mundo 8.
+- Contenido: canciones de verdad para W2-W9 y el mundo final W10.
 
 ## Problemas conocidos
 

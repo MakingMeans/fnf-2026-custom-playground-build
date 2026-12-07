@@ -134,8 +134,7 @@ aquí en adelante, `Q/`).
   - La animación de BF metiéndose en la tubería imita la suya (`bfAnims/overworldreturnpipe`): el borde
     de delante de la tubería le tapa las piernas.
   - Los sonidos del mapa: `wz_move`, `smw_boom`, `gotolevel`, `wrong`, `cancelMenu` y
-    `smw_feather_get`. (El de la tuberia, `sounds/overworld/pipe.ogg`, lo aporto el usuario: origen sin
-    anotar.)
+    `smw_feather_get`. (El de la tuberia, que aporto el usuario, se quito el 07/12/2026.)
   - Los sonidos del Freeplay: `scrollMenu` y `FREEPLAY_START`.
   - El código de su mapa (`WarpState.hx`) solo se estudió; el nuestro es propio.
 - **Autoría del mapa**: ningún texto la atribuye.

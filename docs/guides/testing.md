@@ -55,8 +55,9 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-autodraw [nota]` | No Party: calca solo las palabras con esa nota (0-100, por defecto 90); log en `no_party_autodraw.txt`. | solo debug | — |
 | `-overworld <m> -shot` | A los 3 s guarda `world_shot.png` junto al exe y cierra. `autoPause` off. No guarda la posición de BF. | solo debug | **Puede escribir progreso** (revelados, sincronizar castillos/llaves); solo se salta la posición |
 | `-shotat <s>` | Con `-shot`: segundo de la captura (por defecto 3). | solo debug | — |
-| `-walk <left\|right\|up\|down>` | Con `-shot`: a los 0,5 s BF echa a andar por código (ver nadar/trepar). | solo debug | — |
-| `-fullmap` | Con `-shot`: mapa entero a escala 1, sin HUD, marco ni BF (imágenes de `art/world_previews/`). | solo debug | — |
+| `-walk <left\|right\|up\|down>` | Con `-shot`: a los 0,5 s BF echa a andar por código (ver nadar/trepar) y escribe `world_shot_anims.txt` (animación de BF, posición, terreno y `move` en cada fotograma). | solo debug | — |
+| `-fullmap` | Con `-shot`: mapa entero a escala 1, sin HUD, marco ni BF (imágenes de `art/world_previews/`, con `tools/world_preview.py`). | solo debug | — |
+| `-explore` | Con `-shot`: a los 0,5 s entra en el modo explorar y sube la cámara (capturar el modo sin teclas). | solo debug | — |
 | `-test-key <llave>` | Con `-overworld`: da esa llave solo en esta ejecución (`OverworldData.testKeys`). | solo debug | Con `-shot`, **al cerrar llama a `resetProgress(mundo)`**: borra el progreso del mundo capturado |
 | `-overworld-editor <m> -tab <Pestaña>` | Abre esa pestaña del editor (para capturar). | solo debug | No |
 | `-select <nodo>` | Editor: deja ese nodo elegido (pestaña Nodo). | solo debug | No |

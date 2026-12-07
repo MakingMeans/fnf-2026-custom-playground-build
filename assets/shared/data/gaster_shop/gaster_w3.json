@@ -1,0 +1,38 @@
+{
+	"first": [
+		{
+			"text": "DEEPER.\nYOU KEEP GOING DEEPER.",
+			"face": "focus"
+		},
+		{
+			"text": "DOWN HERE, NOTHING\nREACHES THE LIGHT.",
+			"face": "talk"
+		},
+		{
+			"text": "EXCEPT ME, OF COURSE.",
+			"face": "goofy"
+		},
+		{
+			"text": "THOSE BRIDGES ARE OLDER\nTHAN THEY LOOK.",
+			"face": "surprised"
+		},
+		{
+			"text": "WALK SOFTLY.",
+			"face": "scary"
+		},
+		{
+			"text": "MY SHELVES ARE STILL EMPTY.\nIT WILL NOT BE LONG.",
+			"face": "talk"
+		}
+	],
+	"return": [
+		{
+			"text": "BACK FROM THE DARK?",
+			"face": "talk"
+		},
+		{
+			"text": "THE CRYSTAL CASTLE WAITS\nACROSS THE HIGH BRIDGE.",
+			"face": "focus"
+		}
+	]
+}

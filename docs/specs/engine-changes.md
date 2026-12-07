@@ -26,13 +26,13 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `backend/StageData.hx` | `vanillaSongStage()` siempre `'stage'` | — |
 | `backend/Achievements.hx` | Fuera `weekN_nomiss`, `weekend1_nomiss`, `roadkill_enthusiast` | — |
 | `backend/BaseStage.hx` | Nuevo gancho al final del update de PlayState | `updatePost(elapsed)` |
-| `backend/ClientPrefs.hx` | Acciones `dodge` y `dm_*` (teclado y mando) | claves `dodge`, `dm_up/left/down/right/shoot/bomb/focus` |
+| `backend/ClientPrefs.hx` | Acciones `dodge`, `dm_*` y `ow_explore` (teclado y mando) | claves `dodge`, `dm_up/left/down/right/shoot/bomb/focus`, `ow_explore` |
 | `backend/Controls.hx` | Pulsaciones inyectables para pruebas | `static testPresses:Array<String>` |
 | `backend/Paths.hx` | `localTrackedAssets` sin repetidos | — |
 | `backend/ui/PsychUIDropDownMenu.hx` | Registro de listas abiertas para que el clic no atraviese | `static openMenus`, `lastItemClick`, `mouseOnOpenList()` |
 | `backend/ui/PsychUIButton.hx`, `PsychUICheckBox.hx` | Ignoran el clic si cae en una lista abierta | — |
 | `objects/Character.hx` | Atlas: pide el símbolo exacto si existe | — |
-| `options/ControlsSubState.hx` | Filas Dodge y sección DANMAKU | — |
+| `options/ControlsSubState.hx` | Filas Dodge y secciones DANMAKU y OVERWORLD | — |
 | `psychlua/FunkinLua.hx` | `songLength` sin música no revienta; en debug, avisos Lua por consola | — |
 | `Main.hx` | Arranques directos por argumentos; `initDirectLaunch()`; `MusicLoops.init()` | `-song`, `-overworld`, `-overworld-editor`, `-danmaku`, `-extras`, `-codes`... |
 
@@ -110,6 +110,7 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 - `dodge`: ESPACIO / gatillos L-R del mando (Last Course, chaos, bomba de Hakurei, Blaster...).
 - `dm_up/left/down/right` (flechas + WASD), `dm_shoot` (Z, J), `dm_bomb` (X, K), `dm_focus` (SHIFT, L), con sus
   equivalentes de mando; sección DANMAKU en `ControlsSubState`.
+- `ow_explore` (C, TAB; mando Y, stick derecho): modo explorar del mapa; sección OVERWORLD en `ControlsSubState`.
 - `Controls.testPresses`: acciones que `justPressed`/`pressed` dan por pulsadas (las usa `SongTester -press`; no son
   teclas simuladas).
 

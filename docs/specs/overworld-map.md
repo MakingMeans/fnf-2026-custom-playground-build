@@ -46,6 +46,14 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 - BF se centra por lo que se ve de su dibujo (`bodyCenterX/Y`), recolocado cada fotograma.
 - Cámara: zoom 3-4, solo dentro de la ventana del marco (`VIEW_X/Y/W/H` = 307, 99, 666, 498). Si el mapa cabe en
   pantalla por un eje, se centra (`applyCameraBounds`, `cameraArea`).
+- **Modo explorar** (07/12/2026): con `ow_explore` (C o TAB; mando Y o stick derecho; se cambia en Controles,
+  sección OVERWORLD) BF se queda quieto y las flechas mueven la cámara (`EXPLORE_SPEED` = 140 px/s) sin salir de lo
+  que puede enseñar (`clampExplore`, los mismos límites de `cameraArea`). La misma tecla o BACK vuelve a BF. Sin
+  texto (petición del usuario): cuatro flechas pixeladas (blancas con contorno negro) en el centro de cada borde de la
+  vista, con vaivén; la de un lado se esconde cuando la cámara ya no puede ir hacia allí (`buildExploreArrows`,
+  `placeExploreArrows`). Solo se entra parado.
+- Las tuberías no suenan (07/12/2026, el usuario quitó su sonido); la estrella, con el de la pluma de SMW.
+- Tiendas sin `key`: se ven como las de llave (blanco → `unlock` → `open` al verse su camino).
 
 **Apertura y revelado**
 - Un nodo se abre por `unlocked`, por los `unlocks` (o `secretUnlocks`) de otro superado, por `needLevels`, por la
@@ -85,7 +93,8 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 - Decorados quietos horneados en una imagen por tramo al cargar (`bakeStillSprites`); con `bgTile` el fondo es un
   `FlxBackdrop`. `camGame.pixelPerfectRender = true`.
 - Carreteras (`road`): franja beis recortada al suelo, escalera en acantilados, puntitos o puente en el agua, según
-  `OverworldTerrain`. `style: rainbow` = Star Road.
+  `OverworldTerrain`. Sobre un puente de tablones dibujado en el terreno (`BRIDGE`, la madera de `world_kit`) no se
+  pinta nada y BF anda; solo trepa en `CLIFF` (escaleras). `style: rainbow` = Star Road.
 - Marco de SMW (`overworld_overlay`), nombre del nivel arriba con `smwWORLDS.ttf` (`????` si está cerrado), contadores
   CLEARED/SECRETS abajo con `mario2.ttf`. Sin ayudas de teclas.
 
@@ -100,7 +109,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 
 ## Cómo se prueba
 
-`-overworld <mundo> [-from <mundo> | -warp-from <mundo>] [-shot [-shotat s] [-walk dir] [-fullmap]]`,
+`-overworld <mundo> [-from <mundo> | -warp-from <mundo>] [-shot [-shotat s] [-walk dir] [-fullmap] [-explore]]`,
 `-check-worlds`, `run-world.bat`, `tests/test-world1.bat`. Capturas solo con copias `zz_` si hace falta progreso.
 Ver `docs/guides/testing.md`.
 
@@ -108,4 +117,4 @@ Ver `docs/guides/testing.md`.
 
 Resumen en `docs/history/CHANGELOG.md`. Hitos: mapa (13/09/2026), submundos/salidas/revelado (10/11), warps (12/11),
 reglas avanzadas e iris (13/11), world1 y estrellas/tuberías (14/11), llaves y tienda (15-16/11), orden por altura
-(16/11), estilo Mario's Madness y mundos 2-7 (05/12).
+(16/11), estilo Mario's Madness y mundos 2-7 (05/12), reestructuración W0-W10, mundos visitados y modo explorar (07/12).

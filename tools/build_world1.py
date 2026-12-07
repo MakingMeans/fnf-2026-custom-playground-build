@@ -33,7 +33,8 @@ Boceto (de abajo arriba):
     of Chaos); tras el castillo, la estrella al mundo 2.
   - Desde Chaos, a la izquierda y nadando hacia el norte: Endless, en un islote (su salida secreta: las
     7 esmeraldas); desde alli se sigue nadando hacia el norte, fuera de la pantalla, a otro mundo.
-  - La tuberia (se abre al derrotar el castillo) lleva al mundo de las estrellas (star_world); la estrella
+  - La tuberia gris (abierta desde el principio; hasta el 07/12/2026 la abria el castillo y llevaba a star_world)
+    lleva al mundo principal (world0); la estrella
     y la salida del norte no llevan a ningun sitio hasta que haya otros mundos.
 """
 import json
@@ -118,7 +119,7 @@ def graph():
         node('inicio', 64, LOW, 'Start', kind='empty', look=START_LOOK, unlocked=True),
         # la tuberia lleva al mundo de las estrellas (el de viajar rapido entre mundos) y solo se abre al
         # derrotar el castillo; hasta entonces se ve, pero sin camino (15/11/2026, a peticion del usuario)
-        node('tuberia', 64, 136, 'Star World', kind='warp', look=PIPE_GRAY_LOOK, world='star_world'),
+        node('tuberia', 64, 136, 'Warp Zone', kind='warp', look=PIPE_GRAY_LOOK, world='world0', unlocked=True),
         node('yararara', 136, LOW, 'YARARARA', song='yararara', look=LEVEL_MID_LOOK, unlocked=True, unlocks=['bad-day']),
         node('bad-day', X_STAIRS, LOW, 'Bad Day', song='bad-day', unlocks=['chaos']),
         # la tienda de Gaster: la abre la llave escondida en Bad Day (cae en la comoda al romperse la barra de
@@ -129,13 +130,13 @@ def graph():
         # nado al norte. Por tener salida secreta es rojo, como en SMW
         node('chaos', X_STAIRS, CROSS, 'Chaos', song='chaos', look=SECRET_LOOK, unlocks=['last-course'], secret=['endless'], secret_mode='song'),
         node('last-course', X_STAIRS, TOP, 'Last Course', song='last-course', look=LEVEL_MID_LOOK, unlocks=['castillo']),
-        dict(node('castillo', 296, TOP, 'World of Chaos', song='world-of-chaos', look=CASTLE_LOOK, unlocks=['estrella', 'tuberia']),
+        dict(node('castillo', 296, TOP, 'World of Chaos', song='world-of-chaos', look=CASTLE_LOOK, unlocks=['estrella']),
              danmaku='conch'),
         # la estrella del final lleva al mundo 2 (cuando exista, con una estrella que apunte de vuelta aqui)
         node('estrella', 376, TOP, 'To World 2', kind='warp', look=STAR_LOOK, world='world2'),
         node('endless', X_NORTH, 42, 'Endless', song='endless-us', look=LEVEL_MID_LOOK, unlocks=['salida-norte']),
         # salida fuera de la pantalla, a nado hacia el norte: lleva a otro mundo que aun no existe (BF vuelve)
-        node('salida-norte', X_NORTH, -24, 'To the North', kind='exit', look=HIDDEN_LOOK, world='world2'),
+        node('salida-norte', X_NORTH, -24, 'To the North', kind='exit', look=HIDDEN_LOOK, world='world4'),
     ]
     paths = [
         path('inicio', 'tuberia'),
@@ -476,9 +477,8 @@ MM_AUDIO = [
     ('sounds/gotolevel.ogg', 'sounds/overworld/enter.ogg'),
     ('sounds/wrong.ogg', 'sounds/overworld/wrong.ogg'),                  # no se puede (cerrado, sin destino)
     ('sounds/cancelMenu.ogg', 'sounds/overworld/back.ogg'),              # salir del mapa
-    # No se copian aqui (se ajustaron a mano el 15/11/2026 y esto los pisaria), los dos a unos -20 dB de media
-    # como el resto de efectos del mapa, con el ffmpeg de Krita:
-    # - sounds/overworld/pipe.ogg: el que puso el usuario (Opus), recortado a lo que suena, -9,5 dB, OGG Vorbis;
+    # No se copia aqui (se ajusto a mano el 15/11/2026 y esto lo pisaria), a unos -20 dB de media como el resto de
+    # efectos del mapa, con el ffmpeg de Krita (el de la tuberia, pipe.ogg, se quito el 07/12/2026: no suenan):
     # - sounds/overworld/smw_feather_get.ogg (estrella): el de owCuts del mod, +11 dB, en estereo.
     # la musica del mundo 1 ya no es la de Mario's Madness (warpzone/1.ogg): la saca tools/ports/touhou_music.py
 ]
