@@ -1,0 +1,105 @@
+"""Dibuja las piezas de SMW que pinta el juego en los caminos: puentes y escaleras (07/12/2026, a peticion del usuario).
+
+Uso:  python tools/build_road_sprites.py
+Necesita Pillow.
+
+Escribe (y copia a las builds que existan, export/*/...):
+  assets/shared/images/overworld/smw_bridge_h.png   8x16: un pilar del puente de piedra (camino en horizontal)
+  assets/shared/images/overworld/smw_bridge_v.png   14x6: dos peldanos del puente de madera (camino en vertical)
+  assets/shared/images/overworld/smw_ladder.png     14x8: un peldano de la escalera de la pared marron
+  assets/shared/images/overworld/smw_holds.png      10x8: dos agarres de la pared de piedra (izquierda y derecha)
+
+Calcadas pixel a pixel de las capturas que paso el usuario. El juego las repite a lo largo del camino
+(OverworldState.buildRoadPieces): los puentes donde no hay suelo debajo (agua, lava o aire), las escaleras en las
+paredes (la de peldanos en las marrones, los agarres en las de piedra gris). Lo transparente deja ver lo de debajo.
+El puente vertical original de SMW cortaba cada 5 peldanos con una fila negra entera; aqui se repite cada 6 filas
+(los rieles en tramos de 5 con su muesca) y vale para cualquier largo. Las filas negras enteras de los extremos las
+pone el juego.
+"""
+import os
+import shutil
+
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'assets', 'shared', 'images', 'overworld')
+
+H_COLORS = {'#': (0, 0, 0), 'L': (216, 200, 168), 'M': (168, 152, 120), 'D': (144, 128, 96)}
+H_PIECE = [  # columna 0 = el borde izquierdo de un pilar; fila 8 = la linea del camino
+    '..####..',
+    '.#LLMM#.',
+    '#LLMDMD#',
+    '#LMMDMD#',
+    '#LMMDMD#',
+    '#LMMMMD#',
+    '#LLMMMD#',
+    '#LLMMDD#',
+    '#LLMMDD#',
+    '#LMMMDD#',
+    '#L####D#',
+    '##LLLL##',
+    '#LLMMLM#',
+    '#LLDDMM#',
+    '.#MMMM#.',
+    '..####..',
+]
+
+V_COLORS = {'#': (0, 0, 0), 'L': (240, 200, 168), 'B': (120, 80, 48), 'S': (192, 152, 120)}
+V_PIECE = [  # columna 7 = la linea del camino; filas 0 y 3 = peldano, 2 y 5 = junta negra
+    '#L#BLLLLLLL#L#',
+    '#L#BSSSSSSS#L#',
+    '#L##########L#',
+    '###BLLLLLLL###',
+    '#L#BSSSSSSS#L#',
+    '#L##########L#',
+]
+
+LADDER_COLORS = {'#': (0, 0, 0), 'C': (248, 232, 176), 'T': (216, 200, 168)}
+LADDER_PIECE = [  # columna 7 = la linea del camino; filas 0-3 = el peldano, 4-7 = hueco (se ve la pared)
+    '#CT########TC#',
+    '#CTCCCCCCCCTC#',
+    '#CTTTTTTTTTTC#',
+    '#CT########TC#',
+    '#CT#......#TC#',
+    '#CT#......#TC#',
+    '#CT#......#TC#',
+    '#CT#......#TC#',
+]
+
+HOLDS_COLORS = {'#': (0, 0, 0), 'h': (200, 184, 152)}
+HOLDS_PIECE = [  # columna 5 = la linea del camino; un agarre a la izquierda (filas 0-2) y otro a la derecha (4-6)
+    '####......',
+    '#hh#......',
+    '####......',
+    '..........',
+    '......####',
+    '......#hh#',
+    '......####',
+    '..........',
+]
+
+
+def draw(rows, colors, name):
+    img = Image.new('RGBA', (len(rows[0]), len(rows)), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in colors:
+                img.putpixel((x, y), colors[ch] + (255,))
+    path = os.path.join(OUT, name + '.png')
+    img.save(path)
+    print('-> ' + os.path.relpath(path, ROOT))
+    for build in ('debug', 'release'):
+        dst = os.path.join(ROOT, 'export', build, 'windows', 'bin', 'assets', 'shared', 'images', 'overworld')
+        if os.path.isdir(dst):
+            shutil.copy2(path, os.path.join(dst, name + '.png'))
+
+
+def main():
+    draw(H_PIECE, H_COLORS, 'smw_bridge_h')
+    draw(V_PIECE, V_COLORS, 'smw_bridge_v')
+    draw(LADDER_PIECE, LADDER_COLORS, 'smw_ladder')
+    draw(HOLDS_PIECE, HOLDS_COLORS, 'smw_holds')
+
+
+if __name__ == '__main__':
+    main()

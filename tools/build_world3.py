@@ -13,9 +13,11 @@ y lo copia a las builds que existan (export/*/...).
 
 El boceto es apaisado (mapa de 448x320: la camara sigue a BF), con la paleta 'cave' de world_kit sobre el vacio. Se
 lee como el de W2: las rayas onduladas son el borde de cada superficie (debajo empieza su pared), los cuadrados de la
-pared de la izquierda son la escalera y lo rayado en cuadricula son puentes de tablones (World.bridge: su madera es
-terreno de puente en el juego, sin franja ni escalera encima, y BF anda por ellos).
+pared de la izquierda son la escalera y lo rayado en cuadricula son puentes (los pinta el juego en los caminos que van
+por el aire: el de piedra de SMW en horizontal y el de peldanos en vertical; BF anda por ellos).
   - En el centro, un pilar con la tuberia verde por la que llega BF de W2; un puente sube de el al arco (w3-1).
+  - El arco se apoya en tres pilares de la fortaleza (el de la tapa clara de W9, tal cual; correccion del usuario sobre
+    su maqueta): uno en cada esquina y otro bajo w3-1. Entre ellos, puentes.
   - El puente en arco baja por la izquierda (w3-2) hasta el bloque de abajo, de donde sale la escalera de la pared de
     la columna alta (con el castillo clasico arriba), y por la derecha (w3-3) hasta el bloque con la tienda de Gaster.
   - Arriba, otro puente de la columna del castillo a la de la derecha (w3-4), y en esta: w3-5 con la tuberia gris a
@@ -37,22 +39,29 @@ SONGS = ['tutorial1', 'tutorial2', 'tutorial3', 'tutorial4', 'tutorial5']
 
 W, H = 448, 320  # la camara ensena 320 de alto: las paredes llegan hasta abajo
 # las superficies (x0, y0, x1, y1) y lo que cae su pared
-COLUMN = (24, 20, 92, 70)        # la columna del castillo clasico (su pared baja hasta el bloque de abajo)
+COLUMN = (24, 20, 95, 70)        # la columna del castillo clasico (su pared baja hasta el bloque de abajo)
 BLOCK = (12, 196, 136, 252)      # el bloque de abajo a la izquierda: aqui llega BF
 PILLAR = (150, 146, 206, 200)    # el pilar del centro, con la tuberia gris
-SHOP_BLOCK = (262, 204, 322, 256)  # el bloque de la tienda
-RIGHT = (344, 18, 470, 352)      # la columna de la derecha (sigue fuera del mapa por la derecha y por abajo)
+SHOP_BLOCK = (258, 204, 318, 256)  # el bloque de la tienda
+RIGHT = (345, 18, 470, 352)      # la columna de la derecha (sigue fuera del mapa por la derecha y por abajo)
 
 X_STAIRS = 52                    # la escalera de la columna y el castillo clasico
-X_ARCH_L, X_ARCH_R = 120, 292    # las dos patas del puente en arco
+X_ARCH_L, X_ARCH_R = 120, 288    # las dos patas del puente en arco (con un pilar de la fortaleza en cada esquina)
 Y_ARCH = 100                     # su lado de arriba
-X_PILLAR = 178                   # el pilar del centro (w3-2 encima, en el arco)
+X_PILLAR = 176                   # el pilar del centro (w3-1 encima, en otro pilar de la fortaleza)
+# los pilares de la fortaleza del arco: tapas de 32 px centradas en las esquinas y en w3-1; entre tapa y tapa, el puente
+# de piedra justo de pilares enteros (de x = 8n a x = 8m + 7: cada tapa empieza en un multiplo de 8)
+TOWER = ('mm_fortress', 'tower_glow_tall')
+TOWER_CAP = 32                   # filas de la tapa (lo de debajo es la columna)
+TOWER_ROW = 40                   # una fila de la columna, que se repite hasta el fondo del mapa
+# la columna, con su gris de siempre (el usuario la prefiere asi, no a juego con W3) pero un punto mas azul: el juego
+# la toma por aire (OverworldTerrain.BACKDROP_COLORS) y los puentes pasan por encima, no una escalera
+TOWER_SHAFT = (88, 88, 89)
 Y_TOP = 46                       # el puente de arriba, el castillo clasico y w3-5
 X_RIGHT = 388                    # la columna de la derecha
 # la tuberia gris, a la derecha de w3-5 (un nodo a menos de 32 px del borde agranda el mapa hasta el siguiente
 # multiplo del fondo: OverworldState.tiledMapSize)
 X_PIPE_GRAY = 416
-R = 16                           # radio de las curvas del arco
 
 
 def song(i):
@@ -61,17 +70,6 @@ def song(i):
 
 def title(i):
     return 'Tutorial %d' % (i % len(SONGS) + 1)
-
-
-def arc(cx, cy, dx, dy, r=R, steps=8):
-    """Esquina redondeada en (cx, cy): se llega en vertical desde abajo (dy = 1) y se sale en horizontal hacia `dx`
-    (o al reves, con la lista dada la vuelta). Devuelve los puntos del arco, en orden."""
-    pts = []
-    for i in range(steps + 1):
-        a = math.pi / 2 * i / steps
-        # centro del arco en (cx + dx*r, cy + dy*r)
-        pts.append([round(cx + dx * r - dx * r * math.cos(a), 2), round(cy + dy * r - dy * r * math.sin(a), 2)])
-    return pts
 
 
 def rounded(points, r=6, steps=4):
@@ -90,6 +88,30 @@ def rounded(points, r=6, steps=4):
     return out
 
 
+def tower_pillar(w, cx, cy):
+    """Un pilar de la fortaleza (el de la tapa clara de W9, eleccion del usuario) pintado en el terreno con la tapa
+    centrada en (cx, cy): la tapa es suelo (camino beis encima) y va sobre todo; la columna baja por detras de lo que ya
+    hay pintado hasta el fondo del mapa."""
+    frame = k.prop_frame(*TOWER)
+    x0, y0 = cx - frame.width // 2, cy - TOWER_CAP // 2
+    for y in range(max(0, y0), w.H):
+        ty = y - y0
+        row = ty if ty < frame.height - 12 else TOWER_ROW
+        for tx in range(frame.width):
+            r, g, b, a = frame.getpixel((tx, row))
+            x = x0 + tx
+            if a < 128 or not 0 <= x < w.W:
+                continue
+            if (r, g, b) == (88, 88, 88):  # el gris de la columna
+                (r, g, b) = TOWER_SHAFT
+            if ty >= TOWER_CAP and w.canvas[y, x, 3] > 0:
+                continue  # por detras de las islas
+            w.setpx(x, y, (r, g, b))
+            w.blocked[y, x] = True
+        if ty < TOWER_CAP:
+            w.ground[y, max(0, x0):x0 + frame.width] = True
+
+
 def build():
     bg = k.flat_bg((8, 8, 16), 'cave_dark', specks=[(24, 24, 40), (40, 40, 64)])
     w = k.World('world3', W, H, 'cave', 'World 3', 'overworld/world3', bg, bg_fps=0, start='tuberia-w2')
@@ -99,35 +121,33 @@ def build():
     w.layer(w.land(w.rect(*PILLAR, 8)), 130, seed=3)
     w.layer(w.land(w.rect(*SHOP_BLOCK, 8)), 80, seed=4)
     w.layer(w.land(w.rect(*RIGHT, 10)), 0, seed=5)
+    # los pilares de la fortaleza en el arco (correccion del usuario sobre su maqueta: mejor que curvas de tablones)
+    for x in (X_ARCH_L, X_PILLAR, X_ARCH_R):
+        tower_pillar(w, x, Y_ARCH)
 
-    # los puentes (las mismas lineas que sus caminos)
-    arch_left = [[X_ARCH_L, BLOCK[1] + 4], [X_ARCH_L, Y_ARCH + R]] + arc(X_ARCH_L, Y_ARCH, 1, 1)[1:]
-    arch_top = [[X_ARCH_L + R, Y_ARCH], [X_ARCH_R - R, Y_ARCH]]
-    arch_right = arc(X_ARCH_R, Y_ARCH, -1, 1)[::-1][1:] + [[X_ARCH_R, SHOP_BLOCK[1] + 4]]
-    w.bridge(arch_left + arch_top + arch_right)
-    w.bridge([[X_PILLAR, Y_ARCH], [X_PILLAR, PILLAR[1] + 4]], seed=8)
-    w.bridge([[COLUMN[2] - 3, Y_TOP], [RIGHT[0] + 3, Y_TOP]], seed=9)
+    # los puentes los pinta el juego en los caminos que van por el aire (07/12/2026): el de piedra de SMW en los tramos
+    # horizontales y el de peldanos en los verticales; se revelan con el camino. En el arco van de pilar a pilar
 
     # BF llega de W2 por la tuberia verde del pilar del centro (07/12/2026, correccion del usuario: la gris va arriba a
     # la derecha, junto a w3-5)
     w.node('tuberia-w2', X_PILLAR, 178, 'To World 2', kind='warp', look=w1.PIPE_LOOK, world='world2', unlocked=True)
     w.node('w3-1', X_PILLAR, Y_ARCH, title(0), song=song(0), look=k.LEVEL_MID, unlocked=True, unlocks=['w3-2', 'w3-3'])
-    w.node('w3-2', X_ARCH_L, 168, title(1), song=song(1), unlocks=['castillo'])
-    w.node('w3-3', X_ARCH_R, 150, title(2), song=song(2), unlocks=['tienda'])
+    w.node('w3-2', X_ARCH_L, 168, title(1), song=song(1), look=k.LEVEL_MID, unlocks=['castillo'])
+    w.node('w3-3', X_ARCH_R, 150, title(2), song=song(2), look=k.LEVEL_MID, unlocks=['tienda'])
     w.node('tienda', X_ARCH_R, 234, "Gaster's Shop", kind='shop', look=dict(w1.SHOP_LOOK))
     w.nodes[-1]['shop'] = 'gaster_w3'
     w.node('castillo', X_STAIRS, Y_TOP, 'Cave Castle', song=song(3), look=k.CLASSIC_CASTLE, unlocks=['w3-4'])
-    w.node('w3-4', 218, Y_TOP, title(4), song=song(4), unlocks=['w3-5'])
+    w.node('w3-4', 218, Y_TOP, title(4), song=song(4), look=k.LEVEL_MID, unlocks=['w3-5'])
     w.node('w3-5', X_RIGHT, Y_TOP, title(0), song=song(0), look=k.LEVEL_MID, unlocks=['castillo-final'])
     w.node('tuberia', X_PIPE_GRAY, Y_TOP, 'Warp Zone', kind='warp', look=k.PIPE_GRAY, world='world0', unlocked=True)
     w.node('castillo-final', X_RIGHT, 140, 'Crystal Castle', song=song(1), look=k.smw_castle(3, 'l'), danmaku='crystal',
            unlocks=['tuberia-verde'])
     w.node('tuberia-verde', X_RIGHT, 236, 'To World 8', kind='warp', look=w1.PIPE_LOOK, world='world8')
 
-    # el arco (por puentes; la madera es terreno de puente en el juego: BF anda y no se pinta nada encima)
+    # el arco (por puentes; BF anda por ellos)
     w.path('tuberia-w2', 'w3-1')
-    w.path('w3-1', 'w3-2', list(reversed(arc(X_ARCH_L, Y_ARCH, 1, 1)))[:-1] + [[X_ARCH_L, Y_ARCH + R]])
-    w.path('w3-1', 'w3-3', arc(X_ARCH_R, Y_ARCH, -1, 1)[::-1])
+    w.path('w3-1', 'w3-2', [[X_ARCH_L, Y_ARCH]])
+    w.path('w3-1', 'w3-3', [[X_ARCH_R, Y_ARCH]])
     w.path('w3-3', 'tienda')
     # de la pata izquierda, por el bloque de abajo, a la escalera de la pared de la columna (el juego la pinta sola y
     # BF trepa) hasta el castillo clasico; luego el puente de arriba

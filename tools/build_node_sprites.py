@@ -70,13 +70,32 @@ def write_atlas(name, frames):
 # cartel de numero al lado, y el de Bowser es un decorado de 5x4 tiles con el cartel BOWSER encima. Se componen en un
 # solo fotograma. El punto donde se pone BF (el nodo) no es el centro del dibujo: va en OverworldState.NODE_ANCHORS.
 SIGN_TILES = {1: 72, 2: 82, 3: 83, 4: 73, 5: 74, 6: 84, 7: 85}
+# SMW no trae carteles del 8 ni del 9 (07/12/2026, mundos 8 y 9): se dibujan sobre el del 3 con el mismo trazo (cifras de
+# 8x7 en las columnas 4-11 y filas 4-10 del tile, en el negro del cartel)
+DRAWN_DIGITS = {
+    8: ['.XXXXXX.', 'XXX..XXX', 'XXX..XXX', '.XXXXXX.', 'XXX..XXX', 'XXX..XXX', '.XXXXXX.'],
+    9: ['.XXXXXX.', 'XXX..XXX', 'XXX..XXX', '.XXXXXXX', '.....XXX', '.....XXX', '.XXXXXX.'],
+}
+SIGN_NUMBERS = sorted(SIGN_TILES) + sorted(DRAWN_DIGITS)
+
+
+def sign_tile(tiles, sign):
+    if sign in SIGN_TILES:
+        return tiles[SIGN_TILES[sign]]
+    img = tiles[SIGN_TILES[3]].copy()
+    px = img.load()
+    ink, board = px[4, 4], px[4, 3]  # el negro de la cifra y el blanco del cartel
+    for row, line in enumerate(DRAWN_DIGITS[sign]):
+        for col, ch in enumerate(line):
+            px[4 + col, 4 + row] = ink if ch == 'X' else board
+    return img
 TOWER_W, SIGN_GAP = 16, 2
 CASTLE_W, CASTLE_H = 16 * 2 + SIGN_GAP * 2 + TOWER_W, 32     # cartel | hueco | torre | hueco | cartel (52x32)
 TOWER_X = 16 + SIGN_GAP                                         # la torre siempre en el centro: x 18..34
 
 
 def koopa_castle(tiles, sign=None, left=False, dead=False):
-    """Torre de castillo de SMW (tiles 23 + 41; derrumbada = 49) con el cartel `sign` (1..7) a la derecha o a la
+    """Torre de castillo de SMW (tiles 23 + 41; derrumbada = 49) con el cartel `sign` (1..9) a la derecha o a la
     izquierda. El cartel va con su parte de arriba a la altura de la del tile de las almenas (8 px por encima de lo
     que se ve de la torre), como en el mapa de SMW."""
     img = Image.new('RGBA', (CASTLE_W, CASTLE_H), (0, 0, 0, 0))
@@ -86,7 +105,7 @@ def koopa_castle(tiles, sign=None, left=False, dead=False):
         img.alpha_composite(tiles[23], (TOWER_X, 0))
         img.alpha_composite(tiles[41], (TOWER_X, 16))
     if sign is not None:
-        img.alpha_composite(tiles[SIGN_TILES[sign]], (0 if left else TOWER_X + TOWER_W + SIGN_GAP, 0))
+        img.alpha_composite(sign_tile(tiles, sign), (0 if left else TOWER_X + TOWER_W + SIGN_GAP, 0))
     return img
 
 
@@ -163,13 +182,13 @@ def bowser_frames():
 
 def build_castles(tiles):
     frames = [('plain0000', koopa_castle(tiles)), ('dead_plain0000', koopa_castle(tiles, dead=True))]
-    for n in sorted(SIGN_TILES):
+    for n in SIGN_NUMBERS:
         frames.append(('r%d0000' % n, koopa_castle(tiles, n)))
         frames.append(('l%d0000' % n, koopa_castle(tiles, n, left=True)))
         frames.append(('dead_r%d0000' % n, koopa_castle(tiles, n, dead=True)))
         frames.append(('dead_l%d0000' % n, koopa_castle(tiles, n, left=True, dead=True)))
     write_atlas('smw_castle', frames)
-    print('-> overworld/nodes/smw_castle (plain, r1..r7, l1..l7 y sus dead_*)')
+    print('-> overworld/nodes/smw_castle (plain, r1..r9, l1..l9 y sus dead_*)')
     signed, plain = bowser_frames()
     frames = [('idle%04d' % i, img) for i, img in enumerate(signed)] + [('nosign%04d' % i, img) for i, img in enumerate(plain)]
     write_atlas('smw_bowser_castle', frames)

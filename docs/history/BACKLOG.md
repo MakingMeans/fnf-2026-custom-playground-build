@@ -17,9 +17,14 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - Del editor, de tandas antiguas: rectángulo de selección, arrastrar grupos, SHIFT en modo L, L como interruptor, ESC
   con cambios sin guardar. Del juego: iris, R dos veces, música.
 
-- Reestructuración de mundos (07/12/2026): W0, W1, W2 y W3 hechos, sin probar; el bosque ya es `world4`. Siguen
-  W4 a W9 en orden, uno a uno. Jefes de danmaku sin castillo: metronome, amp, drum, maestro. Faltan carteles
-  8 y 9 en `smw_castle` (para W8 y W9).
+- Reestructuración de mundos (07/12/2026): W0 a W9 hechos, sin probar (W4-W9 hechos de noche, sin él). Lo que
+  decidí yo y él tiene que revisar: en W5-W7 dónde van la tubería gris y la salida (el mod no las tiene); W5 sin jefe
+  (8 jefes para 9 castillos); metronome adaptado a W6 (Star Metronome, campo de estrellas); en W8 la gris junto a la
+  verde de llegada; en W9 la columna de la tienda solo se alcanza por la gris; los palacios del "!" son niveles
+  normales; W7 sin el Bowser volador ni los rayos del mod. Puentes de SMW: el arco de W3 se apoya en pilares de la
+  fortaleza (esquinas y w3-1); orillas de W3 y W8 movidas para que los pilares no se corten;
+  escalera de peldaños en paredes marrones y agarres en las de piedra (lo decide el color). Él irá mundo por mundo
+  con sus ajustes.
 
 ## Por decidir (él)
 

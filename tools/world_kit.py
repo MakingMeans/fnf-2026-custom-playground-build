@@ -28,8 +28,6 @@ MUSIC_DIR = os.path.join(ROOT, 'assets', 'shared', 'music', 'overworld')
 T = 8
 BLACK = w1.BLACK
 ROAD = (248, 232, 176)
-# la madera de los puentes de tablones (World.bridge): marrones rojizos que el juego toma por acantilado
-WOOD_HI, WOOD_LIGHT, WOOD_ALT, WOOD_MID, WOOD_DARK = (232, 168, 104), (208, 136, 72), (196, 124, 64), (176, 104, 48), (120, 72, 32)
 
 # suelo, sus dos bandas de costa (dark junto al borde negro, mid despues), motitas, acantilado y su sombra, espuma
 PALETTES = {
@@ -132,6 +130,11 @@ class World:
         self.blocked = np.zeros((h, w), bool)
         self.foot = np.zeros((h, w), bool)
         self.decor = []  # (atlas, nombre, x, y, flip)
+        # sprites ya hechos (entradas de 'sprites' del JSON) que van despues de los decorados, y archivos que copiar
+        # tal cual a images/ (origen, destino relativo a images/): p. ej. las nubes animadas de un mundo de Mario's
+        # Madness, delante de BF (build_mm_worlds.py)
+        self.extra_sprites = []
+        self.extra_files = []
         self.nodes, self.paths = [], []
 
     # ---------------------------------------------------------------------- formas
@@ -140,6 +143,20 @@ class World:
         hx, hy = (x1 - x0) / 2 - r, (y1 - y0) / 2 - r
         qx, qy = np.abs(self.xx - cx) - hx, np.abs(self.yy - cy) - hy
         return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - r
+
+    def trapezoid(self, y0, y1, left0, right0, left1, right1):
+        """Una forma que se estrecha (o ensancha) de arriba abajo: en y0 va de left0 a right0 y en y1 de left1 a right1,
+        en linea recta. Devuelve su distancia con signo (como rect), para land()."""
+        from scipy import ndimage
+        t = np.clip((self.yy - y0) / max(1, y1 - y0), 0, 1)
+        inside = (self.yy >= y0) & (self.yy <= y1) & (self.xx >= left0 + (left1 - left0) * t) & (self.xx <= right0 + (right1 - right0) * t)
+        return ndimage.distance_transform_edt(~inside) - ndimage.distance_transform_edt(inside)
+
+    def capsule(self, x0, y0, x1, y1, r):
+        """Una franja de ancho 2r de (x0, y0) a (x1, y1), con las puntas redondas (una rampa en diagonal), para land()."""
+        dx, dy = x1 - x0, y1 - y0
+        t = np.clip(((self.xx - x0) * dx + (self.yy - y0) * dy) / max(1e-6, dx * dx + dy * dy), 0, 1)
+        return np.hypot(self.xx - (x0 + t * dx), self.yy - (y0 + t * dy)) - r
 
     def land(self, *sdfs, scallop=1.2, period=7.0):
         d = np.minimum.reduce(sdfs)
@@ -214,83 +231,6 @@ class World:
         for y, x in zip(*np.nonzero(inside)):
             self.setpx(x, y, {1: BLACK, 2: colors[0]}.get(dist[y, x], colors[1]))
         self.blocked[inside] = True
-
-    def bridge(self, points, half=7, seed=7):
-        """Un puente de tablones de madera a lo largo de una linea quebrada (con curvas, si los puntos las siguen): una
-        tarima maciza (tablones de 4 px de traves con juntas marron oscuro, no negras: con rayas negras parecia una
-        escalera), las puntas desiguales con su clavo, una viga a cada lado con postes cada 16 px, contorno negro y, a
-        la derecha, su sombra sobre la pared. Se pinta pixel a pixel segun la distancia a la linea, asi las curvas
-        salen limpias (los tablones se abren en abanico). La madera (WOOD_*) es un terreno propio en el juego
-        (OverworldTerrain.BRIDGE): los caminos normales pasan por encima sin franja ni escalera y BF anda."""
-        from scipy.spatial import cKDTree
-        pts = [np.array(p, float) for p in points]
-        samples, tangents, lengths = [], [], []
-        run = 0.0
-        for a, b in zip(pts, pts[1:]):
-            d = b - a
-            length = float(np.hypot(*d))
-            if length < 1e-6:
-                continue
-            t = d / length
-            n = max(1, int(length * 4))
-            for i in range(n):
-                samples.append(a + d * i / n)
-                tangents.append(t)
-                lengths.append(run + length * i / n)
-            run += length
-        samples.append(pts[-1])
-        tangents.append(tangents[-1])
-        lengths.append(run)
-        samples, tangents, lengths = np.array(samples), np.array(tangents), np.array(lengths)
-        tree = cKDTree(samples)
-        reach = half + 3
-        shadow = 3
-        x0, y0 = np.floor(samples.min(axis=0) - reach - shadow - 1).astype(int)
-        x1, y1 = np.ceil(samples.max(axis=0) + reach + shadow + 1).astype(int)
-        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(self.W, x1), min(self.H, y1)
-        gy, gx = np.mgrid[y0:y1, x0:x1]
-        centers = np.stack([gx.ravel() + 0.5, gy.ravel() + 0.5], axis=1)
-        _, idx = tree.query(centers)
-        rel = centers - samples[idx]
-        t = tangents[idx]
-        along = rel[:, 0] * t[:, 0] + rel[:, 1] * t[:, 1]
-        side = rel[:, 0] * -t[:, 1] + rel[:, 1] * t[:, 0]  # distancia con signo (izquierda negativa)
-        s = lengths[idx] + along
-        rng = np.random.default_rng(seed)
-        ends = rng.integers(0, 2, size=(int(run // 4) + 2, 2))
-        for (cx, cy), d, sl, dx in zip(centers, side, s, rel[:, 0]):
-            if sl < -0.5 or sl > run + 0.5:
-                continue
-            ad = abs(d)
-            x, y = int(cx), int(cy)
-            if ad > reach:
-                # la sombra del puente sobre la pared (a la derecha)
-                if ad <= reach + shadow and dx > 0 and self.cliffs[y, x]:
-                    self.setpx(x, y, self.pal['cliff_shade'])
-                continue
-            si = int(max(0.0, sl))
-            plank = si // 4
-            row = si % 4
-            post = si % 16 < 3 or sl > run - 3
-            if ad > half + 2:
-                color = BLACK
-            elif ad > half + 1:
-                color = WOOD_MID if post else WOOD_DARK  # la viga, por fuera
-            elif ad > half:
-                color = WOOD_HI if post else WOOD_MID  # la viga, por dentro (los postes, claros)
-            elif (d < 0 and ad > half - ends[plank][0]) or (d > 0 and ad > half - ends[plank][1]):
-                color = WOOD_DARK  # punta de tablon mas corta: se ve la viga de debajo
-            elif row == 3:
-                color = WOOD_DARK  # junta entre tablones
-            elif row == 0:
-                color = WOOD_HI
-            elif row == 2:
-                color = WOOD_MID
-            elif ad > half - 2 and ad <= half - 1:
-                color = WOOD_DARK  # clavo
-            else:
-                color = WOOD_LIGHT if plank % 2 == 0 else WOOD_ALT
-            self.setpx(x, y, color)
 
     # ---------------------------------------------------------------------- grafo
     def node(self, node_id, x, y, name, kind='level', song='', look=None, unlocked=False, unlocks=None, world='',
@@ -434,6 +374,7 @@ class World:
                     'flipY': False, 'scale': 1, 'alpha': 1, 'front': False} for x, y, n in tiles]
         sprites += [{'image': 'overworld/props/' + atlas, 'anim': n, 'fps': 0, 'x': x, 'y': y, 'flipX': flip, 'flipY': False,
                      'scale': 1, 'alpha': 1, 'front': False} for atlas, n, x, y, flip in self.decor]
+        sprites += self.extra_sprites
         world = {
             'displayName': self.display,
             'bg': self.bg, 'bgAnim': 'idle', 'bgFps': self.bg_fps, 'bgTile': True,
@@ -444,6 +385,10 @@ class World:
         if os.path.isdir(own_dir):
             shutil.rmtree(own_dir)
         w1.write_atlas('tiles', sorted(own.items()), folder=own_dir)
+        for src, dst in self.extra_files:
+            out = os.path.join(IMAGES, *dst.split('/'))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            shutil.copyfile(src, out)
         music = os.path.join(MUSIC_DIR, self.name + '.ogg')
         if music_src and not os.path.exists(music):  # provisional; no pisa una que ya este (p. ej. de Touhou)
             os.makedirs(MUSIC_DIR, exist_ok=True)
@@ -467,6 +412,10 @@ class World:
             for ext in ('.png', '.xml'):
                 bg = os.path.join(IMAGES, *self.bg.split('/')) + ext
                 shutil.copyfile(bg, os.path.join(build, 'images', *self.bg.split('/')) + ext)
+            for _, dst in self.extra_files:
+                out = os.path.join(build, 'images', *dst.split('/'))
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                shutil.copyfile(os.path.join(IMAGES, *dst.split('/')), out)
             if os.path.exists(music):
                 os.makedirs(os.path.join(build, 'music', 'overworld'), exist_ok=True)
                 shutil.copyfile(music, os.path.join(build, 'music', 'overworld', self.name + '.ogg'))

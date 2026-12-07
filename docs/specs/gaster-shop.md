@@ -1,12 +1,13 @@
 # Tienda de Gaster, llaves y EXP
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 05/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 07/12/2026
 > Detalle largo: `docs/OVERWORLD.md`, secciones "Puertas con llave y tiendas" y "EXP"
 
 Las canciones dan **llaves** que abren caminos del mapa, y superar niveles da **EXP**, la moneda de las tiendas. La
-tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés). Hay tres: la del mundo 1
-(`gaster_w1`, con llave), la de W2 (`gaster_w2`) y la de W3 (`gaster_w3`); las dos últimas las abre superar el nivel
-anterior. En el mapa todas son el vacío de Gaster (`overworld/gb_void`, encima de todo): en los generadores, la zona
+tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés). Hay seis: la del mundo 1
+(`gaster_w1`, con llave) y las de W2, W3, W4, W8 y W9 (`gaster_w2`...`gaster_w9`), que abre superar el nivel
+anterior (la de W9 está en una columna a la que solo se llega por la tubería gris, desde W0). W5-W7 (copias de
+Mario's Madness) no tienen. En el mapa todas son el vacío de Gaster (`overworld/gb_void`, encima de todo): en los generadores, la zona
 del vacío queda sin decorados (si no, asoman por delante). La charca con matorral bajo la de W1 es solo de W1. Todavía no venden nada:
 enseñan la EXP y hablan.
 
@@ -73,3 +74,4 @@ ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin s
 | 05/12/2026 | Entrada y salida de la tienda al estilo Mario's Madness |
 | 07/12/2026 | Tienda de W2 (`gaster_w2`); las tiendas sin llave se abren con su animación |
 | 07/12/2026 | Tienda de W3 (`gaster_w3`) |
+| 07/12/2026 | Tiendas de W4, W8 y W9 (`gaster_w4`, `gaster_w8`, `gaster_w9`) |

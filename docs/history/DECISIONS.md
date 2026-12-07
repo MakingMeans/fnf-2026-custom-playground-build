@@ -29,7 +29,16 @@ Lo que el usuario decidió expresamente. Antes de cambiar algo de esta lista, pr
 | El castillo final de cada mundo es la torre de SMW con el cartel del número; los demás, el castillo clásico gris (`overworld/castle`) | 07/12/2026 |
 | En los bocetos, lo rayado en morado son paredes de acantilado (el soporte de una superficie), no suelo; ser fiel al boceto y creativo solo en la decoración | 07/12/2026 |
 | Modo explorar en el mapa con una tecla configurable (`ow_explore`) | 07/12/2026 |
-| Un puente es un puente (tablones de madera), no la escalera que el juego pinta sola sobre agua o paredes; en los bocetos, los cuadrados en una subida son la escalera (sin rocas al lado) | 07/12/2026 |
+| Un puente es un puente, no la escalera que el juego pinta sola sobre agua o paredes; en los bocetos, los cuadrados en una subida son la escalera (sin rocas al lado) | 07/12/2026 |
+| Los puentes son los originales de SMW: el de piedra en horizontal y el de peldaños en vertical (sus capturas); como los caminos, no se ven hasta abrirse, y solo hasta donde se abrió | 07/12/2026 |
+| Las estructuras de los nodos (tuberías, castillos, casas, palacios) suben hasta que su base queda a los pies de BF; BF no se mueve; los puntos de nivel se quedan igual | 07/12/2026 |
+| ENTER en un nodo que no es un nivel no suena (ni el sonido de error) | 07/12/2026 |
+| Escaleras: las de SMW de sus capturas (largueros y peldaños; agarres en la pared de piedra), no la dibujada | 07/12/2026 |
+| Puentes sin cortes: ni troncos cortados en el horizontal ni filas negras en el vertical; se puede cambiar la distancia entre orillas para que encajen. Sobre los puentes, niveles pequeños | 07/12/2026 |
+| Las estructuras llevan también la plataforma redonda del camino, del tamaño de la de un nivel (algo mayor y más arriba, que asome alrededor de su base; opción B de su maqueta), no una que las rodee enteras | 07/12/2026 |
+| Escaleras simétricas: el mismo hueco arriba y abajo | 07/12/2026 |
+| El arco de W3 va sobre pilares de la fortaleza (el de tapa clara de W9, con su gris original, no a juego con W3) en las esquinas y bajo w3-1, no con curvas de tablones | 07/12/2026 |
+| El vacío de la tienda de Gaster siempre se ve debajo de BF | 07/12/2026 |
 | En W0 el camino no puede quedar pegado al borde de la meseta: se alarga la meseta | 07/12/2026 |
 | Las tuberías del mapa no suenan | 07/12/2026 |
 | Modo explorar sin texto: cuatro flechas en los bordes | 07/12/2026 |
@@ -38,6 +47,7 @@ Lo que el usuario decidió expresamente. Antes de cambiar algo de esta lista, pr
 | BF trepa por las escaleras y anda por los puentes | 07/12/2026 |
 | Los caminos sobre suelo pueden ir en curva cuando el boceto los dibuja así (no siempre rectos) | 07/12/2026 |
 | W2-W9 con niveles de prueba de 3 s; tiendas de Gaster abiertas al superar el nivel anterior hasta definir su método | 07/12/2026 |
+| W4 (su revisión con tachones morados): el anillo del lago en curva, no en cuadrado; el cruce sin círculo; el nivel del islote de abajo es la tienda de Gaster; la tubería de arriba es la gris | 07/12/2026 |
 | world1: diseño A (isla de Mario's Madness), elegido entre cuatro variantes | 14/11/2026 |
 | world1 lo edita él: no regenerarlo con el script | 16/11/2026 |
 | Sin puerta en world1: la llave de Bad Day abre el camino a la tienda (vacío GB) | 16/11/2026 |

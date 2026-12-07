@@ -1,11 +1,11 @@
 {
-	"name": "Frost Metronome",
-	"title": "The Tempo That Freezes",
-	"castle": "Castle 3",
-	"place": "Frozen Keep",
+	"name": "Star Metronome",
+	"title": "The Tempo of the Night Sky",
+	"castle": "World 6",
+	"place": "Rainbow Bridges",
 	"music": "danmaku/metronome",
 	"musicTitle": "Crystallized Silver (Touhou 7: Perfect Cherry Blossom)",
-	"field": "snow",
+	"field": "stars",
 	"color": "#78C8FF",
 	"shade": 0.15,
 	"waves": [

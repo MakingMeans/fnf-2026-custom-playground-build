@@ -801,7 +801,9 @@ class OverworldEditorState extends MusicBeatState implements PsychUIEventHandler
 			// vista previa de la carretera o de los puntitos del camino
 			if (pth.road)
 			{
-				for (piece in OverworldState.buildRoadPieces(pth, nodeA, nodeB, null, roadTerrain()))
+				var ends:Array<Bool> = [OverworldState.nodeOnBridgeH(worldFile, nodeA, roadTerrain()),
+					OverworldState.nodeOnBridgeH(worldFile, nodeB, roadTerrain())];
+				for (piece in OverworldState.buildRoadPieces(pth, nodeA, nodeB, null, roadTerrain(), ends))
 				{
 					piece.alpha = 0.8;
 					dotsGroup.add(piece);

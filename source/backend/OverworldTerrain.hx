@@ -11,8 +11,9 @@ import openfl.geom.Point;
  * aire: transparente o azul). El contorno negro es la raya entre dos cosas y cuenta como lo de al lado.
  *
  * Las carreteras lo usan para ponerse solas: franja beis sobre el suelo, escalera sobre el acantilado y,
- * sobre el agua, puntitos (a nado) o un puente. Sobre un puente de tablones dibujado en el terreno (BRIDGE, la madera
- * de tools/world_kit.py) no ponen nada. BF anda, trepa o nada segun lo que pisa (en los puentes, anda).
+ * sobre el agua, la lava o el aire, puntitos (a nado) o un puente de SMW (OverworldState.buildRoadPieces). Sobre un
+ * puente de tablones pintado en el terreno (BRIDGE, mapas viejos) no ponen nada. BF anda, trepa o nada segun lo que
+ * pisa (en los puentes, anda).
  */
 class OverworldTerrain
 {
@@ -117,8 +118,15 @@ class OverworldTerrain
 		0x60788F, 0x304860, 0x486078, 0x88A0B0, // fortaleza: suelo, bandas y motitas
 		0xD88868, 0xB86848, 0x984828, // mundo principal (hub de Mario's Madness): suelo rojizo y sus marcas
 	];
-	/** La madera de los puentes de tablones (tools/world_kit.py, WOOD_*): si se cambia alli, hay que cambiarla aqui. */
+	/** La madera de los puentes de tablones que pintaba tools/world_kit.py (ya no lo usa ningun mundo; se queda por si
+	 * un mapa viejo o uno pintado a mano la lleva). */
 	static final BRIDGE_COLORS:Array<Int> = [0xE8A868, 0xD08848, 0xC47C40, 0xB06830, 0x784820];
+	/**
+	 * Columnas de fondo pintadas en el terreno que no se pisan: se ven como pared pero cuentan como aire, para que un
+	 * camino que pasa por delante lleve puente y no escalera (los pilares de la fortaleza del arco de W3,
+	 * tools/build_world3.py: el gris de su columna, un punto mas azul; el gris tal cual seria suelo).
+	 */
+	static final BACKDROP_COLORS:Array<Int> = [0x585859];
 	static final CLIFF_COLORS:Array<Int> = [
 		0xA088C8, 0x8870B8, // nieve
 		0x586880, 0x405068, // cueva
@@ -132,6 +140,7 @@ class OverworldTerrain
 		var a:Int = (argb >>> 24) & 0xFF;
 		if (a < 0x80) return NONE;
 		var rgb:Int = argb & 0xFFFFFF;
+		if (BACKDROP_COLORS.contains(rgb)) return NONE;
 		if (BRIDGE_COLORS.contains(rgb)) return BRIDGE;
 		if (CLIFF_COLORS.contains(rgb)) return CLIFF;
 		if (GROUND_COLORS.contains(rgb)) return GROUND;
@@ -180,6 +189,32 @@ class OverworldTerrain
 			start = end + 1;
 		}
 		return kinds;
+	}
+
+	/**
+	 * La pared que cruzan estos puntos es de piedra gris (o fria: cueva, fortaleza, ceniza, nieve) y no marron (tierra,
+	 * desierto, bosque): se mira el color de lo que es acantilado bajo ellos (y a 4 px a cada lado). En la de piedra la
+	 * escalera son agarres; en la marron, largueros y peldanos (07/12/2026).
+	 */
+	public function isStoneCliff(points:Array<Array<Float>>):Bool
+	{
+		if (bitmap == null) return false;
+		var warm:Int = 0;
+		var cold:Int = 0;
+		for (p in points)
+			for (dx in [-4, 0, 4])
+			{
+				var px:Int = Math.floor(p[0] + dx) - left;
+				var py:Int = Math.floor(p[1]) - top;
+				if (px < 0 || py < 0 || px >= width || py >= height) continue;
+				var argb:Int = bitmap.getPixel32(px, py);
+				if (classify(argb) != CLIFF) continue;
+				var r:Int = (argb >> 16) & 0xFF;
+				var b:Int = argb & 0xFF;
+				if (r - b >= 24) warm++;
+				else cold++;
+			}
+		return cold > warm;
 	}
 
 	public function destroy()

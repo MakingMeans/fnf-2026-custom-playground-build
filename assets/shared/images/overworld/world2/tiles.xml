@@ -534,21 +534,4 @@
 	<SubTexture name="t0531" x="24" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
 	<SubTexture name="t0532" x="32" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
 	<SubTexture name="t0533" x="40" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0534" x="48" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0535" x="56" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0536" x="64" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0537" x="72" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0538" x="80" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0539" x="88" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0540" x="96" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0541" x="104" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0542" x="112" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0543" x="120" y="264" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0544" x="0" y="272" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0545" x="8" y="272" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0546" x="16" y="272" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0547" x="24" y="272" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0548" x="32" y="272" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0549" x="40" y="272" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
-	<SubTexture name="t0550" x="48" y="272" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
 </TextureAtlas>

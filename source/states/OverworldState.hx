@@ -320,8 +320,9 @@ class OverworldState extends MusicBeatState
 			{
 				if (spr == null) continue;
 				if (!overlayNodes.contains(spr)) raiseOver(spr);
-				// el vacio de la tienda va encima de todo lo ordenado: BF solo por encima de el si esta en el
-				else if (spr.visible && playerX >= spr.x && playerX < spr.x + spr.width && playerY >= spr.y && playerY < spr.y + spr.height)
+				// el vacio de la tienda va encima de todo lo ordenado, menos de BF: en cuanto lo toca, BF va por encima
+				// (07/12/2026, el usuario: antes solo si sus pies estaban dentro, y le tapaba la cabeza)
+				else if (spr.visible && spr.x < right && spr.x + spr.width > left && spr.y < bottom && spr.y + spr.height > top)
 					feet = Math.max(feet, OVERLAY_KEY + 0.5);
 			}
 			for (spr in roadsGroup.members) raiseOver(spr);
@@ -814,16 +815,21 @@ class OverworldState extends MusicBeatState
 	/**
 	 * Pone el sprite de un nodo en su sitio: centrado en el nodo. Las tuberias, castillos y estrellas (BF se
 	 * pone encima, como en SMW) van con su cuerpo, sin la sombra negra de la derecha, centrado bajo BF y
-	 * STAND_ON_RAISE px mas arriba (15/11/2026, a peticion del usuario). Lo usan el juego y el editor.
+	 * STAND_ON_RAISE px mas arriba (15/11/2026, a peticion del usuario). Las estructuras (tuberias, castillos,
+	 * casas y palacios) van mas arriba: lo de abajo del todo de su dibujo, justo bajo los pies de BF (07/12/2026,
+	 * el usuario: BF de pie delante de ellas, como en SMW). Lo usan el juego y el editor.
 	 */
 	public static function placeNodeSprite(spr:FlxSprite, node:OverworldNodeFile)
 	{
+		var structure:Bool = isStructureImage(node.image) && spr.frameHeight > 0;
+		// los pies de BF ocupan la fila del nodo: el borde de abajo de la estructura, en la de debajo
+		var structureY:Float = structure ? node.y + 1 - bodyBottom(spr) * (spr.height / spr.frameHeight) : 0;
 		var anchor:Array<Float> = node.image != null ? NODE_ANCHORS.get(node.image) : null;
 		if (anchor != null && spr.frameWidth > 0)
 		{
 			var sx:Float = spr.width / spr.frameWidth;
 			var sy:Float = spr.height / spr.frameHeight;
-			spr.setPosition(node.x - anchor[0] * sx, node.y - anchor[1] * sy);
+			spr.setPosition(node.x - anchor[0] * sx, structure ? structureY : node.y - anchor[1] * sy);
 			return;
 		}
 		var x:Float = node.x - spr.width * 0.5;
@@ -833,7 +839,46 @@ class OverworldState extends MusicBeatState
 			x += bodyShiftX(spr);
 			y -= STAND_ON_RAISE;
 		}
-		spr.setPosition(x, y);
+		spr.setPosition(x, structure ? structureY : y);
+	}
+
+	/** Las estructuras sobre las que BF se pone delante, con su base a sus pies: tuberias, castillos (menos el de
+	 * Bowser, con su escalera), casas y palacios del "!". Las estrellas, puertas y los puntos de nivel no. */
+	public static function isStructureImage(image:String):Bool
+	{
+		if (image == null) return false;
+		var lower:String = image.toLowerCase();
+		if (lower.indexOf('bowser') > -1) return false;
+		for (word in ['pipe', 'castle', 'house', 'switch'])
+			if (lower.indexOf(word) > -1) return true;
+		return false;
+	}
+
+	static var bodyBottomCache:Map<String, Int> = new Map<String, Int>();
+
+	/** La fila mas baja con algo opaco del fotograma que lleva el sprite (contorno y sombra incluidos). */
+	static function bodyBottom(spr:FlxSprite):Int
+	{
+		if (spr.frame == null || spr.frame.parent == null) return spr.frameHeight - 1;
+		var key:String = spr.frame.parent.key + ':' + spr.frame.name;
+		if (bodyBottomCache.exists(key)) return bodyBottomCache.get(key);
+
+		var pixels:openfl.display.BitmapData = spr.updateFramePixels();
+		var bottom:Int = pixels.height - 1;
+		var found:Bool = false;
+		while (bottom >= 0 && !found)
+		{
+			for (px in 0...pixels.width)
+				if (((pixels.getPixel32(px, bottom) >>> 24) & 0xFF) >= 128)
+				{
+					found = true;
+					break;
+				}
+			if (!found) bottom--;
+		}
+		if (bottom < 0) bottom = spr.frameHeight - 1;
+		bodyBottomCache.set(key, bottom);
+		return bottom;
 	}
 
 	/** Las imagenes de nodo sobre las que BF se pone de pie: tuberias, castillos, casas, interruptores, estrellas y
@@ -1226,7 +1271,8 @@ class OverworldState extends MusicBeatState
 
 		if (pth.road)
 		{
-			for (piece in buildRoadPieces(pth, nodeA, nodeB, isLandAt, terrain))
+			var ends:Array<Bool> = [nodeOnBridgeH(worldFile, nodeA, terrain), nodeOnBridgeH(worldFile, nodeB, terrain)];
+			for (piece in buildRoadPieces(pth, nodeA, nodeB, isLandAt, terrain, ends, markBridge))
 			{
 				piece.visible = !hidden;
 				roadsGroup.add(piece);
@@ -1245,6 +1291,45 @@ class OverworldState extends MusicBeatState
 			result.push(dot);
 		}
 		return result;
+	}
+
+	/** Pixeles de la linea de los caminos que van por un puente (y los de al lado): ahi BF anda, aunque pise acantilado. */
+	var bridgeCells:Map<Int, Bool> = new Map<Int, Bool>();
+
+	function markBridge(x:Int, y:Int)
+	{
+		for (dy in -1...2)
+			for (dx in -1...2)
+				bridgeCells.set((y + dy) * 65536 + (x + dx), true);
+	}
+
+	function onBridgeAt(x:Float, y:Float):Bool
+		return bridgeCells.exists(Math.floor(y) * 65536 + Math.floor(x));
+
+	/**
+	 * El nodo esta sobre un puente horizontal: no hay suelo bajo el y sale de el en horizontal algun camino de
+	 * carretera que no es a nado (un puente vertical que llega a el se para por debajo del horizontal).
+	 */
+	public static function nodeOnBridgeH(world:OverworldFile, node:OverworldNodeFile, terrain:OverworldTerrain):Bool
+	{
+		if (world == null || node == null || terrain == null || terrain.empty || world.paths == null) return false;
+		var kind:Int = terrain.kindAt(node.x, node.y);
+		if (kind == OverworldTerrain.GROUND || kind == OverworldTerrain.BRIDGE) return false;
+		for (pth in world.paths)
+		{
+			if (pth == null || !pth.road || pth.move == 'swim' || (pth.a != node.id && pth.b != node.id)) continue;
+			var other:OverworldNodeFile = OverworldData.findNode(world, pth.a == node.id ? pth.b : pth.a);
+			if (other == null) continue;
+			// el primer tramo desde este nodo
+			var next:Array<Float> = [other.x, other.y];
+			if (pth.points != null && pth.points.length > 0)
+			{
+				var point:Array<Float> = pth.a == node.id ? pth.points[0] : pth.points[pth.points.length - 1];
+				if (point != null && point.length > 1) next = point;
+			}
+			if (Math.abs(next[0] - node.x) >= Math.abs(next[1] - node.y)) return true;
+		}
+		return false;
 	}
 
 	// ------------------------------------------------------------- revelar caminos
@@ -1515,13 +1600,18 @@ class OverworldState extends MusicBeatState
 	 * - suelo: franja beis de 8 px con los extremos redondos y una plataforma en cada nodo, recortada a
 	 *   la hierba (no se sale por el borde);
 	 * - acantilado: una escalera (BF trepa por ella);
-	 * - nada (agua o aire): puntitos blancos si el camino es a nado (`move: 'swim'`) y, si no, un puente;
-	 * - un puente de tablones dibujado en el terreno (OverworldTerrain.BRIDGE): nada (BF anda por el).
+	 * - nada (agua, lava o aire): puntitos blancos si el camino es a nado (`move: 'swim'`) y, si no, un puente de
+	 *   SMW (07/12/2026): el de piedra si el camino va en horizontal y el de peldanos si va en vertical. Un tramo sin
+	 *   suelo que tenga algo de agua o aire es puente entero (tambien lo que pase por el acantilado); uno que solo
+	 *   cruza acantilado es escalera. Asi el puente se revela con el camino, trozo a trozo;
+	 * - un puente de tablones dibujado en el terreno (OverworldTerrain.BRIDGE, mapas viejos): nada (BF anda por el).
 	 * Sin `terrain` (un mapa sin tiles) hace como antes: `isLand` dice que es tierra (franja) y que agua
 	 * (puntitos); sin ninguno de los dos, todo es franja.
+	 * `bridgeEnds`: si el nodo de `a` / el de `b` esta sobre un puente horizontal (un puente vertical que llega ahi se
+	 * para antes, por debajo de el). `onBridge`: cada pixel de la linea que va por un puente (BF anda, no trepa).
 	 */
 	public static function buildRoadPieces(pth:OverworldPathFile, nodeA:OverworldNodeFile, nodeB:OverworldNodeFile, ?isLand:Float->Float->Bool,
-			?terrain:OverworldTerrain):Array<FlxSprite>
+			?terrain:OverworldTerrain, ?bridgeEnds:Array<Bool>, ?onBridge:Int->Int->Void):Array<FlxSprite>
 	{
 		var line:Array<Array<Float>> = buildLine(pth, nodeA, nodeB);
 		var total:Float = 0;
@@ -1546,8 +1636,95 @@ class OverworldState extends MusicBeatState
 		var kinds:Array<Int> = useTerrain ? terrain.kindsAlong(samples)
 			: [for (s in samples) (isLand == null || isLand(s[0], s[1])) ? OverworldTerrain.GROUND : OverworldTerrain.NONE];
 		var swim:Bool = pth.move == 'swim';
-		// sobre un puente de tablones (BRIDGE) no se pinta nada: ni franja, ni escalera, ni puntitos
-		var ladder:Array<Bool> = [for (k in kinds) k == OverworldTerrain.CLIFF || (k == OverworldTerrain.NONE && !swim && useTerrain)];
+		// arcoiris (la Star Road de Mario's Madness): franjas de colores por todo el camino, sin mirar el terreno
+		var rainbow:Bool = pth.style == 'rainbow';
+		// sobre un puente de tablones (BRIDGE) no se pinta nada: ni franja, ni escalera, ni puntitos. Cada tramo sin
+		// suelo es puente (si tiene agua o aire) o escalera (si solo es acantilado); a nado, el agua es de puntitos
+		var ladder:Array<Bool> = [for (k in kinds) false];
+		var bridge:Array<Bool> = [for (k in kinds) false];
+		if (swim) for (i in 0...kinds.length) ladder[i] = kinds[i] == OverworldTerrain.CLIFF;
+		else if (useTerrain)
+		{
+			var i:Int = 0;
+			while (i < kinds.length)
+			{
+				if (kinds[i] == OverworldTerrain.GROUND || kinds[i] == OverworldTerrain.BRIDGE)
+				{
+					i++;
+					continue;
+				}
+				var j:Int = i;
+				var open:Bool = false;
+				while (j < kinds.length && kinds[j] != OverworldTerrain.GROUND && kinds[j] != OverworldTerrain.BRIDGE)
+				{
+					if (kinds[j] == OverworldTerrain.NONE) open = true;
+					j++;
+				}
+				for (k in i...j)
+				{
+					if (open) bridge[k] = true;
+					else ladder[k] = true;
+				}
+				i = j;
+			}
+		}
+		// el contorno negro de la orilla no es puente (kindsAlong le da lo de antes): si no, al llegar desde el puente se
+		// contaba como puente y salia un pilar de mas encima de la orilla
+		if (useTerrain)
+		{
+			var k:Int = 0;
+			while (k < samples.length)
+			{
+				if (!bridge[k])
+				{
+					k++;
+					continue;
+				}
+				var e:Int = k;
+				while (e + 1 < samples.length && bridge[e + 1]) e++;
+				var lo:Int = k;
+				var hi:Int = e;
+				while (lo <= hi && (lo > 0) && terrain.rawAt(samples[lo][0], samples[lo][1]) == OverworldTerrain.EDGE)
+				{
+					bridge[lo] = false;
+					kinds[lo] = OverworldTerrain.GROUND;
+					lo++;
+				}
+				while (hi >= lo && (hi < samples.length - 1) && terrain.rawAt(samples[hi][0], samples[hi][1]) == OverworldTerrain.EDGE)
+				{
+					bridge[hi] = false;
+					kinds[hi] = OverworldTerrain.GROUND;
+					hi--;
+				}
+				k = e + 1;
+			}
+		}
+		var bridgeH:Array<Bool> = [for (i in 0...samples.length) bridge[i] && sampleAcross(samples, i)];
+		if (onBridge != null)
+			for (i in 0...samples.length)
+				if (bridge[i]) onBridge(Math.floor(samples[i][0]), Math.floor(samples[i][1]));
+
+		// cada tramo de escalera: de donde a donde va (en y, o en x si va de lado) y si la pared es de piedra gris
+		var climbs:Array<ClimbRun> = [for (i in 0...samples.length) null];
+		var ci:Int = 0;
+		while (ci < samples.length)
+		{
+			if (!ladder[ci])
+			{
+				ci++;
+				continue;
+			}
+			var cj:Int = ci;
+			while (cj + 1 < samples.length && ladder[cj + 1]) cj++;
+			var vertical:Bool = Math.abs(samples[cj][1] - samples[ci][1]) >= Math.abs(samples[cj][0] - samples[ci][0]);
+			var axis:Int = vertical ? 1 : 0;
+			var lo:Int = pix(Math.min(samples[ci][axis], samples[cj][axis]));
+			var hi:Int = pix(Math.max(samples[ci][axis], samples[cj][axis]));
+			var stone:Bool = useTerrain && terrain.isStoneCliff([for (k in ci...cj + 1) samples[k]]);
+			var info:ClimbRun = {lo: lo, hi: hi, vertical: vertical, stone: stone};
+			for (k in ci...cj + 1) climbs[k] = info;
+			ci = cj + 1;
+		}
 
 		// peldano de cada muestra de escalera (cuenta desde el principio de su tramo) y puntitos del agua
 		var phase:Array<Int> = [];
@@ -1558,13 +1735,10 @@ class OverworldState extends MusicBeatState
 		{
 			run = (i > 0 && ladder[i - 1] && ladder[i]) ? run + 1 : 0;
 			phase.push(run);
-			var water:Bool = kinds[i] == OverworldTerrain.NONE && !ladder[i];
+			var water:Bool = kinds[i] == OverworldTerrain.NONE && !ladder[i] && !bridge[i];
 			dot.push(water && waterRun++ % ROAD_WATER_SPACING == 0);
 			if (!water) waterRun = 0;
 		}
-
-		// arcoiris (la Star Road de Mario's Madness): franjas de colores por todo el camino, sin mirar el terreno
-		var rainbow:Bool = pth.style == 'rainbow';
 
 		var first:Array<Float> = line[0];
 		var last:Array<Float> = line[line.length - 1];
@@ -1581,18 +1755,248 @@ class OverworldState extends MusicBeatState
 				var s:Array<Float> = samples[i];
 				if (rainbow) addRainbowSlice(circles, samples, i);
 				else if (kinds[i] == OverworldTerrain.GROUND) circles.push({x: s[0], y: s[1], r: ROAD_RADIUS, color: ROAD_COLOR, mask: useTerrain});
-				else if (ladder[i]) addLadderSlice(circles, samples, i, phase[i]);
+				else if (bridge[i]) addBridgeSlice(circles, samples, i, bridge, bridgeH, bridgeEnds);
+				else if (ladder[i]) addClimbSlice(circles, samples, i, phase[i], climbs[i]);
 				else if (dot[i]) circles.push({x: s[0], y: s[1], r: 1.2, color: ROAD_WATER_COLOR});
 			}
-			if (start == 0 && kinds[0] == OverworldTerrain.GROUND && !rainbow)
-				circles.push({x: first[0], y: first[1], r: ROAD_PAD_RADIUS, color: ROAD_COLOR, mask: useTerrain});
+			// la plataforma redonda de cada nodo; las tuberias, castillos, casas y palacios, rodeados enteros por la suya,
+			// centrada en su dibujo (07/12/2026, el usuario: como los puntos de nivel)
+			if (start == 0 && kinds[0] == OverworldTerrain.GROUND && !rainbow) addNodePad(circles, nodeA, useTerrain);
 			if (end == samples.length - 1 && kinds[samples.length - 1] == OverworldTerrain.GROUND && !rainbow)
-				circles.push({x: last[0], y: last[1], r: ROAD_PAD_RADIUS, color: ROAD_COLOR, mask: useTerrain});
+				addNodePad(circles, nodeB, useTerrain);
 			if (circles.length > 0) pieces.push(drawRoadPiece(circles, useTerrain ? terrain : null));
 			if (end >= samples.length - 1) break;
 			start = end + 1;
 		}
 		return pieces;
+	}
+
+	static function addNodePad(circles:Array<RoadCircle>, node:OverworldNodeFile, mask:Bool)
+	{
+		if (isStructurePad(node))
+			circles.push({x: node.x, y: node.y + STRUCTURE_PAD_DY, r: STRUCTURE_PAD_RADIUS, color: ROAD_COLOR, mask: mask});
+		else circles.push({x: node.x, y: node.y, r: ROAD_PAD_RADIUS, color: ROAD_COLOR, mask: mask});
+	}
+
+	/**
+	 * La plataforma redonda de una estructura (tuberia, castillo, casa, palacio; 07/12/2026, opcion B de su maqueta):
+	 * del tamano de la de un punto de nivel, un poco mayor y 2 px mas arriba de los pies de BF, para que asome
+	 * alrededor de su base.
+	 */
+	static inline final STRUCTURE_PAD_RADIUS:Float = 9;
+	static inline final STRUCTURE_PAD_DY:Float = -2;
+
+	static function isStructurePad(node:OverworldNodeFile):Bool
+		return node != null && isStructureImage(node.image) && OverworldData.imageExists(node.image);
+
+	/** Las piezas de SMW de los caminos (tools/build_road_sprites.py): un pilar del puente de piedra (8x16, el camino en
+	 * la fila 8), dos peldanos del puente vertical (14x6, el camino en la columna 7), un peldano de la escalera de la
+	 * pared marron (14x8, columna 7) y dos agarres de la de piedra (10x8, columna 5). Se repiten a lo largo del camino. */
+	static inline final BRIDGE_H_IMAGE:String = 'overworld/smw_bridge_h';
+	static inline final BRIDGE_V_IMAGE:String = 'overworld/smw_bridge_v';
+	static inline final LADDER_IMAGE:String = 'overworld/smw_ladder';
+	static inline final HOLDS_IMAGE:String = 'overworld/smw_holds';
+	/** Media altura del puente horizontal (lo que tapa por encima y por debajo del camino) y media anchura del vertical. */
+	static inline final BRIDGE_H_HALF:Int = 8;
+	static inline final BRIDGE_V_HALF:Int = 7;
+	/** Cada cuantas filas acaba un peldano del puente vertical (peldano, sombra y junta). */
+	static inline final BRIDGE_V_RUNG:Int = 3;
+
+	/** Pixeles de las piezas, leidos del archivo (las imagenes de Paths pueden estar solo en la GPU). */
+	static var bridgePixelCache:Map<String, openfl.display.BitmapData> = new Map<String, openfl.display.BitmapData>();
+
+	static function bridgePixels(key:String):openfl.display.BitmapData
+	{
+		if (bridgePixelCache.exists(key)) return bridgePixelCache.get(key);
+		var bitmap:openfl.display.BitmapData = null;
+		#if sys
+		var file:String = Paths.getPath('images/$key.png', IMAGE);
+		if (sys.FileSystem.exists(file)) bitmap = openfl.display.BitmapData.fromFile(file);
+		#end
+		bridgePixelCache.set(key, bitmap);
+		return bitmap;
+	}
+
+	/** El camino va mas en horizontal que en vertical en la muestra `i` (mirando 2 px a cada lado). */
+	static function sampleAcross(samples:Array<Array<Float>>, i:Int):Bool
+	{
+		var a:Array<Float> = samples[Std.int(Math.max(0, i - 2))];
+		var b:Array<Float> = samples[Std.int(Math.min(samples.length - 1, i + 2))];
+		return Math.abs(b[0] - a[0]) >= Math.abs(b[1] - a[1]);
+	}
+
+	static inline function posMod(value:Int, by:Int):Int
+		return ((value % by) + by) % by;
+
+	/** El pixel de una coordenada de la linea del camino: las muestras salen con error de coma flotante (125 puede ser
+	 * 124,99999) y un floor a secas repetia una fila y se saltaba otra (agarres y peldanos rotos). */
+	static inline function pix(value:Float):Int
+		return Math.floor(value + 0.001);
+
+	/** Hacia donde va el camino en la muestra `i` en x (`axis` 0) o en y (1): 1 o -1. */
+	static function travelSign(samples:Array<Array<Float>>, i:Int, axis:Int):Int
+	{
+		var a:Array<Float> = samples[Std.int(Math.max(0, i - 1))];
+		var b:Array<Float> = samples[Std.int(Math.min(samples.length - 1, i + 1))];
+		return b[axis] >= a[axis] ? 1 : -1;
+	}
+
+	/**
+	 * Un trozo de puente de SMW en la muestra `i`, alineado con el mapa (dos caminos sobre el mismo puente casan).
+	 * En horizontal, la columna del pilar que toca en esa x; donde el puente se apoya en el suelo sigue hasta acabar el
+	 * pilar (nunca queda un tronco cortado: como mucho pisa un poco la orilla) y, donde el camino gira a vertical, sigue
+	 * 7 px mas y acaba el pilar, por encima del vertical. En vertical, la fila de peldanos que toca en esa y; donde se
+	 * apoya en el suelo acaba el peldano y pone una fila negra entera; cerca de un tramo horizontal (o de un nodo sobre
+	 * un puente horizontal) no se pinta, asi el horizontal queda por encima en las esquinas y los cruces.
+	 */
+	static function addBridgeSlice(circles:Array<RoadCircle>, samples:Array<Array<Float>>, i:Int, bridge:Array<Bool>, bridgeH:Array<Bool>,
+			?bridgeEnds:Array<Bool>)
+	{
+		var cx:Int = pix(samples[i][0]);
+		var cy:Int = pix(samples[i][1]);
+		var last:Int = samples.length - 1;
+		var groundAfter:Bool = i < last && !bridge[i + 1];
+		var groundBefore:Bool = i > 0 && !bridge[i - 1];
+		if (bridgeH[i])
+		{
+			var piece:openfl.display.BitmapData = bridgePixels(BRIDGE_H_IMAGE);
+			if (piece == null)
+			{
+				addLadderSlice(circles, samples, i, i);
+				return;
+			}
+			function column(x:Int)
+			{
+				var col:Int = posMod(x, piece.width);
+				for (row in 0...piece.height)
+				{
+					var color:Int = piece.getPixel32(col, row);
+					if ((color >>> 24) < 0x80) continue;
+					circles.push({x: x + 0.5, y: cy - BRIDGE_H_HALF + row + 0.5, r: 0.5, color: color, over: true});
+				}
+			}
+			// sigue `min` columnas hacia `step` y despues hasta el borde del pilar
+			function extend(step:Int, min:Int)
+			{
+				var x:Int = cx;
+				var k:Int = 0;
+				while (k < min || posMod(x, piece.width) != (step > 0 ? piece.width - 1 : 0))
+				{
+					x += step;
+					k++;
+					column(x);
+				}
+			}
+			column(cx);
+			var dir:Int = travelSign(samples, i, 0);
+			if (groundAfter) extend(dir, 0);
+			if (groundBefore) extend(-dir, 0);
+			// donde el camino sigue en vertical por el puente, se alarga por encima del vertical
+			for (side in [-1, 1])
+			{
+				var j:Int = i + side;
+				if (j < 0 || j > last || !bridge[j] || bridgeH[j]) continue;
+				// hacia donde iba el tramo horizontal, pasado el giro
+				var back:Int = Std.int(Math.max(0, Math.min(last, i - side * 3)));
+				extend(samples[i][0] >= samples[back][0] ? 1 : -1, BRIDGE_V_HALF);
+			}
+			return;
+		}
+
+		var piece:openfl.display.BitmapData = bridgePixels(BRIDGE_V_IMAGE);
+		if (piece == null)
+		{
+			addLadderSlice(circles, samples, i, i);
+			return;
+		}
+		// bajo un tramo horizontal (en este camino o en el nodo de un extremo) no se pinta: las filas que tapa el
+		// horizontal van de BRIDGE_H_HALF por encima de su linea a BRIDGE_H_HALF - 1 por debajo
+		inline function underH(y:Float):Bool
+		{
+			var dy:Int = cy - pix(y);
+			return dy >= -BRIDGE_H_HALF && dy < BRIDGE_H_HALF;
+		}
+		for (k in Std.int(Math.max(0, i - BRIDGE_H_HALF - 1))...Std.int(Math.min(last, i + BRIDGE_H_HALF + 1)) + 1)
+			if (bridgeH[k] && underH(samples[k][1])) return;
+		if (bridgeEnds != null && ((bridgeEnds[0] == true && underH(samples[0][1])) || (bridgeEnds[1] == true && underH(samples[last][1]))))
+			return;
+		// donde se apoya en el suelo: hasta acabar el peldano y una fila negra entera (no en un nodo del medio del
+		// puente, donde lo sigue otro camino)
+		var rows:Array<Int> = [cy];
+		var caps:Array<Int> = [];
+		function finish(step:Int)
+		{
+			var y:Int = cy;
+			if (step > 0)
+			{
+				while (posMod(y, BRIDGE_V_RUNG) != BRIDGE_V_RUNG - 1)
+				{
+					y++;
+					rows.push(y);
+				}
+				caps.push(y);
+			}
+			else
+			{
+				while (posMod(y, BRIDGE_V_RUNG) != 0)
+				{
+					y--;
+					rows.push(y);
+				}
+				rows.push(y - 1);
+				caps.push(y - 1);
+			}
+		}
+		var dirY:Int = travelSign(samples, i, 1);
+		if (groundAfter) finish(dirY);
+		if (groundBefore) finish(-dirY);
+		for (y in rows)
+		{
+			var cap:Bool = caps.contains(y);
+			for (col in 0...piece.width)
+			{
+				var color:Int = cap ? FlxColor.BLACK : piece.getPixel32(col, posMod(y, piece.height));
+				if ((color >>> 24) < 0x80) continue;
+				circles.push({x: cx - BRIDGE_V_HALF + col + 0.5, y: y + 0.5, r: 0.5, color: color});
+			}
+		}
+	}
+
+	/**
+	 * Una fila de escalera de SMW en la muestra `i` (07/12/2026): en una pared marron, la de largueros y peldanos; en
+	 * una de piedra gris, agarres a un lado y a otro. Van centrados en el tramo (el mismo hueco arriba y abajo) y solo
+	 * enteros. Una escalera que cruza de lado (rara) o sin las imagenes: la de antes.
+	 */
+	static function addClimbSlice(circles:Array<RoadCircle>, samples:Array<Array<Float>>, i:Int, step:Int, run:ClimbRun)
+	{
+		var piece:openfl.display.BitmapData = run == null || !run.vertical ? null : bridgePixels(run.stone ? HOLDS_IMAGE : LADDER_IMAGE);
+		if (piece == null)
+		{
+			addLadderSlice(circles, samples, i, step);
+			return;
+		}
+		var cx:Int = pix(samples[i][0]);
+		var cy:Int = pix(samples[i][1]);
+		var s:Int = cy - run.lo;
+		var length:Int = run.hi - run.lo + 1;
+		// peldanos (4 filas, cada 8) o agarres (3 filas, cada 4, uno a cada lado) centrados en el tramo: el mismo hueco
+		// arriba y abajo (07/12/2026, su maqueta), al menos una fila
+		var part:Int = run.stone ? 3 : 4;
+		var unit:Int = run.stone ? 4 : 8;
+		var gap:Int = unit - part;
+		var count:Int = Std.int(Math.max(0, Math.floor((length - 2 + gap) / unit)));
+		var top:Int = Std.int(Math.floor((length - (count * unit - gap)) / 2));
+		var k:Int = s - top;
+		var inPart:Bool = k >= 0 && k < count * unit - gap && posMod(k, unit) < part;
+		// fila de la pieza: peldano 0-3 y hueco 4-7; agarre izquierdo 0-2, derecho 4-6 y huecos 3 y 7
+		var row:Int = !inPart ? (run.stone ? 3 : 4) : (run.stone ? (Std.int(k / unit) % 2) * 4 + posMod(k, unit) : posMod(k, unit));
+		var half:Int = Std.int(piece.width / 2);
+		for (col in 0...piece.width)
+		{
+			var color:Int = piece.getPixel32(col, row);
+			if ((color >>> 24) < 0x80) continue;
+			circles.push({x: cx - half + col + 0.5, y: cy + 0.5, r: 0.5, color: color});
+		}
 	}
 
 	/**
@@ -1667,7 +2071,10 @@ class OverworldState extends MusicBeatState
 		var height:Int = Std.int(maxY - minY) + 1;
 		var bitmap:openfl.display.BitmapData = new openfl.display.BitmapData(width, height, true, 0);
 		bitmap.lock();
-		for (c in circles)
+		// primero lo de abajo y despues lo marcado `over` (el puente horizontal tapa al vertical en las esquinas)
+		var ordered:Array<RoadCircle> = [for (c in circles) if (c.over != true) c];
+		for (c in circles) if (c.over == true) ordered.push(c);
+		for (c in ordered)
 		{
 			// circulo pixelado: los pixeles cuyo centro cae dentro del radio
 			var cx:Float = c.x - minX;
@@ -2359,7 +2766,8 @@ class OverworldState extends MusicBeatState
 		if (walkRoad && terrain != null && !terrain.empty)
 		{
 			var kind:Int = terrain.kindAt(playerX, playerY);
-			// trepa solo por la escalera del acantilado; por un puente (BRIDGE) anda, como por el suelo
+			// trepa solo por la escalera del acantilado; por un puente (de SMW o de tablones) anda, como por el suelo
+			if (onBridgeAt(playerX, playerY)) return 'walk_$facing';
 			if (kind == OverworldTerrain.CLIFF && player.animation.getByName('climb') != null) return 'climb';
 			if (kind == OverworldTerrain.NONE && walkMove == 'swim' && player.animation.getByName('swim_$facing') != null) return 'swim_$facing';
 			return 'walk_$facing';
@@ -2560,7 +2968,7 @@ class OverworldState extends MusicBeatState
 			case 'world':
 				if (node.world == null || node.world.length < 1 || !OverworldData.exists(node.world))
 				{
-					sfx(SFX_WRONG);
+					// sin sonido de error: no es un nivel (07/12/2026, el usuario)
 					showError('World "${node.world}" does not exist');
 					return;
 				}
@@ -2602,17 +3010,14 @@ class OverworldState extends MusicBeatState
 				warpTo(node);
 
 			case 'door':
-				if (!OverworldData.isCompleted(curWorld, node.id))
-				{
-					sfx(SFX_WRONG);
-					showError('The door is locked: you need a key');
-				}
+				// sin sonido: lo que no es un nivel no suena al pulsar ENTER (07/12/2026, el usuario)
+				if (!OverworldData.isCompleted(curWorld, node.id)) showError('The door is locked: you need a key');
 
 			case 'shop':
 				enterShop(node);
 
 			default:
-				sfx(SFX_WRONG);
+				// un cruce o un punto de paso: ENTER no hace nada, ni suena
 		}
 	}
 
@@ -2621,7 +3026,7 @@ class OverworldState extends MusicBeatState
 	{
 		if (node.shop == null || node.shop.length < 1)
 		{
-			sfx(SFX_WRONG);
+			// sin sonido de error: no es un nivel (07/12/2026, el usuario)
 			showError('This shop node has no shop assigned');
 			return;
 		}
@@ -2655,7 +3060,7 @@ class OverworldState extends MusicBeatState
 	{
 		if (node.world == null || node.world.length < 1 || !OverworldData.exists(node.world))
 		{
-			sfx(SFX_WRONG);
+			// sin sonido de error: no es un nivel (07/12/2026, el usuario)
 			showError(node.world != null && node.world.length > 0 ? 'This world does not exist yet' : 'This warp does not lead anywhere');
 			return;
 		}
@@ -3239,6 +3644,15 @@ ${e.message}';
 /** Un trozo de carretera (camino con `road`): se revela sin el saltito de los puntitos. */
 class RoadPiece extends FlxSprite {}
 
+/** Un tramo de escalera de un camino: de `lo` a `hi` (en y si es `vertical`, si no en x) y si la pared es de piedra. */
+typedef ClimbRun =
+{
+	var lo:Int;
+	var hi:Int;
+	var vertical:Bool;
+	var stone:Bool;
+}
+
 /** Un circulo de una carretera: centro, radio y color. */
 typedef RoadCircle =
 {
@@ -3248,4 +3662,6 @@ typedef RoadCircle =
 	var color:FlxColor;
 	/** Solo se pinta sobre el suelo del terreno (la franja no se sale por el borde de la hierba). */
 	@:optional var mask:Bool;
+	/** Se pinta despues que el resto del trozo (el puente horizontal, por encima del vertical). */
+	@:optional var over:Bool;
 }

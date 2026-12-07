@@ -1,0 +1,38 @@
+{
+	"first": [
+		{
+			"text": "HOT, ISN'T IT?",
+			"face": "goofy"
+		},
+		{
+			"text": "THIS PLACE BURNS AWAY\nALL THAT IS NOT NEEDED.",
+			"face": "focus"
+		},
+		{
+			"text": "AND YET, HERE YOU ARE.",
+			"face": "surprised"
+		},
+		{
+			"text": "THE KEYS YOU CARRY\nDO NOT MELT.",
+			"face": "talk"
+		},
+		{
+			"text": "REMEMBER THAT.",
+			"face": "scary"
+		},
+		{
+			"text": "MY SHELVES ARE STILL EMPTY.\nNOT FOR LONG.",
+			"face": "talk"
+		}
+	],
+	"return": [
+		{
+			"text": "STILL NOT ASHES?",
+			"face": "goofy"
+		},
+		{
+			"text": "THE CASTLE ACROSS THE LONG\nBRIDGE GUARDS THE WAY OUT.",
+			"face": "focus"
+		}
+	]
+}

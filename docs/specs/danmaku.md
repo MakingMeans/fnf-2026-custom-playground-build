@@ -1,6 +1,6 @@
 # Minijuego danmaku (jefes de los castillos)
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 06/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 07/12/2026
 > Detalle largo: `docs/OVERWORLD.md`, sección "Minijuego danmaku"
 
 Un matamarcianos de balas en vertical, de diseño propio. Cada castillo tiene su jefe. Se juega **solo la primera vez**
@@ -28,16 +28,19 @@ menú **EXTRAS** del menú principal deja repetir cualquier jefe ya visto.
 
 | Id | Nombre | Castillo | Campo |
 |---|---|---|---|
-| `conch` | Tidal Conch | world1 | `island` |
-| `sentinel` | Speaker Sentinel | world4 (antes world2) | `forest` |
-| `metronome` | Frost Metronome | — (era world3, borrado) | `snow` |
+| `conch` | Tidal Conch | world1 (World of Chaos) | `island` |
 | `turntable` | Dune Turntable | world2 (Cliff Castle) | `desert` |
 | `crystal` | Echo Crystal | world3 (Crystal Castle) | `cave` |
-| `amp` | Iron Amplifier | — (era world6, borrado) | `fortress` |
-| `drum` | Magma Drum | — (era world7, borrado) | `lava` |
-| `maestro` | The Dark Maestro | — (era Bowser de world7, borrado) | `bowser` |
+| `sentinel` | Speaker Sentinel | world4 (Forest Castle) | `forest` |
+| `metronome` | Star Metronome (antes Frost Metronome) | world6 (último nivel, `w6-5`: no hay castillo) | `stars` (antes `snow`) |
+| `maestro` | The Dark Maestro | world7 (lo alto de la torre, `w7-3`) | `bowser` |
+| `drum` | Magma Drum | world8 (Inferno Castle) | `lava` |
+| `amp` | Iron Amplifier | world9 (Final Fortress) | `fortress` |
 
-Orden fijo en `DanmakuData.LIST` (es el de Extras).
+Orden fijo en `DanmakuData.LIST` (es el de Extras): el de los mundos. W5 se queda sin jefe (8 jefes, 9 mundos con
+castillo). Su campo `castle` (lo que se ve en el HUD y en Extras) es el número de su mundo ("Castle 4"...; el de
+W6, "World 6"). El campo `stars` lo hace `tools/ports/tales_of_danmaku.py` (el lago y la carta de Cirno con el morado
+del cielo de W6; `--fields` hace solo los campos).
 
 ## Datos
 
@@ -193,3 +196,4 @@ enseña las teclas configuradas.
 | 06/12/2026 | Objetos de ToD (poder y puntos, pequeños y grandes) y 4/4 de poder alcanzable; jefes, enemigos antiguos y BF redibujados con el estilo de ToD; enemigos mezclados y rutas `sine`/`swoop`; ataques reequilibrados |
 | 06/12/2026 | Hitbox de ToD (radio 1, punto y aspas como las suyas) en vez del choque por píxeles; deathbomb de 0,15 s; maquetas de los sprites nuevos y de tres propuestas de BF |
 | 06/12/2026 | Vuelven el BF del mapa trepando y los micrófonos de siempre, que suben con él al ganar; hitbox centrada en una esquina de píxel en medio de BF, exacta |
+| 07/12/2026 | Jefes repartidos por los castillos de los mundos nuevos (W1-W4, W6-W9); el metrónomo pasa a W6 como Star Metronome, con el campo `stars` |

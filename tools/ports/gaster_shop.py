@@ -94,6 +94,49 @@ DIALOGUES = {
             {'text': 'THE CRYSTAL CASTLE WAITS\nACROSS THE HIGH BRIDGE.', 'face': 'focus'},
         ],
     },
+    # W4, el bosque (07/12/2026): en el islote de abajo, bajando por la escalera del cruce; la abre w4-5
+    'gaster_w4': {
+        'first': [
+            {'text': 'SO MANY TREES.\nSO MANY EYES.', 'face': 'focus'},
+            {'text': 'THEY HAVE BEEN WATCHING YOU\nSINCE YOU ARRIVED.', 'face': 'talk'},
+            {'text': 'DO NOT WORRY.\nTHEY ONLY STARE.', 'face': 'goofy'},
+            {'text': 'MOSTLY.', 'face': 'scary'},
+            {'text': 'MY SHELVES ARE STILL EMPTY.\nCOME BACK LATER.', 'face': 'talk'},
+        ],
+        'return': [
+            {'text': 'LOST IN THE WOODS?', 'face': 'talk'},
+            {'text': 'THE STAR BEHIND THE CASTLE\nLEADS FURTHER IN.', 'face': 'focus'},
+        ],
+    },
+    # W8, el infierno (07/12/2026): al pie de la escalera de la meseta de la izquierda; la abre w8-1
+    'gaster_w8': {
+        'first': [
+            {'text': "HOT, ISN'T IT?", 'face': 'goofy'},
+            {'text': 'THIS PLACE BURNS AWAY\nALL THAT IS NOT NEEDED.', 'face': 'focus'},
+            {'text': 'AND YET, HERE YOU ARE.', 'face': 'surprised'},
+            {'text': 'THE KEYS YOU CARRY\nDO NOT MELT.', 'face': 'talk'},
+            {'text': 'REMEMBER THAT.', 'face': 'scary'},
+            {'text': 'MY SHELVES ARE STILL EMPTY.\nNOT FOR LONG.', 'face': 'talk'},
+        ],
+        'return': [
+            {'text': 'STILL NOT ASHES?', 'face': 'goofy'},
+            {'text': 'THE CASTLE ACROSS THE LONG\nBRIDGE GUARDS THE WAY OUT.', 'face': 'focus'},
+        ],
+    },
+    # W9, la fortaleza (07/12/2026): en la columna aislada de la izquierda (solo por la tuberia gris); la abre w9-1
+    'gaster_w9': {
+        'first': [
+            {'text': 'YOU FOUND THE WAY IN.', 'face': 'surprised'},
+            {'text': 'ONLY THOSE WHO KNOW\nTHE PIPES COME HERE.', 'face': 'focus'},
+            {'text': 'THE END IS CLOSE NOW.', 'face': 'talk'},
+            {'text': 'EVERY KEY. EVERY CHOICE.\nIT ALL COMES DUE.', 'face': 'scary'},
+            {'text': 'MY SHELVES ARE STILL EMPTY.\nFOR NOW.', 'face': 'talk'},
+        ],
+        'return': [
+            {'text': 'BACK AGAIN?', 'face': 'talk'},
+            {'text': 'THE FORTRESS WILL NOT\nWAIT FOREVER.', 'face': 'focus'},
+        ],
+    },
 }
 
 

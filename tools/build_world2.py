@@ -76,8 +76,8 @@ def build():
                    w.rect(8, Y_SHORE, X_SEA, 440, 10)), LAND_CLIFF, seed=1)
     # la meseta de arriba: su pared cae sobre la tierra del medio y, por la derecha, hasta el mar
     w.layer(w.land(w.rect(58, 8, 278, 72, 10)), lambda x: TOP_CLIFF if x < X_SEA else TOP_CLIFF + LAND_CLIFF, seed=3)
-    # el puente de madera sobre el canon (de la tierra de arriba a la orilla de abajo)
-    w.bridge([[X_LEFT, Y_RIM - 4], [X_LEFT, Y_SHORE + 5]])
+    # el puente sobre el canon (de la tierra de arriba a la orilla de abajo) lo pinta el juego en el camino: el de
+    # peldanos de SMW, que se revela con el camino (07/12/2026)
 
     w.node('estrella', 118, 420, 'To World 1', kind='warp', look=k.STAR, world='world1', unlocked=True)
     w.node('cruce-sur', 118, Y_RING_BOTTOM, 'Crossing', kind='empty', look=w1.HIDDEN_LOOK, unlocked=True)
@@ -85,7 +85,7 @@ def build():
     w.node('w2-2', 180, 284, title(1), song=song(1), look=k.LEVEL_MID, unlocks=['castillo'])
     w.node('castillo', 180, Y_RING_TOP, 'Sand Castle', song=song(2), look=k.CLASSIC_CASTLE, unlocks=['cruce-norte', 'w2-4'])
     w.node('cruce-norte', X_MID, Y_RING_TOP, 'Crossing', kind='empty', look=w1.HIDDEN_LOOK)
-    w.node('w2-3', X_LEFT, 296, title(3), song=song(3), unlocked=True)  # en el puente
+    w.node('w2-3', X_LEFT, 296, title(3), song=song(3), look=k.LEVEL_MID, unlocked=True)  # en el puente (pequeno)
     w.node('w2-4', X_MID, Y_MID, title(4), song=song(4), look=k.SECRET, unlocks=['tienda', 'castillo-final'])
     w.node('tuberia', 34, Y_MID - 12, 'Warp Zone', kind='warp', look=k.PIPE_GRAY, world='world0', unlocked=True)
     w.node('tienda', 172, Y_MID, "Gaster's Shop", kind='shop', look=dict(w1.SHOP_LOOK))

@@ -1,6 +1,6 @@
 """Fondos e interfaz del minijuego danmaku con el diseno de Touhou Tales of Danmaku (pedido del 05/12/2026).
 
-Uso:  python tools/ports/tales_of_danmaku.py
+Uso:  python tools/ports/tales_of_danmaku.py [--fields]   (--fields: solo los fondos de los campos y de las cartas)
 
 Origen: https://github.com/NyuxRGB/Touhou-Tales-of-Danmaku (licencia MIT, (c) 2026 Nyux; sprites de Nyux). Las piezas
 que se usan estan copiadas tal cual en art/tales_of_danmaku/ (con su LICENSE), asi que no hace falta el repositorio.
@@ -26,6 +26,7 @@ recoloreados con un mapa de degradado sobre la luminancia. Necesita Pillow y num
 import os
 import shutil
 import subprocess
+import sys
 
 import numpy as np
 from PIL import Image
@@ -59,6 +60,9 @@ FIELDS = {
              ('stage3_meiling_spellcard', [(0, 0, 0), (110, 10, 0), (240, 90, 20), (255, 230, 120)])),
     'bowser': (('stage2_lake', [(10, 0, 4), (70, 6, 14), (150, 30, 30), (240, 120, 70)]),
                ('stage3_mystia_spellcard', [(0, 0, 0), (90, 0, 20), (220, 60, 50), (255, 210, 110)])),
+    # W6, el camino de estrellas (07/12/2026): el morado de su cielo de noche
+    'stars': (('stage2_lake', [(8, 6, 22), (46, 36, 92), (128, 108, 200), (236, 226, 255)]),
+              ('stage2_cirno_spellcard', [(4, 2, 14), (60, 40, 120), (170, 140, 230), (255, 240, 200)])),
 }
 
 
@@ -118,7 +122,7 @@ def build_vignette():
     return Image.fromarray(out, 'RGBA')
 
 
-def main():
+def main(only_fields=False):
     written = []
 
     def save(img, *rel):
@@ -127,8 +131,9 @@ def main():
         img.save(path)
         written.append(path)
 
-    save(build_frame(), 'frame.png')
-    save(build_vignette(), 'spell_vignette.png')
+    if not only_fields:
+        save(build_frame(), 'frame.png')
+        save(build_vignette(), 'spell_vignette.png')
     for field, ((stage, stage_grad), (spell, spell_grad)) in FIELDS.items():
         img = load(stage)
         if stage_grad:
@@ -138,6 +143,9 @@ def main():
         if spell_grad:
             img = gradient_map(img, spell_grad)
         save(img, 'spells', field + '.png')
+    if only_fields:
+        copy_to_builds(written)
+        return
     # efectos del jefe (hojas en fila): carga al entrar y al declarar carta, golpe al acabar un ataque, explosion final
     for effect in ('bosscharge', 'bosshurt', 'destruction'):
         save(Image.open(os.path.join(SRC, 'effects', effect + '.png')).convert('RGBA'), 'effects', effect + '.png')
@@ -158,7 +166,10 @@ def main():
         subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', os.path.join(SRC, 'sfx', src + '.wav'), '-ac', '2',
                         '-c:a', 'vorbis', '-strict', '-2', '-b:a', '96k', path], check=True)
         written.append(path)
+    copy_to_builds(written)
 
+
+def copy_to_builds(written):
     for build in BUILDS:
         if not os.path.isdir(build):
             continue
@@ -171,4 +182,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main('--fields' in sys.argv[1:])

@@ -1,6 +1,6 @@
 # Overworld: el mapa en juego
 
-> Estado: núcleo probado y commiteado; lo del 05/12/2026 pendiente de la prueba del usuario · Última revisión: 05/12/2026
+> Estado: núcleo probado y commiteado; lo del 05/12/2026 en adelante pendiente de la prueba del usuario · Última revisión: 07/12/2026
 > Manual de uso y detalle largo: `docs/OVERWORLD.md` · Formato y validación: `overworld-data.md` · Editor: `overworld-editor.md`
 
 El modo historia es un mapa al estilo Super Mario World, presentado como el de Mario's Madness. BF anda de nodo en
@@ -29,7 +29,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 |---|---|
 | `level` | ENTER = su canción (`song`, `week`). Con `danmaku` pasa antes por el minijuego (ver `danmaku.md`) |
 | `world` | Castillo o submundo: entra al mundo `world` (se apila en `worldStack`). Superado = todo lo de dentro superado |
-| `empty` | Paso o cruce, sin acción. Sin imagen = invisible |
+| `empty` | Paso o cruce, sin acción (ENTER no hace nada ni suena). Sin imagen = invisible |
 | `exit` | Al pisarlo: sin `world`, sale del submundo; con `world`, transición lateral a ese mundo (entra andando por la salida de vuelta) |
 | `warp` | ENTER: va al `warp` pareja del mundo `world`. Estrella (imagen con "star") o tubería |
 | `shop` | ENTER: tienda de Gaster `shop` (ver `gaster-shop.md`) |
@@ -89,12 +89,19 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 **Dibujo**
 - Orden por altura (`sortDepth`): decorados con `depth` ('' auto, `ground`, `ysort`; `front` = delante), caminos y
   puntitos por su centro, nodos por su base; BF por encima de todo nodo/camino que solape su recuadro. `gb_void` va
-  encima de todo (`isOverlayNodeImage`).
+  encima de todo menos de BF: en cuanto BF lo toca, va por encima (`isOverlayNodeImage`; 07/12/2026).
 - Decorados quietos horneados en una imagen por tramo al cargar (`bakeStillSprites`); con `bgTile` el fondo es un
   `FlxBackdrop`. `camGame.pixelPerfectRender = true`.
-- Carreteras (`road`): franja beis recortada al suelo, escalera en acantilados, puntitos o puente en el agua, según
-  `OverworldTerrain`. Sobre un puente de tablones dibujado en el terreno (`BRIDGE`, la madera de `world_kit`) no se
-  pinta nada y BF anda; solo trepa en `CLIFF` (escaleras). `style: rainbow` = Star Road.
+- Carreteras (`road`): franja beis recortada al suelo, escalera de SMW en acantilados (`smw_ladder` en paredes
+  marrones, `smw_holds` en las de piedra: `isStoneCliff`; peldaños centrados en el tramo), puntitos (a nado) o puente de SMW en el agua, la lava o el
+  aire, según `OverworldTerrain` (07/12/2026: `smw_bridge_h` en horizontal, `smw_bridge_v` en vertical; un tramo sin
+  suelo con algo de agua o aire es puente entero, uno solo de acantilado es escalera). Pilares y peldaños nunca
+  cortados (se acaban en la orilla). Se revelan con el camino. BF anda por los puentes (`bridgeCells`) y solo trepa en las escaleras. Sobre un puente de
+  tablones pintado en el terreno (`BRIDGE`, mapas viejos) no se pinta nada. `style: rainbow` = Star Road.
+- Estructuras (tuberías, castillos menos el de Bowser, casas, palacios): su base justo bajo los pies de BF y una
+  plataforma redonda como la de un nivel, radio 9 y 2 px más arriba, que asoma alrededor de su base (07/12/2026). Estrellas: 3 px más arriba que el centro.
+- Sonidos: ENTER en lo que no es un nivel (cruces, puertas, warps o mundos que no existen, tiendas sin tienda) no
+  suena; los avisos de texto se quedan. Las tuberías no suenan al entrar ni al salir.
 - Marco de SMW (`overworld_overlay`), nombre del nivel arriba con `smwWORLDS.ttf` (`????` si está cerrado), contadores
   CLEARED/SECRETS abajo con `mario2.ttf`. Sin ayudas de teclas.
 
@@ -117,4 +124,5 @@ Ver `docs/guides/testing.md`.
 
 Resumen en `docs/history/CHANGELOG.md`. Hitos: mapa (13/09/2026), submundos/salidas/revelado (10/11), warps (12/11),
 reglas avanzadas e iris (13/11), world1 y estrellas/tuberías (14/11), llaves y tienda (15-16/11), orden por altura
-(16/11), estilo Mario's Madness y mundos 2-7 (05/12), reestructuración W0-W10, mundos visitados y modo explorar (07/12).
+(16/11), estilo Mario's Madness y mundos 2-7 (05/12), reestructuración W0-W10, mundos visitados y modo explorar (07/12),
+puentes de SMW que se revelan con el camino y estructuras a los pies de BF (07/12).

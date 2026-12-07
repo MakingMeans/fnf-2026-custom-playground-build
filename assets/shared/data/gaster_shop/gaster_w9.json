@@ -1,0 +1,34 @@
+{
+	"first": [
+		{
+			"text": "YOU FOUND THE WAY IN.",
+			"face": "surprised"
+		},
+		{
+			"text": "ONLY THOSE WHO KNOW\nTHE PIPES COME HERE.",
+			"face": "focus"
+		},
+		{
+			"text": "THE END IS CLOSE NOW.",
+			"face": "talk"
+		},
+		{
+			"text": "EVERY KEY. EVERY CHOICE.\nIT ALL COMES DUE.",
+			"face": "scary"
+		},
+		{
+			"text": "MY SHELVES ARE STILL EMPTY.\nFOR NOW.",
+			"face": "talk"
+		}
+	],
+	"return": [
+		{
+			"text": "BACK AGAIN?",
+			"face": "talk"
+		},
+		{
+			"text": "THE FORTRESS WILL NOT\nWAIT FOREVER.",
+			"face": "focus"
+		}
+	]
+}

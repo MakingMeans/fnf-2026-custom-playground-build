@@ -1,0 +1,34 @@
+{
+	"first": [
+		{
+			"text": "SO MANY TREES.\nSO MANY EYES.",
+			"face": "focus"
+		},
+		{
+			"text": "THEY HAVE BEEN WATCHING YOU\nSINCE YOU ARRIVED.",
+			"face": "talk"
+		},
+		{
+			"text": "DO NOT WORRY.\nTHEY ONLY STARE.",
+			"face": "goofy"
+		},
+		{
+			"text": "MOSTLY.",
+			"face": "scary"
+		},
+		{
+			"text": "MY SHELVES ARE STILL EMPTY.\nCOME BACK LATER.",
+			"face": "talk"
+		}
+	],
+	"return": [
+		{
+			"text": "LOST IN THE WOODS?",
+			"face": "talk"
+		},
+		{
+			"text": "THE STAR BEHIND THE CASTLE\nLEADS FURTHER IN.",
+			"face": "focus"
+		}
+	]
+}

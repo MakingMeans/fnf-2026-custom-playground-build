@@ -19,13 +19,14 @@ acantilado); el acantilado es el marron de SMW, que es el que reconoce Overworld
 
 Boceto (el bosque es una meseta grande; abajo hay mar, que separa este mundo del 1):
   - Se llega nadando desde la salida norte del mundo 1 (pasado Endless): por abajo a la izquierda, primero un nivel en
-    un islote y, trepando por la escalera del acantilado, otro nivel; encima de este, una tuberia.
-  - De ahi el camino va a la derecha y arriba hasta un nivel que se bifurca: a la derecha y abajo, otro nivel que
-    baja al cruce; abajo y a la derecha, otro nivel que llega al cruce.
-  - Del cruce: a la derecha el castillo (y detras, arriba, la estrella) y abajo, por otra escalera, un nivel en un
-    islote.
-  La tuberia y la estrella llevan a mundos que aun no existen (pendientes, decision del usuario).
-  Canciones de relleno: los niveles de prueba tutorial1..5 (se terminan solos a los 3 s), como en los mundos 3 a 7.
+    un islote y, trepando por la escalera del acantilado, otro nivel; encima de este, la tuberia gris a W0 (abierta
+    desde que se llega).
+  - De ahi el camino va a la derecha y arriba hasta un nivel que se bifurca alrededor del lago: a la derecha y abajo,
+    otro nivel que baja al cruce; abajo y a la derecha, otro nivel que llega al cruce. Las dos esquinas del anillo son
+    redondas (revision del usuario del 07/12/2026: que no forme un cuadrado) y el cruce no se ve.
+  - Del cruce: a la derecha el castillo final (torre con el cartel del 4; la estrella detras, arriba, va a W5) y
+    abajo, por otra escalera, la tienda de Gaster (gaster_w4) en un islote; la abre w4-5.
+  Canciones de relleno: los niveles de prueba tutorial1..5 (se terminan solos a los 3 s).
 """
 import json
 import math
@@ -39,6 +40,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_world1 as w1  # noqa: E402  (atlas, mar, fotogramas de nodos y el formato del JSON)
+import world_kit as k  # noqa: E402  (aspectos de nodo: tuberia gris, torre con cartel)
 
 ROOT = w1.ROOT
 NAME = 'world4'
@@ -55,8 +57,9 @@ W, H = 416, 256  # mas que la ventana del mapa (222x166 a zoom 3): la camara sig
 # ------------------------------------------------------------------------------------------ grafo
 LEVEL_LOOK = dict(w1.LEVEL_LOOK)
 LEVEL_MID_LOOK = dict(w1.LEVEL_MID_LOOK)
-CASTLE_LOOK = dict(w1.CASTLE_LOOK, anim='l2', animDone='dead_l2')  # torre de SMW con el cartel del 2
-PIPE_LOOK = dict(w1.PIPE_LOOK)
+CASTLE_LOOK = k.smw_castle(4, 'l')  # el castillo final: torre de SMW con el cartel del 4
+PIPE_GRAY_LOOK = dict(k.PIPE_GRAY)  # la tuberia gris al mundo principal (W0)
+SHOP_LOOK = dict(w1.SHOP_LOOK)
 STAR_LOOK = dict(w1.STAR_LOOK)
 DOT_LOOK = dict(w1.DOT_LOOK)
 HIDDEN_LOOK = dict(w1.HIDDEN_LOOK)
@@ -72,12 +75,13 @@ Y_TOP = 40               # la fila de arriba: nivel 3 y la curva hacia el 4
 X_TURN = 128             # donde el camino del nivel 2 sube hacia la fila de arriba
 X_LV3 = 176
 X_CROSS = 288            # nivel 4, cruce y la escalera al islote
-Y_LV4 = 72
+Y_LV4 = 88
 Y_CROSS = 136            # nivel 5, cruce y castillo
 X_LV5 = 232
 X_CASTLE = 368
 Y_STAR = 48
 Y_ISLET = 220
+R_RING = 24             # radio de las dos esquinas del anillo del lago (redondas, no en cuadrado)
 Y_ARRIVAL = H + 48       # la salida hacia el mundo 1, fuera del mapa por abajo (a nado): BF ya no se ve al llegar
 
 
@@ -90,6 +94,8 @@ def node(node_id, x, y, name, kind='level', song='', look=None, unlocked=False, 
         'needLevels': 0, 'secretUnlocks': [], 'secretMode': 'fc', 'secretMisses': 0, 'secretAccuracy': 95,
         'key': '', 'shop': '',
     }
+    if kind == 'shop':
+        data['shop'] = 'gaster_w4'
     data.update(look or (LEVEL_LOOK if kind == 'level' else DOT_LOOK))
     return data
 
@@ -98,37 +104,48 @@ def path(a, b, points=None, move='walk'):
     return w1.path(a, b, points, move=move)
 
 
+def corner(cx, cy, dx, dy, r=R_RING, steps=6):
+    """Esquina redondeada en (cx, cy): se llega en horizontal desde el lado `dx` (-1 izquierda, 1 derecha) y se sale en
+    vertical hacia `dy` (-1 arriba, 1 abajo). Devuelve los puntos del arco, en orden (como en build_world2.py)."""
+    pts = []
+    for i in range(steps + 1):
+        a = math.pi / 2 * i / steps
+        pts.append([int(round(cx + dx * r - dx * r * math.sin(a))), int(round(cy + dy * r - dy * r * math.cos(a)))])
+    return pts
+
+
 def graph():
-    # IDs neutros (w2-1...): el usuario va a cambiar las canciones de sitio
     nodes = [
         # la llegada desde el mundo 1: se sale nadando por abajo, y BF entra por aqui al venir de su salida norte
         node('salida-sur', X_LEFT, Y_ARRIVAL, 'To World 1', kind='exit', look=HIDDEN_LOOK, unlocked=True, world='world1'),
-        node('w2-1', X_LEFT, Y_LV1, 'Tutorial 1', song='tutorial1', look=LEVEL_MID_LOOK, unlocked=True, unlocks=['w2-2']),
-        node('w2-2', X_LEFT, Y_LV2, 'Tutorial 2', song='tutorial2', unlocks=['w2-3', 'tuberia']),
-        # tuberia verde (no la abre el castillo): a un mundo secreto que aun no existe
-        node('tuberia', X_LEFT, Y_PIPE, 'Secret Pipe', kind='warp', look=PIPE_LOOK, world='world2_secret'),
-        node('w2-3', X_LV3, Y_TOP, 'Tutorial 3', song='tutorial3', unlocks=['w2-4', 'w2-5']),
-        # las dos ramas llegan al cruce: la de la derecha abre el castillo y la de abajo, el islote
-        node('w2-4', X_CROSS, Y_LV4, 'Tutorial 4', song='tutorial4', look=LEVEL_MID_LOOK, unlocks=['cruce', 'castillo']),
-        node('w2-5', X_LV5, Y_CROSS, 'Tutorial 5', song='tutorial5', look=LEVEL_MID_LOOK, unlocks=['cruce', 'w2-6']),
-        node('cruce', X_CROSS, Y_CROSS, 'Crossroads', kind='empty', look=DOT_LOOK),
-        node('w2-6', X_CROSS, Y_ISLET, 'Tutorial 1', song='tutorial1', unlocks=[]),
-        dict(node('castillo', X_CASTLE, Y_CROSS, 'Castle 2', song='tutorial2', look=CASTLE_LOOK, unlocks=['estrella']),
+        node('w4-1', X_LEFT, Y_LV1, 'Tutorial 1', song='tutorial1', look=LEVEL_MID_LOOK, unlocked=True, unlocks=['w4-2']),
+        node('w4-2', X_LEFT, Y_LV2, 'Tutorial 2', song='tutorial2', unlocks=['w4-3']),
+        # la tuberia gris al mundo principal (W0): abierta desde que se llega al mundo
+        node('tuberia', X_LEFT, Y_PIPE, 'Warp Zone', kind='warp', look=PIPE_GRAY_LOOK, world='world0', unlocked=True),
+        node('w4-3', X_LV3, Y_TOP, 'Tutorial 3', song='tutorial3', unlocks=['w4-4', 'w4-5']),
+        # las dos ramas del anillo del lago llegan al cruce: la de la derecha abre el castillo y la de abajo, la tienda
+        node('w4-4', X_CROSS, Y_LV4, 'Tutorial 4', song='tutorial4', look=LEVEL_MID_LOOK, unlocks=['cruce', 'castillo']),
+        node('w4-5', X_LV5, Y_CROSS, 'Tutorial 5', song='tutorial5', look=LEVEL_MID_LOOK, unlocks=['cruce', 'tienda']),
+        node('cruce', X_CROSS, Y_CROSS, 'Crossroads', kind='empty', look=HIDDEN_LOOK),  # sin circulo: no hace nada
+        # la tienda de Gaster en el islote de abajo (la abre w4-5)
+        node('tienda', X_CROSS, Y_ISLET, "Gaster's Shop", kind='shop', look=SHOP_LOOK),
+        dict(node('castillo', X_CASTLE, Y_CROSS, 'Forest Castle', song='tutorial1', look=CASTLE_LOOK, unlocks=['estrella']),
              danmaku='sentinel'),
-        node('estrella', X_CASTLE, Y_STAR, 'To World 3', kind='warp', look=STAR_LOOK, world='world3'),
+        node('estrella', X_CASTLE, Y_STAR, 'To World 5', kind='warp', look=STAR_LOOK, world='world5'),
     ]
     paths = [
-        path('salida-sur', 'w2-1', move='swim'),
-        path('w2-1', 'w2-2', move='swim'),  # a nado hasta el acantilado y por la escalera arriba
-        path('w2-2', 'tuberia'),
-        path('w2-2', 'w2-3', [[X_TURN, Y_LV2], [X_TURN, Y_TOP]]),
-        path('w2-3', 'w2-4', [[X_CROSS, Y_TOP]]),
-        path('w2-3', 'w2-5', [[X_LV3, Y_CROSS]]),
-        path('w2-4', 'cruce'),
-        path('w2-5', 'cruce'),
+        path('salida-sur', 'w4-1', move='swim'),
+        path('w4-1', 'w4-2', move='swim'),  # a nado hasta el acantilado y por la escalera arriba
+        path('w4-2', 'tuberia'),
+        path('w4-2', 'w4-3', [[X_TURN, Y_LV2], [X_TURN, Y_TOP]]),
+        # el anillo del lago, con sus dos esquinas redondas (las que el usuario marco con un circulo)
+        path('w4-3', 'w4-4', corner(X_CROSS, Y_TOP, -1, 1)),
+        path('w4-3', 'w4-5', list(reversed(corner(X_LV3, Y_CROSS, 1, -1)))),
+        path('w4-4', 'cruce'),
+        path('w4-5', 'cruce'),
         path('cruce', 'castillo'),
         path('castillo', 'estrella'),
-        path('cruce', 'w2-6', move='swim'),  # por la escalera abajo, al islote
+        path('cruce', 'tienda', move='swim'),  # por la escalera abajo, al islote
     ]
     return nodes, paths
 
@@ -249,7 +266,7 @@ LAKE_MASK = np.zeros((H, W), dtype=bool)
 PLATEAU = land(rounded_rect(8, 6, 408, 118, 10), rounded_rect(136, 6, 408, 166, 10))
 PLATEAU_CLIFF = 26
 ISLET_LV1 = land(rounded_rect(36, 186, 92, 216, 8))
-ISLET_LV6 = land(rounded_rect(254, 204, 322, 236, 8))
+ISLET_SHOP = land(rounded_rect(246, 198, 330, 238, 8))
 LAKE_AT = (232, 88, 34, 26)
 
 
@@ -288,6 +305,8 @@ def block_graph(nodes, paths):
                 # los arboles tapan por arriba: se deja mas sitio por encima del camino que por debajo
                 BLOCKED[max(0, y - 14):max(0, y + 8), max(0, x - 9):max(0, x + 10)] = True
     BLOCKED[LAKE_MASK] = True
+    # el vacio de la tienda (78x60) va encima de todo: sin decorados debajo, que asomarian por delante de el
+    BLOCKED[Y_ISLET - 44:Y_ISLET + 30, X_CROSS - 42:X_CROSS + 42] = True
 
 
 FOOT = np.zeros((H, W), dtype=bool)  # las bases de los arboles ya puestos (las copas si se pueden solapar)
@@ -345,7 +364,7 @@ def decorate(nodes, paths):
 def compose(nodes, paths):
     paint_layer(PLATEAU, PLATEAU_CLIFF, seed=1)
     paint_layer(ISLET_LV1, 10, seed=2)
-    paint_layer(ISLET_LV6, 10, seed=3)
+    paint_layer(ISLET_SHOP, 10, seed=3)
     paint_lake(*LAKE_AT)
     paint_tufts()
     decorate(nodes, paths)
@@ -361,7 +380,7 @@ def slice_tiles():
                 continue  # mar
             key = tile.tobytes()
             if key not in names:
-                names[key] = 'w2_%04d' % len(names)
+                names[key] = 'w4_%04d' % len(names)
                 own[names[key]] = Image.fromarray(tile.copy(), 'RGBA')
             sprites.append((col * T, row * T, names[key]))
     return sprites, own
@@ -432,7 +451,7 @@ def main(args):
     world = {
         'displayName': 'World 4',
         'bg': w1.SEA_KEY, 'bgAnim': 'idle', 'bgFps': 4, 'bgTile': True,
-        'music': 'overworld/' + NAME, 'zoom': 3, 'gridSize': 8, 'startNode': 'w2-1',
+        'music': 'overworld/' + NAME, 'zoom': 3, 'gridSize': 8, 'startNode': 'w4-1',
         'player': 'overworld/overworld_bf', 'walkSpeed': 48,
         'nodes': nodes, 'sprites': sprites, 'paths': paths,
     }
