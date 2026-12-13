@@ -1,13 +1,16 @@
 """Vista previa de un mundo tal como se ve en el juego: art/world_previews/<mundo>.png.
 
-Uso:  python tools/world_preview.py world0 world2 ...
+Uso:  python tools/world_preview.py world0 world2 ...     (esos mundos)
+      python tools/world_preview.py --region main         (el mapa principal entero: W1, W2, W4, W5, W-1 y WX)
+      python tools/world_preview.py --all                 (todos los mundos de juego y las regiones)
 Necesita el juego compilado en debug (export/debug/windows/bin) y Pillow.
 
 Para cada mundo hace una copia temporal `zz_<mundo>.json` en la build con todos los nodos abiertos y sin llaves,
 la captura con `-overworld zz_<mundo> -shot -fullmap -mute` (mapa entero a escala 1, sin HUD ni BF), la escala x3
-sin suavizar (como las demas vistas previas) y borra la copia. La partida del usuario no se toca: el progreso que
-escriba la captura va a la copia `zz_`. Las vistas previas de los scripts de cada mundo (build_worldN.py
-preview.png) son aproximadas (caminos en linea, sin escaleras ni puentes): las de art/world_previews salen de aqui.
+sin suavizar (como las demas vistas previas) y borra la copia. Con `--region` copia todos los mundos de la region (las
+copias se ven entre ellas, OverworldRegions) y los captura juntos con `-region`, a escala 2. La partida del usuario no se
+toca: el progreso que escriba la captura va a las copias `zz_`. Las vistas previas de los scripts de cada mundo son
+aproximadas (caminos en linea, sin escaleras ni puentes): las de art/world_previews salen de aqui.
 """
 import json
 import os
@@ -20,33 +23,52 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(ROOT, 'export', 'debug', 'windows', 'bin')
 EXE = os.path.join(BIN, 'FNF2026Playground.exe')
 WORLDS = os.path.join(BIN, 'assets', 'shared', 'overworlds')
+REGIONS = os.path.join(ROOT, 'assets', 'shared', 'data', 'overworld_regions.json')
 OUT = os.path.join(ROOT, 'art', 'world_previews')
-SCALE = 3
+GAME_WORLDS = ['world%d' % i for i in range(11)] + ['worldm1', 'worlda', 'worldb', 'worldx']
 
 
-def capture(world):
-    with open(os.path.join(WORLDS, world + '.json'), encoding='utf-8') as f:
-        data = json.load(f)
-    for node in data['nodes']:
-        node['unlocked'] = True
-        node['key'] = ''
-    copy = os.path.join(WORLDS, 'zz_%s.json' % world)
-    with open(copy, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(json.dumps(data, indent='\t'))
+def copy_worlds(names):
+    """Las copias `zz_` con todo abierto, unidas entre ellas (los enlaces entre copiados van a la copia)."""
+    paths = []
+    for name in names:
+        with open(os.path.join(WORLDS, name + '.json'), encoding='utf-8') as f:
+            data = json.load(f)
+        for node in data['nodes']:
+            node['unlocked'] = True
+            node['key'] = ''
+            if node.get('world') in names:
+                node['world'] = 'zz_' + node['world']
+        for path in data['paths']:  # los caminos que espera el final de un nivel (W-1), tambien abiertos
+            path['unlockedBy'] = ''
+        paths.append(os.path.join(WORLDS, 'zz_%s.json' % name))
+        with open(paths[-1], 'w', encoding='utf-8', newline='\n') as f:
+            f.write(json.dumps(data, indent='\t'))
+    return paths
+
+
+def shoot(names, world, out, scale, *extra, height=0):
+    """`height`: el alto del mapa, si no cabe en la ventana del juego (720): se saca en varias capturas y se juntan."""
     shot = os.path.join(BIN, 'world_shot.png')
-    if os.path.exists(shot):
-        os.remove(shot)
+    rows = range(0, max(height, 1), 720)
+    parts = []
+    copies = copy_worlds(names)
     try:
-        subprocess.run([EXE, '-overworld', 'zz_' + world, '-shot', '-fullmap', '-shotat', '6', '-mute'], cwd=BIN,
-                       timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for row in rows:
+            if os.path.exists(shot):
+                os.remove(shot)
+            subprocess.run([EXE, '-overworld', 'zz_' + world, '-shot', '-fullmap', '-shotat', '6', '-mute', '-from-row', str(row), *extra],
+                           cwd=BIN, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if not os.path.exists(shot):
+                raise SystemExit('%s: el juego no ha escrito world_shot.png' % world)
+            parts.append(Image.open(shot).convert('RGB'))
     finally:
-        os.remove(copy)
-    if not os.path.exists(shot):
-        raise SystemExit('%s: el juego no ha escrito world_shot.png' % world)
-    img = Image.open(shot).convert('RGB')
-    img = img.resize((img.width * SCALE, img.height * SCALE), Image.NEAREST)
-    out = os.path.join(OUT, world + '.png')
-    img.save(out)
+        for copy in copies:
+            os.remove(copy)
+    img = Image.new('RGB', (parts[0].width, sum(p.height for p in parts)))
+    for row, part in zip(rows, parts):
+        img.paste(part, (0, row))
+    img.resize((img.width * scale, img.height * scale), Image.NEAREST).save(out)
     print('%s -> %s' % (world, os.path.relpath(out, ROOT)))
 
 
@@ -55,8 +77,17 @@ def main(args):
         raise SystemExit(__doc__)
     if not os.path.exists(EXE):
         raise SystemExit('Falta el juego compilado en debug: ' + EXE)
-    for world in args:
-        capture(world)
+    with open(REGIONS, encoding='utf-8') as f:
+        regions = json.load(f)
+    worlds = [a for a in args if not a.startswith('--') and a not in regions]
+    wanted = [a for a in args if a in regions]
+    if '--all' in args:
+        worlds, wanted = GAME_WORLDS, list(regions)
+    for world in worlds:
+        shoot([world], world, os.path.join(OUT, world + '.png'), 3)
+    for region in wanted:
+        names = [w['world'] for w in regions[region]['worlds']]
+        shoot(names, names[0], os.path.join(OUT, 'region_%s.png' % region), 2, '-region', height=regions[region]['height'])
 
 
 if __name__ == '__main__':

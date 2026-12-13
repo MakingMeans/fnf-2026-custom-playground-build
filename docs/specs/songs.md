@@ -1,6 +1,7 @@
 # Catálogo de canciones portadas
 
 > Estado: las 19 jugables; world1 probado, la segunda tanda pendiente de la prueba del usuario · Última revisión: 05/12/2026
+> Qué canciones hay, sus secretos y en qué nodo están (hoy, ninguna): `docs/CANCIONES.md`
 > Detalle por canción (decisiones, trampas, pruebas): `docs/SONG_PORTS.md` · Créditos: `docs/CREDITS.md`
 
 Canciones de otros mods traídas **de forma nativa**: los archivos van en `assets/` (nunca en `mods/`), la lógica en
@@ -40,7 +41,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   Perseverance, salto de Prey.
 - Notas especiales: veneno de Bad Day (`Bad Poison`), esmeraldas de Chaos (salida secreta del mapa), Blue/Orange de
   Mondaylovania, danmaku/power de Hakurei, ataques de Broken Reality.
-- Llave de la tienda de Gaster en Bad Day (`SuperBad.spawnKey`).
+- Llave escondida en Bad Day (`SuperBad.spawnKey`, `world1_key`).
 - No Party: dibujo con el ratón (`DSWriting`), vista vertical con bandas.
 
 ## Fuente de los mods

@@ -166,7 +166,7 @@ BROWN_SHADE = (184, 120, 72)
 FOAM = (240, 240, 240)
 # las rayas del mar y de la espuma: blancas (el verde de SMW no le gustaba al usuario, 15/11/2026)
 SMW_WAVE = (64, 208, 33)
-WAVE = FOAM
+WAVE = (216, 200, 168)  # las rayas de las olas del mar, en crema (13/12/2026, de la captura del usuario)
 WATER_COLORS = {(64, 136, 247), (64, 136, 248), (63, 136, 247)}
 GRASS_COLORS = {(64, 208, 32), (64, 208, 33)}
 
@@ -269,7 +269,7 @@ def paint_layer(mask, cliff, below_land, seed=0, foam=True):
         if foam and not below_land[min(H - 1, y + 2), x]:
             wave = (x // 3) % 2
             setpx(x, y + 2, FOAM)
-            setpx(x, y + 3 + wave, WAVE)
+            setpx(x, y + 3 + wave, FOAM)
             if wave:
                 setpx(x, y + 3, FOAM)
     return mask | rock
@@ -297,7 +297,7 @@ def mm_piece(box, clear_grass=True):
 
 
 def whiten_waves(img):
-    """Las rayas de las olas de SMW (verdes) en blanco."""
+    """Las rayas de las olas de SMW (verdes) en el color del mar de este mapa (WAVE)."""
     arr = np.array(img.convert('RGBA'))
     wave = np.all(arr[..., :3] == SMW_WAVE, axis=2)
     arr[wave, :3] = WAVE

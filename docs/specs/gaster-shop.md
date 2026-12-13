@@ -1,15 +1,14 @@
 # Tienda de Gaster, llaves y EXP
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 07/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 13/12/2026
 > Detalle largo: `docs/OVERWORLD.md`, secciones "Puertas con llave y tiendas" y "EXP"
 
 Las canciones dan **llaves** que abren caminos del mapa, y superar niveles da **EXP**, la moneda de las tiendas. La
-tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés). Hay seis: la del mundo 1
-(`gaster_w1`, con llave) y las de W2, W3, W4, W8 y W9 (`gaster_w2`...`gaster_w9`), que abre superar el nivel
-anterior (la de W9 está en una columna a la que solo se llega por la tubería gris, desde W0). W5-W7 (copias de
-Mario's Madness) no tienen. En el mapa todas son el vacío de Gaster (`overworld/gb_void`, encima de todo): en los generadores, la zona
-del vacío queda sin decorados (si no, asoman por delante). La charca con matorral bajo la de W1 es solo de W1. Todavía no venden nada:
-enseñan la EXP y hablan.
+tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés). En el mapa hay tres, en **W3**, **W4**
+y **W9** (`gaster_w3`, `gaster_w4`, `gaster_w9`), que abre superar un nivel (decisión del usuario, 13/12/2026: las de W1 y W2 pasaron a ser
+los palacios amarillo y verde, y W8 y W9 se quedaron sin ella; W9 la recuperó ese mismo día, en el trozo nuevo de la izquierda). Los diálogos de `gaster_w1`, `w2` y `w8` siguen en
+su carpeta, sin usar. En el mapa la tienda es el vacío de Gaster (`overworld/gb_void`, encima de todo menos de BF).
+Todavía no venden nada: enseñan la EXP y hablan.
 
 ## Archivos
 
@@ -36,14 +35,14 @@ enseñan la EXP y hablan.
 
 ## Comportamiento
 
-- **Mundo 1**: `tienda` (364,136) lleva `key: world1_key`. Su camino sale de Bad Day: `bad-day` → (296,168) →
-  (296,136) → tienda.
-- **W2**: `tienda` (180,160), sin llave: la abre `w2-4` (el nivel del centro) al superarlo, hasta que el usuario
-  decida el método de cada tienda.
+- **W3**: la abre `w3-4`. **W4**: la abre `w4-4`, en su islote. Sin llave, hasta que el usuario decida el método de cada
+  una.
+- La llave de Bad Day (`world1_key`) no abre hoy ningún nodo: desde el 13/12/2026 W1 va con niveles de prueba y su palacio
+  amarillo se abre al superar `w1-1`. Vale para cualquier nodo que la pida en su campo `key`. Un nivel con llave no cambia de aspecto al abrirse, solo al superarlo (`showsWhenOpen`).
 - La llave sale en Bad Day (cae junto al jarrón; ratón visible; clic para cogerla, con sonido `key_get`). No vuelve a
   salir si ya se tiene.
-- Al volver al mapa con la llave, el camino crece hacia la tienda y, cuando la oleada llega, el vacío GB hace `unlock`
-  (parpadea y la estática se junta en un punto) y queda `open`. Sin camino visible hasta ella, sigue blanca.
+- Al volver al mapa con una llave, el camino que abre crece hasta su nodo. Al abrirse una tienda, cuando la oleada llega,
+  el vacío GB hace `unlock` (parpadea y la estática se junta en un punto) y queda `open`. Sin camino visible hasta ella, sigue blanca.
 - ENTER en la tienda: se entra como a un nivel (mosaico y fundido), la sala se aclara desde negro con su música. Al
   salir: se va Gaster, luego el cuadro, negro, y el mapa se aclara a saltos.
 - Gaster habla un wingding por letra a volumen 0,7.
@@ -75,3 +74,4 @@ ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin s
 | 07/12/2026 | Tienda de W2 (`gaster_w2`); las tiendas sin llave se abren con su animación |
 | 07/12/2026 | Tienda de W3 (`gaster_w3`) |
 | 07/12/2026 | Tiendas de W4, W8 y W9 (`gaster_w4`, `gaster_w8`, `gaster_w9`) |
+| 13/12/2026 | Tiendas solo en W3 y W4; la llave de Bad Day deja de usarse en el mapa |

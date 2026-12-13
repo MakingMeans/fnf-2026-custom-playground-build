@@ -91,7 +91,7 @@ DIALOGUES = {
         ],
         'return': [
             {'text': 'BACK FROM THE DARK?', 'face': 'talk'},
-            {'text': 'THE CRYSTAL CASTLE WAITS\nACROSS THE HIGH BRIDGE.', 'face': 'focus'},
+            {'text': 'THE CRYSTAL CASTLE WAITS\nWHERE THE ICE ROAD ENDS.', 'face': 'focus'},
         ],
     },
     # W4, el bosque (07/12/2026): en el islote de abajo, bajando por la escalera del cruce; la abre w4-5

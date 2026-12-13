@@ -20,7 +20,7 @@ import substates.GameOverSubstate;
  *  - Propio (no es del mod): cuando el Mario pixel rompe la barra de vida, de ella salta una llave (la
  *    dorada de la tienda de Gaster de Friday Night Dustin') que cae escondida en la comoda, al pie del
  *    jarron. Con un clic encima se recoge (suena un susurro de Gaster); si se acaba la cancion con
- *    ella, se gana KEY_ID, que abre la puerta del camino a la tienda de Gaster en el mundo 1.
+ *    ella, se gana KEY_ID. Hoy ningun nodo del mapa la pide (13/12/2026: W1 va entero con niveles de prueba).
  */
 @:access(states.PlayState)
 @:access(backend.MusicBeatState)
@@ -37,7 +37,7 @@ class SuperBad extends MarioStage
 	var rippleOn:Bool;
 	var stompsDone:Int;
 
-	/** La llave escondida: la pide la puerta del mundo 1 (nodo 'door' con `key` = KEY_ID). */
+	/** La llave escondida: abre los nodos del mapa con `key` = KEY_ID (hoy, ninguno). */
 	public static inline final KEY_ID:String = 'world1_key';
 	/** Donde cae (su centro, en el mundo): al pie del jarron de la comoda de `lumpy`, lejos de Mario. */
 	static final KEY_SPOT:Array<Float> = [452, 404];

@@ -38,4 +38,20 @@
 	<SubTexture name="l90000" x="1820" y="0" width="52" height="32"/>
 	<SubTexture name="dead_r90000" x="1872" y="0" width="52" height="32"/>
 	<SubTexture name="dead_l90000" x="1924" y="0" width="52" height="32"/>
+	<SubTexture name="rA0000" x="1976" y="0" width="52" height="32"/>
+	<SubTexture name="lA0000" x="2028" y="0" width="52" height="32"/>
+	<SubTexture name="dead_rA0000" x="2080" y="0" width="52" height="32"/>
+	<SubTexture name="dead_lA0000" x="2132" y="0" width="52" height="32"/>
+	<SubTexture name="rB0000" x="2184" y="0" width="52" height="32"/>
+	<SubTexture name="lB0000" x="2236" y="0" width="52" height="32"/>
+	<SubTexture name="dead_rB0000" x="2288" y="0" width="52" height="32"/>
+	<SubTexture name="dead_lB0000" x="2340" y="0" width="52" height="32"/>
+	<SubTexture name="r_100000" x="2392" y="0" width="52" height="32"/>
+	<SubTexture name="l_100000" x="2444" y="0" width="52" height="32"/>
+	<SubTexture name="dead_r_100000" x="2496" y="0" width="52" height="32"/>
+	<SubTexture name="dead_l_100000" x="2548" y="0" width="52" height="32"/>
+	<SubTexture name="r_m10000" x="2600" y="0" width="52" height="32"/>
+	<SubTexture name="l_m10000" x="2652" y="0" width="52" height="32"/>
+	<SubTexture name="dead_r_m10000" x="2704" y="0" width="52" height="32"/>
+	<SubTexture name="dead_l_m10000" x="2756" y="0" width="52" height="32"/>
 </TextureAtlas>

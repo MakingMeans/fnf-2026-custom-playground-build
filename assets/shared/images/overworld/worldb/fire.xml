@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="fire.png">
+	<SubTexture name="burn0000" x="0" y="0" width="16" height="16" frameX="0" frameY="0" frameWidth="16" frameHeight="16"/>
+	<SubTexture name="burn0001" x="16" y="0" width="16" height="16" frameX="0" frameY="0" frameWidth="16" frameHeight="16"/>
+	<SubTexture name="burn0002" x="0" y="16" width="16" height="16" frameX="0" frameY="0" frameWidth="16" frameHeight="16"/>
+</TextureAtlas>

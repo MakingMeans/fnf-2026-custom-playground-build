@@ -1,6 +1,6 @@
 # Overworld: el editor
 
-> Estado: probado y commiteado (último bloque grande, 16/11/2026) · Última revisión: 05/12/2026
+> Estado: probado y commiteado (último bloque grande, 16/11/2026) · Última revisión: 13/12/2026
 > Manual completo con teclas y tutorial: `docs/OVERWORLD.md`, secciones 1-4
 
 Editor visual de mundos (`source/states/editors/OverworldEditorState.hx`). El editor y sus avisos van **en
@@ -27,6 +27,8 @@ español** (lo del jugador, en inglés). Se abre desde el menú de editores o co
 - E salta al siguiente aviso; U muestra las flechas de desbloqueo; F resalta lo de delante de BF.
 - CTRL+T prueba el mundo; CTRL+SHIFT+T prueba desde el nodo elegido.
 - Pestañas: Nodo, Camino, Deco, Mundo, Capas. Botones "Crear submundo", "Crear pareja", "Ir al destino".
+  En un `warp` o un `exit`, "Pareja (id allí)" es su campo `pair`. En un camino, "Lo abre" tiene además `*` (cualquiera de las
+  dos puntas).
 
 ## Reglas de implementación
 
@@ -43,6 +45,8 @@ español** (lo del jugador, en inglés). Se abre desde el menú de editores o co
 
 ## Invariantes (no romper)
 
-- `world1.json` lo edita el usuario: cambiarlo a mano o con el editor, nunca regenerarlo con `build_world1.py`.
+- `camera`, `terrain`, `roads` y las regiones no tienen botones: se cambian en el JSON. El editor los conserva al guardar
+  y los usa al dibujar los caminos y al marcar lo que se ve (`viewArea`). Solo enseña el mundo abierto, no los vecinos.
+- Un mundo que el usuario guarda desde el editor ya no se regenera. W1 nunca con `build_world1.py` (es el de antes).
 - La autoprueba (`-selftest`, 83 comprobaciones sobre `test_graph`) no se ejecuta salvo que el usuario lo pida.
 - Debug: `-select <nodo>`, `-tab <Pestaña>`, `-palette <atlas>` para capturar el editor.

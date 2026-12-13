@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="props.png">
+	<SubTexture name="ruin00000" x="0" y="0" width="35" height="34"/>
+	<SubTexture name="ruin10000" x="36" y="0" width="48" height="50"/>
+	<SubTexture name="ruin20000" x="85" y="0" width="41" height="38"/>
+	<SubTexture name="ruin30000" x="127" y="0" width="30" height="38"/>
+	<SubTexture name="ruin40000" x="158" y="0" width="44" height="44"/>
+	<SubTexture name="rock0000" x="203" y="0" width="16" height="15"/>
+	<SubTexture name="skull0000" x="220" y="0" width="16" height="16"/>
+</TextureAtlas>

@@ -363,7 +363,7 @@ class OverworldEditorState extends MusicBeatState implements PsychUIEventHandler
 			var data:OverworldSpriteFile = worldFile.sprites[i];
 			if (!data.front && OverworldData.isLooseTile(data) && locals[i] < spritesBack.length) list.push(spritesBack.members[locals[i]]);
 		}
-		roadTerrainCache = new OverworldTerrain(list);
+		roadTerrainCache = new OverworldTerrain(list, worldFile.terrain);
 		roadTerrainDirty = false;
 		return roadTerrainCache;
 	}
@@ -522,8 +522,7 @@ class OverworldEditorState extends MusicBeatState implements PsychUIEventHandler
 	/** Lo que la camara del juego puede llegar a enseñar: [x, y, ancho, alto]. */
 	function viewArea():Array<Float>
 	{
-		var size:Array<Float> = OverworldState.mapSize(worldFile);
-		return OverworldState.cameraArea(size[0], size[1], worldFile.zoom);
+		return OverworldState.viewArea(worldFile, worldName);
 	}
 
 	/**
@@ -803,7 +802,7 @@ class OverworldEditorState extends MusicBeatState implements PsychUIEventHandler
 			{
 				var ends:Array<Bool> = [OverworldState.nodeOnBridgeH(worldFile, nodeA, roadTerrain()),
 					OverworldState.nodeOnBridgeH(worldFile, nodeB, roadTerrain())];
-				for (piece in OverworldState.buildRoadPieces(pth, nodeA, nodeB, null, roadTerrain(), ends))
+				for (piece in OverworldState.buildRoadPieces(pth, nodeA, nodeB, null, roadTerrain(), ends, null, worldFile.roads))
 				{
 					piece.alpha = 0.8;
 					dotsGroup.add(piece);
@@ -1401,6 +1400,8 @@ si se abre con una llave, escribela en "Llave"');
 		{
 			if (selectedNode == null) return;
 			selectedNode.world = value;
+			selectedNode.pair = null; // era de otro mundo
+			nodePairInput.text = '';
 			unsavedProgress = true;
 			reloadMap(true); // la etiqueta del nodo muestra su destino
 			updateNodeButtons();
@@ -1438,6 +1439,19 @@ si se abre con una llave, escribela en "Llave"');
 			reloadMap(true);
 		};
 		tab.add(nodeFpsStepper);
+
+		// warps y salidas: con que nodo del mundo destino van en pareja, si entre los dos mundos hay mas de una puerta
+		label(tab, x + 240, y - 17, 'Pareja (id alli):');
+		nodePairInput = new PsychUIInputText(x + 240, y, 100, '', 10);
+		nodePairInput.onChange = function(old:String, cur:String)
+		{
+			if (selectedNode == null) return;
+			selectedNode.pair = cur.trim().length > 0 ? cur.trim() : null;
+			unsavedProgress = true;
+			reloadMap(true);
+			updateNodeButtons();
+		};
+		tab.add(nodePairInput);
 
 		y += 40;
 		label(tab, x, y - 17, 'Animacion:');
@@ -1796,12 +1810,12 @@ si se abre con una llave, escribela en "Llave"');
 		}, 140));
 
 		y += 44;
-		label(tab, x, y - 17, 'Lo abre completar (vacio: sus nodos):');
-		pathByDropDown = new PsychUIDropDownMenu(x, y, [''].concat([for (node in worldFile.nodes) node.id]), function(sel:Int, value:String)
+		label(tab, x, y - 17, 'Lo abre completar (*: una punta):');
+		pathByDropDown = new PsychUIDropDownMenu(x, y, pathOpeners(), function(sel:Int, value:String)
 		{
 			if (selectedPath == null) return;
 			selectedPath.unlockedBy = value;
-			if (value == '') selectedPath.secret = false;
+			if (value == '' || value == OverworldData.EITHER_END) selectedPath.secret = false;
 			reloadMap(true);
 			updateUI();
 		}, 150);
@@ -1810,7 +1824,7 @@ si se abre con una llave, escribela en "Llave"');
 		pathSecretCheck = new PsychUICheckBox(x + 190, y, 'con su salida secreta', 150, function()
 		{
 			if (selectedPath == null) return;
-			selectedPath.secret = pathSecretCheck.checked && selectedPath.unlockedBy.length > 0;
+			selectedPath.secret = pathSecretCheck.checked && selectedPath.unlockedBy.length > 0 && selectedPath.unlockedBy != OverworldData.EITHER_END;
 			reloadMap(true);
 			updateUI();
 		});
@@ -1853,7 +1867,7 @@ si se abre con una llave, escribela en "Llave"');
 
 		y += 34;
 		var tip:FlxText = new FlxText(x, y, 340,
-			'Modo CAMINO (C):\n- clic en un nodo y luego en otro para unirlos\n- si ya estan unidos, se selecciona el camino\n- con un camino elegido, clic en el vacio anade\n  un punto de curva\n- en modo L, clic en un camino: lo abre el nodo de origen
+			'Modo CAMINO (C):\n- clic en un nodo y luego en otro para unirlos\n- si ya estan unidos, se selecciona el camino\n- con un camino elegido, clic en el vacio anade\n  un punto de curva\n- en modo L, clic en un camino: lo abre el nodo de origen\n  (sin ninguno, sus dos nodos; con *, superar\n  cualquiera de los dos)
 La carretera de SMW se pone sola segun lo de debajo:
 beis en la hierba, escalera en el acantilado y en el
 agua puntitos (a nado) o un puente (andando).', 8);
@@ -2697,6 +2711,12 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		{label: 'Cast. 5', image: 'overworld/nodes/smw_castle', anim: 'r5', done: 'dead_r5', fps: 0},
 		{label: 'Cast. 6', image: 'overworld/nodes/smw_castle', anim: 'r6', done: 'dead_r6', fps: 0},
 		{label: 'Cast. 7', image: 'overworld/nodes/smw_castle', anim: 'r7', done: 'dead_r7', fps: 0},
+		{label: 'Cast. 8', image: 'overworld/nodes/smw_castle', anim: 'r8', done: 'dead_r8', fps: 0},
+		{label: 'Cast. 9', image: 'overworld/nodes/smw_castle', anim: 'r9', done: 'dead_r9', fps: 0},
+		{label: 'Cast. A', image: 'overworld/nodes/smw_castle', anim: 'rA', done: 'dead_rA', fps: 0},
+		{label: 'Cast. B', image: 'overworld/nodes/smw_castle', anim: 'rB', done: 'dead_rB', fps: 0},
+		{label: 'Cast. 10', image: 'overworld/nodes/smw_castle', anim: 'r_10', done: 'dead_r_10', fps: 0},
+		{label: 'Cast. -1', image: 'overworld/nodes/smw_castle', anim: 'r_m1', done: 'dead_r_m1', fps: 0},
 		{label: '1 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l1', done: 'dead_l1', fps: 0},
 		{label: '2 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l2', done: 'dead_l2', fps: 0},
 		{label: '3 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l3', done: 'dead_l3', fps: 0},
@@ -2704,16 +2724,28 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		{label: '5 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l5', done: 'dead_l5', fps: 0},
 		{label: '6 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l6', done: 'dead_l6', fps: 0},
 		{label: '7 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l7', done: 'dead_l7', fps: 0},
+		{label: '8 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l8', done: 'dead_l8', fps: 0},
+		{label: '9 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l9', done: 'dead_l9', fps: 0},
+		{label: 'A Cast.', image: 'overworld/nodes/smw_castle', anim: 'lA', done: 'dead_lA', fps: 0},
+		{label: 'B Cast.', image: 'overworld/nodes/smw_castle', anim: 'lB', done: 'dead_lB', fps: 0},
+		{label: '10 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l_10', done: 'dead_l_10', fps: 0},
+		{label: '-1 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l_m1', done: 'dead_l_m1', fps: 0},
 		{label: 'Bowser', image: 'overworld/nodes/smw_bowser_castle', anim: 'idle', done: '', fps: 4},
 		{label: 'Bowser s/c.', image: 'overworld/nodes/smw_bowser_castle', anim: 'nosign', done: '', fps: 4},
 		{label: 'Interr. amar.', image: 'overworld/nodes/smw_switch', anim: 'yellow', done: 'pressed_yellow', fps: 0},
 		{label: 'Interr. verde', image: 'overworld/nodes/smw_switch', anim: 'green', done: 'pressed_green', fps: 0},
 		{label: 'Interr. rojo', image: 'overworld/nodes/smw_switch', anim: 'red', done: 'pressed_red', fps: 0},
 		{label: 'Interr. azul', image: 'overworld/nodes/smw_switch', anim: 'blue', done: 'pressed_blue', fps: 0},
+		{label: 'Interr. naranja', image: 'overworld/nodes/smw_switch', anim: 'orange', done: 'pressed_orange', fps: 0},
+		{label: 'Interr. morado', image: 'overworld/nodes/smw_switch', anim: 'purple', done: 'pressed_purple', fps: 0},
+		{label: 'Interr. cafe', image: 'overworld/nodes/smw_switch', anim: 'brown', done: 'pressed_brown', fps: 0},
+		{label: 'Interr. negro', image: 'overworld/nodes/smw_switch', anim: 'black', done: 'pressed_black', fps: 0},
 		{label: 'Estrella', image: 'overworld/star', anim: 'idle', done: '', fps: 8},
 		{label: 'Estrella SMW', image: 'overworld/nodes/smw_star', anim: 'idle', done: '', fps: 6},
 		{label: 'Tuberia', image: 'overworld/pipe', anim: 'idle', done: '', fps: 0},
 		{label: 'Tub. gris', image: 'overworld/pipegray', anim: 'idle', done: '', fps: 0},
+		{label: 'Tub. oscura', image: 'overworld/nodes/smw_pipe_dark', anim: 'idle', done: '', fps: 0},
+		{label: 'Tub. morada', image: 'overworld/nodes/smw_pipe_purple', anim: 'idle', done: '', fps: 0},
 		{label: 'Tub. SMW', image: 'overworld/nodes/smw_pipe', anim: 'idle', done: '', fps: 0},
 		{label: 'Puerta azul', image: 'overworld/nodes/smw_door', anim: 'closed', done: 'open', fps: 0},
 		{label: 'Vacio GB', image: 'overworld/gb_void', anim: 'closed', done: 'open', fps: 6},
@@ -3216,7 +3248,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		{
 			lastNodeIds = key;
 			startDropDown.list = ids;
-			if (pathByDropDown != null) pathByDropDown.list = [''].concat([for (node in worldFile.nodes) node.id]);
+			if (pathByDropDown != null) pathByDropDown.list = pathOpeners();
 		}
 		startDropDown.selectedLabel = worldFile.startNode;
 	}
@@ -3247,6 +3279,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 				: ((selectedNode.type == 'level' && selectedNode.danmaku != null) ? selectedNode.danmaku : '');
 			nodeParamLabel.text = selectedNode.type == 'level' ? 'Danmaku:' : 'Tienda:';
 			nodeKeyInput.text = selectedNode.key != null ? selectedNode.key : '';
+			nodePairInput.text = selectedNode.pair != null ? selectedNode.pair : '';
 			nodeNameInput.text = selectedNode.name;
 			nodeWeekDropDown.selectedLabel = selectedNode.week;
 			refreshSongList();
@@ -5343,6 +5376,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 	var nodeParamInput:PsychUIInputText;
 	var nodeParamLabel:FlxText;
 	var nodeKeyInput:PsychUIInputText;
+	var nodePairInput:PsychUIInputText;
 	var nodeGotoButton:PsychUIButton;
 	var nodeNeedStepper:PsychUINumericStepper;
 	var nodeSecretModeDropDown:PsychUIDropDownMenu;
@@ -5382,6 +5416,10 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		}
 	}
 
+	/** Lo que puede abrir un camino: nada (sus dos nodos abiertos), completar cualquiera de los dos, o un nodo concreto. */
+	function pathOpeners():Array<String>
+		return ['', OverworldData.EITHER_END].concat([for (node in worldFile.nodes) node.id]);
+
 	/** En el mundo `dest`, el nodo por el que se vuelve aqui desde `node` (su pareja). */
 	function returnNodeIn(dest:OverworldFile, node:OverworldNodeFile):OverworldNodeFile
 	{
@@ -5396,9 +5434,9 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 					{
 						if (other.type == 'world' && other.world == worldName) return other; // el castillo de fuera
 					}
-					else if (other.type == 'exit' && other.world == worldName) return other;
+					else return OverworldData.partnerOf(worldName, node, dest);
 				case 'warp':
-					if (other.type == 'warp' && other.world == worldName) return other;
+					return OverworldData.partnerOf(worldName, node, dest);
 			}
 		}
 		return null;
@@ -5492,8 +5530,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 	/** Un punto fuera de lo que se ve en el juego, a la izquierda de `from` y a su altura. */
 	function offscreenLeftOf(file:OverworldFile, from:OverworldNodeFile):Array<Float>
 	{
-		var size:Array<Float> = OverworldState.mapSize(file);
-		var area:Array<Float> = OverworldState.cameraArea(size[0], size[1], file.zoom);
+		var area:Array<Float> = OverworldState.viewArea(file, null);
 		var grid:Int = file.gridSize > 1 ? file.gridSize : 16;
 		return [Math.floor((area[0] - 24) / grid) * grid, from.y];
 	}
@@ -5640,15 +5677,13 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		if (!openWorld(destination, '"Ir al destino"')) return;
 
 		// returnNodeIn compara con el mundo abierto: aqui hay que buscar el que apunta a `from`
-		var back:OverworldNodeFile = null;
-		for (other in worldFile.nodes)
+		var back:OverworldNodeFile = OverworldData.partnerOf(from, probe, worldFile);
+		if (back == null) for (other in worldFile.nodes)
 		{
 			var points:Bool = switch (probe.type)
 			{
 				case 'world': other.type == 'exit' && (other.world == null || other.world.length < 1);
-				case 'warp': other.type == 'warp' && other.world == from;
-				case 'exit': (probe.world == null || probe.world.length < 1) ? (other.type == 'world' && other.world == from)
-					: (other.type == 'exit' && other.world == from);
+				case 'exit': (probe.world == null || probe.world.length < 1) && other.type == 'world' && other.world == from;
 				default: false;
 			}
 			if (points)
@@ -5728,7 +5763,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		var salida:OverworldNodeFile = nodeIn(sub, 'salida');
 		check(salida != null && salida.type == 'exit' && salida.world == '' && salida.unlocked, 'el submundo tiene su salida sin destino, abierta');
 		check(salida != null && OverworldData.findNode(sub, sub.startNode) != null && sub.paths.length == 1, 'la salida esta unida al nivel inicial');
-		var area:Array<Float> = OverworldState.cameraArea(OverworldState.mapSize(sub)[0], OverworldState.mapSize(sub)[1], sub.zoom);
+		var area:Array<Float> = OverworldState.viewArea(sub, null);
 		check(salida != null && salida.x < area[0], 'la salida queda fuera de la pantalla (x=${salida.x}, vista desde ${area[0]})');
 		check(OverworldData.checkWorld(sub, subName).length == 0, 'el submundo no da avisos: ' + OverworldData.checkWorld(sub, subName).join(' | '));
 		check(OverworldData.findParentWorld(subName) != null && OverworldData.findParentWorld(subName)[0] == 'zz_self', 'el submundo encuentra a su padre en disco');

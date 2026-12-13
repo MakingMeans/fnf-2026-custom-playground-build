@@ -1,6 +1,8 @@
 package backend;
 
+import backend.OverworldData;
 import flixel.FlxSprite;
+import flixel.graphics.FlxGraphic;
 import flixel.graphics.frames.FlxFrame.FlxFrameAngle;
 import openfl.display.BitmapData;
 import openfl.geom.Point;
@@ -24,16 +26,50 @@ class OverworldTerrain
 	public static inline final EDGE:Int = 3;
 	/** Puente de tablones dibujado en el terreno: se anda por el como por el suelo, pero sin franja beis encima. */
 	public static inline final BRIDGE:Int = 4;
+	/** Algo por lo que se trepa ya dibujado en el terreno (la enredadera de W6): tampoco se pinta nada encima. */
+	public static inline final VINE:Int = 5;
+
+	/** Donde los caminos no necesitan puente ni escalera: el suelo y lo que ya viene dibujado para pasar. */
+	public static inline function isPlain(kind:Int):Bool
+		return kind == GROUND || kind == BRIDGE || kind == VINE;
 
 	var bitmap:BitmapData;
+	/** Los colores propios del mundo (OverworldFile.terrain), o null: entonces manda la regla general (classify). */
+	var cliffs:Array<Int> = null;
+	var edges:Array<Int> = null;
+	var zones:Array<OverworldTerrainZone> = null;
 	var left:Int = 0;
 	var top:Int = 0;
 	var width:Int = 0;
 	var height:Int = 0;
 
-	/** Pinta los sprites del terreno (en su orden de dibujo) en un solo mapa de pixeles. */
-	public function new(sprites:Array<FlxSprite>)
+	/** Guardado entre pantallas (OverworldState.paintedTerrain): quien lo use no lo destruye. */
+	public var shared:Bool = false;
+	var graphic:FlxGraphic = null;
+
+	/** El terreno entero como un solo sprite, en su sitio. Solo para los `shared`: su imagen no se libera con el sprite. */
+	public function toSprite():FlxSprite
 	{
+		if (graphic == null)
+		{
+			graphic = FlxGraphic.fromBitmapData(bitmap, false, null, false);
+			graphic.persist = true;
+		}
+		var spr:FlxSprite = new FlxSprite(left, top);
+		spr.loadGraphic(graphic);
+		spr.antialiasing = false;
+		return spr;
+	}
+
+	/** Pinta los sprites del terreno (en su orden de dibujo) en un solo mapa de pixeles. `colors`: los del mundo. */
+	public function new(sprites:Array<FlxSprite>, ?colors:OverworldTerrainColors)
+	{
+		if (colors != null) zones = colors.zones;
+		if (colors != null && colors.cliffs != null)
+		{
+			cliffs = [for (c in colors.cliffs) Std.parseInt('0x$c')];
+			edges = colors.edges == null ? [] : [for (c in colors.edges) Std.parseInt('0x$c')];
+		}
 		var minX:Float = Math.POSITIVE_INFINITY;
 		var minY:Float = Math.POSITIVE_INFINITY;
 		var maxX:Float = Math.NEGATIVE_INFINITY;
@@ -70,14 +106,27 @@ class OverworldTerrain
 	inline function get_empty():Bool
 		return bitmap == null;
 
-	/** Lo que hay en ese pixel tal cual (NONE, GROUND, CLIFF o EDGE). */
+	/** El tipo de un color en este mundo. */
+	function kindOf(argb:Int):Int
+	{
+		if (cliffs == null) return classify(argb);
+		if (((argb >>> 24) & 0xFF) < 0x80) return NONE;
+		var rgb:Int = argb & 0xFFFFFF;
+		if (edges.contains(rgb)) return EDGE;
+		return cliffs.contains(rgb) ? CLIFF : GROUND;
+	}
+
+	/** Lo que hay en ese pixel tal cual (NONE, GROUND, CLIFF, EDGE, BRIDGE o VINE). */
 	public function rawAt(x:Float, y:Float):Int
 	{
 		if (bitmap == null) return NONE;
 		var px:Int = Math.floor(x) - left;
 		var py:Int = Math.floor(y) - top;
 		if (px < 0 || py < 0 || px >= width || py >= height) return NONE;
-		return classify(bitmap.getPixel32(px, py));
+		if (zones != null)
+			for (zone in zones)
+				if (x >= zone.x && y >= zone.y && x < zone.x + zone.w && y < zone.y + zone.h) return zone.kind == 'vine' ? VINE : BRIDGE;
+		return kindOf(bitmap.getPixel32(px, py));
 	}
 
 	/** Como rawAt, pero un pixel de contorno toma lo que mas haya a su alrededor (hasta 2 px). */
@@ -86,7 +135,7 @@ class OverworldTerrain
 		var kind:Int = rawAt(x, y);
 		if (kind != EDGE) return kind;
 
-		var counts:Array<Int> = [0, 0, 0, 0, 0];
+		var counts:Array<Int> = [0, 0, 0, 0, 0, 0];
 		for (radius in 1...3)
 		{
 			for (offset in [[radius, 0], [-radius, 0], [0, radius], [0, -radius]])
@@ -94,10 +143,11 @@ class OverworldTerrain
 				var other:Int = rawAt(x + offset[0], y + offset[1]);
 				if (other != EDGE) counts[other]++;
 			}
-			if (counts[NONE] + counts[GROUND] + counts[CLIFF] + counts[BRIDGE] > 0) break;
+			if (counts[NONE] + counts[GROUND] + counts[CLIFF] + counts[BRIDGE] + counts[VINE] > 0) break;
 		}
 		if (counts[BRIDGE] > 0 && counts[BRIDGE] >= counts[GROUND] && counts[BRIDGE] >= counts[CLIFF] && counts[BRIDGE] >= counts[NONE])
 			return BRIDGE;
+		if (counts[VINE] > 0 && counts[VINE] >= counts[GROUND] && counts[VINE] >= counts[NONE]) return VINE;
 		if (counts[CLIFF] > counts[GROUND] && counts[CLIFF] >= counts[NONE]) return CLIFF;
 		if (counts[GROUND] >= counts[NONE] && counts[GROUND] > 0) return GROUND;
 		return counts[NONE] > 0 ? NONE : GROUND;
@@ -121,12 +171,6 @@ class OverworldTerrain
 	/** La madera de los puentes de tablones que pintaba tools/world_kit.py (ya no lo usa ningun mundo; se queda por si
 	 * un mapa viejo o uno pintado a mano la lleva). */
 	static final BRIDGE_COLORS:Array<Int> = [0xE8A868, 0xD08848, 0xC47C40, 0xB06830, 0x784820];
-	/**
-	 * Columnas de fondo pintadas en el terreno que no se pisan: se ven como pared pero cuentan como aire, para que un
-	 * camino que pasa por delante lleve puente y no escalera (los pilares de la fortaleza del arco de W3,
-	 * tools/build_world3.py: el gris de su columna, un punto mas azul; el gris tal cual seria suelo).
-	 */
-	static final BACKDROP_COLORS:Array<Int> = [0x585859];
 	static final CLIFF_COLORS:Array<Int> = [
 		0xA088C8, 0x8870B8, // nieve
 		0x586880, 0x405068, // cueva
@@ -140,7 +184,6 @@ class OverworldTerrain
 		var a:Int = (argb >>> 24) & 0xFF;
 		if (a < 0x80) return NONE;
 		var rgb:Int = argb & 0xFFFFFF;
-		if (BACKDROP_COLORS.contains(rgb)) return NONE;
 		if (BRIDGE_COLORS.contains(rgb)) return BRIDGE;
 		if (CLIFF_COLORS.contains(rgb)) return CLIFF;
 		if (GROUND_COLORS.contains(rgb)) return GROUND;
@@ -208,7 +251,7 @@ class OverworldTerrain
 				var py:Int = Math.floor(p[1]) - top;
 				if (px < 0 || py < 0 || px >= width || py >= height) continue;
 				var argb:Int = bitmap.getPixel32(px, py);
-				if (classify(argb) != CLIFF) continue;
+				if (kindOf(argb) != CLIFF) continue;
 				var r:Int = (argb >> 16) & 0xFF;
 				var b:Int = argb & 0xFF;
 				if (r - b >= 24) warm++;
@@ -219,6 +262,8 @@ class OverworldTerrain
 
 	public function destroy()
 	{
+		if (graphic != null) graphic.destroy();
+		graphic = null;
 		if (bitmap != null) bitmap.dispose();
 		bitmap = null;
 	}

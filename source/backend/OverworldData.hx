@@ -33,6 +33,8 @@ typedef OverworldNodeFile =
 	@:optional var danmaku:String; // castillo: jefe del minijuego danmaku (data/danmaku/<id>.json) que se juega antes de
 	                               // su cancion la primera vez (states/DanmakuState.hx)
 	@:optional var shop:String; // type 'shop': la tienda que abre (p. ej. 'gaster_w1': data/gaster_shop/gaster_w1.json)
+	@:optional var pair:String; // 'warp' y 'exit': el id de su pareja en `world`, si entre los dos mundos hay mas de una
+	                            // puerta (W9 y W-1). Sin el, la primera de alli que vuelva aqui. Ver OverworldData.partnerOf
 }
 
 /**
@@ -70,7 +72,8 @@ typedef OverworldPathFile =
 	var dots:String;                // imagen de los puntitos ('' = sin puntitos)
 	var dotAnim:String;
 	var dotSpacing:Float;
-	var unlockedBy:String;          // id del nodo que lo abre al completarse ('' = abierto con sus extremos)
+	var unlockedBy:String;          // id del nodo que lo abre al completarse ('' = abierto con sus extremos; '*' =
+	                                // completar cualquiera de los dos, para un camino al que se llega por ambos lados)
 	var secret:Bool;                // lo abre la salida secreta de `unlockedBy`, no superarlo sin mas
 	var road:Bool;                  // se dibuja como carretera de SMW (ancha, con plataforma en sus nodos) en vez de puntitos
 	var move:String;                // como lo recorre BF: 'walk' | 'swim' (nada donde no hay suelo) | 'climb' (trepa)
@@ -97,6 +100,62 @@ typedef OverworldImageInfo =
 	var anims:Array<String>;
 }
 
+/** Una zona del mapa con caminos de otro color (p. ej. la parte azul de W8). */
+typedef OverworldRoadZone =
+{
+	var x:Float;
+	var y:Float;
+	var w:Float;
+	var h:Float;
+	var color:String; // 'RRGGBB'
+}
+
+/** El aspecto de los caminos de un mundo (13/12/2026). Lo que falte, como siempre (OverworldState.ROAD_COLOR...). */
+typedef OverworldRoadStyle =
+{
+	@:optional var color:String;  // color de la franja, 'RRGGBB'
+	@:optional var bridge:String; // imagen del puente horizontal (como overworld/smw_bridge_h)
+	@:optional var holds:String;  // imagen de los agarres de la piedra (como overworld/smw_holds)
+	@:optional var zones:Array<OverworldRoadZone>;
+	/** Rectangulos [x, y, ancho, alto] donde un camino horizontal es puente aunque haya suelo debajo (el de W5, entre
+	 * dos mesetas): los caminos en vertical pasan por debajo, y BF tambien. */
+	@:optional var bridges:Array<Array<Float>>;
+}
+
+/** Una zona del terreno por la que se pasa sin camino encima: 'vine' (BF trepa) o 'planks' (anda). */
+typedef OverworldTerrainZone =
+{
+	var x:Float;
+	var y:Float;
+	var w:Float;
+	var h:Float;
+	var kind:String;
+}
+
+/**
+ * El terreno de un mundo con paleta propia. Con `cliffs` ('RRGGBB'), lo transparente es aire o agua, `edges` son
+ * contornos, `cliffs` son paredes y todo lo demas es suelo; sin ello, la regla general de OverworldTerrain.
+ */
+typedef OverworldTerrainColors =
+{
+	@:optional var cliffs:Array<String>;
+	@:optional var edges:Array<String>;
+	@:optional var zones:Array<OverworldTerrainZone>;
+}
+
+/**
+ * Lo que tapa los caminos cerrados de un mundo y sus nodos (13/12/2026): las rocas de W2 y W8, los arboles de W5. Cuando un
+ * camino se abre, las suyas se deshacen. Son animaciones de `image`; de cada lista se van alternando.
+ */
+typedef OverworldRocks =
+{
+	var image:String;
+	var land:Array<String>;              // sobre el suelo
+	@:optional var water:Array<String>;  // donde se va nadando o por un puente (sin ellas, ahi no hay rocas)
+	@:optional var spacing:Float;        // cada cuantos pixeles de camino (por defecto, OverworldState.ROCK_SPACING)
+	@:optional var skip:Array<Array<Float>>; // zonas [x, y, ancho, alto] donde no va ninguna
+}
+
 typedef OverworldFile =
 {
 	var displayName:String;
@@ -113,6 +172,11 @@ typedef OverworldFile =
 	var nodes:Array<OverworldNodeFile>;
 	var sprites:Array<OverworldSpriteFile>;
 	var paths:Array<OverworldPathFile>;
+	/** Lo que puede ensenar la camara: [x, y, ancho, alto]. Con 222x166 el mundo es una pantalla fija. */
+	@:optional var camera:Array<Float>;
+	@:optional var roads:OverworldRoadStyle;
+	@:optional var terrain:OverworldTerrainColors;
+	@:optional var rocks:OverworldRocks;
 }
 
 class OverworldData
@@ -126,6 +190,8 @@ class OverworldData
 	public static final DEFAULT_SONG:String = 'tutorial';
 	public static final DEFAULT_WEEK:String = 'tutorial';
 	public static final FOLDER:String = 'overworlds';
+	/** OverworldPathFile.unlockedBy: lo abre completar cualquiera de sus dos extremos. */
+	public static final EITHER_END:String = '*';
 
 	// ------------------------------------------------------------------ archivos
 
@@ -159,7 +225,7 @@ class OverworldData
 	}
 
 	public static function stringify(file:OverworldFile):String
-		return PsychJsonPrinter.print(file, ['nodes', 'sprites', 'paths', 'points', 'unlocks']);
+		return PsychJsonPrinter.print(file, ['nodes', 'sprites', 'paths', 'points', 'unlocks', 'camera', 'zones', 'bridges', 'cliffs', 'edges']);
 
 	/**
 	 * Guarda un mundo en la build (lo que lee el juego) y, si el juego corre desde
@@ -455,6 +521,7 @@ class OverworldData
 	public static function isCompleted(world:String, id:String):Bool
 	{
 		if (world == null || id == null) return false;
+		if (testCompleted.contains('$world::$id')) return true;
 		return getProgress().exists('$world::$id');
 	}
 
@@ -505,8 +572,9 @@ class OverworldData
 		if (openedInWorld(world, file, node, ignoreCompleted)) return true;
 
 		// un warp tambien se abre si su pareja del otro mundo esta abierta (p. ej. el del mundo
-		// central hacia un mundo, en cuanto el castillo de ese mundo abre su warp de vuelta)
-		if (node.type == 'warp' && partnerOpen(world, node)) return true;
+		// central hacia un mundo, en cuanto el castillo de ese mundo abre su warp de vuelta), y una salida que aqui
+		// no abre nadie, igual: es la puerta por la que se llega
+		if (opensFromPartner(file, node) && partnerOpen(world, node)) return true;
 
 		return false;
 	}
@@ -602,6 +670,15 @@ class OverworldData
 	public static function isPathUnlocked(world:String, file:OverworldFile, pth:OverworldPathFile, ?ignore:Array<String>):Bool
 	{
 		if (pth.unlockedBy == null || pth.unlockedBy.length < 1) return true;
+		if (pth.unlockedBy == EITHER_END)
+		{
+			for (id in [pth.a, pth.b])
+			{
+				var end:OverworldNodeFile = findNode(file, id);
+				if (end != null && (ignore == null || !ignore.contains(id)) && isNodeCompleted(world, end)) return true;
+			}
+			return false;
+		}
 		var by:OverworldNodeFile = findNode(file, pth.unlockedBy);
 		if (by == null || (ignore != null && ignore.contains(by.id))) return false;
 		if (pth.secret) return (ignore == null || !ignore.contains(by.id + SECRET)) && isSecretCompleted(world, by.id);
@@ -637,6 +714,7 @@ class OverworldData
 		worldListCache = null;
 		clearableCache.clear();
 		songsCache.clear();
+		OverworldRegions.clearCache();
 	}
 
 	/** Un mundo de disco, leido una sola vez hasta el siguiente clearWorldCache(). No modificarlo. */
@@ -648,33 +726,51 @@ class OverworldData
 	}
 
 	/**
-	 * La pareja de un warp: el warp del mundo destino que apunta de vuelta a `world`, como los
-	 * dos extremos de una tuberia (por donde se entra se sale). null si no hay.
+	 * La pareja de un warp o de una salida con destino: la puerta del mismo tipo del otro mundo que vuelve a `world`,
+	 * como los dos extremos de una tuberia (por donde se entra se sale). Con `pair`, la que diga; si no, la primera que
+	 * no sea de otra. null si no hay. `dest`: el otro mundo, si no es el que hay en disco (lo abierto en el editor).
 	 */
-	public static function warpPartner(world:String, node:OverworldNodeFile):OverworldNodeFile
+	public static function partnerOf(world:String, node:OverworldNodeFile, ?dest:OverworldFile):OverworldNodeFile
 	{
-		if (node == null || node.type != 'warp' || world == null || node.world == null || node.world.length < 1) return null;
+		if (node == null || (node.type != 'warp' && node.type != 'exit') || world == null || node.world == null || node.world.length < 1)
+			return null;
 
-		var dest:OverworldFile = loadCached(node.world);
+		if (dest == null) dest = loadCached(node.world);
 		if (dest == null) return null;
 
+		inline function back(other:OverworldNodeFile):Bool return other.type == node.type && other.world == world;
+		if (node.pair != null && node.pair.length > 0)
+		{
+			var named:OverworldNodeFile = findNode(dest, node.pair);
+			return (named != null && back(named)) ? named : null;
+		}
 		for (other in dest.nodes)
-			if (other.type == 'warp' && other.world == world) return other;
+			if (back(other) && (other.pair == null || other.pair.length < 1 || other.pair == node.id)) return other;
 		return null;
 	}
 
-	/** Un warp que tiene pareja: puede abrirse desde el otro mundo aunque aqui nadie lo desbloquee. */
-	public static inline function opensByPartner(world:String, node:OverworldNodeFile):Bool
-		return world != null && warpPartner(world, node) != null;
+	/**
+	 * Lo que se puede abrir desde el otro mundo: un warp, siempre; una salida, solo si aqui no la abre nadie (la puerta por
+	 * la que se llega, como la ciudad de WX o el hueco de W-1). Las que abre un nivel de aqui esperan a ese nivel.
+	 */
+	static function opensFromPartner(file:OverworldFile, node:OverworldNodeFile):Bool
+	{
+		if (node.type == 'warp') return true;
+		return node.type == 'exit' && !node.unlocked && node.needLevels < 1 && file != null && !anyoneUnlocks(file, node.id);
+	}
+
+	/** Una puerta con pareja que puede abrirse desde el otro mundo aunque aqui nadie la desbloquee. */
+	public static function opensByPartner(file:OverworldFile, world:String, node:OverworldNodeFile):Bool
+		return world != null && opensFromPartner(file, node) && partnerOf(world, node) != null;
 
 	/**
-	 * Si la pareja de un warp esta abierta en su mundo (sin seguir la cadena: evita el bucle) y BF ya ha
+	 * Si la pareja de una puerta esta abierta en su mundo (sin seguir la cadena: evita el bucle) y BF ya ha
 	 * estado en ese mundo: las tuberias del mundo principal (world0) se abren al llegar a su mundo por el
 	 * camino normal, aunque la gris de alli este abierta desde el principio (07/12/2026, regla del usuario).
 	 */
 	static function partnerOpen(world:String, node:OverworldNodeFile):Bool
 	{
-		var partner:OverworldNodeFile = warpPartner(world, node);
+		var partner:OverworldNodeFile = partnerOf(world, node);
 		if (partner == null || !isWorldVisited(node.world)) return false;
 		return openedInWorld(node.world, loadCached(node.world), partner);
 	}
@@ -686,6 +782,7 @@ class OverworldData
 	public static function isWorldVisited(world:String):Bool
 	{
 		if (world == null || world.length < 1) return false;
+		if (testVisited.contains(world)) return true;
 		var list:Dynamic = FlxG.save.data.overworldVisited;
 		if (list != null && Std.isOfType(list, Array) && (list : Array<String>).contains(world)) return true;
 		for (key in getProgress().keys())
@@ -871,7 +968,7 @@ class OverworldData
 
 	/** Algo puede abrir este nodo: un desbloqueo, la regla de "N superados" o su pareja de warp. */
 	public static function hasOpener(file:OverworldFile, node:OverworldNodeFile, ?name:String):Bool
-		return node.unlocked || anyoneUnlocks(file, node.id) || node.needLevels > 0 || opensByPartner(name, node) || isKeyed(node);
+		return node.unlocked || anyoneUnlocks(file, node.id) || node.needLevels > 0 || opensByPartner(file, name, node) || isKeyed(node);
 
 	/** Cuantos niveles con salida secreta tiene el mundo y cuantas se han sacado: [sacadas, total]. */
 	public static function secretCount(world:String, file:OverworldFile):Array<Int>
@@ -892,7 +989,9 @@ class OverworldData
 	 * overworld/star): BF gira y sale volando. Cualquier otro warp es una tuberia: BF se mete dentro.
 	 */
 	public static function isStarWarp(node:OverworldNodeFile):Bool
+	{
 		return node != null && node.image != null && node.image.toLowerCase().indexOf('star') > -1;
+	}
 
 	static function isPipeImage(image:String):Bool
 		return image != null && image.toLowerCase().indexOf('pipe') > -1;
@@ -924,12 +1023,12 @@ class OverworldData
 		return id != null && id.length > 0 && id.indexOf(',') < 0 && id.indexOf('::') < 0 && id.indexOf('#') < 0;
 
 	/**
-	 * Abierto "en principio": desbloqueado al empezar, o un warp que puede abrirse por su pareja
+	 * Abierto "en principio": desbloqueado al empezar, o una puerta que puede abrirse por su pareja
 	 * (en un mundo central todos los warps son asi y ninguno empieza abierto). Si de verdad se
 	 * abre depende del otro mundo: eso lo comprueba simulateGame().
 	 */
-	static inline function openAtStart(name:String, node:OverworldNodeFile):Bool
-		return node.unlocked || (node.type == 'warp' && opensByPartner(name, node));
+	static function openAtStart(file:OverworldFile, name:String, node:OverworldNodeFile):Bool
+		return node.unlocked || opensByPartner(file, name, node);
 
 	/**
 	 * El nodo donde aparece BF con el progreso a cero (misma regla que OverworldState): el inicial
@@ -939,12 +1038,12 @@ class OverworldData
 	public static function firstStartNode(file:OverworldFile, ?name:String):OverworldNodeFile
 	{
 		var start:OverworldNodeFile = findNode(file, file.startNode);
-		if (start != null && openAtStart(name, start)) return start;
+		if (start != null && openAtStart(file, name, start)) return start;
 
 		for (node in file.nodes)
-			if (node.type != 'exit' && openAtStart(name, node)) return node;
+			if (node.type != 'exit' && openAtStart(file, name, node)) return node;
 		for (node in file.nodes)
-			if (openAtStart(name, node)) return node;
+			if (openAtStart(file, name, node)) return node;
 		return null;
 	}
 
@@ -962,19 +1061,10 @@ class OverworldData
 
 		for (node in file.nodes)
 		{
-			if (result.contains(node) || !openAtStart(name, node)) continue;
-			if (node.type == 'warp' && opensByPartner(name, node)) result.push(node);
-			else if (isArrivalDoor(name, node)) result.push(node);
+			if (result.contains(node) || node.world == name || !openAtStart(file, name, node)) continue;
+			if (partnerOf(name, node) != null) result.push(node);
 		}
 		return result;
-	}
-
-	/** Una salida con destino por la que tambien se llega: el mundo destino tiene una que vuelve aqui. */
-	static function isArrivalDoor(name:String, node:OverworldNodeFile):Bool
-	{
-		if (node.type != 'exit' || node.world == null || node.world.length < 1 || node.world == name) return false;
-		var dest:OverworldFile = loadCached(node.world);
-		return dest != null && Lambda.exists(dest.nodes, n -> n.type == 'exit' && n.world == name);
 	}
 
 	/**
@@ -1007,7 +1097,7 @@ class OverworldData
 
 		var open:Map<String, Bool> = new Map<String, Bool>();
 		for (node in file.nodes) // los nodos con llave: se supone que el jugador la consigue
-			if (openAtStart(name, node) || isKeyed(node)) open.set(node.id, true);
+			if (openAtStart(file, name, node) || isKeyed(node)) open.set(node.id, true);
 
 		var completed:Map<String, Bool> = new Map<String, Bool>();
 		var completedCount:Int = 0;
@@ -1016,6 +1106,7 @@ class OverworldData
 		inline function pathOpen(pth:OverworldPathFile):Bool
 		{
 			if (pth.unlockedBy == null || pth.unlockedBy.length < 1) return true;
+			if (pth.unlockedBy == EITHER_END) return completed.exists(pth.a) || completed.exists(pth.b);
 			if (!completed.exists(pth.unlockedBy)) return false;
 			if (!pth.secret) return true;
 			var by:OverworldNodeFile = findNode(file, pth.unlockedBy);
@@ -1210,10 +1301,10 @@ class OverworldData
 			if (node.needLevels > 0 && countDone(world, file) >= node.needLevels) return true;
 
 			// por su pareja, como partnerOpen: solo si BF ya ha llegado a ese mundo
-			if (viaPartner && node.type == 'warp' && Lambda.exists(reachedList, e -> e[0] == node.world))
+			if (viaPartner && opensFromPartner(file, node) && Lambda.exists(reachedList, e -> e[0] == node.world))
 			{
 				var dest:OverworldFile = fileOf(node.world);
-				var partner:OverworldNodeFile = dest == null ? null : Lambda.find(dest.nodes, n -> n.type == 'warp' && n.world == world);
+				var partner:OverworldNodeFile = dest == null ? null : partnerOf(world, node, dest);
 				if (partner != null && opened(node.world, dest, partner, false)) return true;
 			}
 			return false;
@@ -1222,6 +1313,8 @@ class OverworldData
 		function pathOpened(world:String, file:OverworldFile, pth:OverworldPathFile):Bool
 		{
 			if (pth.unlockedBy == null || pth.unlockedBy.length < 1) return true;
+			if (pth.unlockedBy == EITHER_END)
+				return Lambda.exists([findNode(file, pth.a), findNode(file, pth.b)], n -> n != null && isDone(world, n));
 			var by:OverworldNodeFile = findNode(file, pth.unlockedBy);
 			if (by == null) return false;
 			return pth.secret ? isSecretDone(world, by) : isDone(world, by);
@@ -1367,7 +1460,7 @@ class OverworldData
 				{
 					// como una tuberia: se sale encima de su pareja si esta abierta, y sin pila
 					var dest:OverworldFile = fileOf(target);
-					var partner:OverworldNodeFile = Lambda.find(dest.nodes, n -> n.type == 'warp' && n.world == world);
+					var partner:OverworldNodeFile = partnerOf(world, node, dest);
 					if (partner != null && opened(target, dest, partner))
 					{
 						if (reach(target, partner.id)) changed = true;
@@ -1379,7 +1472,8 @@ class OverworldData
 				{
 					// de lado: se entra andando por la salida de alli que apunta de vuelta
 					var dest:OverworldFile = fileOf(target);
-					var door:OverworldNodeFile = Lambda.find(dest.nodes, n -> n.type == 'exit' && n.world == world && opened(target, dest, n));
+					var back:OverworldNodeFile = partnerOf(world, node, dest);
+					var door:OverworldNodeFile = (back != null && opened(target, dest, back)) ? back : null;
 
 					// la primera vez que se puede pisar esta salida, aunque se haya completado todo lo
 					// alcanzable, su puerta de vuelta sigue cerrada: BF llegaria alli a su nodo inicial
@@ -1387,7 +1481,7 @@ class OverworldData
 					if (!seenExits.exists(exitKey))
 					{
 						seenExits.set(exitKey, true);
-						if (door == null && closedDoors != null && Lambda.exists(dest.nodes, n -> n.type == 'exit' && n.world == world))
+						if (door == null && closedDoors != null && back != null)
 							closedDoors.push(exitKey);
 					}
 					if (door != null)
@@ -1500,6 +1594,10 @@ class OverworldData
 
 	/** Llaves de prueba (debug, `-test-key <llave>`): cuentan como tenidas pero no se guardan. */
 	public static var testKeys:Array<String> = [];
+	/** Nodos superados de prueba (debug, `-reveal <nodo>`): "mundo::nodo"; tampoco se guardan. */
+	public static var testCompleted:Array<String> = [];
+	/** Los mundos pisados con `-shot`, que no guarda la partida: solo en memoria. */
+	public static var testVisited:Array<String> = [];
 
 	public static function giveKey(id:String)
 	{
@@ -1618,7 +1716,12 @@ class OverworldData
 			if (pairs.exists(key)) note(pth.a, 'Camino ${pth.a} <-> ${pth.b} repetido.');
 
 			// camino con condicion propia: quien lo abre tiene que existir y poder completarse
-			if (pth.unlockedBy != null && pth.unlockedBy.length > 0)
+			if (pth.unlockedBy == EITHER_END)
+			{
+				if (!Lambda.exists(file.nodes, n -> (n.id == pth.a || n.id == pth.b) && canBeCompleted(n)))
+					note(pth.a, 'Camino ${pth.a} <-> ${pth.b}: lo abre completar uno de sus dos nodos, pero ninguno se completa.');
+			}
+			else if (pth.unlockedBy != null && pth.unlockedBy.length > 0)
 			{
 				var by:OverworldNodeFile = findNode(file, pth.unlockedBy);
 				if (by == null) note(pth.a, 'Camino ${pth.a} <-> ${pth.b}: lo abre "${pth.unlockedBy}", que no existe, asi que no se abre nunca.');
@@ -1668,7 +1771,7 @@ class OverworldData
 			if (node.type == 'warp')
 			{
 				var dest:OverworldFile = (node.world != null && node.world.length > 0) ? loadCached(node.world) : null;
-				var partner:OverworldNodeFile = (dest != null && name != null) ? warpPartner(name, node) : null;
+				var partner:OverworldNodeFile = (dest != null && name != null) ? partnerOf(name, node) : null;
 				if (node.world == null || node.world.length < 1) warn(node.id, '"${node.id}": el warp no tiene mundo destino.');
 				else if (dest == null) pending(node.id, '"${node.id}": lleva a "${node.world}", un mundo que todavia no existe.');
 				else if (name != null && partner == null)
@@ -1714,20 +1817,24 @@ class OverworldData
 					warn(node.id, '"${node.id}": "${node.world}" no se puede superar entero (tiene algo inalcanzable dentro), asi que este nodo nunca se completa ni abre lo suyo.');
 			}
 
-			// dos warps (o dos salidas con destino) hacia el mismo mundo: las parejas y las
-			// llegadas se buscan por mundo, asi que siempre ganaria el primero
+			// dos warps (o dos salidas con destino) hacia el mismo mundo: hay que decir cual va con cual (`pair`), o las dos
+			// llevarian a la misma puerta de alli
 			if ((node.type == 'warp' || node.type == 'exit') && node.world != null && node.world.length > 0)
 			{
-				var first:OverworldNodeFile = Lambda.find(file.nodes, n -> n.type == node.type && n.world == node.world);
-				if (first != null && first != node)
-					warn(node.id, '"${node.id}": ya hay otro ${node.type} hacia "${node.world}" ("${first.id}"). Solo se empareja el primero: usa uno por mundo.');
+				var named:Bool = node.pair != null && node.pair.length > 0;
+				if (named && name != null && loadCached(node.world) != null && partnerOf(name, node) == null)
+					warn(node.id, '"${node.id}": su pareja "${node.pair}" no existe en "${node.world}" o no es un ${node.type} que vuelva aqui.');
+				var first:OverworldNodeFile = Lambda.find(file.nodes, n -> n.type == node.type && n.world == node.world
+					&& (n.pair == null || n.pair.length < 1 || n.pair == node.pair));
+				if (first != null && first != node && (!named || first.pair == node.pair))
+					warn(node.id, '"${node.id}": ya hay otro ${node.type} hacia "${node.world}" ("${first.id}"). Di en "Pareja" con cual va cada uno.');
 			}
 
 			// salida con destino: transicion de lado a otro mundo
 			if (node.type == 'exit' && node.world != null && node.world.length > 0)
 			{
 				var dest:OverworldFile = loadCached(node.world);
-				var back:OverworldNodeFile = (dest != null && name != null) ? Lambda.find(dest.nodes, n -> n.type == 'exit' && n.world == name) : null;
+				var back:OverworldNodeFile = (dest != null && name != null) ? partnerOf(name, node) : null;
 				if (dest == null) pending(node.id, '"${node.id}": la salida lleva a "${node.world}", un mundo que todavia no existe.');
 				else if (name != null && back == null)
 					warn(node.id, '"${node.id}": "${node.world}" no tiene ninguna salida de vuelta hacia aqui, asi que BF aparecera alli en su nodo inicial.');
@@ -1772,7 +1879,7 @@ class OverworldData
 
 		var start:OverworldNodeFile = findNode(file, file.startNode);
 		if (start == null) warn(null, 'El nodo inicial "${file.startNode}" no existe.');
-		else if (!openAtStart(name, start)) warn(start.id, 'El nodo inicial "${start.id}" no esta desbloqueado al empezar.');
+		else if (!openAtStart(file, name, start)) warn(start.id, 'El nodo inicial "${start.id}" no esta desbloqueado al empezar.');
 		else if (start.type == 'exit') warn(start.id, 'El nodo inicial "${start.id}" es una salida: BF apareceria en ella (suelen estar fuera de pantalla).');
 
 		if (firstStartNode(file, name) == null)
@@ -1800,8 +1907,7 @@ class OverworldData
 			for (node in file.nodes)
 			{
 				if (!closedDoors.contains('$name::${node.id}')) continue;
-				var dest:OverworldFile = loadCached(node.world);
-				var back:OverworldNodeFile = dest == null ? null : Lambda.find(dest.nodes, n -> n.type == 'exit' && n.world == name);
+				var back:OverworldNodeFile = partnerOf(name, node);
 				note(node.id, '"${node.id}": se puede pisar antes de que se abra su salida de vuelta en "${node.world}"'
 					+ (back != null ? ' ("${back.id}")' : '') + ': BF llegaria alli a su nodo inicial.');
 			}

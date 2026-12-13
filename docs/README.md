@@ -16,6 +16,7 @@ pendientes. Leer solo lo que pida la tarea.
 | El minijuego danmaku o Extras | `specs/danmaku.md` |
 | La pantalla de códigos | `specs/codes.md` |
 | Menús, flujo entre pantallas, Freeplay, música y bucles | `specs/menus-and-flow.md` |
+| Saber qué canciones hay hechas, sus secretos y en qué nodo están | `CANCIONES.md` |
 | Portar o arreglar una canción | `specs/songs.md` → `SONG_PORTS.md` (sección de la canción) |
 | Tocar PlayState, pausa, game over, controles u otro archivo original de Psych | `specs/engine-changes.md` |
 | Compilar, probar, capturar o arrancar directo en algo | `guides/testing.md` |
@@ -41,6 +42,7 @@ docs/
     DECISIONS.md       decisiones del usuario
     BACKLOG.md         pendientes y problemas conocidos
   OVERWORLD.md         manual largo del overworld y del editor (tutorial, controles, cada mundo)
+  CANCIONES.md         lista de canciones hechas: secretos y mundo y nodo de cada una
   SONG_PORTS.md        detalle de cada canción portada
   CREDITS.md           créditos de canciones, mods, arte, fuentes y música
   BUILDING.md          guía de compilación original de Psych

@@ -119,15 +119,11 @@ aquí en adelante, `Q/`).
     recortados de ella; los peces son su `warpzone/1/bg2`.
   - Sprites de BF en el mapa, punto de los caminos, castillo, estrella, tubería, tubería gris
     (`pipegray`), humo y anillo (`assets/images/warpzone/`).
-  - La tienda de Gaster del mundo 1, ya abierta con la llave, es su nivel corrupto de Game Boy
+  - Las tiendas de Gaster de W3 y W4, ya abiertas, son su nivel corrupto de Game Boy
     (`warpzone/4/gbaura` y `gb_level`, montados juntos, con su parpadeo de aparición).
-  - El mundo de las estrellas (`star_world`, el de viajar rápido entre mundos) se basa en su Star Road
-    (mundo 3): las columnas con estrellas (`warpzone/3/bg2.png`, enteras), la luna y los colores del
-    cielo, de las nubes y del arcoíris (`warpzone/3/bg1.png`, `path.png`).
-  - El bosque (`world2`) imita su mundo 2 (`warpzone/2/bg1.png`): la hierba con matitas, el lago y los
+  - El bosque (W4, `world4`) imita su mundo 2 (`warpzone/2/bg1.png`): la hierba con matitas, el lago y los
     árboles con ojos (de la biblioteca de decorados).
-  - La música provisional de los mundos 3 a 7: la de sus mapas que ya no usamos (`music/warpzone/2B`, `1`,
-    `0`, `4` y `5`).
+  - La música de W0 y la provisional de W2, W3 y W5-W10: la de sus mapas (`music/warpzone/`).
   - La biblioteca de decorados del editor (`images/overworld/props/mm_*`) recorta piezas de sus mapas:
     bosque (`warpzone/2`), Star Road (`warpzone/3`), fortaleza (`warpzone/4`), castillo y lava
     (`warpzone/5`) y tuberías (`warpzone/6`).

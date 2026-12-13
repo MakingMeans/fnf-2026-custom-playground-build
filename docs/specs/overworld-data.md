@@ -1,6 +1,6 @@
 # Overworld: formato, partida y validación
 
-> Estado: probado y commiteado (ampliado hasta el 05/12/2026); `overworldVisited` (07/12/2026) sin probar · Última revisión: 07/12/2026
+> Estado: probado y commiteado (ampliado hasta el 05/12/2026); `overworldVisited` (07/12/2026), `camera`, `terrain`, `roads` y regiones (13/12/2026) sin probar · Última revisión: 13/12/2026
 > Formato comentado campo a campo: `docs/OVERWORLD.md`, sección "5. Formato del JSON"
 
 Todo lo que es dato del mapa: el JSON de cada mundo, lo que se guarda en la partida y las comprobaciones que avisan
@@ -9,12 +9,22 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
 ## JSON de un mundo (`assets/shared/overworlds/<mundo>.json`)
 
 - **Raíz**: `displayName`, `bg`/`bgAnim`/`bgFps`/`bgTile`, `music`, `zoom`, `gridSize`, `startNode`, `player`,
-  `walkSpeed`, `nodes`, `paths`, `sprites`.
+  `walkSpeed`, `nodes`, `paths`, `sprites`. Opcionales (13/12/2026):
+  - `camera` `[x, y, ancho, alto]`: lo que puede enseñar la cámara. Con 222x166, una pantalla fija.
+  - `terrain`: `cliffs` y `edges` (colores `RRGGBB` de paredes y contornos; lo demás opaco es suelo y lo transparente,
+    agua o aire) y `zones` (`{x, y, w, h, kind}`: `vine` se trepa, `planks` se anda, sin dibujar nada encima). Sin
+    `terrain` manda la regla general de `OverworldTerrain.classify`.
+  - `roads`: `color` de la franja, `bridge` y `holds` (imágenes del puente horizontal y de los agarres), `zones`
+    (rectángulos con otro color) y `bridges` (`[x, y, ancho, alto]`: puentes elevados sobre otro camino).
+  - `rocks`: lo que tapa los caminos cerrados: rocas en W2 y W8, árboles en W5. `image` (atlas) y qué animaciones van en el suelo
+    (`land`) y en el agua (`water`; sin ellas, en el agua no hay nada); `spacing`, cada cuántos píxeles (13); `skip`,
+    zonas `[x, y, ancho, alto]` donde no va ninguna. Cómo funcionan: `overworld-map.md`.
 - **Nodo**: `id`, `x`/`y` (centro, en píxeles del mapa), `type` (`level|world|empty|exit|warp|shop|door`), `image`,
   `anim`, `animDone`, `fps`, `name`, `song`, `week`, `difficulty` (no se usa: todo es Hard), `world`, `unlocked`,
   `unlocks`, `needLevels`, `secretUnlocks`, `secretMode` (`fc|accuracy|song`), `secretMisses`, `secretAccuracy`,
-  `key`, `shop`, `danmaku`.
-- **Camino**: `a`, `b`, `points` (curvas), `dots`/`dotAnim`/`dotSpacing`, `unlockedBy`, `secret`, `road`, `move`
+  `key`, `shop`, `danmaku`, `pair` (en un `warp` o un `exit`: el `id` de su pareja en el mundo `world`; solo hace falta si
+  entre los dos mundos hay más de una puerta).
+- **Camino**: `a`, `b`, `points` (curvas), `dots`/`dotAnim`/`dotSpacing`, `unlockedBy` (un nodo, o `*`: cualquiera de las dos puntas), `secret`, `road`, `move`
   (`walk|swim|climb`), `style` (`''|rainbow`).
 - **Decorado**: `image`, `anim`, `fps`, `x`, `y`, `flipX/Y`, `scale`, `alpha`, `front`, `depth` (`''|ground|ysort`),
   `piece` (id de pieza: varios decorados que se mueven juntos en el editor).
@@ -22,6 +32,12 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
 - Campos nuevos siempre con valor por defecto (`applyDefaults`): los JSON viejos siguen valiendo.
 - El editor guarda en dos sitios: `export/<build>/windows/bin/assets/shared/overworlds/` y el repo.
   `sync-overworlds.bat` copia de la build al repo.
+
+## Regiones (`assets/shared/data/overworld_regions.json`)
+
+`{"<región>": {"width", "height", "worlds": [{"world", "x", "y"}]}}`: mundos que comparten mar y dónde cae el (0, 0) de
+cada uno. La lee `OverworldRegions` y la escribe `tools/build_main_map.py`. Las copias de prueba `zz_<mundo>` ocupan el
+sitio del mundo de verdad.
 
 ## Partida (`FlxG.save.data`)
 
@@ -39,9 +55,13 @@ La debug y la release comparten partida (`funkin.sol`). El juego la reescribe al
 
 ## Reglas de apertura (funciones clave)
 
-- `isUnlocked(...)` → `openedInWorld` (+ `partnerOpen` para warps, con `loadCached`: la pareja abierta **y su mundo
+- `isUnlocked(...)` → `openedInWorld` (+ `partnerOpen`, con `loadCached`: la pareja abierta **y su mundo
   ya visitado**, `isWorldVisited`; así las tuberías de `world0` se abren al llegar a su mundo), `isKeyed`, `needLevels`
   (`completedCount`, que no cuenta los `world` de vuelta: `isBackLink`).
+- Qué se abre desde el otro mundo (`opensFromPartner`): un `warp`, siempre; un `exit`, solo si en su mundo no lo abre nadie
+  (la puerta por la que se llega, como la ciudad de WX). Con `pair`, una tubería de llegada no se deja abierta de inicio: la
+  abre su pareja, y así no se puede saltar lo que hay entre las dos.
+- `partnerOf(mundo, nodo)`: la puerta de allí por la que se sale: la de `pair` o, si no hay, la primera que vuelva a este mundo.
 - `isPathUnlocked` (para `unlockedBy`/`secret`), usado en `isPathOpen`, `tryWalk`, `arrivalPlan` y las simulaciones.
 - `isNodeCompleted`: un `world` cuenta como superado si su mundo está superado (`isWorldCleared`, recursivo; los
   nodos que vuelven a un padre son salidas y no cuentan).
@@ -56,7 +76,7 @@ La debug y la release comparten partida (`funkin.sol`). El juego la reescribe al
 `OverworldState` la imprime al cargar). Avisa de:
 - nodos sin caminos, cerrados sin quien los abra (`hasOpener`), niveles sin canción, `world` roto o a sí mismo,
   submundos sin `exit`, bucles de `world`, varios mapas padre, nodo inicial `exit` o cerrado;
-- warps sin pareja, dos warps/salidas al mismo mundo, parejas que se esperan entre sí;
+- warps sin pareja, dos warps/salidas al mismo mundo sin decir su `pair`, parejas que se esperan entre sí;
 - tuberías grises que no van al mundo principal (`HUB_WORLD` = `world0`) o más de una gris en un mundo (fuera de world0; desde el 07/12/2026, en lugar de "castillos que abren una tubería no gris"); jefe de danmaku inexistente;
 - lo inalcanzable: `simulateReachable` (este mundo, desde `entryNodes`, completando lo alcanzable hasta un punto fijo)
   y `simulateGame` (la partida entera desde `gameStartWorld()`, siguiendo la pila con `returnTo`).

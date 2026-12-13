@@ -28,18 +28,17 @@ menú **EXTRAS** del menú principal deja repetir cualquier jefe ya visto.
 
 | Id | Nombre | Castillo | Campo |
 |---|---|---|---|
-| `conch` | Tidal Conch | world1 (World of Chaos) | `island` |
+| `conch` | Tidal Conch | world1 (Grass Castle) | `island` |
 | `turntable` | Dune Turntable | world2 (Cliff Castle) | `desert` |
 | `crystal` | Echo Crystal | world3 (Crystal Castle) | `cave` |
 | `sentinel` | Speaker Sentinel | world4 (Forest Castle) | `forest` |
-| `metronome` | Star Metronome (antes Frost Metronome) | world6 (último nivel, `w6-5`: no hay castillo) | `stars` (antes `snow`) |
-| `maestro` | The Dark Maestro | world7 (lo alto de la torre, `w7-3`) | `bowser` |
+| `metronome` | Star Metronome (antes Frost Metronome) | world6 (Star Castle) | `stars` (antes `snow`) |
+| `maestro` | The Dark Maestro | world7 (Snow Tower) | `bowser` |
 | `drum` | Magma Drum | world8 (Inferno Castle) | `lava` |
-| `amp` | Iron Amplifier | world9 (Final Fortress) | `fortress` |
+| `amp` | Iron Amplifier | world9 (Iron Fortress) | `fortress` |
 
-Orden fijo en `DanmakuData.LIST` (es el de Extras): el de los mundos. W5 se queda sin jefe (8 jefes, 9 mundos con
-castillo). Su campo `castle` (lo que se ve en el HUD y en Extras) es el número de su mundo ("Castle 4"...; el de
-W6, "World 6"). El campo `stars` lo hace `tools/ports/tales_of_danmaku.py` (el lago y la carta de Cirno con el morado
+Orden fijo en `DanmakuData.LIST` (es el de Extras): el de los mundos. W5, W10, W-1, WA y WB se quedan sin
+jefe (hay 8). Su campo `castle` (lo que se ve en el HUD y en Extras) es el número de su mundo ("Castle 4"...). El campo `stars` lo hace `tools/ports/tales_of_danmaku.py` (el lago y la carta de Cirno con el morado
 del cielo de W6; `--fields` hace solo los campos).
 
 ## Datos
@@ -197,3 +196,4 @@ enseña las teclas configuradas.
 | 06/12/2026 | Hitbox de ToD (radio 1, punto y aspas como las suyas) en vez del choque por píxeles; deathbomb de 0,15 s; maquetas de los sprites nuevos y de tres propuestas de BF |
 | 06/12/2026 | Vuelven el BF del mapa trepando y los micrófonos de siempre, que suben con él al ganar; hitbox centrada en una esquina de píxel en medio de BF, exacta |
 | 07/12/2026 | Jefes repartidos por los castillos de los mundos nuevos (W1-W4, W6-W9); el metrónomo pasa a W6 como Star Metronome, con el campo `stars` |
+| 13/12/2026 | Los jefes de W6, W7 y W9 pasan a los castillos de los mundos rediseñados (Star Castle, Snow Tower, Iron Fortress) |

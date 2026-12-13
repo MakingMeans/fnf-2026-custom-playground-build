@@ -8,4 +8,12 @@
 	<SubTexture name="pressed_red0000" x="80" y="0" width="16" height="16"/>
 	<SubTexture name="blue0000" x="96" y="0" width="16" height="16"/>
 	<SubTexture name="pressed_blue0000" x="112" y="0" width="16" height="16"/>
+	<SubTexture name="orange0000" x="128" y="0" width="16" height="16"/>
+	<SubTexture name="pressed_orange0000" x="144" y="0" width="16" height="16"/>
+	<SubTexture name="purple0000" x="160" y="0" width="16" height="16"/>
+	<SubTexture name="pressed_purple0000" x="176" y="0" width="16" height="16"/>
+	<SubTexture name="brown0000" x="192" y="0" width="16" height="16"/>
+	<SubTexture name="pressed_brown0000" x="208" y="0" width="16" height="16"/>
+	<SubTexture name="black0000" x="224" y="0" width="16" height="16"/>
+	<SubTexture name="pressed_black0000" x="240" y="0" width="16" height="16"/>
 </TextureAtlas>

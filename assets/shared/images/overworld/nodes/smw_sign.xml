@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="smw_sign.png">
+	<SubTexture name="n010000" x="0" y="0" width="16" height="16"/>
+	<SubTexture name="n020000" x="16" y="0" width="16" height="16"/>
+	<SubTexture name="n030000" x="32" y="0" width="16" height="16"/>
+	<SubTexture name="n040000" x="48" y="0" width="16" height="16"/>
+	<SubTexture name="n050000" x="64" y="0" width="16" height="16"/>
+	<SubTexture name="n060000" x="80" y="0" width="16" height="16"/>
+	<SubTexture name="n070000" x="96" y="0" width="16" height="16"/>
+	<SubTexture name="n080000" x="112" y="0" width="16" height="16"/>
+	<SubTexture name="n090000" x="128" y="0" width="16" height="16"/>
+	<SubTexture name="n100000" x="144" y="0" width="16" height="16"/>
+</TextureAtlas>

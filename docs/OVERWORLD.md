@@ -172,9 +172,9 @@ La forma fácil: elige el nodo (V) y pulsa **A** (o el botón *Elegir aspecto (A
 nombre; **un clic** en uno se lo pone al nodo con su animación, su aspecto al superarlo y sus FPS (CTRL+Z
 lo deshace) y los nodos nuevos salen con él. Esa paleta no pinta. Hay: niveles grandes y medianos
 (amarillo, rojo), el blanco, niveles en tierra, el punto de Mario's Madness, casa de Yoshi,
-casa, castillos (el de MM; la torre de SMW sola o con su cartel del 1 al 7 a la derecha, *Cast. N*, o a la
-izquierda, *N Cast.*; el castillo de Bowser con o sin el cartel BOWSER), los 4 interruptores
-(pulsados al superarlos), estrellas, tuberías (verde, gris, SMW), puerta azul, el vacío de Game Boy, el
+casa, castillos (el de MM; la torre de SMW sola o con su cartel del 1 al 10, -1, A o B a la derecha, *Cast. N*, o a la
+izquierda, *N Cast.*; el castillo de Bowser con o sin el cartel BOWSER), los 8 interruptores (amarillo, verde, rojo, azul, naranja, morado, café y negro;
+pulsados al superarlos), estrellas, tuberías (verde, gris, verde oscuro, morada, SMW), puerta azul, el vacío de Game Boy, el
 candado e *Invisible*. La lista está en `NODE_LOOKS` (OverworldEditorState); los de SMW los recorta
 `tools/build_node_sprites.py` de `og_mario/level_tiles` y `level_blocks`, cada uno en su atlas de
 `overworld/nodes/`.
@@ -330,7 +330,7 @@ y la separación entre ellos, y además:
     (tierra, desierto, bosque, W0) la de largueros y peldaños (`overworld/smw_ladder`, 14x8); en una de piedra gris o
     fría (cueva, ceniza, fortaleza, nieve) agarres a un lado y a otro (`overworld/smw_holds`, 10x8). Lo decide el
     color de la pared (`OverworldTerrain.isStoneCliff`). Los peldaños o agarres van centrados en el tramo, con el
-    mismo hueco arriba y abajo, y siempre enteros;
+    mismo hueco arriba y abajo, y siempre enteros (los agarres, además, por parejas);
   - sobre el agua, la lava o el aire: puntitos blancos si el camino es *nadando* y, si es *andando*, un **puente de
     SMW** (07/12/2026): el de piedra (`overworld/smw_bridge_h`, un pilar de 8x16 que se repite) donde el camino va en
     horizontal y el de peldaños (`overworld/smw_bridge_v`, 14x6, sin las filas negras que cortaban el original cada
@@ -567,14 +567,11 @@ que apunte al mapa de fuera te lleva de vuelta a él (no te mete "otra vez dentr
   la de Gaster de Friday Night Dustin' (`states/GasterShopState.hx`); al salir se vuelve al mismo
   nodo. Aspecto por defecto: `overworld/gb_void` (abajo).
 
-**La tienda de Gaster del mundo 1** (plan del usuario, 16/11/2026): no hay puerta. La tienda (`tienda`) es un
-nodo con la llave `world1_key` (la de Bad Day): sin ella es un nodo normal pero blanco y su camino desde
-Bad Day (a la derecha, arriba y a la derecha, como lo dibujó el usuario) no se ve; con ella, al volver al
-mapa crece el camino y, al llegar, el vacío del nivel corrupto de Game Boy de Mario's Madness sustituye al
-nodo blanco. Imagen `overworld/gb_void` (`warpzone/4/gbaura` + `gb_level`, la
-monta `build_world1.py`): `closed` = el nodo blanco; `unlock` = el vacío parpadea 1 s detrás del nodo (como
-el FlxFlicker de su WarpState) y luego, ya sin él, la estática se junta en un punto; `open` = el vacío con
-el punto, sobre el que se pone BF.
+**Las tiendas de Gaster del mapa** están en W3 y W4 (13/12/2026; antes, también en W1, W2, W8 y W9). No llevan llave:
+las abre superar un nivel. Se ven como un nodo blanco hasta que se abre su camino y entonces aparece el vacío del nivel
+corrupto de Game Boy de Mario's Madness (`overworld/gb_void`: `warpzone/4/gbaura` + `gb_level`): `closed` = el nodo
+blanco; `unlock` = el vacío parpadea 1 s detrás del nodo y luego la estática se junta en un punto; `open` = el vacío con
+el punto, sobre el que se pone BF. La llave de Bad Day no abre hoy ningún nodo (`docs/CANCIONES.md`).
 
 **R dos veces en el mapa** borra el progreso de ese mundo y sus submundos, y además quita las llaves
 que abren algo en ellos (la de Bad Day vuelve a salir en la canción) y olvida las visitas a sus tiendas
@@ -593,9 +590,9 @@ cosas. Prueba de la pantalla sin sumar EXP: `run_songtest.ps1 -Song <canción> -
 
 ### Regla: tuberías grises
 
-La tubería que abre el castillo de un mundo es **gris** (`overworld/pipegray`, la de Mario's Madness
-sin su versión con glitch); su pareja del otro mundo también. Se coloca igual que la verde (mismo
-tamaño y mismo centrado). *Comprobar mundo* avisa si un castillo abre una tubería que no es gris.
+Cada mundo tiene **una sola** tubería gris (`overworld/pipegray`), la que va a W0 (`world0`); su pareja de allí
+también es gris. Las que van a otro mundo son verdes (`overworld/pipe`). Se colocan igual. *Comprobar mundo* avisa si
+una gris va a otro sitio o si hay más de una.
 
 Pruebas (debug): `-gaster-shop <tienda>` abre la tienda directamente (sin apuntar la visita; con
 `-forget` borra la marca de "ya visitada"), y `-test-key <llave>` junto a `-overworld` da esa llave
@@ -622,15 +619,17 @@ abriendo el menú, y un warp es un salto "global" que olvida de qué castillos v
 entrar a un submundo por un warp, su salida sabe sola a qué mapa de fuera llevar). Si el destino
 no tiene pareja, BF aparece en su nodo inicial (*Comprobar mundo* lo avisa).
 
-**Un warp por mundo destino** (y una salida con destino por mundo): la pareja se busca por mundo,
-así que una segunda tubería hacia el mismo mundo se emparejaría con la primera. *Comprobar mundo*
-lo avisa, y también si dos warps emparejados se esperan el uno al otro y ninguno se abre nunca.
+**Varias puertas entre los mismos dos mundos**: la pareja se busca por mundo, así que una segunda
+tubería hacia el mismo mundo se emparejaría con la primera. Si hay más de una, escribe en cada una
+el ID de la suya de allí en **Pareja (id allí)** (así van las dos tuberías moradas entre W-1 y W9).
+*Comprobar mundo* avisa si falta, y también si dos warps emparejados se esperan el uno al otro y ninguno se abre nunca.
 
 Diferencia con las salidas `exit`: la salida se activa **al pisarla** (pensada para caminos que
 se van de la pantalla) y el warp **con ENTER** (una tubería, una estrella...).
 
 Un warp se desbloquea como cualquier nodo (por ejemplo, que lo abra el castillo del mundo con el
-modo ENLAZAR), **y además se abre solo cuando su pareja está abierta**. Así se monta un **mundo
+modo ENLAZAR), **y además se abre solo cuando su pareja está abierta**. A una salida `exit` le pasa
+lo mismo si en su mundo no la abre nadie: es la puerta por la que se llega. Así se monta un **mundo
 central**:
 
 1. En cada mundo, un `warp` con destino al mundo central, desbloqueado por su castillo.
@@ -743,6 +742,18 @@ de la build al repo. También existe **Guardar como...** para elegir la ruta a m
   "player": "overworld/overworld_bf",
   "walkSpeed": 60,                    // píxeles por segundo
 
+  // los tres siguientes son opcionales
+  "camera": [0, 0, 222, 166],         // lo que puede enseñar la cámara: con ese tamaño, una pantalla fija
+  "terrain": {                        // colores de un terreno con paleta propia ('RRGGBB'); lo demás es suelo
+    "cliffs": ["304860"], "edges": ["001028"],
+    "zones": [{ "x": 0, "y": 0, "w": 16, "h": 96, "kind": "vine" }]  // "vine" = se trepa | "planks" = se anda
+  },
+  "roads": {                          // aspecto de los caminos
+    "color": "304860", "bridge": "overworld/smw_bridge_h_w3", "holds": "overworld/smw_holds_w3",
+    "zones": [{ "x": 88, "y": 131, "w": 40, "h": 37, "color": "304068" }],  // trozos con otro color
+    "bridges": [[168, 96, 64, 16]]    // [x, y, ancho, alto]: puente elevado, se pasa por debajo
+  },
+
   "nodes": [
     {
       "id": "n0",                     // único dentro del mundo
@@ -775,7 +786,7 @@ de la build al repo. También existe **Guardar como...** para elegir la ruta a m
   "paths": [
     { "a": "n0", "b": "n1", "points": [[192, 160]],
       "dots": "overworld/dot", "dotAnim": "idle", "dotSpacing": 16,
-      "unlockedBy": "",               // id del nodo que lo abre al completarse ("" = con sus nodos)
+      "unlockedBy": "",               // id del nodo que lo abre al completarse ("" = con sus nodos; "*" = cualquiera de sus dos puntas)
       "secret": false,                // true: lo abre la salida secreta de unlockedBy
       "road": false,                  // true: carretera de SMW en vez de puntitos (en el agua, puntitos blancos)
       "move": "walk",                 // como lo recorre BF: "walk" | "swim" | "climb"
@@ -856,300 +867,73 @@ original `art/overworld_source/smw_overworld_tiles.png` y funciones como `island
 como argumento guarda además una vista previa. Tras regenerarlo hay que volver a compilar (o
 copiar el JSON a `export/.../assets/shared/overworlds/`) para verlo en el juego.
 
-## Mundo principal: W0 (`world0`, 07/12/2026)
+## Los mundos del juego
 
-Primer paso de la reestructuración de mundos del usuario (ver `docs/specs/worlds.md`). Lo genera
-`tools/build_world0.py` (Pillow, numpy y scipy) a partir del hub de Mario's Madness (`warpzone/0` del mod):
-`world.png` (la meseta roja, 256x249) y `water_hub` (el agua animada, 4 fotogramas, aquí en un mosaico de 64x46:
-el dibujo se repite cada 8x23 px). Mapa de 432x224 (algo más de una pantalla: la cámara se mueve un poco). Si se guarda desde el editor,
-el script no lo sobrescribe salvo con `--force`.
+Qué nodos tiene cada mundo, cómo se unen, quién los genera y qué avisos son normales: `docs/specs/worlds.md`. Se ven
+enteros en `art/world_previews/`. Aquí, lo que hay que saber para tocarlos.
 
-- **La meseta, alargada**: el dibujo del mod solo trae el principio (se corta por la derecha con un letrero a
-  medias). Se repite el tramo de las columnas 76-195 (tras la 195, la 76 encaja sin costura), luego el de las
-  148-195 (para que el camino no quede pegado al borde de la derecha) y se cierra con el principio de la meseta en
-  espejo. Las tuberías van centradas en la meseta (x 74 a 362). El islote de la izquierda, cortado en el dibujo, toca el borde.
-- **Tuberías**: se borran las 4 tuberías torcidas dibujadas en el suelo (y sus brillos) y se ponen 10 nodos
-  `overworld/pipegray` (la tubería gris del mod), alternando arriba y abajo de un camino recto (la fila del
-  camino de estrellas del mod). Se borran también las rocas, mesetas y matojos que pisan tuberías y caminos (enteros:
-  también los trozos sueltos de la misma roca, para que no queden medias rocas).
-- **Grafo**: `cruce-1`..`cruce-10` (sin dibujo, abiertos; el inicial es `cruce-1`) y `tuberia-N` (warp a
-  `worldN`, "World N"). Cada tubería es la pareja de la gris de su mundo y se abre cuando su pareja está abierta
-  **y BF ya ha estado en ese mundo** (`OverworldData.isWorldVisited`, partida `overworldVisited`).
-- Suelo rojizo y pared de la meseta añadidos a `OverworldTerrain` (`GROUND_COLORS`/`CLIFF_COLORS`): con la regla
-  general eran "acantilado" y las carreteras salían como escaleras.
-- Música: la del hub de MM (`music/warpzone/0.ogg`); el usuario decidió dejarla (07/12/2026).
-- Nombre en pantalla: "Warp Zone".
+### Dos clases de mapa
+
+- **El mapa principal**: W1, W2, W4, W5, W-1 y WX están en el mismo mar.
+  Cada uno es un archivo con su progreso, pero se ven todos a la vez y con el modo explorar (C o TAB) se recorre el mapa
+  entero. Dónde cae cada isla: `assets/shared/data/overworld_regions.json`.
+- **Mapas sueltos**: W0, W3, W6-W8, W10, WA y WB caben en una pantalla y la cámara no se mueve (campo `camera`). En ellos
+  la tecla de explorar no hace nada: ya se ve todo. W9 es algo más ancho.
+
+De W1 se pasa a nado a W2 y a W4, y de W4 a W5 por un puente; a W-1 y a WX, solo por sus puertas. El mapa de todas las uniones está en
+`art/world_sketches/2_CONEXIONES.png`.
+
+### Cambiar un mundo
+
+- **En el editor**, como cualquier otro. Al guardarlo, su generador ya no lo sobrescribe (salvo con `--force`).
+- **El terreno** de todos (W0-W10, W-1, WA, WB y WX) es un dibujo:
+  `art/overworld_source/terrain/<mundo>.png`, sin caminos, nodos, puentes ni agarres (los pone el juego). Se retoca el
+  PNG y se vuelve a lanzar su generador, `build_drawn_worlds.py`.
+- Después, `python tools/world_preview.py <mundo>` (o `--region main`, `--all`) para verlo como en el juego.
+
+### Caminos con los colores de cada mundo
+
+El juego pinta los caminos, las escaleras y los puentes según lo que haya debajo (`OverworldTerrain`). En un mundo con
+paleta propia, el JSON lleva `terrain` (qué colores son pared y cuáles contorno; el resto es suelo) y `roads` (color de
+la franja, imagen del puente y de los agarres). Los líquidos que no son mar (lava, ciénaga) van en un sprite animado
+debajo de los tiles, así que para el juego son "nada", como el agua: ahí pone puentes o BF nada.
+
+### W5: el puente que pasa por encima
+
+En W5 el camino del castillo a la estrella cruza otro camino por arriba. Ese puente se apunta en `roads.bridges`: se
+dibuja encima de todo, y BF pasa por debajo cuando va por el otro camino.
 
 ## Mundo 1 (`world1`)
 
-El primer mundo real, según el boceto del usuario. Se juega con `tests\test-world1.bat` y se edita
-con `tests\edit-world1.bat`. Lo genera entero (grafo y arte) `tools/build_world1.py` (necesita
-Pillow y numpy). Con un nombre de archivo como argumento guarda una vista previa del mapa completo, y
-con `--dry-run` solo hace la vista previa.
+Desde el 13/12/2026 es la pradera calcada de la captura del usuario, con sus trazos. Se juega con
+`tests\test-world1.bat` y se edita con `tests\edit-world1.bat`. Lo genera `tools/build_drawn_worlds.py world1`; en cuanto
+se guarde desde el editor, el generador ya no lo sobrescribe (salvo con `--force`).
 
-**Dos formas de cambiarlo** (no mezclarlas sin querer):
+**Cómo cambiarlo**, en el editor: mover nodos (V), crear nodos (N), caminos (C), desbloqueos (L), decorados (B) y tiles (T,
+con la paleta de `overworld/world1/tiles` o la de SMW). En la pestaña *Nodo* van la canción, el nombre, el aspecto y lo que
+desbloquea; en *Camino*, la carretera y si BF anda, nada o trepa. Cada roca o matorral es un decorado entero: elígelo con
+un clic y usa la barra *Mover / Copiar / Borrar* (bloquea los TILES con F3 para no coger la hierba de debajo). **CTRL+S**
+guarda en la build (para probar sin compilar) y en el repo (`assets/shared/overworlds/world1.json`); **CTRL+T** lo prueba.
 
-1. **En el editor** (`tests\edit-world1.bat`): mover nodos (V), crear nodos (N), caminos (C),
-   desbloqueos (L), decorados (B) y tiles (T, con la paleta de `overworld/world1/tiles` o la de
-   SMW). En la pestaña *Nodo* van la canción, el nombre, el aspecto y lo que desbloquea; en
-   *Camino*, la carretera y si BF anda, nada o trepa. Cada columna, roca o matorral es un decorado
-   entero: elígelo con un clic y usa la barra *Mover / Copiar / Borrar* (bloquea los TILES con F3
-   para no coger la hierba de debajo). **CTRL+S** guarda en la build (para probar sin compilar) y en
-   el repo (`assets/shared/overworlds/world1.json`); **CTRL+T** lo prueba.
-2. **Con el script** (`python tools/build_world1.py`): para cambiar la forma de la isla, de la meseta
-   o del islote, o la decoración entera. Posiciones de los nodos en `graph()`, formas en `ISLAND`,
-   `ISLET` y `PLATEAU`, y decoración en `decorate()`. Regenera todo el JSON.
-
-En cuanto el mundo se guarda desde el editor, el script **ya no lo sobrescribe**: lo detecta porque el
-editor escribe el JSON con otro formato, y se para avisando. Con `--force` lo regenera igualmente,
-pero se pierde lo hecho en el editor.
-
-Está diseñado como la isla del mundo 1 de Mario's Madness (`assets/images/warpzone/1/bg1.png` de su
-mod; el usuario lo eligió el 14/11/2026 entre cuatro variantes: esa, una al estilo de Yoshi's Island,
-otra con meseta escalonada y bosque, y la anterior). El mundo cabe en una pantalla (416x224) y la
-cámara no se mueve; los niveles están a 40-90 px unos de otros:
-
-- **Isla**: una caja con el borde festoneado y un frente de acantilado liso. Inicio con la tubería
-  encima, yararara, Bad Day y Chaos en el cruce.
-- **Meseta**: un bloque elevado encima de la isla. Desde Chaos se **trepa por una escalera**
-  (aparece al abrirse el camino) hasta Last Course; sigue el castillo (World of Chaos, que se ve
-  derrumbado al superarlo) y, al final, una **estrella** que llevará al mundo 2.
-- **Islote de Endless**: desde Chaos se va a la izquierda y se **cruza a nado** hacia el norte; desde
-  el islote se sigue nadando hacia el norte, fuera de la pantalla, hacia otro mundo.
-- Carreteras beis (puntitos blancos en el agua), columnas con ojos asomando por detrás de los bordes,
-  rocas en cuña, matorrales, piedrecitas, rocas blancas en el mar y peces saltando (su animación).
-  Música: la del mundo 1 de Mario's Madness.
-
-El terreno se dibuja por código con la paleta de SMW (la misma de Mario's Madness): cada capa (isla,
-islote, meseta) es una forma con su costa festoneada, su acantilado liso (sin grietas) y la espuma
-donde da al mar. Se trocea en tiles de 8x8 (`overworld/world1/tiles`, también en la paleta del
-editor). Las columnas, rocas, matorrales, piedrecitas, matas y rocas del mar se recortan del propio
-mapa de Mario's Madness (las columnas se alargan repitiendo una fila del cuerpo) y van **enteros**,
-cada uno como un decorado del atlas `overworld/world1/props` (`bush`, `rock`, `pebble`, `tuft`,
-`sea_rock`, `pillar<alto>px`), encima del terreno: en el editor un clic elige el matorral o la columna
-entera, y al moverlo o borrarlo debajo queda hierba limpia. Con la capa TILES bloqueada (F3) se
-pueden elegir y arrastrar sin tocar el terreno. El mar es `overworld/backgrounds/world1_sea`, en fotogramas de 32x32: el juego redondea el
-tamaño del mapa a fotogramas enteros del fondo, y con fotogramas pequeños el mapa mide lo que el
-dibujo. En el juego, los decorados quietos se juntan en una sola imagen al cargar el mapa
-(`OverworldState.bakeStillSprites`); en el editor siguen sueltos para poder editarlos.
+Todos sus niveles son de prueba: qué canciones hay hechas y cómo ponerlas en un nodo, en `docs/CANCIONES.md`.
 
 | Nodo | Qué es |
 |---|---|
-| `inicio` | Punto de aparición (no es nivel), con la tubería encima |
-| `tuberia` | Tubería gris (warp, `overworld/pipegray`) al **mundo principal** (`world0`, "Warp Zone"), abierta desde el principio (07/12/2026; antes iba a `star_world` y la abría el castillo). Es la pareja de `tuberia-1` de world0 |
-| `yararara` | Primer nivel (abierto) |
-| `bad-day` | Lo abre yararara. Al superarlo abre Chaos |
-| `tienda` | La tienda de Gaster (`shop`, `gaster_w1`, llave `world1_key`), al final del camino en L que sale de Bad Day. La llave está escondida en Bad Day: cuando el Mario pixel rompe la barra de vida, salta una llave dorada que cae al pie del jarrón de la cómoda; un clic encima la recoge (suenan los susurros de Gaster) y, si se acaba la canción, se gana. Sin ella la tienda es un nodo blanco sin camino; con ella se revela el camino y el nodo se vuelve el vacío de Game Boy (`overworld/gb_void`). En el mundo 1 Gaster solo habla: avisa de que existen las llaves |
-| `chaos` | El cruce de 3 caminos. Al superarlo abre la escalera a la meseta; su **salida secreta** (las 7 esmeraldas) abre el camino a nado al norte |
-| `last-course` | En la meseta |
-| `castillo` | World of Chaos. Al superarlo abre la estrella |
-| `estrella` | Al final, después del castillo: estrella (warp) a W2, el desierto (`world2`, por hacer; hasta el 07/12/2026 `world2` era el bosque) |
-| `endless` | En el islote del norte, a nado |
-| `salida-norte` | Salida invisible fuera de la pantalla, a nado desde Endless: lleva al bosque, W4 (`world4`; antes `world2`). BF llega nadando por su `salida-sur` |
-
-Las canciones se van añadiendo a medida que se portan (ver `docs/SONG_PORTS.md`); hasta entonces
-el editor avisa de los niveles sin canción. Ya tienen todos la suya: `yararara`, `bad-day`, `chaos`,
-`last-course`, `endless` (`endless-us`) y el castillo (`world-of-chaos`). La salida secreta de
-`chaos` usa el modo `cancion`: la da reunir las 7 esmeraldas, no los fallos. Es el mundo por defecto
-(el que abre Story Mode).
+| `w1-1` | Donde empieza la partida (abierto). Abre `w1-2` y el palacio |
+| `tuberia` | Tubería gris a W0 (`world0`, "Warp Zone"), abierta desde el principio. Pareja de su `tuberia-1` |
+| `palacio` | Yellow Switch, el palacio amarillo del "!", a la izquierda. Es un nivel normal, sin llave |
+| `w1-2` ... `w1-6` | La vuelta a la pradera; `w1-2` es la casa de Yoshi |
+| `castillo-final` | Grass Castle, la torre con el cartel del 1, en la meseta (jefe `conch`). Abre el puente al islote |
+| `w1-7` | La casa del islote |
+| `w1-8` | Nivel en el agua. Abre las dos rutas: al norte, `salida-norte` (W2); al este, el anillo |
+| `w1-9` | Nivel rojo en el anillo de rocas (de momento normal; se propuso como minijefe de danmaku) |
+| `castillo-islote` | Islet Castle, el castillo del otro islote, cuadrado con las esquinas redondeadas. Abre `salida-este` (W4) |
 
 **Tuberías, castillos y estrellas** (las imágenes con `pipe`, `castle` o `star` en el nombre) no van
 centradas en su nodo como las demás: BF se pone encima, así que su cuerpo (sin la sombra negra) se centra
 bajo BF (`OverworldState.placeNodeSprite`, igual en el editor). Las estrellas suben 3 px; las tuberías y castillos,
 hasta que su base queda justo bajo los pies de BF (07/12/2026). Las tuberías no suenan (su sonido se quitó el
 07/12/2026).
-
-## W2: el desierto (`world2`, 07/12/2026)
-
-Según el boceto del usuario (vertical) y su corrección del mismo día: lo rayado en morado son las **paredes** de los
-acantilados, no suelo. Lo genera `tools/build_world2.py` con `world_kit.py` (paleta `desert`, decorados
-`smw_desert`); no sobrescribe un world2.json editado salvo `--force`. Mapa de 288x480 (la cámara sigue a BF), mar de
-world1. Música provisional: la del mundo 1 de MM (`warpzone/1.ogg`).
-
-- **Meseta de arriba**: castillo final y tubería verde. Pared alta (40 px) sobre la tierra; por la derecha, donde ya
-  no hay tierra debajo, cae hasta el mar (68 px: `layer()` admite un alto de acantilado que depende de x). Se sube
-  por la escalera que el juego pone sola en la pared (los cuadrados del boceto); los montones de rocas
-  (`rock_mound`) van repartidos por la meseta y la tierra.
-- **Tierra** (una sola altura): el nivel del centro con la tubería gris en el saliente de la izquierda y la tienda a
-  la derecha; el anillo con curvas; abajo, la estrella.
-- **Cañón**: corta la tierra por la izquierda (pared de 28 px al norte, agua al fondo, abierto al mar por el oeste).
-  El lado izquierdo del anillo lo cruza por un **puente** con un nivel encima: el de peldaños de SMW, que pinta el
-  juego en el camino (baja por la pared y cruza el agua; se revela con el camino) y por el que BF anda.
-
-| Nodo | Qué es |
-|---|---|
-| `estrella` | Estrella (warp) a W1, pareja de la suya: BF llega por aquí. Nodo inicial, abierta |
-| `cruce-sur`, `cruce-norte` | Cruces sin dibujo del anillo (el de abajo abierto; el de arriba lo abre el castillo) |
-| `w2-1` | Tutorial 1, lado derecho del anillo. Abierto. Abre `w2-2` |
-| `w2-2` | Tutorial 2 (mediano). Abre el castillo |
-| `castillo` | Sand Castle: castillo clásico gris (`overworld/castle`, sin cartel ni jefe; no es el final). Abre el cruce de arriba y `w2-4` |
-| `w2-3` | Tutorial 4, sobre el puente del cañón. Abierto |
-| `w2-4` | Tutorial 5 (rojo), el nivel del centro. Abre la tienda y el castillo final |
-| `tuberia` | Tubería gris a W0 (`world0`), en el saliente; abierta (su camino, al abrir `w2-4`) |
-| `tienda` | Tienda de Gaster `gaster_w2` |
-| `castillo-final` | Cliff Castle (torre de SMW con el cartel del 2, jefe `turntable`). Abre la tubería verde |
-| `tuberia-verde` | Tubería verde a W3 (`world3`, pendiente) |
-
-El anillo tiene las esquinas en curva (`corner()`, radio 14). Sin salida secreta todavía (el rojo es solo de aspecto).
-La zona del vacío de la tienda queda sin decorados (el vacío va encima de todo y asomarían por delante).
-
-## W3: el subterráneo (`world3`, 07/12/2026)
-
-Según el boceto del usuario (apaisado). Lo genera `tools/build_world3.py` con `world_kit.py` (paleta `cave`, decorados
-`smw_cave` y tuberías de `mm_pipes` que suben del fondo); no sobrescribe un world3.json editado salvo `--force`. Mapa
-de 448x320 (la cámara sigue a BF) sobre el vacío (`backgrounds/cave_dark`, oscuridad con motitas). Música
-provisional: la del mundo 4 de MM (`warpzone/4.ogg`).
-
-El boceto se lee como el de W2: las rayas onduladas son el borde de cada superficie (debajo, su pared hasta el
-fondo), los cuadrados de la pared de la izquierda son la escalera (la pone el juego) y lo rayado en cuadrícula son
-**puentes**: los pinta el juego en los caminos que van por el aire (el de piedra de SMW en horizontal y el de
-peldaños en vertical; BF anda). El arco se apoya en **tres pilares de la fortaleza** (el de la tapa clara de W9,
-`mm_fortress/tower_glow_tall`, pintado en el terreno con su gris de siempre; su columna baja por detrás de las islas
-hasta el fondo): uno en cada esquina y otro bajo `w3-1` (corrección del usuario sobre una maqueta, en vez de
-curvas de tablones). La tapa es suelo (camino beis encima); la columna cuenta como aire
-(`OverworldTerrain.BACKDROP_COLORS`: su gris, un punto más azul; el gris tal cual sería suelo), así que lo que baja por delante es
-puente y no escalera. Las tapas empiezan en múltiplos de 8 para que el puente de piedra entre ellas sea de pilares
-enteros (por eso `w3-1` está en x = 176 y la pata derecha en x = 288).
-
-| Nodo | Qué es |
-|---|---|
-| `tuberia-w2` | Tubería verde de W2 (pareja de su `tuberia-verde`), en el pilar del centro: BF llega por aquí. Nodo inicial, abierta |
-| `w3-1` | Tutorial 1 (mediano), arriba del arco, en el pilar del centro (un puente sube hasta él desde la isla de la tubería). Abierto. Abre `w3-2` y `w3-3` |
-| `w3-2` | Tutorial 2, en la pata izquierda del arco. Abre el castillo (su camino baja por el puente, cruza el bloque de abajo y sube la escalera) |
-| `w3-3` | Tutorial 3, en la pata derecha del arco. Abre la tienda |
-| `tienda` | Tienda de Gaster `gaster_w3`, en el bloque al final del arco |
-| `castillo` | Cave Castle: castillo clásico, arriba de la columna de la izquierda; se sube por la escalera de su pared (BF trepa). Abre `w3-4` |
-| `w3-4` | Tutorial 5, en el puente de arriba. Abre `w3-5` |
-| `w3-5` | Tutorial 1 (mediano), arriba de la columna de la derecha. Abre el castillo final |
-| `tuberia` | Tubería gris a W0, a la derecha de `w3-5`; abierta |
-| `castillo-final` | Crystal Castle (torre de SMW con el cartel del 3, jefe `crystal`). Abre la tubería verde |
-| `tuberia-verde` | Tubería verde a W8 (llega a su `tuberia-w3`) |
-
-Corrección del usuario (07/12/2026): fuera la tubería de llegada del bloque de abajo; la del pilar del centro pasa a
-ser la verde de llegada y la gris va junto a `w3-5`; los caminos de la columna de la derecha van en curva, como los
-dibujó. Segunda corrección: fuera el cruce del bloque de abajo (el camino de `w3-2` al castillo es uno solo) y los
-caminos de la derecha, simétricos y con equilibrio entre rectos y curvas (`rounded()`: tramos rectos con las
-esquinas redondeadas). En los puentes BF anda; en la escalera de la pared, trepa.
-Ningún nodo a menos de 32 px del borde derecho o de abajo: el juego agrandaría el mapa hasta el siguiente múltiplo
-del fondo (`tiledMapSize`).
-
-## Mundo 4 (W4): el bosque (`world4`, antes `world2`)
-
-El 07/12/2026 pasó de `world2` a `world4` (reestructuración de mundos): archivo, `images/overworld/world4/`,
-`music/overworld/world4.ogg` (y su clave en `loops.json`), generador `tools/build_world4.py` y nombre "World 4".
-El progreso guardado como `world2::...` se pierde (el usuario lo aceptó: son niveles de prueba).
-
-Hecho el 05/12/2026 según el boceto del usuario y retocado el 07/12/2026 según su segunda revisión (la imagen con
-tachones morados): el anillo del lago con las dos esquinas redondas (no en cuadrado), el cruce sin círculo, la
-tienda de Gaster en el islote de abajo, la tubería de arriba gris (a W0), la estrella a W5 y la torre con el cartel
-del 4. IDs `w4-N` (antes `w2-N`). Lo genera `tools/build_world4.py` (Pillow y numpy; reutiliza `build_world1.py`
-y, para los aspectos, `world_kit.py`): el grafo, el terreno (troceado en `overworld/world4/tiles`) y los árboles
-(decorados enteros de la biblioteca, `props/mm_forest` y `props/smw_forest`). No sobrescribe un `world4.json`
-guardado desde el editor salvo con `--force`; con `--dry-run <png>` solo hace la vista previa.
-
-Estética del mundo 2 de Mario's Madness (`warpzone/2/bg1.png`): hierba (120,184,64) con matitas, bosque denso de
-árboles con ojos y un lago azul con orilla blanca. Una meseta grande en L sobre el mar y dos islotes. El acantilado
-es el marrón del mundo 1 para que `OverworldTerrain` ponga solo las escaleras. Mapa de 416x256. Música: *Sealed
-Gods*, el tema del título de Touhou 10 (`music/overworld/world4.ogg`; ver "Música de Touhou").
-
-La salida hacia el mundo 1 está a 48 px por debajo del mapa: al irse, la cámara se queda en el borde y BF sale de la
-pantalla.
-
-| Nodo | Qué es |
-|---|---|
-| `salida-sur` | Salida invisible fuera del mapa, por abajo y a nado: vuelve al mundo 1 (por su `salida-norte`, en Endless). Al venir de allí, BF entra nadando por aquí |
-| `w4-1` | Tutorial 1, en un islote. Nodo inicial (abierto). Abre `w4-2` |
-| `w4-2` | Tutorial 2, arriba de la escalera del acantilado de la izquierda. Abre `w4-3` |
-| `tuberia` | Tubería gris a W0, encima de `w4-2`; abierta |
-| `w4-3` | Tutorial 3, arriba. Se bifurca alrededor del lago: abre `w4-4` y `w4-5` (las dos esquinas del anillo, redondas, radio 24) |
-| `w4-4` | Tutorial 4, a la derecha. Abre el cruce y el castillo |
-| `w4-5` | Tutorial 5, abajo. Abre el cruce y la tienda |
-| `cruce` | Punto de paso sin dibujo entre las dos ramas, el castillo y la tienda |
-| `tienda` | Tienda de Gaster `gaster_w4`, en el islote de abajo (por la escalera del acantilado y a nado). Sin decorados bajo su vacío |
-| `castillo` | Forest Castle (torre de SMW con el cartel del 4): primero el danmaku (`sentinel`) y luego Tutorial 1. Abre la estrella |
-| `estrella` | Estrella a W5 (pareja de su `estrella`) |
-
-## W5, W6 y W7: copias de Mario's Madness (`world5`-`world7`, 07/12/2026)
-
-Copias de sus mundos 2 (bosque del lago), 3 (camino de estrellas) y 5 (torre del castillo). Las genera
-`tools/build_mm_worlds.py` a partir de las imágenes del mod (solo las lee) y de su código público (`WarpState.hx`,
-`WarpData.hx`: dónde va cada capa, cada punto y cada camino). Allí cada mundo es un dibujo de 256x249 a escala 3
-centrado en la pantalla; aquí un píxel del dibujo es un píxel del mapa, troceado en tiles de 8x8.
-
-- **W5, el bosque**: su `bg1` es el terreno (mapa de 256x192: se quita la franja negra de arriba), las nubes de los
-  bordes (`bg3`, 6 fotogramas) van delante de BF y el fondo es negro (`backgrounds/mm_black`). Los caminos los pone
-  el juego (franja beis y, por el lago, a nado), como el mod, que los va descubriendo. El nivel del remolino es
-  invisible, como en el mod. Se abre un claro para la tubería gris (bajo la estrella de llegada) y para la estrella
-  a W6 (a la derecha del último nivel): se borran enteros los arbolitos y arbustos que tapan.
-- **W6, las estrellas**: el cielo animado (`bg1`, 3 dibujos a 6 fps) es el fondo (`backgrounds/mm_star_road`); las
-  plataformas y los arcoíris (su último fotograma de `path.png`, todo abierto) son el terreno. Los arcoíris ya son
-  el camino: nuestros caminos son invisibles (`road: false`, sin puntitos) y BF anda por encima de ellos. La tubería
-  gris va en la punta derecha de la estrella de llegada; la estrella a W7, en la punta izquierda del último nivel.
-- **W7, la torre**: `bg1` y `bg2` y la alfombra roja (todo abierta) son el terreno; el muro del balcón de abajo
-  (`bg3`) va delante de BF. Caminos invisibles. La estrella de llegada sube 14 px (en el mod está en el borde de
-  abajo y aquí agrandaría el mapa). La tubería gris y la estrella a W10 van en el balcón de arriba, a los lados de
-  `w7-2`.
-
-No se copian el Bowser que vuela por el cielo de la torre ni sus rayos (nuestros decorados no se mueven), ni las capas
-del mundo "I Hate You" (el lago rojo). En W6 y W7 el camino se ve entero desde el principio (en el mod se descubre por
-tramos). Ninguno tiene tienda. Jefes: W6 `metronome` en el último nivel y W7 `maestro` en lo alto de la torre (no
-tienen castillo); W5 se queda sin jefe (8 jefes para 9 castillos). Música provisional: la de cada mundo del mod.
-
-| Mundo | Nodos (en orden) |
-|---|---|
-| W5 | `estrella` (de W4, abierta) · `tuberia` (gris) · `w5-1` → `w5-2` (remolino, invisible) → `castillo` (Lake Castle, castillo de MM) y `w5-4` (a nado) → `w5-5` → `w5-6` → `w5-7` (grande) → `estrella-w6` |
-| W6 | `estrella` (de W5) · `tuberia` (gris) · `w6-1` → `w6-2` → `w6-3` → `w6-4` → `w6-5` (jefe) → `estrella-w7` |
-| W7 | `estrella` (de W6) · `w7-1` → `w7-2` (· `tuberia` gris) → `w7-3` (grande, jefe) → `estrella-w10` (junto a `w7-2`) |
-
-## W8: el infierno (`world8`, 07/12/2026)
-
-Según el boceto del usuario ("Hell"). Lo genera `tools/build_world8.py` con `world_kit.py`: ceniza (paleta `ash`)
-sobre un mar de lava (`backgrounds/lava_sea`, el mar del mundo 1 recoloreado), torres en ruinas y la marca de Bowser
-de MM, rocas y pinchos. Mapa de 448x288. Música provisional: `warpzone/2B.ogg` de MM.
-
-La meseta de la izquierda se estrecha hacia abajo (`World.trapezoid`): sus lados en diagonal dejan ver la pared,
-como en el boceto. Los cuadrados del boceto son escaleras (las pone el juego en las paredes) y lo rayado, puentes (el
-de piedra de SMW, que pinta el juego en el camino sobre la lava).
-
-| Nodo | Qué es |
-|---|---|
-| `tuberia-w3` | Tubería verde de W3, en el pilar de abajo: BF llega por aquí. Nodo inicial, abierta |
-| `tuberia` | Tubería gris a W0, junto a la verde (el boceto no la trae); abierta |
-| `w8-1` | Tutorial 1 (mediano), en el bloque encima de las tuberías (se sube por la escalera). Abre la tienda, `w8-3` y `w8-2` |
-| `tienda` | Tienda de Gaster `gaster_w8`, abajo a la izquierda (el camino baja por la pared del bloque) |
-| `w8-3` | Tutorial 2, en la parte estrecha de la meseta (se sube por la escalera desde la tienda). Abre el castillo |
-| `castillo` | Ash Castle, castillo clásico arriba de la meseta. Abre `w8-4` |
-| `w8-4` | Tutorial 4, en medio del puente largo de arriba. Abre `w8-5` |
-| `w8-5` | Tutorial 5 (mediano). Abre el castillo final |
-| `castillo-final` | Inferno Castle (torre con el cartel del 8, jefe `drum`). Abre la estrella |
-| `estrella` | Estrella a W9 (llega a su tubería verde) |
-| `w8-2` | Tutorial 2, al otro lado del puente de abajo. Abre el palacio |
-| `palacio` | Red Switch: el palacio del "!" de SMW (rojo), un nivel más |
-
-## W9: la fortaleza (`world9`, 07/12/2026)
-
-Según el boceto del usuario ("finale"). Lo genera `tools/build_world9.py`: piedra de fortaleza (paleta `fortress`)
-sobre agua oscura (`backgrounds/fortress_sea`), torres con luz y piedras de MM. Mapa de 448x288. Música provisional:
-`warpzone/4.ogg` de MM. Las rampas en diagonal del boceto son franjas de tierra (`World.capsule`).
-
-| Nodo | Qué es |
-|---|---|
-| `tuberia-w8` | Tubería verde (llegada desde la estrella de W8), abajo a la izquierda del anillo. Nodo inicial, abierta |
-| `w9-1` | Tutorial 1 (mediano), a la derecha del anillo. Abre `w9-2` y la tienda |
-| `w9-2` | Tutorial 2, arriba a la izquierda del anillo. Abre el castillo |
-| `castillo` | Iron Castle, castillo clásico (bajando de `w9-2`). Abre `w9-3` |
-| `w9-3` | Tutorial 4, en el saliente de la izquierda. Abre el palacio y `w9-4` |
-| `palacio` | Blue Switch: el palacio del "!" (azul), al pie de la escalera del saliente |
-| `w9-4` | Tutorial 5, arriba (se sube por la rampa y la escalera de la meseta). Abre `w9-5` |
-| `w9-5` | Tutorial 1 (mediano), en el escalón de la meseta. Abre el castillo final |
-| `castillo-final` | Final Fortress (torre con el cartel del 9, jefe `amp`). Abre la estrella |
-| `estrella` | Estrella a W10 (`world10`, aún no existe) |
-| `tuberia` | Tubería gris a W0, abajo de la columna aislada de la izquierda; abierta |
-| `tienda` | Tienda de Gaster `gaster_w9`, arriba de esa columna: solo se llega por la tubería gris (desde W0) |
-
-Lectura del boceto: la columna de la izquierda (tienda y tubería) no tiene camino con el resto, así que su tubería es
-la gris y BF llega por la del centro. Los carteles del 8 y del 9 no existen en SMW: `build_node_sprites.py` los dibuja
-sobre el del 3 con el mismo trazo.
 
 ## Música de Touhou (05/12/2026)
 
@@ -1159,8 +943,8 @@ Las eligió el usuario; salen de sus propios juegos (Touhou 7 a 11, en `Document
 | Pista (juego, sala de música) | Archivo | Dónde suena |
 |---|---|---|
 | *Mystic Dream ~ Snow or Cherry Petal* (TH07, n.º 1) | `music/overworld/world1.ogg` | Mapa del mundo 1 |
-| *Sealed Gods* (TH10, n.º 1) | `music/overworld/world2.ogg` | Mapa del bosque |
-| *Eternal Night Vignette ~ Eastern Night* (TH08, n.º 1) | `music/overworld/star_world.ogg` | Mundo de las estrellas |
+| *Sealed Gods* (TH10, n.º 1) | `music/overworld/world4.ogg` | Mapa de W4, el bosque |
+| *Eternal Night Vignette ~ Eastern Night* (TH08, n.º 1) | `music/overworld/star_world.ogg` | W-1 (antes, el mundo de las estrellas) |
 | *Awakening of the Earth Spirits* (TH11, n.º 1) | `music/freakyMenu.ogg` | Título y menús (sustituye a la de FNF) |
 | *Flower Viewing Mound ~ Higan Retour* (TH09, n.º 1) | `music/codes.ogg` | Pantalla de códigos |
 
@@ -1174,44 +958,9 @@ a la música que suene (`loopTime`), así vuelve ahí y no al principio, como en
 GF no cabe en un pulso) con `"offset": 318` (ms hasta el primer pulso) en `images/gfDanceTitle.json`, y cuenta el
 tiempo de corrido al volver al bucle. Los generadores de mapas ya no copian la música de Mario's Madness encima.
 
-## Mundos 3 a 7 (05/12/2026; borrados el 07/12/2026)
-
-**Ya no existen**: se borraron (JSON, tiles, fondos `cave_dark`, `fortress_sea`, `lava_sea`, música) al
-reestructurar los mundos. Sus generadores (`tools/build_worlds.py`, `world_kit.py`) se quedan como referencia para
-los mundos nuevos; `build_worlds.py` no se debe ejecutar (escribiría encima de los mundos nuevos). Lo que sigue es
-histórico.
-
-Pedidos por el usuario para ver si se pueden diseñar mundos con todos los estilos que faltaban. Los genera
-`python tools/build_worlds.py [world3 ...] [--preview=<carpeta>] [--dry-run] [--force]` con el kit
-`tools/world_kit.py` (el método de los mundos 1 y 2: terreno por código troceado en tiles, decorados enteros de la
-biblioteca y el grafo en el mismo JSON). Igual que los otros, no sobrescribe un mundo guardado desde el editor salvo con
-`--force`.
-
-| Mundo | Estilo | Fondo | Castillo | Secreto (nivel rojo, sin fallos) |
-|---|---|---|---|---|
-| `world3` | Nieve (Star World de SMW de noche): dos mesetas de hielo, luna | `star_sky` | torre de SMW con el 3 | Palacio del interruptor azul |
-| `world4` | Desierto: arena, colinas con ojos, oasis y una mesa | `world1_sea` | torre con el 4 | Ruinas (nivel de tierra) |
-| `world5` | Subterráneo: islas de roca sobre el vacío, puentes, tuberías desde abajo | `cave_dark` | torre con el 5 (cartel a la derecha) | Cueva escondida (castillo clásico) en la roca de arriba |
-| `world6` | Fortaleza: anillo de piedra con torres sobre agua oscura | `fortress_sea` | torre con el 6 | Palacio rojo en el islote de dentro (a nado) |
-| `world7` | Lava: ceniza, lagos de lava, torres en ruinas | `lava_sea` | torre con el 7 y, al final, el castillo de Bowser | Palacio amarillo |
-
-Cada castillo de SMW (con el cartel de su número; los del mundo 1 y 2 también, desde el 05/12/2026) lleva su jefe del minijuego danmaku (campo `danmaku`, ver "Minijuego danmaku"): `metronome`,
-`turntable`, `crystal`, `amp` y `drum`, y el de Bowser `maestro`.
-
-Común: se llega con la estrella del mundo anterior (BF aparece en el nodo inicial, el punto blanco); el castillo abre la
-estrella al siguiente y una tubería gris a la Star Road (`star_world`), que es la pareja de su `estrella-N` (así la Star
-Road une todos los mundos). En world7 el castillo de SMW abre el último tramo y el de Bowser abre la tubería. Canciones
-de relleno: `tutorial1`..`tutorial5` (semana `test_levels`). Música provisional: las de los mapas de Mario's Madness
-que ya no se usan (`warpzone/2B`, `1`, `0`, `4` y `5`), a la espera de que el usuario elija.
-
-Para que las carreteras se pongan solas con estas paletas, `OverworldTerrain.classify` tiene dos listas de colores
-exactos (`GROUND_COLORS`, `CLIFF_COLORS`): los suelos azulados de la cueva y la fortaleza y la banda morada de la nieve
-parecían agua, y los riscos morados, grises o de ceniza no son marrones. Si se cambia una paleta en `world_kit.py`, hay
-que cambiarla allí. Sobre el vacío o el agua, una carretera andando es un puente (los de la cueva).
-
 ## Niveles de prueba de 3 segundos
 
-Los mundos 2 a 7 usan `tutorial1`..`tutorial5` (semana `test_levels`) mientras no tengan canciones propias. Cada uno
+Todos los mundos usan `tutorial1`..`tutorial5` (semana `test_levels`) mientras no tengan canciones propias. Cada uno
 lleva `data/tutorialN/quick-end.lua`: sin cuenta atrás y `endSong()` a los 3 s de empezar, así se cruza un mundo
 entero en un momento. Cuentan como superados sin fallos, así que **los niveles rojos (salida secreta "sin fallos")
 también abren su secreto**.
@@ -1241,14 +990,14 @@ tiendas el mismo campo es "Tienda:"). `checkWorld` avisa si el jefe no existe.
 
 | Jefe | Castillo | Campo | Música (Touhou, de las copias del usuario) |
 |---|---|---|---|
-| `conch` (Tidal Conch) | world1 | isla (mar) | *Akutagawa Ryuunosuke's Kappa ~ Candid Friend* (TH10) |
-| `sentinel` (Speaker Sentinel) | world2 | bosque | *The Dark Side of Fortune* (TH10) |
-| `metronome` (Frost Metronome) | world3 | nieve | *Crystallized Silver* (TH07) |
-| `turntable` (Dune Turntable) | world4 | desierto | *Plain Asia* (TH08) |
-| `crystal` (Echo Crystal) | world5 | cueva | *Green-Eyed Jealousy* (TH11) |
-| `amp` (Iron Amplifier) | world6 | fortaleza | *Phantom Ensemble* (TH07) |
-| `drum` (Magma Drum) | world7 | lava | *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (TH11) |
-| `maestro` (The Dark Maestro) | Bowser (world7) | castillo | *Flight of the Bamboo Cutter ~ Lunatic Princess* (TH08) |
+| `conch` (Tidal Conch) | W1 | isla (mar) | *Akutagawa Ryuunosuke's Kappa ~ Candid Friend* (TH10) |
+| `sentinel` (Speaker Sentinel) | W4 | bosque | *The Dark Side of Fortune* (TH10) |
+| `metronome` (Star Metronome) | W6 | estrellas | *Crystallized Silver* (TH07) |
+| `turntable` (Dune Turntable) | W2 | desierto (el de antes; W2 ya no lo es) | *Plain Asia* (TH08) |
+| `crystal` (Echo Crystal) | W3 | cueva | *Green-Eyed Jealousy* (TH11) |
+| `amp` (Iron Amplifier) | W9 | fortaleza | *Phantom Ensemble* (TH07) |
+| `drum` (Magma Drum) | W8 | lava | *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (TH11) |
+| `maestro` (The Dark Maestro) | W7 | castillo | *Flight of the Bamboo Cutter ~ Lunatic Princess* (TH08) |
 
 **Cómo se juega.** Unos 25 s de oleadas de enemigos y luego el jefe con 4 ataques (5 el último): normal, carta de
 hechizo, normal, carta.
@@ -1348,28 +1097,8 @@ Al volver al menú principal (desde el mapa, los códigos, el minijuego...) vuel
 `art/world_previews/<mundo>.png`: cada mapa entero con todo abierto, a ×3 (como se ve en el juego). Se hacen con la
 build debug: una copia temporal `zz_open_<mundo>` con todos los nodos abiertos (sin llaves ni condiciones) y
 `-overworld zz_open_<mundo> -shot -fullmap`, que pone la cámara a escala 1 sobre todo el mapa, sin HUD, marco ni BF, y
-guarda `world_shot.png`. Luego se amplía ×3 sin suavizar y se borra la copia.
-
-## Mundo de las estrellas (`star_world`; borrado el 07/12/2026)
-
-**Ya no existe**: lo sustituye el mundo principal (`world0`). Se quedan su generador (`tools/build_star_world.py`,
-no ejecutarlo) y su música de Touhou (`music/overworld/star_world.ogg`, sin usar). Lo que sigue es histórico.
-
-El mundo para viajar rápido entre mundos, como la Star Road de Mario's Madness (su mundo 3). Lo genera
-`tools/build_star_world.py` (igual que el mundo 1: no lo sobrescribe si se ha guardado desde el editor,
-salvo con `--force`).
-
-- Cielo de noche con estrellitas que titilan (`backgrounds/star_sky`, en mosaico), la luna y un suelo de
-  nubes (tiles). En el centro, las columnas moradas con estrellas del mod, enteras (`star_world/props`).
-- Encima de cada una de sus seis puntas hay una **estrella-warp**: `estrella-2` ... `estrella-7`, hacia
-  `world2` ... `world7`. Cada una se abre cuando su mundo exista y tenga un warp que vuelva aquí (su
-  pareja); hasta entonces es un *pendiente*, no un aviso, y su camino no se ve.
-- La **tubería** de la izquierda es la pareja de la del mundo 1, que se abre al derrotar su castillo.
-- Los caminos son **arcoíris** (`style: "rainbow"`): uno por las nubes, de la tubería a la derecha, con
-  cruces invisibles (nodos `empty` sin imagen) bajo cada estrella, y de cada cruce sube uno a su estrella
-  (la de arriba del todo se alcanza desde la del centro). Música: la de la Star Road del mod.
-
-Los destinos y nombres de las estrellas se pueden cambiar en el editor (pestaña Nodo).
+guarda `world_shot.png`. Luego se amplía ×3 sin suavizar y se borra la copia. Todo eso lo hace
+`tools/world_preview.py` (`<mundo>`, `--region main` para el mapa principal entero o `--all`).
 
 ## Prototipos de mundos futuros
 

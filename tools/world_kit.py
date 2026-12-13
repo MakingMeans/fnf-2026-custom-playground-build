@@ -1,6 +1,6 @@
 """Kit para generar mundos del mapa con el metodo de los mundos 1 y 2: el terreno se pinta por codigo (capas con su
 costa y su acantilado) y se trocea en tiles de 8x8; los decorados son objetos enteros de la biblioteca
-(images/overworld/props/); el grafo (nodos y caminos) va en el mismo JSON. Lo usa tools/build_worlds.py.
+(images/overworld/props/); el grafo (nodos y caminos) va en el mismo JSON. Lo usa tools/build_drawn_worlds.py.
 
 Las paletas de PALETTES tienen que coincidir con las de backend/OverworldTerrain.hx (GROUND_COLORS y CLIFF_COLORS):
 el juego mira el color del terreno para poner solas las carreteras (franja en el suelo, escalera en el acantilado,
@@ -53,9 +53,9 @@ PIPE_GRAY = {'image': 'overworld/pipegray', 'anim': 'idle', 'animDone': '', 'fps
 DOT = {'image': 'overworld/dot', 'anim': 'idle', 'animDone': '', 'fps': 6}
 
 
-def smw_castle(number, side='l'):
-    """Torre de SMW con el cartel del numero del mundo (derrumbada al superarla)."""
-    return {'image': 'overworld/nodes/smw_castle', 'anim': '%s%d' % (side, number), 'animDone': 'dead_%s%d' % (side, number), 'fps': 0}
+def smw_castle(sign, side='l'):
+    """Torre de SMW con el cartel del mundo, numero o letra (derrumbada al superarla)."""
+    return {'image': 'overworld/nodes/smw_castle', 'anim': '%s%s' % (side, sign), 'animDone': 'dead_%s%s' % (side, sign), 'fps': 0}
 
 
 BOWSER = {'image': 'overworld/nodes/smw_bowser_castle', 'anim': 'idle', 'animDone': '', 'fps': 4}
@@ -85,6 +85,17 @@ def prop_frame(atlas, name):
         else:
             raise KeyError('%s/%s' % key)
     return _frames[key]
+
+
+def recolor(frame, tones):
+    """Un sprite con otros colores, del mas oscuro al mas claro, sin tocar el contorno negro."""
+    a = np.array(frame.convert('RGBA'))
+    light = a[:, :, :3].astype(int).sum(2)
+    solid = (a[:, :, 3] > 0) & (light > 60)
+    levels = sorted(set(light[solid]))
+    for i, v in enumerate(levels):
+        a[solid & (light == v), :3] = tones[min(len(tones) - 1, i * len(tones) // len(levels))]
+    return Image.fromarray(a)
 
 
 def recolor_sea(mapping, name):
@@ -117,6 +128,41 @@ def flat_bg(color, name, specks=(), seed=1):
     return 'overworld/backgrounds/' + name
 
 
+def rounded(points, r=6, steps=4):
+    """Una linea quebrada (de nodo a nodo) con las esquinas redondeadas (radio r): tramos rectos unidos por curvas.
+    Devuelve solo los puntos de en medio (los extremos son los nodos)."""
+    out = []
+    for i in range(1, len(points) - 1):
+        p0, p1, p2 = points[i - 1], points[i], points[i + 1]
+        d0 = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+        d1 = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+        a = [p1[0] + (p0[0] - p1[0]) * min(r, d0 / 2) / d0, p1[1] + (p0[1] - p1[1]) * min(r, d0 / 2) / d0]
+        b = [p1[0] + (p2[0] - p1[0]) * min(r, d1 / 2) / d1, p1[1] + (p2[1] - p1[1]) * min(r, d1 / 2) / d1]
+        for j in range(steps + 1):
+            t = j / steps  # curva de Bezier con el vertice de control
+            out.append([round((1 - t) ** 2 * a[c] + 2 * (1 - t) * t * p1[c] + t * t * b[c], 1) for c in (0, 1)])
+    return out
+
+
+def tight_zones(nodes, paths):
+    """Los trozos del mapa (slices) que ocupan de verdad los caminos (la franja y un pixel) y el dibujo de cada nodo: los
+    decorados puestos a mano pueden arrimarse mas que los del relleno (World.block_graph)."""
+    at = {n['id']: (n['x'], n['y']) for n in nodes}
+    for n in nodes:
+        frame = w1.sparrow_frame(n['image'], n['anim']) if n['image'] else None
+        half, up = (frame.width // 2 + 1, frame.height // 2 + 1) if frame is not None else (6, 6)
+        lift = {'overworld/nodes/smw_castle': 8}.get(n['image'], 4 if up > 8 else 0)  # las estructuras van mas arriba
+        x, y = n['x'], n['y']
+        yield slice(max(0, y - up - lift), max(0, y + max(9, up - lift))), slice(max(0, x - half), max(0, x + half))
+    for pth in paths:
+        pts = [at[pth['a']]] + [tuple(p) for p in pth['points']] + [at[pth['b']]]
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            steps = max(1, int(max(abs(bx - ax), abs(by - ay))))
+            for s in range(steps + 1):
+                x, y = int(ax + (bx - ax) * s / steps), int(ay + (by - ay) * s / steps)
+                yield slice(max(0, y - 5), max(0, y + 6)), slice(max(0, x - 5), max(0, x + 6))
+
+
 class World:
     def __init__(self, name, w, h, palette, display, music, bg, bg_fps=4, start='inicio'):
         self.name, self.W, self.H = name, w, h
@@ -132,9 +178,18 @@ class World:
         self.decor = []  # (atlas, nombre, x, y, flip)
         # sprites ya hechos (entradas de 'sprites' del JSON) que van despues de los decorados, y archivos que copiar
         # tal cual a images/ (origen, destino relativo a images/): p. ej. las nubes animadas de un mundo de Mario's
-        # Madness, delante de BF (build_mm_worlds.py)
+        # Madness, delante de BF
         self.extra_sprites = []
         self.extra_files = []
+        # atlas propios del mundo, ademas de sus tiles: [(nombre, [(fotograma, imagen)...])] en images/overworld/<mundo>/
+        # (p. ej. el fondo animado de una pantalla fija), y campos que anadir al JSON (camera, roads, terrain...)
+        self.own_atlases = []
+        self.own_packed = []  # lo mismo, para atlas con fotogramas de distinto tamano (decorados; los nombres, sin numero)
+        self.under = []  # sprites que van antes que los tiles (la lava animada de una isla)
+        self.keep = ()  # atlas de images/overworld/<mundo>/ que no son del generador y hay que conservar al escribir
+        self.extra = {}
+        self.bg_tile = True
+        self.walk_speed = 48
         self.nodes, self.paths = [], []
 
     # ---------------------------------------------------------------------- formas
@@ -256,6 +311,11 @@ class World:
         pts = [(by_id[pth['a']]['x'], by_id[pth['a']]['y'])] + [tuple(p) for p in pth['points']] + [(by_id[pth['b']]['x'], by_id[pth['b']]['y'])]
         return list(zip(pts, pts[1:]))
 
+    def block_tight(self):
+        """Como block_graph, pero con lo justo (tight_zones): para los decorados puestos a mano."""
+        for area in tight_zones(self.nodes, self.paths):
+            self.blocked[area] = True
+
     def block_graph(self):
         for n in self.nodes:
             x, y = n['x'], n['y']
@@ -370,21 +430,28 @@ class World:
     def write(self, music_src=None):
         tiles, own = self.slice_tiles()
         own_dir = os.path.join(IMAGES, 'overworld', self.name)
-        sprites = [{'image': 'overworld/%s/tiles' % self.name, 'anim': n, 'fps': 0, 'x': x, 'y': y, 'flipX': False,
-                    'flipY': False, 'scale': 1, 'alpha': 1, 'front': False} for x, y, n in tiles]
+        sprites = self.under + [{'image': 'overworld/%s/tiles' % self.name, 'anim': n, 'fps': 0, 'x': x, 'y': y, 'flipX': False,
+                                 'flipY': False, 'scale': 1, 'alpha': 1, 'front': False} for x, y, n in tiles]
         sprites += [{'image': 'overworld/props/' + atlas, 'anim': n, 'fps': 0, 'x': x, 'y': y, 'flipX': flip, 'flipY': False,
                      'scale': 1, 'alpha': 1, 'front': False} for atlas, n, x, y, flip in self.decor]
         sprites += self.extra_sprites
         world = {
             'displayName': self.display,
-            'bg': self.bg, 'bgAnim': 'idle', 'bgFps': self.bg_fps, 'bgTile': True,
-            'music': 'overworld/' + self.name, 'zoom': 3, 'gridSize': 8, 'startNode': self.start,
-            'player': 'overworld/overworld_bf', 'walkSpeed': 48,
+            'bg': self.bg, 'bgAnim': 'idle', 'bgFps': self.bg_fps, 'bgTile': self.bg_tile,
+            'music': self.music, 'zoom': 3, 'gridSize': 8, 'startNode': self.start,
+            'player': 'overworld/overworld_bf', 'walkSpeed': self.walk_speed,
             'nodes': self.nodes, 'sprites': sprites, 'paths': self.paths,
         }
+        world.update(self.extra)
         if os.path.isdir(own_dir):
-            shutil.rmtree(own_dir)
+            for old in os.listdir(own_dir):
+                if os.path.splitext(old)[0] not in self.keep:
+                    os.remove(os.path.join(own_dir, old))
         w1.write_atlas('tiles', sorted(own.items()), folder=own_dir)
+        for atlas_name, frames in self.own_atlases:
+            w1.write_atlas(atlas_name, frames, per_row=2, folder=own_dir)
+        for atlas_name, frames in self.own_packed:
+            w1.write_packed_atlas(atlas_name, frames, folder=own_dir)
         for src, dst in self.extra_files:
             out = os.path.join(IMAGES, *dst.split('/'))
             os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -397,7 +464,7 @@ class World:
         json.loads(text)
         with open(self.json_path(), 'w', encoding='utf-8', newline='\n') as f:
             f.write(text)
-        print('%s: %d tiles (%d distintos), %d decorados -> %s' % (self.name, len(tiles), len(own), len(self.decor), self.json_path()))
+        print('%s: %d tiles (%d distintos), %d decorados -> %s' % (self.name, len(tiles), len(own), len(sprites) - len(tiles), self.json_path()))
 
         for kind in ('debug', 'release'):
             build = os.path.join(ROOT, 'export', kind, 'windows', 'bin', 'assets', 'shared')

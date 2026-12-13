@@ -1,0 +1,14 @@
+{
+	"main": {
+		"width": 768,
+		"height": 1016,
+		"worlds": [
+			{"world": "world1", "x": 40, "y": 608},
+			{"world": "world2", "x": 80, "y": 354},
+			{"world": "world4", "x": 344, "y": 450},
+			{"world": "worldm1", "x": 360, "y": 688},
+			{"world": "world5", "x": 408, "y": 204},
+			{"world": "worldx", "x": 0, "y": 0}
+		]
+	}
+}

@@ -757,8 +757,7 @@ class OverworldPlaytest extends FlxBasic
 		check(l1.anim == 'tile0002' && l1.animDone == 'tile0003', 'aspecto de nivel desde la paleta');
 
 		// la salida lateral, fuera de la pantalla por la derecha
-		var size:Array<Float> = OverworldState.mapSize(ed.worldFile);
-		var area:Array<Float> = OverworldState.cameraArea(size[0], size[1], ed.worldFile.zoom);
+		var area:Array<Float> = OverworldState.viewArea(ed.worldFile, null);
 		var e:OverworldNodeFile = makeNode('E', Math.ceil((area[0] + area[2] + 24) / 16) * 16, 96, false);
 
 		// tipos y destinos con los desplegables del editor

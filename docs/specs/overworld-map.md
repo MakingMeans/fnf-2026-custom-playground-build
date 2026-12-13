@@ -1,6 +1,6 @@
 # Overworld: el mapa en juego
 
-> Estado: núcleo probado y commiteado; lo del 05/12/2026 en adelante pendiente de la prueba del usuario · Última revisión: 07/12/2026
+> Estado: núcleo probado y commiteado; lo del 05/12/2026 en adelante pendiente de la prueba del usuario · Última revisión: 13/12/2026
 > Manual de uso y detalle largo: `docs/OVERWORLD.md` · Formato y validación: `overworld-data.md` · Editor: `overworld-editor.md`
 
 El modo historia es un mapa al estilo Super Mario World, presentado como el de Mario's Madness. BF anda de nodo en
@@ -14,6 +14,8 @@ mapas por salidas, tuberías y estrellas. Al superar un nivel se revelan los cam
 | `source/states/OverworldState.hx` | Runtime del mapa. `buildSprite()`, `buildLine()`, `getDotPositions()` son estáticos y los reusa el editor |
 | `source/backend/OverworldData.hx` | Typedefs, carga (`loadCached`), progreso, reglas de apertura, simulación y avisos (ver `overworld-data.md`) |
 | `source/backend/OverworldTerrain.hx` | Clasifica tiles por color (suelo, acantilado, nada, contorno) para dibujar carreteras |
+| `source/backend/OverworldMusic.hx` | La música del mapa: qué suena y cómo se funde al cambiar de mundo |
+| `source/backend/OverworldRegions.hx` | Las regiones: mundos que comparten mar y se ven juntos (`data/overworld_regions.json`) |
 | `source/shaders/IrisShader.hx`, `MosaicShader.hx` | Iris (tuberías, mundos) y mosaico (entrar a un nivel) |
 | `assets/shared/overworlds/*.json` | Los mundos (catálogo en `worlds.md`) |
 | `assets/shared/images/overworld/` | BF (`overworld_bf`), nodos, puntitos, decorados, tilesets, marco `overworld_overlay` |
@@ -30,8 +32,8 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 | `level` | ENTER = su canción (`song`, `week`). Con `danmaku` pasa antes por el minijuego (ver `danmaku.md`) |
 | `world` | Castillo o submundo: entra al mundo `world` (se apila en `worldStack`). Superado = todo lo de dentro superado |
 | `empty` | Paso o cruce, sin acción (ENTER no hace nada ni suena). Sin imagen = invisible |
-| `exit` | Al pisarlo: sin `world`, sale del submundo; con `world`, transición lateral a ese mundo (entra andando por la salida de vuelta) |
-| `warp` | ENTER: va al `warp` pareja del mundo `world`. Estrella (imagen con "star") o tubería |
+| `exit` | Al pisarlo: sin `world`, sale del submundo; con `world`, transición lateral a ese mundo (entra andando por la salida de vuelta, `arrivalPlan`) |
+| `warp` | ENTER: va al `warp` pareja del mundo `world` (`warpArrival`). Estrella (imagen con "star") o tubería |
 | `shop` | ENTER: tienda de Gaster `shop` (ver `gaster-shop.md`) |
 | `door` | Paso cerrado con `key` (ya no se usa en ningún mundo) |
 
@@ -44,21 +46,43 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   (`idleAnim()` = `walk_down`, lo pidió el usuario). Recorre cada camino según `move`: `walk`, `swim` (nada donde no
   hay decorado debajo) o `climb`.
 - BF se centra por lo que se ve de su dibujo (`bodyCenterX/Y`), recolocado cada fotograma.
-- Cámara: zoom 3-4, solo dentro de la ventana del marco (`VIEW_X/Y/W/H` = 307, 99, 666, 498). Si el mapa cabe en
-  pantalla por un eje, se centra (`applyCameraBounds`, `cameraArea`).
+- Cámara: zoom 3-4, solo dentro de la ventana del marco (`VIEW_X/Y/W/H` = 307, 99, 666, 498). Lo que puede enseñar lo
+  da `viewArea`: la región entera, el campo `camera` del mundo (222x166 = una pantalla fija) o el mapa. Si cabe en
+  pantalla por un eje, se centra.
 - **Modo explorar** (07/12/2026): con `ow_explore` (C o TAB; mando Y o stick derecho; se cambia en Controles,
   sección OVERWORLD) BF se queda quieto y las flechas mueven la cámara (`EXPLORE_SPEED` = 140 px/s) sin salir de lo
-  que puede enseñar (`clampExplore`, los mismos límites de `cameraArea`). La misma tecla o BACK vuelve a BF. Sin
+  que puede enseñar (`clampExplore`, los límites de `viewArea`: en el mapa principal, todas las islas). La misma tecla o BACK vuelve a BF. Sin
   texto (petición del usuario): cuatro flechas pixeladas (blancas con contorno negro) en el centro de cada borde de la
   vista, con vaivén; la de un lado se esconde cuando la cámara ya no puede ir hacia allí (`buildExploreArrows`,
-  `placeExploreArrows`). Solo se entra parado.
+  `placeExploreArrows`). Solo se entra parado. Donde la cámara no tiene al menos 16 px por recorrer (los mundos de una
+  pantalla fija) la tecla no hace nada, ni suena (13/12/2026, petición del usuario; `canExplore`).
+- **Música entre mundos** (13/12/2026, petición del usuario): la que suena se apaga en 0,9 s y la nueva entra en 1,2 s, sin
+  corte (`OverworldMusic.play`). Al cruzar andando se funden a la vez; si la pantalla se cierra (tubería, estrella, salida
+  con iris) la vieja se apaga mientras (`leaveFor`) y la nueva entra al llegar. Con la misma música en los dos, sigue.
 - Las tuberías no suenan (07/12/2026, el usuario quitó su sonido); la estrella, con el de la pluma de SMW.
 - Tiendas sin `key`: se ven como las de llave (blanco → `unlock` → `open` al verse su camino).
 
+**Rocas o árboles sobre los caminos cerrados** (13/12/2026, petición del usuario: rocas en W2 y W8, y árboles en W5)
+- Si el mundo tiene `rocks`, cada camino cerrado y cada nivel cerrado van tapados por rocas (`findPathRocks`). En el agua solo
+  si `rocks` trae dibujos para ella (`water`): W2 ya no los lleva, a petición suya. No pisan los caminos abiertos, las tuberías, los castillos ni las paredes; los caminos que salen
+  a otro mundo no llevan. En una orilla, la roca se mete hacia tierra para no asomar sobre el agua o la lava. Con `skip` se
+  dejan zonas sin ninguna.
+- Al revelarse el camino, cada roca se deshace en humo cuando llega a ella (`breakRocksUnder`); si se salta la animación,
+  todas a la vez (`breakOpenRocks`). No se guardan: salen de qué caminos están abiertos. También se ven desde los mundos
+  vecinos.
+
+**Regiones** (13/12/2026)
+- Los mundos de una región son archivos aparte con su progreso, pero se dibujan juntos en su sitio
+  (`buildNeighbours`: los demás, quietos, con sus caminos abiertos y niveles superados) sobre el mismo mar.
+- Entre dos de ellos unidos por un `exit` se pasa andando, sin transición (`crossing`: se conservan la cámara, las olas
+  y el paso de BF). Hoy, W1 ↔ W2, W1 ↔ W4 y W4 ↔ W5. El camino entre los dos se ve cuando está abierto por los dos lados.
+- Un mundo de una región no lleva nada a cuestas para los demás: sin `overworld_regions.json`, cada uno se ve solo.
+
 **Apertura y revelado**
 - Un nodo se abre por `unlocked`, por los `unlocks` (o `secretUnlocks`) de otro superado, por `needLevels`, por la
-  pareja abierta (warps) o por su llave (`key`). Un camino se ve si sus dos nodos están abiertos y, si tiene
-  `unlockedBy`, cuando ese nodo está superado (con `secret`, por su salida secreta).
+  pareja abierta (los warps, y las salidas que nadie abre en su mundo) o por su llave (`key`). Un camino se ve si sus dos
+  nodos están abiertos y, si tiene `unlockedBy`, cuando ese nodo está superado (con `secret`, por su salida secreta; con
+  `*`, cualquiera de sus dos puntas).
 - Los nodos cerrados se dibujan igual; lo que se oculta es el camino (como SMW).
 - Primera victoria de un nivel → `pendingReveal`: los caminos nuevos crecen puntito a puntito en oleadas desde nodos
   ya abiertos (`prepareReveal`), con `unlock` + humo cada 2 trozos. La cámara va a mirarlos si se salen de la vista
@@ -91,13 +115,17 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   puntitos por su centro, nodos por su base; BF por encima de todo nodo/camino que solape su recuadro. `gb_void` va
   encima de todo menos de BF: en cuanto BF lo toca, va por encima (`isOverlayNodeImage`; 07/12/2026).
 - Decorados quietos horneados en una imagen por tramo al cargar (`bakeStillSprites`); con `bgTile` el fondo es un
-  `FlxBackdrop`. `camGame.pixelPerfectRender = true`.
+  `FlxBackdrop`. El terreno de cada mundo se pinta una vez y se guarda de una pantalla a otra (`paintedTerrain`, 13/12/2026:
+  montar miles de tiles de la región en cada cruce se notaba como un tirón; 430-630 ms por cruce en debug). `camGame.pixelPerfectRender = true`.
 - Carreteras (`road`): franja beis recortada al suelo, escalera de SMW en acantilados (`smw_ladder` en paredes
   marrones, `smw_holds` en las de piedra: `isStoneCliff`; peldaños centrados en el tramo), puntitos (a nado) o puente de SMW en el agua, la lava o el
   aire, según `OverworldTerrain` (07/12/2026: `smw_bridge_h` en horizontal, `smw_bridge_v` en vertical; un tramo sin
   suelo con algo de agua o aire es puente entero, uno solo de acantilado es escalera). Pilares y peldaños nunca
   cortados (se acaban en la orilla). Se revelan con el camino. BF anda por los puentes (`bridgeCells`) y solo trepa en las escaleras. Sobre un puente de
   tablones pintado en el terreno (`BRIDGE`, mapas viejos) no se pinta nada. `style: rainbow` = Star Road.
+- Un mundo con paleta propia dice en `terrain` qué es pared y en `roads` el color de sus caminos, puentes y agarres
+  (`overworld-data.md`). `roads.bridges` = paso elevado: se dibuja encima de todo y BF pasa por debajo si va por el otro
+  camino (`OVERPASS_KEY`, `isUnderpass`; el de W5). Zonas `vine` del terreno: BF trepa sin escalera encima (W6).
 - Estructuras (tuberías, castillos menos el de Bowser, casas, palacios): su base justo bajo los pies de BF y una
   plataforma redonda como la de un nivel, radio 9 y 2 px más arriba, que asoma alrededor de su base (07/12/2026). Estrellas: 3 px más arriba que el centro.
 - Sonidos: ENTER en lo que no es un nivel (cruces, puertas, warps o mundos que no existen, tiendas sin tienda) no
@@ -112,11 +140,12 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   PlayState libera las imágenes del mapa al empezar cada canción (si no, textura arcoíris al volver).
 - `savePosition` no guarda nodos cerrados; `-shot` no guarda la posición.
 - Todo lo que ve el jugador, en inglés.
-- La tubería que abre un castillo es gris (`pipegray`), también su pareja.
+- Una sola tubería gris (`pipegray`) por mundo, la de W0; las que van a otros mundos son verdes.
+- `paintedTerrain` devuelve terrenos compartidos (`shared`): quien los usa no los destruye.
 
 ## Cómo se prueba
 
-`-overworld <mundo> [-from <mundo> | -warp-from <mundo>] [-shot [-shotat s] [-walk dir] [-fullmap] [-explore]]`,
+`-overworld <mundo> [-from <mundo> | -warp-from <mundo>] [-shot [-shotat s] [-walk dir] [-warp] [-reveal <nodo>] [-fullmap [-region] [-from-row <fila>]] [-explore]]`,
 `-check-worlds`, `run-world.bat`, `tests/test-world1.bat`. Capturas solo con copias `zz_` si hace falta progreso.
 Ver `docs/guides/testing.md`.
 
@@ -125,4 +154,5 @@ Ver `docs/guides/testing.md`.
 Resumen en `docs/history/CHANGELOG.md`. Hitos: mapa (13/09/2026), submundos/salidas/revelado (10/11), warps (12/11),
 reglas avanzadas e iris (13/11), world1 y estrellas/tuberías (14/11), llaves y tienda (15-16/11), orden por altura
 (16/11), estilo Mario's Madness y mundos 2-7 (05/12), reestructuración W0-W10, mundos visitados y modo explorar (07/12),
-puentes de SMW que se revelan con el camino y estructuras a los pies de BF (07/12).
+puentes de SMW que se revelan con el camino y estructuras a los pies de BF (07/12), mapa principal con varias islas,
+pantallas fijas y colores de camino por mundo, fundido de la música entre mundos (13/12).

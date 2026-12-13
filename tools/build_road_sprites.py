@@ -8,6 +8,8 @@ Escribe (y copia a las builds que existan, export/*/...):
   assets/shared/images/overworld/smw_bridge_v.png   14x6: dos peldanos del puente de madera (camino en vertical)
   assets/shared/images/overworld/smw_ladder.png     14x8: un peldano de la escalera de la pared marron
   assets/shared/images/overworld/smw_holds.png      10x8: dos agarres de la pared de piedra (izquierda y derecha)
+  .../smw_bridge_h_<mundo>.png y smw_holds_<mundo>.png: los mismos, con los colores de los mundos de paleta propia
+  (W3 y W5 a W10, 13/12/2026); los pide el campo `roads` de su JSON
 
 Calcadas pixel a pixel de las capturas que paso el usuario. El juego las repite a lo largo del camino
 (OverworldState.buildRoadPieces): los puentes donde no hay suelo debajo (agua, lava o aire), las escaleras en las
@@ -79,6 +81,23 @@ HOLDS_PIECE = [  # columna 5 = la linea del camino; un agarre a la izquierda (fi
 ]
 
 
+# mundo -> (claro, medio, oscuro, contorno) de sus troncos, y (contorno, claro) de sus agarres
+WORLD_BRIDGES = {
+    'w3': ((136, 160, 184), (72, 96, 120), (48, 72, 96), (0, 16, 40)),
+    'w5': ((224, 120, 40), (168, 72, 0), (104, 48, 0), (0, 0, 0)),
+    'w6': ((192, 232, 240), (152, 168, 224), (128, 112, 192), (8, 64, 96)),
+    'w8': ((136, 168, 208), (80, 104, 152), (48, 64, 104), (0, 0, 0)),
+}
+WORLD_HOLDS = {
+    'w3': ((0, 16, 40), (136, 184, 192)),
+    'w5': ((0, 0, 0), (224, 184, 80)),
+    'w7': ((72, 64, 104), (255, 250, 255)),
+    'w8': ((8, 0, 8), (208, 200, 208)),
+    'w9': ((0, 0, 0), (216, 216, 216)),
+    'w10': ((0, 0, 0), (216, 208, 192)),
+}
+
+
 def draw(rows, colors, name):
     img = Image.new('RGBA', (len(rows[0]), len(rows)), (0, 0, 0, 0))
     for y, row in enumerate(rows):
@@ -99,6 +118,10 @@ def main():
     draw(V_PIECE, V_COLORS, 'smw_bridge_v')
     draw(LADDER_PIECE, LADDER_COLORS, 'smw_ladder')
     draw(HOLDS_PIECE, HOLDS_COLORS, 'smw_holds')
+    for world, (light, mid, dark, edge) in WORLD_BRIDGES.items():
+        draw(H_PIECE, {'#': edge, 'L': light, 'M': mid, 'D': dark}, 'smw_bridge_h_' + world)
+    for world, (edge, light) in WORLD_HOLDS.items():
+        draw(HOLDS_PIECE, {'#': edge, 'h': light}, 'smw_holds_' + world)
 
 
 if __name__ == '__main__':

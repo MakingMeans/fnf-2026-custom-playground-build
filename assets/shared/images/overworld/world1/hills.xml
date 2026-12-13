@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="hills.png">
+	<SubTexture name="hill_short0000" x="0" y="0" width="16" height="18"/>
+	<SubTexture name="hill_tall0000" x="17" y="0" width="16" height="26"/>
+</TextureAtlas>
