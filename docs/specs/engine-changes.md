@@ -11,7 +11,7 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 
 | Archivo | Qué se cambió | Ganchos / flags públicos |
 |---|---|---|
-| `states/PlayState.hx` | Stages vanilla → stages portadas; sin cuenta atrás (rótulo SongCard); fin de canción → overworld; EXP; llaves; scripts de la carpeta del chart | `songCard`, `pauseMenuFactory`, `storyDifficulty = 0`; usa `OverworldState.songSecret/songKeys/fromOverworld` |
+| `states/PlayState.hx` | Stages vanilla → stages portadas; sin cuenta atrás (rótulo SongCard); fin de canción → overworld; EXP; llaves; scripts de la carpeta del chart; efectos de las cartas (`cards.md`) | `secretHint()`, `drainHealth()`, `cardSavesLife()`, `songCard`, `pauseMenuFactory`, `storyDifficulty = 0`; usa `OverworldState.songSecret/songKeys/fromOverworld` |
 | `substates/GameOverSubstate.hx` | Game over propio por escenario, sonidos `''` = ninguno, BACK vuelve al mapa | `static custom:GameOverCustom`, `exitToMenu()`, `startDeathLoop()`, `isEnding` (lectura pública) |
 | `substates/PauseSubState.hx` | "Options" y "Exit to menu" extraídos a estáticos; salir vuelve al mapa | `static openOptions()`, `static exitToMenu()` |
 | `states/TitleState.hx` | Campo `offset` en el JSON del título; tiempo continuo con bucles de música | `TitleData.offset` |
@@ -26,15 +26,18 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `backend/StageData.hx` | `vanillaSongStage()` siempre `'stage'` | — |
 | `backend/Achievements.hx` | Fuera `weekN_nomiss`, `weekend1_nomiss`, `roadkill_enthusiast` | — |
 | `backend/BaseStage.hx` | Nuevo gancho al final del update de PlayState | `updatePost(elapsed)` |
-| `backend/ClientPrefs.hx` | Acciones `dodge`, `dm_*` y `ow_explore` (teclado y mando) | claves `dodge`, `dm_up/left/down/right/shoot/bomb/focus`, `ow_explore` |
+| `backend/ClientPrefs.hx` | Acciones `dodge`, `dm_*` y `ow_*` (teclado y mando) | claves `dodge`, `dm_up/left/down/right/shoot/bomb/focus`, `ow_up/left/down/right/accept/back/explore/inventory` |
+| `backend/InputFormatter.hx` | Nombre de la tecla o el botón que tiene puesto una acción | `static actionName(accion)` |
 | `backend/Controls.hx` | Pulsaciones inyectables para pruebas | `static testPresses:Array<String>` |
 | `backend/Paths.hx` | `localTrackedAssets` sin repetidos | — |
 | `backend/ui/PsychUIDropDownMenu.hx` | Registro de listas abiertas para que el clic no atraviese | `static openMenus`, `lastItemClick`, `mouseOnOpenList()` |
 | `backend/ui/PsychUIButton.hx`, `PsychUICheckBox.hx` | Ignoran el clic si cae en una lista abierta | — |
 | `objects/Character.hx` | Atlas: pide el símbolo exacto si existe | — |
+| `objects/Note.hx` | Tipo de nota `Black Note` (flechas negras), que sale en el editor de charts | `BLACK_NOTE` |
 | `options/ControlsSubState.hx` | Filas Dodge y secciones DANMAKU y OVERWORLD | — |
-| `psychlua/FunkinLua.hx` | `songLength` sin música no revienta; en debug, avisos Lua por consola | — |
-| `Main.hx` | Arranques directos por argumentos; `initDirectLaunch()`; `MusicLoops.init()` | `-song`, `-overworld`, `-overworld-editor`, `-danmaku`, `-extras`, `-codes`... |
+| `psychlua/FunkinLua.hx` | `songLength` sin música no revienta; en debug, avisos Lua por consola; los tweens de flechas pasan por `Cards.tweenTarget` y `setHealth(0)` por `cardSavesLife` | — |
+| `psychlua/ReflectionFunctions.hx` | `setProperty('health', 0)` pasa por `cardSavesLife` | — |
+| `Main.hx` | Arranques directos por argumentos; `initDirectLaunch()`; `MusicLoops.init()`; partida en memoria en las pruebas (`TestSave`) | `-song`, `-overworld`, `-overworld-editor`, `-danmaku`, `-extras`, `-codes`... |
 
 Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `School`, `SchoolEvil`, `Tank`,
 `PhillyStreets`, `PhillyBlazin` y sus objetos (`ABotSpeaker`, `BackgroundDancer`, `BackgroundGirls`, `BackgroundTank`,
@@ -110,7 +113,8 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 - `dodge`: ESPACIO / gatillos L-R del mando (Last Course, chaos, bomba de Hakurei, Blaster...).
 - `dm_up/left/down/right` (flechas + WASD), `dm_shoot` (Z, J), `dm_bomb` (X, K), `dm_focus` (SHIFT, L), con sus
   equivalentes de mando; sección DANMAKU en `ControlsSubState`.
-- `ow_explore` (C, TAB; mando Y, stick derecho): modo explorar del mapa; sección OVERWORLD en `ControlsSubState`.
+- `ow_up/left/down/right` (flechas + WASD), `ow_accept` (ESPACIO, ENTER), `ow_back` (BACKSPACE, ESC), `ow_explore` (C, TAB) y `ow_inventory`
+  (I, E), con sus equivalentes de mando: las teclas del mapa, el inventario y la tienda. Sección OVERWORLD en `ControlsSubState`.
 - `Controls.testPresses`: acciones que `justPressed`/`pressed` dan por pulsadas (las usa `SongTester -press`; no son
   teclas simuladas).
 

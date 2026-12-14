@@ -49,7 +49,8 @@ sentidos.** Dibujado y con lo que tiene cada mundo (castillos, palacio del "!", 
 desde el resto de él.
 
 **La partida nueva empieza en la casa azul de W1** (`w1-2`). Al ganarla se abren los dos lados: el nivel rojo (`w1-1`, que lleva al
-interruptor amarillo) y `w1-3`. La bajada a W3X solo se abre desde abajo.
+interruptor amarillo) y `w1-3`. La bajada a W3X solo se abre desde abajo: hasta que se supera el castillo de
+W3X no se ven ni el montículo ni la escalera, y la costa de W1 está entera (`closesWith`, 14/12/2026).
 
 **Qué abre cada puerta** (regla del usuario): las salidas a otros mundos, el nivel con el que están unidas directamente; la tubería
 gris, el castillo de su mundo.
@@ -127,18 +128,17 @@ La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 | `world14` | Noche del castillo de Bowser | `w14-1` → ... → `w14-5` → castillo → `w14-6` → ... → `w14-9` → castillo con el 14 (`castillo-14`) → castillo final | Black Keep, Dread Castle, Bowser's Castle | Mundo final |
 | `world1x` | El cruce: siete islas en el mar con los colores del primer volcán, el rojo; la ciudad en ruinas, la nevada y la de la estrella, con los del mundo al que llevan | desde W3: `x1-1` → a nado → `x1-3` → hueco a W13. `x1-4` (rojo, en el agua) une `x1-3`, la tubería a W4 y la isla nevada de W11. Desde W10: ciudad → `x1-2` (en el puente) → `x1-1`. Aparte: estrella de W12 → a nado a W8 | — | Calcado del dibujo del usuario, después compactado. Los caminos entre sus niveles los abre cualquiera de sus puntas (`unlockedBy: "*"`) |
 | `world2x` | Mesetas rojas y la cueva de Bowser en el mar | desde W5: `x2-1` → `x2-2`; desde W12: `x2-3` → `x2-4`; desde W13 (el hueco): `x2-6` → tubería morada → W5 → la otra morada → castillo; las tres → `x2-5` → cueva | Fossil Castle, como el del Lost World y sin cartel | Dos estrellas de llegada; la cueva es un `exit` a W14 y su isla sale del mar con un terremoto. La isla de abajo es simétrica y un desprendimiento de rocas separa las dos tuberías moradas |
-| `world3x` | Dos islas nevadas y un islote verde, debajo de W1 en el mapa principal. Es la vuelta al principio desde el Lost World | tubería dorada → `x3-1` → `x3-2` (las setas) → a nado → castillo → puente → `x3-3` (en el islote) → casa azul de W1 | Homeward Castle, como el del Lost World | Calcado del dibujo del usuario |
+| `world3x` | Dos islas nevadas y un islote verde, debajo de W1 en el mapa principal. Es la vuelta al principio desde el Lost World | tubería dorada → `x3-1` → `x3-2` (las setas) → a nado → castillo → puente → `x3-3` (en el islote) → casa azul de W1 | Homeward Castle, como el del Lost World | Calcado del dibujo del usuario. El islote (`mound`) sale con un terremoto al superar el castillo |
 | `worldl` | Lost World: el camino de la captura del usuario sobre el cielo negro, con menos nodos. BF anda a 72 px/s | `wl-1` → ... → `wl-4` → castillo → palacio → tubería dorada a W3X | Lost Castle, con la torre suelta del castillo de Bowser (`smw_lost_castle`) | Black Switch. Se llega desde W13 por detrás del castillo de Bowser. Las estrellas que forman las letras parpadean (`twinkle()`) |
 
 - Todos los niveles son de prueba (`tutorialN` con `quick-end.lua`: acaban solos a
   los 3 s y cuentan sin fallos). Qué canciones hay hechas y dónde están puestas: `docs/CANCIONES.md`. IDs neutros para cambiar las canciones sin renombrar nada.
 - **Palacios del "!"** (amarillo W1, verde W2, rojo W4, azul W5, naranja W8, morado W9, café W10 y negro Lost World): niveles
-  normales con el aspecto del interruptor; no hacen nada más. Para qué servirán los ocho está por decidir (`BACKLOG.md`).
+  con el aspecto del interruptor. Llevan a la sala de su botón, que da la carta de su color (`cards.md`).
 - **Ningún castillo lleva jefe de danmaku** (13/12/2026, el usuario): se guardan para más adelante (`danmaku.md`).
 - **Tiendas de Gaster**: W3, W5, W6 y W8 (`gaster-shop.md`).
-- Música: W0, la del hub de MM; W1, TH07 n.º 1; W6, TH10 n.º 1; W2X, TH08 n.º 1 (la de `star_world`). Provisionales
-  (de los mapas de MM): W2, W3, W4, W5, W7, W11 y W12. W9, W14 y W3X usan la de W11; W10, la de W3; W13, la de W4; W1X, la de
-  W2; W8, la de W6, y el Lost World, la de W2X.
+- **Música** (14/12/2026): cada mundo tiene la suya, `music/overworld/<mundo>.ogg`, de TH06 a TH16; las eligió el usuario. La lista, en
+  `docs/OVERWORLD.md`, "Música de Touhou"; se sacan con `tools/ports/touhou_music.py`.
 
 ## Quién genera cada uno
 
@@ -199,3 +199,5 @@ Hasta la última fila, con los números de antes (tabla de arriba).
 | 13/12/2026 | W0 con 14 tuberías; tubería gris en WA, WB, WC y WD; todas las grises las abre el castillo de su mundo (antes, abiertas al llegar). En WB, un nivel en lugar del segundo castillo; en WC, un nivel nuevo a la entrada y una curva en lugar del estanque |
 | 13/12/2026 | Números y nombres definitivos (W4-W14, W1X, W2X, W3X y WL). W7 y W8 unidos a nado; W7 → W11 → W12 → W2X en vez de W7 → W12 → W11 → W2X. La isla de Bowser de W2X sale del mar con un terremoto. Lianas de W12 y niveles de los puentes, ocultos hasta abrirse. Las puertas de llegada ya no están abiertas desde el principio |
 | 13/12/2026 | W10, con tres niveles menos (los que tachó el usuario). W3X, con los trazos de W1: contorno de un píxel y sombra de dos. En el Lost World, tres estrellas más: la fila de arriba de la S de «LOST» |
+| 14/12/2026 | El montículo y la escalera de W3X, ocultos hasta superar el castillo; entretanto, W1 con su costa entera |
+| 14/12/2026 | Música definitiva de los 19 mundos. El grafo se queda como está (decisión del usuario) |

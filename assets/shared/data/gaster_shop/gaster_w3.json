@@ -19,10 +19,6 @@
 		{
 			"text": "WALK SOFTLY.",
 			"face": "scary"
-		},
-		{
-			"text": "MY SHELVES ARE STILL EMPTY.\nIT WILL NOT BE LONG.",
-			"face": "talk"
 		}
 	],
 	"return": [

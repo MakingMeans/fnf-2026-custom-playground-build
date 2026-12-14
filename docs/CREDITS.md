@@ -123,7 +123,6 @@ aquí en adelante, `Q/`).
     (`warpzone/4/gbaura` y `gb_level`, montados juntos, con su parpadeo de aparición).
   - El bosque (W6, `world6`) imita su mundo 2 (`warpzone/2/bg1.png`): la hierba con matitas, el lago y los
     árboles con ojos (de la biblioteca de decorados).
-  - La música de W0 y la provisional de casi todos los demás (`specs/worlds.md`): la de sus mapas (`music/warpzone/`).
   - La biblioteca de decorados del editor (`images/overworld/props/mm_*`) recorta piezas de sus mapas:
     bosque (`warpzone/2`), Star Road (`warpzone/3`), fortaleza (`warpzone/4`), castillo y lava
     (`warpzone/5`) y tuberías (`warpzone/6`).
@@ -137,7 +136,6 @@ aquí en adelante, `Q/`).
   - Pixel art: *deducido*, GP. Hizo "most of the pixel art in the mod", y una animación del BF del
     mapa se llama "gp was here".
   - Código: *deducido*, DewottDev.
-  - Autor de la música del mapa: no consta.
   - Los sonidos `smw_*` son efectos de Super Mario World (Nintendo).
 
 ## Chaos y Endless (US): *Vs Sonic.EXE* (`Q/sanic`)
@@ -214,6 +212,8 @@ aquí en adelante, `Q/`).
   El sonido de recoger la llave (`key_get.ogg`) es una mezcla nuestra de sus susurros y `gaster-vanish`.
   La pantalla de EXP ganada imita la suya (`songs/misc_getrichquick.hx`), con su fuente `DTM-Mono.ttf`
   y su sonido `levelup`. El cuadro "EXP:" de la tienda, como el de su `ShopState.hx`.
+- El inventario de cartas usa su corazón (`spr_heart_0`), `snd_save` (equipar) y `menu/scroll` (mover el cursor), y sus fuentes `8bit-jve.ttf` y
+  `DTM-Mono.ttf`; la carta café, su `snd_break2`. Lo copia `tools/build_cards.py`.
 - La llave dorada (`guilty key`) es la que se esconde en Bad Day.
 - W. D. Gaster es un personaje de Undertale (Toby Fox).
 
@@ -226,6 +226,9 @@ aquí en adelante, `Q/`).
   nice", escrito en la propia hoja).
 - Los decorados enteros de la biblioteca del editor `images/overworld/props/smw_*` (colinas, árboles,
   rocas...) salen de esa hoja, en sus seis paletas.
+- La sala de los interruptores (botón, bloques «!», bloques rayados y fondo) sale de una hoja del Switch Palace que dio el usuario
+  (`art/overworld_source/smw_switch_palace.png`). No dice quién la recortó. El rojo, el azul, el naranja, el morado, el café y el negro
+  son recoloreados nuestros del verde.
 - Como referencia de diseño (no está en el juego) se usó el mapa completo de SMW de Rick N. Bruns
   (vgmaps.com / snesmaps.com).
 
@@ -234,9 +237,25 @@ aquí en adelante, `Q/`).
 Sacada de las copias del usuario de los juegos con `tools/ports/touhou_music.py` (lector de `.dat` basado en el formato
 que documenta thtk). Todas son de ZUN:
 
-- *Mystic Dream ~ Snow or Cherry Petal* (Touhou 7, *Perfect Cherry Blossom*): mapa del mundo 1.
-- *Sealed Gods* (Touhou 10, *Mountain of Faith*): mapa del mundo 2.
-- *Eternal Night Vignette ~ Eastern Night* (Touhou 8, *Imperishable Night*): mundo de las estrellas.
+- *No More Going Through Doors* (Touhou 16, *Hidden Star in Four Seasons*): W0.
+- *At the Harbor of Spring* (Touhou 12, *Undefined Fantastic Object*): W1.
+- *The Primal Scene of Japan the Girl Saw* (Touhou 10, *Mountain of Faith*): W2.
+- *The Bridge People No Longer Cross* (Touhou 11, *Subterranean Animism*): W3.
+- *Hellfire Mantle* (Touhou 11, *Subterranean Animism*): W4.
+- *Lunar Clock ~ Luna Dial* (Touhou 6, *The Embodiment of Scarlet Devil*): W5.
+- *Mist Lake* (Touhou 14, *Double Dealing Character*): W6.
+- *Illusionary Night ~ Ghostly Eyes* (Touhou 8, *Imperishable Night*): W7.
+- *A Midsummer Fairy's Dream* (Touhou 16, *Hidden Star in Four Seasons*): W8.
+- *The Gensokyo the Gods Loved* (Touhou 10, *Mountain of Faith*): W9.
+- *Dullahan Under the Willows* (Touhou 14, *Double Dealing Character*): W10.
+- *Illusionary White Traveler* (Touhou 16, *Hidden Star in Four Seasons*): W11.
+- *The Lake Reflects the Cleansed Moonlight* (Touhou 15, *Legacy of Lunatic Kingdom*): W12.
+- *Extend Ash ~ Person of Hourai* (Touhou 8, *Imperishable Night*): W13.
+- *The Shining Needle Castle Sinking in the Air* (Touhou 14, *Double Dealing Character*): W14.
+- *Eastern Mystical Dream ~ Ancient Temple* (Touhou 7, *Perfect Cherry Blossom*): W1X.
+- *The Young Descendant of Tepes* (Touhou 6, *The Embodiment of Scarlet Devil*): W2X.
+- *Returning Home from the Sky ~ Sky Dream* (Touhou 12, *Undefined Fantastic Object*): W3X.
+- *UFO Romance in the Night Sky* (Touhou 12, *Undefined Fantastic Object*): Lost World.
 - *Awakening of the Earth Spirits* (Touhou 11, *Subterranean Animism*): título y menús.
 - *Flower Viewing Mound ~ Higan Retour* (Touhou 9, *Phantasmagoria of Flower View*): pantalla de códigos.
 
@@ -276,7 +295,7 @@ enemigos son los de Touhou Tales of Danmaku (abajo).
 - Charters de YARARARA, Chaos, Endless (US) y World of Chaos.
 - Quién arregló YARARARA para FNF.
 - Las voces del game over de Bad Day.
-- Los autores del arte y de la música del mapa de Mario's Madness.
+- Los autores del arte del mapa de Mario's Madness.
 - Por canción en World of Chaos: música, chart, voces y arte.
 
 ## Overworld al estilo de Mario's Madness y pantalla de códigos de Gorefield (05/12/2026)
@@ -285,6 +304,8 @@ enemigos son los de Touhou Tales of Danmaku (abajo).
   `warpzone/overworld_overlay` y la fuente `smwWORLDS.TTF` (repo de MM; "Super Mario World" de
   David Fens). El mosaico es nuestro (el de MM usaba
   openfl.MosaicShader). Super Mario World es de Nintendo.
+- **Tutorial de la primera vez** (14/12/2026): el cuadro de bienvenida del mapa de MM (`warpzone/bfintro`: su BF, con nuestra pradera
+  detrás), su tecla ENTER (`warpzone/enter`) y los sonidos `message`, `owCuts/enter` y `accept`. El texto es nuestro.
 - **Códigos**: *Gorefield* V2 (`Q/field`). Panel `MENU_CODE_STATIC`, cursor `carcet`, botón `enter`, hoja `papel`, cuadro
   `TEXT_BOX`, tele `TV_CODE`, fondo `WEA_ATRAS`, imágenes y vídeos de sus códigos de broma (de su equipo y de youtubers que colaboraron con el mod), sonidos `Code_Write_Song`,
   `Enter_Code_Sound`, `Open_and_Close_Secret_Menu`, `locked`, `secretsong`, `showPaper`, `hidePaper`, `vineboom`,

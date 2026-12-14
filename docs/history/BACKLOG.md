@@ -17,6 +17,15 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - Del editor, de tandas antiguas: rectángulo de selección, arrastrar grupos, SHIFT en modo L, L como interruptor, ESC
   con cambios sin guardar. Del juego: iris, R dos veces, música.
 
+- Cartas, inventario, interruptores, tutorial y EXP (14/12/2026): vistos en capturas y probados con el bot. Lo que más conviene mirar a mano:
+  - pulsar un botón con el ratón, equipar la carta y notar su efecto en una canción del mapa; cambiar las teclas en Controles → OVERWORLD;
+  - el tutorial, que le saldrá una vez la próxima vez que entre al mapa;
+  - lo que decidí yo: los interruptores no dan EXP; los que ya tenía superados se pueden volver a pulsar para llevarse la carta; R no las quita;
+    en Freeplay no hay cartas (pero las flechas negras se pueden pulsar si se tiene la negra); con la azul, el veneno cuenta como fallo pero no hace
+    daño; la café para también el láser de Chaos y el Blaster de Perseverance, pero no los anillos de Prey; la segunda ranura cuesta 3000 EXP;
+  - el montículo de W3X, que sale con un terremoto al superar el castillo.
+- Música de los 19 mundos (14/12/2026): comprobado que cada uno carga la suya y su bucle, pero nadie la ha oído dentro del juego: volumen, vueltas y
+  fundidos al cruzar de un mundo a otro.
 - Mundos del 13/12/2026: vistos en capturas, sin jugar a mano. Lo que más conviene mirar:
   - al abrir el juego por primera vez, que su partida se haya convertido bien a los números nuevos;
   - el terremoto de W2X (al superar `x2-5`): si dura lo justo (unos 12 s) y si el ruido le gusta;
@@ -36,30 +45,22 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **Jefes de danmaku, guardados** (13/12/2026, el usuario): ningún castillo los lleva. Cuando los quiera de vuelta: en qué castillos (los de
   antes, en `specs/danmaku.md`), si se reequilibran Magma Drum e Iron Amplifier para W4 y W5, y los rótulos «Castle N» y «Reach this castle to
   unlock it» de EXTRAS, que hoy no llevan a ningún castillo.
-- **Uniones de un solo sentido**: la lista está en `specs/world-graph.md`. Si quiere que alguna se abra desde los dos lados, hay que
-  poner un nivel en cada orilla.
 - En W9 (antes WC) vio «un error» sin decir cuál (13/12/2026). Se arreglaron los tres que se encontraron: la lápida que tapaba la tubería, el camino
   que se cortaba antes de la estrella y la línea rota debajo del cuadro de hierba. Falta que confirme si era alguno.
 - Ideas para el mar, sin elegir (`art/world_sketches/1_IDEAS_MAR.png`): barco hundido (nivel bajo el agua), isla del
   tesoro (llave o EXP), remolino (atajo) e isla de los cuatro palacios (se abre con los cuatro "!").
 - Minijefe de danmaku en el anillo de rocas de W1 (`w1-9`, hoy un nivel normal).
-- Poner las 19 canciones en nodos, con sus secretos (`docs/CANCIONES.md`).
+- **Canciones de cada mundo**: aún no las ha definido (14/12/2026). Al decidirlas, ponerlas en sus nodos con sus secretos (`docs/CANCIONES.md`) y,
+  con ellas, lo que depende de eso:
+  - **qué canciones llevan flechas negras**: el tipo de nota está (editor de charts, `Black Note`), pero hoy no las lleva ninguna;
+  - **cuánta EXP da cada una**, según su dificultad, y sus momentos con secreto (`assets/shared/data/overworld_songs.json`): hoy todas dan 500.
 - El jefe de W2 (Dune Turntable) y su campo siguen siendo de desierto, y W2 ya no lo es.
-- **Poderes de los interruptores** (13/12/2026, idea del usuario; solo pensarlo): serán ocho, uno por color. Antes de empezar
-  un nivel se eligen hasta dos de los desbloqueados (uno o ninguno si no hay más). Se inclina por que **todos sean pasivos**, sin
-  teclas. Propuesta: amarillo, cura 50% al bajar del 20% (una vez); verde, 10 s invencible al fallar 3 seguidas (una vez);
-  rojo, desde 50 de combo las notas curan el doble; azul, aguanta un golpe mortal; naranja, los golpes y el drenaje del
-  rival quitan la mitad; morado, los 5 primeros fallos no cuentan; café, cada fallo quita un 30% menos; negro, media vida
-  máxima y EXP doble. En Hakurei II (estrellas) y Prey (anillos) habría que adaptarlos. Falta que diga cuáles le gustan y
-  si con ellos cuentan el FC y las salidas secretas. Los ocho interruptores ya están en el mapa.
 
 ## Por decidir (él)
 
 - Prey: los suelos deducidos (`python tools/ports/prey.py --debug-floors=<carpeta>`).
 - ¿Borrar los mundos de prueba (`test_graph`, `test_subworld`, `test_world2`, `test_hub`)?
 - Sustituto para `key_door`/`gaster_door` (Mario's Madness no tiene puertas).
-- Música propia de todos menos W0, W1, W6 y W2X (de momento, la de los mapas de Mario's Madness o la de otro
-  mundo: `worlds.md`).
 - Salida de W14 (hoy solo se vuelve por donde se entra o por la tubería gris).
 - Cuál de los prototipos de `art/world_prototypes/` se convierte en mundo.
 - Montañas en cresta y las paletas de nieve/desierto/cueva en tiles de SMW.

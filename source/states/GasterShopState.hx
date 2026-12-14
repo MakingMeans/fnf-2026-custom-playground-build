@@ -4,6 +4,8 @@ import flixel.text.FlxText;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import backend.OverworldData;
+import backend.Cards;
+import objects.UndertaleUI;
 import openfl.display.BlendMode;
 
 /** Una linea de Gaster: el texto y la cara con la que la dice. */
@@ -13,15 +15,23 @@ typedef GasterLine =
 	var face:String;
 }
 
+/** Algo que vende (data/gaster_shop/items.json): al comprarlo se apunta su id en la partida (Cards.giveItem). */
+typedef GasterItem =
+{
+	var id:String;
+	var name:String;
+	var price:Int;
+	var text:String;
+}
+
 /**
  * La tienda de Gaster, de Friday Night Dustin' (su data/states/ShopState.hx de Codename Engine, rehecha
  * aqui): el fondo, la luz, Gaster con sus caras, su musica y un cuadro de dialogo con el texto letra a
  * letra, con su eco en wingdings detras y sus susurros. Cada mundo tiene la suya: lo que dice esta en
  * data/gaster_shop/<tienda>.json ("first" la primera vez y "return" las siguientes; los copia
- * tools/ports/gaster_shop.py). La del mundo 1 solo es charla: todavia no vende nada. Al acabar (o con BACK)
- * Gaster se desvanece y se vuelve al mapa, al mismo nodo.
+ * tools/ports/gaster_shop.py). Al acabar de hablar ensena lo que vende por EXP, igual en todas (14/12/2026: el segundo
+ * hueco de cartas); sin nada que comprar, o al salir, Gaster se desvanece y se vuelve al mapa, al mismo nodo.
  */
-@:access(flixel.text.FlxText)
 class GasterShopState extends MusicBeatState
 {
 	/** Las caras de su atlas (todas en bucle, a 12 fps como en el mod). */
@@ -92,23 +102,155 @@ class GasterShopState extends MusicBeatState
 
 		echo = new FlxText(550, 510, 670, '', 32);
 		echo.setFormat(Paths.font('pixel-wingdings.otf'), 32, FlxColor.WHITE, LEFT);
-		spaceLetters(echo, 8);
+		UndertaleUI.spaceLetters(echo, 8);
 		echo.alpha = 0.2;
 		add(echo);
 
 		text = new FlxText(540, 490, 670, '', 40);
 		text.setFormat(Paths.font('8bit-jve.ttf'), 40, FlxColor.WHITE, LEFT);
-		spaceLetters(text, 8);
+		UndertaleUI.spaceLetters(text, 8);
 		add(text);
 
 		addExpBox();
 		loadLines();
+		loadItems();
 		// se entra desde negro (el mapa se cierra con mosaico y fundido) y la musica entra en fundido
 		FlxG.sound.playMusic(Paths.music('gaster_shop'), 0);
 		FlxG.sound.music.fadeIn(1, 0, 0.7);
 		super.create();
 		FlxG.camera.fade(FlxColor.BLACK, 1, true);
 		nextLine();
+	}
+
+	// ------------------------------------------------------------------ lo que vende
+	var items:Array<GasterItem> = [];
+	var itemLines:Dynamic = null;
+	var rows:Array<FlxText> = [];
+	var prices:Array<FlxText> = [];
+	var detail:FlxText;
+	var heart:FlxSprite;
+	var row:Int = 0;
+	var choosing:Bool = false;
+	/** Que pasa al acabar de decir las lineas que quedan: ensenar lo que vende o irse. */
+	var onLinesEnd:Void->Void;
+
+	/** Lo que todavia no se ha comprado, y la frase con la que acaba de hablar segun quede algo o no. */
+	function loadItems()
+	{
+		try
+		{
+			var data:Dynamic = haxe.Json.parse(Paths.getTextFromFile('data/gaster_shop/items.json'));
+			itemLines = data.lines;
+			items = [for (item in (data.items : Array<GasterItem>)) if (!Cards.hasItem(item.id)) item];
+		}
+		catch (e:Dynamic) items = [];
+
+		var last:GasterLine = itemLine(items.length > 0 ? 'offer' : 'soldout');
+		if (last != null) lines.push(last);
+		onLinesEnd = items.length > 0 ? openMenu : leave;
+	}
+
+	function itemLine(name:String):GasterLine
+		return itemLines != null ? Reflect.field(itemLines, name) : null;
+
+	/** Dice una frase (null: nada) y despues hace `then`. */
+	function speak(name:String, then:Void->Void)
+	{
+		closeMenu();
+		var line:GasterLine = itemLine(name);
+		lines = line != null ? [line] : [];
+		lineIndex = -1;
+		onLinesEnd = then;
+		nextLine();
+	}
+
+	/** En el cuadro de dialogo, lo que vende con su precio y LEAVE; el corazon rojo es el cursor, como en las tiendas de Undertale. */
+	function openMenu()
+	{
+		closeMenu();
+		choosing = true;
+		text.text = echo.text = fullText = '';
+		shown = 0;
+		gaster.animation.play('idle', true);
+
+		for (i => name in [for (item in items) item.name].concat(['LEAVE']))
+		{
+			var y:Float = 490 + i * 44;
+			rows.push(menuText(590, y, 590, name, LEFT));
+			prices.push(menuText(590, y, 590, i < items.length ? items[i].price + ' EXP' : '', RIGHT));
+		}
+		detail = menuText(550, 618, 640, '', LEFT);
+		detail.color = UndertaleUI.GRAY;
+		heart = UndertaleUI.heart(2);
+		heart.scrollFactor.set(1, 1);
+		add(heart);
+		row = Std.int(Math.min(row, rows.length - 1));
+		moveRow(0);
+	}
+
+	function menuText(x:Float, y:Float, width:Float, content:String, align:FlxTextAlign):FlxText
+	{
+		var txt:FlxText = new FlxText(x, y, width, content, 40);
+		txt.setFormat(Paths.font('8bit-jve.ttf'), 40, FlxColor.WHITE, align);
+		UndertaleUI.spaceLetters(txt, 4);
+		add(txt);
+		return txt;
+	}
+
+	function closeMenu()
+	{
+		choosing = false;
+		var parts:Array<FlxSprite> = [detail, heart];
+		for (txt in rows.concat(prices)) parts.push(txt);
+		for (spr in parts)
+		{
+			if (spr == null) continue;
+			remove(spr, true);
+			spr.destroy();
+		}
+		rows = [];
+		prices = [];
+		detail = null;
+		heart = null;
+	}
+
+	function moveRow(by:Int)
+	{
+		row = FlxMath.wrap(row + by, 0, rows.length - 1);
+		if (by != 0) FlxG.sound.play(Paths.sound('cards/move'), 0.7);
+		heart.setPosition(546, rows[row].y + (rows[row].height - heart.height) / 2);
+		for (i in 0...rows.length) rows[i].color = prices[i].color = i == row ? UndertaleUI.YELLOW : FlxColor.WHITE;
+		detail.text = row < items.length ? items[row].text : '';
+	}
+
+	function updateMenu()
+	{
+		if (controls.justPressed('ow_back')) speak('leave', leave);
+		else if (controls.justPressed('ow_up')) moveRow(-1);
+		else if (controls.justPressed('ow_down')) moveRow(1);
+		else if (controls.justPressed('ow_accept')) choose();
+	}
+
+	function choose()
+	{
+		if (row >= items.length)
+		{
+			speak('leave', leave);
+			return;
+		}
+		var item:GasterItem = items[row];
+		if (OverworldData.getXP() < item.price)
+		{
+			FlxG.sound.play(Paths.sound('overworld/wrong'));
+			speak('poor', openMenu);
+			return;
+		}
+		OverworldData.addXP(-item.price);
+		Cards.giveItem(item.id);
+		items.remove(item);
+		FlxG.sound.play(Paths.sound('cards/equip'));
+		addExpBox();
+		speak('bought', items.length > 0 ? openMenu : leave);
 	}
 
 	var expParts:Array<FlxSprite> = [];
@@ -119,6 +261,12 @@ class GasterShopState extends MusicBeatState
 	 */
 	function addExpBox()
 	{
+		for (spr in expParts)
+		{
+			remove(spr, true);
+			spr.destroy();
+		}
+		expParts = [];
 		var expText:FlxText = new FlxText(0, 0, 0, 'EXP: ' + OverworldData.getXP(), 40);
 		expText.setFormat(Paths.font('8bit-jve.ttf'), 40, FlxColor.WHITE, LEFT);
 		var width:Int = Std.int(Math.max(200, expText.width + 40));
@@ -131,13 +279,6 @@ class GasterShopState extends MusicBeatState
 			add(spr);
 			expParts.push(spr);
 		}
-	}
-
-	/** Separacion entre letras, como en el mod (FlxText de esta version de flixel no la tiene a mano). */
-	static function spaceLetters(txt:FlxText, spacing:Float)
-	{
-		txt._defaultFormat.letterSpacing = spacing;
-		txt.updateDefaultFormat();
 	}
 
 	/** Lo que dice esta tienda: "first" la primera vez, "return" despues (se apunta en la partida). */
@@ -175,7 +316,7 @@ class GasterShopState extends MusicBeatState
 		lineIndex++;
 		if (lineIndex >= lines.length)
 		{
-			leave();
+			onLinesEnd();
 			return;
 		}
 		var line:GasterLine = lines[lineIndex];
@@ -189,6 +330,7 @@ class GasterShopState extends MusicBeatState
 
 	#if debug
 	var debugTime:Float = 0;
+	var debugMenu:Bool = false;
 	#end
 
 	inline function typing():Bool
@@ -208,7 +350,20 @@ class GasterShopState extends MusicBeatState
 			leave();
 			return;
 		}
+		// -shop-menu: directa a lo que vende; -shop-buy: ademas compra lo primero al cabo de 2 s
+		if (!debugMenu && (Sys.args().contains('-shop-menu') || Sys.args().contains('-shop-buy')))
+		{
+			debugMenu = true;
+			if (items.length > 0) openMenu();
+		}
+		if (debugMenu && choosing && debugTime > 2 && Sys.args().contains('-shop-buy')) choose();
 		#end
+
+		if (choosing)
+		{
+			updateMenu();
+			return;
+		}
 
 		if (typing())
 		{
@@ -226,12 +381,12 @@ class GasterShopState extends MusicBeatState
 		// el eco en wingdings tiembla un poco, como el del mod
 		echo.offset.set(FlxG.random.int(-1, 1), FlxG.random.int(-1, 1));
 
-		if (controls.BACK)
+		if (controls.justPressed('ow_back'))
 		{
 			leave();
 			return;
 		}
-		if (controls.ACCEPT)
+		if (controls.justPressed('ow_accept'))
 		{
 			if (typing())
 			{
@@ -252,6 +407,7 @@ class GasterShopState extends MusicBeatState
 	{
 		if (leaving) return;
 		leaving = true;
+		closeMenu();
 		gaster.animation.play('idle', true);
 		FlxG.sound.play(Paths.sound('gaster_shop/vanish'), 0.5);
 		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(2.1, 0);

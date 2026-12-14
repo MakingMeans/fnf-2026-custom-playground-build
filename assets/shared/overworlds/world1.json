@@ -1088,6 +1088,7 @@
 		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 96, "y": 72, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 244, "y": 112, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 262, "y": 132, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/world1/coast", "anim": "idle", "fps": 0, "x": 88, "y": 256, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground", "closesWith": "world3x::x3-3"},
 		{"image": "overworld/world1/hills", "anim": "hill_tall", "fps": 0, "x": 136, "y": 112, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world1/hills", "anim": "hill_tall", "fps": 0, "x": 192, "y": 112, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world1/hills", "anim": "hill_short", "fps": 0, "x": 152, "y": 128, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},

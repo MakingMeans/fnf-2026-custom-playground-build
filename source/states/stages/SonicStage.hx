@@ -200,7 +200,7 @@ class SonicStage extends BaseStage
 
 	override function opponentNoteHit(note:Note)
 	{
-		if (!note.isSustainNote && play.health >= healthDamage * 2) play.health -= healthDamage;
+		if (!note.isSustainNote && play.health >= healthDamage * 2) play.drainHealth(healthDamage);
 		if (splashes != null) splashes.noteHit(note);
 	}
 

@@ -1,6 +1,6 @@
 # Flujo de pantallas, menús y música
 
-> Estado: hecho; lo del 05/12/2026 pendiente de la prueba del usuario · Última revisión: 05/12/2026
+> Estado: hecho; lo del 05/12/2026 pendiente de la prueba del usuario · Última revisión: 14/12/2026
 
 Cómo se pasa de una pantalla a otra y qué música suena en cada una.
 
@@ -9,7 +9,9 @@ Cómo se pasa de una pantalla a otra y qué música suena en cada una.
 ```
 TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState (DEFAULT_WORLD o la posición guardada)
                               │                    ├─ nivel ──▶ (DanmakuState si tiene jefe; hoy, ninguno) ──▶ PlayState ──▶ mapa
+                              │                    ├─ interruptor ──▶ SwitchRoomState (la carta) ──▶ mapa
                               │                    ├─ tienda ──▶ GasterShopState ──▶ mapa
+                              │                    ├─ inventario y tutorial: encima del mapa (InventorySubState, OverworldTutorialSubState)
                               │                    └─ ESC ──▶ MainMenuState (menuFromMap: BACK/Story vuelven al mapa)
                               ├─ Freeplay ──▶ PlayState ──▶ Freeplay
                               ├─ codes ──▶ CodesState
@@ -19,6 +21,7 @@ TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState
 
 - Sin `world1.json` Story Mode abriría el `StoryMenuState` de Psych.
 - BACK del menú principal va siempre al título (salvo `menuFromMap`).
+- La primera vez que se entra al mapa sale el tutorial (`overworldTutorial`; `cards.md`).
 - Recién abierto el juego, BF sale del nodo guardado (`overworldPosition`) o del inicial.
 - Desde una canción del mapa: fin, pausa (Exit) y game over vuelven al mapa (`backToOverworld`), no a Freeplay.
   `OverworldState.fromOverworld` marca que se vino del mapa; Freeplay, Story, editores y ChartingState lo limpian.

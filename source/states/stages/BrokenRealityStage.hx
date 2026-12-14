@@ -1090,7 +1090,7 @@ class BrokenRealityStage extends DustinStage
 		}
 		if (drainEnabled && drainTimer > 0)
 		{
-			if (play.health >= 0.15) play.health -= 0.05 * (drainAmount * (didDamage ? 0.65 : 1)) * elapsed;
+			if (play.health >= 0.15) play.drainHealth(0.05 * (drainAmount * (didDamage ? 0.65 : 1)) * elapsed);
 			drainTimer -= elapsed;
 		}
 	}
@@ -1151,6 +1151,7 @@ class BrokenRealityStage extends DustinStage
 	function shakeNotes()
 	{
 		sound('snd_hurt1', 0.3);
+		if (backend.Cards.on('purple')) return; // carta morada: sin temblor de flechas (el cambio de sentido se queda)
 		shakeTween = FlxTween.num(1, 0, stepTime(2), null, function(v:Float)
 		{
 			shakeX = FlxG.random.float(-15, 15) * v;

@@ -10,6 +10,7 @@ Solo lee la carpeta del mod (no la toca). Escribe:
                                       levelup (pantalla de EXP ganada), key_get (montado aqui: recoger la llave)
   assets/fonts/8bit-jve.ttf, assets/fonts/pixel-wingdings.otf, assets/fonts/DTM-Mono.ttf
   assets/shared/data/gaster_shop/<tienda>.json   lo que dice Gaster: "first" (la primera vez) y "return"
+  assets/shared/data/gaster_shop/items.json      lo que vende (en todas las tiendas lo mismo) y sus frases al vender
 
 La tienda en el juego es states/GasterShopState.hx (rehecha a partir de su data/states/ShopState.hx). Cada
 mundo tendra la suya; el nombre lleva el numero de su mundo (gaster_w5 es la de W5). Los textos de W1 y W2 son de sus mundos
@@ -40,7 +41,8 @@ COPIES = [
     ('sounds/menu/select.ogg', 'shared', 'sounds/gaster_shop/select.ogg'),
     ('fonts/8bit-jve.ttf', 'fonts', '8bit-jve.ttf'),
     ('fonts/pixel-wingdings.otf', 'fonts', 'pixel-wingdings.otf'),
-    # pantalla de EXP ganada (su songs/misc_getrichquick.hx; la rehace PlayState.showExpGain)
+    # pantalla de EXP ganada (su songs/misc_getrichquick.hx; la rehace PlayState.showExpGain). Dentro es la letra del marcador de
+    # combate de Undertale; la de los dialogos es la 8bit-jve
     ('fonts/DTM-Mono.ttf', 'fonts', 'DTM-Mono.ttf'),
     ('sounds/levelup.ogg', 'shared', 'sounds/gaster_shop/levelup.ogg'),
 ] + [('sounds/wing_oggster/snd_wngdng%d.ogg' % i, 'shared', 'sounds/gaster_shop/wingding%d.ogg' % i) for i in range(1, 8)]
@@ -48,7 +50,7 @@ COPIES = [
 # Lo que dice Gaster en cada tienda, en ingles (lo que ve el jugador va en ingles; como en el mod: mayusculas y
 # frases cortas). Caras: idle, talk, focus, surprised, scary, goofy (las de su atlas).
 DIALOGUES = {
-    # mundo 1: al final del camino que abre la llave escondida en Bad Day. Todavia no vende nada
+    # mundo 1: al final del camino que abre la llave escondida en Bad Day. Hoy ningun nodo la abre
     'gaster_w1': {
         'first': [
             {'text': 'WELCOME.', 'face': 'talk'},
@@ -57,7 +59,6 @@ DIALOGUES = {
             {'text': 'THAT KEY WAS NOT THERE\nBY ACCIDENT.', 'face': 'talk'},
             {'text': 'THERE ARE MORE KEYS.\nONE IN EVERY WORLD.', 'face': 'focus'},
             {'text': 'WHAT YOU CHOOSE TO OPEN\nWILL DECIDE HOW IT ALL ENDS.', 'face': 'scary'},
-            {'text': 'FOR NOW, I HAVE NOTHING\nTO OFFER YOU.', 'face': 'talk'},
             {'text': 'SEEK ME IN THE NEXT WORLD.', 'face': 'focus'},
         ],
         'return': [
@@ -73,14 +74,13 @@ DIALOGUES = {
             {'text': 'MOST OF THEM\nLEAD NOWHERE.', 'face': 'goofy'},
             {'text': 'YOURS, HOWEVER...', 'face': 'surprised'},
             {'text': 'YOURS LEAD DOWN.\nFAR BELOW THIS DESERT.', 'face': 'scary'},
-            {'text': 'MY SHELVES ARE STILL EMPTY.\nBE PATIENT.', 'face': 'talk'},
         ],
         'return': [
             {'text': 'STILL WALKING?', 'face': 'talk'},
             {'text': 'THE WAY DOWN IS BEYOND\nTHE CASTLE ON THE CLIFF.', 'face': 'focus'},
         ],
     },
-    # W3, el subterraneo (07/12/2026): al final del puente en arco, que la abre al superar w3-3. Todavia no vende nada
+    # W3, el subterraneo (07/12/2026): al final del puente en arco, que la abre al superar w3-4
     'gaster_w3': {
         'first': [
             {'text': 'DEEPER.\nYOU KEEP GOING DEEPER.', 'face': 'focus'},
@@ -88,7 +88,6 @@ DIALOGUES = {
             {'text': 'EXCEPT ME, OF COURSE.', 'face': 'goofy'},
             {'text': 'THOSE BRIDGES ARE OLDER\nTHAN THEY LOOK.', 'face': 'surprised'},
             {'text': 'WALK SOFTLY.', 'face': 'scary'},
-            {'text': 'MY SHELVES ARE STILL EMPTY.\nIT WILL NOT BE LONG.', 'face': 'talk'},
         ],
         'return': [
             {'text': 'BACK FROM THE DARK?', 'face': 'talk'},
@@ -102,7 +101,6 @@ DIALOGUES = {
             {'text': 'THEY HAVE BEEN WATCHING YOU\nSINCE YOU ARRIVED.', 'face': 'talk'},
             {'text': 'DO NOT WORRY.\nTHEY ONLY STARE.', 'face': 'goofy'},
             {'text': 'MOSTLY.', 'face': 'scary'},
-            {'text': 'MY SHELVES ARE STILL EMPTY.\nCOME BACK LATER.', 'face': 'talk'},
         ],
         'return': [
             {'text': 'LOST IN THE WOODS?', 'face': 'talk'},
@@ -117,7 +115,6 @@ DIALOGUES = {
             {'text': 'AND YET, HERE YOU ARE.', 'face': 'surprised'},
             {'text': 'THE KEYS YOU CARRY\nDO NOT MELT.', 'face': 'talk'},
             {'text': 'REMEMBER THAT.', 'face': 'scary'},
-            {'text': 'MY SHELVES ARE STILL EMPTY.\nNOT FOR LONG.', 'face': 'talk'},
         ],
         'return': [
             {'text': 'STILL NOT ASHES?', 'face': 'goofy'},
@@ -131,7 +128,6 @@ DIALOGUES = {
             {'text': 'ONLY THOSE WHO KNOW\nTHE PIPES COME HERE.', 'face': 'focus'},
             {'text': 'THE END IS CLOSE NOW.', 'face': 'talk'},
             {'text': 'EVERY KEY. EVERY CHOICE.\nIT ALL COMES DUE.', 'face': 'scary'},
-            {'text': 'MY SHELVES ARE STILL EMPTY.\nFOR NOW.', 'face': 'talk'},
         ],
         'return': [
             {'text': 'BACK AGAIN?', 'face': 'talk'},
@@ -145,12 +141,26 @@ DIALOGUES = {
             {'text': 'I DO NOT CARE FOR\nANY OF THEM.', 'face': 'talk'},
             {'text': 'THE SEA BROUGHT YOU\nTO THESE ISLANDS.', 'face': 'surprised'},
             {'text': 'A STAR, FAR FROM HERE,\nLEADS TO A WORLD LONG LOST.', 'face': 'scary'},
-            {'text': 'MY SHELVES ARE STILL EMPTY.\nENJOY THE VIEW.', 'face': 'talk'},
         ],
         'return': [
             {'text': 'SUNBURNED ALREADY?', 'face': 'goofy'},
             {'text': 'THE BRIDGE PAST THE LAGOON\nENDS UNDER THE FALLS.', 'face': 'focus'},
         ],
+    },
+}
+
+# Lo que vende Gaster, en EXP, en cualquiera de sus tiendas (14/12/2026). El id es lo que se apunta en la partida (gasterItems) y lo
+# que mira el juego (backend/Cards.hx). Las frases: "offer" al acabar de hablar si queda algo, "soldout" si ya no, y las de comprar.
+STOCK = {
+    'items': [
+        {'id': 'card_slot', 'name': 'CARD SLOT', 'price': 3000, 'text': 'EQUIP TWO CARDS AT ONCE.'},
+    ],
+    'lines': {
+        'offer': {'text': 'MY SHELVES ARE NOT EMPTY.\nTAKE A LOOK.', 'face': 'talk'},
+        'soldout': {'text': 'YOU HAVE TAKEN ALL I HAD.\nFOR NOW.', 'face': 'talk'},
+        'poor': {'text': 'THAT IS NOT ENOUGH.\nGO AND SING SOME MORE.', 'face': 'focus'},
+        'bought': {'text': 'A FINE CHOICE.\nUSE IT WELL.', 'face': 'goofy'},
+        'leave': {'text': 'ANOTHER TIME, THEN.', 'face': 'talk'},
     },
 }
 
@@ -192,7 +202,7 @@ def copy_from_mod():
 
 
 def write_dialogues():
-    for name, data in DIALOGUES.items():
+    for name, data in list(DIALOGUES.items()) + [('items', STOCK)]:
         out = os.path.join(SHARED, 'data', 'gaster_shop', name + '.json')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, 'w', encoding='utf-8', newline='\n') as f:

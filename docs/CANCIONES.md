@@ -1,6 +1,6 @@
 # Canciones hechas a mano
 
-Última revisión: 13/12/2026
+Última revisión: 14/12/2026
 
 Las 19 canciones que ya están portadas, si tienen algún secreto programado y en qué mundo y nodo están puestas.
 
@@ -50,6 +50,17 @@ Las 19 canciones que ya están portadas, si tienen algún secreto programado y e
 - **Al ponerla en un nodo:** la llave abre cualquier nodo que tenga `world1_key` en su campo *Llave*, en el mundo que sea.
   Hoy no la pide ninguno.
 - **Antes:** estaba en W1 y la llave abría el palacio amarillo, que ahora se abre al superar el primer nivel.
+
+### El aviso de la carta amarilla
+
+Con la carta amarilla puesta, suena el susurro de Gaster al llegar el momento del secreto, solo si aún no se ha sacado. En Bad Day (la
+llave) y Chaos (cada esmeralda) ya está. Para otra canción, el momento se apunta en `assets/shared/data/overworld_songs.json`:
+`"secrets": [{"time": 62400, "key": "world1_key"}]` (`time` en milisegundos; `key` solo si el secreto es una llave).
+
+## EXP de cada canción
+
+La primera vez que se supera en el mapa da su EXP; al repetirla, el 20 %. Se pone en el mismo archivo: `"songs": {"chaos": {"xp": 1200}}`.
+**Hoy ninguna la tiene puesta: todas dan 500.**
 
 ## Salidas secretas que no dependen de la canción
 

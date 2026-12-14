@@ -32,6 +32,7 @@ class SongTester extends FlxBasic
 	var shots:Array<Float> = []; // ms de cancion
 	var winShots:Array<Float> = []; // ms de cancion: avisos para capturar la ventana desde fuera
 	var wallShots:Array<Float> = []; // -wallshots: s de reloj desde el arranque (intros antes de la cancion)
+	var blastAt:Float = -1; // ms de cancion en los que llega un ataque que mata de un golpe (carta cafe)
 	var dieAt:Float = Math.NaN; // ms de cancion (negativo = durante la cuenta atras); NaN = no
 	var deathShots:Array<Float> = []; // ms desde que se abre el game over (ventana real)
 	var confirmAt:Float = -1; // s desde que se abre el game over
@@ -78,7 +79,8 @@ class SongTester extends FlxBasic
 	{
 		running = true;
 		FlxG.autoPause = false; // sin foco, flixel pausaria la cancion
-		ClientPrefs.data.gameplaySettings.set('botplay', true); // no se guarda: solo esta partida
+		// -nobot: nadie toca, para ver que quita cada fallo
+		ClientPrefs.data.gameplaySettings.set('botplay', !args.contains('-nobot')); // no se guarda: solo esta partida
 
 		// -noshaders: la captura (BitmapData.draw del escenario) no dibuja las camaras con un filtro
 		// de shader, que salen en negro; asi se ve el escenario y los personajes
@@ -96,6 +98,9 @@ class SongTester extends FlxBasic
 		var times:Array<Float> = [];
 		readTimes(args, '-die', times);
 		if (times.length > 0) tester.dieAt = times[0];
+		times = [];
+		readTimes(args, '-blast', times);
+		if (times.length > 0) tester.blastAt = times[0];
 		times = [];
 		readTimes(args, '-deathconfirm', times);
 		if (times.length > 0) tester.confirmAt = times[0] / 1000;
@@ -273,7 +278,7 @@ class SongTester extends FlxBasic
 		{
 			expAt = -1;
 			expTime = 0;
-			play.showExpGain(backend.OverworldData.XP_PER_LEVEL, function() {}); // solo la pantalla: no suma EXP
+			play.showExpGain(backend.SongRewards.firstXP(backend.Song.loadedSongName), function() {}); // solo la pantalla: no suma EXP
 			return;
 		}
 		if (pauseAt >= 0 && lastPos >= pauseAt && FlxG.state.subState == null)
@@ -283,6 +288,12 @@ class SongTester extends FlxBasic
 			log.push('Pausa abierta en el segundo ${Math.round(lastPos / 100) / 10}');
 			play.openPauseMenu();
 			return;
+		}
+		if (blastAt >= 0 && lastPos >= blastAt)
+		{
+			blastAt = -1;
+			play.health -= 10; // como el laser de Chaos
+			log.push('Ataque mortal en el segundo ${Math.round(lastPos / 100) / 10}: vida ${Math.round(play.health * 100) / 100}');
 		}
 		if (!Math.isNaN(dieAt) && lastPos >= dieAt)
 		{
@@ -395,7 +406,8 @@ class SongTester extends FlxBasic
 			bmp.dispose();
 			taken.push(name);
 			log.push('Captura $name (paso ${play.curStep}, ${play.boyfriend.curCharacter} vs ${play.dad.curCharacter}, vida ${Math.round(play.health * 100) / 100}, '
-				+ 'anim rival ${play.dad.getAnimationName()}, voz rival ${play.opponentVocals.length > 0 ? Std.string(play.opponentVocals.volume) : "-"})');
+				+ 'anim rival ${play.dad.getAnimationName()}, voz rival ${play.opponentVocals.length > 0 ? Std.string(play.opponentVocals.volume) : "-"}, '
+				+ 'flechas ${[for (strum in play.playerStrums.members) Math.round(strum.x) + "," + Math.round(strum.y)].join(" ")})');
 		}
 		catch (e:Dynamic)
 		{

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="blocks.png">
+	<SubTexture name="yellow0000" x="0" y="0" width="16" height="16"/>
+	<SubTexture name="empty_yellow0000" x="16" y="0" width="16" height="16"/>
+	<SubTexture name="green0000" x="32" y="0" width="16" height="16"/>
+	<SubTexture name="empty_green0000" x="48" y="0" width="16" height="16"/>
+	<SubTexture name="red0000" x="64" y="0" width="16" height="16"/>
+	<SubTexture name="empty_red0000" x="80" y="0" width="16" height="16"/>
+	<SubTexture name="blue0000" x="96" y="0" width="16" height="16"/>
+	<SubTexture name="empty_blue0000" x="112" y="0" width="16" height="16"/>
+	<SubTexture name="orange0000" x="128" y="0" width="16" height="16"/>
+	<SubTexture name="empty_orange0000" x="144" y="0" width="16" height="16"/>
+	<SubTexture name="purple0000" x="160" y="0" width="16" height="16"/>
+	<SubTexture name="empty_purple0000" x="176" y="0" width="16" height="16"/>
+	<SubTexture name="brown0000" x="192" y="0" width="16" height="16"/>
+	<SubTexture name="empty_brown0000" x="208" y="0" width="16" height="16"/>
+	<SubTexture name="black0000" x="224" y="0" width="16" height="16"/>
+	<SubTexture name="empty_black0000" x="240" y="0" width="16" height="16"/>
+</TextureAtlas>

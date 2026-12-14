@@ -1,0 +1,32 @@
+{
+	"items": [
+		{
+			"id": "card_slot",
+			"name": "CARD SLOT",
+			"price": 3000,
+			"text": "EQUIP TWO CARDS AT ONCE."
+		}
+	],
+	"lines": {
+		"offer": {
+			"text": "MY SHELVES ARE NOT EMPTY.\nTAKE A LOOK.",
+			"face": "talk"
+		},
+		"soldout": {
+			"text": "YOU HAVE TAKEN ALL I HAD.\nFOR NOW.",
+			"face": "talk"
+		},
+		"poor": {
+			"text": "THAT IS NOT ENOUGH.\nGO AND SING SOME MORE.",
+			"face": "focus"
+		},
+		"bought": {
+			"text": "A FINE CHOICE.\nUSE IT WELL.",
+			"face": "goofy"
+		},
+		"leave": {
+			"text": "ANOTHER TIME, THEN.",
+			"face": "talk"
+		}
+	}
+}

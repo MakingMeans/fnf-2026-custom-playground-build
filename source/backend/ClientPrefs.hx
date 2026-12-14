@@ -111,8 +111,15 @@ class ClientPrefs {
 		'dm_bomb'		=> [X, K],
 		'dm_focus'		=> [SHIFT, L],
 
-		// mapa: modo explorar (mover la camara con las flechas; OverworldState)
+		// mapa: mover a BF, entrar, volver, modo explorar e inventario (OverworldState)
+		'ow_up'			=> [W, UP],
+		'ow_left'		=> [A, LEFT],
+		'ow_down'		=> [S, DOWN],
+		'ow_right'		=> [D, RIGHT],
+		'ow_accept'		=> [SPACE, ENTER],
+		'ow_back'		=> [BACKSPACE, ESCAPE],
 		'ow_explore'	=> [C, TAB],
+		'ow_inventory'	=> [I, E],
 
 		'volume_mute'	=> [ZERO],
 		'volume_up'		=> [NUMPADPLUS, PLUS],
@@ -145,7 +152,14 @@ class ClientPrefs {
 		'dm_shoot'		=> [A, RIGHT_TRIGGER],
 		'dm_bomb'		=> [X, Y],
 		'dm_focus'		=> [RIGHT_SHOULDER, LEFT_SHOULDER],
-		'ow_explore'	=> [Y, RIGHT_STICK_CLICK]
+		'ow_up'			=> [DPAD_UP, LEFT_STICK_DIGITAL_UP],
+		'ow_left'		=> [DPAD_LEFT, LEFT_STICK_DIGITAL_LEFT],
+		'ow_down'		=> [DPAD_DOWN, LEFT_STICK_DIGITAL_DOWN],
+		'ow_right'		=> [DPAD_RIGHT, LEFT_STICK_DIGITAL_RIGHT],
+		'ow_accept'		=> [A, START],
+		'ow_back'		=> [B],
+		'ow_explore'	=> [Y, RIGHT_STICK_CLICK],
+		'ow_inventory'	=> [X, LEFT_STICK_CLICK]
 	];
 	public static var defaultKeys:Map<String, Array<FlxKey>> = null;
 	public static var defaultButtons:Map<String, Array<FlxGamepadInputID>> = null;

@@ -85,12 +85,19 @@ NAMES = {
 }
 
 
+# el islote de W3X, al pie de la pared de W1: donde esta en su dibujo (x, y, ancho, alto), donde cae en el de W1 (build_main_map.py,
+# ORIGINS) y el nivel que lo saca del mar (14/12/2026)
+MOUND = (8, 0, 64, 56)
+MOUND_IN_W1 = (88, 256)
+MOUND_NODE = 'x3-3'
+
+
 class Drawn(k.World):
     """Un mundo con el terreno dibujado. `fixed`: una pantalla fija con su propio fondo (si lo tiene)."""
 
-    def __init__(self, name, start, music=None, fixed=False):
+    def __init__(self, name, start, fixed=False):
         land = Image.open(os.path.join(TERRAIN, name + '.png')).convert('RGBA')
-        super().__init__(name, land.width, land.height, 'desert', '%s %s' % NAMES[name], 'overworld/' + (music or name), SEA, start=start)
+        super().__init__(name, land.width, land.height, 'desert', '%s %s' % NAMES[name], 'overworld/' + name, SEA, start=start)
         self.canvas = np.array(land)
         self.levels = 0
         if fixed:
@@ -136,6 +143,14 @@ class Drawn(k.World):
         """Caminos rectos de cada nodo al siguiente."""
         for a, b in zip(ids, ids[1:]):
             self.path(a, b)
+
+    def lift(self, atlas, x, y, w, h, opens):
+        """Saca un trozo del dibujo a un sprite (images/overworld/<mundo>/<atlas>) que es suelo, pero no esta hasta que se abre ese
+        nodo: entonces sale del mar."""
+        self.own_packed.append((atlas, [('idle', Image.fromarray(self.canvas[y:y + h, x:x + w].copy()))]))
+        self.canvas[y:y + h, x:x + w] = 0
+        self.sprite('overworld/%s/%s' % (self.name, atlas), 'idle', x, y, opens=opens)
+        self.extra_sprites[-1]['depth'] = 'ground'
 
     def sprite(self, image, anim, x, y, fps=0, flip=False, opens=''):
         """`opens`: no esta hasta que se abre ese nodo; entonces sale del mar (OverworldSpriteFile.opensWith)."""
@@ -329,6 +344,18 @@ def world1():
     w.bend('w1-8', 'w1-9', [(188, 6)], 14, move='swim')
     w.path('w1-9', 'castillo-islote', move='swim')
     w.bend('castillo-islote', 'salida-este', [(348, 48)], 8, move='swim')
+
+    # W1 se dibuja encima de los mundos vecinos: donde va el islote de W3X lleva un hueco con su forma. Hasta que sale del mar, la costa
+    # entera lo tapa (14/12/2026, el usuario: «la isla w1 se ve normal sin el corte»)
+    mx, my, mw, mh = MOUND
+    x0, y0 = MOUND_IN_W1
+    mound_land = np.array(Image.open(os.path.join(TERRAIN, 'world3x.png')).convert('RGBA'))[my:my + mh, mx:mx + mw]
+    coast = w.canvas[y0:y0 + mh, x0:x0 + mw].copy()
+    coast[mound_land[:coast.shape[0], :, 3] == 0] = 0
+    w.canvas[y0:y0 + mh, x0:x0 + mw][mound_land[:coast.shape[0], :, 3] > 0] = 0
+    w.own_packed.append(('coast', [('idle', Image.fromarray(coast))]))
+    w.sprite('overworld/world1/coast', 'idle', x0, y0)
+    w.extra_sprites[-1].update(depth='ground', closesWith='world3x::' + MOUND_NODE)
 
     hill = w1.sparrow_frame('overworld/world1/props', 'pillar24px')
     teal = {(64, 168, 32): (64, 184, 96), (64, 136, 32): (64, 152, 96)}
@@ -591,7 +618,7 @@ def world8():
     estrella de W1X o desde W7, que esta justo debajo: del agua se trepa al anillo, y por eso sus caminos se abren por los dos
     lados (`either`). En la isla del interruptor esta la tienda de Gaster y, del anillo, sale hacia arriba el puente a W9.
     Musica provisional: la de W6."""
-    w = Drawn('world8', 'w8-1', music='world6')
+    w = Drawn('world8', 'w8-1')
     w.roads('F8E8B0')
     w.terrain(['E89860'], ['0D0C0D', 'F0F0F0'])
     w.exit('entrada', -12, 80, 'world1x')
@@ -622,7 +649,7 @@ def world8():
 def world9():
     """W9, la montana de las cataratas: la captura entera, con el cielo detras. Se llega por abajo, por el puente que sube de
     W8, y acaba en la cueva, con la estrella que lleva a la isla de W13. Musica provisional: la de W11."""
-    w = Drawn('world9', 'w9-1', music='world11', fixed=True)
+    w = Drawn('world9', 'w9-1', fixed=True)
     w.falls()
     w.roads('A090D0', bridge='overworld/smw_bridge_h_w4', zones=[{'x': 184, 'y': 70, 'w': 32, 'h': 28, 'color': 'E8B850'}],
             bridges=[[176, 80, 8, 16]])
@@ -656,7 +683,7 @@ def world10():
     """W10, el pantano de las tuberias viejas: la captura entera. Se llega por la tuberia verde oscura de W7, y el camino que
     sigue por la izquierda lleva a la ciudad de W1X. De `w10-4`, el nivel de la cienaga, se sale por la derecha y se trepa
     al interruptor cafe. Musica provisional: la de W3."""
-    w = Drawn('world10', 'w10-1', music='world3', fixed=True)
+    w = Drawn('world10', 'w10-1', fixed=True)
     w.roads('B8A868', holds='overworld/smw_holds')
     w.terrain(['94822A'], ['0D0C0D', 'A8A070', '489830'])
     w.warp('tuberia-w7', 8, 40, PIPE_DARK, 'world7')
@@ -738,7 +765,7 @@ def world13():
     """W13, el valle de lava: la captura entera. Se llega por el camino de la derecha desde el hueco de W1X, y la escalera de
     arriba lleva al de W2X. A la isla se llega por su estrella, desde la cueva de W9, y el camino de detras del castillo de
     Bowser lleva al Lost World. Musica provisional: la de W4."""
-    w = Drawn('world13', 'w13-1', music='world4', fixed=True)
+    w = Drawn('world13', 'w13-1', fixed=True)
     w.roads('444044', holds='overworld/smw_holds', zones=[{'x': 72, 'y': 0, 'w': 80, 'h': 114, 'color': 'FFE4AC'}])
     w.terrain(['505050', '3C0400'], ['0D0C0D', '200400', 'FF7040', 'F04818'], zones=[(32, 0, 16, 33, 'vine')])
     w.exit('entrada', 232, 130, 'world1x')
@@ -774,7 +801,7 @@ def world13():
 def world14():
     """El mundo final: se llega a pie desde la cueva de W2X (abajo a la izquierda) y no tiene salida. Musica
     provisional: la de W11 (la de la torre de Mario's Madness)."""
-    w = Drawn('world14', 'w14-1', music='world11', fixed=True)
+    w = Drawn('world14', 'w14-1', fixed=True)
     w.roads('E0C0A8', holds=True)
     w.terrain(['403C28'], ['000000'])
     w.exit('salida', 40, 176, 'world2x')
@@ -812,7 +839,7 @@ def world1x():
     calaveras, la salida a W13. Cada isla, del color del mundo al que lleva: la nevada, a W11, y la morada (la de la estrella de
     W12), a nado, a W8. A `x1-4` se llega por varios lados: sus caminos los abre cualquiera de sus puntas (`either`). Musica
     provisional: la de W2."""
-    w = Drawn('world1x', 'x1-1', music='world2')
+    w = Drawn('world1x', 'x1-1')
     w.roads('E8B880', bridge='overworld/smw_bridge_h_w4', holds='overworld/smw_holds_w4',
             zones=[{'x': 0, 'y': 0, 'w': 122, 'h': 145, 'color': 'B8A868'}, {'x': 90, 'y': 146, 'w': 66, 'h': 70, 'color': 'B8B0E8'},
                    {'x': 328, 'y': 56, 'w': 72, 'h': 60, 'color': '483870'}])
@@ -862,7 +889,7 @@ def world2x():
     por el hueco de la isla de las calaveras y se sigue, por el trozo de W5 que solo abren las tuberias moradas, al castillo
     de la isla de abajo (simetrica, con las rocas en medio), que tambien acaba en el nivel del agua. La isla de las calaveras
     es del color de la de W1X. Musica provisional: la del antiguo mundo de las estrellas (TH08)."""
-    w = Drawn('world2x', 'x2-1', music='star_world')
+    w = Drawn('world2x', 'x2-1')
     w.roads(holds='overworld/smw_holds', zones=[{'x': 291, 'y': 16, 'w': 95, 'h': 110, 'color': 'E8B880'}])
     w.terrain(['786848', '383438'], ['0D0C0D', 'F0F0F0'])
     w.warp('estrella-w5', 226, 78, k.STAR, 'world5')
@@ -915,14 +942,15 @@ def world3x():
     """W3X, el final de la vuelta secreta, en el mapa principal, debajo de W1: de la tuberia dorada del Lost World se va, por las
     setas, a nado y por el castillo, al islote de donde se sube a la casa azul en la que empezo la partida. Del dibujo del
     usuario. Musica provisional: la de W11."""
-    w = Drawn('world3x', 'x3-1', music='world11')
+    w = Drawn('world3x', 'x3-1')
     w.roads(zones=[{'x': 16, 'y': 60, 'w': 240, 'h': 84, 'color': 'B8B0E8'}])
     w.terrain(['ECE2E8', 'D89860'], ['0D0C0D', 'F0F0F0'], zones=[(36, 0, 8, 7, 'planks')])  # el borde del islote, aun en la pared de W1
     w.warp('tuberia', 232, 97, PIPE_GOLD, 'worldl')
     w.level('x3-1', 200, 97, unlocked=True, unlocks=['x3-2'])
     w.level('x3-2', 168, 97, look=MUSHROOMS, unlocks=['castillo'])
     w.level('castillo', 40, 97, look=LOST_CASTLE, unlocks=['x3-3'], name='Homeward Castle')
-    w.level('x3-3', 40, 20, unlocks=['salida-w1'])
+    w.level(MOUND_NODE, 40, 20, unlocks=['salida-w1'])
+    w.lift('mound', *MOUND, opens=MOUND_NODE)
     w.exit('salida-w1', 40, 5, 'world1')
     w.chain('tuberia', 'x3-1', 'x3-2')
     w.path('x3-2', 'castillo', move='swim')
@@ -936,7 +964,7 @@ def worldl():
     """El Lost World: el dibujo de la captura del usuario, con las mismas vueltas y menos nodos. Se llega por detras del castillo
     de Bowser de W13 y acaba en el interruptor negro y la tuberia dorada a W3X. BF anda mas deprisa, que hay poco que pisar. Musica
     provisional: la de W2X."""
-    w = Drawn('worldl', 'wl-1', music='star_world', fixed=True)
+    w = Drawn('worldl', 'wl-1', fixed=True)
     w.walk_speed = 72
     w.twinkle()
     w.roads('487884')

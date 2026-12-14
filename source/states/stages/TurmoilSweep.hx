@@ -114,7 +114,7 @@ class TurmoilSweep extends MarioStage
 	override function opponentNoteHit(note:Note)
 	{
 		super.opponentNoteHit(note);
-		if (play.health >= 0.4) play.health -= 0.015;
+		if (play.health >= 0.4) play.drainHealth(0.015);
 	}
 
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)

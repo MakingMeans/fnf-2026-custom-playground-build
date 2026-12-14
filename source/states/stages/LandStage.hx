@@ -195,7 +195,7 @@ class LandStage extends MarioStage
 	override function beatHit()
 	{
 		super.beatHit();
-		if (drainHealth && play.health >= 0.1) play.health -= 0.035;
+		if (drainHealth && play.health >= 0.1) play.drainHealth(0.035);
 	}
 
 	override function goodNoteHit(note:Note)

@@ -1,5 +1,6 @@
 package states;
 
+import backend.Cards;
 import backend.OverworldData;
 import backend.OverworldMusic;
 import backend.OverworldRegions;
@@ -232,9 +233,37 @@ class OverworldState extends MusicBeatState
 		if (firstTime) pendingReveal = [curWorld, lastLevelNode];
 		else if (secretNow) pendingReveal = [curWorld, lastLevelNode + OverworldData.SECRET];
 
-		// EXP (la moneda de las tiendas de Gaster): una vez por nivel, aunque luego se reinicie el mundo con R
-		return (firstTime && node != null && node.type == 'level') ? OverworldData.awardLevelXP(curWorld, node.id) : 0;
+		// EXP (la moneda de las tiendas de Gaster): entera la primera vez, aunque luego se reinicie el mundo con R; despues, una parte
+		return (node != null && node.type == 'level') ? OverworldData.awardLevelXP(curWorld, node.id, node.song) : 0;
 	}
+
+	/** Si el nivel que se esta jugando tiene una salida secreta sin sacar (la carta amarilla avisa). Con -card, siempre. */
+	public static function secretExitPending():Bool
+	{
+		if (!fromOverworld || lastLevelNode == null) return #if debug Sys.args().contains('-card') #else false #end;
+		var file:OverworldFile = OverworldData.loadCached(curWorld);
+		var node:OverworldNodeFile = OverworldData.findNode(file, lastLevelNode);
+		return node != null && OverworldData.hasSecret(file, node) && !OverworldData.isSecretCompleted(curWorld, node.id);
+	}
+
+	/**
+	 * Se ha pulsado el interruptor de un nodo (SwitchRoomState): cuenta como superarlo, asi que abre sus caminos, y da su carta.
+	 * Devuelve si la carta es nueva. No da EXP: no es una cancion.
+	 */
+	public static function pressSwitch(world:String, nodeId:String, card:String):Bool
+	{
+		if (!OverworldData.isCompleted(world, nodeId))
+		{
+			if (Main.isTestRun()) OverworldData.testCompleted.push('$world::$nodeId'); // las pruebas no tocan la partida
+			else OverworldData.setCompleted(world, nodeId);
+			pendingReveal = [world, nodeId];
+		}
+		return Cards.give(card);
+	}
+
+	/** Vuelve al mapa desde la sala de un interruptor: el negro se aclara a saltos y salen los caminos que abre. */
+	public static function backFromSwitch()
+		switchToMap(true);
 
 	/** Al volver al mapa se avisa de que se acaba de sacar una salida secreta. */
 	static var secretMessage:Bool = false;
@@ -480,8 +509,9 @@ class OverworldState extends MusicBeatState
 		FlxG.cameras.add(camHUD, false);
 		setupMapShaders();
 
-		persistentUpdate = false;
+		persistentUpdate = true; // con el inventario abierto, el mapa sigue moviendose
 		FlxG.mouse.visible = false;
+		tutorialDue = !returnToEditor && (Main.isTestRun() ? Sys.args().contains('-tutorial') : FlxG.save.data.overworldTutorial != true);
 
 		#if DISCORD_ALLOWED
 		DiscordClient.changePresence('Overworld', worldFile.displayName);
@@ -884,7 +914,38 @@ class OverworldState extends MusicBeatState
 	{
 		var painted:OverworldTerrain = paintedTerrain(world, file);
 		var tiles:Array<FlxSprite> = buildDecor(world, file, ground, front, sorted, keys, painted, onHidden);
-		return painted != null ? painted : new OverworldTerrain(tiles, file.terrain);
+		var land:OverworldTerrain = painted != null ? painted : new OverworldTerrain(tiles, file.terrain);
+		if (land.rising == null) land.rising = risingLand(file);
+		return land;
+	}
+
+	/** El suelo que sale del mar en un mundo (OverworldTerrain.rising), o null si no hay. */
+	static function risingLand(file:OverworldFile):OverworldTerrain
+	{
+		var sprites:Array<FlxSprite> = [];
+		for (data in file.sprites)
+		{
+			if (data.opensWith == null || data.opensWith.length < 1 || data.depth != 'ground') continue;
+			var spr:FlxSprite = buildSprite(data.image, data.anim, data.fps);
+			spr.setPosition(data.x, data.y);
+			sprites.push(spr);
+		}
+		if (sprites.length < 1) return null;
+		var land:OverworldTerrain = new OverworldTerrain(sprites, file.terrain);
+		for (spr in sprites) spr.destroy();
+		return land;
+	}
+
+	/**
+	 * Un decorado que se quita al abrirse un nodo (`closesWith`). Si ese nodo es del mundo donde esta BF y el decorado, de uno
+	 * vecino, se queda: lo que sale del mar aqui se dibuja por encima (el islote de W3X, delante de la costa de W1).
+	 */
+	static function decorGone(world:String, data:OverworldSpriteFile):Bool
+	{
+		if (data.closesWith == null || data.closesWith.length < 1) return false;
+		var closer = OverworldData.closerOf(world, data);
+		if (closer == null || (world != curWorld && closer.world == curWorld)) return false;
+		return OverworldData.isUnlocked(closer.world, OverworldData.loadCached(closer.world), closer.node);
 	}
 
 	/**
@@ -913,6 +974,7 @@ class OverworldState extends MusicBeatState
 				opener = OverworldData.findNode(file, data.opensWith);
 				if (opener == null || !OverworldData.isUnlocked(world, file, opener)) continue;
 			}
+			if (decorGone(world, data)) continue;
 			var spr:FlxSprite = buildSprite(data.image, data.anim, data.fps);
 			spr.setPosition(data.x, data.y);
 			spr.flipX = data.flipX;
@@ -1493,12 +1555,14 @@ class OverworldState extends MusicBeatState
 
 	/**
 	 * Un nivel en medio de un puente (13/12/2026, el usuario, por el rojo de W12): no hay suelo debajo ni se llega nadando, asi
-	 * que sin su camino se veria flotando en el aire o en el agua.
+	 * que sin su camino se veria flotando en el aire o en el agua. Igual uno que esta en algo que sale del mar con el
+	 * (`opensWith`): el del islote de W3X.
 	 */
 	static function onBridge(file:OverworldFile, node:OverworldNodeFile, land:OverworldTerrain):Bool
 	{
 		if (land == null || land.empty || node.image == null || node.image.length < 1) return false;
 		if (isStandOnImage(node.image) || OverworldData.isOverlayNodeImage(node.image)) return false;
+		if (Lambda.exists(file.sprites, data -> data.opensWith == node.id)) return true;
 		if (land.kindAt(node.x, node.y) != OverworldTerrain.NONE) return false;
 		var roads:Bool = false;
 		for (pth in file.paths)
@@ -3124,17 +3188,25 @@ class OverworldState extends MusicBeatState
 	// ------------------------------------------------------------- bucle
 	override function update(elapsed:Float)
 	{
+		#if debug
+		updateTestPresses(elapsed);
+		#end
 		if (worldFile == null)
 		{
 			super.update(elapsed);
 			return;
 		}
 
-		if (exploring) updateExplore(elapsed);
+		if (subState != null) {} // el inventario o el tutorial, encima: el mapa sigue vivo pero no se toca
+		else if (exploring) updateExplore(elapsed);
 		else if (quaking) updateQuake(elapsed);
 		else if (revealing) updateReveal(elapsed);
 		else if (walking) updateWalk(elapsed);
-		else if (!busy && !entering) updateInput();
+		else if (!busy && !entering)
+		{
+			if (tutorialDue) openTutorial();
+			else updateInput();
+		}
 
 		// mientras se revela un camino fuera de pantalla, la camara va a mirarlo
 		if (camFollow != null)
@@ -3247,13 +3319,66 @@ class OverworldState extends MusicBeatState
 		}
 	}
 
+	#if debug
+	var testPresses:Array<{time:Float, action:String}> = null; // -press y -inventory, lo que queda por pulsar
+	var testTime:Float = 0;
+
+	/**
+	 * -shot -press "ow_inventory@1.5,ow_right@2": esas acciones cuentan como recien pulsadas en un fotograma entero, el del mapa y el
+	 * de lo que tenga abierto encima, como una tecla de verdad (Controls.testPresses; no se simula ninguna). -inventory [n] es
+	 * pulsar la del inventario a los 1,5 s.
+	 */
+	function updateTestPresses(elapsed:Float)
+	{
+		var args:Array<String> = Sys.args();
+		if (!args.contains('-shot')) return;
+		if (testPresses == null)
+		{
+			testPresses = [];
+			if (args.contains('-inventory')) testPresses.push({time: 1.5, action: 'ow_inventory'});
+			var at:Int = args.indexOf('-press');
+			if (at > -1 && at + 1 < args.length)
+				for (part in args[at + 1].split(','))
+				{
+					var bits:Array<String> = part.trim().split('@');
+					testPresses.push({time: Std.parseFloat(bits[1]), action: bits[0]});
+				}
+		}
+		testTime += elapsed;
+		Controls.testPresses = [for (press in testPresses) if (testTime >= press.time) press.action];
+		testPresses = testPresses.filter(press -> testTime < press.time);
+	}
+
+	static var enterTimes:Int = -1; // -enter [n]: las veces que falta por entrar solo en el nodo donde esta BF
+	var enterWait:Float = 0;
+
+	/** -enter [n]: BF entra solo en su nodo cuando lleva 1,5 s parado en el mapa, n veces (al volver, otra vez). Para pruebas sin teclas. */
+	function testEnter():Bool
+	{
+		var at:Int = Sys.args().indexOf('-enter');
+		if (at < 0 || enterTimes == 0) return false;
+		if (enterTimes < 0) enterTimes = Std.parseInt(Sys.args()[at + 1]) ?? 1;
+		FlxG.autoPause = false;
+		enterWait += FlxG.elapsed;
+		if (enterWait < 1.5) return false;
+		enterWait = 0;
+		enterTimes--;
+		enterNode();
+		return true;
+	}
+	#end
+
 	function updateInput()
 	{
+		#if debug
+		if (testEnter()) return;
+		#end
+
 		// tras un revelado, cualquier tecla devuelve la camara a BF sin esperar
-		if (revealFocus != null && (controls.ACCEPT || controls.BACK || controls.UI_LEFT_P || controls.UI_RIGHT_P || controls.UI_UP_P || controls.UI_DOWN_P))
+		if (revealFocus != null && Lambda.exists(MAP_ACTIONS, action -> controls.justPressed(action)))
 			revealFocus = null;
 
-		if (controls.BACK)
+		if (controls.justPressed('ow_back'))
 		{
 			sfx(SFX_BACK);
 			goBack();
@@ -3266,7 +3391,13 @@ class OverworldState extends MusicBeatState
 			return;
 		}
 
-		if (controls.ACCEPT)
+		if (controls.justPressed('ow_inventory'))
+		{
+			openSubState(new substates.InventorySubState(camHUD));
+			return;
+		}
+
+		if (controls.justPressed('ow_accept'))
 		{
 			enterNode();
 			return;
@@ -3289,12 +3420,24 @@ class OverworldState extends MusicBeatState
 
 		var dirX:Float = 0;
 		var dirY:Float = 0;
-		if (controls.UI_LEFT_P) dirX = -1;
-		else if (controls.UI_RIGHT_P) dirX = 1;
-		else if (controls.UI_UP_P) dirY = -1;
-		else if (controls.UI_DOWN_P) dirY = 1;
+		if (controls.justPressed('ow_left')) dirX = -1;
+		else if (controls.justPressed('ow_right')) dirX = 1;
+		else if (controls.justPressed('ow_up')) dirY = -1;
+		else if (controls.justPressed('ow_down')) dirY = 1;
 
 		if (dirX != 0 || dirY != 0) tryWalk(dirX, dirY);
+	}
+
+	/** Las teclas del mapa para mover a BF, entrar y volver (14/12/2026, peticion del usuario: con las suyas en Controles, no las de los menus). */
+	static final MAP_ACTIONS:Array<String> = ['ow_accept', 'ow_back', 'ow_left', 'ow_right', 'ow_up', 'ow_down'];
+
+	/** La primera vez que se entra al mapa sale el aviso con lo que hay que saber (OverworldTutorialSubState). */
+	var tutorialDue:Bool = false;
+
+	function openTutorial()
+	{
+		tutorialDue = false;
+		openSubState(new substates.OverworldTutorialSubState(camHUD));
 	}
 
 	/**
@@ -3871,6 +4014,12 @@ class OverworldState extends MusicBeatState
 				});
 
 			case 'level':
+				var card:String = OverworldData.switchCard(node);
+				if (card != null)
+				{
+					enterSwitch(node, card); // un interruptor no lleva cancion: se pulsa su boton
+					return;
+				}
 				if (node.song == null || node.song.length < 1)
 				{
 					sfx(SFX_WRONG);
@@ -3914,6 +4063,21 @@ class OverworldState extends MusicBeatState
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
 			MusicBeatState.switchState(new GasterShopState(shop));
+		});
+	}
+
+	/** El palacio de un interruptor (con ENTER): la sala con el boton, que se pulsa con el raton (14/12/2026, peticion del usuario). */
+	function enterSwitch(node:OverworldNodeFile, card:String)
+	{
+		busy = true;
+		playAnim(enterAnim());
+		savePosition();
+		OverworldMusic.duck(0.3, 0.7);
+		mosaicClose(function()
+		{
+			FlxTransitionableState.skipNextTransIn = true;
+			FlxTransitionableState.skipNextTransOut = true;
+			MusicBeatState.switchState(new SwitchRoomState(curWorld, node.id, card));
 		});
 	}
 
@@ -4499,16 +4663,16 @@ ${e.message}';
 	/** Las flechas mueven el punto que mira la camara, sin salirse de lo que la camara puede enseñar. */
 	function updateExplore(elapsed:Float)
 	{
-		if (controls.justPressed('ow_explore') || controls.BACK)
+		if (controls.justPressed('ow_explore') || controls.justPressed('ow_back'))
 		{
 			setExploring(false);
 			return;
 		}
 		var step:Float = EXPLORE_SPEED * elapsed;
-		if (controls.UI_LEFT) exploreX -= step;
-		if (controls.UI_RIGHT) exploreX += step;
-		if (controls.UI_UP) exploreY -= step;
-		if (controls.UI_DOWN) exploreY += step;
+		if (controls.pressed('ow_left')) exploreX -= step;
+		if (controls.pressed('ow_right')) exploreX += step;
+		if (controls.pressed('ow_up')) exploreY -= step;
+		if (controls.pressed('ow_down')) exploreY += step;
 		clampExplore();
 		exploreTime += elapsed;
 		placeExploreArrows();

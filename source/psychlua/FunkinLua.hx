@@ -502,6 +502,7 @@ class FunkinLua {
 			var penisExam:Dynamic = LuaUtils.tweenPrepare(tag, vars);
 			if(penisExam != null)
 			{
+				penisExam = backend.Cards.tweenTarget(penisExam, values); // carta morada: las flechas no se mueven
 				if(values != null)
 				{
 					var myOptions:LuaTweenOptions = LuaUtils.getLuaTween(options);
@@ -693,7 +694,8 @@ class FunkinLua {
 			game.songHits = value;
 			game.RecalculateRating();
 		});
-		Lua_helper.add_callback(lua, "setHealth", function(value:Float = 1) game.health = value);
+		// ponerla a 0 de golpe es un ataque mortal: la carta cafe para el primero
+		Lua_helper.add_callback(lua, "setHealth", function(value:Float = 1) if (value > 0 || !game.cardSavesLife()) game.health = value);
 		Lua_helper.add_callback(lua, "addHealth", function(value:Float = 0) game.health += value);
 		Lua_helper.add_callback(lua, "getHealth", function() return game.health);
 
@@ -1676,7 +1678,7 @@ class FunkinLua {
 
 	function oldTweenFunction(tag:String, vars:String, tweenValue:Any, duration:Float, ease:String, funcName:String)
 	{
-		var target:Dynamic = LuaUtils.tweenPrepare(tag, vars);
+		var target:Dynamic = backend.Cards.tweenTarget(LuaUtils.tweenPrepare(tag, vars), tweenValue);
 		var variables = MusicBeatState.getVariables();
 		if(target != null)
 		{
@@ -1705,6 +1707,7 @@ class FunkinLua {
 
 		var strumNote:StrumNote = PlayState.instance.strumLineNotes.members[note % PlayState.instance.strumLineNotes.length];
 		if(strumNote == null) return null;
+		var target:Dynamic = backend.Cards.tweenTarget(strumNote, data); // carta morada: las flechas no se mueven
 
 		if(tag != null)
 		{
@@ -1713,7 +1716,7 @@ class FunkinLua {
 			LuaUtils.cancelTween(tag);
 
 			var variables = MusicBeatState.getVariables();
-			variables.set(tag, FlxTween.tween(strumNote, data, duration, {ease: LuaUtils.getTweenEaseByString(ease),
+			variables.set(tag, FlxTween.tween(target, data, duration, {ease: LuaUtils.getTweenEaseByString(ease),
 				onComplete: function(twn:FlxTween)
 				{
 					variables.remove(tag);
@@ -1722,7 +1725,7 @@ class FunkinLua {
 			}));
 			return tag;
 		}
-		else FlxTween.tween(strumNote, data, duration, {ease: LuaUtils.getTweenEaseByString(ease)});
+		else FlxTween.tween(target, data, duration, {ease: LuaUtils.getTweenEaseByString(ease)});
 		return null;
 	}
 

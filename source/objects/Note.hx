@@ -46,8 +46,12 @@ class Note extends FlxSprite
 		'Hey!',
 		'Hurt Note',
 		'GF Sing',
-		'No Animation'
+		'No Animation',
+		'Black Note'
 	];
+
+	/** Flecha negra (la carta negra): solo se puede pulsar con ella, y perderla quita un 5% de la vida. */
+	public static inline final BLACK_NOTE:String = 'Black Note';
 
 	public var extraData:Map<String, Dynamic> = new Map<String, Dynamic>();
 
@@ -225,6 +229,20 @@ class Note extends FlxSprite
 					noMissAnimation = true;
 				case 'GF Sing':
 					gfNote = true;
+				case BLACK_NOTE:
+					// en pixel no hay piel propia: los colores en negro
+					if (PlayState.isPixelStage)
+					{
+						rgbShader.r = 0xFF0E0C14;
+						rgbShader.g = 0xFF463E5C;
+						rgbShader.b = 0xFFECE8FF;
+					}
+					else texture = 'noteSkins/BLACK_NOTE_assets';
+					noteSplashData.r = 0xFF0E0C14;
+					noteSplashData.g = 0xFFECE8FF;
+					noteSplashData.b = 0xFF463E5C;
+					missHealth = 0.1; // 5% de la barra (que mide 2)
+					if (mustPress && !inEditor) blockHit = !backend.Cards.canHitBlackNotes();
 			}
 			if (value != null && value.length > 1) NoteTypesConfig.applyNoteTypeData(this, value);
 			if (hitsound != 'hitsound' && hitsoundVolume > 0) Paths.sound(hitsound); //precache new sound for being idiot-proof

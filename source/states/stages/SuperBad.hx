@@ -140,6 +140,7 @@ class SuperBad extends MarioStage
 				note.ignoreNote = note.mustPress;
 				note.noAnimation = true;
 				note.hitCausesMiss = true;
+				if (backend.Cards.on('blue')) note.missHealth = 0; // carta azul: el veneno no hace nada
 			}
 		}
 
@@ -206,7 +207,7 @@ class SuperBad extends MarioStage
 
 	override function noteMiss(note:Note)
 	{
-		if (note.noteType == 'Bad Poison')
+		if (note.noteType == 'Bad Poison' && !backend.Cards.on('blue'))
 		{
 			FlxG.sound.play(Paths.sound('bad-day/smw_scroll'), 0.8);
 			eventTweens.push(FlxTween.tween(badPoisonVG, {alpha: badPoisonVG.alpha + 0.15}, 0.1, {ease: FlxEase.quadOut}));
@@ -499,6 +500,7 @@ class SuperBad extends MarioStage
 	{
 		// una vez ganada (y con ella abierta la puerta) no vuelve a salir: la llave no se gasta al abrir
 		if (key != null || keyCollected || backend.OverworldData.hasKey(KEY_ID)) return;
+		play.secretHint(); // carta amarilla
 		key = new FlxSprite().loadGraphic(Paths.image('gaster_shop/keys/guilty'));
 		key.antialiasing = ClientPrefs.data.antialiasing;
 		key.scale.set(0.42, 0.42);

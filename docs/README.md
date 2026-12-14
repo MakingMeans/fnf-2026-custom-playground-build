@@ -14,6 +14,7 @@ pendientes. Leer solo lo que pida la tarea.
 | Cambiar qué abre un camino o unir dos mundos; saber cómo funciona el grafo | `specs/world-graph.md` |
 | Crear o cambiar un mundo concreto | `specs/worlds.md` (+ `OVERWORLD.md`, sección de ese mundo) |
 | La tienda de Gaster, llaves o EXP | `specs/gaster-shop.md` |
+| Las cartas, el inventario, los interruptores o el tutorial del mapa | `specs/cards.md` |
 | El minijuego danmaku o Extras | `specs/danmaku.md` |
 | La pantalla de códigos | `specs/codes.md` |
 | Menús, flujo entre pantallas, Freeplay, música y bucles | `specs/menus-and-flow.md` |
@@ -33,8 +34,8 @@ docs/
   README.md            este índice
   specs/               una spec por funcionalidad (plantilla: specs/_TEMPLATE.md)
     overworld-map.md   overworld-data.md   overworld-editor.md   worlds.md   world-graph.md
-    gaster-shop.md     danmaku.md          codes.md              menus-and-flow.md
-    songs.md           engine-changes.md
+    gaster-shop.md     cards.md            danmaku.md            codes.md
+    menus-and-flow.md  songs.md            engine-changes.md
   guides/
     testing.md         arranques de depuración, scripts de prueba, reglas de las pruebas
     tools.md           scripts de tools/ (generadores de mapas, ports, música)

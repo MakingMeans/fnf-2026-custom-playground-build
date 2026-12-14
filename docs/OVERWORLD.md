@@ -579,14 +579,14 @@ que abren algo en ellos (la de Bad Day vuelve a salir en la canción) y olvida l
 
 ### EXP: la moneda de las tiendas
 
-Superar un nivel (`level`) **por primera vez** desde el mapa da `OverworldData.XP_PER_LEVEL` (500) de
-EXP. Sale la pantalla de EXP ganada de Friday Night Dustin' (`PlayState.showExpGain`: todo a negro,
-"+ 500 EXP" contando con su sonido `levelup`, 2,6 s) y luego se vuelve al mapa. Repetir un nivel ya
-superado no da EXP ni enseña la pantalla. La EXP se guarda al momento en la partida
+Superar un nivel (`level`) **por primera vez** desde el mapa da la EXP de su canción: 500, o la que diga
+`assets/shared/data/overworld_songs.json`. Repetirlo da el 20 % de esa. Sale la pantalla de EXP ganada de Friday Night
+Dustin' (`PlayState.showExpGain`: todo a negro, "+ N EXP" contando con su sonido `levelup`, 2,6 s) y luego se vuelve al
+mapa. La EXP se guarda al momento en la partida
 (`FlxG.save.data.overworldXP`, `getXP`/`addXP`) y los niveles que ya la dieron, en
-`FlxG.save.data.overworldXPGiven` (`"mundo::nodo"`): reiniciar un mundo con R no la vuelve a dar. La
-tienda de Gaster enseña la que se tiene (cuadro "EXP:" encima del de diálogo); será lo que cuesten sus
-cosas. Prueba de la pantalla sin sumar EXP: `run_songtest.ps1 -Song <canción> -Exp 20`.
+`FlxG.save.data.overworldXPGiven` (`"mundo::nodo"`): reiniciar un mundo con R no la vuelve a dar entera. La
+tienda de Gaster enseña la que se tiene (cuadro "EXP:" encima del de diálogo) y con ella se paga la mejora para llevar dos
+cartas (`docs/specs/cards.md`). Prueba de la pantalla sin sumar EXP: `run_songtest.ps1 -Song <canción> -Exp 20`.
 
 ### Regla: tuberías grises
 
@@ -807,7 +807,7 @@ de la build al repo. También existe **Guardar como...** para elegir la ruta a m
   un nodo, `unlock` al abrirse un camino, al entrar a un nivel, castillo o tienda no suena nada (como en
   su mapa nuevo; lo pidió el usuario el 05/12/2026): solo la música del mapa se apaga en 0,7 s, `wrong` cuando
   no se puede, `back` al salir con ESC, `pipe` y `smw_feather_get` en tuberías y estrellas. El
-  mundo 1 suena con *Mystic Dream ~ Snow or Cherry Petal* de Touhou 7 (`music/overworld/world1`; ver "Música de
+  mundo 1 suena con *At the Harbor of Spring* de Touhou 12 (`music/overworld/world1`; ver "Música de
   Touhou"). Al volver
   de una canción (al acabarla, desde la pausa o desde el game over) no suena la música del menú:
   el mapa pone directamente la suya.
@@ -940,22 +940,38 @@ bajo BF (`OverworldState.placeNodeSprite`, igual en el editor). Las estrellas su
 hasta que su base queda justo bajo los pies de BF (07/12/2026). Las tuberías no suenan (su sonido se quitó el
 07/12/2026).
 
-## Música de Touhou (05/12/2026)
+## Música de Touhou (la de los mundos, del 14/12/2026)
 
-Las eligió el usuario; salen de sus propios juegos (Touhou 7 a 11, en `Documents/Touhou Lib/Touhou Danmakus`) con
-`python tools/ports/touhou_music.py [--force]`:
+Las eligió el usuario; salen de sus propios juegos (Touhou 6 a 16, en `Documents/Touhou Lib/Touhou Danmakus`) con
+`python tools/ports/touhou_music.py [--force] [clave ...]`:
 
 | Pista (juego, sala de música) | Archivo | Dónde suena |
 |---|---|---|
-| *Mystic Dream ~ Snow or Cherry Petal* (TH07, n.º 1) | `music/overworld/world1.ogg` | Mapa del mundo 1 |
-| *Sealed Gods* (TH10, n.º 1) | `music/overworld/world6.ogg` | Mapa de W6, el bosque, y de W8 |
-| *Eternal Night Vignette ~ Eastern Night* (TH08, n.º 1) | `music/overworld/star_world.ogg` | W2X (antes, el mundo de las estrellas) |
+| *No More Going Through Doors* (TH16, n.º 14) | `music/overworld/world0.ogg` | W0 |
+| *At the Harbor of Spring* (TH12, n.º 2) | `music/overworld/world1.ogg` | W1 |
+| *The Primal Scene of Japan the Girl Saw* (TH10, n.º 10) | `music/overworld/world2.ogg` | W2 |
+| *The Bridge People No Longer Cross* (TH11, n.º 4) | `music/overworld/world3.ogg` | W3 |
+| *Hellfire Mantle* (TH11, n.º 12) | `music/overworld/world4.ogg` | W4 |
+| *Lunar Clock ~ Luna Dial* (TH06, n.º 11) | `music/overworld/world5.ogg` | W5 |
+| *Mist Lake* (TH14, n.º 2) | `music/overworld/world6.ogg` | W6 |
+| *Illusionary Night ~ Ghostly Eyes* (TH08, n.º 2) | `music/overworld/world7.ogg` | W7 |
+| *A Midsummer Fairy's Dream* (TH16, n.º 3) | `music/overworld/world8.ogg` | W8 |
+| *The Gensokyo the Gods Loved* (TH10, n.º 6) | `music/overworld/world9.ogg` | W9 |
+| *Dullahan Under the Willows* (TH14, n.º 5) | `music/overworld/world10.ogg` | W10 |
+| *Illusionary White Traveler* (TH16, n.º 8) | `music/overworld/world11.ogg` | W11 |
+| *The Lake Reflects the Cleansed Moonlight* (TH15, n.º 4) | `music/overworld/world12.ogg` | W12 |
+| *Extend Ash ~ Person of Hourai* (TH08, n.º 17) | `music/overworld/world13.ogg` | W13 |
+| *The Shining Needle Castle Sinking in the Air* (TH14, n.º 10) | `music/overworld/world14.ogg` | W14 |
+| *Eastern Mystical Dream ~ Ancient Temple* (TH07, n.º 10) | `music/overworld/world1x.ogg` | W1X |
+| *The Young Descendant of Tepes* (TH06, n.º 12) | `music/overworld/world2x.ogg` | W2X |
+| *Returning Home from the Sky ~ Sky Dream* (TH12, n.º 17) | `music/overworld/world3x.ogg` | W3X |
+| *UFO Romance in the Night Sky* (TH12, n.º 14) | `music/overworld/worldl.ogg` | Lost World |
 | *Awakening of the Earth Spirits* (TH11, n.º 1) | `music/freakyMenu.ogg` | Título y menús (sustituye a la de FNF) |
 | *Flower Viewing Mound ~ Higan Retour* (TH09, n.º 1) | `music/codes.ogg` | Pantalla de códigos |
 
 Cómo: la música de los juegos está en `thbgm.dat` (PCM crudo); dónde empieza cada pista, su intro y su largo vienen en
-`thbgm.fmt`, dentro del `.dat` del juego, cifrado (`tools/ports/thdat.py` lee los formatos PBG4, PBGZ y THA1, como
-thtk). Qué pista es cada una sale de su `musiccmt.txt`. Se pasan a OGG con el ffmpeg de Krita a unos -16 dB de media.
+`thbgm.fmt`, dentro del `.dat` del juego, cifrado (`tools/ports/thdat.py` lee los formatos PBG3, PBG4, PBGZ y THA1, como
+thtk). En TH06, cada pista es un wav suelto y su bucle está en un `.pos` de `th06e_MD.DAT`. Qué pista es cada una sale de su `musiccmt.txt`. Se pasan a OGG con el ffmpeg de Krita a unos -16 dB de media.
 
 Cada pista es intro + bucle: `music/loops.json` guarda el punto de bucle (ms) y `backend/MusicLoops.hx` se lo pone
 a la música que suene (`loopTime`), así vuelve ahí y no al principio, como en el juego. Vale para cualquier música

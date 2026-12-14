@@ -645,7 +645,7 @@ class PerseveranceStage extends DustinStage
 				tweenVal('gfAlpha', 0, 0.7, 8, FlxEase.quadOut);
 			case 2281:
 				// "makes it where you can actually press space on beat now"
-				if (!dodging) play.health = 0.05;
+				if (!dodging && !play.cardSavesLife()) play.health = 0.05;
 				canDodge = false;
 			case 2284:
 				hudFade(1, 4, FlxEase.quadOut);
@@ -901,6 +901,7 @@ class PerseveranceStage extends DustinStage
 	// ------------------------------------------------------------------ flechas que ondulan (2536-2860)
 	function startArrowSine()
 	{
+		if (backend.Cards.on('purple')) return; // la carta morada las deja quietas
 		arrowSine = true;
 		sineTime = 0;
 		sineBase = [];

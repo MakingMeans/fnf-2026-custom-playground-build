@@ -91,7 +91,8 @@ class Main extends Sprite
 		Mods.loadTopMod();
 
 		FlxG.save.bind('funkin', CoolUtil.getSavePath());
-		// una partida de antes del 13/12/2026 lleva los numeros viejos de los mundos (las pruebas no tocan la partida)
+		if (isTestRun()) backend.TestSave.isolate(); // las pruebas no tocan la partida
+		// una partida de antes del 13/12/2026 lleva los numeros viejos de los mundos
 		if (!isTestRun() && backend.OverworldData.updateNumbering(FlxG.save.data)) FlxG.save.flush();
 		Highscore.load();
 
@@ -214,6 +215,17 @@ class Main extends Sprite
 				FlxG.autoPause = false;
 				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
 				return new states.MainMenuState();
+			};
+		}
+		else
+		// -switch-room <color> [-switch-press <s>]: la sala del interruptor de ese color (y lo pulsa solo a los s segundos)
+		if (launchArgs.indexOf('-switch-room') > -1 && launchArgs.indexOf('-switch-room') + 1 < launchArgs.length)
+		{
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				FlxG.autoPause = false;
+				return new states.SwitchRoomState('zz_switch', 'palacio', launchArgs[launchArgs.indexOf('-switch-room') + 1]);
 			};
 		}
 		else
@@ -399,6 +411,12 @@ class Main extends Sprite
 		FlxG.mouse.visible = false;
 		#end
 
+		#if debug
+		// -snap 1,2.5: captura la ventana en esos segundos (snap_1.png, snap_2.5.png junto al exe) y se cierra tras la ultima
+		var snapArg:Int = Sys.args().indexOf('-snap');
+		if (snapArg > -1 && snapArg + 1 < Sys.args().length) snapshots(Sys.args()[snapArg + 1].split(','));
+		#end
+
 		FlxG.fixedTimestep = false;
 		FlxG.game.focusLostFramerate = 60;
 		FlxG.keys.preventDefaultKeys = [TAB];
@@ -434,11 +452,28 @@ class Main extends Sprite
 	 * downscroll, offset, shaders...) en vez de con las tuyas.
 	 */
 	/** Una prueba o una captura (siempre van con -mute): no cambia nada de la partida del jugador. */
-	static function isTestRun():Bool
+	public static function isTestRun():Bool
 	{
 		for (flag in ['-mute', '-shot', '-check-worlds', '-playtest']) if (Sys.args().contains(flag)) return true;
 		return false;
 	}
+
+	#if debug
+	static function snapshots(times:Array<String>)
+	{
+		var clock:Float = 0;
+		FlxG.signals.postDraw.add(function()
+		{
+			if (times.length < 1) return;
+			clock += FlxG.elapsed;
+			if (clock < Std.parseFloat(times[0])) return;
+			var bmp:openfl.display.BitmapData = new openfl.display.BitmapData(FlxG.stage.stageWidth, FlxG.stage.stageHeight, false, 0xFF000000);
+			bmp.draw(FlxG.stage);
+			sys.io.File.saveBytes('snap_${times.shift()}.png', bmp.encode(bmp.rect, new openfl.display.PNGEncoderOptions()));
+			if (times.length < 1) Sys.exit(0);
+		});
+	}
+	#end
 
 	static function initDirectLaunch():Void
 	{

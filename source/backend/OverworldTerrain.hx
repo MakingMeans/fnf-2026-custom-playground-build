@@ -43,6 +43,12 @@ class OverworldTerrain
 	var width:Int = 0;
 	var height:Int = 0;
 
+	/**
+	 * El suelo que sale del mar al abrirse un camino (decorados `opensWith` de `depth: 'ground'`): cuenta como terreno aunque
+	 * todavia no se vea, porque hasta entonces los caminos que lo pisan estan cerrados.
+	 */
+	public var rising:OverworldTerrain = null;
+
 	/** Guardado entre pantallas (OverworldState.paintedTerrain): quien lo use no lo destruye. */
 	public var shared:Bool = false;
 	var graphic:FlxGraphic = null;
@@ -118,6 +124,12 @@ class OverworldTerrain
 
 	/** Lo que hay en ese pixel tal cual (NONE, GROUND, CLIFF, EDGE, BRIDGE o VINE). */
 	public function rawAt(x:Float, y:Float):Int
+	{
+		var kind:Int = ownAt(x, y);
+		return kind == NONE && rising != null ? rising.rawAt(x, y) : kind;
+	}
+
+	function ownAt(x:Float, y:Float):Int
 	{
 		if (bitmap == null) return NONE;
 		var px:Int = Math.floor(x) - left;
@@ -262,6 +274,8 @@ class OverworldTerrain
 
 	public function destroy()
 	{
+		if (rising != null) rising.destroy();
+		rising = null;
 		if (graphic != null) graphic.destroy();
 		graphic = null;
 		if (bitmap != null) bitmap.dispose();

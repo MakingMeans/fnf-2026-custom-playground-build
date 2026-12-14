@@ -9,6 +9,8 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
   `-check-worlds` > `-playtest` > `-mainmenu` > `-codes` > `-freeplay` > `-gaster-shop` > `-danmaku`/`-extras`
   > `-overworld-editor` > `-song` > `-overworld`. Sin ninguno: `TitleState` (arranque normal).
 - Los seis primeros están dentro de `#if debug`: en release se ignoran.
+- **Con `-mute`, `-shot`, `-check-worlds` o `-playtest` no se escribe nada en la partida** (14/12/2026): `TestSave.isolate()` trabaja sobre una copia en
+  memoria. Lo que digan las tablas en "Partida" vale solo sin ninguno de ellos.
 - Todo arranque directo llama a `Main.initDirectLaunch()`: carga las opciones del usuario (`ClientPrefs.loadPrefs`),
   idioma, pantalla completa y aplica `-mute`. **`-mute` no hace nada en un arranque normal** (al título).
 - Columna "Partida": si escribe en `funkin.sol` (la partida del usuario). "Normal" = lo que haría jugando a mano.
@@ -32,6 +34,8 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-freeplay` | Freeplay directo, empieza en la última canción y escribe `freeplay_songs.txt` junto al exe. | solo debug | No |
 | `-gaster-shop <tienda>` | Tienda de Gaster con `remember = false` (no apunta la visita). | solo debug | No |
 | `-gaster-shop <t> -forget` | Además borra la marca "ya visitada" de esa tienda. | solo debug | **Sí** (borra `gasterShops.<t>`) |
+
+| `-switch-room <color>` | La sala de ese interruptor (`yellow`, `green`, `red`, `blue`, `orange`, `purple`, `brown`, `black`). Con `-switch-press <s>`, se pulsa solo. | solo debug | Apunta la carta (no con `-mute`) |
 
 ## Capturas y pruebas automáticas
 
@@ -59,6 +63,16 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-warp` | Con `-shot`: a los 0,5 s BF entra por la tubería o la estrella donde está (el `startNode` de la copia `zz_`) y se apunta lo mismo que con `-walk` hasta la captura en el otro mundo. | solo debug | — |
 | `-fullmap [-region] [-from-row <fila>]` | Con `-shot`: mapa entero a escala 1, sin HUD, marco ni BF (imágenes de `art/world_previews/`, con `tools/world_preview.py`). Con `-region`, el mapa principal entero con sus islas: como no cabe en la ventana (720 px de alto), `-from-row 720` saca lo que falta. | solo debug | — |
 | `-reveal <nodo>` | Con `-overworld`: como si se acabara de superar ese nodo (solo en esa ejecución, `OverworldData.testCompleted`), para ver cómo se revelan sus caminos y se deshacen las rocas de W2 y W4 o los árboles de W7. Empieza a los 0,4 s y dura menos de 1 s: usar `-shotat 0.5`, `0.7`... | solo debug | No se guarda |
+| `-enter [n]` | Con `-overworld` y `-mute`: BF entra solo en su nodo cuando lleva 1,5 s parado, `n` veces (al volver de la canción, otra vez). Con `-snap`, para ver el recorrido completo con su EXP. | solo debug | No (con `-mute`) |
+| `-inventory [n]` | Con `-shot`: pulsa la acción del inventario a los 1,5 s, con el cursor en la casilla `n`. | solo debug | — |
+| `-press "<acción>@<s>,..."` | Con `-shot`: esas acciones (`ow_right`, `ow_accept`...) cuentan como recién pulsadas un fotograma entero, en el mapa y en lo que tenga abierto encima. Como el `-press` de las canciones: no son teclas simuladas. | solo debug | — |
+| `-tutorial [hoja]` | Con `-overworld`: enseña el tutorial de la primera vez, por esa hoja. | solo debug | — |
+| `-cards all\|a,b`, `-equip a,b`, `-slots 2`, `-xp <n>` | Preparan la partida en memoria de la prueba: cartas que se tienen, las puestas, dos ranuras y EXP. | solo debug, con `-mute` | No |
+| `-card a,b` | Con `-song`: esas cartas valen en la canción, como si se abriera desde el mapa. | solo debug | No |
+| `-blast <s>` | Un ataque mortal en ese segundo de canción (para la carta café). | solo debug (`-test`) | — |
+| `-nobot` | Sin botplay y sin nadie tocando: cuánto quita cada fallo. | solo debug (`-test`) | — |
+| `-shop-menu`, `-shop-buy` | Con `-gaster-shop`: salta al menú de la tienda, o compra lo primero. | solo debug | Compra (no con `-mute`) |
+| `-snap 1,2.5` | En cualquier arranque directo: capturas internas en esos segundos (`snap_<s>.png` junto al exe); cierra tras la última. | solo debug | — |
 | `-explore` | Con `-shot`: a los 0,5 s entra en el modo explorar y sube la cámara (capturar el modo sin teclas). | solo debug | — |
 | `cruce a <mundo>: N ms` (traza) | Lo que tarda en montarse el mundo vecino al cruzar andando (W1 ↔ W2, W1 ↔ W6, W6 ↔ W7, W7 ↔ W8). Se provoca en copias `zz_` con `-walk up` desde `w1-8` o `-walk right` desde `castillo-islote` (W1), `-walk down` desde `w2-1` o `w6-1`, `-walk up` desde `castillo` (W6) o `w7-4`, y `-walk down` desde `w8-3`. | solo debug | — |
 | `-test-key <llave>` | Con `-overworld`: da esa llave solo en esta ejecución (`OverworldData.testKeys`). | solo debug | Con `-shot`, **al cerrar llama a `resetProgress(mundo)`**: borra el progreso del mundo capturado |
@@ -109,6 +123,7 @@ Lanza `-song <Song> -test -mute` + lo pedido; vigila `song_winshot.txt` para cap
 | `-AutoDraw 70` | `-autodraw` | Solo No Party |
 | `-Downscroll` (switch) | `-downscroll` | |
 | `-AnimLog "2,4"` | `-animlog` | `bin/anim_log.txt` |
+| `-Extra "-card black -nobot"` | tal cual | Cualquier otro argumento, separados por espacios |
 | `-Out` | — | Por defecto `$env:TEMP\fnf-songtest` |
 | `-TimeoutSec` | — | Por defecto 900; luego mata el proceso |
 
@@ -165,8 +180,8 @@ Ninguno pasa `-mute`.
   `world1`. No usar `-dm-forget` (la partida guarda récords reales del danmaku).
 - No ejecutar las pruebas viejas del grafo (`-selftest` del editor sobre `test_graph` ni el playtest `zz_demo`)
   salvo que el usuario lo pida.
-- La autoprueba del editor no cierra el juego: una instancia abierta ocupa el puerto de depuración 6972 y cuelga
-  la siguiente.
+- Una instancia abierta ocupa el puerto de depuración 6972 y cuelga la siguiente (se queda en negro, con "Connected to vsc debugger"). Pasa con la
+  autoprueba del editor, que no cierra el juego, y con `-song` de una canción que no existe, que se queda en el menú.
 - En debug no hay `CRASH_HANDLER` (cierre mudo); en release los crashes dejan log en
   `export/release/windows/bin/crash/`.
 - Compilar: `export HAXELIB_PATH='<raiz>\.haxelib'` antes de `haxelib run lime build windows -debug|-release`

@@ -19,10 +19,6 @@
 		{
 			"text": "YOURS LEAD DOWN.\nFAR BELOW THIS DESERT.",
 			"face": "scary"
-		},
-		{
-			"text": "MY SHELVES ARE STILL EMPTY.\nBE PATIENT.",
-			"face": "talk"
 		}
 	],
 	"return": [

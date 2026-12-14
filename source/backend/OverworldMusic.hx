@@ -32,8 +32,8 @@ class OverworldMusic
 		if (music == null || music.length < 1) return;
 		if (isPlaying(music))
 		{
-			if (FlxG.sound.music.fadeTween != null) FlxG.sound.music.fadeTween.cancel();
-			FlxG.sound.music.volume = 1;
+			// estaba bajada (la sala de un interruptor): vuelve poco a poco
+			duck(1, 0.6);
 			return;
 		}
 

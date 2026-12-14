@@ -4,7 +4,7 @@
 	"bgAnim": "idle",
 	"bgFps": 4,
 	"bgTile": true,
-	"music": "overworld/star_world",
+	"music": "overworld/world2x",
 	"zoom": 3,
 	"gridSize": 8,
 	"startNode": "x2-1",

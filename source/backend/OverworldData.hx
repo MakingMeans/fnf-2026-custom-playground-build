@@ -61,8 +61,12 @@ typedef OverworldSpriteFile =
 	 * del terreno, suelo; lo demas, por altura). Ver OverworldData.depthOf. */
 	@:optional var depth:String;
 	/** No se ve hasta que se abre ese nodo (su id): entonces sale del mar con un terremoto (13/12/2026, la isla de Bowser
-	 * de W2X; OverworldState.updateQuake). Sin campo = siempre se ve. En el editor se ve siempre. */
+	 * de W2X; OverworldState.updateQuake). Sin campo = siempre se ve. En el editor se ve siempre. Con `depth: 'ground'` es
+	 * ademas suelo por el que se anda (el islote de W3X). */
 	@:optional var opensWith:String;
+	/** Al reves: se quita cuando se abre ese nodo, que puede ser de otro mundo ('world3x::x3-3'). Es la costa de W1 que tapa el
+	 * hueco donde va el islote de W3X (14/12/2026). */
+	@:optional var closesWith:String;
 }
 
 /**
@@ -710,6 +714,16 @@ class OverworldData
 		if (opensFromPartner(file, world, node) && partnerOpen(world, node)) return true;
 
 		return false;
+	}
+
+	/** El nodo que quita un decorado (`closesWith`, "nodo" o "mundo::nodo") y su mundo; null si no existe. */
+	public static function closerOf(world:String, data:OverworldSpriteFile):{world:String, node:OverworldNodeFile}
+	{
+		var parts:Array<String> = data.closesWith.split('::');
+		if (parts.length > 1) world = parts.shift();
+		var file:OverworldFile = loadCached(world);
+		var node:OverworldNodeFile = file != null ? findNode(file, parts[0]) : null;
+		return node != null ? {world: world, node: node} : null;
 	}
 
 	/**
@@ -1718,9 +1732,6 @@ class OverworldData
 		return keys != null && Reflect.field(keys, id) == true;
 	}
 
-	/** EXP que da superar un nivel por primera vez. */
-	public static inline final XP_PER_LEVEL:Int = 500;
-
 	/**
 	 * EXP: la moneda de las tiendas de Gaster (como el "EXP" de Friday Night Dustin'). Se guarda en la partida
 	 * (FlxG.save.data.overworldXP) y se escribe al momento, para no perderla si se cierra el juego.
@@ -1738,19 +1749,32 @@ class OverworldData
 	}
 
 	/**
-	 * Da la EXP de superar un nivel, solo si ese nivel no la ha dado nunca: la lista de los que ya la dieron
-	 * (FlxG.save.data.overworldXPGiven, "mundo::nodo") no se borra al reiniciar un mundo con R. Devuelve la
-	 * EXP dada (0 si ya la habia dado).
+	 * Da la EXP de superar un nivel (14/12/2026, peticion del usuario): la de su cancion (SongRewards) la primera vez y solo
+	 * una parte las demas; con la carta naranja, un 20% mas. La lista de los que ya la dieron entera
+	 * (FlxG.save.data.overworldXPGiven, "mundo::nodo") no se borra al reiniciar un mundo con R. Devuelve la EXP dada.
 	 */
-	public static function awardLevelXP(world:String, nodeId:String):Int
+	public static function awardLevelXP(world:String, nodeId:String, song:String):Int
 	{
 		var key:String = world + '::' + nodeId;
-		var given:Array<String> = FlxG.save.data.overworldXPGiven;
-		if (given == null) given = FlxG.save.data.overworldXPGiven = [];
-		if (given.contains(key)) return 0;
-		given.push(key);
-		addXP(XP_PER_LEVEL); // tambien guarda la lista
-		return XP_PER_LEVEL;
+		var data:Dynamic = FlxG.save.data;
+		if (data.overworldXPGiven == null) data.overworldXPGiven = [];
+		var given:Array<String> = data.overworldXPGiven;
+		var first:Bool = !given.contains(key);
+		if (first) given.push(key);
+		var amount:Float = first ? SongRewards.firstXP(song) : SongRewards.repeatXP(song);
+		if (Cards.on('orange')) amount *= Cards.EXP_GAIN;
+		addXP(Math.round(amount)); // tambien guarda la lista
+		return Math.round(amount);
+	}
+
+	/** La imagen de los palacios de los interruptores: un color por animacion. */
+	public static inline final SWITCH_IMAGE:String = 'overworld/nodes/smw_switch';
+
+	/** La carta que da un nodo (el color de su interruptor), o null si no es un interruptor. */
+	public static function switchCard(node:OverworldNodeFile):String
+	{
+		if (node == null || node.type != 'level' || node.image != SWITCH_IMAGE) return null;
+		return Cards.info(node.anim) != null ? node.anim : null;
 	}
 
 	/** Llaves de prueba (debug, `-test-key <llave>`): cuentan como tenidas pero no se guardan. */
@@ -1863,6 +1887,9 @@ class OverworldData
 		var hidden:Map<String, Bool> = new Map<String, Bool>();
 		for (spr in file.sprites)
 			if (spr.opensWith != null && spr.opensWith.length > 0) hidden.set(spr.opensWith, true);
+		for (spr in file.sprites)
+			if (spr.closesWith != null && spr.closesWith.length > 0 && closerOf(name, spr) == null)
+				note(null, 'Hay un decorado que se quita al abrirse "${spr.closesWith}", que no existe, asi que esta siempre.');
 		for (id in hidden.keys())
 			if (!counts.exists(id)) note(null, 'Hay decorados que salen al abrirse "$id", que no existe, asi que no se ven nunca.');
 

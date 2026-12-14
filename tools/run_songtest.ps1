@@ -19,6 +19,7 @@
 # -Press "dodge@12.5,dodge@40": en esos segundos la accion cuenta como pulsada (dentro del juego, sin teclas
 # simuladas): bombas, esquives, saltos, ataques.
 # -AnimLog "2,4": apunta en anim_log.txt (junto al exe) la animacion y el fotograma de BF y del rival en cada fotograma.
+# -Extra "-card black,red -nobot -blast 20": otros argumentos tal cual (cartas, sin bot, un ataque mortal...).
 # -AutoDraw 70: No Party calca solo las palabras con mas o menos esa nota (no_party_autodraw.txt junto al exe).
 param(
 	[Parameter(Mandatory = $true)][string]$Song,
@@ -38,7 +39,8 @@ param(
 	[string]$Press = "",
 	[string]$AutoDraw = "",
 	[switch]$Downscroll,
-	[string]$AnimLog = ""
+	[string]$AnimLog = "",
+	[string]$Extra = ""
 )
 Add-Type -AssemblyName System.Drawing
 Add-Type @"
@@ -61,6 +63,7 @@ if ($Die -ne "") { $gameArgs += @("-die", $Die) }
 if ($DeathShots -ne "") { $gameArgs += @("-deathshots", $DeathShots) }
 if ($DeathConfirm -ne "") { $gameArgs += @("-deathconfirm", $DeathConfirm) }
 if ($Hit -ne "") { $gameArgs += @("-hit", "`"$Hit`"") }
+if ($Extra -ne "") { $gameArgs += $Extra.Split(" ") }
 if ($Skip -ne "") { $gameArgs += @("-skip", "`"$Skip`"") }
 if ($Pause -ne "") { $gameArgs += @("-pause", $Pause) }
 if ($Exp -ne "") { $gameArgs += @("-exp", $Exp) }

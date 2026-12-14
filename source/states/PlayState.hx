@@ -1,5 +1,6 @@
 package states;
 
+import backend.Cards;
 import backend.Highscore;
 import backend.StageData;
 import backend.WeekData;
@@ -305,6 +306,11 @@ class PlayState extends MusicBeatState
 		cpuControlled = ClientPrefs.getGameplaySetting('botplay');
 		guitarHeroSustains = ClientPrefs.data.guitarHeroSustains;
 
+		// las cartas del inventario: las equipadas, si la cancion se ha abierto desde el mapa (docs/specs/cards.md)
+		Cards.startSong(states.OverworldState.fromOverworld);
+		if (Cards.on('green')) healthGain *= Cards.HEALTH_GAIN;
+		if (Cards.on('red')) healthLoss *= Cards.HEALTH_LOSS;
+
 		// var gameCam:FlxCamera = FlxG.camera;
 		camGame = initPsychCamera();
 		camHUD = new FlxCamera();
@@ -576,6 +582,14 @@ class PlayState extends MusicBeatState
 		uiGroup.cameras = [camHUD];
 		noteGroup.cameras = [camHUD];
 		comboGroup.cameras = [camHUD];
+
+		if (Cards.active.length > 0)
+		{
+			cardHud = new objects.CardHud();
+			cardHud.cameras = [camOther];
+			add(cardHud);
+		}
+		secretHints = Cards.on('yellow') ? backend.SongRewards.secrets(Song.loadedSongName) : [];
 
 		startingSong = true;
 
@@ -1628,8 +1642,79 @@ class PlayState extends MusicBeatState
 	var freezeCamera:Bool = false;
 	var allowDebugKeys:Bool = true;
 
+	// ------------------------------------------------------------------ cartas del inventario
+	public var cardHud:objects.CardHud;
+	var brownUsed:Bool = false;
+	var secretHints:Array<backend.SongRewards.SecretHint> = [];
+
+	/**
+	 * Carta amarilla: el susurro de Gaster cuando en este momento de la cancion hay un secreto sin sacar. Lo llaman los
+	 * escenarios que tienen uno (solo si sigue pendiente) y los momentos apuntados en data/overworld_songs.json.
+	 */
+	public function secretHint()
+	{
+		if (!Cards.on('yellow')) return;
+		FlxG.sound.play(Paths.sound('gaster_shop/key_get'));
+		if (cardHud != null) cardHud.use('yellow');
+	}
+
+	function updateSecretHints()
+	{
+		while (secretHints.length > 0)
+		{
+			var next = Lambda.find(secretHints, hint -> Conductor.songPosition >= hint.time);
+			if (next == null) return;
+			secretHints.remove(next);
+			if (next.key.length > 0 ? !backend.OverworldData.hasKey(next.key) : states.OverworldState.secretExitPending()) secretHint();
+		}
+	}
+
+	/** Vida que quita el rival al cantar: con la carta azul no quita nada. */
+	public function drainHealth(amount:Float)
+	{
+		if (!Cards.on('blue')) health -= amount;
+	}
+
+	/**
+	 * Un ataque que mata de un golpe va a dar a BF. Con la carta cafe, el primero de la cancion no le hace nada: devuelve
+	 * true y quien llama no quita la vida. Los que quitan de golpe mas de una barra entera ya pasan por aqui (set_health).
+	 */
+	public function cardSavesLife():Bool
+	{
+		if (!Cards.on('brown') || brownUsed || practiceMode || isDead || endingSong) return false;
+		brownUsed = true;
+		FlxG.sound.play(Paths.sound('dustin/undertale/snd_break2'));
+		if (ClientPrefs.data.flashing) camOther.flash(0x80D8A878, 0.5);
+		if (cardHud != null) cardHud.use('brown', true);
+		return true;
+	}
+
+	/** Carta morada: como estan las flechas antes de que corra un script, para dejarlas igual despues (releaseStrums). */
+	function holdStrums():Array<Array<Dynamic>>
+	{
+		if (!Cards.on('purple') || strumLineNotes == null) return null;
+		return [for (strum in strumLineNotes.members) if (strum != null)
+			[strum, strum.x, strum.y, strum.angle, strum.direction, strum.scale.x, strum.scale.y, strum.downScroll]];
+	}
+
+	function releaseStrums(held:Array<Array<Dynamic>>)
+	{
+		if (held == null) return;
+		for (data in held)
+		{
+			var strum:StrumNote = data[0];
+			if (!strum.exists) continue;
+			strum.setPosition(data[1], data[2]);
+			strum.angle = data[3];
+			strum.direction = data[4];
+			strum.scale.set(data[5], data[6]);
+			strum.downScroll = data[7];
+		}
+	}
+
 	override public function update(elapsed:Float)
 	{
+		if (secretHints.length > 0 && !startingSong && !endingSong) updateSecretHints();
 		if(!inCutscene && !paused && !freezeCamera) {
 			FlxG.camera.followLerp = 0.04 * cameraSpeed * playbackRate;
 			var idleAnim:Bool = (boyfriend.getAnimationName().startsWith('idle') || boyfriend.getAnimationName().startsWith('danceLeft') || boyfriend.getAnimationName().startsWith('danceRight'));
@@ -1856,6 +1941,8 @@ class PlayState extends MusicBeatState
 	function set_health(value:Float):Float // You can alter how icon animations work here
 	{
 		value = FlxMath.roundDecimal(value, 5); //Fix Float imprecision
+		// mas de una barra entera de golpe (el laser de Chaos): un ataque mortal, que la carta cafe puede parar
+		if (value <= 0 && health - value > 2 && cardSavesLife()) return health;
 		if(!iconsAnimations || healthBar == null || !healthBar.enabled || healthBar.valueFunction == null)
 		{
 			health = value;
@@ -2493,7 +2580,7 @@ class PlayState extends MusicBeatState
 					xp = states.OverworldState.completeCurrentNode(songMisses, ratingPercent); // fallos y precision: salida secreta
 
 				changedDifficulty = false;
-				// la primera vez que se supera un nivel: pantalla de EXP ganada y luego al mapa
+				// pantalla de EXP ganada y luego al mapa
 				if (xp > 0)
 					showExpGain(xp, states.OverworldState.backToOverworld);
 				else
@@ -2518,7 +2605,7 @@ class PlayState extends MusicBeatState
 	/**
 	 * Pantalla de EXP ganada de Friday Night Dustin' (su songs/misc_getrichquick.hx): todo se va a negro,
 	 * "+ N EXP" cuenta desde 0 en 0,7 s con su sonido de subir de nivel y a los 2,6 s se sigue (onDone).
-	 * Solo sale cuando se gana EXP (OverworldState.completeCurrentNode).
+	 * Sale siempre que se supera un nivel del mapa (OverworldState.completeCurrentNode).
 	 */
 	function showExpGain(amount:Int, onDone:Void->Void)
 	{
@@ -2936,6 +3023,9 @@ class PlayState extends MusicBeatState
 
 	function noteMissCommon(direction:Int, note:Note = null)
 	{
+		// una flecha negra larga sin pulsar cuenta un solo fallo: el de su cabeza
+		if (note != null && note.noteType == Note.BLACK_NOTE && note.isSustainNote && note.parent != null && !note.parent.wasGoodHit) return;
+
 		// score and data
 		var subtract:Float = pressMissDamage;
 		if(note != null) subtract = note.missHealth;
@@ -2960,7 +3050,7 @@ class PlayState extends MusicBeatState
 				// i think it would be fair if damage multiplied based on how long the sustain is -[REDACTED]
 			}
 
-			if (note.missed)
+			if (note.missed && note.noteType != Note.BLACK_NOTE) // una flecha negra larga tambien quita vida
 				return;
 		}
 		if (note != null && guitarHeroSustains && note.parent != null && note.isSustainNote) {
@@ -2977,6 +3067,8 @@ class PlayState extends MusicBeatState
 				}
 			}
 		}
+
+		if (note != null && note.noteType == Note.BLACK_NOTE) subtract = note.missHealth; // siempre un 5%, tambien si es larga
 
 		if(instakillOnMiss)
 		{
@@ -3017,6 +3109,7 @@ class PlayState extends MusicBeatState
 
 	function opponentNoteHit(note:Note):Void
 	{
+		var healthBefore:Float = health;
 		var result:Dynamic = callOnLuas('opponentNoteHitPre', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) result = callOnHScript('opponentNoteHitPre', [note]);
 
@@ -3059,6 +3152,9 @@ class PlayState extends MusicBeatState
 		stagesFunc(function(stage:BaseStage) stage.opponentNoteHit(note));
 		var result:Dynamic = callOnLuas('opponentNoteHit', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('opponentNoteHit', [note]);
+
+		// carta azul: lo que haya quitado un script porque el rival canta, vuelve
+		if (health < healthBefore && Cards.on('blue')) health = healthBefore;
 
 		if (!note.isSustainNote) invalidateNote(note);
 	}
@@ -3411,6 +3507,7 @@ class PlayState extends MusicBeatState
 		if(exclusions == null) exclusions = [];
 		if(excludeValues == null) excludeValues = [LuaUtils.Function_Continue];
 
+		var held:Array<Array<Dynamic>> = holdStrums();
 		var arr:Array<FunkinLua> = [];
 		for (script in luaArray)
 		{
@@ -3439,6 +3536,7 @@ class PlayState extends MusicBeatState
 		if(arr.length > 0)
 			for (script in arr)
 				luaArray.remove(script);
+		releaseStrums(held);
 		#end
 		return returnVal;
 	}
@@ -3455,6 +3553,7 @@ class PlayState extends MusicBeatState
 		if (len < 1)
 			return returnVal;
 
+		var held:Array<Array<Dynamic>> = holdStrums();
 		for(script in hscriptArray)
 		{
 			@:privateAccess
@@ -3476,6 +3575,7 @@ class PlayState extends MusicBeatState
 					returnVal = myValue;
 			}
 		}
+		releaseStrums(held);
 		#end
 
 		return returnVal;

@@ -1,4 +1,4 @@
-"""Lector minimo de los archivos .dat de los Touhou 7 a 11 (PBG4, PBGZ y THA1), para sacar thbgm.fmt y musiccmt.txt.
+"""Lector minimo de los archivos .dat de los Touhou 6 a 16 (PBG3, PBG4, PBGZ y THA1), para sacar thbgm.fmt y musiccmt.txt.
 
 Sigue el formato que documenta thtk (https://github.com/thpatch/thtk): cifrado por bloques (th_decrypt), LZSS con
 diccionario de 0x2000 y la lista de archivos de cada version. Lo usa tools/ports/touhou_music.py.
@@ -90,10 +90,17 @@ def unlzss(data, size):
     return bytes(out)
 
 
-TH95_PARAMS = [
-    (0x1b, 0x37, 0x40, 0x2800), (0x51, 0xe9, 0x40, 0x3000), (0xc1, 0x51, 0x80, 0x3200), (0x03, 0x19, 0x400, 0x7800),
-    (0xab, 0xcd, 0x200, 0x2800), (0x12, 0x34, 0x80, 0x3200), (0x35, 0x97, 0x80, 0x2800), (0x99, 0x37, 0x400, 0x2000),
-]
+# THA1: las claves de cada archivo, segun el juego. th95 = TH10 y TH11; th14 = TH14, TH15 y TH16
+TH95_PARAMS = {
+    'th95': [(0x1b, 0x37, 0x40, 0x2800), (0x51, 0xe9, 0x40, 0x3000), (0xc1, 0x51, 0x80, 0x3200), (0x03, 0x19, 0x400, 0x7800),
+             (0xab, 0xcd, 0x200, 0x2800), (0x12, 0x34, 0x80, 0x3200), (0x35, 0x97, 0x80, 0x2800), (0x99, 0x37, 0x400, 0x2000)],
+    'th12': [(0x1b, 0x73, 0x40, 0x3800), (0x51, 0x9e, 0x40, 0x4000), (0xc1, 0x15, 0x400, 0x2c00), (0x03, 0x91, 0x80, 0x6400),
+             (0xab, 0xdc, 0x80, 0x6e00), (0x12, 0x43, 0x200, 0x3c00), (0x35, 0x79, 0x400, 0x3c00), (0x99, 0x7d, 0x80, 0x2800)],
+    'th13': [(0x1b, 0x73, 0x100, 0x3800), (0x12, 0x43, 0x200, 0x3e00), (0x35, 0x79, 0x400, 0x3c00), (0x03, 0x91, 0x80, 0x6400),
+             (0xab, 0xdc, 0x80, 0x6e00), (0x51, 0x9e, 0x100, 0x4000), (0xc1, 0x15, 0x400, 0x2c00), (0x99, 0x7d, 0x80, 0x4400)],
+    'th14': [(0x1b, 0x73, 0x100, 0x3800), (0x12, 0x43, 0x200, 0x3e00), (0x35, 0x79, 0x400, 0x3c00), (0x03, 0x91, 0x80, 0x6400),
+             (0xab, 0xdc, 0x80, 0x7000), (0x51, 0x9e, 0x100, 0x4000), (0xc1, 0x15, 0x400, 0x2c00), (0x99, 0x7d, 0x80, 0x4400)],
+}
 
 
 def th95_entries(raw):
@@ -119,10 +126,10 @@ def th95_entries(raw):
     return entries
 
 
-def th95_read(raw, entry):
+def th95_read(raw, entry, game='th95'):
     name, off, size, zsize = entry
     idx = sum(name.encode('ascii')) & 7
-    key, step, block, limit = TH95_PARAMS[idx]
+    key, step, block, limit = TH95_PARAMS[game][idx]
     data = th_decrypt(raw[off:off + zsize], key, step, block, limit)
     return data if zsize == size else unlzss(data, size)
 
@@ -182,6 +189,35 @@ def th07_entries(raw):
 
 
 def th07_read(raw, entry):
+    name, off, size, zsize = entry
+    return unlzss(raw[off:off + zsize], size)
+
+
+def th06_entries(raw):
+    """PBG3 (TH06): la lista va en bits, con numeros de largo variable."""
+    assert raw[:4] == b'PBG3', raw[:4]
+    bits = Bits(raw)
+    bits.pos = 4
+
+    def number():
+        size = bits.read(2)
+        return bits.read((size + 1) * 8)
+    count, table = number(), number()
+    bits.pos, bits.bit = table, 0
+    entries = []
+    for _ in range(count):
+        _unknown1, _unknown2, _checksum, off, size = [number() for _ in range(5)]
+        name = ''
+        while True:
+            c = bits.read(8)
+            if not c:
+                break
+            name += chr(c)
+        entries.append([name, off, size])
+    return _with_zsize(entries, table)
+
+
+def th06_read(raw, entry):
     name, off, size, zsize = entry
     return unlzss(raw[off:off + zsize], size)
 

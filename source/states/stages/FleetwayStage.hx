@@ -63,6 +63,7 @@ class FleetwayStage extends SonicStage
 	var masterEmerald:FlxSprite;
 	var emeralds:Array<EmeraldOrbit>;
 	var emeraldNotes:Array<Note>;
+	var emeraldHint:Bool; // carta amarilla: ya se ha avisado
 	var resolvedNotes:Array<Note>;
 	var spawnedNotes:Array<Note>;
 	var collectedEmeralds:Int;
@@ -117,6 +118,7 @@ class FleetwayStage extends SonicStage
 		floatTime = bfFloatTime = 0;
 		emeralds = [];
 		emeraldNotes = [];
+		emeraldHint = false;
 		resolvedNotes = [];
 		spawnedNotes = [];
 
@@ -679,6 +681,12 @@ class FleetwayStage extends SonicStage
 		super.update(elapsed);
 
 		updateCamOpp();
+		// carta amarilla: avisa un poco antes de la primera esmeralda si aun no se ha sacado la salida secreta
+		if (!emeraldHint && emeraldNotes.length > 0 && Conductor.songPosition > emeraldNotes[0].strumTime - 2500)
+		{
+			emeraldHint = true;
+			if (states.OverworldState.secretExitPending()) play.secretHint();
+		}
 		if (emeralds.length > 0) updateEmeralds(elapsed);
 		if (muteOpponentVocals) play.opponentVocals.volume = 0;
 

@@ -6,6 +6,19 @@ import flixel.input.gamepad.FlxGamepadInputID;
 import flixel.input.gamepad.FlxGamepadManager;
 
 class InputFormatter {
+	/** La primera tecla de una accion ('ow_explore') tal como la tiene puesta el jugador, o el boton si juega con mando. */
+	public static function actionName(action:String):String
+	{
+		var controls:Controls = Controls.instance;
+		if (controls.controllerMode)
+		{
+			for (button in (controls.gamepadBinds.get(action) ?? [])) if (button != FlxGamepadInputID.NONE) return getGamepadName(button);
+			return '---';
+		}
+		for (key in (controls.keyboardBinds.get(action) ?? [])) if (key != FlxKey.NONE) return key == FlxKey.BACKSPACE ? 'Backspace' : getKeyName(key);
+		return '---';
+	}
+
 	public static function getKeyName(key:FlxKey):String {
 		switch (key) {
 			case BACKSPACE:

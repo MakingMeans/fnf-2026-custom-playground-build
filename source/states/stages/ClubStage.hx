@@ -353,7 +353,7 @@ class ClubStage extends BaseStage
 		if (tweenZoom) play.defaultCamZoom = camGame.zoom;
 		updateCamera();
 		updateNotes();
-		if (floatStrums)
+		if (floatStrums && !backend.Cards.on('purple')) // la carta morada las deja quietas
 		{
 			// modchart.hx: las flechas flotan desde el paso 1500
 			var beat:Float = Conductor.songPosition / 1000 * (Conductor.bpm / 60);

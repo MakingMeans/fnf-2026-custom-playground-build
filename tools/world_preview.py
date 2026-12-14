@@ -39,6 +39,20 @@ def copy_worlds(names):
             node['key'] = ''
             if node.get('world') in names:
                 node['world'] = 'zz_' + node['world']
+        # lo que se quita al abrirse un nodo de otro mundo (la costa de W1): en la region, quitado; W1 solo se ensena como se ve al
+        # empezar, con su costa entera y sin la bajada al islote de W3X
+        for spr in data['sprites']:
+            world = spr.get('closesWith', '').split('::')[0]
+            if not world:
+                continue
+            if world in names:
+                spr['closesWith'] = 'zz_' + spr['closesWith']
+            else:
+                spr.pop('closesWith')
+                for node in data['nodes']:
+                    if node['type'] == 'exit' and node.get('world') == world:
+                        node['unlocked'] = False
+                        node['world'] = 'zz_' + world  # un mundo que no existe: asi no la abre lo que lleve la partida
         for path in data['paths']:  # los caminos que espera el final de un nivel (W2X), tambien abiertos
             path['unlockedBy'] = ''
         paths.append(os.path.join(WORLDS, 'zz_%s.json' % name))

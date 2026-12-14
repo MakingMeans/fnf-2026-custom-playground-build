@@ -1,6 +1,6 @@
 # Overworld: formato, partida y validación
 
-> Estado: probado y commiteado (ampliado hasta el 05/12/2026); `overworldVisited` (07/12/2026), `camera`, `terrain`, `roads` y regiones (13/12/2026) sin probar · Última revisión: 13/12/2026
+> Estado: probado y commiteado (ampliado hasta el 05/12/2026); `overworldVisited` (07/12/2026), `camera`, `terrain`, `roads` y regiones (13/12/2026) sin probar · Última revisión: 14/12/2026
 > Formato comentado campo a campo: `docs/OVERWORLD.md`, sección "5. Formato del JSON"
 
 Todo lo que es dato del mapa: el JSON de cada mundo, lo que se guarda en la partida y las comprobaciones que avisan
@@ -30,7 +30,8 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
   (`walk|swim|climb`), `style` (`''|rainbow`).
 - **Decorado**: `image`, `anim`, `fps`, `x`, `y`, `flipX/Y`, `scale`, `alpha`, `front`, `depth` (`''|ground|ysort`),
   `piece` (id de pieza: varios decorados que se mueven juntos en el editor), `opensWith` (id de un nodo: el decorado no está hasta que
-  ese nodo se abre, y entonces sale del mar con un terremoto: `overworld-map.md`). `checkWorld` avisa si ese nodo no existe.
+  ese nodo se abre, y entonces sale del mar con un terremoto: `overworld-map.md`; con `depth: ground`, es suelo del mapa),
+  `closesWith` (id de un nodo, o `mundo::nodo`: el decorado está hasta que ese nodo se abre). `checkWorld` avisa si ese nodo no existe.
 - Un tile pintado es un decorado con `anim` = nombre exacto del fotograma.
 - Campos nuevos siempre con valor por defecto (`applyDefaults`): los JSON viejos siguen valiendo.
 - El editor guarda en dos sitios: `export/<build>/windows/bin/assets/shared/overworlds/` y el repo.
@@ -50,12 +51,18 @@ sitio del mundo de verdad.
 | `overworldPosition` | Mundo, nodo y pila de submundos donde está BF |
 | `overworldKeys` | Llaves que se tienen |
 | `overworldVisited` | Mundos en los que ha estado BF (lo apunta `OverworldState.savePosition`; las partidas viejas cuentan también los mundos con algo superado: `isWorldVisited`) |
-| `overworldXP`, `overworldXPGiven` | EXP y niveles que ya la dieron |
+| `overworldXP`, `overworldXPGiven` | EXP y niveles que ya la dieron la primera vez (repetirlos da el 20 %) |
+| `cards`, `cardsEquipped` | Cartas que se tienen y las que se llevan puestas (ver `cards.md`) |
+| `gasterItems` | Lo comprado a Gaster (`card_slot`: segunda carta) |
+| `overworldTutorial` | El tutorial de la primera vez ya ha salido |
 | `overworldNumbering` | 2 = ya convertida a los números del 13/12/2026 (abajo) |
 | `danmakuDone/Cleared/Seen/HiScore` | Minijuego (ver `danmaku.md`) |
 | `gottenCodes`, `codeSongs` | Códigos (ver `codes.md`) |
 
 La debug y la release comparten partida (`funkin.sol`). El juego la reescribe al salir.
+
+**Las pruebas no la escriben** (14/12/2026): en un arranque de prueba (`-mute`, `-shot`, `-check-worlds`, `-playtest`: `Main.isTestRun`), `TestSave.isolate` cambia la
+partida por una copia en memoria nada más abrirla, así que leen la del usuario pero no guardan nada, tampoco al salir.
 
 **Cambio de números (13/12/2026)**: al arrancar, `Main` llama a `updateNumbering` una sola vez (marca `overworldNumbering`), que pasa a
 los nombres nuevos el progreso, los mundos visitados, la EXP dada, la posición y las tiendas (`RENAMED_WORLDS`, `RENAMED_LEVELS`,

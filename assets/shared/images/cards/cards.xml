@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="cards.png">
+	<SubTexture name="yellow0000" x="0" y="0" width="38" height="54"/>
+	<SubTexture name="green0000" x="38" y="0" width="38" height="54"/>
+	<SubTexture name="red0000" x="76" y="0" width="38" height="54"/>
+	<SubTexture name="blue0000" x="114" y="0" width="38" height="54"/>
+	<SubTexture name="orange0000" x="152" y="0" width="38" height="54"/>
+	<SubTexture name="purple0000" x="190" y="0" width="38" height="54"/>
+	<SubTexture name="brown0000" x="228" y="0" width="38" height="54"/>
+	<SubTexture name="black0000" x="266" y="0" width="38" height="54"/>
+	<SubTexture name="back0000" x="304" y="0" width="38" height="54"/>
+	<SubTexture name="locked0000" x="342" y="0" width="38" height="54"/>
+	<SubTexture name="slot0000" x="380" y="0" width="38" height="54"/>
+	<SubTexture name="chain0000" x="418" y="0" width="38" height="54"/>
+</TextureAtlas>

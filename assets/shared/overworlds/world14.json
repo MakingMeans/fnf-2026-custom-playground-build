@@ -4,7 +4,7 @@
 	"bgAnim": "idle",
 	"bgFps": 4,
 	"bgTile": false,
-	"music": "overworld/world11",
+	"music": "overworld/world14",
 	"zoom": 3,
 	"gridSize": 8,
 	"startNode": "w14-1",

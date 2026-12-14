@@ -1,6 +1,6 @@
 # Overworld: el mapa en juego
 
-> Estado: núcleo probado y commiteado; lo del 05/12/2026 en adelante pendiente de la prueba del usuario · Última revisión: 13/12/2026
+> Estado: núcleo probado y commiteado; lo del 05/12/2026 en adelante pendiente de la prueba del usuario · Última revisión: 14/12/2026
 > Manual de uso y detalle largo: `docs/OVERWORLD.md` · Formato y validación: `overworld-data.md` · Editor: `overworld-editor.md`
 
 El modo historia es un mapa al estilo Super Mario World, presentado como el de Mario's Madness. BF anda de nodo en
@@ -29,7 +29,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 
 | Tipo | Qué hace |
 |---|---|
-| `level` | ENTER = su canción (`song`, `week`). Con `danmaku` pasa antes por el minijuego (ver `danmaku.md`) |
+| `level` | ENTER = su canción (`song`, `week`). Con `danmaku` pasa antes por el minijuego (ver `danmaku.md`). Si su imagen es un interruptor, lleva a la sala del botón (ver `cards.md`) |
 | `world` | Castillo o submundo: entra al mundo `world` (se apila en `worldStack`). Superado = todo lo de dentro superado |
 | `empty` | Paso o cruce, sin acción (ENTER no hace nada ni suena). Sin imagen = invisible |
 | `exit` | Al pisarlo: sin `world`, sale del submundo; con `world`, transición lateral a ese mundo (entra andando por la salida de vuelta, `arrivalPlan`) |
@@ -40,7 +40,9 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 ## Comportamiento
 
 **Movimiento y cámara**
-- Flechas/WASD: BF va al nodo contiguo en esa dirección por el camino. Un nodo cerrado no deja pasar (`wrong`).
+- Teclas propias del mapa (Opciones → Controles → OVERWORLD, 14/12/2026): andar, confirmar, cancelar, explorar e inventario (`ow_*`).
+  De fábrica, flechas o WASD, ENTER, ESC, C o TAB, e I.
+- BF va al nodo contiguo en esa dirección por el camino. Un nodo cerrado no deja pasar (`wrong`).
   En `tryWalk()`, un camino hacia un nodo cerrado nunca le quita la dirección a uno abierto.
 - BF anima a 6 fps (`BF_FPS`) y anda a `walkSpeed` (48 en todos los mundos). Parado camina en el sitio
   (`idleAnim()` = `walk_down`, lo pidió el usuario). Recorre cada camino según `move`: `walk`, `swim` (nada donde no
@@ -86,6 +88,10 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   mapa tiembla a saltos de un píxel suyo (`draw`), BF se gira a mirar y la cámara va hacia allí; desde los 2 s salen las rocas, una
   a una y con salpicaduras (`splashAt`); de 5,6 a 10,2 s sube la isla, recortada por el agua, y acaba en un golpe. A los 11,6 s
   (`endQuake`) vuelve la música y crece el camino. No se puede saltar. Solo pasa una vez; después, la isla está siempre.
+- Igual con el montículo de W3X (14/12/2026, petición del usuario): hasta superar el castillo no se ven ni él ni la escalera que baja a W1.
+  Es suelo, no un decorado cualquiera (`depth: ground` + `opensWith`): `risingLand` lo apunta en el terreno (`OverworldTerrain.rising`)
+  para que el camino sepa que anda sobre él. Un decorado con `closesWith` hace lo contrario: está hasta que ese nodo, de este mundo o de
+  otro (`mundo::nodo`), se abre (`decorGone`). Es la costa entera de W1, que tapa el hueco de la escalera.
 
 **Apertura y revelado**
 - Un nodo se abre por `unlocked`, por los `unlocks` (o `secretUnlocks`) de otro superado, por `needLevels`, por la
@@ -109,10 +115,12 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   la canción al segundo. No suena nada (pedido del usuario). Sin shaders, sin mosaico.
 - Volver de una canción (fin, pausa o game over): el negro se aclara a saltos y la música del mapa entra en fundido.
   No suena `freakyMenu` (`backToOverworld`). Al perder no hay game over del mapa: se vuelve sin más.
-- Primera victoria de un nivel: +500 EXP con su pantalla (ver `gaster-shop.md`).
+- Superar un nivel da EXP, con su pantalla: la de la canción la primera vez y el 20 % las siguientes (ver `gaster-shop.md`).
 - Tuberías (`pipeExit`/`pipeArrival`): saltito, se hunde recortado por la boca (`pipeMouthY`), iris; al llegar sale.
   Estrellas (`starExit`/`starArrival`): gira con la pluma, vuela, fundido a saltos; al llegar baja girando.
 - Salida o warp a un mundo que no existe: aviso y BF vuelve al nodo de antes (`failExit`).
+
+**Inventario, interruptores y tutorial** (14/12/2026): en `cards.md`.
 
 **Menú y reinicio**
 - ESC abre el menú principal (`menuFromMap = true`); Story Mode vuelve al mismo mapa y nodo. No saca de un submundo.
@@ -158,7 +166,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 ## Cómo se prueba
 
 `-overworld <mundo> [-from <mundo> | -warp-from <mundo>] [-shot [-shotat s] [-walk dir] [-warp] [-reveal <nodo>] [-fullmap [-region] [-from-row <fila>]] [-explore]]`,
-`-check-worlds`, `run-world.bat`, `tests/test-world1.bat`. Capturas solo con copias `zz_` si hace falta progreso.
+`-inventory [n]`, `-tutorial [hoja]`, `-check-worlds`, `run-world.bat`, `tests/test-world1.bat`. Capturas solo con copias `zz_` si hace falta progreso.
 Ver `docs/guides/testing.md`.
 
 ## Historial
@@ -169,4 +177,5 @@ reglas avanzadas e iris (13/11), world1 y estrellas/tuberías (14/11), llaves y 
 puentes de SMW que se revelan con el camino y estructuras a los pies de BF (07/12), mapa principal con varias islas,
 pantallas fijas y colores de camino por mundo, fundido de la música entre mundos (13/12),
 puertas cuya pareja es del otro tipo (`arriveFrom`, 13/12),
-terremoto, enredaderas y niveles de puente que salen con su camino, nombre del mundo en el marco (13/12).
+terremoto, enredaderas y niveles de puente que salen con su camino, nombre del mundo en el marco (13/12),
+teclas propias, inventario, interruptores, tutorial y montículo de W3X escondido (14/12).

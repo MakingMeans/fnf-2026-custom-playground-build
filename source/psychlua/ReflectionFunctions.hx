@@ -28,6 +28,7 @@ class ReflectionFunctions
 				LuaUtils.setVarInArray(LuaUtils.getPropertyLoop(split, true, allowMaps), split[split.length-1], allowInstances ? parseInstances(value) : value, allowMaps);
 				return value;
 			}
+			if (variable == 'health' && Std.isOfType(value, Float) && (value : Float) <= 0 && PlayState.instance != null && PlayState.instance.cardSavesLife()) return value;
 			LuaUtils.setVarInArray(LuaUtils.getTargetInstance(), variable, allowInstances ? parseInstances(value) : value, allowMaps);
 			return value;
 		});

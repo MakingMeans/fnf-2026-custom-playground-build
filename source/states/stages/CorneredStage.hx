@@ -445,6 +445,7 @@ class CorneredStage extends DustinStage
 	/** anim.hx: las flechas suben y bajan en ola (20 px) mientras dura; entra y sale en 0.4 s. */
 	function updateWave(elapsed:Float)
 	{
+		if (backend.Cards.on('purple')) return; // la carta morada las deja quietas
 		waveTime += elapsed;
 		waveStrength = waveOn ? Math.min(1, waveStrength + elapsed * 2.5) : Math.max(0, waveStrength - elapsed * 2.5);
 		if (waveStrength <= 0)

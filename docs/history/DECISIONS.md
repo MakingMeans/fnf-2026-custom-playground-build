@@ -15,6 +15,8 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Sin cuenta atrás en ninguna canción; rótulo de canción en su lugar | 14/11/2026 |
 | Atlas: reducirlos solo si se conserva la calidad visual | 17/11/2026 |
 | La música de Touhou sale de sus propios juegos; no descargar música | 05/12/2026 |
+| La música de todos los mundos se vuelve a elegir, y solo de la banda sonora oficial de TH06 a TH16 | 13/12/2026 |
+| Elegidas las 19 (tabla en `docs/OVERWORLD.md`, "Música de Touhou") | 14/12/2026 |
 
 ## Mapa
 
@@ -104,6 +106,16 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | La isla de Bowser de W2X no se ve al principio: al desbloquear el camino hay un pequeño terremoto y sale despacio, con dramatismo | 13/12/2026 |
 | En W12, las lianas moradas y el nivel rojo que va en el puente no se ven mientras su camino no esté abierto | 13/12/2026 |
 | W10 sin los tres niveles que tachó; W3X, con los trazos finos de W1; tres estrellas más en el Lost World, para completar la S de «LOST» | 13/12/2026 |
+| El grafo de los mundos se queda como está | 14/12/2026 |
+| Los interruptores no llevan a una canción, sino a una pantalla con el botón grande delante: se pulsa con el ratón y se dice qué carta se ha ganado | 14/12/2026 |
+| El botón grande y los bloques de la sala son los del Switch Palace de SMW (la hoja que dio él) | 14/12/2026 |
+| El rojo y el azul del botón y de los bloques, los de sus interruptores del mapa: ni el rosa y el lila de la hoja ni el rojo y el azul puros, que se probaron | 14/12/2026 |
+| Las cartas, de póker, entre ocho diseños (póker, dos de casino, coleccionable, power card, de colores, tarot y hanafuda). Amarilla 8, verde 9, roja 10, azul J, naranja Q, morada K, café A y negra JOKER | 14/12/2026 |
+| Cartas: ocho, del color de los interruptores, permanentes. Se lleva una puesta, o dos con la mejora de Gaster; se eligen en el mapa, en un inventario al estilo de Undertale, nunca en medio de una canción. Amarillo: suena Gaster cuando llega un secreto pendiente. Verde: +5 % de vida ganada. Rojo: -5 % de vida perdida. Azul: inmune al veneno y a lo que quita el rival al cantar. Naranja: +20 % de EXP. Morado: las flechas no se mueven. Café: evita el primer ataque mortal. Negro: se pueden pulsar las flechas negras, que si no son imposibles y quitan un 5 % cada una | 14/12/2026 |
+| EXP: cada canción da la suya la primera vez, según su dificultad (500 si no se dice otra), y un 20 % las siguientes | 14/12/2026 |
+| Las teclas de andar, confirmar, cancelar, explorar e inventario del mapa se cambian en Controles | 14/12/2026 |
+| La primera vez en el mapa sale el aviso de Mario's Madness con la superficie de W1 y un tutorial rápido | 14/12/2026 |
+| La escalera y el montículo de W3X no se ven hasta desbloquearse, y mientras tanto W1 se ve entera, sin el corte | 14/12/2026 |
 
 ## Canciones
 
