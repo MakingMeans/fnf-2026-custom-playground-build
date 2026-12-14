@@ -18,7 +18,7 @@ efectos son nuestros y están en un JSON.
 | `assets/base_game/shared/weeks/fp_codes.json` | Semana de las canciones que se desbloquean con código |
 | `assets/videos/gorefield_codes/<código>.mp4` | 23 vídeos del mod (~240 MB) |
 | `assets/shared/music/codes.ogg` | *Flower Viewing Mound ~ Higan Retour* (TH09), en fundido |
-| `tools/ports/gorefield_codes.py` | Copia del mod los archivos y dibuja `mainmenu/menu_codes`; no sobrescribe `codes.json` sin `--force` |
+| `tools/ports/gorefield_codes.py` | Copia del mod los archivos; no sobrescribe `codes.json` sin `--force` |
 
 ## Datos
 

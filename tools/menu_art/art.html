@@ -1,0 +1,138 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Capas de la portada y el menu principal. tools/build_menu_art.py la abre con Edge sin ventana una vez por capa (#capa) y guarda
+     cada captura con fondo transparente. LAYERS da el tamano de cada una; todo sale de semillas fijas: siempre queda igual. -->
+<style>
+@font-face { font-family: Pagella; src: url(../../assets/fonts/P052-BoldItalic.ttf); font-weight: 700; font-style: italic; }
+@font-face { font-family: Pagella; src: url(../../assets/fonts/P052-Bold.ttf); font-weight: 700; }
+* { margin: 0; box-sizing: border-box; } html, body { background: transparent; overflow: hidden; } canvas, svg { display: block; position: absolute; left: 0; top: 0; }
+.glow { position: absolute; left: 0; top: 0; white-space: nowrap; color: #fff; font-family: Pagella; font-weight: 700; }
+</style>
+<body></body>
+<script>
+const LAYERS = {
+  sky: [1280, 2880], hills: [1280, 260], moon: [760, 760], ring: [620, 620], ground: [1280, 170], branch: [1420, 470], petal: [40, 40],
+  kanji0: [200, 190], kanji1: [200, 190], kanji2: [200, 190], kanji3: [200, 190], logo: [460, 90], year: [320, 60], streak: [640, 66], veil: [1280, 720], card: [380, 520], dots: [640, 4], star: [260, 24],
+};
+const name = location.hash.slice(1), [W, H] = LAYERS[name] || [10, 10];
+const lerp = (a, b, k) => a + (b - a) * k;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function cv() { const c = document.createElement('canvas'); c.width = W; c.height = H; document.body.appendChild(c); return c.getContext('2d'); }
+function html(h) { document.body.insertAdjacentHTML('beforeend', h); }
+
+const DRAW = {
+  // el cielo entero: los 720 de abajo son los de la portada; los 2160 de arriba (NightScene.SKY), las estrellas por las que cae la intro
+  sky() {
+    const g = cv(), T = 900, UP = H - 1620; // lo mas alto: espacio profundo
+    const d = g.createLinearGradient(0, 0, 0, UP), q = rng(77); d.addColorStop(0, '#000003'); d.addColorStop(1, '#020208'); g.fillStyle = d; g.fillRect(0, 0, W, UP);
+    for (const [cx, cy, sx, sy, n, c1, c2, o] of [[980, 300, 620, 260, 60, '70,96,190', '112,70,180', 0.05], [240, 690, 560, 210, 60, '128,70,170', '60,90,180', 0.055]])
+      for (let i = 0; i < n; i++) {
+        const x = cx + (q() + q() + q() - 1.5) * sx, y = cy + (q() + q() + q() - 1.5) * sy, z = 70 + q() * 170, k = g.createRadialGradient(x, y, 0, x, y, z), c = q() < 0.6 ? c1 : c2;
+        k.addColorStop(0, `rgba(${c},${o})`); k.addColorStop(1, `rgba(${c},0)`); g.fillStyle = k; g.fillRect(x - z, y - z, z * 2, z * 2);
+      }
+    // una galaxia de canto, arriba a la izquierda
+    g.save(); g.translate(300, 250); g.rotate(0.5); g.scale(1, 0.32);
+    for (const [z, c] of [[150, 'rgba(150,130,230,.2)'], [70, 'rgba(236,200,240,.34)'], [24, 'rgba(255,246,232,.9)']]) { const k = g.createRadialGradient(0, 0, 0, 0, 0, z); k.addColorStop(0, c); k.addColorStop(1, 'rgba(150,130,230,0)'); g.fillStyle = k; g.fillRect(-z, -z, z * 2, z * 2); }
+    for (let i = 0; i < 420; i++) { const a = q() * 2.6, z = 12 + a * 46, h = a * 2 + (i % 2) * Math.PI; g.globalAlpha = (0.15 + q() * 0.5) * (1 - a / 3); g.fillStyle = '#eee4ff'; g.fillRect(Math.cos(h) * z + (q() - 0.5) * 22, Math.sin(h) * z + (q() - 0.5) * 22, 1.2, 3); }
+    g.restore();
+    for (let i = 0; i < 980; i++) { const z = q() < 0.08 ? 2 : 1, y = q() * UP; g.globalAlpha = 0.2 + q() * 0.8; g.fillStyle = q() < 0.2 ? '#c9d8ff' : q() < 0.12 ? '#ffd9c9' : '#fff'; g.fillRect(q() * W, y, z, z); }
+    const shine = (x, y, z, a) => {
+      const k = g.createRadialGradient(x, y, 0, x, y, z); k.addColorStop(0, 'rgba(255,255,255,.95)'); k.addColorStop(0.14, 'rgba(214,200,255,.5)'); k.addColorStop(1, 'rgba(190,170,255,0)');
+      g.globalAlpha = a; g.fillStyle = k; g.fillRect(x - z, y - z, z * 2, z * 2); g.fillStyle = '#fff'; g.globalAlpha *= 0.5; g.fillRect(x - z, y - 0.5, z * 2, 1); g.fillRect(x - 0.5, y - z, 1, z * 2);
+    };
+    for (let i = 0; i < 34; i++) shine(q() * W, q() * UP, 9 + q() * 14, 0.4 + q() * 0.5);
+    g.globalAlpha = 1;
+
+    // y de aqui abajo, la via lactea y el cielo de la portada
+    g.translate(0, UP);
+    const r = rng(3), s = g.createLinearGradient(0, 0, 0, 1620), at = y => (T + y * 720) / 1620;
+    [[0, '#020208'], [0.3, '#06061a'], [at(0), '#0d0b2e'], [at(0.3), '#2a1c5e'], [at(0.55), '#643a86'], [at(0.76), '#b86595'], [at(0.92), '#eba2a8'], [1, '#f7c9b4']].forEach(([p, k]) => s.addColorStop(p, k));
+    g.fillStyle = s; g.fillRect(0, 0, W, 1620);
+    // via lactea: una banda inclinada de polvo y estrellas pequenas
+    g.save(); g.translate(640, 420); g.rotate(-0.42);
+    for (let i = 0; i < 90; i++) {
+      const x = (r() - 0.5) * 1700, y = (r() + r() + r() - 1.5) * 150, q = 60 + r() * 150, k = g.createRadialGradient(x, y, 0, x, y, q), c = r() < 0.6 ? '122,96,190' : '196,110,170';
+      k.addColorStop(0, `rgba(${c},.075)`); k.addColorStop(1, `rgba(${c},0)`); g.fillStyle = k; g.fillRect(x - q, y - q, q * 2, q * 2);
+    }
+    for (let i = 0; i < 1500; i++) { const y = (r() + r() + r() - 1.5) * 190; g.globalAlpha = r() * 0.55; g.fillStyle = '#e9e0ff'; g.fillRect((r() - 0.5) * 1700, y, 1, 1); }
+    g.restore();
+    for (let i = 0; i < 620; i++) { const y = Math.pow(r(), 1.25) * 1420, f = y > T ? 1 - (y - T) / 520 : 1, z = r() < 0.07 ? 2 : 1; g.globalAlpha = (0.2 + r() * 0.8) * Math.max(0, f); g.fillStyle = r() < 0.15 ? '#ffd9c9' : '#fff'; g.fillRect(r() * W, y, z, z); }
+    for (let i = 0; i < 26; i++) { // las grandes, con destello
+      const x = r() * W, y = r() * 860, z = 9 + r() * 13; shine(x, y, z, 0.45 + r() * 0.5);
+    }
+    g.globalAlpha = 1;
+  },
+  // montes con niebla entre medias: de y 460 a 720 en la portada
+  hills() {
+    const g = cv(), top = 460; g.translate(0, -top);
+    [['#8a5396', 506, 40, 11], ['#6a3f86', 545, 48, 23], ['#472c69', 590, 44, 41]].forEach(([k, y, amp, seed], i) => {
+      const q = rng(seed), o = [q() * 9, q() * 9, q() * 9], line = () => { g.beginPath(); g.moveTo(0, 720); for (let x = 0; x <= W; x += 2) g.lineTo(x, y - amp * (Math.sin(x / 210 + o[0]) * 0.6 + Math.sin(x / 93 + o[1]) * 0.28 + Math.sin(x / 31 + o[2]) * 0.07)); g.lineTo(W, 720); };
+      line(); g.fillStyle = k; g.fill();
+      const m = g.createLinearGradient(0, y - 10, 0, y + 110); m.addColorStop(0, 'rgba(255,190,205,0)'); m.addColorStop(1, `rgba(255,190,205,${0.42 - i * 0.12})`);
+      line(); g.fillStyle = m; g.fill();
+    });
+  },
+  moon() {
+    const g = cv(), r = rng(19), h = g.createRadialGradient(380, 380, 180, 380, 380, 378);
+    h.addColorStop(0, 'rgba(255,236,214,.62)'); h.addColorStop(0.35, 'rgba(255,196,214,.24)'); h.addColorStop(1, 'rgba(255,170,210,0)'); g.fillStyle = h; g.fillRect(0, 0, W, H);
+    g.beginPath(); g.arc(380, 380, 236, 0, 7); g.clip();
+    const m = g.createRadialGradient(330, 310, 40, 380, 380, 250); m.addColorStop(0, '#fffdf2'); m.addColorStop(0.65, '#ffeed6'); m.addColorStop(1, '#f7cfc4'); g.fillStyle = m; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#e2aca6'; g.filter = 'blur(8px)';
+    for (let i = 0; i < 34; i++) { const a = r() * 6.3, d = Math.sqrt(r()) * 215; g.globalAlpha = 0.12 + r() * 0.22; g.beginPath(); g.ellipse(380 + Math.cos(a) * d, 380 + Math.sin(a) * d, 10 + r() * 50, 9 + r() * 32, r() * 3, 0, 7); g.fill(); }
+  },
+  ring() {
+    const arrow = 'M0 -34 L30 0 L13 0 L13 30 L-13 30 L-13 0 L-30 0 Z', arrows = [0, 90, 180, 270].map(a => `<path d="${arrow}" transform="rotate(${a}) translate(0 -92)"/>`).join('');
+    html(`<svg width="${W}" height="${H}" viewBox="-310 -310 620 620" style="filter:drop-shadow(0 0 3px #ff5f9c)"><defs><path id="circ" d="M0 -224 A224 224 0 1 1 -0.1 -224"/></defs>
+    <g fill="none" stroke="#ffc0d8" stroke-width="2"><circle r="300" stroke-width="4"/><circle r="288"/><circle r="208" stroke-width="3"/><circle r="150"/><circle r="140" stroke-dasharray="3 9"/>
+    ${[0, 45].map(a => `<rect x="-147" y="-147" width="294" height="294" transform="rotate(${a})"/>`).join('')}${arrows}</g>
+    <text fill="#ffd6e6" font-family="Pagella" font-size="40" letter-spacing="5.2" textLength="1400" lengthAdjust="spacing"><textPath href="#circ" textLength="1396">FRIDAY NIGHT FUNKIN&#8217; &#10022; SING UNTIL THE MOON GOES DOWN &#10022;</textPath></text></svg>`);
+  },
+  ground() {
+    const g = cv(), r = rng(5), top = 550; g.translate(0, -top);
+    const y = x => 640 - 34 * Math.exp(-Math.pow((x - 880) / 360, 2)) + 9 * Math.sin((x + 220) / 120), s = g.createLinearGradient(0, 590, 0, 720); s.addColorStop(0, '#2b1a48'); s.addColorStop(1, '#120a26');
+    g.fillStyle = s; g.beginPath(); g.moveTo(0, 720); for (let x = 0; x <= W; x += 2) g.lineTo(x, y(x)); g.lineTo(W, 720); g.fill();
+    g.strokeStyle = '#2b1a48'; g.lineWidth = 1.6;
+    for (let i = 0; i < 700; i++) { const x = r() * W, l = 5 + r() * 14, b = (r() - 0.5) * 10; g.beginPath(); g.moveTo(x, y(x) + 2); g.quadraticCurveTo(x, y(x) + 2 - l * 0.6, x + b, y(x) + 2 - l); g.stroke(); }
+  },
+  branch() {
+    const g = cv(), r = rng(64), tips = []; g.lineCap = 'round'; g.translate(0, 30); // 30 de mas por arriba, para que al mecerse no se vea el borde
+    (function grow(x, y, a, len, w, depth) {
+      const n = 7; let px = x, py = y;
+      for (let i = 0; i < n; i++) {
+        a += (r() - 0.5) * 0.34; const nx = px + Math.cos(a) * len / n, ny = py + Math.sin(a) * len / n;
+        g.strokeStyle = '#1b0f2c'; g.lineWidth = lerp(w, w * 0.6, i / n); g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke();
+        if (depth > 0 && r() < 0.6) grow(nx, ny, a + (r() < 0.5 ? 1 : -1) * (0.3 + r() * 0.5), len * (0.3 + r() * 0.16), w * 0.5, depth - 1);
+        if (depth < 3 && ny < 185) tips.push([nx, ny]);
+        px = nx; py = ny;
+      }
+      tips.push([px, py], [px, py]);
+    })(1330, 34, Math.PI * 0.965, 820, 24, 3);
+    g.strokeStyle = '#1b0f2c'; g.lineWidth = 25; g.beginPath(); g.moveTo(1326, 35); g.lineTo(1430, 42); g.stroke();
+    const flower = (x, y, s, k) => {
+      g.save(); g.translate(x, y); g.rotate(r() * 6.3); g.fillStyle = k;
+      for (let i = 0; i < 5; i++) { g.rotate(1.2566); g.beginPath(); g.ellipse(0, -s * 0.62, s * 0.42, s * 0.6, 0, 0, 7); g.fill(); }
+      g.fillStyle = '#d4517f'; g.beginPath(); g.arc(0, 0, s * 0.2, 0, 7); g.fill(); g.restore();
+    };
+    ['#e58cb0', '#f3a9c5', '#ffc6da', '#ffdce8'].forEach(k => { for (const [x, y] of tips) if (r() >= 0.5) flower(x + (r() - 0.5) * 38, y + (r() - 0.5) * 30, 4 + r() * 5.5, k); });
+  },
+  petal() {
+    const g = cv(), s = 17; g.translate(20, 20); const k = g.createLinearGradient(0, -s, 0, s); k.addColorStop(0, '#ffe3ee'); k.addColorStop(1, '#ffb2cf'); g.fillStyle = k;
+    g.beginPath(); g.moveTo(0, -s + 5); g.lineTo(3, -s); g.quadraticCurveTo(s * 1.05, -s * 0.3, 0, s); g.quadraticCurveTo(-s * 1.05, -s * 0.3, -3, -s); g.closePath(); g.fill();
+  },
+  // "金曜夜奏": lo que seria "concierto del viernes por la noche"
+  kanji(i) { html(`<div class="glow" style="left:26px;top:22px;font:138px/146px KaiTi;font-weight:400;-webkit-text-stroke:3px #fff;background:linear-gradient(#fff,${['#fff', '#fff1f6', '#ffe1ec', '#ffc2d8'][i]});-webkit-background-clip:text;filter:drop-shadow(0 0 3px #3c1148) drop-shadow(0 2px 9px #b3296e) drop-shadow(0 0 12px rgba(179,41,110,.6))">${'金曜夜奏'[i]}</div>`); },
+  logo() { html(`<div class="glow" style="left:22px;top:14px;font-size:44px;font-style:italic;text-shadow:0 0 8px #3a0f4a,0 0 14px #3a0f4a,0 2px 10px #3a0f4a">Friday Night Funkin&rsquo;</div>`); },
+  year() { html(`<div class="glow" style="left:22px;top:10px;font-size:27px;color:#ffd6e4;letter-spacing:1px;text-shadow:0 0 8px #3a0f4a,0 0 12px #3a0f4a,0 2px 8px #3a0f4a">~ Playground 2026</div>`); },
+  streak() { html(`<div class="glow" style="left:26px;top:8px;width:588px;height:50px;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(214,34,98,.92) 16%,rgba(214,34,98,.6) 55%,transparent)"></div>`); },
+  veil() { html(`<div class="glow" style="width:1280px;height:720px;background:linear-gradient(90deg,rgba(14,6,38,.9) 12%,rgba(14,6,38,.62) 36%,rgba(14,6,38,.12) 62%,rgba(14,6,38,.22))"></div>`); },
+  card() { html(`<div class="glow" style="left:25px;top:25px;width:330px;height:470px;background:linear-gradient(#fff6fa,#ffdde9);border:3px double #b92560;box-shadow:0 0 0 7px rgba(255,240,246,.92),0 8px 18px rgba(0,0,0,.55)"></div><div class="glow" style="left:95px;top:59px;width:190px;height:190px;border-radius:50%;background:radial-gradient(#fff,#ffc4d8);box-shadow:0 0 0 3px #b92560"></div>`); },
+  // estrella fugaz: la cabeza a la izquierda
+  star() {
+    const g = cv(), t = g.createLinearGradient(14, 0, 256, 0); t.addColorStop(0, 'rgba(255,255,255,.95)'); t.addColorStop(0.3, 'rgba(226,206,255,.45)'); t.addColorStop(1, 'rgba(226,206,255,0)');
+    g.fillStyle = t; g.beginPath(); g.moveTo(12, 10); g.lineTo(256, 12); g.lineTo(12, 14); g.fill();
+    const k = g.createRadialGradient(13, 12, 0, 13, 12, 12); k.addColorStop(0, '#fff'); k.addColorStop(0.2, 'rgba(255,240,255,.6)'); k.addColorStop(1, 'rgba(255,220,255,0)'); g.fillStyle = k; g.fillRect(0, 0, 26, 24);
+  },
+  dots() { const g = cv(); g.fillStyle = '#fff'; for (let x = 0; x < W; x += 5) g.fillRect(x, 1, 2, 2); },
+};
+Promise.all([document.fonts.load('italic 700 40px Pagella', 'A'), document.fonts.load('700 40px Pagella', 'A')]).then(() => { const k = name.match(/^kanji(\d)$/); k ? DRAW.kanji(+k[1]) : DRAW[name](); document.title = 'ok'; });
+</script>

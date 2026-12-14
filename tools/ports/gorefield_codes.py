@@ -3,7 +3,7 @@ boton "codes" del menu principal.
 
 Uso:  python tools/ports/gorefield_codes.py [carpeta del mod] [--force]
       (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/field/mods/gorefield)
-Necesita Pillow. Solo lee la carpeta del mod (no la toca).
+Solo lee la carpeta del mod (no la toca).
 
 En el mod los codigos estan dentro del menu de historia (data/states/gorefield/StoryMenuScreen.hx, "CODES MENU" y
 "CODES LIST"): un panel que sale por la izquierda con su pestana CODES, un cuadro donde se escribe, el boton ENTER,
@@ -28,9 +28,6 @@ Escribe:
       secret_song (secretsong), show_paper, hide_paper, vine_boom, confirm y cancel (menu/confirmMenu, cancelMenu)
   assets/fonts/gorefield-pixelart.ttf (fonts/pixelart.ttf), assets/fonts/gorefield-papercuts.ttf (papercuts-2.ttf)
       (Harbinger_Caps.otf ya la copio tools/ports/gorefield.py)
-  assets/base_game/shared/images/mainmenu/menu_codes.png/.xml
-      el boton del menu principal ("codes idle" / "codes selected"), dibujado aqui con papercuts-2 imitando a los de
-      Psych (letras negras con borde blanco; elegido: blancas, borde negro y sombra, mas grandes)
   assets/videos/gorefield_codes/<codigo>.mp4
       los videos de los codigos de broma del mod (CodesFunctions.meme), con el nombre del codigo (~240 MB)
   assets/base_game/shared/data/codes.json      los codigos (SOLO si no existe: lo edita el usuario; --force lo rehace)
@@ -40,11 +37,8 @@ Es idempotente.
 """
 import json
 import os
-import random
 import shutil
 import sys
-
-from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 args = list(sys.argv[1:])
@@ -188,91 +182,6 @@ def write_json(path, value, only_if_missing):
     written.append(path)
 
 
-# ------------------------------------------------------------------ boton del menu principal
-def render_word(text, font, fill, stroke, stroke_width, shadow, seed):
-    """Una palabra con cada letra un poco girada y movida (el temblor de los botones de Psych)."""
-    rng = random.Random(seed)
-    pad = stroke_width * 2 + 12
-    letters = []
-    for ch in text:
-        l, t, r, b = font.getbbox(ch, stroke_width=stroke_width)
-        w, h = r - l + pad * 2, b - t + pad * 2
-        img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-        d = ImageDraw.Draw(img)
-        d.text((pad - l, pad - t), ch, font=font, fill=fill, stroke_width=stroke_width, stroke_fill=stroke)
-        img = img.rotate(rng.uniform(-4, 4), resample=Image.BICUBIC, expand=True)
-        letters.append((img, rng.randint(-3, 3), font.getlength(ch)))
-    spacing = stroke_width * 1.3  # que el borde de una letra no tape a la de al lado
-    width = int(sum(adv + spacing for _, _, adv in letters) + pad * 4)
-    height = max(img.height for img, _, _ in letters) + 16
-    word = Image.new('RGBA', (width, height), (0, 0, 0, 0))
-    x = pad
-    for img, dy, adv in letters:
-        word.alpha_composite(img, (int(x - (img.width - adv) / 2) + pad // 2, max(0, 6 + dy)))
-        x += adv + spacing
-    if shadow:
-        # sombra negra desplazada debajo, como la de los botones elegidos de Psych
-        alpha = word.split()[3]
-        shade = Image.new('RGBA', word.size, (0, 0, 0, 255))
-        shade.putalpha(alpha)
-        canvas = Image.new('RGBA', (word.width + shadow[0], word.height + shadow[1]), (0, 0, 0, 0))
-        canvas.alpha_composite(shade, shadow)
-        canvas.alpha_composite(word, (0, 0))
-        word = canvas
-    return word.crop(word.getbbox())
-
-
-def build_menu_button():
-    font_path = os.path.join(MOD, 'fonts', 'papercuts-2.ttf')
-    # contorno blanco grueso, como los otros botones del menu de Psych (con 7 px desentonaba)
-    idle_font = ImageFont.truetype(font_path, 116)
-    sel_font = ImageFont.truetype(font_path, 132)
-    idle = [render_word('CODES', idle_font, (0, 0, 0, 255), (255, 255, 255, 255), 14, None, 10 + i) for i in range(3)]
-    sel = [render_word('CODES', sel_font, (255, 255, 255, 255), (0, 0, 0, 255), 9, (6, 9), 20 + i) for i in range(3)]
-
-    # todos los fotogramas de una animacion con el mismo tamano (frameWidth/frameHeight)
-    def pad_all(frames):
-        w = max(f.width for f in frames)
-        h = max(f.height for f in frames)
-        res = []
-        for f in frames:
-            c = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-            c.alpha_composite(f, ((w - f.width) // 2, (h - f.height) // 2))
-            res.append(c)
-        return res
-
-    idle = pad_all(idle)
-    sel = pad_all(sel)
-    sheet_w = max(idle[0].width, sel[0].width) + 2
-    sheet_h = sum(f.height + 1 for f in sel + idle) + 1
-    sheet = Image.new('RGBA', (sheet_w, sheet_h), (0, 0, 0, 0))
-    entries = []
-    y = 1
-    for i, f in enumerate(sel):
-        sheet.alpha_composite(f, (1, y))
-        entries.append(('codes selected%04d' % i, 1, y, f.width, f.height))
-        y += f.height + 1
-    for i, f in enumerate(idle):
-        sheet.alpha_composite(f, (1, y))
-        # como los de Psych: 9 fotogramas de idle, cada dibujo 3 veces
-        for k in range(3):
-            entries.append(('codes idle%04d' % (i * 3 + k), 1, y, f.width, f.height))
-        y += f.height + 1
-    entries.sort(key=lambda e: (0 if 'idle' in e[0] else 1, e[0]))
-    png = out('images/mainmenu/menu_codes.png')
-    os.makedirs(os.path.dirname(png), exist_ok=True)
-    sheet.save(png)
-    xml = ['<?xml version="1.0" encoding="utf-8"?>', '<TextureAtlas imagePath="menu_codes.png">',
-           '\t<!-- tools/ports/gorefield_codes.py (fuente papercuts-2 de Gorefield) -->']
-    for name, x, y, w, h in entries:
-        xml.append('\t<SubTexture name="%s" x="%d" y="%d" width="%d" height="%d"/>' % (name, x, y, w, h))
-    xml.append('</TextureAtlas>')
-    path = out('images/mainmenu/menu_codes.xml')
-    with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('\n'.join(xml) + '\n')
-    written.extend([png, path])
-
-
 def main():
     if not os.path.isdir(MOD):
         sys.exit('No existe la carpeta del mod: %s' % MOD)
@@ -281,7 +190,6 @@ def main():
     copy_xml('images/menus/storymenu/enter.xml', out(IMG + 'enter.xml'), 'enter.png')
     for src, name in FONT_COPIES:
         copy(src, os.path.join(FONTS, name))
-    build_menu_button()
     for code, source in MEME_VIDEOS:
         dst = os.path.join(VIDEOS, video_name(code) + '.mp4')
         src = os.path.join(MOD, 'videos', source + '.mp4')

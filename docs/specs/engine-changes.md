@@ -14,8 +14,9 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `states/PlayState.hx` | Stages vanilla → stages portadas; sin cuenta atrás (rótulo SongCard); fin de canción → overworld; EXP; llaves; scripts de la carpeta del chart; efectos de las cartas (`cards.md`) | `secretHint()`, `drainHealth()`, `cardSavesLife()`, `songCard`, `pauseMenuFactory`, `storyDifficulty = 0`; usa `OverworldState.songSecret/songKeys/fromOverworld` |
 | `substates/GameOverSubstate.hx` | Game over propio por escenario, sonidos `''` = ninguno, BACK vuelve al mapa | `static custom:GameOverCustom`, `exitToMenu()`, `startDeathLoop()`, `isEnding` (lectura pública) |
 | `substates/PauseSubState.hx` | "Options" y "Exit to menu" extraídos a estáticos; salir vuelve al mapa | `static openOptions()`, `static exitToMenu()` |
-| `states/TitleState.hx` | Campo `offset` en el JSON del título; tiempo continuo con bucles de música | `TitleData.offset` |
-| `states/MainMenuState.hx` | Opciones `codes` y `extras`; Story Mode = overworld; asegura `freakyMenu` | `static ensureMenuMusic(fadeIn)` |
+| `states/TitleState.hx` | Reescrito: intro y portada propias (`title-and-menu.md`). Fuera los easter eggs de Psych y `gfDanceTitle.json` | `static initialized`, `closedState`, `startAt` |
+| `states/MainMenuState.hx` | Reescrito: menú propio con visiones (`title-and-menu.md`); opciones `codes` y `extras`; Story Mode = overworld; asegura `freakyMenu` | `static ensureMenuMusic(fadeIn)`, `ensureMusic(key, fadeIn)` |
+| `states/AchievementsMenuState.hx` | Reescrito: lista y carta (`title-and-menu.md`); los datos siguen siendo los de `backend/Achievements.hx` | `resetSelected()` |
 | `states/FreeplayState.hx` | Oculta canciones cerradas; sonidos y salida de Mario's Madness | usa `OverworldData.lockedSongs()`, `CodesState.lockedCodeSongs()` |
 | `states/StoryMenuState.hx` | `OverworldState.fromOverworld = false` al entrar | — |
 | `states/LoadingState.hx` | `loaded++` protegido con mutex | `loadedLock` (privado) |
@@ -121,8 +122,7 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 ### Audio
 - `Main` llama a `backend.MusicLoops.init()`: las músicas con intro (Touhou) vuelven a su punto de bucle
   (`music/loops.json`), no al principio.
-- `TitleState`: `Conductor.songPosition` cuenta de corrido aunque la música vuelva al punto de bucle (`loopedTime`) y
-  resta `TitleData.offset` (ms hasta el primer pulso; `gfDanceTitle.json` lo usa con el `freakyMenu` de Touhou).
+- `TitleState` no usa `Conductor`: la intro se cuenta con el tiempo de la música (`NightScene.beatAt`, el compás de `freakyMenu`).
 
 ### Scripts Lua/HScript
 - `FunkinLua`: `songLength = 0` si no hay `FlxG.sound.music`.
@@ -131,9 +131,10 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 
 ### Otros
 - `Main.hx`: arranques directos (`-overworld [mundo] [-from|-warp-from <mundo>] [-shot]`, `-overworld-editor [mundo]`,
-  `-song <c> [-botplay] [-test]`, `-danmaku <jefe>`, `-extras`; solo debug: `-check-worlds`, `-playtest`, `-mainmenu`,
+  `-song <c> [-botplay] [-test]`, `-danmaku <jefe>`, `-extras`; solo debug: `-check-worlds`, `-playtest`, `-title`, `-mainmenu`, `-achievements`, `-options`,
   `-codes [-codes-try X]`, `-freeplay`, `-gaster-shop <t> [-forget]`, `-test-key`, `-dm-*`). Todos pasan por
   `initDirectLaunch()` (carga `ClientPrefs`, idioma, pantalla completa y `-mute`), que antes solo hacía `TitleState`.
+- `ClientPrefs.loadPrefs()`: con `-mute`, además de callar el sonido, el juego no se pausa al no tener la ventana delante.
 - `Character`: con atlas de Animate, si `symbolDictionary` tiene el nombre exacto se pide con `\` final (flxanimate
   buscaba por prefijo: `1` cogía `1idle`).
 - `Paths`: no repite claves en `localTrackedAssets` (en editores con miles de sprites crecía sin parar).

@@ -6,7 +6,6 @@ Uso:  python tools/build_danmaku.py
 
 Escribe:
   assets/shared/images/danmaku/sprites.png/.xml   balas, objetos, BF (efectos), jefes, enemigos, iconos del HUD
-  assets/base_game/shared/images/mainmenu/menu_extras.png/.xml   boton del menu principal
   assets/shared/sounds/danmaku/*.ogg              efectos sintetizados de reserva (solo si faltan: los de verdad salen
                                                   de Touhou 10 con tools/ports/touhou_sfx.py)
 y lo copia a las builds que existan (para probar sin recompilar lo que no sea un atlas nuevo).
@@ -16,7 +15,6 @@ El marco, los fondos del campo y de las cartas, las gemas y las fuentes salen de
 """
 import math
 import os
-import random
 import shutil
 import subprocess
 import sys
@@ -24,7 +22,7 @@ import tempfile
 import wave
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import danmaku_pixel  # noqa: E402  (jefes y enemigos antiguos con el estilo de ToD)
@@ -379,82 +377,6 @@ def pack(names, width=512):
     return sheet, '\n'.join(xml) + '\n'
 
 
-# ------------------------------------------------------------------------------------------------- boton EXTRAS
-def render_word(text, font, fill, stroke, stroke_width, shadow, seed):
-    """Igual que el boton CODES (tools/ports/gorefield_codes.py): letras sueltas algo torcidas."""
-    rng = random.Random(seed)
-    pad = stroke_width * 2 + 12
-    letters = []
-    for ch in text:
-        l, t, r, b = font.getbbox(ch, stroke_width=stroke_width)
-        w, h = r - l + pad * 2, b - t + pad * 2
-        img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-        d = ImageDraw.Draw(img)
-        d.text((pad - l, pad - t), ch, font=font, fill=fill, stroke_width=stroke_width, stroke_fill=stroke)
-        img = img.rotate(rng.uniform(-4, 4), resample=Image.BICUBIC, expand=True)
-        letters.append((img, rng.randint(-3, 3), font.getlength(ch)))
-    spacing = stroke_width * 1.3
-    width = int(sum(adv + spacing for _, _, adv in letters) + pad * 4)
-    height = max(img.height for img, _, _ in letters) + 16
-    word = Image.new('RGBA', (width, height), (0, 0, 0, 0))
-    x = pad
-    for img, dy, adv in letters:
-        word.alpha_composite(img, (int(x - (img.width - adv) / 2) + pad // 2, max(0, 6 + dy)))
-        x += adv + spacing
-    if shadow:
-        alpha = word.split()[3]
-        shade = Image.new('RGBA', word.size, (0, 0, 0, 255))
-        shade.putalpha(alpha)
-        c = Image.new('RGBA', (word.width + shadow[0], word.height + shadow[1]), (0, 0, 0, 0))
-        c.alpha_composite(shade, shadow)
-        c.alpha_composite(word, (0, 0))
-        word = c
-    return word.crop(word.getbbox())
-
-
-def build_menu_button(written):
-    font_path = os.path.join(ROOT, 'assets', 'fonts', 'gorefield-papercuts.ttf')
-    idle_font = ImageFont.truetype(font_path, 116)
-    sel_font = ImageFont.truetype(font_path, 132)
-    idle = [render_word('EXTRAS', idle_font, (0, 0, 0, 255), (255, 255, 255, 255), 14, None, 30 + i) for i in range(3)]
-    sel = [render_word('EXTRAS', sel_font, (255, 255, 255, 255), (0, 0, 0, 255), 9, (6, 9), 40 + i) for i in range(3)]
-
-    def pad_all(fr):
-        w = max(f.width for f in fr)
-        h = max(f.height for f in fr)
-        res = []
-        for f in fr:
-            c = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-            c.alpha_composite(f, ((w - f.width) // 2, (h - f.height) // 2))
-            res.append(c)
-        return res
-
-    idle, sel = pad_all(idle), pad_all(sel)
-    sheet = Image.new('RGBA', (max(idle[0].width, sel[0].width) + 2, sum(f.height + 1 for f in sel + idle) + 1))
-    entries = []
-    y = 1
-    for i, f in enumerate(sel):
-        sheet.alpha_composite(f, (1, y))
-        entries.append(('extras selected%04d' % i, 1, y, f.width, f.height))
-        y += f.height + 1
-    for i, f in enumerate(idle):
-        sheet.alpha_composite(f, (1, y))
-        for k in range(3):
-            entries.append(('extras idle%04d' % (i * 3 + k), 1, y, f.width, f.height))
-        y += f.height + 1
-    entries.sort(key=lambda e: (0 if 'idle' in e[0] else 1, e[0]))
-    png = os.path.join(BASE, 'images', 'mainmenu', 'menu_extras.png')
-    sheet.save(png)
-    xml = ['<?xml version="1.0" encoding="utf-8"?>', '<TextureAtlas imagePath="menu_extras.png">',
-           '\t<!-- tools/build_danmaku.py (fuente papercuts, como el boton CODES) -->']
-    for name, x, y, w, h in entries:
-        xml.append('\t<SubTexture name="%s" x="%d" y="%d" width="%d" height="%d"/>' % (name, x, y, w, h))
-    xml.append('</TextureAtlas>')
-    with open(png[:-4] + '.xml', 'w', encoding='utf-8', newline='\n') as f:
-        f.write('\n'.join(xml) + '\n')
-    written += [png, png[:-4] + '.xml']
-
-
 # ------------------------------------------------------------------------------------------------- sonidos
 RATE = 44100
 
@@ -557,7 +479,6 @@ def main():
     written += [os.path.join(out_dir, 'sprites.png'), os.path.join(out_dir, 'sprites.xml')]
     print('atlas: %d fotogramas, %dx%d' % (len(frames), sheet.width, sheet.height))
 
-    build_menu_button(written)
     build_sounds(written)
 
     for build in BUILDS:

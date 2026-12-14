@@ -258,6 +258,7 @@ que documenta thtk). Todas son de ZUN:
 - *UFO Romance in the Night Sky* (Touhou 12, *Undefined Fantastic Object*): Lost World.
 - *Awakening of the Earth Spirits* (Touhou 11, *Subterranean Animism*): título y menús.
 - *Flower Viewing Mound ~ Higan Retour* (Touhou 9, *Phantasmagoria of Flower View*): pantalla de códigos.
+- *The Sky Where Cherry Blossoms Flutter Down* (Touhou 16, *Hidden Star in Four Seasons*): opciones.
 
 Temas de jefe del minijuego danmaku de los castillos (mismo método):
 
@@ -312,3 +313,10 @@ enemigos son los de Touhou Tales of Danmaku (abajo).
   `confirmMenu`, `cancelMenu`, y las fuentes `pixelart.ttf` y `papercuts-2.ttf`. La lógica está rehecha a partir de su
   `StoryMenuScreen.hx` (Lunar Cleint, EstoyAburridow y el equipo de Gorefield). Garfield es de Jim Davis.
 
+## Intro, menú principal y logros (14/12/2026)
+
+- **Estilo**: inspirado en las portadas y los menús de *Touhou Project*, de ZUN (Team Shanghai Alice). El arte es nuestro: lo dibuja
+  `tools/build_menu_art.py`.
+- **Letra**: P052, la versión libre de Palatino de URW++ (`ArtifexSoftware/urw-base35-fonts`, AGPL con excepción para documentos). Los cuatro kanjis
+  del título van ya dibujados, con KaiTi.
+- **Visiones del menú**: capturas de este mismo juego; las canciones y los mapas que salen en ellas están acreditados arriba.

@@ -968,6 +968,7 @@ Las eligió el usuario; salen de sus propios juegos (Touhou 6 a 16, en `Document
 | *UFO Romance in the Night Sky* (TH12, n.º 14) | `music/overworld/worldl.ogg` | Lost World |
 | *Awakening of the Earth Spirits* (TH11, n.º 1) | `music/freakyMenu.ogg` | Título y menús (sustituye a la de FNF) |
 | *Flower Viewing Mound ~ Higan Retour* (TH09, n.º 1) | `music/codes.ogg` | Pantalla de códigos |
+| *The Sky Where Cherry Blossoms Flutter Down* (TH16, n.º 1) | `music/options.ogg` | Opciones |
 
 Cómo: la música de los juegos está en `thbgm.dat` (PCM crudo); dónde empieza cada pista, su intro y su largo vienen en
 `thbgm.fmt`, dentro del `.dat` del juego, cifrado (`tools/ports/thdat.py` lee los formatos PBG3, PBG4, PBGZ y THA1, como
@@ -975,9 +976,8 @@ thtk). En TH06, cada pista es un wav suelto y su bucle está en un `.pos` de `th
 
 Cada pista es intro + bucle: `music/loops.json` guarda el punto de bucle (ms) y `backend/MusicLoops.hx` se lo pone
 a la música que suene (`loopTime`), así vuelve ahí y no al principio, como en el juego. Vale para cualquier música
-(basta añadir su clave al JSON). La pantalla del título va a 77 BPM (la mitad de los 154 del tema: a 154 el baile de
-GF no cabe en un pulso) con `"offset": 318` (ms hasta el primer pulso) en `images/gfDanceTitle.json`, y cuenta el
-tiempo de corrido al volver al bucle. Los generadores de mapas ya no copian la música de Mario's Madness encima.
+(basta añadir su clave al JSON). La intro y la portada van al compás del tema: 154 golpes por minuto desde el
+milisegundo 0 (`NightScene.BEAT`). Los generadores de mapas ya no copian la música de Mario's Madness encima.
 
 ## Niveles de prueba de 3 segundos
 
@@ -1045,7 +1045,7 @@ de la derecha enseña las teclas que haya configuradas.
   y ataques. Las balas se describen con emisores (`ring`, `spiral`, `fan`, `rain`, `rise`, `sides`, `lanes`,
   `stopaim`); los campos que faltan toman su valor por defecto (`DanmakuData.num/str/flag`).
 - Arte: `tools/build_danmaku.py` (Pillow y numpy). Genera el atlas `images/danmaku/sprites` (balas, objetos, BF,
-  enemigos y los jefes) y el botón `mainmenu/menu_extras`.
+  enemigos y los jefes).
 - Fondos e interfaz: diseño de **Touhou Tales of Danmaku** (ver abajo), con `python tools/ports/tales_of_danmaku.py`.
 
 **Interfaz de Tales of Danmaku** (pedida el 05/12/2026). Diseño tomado de

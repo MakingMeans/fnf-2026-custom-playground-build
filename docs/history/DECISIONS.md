@@ -144,3 +144,10 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Hitbox de BF como la de ToD, en dibujo y en funcionamiento (radio 1 contra el radio de cada bala), en vez del choque por píxeles; y con deathbomb | 06/12/2026 |
 | En el danmaku vuelven el BF del mapa trepando y sus micrófonos de siempre (ni el BF de estilo ToD ni las propuestas B/C/D); la hitbox de ToD se queda, centrada exactamente en BF | 06/12/2026 |
 | Códigos con botón en el menú principal; efectos nuestros en un JSON | 05/12/2026 |
+| Intro, menú principal y logros propios, no los de Psych. La pantalla de opciones se queda igual, con su propia música de Touhou | 14/12/2026 |
+| De las cuatro maquetas, la de Touhou, sin BF, GF, altavoces ni notas pixel | 14/12/2026 |
+| La intro, más larga; la primera vez no se puede saltar y después sí | 14/12/2026 |
+| La intro, sincronizada con la música. Textos: dos letreros de créditos (Funkin' Crew y ZUN) y dos de la leyenda de la luna (elegidos entre cuatro propuestas) | 14/12/2026 |
+| En la intro, los letreros por líneas (no palabra por palabra), los kanjis rápidos y a ritmo, y la cámara desde más arriba, cayendo cada vez más rápido | 14/12/2026 |
+| Fuera las imágenes del menú de Psych | 14/12/2026 |
+| En el menú, donde estaban BF y GF, vistas previas de cada opción que van cambiando, con los bordes casi transparentes, como visiones | 14/12/2026 |

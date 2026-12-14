@@ -6,13 +6,13 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 ## Cómo se leen los argumentos
 
 - `Main.hx` lee `Sys.args()` y elige **un solo** arranque directo, en este orden (el primero que encaje gana):
-  `-check-worlds` > `-playtest` > `-mainmenu` > `-codes` > `-freeplay` > `-gaster-shop` > `-danmaku`/`-extras`
+  `-check-worlds` > `-playtest` > `-mainmenu` > `-title` > `-achievements` > `-options` > `-switch-room` > `-codes` > `-freeplay` > `-gaster-shop` > `-danmaku`/`-extras`
   > `-overworld-editor` > `-song` > `-overworld`. Sin ninguno: `TitleState` (arranque normal).
-- Los seis primeros están dentro de `#if debug`: en release se ignoran.
+- Los diez primeros están dentro de `#if debug`: en release se ignoran.
 - **Con `-mute`, `-shot`, `-check-worlds` o `-playtest` no se escribe nada en la partida** (14/12/2026): `TestSave.isolate()` trabaja sobre una copia en
-  memoria. Lo que digan las tablas en "Partida" vale solo sin ninguno de ellos.
+  memoria, y `ClientPrefs.saveSettings` no reescribe `controls_v3.sol` (los controles). Lo que digan las tablas en "Partida" vale solo sin ninguno de ellos.
 - Todo arranque directo llama a `Main.initDirectLaunch()`: carga las opciones del usuario (`ClientPrefs.loadPrefs`),
-  idioma, pantalla completa y aplica `-mute`. **`-mute` no hace nada en un arranque normal** (al título).
+  idioma, pantalla completa y aplica `-mute` (`ClientPrefs.loadPrefs`): sin sonido y sin pausarse aunque la ventana no esté delante.
 - Columna "Partida": si escribe en `funkin.sol` (la partida del usuario). "Normal" = lo que haría jugando a mano.
 
 ## Arranque directo
@@ -29,6 +29,10 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-danmaku <j> -dm-map <mundo> <nodo>` | Como si se entrara desde ese castillo: al ganar, su canción (`fromOverworld = false`, no cuenta para el mapa). | debug y release | No |
 | `-extras` | Menú EXTRAS (`ExtrasState`). | debug y release | Normal si se juega desde ahí (récords) |
 | `-mainmenu` | Menú principal directo (música del menú a volumen 0, `autoPause` off). | solo debug | No por sí mismo |
+| `-title` | La intro y la portada, como al abrir el juego. `-intro-at <s>`: empieza en ese segundo. `-intro-seen`: como si ya se hubiera visto (se puede saltar; solo con `-mute`). | solo debug | Apunta `introSeen` al acabar (no con `-mute`) |
+| `-achievements` | Los logros directamente. | solo debug | Solo si se borra uno (no con `-mute`) |
+| `-options` | Las opciones directamente. | solo debug | Guarda las opciones, como al entrar a mano (no con `-mute`) |
+| `-title`/`-mainmenu`/`-achievements`/`-options` con `-press "accept@3,back@8"` | A esos segundos la acción llega a los controles (`Main.menuPresses`, `Controls.testPresses`; sin teclas simuladas). Vale de una pantalla a otra. | solo debug | — |
 | `-codes` | Pantalla de códigos de Gorefield (`CodesState`). | solo debug | Normal si se escribe un código a mano |
 | `-codes -codes-try <código>` | Escribe ese código solo, en `dryRun`: no da EXP, llaves ni desbloquea canciones. | solo debug | No |
 | `-freeplay` | Freeplay directo, empieza en la última canción y escribe `freeplay_songs.txt` junto al exe. | solo debug | No |

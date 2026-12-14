@@ -22,7 +22,7 @@ empieza la canción del castillo.
 | `assets/shared/images/danmaku/` | `sprites` (atlas: BF, jefes y enemigos antiguos propios con el estilo de ToD; balas, disparos, objetos y enemigos de ToD), `frame`, `fields/`, `spells/`, `spell_vignette`, `gems/`, `effects/` (carga, golpe y explosión del jefe) |
 | `assets/shared/music/danmaku/<id>.ogg` | Temas de jefe de Touhou (bucle en `music/loops.json`) |
 | `assets/shared/sounds/danmaku/` | Efectos de Touhou 10; los de los menús (`menu_pause/move/select`, `gameover`) y `boss_charge`, de ToD |
-| `tools/build_danmaku.py` | Atlas `danmaku/sprites` (balas, objetos y enemigos desde `art/tales_of_danmaku/`) y botón `mainmenu/menu_extras` |
+| `tools/build_danmaku.py` | Atlas `danmaku/sprites` (balas, objetos y enemigos desde `art/tales_of_danmaku/`) |
 | `tools/danmaku_pixel.py` | Pixel art propio con el estilo de ToD: los 8 jefes (40x40), los enemigos antiguos (32x32), BF de espaldas (32x32) y su micrófono |
 | `tools/ports/tales_of_danmaku.py` | Marco, fondos de campo y de cartas, viñeta, gemas, fuentes y sonidos de menú (ToD, MIT) |
 | `tools/ports/touhou_sfx.py`, `touhou_music.py` | Sonidos y música de los juegos del usuario |

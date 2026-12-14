@@ -17,7 +17,8 @@ pendientes. Leer solo lo que pida la tarea.
 | Las cartas, el inventario, los interruptores o el tutorial del mapa | `specs/cards.md` |
 | El minijuego danmaku o Extras | `specs/danmaku.md` |
 | La pantalla de códigos | `specs/codes.md` |
-| Menús, flujo entre pantallas, Freeplay, música y bucles | `specs/menus-and-flow.md` |
+| La intro, la portada, el menú principal o los logros | `specs/title-and-menu.md` |
+| Flujo entre pantallas, Freeplay, opciones, música y bucles | `specs/menus-and-flow.md` |
 | Saber qué canciones hay hechas, sus secretos y en qué nodo están | `CANCIONES.md` |
 | Portar o arreglar una canción | `specs/songs.md` → `SONG_PORTS.md` (sección de la canción) |
 | Tocar PlayState, pausa, game over, controles u otro archivo original de Psych | `specs/engine-changes.md` |
@@ -35,7 +36,7 @@ docs/
   specs/               una spec por funcionalidad (plantilla: specs/_TEMPLATE.md)
     overworld-map.md   overworld-data.md   overworld-editor.md   worlds.md   world-graph.md
     gaster-shop.md     cards.md            danmaku.md            codes.md
-    menus-and-flow.md  songs.md            engine-changes.md
+    title-and-menu.md  menus-and-flow.md   songs.md              engine-changes.md
   guides/
     testing.md         arranques de depuración, scripts de prueba, reglas de las pruebas
     tools.md           scripts de tools/ (generadores de mapas, ports, música)

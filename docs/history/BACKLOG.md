@@ -17,6 +17,10 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - Del editor, de tandas antiguas: rectángulo de selección, arrastrar grupos, SHIFT en modo L, L como interruptor, ESC
   con cambios sin guardar. Del juego: iris, R dos veces, música.
 
+- Intro, menú principal y logros (14/12/2026): vistos en capturas. Lo que más conviene mirar a mano:
+  - la intro a ritmo con la música: está medida (10 a 25 ms), pero nadie la ha oído;
+  - el ratón en el menú (pasar por encima, pulsar y la rueda), que no se puede probar sin simularlo;
+  - lo que decidí yo: qué visiones salen en cada opción y el orden del menú. La de Mods enseña seis mods inventados, porque no hay ninguno instalado.
 - Cartas, inventario, interruptores, tutorial y EXP (14/12/2026): vistos en capturas y probados con el bot. Lo que más conviene mirar a mano:
   - pulsar un botón con el ratón, equipar la carta y notar su efecto en una canción del mapa; cambiar las teclas en Controles → OVERWORLD;
   - el tutorial, que le saldrá una vez la próxima vez que entre al mapa;

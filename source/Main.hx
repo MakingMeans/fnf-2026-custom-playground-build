@@ -206,15 +206,53 @@ class Main extends Sprite
 			};
 		}
 		else
-		// -mainmenu: abre el menu principal directamente (para capturarlo)
+		// -mainmenu [-press "accion@s,accion@s"]: abre el menu principal directamente (para capturarlo)
 		if (launchArgs.contains('-mainmenu'))
 		{
 			firstState = function():flixel.FlxState
 			{
 				initDirectLaunch();
+				menuPresses();
 				FlxG.autoPause = false;
 				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
 				return new states.MainMenuState();
+			};
+		}
+		else
+		// -title [-intro-at <s>] [-intro-seen] [-press ...]: la portada, con la intro desde ese segundo (y como si ya se hubiera visto)
+		if (launchArgs.contains('-title'))
+		{
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				menuPresses();
+				var from:Int = launchArgs.indexOf('-intro-at');
+				if (from > -1 && from + 1 < launchArgs.length) states.TitleState.startAt = Std.parseFloat(launchArgs[from + 1]);
+				if (isTestRun() && launchArgs.contains('-intro-seen')) FlxG.save.data.introSeen = true; // en la copia de las pruebas
+				return new states.TitleState();
+			};
+		}
+		else
+		// -achievements [-press ...]: los logros
+		if (launchArgs.contains('-achievements'))
+		{
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				menuPresses();
+				return new states.AchievementsMenuState();
+			};
+		}
+		else
+		// -options [-press ...]: abre las opciones directamente
+		if (launchArgs.contains('-options'))
+		{
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				menuPresses();
+				FlxG.autoPause = false;
+				return new options.OptionsState();
 			};
 		}
 		else
@@ -459,6 +497,29 @@ class Main extends Sprite
 	}
 
 	#if debug
+	/**
+	 * -press "accion@s,accion@s" en los arranques a un menu: a los s segundos, esa accion llega a los controles como una tecla de
+	 * verdad (Controls.testPresses; no se simula ninguna). Vale de una pantalla a otra. En el mapa lo lleva OverworldState.
+	 */
+	static function menuPresses()
+	{
+		var at:Int = Sys.args().indexOf('-press');
+		if (at < 0 || at + 1 >= Sys.args().length) return;
+		var presses:Array<{time:Float, action:String}> = [];
+		for (press in Sys.args()[at + 1].split(','))
+		{
+			var bits:Array<String> = press.split('@');
+			presses.push({time: Std.parseFloat(bits[1]), action: bits[0]});
+		}
+		var time:Float = 0;
+		FlxG.signals.preUpdate.add(function()
+		{
+			time += FlxG.elapsed;
+			Controls.testPresses = [for (press in presses) if (time >= press.time) press.action];
+			presses = presses.filter(press -> time < press.time);
+		});
+	}
+
 	static function snapshots(times:Array<String>)
 	{
 		var clock:Float = 0;
@@ -480,8 +541,7 @@ class Main extends Sprite
 		ClientPrefs.loadPrefs();
 		Language.reloadPhrases();
 		if (FlxG.save.data != null && FlxG.save.data.fullscreen) FlxG.fullscreen = FlxG.save.data.fullscreen;
-		// -mute: sin sonido en esta partida (pruebas automaticas mientras el usuario duerme); no se guarda en la partida
-		if (Sys.args().contains('-mute')) FlxG.sound.muted = true;
+		if (isTestRun()) FlxG.mouse.visible = false; // como al pasar por la portada: que el cursor no salga en las capturas
 	}
 
 	static function resetSpriteCache(sprite:Sprite):Void {

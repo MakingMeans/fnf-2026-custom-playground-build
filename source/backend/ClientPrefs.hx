@@ -198,6 +198,7 @@ class ClientPrefs {
 		#if ACHIEVEMENTS_ALLOWED Achievements.save(); #end
 		FlxG.save.flush();
 
+		if (Main.isTestRun()) return; // las pruebas tampoco tocan los controles (FlxG.save ya es una copia: TestSave)
 		//Placing this in a separate save so that it can be manually deleted without removing your Score and stuff
 		var save:FlxSave = new FlxSave();
 		save.bind('controls_v3', CoolUtil.getSavePath());
@@ -249,6 +250,14 @@ class ClientPrefs {
 			FlxG.sound.volume = FlxG.save.data.volume;
 		if (FlxG.save.data.mute != null)
 			FlxG.sound.muted = FlxG.save.data.mute;
+
+		// -mute (pruebas automaticas mientras el usuario duerme): sin sonido, sin guardarlo en la partida. Tampoco se pausa por no
+		// tener la ventana delante: si no, la prueba se queda parada en la carga
+		if (Sys.args().contains('-mute'))
+		{
+			FlxG.sound.muted = true;
+			FlxG.autoPause = false;
+		}
 
 		#if DISCORD_ALLOWED DiscordClient.check(); #end
 

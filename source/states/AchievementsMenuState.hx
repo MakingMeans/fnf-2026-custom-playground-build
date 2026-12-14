@@ -1,133 +1,122 @@
 package states;
 
-import flixel.FlxObject;
+import flixel.group.FlxGroup;
+import flixel.math.FlxRect;
+import flixel.text.FlxText.FlxTextAlign;
 import flixel.util.FlxSort;
-import objects.Bar;
+import objects.NightScene;
+import objects.NightText;
 
 #if ACHIEVEMENTS_ALLOWED
+private typedef Entry =
+{
+	name:String,
+	displayName:String,
+	description:String,
+	curProgress:Float,
+	maxProgress:Float,
+	decProgress:Int,
+	unlocked:Bool,
+	ID:Int,
+	mod:String
+}
+
+/**
+ * Los logros, como el registro de cartas de un Touhou (14/12/2026): la lista numerada a la izquierda y, a la derecha, la carta del
+ * elegido. Misma noche que el menu principal (NightScene), y se entra y se sale sin fundido. RESET borra el elegido.
+ */
 class AchievementsMenuState extends MusicBeatState
 {
+	static inline var LIST_X:Float = 62;
+	static inline var LIST_Y:Float = 138;
+	static inline var STEP:Float = 62;
+	/** Lo ancho de la lista, y cuantas filas caben sin desplazarla. */
+	static inline var WIDTH:Float = 560;
+	static inline var ROWS:Int = 9;
+	/** Centro de la carta. */
+	static inline var CARD_X:Float = NightScene.MOON_X + NightScene.ASIDE;
+	static inline var CARD_Y:Float = 336;
+
 	public var curSelected:Int = 0;
+	public var options:Array<Entry> = [];
 
-	public var options:Array<Dynamic> = [];
-	public var grpOptions:FlxSpriteGroup;
-	public var nameText:FlxText;
-	public var descText:FlxText;
-	public var progressTxt:FlxText;
-	public var progressBar:Bar;
+	var streak:FlxSprite;
+	var title:NightText;
+	var count:NightText;
+	var list:FlxGroup;
+	var rows:Array<Array<FlxSprite>> = []; // numero, nombre, puntos y estado de cada fila
+	var glow:Array<Float> = [];
+	var card:FlxSprite;
+	var picture:FlxSprite;
+	var nameText:NightText;
+	var descText:NightText;
+	var barBack:FlxSprite;
+	var barFill:FlxSprite;
+	var progressText:NightText;
 
-	var camFollow:FlxObject;
-
-	var MAX_PER_ROW:Int = 4;
+	var arrived:Float = 0;
+	var leaving:Float = -1;
+	var gone:Bool = false;
+	var scroll:Float = 0;
+	var turned:Float = 0; // la carta se da la vuelta al cambiar: 0 a 1
 
 	override function create()
 	{
-		Paths.clearStoredMemory();
-		Paths.clearUnusedMemory();
+		MainMenuState.ensureMenuMusic(true);
+		if (!FlxTransitionableState.skipNextTransOut) NightScene.snapToMenu();
+		super.create();
+		persistentUpdate = persistentDraw = true;
 
 		#if DISCORD_ALLOWED
 		DiscordClient.changePresence("Achievements Menu", null);
 		#end
 
-		// prepare achievement list
 		for (achievement => data in Achievements.achievements)
 		{
 			var unlocked:Bool = Achievements.isUnlocked(achievement);
-			if(data.hidden != true || unlocked)
-				options.push(makeAchievement(achievement, data, unlocked, data.mod));
+			if (data.hidden != true || unlocked) options.push(makeAchievement(achievement, data, unlocked, data.mod));
 		}
+		options.sort((a, b) -> FlxSort.byValues(FlxSort.ASCENDING, a.ID, b.ID));
 
-		camFollow = new FlxObject(0, 0, 1, 1);
-		add(camFollow);
-
-		var menuBG:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuBGBlue'));
-		menuBG.antialiasing = ClientPrefs.data.antialiasing;
-		menuBG.setGraphicSize(Std.int(menuBG.width * 1.1));
-		menuBG.updateHitbox();
-		menuBG.screenCenter();
-		menuBG.scrollFactor.set();
-		add(menuBG);
-
-		grpOptions = new FlxSpriteGroup();
-		grpOptions.scrollFactor.x = 0;
-
-		options.sort(sortByID);
-		for (option in options)
+		add(new NightScene(true, true));
+		add(title = new NightText(LIST_X, 44, 'Achievement Record', 46, NightText.BOLD_ITALIC, FlxColor.WHITE, 0xFF7A1E58));
+		add(count = new NightText(LIST_X, 62, '', 28, NightText.BOLD_ITALIC, 0xFFFFD6E4, NightText.SHADE, 2, WIDTH, RIGHT));
+		add(streak = sprite('streak'));
+		add(list = new FlxGroup());
+		for (i in 0...options.length)
 		{
-			var hasAntialias:Bool = ClientPrefs.data.antialiasing;
-			var graphic = null;
-			if(option.unlocked)
-			{
-				#if MODS_ALLOWED Mods.currentModDirectory = option.mod; #end
-				var image:String = 'achievements/' + option.name;
-				if(Paths.fileExists('images/$image-pixel.png', IMAGE))
-				{
-					graphic = Paths.image('$image-pixel');
-					hasAntialias = false;
-				}
-				else graphic = Paths.image(image);
-
-				if(graphic == null) graphic = Paths.image('unknownMod');
-			}
-			else graphic = Paths.image('achievements/lockedachievement');
-
-			var spr:FlxSprite = new FlxSprite(0, Math.floor(grpOptions.members.length / MAX_PER_ROW) * 180).loadGraphic(graphic);
-			spr.scrollFactor.x = 0;
-			spr.screenCenter(X);
-			spr.x += 180 * ((grpOptions.members.length % MAX_PER_ROW) - MAX_PER_ROW/2) + spr.width / 2 + 15;
-			spr.ID = grpOptions.members.length;
-			spr.antialiasing = hasAntialias;
-			grpOptions.add(spr);
+			rows.push(makeRow(i));
+			glow.push(i == curSelected ? 1 : 0);
 		}
-		#if MODS_ALLOWED Mods.loadTopMod(); #end
 
-		var box:FlxSprite = new FlxSprite(0, -30).makeGraphic(1, 1, FlxColor.BLACK);
-		box.scale.set(grpOptions.width + 60, grpOptions.height + 60);
-		box.updateHitbox();
-		box.alpha = 0.6;
-		box.scrollFactor.x = 0;
-		box.screenCenter(X);
-		add(box);
-		add(grpOptions);
+		add(card = sprite('card'));
+		add(picture = new FlxSprite());
+		add(nameText = cardText(27, NightText.BOLD, 0xFF6A1440));
+		add(descText = cardText(21, NightText.ITALIC, 0xFF7A3054));
+		add(barBack = new FlxSprite().makeGraphic(230, 10, 0xFFE3B3C8));
+		add(barFill = new FlxSprite().makeGraphic(230, 10, 0xFFB92560));
+		add(progressText = cardText(20, NightText.BOLD, 0xFFB92560));
 
-		var box:FlxSprite = new FlxSprite(0, 570).makeGraphic(1, 1, FlxColor.BLACK);
-		box.scale.set(FlxG.width, FlxG.height - box.y);
-		box.updateHitbox();
-		box.alpha = 0.6;
-		box.scrollFactor.set();
-		add(box);
-		
-		nameText = new FlxText(50, box.y + 10, FlxG.width - 100, "", 32);
-		nameText.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER);
-		nameText.scrollFactor.set();
-
-		descText = new FlxText(50, nameText.y + 38, FlxG.width - 100, "", 24);
-		descText.setFormat(Paths.font("vcr.ttf"), 24, FlxColor.WHITE, CENTER);
-		descText.scrollFactor.set();
-
-		progressBar = new Bar(0, descText.y + 52);
-		progressBar.screenCenter(X);
-		progressBar.scrollFactor.set();
-		progressBar.enabled = false;
-		
-		progressTxt = new FlxText(50, progressBar.y - 6, FlxG.width - 100, "", 32);
-		progressTxt.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		progressTxt.scrollFactor.set();
-		progressTxt.borderSize = 2;
-
-		add(progressBar);
-		add(progressTxt);
-		add(descText);
-		add(nameText);
-		
-		_changeSelection();
-		super.create();
-		
-		FlxG.camera.follow(camFollow, null, 0.15);
-		FlxG.camera.scroll.y = -FlxG.height;
+		refreshCount();
+		refreshCard();
+		scroll = targetScroll();
+		streak.y = rowY(curSelected) - 15;
+		place(0);
 	}
 
-	function makeAchievement(achievement:String, data:Achievement, unlocked:Bool, mod:String = null)
+	function sprite(name:String):FlxSprite
+	{
+		var spr:FlxSprite = new FlxSprite().loadGraphic(Paths.image('nightmenu/$name'));
+		spr.antialiasing = ClientPrefs.data.antialiasing;
+		spr.moves = false;
+		return spr;
+	}
+
+	/** Letra sobre la carta: oscura y sin resplandor. */
+	function cardText(size:Int, style:String, color:FlxColor):NightText
+		return new NightText(0, 0, '', size, style, color, FlxColor.WHITE, 0, 286, CENTER);
+
+	function makeAchievement(achievement:String, data:Achievement, unlocked:Bool, mod:String = null):Entry
 	{
 		return {
 			name: achievement,
@@ -142,216 +131,241 @@ class AchievementsMenuState extends MusicBeatState
 		};
 	}
 
-	public static function sortByID(Obj1:Dynamic, Obj2:Dynamic):Int
-		return FlxSort.byValues(FlxSort.ASCENDING, Obj1.ID, Obj2.ID);
-
-	var goingBack:Bool = false;
-	override function update(elapsed:Float) {
-		if(!goingBack && options.length > 1)
-		{
-			var add:Int = 0;
-			if (controls.UI_LEFT_P) add = -1;
-			else if (controls.UI_RIGHT_P) add = 1;
-
-			if(add != 0)
-			{
-				var oldRow:Int = Math.floor(curSelected / MAX_PER_ROW);
-				var rowSize:Int = Std.int(Math.min(MAX_PER_ROW, options.length - oldRow * MAX_PER_ROW));
-				
-				curSelected += add;
-				var curRow:Int = Math.floor(curSelected / MAX_PER_ROW);
-				if(curSelected >= options.length) curRow++;
-
-				if(curRow != oldRow)
-				{
-					if(curRow < oldRow) curSelected += rowSize;
-					else curSelected = curSelected -= rowSize;
-				}
-				_changeSelection();
-			}
-
-			if(options.length > MAX_PER_ROW)
-			{
-				var add:Int = 0;
-				if (controls.UI_UP_P) add = -1;
-				else if (controls.UI_DOWN_P) add = 1;
-
-				if(add != 0)
-				{
-					var diff:Int = curSelected - (Math.floor(curSelected / MAX_PER_ROW) * MAX_PER_ROW);
-					curSelected += add * MAX_PER_ROW;
-					//trace('Before correction: $curSelected');
-					if(curSelected < 0)
-					{
-						curSelected += Math.ceil(options.length / MAX_PER_ROW) * MAX_PER_ROW;
-						if(curSelected >= options.length) curSelected -= MAX_PER_ROW;
-						//trace('Pass 1: $curSelected');
-					}
-					if(curSelected >= options.length)
-					{
-						curSelected = diff;
-						//trace('Pass 2: $curSelected');
-					}
-
-					_changeSelection();
-				}
-			}
-			
-			if(controls.RESET && (options[curSelected].unlocked || options[curSelected].curProgress > 0))
-			{
-				openSubState(new ResetAchievementSubstate());
-			}
-		}
-
-		if (controls.BACK) {
-			FlxG.sound.play(Paths.sound('cancelMenu'));
-			MusicBeatState.switchState(new MainMenuState());
-			goingBack = true;
-		}
-		super.update(elapsed);
+	function makeRow(i:Int):Array<FlxSprite>
+	{
+		var option:Entry = options[i];
+		var number:NightText = new NightText(0, 0, 'No.' + StringTools.lpad('${i + 1}', '0', 2), 22, NightText.ITALIC, 0xFFCDB9E2);
+		var name:NightText = new NightText(0, 0, option.displayName, 28, NightText.BOLD, option.unlocked ? FlxColor.WHITE : 0xFFCDB9E2);
+		var state:NightText = new NightText(0, 0, option.unlocked ? 'Obtained' : '-   -   -', 22, NightText.ITALIC, option.unlocked ? 0xFFFFA9C8 : 0xFFB09ACB);
+		var dots:FlxSprite = sprite('dots'); // los puntos rellenan el hueco entre el nombre y el estado
+		dots.clipRect = new FlxRect(0, 0, Math.max(0, Math.floor((WIDTH - 78 - name.width - state.width - 26) / 5) * 5), 4);
+		var row:Array<FlxSprite> = [number, name, dots, state];
+		for (spr in row) list.add(spr);
+		return row;
 	}
 
-	public var barTween:FlxTween = null;
-	function _changeSelection()
+	inline function rowY(i:Int):Float
+		return LIST_Y + (i - scroll) * STEP;
+
+	/** Con mas logros de los que caben, la lista se desplaza para dejar a la vista el siguiente al elegido. */
+	function targetScroll():Float
+		return FlxMath.bound(curSelected - (ROWS - 2), 0, Math.max(0, options.length - ROWS));
+
+	function refreshCount()
+		count.text = '${options.filter(o -> o.unlocked).length} / ${options.length}';
+
+	function refreshCard()
 	{
-		FlxG.sound.play(Paths.sound('scrollMenu'));
-		var hasProgress = options[curSelected].maxProgress > 0;
-		nameText.text = options[curSelected].displayName;
-		descText.text = options[curSelected].description;
-		progressTxt.visible = progressBar.visible = hasProgress;
+		var option:Entry = options[curSelected];
+		turned = 0;
 
-		if(barTween != null) barTween.cancel();
-
-		if(hasProgress)
+		var graphic = null;
+		var smooth:Bool = ClientPrefs.data.antialiasing;
+		if (option.unlocked)
 		{
-			var val1:Float = options[curSelected].curProgress;
-			var val2:Float = options[curSelected].maxProgress;
-			progressTxt.text = CoolUtil.floorDecimal(val1, options[curSelected].decProgress) + ' / ' + CoolUtil.floorDecimal(val2, options[curSelected].decProgress);
-
-			barTween = FlxTween.tween(progressBar, {percent: (val1 / val2) * 100}, 0.5, {ease: FlxEase.quadOut,
-				onComplete: function(twn:FlxTween) progressBar.updateBar(),
-				onUpdate: function(twn:FlxTween) progressBar.updateBar()
-			});
+			#if MODS_ALLOWED Mods.currentModDirectory = option.mod; #end
+			var image:String = 'achievements/${option.name}';
+			if (Paths.fileExists('images/$image-pixel.png', IMAGE))
+			{
+				graphic = Paths.image('$image-pixel');
+				smooth = false;
+			}
+			else graphic = Paths.image(image);
+			if (graphic == null) graphic = Paths.image('unknownMod');
+			#if MODS_ALLOWED Mods.loadTopMod(); #end
 		}
-		else progressBar.percent = 0;
+		else graphic = Paths.image('achievements/lockedachievement');
+		picture.loadGraphic(graphic);
+		picture.antialiasing = smooth;
 
-		var maxRows = Math.floor(grpOptions.members.length / MAX_PER_ROW);
-		if(maxRows > 0)
-		{
-			var camY:Float = FlxG.height / 2 + (Math.floor(curSelected / MAX_PER_ROW) / maxRows) * Math.max(0, grpOptions.height - FlxG.height / 2 - 50) - 100;
-			camFollow.setPosition(0, camY);
-		}
-		else camFollow.setPosition(0, grpOptions.members[curSelected].getGraphicMidpoint().y - 100);
-
-		grpOptions.forEach(function(spr:FlxSprite) {
-			spr.alpha = 0.6;
-			if(spr.ID == curSelected) spr.alpha = 1;
-		});
-	}
-}
-
-class ResetAchievementSubstate extends MusicBeatSubstate
-{
-	var onYes:Bool = false;
-	var yesText:Alphabet;
-	var noText:Alphabet;
-
-	public function new()
-	{
-		super();
-
-		var bg:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
-		bg.alpha = 0;
-		bg.scrollFactor.set();
-		add(bg);
-		FlxTween.tween(bg, {alpha: 0.6}, 0.4, {ease: FlxEase.quartInOut});
-
-		var text:Alphabet = new Alphabet(0, 180, Language.getPhrase('reset_achievement', 'Reset Achievement:'), true);
-		text.screenCenter(X);
-		text.scrollFactor.set();
-		add(text);
-		
-		var state:AchievementsMenuState = cast FlxG.state;
-		var text:FlxText = new FlxText(50, text.y + 90, FlxG.width - 100, state.options[state.curSelected].displayName, 40);
-		text.setFormat(Paths.font("vcr.ttf"), 40, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		text.scrollFactor.set();
-		text.borderSize = 2;
-		add(text);
-		
-		yesText = new Alphabet(0, text.y + 120, Language.getPhrase('Yes'), true);
-		yesText.screenCenter(X);
-		yesText.x -= 200;
-		yesText.scrollFactor.set();
-		for(letter in yesText.letters) letter.color = FlxColor.RED;
-		add(yesText);
-		noText = new Alphabet(0, text.y + 120, Language.getPhrase('No'), true);
-		noText.screenCenter(X);
-		noText.x += 200;
-		noText.scrollFactor.set();
-		add(noText);
-		updateOptions();
+		nameText.text = option.displayName;
+		descText.text = option.description;
+		var progress:Bool = option.maxProgress > 0;
+		barBack.visible = barFill.visible = progressText.visible = progress;
+		if (progress) progressText.text = CoolUtil.floorDecimal(option.curProgress, option.decProgress) + ' / ' + CoolUtil.floorDecimal(option.maxProgress, option.decProgress);
 	}
 
 	override function update(elapsed:Float)
 	{
-		if(controls.BACK)
+		if (leaving < 0 && subState == null)
 		{
-			close();
-			FlxG.sound.play(Paths.sound('cancelMenu'));
-			return;
-		}
-
-		super.update(elapsed);
-
-		if(controls.UI_LEFT_P || controls.UI_RIGHT_P) {
-			onYes = !onYes;
-			updateOptions();
-		}
-
-		if(controls.ACCEPT)
-		{
-			if(onYes)
+			var add:Int = (controls.UI_DOWN_P ? 1 : 0) - (controls.UI_UP_P ? 1 : 0);
+			if (FlxG.mouse.wheel != 0) add = FlxG.mouse.wheel > 0 ? -1 : 1;
+			if (add != 0 && options.length > 1)
 			{
-				var state:AchievementsMenuState = cast FlxG.state;
-				var option:Dynamic = state.options[state.curSelected];
-
-				Achievements.variables.remove(option.name);
-				Achievements.achievementsUnlocked.remove(option.name);
-				option.unlocked = false;
-				option.curProgress = 0;
-				option.name = state.nameText.text = '???';
-				if(option.maxProgress > 0) state.progressTxt.text = '0 / ' + option.maxProgress;
-				state.grpOptions.members[state.curSelected].loadGraphic(Paths.image('achievements/lockedachievement'));
-				state.grpOptions.members[state.curSelected].antialiasing = ClientPrefs.data.antialiasing;
-
-				if(state.progressBar.visible)
-				{
-					if(state.barTween != null) state.barTween.cancel();
-					state.barTween = FlxTween.tween(state.progressBar, {percent: 0}, 0.5, {ease: FlxEase.quadOut,
-						onComplete: function(twn:FlxTween) state.progressBar.updateBar(),
-						onUpdate: function(twn:FlxTween) state.progressBar.updateBar()
-					});
-				}
-				Achievements.save();
-				FlxG.save.flush();
-
-				FlxG.sound.play(Paths.sound('cancelMenu'));
+				curSelected = FlxMath.wrap(curSelected + add, 0, options.length - 1);
+				FlxG.sound.play(Paths.sound('scrollMenu'));
+				refreshCard();
 			}
+			if (controls.RESET && (options[curSelected].unlocked || options[curSelected].curProgress > 0)) openSubState(new ResetAchievementSubstate(this));
+			else if (controls.BACK)
+			{
+				FlxG.sound.play(Paths.sound('cancelMenu'));
+				NightScene.gust = 0.5;
+				leaving = 0;
+			}
+		}
+
+		arrived = Math.min(1, arrived + elapsed * 1.5);
+		turned = Math.min(1, turned + elapsed * 4.5);
+		scroll = FlxMath.lerp(targetScroll(), scroll, Math.exp(-elapsed * 14));
+		if (leaving >= 0)
+		{
+			leaving += elapsed;
+			if (leaving > 0.4 && !gone)
+			{
+				gone = true;
+				FlxTransitionableState.skipNextTransIn = true;
+				FlxTransitionableState.skipNextTransOut = true;
+				MusicBeatState.switchState(new MainMenuState());
+			}
+		}
+		place(elapsed);
+		super.update(elapsed);
+	}
+
+	/** La lista entra y sale por la izquierda y la carta por la derecha. */
+	function place(elapsed:Float)
+	{
+		var out:Float = leaving < 0 ? 0 : FlxEase.cubeIn(Math.min(1, leaving / 0.36));
+		var here:Float = FlxEase.quartOut(arrived) * (1 - out);
+		title.x = LIST_X - 120 * (1 - here);
+		count.x = LIST_X - 120 * (1 - here);
+		title.alpha = count.alpha = here;
+
+		for (i => row in rows)
+		{
+			glow[i] = FlxMath.lerp(i == curSelected ? 1 : 0, glow[i], Math.exp(-elapsed * 16));
+			var y:Float = rowY(i), place:Float = i - scroll;
+			var late:Float = FlxEase.quartOut(FlxMath.bound(arrived * 1.6 - FlxMath.bound(place, 0, ROWS) * 0.06, 0, 1)) * (1 - out);
+			// las que se salen de la ventana se desvanecen
+			var alpha:Float = late * FlxMath.bound(1 + place, 0, 1) * FlxMath.bound(ROWS - place, 0, 1) * (0.78 + 0.22 * glow[i]);
+			var x:Float = LIST_X - 120 * (1 - late) + glow[i] * 10;
+			row[0].setPosition(x, y + 6);
+			row[1].setPosition(x + 78, y);
+			row[2].setPosition(x + 78 + row[1].width + 12, y + 24);
+			row[3].setPosition(x + WIDTH - row[3].width, y + 6);
+			for (spr in row)
+			{
+				spr.visible = alpha > 0.01;
+				spr.alpha = alpha;
+			}
+			row[2].alpha = alpha * 0.4;
+		}
+		streak.setPosition(LIST_X - 46 - 200 * (1 - here), FlxMath.lerp(rowY(curSelected) - 15, streak.y, Math.exp(-elapsed * 18)));
+		streak.alpha = here * 0.9;
+
+		// la carta gira sobre si misma: todo lo suyo va centrado, asi que basta con estrechar cada cosa
+		var turn:Float = Math.max(0.04, FlxEase.quartOut(turned));
+		var x:Float = CARD_X + 260 * (1 - here), y:Float = CARD_Y + Math.sin(FlxG.game.ticks / 1100) * 4;
+		center(card, x, y, turn);
+		center(picture, x, y - 106, turn * 0.88);
+		picture.scale.y = 0.88;
+		nameText.setPosition(x - nameText.width / 2, y + 18);
+		descText.setPosition(x - descText.width / 2, y + 26 + nameText.height);
+		center(barBack, x, y + 192, turn);
+		center(barFill, x, y + 192, turn);
+		progressText.setPosition(x - progressText.width / 2, y + 158);
+		nameText.scale.x = descText.scale.x = progressText.scale.x = turn;
+		for (spr in [card, picture, nameText, descText, progressText, barBack, barFill]) spr.alpha = here;
+
+		var option:Entry = options[curSelected];
+		var done:Float = option.maxProgress > 0 ? FlxMath.bound(option.curProgress / option.maxProgress, 0, 1) : 0;
+		barFill.scale.x = turn * done;
+		barFill.x = barBack.x - barBack.width * turn * (1 - done) / 2;
+	}
+
+	function center(spr:FlxSprite, x:Float, y:Float, turn:Float)
+	{
+		spr.setPosition(x - spr.frameWidth / 2, y - spr.frameHeight / 2);
+		spr.scale.x = turn;
+	}
+
+	/** Borra el logro elegido (ResetAchievementSubstate). */
+	public function resetSelected()
+	{
+		var option:Entry = options[curSelected];
+		Achievements.variables.remove(option.name);
+		Achievements.achievementsUnlocked.remove(option.name);
+		option.unlocked = false;
+		option.curProgress = 0;
+		option.displayName = '???';
+		Achievements.save();
+		FlxG.save.flush();
+
+		for (spr in rows[curSelected])
+		{
+			list.remove(spr, true);
+			spr.destroy();
+		}
+		rows[curSelected] = makeRow(curSelected);
+		refreshCount();
+		refreshCard();
+		place(0);
+	}
+}
+
+/** "Erase this record?" sobre la pantalla de logros. */
+class ResetAchievementSubstate extends MusicBeatSubstate
+{
+	var onYes:Bool = false;
+	var answers:Array<NightText> = [];
+	var parent:AchievementsMenuState;
+
+	public function new(parent:AchievementsMenuState)
+	{
+		super();
+		this.parent = parent;
+
+		var shade:FlxSprite = new FlxSprite().makeGraphic(1, 1, 0xFF0E0626);
+		shade.scale.set(FlxG.width, FlxG.height);
+		shade.updateHitbox();
+		shade.alpha = 0;
+		add(shade);
+		FlxTween.tween(shade, {alpha: 0.82}, 0.3, {ease: FlxEase.quartOut});
+
+		add(new NightText(0, 226, Language.getPhrase('reset_achievement', 'Erase this record?'), 46, NightText.BOLD_ITALIC, FlxColor.WHITE, 0xFF7A1E58, 2, FlxG.width, CENTER));
+		add(new NightText(0, 304, parent.options[parent.curSelected].displayName, 30, NightText.BOLD, 0xFFFFD6E4, NightText.SHADE, 2, FlxG.width, CENTER));
+		for (i => answer in ['Yes', 'No'])
+		{
+			var text:NightText = new NightText(0, 400, Language.getPhrase(answer), 44, NightText.BOLD, FlxColor.WHITE, 0xFFFF5F98);
+			text.x = FlxG.width / 2 + (i == 0 ? -120 : 120) - text.width / 2;
+			answers.push(text);
+			add(text);
+		}
+		refresh();
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		if (controls.BACK)
+		{
+			FlxG.sound.play(Paths.sound('cancelMenu'));
 			close();
-			return;
+		}
+		else if (controls.UI_LEFT_P || controls.UI_RIGHT_P)
+		{
+			onYes = !onYes;
+			FlxG.sound.play(Paths.sound('scrollMenu'));
+			refresh();
+		}
+		else if (controls.ACCEPT)
+		{
+			if (onYes) parent.resetSelected();
+			FlxG.sound.play(Paths.sound('cancelMenu'));
+			close();
 		}
 	}
 
-	function updateOptions() {
-		var scales:Array<Float> = [0.75, 1];
-		var alphas:Array<Float> = [0.6, 1.25];
-		var confirmInt:Int = onYes ? 1 : 0;
-
-		yesText.alpha = alphas[confirmInt];
-		yesText.scale.set(scales[confirmInt], scales[confirmInt]);
-		noText.alpha = alphas[1 - confirmInt];
-		noText.scale.set(scales[1 - confirmInt], scales[1 - confirmInt]);
-		FlxG.sound.play(Paths.sound('scrollMenu'));
+	function refresh()
+	{
+		for (i => text in answers)
+		{
+			var on:Bool = (i == 0) == onYes;
+			text.alpha = on ? 1 : 0.45;
+			text.scale.set(on ? 1 : 0.82, on ? 1 : 0.82);
+		}
 	}
 }
 #end

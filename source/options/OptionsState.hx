@@ -19,6 +19,18 @@ class OptionsState extends MusicBeatState
 	public static var menuBG:FlxSprite;
 	public static var onPlayState:Bool = false;
 
+	/**
+	 * Las opciones tienen su musica (14/12/2026), se llegue desde el menu o desde la pausa. Al salir, cada pantalla pone la suya:
+	 * el menu principal con ensureMenuMusic y la cancion al empezar de nuevo.
+	 */
+	public static function ensureMusic()
+	{
+		MainMenuState.ensureMusic('options', true);
+		// por si la muestra de "Pause Music: None" la habia callado
+		var fade:FlxTween = FlxG.sound.music.fadeTween;
+		if (fade == null || !fade.active) FlxG.sound.music.volume = 0.7;
+	}
+
 	function openSelectedSubstate(label:String) {
 		switch(label)
 		{
@@ -44,6 +56,8 @@ class OptionsState extends MusicBeatState
 
 	override function create()
 	{
+		ensureMusic();
+
 		#if DISCORD_ALLOWED
 		DiscordClient.changePresence("Options Menu", null);
 		#end
@@ -102,6 +116,7 @@ class OptionsState extends MusicBeatState
 			{
 				StageData.loadDirectory(PlayState.SONG);
 				LoadingState.loadAndSwitchState(new PlayState());
+				if (FlxG.sound.music.fadeTween != null) FlxG.sound.music.fadeTween.cancel();
 				FlxG.sound.music.volume = 0;
 			}
 			else MusicBeatState.switchState(new MainMenuState());

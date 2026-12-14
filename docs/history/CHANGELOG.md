@@ -93,14 +93,20 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 13/12/2026 | `9f935e9` | Teoría del grafo (`specs/world-graph.md`) y `tools/world_graph.py`, que la comprueba. Con él salieron seis puertas que dejaban pasar a un sitio cerrado (tres salidas a pie y tres tuberías o estrellas): las puertas de llegada ya no están abiertas de inicio. `2_CONEXIONES.png` dice desde dónde se abre cada unión |
 | 13/12/2026 | `9f935e9` | Un camino que sale hacia abajo ya no tapa la base de lo que tiene encima (interruptores de W2 y W10, castillo de W7: `roadKey`). W10, con tres niveles menos; W3X, con los trazos de W1; tres estrellas más en la S de «LOST» |
 | 13/12/2026 | `9f935e9` | Ningún castillo lleva jefe de danmaku; los ocho se guardan y siguen en EXTRAS |
-| 14/12/2026 | | Cartas, una por interruptor (`specs/cards.md`): cada uno lleva a una sala con su botón enorme, que se pulsa con el ratón y da la carta para siempre. Inventario al estilo de Undertale en el mapa (I), con una carta puesta, o dos con la mejora de Gaster |
-| 14/12/2026 | | La sala de los interruptores, con los dibujos del Switch Palace de SMW: botón, bloques rayados y huecos que se llenan de bloques «!» al pulsar |
-| 14/12/2026 | | Las cartas son una baraja de póker: 8, 9, 10, J, Q, K, A y JOKER, con su poder de figura y de palo, y dorso rojo. El botón y los bloques rojos y azules de la sala, con el rojo y el azul de sus interruptores del mapa |
-| 14/12/2026 | | Arreglado: la tecla del inventario lo abría y lo cerraba en el mismo fotograma. Prueba nueva: `-shot -press` pulsa acciones en el mapa |
-| 14/12/2026 | | Los efectos de las ocho cartas en las canciones abiertas desde el mapa, y flechas negras (tipo de nota `Black Note`), que ninguna canción lleva todavía |
-| 14/12/2026 | | Teclas propias del mapa en Controles → OVERWORLD (`ow_*`): andar, confirmar, cancelar, explorar e inventario |
-| 14/12/2026 | | Tutorial al entrar por primera vez al mapa, en el cuadro de bienvenida de Mario's Madness con la pradera de W1 |
-| 14/12/2026 | | EXP por canción (`overworld_songs.json`, 500 si no se dice otra) y un 20 % al repetirla. Gaster vende la segunda ranura de cartas (3000 EXP) |
-| 14/12/2026 | | El montículo de W3X y su escalera no se ven hasta superar el castillo: salen con un terremoto. Mientras tanto, la costa de W1 está entera (`closesWith`) |
-| 14/12/2026 | | Música nueva en los 19 mundos, una por mundo, de TH06 a TH16 (tabla en `OVERWORLD.md`). `touhou_music.py` y `thdat.py` leen también TH06, TH12 y TH14-TH16; fuera `star_world.ogg` y las de los mapas de Mario's Madness |
-| 14/12/2026 | | Las pruebas trabajan con una copia de la partida en memoria y no escriben nada (`TestSave`). `-nobot`, `-blast`, `-card`, `-snap` y más arranques de prueba (`guides/testing.md`) |
+| 14/12/2026 | `7f5cb52` | Cartas, una por interruptor (`specs/cards.md`): cada uno lleva a una sala con su botón enorme, que se pulsa con el ratón y da la carta para siempre. Inventario al estilo de Undertale en el mapa (I), con una carta puesta, o dos con la mejora de Gaster |
+| 14/12/2026 | `7f5cb52` | La sala de los interruptores, con los dibujos del Switch Palace de SMW: botón, bloques rayados y huecos que se llenan de bloques «!» al pulsar |
+| 14/12/2026 | `7f5cb52` | Las cartas son una baraja de póker: 8, 9, 10, J, Q, K, A y JOKER, con su poder de figura y de palo, y dorso rojo. El botón y los bloques rojos y azules de la sala, con el rojo y el azul de sus interruptores del mapa |
+| 14/12/2026 | `7f5cb52` | Arreglado: la tecla del inventario lo abría y lo cerraba en el mismo fotograma. Prueba nueva: `-shot -press` pulsa acciones en el mapa |
+| 14/12/2026 | `7f5cb52` | Los efectos de las ocho cartas en las canciones abiertas desde el mapa, y flechas negras (tipo de nota `Black Note`), que ninguna canción lleva todavía |
+| 14/12/2026 | `7f5cb52` | Teclas propias del mapa en Controles → OVERWORLD (`ow_*`): andar, confirmar, cancelar, explorar e inventario |
+| 14/12/2026 | `7f5cb52` | Tutorial al entrar por primera vez al mapa, en el cuadro de bienvenida de Mario's Madness con la pradera de W1 |
+| 14/12/2026 | `7f5cb52` | EXP por canción (`overworld_songs.json`, 500 si no se dice otra) y un 20 % al repetirla. Gaster vende la segunda ranura de cartas (3000 EXP) |
+| 14/12/2026 | `7f5cb52` | El montículo de W3X y su escalera no se ven hasta superar el castillo: salen con un terremoto. Mientras tanto, la costa de W1 está entera (`closesWith`) |
+| 14/12/2026 | `7f5cb52` | Música nueva en los 19 mundos, una por mundo, de TH06 a TH16 (tabla en `OVERWORLD.md`). `touhou_music.py` y `thdat.py` leen también TH06, TH12 y TH14-TH16; fuera `star_world.ogg` y las de los mapas de Mario's Madness |
+| 14/12/2026 | `7f5cb52` | Las pruebas trabajan con una copia de la partida en memoria y no escriben nada (`TestSave`). `-nobot`, `-blast`, `-card`, `-snap` y más arranques de prueba (`guides/testing.md`) |
+| 14/12/2026 | | Las opciones tienen su propia música, también de Touhou: *The Sky Where Cherry Blossoms Flutter Down* (TH16). Suena desde el menú y desde la pausa; la pantalla no cambia |
+| 14/12/2026 | | Arranque de prueba `-options`, y `-press` también en los menús. Las pruebas ya no reescriben tampoco `controls_v3.sol` |
+| 14/12/2026 | | Intro, portada, menú principal y logros propios, al estilo de Touhou (`specs/title-and-menu.md`): intro que la primera vez no se puede saltar, menú con visiones de cada opción a la derecha y logros en lista con su carta. Fuera BF, GF, los altavoces y el menú de Psych |
+| 14/12/2026 | | Pruebas: `-title` y `-achievements`; con `-mute` el juego ya no se pausa por no tener la ventana delante (las canciones se quedaban a medio cargar) |
+| 14/12/2026 | | La intro va al compás real de la música: un letrero por frase, los kanjis uno por golpe y la cámara cayendo cada vez más rápido desde tres pantallas más arriba. Cuatro letreros nuevos en vez de seis; dura 24,5 s |
+| 14/12/2026 | | Borrado lo que quedaba del menú de Psych: `images/mainmenu/`, `gfDanceTitle`, `logoBumpin`, `titleEnter`, `menuBG`, `menuBGBlue`, `menuBGMagenta`, `newgrounds_logo` y `data/introText.txt`. `gorefield_codes.py` y `build_danmaku.py` ya no dibujan sus botones |

@@ -1,8 +1,8 @@
 # Flujo de pantallas, menús y música
 
-> Estado: hecho; lo del 05/12/2026 pendiente de la prueba del usuario · Última revisión: 14/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 14/12/2026
 
-Cómo se pasa de una pantalla a otra y qué música suena en cada una.
+Cómo se pasa de una pantalla a otra y qué música suena en cada una. La portada, el menú principal y los logros por dentro: `title-and-menu.md`.
 
 ## Flujo
 
@@ -14,9 +14,10 @@ TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState
                               │                    ├─ inventario y tutorial: encima del mapa (InventorySubState, OverworldTutorialSubState)
                               │                    └─ ESC ──▶ MainMenuState (menuFromMap: BACK/Story vuelven al mapa)
                               ├─ Freeplay ──▶ PlayState ──▶ Freeplay
-                              ├─ codes ──▶ CodesState
-                              ├─ extras ──▶ ExtrasState ──▶ DanmakuState ──▶ Extras
-                              └─ opciones, mods, créditos, editores (MasterEditorMenu: Overworld Editor)
+                              ├─ Codes ──▶ CodesState
+                              ├─ Extras ──▶ ExtrasState ──▶ DanmakuState ──▶ Extras
+                              ├─ Achievements ──▶ AchievementsMenuState (sin fundido, como la portada)
+                              └─ Mods, Credits, Options y, con la tecla de depuración, los editores (MasterEditorMenu: Overworld Editor)
 ```
 
 - Sin `world1.json` Story Mode abriría el `StoryMenuState` de Psych.
@@ -45,15 +46,18 @@ TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState
 
 | Pantalla | Música | Archivo |
 |---|---|---|
-| Título y menús | *Awakening of the Earth Spirits* (TH11) | `music/freakyMenu.ogg` (título a 77 BPM, `offset` 318 en `gfDanceTitle.json`) |
+| Título y menús | *Awakening of the Earth Spirits* (TH11) | `music/freakyMenu.ogg` (154 BPM desde el milisegundo 0, en compases de 3: `NightScene`) |
 | Mapas | Por mundo (ver `worlds.md`) | `music/overworld/<mundo>.ogg` |
 | Códigos | *Higan Retour* (TH09) | `music/codes.ogg` |
+| Opciones | *The Sky Where Cherry Blossoms Flutter Down* (TH16) | `music/options.ogg` |
 | Danmaku | Tema de cada jefe | `music/danmaku/<id>.ogg` |
 | Tienda de Gaster | La del mod | `music/gaster_shop` |
 
 - Toda la música de Touhou sale de los juegos del usuario (`touhou_music.py`). Nunca descargar música.
 - Bucles: `music/loops.json` (punto de bucle en ms) y `backend/MusicLoops.hx` lo aplica a cualquier música.
 - `MainMenuState.ensureMenuMusic()` vuelve a poner `freakyMenu` al volver al menú si sonaba otra.
+- `OptionsState.ensureMusic()` pone la de las opciones al entrar (desde el menú, la pausa o la pantalla de retardo) y al acabar la muestra de
+  «Pause Music». En la pantalla de retardo sigue sonando `offsetSong`. Al volver a una canción desde la pausa, la canción empieza de nuevo.
 - Al volver al mapa no suena `freakyMenu`: el mapa pone la suya en fundido.
 
 ## Invariantes

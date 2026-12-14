@@ -1,4 +1,4 @@
-"""Saca de los Touhou del usuario las musicas de los mundos, del menu principal, de los codigos y del danmaku.
+"""Saca de los Touhou del usuario las musicas de los mundos, del menu principal, de las opciones, de los codigos y del danmaku.
 
 Uso:  python tools/ports/touhou_music.py [--force] [clave ...]      (p. ej. overworld/world4)
 
@@ -72,6 +72,7 @@ TRACKS = [
     # menus
     (TH11, 'th11_00.wav', 'freakyMenu', 'No.1  Awakening of the Earth Spirits'),
     (TH09, 'th09_00.wav', 'codes', 'No.1  Flower Viewing Mound ~ Higan Retour'),
+    (TH16, 'th16_01.wav', 'options', 'No.1  The Sky Where Cherry Blossoms Flutter Down'),
     # temas de jefe para el minijuego danmaku de los castillos (states/DanmakuState.hx, data/danmaku/<jefe>.json)
     (TH10, 'th10_06.wav', 'danmaku/conch', "No.7  Akutagawa Ryuunosuke's Kappa ~ Candid Friend"),
     (TH10, 'th10_04.wav', 'danmaku/sentinel', 'No.5  The Dark Side of Fortune'),
