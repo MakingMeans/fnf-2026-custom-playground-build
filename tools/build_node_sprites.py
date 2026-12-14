@@ -76,11 +76,6 @@ DRAWN_DIGITS = {
     8: ['.XXXXXX.', 'XXX..XXX', 'XXX..XXX', '.XXXXXX.', 'XXX..XXX', 'XXX..XXX', '.XXXXXX.'],
     9: ['.XXXXXX.', 'XXX..XXX', 'XXX..XXX', '.XXXXXXX', '.....XXX', '.....XXX', '.XXXXXX.'],
 }
-# las letras de los mundos que todavia no tienen numero (WA y WB, 13/12/2026), con el mismo trazo
-DRAWN_LETTERS = {
-    'A': ['.XXXXXX.', 'XXX..XXX', 'XXX..XXX', 'XXXXXXXX', 'XXX..XXX', 'XXX..XXX', 'XXX..XXX'],
-    'B': ['XXXXXXX.', 'XXX..XXX', 'XXX..XXX', 'XXXXXXX.', 'XXX..XXX', 'XXX..XXX', 'XXXXXXX.'],
-}
 # las cifras de los carteles de dos, como las del 19 de la captura del usuario (13/12/2026): de 6x7 con trazo de 2 px, y
 # el 1, de 3 de ancho
 NARROW_DIGITS = {
@@ -95,29 +90,27 @@ NARROW_DIGITS = {
     8: ['.XXXX.', 'XX..XX', 'XX..XX', '.XXXX.', 'XX..XX', 'XX..XX', '.XXXX.'],
     9: ['.XXXX.', 'XX..XX', 'XX..XX', '.XXXXX', '....XX', '....XX', '.XXXX.'],
 }
-# los castillos con cartel: cual lleva y como se llama en las animaciones ("r7", "lA"...). El 10 y el -1 llevan "_": una
-# animacion "r10" empezaria como la "r1"
-CASTLE_SIGNS = [(n, str(n)) for n in sorted(SIGN_TILES) + sorted(DRAWN_DIGITS) + sorted(DRAWN_LETTERS)] + [(10, '_10'), (-1, '_m1')]
+# los castillos con cartel (W1 a W14): cual lleva y como se llama en las animaciones ("r7", "l_12"...). Los de dos cifras
+# llevan "_": una animacion "r10" empezaria como la "r1"
+CASTLE_SIGNS = [(n, str(n) if n < 10 else '_%d' % n) for n in range(1, 15)]
 # cuanto baja el cartel en algunos mundos (px), donde lo marco el usuario (13/12/2026)
-SIGN_DROP = {7: 8, 8: 6, 9: 7, 'A': 7, 10: 7, -1: 7}
+SIGN_DROP = {4: 6, 5: 7, 8: 5, 9: 7, 10: 7, 11: 8, 14: 7}
 
 
 def two_digits(number):
-    """Las 7 filas de un numero de dos cifras (o del -1), con 1 px entre ellas."""
-    if number < 0:
-        return [('XXXX' if row == 3 else '....') + '.' + one for row, one in enumerate(NARROW_DIGITS[-number])]
+    """Las 7 filas de un numero de dos cifras, con 1 px entre ellas."""
     tens, ones = NARROW_DIGITS[number // 10], NARROW_DIGITS[number % 10]
     return [a + '.' + b for a, b in zip(tens, ones)]
 
 
 def sign_tile(tiles, sign):
-    """El cartel de un mundo: los de SMW (1 a 7), los dibujados con su trazo (8, 9 y las letras) y los de dos cifras."""
+    """El cartel de un mundo: los de SMW (1 a 7), los dibujados con su trazo (8 y 9) y los de dos cifras."""
     if sign in SIGN_TILES:
         return tiles[SIGN_TILES[sign]]
     img = tiles[SIGN_TILES[3]].copy()
     px = img.load()
     ink, board = px[4, 4], px[4, 3]  # el negro de la cifra y el blanco del cartel
-    rows = DRAWN_DIGITS.get(sign) or DRAWN_LETTERS.get(sign) or two_digits(sign)
+    rows = DRAWN_DIGITS.get(sign) or two_digits(sign)
     left = 1 + (14 - len(rows[0])) // 2  # centrado en el tablero (columnas 1 a 14)
     for row in range(7):
         for x in range(2, 14):  # borra el 3
@@ -149,8 +142,10 @@ def koopa_castle(tiles, sign=None, left=False, dead=False):
 SHEET = os.path.join(ROOT, 'art', 'overworld_source', 'smw_level_tiles.png')
 # la tuberia verde de siempre con otros colores: los dos tonos del verde y los que los sustituyen
 PIPES = {
-    'smw_pipe_dark': ((48, 136, 64), (8, 72, 32)),        # verde oscuro: de W5 a WA
-    'smw_pipe_purple': ((192, 112, 240), (112, 40, 176)),  # morada: entre W9 y W-1
+    'smw_pipe_dark': ((48, 136, 64), (8, 72, 32)),        # verde oscuro: de W7 a W10
+    'smw_pipe_purple': ((192, 112, 240), (112, 40, 176)),  # morada: entre W5 y W2X
+    'smw_pipe_ice': ((152, 216, 248), (64, 136, 208)),     # azul hielo: entre W11 y W1X
+    'smw_pipe_gold': ((248, 216, 72), (208, 144, 16)),     # dorada: entre el Lost World y W3X
 }
 PIPE_GREENS = ((140, 214, 0), (16, 148, 0))
 # los interruptores que no trae SMW (13/12/2026, a peticion del usuario; con los cuatro de SMW, ocho): el amarillo con otro
@@ -161,6 +156,29 @@ SWITCHES = {'orange': (248, 136, 24), 'purple': (168, 80, 232), 'brown': (152, 9
 BOWSER_COLS = [(0, 8), (9, 16), (26, 16), (43, 16), (60, 16)]   # (x relativa al origen, ancho) -> destino 0, 8, 24...
 BOWSER_TOP = (161, 0)                                            # filas 0-1: las torres
 BOWSER_BOTTOMS = [(161, 34), (161, 68), (161, 102), (246, 0), (246, 34), (246, 68), (246, 102)]   # filas 2-3 (lava)
+
+# las setas azules de W3X, como en la captura del usuario (13/12/2026): k contorno, b/l/d azul normal, claro y oscuro, w tallo
+MUSHROOMS = [
+    '...kkkk.........',
+    '..klbbbk........',
+    '.klbbbbdk.......',
+    '.kkkkkkkkkkkk...',
+    '...kwwk.kllbbk..',
+    '...kwwkkllbbbbk.',
+    '...kkkkklbbbbbdk',
+    '..kllbbkbbbbbddk',
+    '.kllbbbbkkkkkkkk',
+    'kllbbbbbbkkwwk..',
+    'klbbbbbbdkkwwk..',
+    'kbbbbbbddkkwwk..',
+    'kkkkkkkkkkkkkk..',
+    '..kwwwwk........',
+    '..kwwwwk........',
+    '..kkkkkk........',
+]
+MUSHROOM_INK = {'k': (13, 12, 13), 'b': (0, 148, 232), 'l': (136, 224, 255), 'd': (0, 88, 160), 'w': (240, 232, 216)}
+
+LOST_CASTLE = (56, 32, 72, 56)                                   # la torre suelta de la derecha: el castillo del Lost World y de W2X
 
 FONT5 = {
     'B': ['11110', '10001', '11110', '10001', '11110'],
@@ -228,7 +246,7 @@ def bowser_frames():
 
 
 def dark_castle(img):
-    """El castillo de Bowser de W10 (13/12/2026): de piedra gris, con las ventanas encendidas, sin la lava del pie ni el
+    """El castillo de Bowser de W14 (13/12/2026): de piedra gris, con las ventanas encendidas, sin la lava del pie ni el
     cartel. Los dos trozos de madera (la puerta y la tabla de la derecha) se quedan de su color."""
     out = img.copy()
     src, px = img.load(), out.load()
@@ -281,8 +299,16 @@ def build_castles(tiles):
     write_atlas('smw_bowser_castle', frames)
     print('-> overworld/nodes/smw_bowser_castle (idle con cartel, nosign; %d fotogramas de lava)' % len(signed))
     write_atlas('smw_bowser_castle_dark', [('idle0000', dark_castle(plain[0]))])
-    write_atlas('smw_sign', [('n%02d0000' % n, sign_tile(tiles, n)) for n in range(1, 11)])
-    print('-> overworld/nodes/smw_bowser_castle_dark (W10) y smw_sign (n01..n10, los carteles de W0)')
+    write_atlas('smw_sign', [('n%02d0000' % n, sign_tile(tiles, n)) for n in range(1, 15)])
+    mushrooms = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(MUSHROOMS):
+        for x, ink in enumerate(row):
+            if ink != '.':
+                mushrooms.putpixel((x, y), MUSHROOM_INK[ink] + (255,))
+    write_atlas('smw_mushrooms', [('idle0000', mushrooms)])
+    print('-> overworld/nodes/smw_mushrooms (W3X)')
+    write_atlas('smw_lost_castle', [('idle0000', plain[0].crop(LOST_CASTLE))])
+    print('-> overworld/nodes/smw_bowser_castle_dark (W14), smw_lost_castle y smw_sign (n01..n14, los carteles de W0)')
     for name, colors in PIPES.items():
         pipe = Image.open(os.path.join(IMAGES, 'pipe.png')).convert('RGBA').crop((0, 0, 20, 20))
         for y in range(20):

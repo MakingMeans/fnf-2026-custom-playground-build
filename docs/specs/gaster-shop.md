@@ -4,9 +4,9 @@
 > Detalle largo: `docs/OVERWORLD.md`, secciones "Puertas con llave y tiendas" y "EXP"
 
 Las canciones dan **llaves** que abren caminos del mapa, y superar niveles da **EXP**, la moneda de las tiendas. La
-tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés). En el mapa hay tres, en **W3**, **W4**
-y **W9** (`gaster_w3`, `gaster_w4`, `gaster_w9`), que abre superar un nivel (decisión del usuario, 13/12/2026: las de W1 y W2 pasaron a ser
-los palacios amarillo y verde, y W8 y W9 se quedaron sin ella; W9 la recuperó ese mismo día, en el trozo nuevo de la izquierda). Los diálogos de `gaster_w1`, `w2` y `w8` siguen en
+tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés). En el mapa hay cuatro, en **W3**, **W5**,
+**W6** y **W8** (`gaster_w3`, `gaster_w5`, `gaster_w6`, `gaster_w8`), que abre superar un nivel (decisión del usuario, 13/12/2026: las de W1 y W2 pasaron a ser
+los palacios amarillo y verde). Los diálogos de `gaster_w1`, `gaster_w2` y `gaster_w4` siguen en
 su carpeta, sin usar. En el mapa la tienda es el vacío de Gaster (`overworld/gb_void`, encima de todo menos de BF).
 Todavía no venden nada: enseñan la EXP y hablan.
 
@@ -35,7 +35,7 @@ Todavía no venden nada: enseñan la EXP y hablan.
 
 ## Comportamiento
 
-- **W3**: la abre `w3-4`. **W4**: la abre `w4-4`, en su islote. Sin llave, hasta que el usuario decida el método de cada
+- **W3**: la abre `w3-4`. **W5**: `w5-7`, en el trozo de la izquierda. **W6**: `w6-4`, en su islote. **W8**: `w8-1`. Sin llave, hasta que el usuario decida el método de cada
   una.
 - La llave de Bad Day (`world1_key`) no abre hoy ningún nodo: desde el 13/12/2026 W1 va con niveles de prueba y su palacio
   amarillo se abre al superar `w1-1`. Vale para cualquier nodo que la pida en su campo `key`. Un nivel con llave no cambia de aspecto al abrirse, solo al superarlo (`showsWhenOpen`).
@@ -75,3 +75,5 @@ ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin s
 | 07/12/2026 | Tienda de W3 (`gaster_w3`) |
 | 07/12/2026 | Tiendas de W4, W8 y W9 (`gaster_w4`, `gaster_w8`, `gaster_w9`) |
 | 13/12/2026 | Tiendas solo en W3 y W4; la llave de Bad Day deja de usarse en el mapa |
+| 13/12/2026 | Tienda de WD (`gaster_wd`) |
+| 13/12/2026 | Números nuevos: las del mapa son `gaster_w3`, `w5` (antes `w9`), `w6` (antes `w4`) y `w8` (antes `wd`); `gaster_w4` es la de antes de W8, sin usar |

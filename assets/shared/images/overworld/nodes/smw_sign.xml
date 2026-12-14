@@ -10,4 +10,8 @@
 	<SubTexture name="n080000" x="112" y="0" width="16" height="16"/>
 	<SubTexture name="n090000" x="128" y="0" width="16" height="16"/>
 	<SubTexture name="n100000" x="144" y="0" width="16" height="16"/>
+	<SubTexture name="n110000" x="160" y="0" width="16" height="16"/>
+	<SubTexture name="n120000" x="176" y="0" width="16" height="16"/>
+	<SubTexture name="n130000" x="192" y="0" width="16" height="16"/>
+	<SubTexture name="n140000" x="208" y="0" width="16" height="16"/>
 </TextureAtlas>

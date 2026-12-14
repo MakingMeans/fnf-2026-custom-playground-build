@@ -19,7 +19,7 @@ mapas por salidas, tuberías y estrellas. Al superar un nivel se revelan los cam
 | `source/shaders/IrisShader.hx`, `MosaicShader.hx` | Iris (tuberías, mundos) y mosaico (entrar a un nivel) |
 | `assets/shared/overworlds/*.json` | Los mundos (catálogo en `worlds.md`) |
 | `assets/shared/images/overworld/` | BF (`overworld_bf`), nodos, puntitos, decorados, tilesets, marco `overworld_overlay` |
-| `assets/shared/sounds/overworld/` | `move`, `unlock`, `wrong`, `back`, `pipe`, `smw_feather_get` |
+| `assets/shared/sounds/overworld/` | `move`, `unlock`, `wrong`, `back`, `pipe`, `smw_feather_get`, `quake` (el terremoto; hecho por `tools/build_quake_sound.py`) |
 | `assets/shared/music/overworld/<mundo>.ogg` | Música de cada mapa (Touhou; bucles en `music/loops.json`) |
 
 Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (Story Mode), `MasterEditorMenu`,
@@ -62,10 +62,10 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 - Las tuberías no suenan (07/12/2026, el usuario quitó su sonido); la estrella, con el de la pluma de SMW.
 - Tiendas sin `key`: se ven como las de llave (blanco → `unlock` → `open` al verse su camino).
 
-**Rocas o árboles sobre los caminos cerrados** (13/12/2026, petición del usuario: rocas en W2 y W8, y árboles en W5)
+**Rocas o árboles sobre los caminos cerrados** (13/12/2026, petición del usuario: rocas en W2 y W4, y árboles en W7)
 - Si el mundo tiene `rocks`, cada camino cerrado y cada nivel cerrado van tapados por rocas (`findPathRocks`). En el agua solo
   si `rocks` trae dibujos para ella (`water`): W2 ya no los lleva, a petición suya. No pisan los caminos abiertos, las tuberías, los castillos ni las paredes; los caminos que salen
-  a otro mundo no llevan. En una orilla, la roca se mete hacia tierra para no asomar sobre el agua o la lava. Con `skip` se
+  a otro mundo no llevan, salvo que la salida la abra un nivel de aquí (la de W7 a W8). En una orilla, la roca se mete hacia tierra para no asomar sobre el agua o la lava. Con `skip` se
   dejan zonas sin ninguna.
 - Al revelarse el camino, cada roca se deshace en humo cuando llega a ella (`breakRocksUnder`); si se salta la animación,
   todas a la vez (`breakOpenRocks`). No se guardan: salen de qué caminos están abiertos. También se ven desde los mundos
@@ -75,15 +75,26 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 - Los mundos de una región son archivos aparte con su progreso, pero se dibujan juntos en su sitio
   (`buildNeighbours`: los demás, quietos, con sus caminos abiertos y niveles superados) sobre el mismo mar.
 - Entre dos de ellos unidos por un `exit` se pasa andando, sin transición (`crossing`: se conservan la cámara, las olas
-  y el paso de BF). Hoy, W1 ↔ W2, W1 ↔ W4 y W4 ↔ W5. El camino entre los dos se ve cuando está abierto por los dos lados.
+  y el paso de BF). Hoy, W1 ↔ W2, W1 ↔ W6, W6 ↔ W7, W7 ↔ W8, W1X ↔ W8 y W3X ↔ W1. El camino entre los dos se ve cuando está abierto por los dos
+  lados y, además, en el otro mundo hay un camino abierto hasta la puerta (`exitBackOpen`): así no se ve media ruta a un mundo
+  al que aún no se ha llegado.
 - Un mundo de una región no lleva nada a cuestas para los demás: sin `overworld_regions.json`, cada uno se ve solo.
+
+**Terremoto** (13/12/2026, petición del usuario: la isla de Bowser de W2X no se ve hasta desbloquear su camino)
+- Los decorados con `opensWith` no están hasta que se abre ese nodo (`nodeShown`, `prepareRise`). Al volver de superar el nivel que lo
+  abre (`x2-5`), antes del revelado (`prepareQuake`, `updateQuake`, constantes `QUAKE_*`): la música baja (`OverworldMusic.duck`), el
+  mapa tiembla a saltos de un píxel suyo (`draw`), BF se gira a mirar y la cámara va hacia allí; desde los 2 s salen las rocas, una
+  a una y con salpicaduras (`splashAt`); de 5,6 a 10,2 s sube la isla, recortada por el agua, y acaba en un golpe. A los 11,6 s
+  (`endQuake`) vuelve la música y crece el camino. No se puede saltar. Solo pasa una vez; después, la isla está siempre.
 
 **Apertura y revelado**
 - Un nodo se abre por `unlocked`, por los `unlocks` (o `secretUnlocks`) de otro superado, por `needLevels`, por la
-  pareja abierta (los warps, y las salidas que nadie abre en su mundo) o por su llave (`key`). Un camino se ve si sus dos
+  pareja abierta (los warps y las salidas que nadie abre en su mundo, y los pasos con un nivel en cada orilla; la teoría, en `world-graph.md`) o por su llave (`key`). Un camino se ve si sus dos
   nodos están abiertos y, si tiene `unlockedBy`, cuando ese nodo está superado (con `secret`, por su salida secreta; con
   `*`, cualquiera de sus dos puntas).
-- Los nodos cerrados se dibujan igual; lo que se oculta es el camino (como SMW).
+- Los nodos cerrados se dibujan igual; lo que se oculta es el camino (como SMW). Dos excepciones (13/12/2026, petición del usuario en
+  W12): un nivel en medio de un puente sin abrir no se ve hasta que el puente llega a él (`onBridge`, `showBridgeNodes`: `w12-5`,
+  `w2-2`, `w4-6` y `x1-2`), y las enredaderas de `roads.vine` crecen con su camino (`addVineSlice`).
 - Primera victoria de un nivel → `pendingReveal`: los caminos nuevos crecen puntito a puntito en oleadas desde nodos
   ya abiertos (`prepareReveal`), con `unlock` + humo cada 2 trozos. La cámara va a mirarlos si se salen de la vista
   (`revealFocus`). Al acabar, BF anda solo al nodo recién abierto (`pickAutoWalk`: la salida normal antes que la
@@ -111,8 +122,8 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   editor.
 
 **Dibujo**
-- Orden por altura (`sortDepth`): decorados con `depth` ('' auto, `ground`, `ysort`; `front` = delante), caminos y
-  puntitos por su centro, nodos por su base; BF por encima de todo nodo/camino que solape su recuadro. `gb_void` va
+- Orden por altura (`sortDepth`): decorados con `depth` ('' auto, `ground`, `ysort`; `front` = delante), puntitos por su centro,
+  caminos por su centro sin pasar de su borde de arriba + `NODE_BIAS` (`roadKey`: así nunca tapan la base de un nodo), nodos por su base; BF por encima de todo nodo/camino que solape su recuadro. `gb_void` va
   encima de todo menos de BF: en cuanto BF lo toca, va por encima (`isOverlayNodeImage`; 07/12/2026).
 - Decorados quietos horneados en una imagen por tramo al cargar (`bakeStillSprites`); con `bgTile` el fondo es un
   `FlxBackdrop`. El terreno de cada mundo se pinta una vez y se guarda de una pantalla a otra (`paintedTerrain`, 13/12/2026:
@@ -125,13 +136,14 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   tablones pintado en el terreno (`BRIDGE`, mapas viejos) no se pinta nada. `style: rainbow` = Star Road.
 - Un mundo con paleta propia dice en `terrain` qué es pared y en `roads` el color de sus caminos, puentes y agarres
   (`overworld-data.md`). `roads.bridges` = paso elevado: se dibuja encima de todo y BF pasa por debajo si va por el otro
-  camino (`OVERPASS_KEY`, `isUnderpass`; el de W5). Zonas `vine` del terreno: BF trepa sin escalera encima (W6).
+  camino (`OVERPASS_KEY`, `isUnderpass`; el de W7). Zonas `vine` del terreno: BF trepa sin escalera encima (W12, donde la enredadera la pinta
+  `roads.vine`, y W9).
 - Estructuras (tuberías, castillos menos el de Bowser, casas, palacios): su base justo bajo los pies de BF y una
   plataforma redonda como la de un nivel, radio 9 y 2 px más arriba, que asoma alrededor de su base (07/12/2026). Estrellas: 3 px más arriba que el centro.
 - Sonidos: ENTER en lo que no es un nivel (cruces, puertas, warps o mundos que no existen, tiendas sin tienda) no
   suena; los avisos de texto se quedan. Las tuberías no suenan al entrar ni al salir.
 - Marco de SMW (`overworld_overlay`), nombre del nivel arriba con `smwWORLDS.ttf` (`????` si está cerrado), contadores
-  CLEARED/SECRETS abajo con `mario2.ttf`. Sin ayudas de teclas.
+  CLEARED/SECRETS abajo con `mario2.ttf` y, a la izquierda, el número y el nombre del mundo (`addBorderText`, 13/12/2026). Sin ayudas de teclas.
 
 ## Invariantes (no romper)
 
@@ -140,7 +152,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   PlayState libera las imágenes del mapa al empezar cada canción (si no, textura arcoíris al volver).
 - `savePosition` no guarda nodos cerrados; `-shot` no guarda la posición.
 - Todo lo que ve el jugador, en inglés.
-- Una sola tubería gris (`pipegray`) por mundo, la de W0; las que van a otros mundos son verdes.
+- Una sola tubería gris (`pipegray`) por mundo, la de W0, y la abre el castillo del mundo; las que van a otros mundos son verdes.
 - `paintedTerrain` devuelve terrenos compartidos (`shared`): quien los usa no los destruye.
 
 ## Cómo se prueba
@@ -155,4 +167,6 @@ Resumen en `docs/history/CHANGELOG.md`. Hitos: mapa (13/09/2026), submundos/sali
 reglas avanzadas e iris (13/11), world1 y estrellas/tuberías (14/11), llaves y tienda (15-16/11), orden por altura
 (16/11), estilo Mario's Madness y mundos 2-7 (05/12), reestructuración W0-W10, mundos visitados y modo explorar (07/12),
 puentes de SMW que se revelan con el camino y estructuras a los pies de BF (07/12), mapa principal con varias islas,
-pantallas fijas y colores de camino por mundo, fundido de la música entre mundos (13/12).
+pantallas fijas y colores de camino por mundo, fundido de la música entre mundos (13/12),
+puertas cuya pareja es del otro tipo (`arriveFrom`, 13/12),
+terremoto, enredaderas y niveles de puente que salen con su camino, nombre del mundo en el marco (13/12).

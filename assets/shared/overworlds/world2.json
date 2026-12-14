@@ -1,5 +1,5 @@
 {
-	"displayName": "World 2",
+	"displayName": "W2 Ripped Cliffs",
 	"bg": "overworld/backgrounds/world1_sea",
 	"bgAnim": "idle",
 	"bgFps": 4,
@@ -20,12 +20,12 @@
 			"anim": "",
 			"animDone": "",
 			"fps": 0,
-			"name": "To World 1",
+			"name": "Meadow of Harmony",
 			"song": "",
 			"week": "",
 			"difficulty": "",
 			"world": "world1",
-			"unlocked": true,
+			"unlocked": false,
 			"unlocks": [],
 			"needLevels": 0,
 			"secretUnlocks": [],
@@ -291,8 +291,7 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": "",
-			"danmaku": "turntable"
+			"shop": ""
 		},
 		{
 			"id": "tuberia-verde",
@@ -303,7 +302,7 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 0,
-			"name": "To World 3",
+			"name": "Iron Blue",
 			"song": "",
 			"week": "",
 			"difficulty": "",

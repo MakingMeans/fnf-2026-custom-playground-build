@@ -19,7 +19,7 @@ typedef OverworldRegion =
 
 /**
  * Las regiones del mapa (13/12/2026): mundos que siguen siendo archivos aparte, cada uno con su progreso, pero que
- * estan en el mismo mar. El mapa principal son W1, W2, W4, W5 y W-1: desde cualquiera se ven los demas
+ * estan en el mismo mar. El mapa principal son W1, W2, W6, W7, W8, W1X, W2X y W3X: desde cualquiera se ven los demas
  * (OverworldState los dibuja en su sitio) y con el modo explorar se recorren todos. Entre dos mundos de la misma
  * region unidos por una salida se pasa andando, sin transicion.
  * Se definen en assets/shared/data/overworld_regions.json.

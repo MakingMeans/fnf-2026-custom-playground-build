@@ -2,6 +2,8 @@
 
 Lo que el usuario decidió expresamente. Antes de cambiar algo de esta lista, preguntarle. Fechas en dd/mm/aaaa.
 
+Las filas anteriores a la de «Números y nombres definitivos» usan los números de antes (tabla en `specs/worlds.md`).
+
 ## Generales
 
 | Decisión | Desde |
@@ -24,7 +26,7 @@ Lo que el usuario decidió expresamente. Antes de cambiar algo de esta lista, pr
 | Mundos renumerados W0-W10 (W0 hub con 10 tuberías, W1 pasto, W2 desierto, W3 subterráneo, W4 el bosque actual, W5-W7 copias exactas del bosque, las estrellas y el castillo de MM, W8 lava, W9 fortaleza, W10 sin definir); se hacen uno a uno de W0 a W9 | 07/12/2026 |
 | Flujo: W1 → W2 → W3 → W8 → W9 → W-1 y W1 → W4 → W5 → W6 → W7 → W-1; de W-1 a W10, el final | 13/12/2026 |
 | Una sola tubería gris por mundo, la que va a W0; las verdes van a otros mundos | 07/12/2026 |
-| Cada tubería de W0 se abre al llegar a su mundo por el camino normal; la gris de cada mundo, abierta nada más llegar | 07/12/2026 |
+| ~~Cada tubería de W0 se abre al llegar a su mundo por el camino normal; la gris de cada mundo, abierta nada más llegar~~ (sustituida el 13/12/2026: las abre el castillo) | 07/12/2026 |
 | W0 se queda con la música del hub de Mario's Madness | 07/12/2026 |
 | El castillo final de cada mundo es la torre de SMW con el cartel del número; los demás, el castillo clásico gris (`overworld/castle`) | 07/12/2026 |
 | En los bocetos, lo rayado en morado son paredes de acantilado (el soporte de una superficie), no suelo; ser fiel al boceto y creativo solo en la decoración | 07/12/2026 |
@@ -82,6 +84,26 @@ Lo que el usuario decidió expresamente. Antes de cambiar algo de esta lista, pr
 | Al perder una canción: solo su game over, sin game over del mapa | 05/12/2026 |
 | BF a 48 px/s; entrar a un nivel sin sonido | 05/12/2026 |
 | BACK del menú principal va al título | 14/11/2026 |
+| Conexiones aprobadas en maqueta: W3 ↔ W4 por el río y W7 ↔ WX por una isla nevada | 13/12/2026 |
+| WX más compacto: la misma estructura con menos distancia entre nodos e islas más pequeñas, salvo la ciudad verde | 13/12/2026 |
+| La estrella secreta de W6 lleva a una isla de WX o de W-1 y, de ahí, a mundos nuevos (cataratas y trópico, según sus imágenes). Con eso se cierra el overworld | 13/12/2026 |
+| El camino de detrás del castillo de Bowser de WB lleva al Lost World, calcado de su imagen pero con menos nodos; nada de atajo a W10 | 13/12/2026 |
+| Hace falta una tienda de Gaster más y colocar los cuatro interruptores que quedan | 13/12/2026 |
+| WD va en el mapa principal; WC y el Lost World, cada uno en su propia pantalla | 13/12/2026 |
+| WA, WB, WC y WD acabarán siendo números; lo dirá él cuando vea el grafo | 13/12/2026 |
+| De WD a WC se va por un puente, no por una tubería. La tubería del Lost World a W0 es dorada | 13/12/2026 |
+| La tubería dorada del Lost World lleva a W3X (su dibujo) y W3X, a la casa azul de W1, donde empieza una partida nueva. Cambia lo anterior (iba a W0) | 13/12/2026 |
+| W-1 se llama W2X y WX, W1X. El castillo de W2X va sin cartel; el suyo y el de W3X son como el del Lost World | 13/12/2026 |
+| W10 pasará a ser W14 y WA, WB, WC y WD, números, con su tubería gris en W0. Los números tienen que seguir el orden de las conexiones desde W1 e indicar el mejor orden para jugar, con un camino normal y otros secretos; ninguna salida sin algo que la abra. Cuáles, cuando apruebe el grafo | 13/12/2026 |
+| Las estrellas del Lost World tienen animación | 13/12/2026 |
+| La tubería gris de cada mundo la abre su castillo. Las salidas a otros mundos no van ligadas a los castillos, sino al nodo con el que están unidas directamente | 13/12/2026 |
+| Interruptores repartidos por los números: uno sí y uno no o, mejor, la mayoría al principio. El orden de los mundos no se toca hasta que elija entre varias propuestas | 13/12/2026 |
+| WA: la tubería gris es una de las viejas, la de debajo de `wa-3`. WB: el segundo castillo pasa a nivel. WC: la gris, encima de la colina del castillo, y BF trepa hasta ella sin escalera (solo aquí); nivel nuevo a la entrada y curva sin agua donde estaba el estanque. WD: la gris, al norte de `wd-2` | 13/12/2026 |
+| **Números y nombres definitivos**: W1 Meadow of Harmony, W2 Ripped Cliffs, W3 Iron Blue, W4 Paths of Ruin (era W8), W5 Metallic Madness (W9), W6 Mad Forest (W4), W7 Lament of Innocence (W5), W8 Tropic of LARPing (WD), W9 Niagara Falls (WC), W10 Dwelling of Doom (WA), W11 Sky Sanctuary (W7), W12 Circle of the Moon (W6), W13 Valley of Despair (WB), W14 Abyss of Sorrow (W10), W1X Twilight Pass, W2X Belmont Pass, W3X Rondo of Return, WL Lost World REFLUX y W0 Warp Zone. Secretos: W8, W9, W10 y W13 | 13/12/2026 |
+| W7 y W8 se unen; de W7 se va a W11 y de W11 a W12. La estrella de la isla morada de W1X sigue con W12 y la tubería azul, con W11 | 13/12/2026 |
+| La isla de Bowser de W2X no se ve al principio: al desbloquear el camino hay un pequeño terremoto y sale despacio, con dramatismo | 13/12/2026 |
+| En W12, las lianas moradas y el nivel rojo que va en el puente no se ven mientras su camino no esté abierto | 13/12/2026 |
+| W10 sin los tres niveles que tachó; W3X, con los trazos finos de W1; tres estrellas más en el Lost World, para completar la S de «LOST» | 13/12/2026 |
 
 ## Canciones
 
@@ -99,6 +121,7 @@ Lo que el usuario decidió expresamente. Antes de cambiar algo de esta lista, pr
 | Decisión | Desde |
 |---|---|
 | Danmaku de diseño propio (no la stage 3 de TH08 ni personajes de Touhou), un jefe por castillo, solo la primera vez | 05/12/2026 |
+| **Por ahora, ningún castillo lleva jefe de danmaku**: se guardan. Cambia lo de arriba (un jefe por castillo) | 13/12/2026 |
 | Choque tal cual se ve (por píxeles) | 05/12/2026 |
 | Interfaz y fondos de Touhou Tales of Danmaku; campo lo más grande posible | 05/12/2026 |
 | Victoria sin menú: resultados mientras BF sale por arriba y fundido | 05/12/2026 |

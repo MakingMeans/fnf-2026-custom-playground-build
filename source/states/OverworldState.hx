@@ -14,6 +14,7 @@ import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.graphics.frames.FlxFrame;
 import flixel.graphics.frames.FlxFrame.FlxFrameAngle;
 import flixel.group.FlxGroup.FlxTypedGroup;
+import flixel.text.FlxText.FlxTextAlign;
 import flixel.text.FlxText.FlxTextFormat;
 import flixel.text.FlxText.FlxTextFormatMarkerPair;
 import shaders.IrisShader;
@@ -201,7 +202,7 @@ class OverworldState extends MusicBeatState
 
 	/** Mundo del que viene BF por un warp: aqui aparece encima de su pareja. Main lo usa con -warp-from. */
 	public static var arrivingByWarp:String = null;
-	/** Por que puerta de este mundo se llega (con `arrivingFrom` o `arrivingByWarp`): entre W9 y W-1 hay varias. */
+	/** Por que puerta de este mundo se llega (con `arrivingFrom` o `arrivingByWarp`): entre W5 y W2X hay varias. */
 	static var arrivingAt:String = null;
 
 	/**
@@ -358,9 +359,13 @@ class OverworldState extends MusicBeatState
 		}
 	}
 
-	/** La altura de un trozo de camino en el orden de dibujo: su centro, o encima de todo si es un paso elevado. */
+	/**
+	 * La altura de un trozo de camino en el orden de dibujo: su centro, o encima de todo si es un paso elevado. Si es alto no pasa
+	 * de su borde de arriba + NODE_BIAS: asi queda siempre debajo de los nodos que toca (13/12/2026: en W2 y W10, el camino que
+	 * sale hacia abajo tapaba el borde del boton del "!").
+	 */
 	static function roadKey(spr:FlxSprite):Float
-		return (Std.isOfType(spr, RoadPiece) && cast(spr, RoadPiece).overpass) ? OVERPASS_KEY : spr.y + spr.height * 0.5;
+		return (Std.isOfType(spr, RoadPiece) && cast(spr, RoadPiece).overpass) ? OVERPASS_KEY : spr.y + Math.min(spr.height * 0.5, NODE_BIAS);
 
 	/** Un paso elevado bajo el que pasa BF: no va por ese camino ni esta en uno de sus nodos. */
 	function isUnderpass(spr:FlxSprite):Bool
@@ -444,12 +449,20 @@ class OverworldState extends MusicBeatState
 		#end
 
 		#if debug
+		// -visited <mundo,mundo...>: como si BF ya hubiera estado en ellos (solo en esta ejecucion), para ver abiertas sus puertas
+		var visitedArg:Int = Sys.args().indexOf('-visited');
+		if (visitedArg > -1 && visitedArg + 1 < Sys.args().length)
+			for (world in Sys.args()[visitedArg + 1].split(',')) if (!OverworldData.testVisited.contains(world)) OverworldData.testVisited.push(world);
+		#end
+
+		#if debug
 		// -reveal <nodo>: como si se acabara de superar ese nodo (solo en esta ejecucion, sin guardarlo), para ver como se abre
 		var revealArg:Int = Sys.args().indexOf('-reveal');
 		if (revealArg > -1 && revealArg + 1 < Sys.args().length && OverworldData.testCompleted.length < 1)
 		{
 			OverworldData.testCompleted.push('$curWorld::${Sys.args()[revealArg + 1]}');
 			pendingReveal = [curWorld, Sys.args()[revealArg + 1]];
+			OverworldData.testVisited.push(curWorld); // se ha superado desde dentro: este mundo ya cuenta como visitado
 		}
 		#end
 
@@ -516,12 +529,14 @@ class OverworldState extends MusicBeatState
 			irisOpenNext = false;
 			fadeOpen(entrance);
 			if (revealing) revealTimer += FADE_STEPS * FADE_STEP_TIME;
+			if (quaking) quakeTime -= FADE_STEPS * FADE_STEP_TIME;
 		}
 		else if (irisOpenNext)
 		{
 			irisOpenNext = false;
 			irisOpen(entrance);
 			if (revealing) revealTimer += IRIS_OPEN_TIME; // los caminos nuevos salen con el iris ya abierto
+			if (quaking) quakeTime -= IRIS_OPEN_TIME;
 		}
 		else if (entrance != null) entrance();
 
@@ -690,14 +705,16 @@ class OverworldState extends MusicBeatState
 		add(depthGroup);
 		add(marksGroup);
 
+		// antes de dibujar nada: un nodo 'world' recien superado cambia los nodos y los caminos, y lo que se abre, los decorados
+		revealList = collectRevealNodes();
+
 		// lo que hay bajo cada pixel (suelo, acantilado, agua), antes de juntar los tiles en imagenes
-		terrain = buildLand(curWorld, worldFile, spritesBack, spritesFront, sortedDecor, decorKeys);
+		quakeRises = [];
+		terrain = buildLand(curWorld, worldFile, spritesBack, spritesFront, sortedDecor, decorKeys, prepareRise);
 		bakeStillSprites(spritesBack);
 		bakeStillSprites(spritesFront);
-
-		// antes de dibujar nodos y caminos: un nodo 'world' recien superado cambia los dos
-		revealList = collectRevealNodes();
 		buildPaths(revealList);
+		prepareQuake();
 		buildNeighbours();
 
 		// Los nodos se dibujan siempre, estén o no accesibles: lo que se revela al
@@ -726,6 +743,12 @@ class OverworldState extends MusicBeatState
 			placeNodeSprite(spr, node);
 			// un nodo sin sprite no se ve (una salida fuera de la pantalla, un cruce de caminos): solo su camino
 			if (node.image == null || node.image.length < 1) spr.visible = false;
+			// en medio de un puente: no se ve hasta que el puente llega a el
+			else if (onBridge(worldFile, node, terrain) && !keyedOpen(curWorld, worldFile, node, revealList))
+			{
+				spr.visible = false;
+				if (keyedOpen(curWorld, worldFile, node, null)) bridgeNodes.push({sprite: spr, id: node.id});
+			}
 			nodesGroup.add(spr);
 			nodeSprites.set(node.id, spr);
 			if (OverworldData.isOverlayNodeImage(node.image)) overlayNodes.push(spr);
@@ -857,10 +880,10 @@ class OverworldState extends MusicBeatState
 
 	/** Monta el terreno y los decorados de un mundo en esos grupos (ver buildDecor) y devuelve que hay bajo cada pixel. */
 	static function buildLand(world:String, file:OverworldFile, ground:FlxTypedGroup<FlxSprite>, front:FlxTypedGroup<FlxSprite>,
-			sorted:Array<FlxSprite>, keys:Map<FlxSprite, Float>):OverworldTerrain
+			sorted:Array<FlxSprite>, keys:Map<FlxSprite, Float>, ?onHidden:(FlxSprite, OverworldNodeFile) -> Void):OverworldTerrain
 	{
 		var painted:OverworldTerrain = paintedTerrain(world, file);
-		var tiles:Array<FlxSprite> = buildDecor(file, ground, front, sorted, keys, painted);
+		var tiles:Array<FlxSprite> = buildDecor(world, file, ground, front, sorted, keys, painted, onHidden);
 		return painted != null ? painted : new OverworldTerrain(tiles, file.terrain);
 	}
 
@@ -868,9 +891,10 @@ class OverworldState extends MusicBeatState
 	 * Crea los decorados de un mundo y los reparte: el suelo en `ground`, lo de delante en `front` y lo demas (que se
 	 * ordena por altura) en `sorted`, con su base en `keys` (la de toda su pieza, si son de una). Devuelve los tiles
 	 * del terreno (para OverworldTerrain). Con `painted` (paintedTerrain), los tiles van ya juntos en su imagen.
+	 * Los que salen al abrirse un nodo (`opensWith`) no se crean si esta cerrado; si esta abierto, se avisa a `onHidden`.
 	 */
-	static function buildDecor(file:OverworldFile, ground:FlxTypedGroup<FlxSprite>, front:FlxTypedGroup<FlxSprite>, sorted:Array<FlxSprite>,
-			keys:Map<FlxSprite, Float>, ?painted:OverworldTerrain):Array<FlxSprite>
+	static function buildDecor(world:String, file:OverworldFile, ground:FlxTypedGroup<FlxSprite>, front:FlxTypedGroup<FlxSprite>, sorted:Array<FlxSprite>,
+			keys:Map<FlxSprite, Float>, ?painted:OverworldTerrain, ?onHidden:(FlxSprite, OverworldNodeFile) -> Void):Array<FlxSprite>
 	{
 		var terrainSprites:Array<FlxSprite> = [];
 		var paintedPlaced:Bool = false;
@@ -883,6 +907,12 @@ class OverworldState extends MusicBeatState
 				paintedPlaced = true;
 				continue;
 			}
+			var opener:OverworldNodeFile = null;
+			if (data.opensWith != null && data.opensWith.length > 0)
+			{
+				opener = OverworldData.findNode(file, data.opensWith);
+				if (opener == null || !OverworldData.isUnlocked(world, file, opener)) continue;
+			}
 			var spr:FlxSprite = buildSprite(data.image, data.anim, data.fps);
 			spr.setPosition(data.x, data.y);
 			spr.flipX = data.flipX;
@@ -894,6 +924,7 @@ class OverworldState extends MusicBeatState
 				spr.updateHitbox();
 				spr.setPosition(data.x, data.y);
 			}
+			if (opener != null && onHidden != null) onHidden(spr, opener);
 
 			switch (OverworldData.depthOf(data))
 			{
@@ -947,6 +978,7 @@ class OverworldState extends MusicBeatState
 		// los caminos abiertos. El que sale hacia otro mundo de la region solo se ve si de alli tambien se puede salir; y
 		// si el que viene hasta aqui se acaba de abrir, se revela detras del de este lado, como si fuera uno solo
 		var joining:Array<Array<FlxSprite>> = [];
+		var joiningPaths:Array<OverworldPathFile> = [];
 		for (pth in file.paths)
 		{
 			if (!pth.road || !pathOpen(world, file, pth)) continue;
@@ -971,6 +1003,7 @@ class OverworldState extends MusicBeatState
 					ground.add(piece);
 				}
 				joining.push(pieces);
+				joiningPaths.push(pth);
 				continue;
 			}
 			for (piece in pieces)
@@ -980,6 +1013,12 @@ class OverworldState extends MusicBeatState
 			}
 		}
 		var rocks:Array<PathRock> = findPathRocks(world, file, land, null);
+		// lo que tapaba el camino de alli que se abre ahora sigue en pie hasta que el revelado llega a el (los arboles de W7)
+		var falling:Array<PathRock> = [];
+		if (joiningPaths.length > 0)
+			for (rock in findPathRocks(world, file, land, null, joiningPaths))
+				if (!Lambda.exists(rocks, other -> other.x == rock.x && other.y == rock.y)) falling.push(rock);
+		var hidden:Array<OverworldNodeFile> = [for (node in file.nodes) if (onBridge(file, node, land) && !keyedOpen(world, file, node, null)) node];
 		if (!land.shared) land.destroy();
 		if (joining.length > 0)
 		{
@@ -989,7 +1028,7 @@ class OverworldState extends MusicBeatState
 
 		for (node in file.nodes)
 		{
-			if (node.image == null || node.image.length < 1) continue;
+			if (node.image == null || node.image.length < 1 || hidden.contains(node)) continue;
 			var done:Bool = node.animDone != null && node.animDone.length > 0
 				&& (showsWhenOpen(node) ? keyedOpen(world, file, node, null) : OverworldData.isCompleted(world, node.id));
 			var spr:FlxSprite = buildSprite(node.image, done ? node.animDone : node.anim, node.fps);
@@ -1022,13 +1061,29 @@ class OverworldState extends MusicBeatState
 				spr.y += dy;
 				neighbourGroup.add(spr);
 			}
+		for (rock in falling)
+		{
+			rock.sprite = rockSprite(file, rock);
+			rock.sprite.x += dx;
+			rock.sprite.y += dy;
+			rock.x += dx;
+			rock.y += dy;
+			rock.joining = true;
+			neighbourGroup.add(rock.sprite);
+			neighbourRocks.push(rock);
+		}
 	}
 
-	/** Si la salida del otro mundo que vuelve por `exit` (de `world`) esta abierta: entonces los dos estan unidos. */
+	/**
+	 * Si los dos mundos estan unidos por `exit` (de `world`): la salida del otro que vuelve aqui esta abierta y alli hay un
+	 * camino abierto hasta ella (a W8 se nada desde una isla de W1X a la que solo se llega por la estrella de W12).
+	 */
 	static function exitBackOpen(world:String, exit:OverworldNodeFile, ?ignore:Array<String>):Bool
 	{
 		var back:OverworldNodeFile = OverworldData.partnerOf(world, exit);
-		return back != null && OverworldData.isUnlocked(exit.world, OverworldData.loadCached(exit.world), back, ignore);
+		if (back == null) return false;
+		var file:OverworldFile = OverworldData.loadCached(exit.world);
+		return Lambda.exists(file.paths, pth -> (pth.a == back.id || pth.b == back.id) && pathOpen(exit.world, file, pth, ignore));
 	}
 
 	/** Tramos de menos decorados quietos que esto se quedan como sprites sueltos. */
@@ -1433,6 +1488,40 @@ class OverworldState extends MusicBeatState
 	/** Lo que se ha superado o abierto al volver al mapa (collectRevealNodes): "como estaba antes" para isUnlocked. */
 	var revealList:Array<String> = [];
 
+	/** Los nodos de en medio de un puente que se ven cuando el puente que se esta revelando llegue a ellos. */
+	var bridgeNodes:Array<{sprite:FlxSprite, id:String}> = [];
+
+	/**
+	 * Un nivel en medio de un puente (13/12/2026, el usuario, por el rojo de W12): no hay suelo debajo ni se llega nadando, asi
+	 * que sin su camino se veria flotando en el aire o en el agua.
+	 */
+	static function onBridge(file:OverworldFile, node:OverworldNodeFile, land:OverworldTerrain):Bool
+	{
+		if (land == null || land.empty || node.image == null || node.image.length < 1) return false;
+		if (isStandOnImage(node.image) || OverworldData.isOverlayNodeImage(node.image)) return false;
+		if (land.kindAt(node.x, node.y) != OverworldTerrain.NONE) return false;
+		var roads:Bool = false;
+		for (pth in file.paths)
+		{
+			if (pth.a != node.id && pth.b != node.id) continue;
+			if (pth.move == 'swim') return false;
+			if (pth.road) roads = true;
+		}
+		return roads;
+	}
+
+	/** El puente ha llegado: salen los niveles que hay en medio de el (`ids` = null: todos los que falten). */
+	function showBridgeNodes(ids:Array<String>)
+	{
+		for (entry in bridgeNodes.copy())
+		{
+			if (ids != null && !ids.contains(entry.id)) continue;
+			bridgeNodes.remove(entry);
+			entry.sprite.visible = true;
+			puff(entry.sprite.x + entry.sprite.width * 0.5, entry.sprite.y + entry.sprite.height * 0.5);
+		}
+	}
+
 	/** Un nodo con llave se ve abierto si se tiene su llave (ya apuntada) y se ve algun camino hasta el. */
 	static function keyedOpen(world:String, file:OverworldFile, node:OverworldNodeFile, ignore:Array<String>):Bool
 	{
@@ -1681,18 +1770,205 @@ class OverworldState extends MusicBeatState
 			// oleada terminada: la siguiente sale tras una pausa de un puntito
 			revealWaves.shift();
 			var arrived:Array<String> = waveTargets.shift();
-			if (arrived != null) playArrivalUnlocks(arrived);
+			if (arrived != null)
+			{
+				playArrivalUnlocks(arrived);
+				showBridgeNodes(arrived);
+			}
 			revealStep = 0;
 			revealTimer += REVEAL_DOT_TIME;
 			if (revealWaves.length < 1)
 			{
 				revealing = false;
 				breakOpenRocks();
+				showBridgeNodes(null);
 				playDoorUnlocks(true); // lo que quedara por abrir
 				endRevealFocus();
 				startAutoWalk();
 			}
 		}
+	}
+
+	// ------------------------------------------------------------- terremoto: algo sale del mar
+	// 13/12/2026, el usuario: la isla de Bowser de W2X no se ve hasta abrir el camino a su cueva, y entonces sale del mar con
+	// un pequeno terremoto, despacio. Primero las rocas de alrededor, una a una, y al final la isla; despues, el camino.
+	// Los tiempos son los de sounds/overworld/quake.ogg (tools/build_quake_sound.py): si cambian, cambiar los dos.
+	static inline final SFX_QUAKE:String = 'overworld/quake';
+	/** Lo que se espera con el mapa ya a la vista. */
+	static inline final QUAKE_DELAY:Float = 0.8;
+	/** Cuando empieza a salir la primera roca y en cuanto tiempo han empezado todas. */
+	static inline final QUAKE_ROCKS_AT:Float = 2.0;
+	static inline final QUAKE_ROCKS_TIME:Float = 3.0;
+	static inline final QUAKE_ROCK_RISE:Float = 0.6;
+	/** Cuando empieza a salir lo grande y lo que tarda. */
+	static inline final QUAKE_MAIN_AT:Float = 5.6;
+	static inline final QUAKE_MAIN_RISE:Float = 4.6;
+	/** El golpe final y el silencio de despues, antes de que se abra el camino. */
+	static inline final QUAKE_END_AT:Float = 10.2;
+	static inline final QUAKE_TOTAL:Float = 11.6;
+	/** Lo mas que se mueve el mapa, en pixeles suyos, mientras salen las rocas, lo grande y en el golpe. */
+	static final QUAKE_SHAKE:Array<Float> = [1, 2, 3];
+
+	var quakeRises:Array<QuakeRise> = [];
+	var quaking:Bool = false;
+	var quakeTime:Float = 0;
+	var quakeFocus:Array<Float> = null;
+	var quakeSplash:Float = 0;
+	var quakeStep:Float = 0;
+	var shakeX:Int = 0;
+	var shakeY:Int = 0;
+
+	/** Un decorado que no se veia: si el nodo que lo saca se acaba de abrir, espera debajo del agua (buildDecor). */
+	function prepareRise(spr:FlxSprite, opener:OverworldNodeFile)
+	{
+		if (revealList.length < 1 || OverworldData.isUnlocked(curWorld, worldFile, opener, revealList)) return;
+		quakeRises.push({sprite: spr, y: spr.y, height: Std.int(spr.height), start: 0, time: 0, shown: 0});
+	}
+
+	/** Reparte los tiempos: los pequenos, de abajo arriba (el cerco se cierra por detras), y los grandes, al final. */
+	function prepareQuake()
+	{
+		if (quakeRises.length < 1) return;
+		var tallest:Int = 0;
+		for (rise in quakeRises) if (rise.height > tallest) tallest = rise.height;
+		var small:Array<QuakeRise> = [for (rise in quakeRises) if (rise.height < tallest) rise];
+		haxe.ds.ArraySort.sort(small, (a, b) -> a.y == b.y ? Std.int(a.sprite.x - b.sprite.x) : Std.int(b.y - a.y));
+
+		var min:Array<Float> = [1e9, 1e9];
+		var max:Array<Float> = [-1e9, -1e9];
+		for (rise in quakeRises)
+		{
+			var index:Int = small.indexOf(rise);
+			rise.start = index < 0 ? (small.length < 1 ? QUAKE_ROCKS_AT : QUAKE_MAIN_AT) : QUAKE_ROCKS_AT + QUAKE_ROCKS_TIME * index / Math.max(1, small.length - 1);
+			rise.time = index < 0 ? QUAKE_END_AT - rise.start : QUAKE_ROCK_RISE;
+			min = [Math.min(min[0], rise.sprite.x), Math.min(min[1], rise.y)];
+			max = [Math.max(max[0], rise.sprite.x + rise.sprite.width), Math.max(max[1], rise.y + rise.height)];
+			rise.sprite.visible = false;
+		}
+		quakeFocus = [(min[0] + max[0]) * 0.5, (min[1] + max[1]) * 0.5];
+		quakeTime = -QUAKE_DELAY;
+		quaking = true;
+	}
+
+	function updateQuake(elapsed:Float)
+	{
+		var before:Float = quakeTime;
+		quakeTime += elapsed;
+		if (quakeTime < 0) return;
+		if (before < 0)
+		{
+			sfx(SFX_QUAKE, 0.85);
+			OverworldMusic.duck(0.12, 1.2);
+			// BF se gira a mirar
+			if (quakeFocus[1] < playerY)
+				playAnim((inWater(getCurrentNode()) && player.animation.getByName('swim_up') != null) ? 'swim_up' : 'walk_up');
+		}
+
+		// cuanto tiembla: empieza flojo, crece al salir lo grande y acaba con un golpe que se apaga
+		var strength:Float = 0;
+		if (quakeTime < QUAKE_MAIN_AT) strength = QUAKE_SHAKE[0] * Math.min(1, quakeTime / 0.6);
+		else if (quakeTime < QUAKE_END_AT) strength = QUAKE_SHAKE[1];
+		else strength = QUAKE_SHAKE[2] * Math.max(0, 1 - (quakeTime - QUAKE_END_AT) / 0.7);
+		quakeStep -= elapsed;
+		if (quakeStep <= 0)
+		{
+			quakeStep = 0.04;
+			var range:Int = Math.round(strength);
+			shakeX = range < 1 ? 0 : FlxG.random.int(-range, range);
+			shakeY = range < 1 ? 0 : FlxG.random.int(-range, range);
+		}
+
+		quakeSplash -= elapsed;
+		var splash:Bool = quakeSplash <= 0;
+		if (splash) quakeSplash = 0.07;
+		for (rise in quakeRises)
+		{
+			if (quakeTime < rise.start) continue;
+			var done:Float = Math.min(1, (quakeTime - rise.start) / rise.time);
+			var shown:Int = Std.int(Math.max(1, Math.round(rise.height * done)));
+			if (rise.shown < 1) puff(rise.sprite.x + rise.sprite.width * 0.5, rise.y + rise.height - 3);
+			if (shown != rise.shown) showRisen(rise, shown);
+			if (!splash || done >= 1) continue;
+			// lo grande levanta mas agua, con espuma en toda su base
+			var big:Bool = rise.time > QUAKE_ROCK_RISE;
+			for (i in 0...(big ? 3 : 1)) splashAt(rise.sprite.x + FlxG.random.float(0, rise.sprite.width), rise.y + rise.height, true);
+			if (big) for (i in 0...9) splashAt(rise.sprite.x + FlxG.random.float(2, rise.sprite.width - 3), rise.y + rise.height + FlxG.random.int(-1, 1), false);
+		}
+
+		if (before < QUAKE_END_AT && quakeTime >= QUAKE_END_AT)
+		{
+			sfx(SFX_UNLOCK);
+			for (rise in quakeRises)
+				if (rise.time > QUAKE_ROCK_RISE)
+					for (i in 0...5) puff(rise.sprite.x + rise.sprite.width * i / 4, rise.y + rise.height - 4);
+			OverworldMusic.duck(1, 2.5);
+		}
+		if (quakeTime >= QUAKE_TOTAL) endQuake();
+	}
+
+	/** Deja ver los `shown` pixeles de arriba: lo demas sigue debajo del agua, que llega a la altura de su base. */
+	function showRisen(rise:QuakeRise, shown:Int)
+	{
+		var spr:FlxSprite = rise.sprite;
+		rise.shown = shown;
+		spr.visible = true;
+		// clipRect vuelve a coger el fotograma por su numero, y buildSprite puede haberlo puesto a mano
+		var index:Int = spr.frames.frames.indexOf(spr.frame);
+		if (index > -1 && spr.animation.frameIndex != index) spr.animation.frameIndex = index;
+		if (shown >= rise.height)
+		{
+			spr.clipRect = null;
+			spr.y = rise.y;
+			return;
+		}
+		spr.clipRect = flixel.math.FlxRect.get(0, 0, spr.frameWidth, shown * spr.frameHeight / rise.height);
+		spr.y = rise.y + rise.height - shown;
+	}
+
+	/** Las gotas y la espuma del terremoto, que se van reutilizando. */
+	var quakeDrops:FlxTypedGroup<FlxSprite> = null;
+
+	/** Una gota que salta del agua y vuelve a caer (`jump`) o un poco de espuma que se queda un momento. */
+	function splashAt(x:Float, y:Float, jump:Bool)
+	{
+		if (quakeDrops == null)
+		{
+			quakeDrops = new FlxTypedGroup<FlxSprite>();
+			insert(members.indexOf(marksGroup), quakeDrops);
+		}
+		var drop:FlxSprite = quakeDrops.recycle(FlxSprite, () -> new FlxSprite().makeGraphic(1, 1, ROAD_WATER_COLOR));
+		drop.setGraphicSize(FlxG.random.bool(45) ? 2 : 1, jump ? 2 : 1);
+		drop.updateHitbox();
+		drop.setPosition(Math.round(x), Math.round(y) - 1);
+		drop.velocity.set(jump ? FlxG.random.float(-14, 14) : 0, jump ? FlxG.random.float(-46, -24) : 0);
+		drop.acceleration.y = jump ? 130 : 0;
+		new FlxTimer().start(jump ? FlxG.random.float(0.35, 0.6) : FlxG.random.float(0.1, 0.25), function(_:FlxTimer) drop.kill());
+	}
+
+	/** Todo quieto: ahora se abre el camino, con la camara aun alli, y al acabar vuelve a BF. */
+	function endQuake()
+	{
+		for (rise in quakeRises) showRisen(rise, rise.height);
+		quakeRises = [];
+		quaking = false;
+		shakeX = shakeY = 0;
+		idleAnim();
+		revealFocus = quakeFocus;
+		if (revealing) revealTimer = 0;
+		else endRevealFocus();
+	}
+
+	/** El temblor mueve solo el dibujo, en pixeles enteros del mapa: la camara sigue donde estaba. */
+	override function draw()
+	{
+		if (shakeX == 0 && shakeY == 0)
+		{
+			super.draw();
+			return;
+		}
+		camGame.scroll.add(shakeX, shakeY);
+		super.draw();
+		camGame.scroll.subtract(shakeX, shakeY);
 	}
 
 	/** Cuantos trozos se han revelado: cada pocos sale una nubecita de humo, como en Mario's Madness. */
@@ -1749,13 +2025,17 @@ class OverworldState extends MusicBeatState
 
 	/** Las rocas de este mundo que siguen en pie, con su sitio. */
 	var pathRocks:Array<PathRock> = [];
+	/** Las de un mundo de al lado cuyo camino hasta aqui se abre ahora (buildNeighbour). */
+	var neighbourRocks:Array<PathRock> = [];
 
 	/**
-	 * Donde van las rocas de un mundo (OverworldFile.rocks; 13/12/2026, el usuario: rocas en W2 y W8, arboles en W5): encima de cada nivel
-	 * cerrado y a lo largo de cada camino cerrado, sin pisar los caminos abiertos ni las estructuras. Los caminos que salen
-	 * del mundo no llevan. `ignoreCompleted`: como estaba todo antes de superar esos nodos (lo que se va a revelar).
+	 * Donde van las rocas de un mundo (OverworldFile.rocks; 13/12/2026, el usuario: rocas en W2 y W4, arboles en W7): encima de cada nivel
+	 * cerrado y a lo largo de cada camino cerrado, sin pisar los caminos abiertos ni las estructuras. De los caminos que salen
+	 * del mundo, solo llevan los que abre un nivel de aqui (el de W7 a W8). `ignoreCompleted`: como estaba todo antes de
+	 * superar esos nodos (lo que se va a revelar). `stillClosed`: caminos ya abiertos que todavia no se ven.
 	 */
-	static function findPathRocks(world:String, file:OverworldFile, land:OverworldTerrain, ignoreCompleted:Array<String>):Array<PathRock>
+	static function findPathRocks(world:String, file:OverworldFile, land:OverworldTerrain, ignoreCompleted:Array<String>,
+			?stillClosed:Array<OverworldPathFile>):Array<PathRock>
 	{
 		var rocks:Array<PathRock> = [];
 		if (file.rocks == null || land == null || land.empty || !OverworldData.imageExists(file.rocks.image)) return rocks;
@@ -1769,8 +2049,9 @@ class OverworldState extends MusicBeatState
 			var nodeB:OverworldNodeFile = OverworldData.findNode(file, pth.b);
 			if (nodeA == null || nodeB == null) continue;
 			var samples:Array<Array<Float>> = sampleLine(buildLine(pth, nodeA, nodeB));
-			if (pathOpen(world, file, pth, ignoreCompleted)) open.push(samples);
-			else if (nodeA.type != 'exit' && nodeB.type != 'exit') closed.push(samples);
+			var exit:OverworldNodeFile = nodeA.type == 'exit' ? nodeA : (nodeB.type == 'exit' ? nodeB : null);
+			if (pathOpen(world, file, pth, ignoreCompleted) && (stillClosed == null || !stillClosed.contains(pth))) open.push(samples);
+			else if (exit == null || OverworldData.anyoneUnlocks(file, exit.id)) closed.push(samples);
 		}
 
 		/** Pone una roca ahi si cabe. */
@@ -1812,15 +2093,15 @@ class OverworldState extends MusicBeatState
 					var height:Float = other.image.indexOf('smw_castle') > -1 ? ROCK_TOWER_UP : ROCK_STRUCTURE_UP;
 					if (dx < ROCK_STRUCTURE_X && up < height && up > -ROCK_CLEAR_Y) return false;
 				}
-				else if (dx < ROCK_CLEAR_X + 2 && Math.abs(up) < ROCK_CLEAR_Y && OverworldData.isUnlocked(world, file, other, ignoreCompleted)) return false;
+				else if (dx < ROCK_CLEAR_X + 2 && Math.abs(up) < ROCK_CLEAR_Y && nodeShown(world, file, other, ignoreCompleted, stillClosed)) return false;
 			}
-			rocks.push({x: x, y: y, water: water, node: node, nodeKey: 0, sprite: null});
+			rocks.push({x: x, y: y, water: water, node: node, nodeKey: 0, sprite: null, joining: false});
 			return true;
 		}
 
 		for (node in file.nodes)
 			if (node.image != null && node.image.length > 0 && node.type != 'exit' && !isStandOnImage(node.image)
-				&& !OverworldData.isOverlayNodeImage(node.image) && !OverworldData.isUnlocked(world, file, node, ignoreCompleted))
+				&& !OverworldData.isOverlayNodeImage(node.image) && !nodeShown(world, file, node, ignoreCompleted, stillClosed))
 				add(node.x, node.y, node);
 		for (samples in closed)
 		{
@@ -1834,6 +2115,19 @@ class OverworldState extends MusicBeatState
 			}
 		}
 		return rocks;
+	}
+
+	/**
+	 * Si un nodo esta a la vista, sin rocas. Uno al que se llega por dos sitios empieza abierto aunque aqui tambien lo abra
+	 * otro (el nivel rojo de W7, al que se llega a nado desde W8): ese sigue tapado hasta que se ve un camino hasta el.
+	 */
+	static function nodeShown(world:String, file:OverworldFile, node:OverworldNodeFile, ?ignoreCompleted:Array<String>,
+			?stillClosed:Array<OverworldPathFile>):Bool
+	{
+		if (!OverworldData.isUnlocked(world, file, node, ignoreCompleted)) return false;
+		if (!node.unlocked || !OverworldData.anyoneUnlocks(file, node.id)) return true;
+		return Lambda.exists(file.paths, pth -> (pth.a == node.id || pth.b == node.id)
+			&& (stillClosed == null || !stillClosed.contains(pth)) && pathOpen(world, file, pth, ignoreCompleted));
 	}
 
 	/** Si una roca en (x, y) pisaria ese camino. */
@@ -1876,7 +2170,7 @@ class OverworldState extends MusicBeatState
 	/** El camino llega hasta aqui: las rocas que hay encima de este trozo se deshacen en humo. */
 	function breakRocksUnder(piece:FlxSprite)
 	{
-		for (rock in pathRocks.copy())
+		for (rock in pathRocks.concat(neighbourRocks))
 			if (rock.x > piece.x - ROCK_CLEAR_X + ROAD_RADIUS && rock.x < piece.x + piece.width + ROCK_CLEAR_X - ROAD_RADIUS
 				&& rock.y > piece.y - ROCK_CLEAR_Y + ROAD_RADIUS && rock.y < piece.y + piece.height + ROCK_CLEAR_Y - ROAD_RADIUS)
 				breakRock(rock);
@@ -1885,13 +2179,14 @@ class OverworldState extends MusicBeatState
 	/** Al acabar de revelarse (o al saltarselo), fuera las que queden encima de algo abierto. */
 	function breakOpenRocks()
 	{
+		for (rock in neighbourRocks.copy()) breakRock(rock);
 		if (pathRocks.length < 1) return;
 		var lines:Array<Array<Array<Float>>> = [];
 		for (pth in worldFile.paths)
 			if (isPathOpen(pth)) lines.push(sampleLine(buildLine(pth, OverworldData.findNode(worldFile, pth.a), OverworldData.findNode(worldFile, pth.b))));
 		for (rock in pathRocks.copy())
 		{
-			var over:Bool = rock.node != null && OverworldData.isUnlocked(curWorld, worldFile, rock.node);
+			var over:Bool = rock.node != null && nodeShown(curWorld, worldFile, rock.node);
 			for (samples in lines) if (!over) over = rockOverLine(rock.x, rock.y, samples);
 			if (over) breakRock(rock);
 		}
@@ -1899,7 +2194,8 @@ class OverworldState extends MusicBeatState
 
 	function breakRock(rock:PathRock)
 	{
-		pathRocks.remove(rock);
+		if (rock.joining) neighbourRocks.remove(rock);
+		else pathRocks.remove(rock);
 		sortedDecor.remove(rock.sprite);
 		rock.sprite.kill();
 		puff(rock.x, rock.y);
@@ -1942,6 +2238,7 @@ class OverworldState extends MusicBeatState
 		waveTargets = [];
 		revealing = false;
 		breakOpenRocks();
+		showBridgeNodes(null);
 		playDoorUnlocks(true); // si se salto el revelado antes de que llegaran
 		endRevealFocus();
 		startAutoWalk();
@@ -2059,7 +2356,7 @@ class OverworldState extends MusicBeatState
 	 *   suelo que tenga algo de agua o aire es puente entero (tambien lo que pase por el acantilado); uno que solo
 	 *   cruza acantilado es escalera. Asi el puente se revela con el camino, trozo a trozo;
 	 * - un puente de tablones dibujado en el terreno (OverworldTerrain.BRIDGE) o una enredadera (VINE): nada (BF anda
-	 *   por el primero y trepa por la segunda).
+	 *   por el primero y trepa por la segunda), salvo que el mundo pinte la enredadera con el camino (`roads.vine`).
 	 * Sin `terrain` (un mapa sin tiles) hace como antes: `isLand` dice que es tierra (franja) y que agua
 	 * (puntitos); sin ninguno de los dos, todo es franja.
 	 * `bridgeEnds`: si el nodo de `a` / el de `b` esta sobre un puente horizontal (un puente vertical que llega ahi se
@@ -2145,7 +2442,7 @@ class OverworldState extends MusicBeatState
 			}
 		}
 		// los puentes que pasan por encima del suelo (un paso elevado): solo los caminos en horizontal
-		var over:Array<Bool> = [for (i in 0...samples.length) !swim && inBridgeZone(style, samples[i]) && sampleAcross(samples, i)];
+		var over:Array<Bool> = [for (i in 0...samples.length) !swim && style != null && inZones(style.bridges, samples[i]) && sampleAcross(samples, i)];
 		for (i in 0...samples.length)
 			if (over[i])
 			{
@@ -2174,8 +2471,8 @@ class OverworldState extends MusicBeatState
 			var axis:Int = vertical ? 1 : 0;
 			var lo:Int = pix(Math.min(samples[ci][axis], samples[cj][axis]));
 			var hi:Int = pix(Math.max(samples[ci][axis], samples[cj][axis]));
-			// un mundo con agarres propios los lleva en todas sus paredes
-			var stone:Bool = useTerrain && ((style != null && style.holds != null) || terrain.isStoneCliff([for (k in ci...cj + 1) samples[k]]));
+			// un mundo con agarres propios los lleva en todas sus paredes; los demas, en la piedra y donde diga `roads.stone`
+			var stone:Bool = useTerrain && ((style != null && (style.holds != null || inZones(style.stone, samples[ci]))) || terrain.isStoneCliff([for (k in ci...cj + 1) samples[k]]));
 			var info:ClimbRun = {lo: lo, hi: hi, vertical: vertical, stone: stone};
 			for (k in ci...cj + 1) climbs[k] = info;
 			ci = cj + 1;
@@ -2210,6 +2507,7 @@ class OverworldState extends MusicBeatState
 				var s:Array<Float> = samples[i];
 				if (rainbow) addRainbowSlice(circles, samples, i);
 				else if (kinds[i] == OverworldTerrain.GROUND) circles.push({x: s[0], y: s[1], r: ROAD_RADIUS, color: roadColor(style, s[0], s[1]), mask: useTerrain});
+				else if (kinds[i] == OverworldTerrain.VINE) addVineSlice(circles, s, style);
 				else if (bridge[i]) addBridgeSlice(circles, samples, i, bridge, bridgeH, bridgeEnds, style);
 				else if (ladder[i]) addClimbSlice(circles, samples, i, phase[i], climbs[i], style);
 				else if (dot[i]) circles.push({x: s[0], y: s[1], r: 1.2, color: ROAD_WATER_COLOR});
@@ -2257,13 +2555,13 @@ class OverworldState extends MusicBeatState
 		return value == null ? ROAD_COLOR : (value & 0xFFFFFF) | 0xFF000000;
 	}
 
-	/** El punto cae en un paso elevado del mundo (OverworldFile.roads.bridges). */
-	static function inBridgeZone(style:OverworldRoadStyle, point:Array<Float>):Bool
+	/** El punto cae en alguno de los rectangulos [x, y, ancho, alto] (roads.bridges, roads.stone). */
+	static function inZones(zones:Array<Array<Float>>, point:Array<Float>):Bool
 	{
-		if (style == null || style.bridges == null) return false;
+		if (zones == null) return false;
 		var x:Int = pix(point[0]);
 		var y:Int = pix(point[1]);
-		for (zone in style.bridges)
+		for (zone in zones)
 			if (zone != null && zone.length > 3 && x >= zone[0] && y >= zone[1] && x < zone[0] + zone[2] && y < zone[1] + zone[3]) return true;
 		return false;
 	}
@@ -2497,6 +2795,20 @@ class OverworldState extends MusicBeatState
 			var color:Int = piece.getPixel32(col, row);
 			if ((color >>> 24) < 0x80) continue;
 			circles.push({x: cx - half + col + 0.5, y: cy + 0.5, r: 0.5, color: color});
+		}
+	}
+
+	/** Una fila de la enredadera del mundo (`roads.vine`), si la lleva: casa con las de al lado por su altura en el mapa. */
+	static function addVineSlice(circles:Array<RoadCircle>, sample:Array<Float>, ?style:OverworldRoadStyle)
+	{
+		var piece:openfl.display.BitmapData = (style == null || style.vine == null) ? null : bridgePixels(style.vine);
+		if (piece == null) return;
+		var left:Int = pix(sample[0]) - Std.int(piece.width / 2);
+		var y:Int = pix(sample[1]);
+		for (col in 0...piece.width)
+		{
+			var color:Int = piece.getPixel32(col, posMod(y, piece.height));
+			if ((color >>> 24) >= 0x80) circles.push({x: left + col + 0.5, y: y + 0.5, r: 0.5, color: color});
 		}
 	}
 
@@ -2777,23 +3089,28 @@ class OverworldState extends MusicBeatState
 		hintTxt = new FlxText(0, 0, 10, 'ACCEPT: enter    $backHint    R twice: reset this world and its subworlds', 14);
 		hintTxt.visible = false;
 
-		// progreso y secretos: abajo en el borde del marco, pequenos y en negro (MM no los tiene)
+		// abajo en el borde del marco, pequenos y en negro (MM no los tiene): a la izquierda, el nombre del mundo
+		// (13/12/2026, los que eligio el usuario) y, a la derecha, el progreso y los secretos
+		var worldName:String = worldFile.displayName != null ? worldFile.displayName : '';
+		if (worldName.length > 0) addBorderText(worldName.toUpperCase(), LEFT);
 		var parts:Array<String> = [];
 		var count:Array<Int> = OverworldData.levelCount(curWorld, worldFile, parentWorlds());
 		if (count[1] > 0) parts.push('CLEARED ${count[0]}/${count[1]}');
 		var secrets:Array<Int> = OverworldData.secretCount(curWorld, worldFile);
 		if (secrets[1] > 0) parts.push('SECRETS ${secrets[0]}/${secrets[1]}');
-		if (parts.length > 0)
-		{
-			// mario2.ttf (la del HUD de Mario's Madness): la de SMW no tiene "/" y sus numeros son pequenos
-			var progressTxt:FlxText = new FlxText(VIEW_X, VIEW_Y + VIEW_H + 12, VIEW_W, parts.join('    '), 20);
-			progressTxt.setFormat(Paths.font('mario2.ttf'), 20, FlxColor.BLACK, RIGHT);
-			progressTxt.antialiasing = false;
-			progressTxt.cameras = [camHUD];
-			add(progressTxt);
-		}
+		if (parts.length > 0) addBorderText(parts.join('   '), RIGHT);
 
 		updateNameText();
+	}
+
+	/** Un texto en el borde de abajo del marco. mario2.ttf (la del HUD de Mario's Madness): la de SMW no tiene "/". */
+	function addBorderText(text:String, side:FlxTextAlign)
+	{
+		var txt:FlxText = new FlxText(VIEW_X, VIEW_Y + VIEW_H + 14, VIEW_W, text, 16);
+		txt.setFormat(Paths.font('mario2.ttf'), 16, FlxColor.BLACK, side);
+		txt.antialiasing = false;
+		txt.cameras = [camHUD];
+		add(txt);
 	}
 
 	static inline final SECRET_COLOR:FlxColor = 0xFFFFD84A;
@@ -2814,6 +3131,7 @@ class OverworldState extends MusicBeatState
 		}
 
 		if (exploring) updateExplore(elapsed);
+		else if (quaking) updateQuake(elapsed);
 		else if (revealing) updateReveal(elapsed);
 		else if (walking) updateWalk(elapsed);
 		else if (!busy && !entering) updateInput();
@@ -2822,6 +3140,12 @@ class OverworldState extends MusicBeatState
 		if (camFollow != null)
 		{
 			if (exploring) camFollow.setPosition(exploreX, exploreY);
+			else if (quaking)
+			{
+				// va despacio de BF a lo que esta saliendo
+				var t:Float = FlxEase.sineInOut(Math.max(0, Math.min(1, quakeTime / QUAKE_ROCKS_AT)));
+				camFollow.setPosition(playerX + (quakeFocus[0] - playerX) * t, playerY + (quakeFocus[1] - playerY) * t);
+			}
 			else if (revealFocus != null) camFollow.setPosition(revealFocus[0], revealFocus[1]);
 			else camFollow.setPosition(playerX, playerY);
 		}
@@ -3012,8 +3336,7 @@ class OverworldState extends MusicBeatState
 				return;
 			}
 
-			arrivingFrom = curWorld;
-			arrivingAt = partnerId(exit);
+			arriveFrom(curWorld, exit);
 
 			// de lado hacia un mapa de mas arriba en la cadena: lo de debajo de el ya no vale
 			var ancestor:Int = stackIndexOf(exit.world);
@@ -3622,8 +3945,7 @@ class OverworldState extends MusicBeatState
 		var star:Bool = OverworldData.isStarWarp(node);
 		var go:Void->Void = function()
 		{
-			arrivingByWarp = from;
-			arrivingAt = partnerId(node);
+			arriveFrom(from, node);
 			curWorld = target;
 			curNodeId = null;
 			// un warp es un salto global (p. ej. al mundo central): la pila de submundos de donde
@@ -3827,11 +4149,17 @@ class OverworldState extends MusicBeatState
 		return null;
 	}
 
-	/** El id de la puerta del otro mundo por la que se sale al entrar por esta (OverworldData.partnerOf), o null. */
-	function partnerId(node:OverworldNodeFile):String
+	/**
+	 * Apunta como se llega al otro mundo al entrar por `node` (de `from`): por la puerta de alli que hace pareja con esta
+	 * (OverworldData.partnerOf), encima de ella si es un warp o andando desde ella si es una salida.
+	 */
+	static function arriveFrom(from:String, node:OverworldNodeFile)
 	{
-		var partner:OverworldNodeFile = OverworldData.partnerOf(curWorld, node);
-		return partner == null ? null : partner.id;
+		var partner:OverworldNodeFile = OverworldData.partnerOf(from, node);
+		var type:String = partner == null ? node.type : partner.type;
+		arrivingByWarp = type == 'warp' ? from : null;
+		arrivingFrom = type == 'exit' ? from : null;
+		arrivingAt = partner == null ? null : partner.id;
 	}
 
 	function startLevel(node:OverworldNodeFile)
@@ -4239,6 +4567,18 @@ typedef PathRock =
 	var node:OverworldNodeFile;
 	var nodeKey:Float;
 	var sprite:FlxSprite;
+	var joining:Bool; // de un mundo de al lado: su camino se abre a la vez que el de aqui
+}
+
+/** Un decorado que sale del mar en el terremoto: de donde, cuando y cuanto tarda. */
+typedef QuakeRise =
+{
+	var sprite:FlxSprite;
+	var y:Float;        // donde acaba
+	var height:Int;     // lo que mide: sale entero de debajo del agua
+	var start:Float;    // segundo del terremoto en que empieza a salir
+	var time:Float;
+	var shown:Int;      // pixeles ya fuera
 }
 
 /** Un tramo de escalera de un camino: de `lo` a `hi` (en y si es `vertical`, si no en x) y si la pared es de piedra. */

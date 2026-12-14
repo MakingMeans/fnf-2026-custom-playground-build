@@ -1,37 +1,33 @@
 {
 	"first": [
 		{
-			"text": "HOT, ISN'T IT?",
+			"text": "SAND. SUN. SALT WATER.",
 			"face": "goofy"
 		},
 		{
-			"text": "THIS PLACE BURNS AWAY\nALL THAT IS NOT NEEDED.",
-			"face": "focus"
-		},
-		{
-			"text": "AND YET, HERE YOU ARE.",
-			"face": "surprised"
-		},
-		{
-			"text": "THE KEYS YOU CARRY\nDO NOT MELT.",
+			"text": "I DO NOT CARE FOR\nANY OF THEM.",
 			"face": "talk"
 		},
 		{
-			"text": "REMEMBER THAT.",
+			"text": "THE SEA BROUGHT YOU\nTO THESE ISLANDS.",
+			"face": "surprised"
+		},
+		{
+			"text": "A STAR, FAR FROM HERE,\nLEADS TO A WORLD LONG LOST.",
 			"face": "scary"
 		},
 		{
-			"text": "MY SHELVES ARE STILL EMPTY.\nNOT FOR LONG.",
+			"text": "MY SHELVES ARE STILL EMPTY.\nENJOY THE VIEW.",
 			"face": "talk"
 		}
 	],
 	"return": [
 		{
-			"text": "STILL NOT ASHES?",
+			"text": "SUNBURNED ALREADY?",
 			"face": "goofy"
 		},
 		{
-			"text": "THE CASTLE ACROSS THE LONG\nBRIDGE GUARDS THE WAY OUT.",
+			"text": "THE BRIDGE PAST THE LAGOON\nENDS UNDER THE FALLS.",
 			"face": "focus"
 		}
 	]

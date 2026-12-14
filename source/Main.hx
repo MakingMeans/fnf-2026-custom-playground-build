@@ -91,6 +91,8 @@ class Main extends Sprite
 		Mods.loadTopMod();
 
 		FlxG.save.bind('funkin', CoolUtil.getSavePath());
+		// una partida de antes del 13/12/2026 lleva los numeros viejos de los mundos (las pruebas no tocan la partida)
+		if (!isTestRun() && backend.OverworldData.updateNumbering(FlxG.save.data)) FlxG.save.flush();
 		Highscore.load();
 
 		#if HSCRIPT_ALLOWED
@@ -168,6 +170,17 @@ class Main extends Sprite
 			{
 				initDirectLaunch();
 				var lines:Array<String> = [];
+				// como quedaria la partida con los numeros de ahora (sobre una copia: aqui no se guarda nada)
+				var copy:Dynamic = haxe.Unserializer.run(haxe.Serializer.run(FlxG.save.data));
+				var keys = function():String
+				{
+					var progress:Map<String, Bool> = copy.overworldProgress;
+					var list:Array<String> = progress == null ? [] : [for (key in progress.keys()) key];
+					list.sort(Reflect.compare);
+					return 'superados $list\n  visitados ${copy.overworldVisited}\n  EXP ${copy.overworldXPGiven}\n  sitio ${haxe.Json.stringify(copy.overworldPosition)}\n  tiendas ${haxe.Json.stringify(copy.gasterShops)}';
+				};
+				lines.push('PARTIDA (numeros ${copy.overworldNumbering})\n  ' + keys());
+				if (backend.OverworldData.updateNumbering(copy)) lines.push('PARTIDA CONVERTIDA\n  ' + keys());
 				for (world in backend.OverworldData.listWorlds())
 				{
 					var file = backend.OverworldData.load(world);
@@ -420,6 +433,13 @@ class Main extends Sprite
 	 * -song, el editor...) se saltaban: sin esto se jugaba con las opciones por defecto (teclas,
 	 * downscroll, offset, shaders...) en vez de con las tuyas.
 	 */
+	/** Una prueba o una captura (siempre van con -mute): no cambia nada de la partida del jugador. */
+	static function isTestRun():Bool
+	{
+		for (flag in ['-mute', '-shot', '-check-worlds', '-playtest']) if (Sys.args().contains(flag)) return true;
+		return false;
+	}
+
 	static function initDirectLaunch():Void
 	{
 		ClientPrefs.loadPrefs();

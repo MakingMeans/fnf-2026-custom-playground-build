@@ -40,7 +40,7 @@ Las 19 canciones que ya están portadas, si tienen algún secreto programado y e
   distinto del normal.
 - **Al ponerla en un nodo:** en el editor, pestaña *Nodo*, la salida secreta va en modo `cancion` y se elige qué nodo
   abre. Sin eso, reunir las esmeraldas no abre nada en el mapa.
-- **Antes:** estaba en W1 y su secreto abría el camino a Endless y a W4.
+- **Antes:** estaba en W1 y su secreto abría el camino a Endless y al bosque (hoy W6).
 
 ### Bad Day: la llave escondida
 

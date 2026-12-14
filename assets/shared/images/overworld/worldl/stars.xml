@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="stars.png">
+	<SubTexture name="star0000" x="0" y="0" width="192" height="80" frameX="0" frameY="0" frameWidth="192" frameHeight="80"/>
+	<SubTexture name="star0001" x="192" y="0" width="192" height="80" frameX="0" frameY="0" frameWidth="192" frameHeight="80"/>
+	<SubTexture name="star0002" x="0" y="80" width="192" height="80" frameX="0" frameY="0" frameWidth="192" frameHeight="80"/>
+	<SubTexture name="star0003" x="192" y="80" width="192" height="80" frameX="0" frameY="0" frameWidth="192" frameHeight="80"/>
+	<SubTexture name="star0004" x="0" y="160" width="192" height="80" frameX="0" frameY="0" frameWidth="192" frameHeight="80"/>
+	<SubTexture name="star0005" x="192" y="160" width="192" height="80" frameX="0" frameY="0" frameWidth="192" frameHeight="80"/>
+	<SubTexture name="star0006" x="0" y="240" width="192" height="80" frameX="0" frameY="0" frameWidth="192" frameHeight="80"/>
+	<SubTexture name="star0007" x="192" y="240" width="192" height="80" frameX="0" frameY="0" frameWidth="192" frameHeight="80"/>
+</TextureAtlas>

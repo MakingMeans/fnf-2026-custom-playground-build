@@ -5,10 +5,12 @@
 		"worlds": [
 			{"world": "world1", "x": 40, "y": 608},
 			{"world": "world2", "x": 80, "y": 354},
-			{"world": "world4", "x": 344, "y": 450},
-			{"world": "worldm1", "x": 360, "y": 688},
-			{"world": "world5", "x": 408, "y": 204},
-			{"world": "worldx", "x": 0, "y": 0}
+			{"world": "world6", "x": 344, "y": 450},
+			{"world": "world2x", "x": 360, "y": 688},
+			{"world": "world7", "x": 408, "y": 204},
+			{"world": "world1x", "x": 0, "y": 48},
+			{"world": "world8", "x": 420, "y": 0},
+			{"world": "world3x", "x": 120, "y": 864}
 		]
 	}
 }

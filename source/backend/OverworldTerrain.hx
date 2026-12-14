@@ -26,7 +26,7 @@ class OverworldTerrain
 	public static inline final EDGE:Int = 3;
 	/** Puente de tablones dibujado en el terreno: se anda por el como por el suelo, pero sin franja beis encima. */
 	public static inline final BRIDGE:Int = 4;
-	/** Algo por lo que se trepa ya dibujado en el terreno (la enredadera de W6): tampoco se pinta nada encima. */
+	/** Algo por lo que se trepa ya dibujado en el terreno (la enredadera de W12): tampoco se pinta nada encima. */
 	public static inline final VINE:Int = 5;
 
 	/** Donde los caminos no necesitan puente ni escalera: el suelo y lo que ya viene dibujado para pasar. */

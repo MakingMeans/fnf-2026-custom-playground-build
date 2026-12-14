@@ -20,7 +20,7 @@ import haxe.Json;
 class DanmakuData
 {
 	/** Orden de los castillos (y de la lista de Extras). */
-	public static final LIST:Array<String> = ['conch', 'turntable', 'crystal', 'sentinel', 'metronome', 'maestro', 'drum', 'amp']; // en el orden de los mundos (W1-W4, W6-W9)
+	public static final LIST:Array<String> = ['conch', 'turntable', 'crystal', 'drum', 'amp', 'sentinel', 'maestro', 'metronome']; // en el orden de los mundos (W1-W6, W11, W12)
 
 	static var cache:Map<String, Dynamic> = [];
 

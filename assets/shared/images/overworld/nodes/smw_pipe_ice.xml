@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="smw_pipe_ice.png">
+	<SubTexture name="idle0000" x="0" y="0" width="20" height="20"/>
+</TextureAtlas>

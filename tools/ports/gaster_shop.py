@@ -12,7 +12,8 @@ Solo lee la carpeta del mod (no la toca). Escribe:
   assets/shared/data/gaster_shop/<tienda>.json   lo que dice Gaster: "first" (la primera vez) y "return"
 
 La tienda en el juego es states/GasterShopState.hx (rehecha a partir de su data/states/ShopState.hx). Cada
-mundo tendra la suya; la del mundo 1 (gaster_w1) solo es charla: avisa de que existen las llaves.
+mundo tendra la suya; el nombre lleva el numero de su mundo (gaster_w5 es la de W5). Los textos de W1 y W2 son de sus mundos
+viejos y hoy no los abre ningun nodo.
 """
 import json
 import os
@@ -64,7 +65,7 @@ DIALOGUES = {
             {'text': 'SEEK ME IN THE NEXT WORLD.', 'face': 'focus'},
         ],
     },
-    # W2, el desierto (07/12/2026): a la derecha del nivel del centro, que la abre al superarlo. Todavia no vende nada
+    # W2, el desierto desechado: ningun nodo la abre hoy
     'gaster_w2': {
         'first': [
             {'text': 'AH. YOU CAME.', 'face': 'talk'},
@@ -94,8 +95,8 @@ DIALOGUES = {
             {'text': 'THE CRYSTAL CASTLE WAITS\nWHERE THE ICE ROAD ENDS.', 'face': 'focus'},
         ],
     },
-    # W4, el bosque (07/12/2026): en el islote de abajo, bajando por la escalera del cruce; la abre w4-5
-    'gaster_w4': {
+    # W6, el bosque: en el islote de abajo, bajando por la escalera del cruce; la abre w6-4
+    'gaster_w6': {
         'first': [
             {'text': 'SO MANY TREES.\nSO MANY EYES.', 'face': 'focus'},
             {'text': 'THEY HAVE BEEN WATCHING YOU\nSINCE YOU ARRIVED.', 'face': 'talk'},
@@ -105,11 +106,11 @@ DIALOGUES = {
         ],
         'return': [
             {'text': 'LOST IN THE WOODS?', 'face': 'talk'},
-            {'text': 'THE STAR BEHIND THE CASTLE\nLEADS FURTHER IN.', 'face': 'focus'},
+            {'text': 'THE BRIDGE PAST THE CASTLE\nLEADS FURTHER IN.', 'face': 'focus'},
         ],
     },
-    # W8, el infierno (07/12/2026): al pie de la escalera de la meseta de la izquierda; la abre w8-1
-    'gaster_w8': {
+    # W4, el infierno: hoy no la abre ningun nodo
+    'gaster_w4': {
         'first': [
             {'text': "HOT, ISN'T IT?", 'face': 'goofy'},
             {'text': 'THIS PLACE BURNS AWAY\nALL THAT IS NOT NEEDED.', 'face': 'focus'},
@@ -123,8 +124,8 @@ DIALOGUES = {
             {'text': 'THE CASTLE ACROSS THE LONG\nBRIDGE GUARDS THE WAY OUT.', 'face': 'focus'},
         ],
     },
-    # W9, la fortaleza (07/12/2026): en la columna aislada de la izquierda (solo por la tuberia gris); la abre w9-1
-    'gaster_w9': {
+    # W5, la fortaleza: en el trozo de la izquierda, al que se llega por las tuberias moradas; la abre w5-7
+    'gaster_w5': {
         'first': [
             {'text': 'YOU FOUND THE WAY IN.', 'face': 'surprised'},
             {'text': 'ONLY THOSE WHO KNOW\nTHE PIPES COME HERE.', 'face': 'focus'},
@@ -135,6 +136,20 @@ DIALOGUES = {
         'return': [
             {'text': 'BACK AGAIN?', 'face': 'talk'},
             {'text': 'THE FORTRESS WILL NOT\nWAIT FOREVER.', 'face': 'focus'},
+        ],
+    },
+    # W8, las islas tropicales: en el islote al otro lado del puente; la abre w8-1
+    'gaster_w8': {
+        'first': [
+            {'text': 'SAND. SUN. SALT WATER.', 'face': 'goofy'},
+            {'text': 'I DO NOT CARE FOR\nANY OF THEM.', 'face': 'talk'},
+            {'text': 'THE SEA BROUGHT YOU\nTO THESE ISLANDS.', 'face': 'surprised'},
+            {'text': 'A STAR, FAR FROM HERE,\nLEADS TO A WORLD LONG LOST.', 'face': 'scary'},
+            {'text': 'MY SHELVES ARE STILL EMPTY.\nENJOY THE VIEW.', 'face': 'talk'},
+        ],
+        'return': [
+            {'text': 'SUNBURNED ALREADY?', 'face': 'goofy'},
+            {'text': 'THE BRIDGE PAST THE LAGOON\nENDS UNDER THE FALLS.', 'face': 'focus'},
         ],
     },
 }

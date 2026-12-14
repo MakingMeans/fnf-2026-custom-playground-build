@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="falls.png">
+	<SubTexture name="fall0000" x="0" y="0" width="24" height="168" frameX="0" frameY="0" frameWidth="24" frameHeight="168"/>
+	<SubTexture name="fall0001" x="24" y="0" width="24" height="168" frameX="0" frameY="0" frameWidth="24" frameHeight="168"/>
+	<SubTexture name="fall0002" x="0" y="168" width="24" height="168" frameX="0" frameY="0" frameWidth="24" frameHeight="168"/>
+	<SubTexture name="fall0003" x="24" y="168" width="24" height="168" frameX="0" frameY="0" frameWidth="24" frameHeight="168"/>
+</TextureAtlas>

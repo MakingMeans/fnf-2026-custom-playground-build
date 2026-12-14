@@ -54,7 +54,9 @@ DOT = {'image': 'overworld/dot', 'anim': 'idle', 'animDone': '', 'fps': 6}
 
 
 def smw_castle(sign, side='l'):
-    """Torre de SMW con el cartel del mundo, numero o letra (derrumbada al superarla)."""
+    """Torre de SMW con el cartel del numero del mundo (derrumbada al superarla). Los de dos cifras llevan "_" en la animacion."""
+    if sign > 9:
+        sign = '_%d' % sign
     return {'image': 'overworld/nodes/smw_castle', 'anim': '%s%s' % (side, sign), 'animDone': 'dead_%s%s' % (side, sign), 'fps': 0}
 
 

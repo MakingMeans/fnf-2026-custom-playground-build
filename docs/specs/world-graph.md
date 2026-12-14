@@ -1,0 +1,112 @@
+# El grafo de los mundos
+
+> Estado: descrito y comprobado con `tools/world_graph.py`; pendiente de que el usuario lo dé por bueno · Última revisión: 13/12/2026
+> Qué mundos hay y cómo se unen: `worlds.md` · Las reglas en el código: `overworld-data.md`, "Reglas de apertura"
+
+Cómo funciona el mapa visto como un grafo: por dónde se anda, quién abre cada camino y qué tiene que cumplirse siempre.
+Dibujado, con una flecha en cada unión: `art/world_sketches/2_CONEXIONES.png`.
+
+## Son dos grafos sobre los mismos nodos
+
+| | Grafo para andar | Grafo para abrir |
+|---|---|---|
+| Qué une | Dos nodos por un camino, o dos puertas de mundos distintos | Un nivel con lo que se abre al ganarlo |
+| Sentido | **No dirigido**: abierto un camino, BF lo anda en los dos sentidos | **Dirigido**: del nivel ganado a lo que abre |
+| Cambia al jugar | Sí: empieza casi vacío y solo crece | No: es siempre el mismo |
+| En el JSON | `paths`, y `world` (con `pair`) en las puertas | `unlocks`, `unlocked` y `unlockedBy` |
+
+Por eso el mapa no es ni dirigido ni no dirigido a secas. **Andar no tiene sentido; abrir, sí.** No hay ningún camino que solo se
+pueda andar hacia un lado.
+
+El ejemplo de la casa azul (`w1-2`, donde empieza la partida). Las flechas son «al ganar esto se abre esto»:
+
+```
+w1-1 (rojo) ◀── w1-2 (casa azul) ──▶ w1-3
+                      ▲
+                      │  solo desde abajo
+               x3-3 (el islote de W3X)
+```
+
+Al ganar la casa se abren los dos lados. La bajada no la abre ella, sino `x3-3`, el nivel del islote, al que se llega dando toda
+la vuelta por el Lost World. Una vez abierta, se sube y se baja como por cualquier otro camino.
+
+## Quién abre cada camino
+
+Hay 217 caminos dentro de los mundos. Cada uno es de una de estas cinco clases:
+
+| Clase | Cuántos | Cómo se abre | Ejemplo |
+|---|---|---|---|
+| De un solo sentido | 145 | Al ganar el nivel de una punta se abre la otra | `w1-2` → `w1-3` |
+| De dos sentidos | 15 | Al ganar el nivel de cualquiera de las dos puntas (`unlockedBy: "*"`) | `w7-3` ↔ `w7-4` |
+| A distancia | 12 | Lo abre un nivel que no está en ninguna de las puntas | La tubería gris, que abre el castillo |
+| De llegada | 39 | Se abre desde el otro mundo (14 son las tuberías de W0) | La bajada de la casa azul |
+| De entrada | 6 | Ya está abierto | Los cruces de W0 |
+
+Los de un solo sentido son la regla, no la excepción: dentro de un mundo no se notan, porque se llega siempre por el lado que
+abre. Se notan en las puertas que se ven cerradas desde dentro.
+
+**Los de dos sentidos** hacen falta donde a un mundo se entra por más de un sitio: si no, al llegar por detrás no habría nada que
+abrir. Están en W3, W6, W7, W8, W11 y W1X, entre la entrada normal y el nivel rojo del atajo.
+
+## Las uniones entre mundos
+
+Son 42: las 14 tuberías grises de W0 y otras 28. De esas 28:
+
+- **3 se abren desde los dos lados**, porque tienen un nivel en cada orilla: W3 ↔ W6 (el río), W7 ↔ W8 (a nado) y W11 ↔ W1X (la
+  tubería helada).
+- **25 se abren desde un solo lado.** Da igual que sean una tubería, una estrella o una salida a pie: la abre un nivel de su mundo, y
+  la puerta del otro se abre sola a la vez. En 17 no se nota, porque al otro lado no se llega de otra forma. En estas **8 se puede
+  estar al otro lado con la puerta aún cerrada**:
+
+| Puerta cerrada | Se abre desde | Cómo se llega a verla cerrada |
+|---|---|---|
+| W1: la bajada de la casa azul | W3X (`x3-3`) | Es donde empieza la partida |
+| W3: la tubería verde de W2 | W2 (castillo final) | Entrando a W3 por el río, desde W6 |
+| W6: la orilla del sur | W1 (castillo del islote) | Entrando a W6 por el río, desde W3 |
+| W7: el puente del sur | W6 (castillo) | Entrando a W7 a nado, desde W8 |
+| W8: la orilla del oeste | W12 (`w12-5`, que abre la isla de W1X) | Entrando a W8 a nado, desde W7 |
+| W11: la estrella de W7 | W7 (castillo) | Entrando a W11 por la tubería helada, desde W1X |
+| W1X: la tubería verde de W3 | W3 (castillo) | Entrando a W1X desde W10 o W11 |
+| W1X: la ciudad | W10 (castillo final) | Entrando a W1X desde W3 o W11 |
+
+Una puerta cerrada se ve sin camino. Si es una salida a pie o a nado no se ve nada, ni tampoco un nivel que esté en medio de un
+puente sin abrir: el mapa no enseña un camino que aún no se puede usar.
+
+## Lo que se cumple siempre
+
+1. **Nunca se pierde nada**: ganar un nivel solo abre. Nada cierra un camino (salvo reiniciar un mundo con R).
+2. **Se llega a todo** desde la casa azul: los 240 nodos y los 145 niveles.
+3. **Siempre hay vuelta**: en cualquier orden, se puede volver a todos los sitios por los que se ha pasado. No hay callejones sin
+   salida.
+4. **Ninguna puerta lleva a un sitio cerrado**: donde se llega hay siempre un camino abierto.
+5. Cada tubería gris la abre un castillo de su mundo, y cada salida, el nivel que tiene al lado.
+
+Las cuatro primeras las comprueba `python tools/world_graph.py` (un minuto y medio): juega 300 partidas ganando los niveles en un
+orden al azar y, además, una sin cada uno de los niveles. Se ejecuta al cambiar un camino, un desbloqueo o una unión.
+
+## Con palabras de grafos
+
+- **Andar**: grafo no dirigido. BF puede recorrer la componente conexa en la que está, que solo crece.
+- **Abrir**: grafo dirigido con condiciones «o»: un nodo con varios que lo abren se abre con el primero que se gane. Hoy no hay
+  ninguna condición «y»; para eso está `needLevels` (abrirse con N niveles ganados), que no usa ningún mundo.
+- **Ciclos**: los atajos. El más largo es el de la vuelta: W1 → W6 → W7 → W11 → W12 → W1X (isla) → W8 → W9 → W13 (isla) → WL →
+  W3X → W1.
+- **Pasos obligados**: los mundos con una sola entrada son W2, W4, W9, W10, W12, W14, WL y W3X. W5 y W13 tienen dos, pero cada una da
+  a una parte distinta del mundo.
+
+## Al añadir una unión
+
+| Se quiere... | Se hace |
+|---|---|
+| Que se abra al avanzar | La abre el nivel de al lado. La puerta del otro mundo, sin `unlocked` y sin nadie que la abra |
+| Un atajo de vuelta, solo desde el lado lejano | Lo mismo, con el nivel que la abre en el lado lejano |
+| Que se abra desde los dos lados | Un nivel rojo en cada orilla, cada uno abre la suya, y los caminos hasta la entrada normal con `unlockedBy: "*"` |
+
+`unlocked` en una puerta la deja abierta desde el principio, también para quien llega por otro lado: solo lo lleva `salida-w8`, en
+la isla de W1X, a la que no se llega hasta que se abre su estrella.
+
+## Historial
+
+| Fecha | Cambio |
+|---|---|
+| 13/12/2026 | Primera versión, con los mundos ya numerados |

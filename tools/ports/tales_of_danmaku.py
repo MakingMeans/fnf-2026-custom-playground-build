@@ -60,7 +60,7 @@ FIELDS = {
              ('stage3_meiling_spellcard', [(0, 0, 0), (110, 10, 0), (240, 90, 20), (255, 230, 120)])),
     'bowser': (('stage2_lake', [(10, 0, 4), (70, 6, 14), (150, 30, 30), (240, 120, 70)]),
                ('stage3_mystia_spellcard', [(0, 0, 0), (90, 0, 20), (220, 60, 50), (255, 210, 110)])),
-    # W6, el camino de estrellas (07/12/2026): el morado de su cielo de noche
+    # W12, el camino de estrellas (07/12/2026): el morado de su cielo de noche
     'stars': (('stage2_lake', [(8, 6, 22), (46, 36, 92), (128, 108, 200), (236, 226, 255)]),
               ('stage2_cirno_spellcard', [(4, 2, 14), (60, 40, 120), (170, 140, 230), (255, 240, 200)])),
 }

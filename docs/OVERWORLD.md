@@ -172,9 +172,9 @@ La forma fácil: elige el nodo (V) y pulsa **A** (o el botón *Elegir aspecto (A
 nombre; **un clic** en uno se lo pone al nodo con su animación, su aspecto al superarlo y sus FPS (CTRL+Z
 lo deshace) y los nodos nuevos salen con él. Esa paleta no pinta. Hay: niveles grandes y medianos
 (amarillo, rojo), el blanco, niveles en tierra, el punto de Mario's Madness, casa de Yoshi,
-casa, castillos (el de MM; la torre de SMW sola o con su cartel del 1 al 10, -1, A o B a la derecha, *Cast. N*, o a la
-izquierda, *N Cast.*; el castillo de Bowser con o sin el cartel BOWSER), los 8 interruptores (amarillo, verde, rojo, azul, naranja, morado, café y negro;
-pulsados al superarlos), estrellas, tuberías (verde, gris, verde oscuro, morada, SMW), puerta azul, el vacío de Game Boy, el
+casa, castillos (el de MM; la torre de SMW sola o con su cartel del 1 al 10 o de la A a la D a la derecha, *Cast. N*, o a la
+izquierda, *N Cast.*; el castillo de Bowser con o sin el cartel BOWSER; y su torre suelta, la del Lost World), las setas, los 8 interruptores (amarillo, verde, rojo, azul, naranja, morado, café y negro;
+pulsados al superarlos), estrellas, tuberías (verde, gris, verde oscuro, morada, azul hielo, dorada, SMW), puerta azul, el vacío de Game Boy, el
 candado e *Invisible*. La lista está en `NODE_LOOKS` (OverworldEditorState); los de SMW los recorta
 `tools/build_node_sprites.py` de `og_mario/level_tiles` y `level_blocks`, cada uno en su atlas de
 `overworld/nodes/`.
@@ -337,7 +337,7 @@ y la separación entre ellos, y además:
     5 peldaños: vale para cualquier largo) donde va en vertical. Un tramo sin suelo que tenga algo de agua o aire es
     puente entero, también lo que pase por el acantilado (el de W2); si solo cruza acantilado, es escalera. Los
     pilares van alineados al mapa (cada 8 px desde x = 0) y nunca se cortan: donde el puente llega a la orilla se
-    acaba el pilar (por eso las orillas de los puentes de W3 y W8 están a una distancia múltiplo de 8 y el pilar no
+    acaba el pilar (por eso las orillas de los puentes de W3 y W4 están a una distancia múltiplo de 8 y el pilar no
     pisa la orilla); el vertical acaba el peldaño y pone una fila negra. En una esquina el horizontal sigue 7 px,
     acaba el pilar y pasa por encima del vertical; un vertical que llega a un nodo sobre un puente horizontal se para
     debajo de él. Sobre los puentes, los niveles son puntos pequeños. BF anda por los puentes (no trepa). Las piezas
@@ -567,7 +567,7 @@ que apunte al mapa de fuera te lleva de vuelta a él (no te mete "otra vez dentr
   la de Gaster de Friday Night Dustin' (`states/GasterShopState.hx`); al salir se vuelve al mismo
   nodo. Aspecto por defecto: `overworld/gb_void` (abajo).
 
-**Las tiendas de Gaster del mapa** están en W3 y W4 (13/12/2026; antes, también en W1, W2, W8 y W9). No llevan llave:
+**Las tiendas de Gaster del mapa** están en W3, W5, W6 y W8. No llevan llave:
 las abre superar un nivel. Se ven como un nodo blanco hasta que se abre su camino y entonces aparece el vacío del nivel
 corrupto de Game Boy de Mario's Madness (`overworld/gb_void`: `warpzone/4/gbaura` + `gb_level`): `closed` = el nodo
 blanco; `unlock` = el vacío parpadea 1 s detrás del nodo y luego la estática se junta en un punto; `open` = el vacío con
@@ -592,7 +592,8 @@ cosas. Prueba de la pantalla sin sumar EXP: `run_songtest.ps1 -Song <canción> -
 
 Cada mundo tiene **una sola** tubería gris (`overworld/pipegray`), la que va a W0 (`world0`); su pareja de allí
 también es gris. Las que van a otro mundo son verdes (`overworld/pipe`). Se colocan igual. *Comprobar mundo* avisa si
-una gris va a otro sitio o si hay más de una.
+una gris va a otro sitio o si hay más de una. La abre el castillo del mundo (13/12/2026): se pone en lo que desbloquea el
+castillo, aunque la tubería esté en la otra punta del mapa, y su pareja de W0 se abre a la vez.
 
 Pruebas (debug): `-gaster-shop <tienda>` abre la tienda directamente (sin apuntar la visita; con
 `-forget` borra la marca de "ya visitada"), y `-test-key <llave>` junto a `-overworld` da esa llave
@@ -621,7 +622,8 @@ no tiene pareja, BF aparece en su nodo inicial (*Comprobar mundo* lo avisa).
 
 **Varias puertas entre los mismos dos mundos**: la pareja se busca por mundo, así que una segunda
 tubería hacia el mismo mundo se emparejaría con la primera. Si hay más de una, escribe en cada una
-el ID de la suya de allí en **Pareja (id allí)** (así van las dos tuberías moradas entre W-1 y W9).
+el ID de la suya de allí en **Pareja (id allí)** (así van las dos tuberías moradas entre W2X y W5). También hace falta si una de las
+dos es una tubería y la otra, una salida `exit`.
 *Comprobar mundo* avisa si falta, y también si dos warps emparejados se esperan el uno al otro y ninguno se abre nunca.
 
 Diferencia con las salidas `exit`: la salida se activa **al pisarla** (pensada para caminos que
@@ -629,7 +631,8 @@ se van de la pantalla) y el warp **con ENTER** (una tubería, una estrella...).
 
 Un warp se desbloquea como cualquier nodo (por ejemplo, que lo abra el castillo del mundo con el
 modo ENLAZAR), **y además se abre solo cuando su pareja está abierta**. A una salida `exit` le pasa
-lo mismo si en su mundo no la abre nadie: es la puerta por la que se llega. Así se monta un **mundo
+lo mismo si en su mundo no la abre nadie: es la puerta por la que se llega. No la dejes abierta de inicio:
+quien llegue a ese mundo por otro lado podría cruzarla hacia atrás (la teoría, en `specs/world-graph.md`). Así se monta un **mundo
 central**:
 
 1. En cada mundo, un `warp` con destino al mundo central, desbloqueado por su castillo.
@@ -874,19 +877,19 @@ enteros en `art/world_previews/`. Aquí, lo que hay que saber para tocarlos.
 
 ### Dos clases de mapa
 
-- **El mapa principal**: W1, W2, W4, W5, W-1 y WX están en el mismo mar.
+- **El mapa principal**: W1, W2, W6, W7, W8, W1X, W2X y W3X están en el mismo mar.
   Cada uno es un archivo con su progreso, pero se ven todos a la vez y con el modo explorar (C o TAB) se recorre el mapa
   entero. Dónde cae cada isla: `assets/shared/data/overworld_regions.json`.
-- **Mapas sueltos**: W0, W3, W6-W8, W10, WA y WB caben en una pantalla y la cámara no se mueve (campo `camera`). En ellos
-  la tecla de explorar no hace nada: ya se ve todo. W9 es algo más ancho.
+- **Mapas sueltos**: W3, W4, W9-W14 y el Lost World caben en una pantalla y la cámara no se mueve (campo `camera`). En ellos
+  la tecla de explorar no hace nada: ya se ve todo. W0 y W5 son algo más anchos.
 
-De W1 se pasa a nado a W2 y a W4, y de W4 a W5 por un puente; a W-1 y a WX, solo por sus puertas. El mapa de todas las uniones está en
-`art/world_sketches/2_CONEXIONES.png`.
+De W1 se pasa a nado a W2 y a W6, de W6 a W7 por un puente, de W7 a W8 y de la isla de la estrella de W1X a W8, también a nado, y del islote de W3X se trepa a W1; a W2X y al resto de W1X, solo por sus puertas. El mapa de todas las uniones, con desde
+dónde se abre cada una, está en `art/world_sketches/2_CONEXIONES.png`; cómo funciona ese grafo, en `specs/world-graph.md`.
 
 ### Cambiar un mundo
 
 - **En el editor**, como cualquier otro. Al guardarlo, su generador ya no lo sobrescribe (salvo con `--force`).
-- **El terreno** de todos (W0-W10, W-1, WA, WB y WX) es un dibujo:
+- **El terreno** de todos es un dibujo:
   `art/overworld_source/terrain/<mundo>.png`, sin caminos, nodos, puentes ni agarres (los pone el juego). Se retoca el
   PNG y se vuelve a lanzar su generador, `build_drawn_worlds.py`.
 - Después, `python tools/world_preview.py <mundo>` (o `--region main`, `--all`) para verlo como en el juego.
@@ -898,9 +901,9 @@ paleta propia, el JSON lleva `terrain` (qué colores son pared y cuáles contorn
 la franja, imagen del puente y de los agarres). Los líquidos que no son mar (lava, ciénaga) van en un sprite animado
 debajo de los tiles, así que para el juego son "nada", como el agua: ahí pone puentes o BF nada.
 
-### W5: el puente que pasa por encima
+### W7: el puente que pasa por encima
 
-En W5 el camino del castillo a la estrella cruza otro camino por arriba. Ese puente se apunta en `roads.bridges`: se
+En W7 el camino del castillo a la estrella cruza otro camino por arriba. Ese puente se apunta en `roads.bridges`: se
 dibuja encima de todo, y BF pasa por debajo cuando va por el otro camino.
 
 ## Mundo 1 (`world1`)
@@ -919,15 +922,17 @@ Todos sus niveles son de prueba: qué canciones hay hechas y cómo ponerlas en u
 
 | Nodo | Qué es |
 |---|---|
-| `w1-1` | Donde empieza la partida (abierto). Abre `w1-2` y el palacio |
-| `tuberia` | Tubería gris a W0 (`world0`, "Warp Zone"), abierta desde el principio. Pareja de su `tuberia-1` |
+| `w1-2` | La casa azul, donde empieza la partida (abierta). Abre `w1-1` y `w1-3` |
+| `w1-1` | Nivel rojo a la izquierda de la casa. Abre el palacio |
+| `salida-sur` | La bajada de la casa al islote de W3X. Se abre al llegar desde allí |
+| `tuberia` | Tubería gris a W0 (`world0`, "Warp Zone"), que abre `castillo-final`. Pareja de su `tuberia-1` |
 | `palacio` | Yellow Switch, el palacio amarillo del "!", a la izquierda. Es un nivel normal, sin llave |
-| `w1-2` ... `w1-6` | La vuelta a la pradera; `w1-2` es la casa de Yoshi |
-| `castillo-final` | Grass Castle, la torre con el cartel del 1, en la meseta (jefe `conch`). Abre el puente al islote |
+| `w1-3` ... `w1-6` | La vuelta a la pradera |
+| `castillo-final` | Grass Castle, la torre con el cartel del 1, en la meseta. Abre el puente al islote |
 | `w1-7` | La casa del islote |
-| `w1-8` | Nivel en el agua. Abre las dos rutas: al norte, `salida-norte` (W2); al este, el anillo |
+| `w1-8` | Nivel en el agua. Abre las dos rutas: al norte, `salida-norte` (W2); al este, el anillo (W6) |
 | `w1-9` | Nivel rojo en el anillo de rocas (de momento normal; se propuso como minijefe de danmaku) |
-| `castillo-islote` | Islet Castle, el castillo del otro islote, cuadrado con las esquinas redondeadas. Abre `salida-este` (W4) |
+| `castillo-islote` | Islet Castle, el castillo del otro islote, cuadrado con las esquinas redondeadas. Abre `salida-este` (W6) |
 
 **Tuberías, castillos y estrellas** (las imágenes con `pipe`, `castle` o `star` en el nombre) no van
 centradas en su nodo como las demás: BF se pone encima, así que su cuerpo (sin la sombra negra) se centra
@@ -943,8 +948,8 @@ Las eligió el usuario; salen de sus propios juegos (Touhou 7 a 11, en `Document
 | Pista (juego, sala de música) | Archivo | Dónde suena |
 |---|---|---|
 | *Mystic Dream ~ Snow or Cherry Petal* (TH07, n.º 1) | `music/overworld/world1.ogg` | Mapa del mundo 1 |
-| *Sealed Gods* (TH10, n.º 1) | `music/overworld/world4.ogg` | Mapa de W4, el bosque |
-| *Eternal Night Vignette ~ Eastern Night* (TH08, n.º 1) | `music/overworld/star_world.ogg` | W-1 (antes, el mundo de las estrellas) |
+| *Sealed Gods* (TH10, n.º 1) | `music/overworld/world6.ogg` | Mapa de W6, el bosque, y de W8 |
+| *Eternal Night Vignette ~ Eastern Night* (TH08, n.º 1) | `music/overworld/star_world.ogg` | W2X (antes, el mundo de las estrellas) |
 | *Awakening of the Earth Spirits* (TH11, n.º 1) | `music/freakyMenu.ogg` | Título y menús (sustituye a la de FNF) |
 | *Flower Viewing Mound ~ Higan Retour* (TH09, n.º 1) | `music/codes.ogg` | Pantalla de códigos |
 
@@ -988,16 +993,19 @@ tiendas el mismo campo es "Tienda:"). `checkWorld` avisa si el jefe no existe.
   "SKIP TO THE SONG" (también lo apunta).
 - R dos veces en el mapa olvida los castillos de ese mundo (`DanmakuData.forgetDone`).
 
+Desde el 13/12/2026 **ningún castillo lleva jefe** (el usuario prefiere guardarlos): se entra directo a la canción, y los jefes ya vistos se
+repiten en EXTRAS. La tabla dice en qué mundo estaba cada uno.
+
 | Jefe | Castillo | Campo | Música (Touhou, de las copias del usuario) |
 |---|---|---|---|
 | `conch` (Tidal Conch) | W1 | isla (mar) | *Akutagawa Ryuunosuke's Kappa ~ Candid Friend* (TH10) |
-| `sentinel` (Speaker Sentinel) | W4 | bosque | *The Dark Side of Fortune* (TH10) |
-| `metronome` (Star Metronome) | W6 | estrellas | *Crystallized Silver* (TH07) |
+| `sentinel` (Speaker Sentinel) | W6 | bosque | *The Dark Side of Fortune* (TH10) |
+| `metronome` (Star Metronome) | W12 | estrellas | *Crystallized Silver* (TH07) |
 | `turntable` (Dune Turntable) | W2 | desierto (el de antes; W2 ya no lo es) | *Plain Asia* (TH08) |
 | `crystal` (Echo Crystal) | W3 | cueva | *Green-Eyed Jealousy* (TH11) |
-| `amp` (Iron Amplifier) | W9 | fortaleza | *Phantom Ensemble* (TH07) |
-| `drum` (Magma Drum) | W8 | lava | *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (TH11) |
-| `maestro` (The Dark Maestro) | W7 | castillo | *Flight of the Bamboo Cutter ~ Lunatic Princess* (TH08) |
+| `amp` (Iron Amplifier) | W5 | fortaleza | *Phantom Ensemble* (TH07) |
+| `drum` (Magma Drum) | W4 | lava | *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (TH11) |
+| `maestro` (The Dark Maestro) | W11 | castillo | *Flight of the Bamboo Cutter ~ Lunatic Princess* (TH08) |
 
 **Cómo se juega.** Unos 25 s de oleadas de enemigos y luego el jefe con 4 ataques (5 el último): normal, carta de
 hechizo, normal, carta.
@@ -1121,7 +1129,7 @@ Se lanzan desde `export/debug/windows/bin` (el juego busca `assets\` en su carpe
 |---|---|
 | `-overworld <mundo> -shot` | Abre ese mapa, a los 3 s guarda una captura en `world_shot.png` junto al exe y se cierra. No guarda la posición de BF y no se pausa aunque la ventana arranque sin foco. Con `-shotat <s>` la captura es a esos segundos, y con `-walk <left/right/up/down>` BF echa a andar por código a los 0,5 s (para ver cómo nada o trepa). |
 | `-overworld <mundo> -shot -fullmap` | Captura el mapa entero a escala 1, sin HUD, marco ni BF (ver "Imágenes de los mundos"). |
-| `-check-worlds` | Revisa todos los mundos de la build (también la partida entera), escribe el resultado en `check_worlds.txt` junto al exe y se cierra. |
+| `-check-worlds` | Revisa todos los mundos de la build (también la partida entera) y enseña cómo quedaría la partida guardada con los números nuevos, sobre una copia; escribe el resultado en `check_worlds.txt` junto al exe y se cierra. |
 | `-song <canción> -test` | Juega una canción entera en botplay con capturas; ver `docs/SONG_PORTS.md` y `tools/run_songtest.ps1`. |
 | `-overworld-editor test_graph -selftest` | Prueba los botones de unir mundos, el aspecto desde la paleta, deshacer (con progreso, tiles y submundos), pintar, grupos, el rectángulo, las capas, el cuentagotas, copiar / cortar / pegar / mover, las piezas, los avisos nuevos, los pendientes y los de la partida entera. Escribe `SELFTEST OK/FAIL` por consola (83 comprobaciones; al acabar deja elegida una pieza, con su barra de acciones, para poder capturar la ventana) y borra sus mundos `zz_*`. |
 | `-playtest` | Monta 5 mundos de demostración con las funciones del editor y los juega por código: una canción de verdad, castillo, tuberías y una estrella (con capturas a mitad del viaje), salida lateral, menú, R, un mapa sin nodos abiertos, probar desde un nodo cerrado, salidas secretas (sin fallos, por precisión y el modo canción), un nodo de N superados, un atajo con condición, la cámara del revelado, el iris y el otro sprite de jugador (111 comprobaciones). Deja `playtest_result.txt` y capturas en `playtest_shots\` (también del editor), borra sus mundos `zz_demo*` y se cierra. En cada captura comprueba que ningún sprite use una imagen ya liberada. |

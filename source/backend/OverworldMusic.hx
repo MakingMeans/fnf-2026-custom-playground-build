@@ -55,6 +55,15 @@ class OverworldMusic
 		currentSound = @:privateAccess sound._sound;
 	}
 
+	/** La que suena baja (o vuelve) a ese volumen en `time` segundos: debajo del terremoto de W2X, casi no se oye. */
+	public static function duck(volume:Float, time:Float)
+	{
+		var sound:FlxSound = FlxG.sound.music;
+		if (sound == null || !sound.playing) return;
+		if (sound.fadeTween != null) sound.fadeTween.cancel();
+		sound.fadeTween = FlxTween.num(sound.volume, volume, time, null, function(v:Float) sound.volume = v);
+	}
+
 	/** Se va a pasar a un mundo con la pantalla cerrandose: si su musica es otra, esta se apaga mientras tanto. */
 	public static function leaveFor(music:String, time:Float)
 	{

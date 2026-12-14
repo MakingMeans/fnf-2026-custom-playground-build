@@ -1,7 +1,7 @@
 """Vista previa de un mundo tal como se ve en el juego: art/world_previews/<mundo>.png.
 
 Uso:  python tools/world_preview.py world0 world2 ...     (esos mundos)
-      python tools/world_preview.py --region main         (el mapa principal entero: W1, W2, W4, W5, W-1 y WX)
+      python tools/world_preview.py --region main         (el mapa principal entero: W1, W2, W6, W7, W8, W1X, W2X y W3X)
       python tools/world_preview.py --all                 (todos los mundos de juego y las regiones)
 Necesita el juego compilado en debug (export/debug/windows/bin) y Pillow.
 
@@ -25,7 +25,7 @@ EXE = os.path.join(BIN, 'FNF2026Playground.exe')
 WORLDS = os.path.join(BIN, 'assets', 'shared', 'overworlds')
 REGIONS = os.path.join(ROOT, 'assets', 'shared', 'data', 'overworld_regions.json')
 OUT = os.path.join(ROOT, 'art', 'world_previews')
-GAME_WORLDS = ['world%d' % i for i in range(11)] + ['worldm1', 'worlda', 'worldb', 'worldx']
+GAME_WORLDS = ['world%d' % i for i in range(15)] + ['world1x', 'world2x', 'world3x', 'worldl']
 
 
 def copy_worlds(names):
@@ -39,7 +39,7 @@ def copy_worlds(names):
             node['key'] = ''
             if node.get('world') in names:
                 node['world'] = 'zz_' + node['world']
-        for path in data['paths']:  # los caminos que espera el final de un nivel (W-1), tambien abiertos
+        for path in data['paths']:  # los caminos que espera el final de un nivel (W2X), tambien abiertos
             path['unlockedBy'] = ''
         paths.append(os.path.join(WORLDS, 'zz_%s.json' % name))
         with open(paths[-1], 'w', encoding='utf-8', newline='\n') as f:

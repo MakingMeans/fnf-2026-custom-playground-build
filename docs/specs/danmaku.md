@@ -1,11 +1,14 @@
 # Minijuego danmaku (jefes de los castillos)
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 07/12/2026
+> Estado: hecho y **guardado**: desde el 13/12/2026 ningún castillo lleva jefe (decisión del usuario) · Última revisión: 13/12/2026
 > Detalle largo: `docs/OVERWORLD.md`, sección "Minijuego danmaku"
 
-Un matamarcianos de balas en vertical, de diseño propio. Cada castillo tiene su jefe. Se juega **solo la primera vez**
-que se entra al castillo desde el mapa; al ganar (o al saltarlo tras 3 derrotas) empieza la canción del castillo. El
-menú **EXTRAS** del menú principal deja repetir cualquier jefe ya visto.
+Un matamarcianos de balas en vertical, de diseño propio. **Hoy solo se juega desde EXTRAS**, en el menú principal, con los jefes que ya
+se hayan visto: en una partida nueva salen todos como `???`, porque ningún castillo los enseña. El motor y los ocho jefes siguen enteros.
+
+Para volver a unir uno a un castillo basta con poner su id en el campo `danmaku` del nodo (en `tools/build_drawn_worlds.py`, o en el
+editor, "Danmaku:"). Entonces se juega **solo la primera vez** que se entra desde el mapa; al ganar (o al saltarlo tras 3 derrotas)
+empieza la canción del castillo.
 
 ## Archivos
 
@@ -26,20 +29,21 @@ menú **EXTRAS** del menú principal deja repetir cualquier jefe ya visto.
 
 ## Jefes
 
+«Castillo» es el último que tuvo cada uno, antes de quitarlos.
+
 | Id | Nombre | Castillo | Campo |
 |---|---|---|---|
 | `conch` | Tidal Conch | world1 (Grass Castle) | `island` |
 | `turntable` | Dune Turntable | world2 (Cliff Castle) | `desert` |
 | `crystal` | Echo Crystal | world3 (Crystal Castle) | `cave` |
-| `sentinel` | Speaker Sentinel | world4 (Forest Castle) | `forest` |
-| `metronome` | Star Metronome (antes Frost Metronome) | world6 (Star Castle) | `stars` (antes `snow`) |
-| `maestro` | The Dark Maestro | world7 (Snow Tower) | `bowser` |
-| `drum` | Magma Drum | world8 (Inferno Castle) | `lava` |
-| `amp` | Iron Amplifier | world9 (Iron Fortress) | `fortress` |
+| `drum` | Magma Drum | world4 (Inferno Castle) | `lava` |
+| `amp` | Iron Amplifier | world5 (Iron Fortress) | `fortress` |
+| `sentinel` | Speaker Sentinel | world6 (Forest Castle) | `forest` |
+| `maestro` | The Dark Maestro | world11 (Snow Tower) | `bowser` |
+| `metronome` | Star Metronome (antes Frost Metronome) | world12 (Star Castle) | `stars` (antes `snow`) |
 
-Orden fijo en `DanmakuData.LIST` (es el de Extras): el de los mundos. W5, W10, W-1, WA y WB se quedan sin
-jefe (hay 8). Su campo `castle` (lo que se ve en el HUD y en Extras) es el número de su mundo ("Castle 4"...). El campo `stars` lo hace `tools/ports/tales_of_danmaku.py` (el lago y la carta de Cirno con el morado
-del cielo de W6; `--fields` hace solo los campos).
+Orden fijo en `DanmakuData.LIST` (es el de Extras): el de esos mundos. Su campo `castle` (lo que se ve en el HUD y en Extras) es el número de su mundo ("Castle 4"...). El campo `stars` lo hace `tools/ports/tales_of_danmaku.py` (el lago y la carta de Cirno con el morado
+del cielo de W12; `--fields` hace solo los campos).
 
 ## Datos
 
@@ -197,3 +201,5 @@ enseña las teclas configuradas.
 | 06/12/2026 | Vuelven el BF del mapa trepando y los micrófonos de siempre, que suben con él al ganar; hitbox centrada en una esquina de píxel en medio de BF, exacta |
 | 07/12/2026 | Jefes repartidos por los castillos de los mundos nuevos (W1-W4, W6-W9); el metrónomo pasa a W6 como Star Metronome, con el campo `stars` |
 | 13/12/2026 | Los jefes de W6, W7 y W9 pasan a los castillos de los mundos rediseñados (Star Castle, Snow Tower, Iron Fortress) |
+| 13/12/2026 | Números nuevos: cambian el orden de Extras y los "Castle N". `drum` y `amp`, equilibrados como los penúltimos, caen ahora en W4 y W5 |
+| 13/12/2026 | Ningún castillo lleva ya jefe: se guardan para más adelante |

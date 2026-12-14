@@ -17,45 +17,50 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - Del editor, de tandas antiguas: rectángulo de selección, arrastrar grupos, SHIFT en modo L, L como interruptor, ESC
   con cambios sin guardar. Del juego: iris, R dos veces, música.
 
-- Mundos del 13/12/2026 (W0-W10, W-1, WA, WB, WX y mapa principal): vistos en capturas, sin jugar a mano. Lo que más
-  conviene mirar: los cruces W1 ↔ W2 y W1 ↔ W4 a nado y W4 ↔ W5 por el puente, sin transición, cómo se funde la música al cambiar de mundo, el modo explorar por todo el mapa principal, el puente de W5
-  por el que se pasa por debajo, la enredadera de W6, los tres caminos de llegada a W-1 y la vuelta
-  W-1 → W9 → W-1 por las tuberías moradas. También, las islas retocadas de W-1 y WX, y las rocas de W8.
-- En su imagen de WX no se veían las islas tachadas en morado: se retocaron las irregulares (ciudad, la de `wx-3` y la de la
-  tubería a W8) y las demás se dejaron. Si alguna de esas era de las tachadas, la versión de antes está en
-  `.claude/maquetas-2026-12-13/v1/`.
-- Lo que decidí yo y él tiene que revisar: pasar el nivel del agua (`w1-8`) abre a la vez W2 y el anillo de rocas; el
-  palacio amarillo se abre con `w1-1`; en W2, la tubería gris se abre con el castillo de la derecha y la verde, con el final; sin
-  lava, el humo del cráter sobra y se quitó; en W3, la mancha morada de su imagen es el vacío de la tienda de Gaster; en WA y WB
-  los carteles dicen A y B (en sus capturas, 19 y 7). En W4 se apartaron dos árboles para el camino a W5. En WX, los colores
-  del «mundo del volcán» de antes son los rojos del primer volcán (no los del desierto) y la ciudad es la isla de la
-  izquierda de su dibujo; el nivel del puente se puede pasar viniendo de cualquiera de los dos lados.
+- Mundos del 13/12/2026: vistos en capturas, sin jugar a mano. Lo que más conviene mirar:
+  - al abrir el juego por primera vez, que su partida se haya convertido bien a los números nuevos;
+  - el terremoto de W2X (al superar `x2-5`): si dura lo justo (unos 12 s) y si el ruido le gusta;
+  - los cruces sin transición: W1 ↔ W2, W1 ↔ W6, W6 ↔ W7, W7 ↔ W8 (nuevo), W1X ↔ W8 y W3X ↔ W1;
+  - la cadena secreta entera: W12 → W1X (isla) → W8 → W9 → W13 (isla) → Lost World → W3X → casa azul de W1;
+  - los pasos con un nivel en cada orilla, desde los dos lados: W3 ↔ W6, W7 ↔ W8 y W11 ↔ W1X;
+  - la vuelta W2X → W5 → W2X por las tuberías moradas, el puente de W7 por el que se pasa por debajo y las enredaderas de W12.
+- Las tuberías grises se abren con el castillo: en su partida, algunas vuelven a estar cerradas hasta que gane el suyo.
+- Lo que decidí yo y él tiene que revisar: en su comentario, «la isla de Bowser» es la de W2X con la cara y la cueva a W14, y la
+  estrella final de W12 pasa a llevar a W2X (antes lo hacía W11); el nombre de W7 es «Innocence» (escribió «Innocenc»); el nombre del mundo en el
+  marco; los nombres de los castillos; que `w8-1` abra a la vez el interruptor, la tienda y el camino; la música repetida de otros mundos; y que pasar `w1-8` abra a la vez W2 y el anillo de rocas.
+- En su imagen de W1X no se veían las islas tachadas en morado: se retocaron las irregulares (ciudad, la de `x1-3` y la de la
+  tubería a W4) y las demás se dejaron. La versión de antes está en `.claude/maquetas-2026-12-13/v1/`.
 
 ## Mapa principal (cuando él lo diga)
 
-- La estrella de la isla de WB lleva a W0, provisional: falta que diga su destino. Mientras, a los dos castillos de la isla no
-  se llega jugando. Su mensaje sobre WB se cortó en «por otro lado el nodo con un camino»: falta que lo acabe.
-- El mar de encima de W5 queda vacío al entrar WX, y también el de debajo de W1: sitio para las ideas de abajo.
-- **Conexiones por decidir** (propuestas en `art/world_sketches/3_IDEAS_CONEXIONES.png`): W3 ↔ W4 (por el río), W7 ↔ WX (isla
-  nevada en el hueco de WX) y la isla de WB (estrella desde W6 y, por el camino de detrás del castillo, a W10).
+- **Jefes de danmaku, guardados** (13/12/2026, el usuario): ningún castillo los lleva. Cuando los quiera de vuelta: en qué castillos (los de
+  antes, en `specs/danmaku.md`), si se reequilibran Magma Drum e Iron Amplifier para W4 y W5, y los rótulos «Castle N» y «Reach this castle to
+  unlock it» de EXTRAS, que hoy no llevan a ningún castillo.
+- **Uniones de un solo sentido**: la lista está en `specs/world-graph.md`. Si quiere que alguna se abra desde los dos lados, hay que
+  poner un nivel en cada orilla.
+- En W9 (antes WC) vio «un error» sin decir cuál (13/12/2026). Se arreglaron los tres que se encontraron: la lápida que tapaba la tubería, el camino
+  que se cortaba antes de la estrella y la línea rota debajo del cuadro de hierba. Falta que confirme si era alguno.
 - Ideas para el mar, sin elegir (`art/world_sketches/1_IDEAS_MAR.png`): barco hundido (nivel bajo el agua), isla del
   tesoro (llave o EXP), remolino (atajo) e isla de los cuatro palacios (se abre con los cuatro "!").
 - Minijefe de danmaku en el anillo de rocas de W1 (`w1-9`, hoy un nivel normal).
 - Poner las 19 canciones en nodos, con sus secretos (`docs/CANCIONES.md`).
 - El jefe de W2 (Dune Turntable) y su campo siguen siendo de desierto, y W2 ya no lo es.
 - **Poderes de los interruptores** (13/12/2026, idea del usuario; solo pensarlo): serán ocho, uno por color. Antes de empezar
-  un nivel se eligen hasta dos de los desbloqueados (uno o ninguno si no hay más) y en la canción se usan con una tecla:
-  recuperar media vida, invencible 10 s, aguantar el siguiente golpe mortal... Falta que elija poderes, teclas y si cuentan
-  para FC y salidas secretas. Los cuatro nuevos (naranja, morado, café y negro) no tienen mundo.
+  un nivel se eligen hasta dos de los desbloqueados (uno o ninguno si no hay más). Se inclina por que **todos sean pasivos**, sin
+  teclas. Propuesta: amarillo, cura 50% al bajar del 20% (una vez); verde, 10 s invencible al fallar 3 seguidas (una vez);
+  rojo, desde 50 de combo las notas curan el doble; azul, aguanta un golpe mortal; naranja, los golpes y el drenaje del
+  rival quitan la mitad; morado, los 5 primeros fallos no cuentan; café, cada fallo quita un 30% menos; negro, media vida
+  máxima y EXP doble. En Hakurei II (estrellas) y Prey (anillos) habría que adaptarlos. Falta que diga cuáles le gustan y
+  si con ellos cuentan el FC y las salidas secretas. Los ocho interruptores ya están en el mapa.
 
 ## Por decidir (él)
 
 - Prey: los suelos deducidos (`python tools/ports/prey.py --debug-floors=<carpeta>`).
 - ¿Borrar los mundos de prueba (`test_graph`, `test_subworld`, `test_world2`, `test_hub`)?
 - Sustituto para `key_door`/`gaster_door` (Mario's Madness no tiene puertas).
-- Música de W2, W3, W5-W10, WA, WB y WX (de momento, la de los mapas de Mario's Madness; W10 usa la de W7; WA, la de W3; WB,
-  la de W8, y WX, la de W2).
-- Salida de W10 (hoy solo se vuelve por donde se entra o por la tubería gris).
+- Música propia de todos menos W0, W1, W6 y W2X (de momento, la de los mapas de Mario's Madness o la de otro
+  mundo: `worlds.md`).
+- Salida de W14 (hoy solo se vuelve por donde se entra o por la tubería gris).
 - Cuál de los prototipos de `art/world_prototypes/` se convierte en mundo.
 - Montañas en cresta y las paletas de nieve/desierto/cueva en tiles de SMW.
 

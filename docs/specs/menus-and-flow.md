@@ -8,7 +8,7 @@ Cómo se pasa de una pantalla a otra y qué música suena en cada una.
 
 ```
 TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState (DEFAULT_WORLD o la posición guardada)
-                              │                    ├─ nivel ──▶ (DanmakuState si es castillo) ──▶ PlayState ──▶ mapa
+                              │                    ├─ nivel ──▶ (DanmakuState si tiene jefe; hoy, ninguno) ──▶ PlayState ──▶ mapa
                               │                    ├─ tienda ──▶ GasterShopState ──▶ mapa
                               │                    └─ ESC ──▶ MainMenuState (menuFromMap: BACK/Story vuelven al mapa)
                               ├─ Freeplay ──▶ PlayState ──▶ Freeplay

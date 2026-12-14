@@ -8,8 +8,9 @@ Escribe (y copia a las builds que existan, export/*/...):
   assets/shared/images/overworld/smw_bridge_v.png   14x6: dos peldanos del puente de madera (camino en vertical)
   assets/shared/images/overworld/smw_ladder.png     14x8: un peldano de la escalera de la pared marron
   assets/shared/images/overworld/smw_holds.png      10x8: dos agarres de la pared de piedra (izquierda y derecha)
+  assets/shared/images/overworld/smw_vine_w12.png   16x8: la enredadera por la que se trepa en W12 (13/12/2026)
   .../smw_bridge_h_<mundo>.png y smw_holds_<mundo>.png: los mismos, con los colores de los mundos de paleta propia
-  (W3 y W5 a W10, 13/12/2026); los pide el campo `roads` de su JSON
+  (W3 a W5, W7, W11, W12 y W14, 13/12/2026); los pide el campo `roads` de su JSON
 
 Calcadas pixel a pixel de las capturas que paso el usuario. El juego las repite a lo largo del camino
 (OverworldState.buildRoadPieces): los puentes donde no hay suelo debajo (agua, lava o aire), las escaleras en las
@@ -81,20 +82,33 @@ HOLDS_PIECE = [  # columna 5 = la linea del camino; un agarre a la izquierda (fi
 ]
 
 
+# la enredadera de W12: 8 filas que se repiten; columna 8 = la linea del camino
+VINE_COLORS = {'#': (48, 32, 72), 'L': (136, 112, 184), 'D': (88, 64, 136), 'M': (112, 88, 160)}
+VINE_PIECE = [
+    '###...#LD#......',
+    '#LL##.#LD#......',
+    '.#MMM#LM#...###.',
+    '..####LM#.##LL#.',
+    '......#LD#LDD#..',
+    '......#LD####...',
+    '.....#LM#.......',
+    '.....#LM#.......',
+]
+
 # mundo -> (claro, medio, oscuro, contorno) de sus troncos, y (contorno, claro) de sus agarres
 WORLD_BRIDGES = {
     'w3': ((136, 160, 184), (72, 96, 120), (48, 72, 96), (0, 16, 40)),
-    'w5': ((224, 120, 40), (168, 72, 0), (104, 48, 0), (0, 0, 0)),
-    'w6': ((192, 232, 240), (152, 168, 224), (128, 112, 192), (8, 64, 96)),
-    'w8': ((136, 168, 208), (80, 104, 152), (48, 64, 104), (0, 0, 0)),
+    'w4': ((136, 168, 208), (80, 104, 152), (48, 64, 104), (0, 0, 0)),
+    'w7': ((224, 120, 40), (168, 72, 0), (104, 48, 0), (0, 0, 0)),
+    'w12': ((192, 232, 240), (152, 168, 224), (128, 112, 192), (8, 64, 96)),
 }
 WORLD_HOLDS = {
     'w3': ((0, 16, 40), (136, 184, 192)),
-    'w5': ((0, 0, 0), (224, 184, 80)),
-    'w7': ((72, 64, 104), (255, 250, 255)),
-    'w8': ((8, 0, 8), (208, 200, 208)),
-    'w9': ((0, 0, 0), (216, 216, 216)),
-    'w10': ((0, 0, 0), (216, 208, 192)),
+    'w4': ((8, 0, 8), (208, 200, 208)),
+    'w5': ((0, 0, 0), (216, 216, 216)),
+    'w7': ((0, 0, 0), (224, 184, 80)),
+    'w11': ((72, 64, 104), (255, 250, 255)),
+    'w14': ((0, 0, 0), (216, 208, 192)),
 }
 
 
@@ -122,6 +136,7 @@ def main():
         draw(H_PIECE, {'#': edge, 'L': light, 'M': mid, 'D': dark}, 'smw_bridge_h_' + world)
     for world, (edge, light) in WORLD_HOLDS.items():
         draw(HOLDS_PIECE, {'#': edge, 'h': light}, 'smw_holds_' + world)
+    draw(VINE_PIECE, VINE_COLORS, 'smw_vine_w12')
 
 
 if __name__ == '__main__':

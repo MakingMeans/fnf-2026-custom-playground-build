@@ -1266,6 +1266,8 @@ class OverworldEditorState extends MusicBeatState implements PsychUIEventHandler
 					node.secretUnlocks = [for (target in node.secretUnlocks) target == oldId ? newId : target];
 			for (pth in worldFile.paths)
 				if (pth.unlockedBy == oldId) pth.unlockedBy = newId;
+			for (spr in worldFile.sprites)
+				if (spr.opensWith == oldId) spr.opensWith = newId;
 
 			if (worldFile.startNode == oldId) worldFile.startNode = newId;
 			OverworldData.renameProgress(worldName, oldId, newId); // el progreso va con el nodo
@@ -2715,8 +2717,9 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		{label: 'Cast. 9', image: 'overworld/nodes/smw_castle', anim: 'r9', done: 'dead_r9', fps: 0},
 		{label: 'Cast. A', image: 'overworld/nodes/smw_castle', anim: 'rA', done: 'dead_rA', fps: 0},
 		{label: 'Cast. B', image: 'overworld/nodes/smw_castle', anim: 'rB', done: 'dead_rB', fps: 0},
+		{label: 'Cast. C', image: 'overworld/nodes/smw_castle', anim: 'rC', done: 'dead_rC', fps: 0},
+		{label: 'Cast. D', image: 'overworld/nodes/smw_castle', anim: 'rD', done: 'dead_rD', fps: 0},
 		{label: 'Cast. 10', image: 'overworld/nodes/smw_castle', anim: 'r_10', done: 'dead_r_10', fps: 0},
-		{label: 'Cast. -1', image: 'overworld/nodes/smw_castle', anim: 'r_m1', done: 'dead_r_m1', fps: 0},
 		{label: '1 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l1', done: 'dead_l1', fps: 0},
 		{label: '2 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l2', done: 'dead_l2', fps: 0},
 		{label: '3 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l3', done: 'dead_l3', fps: 0},
@@ -2728,10 +2731,13 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		{label: '9 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l9', done: 'dead_l9', fps: 0},
 		{label: 'A Cast.', image: 'overworld/nodes/smw_castle', anim: 'lA', done: 'dead_lA', fps: 0},
 		{label: 'B Cast.', image: 'overworld/nodes/smw_castle', anim: 'lB', done: 'dead_lB', fps: 0},
+		{label: 'C Cast.', image: 'overworld/nodes/smw_castle', anim: 'lC', done: 'dead_lC', fps: 0},
+		{label: 'D Cast.', image: 'overworld/nodes/smw_castle', anim: 'lD', done: 'dead_lD', fps: 0},
 		{label: '10 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l_10', done: 'dead_l_10', fps: 0},
-		{label: '-1 Cast.', image: 'overworld/nodes/smw_castle', anim: 'l_m1', done: 'dead_l_m1', fps: 0},
 		{label: 'Bowser', image: 'overworld/nodes/smw_bowser_castle', anim: 'idle', done: '', fps: 4},
 		{label: 'Bowser s/c.', image: 'overworld/nodes/smw_bowser_castle', anim: 'nosign', done: '', fps: 4},
+		{label: 'Cast. perdido', image: 'overworld/nodes/smw_lost_castle', anim: 'idle', done: '', fps: 0},
+		{label: 'Setas', image: 'overworld/nodes/smw_mushrooms', anim: 'idle', done: '', fps: 0},
 		{label: 'Interr. amar.', image: 'overworld/nodes/smw_switch', anim: 'yellow', done: 'pressed_yellow', fps: 0},
 		{label: 'Interr. verde', image: 'overworld/nodes/smw_switch', anim: 'green', done: 'pressed_green', fps: 0},
 		{label: 'Interr. rojo', image: 'overworld/nodes/smw_switch', anim: 'red', done: 'pressed_red', fps: 0},
@@ -2746,6 +2752,8 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		{label: 'Tub. gris', image: 'overworld/pipegray', anim: 'idle', done: '', fps: 0},
 		{label: 'Tub. oscura', image: 'overworld/nodes/smw_pipe_dark', anim: 'idle', done: '', fps: 0},
 		{label: 'Tub. morada', image: 'overworld/nodes/smw_pipe_purple', anim: 'idle', done: '', fps: 0},
+		{label: 'Tub. helada', image: 'overworld/nodes/smw_pipe_ice', anim: 'idle', done: '', fps: 0},
+		{label: 'Tub. dorada', image: 'overworld/nodes/smw_pipe_gold', anim: 'idle', done: '', fps: 0},
 		{label: 'Tub. SMW', image: 'overworld/nodes/smw_pipe', anim: 'idle', done: '', fps: 0},
 		{label: 'Puerta azul', image: 'overworld/nodes/smw_door', anim: 'closed', done: 'open', fps: 0},
 		{label: 'Vacio GB', image: 'overworld/gb_void', anim: 'closed', done: 'open', fps: 6},

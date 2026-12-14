@@ -45,8 +45,9 @@ español** (lo del jugador, en inglés). Se abre desde el menú de editores o co
 
 ## Invariantes (no romper)
 
-- `camera`, `terrain`, `roads` y las regiones no tienen botones: se cambian en el JSON. El editor los conserva al guardar
+- `camera`, `terrain`, `roads`, `rocks`, `opensWith` (decorados) y las regiones no tienen botones: se cambian en el JSON. El editor los conserva al guardar
   y los usa al dibujar los caminos y al marcar lo que se ve (`viewArea`). Solo enseña el mundo abierto, no los vecinos.
+- Renombrar un nodo cambia también los `opensWith` que lo nombran.
 - Un mundo que el usuario guarda desde el editor ya no se regenera. W1 nunca con `build_world1.py` (es el de antes).
 - La autoprueba (`-selftest`, 83 comprobaciones sobre `test_graph`) no se ejecuta salvo que el usuario lo pida.
 - Debug: `-select <nodo>`, `-tab <Pestaña>`, `-palette <atlas>` para capturar el editor.
