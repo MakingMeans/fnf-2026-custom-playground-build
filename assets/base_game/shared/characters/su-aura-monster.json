@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "auraidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "auradown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				172.5,
+				-235.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "auraleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				340.0,
+				-47.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "auraright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-210.0,
+				-100.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "auraup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				27.5,
+				262.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/steamunlocked/aura_monster",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-isaacicon1",
+	"flip_x": true,
+	"healthbar_colors": [
+		65,
+		160,
+		255
+	],
+	"camera_position": [
+		-1463.5,
+		-383.5
+	],
+	"sing_duration": 5.545,
+	"scale": 2.5,
+	"vocals_file": ""
+}

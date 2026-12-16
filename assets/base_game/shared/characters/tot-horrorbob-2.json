@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/trick-or-trouble/tot_horrorbob_2",
+	"position": [
+		625.0,
+		-710.0
+	],
+	"healthicon": "bikini-horror",
+	"flip_x": false,
+	"healthbar_colors": [
+		172,
+		143,
+		16
+	],
+	"camera_position": [
+		1595.0,
+		-220.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

@@ -1,0 +1,209 @@
+{
+	"title": "Paracetamol",
+	"windowTitle": "KETCHUP!!!!!!",
+	"description": "Our least favorite boss, KRABITY PATTITI, told BOB to get more ketchup, but when he came back, he found his restaurant covered in it. It seems like the ketchup was some type of drug and is making everyone hallucinate! BOB became MR KETCHUP, and is now seeking revange from KRABITY and his awful oponion on burgers.",
+	"stageZoom": 0.4,
+	"slots": {
+		"boyfriend": {
+			"alpha": 1
+		},
+		"girlfriend": {
+			"alpha": 0.0
+		},
+		"dad": {
+			"alpha": 1
+		}
+	},
+	"events": [
+		"Camera Movement",
+		"Cinematic Bars",
+		"Change HUD Alpha",
+		"Set Default Cam Zoom",
+		"Saturation Effect",
+		"Bloom Effect",
+		"Change Character",
+		"CameraSpeed",
+		"Camera Flash",
+		"Screen Vignette",
+		"Contrast Effect",
+		"Add Camera Zoom",
+		"Scroll Speed Change",
+		"Screen Coverer",
+		"VideoSprite",
+		"Play Animation",
+		"Lyrics",
+		"BPM Change"
+	],
+	"videos": {
+		"pasame-la-cuchara": "paracetamol/pasame-la-cuchara",
+		"PARACETAMOLFINAL": "paracetamol/PARACETAMOLFINAL"
+	},
+	"gameOver": {
+		"chars": {},
+		"video": "paracetamol/credits"
+	},
+	"extraLines": {
+		"3": {
+			"gf": true
+		}
+	},
+	"holdNoteAnim": [],
+	"camOffsets": {
+		"paracetamol-ketchup-eyes": [
+			-50.0,
+			-50.0
+		],
+		"paracetamol-ketchup": [
+			-50.0,
+			-50.0
+		],
+		"paracetamol-whatswrong": [
+			-50.0,
+			-50.0
+		],
+		"paracetamol-perlita": [
+			-50.0,
+			-50.0
+		],
+		"paracetamol-perlita-costume": [
+			-50.0,
+			-50.0
+		],
+		"paracetamol-jorgi": [
+			-50.0,
+			-50.0
+		],
+		"paracetamol-krabity": [
+			-500.0,
+			-300.0
+		],
+		"paracetamol-tmk": [
+			550.0,
+			200.0
+		]
+	},
+	"poses": {},
+	"cnScales": {
+		"paracetamol-ketchup-eyes": 1.5,
+		"paracetamol-ketchup": 1.5,
+		"paracetamol-whatswrong": 1.5,
+		"paracetamol-perlita": 1.0,
+		"paracetamol-perlita-costume": 1.0,
+		"paracetamol-jorgi": 1.4,
+		"paracetamol-krabity": 1.2,
+		"paracetamol-tmk": 1.0
+	},
+	"textures": {
+		"paracetamol/stage/paracetamol": {
+			"f": [
+				0.799934,
+				0.800101
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				6038,
+				3952
+			]
+		},
+		"paracetamol/stage/suelo": {
+			"f": [
+				0.400062,
+				0.399825
+			],
+			"crop": [
+				491,
+				2947
+			],
+			"size": [
+				7137,
+				5238
+			]
+		},
+		"paracetamol/stage/luzroja": {
+			"f": [
+				0.700014,
+				0.699956
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				7137,
+				5238
+			]
+		},
+		"paracetamol/stage/pilares_1": {
+			"f": [
+				0.839987,
+				0.840092
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3031,
+				3033
+			]
+		},
+		"paracetamol/stage/pilares_2": {
+			"f": [
+				0.699798,
+				0.699967
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				2475,
+				3033
+			]
+		},
+		"paracetamol/stage/pilares_3": {
+			"f": [
+				0.560221,
+				0.559842
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				1810,
+				3033
+			]
+		},
+		"paracetamol/stage/pilares_4": {
+			"f": [
+				0.455436,
+				0.454995
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				1021,
+				3033
+			]
+		},
+		"paracetamol/stage/apendicitis": {
+			"f": [
+				0.7,
+				0.7
+			]
+		},
+		"paracetamol/stage/pilars_move": {
+			"f": [
+				0.84,
+				0.84
+			]
+		}
+	},
+	"songLength": 295004
+}

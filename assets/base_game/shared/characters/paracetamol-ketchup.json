@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "ketchup_idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "ketchup_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				271.5,
+				-292.5
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "ketchup_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				391.5,
+				-91.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "ketchup_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-300.0,
+				1.5
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "ketchup_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				256.5,
+				243.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/paracetamol/mr_ketchup",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-ketchup",
+	"flip_x": false,
+	"healthbar_colors": [
+		248,
+		0,
+		0
+	],
+	"camera_position": [
+		489.5,
+		185.5
+	],
+	"sing_duration": 8.636,
+	"scale": 1.5,
+	"vocals_file": ""
+}

@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-1.8
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-63.9,
+				-180.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "miss down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				89.1,
+				-601.2
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				262.8,
+				-243.9
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "miss left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				542.7,
+				-548.1
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-156.6,
+				-72.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "miss right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-184.5,
+				-129.6
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				31.5,
+				-9.9
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "miss up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-78.3,
+				39.6
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/powerscaling/bubblemangrandoote",
+	"position": [
+		0.0,
+		-350.0
+	],
+	"healthicon": "bikini-bubbleman",
+	"flip_x": true,
+	"healthbar_colors": [
+		43,
+		111,
+		224
+	],
+	"camera_position": [
+		-95.5,
+		-109.5
+	],
+	"sing_duration": 5.545,
+	"scale": 0.9,
+	"vocals_file": ""
+}

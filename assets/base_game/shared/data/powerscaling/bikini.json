@@ -1,0 +1,315 @@
+{
+	"title": "Powerscaling",
+	"windowTitle": "THE GREAT MERMAID BOB!!!!!!!!",
+	"description": "Finally, BOB and his friends found the BURGER-GEM, but... a strange light beam hit BOB... turning him into the mean but powerful MERMAID BOB. It's time for the villian to take action and stop him for a greater good.",
+	"stageZoom": 0.6,
+	"slots": {
+		"boyfriend": {
+			"alpha": 1
+		},
+		"girlfriend": {
+			"alpha": 0.0
+		},
+		"dad": {
+			"alpha": 1
+		}
+	},
+	"events": [
+		"Camera Movement",
+		"Saturation Effect",
+		"Set Default Cam Zoom",
+		"Add Camera Zoom",
+		"CameraSpeed",
+		"Cinematic Bars",
+		"Change Character",
+		"Change HUD Alpha",
+		"Bloom Effect",
+		"HScript Call",
+		"Play Animation",
+		"Camera Flash",
+		"Screen Coverer",
+		"VideoSprite"
+	],
+	"videos": {
+		"tortilla_de_overdue": "powerscaling/tortilla_de_overdue"
+	},
+	"gameOver": {
+		"chars": {
+			"powerscaling-bubbleman": "powerscaling-bubbleman-dead",
+			"powerscaling-shimmy": "powerscaling-bubbleman-dead",
+			"powerscaling-bubbleman-big": "powerscaling-bubbleman-dead"
+		},
+		"video": null
+	},
+	"extraLines": {
+		"2": {
+			"gf": true
+		}
+	},
+	"holdNoteAnim": [],
+	"camOffsets": {
+		"powerscaling-bob": [
+			0.0,
+			0.0
+		],
+		"powerscaling-mermaid-bob": [
+			0.0,
+			0.0
+		],
+		"powerscaling-bob-surprised": [
+			0.0,
+			0.0
+		],
+		"powerscaling-bob-angry": [
+			0.0,
+			-150.0
+		],
+		"powerscaling-phantasm": [
+			-190.0,
+			50.0
+		],
+		"powerscaling-bubbleman": [
+			0.0,
+			0.0
+		],
+		"powerscaling-shimmy": [
+			0.0,
+			0.0
+		],
+		"powerscaling-bubbleman-big": [
+			-200.0,
+			25.0
+		],
+		"powerscaling-fight": [
+			0.0,
+			-300.0
+		],
+		"powerscaling-gf": [
+			440.0,
+			-180.0
+		],
+		"powerscaling-bubbleman-dead": [
+			0.0,
+			0.0
+		]
+	},
+	"textures": {
+		"powerscaling/bob_cave/cave": {
+			"f": [
+				0.700032,
+				0.699975
+			],
+			"crop": [
+				325,
+				1154
+			],
+			"size": [
+				6683,
+				8023
+			]
+		},
+		"powerscaling/bob_cave/emerald": {
+			"f": [
+				0.699683,
+				0.7
+			],
+			"crop": [
+				1097,
+				3143
+			],
+			"size": [
+				6683,
+				8023
+			]
+		},
+		"powerscaling/bob_cave/no_se_xd": {
+			"f": [
+				0.700038,
+				0.69991
+			],
+			"crop": [
+				710,
+				3881
+			],
+			"size": [
+				6683,
+				8023
+			]
+		},
+		"powerscaling/bob_cave/foreground": {
+			"f": [
+				0.700123,
+				0.700052
+			],
+			"crop": [
+				1889,
+				1618
+			],
+			"size": [
+				6683,
+				8023
+			]
+		},
+		"powerscaling/bob_cave/patrisio": {
+			"f": [
+				0.7,
+				0.7
+			]
+		},
+		"powerscaling/bob_cave/space/1": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				377,
+				219
+			],
+			"size": [
+				1982,
+				2980
+			]
+		},
+		"powerscaling/bob_cave/space/2": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				354,
+				540
+			],
+			"size": [
+				1982,
+				2980
+			]
+		},
+		"powerscaling/bob_cave/space/3": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				440,
+				187
+			],
+			"size": [
+				1982,
+				2980
+			]
+		},
+		"powerscaling/bob_cave/space/4": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				335,
+				397
+			],
+			"size": [
+				1982,
+				2980
+			]
+		},
+		"powerscaling/bob_cave/space/5": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				54,
+				236
+			],
+			"size": [
+				1982,
+				2980
+			]
+		},
+		"powerscaling/bob_cave/space/6": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				77,
+				87
+			],
+			"size": [
+				1982,
+				2980
+			]
+		},
+		"powerscaling/bob_cave/space/7": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				470,
+				127
+			],
+			"size": [
+				1280,
+				720
+			]
+		},
+		"powerscaling/bob_cave/renders/keep-up": {
+			"f": [
+				0.699914,
+				0.699961
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3499,
+				2553
+			]
+		},
+		"powerscaling/bob_cave/renders/laugh": {
+			"f": [
+				0.599913,
+				0.599853
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				4574,
+				2724
+			]
+		},
+		"powerscaling/bob_cave/renders/bf-transform": {
+			"f": [
+				0.45,
+				0.450023
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				4000,
+				2171
+			]
+		},
+		"powerscaling/bob_cave/renders/tartar-sauce": {
+			"f": [
+				0.449859,
+				0.450159
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3201,
+				1886
+			]
+		}
+	},
+	"songLength": 221838
+}

@@ -1,6 +1,7 @@
-"""Importa "Ultra Field", "Mondaylovania" y "Cataclysm" (Gorefield, mod de Codename Engine 0.1.0, carpeta field) a este juego.
+"""Importa "Ultra Field", "Mondaylovania", "Cataclysm" y "Cat Patella" (Gorefield, mod de Codename Engine 0.1.0, carpeta
+field) a este juego.
 
-Uso:  python tools/ports/gorefield.py [carpeta del mod] [--only=ultra-field|mondaylovania|cataclysm]
+Uso:  python tools/ports/gorefield.py [carpeta del mod] [--only=ultra-field|mondaylovania|cataclysm|cat-patella]
       (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/field/mods/gorefield)
 Necesita Pillow y el ffmpeg de Krita (tools/ports/codename.py).
 
@@ -50,6 +51,16 @@ Cataclysm (escenario god del mod -> gorefield-god, logica en states/stages/Catac
   - Fallo del mod que se mantiene: a los 105,8 s "Play Animation [0, transition]" llegaba antes que el cambio a
     godfield-alto y se aplicaba a jippi (que no la tiene): la transicion no se veia. Se quita ese evento.
   - Solo historia (no se porta): cutscene.mp4 y los creditos del final.
+
+Cat Patella (escenario patella del mod -> gorefield-patella, logica en states/stages/CatPatellaStage.hx), 15/12/2026:
+  - sansfield contra bf-sb, con jon-black en la strumline oculta 2 (la GF de Psych; canta con extra-singers.json).
+  - A los 80 s el escenario pasa a ser el de Mondaylovania y los dos cambian a sansfield-black y bf-black: sus JSON
+    (cat-patella-sansfield-black, cat-patella-bf-black, con la camara del hueco de patella, como hacia el "Change
+    Character" del mod) usan los atlas de images/characters/mondaylovania/ (image_from): hay que portar antes
+    Mondaylovania. bf-black es tambien el gameOverChar de bf-sb.
+  - bf-sb (8192x8192) solo se ve hasta los 80 s, con la camara a <= 0.72: se reduce a 0.75 (char_zoom). El resto, solo
+    recortes. Shader saturation.frag (set_sat de change_stage.hx) con los enteros pasados a float.
+  - Solo historia (no se porta): cutscene.mp4. Tampoco la pantalla de carga ni el easter egg de los cuadros.
 Es idempotente.
 """
 import json
@@ -122,7 +133,7 @@ class Song:
     def __init__(self, folder, name, title, stage, stage_xml, characters, max_zoom, extra_rename=None,
                  player_line=1, opponent_line=0, gf=None, char_zoom=None, stage_zoom=None, note_skin='sans',
                  splash=None, hide_gf=None, preload=None, week_icon=None, all_char_events=False, drop_events=None,
-                 no_icon=None, game_over_char=None, extras=None):
+                 no_icon=None, game_over_char=None, extras=None, image_from=None):
         self.folder = folder            # songs/<folder> del mod
         self.name = name                # nombre aqui (formatToSongPath del titulo)
         self.title = title
@@ -147,6 +158,8 @@ class Song:
         self.no_icon = set(no_icon or [])   # personajes sin icono de HUD (el del game over)
         self.game_over_char = game_over_char  # gameOverChar del chart (personaje aqui)
         self.extras = extras                # funcion(song) con lo propio de la cancion (videos, sonidos...)
+        # {personaje del mod: cancion aqui}: el JSON usa los atlas ya portados de images/characters/<cancion>/ (sin copiarlos)
+        self.image_from = image_from or {}
 
 
 SONG_LIST = [
@@ -198,6 +211,18 @@ SONG_LIST = [
         preload=['gorefield/stages/god/BG_GOD', 'gorefield/stages/god/ANGEL_BG', 'gorefield/stages/god/ALO',
                  'gorefield/stages/god/black_vignette', 'gorefield/icons/1_FORM_GODFIELD', 'gorefield/icons/NERMAL_GODFIELD'],
         extras=lambda song: port_cataclysm_extras(song)),
+    # Cat Patella: zoom del escenario 0.55 (+0.6 al empezar, bajo el negro que se va), rival y BF 0.55-0.8, Jon hasta 1.2
+    # (+0.4 en el paso 944) y BF 1.15 al final (paso 1136, ya bf-black), con bops de hasta 2.4 x 0.015: hasta unos 1.25.
+    # bf-sb solo se ve hasta los 80 s (BF a 0.6-0.65 y bops): a 0.75 no pierde nada.
+    Song('cat patella', 'cat-patella', 'Cat Patella', 'gorefield-patella', 'patella', {
+        'sansfield': ('cat-patella-sansfield', 'dad', False),
+        'bf-sb': ('cat-patella-bf', 'boyfriend', True),
+        'jon-black': ('cat-patella-jon', 'girlfriend', False),
+        'sansfield-black': ('cat-patella-sansfield-black', 'dad', False),
+        'bf-black': ('cat-patella-bf-black', 'boyfriend', True),  # gameOverChar de bf-sb
+    }, 1.3, extra_rename={2: 'gf'}, gf='cat-patella-jon', char_zoom={'bf-sb': 0.75},
+        image_from={'sansfield-black': 'mondaylovania', 'bf-black': 'mondaylovania'},
+        game_over_char='cat-patella-bf-black', extras=lambda song: port_cat_patella_extras(song)),
 ]
 
 #: Game over por personaje del mod (data/states/GameOverSubstate.hx: la camara va a x/y del personaje + esto, con ese
@@ -271,10 +296,21 @@ def port_characters(song, stage):
         psych_icon = 'face' if mod_name in song.no_icon else port_icon(mod_icon)
         zoom = song.char_zoom.get(mod_name, song.max_zoom)
         factor = tf.fit_factor(float(root.get('scale', 1)) * slot['scale'][0], zoom, SCREEN_SCALE)
-        data, info = cn.convert_character(
-            xml, src('images', 'characters'), image_prefix='characters/%s/' % song.name, slot=slot,
-            psych_player=psych_player, icon_names={mod_icon: psych_icon}, texture_factor=factor,
-            out_images_dir=os.path.join(SHARED, 'images'))
+        other = song.image_from.get(mod_name)
+        if other is not None:
+            # atlas de otra cancion ya portada (solo recortados: factor 1); aqui solo el JSON con el hueco de esta
+            missing = [s for s in cn.character_sheets(root, mod_name)
+                       if not os.path.exists(dst('images/characters/%s/%s.png' % (other, s)))]
+            if missing:
+                raise SystemExit('%s: faltan los atlas %s de %s (porta antes --only=%s)' % (song.title, missing, other, other))
+            data, info = cn.convert_character(
+                xml, src('images', 'characters'), image_prefix='characters/%s/' % other, slot=slot,
+                psych_player=psych_player, icon_names={mod_icon: psych_icon}, texture_factor=1.0, out_images_dir=None)
+        else:
+            data, info = cn.convert_character(
+                xml, src('images', 'characters'), image_prefix='characters/%s/' % song.name, slot=slot,
+                psych_player=psych_player, icon_names={mod_icon: psych_icon}, texture_factor=factor,
+                out_images_dir=os.path.join(SHARED, 'images'))
         write_json('characters/%s.json' % new_name, data)
         for sheet, fit in info['texture']:
             copied.append(dst('images/characters/%s/%s.png' % (song.name, sheet)))
@@ -600,6 +636,20 @@ def port_cataclysm_extras(song):
         f.write(fix_particles_shader(open(src('shaders', 'particles.frag'), encoding='utf-8-sig').read()))
     copied.append(path)
     port_splash(song.splash['skin'], song.splash['out'])
+
+
+# ------------------------------------------------------------------ Cat Patella
+def fix_saturation_shader(text):
+    """saturation.frag: enteros sueltos (vec3(sat, 0, 0), mat4(..., 0, ..., 1)) a float, para GLSL estricto."""
+    return re.sub(r'(?<![\w.])(\d+)(?![\w.])', r'\1.0', text)
+
+
+def port_cat_patella_extras(song):
+    path = dst('shaders/gorefield-saturation.frag')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(fix_saturation_shader(open(src('shaders', 'saturation.frag'), encoding='utf-8-sig').read()))
+    copied.append(path)
 
 
 def merge_json(rel, values):

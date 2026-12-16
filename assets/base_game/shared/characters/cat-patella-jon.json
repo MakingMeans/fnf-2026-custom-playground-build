@@ -1,0 +1,101 @@
+{
+	"animations": [
+		{
+			"anim": "death",
+			"name": "JON DEATH SANSFIELD",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				190.0,
+				88.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "JON0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "pipe",
+			"name": "JON PIPE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				104.0,
+				10.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "JON DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-11.0,
+				-37.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "JON LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				62.0,
+				-5.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "JON RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-20.0,
+				-11.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "JON UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				40.0,
+				19.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cat-patella/jon-black",
+	"position": [
+		50.0,
+		-40.0
+	],
+	"healthicon": "gorefield-sansfield",
+	"flip_x": false,
+	"healthbar_colors": [
+		211,
+		225,
+		255
+	],
+	"camera_position": [
+		338.0,
+		90.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

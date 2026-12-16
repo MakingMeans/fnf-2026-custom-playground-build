@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-424,
+				-325
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "Sonic_EXE_Pixel NOTE RIGHT"
+		},
+		{
+			"offsets": [
+				-424,
+				-324
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Sonic_EXE_Pixel NOTE UP"
+		},
+		{
+			"offsets": [
+				-421,
+				-325
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "Sonic_EXE_Pixel Sonic_EXE_Pixel NOTE DOWN"
+		},
+		{
+			"offsets": [
+				-412,
+				-325
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "Sonic_EXE_Pixel Sonic_EXE_Pixel NOTE LEFT"
+		},
+		{
+			"offsets": [
+				-425,
+				-324
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "Sonic_EXE_Pixel idle"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/you-cant-run/xeno-pixel",
+	"position": [
+		180,
+		20
+	],
+	"healthicon": "you-cant-run-xeno-pixel",
+	"flip_x": false,
+	"healthbar_colors": [
+		36,
+		1,
+		116
+	],
+	"camera_position": [
+		260,
+		410
+	],
+	"sing_duration": 8,
+	"scale": 1
+}

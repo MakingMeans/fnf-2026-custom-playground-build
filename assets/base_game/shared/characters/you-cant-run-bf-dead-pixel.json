@@ -1,0 +1,57 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				29,
+				34
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "firstDeath",
+			"indices": [],
+			"name": "FirstDeath"
+		},
+		{
+			"offsets": [
+				29,
+				34
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "deathLoop",
+			"indices": [],
+			"name": "Deathloop"
+		},
+		{
+			"offsets": [
+				29,
+				34
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "deathConfirm",
+			"indices": [],
+			"name": "DeathEnter"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/you-cant-run/bf-dead-pixel",
+	"position": [
+		155,
+		580
+	],
+	"healthicon": "you-cant-run-bf-pixel",
+	"flip_x": true,
+	"healthbar_colors": [
+		58,
+		205,
+		241
+	],
+	"camera_position": [
+		70,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 2.4
+}

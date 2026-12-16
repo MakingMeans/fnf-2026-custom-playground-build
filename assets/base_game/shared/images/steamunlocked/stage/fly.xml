@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="fly.png">
+	<SubTexture name="moska0000" x="4" y="4" width="176" height="132"/>
+	<SubTexture name="moska0001" x="183" y="4" width="176" height="132"/>
+</TextureAtlas>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="aura_monster.png">
+	<SubTexture name="auradown0000.png" x="5" y="4784" width="810" height="873" frameX="-0" frameY="-23" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0001.png" x="5" y="4784" width="810" height="873" frameX="-0" frameY="-23" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0002.png" x="5" y="4784" width="810" height="873" frameX="-0" frameY="-23" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0003.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0004.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0005.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0006.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0007.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0008.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0009.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0010.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0011.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0012.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0013.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auradown0014.png" x="871" y="3891" width="829" height="858" frameX="-4" frameY="-0" frameWidth="873" frameHeight="833" rotated="true"/>
+	<SubTexture name="auraidle0000.png" x="5" y="5667" width="854" height="866" frameX="-0" frameY="-48" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0001.png" x="5" y="5667" width="854" height="866" frameX="-0" frameY="-48" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0002.png" x="5" y="5667" width="854" height="866" frameX="-0" frameY="-48" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0003.png" x="5" y="3891" width="856" height="883" frameX="-1" frameY="-40" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0004.png" x="5" y="3891" width="856" height="883" frameX="-1" frameY="-40" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0005.png" x="5" y="3891" width="856" height="883" frameX="-1" frameY="-40" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0006.png" x="5" y="3891" width="856" height="883" frameX="-1" frameY="-40" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0007.png" x="5" y="5" width="853" height="1002" frameX="-0" frameY="-0" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0008.png" x="5" y="5" width="853" height="1002" frameX="-0" frameY="-0" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0009.png" x="5" y="5" width="853" height="1002" frameX="-0" frameY="-0" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0010.png" x="868" y="5" width="879" height="938" frameX="-1" frameY="-10" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0011.png" x="868" y="5" width="879" height="938" frameX="-1" frameY="-10" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0012.png" x="868" y="5" width="879" height="938" frameX="-1" frameY="-10" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0013.png" x="825" y="4784" width="849" height="865" frameX="-0" frameY="-44" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0014.png" x="825" y="4784" width="849" height="865" frameX="-0" frameY="-44" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0015.png" x="825" y="4784" width="849" height="865" frameX="-0" frameY="-44" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraidle0016.png" x="825" y="4784" width="849" height="865" frameX="-0" frameY="-44" frameWidth="880" frameHeight="1003"/>
+	<SubTexture name="auraleft0000.png" x="858" y="1017" width="834" height="949" frameX="-0" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0001.png" x="858" y="1017" width="834" height="949" frameX="-0" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0002.png" x="858" y="1017" width="834" height="949" frameX="-0" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0003.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0004.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0005.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0006.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0007.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0008.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0009.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0010.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0011.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0012.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0013.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraleft0014.png" x="5" y="2969" width="869" height="912" frameX="-33" frameY="-0" frameWidth="949" frameHeight="870" rotated="true"/>
+	<SubTexture name="auraright0000.png" x="954" y="1976" width="737" height="791" frameX="-18" frameY="-2" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0001.png" x="954" y="1976" width="737" height="791" frameX="-18" frameY="-2" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0002.png" x="954" y="1976" width="737" height="791" frameX="-18" frameY="-2" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0003.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0004.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0005.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0006.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0007.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0008.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0009.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0010.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0011.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0012.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0013.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraright0014.png" x="884" y="2969" width="792" height="826" frameX="-1" frameY="-0" frameWidth="793" frameHeight="826"/>
+	<SubTexture name="auraup0000.png" x="5" y="1017" width="843" height="975" frameX="-0" frameY="-0" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0001.png" x="5" y="1017" width="843" height="975" frameX="-0" frameY="-0" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0002.png" x="5" y="1017" width="843" height="975" frameX="-0" frameY="-0" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0003.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0004.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0005.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0006.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0007.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0008.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0009.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0010.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0011.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0012.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0013.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+	<SubTexture name="auraup0014.png" x="5" y="2002" width="939" height="957" frameX="-10" frameY="-30" frameWidth="949" frameHeight="988"/>
+</TextureAtlas>

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				27.15,
+				-28.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				225.8,
+				-255.2
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-35.0,
+				-237.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-21.0,
+				52.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/rempalago/elespiritu",
+	"position": [
+		1200.0,
+		-300.0
+	],
+	"healthicon": "bikini-nothing",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		0,
+		0
+	],
+	"camera_position": [
+		886.5,
+		333.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				88.5,
+				-103.5
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "MISSdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				160.5,
+				-58.5
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				88.5,
+				19.5
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "MISSleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				255.0,
+				-7.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-141.0,
+				7.5
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "MISSright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-157.5,
+				-30.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-66.0,
+				120.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "MISSup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.5,
+				157.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/steamunlocked/isaac2",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-isaacicon1",
+	"flip_x": true,
+	"healthbar_colors": [
+		65,
+		160,
+		255
+	],
+	"camera_position": [
+		-647.0,
+		-29.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.5,
+	"vocals_file": ""
+}

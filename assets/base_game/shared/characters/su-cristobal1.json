@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-88.07,
+				-113.39
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-75.27,
+				-186.99
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-65.67,
+				-114.19
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-96.07,
+				-119.79
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-104.87,
+				-81.39
+			]
+		},
+		{
+			"anim": "transform",
+			"name": "transformation",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				35.93,
+				-81.39
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/steamunlocked/bob1full",
+	"position": [
+		100.0,
+		275.0
+	],
+	"healthicon": "bikini-crisbobicon1",
+	"flip_x": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"camera_position": [
+		424.5,
+		780.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.111111,
+	"vocals_file": ""
+}

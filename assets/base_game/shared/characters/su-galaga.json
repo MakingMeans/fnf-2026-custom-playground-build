@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "galagaidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-30.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "galagadown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				-95.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "galagaleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				105.0,
+				-29.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "galagaright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-47.0,
+				-32.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "galaga up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				130.0
+			]
+		}
+	],
+	"no_antialiasing": true,
+	"image": "characters/steamunlocked/galaga",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-isaacicon1",
+	"flip_x": false,
+	"healthbar_colors": [
+		65,
+		160,
+		255
+	],
+	"camera_position": [
+		-271.5,
+		-15.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

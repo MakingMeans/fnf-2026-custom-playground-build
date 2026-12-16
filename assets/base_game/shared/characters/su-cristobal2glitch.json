@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-185.76,
+				-142.59
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-58.56,
+				-329.79
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				220.64,
+				-115.39
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.76,
+				-97.79
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-67.36,
+				-30.59
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/steamunlocked/crisbobal2glitch1",
+	"position": [
+		100.0,
+		275.0
+	],
+	"healthicon": "bikini-crisbobicon2",
+	"flip_x": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"camera_position": [
+		452.0,
+		769.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.428571,
+	"vocals_file": ""
+}

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "bobidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-119.88,
+				-124.25
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "bobdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-118.88,
+				-125.25
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "bobleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-136.88,
+				-125.25
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "bobright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-183.88,
+				-126.25
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "bobup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-131.88,
+				-121.25
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/steamunlocked/finalformcrisbobal1",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-crisbobicon2",
+	"flip_x": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"camera_position": [
+		1103.5,
+		671.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.25,
+	"vocals_file": ""
+}

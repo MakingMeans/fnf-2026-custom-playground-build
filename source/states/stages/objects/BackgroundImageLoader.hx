@@ -81,7 +81,7 @@ class BackgroundImageLoader
 		#if target.threaded
 		if (jobs.length == 0) return;
 		var queue:Deque<DecodedImage> = done;
-		var premultiply:Bool = ClientPrefs.data.cacheOnGPU;
+		var premultiply:Bool = Paths.gpuCaching();
 		Thread.create(function()
 		{
 			for (job in jobs)

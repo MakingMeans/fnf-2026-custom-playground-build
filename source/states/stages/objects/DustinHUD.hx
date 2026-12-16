@@ -848,6 +848,11 @@ class DustinLyrics
 {
 	var cam:FlxCamera;
 	var texts:Array<FlxText> = [];
+	/** Hay alguna linea en pantalla. */
+	public var showing(get, never):Bool;
+
+	inline function get_showing():Bool
+		return texts.length > 0;
 	public var xOffset:Float = 0;
 	public var yOffset:Float = 0;
 	public var color:FlxColor = FlxColor.WHITE;

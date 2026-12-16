@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="GhostNote.png">
+	<!-- Created with Adobe Animate version 24.0.7.61 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="blue0000" x="601" y="4" width="145" height="144"/>
+	<SubTexture name="green0000" x="449" y="181" width="145" height="144"/>
+	<SubTexture name="purple0000" x="340" y="358" width="144" height="145"/>
+	<SubTexture name="red0000" x="538" y="358" width="144" height="145"/>
+</TextureAtlas>

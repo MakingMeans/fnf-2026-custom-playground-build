@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="rain2.png">
+	<SubTexture name="rain2 rain0000" x="0" y="0" width="1411" height="1135" frameX="-178" frameY="0" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="rain2 rain0001" x="1411" y="0" width="1431" height="1135" frameX="-93" frameY="0" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="rain2 rain0002" x="0" y="1135" width="1444" height="1134" frameX="0" frameY="0" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="rain2 rain0003" x="2842" y="0" width="1412" height="1135" frameX="0" frameY="0" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="rain2 rain0004" x="0" y="2269" width="1604" height="1135" frameX="-11" frameY="0" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="rain2 rain0005" x="0" y="0" width="1411" height="1135" frameX="-178" frameY="0" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="rain2 rain0006" x="1411" y="0" width="1431" height="1135" frameX="-93" frameY="0" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="rain2 rain0007" x="0" y="1135" width="1444" height="1134" frameX="0" frameY="0" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="rain2 rain0008" x="2842" y="1135" width="1294" height="1134" frameX="-94" frameY="0" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="rain2 rain0009" x="0" y="2269" width="1604" height="1135" frameX="-11" frameY="0" frameWidth="1615" frameHeight="1135"/>
+</TextureAtlas>

@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "bubbledance",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/powerscaling/shimyshimy",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-bubbleman",
+	"flip_x": true,
+	"healthbar_colors": [
+		43,
+		111,
+		224
+	],
+	"camera_position": [
+		-31.0,
+		46.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.5,
+	"vocals_file": ""
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="alerta_columna_horizontal.png">
+	<!-- Created with Adobe Animate version 20.0.0.17400 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="alertacolumnahorizontal0000" x="10" y="10" width="1487" height="98"/>
+	<SubTexture name="alertacolumnahorizontal0001" x="1507" y="10" width="0" height="0" frameX="0" frameY="0" frameWidth="1487" frameHeight="98"/>
+</TextureAtlas>

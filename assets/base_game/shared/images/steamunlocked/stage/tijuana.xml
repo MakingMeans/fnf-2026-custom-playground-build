@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="tijuana.png">
+	<SubTexture name="personajesfondo0000" x="4" y="4" width="2160" height="530"/>
+	<SubTexture name="personajesfondo0001" x="4" y="538" width="2160" height="529"/>
+	<SubTexture name="personajesfondo0002" x="4" y="538" width="2160" height="529"/>
+	<SubTexture name="personajesfondo0003" x="4" y="1071" width="2160" height="530"/>
+	<SubTexture name="personajesfondo0004" x="4" y="538" width="2160" height="529"/>
+	<SubTexture name="personajesfondo0005" x="4" y="538" width="2160" height="529"/>
+	<SubTexture name="personajesfondo0006" x="4" y="538" width="2160" height="529"/>
+	<SubTexture name="personajesfondo0007" x="4" y="1605" width="2160" height="529"/>
+	<SubTexture name="personajesfondo0008" x="4" y="538" width="2160" height="529"/>
+	<SubTexture name="personajesfondo0009" x="4" y="2138" width="2160" height="530"/>
+	<SubTexture name="personajesfondo0010" x="4" y="538" width="2160" height="529"/>
+	<SubTexture name="personajesfondo0011" x="4" y="538" width="2160" height="529"/>
+	<SubTexture name="personajesfondo0012" x="4" y="2672" width="2160" height="530"/>
+	<SubTexture name="personajesfondo0013" x="4" y="538" width="2160" height="529"/>
+	<SubTexture name="personajesfondo0014" x="4" y="538" width="2160" height="529"/>
+</TextureAtlas>

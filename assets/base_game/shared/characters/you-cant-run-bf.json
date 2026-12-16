@@ -1,0 +1,568 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-113.8,
+				-106.6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "idle"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-99.8,
+				-121.4
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-103.0,
+				-139.1
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-130.6,
+				-64.6
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-128.5,
+				-86.7
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-110.4,
+				-94.9
+			],
+			"anim": "singLEFTmiss",
+			"fps": 24,
+			"name": "missleft",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-109.4,
+				-113.9
+			],
+			"anim": "singDOWNmiss",
+			"fps": 24,
+			"name": "missdown",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-129.8,
+				-62.6
+			],
+			"anim": "singUPmiss",
+			"fps": 24,
+			"name": "missup",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-140.4,
+				-82.9
+			],
+			"anim": "singRIGHTmiss",
+			"fps": 24,
+			"name": "missright",
+			"indices": []
+		},
+		{
+			"offsets": [
+				-110.4,
+				-94.9
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singLEFTmiss-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "missleft"
+		},
+		{
+			"offsets": [
+				-109.4,
+				-113.9
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singDOWNmiss-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "missdown"
+		},
+		{
+			"offsets": [
+				-129.8,
+				-62.6
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singUPmiss-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "missup"
+		},
+		{
+			"offsets": [
+				-140.4,
+				-82.9
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singRIGHTmiss-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "missright"
+		},
+		{
+			"offsets": [
+				-116.6,
+				-102.9
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "hey",
+			"indices": [],
+			"name": "yeah"
+		},
+		{
+			"offsets": [
+				-113.8,
+				-106.6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle-alt",
+			"indices": [],
+			"name": "altidle"
+		},
+		{
+			"offsets": [
+				-39.8,
+				-104.1
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-alt",
+			"indices": [],
+			"name": "altleft"
+		},
+		{
+			"offsets": [
+				-79.8,
+				-119.9
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-alt",
+			"indices": [],
+			"name": "altdown"
+		},
+		{
+			"offsets": [
+				-89.8,
+				-74.5
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-alt",
+			"indices": [],
+			"name": "altup"
+		},
+		{
+			"offsets": [
+				-125.7,
+				-85.0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-alt",
+			"indices": [],
+			"name": "altright"
+		},
+		{
+			"offsets": [
+				-50.1,
+				-69.9
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFTmiss-alt",
+			"indices": [],
+			"name": "altmissleft"
+		},
+		{
+			"offsets": [
+				-91.8,
+				-108.9
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWNmiss-alt",
+			"indices": [],
+			"name": "altmissdown"
+		},
+		{
+			"offsets": [
+				-83.7,
+				-106.0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUPmiss-alt",
+			"indices": [],
+			"name": "altmissup"
+		},
+		{
+			"offsets": [
+				-112.7,
+				-86.8
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHTmiss-alt",
+			"indices": [],
+			"name": "altmissright"
+		},
+		{
+			"offsets": [
+				-50.1,
+				-69.9
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singLEFTmiss-alt-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "altmissleft"
+		},
+		{
+			"offsets": [
+				-91.8,
+				-108.9
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singDOWNmiss-alt-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "altmissdown"
+		},
+		{
+			"offsets": [
+				-83.7,
+				-106.0
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singUPmiss-alt-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "altmissup"
+		},
+		{
+			"offsets": [
+				-112.7,
+				-86.8
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singRIGHTmiss-alt-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "altmissright"
+		},
+		{
+			"offsets": [
+				-71.7,
+				-116.0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "yeah",
+			"indices": [],
+			"name": "altyeah"
+		},
+		{
+			"offsets": [
+				-74.7,
+				-204.0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "dodge",
+			"indices": [],
+			"name": "dodge"
+		},
+		{
+			"offsets": [
+				-97.6,
+				-96.1
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "shock",
+			"indices": [],
+			"name": "sonichushock"
+		},
+		{
+			"offsets": [
+				-111.7,
+				-110.2
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle-knux",
+			"indices": [],
+			"name": "knuxidle"
+		},
+		{
+			"offsets": [
+				-63.4,
+				-86.6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-knux",
+			"indices": [],
+			"name": "knuxleft"
+		},
+		{
+			"offsets": [
+				-120.6,
+				-140.3
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-knux",
+			"indices": [],
+			"name": "knuxdown"
+		},
+		{
+			"offsets": [
+				-68.9,
+				-64.6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-knux",
+			"indices": [],
+			"name": "knuxup"
+		},
+		{
+			"offsets": [
+				-128.6,
+				-122.4
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-knux",
+			"indices": [],
+			"name": "knuxright"
+		},
+		{
+			"offsets": [
+				-72.4,
+				-82.0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFTmiss-knux",
+			"indices": [],
+			"name": "knuxmissleft"
+		},
+		{
+			"offsets": [
+				-124.1,
+				-128.7
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWNmiss-knux",
+			"indices": [],
+			"name": "knuxmissdown"
+		},
+		{
+			"offsets": [
+				-96.2,
+				-83.7
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUPmiss-knux",
+			"indices": [],
+			"name": "knuxmissup"
+		},
+		{
+			"offsets": [
+				-133.0,
+				-101.9
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHTmiss-knux",
+			"indices": [],
+			"name": "knuxmissright"
+		},
+		{
+			"offsets": [
+				-72.4,
+				-82.0
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singLEFTmiss-knux-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "knuxmissleft"
+		},
+		{
+			"offsets": [
+				-124.1,
+				-128.7
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singDOWNmiss-knux-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "knuxmissdown"
+		},
+		{
+			"offsets": [
+				-96.2,
+				-83.7
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singUPmiss-knux-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "knuxmissup"
+		},
+		{
+			"offsets": [
+				-133.0,
+				-101.9
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singRIGHTmiss-knux-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "knuxmissright"
+		},
+		{
+			"offsets": [
+				-129.0,
+				-80.6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "ttintro",
+			"indices": [],
+			"name": "ttintro"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/you-cant-run/bf",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "you-cant-run-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		58,
+		205,
+		241
+	],
+	"camera_position": [
+		60,
+		-30
+	],
+	"sing_duration": 5.99999999999999,
+	"scale": 0.7
+}

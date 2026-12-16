@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="pops.png">
+<SubTexture name="idle0000" x="0" y="0" width="503" height="204" frameX="-210" frameY="-80" frameWidth="800" frameHeight="500" />
+<SubTexture name="idle0001" x="0" y="206" width="503" height="202" frameX="-212" frameY="-81" frameWidth="800" frameHeight="500" />
+<SubTexture name="idle0002" x="505" y="0" width="506" height="202" frameX="-210" frameY="-82" frameWidth="800" frameHeight="500" />
+<SubTexture name="idle0003" x="505" y="204" width="504" height="202" frameX="-211" frameY="-81" frameWidth="800" frameHeight="500" />
+</TextureAtlas>

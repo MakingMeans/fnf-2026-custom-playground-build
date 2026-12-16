@@ -14,6 +14,32 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
   mano, sobre todo si los ataques se derriban a tiempo y si los jefes nuevos le gustan.
 - Segunda tanda de canciones (17-18/11/2026): probar a mano el dibujo de No Party, la bomba de Hakurei, el salto de
   Prey, el Blaster de Perseverance, la barra de ataque y saltar el vídeo de Broken Reality.
+- Sonic.exe extras (15/12/2026), probadas con el bot: falta a mano cerrar con el ratón las ventanas de error de Fatality
+  (y la avalancha con 15 abiertas, que el bot no deja llegar), los botones M/X de su barra de vida y tocar la Phantom
+  Note de You Can't Run. Lo que decidí yo: en Fatality se puede pausar, al llenarse la corrupción BF muere (el mod
+  cerraba el juego), la frase del game over suena una vez y el HUD va centrado en la ventana.
+- Tercera tanda (15/12/2026), probadas enteras con el bot (pausa, game over y reintentar). Falta a mano:
+  - Rempalago: las 6 teclas (S D F J K L) desde el paso 1841 y la sección "6 KEYS" de Controles;
+  - Trick or Trouble: esquivar el semáforo con ESPACIO; SteamUnlocked: la batalla moviendo a Isaac con las flechas;
+  - Bite: el ratón (puertas, luces, nariz, pausa, saltar la intro y sonido);
+  - Dictator: las notas de bala (Bullet Bill), que matan si se fallan.
+- Tercera tanda, para que decida el usuario:
+  - Rempalago va siempre con 6 teclas: ¿quiere también una opción de 4?
+  - El game over de verdad de Terminated sale en negro, como en el mod (su game over falso deja la cámara del juego
+    invisible): ¿así o se arregla?
+  - Bite llega a ~1,3 GB en uso y Dismantle a ~1 GB (atlas de los DJ y los animatrónicos): ¿se reduce?
+  - Las canciones de Bikini Horrors encienden "GPU Caching" mientras se juegan (`Paths.forceGPUCaching`, en
+    `BikiniStage.create()`), aunque en sus opciones esté apagado: así Paracetamol bajó de 2,2 a 0,95 GB. ¿Se deja?
+  - Los subtítulos de Dictator y Demise llevan las palabrotas del mod («you tried to FUCK ME!», «HOLY FUCK!»): ¿se
+    quedan o se suavizan?
+  - Demise llega a 1,2 GB en uso, pero a 2,9 GB privados (las demás, por debajo de 2 GB privados).
+  - Lo que decidí yo: Shaggy y Mattpants comparten fila en Rempalago; la ventana no se toca en Paracetamol;
+    Ourple sin la pausa propia del mod ni el shader VHS; la cámara del game over de Ourple va al centro del muerto;
+    Demise sin el vaivén de MX (el mod lo anulaba en cada fotograma).
+- Tercera tanda, solo del modo historia (fuera de Freeplay): el vídeo `cutscene.mp4`, la pantalla de carga y el easter
+  egg de los cuadros de Cat Patella; el vídeo de entrada de Demise (`demise_cutscene`); el de Fight or Flight.
+- Tercera tanda, técnico: el salto de la intro y el botón de pausa de Bite usan `runHaxeCode` (necesitan HScript);
+  traza `SU golpe al bot` en SteamUnlocked (solo consola, para las pruebas).
 - Del editor, de tandas antiguas: rectángulo de selección, arrastrar grupos, SHIFT en modo L, L como interruptor, ESC
   con cambios sin guardar. Del juego: iris, R dos veces, música.
 

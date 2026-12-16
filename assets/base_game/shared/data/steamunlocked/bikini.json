@@ -1,0 +1,463 @@
+{
+	"title": "SteamUnlocked",
+	"windowTitle": "isaac-ng",
+	"description": "It seems you shouldn't have pirated your version of The Binding of Isaac from that sketchy website... Countless universes have had the misfortune of being corrupted by CRISBOBAL, Spongephanes' secret weapon for expanding his domain. Now it's up to poor little Isaac to defend his world and every Steam library, without knowing what's at stake.",
+	"stageZoom": 0.1,
+	"slots": {
+		"boyfriend": {
+			"alpha": 1
+		},
+		"girlfriend": {
+			"alpha": 0.0
+		},
+		"dad": {
+			"alpha": 1
+		}
+	},
+	"events": [
+		"BPM Change",
+		"Set Default Cam Zoom",
+		"Camera Movement",
+		"Bloom Effect",
+		"Add Camera Zoom",
+		"Camera Modulo Change",
+		"CameraSpeed",
+		"Stop Play Tweens",
+		"Play Animation",
+		"Screen Vignette",
+		"Change HUD Alpha",
+		"Change Character",
+		"Camera Flash",
+		"Saturation Effect",
+		"Contrast Effect",
+		"HScript Call",
+		"Screen Coverer",
+		"Alt Animation Toggle",
+		"VideoSprite"
+	],
+	"videos": {
+		"sirope/eres_suficientemente_buena": "steamunlocked/sirope/eres_suficientemente_buena",
+		"sirope/san_patricio": "steamunlocked/sirope/san_patricio",
+		"sirope/LA GORDA": "steamunlocked/sirope/LA GORDA",
+		"sirope/HOLA SOY YO": "steamunlocked/sirope/HOLA SOY YO"
+	},
+	"gameOver": {
+		"chars": {},
+		"video": "steamunlocked/credits"
+	},
+	"extraLines": {
+		"2": {
+			"gf": true
+		},
+		"3": {
+			"slot": "dad",
+			"characters": [
+				"su-meatboy"
+			]
+		},
+		"4": {
+			"slot": "dad",
+			"characters": [
+				"su-castle"
+			]
+		},
+		"5": {
+			"slot": "dad",
+			"characters": [
+				"su-galaga"
+			]
+		}
+	},
+	"holdNoteAnim": [],
+	"camOffsets": {
+		"su-cristobal1": [
+			-140.0,
+			200.0
+		],
+		"su-cristobal2": [
+			-220.0,
+			240.0
+		],
+		"su-cristobal2glitch": [
+			-220.0,
+			270.0
+		],
+		"su-cristobaltrans": [
+			60.0,
+			70.0
+		],
+		"su-cris-grande": [
+			-200.0,
+			-200.0
+		],
+		"su-cris-pov": [
+			-90.0,
+			10.0
+		],
+		"su-cris-steam": [
+			354.0,
+			150.0
+		],
+		"su-isaac1": [
+			-847.0,
+			-271.0
+		],
+		"su-isaac2": [
+			-847.0,
+			-271.0
+		],
+		"su-isaac3": [
+			-1800.0,
+			-700.0
+		],
+		"su-isaac-pov": [
+			-647.0,
+			-171.0
+		],
+		"su-isaac-pixel": [
+			60.0,
+			77.0
+		],
+		"su-isaac-sad1": [
+			93.0,
+			-371.0
+		],
+		"su-isaac-sad2": [
+			-647.0,
+			-171.0
+		],
+		"su-isaac-steam": [
+			-647.0,
+			-171.0
+		],
+		"su-aura-monster": [
+			-1800.0,
+			-700.0
+		],
+		"su-gf": [
+			529.0,
+			447.0
+		],
+		"su-meatboy": [
+			-647.0,
+			-171.0
+		],
+		"su-castle": [
+			-647.0,
+			-171.0
+		],
+		"su-galaga": [
+			-647.0,
+			-171.0
+		]
+	},
+	"poses": {
+		"su-cristobal2": [
+			855.0,
+			30.0
+		],
+		"su-cristobal2glitch": [
+			855.0,
+			30.0
+		],
+		"su-cristobaltrans": [
+			102.0,
+			-603.0
+		],
+		"su-cris-grande": [
+			102.0,
+			-200.0
+		],
+		"su-cris-pov": [
+			121.0,
+			-2450.0
+		],
+		"su-cris-steam": [
+			7400.0,
+			-444.0
+		],
+		"su-isaac3": [
+			4135.0,
+			2718.0
+		],
+		"su-isaac-pov": [
+			815.0,
+			-1490.0
+		],
+		"su-isaac-pixel": [
+			-1830.0,
+			1078.0
+		],
+		"su-isaac-sad1": [
+			-1408.0,
+			4295.0
+		],
+		"su-isaac-sad2": [
+			-1363.0,
+			4360.0
+		],
+		"su-isaac-steam": [
+			8700.0,
+			309.0
+		],
+		"su-aura-monster": [
+			4135.0,
+			2718.0
+		],
+		"su-meatboy": [
+			33.0,
+			4471.0
+		],
+		"su-castle": [
+			-2969.0,
+			4325.0
+		],
+		"su-galaga": [
+			-4000.0,
+			4431.0
+		]
+	},
+	"cnScales": {
+		"su-cristobal1": 0.8,
+		"su-cristobal2": 0.8,
+		"su-cristobal2glitch": 0.8,
+		"su-cristobaltrans": 0.8,
+		"su-cris-grande": 3.0,
+		"su-cris-pov": 1.0,
+		"su-cris-steam": 1.0,
+		"su-isaac1": 1.5,
+		"su-isaac2": 1.5,
+		"su-isaac3": 2.5,
+		"su-isaac-pov": 1.0,
+		"su-isaac-pixel": 0.2,
+		"su-isaac-sad1": 1.0,
+		"su-isaac-sad2": 1.0,
+		"su-isaac-steam": 1.0,
+		"su-aura-monster": 2.5,
+		"su-gf": 1.0,
+		"su-meatboy": 1.0,
+		"su-castle": 1.0,
+		"su-galaga": 1.0
+	},
+	"textures": {
+		"steamunlocked/stage/transitionBG": {
+			"f": [
+				0.70125,
+				0.70125
+			]
+		},
+		"steamunlocked/stage/bg_glitch": {
+			"f": [
+				0.700032,
+				0.699844
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3157,
+				1929
+			]
+		},
+		"steamunlocked/stage/downpourFloor": {
+			"f": [
+				0.399963,
+				0.400053
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				5383,
+				3782
+			]
+		},
+		"steamunlocked/stage/reflection": {
+			"f": [
+				0.6,
+				0.6
+			]
+		},
+		"steamunlocked/stage/ripple": {
+			"f": [
+				0.6,
+				0.6
+			]
+		},
+		"steamunlocked/stage/downpourWalls": {
+			"f": [
+				0.399963,
+				0.400053
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				5383,
+				3782
+			]
+		},
+		"steamunlocked/stage/flowersglitch": {
+			"f": [
+				0.7,
+				0.7
+			]
+		},
+		"steamunlocked/stage/flowersDownpour": {
+			"f": [
+				0.4,
+				0.4
+			]
+		},
+		"steamunlocked/stage/rainImpact": {
+			"f": [
+				0.6,
+				0.6
+			]
+		},
+		"steamunlocked/stage/fly": {
+			"f": [
+				0.36,
+				0.36
+			]
+		},
+		"steamunlocked/stage/light": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3157,
+				1929
+			]
+		},
+		"steamunlocked/stage/lightGlitch": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3157,
+				1929
+			]
+		},
+		"steamunlocked/stage/front": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3157,
+				1929
+			]
+		},
+		"steamunlocked/stage/front_glitch": {
+			"f": [
+				0.700389,
+				0.699844
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3157,
+				1929
+			]
+		},
+		"steamunlocked/stage/rain1": {
+			"f": [
+				0.6,
+				0.6
+			]
+		},
+		"steamunlocked/stage/rain2": {
+			"f": [
+				0.6,
+				0.6
+			]
+		},
+		"steamunlocked/stage/downpourLight": {
+			"f": [
+				0.399916,
+				0.4
+			],
+			"crop": [
+				138,
+				0
+			],
+			"size": [
+				5383,
+				3782
+			]
+		},
+		"steamunlocked/stage/downpourColumn": {
+			"f": [
+				0.400205,
+				0.400053
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				5383,
+				3782
+			]
+		},
+		"steamunlocked/stage/columnaIzq": {
+			"f": [
+				0.7,
+				0.7
+			]
+		},
+		"steamunlocked/stage/columnaDer": {
+			"f": [
+				0.7,
+				0.7
+			]
+		},
+		"steamunlocked/stage/tijuana": {
+			"f": [
+				0.4,
+				0.4
+			]
+		},
+		"steamunlocked/stage/shadowvoid": {
+			"f": [
+				0.399895,
+				0.39916
+			],
+			"crop": [
+				8,
+				0
+			],
+			"size": [
+				1919,
+				478
+			]
+		},
+		"steamunlocked/stage/feathers": {
+			"f": [
+				0.4,
+				0.4
+			]
+		}
+	},
+	"songLength": 368258
+}

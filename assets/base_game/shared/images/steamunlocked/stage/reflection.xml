@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="reflection.png">
+	<SubTexture name="reflection reflection0000" x="0" y="0" width="1615" height="475" frameX="0" frameY="-659" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="reflection reflection0001" x="0" y="0" width="1615" height="475" frameX="0" frameY="-659" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="reflection reflection0002" x="0" y="0" width="1615" height="475" frameX="0" frameY="-659" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="reflection reflection0003" x="0" y="0" width="1615" height="475" frameX="0" frameY="-659" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="reflection reflection0004" x="0" y="475" width="1615" height="475" frameX="0" frameY="-659" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="reflection reflection0005" x="0" y="475" width="1615" height="475" frameX="0" frameY="-659" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="reflection reflection0006" x="0" y="475" width="1615" height="475" frameX="0" frameY="-659" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="reflection reflection0007" x="0" y="950" width="1615" height="476" frameX="0" frameY="-659" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="reflection reflection0008" x="0" y="950" width="1615" height="476" frameX="0" frameY="-659" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="reflection reflection0009" x="0" y="950" width="1615" height="476" frameX="0" frameY="-659" frameWidth="1615" frameHeight="1135"/>
+</TextureAtlas>

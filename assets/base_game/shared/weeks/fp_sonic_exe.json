@@ -26,6 +26,33 @@
 				113,
 				253
 			]
+		],
+		[
+			"You Can't Run",
+			"you-cant-run-xeno",
+			[
+				36,
+				1,
+				116
+			]
+		],
+		[
+			"Fight or Flight",
+			"fight-or-flight-starved",
+			[
+				140,
+				20,
+				20
+			]
+		],
+		[
+			"Fatality",
+			"fatality-fatal",
+			[
+				255,
+				35,
+				15
+			]
 		]
 	],
 	"weekCharacters": [

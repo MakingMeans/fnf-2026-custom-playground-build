@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="apendicitis.png">
+	<SubTexture name="lmove0000" x="0" y="2902" width="2236" height="1451" frameX="-52" frameY="-39" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0001" x="2236" y="2902" width="2237" height="1451" frameX="-52" frameY="-41" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0002" x="0" y="0" width="2236" height="1451" frameX="-52" frameY="-42" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0003" x="2236" y="0" width="2237" height="1451" frameX="-52" frameY="-46" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0004" x="4473" y="0" width="2237" height="1450" frameX="-52" frameY="-52" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0005" x="4473" y="1450" width="2237" height="1451" frameX="-52" frameY="-67" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0006" x="4473" y="2901" width="2237" height="1450" frameX="-52" frameY="-74" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0007" x="0" y="1451" width="2236" height="1451" frameX="-52" frameY="-82" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0008" x="2236" y="1451" width="2237" height="1451" frameX="-52" frameY="-85" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0009" x="0" y="4353" width="2236" height="1450" frameX="-52" frameY="-88" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0010" x="2236" y="4353" width="2237" height="1450" frameX="-52" frameY="-90" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0011" x="0" y="2902" width="2236" height="1451" frameX="-52" frameY="-39" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0012" x="0" y="2902" width="2236" height="1451" frameX="-52" frameY="-39" frameWidth="2334" frameHeight="1541"/>
+	<SubTexture name="lmove0013" x="0" y="2902" width="2236" height="1451" frameX="-52" frameY="-39" frameWidth="2334" frameHeight="1541"/>
+</TextureAtlas>

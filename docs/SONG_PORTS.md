@@ -548,3 +548,254 @@ Sin portar: los de canciones (TAKE ME, LYMAN, CATNIP: canciones que no tenemos),
 CATBOT, MOUSTACHE, el código secreto de Laughter and Cries y la tele con vídeos. Pruebas (debug): `-codes [-codes-try <código>]` (lo escribe y envía solo, sin tocar la
 partida) y `-mainmenu`.
 
+## Tercera tanda (solo Freeplay, 15/12/2026)
+
+Vs Ourple Guy (línea A) y Bikini Horrors (línea B), en semanas propias ocultas en el modo historia (p_ourple, ...).
+
+### Ourple Guy (Vs Ourple Guy: Lore, Midnight, Dismantle, Terminated, Bite)
+
+`python tools/ports/ourple.py [carpeta ourple] [canciones...]` (sin nombres, las 5). Semana `fp_ourple`. El mod es Psych 0.6
+compilado en `VsOurpleGuy.exe` y su código no es público: lo que hacía el exe se rehízo en `OurpleStage.hx` (base de los
+cinco escenarios `ourple-lore`, `ourple-jrs`, `ourple-dismantle`, `ourple-terminated`, `ourple-bite`) a partir de sus
+imágenes y de las cadenas del exe; el resto son los Lua del mod adaptados a Psych 1.0 (`stages/ourple-*.lua` y, los eventos
+y scripts de cada canción, en `data/<canción>/`).
+- **HUD pixel** (`pixelHUD` y `timeBars` del mod): flechas de 14 px a ×8 (`daPixelZoom` 8 mientras dura la canción; las
+  calificaciones se dejan a ×6), barra de tiempo con las cabezas de cada canción y relleno del color del rival, barra de
+  vida pixel con dos pizzas, puntuación con `DIGILF__.TTF` ("Score: X | Misses: Y") y 5 estrellas (más del 50, 60, 70, 80 y
+  90 %). Sin salpicaduras ni cuenta atrás: rótulo con la música de cada canción.
+- **Eventos del exe**: `tweenZoom` ("zoom,tiempo[,se queda]"), `setNotePosition` (`swap`/`middle`; no con la carta morada),
+  `PlayVideoSprite` (precargado y quieto en el segundo 0, encima de todo), `dismantledShader` (`crtmatrix.frag`), mosaico
+  (`mosaic.frag`, ligado al sprite `pixel` del Lua) y `beatsPerZoom` (golpe de cámara cada N pulsos; lo cambian los charts
+  con "Set Property"). Para los Lua del mod, `hudAssets` y `stars` como en el exe.
+- **Personajes** con prefijo `ourple-` (`ourple-bf`, `ourple-freddy`, `ourple-mark`...: `freddy` o `foxy` chocarían con otro port), cambiados también en los charts, los "Change Character" y los Lua (`rename_characters`: solo donde son personajes; los sprites de Dismantle y los valores de los eventos `'` de Bite siguen igual). Los iconos, `icon-ourple-*`.
+- **Adaptación de los Lua** (`fix_lua`): clases de Psych 1.0, `camFollowPos` → `camFollow` (+ evento `ourpleSnapCamera`
+  donde el mod fijaba la cámara de golpe, en Terminated), rutas `ourple/...`, fuentes renombradas.
+- **Lore**: el game over de Ourple Guy (resorte) va fijo en pantalla a zoom 0.8 como en el mod.
+- **Dismantle**: vídeo de entrada (32 s) con el HUD fundiéndose después; niños, animatrónicos que caminan y mueren, mosaico,
+  CRT y resorte con "liveleak".
+- **Terminated**: intro de la tele, tres puntos de vista (pov1-3, con cambios de personaje), fuego, cutscene, susto con CRT
+  y el bebé; game over falso del mod (fuego, 1 s) antes del de verdad. `terminated.mp4` (solo historia) no se usa.
+- **Bite**: oficina de FNAF con puertas y luces con el ratón (decorativas, como en el mod), nariz de Freddy, interfaz de
+  YouTube (barra roja hecha con dos sprites, tiempo, puntos, estrellas, anotación con créditos), "Power left" = vida,
+  intro (portada, periódico, "12:00 AM") que se salta con Esquivar (ESPACIO) o el botón de saltar (**solo la intro**: sin el "+10 s"
+  del mod; probado con `-Press "dodge@3"`: sigue en el segundo 11), 6 AM al final. El ratón solo se ve en Bite
+  (`OurpleStage.destroy` lo oculta al salir).
+- **Game over**: el de Psych 1.0 llevaba la cámara a `cameraPosition` del muerto; aquí, al centro del personaje, como en 0.6.
+  En Psych 1.0 los Lua siguen corriendo en el game over con PlayState de fondo: el script pone `if inGameOver then return
+  end` al principio de cada `onUpdate`/`onUpdatePost` de los escenarios y del evento Cinema (si no, errores en cada
+  fotograma), y en Bite el muerto (`bf-dead`) se oculta con `setPropertyFromClass('substates.GameOverSubstate',
+  'instance.boyfriend.visible', false)` (en 1.0 `setProperty('boyfriend...')` toca al de PlayState).
+- **Memoria**: los atlas grandes se recortan a lo dibujado sin perder calidad (`texture_fit.fit_sparrow`, factor 1:
+  animatronics 8192² → 7884×7045, guy, DJbonnie, DJfoxy, die). El CRT de Dismantle se compila al empezar (tapado por el
+  vídeo) para no dar un tirón a los 99 s.
+- Diferencias a propósito: sin la pausa propia del mod (`newpause`), sin las versiones `-png`, sin el shader VHS de
+  Terminated (no se usaba), avisos del Lua de Terminated arreglados (`'empty'` → `'emptytv'`, fuera el tween del fuego ya
+  borrado), "Power left" en enteros.
+- Probadas enteras en botplay sin errores, con pausa y game over con reintentar (peor segundo / pico de memoria en uso):
+  Lore 123 FPS / 789 MB, Midnight 134 / 497 MB, Dismantle 41 (a los -2,2 s, el CRT tapado por el vídeo) / 1.006 MB,
+  Terminated 54 (al empezar) / 644 MB, Bite 99 / 1.339 MB. El game over de verdad de Terminated sale en negro, como en el
+  mod (su game over falso deja `camGame` a alpha 0).
+- Pendiente de prueba a mano: el ratón de Bite (puertas, luces, nariz, pausa, saltar y sonido).
+
+### Bikini Horrors (Powerscaling, Paracetamol, Rempalago, Trick or Trouble, SteamUnlocked)
+
+`python -I tools/ports/bikini_horrors.py [--only=a,b] [--register]` (mod de Codename Engine en `sponge/mods/bikini-horrors`).
+Semana `fp_bikini_horrors`. Base común `BikiniStage.hx` (hereda de `CodenameStage`) para todas las canciones del mod; cada
+escenario es una clase propia: `PowerscalingStage` (`bikini-bob-cave`), `ParacetamolStage` (`bikini-paracetamol`),
+`RempalagoStage` (`bikini-karate`), `TrickOrTroubleStage` (`bikini-tot`) y `SteamUnlockedStage` (`bikini-basement`). Configuración de cada canción en `data/<canción>/bikini.json` (la escribe el script).
+- **Lo común del mod** (`BikiniStage`): HUD (`objects/BikiniHUD.hx`: textos "Score/Misses/Accuracy" con KrabbyPatty, letra
+  de nota coloreada y calificaciones con la animación del mod, sin las de Psych), pausa propia (`substates/BikiniPauseSubState.hx`:
+  Bob en el sillón, la libreta con la descripción de la canción que se escribe palabra a palabra y su música), game over con
+  sus sonidos (o un vídeo: `BikiniVideoGameOver`, Paracetamol), cámara que se asoma 15 px y se inclina hacia quien canta,
+  título de ventana de cada canción (se restaura al salir), letras ("Lyrics", en inglés; mientras hay una en pantalla el
+  "BOTPLAY" de Psych, que cae en el mismo sitio, se oculta), vídeos precargados ("VideoSprite"),
+  y los eventos del mod: Change HUD Alpha, Screen Coverer, Cinematic Bars, Bloom/Contrast/Saturation Effect (shaders
+  `bikini-*.frag`), Screen Vignette, Set Default Cam Zoom, CameraSpeed, Stop Play Tweens y HScript Call. "Change Character"
+  pone al nuevo donde estaba el viejo (como el evento del mod). Sin cuenta atrás: rótulo (`songcard.json`).
+- **Para portar otra canción del mod**: basta una entrada en `SONGS` del script con su `stage_func` (imágenes del
+  escenario) y una clase `<X>Stage extends BikiniStage` con `songStep` y, si el mod llama funciones del escenario con
+  "HScript Call", `scriptCall`. Las strumlines extra se declaran con `extra_lines` (gf o un hueco con su pool de personajes).
+- **Personajes sin precarga** (`lazy_chars` en el script; `objects/LazyCharacters.hx`): el "Change Character" de Psych crea
+  al empezar todos sus personajes y no suelta ninguno (Trick or Trouble lleva 14 y SteamUnlocked 20). Con `lazy_chars` el
+  script los escribe como "Bikini Change Character": 12 s antes de cada cambio las imágenes del personaje se decodifican en
+  otro hilo (`BackgroundImageLoader`, como Cataclysm) y suben a la gráfica solo en huecos sin notas del jugador; en el
+  evento, el "Change Character" de Psych (ya con las imágenes en caché) y fuera los personajes que no vuelven en 20 s
+  (`KEEP_MS`; si vuelven más tarde, se cargan otra vez 12 s antes).
+- **Poses** (`<char name="...">` del XML del escenario): el script usa su escala y su `camxoffset`/`camyoffset` para el
+  personaje y guarda su sitio en bikini.json ("poses"); al cambiar de personaje va ahí en vez de donde estaba el viejo
+  (como `applyCharStuff` del mod). "cnScales" guarda la escala de Codename para `setCnScale` (`scale.set` del mod).
+- **Screen Coverer**: un solo rectángulo que cada evento cambia de cámara, como el script del mod (Trick or Trouble lo pone
+  en negro sobre camGame y lo quita con un evento sobre camHUD).
+- **Memoria**: `BikiniStage` enciende `Paths.forceGPUCaching` mientras existe: cada imagen va solo a la gráfica aunque la
+  opción "GPU Caching" esté apagada (con ella apagada ocupaba dos veces). SteamUnlocked pasó así de 2,05 a 1,44 GB en uso.
+- **Texturas**: imágenes sueltas recortadas a lo dibujado y reducidas solo hasta la resolución a la que se ven (bikini.json
+  "textures"; `BikiniStage.setFitScale` las coloca igual), atlas con `texture_fit.py`.
+- **Powerscaling**: cueva con Bob volando, viñetas de cómic en su cámara, el espacio con capas que se mueven (setSpaceSpeed),
+  pelea final; vídeo `tortilla_de_overdue`. El `FlxTween.quadOut` del mod (no existe) va lineal.
+- **Paracetamol**: bloom al ritmo, Perlita, el portátil rojo, los antibióticos al azar (`antibioticos.json`), letras de
+  apendicitis, pilares, pantalla partida, susto, pilares que se mueven con la cámara temblando; 1 de cada 12 veces, si ya
+  hay puntuación, "shiny" (shader yellow). Game over: el vídeo de créditos (reintentar lo corta). Diferencias a propósito:
+  la ventana no se pone sin bordes ni a pantalla completa (pasos 1168-1640) y el portátil enseña siempre su imagen (el mod
+  enseñaba el fondo de escritorio del jugador).
+- **Rempalago (6 teclas)**: desde el paso 1841 el jugador pasa a 6 flechas (piel `bikini/notes/rempalago`, sin chispazos) y
+  a los controles `note6k_*` (Opciones > Controles > "6 KEYS": S D F J K L, y las flechas para las 4 de siempre); salen
+  los rótulos con las teclas y, si no se ha pasado la canción, "SET YOUR KEYBINDS". Las 107 notas de los carriles 4 y 5
+  llegan en el 0 y el 1 con el tipo "Extra Lane" y el escenario las devuelve a su carril (StrumNote nuevas para la 4 y la
+  5; ver `docs/specs/engine-changes.md`). El bot las toca como las demás. Las filas de flechas van en cámaras propias como
+  en el mod. Zarrior de noche y El Espíritu cantan con Zarrior. Mattpants (GF de Psych) tiene en el mod su propia fila que
+  se turna con la de Shaggy: aquí, en esos ratos (pasos 443-737, 890-1057, 1585-1841), sus notas van a la fila del rival
+  ("GF Sing") y las de Shaggy a cantante extra; fuera, Mattpants canta con `ExtraSingers`. Icono y color del rival cambian
+  como en `health_bar.hx`. Desde el 1825 las notas del rival tiemblan la cámara y quitan vida (`drainHealth`, nunca por
+  debajo de 0,32). Carta morada: las 6 flechas del jugador en su sitio desde el principio y sin deslizarse, y las del rival a los lados
+  (como el middlescroll de Psych) para no pisarlas. Diferencias a propósito: una sola fila para Shaggy y Mattpants
+  (se turnan saliendo y entrando), siempre con las 6 teclas (sin la opción "sin mecánicas" del mod), y la coletilla en
+  español de la descripción de la pausa, en inglés ("Fernando, open up Tenkaichi!", `description_fix` del script).
+- **Trick or Trouble**: Slendy Bob, Horror Bob, Dumped, Squidward, Plankton y Horror Bob final contra SpongeWarlord (14
+  personajes, sin precarga). Tres actos con sus rótulos, la casa en azul, la luz, el reloj, Plankton cruzando y el final en
+  el cielo con Horror Bob volando ("yo soy el elegido", el alma de Bob). HUD propio en su cámara: barra de vida recortada,
+  barra "ulti" que se llena en 396 s desde el paso 448 (llena: marco con fuego) y textos con Unutterable. Semáforo (pasos
+  3536-4416): rojo, amarillo y una ventana de 0,45 s para esquivar con la acción `dodge` (ESPACIO) antes del verde; si no,
+  −1,4. Con botplay esquiva solo a mitad de la ventana, salvo que se pulse a mano durante ese semáforo (manda lo pulsado).
+  GhostNote (−0,3) y HorrorNote (−0,5), con su piel: no hay que tocarlas, el bot las deja pasar, dejarlas pasar no es fallo
+  y con la carta azul no quitan vida. Ojos en el HUD, contador de víctimas, letras, vídeo de entrada
+  (`helados_y_gacelas`) y game over con el vídeo de créditos. Título "selected room: a". La descripción de la pausa dice
+  "henchmen" (el mod, "kasekuaces").
+- **SteamUnlocked**: Cristobal contra Isaac. El mod carga 3,7 GB de imágenes; aquí cada imagen va reducida al zoom de su
+  parte (`BASEMENT_IMAGES` y el zoom de cada personaje) y `SteamUnlockedStage` carga cada parte del escenario en otro hilo
+  un rato antes y la suelta al acabar (`PHASES`: sótano, glitch, transición, lluvia, POV, pixel, vacío y lluvia otra vez).
+  5 corazones en vez de la barra y las flechas del rival ocultas (como el mod). Batalla (pasos 1752-2264): Isaac se mueve
+  con las acciones de nota (Controles) cuando no canta; filas y columnas con aviso de 0,75 s y golpe de 0,3 s, −0,5 por
+  golpe y 0,5 s de invulnerabilidad; mientras se mueve, las flechas no son notas (sin "ghost tapping" no cuentan como
+  fallo). Con botplay se aparta solo al punto libre más cercano al que llega sin cruzar una fila o columna a punto de
+  golpear, salvo que se pulse a mano; `-nododge` (pruebas) lo deja quieto. Notas decorativas por el fondo (pasos 700-940)
+  en una cámara con fishEye, glitch y pixelado (shaders `bikini-glitching`, `bikini-isaacPixelate`, `bikini-fishEye`),
+  POV con columnas en bucle, vacío con Meat Boy, el castillo y Galaga cantando (`ExtraSingers`), "steam"
+  con el vídeo de fondo y 4 vídeos. Título "isaac-ng". Diferencias a propósito: la lluvia al 5 % de los primeros minutos
+  (era para precargarla) no está, y el vídeo de fondo solo suena en su parte.
+- Probadas enteras en botplay sin errores (peor segundo: Powerscaling 62 FPS, Paracetamol 74 y SteamUnlocked 56, en la
+  carga; Rempalago 111, sin fallos en los carriles 4 y 5; Trick or Trouble 101), pausa y game over con reintentar. Pico de
+  memoria en uso: Paracetamol 948 MB (antes 2,2 GB: lleva también `lazy_chars`), Trick or Trouble 903 MB y SteamUnlocked
+  1.444 MB. Título de ventana "postroff" en Rempalago.
+
+### Gorefield (extra): Cat Patella
+
+`python tools/ports/gorefield.py --only=cat-patella` (hay que portar antes Mondaylovania: usa sus atlas). Semana `fp_gorefield`.
+Escenario `gorefield-patella` (`CatPatellaStage.hx`, hereda de `GorefieldStage`): port de `data/stages/patella.xml/.hx`,
+`songs/cat patella/scripts/change_stage.hx`, `jon-black.hx` y el evento "Cineamatic Bars".
+- sansfield (`cat-patella-sansfield`) contra bf-sb (`cat-patella-bf`); Jon (`cat-patella-jon`, la strumline oculta 2) es la
+  GF de Psych y canta con `ExtraSingers` (pasos 694-965). Rótulo de imagen del mod; sin cuenta atrás.
+- A los 80 s (paso 640) el negro parpadea, el escenario pasa a ser el de Mondaylovania (marco y huesos) y el chart cambia a
+  sansfield-black y bf-black: sus JSON (`cat-patella-sansfield-black`, `cat-patella-bf-black`) llevan la cámara del hueco
+  de patella (como el "Change Character" del mod) y usan los atlas de `images/characters/mondaylovania/` (opción
+  `image_from` del script: no se duplican). Game over: siempre bf-black (gameOverChar de bf-sb), música de Sansfield.
+- Saturación de "HScript Call" `set_sat` (shader `gorefield-saturation`, con los enteros pasados a float) en camGame y
+  camHUD; el filtro solo está puesto mientras la saturación no es 1. Barras de cine negras en camHUD sin zoom, hielo que
+  cruza el fondo, tormenta de nieve en camHUD, flechas que entran girando en el paso 120 (con la carta morada se quedan
+  quietas), temblores, zoom de Jon y BF y fundido a negro final.
+- Diferencias a propósito: el hielo, si vuelve a salir mientras cruza, empieza de nuevo sin solaparse (en el mod se
+  solapaban dos tweens; se ve igual); los huesos quietos (patella.xml no les da animación); las calificaciones de Psych
+  en su sitio (el mod movía el `comboGroup`). bf-sb (8192x8192) reducido a x0,75: solo se ve hasta los 80 s con la cámara
+  a ≤ 0,72. Fuera: `cutscene.mp4` (solo historia), pantalla de carga y el easter egg de los cuadros.
+- Probada entera en botplay sin errores (peor segundo 97 FPS; pico 1.104 MB en uso, 1.521 MB privados), pausa, game over
+  a los 40 s y a los 100 s (ya en el escenario de Sans) con reintentar, y `-card purple`.
+
+### Sonic.exe (extras): You Can't Run, Fight or Flight y Fatality
+
+`python -I tools/ports/sonic_exe_extras.py [--only=you-cant-run,fight-or-flight,fatality]` (lee de dentro de `Vs
+Sonic.exe` como `sonic_exe.py`). Semana `fp_sonic_exe`. Las tres heredan de `SonicStage` (cámaras de cameraSettings.json,
+letras, splashes, pausa de Sonic, HUD con marco) y llevan la pantalla de inicio del mod (`objects/SonicStartScreen.hx`,
+StartScreen.lua tipo slide) en lugar de la cuenta atrás. Personajes con el prefijo de la canción (`ycr-`,
+`fight-or-flight-`, `fatality-`) para no chocar con los de chaos/endless.
+- **You Can't Run** (`you-cant-run`, `YouCantRunStage`): rocas normales, parte pixel (pasos 528-800: cueva a ×4, GF
+  flotando, flechas `pixelUI/sonic_exe/NOTE_assets`, HUD pixel de sonicHUD.lua) y cristal (desde el 800: el rival se
+  enfada, sus flechas tiemblan y en 1192-1418 giran; no con la carta morada). Phantom Note (textura de Dani): el bot no la
+  toca y dejarla pasar no es fallo; tocarla quita vida 10 s (se acumula; nada con la carta azul). Viñeta, aberración y
+  glitch de shaders.hx, FlashCamera. Vídeo YRC la primera vez antes de la canción y Triple Trouble al acabar. Game over
+  propio (pixel: CONTINUE con cuenta atrás de 10 s; al llegar a 0 vuelve al menú, el mod cerraba el juego).
+- **Fight or Flight** (`starved`, `FightOrFlightStage`): plató de Starved con los animales y Tails delante, cuatro
+  sombreadores (`shaderTween`), zoom 0.9/0.65 por sección, temblores, segunda fase (negro, rojo, Starved -alt). Barra de
+  vida vertical con "Sacrifices" y el miedo de mech.lua (sube con las notas del rival y los fallos, baja al acertar;
+  mientras hay miedo se pierde vida, nada con la carta azul). Flechas del rival fuera y las del jugador en medio (no con
+  la carta morada). Game over: vídeo de la muerte y otro en bucle. El vídeo de entrada (solo historia) no se usa.
+- **Fatality** (`fatal`, `FatalityStage`): hecha como la versión de móvil del mod (`fatalEventsMobile.hx`): **la ventana
+  del juego no se mueve ni cambia de tamaño**. Escritorio de Linux Mint en la pantalla (vídeo de fondo sin sonido,
+  iconos, barra de tareas con reloj) y el juego dentro de una "ventana" de 720x540 en el centro (`camGame` y `camHUD` a
+  960x720 a 0,75); `Fatal Window Float`/`Roam` mueven esa ventana (no con la carta morada) y `Fatal Hand` la agarra con
+  las manos. Barra de vida del mod (ventana con M y X), tres fondos (launchbase, dominio con las víctimas, final) con
+  lluvia, pseudo-3D, matriz y decimate. Ventanas de error (PopProgram, 9 variantes con sus botones) que se cierran con
+  el ratón (cursor del mod; el ratón solo se ve en esta canción); en botplay las cierra el bot. La barra de corrupción se
+  llena con las ventanas abiertas: con 15 durante 2 s, avalancha y muerte (con la carta marrón o el modo práctica se
+  cierran todas). Pantalla final "fatal" y game over con BF quieto y una de las nueve frases de Fatal con subtítulos.
+- Diferencias a propósito: nuestra pausa también en Fatality (el mod no dejaba pausar), el game over de Fatality no pone
+  pantalla completa ni cierra el juego (el mod hacía `Sys.exit` al llenarse la corrupción), su frase suena una vez (el
+  mod la repetía), sin la cuenta atrás de Fatality (`intro*-fatal`), sin logros del mod (tumbalacasamami), el HUD de
+  Fatality centrado en la ventana y el vídeo final de You Can't Run siempre.
+- **Trampa**: el `Inst.ogg` de Fatality, tal cual sale del exe, cerraba el juego al cargarlo (acceso inválido en
+  `lime.ndll`); el script le rehace el contenedor sin recodificar (`remux_ogg`). La fuente Ubuntu Sans es variable: se
+  guarda su instancia Regular (fontTools).
+- Probadas enteras en botplay sin errores, con pausa y game over (peor segundo / pico en uso / privados): You Can't Run
+  128 FPS / 1.065 MB / 1.873 MB (con los dos vídeos; game over normal y pixel con su cuenta atrás; tocando la Phantom
+  Note con `-Hit "Phantom Note"` muere a los 33 s), Fight or Flight 69 FPS (a los 37 s, al entrar la segunda fase) /
+  864 MB / 1.182 MB (game over con sus vídeos y reintentar) y Fatality 127 FPS / 716 MB / 914 MB (game over con frase y
+  reintentar). La avalancha de Fatality (15 ventanas 2 s) no se ha visto: el bot las cierra antes.
+
+### Mario's Madness (extras): Dictator y Demise
+
+`python tools/ports/mario_madness.py --only=dictator`. Semana `fp_mario_madness`. La lógica del mod está en su código
+(PlayState.hx, Note.hx, NoteSplash.hx y GameOverSubstate.hx del repo público), no en scripts.
+- **Dictator** (`secretbg`, `SecretStage.hx`, hereda de `MarioStage`, con su pausa): `dictator-bf` contra
+  `dictator-mario-dialogue` (Mario de espaldas, solo para el diálogo) que en el paso 128 pasa a `dictator-mario`;
+  `dictator-gf` en el banco. Sin cuenta atrás ni HUD: fundido desde negro, la cámara baja del cielo y Mario habla con
+  subtítulos (evento "Add Subtitle", en inglés en el chart); el HUD sale en el paso 124 y el rótulo "Show Song" en el 128.
+- **Balas Bill**: pares "Bullet Bill" + "Bullet2" en carriles vecinos, con el atlas `dictator/BulletBillMario_NOTE_assets`
+  y dibujadas una encima de otra (se ven como una sola bala; en downscroll, del revés). Hay que pulsar las dos: si se
+  escapa alguna, BF pierde 1 de vida en 0,2 s (una vez por par) y su icono parpadea; con las dos, la bala estalla
+  ("notesplash" del mismo atlas, debajo de las notas) y suena SHbullethit. BF no canta al pulsarlas. Con la carta café,
+  la primera bala que le mataría no hace nada (`cardSavesLife`). Un cartel "HIT BOTH" cae en el paso 148 y sale volando en el 176.
+- Disparadores 5 y 6 (GFSINGBF / GFSINGDAD del mod): la cámara va al punto de la GF con su zoom ("Set Cam Zoom" sin
+  personaje también lo cambia) y el 10 lo acerca poco a poco. Final: Mario pulsa el botón, la cámara sube, explosión y negro.
+- Game over (`SecretGameOver`): BF cae, a 1 s Mario le habla (SHtalk), a los 4,1 s BF cae otra vez (SHdeath) y a los 3 s
+  la música (SHgameover); se puede reintentar en cualquier momento. El BF del game over (atlas de 8192x8192) se coloca
+  donde lo ponía el mod (opción `char_fix` del script: `position` [-600, -10]).
+- `Paths.forceGPUCaching` mientras existe el escenario (fondos de 3840x2160 y dos atlas de 8192x8192): con el game over el
+  pico bajaba de 1.472 a 1.147 MB en uso.
+- Diferencias a propósito: la explosión de la bala es un sprite propio (los chispazos de Psych 1.0 van por JSON) y solo
+  sale si los chispazos no están a 0; el parpadeo blanco del icono, solo con "Flashing Lights". Fuera: nada (Dictator no
+  tenía nada solo de historia).
+- Probada entera en botplay sin errores (peor segundo 121 FPS; pico 1.095 MB en uso antes de forceGPUCaching), pausa,
+  game over con reintentar (pico 1.147 MB), balas falladas sin bot (`-Extra -nobot -Hit ","`: muere en el primer par a
+  los 24,3 s; con `-card brown`, en el segundo a los 24,7 s) y `-downscroll`.
+
+`python tools/ports/mario_madness.py --only=demise`. Semana `fp_mario_madness`. Su lógica está en el PlayState.hx y el
+GameOverSubstate.hx del mod y en los scripts de sus personajes (`bf_demise.lua`, `mx_demise.lua` y los `*UG.lua`).
+- **Demise** (`demiseport`, `DemiseStage.hx`, hereda de `MarioStage`, con su pausa): `demise-bf` contra `demise-mx`, sin
+  GF; 190 BPM y 2.371 notas. Sin cuenta atrás (el mod la empezaba en 0). BF huye y MX le persigue: fondos que se repiten en
+  horizontal (`FlxBackdrop`) a distintas velocidades, suelo animado a 60 fps y objetos que cruzan por delante al azar
+  (startFore del mod). Cielo negro que destella en rojo en cada pulso con el disparador 11 (solo con "Flashing Lights").
+- **Personajes en tres piezas**: cuerpo (el personaje), piernas y brazo derecho del mismo atlas, detrás de los personajes.
+  Quietos, el cuerpo toma el fotograma de las piernas; cantando, se mece con ellas (BF sube y baja, MX se inclina sobre
+  (833, 1003)). BF va y viene 200 px (el vaivén de MX el mod lo anulaba cada fotograma y no está).
+- **Disparadores**: 0 "HA!" de MX; 1 y 2, barrido negro y al subterráneo (techo y suelo de roca) o de vuelta arriba; 3 y 4,
+  todo rojo con los dos en negro y la cámara alejándose; 5 a 8, la cinemática (MX atrapa a BF; subtítulos de "Add
+  Subtitle", que ahora lleva `MarioStage` para Dictator y Demise); 9 y 10, seguir y zoom de la cámara. Los cambios de
+  personaje (`demise-*-ug`) los añade el script 2 pulsos después de los disparadores 1 y 2 como "Bikini Change Character"
+  (opción `lazy_changes`; `objects/LazyCharacters.hx`). "Camera Zoom Chain" con cuatro valores y "Screen Shake Chain"
+  hacen temblar la pantalla como en el mod; "setProperty camGame.alpha" funde a negro al final.
+- **Barra de tiempo trucada** ("Timebar Gimmick", minustime del mod): marca 20,1 s menos hasta el final de la cinemática
+  (193,3 s); entonces tiembla y los recupera en 20,22 s.
+- **HUD** (flipchar del mod): flechas del jugador a la izquierda y del rival a la derecha (salvo con middlescroll; con la
+  carta morada también, porque es su sitio desde el principio y no se mueven durante la canción), icono de MX fijo al final
+  de la barra y el de BF en la división, los dos mirándose; vida llena al empezar. Efecto de televisor
+  (`shaders/VCRMario85Shader.hx`, nuevo, + `VCRBorderShader`) en las cámaras del juego, del HUD y de encima, con shaders.
+- **Memoria** (`Paths.forceGPUCaching`; la memoria gráfica cuenta como memoria en uso en este equipo): el script recorta lo
+  vacío de los atlas grandes (opción `crop_atlases`: el suelo pasa de 8192x8192 a 8161x4119, sin tocar los fotogramas). El
+  subterráneo y sus personajes se cargan de imagen en imagen a partir del segundo 64, en el único hueco largo sin notas del
+  jugador (65,7 a 75,8 s), y se sueltan al volver arriba; los de arriba se quedan (vuelven 53 s después). La cinemática
+  (cuatro atlas, ~600 MB de gráfica) se carga al volver arriba (no hay notas del jugador de 178,1 a 193,4 s) y se suelta al
+  acabar. Recogida de basura tras cada imagen. Cargándolo todo a la vez el pico pasaba de 1,9 GB; así, 1.170 MB.
+- Game over (`DemiseGameOver`): `demise-bf-dead` (MX lo aplasta) con MXdeathdemise, MXgameover y MXconfirm; deathLoop cada
+  2 s (106 BPM). Colocado donde lo ponía el mod con `char_fix` (`position` [-630, 80]).
+- Diferencias a propósito: sin el vaivén de MX (ver arriba); sin la cuenta atrás. Fuera (solo del modo historia): el vídeo
+  de entrada `demise_cutscene`.
+- Probada entera en botplay sin errores (peor segundo 112 FPS, al cargar; pico 1.170 MB en uso), pausa (840 MB) y game over
+  en el subterráneo (130 s) con reintentar (1.220 MB). Dictator, otra vez tras mover "Add Subtitle": subtítulos bien.

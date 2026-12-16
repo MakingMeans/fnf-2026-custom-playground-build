@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="transitionBG.png">
+	<SubTexture name="FONDOPOV0000" x="7" y="7" width="1349" height="757"/>
+	<SubTexture name="FONDOPOV0001" x="1363" y="7" width="1349" height="757"/>
+	<SubTexture name="FONDOPOV0002" x="2719" y="7" width="1350" height="757"/>
+	<SubTexture name="FONDOPOV0003" x="4076" y="7" width="1349" height="757"/>
+	<SubTexture name="FONDOPOV0004" x="7" y="771" width="1349" height="758"/>
+	<SubTexture name="FONDOPOV0005" x="1363" y="771" width="1349" height="758"/>
+	<SubTexture name="FONDOPOV0006" x="2719" y="771" width="1350" height="758"/>
+	<SubTexture name="FONDOPOV0007" x="4076" y="771" width="1349" height="758"/>
+	<SubTexture name="FONDOPOV0008" x="7" y="1536" width="1349" height="757"/>
+	<SubTexture name="FONDOPOV0009" x="1363" y="1536" width="1349" height="757"/>
+	<SubTexture name="FONDOPOV0010" x="2719" y="1536" width="1350" height="757"/>
+	<SubTexture name="FONDOPOV0011" x="4076" y="1536" width="1349" height="757"/>
+</TextureAtlas>

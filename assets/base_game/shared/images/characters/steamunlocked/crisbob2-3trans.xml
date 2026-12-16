@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="crisbob2-3trans.png">
+	<SubTexture name="transformacion0000.png" x="2094" y="3427" width="364" height="487" frameX="-603" frameY="-599" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0001.png" x="1039" y="2102" width="353" height="428" frameX="-614" frameY="-661" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0002.png" x="2463" y="3427" width="436" height="483" frameX="-585" frameY="-591" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0003.png" x="2673" y="958" width="823" height="516" frameX="-456" frameY="-552" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0004.png" x="2673" y="958" width="823" height="516" frameX="-456" frameY="-552" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0005.png" x="2673" y="958" width="823" height="516" frameX="-456" frameY="-552" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0006.png" x="3109" y="2124" width="465" height="671" frameX="-488" frameY="-599" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0007.png" x="3109" y="2124" width="465" height="671" frameX="-488" frameY="-599" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0008.png" x="2605" y="2124" width="498" height="706" frameX="-488" frameY="-567" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0009.png" x="2605" y="2124" width="498" height="706" frameX="-488" frameY="-567" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0010.png" x="1405" y="3448" width="683" height="503" frameX="-490" frameY="-562" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0011.png" x="1405" y="3448" width="683" height="503" frameX="-490" frameY="-562" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0012.png" x="707" y="3450" width="692" height="500" frameX="-481" frameY="-564" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0013.png" x="707" y="3450" width="692" height="500" frameX="-481" frameY="-564" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0014.png" x="707" y="3450" width="692" height="500" frameX="-481" frameY="-564" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0015.png" x="3" y="3450" width="699" height="522" frameX="-484" frameY="-545" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0016.png" x="3" y="3450" width="699" height="522" frameX="-484" frameY="-545" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0017.png" x="2745" y="2835" width="706" height="583" frameX="-536" frameY="-487" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0018.png" x="2745" y="2835" width="706" height="583" frameX="-536" frameY="-487" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0019.png" x="2745" y="2835" width="706" height="583" frameX="-536" frameY="-487" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0020.png" x="2006" y="2835" width="734" height="586" frameX="-508" frameY="-489" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0021.png" x="2006" y="2835" width="734" height="586" frameX="-508" frameY="-489" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0022.png" x="2006" y="2835" width="734" height="586" frameX="-508" frameY="-489" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0023.png" x="2006" y="2081" width="594" height="749" frameX="-499" frameY="-489" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0024.png" x="2006" y="2081" width="594" height="749" frameX="-499" frameY="-489" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0025.png" x="2006" y="2081" width="594" height="749" frameX="-499" frameY="-489" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0026.png" x="2624" y="1480" width="817" height="638" frameX="-405" frameY="-440" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0027.png" x="2624" y="1480" width="817" height="638" frameX="-405" frameY="-440" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0028.png" x="2624" y="1480" width="817" height="638" frameX="-405" frameY="-440" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0029.png" x="3" y="3" width="1142" height="998" frameX="0" frameY="-158" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0030.png" x="3" y="3" width="1142" height="998" frameX="0" frameY="-158" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0031.png" x="3" y="3" width="1142" height="998" frameX="0" frameY="-158" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0032.png" x="1016" y="2542" width="985" height="900" frameX="-197" frameY="-182" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0033.png" x="1016" y="2542" width="985" height="900" frameX="-197" frameY="-182" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0034.png" x="3" y="2542" width="1008" height="902" frameX="-197" frameY="-166" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0035.png" x="3" y="2542" width="1008" height="902" frameX="-197" frameY="-166" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0036.png" x="2673" y="3" width="933" height="949" frameX="-232" frameY="-108" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0037.png" x="2673" y="3" width="933" height="949" frameX="-232" frameY="-108" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0038.png" x="2673" y="3" width="933" height="949" frameX="-232" frameY="-108" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0039.png" x="3" y="1778" width="1031" height="758" frameX="-420" frameY="-32" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0040.png" x="3" y="1778" width="1031" height="758" frameX="-420" frameY="-32" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0041.png" x="1824" y="1073" width="795" height="1002" frameX="-426" frameY="-61" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0042.png" x="1824" y="1073" width="795" height="1002" frameX="-426" frameY="-61" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0043.png" x="1073" y="1073" width="746" height="1023" frameX="-420" frameY="-41" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0044.png" x="1073" y="1073" width="746" height="1023" frameX="-420" frameY="-41" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0045.png" x="3" y="1006" width="1064" height="766" frameX="-443" frameY="0" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0046.png" x="3" y="1006" width="1064" height="766" frameX="-443" frameY="0" frameWidth="1279" frameHeight="1157" rotated="true"/>
+	<SubTexture name="transformacion0047.png" x="1922" y="3" width="746" height="1023" frameX="-420" frameY="-41" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0048.png" x="1922" y="3" width="746" height="1023" frameX="-420" frameY="-41" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0049.png" x="1150" y="3" width="766" height="1064" frameX="-443" frameY="0" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0050.png" x="1150" y="3" width="766" height="1064" frameX="-443" frameY="0" frameWidth="1279" frameHeight="1157"/>
+	<SubTexture name="transformacion0051.png" x="1150" y="3" width="766" height="1064" frameX="-443" frameY="0" frameWidth="1279" frameHeight="1157"/>
+</TextureAtlas>

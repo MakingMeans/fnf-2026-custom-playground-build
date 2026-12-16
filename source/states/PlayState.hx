@@ -398,13 +398,25 @@ class PlayState extends MusicBeatState
 			case 'gorefield-ultrasansfield': new UltraFieldStage(); //Ultra Field (Gorefield, Codename Engine)
 			case 'gorefield-sans': new MondaylovaniaStage(); //Mondaylovania (Gorefield, Codename Engine)
 			case 'gorefield-god': new CataclysmStage(); //Cataclysm (Gorefield, Codename Engine)
+			case 'gorefield-patella': new CatPatellaStage(); //Cat Patella (Gorefield, Codename Engine)
+			case 'secretbg': new SecretStage(); //Dictator (Mario's Madness)
+			case 'demiseport': new DemiseStage(); //Demise (Mario's Madness)
 			case 'ncd': new NCDStage(); //Found You (Vs Sonic.exe)
 			case 'prey': new PreyStage(); //Prey (Vs Sonic.exe)
+			case 'you-cant-run': new YouCantRunStage(); //You Can't Run (Vs Sonic.exe)
+			case 'starved': new FightOrFlightStage(); //Fight or Flight (Vs Sonic.exe)
+			case 'fatal': new FatalityStage(); //Fatality (Vs Sonic.exe)
 			case 'core': new ThermalShockStage(); //Thermal Shock (Friday Night Dustin', Codename Engine)
 			case 'waterfall': new CorneredStage(); //Cornered (Friday Night Dustin', Codename Engine)
 			case 'ruins_exit': new PerseveranceStage(); //Perseverance (Friday Night Dustin', Codename Engine)
 			case 'hall': new BrokenRealityStage(); //Broken Reality (Friday Night Dustin', Codename Engine)
 			case 'club': new ClubStage(); //World of Chaos (ClubP Literature, Codename Engine)
+			case 'ourple-lore' | 'ourple-jrs' | 'ourple-dismantle' | 'ourple-terminated' | 'ourple-bite': new OurpleStage(); //Vs Ourple Guy
+			case 'bikini-bob-cave': new PowerscalingStage(); //Powerscaling (Bikini Horrors, Codename Engine)
+			case 'bikini-paracetamol': new ParacetamolStage(); //Paracetamol (Bikini Horrors, Codename Engine)
+			case 'bikini-karate': new RempalagoStage(); //Rempalago (Bikini Horrors, Codename Engine, 6 teclas)
+			case 'bikini-tot': new TrickOrTroubleStage(); //Trick or Trouble (Bikini Horrors, Codename Engine)
+			case 'bikini-basement': new SteamUnlockedStage(); //SteamUnlocked (Bikini Horrors, Codename Engine)
 		}
 		if(isPixelStage) introSoundsSuffix = '-pixel';
 

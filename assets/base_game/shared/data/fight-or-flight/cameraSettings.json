@@ -1,0 +1,26 @@
+{
+    "BFx": 0,
+    "BFy": 180,
+
+    "DADx": 0,
+    "DADy": 0,
+
+    "GFx": 250,
+    "GFy": 500,
+
+    "MiddleCamera": false,
+    "MiddleX": 930,
+    "MiddleY": 530,
+
+    "OverrideZoom": false,
+
+    "OGZoom": 0.8,
+    "MiddleZoom": 1,
+
+    "OffsetsBF": 25,
+    "OffsetsDAD": 25,
+    "OffsetsGF": 25,
+
+    "Angle": 0
+
+}

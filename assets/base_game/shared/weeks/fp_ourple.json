@@ -1,0 +1,62 @@
+{
+	"songs": [
+		[
+			"Lore",
+			"ourple-mat",
+			[
+				111,
+				61,
+				183
+			]
+		],
+		[
+			"Midnight",
+			"ourple-prange-pixel",
+			[
+				138,
+				96,
+				32
+			]
+		],
+		[
+			"Dismantle",
+			"ourple-guy-pixel",
+			[
+				163,
+				73,
+				164
+			]
+		],
+		[
+			"Terminated",
+			"ourple-henry-pixel",
+			[
+				60,
+				60,
+				60
+			]
+		],
+		[
+			"Bite",
+			"face",
+			[
+				94,
+				61,
+				30
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Vs Ourple Guy",
+	"weekBefore": "",
+	"weekName": "Vs Ourple Guy",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

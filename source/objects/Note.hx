@@ -195,7 +195,9 @@ class Note extends FlxSprite
 	}
 
 	private function set_noteType(value:String):String {
-		noteSplashData.texture = PlayState.SONG != null ? PlayState.SONG.splashSkin : 'noteSplashes/noteSplashes';
+		// "splashSkin": "" (charts portados) recargaba el splash, con una busqueda de archivo fallida, en cada nota acertada
+		var splashSkin:String = PlayState.SONG != null ? PlayState.SONG.splashSkin : 'noteSplashes/noteSplashes';
+		noteSplashData.texture = splashSkin != null && splashSkin.length > 0 ? splashSkin : null;
 		defaultRGB();
 
 		if(noteData > -1 && noteType != value) {

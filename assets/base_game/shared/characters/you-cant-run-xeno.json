@@ -1,0 +1,167 @@
+{
+	"animations": [
+		{
+			"loop": true,
+			"offsets": [
+				-64.9,
+				-50.8
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "idle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				173.8,
+				-125.3
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-75.2,
+				-250.8
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-48.2,
+				58.2
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-250.4,
+				-112.3
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-122.7,
+				-200.6
+			],
+			"anim": "laugh",
+			"fps": 24,
+			"name": "laugh",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [
+				-186.9,
+				-129.8
+			],
+			"anim": "idle-alt",
+			"fps": 24,
+			"name": "madidle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				77.1,
+				-88.4
+			],
+			"anim": "singLEFT-alt",
+			"fps": 24,
+			"name": "madleft",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-63.1,
+				-290.9
+			],
+			"anim": "singDOWN-alt",
+			"fps": 24,
+			"name": "maddown",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-17.0,
+				100.4
+			],
+			"anim": "singUP-alt",
+			"fps": 24,
+			"name": "madup",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-207.8,
+				-158.8
+			],
+			"anim": "singRIGHT-alt",
+			"fps": 24,
+			"name": "madright",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-188.5,
+				-210.2
+			],
+			"anim": "laugh-alt",
+			"fps": 24,
+			"name": "madlaugh",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-181.9,
+				-134.0
+			],
+			"anim": "die",
+			"fps": 24,
+			"name": "justdie",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/you-cant-run/xeno",
+	"position": [
+		-370,
+		10
+	],
+	"healthicon": "you-cant-run-xeno",
+	"flip_x": false,
+	"healthbar_colors": [
+		36,
+		1,
+		116
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 8,
+	"scale": 0.9
+}

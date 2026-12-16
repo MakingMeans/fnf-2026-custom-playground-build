@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="finalformcrisbobal1.png">
+	<SubTexture name="bobdown0000.png" x="1121" y="4" width="938" height="957" frameX="0" frameY="-56" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0001.png" x="1121" y="4" width="938" height="957" frameX="0" frameY="-56" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0002.png" x="1121" y="4" width="938" height="957" frameX="0" frameY="-56" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0003.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0004.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0005.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0006.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0007.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0008.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0009.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0010.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0011.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0012.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0013.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobdown0014.png" x="1121" y="969" width="929" height="815" frameX="-66" frameY="-65" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobidle0000.png" x="1828" y="1818" width="828" height="871" frameX="-27" frameY="-118" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobidle0001.png" x="1828" y="1818" width="828" height="871" frameX="-27" frameY="-118" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobidle0002.png" x="1828" y="1818" width="828" height="871" frameX="-27" frameY="-118" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobidle0003.png" x="2067" y="918" width="849" height="892" frameX="0" frameY="-102" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobidle0004.png" x="2067" y="918" width="849" height="892" frameX="0" frameY="-102" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobidle0005.png" x="2067" y="918" width="849" height="892" frameX="0" frameY="-102" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0000.png" x="977" y="1792" width="843" height="929" frameX="0" frameY="-53" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0001.png" x="977" y="1792" width="843" height="929" frameX="0" frameY="-53" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0002.png" x="977" y="1792" width="843" height="929" frameX="0" frameY="-53" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0003.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0004.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0005.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0006.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0007.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0008.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0009.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0010.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0011.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0012.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0013.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobleft0014.png" x="2067" y="4" width="857" height="906" frameX="0" frameY="-88" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobright0000.png" x="4" y="1006" width="965" height="859" frameX="-56" frameY="-30" frameWidth="959" frameHeight="995" rotated="true"/>
+	<SubTexture name="bobright0001.png" x="4" y="1006" width="965" height="859" frameX="-56" frameY="-30" frameWidth="959" frameHeight="995" rotated="true"/>
+	<SubTexture name="bobright0002.png" x="4" y="1006" width="965" height="859" frameX="-56" frameY="-30" frameWidth="959" frameHeight="995" rotated="true"/>
+	<SubTexture name="bobright0003.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0004.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0005.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0006.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0007.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0008.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0009.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0010.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0011.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0012.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0013.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobright0014.png" x="4" y="1873" width="944" height="873" frameX="-18" frameY="-50" frameWidth="959" frameHeight="994" rotated="true"/>
+	<SubTexture name="bobup0000.png" x="4" y="4" width="542" height="994" frameX="-158" frameY="0" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0001.png" x="4" y="4" width="542" height="994" frameX="-158" frameY="0" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0002.png" x="4" y="4" width="542" height="994" frameX="-158" frameY="0" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0003.png" x="554" y="4" width="559" height="984" frameX="-142" frameY="-10" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0004.png" x="554" y="4" width="559" height="984" frameX="-142" frameY="-10" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0005.png" x="554" y="4" width="559" height="984" frameX="-142" frameY="-10" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0006.png" x="554" y="4" width="559" height="984" frameX="-142" frameY="-10" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0007.png" x="554" y="4" width="559" height="984" frameX="-142" frameY="-10" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0008.png" x="554" y="4" width="559" height="984" frameX="-142" frameY="-10" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0009.png" x="554" y="4" width="559" height="984" frameX="-142" frameY="-10" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0010.png" x="554" y="4" width="559" height="984" frameX="-142" frameY="-10" frameWidth="959" frameHeight="994"/>
+	<SubTexture name="bobup0011.png" x="554" y="4" width="559" height="984" frameX="-142" frameY="-10" frameWidth="959" frameHeight="994"/>
+</TextureAtlas>

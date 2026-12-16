@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "knightidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-212.25,
+				-210.75
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "knightdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-218.25,
+				-209.75
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "knightright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-218.25,
+				-207.75
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "knightleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-218.25,
+				-208.75
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "knightup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-213.25,
+				-207.75
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/steamunlocked/castleknight",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-isaacicon1",
+	"flip_x": false,
+	"healthbar_colors": [
+		65,
+		160,
+		255
+	],
+	"camera_position": [
+		-143.0,
+		80.0
+	],
+	"sing_duration": 5.545,
+	"scale": 2.5,
+	"vocals_file": ""
+}

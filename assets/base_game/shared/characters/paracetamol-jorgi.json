@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "jorgi_idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "sienten",
+			"name": "se_sienten",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				46.2,
+				401.8
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "jorgi_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				33.6,
+				-79.8
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "jorgi_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				302.4,
+				-78.4
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "jorgi_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				126.0,
+				71.4
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "jorgi_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-39.2,
+				155.4
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/paracetamol/abuela_jorgi",
+	"position": [
+		100.0,
+		100.0
+	],
+	"healthicon": "bikini-ketchup",
+	"flip_x": false,
+	"healthbar_colors": [
+		248,
+		0,
+		0
+	],
+	"camera_position": [
+		484.5,
+		261.0
+	],
+	"sing_duration": 8.636,
+	"scale": 1.4,
+	"vocals_file": ""
+}

@@ -1,0 +1,134 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-183.0,
+				-207.0
+			]
+		},
+		{
+			"anim": "scared",
+			"name": "isaacsusto",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-17.0,
+				-213.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-177.0,
+				-205.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "ANGRYdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-178.0,
+				-208.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-174.0,
+				-207.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "ANGRYleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-173.0,
+				-207.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-187.0,
+				-203.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "ANGRYright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-178.0,
+				-203.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-180.0,
+				-206.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "ANGRYup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-179.0,
+				-207.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/steamunlocked/voidisaac1",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-isaacicon1",
+	"flip_x": true,
+	"healthbar_colors": [
+		65,
+		160,
+		255
+	],
+	"camera_position": [
+		297.5,
+		-125.5
+	],
+	"sing_duration": 5.545,
+	"scale": 2.5,
+	"vocals_file": ""
+}

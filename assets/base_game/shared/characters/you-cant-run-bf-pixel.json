@@ -1,0 +1,155 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-439,
+				-340
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "BF idle dance"
+		},
+		{
+			"offsets": [
+				-439,
+				-340
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [
+				0,
+				1,
+				2
+			],
+			"name": "BF NOTE DOWN"
+		},
+		{
+			"offsets": [
+				-439,
+				-340
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [
+				0,
+				1,
+				2
+			],
+			"name": "BF NOTE UP"
+		},
+		{
+			"offsets": [
+				-439,
+				-340
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [
+				0,
+				1,
+				2
+			],
+			"name": "BF NOTE LEFT"
+		},
+		{
+			"offsets": [
+				-438,
+				-340
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [
+				0,
+				1,
+				2
+			],
+			"name": "BF NOTE RIGHT"
+		},
+		{
+			"offsets": [
+				-440,
+				-341
+			],
+			"indices": [
+				0,
+				1,
+				2
+			],
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"loop": false,
+			"name": "BF NOTE LEFT MISS"
+		},
+		{
+			"offsets": [
+				-439,
+				-341
+			],
+			"indices": [
+				0,
+				1,
+				2
+			],
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"loop": false,
+			"name": "BF NOTE RIGHT MISS"
+		},
+		{
+			"offsets": [
+				-440,
+				-341
+			],
+			"indices": [
+				0,
+				1,
+				2
+			],
+			"fps": 24,
+			"anim": "singUPmiss",
+			"loop": false,
+			"name": "BF NOTE UP MISS"
+		},
+		{
+			"offsets": [
+				-440,
+				-341
+			],
+			"indices": [
+				0,
+				1,
+				2
+			],
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"loop": false,
+			"name": "BF NOTE DOWN MISS"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/you-cant-run/bf-pixel",
+	"position": [
+		240,
+		-200
+	],
+	"healthicon": "you-cant-run-bf-pixel",
+	"flip_x": true,
+	"healthbar_colors": [
+		36,
+		144,
+		255
+	],
+	"camera_position": [
+		-360,
+		410
+	],
+	"sing_duration": 8,
+	"scale": 1
+}

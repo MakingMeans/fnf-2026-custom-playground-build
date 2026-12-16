@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "transform",
+			"name": "transformacion",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-502.47,
+				-454.53
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/steamunlocked/crisbob2-3trans",
+	"position": [
+		-200.0,
+		0.0
+	],
+	"healthicon": "bikini-crisbobicon2",
+	"flip_x": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"camera_position": [
+		1152.0,
+		1003.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.428571,
+	"vocals_file": ""
+}

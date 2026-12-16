@@ -1,4 +1,59 @@
 {
+	"cat-patella-bf": {
+		"icon": "gorefield/icons/BF_sansfield",
+		"animated": true,
+		"losing": true,
+		"scale": 0.9,
+		"offset": [
+			2.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cat-patella-bf-black": {
+		"icon": "gorefield/icons/BF_sansfield",
+		"animated": true,
+		"losing": true,
+		"scale": 0.9,
+		"offset": [
+			2.0,
+			-10.0
+		],
+		"antialiasing": true
+	},
+	"cat-patella-jon": {
+		"icon": "gorefield/icons/icon-sansfield",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-12.0,
+			-15.0
+		],
+		"antialiasing": true
+	},
+	"cat-patella-sansfield": {
+		"icon": "gorefield/icons/icon-sansfield",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-12.0,
+			-15.0
+		],
+		"antialiasing": true
+	},
+	"cat-patella-sansfield-black": {
+		"icon": "gorefield/icons/icon-sansfield",
+		"animated": false,
+		"losing": true,
+		"scale": 1.0,
+		"offset": [
+			-12.0,
+			-15.0
+		],
+		"antialiasing": true
+	},
 	"cataclysm-angel": {
 		"icon": "gorefield/icons/icon-sansfield_GOD",
 		"animated": false,

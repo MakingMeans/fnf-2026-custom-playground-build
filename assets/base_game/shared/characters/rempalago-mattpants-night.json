@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				56.15,
+				-66.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				299.0,
+				-11.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-67.0,
+				-28.2
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				51.0,
+				152.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/rempalago/nightmatt",
+	"position": [
+		960.0,
+		70.0
+	],
+	"healthicon": "bikini-mattnight",
+	"flip_x": false,
+	"healthbar_colors": [
+		153,
+		0,
+		255
+	],
+	"camera_position": [
+		1304.0,
+		135.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

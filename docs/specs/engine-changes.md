@@ -27,15 +27,15 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `backend/StageData.hx` | `vanillaSongStage()` siempre `'stage'` | — |
 | `backend/Achievements.hx` | Fuera `weekN_nomiss`, `weekend1_nomiss`, `roadkill_enthusiast` | — |
 | `backend/BaseStage.hx` | Nuevo gancho al final del update de PlayState | `updatePost(elapsed)` |
-| `backend/ClientPrefs.hx` | Acciones `dodge`, `dm_*` y `ow_*` (teclado y mando) | claves `dodge`, `dm_up/left/down/right/shoot/bomb/focus`, `ow_up/left/down/right/accept/back/explore/inventory` |
+| `backend/ClientPrefs.hx` | Acciones `dodge`, `dm_*`, `ow_*` y `note6k_*` (teclado y mando) | claves `dodge`, `dm_up/left/down/right/shoot/bomb/focus`, `ow_up/left/down/right/accept/back/explore/inventory`, `note6k_left/down/midleft/midright/up/right` |
 | `backend/InputFormatter.hx` | Nombre de la tecla o el botón que tiene puesto una acción | `static actionName(accion)` |
 | `backend/Controls.hx` | Pulsaciones inyectables para pruebas | `static testPresses:Array<String>` |
-| `backend/Paths.hx` | `localTrackedAssets` sin repetidos | — |
+| `backend/Paths.hx` | `localTrackedAssets` sin repetidos; imágenes solo en la gráfica aunque "GPU Caching" esté apagado | `forceGPUCaching`, `gpuCaching()` |
 | `backend/ui/PsychUIDropDownMenu.hx` | Registro de listas abiertas para que el clic no atraviese | `static openMenus`, `lastItemClick`, `mouseOnOpenList()` |
 | `backend/ui/PsychUIButton.hx`, `PsychUICheckBox.hx` | Ignoran el clic si cae en una lista abierta | — |
 | `objects/Character.hx` | Atlas: pide el símbolo exacto si existe | — |
-| `objects/Note.hx` | Tipo de nota `Black Note` (flechas negras), que sale en el editor de charts | `BLACK_NOTE` |
-| `options/ControlsSubState.hx` | Filas Dodge y secciones DANMAKU y OVERWORLD | — |
+| `objects/Note.hx` | Tipo de nota `Black Note` (flechas negras), que sale en el editor de charts; `splashSkin` vacío = splash por defecto | `BLACK_NOTE` |
+| `options/ControlsSubState.hx` | Filas Dodge y secciones 6 KEYS, DANMAKU y OVERWORLD | — |
 | `psychlua/FunkinLua.hx` | `songLength` sin música no revienta; en debug, avisos Lua por consola; los tweens de flechas pasan por `Cards.tweenTarget` y `setHealth(0)` por `cardSavesLife` | — |
 | `psychlua/ReflectionFunctions.hx` | `setProperty('health', 0)` pasa por `cardSavesLife` | — |
 | `Main.hx` | Arranques directos por argumentos; `initDirectLaunch()`; `MusicLoops.init()`; partida en memoria en las pruebas (`TestSave`) | `-song`, `-overworld`, `-overworld-editor`, `-danmaku`, `-extras`, `-codes`... |
@@ -51,7 +51,8 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 - **Stages**: el `switch (curStage)` solo conserva `'stage'` (`StageWeek1`) y añade las 18 stages portadas
   (`turmoilsweep`, `superbad`, `fleetw`, `majin`, `mazin`, `landstage`, `piracy`, `hakurei-ii`,
   `gorefield-ultrasansfield`, `gorefield-sans`, `gorefield-god`, `ncd`, `prey`, `core`, `waterfall`, `ruins_exit`,
-  `hall`, `club`). Una stage nueva con lógica se registra ahí.
+  `hall`, `club`). Una stage nueva con lógica se registra ahí. De Sonic.exe (extras, 15/12): `you-cant-run`, `starved`
+  (Fight or Flight) y `fatal` (Fatality).
 - **`storyDifficulty`** arranca en `0` (antes `1`): con `Difficulty.defaultList = ['Hard']`, 0 es Hard.
 - **Al crear**: tras `GameOverSubstate.resetVariables()` pone `OverworldState.songSecret = false` (la salida secreta
   que decide la canción la pone su escenario) y `OverworldState.songKeys = []`.
@@ -116,6 +117,17 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
   equivalentes de mando; sección DANMAKU en `ControlsSubState`.
 - `ow_up/left/down/right` (flechas + WASD), `ow_accept` (ESPACIO, ENTER), `ow_back` (BACKSPACE, ESC), `ow_explore` (C, TAB) y `ow_inventory`
   (I, E), con sus equivalentes de mando: las teclas del mapa, el inventario y la tienda. Sección OVERWORLD en `ControlsSubState`.
+- `note6k_left/down/midleft/midright/up/right` (S, D, F, J, K, L; la primera, la segunda, la quinta y la sexta también
+  con las flechas; en el mando, la cruceta, A/B/X/Y y los gatillos): las 6 teclas de Rempalago, sección 6 KEYS en
+  `ControlsSubState`. Las 4 de siempre (`note_*`) no cambian. El escenario cambia `PlayState.keysArray` a
+  `RempalagoStage.KEYS_6K` (orden por carril: izquierda, abajo, arriba, derecha, centro izquierda, centro derecha) y
+  `singAnimations` a 6 (`singEXTRA1/2`).
+- **6 teclas sin tocar PlayState** (`RempalagoStage`): `generateSong` solo conoce 4 carriles (`data % 4`), así que el
+  conversor deja las notas de los carriles 4 y 5 en el 0 y el 1 con el tipo `Extra Lane` y el escenario les pone
+  `noteData` 4 o 5 antes de que salgan; las flechas 4 y 5 son `StrumNote` nuevas añadidas a `playerStrums` (se crean con
+  `noteData` 0/1 porque `StrumNote` con 4 o más no tiene colores RGB y se rompe; luego `ID` y animaciones propias). Las
+  pulsaciones (`keyPressed` exige `key < playerStrums.length`), el bot (no mira el carril) y el seguimiento de las notas
+  (`strumGroup.members[noteData]`) ya valen para 6. Otra canción con más teclas puede hacer lo mismo.
 - `Controls.testPresses`: acciones que `justPressed`/`pressed` dan por pulsadas (las usa `SongTester -press`; no son
   teclas simuladas).
 
@@ -138,6 +150,14 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 - `Character`: con atlas de Animate, si `symbolDictionary` tiene el nombre exacto se pide con `\` final (flxanimate
   buscaba por prefijo: `1` cogía `1idle`).
 - `Paths`: no repite claves en `localTrackedAssets` (en editores con miles de sprites crecía sin parar).
+- `Paths.forceGPUCaching` (15/12/2026): mientras está encendido, `cacheBitmap` sube cada imagen a la gráfica y suelta la
+  copia en memoria como si "GPU Caching" estuviera activado (`gpuCaching()` = la opción o el interruptor; también lo usa
+  `BackgroundImageLoader`). Con la opción apagada (la de fábrica) cada imagen ocupaba dos veces. Lo enciende `BikiniStage`
+  al crearse y lo apaga al destruirse: SteamUnlocked pasó de 2,05 a 1,44 GB en uso. Ojo: una imagen así no se puede leer
+  píxel a píxel (`pixels`, `getPixel`, `loadGraphic(..., unique)`).
+- `Note.set_noteType`: un chart con `"splashSkin": ""` (los portados) dejaba la textura del splash vacía y cada nota
+  acertada recargaba el splash tras buscar `images/.png` (cientos de `Bitmap not found` por canción); ahora vacío = null
+  (el de siempre).
 - `LoadingState`: `loaded++` desde varios hilos perdía sumas y `loadAndSwitchState` esperaba para siempre (Cataclysm).
 - PsychUI: un clic en una opción de un desplegable ya no marca la casilla ni pulsa el botón de debajo.
 
@@ -155,8 +175,10 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 | `states/` | `CodesState`, `GasterShopState`, `DanmakuState`, `ExtrasState` | Códigos de Gorefield, tienda de Gaster, minijuego danmaku y su menú |
 | `states/stages/` | `MarioStage` → `TurmoilSweep`, `SuperBad`, `LandStage`, `PiracyStage` | Mario's Madness (base común + Last Course, Bad Day, Golden Land, No Party) |
 | `states/stages/` | `SonicStage` → `FleetwayStage`, `MajinStage` → `MazinStage`, `NCDStage`, `PreyStage` | Vs Sonic.exe (chaos, endless-us, endless-jp, Found You, Prey) |
+| `states/stages/` | `SonicStage` → `YouCantRunStage` (+ `YouCantRunPixelHUD`, `YouCantRunGameOver`), `FightOrFlightStage` (+ `FightOrFlightHUD`, `FightOrFlightGameOver`), `FatalityStage` (+ `FatalPopup`, `FatalHand`, `FatalityGameOver`); `objects/SonicStartScreen` | Vs Sonic.exe extras (You Can't Run, Fight or Flight, Fatality). Fatality cambia el orden de las cámaras (escritorio y manos debajo de `camGame`; borde, barras y ventanas encima de `camOther`) y encoge `camGame`/`camHUD` a 960x720 a 0,75 en el centro; enseña el ratón con su cursor y lo devuelve al salir |
 | `states/stages/` | `CodenameStage` → `GorefieldStage` (`UltraFieldStage`, `MondaylovaniaStage`, `CataclysmStage`), `DustinStage` (`ThermalShockStage`, `CorneredStage`, `PerseveranceStage`, `BrokenRealityStage`), `HakureiStage` | Base de Codename Engine y sus mods |
 | `states/stages/` | `ClubStage` | World of Chaos (cámara/eventos de Codename propios) |
+| `states/stages/` | `OurpleStage` | Vs Ourple Guy (5 escenarios `ourple-*`): HUD pixel del exe rehecho, flechas ×8 (`daPixelZoom`, vuelve a 6 al salir), eventos del exe (`tweenZoom`, `setNotePosition`, `PlayVideoSprite`, `dismantledShader`), `hudAssets`/`stars` para los Lua del mod, cámara del game over al centro del muerto |
 | `states/stages/objects/` | `SonicHUD`, `SonicLyrics`, `SonicSplashes`, `DokiHUD`, `DustinHUD`, `GorefieldHUD`, `GorefieldTrail`, `HakureiHUD` | HUD, letras, splashes y rastros de los mods |
 | `states/stages/objects/` | `Prey*` (`Floors`, `HUD`, `Hazards`, `Lights`, `SkyParade`, `Splashes`), `DSWriting`, `ExtraSingers`, `BackgroundImageLoader` | Piezas de Prey, dibujo de No Party, cantantes extra (`extra-singers.json`), carga por fases en otro hilo (Cataclysm) |
 | `substates/` | `GameOverCustom` | Base de los game over propios (ver arriba) |
@@ -166,12 +188,19 @@ Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (can
 
 ## Trampas conocidas
 
+- `new StrumNote(x, y, 4 o más, ...)` revienta (lee `ClientPrefs.data.arrowRGB[noteData]`, que solo tiene 4): crear las
+  flechas de más con 0-3 y cambiarles el `ID` y las animaciones después (ver Controles, 6 teclas).
+
 - **`create()` de una stage se llama desde el constructor de `BaseStage`**: los campos de las subclases no pueden
   llevar valor inicial (se pisarían después); se inicializan dentro de `create()` (comentario en casi todas las stages).
 - **`startCountdown()` va antes del `createPost` de las stages** y pone `seenCutscene = true`: "primera vez" se mira
   en `create()` (comentario en `MajinStage`).
 - **hxcpp + `haxe.Json.parse`**: leer un array más allá de su final da `0`, no `null` (y copiarlo a otro
   `Array<Dynamic>` tampoco lo arregla). `CodenameStage.parseParams` rellena con null hasta `PARAM_SLOTS`.
+- **Un `.ogg` puede cerrar el juego sin aviso al cargarlo** (acceso inválido dentro de `lime.ndll`, en el hilo de
+  precarga; el registro se corta antes): pasó con el Inst de Fatality aunque ffprobe lo lee bien. Se arregla rehaciendo
+  el contenedor sin recodificar (`ffmpeg -i x.ogg -map_metadata -1 -c:a copy y.ogg`; `remux_ogg` en
+  `tools/ports/sonic_exe_extras.py`).
 - **hxcpp: nada puede llamarse `SING`** (macro de `math.h` de Windows); por eso `ExtraSingers.SING_ANIMS` y
   `HakureiStage.SING_ANIMS` (anotado en CLAUDE.md).
 - **PlayState libera las imágenes del mapa al empezar cada canción**; una imagen destruida conserva su `bitmap`, así

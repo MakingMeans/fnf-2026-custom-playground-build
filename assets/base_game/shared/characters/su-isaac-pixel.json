@@ -1,0 +1,178 @@
+{
+	"animations": [
+		{
+			"anim": "hurt",
+			"name": "daño",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-289.43,
+				-304.43
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-244.63,
+				-310.43
+			]
+		},
+		{
+			"anim": "missDOWN",
+			"name": "MISSdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-255.63,
+				-310.43
+			]
+		},
+		{
+			"anim": "missLEFT",
+			"name": "MISSleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-274.63,
+				-312.43
+			]
+		},
+		{
+			"anim": "missRIGHT",
+			"name": "MISSright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-277.63,
+				-311.43
+			]
+		},
+		{
+			"anim": "missUP",
+			"name": "MISSup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-274.63,
+				-312.43
+			]
+		},
+		{
+			"anim": "movedown",
+			"name": "movedown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-244.63,
+				-310.43
+			]
+		},
+		{
+			"anim": "moveleft",
+			"name": "moveleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-249.43,
+				-310.43
+			]
+		},
+		{
+			"anim": "moveright",
+			"name": "moveright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-244.43,
+				-310.43
+			]
+		},
+		{
+			"anim": "moveup",
+			"name": "moveup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-244.63,
+				-310.43
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-244.23,
+				-310.43
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-244.43,
+				-310.23
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-244.23,
+				-310.23
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-244.23,
+				-310.43
+			]
+		}
+	],
+	"no_antialiasing": true,
+	"image": "characters/steamunlocked/pixelisaac",
+	"position": [
+		-22.0,
+		5.0
+	],
+	"healthicon": "bikini-nothing",
+	"flip_x": true,
+	"healthbar_colors": [
+		237,
+		255,
+		205
+	],
+	"camera_position": [
+		314.5,
+		459.5
+	],
+	"sing_duration": 3.636,
+	"scale": 0.571429,
+	"vocals_file": ""
+}

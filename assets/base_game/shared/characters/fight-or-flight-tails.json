@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				22.0,
+				44.9
+			],
+			"anim": "singLEFTmiss",
+			"fps": 24,
+			"name": "bl",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-74.6,
+				-37.4
+			],
+			"anim": "singDOWNmiss",
+			"fps": 24,
+			"name": "bd",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-120.0,
+				76.0
+			],
+			"anim": "singUPmiss",
+			"fps": 24,
+			"name": "bu",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-85.0,
+				4.0
+			],
+			"anim": "singRIGHTmiss",
+			"fps": 24,
+			"name": "br",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [
+				-83.0,
+				-5.5
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "idle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-13.7,
+				-14.7
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "singDOWN",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-50.8,
+				89.6
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "singUP",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				33.1,
+				23.3
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "singRIGHT",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				6.2,
+				57.5
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "singLEFT",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/fight-or-flight/tails",
+	"position": [
+		0,
+		70
+	],
+	"healthicon": "fight-or-flight-tails",
+	"flip_x": true,
+	"healthbar_colors": [
+		255,
+		157,
+		0
+	],
+	"camera_position": [
+		-150,
+		-140
+	],
+	"sing_duration": 4,
+	"scale": 1
+}

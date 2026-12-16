@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="ripple.png">
+	<SubTexture name="ripple ripple0000" x="0" y="929" width="1615" height="460" frameX="0" frameY="-674" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="ripple ripple0001" x="0" y="929" width="1615" height="460" frameX="0" frameY="-674" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="ripple ripple0002" x="0" y="929" width="1615" height="460" frameX="0" frameY="-674" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="ripple ripple0003" x="0" y="929" width="1615" height="460" frameX="0" frameY="-674" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="ripple ripple0004" x="0" y="0" width="1615" height="466" frameX="0" frameY="-669" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="ripple ripple0005" x="0" y="0" width="1615" height="466" frameX="0" frameY="-669" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="ripple ripple0006" x="0" y="0" width="1615" height="466" frameX="0" frameY="-669" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="ripple ripple0007" x="0" y="466" width="1615" height="463" frameX="0" frameY="-671" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="ripple ripple0008" x="0" y="466" width="1615" height="463" frameX="0" frameY="-671" frameWidth="1615" frameHeight="1135"/>
+	<SubTexture name="ripple ripple0009" x="0" y="466" width="1615" height="463" frameX="0" frameY="-671" frameWidth="1615" frameHeight="1135"/>
+</TextureAtlas>

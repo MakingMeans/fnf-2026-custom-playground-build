@@ -1,0 +1,46 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "mic_gf looking left",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "move",
+			"name": "mic_gf moving left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/trick-or-trouble/mic_gf",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-nothing",
+	"flip_x": false,
+	"healthbar_colors": [
+		172,
+		143,
+		16
+	],
+	"camera_position": [
+		1130.0,
+		260.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

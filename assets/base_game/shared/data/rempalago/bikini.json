@@ -1,0 +1,92 @@
+{
+	"title": "Rempalago",
+	"windowTitle": "postroff",
+	"description": "Many POWERFUL BEINGS have appeared after the events of POWERSCALING, seeking to be the STRONGEST character in the entire GUATER GAME. ZARRIOR, the HEIR, will have to prove himself WORTHY against his masters, SHAGGYBOB and MATTPANTS! Fernando, open up Tenkaichi!",
+	"stageZoom": 0.7,
+	"slots": {
+		"boyfriend": {
+			"alpha": 1
+		},
+		"girlfriend": {
+			"alpha": 1
+		},
+		"dad": {
+			"alpha": 1
+		}
+	},
+	"events": [
+		"Camera Movement",
+		"Camera Zoom",
+		"Cinematic Bars",
+		"CameraSpeed",
+		"Camera Modulo Change",
+		"Time Signature Change",
+		"Play Animation",
+		"Screen Coverer",
+		"Alt Animation Toggle",
+		"Scroll Speed Change",
+		"VideoSprite",
+		"Change Character",
+		"BPM Change"
+	],
+	"videos": {
+		"bombacha": "rempalago/bombacha",
+		"jbalvinharegresado": "rempalago/jbalvinharegresado"
+	},
+	"gameOver": {
+		"chars": {},
+		"video": null
+	},
+	"extraLines": {
+		"2": {
+			"gf": true
+		},
+		"11": {
+			"slot": "boyfriend",
+			"player": true,
+			"characters": [
+				"rempalago-zarrior-night"
+			]
+		},
+		"12": {
+			"slot": "boyfriend",
+			"player": true,
+			"characters": [
+				"rempalago-espiritu"
+			]
+		}
+	},
+	"holdNoteAnim": [],
+	"camOffsets": {
+		"rempalago-shaggy": [
+			0.0,
+			100.0
+		],
+		"rempalago-shaggy-night": [
+			0.0,
+			100.0
+		],
+		"rempalago-zarrior": [
+			-90.0,
+			80.0
+		],
+		"rempalago-zarrior-night": [
+			-90.0,
+			80.0
+		],
+		"rempalago-espiritu": [
+			-450.0,
+			300.0
+		],
+		"rempalago-mattpants": [
+			30.0,
+			-70.0
+		],
+		"rempalago-mattpants-night": [
+			30.0,
+			-30.0
+		]
+	},
+	"textures": {},
+	"songLength": 305248
+}

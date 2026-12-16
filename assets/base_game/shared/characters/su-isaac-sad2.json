@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "coloridle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-140.25,
+				-151.5
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "colordown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-136.25,
+				-282.5
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "colorleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-63.25,
+				-156.5
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "colorright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-174.25,
+				-154.5
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "colorup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-137.25,
+				-95.5
+			]
+		},
+		{
+			"anim": "wings",
+			"name": "wings",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				419.75,
+				1640.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/steamunlocked/voidisaac2",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-isaacicon1",
+	"flip_x": true,
+	"healthbar_colors": [
+		65,
+		160,
+		255
+	],
+	"camera_position": [
+		-513.5,
+		-18.5
+	],
+	"sing_duration": 5.545,
+	"scale": 2.5,
+	"vocals_file": ""
+}

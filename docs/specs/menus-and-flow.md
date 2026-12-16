@@ -41,6 +41,8 @@ TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState
   con estilo por canción en `data/<canción>/songcard.json` (ver `docs/SONG_PORTS.md`).
 - Pausas propias por canción vía `PlayState.pauseMenuFactory` (Mario, Sonic, World of Chaos, Undertale, Gorefield).
 - Game over propios vía `GameOverSubstate.custom`.
+- Opciones > Controles: además de NOTES, la sección 6 KEYS (`note6k_*`, S D F J K L por defecto) para las canciones de 6
+  teclas (Rempalago); las 4 de siempre siguen con sus teclas. Detalle: `engine-changes.md` (Controles).
 
 ## Música
 

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "tmk_idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-249.0,
+				-340.5
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "tmk_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-220.85,
+				-384.5
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "tmk_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-143.0,
+				-334.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "tmk_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-265.2,
+				-400.7
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "tmk_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-224.0,
+				-20.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/paracetamol/tmk_evil",
+	"position": [
+		-250.0,
+		-350.0
+	],
+	"healthicon": "bikini-tmk",
+	"flip_x": false,
+	"healthbar_colors": [
+		173,
+		13,
+		0
+	],
+	"camera_position": [
+		781.0,
+		203.5
+	],
+	"sing_duration": 5.545,
+	"scale": 4.0,
+	"vocals_file": ""
+}

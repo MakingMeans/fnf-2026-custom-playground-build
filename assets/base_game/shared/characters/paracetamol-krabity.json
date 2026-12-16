@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "krabity_idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "krabity_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-12.0,
+				-18.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "krabity_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				132.0,
+				-33.6
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "krabity_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-57.6,
+				2.4
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "krabity_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				10.8,
+				141.6
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/paracetamol/krabity",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-krabity",
+	"flip_x": true,
+	"healthbar_colors": [
+		248,
+		0,
+		0
+	],
+	"camera_position": [
+		-386.0,
+		-200.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.2,
+	"vocals_file": ""
+}

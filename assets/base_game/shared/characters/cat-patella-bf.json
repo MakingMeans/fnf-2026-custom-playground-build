@@ -1,0 +1,343 @@
+{
+	"animations": [
+		{
+			"anim": "deathConfirm",
+			"name": "BF Dead confirm",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-16.67,
+				18.33
+			]
+		},
+		{
+			"anim": "deathLoop",
+			"name": "BF Dead Loop",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-16.67,
+				-45.67
+			]
+		},
+		{
+			"anim": "firstDeath",
+			"name": "BF dies",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-16.67,
+				-39.67
+			]
+		},
+		{
+			"anim": "hey",
+			"name": "BF HEY",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-72.67,
+				-48.67
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "BF idle dance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-52.67,
+				-49.67
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-66.67,
+				-102.67
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "ALT 2 BF DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-65.67,
+				-66.67
+			]
+		},
+		{
+			"anim": "singDOWN-beatbox",
+			"name": "BF DOWN BEATBOX",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10.67,
+				-102.67
+			]
+		},
+		{
+			"anim": "singDOWN-dodge",
+			"name": "dodge DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				32.33,
+				-90.67
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "BF NOTE DOWN MISS",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-62.67,
+				-72.67
+			]
+		},
+		{
+			"anim": "singDOWNmiss-alt",
+			"name": "BF NOTE DOWN MISS",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-62.67,
+				-72.67
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE LEFT0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-37.67,
+				-62.67
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "ALT 2 BF LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-31.67,
+				-50.67
+			]
+		},
+		{
+			"anim": "singLEFT-beatbox",
+			"name": "BF LEFT BEATBOX",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				9.33,
+				-47.67
+			]
+		},
+		{
+			"anim": "singLEFT-dodge",
+			"name": "dodge LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-25.67,
+				-88.67
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "BF NOTE LEFT MISS",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-36.67,
+				-31.67
+			]
+		},
+		{
+			"anim": "singLEFTmiss-alt",
+			"name": "BF NOTE LEFT MISS",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-36.67,
+				-31.67
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE RIGHT0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-93.67,
+				-60.67
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "ALT 2 BF RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-104.67,
+				4.33
+			]
+		},
+		{
+			"anim": "singRIGHT-beatbox",
+			"name": "BF RIGHT  BEATBOX",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-90.67,
+				-53.67
+			]
+		},
+		{
+			"anim": "singRIGHT-dodge",
+			"name": "dodge RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-78.67,
+				-79.67
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "BF NOTE RIGHT MISS",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-91.67,
+				-27.67
+			]
+		},
+		{
+			"anim": "singRIGHTmiss-alt",
+			"name": "BF NOTE RIGHT MISS",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-91.67,
+				-27.67
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-86.67,
+				-21.67
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "ALT 2 BF UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-108.67,
+				27.33
+			]
+		},
+		{
+			"anim": "singUP-beatbox",
+			"name": "BF UP BEATBOX",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-49.67,
+				-18.67
+			]
+		},
+		{
+			"anim": "singUP-dodge",
+			"name": "dodge UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-45.67,
+				-41.67
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "BF NOTE UP MISS",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-83.67,
+				-22.67
+			]
+		},
+		{
+			"anim": "singUPmiss-alt",
+			"name": "BF NOTE UP MISS",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-83.67,
+				-22.67
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cat-patella/bf-sb",
+	"position": [
+		0.0,
+		350.0
+	],
+	"healthicon": "gorefield-bf-sansfield",
+	"flip_x": true,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"camera_position": [
+		-79.5,
+		388.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

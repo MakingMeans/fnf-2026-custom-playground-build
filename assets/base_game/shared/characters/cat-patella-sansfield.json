@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "SANSFIELD IDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "SANSFIELD DOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				19.0,
+				-147.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "SANSFIELD LEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				42.0,
+				-28.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "SANSFIELD RIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-70.0,
+				-96.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "SANSFIELD UP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-20.0,
+				40.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cat-patella/sansfield",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "gorefield-sansfield",
+	"flip_x": false,
+	"healthbar_colors": [
+		211,
+		225,
+		255
+	],
+	"camera_position": [
+		471.5,
+		159.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

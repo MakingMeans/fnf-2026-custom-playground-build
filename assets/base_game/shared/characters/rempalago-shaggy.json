@@ -1,0 +1,145 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "idle-alt",
+			"name": "ALTidle",
+			"fps": 22,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				42.0,
+				56.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				26.15,
+				-155.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "ALTdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				23.0,
+				-10.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				257.0,
+				-25.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "ALTleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				352.0,
+				-28.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-24.0,
+				-33.2
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "ALTright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				44.0,
+				-27.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				119.0,
+				57.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "ALTup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				72.0,
+				193.0
+			]
+		},
+		{
+			"anim": "transform",
+			"name": "transform",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				54.0,
+				56.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/rempalago/shaggybob_1,characters/rempalago/shaggybob_2,characters/rempalago/shaggybob_3",
+	"position": [
+		600.0,
+		90.0
+	],
+	"healthicon": "bikini-shaggybob",
+	"flip_x": false,
+	"healthbar_colors": [
+		190,
+		225,
+		46
+	],
+	"camera_position": [
+		939.5,
+		238.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

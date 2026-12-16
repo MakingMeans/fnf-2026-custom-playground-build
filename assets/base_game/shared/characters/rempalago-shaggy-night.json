@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				138.15,
+				-178.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				359.0,
+				-73.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-20.0,
+				-12.2
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				48.0,
+				87.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/rempalago/shaggynightmare",
+	"position": [
+		550.0,
+		-90.0
+	],
+	"healthicon": "bikini-shaggynight",
+	"flip_x": false,
+	"healthbar_colors": [
+		190,
+		225,
+		46
+	],
+	"camera_position": [
+		971.0,
+		232.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

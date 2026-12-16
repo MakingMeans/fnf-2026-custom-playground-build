@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "meatidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-212.25,
+				-159.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "meatdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-218.25,
+				-160.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "meatleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-218.25,
+				-159.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "meatright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-218.25,
+				-159.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "meatup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-220.25,
+				-154.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/steamunlocked/meatboy",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-isaacicon1",
+	"flip_x": false,
+	"healthbar_colors": [
+		65,
+		160,
+		255
+	],
+	"camera_position": [
+		-143.5,
+		-6.5
+	],
+	"sing_duration": 5.545,
+	"scale": 2.5,
+	"vocals_file": ""
+}

@@ -1,0 +1,178 @@
+{
+	"animations": [
+		{
+			"anim": "defeat",
+			"name": "defeat",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				30.0,
+				-11.0
+			]
+		},
+		{
+			"anim": "getup",
+			"name": "getup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				3.0,
+				26.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "idle-alt",
+			"name": "ALTidle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-6.0,
+				73.0
+			]
+		},
+		{
+			"anim": "sacudelo",
+			"name": "sacudelo",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				32.0,
+				-44.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-48.85,
+				144.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "ALTdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-18.0,
+				35.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1.0,
+				62.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "ALTleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				16.0,
+				204.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-95.0,
+				70.8
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "ALTright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-60.0,
+				233.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-20.0,
+				290.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "ALTup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-74.0,
+				258.0
+			]
+		},
+		{
+			"anim": "transform",
+			"name": "transform",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				14.0,
+				44.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/rempalago/mattpants_1,characters/rempalago/mattpants_2,characters/rempalago/mattpants_3",
+	"position": [
+		550.0,
+		170.0
+	],
+	"healthicon": "bikini-mattbob",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		142,
+		0
+	],
+	"camera_position": [
+		916.5,
+		212.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

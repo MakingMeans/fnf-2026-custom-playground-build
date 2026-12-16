@@ -1,0 +1,57 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-113.7,
+				-118.0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "firstDeath",
+			"indices": [],
+			"name": "bfexe-dead"
+		},
+		{
+			"offsets": [
+				307.2,
+				519.0
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "deathLoop",
+			"indices": [],
+			"name": "deathLoop"
+		},
+		{
+			"offsets": [
+				329.2,
+				519.0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "deathConfirm",
+			"indices": [],
+			"name": "deathConfirm"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/you-cant-run/bf-dead",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "you-cant-run-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		58,
+		205,
+		241
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 1.1
+}

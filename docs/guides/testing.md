@@ -75,6 +75,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-card a,b` | Con `-song`: esas cartas valen en la canción, como si se abriera desde el mapa. | solo debug | No |
 | `-blast <s>` | Un ataque mortal en ese segundo de canción (para la carta café). | solo debug (`-test`) | — |
 | `-nobot` | Sin botplay y sin nadie tocando: cuánto quita cada fallo. | solo debug (`-test`) | — |
+| `-nododge` | SteamUnlocked: con botplay, Isaac no se aparta en la batalla (para ver que los golpes quitan vida). | con `-song steamunlocked` | — |
 | `-shop-menu`, `-shop-buy` | Con `-gaster-shop`: salta al menú de la tienda, o compra lo primero. | solo debug | Compra (no con `-mute`) |
 | `-snap 1,2.5` | En cualquier arranque directo: capturas internas en esos segundos (`snap_<s>.png` junto al exe); cierra tras la última. | solo debug | — |
 | `-explore` | Con `-shot`: a los 0,5 s entra en el modo explorar y sube la cámara (capturar el modo sin teclas). | solo debug | — |

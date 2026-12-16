@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "ojitos_idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "ojitos_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				69.0,
+				-15.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "ojitos_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				264.0,
+				58.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "ojitos_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-7.5,
+				46.5
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "ojitos_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				69.0,
+				243.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/paracetamol/ojitos",
+	"position": [
+		250.0,
+		250.0
+	],
+	"healthicon": "bikini-ketchup",
+	"flip_x": false,
+	"healthbar_colors": [
+		248,
+		0,
+		0
+	],
+	"camera_position": [
+		456.0,
+		264.5
+	],
+	"sing_duration": 8.636,
+	"scale": 1.5,
+	"vocals_file": ""
+}

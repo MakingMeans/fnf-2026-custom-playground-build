@@ -1,0 +1,211 @@
+{
+ "title": "Trick or Trouble",
+ "windowTitle": "selected room: a",
+ "description": "Many years have passed since the last SPONGEWARRIOR died at the hands of HORROR BOB, but, the endless loop or the prophecy can't be stopped. A new spiritual succesor has appeared, SPONGEWARLORD. It's time to end HORROR BOB and his henchmen.",
+ "stageZoom": 1.7,
+ "slots": {
+  "boyfriend": {
+   "alpha": 1
+  },
+  "girlfriend": {
+   "alpha": 0.0
+  },
+  "dad": {
+   "alpha": 1
+  }
+ },
+ "events": [
+  "Camera Movement",
+  "VideoSprite",
+  "Stop Play Tweens",
+  "Camera Modulo Change",
+  "Screen Coverer",
+  "Lyrics",
+  "Change HUD Alpha",
+  "Camera Position",
+  "Set Default Cam Zoom",
+  "Bloom Effect",
+  "Cinematic Bars",
+  "Saturation Effect",
+  "CameraSpeed",
+  "Contrast Effect",
+  "Camera Zoom",
+  "Screen Vignette",
+  "Change Character",
+  "Camera Flash",
+  "Play Animation",
+  "BPM Change"
+ ],
+ "videos": {
+  "helados_y_gacelas": "trick-or-trouble/helados_y_gacelas"
+ },
+ "gameOver": {
+  "chars": {},
+  "video": "trick-or-trouble/credits"
+ },
+ "extraLines": {
+  "2": {
+   "gf": true
+  }
+ },
+ "holdNoteAnim": [],
+ "camOffsets": {
+  "tot-slendybob": [
+   0.0,
+   0.0
+  ],
+  "tot-horror-first": [
+   0.0,
+   0.0
+  ],
+  "tot-dumped": [
+   -158.0,
+   170.0
+  ],
+  "tot-horrorbob-2": [
+   -140.0,
+   50.0
+  ],
+  "tot-squidward": [
+   -340.0,
+   0.0
+  ],
+  "tot-plankton": [
+   -240.0,
+   150.0
+  ],
+  "tot-horrorbob-final": [
+   500.0,
+   -80.0
+  ],
+  "tot-warlord": [
+   10.0,
+   70.0
+  ],
+  "tot-warlord-horror": [
+   10.0,
+   70.0
+  ],
+  "tot-warrior-2": [
+   90.0,
+   0.0
+  ],
+  "tot-warrior-2-blue": [
+   90.0,
+   0.0
+  ],
+  "tot-warlord-3": [
+   160.0,
+   -10.0
+  ],
+  "tot-warlord-end": [
+   -380.0,
+   -150.0
+  ],
+  "tot-mic": [
+   440.0,
+   -180.0
+  ]
+ },
+ "textures": {
+  "trick-or-trouble/stage/luz": {
+   "f": [
+    1.0,
+    1.0
+   ],
+   "crop": [
+    1396,
+    711
+   ],
+   "size": [
+    3920,
+    2880
+   ]
+  },
+  "trick-or-trouble/stage/colina_2": {
+   "f": [
+    1.0,
+    1.0
+   ],
+   "crop": [
+    0,
+    1684
+   ],
+   "size": [
+    3920,
+    2880
+   ]
+  },
+  "trick-or-trouble/stage/colina_1": {
+   "f": [
+    1.0,
+    1.0
+   ],
+   "crop": [
+    0,
+    1563
+   ],
+   "size": [
+    3920,
+    2880
+   ]
+  },
+  "trick-or-trouble/stage/fondo_final": {
+   "f": [
+    1.0,
+    1.0
+   ],
+   "crop": [
+    276,
+    0
+   ],
+   "size": [
+    3920,
+    2880
+   ]
+  },
+  "trick-or-trouble/stage/act1": {
+   "f": [
+    1.0,
+    1.0
+   ],
+   "crop": [
+    240,
+    314
+   ],
+   "size": [
+    1316,
+    1221
+   ]
+  },
+  "trick-or-trouble/stage/act2": {
+   "f": [
+    1.0,
+    1.0
+   ],
+   "crop": [
+    378,
+    314
+   ],
+   "size": [
+    1316,
+    1221
+   ]
+  },
+  "trick-or-trouble/stage/act3": {
+   "f": [
+    1.0,
+    1.0
+   ],
+   "crop": [
+    70,
+    314
+   ],
+   "size": [
+    1316,
+    1221
+   ]
+  }
+ },
+ "songLength": 518878
+}

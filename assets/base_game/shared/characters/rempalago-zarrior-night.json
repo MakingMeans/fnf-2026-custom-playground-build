@@ -1,0 +1,131 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-30.85,
+				-58.0
+			]
+		},
+		{
+			"anim": "singEXTRA1",
+			"name": "right-alt",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				104.0,
+				15.0
+			]
+		},
+		{
+			"anim": "singEXTRA2",
+			"name": "left-alt",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				131.0,
+				-65.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			],
+			"offsets": [
+				217.0,
+				-64.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12
+			],
+			"offsets": [
+				-31.0,
+				-5.2
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				37.0,
+				135.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/rempalago/zarriornight",
+	"position": [
+		900.0,
+		170.0
+	],
+	"healthicon": "bikini-zarrior",
+	"flip_x": true,
+	"healthbar_colors": [
+		255,
+		93,
+		37
+	],
+	"camera_position": [
+		847.5,
+		302.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

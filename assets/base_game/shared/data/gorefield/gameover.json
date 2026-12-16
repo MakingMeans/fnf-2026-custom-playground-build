@@ -1,4 +1,13 @@
 {
+	"cat-patella-bf-black": {
+		"camera": [
+			170,
+			500
+		],
+		"zoom": 0.7,
+		"snap": true,
+		"sound": "gorefield/gameover_sansfield"
+	},
 	"cataclysm-death": {
 		"camera": [
 			530,

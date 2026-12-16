@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "phrase",
+			"name": "ketchup_phrase",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/paracetamol/whatswrong",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-ketchup",
+	"flip_x": false,
+	"healthbar_colors": [
+		248,
+		0,
+		0
+	],
+	"camera_position": [
+		539.5,
+		321.0
+	],
+	"sing_duration": 8.636,
+	"scale": 1.5,
+	"vocals_file": ""
+}

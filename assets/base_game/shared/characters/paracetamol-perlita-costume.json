@@ -1,0 +1,46 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Perlita_idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-66.75,
+				-76.38
+			]
+		},
+		{
+			"anim": "transform",
+			"name": "Perlita_phrase",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				453.25,
+				-23.38
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/paracetamol/perlitadisfraz",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-perlita",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"camera_position": [
+		433.5,
+		232.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.25,
+	"vocals_file": ""
+}

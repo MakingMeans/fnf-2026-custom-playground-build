@@ -1,0 +1,62 @@
+{
+	"songs": [
+		[
+			"Powerscaling",
+			"bikini-fleetway",
+			[
+				255,
+				102,
+				0
+			]
+		],
+		[
+			"Paracetamol",
+			"bikini-ketchup",
+			[
+				248,
+				0,
+				0
+			]
+		],
+		[
+			"Rempalago",
+			"bikini-nothing",
+			[
+				255,
+				255,
+				255
+			]
+		],
+		[
+			"Trick or Trouble",
+			"bikini-horror",
+			[
+				172,
+				143,
+				16
+			]
+		],
+		[
+			"SteamUnlocked",
+			"bikini-nothing",
+			[
+				255,
+				255,
+				255
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Bikini Horrors",
+	"weekBefore": "",
+	"weekName": "Bikini Horrors",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

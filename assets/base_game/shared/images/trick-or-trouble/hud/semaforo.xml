@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="semaforo.png">
+<SubTexture name="empty0000" x="0" y="0" width="94" height="321" frameX="0" frameY="0" frameWidth="94" frameHeight="321" />
+<SubTexture name="green0000" x="94" y="0" width="94" height="321" frameX="0" frameY="0" frameWidth="94" frameHeight="321" />
+<SubTexture name="red0000" x="188" y="0" width="94" height="321" frameX="0" frameY="0" frameWidth="94" frameHeight="321" />
+<SubTexture name="yellow0000" x="282" y="0" width="94" height="321" frameX="0" frameY="0" frameWidth="94" frameHeight="321" />
+</TextureAtlas>

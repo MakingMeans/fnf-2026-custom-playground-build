@@ -127,6 +127,11 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Hakurei II: danmaku fiel (decorado), 5 fallos = muerte, bomba con ESPACIO (3 usos) | 17/11/2026 |
 | No Party: vista vertical con bandas, sin rebajar el daño; mejorar el sistema de dibujo | 17/11/2026 |
 | Prey: intentar suelos deducidos de las imágenes; luego decide él | 17/11/2026 |
+| Tercera tanda, solo en Freeplay: Bikini Horrors (Trick or Trouble, Rempalago, Paracetamol, Powerscaling, SteamUnlocked), Ourple Guy (Dismantle, Midnight, Terminated, Lore, Bite), Dictator y Demise (Mario's Madness), Fatality, You Can't Run y Fight or Flight (Sonic.exe) y Cat Patella (Gorefield). Las demás recomendadas (It's a Me, Too Slow, Cycles, trío de Gorefield...), por ahora no | 15/12/2026 |
+| Rempalago con 6 teclas de verdad (la opción recomendada del plan, que aceptó), no repartidas en 4 | 15/12/2026 |
+| Registro de canciones (`docs/CANCIONES.md`) con cuatro estados: anotada sin programar, programada sin revisar, revisada pero falta jugarla más, completamente lista. Las 19 de antes: revisadas, con su visto bueno, pero tiene que volver a jugarlas; las 16 de la tercera tanda: sin revisar. Con su duración, dificultad, mecánicas y mundo | 15/12/2026 |
+| Ninguna canción va en ningún mundo: las que estaban en W1 tampoco, porque va a reorganizar todo el mapa | 15/12/2026 |
+| Bikini Horrors con las mecánicas siempre puestas (sin la opción "sin mecánicas" del mod); Bite: el botón de saltar solo salta la intro; sin las versiones "-png" de Lore y Bite (todo, del plan aprobado) | 15/12/2026 |
 
 ## Minijuego y menús
 

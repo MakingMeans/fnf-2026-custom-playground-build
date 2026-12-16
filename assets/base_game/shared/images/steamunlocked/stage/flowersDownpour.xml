@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="flowersDownpour.png">
+	<SubTexture name="flowers_downpour flowers_downpour0000" x="0" y="748" width="856" height="748" frameX="-288" frameY="-125" frameWidth="2153" frameHeight="1513"/>
+	<SubTexture name="flowers_downpour flowers_downpour0001" x="856" y="748" width="855" height="748" frameX="-288" frameY="-125" frameWidth="2153" frameHeight="1513"/>
+	<SubTexture name="flowers_downpour flowers_downpour0002" x="0" y="0" width="859" height="748" frameX="-291" frameY="-125" frameWidth="2153" frameHeight="1513"/>
+	<SubTexture name="flowers_downpour flowers_downpour0003" x="859" y="0" width="859" height="748" frameX="-291" frameY="-125" frameWidth="2153" frameHeight="1513"/>
+	<SubTexture name="flowers_downpour flowers_downpour0004" x="1718" y="0" width="834" height="739" frameX="-299" frameY="-130" frameWidth="2153" frameHeight="1513"/>
+	<SubTexture name="flowers_downpour flowers_downpour0005" x="0" y="748" width="856" height="748" frameX="-288" frameY="-125" frameWidth="2153" frameHeight="1513"/>
+	<SubTexture name="flowers_downpour flowers_downpour0006" x="856" y="748" width="855" height="748" frameX="-288" frameY="-125" frameWidth="2153" frameHeight="1513"/>
+	<SubTexture name="flowers_downpour flowers_downpour0007" x="0" y="0" width="859" height="748" frameX="-291" frameY="-125" frameWidth="2153" frameHeight="1513"/>
+	<SubTexture name="flowers_downpour flowers_downpour0008" x="0" y="1496" width="845" height="739" frameX="-299" frameY="-130" frameWidth="2153" frameHeight="1513"/>
+	<SubTexture name="flowers_downpour flowers_downpour0009" x="1718" y="0" width="834" height="739" frameX="-299" frameY="-130" frameWidth="2153" frameHeight="1513"/>
+</TextureAtlas>

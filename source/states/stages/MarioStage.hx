@@ -61,6 +61,8 @@ class MarioStage extends BaseStage
 	var line2:FlxSprite;
 
 	var healthFrame:FlxSprite;
+	/** Subtitulos del mod (evento "Add Subtitle"), abajo en la camara de encima de todo; se crea con el primero. */
+	var subTitle:FlxText;
 	var zoomChainBeats:Int;
 	var zoomChainEvery:Float;
 
@@ -336,6 +338,9 @@ class MarioStage extends BaseStage
 				zoomChainBeats = beats != null ? beats : 4;
 				zoomChainEvery = Math.isNaN(every) ? 1 : every;
 
+			case 'Add Subtitle':
+				setSubtitle(value1, value2);
+
 			case 'Ocultar HUD':
 				switch (Std.int(parseNum(value1)))
 				{
@@ -344,6 +349,33 @@ class MarioStage extends BaseStage
 					case 2: eventTweens.push(FlxTween.tween(camHUD, {alpha: 1}, 0.5, {ease: FlxEase.quadInOut}));
 				}
 		}
+	}
+
+	/** "Add Subtitle" del mod (Dictator, Demise): texto y color (los nombres del mod o 0xFF...; si no, blanco). */
+	function setSubtitle(text:String, color:String)
+	{
+		if (subTitle == null)
+		{
+			subTitle = new FlxText(0, 560.8, FlxG.width, '', 20);
+			subTitle.setFormat(Paths.font('vcr.ttf'), 30, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			subTitle.scrollFactor.set();
+			subTitle.borderSize = 1.25;
+			subTitle.cameras = [camOther];
+			subTitle.visible = !ClientPrefs.data.hideHud;
+			add(subTitle);
+		}
+		subTitle.text = text;
+		var hex:String = switch (color)
+		{
+			case 'Red' | 'Yellow': '0xFFFF1F1F'; // el mod pintaba "Yellow" de rojo
+			case 'Blue': '0xFF1A4AE8';
+			case 'Green': '0xFF198C0E';
+			case 'Purple': '0xFF8B1AE8';
+			case 'Lime': '0xFF2BE81A';
+			default: color.startsWith('0xFF') ? color : '';
+		}
+		var parsed:Null<FlxColor> = hex.length > 0 ? FlxColor.fromString(hex) : null;
+		subTitle.color = parsed != null ? parsed : FlxColor.WHITE;
 	}
 
 	/** "Triggers <canción>" del mod. */

@@ -1,4 +1,5 @@
-"""Importa "Last Course", "Bad Day", "Golden Land" y "No Party" de Mario's Madness V2 (carpeta mamami) a este juego.
+"""Importa "Last Course", "Bad Day", "Golden Land", "No Party", "Dictator" y "Demise" de Mario's Madness V2 (carpeta
+mamami) a este juego.
 
 Uso:  python tools/ports/mario_madness.py [carpeta assets del mod] [--pause] [--only=<cancion>] [--fonts=<carpeta>]
       (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/mamami/assets)
@@ -14,15 +15,21 @@ archivos van directos a las carpetas del juego (nada en mods/) y la logica va en
   source/states/stages/SuperBad.hx       Bad Day (caparazones, setas, notas veneno, game over)
   source/states/stages/LandStage.hx      Golden Land (fase .EXE, barra de tiempo trucada, game over)
   source/states/stages/PiracyStage.hx    No Party (vista DS vertical, HUD, disparadores, game over)
+  source/states/stages/SecretStage.hx    Dictator (dialogo con subtitulos, balas Bill, camara en la GF, game over)
+  source/states/stages/DemiseStage.hx    Demise (carrera con fondos que se repiten, subterraneo, cinematica, barra
+                                         de tiempo trucada; personajes en tres piezas)
   source/states/stages/objects/DSWriting.hx   No Party: "Write DS" (calcar palabras con el raton y su nota)
   source/shaders/RippleShader.hx         distorsion de Bad Day
-  source/shaders/VCRBorderShader.hx      pantalla curvada de Golden Land (con TVStaticShader)
+  source/shaders/VCRBorderShader.hx      pantalla curvada de Golden Land y Demise (con TVStaticShader o VCRMario85Shader)
+  source/shaders/VCRMario85Shader.hx     lineas y colores corridos de televisor de Demise
 
 Destino de los archivos:
   assets/base_game/shared/data/<cancion>/<cancion>-hard.json   chart convertido a psych_v1
   assets/base_game/shared/characters/<cancion>-*.json          personajes
-  assets/base_game/shared/stages/turmoilsweep.json, superbad.json, landstage.json, piracy.json
-  assets/base_game/shared/images/{last-course,bad-day,golden-land,no-party,mario_madness}/   escenarios, HUD, flechas
+  assets/base_game/shared/stages/turmoilsweep.json, superbad.json, landstage.json, piracy.json, secretbg.json,
+  demiseport.json
+  assets/base_game/shared/images/{last-course,bad-day,golden-land,no-party,dictator,demise,mario_madness}/   escenarios, HUD,
+  flechas
   assets/base_game/shared/images/characters/<cancion>/                 atlas de personajes
   assets/base_game/shared/images/pixelUI/golden-land/, golden-landUI/  flechas pixel y calificaciones de Golden Land
   assets/base_game/shared/images/pixelUI/no-party/, no-partyUI/        flechas DS y calificaciones de No Party
@@ -270,6 +277,111 @@ SONG_DATA = {
             'gameOverEnd': 'no-party/hallybooretry',
         },
     },
+    'dictator': {
+        'title': 'Dictator',
+        'week': 'fp_mario_madness',  # de momento solo en Freeplay
+        'week_icon': 'dictator-mario',
+        'week_color': [57, 88, 127],
+        'stage': 'secretbg',
+        # Mario empieza de espaldas (secretmario-dialogue, solo para el dialogo) y en el paso 128 pasa a secretmario
+        'characters': {'bfsecret': 'dictator-bf', 'secretmario-dialogue': 'dictator-mario-dialogue',
+                       'secretmario': 'dictator-mario', 'gfsecret': 'dictator-gf', 'bfsecretgameover': 'dictator-bf-dead'},
+        'extra_characters': {},
+        'images': {
+            'characters/Secret_Histories_BF_Assets': 'characters/dictator/Secret_Histories_BF_Assets',
+            'characters/mashedmario_dialogue': 'characters/dictator/mashedmario_dialogue',
+            'characters/mashedmario': 'characters/dictator/mashedmario',
+            'characters/Secret_Histories_GF_Assets': 'characters/dictator/Secret_Histories_GF_Assets',
+            'characters/Secret_Histories_Gameover': 'characters/dictator/Secret_Histories_Gameover',
+        },
+        'icons': {'bfsecret': 'dictator-bf', 'secret': 'dictator-mario'},
+        # El mod ponia al BF del game over en la posicion de pantalla del jugador menos (600, 360), sin su
+        # "position"; GameOverSubstate suma la diferencia de "position" entre los dos: [0 - 600, 350 - 360]
+        'char_fix': {'dictator-bf-dead': {'position': [-600, -10]}},
+        'files': {
+            **{'shared/images/mario/secret/%s.png' % name: 'images/dictator/%s.png' % name
+               for name in ('SkyBox', 'BackTrees', 'WallAndFloor', 'BushesForeground')},
+            **{'shared/images/mario/secret/%s.%s' % (name, ext): 'images/dictator/%s.%s' % (name, ext)
+               for name in ('SECRETEXPLOSION', 'BulletBill_Warning') for ext in ('png', 'xml')},
+            # notas "Bullet Bill" / "Bullet2" (y su explosion, el prefijo "notesplash" del mismo atlas)
+            **{'shared/images/BulletBillMario_NOTE_assets.%s' % ext: 'images/dictator/BulletBillMario_NOTE_assets.%s' % ext
+               for ext in ('png', 'xml')},
+            **{'shared/sounds/%s.ogg' % name: 'sounds/dictator/%s.ogg' % name
+               for name in ('SHbulletmiss', 'SHbullethit', 'SHtalk', 'SHdeath', 'fnf_loss_sfx2')},
+            'shared/music/SHgameover.ogg': 'music/dictator/SHgameover.ogg',
+        },
+        'game_over': {
+            # GameOverSubstate.hx del mod: fnf_loss_sfx2 (el goodbye_old_friend del escenario lo pisaba), SHgameover
+            # y el final de siempre
+            'gameOverChar': 'dictator-bf-dead',
+            'gameOverSound': 'dictator/fnf_loss_sfx2',
+            'gameOverLoop': 'dictator/SHgameover',
+            'gameOverEnd': 'mario_madness/gameOverEndNew',
+        },
+    },
+    'demise': {
+        'title': 'Demise',
+        'week': 'fp_mario_madness',  # de momento solo en Freeplay (el video de entrada era del modo historia)
+        'week_icon': 'demise-mx',
+        'week_color': [120, 16, 8],
+        'stage': 'demiseport',
+        # bf_demise / mx_demise corren en la superficie; en el subterraneo (disparadores 1 y 2) pasan a los *UG.
+        # Cada uno va en tres piezas del mismo atlas (cuerpo, piernas y brazo): las monta DemiseStage
+        'characters': {'bf_demise': 'demise-bf', 'mx_demise': 'demise-mx', 'bf_demiseUG': 'demise-bf-ug',
+                       'mx_demiseUG': 'demise-mx-ug', 'bf_demisedeath': 'demise-bf-dead', 'none': 'gf'},
+        'extra_characters': {},
+        'images': {
+            'characters/Demise_BF_Assets': 'characters/demise/Demise_BF_Assets',
+            'characters/MX_Demise_Assets': 'characters/demise/MX_Demise_Assets',
+            'characters/Demise_BF_Assets_Underground': 'characters/demise/Demise_BF_Assets_Underground',
+            'characters/MX_Demise_Assets_Underground': 'characters/demise/MX_Demise_Assets_Underground',
+            'characters/MX_DEMISE_GameOver_Assets': 'characters/demise/MX_DEMISE_GameOver_Assets',
+        },
+        'icons': {'bfdemise': 'demise-bf', 'MXdemise': 'demise-mx'},
+        # GameOverSubstate.hx del mod: el BF del game over en la posicion de pantalla del jugador menos (600, 150), sin
+        # su "position"; aqui se suma la diferencia de "position" entre los dos: [-30 - 600, 230 - 150]
+        'char_fix': {'demise-bf-dead': {'position': [-630, 80]}},
+        # El mod cambiaba de personajes 2 pulsos despues de los disparadores 1 (al subterraneo) y 2 (vuelta arriba).
+        # Aqui van como "Bikini Change Character" (objects/LazyCharacters.hx): cada pareja se carga poco antes y se
+        # suelta al dejar de usarse, en vez de tener los cuatro atlas (dos de 8192x8192) cargados toda la cancion.
+        'lazy_changes': {
+            'beats_after': 2,
+            '1': [['1', 'demise-mx-ug'], ['0', 'demise-bf-ug']],
+            '2': [['1', 'demise-mx'], ['0', 'demise-bf']],
+        },
+        'files': {
+            **{'shared/images/mario/MX/demise/1/%s.png' % name: 'images/demise/1/%s.png' % name
+               for name in ('Demise_BG_BG1', 'Demise_BG_BG2', 'Demise_BG_BGCaca', 'Demise_BG_Foreground1',
+                            'Demise_BG_Foreground2', 'Demise_BG_Foreground3', 'Demise_BG_Foreground4', 'transition')},
+            **{'shared/images/mario/MX/demise/2/%s.png' % name: 'images/demise/2/%s.png' % name
+               for name in ('Demise_BG2_BG1', 'Demise_BG2_BG2', 'Demise_BG2_Foreground1', 'Demise_BG2_Foreground2')},
+            # en el mod se llamaban "*.png.png"
+            **{'shared/images/mario/MX/demise/2/%s.png.png' % name: 'images/demise/2/%s.png' % name
+               for name in ('Demise_BG2_Mountains', 'Demise_BG2_BGLower')},
+            **{'shared/images/mario/MX/demise/%s.%s' % (name, ext): 'images/demise/%s.%s' % (name, ext)
+               for name in ('1/Demise_BG_suelo', '2/Demise_BG2_suelo', '2/Demise_BG2_techo', 'cutscene/DemiseBF_Cutscene1',
+                            'cutscene/DemiseBF_Cutscene2', 'cutscene/DemiseBF_Cutscene3', 'cutscene/DemiseBF_Cutscene4')
+               for ext in ('png', 'xml')},
+            'shared/images/mario/MX/demise/cutscene/MXJump.png': 'images/demise/cutscene/MXJump.png',
+            'shared/sounds/MXdeathdemise.ogg': 'sounds/demise/MXdeathdemise.ogg',
+            'shared/music/MXgameover.ogg': 'music/demise/MXgameover.ogg',
+            'shared/music/MXconfirm.ogg': 'music/demise/MXconfirm.ogg',
+        },
+        # Atlas con mucho hueco vacio a la derecha o abajo: se recortan (sin tocar las coordenadas de los fotogramas,
+        # asi que se ven igual). El suelo de la superficie pasa de 8192x8192 a 8192x4119: la mitad de memoria grafica.
+        'crop_atlases': ['images/demise/1/Demise_BG_suelo', 'images/demise/2/Demise_BG2_suelo',
+                         'images/demise/2/Demise_BG2_techo'] +
+                        ['images/demise/cutscene/DemiseBF_Cutscene%d' % i for i in range(1, 5)] +
+                        ['images/characters/demise/' + name for name in (
+                            'Demise_BF_Assets', 'Demise_BF_Assets_Underground', 'MX_Demise_Assets',
+                            'MX_Demise_Assets_Underground', 'MX_DEMISE_GameOver_Assets')],
+        'game_over': {
+            'gameOverChar': 'demise-bf-dead',
+            'gameOverSound': 'demise/MXdeathdemise',
+            'gameOverLoop': 'demise/MXgameover',
+            'gameOverEnd': 'demise/MXconfirm',
+        },
+    },
 }
 
 # Semanas que crea este script si no existen (solo Freeplay: ocultas en el modo historia). world1 ya existe.
@@ -334,6 +446,38 @@ STAGES = {
         'opponent': [600, 100],
         'hide_girlfriend': True,  # el mod la creaba invisible
         'stageUI': 'no-party-pixel',
+        'camera_boyfriend': [0, 0],
+        'camera_opponent': [0, 0],
+        'camera_girlfriend': [0, 0],
+        'camera_speed': 1,
+    },
+    # stages/secretbg.json del mod: boyfriend [1070, 220, 950, 550, 0.9, 45], girlfriend [567, 247, 670, 450, 0.7, 60],
+    # opponent [-50, 200, 220, 350, 0.9, 45]
+    'secretbg': {
+        'directory': '',
+        'defaultZoom': 0.9,
+        'isPixelStage': False,
+        'boyfriend': [1070, 220],
+        'girlfriend': [567, 247],
+        'opponent': [-50, 200],
+        'hide_girlfriend': False,
+        'stageUI': 'mario_madness',
+        'camera_boyfriend': [0, 0],
+        'camera_opponent': [0, 0],
+        'camera_girlfriend': [0, 0],
+        'camera_speed': 1,
+    },
+    # stages/demiseport.json del mod: boyfriend [0, 100, 380, 350, 0.6, 60], girlfriend [400, 100, ...],
+    # opponent [1900, 100, 1220, 0, 0.4, 60]
+    'demiseport': {
+        'directory': '',
+        'defaultZoom': 0.6,
+        'isPixelStage': False,
+        'boyfriend': [0, 100],
+        'girlfriend': [400, 100],
+        'opponent': [1900, 100],
+        'hide_girlfriend': True,  # el mod la ocultaba (y el chart no trae)
+        'stageUI': 'mario_madness',
         'camera_boyfriend': [0, 0],
         'camera_opponent': [0, 0],
         'camera_girlfriend': [0, 0],
@@ -431,6 +575,16 @@ def port_chart(song, info):
             notes_kept += 1
         section['sectionNotes'] = new_notes
 
+    # cambios de personaje que el mod hacia desde un disparador (Demise): eventos "Bikini Change Character"
+    lazy = info.get('lazy_changes')
+    if lazy:
+        delay = lazy['beats_after'] * 60000 / chart['bpm']
+        for time, items in list(events.items()):
+            for item in items:
+                if item[0] == 'Triggers Universal' and item[1].strip() in lazy:
+                    for target, name in lazy[item[1].strip()]:
+                        events.setdefault(round(time + delay, 3), []).append(['Bikini Change Character', target, name])
+
     chart['events'] = [[time, events[time]] for time in sorted(events)]
     chart['format'] = 'psych_v1'
     chart['arrowSkin'] = 'mario_madness/Mario_NOTE_assets'
@@ -454,6 +608,7 @@ def port_characters(info):
         data = read_json('characters/%s.json' % old)
         data['image'] = info['images'][data['image']]
         data['healthicon'] = info['icons'].get(data['healthicon'], data['healthicon'])
+        data.update(info.get('char_fix', {}).get(new, {}))
         write_json(os.path.join(SHARED, 'characters', new + '.json'), data)
     for old, new in info['images'].items():
         for ext in ('.png', '.xml'):
@@ -465,6 +620,29 @@ def port_characters(info):
 def port_files(files):
     for old, new in files.items():
         copy(old, os.path.join(SHARED, *new.split('/')))
+
+
+def crop_atlas(rel):
+    """Recorta lo que sobra a la derecha y abajo de un atlas Sparrow ya copiado (rel: relativo a shared/, sin .png).
+
+    Las coordenadas de los fotogramas no cambian (se corta desde la esquina de arriba a la izquierda), asi que se ve
+    igual y ocupa menos en la grafica. Devuelve (ancho, alto) antes y despues."""
+    import xml.etree.ElementTree as ET
+    from PIL import Image
+    png = os.path.join(SHARED, *rel.split('/')) + '.png'
+    right = bottom = 0
+    for sub in ET.parse(png[:-4] + '.xml').getroot().iter('SubTexture'):
+        if sub.get('rotated') == 'true':
+            return None  # no pasa en estos atlas; con giro habria que cambiar ancho por alto
+        right = max(right, int(float(sub.get('x'))) + int(float(sub.get('width'))))
+        bottom = max(bottom, int(float(sub.get('y'))) + int(float(sub.get('height'))))
+    with Image.open(png) as img:
+        before = img.size
+        if right >= img.width and bottom >= img.height:
+            return before, before
+        cropped = img.crop((0, 0, min(right, img.width), min(bottom, img.height)))
+    cropped.save(png)
+    return before, cropped.size
 
 
 def port_audio(song):
@@ -714,6 +892,10 @@ def main():
         notes, events = port_chart(song, info)
         port_characters(info)
         port_files(info['files'])
+        for rel in info.get('crop_atlases', []):
+            sizes = crop_atlas(rel)
+            if sizes and sizes[0] != sizes[1]:
+                print('  recortado %s: %dx%d -> %dx%d' % ((rel.split('/')[-1],) + sizes[0] + sizes[1]))
         if 'gray_splash' in info:
             port_gray_splash(*info['gray_splash'])
         if 'color_splash' in info:

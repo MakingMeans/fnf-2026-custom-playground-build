@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="peleota.png">
+	<SubTexture name="bobblock10000" x="691" y="1713" width="885" height="1664" frameX="0" frameY="0" frameWidth="1682" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock10001" x="691" y="1713" width="885" height="1664" frameX="0" frameY="0" frameWidth="1682" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock10002" x="1" y="3409" width="926" height="1678" frameX="-4" frameY="-4" frameWidth="1682" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock10003" x="1" y="3409" width="926" height="1678" frameX="-4" frameY="-4" frameWidth="1682" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock10004" x="1" y="3409" width="926" height="1678" frameX="-4" frameY="-4" frameWidth="1682" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock10005" x="1" y="3409" width="926" height="1678" frameX="-4" frameY="-4" frameWidth="1682" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock10006" x="1" y="3409" width="926" height="1678" frameX="-4" frameY="-4" frameWidth="1682" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock20000" x="2412" y="1606" width="885" height="1598" frameX="0" frameY="0" frameWidth="1598" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock20001" x="2412" y="1606" width="885" height="1598" frameX="0" frameY="0" frameWidth="1598" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock20002" x="4124" y="1526" width="926" height="1520" frameX="-4" frameY="-4" frameWidth="1598" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock20003" x="4124" y="1526" width="926" height="1520" frameX="-4" frameY="-4" frameWidth="1598" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock20004" x="4124" y="1526" width="926" height="1520" frameX="-4" frameY="-4" frameWidth="1598" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock20005" x="4124" y="1526" width="926" height="1520" frameX="-4" frameY="-4" frameWidth="1598" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobblock20006" x="4124" y="1526" width="926" height="1520" frameX="-4" frameY="-4" frameWidth="1598" frameHeight="931" rotated="true"/>
+	<SubTexture name="bobdodge0000" x="3035" y="4908" width="874" height="1313" frameX="0" frameY="0" frameWidth="1314" frameHeight="874" rotated="true"/>
+	<SubTexture name="bobdodge0001" x="3035" y="4908" width="874" height="1313" frameX="0" frameY="0" frameWidth="1314" frameHeight="874" rotated="true"/>
+	<SubTexture name="bobdodge0002" x="5632" y="1" width="1307" height="865" frameX="-7" frameY="-2" frameWidth="1314" frameHeight="874"/>
+	<SubTexture name="bobdodge0003" x="5632" y="1" width="1307" height="865" frameX="-7" frameY="-2" frameWidth="1314" frameHeight="874"/>
+	<SubTexture name="bobdodge0004" x="5632" y="1" width="1307" height="865" frameX="-7" frameY="-2" frameWidth="1314" frameHeight="874"/>
+	<SubTexture name="bobdodge0005" x="5632" y="1" width="1307" height="865" frameX="-7" frameY="-2" frameWidth="1314" frameHeight="874"/>
+	<SubTexture name="bobdodge0006" x="5632" y="1" width="1307" height="865" frameX="-7" frameY="-2" frameWidth="1314" frameHeight="874"/>
+	<SubTexture name="bobhit10000" x="5084" y="3741" width="1366" height="789" frameX="-1" frameY="-10" frameWidth="1368" frameHeight="803"/>
+	<SubTexture name="bobhit10001" x="5084" y="3741" width="1366" height="789" frameX="-1" frameY="-10" frameWidth="1368" frameHeight="803"/>
+	<SubTexture name="bobhit10002" x="5510" y="5357" width="1346" height="803" frameX="0" frameY="0" frameWidth="1368" frameHeight="803"/>
+	<SubTexture name="bobhit10003" x="5510" y="5357" width="1346" height="803" frameX="0" frameY="0" frameWidth="1368" frameHeight="803"/>
+	<SubTexture name="bobhit10004" x="5510" y="5357" width="1346" height="803" frameX="0" frameY="0" frameWidth="1368" frameHeight="803"/>
+	<SubTexture name="bobhit10005" x="5510" y="5357" width="1346" height="803" frameX="0" frameY="0" frameWidth="1368" frameHeight="803"/>
+	<SubTexture name="bobhit10006" x="5510" y="5357" width="1346" height="803" frameX="0" frameY="0" frameWidth="1368" frameHeight="803"/>
+	<SubTexture name="bobhit20000" x="3912" y="4754" width="789" height="1458" frameX="-19" frameY="-10" frameWidth="1478" frameHeight="803" rotated="true"/>
+	<SubTexture name="bobhit20001" x="3912" y="4754" width="789" height="1458" frameX="-19" frameY="-10" frameWidth="1478" frameHeight="803" rotated="true"/>
+	<SubTexture name="bobhit20002" x="4704" y="4544" width="803" height="1456" frameX="0" frameY="0" frameWidth="1478" frameHeight="803" rotated="true"/>
+	<SubTexture name="bobhit20003" x="4704" y="4544" width="803" height="1456" frameX="0" frameY="0" frameWidth="1478" frameHeight="803" rotated="true"/>
+	<SubTexture name="bobhit20004" x="4704" y="4544" width="803" height="1456" frameX="0" frameY="0" frameWidth="1478" frameHeight="803" rotated="true"/>
+	<SubTexture name="bobhit20005" x="4704" y="4544" width="803" height="1456" frameX="0" frameY="0" frameWidth="1478" frameHeight="803" rotated="true"/>
+	<SubTexture name="bobhit20006" x="4704" y="4544" width="803" height="1456" frameX="0" frameY="0" frameWidth="1478" frameHeight="803" rotated="true"/>
+	<SubTexture name="bobuppercut0000" x="1" y="5090" width="1514" height="1106" frameX="-18" frameY="0" frameWidth="1533" frameHeight="1106"/>
+	<SubTexture name="bobuppercut0001" x="1518" y="5039" width="1514" height="1106" frameX="-18" frameY="0" frameWidth="1533" frameHeight="1106"/>
+	<SubTexture name="bobuppercut0002" x="5874" y="869" width="1083" height="1433" frameX="0" frameY="-23" frameWidth="1533" frameHeight="1106" rotated="true"/>
+	<SubTexture name="bobuppercut0003" x="5874" y="2305" width="1083" height="1433" frameX="0" frameY="-23" frameWidth="1533" frameHeight="1106" rotated="true"/>
+	<SubTexture name="bobuppercut0004" x="5874" y="2305" width="1083" height="1433" frameX="0" frameY="-23" frameWidth="1533" frameHeight="1106" rotated="true"/>
+	<SubTexture name="bobuppercut0005" x="5874" y="2305" width="1083" height="1433" frameX="0" frameY="-23" frameWidth="1533" frameHeight="1106" rotated="true"/>
+	<SubTexture name="bobuppercut0006" x="5874" y="2305" width="1083" height="1433" frameX="0" frameY="-23" frameWidth="1533" frameHeight="1106" rotated="true"/>
+	<SubTexture name="bobuppercut0007" x="5874" y="2305" width="1083" height="1433" frameX="0" frameY="-23" frameWidth="1533" frameHeight="1106" rotated="true"/>
+	<SubTexture name="bubbleblock10000" x="4833" y="1" width="796" height="1510" frameX="-1" frameY="-2" frameWidth="1512" frameHeight="800" rotated="true"/>
+	<SubTexture name="bubbleblock10001" x="4833" y="1" width="796" height="1510" frameX="-1" frameY="-2" frameWidth="1512" frameHeight="800" rotated="true"/>
+	<SubTexture name="bubbleblock10002" x="4281" y="3049" width="800" height="1492" frameX="0" frameY="0" frameWidth="1512" frameHeight="800" rotated="true"/>
+	<SubTexture name="bubbleblock10003" x="4281" y="3049" width="800" height="1492" frameX="0" frameY="0" frameWidth="1512" frameHeight="800" rotated="true"/>
+	<SubTexture name="bubbleblock10004" x="4281" y="3049" width="800" height="1492" frameX="0" frameY="0" frameWidth="1512" frameHeight="800" rotated="true"/>
+	<SubTexture name="bubbleblock10005" x="4281" y="3049" width="800" height="1492" frameX="0" frameY="0" frameWidth="1512" frameHeight="800" rotated="true"/>
+	<SubTexture name="bubbleblock10006" x="4281" y="3049" width="800" height="1492" frameX="0" frameY="0" frameWidth="1512" frameHeight="800" rotated="true"/>
+	<SubTexture name="bubbleblock20000" x="1989" y="1" width="794" height="1602" frameX="-18" frameY="-2" frameWidth="1621" frameHeight="796" rotated="true"/>
+	<SubTexture name="bubbleblock20001" x="1989" y="1" width="794" height="1602" frameX="-18" frameY="-2" frameWidth="1621" frameHeight="796" rotated="true"/>
+	<SubTexture name="bubbleblock20002" x="2257" y="3304" width="795" height="1601" frameX="0" frameY="0" frameWidth="1621" frameHeight="796" rotated="true"/>
+	<SubTexture name="bubbleblock20003" x="2257" y="3304" width="795" height="1601" frameX="0" frameY="0" frameWidth="1621" frameHeight="796" rotated="true"/>
+	<SubTexture name="bubbleblock20004" x="2257" y="3304" width="795" height="1601" frameX="0" frameY="0" frameWidth="1621" frameHeight="796" rotated="true"/>
+	<SubTexture name="bubbleblock20005" x="2257" y="3304" width="795" height="1601" frameX="0" frameY="0" frameWidth="1621" frameHeight="796" rotated="true"/>
+	<SubTexture name="bubbleblock20006" x="2257" y="3304" width="795" height="1601" frameX="0" frameY="0" frameWidth="1621" frameHeight="796" rotated="true"/>
+	<SubTexture name="bubbledodge0000" x="1" y="1713" width="687" height="1693" frameX="-32" frameY="0" frameWidth="1725" frameHeight="720" rotated="true"/>
+	<SubTexture name="bubbledodge0001" x="1" y="1713" width="687" height="1693" frameX="-32" frameY="0" frameWidth="1725" frameHeight="720" rotated="true"/>
+	<SubTexture name="bubbledodge0002" x="1" y="1" width="716" height="1709" frameX="0" frameY="-4" frameWidth="1725" frameHeight="720" rotated="true"/>
+	<SubTexture name="bubbledodge0003" x="1" y="1" width="716" height="1709" frameX="0" frameY="-4" frameWidth="1725" frameHeight="720" rotated="true"/>
+	<SubTexture name="bubbledodge0004" x="1" y="1" width="716" height="1709" frameX="0" frameY="-4" frameWidth="1725" frameHeight="720" rotated="true"/>
+	<SubTexture name="bubbledodge0005" x="1" y="1" width="716" height="1709" frameX="0" frameY="-4" frameWidth="1725" frameHeight="720" rotated="true"/>
+	<SubTexture name="bubbledodge0006" x="1" y="1" width="716" height="1709" frameX="0" frameY="-4" frameWidth="1725" frameHeight="720" rotated="true"/>
+	<SubTexture name="bubblehit10000" x="4012" y="1" width="818" height="1522" frameX="-4" frameY="-6" frameWidth="1545" frameHeight="825" rotated="true"/>
+	<SubTexture name="bubblehit10001" x="4012" y="1" width="818" height="1522" frameX="-4" frameY="-6" frameWidth="1545" frameHeight="825" rotated="true"/>
+	<SubTexture name="bubblehit10002" x="3300" y="1548" width="821" height="1544" frameX="0" frameY="0" frameWidth="1545" frameHeight="825" rotated="true"/>
+	<SubTexture name="bubblehit10003" x="3300" y="1548" width="821" height="1544" frameX="0" frameY="0" frameWidth="1545" frameHeight="825" rotated="true"/>
+	<SubTexture name="bubblehit10004" x="3300" y="1548" width="821" height="1544" frameX="0" frameY="0" frameWidth="1545" frameHeight="825" rotated="true"/>
+	<SubTexture name="bubblehit10005" x="3300" y="1548" width="821" height="1544" frameX="0" frameY="0" frameWidth="1545" frameHeight="825" rotated="true"/>
+	<SubTexture name="bubblehit10006" x="3300" y="1548" width="821" height="1544" frameX="0" frameY="0" frameWidth="1545" frameHeight="825" rotated="true"/>
+	<SubTexture name="bubblehit20000" x="5053" y="1514" width="818" height="1456" frameX="-4" frameY="-6" frameWidth="1460" frameHeight="825" rotated="true"/>
+	<SubTexture name="bubblehit20001" x="5053" y="1514" width="818" height="1456" frameX="-4" frameY="-6" frameWidth="1460" frameHeight="825" rotated="true"/>
+	<SubTexture name="bubblehit20002" x="5510" y="4533" width="1386" height="821" frameX="0" frameY="0" frameWidth="1460" frameHeight="825"/>
+	<SubTexture name="bubblehit20003" x="5510" y="4533" width="1386" height="821" frameX="0" frameY="0" frameWidth="1460" frameHeight="825"/>
+	<SubTexture name="bubblehit20004" x="5510" y="4533" width="1386" height="821" frameX="0" frameY="0" frameWidth="1460" frameHeight="825"/>
+	<SubTexture name="bubblehit20005" x="5510" y="4533" width="1386" height="821" frameX="0" frameY="0" frameWidth="1460" frameHeight="825"/>
+	<SubTexture name="bubblehit20006" x="5510" y="4533" width="1386" height="821" frameX="0" frameY="0" frameWidth="1460" frameHeight="825"/>
+	<SubTexture name="bubbleuppercut0000" x="930" y="3380" width="1324" height="1656" frameX="0" frameY="0" frameWidth="1657" frameHeight="1324" rotated="true"/>
+	<SubTexture name="bubbleuppercut0001" x="720" y="1" width="1266" height="1656" frameX="0" frameY="-58" frameWidth="1657" frameHeight="1324" rotated="true"/>
+	<SubTexture name="bubbleuppercut0002" x="2786" y="1" width="1223" height="1544" frameX="-92" frameY="-94" frameWidth="1657" frameHeight="1324" rotated="true"/>
+	<SubTexture name="bubbleuppercut0003" x="3055" y="3207" width="1223" height="1544" frameX="-92" frameY="-94" frameWidth="1657" frameHeight="1324" rotated="true"/>
+	<SubTexture name="bubbleuppercut0004" x="3055" y="3207" width="1223" height="1544" frameX="-92" frameY="-94" frameWidth="1657" frameHeight="1324" rotated="true"/>
+	<SubTexture name="bubbleuppercut0005" x="3055" y="3207" width="1223" height="1544" frameX="-92" frameY="-94" frameWidth="1657" frameHeight="1324" rotated="true"/>
+	<SubTexture name="bubbleuppercut0006" x="3055" y="3207" width="1223" height="1544" frameX="-92" frameY="-94" frameWidth="1657" frameHeight="1324" rotated="true"/>
+	<SubTexture name="rest0000" x="1579" y="1660" width="830" height="1641" frameX="0" frameY="0" frameWidth="1641" frameHeight="830" rotated="true"/>
+	<SubTexture name="rest0001" x="1579" y="1660" width="830" height="1641" frameX="0" frameY="0" frameWidth="1641" frameHeight="830" rotated="true"/>
+	<SubTexture name="rest0002" x="1579" y="1660" width="830" height="1641" frameX="0" frameY="0" frameWidth="1641" frameHeight="830" rotated="true"/>
+	<SubTexture name="rest0003" x="1579" y="1660" width="830" height="1641" frameX="0" frameY="0" frameWidth="1641" frameHeight="830" rotated="true"/>
+	<SubTexture name="rest0004" x="1579" y="1660" width="830" height="1641" frameX="0" frameY="0" frameWidth="1641" frameHeight="830" rotated="true"/>
+	<SubTexture name="rest0005" x="1579" y="1660" width="830" height="1641" frameX="0" frameY="0" frameWidth="1641" frameHeight="830" rotated="true"/>
+	<SubTexture name="rest0006" x="1579" y="1660" width="830" height="1641" frameX="0" frameY="0" frameWidth="1641" frameHeight="830" rotated="true"/>
+</TextureAtlas>

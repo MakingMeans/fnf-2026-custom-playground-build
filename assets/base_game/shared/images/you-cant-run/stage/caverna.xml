@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Funkin Packer v0.1.3 https://neeeoo.github.io/funkin-packer/
+-->
+<TextureAtlas imagePath="caverna.png" width="1030" height="670">
+	<SubTexture name="caverna_gif0000.png" x="0" y="0" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0001.png" x="0" y="0" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0002.png" x="0" y="0" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0003.png" x="0" y="0" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0004.png" x="0" y="82" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0005.png" x="0" y="82" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0006.png" x="0" y="82" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0007.png" x="0" y="82" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0008.png" x="0" y="164" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0009.png" x="0" y="164" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0010.png" x="0" y="164" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0011.png" x="0" y="164" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0012.png" x="0" y="246" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0013.png" x="0" y="246" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0014.png" x="0" y="246" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0015.png" x="0" y="246" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0016.png" x="0" y="328" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0017.png" x="0" y="328" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0018.png" x="0" y="328" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0019.png" x="0" y="328" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0020.png" x="0" y="82" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0021.png" x="0" y="82" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0022.png" x="0" y="82" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0023.png" x="0" y="82" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0024.png" x="0" y="410" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0025.png" x="0" y="410" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0026.png" x="0" y="410" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0027.png" x="0" y="410" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0028.png" x="0" y="492" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0029.png" x="0" y="492" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0030.png" x="0" y="492" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0031.png" x="0" y="492" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0032.png" x="0" y="574" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0033.png" x="0" y="574" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0034.png" x="0" y="574" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0035.png" x="0" y="574" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0036.png" x="0" y="656" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0037.png" x="0" y="656" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0038.png" x="0" y="656" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0039.png" x="0" y="656" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0040.png" x="0" y="738" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0041.png" x="0" y="738" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0042.png" x="0" y="738" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0043.png" x="0" y="738" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0044.png" x="0" y="820" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0045.png" x="0" y="820" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0046.png" x="0" y="820" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0047.png" x="0" y="820" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0048.png" x="0" y="902" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0049.png" x="0" y="902" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0050.png" x="0" y="902" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0051.png" x="0" y="902" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0052.png" x="0" y="984" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0053.png" x="0" y="984" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0054.png" x="0" y="984" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0055.png" x="0" y="984" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0056.png" x="0" y="1066" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0057.png" x="0" y="1066" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0058.png" x="0" y="1066" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0059.png" x="0" y="1066" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0060.png" x="0" y="1148" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0061.png" x="0" y="1148" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0062.png" x="0" y="1148" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+	<SubTexture name="caverna_gif0063.png" x="0" y="1148" width="512" height="80" frameX="-0" frameY="-0" frameWidth="512" frameHeight="80"/>
+</TextureAtlas>

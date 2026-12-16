@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Perlita_idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-49.25,
+				-65.12
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Perlita_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				85.75,
+				-235.12
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Perlita_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				585.75,
+				-90.12
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Perlita_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				130.75,
+				-110.12
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Perlita_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				160.75,
+				464.88
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/paracetamol/perlita",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-perlita",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"camera_position": [
+		346.5,
+		175.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.25,
+	"vocals_file": ""
+}

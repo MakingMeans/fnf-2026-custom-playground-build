@@ -30,6 +30,12 @@ en `git log`. Fechas en dd/mm/aaaa.
 | Fecha | Commit | Cambio |
 |---|---|---|
 | 17-18/11/2026 | `c8e2a65` | 13 canciones de cinco mods (Sonic.EXE, Mario's Madness, Hakurei, Gorefield, Dustin'), castillos SMW con número, BF encima de nodos; correcciones tras la primera prueba |
+| 15/12/2026 | | Ourple Guy en `fp_ourple` (`ourple.py`, `OurpleStage`): Lore, Midnight, Dismantle, Terminated y Bite, con HUD y flechas pixel rehechos, personajes `ourple-*` y el ratón de Bite (puertas y luces) |
+| 15/12/2026 | | Bikini Horrors en `fp_bikini_horrors` (`bikini_horrors.py`, `BikiniStage`, `BikiniHUD`, `BikiniPauseSubState`): Powerscaling, Paracetamol, Rempalago (6 teclas de verdad desde el paso 1841, sección "6 KEYS" en Controles), Trick or Trouble (semáforo con ESPACIO, notas trampa) y SteamUnlocked (batalla de Isaac, 5 corazones) |
+| 15/12/2026 | | Memoria de la tercera tanda: personajes cargados en otro hilo antes de salir (`LazyCharacters`), escenarios por partes, `Paths.forceGPUCaching` en Bikini Horrors; `run_songtest.ps1` mide el pico de memoria; `Note.hx` ya no recarga el splash con `splashSkin: ""` |
+| 15/12/2026 | | Cat Patella en `fp_gorefield` (`CatPatellaStage`); Dictator (`SecretStage`, notas de bala) y Demise (`DemiseStage`, subterráneo y cinemática cargados por partes) en `fp_mario_madness`; subtítulos de Mario's Madness en `MarioStage` |
+| 15/12/2026 | | `docs/CANCIONES.md` pasa a registro de canciones: estado de revisión (anotada, programada, revisada, lista), duración, dificultad calculada del chart, mecánicas y mundo (ninguna en el mapa) |
+| 15/12/2026 | | Sonic.exe (extras): You Can't Run (parte pixel, Phantom Note), Fight or Flight (barra de miedo) y Fatality (escritorio y ventanas de error dentro del juego, sin mover la ventana) en `fp_sonic_exe` (`sonic_exe_extras.py`) |
 
 ## Diciembre
 

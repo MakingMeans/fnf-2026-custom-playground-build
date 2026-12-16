@@ -1,0 +1,46 @@
+{
+	"animations": [
+		{
+			"anim": "deathConfirm",
+			"name": "daccept",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-495.0,
+				366.0
+			]
+		},
+		{
+			"anim": "firstDeath",
+			"name": "death",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/powerscaling/bubblemandeathanim",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-bubbleman",
+	"flip_x": true,
+	"healthbar_colors": [
+		43,
+		111,
+		224
+	],
+	"camera_position": [
+		680.5,
+		232.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

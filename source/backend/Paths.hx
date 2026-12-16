@@ -226,6 +226,17 @@ class Paths
 		return sound(key + FlxG.random.int(min, max), modsAllowed);
 
 	public static var currentTrackedAssets:Map<String, FlxGraphic> = [];
+
+	/**
+	 * Sube las imagenes a la grafica y suelta su copia en memoria aunque "GPU Caching" este apagado (15/12/2026). Lo
+	 * encienden los escenarios con muchas imagenes grandes (Bikini Horrors) mientras existen: con la opcion apagada, cada
+	 * imagen ocupaba dos veces (la copia del juego y la textura).
+	 */
+	public static var forceGPUCaching:Bool = false;
+
+	public static inline function gpuCaching():Bool
+		return ClientPrefs.data.cacheOnGPU || forceGPUCaching;
+
 	static public function image(key:String, ?parentFolder:String = null, ?allowGPU:Bool = true):FlxGraphic
 	{
 		key = Language.getFileTranslation('images/$key') + '.png';
@@ -258,7 +269,7 @@ class Paths
 			}
 		}
 
-		if (allowGPU && ClientPrefs.data.cacheOnGPU && bitmap.image != null)
+		if (allowGPU && gpuCaching() && bitmap.image != null)
 		{
 			bitmap.lock();
 			if (bitmap.__texture == null)

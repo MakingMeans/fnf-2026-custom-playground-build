@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="columnaDer.png">
+	<SubTexture name="columna der0000" x="7" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0001" x="182" y="7" width="185" height="1456"/>
+	<SubTexture name="columna der0002" x="374" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0003" x="549" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0004" x="549" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0005" x="724" y="7" width="176" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0006" x="907" y="7" width="177" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0007" x="1091" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0008" x="1266" y="7" width="169" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0009" x="7" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0010" x="1442" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0011" x="1617" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0012" x="1792" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0013" x="1967" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0014" x="2142" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0015" x="7" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0016" x="182" y="7" width="185" height="1456"/>
+	<SubTexture name="columna der0017" x="374" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0018" x="549" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+	<SubTexture name="columna der0019" x="549" y="7" width="168" height="1456" frameX="0" frameY="0" frameWidth="185" frameHeight="1456"/>
+</TextureAtlas>

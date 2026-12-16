@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TextureAtlas imagePath="spritesheet.png">
+	<SubTexture name="dance0000" x="0" y="424" width="287" height="134" frameX="-335" frameY="-133" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0001" x="0" y="424" width="287" height="134" frameX="-335" frameY="-133" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0002" x="0" y="284" width="290" height="138" frameX="-332" frameY="-130" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0003" x="0" y="284" width="290" height="138" frameX="-332" frameY="-130" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0004" x="0" y="142" width="293" height="140" frameX="-331" frameY="-127" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0005" x="0" y="142" width="293" height="140" frameX="-331" frameY="-127" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0006" x="296" y="0" width="140" height="293" frameX="-331" frameY="-127" frameWidth="792" frameHeight="495" />
+	<SubTexture name="dance0007" x="296" y="0" width="140" height="293" frameX="-331" frameY="-127" frameWidth="792" frameHeight="495" />
+	<SubTexture name="dance0008" x="0" y="0" width="294" height="140" frameX="-331" frameY="-126" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0009" x="0" y="0" width="294" height="140" frameX="-331" frameY="-126" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0010" x="0" y="0" width="294" height="140" frameX="-331" frameY="-126" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0011" x="0" y="0" width="294" height="140" frameX="-331" frameY="-126" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0012" x="0" y="0" width="294" height="140" frameX="-331" frameY="-126" frameWidth="792" frameHeight="495" rotated="true" />
+	<SubTexture name="dance0013" x="0" y="0" width="294" height="140" frameX="-331" frameY="-126" frameWidth="792" frameHeight="495" rotated="true" />
+</TextureAtlas>

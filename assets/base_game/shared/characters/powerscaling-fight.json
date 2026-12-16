@@ -1,0 +1,222 @@
+{
+	"animations": [
+		{
+			"anim": "bobDODGE",
+			"name": "bobdodge",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-55.0
+			]
+		},
+		{
+			"anim": "bobHOOK",
+			"name": "bobuppercut",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-290.0,
+				275.0
+			]
+		},
+		{
+			"anim": "bubbleDODGE",
+			"name": "bubbledodge",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				40.0,
+				-149.0
+			]
+		},
+		{
+			"anim": "bubbleHOOK",
+			"name": "bubbleuppercut",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				142.0,
+				437.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "rest",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "bubbledodge",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				40.0,
+				-149.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "bobdodge",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-55.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "bobdodge",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-55.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "bubblehit1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				23.0,
+				-9.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "bubblehit2",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				16.0,
+				-8.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "bobblock2",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				162.0,
+				-47.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss-alt",
+			"name": "bobblock1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				167.0,
+				-47.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "bubbleblock2",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-228.0,
+				-47.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "bubbleblock1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-329.2,
+				-44.2
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "bobhit2",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-253.0,
+				-35.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss-alt",
+			"name": "bobhit1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-356.0,
+				-40.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "bubbleuppercut",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				142.0,
+				437.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "bobuppercut",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-290.0,
+				275.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/powerscaling/peleota",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-bubbleman",
+	"flip_x": true,
+	"healthbar_colors": [
+		43,
+		111,
+		224
+	],
+	"camera_position": [
+		741.0,
+		65.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

@@ -17,6 +17,24 @@
 				85,
 				170
 			]
+		],
+		[
+			"Dictator",
+			"dictator-mario",
+			[
+				57,
+				88,
+				127
+			]
+		],
+		[
+			"Demise",
+			"demise-mx",
+			[
+				120,
+				16,
+				8
+			]
 		]
 	],
 	"weekCharacters": [

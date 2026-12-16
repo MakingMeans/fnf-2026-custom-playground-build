@@ -1,0 +1,1168 @@
+package states.stages;
+
+import objects.Character;
+import objects.Note;
+import objects.StrumNote;
+import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
+import states.stages.DustinStage.DustinZoomSprite;
+import states.stages.objects.BikiniHUD;
+import states.stages.objects.DustinHUD.DustinLyrics;
+import states.stages.objects.ExtraSingers;
+import states.stages.objects.ExtraSingers.ExtraSinger;
+import states.stages.objects.ExtraSingers.ExtraSingerNote;
+import states.stages.objects.LazyCharacters;
+import substates.BikiniPauseSubState;
+import substates.GameOverCustom;
+import substates.GameOverSubstate;
+#if VIDEOS_ALLOWED
+import hxvlc.flixel.FlxVideoSprite;
+#end
+
+/**
+ * Base de las canciones de Bikini Horrors (mod de Codename Engine, carpeta sponge; 15/12/2026). Hereda la camara y los
+ * eventos de Codename de CodenameStage y anade lo que el mod hacia en sus scripts globales. Las canciones heredan de
+ * aqui (PowerscalingStage, ParacetamolStage, RempalagoStage; despues Trick or Trouble y SteamUnlocked).
+ *
+ * Configuracion: data/<cancion>/bikini.json (lo escribe tools/ports/bikini_horrors.py): titulo de la ventana,
+ * descripcion de la pausa, zoom del escenario, transparencia de los huecos, eventos usados, videos, texturas recortadas
+ * o reducidas, game over, strumlines que cantan sin ser jugador ni rival ("extraLines"), camx/camy de cada personaje y
+ * personajes con "holdNoteAnim".
+ *
+ * Lo que hace (por script del mod):
+ *  - songs/PlayScripts.hx: HUD (BikiniHUD: textos KrabbyPatty, calificaciones que encogen); la camara se asoma 15 px
+ *    hacia la flecha que canta el personaje enfocado y se inclina (0,3 grados a izquierda/derecha, la mitad arriba/
+ *    abajo) con un lerp de 1/10 por fotograma; "Stop Play Tweens" lo para. Flechas y notas a 0.7 (Note.swagWidth 112,
+ *    lo de Psych) con la piel images/bikini/notes/default y sin tinte.
+ *  - songs/holdNoteAnim.hx: los personajes con holdNoteAnim="true" no repiten la animacion en cada trozo de nota larga.
+ *  - data/events/: Bloom/Contrast/Saturation Effect (shaders bikini-bloom y bikini-saturation en camGame y camHUD, solo si
+ *    la cancion usa el evento), Screen Vignette (la imagen vignette en negro sobre camHUD, no un shader), Screen
+ *    Coverer, Cinematic Bars (ojo: en el mod "camHUD" las pone en camGame y al reves), Change HUD Alpha (barra, iconos,
+ *    textos y flechas), Lyrics (KrabbyPatty a 34, 50 px mas abajo), VideoSprite (videos precargados, ajustados a la
+ *    pantalla, en una camara bajo el HUD), Set Default Cam Zoom (camGame o camHUD), CameraSpeed (followLerp de
+ *    Codename), Change Character (tambien de strumlines que no son ni jugador ni rival), Stop Play Tweens y HScript Call
+ *    (funciones del script de la cancion: `scriptCall`).
+ *  - data/states/pauseMenu.hx: BikiniPauseSubState. data/scripts/customGameOver.hx: el game over normal de Codename con
+ *    el personaje "gameOverChar" del jugador y la musica y sonidos del mod; con customGameOver en meta.json, un video a
+ *    pantalla completa que al acabar reintenta (BikiniVideoGameOver).
+ *  - songs/<cancion>/scripts/events.hx: el titulo de la ventana ("windowTitle"); al salir de la cancion vuelve el del juego.
+ * Sin cuenta atras: sale el rotulo de la cancion (data/<cancion>/songcard.json).
+ *
+ * Ojo: nada de campos con valor inicial (create() se llama desde el constructor de BaseStage). Las subclases llaman a
+ * super.create() / super.createPost().
+ */
+@:access(states.PlayState)
+@:access(flixel.FlxCamera)
+class BikiniStage extends CodenameStage
+{
+	/** camGame.followLerp de Codename por defecto: "CameraSpeed" lo cambia (Psych: 0.04 * cameraSpeed). */
+	static inline final CODENAME_FOLLOW:Float = 0.04;
+	/** Titulo de la ventana antes de la cancion: vuelve al salir. */
+	static var savedTitle:String = null;
+
+	var config:Dynamic;
+	var textures:Map<String, Dynamic>;
+	var hud:BikiniHUD;
+	var videoCam:FlxCamera;
+	var lyrics:DustinLyrics;
+	var singers:ExtraSingers;
+	var linePool:Map<Int, Map<String, Character>>;
+	var lineSlots:Map<Int, FlxPoint>;
+	/** Strumlines cuyo personaje es la GF de Psych (siguen a la GF nueva tras su "Change Character"). */
+	var gfLines:Array<Int>;
+	/** bf, dad y gf antes del ultimo "Change Character" (el nuevo se pone donde estaba el viejo). */
+	var prevChars:Map<String, Character>;
+	/** "Bikini Change Character" (personajes sin precargar, ver objects/LazyCharacters); null si no hay. */
+	var lazyChars:LazyCharacters;
+	/** cameraPosition de cada personaje sin el cameraOffset de Codename (camOffsetBase). */
+	var camBases:Map<Character, Array<Float>>;
+	var holdChars:Array<String>;
+
+	// --- camara (onCameraMove y postUpdate de PlayScripts.hx)
+	var camMoveOffset:Float;
+	var camAngleOffset:Float;
+	var tilt:Float;
+	var stopPlayTweens:Bool;
+	/** Si no es null, el giro de la camara parte de este angulo en cada fotograma (escenarios que fijan camGame.angle). */
+	var angleBase:Null<Float>;
+	/** camZooming de Codename: los "bops" y el lerp del zoom empiezan con la primera nota. */
+	var zooming:Bool;
+	/** defaultHudZoom de Codename ("Set Default Cam Zoom" en camHUD). */
+	var hudZoom:Float;
+	/** Ultimo paso que ha visto songStep (Psych se salta pasos si un fotograma tarda mas que un paso). */
+	var lastStep:Int;
+
+	// --- efectos de pantalla
+	var bloom:ErrorHandledRuntimeShader;
+	var contrast:ErrorHandledRuntimeShader;
+	var saturation:ErrorHandledRuntimeShader;
+	/** Shaders del escenario (van antes que los de los eventos). */
+	var stageGameShaders:Array<ErrorHandledRuntimeShader>;
+	var stageHudShaders:Array<ErrorHandledRuntimeShader>;
+	/** Shaders que el script de la cancion pone en camGame a mitad (van despues de los de los eventos). */
+	var lateGameShaders:Array<ErrorHandledRuntimeShader>;
+	var fxValues:Map<String, Float>;
+	var fxTweens:Map<String, FlxTween>;
+	var vignetteSpr:FlxSprite;
+	var vignetteTween:FlxTween;
+	var coverers:Map<String, FlxSprite>;
+	var covererTweens:Map<String, FlxTween>;
+	static inline final COVERER:String = 'cover';
+	/** Camara en la que esta ahora el Screen Coverer. */
+	var covererCam:String = 'camHUD';
+	var bars:Array<FlxSprite>;
+	var barsCam:FlxCamera;
+	var barsSize:Float;
+	var barsTween:FlxTween;
+
+	#if VIDEOS_ALLOWED
+	var videos:Map<String, FlxVideoSprite>;
+	var curVideo:FlxVideoSprite;
+	var videoPlaying:Bool;
+	#end
+
+	override function create()
+	{
+		super.create();
+		// las imagenes de estas canciones, solo en la grafica (sin la copia en memoria): ver Paths.forceGPUCaching
+		Paths.forceGPUCaching = true;
+		config = loadConfig(songName);
+		textures = new Map();
+		var t:Dynamic = config.textures;
+		if (t != null) for (key in Reflect.fields(t)) textures.set(key, Reflect.field(t, key));
+		stageZoom = CodenameStage.num(config.stageZoom, 1.05);
+		var hold:Array<Dynamic> = config.holdNoteAnim;
+		holdChars = hold != null ? [for (c in hold) Std.string(c)] : [];
+		linePool = new Map();
+		lineSlots = new Map();
+		gfLines = [];
+		camBases = new Map();
+		camMoveOffset = 15;
+		camAngleOffset = 0.3;
+		tilt = 0;
+		stopPlayTweens = false;
+		angleBase = null;
+		zooming = false;
+		hudZoom = 1;
+		lastStep = -1;
+		fxValues = ['bloom' => 1.0, 'contrast' => 1.0, 'saturation' => 1.0];
+		fxTweens = new Map();
+		coverers = new Map();
+		covererTweens = new Map();
+		barsSize = 0;
+		stageGameShaders = [];
+		stageHudShaders = [];
+		lateGameShaders = [];
+		#if VIDEOS_ALLOWED
+		videoPlaying = false;
+		#end
+	}
+
+	/** data/<cancion>/bikini.json (vacio si no existe). */
+	public static function loadConfig(song:String):Dynamic
+	{
+		var path:String = 'data/$song/bikini.json';
+		if (!Paths.fileExists(path, TEXT)) return {};
+		return haxe.Json.parse(Paths.getTextFromFile(path));
+	}
+
+	// ------------------------------------------------------------------ sprites del escenario
+	/**
+	 * Sprite como los del XML de Codename: en (x, y), escala sin updateHitbox (crece desde su centro), scroll, zoomFactor
+	 * y animaciones de un atlas (`anims` = [[nombre, prefijo, fps, bucle]]). Si la imagen esta recortada o reducida
+	 * (bikini.json "textures"), ver setFitScale.
+	 */
+	function stageSprite(key:String, x:Float, y:Float, scale:Float = 1, scrollX:Float = 1, scrollY:Float = 1,
+			?anims:Array<Array<Dynamic>>, zoomFactor:Float = 1):FlxSprite
+	{
+		var spr:FlxSprite;
+		if (zoomFactor != 1)
+		{
+			var zs:DustinZoomSprite = new DustinZoomSprite(x, y);
+			zs.zoomFactor = zoomFactor;
+			spr = zs;
+		}
+		else spr = new FlxSprite(x, y);
+		if (anims != null)
+		{
+			spr.frames = Paths.getSparrowAtlas(key);
+			for (a in anims) spr.animation.addByPrefix(a[0], a[1], a[2], a[3]);
+			if (anims.length > 0) spr.animation.play(anims[0][0]);
+		}
+		else spr.loadGraphic(Paths.image(key));
+		spr.scrollFactor.set(scrollX, scrollY);
+		spr.antialiasing = ClientPrefs.data.antialiasing;
+		setFitScale(spr, key, scale);
+		return spr;
+	}
+
+	/**
+	 * Pone la escala del mod a un sprite cuya imagen bikini_horrors.py recorto (al rectangulo con algo dibujado) o redujo
+	 * (factor f por eje): escala / f, y origen y desplazamiento para que cada pixel caiga donde caia en la original
+	 * (origen = centro de la original en la imagen nueva; offset = origen - mitad de la original). width/height quedan los
+	 * de la original sin escalar, como en Codename sin updateHitbox (los usa screenCenter). Sin recorte ni reduccion,
+	 * solo la escala.
+	 */
+	function setFitScale(spr:FlxSprite, key:String, scale:Float)
+	{
+		var t:Dynamic = textures.get(key);
+		if (t == null)
+		{
+			spr.scale.set(scale, scale);
+			return;
+		}
+		var f:Array<Dynamic> = t.f;
+		var fx:Float = CodenameStage.num(f[0], 1);
+		var fy:Float = CodenameStage.num(f[1], fx);
+		var size:Array<Dynamic> = t.size;
+		var w:Float = size != null ? CodenameStage.num(size[0]) : spr.frameWidth / fx;
+		var h:Float = size != null ? CodenameStage.num(size[1]) : spr.frameHeight / fy;
+		var crop:Array<Dynamic> = t.crop;
+		var cx:Float = crop != null ? CodenameStage.num(crop[0]) : 0;
+		var cy:Float = crop != null ? CodenameStage.num(crop[1]) : 0;
+		var ox:Float = (w / 2 - cx) * fx;
+		var oy:Float = (h / 2 - cy) * fy;
+		spr.origin.set(ox, oy);
+		spr.offset.set(ox - w / 2, oy - h / 2);
+		spr.scale.set(scale / fx, scale / fy);
+		spr.width = w;
+		spr.height = h;
+	}
+
+	/** <box> del XML de Codename: rectangulo de un color (makeSolid: 1x1 escalado y con updateHitbox). */
+	function stageBox(color:FlxColor, w:Float, h:Float, scroll:Float = 1, zoomFactor:Float = 1):FlxSprite
+	{
+		var spr:FlxSprite;
+		if (zoomFactor != 1)
+		{
+			var zs:DustinZoomSprite = new DustinZoomSprite();
+			zs.zoomFactor = zoomFactor;
+			spr = zs;
+		}
+		else spr = new FlxSprite();
+		spr.makeGraphic(1, 1, FlxColor.WHITE);
+		spr.color = color;
+		spr.scale.set(w, h);
+		spr.updateHitbox();
+		spr.scrollFactor.set(scroll, scroll);
+		return spr;
+	}
+
+	/** x/y de Codename de un personaje: su sitio en el escenario, sin el x/y de su XML (que Psych suma a la posicion). */
+	inline function cnX(char:Character):Float
+		return char.x - char.positionArray[0];
+
+	inline function cnY(char:Character):Float
+		return char.y - char.positionArray[1];
+
+	function setCnPos(char:Character, x:Float, y:Float)
+	{
+		if (char != null) char.setPosition(x + char.positionArray[0], y + char.positionArray[1]);
+	}
+
+	/** Sitio de un personaje con <char name> en el XML del escenario (bikini.json "poses"), o null. */
+	function poseOf(name:String):Array<Float>
+	{
+		var poses:Dynamic = config.poses;
+		var pose:Array<Dynamic> = poses != null ? Reflect.field(poses, name) : null;
+		return pose != null ? [CodenameStage.num(pose[0]), CodenameStage.num(pose[1])] : null;
+	}
+
+	/**
+	 * `char.scale.set(s, s); char.updateHitbox();` del mod: la escala de Codename (bikini.json "cnScales": la del XML
+	 * por la del hueco o la pose) a la de Psych, que lleva dentro la reduccion de la textura.
+	 */
+	function setCnScale(char:Character, s:Float)
+	{
+		if (char == null) return;
+		var scales:Dynamic = config.cnScales;
+		var base:Null<Float> = scales != null ? Reflect.field(scales, char.curCharacter) : null;
+		var k:Float = char.jsonScale / (base != null && base != 0 ? base : 1);
+		char.scale.set(s * k, s * k);
+		char.updateHitbox();
+	}
+
+	/**
+	 * cameraOffset de Codename de un personaje: Psych lo lleva dentro de cameraPosition (con el centro del personaje).
+	 * La base (cameraPosition sin el cameraOffset del mod, de bikini.json "camOffsets") se apunta la primera vez.
+	 */
+	function camOffsetBase(char:Character):Array<Float>
+	{
+		var base:Array<Float> = camBases.get(char);
+		if (base != null) return base;
+		var offsets:Dynamic = config.camOffsets;
+		var off:Array<Dynamic> = offsets != null ? Reflect.field(offsets, char.curCharacter) : null;
+		var ox:Float = off != null ? CodenameStage.num(off[0]) : 0;
+		var oy:Float = off != null ? CodenameStage.num(off[1]) : 0;
+		base = [char.cameraPosition[0] - ox, char.cameraPosition[1] - oy];
+		camBases.set(char, base);
+		return base;
+	}
+
+	/** `char.cameraOffset.x += dx` del mod. */
+	function addCamOffset(char:Character, dx:Float, dy:Float)
+	{
+		if (char == null) return;
+		camOffsetBase(char);
+		char.cameraPosition[0] += dx;
+		char.cameraPosition[1] += dy;
+	}
+
+	/** `char.cameraOffset.x = x` del mod (null: ese eje no cambia). */
+	function setCamOffset(char:Character, ?x:Float, ?y:Float)
+	{
+		if (char == null) return;
+		var base:Array<Float> = camOffsetBase(char);
+		if (x != null) char.cameraPosition[0] = base[0] + x;
+		if (y != null) char.cameraPosition[1] = base[1] + y;
+	}
+
+	// ------------------------------------------------------------------ creacion
+	override function createPost()
+	{
+		super.createPost();
+		play.camZooming = false;
+		createCameras();
+		setupNotes();
+		hud = new BikiniHUD(play);
+		lyrics = new DustinLyrics(camHUD);
+		lyrics.font = 'bikini-krabbypatty';
+		lyrics.size = 34;
+		lyrics.yOffset = 50;
+		lyrics.borderSize = 2;
+		setupShaders();
+		setupVignette();
+		setupExtraLines();
+		preloadVideos();
+		var description:String = config.description != null ? Std.string(config.description) : null;
+		play.pauseMenuFactory = function() return new BikiniPauseSubState(description);
+		setupGameOver();
+		applySlotAlpha();
+		prevChars = ['bf' => boyfriend, 'dad' => dad, 'gf' => gf];
+		lazyChars = LazyCharacters.create(play);
+		setWindowTitle(config.windowTitle);
+		updateCamera();
+		camGame.snapToTarget();
+	}
+
+	/** Camaras propias de la cancion que van justo encima de camGame (Powerscaling: las vinetas). */
+	function extraGameCameras():Array<FlxCamera>
+		return [];
+
+	function createCameras()
+	{
+		// orden: camGame, [las de la cancion], videoCam (los videos van debajo del HUD), camHUD, camOther
+		videoCam = new FlxCamera();
+		videoCam.bgColor = FlxColor.TRANSPARENT;
+		FlxG.cameras.remove(camHUD, false);
+		FlxG.cameras.remove(camOther, false);
+		for (cam in extraGameCameras()) FlxG.cameras.add(cam, false);
+		FlxG.cameras.add(videoCam, false);
+		FlxG.cameras.add(camHUD, false);
+		FlxG.cameras.add(camOther, false);
+	}
+
+	/** Las flechas del mod ya traen su color: sin el tinte de Psych (los chispazos si se tintan). */
+	function setupNotes()
+	{
+		for (group in [play.playerStrums, play.opponentStrums])
+			for (strum in group.members)
+			{
+				strum.useRGBShader = false;
+				if (strum.rgbShader != null) strum.rgbShader.enabled = false;
+			}
+		for (note in play.unspawnNotes)
+			if (note.rgbShader != null) note.rgbShader.enabled = false;
+	}
+
+	/** Transparencia de los huecos del escenario (<gf alpha="0"/>): Codename la ponia en el personaje. */
+	function applySlotAlpha()
+	{
+		var slots:Dynamic = config.slots;
+		if (slots == null) return;
+		var chars:Map<String, Character> = ['boyfriend' => boyfriend, 'dad' => dad, 'girlfriend' => gf];
+		for (key => char in chars)
+		{
+			var s:Dynamic = Reflect.field(slots, key);
+			if (s != null && char != null) char.alpha = CodenameStage.num(s.alpha, 1);
+		}
+	}
+
+	function setWindowTitle(title:Dynamic)
+	{
+		if (title == null) return;
+		var window = lime.app.Application.current.window;
+		if (savedTitle == null) savedTitle = window.title;
+		window.title = Std.string(title);
+	}
+
+	function hasEvent(name:String):Bool
+	{
+		var events:Array<Dynamic> = config.events;
+		return events != null && events.contains(name);
+	}
+
+	// ------------------------------------------------------------------ game over
+	function setupGameOver()
+	{
+		GameOverSubstate.deathSoundName = 'bikini/gameOverSFX';
+		GameOverSubstate.loopSoundName = 'bikini/gameOver';
+		GameOverSubstate.endSoundName = 'bikini/gameOverEnd';
+		var go:Dynamic = config.gameOver;
+		#if VIDEOS_ALLOWED
+		if (go != null && go.video != null)
+		{
+			GameOverSubstate.deathSoundName = GameOverSubstate.loopSoundName = GameOverSubstate.endSoundName = '';
+			GameOverSubstate.custom = new BikiniVideoGameOver(Std.string(go.video));
+		}
+		#end
+		updateGameOverChar();
+	}
+
+	/** gameOverChar del jugador de ahora (bf-dead si no tiene; con video, el mismo jugador: no se ve). */
+	function updateGameOverChar()
+	{
+		if (GameOverSubstate.custom != null && Std.isOfType(GameOverSubstate.custom, BikiniVideoGameOver))
+		{
+			GameOverSubstate.characterName = boyfriend.curCharacter;
+			return;
+		}
+		var go:Dynamic = config.gameOver;
+		var chars:Dynamic = go != null ? go.chars : null;
+		var name:Dynamic = chars != null ? Reflect.field(chars, boyfriend.curCharacter) : null;
+		GameOverSubstate.characterName = name != null ? Std.string(name) : 'bf-dead';
+	}
+
+	// ------------------------------------------------------------------ shaders y efectos de pantalla
+	/** Shaders del escenario en camGame / camHUD (van antes que los de los eventos). Las subclases los rellenan aqui. */
+	function buildStageShaders() {}
+
+	function setupShaders()
+	{
+		buildStageShaders();
+		// los scripts de evento solo se cargaban si la cancion usaba el evento
+		if (hasEvent('Bloom Effect'))
+		{
+			bloom = makeShader('bikini-bloom', ['size' => 0.0, 'brightness' => 1.0, 'directions' => 8.0]);
+			if (bloom != null) bloom.setInt('quality', 4);
+		}
+		if (hasEvent('Contrast Effect')) contrast = makeShader('bikini-saturation', ['sat' => 1.0, 'contrast' => 1.0]);
+		if (hasEvent('Saturation Effect')) saturation = makeShader('bikini-saturation', ['sat' => 1.0, 'contrast' => 1.0]);
+		refreshFilters();
+	}
+
+	/** Filtros de las camaras: los del escenario y despues los de los eventos, por orden de aparicion en el chart. */
+	function refreshFilters()
+	{
+		var events:Array<ErrorHandledRuntimeShader> = [];
+		var order:Array<Dynamic> = config.events != null ? config.events : [];
+		for (name in order)
+			switch (Std.string(name))
+			{
+				case 'Bloom Effect': events.push(bloom);
+				case 'Contrast Effect': events.push(contrast);
+				case 'Saturation Effect': events.push(saturation);
+			}
+		setCameraShaders(camGame, stageGameShaders.concat(events).concat(lateGameShaders));
+		setCameraShaders(camHUD, stageHudShaders.concat(events));
+	}
+
+	function setFx(key:String, value:Float)
+	{
+		fxValues.set(key, value);
+		switch (key)
+		{
+			case 'bloom':
+				if (bloom == null) return;
+				bloom.setFloat('size', Math.max(value - 1, 0) * 4.5);
+				bloom.setFloat('brightness', Math.max(value, 1));
+			case 'contrast': if (contrast != null) contrast.setFloat('contrast', value);
+			case 'saturation': if (saturation != null) saturation.setFloat('sat', value);
+		}
+	}
+
+	/** Valor fijo o tween en N pasos desde el actual (Bloom/Contrast/Saturation Effect). */
+	function fxEvent(key:String, tween:Bool, value:Float, steps:Dynamic, ease:Dynamic, type:Dynamic)
+	{
+		var running:FlxTween = fxTweens.get(key);
+		if (running != null) running.cancel();
+		if (!tween)
+		{
+			setFx(key, value);
+			return;
+		}
+		fxTweens.set(key, FlxTween.num(fxValues.get(key), value, stepTime(steps), {ease: CodenameStage.easeOf(ease, type)}, function(v:Float) setFx(key, v)));
+	}
+
+	/** Screen Vignette del mod: la imagen vignette en negro a pantalla completa en camHUD (solo con shaders, como alli). */
+	function setupVignette()
+	{
+		if (!hasEvent('Screen Vignette') || !ClientPrefs.data.shaders) return;
+		vignetteSpr = new FlxSprite().loadGraphic(Paths.image('bikini/vignette'));
+		vignetteSpr.setGraphicSize(FlxG.width, FlxG.height);
+		vignetteSpr.updateHitbox();
+		vignetteSpr.screenCenter();
+		vignetteSpr.scrollFactor.set();
+		vignetteSpr.color = FlxColor.BLACK;
+		vignetteSpr.alpha = 0;
+		vignetteSpr.antialiasing = ClientPrefs.data.antialiasing;
+		vignetteSpr.cameras = [camHUD];
+		play.insert(play.members.indexOf(play.uiGroup), vignetteSpr);
+	}
+
+	/** Screen Vignette: [tween?, alpha, pasos] (quadOut). */
+	function vignetteEvent(p:Array<Dynamic>)
+	{
+		if (vignetteSpr == null) return;
+		if (vignetteTween != null) vignetteTween.cancel();
+		vignetteTween = null;
+		var target:Float = CodenameStage.num(p[1], 0.5);
+		if (p[0] == false) vignetteSpr.alpha = target;
+		else vignetteTween = FlxTween.tween(vignetteSpr, {alpha: target}, stepTime(p[2]), {ease: FlxEase.quadOut});
+	}
+
+	function solid():FlxSprite
+	{
+		var spr:FlxSprite = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
+		spr.scrollFactor.set();
+		return spr;
+	}
+
+	/**
+	 * Screen Coverer: [tween?, color, alpha, pasos, ease, tipo, camara, 'front'|'back']. Un solo rectangulo, como el
+	 * script del mod: cada evento lo cambia de camara (Trick or Trouble lo pone en negro sobre camGame y lo quita con un
+	 * evento sobre camHUD).
+	 */
+	function screenCoverer(p:Array<Dynamic>)
+	{
+		var camName:String = p[6] == 'camGame' ? 'camGame' : 'camHUD';
+		var spr:FlxSprite = coverers.get(COVERER);
+		if (spr == null)
+		{
+			spr = solid();
+			spr.alpha = 0;
+			coverers.set(COVERER, spr);
+		}
+		else play.remove(spr, true);
+		covererCam = camName;
+		spr.cameras = [camName == 'camGame' ? camGame : camHUD];
+		if (p[7] == 'front') play.add(spr);
+		else play.insert(0, spr);
+		spr.color = parseColor(p[1], FlxColor.BLACK);
+		var target:Float = CodenameStage.num(p[2], 1);
+		var running:FlxTween = covererTweens.get(COVERER);
+		if (running != null) running.cancel();
+		if (p[0] == false) spr.alpha = target;
+		else covererTweens.set(COVERER, FlxTween.tween(spr, {alpha: target}, stepTime(p[3]), {ease: CodenameStage.easeOf(p[4], p[5])}));
+	}
+
+	/**
+	 * Cinematic Bars: [tween?, tamano (0-1), pasos, ease, tipo, camara]. Como en el script del mod, "camHUD" las pone en
+	 * camGame (delante del juego) y "camGame" en camHUD (detras del HUD).
+	 */
+	function cinematicBars(p:Array<Dynamic>)
+	{
+		if (bars == null)
+		{
+			bars = [solid(), solid()];
+			for (bar in bars) bar.color = FlxColor.BLACK;
+		}
+		var game:Bool = p[5] == 'camHUD';
+		barsCam = game ? camGame : camHUD;
+		for (bar in bars)
+		{
+			play.remove(bar, true);
+			bar.cameras = [barsCam];
+			if (game) play.add(bar);
+			else play.insert(0, bar);
+		}
+		if (barsTween != null) barsTween.cancel();
+		barsTween = null;
+		var size:Float = CodenameStage.num(p[1], 0.2);
+		if (p[0] == false) barsSize = (FlxG.height / 2) * size + 0.1;
+		else barsTween = FlxTween.num(barsSize, ((FlxG.height + 20) / 2) * size, stepTime(p[2]), {ease: CodenameStage.easeOf(p[3], p[4])},
+			function(v:Float) barsSize = v);
+	}
+
+	function updateScreenFx()
+	{
+		for (spr in coverers)
+		{
+			var cam:FlxCamera = covererCam == 'camGame' ? camGame : camHUD;
+			// algo mas grande que la pantalla: la camara se inclina
+			DustinStage.coverScreenRect(spr, cam, -FlxG.width * 0.1, -FlxG.height * 0.1, FlxG.width * 1.2, FlxG.height * 1.2);
+			spr.visible = spr.alpha > 0;
+		}
+		if (bars != null && barsCam != null)
+		{
+			var h:Float = Math.max(0, barsSize);
+			DustinStage.coverScreenRect(bars[0], barsCam, -150, -10, FlxG.width + 300, h);
+			DustinStage.coverScreenRect(bars[1], barsCam, -150, FlxG.height - h + 10, FlxG.width + 300, h);
+			for (bar in bars) bar.visible = h > 0.2;
+		}
+	}
+
+	static function parseColor(value:Dynamic, fallback:FlxColor):FlxColor
+	{
+		if (value == null) return fallback;
+		if (Std.isOfType(value, Int) || Std.isOfType(value, Float)) return FlxColor.fromInt(Std.int(value));
+		var c:Null<FlxColor> = FlxColor.fromString(Std.string(value));
+		return c != null ? c : fallback;
+	}
+
+	// ------------------------------------------------------------------ HUD
+	/** Lo que mueve "Change HUD Alpha": barra, iconos, textos y las flechas (las notas copian la de su flecha). */
+	function hudAlphaElements():Array<FlxSprite>
+	{
+		var out:Array<FlxSprite> = hud != null ? hud.hudElements() : [];
+		for (strum in play.playerStrums.members) out.push(strum);
+		for (strum in play.opponentStrums.members) out.push(strum);
+		return out;
+	}
+
+	/** Change HUD Alpha: [tween?, alpha, pasos, ease, tipo] (un tween por elemento, como el mod). */
+	function hudAlpha(p:Array<Dynamic>)
+	{
+		var target:Float = CodenameStage.num(p[1], 1);
+		var elements:Array<FlxSprite> = hudAlphaElements();
+		if (p[0] == false)
+		{
+			for (e in elements)
+			{
+				FlxTween.cancelTweensOf(e, ['alpha']);
+				e.alpha = target;
+			}
+			return;
+		}
+		var time:Float = stepTime(p[2]);
+		var ease = CodenameStage.easeOf(p[3], p[4]);
+		for (e in elements) FlxTween.tween(e, {alpha: target}, time, {ease: ease});
+	}
+
+	/** hudVisibility() de los escenarios del mod: flechas, barra, iconos y textos. */
+	function setHudVisible(visible:Bool)
+	{
+		for (e in hudAlphaElements()) e.visible = visible;
+		play.notes.visible = visible;
+	}
+
+	// ------------------------------------------------------------------ strumlines que cantan solas
+	/**
+	 * Strumlines de Codename que no son ni jugador ni rival ("extraLines" de bikini.json y data/<cancion>/
+	 * extra-singers.json): la GF de Psych ({"gf": true}; tambien sin notas, para ser punto de camara) o personajes propios
+	 * en un hueco del escenario, precargados para sus "Change Character" ({"slot", "player", "characters": [primero, ...]}).
+	 */
+	function setupExtraLines()
+	{
+		singers = new ExtraSingers();
+		var notes:Map<String, Array<ExtraSingerNote>> = ExtraSingers.load(songName);
+		var lines:Dynamic = config.extraLines;
+		if (lines == null) return;
+		for (key in Reflect.fields(lines))
+		{
+			var line:Int = Std.parseInt(key);
+			var info:Dynamic = Reflect.field(lines, key);
+			var list:Array<ExtraSingerNote> = notes.get('line$line');
+			if (info.gf == true)
+			{
+				if (gf == null) continue;
+				lineChars.set(line, gf);
+				gfLines.push(line);
+				if (list != null) singers.add(gf, list, '', false); // ya la mueve characterBopper
+				continue;
+			}
+			var slot:String = info.slot != null ? Std.string(info.slot) : 'boyfriend';
+			var slotPos:FlxPoint = switch (slot)
+			{
+				case 'dad': FlxPoint.get(play.DAD_X, play.DAD_Y);
+				case 'girlfriend': FlxPoint.get(play.GF_X, play.GF_Y);
+				default: FlxPoint.get(play.BF_X, play.BF_Y);
+			}
+			lineSlots.set(line, slotPos);
+			var group:FlxSpriteGroup = switch (slot)
+			{
+				case 'dad': dadGroup;
+				case 'girlfriend': gfGroup;
+				default: boyfriendGroup;
+			}
+			var pool:Map<String, Character> = new Map();
+			var names:Array<Dynamic> = info.characters != null ? info.characters : [];
+			var index:Int = members.indexOf(group) + 1;
+			var first:Character = null;
+			for (name in names)
+			{
+				var char:Character = new Character(slotPos.x, slotPos.y, Std.string(name), false);
+				char.x += char.positionArray[0];
+				char.y += char.positionArray[1];
+				if (info.player == true) char.flipX = !char.originalFlipX; // se ve como el jugador (isPlayer de Codename)
+				if (group == gfGroup) char.scrollFactor.set(gfGroup.scrollFactor.x, gfGroup.scrollFactor.y);
+				pool.set(char.curCharacter, char);
+				insert(index++, char);
+				if (first == null) first = char;
+				else char.visible = char.active = false;
+			}
+			linePool.set(line, pool);
+			if (first == null) continue;
+			lineChars.set(line, first);
+			if (list != null) singers.add(first, list, '', true);
+		}
+	}
+
+	function singerOf(char:Character):ExtraSinger
+	{
+		if (singers == null) return null;
+		for (s in singers.singers) if (s.char == char) return s;
+		return null;
+	}
+
+	/** "Change Character" de una strumline que no es ni jugador ni rival ([indice, personaje]). */
+	function swapLineCharacter(line:Int, name:String)
+	{
+		var pool:Map<String, Character> = linePool.get(line);
+		var old:Character = lineChars.get(line);
+		if (pool == null || old == null) return;
+		var next:Character = pool.get(name);
+		if (next == null || next == old) return;
+		next.setPosition(cnX(old) + next.positionArray[0], cnY(old) + next.positionArray[1]);
+		next.visible = next.active = true;
+		next.alpha = old.alpha;
+		var anim:String = old.getAnimationName();
+		if (anim != null && next.hasAnimation(anim)) next.playAnim(anim, true);
+		else next.dance();
+		old.visible = old.active = false;
+		lineChars.set(line, next);
+		var singer:ExtraSinger = singerOf(old);
+		if (singer != null) singer.char = next;
+		lockedChars.remove(old);
+		onLineCharacterChange(line, old, next);
+	}
+
+	/** Aviso a la cancion de un cambio de personaje de una strumline extra (iconos que cambian, etc.). */
+	function onLineCharacterChange(line:Int, old:Character, next:Character) {}
+
+	// ------------------------------------------------------------------ camara
+	/** moveCamera de Codename + onCameraMove de PlayScripts.hx (se asoma hacia la flecha y decide el giro). */
+	override function updateCamera()
+	{
+		if (cameraFrozen || cameraTarget < 0) return;
+		var char:Character = charOfLine(cameraTarget);
+		var pos:FlxPoint = lineCamPos(cameraTarget, char);
+		if (pos == null) return;
+		var x:Float = pos.x + focusOffset.x;
+		var y:Float = pos.y + focusOffset.y;
+		pos.put();
+		if (!stopPlayTweens)
+		{
+			var suffix:String = altAnims.get(cameraTarget) == true ? '-alt' : '';
+			var anim:String = char != null ? char.getAnimationName() : '';
+			if (anim == 'singLEFT' + suffix)
+			{
+				x -= camMoveOffset;
+				tilt = -camAngleOffset;
+			}
+			else if (anim == 'singDOWN' + suffix)
+			{
+				y += camMoveOffset;
+				tilt = -camAngleOffset / 2;
+			}
+			else if (anim == 'singUP' + suffix)
+			{
+				y -= camMoveOffset;
+				tilt = camAngleOffset / 2;
+			}
+			else if (anim == 'singRIGHT' + suffix)
+			{
+				x += camMoveOffset;
+				tilt = camAngleOffset;
+			}
+			else tilt = 0;
+		}
+		camFollow.setPosition(x, y);
+	}
+
+	/**
+	 * Punto de camara de una strumline (null: la camara no se mueve). Codename hace la media de los personajes visibles
+	 * de la strumline; aqui cada una tiene uno (Rempalago, que tiene tres en la del jugador, lo cambia).
+	 */
+	function lineCamPos(line:Int, char:Character):FlxPoint
+	{
+		if (char == null || !char.visible) return null; // Codename no cuenta los personajes invisibles
+		return codenameCamPos(char);
+	}
+
+	/** postUpdate de PlayScripts.hx: camGame.angle = fpsLerp(camGame.angle, giro, 1/10) salvo con "Stop Play Tweens". */
+	function updateCameraTilt(elapsed:Float)
+	{
+		var from:Float = angleBase != null ? angleBase : camGame.angle;
+		if (stopPlayTweens)
+		{
+			if (angleBase != null) camGame.angle = angleBase;
+			return;
+		}
+		camGame.angle = FlxMath.lerp(from, tilt, fpsRatio(1 / 10, elapsed));
+	}
+
+	/** CoolUtil.fpsLerp de Codename: la fraccion por fotograma a 60 FPS. */
+	static inline function fpsRatio(ratio:Float, elapsed:Float):Float
+		return Math.min(1, ratio * 60 * elapsed);
+
+	/** El zoom de Codename: lerp de 0.05 por fotograma hacia defaultCamZoom y defaultHudZoom, desde la primera nota. */
+	function updateZoom(elapsed:Float)
+	{
+		if (!zooming) return;
+		var ratio:Float = fpsRatio(0.05, elapsed);
+		if (!tweenZoom) camGame.zoom = FlxMath.lerp(camGame.zoom, play.defaultCamZoom, ratio);
+		camHUD.zoom = FlxMath.lerp(camHUD.zoom, hudZoom, ratio);
+	}
+
+	override function updateBops()
+	{
+		// los de CodenameStage miran play.camZooming: aqui va en `zooming`
+		play.camZooming = zooming;
+		super.updateBops();
+		play.camZooming = false;
+	}
+
+	// ------------------------------------------------------------------ bucle
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		play.camZooming = false; // ni el lerp de Psych ni sus "bops": los hace esta clase
+		updateZoom(elapsed);
+		if (singers != null) singers.update();
+	}
+
+	override function updatePost(elapsed:Float)
+	{
+		super.updatePost(elapsed); // camara de Codename (updateCamera) y notas LOCK
+		updateCameraTilt(elapsed);
+		updateScreenFx();
+		updateHoldNotes();
+		if (hud != null) hud.update(elapsed);
+		// el "BOTPLAY" de Psych cae justo donde van las letras: se veia en blanco entre las letras negras de Paracetamol
+		if (lyrics != null && lyrics.showing && play.botplayTxt != null) play.botplayTxt.alpha = 0;
+		if (lazyChars != null) lazyChars.update();
+		play.camZooming = false;
+	}
+
+	override function beatHit()
+	{
+		if (singers != null) singers.beatHit(curBeat);
+	}
+
+	/** stepHit de Codename: uno por paso, sin saltarse ninguno aunque el fotograma tarde (los scripts usan curStep == N). */
+	override function stepHit()
+	{
+		while (lastStep < curStep)
+		{
+			lastStep++;
+			if (lastStep >= 0) songStep(lastStep);
+		}
+	}
+
+	/** Lo que hace la cancion en cada paso (stepHit de su script). */
+	function songStep(step:Int) {}
+
+	// ------------------------------------------------------------------ notas
+	override function goodNoteHit(note:Note)
+	{
+		zooming = true; // en Codename cualquier nota activa los "bops"
+		if (hud != null) hud.popRating(note);
+		holdHit(note, boyfriend);
+	}
+
+	override function opponentNoteHit(note:Note)
+	{
+		zooming = true;
+		holdHit(note, note.gfNote ? gf : dad);
+	}
+
+	/**
+	 * holdNoteAnim.hx: a los personajes con holdNoteAnim="true" los trozos de nota larga no les repiten la animacion
+	 * (Psych la repetia en cada uno). Las notas que vienen se marcan sin animacion y aqui solo se arranca la de una
+	 * direccion nueva y se mantiene el holdTimer.
+	 */
+	function updateHoldNotes()
+	{
+		if (holdChars.length == 0) return;
+		for (note in play.notes.members)
+		{
+			if (note == null || !note.alive || !note.isSustainNote || note.wasGoodHit) continue;
+			var char:Character = note.mustPress ? boyfriend : (note.gfNote ? gf : dad);
+			if (!note.extraData.exists('bikiniNoAnim')) // el de verdad (CodenameStage ya pudo cambiarlo por un LOCK)
+				note.extraData.set('bikiniNoAnim', note.extraData.exists('cneNoAnim') ? note.extraData.get('cneNoAnim') : note.noAnimation);
+			var hold:Bool = char != null && holdChars.contains(char.curCharacter);
+			note.extraData.set('bikiniHold', hold);
+			note.noAnimation = note.extraData.get('bikiniNoAnim') || hold || (char != null && lockedChars.contains(char));
+		}
+	}
+
+	function holdHit(note:Note, char:Character)
+	{
+		if (char == null || !note.isSustainNote || note.extraData.get('bikiniHold') != true || note.extraData.get('bikiniNoAnim') == true) return;
+		if (lockedChars.contains(char)) return;
+		var anim:String = play.singAnimations[note.noteData % 4] + note.animSuffix;
+		if (!char.hasAnimation(anim)) anim = play.singAnimations[note.noteData % 4];
+		if (char.getAnimationName() != anim) char.playAnim(anim, true);
+		char.holdTimer = 0;
+	}
+
+	// ------------------------------------------------------------------ eventos
+	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)
+	{
+		super.eventCalled(eventName, value1, value2, flValue1, flValue2, strumTime);
+		if (eventName == 'Change Character') afterCharacterChange(value1);
+		else if (eventName == LazyCharacters.EVENT && lazyChars != null) lazyChars.change(value1, value2, strumTime);
+	}
+
+	/**
+	 * Tras el "Change Character" de Psych (icono y color ya los pone Psych), lo que hacia el evento del mod: el nuevo
+	 * va donde estaba el viejo (en coordenadas de Codename: el script pudo moverlo), visible y con su animacion. Despues,
+	 * el personaje del game over y el cantante extra de la GF.
+	 */
+	function afterCharacterChange(value1:String)
+	{
+		for (slot => now in ['bf' => boyfriend, 'dad' => dad, 'gf' => gf])
+		{
+			var old:Character = prevChars.get(slot);
+			prevChars.set(slot, now);
+			if (old == null || now == null || old == now) continue;
+			// <char name="..."> del escenario (bikini.json "poses"): su sitio; si no, el del que estaba
+			var pose:Array<Float> = poseOf(now.curCharacter);
+			if (pose != null) setCnPos(now, pose[0], pose[1]);
+			else setCnPos(now, cnX(old), cnY(old));
+			now.visible = true;
+			var anim:String = old.getAnimationName();
+			if (anim != null && now.hasAnimation(anim) && anim != now.getAnimationName()) now.playAnim(anim, true);
+		}
+		updateGameOverChar();
+		var key:String = value1.toLowerCase().trim();
+		if (key != 'gf' && key != 'girlfriend' && key != '2') return;
+		for (line in gfLines)
+		{
+			var old:Character = lineChars.get(line);
+			var singer:ExtraSinger = singerOf(old);
+			if (singer != null) singer.char = gf;
+			lineChars.set(line, gf);
+		}
+	}
+
+	override function codenameEvent(name:String, p:Array<Dynamic>, strumTime:Float)
+	{
+		switch (name)
+		{
+			case 'Change HUD Alpha': hudAlpha(p);
+			case 'Screen Coverer': screenCoverer(p);
+			case 'Cinematic Bars': cinematicBars(p);
+			case 'Bloom Effect': fxEvent('bloom', p[0] != false, CodenameStage.num(p[1], 1), p[2], p[3], p[4]);
+			case 'Contrast Effect': fxEvent('contrast', p[0] != false, CodenameStage.num(p[1], 1), p[2], p[3], p[4]);
+			case 'Saturation Effect': fxEvent('saturation', p[0] != false, CodenameStage.num(p[1], 1), p[2], p[3], p[4]);
+			case 'Screen Vignette': vignetteEvent(p);
+			case 'Set Default Cam Zoom':
+				if (p[1] == 'camHUD') hudZoom = CodenameStage.num(p[0], 1);
+				else play.defaultCamZoom = CodenameStage.num(p[0], 1);
+			case 'CameraSpeed':
+				play.cameraSpeed = CodenameStage.num(p[0], CODENAME_FOLLOW) / CODENAME_FOLLOW;
+			case 'Stop Play Tweens':
+				stopPlayTweens = p[0] == true || Std.string(p[0]).toLowerCase() == 'true';
+			case 'Change Character':
+				// strumline extra: [indice, personaje] (las de bf/dad/gf ya son el "Change Character" de Psych)
+				swapLineCharacter(Std.int(CodenameStage.num(p[0])), Std.string(p[1]));
+			case 'Lyrics':
+				if (p[0] == 'Change text offset')
+				{
+					var parts:Array<String> = Std.string(p[1]).split(',');
+					lyrics.xOffset = CodenameStage.num(parts[0]);
+					lyrics.yOffset = CodenameStage.num(parts[1]);
+				}
+				else lyrics.event(p);
+			case 'VideoSprite': playVideo(Std.string(p[0]));
+			case 'HScript Call':
+				scriptCall(Std.string(p[0]), p[1] == null ? '' : Std.string(p[1]));
+			default:
+				bikiniEvent(name, p, strumTime);
+		}
+	}
+
+	/** "HScript Call" del chart: funciones del script de la cancion (las implementa cada escenario). */
+	function scriptCall(func:String, args:String) {}
+
+	/** Eventos que no son ni de Codename ni de la base (los propios de una cancion). */
+	function bikiniEvent(name:String, p:Array<Dynamic>, strumTime:Float) {}
+
+	// ------------------------------------------------------------------ videos (VideoSprite)
+	function preloadVideos()
+	{
+		#if VIDEOS_ALLOWED
+		videos = new Map();
+		var list:Dynamic = config.videos;
+		if (list == null) return;
+		for (name in Reflect.fields(list))
+		{
+			var key:String = Std.string(Reflect.field(list, name));
+			var video:FlxVideoSprite = new FlxVideoSprite();
+			video.antialiasing = ClientPrefs.data.antialiasing;
+			video.cameras = [videoCam];
+			video.scrollFactor.set();
+			video.visible = false;
+			video.bitmap.onFormatSetup.add(function()
+			{
+				if (video == null || video.bitmap == null || video.bitmap.bitmapData == null) return;
+				// dentro de la pantalla sin deformar, centrado (como VideoSprite.hx)
+				var s:Float = Math.min(FlxG.width / video.bitmap.bitmapData.width, FlxG.height / video.bitmap.bitmapData.height);
+				video.scale.set(s, s);
+				video.updateHitbox();
+				video.screenCenter();
+				// OJO (ver DustinStage): pausar dentro de onFormatSetup podia bloquear el juego; al final del fotograma
+				FlxG.signals.postUpdate.addOnce(function()
+				{
+					if (video == null || video.bitmap == null || video == curVideo) return;
+					video.pause();
+					video.bitmap.time = 0;
+				});
+			});
+			video.bitmap.onEndReached.add(function() FlxG.signals.postUpdate.addOnce(function() endVideo(video)));
+			if (video.load(Paths.video(key)))
+			{
+				video.volumeAdjust = 0; // precarga: arranca mudo y se para en cuanto tiene imagen
+				video.play();
+			}
+			else trace('bikini: no se pudo cargar videos/$key');
+			add(video);
+			videos.set(name, video);
+		}
+		#end
+	}
+
+	function playVideo(name:String)
+	{
+		#if VIDEOS_ALLOWED
+		var video:FlxVideoSprite = videos != null ? videos.get(name) : null;
+		if (video == null) return;
+		if (curVideo != null && curVideo != video) endVideo(curVideo);
+		curVideo = video;
+		videoPlaying = true;
+		video.visible = true;
+		video.volumeAdjust = 1;
+		video.bitmap.time = 0;
+		video.resume();
+		#end
+	}
+
+	#if VIDEOS_ALLOWED
+	function endVideo(video:FlxVideoSprite)
+	{
+		if (video == null || video.bitmap == null) return;
+		video.stop();
+		video.visible = false;
+		if (video != curVideo) return;
+		curVideo = null;
+		videoPlaying = false;
+	}
+	#end
+
+	override function openSubState(SubState:flixel.FlxSubState)
+	{
+		#if VIDEOS_ALLOWED
+		if (curVideo == null) return;
+		if (Std.isOfType(SubState, GameOverSubstate)) endVideo(curVideo);
+		else if (videoPlaying) curVideo.pause();
+		#end
+	}
+
+	override function closeSubState()
+	{
+		#if VIDEOS_ALLOWED
+		if (curVideo != null && videoPlaying) curVideo.resume();
+		#end
+	}
+
+	override function destroy()
+	{
+		Paths.forceGPUCaching = false;
+		if (savedTitle != null)
+		{
+			lime.app.Application.current.window.title = savedTitle;
+			savedTitle = null;
+		}
+		if (hud != null) hud.destroy();
+		if (lazyChars != null) lazyChars.destroy();
+		for (tween in fxTweens) if (tween != null) tween.cancel();
+		for (p in lineSlots) p.put();
+		#if VIDEOS_ALLOWED
+		videos = null; // las destruye PlayState con los demas sprites
+		curVideo = null;
+		#end
+		super.destroy();
+	}
+}
+
+/**
+ * customGameOver.hx del mod con "customGameOver" en meta.json (Paracetamol: "credits"): en vez del game over, un video a
+ * pantalla completa encima de todo; al acabar (o con aceptar) se reintenta con un fundido a negro de 0.5 s; atras sale.
+ * Sin personaje, musica ni sonidos.
+ */
+@:access(substates.GameOverSubstate)
+class BikiniVideoGameOver extends GameOverCustom
+{
+	var key:String;
+	var cam:FlxCamera;
+	#if VIDEOS_ALLOWED
+	var video:FlxVideoSprite;
+	#end
+
+	public function new(key:String)
+	{
+		super();
+		this.key = key;
+		autoLoop = false;
+		endFadeDelay = 0;
+		endFadeTime = 0.5;
+	}
+
+	override function create()
+	{
+		sub.boyfriend.visible = false;
+		cam = new FlxCamera();
+		cam.bgColor = FlxColor.BLACK;
+		FlxG.cameras.add(cam, false);
+		#if VIDEOS_ALLOWED
+		video = new FlxVideoSprite();
+		video.antialiasing = ClientPrefs.data.antialiasing;
+		video.scrollFactor.set();
+		video.cameras = [cam];
+		video.bitmap.onFormatSetup.add(function()
+		{
+			if (video == null || video.bitmap == null || video.bitmap.bitmapData == null) return;
+			video.setGraphicSize(FlxG.width, FlxG.height);
+			video.updateHitbox();
+			video.setPosition(0, 0);
+		});
+		video.bitmap.onEndReached.add(function() FlxG.signals.postUpdate.addOnce(retry));
+		sub.add(video);
+		if (video.load(Paths.video(key))) video.play();
+		else FlxG.signals.postUpdate.addOnce(retry);
+		#else
+		FlxG.signals.postUpdate.addOnce(retry);
+		#end
+	}
+
+	function retry()
+	{
+		if (sub != null && !sub.isEnding) sub.endBullshit();
+	}
+
+	override function confirm()
+	{
+		#if VIDEOS_ALLOWED
+		if (video != null && video.bitmap != null) video.stop();
+		#end
+		if (cam != null) cam.fade(FlxColor.BLACK, 0.5, false);
+	}
+
+	override function leave()
+	{
+		#if VIDEOS_ALLOWED
+		if (video != null && video.bitmap != null) video.stop();
+		#end
+	}
+}

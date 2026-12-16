@@ -75,7 +75,13 @@ if ($AnimLog -ne "") { $gameArgs += @("-animlog", $AnimLog) }
 $log = Join-Path $Out "songtest_$Song.log"
 $p = Start-Process -FilePath "$bin\FNF2026Playground.exe" -ArgumentList $gameArgs -WorkingDirectory $bin -RedirectStandardOutput $log -PassThru
 $start = Get-Date
+# Pico de memoria del juego (15/12/2026): se mide cada segundo mientras corre y se dice al final.
+$peakWS = 0; $peakPriv = 0; $lastMem = Get-Date
 while (-not $p.HasExited -and ((Get-Date) - $start).TotalSeconds -lt $TimeoutSec) {
+	if (((Get-Date) - $lastMem).TotalSeconds -ge 1) {
+		$lastMem = Get-Date
+		try { $p.Refresh(); if ($p.WorkingSet64 -gt $peakWS) { $peakWS = $p.WorkingSet64 }; if ($p.PrivateMemorySize64 -gt $peakPriv) { $peakPriv = $p.PrivateMemorySize64 } } catch {}
+	}
 	if (Test-Path "$bin\song_winshot.txt") {
 		$name = (Get-Content "$bin\song_winshot.txt" -Raw).Trim()
 		$p.Refresh(); $h = $p.MainWindowHandle
@@ -91,6 +97,7 @@ while (-not $p.HasExited -and ((Get-Date) - $start).TotalSeconds -lt $TimeoutSec
 if (-not $p.HasExited) { Stop-Process -Id $p.Id -Confirm:$false; "TIMEOUT tras $TimeoutSec s" }
 "== resultado"
 Get-Content "$bin\song_test.txt" -ErrorAction SilentlyContinue
+"== memoria: pico {0:N0} MB en uso (working set), {1:N0} MB privados" -f ($peakWS / 1MB), ($peakPriv / 1MB)
 "== errores de scripts en consola"
 Select-String -Path $log -Pattern "\[lua\]|Critical|Exception|ERROR|Error" | Select-Object -First 30 | ForEach-Object { $_.Line }
 "== capturas de ventana en $shotDir"

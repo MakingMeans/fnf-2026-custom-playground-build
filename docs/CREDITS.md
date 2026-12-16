@@ -28,11 +28,27 @@ aquí en adelante, `Q/`).
 | Cornered | *Friday Night Dustin'* | Skie, Mar Mar | Frostic | Fondo de HLOArts; sprites de Samuel Pastel, Chuf y Yeezus (HorrorSpinn); shaders waterDistortion (Peace; Nex_isDumb y chezzar) y blue (Shane y Andrew Baldwin, modificado por lunar) |
 | Found You | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | MeDicenKay | no consta | Normal CD de JesterFrog (bio del mod); Metal Sonic y Amy Rose de SEGA; eventos de shaders de Raimbowcore12 |
 | Prey | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | Armydillo | no consta | Starved y Furnace (voces de Churgney Gurgney y Jack Gore); voz de Sonic: Illuztriouz; Stardust Speedway (Sonic CD) de SEGA; fuente sonichud.ttf |
+| You Can't Run | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | Tomis13T, KraimYT, Lifey | no consta | Sonic.exe (Xeno) de la creepypasta de JC-the-Hyena (*deducido*); vídeos YRC y tripletrouble del mod; nota de Dani (Phantom Note) |
+| Fight or Flight | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | Sturm | no consta | Starved Eggman (*deducido*: diseño de Churgney Gurgney) y Tails de SEGA; vídeos de game over del mod |
+| Fatality | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | Saster, MeDicenKay | no consta | Fatal Error (*deducido*: personaje de la comunidad de Sonic.exe); escritorio de Linux Mint y vídeo de fondo del mod (`bakamitai.mp4`); fuente Ubuntu Sans (Canonical, licencia libre) |
 | No Party | *Friday Night Funkin': Mario's Madness* V2 | Kenny L | SenshiZ | DJ Hallyboo (Mario Party DS); sprites de Marco Antonio; HUD y fondo de GP; voces de Juno; código de Atpx8 y Dewott; fuentes BIOSNormal y Arial Rounded MT Bold del repo del mod; marco DS hecho para este port |
+| Dictator | *Friday Night Funkin': Mario's Madness* V2 | Kenny L | Lemon aid | Basada en la serie "Secret Histories" de Mashed; sprites de Valenn, NateTDOM y Marco; fondo de VanScotch; voz de Nanno; código de Dewott |
+| Demise | *Friday Night Funkin': Mario's Madness* V2 | Kenny L | Lemon aid | Sprites de NateTDOM y Marco Antonio; fondos de Marco Antonio; voces de Sunset64 y Vampymatsu; código de Dewott y useraqua |
 | Perseverance | *Friday Night Dustin'* | Chezzar, Mar Mar | Curious | Sprites de Chuf, Apricoska, Amaze y Yokutzen; fondo de Weedeet y Fizzypop; shaders snow (Shane y Andrew Baldwin, modificado por lunar), glitching2 (lunar), chromaticWarp (Tech_, porte de lunar), waterDistortion (Peace; Nex_isDumb y chezzar); Gaster Blaster y Sans de Undertale (Toby Fox) |
 | Broken Reality | *Friday Night Dustin'* | Mar Mar, Skie, Madhayter, Choma, David0414, Chezzar | Curious, GojimanPlays | Sprites de Yeezus (HorrorSpinn), Meiart, Alhambrito119, Merritz y Chezzar; fondo de Weedeet; código de la barra de ataque de HeroEyad; shaders dust (lunar), light_preprocess y chromaticWarp (Tech_); barra de ataque y sonidos de Undertale (Toby Fox) |
+| Cat Patella | *Gorefield* V2 (Codename Engine) | BitfoxOriginal (según el rótulo de la canción) | no consta | Créditos generales de Gorefield (fila de Ultra Field / Mondaylovania); Sansfield y BF en negro con los atlas de Mondaylovania; Jon de Jim Davis; shader saturation (Lunar) |
 | Cataclysm | *Gorefield* V2 (Codename Engine) | no consta (*deducido*: músicos del mod) | no consta | Créditos generales de Gorefield (fila de Ultra Field / Mondaylovania); Garfield, Jon y Nermal de Jim Davis; shader particles (autor no consta) |
 | World of Chaos | *ClubP Literature* / "FNF Posting Literature" (Team Quetzal) | no consta por canción (*deducido*: Cion_Kion) | no consta (*deducido*: JonaW y/o VisoX) | Shader "Adjust Color" de Rozebud |
+| Lore | *Vs Ourple Guy* | kiwiquest | gibz679 | Arte de Luwigi y Loss; código de cold_vee |
+| Midnight | *Vs Ourple Guy* | KiwiQuest | Rotty | Arte de loss y libur; código de cold_vee |
+| Dismantle | *Vs Ourple Guy* | Marstarbro | Rotty | Arte de loss, cold_vee y libur; código de cold_vee; shaders mosaic y crtmatrix del mod |
+| Terminated | *Vs Ourple Guy* | blackberri, headdzo, kiwiquest | Rotty | Arte de Loss, libur, Headdzo y kazsper; código de cold_vee |
+| Bite | *Vs Ourple Guy* | kiwiquest | Rotty | Arte de Binejyeah, mr DJ y headdzo; código de fabr (el escenario dice Jackie y Data) |
+| Powerscaling | *Bikini Horrors* (Codename Engine) | Ug32t, ChezzarCat | Meiart | Arte de Alhambrito119, Nef_l3, Meiart y TennaBob; código de Ug32t, Meiart y Aika |
+| Paracetamol | *Bikini Horrors* | ShashiCandy, ChezzarCat, Ug32t, Coquers | ShashiCandy | Arte de Alhambrito119, ChezzarCat, Nef_l3, Meiart, Kaarin_owo y Aika; código de Aika y ChezzarCat |
+| Rempalago | *Bikini Horrors* | Coquers | Meiart | Arte de Alhambrito119, EllisBros, Meiart, Cosmix_ y Nebros; código de Umbra; Shaggy Bob y Mattpants parodian a Shaggy (*Scooby-Doo*) y a Matt (*Wii Sports*) (*deducido*) |
+| Trick or Trouble | *Bikini Horrors* | Meiart, ChezzarCat | Meiart | Arte de ChezzarCat y Meiart; código de Meiart |
+| SteamUnlocked | *Bikini Horrors* | ChezzarCat, Ug32t, ShashiCandy, Cencory | ShashiCandy, Ug32t | Arte de Peter Morcilla; código de Ug32t; Isaac, Meat Boy, el caballero del castillo y Galaga son de *The Binding of Isaac*, *Super Meat Boy*, *Castle Crashers* y *Galaga* (*deducido*) |
 
 ## Base del juego
 
@@ -160,6 +176,14 @@ aquí en adelante, `Q/`).
     de Sonic CD).
   - Evento "Tweening Camera": Raimbowcore12.
   - Voz de Majin: en el equipo original la puso MarStarBro. Si esta versión la usa, no consta.
+- **You Can't Run, Fight or Flight y Fatality** (15/12/2026, `tools/ports/sonic_exe_extras.py`; `credits.json` de cada
+  canción dentro del exe: carpetas `STORY MODE`, `STARVED` y `FATAL`):
+  - Música: You Can't Run, Tomis13T, KraimYT y Lifey; Fight or Flight, Sturm; Fatality, Saster y MeDicenKay.
+  - Qué usamos: charts, audio, personajes, escenarios, HUD (el pixel de You Can't Run, la barra vertical y la de miedo de
+    Fight or Flight, las barras, manos, ventanas de error y cursor de Fatality), splashes de sangre, shaders, vídeos
+    (YRC, tripletrouble, el game over de Fight or Flight y el fondo del escritorio de Fatality), sonidos, músicas de game
+    over, las nueve frases de Fatal y la fuente Ubuntu Sans del escritorio. La lógica (sus `.hx` y `.lua`) va reescrita en
+    `YouCantRunStage`, `FightOrFlightStage` y `FatalityStage`.
 - **Resto del equipo**:
   - Programación: KrazyKazu, Raimbowcore12, Remagets, AssmanBruh, Wolfie, Snorby…
   - Arte: Hyperdream, CM_drawe, Tomasero, Sebas1554…
@@ -200,6 +224,34 @@ aquí en adelante, `Q/`).
   - La fuente `doki.ttf` y su lógica, reescrita en Haxe (`tools/ports/world_of_chaos.py`,
     `ClubStage`).
   - Doki Doki Literature Club es de Team Salvato.
+
+## Lore, Midnight, Dismantle, Terminated y Bite: *Vs Ourple Guy* (`Q/ourple`)
+
+- **Qué es**: mod de Psych Engine 0.6 compilado en `VsOurpleGuy.exe` (su código no es público). Ourple Guy parodia al
+  Purple Guy de *Five Nights at Freddy's* (Scott Cawthon); en las canciones salen también los animatrónicos, Henry y
+  Phone Guy de FNAF, MatPat (Game Theory, en Lore) y Markiplier (Mark, en Bite).
+- **Créditos por canción**: los `credits.json` de cada canción (`mods/data/<canción>/credits.json`; Bite, en
+  `assets/data/bite/`), resumidos en la tabla de arriba. El escenario de Bite dice "stage coded by jackie, ui mouse
+  controls and extras by data".
+- **Qué usamos** (lo copia `tools/ports/ourple.py`): charts, audio, personajes, fondos y Lua de los escenarios y eventos
+  (adaptados a Psych 1.0), el HUD pixel del exe (`pixelHUD`: flechas, barra de vida, pizzas, estrellas, calificaciones;
+  `timeBars`), la música de game over, los sonidos (`ourple_death`, `termingameover`, los de Bite), el vídeo de
+  Dismantle, los shaders `mosaic.frag` y `crtmatrix.frag` y las fuentes `DIGILF__.TTF`, `bite.ttf`, `pixel.otf` y
+  `Roboto-Regular.ttf` (Roboto es de Google, licencia Apache 2.0). El HUD está rehecho en Haxe (`OurpleStage`).
+
+## Powerscaling, Paracetamol, Rempalago, Trick or Trouble y SteamUnlocked: *Bikini Horrors* (`Q/sponge`)
+
+- **Qué es**: mod de Codename Engine (`sponge/mods/bikini-horrors`), parodia de terror de *Bob Esponja* (Nickelodeon /
+  Stephen Hillenburg). Equipo (`data/config/credits.xml`): Spongephanes / ChezzarCat (director, música, arte y código),
+  Alhambrito119 (arte), AlvaroChicote (música y arte), AikaSoy (código), Yawk36 (modelos 3D), ShashiCandy (música),
+  aaron_pkt (charts), José Juan (arte), ug32t (música), JKBisms (voz) y CheezSomething (animación).
+- **Créditos por canción**: `data/config/tcards.json` del mod (los rótulos de cada canción), resumidos en la tabla de arriba.
+- **Qué usamos** (lo copia `tools/ports/bikini_horrors.py`): charts, audio, personajes, escenarios, vídeos
+  (`tortilla_de_overdue`, `pasame-la-cuchara`, `credits`, `bombacha`, `jbalvinharegresado`, `helados_y_gacelas` y los de
+  `sirope/`), los sonidos y la música de la pausa y del game over, las fuentes del HUD (KrabbyPatty y Unutterable), la
+  piel de flechas `rempalago` y las de GhostNote y HorrorNote, los shaders de bloom, contraste, saturación, `yellow`,
+  glitch, pixelado y fishEye, las descripciones de la pausa (`pauseDesc.json`) y las letras. Los scripts HScript del mod
+  están rehechos en Haxe (`BikiniStage` y un escenario por canción).
 
 ## Tienda de Gaster: *Friday Night Dustin'* (`Q/dustin`)
 
