@@ -92,6 +92,8 @@ class PreyStage extends BaseStage
 	var canceledJump:Bool;
 	var triggerOnce:Bool;
 	var rings:Int;
+	/** Las cartas con los anillos (16/12/2026): verde al cogerlos, roja al perderlos, cafe en la muerte. */
+	var cardLife:backend.CardLife;
 	var jumpSprite:FlxSprite;
 	var hazards:PreyHazards;
 	var hud:PreyHUD;
@@ -140,6 +142,7 @@ class PreyStage extends BaseStage
 		isJumping = invulnerable = canJump = canceledJump = triggerOnce = false;
 		invulnTimer = airTime = holdTimer = 0;
 		rings = 10;
+		cardLife = new backend.CardLife();
 
 		tweens = new Map<String, FlxTween>();
 		timers = new Map<String, FlxTimer>();
@@ -661,7 +664,7 @@ class PreyStage extends BaseStage
 	}
 
 	public function addRings(count:Int)
-		setRings(Std.int(Math.min(rings + count, MAX_RINGS)));
+		setRings(Std.int(Math.min(rings + cardLife.gain(count), MAX_RINGS))); // carta verde: +5 % (uno mas de cada 20)
 
 	function setRings(value:Int)
 	{
@@ -675,16 +678,17 @@ class PreyStage extends BaseStage
 		FlxG.sound.play(Paths.sound('prey/hit'));
 		if (rings <= 0)
 		{
-			killSonic();
+			if (!cardSaves()) killSonic();
 			return;
 		}
 		invulnerable = true;
 		invulnTimer = INVULN_TIME;
-		hazards.scatterRings(Std.int(Math.min(rings, MAX_SCATTER)));
+		var lost:Int = cardLife.lose(rings); // carta roja: se queda el 5 %
+		hazards.scatterRings(Std.int(Math.min(lost, MAX_SCATTER)));
 		camGame.shake(0.01, 0.1);
 		jumpSprite.visible = false;
 		FlxG.sound.play(Paths.sound('prey/loseRings'), 0.4);
-		setRings(0);
+		setRings(rings - lost);
 		boyfriend.playAnim('hit' + boyfriend.idleSuffix, true);
 		boyfriend.specialAnim = true;
 		triggerOnce = true;
@@ -698,12 +702,22 @@ class PreyStage extends BaseStage
 		if (invulnerable) return;
 		if (rings <= 0)
 		{
-			killSonic();
+			if (!cardSaves()) killSonic();
 			return;
 		}
+		if (cardLife.lose(1) < 1) return; // carta roja: uno de cada 20 fallos no cuesta
 		hazards.scatterRings(1);
 		FlxG.sound.play(Paths.sound('prey/loseRings'), 0.15);
 		setRings(rings - 1);
+	}
+
+	/** Sin anillos, lo siguiente mata: con la carta cafe, la primera vez no (y 2 s de invulnerabilidad, como tras un golpe). */
+	function cardSaves():Bool
+	{
+		if (play.practiceMode || !cardLife.savesLife()) return false;
+		invulnerable = true;
+		invulnTimer = INVULN_TIME;
+		return true;
 	}
 
 	function killSonic()

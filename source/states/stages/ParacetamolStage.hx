@@ -257,6 +257,15 @@ class ParacetamolStage extends BikiniStage
 		if (mirror != null) splitShader.setBool('iMirror', mirror);
 	}
 
+	/** El shader de pantallas necesita el tamano de la vista en pixeles de su textura (ver bikini-splitScreen.frag). */
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		if (splitShader == null) return;
+		var ratio:Float = FlxG.stage.window != null ? FlxG.stage.window.scale : 1;
+		splitShader.setFloatArray('iView', [camGame.width * FlxG.scaleMode.scale.x * ratio, camGame.height * FlxG.scaleMode.scale.y * ratio]);
+	}
+
 	override function songStep(step:Int)
 	{
 		switch (step)

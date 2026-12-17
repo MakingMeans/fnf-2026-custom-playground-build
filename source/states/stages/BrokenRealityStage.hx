@@ -4,6 +4,7 @@ import flixel.FlxBasic;
 import flixel.addons.effects.FlxTrail;
 import flixel.util.FlxGradient;
 import objects.Character;
+import objects.HoldToSkip;
 import objects.Note;
 import objects.StrumNote;
 import openfl.display.BlendMode;
@@ -108,6 +109,8 @@ class BrokenRealityStage extends DustinStage
 	var orbitTime:Float;
 	var bodyStartX:Float;
 	var bodyStartY:Float;
+	/** bodyStartX/Y ya son el sitio real de Papyrus (paso 1664) y no los (5000, 5000) de antes. Sin valor inicial: create() lo pone. */
+	var bodyStartSet:Bool;
 	var trails:Array<FlxTrail>;
 	var imageCine:Int;
 
@@ -173,12 +176,7 @@ class BrokenRealityStage extends DustinStage
 	var awayY:Array<Float>;
 
 	// video de entrada que se puede saltar
-	var skipText:FlxText;
-	var holdCircle:FlxSprite;
-	var holdTime:Float;
-	var alphaTimer:Float;
-	var skipAlphaTween:FlxTween;
-	var skipColor:FlxColor;
+	var skipper:HoldToSkip;
 	var skipShown:Bool;
 	var skipDone:Bool;
 
@@ -201,8 +199,9 @@ class BrokenRealityStage extends DustinStage
 		dadLock = headLock = null;
 		circularMotion = false;
 		orbitTime = 0;
-		bodyStartX = DAD_X;
-		bodyStartY = DAD_Y;
+		// dadBody.start del mod: (5000, 5000) hasta el paso 1664 (la camara de Papyrus se compensa desde ahi)
+		bodyStartX = bodyStartY = 5000;
+		bodyStartSet = false;
 		trails = [];
 		imageCine = 0;
 		inAttack = choiceVisible = justPressedZ = manualAttack = stealCamera = attackLock = didDamage = false;
@@ -232,8 +231,6 @@ class BrokenRealityStage extends DustinStage
 		hudOffY = 0;
 		pluey = 0;
 		doingPlu = false;
-		holdTime = alphaTimer = 0;
-		skipColor = FlxColor.WHITE;
 		skipShown = skipDone = false;
 		vals = ['chrom' => 0.0, 'warp' => 0.0, 'impact' => -1.0, 'light' => 1.0, 'dust' => 10.0, 'bnBright' => 1.78, 'bnSize' => 20.0];
 
@@ -587,14 +584,15 @@ class BrokenRealityStage extends DustinStage
 			case 1664:
 				papsPhaseStart();
 			case 2669:
-				// la cabeza orbita y el cuerpo se queda (en el mod dad24FPS quedaba a null: el cuerpo no se balancea)
+				// la cabeza orbita y el cuerpo sigue balanceandose: en el mod "dad24FPS = lock24FPS[papsBODY]" indexa el array
+				// con un objeto, que en hxcpp vale 0, asi que dad24FPS es el del cuerpo (el primero de la lista)
 				papsBody.visible = true;
 				circularMotion = true;
 				setCn(dad, bodyStartX, 300);
 				orbitTime = 0;
 				locks = [];
-				locks.push({sprite: papsBody, x: bodyStartX, y: bodyStartY, anim: papsBody.animation.frameName});
-				dadLock = null;
+				dadLock = {sprite: papsBody, x: bodyStartX, y: bodyStartY, anim: papsBody.animation.frameName};
+				locks.push(dadLock);
 				headLock = {sprite: dad, x: bodyStartX, y: bodyStartY, anim: dad.animation.frameName};
 				locks.push(headLock);
 				clearTrails();
@@ -647,6 +645,7 @@ class BrokenRealityStage extends DustinStage
 		hud.setBarColor(0, archivedBar[0]);
 		bodyStartX = cnX(dad);
 		bodyStartY = cnY(dad);
+		bodyStartSet = true;
 		dadLock = {sprite: dad, x: bodyStartX, y: bodyStartY, anim: dad.animation.frameName};
 		locks.push(dadLock);
 		spawnTrail(dad);
@@ -683,6 +682,10 @@ class BrokenRealityStage extends DustinStage
 		setVal('dust', 0);
 		for (spr in sprites) spr.visible = false;
 		camMoveOffset = 0;
+		// el alma de la GF detras de la de BF (revision del usuario: en el mod el rival seguia delante, donde lo dejo el
+		// paso 3311, y la GF fantasma tapaba a BF)
+		remove(dadGroup, true);
+		insert(members.indexOf(boyfriendGroup), dadGroup);
 	}
 
 	function soulsEnd()
@@ -695,6 +698,8 @@ class BrokenRealityStage extends DustinStage
 		setVal('dust', 10);
 		for (spr in sprites) spr.visible = true;
 		camMoveOffset = 5;
+		remove(dadGroup, true);
+		insert(members.indexOf(sprites.get('fg_right')), dadGroup);
 	}
 
 	function spawnTrail(sprite:FlxSprite, alpha:Float = 0.3)
@@ -1240,70 +1245,30 @@ class BrokenRealityStage extends DustinStage
 	}
 
 	// ------------------------------------------------------------------ video de entrada que se puede saltar
+	/**
+	 * El video de entrada (br_opening, 0-32,9 s) va con la cancion ya sonando, pero es una cinematica: se salta con el
+	 * HoldToSkip comun (mantener Esquivar 1 s) en vez del aviso propio del mod (2 s, ESPACIO o clic).
+	 */
 	function createSkipPrompt()
 	{
-		skipText = new FlxText(-28, FlxG.height - 56, FlxG.width, 'Hold SPACE/LEFT CLICK to skip...');
-		skipText.setFormat(Paths.font('8bit-jve.ttf'), 32, FlxColor.WHITE, RIGHT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		skipText.borderSize = 3;
-		skipText.scrollFactor.set();
-		skipText.cameras = [videoCam];
-		skipText.visible = false;
-		add(skipText);
-		holdCircle = new FlxSprite();
-		holdCircle.frames = Paths.getSparrowAtlas('dustin/hold_circle');
-		var count:Int = holdCircle.frames.frames.length;
-		holdCircle.animation.addByPrefix('idle', 'hold', Math.max(1, (count - 1) / 2), false);
-		holdCircle.animation.play('idle');
-		holdCircle.animation.stop();
-		holdCircle.animation.frameIndex = 0;
-		holdCircle.setGraphicSize(33, 33);
-		holdCircle.updateHitbox();
-		holdCircle.setPosition(FlxG.width - holdCircle.width - skipText.textField.textWidth - 48, FlxG.height - holdCircle.height - 20);
-		holdCircle.scrollFactor.set();
-		holdCircle.cameras = [videoCam];
-		holdCircle.visible = false;
-		add(holdCircle);
+		skipper = new HoldToSkip(skipVideo, videoCam);
+		skipper.visible = skipper.active = false;
+		add(skipper);
 	}
 
 	function updateSkip(elapsed:Float)
 	{
-		if (skipDone || !skipShown || play.paused) return;
-		var songTime:Float = Conductor.songPosition;
-		if (songTime >= SKIP_TO)
+		if (skipDone || !skipShown) return;
+		if (Conductor.songPosition >= SKIP_TO) finishSkip();
+		else if (skipper != null)
 		{
-			finishSkip();
-			return;
-		}
-		var holding:Bool = FlxG.mouse.pressed || Controls.instance.pressed('dodge');
-		if (!holding)
-		{
-			holdTime = 0;
-			holdCircle.animation.stop();
-			holdCircle.animation.frameIndex = 0;
-			skipColor = FlxColor.WHITE;
-			if (alphaTimer > 1)
+			// siempre encima de lo que se haya anadido despues (como el insert(9999) del mod)
+			if (members[members.length - 1] != skipper)
 			{
-				if (skipAlphaTween == null) skipAlphaTween = FlxTween.tween(skipText, {alpha: 0}, 0.5);
-			}
-			else alphaTimer += elapsed;
-		}
-		else
-		{
-			if (skipAlphaTween != null) skipAlphaTween.cancel();
-			skipAlphaTween = null;
-			skipText.alpha = 1;
-			alphaTimer = 0;
-			if (holdTime == 0) holdCircle.animation.play('idle', true); // se llena en 2 s
-			skipColor = FlxColor.interpolate(skipColor, 0xFFFF0000, Math.min(1, elapsed * 1.5));
-			holdTime += elapsed;
-			if (holdTime > 2)
-			{
-				skipVideo();
-				return;
+				remove(skipper, true);
+				add(skipper);
 			}
 		}
-		holdCircle.color = skipText.color = skipColor;
-		holdCircle.alpha = skipText.alpha;
 	}
 
 	/** skipCutscene: la cancion (y el video) saltan a 32,9 s. */
@@ -1324,7 +1289,7 @@ class BrokenRealityStage extends DustinStage
 	{
 		skipDone = true;
 		if (hud.titleCard != null) hud.titleCard.hide(); // titleCard.visible = false del mod
-		skipText.visible = holdCircle.visible = false;
+		if (skipper != null) skipper.finish();
 	}
 
 	// ------------------------------------------------------------------ eventos
@@ -1351,7 +1316,7 @@ class BrokenRealityStage extends DustinStage
 		if (name == 'Video Cutscene' && Std.string(p[0]) == 'br_opening' && !skipDone)
 		{
 			skipShown = true;
-			skipText.visible = holdCircle.visible = true;
+			if (skipper != null) skipper.visible = skipper.active = true;
 		}
 		super.codenameEvent(name, p, strumTime);
 	}
@@ -1406,8 +1371,11 @@ class BrokenRealityStage extends DustinStage
 	override function targetPoint(line:Int):FlxPoint
 	{
 		var pos:FlxPoint = super.targetPoint(line);
-		// song_events.hx: con Papyrus flotando, la camara no le sigue del todo
-		if (pos != null && line == opponentLine && dad.curCharacter == PAPS && dadLock != null)
+		// song_events.hx (onCameraMove): con Papyrus (no su cabeza) la camara no le sigue del todo; como en el mod, desde que
+		// entra hasta que vuelve Sans (paso 3320). Pero el mod la compensaba tambien entre su entrada (paso 1652, 143 s) y el
+		// paso 1664 (144 s), cuando dadBody.start aun vale (5000, 5000): la camara salia disparada hacia abajo con la pantalla
+		// en negro y volvia al aclararse (fallo del mod, arreglado el 16/12/2026): hasta el 1664 no se compensa.
+		if (pos != null && bodyStartSet && line == opponentLine && dad.curCharacter == PAPS)
 		{
 			pos.x -= (cnX(dad) - bodyStartX) * FlxMath.lerp(0.8, 1, 0.1);
 			pos.y -= (cnY(dad) - bodyStartY) * FlxMath.lerp(0.7, 1, 0.1);

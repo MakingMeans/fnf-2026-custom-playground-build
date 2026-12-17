@@ -49,5 +49,6 @@ español** (lo del jugador, en inglés). Se abre desde el menú de editores o co
   y los usa al dibujar los caminos y al marcar lo que se ve (`viewArea`). Solo enseña el mundo abierto, no los vecinos.
 - Renombrar un nodo cambia también los `opensWith` que lo nombran.
 - Un mundo que el usuario guarda desde el editor ya no se regenera. W1 nunca con `build_world1.py` (es el de antes).
-- La autoprueba (`-selftest`, 83 comprobaciones sobre `test_graph`) no se ejecuta salvo que el usuario lo pida.
+- La autoprueba (`-selftest`, 83 comprobaciones sobre `test_graph`) no se ejecuta salvo que el usuario lo pida. `test_graph` se borró el
+  16/12/2026 con los demás mundos de prueba: para volver a usarla, recuperarlo de git (commit `96792dc`).
 - Debug: `-select <nodo>`, `-tab <Pestaña>`, `-palette <atlas>` para capturar el editor.

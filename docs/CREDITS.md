@@ -8,8 +8,8 @@ Cómo leerla: lo que va sin marca está escrito en los créditos o archivos del 
 dónde). Lo marcado *(deducido)* no lo dice ningún archivo: es una suposición razonable y hay que
 confirmarla antes de ponerla en unos créditos públicos.
 
-Rutas de origen: la carpeta de mods es `C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/` (de
-aquí en adelante, `Q/`).
+Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
+`C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/`, con las mismas subcarpetas; de aquí en adelante, `Q/`).
 
 ## Resumen por canción
 

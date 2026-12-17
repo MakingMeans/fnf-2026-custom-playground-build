@@ -85,11 +85,14 @@ class CoolUtil
 	inline public static function dominantColor(sprite:flixel.FlxSprite):Int
 	{
 		var countByColor:Map<Int, Int> = [];
+		// con GPU Caching la imagen puede estar solo en la grafica: se leen sus pixeles del disco (16/12/2026)
+		var pixels:openfl.display.BitmapData = Paths.readablePixels(sprite.graphic);
+		if (pixels == null) return FlxColor.WHITE;
 		for(col in 0...sprite.frameWidth)
 		{
 			for(row in 0...sprite.frameHeight)
 			{
-				var colorOfThisPixel:FlxColor = sprite.pixels.getPixel32(col, row);
+				var colorOfThisPixel:FlxColor = pixels.getPixel32(col, row);
 				if(colorOfThisPixel.alphaFloat > 0.05)
 				{
 					colorOfThisPixel = FlxColor.fromRGB(colorOfThisPixel.red, colorOfThisPixel.green, colorOfThisPixel.blue, 255);

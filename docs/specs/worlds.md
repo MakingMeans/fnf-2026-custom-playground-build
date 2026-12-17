@@ -159,23 +159,17 @@ La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 
 ## Avisos esperados de `-check-worlds`
 
-Los mundos de prueba: "nunca se llega a este mundo". Los demás, ninguno.
+Ninguno.
 
 ## Mundos de prueba (no borrar por separado)
 
-| Mundo | Para qué |
-|---|---|
-| `test_graph` | Grafo de pruebas del editor (autoprueba) |
-| `test_subworld` | Interior del castillo de `test_graph` |
-| `test_world2` | Vecino lateral por la meta de `test_graph` |
-| `test_hub` | Mundo central con warps (pareja de estrellas con `test_world2`) |
-| `pilot_island` | Isla de muestra con tiles de SMW, sin niveles |
+| Mundo | Para qué## Mundos de prueba
 
-Falta decidir si se borran (también de `export/*/...`: compilar no borra archivos viejos).
+Borrados el 16/12/2026 (decisión del usuario): `test_graph`, `test_subworld`, `test_world2`, `test_hub` (el grafo de la autoprueba
+del editor) y `pilot_island` (isla de muestra con tiles de SMW), con sus lanzadores de `tests/`, `tools/build_pilot_island.py` y el
+fondo `overworld/backgrounds/smw_sea`, que solo usaba la isla. Si hicieran falta, están en git (commit `96792dc`).
 
-## Reglas
-
-- Al borrar un mundo, borrarlo también de `export/*/windows/bin/assets/shared/overworlds/`.
+indows/bin/assets/shared/overworlds/`.
 - Qué es pared y qué es suelo: los colores de W1 y W6 los reconoce `OverworldTerrain.classify`; un mundo con otra
   paleta lo dice en su campo `terrain` y el aspecto de sus caminos en `roads` (`overworld-data.md`).
 - Un fondo en mosaico necesita fotogramas sin recortar y de tamaño múltiplo del periodo de su patrón.
@@ -201,3 +195,4 @@ Hasta la última fila, con los números de antes (tabla de arriba).
 | 13/12/2026 | W10, con tres niveles menos (los que tachó el usuario). W3X, con los trazos de W1: contorno de un píxel y sombra de dos. En el Lost World, tres estrellas más: la fila de arriba de la S de «LOST» |
 | 14/12/2026 | El montículo y la escalera de W3X, ocultos hasta superar el castillo; entretanto, W1 con su costa entera |
 | 14/12/2026 | Música definitiva de los 19 mundos. El grafo se queda como está (decisión del usuario) |
+| 16/12/2026 | Borrados los mundos de prueba y la isla piloto |

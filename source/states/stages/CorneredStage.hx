@@ -6,6 +6,7 @@ import objects.Note;
 import objects.StrumNote;
 import openfl.display.BlendMode;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
+import states.stages.objects.DustinHUD;
 import states.stages.objects.DustinHUD.DustinIconGroup;
 
 /**
@@ -25,10 +26,16 @@ import states.stages.objects.DustinHUD.DustinIconGroup;
  *    ojo que sigue sus poses, nieve azul (shader "blue", hasta el 2157), fondo final y la barra de tiempo que decia
  *    3:19 se estira a 5:35.
  *  - Notas NOTE_undyne del jugador (68): vienen girando desde la flecha opuesta y se colocan en su sitio (solo visual).
+ *  - El hueso de data/scripts/boneHealth.hx del mod (ninguna cancion del mod lo carga; decision del usuario, 16/12/2026:
+ *    ponerlo en la fase de Undyne la Inmortal, pasos 1543-2156, de que sale ella a que el HUD se esconde): un hueso sobre
+ *    la barra de vida que la baja a 0,1 por segundo hasta el 55 % y hace que los aciertos curen x0,75 (ver `setBone`).
  */
 class CorneredStage extends DustinStage
 {
 	static inline final PATH:String = 'cornered/waterfall/';
+	/** boneHealth.hx: la vida baja 0.1 por segundo (de 2) hasta el 55 % y mientras esta el hueso los aciertos curan x0.75. */
+	static inline final BONE_DRAIN:Float = 0.1;
+	static inline final BONE_HIT_MULT:Float = 0.75;
 	/** NOTE_undyne: la ventana del mod (hitWindow 250 x 0.7, la mitad) y 255 ms de viaje antes. */
 	static inline final UNDYNE_FINISH:Float = 87.5;
 	static inline final UNDYNE_START:Float = 87.5 + 255;
@@ -42,6 +49,8 @@ class CorneredStage extends DustinStage
 	var whiteUndyne:Character;
 	var events:Map<Int, Void->Void>;
 	var lastStep:Int;
+	/** El hueso esta puesto (fase de Undyne la Inmortal). Sin valor inicial: create() lo pone. */
+	var boneOn:Bool;
 
 	// agua y nieve
 	var heat:ErrorHandledRuntimeShader;
@@ -52,6 +61,8 @@ class CorneredStage extends DustinStage
 	var snowOnCamera:Bool;
 	var snowTime:Float;
 	var heatTime:Float;
+	/** La distorsion de agua solo hace algo con fuerza (seccion fantasma): fuera, sin la pasada de filtro. */
+	var heatOn:Bool = false;
 
 	// ola de las flechas (anim.hx)
 	var waveOn:Bool;
@@ -68,6 +79,7 @@ class CorneredStage extends DustinStage
 		opponentLine = 0;
 		cameraTarget = 0;
 		lastStep = -1;
+		boneOn = false;
 		snowOn = snowOnCamera = false;
 		snowTime = FlxG.random.float(10, 100);
 		heatTime = FlxG.random.float(50, 300);
@@ -192,6 +204,9 @@ class CorneredStage extends DustinStage
 		// song_ui.hx: iconos de Sans y Undyne juntos
 		if (gf != null) hud.iconGroup = new DustinIconGroup(hud.iconP2, [dad.healthIcon, gf.healthIcon], [0, 2], hud);
 
+		// boneHealth.hx: el hueso de la barra de vida (empieza quitado; setBone lo pone y lo quita)
+		hud.createBone(PATH + 'bone_assets');
+
 		// anim.hx usa la posicion de las flechas al empezar
 		buildEvents();
 	}
@@ -241,6 +256,8 @@ class CorneredStage extends DustinStage
 		events.set(1541, function() camGame.shake(0.015, 0.3));
 		events.set(1543, undyingStart);
 		events.set(2183, function() beam.visible = false);
+		// el HUD se esconde (Change HUD Alpha a 0 en el 2156): el hueso se va con el
+		events.set(2156, function() setBone(false));
 		events.set(2157, function()
 		{
 			backEmitter.maxLimit = 3;
@@ -305,6 +322,7 @@ class CorneredStage extends DustinStage
 		blackOverlay.visible = false;
 		sprites.get('cracks').alpha = 0;
 		sprites.get('bones').alpha = 0;
+		setBone(true);
 		setSnow(true);
 		sprites.get('bg_end').alpha = 1;
 		sprites.get('ilumination_end').alpha = 1;
@@ -320,6 +338,21 @@ class CorneredStage extends DustinStage
 		backEmitter.duration = 0.35;
 		backEmitter.colors = [0xFFA5ECFC, 0xFF408696];
 		backEmitter.maxLimit = 40;
+	}
+
+	// ------------------------------------------------------------------ hueso (boneHealth.hx)
+	/**
+	 * boneAppear del mod. Mientras esta puesto: `update` baja la vida (0.1 por segundo mientras pase del 55 %: nunca mata)
+	 * y los aciertos del jugador curan x0.75 (onPlayerHit: `healthGain *= 0.75`; se suma al x0.75 de siempre de las
+	 * notas). El hueso lo dibuja `DustinHUD`. La bajada de vida es del hueso, no del rival cantando: pasa por
+	 * `healthLoss` (carta roja y opcion de vida perdida) y no por `drainHealth` (carta azul).
+	 */
+	function setBone(on:Bool)
+	{
+		if (hud == null || hud.bone == null || boneOn == on) return;
+		boneOn = on;
+		hud.setBone(on);
+		play.healthGain *= on ? BONE_HIT_MULT : 1 / BONE_HIT_MULT;
 	}
 
 	// ------------------------------------------------------------------ nieve (cornered-shader.hx)
@@ -342,6 +375,9 @@ class CorneredStage extends DustinStage
 		else lateGameShaders.remove(snow2);
 		refreshFilters();
 	}
+
+	override function stageShaderActive(s:ErrorHandledRuntimeShader):Bool
+		return s != heat || heatOn;
 
 	/** El mod quitaba la nieve de la camara mientras una tapa cubria camGame. */
 	override function onCoverer(camName:String, alpha:Float)
@@ -373,6 +409,7 @@ class CorneredStage extends DustinStage
 	function phantomIn()
 	{
 		if (heat != null) heat.setFloat('strength', 0.3);
+		heatOn = true;
 		if (gf != null)
 		{
 			gf.alpha = 1;
@@ -412,6 +449,7 @@ class CorneredStage extends DustinStage
 			gf.visible = true;
 		}
 		if (heat != null) heat.setFloat('strength', 0);
+		heatOn = false;
 		for (strum in play.opponentStrums.members) strum.alpha = 1;
 		frontEmitter.colors = [0xFF79FFD2, 0xFF409688];
 		backEmitter.colors = [0xFFA5ECFC, 0xFF408696];
@@ -440,6 +478,9 @@ class CorneredStage extends DustinStage
 			}
 		}
 		updateWave(elapsed);
+		// boneHealth.hx: si la vida pasa del 55 %, el hueso la baja (el limite hace que no pueda matar)
+		if (boneOn && !play.isDead && play.health > 2 * DustinHUD.BONE_HEALTH_LIMIT)
+			play.health -= BONE_DRAIN * elapsed * play.healthLoss;
 	}
 
 	/** anim.hx: las flechas suben y bajan en ola (20 px) mientras dura; entra y sale en 0.4 s. */

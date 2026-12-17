@@ -16,22 +16,20 @@ Los mundos se diseñan con el **Editor de Mundos** incluido en la build y se gua
 | Abrir el juego ya compilado | **`play.bat`** |
 | Abrir directamente el editor de mundos | **`run-editor.bat`** |
 | Abrir directamente un mapa para jugarlo | **`run-world.bat`** |
-| Jugar el mapa de pruebas `test_graph` | **`tests\test-world.bat`** |
-| Abrir `test_graph` en el editor | **`tests\test-editor.bat`** |
 | Recompilar y abrir | `run.bat` |
 
 Los dos `run-*` aceptan el nombre del mundo. Desde una consola en la raíz del repo:
 
 ```
-run-editor.bat test_subworld     abre el editor con ese mundo cargado
-run-world.bat test_subworld      entra a jugar ese mapa directamente
+run-editor.bat world2           abre el editor con ese mundo cargado
+run-world.bat world2            entra a jugar ese mapa directamente
 ```
 
 Para probar una transición sin recorrer el mapa, llama al ejecutable con `-from`: entra en el
 mundo como si BF llegara desde otro por una salida.
 
 ```
-export\debug\windows\bin\FNF2026Playground.exe -overworld test_world2 -from test_graph
+export\debug\windows\bin\FNF2026Playground.exe -overworld world2 -from world1
 ```
 
 Por dentro pasan `-overworld-editor` / `-overworld` al ejecutable, que los lee en `Main.hx`.
@@ -163,7 +161,7 @@ En la pestaña **Nodo**, junto a *Borrar nodo*, salen dos botones según el nodo
 
 *Crear submundo* y *Crear pareja* **guardan también este mundo**: el otro necesita verlo en disco
 (una salida sin destino busca a su mapa de fuera; un warp, a su pareja). Las etiquetas de estos
-nodos muestran a dónde llevan (`sub` / `> test_subworld`).
+nodos muestran a dónde llevan (`sub` / `> world2`).
 
 ### Aspecto de un nodo: la paleta de aspectos (A)
 
@@ -651,58 +649,13 @@ y se aparece encima de su tubería.
 
 ---
 
-## Mundo de pruebas: `test_graph`
+## Niveles de prueba
 
-Un mundo pequeño para comprobar que el grafo funciona. Fue el mundo por defecto hasta que llegó
-el mundo 1. Atajos en la carpeta `tests\`:
-`test-world.bat` para jugarlo y `test-editor.bat` para abrirlo en el editor.
+Los mundos de prueba (`test_graph`, `test_subworld`, `test_world2` y `test_hub`) y la isla de muestra `pilot_island` se
+borraron el 16/12/2026 (decisión del usuario), con sus lanzadores de `tests\` y `tools/build_pilot_island.py`. Si hicieran
+falta, están en git (commit `96792dc`).
 
-```
-[T1]───[T2]───[T3]
-         │      └──┐       camino en L (con un punto de curva)
-      (cruce)      │       cruce = nodo "empty" (punto de paso)
-         │       [T5]
-       [T4]        │       T4: callejón sin salida, hay que volver
-                [castillo]──(meta)     castillo = nodo "world" → test_subworld
-```
-
-| Nodo | Empieza | Al completarlo desbloquea |
-|---|---|---|
-| T1 | desbloqueado | T2 |
-| T2 | bloqueado | T3, cruce y T4 (bifurcación) |
-| T3 | bloqueado | T5 |
-| T4 | bloqueado | nada |
-| T5 | bloqueado | castillo |
-| castillo | bloqueado | meta, la salida hacia `test_world2` y la tubería (cuando superas `test_subworld`) |
-
-Desde la meta sale un camino hacia abajo que se va de la pantalla: es una salida con destino
-`test_world2`. Ese mundo tiene dos niveles (Mundo 2 - 1 y 2 - 2) y su salida de vuelta está
-fuera de la pantalla por arriba.
-
-**Mundo central `test_hub`**: dos warps, una tubería hacia `test_graph` y una estrella hacia
-`test_world2`. Sus parejas son la tubería bajo Tutorial 1 (la abre el castillo) y la estrella de
-bajo Mundo 2 - 1 (la abre Mundo 2 - 2, el último nivel de ese mundo). Para probar llegadas sin
-recorrer el mapa: `FNF2026Playground.exe -overworld test_hub -warp-from test_graph` (tubería) o
-`-overworld test_world2 -warp-from test_hub` (estrella).
-
-`test_subworld` son dos niveles en línea con dos salidas, una de cada tipo:
-
-```
- ···(salida)···[Sub 1]───[Sub 2]───[tubo]
- fuera de la pantalla              salida visible
-```
-
-| Nodo | Empieza | Al completarlo desbloquea |
-|---|---|---|
-| Sub 1 | desbloqueado | Sub 2 |
-| Sub 2 | bloqueado | tubo |
-| salida | desbloqueada, sin sprite, en x = -112 | — (al llegar, vuelves al castillo) |
-| tubo | bloqueado, sprite `overworld/pipe` | — (al llegar, vuelves al castillo) |
-
-T4 no tiene *Anim. completado* a propósito: al superarlo se queda igual (como los niveles de
-SMW), para poder ver los dos casos.
-
-Usa las canciones `tutorial1` … `tutorial5` de la semana `test_levels` (oculta en el modo
+Los niveles de todos los mundos usan las canciones `tutorial1` … `tutorial5` de la semana `test_levels` (oculta en el modo
 historia, visible en Freeplay). Son copias del chart del tutorial que conservan
 `"song": "Tutorial"` dentro, así que **reutilizan su audio** en vez de duplicarlo; por eso en
 la pausa se lee "Tutorial".
@@ -856,19 +809,6 @@ El progreso se guarda en el `FlxG.save` del juego, con la clave `overworldProgre
 (`"<mundo>::<nodo>"`, y `"<mundo>::<nodo>#secret"` para las salidas secretas; por eso los IDs no
 admiten `#`). Un nodo nuevo no hereda el progreso de uno borrado que tuviera su mismo ID,
 y renombrar un nodo se lleva su progreso al ID nuevo.
-
-## Isla piloto (`pilot_island`)
-
-Un mundo de muestra **sin niveles**, compuesto por código con los tiles de SMW: isla con costa
-curva y acantilado con espuma, una meseta alta, colinas, árboles, un claro de arena, un prado,
-estanques, un islote y rocas en el mar, sobre un fondo de mar animado hecho con el tile de agua
-(`overworld/backgrounds/smw_sea`). Se abre con `tests\test-pilot-island.bat`.
-
-Lo genera `tools/build_pilot_island.py` (necesita Pillow): el mapa se describe con celdas de la hoja
-original `art/overworld_source/smw_overworld_tiles.png` y funciones como `island()`, `cap()` y
-`stamp()`, y el script busca cada celda en el atlas y escribe el JSON. Con un nombre de archivo
-como argumento guarda además una vista previa. Tras regenerarlo hay que volver a compilar (o
-copiar el JSON a `export/.../assets/shared/overworlds/`) para verlo en el juego.
 
 ## Los mundos del juego
 
@@ -1147,7 +1087,7 @@ Se lanzan desde `export/debug/windows/bin` (el juego busca `assets\` en su carpe
 | `-overworld <mundo> -shot -fullmap` | Captura el mapa entero a escala 1, sin HUD, marco ni BF (ver "Imágenes de los mundos"). |
 | `-check-worlds` | Revisa todos los mundos de la build (también la partida entera) y enseña cómo quedaría la partida guardada con los números nuevos, sobre una copia; escribe el resultado en `check_worlds.txt` junto al exe y se cierra. |
 | `-song <canción> -test` | Juega una canción entera en botplay con capturas; ver `docs/SONG_PORTS.md` y `tools/run_songtest.ps1`. |
-| `-overworld-editor test_graph -selftest` | Prueba los botones de unir mundos, el aspecto desde la paleta, deshacer (con progreso, tiles y submundos), pintar, grupos, el rectángulo, las capas, el cuentagotas, copiar / cortar / pegar / mover, las piezas, los avisos nuevos, los pendientes y los de la partida entera. Escribe `SELFTEST OK/FAIL` por consola (83 comprobaciones; al acabar deja elegida una pieza, con su barra de acciones, para poder capturar la ventana) y borra sus mundos `zz_*`. |
+| `-overworld-editor test_graph -selftest` | (Necesita `test_graph`, borrado el 16/12/2026: está en git, commit `96792dc`.) Prueba los botones de unir mundos, el aspecto desde la paleta, deshacer (con progreso, tiles y submundos), pintar, grupos, el rectángulo, las capas, el cuentagotas, copiar / cortar / pegar / mover, las piezas, los avisos nuevos, los pendientes y los de la partida entera. Escribe `SELFTEST OK/FAIL` por consola (83 comprobaciones; al acabar deja elegida una pieza, con su barra de acciones, para poder capturar la ventana) y borra sus mundos `zz_*`. |
 | `-playtest` | Monta 5 mundos de demostración con las funciones del editor y los juega por código: una canción de verdad, castillo, tuberías y una estrella (con capturas a mitad del viaje), salida lateral, menú, R, un mapa sin nodos abiertos, probar desde un nodo cerrado, salidas secretas (sin fallos, por precisión y el modo canción), un nodo de N superados, un atajo con condición, la cámara del revelado, el iris y el otro sprite de jugador (111 comprobaciones). Deja `playtest_result.txt` y capturas en `playtest_shots\` (también del editor), borra sus mundos `zz_demo*` y se cierra. En cada captura comprueba que ningún sprite use una imagen ya liberada. |
 
 Ninguna toca la partida del usuario ni simula teclas. `tools/run_playtest.ps1` lanza la prueba
@@ -1155,8 +1095,8 @@ jugable y muestra su resultado.
 
 **Dónde está BF también se guarda** (clave `overworldPosition`: mundo, nodo y la pila de
 submundos): al abrir el juego otra vez, sigue en el mismo sitio, aunque sea dentro de un castillo.
-Se recupera al entrar desde el título y con `run-world.bat` / `tests\test-world.bat` (el mundo por
-defecto). Si abres a propósito otro mundo (`run-world.bat test_subworld`) o usas `-from`, se
+Se recupera al entrar desde el título y con `run-world.bat` (el mundo por
+defecto). Si abres a propósito otro mundo (`run-world.bat world2`) o usas `-from`, se
 empieza en ese mundo como siempre. Probando desde el editor (CTRL+T) no se guarda. La debug y la
 release comparten partida.
 

@@ -81,6 +81,7 @@ class MainMenuState extends MusicBeatState
 
 	override function create()
 	{
+		if (Paths.freeOnNextMenu) Paths.clearAllMemory(); // al volver de una cancion (16/12/2026)
 		ensureMenuMusic();
 		// desde la portada y los logros se entra sin fundido (el fondo sigue); desde lo demas, con el encuadre ya puesto
 		if (!FlxTransitionableState.skipNextTransOut) NightScene.snapToMenu();

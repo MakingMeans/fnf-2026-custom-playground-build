@@ -2,7 +2,7 @@
 (carpeta sanic) a este juego.
 
 Uso:  python tools/ports/sonic_exe.py [carpeta sanic] [--pause] [--only=cancion[,cancion]]
-      (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/sanic)
+      (por defecto <MODS>/sanic)
       --pause: solo copia lo del menu de pausa (substates/SonicPauseSubState.hx), sin rehacer las canciones
       --only=endless-jp: solo esas canciones (chaos, endless-us, endless-jp, found-you); la pausa se copia siempre
 Necesita Pillow (para pasar las imagenes .webp a .png) y numpy.
@@ -35,9 +35,11 @@ import urllib.parse
 
 import numpy as np
 from PIL import Image, ImageFilter
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
+from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = next((a for a in sys.argv[1:] if not a.startswith('--')), 'C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/sanic')
+SRC = next((a for a in sys.argv[1:] if not a.startswith('--')), MODS + '/sanic')
 EXE = os.path.join(SRC, 'Vs Sonic.exe')
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 SONGS = os.path.join(ROOT, 'assets', 'base_game', 'songs')
@@ -851,12 +853,49 @@ def port_endless_jp_game_over(mod):
         write('music/endless-jp/%s.ogg' % name, mod.read('contents/MAJIN/music/%s.ogg' % name))
 
 
+# Carteles Future/Past (revision del usuario, 16/12/2026). En el mod cada cartel sube en 2 pulsos y se va en otros 2, asi
+# que ya no se ve cuando se canta la palabra, que va con el cambio de fondo (1,6 s despues del evento). Aqui el evento se
+# retrasa 2 pulsos: el cartel llega al centro justo en la palabra. Y el de 140,8 s decia "past", pero a los 142,4 s se
+# canta lo mismo que a los 91,2 s (el "future" del primero; comparado en el espectrograma de Voices.ogg) y el fondo
+# pasa otra vez a la sala de las teles ("cfbg", el futuro): aqui es "future".
+SIGN_FIXES = {140800: 'future'}
+
+
+def fix_endless_jp_signs(path=None):
+    path = path or os.path.join(SHARED, 'data', 'endless-jp', 'endless-jp-hard.json')
+    with open(path, encoding='utf-8-sig') as f:
+        chart = json.load(f)
+    song = chart['song'] if isinstance(chart.get('song'), dict) else chart
+    delay = 2 * 60000 / song['bpm']
+    signs, kept = [], []
+    for time, group in song.get('events', []):
+        rest = [e for e in group if e[0] != 'sign']
+        signs += [(time, e) for e in group if e[0] == 'sign']
+        if rest:
+            kept.append([time, rest])
+    if not signs or any(abs(t - (140800 + delay)) < 1 for t, _ in signs):
+        return 0  # ya arreglado
+    for time, e in signs:
+        new = [e[0], SIGN_FIXES.get(round(time), e[1]), e[2]]
+        at = round(time + delay, 4)
+        group = next((g for g in kept if abs(g[0] - at) < 0.5), None)
+        if group:
+            group[1].append(new)
+        else:
+            kept.append([at, [new]])
+    kept.sort(key=lambda g: g[0])
+    song['events'] = kept
+    write(path, json.dumps(chart, indent='\t', ensure_ascii=False) + '\n')
+    return len(signs)
+
+
 def port_endless_jp(mod):
     notes, events = port_chart(mod, 'contents/MAJIN/data/endless-jp/endless-jp.json', 'endless-jp', ENDLESS_JP_CHARACTERS, 'mazin',
                                'endless-jp/noteSkins/NOTE_assetsJP', {
                                    # gameOver.hx del mod: bf-dead general (el de endless-us), ojojojo y la musica de MAJIN
                                    'gameOverChar': 'endless-us-bf-dead', 'gameOverSound': 'endless-jp/ojojojo',
                                    'gameOverLoop': 'endless-jp/gameOver', 'gameOverEnd': 'endless-jp/gameOverEnd'})
+    fix_endless_jp_signs()
     port_characters(mod, 'MAJIN', ENDLESS_JP_CHARACTERS, ENDLESS_JP_CHARACTER_IMAGES, ENDLESS_JP_ICONS)
     port_endless_jp_stage(mod)
     port_endless_jp_scripts(mod)

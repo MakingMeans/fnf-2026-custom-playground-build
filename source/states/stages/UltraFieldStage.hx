@@ -64,6 +64,8 @@ class UltraFieldStage extends GorefieldStage
 		gameOverMusic = 'gorefield/gameover_sansfield_loop';
 		gameOverEnd = 'gorefield/gameover_sansfield_end';
 		gameOverBpm = 148;
+		// revision del usuario (16/12/2026): las Blue y Orange castigan el doble que en el mod (solo aqui)
+		specialDamageMult = 2;
 
 		measureTweens = [];
 		beatTweens = [];

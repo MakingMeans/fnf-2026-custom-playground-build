@@ -2,7 +2,7 @@
 field) a este juego.
 
 Uso:  python tools/ports/gorefield.py [carpeta del mod] [--only=ultra-field|mondaylovania|cataclysm|cat-patella]
-      (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/field/mods/gorefield)
+      (por defecto <MODS>/field/mods/gorefield)
 Necesita Pillow y el ffmpeg de Krita (tools/ports/codename.py).
 
 Gorefield (V2) es un mod de Codename Engine 0.1.0: la mayor parte de lo que se ve lo hacen sus scripts globales
@@ -73,6 +73,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import codename as cn  # noqa: E402
 import texture_fit as tf  # noqa: E402
 from PIL import Image  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
+from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 args = list(sys.argv[1:])
@@ -86,7 +88,7 @@ if '--screen-scale' in args:
     i = args.index('--screen-scale')
     SCREEN_SCALE = float(args[i + 1])
     del args[i:i + 2]
-SRC = args[0] if args else 'C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/field/mods/gorefield'
+SRC = args[0] if args else MODS + '/field/mods/gorefield'
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 SONGS = os.path.join(ROOT, 'assets', 'base_game', 'songs')
 LISTS = os.path.join(ROOT, 'assets', 'shared')

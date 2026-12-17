@@ -84,6 +84,7 @@ class OverworldTerrain
 		for (spr in sprites)
 		{
 			if (spr == null || spr.frame == null || spr.frame.angle != FlxFrameAngle.ANGLE_0) continue;
+			if (spr.frame.parent == null || spr.frame.parent.bitmap == null || spr.frame.parent.bitmap.image == null) continue; // solo en la grafica: no se puede leer
 			usable.push(spr);
 			minX = Math.min(minX, Math.floor(spr.x));
 			minY = Math.min(minY, Math.floor(spr.y));

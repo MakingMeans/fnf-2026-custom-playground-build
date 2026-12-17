@@ -62,8 +62,10 @@ typedef GodSprite =
  * Cambio de personaje (data/events/Change Character.hx del mod): el nuevo ocupa el sitio del viejo (su posicion de
  * escenario, con lo que se hubiera movido), empieza en su misma animacion y fotograma, y con alpha 1.
  *
+ * La transformacion de godfield-alto (105,8 s): en el mod el "Play Animation [0, transition]" iba antes del cambio y le
+ * tocaba a jippi (no la tiene), asi que no se veia; el conversor quita ese evento y aqui la hace godfield-alto al entrar
+ * (`TRANSFORMS`; revision del usuario, 16/12/2026).
  * Fallos del mod que se mantienen como se veian:
- *  - "Play Animation [0, transition]" de los 105,8 s se aplicaba a jippi (no la tiene): el conversor lo quita.
  *  - El sonido de muerte de Godfield solo con el primer BF (stage_gameovers.hx solo conocia god-nermal); con los demas,
  *    el de Psych por defecto (`GODFIELD_SOUND_FIRST_BF_ONLY`). El personaje del game over es siempre godnermaldeath.
  * No se portan: el cuadro del easter egg (paintings.hx), el pixelado que el mod tenia comentado, cutscene.mp4 y los
@@ -116,6 +118,8 @@ class CataclysmStage extends GorefieldStage
 	/** Strumline de Codename y personaje de cada angel (song_events.hx: aparecen 4, 5, 3 y 2). */
 	static final ANGEL_LINES:Array<Int> = [2, 3, 4, 5];
 	static final ANGEL_CHARS:Array<String> = ['cataclysm-angel', 'cataclysm-angel2', 'cataclysm-angel-flip', 'cataclysm-angel-flip2'];
+	/** Personajes que entran con su animacion de transformacion (ver swapCharacter). */
+	static final TRANSFORMS:Map<String, String> = ['cataclysm-godfield-alto' => 'transition'];
 
 	/** Videos (VideoHandler.load del mod) y ms de cancion en que empieza cada uno (pasos 0, 1585 y 3533). */
 	static final VIDEOS:Array<String> = ['cataclysm/intro', 'cataclysm/cinematic-1', 'cataclysm/cinematic-2'];
@@ -650,6 +654,15 @@ class CataclysmStage extends GorefieldStage
 		lockedChars.remove(old); // como el "Change Character" de Psych en CodenameStage
 		retire(old, player);
 		characterChanged();
+		// la transformacion de jippi en godfield-alto (105,8 s; revision del usuario, 16/12/2026): el "Play Animation
+		// [0, transition]" del chart iba antes del cambio y le tocaba a jippi, que no la tiene, asi que en el mod no se veia.
+		// Aqui la hace el nuevo, como un "Play Animation" normal (1,5 s; las notas del rival vuelven a los 107,2 s)
+		var transform:String = TRANSFORMS.get(name);
+		if (transform != null && char.hasAnimation(transform))
+		{
+			char.playAnim(transform, true);
+			char.specialAnim = true;
+		}
 		if (Conductor.songPosition > strumTime + 1000) cleanup([]); // poniendose al dia (empezando a mitad): fuera ya
 	}
 

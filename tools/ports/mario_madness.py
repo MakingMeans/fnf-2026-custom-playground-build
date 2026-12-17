@@ -2,7 +2,7 @@
 mamami) a este juego.
 
 Uso:  python tools/ports/mario_madness.py [carpeta assets del mod] [--pause] [--only=<cancion>] [--fonts=<carpeta>]
-      (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/mamami/assets)
+      (por defecto <MODS>/mamami/assets)
       --pause: solo copia lo del menu de pausa (substates/MarioPauseSubState.hx), sin rehacer las canciones
       --only=no-party: solo esa cancion (y lo que comparte: piezas comunes, fuentes, su escenario, semana y listas)
       --fonts=<carpeta>: busca ahi las fuentes (assets/fonts de una copia del repo del mod) antes de descargarlas
@@ -60,9 +60,11 @@ import os
 import shutil
 import sys
 import urllib.request
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
+from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = next((a for a in sys.argv[1:] if not a.startswith('--')), 'C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/mamami/assets')
+SRC = next((a for a in sys.argv[1:] if not a.startswith('--')), MODS + '/mamami/assets')
 ONLY = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--only=')), None)
 LOCAL_FONTS = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--fonts=')), None)
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
@@ -375,6 +377,9 @@ SONG_DATA = {
                         ['images/characters/demise/' + name for name in (
                             'Demise_BF_Assets', 'Demise_BF_Assets_Underground', 'MX_Demise_Assets',
                             'MX_Demise_Assets_Underground', 'MX_DEMISE_GameOver_Assets')],
+        # Fotogramas con mucho borde transparente (la cinematica: Cutscene3 son 225 MB de recuadros con 37 MB de dibujo):
+        # se recortan uno a uno y se reempaquetan, sin perder nada (16/12/2026, memoria de Demise)
+        'repack_atlases': ['images/demise/cutscene/DemiseBF_Cutscene%d' % i for i in range(1, 5)],
         'game_over': {
             'gameOverChar': 'demise-bf-dead',
             'gameOverSound': 'demise/MXdeathdemise',
@@ -645,6 +650,64 @@ def crop_atlas(rel):
     return before, cropped.size
 
 
+def repack_atlas(rel, max_width=8192, padding=2):
+    """Recorta el borde transparente de cada fotograma de un atlas Sparrow ya copiado y lo vuelve a empaquetar.
+
+    Sin perder nada: cada fotograma guarda su tamano original (frameWidth/frameHeight) y frameX/frameY dicen donde va
+    lo recortado, asi que flixel lo dibuja en el mismo sitio. Los fotogramas repetidos (mismo recuadro) se guardan una
+    vez. Devuelve (ancho, alto) antes y despues, o None si el atlas tiene fotogramas girados."""
+    import xml.etree.ElementTree as ET
+    from PIL import Image
+    png = os.path.join(SHARED, *rel.split('/')) + '.png'
+    tree = ET.parse(png[:-4] + '.xml')
+    subs = list(tree.getroot().iter('SubTexture'))
+    if any(sub.get('rotated') == 'true' for sub in subs):
+        return None
+    img = Image.open(png).convert('RGBA')
+    alpha = img.getchannel('A')
+    pieces = {}  # recuadro original -> (recorte dentro del recuadro, imagen recortada)
+    for sub in subs:
+        box = tuple(int(float(sub.get(k))) for k in ('x', 'y', 'width', 'height'))
+        if box in pieces:
+            continue
+        x, y, w, h = box
+        bbox = alpha.crop((x, y, x + w, y + h)).getbbox() or (0, 0, 1, 1)
+        pieces[box] = (bbox, img.crop((x + bbox[0], y + bbox[1], x + bbox[2], y + bbox[3])))
+    # estanterias: de mas alto a mas bajo, con el ancho de un cuadrado de la misma area (como mucho max_width)
+    area = sum((p.width + padding) * (p.height + padding) for _, p in pieces.values())
+    width = min(max_width, max(max(p.width for _, p in pieces.values()) + padding, int(area ** 0.5 * 1.1)))
+    placed, cx, cy, shelf = {}, 0, 0, 0
+    for box in sorted(pieces, key=lambda b: -pieces[b][1].height):
+        piece = pieces[box][1]
+        if cx + piece.width > width:
+            cx, cy, shelf = 0, cy + shelf + padding, 0
+        placed[box] = (cx, cy)
+        cx += piece.width + padding
+        shelf = max(shelf, piece.height)
+    out = Image.new('RGBA', (width, cy + shelf), (0, 0, 0, 0))
+    for box, (px, py) in placed.items():
+        out.paste(pieces[box][1], (px, py))
+    for sub in subs:
+        box = tuple(int(float(sub.get(k))) for k in ('x', 'y', 'width', 'height'))
+        bbox, piece = pieces[box]
+        frame_x = int(float(sub.get('frameX', 0)))
+        frame_y = int(float(sub.get('frameY', 0)))
+        frame_w = sub.get('frameWidth', str(box[2]))
+        frame_h = sub.get('frameHeight', str(box[3]))
+        sub.set('x', str(placed[box][0]))
+        sub.set('y', str(placed[box][1]))
+        sub.set('width', str(piece.width))
+        sub.set('height', str(piece.height))
+        sub.set('frameX', str(frame_x - bbox[0]))
+        sub.set('frameY', str(frame_y - bbox[1]))
+        sub.set('frameWidth', frame_w)
+        sub.set('frameHeight', frame_h)
+    before = img.size
+    out.save(png)
+    tree.write(png[:-4] + '.xml', encoding='utf-8', xml_declaration=True)
+    return before, out.size
+
+
 def port_audio(song):
     for name in ('Inst.ogg', 'Voices.ogg'):
         copy('songs/%s/%s' % (song, name), os.path.join(SONGS, song, name))
@@ -896,6 +959,10 @@ def main():
             sizes = crop_atlas(rel)
             if sizes and sizes[0] != sizes[1]:
                 print('  recortado %s: %dx%d -> %dx%d' % ((rel.split('/')[-1],) + sizes[0] + sizes[1]))
+        for rel in info.get('repack_atlases', []):
+            sizes = repack_atlas(rel)
+            if sizes:
+                print('  reempaquetado %s: %dx%d -> %dx%d' % ((rel.split('/')[-1],) + sizes[0] + sizes[1]))
         if 'gray_splash' in info:
             port_gray_splash(*info['gray_splash'])
         if 'color_splash' in info:

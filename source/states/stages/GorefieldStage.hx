@@ -42,6 +42,7 @@ import substates.GorefieldPauseSubState;
  *      Orange: hay que tocarla, con la mitad de ventana. Si pasa: -0.25 y el sonido, sin contar fallo (en el mod el
  *        fallo se cancelaba) y desaparece. Al tocarla no hay chispazo ni brillo en la flecha.
  *      Las flechas del jugador se tinen de naranja/azul 250 ms antes de que llegue una de esas notas.
+ *      Los 0.25 van por `specialDamageMult` (1; Ultra Field lo pone a 2: revision del usuario, 16/12/2026).
  *  - Estelas (FlxTrail con beforeCache/afterCache): objects/GorefieldTrail. Color como FlxInterpolateColor:
  *    `GorefieldColor`. Shaders: `makeShader` / `setCameraShaders` (CodenameStage) y `setGameShaders` (sobre FlxG.game,
  *    como `FlxG.game.addShader` del mod; se quitan al salir).
@@ -89,6 +90,8 @@ class GorefieldStage extends CodenameStage
 	var gameOverMusic:String;
 	var gameOverEnd:String;
 	var gameOverBpm:Float;
+	/** Cuanto castigan las notas Blue (tocada) y Orange (perdida): 1 = los 0,25 del mod; Ultra Field, 2. */
+	var specialDamageMult:Float;
 
 	// --- camara y zoom (stage_cammovement.hx, stage_camzooming.hx)
 	var camFollowChars:Bool;
@@ -141,6 +144,7 @@ class GorefieldStage extends CodenameStage
 		strumTint = true;
 		gameOverMusic = 'gameOver';
 		gameOverEnd = 'gameOverEnd';
+		specialDamageMult = 1;
 		gameOverBpm = 100;
 
 		camFollowChars = true;
@@ -251,10 +255,10 @@ class GorefieldStage extends CodenameStage
 	inline function kindOf(note:Note):String
 		return note.extraData.exists('gorefield') ? note.extraData.get('gorefield') : null;
 
-	/** -0.25 y el sonido de Sansfield (Blue tocada u Orange perdida). */
+	/** -0.25 (por specialDamageMult) y el sonido de Sansfield (Blue tocada u Orange perdida). */
 	function specialDamage()
 	{
-		play.health -= SPECIAL_DAMAGE * play.healthLoss;
+		play.health -= SPECIAL_DAMAGE * specialDamageMult * play.healthLoss;
 		FlxG.sound.play(Paths.sound(SPECIAL_SOUND));
 	}
 

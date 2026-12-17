@@ -18,10 +18,11 @@ import sys
 import tempfile
 
 from PIL import Image, ImageDraw
+from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED = os.path.join(ROOT, 'assets', 'shared')
-Q = 'C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/'
+Q = MODS + '/'
 MM = Q + 'mamami/assets/'
 DUSTIN = Q + 'dustin/mods/dustin/'
 

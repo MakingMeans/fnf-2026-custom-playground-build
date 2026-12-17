@@ -67,6 +67,11 @@ class HakureiStage extends CodenameStage
 	static inline final POWER_HEAL:Float = 0.2;
 	static inline final DANMAKU_WINDOW:Float = 45;
 	static inline final DANMAKU_HIT_MULT:Float = 0.3;
+	// mas suave que el mod (revision del usuario, 16/12/2026): 7 estrellas al empezar (el mod, 5) y, tras perder una,
+	// INVULN_TIME s en que nada quita otra (las estrellas parpadean); al perderla suena el golpe de Touhou.
+	// INVULN_TIME: 1,5 s al principio; 2 s desde su respuesta del 16/12/2026 ("mas invulnerabilidad")
+	public static inline final START_STARS:Int = 7;
+	static inline final INVULN_TIME:Float = 2;
 	// bomba
 	static inline final BOMB_TIME:Float = 3;
 	// sprites del mod
@@ -159,6 +164,9 @@ class HakureiStage extends CodenameStage
 	// bomba, camara del mod
 	var bombs:Int;
 	var bombTimer:Float;
+	var invulnTimer:Float;
+	/** Las cartas con las estrellas: la azul para las balas (danmaku_NOTE) y la cafe para la que dejaria sin ninguna. */
+	var cardLife:backend.CardLife;
 	var camOffsetTarget:FlxPoint;
 	var camOffset:FlxPoint;
 
@@ -190,6 +198,9 @@ class HakureiStage extends CodenameStage
 		lastStep = -1;
 		bombs = HakureiHUD.MAX_BOMBS;
 		bombTimer = 0;
+		invulnTimer = 0;
+		cardLife = new backend.CardLife();
+		Paths.sound('danmaku/death');
 		reimuHold = flandreHold = 0;
 		flandreArrived = flandreWandering = fourOfAKind = false;
 		typing = false;
@@ -225,6 +236,19 @@ class HakureiStage extends CodenameStage
 		return out;
 	}
 
+	/**
+	 * Tinte y alfa de un retrato del dialogo a la vez. FlxTween.color tambien pone el alfa del color en el sprite
+	 * (y sprite.color no lleva alfa): sin esto el retrato que no habla acababa opaco en vez de al 0,6.
+	 */
+	function tintPortrait(portrait:FlxSprite, color:FlxColor, alpha:Float)
+	{
+		var from:FlxColor = portrait.color;
+		from.alphaFloat = portrait.alpha;
+		var to:FlxColor = color;
+		to.alphaFloat = alpha;
+		FlxTween.color(portrait, 0.25, from, to, {ease: FlxEase.quadOut});
+	}
+
 	/** Escala para que una imagen reducida se vea al tamano del mod. */
 	function scaleFor(key:String, scale:Float):Float
 	{
@@ -257,6 +281,7 @@ class HakureiStage extends CodenameStage
 		GameOverSubstate.characterName = boyfriend.curCharacter; // sin personaje muerto: reusa a Reimu (oculta)
 		play.pauseMenuFactory = function() return new HakureiPauseSubState();
 		play.pressMissDamage = 0; // los fallos los cobra esta clase (noteMissPress)
+		play.health = START_STARS * 2 / HakureiHUD.MAX_STARS; // 2 de vida = 10 estrellas
 		setupNotes();
 
 		// en camGame, delante de los personajes (en el orden del mod)
@@ -739,13 +764,13 @@ class HakureiStage extends CodenameStage
 		speaker.visible = true;
 		FlxTween.cancelTweensOf(speaker);
 		speaker.x = reimu ? leftX - 25 : rightX + 25;
-		FlxTween.tween(speaker, {x: reimu ? leftX : rightX, alpha: 1}, 0.25, {ease: FlxEase.quadOut});
-		FlxTween.color(speaker, 0.25, speaker.color, FlxColor.WHITE);
+		FlxTween.tween(speaker, {x: reimu ? leftX : rightX}, 0.25, {ease: FlxEase.quadOut});
+		tintPortrait(speaker, FlxColor.WHITE, 1);
 		if (other.visible)
 		{
 			FlxTween.cancelTweensOf(other);
-			FlxTween.tween(other, {x: reimu ? rightX + 25 : leftX - 25, alpha: 0.6}, 0.25, {ease: FlxEase.quadOut});
-			FlxTween.color(other, 0.25, other.color, 0xFF666666);
+			FlxTween.tween(other, {x: reimu ? rightX + 25 : leftX - 25}, 0.25, {ease: FlxEase.quadOut});
+			tintPortrait(other, 0xFF666666, 0.6);
 		}
 		targetText = line.text;
 		typedChars = 0;
@@ -1059,6 +1084,7 @@ class HakureiStage extends CodenameStage
 			bombTimer -= elapsed;
 			clearBullets();
 		}
+		if (invulnTimer > 0) invulnTimer -= elapsed;
 
 		var shader:ErrorHandledRuntimeShader = phase == 1 ? phase1Shader : phase2Shader;
 		if (shader != null) shader.setFloat('iTime', shaderTime);
@@ -1119,6 +1145,7 @@ class HakureiStage extends CodenameStage
 		if (hud == null) return;
 		hud.bombs = bombs;
 		hud.bombActive = bombTimer > 0;
+		hud.invulnerable = invulnTimer > 0;
 		hud.update(elapsed);
 	}
 
@@ -1144,8 +1171,8 @@ class HakureiStage extends CodenameStage
 			case 'danmaku':
 				// el mod anulaba el golpe a mas de 45 ms (la nota se iba sin hacer nada)
 				if (Math.abs(note.strumTime - Conductor.songPosition) > DANMAKU_WINDOW) return;
-				play.health -= DANMAKU_DAMAGE * play.healthLoss;
 				FlxG.sound.play(Paths.sound('hakurei-ii/danmaku_hit'));
+				if (cardLife.poison(1) > 0) loseStar(DANMAKU_DAMAGE); // carta azul: las balas no quitan nada
 			case 'power':
 				play.health += POWER_HEAL * play.healthGain;
 				FlxG.sound.play(Paths.sound('hakurei-ii/power_up'));
@@ -1212,7 +1239,26 @@ class HakureiStage extends CodenameStage
 
 	function missDamage()
 	{
-		if (bombTimer <= 0) play.health -= MISS_DAMAGE * play.healthLoss;
+		if (bombTimer <= 0) loseStar(MISS_DAMAGE);
+	}
+
+	/**
+	 * Pierde una estrella (16/12/2026): nada durante la invulnerabilidad; si era la ultima, la carta cafe la salva una vez. Al perderla
+	 * suena el golpe de Touhou (danmaku/death, de Touhou 10) y empiezan INVULN_TIME s sin perder otra, con las estrellas parpadeando.
+	 */
+	function loseStar(damage:Float)
+	{
+		if (invulnTimer > 0 || play.isDead || play.endingSong || play.health <= 0.0001) return; // ya sin estrellas: muere este fotograma
+		var loss:Float = damage * play.healthLoss;
+		if (play.health - loss <= 0.0001 && !play.practiceMode && cardLife.savesLife())
+		{
+			invulnTimer = INVULN_TIME;
+			return;
+		}
+		play.health -= loss;
+		if (play.health <= 0.0001) return; // la ultima: el game over trae su sonido
+		invulnTimer = INVULN_TIME;
+		FlxG.sound.play(Paths.sound('danmaku/death'), 0.7);
 	}
 
 	// ------------------------------------------------------------------ pausa y game over

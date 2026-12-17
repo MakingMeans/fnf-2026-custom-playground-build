@@ -1,6 +1,6 @@
 # Cartas, inventario, interruptores y tutorial del mapa
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 14/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 16/12/2026
 
 Los ocho interruptores del mapa no llevan a una canción: se entra a una sala con el botón enorme delante, se pulsa con el ratón
 y sale una **carta** de su color, para siempre. En el mapa, la tecla de **inventario** (I) abre un menú al estilo de Undertale
@@ -17,6 +17,7 @@ La primera vez que se entra al mapa sale un **tutorial** en el cuadro de bienven
 | `source/states/SwitchRoomState.hx` | La sala del interruptor |
 | `source/substates/OverworldTutorialSubState.hx` | El tutorial de la primera vez |
 | `source/objects/UndertaleUI.hx` | Cuadros, letras, cartas y corazón de los menús (los usa también la tienda de Gaster) |
+| `source/backend/CardLife.hx` | Las cartas en las canciones con vida propia en enteros (ver «Vidas propias») |
 | `source/objects/CardHud.hx` | Las cartas en la canción: abajo a la izquierda 4 s, y otra vez cuando una actúa |
 | `source/states/PlayState.hx` | Los efectos: `cardSavesLife` (café), `drainHealth` (azul), `secretHint` (amarilla), `holdStrums`/`releaseStrums` (morada) |
 | `source/objects/Note.hx` | Las flechas negras (`Note.BLACK_NOTE`, tipo `Black Note`) |
@@ -68,12 +69,48 @@ mismo poder en pequeño— y dorso rojo con la admiración de los interruptores.
 - **Freeplay**: no hay cartas equipadas ni EXP. Las flechas negras se pueden pulsar si se tiene la carta negra.
 - **EXP**: la de la canción la primera vez que se supera el nivel y el 20 % las siguientes (`OverworldData.awardLevelXP`).
 
+## Vidas propias (16/12/2026)
+
+Algunas canciones no usan la barra de vida: Prey cuenta **anillos**, Hakurei II **estrellas** y SteamUnlocked **corazones**. Para que las
+cartas también valgan ahí, cada escenario crea un `backend/CardLife` al empezar y le pasa lo que gana y lo que pierde:
+
+| Método | Carta | Qué hace |
+|---|---|---|
+| `gain(n)` | Verde | Devuelve lo que se gana de verdad: +5 %, acumulado (de cada 20 ganadas, una más) |
+| `lose(n)` | Roja | Devuelve lo que se pierde de verdad: −5 %, acumulado (de cada 20 perdidas, una no; de un golpe que quita 40, se quedan 2) |
+| `poison(n)` | Azul | Lo que en esa canción hace de veneno (lo que hay que no tocar) no quita nada: devuelve 0 |
+| `savesLife()` | Café | Lo que va a pasar le deja sin vidas: la primera vez de la canción no pasa (devuelve `true`, ya suena y sale en el HUD) |
+
+Cada vez que una actúa sale en `CardHud`. Si la vida propia es `play.health` (Hakurei II: 2 de vida = 10 estrellas), la verde y la roja
+ya van en `healthGain`/`healthLoss` y solo hacen falta `poison` y `savesLife`.
+
+## Efectos propios de una canción (planeados, sin programar)
+
+Algunas cartas no tienen nada sobre lo que actuar en una canción concreta. Ahí pueden tener un efecto propio, distinto del general.
+**Decisión del usuario (16/12/2026): se anotan aquí y no se programan todavía.** Antes hay que enseñarle al jugador qué hace cada carta en
+cada canción (por ejemplo, en el inventario o en `CardHud` al empezar la canción), porque si no, no tiene forma de saberlo.
+
+Mecánicas de vida de una canción con las cartas generales (sin efecto propio): **Cornered**, fase de Undyne la Inmortal (16/12/2026): el hueso de
+la barra baja la vida 0,1/s hasta el 55 % por `healthLoss` (la roja la reduce; la azul no, no es el rival cantando) y los aciertos curan ×0,75
+(se suma a la verde por `healthGain`); nunca mata, así que la café no actúa.
+
+| Canción | Carta | Efecto propio | Estado |
+|---|---|---|---|
+| Prey | Azul | Un golpe de los peligros quita la mitad de los anillos, no todos | Decidido, sin programar |
+
+| Canción | Verde | Roja | Azul | Café |
+|---|---|---|---|---|
+| Prey (anillos) | Al coger anillos | Al fallar (−1) y en un golpe (pierde todos) | — (no hay veneno ni rival que quite vida; efecto propio planeado, abajo) | Sin anillos, el fallo o golpe que mataría; después, 2 s de invulnerabilidad |
+| Hakurei II (estrellas) | `power_NOTE` (por `healthGain`) | Fallos y balas (por `healthLoss`) | Tocar una `danmaku_NOTE` no quita estrella | La que dejaría sin ninguna; después, 2 s de invulnerabilidad |
+| SteamUnlocked (corazones = `play.health`: 2 de vida = 5 corazones) | Notas (por `healthGain`) | Fallos (por `healthLoss`) y golpes de la batalla (`0,5 × healthLoss`) | Los golpes de la batalla (filas y columnas: lo que no hay que tocar) no quitan nada | El golpe de la batalla que dejaría sin corazones; los 0,5 s de invulnerabilidad de siempre |
+
 ## Invariantes (no romper)
 
 - R dos veces en un mundo no quita las cartas: son permanentes (petición del usuario).
 - Un escenario que quite vida porque el rival canta tiene que usar `play.drainHealth`, no `health -=`.
 - Un ataque nuevo que mate de un golpe: si quita más de una barra (2) ya lo para la café en `set_health`; si deja la vida a un valor fijo, hay
-  que preguntar antes a `play.cardSavesLife()`. Los anillos de Prey no cuentan (decisión de diseño: es su mecánica de vida, no un ataque).
+  que preguntar antes a `play.cardSavesLife()`. Una canción con vida propia en enteros (anillos, estrellas, corazones) pasa por `CardLife`
+  (abajo): desde el 16/12/2026 los anillos de Prey sí cuentan, por la revisión del usuario («cartas y vida en steamunlocked, prey, hakurei II»).
 - Un escenario que mueva las flechas por su cuenta tiene que no hacerlo con `Cards.on('purple')`.
 - El veneno con la carta azul sigue contando como fallo: solo no hace daño.
 - Con `persistentUpdate`, Flixel no borra las teclas al abrir un subestado, y su primer `update` llega en el mismo fotograma: lo que se abra con una
@@ -97,3 +134,5 @@ mismo poder en pequeño— y dorso rojo con la admiración de los interruptores.
 | 14/12/2026 | Botón, bloques y sala, con los dibujos del Switch Palace de SMW (la hoja del usuario) |
 | 14/12/2026 | Botón y bloques rojos y azules, con el rojo y el azul de los interruptores del mapa. Cartas de póker, elegidas entre ocho maquetas |
 | 14/12/2026 | Arreglado: el inventario no se abría con su tecla (se cerraba en el mismo fotograma) |
+| 16/12/2026 | `CardLife`: las cartas en las vidas propias (anillos de Prey, estrellas de Hakurei II; corazones de SteamUnlocked) |
+| 16/12/2026 | Anotados los efectos propios de una canción (la azul en Prey), sin programar hasta que el jugador pueda verlos |

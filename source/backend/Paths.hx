@@ -80,6 +80,46 @@ class Paths
 		#if !html5 openfl.Assets.cache.clear("songs"); #end
 	}
 
+	/** Lo pone PlayState (y el danmaku) al cerrarse: la proxima pantalla de menu (Freeplay, el mapa, el menu principal) lo suelta todo. */
+	public static var freeOnNextMenu:Bool = false;
+
+	/**
+	 * Suelta todo lo de la pantalla anterior (16/12/2026): imagenes, sonidos y la cache de openfl, y recoge la basura con
+	 * compactacion. Lo llaman al principio de create() las pantallas a las que se vuelve de una cancion, si `freeOnNextMenu`.
+	 * Antes, lo de una cancion se quedaba en memoria hasta empezar la siguiente (Bite: 1,3 GB en uso ya en Freeplay).
+	 * La musica que esta sonando no se suelta (la pantalla nueva la reconoce y no la reinicia).
+	 */
+	@:access(flixel.sound.FlxSound._sound)
+	public static function clearAllMemory()
+	{
+		freeOnNextMenu = false;
+		localTrackedAssets = [];
+		if (FlxG.sound.music != null && FlxG.sound.music._sound != null)
+			for (key => sound in currentTrackedSounds)
+				if (sound == FlxG.sound.music._sound) localTrackedAssets.push(key);
+		clearStoredMemory();
+		clearUnusedMemory();
+		#if cpp
+		cpp.vm.Gc.run(true);
+		cpp.vm.Gc.compact();
+		#end
+	}
+
+	/**
+	 * Los pixeles de una imagen aunque este solo en la grafica (GPU Caching): si no tiene copia en memoria, se lee otra vez
+	 * del disco (sin guardarla). Para quien mira el color de unos pocos pixeles (el editor de personajes, getPixelColor).
+	 */
+	public static function readablePixels(graphic:FlxGraphic):BitmapData
+	{
+		if (graphic == null || graphic.bitmap == null) return null;
+		if (graphic.bitmap.image != null) return graphic.bitmap;
+		#if sys
+		var file:String = graphic.key != null ? getPath(graphic.key, IMAGE, null, true) : null;
+		if (file != null && FileSystem.exists(file)) return BitmapData.fromFile(file);
+		#end
+		return null;
+	}
+
 	public static function freeGraphicsFromMemory()
 	{
 		var protectedGfx:Array<FlxGraphic> = [];
@@ -234,6 +274,9 @@ class Paths
 	 */
 	public static var forceGPUCaching:Bool = false;
 
+	/** Sufijo de la clave de la copia legible de una imagen que ya estaba cargada solo en la grafica (ver image). */
+	static inline final READABLE:String = '#pixels';
+
 	public static inline function gpuCaching():Bool
 		return ClientPrefs.data.cacheOnGPU || forceGPUCaching;
 
@@ -241,6 +284,11 @@ class Paths
 	{
 		key = Language.getFileTranslation('images/$key') + '.png';
 		var bitmap:BitmapData = null;
+		// quien la pide va a leer sus pixeles (allowGPU = false: el mapa, el terreno, la barra de Gorefield...) y la que hay
+		// cargada esta solo en la grafica: se usa una copia aparte con sus pixeles (16/12/2026, GPU Caching por defecto)
+		if ((!allowGPU || !gpuCaching()) && currentTrackedAssets.exists(key) && currentTrackedAssets.get(key).bitmap != null
+			&& currentTrackedAssets.get(key).bitmap.image == null)
+			key += READABLE;
 		if (currentTrackedAssets.exists(key))
 		{
 			// sin repetir: cada imagen ya cargada se apuntaba otra vez en cada uso, y en editores
@@ -255,7 +303,7 @@ class Paths
 	{
 		if (bitmap == null)
 		{
-			var file:String = getPath(key, IMAGE, parentFolder, true);
+			var file:String = getPath(StringTools.replace(key, READABLE, ''), IMAGE, parentFolder, true);
 			#if MODS_ALLOWED
 			if (FileSystem.exists(file))
 				bitmap = BitmapData.fromFile(file);

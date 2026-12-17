@@ -1,7 +1,9 @@
 package states.stages;
 
 import flixel.FlxCamera;
+import flixel.input.keyboard.FlxKey;
 import flixel.math.FlxRect;
+import backend.InputFormatter;
 import openfl.display.BlendMode;
 import objects.Note;
 
@@ -27,9 +29,14 @@ class TrickOrTroubleStage extends BikiniStage
 	static inline final DIR:String = 'trick-or-trouble/stage/';
 	static inline final HUD:String = 'trick-or-trouble/hud/';
 	static inline final FONT:String = 'bikini-unutterable.otf';
-	/** Rojo del semaforo; amarillo +8, se puede esquivar +15, verde (Plankton) +16, apagado +24. */
+	/** Rojo del semaforo; amarillo +8, se puede esquivar +14, verde (Plankton) +16, apagado +24. */
 	static final RED_STEPS:Array<Int> = [3536, 3568, 3672, 3736, 3800, 3864, 4192, 4256, 4320, 4400];
-	static inline final DODGE_TIME:Float = 0.45;
+	/**
+	 * Ventana para esquivar: desde 2 pasos antes del verde, 0,75 s (hasta ~0,55 s despues del verde). En el mod era 1 paso
+	 * antes y 0,45 s; el usuario no la pasaba y pidio algo mas de margen (16/12/2026).
+	 */
+	static inline final DODGE_STEP:Int = 14;
+	static inline final DODGE_TIME:Float = 0.75;
 	static inline final DODGE_DAMAGE:Float = 1.4;
 	static inline final ULTI_TIME:Float = 396;
 	/** Lo que quita tocar cada nota trampa. */
@@ -73,6 +80,12 @@ class TrickOrTroubleStage extends BikiniStage
 	var dodgeTimer:Float = 0;
 	var lightOn:Bool = false;
 	var manualDodge:Bool = false;
+	/** Avisos de la primera vez (16/12/2026): esquivar y notas trampa. Salen en cada intento. */
+	var dodgeHint:FlxText;
+	var dodgeHintShown:Bool = false;
+	var trapHint:FlxText;
+	var trapNote:Note;
+	var trapHinted:Array<String> = [];
 
 	var eyes:Array<FlxSprite>;
 	var horrorEyes:Array<FlxSprite>;
@@ -284,12 +297,14 @@ class TrickOrTroubleStage extends BikiniStage
 					manualDodge = false;
 					semaforo.animation.play('red');
 					FlxG.sound.play(Paths.sound('bikini/semaforo'));
+					if (red == RED_STEPS[0]) showDodgeHint();
 				case 8:
 					semaforo.animation.play('yellow');
 					FlxG.sound.play(Paths.sound('bikini/semaforo'));
-				case 15:
+				case 14: // DODGE_STEP
 					canDodge = true;
 					dodgeTimer = DODGE_TIME;
+					if (dodgeHint != null) dodgeHintNow();
 				case 16:
 					FlxG.sound.play(Paths.sound('bikini/naiu'));
 					FlxG.sound.play(Paths.sound('bikini/semafoGO'));
@@ -309,6 +324,105 @@ class TrickOrTroubleStage extends BikiniStage
 		dodgeTimer = 0;
 		if (boyfriend.hasAnimation('dodge')) boyfriend.playAnim('dodge', true);
 		boyfriend.specialAnim = true;
+		hideDodgeHint();
+	}
+
+	// ------------------------------------------------------------------ avisos de la primera vez (revision del usuario)
+	/** Tecla de la accion `dodge` como se ve en Controles (ESPACIO por defecto). */
+	static function dodgeKey():String
+	{
+		var keys:Array<FlxKey> = ClientPrefs.keyBinds.get('dodge');
+		if (keys != null)
+			for (key in keys)
+				if (key != FlxKey.NONE) return InputFormatter.getKeyName(key).toUpperCase();
+		return 'SPACE';
+	}
+
+	function hintLabel(text:String, size:Int, width:Float, align:FlxTextAlign):FlxText
+	{
+		var label:FlxText = new FlxText(0, 0, width, text, size);
+		label.setFormat(Paths.font(FONT), size, FlxColor.WHITE, align, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		label.borderSize = 3;
+		label.antialiasing = ClientPrefs.data.antialiasing;
+		label.scrollFactor.set();
+		label.cameras = [camHUD];
+		play.add(label);
+		return label;
+	}
+
+	/** Primer semaforo: que hay que hacer, junto al semaforo (donde el mod ponia su "PRESS SPACE WHEN GREEN"). */
+	function showDodgeHint()
+	{
+		if (dodgeHint != null || dodgeHintShown) return;
+		dodgeHintShown = true;
+		dodgeHint = hintLabel('WHEN THE LIGHT TURNS GREEN\nPRESS ' + dodgeKey() + ' TO DODGE!', 34, 620, LEFT);
+		dodgeHint.setPosition(650, 410);
+		dodgeHint.alpha = 0;
+		FlxTween.tween(dodgeHint, {alpha: 1}, 0.3);
+	}
+
+	/** La ventana se abre: "PRESS ... NOW!" en grande y en amarillo. */
+	function dodgeHintNow()
+	{
+		FlxTween.cancelTweensOf(dodgeHint);
+		dodgeHint.text = 'PRESS ' + dodgeKey() + ' NOW!';
+		dodgeHint.size = 54;
+		dodgeHint.color = FlxColor.YELLOW;
+		dodgeHint.alpha = 1;
+		dodgeHint.scale.set(1.25, 1.25);
+		FlxTween.tween(dodgeHint.scale, {x: 1, y: 1}, 0.2, {ease: FlxEase.backOut});
+	}
+
+	function hideDodgeHint()
+	{
+		if (dodgeHint == null) return;
+		var label:FlxText = dodgeHint;
+		dodgeHint = null;
+		FlxTween.cancelTweensOf(label);
+		FlxTween.tween(label, {alpha: 0}, 0.6, {startDelay: 0.4, onComplete: function(_)
+		{
+			play.remove(label, true);
+			label.destroy();
+		}});
+	}
+
+	/**
+	 * La primera nota trampa de cada tipo (GhostNote, HorrorNote) que entra en pantalla lleva al lado "DON'T HIT THESE!"
+	 * hasta que pasa las flechas.
+	 */
+	function updateTrapHints()
+	{
+		if (trapHint == null && trapHinted.length < 2)
+			for (note in play.notes.members)
+			{
+				if (note == null || !note.alive || !note.mustPress || note.isSustainNote) continue;
+				if (!TRAP_DAMAGE.exists(note.noteType) || trapHinted.contains(note.noteType)) continue;
+				if (note.y < 0 || note.y > FlxG.height - note.height) continue;
+				trapHinted.push(note.noteType);
+				trapNote = note;
+				trapHint = hintLabel("DON'T HIT\nTHESE!", 40, 300, RIGHT);
+				trapHint.alpha = 0;
+				FlxTween.tween(trapHint, {alpha: 1}, 0.2);
+				break;
+			}
+		if (trapHint == null) return;
+		var gone:Bool = trapNote == null || !trapNote.alive || !trapNote.exists;
+		var strumY:Float = play.playerStrums.members[0].y;
+		if (!gone && (ClientPrefs.data.downScroll ? trapNote.y > strumY : trapNote.y < strumY)) gone = true;
+		if (!gone)
+		{
+			trapHint.x = trapNote.x - trapHint.width - 20;
+			trapHint.y = trapNote.y + (trapNote.height - trapHint.height) / 2;
+			return;
+		}
+		var label:FlxText = trapHint;
+		trapHint = null;
+		trapNote = null;
+		FlxTween.tween(label, {alpha: 0}, 0.5, {startDelay: 0.6, onComplete: function(_)
+		{
+			play.remove(label, true);
+			label.destroy();
+		}});
 	}
 
 	function updateSemaforo(elapsed:Float)
@@ -324,6 +438,7 @@ class TrickOrTroubleStage extends BikiniStage
 			if (dodgeTimer <= 0)
 			{
 				canDodge = false;
+				hideDodgeHint();
 				play.health -= DODGE_DAMAGE;
 				FlxG.sound.play(Paths.sound('bikini/crash'));
 			}
@@ -436,6 +551,7 @@ class TrickOrTroubleStage extends BikiniStage
 		super.update(elapsed);
 		updateHud(elapsed);
 		updateSemaforo(elapsed);
+		updateTrapHints();
 		if (shakeTimer > 0)
 		{
 			camGame.shake(0.03, 0.03);

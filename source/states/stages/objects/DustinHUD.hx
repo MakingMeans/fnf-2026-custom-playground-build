@@ -1,5 +1,6 @@
 package states.stages.objects;
 
+import flixel.animation.FlxAnimation;
 import flixel.math.FlxRect;
 import flixel.text.FlxText.FlxTextFormat;
 import flixel.util.FlxStringUtil;
@@ -94,6 +95,15 @@ class DustinHUD
 
 	/** Grupo de iconos del rival (Cornered: Sans y Undyne juntos), o null. */
 	public var iconGroup:DustinIconGroup;
+
+	/** El hueso sobre la barra de vida de boneHealth.hx (Cornered), o null si la cancion no lo crea (`createBone`). */
+	public var bone:FlxSprite;
+	/** boneAppear del mod: el hueso esta puesto (el escenario baja la vida y los aciertos curan menos mientras tanto). */
+	public var boneAlive:Bool = false;
+	/** Alto del primer fotograma del hueso (bone.height del mod: lo que usa Codename para voltearlo en downscroll). */
+	static inline final BONE_HEIGHT:Float = 199;
+	/** boneHealthLimit del mod: el hueso baja la vida hasta este tanto por uno de la barra. */
+	public static inline final BONE_HEALTH_LIMIT:Float = 0.55;
 
 	/** false = la barra de vida no se desvanece mientras sale el rotulo (doHealthbarFade del mod; Broken Reality). */
 	public var titleFadesHealth:Bool = true;
@@ -371,6 +381,59 @@ class DustinHUD
 		iconP1.flipX = iconP2.flipX = reverse;
 	}
 
+	// ------------------------------------------------------------------ hueso (boneHealth.hx)
+	/**
+	 * Crea el hueso del mod (atlas `bone_assets`: "bone idle", "bone appear", "bone dissapear"), debajo de los iconos y
+	 * encima de la barra. Empieza quitado (ultimo fotograma de "dissapear", invisible). Lo pone `setBone`.
+	 */
+	public function createBone(atlas:String)
+	{
+		bone = hudSprite();
+		bone.frames = Paths.getSparrowAtlas(atlas);
+		bone.animation.addByPrefix('idle', 'bone idle', 24, false);
+		bone.animation.addByPrefix('appear', 'bone appear', 24, false);
+		bone.animation.addByPrefix('dissapear', 'bone dissapear', 24, false);
+		bone.animation.play('dissapear', true);
+		bone.animation.finish();
+		bone.flipY = downscroll; // en downscroll cuelga desde arriba
+		var index:Int = play.members.indexOf(iconP1);
+		if (index >= 0) play.insert(index, bone);
+		else play.add(bone);
+		if (ClientPrefs.data.hideHud) bone.visible = false;
+		updateBone();
+	}
+
+	/** set_boneAppear del mod: sale ("appear") o se esconde ("dissapear"; con la vida llena, siempre "appear"). */
+	public function setBone(on:Bool)
+	{
+		if (bone == null) return;
+		boneAlive = on;
+		bone.animation.play(play.health >= 2 || on ? 'appear' : 'dissapear', true);
+	}
+
+	/**
+	 * centerBone y update de boneHealth.hx: el hueso va sobre el corte de la barra (unos 10 px a la izquierda, como en el
+	 * mod) y 15 px por encima de ella (20 en downscroll); con vida por encima del limite hace su ciclo "appear" -> "idle".
+	 * Su transparencia y su visibilidad son las de la barra (los eventos de HUD Alpha le llegan por ella).
+	 */
+	function updateBone()
+	{
+		if (bone == null) return;
+		var fill:FlxSprite = healthFills[0];
+		var position:Float = FlxMath.remapToRange(healthPercent, 0, 100, reverseIcons ? 0 : 1, reverseIcons ? 1 : 0);
+		bone.x = fill.x + fill.width * position - 10 - bone.width / 2;
+		bone.y = (downscroll ? FlxG.height - (bgUpY - 20) - BONE_HEIGHT : bgUpY - 15) + offsetY;
+		bone.alpha = healthBG.alpha;
+		if (!ClientPrefs.data.hideHud) bone.visible = healthBG.visible;
+		if (boneAlive && play.health > 2 * BONE_HEALTH_LIMIT)
+		{
+			var anim:FlxAnimation = bone.animation.curAnim;
+			var name:String = anim != null ? anim.name : null;
+			if (name == 'dissapear') bone.animation.play('appear');
+			else if (name != 'appear' || anim.finished) bone.animation.play('idle', false);
+		}
+	}
+
 	// ------------------------------------------------------------------ bucle
 	public function update(elapsed:Float)
 	{
@@ -383,6 +446,7 @@ class DustinHUD
 		healthColors[0] = ogColors[0];
 		drawFills();
 		updateIcons(elapsed);
+		updateBone();
 		updateTime(elapsed);
 		updateTexts();
 		if (titleCard != null) titleCard.update(elapsed);

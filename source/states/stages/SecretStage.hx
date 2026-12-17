@@ -10,8 +10,9 @@ import substates.GameOverSubstate;
  *    secretmario-dialogue) habla con subtítulos ("Add Subtitle"). El HUD sale en el paso 124 y en el 128 Mario
  *    pasa a ser secretmario ("Change Character") y empieza la canción.
  *  - Balas Bill: pares de notas "Bullet Bill" + "Bullet2" en carriles vecinos, dibujadas una encima de otra
- *    (se ven como una sola bala). Hay que pulsar las dos: si se escapa alguna, BF pierde 1 de vida (media
- *    barra) con un parpadeo en su icono; con las dos, la bala estalla. BF no canta al pulsarlas.
+ *    (se ven como una sola bala). Hay que pulsar las dos: si se escapa alguna, BF muere (en el mod perdia media
+ *    barra; revision del usuario, 16/12/2026), salvo la primera con la carta cafe; en modo practica, media barra y
+ *    un parpadeo en su icono, como el mod. Con las dos, la bala estalla. BF no canta al pulsarlas.
  *  - Disparadores 5 y 6 (GFSINGBF / GFSINGDAD del mod): la cámara y su zoom van al punto de la GF; el 10 acerca
  *    ese zoom poco a poco.
  *  - Final: Mario pulsa el botón, la cámara sube, todo explota y fundido a negro (disparadores 7 a 9).
@@ -184,14 +185,22 @@ class SecretStage extends MarioStage
 		bulletHit();
 	}
 
-	/** La bala alcanza a BF (bulletTimer del mod): 1 de vida en 0.2 s y el icono parpadea. */
+	/**
+	 * La bala alcanza a BF. En el mod (bulletTimer) quitaba 1 de vida en 0,2 s; revision del usuario (16/12/2026): mata de
+	 * un golpe. La carta cafe salva la primera de la cancion (y la bala no hace nada).
+	 */
 	function bulletHit()
 	{
-		// carta café: si la bala fuera a matarle, la primera de la canción no hace nada
-		if (play.health <= 1 && play.cardSavesLife()) return;
-
-		eventTweens.push(FlxTween.tween(play, {health: play.health - 1}, 0.2, {ease: FlxEase.quadOut}));
 		FlxG.sound.play(Paths.sound('dictator/SHbulletmiss'), 0.5);
+		if (play.cardSavesLife()) return;
+		if (!play.practiceMode)
+		{
+			play.health = 0;
+			return;
+		}
+
+		// modo practica (no se muere): el golpe del mod, para que se note
+		eventTweens.push(FlxTween.tween(play, {health: play.health - 1}, 0.2, {ease: FlxEase.quadOut}));
 
 		var icon = play.iconP1;
 		var square:FlxSprite = new FlxSprite().makeGraphic(Std.int(icon.width / 2), Std.int(icon.height / 2), FlxColor.WHITE);

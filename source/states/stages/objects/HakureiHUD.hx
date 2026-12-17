@@ -7,7 +7,7 @@ import backend.Song;
  * HUD de Hakurei II (postCreate/postUpdate de data/stages/Hakurei II.hx del mod): el marco "Touhou" que tapa
  * todo menos el hueco del campo de juego, las bandas negras de los lados y el panel de la derecha:
  *  - High Score / Score con ocho cifras, "Player" con 10 estrellas rojas (la vida: 2 de vida = 10 estrellas,
- *    se empieza con 5) y "Bomb" con 3 verdes (las bombas que quedan), Combo, Misses y Accuracy, en vcr.ttf.
+ *    se empieza con 7: HakureiStage.START_STARS; el mod, 5) y "Bomb" con 3 verdes (las bombas que quedan), Combo, Misses y Accuracy, en vcr.ttf.
  *  - El logo de Hakurei II, el nombre de la tarjeta de hechizo arriba a la derecha del hueco y la barra de
  *    tiempo de la fase 2 (se vacia hasta el final de la cancion).
  *  - El rotulo BOTPLAY de Psych pasa a ser el "SKILL ISSUE" del mod (songs/botplay.hx), sobre las flechas.
@@ -43,6 +43,8 @@ class HakureiHUD
 	public var bombs:Int = MAX_BOMBS;
 	/** La bomba esta protegiendo (los fallos no quitan vida): las estrellas de vida laten. */
 	public var bombActive:Bool = false;
+	/** Acaba de perder una estrella (16/12/2026): parpadean deprisa, como el personaje en Touhou. */
+	public var invulnerable:Bool = false;
 
 	public function new(play:PlayState)
 	{
@@ -193,8 +195,8 @@ class HakureiHUD
 		}
 
 		var lives:Int = Std.int(FlxMath.bound(Math.round(play.health / 2 * MAX_STARS), 0, MAX_STARS));
-		blink = bombActive ? blink + elapsed : 0;
-		var alpha:Float = bombActive ? 0.6 + 0.4 * Math.cos(blink * Math.PI * 4) : 1;
+		blink = (bombActive || invulnerable) ? blink + elapsed : 0;
+		var alpha:Float = invulnerable ? (Math.floor(blink * 15) % 2 == 0 ? 0.2 : 1) : (bombActive ? 0.6 + 0.4 * Math.cos(blink * Math.PI * 4) : 1);
 		for (i => spr in playerStars)
 		{
 			spr.visible = i < lives;

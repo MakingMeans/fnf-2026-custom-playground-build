@@ -129,8 +129,13 @@ class BikiniPauseSubState extends MusicBeatSubstate
 		{
 			if (introDone) FlxTween.cancelTweensOf(label);
 			var selected:Bool = i == curSelected;
-			FlxTween.tween(label, {alpha: selected ? 1 : 0.6}, 0.1, {ease: FlxEase.quadOut});
-			FlxTween.color(label, 0.1, label.color, selected ? 0xFFFCFF5E : 0xFF9A6E29, {ease: FlxEase.quadOut});
+			// FlxTween.color tambien pone el alfa del color: el alfa va dentro de los dos colores (si no, la
+			// opcion no elegida acababa opaca en vez de al 0,6)
+			var from:FlxColor = label.color;
+			from.alphaFloat = label.alpha;
+			var to:FlxColor = selected ? 0xFFFCFF5E : 0xFF9A6E29;
+			to.alphaFloat = selected ? 1 : 0.6;
+			FlxTween.color(label, 0.1, from, to, {ease: FlxEase.quadOut});
 		}
 	}
 

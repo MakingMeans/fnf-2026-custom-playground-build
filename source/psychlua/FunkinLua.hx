@@ -1238,7 +1238,9 @@ class FunkinLua {
 				spr = LuaUtils.getVarInArray(LuaUtils.getPropertyLoop(split), split[split.length-1]);
 			}
 
-			if(spr != null) return spr.pixels.getPixel32(x, y);
+			// con GPU Caching la imagen puede estar solo en la grafica: Paths.readablePixels la lee del disco (16/12/2026)
+			var pixels:openfl.display.BitmapData = spr != null ? Paths.readablePixels(spr.graphic) : null;
+			if(pixels != null) return pixels.getPixel32(x, y);
 			return FlxColor.BLACK;
 		});
 		Lua_helper.add_callback(lua, "startDialogue", function(dialogueFile:String, ?music:String = null) {

@@ -66,9 +66,9 @@ class FreeplayState extends MusicBeatState
 		// mapa (p. ej. tras pasar por el editor de charts), no debe completar ningun nodo
 		OverworldState.fromOverworld = false;
 
-		//Paths.clearStoredMemory();
-		//Paths.clearUnusedMemory();
-		
+		// al volver de una cancion se suelta todo lo suyo (16/12/2026: antes seguia en memoria hasta la siguiente)
+		if (Paths.freeOnNextMenu) Paths.clearAllMemory();
+
 		persistentUpdate = true;
 		PlayState.isStoryMode = false;
 		WeekData.reloadWeekFiles(false);

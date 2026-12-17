@@ -449,6 +449,8 @@ class OverworldState extends MusicBeatState
 	override function create()
 	{
 		fromOverworld = false;
+		// al volver de una cancion o del danmaku se suelta todo lo suyo (16/12/2026); al cruzar de mundo no, que el mapa se reutiliza
+		if (Paths.freeOnNextMenu) Paths.clearAllMemory();
 
 		// la pila nunca puede contener el mapa actual (p. ej. una partida guardada con una pila
 		// corrupta de versiones anteriores): se recorta desde donde aparezca
@@ -1224,6 +1226,7 @@ class OverworldState extends MusicBeatState
 		if (spr.frame == null || spr.frame.parent == null) return spr.frameHeight - 1;
 		var key:String = spr.frame.parent.key + ':' + spr.frame.name;
 		if (bodyBottomCache.exists(key)) return bodyBottomCache.get(key);
+		if (spr.frame.parent.bitmap == null || spr.frame.parent.bitmap.image == null) return spr.frameHeight - 1; // solo en la grafica
 
 		var pixels:openfl.display.BitmapData = spr.updateFramePixels();
 		var bottom:Int = pixels.height - 1;
@@ -1265,6 +1268,7 @@ class OverworldState extends MusicBeatState
 		if (spr.frame == null || spr.frame.parent == null) return 0;
 		var key:String = spr.frame.parent.key + ':' + spr.frame.name;
 		if (bodyShiftCache.exists(key)) return bodyShiftCache.get(key);
+		if (spr.frame.parent.bitmap == null || spr.frame.parent.bitmap.image == null) return 0; // solo en la grafica
 
 		var pixels:openfl.display.BitmapData = spr.updateFramePixels();
 		var minX:Int = pixels.width;
@@ -3003,10 +3007,10 @@ class OverworldState extends MusicBeatState
 			{
 				spr.animation.addByPrefix('idle', anim, fps > 0 ? fps : 6, loop);
 				if (spr.animation.getByName('idle') != null) spr.animation.play('idle');
-				else spr.loadGraphic(Paths.image(image));
+				else spr.loadGraphic(Paths.image(image, null, false));
 			}
 		}
-		else spr.loadGraphic(Paths.image(image));
+		else spr.loadGraphic(Paths.image(image, null, false));
 
 		spr.antialiasing = false;
 		spr.updateHitbox();
@@ -3034,7 +3038,7 @@ class OverworldState extends MusicBeatState
 			&& cached.parent.key != null && FlxG.bitmap.get(cached.parent.key) == cached.parent)
 			return cached;
 
-		var atlas:FlxAtlasFrames = Paths.getSparrowAtlas(image);
+		var atlas:FlxAtlasFrames = Paths.getSparrowAtlas(image, null, false); // con sus pixeles: terreno y bodyBottom
 		framesCache.set(image, atlas);
 		return atlas;
 	}
@@ -3059,12 +3063,12 @@ class OverworldState extends MusicBeatState
 
 		if (!OverworldData.hasAtlas(key))
 		{
-			player.loadGraphic(Paths.image(key));
+			player.loadGraphic(Paths.image(key, null, false));
 			player.antialiasing = false;
 			return;
 		}
 
-		player.frames = Paths.getSparrowAtlas(key);
+		player.frames = Paths.getSparrowAtlas(key, null, false); // bodyCenter lee sus pixeles
 		player.antialiasing = false;
 
 		var anims:Array<String> = OverworldData.listAnimations(key);
@@ -3910,7 +3914,7 @@ class OverworldState extends MusicBeatState
 		for (index in anim.frames)
 		{
 			var frame:flixel.graphics.frames.FlxFrame = spr.frames.frames[index];
-			if (frame == null || frame.parent == null || frame.parent.bitmap == null) continue;
+			if (frame == null || frame.parent == null || frame.parent.bitmap == null || frame.parent.bitmap.image == null) continue;
 			var bmp:openfl.display.BitmapData = frame.parent.bitmap;
 			var fx:Int = Std.int(frame.frame.x);
 			var fy:Int = Std.int(frame.frame.y);

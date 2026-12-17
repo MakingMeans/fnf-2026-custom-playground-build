@@ -2634,7 +2634,7 @@ agua puntitos (a nado) o un puente (andando).', 8);
 			return;
 		}
 
-		var atlas = Paths.getSparrowAtlas(image);
+		var atlas = Paths.getSparrowAtlas(image, null, false); // la misma que pinta el mapa (con sus pixeles)
 		if (atlas == null || atlas.frames == null || atlas.frames.length < 1)
 		{
 			paletteInfoTxt.text = 'No se han podido leer los tiles.';

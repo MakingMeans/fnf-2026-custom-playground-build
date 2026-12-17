@@ -4,6 +4,7 @@ import flixel.addons.display.FlxBackdrop;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.util.FlxAxes;
 import objects.Character;
+import objects.VideoSprite;
 import openfl.filters.ShaderFilter;
 import shaders.VCRBorderShader;
 import shaders.VCRMario85Shader;
@@ -25,7 +26,9 @@ import substates.GameOverSubstate;
  *  - HUD al reves (flipchar del mod): flechas del jugador a la izquierda e iconos colocados como en el mod.
  *  - Efecto de televisor (VCRMario85 + VCRBorder) en las camaras del juego, del HUD y de encima.
  *  - Memoria: el subterraneo, sus personajes (LazyCharacters) y la cinematica se cargan antes en otro hilo, de imagen en
- *    imagen, y se sueltan al acabar. Sin cuenta atras (el video de entrada era del modo historia).
+ *    imagen, y se sueltan al acabar. Sin cuenta atras.
+ *  - Video de entrada (demise_cutscene del mod, 16/12/2026): solo la primera vez (no al reintentar), encima de todo
+ *    mientras la cancion empieza debajo; se salta manteniendo Esquivar.
  */
 @:access(states.PlayState)
 class DemiseStage extends MarioStage
@@ -103,6 +106,14 @@ class DemiseStage extends MarioStage
 	var minusTime:Float;
 	var realLength:Float;
 
+	/** Video de entrada (videos/demise/demise_cutscene.mp4: 16 s, 1280x720, sin sonido; suena la cancion debajo). */
+	static inline var INTRO_VIDEO:String = 'demise/demise_cutscene';
+	/** Lo que dura el negro debajo del video al arrancar (startVideo del mod: bg.destroy a los 0,32 s). */
+	static inline var INTRO_DELAY:Float = 0.32;
+	#if VIDEOS_ALLOWED
+	var introVideo:VideoSprite;
+	#end
+
 	override function create()
 	{
 		// suelo, MX y la cinematica en atlas de hasta 8192 px: solo en la grafica
@@ -112,6 +123,8 @@ class DemiseStage extends MarioStage
 		setCameraPoints([380, 350, 0.6, 60], [1220, 0, 0.4, 60]);
 		songAuthor = 'Kenny L';
 		play.skipCountdown = true; // el mod la empezaba en 0, sin cuenta atras
+		// el video de entrada: la primera vez (en el mod, "isWarp && !seenCutscene"), no al reintentar ni empezando a mitad
+		if (!PlayState.seenCutscene && PlayState.startOnTime <= 0) setStartCallback(startIntro);
 		GameOverSubstate.custom = new DemiseGameOver();
 
 		demFlash = false;
@@ -638,7 +651,10 @@ class DemiseStage extends MarioStage
 
 			case 1 | 2: // barrido negro; el cambio de fondo y de personajes llega 2 pulsos despues (Bikini Change Character)
 				transition.x = -1600;
-				eventTweens.push(FlxTween.tween(transition, {x: 2600}, 1.4));
+				// al acabar vuelve a su sitio de reposo, donde asoma solo su parte transparente: si camEst (con los filtros VCR)
+				// se queda sin nada que dibujar, OpenFL le rehace las texturas de filtros (3,7 MB cada una) unas 25 veces por
+				// segundo y la memoria privada oscilaba +-500 MB hasta el final (17/12/2026)
+				eventTweens.push(FlxTween.tween(transition, {x: 2600}, 1.4, {onComplete: function(_) transition.x = -1600}));
 
 			case 3: // todo rojo, ellos en negro, y la camara se aleja
 				eventTweens.push(FlxTween.tween(red, {alpha: 1}, 1, {ease: FlxEase.quadOut}));
@@ -692,8 +708,66 @@ class DemiseStage extends MarioStage
 		}
 	}
 
+	// ------------------------------------------------------------------ video de entrada
+	/**
+	 * demise_cutscene (PlayState.hx de Mario's Madness, startVideo): el video encima de todo en camOther, con negro debajo
+	 * solo al arrancar, y la cancion empieza debajo (sin cuenta atras; en el mod, a los 0,32 s). Al acabar o saltarlo
+	 * (VideoSprite lleva el HoldToSkip), destello rojo de 2 s en el HUD, como en el mod.
+	 */
+	function startIntro()
+	{
+		#if VIDEOS_ALLOWED
+		var path:String = Paths.video(INTRO_VIDEO);
+		if (#if sys sys.FileSystem.exists(path) #else true #end)
+		{
+			introVideo = new VideoSprite(path, false, true);
+			introVideo.cameras = [camOther];
+			introVideo.videoSprite.bitmap.rate = play.playbackRate;
+			introVideo.finishCallback = introVideo.onSkip = endIntro;
+			add(introVideo);
+			introVideo.play();
+			new FlxTimer().start(INTRO_DELAY, function(_)
+			{
+				if (introVideo != null && introVideo.cover != null) introVideo.cover.visible = false;
+			});
+		}
+		else trace('demise: no esta videos/$INTRO_VIDEO.mp4');
+		#end
+		// la cancion empieza ya (el mod esperaba los 0,32 s del negro): startCountdown crea las flechas, y createPost
+		// (que va despues) les da la vuelta
+		startCountdown();
+	}
+
+	function endIntro()
+	{
+		#if VIDEOS_ALLOWED
+		introVideo = null; // VideoSprite se destruye solo al acabar o saltarse
+		#end
+		if (ClientPrefs.data.flashing) camHUD.flash(FlxColor.RED, 2);
+	}
+
+	/** La pausa (o el game over) para el video; al volver sigue donde iba, como la musica. */
+	override function openSubState(SubState:flixel.FlxSubState)
+	{
+		super.openSubState(SubState);
+		#if VIDEOS_ALLOWED
+		if (introVideo != null) introVideo.pause();
+		#end
+	}
+
+	override function closeSubState()
+	{
+		super.closeSubState();
+		#if VIDEOS_ALLOWED
+		if (introVideo != null) introVideo.resume();
+		#end
+	}
+
 	override function destroy()
 	{
+		#if VIDEOS_ALLOWED
+		introVideo = null; // lo destruye el estado con los demas miembros
+		#end
 		Paths.forceGPUCaching = false;
 		LazyCharacters.KEEP_MS = keepMsBefore;
 		LazyCharacters.LEAD_MS = leadMsBefore;

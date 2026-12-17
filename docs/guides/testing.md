@@ -57,9 +57,15 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-pause <s>` | Abre la pausa en ese segundo, pide captura a los 1,5 s y acaba. | solo debug (`-test`) | — |
 | `-exp <s>` | Enseña la pantalla de EXP (sin sumar EXP), dos capturas (`exp-a`, `exp-b`) y acaba. | solo debug (`-test`) | No |
 | `-press "dodge@12.5,dodge@40"` | En esos segundos la acción cuenta como pulsada un fotograma (`Controls.testPresses`, sin teclas simuladas). | solo debug (`-test`) | — |
+| `-holdskip 2,4` | Mantiene Esquivar (`dodge`) cada fotograma entre esos segundos de reloj desde el arranque, como `-wallshots` (también antes de empezar la canción): prueba el "mantener para saltar" de las cinemáticas (`HoldToSkip`). Con `-Extra "-holdskip 2,4"`. | solo debug (`-test`) | — |
+| `-dustinold` | Canciones de Dustin' (`DustinStage`): la cámara se gira como en flixel y todos los filtros quedan puestos, como antes de la revisión del 16/12/2026, para comparar. Con el probador, `dustin_perf.txt` (junto al exe) apunta cada 5 s las llamadas de dibujo, las pasadas de filtro y sus megapíxeles. Con `-Extra "-dustinold"`. | solo pruebas | — |
+| `-memreport 2` | Cada 2 s de canción apunta en `mem_report.txt` (junto al exe) la memoria por dentro: GC de hxcpp (en uso, reservado y bloques grandes, que son píxeles de imágenes decodificadas y texturas de filtros), gráficos cacheados (con copia en RAM o solo textura), las imágenes mayores y las texturas de filtros que OpenFL estrena en cada cámara. Con `-Extra "-memreport 2"`; junto con `-MemLog` se cruza con la memoria del proceso por el segundo de reloj. | solo debug (`-test`) | — |
+| `-start 340` | La canción empieza en ese segundo (`PlayState.startOnTime`, como "jugar desde aquí" del editor de charts; sin vídeos de entrada): para mirar el final de una canción larga sin esperarla entera. Los `-shots`/`-winshots` siguen en segundos de canción. Con `-Extra "-start 340"`. | solo debug (`-test`) | — |
 | `-animlog 2,4` | Animación/fotograma de BF y rival, cámara y su objetivo cada fotograma entre esos segundos → `anim_log.txt`. | solo debug (`-test`) | `anim_log.txt` |
 | `-noshaders` | Con `-test`: `ClientPrefs.data.shaders = false` en esta partida. En el mapa: sin shaders del overworld. | solo debug | No se guarda |
 | `-downscroll` | Con `-test`: downscroll solo en esta partida. | solo debug (`-test`) | No se guarda |
+| `-chain b,c -chainsec 30 [-chainto freeplay\|map\|menu] [-chainworld zz_x]` | Con `-test`: prueba de memoria encadenada. Juega `chainsec` s de cada canción en botplay, sale como con «Exit to menu» (a Freeplay, al mapa —`chainworld`: una copia `zz_`— o al menú principal) y en cada vuelta apunta la memoria por dentro (GC de hxcpp, imágenes cacheadas con copia en RAM o solo textura, lo que lleva `Paths`, las 4 mayores) a los 4 s y tras una recolección completa; escribe `song_memmark.txt` para que `run_memchain.ps1` mida desde fuera. | solo debug (`-test`) | No (`-mute`: partida en memoria) |
+| `-nogpucache` | Con `-mute`: "GPU Caching" apagada en esta ejecución (para comparar la memoria). | solo debug | No se guarda |
 | `-autodraw [nota]` | No Party: calca solo las palabras con esa nota (0-100, por defecto 90); log en `no_party_autodraw.txt`. | solo debug | — |
 | `-overworld <m> -shot` | A los 3 s guarda `world_shot.png` junto al exe y cierra. `autoPause` off. No guarda la posición de BF. | solo debug | **Puede escribir progreso** (revelados, sincronizar castillos/llaves); solo se salta la posición |
 | `-shotat <s>` | Con `-shot`: segundo de la captura (por defecto 3). | solo debug | — |
@@ -77,7 +83,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-nobot` | Sin botplay y sin nadie tocando: cuánto quita cada fallo. | solo debug (`-test`) | — |
 | `-nododge` | SteamUnlocked: con botplay, Isaac no se aparta en la batalla (para ver que los golpes quitan vida). | con `-song steamunlocked` | — |
 | `-shop-menu`, `-shop-buy` | Con `-gaster-shop`: salta al menú de la tienda, o compra lo primero. | solo debug | Compra (no con `-mute`) |
-| `-snap 1,2.5` | En cualquier arranque directo: capturas internas en esos segundos (`snap_<s>.png` junto al exe); cierra tras la última. | solo debug | — |
+| `-snap 1,2.5` | En cualquier arranque directo: capturas internas en esos segundos (`snap_<s>.png` junto al exe); cierra tras la última. En Opciones → Controles pinta en negro las casillas de las teclas y, con `-press`, llegó a cerrar el juego: ahí, capturar la ventana. | solo debug | — |
 | `-explore` | Con `-shot`: a los 0,5 s entra en el modo explorar y sube la cámara (capturar el modo sin teclas). | solo debug | — |
 | `cruce a <mundo>: N ms` (traza) | Lo que tarda en montarse el mundo vecino al cruzar andando (W1 ↔ W2, W1 ↔ W6, W6 ↔ W7, W7 ↔ W8). Se provoca en copias `zz_` con `-walk up` desde `w1-8` o `-walk right` desde `castillo-islote` (W1), `-walk down` desde `w2-1` o `w6-1`, `-walk up` desde `castillo` (W6) o `w7-4`, y `-walk down` desde `w8-3`. | solo debug | — |
 | `-test-key <llave>` | Con `-overworld`: da esa llave solo en esta ejecución (`OverworldData.testKeys`). | solo debug | Con `-shot`, **al cerrar llama a `resetProgress(mundo)`**: borra el progreso del mundo capturado |
@@ -93,7 +99,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | Argumento | Qué hace | Partida |
 |---|---|---|
 | `-playtest` | `OverworldPlaytest`: monta `zz_demo*` con funciones del editor, los juega por código, escribe `playtest_result.txt` y `playtest_shots/`, los borra y cierra. **No ejecutar salvo petición.** | Escribe y luego resetea el progreso de los `zz_` |
-| `-overworld-editor test_graph -selftest` | Autoprueba del editor: crea mundos `zz_*`, los comprueba y los borra. **No cierra el juego. No ejecutar salvo petición.** | Toca solo `zz_*` |
+| `-overworld-editor test_graph -selftest` | Autoprueba del editor: crea mundos `zz_*`, los comprueba y los borra. **No cierra el juego. No ejecutar salvo petición.** Necesita `test_graph`, borrado el 16/12/2026 (está en git, commit `96792dc`). | Toca solo `zz_*` |
 | `-dm-god` | Danmaku: invencible. | — |
 | `-dm-bot` | Danmaku: juega solo. | — |
 | `-dm-attack <n>` | Danmaku: empieza en el ataque `n`. | — |
@@ -104,7 +110,15 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 
 ## Scripts de prueba (PowerShell, build debug)
 
-Los dos lanzan `export/debug/windows/bin/FNF2026Playground.exe` con `-WorkingDirectory` en esa carpeta.
+Los tres lanzan `export/debug/windows/bin/FNF2026Playground.exe` con `-WorkingDirectory` en esa carpeta.
+
+### `tools/run_memchain.ps1` (16/12/2026)
+
+Prueba de memoria: `-Songs "demise,bite,steamunlocked"` (obligatorio), `-Sec 30`, `-To freeplay|map|menu`, `-World world1` (con `-To map`
+copia ese mundo a `zz_memchain` en la carpeta del exe y la borra al acabar), `-Extra "-nogpucache"`. Lanza `-song <primera> -test -mute -chain ...`;
+en cada momento apuntado (en la canción, fuera a los 4 s, fuera tras recolectar) mide la memoria en uso y la privada del proceso y
+el pico del tramo, y captura la ventana en `%TEMP%\memchain_shots\`. Al final, la tabla, el pico de toda la prueba, `song_test.txt`
+(la memoria por dentro) y los errores de consola. Medir siempre antes y después de un cambio con las mismas canciones.
 
 ### `tools/run_songtest.ps1`
 
@@ -116,6 +130,7 @@ Lanza `-song <Song> -test -mute` + lo pedido; vigila `song_winshot.txt` para cap
 | `-Shots "10,45"` | `-shots` | Capturas internas en `bin/song_shots/` |
 | `-WinShots "3,27"` | `-winshots` | Capturas de ventana real |
 | `-WallShots "4,6"` | `-wallshots` | Segundos de reloj |
+| `-MemLog` | — | Además del pico, cada segundo "reloj;MB en uso;MB privados" en `<Out>\memlog_<canción>.csv` (para ver dónde sube la memoria) |
 | `-NoShaders` (switch) | `-noshaders` | |
 | `-Die 40` | `-die` | |
 | `-DeathShots "0.5,3"` | `-deathshots` | |
@@ -164,9 +179,7 @@ Raíz (los que abren el juego pasan por `play.bat`, que hace `start /D <carpeta 
 
 | Archivo | Abre |
 |---|---|
-| `test-world.bat` / `test-editor.bat` | Mapa / editor con `test_graph` |
 | `test-world1.bat` / `edit-world1.bat` | Mapa / editor con `world1` |
-| `test-pilot-island.bat` | Mapa `pilot_island` |
 | `test-danmaku.bat [jefe]` | `-danmaku <jefe>` (por defecto `sentinel`; sin tocar la partida) |
 | `test-extras.bat` | `-extras` |
 | `test-yararara.bat`, `test-bad-day.bat`, `test-last-course.bat`, `test-chaos.bat`, `test-endless-us.bat`, `test-world-of-chaos.bat` | Canciones del mundo 1 (`play-song.bat`) |

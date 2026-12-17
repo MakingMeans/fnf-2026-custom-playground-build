@@ -205,7 +205,14 @@ class MazinStage extends MajinStage
 		if (shadersOn && ClientPrefs.data.flashing)
 		{
 			for (singer in [dad, boyfriend])
-				if (singer != null) FlxTween.color(singer, time, singer.color, 0xFF0000FF, {ease: ease});
+			{
+				if (singer == null) continue;
+				// como doTweenColor de Psych: el color de partida lleva el alpha del sprite (singer.color no
+				// lleva alpha y FlxTween.color lo aplica, asi que sin esto los dos desaparecian de golpe)
+				var from:FlxColor = singer.color;
+				from.alphaFloat = singer.alpha;
+				FlxTween.color(singer, time, from, 0xFF0000FF, {ease: ease});
+			}
 			FlxTween.tween(camHUD, {alpha: 0}, time, {ease: ease});
 		}
 

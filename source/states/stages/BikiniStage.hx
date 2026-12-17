@@ -76,6 +76,15 @@ class BikiniStage extends CodenameStage
 	/** cameraPosition de cada personaje sin el cameraOffset de Codename (camOffsetBase). */
 	var camBases:Map<Character, Array<Float>>;
 	var holdChars:Array<String>;
+	/** Escala de Codename puesta con setCnScale y lo que movio dibujo y camara (su updateHitbox): [escala, dx, dy]. */
+	var cnScaled:Map<Character, Array<Float>>;
+	/**
+	 * Personajes como las instancias precargadas del evento del mod (16/12/2026, SteamUnlocked): cada nombre vuelve con
+	 * la escala, el sitio (si tiene pose) y la camara con que se fue, aunque LazyCharacters lo haya rehecho. Apagado:
+	 * el que vuelve va a su pose a su escala.
+	 */
+	var persistentChars:Bool;
+	var charMemory:Map<String, Array<Float>>;
 
 	// --- camara (onCameraMove y postUpdate de PlayScripts.hx)
 	var camMoveOffset:Float;
@@ -136,6 +145,9 @@ class BikiniStage extends CodenameStage
 		lineSlots = new Map();
 		gfLines = [];
 		camBases = new Map();
+		cnScaled = new Map();
+		persistentChars = false;
+		charMemory = new Map();
 		camMoveOffset = 15;
 		camAngleOffset = 0.3;
 		tilt = 0;
@@ -277,8 +289,64 @@ class BikiniStage extends CodenameStage
 		var scales:Dynamic = config.cnScales;
 		var base:Null<Float> = scales != null ? Reflect.field(scales, char.curCharacter) : null;
 		var k:Float = char.jsonScale / (base != null && base != 0 ? base : 1);
+		var cx:Float = cnX(char);
+		var cy:Float = cnY(char);
 		char.scale.set(s * k, s * k);
 		char.updateHitbox();
+		// En Codename el offset de updateHitbox (-(ancho - frameWidth) / 2) se queda (las animaciones van en frameOffset):
+		// el dibujo pasa a tener la esquina en x/y y la camara (getMidpoint) apunta a x + ancho / 2. Aqui cada animacion
+		// vuelve a poner su offset: se mueven dibujo y camara lo mismo que alli, (s - 1) * fotograma original / 2
+		// (16/12/2026: la camara y Bob en la transformacion y el epilogo de SteamUnlocked).
+		var dx:Float = char.frameWidth * k * (s - 1) / 2;
+		var dy:Float = char.frameHeight * k * (s - 1) / 2;
+		var prev:Array<Float> = cnScaled.get(char);
+		var mx:Float = dx - (prev != null ? prev[1] : 0);
+		var my:Float = dy - (prev != null ? prev[2] : 0);
+		char.positionArray[0] += mx;
+		char.positionArray[1] += my;
+		char.cameraPosition[0] += mx;
+		char.cameraPosition[1] += my;
+		var camBase:Array<Float> = camBases.get(char);
+		if (camBase != null)
+		{
+			camBase[0] += mx;
+			camBase[1] += my;
+		}
+		cnScaled.set(char, [s, dx, dy]);
+		setCnPos(char, cx, cy);
+	}
+
+	/**
+	 * persistentChars: lo que se lleva el que se va (sitio de Codename, escala de setCnScale o 0, camara sin ese ajuste y
+	 * el alfa que tenia antes del cambio: Psych ya le ha puesto 0.00001).
+	 */
+	function rememberChar(char:Character, alpha:Float)
+	{
+		var scaled:Array<Float> = cnScaled.get(char);
+		var sx:Float = scaled != null ? scaled[1] : 0;
+		var sy:Float = scaled != null ? scaled[2] : 0;
+		charMemory.set(char.curCharacter, [cnX(char), cnY(char), scaled != null ? scaled[0] : 0, char.cameraPosition[0] - sx, char.cameraPosition[1] - sy, alpha]);
+	}
+
+	/** persistentChars: el que vuelve, como se fue (la escala y la camara; el sitio, si tiene pose). false si es nuevo. */
+	function restoreChar(char:Character, hasPose:Bool):Bool
+	{
+		var mem:Array<Float> = charMemory.get(char.curCharacter);
+		if (mem == null) return false;
+		var scaled:Array<Float> = cnScaled.get(char);
+		var sx:Float = scaled != null ? scaled[1] : 0;
+		var sy:Float = scaled != null ? scaled[2] : 0;
+		var base:Array<Float> = camBases.get(char);
+		if (base != null)
+		{
+			base[0] += mem[3] + sx - char.cameraPosition[0];
+			base[1] += mem[4] + sy - char.cameraPosition[1];
+		}
+		char.cameraPosition[0] = mem[3] + sx;
+		char.cameraPosition[1] = mem[4] + sy;
+		if (mem[2] > 0 && (scaled == null || scaled[0] != mem[2])) setCnScale(char, mem[2]);
+		if (hasPose) setCnPos(char, mem[0], mem[1]);
+		return true;
 	}
 
 	/**
@@ -928,8 +996,17 @@ class BikiniStage extends CodenameStage
 			if (old == null || now == null || old == now) continue;
 			// <char name="..."> del escenario (bikini.json "poses"): su sitio; si no, el del que estaba
 			var pose:Array<Float> = poseOf(now.curCharacter);
-			if (pose != null) setCnPos(now, pose[0], pose[1]);
-			else setCnPos(now, cnX(old), cnY(old));
+			if (persistentChars)
+			{
+				// el evento del mod no toca el alfa (Psych le pasa al nuevo el del viejo): el nuevo sale con el suyo, 1 la
+				// primera vez o el que tenia al irse (Isaac steam y aura-monster no heredan el 0 del fundido del paso 2799)
+				var mem:Array<Float> = charMemory.get(now.curCharacter);
+				var ownAlpha:Float = mem != null && mem.length > 5 ? mem[5] : 1;
+				rememberChar(old, now.alpha);
+				now.alpha = ownAlpha;
+			}
+			if (pose == null) setCnPos(now, cnX(old), cnY(old));
+			if (!(persistentChars && restoreChar(now, pose != null)) && pose != null) setCnPos(now, pose[0], pose[1]);
 			now.visible = true;
 			var anim:String = old.getAnimationName();
 			if (anim != null && now.hasAnimation(anim) && anim != now.getAnimationName()) now.playAnim(anim, true);

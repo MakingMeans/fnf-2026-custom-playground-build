@@ -1,7 +1,7 @@
 """Importa "world of chaos" (mod de Codename Engine, carpeta clubpe) a este juego.
 
 Uso:  python tools/ports/world_of_chaos.py [carpeta clubpe]
-      (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/clubpe)
+      (por defecto <MODS>/clubpe)
 
 El mod es de Codename Engine: su chart (songs/world of chaos/charts/hard.json + events.json) no tiene
 secciones, los personajes son XML y casi todo lo hacen eventos de Codename y scripts HScript. Aqui:
@@ -20,9 +20,11 @@ import sys
 import xml.etree.ElementTree as ET
 
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
+from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = sys.argv[1] if len(sys.argv) > 1 else 'C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/clubpe'
+SRC = sys.argv[1] if len(sys.argv) > 1 else MODS + '/clubpe'
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 SONGS = os.path.join(ROOT, 'assets', 'base_game', 'songs')
 LISTS = os.path.join(ROOT, 'assets', 'shared')

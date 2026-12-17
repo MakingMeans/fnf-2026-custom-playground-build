@@ -63,7 +63,8 @@ class GorefieldHUD
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 
 		bar = new FlxBar(0, 0, FlxBarFillDirection.RIGHT_TO_LEFT, 804, 18, null, '', 0, 2);
-		bar.createImageBar(Paths.image('gorefield/healthbar/filler_right'), Paths.image('gorefield/healthbar/filler_left'));
+		// createImageBar copia sus pixeles: sin GPU Caching (16/12/2026)
+		bar.createImageBar(Paths.image('gorefield/healthbar/filler_right', null, false), Paths.image('gorefield/healthbar/filler_left', null, false));
 		bar.antialiasing = ClientPrefs.data.antialiasing;
 		bar.updateHitbox();
 		bar.screenCenter(X);

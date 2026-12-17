@@ -1,7 +1,7 @@
 """Importa canciones de Friday Night Dustin' (mod de Codename Engine, carpeta dustin) y las piezas comunes del mod.
 
 Uso:  python tools/ports/dustin.py [carpeta mods/dustin del mod] [--only=thermal-shock,cornered] [--screen-scale 1.5]
-      (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/dustin/mods/dustin)
+      (por defecto <MODS>/dustin/mods/dustin)
 Necesita Pillow y el ffmpeg de Krita (tools/ports/codename.py). Es idempotente.
 
 Hoy: Thermal Shock, Cornered, Perseverance y Broken Reality (charts/hard.json, NO las variantes "Final Hours"). La
@@ -52,6 +52,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import codename as cn  # noqa: E402
 import texture_fit as tf  # noqa: E402
 from PIL import Image  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
+from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -73,7 +75,7 @@ for a in list(args):
     if a.startswith('--only='):
         ONLY = [s.strip() for s in a[len('--only='):].split(',') if s.strip()]
         args.remove(a)
-SRC = args[0] if args else 'C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/dustin/mods/dustin'
+SRC = args[0] if args else MODS + '/dustin/mods/dustin'
 
 copied = []
 report = []
@@ -441,6 +443,11 @@ def stage_waterfall(song, textures):
         fit_image(img(name + '.png'), 'cornered/waterfall/' + name.lower(), 1, 1.15, textures)
     fit_atlas(img('attackbutton.png'), img('attackbutton.xml'), 'cornered/waterfall/attackbutton', 1.2, 1.15, textures)
     copy(src('images', 'particle_cornered.png'), 'images/cornered/waterfall/particle.png')
+    # boneHealth.hx: el hueso sobre la barra de vida de la fase de Undyne la Inmortal (62x1577, a escala 1: solo se copia)
+    copy(src('images', 'game', 'mechanics', 'bone_assets.png'), 'images/cornered/waterfall/bone_assets.png')
+    cn.copy_xml(src('images', 'game', 'mechanics', 'bone_assets.xml'), dst('images/cornered/waterfall/bone_assets.xml'),
+                'bone_assets.png')
+    copied.append(dst('images/cornered/waterfall/bone_assets.xml'))
 
 
 def stage_ruins_exit(song, textures):
@@ -460,14 +467,25 @@ def stage_ruins_exit(song, textures):
 
 
 def stage_hall(song, textures):
-    """Broken Reality, escenario "hall": el suelo y la luz (7111x4000) se ven a escala 1 con zoom 0.455-0.7, pero los
-    ataques acercan la camara (+0.35) y los "Add Camera Zoom" (+0.2): no se reducen. Las imagenes "cine" son de
-    pantalla completa (zoomFactor 0). Solo se copian."""
+    """Broken Reality, escenario "hall". El suelo y la luz (7111x4000, 113 MB de grafica cada uno) van a escala 1 con
+    scrollFactor 1: se ven a la escala del zoom de camGame. Ese zoom llega como mucho a ~0.82 (revision del 16/12/2026):
+      - base: 0.455-0.525; las lineas de zoom de los eventos llegan a 0.68 (pasos de 342,7 a 367,5 s);
+      - "Add Camera Zoom" (+0.2 una vez a 40,7 s con base 0.46; +0.05 las demas) y los bops de Camera Modulo Change (+0.015 x
+        fuerza <= 1.4);
+      - los ataques (attackFrame 13): camGame.zoom += 0.35 con la camara ya en 0.40-0.43 (stealCamera: 0.575 x 0.7) = ~0.8;
+      - cineHit: +0.12 sobre ~0.5.
+    Se redondea a 0.85 (con margen): 6044x3400, 82 MB cada una, y a ese zoom se ve a 1:1. Con la pantalla a 1280x720 (los
+    filtros de camGame ya renderizan a esa resolucion). Las demas imagenes, a escala 1: solo se copian. Las imagenes "cine"
+    son de pantalla completa (zoomFactor 0). BrokenRealityStage las compensa con `textures` (DustinStage.stageSprite)."""
     img = lambda *p: src('images', 'stages', 'hall', *p)  # noqa: E731
-    for name in ('back', 'ground', 'light', 'fg_split'):
-        fit_image(img(name + '.png'), 'broken-reality/hall/' + name.lower(), 1, 1.0, textures)
+    for name, zoom in (('back', 1.0), ('ground', HALL_MAX_ZOOM), ('light', HALL_MAX_ZOOM), ('fg_split', 1.0)):
+        fit_image(img(name + '.png'), 'broken-reality/hall/' + name.lower(), 1, zoom, textures)
     for name in ('pico', 'gf', 'sans', 'paps', 'Undyne', 'mettaton', 'dt_extractor', 'flowey'):
         fit_image(img('cine', name + '.png'), 'broken-reality/hall/cine_' + name.lower(), 1, 1.0, textures)
+
+
+#: Zoom maximo de camGame en Broken Reality con el suelo y la luz a la vista (ver stage_hall).
+HALL_MAX_ZOOM = 0.85
 
 
 # ------------------------------------------------------------------ canciones

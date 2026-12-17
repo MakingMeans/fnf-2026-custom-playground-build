@@ -2,7 +2,7 @@
 (carpeta sanic) a este juego, solo para Freeplay (semana fp_sonic_exe).
 
 Uso:  python tools/ports/sonic_exe_extras.py [carpeta sanic] [--only=cancion[,cancion]]
-      (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/sanic)
+      (por defecto <MODS>/sanic)
       --only=fatality: solo esas canciones (you-cant-run, fight-or-flight, fatality)
 Necesita Pillow y numpy. Usa las piezas de tools/ports/sonic_exe.py (lectura del exe, recortes de las .webp, atlas de
 Animate, pausa y splashes), como prey.py.

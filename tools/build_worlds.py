@@ -19,8 +19,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import world_kit as k  # noqa: E402
+from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
-MM_MUSIC = 'C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/mamami/assets/music/warpzone/'
+MM_MUSIC = MODS + '/mamami/assets/music/warpzone/'
 SONGS = ['tutorial1', 'tutorial2', 'tutorial3', 'tutorial4', 'tutorial5']
 
 

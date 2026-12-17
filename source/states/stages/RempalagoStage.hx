@@ -275,9 +275,16 @@ class RempalagoStage extends BikiniStage
 			var color:String = NOTE_COLORS[lane];
 			if (note.isSustainNote)
 			{
+				var pieceHeight:Int = note.frameHeight;
 				note.animation.addByPrefix(color + 'holdend', color + ' hold end', 24, true);
 				note.animation.addByPrefix(color + 'hold', color + ' hold piece', 24, true);
 				note.animation.play(color + (end ? 'holdend' : 'hold'), true);
+				// el trozo amarillo de la piel mide 5 px de alto (los otros, 58): sin esto la larga eran rayitas sueltas
+				if (!end && note.frameHeight > 0 && note.frameHeight != pieceHeight)
+				{
+					note.scale.y *= pieceHeight / note.frameHeight;
+					note.updateHitbox();
+				}
 			}
 			else
 			{

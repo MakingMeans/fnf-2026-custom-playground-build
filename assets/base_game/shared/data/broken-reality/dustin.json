@@ -114,6 +114,9 @@
 		]
 	},
 	"iconOffsets": {},
-	"textures": {},
+	"textures": {
+		"broken-reality/hall/ground": 0.849951,
+		"broken-reality/hall/light": 0.849951
+	},
 	"songLength": 455336
 }

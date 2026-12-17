@@ -27,13 +27,14 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `backend/StageData.hx` | `vanillaSongStage()` siempre `'stage'` | — |
 | `backend/Achievements.hx` | Fuera `weekN_nomiss`, `weekend1_nomiss`, `roadkill_enthusiast` | — |
 | `backend/BaseStage.hx` | Nuevo gancho al final del update de PlayState | `updatePost(elapsed)` |
-| `backend/ClientPrefs.hx` | Acciones `dodge`, `dm_*`, `ow_*` y `note6k_*` (teclado y mando) | claves `dodge`, `dm_up/left/down/right/shoot/bomb/focus`, `ow_up/left/down/right/accept/back/explore/inventory`, `note6k_left/down/midleft/midright/up/right` |
+| `backend/ClientPrefs.hx` | "GPU Caching" encendida por defecto (`cacheOnGPUDefaultOn`); acciones `dodge`, `dm_*`, `ow_*` y `note6k_*` (teclado y mando) | claves `dodge`, `dm_up/left/down/right/shoot/bomb/focus`, `ow_up/left/down/right/accept/back/explore/inventory`, `note6k_left/down/midleft/midright/up/right` |
 | `backend/InputFormatter.hx` | Nombre de la tecla o el botón que tiene puesto una acción | `static actionName(accion)` |
 | `backend/Controls.hx` | Pulsaciones inyectables para pruebas | `static testPresses:Array<String>` |
-| `backend/Paths.hx` | `localTrackedAssets` sin repetidos; imágenes solo en la gráfica aunque "GPU Caching" esté apagado | `forceGPUCaching`, `gpuCaching()` |
+| `backend/Paths.hx` | `localTrackedAssets` sin repetidos; imágenes solo en la gráfica aunque "GPU Caching" esté apagado; al volver de una canción se suelta todo; copia legible de una imagen que solo está en la gráfica | `forceGPUCaching`, `gpuCaching()`, `freeOnNextMenu`, `clearAllMemory()`, `readablePixels(graphic)` |
 | `backend/ui/PsychUIDropDownMenu.hx` | Registro de listas abiertas para que el clic no atraviese | `static openMenus`, `lastItemClick`, `mouseOnOpenList()` |
 | `backend/ui/PsychUIButton.hx`, `PsychUICheckBox.hx` | Ignoran el clic si cae en una lista abierta | — |
 | `objects/Character.hx` | Atlas: pide el símbolo exacto si existe | — |
+| `objects/VideoSprite.hx` | El "mantener para saltar" de Psych (círculo suelto, ENTER) es ahora `HoldToSkip`: Esquivar o ENTER, con texto | `skip()`, `skipper` |
 | `objects/Note.hx` | Tipo de nota `Black Note` (flechas negras), que sale en el editor de charts; `splashSkin` vacío = splash por defecto | `BLACK_NOTE` |
 | `options/ControlsSubState.hx` | Filas Dodge y secciones 6 KEYS, DANMAKU y OVERWORLD | — |
 | `psychlua/FunkinLua.hx` | `songLength` sin música no revienta; en debug, avisos Lua por consola; los tweens de flechas pasan por `Cards.tweenTarget` y `setHealth(0)` por `cardSavesLife` | — |
@@ -131,6 +132,30 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 - `Controls.testPresses`: acciones que `justPressed`/`pressed` dan por pulsadas (las usa `SongTester -press`; no son
   teclas simuladas).
 
+### Cinemáticas saltables (`objects/HoldToSkip.hx`, 16/12/2026)
+Revisión del usuario: toda cinemática de entrada se salta **manteniendo** Esquivar (ESPACIO por defecto) y un círculo que
+se rellena lo indica. Solo las que **no** forman parte de la canción (vídeo o escena antes de que suene, o encima de un
+trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se puede saltar.
+- Abajo a la derecha: aro tenue, relleno blanco y el texto `Hold SPACE to skip` (la tecla es la primera que el jugador
+  tenga en Esquivar, o el botón del mando en modo mando: `HoldToSkip.keyName()`). Se llena en `HOLD_TIME` = 1 s; al
+  soltar se vacía. Las primeras 0,1 s no cuentan (la tecla con la que se entró). En pausa no avanza.
+- Al llenarse se esconde y llama a `onSkip` **al final de ese fotograma** (`FlxG.signals.postUpdate`): en `onSkip` se
+  puede destruir el grupo que lo lleva sin romper su `update`. Solo una vez.
+- **Vídeos**: `VideoSprite` lo lleva dentro si `canSkip` (lo es por defecto en `PlayState.startVideo`), con ENTER también
+  (como antes): no hay que hacer nada. El salto llama a `onSkip` y termina el vídeo sin `finishCallback`.
+- **Escenas hechas a mano** (sprites, tweens):
+  ```haxe
+  skipper = new HoldToSkip(function() { /* saltar: ir al final de la escena */ }, camOther);
+  add(skipper);
+  // al acabar la escena sola: skipper.finish() (deja de escuchar y se esconde)
+  ```
+  `new HoldToSkip(onSkip, ?camara, alsoAccept = false)`; sin cámara, la última de la lista (`camOther` en PlayState).
+- Probarlo sin teclas: `SongTester -holdskip <desde>,<hasta>` (segundos de reloj desde que abre la canción; ver
+  `docs/guides/testing.md`) mantiene Esquivar en ese tramo.
+- Lo usan: vídeos de entrada y final de You Can't Run, vídeo de entrada de Demise, vídeo de entrada de Broken Reality
+  (suena con la canción ya empezada, como en el mod: el salto lleva canción y vídeo a 32,9 s). `CutsceneHandler` (cinemáticas de la
+  semana 7 de Psych, que no se usan) sigue con su círculo de antes.
+
 ### Audio
 - `Main` llama a `backend.MusicLoops.init()`: las músicas con intro (Touhou) vuelven a su punto de bucle
   (`music/loops.json`), no al principio.
@@ -155,6 +180,21 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
   `BackgroundImageLoader`). Con la opción apagada (la de fábrica) cada imagen ocupaba dos veces. Lo enciende `BikiniStage`
   al crearse y lo apaga al destruirse: SteamUnlocked pasó de 2,05 a 1,44 GB en uso. Ojo: una imagen así no se puede leer
   píxel a píxel (`pixels`, `getPixel`, `loadGraphic(..., unique)`).
+- **Memoria al salir de una canción** (16/12/2026, revisión del usuario: «MIRAR DE FORMA URGENTE LO DE LA MEMORIA RAM»).
+  Antes, todo lo de una canción (imágenes, sonidos) se quedaba en memoria hasta empezar la siguiente: Psych solo limpia en
+  `PlayState.create`, y en Freeplay las llamadas estaban comentadas. Ahora `PlayState.destroy` (y el del danmaku) ponen
+  `Paths.freeOnNextMenu` y `FreeplayState`, `OverworldState` y `MainMenuState`, al principio de `create()`, llaman a
+  `Paths.clearAllMemory()`: suelta todas las imágenes y sonidos (menos `dumpExclusions` y la música que suena), vacía la caché
+  de openfl y recoge la basura con compactación (`Gc.run(true)` + `Gc.compact()`). Al cruzar de un mundo a otro no se hace
+  (el mapa reutiliza sus atlas). Medido con `tools/run_memchain.ps1` (ver `guides/testing.md`).
+- **"GPU Caching" encendida por defecto** (16/12/2026). Cada imagen deja de ocupar dos veces (la copia del juego y la textura).
+  Una partida de antes la guardó apagada por el defecto de entonces: `loadPrefs` la lee encendida si la partida no tiene
+  `cacheOnGPUDefaultOn` (la marca se guarda con las opciones, así que lo que el jugador elija después se respeta). Lo que lee
+  píxeles carga sus imágenes con `allowGPU = false`: los atlas del mapa y su editor (`buildSprite`, `atlasFrames`, BF:
+  terreno, `bodyBottom`, `bodyShiftX`, `bodyCenter`), la barra de vida de Gorefield (`createImageBar`), el cursor de No Party
+  y los logros (ya lo hacían). Si la imagen pedida así ya estaba cargada solo en la gráfica, `Paths.image` da una copia aparte
+  con sus píxeles (clave con `#pixels`). `CoolUtil.dominantColor` (editor de personajes) y `getPixelColor` de Lua leen con
+  `Paths.readablePixels`, que la relee del disco si hace falta. Con `-nogpucache` (debug, pruebas) se mide con la opción apagada.
 - `Note.set_noteType`: un chart con `"splashSkin": ""` (los portados) dejaba la textura del splash vacía y cada nota
   acertada recargaba el splash tras buscar `images/.png` (cientos de `Bitmap not found` por canción); ahora vacío = null
   (el de siempre).
@@ -167,7 +207,9 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 |---|---|---|
 | `backend/` | `OverworldData`, `OverworldTerrain` | Datos, progreso y validación del overworld; terreno por color de los tiles (carreteras) |
 | `backend/` | `DanmakuData`, `MusicLoops` | Jefes y partida del minijuego danmaku; puntos de bucle de la música |
+| `backend/` | `CardLife` | Las cartas en las canciones con vida propia en enteros (anillos, estrellas, corazones): `docs/specs/cards.md` |
 | `objects/` | `SongCard` | Rótulo de la canción en lugar de la cuenta atrás |
+| `objects/` | `HoldToSkip` | Mantener Esquivar para saltar una cinemática, con círculo y texto (ver "Cinemáticas saltables") |
 | `shaders/` | `IrisShader`, `MosaicShader` | Transiciones del mapa (iris de SMW, mosaico de MM) |
 | `shaders/` | `RippleShader`, `TVStaticShader`, `VCRBorderShader` | Shaders de Mario's Madness (Bad Day, pausa, Golden Land) |
 | `states/` | `OverworldState`, `editors/OverworldEditorState`, `OverworldPlaytest` | Mapa, su editor y su prueba automática (debug) |
@@ -187,6 +229,18 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (canciones portadas, códigos).
 
 ## Trampas conocidas
+
+- **Con "GPU Caching" (encendida por defecto desde el 16/12/2026) una imagen de `Paths.image` no tiene píxeles**: `pixels.getPixel32`,
+  `copyPixels`/`frame.paint` desde ella, `updateFramePixels`, `createImageBar`, `replaceColor`, `clone()` o `loadGraphic(..., unique)`
+  fallan o salen vacíos. Lo que vaya a leerla o copiarla tiene que cargarla con `allowGPU = false` (`Paths.image(clave, null, false)`)
+  o leer con `Paths.readablePixels(graphic)`. Las de `makeGraphic`, `FlxText` y `FlxPieDial` no tienen el problema.
+
+- **Una cámara con filtros (`cam.filters`) que se queda sin nada que dibujar genera basura grande sin parar**: OpenFL le
+  rehace las texturas de filtros (ancho x alto x 4 bytes; 3,7 MB a 1280x720) cada vez que se vuelven a pintar, y la memoria
+  privada sube y baja cientos de MB. Pasaba en Demise con `camEst` (filtros VCR) cuando la transición se iba de la pantalla
+  (17/12/2026): ahora vuelve a su sitio, donde asoma su parte transparente. Para encontrarlo: `-memreport` del probador
+  (cuenta las texturas de filtros nuevas por cámara). Arreglos posibles: que la cámara siempre tenga algo dibujado, o
+  quitarle los filtros (o esconderla) mientras esté vacía; ojo, el filtro VCR pinta líneas tenues aun sin contenido.
 
 - `new StrumNote(x, y, 4 o más, ...)` revienta (lee `ClientPrefs.data.arrowRGB[noteData]`, que solo tiene 4): crear las
   flechas de más con 0-3 y cambiarles el `ID` y las animaciones después (ver Controles, 6 teclas).

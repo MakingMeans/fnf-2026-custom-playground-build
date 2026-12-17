@@ -20,7 +20,12 @@ import states.TitleState;
 	public var splashAlpha:Float = 0.6;
 	public var lowQuality:Bool = false;
 	public var shaders:Bool = true;
-	public var cacheOnGPU:Bool = #if !switch false #else true #end; // GPU Caching made by Raltyro
+	public var cacheOnGPU:Bool = true; // GPU Caching made by Raltyro (encendida por defecto desde el 16/12/2026)
+	/**
+	 * Marca que el `cacheOnGPU` guardado ya se eligio con la opcion encendida por defecto. Una partida sin ella lo guardo apagado
+	 * por el defecto de antes: se lee encendido hasta que el jugador guarde las opciones (16/12/2026).
+	 */
+	public var cacheOnGPUDefaultOn:Bool = true;
 	public var framerate:Int = 60;
 	public var camZooms:Bool = true;
 	public var hideHud:Bool = false;
@@ -229,7 +234,12 @@ class ClientPrefs {
 		for (key in Reflect.fields(data))
 			if (key != 'gameplaySettings' && Reflect.hasField(FlxG.save.data, key))
 				Reflect.setField(data, key, Reflect.field(FlxG.save.data, key));
-		
+		// una partida de antes del 16/12/2026 guardo GPU Caching apagado por el defecto de entonces: se lee encendido
+		if (!Reflect.hasField(FlxG.save.data, 'cacheOnGPUDefaultOn')) data.cacheOnGPU = true;
+		#if debug
+		if (Main.isTestRun() && Sys.args().contains('-nogpucache')) data.cacheOnGPU = false; // pruebas: medir con la opcion apagada
+		#end
+
 		if(Main.fpsVar != null)
 			Main.fpsVar.visible = data.showFPS;
 

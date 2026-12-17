@@ -1,7 +1,5 @@
 package objects;
 
-import flixel.addons.display.FlxPieDial;
-
 #if hxvlc
 import hxvlc.flixel.FlxVideoSprite;
 #end
@@ -11,10 +9,12 @@ class VideoSprite extends FlxSpriteGroup {
 	public var finishCallback:Void->Void = null;
 	public var onSkip:Void->Void = null;
 
-	final _timeToSkip:Float = 1;
-	public var holdingTime:Float = 0;
 	public var videoSprite:FlxVideoSprite;
-	public var skipSprite:FlxPieDial;
+	/**
+	 * "Mantener para saltar" (objects.HoldToSkip, 16/12/2026): Esquivar (ESPACIO) o, como antes en Psych, ENTER; el
+	 * circulo se rellena junto a "Hold SPACE to skip". Sustituye al FlxPieDial suelto de Psych.
+	 */
+	public var skipper:HoldToSkip;
 	public var cover:FlxSprite;
 	public var canSkip(default, set):Bool = false;
 
@@ -105,30 +105,14 @@ class VideoSprite extends FlxSpriteGroup {
 		}
 	}
 
-	override function update(elapsed:Float)
+	/** Saltar el video ya: onSkip y luego el final de siempre (sin finishCallback). Lo llama el HoldToSkip. */
+	public function skip()
 	{
-		if(canSkip)
-		{
-			if(Controls.instance.pressed('accept'))
-			{
-				holdingTime = Math.max(0, Math.min(_timeToSkip, holdingTime + elapsed));
-			}
-			else if (holdingTime > 0)
-			{
-				holdingTime = Math.max(0, FlxMath.lerp(holdingTime, -0.1, FlxMath.bound(elapsed * 3, 0, 1)));
-			}
-			updateSkipAlpha();
-
-			if(holdingTime >= _timeToSkip)
-			{
-				if(onSkip != null) onSkip();
-				finishCallback = null;
-				videoSprite.bitmap.onEndReached.dispatch();
-				trace('Skipped video');
-				return;
-			}
-		}
-		super.update(elapsed);
+		if (alreadyDestroyed) return;
+		if(onSkip != null) onSkip();
+		finishCallback = null;
+		videoSprite.bitmap.onEndReached.dispatch();
+		trace('Skipped video');
 	}
 
 	function set_canSkip(newValue:Bool)
@@ -136,31 +120,19 @@ class VideoSprite extends FlxSpriteGroup {
 		canSkip = newValue;
 		if(canSkip)
 		{
-			if(skipSprite == null)
+			if(skipper == null)
 			{
-				skipSprite = new FlxPieDial(0, 0, 40, FlxColor.WHITE, 40, true, 24);
-				skipSprite.replaceColor(FlxColor.BLACK, FlxColor.TRANSPARENT);
-				skipSprite.x = FlxG.width - (skipSprite.width + 80);
-				skipSprite.y = FlxG.height - (skipSprite.height + 72);
-				skipSprite.amount = 0;
-				add(skipSprite);
+				skipper = new HoldToSkip(skip, null, true);
+				add(skipper); // toma las camaras del video
 			}
 		}
-		else if(skipSprite != null)
+		else if(skipper != null)
 		{
-			remove(skipSprite);
-			skipSprite.destroy();
-			skipSprite = null;
+			remove(skipper);
+			skipper.destroy();
+			skipper = null;
 		}
 		return canSkip;
-	}
-
-	function updateSkipAlpha()
-	{
-		if(skipSprite == null) return;
-
-		skipSprite.amount = Math.min(1, Math.max(0, (holdingTime / _timeToSkip) * 1.025));
-		skipSprite.alpha = FlxMath.remapToRange(skipSprite.amount, 0.025, 1, 0, 1);
 	}
 
 	public function play() videoSprite?.play();

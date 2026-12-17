@@ -1,275 +1,275 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <TextureAtlas imagePath="DemiseBF_Cutscene1.png">
-	<!-- Created with Adobe Animate version 19.2.1.408 -->
-	<!-- http://www.adobe.com/products/animate.html -->
-	<SubTexture name="BFheadcutscene0000" x="0" y="0" width="467" height="293" pivotX="92.65" pivotY="-7.2"/>
-	<SubTexture name="BFheadcutscene0001" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0002" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0003" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0004" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0005" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0006" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0007" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0008" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0009" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0010" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0011" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0012" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0013" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0014" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0015" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0016" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0017" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0018" x="477" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0019" x="954" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0020" x="954" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0021" x="1431" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0022" x="1431" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0023" x="1908" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0024" x="1908" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0025" x="2385" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0026" x="2862" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0027" x="3339" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0028" x="3339" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0029" x="0" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0030" x="477" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0031" x="477" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0032" x="954" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0033" x="954" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0034" x="1431" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0035" x="1431" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0036" x="1908" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0037" x="1908" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0038" x="954" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0039" x="954" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0040" x="1431" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0041" x="1431" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0042" x="1908" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0043" x="1908" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0044" x="954" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0045" x="954" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0046" x="1431" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0047" x="1431" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0048" x="1908" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0049" x="1908" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0050" x="954" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0051" x="954" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0052" x="1431" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0053" x="1431" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0054" x="1908" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0055" x="1908" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0056" x="954" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0057" x="954" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0058" x="1431" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0059" x="1431" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0060" x="1908" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0061" x="1908" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0062" x="2385" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0063" x="2385" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0064" x="2862" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0065" x="3339" y="303" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0066" x="0" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0067" x="0" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0068" x="477" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0069" x="477" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0070" x="954" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0071" x="954" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0072" x="1431" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0073" x="1431" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0074" x="1908" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0075" x="1908" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0076" x="2385" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0077" x="2385" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0078" x="1431" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0079" x="1431" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0080" x="1908" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0081" x="1908" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0082" x="2385" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0083" x="2385" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0084" x="1431" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0085" x="1431" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0086" x="1908" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0087" x="1908" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0088" x="2385" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0089" x="2385" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0090" x="2862" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0091" x="2862" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0092" x="3339" y="606" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0093" x="0" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0094" x="477" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0095" x="954" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0096" x="1431" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0097" x="1431" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0098" x="1908" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0099" x="1908" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0100" x="2385" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0101" x="2385" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0102" x="2862" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0103" x="2862" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0104" x="1908" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0105" x="1908" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0106" x="2385" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0107" x="2385" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0108" x="2862" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0109" x="2862" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0110" x="1908" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0111" x="1908" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0112" x="3339" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0113" x="3339" y="909" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0114" x="0" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0115" x="0" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0116" x="477" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0117" x="954" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0118" x="954" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0119" x="1431" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0120" x="1908" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0121" x="2385" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0122" x="2862" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0123" x="2862" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0124" x="3339" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0125" x="3339" y="1212" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0126" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0127" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0128" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0129" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0130" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0131" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0132" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0133" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0134" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0135" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0136" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0137" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0138" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0139" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0140" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0141" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0142" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0143" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0144" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0145" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0146" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0147" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0148" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0149" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0150" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0151" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0152" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0153" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0154" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0155" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0156" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0157" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0158" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0159" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0160" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0161" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0162" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0163" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0164" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0165" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0166" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0167" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0168" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0169" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0170" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0171" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0172" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0173" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0174" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0175" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0176" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0177" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0178" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0179" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0180" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0181" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0182" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0183" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0184" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0185" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0186" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0187" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0188" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0189" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0190" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0191" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0192" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0193" x="0" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0194" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0195" x="477" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0196" x="954" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0197" x="1431" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0198" x="1908" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0199" x="2385" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0200" x="2862" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0201" x="2862" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0202" x="3339" y="1515" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0203" x="0" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0204" x="477" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0205" x="954" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0206" x="1431" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0207" x="1431" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0208" x="1908" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0209" x="1908" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0210" x="2385" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0211" x="2862" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0212" x="3339" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0213" x="3339" y="1818" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0214" x="0" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0215" x="477" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0216" x="954" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0217" x="1431" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0218" x="1908" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0219" x="1908" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0220" x="2385" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0221" x="2385" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0222" x="2862" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0223" x="2862" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0224" x="3339" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0225" x="3339" y="2121" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0226" x="0" y="2424" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0227" x="0" y="2424" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0228" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0229" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0230" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0231" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0232" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0233" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0234" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0235" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0236" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0237" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0238" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0239" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0240" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0241" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0242" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0243" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0244" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0245" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0246" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0247" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0248" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0249" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0250" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0251" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0252" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0253" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0254" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0255" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0256" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0257" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0258" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0259" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0260" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0261" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0262" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0263" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0264" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0265" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0266" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0267" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0268" x="0" y="0" width="467" height="293"/>
-	<SubTexture name="BFheadcutscene0269" x="0" y="0" width="467" height="293"/>
+	
+	
+	<SubTexture name="BFheadcutscene0000" x="367" y="2274" width="1" height="1" pivotX="92.65" pivotY="-7.2" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0001" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0002" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0003" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0004" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0005" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0006" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0007" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0008" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0009" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0010" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0011" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0012" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0013" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0014" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0015" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0016" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0017" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0018" x="703" y="0" width="338" height="274" frameX="-97" frameY="-19" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0019" x="1066" y="814" width="358" height="251" frameX="-75" frameY="-37" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0020" x="1066" y="814" width="358" height="251" frameX="-75" frameY="-37" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0021" x="348" y="814" width="356" height="255" frameX="-89" frameY="-19" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0022" x="348" y="814" width="356" height="255" frameX="-89" frameY="-19" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0023" x="352" y="1323" width="350" height="244" frameX="-97" frameY="-27" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0024" x="352" y="1323" width="350" height="244" frameX="-97" frameY="-27" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0025" x="2181" y="1572" width="362" height="233" frameX="-85" frameY="-38" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0026" x="1818" y="1572" width="361" height="235" frameX="-87" frameY="-35" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0027" x="1420" y="551" width="357" height="256" frameX="-91" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0028" x="1420" y="551" width="357" height="256" frameX="-91" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0029" x="1061" y="1072" width="349" height="247" frameX="-97" frameY="-23" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0030" x="363" y="1572" width="361" height="238" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0031" x="363" y="1572" width="361" height="238" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0032" x="357" y="551" width="356" height="260" frameX="-90" frameY="-11" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0033" x="357" y="551" width="356" height="260" frameX="-90" frameY="-11" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0034" x="0" y="1072" width="349" height="249" frameX="-97" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0035" x="0" y="1072" width="349" height="249" frameX="-97" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0036" x="2144" y="1323" width="361" height="239" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0037" x="2144" y="1323" width="361" height="239" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0038" x="357" y="551" width="356" height="260" frameX="-90" frameY="-11" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0039" x="357" y="551" width="356" height="260" frameX="-90" frameY="-11" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0040" x="0" y="1072" width="349" height="249" frameX="-97" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0041" x="0" y="1072" width="349" height="249" frameX="-97" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0042" x="2144" y="1323" width="361" height="239" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0043" x="2144" y="1323" width="361" height="239" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0044" x="357" y="551" width="356" height="260" frameX="-90" frameY="-11" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0045" x="357" y="551" width="356" height="260" frameX="-90" frameY="-11" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0046" x="0" y="1072" width="349" height="249" frameX="-97" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0047" x="0" y="1072" width="349" height="249" frameX="-97" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0048" x="2144" y="1323" width="361" height="239" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0049" x="2144" y="1323" width="361" height="239" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0050" x="357" y="551" width="356" height="260" frameX="-90" frameY="-11" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0051" x="357" y="551" width="356" height="260" frameX="-90" frameY="-11" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0052" x="0" y="1072" width="349" height="249" frameX="-97" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0053" x="0" y="1072" width="349" height="249" frameX="-97" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0054" x="2144" y="1323" width="361" height="239" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0055" x="2144" y="1323" width="361" height="239" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0056" x="357" y="551" width="356" height="260" frameX="-90" frameY="-11" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0057" x="357" y="551" width="356" height="260" frameX="-90" frameY="-11" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0058" x="0" y="1072" width="349" height="249" frameX="-97" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0059" x="0" y="1072" width="349" height="249" frameX="-97" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0060" x="2144" y="1323" width="361" height="239" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0061" x="2144" y="1323" width="361" height="239" frameX="-85" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0062" x="701" y="283" width="354" height="263" frameX="-91" frameY="-10" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0063" x="701" y="283" width="354" height="263" frameX="-91" frameY="-10" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0064" x="1426" y="814" width="347" height="251" frameX="-98" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0065" x="351" y="1072" width="349" height="249" frameX="-98" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0066" x="0" y="1572" width="361" height="239" frameX="-86" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0067" x="0" y="1572" width="361" height="239" frameX="-86" frameY="-32" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0068" x="1402" y="283" width="355" height="262" frameX="-93" frameY="-7" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0069" x="1402" y="283" width="355" height="262" frameX="-93" frameY="-7" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0070" x="1775" y="814" width="348" height="251" frameX="-100" frameY="-18" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0071" x="1775" y="814" width="348" height="251" frameX="-100" frameY="-18" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0072" x="1429" y="1323" width="360" height="241" frameX="-88" frameY="-28" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0073" x="1429" y="1323" width="360" height="241" frameX="-88" frameY="-28" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0074" x="1759" y="283" width="355" height="262" frameX="-93" frameY="-7" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0075" x="1759" y="283" width="355" height="262" frameX="-93" frameY="-7" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0076" x="2125" y="814" width="348" height="251" frameX="-100" frameY="-18" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0077" x="2125" y="814" width="348" height="251" frameX="-100" frameY="-18" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0078" x="1429" y="1323" width="360" height="241" frameX="-88" frameY="-28" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0079" x="1429" y="1323" width="360" height="241" frameX="-88" frameY="-28" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0080" x="1759" y="283" width="355" height="262" frameX="-93" frameY="-7" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0081" x="1759" y="283" width="355" height="262" frameX="-93" frameY="-7" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0082" x="2125" y="814" width="348" height="251" frameX="-100" frameY="-18" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0083" x="2125" y="814" width="348" height="251" frameX="-100" frameY="-18" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0084" x="1429" y="1323" width="360" height="241" frameX="-88" frameY="-28" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0085" x="1429" y="1323" width="360" height="241" frameX="-88" frameY="-28" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0086" x="1759" y="283" width="355" height="262" frameX="-93" frameY="-7" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0087" x="1759" y="283" width="355" height="262" frameX="-93" frameY="-7" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0088" x="2125" y="814" width="348" height="251" frameX="-100" frameY="-18" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0089" x="2125" y="814" width="348" height="251" frameX="-100" frameY="-18" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0090" x="704" y="1323" width="360" height="244" frameX="-87" frameY="-26" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0091" x="704" y="1323" width="360" height="244" frameX="-87" frameY="-26" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0092" x="345" y="283" width="354" height="264" frameX="-93" frameY="-6" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0093" x="1749" y="0" width="351" height="269" frameX="-93" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0094" x="1073" y="551" width="345" height="257" frameX="-99" frameY="-12" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0095" x="1779" y="551" width="346" height="256" frameX="-99" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0096" x="1412" y="1072" width="359" height="247" frameX="-86" frameY="-23" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0097" x="1412" y="1072" width="359" height="247" frameX="-86" frameY="-23" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0098" x="2102" y="0" width="353" height="268" frameX="-92" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0099" x="2102" y="0" width="353" height="268" frameX="-92" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0100" x="2127" y="551" width="346" height="256" frameX="-99" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0101" x="2127" y="551" width="346" height="256" frameX="-99" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0102" x="1773" y="1072" width="359" height="247" frameX="-86" frameY="-23" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0103" x="1773" y="1072" width="359" height="247" frameX="-86" frameY="-23" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0104" x="2102" y="0" width="353" height="268" frameX="-92" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0105" x="2102" y="0" width="353" height="268" frameX="-92" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0106" x="2127" y="551" width="346" height="256" frameX="-99" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0107" x="2127" y="551" width="346" height="256" frameX="-99" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0108" x="1773" y="1072" width="359" height="247" frameX="-86" frameY="-23" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0109" x="1773" y="1072" width="359" height="247" frameX="-86" frameY="-23" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0110" x="2102" y="0" width="353" height="268" frameX="-92" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0111" x="2102" y="0" width="353" height="268" frameX="-92" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0112" x="0" y="814" width="346" height="256" frameX="-99" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0113" x="0" y="814" width="346" height="256" frameX="-99" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0114" x="2134" y="1072" width="359" height="247" frameX="-86" frameY="-23" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0115" x="2134" y="1072" width="359" height="247" frameX="-86" frameY="-23" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0116" x="702" y="1072" width="357" height="249" frameX="-86" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0117" x="1396" y="0" width="351" height="270" frameX="-92" frameY="-1" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0118" x="1396" y="0" width="351" height="270" frameX="-92" frameY="-1" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0119" x="0" y="551" width="355" height="261" frameX="-87" frameY="-20" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0120" x="0" y="0" width="349" height="281" frameX="-93" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0121" x="1043" y="0" width="351" height="274" frameX="-92" frameY="-5" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0122" x="2116" y="283" width="344" height="262" frameX="-99" frameY="-17" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0123" x="2116" y="283" width="344" height="262" frameX="-99" frameY="-17" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0124" x="1057" y="283" width="343" height="263" frameX="-100" frameY="-15" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0125" x="1057" y="283" width="343" height="263" frameX="-100" frameY="-15" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0126" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0127" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0128" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0129" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0130" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0131" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0132" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0133" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0134" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0135" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0136" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0137" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0138" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0139" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0140" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0141" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0142" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0143" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0144" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0145" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0146" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0147" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0148" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0149" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0150" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0151" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0152" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0153" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0154" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0155" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0156" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0157" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0158" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0159" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0160" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0161" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0162" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0163" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0164" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0165" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0166" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0167" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0168" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0169" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0170" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0171" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0172" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0173" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0174" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0175" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0176" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0177" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0178" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0179" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0180" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0181" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0182" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0183" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0184" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0185" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0186" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0187" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0188" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0189" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0190" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0191" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0192" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0193" x="715" y="551" width="356" height="258" frameX="-87" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0194" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0195" x="351" y="0" width="350" height="278" frameX="-93" frameY="-2" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0196" x="0" y="283" width="343" height="266" frameX="-100" frameY="-14" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0197" x="0" y="1323" width="350" height="247" frameX="-88" frameY="-27" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0198" x="726" y="1572" width="362" height="237" frameX="-76" frameY="-37" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0199" x="0" y="1813" width="362" height="230" frameX="-79" frameY="-39" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0200" x="706" y="814" width="358" height="252" frameX="-83" frameY="-17" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0201" x="706" y="814" width="358" height="252" frameX="-83" frameY="-17" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0202" x="1791" y="1323" width="351" height="241" frameX="-90" frameY="-28" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0203" x="727" y="1813" width="355" height="228" frameX="-88" frameY="-31" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0204" x="734" y="2045" width="365" height="221" frameX="-78" frameY="-38" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0205" x="1101" y="2045" width="365" height="221" frameX="-78" frameY="-38" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0206" x="1090" y="1572" width="362" height="237" frameX="-81" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0207" x="1090" y="1572" width="362" height="237" frameX="-81" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0208" x="1084" y="1813" width="356" height="228" frameX="-87" frameY="-31" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0209" x="1084" y="1813" width="356" height="228" frameX="-87" frameY="-31" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0210" x="1468" y="2045" width="365" height="221" frameX="-78" frameY="-38" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0211" x="1835" y="2045" width="365" height="221" frameX="-78" frameY="-38" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0212" x="1454" y="1572" width="362" height="237" frameX="-81" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0213" x="1454" y="1572" width="362" height="237" frameX="-81" frameY="-22" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0214" x="1442" y="1813" width="355" height="228" frameX="-88" frameY="-31" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0215" x="1799" y="1813" width="356" height="228" frameX="-87" frameY="-31" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0216" x="2202" y="2045" width="365" height="220" frameX="-78" frameY="-39" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0217" x="369" y="2045" width="363" height="223" frameX="-91" frameY="-45" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0218" x="1066" y="1323" width="361" height="244" frameX="-94" frameY="-24" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0219" x="1066" y="1323" width="361" height="244" frameX="-94" frameY="-24" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0220" x="2157" y="1813" width="356" height="228" frameX="-108" frameY="-46" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0221" x="2157" y="1813" width="356" height="228" frameX="-108" frameY="-46" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0222" x="0" y="2274" width="365" height="220" frameX="-102" frameY="-54" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0223" x="0" y="2274" width="365" height="220" frameX="-102" frameY="-54" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0224" x="0" y="2045" width="367" height="227" frameX="-78" frameY="-52" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0225" x="0" y="2045" width="367" height="227" frameX="-78" frameY="-52" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0226" x="364" y="1813" width="361" height="229" frameX="0" frameY="-57" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0227" x="364" y="1813" width="361" height="229" frameX="0" frameY="-57" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0228" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0229" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0230" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0231" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0232" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0233" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0234" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0235" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0236" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0237" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0238" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0239" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0240" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0241" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0242" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0243" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0244" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0245" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0246" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0247" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0248" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0249" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0250" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0251" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0252" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0253" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0254" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0255" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0256" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0257" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0258" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0259" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0260" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0261" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0262" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0263" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0264" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0265" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0266" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0267" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0268" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
+	<SubTexture name="BFheadcutscene0269" x="367" y="2274" width="1" height="1" frameX="0" frameY="0" frameWidth="467" frameHeight="293" />
 </TextureAtlas>

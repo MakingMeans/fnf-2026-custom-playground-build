@@ -98,6 +98,8 @@ class SteamUnlockedStage extends BikiniStage
 	var whiteOverlay:FlxSprite;
 	var notResponding:FlxSprite;
 	var colored:Character;
+	/** Pasos 2788-2908: Isaac angel canta las notas del jugador (basement.hx lo mete en su strumline). */
+	var coloredSings:Bool = false;
 	#if VIDEOS_ALLOWED
 	var bgVideo:FlxVideoSprite;
 	#end
@@ -117,6 +119,7 @@ class SteamUnlockedStage extends BikiniStage
 	var velX:Float = 0;
 	var velY:Float = 0;
 	var iFrames:Float = 0;
+	var cardLife:backend.CardLife = new backend.CardLife();
 	var attacks:Array<Attack> = [];
 	var manualMove:Bool = false;
 	var targetX:Null<Float> = null;
@@ -125,6 +128,8 @@ class SteamUnlockedStage extends BikiniStage
 
 	static inline final DEGRADADO_SCALE:Float = 8;
 	static inline final ACCEL:Float = 6000;
+	/** Vida que quita un ataque de la sala (battle.hx: medio de 2, un corazon y cuarto). */
+	static inline final HURT_DAMAGE:Float = 0.5;
 	static inline final FRICTION:Float = 0.003;
 	static inline final HIT_W:Float = 50;
 	static inline final HIT_H:Float = 70;
@@ -147,6 +152,8 @@ class SteamUnlockedStage extends BikiniStage
 	override function create()
 	{
 		super.create();
+		// Cristobal vuelve con la escala y el sitio con que se fue (epilogo: glitch y normal a 1,25 en 1666,1300)
+		persistentChars = true;
 		loader = new BackgroundImageLoader();
 		// por detras de los personajes (orden del XML; el vacio y las columnas tambien: en Psych los personajes van en
 		// sus grupos, y los del POV y el vacio tienen que quedar delante)
@@ -468,6 +475,30 @@ class SteamUnlockedStage extends BikiniStage
 		moveColumns(elapsed);
 		updateDecoNotes(elapsed);
 		if (battleActive) updateBattle(elapsed);
+		// Isaac angel en la strumline del jugador: tras cantar vuelve al idle como BF con botplay
+		if (coloredSings && colored.getAnimationName().startsWith('sing') && colored.holdTimer > Conductor.stepCrochet * 0.0011 * colored.singDuration)
+			colored.dance();
+	}
+
+	/** basement.hx: desde el paso 2788 hasta el 2908 Isaac angel ("colored") esta en la strumline del jugador y canta con el. */
+	override function goodNoteHit(note:Note)
+	{
+		super.goodNoteHit(note);
+		if (!coloredSings || note.noAnimation) return;
+		var base:String = play.singAnimations[note.noteData % 4];
+		var anim:String = base + note.animSuffix;
+		if (!colored.hasAnimation(anim)) anim = base;
+		if (!colored.hasAnimation(anim)) return;
+		colored.specialAnim = false;
+		colored.playAnim(anim, true);
+		colored.holdTimer = 0;
+	}
+
+	override function beatHit()
+	{
+		super.beatHit();
+		if (coloredSings && !colored.specialAnim && !colored.getAnimationName().startsWith('sing') && curBeat % colored.danceEveryNumBeats == 0)
+			colored.dance();
 	}
 
 	override function updatePost(elapsed:Float)
@@ -622,7 +653,8 @@ class SteamUnlockedStage extends BikiniStage
 			if (atk.rect != null && overlaps(playerX, playerY, HIT_W, HIT_H, atk.rect)) hurt();
 
 		if (singing || iFrames > 0) return;
-		var anim:String = moveY == -1 ? 'moveup' : (moveY == 1 ? 'movedown' : (moveX == 1 ? 'moveleft' : (moveX == -1 ? 'moveright' : 'idle')));
+		// el mod pone "moveleft" al ir a la derecha (alli Isaac sale volteado); aqui se veia al reves (revision del usuario)
+		var anim:String = moveY == -1 ? 'moveup' : (moveY == 1 ? 'movedown' : (moveX == 1 ? 'moveright' : (moveX == -1 ? 'moveleft' : 'idle')));
 		if (boyfriend.getAnimationName() != anim) boyfriend.playAnim(anim);
 	}
 
@@ -724,9 +756,14 @@ class SteamUnlockedStage extends BikiniStage
 			trace('SU golpe al bot en ' + Math.round(playerX) + ',' + Math.round(playerY) + ' v ' + Math.round(velX) + ',' + Math.round(velY)
 				+ ' meta ' + targetX + ',' + targetY + ' ' + info.join(' '));
 		}
-		play.health -= 0.5;
 		iFrames = 0.5;
 		boyfriend.playAnim('hurt', true);
+		// cartas (docs/specs/cards.md, "Vidas propias"): los ataques de la sala son lo que no hay que tocar (carta azul: nada),
+		// la roja quita su 5 % (healthLoss) y la cafe para el golpe que dejaria sin corazones
+		if (cardLife.poison(1) == 0) return;
+		var loss:Float = HURT_DAMAGE * play.healthLoss;
+		if (play.health - loss <= 0.0001 && cardLife.savesLife()) return;
+		play.health -= loss;
 	}
 
 	inline function overlaps(x:Float, y:Float, w:Float, h:Float, r:Array<Float>):Bool
@@ -1049,6 +1086,7 @@ class SteamUnlockedStage extends BikiniStage
 			case 2696:
 				FlxTween.tween(p('tijuana'), {alpha: 1}, 1);
 			case 2788:
+				coloredSings = true;
 				FlxTween.tween(camGame, {zoom: 0.35}, 4, {ease: FlxEase.quadInOut});
 				FlxTween.tween(camGame.scroll, {y: camGame.scroll.y + 700}, 4, {ease: FlxEase.quartOut});
 				FlxTween.tween(p('tijuana'), {alpha: 0}, 2);
@@ -1063,7 +1101,11 @@ class SteamUnlockedStage extends BikiniStage
 				var feathers:FlxSprite = p('feathers');
 				feathers.alpha = 1;
 				feathers.animation.play('idle', true);
-				if (colored.hasAnimation('wings')) colored.playAnim('wings', true);
+				if (colored.hasAnimation('wings'))
+				{
+					colored.playAnim('wings', true);
+					colored.specialAnim = true; // el idle del pulso no la corta (cantar si)
+				}
 				FlxTween.tween(p('isaacShadow'), {alpha: 0}, 2);
 			case 2874:
 				FlxTween.tween(camGame.scroll, {y: camGame.scroll.y - 1000}, 1.5, {ease: FlxEase.expoIn});
@@ -1074,7 +1116,7 @@ class SteamUnlockedStage extends BikiniStage
 				degradado.alpha = 0;
 			case 2908:
 				blackOverlay.alpha = 0;
-				colored.visible = false;
+				coloredSings = false; // el mod solo lo saca de la strumline: Isaac angel sigue ahi
 			case 3077:
 				camGame.target = play.camFollow;
 				activateCamZoom = true;

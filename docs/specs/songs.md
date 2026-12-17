@@ -1,6 +1,6 @@
 # Catálogo de canciones portadas
 
-> Estado: las 35 jugables en Freeplay; las 19 de antes, revisadas (falta jugarlas más); las 16 del 15/12, sin revisar · Última revisión: 15/12/2026
+> Estado: las 35 jugables en Freeplay; tras su revisión del 16/12, 16 completamente listas, 18 arregladas que falta jugar y Fatality sin revisar (`docs/CANCIONES.md`) · Última revisión: 16/12/2026
 > Registro (estado de revisión, duración, dificultad, mecánicas, secretos y mundo; hoy ninguna en el mapa): `docs/CANCIONES.md`
 > Detalle por canción (decisiones, trampas, pruebas): `docs/SONG_PORTS.md` · Créditos: `docs/CREDITS.md`
 
@@ -56,21 +56,31 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Esquivar con ESPACIO (acción `dodge`): lenguas de Last Course, láser de Chaos, bomba de Hakurei, Blaster de
   Perseverance, salto de Prey.
 - Notas especiales: veneno de Bad Day (`Bad Poison`), esmeraldas de Chaos (salida secreta del mapa), Blue/Orange de
-  Mondaylovania, danmaku/power de Hakurei, ataques de Broken Reality.
+  Mondaylovania y de Ultra Field (en Ultra Field quitan el doble: `specialDamageMult` de `GorefieldStage`, revisión del
+  16/12/2026), danmaku/power de Hakurei, ataques de Broken Reality.
 - Llave escondida en Bad Day (`SuperBad.spawnKey`, `world1_key`).
 - No Party: dibujo con el ratón (`DSWriting`), vista vertical con bandas.
-- Dictator: balas Bill (pares de notas en carriles vecinos: si se escapa alguna, −1 de vida).
-- Demise: sin mecánicas de notas; flechas del jugador a la izquierda (sin middlescroll) y la barra de tiempo marca 20 s menos hasta el final de la cinemática.
+- Dictator: balas Bill (pares de notas en carriles vecinos: si se escapa alguna, muerte en el acto; la carta café salva
+  una vez y en modo práctica quita 1 de vida como el mod).
+- Demise: vídeo de entrada del mod (`demise_cutscene`, la primera vez; se salta manteniendo ESPACIO); sin mecánicas de
+  notas; flechas del jugador a la izquierda (sin middlescroll) y la barra de tiempo marca 20 s menos hasta el final de la
+  cinemática.
+- Terminated: mientras canta GF las flechas del jugador y las del rival cambian de lado (revisión del 16/12/2026; no con
+  la carta morada ni con middlescroll).
 - Rempalago: 6 teclas desde la mitad (controles `note6k_*`, ver `docs/specs/engine-changes.md`).
-- Trick or Trouble: esquivar con `dodge` (ESPACIO) en el semáforo (−1,4 si no) y notas trampa GhostNote/HorrorNote.
-- SteamUnlocked: batalla en la que Isaac se mueve con las acciones de nota y esquiva filas y columnas (−0,5 por golpe).
-- You Can't Run: Phantom Note (no tocarla: si se toca quita vida 10 s) y parte pixel con su HUD.
+- Trick or Trouble: esquivar con `dodge` (ESPACIO) en el semáforo, desde un poco antes del verde y durante 0,75 s (−1,4 si
+  no), y notas trampa GhostNote/HorrorNote. La primera vez de cada cosa sale un aviso en inglés (revisión del 16/12/2026).
+- SteamUnlocked: batalla en la que Isaac se mueve con las acciones de nota y esquiva filas y columnas (−0,5 por golpe; las
+  cartas valen en los corazones con `CardLife`).
+- You Can't Run: Phantom Note (no tocarla: si se toca quita 0,3 de golpe y luego vida durante 10 s) y parte pixel con su
+  HUD. Sus vídeos (YRC al empezar, Triple Trouble al acabar) se saltan manteniendo ESPACIO.
 - Fight or Flight: barra de miedo (sube con las notas del rival y los fallos, baja al acertar; mientras hay miedo se pierde vida).
 - Fatality: ventanas de error que se cierran con el ratón (15 abiertas 2 s = muerte) y la ventana del juego que se mueve.
 
 ## Fuente de los mods
 
-`C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/` (**solo lectura**). Repos públicos: Mario's Madness
+`D:/fnf-mods/` (**solo lectura**; hasta el 17/12/2026 en `C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/`;
+los scripts la sacan de `tools/mods_root.py`). Los mods nuevos los descarga él ahí, uno por carpeta. Repos públicos: Mario's Madness
 (`Dewott2501/Mario-Madness`) y Gorefield (`lunarcleint/gorefield`). Sonic.EXE lleva charts y scripts dentro del exe
 (se buscan en el manifiesto).
 

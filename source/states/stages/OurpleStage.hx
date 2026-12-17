@@ -28,6 +28,8 @@ import hxvlc.flixel.FlxVideoSprite;
  *    sección de Psych 1.0, como en Psych 0.6.
  *  - El mosaico de Dismantle: si el escenario tiene un sprite Lua `pixel`, su x es el tamaño del píxel.
  *  - Música de game over del mod (los Lua de cada escenario cambian personaje y sonidos).
+ *  - Bite no es pixel en el mod (stageUI "ourple": flechas y calificaciones normales del mod) y Markiplier va en su
+ *    propia cámara encima del HUD; en Terminated las flechas cambian de lado mientras canta GF (16/12/2026).
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 @:access(states.PlayState)
@@ -46,6 +48,8 @@ class OurpleStage extends BaseStage
 	static inline var TIME_FILL_H:Float = 15;
 	/** Marca (en ID) de las calificaciones ya reescaladas. */
 	static inline var RATING_DONE:Int = 7714;
+	/** Terminated: las flechas cambian de lado esto antes de la primera nota de GF (ms). */
+	static inline var GF_LEAD:Float = 600;
 
 	var play(get, never):PlayState;
 	inline function get_play():PlayState return PlayState.instance;
@@ -59,6 +63,12 @@ class OurpleStage extends BaseStage
 
 	var zoomTween:FlxTween;
 	var strumDefaults:Array<Float>;
+
+	/** Bite: camara de Markiplier (el jugador), encima del HUD; copia la del juego (updatePost). */
+	var topCam:FlxCamera;
+	/** Terminated: tramos (ms, inicio y fin) en que canta GF; las flechas cambian de lado. null en las demas. */
+	var gfSpans:Array<Array<Float>>;
+	var gfSwapped:Bool;
 
 	var shadersOn:Bool;
 	var mosaic:ErrorHandledRuntimeShader;
@@ -82,6 +92,9 @@ class OurpleStage extends BaseStage
 		play.camZoomingMult = 0; // el bote lo da beatHit, cada beatsPerZoom pulsos
 		stars = [];
 		strumDefaults = null;
+		topCam = null;
+		gfSpans = null;
+		gfSwapped = false;
 		crtOn = false;
 		shaderTime = 0;
 		gameFilters = [];
@@ -110,6 +123,82 @@ class OurpleStage extends BaseStage
 			toggleDismantled();
 			FlxG.signals.postDraw.addOnce(function() if (crtOn) toggleDismantled());
 		}
+		switch (songName)
+		{
+			case 'bite': boyfriendOnTop();
+			case 'terminated': findGfSpans();
+		}
+	}
+
+	/**
+	 * Bite (revision del usuario, 16/12/2026): Markiplier por encima de las flechas y sin taparse con el negro de las 6 AM.
+	 * Va en su propia camara, entre el HUD y camOther (los textos de las 6 AM y la barra de YouTube siguen encima).
+	 */
+	function boyfriendOnTop()
+	{
+		topCam = new FlxCamera();
+		topCam.bgColor = FlxColor.TRANSPARENT;
+		FlxG.cameras.remove(camOther, false);
+		FlxG.cameras.add(topCam, false);
+		FlxG.cameras.add(camOther, false);
+		boyfriendGroup.cameras = [topCam]; // tambien los personajes que entren despues (FlxSpriteGroup.preAdd)
+	}
+
+	/**
+	 * Terminated (revision del usuario): mientras canta GF (notas del jugador con gfNote: secciones de GF y "GF Sing"),
+	 * las flechas del jugador y las del rival cambian de lado. Tramos seguidos de notas de GF, desde un poco antes de la
+	 * primera. Nada de esto con la carta morada ni con middlescroll.
+	 */
+	function findGfSpans()
+	{
+		if (Cards.on('purple') || ClientPrefs.data.middleScroll) return;
+		var notes:Array<Note> = [for (n in play.unspawnNotes) if (n.mustPress && !n.isSustainNote) n];
+		notes.sort(function(a, b) return a.strumTime < b.strumTime ? -1 : (a.strumTime > b.strumTime ? 1 : 0));
+		gfSpans = [];
+		var start:Float = -1;
+		var last:Float = 0;
+		for (n in notes)
+		{
+			if (n.gfNote)
+			{
+				if (start < 0) start = n.strumTime;
+				last = n.strumTime + n.sustainLength;
+			}
+			else if (start >= 0)
+			{
+				// vuelve a mitad de camino entre la ultima de GF y la primera de BF
+				gfSpans.push([start - GF_LEAD, Math.max(last + 50, (last + n.strumTime) / 2)]);
+				start = -1;
+			}
+		}
+		if (start >= 0) gfSpans.push([start - GF_LEAD, last + 300]);
+	}
+
+	function updateGfSwap()
+	{
+		if (gfSpans == null || play.startingSong) return;
+		var pos:Float = Conductor.songPosition;
+		var want:Bool = false;
+		for (span in gfSpans)
+			if (pos >= span[0] && pos < span[1])
+			{
+				want = true;
+				break;
+			}
+		if (want == gfSwapped) return;
+		gfSwapped = want;
+		var player = play.playerStrums.members;
+		var opponent = play.opponentStrums.members;
+		if (strumDefaults == null) strumDefaults = [for (s in player) s.x].concat([for (s in opponent) s.x]);
+		var n:Int = player.length;
+		for (i in 0...n) slideStrum(player[i], want ? strumDefaults[n + i] : strumDefaults[i]);
+		for (i in 0...opponent.length) slideStrum(opponent[i], want ? strumDefaults[i] : strumDefaults[n + i]);
+	}
+
+	static function slideStrum(strum:StrumNote, x:Float)
+	{
+		FlxTween.cancelTweensOf(strum, ['x']);
+		FlxTween.tween(strum, {x: x}, 0.35, {ease: FlxEase.cubeInOut});
 	}
 
 	// ------------------------------------------------------------------ HUD
@@ -149,6 +238,10 @@ class OurpleStage extends BaseStage
 		hb.bg.antialiasing = false;
 		hb.bg.setGraphicSize(Std.int(hb.bg.frameWidth * HUD_SCALE));
 		hb.bg.updateHitbox();
+		// los rellenos se hicieron al tamano de la barra de Psych (601x19): escalados al marco, su clipRect (en pixeles
+		// de la imagen) solo pintaba 2/3 de la barra. Se rehacen al tamano del marco (16/12/2026, revision del usuario)
+		hb.leftBar.makeGraphic(Std.int(hb.bg.width), Std.int(hb.bg.height), FlxColor.WHITE);
+		hb.rightBar.makeGraphic(Std.int(hb.bg.width), Std.int(hb.bg.height), FlxColor.WHITE);
 		hb.leftBar.antialiasing = hb.rightBar.antialiasing = false;
 		hb.barOffset.set(HUD_SCALE, HUD_SCALE);
 		hb.barWidth = Std.int(hb.bg.width - HUD_SCALE * 2);
@@ -237,6 +330,7 @@ class OurpleStage extends BaseStage
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		updateGfSwap();
 		if (crt != null && crtOn)
 		{
 			shaderTime += elapsed;
@@ -260,6 +354,16 @@ class OurpleStage extends BaseStage
 		}
 		starGroup.alpha = play.scoreTxt.alpha;
 
+		if (topCam != null)
+		{
+			// Bite: la camara de Markiplier copia la del juego
+			topCam.scroll.copyFrom(camGame.scroll);
+			topCam.zoom = camGame.zoom;
+			topCam.angle = camGame.angle;
+			topCam.visible = camGame.visible;
+			topCam.alpha = camGame.alpha;
+		}
+		if (!PlayState.isPixelStage) return; // Bite: flechas y calificaciones normales
 		// calificaciones y números: Psych las escala con daPixelZoom (aquí 8, por las flechas); se dejan a su tamaño de x6
 		for (spr in play.comboGroup.members)
 		{

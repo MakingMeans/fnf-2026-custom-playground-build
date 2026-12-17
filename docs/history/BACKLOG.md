@@ -5,6 +5,42 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Pendiente de la prueba del usuario
 
+- Sus respuestas del 16/12/2026 (noche), compiladas y probadas con el bot y capturas el mismo día. Falta a mano:
+  - Perseverance: tras la fase pixel, que las notas caigan sobre sus flechas (también las largas).
+  - Cornered: el hueso sobre la barra en la fase de Undyne la Inmortal (192,9-269,5 s): la vida baja sola hasta el 55 % y
+    curas menos; el icono de BF tiembla en rojo mientras baja (como en el mod).
+  - Broken Reality: que la cámara no se mueva al aparecer Papyrus (143-146 s) y que el suelo y la luz del salón, ahora al
+    85 %, se vean igual de nítidos.
+  - Found You: el plano abierto del final (desde los 344 s, zoom 0,8). Si no se parece al del mod, se ajusta `END_ZOOM`.
+  - Hakurei II con 2 s de invulnerabilidad.
+  - Demise (17/12/2026): los dos barridos negros (125,6 y 178,4 s) se ven igual; la memoria privada ya no pasa de ~1,6 GB.
+  - Rempalago: cambiar una tecla de "6 KEYS" en Opciones → Controles y jugarla con ella.
+  - Cataclysm y Prey, sin cambios: si sigue viendo algo distinto del mod, que diga el segundo (Cataclysm: ¿el vídeo de
+    346-371 s o la cruz de 407-411 s?; Prey: ¿dónde flota o se hunde Sonic?).
+
+- Arreglos de su revisión (16/12/2026), probados con el bot y con capturas (qué cambió: `CHANGELOG.md`). La release
+  (`export/release`) está rehecha con todo (16/12/2026, noche). Falta a mano:
+  - Memoria y "GPU Caching" encendida por defecto: el mapa (andar, cruzar de mundo, entrar en niveles), el editor del mapa y
+    el de personajes (color de la barra desde el icono), y cuánta RAM marca el administrador de tareas en su portátil. Si algo
+    sale en blanco o raro, apagar la opción en Graphics y avisar.
+  - Mantener ESPACIO para saltar las cinemáticas de entrada (Demise, You Can't Run, Broken Reality y demás vídeos saltables):
+    que el círculo se llene, que se vacíe al soltar y que la tecla con la que se entra no salte nada.
+  - Castigos nuevos: la Phantom Note de You Can't Run, las balas de Dictator (y la carta café), las Blue/Orange de Ultra Field.
+  - Hakurei II: 7 estrellas, 2 s de invulnerabilidad y el golpe de Touhou (`danmaku/death`, de Touhou 10) al perder una.
+  - Cartas en Prey (verde, roja, café), Hakurei II (azul con las balas, café) y los corazones de SteamUnlocked.
+  - Endless JP (carteles Past/Future y el final), Cataclysm (transformación de godfield-alto a los 106 s) y Found You (la
+    puerta del principio y el robot detrás de Amy).
+  - Terminated: el cambio de lado de las flechas cuando canta GF (¿se lee bien a tiempo?). Bite con las flechas normales.
+    Trick or Trouble: el esquive con la ventana nueva y los avisos. SteamUnlocked: la sala (izquierda y derecha), Isaac
+    ángel y el epílogo. Rempalago: Shaggy en la ronda 2 y las largas en 6 teclas.
+  - Paracetamol: las pantallas múltiples con la ventana maximizada o a pantalla completa (probadas solo a 1280x720).
+  - Perseverance (colores, velocidad de las flechas, cámara, Sans pixel centrado, fondo y flechas pixel), Broken Reality (GF
+    fantasma, escena de BF, Papyrus), Cornered (cámara en Undyne la Inmortal) y Thermal Shock, que comparte el motor y debería
+    verse igual que antes.
+  - Lo que decidí yo: en Trick or Trouble el vídeo de entrada no se salta (suena con la canción); en SteamUnlocked la carta azul anula los golpes de la sala, como las balas de Hakurei II; las flechas de
+    Terminated no cambian de lado con la carta morada ni con middlescroll; en Broken Reality la GF fantasma va detrás de BF
+    (el código del mod la deja delante); Markiplier va encima del HUD y tapa la parte de las flechas que cae bajo su recuadro.
+
 - Todo lo del 05-06/12/2026 (commit `e62ce8c`): mundos 2-7, star_world, música de Touhou, minijuego danmaku y su
   interfaz, balas y menús de ToD, victoria con STAGE CLEAR, Extras, castillos con cartel. La hitbox ya es la de ToD
   (radio 1, mucho más pequeña que el punto de antes): puede que ahora haya que apretar algún ataque.
@@ -23,21 +59,12 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
   - Trick or Trouble: esquivar el semáforo con ESPACIO; SteamUnlocked: la batalla moviendo a Isaac con las flechas;
   - Bite: el ratón (puertas, luces, nariz, pausa, saltar la intro y sonido);
   - Dictator: las notas de bala (Bullet Bill), que matan si se fallan.
-- Tercera tanda, para que decida el usuario:
-  - Rempalago va siempre con 6 teclas: ¿quiere también una opción de 4?
-  - El game over de verdad de Terminated sale en negro, como en el mod (su game over falso deja la cámara del juego
-    invisible): ¿así o se arregla?
-  - Bite llega a ~1,3 GB en uso y Dismantle a ~1 GB (atlas de los DJ y los animatrónicos): ¿se reduce?
-  - Las canciones de Bikini Horrors encienden "GPU Caching" mientras se juegan (`Paths.forceGPUCaching`, en
-    `BikiniStage.create()`), aunque en sus opciones esté apagado: así Paracetamol bajó de 2,2 a 0,95 GB. ¿Se deja?
-  - Los subtítulos de Dictator y Demise llevan las palabrotas del mod («you tried to FUCK ME!», «HOLY FUCK!»): ¿se
-    quedan o se suavizan?
-  - Demise llega a 1,2 GB en uso, pero a 2,9 GB privados (las demás, por debajo de 2 GB privados).
-  - Lo que decidí yo: Shaggy y Mattpants comparten fila en Rempalago; la ventana no se toca en Paracetamol;
-    Ourple sin la pausa propia del mod ni el shader VHS; la cámara del game over de Ourple va al centro del muerto;
-    Demise sin el vaivén de MX (el mod lo anulaba en cada fotograma).
-- Tercera tanda, solo del modo historia (fuera de Freeplay): el vídeo `cutscene.mp4`, la pantalla de carga y el easter
-  egg de los cuadros de Cat Patella; el vídeo de entrada de Demise (`demise_cutscene`); el de Fight or Flight.
+- Tercera tanda, lo que decidí yo: Shaggy y Mattpants comparten fila en Rempalago; la ventana no se toca en Paracetamol;
+  Ourple sin la pausa propia del mod ni el shader VHS; la cámara del game over de Ourple va al centro del muerto;
+  Demise sin el vaivén de MX (el mod lo anulaba en cada fotograma).
+- Cinemáticas solo del modo historia: se ponen cuando la canción vaya a un mundo, no en Freeplay (decisión del 16/12/2026). De Cat
+  Patella, el vídeo `cutscene.mp4`, la pantalla de carga y el easter egg de los cuadros; de Fight or Flight, su vídeo; las de Golden
+  Land y Cataclysm, en "Aparcado". La de Demise ya sale en Freeplay (16/12/2026).
 - Tercera tanda, técnico: el salto de la intro y el botón de pausa de Bite usan `runHaxeCode` (necesitan HScript);
   traza `SU golpe al bot` en SteamUnlocked (solo consola, para las pruebas).
 - Del editor, de tandas antiguas: rectángulo de selección, arrastrar grupos, SHIFT en modo L, L como interruptor, ESC
@@ -88,8 +115,9 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Por decidir (él)
 
-- Prey: los suelos deducidos (`python tools/ports/prey.py --debug-floors=<carpeta>`).
-- ¿Borrar los mundos de prueba (`test_graph`, `test_subworld`, `test_world2`, `test_hub`)?
+- **Canciones nuevas** (la cuarta tanda, más adelante: 16/12/2026): cuáles de sus sugerencias (`plan/sugerencias1-3.txt`) se portan.
+  Lo que se averiguó de cada una y dónde descargarla (sección 4b), en `.claude/plan-revision-y-sugerencias.md` (local). Nada de
+  `ogmod` por ahora. Paso a paso: él las descarga y descomprime en una carpeta de solo lectura y dice cuáles portar.
 - Sustituto para `key_door`/`gaster_door` (Mario's Madness no tiene puertas).
 - Salida de W14 (hoy solo se vuelve por donde se entra o por la tubería gris).
 - Cuál de los prototipos de `art/world_prototypes/` se convierte en mundo.
@@ -97,6 +125,8 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Aparcado (cuando él lo diga)
 
+- Efectos propios de las cartas en cada canción (`specs/cards.md`): primero, una forma de que el jugador los vea; después, la azul en
+  Prey (un golpe quita la mitad de los anillos).
 - Logros por canción: precisión, menos de 10 fallos y uno especial (p. ej. 7 esmeraldas, esquivar todas las lenguas).
 - Hakurei II: balas con colisión de verdad.
 - Escenas solo de historia: final de Mondaylovania, Cataclysm (vídeo y créditos), Golden Land (`cutscene2.mp4`).
@@ -109,6 +139,12 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 - Bajones cortos de FPS en Mondaylovania (peor segundo 50) y Found You (43).
 - En la release, capturar con PrintWindow durante Cataclysm la llegó a colgar.
+- La captura interna `-snap` en Opciones → Controles pinta en negro las casillas de las teclas y, con `-press` moviéndose por el
+  menú, el juego se cerró dos veces en `lime.ndll` (16/12/2026). Sin `-snap` no pasa: capturar la ventana (PrintWindow).
+- Cataclysm se cerró dos veces nada más empezar (16/12/2026, 16:41 y 16:43, en la debug: acceso a memoria `0xc0000005` en una
+  llamada dinámica, `Dynamic::operator()`). No se pudo reproducir: con el mismo ejecutable arrancó bien cuatro veces y, antes,
+  la jugaron entera las líneas B y E. Si a él le pasa, apuntar qué hizo justo antes. Con `-start` a mitad de canción, los
+  shaders de la fase 5 salen quemados (solo en la prueba).
 - El rótulo BOTPLAY a veces sale jugando él: sin causa encontrada.
 - Suposiciones sin confirmar: anuncio de Endless JP en la tele, game over de Golden Land centrado, Amy de Found You,
   Undyne de Cornered sin reducir (~766 MB).

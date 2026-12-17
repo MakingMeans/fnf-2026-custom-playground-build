@@ -2,7 +2,7 @@
 
 Uso:  python tools/ports/bikini_horrors.py [carpeta mods/bikini-horrors del mod] [--only=powerscaling,paracetamol]
                                            [--screen-scale 1.5] [--register]
-      (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/sponge/mods/bikini-horrors)
+      (por defecto <MODS>/sponge/mods/bikini-horrors)
 Necesita Pillow y el ffmpeg de Krita (tools/ports/codename.py). Es idempotente.
   --register  solo anade escenarios y personajes a stageList/characterList y la semana a weekList.txt (listas
               compartidas: se hace aparte, con el candado de compilar si hay otra linea de trabajo a la vez)
@@ -53,6 +53,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import codename as cn  # noqa: E402
 import texture_fit as tf  # noqa: E402
 from PIL import Image  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
+from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -77,7 +79,7 @@ for a in list(args):
     if a.startswith('--only='):
         ONLY = [s.strip() for s in a[len('--only='):].split(',') if s.strip()]
         args.remove(a)
-SRC = args[0] if args else 'C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/sponge/mods/bikini-horrors'
+SRC = args[0] if args else MODS + '/sponge/mods/bikini-horrors'
 
 copied = []
 report = []

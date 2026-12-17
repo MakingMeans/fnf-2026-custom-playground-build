@@ -40,6 +40,7 @@ param(
 	[string]$AutoDraw = "",
 	[switch]$Downscroll,
 	[string]$AnimLog = "",
+	[switch]$MemLog,
 	[string]$Extra = ""
 )
 Add-Type -AssemblyName System.Drawing
@@ -77,10 +78,12 @@ $p = Start-Process -FilePath "$bin\FNF2026Playground.exe" -ArgumentList $gameArg
 $start = Get-Date
 # Pico de memoria del juego (15/12/2026): se mide cada segundo mientras corre y se dice al final.
 $peakWS = 0; $peakPriv = 0; $lastMem = Get-Date
+# -MemLog (16/12/2026): ademas, cada segundo "segundos de reloj;MB en uso;MB privados" en <Out>\memlog_<cancion>.csv
+$memFile = Join-Path $Out "memlog_$Song.csv"; if ($MemLog) { Set-Content $memFile "reloj;enuso;privados" }
 while (-not $p.HasExited -and ((Get-Date) - $start).TotalSeconds -lt $TimeoutSec) {
 	if (((Get-Date) - $lastMem).TotalSeconds -ge 1) {
 		$lastMem = Get-Date
-		try { $p.Refresh(); if ($p.WorkingSet64 -gt $peakWS) { $peakWS = $p.WorkingSet64 }; if ($p.PrivateMemorySize64 -gt $peakPriv) { $peakPriv = $p.PrivateMemorySize64 } } catch {}
+		try { $p.Refresh(); if ($p.WorkingSet64 -gt $peakWS) { $peakWS = $p.WorkingSet64 }; if ($p.PrivateMemorySize64 -gt $peakPriv) { $peakPriv = $p.PrivateMemorySize64 }; if ($MemLog) { Add-Content $memFile ("{0:N0};{1:N0};{2:N0}" -f ((Get-Date) - $start).TotalSeconds, ($p.WorkingSet64 / 1MB), ($p.PrivateMemorySize64 / 1MB)) } } catch {}
 	}
 	if (Test-Path "$bin\song_winshot.txt") {
 		$name = (Get-Content "$bin\song_winshot.txt" -Raw).Trim()

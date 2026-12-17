@@ -46,6 +46,14 @@ class NCDStage extends SonicStage
 	static inline final BARS_HEIGHT:Float = 100;
 	/** amyIcon.lua: el icono de Amy aparece en este pulso. */
 	static inline final AMY_ICON_BEAT:Int = 648;
+	/**
+	 * Plano final (revision del 16/12/2026): desde el ultimo "cameracenter true" (344 s) el mod abre mucho el plano, en
+	 * un video ~0,63 del nuestro (1,2 -> ~0,8). La regla esta compilada en el exe (el chart no pone ningun zoom ahi:
+	 * el ultimo es 1,6 a los 342,7 s), asi que el valor es medido. Se pone como zoom por defecto y la camara llega sola
+	 * con el suavizado de Psych (~1 s).
+	 */
+	static inline final END_CENTER_TIME:Float = 340000;
+	static inline final END_ZOOM:Float = 0.8;
 	/** StartScreen.lua (NORMALCD): el rotulo entra en el pulso 40 y se va 8 pulsos despues; pixel art a x3. */
 	static inline final CARD_BEAT:Int = 40;
 	static inline final CARD_BEATS:Int = 8;
@@ -57,9 +65,20 @@ class NCDStage extends SonicStage
 	 */
 	static final TV_CORNER:Array<Float> = [252.0, -2.0];
 	static final ROBOT_CORNER:Array<Float> = [-0.1, 0.0];
+	/**
+	 * Cuanto mas abajo va el robot. Lo pone el makeBackground de ncd.hx (dentro del exe, no se puede leer); comparado con
+	 * un video del mod (16/12/2026, mismo fotograma a los 0,5 s) el nuestro salia ~284 px mas arriba: el brazo y la
+	 * garra quedaban encima de Amy y el cuerpo fuera de plano, en vez de inclinado detras de ella.
+	 */
+	static final ROBOT_SHIFT:Array<Float> = [0, 284];
+	/** La puerta ("doorbangin", 24 fps, desde su fotograma 5): sigue a la cancion, no al reloj (ver updatePost). */
+	static inline final DOOR_FPS:Float = 24;
+	static inline final DOOR_FIRST_FRAME:Int = 5;
 
 	// ---- escenario (ncd.lua y ncd.hx)
 	var door:FlxSprite;
+	/** ms de cancion del "animation intro" (la puerta), o -1 cuando ya acabo. */
+	var doorStart:Float = -1;
 	var tv:FlxAnimate;
 	var silhouettes:Array<FlxSprite>; // char1 y char2, flotan detras de bg2
 	var silhouetteTime:Float;
@@ -194,6 +213,7 @@ class NCDStage extends SonicStage
 		dadShadow = sprite('shadow2', dad.x + 460, dad.y + 468);
 		dadShadow.alpha = 0;
 		robot = atlasProp('robot', 1030, 420, 'robot', 'robot', false, 0.55, ROBOT_CORNER);
+		robot.offset.subtract(ROBOT_SHIFT[0], ROBOT_SHIFT[1]);
 		for (obj in [bfShadow, dadShadow]) insert(members.indexOf(gfGroup), obj);
 		insert(members.indexOf(gfGroup), robot);
 
@@ -438,6 +458,20 @@ class NCDStage extends SonicStage
 	{
 		super.updatePost(elapsed);
 
+		// la puerta va al compas de la cancion: al empezar el juego da un tiron y, por reloj, la animacion se quedaba
+		// ~0,35 s atras; el zoom de los 8,4 s (que en el mod coincide con el golpe de la puerta) caia en el suelo vacio
+		var doorAnim = door.animation.curAnim;
+		if (doorStart >= 0 && doorAnim != null && doorAnim.name == 'doorbangin')
+		{
+			var frame:Int = DOOR_FIRST_FRAME + Math.floor((Conductor.songPosition - doorStart) / 1000 * DOOR_FPS);
+			if (frame >= doorAnim.numFrames - 1)
+			{
+				doorAnim.curFrame = doorAnim.numFrames - 1;
+				doorStart = -1;
+			}
+			else if (frame > doorAnim.curFrame) doorAnim.curFrame = frame;
+		}
+
 		// ncd.lua: las siluetas flotan
 		silhouetteTime += elapsed * play.playbackRate;
 		for (i => spr in silhouettes) spr.y = 320 + Math.sin(silhouetteTime + i + 1) * 8;
@@ -529,6 +563,9 @@ class NCDStage extends SonicStage
 		super.eventCalled(eventName, value1, value2, flValue1, flValue2, strumTime);
 		switch (eventName)
 		{
+			case 'cameracenter':
+				if (cameraCenter && strumTime >= END_CENTER_TIME) play.defaultCamZoom = END_ZOOM;
+
 			case 'foundYouEvents':
 				var args:Array<String> = [for (part in value2.split(',')) part.trim()];
 				foundYouEvent(value1.trim(), args);
@@ -546,7 +583,8 @@ class NCDStage extends SonicStage
 				switch (value1.trim())
 				{
 					case 'intro':
-						door.animation.play('doorbangin', true, false, 5);
+						door.animation.play('doorbangin', true, false, DOOR_FIRST_FRAME);
+						doorStart = strumTime;
 					case 'end':
 						for (char in [boyfriend, dad])
 						{

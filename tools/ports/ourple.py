@@ -1,7 +1,7 @@
 """Importa a Freeplay las canciones de Vs Ourple Guy (motor propio sobre Psych 0.6, VsOurpleGuy.exe).
 
 Uso:  python tools/ports/ourple.py [carpeta del mod] [cancion ...]
-      (por defecto C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/ourple y las cinco canciones)
+      (por defecto <MODS>/ourple y las cinco canciones)
 
 Canciones: Lore, Midnight, Dismantle, Terminated y Bite (semana fp_ourple, solo Freeplay).
 Todo va directo a las carpetas del juego (nada en mods/):
@@ -9,9 +9,10 @@ Todo va directo a las carpetas del juego (nada en mods/):
                                               (los eventos propios del mod van aqui como event-*.lua, no en custom_events/)
   assets/base_game/shared/characters/         personajes (+ su .lua si lo tenian)
   assets/base_game/shared/stages/             ourple-<escenario>.json + .lua
-  assets/base_game/shared/images/ourple/      personajes, escenarios y HUD (hud/)
+  assets/base_game/shared/images/ourple/      personajes, escenarios, HUD (hud/) y las flechas normales del mod (Bite)
   assets/base_game/shared/images/pixelUI/ourple/  flechas pixel del mod (NOTE_assets, NOTE_assetsENDS)
-  assets/base_game/shared/images/ourpleUI/    calificaciones y numeros pixel (stageUI "ourple-pixel")
+  assets/base_game/shared/images/ourpleUI/    calificaciones y numeros: pixel (stageUI "ourple-pixel", <nombre>-pixel.png)
+                                              y normales (stageUI "ourple", solo Bite)
   assets/base_game/shared/images/icons/       icon-ourple-*.png
   assets/base_game/shared/sounds/ourple/, music/ourple/, shaders/ourple-*.frag
   assets/base_game/songs/<cancion>/           Inst.ogg y Voices.ogg
@@ -34,9 +35,11 @@ import shutil
 import sys
 
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
+from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = 'C:/Users/david/Downloads/QsychEngine2.0/QsychEngine2.0/ourple'
+SRC = MODS + '/ourple'
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 SONGS_DIR = os.path.join(ROOT, 'assets', 'base_game', 'songs')
 VIDEOS = os.path.join(ROOT, 'assets', 'videos')
@@ -131,6 +134,8 @@ SONGS = {
         'credits': 'assets/data/bite/credits.json',
         'color': [94, 61, 30],
         'icon': 'face',  # en el mod, Freddy y Mark no tienen icono propio (y en Bite no se ven)
+        # en el mod Bite no es pixel (bite.json: isPixelStage false): flechas y calificaciones normales del mod
+        'stage_ui': 'ourple',
     },
 }
 ORDER = ['lore', 'midnight', 'dismantle', 'terminated', 'bite']
@@ -225,6 +230,13 @@ def port_common():
     # calificaciones y numeros (stageUI "ourple-pixel": images/ourpleUI/<nombre>-pixel.png)
     for name in ['sick', 'good', 'bad', 'shit', 'combo'] + ['num%d' % i for i in range(10)]:
         copy(hud + 'pixelHUD/%s-pixel.png' % name, os.path.join(SHARED, 'images', 'ourpleUI', '%s-pixel.png' % name))
+    # las normales del mod (stageUI "ourple", Bite): flechas images/ourple/NOTE_assets y calificaciones images/ourpleUI/
+    for ext in ('.png', '.xml'):
+        copy(hud + 'NOTE_assets' + ext, os.path.join(SHARED, 'images', 'ourple', 'NOTE_assets' + ext))
+    for name in ['sick', 'good', 'bad', 'shit', 'combo']:
+        copy(hud + '%s.png' % name, os.path.join(SHARED, 'images', 'ourpleUI', '%s.png' % name))
+    for i in range(10):
+        copy('assets/images/num%d.png' % i, os.path.join(SHARED, 'images', 'ourpleUI', 'num%d.png' % i))
     for name in ('hpbar', 'pizzaL', 'pizzaR', 'stars'):
         copy(hud + 'pixelHUD/%s.png' % name, os.path.join(SHARED, 'images', 'ourple', 'hud', name + '.png'))
     copy(hud + 'timeBars/blank.png', os.path.join(SHARED, 'images', 'ourple', 'hud', 'timebars', 'blank.png'))
@@ -345,7 +357,8 @@ def port_stage(song, cfg):
     stage = json.loads(read_text('mods/stages/%s.json' % old))
     stage['directory'] = ''
     stage.pop('isPixelStage', None)
-    stage['stageUI'] = 'ourple-pixel'  # flechas, calificaciones y numeros pixel del mod
+    # flechas, calificaciones y numeros del mod: pixel ("ourple-pixel") o normales ("ourple", Bite)
+    stage['stageUI'] = cfg.get('stage_ui', 'ourple-pixel')
     write_json(os.path.join(SHARED, 'stages', new + '.json'), stage)
     lua = fix_lua(STAGE_FIXES.get(song, lambda t: t)(read_text('mods/stages/%s.lua' % old)))
     lua = rename_characters(lua, old + '.lua')

@@ -28,7 +28,8 @@ import substates.GameOverSubstate;
  *  - shaders.hx: aberracion cromatica y glitch en la camara del juego (solo mientras no valen 0), con los eventos
  *    chromFlash y glitchFlash. FlashCamera: destello de color con su fundido.
  *  - Phantom Note: nota del rival en la fila del jugador (textura de Dani); el bot no la toca y no cuenta como fallo,
- *    pero pulsarla quita vida durante 10 s (se acumula). Con la carta azul no quita nada.
+ *    pero pulsarla quita 0,3 de vida en el acto (nuestro: mas castigo) y otra vez vida durante 10 s (se acumula). Con
+ *    la carta azul no quita nada.
  *  - sonicHUD.lua: en la parte pixel, HUD pixel (puntos, tiempo, fallos y vida de los dos con iconos pixel).
  *  - "Swap Pixel Combo": splashes de sangre pixel y vuelta a los normales.
  *  - En los pasos 528-800 las flechas del rival no se ven; desde el 800 tiemblan y su icono se enfada; en 1192-1418 las
@@ -46,6 +47,11 @@ class YouCantRunStage extends SonicStage
 	static inline final GF_PIXEL:String = 'you-cant-run-gf-pixel';
 	static inline final ANGRY_ICON:String = 'you-cant-run-xeno-angry';
 	/** El rival se enfada (icono, flechas que tiemblan) desde este paso; antes, desde el 528, sus flechas no se ven. */
+	/**
+	 * Phantom Note pulsada: vida que quita en el acto (revision del usuario, 16/12/2026: "mas penalizable"), ademas del
+	 * drenaje de 10 s del mod (0,3 por nota, acumulable). Con la carta azul, nada.
+	 */
+	static inline final PHANTOM_HIT:Float = 0.3;
 	static inline final HIDE_STEP:Int = 528;
 	static inline final ANGRY_STEP:Int = 800;
 
@@ -429,7 +435,8 @@ class YouCantRunStage extends SonicStage
 		super.goodNoteHit(note);
 		if (note.noteType == 'Phantom Note' && !note.isSustainNote)
 		{
-			FlxG.sound.play(Paths.sound('you-cant-run/phantom'), 0.35);
+			FlxG.sound.play(Paths.sound('you-cant-run/phantom'), 0.6);
+			if (!play.isDead) play.drainHealth(PHANTOM_HIT); // el golpe en el acto (no lo tenia el mod)
 			phantomDrop += 0.00025;
 			phantomTime = 10;
 		}

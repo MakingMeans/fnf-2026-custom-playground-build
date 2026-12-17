@@ -3341,6 +3341,7 @@ class PlayState extends MusicBeatState
 
 		Note.globalRgbShaders = [];
 		backend.NoteTypesConfig.clearNoteTypesData();
+		Paths.freeOnNextMenu = true; // Freeplay, el mapa o el menu sueltan todo lo de la cancion (16/12/2026)
 
 		NoteSplash.configs.clear();
 		instance = null;

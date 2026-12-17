@@ -116,6 +116,7 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Las teclas de andar, confirmar, cancelar, explorar e inventario del mapa se cambian en Controles | 14/12/2026 |
 | La primera vez en el mapa sale el aviso de Mario's Madness con la superficie de W1 y un tutorial rápido | 14/12/2026 |
 | La escalera y el montículo de W3X no se ven hasta desbloquearse, y mientras tanto W1 se ve entera, sin el corte | 14/12/2026 |
+| Fuera los mundos de prueba (`test_graph`, `test_subworld`, `test_world2`, `test_hub` y `pilot_island`) y sus lanzadores | 16/12/2026 |
 
 ## Canciones
 
@@ -132,6 +133,26 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Registro de canciones (`docs/CANCIONES.md`) con cuatro estados: anotada sin programar, programada sin revisar, revisada pero falta jugarla más, completamente lista. Las 19 de antes: revisadas, con su visto bueno, pero tiene que volver a jugarlas; las 16 de la tercera tanda: sin revisar. Con su duración, dificultad, mecánicas y mundo | 15/12/2026 |
 | Ninguna canción va en ningún mundo: las que estaban en W1 tampoco, porque va a reorganizar todo el mapa | 15/12/2026 |
 | Bikini Horrors con las mecánicas siempre puestas (sin la opción "sin mecánicas" del mod); Bite: el botón de saltar solo salta la intro; sin las versiones "-png" de Lore y Bite (todo, del plan aprobado) | 15/12/2026 |
+| Su revisión de las 35 (`plan/review.txt`): urgente la RAM (liberar memoria y optimizar); las cinemáticas de entrada se saltan manteniendo pulsado, con un círculo que se rellena (las que son parte de la canción, no); las cartas, también con las vidas propias (Prey, Hakurei II, SteamUnlocked) | 16/12/2026 |
+| Más castigo: veneno de You Can't Run, balas de Dictator (que maten), Ultra Field. Hakurei II más suave: más margen de fallos e invulnerabilidad al perder vida, con el golpe de Touhou | 16/12/2026 |
+| Bite con flechas y precisión normales (no pixel) y Markiplier encima de las flechas, también tras las 6 AM; Terminated: barra de vida bien y las flechas al otro lado cuando canta GF; Demise con su cinemática de entrada | 16/12/2026 |
+| Arreglar lo que vio en Endless JP, Found You, Cataclysm, Cornered, Perseverance, Broken Reality, Paracetamol, Rempalago y SteamUnlocked, comparando con el mod (sus exe o vídeos de YouTube). Rempalago será el jefe de W8, pero aún no se pone | 16/12/2026 |
+| Ninguna canción nueva todavía y nada de la carpeta `ogmod` por ahora: primero los arreglos de su revisión | 16/12/2026 |
+| Las que marcó "listo" o "todo bien" sin pedir nada pasan a *completamente listas*; las que tenían arreglos, a *revisadas, falta jugarlas más* (decidido por mí siguiendo su revisión: él puede cambiarlo) | 16/12/2026 |
+| Hakurei II: 7 estrellas y **2 s** de invulnerabilidad al perder una (eran 1,5), con el golpe de Touhou 10 | 16/12/2026 |
+| Trick or Trouble: los avisos del semáforo y de las notas trampa salen en cada intento | 16/12/2026 |
+| Endless JP: el cartel de los 141,6 s dice «Future», lo que se canta (el mod ponía «Past») | 16/12/2026 |
+| Found You: desde los 344 s, el plano abierto del mod (zoom ~0,8) | 16/12/2026 |
+| Cornered: en la fase de Undyne la Inmortal, el ataque del hueso que baja la vida al 55 % (`boneHealth.hx` del mod, que ninguna canción cargaba) | 16/12/2026 |
+| Broken Reality: se arregla el salto de cámara de los 143-144 s (fallo del mod) y los fondos `ground` y `light` van a la mitad si no se nota | 16/12/2026 |
+| Apretar más la memoria de SteamUnlocked (al reintentar empezando a mitad) y de Demise (el tramo subterráneo) | 16/12/2026 |
+| Bikini Horrors sigue forzando "GPU Caching" aunque se apague en Opciones | 16/12/2026 |
+| Las palabrotas de los subtítulos de Dictator y Demise se quedan, como en el mod | 16/12/2026 |
+| Las cinemáticas de entrada de Cat Patella, Fight or Flight, Golden Land y Cataclysm, solo cuando esas canciones vayan al mapa (en Freeplay, no) | 16/12/2026 |
+| Rempalago, solo con 6 teclas, fiel al mod; las 6 teclas se cambian en Opciones → Controles | 16/12/2026 |
+| Terminated: el game over de verdad en negro, como en el mod | 16/12/2026 |
+| Carta azul en Prey: un golpe quitará la mitad de los anillos. Por ahora solo se anota en `specs/cards.md`: antes de programar efectos de una carta propios de una canción, el jugador tiene que poder verlos | 16/12/2026 |
+| La cuarta tanda de canciones, más adelante | 16/12/2026 |
 
 ## Minijuego y menús
 

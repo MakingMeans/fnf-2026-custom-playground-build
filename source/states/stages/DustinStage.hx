@@ -2,7 +2,9 @@ package states.stages;
 
 import flixel.FlxBasic;
 import flixel.addons.util.FlxSimplex;
+import flixel.graphics.tile.FlxDrawBaseItem;
 import objects.Character;
+import openfl.geom.Matrix;
 import objects.Note;
 import objects.StrumNote;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
@@ -177,6 +179,14 @@ class DustinStage extends CodenameStage
 	var videoPlaying:Bool;
 	var camWasVisible:Bool;
 
+	// --- giro de camara dentro del recorte (applyTilt) y medidas para el probador
+	var tiltMatrix:Matrix;
+	var tiltOutside:Map<FlxCamera, Bool>;
+	/** -dustinold: giro como flixel y todos los filtros puestos (para medir el antes); solo pruebas. */
+	var oldTilt:Bool;
+	var perfLog:Array<String>;
+	var perfNext:Float;
+
 	override function create()
 	{
 		super.create();
@@ -236,6 +246,11 @@ class DustinStage extends CodenameStage
 		eccos = new Map();
 		videoPlaying = false;
 		camWasVisible = true;
+		tiltMatrix = new Matrix();
+		tiltOutside = new Map();
+		oldTilt = Sys.args().contains('-dustinold');
+		perfLog = #if debug states.SongTester.running ? [] : #end null; // SongTester solo existe en debug
+		perfNext = 0;
 		autoTitleCard = true;
 		strumScale = NOTES_SCALE / 0.7;
 		bopInterval = 4; // Codename: cada 4 pulsos con fuerza 1 hasta que un evento diga otra cosa
@@ -358,6 +373,107 @@ class DustinStage extends CodenameStage
 		}
 		camGame.snapToTarget();
 		for (key in ['bf', 'dad', 'gf']) prevChars.set(key, charOf(key));
+		codenameEventOrder();
+		FlxG.signals.preDraw.add(applyTilt);
+	}
+
+	/**
+	 * Codename ordena los eventos de mayor a menor tiempo (orden estable) y los va sacando del final: los que caen en el
+	 * mismo tiempo se ejecutan AL REVES que en el chart (Psych, en orden). Los charts del mod cuentan con eso: [tween a 1]
+	 * + [fijar a 2] es "salta a 2 y vuelve a 1", y un Change Character Offset junto a un Change Character mueve la camara
+	 * del personaje que se va.
+	 */
+	function codenameEventOrder()
+	{
+		var list:Array<EventNote> = play.eventNotes;
+		var i:Int = 0;
+		while (i < list.length)
+		{
+			var j:Int = i + 1;
+			while (j < list.length && list[j].strumTime == list[i].strumTime) j++;
+			if (j - i > 1)
+			{
+				var run:Array<EventNote> = list.slice(i, j);
+				run.reverse();
+				for (k in 0...run.length) list[i + k] = run[k];
+			}
+			i = j;
+		}
+	}
+
+	/** Giro (grados) hasta el que la camara gira su contenido dentro del recorte en vez de girarse entera. */
+	static inline final TILT_INSIDE_MAX:Float = 5;
+
+	/**
+	 * Antes de dibujar: el giro pequeno de las camaras (la inclinacion de 0,3 grados de stage_cammovement) se hace dentro
+	 * de su recorte (canvas) y no en flashSprite. Si se gira flashSprite, OpenFL agranda la textura de los filtros un 25 %
+	 * (y no la vuelve a encoger: 1607x910 en vez de 1281x721, 1,58 veces los pixeles en cada pasada de cada shader) y
+	 * los shaders que dependen de la posicion en pantalla (vineta, niebla, nieve, pixelado) se descuadran porque la vista
+	 * queda en una esquina de esa textura. Los giros grandes (Perseverance: -120 y -60 grados) siguen siendo de flixel
+	 * (con la ventana girada, como el mod); al volver se libera la textura grande.
+	 */
+	@:access(openfl.display.DisplayObject)
+	function applyTilt()
+	{
+		if (oldTilt) return;
+		var sx:Float = FlxG.scaleMode.scale.x;
+		var sy:Float = FlxG.scaleMode.scale.y;
+		for (cam in FlxG.cameras.list)
+		{
+			if (cam == null || cam.canvas == null || cam.flashSprite == null) continue;
+			var inside:Bool = Math.abs(cam.angle) <= TILT_INSIDE_MAX;
+			// lo mismo que updateInternalSpritePositions de flixel, mas el giro alrededor del centro de la vista
+			var m:Matrix = tiltMatrix;
+			m.setTo(cam.totalScaleX, 0, 0, cam.totalScaleY, -0.5 * cam.width * (cam.scaleX - cam.initialZoom) * sx,
+				-0.5 * cam.height * (cam.scaleY - cam.initialZoom) * sy);
+			if (inside && cam.angle != 0)
+			{
+				var cx:Float = 0.5 * cam.width * cam.initialZoom * sx;
+				var cy:Float = 0.5 * cam.height * cam.initialZoom * sy;
+				m.translate(-cx, -cy);
+				m.rotate(cam.angle * Math.PI / 180);
+				m.translate(cx, cy);
+			}
+			cam.canvas.transform.matrix = m;
+			var rotation:Float = inside ? 0 : cam.angle;
+			if (cam.flashSprite.rotation != rotation) cam.flashSprite.rotation = rotation;
+			if (!inside) tiltOutside.set(cam, true);
+			else if (tiltOutside.remove(cam))
+			{
+				// la textura de los filtros crecio con el giro grande: se tira y OpenFL la rehace a su tamano
+				var spr = cam.flashSprite;
+				for (bitmap in [spr.__cacheBitmapData, spr.__cacheBitmapData2, spr.__cacheBitmapData3]) if (bitmap != null) bitmap.dispose();
+				spr.__cacheBitmap = null;
+				spr.__cacheBitmapData = spr.__cacheBitmapData2 = spr.__cacheBitmapData3 = null;
+				spr.__cacheBitmapRenderer = null;
+			}
+		}
+	}
+
+	/**
+	 * Probador (SongTester): cada 5 s de cancion apunta en dustin_perf.txt las llamadas de dibujo, las pasadas de shader
+	 * de camara y los megapixeles que mueven (tamano de la textura de filtros x numero de filtros, camaras visibles).
+	 */
+	@:access(openfl.display.DisplayObject)
+	function logPerf()
+	{
+		if (perfLog == null || Conductor.songPosition < perfNext) return;
+		perfNext = Conductor.songPosition + 5000;
+		var passes:Int = 0;
+		var pixels:Float = 0;
+		var sizes:Array<String> = [];
+		for (cam in FlxG.cameras.list)
+		{
+			if (cam == null || !cam.visible || cam.flashSprite == null || cam.flashSprite.filters == null) continue;
+			var n:Int = cam.flashSprite.filters.length;
+			var bitmap = cam.flashSprite.__cacheBitmapData;
+			if (n == 0 || bitmap == null) continue;
+			passes += n;
+			pixels += bitmap.width * bitmap.height * n;
+			sizes.push('${bitmap.width}x${bitmap.height}*$n');
+		}
+		perfLog.push('${Math.round(Conductor.songPosition / 100) / 10}s dibujos=${FlxDrawBaseItem.drawCalls} pasadas=$passes Mpx=${Math.round(pixels / 10000) / 100} [${sizes.join(' ')}]');
+		try sys.io.File.saveContent('dustin_perf.txt', perfLog.join('\n')) catch (e:Dynamic) {}
 	}
 
 	// ------------------------------------------------------------------ camaras
@@ -527,9 +643,39 @@ class DustinStage extends CodenameStage
 	/** Filtros de las camaras: los del escenario, los de los eventos y los que la cancion anade despues. */
 	function refreshFilters()
 	{
-		setCameraShaders(camGame, stageGameShaders.concat([bloom, contrast, saturation, vignette]).concat(lateGameShaders));
-		setCameraShaders(camHUD, stageHudShaders.concat([bloom, contrast, saturation]));
+		gameCandidates = stageGameShaders.concat([bloom, contrast, saturation, vignette]).concat(lateGameShaders);
+		hudCandidates = stageHudShaders.concat([bloom, contrast, saturation]);
+		applyActiveFilters();
 	}
+
+	var gameCandidates:Array<ErrorHandledRuntimeShader>;
+	var hudCandidates:Array<ErrorHandledRuntimeShader>;
+
+	/**
+	 * Cada fotograma: de los filtros de refreshFilters, solo los que ahora cambian algo (rendimiento, 16/12/2026). Un
+	 * Bloom a 1, una saturacion o un contraste a 1, una vineta a 0 o una distorsion a 0 dejan la imagen igual, pero cada
+	 * filtro es una pasada mas por toda la pantalla. Perseverance y Broken Reality hacen lo mismo con su applyFilters.
+	 */
+	function applyActiveFilters()
+	{
+		if (gameCandidates == null) return;
+		setFiltersIfChanged(camGame, [for (s in gameCandidates) if (s != null && (oldTilt || shaderActive(s))) s]);
+		setFiltersIfChanged(camHUD, [for (s in hudCandidates) if (s != null && (oldTilt || shaderActive(s))) s]);
+	}
+
+	/** Si ese shader cambia la imagen con sus valores de ahora (los del escenario: stageShaderActive). */
+	function shaderActive(s:ErrorHandledRuntimeShader):Bool
+	{
+		if (s == bloom) return fxValues.get('bloom') > 1.0005;
+		if (s == saturation) return Math.abs(fxValues.get('saturation') - 1) > 0.0005;
+		if (s == contrast) return Math.abs(fxValues.get('contrast') - 1) > 0.0005;
+		// sin transparencia y en negro: con amount 0 la vineta deja cada pixel como estaba
+		if (s == vignette) return fxValues.get('vigAmount') > 0.0005;
+		return stageShaderActive(s);
+	}
+
+	function stageShaderActive(s:ErrorHandledRuntimeShader):Bool
+		return true;
 
 	inline function val(key:String):Float
 	{
@@ -607,17 +753,20 @@ class DustinStage extends CodenameStage
 		}
 	}
 
-	/** Valor fijo o tween en N pasos desde el actual (Bloom/Contrast/Saturation Effect, Screen Vignette). */
+	/**
+	 * Valor fijo o tween en N pasos desde el actual (Bloom/Contrast/Saturation Effect, Screen Vignette). Como en el mod,
+	 * fijar un valor NO para el tween que va (en el fotograma siguiente el tween vuelve a mandar): solo otro tween lo para.
+	 */
 	function fxEvent(key:String, tween:Bool, value:Float, steps:Dynamic, ease:Dynamic, type:Dynamic)
 	{
-		var running:FlxTween = fxTweens.get(key);
-		if (running != null) running.cancel();
 		if (!tween)
 		{
 			setFx(key, value);
 			return;
 		}
-		fxTweens.set(key, FlxTween.num(fxValues.get(key), value, stepTime(steps), {ease: CodenameStage.easeOf(ease, type)}, function(v:Float) setFx(key, v)));
+		var running:FlxTween = fxTweens.get(key);
+		if (running != null) running.cancel();
+		fxTweens.set(key,FlxTween.num(fxValues.get(key), value, stepTime(steps), {ease: CodenameStage.easeOf(ease, type)}, function(v:Float) setFx(key, v)));
 	}
 
 	/**
@@ -641,18 +790,24 @@ class DustinStage extends CodenameStage
 		return spr;
 	}
 
-	/** Screen Coverer: [tween?, color, alpha, pasos, ease, tipo, camara, 'front'|'back', seguro para epilepsia]. */
+	/**
+	 * Screen Coverer: [tween?, color, alpha, pasos, ease, tipo, camara, 'front'|'back', seguro para epilepsia]. Como en
+	 * el mod es UN solo sprite que se cambia de camara (antes habia uno por camara y el negro de camGame se quedaba
+	 * puesto: Perseverance se quedaba sin fondo desde la fase pixel). Fijar no para el tween que va, y el tween toma el
+	 * valor de partida en su primer fotograma (FlxTween.tween).
+	 */
 	function screenCoverer(p:Array<Dynamic>)
 	{
 		var camName:String = p[6] == 'camGame' ? 'camGame' : 'camHUD';
-		var spr:FlxSprite = coverers.get(camName);
+		var spr:FlxSprite = coverers.get('coverer');
 		if (spr == null)
 		{
 			spr = solid();
 			spr.alpha = 0;
-			coverers.set(camName, spr);
+			coverers.set('coverer', spr);
 		}
 		else play.remove(spr, true);
+		covererCam = camName;
 		spr.cameras = [camName == 'camGame' ? camGame : camHUD];
 		if (p[7] == 'front') play.add(spr);
 		else play.insert(0, spr);
@@ -661,12 +816,18 @@ class DustinStage extends CodenameStage
 		if (!ClientPrefs.data.flashing && p[8] == true) c = FlxColor.fromRGBFloat(c.redFloat * 0.5, c.greenFloat * 0.5, c.blueFloat * 0.5);
 		spr.color = c;
 		var target:Float = CodenameStage.num(p[2], 1);
-		var running:FlxTween = covererTweens.get(camName);
-		if (running != null) running.cancel();
 		if (p[0] == false) spr.alpha = target;
-		else covererTweens.set(camName, FlxTween.tween(spr, {alpha: target}, stepTime(p[3]), {ease: CodenameStage.easeOf(p[4], p[5])}));
+		else
+		{
+			var running:FlxTween = covererTweens.get('coverer');
+			if (running != null) running.cancel();
+			covererTweens.set('coverer', FlxTween.tween(spr, {alpha: target}, stepTime(p[3]), {ease: CodenameStage.easeOf(p[4], p[5])}));
+		}
 		onCoverer(camName, target);
 	}
+
+	/** Camara en la que esta ahora el Screen Coverer ('camGame' o 'camHUD'). */
+	var covererCam:String = 'camHUD';
 
 	/** Aviso a la cancion de un Screen Coverer (Cornered quita la nieve mientras tapa camGame). */
 	function onCoverer(camName:String, alpha:Float) {}
@@ -698,9 +859,9 @@ class DustinStage extends CodenameStage
 
 	function updateScreenFx()
 	{
-		for (name => spr in coverers)
+		for (spr in coverers)
 		{
-			var cam:FlxCamera = name == 'camGame' ? camGame : camHUD;
+			var cam:FlxCamera = covererCam == 'camGame' ? camGame : camHUD;
 			// algo mas grande que la pantalla: la camara se inclina
 			coverScreenRect(spr, cam, -FlxG.width * 0.1, -FlxG.height * 0.1, FlxG.width * 1.2, FlxG.height * 1.2);
 			spr.visible = spr.alpha > 0;
@@ -920,15 +1081,15 @@ class DustinStage extends CodenameStage
 		if (char == null) return;
 		var shift:FlxPoint = camShifts.get(char);
 		if (shift == null) camShifts.set(char, shift = FlxPoint.get());
-		var running:Array<FlxTween> = camShiftTweens.get(line);
-		if (running != null) for (t in running) t.cancel();
 		var dx:Float = CodenameStage.num(p[2]);
 		var dy:Float = CodenameStage.num(p[3]);
 		if (p[0] != true)
 		{
-			shift.add(dx, dy);
+			shift.add(dx, dy); // como en el mod, no para el tween que va
 			return;
 		}
+		var running:Array<FlxTween> = camShiftTweens.get(line);
+		if (running != null) for (t in running) t.cancel();
 		var time:Float = stepTime(p[4]);
 		var ease = CodenameStage.easeOf(p[5], p[6]);
 		camShiftTweens.set(line, [
@@ -1069,6 +1230,8 @@ class DustinStage extends CodenameStage
 		updateCameraFx(elapsed);
 		updateScreenFx();
 		updateTypeConfirms();
+		applyActiveFilters();
+		logPerf();
 		if (hud != null) hud.update(elapsed);
 		if (hud != null && hud.iconGroup != null)
 			hud.iconGroup.focus(cameraTarget, Conductor.stepCrochet * 0.25 / (Math.max(0.001, camGame.followLerp) * 1000) / 1000); // ms del mod
@@ -1156,12 +1319,14 @@ class DustinStage extends CodenameStage
 			case 'Change Stage Zoom': stageZoomEvent(p);
 			case 'Change Scroll Speed':
 				if (play.songSpeedType == 'constant') return;
-				if (speedTween != null) speedTween.cancel();
-				speedTween = null;
 				var speed:Float = CodenameStage.num(p[1], 1) * ClientPrefs.getGameplaySetting('scrollspeed');
+				// como el mod: fijar no para el tween que va, y el tween toma la velocidad de partida en su primer fotograma
 				if (p[0] == false) play.songSpeed = speed;
-				else speedTween = FlxTween.num(play.songSpeed, speed, stepTime(p[2]), {ease: CodenameStage.easeOf(p[3], p[4])},
-					function(v:Float) play.songSpeed = v);
+				else
+				{
+					if (speedTween != null) speedTween.cancel();
+					speedTween = FlxTween.tween(play, {songSpeed: speed}, stepTime(p[2]), {ease: CodenameStage.easeOf(p[3], p[4])});
+				}
 			case 'Camera Speed':
 				play.cameraSpeed = CodenameStage.num(p[0], CODENAME_FOLLOW) / CODENAME_FOLLOW;
 			case 'Camera Bump Modulo':
@@ -1235,12 +1400,19 @@ class DustinStage extends CodenameStage
 				}
 				var cx:Float = strum.x + strum.width / 2;
 				var cy:Float = strum.y + strum.height / 2;
+				var anim:String = strum.animation.curAnim != null ? strum.animation.curAnim.name : 'static';
 				if (strum.texture == key) strum.reloadNote(); // venia de pixel con la misma textura: hay que recargarla
 				else strum.texture = key; // vuelve a 0.7
+				// El hitbox (y con el la x de las notas: siguen a strum.x) se mide con el fotograma estatico, como al crear las
+				// flechas en la cancion. reloadNote deja puesta la animacion de antes: si era "confirm" o "pressed" (mucho mas
+				// grandes) el hitbox salia 30-50 px mas ancho, la flecha se descentraba y las notas dejaban de casar con ella
+				// (Perseverance despues de la fase pixel, 16/12/2026).
+				strum.playAnim('static', true);
 				strum.antialiasing = ClientPrefs.data.antialiasing;
 				strum.scale.set(strum.scale.x * strumScale, strum.scale.y * strumScale);
 				strum.updateHitbox();
 				strum.setPosition(cx - strum.width / 2, cy - strum.height / 2);
+				strum.playAnim(anim, true);
 			}
 		var lists:Array<Array<Note>> = [play.unspawnNotes, play.notes.members];
 		for (list in lists)
@@ -1255,26 +1427,25 @@ class DustinStage extends CodenameStage
 				var wasPixel:Bool = note.extraData.exists(PIXEL_NOTE);
 				var holdLength:Float = note.frameHeight * note.scale.y; // largo en pantalla de un trozo de nota larga
 				var sx:Float = note.scale.x;
+				var saved:Array<Float> = wasPixel ? note.extraData.get(PIXEL_NOTE) : null;
 				if (wasPixel) note.reloadNote(key); // la textura (el campo) no cambio al pasar a pixel
 				else note.texture = key;
 				note.antialiasing = ClientPrefs.data.antialiasing;
-				if (note.isSustainNote)
+				if (wasPixel)
 				{
-					if (wasPixel)
-					{
-						var hold:Bool = isHoldPiece(note);
-						note.scale.set(Note.swagWidth / 160 * strumScale, hold ? holdLength / Math.max(1, note.frameHeight) : 1);
-						note.offsetX = note.extraData.get(PIXEL_NOTE);
-					}
-					else note.scale.x = sx;
+					// la escala y el offsetX que tenia antes de pasar a pixel (el cabo de una larga y las normales tambien)
+					var hold:Bool = note.isSustainNote && isHoldPiece(note);
+					note.scale.set(saved[1], hold ? holdLength / Math.max(1, note.frameHeight) : saved[2]);
+					if (note.isSustainNote) note.offsetX = saved[0];
 				}
+				else if (note.isSustainNote) note.scale.x = sx;
 				else note.scale.set(note.scale.x * strumScale, note.scale.y * strumScale);
 				note.updateHitbox();
 				note.extraData.remove(PIXEL_NOTE);
 			}
 	}
 
-	/** extraData de una nota pasada a pixel: guarda su offsetX de antes (para volver). */
+	/** extraData de una nota pasada a pixel: guarda su offsetX y su escala de antes (para volver). */
 	static inline final PIXEL_NOTE:String = 'dustinPixel';
 	/** daPixelZoom del mod. */
 	static inline final PIXEL_ZOOM:Float = 6;
@@ -1312,7 +1483,7 @@ class DustinStage extends CodenameStage
 		var hold:Bool = isHoldPiece(note);
 		var holdLength:Float = note.frameHeight * note.scale.y;
 		var anim:String = note.animation.curAnim != null ? note.animation.curAnim.name : null;
-		note.extraData.set(PIXEL_NOTE, note.offsetX);
+		note.extraData.set(PIXEL_NOTE, [note.offsetX, note.scale.x, note.scale.y]);
 		if (note.isSustainNote)
 		{
 			note.loadGraphic(Paths.image(key + '_ENDs'), true, 7, 6);
@@ -1460,6 +1631,13 @@ class DustinStage extends CodenameStage
 
 	override function destroy()
 	{
+		FlxG.signals.preDraw.remove(applyTilt);
+		// camGame sigue viva tras la cancion: vuelve al giro de flixel
+		if (camGame != null && camGame.canvas != null)
+		{
+			camGame.flashSprite.rotation = camGame.angle;
+			@:privateAccess camGame.updateInternalSpritePositions();
+		}
 		if (valTweens != null) for (tween in valTweens) if (tween != null) tween.cancel();
 		if (hud != null) hud.destroy();
 		for (p in linePoints) p.put();

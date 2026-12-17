@@ -267,11 +267,23 @@ class CodenameStage extends BaseStage
 			if (note == null || !note.alive) continue;
 			var line:Int = note.mustPress ? playerLine : opponentLine;
 			if (!note.extraData.exists('cneAnimSuffix')) note.extraData.set('cneAnimSuffix', note.animSuffix);
-			note.animSuffix = altAnims.get(line) == true ? '-alt' : note.extraData.get('cneAnimSuffix');
+			note.animSuffix = altAnims.get(line) == true && hasAltSing(note, line) ? '-alt' : note.extraData.get('cneAnimSuffix');
 			if (lockedChars.length == 0 && !note.extraData.exists('cneNoAnim')) continue;
 			if (!note.extraData.exists('cneNoAnim')) note.extraData.set('cneNoAnim', note.noAnimation);
 			note.noAnimation = note.extraData.get('cneNoAnim') || lockedChars.contains(charOfLine(line));
 		}
+	}
+
+	/**
+	 * Con "Alt Animation Toggle" la nota canta su animacion "-alt" solo si quien la canta la tiene (como Codename): un
+	 * personaje que entra despues sin ellas (Shaggy de noche en Rempalago) se quedaba quieto (16/12/2026).
+	 */
+	function hasAltSing(note:Note, line:Int):Bool
+	{
+		var char:Character = note.gfNote ? gf : charOfLine(line);
+		if (char == null) return true;
+		var anims:Array<String> = play.singAnimations;
+		return char.hasAnimation(anims[Std.int(Math.min(anims.length - 1, note.noteData))] + '-alt');
 	}
 
 	// ------------------------------------------------------------------ notas

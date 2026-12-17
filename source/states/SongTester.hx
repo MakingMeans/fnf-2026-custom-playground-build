@@ -45,6 +45,11 @@ class SongTester extends FlxBasic
 	var expAt:Float = -1; // -exp: ms de cancion en que se ensena la pantalla de EXP ganada (sin sumar EXP; se captura y se acaba)
 	var expTime:Float = -1;
 	var presses:Array<{time:Float, key:String}> = []; // -press "dodge@12.5,dodge@40": acciones pulsadas por codigo
+	// -holdskip 2,4 (16/12/2026): Esquivar mantenido entre esos s de reloj (el HoldToSkip de las cinematicas, tambien antes
+	// de que empiece la cancion)
+	var holdSkipFrom:Float = -1;
+	var holdSkipTo:Float = -1;
+	var holdSkipLogged:Bool = false;
 	var taken:Array<String> = [];
 	var log:Array<String> = [];
 	var started:Bool = false;
@@ -72,6 +77,23 @@ class SongTester extends FlxBasic
 	var animLogFrom:Float = -1;
 	var animLogTo:Float = -1;
 	var animLog:Array<String> = [];
+	// -memreport 2 (17/12/2026): cada 2 s de cancion apunta en mem_report.txt la memoria por dentro (memoryReport), con el
+	// segundo de reloj para cruzarla con la del proceso (run_songtest -MemLog)
+	var memReportEvery:Float = -1;
+	var memReportNext:Float = 0;
+	var memReport:Array<String> = [];
+	// con -memreport: texturas de filtros que OpenFL estrena en cada camara (si las rehace a menudo, es basura grande)
+	var filterBitmaps:Map<FlxCamera, Array<Dynamic>> = new Map();
+	var filterNew:Map<String, Int> = new Map();
+
+	// -chain b,c -chainsec 20 -chainto freeplay|map|menu (16/12/2026): prueba de memoria encadenando canciones. Juega los primeros
+	// chainSec segundos de cada una, sale como con "Exit to menu" y apunta la memoria al volver (antes y despues de una recoleccion
+	// completa). Para medir desde fuera escribe song_memmark.txt (tools/run_memchain.ps1).
+	var chain:Array<String> = null;
+	var chainSec:Float = 20;
+	var chainTo:String = 'freeplay';
+	var menuTime:Float = -1;
+	var menuStep:Int = 0;
 
 	static inline final TIMEOUT:Float = 900; // s de reloj
 
@@ -136,7 +158,167 @@ class SongTester extends FlxBasic
 			}
 			tester.presses.sort((a, b) -> a.time < b.time ? -1 : (a.time > b.time ? 1 : 0));
 		}
+		// -start 400 (16/12/2026): la cancion empieza en ese segundo (PlayState.startOnTime, como "jugar desde aqui" del
+		// editor de charts): para probar el final de una cancion larga sin esperarla entera
+		var memIndex:Int = args.indexOf('-memreport');
+		if (memIndex > -1 && memIndex + 1 < args.length) tester.memReportEvery = Std.parseFloat(args[memIndex + 1]) * 1000;
+		var startIndex:Int = args.indexOf('-start');
+		if (startIndex > -1 && startIndex + 1 < args.length)
+		{
+			var seconds:Float = Std.parseFloat(args[startIndex + 1]);
+			if (!Math.isNaN(seconds) && seconds > 0) PlayState.startOnTime = seconds * 1000;
+		}
+		var holdIndex:Int = args.indexOf('-holdskip');
+		if (holdIndex > -1 && holdIndex + 1 < args.length)
+		{
+			var bits:Array<String> = args[holdIndex + 1].split(',');
+			tester.holdSkipFrom = Std.parseFloat(bits[0]);
+			tester.holdSkipTo = bits.length > 1 ? Std.parseFloat(bits[1]) : tester.holdSkipFrom + 2;
+			if (Math.isNaN(tester.holdSkipFrom) || Math.isNaN(tester.holdSkipTo)) tester.holdSkipFrom = -1;
+		}
+		var chainIndex:Int = args.indexOf('-chain');
+		if (chainIndex > -1)
+		{
+			tester.chain = [];
+			if (chainIndex + 1 < args.length)
+				for (name in args[chainIndex + 1].split(',')) if (name.trim() != '' && name.trim() != '-') tester.chain.push(name.trim());
+			times = [];
+			readTimes(args, '-chainsec', times);
+			if (times.length > 0) tester.chainSec = times[0] / 1000;
+			var toIndex:Int = args.indexOf('-chainto');
+			if (toIndex > -1 && toIndex + 1 < args.length) tester.chainTo = args[toIndex + 1];
+			// -chainworld zz_x: el mundo al que vuelve con -chainto map (una copia zz_, nunca uno de los suyos)
+			var worldIndex:Int = args.indexOf('-chainworld');
+			if (worldIndex > -1 && worldIndex + 1 < args.length) OverworldState.curWorld = args[worldIndex + 1];
+			// la partida del usuario no se toca: con -mute FlxG.save ya es una copia (TestSave.isolate)
+			tester.log.push('Prueba encadenada: ${[song].concat(tester.chain).join(", ")}, ${tester.chainSec}s cada una, vuelta a ${tester.chainTo}');
+		}
 		FlxG.plugins.addPlugin(tester);
+	}
+
+	/** -memreport: cuenta las texturas de filtros nuevas de cada camara (por camara y tamano) desde el ultimo informe. */
+	@:access(openfl.display.DisplayObject)
+	function countFilterBitmaps()
+	{
+		for (i => cam in FlxG.cameras.list)
+		{
+			if (cam == null || cam.flashSprite == null) continue;
+			var spr = cam.flashSprite;
+			var now:Array<Dynamic> = [spr.__cacheBitmapData, spr.__cacheBitmapData2, spr.__cacheBitmapData3];
+			var before:Array<Dynamic> = filterBitmaps.get(cam);
+			if (before != null)
+				for (j in 0...3)
+				{
+					var bitmap:openfl.display.BitmapData = now[j];
+					if (bitmap == null || bitmap == before[0] || bitmap == before[1] || bitmap == before[2]) continue;
+					var key:String = 'cam$i ${bitmap.width}x${bitmap.height}';
+					filterNew.set(key, (filterNew.exists(key) ? filterNew.get(key) : 0) + 1);
+				}
+			filterBitmaps.set(cam, now);
+		}
+	}
+
+	static inline function mb(bytes:Float):String
+		return Std.string(Math.round(bytes / 1048576));
+
+	/** Memoria del juego por dentro: GC de hxcpp, graficos cacheados (con copia en RAM o solo textura) y lo que lleva Paths. */
+	@:access(flixel.system.frontEnds.BitmapFrontEnd._cache)
+	@:access(openfl.display.BitmapData)
+	public static function memoryReport():String
+	{
+		var gcUse:Float = 0;
+		var gcReserved:Float = 0;
+		var gcLarge:Float = 0;
+		#if cpp
+		gcUse = cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_USAGE);
+		gcReserved = cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_RESERVED);
+		gcLarge = cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_LARGE); // bloques grandes (los pixeles de una imagen decodificada)
+		#end
+		var graphics:Int = 0;
+		var ramBytes:Float = 0;
+		var gpuBytes:Float = 0;
+		var biggest:Array<{key:String, bytes:Float}> = [];
+		for (key => graphic in FlxG.bitmap._cache)
+		{
+			if (graphic == null || graphic.bitmap == null) continue;
+			graphics++;
+			var bytes:Float = graphic.bitmap.width * graphic.bitmap.height * 4.0;
+			if (graphic.bitmap.image != null) ramBytes += bytes;
+			if (graphic.bitmap.__texture != null) gpuBytes += bytes;
+			biggest.push({key: key, bytes: bytes});
+		}
+		biggest.sort((a, b) -> a.bytes > b.bytes ? -1 : (a.bytes < b.bytes ? 1 : 0));
+		var top:String = [for (i in 0...Std.int(Math.min(4, biggest.length))) '${biggest[i].key.split("/").pop()} ${mb(biggest[i].bytes)}'].join(', ');
+		var openflBitmaps:Int = 0;
+		var openflSounds:Int = 0;
+		var cache:openfl.utils.AssetCache = Std.downcast(openfl.utils.Assets.cache, openfl.utils.AssetCache);
+		if (cache != null)
+		{
+			@:privateAccess for (_ in cache.bitmapData) openflBitmaps++;
+			@:privateAccess for (_ in cache.sound) openflSounds++;
+		}
+		return 'GC ${mb(gcUse)} MB en uso / ${mb(gcReserved)} reservados / ${mb(gcLarge)} grandes | graficos $graphics (copia en RAM ${mb(ramBytes)} MB, textura ${mb(gpuBytes)} MB)'
+			+ ' | Paths ${Lambda.count(Paths.currentTrackedAssets)} imagenes y ${Lambda.count(Paths.currentTrackedSounds)} sonidos | openfl $openflBitmaps imagenes y $openflSounds sonidos'
+			+ (top != '' ? ' | mayores: $top' : '');
+	}
+
+	/** -chain: en la cancion sale a los chainSec segundos; fuera, mide, recolecta, mide y abre la siguiente. true = fotograma usado. */
+	function updateChain(elapsed:Float):Bool
+	{
+		var play:PlayState = Std.downcast(FlxG.state, PlayState);
+		if (menuTime < 0)
+		{
+			if (play == null || !started || FlxG.state.subState != null || Conductor.songPosition < chainSec * 1000) return false;
+			log.push('[$song] en la cancion (${chainSec}s): ' + memoryReport());
+			File.saveContent('song_memmark.txt', '$song en la cancion');
+			menuTime = 0;
+			menuStep = 0;
+			if (chainTo == 'menu')
+			{
+				PlayState.instance.canResync = false;
+				MusicBeatState.switchState(new MainMenuState());
+			}
+			else
+			{
+				if (chainTo == 'map') OverworldState.fromOverworld = true;
+				substates.PauseSubState.exitToMenu();
+			}
+			return true;
+		}
+		if (play != null) return true; // aun saliendo
+		menuTime += elapsed;
+		if (FileSystem.exists('song_memmark.txt')) return true;
+		switch (menuStep)
+		{
+			case 0 if (menuTime >= 4):
+				log.push('[$song] fuera, 4 s despues (${Type.getClassName(Type.getClass(FlxG.state))}): ' + memoryReport());
+				File.saveContent('song_memmark.txt', '$song fuera 4s');
+				menuStep = 1;
+			case 1 if (menuTime >= 5):
+				#if cpp
+				cpp.vm.Gc.run(true);
+				cpp.vm.Gc.compact();
+				#end
+				menuStep = 2;
+			case 2 if (menuTime >= 6.5):
+				log.push('[$song] fuera, tras recolectar: ' + memoryReport());
+				File.saveContent('song_memmark.txt', '$song fuera tras GC');
+				menuStep = 3;
+			case 3 if (menuTime >= 7.5):
+				if (chain.length == 0)
+				{
+					finish();
+					return true;
+				}
+				song = Paths.formatToSongPath(chain.shift());
+				started = false;
+				lastPos = 0;
+				menuTime = -1;
+				FlxTransitionableState.skipNextTransIn = true;
+				MusicBeatState.switchState(new QuickSongState(song));
+			default:
+		}
+		return true;
 	}
 
 	static function readTimes(args:Array<String>, flag:String, into:Array<Float>)
@@ -176,6 +358,16 @@ class SongTester extends FlxBasic
 				Controls.testPresses.push(press.key);
 				log.push('PRESS ${press.key} a ${Math.round(Conductor.songPosition) / 1000}s');
 			}
+		// -holdskip: Esquivar mantenido cada fotograma de ese tramo de reloj
+		if (holdSkipFrom >= 0 && wallTime >= holdSkipFrom && wallTime <= holdSkipTo)
+		{
+			Controls.testPresses.push('dodge');
+			if (!holdSkipLogged)
+			{
+				holdSkipLogged = true;
+				log.push('HOLDSKIP: Esquivar mantenido de ${holdSkipFrom}s a ${holdSkipTo}s de reloj (cancion en ${Math.round(Conductor.songPosition) / 1000}s)');
+			}
+		}
 		if (wallTime > TIMEOUT)
 		{
 			log.push('TIMEOUT: la cancion no termino en ${TIMEOUT}s');
@@ -190,6 +382,19 @@ class SongTester extends FlxBasic
 			var seconds:String = Std.string(Math.round(wallShots.shift() / 100) / 10);
 			File.saveContent('song_winshot.txt', '$song-wall-$seconds');
 		}
+
+		if (memReportEvery > 0) countFilterBitmaps();
+		if (memReportEvery > 0 && Std.isOfType(FlxG.state, PlayState) && Conductor.songPosition >= memReportNext)
+		{
+			memReportNext = Conductor.songPosition + memReportEvery;
+			var made:String = [for (key => count in filterNew) '$key x$count'].join(', ');
+			filterNew.clear();
+			memReport.push('${Math.round(Conductor.songPosition / 100) / 10}s (reloj ${Math.round(wallTime)}) ' + memoryReport()
+				+ (made != '' ? ' | filtros nuevos: $made' : ''));
+			try File.saveContent('mem_report.txt', memReport.join('\n')) catch (e:Dynamic) {}
+		}
+
+		if (chain != null && updateChain(elapsed)) return;
 
 		if (deathTime >= 0)
 		{

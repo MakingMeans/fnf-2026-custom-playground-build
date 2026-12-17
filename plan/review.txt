@@ -1,0 +1,39 @@
+yararara: listo
+bad day: listo
+last course: listo
+endless us. listo
+chaos: listo
+world of chaos: listo
+endless jp: el letrero de past debe aparecer cuando dicen past y future cuando dicen future, hay que verificar los escenarios de trasnlado, y al final majin ni bf pueden desaparecer como si nada
+found you: casi todo bn, unos errores menores al principio y al final (cámara y Sprite metal Sonic respectivamente)
+prey: todo bn
+you cant run: todo bn, si algo poner las flechas de veneno mas penalizables
+fight or flight: listo
+Golden land: listo
+no party: listo
+dictator: todo bn, si acaso volver las bullet instakill, es decir mas penalizables
+demise: todo bien, aunque falta la cutscene inicial (54 misses)
+mondaylovania: todo bien
+ultrafield: todo bien, penalizar mas
+hakurei II: suavizar un poco, tipo poner mas oportunidad de misses o poner invencivility frames cuando se pierde vida, o ambas, y cuando se pierde vida que suene el csonido de cuando te golpean en touhou
+cataclysm: la transformaciond e fase 1 a fase 2 de godfield no tiene la animaciond e transición del mod original, y al cutscene hacia la fase final, esta algo extraña uy no se parece al original, revisar. Los mini ángeles de Garfield al final, no tienen las animaciones correctas
+cat patella: listo
+thermal shock: todo bn
+cornered: parece que todo bn, pero a juzgar por el resultados de las otras canciones de Dustin sugiero una revisión también, si acasod e rendimiento o cosas pequeñas para imitar mejor al mod original, y que undyne en su ultima fase toma la mitad de la barra de vida
+perseverance: errores en cambio de color del ambiente, cambio de velocidad de flechas y movimientos de cámara, no es como el original, y fase pixel sans debe estar centrado, y las felchas pixel están mal acomodadas o con el Sprite incorrecto, además parece que la canción tiene problemas de rendimiento. Ademas en medio de la fase de pixel el fondo desaparece, y es problema persiste al salir de la fase de pixel. las flechas normale stmabien tienen problemas de visualización. sugiero volver a revisar la cancion
+broken reality: problemas de rendimiento, Sprite de ghost gf aparece encima de bf, la escena conmovedora de bf no es igual a la originla y cuando papyrus se mueve como loco no es igual amod
+lore: todo bn
+midnight: todo bn
+dismantle: todo bn
+terminated: todo bien menos barra de vida, esta mal, y si es posible cuando cante gf mover las flechas al lado contrario
+bite: markiplier debe aparecer encima de las flechas, el estilo de las flechas y la presisiocn de cada flecha no sebe ser de pixel, al llegar a las 6 am markiplier no debe de desaparecer
+powerscaling: todo bien (29 misses)
+paracetamol: en la parte de las multiples pantallas al rededor del final, no se acomodan como deberían
+rempalago: en el round 2, el Sprite de shaggy no se mueve, y quiero ver si se solucionan los errores de textura de las flechas largas en 6k (BOSS W8 por ahora igual no ponerlo)
+-trick or touble: no me la pude pasar, no entiendo las mecanicas
+steamunlocked: cuando bobo se transforma y el fondo es negro, la cámara esta mal acomodada cuando se le enfoca a el, cuando se puede jugar con Isaac a esquivar en la room, sus sprites de izquierda y derecha están invertidos, en la fase final el Sprite de Isaac ángel no aparece, y en la fase de epilogo tampoco, de paso en la de epilogo el spongebob cuando se vuelve a glitchear no se posicione en el lugar correcto ni tampoco la cámara
+
+cartas y vide en steamunlocked, prey, hakurei II
+forma de saltar toda cutscene incial manteniendo presioando y que se indique con un circulo que se rellena (si la cutscene hace parte de la canción entonces no se puede saltar)
+ver la forma de optimizar ram y liberar memoria
+MIRAR DE FORMA URGENTE LO DE LA MEMORIA RAM

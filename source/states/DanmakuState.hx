@@ -2475,6 +2475,7 @@ class DanmakuState extends MusicBeatState
 	{
 		FlxTimer.globalManager.active = true;
 		FlxTween.globalManager.active = true;
+		Paths.freeOnNextMenu = true; // el mapa o los extras sueltan lo del danmaku (16/12/2026)
 		if (Main.fpsVar != null) Main.fpsVar.visible = ClientPrefs.data.showFPS;
 		super.destroy();
 	}
