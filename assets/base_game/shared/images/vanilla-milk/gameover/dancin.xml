@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Bf_dancin-vanilla.png">
+	<!-- Created with Adobe Animate version 22.0.7.214 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="dance instancia 10000" x="50" y="50" width="635" height="543" frameX="-54" frameY="0" frameWidth="691" frameHeight="585"/>
+	<SubTexture name="dance instancia 10001" x="50" y="50" width="635" height="543" frameX="-54" frameY="0" frameWidth="691" frameHeight="585"/>
+	<SubTexture name="dance instancia 10002" x="735" y="50" width="622" height="543" frameX="0" frameY="-36" frameWidth="691" frameHeight="585"/>
+	<SubTexture name="dance instancia 10003" x="735" y="50" width="622" height="543" frameX="0" frameY="-36" frameWidth="691" frameHeight="585"/>
+	<SubTexture name="dance instancia 10004" x="50" y="643" width="635" height="543" frameX="0" frameY="0" frameWidth="691" frameHeight="585"/>
+	<SubTexture name="dance instancia 10005" x="50" y="643" width="635" height="543" frameX="0" frameY="0" frameWidth="691" frameHeight="585"/>
+	<SubTexture name="dance instancia 10006" x="735" y="643" width="620" height="544" frameX="-71" frameY="-41" frameWidth="691" frameHeight="585"/>
+	<SubTexture name="dance instancia 10007" x="735" y="643" width="620" height="544" frameX="-71" frameY="-41" frameWidth="691" frameHeight="585"/>
+</TextureAtlas>

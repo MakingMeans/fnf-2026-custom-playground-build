@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="among_boy_default.png">
+	<SubTexture name="alt_down0000" x="563" y="2" width="582" height="260" frameX="-42" frameY="-251" frameWidth="823" frameHeight="591"/>
+	<SubTexture name="alt_down0001" x="1147" y="2" width="583" height="260" frameX="-42" frameY="-247" frameWidth="823" frameHeight="591"/>
+	<SubTexture name="alt_left0000" x="1454" y="2634" width="602" height="370" frameX="-256" frameY="-190" frameWidth="974" frameHeight="599"/>
+	<SubTexture name="alt_left0001" x="461" y="2605" width="596" height="367" frameX="-251" frameY="-191" frameWidth="974" frameHeight="599"/>
+	<SubTexture name="down0000" x="1003" y="873" width="508" height="331" frameX="-196" frameY="-232" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="down0001" x="1485" y="1221" width="501" height="338" frameX="-196" frameY="-221" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="miss_down0000" x="2" y="2" width="559" height="258" frameX="-188" frameY="-301" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="miss_down0001" x="2" y="262" width="545" height="265" frameX="-195" frameY="-294" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="evil0000" x="583" y="1887" width="590" height="351" frameX="-46" frameY="-172" frameWidth="823" frameHeight="591"/>
+	<SubTexture name="evil0001" x="2" y="1869" width="579" height="345" frameX="-49" frameY="-179" frameWidth="823" frameHeight="591"/>
+	<SubTexture name="gun_spin0000" x="1591" y="3006" width="504" height="378" frameX="-179" frameY="-140" frameWidth="823" frameHeight="591"/>
+	<SubTexture name="gun_spin0001" x="1175" y="1903" width="514" height="361" frameX="-179" frameY="-157" frameWidth="823" frameHeight="591"/>
+	<SubTexture name="gun_spin0002" x="1691" y="1903" width="471" height="361" frameX="-178" frameY="-157" frameWidth="823" frameHeight="591"/>
+	<SubTexture name="gun_spin0003" x="2" y="1503" width="426" height="361" frameX="-176" frameY="-157" frameWidth="823" frameHeight="591"/>
+	<SubTexture name="gun_spin0004" x="1513" y="878" width="361" height="335" frameX="-172" frameY="-157" frameWidth="823" frameHeight="591" rotated="true"/>
+	<SubTexture name="gun_spin0005" x="413" y="535" width="361" height="311" frameX="-171" frameY="-157" frameWidth="823" frameHeight="591" rotated="true"/>
+	<SubTexture name="gun_point0000" x="940" y="1545" width="543" height="340" frameX="-50" frameY="-184" frameWidth="685" frameHeight="591"/>
+	<SubTexture name="gun_point0001" x="435" y="1188" width="533" height="337" frameX="-64" frameY="-186" frameWidth="685" frameHeight="591"/>
+	<SubTexture name="gun_turn0000" x="1876" y="878" width="422" height="341" frameX="-174" frameY="-182" frameWidth="685" frameHeight="591"/>
+	<SubTexture name="gun_turn0001" x="2" y="1163" width="431" height="338" frameX="-166" frameY="-185" frameWidth="685" frameHeight="591"/>
+	<SubTexture name="idle0000" x="430" y="1527" width="508" height="340" frameX="-208" frameY="-264" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="idle0001" x="1485" y="1561" width="522" height="340" frameX="-200" frameY="-269" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="idle0002" x="970" y="1206" width="513" height="337" frameX="-206" frameY="-268" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="landing0000" x="1732" y="2" width="303" height="264" frameX="-68" frameY="-55" frameWidth="430" frameHeight="360"/>
+	<SubTexture name="landing0001" x="549" y="264" width="301" height="269" frameX="-75" frameY="-50" frameWidth="430" frameHeight="360"/>
+	<SubTexture name="left0000" x="1689" y="563" width="492" height="313" frameX="-37" frameY="-238" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="left0001" x="2" y="848" width="500" height="313" frameX="-41" frameY="-238" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="miss_left0000" x="504" y="868" width="497" height="318" frameX="-41" frameY="-234" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="miss_left0001" x="1185" y="559" width="502" height="312" frameX="-41" frameY="-240" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="right0000" x="397" y="2974" width="602" height="371" frameX="-260" frameY="-242" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="right0001" x="1564" y="2266" width="596" height="366" frameX="-255" frameY="-244" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="gun_up0000" x="491" y="3347" width="453" height="433" frameX="-185" frameY="-65" frameWidth="823" frameHeight="591" rotated="true"/>
+	<SubTexture name="gun_up0001" x="946" y="3381" width="445" height="433" frameX="-179" frameY="-73" frameWidth="823" frameHeight="591" rotated="true"/>
+	<SubTexture name="miss_right0000" x="1001" y="3006" width="588" height="373" frameX="-263" frameY="-234" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="miss_right0001" x="461" y="2240" width="596" height="363" frameX="-255" frameY="-244" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="shit0000" x="1289" y="264" width="427" height="293" frameX="-63" frameY="-94" frameWidth="430" frameHeight="560" rotated="true"/>
+	<SubTexture name="shit0001" x="2" y="529" width="409" height="306" frameX="-60" frameY="-112" frameWidth="430" frameHeight="560" rotated="true"/>
+	<SubTexture name="shit0002" x="776" y="555" width="407" height="311" frameX="-57" frameY="-115" frameWidth="430" frameHeight="560" rotated="true"/>
+	<SubTexture name="throw0000" x="1059" y="2634" width="393" height="368" frameX="-66" frameY="-148" frameWidth="534" frameHeight="591" rotated="true"/>
+	<SubTexture name="throw0001" x="2" y="2949" width="393" height="370" frameX="-62" frameY="-141" frameWidth="534" frameHeight="591" rotated="true"/>
+	<SubTexture name="up0000" x="2" y="2580" width="457" height="367" frameX="-267" frameY="-187" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="up0001" x="2" y="2216" width="457" height="362" frameX="-265" frameY="-191" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="miss_up0000" x="2" y="3347" width="487" height="382" frameX="-226" frameY="-173" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="miss_up0001" x="1059" y="2266" width="503" height="366" frameX="-217" frameY="-189" frameWidth="933" frameHeight="763"/>
+	<SubTexture name="yeah0000" x="1718" y="268" width="446" height="293" frameX="-57" frameY="-76" frameWidth="430" frameHeight="560" rotated="true"/>
+	<SubTexture name="yeah0001" x="852" y="264" width="435" height="289" frameX="-63" frameY="-86" frameWidth="430" frameHeight="560" rotated="true"/>
+</TextureAtlas>

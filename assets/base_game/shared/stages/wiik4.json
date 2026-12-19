@@ -1,0 +1,242 @@
+{
+	"directory": "",
+	"defaultZoom": 0.6,
+	"isPixelStage": false,
+	"boyfriend": [
+		1200,
+		800
+	],
+	"girlfriend": [
+		625,
+		850
+	],
+	"opponent": [
+		200,
+		850
+	],
+	"objects": [
+		{
+			"type": "sprite",
+			"name": "sky",
+			"image": "copy-paste/wiik4/sky",
+			"x": -513,
+			"y": -178,
+			"scale": [
+				1,
+				1
+			],
+			"scroll": [
+				0.2,
+				0.2
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "sprite",
+			"name": "moon",
+			"image": "copy-paste/wiik4/moon",
+			"x": -716,
+			"y": -200,
+			"scale": [
+				1,
+				1
+			],
+			"scroll": [
+				0.2,
+				0.2
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "sprite",
+			"name": "water",
+			"image": "copy-paste/wiik4/water",
+			"x": -487,
+			"y": 396,
+			"scale": [
+				1,
+				1
+			],
+			"scroll": [
+				0.5,
+				0.5
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "sprite",
+			"name": "wawarock1",
+			"image": "copy-paste/wiik4/wawarock1",
+			"x": -647,
+			"y": 503,
+			"scale": [
+				1,
+				1
+			],
+			"scroll": [
+				0.8,
+				0.8
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "sprite",
+			"name": "wawarock2",
+			"image": "copy-paste/wiik4/wawarock2",
+			"x": 1160,
+			"y": 572,
+			"scale": [
+				1,
+				1
+			],
+			"scroll": [
+				0.8,
+				0.8
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "sprite",
+			"name": "lava",
+			"image": "copy-paste/wiik4/lava",
+			"x": -469,
+			"y": 1612,
+			"scale": [
+				1,
+				1
+			],
+			"scroll": [
+				1,
+				1
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "sprite",
+			"name": "rightrock",
+			"image": "copy-paste/wiik4/rightrock",
+			"x": 1841,
+			"y": 1403,
+			"scale": [
+				1,
+				1
+			],
+			"scroll": [
+				0.8,
+				0.8
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "sprite",
+			"name": "leftrock",
+			"image": "copy-paste/wiik4/leftrock",
+			"x": -116,
+			"y": 1231,
+			"scale": [
+				1,
+				1
+			],
+			"scroll": [
+				0.8,
+				0.8
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "sprite",
+			"name": "platform",
+			"image": "copy-paste/wiik4/platform",
+			"x": -70,
+			"y": 1385,
+			"scale": [
+				1,
+				1
+			],
+			"scroll": [
+				1,
+				1
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "sprite",
+			"name": "frontrock",
+			"image": "copy-paste/wiik4/frontrock",
+			"x": -297,
+			"y": 854,
+			"scale": [
+				1,
+				1
+			],
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "gfGroup"
+		},
+		{
+			"type": "dadGroup"
+		},
+		{
+			"type": "boyfriendGroup"
+		}
+	],
+	"hide_girlfriend": false,
+	"camera_boyfriend": [
+		0,
+		0
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"camera_speed": 1
+}

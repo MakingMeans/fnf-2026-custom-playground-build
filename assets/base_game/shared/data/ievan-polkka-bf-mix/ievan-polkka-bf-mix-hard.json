@@ -4,8 +4,8 @@
 	"artist": "GenoX",
 	"speed": 2.5,
 	"stage": "vocaloid-miku",
-	"player1": "bf",
-	"player2": "vocaloid-miku",
+	"player1": "pf-bf",
+	"player2": "pf-miku",
 	"events": [],
 	"notes": [
 		{
@@ -2491,12 +2491,13 @@
 			"mustHitSection": false
 		}
 	],
-	"gfVersion": "gf",
+	"gfVersion": "vocaloid-blank",
 	"format": "psych_v1_convert",
 	"bpm": 119,
 	"needsVoices": false,
 	"song": "Ievan Polkka BF Mix",
 	"offset": 0,
+	"gameOverChar": "pf-bf",
 	"arrowSkin": "vocaloid/NOTE_assets-M1KU",
 	"splashSkin": "vocaloid/noteSplashes",
 	"disableNoteRGB": true

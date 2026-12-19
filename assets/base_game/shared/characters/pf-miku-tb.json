@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-340,
+				110
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "idle_miku"
+		},
+		{
+			"offsets": [
+				-292,
+				104
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "left_miku"
+		},
+		{
+			"offsets": [
+				-323,
+				109
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "down_miku"
+		},
+		{
+			"offsets": [
+				-356,
+				120
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "up_miku"
+		},
+		{
+			"offsets": [
+				-348,
+				104
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "right_miku"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/project-funkin/pf-miku-tb",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "pf-miku",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		255,
+		247
+	],
+	"camera_position": [
+		-400,
+		-185
+	],
+	"sing_duration": 6.1,
+	"scale": 0.9,
+	"vocals_file": ""
+}

@@ -1,0 +1,61 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				-10,
+				0
+			],
+			"anim": "firstDeath",
+			"fps": 24,
+			"name": "firstDeath",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-10,
+				0
+			],
+			"anim": "deathLoop",
+			"fps": 24,
+			"name": "firstDeath",
+			"indices": [
+				12
+			]
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-10,
+				0
+			],
+			"anim": "deathConfirm",
+			"fps": 24,
+			"name": "firstDeath",
+			"indices": [
+				12
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cirno-funky/bf-pm3-death",
+	"position": [
+		0,
+		90
+	],
+	"healthicon": "bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"camera_position": [
+		-90,
+		150
+	],
+	"sing_duration": 4,
+	"scale": 0.6,
+	"vocals_file": ""
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="fs-one.png">
+	<SubTexture name="miku_event_one0000" x="0" y="0" width="967" height="758" frameX="0" frameY="0" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0001" x="0" y="0" width="967" height="758" frameX="0" frameY="0" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0002" x="0" y="3706" width="897" height="701" frameX="0" frameY="-57" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0003" x="0" y="3706" width="897" height="701" frameX="0" frameY="-57" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0004" x="0" y="2278" width="898" height="712" frameX="0" frameY="-45" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0005" x="0" y="2278" width="898" height="712" frameX="0" frameY="-45" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0006" x="0" y="759" width="967" height="758" frameX="0" frameY="0" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0007" x="0" y="759" width="967" height="758" frameX="0" frameY="0" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0008" x="0" y="4409" width="897" height="701" frameX="0" frameY="-57" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0009" x="0" y="4409" width="897" height="701" frameX="0" frameY="-57" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0010" x="0" y="2992" width="898" height="713" frameX="0" frameY="-45" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0011" x="0" y="2992" width="898" height="713" frameX="0" frameY="-45" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0012" x="0" y="1518" width="967" height="758" frameX="0" frameY="0" frameWidth="968" frameHeight="758"/>
+	<SubTexture name="miku_event_one0013" x="0" y="1518" width="967" height="758" frameX="0" frameY="0" frameWidth="968" frameHeight="758"/>
+</TextureAtlas>

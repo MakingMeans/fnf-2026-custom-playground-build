@@ -404,7 +404,15 @@ class PlayState extends MusicBeatState
 			case 'crossed-out': new CrossedOutStage(); //Crossed Out (Indie Cross: Crossed Out)
 			case 'crossed-out-nightmare': new CrossedOutNightmareStage(); //Crossed Out Nightmare (Indie Cross: Crossed Out)
 			case 'choma': new ChomaStage(); //Choma (Indie Cross: Crossed Out)
+			case 'pf-concert': new FantasyGirlStage(); //Fantasy Girl 01 (Hatsune Miku: Project Funkin)
+			case 'pf-concert2': new FutureSoundStage(); //Future Sound (Hatsune Miku: Project Funkin)
+			case 'bk-garage': new LaunchSequenceStage(); //Launch Sequence (Evil B01-K1LL3R)
+			case 'wiik4': new Wiik4Stage(); //Night of Nights (Classic) (FNF 2024 Copy-Paste)
+			case 'pmath': new PerfectMathStage(); //Perfect Math (Cirno's Funky Rappin')
 			case 'virtual': new ParanoiaStage(); //Paranoia (Mario's Madness)
+			case 'somari': new SomariStage(); //MARIO SING AND GAME RYTHM 9 (Mario's Madness)
+			case 'wetworld': new WetWorldStage(); //Abandoned (Mario's Madness)
+			case 'nesbeat': new NesBeatStage(); //Unbeatable (Mario's Madness)
 			case 'triple-trouble': new TripleTroubleStage(); //Triple Trouble (Sonic.exe)
 			case 'hotland': new HeatwaveStage(); //Heatwave (Friday Night Dustin')
 			case 'ncd': new NCDStage(); //Found You (Vs Sonic.exe)
@@ -412,6 +420,9 @@ class PlayState extends MusicBeatState
 			case 'you-cant-run': new YouCantRunStage(); //You Can't Run (Vs Sonic.exe)
 			case 'starved': new FightOrFlightStage(); //Fight or Flight (Vs Sonic.exe)
 			case 'fatal': new FatalityStage(); //Fatality (Vs Sonic.exe)
+			case 'god': new GodspeedStage(); //Godspeed (Vs Sonic.exe)
+			case 'sunky': new VanillaMilkStage(); //Vanilla Milk (Vs Sonic.exe)
+			case 'sunkeh': new ChocolateMilkStage(); //Chocolate Milk (Vs Sonic.exe)
 			case 'core': new ThermalShockStage(); //Thermal Shock (Friday Night Dustin', Codename Engine)
 			case 'waterfall': new CorneredStage(); //Cornered (Friday Night Dustin', Codename Engine)
 			case 'ruins_exit': new PerseveranceStage(); //Perseverance (Friday Night Dustin', Codename Engine)
@@ -429,6 +440,10 @@ class PlayState extends MusicBeatState
 			case 'bikini-tot': new TrickOrTroubleStage(); //Trick or Trouble (Bikini Horrors, Codename Engine)
 			case 'bikini-basement': new SteamUnlockedStage(); //SteamUnlocked (Bikini Horrors, Codename Engine)
 			case 'bikini-gacha': new BarnaclesStage(); //Barnacles (Bikini Horrors, Codename Engine)
+			case 'bikini-bite': new MilesDeLikesStage(); //Miles de Likes (Bikini Horrors, Codename Engine)
+			case 'bikini-circus': new PopACornStage(); //Pop-a-Corn (Bikini Horrors, Codename Engine)
+			case 'bikini-missclick': new SorryMissclickStage(); //Sorry Missclick (Bikini Horrors, Codename Engine)
+			case 'bikini-flintstone': new FlintstoneStage(); //Flintstone (Bikini Horrors, Codename Engine)
 			case 'vocaloid-video': new VocaloidVideoStage(); //Pack Vocaloid V10: las 43 canciones de video
 			case 'oeea': new OeeaStage(); //Vs OEEA Cat: video que tapa todo y eventos de flechas del mod
 			case 'ghost-train': new GhostTrainStage(); //Ghost Train (V-Slice): video, notas de Miku y Teto y modchart del HUD
@@ -1716,6 +1731,24 @@ class PlayState extends MusicBeatState
 		}
 	}
 
+	/** Los trozos de nota larga tambien curan (`useModHealth`). */
+	var sustainsHeal:Bool = false;
+
+	/**
+	 * La vida por nota de Psych 0.4 a 0.7: 0.023 por acierto, 0.0475 por fallo, y cada trozo de nota larga tambien cura (en
+	 * Psych 1.0, no). Para las canciones de esos motores que quitan vida solas y cuentan con ello: en Abandoned, sin esto, la
+	 * inundacion mata aunque se acierte todo. La llama el escenario en createPost.
+	 */
+	public function useModHealth()
+	{
+		sustainsHeal = true;
+		for (note in unspawnNotes)
+		{
+			note.hitHealth = 0.023;
+			note.missHealth = 0.0475;
+		}
+	}
+
 	/** Vida que quita el rival al cantar: con la carta azul no quita nada. */
 	public function drainHealth(amount:Float)
 	{
@@ -2722,6 +2755,13 @@ class PlayState extends MusicBeatState
 			Paths.image(uiFolder + 'num' + i + uiPostfix);
 	}
 
+	/** Quita de verdad un sprite del combo: Psych solo lo destruia, y el grupo (que se recorre cada fotograma) crecia con cada nota. */
+	function removeCombo(spr:FlxSprite)
+	{
+		if (comboGroup != null && comboGroup.members != null && comboGroup.members.contains(spr)) comboGroup.remove(spr, true);
+		spr.destroy();
+	}
+
 	private function popUpScore(note:Note = null):Void
 	{
 		var noteDiff:Float = Math.abs(note.strumTime - Conductor.songPosition + ClientPrefs.data.ratingOffset);
@@ -2842,10 +2882,7 @@ class PlayState extends MusicBeatState
 				comboGroup.add(numScore);
 
 			FlxTween.tween(numScore, {alpha: 0}, 0.2 / playbackRate, {
-				onComplete: function(tween:FlxTween)
-				{
-					numScore.destroy();
-				},
+				onComplete: function(tween:FlxTween) removeCombo(numScore),
 				startDelay: Conductor.crochet * 0.002 / playbackRate
 			});
 
@@ -2860,8 +2897,8 @@ class PlayState extends MusicBeatState
 		FlxTween.tween(comboSpr, {alpha: 0}, 0.2 / playbackRate, {
 			onComplete: function(tween:FlxTween)
 			{
-				comboSpr.destroy();
-				rating.destroy();
+				removeCombo(comboSpr);
+				removeCombo(rating);
 			},
 			startDelay: Conductor.crochet * 0.002 / playbackRate
 		});
@@ -3282,7 +3319,7 @@ class PlayState extends MusicBeatState
 				popUpScore(note);
 			}
 			var gainHealth:Bool = true; // prevent health gain, *if* sustains are treated as a singular note
-			if (guitarHeroSustains && note.isSustainNote) gainHealth = false;
+			if (guitarHeroSustains && note.isSustainNote && !sustainsHeal) gainHealth = false;
 			if (gainHealth) health += note.hitHealth * healthGain;
 
 		}

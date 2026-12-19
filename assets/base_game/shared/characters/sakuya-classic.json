@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				-26,
+				21
+			],
+			"anim": "singRIGHT",
+			"fps": 14,
+			"name": "Sakuya right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				0,
+				21
+			],
+			"anim": "singDOWN",
+			"fps": 14,
+			"name": "Sakuya down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-6,
+				21
+			],
+			"anim": "singUP",
+			"fps": 13,
+			"name": "Sakuya up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				16,
+				20
+			],
+			"anim": "singLEFT",
+			"fps": 14,
+			"name": "Sakuya left",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [
+				0,
+				20
+			],
+			"anim": "idle",
+			"fps": 9,
+			"name": "Sakuya idle",
+			"indices": []
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/touhou-funkin/touhou-sakuya",
+	"position": [
+		-70,
+		40
+	],
+	"healthicon": "touhou-sakuya",
+	"flip_x": false,
+	"healthbar_colors": [
+		168,
+		168,
+		182
+	],
+	"camera_position": [
+		0,
+		-20
+	],
+	"sing_duration": 6.1,
+	"scale": 1.2,
+	"vocals_file": ""
+}

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-150.67,
+				-150.67
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-119.67,
+				-126.67
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-54.67,
+				-134.67
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-85.67,
+				-56.67
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				68.33,
+				984.33
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pop-a-corn/pomni",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-pomni",
+	"flip_x": true,
+	"healthbar_colors": [
+		255,
+		255,
+		255
+	],
+	"camera_position": [
+		403.0,
+		423.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

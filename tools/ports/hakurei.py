@@ -223,7 +223,10 @@ def port_media():
     before, after = cn.reencode_video(src('videos', 'HakureiVid.mp4'), video_dst, 1280, 720, 60)
     copied.append(video_dst)
     report.append('video: 1920x1080 a 144 fps (%.1f MB) -> 1280x720 a 60 fps (%.1f MB)' % (before / 1048576, after / 1048576))
-    copy(src('fonts', 'Airnt.otf'), os.path.join(ROOT, 'assets', 'fonts', 'Airnt.otf'))
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import build_menu_font  # la misma, sin ligaduras y con los signos que le faltan: es tambien la de los menus
+    build_menu_font.build(src('fonts', 'Airnt.otf'))
+    copied.append(build_menu_font.OUT)
 
 
 def port_week(names):

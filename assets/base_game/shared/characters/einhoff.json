@@ -1,0 +1,52 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "_Einhoff Atlas",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			],
+			"offsets": [
+				-3,
+				-9
+			]
+		}
+	],
+	"image": "characters/evil-bk/einhoff",
+	"scale": 1,
+	"sing_duration": 4,
+	"healthicon": "bk",
+	"position": [
+		-273,
+		-638
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		102,
+		255,
+		51
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

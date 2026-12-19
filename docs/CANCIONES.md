@@ -1,9 +1,9 @@
 # Registro de canciones
 
-Última revisión: 18/12/2026 (Crossed Out Nightmare, aparte de la cuarta tanda)
+Última revisión: 19/12/2026 (quince canciones sueltas, las últimas antes de definir los mundos)
 
 Todas las canciones del juego (sin contar los tutoriales ni la canción "Test" del código): en qué estado están, cuánto duran, lo
-difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **140** en el juego, y todas se juegan
+difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **155** en el juego, y todas se juegan
 desde Freeplay, abiertas desde el principio. No queda ninguna anotada: la cuarta tanda está entera.
 
 ## Estados
@@ -11,7 +11,7 @@ desde Freeplay, abiertas desde el principio. No queda ninguna anotada: la cuarta
 | Estado | Qué quiere decir | Cuántas |
 |---|---|---|
 | **Anotada, sin programar** | El usuario la quiere, pero aún no está en el código | 0 |
-| **Programada, sin revisar** | Está en el juego y probada con el bot, pero el usuario aún no la ha revisado | 106 |
+| **Programada, sin revisar** | Está en el juego y probada con el bot, pero el usuario aún no la ha revisado | 121 |
 | **Revisada, falta jugarla más** | El usuario la revisó y le dio el visto bueno, pero tiene que volver a jugarla | 18 |
 | **Completamente lista** | Revisada y jugada: no hay que tocarla | 16 |
 
@@ -31,7 +31,10 @@ Dustin, OEEA, Ghost Train y las 43 de vídeo del pack Vocaloid. You Are y The Up
 apagada): `docs/history/BACKLOG.md`. Las otras 52 son de la segunda noche (18/12/2026): las 52 que faltaban de la tanda menos
 Crossed Out y Choma, más Epiphany (Lyrics) y Glitcher 2026 Ver.; todas probadas con el bot y con capturas (lo que hay que
 mirar a mano, en `BACKLOG.md`). Crossed Out y Choma, las dos últimas, entraron el 18/12/2026 de día (sacadas del exe del mod),
-y Crossed Out Nightmare, que pidió aparte, esa misma tarde. Barnacles (Bikini Horrors) entró el 18/12/2026 por la tarde. En total, 106 (Atrocity Showdown se quitó el 18/12/2026).
+y Crossed Out Nightmare, que pidió aparte, esa misma tarde. Barnacles (Bikini Horrors) entró el 18/12/2026 por la tarde (Atrocity Showdown se quitó ese día). Las quince últimas, la noche del
+18 al 19/12/2026: cuatro de Bikini Horrors, dos de Project Funkin, Launch Sequence, tres de Vs Sonic.exe, tres de Mario's Madness,
+Night of Nights (Classic) y Perfect Math.
+En total, 121.
 
 | Canción | Archivos | Mod | Duración | Dificultad | Mecánicas | Mundo y nodo |
 |---|---|---|---|---|---|---|
@@ -96,8 +99,8 @@ y Crossed Out Nightmare, que pidió aparte, esa misma tarde. Barnacles (Bikini H
 | Night of Nights | `night-of-nights` | Touhou Funkin' | 3:23 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85), reloj (baja la velocidad) y de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo); entra Flandre un rato | Ninguno |
 | Scarlet | `scarlet` | Touhou Funkin' | 2:00 · corta | Difícil | Middlescroll; notas de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo) | Ninguno |
 | Ursed | `ursed` | Hit Single | 2:45 · corta | Normal | Vida en corazones (6 medios): cada fallo quita medio corazón con 1 s de invulnerabilidad; sin corazones, muerte | Ninguno |
-| Laughing Fit | `laughing-fit` | Pack Vocaloid V10 | 1:57 · corta | Normal | Ninguna (Miku de Project Funkin en el escenario base; midscroll y barra del pack) | Ninguno |
-| Ievan Polkka BF Mix | `ievan-polkka-bf-mix` | Pack Vocaloid V10 | 2:26 · corta | Fácil | Ninguna (canta solo BF; Miku de Project Funkin en el escenario base; midscroll y barra del pack) | Ninguno |
+| Laughing Fit | `laughing-fit` | Pack Vocaloid V10 | 1:57 · corta | Normal | Ninguna (en el concierto de Project Funkin, con su Miku y su BF; midscroll y barra del pack) | Ninguno |
+| Ievan Polkka BF Mix | `ievan-polkka-bf-mix` | Pack Vocaloid V10 | 2:26 · corta | Fácil | Ninguna (canta solo BF; en el concierto de Project Funkin, con su Miku y su BF; midscroll y barra del pack) | Ninguno |
 | High School Conflict | `high-school-conflict` | Doki Doki Takeover Plus | 1:56 · corta | Fácil | Ninguna (colegio pixel de la semana 6 con Monika) | Ninguno |
 | Your Reality | `your-reality` | Doki Doki Takeover Plus | 3:00 · media | Fácil | Ninguna (el jugador es Senpai; Monika canta) | Ninguno |
 | Poems n' Thorns | `poems-n-thorns` | Doki Doki Takeover Plus | 2:18 · corta | Fácil | Ninguna (Monika y Senpai a dúo; las chicas del fondo, asustadas) | Ninguno |
@@ -136,10 +139,26 @@ y Crossed Out Nightmare, que pidió aparte, esa misma tarde. Barnacles (Bikini H
 | Shotgun Shell | `shotgun-shell` | Entity | 2:10 · corta | Fácil | Ninguna | Ninguno |
 | Parasite | `parasite` | Entity | 2:06 · corta | Normal | Ninguna (vídeo de fondo en bucle y una roca que flota) | Ninguno |
 | Godrays | `godrays` | Entity | 2:10 · corta | Fácil | Ninguna | Ninguno |
+| Future Sound | `future-sound` | Hatsune Miku: Project Funkin | 3:25 · media | Normal | Ninguna (canta solo Miku; sin barra de vida; las flechas, a la izquierda) | Ninguno |
+| Fantasy Girl 01 | `fantasy-girl-01` | Hatsune Miku: Project Funkin | 3:22 · media | Normal | Ninguna (intro en vídeo que se salta manteniendo ESPACIO) | Ninguno |
+| Launch Sequence | `launch-sequence` | Evil B01-K1LL3R | 1:54 · corta | Difícil | Ninguna (flechas siempre en el centro; canta solo BK) | Ninguno |
+| Night of Nights (Classic) | `night-of-nights-(classic)` | FNF 2024 Copy-Paste | 3:10 · media | Difícil | Cada nota de Sakuya quita vida (no baja de 0,1: no mata); las flechas se mueven hacia dentro cuando se esconde el HUD. No es la de Touhou Funkin': otro chart y otra mezcla | Ninguno |
+| Perfect Math | `perfect-math` | Cirno's Funky Rappin' | 2:06 · corta | Normal | 71 notas de hielo que no hay que tocar (cada una, −0,3 de vida y un fallo); en la segunda tormenta el HUD se ladea en cada pulso | Ninguno |
 | Akage Reimagined | `akage-reimagined` | AKAGE: Reimagined | 2:17 · corta | Muy difícil | "Hurt Player": 39 golpes de vida a tiempo fijo (hasta 0,25; no bajan de 0,05, no matan) y, de 60 a 70 s, la vida no puede subir (Teto que da miedo); 28 personajes que cambian, notas de Teto y de Miku | Ninguno |
 | Let There Be Light | `let-there-be-light` | Hit Single | 5:06 · larga | Fácil | Ninguna (lados cambiados; a mitad, una escena de vídeo de 50 s y las flechas del jugador vuelven encima de ella, en el centro; luego la fase 2 con middlescroll y sin barra de vida) | Ninguno |
 | Termination | `termination` | QT Psyched Up | 5:16 · larga | Extrema | Sierras de KB: se esquivan con ESPACIO; cada una quita 0,265, aturde y sube el suelo de la vida (la barra se acorta) y la cuarta (o la primera, a los 8 s) mata; flechas que hacen daño (0,3); KB quita vida al cantar; pinzas que mueven y giran las flechas y HUD que tiembla | Ninguno |
 | Silly Billy | `silly-billy` | Hit Single | 6:14 · larga | Normal | El rival quita vida al cantar (no baja de 0,1) y le pega 6 veces (−0,05 con más de 0,5); sus flechas, dentro del espejo y en perspectiva; vídeos al empezar y al final (encima del segundo se toca en el centro) y filtro azul al acabar | Ninguno |
+| Barnacles | `barnacles` | Bikini Horrors | 5:08 · larga | Fácil | Ninguna (vídeo de entrada de 24,5 s; al final, uno de 14 vídeos al azar, que se salta manteniendo ESPACIO) | Ninguno |
+| Miles de Likes | `miles-de-likes` | Bikini Horrors | 5:05 · larga | Difícil | Ninguna (sustos a pantalla completa; sin barra de vida a la vista, pero la vida cuenta igual) | Ninguno |
+| Pop-a-Corn | `pop-a-corn` | Bikini Horrors | 4:57 · media | Fácil | Ninguna (efecto de televisor y de glitch) | Ninguno |
+| Sorry Missclick | `sorry-missclick` | Bikini Horrors | 3:13 · media | Normal | Las flechas botan en la segunda mitad y las del jugador pasan al centro al final; tres vídeos en medio de la canción | Ninguno |
+| Flintstone | `flintstone` | Bikini Horrors | 5:41 · larga | Fácil | Barro que tapa media pantalla tres veces (unos 9 s cada una); vídeo final que se salta manteniendo ESPACIO | Ninguno |
+| Godspeed | `godspeed` | Vs Sonic.exe | 6:04 · larga | Difícil | La vida no se cura: empieza llena y solo baja (unos 28 fallos de margen); el vídeo de en medio se salta manteniendo ESPACIO | Ninguno |
+| Vanilla Milk | `vanilla-milk` | Vs Sonic.exe | 3:14 · media | Difícil | Ninguna (pantalla en 4:3) | Ninguno |
+| Chocolate Milk | `chocolate-milk` | Vs Sonic.exe | 2:40 · corta | Fácil | Ninguna (pantalla en 4:3) | Ninguno |
+| Mario Sing and Game Rythm 9 | `mario-sing-and-game-rythm-9` | Mario's Madness V2 | 3:20 · media | Difícil | Los anillos son la vida: un fallo quita la mitad (todos con 5 o menos) y sin anillos mata; pulsar en vacío también cuenta | Ninguno |
+| Abandoned | `abandoned` | Mario's Madness V2 | 3:39 · media | Difícil | Inundación cinco veces: el agua sube y quita vida; cada Water Note (la de la gota) la baja; vídeo de entrada que se salta manteniendo ESPACIO | Ninguno |
+| Unbeatable | `unbeatable` | Mario's Madness V2 | 10:36 · muy larga | Extrema | De 2:23 a 2:54 fallar una nota mata; golpes que quitan vida (el pato, los podoboos, la barra de fuego, nunca hasta matar) | Ninguno |
 
 ## Revisadas, falta jugarlas más (arreglos del 16/12/2026)
 
@@ -166,7 +185,6 @@ cartas, que ahora funcionan con sus anillos. Qué se cambió en cada una: `docs/
 | Rempalago | `rempalago` | Bikini Horrors | 5:05 · larga | Difícil | 6 teclas desde la mitad (S D F J K L); al final el rival quita vida al cantar | Ninguno (más adelante, jefe de W8: aún no ponerla) |
 | Trick or Trouble | `trick-or-trouble` | Bikini Horrors | 8:38 · muy larga | Extrema | Semáforo: esquivar con ESPACIO al ponerse verde (−1,4; aviso la primera vez); notas trampa Ghost y Horror (no tocarlas; aviso la primera vez) | Ninguno |
 | SteamUnlocked | `steamunlocked` | Bikini Horrors | 6:08 · larga | Normal | Batalla: mover a Isaac con las flechas y esquivar filas y columnas (−0,5 por golpe); 5 corazones de vida | Ninguno |
-| Barnacles | `barnacles` | Bikini Horrors | 5:08 · larga | Fácil | Ninguna (vídeo de entrada de 24,5 s; al final, uno de 14 vídeos al azar, que se salta manteniendo ESPACIO) | Ninguno |
 
 ## Anotadas, sin programar
 
@@ -227,7 +245,8 @@ Fuera del juego y de lo anotado: Fakebaby está igual en Hit Single y en Vs Soni
   cantantes de Project Sekai), Monitoring y su Best Friend Remix, Rabbit Hole y su Metal, Endless US y JP (dos arreglos), Lo-Fight y
   Overhead con sus Erect (Whitty; cada una tiene además una Pico Mix, sin portar), Glitcher y su 2026 Ver. (Hex V3; su
   Glitcher (Remix) es otra canción, sin portar).
-- Anotada junto a la del juego: Ievan Polkka (BF Mix, de GenoX).
+- En el juego, las dos: Ievan Polkka y su BF Mix (de GenoX). Fantasy Girl 01 (Project Funkin) cita por el medio World Is Mine y
+  Rolling Girl, que también están en el pack Vocaloid, y Triple Baka.
 - Anotadas las dos: Suffering Siblings y V3 (remix del mismo autor), Atrocity y Atrocity Showdown (esta última, quitada el 18/12/2026 cuando Atrocity pasó a ser la de Atrocity Fan Sprites).
 - Sin portar ni anotar: la variante "Final Hours" de Avulsion, Cornered, Perseverance, Thermal Shock y You Are (otro
   instrumental); las "-old" de Demise, Dictator, Golden Land y No Party (otro chart); Pico Mix y Erect de Gospel, Vamp,
@@ -305,6 +324,16 @@ Salen de los archivos de cada canción, no de jugarlas a mano: si al jugarla te 
 | Trick or Trouble | 1.922 | 4,2 | 9,6 | 148 |
 | SteamUnlocked | 802 | 2,3 | 8,0 | 145 |
 | Barnacles | 726 | 2,7 | 7,8 | 127-197 |
+| Miles de Likes | 852 | 3,3 | 12,0 | 210 |
+| Pop-a-Corn | 730 | 2,6 | 7,6 | 105-144 |
+| Sorry Missclick | 514 | 2,9 | 7,2 | 133-174 |
+| Flintstone | 929 | 2,9 | 7,8 | 200 |
+| Godspeed | 1.221 | 3,6 | 10,4 | 190 |
+| Vanilla Milk | 528 | 3,0 | 12,4 | 100 |
+| Chocolate Milk | 286 | 1,9 | 4,2 | 180 |
+| Mario Sing and Game Rythm 9 | 549 | 3,2 | 7,6 | 117 |
+| Abandoned | 607 | 3,3 | 9,0 | 150 |
+| Unbeatable | 2.487 | 4,0 | 11,2 | 143 |
 | Avulsion | 368 | 2,3 | 6,4 | 165 |
 | Bonetravaganza | 1.100 | 3,5 | 13,0 | 150 |
 | Kinemorto | 510 | 3,1 | 7,0 | 140 |
@@ -346,6 +375,11 @@ Salen de los archivos de cada canción, no de jugarlas a mano: si al jugarla te 
 | Scarlet | 408 | 3,4 | 8,6 | 160 |
 | Ursed | 330 | 2,0 | 6,2 | 145 |
 | Laughing Fit | 458 | 3,9 | 10,6 | 200 |
+| Future Sound | 570 | 3,3 | 6,0 | 180 |
+| Fantasy Girl 01 | 560 | 3,0 | 10,6 | 200 |
+| Launch Sequence | 452 | 4,3 | 6,0 | 114 |
+| Night of Nights (Classic) | 664 | 4,0 | 7,4 | 260 |
+| Perfect Math | 272 (sin las 71 de hielo) | 2,5 | 8,4 | 175 |
 | Ievan Polkka BF Mix | 423 | 2,9 | 6,2 | 119 |
 | High School Conflict | 280 | 2,4 | 6,0 | 151 |
 | Your Reality | 349 | 1,9 | 5,8 | 105 |
@@ -414,6 +448,8 @@ Resumen: 3 fáciles (World of Chaos, Paracetamol, Cat Patella), 10 normales, 12 
 Ultra Field, You Can't Run, Fatality y Dictator) y 4 extremas (Hakurei II, Broken Reality, Trick or Trouble y Demise).
 
 Cuarta tanda (las 103 que hay en el juego: las 102 elegidas, más Epiphany (Lyrics) y Glitcher 2026 Ver.): 26 fáciles, 43 normales, 15 difíciles, 10 muy difíciles (Bonetravaganza, Kinemorto, Ghost Train, Ievan Polkka, Mesmerizer, Toxic Gossip Train, Epiphany, Ballistic, Overhead Erect y Akage Reimagined) y 9 extremas (OEEA, Rabbit Hole, Rabbit Hole Metal, Lunadial, Flowering Night, Night of Nights, Suffering Siblings V3, Triple Trouble y Termination). OEEA es tan densa porque sus 319 notas caen en 37 s (los primeros 56 s son solo vídeo). En total, con las 35 de antes (138): 29 fáciles, 53 normales, 27 difíciles, 16 muy difíciles y 13 extremas.
+
+Con las diecisiete de después (Crossed Out Nightmare, Barnacles y las quince del 19/12/2026), **155**: 33 fáciles, 57 normales, 34 difíciles, 16 muy difíciles y 15 extremas.
 
 ## Los dos secretos
 

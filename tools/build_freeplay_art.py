@@ -112,16 +112,6 @@ def cover_crop(im, size, focus=(0.5, 0.5), zoom=1.0):
     return im.crop(box).resize((size, size), Image.LANCZOS)
 
 
-def contain_on_blur(im, size, dark=0.55):
-    """Imagen entera dentro del cuadrado; el hueco se rellena con ella misma desenfocada."""
-    bg = cover_crop(im, size).filter(ImageFilter.GaussianBlur(size / 14))
-    bg = ImageEnhance.Brightness(bg).enhance(dark)
-    r = min(size / im.width, size / im.height)
-    fg = im.resize((max(1, round(im.width * r)), max(1, round(im.height * r))), Image.LANCZOS)
-    bg.alpha_composite(fg, ((size - fg.width) // 2, (size - fg.height) // 2))
-    return bg
-
-
 def vignette(im, strength=0.55):
     w, h = im.size
     mask = Image.new("L", (w, h), 0)
@@ -409,7 +399,7 @@ def ensure_oeea():
 # Portadas de canción
 # ----------------------------------------------------------------------------------------------------------
 def song_sources():
-    """id de canción -> (ruta, foco, modo, nota). modo: 'crop' (recorte cuadrado) o 'contain' (entera con fondo desenfocado)."""
+    """id de canción -> (ruta, foco, zoom, nota). Siempre un recorte cuadrado que llena la portada; zoom > 1 quita márgenes."""
     S = {}
     sx = M("vs-sonic-exe", "assets", "exe")
     for sid, rel in {
@@ -420,21 +410,26 @@ def song_sources():
         "chaos": "freeplayassets/covers/chaos.webp",
         "endless-us": "freeplayassets/covers/endless-us.webp",
         "fight-or-flight": "freeplayassets/covers/fight-or-flight.webp",
+        "godspeed": "freeplayassets/covers/godspeed.webp",
+        "vanilla-milk": "freeplayassets/covers/vanilla-milk.webp",
+        "chocolate-milk": "freeplayassets/covers/chocolate-milk.webp",
         "you-cant-run": "cover/you-cant-run.webp",
         "triple-trouble": "cover/triple-trouble.webp",
     }.items():
-        S[sid] = (os.path.join(sx, *rel.split("/")), (0.5, 0.5), "crop", "Sonic.exe " + rel)
+        S[sid] = (os.path.join(sx, *rel.split("/")), (0.5, 0.5), 1.0, "Sonic.exe " + rel)
     # foco a mano donde el centro corta la cara
-    S["found-you"] = (S["found-you"][0], (0.62, 0.5), "crop", S["found-you"][3])
-    S["prey"] = (S["prey"][0], (0.5, 0.5), "crop", S["prey"][3])
-    S["fight-or-flight"] = (S["fight-or-flight"][0], (0.5, 0.5), "crop", S["fight-or-flight"][3])
-    S["triple-trouble"] = (S["triple-trouble"][0], (0.55, 0.5), "crop", S["triple-trouble"][3])
+    S["found-you"] = (S["found-you"][0], (0.62, 0.5), 1.0, S["found-you"][3])
+    S["prey"] = (S["prey"][0], (0.5, 0.5), 1.0, S["prey"][3])
+    S["fight-or-flight"] = (S["fight-or-flight"][0], (0.5, 0.5), 1.0, S["fight-or-flight"][3])
+    S["triple-trouble"] = (S["triple-trouble"][0], (0.55, 0.5), 1.0, S["triple-trouble"][3])
 
     # Bikini Horrors
     bh = M("bikini-horrors", "mods", "bikini-horrors", "images", "menus", "covers")
     for sid, f in {"paracetamol": "paracetamol", "rempalago": "rempalago", "trick-or-trouble": "trick-or-trouble",
-                   "steamunlocked": "steamunlocked", "powerscaling": "powerscaling", "barnacles": "barnacles"}.items():
-        S[sid] = (os.path.join(bh, f + ".png"), (0.5, 0.5), "crop", "Bikini Horrors covers/%s.png" % f)
+                   "steamunlocked": "steamunlocked", "powerscaling": "powerscaling", "barnacles": "barnacles",
+                   "miles-de-likes": "miles-de-likes", "pop-a-corn": "pop-a-corn", "sorry-missclick": "sorry-missclick",
+                   "flintstone": "flintstone"}.items():
+        S[sid] = (os.path.join(bh, f + ".png"), (0.5, 0.5), 1.0, "Bikini Horrors covers/%s.png" % f)
 
     # Pack Vocaloid
     ar = M("vocaloid-pack", "images", "freeplay", "albumroll")
@@ -453,7 +448,7 @@ def song_sources():
         "young-girl-a": "younggirla",
     }
     for sid, f in voc.items():
-        S[sid] = (os.path.join(ar, f + ".png"), (0.5, 0.5), "crop", "Vocaloid albumroll/%s.png" % f)
+        S[sid] = (os.path.join(ar, f + ".png"), (0.5, 0.5), 1.0, "Vocaloid albumroll/%s.png" % f)
 
     # Dustin (300x300 oficiales)
     dc = M("friday-night-dustin", "mods", "dustin", "images", "menus", "covers")
@@ -461,49 +456,52 @@ def song_sources():
                    "cornered": "Cornered", "heatwave": "Heatwave", "kinemorto": "Kinemorto",
                    "perseverance": "Perseverance", "the-uprising": "The-Uprising", "thermal-shock": "Thermal-Shock",
                    "you-are": "You-Are"}.items():
-        S[sid] = (os.path.join(dc, f + ".jpg"), (0.5, 0.5), "crop", "Dustin menus/covers/%s.jpg" % f)
+        S[sid] = (os.path.join(dc, f + ".jpg"), (0.5, 0.5), 1.0, "Dustin menus/covers/%s.jpg" % f)
 
-    # Ourple Guy: recortes de las recreativas de su Freeplay (verticales; se dejan enteras)
+    # Ourple Guy: las recreativas de su Freeplay, a todo lo ancho: la pantalla con el título, los mandos y parte del dibujo
     oa = M("vs-ourple-guy", "assets", "images", "freeplay", "arcade")
     for sid in ("bite", "dismantle", "lore", "midnight", "terminated"):
-        S[sid] = (os.path.join(oa, sid + ".png"), (0.5, 0.5), "contain", "Ourple freeplay/arcade/%s.png (recreativa)" % sid)
+        S[sid] = (os.path.join(oa, sid + ".png"), (0.5, 0.54), 1.0, "Ourple freeplay/arcade/%s.png (recreativa)" % sid)
 
     # Entity: sus 'freeplay/1-5.png' son solo fondos borrosos de escenario (sin arte por canción): no se usan.
 
     # Mid-Fight Masses (metadatos: albums)
     mf = M("mid-fight-masses", "images", "freeplay", "albumRoll")
-    S["casanova"] = (os.path.join(mf, "selever.png"), (0.5, 0.5), "crop", "MFM albumRoll/selever.png")
+    S["casanova"] = (os.path.join(mf, "selever.png"), (0.5, 0.5), 1.0, "MFM albumRoll/selever.png")
     for sid in ("parish", "worship", "zavodila", "gospel"):
-        S[sid] = (os.path.join(mf, "mfm.png"), (0.5, 0.5), "crop", "MFM albumRoll/mfm.png")
+        S[sid] = (os.path.join(mf, "mfm.png"), (0.5, 0.5), 1.0, "MFM albumRoll/mfm.png")
 
     # Whitty X-PANSION
     wf = M("whitty-x-pansion", "images", "freeplay", "albumRoll")
     for sid, f in {"lo-fight": "whittyvol1v1", "overhead": "whittyvol1v2", "ballistic": "whittyvol1v3",
                    "lo-fight-erect": "whittyvol1erect", "overhead-erect": "whittyvol1erect"}.items():
-        S[sid] = (os.path.join(wf, f + ".png"), (0.5, 0.5), "crop", "Whitty albumRoll/%s.png" % f)
+        S[sid] = (os.path.join(wf, f + ".png"), (0.5, 0.5), 1.0, "Whitty albumRoll/%s.png" % f)
 
     # VAMP
     vf = M("vs-vamp", "images", "freeplay", "albumRoll", "vampvol1.png")
     for sid in ("vamp", "violent", "vivacious"):
-        S[sid] = (vf, (0.5, 0.5), "crop", "VAMP albumRoll/vampvol1.png")
+        S[sid] = (vf, (0.5, 0.5), 1.0, "VAMP albumRoll/vampvol1.png")
 
     # Ghost Train y Hakurei II
-    S["ghost-train"] = (M("ghost-train", "images", "freeplay", "albumRoll", "GhostTrain.png"), (0.5, 0.5), "crop", "Ghost Train albumRoll/GhostTrain.png")
-    S["hakurei-ii"] = (M("hakurei-ii", "images", "covers", "hakurei2.png"), (0.5, 0.5), "crop", "Hakurei II covers/hakurei2.png")
+    S["ghost-train"] = (M("ghost-train", "images", "freeplay", "albumRoll", "GhostTrain.png"), (0.5, 0.5), 1.0, "Ghost Train albumRoll/GhostTrain.png")
+    S["hakurei-ii"] = (M("hakurei-ii", "images", "covers", "hakurei2.png"), (0.5, 0.5), 1.0, "Hakurei II covers/hakurei2.png")
+    # Evil B01-K1LL3R: el álbum de su semana
+    S["launch-sequence"] = (M("evil-b01-k1ll3r", "images", "menu", "freeplay", "album", "ebk", "album.png"), (0.5, 0.5), 1.0, "Evil BK album/ebk/album.png")
+    # las que traen margen propio (franjas negras, marco blanco...), por dentro
+    for sid, zoom in {"birdbrain": 1.92, "hakurei-ii": 1.12, "monitoring-best-friend-remix": 1.155}.items():
+        path, focus, _, note = S[sid]
+        S[sid] = (path, focus, zoom, note)
     return S
 
 
 def build_song_covers(report):
     out = {}
-    for sid, (path, focus, mode, note) in sorted(song_sources().items()):
+    for sid, (path, focus, zoom, note) in sorted(song_sources().items()):
         if not os.path.exists(path):
             report.append("FALTA el archivo de %s: %s" % (sid, path))
             continue
-        im = load(path)
-        if mode == "contain":
-            res = contain_on_blur(im, SONG_SIZE)
-        else:
-            res = cover_crop(im, SONG_SIZE, focus)
+        res = Image.new("RGBA", (SONG_SIZE, SONG_SIZE), (0, 0, 0, 255))  # sin huecos transparentes (las recreativas)
+        res.alpha_composite(cover_crop(load(path), SONG_SIZE, focus, zoom))
         out[sid] = (res, note)
     return out
 

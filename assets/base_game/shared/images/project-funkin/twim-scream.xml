@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="twim-scream.png">
+	<SubTexture name="miku_twim_event0000" x="0" y="3979" width="736" height="783" frameX="0" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0001" x="0" y="3979" width="736" height="783" frameX="0" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0002" x="735" y="3186" width="736" height="788" frameX="0" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0003" x="735" y="3186" width="736" height="788" frameX="0" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0004" x="0" y="3186" width="733" height="791" frameX="-2" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0005" x="0" y="3186" width="733" height="791" frameX="-2" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0006" x="733" y="2390" width="732" height="793" frameX="-3" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0007" x="733" y="2390" width="732" height="793" frameX="-3" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0008" x="0" y="1594" width="732" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0009" x="0" y="1594" width="732" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0010" x="734" y="1594" width="732" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0011" x="734" y="1594" width="732" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0012" x="0" y="2390" width="731" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0013" x="0" y="2390" width="731" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0014" x="734" y="797" width="736" height="794" frameX="0" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0015" x="734" y="797" width="736" height="794" frameX="0" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0016" x="0" y="0" width="736" height="795"/>
+	<SubTexture name="miku_twim_event0017" x="0" y="0" width="736" height="795"/>
+	<SubTexture name="miku_twim_event0018" x="738" y="0" width="733" height="795" frameX="-2" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0019" x="738" y="0" width="733" height="795" frameX="-2" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0020" x="0" y="797" width="732" height="795" frameX="-3" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0021" x="0" y="797" width="732" height="795" frameX="-3" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0022" x="0" y="1594" width="732" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0023" x="0" y="1594" width="732" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0024" x="734" y="1594" width="732" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0025" x="734" y="1594" width="732" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0026" x="0" y="2390" width="731" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0027" x="0" y="2390" width="731" height="794" frameX="-3" frameY="-1" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0028" x="734" y="797" width="736" height="794" frameX="0" frameY="0" frameWidth="736" frameHeight="795"/>
+	<SubTexture name="miku_twim_event0029" x="734" y="797" width="736" height="794" frameX="0" frameY="0" frameWidth="736" frameHeight="795"/>
+</TextureAtlas>

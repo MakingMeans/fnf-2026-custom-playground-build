@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Flag-Godspeed.png">
+	<!-- Created with Adobe Animate version 22.0.7.214 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Símbolo 3 instancia 10000" x="137" y="0" width="122" height="113" frameX="-13" frameY="-25" frameWidth="136" frameHeight="148"/>
+	<SubTexture name="Símbolo 3 instancia 10001" x="137" y="0" width="122" height="113" frameX="-13" frameY="-25" frameWidth="136" frameHeight="148"/>
+	<SubTexture name="Símbolo 3 instancia 10002" x="254" y="132" width="121" height="97" frameX="-14" frameY="-6" frameWidth="136" frameHeight="148"/>
+	<SubTexture name="Símbolo 3 instancia 10003" x="254" y="132" width="121" height="97" frameX="-14" frameY="-6" frameWidth="136" frameHeight="148"/>
+	<SubTexture name="Símbolo 3 instancia 10004" x="137" y="115" width="115" height="103" frameX="-20" frameY="0" frameWidth="136" frameHeight="148"/>
+	<SubTexture name="Símbolo 3 instancia 10005" x="137" y="115" width="115" height="103" frameX="-20" frameY="0" frameWidth="136" frameHeight="148"/>
+	<SubTexture name="Símbolo 3 instancia 10006" x="0" y="0" width="135" height="121" frameX="0" frameY="-12" frameWidth="136" frameHeight="148"/>
+	<SubTexture name="Símbolo 3 instancia 10007" x="0" y="0" width="135" height="121" frameX="0" frameY="-12" frameWidth="136" frameHeight="148"/>
+	<SubTexture name="Símbolo 3 instancia 10008" x="261" y="0" width="109" height="130" frameX="-5" frameY="-39" frameWidth="136" frameHeight="148" rotated="true" />
+	<SubTexture name="Símbolo 3 instancia 10009" x="261" y="0" width="109" height="130" frameX="-5" frameY="-39" frameWidth="136" frameHeight="148" rotated="true" />
+	<SubTexture name="Símbolo 3 instancia 10010" x="0" y="123" width="131" height="106" frameX="-4" frameY="-35" frameWidth="136" frameHeight="148"/>
+	<SubTexture name="Símbolo 3 instancia 10011" x="0" y="123" width="131" height="106" frameX="-4" frameY="-35" frameWidth="136" frameHeight="148"/>
+</TextureAtlas>

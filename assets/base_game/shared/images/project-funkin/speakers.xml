@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="speakers.png">
+	<SubTexture name="backspeakers0000" x="0" y="0" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0001" x="0" y="0" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0002" x="1863" y="0" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0003" x="1863" y="0" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0004" x="1863" y="0" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0005" x="3726" y="0" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0006" x="5589" y="0" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0007" x="0" y="1155" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0008" x="1863" y="1155" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0009" x="1863" y="1155" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0010" x="3726" y="1155" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0011" x="3726" y="1155" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0012" x="5589" y="1155" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+	<SubTexture name="backspeakers0013" x="5589" y="1155" width="1861" height="1153" frameX="0" frameY="0" frameWidth="1861" frameHeight="1154"/>
+</TextureAtlas>

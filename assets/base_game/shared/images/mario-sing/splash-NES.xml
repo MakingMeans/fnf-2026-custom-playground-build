@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="splash-NES.png">
+	<SubTexture name="splash00000" x="0" y="0" width="23" height="22"/>
+	<SubTexture name="splash00001" x="0" y="22" width="23" height="22"/>
+	<SubTexture name="splash00002" x="0" y="44" width="23" height="22"/>
+	<SubTexture name="splash00003" x="0" y="66" width="23" height="22"/>
+	<SubTexture name="splash10000" x="23" y="0" width="23" height="22"/>
+	<SubTexture name="splash10001" x="23" y="22" width="23" height="22"/>
+	<SubTexture name="splash10002" x="23" y="44" width="23" height="22"/>
+	<SubTexture name="splash10003" x="23" y="66" width="23" height="22"/>
+	<SubTexture name="splash20000" x="46" y="0" width="23" height="22"/>
+	<SubTexture name="splash20001" x="46" y="22" width="23" height="22"/>
+	<SubTexture name="splash20002" x="46" y="44" width="23" height="22"/>
+	<SubTexture name="splash20003" x="46" y="66" width="23" height="22"/>
+	<SubTexture name="splash30000" x="69" y="0" width="23" height="22"/>
+	<SubTexture name="splash30001" x="69" y="22" width="23" height="22"/>
+	<SubTexture name="splash30002" x="69" y="44" width="23" height="22"/>
+	<SubTexture name="splash30003" x="69" y="66" width="23" height="22"/>
+</TextureAtlas>

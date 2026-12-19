@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				-20.56,
+				-52.0
+			],
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "CIRNO_LEFT"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-71.56,
+				-102.0
+			],
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "CIRNO_DOWN"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-47.56,
+				27.0
+			],
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "CIRNO_UP"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-71.56,
+				-71.0
+			],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "CIRNO_RIGHT"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-71.56,
+				-72.0
+			],
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "CIRNO_IDLE"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/cirno-funky/cirno-bus",
+	"position": [
+		-460,
+		-320
+	],
+	"healthicon": "cirno",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		195,
+		215
+	],
+	"camera_position": [
+		190,
+		320
+	],
+	"sing_duration": 6.1,
+	"scale": 0.625,
+	"vocals_file": ""
+}

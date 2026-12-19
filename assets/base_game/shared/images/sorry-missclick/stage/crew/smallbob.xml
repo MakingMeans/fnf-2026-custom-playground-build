@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Funkin Packer v0.1.3 https://neeeoo.github.io/funkin-packer/
+-->
+<TextureAtlas imagePath="smallbob.png" width="994" height="619">
+	<SubTexture name="nose0000" x="165" y="1" width="157" height="142" frameX="-27" frameY="-42" frameWidth="359" frameHeight="194"/>
+	<SubTexture name="nose0001" x="323" y="1" width="157" height="142" frameX="-27" frameY="-42" frameWidth="359" frameHeight="194"/>
+	<SubTexture name="nose0002" x="481" y="1" width="157" height="142" frameX="-27" frameY="-42" frameWidth="359" frameHeight="194"/>
+	<SubTexture name="nose0003" x="639" y="1" width="168" height="142" frameX="-27" frameY="-42" frameWidth="359" frameHeight="194"/>
+	<SubTexture name="nose0004" x="808" y="1" width="185" height="142" frameX="-27" frameY="-42" frameWidth="359" frameHeight="194"/>
+	<SubTexture name="nose0005" x="1" y="144" width="212" height="142" frameX="-27" frameY="-42" frameWidth="359" frameHeight="194"/>
+	<SubTexture name="nose0006" x="214" y="144" width="239" height="142" frameX="-27" frameY="-42" frameWidth="359" frameHeight="194"/>
+	<SubTexture name="nose0007" x="454" y="144" width="276" height="142" frameX="-27" frameY="-42" frameWidth="359" frameHeight="194"/>
+	<SubTexture name="nose0008" x="1" y="287" width="303" height="143" frameX="-27" frameY="-41" frameWidth="359" frameHeight="194"/>
+	<SubTexture name="nose0009" x="305" y="287" width="306" height="144" frameX="-27" frameY="-40" frameWidth="359" frameHeight="194"/>
+	<SubTexture name="walk0000" x="731" y="144" width="167" height="147" frameX="-23" frameY="-27" frameWidth="220" frameHeight="194"/>
+	<SubTexture name="walk0001" x="1" y="1" width="163" height="139" frameX="-24" frameY="-45" frameWidth="220" frameHeight="194"/>
+	<SubTexture name="what0000" x="801" y="292" width="188" height="265" rotated="true" frameX="-28" frameY="-26" frameWidth="359" frameHeight="232"/>
+	<SubTexture name="what0001" x="272" y="432" width="269" height="186" frameX="-26" frameY="-28" frameWidth="359" frameHeight="232"/>
+	<SubTexture name="what0002" x="1" y="431" width="270" height="183" frameX="-25" frameY="-31" frameWidth="359" frameHeight="232"/>
+	<SubTexture name="sad0000" x="612" y="292" width="188" height="170" rotated="true" frameX="-21" frameY="-30" frameWidth="359" frameHeight="232"/>
+</TextureAtlas>

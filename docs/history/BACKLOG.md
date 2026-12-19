@@ -20,6 +20,10 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
   dura (Golden Land, 140) y la quinta parte al repetirla.
 - **RESET** (18/12/2026): en Controles debe salir vacío (también si antes estaba en R) y poderse poner otra vez.
 - **Sonidos de Touhou 11** (18/12/2026) en la portada, el menú principal, los logros y el Freeplay: que no suenen fuertes.
+- **Intro, portada, menú principal y logros al estilo de Hakurei II** (18/12/2026): vistos en capturas. Mirar a mano:
+  - la intro con sonido: los letreros a máquina (rápidos; palabra por palabra no gustó el 14/12) y el título, que ahora sale en dos segundos;
+  - de la portada al menú y de vuelta (el logo viaja de una a otra) y del menú a los logros, sin fundido;
+  - el ratón en el menú y los logros (pasar por encima, pulsar y la rueda).
 - **Barnacles** (Bikini Horrors, 18/12/2026): probada entera con el bot y con capturas (`SONG_PORTS.md`). Mirar a mano:
   - El **fuego del final** (desde 277,8 s): sale como ruido de píxeles rojos y amarillos sobre la mitad de abajo; viene del
     shader `roaring_flame_cut` del mod tal cual (con `intensitiy` 6 y `zoom` = 1/(ventana/juego)); si en el mod se ve como llamas
@@ -30,6 +34,34 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
     antes); el cambio de estado del paso 3820 pasa por `finishSong` y el final normal de Psych; los vídeos van a 720p.
   - Dificultad puesta en el registro: Fácil (726 notas, 2,7 notas/s, ráfaga 7,8; sin mecánicas); la dificultad 1-10 de
     `tools/song_difficulty.py` le da 3.
+- **Hatsune Miku: Project Funkin y Launch Sequence** (18/12/2026): probadas enteras con el bot y con capturas. Mirar a mano:
+  - Fantasy Girl 01: los cambios de zoom según quién canta (sobre todo en Triple Baka) y saltar la intro manteniendo ESPACIO.
+  - Future Sound: si molesta no ver la barra de vida (en el mod tampoco está) y las flechas a la izquierda.
+  - Launch Sequence: la cámara, que solo la mueven los eventos, y el game over de BK (explosión y «Retry?»), con nuestra música.
+  - Laughing Fit e Ievan Polkka BF Mix, ya en el concierto: si se quedan con el HUD del pack (sin iconos) o mejor con los de
+    Miku y BF.
+- **Miles de Likes, Pop-a-Corn, Sorry Missclick y Flintstone** (Bikini Horrors, 18/12/2026): probadas enteras con el bot y con
+  capturas. Mirar a mano:
+  - Con sonido (se probaron en silencio): los sustos de Miles de Likes y el pitido de poca vida de Flintstone.
+  - Que se lean las notas con el barro (Flintstone) y con las flechas que botan (Sorry Missclick).
+  - El vídeo final de Flintstone, saltándolo con ESPACIO, y el game over de Pop-a-Corn (el mismo vídeo de créditos).
+  - Flintstone, desde los 251 s: el borde derecho del fondo se ve negro al ondular (el shader del mod, sin cambios; debería pasar
+    también allí).
+  - Las seis de Bikini Horrors de antes lanzan los eventos del mismo instante en el orden del chart; Codename, del último al
+    primero. Solo las cuatro nuevas lo imitan (`reverse_ties` en `bikini_horrors.py`): si algo de las viejas se ve distinto al mod,
+    empezar por ahí.
+- **Godspeed, Vanilla Milk y Chocolate Milk** (Vs Sonic.exe, 19/12/2026): probadas enteras con el bot y con capturas. Mirar a mano:
+  - Godspeed: si la vida sin cura se lleva bien, la inclinación de la cámara y el vídeo a los 249 s (también saltándolo).
+  - Las dos de Sunky: cómo se ven en 4:3, los vídeos de la tele con sonido y el game over.
+  - La miniatura de la pausa de Vanilla Milk cambia mientras Sunky da vueltas: es una suposición.
+- **Mario Sing and Game Rythm 9, Abandoned y Unbeatable** (Mario's Madness, 19/12/2026): probadas con el bot y con capturas. Mirar a mano:
+  - Mario Sing: perder y recuperar anillos, y que pulsar en vacío los quite.
+  - Abandoned: si la inundación se aguanta jugando (con las Water Note), el sonido bajo el agua y el game over.
+  - Unbeatable: el tramo en que fallar mata (2:23 a 2:54), los golpes que quitan vida y las notas de GF y Bowser del nivel 3.
+- **Night of Nights (Classic), Perfect Math y la Sakuya nueva** (19/12/2026): probadas enteras con el bot y con capturas. Mirar a mano:
+  - Night of Nights (Classic): si el nombre y el sitio (Extras, o mejor en Touhou Funkin') valen, y cuánto cuesta la vida que quita Sakuya.
+  - Perfect Math: que se distingan las notas de hielo en la tormenta, y el HUD ladeándose en la segunda.
+  - Lunadial, Flowering Night y Night of Nights con la Sakuya de `fnf-2024-copy-paste`: si el tamaño y el sitio convencen.
 - **`partida.bat`** (18/12/2026): probado solo con `-mute` (copia en memoria) y capturas del mapa, nunca sobre `funkin.sol`. Mirar a mano:
   cerrar el juego, poner por ejemplo `mundos = 1, 2` e `interruptores = 1` en `partida.txt`, ejecutar `partida.bat` y abrir el juego: W1 y W2
   superados, las tuberías 1 y 2 de W0 abiertas, solo la carta 8 en el inventario. Después `partida.bat nada` debe dejar el mapa como recién empezado.
@@ -63,8 +95,6 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
     jugando sin bot; el Invert de Flowering Night; la música de la pausa y del game over.
   - Ursed: perder los corazones (medio por fallo, 1 s sin poder perder otro), la muerte de BF y el diario del game over;
     la cámara que asoma según la animación.
-  - Laughing Fit e Ievan Polkka BF Mix: dónde está Miku en el escenario base (ahora `[40, 85]`, en `MIKU_POSITION` de
-    `vocaloid.py`), el HUD del pack y los colores de la barra (el de Miku y el de BF).
   - Doki Doki Takeover Plus (High School Conflict, Your Reality, Poems n' Thorns, Your Demise): tocar una nota markov
     (Your Demise) tiene que matar; la vida por calificación del mod; el tamaño y la posición de las calificaciones pixel
     (son las de Psych); el rótulo y la barra de tiempo; la pausa del mod con su música.
@@ -254,10 +284,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - Del editor, de tandas antiguas: rectángulo de selección, arrastrar grupos, SHIFT en modo L, L como interruptor, ESC
   con cambios sin guardar. Del juego: iris, R dos veces, música.
 
-- Intro, menú principal y logros (14/12/2026): vistos en capturas. Lo que más conviene mirar a mano:
-  - la intro a ritmo con la música: está medida (10 a 25 ms), pero nadie la ha oído;
-  - el ratón en el menú (pasar por encima, pulsar y la rueda), que no se puede probar sin simularlo;
-  - lo que decidí yo: qué visiones salen en cada opción y el orden del menú. La de Mods enseña seis mods inventados, porque no hay ninguno instalado.
+- Menú principal: lo que decidí yo (14/12/2026), qué visiones salen en cada opción y el orden del menú.
 - Cartas, inventario, interruptores, tutorial y EXP (14/12/2026): vistos en capturas y probados con el bot. Lo que más conviene mirar a mano:
   - pulsar un botón con el ratón, equipar la carta y notar su efecto en una canción del mapa; cambiar las teclas en Controles → OVERWORLD;
   - el tutorial, que le saldrá una vez la próxima vez que entre al mapa;
@@ -299,15 +326,16 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Por decidir (él)
 
-- **Qué canción va en cada nodo** (18/12/2026): propuesta en `docs/PROPUESTA_MUNDOS.md` (dificultad 1-10 por mundo, castillos
-  largos, por temática), sin aplicar. Decide también: cartas verde y roja a ±10 %, morada no antes de W9, Joker y naranja;
-  precios de los huecos del inventario por EXP (5.000 y 12.000, ahora que la EXP son segundos); los atajos del grafo que abren
-  W14 pronto; y si las 3 canciones de más (Glitcher 2026 Ver., Kyu-kurarin y Bake no Hana Sekai) se abren con su gemela
-  (`unlocksWith` en `freeplay.json`: anotado, no programado).
+- **Qué canción va en cada nodo**: propuesta rehecha el 19/12/2026 con las 155 (`docs/PROPUESTA_MUNDOS.md`; láminas en
+  `.claude/propuesta-mundos/`, local), sin aplicar. Una canción por nodo (137) y las otras 18 versiones, en Freeplay al superar la
+  suya. Decide también: si esas versiones se venden en la tienda, que W14 pida los tres brazos de W2X, cartas verde y roja a ±10 % y
+  precios de las ranuras (5.000 y 12.000).
+  - Al aplicarla, antes: en `OverworldData.lockedSongs` una canción sin nodo sale siempre abierta y las de los 30 nodos con
+    `unlocked`, también (leído en el código, sin probar); programar `unlocksWith` (`freeplay.json`) y abrir al superar el nivel.
 - **Cuarta tanda** (17/12/2026): eligió 102 canciones y están todas (la última, Crossed Out y Choma, el 18/12/2026 de día);
   mods en `docs/MODS_ORIGEN.md`, orden en `docs/PLAN_CUARTA_TANDA.md`. Falta: las escenas solo de historia (DDTO, Whitty,
   Mid-Fight Masses, Vamp, Touhou Funkin') para cuando cada canción vaya a un mundo, y saber de dónde sale Theorizing V2 (sin
-  localizar). Nada de `ogmod` por ahora.
+  localizar). De `ogmod`, solo Night of Nights y su Sakuya (19/12/2026).
 - Sustituto para `key_door`/`gaster_door` (Mario's Madness no tiene puertas).
 - Salida de W14 (hoy solo se vuelve por donde se entra o por la tubería gris).
 - Cuál de los prototipos de `art/world_prototypes/` se convierte en mundo.

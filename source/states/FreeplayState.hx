@@ -4,6 +4,8 @@ import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
 
+import objects.HakureiBackground;
+import objects.HakureiStyle;
 import objects.MusicPlayer;
 
 import options.GameplayChangersSubstate;
@@ -22,7 +24,6 @@ import flixel.util.FlxStringUtil;
 import openfl.events.KeyboardEvent;
 import openfl.utils.Assets;
 
-import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
 
 import haxe.Json;
 
@@ -42,18 +43,15 @@ import haxe.Json;
  */
 class FreeplayState extends MusicBeatState
 {
-	// los colores del Freeplay de Hakurei II
-	static inline final PINK:FlxColor = 0xFFFF21B3;
-	static inline final LIGHT:FlxColor = 0xFFFFA8DB;
-	static inline final BAR_DARK:FlxColor = 0xFF0A0114;
-	static inline final BAR_DARK2:FlxColor = 0xFF12021F;
-	static inline final LINE:FlxColor = 0xFF82105C;
-	static inline final DIM:FlxColor = 0xFF5E3A55;
-
-	static inline final FONT:String = 'Airnt.otf';
-	/** La de los numeros y los signos que Airnt no tiene (":", "%", "-", "(", "&"...). */
-	static inline final FONT_ALT:String = 'EurostileTBla.ttf';
-	static final AIRNT_MISSING:String = '"$%&()*+,-:;<>@\\^_`{|}~';
+	// los colores y las letras del Freeplay de Hakurei II (HakureiStyle, comunes con el menu principal y los logros)
+	static inline final PINK:FlxColor = HakureiStyle.PINK;
+	static inline final LIGHT:FlxColor = HakureiStyle.LIGHT;
+	static inline final BAR_DARK:FlxColor = HakureiStyle.BAR_DARK;
+	static inline final BAR_DARK2:FlxColor = HakureiStyle.BAR_DARK2;
+	static inline final LINE:FlxColor = HakureiStyle.LINE;
+	static inline final DIM:FlxColor = HakureiStyle.DIM;
+	static inline final FONT:String = HakureiStyle.FONT;
+	static inline final FONT_ALT:String = HakureiStyle.FONT_ALT;
 
 	// los sonidos de los menus de Touhou 11 (tools/ports/touhou_menu_sfx.py) y la salida de Mario's Madness
 	static inline final SFX_MOVE:String = 'touhou/menu_select';
@@ -91,9 +89,7 @@ class FreeplayState extends MusicBeatState
 	var searchFrom:String = 'mods';
 	var cursorTime:Float = 0;
 
-	// fondo y barras
-	var bgShader:ErrorHandledRuntimeShader;
-	var shaderTime:Float = 14;
+	// barras
 	var topTitle:FlxText;
 	var topNote:FlxText;
 	var unlockedCount:FlxText;
@@ -349,44 +345,7 @@ class FreeplayState extends MusicBeatState
 	// ---------------------------------------------------------------- construccion
 
 	function makeBackground()
-	{
-		var bg:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.WHITE);
-		bg.scrollFactor.set();
-		bg.flipY = true;
-		bgShader = loadShader('hakurei-menu');
-		if (bgShader != null)
-		{
-			bg.shader = bgShader;
-			bgShader.setFloat('iTime', shaderTime);
-		}
-		else bg.color = 0xFF2A0520; // sin shaders: el tono del fondo
-		add(bg);
-
-		var dark:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
-		dark.scrollFactor.set();
-		dark.alpha = 0.55;
-		add(dark);
-	}
-
-	/** Un shader de shaders/<nombre>.frag (null si los shaders estan desactivados o no esta el archivo). */
-	static function loadShader(name:String):ErrorHandledRuntimeShader
-	{
-		if (!ClientPrefs.data.shaders) return null;
-		#if sys
-		var path:String = Paths.getSharedPath('shaders/$name.frag');
-		if (!FileSystem.exists(path)) return null;
-		try
-		{
-			return new ErrorHandledRuntimeShader(name, File.getContent(path), null);
-		}
-		catch (e:Dynamic)
-		{
-			return null;
-		}
-		#else
-		return null;
-		#end
-	}
+		add(new HakureiBackground(0.55));
 
 	function makeBars()
 	{
@@ -506,8 +465,8 @@ class FreeplayState extends MusicBeatState
 			var y:Float = ROW_TOP + i * ROW_STEP + 10;
 			var row:SongRow = new SongRow();
 			row.name = makeText(310, y, 0, '', 20, FlxColor.WHITE);
-			row.length = makeText(680, y + 1, 0, '', 18, LIGHT);
-			row.best = makeText(1110, y + 1, 0, '', 18, LIGHT);
+			row.length = HakureiStyle.plain(680, y + 1, 0, '', 18, LIGHT); // los numeros, en Eurostile: los de Airnt se leen peor
+			row.best = HakureiStyle.plain(1110, y + 1, 0, '', 18, LIGHT);
 			songUI.add(row.name);
 			songUI.add(row.length);
 			songUI.add(row.best);
@@ -557,7 +516,7 @@ class FreeplayState extends MusicBeatState
 			label.alignment = CENTER;
 			detLabels.push(label);
 			songUI.add(label);
-			var value:FlxText = makeText(20, 0, 230, '', 20, FlxColor.WHITE);
+			var value:FlxText = i < 2 ? HakureiStyle.plain(20, 0, 230, '', 20, FlxColor.WHITE) : makeText(20, 0, 230, '', 20, FlxColor.WHITE);
 			value.alignment = CENTER;
 			detValues.push(value);
 			songUI.add(value);
@@ -576,33 +535,11 @@ class FreeplayState extends MusicBeatState
 		songUI.add(detNote);
 	}
 
-	function makeText(x:Float, y:Float, width:Float, text:String, size:Int, color:FlxColor):FlxText
-	{
-		var t:FlxText = new FlxText(x, y, width, '', size);
-		t.setFormat(Paths.font(FONT), size, color, LEFT);
-		t.scrollFactor.set();
-		t.antialiasing = ClientPrefs.data.antialiasing;
-		setText(t, text);
-		return t;
-	}
+	inline function makeText(x:Float, y:Float, width:Float, text:String, size:Int, color:FlxColor):FlxText
+		return HakureiStyle.text(x, y, width, text, size, color);
 
-	/** Pone el texto con la letra de Airnt o, si lleva algun signo que Airnt no tiene, con la otra. */
-	static function setText(t:FlxText, text:String)
-	{
-		if (text == null) text = '';
-		if (t.text == text) return; // sin cambios: no rehace la imagen del texto
-		var font:String = FONT;
-		for (i in 0...text.length)
-		{
-			if (text.charCodeAt(i) > 126 || AIRNT_MISSING.indexOf(text.charAt(i)) > -1)
-			{
-				font = FONT_ALT;
-				break;
-			}
-		}
-		t.font = Paths.font(font);
-		t.text = text;
-	}
+	static inline function setText(t:FlxText, text:String)
+		HakureiStyle.setText(t, text);
 
 	function groupCover(group:FreeplayGroup):FlxGraphic
 	{
@@ -712,8 +649,7 @@ class FreeplayState extends MusicBeatState
 
 	function setBottom(markup:String)
 	{
-		setText(bottomText, markup.replace('#', ''));
-		bottomText.applyMarkup(markup, [new FlxTextFormatMarkerPair(new FlxTextFormat(PINK), '#')]);
+		HakureiStyle.setMarkup(bottomText, markup);
 	}
 
 	function updateModTexts()
@@ -775,9 +711,6 @@ class FreeplayState extends MusicBeatState
 	override function update(elapsed:Float)
 	{
 		if (WeekData.weeksList.length < 1) return;
-
-		shaderTime += elapsed;
-		if (bgShader != null) bgShader.setFloat('iTime', shaderTime);
 
 		if (starting) // eligiendo cancion: solo se ve el efecto de salida
 		{
@@ -1026,15 +959,15 @@ class FreeplayState extends MusicBeatState
 			if (!shown) continue;
 			if (song.locked)
 			{
-				setText(row.name, '? ? ?');
+				fitRow(row, i, '? ? ?');
 				row.name.color = DIM;
 				row.length.visible = row.best.visible = false;
 				continue;
 			}
-			setText(row.name, fitText(row.name, song.songName.toUpperCase(), 350));
+			fitRow(row, i, song.songName.toUpperCase());
 			row.name.color = index == curSelected ? PINK : FlxColor.WHITE;
-			setText(row.length, formatLength(song.length));
-			setText(row.best, bestText(song, index == curSelected ? curDifficulty : -1));
+			row.length.text = formatLength(song.length);
+			row.best.text = bestText(song, index == curSelected ? curDifficulty : -1);
 			for (s => star in row.stars)
 			{
 				var on:Bool = s < song.difficulty;
@@ -1070,16 +1003,12 @@ class FreeplayState extends MusicBeatState
 		detTitle.visible = detFromLabel.visible = detFrom.visible = detCover.visible = detCoverFrame.visible = shown;
 		if (!shown) return;
 
-		var y:Float = 106;
-		setText(detTitle, song.locked ? '? ? ?' : song.songName.toUpperCase());
+		// huecos fijos, de dos lineas para el titulo y el mod: la portada y lo demas estan siempre en el mismo sitio
 		detTitle.color = song.locked ? DIM : PINK;
-		detTitle.y = y;
-		y += detTitle.height + 6;
-		detFromLabel.y = y;
-		y += 20;
-		setText(detFrom, song.modName);
-		detFrom.y = y;
-		y += detFrom.height + 8;
+		HakureiStyle.fitBox(detTitle, song.locked ? '? ? ?' : song.songName.toUpperCase(), 24, 100, 58);
+		detFromLabel.y = 162;
+		HakureiStyle.fitBox(detFrom, song.modName, 20, 182, 46);
+		var y:Float = 236;
 
 		var cover:FlxGraphic = songCover(song, group);
 		if (cover != null) detCover.loadGraphic(cover);
@@ -1104,7 +1033,8 @@ class FreeplayState extends MusicBeatState
 			var l:FlxText = detLabels[slot];
 			var v:FlxText = detValues[slot];
 			setText(l, label);
-			setText(v, value);
+			if (slot < 2) v.text = value;
+			else setText(v, value);
 			l.y = y;
 			v.y = y + 18;
 			l.visible = v.visible = true;
@@ -1141,7 +1071,9 @@ class FreeplayState extends MusicBeatState
 			for (c in 0...Std.int(Math.min(song.mechanics.length, chipTexts.length)))
 			{
 				var text:FlxText = chipTexts[c];
+				text.size = 13;
 				setText(text, Std.string(song.mechanics[c]));
+				while (text.width + 12 > 226 && text.size > 9) text.size--;
 				var w:Int = Std.int(text.width + 12);
 				var box:FlxSprite = chipBoxes[c];
 				box.makeGraphic(w, 20, 0xCC12021F, true);
@@ -1177,19 +1109,14 @@ class FreeplayState extends MusicBeatState
 		return CoolUtil.floorDecimal(rating, 2) + '%  ' + letter;
 	}
 
-	/** Recorta un nombre que no cabe en la columna (con "..."). */
-	static function fitText(t:FlxText, text:String, width:Float):String
+	/** El nombre en su fila, centrado en alto; si no cabe, encoge la letra en vez de cortarse. */
+	static function fitRow(row:SongRow, index:Int, name:String)
 	{
-		setText(t, text);
-		if (t.width <= width) return text;
-		var cut:String = text;
-		while (cut.length > 1)
-		{
-			cut = cut.substr(0, cut.length - 1);
-			setText(t, cut.rtrim() + '...');
-			if (t.width <= width) break;
-		}
-		return cut.rtrim() + '...';
+		var t:FlxText = row.name;
+		if (t.size != 20) t.size = 20;
+		setText(t, name);
+		while (t.width > 355 && t.size > 11) t.size--;
+		t.y = ROW_TOP + index * ROW_STEP + 10 + (20 - t.size) / 2;
 	}
 
 	// ---------------------------------------------------------------- escuchar y jugar

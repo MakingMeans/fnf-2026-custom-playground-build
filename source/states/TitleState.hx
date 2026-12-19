@@ -2,27 +2,30 @@ package states;
 
 import flixel.input.keyboard.FlxKey;
 import flixel.input.gamepad.FlxGamepad;
-import flixel.text.FlxText.FlxTextAlign;
-import objects.NightScene;
-import objects.NightText;
+import flixel.text.FlxText;
+import backend.MenuBeat;
+import objects.HakureiBackground;
+import objects.HakureiStyle;
 import states.StoryMenuState;
 import states.MainMenuState;
 
-/** Un letrero de la intro: dos lineas. */
-private typedef Card =
+/** Una linea de un letrero de la intro: se escribe a maquina desde su golpe. */
+private typedef Line =
 {
-	small:String,
-	big:String,
-	?shift:Float // desplazado del centro: los ultimos dejan sitio a la luna
+	text:FlxText,
+	full:String,
+	first:Float, // el golpe que abre su letrero
+	at:Float // el golpe en el que empieza ella
 }
 
 /**
- * Intro y portada, al estilo de las de Touhou (14/12/2026). La intro dura 24,5 s y va contada en golpes de freakyMenu (ver NightScene.BEAT):
- * un letrero por frase de la musica mientras la camara cae desde lo mas alto del cielo, cada vez mas rapido, y sale la luna. Frena justo
- * cuando entra la melodia (19,87 s), y entonces caen los cuatro kanjis del titulo, uno por golpe. La primera vez se ve entera; una vez
- * vista (`introSeen` en la partida), ENTER la salta.
+ * Intro y portada, al estilo de las de Hakurei II (18/12/2026; la noche de Touhou del 14/12 quedo atras). La intro dura 21,8 s y va contada
+ * en golpes de freakyMenu (ver MenuBeat): un letrero a maquina por frase de la musica, sobre negro, mientras el fondo va asomando. Cuando
+ * entra la melodia (19,87 s) caen los cuatro kanjis del titulo, dos por golpe; un compas despues, destello: el logo entra desde la izquierda
+ * y los kanjis se recogen debajo. Todo el titulo sale en dos segundos (a el, en cuatro y medio, se le hacia lento). La primera vez se ve entera; una vez vista (`introSeen` en la partida), ENTER la salta.
  *
- * Todo lo que se ve sale de un solo reloj (`show(t)`), asi que saltarla es ponerlo al final. Viniendo del menu no hay intro.
+ * Todo lo que se ve sale de un solo reloj (`show(t)`), asi que saltarla es ponerlo al final. Viniendo del menu no hay intro. Al menu se pasa (y
+ * se vuelve) sin fundido: el fondo es el mismo y el logo viaja de una pantalla a la otra. Spec: docs/specs/title-and-menu.md.
  */
 class TitleState extends MusicBeatState
 {
@@ -36,31 +39,36 @@ class TitleState extends MusicBeatState
 	/** Pruebas (-title -intro-at <s>): la intro empieza en ese segundo. */
 	public static var startAt:Float = 0;
 
-	/** Uno por frase de la musica: la primera linea al abrirla y la segunda en el primer cambio de acorde, un compas despues. */
-	static final CARDS:Array<Card> = [
-		{small: "Friday Night Funkin'", big: "by the Funkin' Crew"},
-		{small: 'Music from the Touhou Project', big: 'by ZUN'},
-		{small: 'They say that on Friday nights', big: 'the moon comes down to listen', shift: -260},
-		{small: 'And whoever holds the microphone', big: 'must sing until it goes down', shift: -305}
+	/** Uno por frase de la musica: la primera linea al abrirla y la segunda, en rosa, en el primer cambio de acorde, un compas despues. */
+	static final CARDS:Array<Array<String>> = [
+		["Friday Night Funkin'", "by the Funkin' Crew"],
+		['Music from the Touhou Project', 'by ZUN'],
+		['They say that on Friday nights', 'the moon comes down to listen'],
+		['And whoever holds the microphone', 'must sing until it goes down']
 	];
-	/** La melodia entra al abrir la quinta frase: cae el primer kanji, y los otros detras, uno por golpe. */
-	static inline var REVEAL:Float = 4 * NightScene.PHRASE + 1;
-	/** El titulo va a media frase, la fecha un compas despues y "Press Enter" al abrir la sexta. */
-	static inline var LOGO:Float = REVEAL + 6;
-	static inline var YEAR:Float = LOGO + 3;
-	static inline var END:Float = REVEAL + NightScene.PHRASE;
-	static inline var LOGO_X:Float = 266;
-	static inline var YEAR_X:Float = 314;
+	/** Letras por golpe: una cada 0,03 s, como el aviso de Hakurei II. */
+	static inline var TYPING:Float = MenuBeat.BEAT / 30;
+	/** La melodia entra al abrir la quinta frase: cae el primer kanji, y los otros detras, cada medio golpe. */
+	static inline var REVEAL:Float = 4 * MenuBeat.PHRASE + 1;
+	static inline var KANJI_STEP:Float = 0.5;
+	/** El titulo va en el siguiente cambio de acorde, un compas despues; la fecha, medio golpe detras, y "Press Enter", dos. */
+	static inline var LOGO:Float = REVEAL + 3;
+	static inline var YEAR:Float = LOGO + 0.5;
+	static inline var END:Float = LOGO + 2;
+	/** Lo oscuro que esta el fondo desde cada golpe: negro al empezar y, al final, como en el menu. */
+	static final SHADES:Array<Array<Float>> = [[13, 0.85], [25, 0.6], [37, 0.35], [REVEAL, 0.2]];
+	/** Donde queda el logo: de aqui se lo lleva el menu a su esquina. */
+	public static inline var LOGO_X:Float = 343;
+	public static inline var LOGO_Y:Float = 250;
+	/** Lo que encogen los kanjis al recogerse debajo del logo. */
+	static inline var KANJI_SMALL:Float = 0.32;
 
-	var scene:NightScene;
-	var black:FlxSprite;
-	var star:FlxSprite;
-	var cards:Array<Array<NightText>> = [];
+	var background:HakureiBackground;
+	var lines:Array<Line> = [];
 	var kanji:Array<FlxSprite> = [];
-	var logo:FlxSprite;
-	var year:FlxSprite;
-	var press:NightText;
-	var skipHint:NightText;
+	var logo:Array<FlxText> = [];
+	var press:FlxText;
+	var skipHint:FlxText;
 
 	var time:Float = 0; // golpe de la intro
 	var anchor:Float = 0; // ms que hay del reloj del sistema a la posicion de la musica
@@ -73,9 +81,9 @@ class TitleState extends MusicBeatState
 
 	override public function create():Void
 	{
-		Paths.clearStoredMemory();
+		if (!initialized) Paths.clearStoredMemory(); // volviendo del menu, no: se notaria el corte
 		super.create();
-		Paths.clearUnusedMemory();
+		if (!initialized) Paths.clearUnusedMemory();
 
 		if (!initialized)
 		{
@@ -97,22 +105,17 @@ class TitleState extends MusicBeatState
 		persistentUpdate = persistentDraw = true;
 		Conductor.bpm = 154;
 
-		add(scene = new NightScene(false));
-		add(star = image('star', 0, 0));
-		star.angle = -24;
-
+		add(background = new HakureiBackground(0.2, true));
 		for (i in 0...4)
 		{
-			kanji.push(image('kanji$i', 96, 18 + i * 146));
-			add(kanji[i]);
+			var spr:FlxSprite = new FlxSprite().loadGraphic(Paths.image('nightmenu/kanji$i'));
+			spr.antialiasing = ClientPrefs.data.antialiasing;
+			kanji.push(spr);
+			add(spr);
 		}
-		add(logo = image('logo', LOGO_X, 372));
-		add(year = image('year', YEAR_X, 428));
-		add(press = new NightText(290, 556, 'Press Enter', 30, NightText.BOLD));
-
-		add(black = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK));
-		black.scale.set(FlxG.width, FlxG.height);
-		black.updateHitbox();
+		for (text in logo = HakureiStyle.logo()) add(text);
+		add(press = HakureiStyle.text(0, 596, FlxG.width, 'Press Enter', 24, HakureiStyle.LIGHT));
+		press.alignment = CENTER;
 
 		if (initialized)
 		{
@@ -125,96 +128,77 @@ class TitleState extends MusicBeatState
 			initialized = true;
 			playing = true;
 			canSkip = FlxG.save.data.introSeen == true;
-			for (card in CARDS)
-			{
-				var small:NightText = new NightText(0, 306, card.small, 27, NightText.ITALIC, 0xFFFFD6E4, NightText.SHADE, 2, FlxG.width, CENTER);
-				var big:NightText = new NightText(0, 346, card.big, 46, NightText.BOLD_ITALIC, FlxColor.WHITE, 0xFF7A1E58, 2, FlxG.width, CENTER);
-				if (card.shift != null) small.x = big.x = card.shift;
-				add(small);
-				add(big);
-				cards.push([small, big]);
-			}
+			for (i => card in CARDS)
+				for (n => full in card)
+				{
+					var text:FlxText = HakureiStyle.text(0, 300 + n * 46, 0, full, 34, n == 0 ? FlxColor.WHITE : HakureiStyle.PINK);
+					text.x = (FlxG.width - text.width) / 2; // quieto en su sitio final: las letras salen de izquierda a derecha
+					var first:Float = i * MenuBeat.PHRASE + 1;
+					lines.push({text: text, full: full, first: first, at: first + n * 3});
+					add(text);
+				}
 			if (canSkip)
 			{
-				add(skipHint = new NightText(0, FlxG.height - 44, 'Enter to skip', 19, NightText.ITALIC, 0xFFCDB9E2, NightText.SHADE, 1, FlxG.width - 26, RIGHT));
+				add(skipHint = HakureiStyle.text(0, FlxG.height - 30, FlxG.width - 22, '', 15, HakureiStyle.LIGHT));
+				skipHint.alignment = RIGHT;
+				HakureiStyle.setMarkup(skipHint, '#enter# skip');
 				skipHint.alpha = 0;
 			}
 			// desde el principio, con todo cargado y a su volumen: los primeros golpes ya cuentan
 			FlxG.sound.playMusic(Paths.music('freakyMenu'), 0.7);
 			if (startAt > 0) FlxG.sound.music.time = startAt * 1000;
-			time = NightScene.beatAt(startAt * 1000);
+			time = MenuBeat.at(startAt * 1000);
 			show(time);
 		}
-	}
-
-	function image(name:String, x:Float, y:Float):FlxSprite
-	{
-		var spr:FlxSprite = new FlxSprite(x, y).loadGraphic(Paths.image('nightmenu/$name'));
-		spr.antialiasing = ClientPrefs.data.antialiasing;
-		spr.moves = false;
-		return spr;
 	}
 
 	/** Avance de 0 a 1 entre dos golpes. */
 	inline static function part(t:Float, from:Float, to:Float):Float
 		return FlxMath.bound((t - from) / (to - from), 0, 1);
 
-	/** La caida de la camara: acelera sin parar y frena en el ultimo tramo, para tocar suelo justo al final. */
-	static function plunge(k:Float):Float
-	{
-		final brake:Float = 0.88; // donde empieza a frenar; las dos mitades se juntan a la misma velocidad
-		final speed:Float = 1 / (brake * brake + brake * (1 - brake));
-		return k < brake ? speed * k * k : 1 - speed * brake / (1 - brake) * (1 - k) * (1 - k);
-	}
-
 	/** Pone todo como va en el golpe `t` de la intro (END o mas = la portada ya montada). */
 	function show(t:Float)
 	{
-		black.alpha = 1 - FlxEase.sineInOut(part(t, 0, 10));
-		black.visible = black.alpha > 0;
-		scene.falling = 0.15 + 0.85 * part(t, 15, REVEAL);
-		scene.descent = plunge(part(t, 0, REVEAL));
-		scene.moonrise = FlxEase.sineInOut(part(t, 19, REVEAL + 3));
-		scene.bloom = FlxEase.quartOut(part(t, REVEAL, REVEAL + 6));
-		scene.magic = part(t, REVEAL + 3, LOGO);
+		var shade:Float = 1;
+		for (step in SHADES) shade = FlxMath.lerp(shade, step[1], FlxEase.sineInOut(part(t, step[0], step[0] == REVEAL ? END : step[0] + 5)));
+		background.put(shade);
 
-		// una estrella fugaz en la segunda frase, con el nombre de ZUN
-		var fall:Float = part(t, 16, 18.4);
-		star.visible = fall > 0 && fall < 1;
-		star.setPosition(900 - 620 * fall, 40 + 276 * fall);
-		star.alpha = Math.sin(fall * Math.PI) * 0.9;
+		for (line in lines)
+		{
+			var count:Int = Std.int(FlxMath.bound((t - line.at) * TYPING + 1, 0, line.full.length));
+			line.text.visible = t >= line.at && t < line.first + 11.8;
+			if (!line.text.visible) continue;
+			HakureiStyle.setText(line.text, line.full.substr(0, count));
+			line.text.alpha = 1 - FlxEase.sineInOut(part(t, line.first + 10.4, line.first + 11.8));
+		}
 
-		for (i => card in cards)
-			for (n => line in card)
-			{
-				var first:Float = i * NightScene.PHRASE + 1, at:Float = first + n * 3;
-				var a:Float = FlxEase.sineInOut(part(t, at - 0.6, at + 1)) * (1 - FlxEase.sineInOut(part(t, first + 10.4, first + 11.8)));
-				line.visible = a > 0;
-				line.alpha = a;
-				line.y = (n == 0 ? 306 : 346) + (1 - part(t, first, first + 11.8)) * 9 - 4;
-			}
-
-		// los kanjis caen acelerando y tocan justo en su golpe
+		// los kanjis caen acelerando y tocan justo en su golpe; con el logo, se recogen debajo
+		var small:Float = FlxEase.expoOut(part(t, LOGO, LOGO + 1.8));
 		for (i => spr in kanji)
 		{
-			var hit:Float = REVEAL + i;
-			var k:Float = part(t, hit - 0.6, hit);
+			var hit:Float = REVEAL + i * KANJI_STEP;
+			var k:Float = part(t, hit - 0.5, hit);
 			spr.visible = k > 0;
 			spr.alpha = Math.min(1, k * 1.6);
 			var size:Float = k < 1 ? 1.9 - 0.95 * FlxEase.quadIn(k) : 1 - 0.05 * (1 - FlxEase.quadOut(part(t, hit, hit + 1)));
+			size = FlxMath.lerp(size, KANJI_SMALL, small);
 			spr.scale.set(size, size);
+			spr.setPosition(FlxMath.lerp(310 + i * 220, LOGO_X + 32 + i * 78, small) - spr.frameWidth / 2, FlxMath.lerp(320, LOGO_Y + 142, small) - spr.frameHeight / 2);
 		}
-		var l:Float = part(t, LOGO, LOGO + 3), y:Float = part(t, YEAR, YEAR + 3);
-		logo.alpha = Math.min(1, l * 3);
-		logo.x = LOGO_X + 46 * (1 - FlxEase.quartOut(l));
-		year.alpha = Math.min(1, y * 3);
-		year.x = YEAR_X + 46 * (1 - FlxEase.quartOut(y));
+
+		// el logo entra desde muy a la izquierda y se pasa un poco, como en Hakurei II
+		for (i => text in logo)
+		{
+			var from:Float = i == 0 ? LOGO : YEAR;
+			text.visible = t >= from;
+			text.setPosition(FlxMath.lerp(-1000, LOGO_X, FlxEase.backOut(part(t, from, from + 1.4))), LOGO_Y + i * HakureiStyle.LOGO_STEP);
+		}
 		press.visible = t >= END;
 	}
 
 	override function update(elapsed:Float)
 	{
-		if (scene == null)
+		if (background == null)
 		{
 			super.update(elapsed);
 			return;
@@ -233,10 +217,10 @@ class TitleState extends MusicBeatState
 			if (entering < 1)
 			{
 				entering = Math.min(1, entering + elapsed * 2.2);
-				slide(FlxEase.quartOut(entering));
+				for (spr in kanji) spr.alpha = FlxEase.quartOut(entering);
 			}
 			blink += elapsed;
-			press.alpha = entering * (0.62 + 0.38 * Math.cos(blink * 3.1));
+			press.alpha = entering * (0.6 + 0.4 * Math.cos(blink * 3.1));
 			if (accept) confirm();
 		}
 		else updateLeaving(elapsed);
@@ -254,28 +238,21 @@ class TitleState extends MusicBeatState
 		{
 			var now:Float = openfl.Lib.getTimer(), lead:Float = music.time - now;
 			anchor = Math.abs(lead - anchor) > 60 ? lead : anchor + (lead - anchor) * Math.min(1, elapsed * 4);
-			time = Math.max(last, NightScene.beatAt(now + anchor));
+			time = Math.max(last, MenuBeat.at(now + anchor));
 		}
-		else time += elapsed * 1000 / NightScene.BEAT;
+		else time += elapsed * 1000 / MenuBeat.BEAT;
 		if (skipHint != null) skipHint.alpha = 0.75 * part(time, 3, 7) * (1 - part(time, REVEAL - 1, REVEAL));
 
 		if (accept && canSkip)
 		{
 			time = END;
-			flash(0.8, 1.2);
-			NightScene.gust = 0.7;
+			flash(0.8, 1);
 		}
 		else
 		{
-			for (i in 0...4)
-				if (crossed(last, REVEAL + i))
-				{
-					// destellan el primero y el ultimo: entre medias no da tiempo a que se apague
-					if (i == 0) flash(0.6, 0.9);
-					else if (i == 3) flash(0.35, 0.7);
-					NightScene.gust = Math.max(NightScene.gust, i == 0 ? 1 : 0.6);
-				}
-			if (crossed(last, LOGO)) NightScene.gust = Math.max(NightScene.gust, 0.7);
+			// destellan el primer kanji (entre medias no da tiempo a que se apague) y, mas fuerte, el logo
+			if (crossed(last, REVEAL)) flash(0.6, 0.9);
+			if (crossed(last, LOGO)) flash(0.85, 0.8);
 		}
 		show(time);
 
@@ -304,36 +281,24 @@ class TitleState extends MusicBeatState
 	function confirm()
 	{
 		leaving = 0;
-		press.alpha = 1;
-		flash(0.5, 0.9);
-		NightScene.gust = 1.3;
 		FlxG.sound.play(Paths.sound('touhou/menu_ok'), 0.7);
 	}
 
+	/** "Press Enter" parpadea, los kanjis se van y, con el logo quieto en su sitio, sigue el menu: se lo lleva a su esquina. */
 	function updateLeaving(elapsed:Float)
 	{
 		leaving += elapsed;
-		press.visible = leaving < 0.55 && (!ClientPrefs.data.flashing || Std.int(leaving / 0.06) % 2 == 0);
-		slide(1 - FlxEase.cubeIn(FlxMath.bound((leaving - 0.45) / 0.45, 0, 1)));
-		if (leaving < 0.95 || gone) return;
+		press.alpha = 1;
+		press.visible = leaving < 0.45 && (!ClientPrefs.data.flashing || Std.int(leaving / 0.06) % 2 == 0);
+		for (i => spr in kanji) spr.alpha = 1 - FlxEase.cubeIn(FlxMath.bound((leaving - 0.12 - i * 0.04) / 0.22, 0, 1));
+		if (leaving < 0.5 || gone) return;
 
 		gone = true;
 		closedState = true;
+		// sin fundido: mismo fondo
 		FlxTransitionableState.skipNextTransIn = true;
 		FlxTransitionableState.skipNextTransOut = true;
+		MainMenuState.fromTitle = true;
 		MusicBeatState.switchState(new MainMenuState());
-	}
-
-	/** El titulo entra y sale por la izquierda: 0 = fuera, 1 = en su sitio. */
-	function slide(k:Float)
-	{
-		for (i => spr in kanji)
-		{
-			spr.x = 96 - (70 + i * 22) * (1 - k);
-			spr.alpha = k;
-		}
-		logo.x = LOGO_X - 110 * (1 - k);
-		year.x = YEAR_X - 150 * (1 - k);
-		logo.alpha = year.alpha = k;
 	}
 }

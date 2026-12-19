@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Funkin Packer v0.1.3 https://neeeoo.github.io/funkin-packer/
+-->
+<TextureAtlas imagePath="holabob.png" width="1317" height="1339">
+	<SubTexture name="fall0000" x="1174" y="782" width="133" height="423" rotated="true" frameX="-53" frameY="-160" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="fall0001" x="1174" y="375" width="140" height="406" rotated="true" frameX="-62" frameY="-153" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="fall0002" x="680" y="1129" width="399" height="141" frameX="-65" frameY="-152" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="fall0003" x="1" y="1196" width="395" height="142" frameX="-67" frameY="-151" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="run0000" x="459" y="1" width="255" height="448" rotated="true" frameX="-32" frameY="-84" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="run0001" x="1" y="1" width="457" height="252" frameX="-28" frameY="-87" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="run0002" x="453" y="450" width="468" height="229" frameX="-21" frameY="-110" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="run0003" x="1" y="254" width="447" height="256" frameX="-31" frameY="-83" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="run0004" x="1" y="511" width="451" height="252" frameX="-30" frameY="-87" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="run0005" x="453" y="450" width="468" height="229" frameX="-21" frameY="-110" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="trip0000" x="453" y="680" width="428" height="247" frameX="-41" frameY="-80" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="trip0001" x="680" y="941" width="397" height="187" frameX="-56" frameY="-102" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="trip0002" x="1158" y="1" width="158" height="373" rotated="true" frameX="-64" frameY="-144" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="trip0003" x="922" y="269" width="235" height="345" rotated="true" frameX="-81" frameY="-66" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="trip0004" x="715" y="1" width="378" height="267" frameX="-60" frameY="-39" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="trip0005" x="1" y="764" width="375" height="236" frameX="-66" frameY="-61" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="trip0006" x="1" y="1001" width="327" height="194" frameX="-89" frameY="-74" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="trip0007" x="882" y="680" width="291" height="260" frameX="-112" frameY="-91" frameWidth="510" frameHeight="398"/>
+	<SubTexture name="trip0008" x="377" y="928" width="302" height="248" frameX="-98" frameY="-79" frameWidth="510" frameHeight="398"/>
+</TextureAtlas>

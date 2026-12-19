@@ -903,12 +903,13 @@ y scripts de cada canción, en `data/<canción>/`).
     las 6 AM, que ya no lo tapa.
   - Probadas enteras en botplay sin errores: Terminated 63 FPS el peor segundo (al empezar) / 481 MB; Bite 139 / 682 MB.
 
-### Bikini Horrors (Powerscaling, Paracetamol, Rempalago, Trick or Trouble, SteamUnlocked, Barnacles)
+### Bikini Horrors (Powerscaling, Paracetamol, Rempalago, Trick or Trouble, SteamUnlocked, Barnacles, Miles de Likes, Pop-a-Corn, Sorry Missclick, Flintstone)
 
 `python -I tools/ports/bikini_horrors.py [--only=a,b] [--register]` (mod de Codename Engine en `sponge/mods/bikini-horrors`).
 Semana `fp_bikini_horrors`. Base común `BikiniStage.hx` (hereda de `CodenameStage`) para todas las canciones del mod; cada
 escenario es una clase propia: `PowerscalingStage` (`bikini-bob-cave`), `ParacetamolStage` (`bikini-paracetamol`),
-`RempalagoStage` (`bikini-karate`), `TrickOrTroubleStage` (`bikini-tot`), `SteamUnlockedStage` (`bikini-basement`) y `BarnaclesStage` (`bikini-gacha`). Configuración de cada canción en `data/<canción>/bikini.json` (la escribe el script).
+`RempalagoStage` (`bikini-karate`), `TrickOrTroubleStage` (`bikini-tot`), `SteamUnlockedStage` (`bikini-basement`), `BarnaclesStage` (`bikini-gacha`), `MilesDeLikesStage` (`bikini-bite`),
+`PopACornStage` (`bikini-circus`), `SorryMissclickStage` (`bikini-missclick`) y `FlintstoneStage` (`bikini-flintstone`). Configuración de cada canción en `data/<canción>/bikini.json` (la escribe el script).
 - **Lo común del mod** (`BikiniStage`): HUD (`objects/BikiniHUD.hx`: textos "Score/Misses/Accuracy" con KrabbyPatty, letra
   de nota coloreada y calificaciones con la animación del mod, sin las de Psych), pausa propia (`substates/BikiniPauseSubState.hx`:
   Bob en el sillón, la libreta con la descripción de la canción que se escribe palabra a palabra y su música), game over con
@@ -995,11 +996,58 @@ escenario es una clase propia: `PowerscalingStage` (`bikini-bob-cave`), `Paracet
   no crece. Game over: el vídeo de créditos (`credits`, como Paracetamol). Título de ventana "DO NOT OPEN!!!!!!!!!!".
   Diferencias a propósito: el vídeo del final se puede saltar y la puntuación se guarda después del vídeo (en el mod, en el
   paso 3816, antes). Sin mecánicas de juego.
+- **Las cuatro del 18/12/2026 por la noche** (Miles de Likes, Pop-a-Corn, Sorry Missclick y Flintstone) estrenan en el script
+  opciones que las de antes no llevan (así no cambian):
+  - `reverse_ties`: los eventos del mismo instante, del último al primero del chart, que es como los lanza Codename (ordena de
+    mayor a menor tiempo sin mover los iguales y los saca por el final con `pop()`). Se nota en Flintstone (a los 21,9 s el
+    chart pone la saturación a 1 y a 0,1 a la vez) y en las letras de Sorry Missclick. Las canciones viejas siguen con el
+    orden del chart y "Change Character" delante.
+  - `start_pose`: el personaje del principio también va a su `<char name>` del XML (antes, solo tras un "Change Character").
+  - `posed` en `extra_lines`: cada personaje de una strumline extra va a su pose, el que entra lo hace con su propio alfa (el
+    evento del mod cambia de instancia, no copia el alfa) y las strumlines sin notas también bailan; las notas cortan sus
+    animaciones especiales salvo las LOCK (`ExtraSingers.isLocked`).
+  - `note_skin`: piel propia de las flechas (Flintstone).
+- **Miles de Likes** (`bikini-bite`, `MilesDeLikesStage`): Jose Juan grabándose en un FNAF contra Bobby, Bobnie, Piss Bobby y
+  Gary (cuatro strumlines con las flechas ocultas). Cámara fija; el jugador va solo, en el centro y con las flechas a 1,2 de
+  separación. Sin barra de vida, iconos ni textos (la vida cuenta igual): en su lugar, la barra de YouTube (cámara propia por
+  encima del HUD) con el tiempo de la canción. Puertas que bajan en 4 pasos, monitor de las cámaras, "josejuanlike" en el HUD,
+  susto de Bobby (`bobscare`) en 34 pasos sueltos, los de Piss Bobby y Gary y el "win" del final. Ocho atlas de 8192 o 4096 px
+  reducidos a lo que se ve a zoom 0,56. Game over: `CALLATEMIERDA`. La descripción de la pausa y el título de la ventana, en
+  español como en el mod.
+- **Pop-a-Corn** (`bikini-circus`, `PopACornStage`): Popbob contra Pomni en el circo digital; entre los pasos 800 y 1474, la
+  escena de Banshi (siete capas "luther"). Cainephanes (strumline sin notas, solo "Play Animation") baja en el 664 y flota;
+  Cathy canta al 70 % al final; Kevin, Temubob, Bobdoll y Bashiro entran por pasos. Shaders: `crt` en el juego y el HUD
+  (`bikini-crt.frag`, con `iView` como `bikini-splitScreen.frag`: si no, el televisor se descolocaba con la cámara inclinada) y
+  `glitching` en las ocho capas del circo y Cainephanes (pasos 1888-2319, fuerza al azar cada 0,1 s; por eso esas capas van
+  reducidas pero sin recortar: el shader las corta en franjas de la imagen entera). Reloj con la fecha y la hora de verdad del
+  ordenador, como el mod (que tenía una opción de privacidad para poner una fija). Game over: `credits`.
+- **Sorry Missclick** (`bikini-missclick`, `SorryMissclickStage`): Among Bob contra Among Boy, con Among Girl de GF de Psych.
+  La tripulación con sus recorridos (`missclick.hx`; el capitán, con la segunda de sus dos definiciones, que es la que
+  valía), reunión con chat entre los pasos 976 y 1406 (sin HUD; el vaso de Bob sube con cada nota a la izquierda), vuelta de 360°
+  de la cámara en el 1252, sabotaje (rojo en MULTIPLY cada 16 pasos) y DEFEAT. Al azar, Smallbob y Holabob o Josuke y el demonio
+  (pruebas: `-missclick hola` o `-missclick demon`). `notechart.hx`: las flechas del jugador al 75 % del ancho y cada 116 px;
+  desde el 1406 botan cada 4 pasos y en los 1766-1774 pasan al centro mientras las del rival se van (con la carta morada,
+  quietas). Las notas largas, opacas como en el mod, y 8 notas `InvisNote` del rival que no se ven. Tres vídeos
+  (`brovoteoutskull`, `amongusviralscene`, `stabkiller`). Game over normal del mod.
+- **Flintstone** (`bikini-flintstone`, `FlintstoneStage`): pixel art a zoom 2 sin suavizar ni reducir. Patchy contra SpongeBob
+  (0), Gargar y Burbuja (3) y el Holandés (5); la tele (2) cae del cielo en el paso 1217, se vuelve DVD en el 1372 y canta las
+  255 notas `dvdSings` del jugador. Piel `bikini/notes/flintstone` a escala 2, cada 110 px desde x 32, dentro de un marco con la
+  barra de vida (relleno recortado de 0,5 % en 0,5 %); la barra y los iconos normales no se ven. El decorado va en `bgCam`, una
+  cámara debajo de `camGame` (transparente), para ondularlo en verde con `holandesShader` (paso 3344); `greenPixel` ("modo Game
+  Boy", HScript Call) va en las tres cámaras. Barro (`createMud`, tres veces: manchas en el HUD al 0,9 que tapan media pantalla, 5 s enteras y
+  4 s escurriéndose). El pitido de poca vida (`Voicesbeep.ogg`) va como
+  `Voices-Opponent.ogg` y suena al 0,7 por debajo de media vida. En el paso 4520 el mod cambia a `AfterFlintstoneState` (el
+  vídeo "ME VOY"): aquí `endCutscene`, como Barnacles.
 - Barnacles probada entera en botplay sin errores (18/12/2026): 144 FPS de media, peor segundo 96 FPS (en la carga), pico de
   memoria 733 MB en uso (1.144 MB privados); con el final (`-start 296`: vídeo al azar y vuelta a Freeplay) 849 MB; muerte en
   el segundo 60 con el vídeo de créditos y reintento; downscroll bien; 22 capturas de ventana mirando cada fase (intro,
   gacha, biblioteca, fondo vacío, blanco y negro, crashout, fuego del final).
-- Probadas enteras en botplay sin errores (peor segundo: Powerscaling 62 FPS, Paracetamol 74 y SteamUnlocked 56, en la
+- Esas cuatro, probadas enteras en botplay sin errores ni fallos (18/12/2026), a 144 FPS de media. Pico en uso (privados) y
+  peor segundo: Miles de Likes 659 MB (1.010) y 139 FPS; Pop-a-Corn 625 (1.166) y 89, en la carga; Sorry Missclick 904 (1.519)
+  y 83 (en la primera pasada, un bajón suelto a 32 en el 138 que no se repitió); Flintstone 821 (1.015) y 119. Unas 175 capturas de ventana mirando cada fase, las dos ramas de Sorry Missclick, la carta
+  morada, downscroll, el game over en vídeo con reintento, la pausa y el vídeo final. Con `-start` por en medio, Sorry Missclick y
+  Flintstone pueden enseñar cosas de antes fuera de sitio (los pasos saltados corren de golpe): mirarlas desde el principio.
+- Las cinco primeras, probadas enteras en botplay sin errores (peor segundo: Powerscaling 62 FPS, Paracetamol 74 y SteamUnlocked 56, en la
   carga; Rempalago 111, sin fallos en los carriles 4 y 5; Trick or Trouble 101), pausa y game over con reintentar. Pico de
   memoria en uso: Paracetamol 948 MB (antes 2,2 GB: lleva también `lazy_chars`), Trick or Trouble 903 MB y SteamUnlocked
   1.444 MB. Título de ventana "postroff" en Rempalago.
@@ -1255,25 +1303,22 @@ mod Bake no Hana (ya venía a 720p), Bad Apple y PoPiPo (el original no existe e
   par que antes. Probado: Ievan Polkka hasta 2:01 (411 MB, 138 FPS); Mesmerizer con game over a los 30 s y reintentar
   (364 MB), sin personaje a la vista.
 
-### Laughing Fit e Ievan Polkka BF Mix (pack Vocaloid, noche del 18/12/2026)
+### Laughing Fit e Ievan Polkka BF Mix (pack Vocaloid, noche del 18/12/2026; escenario nuevo, 18/12/2026)
 
-Las dos del pack sin vídeo. Las hace el mismo `vocaloid.py` (`MIKU_SONGS`) y van en la semana `fp_vocaloid`, donde las
-pone el mod: Laughing Fit tras World Is Mine e Ievan Polkka BF Mix tras Monitoring Best Friend Remix.
+Las dos del pack sin vídeo, y las únicas que usaban el escenario de serie (comprobado en todos los charts). Las hace el
+mismo `vocaloid.py` (`MIKU_SONGS`) y van en la semana `fp_vocaloid`; en Freeplay, en **Extras** (decisión suya, 18/12/2026).
 - El pack las pone en los escenarios `mainStage` y `mainStageErect` de V-Slice con un personaje "miku" que no trae.
-  **Decisión suya** (18/12/2026, viendo la Miku de *Hatsune Miku: Project Funkin*): la Miku normal **M1KU** en las dos, en
-  el escenario base del juego (`stage`). Personaje `vocaloid-miku`: el `M1KU.json` del mod con sus cinco animaciones de
-  cantar y el idle (sin "scream" ni "cmon_bby", que estos charts no usan), atlas recortado sin pérdida de 8192x2500 a
-  1934x4130 (de 78 a 30 MB de gráfica), en `characters/vocaloid/miku`, en `[40, 85]` (donde pisa Daddy Dearest) y con
-  su icono `icon-M1KU`.
-- Escenario `vocaloid-miku`: copia de `stage.json`; la clase `VocaloidMikuStage` hereda de `StageWeek1` sin cambios y
-  pone el HUD del pack (`VocaloidHUD`: midscroll, flechas M1KU, barra sin iconos). La puntuación se ve (en las de vídeo
-  la oculta el script del mod; estas no lo llevan). Barra con el color de Miku (#00FFF7) y el de BF (#31B0D1).
-- Charts del pack tal cual (formato Psych 1.0) con `needsVoices: false` (piden voces que no vienen) y BF, Miku y GF.
+  **Decisión suya** (18/12/2026): el concierto de *Hatsune Miku: Project Funkin* con su Miku y su BF (`pf-miku`, `pf-bf`,
+  de `project_funkin.py`, que va antes que `vocaloid.py`). Primero se puso la Miku sola en el escenario de serie; ese
+  personaje (`vocaloid-miku`), su atlas y su icono ya no existen.
+- Escenario `vocaloid-miku`: copia de `pf-concert.json`; `VocaloidMikuStage` hereda de `ConcertStage` (fondo, altavoces,
+  público y luz, con el filtro de color y las franjas negras del mod) y le pone el HUD del pack (`VocaloidHUD`: midscroll,
+  flechas M1KU, barra sin iconos), que es lo que él eligió el 17/12 para todo el pack. La puntuación se ve (en las de
+  vídeo la oculta el script del mod; estas no lo llevan). Game over, el de `pf-bf`.
+- Charts del pack tal cual (formato Psych 1.0) con `needsVoices: false` (piden voces que no vienen).
   En Ievan Polkka BF Mix canta solo BF (el chart no trae notas del rival).
-- Pruebas (bot, `-mute`): las dos enteras, 144 FPS; Laughing Fit 533 MB en uso, Ievan Polkka BF Mix 522 MB. Capturas:
-  Miku canta y vuelve al idle, el HUD y los colores bien.
-- Con abajo (18/12, `-Downscroll`, una captura): Laughing Fit a 40 s (la barra de Miku arriba), bien; sin errores.
-- Muerte en Laughing Fit a 30 s: el game over de Psych y reintentar bien (522 MB).
+- Pruebas (bot, `-mute`): las dos enteras, 144 FPS; Laughing Fit 407 MB en uso, Ievan Polkka BF Mix 464 MB (solo baja de
+  60 FPS un segundo de la cuenta atrás, al cargar). Capturas: Miku y BF cantan y vuelven al idle, el HUD y los colores bien.
 
 ### OEEA (Vs OEEA Cat, 17/12/2026)
 
@@ -1712,8 +1757,9 @@ Nights y Scarlet. Escenario `touhou-mansion` (la `mansion` del mod), **`TouhouSt
 - **Escenario**, entero en el JSON (`objects` de Psych 1.0, como `mansion.lua`): la mansión, detrás los tres que bailan
   (Patchouli, Koakuma y Meiling, a escala 0,25-0,3 y scroll 0,95) y delante la barandilla y Cirno. Los tres de detrás
   se reducen a lo que se ven (de 8192x4096 a ~800x350: de 320 a 3 MB); la mansión, a 0,78.
-- **Personajes**: Sakuya y Flandre recortadas sin pérdida y reducidas a 0,65 (zoom 0,6 del escenario), con los offsets
-  corregidos: de 192 a 49 MB. **BF es el del juego**: el `modifiedBF` del mod es el mismo dibujo (diferencia media < 1/255
+- **Personajes**: Flandre recortada sin pérdida y reducida a 0,65 (zoom 0,6 del escenario), con los offsets corregidos.
+  **Sakuya, desde el 19/12/2026, es la de FNF 2024 Copy-Paste** (decisión suya; `copy_paste.write_sakuya`): a su escala (1,2) mide
+  800 px, por 796 de la del mod, y va con los pies y el centro en el mismo sitio. Cambian también su icono y el color de la barra. **BF es el del juego**: el `modifiedBF` del mod es el mismo dibujo (diferencia media < 1/255
   por píxel) con las animaciones de muerte dentro. GF, la de siempre.
 - **Notas del mod** (con sus texturas, sin el color RGB de Psych 1.0 porque ya vienen pintadas):
   - **Knife**: fallarla quita 0,85 y BF se duele; acertarla da +0,16 y 100 puntos, y BF esquiva.
@@ -2012,6 +2058,8 @@ público de Team TBD, Apache 2.0). Escenario `be-markov` (su `markov`), stageUI 
   ninguno por debajo de 60) y sin saltos de cámara. Muerte y reintentar, 671 MB. Capturas del armario, la sala, los ojos,
   la GF de Markov, la estática y el poema.
 - Con abajo (18/12, `-Downscroll`, una captura): Markov a 40 s, bien; sin errores. Pausa a 60 s bien (680 MB).
+- **Chispazos** (19/12): en su `.json` las segundas variantes llevaban el número de las primeras, y la mitad de las veces el
+  chispazo se quedaba quieto en la pantalla. Corregido aquí y en las tres de Pibby (`noteData` de 4 a 7).
 
 ### Suffering Siblings (Pibby: Apocalypse, carpeta de mod de Psych 0.7, noche del 18/12/2026)
 
@@ -2146,6 +2194,110 @@ escondidas y la ventana que se mueve) estaba apagada por defecto y no se copia (
   fondos, koopas, disparadores, notas pixel y game over iguales; el repositorio público, leído). Menor: el game over no
   repite la frase de la vez anterior (el mod la elige al azar cada vez).
 
+### MARIO SING AND GAME RYTHM 9, Abandoned y Unbeatable (Mario's Madness V2, 19/12/2026)
+
+`python tools/ports/mario_madness_extra.py --only=mario-sing-and-game-rythm-9` (y `--only=abandoned`, `--only=unbeatable`;
+usan `tools/ports/mario_madness.py` y su `port_chart`, que ahora también junta los eventos de un `events_file` aparte).
+Las tres van a `fp_mario_madness`. La lógica está en el `PlayState.hx` público del mod (Psych 0.4.2) y en el `script.lua`
+de cada canción; el repositorio se leyó, no se ejecutó nada. Sin mapa (solo Freeplay), sin cuenta atrás y sin tocar
+la ventana, como el resto de las de Mario's Madness. Créditos del mod: ver cada canción.
+
+**MARIO SING AND GAME RYTHM 9** (3:20, escenario `somari`, `SomariStage.hx` + `SomariGameOver`). Música de TaeSkull; arte
+de GP, chart de Thales, código de Dewott.
+- **Vista**: el mod encogía la ventana a 800x600 y la escalaba x1,8 con las cámaras corridas: se veía un recuadro de 4:3
+  del centro. Aquí la ventana no cambia: las cuatro cámaras se escalan (`VIEW_SCALE`) y se corren para que ese recuadro
+  ocupe 960x720 del centro, con una cámara de dos franjas negras a los lados (barras de pantalla ancha). Las coordenadas
+  del mod no cambian. La primera flecha del rival sale medio cortada por la izquierda: con esas cuentas, en el mod también.
+- **Escenario**: cielo de estrellas que se desliza, edificios y fondo fijos a la cámara, plataforma y focos
+  ("Triggers Universal": full, left, right, double, none). Flechas NES y "Ring Note" (flecha de anillo).
+- **Vida por anillos** (en vez de barra, tiempo e iconos): cada anillo acertado suma, un fallo quita la mitad (todos si
+  hay 5 o menos), un fallo sin anillos mata, y tras un golpe BF parpadea 3 s sin poder recibir otro; una tecla pulsada
+  en vacío quita todos (sin ghost tapping). Cartas (`CardLife`): la verde da un anillo más de cada 20, la roja conserva el 5 % de lo perdido y la que salva la vida
+  perdona el golpe mortal. Marcador de 6 cifras abajo a la izquierda y de anillos abajo a la derecha (con downscroll, arriba); las
+  calificaciones son un sprite de 24x8 sobre BF y puntúan más (sick 800, good 400, bad 110, shit 100).
+- **Rótulo**: el título NES ("Show Song"). **Botplay**: el logo de Luigi de NES, subiendo y bajando en onda, en vez del texto.
+- **Game over** (`SomariGameOver`): el del mod, sin pantalla propia: suena "ringout", BF y la GF dan un salto y caen
+  fuera de la pantalla con el escenario quieto, y a 1,5 s se reinicia sola, sin menú ni música.
+- **Memoria**: 423 MB en uso (422 privados) entera con el bot; 435 MB tras morir y reintentar. 144 FPS.
+- Pruebas (19/12): entera con el bot y 12 capturas (1,5, 5, 9, 20, 60, 116, 132, 144, 147, 181, 186 y 197 s: vista 4:3,
+  título, anillos 00 a 18, 1UP, focos y cambios de luz), muerte (captura a 0,5, 3 y 8 s y reintento), downscroll (20, 60
+  y 132 s) y pausa a 30 s (la de Mario's Madness con su `desc.txt`), sin errores en consola.
+- **Diferencias a propósito**: ventana intacta (franjas negras en vez de encoger la ventana); sin cuenta atrás; menú de
+  pausa normal en vez de uno propio.
+
+**Abandoned** (3:39, escenario `wetworld`, `WetWorldStage.hx` + `WetWorldGameOver`, shaders `OldTVShader`,
+`BrightnessContrastShader`). Música de TheWAHBox ft. FriedFrick; sprites de NateTDOM y Marco Antonio, fondos de NateTDOM
+y VanScotch, chart de Lemon aid, código de Dewott y NateTDOM. Basada en SM64: Classified (Greenio).
+- **Personajes**: `abandoned-bf` y `abandoned-luigi`; a los 106,7 s (disparador 10) pasan a `abandoned-bf3d` y
+  `abandoned-luigi3d` con `LazyCharacters` (se cargan antes en otro hilo y no hay tirón). La GF no se crea (el mod la
+  tenía invisible).
+- **Escenario**: el patio de un castillo en 2D (tres capas) que a los 106,7 s pasa a 3D (otras tres); en el turno de BF
+  se ve la capa de delante y BF; en el de Luigi se funden (0,13 s, `sectionHit` del mod). Luigi flota (disparador 17).
+- **Intro** (camEst, hasta los 11,7 s): negro, el televisor rojo "IT'S ALL OVER" con estática que se acerca (zoom 0,5 a 1)
+  y el HUD oculto hasta los 12,8 s. **La primera vez** de cada partida va antes el vídeo `abandoncut` (19,1 s; la cuenta
+  empieza a los 18,4 s), saltable manteniendo Esquivar (`HoldToSkip`).
+- **Inundación** (disparadores 0, 1 y 2; 38-52, 64-78, 119-127, 129-145 y 158-183 s): el agua (camEst) sube 90 px/s y,
+  por encima de y = 660, quita vida (misma fórmula del mod, por la carta roja `healthLoss`); la música baja y entra
+  `instALT` (la pista ahogada). Cada Water Note acertada la baja 60 px (`waterswitch`). Es la mecánica de la canción:
+  hay que acertar las Water Note (flecha con gota, `waterMario_NOTE_assets`).
+- **Colores y shaders**: BrightnessContrast siempre en la cámara del juego (los disparadores 5 y 6 la oscurecen y suben el
+  contraste); con shaders activados, VCRMario85 + OldTV + VCRBorder en las tres cámaras (el orden del mod). Luigi se ríe
+  (9), parpadeos rojos (15 y 16, solo con luces intermitentes), niebla, aviso (7 y 8) y, en los pulsos 228 a 248, el vídeo
+  `luigifuckingdies` encima, multiplicado.
+- **Game over** (`WetWorldGameOver`): el de Greenio: BF no sale; un Mario sin rostro crece despacio durante 35 s con
+  "greenioover" y a 1 s da el susto y reinicia solo (ENTER reintenta antes), con el brillo a 1.
+- **OldTVShader**: copia del mod con el ruido cambiado (el mod usaba un hash de enteros sin signo, `uvec3` y `>>`, que el
+  GLSL 1.10 de OpenFL en Windows no tiene; aquí un hash de flotantes sobre las mismas celdas) y el desenfoque con
+  constantes. **Ojo: el GLSL no admite acentos, ni en los comentarios**: con una "á" el shader no compilaba y las tres
+  cámaras salían negras (sin ningún mensaje en consola); está avisado en su cabecera.
+- **Memoria**: 772-982 MB en uso (1,5-1,7 GB privados) según la prueba, de los atlas 3D; 144 FPS, sin saltos de cámara.
+- Pruebas (19/12): con shaders, capturas a 2, 10, 14, 20, 39, 45, 52, 77, 104, 107, 119, 128, 146 y 157 s (intro, título,
+  2D, agua, cambio a 3D con los iconos, Luigi), 135-165 s con las Water Note acertadas, final desde el 183 (fundido a
+  negro, 186-218 s), muerte (capturas a 1, 5, 15 y 30 s), downscroll (108 y 120 s), sin errores en consola.
+- **La vida, como en el mod** (`PlayState.useModHealth`, también en Unbeatable y en Night of Nights (Classic)): 0,023 por
+  acierto, 0,0475 por fallo, y cada trozo de nota larga también cura. En Psych 1.0 las largas no curan, y con eso la inundación mataba a los 141 s aunque se acertara
+  todo (el bot moría ahí). Con la regla del mod se supera hasta con un 90 % de aciertos (simulado con el chart); el bot la acaba.
+- **Diferencias a propósito**: el vídeo de entrada solo se ve la primera vez; la GF no se crea; el 3D con
+  `LazyCharacters` (el mod lo cargaba en el momento); el contraste va siempre (el mod lo quitaba sin shaders);
+  los parpadeos rojos solo con "Flashing lights".
+
+**Unbeatable** (10:36, escenario `nesbeat`, `NesBeatBase.hx` + `NesBeatStage.hx` + `objects/NesBeatParts.hx`). Es "You
+Cannot Beat Us": cuatro niveles con un rival y un fondo distinto cada uno. Música de RedTV53 (con Ironik, scrumbo_,
+theWAHbox y FriedFrick en cada nivel); sprites de Marco Antonio, fondos de Dewott y GP, chart de Decoy y Lemon aid,
+código de todos los programadores del mod. Se usa `unbeatable.json` (el `-oldchart` no).
+- **Personajes**: `unbeatable-bf`, `unbeatable-sys` (Mr. SYS, `mrSYS`), `unbeatable-sys-wb` (blanco y negro),
+  `unbeatable-hunter` (Duck Hunt), `unbeatable-koopa` (Bowser) y la GF y Bowser de fondo como sprites sueltos (`starmanGF`,
+  `funnylayer0`). Se cargan **todos al empezar** (el mod los cargaba al vuelo y daba tirones): atlas reempaquetados
+  (`repack_atlases`, el de BF de 8192x8192 a 5547x4935).
+- **Niveles** ("Triggers Unbeatable", `unbeatable()`; 'Triggers Universal' del chart va al mismo `switch`; el rótulo
+  "Unbeatable (Level N)" marca cada uno): 1, barras de colores y Mr. SYS (hasta los 175 s); 2, Duck Hunt (desde los 175 s;
+  patos, mira, disparos); 3, Bowser en su castillo con la barra de fuego (desde los 333 s); 4, mezcla de los tres con
+  "hardstyle" y las cabezas laterales (desde los 497 s). Los cambios de turno parpadean la estática; en el turno de BF se
+  ven BF y su GF, en el del rival solo él.
+- **"ycbu text"**: las palabras de "you cannot beat us" a pantalla completa, con su propio estilo por nivel.
+- **Notas**: 'Yoshi Note' (invisible; solo canta Bowser de fondo), 'AS Bud Note' (Bowser + GF + rival), 'GF Duet' (la GF
+  canta con quien toca), 'GF Sing' (nativa), 'Alt Animation' y 'Hey!'. Todas son del rival salvo las dos últimas.
+- **Del 142,7 al 173,6 s fallar una nota mata** (disparadores 9 y 10; el HUD se funde): vale con el bot y se perdona con la
+  carta que salva la vida (`cardSavesLife`). Hay que mirarlo a mano.
+- **Filtros** (con shaders): VCRMario85 + borde VCR en las tres cámaras y `AngelShader` (la descomposición) en la del
+  juego y camEst solo mientras dura (con los golpes y glitches, se apaga sola).
+- **Barra de fuego** (`NesBeatFireBar`): gira 90° en cada vuelta de su animación y quema la vida por tramos
+  (`BURN`, escalado por `healthLoss`); tres iconos (Mr. SYS, el cazador, Bowser) en la barra (`NesBeatIcons`).
+- **Memoria**: 808 MB en uso entera con el bot (1,35 GB privados; picos de 1,04-1,2 GB tras morir y reintentar o al
+  saltar con `-start`); el contador del juego marca 350-440 MB. 144 FPS de media sin ningún segundo por debajo de 60
+  después de la carga (los 29-63 FPS que se ven en algunas capturas son de la propia captura de ventana). Repetida entera con la
+  vida del mod y el combo que ya no se acumula: 869 MB, peor segundo 127 FPS.
+- Pruebas (19/12): entera con el bot (10:36) y **47 capturas** (3, 11,5, 14, 17,5, 30, 100, 143, 150, 160, 174, 177,5, 181,
+  190, 222, 245, 275, 298,5, 300,5, 327, 329, 335, 347, 380, 402, 450, 460,5, 462, 470, 489, 491, 493,5, 495,5, 497, 499, 522,
+  546, 570, 593, 599, 605, 610, 618, 621, 624, 626, 628 y 631 s: los cuatro niveles, la mira, el "YOU CANNOT BEAT US", los
+  glitches y el final blanco), muerte a 30 s (la calavera de BF y "RETRY") con reintento, downscroll (178-190 y 335-360 s),
+  y desde el 141 sin bot (muere en la parte de no fallar), sin errores en consola.
+- **Diferencias a propósito**: el evento 8 (el final falso con `YCBUEndingShader`) no está en el chart y no se porta;
+  personajes precargados (sin carga durante la canción); sin cuenta atrás; la ventana no cambia de título; los
+  fogonazos blancos solo con "Flashing lights" activado.
+- **A mano**: el tramo de no fallar (142,7-173,6 s) y que las notas de BF y la GF y las de Bowser coincidan en el
+  nivel 3; el sonido de los glitches; el game over con música (el bot siempre va en silencio).
+
 ### Vs Sonic.exe: Triple Trouble
 
 `python -I tools/ports/sonic_exe_extras.py --only=triple-trouble` (carpeta STORY MODE de dentro del exe). Escenario
@@ -2191,6 +2343,70 @@ escondidas y la ventana que se mueve) estaba apagada por defecto y no se copia (
   idénticos; fondos, fases, anillos, notas Ring/Static/Phantom, sombreadores, barra y game over, contra los scripts del
   exe). Dudosos: la primera vez, hasta 1,6 s, la cámara del mod quizá empieza en el centro (su `cutscene.lua` acaba en
   890, 900 y `cameraSettings.json` trae `MiddleCamera`); con `cameracenter false` quizá vuelve al zoom 0,6.
+
+### Vs Sonic.exe: Godspeed, Vanilla Milk y Chocolate Milk (19/12/2026)
+
+`python -I tools/ports/sonic_exe_extras.py --only=godspeed,vanilla-milk,chocolate-milk` (carpetas EXE y SUNKY de dentro del exe;
+la fuente `voidspeak.ttf` no está en el exe: se lee de la carpeta del mod). Semana `fp_sonic_exe`. Los tres escenarios
+heredan de `SonicStage` y se registran en `PlayState` (`god`, `sunky`, `sunkeh`). Los charts van sin los extras `gameOver*` del
+mod (usa el BF muerto de siempre y su propio script de game over, que va en Haxe).
+
+**Godspeed** (6:04, escenario `god`, **`GodspeedStage`**; 2.597 notas, 1.221 del jugador; créditos del mod: música Sanko y Kiv.FLP).
+- **Fondo**: eclipse y montañas con `FlxBackdrop` (cielo, tres montañas, degradado, fuegos, tótems, árboles y tres suelos que
+  corren a distinta velocidad); BF y GF vuelan en la moto y el rival y Metal flotan en seno. Eventos del mod: `fireappear`,
+  `godBye`, `godAPPEAR`, `cinematic`/`cinematicend` (el fondo se para y los personajes pasan corriendo), `goacceleration`,
+  `bright zoom` (resplandor que se apaga en un pulso), `exeSpeak`/`exeSpeakShort` (texto rojo en la fuente voidspeak),
+  `cinematica` (el vídeo `good speed.mp4`, mudo, a los 249,5 s; 720p), `cpuAssist` (el bot toca solo un rato) y `camSnapToTarget`.
+- **Barra de vida propia** (`healthBar.hx`): empieza llena (2) y nunca sube: no se cura con las notas, los fallos quitan
+  x0,7 de lo normal (más con la carta roja; unos 28 fallos de margen en toda la canción) y baja sola 0,0015 por segundo; cadena, colores y marcas como el mod. Tentáculos y viñeta negra en el borde que se cierran con la vida baja,
+  y GOD se acerca. `healthDamage` en 0.
+- **Shaders**: resplandor y aberración cromática en el juego, resplandor en el HUD, ondas de calor desde `fireappear` y sombra
+  proyectada en rival y BF. Cámara que se ladea 3° cuando enfoca a GOD (`DADAngle` del `cameraSettings.json` del mod) y HUD que se mece.
+  Las notas del rival van entre 1,2 y 2 veces más rápidas (las sueltas).
+- **Game over** (`GodspeedGameOver`): sin sonido, BF oculto y una pantalla negra con la cara de GOD que se acerca y aparece en 5 s;
+  a los 10 s, grito y su animación; al acabar, el mod cerraba el juego (`System.exit`) y aquí vuelve al menú. Reintentar
+  silencia todo.
+- Diferencias: el vídeo se puede saltear manteniendo ESPACIO (el mod no dejaba); en el mod el vídeo se creaba en el `create` sin
+  reproducirlo, aquí se abre al llegar al evento (nombre `good-speed.mp4`: con el espacio el cargador no lo encontraba).
+- **Pruebas** (bot, 19/12): entera 144 FPS (peor segundo 59, a los 314 s), pico 860 MB en uso (1.388 privados), sin errores de
+  scripts; 26 capturas (entrada con el título, pantalla negra con el texto en voidspeak a 43 s y a 326 s, tótems, texto de
+  subtítulos, bosque en llamas del final). Vídeo comprobado con capturas a 251-262 s (Metal, BF y GF, el puño, GOD). Muerte a 30 s:
+  cara a los 0,5 s, a pleno a los 6 s, vuelta al menú a los 13 s (pico 1.144 MB en uso, 2.335 privados al volver al Freeplay).
+  Con abajo (`-Downscroll`, desde 90 s): barra y marcador bien (barra arriba), pico 981 MB. Sin probar a mano.
+
+**Vanilla Milk** (3:14, escenario `sunky`, **`VanillaMilkStage`**, base **`SunkyStage`**; 1.084 notas, 528 del jugador; música del mod:
+MeDicenKay, más una lista de bromas).
+- **4:3** (como Fatality): las canciones de Sunky se juegan en 960x720; las cámaras de juego, HUD y otra se reducen a 960x720
+  y van centradas (franjas negras a los lados), todo se coloca en ese espacio (HUD, calificaciones, flechas, flechas del medio
+  con midscroll). Es lo que pide el mod (`isLetterboxedAspectRatio` en `cleanResolution.hx`).
+- **Intro** (primera vez): pantalla negra con el cartel de la canción que rebota (`SonicStartScreen.bounce`) y suena el `flatBONK`
+  al enganchar la cámara; reintentando, sin cuenta atrás.
+- **`SunkyStage`** (común): flechas de Sunky (NOTE_assets propias y chispas `sunky_splash`/`sunky_splashHOLD`, con
+  `SonicSplashStyle.indices`), barra de vida sin marco, seis colores por sección que cambian la barra, el separador y el borde del
+  marcador, BF y Sunky que bailan a izquierda y derecha, altavoces y bola de discoteca cada dos pulsos.
+- **Eventos** (`sunkyEvent`): `graphShit`, `crazy`/`stopcrazy` (sacudida y fondo blanco), `ahh` y `bestday` (vídeos en la tele; el
+  segundo en bucle), `fadeday`/`destroyday`, `gato`, `disk` (el disco gigante, `diskbye`, `diskdestroy`), `sans` (ocho Sans con el
+  filtro blanco y negro), `majin` (Majin canta todas las notas), `jumpscare`, `zoomtotv` (zoom 30 a la tele) y `arin`/`arinbye`
+  (el vídeo del final, en `camOther`, que cubre los 720 de alto).
+- **Game over** (`SunkyGameOver`): BF bailando en medio con la música `sunky/gameOver`; reintentar, destello rojo y `gameOverEnd`.
+  Miniatura de pausa `vanilla-milk-1` (cambia a `-2` mientras dura `crazy`: **suposición**).
+- **Pruebas** (bot, 19/12): entera 144 FPS (peor segundo 71), pico 582 MB en uso (855 privados), sin errores; 24 capturas de todos
+  los eventos (tele, vídeos de `ahh` y `bestday`, disco, Sans, Majin, final con el vídeo de Arin). Muerte a 40 s y reintento bien
+  (pico 546 MB); con abajo (desde 30 s) bien (pico 519 MB). Sin probar a mano.
+
+**Chocolate Milk** (2:40, escenario `sunkeh`, **`ChocolateMilkStage`**, base `SunkyStage`; 665 notas, 286 del jugador; música del mod: Squeak).
+- Discoteca con GF encima del altavoz y la bola que baja al `bolita`; segundos fondos y sus iconos (a escala inversa del zoom),
+  el suelo, la **transición de leche** (`tras`, en `camHUD`) con `transIn` (84,3 s) y `transOut` (86,3 s) que llevan al fondo
+  amarillo con puntos, el vaso y el cuenco; Sunky baila en `camOther` (`sunkympeg`, 21,7 s), pantalla negra con Bob Esponja
+  (`blackscreen` a 129,3 s y `bobrisa`), `back` (vuelta con `Change Character` a `chocolate-milk-sunky`, BF y GF otra vez),
+  foco `spotlight` y `lightspot`, `endsongg`.
+- **Renders**: 22 renders de Sunky que cruzan la pantalla cada sección `% 8 == 1` mientras `canRendersAppear` (el 35 % rectos,
+  el resto en diagonal, `crochet*16/1000` s). Otras versiones de personaje precargadas (`classic`, `special`).
+- Game over: el de Sunky con su BF (prefijo `Dance`). Introducción `intro-chocolate`; miniatura de pausa `chocolate-milk`.
+- **Pruebas** (bot, 19/12): entera 144 FPS (peor segundo 77), pico 666 MB (1.296 privados), sin errores; 24 capturas, incluida
+  la transición y el fondo amarillo, Bob Esponja, los renders y el foco. Muerte y reintento a 30 s bien (pico 954 MB), con abajo
+  (desde 10 s, barra arriba, flechas abajo) bien. Sin probar a mano.
+- **No replicado**: el efecto interno del motor del mod al cerrar la separación de flechas del rival (`closeOpponentStrumGap`).
 
 ### Crossed Out y Choma (Indie Cross: Crossed Out, fork del motor de Indie Cross, 18/12/2026)
 
@@ -2292,3 +2508,116 @@ sus pasos). Semana `fp_crossed_out`, color gris oscuro, icono de Cuphead pesadil
   añadir al final).
 - Supuestos: en el 2304 el BF con guitarra se esconde (el fork solo enseña el normal); sin el aura (`doTheAura`) ni la
   viñeta (`vigShit`), que el modo de cajas no parece usar.
+
+## Canciones sueltas pedidas el 18/12/2026
+
+Miles de Likes, Pop-a-Corn, Sorry Missclick y Flintstone, en la sección de Bikini Horrors. Estas tres, aquí.
+
+### Future Sound y Fantasy Girl 01 (Hatsune Miku: Project Funkin, Psych 0.7.2, 18/12/2026)
+
+`python -I tools/ports/project_funkin.py` (carpeta `hatsune-miku-project-funkin`: las dos únicas canciones del mod). Semana
+`fp_project_funkin`. Los Lua `stages/concert.lua` y `concert2.lua`, pasados a Haxe:
+
+| Clase | Qué hace |
+|---|---|
+| `ProjectFunkinStage` | Lo común: imágenes reducidas (`data/project-funkin/textures.json`), filtro de color (`project-funkin-color.frag`) en el juego y el HUD, franjas negras, degradado (`blend.frag`), destellos y fundido final (eventos `Flash` y `ending`) |
+| `ConcertStage` | El concierto: fondo, altavoces, suelo, público y luz. También para las dos del pack Vocaloid |
+| `FantasyGirlStage` | Fantasy Girl 01 |
+| `FutureSoundStage` | Future Sound |
+
+- **Fantasy Girl 01** (3:22, 560 notas, 200 BPM): empieza y acaba en el concierto, y por el medio pasa por tres canciones de
+  Miku, cada una con su Miku y su fondo: *The World Is Mine* (78,3 s, tras el grito de Miku en el HUD), *Rolling Girl*
+  (107,4 s, con el piano delante) y *Triple Baka* (155,6 s, con Teto y Neru). El público sale con `Crowd-Appears`. Con el evento
+  `camera`, el zoom cambia en medio segundo según quién canta; si se solapan los dos cambios manda el del rival, como en el Lua.
+  Intro en vídeo (24 fps, de 4K a 720p), que se salta manteniendo ESPACIO; en el mod solo sale en modo historia, aquí la primera
+  vez, como en los demás ports.
+- **Future Sound** (3:25, 570 notas, 180 BPM): Miku de espaldas ante el público; canta solo el jugador, sin barra de vida ni iconos
+  y con las flechas a la izquierda (con middlescroll o la carta morada, en el centro). Tres pantallas con Miku entran en el HUD por
+  los lados (19,5 s; de 86 a 100 s; de 128 a 150 s). No trae voces aparte.
+- Flechas y chispazos M1KU: los mismos que ya usaba el pack Vocaloid (`images/vocaloid/`, idénticos).
+
+Diferencias a propósito: el game over de Future Sound usa `pf-miku-fs` (la que canta, que sí tiene animaciones de "Retry");
+el Lua pide `M1KU_TB`, que no las tiene y se quedaba quieta. En Fantasy Girl, `Voices.ogg` (la que carga su motor); las voces
+separadas del mod no suman lo mismo. Fuera: `thx4playingmockup.mp4` (el "gracias por jugar" de su semana) y
+`mikumodcutscene_2.mp4` (la misma intro con otro brillo, que nadie usa). Texturas recortadas y reducidas a lo que se ve.
+
+Pruebas (bot, `-mute`): las dos enteras, 144 FPS de media y sin errores. Fantasy Girl 01, 522 MB en uso y peor segundo a 72 FPS
+(al cambiar de escena); Future Sound, 605 MB y solo baja de 60 en la cuenta atrás. 23 y 12 capturas: todas las escenas, el vídeo,
+los destellos y el final, como en el mod.
+Game over de las dos (el esqueleto de su BF con el puerro; Miku con "Retry") y flechas abajo, bien.
+
+### Launch Sequence (Evil B01-K1LL3R, FPS Plus 1.9, 18/12/2026)
+
+`python -I tools/ports/evil_bk.py`. De las cuatro canciones del mod, la única que pidió (es *Launch Sequence-R*, en Hard). Semana
+`fp_evil_bk`. Escenario `bk-garage`, `LaunchSequenceStage` (`BkGarageSolo.hxc`, `LaunchSequenceRScript.hxc` y el motor, del
+código público de FPS Plus).
+- 1:54, 452 notas, 114 BPM. BK ensaya solo en el garaje del Dr. Einhoff ante un muñeco de BF: es el jugador aunque esté en el sitio
+  del rival, y las flechas van siempre en el centro (`forceCenteredNotes`; la opción de él se restaura al salir).
+- Suelo, techo y paredes en perspectiva: `objects/PerspectiveSkewSprite.hx`, pasado de FPS Plus. Cada borde tiene su scroll (lejos
+  0,8, cerca 1,2) y la imagen se inclina al moverse la cámara; lo apoyado toma el scroll del punto que pisa (`scrollAt`).
+- Cámara de FPS Plus: la mueven solo los eventos del chart (`camFocus`, `camZoom`, con su duración y su curva), se asoma 10 px
+  hacia cada nota y da un golpe de zoom cada 4 pulsos. Al final, el HUD se va a negro (`fadeOutHud`).
+- BK, su muerte y Einhoff son atlas de Animate, colocados como los coloca FPS Plus (los pies centrados en el punto del escenario,
+  con la caja de toda su línea de tiempo: `vslice.animate_info`).
+
+Diferencias a propósito: la música del game over es la nuestra (la suya es de FPS Plus y no viene en la carpeta del mod); sin
+el icono de ganar ("EZ"), que no cabe en los de Psych; fuera BF, el rival y las escenas de su semana, que esta canción no usa.
+
+Pruebas (bot, `-mute`): entera, 144 FPS (peor segundo 140), 326 MB en uso, sin errores. 14 capturas: el garaje, la cámara de cada
+evento y el fundido final. Ojo: en la captura del fundido salen manchas blancas en las paredes; es la captura (píxeles negros
+que guarda transparentes), no el juego.
+Game over, bien (BK explota y queda humeando bajo el "Retry?"): en Psych un atlas de Animate no tiene ancho ni alto, así que la
+cámara se apunta al centro de su caja con `camera_position` (más los 90 px de `deathOffset` del mod). Flechas abajo, bien.
+
+### Night of Nights (Classic) (FNF 2024 Copy-Paste, Psych 0.7.2h, 19/12/2026)
+
+`python -I tools/ports/copy_paste.py` (después de `project_funkin.py`). De la build `fnf-2024-copy-paste` (el antiguo `ogmod`), solo
+esta canción del pack `mods/Miku` y su Sakuya. Semana `fp_copy_paste`. Escenario `wiik4`, **`Wiik4Stage`**. No es la Night of
+Nights de Touhou Funkin' (otra mezcla, otro chart): por eso «(Classic)», que sale de su propio rótulo, «A classic - Night Of Nights».
+- 3:10 (la última nota, a 2:49), 664 notas, 260 BPM. Chart tal cual; los eventos venían dos veces (chart y `events.json`, iguales).
+  `Voices.ogg` dura 0 segundos: sin voces.
+- **Escenario** en el JSON (`objects`): las diez capas, recortadas sin pérdida (de 230 a 75 MB). Las dos rocas sueltas suben y bajan
+  100 px con la canción (`wiik4.lua`).
+- **Vida**: cada nota de Sakuya quita 0,009 con más de 0,1 (`wiik4.lua`) y otros 0,003 con más de 0,4 (`aaa.lua`); no mata
+  sola. Va con la vida por nota del mod (`PlayState.useModHealth`): con la de Psych 1.0, acertando el 95 % se moría a mitad de
+  canción (simulado con el chart).
+- **Eventos**: `Set Cam Zoom` (siempre con el valor 2 vacío: cambia el zoom por defecto), `badapplelol` (fondo blanco y todos en
+  negro) y `Cinematics` (dos barras negras de 120 px, flechas 80 px hacia dentro y fuera barra de vida, iconos, puntos y tiempo). El
+  mod relanza sus tweens en cada fotograma desde donde están, así que se acercan cada vez más despacio: aquí, la misma curva
+  (`1 - exp(-t / velocidad)`); con velocidad 16, las barras tardan veinte segundos en entrar.
+- Rótulo de `INTRO.lua` (entra al empezar y se va a los 5 s; sin el nuestro) y el combo en texto de `combo_counter_v110.lua`.
+- **BF** es el de Project Funkin (el mismo archivo), con los offsets de aquel: el pack lo movía con los del BF normal y al cantar
+  abajo se hundía 40 px. GF y el esqueleto del game over, los del pack.
+- Otra diferencia a propósito: al acabar las siluetas, la barra de vida recupera sus dos colores (en el mod se quedaba blanca entera).
+
+Pruebas (bot, `-mute`): entera, 144 FPS, menos de 440 MB en uso, sin errores. 13 capturas: el rótulo, las siluetas, las barras de cine,
+el HUD que vuelve al final y el combo. Game over (el esqueleto, centrado) y flechas abajo, bien.
+
+### Perfect Math (Cirno's Funky Rappin', Psych 0.6.2 con la lógica en el exe, 19/12/2026)
+
+`python -I tools/ports/cirno_funky.py`. Del mod, la única que pidió, en Hard («lunatic» es el mismo chart a 3,1 y sin barra de vida, y
+«baka» no lleva hielos). Semana `fp_cirno_funky`. Escenario `pmath`, **`PerfectMathStage`**. El mod no trae código: los eventos, las
+capas, las velocidades y las cámaras se leyeron desensamblando su exe, sin ejecutarlo.
+- 2:06, 343 notas (71 de hielo), 175 BPM. Tres fases, por el evento `Cirno Change BG` (valor 2, de 1 a 11):
+  - **Clase** (0 a 11 s): todo negro y sin HUD; Cirno sube desde abajo, se aclara, cae un cartel (camOther) y la cámara se aleja de
+    1,4 a 0,9. BF no está todavía.
+  - **Autobús** (11 y 44 s): zoom 1,5, el fondo corre a 4.500 px/s, y el viento se lleva hacia la izquierda las calificaciones y los
+    números del combo.
+  - **Tormenta** (22 y 99 s): cielo de hielo, rayos a 5.500 px/s, hielo en dos capas (XY) y niebla; Cirno y BF suben y bajan 75 px. En
+    la segunda, el HUD se ladea 5° en cada pulso, a un lado y a otro.
+- `Camera Zoom Freq/Depth`: golpe de zoom cada N pulsos y su fuerza, en lugar del de cada compás (`camZoomingMult` a 0); `Camera
+  Change Zoom`, lo que se suma al zoom de la fase. La cámara se asoma 20 px hacia la flecha del que canta.
+- **Notas de hielo** (Hurt Note con su dibujo): tocarlas es un fallo y −0,3 (−0,1 las largas), lo de Psych 0.6. Sin chispazo: en el mod
+  su hoja de chispazos está vacía.
+- Nombres de la calificación, los del mod: Baka!, OK!, Confident!, The Strongest! y Lunatic!.
+- Cinco personajes en hojas de 8192x4096 casi vacías: reempaquetados, de 640 a 260 MB.
+- **Game over** según la fase: BF de siempre en el autobús, BF congelado que estalla en la tormenta (con su sonido). Que vaya así es
+  deducido. El segundo solo tenía la primera animación: se queda en el último fotograma.
+
+- **BF del autobús**: Psych mide al personaje (sitio y cámara) con el primer fotograma de su hoja, y el suyo es uno de la muerte, que
+  esta canción no usa. Al reempaquetar hay que guardarlo: sin él, BF flotaba 95 px sobre el autobús y la cámara se iba al borde del
+  fondo. La cámara de su game over va centrada en el hielo (`camera_position`): la del mod lo dejaba en una esquina.
+
+Pruebas (bot, `-mute`): entera, 144 FPS (peor segundo 87), 522 MB en uso, sin errores. 25 capturas: las tres fases, el cartel, el
+viento, los hielos y el HUD ladeado. Los dos game over (el de la tormenta estalla en medio segundo y se queda en negro, como su
+dibujo) y flechas abajo, bien.

@@ -1,14 +1,16 @@
-"""Importa "You Can't Run" y "Triple Trouble" (STORY MODE), "Fight or Flight" (STARVED) y "Fatality" (FATAL) de Vs Sonic.exe
-(carpeta sanic) a este juego, solo para Freeplay (semana fp_sonic_exe).
+"""Importa "You Can't Run" y "Triple Trouble" (STORY MODE), "Fight or Flight" (STARVED), "Fatality" (FATAL), "Godspeed" (EXE)
+y "Vanilla Milk" y "Chocolate Milk" (SUNKY) de Vs Sonic.exe (carpeta sanic) a este juego, solo para Freeplay (semana fp_sonic_exe).
 
 Uso:  python tools/ports/sonic_exe_extras.py [carpeta sanic] [--only=cancion[,cancion]]
       (por defecto <MODS>/vs-sonic-exe (antes sanic))
-      --only=fatality: solo esas canciones (you-cant-run, fight-or-flight, fatality, triple-trouble)
+      --only=fatality: solo esas canciones (you-cant-run, fight-or-flight, fatality, triple-trouble, godspeed, vanilla-milk,
+      chocolate-milk)
 Necesita Pillow y numpy. Usa las piezas de tools/ports/sonic_exe.py (lectura del exe, recortes de las .webp, atlas de
 Animate, pausa y splashes), como prey.py.
 
 La logica de cada cancion va en Haxe: source/states/stages/YouCantRunStage.hx, FightOrFlightStage.hx, FatalityStage.hx y
-TripleTroubleStage.hx (las cuatro heredan de SonicStage). No se copia ningun Lua: lo que el mod tenia en scripts (stages/*.hx, data/<cancion>/*.lua
+TripleTroubleStage.hx, GodspeedStage.hx y SunkyStage.hx con VanillaMilkStage.hx y ChocolateMilkStage.hx (todas heredan de
+SonicStage). No se copia ningun Lua: lo que el mod tenia en scripts (stages/*.hx, data/<cancion>/*.lua
 y *.hx, custom_events y custom_notetypes) esta en esas clases.
 Es idempotente: se puede volver a ejecutar. Anade las canciones a fp_sonic_exe.json, los escenarios a stageList.txt y los
 personajes a characterList.txt.
@@ -24,6 +26,8 @@ import sonic_exe as S  # noqa: E402  (lee sys.argv para la carpeta del mod: mism
 STORY = 'contents/STORY MODE/'
 STARVED = 'contents/STARVED/'
 FATAL = 'contents/FATAL/'
+EXE = 'contents/EXE/'
+SUNKY = 'contents/SUNKY/'
 _ported_images = set()
 
 
@@ -473,7 +477,480 @@ def port_triple_trouble(mod):
     print("triple-trouble: %d notas" % notes)
 
 
-SONGS = {YCR: port_you_cant_run, FOF: port_fight_or_flight, FAT: port_fatality, TT: port_triple_trouble}
+# ---------------------------------------------------------------- video de 1080p a 720p (como ghost_train.py)
+def video_720(mod, src_id, dst):
+    """Un video del mod a 1280x720 sin audio (H.264 de OpenH264, el del ffmpeg de Krita); se usa como cobertura."""
+    import subprocess
+    import tempfile
+    src = os.path.join(tempfile.gettempdir(), 'sonic_exe_video_src.mp4')
+    with open(src, 'wb') as f:
+        f.write(mod.read(src_id))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    r = subprocess.run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-vf', 'scale=1280:720:flags=lanczos',
+                        '-c:v', 'libopenh264', '-profile:v', 'high', '-rc_mode', 'bitrate', '-b:v', '2500k', '-maxrate', '4M',
+                        '-g', '48', '-an', '-movflags', '+faststart', dst], capture_output=True, text=True)
+    os.remove(src)
+    if r.returncode != 0:
+        raise SystemExit('ffmpeg no pudo recodificar el video: ' + r.stderr)
+    print('  video %s: %.1f MB' % (os.path.basename(dst), os.path.getsize(dst) / 1e6))
+    S.copied.append(dst)
+
+
+# ---------------------------------------------------------------- Godspeed (EXE)
+GOD = 'godspeed'
+GOD_CHARACTERS = {'bfgf': 'godspeed-bf', 'GOD': 'godspeed-god'}
+# fondo de stages/god.lua (images/god/...): los animados llevan .xml
+GOD_STAGE = ['son', 'mount1', 'mount2', 'grad', '1', 'floor', 'FIRE 2', 'totems/totem1-2', 'totems/totem2-2']
+
+
+def port_godspeed(mod):
+    names = GOD_CHARACTERS
+    notes, events = chart(mod, EXE + 'data/godspeed/godspeed.json', GOD, names, 'god', 'sonic_exe/NOTE_assets')
+    for name in ('cameraSettings.json', 'lyrics.json'):
+        copy(mod, STORY + 'data/you-cant-run/' + name, 'data/you-cant-run/' + name)
+    stage_json(mod, STORY + 'stages/you-cant-run.json', 'you-cant-run', stageUI='normal')
+
+    # personajes (bf es el general del mod: assets/shared)
+    character(mod, 'assets/shared/characters/bf.json', names['bf'], 'assets/shared/images/characters/bfUnofficial',
+              'you-cant-run/bf', names['bf'], 'assets/shared/images/icons/icon-bf')
+    character(mod, STORY + 'characters/bfpixel.json', names['bfpixel'], STORY + 'images/characters/bfp',
+              'you-cant-run/bf-pixel', names['bfpixel'], STORY + 'images/icons/icon-bfp')
+    character(mod, STORY + 'characters/gf parada.json', names['gf parada'], STORY + 'images/characters/gf yrc', 'you-cant-run/gf', 'gf')
+    character(mod, STORY + 'characters/gf pixel yrc.json', names['gf pixel yrc'], STORY + 'images/characters/gfp',
+              'you-cant-run/gf-pixel', 'gf')
+    character(mod, STORY + 'characters/sonic.exe 2.json', names['sonic.exe 2'], STORY + 'images/characters/atlasxeno',
+              'you-cant-run/xeno', names['sonic.exe 2'], STORY + 'images/icons/XENO-P2')
+    character(mod, STORY + 'characters/sonic.exe 2 p.json', names['sonic.exe 2 p'], STORY + 'images/characters/Sonic_EXE_Pixel',
+              'you-cant-run/xeno-pixel', names['sonic.exe 2 p'], STORY + 'images/icons/XENO-P2P')
+    character(mod, STORY + 'characters/sonic.exe 2-grito.json', names['sonic.exe 2-grito'], STORY + 'images/characters/grito',
+              'you-cant-run/xeno-scream', names['sonic.exe 2'])
+    character(mod, STORY + 'characters/bfexe-dead.json', names['bfexe-dead'], STORY + 'images/gameovers/tooslow/gameluisover',
+              'you-cant-run/bf-dead', names['bf'])
+    character(mod, STORY + 'characters/bf-dead-ycr.json', names['bf-dead-ycr'], STORY + 'images/gameovers/youcantrun/Bf-Pixel-Death',
+              'you-cant-run/bf-dead-pixel', names['bfpixel'])
+    # el icono que pone el escenario desde el paso 800 (XENO-P22)
+    image(mod, STORY + 'images/icons/XENO-P22', 'icons/icon-you-cant-run-xeno-angry')
+
+    for name in YCR_STAGE_IMAGES:
+        image(mod, STORY + 'images/yrc/' + name, 'you-cant-run/stage/' + name)
+    image(mod, 'contents/images/VG', 'sonic_exe/VG')
+    image(mod, 'contents/images/hud/hud_general', 'sonic_exe/hud/hud_general')  # marco de la barra (customHealthBar.lua)
+    for name in YCR_PIXEL_HUD:
+        image(mod, STORY + 'images/pixelUI/' + name, 'you-cant-run/pixelHUD/' + name)
+    for name in ('continue', 'star'):
+        image(mod, STORY + 'images/gameovers/youcantrun/' + name, 'you-cant-run/gameover/' + name)
+    # flechas: las del mod (sonic_exe/NOTE_assets, ya portadas) y su version pixel (pixelUI/noteSkins de STORY MODE), que
+    # Psych busca como pixelUI/<skin> al pasar a la parte pixel
+    image(mod, STORY + 'images/pixelUI/noteSkins/NOTE_assets', 'pixelUI/sonic_exe/NOTE_assets')
+    image(mod, STORY + 'images/pixelUI/noteSkins/NOTE_assetsENDS', 'pixelUI/sonic_exe/NOTE_assetsENDS')
+    image(mod, STORY + 'images/noteSkins/dani', 'you-cant-run/phantom')  # Phantom Note
+    blood_splashes(mod)
+    blood_splashes(mod, pixel=True)  # "Swap Pixel Combo"
+    start_screen(mod, "you-can't-run", YCR)
+    pause_minis(mod, YCR, ['you-cant-run', 'you-cant-run-2'])
+
+    for name in ('ChromaticAbberation', 'glitchChromatic'):  # shaders.hx
+        copy(mod, STORY + 'shaders/%s.frag' % name, 'shaders/you-cant-run-%s.frag' % name)
+    for name in ('phantom', 'simplejumpsound'):
+        copy(mod, STORY + 'sounds/%s.ogg' % name, 'sounds/you-cant-run/%s.ogg' % name)
+    for name in ('gameOver', 'gameOverEnd'):
+        copy(mod, STORY + 'music/%s.ogg' % name, 'music/you-cant-run/%s.ogg' % name)
+    # video.lua: YRC antes de la cancion (la primera vez) y tripletrouble al acabar
+    for name in ('YRC', 'tripletrouble'):
+        S.write(os.path.join(S.ROOT, 'assets', 'videos', YCR, name + '.mp4'), mod.read(STORY + 'videos/%s.mp4' % name))
+    S.port_audio(mod, 'STORY MODE', YCR, ['Inst.ogg', 'Voices.ogg'])
+    S.port_week_and_lists([("You Can't Run", names['sonic.exe 2'], [36, 1, 116])], ['you-cant-run'],
+                          [v for v in names.values()], 'fp_sonic_exe')
+    print("you-cant-run: %d notas, %d eventos (events.json)" % (notes, events))
+
+
+# ---------------------------------------------------------------- Fight or Flight (STARVED)
+FOF = 'fight-or-flight'
+FOF_CHARACTERS = {'bf-tails': 'fight-or-flight-tails', 'starved': 'fight-or-flight-starved'}
+# fondo de stages/starved.hx: 'new bg/...' (con .xml los animados) y los animales, cada uno con su version oscura en dark/
+FOF_BG = ['sky', 'bg', 'tv', 'floor', 'metal', 'tails', 'starv', 'light']
+FOF_ANIMALS = ['bee', 'moto', 'sonic', 'shoe', 'picky', 'mrcrabs', 'pocky', 'ricky', 'cucky', 'flicky', 'fish']
+
+
+def port_fight_or_flight(mod):
+    names = FOF_CHARACTERS
+    notes, events = chart(mod, STARVED + 'data/fight-or-flight/fight-or-flight.json', FOF, names, 'starved', 'sonic_exe/NOTE_assets', {
+        # gameOver.hx: sin sonido de muerte (lo pone el escenario: '' no cabe en el chart), BF oculto (el mismo de la
+        # cancion: asi no se carga otro) y dos videos
+        'gameOverChar': names['bf-tails'], 'gameOverLoop': 'fight-or-flight/gameOver', 'gameOverEnd': 'fight-or-flight/gameOverEnd'})
+    for name in ('cameraSettings.json',):
+        copy(mod, STARVED + 'data/fight-or-flight/' + name, 'data/fight-or-flight/' + name)
+    stage_json(mod, STARVED + 'stages/starved.json', 'starved', stageUI='normal')
+
+    character(mod, STARVED + 'characters/bf-tails.json', names['bf-tails'], STARVED + 'images/characters/starved_tails',
+              'fight-or-flight/tails', names['bf-tails'], STARVED + 'images/icons/icon-tailsstarved')
+    character(mod, STARVED + 'characters/starved.json', names['starved'], STARVED + 'images/characters/starveddream',
+              'fight-or-flight/starved', names['starved'], STARVED + 'images/icons/icon-starved')
+
+    for name in FOF_BG:
+        image(mod, STARVED + 'images/starved/new bg/' + name, 'fight-or-flight/stage/' + name)
+    for name in FOF_ANIMALS:
+        image(mod, STARVED + 'images/starved/' + name, 'fight-or-flight/stage/' + name)
+        image(mod, STARVED + 'images/starved/dark/' + name, 'fight-or-flight/stage/dark/' + name)
+    for name in ('vinevrom', 'fearbar', 'fearbarBG'):
+        image(mod, STARVED + 'images/starved/' + name, 'fight-or-flight/' + name)
+    image(mod, STARVED + 'images/hud/hud_fight-or-flight', 'fight-or-flight/hud')
+    image(mod, 'contents/images/VG', 'sonic_exe/VG')
+    blood_splashes(mod)
+    start_screen(mod, 'fight-or-flight', FOF)
+    pause_minis(mod, FOF, ['fight-or-flight', 'fight-or-flight-2'])
+    for name in ('brightness', 'chromabber', 'wavyDistortion', 'followedglitch'):
+        copy(mod, STARVED + 'shaders/%s.frag' % name, 'shaders/fight-or-flight-%s.frag' % name)
+    for name in ('gameOver', 'gameOverEnd'):
+        copy(mod, STARVED + 'music/%s.ogg' % name, 'music/fight-or-flight/%s.ogg' % name)
+    # game over: death (no se puede reintentar hasta que acaba) y loop en bucle
+    for name in ('death', 'loop'):
+        S.write(os.path.join(S.ROOT, 'assets', 'videos', FOF, name + '.mp4'), mod.read(STARVED + 'videos/%s.mp4' % name))
+    S.port_audio(mod, 'STARVED', FOF, ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    S.port_week_and_lists([('Fight or Flight', names['starved'], [140, 20, 20])], ['starved'],
+                          list(names.values()), 'fp_sonic_exe')
+    print('fight-or-flight: %d notas, %d eventos' % (notes, events))
+
+
+# ---------------------------------------------------------------- Fatality (FATAL)
+FAT = 'fatality'
+FAT_CHARACTERS = {
+    'bf-fatal': 'fatality-bf',
+    'bf-fatal-tiny': 'fatality-bf-tiny',
+    'bf-fatal-dead': 'fatality-bf-dead',
+    'fatal-sonic': 'fatality-fatal',
+    'fatal-glitched': 'fatality-fatal-glitched',
+    'true-fatal': 'fatality-true-fatal',
+}
+# fondo de stages/fatal.hx (fatality/new/...): los animados llevan .xml
+FAT_STAGE_IMAGES = ['bgmask'] + ['launchbase/' + n for n in ('fondo1', 'agua1', 'montanas', 'agua2', 'pla', 'planta', 'piso')] + \
+    ['domain/' + n for n in ('popupsbg', 'montanas', 'edificios', 'planta2', 'piso2', 'piso2fatal', 'Bot', 'tails',
+                             'mecha-and-egg', 'knux')] + ['final/' + n for n in ('finaledificios', 'pops', 'bush', 'floor')]
+# healthbar.lua y popups.lua (la barra de vida de arriba, la de corrupcion de abajo, las manos y las ventanas)
+FAT_HEALTHBAR = ['bar', 'life', 'hand', 'icon_win', 'icon_lose', 'MButton', 'XButton', 'corruption_bar', 'corruption_fill']
+FAT_BUTTONS = ['XButton', 'closeButton', 'closeDisabledButton', 'okButton', 'leavemeButton', 'yesButton', 'noButton']
+# el escritorio de la version de movil (stages/fatal.hx, buildWallpaperDesktop)
+FAT_DESKTOP = ['desktopIcons/%d' % i for i in range(1, 9)] + ['desktopIcons/mint', 'volume', 'network', 'printer', 'notifications']
+
+
+def port_fatality(mod):
+    names = FAT_CHARACTERS
+    # sin cuenta atras en este juego: los intro*-fatal y pixelUI/one, two, go del mod no se usan
+    notes, events = chart(mod, FATAL + 'data/fatality/fatality.json', FAT, names, 'fatal', 'fatality/NOTE_assets', {
+        # gameOver.hx: bf-fatal-dead, su sonido y su musica (la frase de Fatal la pone el escenario)
+        'gameOverChar': names['bf-fatal-dead'], 'gameOverSound': 'fatality/gameover',
+        'gameOverLoop': 'fatality/gameOver', 'gameOverEnd': 'fatality/gameOverEnd'})
+    copy(mod, FATAL + 'data/fatality/cameraSettings.json', 'data/fatality/cameraSettings.json')
+    stage_json(mod, FATAL + 'stages/fatal.json', 'fatal')
+
+    character(mod, FATAL + 'characters/bf-fatal.json', names['bf-fatal'], FATAL + 'images/characters/Bf-Fatality', 'fatality/bf', 'bf')
+    character(mod, FATAL + 'characters/bf-fatal-tiny.json', names['bf-fatal-tiny'], FATAL + 'images/characters/bf-tiny',
+              'fatality/bf-tiny', 'bf')
+    character(mod, FATAL + 'characters/bf-fatal-dead.json', names['bf-fatal-dead'], FATAL + 'images/characters/Bf-Fatality',
+              'fatality/bf', 'bf')
+    character(mod, FATAL + 'characters/fatal-sonic.json', names['fatal-sonic'], FATAL + 'images/characters/Fatal-error',
+              'fatality/fatal', names['fatal-sonic'], FATAL + 'images/icons/icon-fatal-sonic')
+    character(mod, FATAL + 'characters/fatal-glitched.json', names['fatal-glitched'], FATAL + 'images/characters/Fatal-error-glitch',
+              'fatality/fatal-glitched', names['fatal-sonic'])
+    character(mod, FATAL + 'characters/true-fatal.json', names['true-fatal'], FATAL + 'images/characters/true-fatal',
+              'fatality/true-fatal', names['true-fatal'], FATAL + 'images/icons/icon-true-fatal')
+
+    for name in FAT_STAGE_IMAGES:
+        image(mod, FATAL + 'images/fatality/new/' + name, 'fatality/stage/' + name)
+    for name in FAT_HEALTHBAR:
+        image(mod, FATAL + 'images/fatality/healthbar/' + name, 'fatality/healthbar/' + name)
+    for i in range(1, 10):
+        image(mod, FATAL + 'images/fatality/newPopups/popup-variant-%d' % i, 'fatality/popups/popup-variant-%d' % i)
+    for name in FAT_BUTTONS:
+        image(mod, FATAL + 'images/fatality/newPopups/buttons/' + name, 'fatality/popups/buttons/' + name)
+    image(mod, FATAL + 'images/fatality/newPopups/fatal_mouse_cursor', 'fatality/popups/cursor')
+    image(mod, FATAL + 'images/fatality/fatalscreen', 'fatality/fatalscreen')
+    image(mod, FATAL + 'images/statix', 'fatality/statix')  # FatalityFlashin.lua
+    for name in FAT_DESKTOP:
+        image(mod, 'assets/exe/access/fatal/mobile/' + name, 'fatality/desktop/' + name)
+    # flechas pixel del mod (NOTE_assets, distintas de las de STORY MODE) y las del rival (NOTEFATAL)
+    for name in ('NOTE_assets', 'NOTE_assetsENDS', 'NOTEFATAL_assets', 'NOTEFATAL_assetsENDS'):
+        image(mod, FATAL + 'images/pixelUI/noteSkins/' + name, 'pixelUI/fatality/' + name)
+    blood_splashes(mod)
+    blood_splashes(mod, pixel=True)  # "Swap Pixel Combo" en el segundo 0
+    pause_minis(mod, FAT, ['fatality', 'fatality-3'])
+
+    for name in ('fatalrain', 'fatal', 'pseudo', 'smear', 'decimate'):  # rgbcurves: su evento no sale en el chart
+        copy(mod, FATAL + 'shaders/%s.frag' % name, 'shaders/fatality-%s.frag' % name)
+    for name in ['gameover', 'simplejumpsound', 'tumbalacasamami'] + ['deadlines/%d' % i for i in range(1, 10)]:
+        copy(mod, FATAL + 'sounds/%s.ogg' % name, 'sounds/fatality/%s.ogg' % name)
+    for name in ('gameOver', 'gameOverEnd'):
+        copy(mod, FATAL + 'music/%s.ogg' % name, 'music/fatality/%s.ogg' % name)
+    # fondo del escritorio (en bucle y sin sonido) y la letra de sus carpetas y su reloj
+    S.write(os.path.join(S.ROOT, 'assets', 'videos', FAT, 'wallpaper.mp4'), mod.read('assets/exe/access/fatal/mobile/bakamitai.mp4'))
+    # la fuente va embebida como clase de fuente (no como recurso de archivo): se lee la copia suelta del mod. Es una
+    # fuente variable (la unica del juego) y el texto de lime no usa sus ejes: se guarda su instancia fija Regular
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib import instancer
+    font = TTFont(os.path.join(mod.root, 'assets', 'fonts', 'UbuntuSans.ttf'))
+    axes = {axis.axisTag: axis.defaultValue for axis in font['fvar'].axes}
+    static = instancer.instantiateVariableFont(font, axes)
+    out = io.BytesIO()
+    static.save(out)
+    S.write(os.path.join(S.ROOT, 'assets', 'fonts', 'fatality-ubuntusans.ttf'), out.getvalue())
+    S.port_audio(mod, 'FATAL', FAT, ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    # el Inst tal cual cuelga el juego (acceso invalido dentro de lime.ndll al decodificarlo, 15/12/2026); rehecho el
+    # contenedor con el ffmpeg de Krita (-c:a copy: mismo audio, sin recodificar) se carga bien
+    remux_ogg(os.path.join(S.SONGS, FAT), ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    S.port_week_and_lists([('Fatality', names['fatal-sonic'], [255, 35, 15])], ['fatal'], list(names.values()), 'fp_sonic_exe')
+    print('fatality: %d notas, %d eventos' % (notes, events))
+
+
+# ---------------------------------------------------------------- Triple Trouble (STORY MODE)
+TT = 'triple-trouble'
+TT_CHARACTERS = {  # personaje del mod -> aqui (bf y bfexe-dead son los de You Can't Run)
+    'bf': 'you-cant-run-bf',
+    'tails': 'triple-trouble-tails',
+    'BEAST': 'triple-trouble-xeno',
+    'BEAST-RIGHT': 'triple-trouble-xeno-right',
+    'knux': 'triple-trouble-knux',
+    'eggman': 'triple-trouble-eggman',
+    'bf-perspective': 'triple-trouble-bf-perspective',
+    'bfexe-dead': 'you-cant-run-bf-dead',
+    'bftails-dead': 'triple-trouble-bf-dead-tails',
+    'bfknux-dead': 'triple-trouble-bf-dead-knux',
+    'bfegg-dead': 'triple-trouble-bf-dead-egg',
+}
+# fondo de stages/triple-trouble.hx (tt/...): cada fase en su carpeta; las de fuego (fire/) son la version quemada
+TT_STAGE = {
+    'bgn': ['bg', 'trees4', 'trees3', 'trees2', 'trees1', 'floor', 'foreground', 'glow'],
+    'bgn/fire': ['bg', 'trees4', 'trees3', 'trees2', 'trees1', 'floor', 'foreground', 'FIRE 2', 'fire'],
+    'bgx': ['bg', 'trees4', 'trees3', 'trees2', 'trees1', 'crystals', 'floor', 'foreground2', 'foreground', 'NewTitleMenuBG'],
+    'bgx/fire': ['bg', 'trees4', 'trees3', 'trees2', 'trees1', 'crystals', 'floor', 'foreground2', 'foreground', 'FIRE 2', 'FIRE'],
+    'tails': ['bg5', 'bg4', 'bg3', 'bg2', 'bg1', 'floor'],
+    'knux': ['bg', 'platform3', 'fog2', 'platform2', 'platform', 'fog', 'floor'],
+    'egg': ['sky', 'bg1', 'bg2', 'bg3', 'floor', 'overlay'],
+}
+TT_MINIS = ['triple-trouble'] + ['triple-trouble-%d' % i for i in range(2, 8)]
+
+
+def port_triple_trouble(mod):
+    names = TT_CHARACTERS
+    notes, _ = chart(mod, STORY + 'data/triple-trouble/triple-trouble.json', TT, names, 'triple-trouble', 'sonic_exe/NOTE_assets', {
+        # gameOver.hx: el BF de cada fase (lo cambia el escenario), su musica (Xeno) y su sonido
+        'gameOverChar': names['bftails-dead'], 'gameOverSound': 'triple-trouble/dead',
+        'gameOverLoop': 'triple-trouble/gameOverXeno', 'gameOverEnd': 'triple-trouble/gameOverEndXeno'})
+    copy(mod, STORY + 'data/triple-trouble/cameraSettings.json', 'data/triple-trouble/cameraSettings.json')
+    stage_json(mod, STORY + 'stages/triple-trouble.json', 'triple-trouble', stageUI='normal')
+
+    # personajes (bf y su muerte normal ya estan con You Can't Run; aqui se vuelven a escribir igual)
+    character(mod, 'assets/shared/characters/bf.json', names['bf'], 'assets/shared/images/characters/bfUnofficial',
+              'you-cant-run/bf', names['bf'], 'assets/shared/images/icons/icon-bf')
+    character(mod, STORY + 'characters/tails.json', names['tails'], STORY + 'images/characters/TalesDead',
+              'triple-trouble/tails', names['tails'], STORY + 'images/icons/tails')
+    character(mod, STORY + 'characters/BEAST.json', names['BEAST'], STORY + 'images/characters/xenott',
+              'triple-trouble/xeno', names['BEAST'], STORY + 'images/icons/XENO-P3')
+    character(mod, STORY + 'characters/BEAST-RIGHT.json', names['BEAST-RIGHT'], STORY + 'images/characters/xenott',
+              'triple-trouble/xeno', names['BEAST'])
+    character(mod, STORY + 'characters/knux.json', names['knux'], STORY + 'images/characters/knux',
+              'triple-trouble/knux', names['knux'], STORY + 'images/icons/knux')
+    character(mod, STORY + 'characters/eggman.json', names['eggman'], STORY + 'images/characters/eggman',
+              'triple-trouble/eggman', names['eggman'], STORY + 'images/icons/eggman')
+    character(mod, STORY + 'characters/bf-perspective.json', names['bf-perspective'], STORY + 'images/characters/bf perpectiva',
+              'triple-trouble/bf-perspective', names['bf-perspective'], STORY + 'images/icons/icon-bfperpective')
+    character(mod, STORY + 'characters/bfexe-dead.json', names['bfexe-dead'], STORY + 'images/gameovers/tooslow/gameluisover',
+              'you-cant-run/bf-dead', names['bf'])
+    for old, folder in (('bftails-dead', 'overTails'), ('bfknux-dead', 'overKnux'), ('bfegg-dead', 'overEgg')):
+        character(mod, STORY + 'characters/%s.json' % old, names[old], STORY + 'images/gameovers/tripletrouble/' + folder,
+                  'triple-trouble/' + old, names['bf'])
+
+    for folder, files in TT_STAGE.items():
+        for name in files:
+            image(mod, STORY + 'images/tt/%s/%s' % (folder, name), 'triple-trouble/stage/%s/%s' % (folder, name))
+    for i in range(1, 7):
+        image(mod, STORY + 'images/tt/particles/dust%d' % i, 'triple-trouble/particles/dust%d' % i)
+    for name in ('Tails', 'Knuckles', 'Eggman'):
+        image(mod, STORY + 'images/tt/jump/' + name, 'triple-trouble/jump/' + name)
+    for name in ('Phase3Static', 'Counter', 'heatwave'):
+        image(mod, STORY + 'images/tt/' + name, 'triple-trouble/' + name)
+    image(mod, STORY + 'images/overlay/fog', 'triple-trouble/fog')
+    image(mod, STORY + 'images/slow/hitStatic', 'triple-trouble/hitStatic')  # Static Note fallada sin anillos
+    image(mod, STORY + 'images/noteSkins/ring', 'triple-trouble/ring')  # Ring Note y su flecha
+    image(mod, STORY + 'images/noteSkins/static nouts', 'triple-trouble/static')  # Static Note
+    image(mod, STORY + 'images/noteSkins/dani', 'you-cant-run/phantom')  # Phantom Note
+    image(mod, 'contents/images/VG', 'sonic_exe/VG')
+    image(mod, 'contents/images/hud/hud_general', 'sonic_exe/hud/hud_general')
+    blood_splashes(mod)
+    start_screen(mod, 'triple-trouble', TT)
+    pause_minis(mod, TT, TT_MINIS)
+
+    for name in ('HeatwaveShader', 'chromabber', 'glitchChromatic', 'wavyDistortion'):  # shaders.lua y el escenario
+        copy(mod, STORY + 'shaders/%s.frag' % name, 'shaders/triple-trouble-%s.frag' % name)
+    for name in ('Ringer', 'hitStatic1', 'TailsScream', 'KnucklesScream', 'EggmanScream', 'dead'):
+        copy(mod, STORY + 'sounds/%s.ogg' % name, 'sounds/triple-trouble/%s.ogg' % name)
+    copy(mod, STORY + 'sounds/phantom.ogg', 'sounds/you-cant-run/phantom.ogg')
+    for line in ('1', '2', '3', 't', 'k', 'e'):
+        copy(mod, STORY + 'sounds/voicelines/ttxeno-%s.ogg' % line, 'sounds/triple-trouble/voicelines/ttxeno-%s.ogg' % line)
+    for name in ('gameOverXeno', 'gameOverEndXeno'):
+        copy(mod, STORY + 'music/%s.ogg' % name, 'music/triple-trouble/%s.ogg' % name)
+    with open(os.path.join(mod.root, 'contents', 'STORY MODE', 'fonts', 'EurostileTBla.ttf'), 'rb') as f:  # fuera del exe
+        S.write(os.path.join(S.ROOT, 'assets', 'fonts', 'EurostileTBla.ttf'), f.read())
+    S.port_audio(mod, 'STORY MODE', TT, ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    S.port_week_and_lists([('Triple Trouble', names['BEAST'], [125, 20, 145])], ['triple-trouble'],
+                          [v for v in names.values()], 'fp_sonic_exe')
+    print("triple-trouble: %d notas" % notes)
+
+
+# ---------------------------------------------------------------- video de 1080p a 720p (como ghost_train.py)
+def video_720(mod, src_id, dst):
+    """Un video del mod a 1280x720 sin audio (H.264 de OpenH264, el del ffmpeg de Krita); se usa como cobertura."""
+    import subprocess
+    import tempfile
+    src = os.path.join(tempfile.gettempdir(), 'sonic_exe_video_src.mp4')
+    with open(src, 'wb') as f:
+        f.write(mod.read(src_id))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    r = subprocess.run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-vf', 'scale=1280:720:flags=lanczos',
+                        '-c:v', 'libopenh264', '-profile:v', 'high', '-rc_mode', 'bitrate', '-b:v', '2500k', '-maxrate', '4M',
+                        '-g', '48', '-an', '-movflags', '+faststart', dst], capture_output=True, text=True)
+    os.remove(src)
+    if r.returncode != 0:
+        raise SystemExit('ffmpeg no pudo recodificar el video: ' + r.stderr)
+    print('  video %s: %.1f MB' % (os.path.basename(dst), os.path.getsize(dst) / 1e6))
+    S.copied.append(dst)
+
+
+# ---------------------------------------------------------------- Godspeed (EXE)
+GOD = 'godspeed'
+GOD_CHARACTERS = {'bfgf': 'godspeed-bf', 'GOD': 'godspeed-god'}
+# fondo de stages/god.lua (images/god/...): los animados llevan .xml
+GOD_STAGE = ['son', 'mount1', 'mount2', 'grad', '1', 'floor', 'FIRE 2', 'totems/totem1-2', 'totems/totem2-2']
+
+
+def port_godspeed(mod):
+    names = GOD_CHARACTERS
+    notes, events = chart(mod, EXE + 'data/godspeed/godspeed.json', GOD, names, 'god', 'sonic_exe/NOTE_assets', {
+        # gameOver.hx: sin sonido de muerte ni musica (la apaga al llegar a deathLoop; el escenario lo pone) y BF oculto: el
+        # mismo de la cancion, asi no se carga otro
+        'gameOverChar': names['bfgf']})
+    for name in ('cameraSettings.json', 'lyrics.json', 'healthProps.json', 'exeSpeak.txt'):
+        copy(mod, EXE + 'data/godspeed/' + name, 'data/godspeed/' + name)
+    stage_json(mod, EXE + 'stages/god.json', 'god', stageUI='normal')
+
+    character(mod, EXE + 'characters/bfgf.json', names['bfgf'], EXE + 'images/characters/bfgf', 'godspeed/bf', 'bf')
+    character(mod, EXE + 'characters/GOD.json', names['GOD'], EXE + 'images/characters/GOD', 'godspeed/god',
+              names['GOD'], EXE + 'images/icons/icon-god')
+
+    for name in GOD_STAGE:
+        image(mod, EXE + 'images/god/' + name, 'godspeed/stage/' + name)
+    image(mod, EXE + 'images/characters/k', 'godspeed/metal')  # el Metal Sonic que corre detras de BF
+    for name in ('chain', 'Flag-Godspeed'):  # healthBar.hx
+        image(mod, EXE + 'images/god/hb/' + name, 'godspeed/hb/' + name)
+    image(mod, EXE + 'images/black sun/tentacles', 'godspeed/tentacles')  # customHealthBar.lua
+    image(mod, 'contents/images/VG', 'sonic_exe/VG')
+    image(mod, EXE + 'images/characters/black', 'godspeed/gameover/black')
+    image(mod, EXE + 'images/heatwave', 'godspeed/heatwave')
+    blood_splashes(mod)
+    pause_minis(mod, GOD, ['godspeed'])
+
+    for name in ('brightness', 'chromabber', 'DropShadowShader', 'HeatwaveShader'):  # shaders.lua
+        copy(mod, EXE + 'shaders/%s.frag' % name, 'shaders/godspeed-%s.frag' % name)
+    copy(mod, EXE + 'sounds/scream.ogg', 'sounds/godspeed/scream.ogg')
+    with open(os.path.join(mod.root, 'contents', 'EXE', 'fonts', 'voidspeak.ttf'), 'rb') as f:  # fuera del exe
+        S.write(os.path.join(S.ROOT, 'assets', 'fonts', 'voidspeak.ttf'), f.read())
+    # el video del cinematic (event "cinematica", sin sonido, sobre el juego)
+    video_720(mod, EXE + 'videos/good speed.mp4', os.path.join(S.ROOT, 'assets', 'videos', GOD, 'good-speed.mp4'))
+    S.port_audio(mod, 'EXE', GOD, ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    S.port_week_and_lists([('Godspeed', names['GOD'], [49, 24, 168])], ['god'], list(names.values()), 'fp_sonic_exe')
+    print('godspeed: %d notas, %d eventos' % (notes, events))
+
+
+# ---------------------------------------------------------------- Vanilla Milk y Chocolate Milk (SUNKY)
+VM = 'vanilla-milk'
+CM = 'chocolate-milk'
+VM_CHARACTERS = {'bf-sunky': 'vanilla-milk-bf', 'sunkympeg': 'vanilla-milk-sunky', 'majinsunky': 'vanilla-milk-majin'}
+CM_CHARACTERS = {'bf-sunkeh': 'chocolate-milk-bf', 'gf-sunkeh': 'chocolate-milk-gf', 'sunky': 'chocolate-milk-sunky',
+                 'sunkyclassic': 'chocolate-milk-sunky-classic', 'bf-sunkehclassic': 'chocolate-milk-bf-classic',
+                 'bf-sunkeh-special': 'chocolate-milk-bf-special'}
+CM_RENDERS = ['cereal', 'Ilustracion23', 'SunkyGiveYouCereal', 'sunkyMunch', 'sunkyPose', 'jajaxd', 'SunkehTake1', 'sunkyrender',
+              'SUNKYYYYSYSYSYSYSYSY', 'sunkasd', 'sunkehhh', 'lunky', 'sunkyhog', 'sunkypoto', 'sunkypiss', 'sunkyrtx',
+              'sunkyevil', 'schio', 'rabty', 'cooks', 'captain', 'cardoso']
+
+
+def sunky_common(mod):
+    """Lo que usan las dos: el escenario de la discoteca, las flechas y splashes de Sunky, su pantalla de inicio y su game over."""
+    for name in ('bg', 'floor', 'speaker', 'disco-ball'):
+        image(mod, SUNKY + 'images/bg/' + name, 'sunky/bg/' + name)
+    image(mod, SUNKY + 'images/noteSkins/NOTE_assets', 'sunky/NOTE_assets')
+    image(mod, 'contents/images/exeSplashes/sunky_splash', 'sonic_exe/splashes/sunky_splash')
+    image(mod, 'contents/images/exeSplashes/holds/sunky_splashHOLD', 'sonic_exe/splashes/holds/sunky_splashHOLD')
+    for name in ('intro-chocolate', 'intro-vanilla'):  # StartScreen.lua (tipo bounce)
+        image(mod, 'contents/images/' + name, 'sunky/' + name)
+    copy(mod, SUNKY + 'sounds/flatBONK.ogg', 'sounds/sunky/flatBONK.ogg')
+    for name in ('gameOver', 'gameOverEnd'):
+        copy(mod, SUNKY + 'music/%s.ogg' % name, 'music/sunky/%s.ogg' % name)
+    image(mod, 'contents/images/VG', 'sonic_exe/VG')
+
+
+def port_vanilla_milk(mod):
+    names = VM_CHARACTERS
+    sunky_common(mod)
+    notes, events = chart(mod, SUNKY + 'data/vanilla-milk/vanilla-milk.json', VM, names, 'sunky', 'sunky/NOTE_assets')
+    for name in ('cameraSettings.json', 'healthProps.json'):
+        copy(mod, SUNKY + 'data/vanilla-milk/' + name, 'data/vanilla-milk/' + name)
+    stage_json(mod, SUNKY + 'stages/sunky.json', 'sunky', stageUI='normal')
+
+    character(mod, SUNKY + 'characters/bf-sunky.json', names['bf-sunky'], SUNKY + 'images/characters/vanilla-milk-bf',
+              'vanilla-milk/bf', 'sunky-bf', SUNKY + 'images/icons/icon-bf-sunkeh')
+    character(mod, SUNKY + 'characters/sunkympeg.json', names['sunkympeg'], SUNKY + 'images/characters/vanilla-milk-sunky',
+              'vanilla-milk/sunky', names['sunkympeg'], SUNKY + 'images/icons/icon-sunkympeg')
+    character(mod, SUNKY + 'characters/majinsunky.json', names['majinsunky'], SUNKY + 'images/vanilla/tv/majin-tv',
+              'vanilla-milk/majin', names['sunkympeg'])
+    for name in ('black_screen', 'Hahahaha', 'replay', 'sans', 'tv'):  # la tele (stages/sunky.lua)
+        image(mod, SUNKY + 'images/vanilla/tv/' + name, 'vanilla-milk/tv/' + name)
+    image(mod, SUNKY + 'images/vanilla/sunkage', 'vanilla-milk/sunkage')  # el susto
+    image(mod, SUNKY + 'images/characters/Bf_dancin-vanilla', 'vanilla-milk/gameover/dancin')
+    for name in ('vanilla-milk-1', 'vanilla-milk-2'):
+        pause_minis(mod, VM, [name])
+    copy(mod, SUNKY + 'shaders/blackwhite.frag', 'shaders/vanilla-milk-blackwhite.frag')
+    for src, dst in (('images/vanilla/tv/ahhhh.mp4', 'ahhhh.mp4'), ('images/vanilla/tv/bestdayever.mp4', 'bestdayever.mp4'),
+                     ("videos/Arin's Dance - GrumpOut.mp4", 'arin.mp4')):
+        S.write(os.path.join(S.ROOT, 'assets', 'videos', VM, dst), mod.read(SUNKY + src))
+    S.port_audio(mod, 'SUNKY', VM, ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    S.port_week_and_lists([('Vanilla Milk', names['sunkympeg'], [146, 113, 253])], ['sunky'], list(names.values()), 'fp_sonic_exe')
+    print('vanilla-milk: %d notas, %d eventos' % (notes, events))
+
+
+def port_chocolate_milk(mod):
+    names = CM_CHARACTERS
+    sunky_common(mod)
+    notes, events = chart(mod, SUNKY + 'data/chocolate-milk/chocolate-milk.json', CM, names, 'sunkeh', 'sunky/NOTE_assets')
+    for name in ('cameraSettings.json', 'healthProps.json'):
+        copy(mod, SUNKY + 'data/chocolate-milk/' + name, 'data/chocolate-milk/' + name)
+    stage_json(mod, SUNKY + 'stages/sunkeh.json', 'sunkeh', stageUI='normal')
+
+    chars = SUNKY + 'images/characters/'
+    character(mod, SUNKY + 'characters/bf-sunkeh.json', names['bf-sunkeh'], chars + 'bf-sunkeh', 'chocolate-milk/bf',
+              'sunky-bf', SUNKY + 'images/icons/icon-bf-sunkeh')
+    character(mod, SUNKY + 'characters/bf-sunkehclassic.json', names['bf-sunkehclassic'], chars + 'bf-sunkehclassic',
+              'chocolate-milk/bf-classic', 'sunky-bf')
+    character(mod, SUNKY + 'characters/bf-sunkeh-special.json', names['bf-sunkeh-special'], chars + 'bf-sunkeh-special-part',
+              'chocolate-milk/bf-special', 'sunky-bf')
+    character(mod, SUNKY + 'characters/gf-sunkeh.json', names['gf-sunkeh'], chars + 'Gf-sunked', 'chocolate-milk/gf', 'gf')
+    character(mod, SUNKY + 'characters/sunky.json', names['sunky'], chars + 'Sunky', 'chocolate-milk/sunky', names['sunky'],
+              SUNKY + 'images/icons/icon-sunky')
+    character(mod, SUNKY + 'characters/sunkyclassic.json', names['sunkyclassic'], chars + 'sunkyclassic',
+              'chocolate-milk/sunky-classic', names['sunky'])
+    for name in ('bg1', 'bg2', 'cereal', 'floot', 'milk'):  # stages/sunkeh.lua
+        image(mod, SUNKY + 'images/chocolate/bg/' + name, 'chocolate-milk/bg/' + name)
+    for name in ('light', 'milk trasition', 'risa', 'sonido'):
+        image(mod, SUNKY + 'images/chocolate/' + name, 'chocolate-milk/' + name)
+    for name in CM_RENDERS:  # sunkyEvent.lua: los renders que cruzan la pantalla
+        image(mod, SUNKY + 'images/chocolate/renders/' + name, 'chocolate-milk/renders/' + name)
+    image(mod, SUNKY + 'images/characters/Bf_dancin', 'chocolate-milk/gameover/dancin')
+    pause_minis(mod, CM, [CM])
+    S.port_audio(mod, 'SUNKY', CM, ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    S.port_week_and_lists([('Chocolate Milk', names['sunky'], [146, 113, 253])], ['sunkeh'], list(names.values()), 'fp_sonic_exe')
+    print('chocolate-milk: %d notas, %d eventos' % (notes, events))
+
+
+SONGS = {YCR: port_you_cant_run, FOF: port_fight_or_flight, FAT: port_fatality, TT: port_triple_trouble,
+         GOD: port_godspeed, VM: port_vanilla_milk, CM: port_chocolate_milk}
 
 
 def main():

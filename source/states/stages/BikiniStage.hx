@@ -21,7 +21,8 @@ import hxvlc.flixel.FlxVideoSprite;
 /**
  * Base de las canciones de Bikini Horrors (mod de Codename Engine, carpeta sponge; 15/12/2026). Hereda la camara y los
  * eventos de Codename de CodenameStage y anade lo que el mod hacia en sus scripts globales. Las canciones heredan de
- * aqui (PowerscalingStage, ParacetamolStage, RempalagoStage; despues Trick or Trouble y SteamUnlocked).
+ * aqui (PowerscalingStage, ParacetamolStage, RempalagoStage, TrickOrTroubleStage, SteamUnlockedStage, BarnaclesStage y,
+ * desde el 18/12/2026, MilesDeLikesStage, PopACornStage, SorryMissclickStage y FlintstoneStage).
  *
  * Configuracion: data/<cancion>/bikini.json (lo escribe tools/ports/bikini_horrors.py): titulo de la ventana,
  * descripcion de la pausa, zoom del escenario, transparencia de los huecos, eventos usados, videos, texturas recortadas
@@ -69,6 +70,8 @@ class BikiniStage extends CodenameStage
 	var lineSlots:Map<Int, FlxPoint>;
 	/** Strumlines cuyo personaje es la GF de Psych (siguen a la GF nueva tras su "Change Character"). */
 	var gfLines:Array<Int>;
+	/** Strumlines con "posed": sus personajes van a su pose y los cambios no heredan el alfa (ver setupExtraLines). */
+	var posedLines:Array<Int>;
 	/** bf, dad y gf antes del ultimo "Change Character" (el nuevo se pone donde estaba el viejo). */
 	var prevChars:Map<String, Character>;
 	/** "Bikini Change Character" (personajes sin precargar, ver objects/LazyCharacters); null si no hay. */
@@ -144,6 +147,7 @@ class BikiniStage extends CodenameStage
 		linePool = new Map();
 		lineSlots = new Map();
 		gfLines = [];
+		posedLines = [];
 		camBases = new Map();
 		cnScaled = new Map();
 		persistentChars = false;
@@ -518,8 +522,8 @@ class BikiniStage extends CodenameStage
 		refreshFilters();
 	}
 
-	/** Filtros de las camaras: los del escenario y despues los de los eventos, por orden de aparicion en el chart. */
-	function refreshFilters()
+	/** Shaders de los eventos de efecto de la cancion, por orden de aparicion en el chart. */
+	function eventShaders():Array<ErrorHandledRuntimeShader>
 	{
 		var events:Array<ErrorHandledRuntimeShader> = [];
 		var order:Array<Dynamic> = config.events != null ? config.events : [];
@@ -530,6 +534,13 @@ class BikiniStage extends CodenameStage
 				case 'Contrast Effect': events.push(contrast);
 				case 'Saturation Effect': events.push(saturation);
 			}
+		return events;
+	}
+
+	/** Filtros de las camaras: los del escenario y despues los de los eventos, por orden de aparicion en el chart. */
+	function refreshFilters()
+	{
+		var events:Array<ErrorHandledRuntimeShader> = eventShaders();
 		setCameraShaders(camGame, stageGameShaders.concat(events).concat(lateGameShaders));
 		setCameraShaders(camHUD, stageHudShaders.concat(events));
 	}
@@ -586,6 +597,28 @@ class BikiniStage extends CodenameStage
 		var target:Float = CodenameStage.num(p[1], 0.5);
 		if (p[0] == false) vignetteSpr.alpha = target;
 		else vignetteTween = FlxTween.tween(vignetteSpr, {alpha: target}, stepTime(p[2]), {ease: FlxEase.quadOut});
+	}
+
+	/** "blackOverlay" de los scripts del mod: rectangulo a pantalla completa en camHUD (o la camara que se diga), encima de todo. */
+	function screenBlack(?cam:FlxCamera):FlxSprite
+	{
+		var spr:FlxSprite = solid();
+		spr.color = FlxColor.BLACK;
+		spr.scale.set(FlxG.width, FlxG.height);
+		spr.updateHitbox();
+		spr.cameras = [cam != null ? cam : camHUD];
+		play.add(spr);
+		return spr;
+	}
+
+	/** Funde ese rectangulo (o lo que sea) hasta 0 y lo quita. */
+	function fadeAway(spr:FlxSprite, time:Float)
+	{
+		FlxTween.tween(spr, {alpha: 0}, time, {onComplete: function(_)
+		{
+			play.remove(spr, true);
+			spr.destroy();
+		}});
 	}
 
 	function solid():FlxSprite
@@ -718,6 +751,9 @@ class BikiniStage extends CodenameStage
 	 * Strumlines de Codename que no son ni jugador ni rival ("extraLines" de bikini.json y data/<cancion>/
 	 * extra-singers.json): la GF de Psych ({"gf": true}; tambien sin notas, para ser punto de camara) o personajes propios
 	 * en un hueco del escenario, precargados para sus "Change Character" ({"slot", "player", "characters": [primero, ...]}).
+	 * Con "posed": true (las canciones del 18/12/2026) cada uno va a su <char name> del XML, tambien al principio; el que
+	 * entra lo hace con su propio alfa (el evento del mod cambia de instancia, no lo copia) y las strumlines sin notas
+	 * tambien bailan. Sin el, como en las canciones de antes.
 	 */
 	function setupExtraLines()
 	{
@@ -737,6 +773,12 @@ class BikiniStage extends CodenameStage
 				gfLines.push(line);
 				if (list != null) singers.add(gf, list, '', false); // ya la mueve characterBopper
 				continue;
+			}
+			var posed:Bool = info.posed == true;
+			if (posed)
+			{
+				posedLines.push(line);
+				singers.isLocked = function(char:Character) return lockedChars.contains(char);
 			}
 			var slot:String = info.slot != null ? Std.string(info.slot) : 'boyfriend';
 			var slotPos:FlxPoint = switch (slot)
@@ -761,6 +803,8 @@ class BikiniStage extends CodenameStage
 				var char:Character = new Character(slotPos.x, slotPos.y, Std.string(name), false);
 				char.x += char.positionArray[0];
 				char.y += char.positionArray[1];
+				var pose:Array<Float> = posed ? poseOf(char.curCharacter) : null;
+				if (pose != null) setCnPos(char, pose[0], pose[1]);
 				if (info.player == true) char.flipX = !char.originalFlipX; // se ve como el jugador (isPlayer de Codename)
 				if (group == gfGroup) char.scrollFactor.set(gfGroup.scrollFactor.x, gfGroup.scrollFactor.y);
 				pool.set(char.curCharacter, char);
@@ -771,7 +815,7 @@ class BikiniStage extends CodenameStage
 			linePool.set(line, pool);
 			if (first == null) continue;
 			lineChars.set(line, first);
-			if (list != null) singers.add(first, list, '', true);
+			if (list != null || posed) singers.add(first, list, '', true);
 		}
 	}
 
@@ -790,11 +834,23 @@ class BikiniStage extends CodenameStage
 		if (pool == null || old == null) return;
 		var next:Character = pool.get(name);
 		if (next == null || next == old) return;
-		next.setPosition(cnX(old) + next.positionArray[0], cnY(old) + next.positionArray[1]);
 		next.visible = next.active = true;
-		next.alpha = old.alpha;
+		if (posedLines.contains(line))
+		{
+			if (poseOf(name) == null) setCnPos(next, cnX(old), cnY(old)); // si no, ya esta en la suya
+		}
+		else
+		{
+			setCnPos(next, cnX(old), cnY(old));
+			next.alpha = old.alpha;
+		}
 		var anim:String = old.getAnimationName();
-		if (anim != null && next.hasAnimation(anim)) next.playAnim(anim, true);
+		if (anim != null && next.hasAnimation(anim))
+		{
+			next.playAnim(anim, true);
+			// el evento del mod tambien copia el contexto: una animacion especial sigue siendolo en el nuevo
+			if (posedLines.contains(line) && old.specialAnim) next.specialAnim = true;
+		}
 		else next.dance();
 		old.visible = old.active = false;
 		lineChars.set(line, next);

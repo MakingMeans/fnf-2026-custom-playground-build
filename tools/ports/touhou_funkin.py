@@ -11,7 +11,8 @@ Deja:
   assets/base_game/shared/stages/touhou-mansion.json             el escenario "mansion" entero en "objects" (Psych 1.0)
   assets/base_game/shared/images/touhou-funkin/                  fondo, los 4 que bailan detras y las notas del mod
   assets/base_game/shared/images/touhou-funkinUI/                calificaciones del mod (y numeros/combo del juego)
-  assets/base_game/shared/images/characters/touhou-funkin/       Sakuya y Flandre, recortadas y a su tamano en pantalla
+  assets/base_game/shared/images/characters/touhou-funkin/       Flandre, recortada y a su tamano en pantalla, y Sakuya
+      (la de FNF 2024 Copy-Paste, decision del 19/12/2026: la escribe copy_paste.write_sakuya; la del mod ya no se usa)
   assets/base_game/shared/characters/touhou-sakuya.json, touhou-flandre.json, e iconos icon-touhou-*.png
   assets/base_game/shared/sounds/touhou-funkin/, music/touhou-funkin/  (game over y musica de pausa del mod)
   assets/base_game/shared/weeks/fp_touhou_funkin.json
@@ -36,6 +37,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # tools/ports
 from mods_root import mod_dir  # noqa: E402
 import atlas_tools as at  # noqa: E402
 import codename as cn  # noqa: E402
+import copy_paste  # noqa: E402
 import texture_fit as tf  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -63,7 +65,7 @@ SONGS = [
      'Scarlet (Psych Engine 0.5.2h)'),
 ]
 CHARS = {'sakuya': 'touhou-sakuya', 'flandre': 'touhou-flandre'}
-ICONS = {'sakyua': 'touhou-sakuya', 'scarlet': 'touhou-flandre'}
+ICONS = {'scarlet': 'touhou-flandre'}
 # las semanas del mod: "flowering" (Lunadial, Flowering, Night of Nights) y "scarlet"
 WEEK_COLORS = {'sakuya': [126, 113, 153], 'flandre': [246, 33, 73]}
 
@@ -228,8 +230,8 @@ def main():
         raise SystemExit('No encuentro el mod en ' + SRC)
     write_stage()
     write_ui()
-    for name in CHARS:
-        write_character(name)
+    write_character('flandre')
+    copy_paste.write_sakuya()
     week = []
     for folder, title, rival, cam, message, engine in SONGS:
         path = write_song(folder, title, rival, cam, message, engine)

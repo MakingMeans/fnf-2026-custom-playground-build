@@ -28,6 +28,8 @@ typedef SonicSplashStyle =
 	/** Opcionales: fotogramas por segundo (24) y suavizado (el de las opciones; false para pixel art). */
 	@:optional var fps:Int;
 	@:optional var antialiasing:Bool;
+	/** Opcional: solo estos fotogramas de la animacion (los splashes de Sunky: 0-11). */
+	@:optional var indices:Array<Int>;
 }
 
 /**
@@ -218,7 +220,7 @@ class SonicSplashes
 		if (anim.indexOf('{KEY}') > -1) anim = anim.replace('{KEY}', Std.string(FlxG.random.int(1, 2)));
 		var splash:SonicSplash = splashes.recycle(SonicSplash);
 		splash.start(PATH + style.skin, strum.x + style.offsetX, strum.y + style.offsetY, anim, style.life / play.playbackRate, style.scale,
-			framerate(), smooth());
+			framerate(), smooth(), style.indices);
 	}
 
 	public function update(elapsed:Float)
@@ -268,7 +270,8 @@ class SonicSplash extends FlxSprite
 	var life:Float = 0;
 	var skin:String;
 
-	public function start(skin:String, x:Float, y:Float, anim:String, life:Float, ?size:Float = 1, ?fps:Int = 24, ?smooth:Bool = true)
+	public function start(skin:String, x:Float, y:Float, anim:String, life:Float, ?size:Float = 1, ?fps:Int = 24, ?smooth:Bool = true,
+		?indices:Array<Int>)
 	{
 		if (this.skin != skin)
 		{
@@ -278,7 +281,11 @@ class SonicSplash extends FlxSprite
 			frames = Paths.getSparrowAtlas(skin);
 		}
 		antialiasing = smooth && ClientPrefs.data.antialiasing;
-		if (!animation.exists(anim)) animation.addByPrefix(anim, anim, fps, false);
+		if (!animation.exists(anim))
+		{
+			if (indices != null) animation.addByIndices(anim, anim, indices, '', fps, false);
+			else animation.addByPrefix(anim, anim, fps, false);
+		}
 		animation.play(anim, true);
 		if (scale.x != size || scale.y != size)
 		{

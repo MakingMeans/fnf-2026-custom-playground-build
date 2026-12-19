@@ -1,10 +1,11 @@
 package states;
 
 import flixel.effects.FlxFlicker;
-import flixel.text.FlxText.FlxTextAlign;
+import backend.MenuBeat;
+import flixel.text.FlxText;
 import lime.app.Application;
-import objects.NightScene;
-import objects.NightText;
+import objects.HakureiBackground;
+import objects.HakureiStyle;
 import objects.Visions;
 import states.editors.MasterEditorMenu;
 import options.OptionsState;
@@ -18,8 +19,10 @@ private typedef MenuOption =
 }
 
 /**
- * Menu principal al estilo de los de Touhou (14/12/2026), en la misma noche que la portada: la lista en escalera a la izquierda y,
- * a la derecha, sobre la luna, una vision de lo que hay en cada opcion (Visions).
+ * Menu principal al estilo de Hakurei II (18/12/2026; el de Touhou del 14/12 quedo atras): el fondo y las letras del Freeplay, la lista
+ * grande a la izquierda y, a la derecha, dentro del anillo de la luna, una vision de lo que hay en cada opcion (Visions).
+ * A la portada y a los logros se pasa sin fundido (mismo fondo): el logo viaja del centro de la portada a su esquina, y las opciones entran
+ * detras, una a una, como en Hakurei II. Spec: docs/specs/title-and-menu.md; maquetas en .claude/maquetas-menus-hk/ (local).
  */
 class MainMenuState extends MusicBeatState
 {
@@ -32,14 +35,22 @@ class MainMenuState extends MusicBeatState
 		{id: 'codes', name: 'Codes', about: 'Type a code and see what happens', visions: ['codes']}, // pantalla de codigos (CodesState)
 		{id: 'extras', name: 'Extras', about: 'Danmaku stages and other minigames', visions: ['extras1', 'extras2', 'extras3']}, // minijuegos (ExtrasState)
 		#if ACHIEVEMENTS_ALLOWED {id: 'achievements', name: 'Achievements', about: 'Everything you have earned so far', visions: ['achievements']}, #end
-		#if MODS_ALLOWED {id: 'mods', name: 'Mods', about: 'Turn your mods on and off', visions: ['mods']}, #end
+		// sin Mods (18/12/2026): la pantalla de mods de Psych ya no sale en el menu
 		{id: 'credits', name: 'Credits', about: 'The people behind all this', visions: ['credits']},
 		{id: 'options', name: 'Options', about: 'Controls, graphics and gameplay', visions: ['options']}
 	];
-	static inline var LIST_X:Float = 74;
-	static inline var LIST_Y:Float = 126;
-	static inline var STEP_X:Float = 11;
-	static inline var STEP_Y:Float = 59;
+	static inline var LIST_X:Float = 55;
+	static inline var LIST_Y:Float = 182;
+	static inline var STEP_Y:Float = 62;
+	static inline var LOGO_X:Float = 45;
+	static inline var LOGO_Y:Float = 26;
+	/** Centro del anillo, y de la vision que va dentro. */
+	static inline var RING_X:Float = 870;
+	static inline var RING_Y:Float = 330;
+	static inline var RING_ALPHA:Float = 0.95;
+
+	/** La portada lo pone al pasar aqui: el logo sale de donde ella lo dejo. */
+	public static var fromTitle:Bool = false;
 
 	static var showOutdatedWarning:Bool = true;
 
@@ -63,18 +74,22 @@ class MainMenuState extends MusicBeatState
 		if (fadeIn) FlxG.sound.music.fadeIn(1, 0, 0.7);
 	}
 
-	var scene:NightScene;
 	var visions:Visions;
-	var streak:FlxSprite;
-	var about:NightText;
-	var dim:Array<NightText> = []; // cada opcion va dos veces: apagada y encendida
-	var lit:Array<NightText> = [];
-	var glow:Array<Float> = []; // 0 = apagada, 1 = encendida
-	var extra:Array<FlxSprite> = []; // logo y version: solo se desvanecen
+	var ring:FlxSprite;
+	var about:FlxText;
+	var dim:Array<FlxText> = []; // cada opcion va dos veces: en blanco y en rosa (elegida)
+	var lit:Array<FlxText> = [];
+	var glow:Array<Float> = []; // 0 = blanca, 1 = rosa
+	var logo:Array<FlxText> = [];
+	var version:FlxText;
 
-	var arrived:Float = 0; // 0 a 1: la lista entra
-	var leaving:Float = -1; // segundos desde que se sale
+	/** Como se llega: 0 sin mas (detras de un fundido), 1 desde la portada, 2 desde los logros. */
+	var arrival:Int = 0;
+	var clock:Float = 0;
+	var leaving:Float = -1; // segundos desde que se sale sin fundido (a los logros o a la portada)
+	var toTitle:Bool = false; // y es a la portada
 	var chosen:Int = -1;
+	var chosenTime:Float = 0;
 	var selectedSomethin:Bool = false;
 	var aboutAge:Float = 0;
 	var timeNotMoving:Float = 0;
@@ -83,8 +98,9 @@ class MainMenuState extends MusicBeatState
 	{
 		if (Paths.freeOnNextMenu) Paths.clearAllMemory(); // al volver de una cancion (16/12/2026)
 		ensureMenuMusic();
-		// desde la portada y los logros se entra sin fundido (el fondo sigue); desde lo demas, con el encuadre ya puesto
-		if (!FlxTransitionableState.skipNextTransOut) NightScene.snapToMenu();
+		var seamless:Bool = FlxTransitionableState.skipNextTransOut; // super.create() lo borra
+		arrival = fromTitle ? 1 : seamless ? 2 : 0;
+		fromTitle = false;
 		super.create();
 
 		#if MODS_ALLOWED
@@ -100,39 +116,31 @@ class MainMenuState extends MusicBeatState
 		persistentUpdate = persistentDraw = true;
 		curSelected = FlxMath.wrap(curSelected, 0, OPTIONS.length - 1);
 
-		add(scene = new NightScene(true));
-		scene.inside.add(visions = new Visions(NightScene.MOON_X + 6, NightScene.MOON_Y));
+		add(new HakureiBackground(0.2, arrival != 0));
+		// el anillo de la luna y, dentro, la vision
+		add(ring = new FlxSprite().loadGraphic(Paths.image('nightmenu/ring')));
+		ring.antialiasing = ClientPrefs.data.antialiasing;
+		ring.color = 0xFFFFD4F2;
+		ring.setPosition(RING_X - ring.frameWidth / 2, RING_Y - ring.frameHeight / 2);
+		add(visions = new Visions(RING_X, RING_Y));
 
-		add(streak = new FlxSprite().loadGraphic(Paths.image('nightmenu/streak')));
-		streak.antialiasing = ClientPrefs.data.antialiasing;
-		streak.y = LIST_Y + curSelected * STEP_Y - 8;
-
-		var logo:FlxSprite = new FlxSprite(44, 30).loadGraphic(Paths.image('nightmenu/logo'));
-		logo.setGraphicSize(Std.int(logo.width * 0.76));
-		var year:FlxSprite = new FlxSprite(104, 71).loadGraphic(Paths.image('nightmenu/year'));
-		year.setGraphicSize(Std.int(year.width * 0.72));
-		for (spr in [logo, year])
-		{
-			spr.updateHitbox();
-			spr.antialiasing = ClientPrefs.data.antialiasing;
-			add(spr);
-			extra.push(spr);
-		}
+		for (text in logo = HakureiStyle.logo()) add(text);
 
 		for (i => option in OPTIONS)
 		{
-			dim.push(new NightText(0, 0, option.name, 40, NightText.BOLD, 0xFFCDB9E2));
-			lit.push(new NightText(0, 0, option.name, 40, NightText.BOLD, FlxColor.WHITE, 0xFFFF5F98));
+			dim.push(HakureiStyle.text(0, LIST_Y + i * STEP_Y, 0, option.name, 44, FlxColor.WHITE));
+			lit.push(HakureiStyle.text(0, LIST_Y + i * STEP_Y, 0, option.name, 44, HakureiStyle.PINK));
 			glow.push(i == curSelected ? 1 : 0);
 			add(dim[i]);
 			add(lit[i]);
 		}
 
-		add(about = new NightText(NightScene.MOON_X - 344, 628, OPTIONS[curSelected].about, 27, NightText.ITALIC, 0xFFFFE3EE, NightText.SHADE, 3, 700, CENTER));
-		var version:NightText = new NightText(22, FlxG.height - 34, 'Psych Engine v$psychEngineVersion   ~   Friday Night Funkin\' v${Application.current.meta.get('version')}', 16,
-			NightText.ITALIC, 0xFFCDB9E2, NightText.SHADE, 1);
-		add(version);
-		extra.push(version);
+		add(about = HakureiStyle.text(RING_X - 340, 636, 680, '', 20, HakureiStyle.LIGHT));
+		about.alignment = CENTER;
+		HakureiStyle.setText(about, OPTIONS[curSelected].about);
+		add(version = HakureiStyle.plain(0, 0, 0, 'Psych Engine v$psychEngineVersion  \u00B7  Friday Night Funkin\' v${Application.current.meta.get('version')}', 13,
+			HakureiStyle.DIM));
+		version.setPosition(FlxG.width - 22 - version.width, FlxG.height - 14 - version.height);
 
 		visions.show(OPTIONS[curSelected].visions);
 		place(0);
@@ -182,8 +190,9 @@ class MainMenuState extends MusicBeatState
 			#end
 		}
 
+		clock += elapsed;
 		if (leaving >= 0) leaving += elapsed;
-		arrived = Math.min(1, arrived + elapsed * 1.3);
+		if (chosen >= 0) chosenTime += elapsed;
 		aboutAge += elapsed;
 		place(elapsed);
 		super.update(elapsed);
@@ -217,37 +226,58 @@ class MainMenuState extends MusicBeatState
 		curSelected = FlxMath.wrap(curSelected + change, 0, OPTIONS.length - 1);
 		FlxG.sound.play(Paths.sound('touhou/menu_select'));
 		visions.show(OPTIONS[curSelected].visions);
-		about.text = OPTIONS[curSelected].about;
+		HakureiStyle.setText(about, OPTIONS[curSelected].about);
 		aboutAge = 0;
 	}
 
-	/** Coloca la lista: entra y sale por la izquierda, en escalera, y la elegida se adelanta. */
+	/** Avance de 0 a 1 entre dos segundos de la llegada. */
+	inline static function part(t:Float, from:Float, to:Float):Float
+		return FlxMath.bound((t - from) / (to - from), 0, 1);
+
+	/**
+	 * Coloca todo. Llegada desde la portada: el logo va de su sitio alli a la esquina y las opciones entran detras desde muy a la izquierda,
+	 * una cada 0,1 s (como en Hakurei II), mientras crece el anillo; desde los logros, todo por la izquierda y mas corto. Al volver a la
+	 * portada, el logo deshace el camino; a los logros, se va con lo demas.
+	 */
 	function place(elapsed:Float)
 	{
+		var t:Float = arrival == 0 ? 99 : clock, title:Bool = arrival == 1;
 		var out:Float = leaving < 0 ? 0 : FlxEase.cubeIn(Math.min(1, leaving / 0.36));
-		var here:Float = FlxEase.quartOut(arrived) * (1 - out);
 		// al elegir una opcion, las demas se van
-		var others:Float = chosen < 0 ? 1 : Math.max(0, 1 - visionsTime / 0.4);
-		if (chosen >= 0) visionsTime += elapsed;
+		var others:Float = chosen < 0 ? 1 : Math.max(0, 1 - chosenTime / 0.4);
+
+		// 0 = el logo en su esquina; 1 = donde lo tiene la portada
+		var far:Float = toTitle ? FlxEase.cubeInOut(Math.min(1, leaving / 0.5)) : title ? 1 - FlxEase.cubeInOut(part(t, 0, 0.6)) : 0;
+		var aside:Float = title ? 0 : -300 * (1 - FlxEase.expoOut(part(t, 0, 0.4)));
+		if (!toTitle) aside -= 300 * out;
+		for (i => text in logo)
+		{
+			text.setPosition(FlxMath.lerp(LOGO_X, TitleState.LOGO_X, far) + aside, FlxMath.lerp(LOGO_Y, TitleState.LOGO_Y, far) + i * HakureiStyle.LOGO_STEP);
+			text.alpha = (title ? 1 : part(t, 0, 0.13)) * others * (toTitle ? 1 : 1 - out);
+		}
 
 		for (i in 0...OPTIONS.length)
 		{
 			glow[i] = FlxMath.lerp(i == curSelected ? 1 : 0, glow[i], Math.exp(-elapsed * 16));
-			var late:Float = FlxEase.quartOut(FlxMath.bound(arrived * 1.7 - i * 0.09, 0, 1)) * (1 - out);
-			var alpha:Float = late * (i == chosen ? 1 : others);
-			for (text in [dim[i], lit[i]]) text.setPosition(LIST_X + i * STEP_X + glow[i] * 18 - 130 * (1 - late), LIST_Y + i * STEP_Y);
-			dim[i].alpha = alpha * (1 - glow[i]);
+			var start:Float = title ? 0.15 + i * 0.1 : 0.05 + i * 0.05;
+			var late:Float = FlxEase.expoOut(part(t, start, start + (title ? 0.5 : 0.35)));
+			var alpha:Float = Math.min(1, late * 2) * (i == chosen ? 1 : others) * (1 - out);
+			var x:Float = LIST_X + 25 * glow[i] - (title ? 500 : 300) * (1 - late) - (300 + i * 40) * out;
+			dim[i].x = lit[i].x = x;
+			dim[i].alpha = alpha * 0.6 * (1 - glow[i]);
 			lit[i].alpha = alpha * glow[i];
 		}
-		streak.setPosition(LIST_X + curSelected * STEP_X - 52 - 200 * (1 - here), FlxMath.lerp(LIST_Y + curSelected * STEP_Y - 8, streak.y, Math.exp(-elapsed * 18)));
-		streak.alpha = here * (0.86 + 0.14 * NightScene.pulse());
-		for (spr in extra) spr.alpha = here * others * (spr == extra[2] ? 0.7 : 1);
 
-		visions.presence = here;
+		var here:Float = FlxEase.quartOut(part(t, title ? 0.2 : 0.05, title ? 0.9 : 0.45)) * (1 - out);
+		var beat:Float = MenuBeat.pulse();
+		ring.angle = clock * 7;
+		ring.scale.set(1, 1);
+		ring.scale.scale(0.86 + 0.14 * here + beat * 0.008);
+		ring.alpha = RING_ALPHA * here * others * (0.85 + 0.15 * beat);
+		visions.presence = here * others;
 		about.alpha = here * others * Math.min(1, aboutAge / 0.35);
+		version.alpha = here * others;
 	}
-
-	var visionsTime:Float = 0; // segundos desde que se eligio
 
 	function goBack()
 	{
@@ -255,9 +285,8 @@ class MainMenuState extends MusicBeatState
 		FlxG.mouse.visible = false;
 		FlxG.sound.play(Paths.sound('touhou/menu_cancel'));
 		leaving = 0;
-		scene.menu = false;
-		NightScene.gust = 0.5;
-		new FlxTimer().start(0.4, function(_) seamless(new TitleState()));
+		toTitle = true;
+		new FlxTimer().start(0.52, function(_) seamless(new TitleState()));
 	}
 
 	/** Cambio de pantalla sin fundido: la siguiente tiene el mismo fondo. */
@@ -274,12 +303,11 @@ class MainMenuState extends MusicBeatState
 		FlxG.mouse.visible = false;
 		FlxG.sound.play(Paths.sound('touhou/menu_ok'));
 		chosen = curSelected;
-		NightScene.gust = 1;
 
 		var option:String = OPTIONS[curSelected].id;
 		if (option == 'achievements')
 		{
-			// misma noche: la lista se aparta y entra la otra
+			// mismo fondo: el menu se aparta y entran los logros
 			FlxFlicker.flicker(lit[chosen], 0.45, 0.06, true, false, function(_)
 			{
 				leaving = 0;
@@ -287,7 +315,6 @@ class MainMenuState extends MusicBeatState
 			});
 			return;
 		}
-		visions.enter();
 		FlxFlicker.flicker(lit[chosen], 1, 0.06, false, false, function(_) open(option));
 	}
 
@@ -315,10 +342,6 @@ class MainMenuState extends MusicBeatState
 			#if ACHIEVEMENTS_ALLOWED
 			case 'achievements':
 				seamless(new AchievementsMenuState());
-			#end
-			#if MODS_ALLOWED
-			case 'mods':
-				MusicBeatState.switchState(new ModsMenuState());
 			#end
 			case 'credits':
 				MusicBeatState.switchState(new CreditsState());

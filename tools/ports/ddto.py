@@ -197,7 +197,8 @@ def write_character(mod_name):
     out = CHARS[mod_name]
     image = data['image']
     data['animations'] = [a for a in data['animations'] if a['anim'] not in DROP_ANIMS.get(mod_name, ())]
-    keep = sorted({a['name'] for a in data['animations']})
+    # con el primer fotograma del atlas, aunque no se use: Psych mide con el al personaje (Yuri: la camara, 18 px mas alta)
+    keep = sorted({a['name'] for a in data['animations']} | {tf.read_sparrow(src('images', image + '.xml'))[0]['name']})
     key = 'characters/ddto/' + out
     info = at.repack_sparrow(src('images', image + '.png'), src('images', image + '.xml'),
                              dst('images', key + '.png'), dst('images', key + '.xml'), keep=keep, compress_level=6)

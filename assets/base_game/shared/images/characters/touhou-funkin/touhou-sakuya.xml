@@ -1,68 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TextureAtlas imagePath="touhou-sakuya.png">
-	<SubTexture name="Sakyua DOWN POSE0000" x="3299" y="1072" width="219" height="372" frameX="-36" frameY="-24" frameWidth="260" frameHeight="455"/>
-	<SubTexture name="Sakyua DOWN POSE0001" x="3299" y="1072" width="219" height="372" frameX="-36" frameY="-24" frameWidth="260" frameHeight="455"/>
-	<SubTexture name="Sakyua DOWN POSE0002" x="3086" y="1072" width="212" height="378" frameX="-44" frameY="-19" frameWidth="260" frameHeight="455"/>
-	<SubTexture name="Sakyua DOWN POSE0003" x="3086" y="1072" width="212" height="378" frameX="-44" frameY="-19" frameWidth="260" frameHeight="455"/>
-	<SubTexture name="Sakyua DOWN POSE0004" x="2863" y="1072" width="221" height="384" frameX="-26" frameY="-12" frameWidth="260" frameHeight="455"/>
-	<SubTexture name="Sakyua DOWN POSE0005" x="2219" y="1072" width="215" height="389" frameX="-32" frameY="-7" frameWidth="260" frameHeight="455"/>
-	<SubTexture name="Sakyua DOWN POSE0006" x="2219" y="1072" width="215" height="389" frameX="-32" frameY="-7" frameWidth="260" frameHeight="455"/>
-	<SubTexture name="Sakyua DOWN POSE0007" x="2647" y="1072" width="215" height="385" frameX="-32" frameY="-12" frameWidth="260" frameHeight="455"/>
-	<SubTexture name="Sakyua DOWN POSE0008" x="2435" y="1072" width="211" height="388" frameX="-37" frameY="-8" frameWidth="260" frameHeight="455"/>
-	<SubTexture name="Sakyua DOWN POSE0009" x="2435" y="1072" width="211" height="388" frameX="-37" frameY="-8" frameWidth="260" frameHeight="455"/>
-	<SubTexture name="Sakyua Idle0000" x="2846" y="0" width="210" height="517" frameX="-5" frameY="15" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0001" x="1628" y="555" width="207" height="511" frameX="-10" frameY="8" frameWidth="260" frameHeight="503"/>
-	<SubTexture name="Sakyua Idle0002" x="1628" y="555" width="207" height="511" frameX="-10" frameY="8" frameWidth="260" frameHeight="503"/>
-	<SubTexture name="Sakyua Idle0003" x="3057" y="0" width="209" height="517" frameX="-3" frameY="14" frameWidth="260" frameHeight="503"/>
-	<SubTexture name="Sakyua Idle0004" x="1419" y="555" width="207" height="512" frameX="-10" frameY="10" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0005" x="1419" y="555" width="207" height="512" frameX="-10" frameY="10" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0006" x="2213" y="0" width="210" height="521" frameX="-1" frameY="18" frameWidth="260" frameHeight="503"/>
-	<SubTexture name="Sakyua Idle0007" x="710" y="555" width="208" height="515" frameX="-8" frameY="12" frameWidth="260" frameHeight="503"/>
-	<SubTexture name="Sakyua Idle0008" x="710" y="555" width="208" height="515" frameX="-8" frameY="12" frameWidth="260" frameHeight="503"/>
-	<SubTexture name="Sakyua Idle0009" x="1790" y="0" width="210" height="522" frameX="-1" frameY="20" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0010" x="3268" y="0" width="209" height="515" frameX="-6" frameY="13" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0011" x="3268" y="0" width="209" height="515" frameX="-6" frameY="13" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0012" x="2001" y="0" width="210" height="521" frameX="-1" frameY="19" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0013" x="0" y="555" width="209" height="516" frameX="-6" frameY="13" frameWidth="260" frameHeight="503"/>
-	<SubTexture name="Sakyua Idle0014" x="0" y="555" width="209" height="516" frameX="-6" frameY="13" frameWidth="260" frameHeight="503"/>
-	<SubTexture name="Sakyua Idle0015" x="2424" y="0" width="210" height="521" frameX="-1" frameY="19" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0016" x="500" y="555" width="209" height="515" frameX="-6" frameY="13" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0017" x="500" y="555" width="209" height="515" frameX="-6" frameY="13" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0018" x="2635" y="0" width="210" height="521" frameX="-1" frameY="19" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0019" x="919" y="555" width="208" height="514" frameX="-6" frameY="12" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Idle0020" x="919" y="555" width="208" height="514" frameX="-6" frameY="12" frameWidth="260" frameHeight="502"/>
-	<SubTexture name="Sakyua Left Pose0000" x="1913" y="1072" width="305" height="494" frameX="-72" frameY="12" frameWidth="377" frameHeight="482"/>
-	<SubTexture name="Sakyua Left Pose0001" x="1913" y="1072" width="305" height="494" frameX="-72" frameY="12" frameWidth="377" frameHeight="482"/>
-	<SubTexture name="Sakyua Left Pose0002" x="328" y="1072" width="293" height="502" frameX="-84" frameY="20" frameWidth="377" frameHeight="482"/>
-	<SubTexture name="Sakyua Left Pose0003" x="1836" y="555" width="302" height="508" frameX="-79" frameY="25" frameWidth="381" frameHeight="483"/>
-	<SubTexture name="Sakyua Left Pose0004" x="1836" y="555" width="302" height="508" frameX="-79" frameY="25" frameWidth="381" frameHeight="483"/>
-	<SubTexture name="Sakyua Left Pose0005" x="210" y="555" width="289" height="515" frameX="-91" frameY="32" frameWidth="380" frameHeight="483"/>
-	<SubTexture name="Sakyua Left Pose0006" x="2139" y="555" width="301" height="507" frameX="-79" frameY="25" frameWidth="380" frameHeight="482"/>
-	<SubTexture name="Sakyua Left Pose0007" x="2139" y="555" width="301" height="507" frameX="-79" frameY="25" frameWidth="380" frameHeight="482"/>
-	<SubTexture name="Sakyua Left Pose0008" x="1128" y="555" width="290" height="512" frameX="-91" frameY="30" frameWidth="381" frameHeight="482"/>
-	<SubTexture name="Sakyua Pose Right0000" x="622" y="1072" width="320" height="499" frameX="-5" frameY="32" frameWidth="325" frameHeight="467"/>
-	<SubTexture name="Sakyua Pose Right0001" x="2441" y="555" width="325" height="506" frameX="-1" frameY="38" frameWidth="326" frameHeight="468"/>
-	<SubTexture name="Sakyua Pose Right0002" x="2441" y="555" width="325" height="506" frameX="-1" frameY="38" frameWidth="326" frameHeight="468"/>
-	<SubTexture name="Sakyua Pose Right0003" x="944" y="1072" width="320" height="498" frameX="-5" frameY="31" frameWidth="325" frameHeight="467"/>
-	<SubTexture name="Sakyua Pose Right0004" x="2768" y="555" width="325" height="503" frameX="-1" frameY="36" frameWidth="326" frameHeight="467"/>
-	<SubTexture name="Sakyua Pose Right0005" x="2768" y="555" width="325" height="503" frameX="-1" frameY="36" frameWidth="326" frameHeight="467"/>
-	<SubTexture name="Sakyua Pose Right0006" x="1266" y="1072" width="322" height="496" frameX="-5" frameY="29" frameWidth="327" frameHeight="467"/>
-	<SubTexture name="Sakyua Pose Right0007" x="3094" y="555" width="327" height="502" frameX="-1" frameY="35" frameWidth="328" frameHeight="467"/>
-	<SubTexture name="Sakyua Pose Right0008" x="3094" y="555" width="327" height="502" frameX="-1" frameY="35" frameWidth="328" frameHeight="467"/>
-	<SubTexture name="Sakyua Pose Right0009" x="1589" y="1072" width="323" height="496" frameX="-5" frameY="29" frameWidth="328" frameHeight="467"/>
-	<SubTexture name="Sakyua Pose Right0010" x="0" y="1072" width="327" height="502" frameX="-1" frameY="35" frameWidth="328" frameHeight="467"/>
-	<SubTexture name="Sakyua Pose Right0011" x="0" y="1072" width="327" height="502" frameX="-1" frameY="35" frameWidth="328" frameHeight="467"/>
-	<SubTexture name="Sakyua Up Pose0000" x="1575" y="0" width="214" height="545" frameX="-18" frameY="4" frameWidth="260" frameHeight="541"/>
-	<SubTexture name="Sakyua Up Pose0001" x="911" y="0" width="212" height="551" frameX="-12" frameY="9" frameWidth="260" frameHeight="542"/>
-	<SubTexture name="Sakyua Up Pose0002" x="911" y="0" width="212" height="551" frameX="-12" frameY="9" frameWidth="260" frameHeight="542"/>
-	<SubTexture name="Sakyua Up Pose0003" x="1351" y="0" width="223" height="549" frameX="-14" frameY="8" frameWidth="260" frameHeight="541"/>
-	<SubTexture name="Sakyua Up Pose0004" x="458" y="0" width="223" height="554" frameX="-6" frameY="12" frameWidth="260" frameHeight="542"/>
-	<SubTexture name="Sakyua Up Pose0005" x="1124" y="0" width="226" height="550" frameX="-18" frameY="8" frameWidth="260" frameHeight="542"/>
-	<SubTexture name="Sakyua Up Pose0006" x="1124" y="0" width="226" height="550" frameX="-18" frameY="8" frameWidth="260" frameHeight="542"/>
-	<SubTexture name="Sakyua Up Pose0007" x="229" y="0" width="227" height="554" frameX="-10" frameY="12" frameWidth="260" frameHeight="542"/>
-	<SubTexture name="Sakyua Up Pose0008" x="229" y="0" width="227" height="554" frameX="-10" frameY="12" frameWidth="260" frameHeight="542"/>
-	<SubTexture name="Sakyua Up Pose0009" x="682" y="0" width="227" height="551" frameX="-17" frameY="9" frameWidth="260" frameHeight="542"/>
-	<SubTexture name="Sakyua Up Pose0010" x="682" y="0" width="227" height="551" frameX="-17" frameY="9" frameWidth="260" frameHeight="542"/>
-	<SubTexture name="Sakyua Up Pose0011" x="0" y="0" width="228" height="554" frameX="-8" frameY="12" frameWidth="260" frameHeight="542"/>
-	<SubTexture name="Sakyua Up Pose0012" x="0" y="0" width="228" height="554" frameX="-8" frameY="12" frameWidth="260" frameHeight="542"/>
+	<SubTexture name="Sakuya idle0000" x="1158" y="0" width="285" height="667" frameX="-190" frameY="-6" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya idle0001" x="870" y="0" width="286" height="667" frameX="-190" frameY="-6" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya idle0002" x="1732" y="0" width="287" height="666" frameX="-190" frameY="-7" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya idle0003" x="1445" y="0" width="285" height="667" frameX="-190" frameY="-6" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya idle0004" x="0" y="686" width="285" height="666" frameX="-190" frameY="-7" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya right0000" x="1390" y="686" width="442" height="617" frameX="-191" frameY="-65" frameWidth="686" frameHeight="708"/>
+	<SubTexture name="Sakuya right0001" x="0" y="1354" width="444" height="613" frameX="-191" frameY="-66" frameWidth="686" frameHeight="708"/>
+	<SubTexture name="Sakuya right0002" x="446" y="1354" width="444" height="613" frameX="-191" frameY="-66" frameWidth="686" frameHeight="708"/>
+	<SubTexture name="Sakuya left0000" x="287" y="686" width="365" height="637" frameX="-77" frameY="-32" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya left0001" x="654" y="686" width="366" height="631" frameX="-76" frameY="-38" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya left0002" x="1022" y="686" width="366" height="631" frameX="-76" frameY="-38" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya down0000" x="892" y="1354" width="311" height="426" frameX="-133" frameY="-253" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya down0001" x="1205" y="1354" width="309" height="426" frameX="-135" frameY="-253" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya down0002" x="1516" y="1354" width="309" height="426" frameX="-135" frameY="-253" frameWidth="664" frameHeight="686"/>
+	<SubTexture name="Sakuya up0000" x="580" y="0" width="288" height="682" frameX="-208" frameY="-2" frameWidth="686" frameHeight="708"/>
+	<SubTexture name="Sakuya up0001" x="0" y="0" width="288" height="684" frameX="-208" frameY="0" frameWidth="686" frameHeight="708"/>
+	<SubTexture name="Sakuya up0002" x="290" y="0" width="288" height="683" frameX="-208" frameY="-1" frameWidth="686" frameHeight="708"/>
 </TextureAtlas>

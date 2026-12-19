@@ -44,6 +44,33 @@
 				16,
 				16
 			]
+		],
+		[
+			"MARIO SING AND GAME RYTHM 9",
+			"mario-sing-somari",
+			[
+				70,
+				70,
+				70
+			]
+		],
+		[
+			"Abandoned",
+			"abandoned-luigi",
+			[
+				64,
+				120,
+				140
+			]
+		],
+		[
+			"Unbeatable",
+			"unbeatable-sys",
+			[
+				90,
+				120,
+				170
+			]
 		]
 	],
 	"weekCharacters": [

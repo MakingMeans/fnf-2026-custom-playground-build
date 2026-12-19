@@ -1,0 +1,134 @@
+{
+	"animations": [
+		{
+			"anim": "cabin_exit",
+			"name": "cabinexit",
+			"fps": 18,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				41.0,
+				21.0
+			]
+		},
+		{
+			"anim": "cabin_idle",
+			"name": "cabinidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				31.0,
+				7.0
+			]
+		},
+		{
+			"anim": "cabin_intro",
+			"name": "cabinintro",
+			"fps": 18,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				32.0,
+				8.0
+			]
+		},
+		{
+			"anim": "holan_idle",
+			"name": "holanidle",
+			"fps": 22,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-18.0,
+				-15.0
+			]
+		},
+		{
+			"anim": "holan_transform",
+			"name": "holantransform",
+			"fps": 13,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-18.0,
+				-15.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "pottyidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "pottydown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "pottyleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "pottyright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "pottyup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-2.0,
+				-3.0
+			]
+		}
+	],
+	"no_antialiasing": true,
+	"image": "characters/flintstone/holandesflier",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-carmaland1",
+	"flip_x": false,
+	"healthbar_colors": [
+		80,
+		235,
+		126
+	],
+	"camera_position": [
+		22.5,
+		109.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

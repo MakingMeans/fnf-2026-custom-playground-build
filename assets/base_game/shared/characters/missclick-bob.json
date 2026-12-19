@@ -1,0 +1,167 @@
+{
+	"animations": [
+		{
+			"anim": "death",
+			"name": "death",
+			"fps": 10,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "death_loop",
+			"name": "death_loop",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 7,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "idle-alt",
+			"name": "dance",
+			"fps": 10,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				7.0,
+				28.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-17.0,
+				-3.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "alt_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-3.0,
+				-26.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-8.0,
+				-2.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "alt_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-13.0,
+				-6.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.0,
+				-2.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "alt_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-2.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				32.0,
+				2.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "alt_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				2.0
+			]
+		},
+		{
+			"anim": "sus",
+			"name": "suspicious",
+			"fps": 7,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/sorry-missclick/among_bob_default",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-amongbob-icon",
+	"flip_x": false,
+	"healthbar_colors": [
+		206,
+		44,
+		44
+	],
+	"camera_position": [
+		461.5,
+		61.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

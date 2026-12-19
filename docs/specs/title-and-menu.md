@@ -1,9 +1,11 @@
 # Intro, portada, menú principal y logros
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 14/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 18/12/2026
 
-Las tres pantallas propias del juego, al estilo de Touhou: una noche de cerezos con la luna llena. Comparten el mismo fondo y se pasa de una a
-otra sin fundido. La lista del menú va a la izquierda y, a la derecha, sobre la luna, una «visión» (vista previa) de lo que hay en cada opción.
+Las pantallas propias del juego, todas al estilo de Hakurei II desde el 18/12/2026, como el Freeplay (su fondo, sus letras y sus colores): la **intro y
+la portada** siguen el guion de ocho fotogramas `INTRO_MENU_A.png`; el **menú principal** es la maqueta D sin cerezos, y los **logros**, la B (todo en
+`.claude/maquetas-menus-hk/`, local). La lista del menú va a la izquierda y, a la derecha, dentro del anillo de la luna, una «visión» (vista previa) de
+lo que hay en cada opción. De la portada al menú, del menú a los logros, y de vuelta, se pasa sin fundido. La noche de Touhou del 14/12 ya no está.
 
 ## Archivos
 
@@ -11,13 +13,13 @@ otra sin fundido. La lista del menú va a la izquierda y, a la derecha, sobre la
 |---|---|
 | `source/states/TitleState.hx` | Intro y portada |
 | `source/states/MainMenuState.hx` | Menú principal (`OPTIONS`: id, nombre, descripción y visiones de cada opción) |
-| `source/states/AchievementsMenuState.hx` | Logros: lista numerada y carta del elegido; `ResetAchievementSubstate` borra uno |
-| `source/objects/NightScene.hx` | El fondo de las tres: cielo, luna, montes, círculo mágico, rama, pétalos y velo |
+| `source/states/AchievementsMenuState.hx` | Logros: fila de iconos y ficha del elegido; `ResetAchievementSubstate` borra uno |
+| `source/objects/HakureiStyle.hx`, `source/objects/HakureiBackground.hx` | El estilo de Hakurei II, común con el Freeplay: colores, letras (Airnt y Eurostile), logo, barras, brillo y el fondo con su shader (`shaders/hakurei-menu.frag`) |
+| `source/backend/MenuBeat.hx` | El compás de `freakyMenu`: en qué golpe va la música y el latido del anillo |
 | `source/objects/Visions.hx`, `source/shaders/VisionShader.hx` | Las visiones del menú y su ondulación |
-| `source/objects/NightText.hx` | Texto en Palatino (P052) con resplandor suave, que `FlxText` no sabe hacer |
-| `tools/build_menu_art.py`, `tools/menu_art/art.html` | Dibuja las capas y prepara las visiones |
-| `assets/shared/images/nightmenu/` | Capas, los cuatro kanjis, la carta de los logros y `visions/` |
-| `assets/fonts/P052-*.ttf` | Las letras |
+| `tools/build_menu_art.py`, `tools/menu_art/` | Dibuja el anillo y los kanjis, y prepara las visiones |
+| `assets/shared/images/nightmenu/` | El anillo (`ring.png`), los cuatro kanjis y `visions/` |
+| `assets/fonts/Airnt.otf`, `EurostileTBla.ttf` | Las letras: Airnt (sin ligaduras y con signos añadidos, `tools/build_menu_font.py`), y Eurostile para las descripciones de los logros |
 | `assets/shared/sounds/touhou/menu_*.ogg` | Sonidos de mover, aceptar y volver: los del menú de Touhou 11 (18/12/2026, `tools/ports/touhou_menu_sfx.py`) |
 
 ## Datos
@@ -28,62 +30,79 @@ otra sin fundido. La lista del menú va a la izquierda y, a la derecha, sobre la
 
 ### Intro
 
-- Dura 24,5 s y va contada en **golpes** de `freakyMenu`: 154 por minuto desde el milisegundo 0 (`NightScene.BEAT`, `beatAt`). El golpe 1 cae en
+- Dura 21,8 s y va contada en **golpes** de `freakyMenu`: 154 por minuto desde el milisegundo 0 (`MenuBeat`). El golpe 1 cae en
   1,169 s; cada frase de la música son 12 golpes (4,675 s), con cambio de acorde en el 1, el 4, el 7 y el 10.
 
 | Segundo | Golpe | Qué pasa |
 |---|---|---|
-| 1,17 | 1 | «Friday Night Funkin' / by the Funkin' Crew»; se encienden las estrellas |
-| 5,84 | 13 | «Music from the Touhou Project / by ZUN»; con «ZUN», una estrella fugaz |
-| 10,52 | 25 | «They say that on Friday nights / the moon comes down to listen»; al final asoma la luna |
-| 15,20 | 37 | «And whoever holds the microphone / must sing until it goes down»; llegan los montes |
-| 19,87 | 49, 50, 51 y 52 | Entra la melodía: caen los cuatro kanjis, **uno por golpe**, y llega la rama |
-| 22,21 | 55, 58 y 61 | El título, la fecha y «Press Enter» |
+| 1,17 | 1 | Sobre negro: «Friday Night Funkin' / by the Funkin' Crew» |
+| 5,84 | 13 | «Music from the Touhou Project / by ZUN»; el fondo empieza a asomar |
+| 10,52 | 25 | «They say that on Friday nights / the moon comes down to listen»; el fondo, a medias |
+| 15,20 | 37 | «And whoever holds the microphone / must sing until it goes down»; el fondo, casi entero |
+| 19,87 | 49 a 50,5 | Entra la melodía: caen los cuatro kanjis, **dos por golpe** |
+| 21,04 | 52 | Siguiente cambio de acorde, con destello: el logo entra desde la izquierda, pasándose un poco, y los kanjis se recogen debajo |
+| 21,24 y 21,82 | 52,5 y 54 | «♪ Playground 2026» y «Press Enter» |
 
-- **La cámara cae sin parar desde el principio**, cada vez más rápido (`plunge`), y frena en el último 12 % para tocar suelo cuando entra la melodía.
-  Baja tres pantallas (`NightScene.SKY`, 2160 px); los pétalos suben al caer, y la luna se mueve menos que los montes para asomar antes.
-- Cada letrero (`CARDS`) dura una frase. Sus líneas aparecen enteras con un fundido: la primera en el golpe 1 y la segunda en el 4.
-- Los kanjis empiezan a caer 0,6 golpes antes y tocan justo en el suyo. Solo destellan el primero y el último.
-- Manda la música. Su posición avanza a saltos de 20 ms, así que el reloj es el del sistema, anclado a ella (`anchor`): medido, cada cosa sale de 10 a
-  25 ms después de su golpe. Cuenta también el retraso de audio de las opciones (`noteOffset`).
-- **La primera vez no se puede saltar.** Una vez vista entera, ENTER la salta (aviso «Enter to skip» abajo a la derecha).
+- Cada letrero (`CARDS`) dura una frase. La primera línea, blanca, sale en el golpe 1 y la segunda, rosa, en el 4, escritas a máquina: una letra cada
+  0,03 s, como el aviso de Hakurei II (menos de un segundo por línea). Quietas en su sitio: las letras salen de izquierda a derecha.
+- Lo oscuro que está el fondo en cada golpe, en `SHADES`: negro al empezar y, al final, el mismo 20 % del menú.
+- Los kanjis empiezan a caer medio golpe antes y tocan justo en el suyo. Destellan el primero y, más fuerte, el logo.
+- De la melodía a «Press Enter» van dos segundos. Hasta el 18/12 eran 4,7 y se le hacía lento.
+- Manda la música. Su posición avanza a saltos de 20 ms, así que el reloj es el del sistema, anclado a ella (`anchor`): medido en la primera versión,
+  cada cosa sale de 10 a 25 ms después de su golpe. Cuenta también el retraso de audio de las opciones (`noteOffset`).
+- **La primera vez no se puede saltar.** Una vez vista entera, ENTER la salta (aviso «Enter skip» abajo a la derecha).
 - Todo sale de `show(golpe)`: saltarla es ponerlo en `END`. No hay animaciones sueltas que se puedan quedar a medias.
 - Solo sale al abrir el juego (`initialized`) o al recargar los mods. Volviendo del menú, la portada está ya montada.
+- Al pulsar ENTER, «Press Enter» parpadea, los kanjis se van y, con el logo quieto, entra el menú sin fundido, que se lo lleva a su esquina.
 - `金曜夜奏` quiere decir «concierto del viernes por la noche».
 
 ### Menú principal
 
-- Opciones: Story Mode, Freeplay, Codes, Extras, Achievements, Mods, Credits y Options. Arriba y abajo, la rueda o el ratón las cambian.
+- Fondo de Hakurei II (`HakureiBackground`) con un velo negro al 20 %. Sin cerezos (decisión del usuario) ni sus pétalos: solo el anillo de la luna,
+  en rosa, que gira despacio y late con la música; dentro, la visión, recortada en círculo para no tapar sus letras.
+- Arriba a la izquierda, «Friday Night Funkin'» y «♪ Playground 2026» en rosa. Debajo, la lista grande (Airnt 44): la elegida en rosa y 25 px a la
+  derecha; las demás, blancas al 60 %. Debajo del anillo, la descripción de la opción; abajo a la derecha, la versión.
+- Opciones: Story Mode, Freeplay, Codes, Extras, Achievements, Credits y Options (Mods se quitó el 18/12/2026). Arriba y abajo, la rueda o el ratón las cambian.
 - Las opciones con varias visiones se turnan solas cada 4,2 s; izquierda y derecha las pasan a mano.
-- Al elegir, la visión se acerca hasta envolver la pantalla y se entra con el fundido de siempre. Los logros entran sin fundido.
+- **Llegada desde la portada** (`fromTitle`): el logo va del centro a su esquina (0,6 s) y las opciones entran detrás desde muy a la izquierda, una cada
+  0,1 s, como en Hakurei II, mientras el anillo crece hasta su sitio. Desde los logros, todo por la izquierda y más corto. Detrás de un fundido, ya montado.
+- Al elegir, la opción parpadea y todo lo demás se desvanece, también el anillo y la visión, que no cambia de tamaño (decisión del usuario, 18/12/2026);
+  se entra con el fundido de siempre. A los logros,
+  el menú se aparta a la izquierda y se pasa sin fundido. ESC vuelve a la portada también sin fundido: el logo deshace
+  el camino mientras se va lo demás (0,5 s), y allí aparecen los kanjis y «Press Enter».
 
 ### Logros
 
-- Salen los no ocultos y los ocultos ya conseguidos, por orden. Los que faltan, como `???`, con su descripción.
-- Caben 9 filas; con más, la lista se desplaza. Los que tienen contador llevan barra en la carta.
+- Mismo fondo que el menú, con el velo al 55 % (cambia poco a poco al pasar de uno a otro).
+- Barra de arriba: «★ Achievements» y, a la derecha, «unlocked 5 / 7» con su barra. Abajo, las teclas.
+- Una fila de iconos de 144 px (caben 7; con más, se desplaza para tener el elegido en medio). El elegido, con borde y brillo rosas. Los que faltan, con
+  la interrogación de lo cerrado del Freeplay y «? ? ?».
+- Debajo, la ficha del elegido: icono grande, nombre, descripción (también de los que faltan), estado, número y, si tiene contador, su progreso con barra.
+- Flechas (las cuatro), la rueda o el ratón cambian el elegido. Salen los no ocultos y los ocultos ya conseguidos, por orden.
 - RESET pregunta y borra el elegido.
 
-### Fondo
+### Común
 
-- Los pétalos, el giro del círculo y el encuadre son estáticos: la pantalla siguiente los pinta donde los dejó la anterior. `menu` y `aside`
-  dicen hacia dónde va el encuadre (en los logros, la luna se aparta para quedar detrás de la carta).
-- El círculo y la franja de la opción elegida laten con la música, una vez por compás (3 golpes: `NightScene.pulse`). `NightScene.gust` es una racha de viento.
-- Con «Flashing Lights» apagado, los destellos quedan al 25 %. Con «Low Quality», menos pétalos. Sin «Shaders», las visiones no ondulan.
+- El reloj del fondo y lo oscuro de su velo son estáticos (`HakureiBackground`): de una pantalla a otra sigue donde iba.
+- El anillo late con la música, una vez por compás (3 golpes: `MenuBeat.pulse`).
+- Con «Flashing Lights» apagado, los destellos de la intro quedan al 25 % y «Press Enter» no parpadea al pulsarlo. Sin «Shaders», las visiones no ondulan
+  y el fondo es un tono liso.
 
 ## Invariantes (no romper)
 
 - **Ni BF, ni GF, ni altavoces, ni notas** en la portada (decisión del usuario). Las visiones son capturas del juego y ahí sí puede salir BF en el mapa.
 - La primera vez, la intro no se salta (decisión del usuario).
 - Nada de la intro se coloca a ojo: todo en un golpe de la música, y los textos, en inglés.
-- Los letreros no salen palabra por palabra (se probó y no le gustó).
-- Entre estas pantallas no se llama a `Paths.clearStoredMemory()`: habría que volver a cargar el fondo y se notaría el corte. `TitleState` solo
-  limpia al abrir el juego.
+- Los letreros no salen palabra por palabra (se probó y no le gustó): a máquina y deprisa, como en el guion que aprobó.
+- Entre la portada, el menú y los logros no se llama a `Paths.clearStoredMemory()`: se notaría el corte. `TitleState` solo limpia al abrir el juego.
+- Sin cerezos en el menú (decisión del usuario, 18/12/2026); ni la portada ni la intro los llevan tampoco.
+- El logo está en el mismo sitio en la portada y al llegar al menú (`TitleState.LOGO_X`, `LOGO_Y`; los dos lo sacan de `HakureiStyle.logo()`).
 - La pantalla de opciones se queda como está (`menus-and-flow.md`).
 
 ## Cómo añadir o cambiar una visión
 
 1. Captura de 1280x720 en `.claude/maquetas-menus/visiones/<nombre>.png` (local).
-2. Su trozo en `VISIONS` de `tools/build_menu_art.py`, y `python tools/build_menu_art.py --visions <nombre>`.
+2. El centro y el diámetro del círculo que se enseña, en `VISIONS` de `tools/build_menu_art.py`, y `python tools/build_menu_art.py --visions <nombre>`.
 3. El nombre, en la opción que toque de `OPTIONS` (`MainMenuState`). Una imagen nueva se copia también a las builds.
 
 ## Cómo se prueba
@@ -97,3 +116,6 @@ otra sin fundido. La lista del menú va a la izquierda y, a la derecha, sobre la
 | 14/12/2026 | Primera versión, elegida entre cuatro maquetas (`.claude/maquetas-menus/`, local) |
 | 14/12/2026 | La intro, sincronizada de verdad con la música (el compás estaba mal medido: 72 ms y cruzado con las frases) y con textos nuevos: cuatro letreros en vez de seis |
 | 14/12/2026 | Los letreros vuelven a salir por líneas, los kanjis van uno por golpe y la cámara empieza tres pantallas más arriba y cae acelerando. Borradas las imágenes del menú de Psych |
+| 18/12/2026 | Fuera la opción Mods. El menú y los logros, al estilo de Hakurei II (maquetas D sin cerezos y B, elegidas entre diez); las visiones, en círculo |
+| 18/12/2026 | La intro y la portada, también al estilo de Hakurei II, con los mismos textos y golpes; el logo viaja entre la portada y el menú. Fuera la noche de Touhou (`NightScene`, `NightText`, sus capas y P052) |
+| 18/12/2026 | Corregido tras su revisión: el título de la intro sale en dos segundos, la visión no se agranda al elegir y las letras repetidas ya no se juntan |

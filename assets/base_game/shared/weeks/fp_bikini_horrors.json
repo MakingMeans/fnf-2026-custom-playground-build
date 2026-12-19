@@ -53,6 +53,42 @@
 				255,
 				255
 			]
+		],
+		[
+			"Miles de Likes",
+			"bikini-icon",
+			[
+				190,
+				225,
+				46
+			]
+		],
+		[
+			"Pop-a-Corn",
+			"bikini-popbob",
+			[
+				227,
+				9,
+				255
+			]
+		],
+		[
+			"Sorry Missclick",
+			"bikini-amongbob-icon",
+			[
+				172,
+				14,
+				14
+			]
+		],
+		[
+			"Flintstone",
+			"bikini-carmaland1",
+			[
+				80,
+				235,
+				126
+			]
 		]
 	],
 	"weekCharacters": [

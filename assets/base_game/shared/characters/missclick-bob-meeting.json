@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 7,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				21.0,
+				-8.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				14.0,
+				-4.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				-1.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				4.0,
+				-2.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/sorry-missclick/amongbobmeeting",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-amongbob-icon",
+	"flip_x": false,
+	"healthbar_colors": [
+		206,
+		44,
+		44
+	],
+	"camera_position": [
+		522.0,
+		230.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

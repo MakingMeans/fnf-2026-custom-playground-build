@@ -1,0 +1,266 @@
+{
+	"animations": [
+		{
+			"anim": "gun_point",
+			"name": "gun_point",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-3.0,
+				-22.0
+			]
+		},
+		{
+			"anim": "gun_spin",
+			"name": "gun_spin",
+			"fps": 13,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-130.0,
+				-41.0
+			]
+		},
+		{
+			"anim": "gun_turn",
+			"name": "gun_turn",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-3.0,
+				-22.0
+			]
+		},
+		{
+			"anim": "gun_uo",
+			"name": "gun_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-130.0,
+				-41.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 7,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				5.0
+			]
+		},
+		{
+			"anim": "jump",
+			"name": "throw",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-186.0,
+				-28.0
+			]
+		},
+		{
+			"anim": "land",
+			"name": "landing",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-230.0,
+				-243.0
+			]
+		},
+		{
+			"anim": "look",
+			"name": "evil",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-147.0,
+				-38.0
+			]
+		},
+		{
+			"anim": "shit",
+			"name": "shit",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-243.0,
+				-44.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-23.0,
+				8.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "alt_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-175.0,
+				-45.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "miss_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-23.0,
+				8.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss-alt",
+			"name": "miss_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-23.0,
+				8.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-8.0,
+				1.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "miss_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-8.0,
+				1.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				10.0,
+				4.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "alt_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				5.0,
+				-47.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "miss_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				7.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss-alt",
+			"name": "miss_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				7.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-24.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "miss_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-25.0,
+				3.0
+			]
+		},
+		{
+			"anim": "yeah",
+			"name": "yeah",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-243.0,
+				-40.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/sorry-missclick/among_boy_default",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-amongboy1-icon",
+	"flip_x": true,
+	"healthbar_colors": [
+		52,
+		230,
+		246
+	],
+	"camera_position": [
+		171.5,
+		235.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

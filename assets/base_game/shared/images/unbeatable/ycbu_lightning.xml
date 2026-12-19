@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="ycbu_lightning.png">
+	
+	
+	<SubTexture name="lightning0000" x="243" y="0" width="120" height="837" frameX="-13" frameY="-16" frameWidth="158" frameHeight="871" />
+	<SubTexture name="lightning0001" x="114" y="0" width="127" height="839" frameX="-13" frameY="-14" frameWidth="158" frameHeight="871" />
+	<SubTexture name="lightning0002" x="365" y="0" width="128" height="832" frameX="-15" frameY="-19" frameWidth="158" frameHeight="871" />
+	<SubTexture name="lightning0003" x="0" y="0" width="112" height="842" frameX="-22" frameY="-10" frameWidth="158" frameHeight="871" />
+</TextureAtlas>

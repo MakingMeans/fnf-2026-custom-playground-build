@@ -1,11 +1,10 @@
 package states;
 
 import flixel.group.FlxGroup;
-import flixel.math.FlxRect;
-import flixel.text.FlxText.FlxTextAlign;
+import flixel.text.FlxText;
 import flixel.util.FlxSort;
-import objects.NightScene;
-import objects.NightText;
+import objects.HakureiBackground;
+import objects.HakureiStyle;
 
 #if ACHIEVEMENTS_ALLOWED
 private typedef Entry =
@@ -22,48 +21,64 @@ private typedef Entry =
 }
 
 /**
- * Los logros, como el registro de cartas de un Touhou (14/12/2026): la lista numerada a la izquierda y, a la derecha, la carta del
- * elegido. Misma noche que el menu principal (NightScene), y se entra y se sale sin fundido. RESET borra el elegido.
+ * Los logros al estilo de Hakurei II (18/12/2026; antes, el registro de cartas de Touhou del 14/12): arriba la barra con cuantos hay,
+ * una fila de iconos (se desplaza si hay mas de siete; los cerrados, con la interrogacion del Freeplay) y, debajo, la ficha del elegido.
+ * Mismo fondo que el menu principal: se entra y se sale sin fundido. RESET borra el elegido. Spec: docs/specs/title-and-menu.md.
  */
 class AchievementsMenuState extends MusicBeatState
 {
-	static inline var LIST_X:Float = 62;
-	static inline var LIST_Y:Float = 138;
-	static inline var STEP:Float = 62;
-	/** Lo ancho de la lista, y cuantas filas caben sin desplazarla. */
-	static inline var WIDTH:Float = 560;
-	static inline var ROWS:Int = 9;
-	/** Centro de la carta. */
-	static inline var CARD_X:Float = NightScene.MOON_X + NightScene.ASIDE;
-	static inline var CARD_Y:Float = 336;
+	static inline var COLUMNS:Int = 7;
+	static inline var GRID_X:Float = 60;
+	static inline var GRID_W:Float = 1160;
+	static inline var GRID_Y:Float = 112;
+	static inline var ICON:Int = 144;
+	static inline var STRIP_Y:Float = 404;
+	static inline var STRIP_H:Int = 236;
+	static inline var BIG:Int = 188;
+	/** Donde empieza el texto de la ficha. */
+	static inline var INFO_X:Float = 300;
 
 	public var curSelected:Int = 0;
 	public var options:Array<Entry> = [];
 
-	var streak:FlxSprite;
-	var title:NightText;
-	var count:NightText;
-	var list:FlxGroup;
-	var rows:Array<Array<FlxSprite>> = []; // numero, nombre, puntos y estado de cada fila
-	var glow:Array<Float> = [];
-	var card:FlxSprite;
-	var picture:FlxSprite;
-	var nameText:NightText;
-	var descText:NightText;
+	var topBar:Array<FlxSprite> = [];
+	var bottomBar:Array<FlxSprite> = [];
+	var count:FlxText;
+	var countLabel:FlxText;
+	var countBack:FlxSprite;
+	var countFill:FlxSprite;
+
+	var frames:Array<FlxSprite> = []; // el borde de cada icono
+	var backs:Array<FlxSprite> = []; // y su fondo: los iconos tienen margen transparente
+	var icons:Array<FlxSprite> = [];
+	var labels:Array<FlxText> = [];
+	var iconGlow:FlxSprite;
+
+	var strip:Array<FlxSprite> = []; // la ficha: fondo y raya
+	var info:Array<FlxSprite> = []; // lo que cambia con el elegido
+	var bigFrame:FlxSprite;
+	var bigBack:FlxSprite;
+	var bigIcon:FlxSprite;
+	var nameText:FlxText;
+	var descText:FlxText;
+	var statusValue:FlxText;
+	var numberValue:FlxText;
+	var progressKey:FlxText;
+	var progressValue:FlxText;
 	var barBack:FlxSprite;
 	var barFill:FlxSprite;
-	var progressText:NightText;
 
 	var arrived:Float = 0;
 	var leaving:Float = -1;
 	var gone:Bool = false;
 	var scroll:Float = 0;
-	var turned:Float = 0; // la carta se da la vuelta al cambiar: 0 a 1
+	var changed:Float = 1; // la ficha se rehace al cambiar: 0 a 1
+	var timeNotMoving:Float = 0;
 
 	override function create()
 	{
 		MainMenuState.ensureMenuMusic(true);
-		if (!FlxTransitionableState.skipNextTransOut) NightScene.snapToMenu();
+		var seamless:Bool = FlxTransitionableState.skipNextTransOut; // super.create() lo borra
 		super.create();
 		persistentUpdate = persistentDraw = true;
 
@@ -78,43 +93,82 @@ class AchievementsMenuState extends MusicBeatState
 		}
 		options.sort((a, b) -> FlxSort.byValues(FlxSort.ASCENDING, a.ID, b.ID));
 
-		add(new NightScene(true, true));
-		add(title = new NightText(LIST_X, 44, 'Achievement Record', 46, NightText.BOLD_ITALIC, FlxColor.WHITE, 0xFF7A1E58));
-		add(count = new NightText(LIST_X, 62, '', 28, NightText.BOLD_ITALIC, 0xFFFFD6E4, NightText.SHADE, 2, WIDTH, RIGHT));
-		add(streak = sprite('streak'));
-		add(list = new FlxGroup());
+		add(new HakureiBackground(0.55, seamless));
+
+		// los iconos
+		add(iconGlow = HakureiStyle.glow(ICON, ICON, 24));
 		for (i in 0...options.length)
 		{
-			rows.push(makeRow(i));
-			glow.push(i == curSelected ? 1 : 0);
+			var frame:FlxSprite = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
+			frame.origin.set(0, 0);
+			frames.push(frame);
+			add(frame);
+			backs.push(new FlxSprite().makeGraphic(ICON, ICON, HakureiStyle.BAR_DARK2));
+			add(backs[i]);
+			var icon:FlxSprite = new FlxSprite();
+			icons.push(icon);
+			add(icon);
+			var label:FlxText = HakureiStyle.plain(0, 0, ICON, '', 14, FlxColor.WHITE);
+			label.alignment = CENTER;
+			labels.push(label);
+			add(label);
+			refreshIcon(i);
 		}
 
-		add(card = sprite('card'));
-		add(picture = new FlxSprite());
-		add(nameText = cardText(27, NightText.BOLD, 0xFF6A1440));
-		add(descText = cardText(21, NightText.ITALIC, 0xFF7A3054));
-		add(barBack = new FlxSprite().makeGraphic(230, 10, 0xFFE3B3C8));
-		add(barFill = new FlxSprite().makeGraphic(230, 10, 0xFFB92560));
-		add(progressText = cardText(20, NightText.BOLD, 0xFFB92560));
+		// la ficha del elegido
+		var back:FlxSprite = new FlxSprite(GRID_X, STRIP_Y).makeGraphic(Std.int(GRID_W), STRIP_H, HakureiStyle.BAR_DARK);
+		back.alpha = 0.85;
+		strip.push(back);
+		strip.push(new FlxSprite(GRID_X, STRIP_Y).makeGraphic(Std.int(GRID_W), 2, HakureiStyle.PINK));
+		for (spr in strip) add(spr);
+		bigFrame = new FlxSprite(GRID_X + 23, STRIP_Y + 23).makeGraphic(BIG + 2, BIG + 2, HakureiStyle.LINE);
+		bigBack = new FlxSprite(GRID_X + 24, STRIP_Y + 24).makeGraphic(BIG, BIG, HakureiStyle.BAR_DARK2);
+		bigIcon = new FlxSprite(GRID_X + 24, STRIP_Y + 24);
+		nameText = HakureiStyle.text(INFO_X, STRIP_Y + 20, 0, '', 30, HakureiStyle.PINK);
+		var divider:FlxSprite = new FlxSprite(INFO_X, STRIP_Y + 66).makeGraphic(Std.int(GRID_X + GRID_W - 24 - INFO_X), 1, HakureiStyle.LINE);
+		descText = HakureiStyle.plain(INFO_X, STRIP_Y + 80, GRID_X + GRID_W - 40 - INFO_X, '', 19, FlxColor.WHITE);
+		var fieldY:Float = STRIP_Y + STRIP_H - 70;
+		var statusKey:FlxText = HakureiStyle.text(INFO_X, fieldY, 0, 'status', 15, HakureiStyle.LIGHT);
+		statusValue = HakureiStyle.text(INFO_X, fieldY + 20, 0, '', 22, HakureiStyle.PINK);
+		var numberKey:FlxText = HakureiStyle.text(INFO_X + 190, fieldY, 0, 'no.', 15, HakureiStyle.LIGHT);
+		numberValue = HakureiStyle.text(INFO_X + 190, fieldY + 20, 0, '', 22, FlxColor.WHITE);
+		progressKey = HakureiStyle.text(INFO_X + 380, fieldY, 0, 'progress', 15, HakureiStyle.LIGHT);
+		progressValue = HakureiStyle.text(INFO_X + 380, fieldY + 20, 0, '', 22, FlxColor.WHITE);
+		barBack = new FlxSprite(INFO_X + 380, fieldY + 52).makeGraphic(220, 6, HakureiStyle.LINE);
+		barFill = new FlxSprite(INFO_X + 380, fieldY + 52).makeGraphic(220, 6, HakureiStyle.PINK);
+		barFill.origin.set(0, 0);
+		for (spr in [bigFrame, bigBack, divider, bigIcon, nameText, descText, statusKey, statusValue, numberKey, numberValue, progressKey, progressValue, barBack, barFill])
+		{
+			info.push(spr);
+			add(spr);
+		}
+
+		// las barras de arriba y abajo
+		for (spr in HakureiStyle.bar(0, 50, true)) topBar.push(spr);
+		var star:FlxSprite = HakureiStyle.star(22);
+		star.setPosition(26, 13);
+		topBar.push(star);
+		topBar.push(HakureiStyle.text(60, 9, 0, 'Achievements', 26, HakureiStyle.PINK));
+		countBack = new FlxSprite(FlxG.width - 165, 22).makeGraphic(140, 6, HakureiStyle.LINE);
+		countFill = new FlxSprite(countBack.x, 22).makeGraphic(140, 6, HakureiStyle.PINK);
+		countFill.origin.set(0, 0);
+		count = HakureiStyle.text(0, 10, 0, '', 24, FlxColor.WHITE);
+		countLabel = HakureiStyle.text(0, 15, 0, 'unlocked', 18, HakureiStyle.LIGHT);
+		for (spr in [countBack, countFill, count, countLabel]) topBar.push(spr);
+		for (spr in HakureiStyle.bar(FlxG.height - 34, 34, false)) bottomBar.push(spr);
+		var hints:FlxText = HakureiStyle.text(0, FlxG.height - 27, FlxG.width, '', 15, HakureiStyle.LIGHT);
+		hints.alignment = CENTER;
+		HakureiStyle.setMarkup(hints, '#arrows# move   #reset# clear it   #esc# back');
+		bottomBar.push(hints);
+		for (spr in topBar.concat(bottomBar)) add(spr);
+		// cada cosa recuerda su altura (ID): entran y salen desde ahi
+		for (spr in topBar.concat(bottomBar).concat(strip).concat(info)) spr.ID = Std.int(spr.y);
 
 		refreshCount();
-		refreshCard();
+		refreshInfo();
 		scroll = targetScroll();
-		streak.y = rowY(curSelected) - 15;
 		place(0);
 	}
-
-	function sprite(name:String):FlxSprite
-	{
-		var spr:FlxSprite = new FlxSprite().loadGraphic(Paths.image('nightmenu/$name'));
-		spr.antialiasing = ClientPrefs.data.antialiasing;
-		spr.moves = false;
-		return spr;
-	}
-
-	/** Letra sobre la carta: oscura y sin resplandor. */
-	function cardText(size:Int, style:String, color:FlxColor):NightText
-		return new NightText(0, 0, '', size, style, color, FlxColor.WHITE, 0, 286, CENTER);
 
 	function makeAchievement(achievement:String, data:Achievement, unlocked:Bool, mod:String = null):Entry
 	{
@@ -131,34 +185,17 @@ class AchievementsMenuState extends MusicBeatState
 		};
 	}
 
-	function makeRow(i:Int):Array<FlxSprite>
+	/** El icono de un logro: el suyo si esta conseguido y, si no, la interrogacion de lo cerrado del Freeplay. */
+	function refreshIcon(i:Int)
 	{
 		var option:Entry = options[i];
-		var number:NightText = new NightText(0, 0, 'No.' + StringTools.lpad('${i + 1}', '0', 2), 22, NightText.ITALIC, 0xFFCDB9E2);
-		var name:NightText = new NightText(0, 0, option.displayName, 28, NightText.BOLD, option.unlocked ? FlxColor.WHITE : 0xFFCDB9E2);
-		var state:NightText = new NightText(0, 0, option.unlocked ? 'Obtained' : '-   -   -', 22, NightText.ITALIC, option.unlocked ? 0xFFFFA9C8 : 0xFFB09ACB);
-		var dots:FlxSprite = sprite('dots'); // los puntos rellenan el hueco entre el nombre y el estado
-		dots.clipRect = new FlxRect(0, 0, Math.max(0, Math.floor((WIDTH - 78 - name.width - state.width - 26) / 5) * 5), 4);
-		var row:Array<FlxSprite> = [number, name, dots, state];
-		for (spr in row) list.add(spr);
-		return row;
+		loadIcon(icons[i], option, ICON);
+		labels[i].text = option.unlocked ? option.displayName : '? ? ?';
+		labels[i].color = i == curSelected ? HakureiStyle.PINK : option.unlocked ? FlxColor.WHITE : HakureiStyle.DIM;
 	}
 
-	inline function rowY(i:Int):Float
-		return LIST_Y + (i - scroll) * STEP;
-
-	/** Con mas logros de los que caben, la lista se desplaza para dejar a la vista el siguiente al elegido. */
-	function targetScroll():Float
-		return FlxMath.bound(curSelected - (ROWS - 2), 0, Math.max(0, options.length - ROWS));
-
-	function refreshCount()
-		count.text = '${options.filter(o -> o.unlocked).length} / ${options.length}';
-
-	function refreshCard()
+	function loadIcon(spr:FlxSprite, option:Entry, size:Int)
 	{
-		var option:Entry = options[curSelected];
-		turned = 0;
-
 		var graphic = null;
 		var smooth:Bool = ClientPrefs.data.antialiasing;
 		if (option.unlocked)
@@ -174,46 +211,88 @@ class AchievementsMenuState extends MusicBeatState
 			if (graphic == null) graphic = Paths.image('unknownMod');
 			#if MODS_ALLOWED Mods.loadTopMod(); #end
 		}
-		else graphic = Paths.image('achievements/lockedachievement');
-		picture.loadGraphic(graphic);
-		picture.antialiasing = smooth;
+		else graphic = Paths.image('freeplay/ui/locked');
+		spr.loadGraphic(graphic);
+		spr.antialiasing = smooth;
+		spr.setGraphicSize(size, size);
+		spr.updateHitbox();
+	}
 
-		nameText.text = option.displayName;
+	/** Con mas logros de los que caben, la fila se desplaza para tener el elegido en medio. */
+	function targetScroll():Float
+		return FlxMath.bound(curSelected - Std.int(COLUMNS / 2), 0, Math.max(0, options.length - COLUMNS));
+
+	function refreshCount()
+	{
+		var got:Int = options.filter(o -> o.unlocked).length;
+		HakureiStyle.setMarkup(count, '$got #/ ${options.length}#');
+		count.x = countBack.x - 15 - count.width;
+		countLabel.x = count.x - 12 - countLabel.width;
+		countFill.scale.x = options.length > 0 ? got / options.length : 0;
+	}
+
+	function refreshInfo()
+	{
+		changed = 0;
+		if (options.length < 1)
+		{
+			for (spr in info) spr.visible = false;
+			return;
+		}
+		var option:Entry = options[curSelected];
+		loadIcon(bigIcon, option, BIG);
+		HakureiStyle.setText(nameText, option.unlocked ? option.displayName.toUpperCase() : '? ? ?');
 		descText.text = option.description;
+		HakureiStyle.setText(statusValue, option.unlocked ? 'OBTAINED' : 'LOCKED');
+		statusValue.color = option.unlocked ? HakureiStyle.PINK : HakureiStyle.LIGHT;
+		HakureiStyle.setText(numberValue, StringTools.lpad('${curSelected + 1}', '0', 2) + ' / ' + StringTools.lpad('${options.length}', '0', 2));
 		var progress:Bool = option.maxProgress > 0;
-		barBack.visible = barFill.visible = progressText.visible = progress;
-		if (progress) progressText.text = CoolUtil.floorDecimal(option.curProgress, option.decProgress) + ' / ' + CoolUtil.floorDecimal(option.maxProgress, option.decProgress);
+		progressKey.visible = progressValue.visible = barBack.visible = barFill.visible = progress;
+		if (progress)
+		{
+			HakureiStyle.setText(progressValue,
+				CoolUtil.floorDecimal(option.curProgress, option.decProgress) + ' / ' + CoolUtil.floorDecimal(option.maxProgress, option.decProgress));
+			barFill.scale.x = FlxMath.bound(option.curProgress / option.maxProgress, 0, 1);
+		}
+	}
+
+	function select(i:Int)
+	{
+		if (i == curSelected || options.length < 2) return;
+		var last:Int = curSelected;
+		curSelected = FlxMath.wrap(i, 0, options.length - 1);
+		FlxG.sound.play(Paths.sound('touhou/menu_select'));
+		refreshIcon(last);
+		refreshIcon(curSelected);
+		refreshInfo();
 	}
 
 	override function update(elapsed:Float)
 	{
 		if (leaving < 0 && subState == null)
 		{
-			var add:Int = (controls.UI_DOWN_P ? 1 : 0) - (controls.UI_UP_P ? 1 : 0);
+			var add:Int = (controls.UI_RIGHT_P || controls.UI_DOWN_P ? 1 : 0) - (controls.UI_LEFT_P || controls.UI_UP_P ? 1 : 0);
 			if (FlxG.mouse.wheel != 0) add = FlxG.mouse.wheel > 0 ? -1 : 1;
-			if (add != 0 && options.length > 1)
-			{
-				curSelected = FlxMath.wrap(curSelected + add, 0, options.length - 1);
-				FlxG.sound.play(Paths.sound('touhou/menu_select'));
-				refreshCard();
-			}
-			if (controls.RESET && (options[curSelected].unlocked || options[curSelected].curProgress > 0)) openSubState(new ResetAchievementSubstate(this));
+			if (add != 0 && options.length > 1) select(FlxMath.wrap(curSelected + add, 0, options.length - 1));
+			updateMouse(elapsed);
+			if (options.length > 0 && controls.RESET && (options[curSelected].unlocked || options[curSelected].curProgress > 0))
+				openSubState(new ResetAchievementSubstate(this));
 			else if (controls.BACK)
 			{
 				FlxG.sound.play(Paths.sound('touhou/menu_cancel'));
-				NightScene.gust = 0.5;
 				leaving = 0;
 			}
 		}
 
-		arrived = Math.min(1, arrived + elapsed * 1.5);
-		turned = Math.min(1, turned + elapsed * 4.5);
+		arrived = Math.min(1, arrived + elapsed * 1.6);
+		changed = Math.min(1, changed + elapsed * 6);
 		scroll = FlxMath.lerp(targetScroll(), scroll, Math.exp(-elapsed * 14));
 		if (leaving >= 0)
 		{
 			leaving += elapsed;
 			if (leaving > 0.4 && !gone)
 			{
+				// mismo fondo: vuelta al menu sin fundido
 				gone = true;
 				FlxTransitionableState.skipNextTransIn = true;
 				FlxTransitionableState.skipNextTransOut = true;
@@ -224,61 +303,76 @@ class AchievementsMenuState extends MusicBeatState
 		super.update(elapsed);
 	}
 
-	/** La lista entra y sale por la izquierda y la carta por la derecha. */
+	/** El raton elige el icono que tiene debajo. */
+	function updateMouse(elapsed:Float)
+	{
+		if (FlxG.mouse.deltaScreenX == 0 && FlxG.mouse.deltaScreenY == 0)
+		{
+			timeNotMoving += elapsed;
+			if (timeNotMoving > 2) FlxG.mouse.visible = false;
+			return;
+		}
+		FlxG.mouse.visible = true;
+		timeNotMoving = 0;
+		for (i => icon in icons)
+			if (icon.alpha > 0.5 && FlxG.mouse.overlaps(icon)) select(i);
+	}
+
+	/** Entran las barras, los iconos uno a uno y la ficha desde abajo; al salir, todo se va por donde vino. */
 	function place(elapsed:Float)
 	{
 		var out:Float = leaving < 0 ? 0 : FlxEase.cubeIn(Math.min(1, leaving / 0.36));
 		var here:Float = FlxEase.quartOut(arrived) * (1 - out);
-		title.x = LIST_X - 120 * (1 - here);
-		count.x = LIST_X - 120 * (1 - here);
-		title.alpha = count.alpha = here;
-
-		for (i => row in rows)
+		for (spr in topBar)
 		{
-			glow[i] = FlxMath.lerp(i == curSelected ? 1 : 0, glow[i], Math.exp(-elapsed * 16));
-			var y:Float = rowY(i), place:Float = i - scroll;
-			var late:Float = FlxEase.quartOut(FlxMath.bound(arrived * 1.6 - FlxMath.bound(place, 0, ROWS) * 0.06, 0, 1)) * (1 - out);
-			// las que se salen de la ventana se desvanecen
-			var alpha:Float = late * FlxMath.bound(1 + place, 0, 1) * FlxMath.bound(ROWS - place, 0, 1) * (0.78 + 0.22 * glow[i]);
-			var x:Float = LIST_X - 120 * (1 - late) + glow[i] * 10;
-			row[0].setPosition(x, y + 6);
-			row[1].setPosition(x + 78, y);
-			row[2].setPosition(x + 78 + row[1].width + 12, y + 24);
-			row[3].setPosition(x + WIDTH - row[3].width, y + 6);
-			for (spr in row)
-			{
-				spr.visible = alpha > 0.01;
-				spr.alpha = alpha;
-			}
-			row[2].alpha = alpha * 0.4;
+			spr.y = spr.ID - 50 * (1 - here);
+			spr.alpha = here * (spr == countBack ? 0.55 : spr == topBar[0] ? 0.95 : 1);
 		}
-		streak.setPosition(LIST_X - 46 - 200 * (1 - here), FlxMath.lerp(rowY(curSelected) - 15, streak.y, Math.exp(-elapsed * 18)));
-		streak.alpha = here * 0.9;
+		for (spr in bottomBar)
+		{
+			spr.y = spr.ID + 34 * (1 - here);
+			spr.alpha = here * (spr == bottomBar[0] ? 0.95 : 1);
+		}
 
-		// la carta gira sobre si misma: todo lo suyo va centrado, asi que basta con estrechar cada cosa
-		var turn:Float = Math.max(0.04, FlxEase.quartOut(turned));
-		var x:Float = CARD_X + 260 * (1 - here), y:Float = CARD_Y + Math.sin(FlxG.game.ticks / 1100) * 4;
-		center(card, x, y, turn);
-		center(picture, x, y - 106, turn * 0.88);
-		picture.scale.y = 0.88;
-		nameText.setPosition(x - nameText.width / 2, y + 18);
-		descText.setPosition(x - descText.width / 2, y + 26 + nameText.height);
-		center(barBack, x, y + 192, turn);
-		center(barFill, x, y + 192, turn);
-		progressText.setPosition(x - progressText.width / 2, y + 158);
-		nameText.scale.x = descText.scale.x = progressText.scale.x = turn;
-		for (spr in [card, picture, nameText, descText, progressText, barBack, barFill]) spr.alpha = here;
+		var step:Float = (GRID_W - ICON) / (COLUMNS - 1);
+		for (i in 0...options.length)
+		{
+			var slot:Float = i - scroll;
+			var late:Float = FlxEase.quartOut(FlxMath.bound(arrived * 1.8 - FlxMath.bound(slot, 0, COLUMNS) * 0.08, 0, 1)) * (1 - out);
+			// los que se salen de la fila se desvanecen
+			var alpha:Float = late * FlxMath.bound(slot + 1, 0, 1) * FlxMath.bound(COLUMNS - slot, 0, 1);
+			var x:Float = GRID_X + slot * step, y:Float = GRID_Y + 30 * (1 - late);
+			icons[i].setPosition(x, y);
+			backs[i].setPosition(x, y);
+			var on:Bool = i == curSelected, border:Int = on ? 2 : 1;
+			frames[i].setPosition(x - border, y - border);
+			frames[i].scale.set(ICON + border * 2, ICON + border * 2);
+			frames[i].color = on ? HakureiStyle.PINK : HakureiStyle.LINE;
+			labels[i].setPosition(x, y + ICON + 8);
+			icons[i].alpha = backs[i].alpha = frames[i].alpha = labels[i].alpha = alpha;
+			icons[i].visible = backs[i].visible = frames[i].visible = labels[i].visible = alpha > 0.01;
+			if (on)
+			{
+				iconGlow.setPosition(x + ICON / 2 - iconGlow.width / 2, y + ICON / 2 - iconGlow.height / 2);
+				iconGlow.alpha = alpha;
+			}
+		}
+		iconGlow.visible = options.length > 0;
 
-		var option:Entry = options[curSelected];
-		var done:Float = option.maxProgress > 0 ? FlxMath.bound(option.curProgress / option.maxProgress, 0, 1) : 0;
-		barFill.scale.x = turn * done;
-		barFill.x = barBack.x - barBack.width * turn * (1 - done) / 2;
-	}
-
-	function center(spr:FlxSprite, x:Float, y:Float, turn:Float)
-	{
-		spr.setPosition(x - spr.frameWidth / 2, y - spr.frameHeight / 2);
-		spr.scale.x = turn;
+		var low:Float = FlxEase.quartOut(FlxMath.bound(arrived * 1.4 - 0.25, 0, 1)) * (1 - out);
+		for (spr in strip)
+		{
+			spr.y = spr.ID + 60 * (1 - low);
+			spr.alpha = low * (spr == strip[0] ? 0.85 : 1);
+		}
+		var fresh:Float = FlxEase.quartOut(changed);
+		for (spr in info)
+		{
+			spr.y = spr.ID + 60 * (1 - low);
+			spr.alpha = low * (info.indexOf(spr) < 3 ? 1 : fresh);
+		}
+		nameText.x = INFO_X + 14 * (1 - fresh);
+		descText.x = INFO_X + 8 * (1 - fresh);
 	}
 
 	/** Borra el logro elegido (ResetAchievementSubstate). */
@@ -293,14 +387,9 @@ class AchievementsMenuState extends MusicBeatState
 		Achievements.save();
 		FlxG.save.flush();
 
-		for (spr in rows[curSelected])
-		{
-			list.remove(spr, true);
-			spr.destroy();
-		}
-		rows[curSelected] = makeRow(curSelected);
+		refreshIcon(curSelected);
 		refreshCount();
-		refreshCard();
+		refreshInfo();
 		place(0);
 	}
 }
@@ -309,7 +398,7 @@ class AchievementsMenuState extends MusicBeatState
 class ResetAchievementSubstate extends MusicBeatSubstate
 {
 	var onYes:Bool = false;
-	var answers:Array<NightText> = [];
+	var answers:Array<FlxText> = [];
 	var parent:AchievementsMenuState;
 
 	public function new(parent:AchievementsMenuState)
@@ -317,18 +406,23 @@ class ResetAchievementSubstate extends MusicBeatSubstate
 		super();
 		this.parent = parent;
 
-		var shade:FlxSprite = new FlxSprite().makeGraphic(1, 1, 0xFF0E0626);
+		var shade:FlxSprite = new FlxSprite().makeGraphic(1, 1, HakureiStyle.BAR_DARK);
 		shade.scale.set(FlxG.width, FlxG.height);
 		shade.updateHitbox();
 		shade.alpha = 0;
 		add(shade);
-		FlxTween.tween(shade, {alpha: 0.82}, 0.3, {ease: FlxEase.quartOut});
+		FlxTween.tween(shade, {alpha: 0.93}, 0.3, {ease: FlxEase.quartOut});
 
-		add(new NightText(0, 226, Language.getPhrase('reset_achievement', 'Erase this record?'), 46, NightText.BOLD_ITALIC, FlxColor.WHITE, 0xFF7A1E58, 2, FlxG.width, CENTER));
-		add(new NightText(0, 304, parent.options[parent.curSelected].displayName, 30, NightText.BOLD, 0xFFFFD6E4, NightText.SHADE, 2, FlxG.width, CENTER));
+		var title:FlxText = HakureiStyle.text(0, 236, FlxG.width, Language.getPhrase('reset_achievement', 'Erase this record?'), 40, FlxColor.WHITE);
+		var name:FlxText = HakureiStyle.text(0, 304, FlxG.width, parent.options[parent.curSelected].displayName, 26, HakureiStyle.PINK);
+		for (text in [title, name])
+		{
+			text.alignment = CENTER;
+			add(text);
+		}
 		for (i => answer in ['Yes', 'No'])
 		{
-			var text:NightText = new NightText(0, 400, Language.getPhrase(answer), 44, NightText.BOLD, FlxColor.WHITE, 0xFFFF5F98);
+			var text:FlxText = HakureiStyle.text(0, 400, 0, Language.getPhrase(answer), 40, FlxColor.WHITE);
 			text.x = FlxG.width / 2 + (i == 0 ? -120 : 120) - text.width / 2;
 			answers.push(text);
 			add(text);
@@ -363,8 +457,8 @@ class ResetAchievementSubstate extends MusicBeatSubstate
 		for (i => text in answers)
 		{
 			var on:Bool = (i == 0) == onYes;
+			text.color = on ? HakureiStyle.PINK : FlxColor.WHITE;
 			text.alpha = on ? 1 : 0.45;
-			text.scale.set(on ? 1 : 0.82, on ? 1 : 0.82);
 		}
 	}
 }

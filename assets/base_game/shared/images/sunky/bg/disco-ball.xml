@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="disco-ball.png">
+	<!-- Created with Adobe Animate version 22.0.7.214 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="dance0000" x="2513" y="0" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0001" x="2513" y="0" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0002" x="2513" y="0" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0003" x="2513" y="434" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0004" x="2513" y="434" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0005" x="2513" y="434" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0006" x="0" y="435" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0007" x="0" y="435" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0008" x="0" y="435" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0009" x="777" y="435" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0010" x="777" y="435" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0011" x="777" y="435" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0012" x="777" y="869" width="775" height="405" frameX="-60" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0013" x="777" y="869" width="775" height="405" frameX="-60" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0014" x="777" y="869" width="775" height="405" frameX="-60" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0015" x="1554" y="435" width="432" height="775" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" />
+	<SubTexture name="dance0016" x="1554" y="435" width="432" height="775" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" />
+	<SubTexture name="dance0017" x="1554" y="435" width="432" height="775" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" />
+	<SubTexture name="dance0018" x="1988" y="435" width="432" height="775" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" />
+	<SubTexture name="dance0019" x="1988" y="435" width="432" height="775" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" />
+	<SubTexture name="dance0020" x="1988" y="435" width="432" height="775" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" />
+	<SubTexture name="dance0021" x="2422" y="868" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0022" x="2422" y="868" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="dance0023" x="2422" y="868" width="775" height="432" frameX="-33" frameY="-63" frameWidth="497" frameHeight="868" rotated="true" />
+	<SubTexture name="drop0000" x="2322" y="1302" width="538" height="433" frameX="-194" frameY="-9" frameWidth="841" frameHeight="1277" rotated="true" />
+	<SubTexture name="drop0001" x="2862" y="1302" width="527" height="437" frameX="-13" frameY="-360" frameWidth="841" frameHeight="1277" />
+	<SubTexture name="drop0002" x="0" y="0" width="865" height="433" frameX="-293" frameY="-398" frameWidth="841" frameHeight="1277" rotated="true" />
+	<SubTexture name="drop0003" x="867" y="0" width="865" height="433" frameX="-293" frameY="-398" frameWidth="841" frameHeight="1277" rotated="true" />
+	<SubTexture name="drop0004" x="0" y="1303" width="700" height="427" frameX="-395" frameY="-400" frameWidth="841" frameHeight="1277" rotated="true" />
+	<SubTexture name="drop0005" x="0" y="1303" width="700" height="427" frameX="-395" frameY="-400" frameWidth="841" frameHeight="1277" rotated="true" />
+	<SubTexture name="drop0006" x="1734" y="0" width="777" height="433" frameX="-313" frameY="-397" frameWidth="841" frameHeight="1277" rotated="true" />
+	<SubTexture name="drop0007" x="1734" y="0" width="777" height="433" frameX="-313" frameY="-397" frameWidth="841" frameHeight="1277" rotated="true" />
+	<SubTexture name="drop0008" x="1554" y="1212" width="766" height="434" frameX="-328" frameY="-400" frameWidth="841" frameHeight="1277" rotated="true" />
+	<SubTexture name="drop0009" x="777" y="1276" width="766" height="433" frameX="-328" frameY="-400" frameWidth="841" frameHeight="1277" rotated="true" />
+	<SubTexture name="drop0010" x="0" y="869" width="775" height="432" frameX="-324" frameY="-397" frameWidth="841" frameHeight="1277" rotated="true" />
+	<SubTexture name="drop0011" x="0" y="869" width="775" height="432" frameX="-324" frameY="-397" frameWidth="841" frameHeight="1277" rotated="true" />
+</TextureAtlas>

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-87.03,
+				-72.32
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-78.03,
+				3.68
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-93.03,
+				-75.32
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-88.03,
+				22.68
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-90.03,
+				-11.32
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/miles-de-likes/gary",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-icon",
+	"flip_x": false,
+	"healthbar_colors": [
+		190,
+		225,
+		46
+	],
+	"camera_position": [
+		379.0,
+		90.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.612903,
+	"vocals_file": ""
+}

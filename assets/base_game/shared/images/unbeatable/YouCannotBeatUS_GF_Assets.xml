@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="YouCannotBeatUS_GF_Assets.png">
+	
+	
+	<SubTexture name="GF Cheer0000" x="0" y="0" width="663" height="711" pivotX="277.5" pivotY="408.95" frameX="-13" frameY="-8" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0001" x="665" y="0" width="663" height="704" frameX="-13" frameY="-15" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0002" x="665" y="0" width="663" height="704" frameX="-13" frameY="-15" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0003" x="1330" y="0" width="663" height="692" frameX="-13" frameY="-27" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0004" x="1330" y="0" width="663" height="692" frameX="-13" frameY="-27" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0005" x="1330" y="0" width="663" height="692" frameX="-13" frameY="-27" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0006" x="2660" y="0" width="663" height="682" frameX="-13" frameY="-37" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0007" x="2660" y="0" width="663" height="682" frameX="-13" frameY="-37" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0008" x="2660" y="0" width="663" height="682" frameX="-13" frameY="-37" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0009" x="1995" y="0" width="663" height="684" frameX="-13" frameY="-35" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0010" x="1995" y="0" width="663" height="684" frameX="-13" frameY="-35" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0011" x="1995" y="0" width="663" height="684" frameX="-13" frameY="-35" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0012" x="1995" y="0" width="663" height="684" frameX="-13" frameY="-35" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Cheer0013" x="1995" y="0" width="663" height="684" frameX="-13" frameY="-35" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0000" x="2031" y="2052" width="679" height="650" pivotX="272.5" pivotY="418.95" frameX="-5" frameY="-69" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0001" x="2031" y="2052" width="679" height="650" frameX="-5" frameY="-69" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0002" x="680" y="2709" width="679" height="649" frameX="-5" frameY="-70" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0003" x="680" y="2709" width="679" height="649" frameX="-5" frameY="-70" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0004" x="0" y="2709" width="678" height="650" frameX="-6" frameY="-69" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0005" x="0" y="2709" width="678" height="650" frameX="-6" frameY="-69" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0006" x="677" y="2052" width="675" height="652" frameX="-7" frameY="-67" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0007" x="677" y="2052" width="675" height="652" frameX="-7" frameY="-67" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0008" x="0" y="2052" width="675" height="655" frameX="-7" frameY="-64" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0009" x="0" y="2052" width="675" height="655" frameX="-7" frameY="-64" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0010" x="669" y="1385" width="670" height="661" frameX="-10" frameY="-58" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0011" x="669" y="1385" width="670" height="661" frameX="-10" frameY="-58" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0012" x="0" y="1385" width="667" height="665" frameX="-11" frameY="-54" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0013" x="0" y="1385" width="667" height="665" frameX="-11" frameY="-54" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0014" x="2001" y="713" width="665" height="668" frameX="-13" frameY="-51" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0015" x="2701" y="1385" width="679" height="656" frameX="-5" frameY="-63" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0016" x="2701" y="1385" width="679" height="656" frameX="-5" frameY="-63" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0017" x="1354" y="2052" width="675" height="652" frameX="-7" frameY="-67" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0018" x="1354" y="2052" width="675" height="652" frameX="-7" frameY="-67" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0019" x="1341" y="1385" width="674" height="660" frameX="-8" frameY="-59" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0020" x="1341" y="1385" width="674" height="660" frameX="-8" frameY="-59" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0021" x="2668" y="713" width="671" height="668" frameX="-9" frameY="-51" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0022" x="2668" y="713" width="671" height="668" frameX="-9" frameY="-51" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0023" x="0" y="713" width="667" height="670" frameX="-11" frameY="-49" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0024" x="0" y="713" width="667" height="670" frameX="-11" frameY="-49" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0025" x="669" y="713" width="665" height="670" frameX="-13" frameY="-49" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0026" x="669" y="713" width="665" height="670" frameX="-13" frameY="-49" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0027" x="1336" y="713" width="663" height="670" frameX="-13" frameY="-49" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0028" x="1336" y="713" width="663" height="670" frameX="-13" frameY="-49" frameWidth="745" frameHeight="720" />
+	<SubTexture name="GF Dancing Beat0029" x="2017" y="1385" width="682" height="660" frameX="-3" frameY="-59" frameWidth="745" frameHeight="720" />
+</TextureAtlas>

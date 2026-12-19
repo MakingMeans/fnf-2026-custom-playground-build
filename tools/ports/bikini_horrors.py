@@ -7,7 +7,8 @@ Necesita Pillow y el ffmpeg de Krita (tools/ports/codename.py). Es idempotente.
   --register  solo anade escenarios y personajes a stageList/characterList y la semana a weekList.txt (listas
               compartidas: se hace aparte, con el candado de compilar si hay otra linea de trabajo a la vez)
 
-Hoy: Powerscaling, Paracetamol y Rempalago (charts/hard.json). La logica va en Haxe:
+Hoy: Powerscaling, Paracetamol, Rempalago, Trick or Trouble, SteamUnlocked, Barnacles y, desde el 18/12/2026, Miles de
+Likes, Pop-a-Corn, Sorry Missclick y Flintstone (charts/hard.json). La logica va en Haxe:
   source/states/stages/BikiniStage.hx           lo comun del mod (songs/PlayScripts.hx, holdNoteAnim.hx, eventos de
                                                 data/events/, pausa data/states/pauseMenu.hx, game over
                                                 data/scripts/customGameOver.hx, titulos de ventana)
@@ -16,7 +17,11 @@ Hoy: Powerscaling, Paracetamol y Rempalago (charts/hard.json). La logica va en H
   source/states/stages/PowerscalingStage.hx     escenario "bob_cave"
   source/states/stages/ParacetamolStage.hx      escenario "paracetamol"
   source/states/stages/RempalagoStage.hx        escenario "karate" (6 teclas)
-Una cancion nueva (Trick or Trouble, SteamUnlocked): una entrada en SONGS con su funcion de escenario, su clase que
+  source/states/stages/MilesDeLikesStage.hx     escenario "bite" (barra de YouTube, sustos)
+  source/states/stages/PopACornStage.hx         escenario "circus" (CRT, reloj)
+  source/states/stages/SorryMissclickStage.hx   escenario "missclick" (tripulantes, reunion, flechas que botan)
+  source/states/stages/FlintstoneStage.hx       escenario "semen" (pixel, camara de fondo, barro)
+Una cancion nueva: una entrada en SONGS con su funcion de escenario, su clase que
 herede de BikiniStage y lo que necesite de comun en COMMON_* (shaders, pieles de notas, sonidos...).
 
 Lo que escribe:
@@ -185,7 +190,11 @@ def copy_icon(mod_icon):
 
 
 # ------------------------------------------------------------------ chart
-def load_chart(song_dir, difficulty='hard'):
+def load_chart(song_dir, difficulty='hard', reverse_ties=False):
+    """(chart, eventos, meta). reverse_ties: los eventos del mismo instante, del ultimo al primero, que es como los lanza
+    Codename (los ordena de mayor a menor tiempo sin desordenar los iguales y los saca por el final con pop()). Se nota en
+    Flintstone (21,9 s: la saturacion a 0,1 y a 1 a la vez; gana la que el chart trae primero) y en las letras de Sorry
+    Missclick (la "A" va antes que su desplazamiento)."""
     chart = cn.read_json(os.path.join(song_dir, 'charts', difficulty + '.json'))
     events = list(chart.get('events') or [])
     events_path = os.path.join(song_dir, 'events.json')
@@ -194,6 +203,10 @@ def load_chart(song_dir, difficulty='hard'):
         events += (extra.get('events') or []) if isinstance(extra, dict) else (extra or [])
     meta_path = os.path.join(song_dir, 'meta.json')
     meta = cn.read_json(meta_path) if os.path.exists(meta_path) else {}
+    if reverse_ties:
+        events.reverse()
+        events.sort(key=lambda e: e['time'])
+        return chart, events, meta
     # a la vez, "Change Character" antes que lo demas: un "Play Animation" del mismo instante es para el personaje nuevo
     # (Paracetamol: "phrase" de whatswrong, "sienten" de la abuela Jorgi; el chart los trae antes del cambio)
     events.sort(key=lambda e: (e['time'], e['name'] != 'Change Character'))
@@ -229,7 +242,7 @@ def make_event_hook(song, char_names, lines):
 
 def port_chart(song):
     song_dir = src('songs', song['folder'])
-    chart, events, meta = load_chart(song_dir)
+    chart, events, meta = load_chart(song_dir, reverse_ties=song.get('reverse_ties', False))
     if song.get('chart_pre'):
         song['chart_pre'](song, chart)
     length = cn.probe(os.path.join(song_dir, 'song', 'Inst.ogg'))['duration'] * 1000
@@ -241,7 +254,7 @@ def port_chart(song):
         event_hook=make_event_hook(song, song['char_names'], lines), end_time=length,
         # sin disableNoteRGB: las flechas del mod ya traen color (BikiniStage les quita el tinte), pero los chispazos
         # son los de Psych, que se tintan como las notas normales (Codename usaba sus chispazos de colores)
-        extra={'arrowSkin': 'bikini/notes/default', 'splashSkin': ''})
+        extra={'arrowSkin': song.get('note_skin', 'bikini/notes/default'), 'splashSkin': ''})
     if song.get('chart_fix'):
         song['chart_fix'](song, chart, out, extras)
     name = song['name']
@@ -293,6 +306,9 @@ def port_character(song, mod_name, info, stage, tmp):
         # <char name="..."> del escenario: su sitio, escala y cameraOffset en vez de los del hueco (flip no: el evento del
         # mod crea el personaje con el isPlayer de la strumline)
         slot = dict(slot, scale=[pose['scale']] * 2, camxoffset=pose['camxoffset'], camyoffset=pose['camyoffset'])
+        if song.get('start_pose'):
+            # Stage.isCharFlipped: con pose propia, el volteado es el de la pose (false si no lo dice)
+            slot['flip'] = pose['flip']
     scale = float(root.get('scale', 1)) * slot['scale'][0]
     factor = tf.fit_factor(scale, max_zoom, SCREEN_SCALE)
     icons = {i: icon_name(i) for i in COMMON_ICONS + song.get('icons', [])}
@@ -318,7 +334,7 @@ def stage_pose(stage, mod_name):
             def num(key, default):
                 return float(node.get(key)) if node.get(key) is not None else default
             return {'x': num('x', 0), 'y': num('y', 0), 'scale': num('scale', 1), 'camxoffset': num('camxoffset', 0),
-                    'camyoffset': num('camyoffset', 0)}
+                    'camyoffset': num('camyoffset', 0), 'flip': node.get('flip') == 'true' or node.get('flipX') == 'true'}
     return None
 
 
@@ -585,6 +601,119 @@ EXTRA_LANE = 'Extra Lane'
 GF_SING = 'GF Sing'
 
 
+def shader(name, out=None, patch=None):
+    """shaders/<name>.frag del mod -> shaders/bikini-<out>.frag, con los arreglos comunes y los de `patch` (pares)."""
+    text = fix_shader(open(src('shaders', name + '.frag'), encoding='utf-8-sig').read())
+    for old, new in patch or []:
+        if old not in text:
+            raise SystemExit('shader %s: no esta "%s"' % (name, old))
+        text = text.replace(old, new)
+    path = dst('shaders/bikini-%s.frag' % (out or name))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+    copied.append(path)
+
+
+def font(name, out):
+    path = os.path.join(FONTS, out)
+    cn.copy_file(src('fonts', name), path)
+    copied.append(path)
+
+
+def stage_bite(song, textures):
+    """Miles de Likes, escenario "bite" (data/stages/bite.xml). La camara esta fija a 0.56 (+ "Add Camera Zoom" de 0.05 y
+    los "bops"): 0.62. Los atlas de la camara y del susto son de 8192; "josejuanlike" va en el HUD a 0.8. Ademas, los
+    botones de la barra de YouTube (images/china) y su fuente."""
+    img = lambda *p: src('images', 'stages', 'bite', *p)  # noqa: E731
+    base = song['name'] + '/stage/'
+    for name in ('bite_bg_behind', 'bite_bg', 'bite_door_r', 'bite_door_l', 'bite_bg_r', 'bite_bg_l', 'bite_fg', 'camara_bg',
+                 'PissScare', 'GaryScare'):
+        fit_loose(img(name + '.png'), base + name, 1.2, 0.62, textures)
+    for name in ('black', 'help_wanted', 'fnab_title', 'win'):
+        fit_loose(img(name + '.png'), base + name, 1.45, 0.62, textures)
+    fit_atlas(img('camera.png'), img('camera.xml'), base + 'camera', 1.1, 0.62, textures)
+    fit_atlas(img('bobscare.png'), img('bobscare.xml'), base + 'bobscare', 1.5, 0.62, textures)
+    hud = song['name'] + '/hud/'
+    fit_atlas(src('images', 'josejuanlike.png'), src('images', 'josejuanlike.xml'), hud + 'josejuanlike', 0.8, 1, textures)
+    for name in ('pause', 'skip', 'volume'):
+        copy_image('china/' + name, hud + name)
+    font('Roboto-Regular.ttf', 'bikini-roboto.ttf')
+
+
+#: crt.frag cuenta de 0 a 1 en la textura del filtro, que OpenFL agranda cuando la camara se inclina (ver
+#: bikini-splitScreen.frag): iView es el tamano de la vista en pixeles de esa textura.
+CRT_PATCH = [
+    ('uniform float blur;\n', 'uniform float blur;\nuniform vec2 iView; // vista de la camara en pixeles de la textura (OpenFL '
+     'la agranda al inclinarla)\n\nvec2 viewFrac() {\n    if (iView.x > 0.0 && iView.y > 0.0) return min(iView / '
+     'openfl_TextureSize, vec2(1.0));\n    return vec2(1.0);\n}\n'),
+    ('vec2 curvedUV = curveUV(openfl_TextureCoordv);', 'vec2 frac = viewFrac();\n    vec2 curvedUV = curveUV('
+     'openfl_TextureCoordv / frac);'),
+    ('vec2 uv = clamp(curvedUV, 0.0, 1.0);', 'vec2 uv = clamp(curvedUV, 0.0, 1.0) * frac;'),
+]
+
+
+def stage_circus(song, textures):
+    """Pop-a-Corn, escenario "circus" (data/stages/circus.xml). Zoom de la camara 0.4-0.7 (+ "bops"): 0.75. Las capas del
+    circo no se recortan (el shader "glitching" del final corta la imagen entera en franjas); las de Luther, si."""
+    img = lambda *p: src('images', 'stages', 'circus', *p)  # noqa: E731
+    base = song['name'] + '/stage/'
+    for name in ('suelo', 'escenario', 'cortina_detras', 'cortine_delante', 'flores', 'burbujas', 'coso', 'bloques'):
+        fit_loose(img(name + '.png'), base + name, 1, 0.75, textures, crop=False)
+    for name in ('fondo', 'plataforma4', 'montanas', 'plataforma3', 'plataforma2', 'plataforma1', 'ojos'):
+        fit_loose(img('luther', name + '.png'), base + 'luther_' + name, 1, 0.75, textures)
+    for name in ('kevin', 'temubob', 'bob_doll', 'banshi'):
+        copy_image('stages/circus/' + name, base + name)
+    shader('crt', patch=CRT_PATCH)
+    shader('glitching')
+    font('Camera.ttf', 'bikini-camera.ttf')
+
+
+#: Sonidos de los tripulantes de Sorry Missclick (missclick.hx)
+MISSCLICK_SOUNDS = ['holabobtrip', 'kevindie', 'fazrun', 'fazstop', 'gogglehit1', 'gogglehit2', 'gogglehit3', 'gogglehit4',
+                    'popbubble', 'purplejump', 'treesplat', 'shardpurple', 'justhit']
+
+
+def stage_missclick(song, textures):
+    """Sorry Missclick, escenario "missclick" (data/stages/missclick.xml). La camara empieza a 2.25 en el cielo y baja; luego
+    0.6-1.25: nada se reduce (los atlas de los tripulantes son pequenos), solo se recortan las imagenes sueltas. Ademas, el
+    globo de los mensajes de la reunion con sus iconos y los sonidos."""
+    img = lambda *p: src('images', 'stages', 'missclick', *p)  # noqa: E731
+    base = song['name'] + '/stage/'
+    for name, scale in (('sky', 1.1), ('sun', 1), ('suelo', 1), ('wheel', 1), ('volcan', 1), ('sandy_back', 1),
+                        ('sandy_mesa', 1), ('tree', 1), ('gun', 1), ('defeat', 2.3), ('among_bird', 0.5)):
+        fit_loose(img(name + '.png'), base + name, scale, 2.25, textures)
+    copy_image('stages/missclick/cup', base + 'cup')
+    for f in sorted(os.listdir(img('crew'))):
+        if f.endswith('.png'):
+            copy_image('stages/missclick/crew/' + f[:-4], base + 'crew/' + f[:-4])
+    for i in range(1, 7):
+        copy_image('stages/missclick/shards/purpleshard%d' % i, base + 'shard%d' % i)
+    hud = song['name'] + '/hud/'
+    for name in ('report', 'diag', 'red', 'tree', 'bf', 'bluezer', 'cabrona', 'mahyo', 'leegee', 'holabob', 'purp', 'cheezit'):
+        copy_image('missclick/' + name, hud + name)
+    for name in MISSCLICK_SOUNDS:
+        convert_sound(src('sounds', name + '.ogg'), 'sounds/bikini/%s.ogg' % name)
+
+
+def stage_semen(song, textures):
+    """Flintstone (data/stages/semen.xml): pixel art a zoom 2, sin reducir ni recortar. La piel de las flechas
+    (notes_flintstone), el marco de las flechas con su barra de vida, el barro y su sonido, los shaders de Game Boy y de las
+    olas, y el video del final (AfterFlintstoneState)."""
+    base = song['name'] + '/stage/'
+    for name in ('sky', 'entrance', 'gravestone', 'stage', 'hans', 'foreground'):
+        copy_image('stages/semen/' + name, base + name)
+    hud = song['name'] + '/hud/'
+    for name in ('notes_bg', 'notes_bg_downscroll', 'healthbar_fill', 'mud'):
+        copy_image('stages/semen/' + name, hud + name)
+    copy_image('game/notes/notes_flintstone', 'bikini/notes/flintstone')
+    convert_sound(src('sounds', 'spit.ogg'), 'sounds/bikini/spit.ogg')
+    shader('greenPixel')
+    shader('holandesShader')
+    out = os.path.join(VIDEOS, song['name'], 'end.mp4')
+    reencode_if_big(src('videos', 'ME VOY.mp4'), out)
+
+
 def rempalago_chart(song, chart):
     """El chart de Codename antes de pasarlo a Psych:
       - carriles 4 y 5 del jugador (6 teclas) -> 0 y 1 con el tipo "Extra Lane" (RempalagoStage los devuelve a 4 y 5);
@@ -840,6 +969,116 @@ SONGS = [
         'gameover_video': 'credits',
         'card': {'subtitle': 'Cristobal vs. Isaac'},
     },
+    {
+        # Jose Juan (1; centrado, con las flechas mas separadas) contra Bobby (0), Bobnie (2), Piss Bobby (3) y Gary (4), con
+        # sus flechas ocultas. La camara no se mueve. Barra de YouTube, puertas, camaras y sustos en MilesDeLikesStage.
+        'name': 'miles-de-likes', 'title': 'Miles de Likes', 'folder': 'miles-de-likes', 'stage': 'bikini-bite',
+        'stage_xml': 'bite', 'stage_func': stage_bite, 'hide_gf': True, 'reverse_ties': True, 'start_pose': True,
+        'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad'},
+        'player1': 'miles-juan', 'player2': 'miles-bobby',
+        'voices': {'Voices.ogg': 'Voices.ogg'},
+        'note_types': {}, 'icons': ['icon'],
+        'characters': {
+            'bobby': ('miles-bobby', 'dad', False, 0.62),
+            'juanbite': ('miles-juan', 'boyfriend', True, 0.62),
+            'juanintro': ('miles-juan-intro', 'boyfriend', True, 0.62),
+            'bobnie': ('miles-bobnie', 'dad', False, 0.62),
+            'pissbobby': ('miles-pissbobby', 'dad', False, 0.62),
+            'gary': ('miles-gary', 'dad', False, 0.62),
+        },
+        'extra_lines': {
+            '2': {'slot': 'dad', 'characters': ['miles-bobnie'], 'posed': True},
+            '3': {'slot': 'dad', 'characters': ['miles-pissbobby'], 'posed': True},
+            '4': {'slot': 'dad', 'characters': ['miles-gary'], 'posed': True},
+        },
+        'week_icon': 'bikini-icon', 'week_color': [190, 225, 46],
+        'window_title': 'boton de plata, boton de oro',
+        'gameover_video': 'CALLATEMIERDA',
+        'card': {'subtitle': "Bobby's crew vs. Jose Juan"},
+    },
+    {
+        # Popbob (0; Banshi en el centro de la cancion) contra Pomni (1). La GF de Psych es "el chico que se parece mucho a
+        # Pomni" (2, punto de camara); Cathy (3) canta medio transparente en el final y Cainephanes (4) solo reacciona.
+        'name': 'pop-a-corn', 'title': 'Pop-a-Corn', 'folder': 'pop-a-corn', 'stage': 'bikini-circus',
+        'stage_xml': 'circus', 'stage_func': stage_circus, 'hide_gf': False, 'reverse_ties': True, 'start_pose': True,
+        'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad', 2: 'gf'},
+        'player1': 'popacorn-pomni', 'player2': 'popacorn-popbob', 'gf': 'popacorn-chico',
+        'voices': {'Voices.ogg': 'Voices.ogg'},
+        'note_types': {}, 'icons': ['icon-popbob', 'icon-pomni', 'icon-banshi'],
+        'characters': {
+            # zoom 0.4-0.7 (+ "bops" y "Add Camera Zoom"): 0.75
+            'popbob': ('popacorn-popbob', 'dad', False, 0.75),
+            'banshi': ('popacorn-banshi', 'dad', False, 0.75),
+            'pomni': ('popacorn-pomni', 'boyfriend', True, 0.75),
+            'chicoqueseparece': ('popacorn-chico', 'girlfriend', False, 0.75),
+            'chicoqueseparece_amor': ('popacorn-chico-love', 'girlfriend', False, 0.75),
+            'cathy': ('popacorn-cathy', 'dad', False, 0.75),
+            'cainephanes': ('popacorn-cainephanes', 'girlfriend', False, 0.75),
+        },
+        'extra_lines': {
+            '3': {'slot': 'dad', 'characters': ['popacorn-cathy'], 'posed': True},
+            '4': {'slot': 'girlfriend', 'characters': ['popacorn-cainephanes'], 'posed': True},
+        },
+        'week_icon': 'bikini-popbob', 'week_color': [227, 9, 255],
+        'window_title': 'Esta cancion nos presenta a un chico que se parece mucho a Pomni',
+        'gameover_video': 'credits',
+        'card': {'subtitle': 'Popbob vs. Pomni'},
+    },
+    {
+        # Los "among bobs": Bob (0) contra Boy (1), con Girl de punto de camara (2, la GF de Psych: flip de su pose). Cada
+        # personaje tiene su sitio (<char name>) tambien al principio. Los tripulantes, la reunion y las flechas que botan
+        # (scripts/notechart.hx) en SorryMissclickStage.
+        'name': 'sorry-missclick', 'title': 'Sorry Missclick', 'folder': 'sorry-missclick', 'stage': 'bikini-missclick',
+        'stage_xml': 'missclick', 'stage_func': stage_missclick, 'hide_gf': False, 'reverse_ties': True, 'start_pose': True,
+        'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad', 2: 'gf'},
+        'player1': 'missclick-boy', 'player2': 'missclick-bob', 'gf': 'missclick-girl',
+        'voices': {'Voices.ogg': 'Voices.ogg'},
+        'note_types': {'No Anim Note': 'No Animation', 'Alt Anim Note': 'Alt Animation'},  # InvisNote: su nombre
+        'icons': ['amongbob-icon', 'amongboy1-icon', 'amongboy2-icon', 'icon-bobeltriste'],
+        'characters': {
+            'amongbob1': ('missclick-bob', 'dad', False, 1.5),
+            'amongbobsus': ('missclick-bob-sus', 'dad', False, 1.5),
+            'amongbobmeeting': ('missclick-bob-meeting', 'dad', False, 1.5),
+            'amongboy1': ('missclick-boy', 'boyfriend', True, 1.5),
+            'amongboycrew': ('missclick-boy-crew', 'boyfriend', True, 1.5),
+            'amongboymeeting': ('missclick-boy-meeting', 'boyfriend', True, 1.5),
+            'amongboyangry': ('missclick-boy-angry', 'boyfriend', True, 1.5),
+            'amonggirl': ('missclick-girl', 'girlfriend', False, 1.5),
+        },
+        'week_icon': 'bikini-amongbob-icon', 'week_color': [172, 14, 14],
+        'window_title': 'among us in real life',
+        'videos': ['brovoteoutskull', 'amongusviralscene', 'stabkiller'],
+        'card': {'subtitle': 'Among Bob vs. Among Boy'},
+    },
+    {
+        # Patchy (1) contra SpongeBob (0), Gargar y Burbuja (3) y el Holandes (5); la 2 es la tele que se vuelve DVD, que
+        # canta las notas "dvdSings" del jugador. La 4 no tiene personaje: es el pitido de poca vida (Voicesbeep.ogg), que
+        # aqui va de voces del rival. Pixel art, flechas propias y camara de fondo en FlintstoneStage.
+        'name': 'flintstone', 'title': 'Flintstone', 'folder': 'flintstone', 'stage': 'bikini-flintstone',
+        'stage_xml': 'semen', 'stage_func': stage_semen, 'hide_gf': True, 'reverse_ties': True, 'start_pose': True,
+        'note_skin': 'bikini/notes/flintstone',
+        'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad'},
+        'player1': 'flintstone-patchy', 'player2': 'flintstone-bob',
+        'voices': {'Voices.ogg': 'Voices-Player.ogg', 'Voicesbeep.ogg': 'Voices-Opponent.ogg'},
+        'note_types': {}, 'icons': ['icon-carmaland1'],
+        'characters': {
+            'sandedbob': ('flintstone-bob', 'dad', False, 3),
+            'patchyflintstone': ('flintstone-patchy', 'boyfriend', True, 3),
+            'antena3': ('flintstone-tv', 'boyfriend', False, 3),
+            'dvdflintstone': ('flintstone-dvd', 'boyfriend', False, 3),
+            'gargar': ('flintstone-gargar', 'dad', False, 3),
+            'burbuja': ('flintstone-burbuja', 'dad', False, 3),
+            'holandes': ('flintstone-holandes', 'dad', False, 3),
+        },
+        'extra_lines': {
+            '2': {'slot': 'boyfriend', 'characters': ['flintstone-tv', 'flintstone-dvd'], 'posed': True},
+            '3': {'slot': 'dad', 'characters': ['flintstone-gargar', 'flintstone-burbuja'], 'posed': True},
+            '5': {'slot': 'dad', 'characters': ['flintstone-holandes'], 'posed': True},
+        },
+        'week_icon': 'bikini-carmaland1', 'week_color': [80, 235, 126],
+        'gameover_video': 'credits',
+        'card': {'subtitle': 'Patchy vs. the lost episode'},
+    },
 ]
 
 
@@ -873,6 +1112,10 @@ def port_song(song):
     song['stage_func'](song, textures)
 
     def pos(slot):
+        # start_pose: el personaje del principio tambien tiene su <char name> (Codename lo busca antes que el hueco)
+        start = {'boyfriend': song['player1'], 'dad': song['player2'], 'girlfriend': song.get('gf')}[slot]
+        if song.get('start_pose') and start in poses:
+            return list(poses[start])
         s = stage['slots'][slot]
         return [s['x'], s['y']]
     write_json('stages/%s.json' % song['stage'], {

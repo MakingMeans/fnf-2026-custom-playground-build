@@ -16,7 +16,7 @@
 		},
 		"purple2": {
 			"name": "purple2",
-			"noteData": 0,
+			"noteData": 4,
 			"prefix": "note splash purple 2",
 			"indices": [],
 			"offsets": [
@@ -44,7 +44,7 @@
 		},
 		"blue2": {
 			"name": "blue2",
-			"noteData": 1,
+			"noteData": 5,
 			"prefix": "note splash blue 2",
 			"indices": [],
 			"offsets": [
@@ -72,7 +72,7 @@
 		},
 		"green2": {
 			"name": "green2",
-			"noteData": 2,
+			"noteData": 6,
 			"prefix": "note splash green 2",
 			"indices": [],
 			"offsets": [
@@ -100,7 +100,7 @@
 		},
 		"red2": {
 			"name": "red2",
-			"noteData": 3,
+			"noteData": 7,
 			"prefix": "note splash red 2",
 			"indices": [],
 			"offsets": [

@@ -176,7 +176,7 @@ class Mod:
         key = asset_id_noext.split('contents/', 1)[-1]
         trim = self.trims.get(key)
         if trim:
-            x, y, width, height = trim[:4]
+            x, y, width, height = (int(v) for v in trim[:4])  # algunos recortes vienen con decimales (3.0)
             full = Image.new('RGBA', (width, height), (0, 0, 0, 0))
             full.paste(img, (x, y))
             img = full

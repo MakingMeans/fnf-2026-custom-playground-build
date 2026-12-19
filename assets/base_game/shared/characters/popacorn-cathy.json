@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-101.5,
+				-127.83
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-118.35,
+				-91.83
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				103.5,
+				-132.83
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-386.5,
+				-197.83
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-81.5,
+				-122.83
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pop-a-corn/cathy",
+	"position": [
+		-180.0,
+		-500.0
+	],
+	"healthicon": "icon-cathy",
+	"flip_x": false,
+	"healthbar_colors": [
+		187,
+		196,
+		236
+	],
+	"camera_position": [
+		476.0,
+		-188.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

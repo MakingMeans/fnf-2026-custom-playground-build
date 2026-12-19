@@ -917,7 +917,7 @@ thtk). En TH06, cada pista es un wav suelto y su bucle está en un `.pos` de `th
 Cada pista es intro + bucle: `music/loops.json` guarda el punto de bucle (ms) y `backend/MusicLoops.hx` se lo pone
 a la música que suene (`loopTime`), así vuelve ahí y no al principio, como en el juego. Vale para cualquier música
 (basta añadir su clave al JSON). La intro y la portada van al compás del tema: 154 golpes por minuto desde el
-milisegundo 0 (`NightScene.BEAT`). Los generadores de mapas ya no copian la música de Mario's Madness encima.
+milisegundo 0 (`MenuBeat.BEAT`). Los generadores de mapas ya no copian la música de Mario's Madness encima.
 
 ## Niveles de prueba de 3 segundos
 

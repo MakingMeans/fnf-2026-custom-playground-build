@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="fs-three.png">
+	<SubTexture name="eventthree0000" x="840" y="1547" width="838" height="765" frameX="0" frameY="-3" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0001" x="840" y="1547" width="838" height="765" frameX="0" frameY="-3" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0002" x="0" y="775" width="838" height="771" frameX="0" frameY="-3" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0003" x="0" y="775" width="838" height="771" frameX="0" frameY="-3" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0004" x="840" y="0" width="838" height="774" frameX="0" frameY="0" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0005" x="840" y="0" width="838" height="774" frameX="0" frameY="0" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0006" x="0" y="1547" width="838" height="765" frameX="0" frameY="-3" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0007" x="0" y="1547" width="838" height="765" frameX="0" frameY="-3" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0008" x="840" y="775" width="838" height="771" frameX="0" frameY="-3" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0009" x="840" y="775" width="838" height="771" frameX="0" frameY="-3" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0010" x="0" y="0" width="838" height="774" frameX="0" frameY="0" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0011" x="0" y="0" width="838" height="774" frameX="0" frameY="0" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0012" x="0" y="2314" width="838" height="764" frameX="0" frameY="-3" frameWidth="838" frameHeight="774"/>
+	<SubTexture name="eventthree0013" x="0" y="2314" width="838" height="764" frameX="0" frameY="-3" frameWidth="838" frameHeight="774"/>
+</TextureAtlas>

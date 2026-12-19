@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="fs-two.png">
+	<SubTexture name="eventtwo0000" x="0" y="0" width="900" height="838" frameX="0" frameY="-4" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0001" x="0" y="0" width="900" height="838" frameX="0" frameY="-4" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0002" x="0" y="839" width="899" height="832" frameX="0" frameY="-4" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0003" x="0" y="839" width="899" height="832" frameX="0" frameY="-4" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0004" x="902" y="0" width="899" height="833" frameX="0" frameY="0" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0005" x="902" y="0" width="899" height="833" frameX="0" frameY="0" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0006" x="0" y="1673" width="899" height="826" frameX="0" frameY="-4" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0007" x="0" y="1673" width="899" height="826" frameX="0" frameY="-4" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0008" x="901" y="1673" width="898" height="825" frameX="0" frameY="-4" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0009" x="901" y="1673" width="898" height="825" frameX="0" frameY="-4" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0010" x="901" y="839" width="899" height="830" frameX="0" frameY="0" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0011" x="901" y="839" width="899" height="830" frameX="0" frameY="0" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0012" x="0" y="2501" width="898" height="825" frameX="0" frameY="-4" frameWidth="900" frameHeight="842"/>
+	<SubTexture name="eventtwo0013" x="0" y="2501" width="898" height="825" frameX="0" frameY="-4" frameWidth="900" frameHeight="842"/>
+</TextureAtlas>

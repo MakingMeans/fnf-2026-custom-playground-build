@@ -58,7 +58,11 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
   (Kinemorto) y `lab` (Avulsion). De Indie Cross: Crossed Out (18/12): `crossed-out` (`CrossedOutStage`) y `choma`
   (`ChomaStage`).
 - **`popUpScore`**: si la nota lleva `extraData.overrideRating` (nombre de una calificación), cuenta como esa sin mirar el
-  tiempo (notas STOLEN de Kinemorto: siempre "bad").
+  tiempo (notas STOLEN de Kinemorto: siempre "bad"). Los sprites de la calificación y del combo se sacan de `comboGroup` al acabar
+  (`removeCombo`, 19/12/2026): Psych solo los destruía, y el grupo, que se recorre en cada fotograma, crecía con cada nota (11.356
+  al final de Unbeatable).
+- **`useModHealth()`** (19/12/2026): la vida por nota de Psych 0.4 a 0.7 (0,023 por acierto, 0,0475 por fallo, y cada trozo de nota
+  larga también cura). La llaman en `createPost` los escenarios que quitan vida solos (Abandoned, Unbeatable, Night of Nights (Classic)).
 - **`storyDifficulty`** arranca en `0` (antes `1`): con `Difficulty.defaultList = ['Hard']`, 0 es Hard.
 - **Al crear**: tras `GameOverSubstate.resetVariables()` pone `OverworldState.songSecret = false` (la salida secreta
   que decide la canción la pone su escenario) y `OverworldState.songKeys = []`.
@@ -167,7 +171,7 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 ### Audio
 - `Main` llama a `backend.MusicLoops.init()`: las músicas con intro (Touhou) vuelven a su punto de bucle
   (`music/loops.json`), no al principio.
-- `TitleState` no usa `Conductor`: la intro se cuenta con el tiempo de la música (`NightScene.beatAt`, el compás de `freakyMenu`).
+- `TitleState` no usa `Conductor`: la intro se cuenta con el tiempo de la música (`MenuBeat.at`, el compás de `freakyMenu`).
 
 ### Scripts Lua/HScript
 - `FunkinLua`: `songLength = 0` si no hay `FlxG.sound.music`.
@@ -220,6 +224,7 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `backend/` | `DanmakuData`, `MusicLoops` | Jefes y partida del minijuego danmaku; puntos de bucle de la música |
 | `backend/` | `CardLife` | Las cartas en las canciones con vida propia en enteros (anillos, estrellas, corazones): `docs/specs/cards.md` |
 | `objects/` | `SongCard` | Rótulo de la canción en lugar de la cuenta atrás |
+| `objects/` | `PerspectiveSkewSprite` | Suelo, techo o pared en perspectiva, con un scroll en cada borde (de FPS Plus; Launch Sequence) |
 | `objects/` | `HoldToSkip` | Mantener Esquivar para saltar una cinemática, con círculo y texto (ver "Cinemáticas saltables") |
 | `shaders/` | `IrisShader`, `MosaicShader` | Transiciones del mapa (iris de SMW, mosaico de MM) |
 | `shaders/` | `RippleShader`, `TVStaticShader`, `VCRBorderShader` | Shaders de Mario's Madness (Bad Day, pausa, Golden Land) |
@@ -231,6 +236,7 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `states/stages/` | `SonicStage` → `YouCantRunStage` (+ `YouCantRunPixelHUD`, `YouCantRunGameOver`), `FightOrFlightStage` (+ `FightOrFlightHUD`, `FightOrFlightGameOver`), `FatalityStage` (+ `FatalPopup`, `FatalHand`, `FatalityGameOver`); `objects/SonicStartScreen` | Vs Sonic.exe extras (You Can't Run, Fight or Flight, Fatality). Fatality cambia el orden de las cámaras (escritorio y manos debajo de `camGame`; borde, barras y ventanas encima de `camOther`) y encoge `camGame`/`camHUD` a 960x720 a 0,75 en el centro; enseña el ratón con su cursor y lo devuelve al salir |
 | `states/stages/` | `CodenameStage` → `GorefieldStage` (`UltraFieldStage`, `MondaylovaniaStage`, `CataclysmStage`), `DustinStage` (`ThermalShockStage`, `CorneredStage`, `PerseveranceStage`, `BrokenRealityStage`, `BonetravaganzaStage`, `KinemortoStage`, `AvulsionStage`), `HakureiStage` | Base de Codename Engine y sus mods |
 | `states/stages/` | `ClubStage` | World of Chaos (cámara/eventos de Codename propios) |
+| `states/stages/` | `ProjectFunkinStage` → `FutureSoundStage`, `ConcertStage` → `FantasyGirlStage`, `VocaloidMikuStage`; `LaunchSequenceStage` | Hatsune Miku: Project Funkin (y las dos del pack Vocaloid con Miku) y Evil B01-K1LL3R |
 | `states/stages/` | `CrossedOutStage`, `ChomaStage` | Indie Cross: Crossed Out (lógica sacada del exe). Choma añade una cámara (`camChoma`, las cajas) entre `camGame` y `camHUD` |
 | `states/stages/` | `OurpleStage` | Vs Ourple Guy (5 escenarios `ourple-*`): HUD pixel del exe rehecho, flechas ×8 (`daPixelZoom`, vuelve a 6 al salir), eventos del exe (`tweenZoom`, `setNotePosition`, `PlayVideoSprite`, `dismantledShader`), `hudAssets`/`stars` para los Lua del mod, cámara del game over al centro del muerto |
 | `states/stages/objects/` | `SonicHUD`, `SonicLyrics`, `SonicSplashes`, `DokiHUD`, `DustinHUD`, `GorefieldHUD`, `GorefieldTrail`, `HakureiHUD` | HUD, letras, splashes y rastros de los mods |
@@ -270,6 +276,11 @@ Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (can
 - `new StrumNote(x, y, 4 o más, ...)` revienta (lee `ClientPrefs.data.arrowRGB[noteData]`, que solo tiene 4): crear las
   flechas de más con 0-3 y cambiarles el `ID` y las animaciones después (ver Controles, 6 teclas).
 
+- **`.json` de chispazos con dos variantes por color**: las segundas llevan `noteData` de 4 a 7. Con los números repetidos no falla
+  nada, pero la mitad de las veces no hay animación que poner y el chispazo se queda quieto en pantalla (19/12/2026: Markov, Pibby y
+  Perfect Math).
+- **Al reempaquetar un personaje hay que guardar el primer fotograma de su hoja**, aunque su animación no se use: Psych mide con él el
+  ancho y el alto (sitio, cámara y origen de la escala). Pasó con el BF de Perfect Math y la Yuri de Crucify (19/12/2026).
 - **`create()` de una stage se llama desde el constructor de `BaseStage`**: los campos de las subclases no pueden
   llevar valor inicial (se pisarían después); se inicializan dentro de `create()` (comentario en casi todas las stages).
 - **`startCountdown()` va antes del `createPost` de las stages** y pone `seenCutscene = true`: "primera vez" se mira

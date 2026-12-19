@@ -1,0 +1,101 @@
+{
+	"animations": [
+		{
+			"anim": "exit",
+			"name": "exit",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-3.0,
+				6.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "intro",
+			"name": "entrada",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1.0,
+				99.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-2.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-2.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-3.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-3.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": true,
+	"image": "characters/flintstone/gargar",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-carmaland1",
+	"flip_x": false,
+	"healthbar_colors": [
+		80,
+		235,
+		126
+	],
+	"camera_position": [
+		18.5,
+		59.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

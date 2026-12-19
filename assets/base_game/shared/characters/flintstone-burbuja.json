@@ -1,0 +1,101 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "intro",
+			"name": "intro",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				4.0,
+				4.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-2.0,
+				-3.0
+			]
+		},
+		{
+			"anim": "spit",
+			"name": "spit",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.0,
+				2.0
+			]
+		}
+	],
+	"no_antialiasing": true,
+	"image": "characters/flintstone/burbuja",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-carmaland1",
+	"flip_x": false,
+	"healthbar_colors": [
+		80,
+		235,
+		126
+	],
+	"camera_position": [
+		-16.0,
+		65.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

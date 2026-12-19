@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="desks.png">
+	<SubTexture name="BOP0000" x="0" y="6273" width="1878" height="772" frameX="0" frameY="-29" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0001" x="0" y="6273" width="1878" height="772" frameX="0" frameY="-29" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0002" x="0" y="4710" width="1878" height="780" frameX="0" frameY="-21" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0003" x="0" y="4710" width="1878" height="780" frameX="0" frameY="-21" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0004" x="0" y="1572" width="1878" height="783" frameX="0" frameY="-18" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0005" x="0" y="1572" width="1878" height="783" frameX="0" frameY="-18" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0006" x="0" y="2357" width="1878" height="783" frameX="0" frameY="-18" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0007" x="0" y="2357" width="1878" height="783" frameX="0" frameY="-18" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0008" x="0" y="2357" width="1878" height="783" frameX="0" frameY="-18" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0009" x="0" y="2357" width="1878" height="783" frameX="0" frameY="-18" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0010" x="0" y="2357" width="1878" height="783" frameX="0" frameY="-18" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0011" x="0" y="2357" width="1878" height="783" frameX="0" frameY="-18" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0012" x="0" y="0" width="1878" height="784" frameX="0" frameY="-17" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0013" x="0" y="0" width="1878" height="784" frameX="0" frameY="-17" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0014" x="0" y="7047" width="1878" height="766" frameX="0" frameY="-35" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0015" x="0" y="7047" width="1878" height="766" frameX="0" frameY="-35" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0016" x="0" y="5492" width="1878" height="779" frameX="0" frameY="-22" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0017" x="0" y="5492" width="1878" height="779" frameX="0" frameY="-22" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0018" x="0" y="3927" width="1878" height="781" frameX="0" frameY="-20" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0019" x="0" y="3927" width="1878" height="781" frameX="0" frameY="-20" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0020" x="0" y="786" width="1878" height="784" frameX="0" frameY="-17" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0021" x="0" y="786" width="1878" height="784" frameX="0" frameY="-17" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0022" x="0" y="786" width="1878" height="784" frameX="0" frameY="-17" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0023" x="0" y="786" width="1878" height="784" frameX="0" frameY="-17" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0024" x="0" y="786" width="1878" height="784" frameX="0" frameY="-17" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0025" x="0" y="786" width="1878" height="784" frameX="0" frameY="-17" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0026" x="0" y="3142" width="1878" height="783" frameX="0" frameY="-18" frameWidth="1878" frameHeight="801"/>
+	<SubTexture name="BOP0027" x="0" y="3142" width="1878" height="783" frameX="0" frameY="-18" frameWidth="1878" frameHeight="801"/>
+</TextureAtlas>

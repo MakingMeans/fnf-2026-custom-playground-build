@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Funkin Packer v0.1.3 https://neeeoo.github.io/funkin-packer/
+-->
+<TextureAtlas imagePath="cheezit.png" width="2393" height="2548">
+	<SubTexture name="down0000" x="1425" y="555" width="209" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="down0001" x="2169" y="1928" width="216" height="251" frameX="-124" frameY="-107" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="down0002" x="1109" y="2287" width="219" height="260" rotated="true" frameX="-110" frameY="-138" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="down0003" x="1940" y="2067" width="226" height="245" rotated="true" frameX="-118" frameY="-131" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0000" x="594" y="306" width="276" height="302" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0001" x="871" y="603" width="276" height="299" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0002" x="1109" y="1424" width="276" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0003" x="1635" y="1" width="267" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0004" x="1620" y="832" width="276" height="259" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0005" x="1620" y="1092" width="276" height="253" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0006" x="1620" y="1346" width="276" height="251" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0007" x="1635" y="278" width="249" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0008" x="1635" y="555" width="247" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0009" x="832" y="1594" width="276" height="244" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0010" x="1" y="1615" width="276" height="242" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0011" x="555" y="1613" width="276" height="241" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0012" x="278" y="1818" width="276" height="238" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0013" x="832" y="1839" width="276" height="235" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0014" x="1386" y="1424" width="232" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0015" x="1619" y="1598" width="276" height="231" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0016" x="1109" y="1830" width="276" height="229" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0017" x="1386" y="1701" width="228" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0018" x="555" y="1855" width="276" height="225" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="finger0019" x="1" y="1858" width="276" height="223" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0000" x="311" y="620" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0001" x="1" y="1384" width="276" height="230" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0002" x="278" y="1384" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0003" x="555" y="1384" width="276" height="228" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0004" x="832" y="1384" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0005" x="1172" y="1147" width="227" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0006" x="1425" y="1" width="209" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0007" x="1400" y="1147" width="219" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0008" x="1425" y="278" width="209" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0009" x="278" y="1594" width="276" height="223" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0010" x="311" y="620" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0011" x="1" y="1384" width="276" height="230" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0012" x="278" y="1384" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0013" x="555" y="1384" width="276" height="228" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0014" x="832" y="1384" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0015" x="1172" y="1147" width="227" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0016" x="1425" y="1" width="209" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0017" x="1400" y="1147" width="219" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0018" x="1425" y="278" width="209" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="clip0019" x="278" y="1594" width="276" height="223" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="go_in0000" x="1" y="1" width="315" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="go_in0001" x="1" y="278" width="313" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="go_in0002" x="315" y="312" width="276" height="307" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="go_in0003" x="300" y="1107" width="297" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="go_in0004" x="1148" y="1" width="276" height="290" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="go_in0005" x="1883" y="555" width="268" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="go_in0006" x="1885" y="278" width="241" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="go_in0007" x="311" y="620" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="hand_back0000" x="1903" y="1" width="209" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="hand_back0001" x="1615" y="1830" width="276" height="219" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="hand_back0002" x="1892" y="1830" width="276" height="236" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="hand_back0003" x="1897" y="832" width="261" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="hand_back0004" x="1148" y="867" width="276" height="279" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="hand_back0005" x="1" y="1107" width="298" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0000" x="1897" y="1109" width="249" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0001" x="1148" y="292" width="276" height="287" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0002" x="598" y="1107" width="295" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0003" x="871" y="1" width="276" height="300" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0004" x="1" y="830" width="302" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0005" x="304" y="830" width="302" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0006" x="1148" y="580" width="276" height="286" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0007" x="1897" y="1386" width="250" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0008" x="278" y="2057" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0009" x="1" y="2082" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0010" x="555" y="2081" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="last_push0011" x="832" y="2075" width="276" height="209" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="open0000" x="2159" y="832" width="226" height="271" rotated="true" frameX="-118" frameY="-131" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="open0001" x="1" y="2292" width="275" height="251" frameX="-124" frameY="-107" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="open0002" x="607" y="609" width="262" height="290" rotated="true" frameX="-120" frameY="-96" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="open0003" x="871" y="302" width="269" height="300" rotated="true" frameX="-119" frameY="-89" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="open0004" x="1" y="555" width="309" height="274" frameX="-113" frameY="-84" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="open0005" x="1" y="1" width="315" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0000" x="1109" y="2067" width="276" height="219" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0001" x="1386" y="2067" width="276" height="219" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0002" x="1663" y="2067" width="276" height="219" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0003" x="2113" y="1" width="221" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0004" x="2147" y="1109" width="231" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0005" x="2127" y="278" width="263" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0006" x="594" y="1" width="276" height="304" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0007" x="317" y="1" width="276" height="310" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0008" x="278" y="2267" width="276" height="256" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0009" x="832" y="2285" width="276" height="224" rotated="true" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0010" x="2152" y="555" width="209" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="spin_finger0011" x="1425" y="555" width="209" height="276" frameX="-110" frameY="-82" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_one0000" x="2159" y="832" width="226" height="271" rotated="true" frameX="-118" frameY="-131" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_one0001" x="894" y="1147" width="277" height="213" frameX="-115" frameY="-117" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_one0002" x="2148" y="1386" width="225" height="270" rotated="true" frameX="-118" frameY="-121" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_one0003" x="2159" y="832" width="226" height="271" rotated="true" frameX="-118" frameY="-131" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_one0004" x="555" y="2291" width="274" height="204" frameX="-118" frameY="-117" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_one0005" x="2169" y="1657" width="212" height="270" rotated="true" frameX="-118" frameY="-121" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_two0000" x="1940" y="2067" width="226" height="245" rotated="true" frameX="-118" frameY="-131" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_two0001" x="894" y="903" width="253" height="213" frameX="-115" frameY="-117" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_two0002" x="2167" y="2180" width="225" height="245" rotated="true" frameX="-118" frameY="-121" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_two0003" x="1940" y="2067" width="226" height="245" rotated="true" frameX="-118" frameY="-131" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_two0004" x="607" y="900" width="245" height="204" frameX="-118" frameY="-117" frameWidth="501" frameHeight="475"/>
+	<SubTexture name="walk_two0005" x="1329" y="2287" width="212" height="245" rotated="true" frameX="-118" frameY="-121" frameWidth="501" frameHeight="475"/>
+</TextureAtlas>

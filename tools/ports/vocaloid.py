@@ -43,9 +43,9 @@ Cambios respecto al mod:
   - Los videos se llaman como la carpeta de la cancion (en el mod, "bakenohana", "sosorry"...).
     "bakanohana.mp4" no lo usa ninguna cancion y no se copia.
 Laughing Fit e Ievan Polkka BF Mix (las dos sin video; noche del 18/12/2026): el pack pide a "miku" en los escenarios
-mainStage y mainStageErect de V-Slice, que no trae. Decision suya: la Miku normal (M1KU) de Hatsune Miku: Project Funkin
-en las dos, en el escenario base del juego (stage 'vocaloid-miku', una copia de 'stage'; VocaloidMikuStage pone el HUD
-del pack). Sus charts piden voces que no hay: needsVoices a false. La barra, con los colores de Miku y de BF.
+mainStage y mainStageErect de V-Slice, que no trae. Decision suya (18/12/2026): el concierto de Hatsune Miku: Project
+Funkin con su Miku y su BF (los deja tools/ports/project_funkin.py, que va antes; stage 'vocaloid-miku', una copia de
+'pf-concert'; VocaloidMikuStage pone el HUD del pack). En Freeplay van en Extras. Sus charts piden voces que no hay: needsVoices a false. La barra, con los colores de Miku y de BF.
 Fuera: YARARARA (ya esta en el juego, del pack de Teto).
 Es idempotente: se puede volver a ejecutar.
 """
@@ -84,12 +84,10 @@ HUD_IMAGES = os.path.join(SHARED, 'images', 'vocaloid')
 ARROW_SKIN = 'vocaloid/NOTE_assets-M1KU'
 SPLASH_SKIN = 'vocaloid/noteSplashes'
 
-# las dos sin video, con Miku en el escenario base
+# las dos sin video, con la Miku, el BF y el concierto de Project Funkin (project_funkin.py)
 MIKU_SONGS = {'laughing-fit', 'ievan-polkka-bf-mix'}
 MIKU_STAGE = 'vocaloid-miku'
-MIKU_CHAR = 'vocaloid-miku'
-# donde pisa: el escenario base pone al rival en (100, 100) pensando en Daddy Dearest (unos 470x770); Miku mide 344x682
-MIKU_POSITION = [40, 85]
+MIKU_CHAR, MIKU_BF = 'pf-miku', 'pf-bf'
 
 # colores del relleno de la barra por cancion: (rival a la izquierda, tu a la derecha)
 HUD_COLORS = {
@@ -293,29 +291,9 @@ def write_stage():
     })
 
 
-def write_miku():
-    """M1KU de Project Funkin: solo sus animaciones de cantar y el idle, recortadas sin perdida (8192x2500 de
-    origen), su icono y el escenario base copiado como 'vocaloid-miku'."""
-    import atlas_tools as at
-    data = cn.read_json(os.path.join(MIKU, 'data', 'characters', 'M1KU.json'))
-    used = ('idle', 'singLEFT', 'singDOWN', 'singUP', 'singRIGHT')  # "scream" y "cmon_bby" no salen en estos charts
-    data['animations'] = [a for a in data['animations'] if a['anim'] in used]
-    out_dir = os.path.join(SHARED, 'images', 'characters', 'vocaloid')
-    info = at.repack_sparrow(os.path.join(MIKU, 'images', 'characters', 'M1KU.png'),
-                             os.path.join(MIKU, 'images', 'characters', 'M1KU.xml'),
-                             os.path.join(out_dir, 'miku.png'), os.path.join(out_dir, 'miku.xml'),
-                             keep=[a['name'] for a in data['animations']], compress_level=1)
-    print(at.describe(MIKU_CHAR, info))
-    data['image'] = 'characters/vocaloid/miku'
-    data['healthicon'] = MIKU_CHAR
-    data['position'] = MIKU_POSITION
-    data['vocals_file'] = ''
-    cn.write_json(os.path.join(SHARED, 'characters', MIKU_CHAR + '.json'), data)
-    cn.copy_file(os.path.join(MIKU, 'images', 'icons', 'icon-M1KU.png'),
-                 os.path.join(SHARED, 'images', 'icons', 'icon-%s.png' % MIKU_CHAR))
-    cn.add_to_list(os.path.join(LISTS, 'data', 'characterList.txt'), MIKU_CHAR)
-    stage = cn.read_json(os.path.join(SHARED, 'stages', 'stage.json'))
-    stage.pop('_editorMeta', None)
+def write_miku_stage():
+    """El concierto de Project Funkin con otro nombre: 'pf-concert' lleva los cambios de escena de Fantasy Girl 01."""
+    stage = cn.read_json(os.path.join(SHARED, 'stages', 'pf-concert.json'))
     cn.write_json(os.path.join(SHARED, 'stages', MIKU_STAGE + '.json'), stage)
     cn.add_to_list(os.path.join(LISTS, 'data', 'stageList.txt'), MIKU_STAGE)
 
@@ -406,9 +384,9 @@ def port_song(folder, title):
     chart['song'] = title
     if folder in MIKU_SONGS:
         chart['stage'] = MIKU_STAGE
-        chart['player1'] = 'bf'
+        chart['player1'] = chart['gameOverChar'] = MIKU_BF
         chart['player2'] = MIKU_CHAR
-        chart['gfVersion'] = 'gf'
+        chart['gfVersion'] = CHAR
     else:
         chart['stage'] = STAGE
         chart['player1'] = CHAR
@@ -443,7 +421,7 @@ def main():
     write_dead_character()
     write_stage()
     write_hud()
-    write_miku()
+    write_miku_stage()
     week_songs = []
     for folder, title in SONG_LIST:
         path = port_song(folder, title)

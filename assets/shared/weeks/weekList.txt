@@ -27,3 +27,7 @@ fp_entity
 fp_akage
 fp_qt
 fp_crossed_out
+fp_project_funkin
+fp_evil_bk
+fp_copy_paste
+fp_cirno_funky

@@ -205,4 +205,15 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Extras = los mods de una y dos canciones; Markov va con Doki Doki Takeover | 18/12/2026 |
 | Buscador en el Freeplay (una tecla para escribir y buscar entre las canciones abiertas de todos los mods) | 18/12/2026 |
 | Sonidos del menú principal: los del menú de Touhou 11 (el juego de su música), de su copia | 18/12/2026 |
+| Sin la opción Mods en el menú principal | 18/12/2026 |
+| Menú principal y logros al estilo de Hakurei II: menú D (fondo de Hakurei II con el anillo de la luna) **sin cerezos**, y logros B (fila de iconos y ficha) | 18/12/2026 |
+| La intro y la portada, también al estilo de Hakurei II, siguiendo el guion de ocho fotogramas (letreros a máquina, fondo que asoma, kanjis uno por golpe y logo con destello). Sustituye a la cámara cayendo por la noche del 14/12 | 18/12/2026 |
+| El título de la intro (kanjis, logo y «Press Enter»), más rápido al entrar la melodía | 18/12/2026 |
+| En el menú, la visión no se agranda al elegir: se desvanece con lo demás | 18/12/2026 |
+| En el Freeplay, la portada y los datos no se mueven aunque el título ocupe dos líneas; las portadas llenan el cuadro; un solo tipo de letra en las mecánicas | 18/12/2026 |
 | «Saltar el vídeo con ESPACIO» no es una mecánica que haya que mostrar | 18/12/2026 |
+| Siete canciones más antes de definir los mundos: Miles de Likes, Flintstone, Pop-a-Corn y Sorry Missclick (Bikini Horrors), las dos de Hatsune Miku: Project Funkin y, de Evil B01-K1LL3R, solo Launch Sequence | 18/12/2026 |
+| Laughing Fit e Ievan Polkka BF Mix van en el concierto de Project Funkin con su Miku y su BF (sustituye al escenario de serie con la Miku sola) y pasan a Extras en el Freeplay. Conservan el HUD del pack Vocaloid, que eligió el 17/12 para todas | 18/12/2026 |
+| Seis canciones más, y con ellas se cierra lo de añadir canciones: Godspeed y las dos de Sunky (Vanilla Milk y Chocolate Milk) de Vs Sonic.exe, y Mario Sing and Game Rythm 9, Abandoned y Unbeatable de Mario's Madness | 18/12/2026 |
+| Dos más: Night of Nights de `fnf-2024-copy-paste` (el antiguo `ogmod`: solo esa, y a Extras con el título «Night of Nights (Classic)», que puse yo porque ya había otra) y Perfect Math de Cirno's Funky Rappin', en Extras | 19/12/2026 |
+| La Sakuya de `fnf-2024-copy-paste` sustituye a la de Touhou Funkin' en Lunadial, Flowering Night y Night of Nights | 19/12/2026 |

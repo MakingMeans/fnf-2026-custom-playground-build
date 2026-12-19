@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bf-bus-death.png">
+	<SubTexture name="BF Dead Loop0000" x="0" y="0" width="949" height="874" frameX="-4" frameY="-11" frameWidth="957" frameHeight="892"/>
+	<SubTexture name="BF dies0000" x="0" y="4377" width="830" height="465" frameX="-4" frameY="-416" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0001" x="0" y="1752" width="1038" height="873" frameX="-230" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0002" x="0" y="2627" width="949" height="873" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0003" x="0" y="3502" width="949" height="873" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0004" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0005" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0006" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0007" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0008" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0009" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0010" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0011" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0012" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0013" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0014" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0015" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0016" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0017" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0018" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0019" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0020" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0021" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0022" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0023" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0024" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0025" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0026" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0027" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0028" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0029" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0030" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0031" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0032" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0033" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0034" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0035" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0036" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0037" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0038" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0039" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0040" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0041" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0042" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0043" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0044" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0045" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0046" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0047" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0048" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+	<SubTexture name="BF dies0049" x="0" y="876" width="949" height="874" frameX="-232" frameY="-11" frameWidth="1272" frameHeight="892"/>
+</TextureAtlas>

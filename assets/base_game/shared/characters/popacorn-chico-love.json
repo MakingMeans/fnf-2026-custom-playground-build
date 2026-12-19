@@ -1,0 +1,46 @@
+{
+	"animations": [
+		{
+			"anim": "danceLeft",
+			"name": "danceLeft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-240.0,
+				-135.0
+			]
+		},
+		{
+			"anim": "danceRight",
+			"name": "danceRight",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-241.0,
+				-134.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pop-a-corn/cqspmap_scared",
+	"position": [
+		-840.0,
+		100.0
+	],
+	"healthicon": "gf",
+	"flip_x": false,
+	"healthbar_colors": [
+		165,
+		0,
+		77
+	],
+	"camera_position": [
+		520.0,
+		540.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

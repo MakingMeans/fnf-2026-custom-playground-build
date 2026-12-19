@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="amongbobsus.png">
+	<SubTexture name="down0000" x="265" y="1" width="254" height="392" frameX="-93" frameY="-139" frameWidth="554" frameHeight="442" rotated="true"/>
+	<SubTexture name="down0001" x="520" y="1" width="254" height="389" frameX="-93" frameY="-134" frameWidth="554" frameHeight="442" rotated="true"/>
+	<SubTexture name="idle0000" x="1" y="1" width="263" height="393" frameX="-123" frameY="-131" frameWidth="585" frameHeight="451" rotated="true"/>
+	<SubTexture name="idle0001" x="1" y="395" width="263" height="393" frameX="-123" frameY="-131" frameWidth="585" frameHeight="451" rotated="true"/>
+	<SubTexture name="left0000" x="514" y="394" width="246" height="390" frameX="-84" frameY="-127" frameWidth="554" frameHeight="442" rotated="true"/>
+	<SubTexture name="left0001" x="265" y="394" width="248" height="392" frameX="-87" frameY="-127" frameWidth="554" frameHeight="442" rotated="true"/>
+	<SubTexture name="right0000" x="775" y="1" width="273" height="383" frameX="-111" frameY="-120" frameWidth="554" frameHeight="442" rotated="true"/>
+	<SubTexture name="right0001" x="761" y="391" width="269" height="385" frameX="-107" frameY="-120" frameWidth="554" frameHeight="442" rotated="true"/>
+	<SubTexture name="up0000" x="1049" y="1" width="263" height="377" frameX="-95" frameY="-103" frameWidth="554" frameHeight="442" rotated="true"/>
+	<SubTexture name="up0001" x="1049" y="379" width="259" height="382" frameX="-94" frameY="-111" frameWidth="554" frameHeight="442" rotated="true"/>
+</TextureAtlas>

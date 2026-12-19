@@ -1,0 +1,137 @@
+{
+	"title": "Flintstone",
+	"windowTitle": null,
+	"description": "After the events of VASH A MORIR, PATCHY and DVD became close friends, but patchy is still trying to find that lost episode. Seems he finally did. The SPONGEBOB episode where everyone dies and it's banned in 7639 countries",
+	"stageZoom": 2.0,
+	"slots": {
+		"boyfriend": {
+			"alpha": 1
+		},
+		"girlfriend": {
+			"alpha": 0.0
+		},
+		"dad": {
+			"alpha": 1
+		}
+	},
+	"events": [
+		"HScript Call",
+		"Stop Play Tweens",
+		"Camera Movement",
+		"Add Camera Zoom",
+		"Set Default Cam Zoom",
+		"Play Animation",
+		"Camera Flash",
+		"Contrast Effect",
+		"CameraSpeed",
+		"Saturation Effect",
+		"Cinematic Bars",
+		"Change Character",
+		"Scroll Speed Change",
+		"Screen Coverer"
+	],
+	"videos": {},
+	"gameOver": {
+		"chars": {},
+		"video": "flintstone/credits"
+	},
+	"extraLines": {
+		"2": {
+			"slot": "boyfriend",
+			"characters": [
+				"flintstone-tv",
+				"flintstone-dvd"
+			],
+			"posed": true
+		},
+		"3": {
+			"slot": "dad",
+			"characters": [
+				"flintstone-gargar",
+				"flintstone-burbuja"
+			],
+			"posed": true
+		},
+		"5": {
+			"slot": "dad",
+			"characters": [
+				"flintstone-holandes"
+			],
+			"posed": true
+		}
+	},
+	"holdNoteAnim": [
+		"flintstone-bob",
+		"flintstone-dvd",
+		"flintstone-gargar",
+		"flintstone-burbuja",
+		"flintstone-holandes"
+	],
+	"camOffsets": {
+		"flintstone-bob": [
+			-272.0,
+			120.0
+		],
+		"flintstone-patchy": [
+			258.0,
+			100.0
+		],
+		"flintstone-tv": [
+			88.0,
+			50.0
+		],
+		"flintstone-dvd": [
+			128.0,
+			24.0
+		],
+		"flintstone-gargar": [
+			-262.0,
+			75.0
+		],
+		"flintstone-burbuja": [
+			-262.0,
+			75.0
+		],
+		"flintstone-holandes": [
+			-262.0,
+			75.0
+		]
+	},
+	"poses": {
+		"flintstone-bob": [
+			522.0,
+			98.0
+		],
+		"flintstone-tv": [
+			200.0,
+			151.0
+		],
+		"flintstone-dvd": [
+			255.0,
+			144.0
+		],
+		"flintstone-gargar": [
+			423.0,
+			145.0
+		],
+		"flintstone-burbuja": [
+			460.0,
+			139.0
+		],
+		"flintstone-holandes": [
+			452.0,
+			45.0
+		]
+	},
+	"cnScales": {
+		"flintstone-bob": 1.0,
+		"flintstone-patchy": 1.0,
+		"flintstone-tv": 1.0,
+		"flintstone-dvd": 1.0,
+		"flintstone-gargar": 1.0,
+		"flintstone-burbuja": 1.0,
+		"flintstone-holandes": 1.0
+	},
+	"textures": {},
+	"songLength": 340800
+}

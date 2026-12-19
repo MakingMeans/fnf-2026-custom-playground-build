@@ -1,0 +1,46 @@
+{
+	"animations": [
+		{
+			"anim": "danceLeft",
+			"name": "danceLeft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-160.5,
+				-160.5
+			]
+		},
+		{
+			"anim": "danceRight",
+			"name": "danceRight",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-154.5,
+				-169.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pop-a-corn/cqspmap",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "gf",
+	"flip_x": false,
+	"healthbar_colors": [
+		165,
+		0,
+		77
+	],
+	"camera_position": [
+		542.0,
+		542.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

@@ -1,0 +1,266 @@
+{
+	"title": "Miles de Likes",
+	"windowTitle": "boton de plata, boton de oro",
+	"description": "EN ESTE VIDEO VEREIS COMO JUEGO AL JUEGO ESTE DE LOS COJONES QUE NO PARAIS DE PREGUNTAR QUE JUEGUE. NO ME HA GUSTADO. DONARME A MI PATREON Y PAYPAL EN EL ELACR DE ABAJITO ^^^^^^",
+	"stageZoom": 0.56,
+	"slots": {
+		"boyfriend": {
+			"alpha": 1
+		},
+		"girlfriend": {
+			"alpha": 1.0
+		},
+		"dad": {
+			"alpha": 1
+		}
+	},
+	"events": [
+		"Camera Movement",
+		"Stop Play Tweens",
+		"Change Character",
+		"Play Animation",
+		"Camera Position",
+		"Camera Modulo Change",
+		"Add Camera Zoom",
+		"Screen Coverer"
+	],
+	"videos": {},
+	"gameOver": {
+		"chars": {},
+		"video": "miles-de-likes/CALLATEMIERDA"
+	},
+	"extraLines": {
+		"2": {
+			"slot": "dad",
+			"characters": [
+				"miles-bobnie"
+			],
+			"posed": true
+		},
+		"3": {
+			"slot": "dad",
+			"characters": [
+				"miles-pissbobby"
+			],
+			"posed": true
+		},
+		"4": {
+			"slot": "dad",
+			"characters": [
+				"miles-gary"
+			],
+			"posed": true
+		}
+	},
+	"holdNoteAnim": [
+		"miles-bobby",
+		"miles-juan",
+		"miles-juan-intro",
+		"miles-bobnie",
+		"miles-pissbobby",
+		"miles-gary"
+	],
+	"camOffsets": {
+		"miles-bobby": [
+			0.0,
+			0.0
+		],
+		"miles-juan": [
+			930.0,
+			530.0
+		],
+		"miles-juan-intro": [
+			930.0,
+			530.0
+		],
+		"miles-bobnie": [
+			0.0,
+			0.0
+		],
+		"miles-pissbobby": [
+			0.0,
+			0.0
+		],
+		"miles-gary": [
+			0.0,
+			0.0
+		]
+	},
+	"poses": {
+		"miles-bobnie": [
+			-150.0,
+			150.0
+		],
+		"miles-pissbobby": [
+			350.0,
+			440.0
+		],
+		"miles-gary": [
+			-100.0,
+			910.0
+		]
+	},
+	"cnScales": {
+		"miles-bobby": 1.0,
+		"miles-juan": 1.0,
+		"miles-juan-intro": 1.0,
+		"miles-bobnie": 1.0,
+		"miles-pissbobby": 1.0,
+		"miles-gary": 1.0
+	},
+	"textures": {
+		"miles-de-likes/stage/bite_bg_behind": {
+			"f": [
+				0.74375,
+				0.744015
+			],
+			"crop": [
+				0,
+				150
+			],
+			"size": [
+				1920,
+				1380
+			]
+		},
+		"miles-de-likes/stage/bite_bg": {
+			"f": [
+				0.744259,
+				0.744444
+			],
+			"crop": [
+				0,
+				150
+			],
+			"size": [
+				1920,
+				1380
+			]
+		},
+		"miles-de-likes/stage/bite_door_r": {
+			"f": [
+				0.74502,
+				0.743802
+			],
+			"crop": [
+				1669,
+				170
+			],
+			"size": [
+				1920,
+				1380
+			]
+		},
+		"miles-de-likes/stage/bite_door_l": {
+			"f": [
+				0.744318,
+				0.743612
+			],
+			"crop": [
+				74,
+				152
+			],
+			"size": [
+				1920,
+				1380
+			]
+		},
+		"miles-de-likes/stage/bite_bg_r": {
+			"f": [
+				0.744259,
+				0.744444
+			],
+			"crop": [
+				0,
+				150
+			],
+			"size": [
+				1920,
+				1380
+			]
+		},
+		"miles-de-likes/stage/bite_bg_l": {
+			"f": [
+				0.744259,
+				0.744444
+			],
+			"crop": [
+				0,
+				150
+			],
+			"size": [
+				1920,
+				1380
+			]
+		},
+		"miles-de-likes/stage/bite_fg": {
+			"f": [
+				0.74359,
+				0.744444
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				1920,
+				1080
+			]
+		},
+		"miles-de-likes/stage/camara_bg": {
+			"f": [
+				0.74375,
+				0.744444
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				1920,
+				1080
+			]
+		},
+		"miles-de-likes/stage/PissScare": {
+			"f": [
+				0.74375,
+				0.744444
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				1920,
+				1080
+			]
+		},
+		"miles-de-likes/stage/GaryScare": {
+			"f": [
+				0.74375,
+				0.744444
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				1920,
+				1080
+			]
+		},
+		"miles-de-likes/stage/camera": {
+			"f": [
+				0.682,
+				0.682
+			]
+		},
+		"miles-de-likes/hud/josejuanlike": {
+			"f": [
+				0.8,
+				0.8
+			]
+		}
+	},
+	"songLength": 304753
+}

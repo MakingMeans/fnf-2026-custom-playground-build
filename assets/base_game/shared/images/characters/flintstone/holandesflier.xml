@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="holandesflier.png">
+	<SubTexture name="cabinexit0000" x="1194" y="366" width="50" height="108" frameX="-123" frameY="-89" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0001" x="1194" y="366" width="50" height="108" frameX="-123" frameY="-89" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0002" x="1065" y="431" width="116" height="72" frameX="-99" frameY="-81" frameWidth="269" frameHeight="269" rotated="true"/>
+	<SubTexture name="cabinexit0003" x="1065" y="431" width="116" height="72" frameX="-99" frameY="-81" frameWidth="269" frameHeight="269" rotated="true"/>
+	<SubTexture name="cabinexit0004" x="736" y="461" width="74" height="117" frameX="-97" frameY="-80" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0005" x="736" y="461" width="74" height="117" frameX="-97" frameY="-80" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0006" x="402" y="465" width="76" height="112" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0007" x="402" y="465" width="76" height="112" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0008" x="402" y="465" width="76" height="112" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0009" x="402" y="465" width="76" height="112" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0010" x="1184" y="477" width="112" height="76" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269" rotated="true"/>
+	<SubTexture name="cabinexit0011" x="1184" y="477" width="112" height="76" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269" rotated="true"/>
+	<SubTexture name="cabinexit0012" x="1184" y="477" width="112" height="76" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269" rotated="true"/>
+	<SubTexture name="cabinexit0013" x="1184" y="477" width="112" height="76" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269" rotated="true"/>
+	<SubTexture name="cabinexit0014" x="1299" y="428" width="76" height="112" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0015" x="1299" y="428" width="76" height="112" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0016" x="1299" y="428" width="76" height="112" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0017" x="1299" y="428" width="76" height="112" frameX="-95" frameY="-85" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0018" x="1" y="488" width="132" height="79" frameX="-96" frameY="-66" frameWidth="269" frameHeight="269" rotated="true"/>
+	<SubTexture name="cabinexit0019" x="136" y="486" width="148" height="91" frameX="-69" frameY="-82" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0020" x="1265" y="1" width="132" height="67" frameX="-67" frameY="-102" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0021" x="1" y="1" width="129" height="172" frameX="-76" frameY="-39" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0022" x="880" y="1" width="140" height="145" frameX="-69" frameY="-60" frameWidth="269" frameHeight="269" rotated="true"/>
+	<SubTexture name="cabinexit0023" x="880" y="1" width="140" height="145" frameX="-69" frameY="-60" frameWidth="269" frameHeight="269" rotated="true"/>
+	<SubTexture name="cabinexit0024" x="1" y="333" width="124" height="152" frameX="-75" frameY="-60" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0025" x="1" y="333" width="124" height="152" frameX="-75" frameY="-60" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0026" x="1" y="333" width="124" height="152" frameX="-75" frameY="-60" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinexit0027" x="1" y="333" width="124" height="152" frameX="-75" frameY="-60" frameWidth="269" frameHeight="269"/>
+	<SubTexture name="cabinidle0000" x="1065" y="506" width="112" height="47" frameX="-114" frameY="-71" frameWidth="247" frameHeight="251" rotated="true"/>
+	<SubTexture name="cabinintro0000" x="503" y="465" width="111" height="112" frameX="-92" frameY="-72" frameWidth="256" frameHeight="252"/>
+	<SubTexture name="cabinintro0001" x="503" y="465" width="111" height="112" frameX="-92" frameY="-72" frameWidth="256" frameHeight="252"/>
+	<SubTexture name="cabinintro0002" x="287" y="486" width="112" height="79" frameX="-103" frameY="-71" frameWidth="256" frameHeight="252" rotated="true"/>
+	<SubTexture name="cabinintro0003" x="287" y="486" width="112" height="79" frameX="-103" frameY="-71" frameWidth="256" frameHeight="252" rotated="true"/>
+	<SubTexture name="cabinintro0004" x="1128" y="283" width="63" height="112" frameX="-111" frameY="-72" frameWidth="256" frameHeight="252"/>
+	<SubTexture name="cabinintro0005" x="1128" y="283" width="63" height="112" frameX="-111" frameY="-72" frameWidth="256" frameHeight="252"/>
+	<SubTexture name="cabinintro0006" x="1200" y="136" width="56" height="112" frameX="-112" frameY="-72" frameWidth="256" frameHeight="252"/>
+	<SubTexture name="cabinintro0007" x="1200" y="136" width="56" height="112" frameX="-112" frameY="-72" frameWidth="256" frameHeight="252"/>
+	<SubTexture name="cabinintro0008" x="1200" y="251" width="52" height="112" frameX="-114" frameY="-72" frameWidth="256" frameHeight="252"/>
+	<SubTexture name="cabinintro0009" x="1200" y="251" width="52" height="112" frameX="-114" frameY="-72" frameWidth="256" frameHeight="252"/>
+	<SubTexture name="cabinintro0010" x="1065" y="506" width="112" height="47" frameX="-115" frameY="-72" frameWidth="256" frameHeight="252" rotated="true"/>
+	<SubTexture name="cabinintro0011" x="1065" y="506" width="112" height="47" frameX="-115" frameY="-72" frameWidth="256" frameHeight="252" rotated="true"/>
+	<SubTexture name="holanidle0000" x="1" y="176" width="118" height="154" frameX="-22" frameY="-21" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0001" x="1" y="176" width="118" height="154" frameX="-22" frameY="-21" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0002" x="1" y="176" width="118" height="154" frameX="-22" frameY="-21" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0003" x="1" y="176" width="118" height="154" frameX="-22" frameY="-21" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0004" x="1" y="176" width="118" height="154" frameX="-22" frameY="-21" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0005" x="505" y="309" width="124" height="149" frameX="-16" frameY="-27" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0006" x="505" y="309" width="124" height="149" frameX="-16" frameY="-27" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0007" x="505" y="309" width="124" height="149" frameX="-16" frameY="-27" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0008" x="505" y="309" width="124" height="149" frameX="-16" frameY="-27" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0009" x="505" y="309" width="124" height="149" frameX="-16" frameY="-27" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0010" x="122" y="176" width="124" height="152" frameX="-15" frameY="-24" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0011" x="122" y="176" width="124" height="152" frameX="-15" frameY="-24" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0012" x="122" y="176" width="124" height="152" frameX="-15" frameY="-24" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0013" x="122" y="176" width="124" height="152" frameX="-15" frameY="-24" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holanidle0014" x="122" y="176" width="124" height="152" frameX="-15" frameY="-24" frameWidth="162" frameHeight="195"/>
+	<SubTexture name="holantransform0000" x="122" y="176" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0001" x="122" y="176" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0002" x="122" y="176" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0003" x="122" y="176" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0004" x="128" y="331" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0005" x="128" y="331" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0006" x="255" y="331" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0007" x="255" y="331" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0008" x="133" y="1" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0009" x="133" y="1" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0010" x="249" y="156" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0011" x="249" y="156" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0012" x="260" y="1" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0013" x="260" y="1" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0014" x="376" y="156" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0015" x="376" y="156" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0016" x="387" y="1" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0017" x="387" y="1" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0018" x="387" y="1" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0019" x="387" y="1" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0020" x="387" y="1" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0021" x="387" y="1" width="124" height="152" frameX="-15" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0022" x="978" y="149" width="116" height="143" frameX="-19" frameY="-30" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0023" x="978" y="149" width="116" height="143" frameX="-19" frameY="-30" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0024" x="1265" y="71" width="131" height="124" frameX="-19" frameY="-40" frameWidth="160" frameHeight="192" rotated="true"/>
+	<SubTexture name="holantransform0025" x="1265" y="71" width="131" height="124" frameX="-19" frameY="-40" frameWidth="160" frameHeight="192" rotated="true"/>
+	<SubTexture name="holantransform0026" x="813" y="451" width="130" height="127" frameX="-20" frameY="-41" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0027" x="813" y="451" width="130" height="127" frameX="-20" frameY="-41" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0028" x="1265" y="303" width="130" height="122" frameX="-24" frameY="-36" frameWidth="160" frameHeight="192" rotated="true"/>
+	<SubTexture name="holantransform0029" x="1265" y="303" width="130" height="122" frameX="-24" frameY="-36" frameWidth="160" frameHeight="192" rotated="true"/>
+	<SubTexture name="holantransform0030" x="1023" y="1" width="116" height="143" frameX="-29" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0031" x="1023" y="1" width="116" height="143" frameX="-29" frameY="-23" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0032" x="606" y="154" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0033" x="606" y="154" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0034" x="632" y="1" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0035" x="632" y="1" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0036" x="756" y="1" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0037" x="756" y="1" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0038" x="632" y="304" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0039" x="632" y="304" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0040" x="730" y="151" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0041" x="730" y="151" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0042" x="756" y="301" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0043" x="756" y="301" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0044" x="854" y="151" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="holantransform0045" x="854" y="151" width="121" height="147" frameX="-27" frameY="-20" frameWidth="160" frameHeight="192"/>
+	<SubTexture name="pottydown0000" x="1265" y="198" width="131" height="102" frameX="-48" frameY="-43" frameWidth="193" frameHeight="186" rotated="true"/>
+	<SubTexture name="pottydown0001" x="1265" y="198" width="131" height="102" frameX="-48" frameY="-43" frameWidth="193" frameHeight="186" rotated="true"/>
+	<SubTexture name="pottydown0002" x="1097" y="147" width="100" height="133" frameX="-50" frameY="-37" frameWidth="193" frameHeight="186"/>
+	<SubTexture name="pottydown0003" x="1097" y="147" width="100" height="133" frameX="-50" frameY="-37" frameWidth="193" frameHeight="186"/>
+	<SubTexture name="pottydown0004" x="1097" y="147" width="100" height="133" frameX="-50" frameY="-37" frameWidth="193" frameHeight="186"/>
+	<SubTexture name="pottydown0005" x="1097" y="147" width="100" height="133" frameX="-50" frameY="-37" frameWidth="193" frameHeight="186"/>
+	<SubTexture name="pottyidle0000" x="854" y="151" width="121" height="147" frameX="-45" frameY="-37" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0001" x="854" y="151" width="121" height="147" frameX="-45" frameY="-37" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0002" x="854" y="151" width="121" height="147" frameX="-45" frameY="-37" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0003" x="382" y="311" width="120" height="151" frameX="-46" frameY="-32" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0004" x="382" y="311" width="120" height="151" frameX="-46" frameY="-32" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0005" x="382" y="311" width="120" height="151" frameX="-46" frameY="-32" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0006" x="382" y="311" width="120" height="151" frameX="-46" frameY="-32" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0007" x="382" y="311" width="120" height="151" frameX="-46" frameY="-32" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0008" x="880" y="301" width="120" height="145" frameX="-44" frameY="-40" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0009" x="880" y="301" width="120" height="145" frameX="-44" frameY="-40" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0010" x="880" y="301" width="120" height="145" frameX="-44" frameY="-40" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0011" x="880" y="301" width="120" height="145" frameX="-44" frameY="-40" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0012" x="854" y="151" width="121" height="147" frameX="-45" frameY="-37" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyidle0013" x="854" y="151" width="121" height="147" frameX="-45" frameY="-37" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyleft0000" x="1142" y="1" width="120" height="132" frameX="-23" frameY="-39" frameWidth="194" frameHeight="186"/>
+	<SubTexture name="pottyleft0001" x="1142" y="1" width="120" height="132" frameX="-23" frameY="-39" frameWidth="194" frameHeight="186"/>
+	<SubTexture name="pottyleft0002" x="1003" y="295" width="122" height="133" frameX="-27" frameY="-37" frameWidth="194" frameHeight="186"/>
+	<SubTexture name="pottyleft0003" x="1003" y="295" width="122" height="133" frameX="-27" frameY="-37" frameWidth="194" frameHeight="186"/>
+	<SubTexture name="pottyleft0004" x="1003" y="295" width="122" height="133" frameX="-27" frameY="-37" frameWidth="194" frameHeight="186"/>
+	<SubTexture name="pottyleft0005" x="1003" y="295" width="122" height="133" frameX="-27" frameY="-37" frameWidth="194" frameHeight="186"/>
+	<SubTexture name="pottyright0000" x="617" y="461" width="116" height="117" frameX="-72" frameY="-48" frameWidth="196" frameHeight="187"/>
+	<SubTexture name="pottyright0001" x="617" y="461" width="116" height="117" frameX="-72" frameY="-48" frameWidth="196" frameHeight="187"/>
+	<SubTexture name="pottyright0002" x="946" y="451" width="116" height="125" frameX="-66" frameY="-40" frameWidth="196" frameHeight="187"/>
+	<SubTexture name="pottyright0003" x="946" y="451" width="116" height="125" frameX="-66" frameY="-40" frameWidth="196" frameHeight="187"/>
+	<SubTexture name="pottyright0004" x="946" y="451" width="116" height="125" frameX="-66" frameY="-40" frameWidth="196" frameHeight="187"/>
+	<SubTexture name="pottyright0005" x="946" y="451" width="116" height="125" frameX="-66" frameY="-40" frameWidth="196" frameHeight="187"/>
+	<SubTexture name="pottyright0006" x="946" y="451" width="116" height="125" frameX="-66" frameY="-40" frameWidth="196" frameHeight="187"/>
+	<SubTexture name="pottyup0000" x="514" y="1" width="94" height="150" frameX="-68" frameY="-23" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyup0001" x="514" y="1" width="94" height="150" frameX="-68" frameY="-23" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyup0002" x="503" y="156" width="100" height="150" frameX="-66" frameY="-24" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyup0003" x="503" y="156" width="100" height="150" frameX="-66" frameY="-24" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyup0004" x="503" y="156" width="100" height="150" frameX="-66" frameY="-24" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyup0005" x="503" y="156" width="100" height="150" frameX="-66" frameY="-24" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyup0006" x="503" y="156" width="100" height="150" frameX="-66" frameY="-24" frameWidth="192" frameHeight="185"/>
+	<SubTexture name="pottyup0007" x="503" y="156" width="100" height="150" frameX="-66" frameY="-24" frameWidth="192" frameHeight="185"/>
+</TextureAtlas>

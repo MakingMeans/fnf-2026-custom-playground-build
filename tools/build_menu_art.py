@@ -1,11 +1,11 @@
-"""Arte de la portada, el menu principal y los logros (images/nightmenu/), y las visiones del menu.
+"""Arte de la portada y del menu principal (images/nightmenu/): los kanjis del titulo, el anillo de la luna y las visiones del menu.
 
-Uso:  python tools/build_menu_art.py [capa ...]              las capas (cielo, luna, cerezo, kanjis...), o solo esas
+Uso:  python tools/build_menu_art.py [capa ...]              el anillo y los kanjis (ring, kanji0...), o solo esos
       python tools/build_menu_art.py --visions [vision ...]  las vistas previas del menu, o solo esas
 
 Las capas las dibuja tools/menu_art/art.html en Edge sin ventana (los kanjis llevan KaiTi, que viene con Windows; por eso van ya
 dibujados). Las visiones son capturas del propio juego a 1280x720 (en SHOTS, local, con el nombre de la vision; VISIONS dice que trozo
-se usa), encajadas en 680x425 y con los bordes desvanecidos. Lo que cambia se copia a las builds que existan.
+se usa), recortadas en un circulo de 400 px que cabe justo dentro del anillo del menu. Lo que cambia se copia a las builds que existan.
 """
 import os
 import re
@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
@@ -21,17 +22,17 @@ OUT = os.path.join(ROOT, 'assets', 'shared', 'images', 'nightmenu')
 PAGE = os.path.join(ROOT, 'tools', 'menu_art', 'art.html')
 EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 SHOTS = os.path.join(ROOT, '.claude', 'maquetas-menus', 'visiones')
-SIZE = (680, 425)
+SIZE = 400
+MARGIN = 24  # alrededor del circulo: con la ondulacion (VisionShader), sin el se cortaria
 
-# vision -> (x, y, ancho) del trozo de su captura, <vision>.png; el alto sale de la proporcion
-MAP = (305, 137, 670)
-FIELD = (16, 34, 640)
+# vision -> (x, y, diametro): el centro y lo ancho del circulo que se ensena de su captura, <vision>.png
+FIELD = (336, 260, 440)
 VISIONS = {
-    'world1': MAP, 'world12': MAP, 'world4': MAP, 'world9': MAP, 'world8': MAP,  # -overworld <mundo>
-    'song1': (190, 205, 640), 'song2': (150, 60, 800), 'song3': (130, 62, 780), 'song4': (250, 30, 750),  # hakurei-ii, thermal-shock, prey, yararara
-    'codes': (0, 140, 928),
+    'world1': (640, 330, 400), 'world12': (660, 360, 400), 'world4': (618, 380, 400), 'world9': (640, 346, 400), 'world8': (640, 346, 400),  # -overworld <mundo>
+    'song1': (500, 420, 560), 'song2': (490, 368, 380), 'song3': (320, 340, 380), 'song4': (800, 280, 400),  # hakurei-ii, thermal-shock, prey, yararara
+    'codes': (200, 425, 440),
     'extras1': FIELD, 'extras2': FIELD, 'extras3': FIELD,  # -danmaku maestro / metronome / crystal, con -dm-bot -dm-god
-    'achievements': (400, 60, 840), 'mods': (0, 0, 1152), 'credits': (110, 40, 900), 'options': (60, 20, 1120),
+    'achievements': (640, 216, 330), 'credits': (640, 380, 480), 'options': (385, 340, 500),
 }
 
 
@@ -48,26 +49,31 @@ def bake(name, size):
                         '--user-data-dir=' + os.path.join(tmp, 'p'), '--window-size=%d,%d' % size, '--force-device-scale-factor=1',
                         '--default-background-color=00000000', '--virtual-time-budget=4000', '--screenshot=' + shot,
                         'file:///' + PAGE.replace('\\', '/') + '#' + name], capture_output=True, timeout=90)
+        # Edge (desde la 159) devuelve el control antes de guardarla
+        size_before = -1
+        for _ in range(120):
+            now = os.path.getsize(shot) if os.path.exists(shot) else 0
+            if now > 0 and now == size_before:
+                break
+            size_before = now
+            time.sleep(0.25)
         im = Image.open(shot).convert('RGBA').crop((0, 0) + size)
-    if im.getchannel('A').getextrema()[0] == 255:
-        im = im.convert('RGB')  # sin transparencia (el cielo)
     return im
 
 
-def vision(path, crop):
+def vision(path, circle):
     im = Image.open(path).convert('RGB')
-    x, y, w = crop
-    im = im.crop((x, y, x + w, y + round(w * SIZE[1] / SIZE[0]))).resize(SIZE, Image.LANCZOS if w > SIZE[0] else Image.BICUBIC)
+    x, y, d = circle
+    im = im.crop((x - d // 2, y - d // 2, x + d // 2, y + d // 2)).resize((SIZE, SIZE), Image.LANCZOS if d > SIZE else Image.BICUBIC)
     # un halo suave sobre lo claro, como en un sueno
     im = Image.blend(im, ImageChops.screen(im, im.filter(ImageFilter.GaussianBlur(9))), 0.34)
-    # borde desvanecido: un rectangulo redondeado muy difuminado, sin llegar nunca al canto
-    mask = Image.new('L', SIZE, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((62, 56, SIZE[0] - 62, SIZE[1] - 56), 90, fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(26))
-    edge = Image.new('L', SIZE, 0)
-    ImageDraw.Draw(edge).rectangle((12, 12, SIZE[0] - 12, SIZE[1] - 12), fill=255)
-    im.putalpha(ImageChops.multiply(mask, edge.filter(ImageFilter.GaussianBlur(5))))
-    return im
+    # un circulo de borde desvanecido: cabe justo dentro del anillo del menu, sin tapar sus letras
+    mask = Image.new('L', (SIZE, SIZE), 0)
+    ImageDraw.Draw(mask).ellipse((7, 7, SIZE - 7, SIZE - 7), fill=255)
+    im.putalpha(mask.filter(ImageFilter.GaussianBlur(7)))
+    out = Image.new('RGBA', (SIZE + MARGIN * 2, SIZE + MARGIN * 2))
+    out.paste(im, (MARGIN, MARGIN))
+    return out
 
 
 def save(im, name):

@@ -169,7 +169,7 @@ def write_ui():
     for n in (1, 2):
         for i, color in enumerate(('purple', 'blue', 'green', 'red')):
             offs = offsets[(i + (n - 1) * 4) % len(offsets)]
-            anims['%s%d' % (color, n)] = {'name': '%s%d' % (color, n), 'noteData': i, 'prefix': '%s %s %d' % (prefix, color, n),
+            anims['%s%d' % (color, n)] = {'name': '%s%d' % (color, n), 'noteData': i + (n - 1) * 4, 'prefix': '%s %s %d' % (prefix, color, n),
                                          'indices': [], 'offsets': offs, 'fps': fps}
     cn.write_json(dst('images', 'pibby', 'noteSplashes.json'),
                   {'animations': anims, 'scale': 1, 'allowRGB': False, 'allowPixel': False, 'rgb': None})

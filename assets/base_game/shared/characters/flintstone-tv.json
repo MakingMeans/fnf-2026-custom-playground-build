@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "blow",
+			"name": "blow",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-40.0,
+				5.0
+			]
+		},
+		{
+			"anim": "drop",
+			"name": "drop",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-28.0,
+				14.0
+			]
+		},
+		{
+			"anim": "hypno",
+			"name": "hypno",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-50.0,
+				-3.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-30.0,
+				21.0
+			]
+		},
+		{
+			"anim": "static",
+			"name": "static",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-50.0,
+				-3.0
+			]
+		}
+	],
+	"no_antialiasing": true,
+	"image": "characters/flintstone/antena3",
+	"position": [
+		-0.0,
+		0.0
+	],
+	"healthicon": "bikini-carmaland1",
+	"flip_x": false,
+	"healthbar_colors": [
+		80,
+		235,
+		126
+	],
+	"camera_position": [
+		75.5,
+		27.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

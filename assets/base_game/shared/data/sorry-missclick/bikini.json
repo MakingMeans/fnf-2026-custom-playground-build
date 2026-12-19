@@ -1,0 +1,198 @@
+{
+	"title": "Sorry Missclick",
+	"windowTitle": "among us in real life",
+	"description": "Just when Sandy thought she could get a break, another alien species called the among bobs are sent into bikini bottom to mine resources for a strange space company. However, one of these creatures seems to have a different goal in mind... can you find the impo- oh fuck i just spilled water all over my keyboard holdon",
+	"stageZoom": 0.67,
+	"slots": {
+		"boyfriend": {
+			"alpha": 1
+		},
+		"girlfriend": {
+			"alpha": 1
+		},
+		"dad": {
+			"alpha": 1
+		}
+	},
+	"events": [
+		"Camera Zoom",
+		"Camera Position",
+		"Camera Movement",
+		"Stop Play Tweens",
+		"Play Animation",
+		"Change Character",
+		"BPM Change",
+		"Camera Flash",
+		"VideoSprite",
+		"Camera Modulo Change",
+		"Lyrics",
+		"Screen Coverer",
+		"Alt Animation Toggle"
+	],
+	"videos": {
+		"brovoteoutskull": "sorry-missclick/brovoteoutskull",
+		"amongusviralscene": "sorry-missclick/amongusviralscene",
+		"stabkiller": "sorry-missclick/stabkiller"
+	},
+	"gameOver": {
+		"chars": {},
+		"video": null
+	},
+	"extraLines": {
+		"2": {
+			"gf": true
+		}
+	},
+	"holdNoteAnim": [],
+	"camOffsets": {
+		"missclick-bob": [
+			0.0,
+			-50.0
+		],
+		"missclick-bob-sus": [
+			30.0,
+			-20.0
+		],
+		"missclick-bob-meeting": [
+			0.0,
+			40.0
+		],
+		"missclick-boy": [
+			-140.0,
+			40.0
+		],
+		"missclick-boy-crew": [
+			-140.0,
+			-60.0
+		],
+		"missclick-boy-meeting": [
+			-200.0,
+			35.0
+		],
+		"missclick-boy-angry": [
+			-300.0,
+			-200.0
+		],
+		"missclick-girl": [
+			30.0,
+			-70.0
+		]
+	},
+	"poses": {
+		"missclick-bob": [
+			-745.0,
+			-92.0
+		],
+		"missclick-bob-sus": [
+			-744.0,
+			-87.0
+		],
+		"missclick-bob-meeting": [
+			-563.0,
+			-235.0
+		],
+		"missclick-boy": [
+			-56.0,
+			-277.0
+		],
+		"missclick-boy-crew": [
+			-10.0,
+			-228.0
+		],
+		"missclick-boy-meeting": [
+			-36.0,
+			-230.0
+		],
+		"missclick-boy-angry": [
+			49.0,
+			-242.0
+		],
+		"missclick-girl": [
+			-220.0,
+			-153.0
+		]
+	},
+	"cnScales": {
+		"missclick-bob": 1.0,
+		"missclick-bob-sus": 1.0,
+		"missclick-bob-meeting": 1.0,
+		"missclick-boy": 1.0,
+		"missclick-boy-crew": 1.0,
+		"missclick-boy-meeting": 1.0,
+		"missclick-boy-angry": 1.0,
+		"missclick-girl": 1.0
+	},
+	"textures": {
+		"sorry-missclick/stage/sky": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				42,
+				0
+			],
+			"size": [
+				2494,
+				2492
+			]
+		},
+		"sorry-missclick/stage/suelo": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				16,
+				10
+			],
+			"size": [
+				2581,
+				883
+			]
+		},
+		"sorry-missclick/stage/sandy_back": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				0,
+				1
+			],
+			"size": [
+				2321,
+				1323
+			]
+		},
+		"sorry-missclick/stage/gun": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				46,
+				40
+			],
+			"size": [
+				229,
+				313
+			]
+		},
+		"sorry-missclick/stage/among_bird": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				0,
+				16
+			],
+			"size": [
+				577,
+				433
+			]
+		}
+	},
+	"songLength": 193245
+}

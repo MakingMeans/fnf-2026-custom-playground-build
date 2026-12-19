@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-131.16,
+				-91.32
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-127.16,
+				-420.32
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-67.16,
+				-166.32
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-126.16,
+				-177.32
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-136.16,
+				11.68
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/miles-de-likes/piss_bobby",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-icon",
+	"flip_x": false,
+	"healthbar_colors": [
+		190,
+		225,
+		46
+	],
+	"camera_position": [
+		495.0,
+		140.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.612903,
+	"vocals_file": ""
+}

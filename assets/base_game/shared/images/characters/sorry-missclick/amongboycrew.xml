@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="amongboycrew.png">
+	<SubTexture name="down0000" x="998" y="1" width="487" height="246" frameX="-198" frameY="-287" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="down0001" x="1" y="352" width="482" height="252" frameX="-199" frameY="-278" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="miss_down0000" x="502" y="342" width="485" height="235" frameX="-192" frameY="-295" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="miss_down0001" x="484" y="578" width="473" height="241" frameX="-198" frameY="-289" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="idle0000" x="360" y="1270" width="326" height="438" frameX="-184" frameY="-202" frameWidth="855" frameHeight="730" rotated="true"/>
+	<SubTexture name="idle0001" x="998" y="248" width="487" height="323" frameX="-167" frameY="-207" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="idle0002" x="988" y="572" width="479" height="332" frameX="-175" frameY="-204" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="left0000" x="502" y="1" width="495" height="340" frameX="-77" frameY="-192" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="left0001" x="1" y="1" width="500" height="350" frameX="-88" frameY="-182" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="miss_left0000" x="1" y="1270" width="358" height="446" frameX="-135" frameY="-175" frameWidth="855" frameHeight="730" rotated="true"/>
+	<SubTexture name="miss_left0001" x="1" y="914" width="449" height="355" frameX="-135" frameY="-178" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="right0000" x="1486" y="1" width="301" height="475" frameX="-266" frameY="-225" frameWidth="855" frameHeight="730" rotated="true"/>
+	<SubTexture name="right0001" x="1486" y="477" width="305" height="474" frameX="-253" frameY="-222" frameWidth="855" frameHeight="730" rotated="true"/>
+	<SubTexture name="miss_right0000" x="466" y="820" width="457" height="313" frameX="-262" frameY="-214" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="miss_right0001" x="1" y="605" width="464" height="308" frameX="-255" frameY="-219" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="up0000" x="924" y="905" width="435" height="432" frameX="-163" frameY="-84" frameWidth="855" frameHeight="730" rotated="true"/>
+	<SubTexture name="up0001" x="1360" y="1337" width="425" height="421" frameX="-169" frameY="-97" frameWidth="855" frameHeight="730"/>
+	<SubTexture name="miss_up0000" x="1360" y="952" width="430" height="384" frameX="-203" frameY="-89" frameWidth="855" frameHeight="730" rotated="true"/>
+	<SubTexture name="miss_up0001" x="687" y="1338" width="396" height="423" frameX="-198" frameY="-96" frameWidth="855" frameHeight="730"/>
+</TextureAtlas>

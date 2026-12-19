@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="tb-neru.png">
+	<SubTexture name="neru_idle0000" x="1112" y="0" width="270" height="342" frameX="-2" frameY="-7" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0001" x="1112" y="0" width="270" height="342" frameX="-2" frameY="-7" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0002" x="835" y="0" width="275" height="344" frameX="-2" frameY="-4" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0003" x="835" y="0" width="275" height="344" frameX="-2" frameY="-4" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0004" x="558" y="0" width="275" height="345" frameX="-2" frameY="-3" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0005" x="558" y="0" width="275" height="345" frameX="-2" frameY="-3" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0006" x="279" y="0" width="277" height="347" frameX="-1" frameY="-1" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0007" x="279" y="0" width="277" height="347" frameX="-1" frameY="-1" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0008" x="0" y="0" width="277" height="348" frameX="0" frameY="0" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0009" x="0" y="0" width="277" height="348" frameX="0" frameY="0" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0010" x="0" y="0" width="277" height="348" frameX="0" frameY="0" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0011" x="0" y="0" width="277" height="348" frameX="0" frameY="0" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0012" x="0" y="0" width="277" height="348" frameX="0" frameY="0" frameWidth="278" frameHeight="349"/>
+	<SubTexture name="neru_idle0013" x="0" y="0" width="277" height="348" frameX="0" frameY="0" frameWidth="278" frameHeight="349"/>
+</TextureAtlas>

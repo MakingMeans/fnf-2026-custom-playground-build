@@ -1,0 +1,189 @@
+{
+	"animations": [
+		{
+			"anim": "ChicoReaction",
+			"name": "ChicoReaction",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-83.05
+			]
+		},
+		{
+			"anim": "DialogueChicoEnd",
+			"name": "DialogueChicoEnd",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-83.05
+			]
+		},
+		{
+			"anim": "FlyOff",
+			"name": "FlyOff",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-81.05
+			]
+		},
+		{
+			"anim": "GaryPause",
+			"name": "GaryPause",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-81.05
+			]
+		},
+		{
+			"anim": "Outro",
+			"name": "Outro",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-82.05
+			]
+		},
+		{
+			"anim": "Scream",
+			"name": "Scream",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-83.05
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-83.05
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-82.05
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "MDown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-83.05
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-83.05
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "MRight",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-83.05
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-83.05
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "MLeft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-83.05
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-82.05
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "MUp",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.35,
+				-83.05
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/miles-de-likes/juan_bite",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-icon",
+	"flip_x": false,
+	"healthbar_colors": [
+		190,
+		225,
+		46
+	],
+	"camera_position": [
+		1149.5,
+		648.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.612903,
+	"vocals_file": ""
+}

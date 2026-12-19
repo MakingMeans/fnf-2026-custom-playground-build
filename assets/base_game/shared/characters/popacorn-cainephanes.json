@@ -1,0 +1,145 @@
+{
+	"animations": [
+		{
+			"anim": "ai",
+			"name": "ai",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		},
+		{
+			"anim": "angry",
+			"name": "angry",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		},
+		{
+			"anim": "ci",
+			"name": "ci",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		},
+		{
+			"anim": "confused",
+			"name": "confused",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		},
+		{
+			"anim": "fi",
+			"name": "fi",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		},
+		{
+			"anim": "frown",
+			"name": "frown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		},
+		{
+			"anim": "hola",
+			"name": "hola",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle0",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		},
+		{
+			"anim": "ii",
+			"name": "ii",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		},
+		{
+			"anim": "irritated",
+			"name": "irritated",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		},
+		{
+			"anim": "looking",
+			"name": "looking",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-125.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pop-a-corn/spongephanes_caine",
+	"position": [
+		0.0,
+		-400.0
+	],
+	"healthicon": "bikini-popbob",
+	"flip_x": false,
+	"healthbar_colors": [
+		187,
+		196,
+		236
+	],
+	"camera_position": [
+		500.0,
+		50.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="k.png">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Símbolo 100 instancia 10000" x="665" y="0" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10001" x="1329" y="0" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10002" x="1993" y="0" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10003" x="2657" y="0" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10004" x="665" y="303" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10005" x="1329" y="303" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10006" x="1993" y="303" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10007" x="0" y="0" width="663" height="302" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10008" x="0" y="607" width="661" height="301" frameX="-2" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10009" x="663" y="909" width="661" height="301" frameX="-2" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10010" x="2652" y="1212" width="660" height="301" frameX="-3" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10011" x="0" y="1213" width="660" height="301" frameX="-3" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10012" x="1326" y="909" width="661" height="301" frameX="-3" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10013" x="1989" y="909" width="661" height="301" frameX="-3" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10014" x="662" y="1515" width="660" height="301" frameX="-3" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10015" x="1324" y="1515" width="660" height="301" frameX="-3" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10016" x="2652" y="909" width="661" height="301" frameX="-3" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10017" x="0" y="910" width="661" height="301" frameX="-3" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10018" x="663" y="1212" width="661" height="301" frameX="-3" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10019" x="1326" y="1212" width="661" height="301" frameX="-3" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10020" x="1986" y="1515" width="661" height="300" frameX="-2" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10021" x="2649" y="1515" width="661" height="300" frameX="-2" frameY="-1" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10022" x="2657" y="303" width="662" height="301" frameX="-1" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10023" x="1989" y="1212" width="661" height="301" frameX="-1" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10024" x="0" y="304" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10025" x="664" y="606" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10026" x="1328" y="606" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10027" x="1992" y="606" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10028" x="2656" y="606" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+	<SubTexture name="Símbolo 100 instancia 10029" x="665" y="0" width="662" height="301" frameX="0" frameY="0" frameWidth="664" frameHeight="303"/>
+</TextureAtlas>

@@ -61,13 +61,15 @@ MM = "Mario's Madness V2"
 SONIC = 'Vs Sonic.exe'
 DUSTIN = "Friday Night Dustin'"
 VOC = 'Vocaloid Pack'
+MIKU = 'Hatsune Miku: Project Funkin'
 DDTO = 'Doki Doki Takeover Plus'
 GROUPS = [
     ('mario_madness', "Mario's Madness", [
-        (s, MM) for s in ('golden-land', 'no-party', 'dictator', 'demise', 'paranoia', 'last-course', 'bad-day')]),
+        (s, MM) for s in ('golden-land', 'no-party', 'dictator', 'demise', 'paranoia', 'last-course', 'bad-day',
+                          'mario-sing-and-game-rythm-9', 'abandoned', 'unbeatable')]),
     ('sonic_exe', 'Vs Sonic.exe', [
         (s, SONIC) for s in ('endless-jp', 'endless-us', 'found-you', 'prey', 'you-cant-run', 'chaos', 'fight-or-flight',
-                             'fatality', 'triple-trouble')]),
+                             'fatality', 'triple-trouble', 'godspeed', 'vanilla-milk', 'chocolate-milk')]),
     ('dustin', "Friday Night Dustin'", [
         (s, DUSTIN) for s in ('thermal-shock', 'cornered', 'perseverance', 'broken-reality', 'bonetravaganza', 'kinemorto',
                               'avulsion', 'you-are', 'the-uprising', 'heatwave')]),
@@ -77,16 +79,15 @@ GROUPS = [
         (s, 'Vs Ourple Guy') for s in ('lore', 'midnight', 'dismantle', 'terminated', 'bite')]),
     ('bikini_horrors', 'Bikini Horrors', [
         (s, 'Bikini Horrors') for s in ('powerscaling', 'paracetamol', 'rempalago', 'trick-or-trouble', 'steamunlocked',
-                                        'barnacles')]),
+                                        'barnacles', 'miles-de-likes', 'pop-a-corn', 'sorry-missclick', 'flintstone')]),
     ('vocaloid', 'Vocaloid Pack', [(s, VOC) for s in (
         'mesmerizer', 'teto-the-31st', 'looping-the-rooms', 'young-girl-a', 'baumkuchen-end-credits', 'kyu-kurarin',
         'retry-now', 'butcher-vanity', 'bake-no-hana', 'bad-apple', 'popipo', 'monitoring', 'weathergirl', 'static',
         'spoken-for', 'human', 'ego-renegade-boy', 'tetoris', 'hito-mania', 'medicine', 'birdbrain', 'machine-love',
         'so-sorry', 'ievan-polkka', 'toxic-gossip-train', 'split-dance', 'rabbit-hole', 'miku', 'rolling-girl',
-        'world-is-mine', 'laughing-fit', 'konton-boogie', 'im-talking-to-you', 'rot-for-clout', 'execution-clap',
+        'world-is-mine', 'konton-boogie', 'im-talking-to-you', 'rot-for-clout', 'execution-clap',
         'override', 'larping-the-rooms', 'kyu-kurarin-sekai', 'bake-no-hana-sekai', 'bad-apple-sekai',
-        'konton-boogie-sekai', 'override-sekai', 'monitoring-best-friend-remix', 'ievan-polkka-bf-mix',
-        'rabbit-hole-metal')]),
+        'konton-boogie-sekai', 'override-sekai', 'monitoring-best-friend-remix', 'rabbit-hole-metal')]),
     ('ddto', 'Doki Doki Takeover', [(s, DDTO) for s in (
         'high-school-conflict', 'your-reality', 'poems-n-thorns', 'your-demise', 'beathoven-(natsuki-mix)',
         "its-complicated-(sayori-mix)", 'crucify-(yuri-mix)', 'glitcher-(monika-mix)', 'epiphany',
@@ -110,6 +111,11 @@ GROUPS = [
         ('akage-reimagined', 'Akage Reimagined'), ('oeea', 'Vs OEEA Cat'), ('ghost-train', 'Ghost Train'),
         ('hakurei-ii', 'Hakurei II'), ('termination', 'QT'), ('atrocity', 'Atrocity Fan Sprites'),
         ('glitcher', 'VS Hex'), ('glitcher-2026-ver', 'VS Hex'),
+        ('future-sound', MIKU), ('fantasy-girl-01', MIKU),
+        # las dos del pack Vocaloid sin vídeo, en el concierto de Project Funkin (pasan aquí por decisión suya, 18/12/2026)
+        ('laughing-fit', VOC), ('ievan-polkka-bf-mix', VOC),
+        ('launch-sequence', 'Evil B01-K1LL3R'),
+        ('night-of-nights-(classic)', 'FNF 2024 Copy-Paste'), ('perfect-math', "Cirno's Funky Rappin'"),
         # sin grupo propio en la lista del usuario: mods de una sola canción
         ('yararara', 'Teto (YARARARA)'), ('world-of-chaos', 'ClubP Literature'),
         # la canción del código TEST (semana fp_codes)
@@ -119,8 +125,8 @@ GROUPS = [
 # Canciones de la base o de pruebas que Freeplay no debe enseñar nunca.
 OCULTAS = ['tutorial', 'tutorial1', 'tutorial2', 'tutorial3', 'tutorial4', 'tutorial5']
 
-# Propuesta (docs/PROPUESTA_MUNDOS.md): hay 137 nodos de canción y 140 canciones; estas tres, con el MISMO chart que su
-# gemela (solo cambia la voz o la mezcla), no llevan nodo: se desbloquean en Freeplay al superar la otra.
+# Las que no llevan nodo y se abren en Freeplay al superar su gemela. Son tres de las 18 de la propuesta (docs/PROPUESTA_MUNDOS.md,
+# 19/12/2026); las demás se apuntan aquí cuando él la apruebe. El juego aún no lee `unlocksWith`.
 SIN_NODO = {'glitcher-2026-ver': 'glitcher', 'kyu-kurarin-sekai': 'kyu-kurarin', 'bake-no-hana-sekai': 'bake-no-hana'}
 
 # Canciones que no se leen del repositorio sino de su mod (aún no están portadas o están a medio cambiar).
@@ -195,6 +201,15 @@ MECANICAS = {
     'ultra-field': [('Blue and Orange notes', 0.7)],
     'mondaylovania': [('Blue and Orange notes', 0.6), ('Forced botplay', 0.0)],
     'glitcher-(monika-mix)': [('Pixel flips', 0.0)],
+    'launch-sequence': [('Middlescroll', 0.0)],
+    'night-of-nights-(classic)': [('Health drain', 0.3)],
+    'perfect-math': [("Don't hit the ice", 0.4), ('Tilting HUD', 0.2)],
+    'godspeed': [('No healing', 0.8)],
+    'mario-sing-and-game-rythm-9': [('Ring health', 0.4)],
+    'abandoned': [('Rising flood', 0.5), ('Water notes', 0.0)],
+    'unbeatable': [('No-miss section', 0.6), ('Health hits', 0.4)],
+    'sorry-missclick': [('Bouncing arrows', 0.5)],
+    'flintstone': [('Mud on screen', 0.5)],
 }
 
 ETIQUETAS = ['Fácil', 'Normal', 'Difícil', 'Muy difícil', 'Extrema']

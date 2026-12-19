@@ -252,7 +252,11 @@ class MarioStage extends BaseStage
 		}
 	}
 
-	override function goodNoteHit(note:Note) cameraRoll(note.noteData, true);
+	override function goodNoteHit(note:Note)
+	{
+		cameraRoll(note.noteData, true);
+	}
+
 	override function opponentNoteHit(note:Note) cameraRoll(note.noteData, false);
 
 	override function beatHit()

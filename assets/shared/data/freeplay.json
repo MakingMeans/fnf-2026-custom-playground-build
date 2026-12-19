@@ -18,7 +18,10 @@
     "demise",
     "paranoia",
     "last-course",
-    "bad-day"
+    "bad-day",
+    "mario-sing-and-game-rythm-9",
+    "abandoned",
+    "unbeatable"
    ]
   },
   {
@@ -33,7 +36,10 @@
     "chaos",
     "fight-or-flight",
     "fatality",
-    "triple-trouble"
+    "triple-trouble",
+    "godspeed",
+    "vanilla-milk",
+    "chocolate-milk"
    ]
   },
   {
@@ -82,7 +88,11 @@
     "rempalago",
     "trick-or-trouble",
     "steamunlocked",
-    "barnacles"
+    "barnacles",
+    "miles-de-likes",
+    "pop-a-corn",
+    "sorry-missclick",
+    "flintstone"
    ]
   },
   {
@@ -119,7 +129,6 @@
     "miku",
     "rolling-girl",
     "world-is-mine",
-    "laughing-fit",
     "konton-boogie",
     "im-talking-to-you",
     "rot-for-clout",
@@ -132,7 +141,6 @@
     "konton-boogie-sekai",
     "override-sekai",
     "monitoring-best-friend-remix",
-    "ievan-polkka-bf-mix",
     "rabbit-hole-metal"
    ]
   },
@@ -252,6 +260,13 @@
     "atrocity",
     "glitcher",
     "glitcher-2026-ver",
+    "future-sound",
+    "fantasy-girl-01",
+    "laughing-fit",
+    "ievan-polkka-bf-mix",
+    "launch-sequence",
+    "night-of-nights-(classic)",
+    "perfect-math",
     "yararara",
     "world-of-chaos",
     "test"
@@ -312,6 +327,32 @@
    "mechanics": [
     "Poison notes",
     "Hidden key"
+   ]
+  },
+  "mario-sing-and-game-rythm-9": {
+   "mod": "Mario's Madness V2",
+   "difficulty": 4,
+   "length": 200,
+   "mechanics": [
+    "Ring health"
+   ]
+  },
+  "abandoned": {
+   "mod": "Mario's Madness V2",
+   "difficulty": 5,
+   "length": 219,
+   "mechanics": [
+    "Rising flood",
+    "Water notes"
+   ]
+  },
+  "unbeatable": {
+   "mod": "Mario's Madness V2",
+   "difficulty": 9,
+   "length": 636,
+   "mechanics": [
+    "No-miss section",
+    "Health hits"
    ]
   },
   "endless-jp": {
@@ -387,6 +428,26 @@
     "Ring notes: SPACE",
     "Health drain"
    ]
+  },
+  "godspeed": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 7,
+   "length": 364,
+   "mechanics": [
+    "No healing"
+   ]
+  },
+  "vanilla-milk": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 5,
+   "length": 194,
+   "mechanics": []
+  },
+  "chocolate-milk": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 1,
+   "length": 160,
+   "mechanics": []
   },
   "thermal-shock": {
    "mod": "Friday Night Dustin'",
@@ -588,6 +649,34 @@
    "length": 308,
    "mechanics": []
   },
+  "miles-de-likes": {
+   "mod": "Bikini Horrors",
+   "difficulty": 6,
+   "length": 305,
+   "mechanics": []
+  },
+  "pop-a-corn": {
+   "mod": "Bikini Horrors",
+   "difficulty": 3,
+   "length": 297,
+   "mechanics": []
+  },
+  "sorry-missclick": {
+   "mod": "Bikini Horrors",
+   "difficulty": 3,
+   "length": 193,
+   "mechanics": [
+    "Bouncing arrows"
+   ]
+  },
+  "flintstone": {
+   "mod": "Bikini Horrors",
+   "difficulty": 4,
+   "length": 341,
+   "mechanics": [
+    "Mud on screen"
+   ]
+  },
   "mesmerizer": {
    "mod": "Vocaloid Pack",
    "difficulty": 9,
@@ -768,12 +857,6 @@
    "length": 258,
    "mechanics": []
   },
-  "laughing-fit": {
-   "mod": "Vocaloid Pack",
-   "difficulty": 8,
-   "length": 117,
-   "mechanics": []
-  },
   "konton-boogie": {
    "mod": "Vocaloid Pack",
    "difficulty": 3,
@@ -846,12 +929,6 @@
    "mod": "Vocaloid Pack",
    "difficulty": 6,
    "length": 183,
-   "mechanics": []
-  },
-  "ievan-polkka-bf-mix": {
-   "mod": "Vocaloid Pack",
-   "difficulty": 4,
-   "length": 147,
    "mechanics": []
   },
   "rabbit-hole-metal": {
@@ -1244,6 +1321,55 @@
    "length": 165,
    "mechanics": [],
    "unlocksWith": "glitcher"
+  },
+  "future-sound": {
+   "mod": "Hatsune Miku: Project Funkin",
+   "difficulty": 3,
+   "length": 205,
+   "mechanics": []
+  },
+  "fantasy-girl-01": {
+   "mod": "Hatsune Miku: Project Funkin",
+   "difficulty": 4,
+   "length": 202,
+   "mechanics": []
+  },
+  "laughing-fit": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 8,
+   "length": 117,
+   "mechanics": []
+  },
+  "ievan-polkka-bf-mix": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 147,
+   "mechanics": []
+  },
+  "launch-sequence": {
+   "mod": "Evil B01-K1LL3R",
+   "difficulty": 5,
+   "length": 114,
+   "mechanics": [
+    "Middlescroll"
+   ]
+  },
+  "night-of-nights-(classic)": {
+   "mod": "FNF 2024 Copy-Paste",
+   "difficulty": 5,
+   "length": 191,
+   "mechanics": [
+    "Health drain"
+   ]
+  },
+  "perfect-math": {
+   "mod": "Cirno's Funky Rappin'",
+   "difficulty": 3,
+   "length": 126,
+   "mechanics": [
+    "Don't hit the ice",
+    "Tilting HUD"
+   ]
   },
   "yararara": {
    "mod": "Teto (YARARARA)",

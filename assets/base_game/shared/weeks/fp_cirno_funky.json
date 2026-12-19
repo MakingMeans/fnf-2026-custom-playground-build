@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Perfect Math",
+			"cirno",
+			[
+				0,
+				195,
+				215
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Cirno's Perfect Math Class",
+	"weekBefore": "",
+	"weekName": "Cirno's Funky Rappin'",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

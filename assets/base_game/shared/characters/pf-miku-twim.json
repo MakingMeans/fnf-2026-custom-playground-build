@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				21,
+				35
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "idle_miku",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				108,
+				66
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "left_miku",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-46,
+				-62
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "down_miku",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				31,
+				123
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "up_miku",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				50,
+				65
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "right_miku",
+			"indices": []
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/project-funkin/pf-miku-twim",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "pf-miku",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		255,
+		247
+	],
+	"camera_position": [
+		-50,
+		40
+	],
+	"sing_duration": 6.1,
+	"scale": 1,
+	"vocals_file": ""
+}

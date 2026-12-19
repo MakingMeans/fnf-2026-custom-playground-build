@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sandedbob.png">
+	<SubTexture name="down0000" x="120" y="1" width="65" height="166" frameX="-69" frameY="-91" frameWidth="274" frameHeight="168" rotated="true"/>
+	<SubTexture name="down0001" x="120" y="1" width="65" height="166" frameX="-69" frameY="-91" frameWidth="274" frameHeight="168" rotated="true"/>
+	<SubTexture name="down0002" x="188" y="1" width="69" height="159" frameX="-75" frameY="-87" frameWidth="274" frameHeight="168" rotated="true"/>
+	<SubTexture name="down0003" x="188" y="1" width="69" height="159" frameX="-75" frameY="-87" frameWidth="274" frameHeight="168" rotated="true"/>
+	<SubTexture name="down0004" x="188" y="1" width="69" height="159" frameX="-75" frameY="-87" frameWidth="274" frameHeight="168" rotated="true"/>
+	<SubTexture name="down0005" x="188" y="1" width="69" height="159" frameX="-75" frameY="-87" frameWidth="274" frameHeight="168" rotated="true"/>
+	<SubTexture name="down0006" x="188" y="1" width="69" height="159" frameX="-75" frameY="-87" frameWidth="274" frameHeight="168" rotated="true"/>
+	<SubTexture name="down0007" x="188" y="1" width="69" height="159" frameX="-75" frameY="-87" frameWidth="274" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0000" x="310" y="158" width="114" height="153" frameX="-77" frameY="-42" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0001" x="310" y="158" width="114" height="153" frameX="-77" frameY="-42" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0002" x="370" y="1" width="113" height="153" frameX="-77" frameY="-43" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0003" x="370" y="1" width="113" height="153" frameX="-77" frameY="-43" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0004" x="200" y="163" width="107" height="154" frameX="-76" frameY="-49" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0005" x="200" y="163" width="107" height="154" frameX="-76" frameY="-49" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0006" x="260" y="1" width="107" height="154" frameX="-76" frameY="-49" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0007" x="260" y="1" width="107" height="154" frameX="-76" frameY="-49" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0008" x="427" y="157" width="118" height="153" frameX="-77" frameY="-38" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0009" x="427" y="157" width="118" height="153" frameX="-77" frameY="-38" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0010" x="310" y="158" width="114" height="153" frameX="-77" frameY="-42" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="idle0011" x="310" y="158" width="114" height="153" frameX="-77" frameY="-42" frameWidth="273" frameHeight="168" rotated="true"/>
+	<SubTexture name="left0000" x="1" y="1" width="116" height="204" frameX="-26" frameY="-40" frameWidth="274" frameHeight="168" rotated="true"/>
+	<SubTexture name="left0001" x="1" y="1" width="116" height="204" frameX="-26" frameY="-40" frameWidth="274" frameHeight="168" rotated="true"/>
+	<SubTexture name="left0002" x="1" y="208" width="196" height="110" frameX="-35" frameY="-46" frameWidth="274" frameHeight="168"/>
+	<SubTexture name="left0003" x="1" y="208" width="196" height="110" frameX="-35" frameY="-46" frameWidth="274" frameHeight="168"/>
+	<SubTexture name="left0004" x="1" y="208" width="196" height="110" frameX="-35" frameY="-46" frameWidth="274" frameHeight="168"/>
+	<SubTexture name="left0005" x="1" y="208" width="196" height="110" frameX="-35" frameY="-46" frameWidth="274" frameHeight="168"/>
+	<SubTexture name="left0006" x="1" y="208" width="196" height="110" frameX="-35" frameY="-46" frameWidth="274" frameHeight="168"/>
+	<SubTexture name="left0007" x="1" y="208" width="196" height="110" frameX="-35" frameY="-46" frameWidth="274" frameHeight="168"/>
+	<SubTexture name="left0008" x="1" y="208" width="196" height="110" frameX="-35" frameY="-46" frameWidth="274" frameHeight="168"/>
+	<SubTexture name="right0000" x="680" y="125" width="109" height="118" frameX="-116" frameY="-47" frameWidth="276" frameHeight="168" rotated="true"/>
+	<SubTexture name="right0001" x="680" y="125" width="109" height="118" frameX="-116" frameY="-47" frameWidth="276" frameHeight="168" rotated="true"/>
+	<SubTexture name="right0002" x="611" y="1" width="107" height="121" frameX="-110" frameY="-49" frameWidth="276" frameHeight="168" rotated="true"/>
+	<SubTexture name="right0003" x="611" y="1" width="107" height="121" frameX="-110" frameY="-49" frameWidth="276" frameHeight="168" rotated="true"/>
+	<SubTexture name="right0004" x="611" y="1" width="107" height="121" frameX="-110" frameY="-49" frameWidth="276" frameHeight="168" rotated="true"/>
+	<SubTexture name="right0005" x="611" y="1" width="107" height="121" frameX="-110" frameY="-49" frameWidth="276" frameHeight="168" rotated="true"/>
+	<SubTexture name="right0006" x="611" y="1" width="107" height="121" frameX="-110" frameY="-49" frameWidth="276" frameHeight="168" rotated="true"/>
+	<SubTexture name="up0000" x="548" y="141" width="129" height="131" frameX="-97" frameY="-26" frameWidth="275" frameHeight="168"/>
+	<SubTexture name="up0001" x="548" y="141" width="129" height="131" frameX="-97" frameY="-26" frameWidth="275" frameHeight="168"/>
+	<SubTexture name="up0002" x="486" y="1" width="122" height="137" frameX="-91" frameY="-34" frameWidth="275" frameHeight="168" rotated="true"/>
+	<SubTexture name="up0003" x="486" y="1" width="122" height="137" frameX="-91" frameY="-34" frameWidth="275" frameHeight="168" rotated="true"/>
+	<SubTexture name="up0004" x="486" y="1" width="122" height="137" frameX="-91" frameY="-34" frameWidth="275" frameHeight="168" rotated="true"/>
+	<SubTexture name="up0005" x="486" y="1" width="122" height="137" frameX="-91" frameY="-34" frameWidth="275" frameHeight="168" rotated="true"/>
+	<SubTexture name="up0006" x="486" y="1" width="122" height="137" frameX="-91" frameY="-34" frameWidth="275" frameHeight="168" rotated="true"/>
+	<SubTexture name="up0007" x="486" y="1" width="122" height="137" frameX="-91" frameY="-34" frameWidth="275" frameHeight="168" rotated="true"/>
+	<SubTexture name="yabadabadoo0000" x="190" y="163" width="7" height="3" frameX="-37" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0001" x="190" y="163" width="7" height="3" frameX="-37" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0002" x="190" y="163" width="7" height="3" frameX="-37" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0003" x="190" y="163" width="7" height="3" frameX="-35" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0004" x="190" y="163" width="7" height="3" frameX="-35" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0005" x="190" y="163" width="7" height="3" frameX="-35" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0006" x="190" y="163" width="7" height="3" frameX="-37" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0007" x="190" y="163" width="7" height="3" frameX="-37" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0008" x="190" y="163" width="7" height="3" frameX="-37" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0009" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0010" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0011" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0012" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0013" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0014" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0015" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0016" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0017" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0018" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0019" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0020" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0021" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0022" x="190" y="163" width="7" height="3" frameX="-36" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0023" x="748" y="317" width="21" height="4" frameX="-22" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0024" x="748" y="317" width="21" height="4" frameX="-22" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0025" x="748" y="317" width="21" height="4" frameX="-22" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0026" x="748" y="317" width="21" height="4" frameX="-29" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0027" x="748" y="317" width="21" height="4" frameX="-29" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0028" x="748" y="317" width="21" height="4" frameX="-29" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0029" x="748" y="317" width="21" height="4" frameX="-23" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0030" x="748" y="317" width="21" height="4" frameX="-23" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0031" x="748" y="317" width="21" height="4" frameX="-23" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0032" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0033" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0034" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0035" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0036" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0037" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0038" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0039" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0040" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0041" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0042" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0043" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0044" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0045" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0046" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0047" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0048" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0049" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0050" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0051" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0052" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0053" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0054" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0055" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0056" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0057" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0058" x="748" y="317" width="21" height="4" frameX="-25" frameY="-66" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0059" x="782" y="52" width="27" height="37" frameX="-7" frameY="-44" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0060" x="782" y="52" width="27" height="37" frameX="-7" frameY="-44" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0061" x="782" y="52" width="27" height="37" frameX="-7" frameY="-44" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0062" x="775" y="1" width="41" height="48" frameX="-7" frameY="-22" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0063" x="775" y="1" width="41" height="48" frameX="-7" frameY="-22" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0064" x="775" y="1" width="41" height="48" frameX="-7" frameY="-22" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0065" x="608" y="275" width="51" height="41" frameX="-6" frameY="-19" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0066" x="608" y="275" width="51" height="41" frameX="-6" frameY="-19" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0067" x="608" y="275" width="51" height="41" frameX="-6" frameY="-19" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0068" x="721" y="66" width="58" height="51" frameX="-6" frameY="-19" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0069" x="721" y="66" width="58" height="51" frameX="-6" frameY="-19" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0070" x="721" y="66" width="58" height="51" frameX="-6" frameY="-19" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0071" x="721" y="1" width="51" height="62" frameX="-9" frameY="-19" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0072" x="721" y="1" width="51" height="62" frameX="-9" frameY="-19" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0073" x="721" y="1" width="51" height="62" frameX="-9" frameY="-19" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0074" x="721" y="1" width="51" height="62" frameX="-7" frameY="-19" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0075" x="721" y="1" width="51" height="62" frameX="-7" frameY="-19" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0076" x="721" y="1" width="51" height="62" frameX="-7" frameY="-19" frameWidth="75" frameHeight="77" rotated="true"/>
+	<SubTexture name="yabadabadoo0077" x="548" y="275" width="57" height="44" frameX="-9" frameY="-26" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0078" x="548" y="275" width="57" height="44" frameX="-9" frameY="-26" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0079" x="548" y="275" width="57" height="44" frameX="-9" frameY="-26" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0080" x="120" y="170" width="67" height="12" frameX="-5" frameY="-59" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0081" x="120" y="170" width="67" height="12" frameX="-5" frameY="-59" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0082" x="120" y="170" width="67" height="12" frameX="-5" frameY="-59" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0083" x="120" y="170" width="67" height="12" frameX="-5" frameY="-59" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0084" x="120" y="185" width="67" height="12" frameX="-4" frameY="-59" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0085" x="120" y="185" width="67" height="12" frameX="-4" frameY="-59" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0086" x="120" y="185" width="67" height="12" frameX="-4" frameY="-59" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0087" x="680" y="246" width="65" height="75" frameX="-9" frameY="-1" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0088" x="680" y="246" width="65" height="75" frameX="-9" frameY="-1" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0089" x="680" y="246" width="65" height="75" frameX="-9" frameY="-1" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0090" x="748" y="246" width="67" height="68" frameX="-3" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0091" x="748" y="246" width="67" height="68" frameX="-3" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0092" x="748" y="246" width="67" height="68" frameX="-3" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0093" x="748" y="246" width="67" height="68" frameX="-6" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0094" x="748" y="246" width="67" height="68" frameX="-6" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0095" x="748" y="246" width="67" height="68" frameX="-6" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0096" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0097" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0098" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0099" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0100" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0101" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0102" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0103" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0104" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0105" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0106" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0107" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0108" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0109" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0110" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0111" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0112" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0113" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0114" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0115" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+	<SubTexture name="yabadabadoo0116" x="748" y="246" width="67" height="68" frameX="-5" frameY="-8" frameWidth="75" frameHeight="77"/>
+</TextureAtlas>

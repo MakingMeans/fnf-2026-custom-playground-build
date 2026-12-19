@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 7,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				5.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				28.0,
+				7.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "miss_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				20.0,
+				7.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-6.0,
+				4.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "miss_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-7.0,
+				5.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-11.0,
+				2.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "miss_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-7.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				4.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "miss_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				6.0,
+				4.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/sorry-missclick/amongboymeeting",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-amongboy1-icon",
+	"flip_x": true,
+	"healthbar_colors": [
+		52,
+		230,
+		246
+	],
+	"camera_position": [
+		16.5,
+		225.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

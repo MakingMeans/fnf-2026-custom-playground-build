@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="cqspmap.png">
+	<SubTexture name="danceLeft0000" x="3" y="3" width="963" height="963"/>
+	<SubTexture name="danceLeft0001" x="3" y="3" width="963" height="963"/>
+	<SubTexture name="danceLeft0002" x="969" y="3" width="963" height="963"/>
+	<SubTexture name="danceLeft0003" x="969" y="3" width="963" height="963"/>
+	<SubTexture name="danceLeft0004" x="1935" y="3" width="906" height="905" frameX="-28" frameY="-28" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceLeft0005" x="1935" y="3" width="906" height="905" frameX="-28" frameY="-28" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceLeft0006" x="3" y="969" width="827" height="827" frameX="-68" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceLeft0007" x="3" y="969" width="827" height="827" frameX="-68" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceLeft0008" x="832" y="969" width="810" height="810" frameX="-75" frameY="-74" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceLeft0009" x="832" y="969" width="810" height="810" frameX="-75" frameY="-74" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceLeft0010" x="832" y="969" width="810" height="810" frameX="-75" frameY="-74" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceLeft0011" x="832" y="969" width="810" height="810" frameX="-75" frameY="-74" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceLeft0012" x="832" y="969" width="810" height="810" frameX="-75" frameY="-74" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceLeft0013" x="832" y="969" width="810" height="810" frameX="-75" frameY="-74" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceLeft0014" x="832" y="969" width="810" height="810" frameX="-75" frameY="-74" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceRight0000" x="1646" y="969" width="924" height="925" frameX="-22" frameY="-8" frameWidth="955" frameHeight="940"/>
+	<SubTexture name="danceRight0001" x="1646" y="969" width="924" height="925" frameX="-22" frameY="-8" frameWidth="955" frameHeight="940"/>
+	<SubTexture name="danceRight0002" x="3" y="1897" width="955" height="940"/>
+	<SubTexture name="danceRight0003" x="3" y="1897" width="955" height="940"/>
+	<SubTexture name="danceRight0004" x="961" y="1897" width="894" height="893" frameX="-26" frameY="-23" frameWidth="955" frameHeight="940"/>
+	<SubTexture name="danceRight0005" x="961" y="1897" width="894" height="893" frameX="-26" frameY="-23" frameWidth="955" frameHeight="940"/>
+	<SubTexture name="danceRight0006" x="1858" y="1897" width="835" height="834" frameX="-64" frameY="-55" frameWidth="955" frameHeight="940"/>
+	<SubTexture name="danceRight0007" x="1858" y="1897" width="835" height="834" frameX="-64" frameY="-55" frameWidth="955" frameHeight="940"/>
+	<SubTexture name="danceRight0008" x="832" y="969" width="810" height="810" frameX="-80" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceRight0009" x="832" y="969" width="810" height="810" frameX="-80" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceRight0010" x="832" y="969" width="810" height="810" frameX="-80" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceRight0011" x="832" y="969" width="810" height="810" frameX="-80" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceRight0012" x="832" y="969" width="810" height="810" frameX="-80" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceRight0013" x="832" y="969" width="810" height="810" frameX="-80" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceRight0014" x="832" y="969" width="810" height="810" frameX="-80" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceRight0015" x="832" y="969" width="810" height="810" frameX="-80" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceRight0016" x="832" y="969" width="810" height="810" frameX="-80" frameY="-67" frameWidth="963" frameHeight="963"/>
+	<SubTexture name="danceRight0017" x="832" y="969" width="810" height="810" frameX="-80" frameY="-67" frameWidth="963" frameHeight="963"/>
+</TextureAtlas>

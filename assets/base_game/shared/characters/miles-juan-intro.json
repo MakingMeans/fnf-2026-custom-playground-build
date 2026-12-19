@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "Intro",
+			"name": "Intro",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.66,
+				-83.35
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/miles-de-likes/jose_bite_intro",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-icon",
+	"flip_x": true,
+	"healthbar_colors": [
+		190,
+		225,
+		46
+	],
+	"camera_position": [
+		1150.0,
+		649.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.612903,
+	"vocals_file": ""
+}

@@ -1,0 +1,315 @@
+{
+	"title": "Pop-a-Corn",
+	"windowTitle": "Esta cancion nos presenta a un chico que se parece mucho a Pomni",
+	"description": "Our cast has made a plan to reset SPONGEPHANES and try to escape his digital circus. They will sing a song, distracting him, while BANSHI tries and resets him. Maybe only then they will recover their human forms and flee from his playground",
+	"stageZoom": 0.5,
+	"slots": {
+		"boyfriend": {
+			"alpha": 1
+		},
+		"girlfriend": {
+			"alpha": 1
+		},
+		"dad": {
+			"alpha": 1
+		}
+	},
+	"events": [
+		"Camera Movement",
+		"Saturation Effect",
+		"Contrast Effect",
+		"Bloom Effect",
+		"Set Default Cam Zoom",
+		"Camera Modulo Change",
+		"BPM Change",
+		"Add Camera Zoom",
+		"Cinematic Bars",
+		"Camera Flash",
+		"Change HUD Alpha",
+		"Screen Coverer",
+		"Change Character",
+		"Play Animation",
+		"Lyrics",
+		"CameraSpeed"
+	],
+	"videos": {},
+	"gameOver": {
+		"chars": {},
+		"video": "pop-a-corn/credits"
+	},
+	"extraLines": {
+		"2": {
+			"gf": true
+		},
+		"3": {
+			"slot": "dad",
+			"characters": [
+				"popacorn-cathy"
+			],
+			"posed": true
+		},
+		"4": {
+			"slot": "girlfriend",
+			"characters": [
+				"popacorn-cainephanes"
+			],
+			"posed": true
+		}
+	},
+	"holdNoteAnim": [
+		"popacorn-pomni"
+	],
+	"camOffsets": {
+		"popacorn-popbob": [
+			100.0,
+			-100.0
+		],
+		"popacorn-banshi": [
+			100.0,
+			-100.0
+		],
+		"popacorn-pomni": [
+			-100.0,
+			-80.0
+		],
+		"popacorn-chico": [
+			-250.0,
+			0.0
+		],
+		"popacorn-chico-love": [
+			250.0,
+			0.0
+		],
+		"popacorn-cathy": [
+			100.0,
+			-100.0
+		],
+		"popacorn-cainephanes": [
+			-150.0,
+			50.0
+		]
+	},
+	"poses": {},
+	"cnScales": {
+		"popacorn-popbob": 1.0,
+		"popacorn-banshi": 1.0,
+		"popacorn-pomni": 1.0,
+		"popacorn-chico": 1.0,
+		"popacorn-chico-love": 1.0,
+		"popacorn-cathy": 1.0,
+		"popacorn-cainephanes": 1.0
+	},
+	"textures": {
+		"pop-a-corn/stage/suelo": {
+			"f": [
+				0.75,
+				0.749879
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3504,
+				2067
+			]
+		},
+		"pop-a-corn/stage/escenario": {
+			"f": [
+				0.75,
+				0.749879
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3504,
+				2067
+			]
+		},
+		"pop-a-corn/stage/cortina_detras": {
+			"f": [
+				0.75,
+				0.749879
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3504,
+				2067
+			]
+		},
+		"pop-a-corn/stage/cortine_delante": {
+			"f": [
+				0.75,
+				0.749879
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3504,
+				2067
+			]
+		},
+		"pop-a-corn/stage/flores": {
+			"f": [
+				0.75,
+				0.749879
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3504,
+				2067
+			]
+		},
+		"pop-a-corn/stage/burbujas": {
+			"f": [
+				0.75,
+				0.749879
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3504,
+				2067
+			]
+		},
+		"pop-a-corn/stage/coso": {
+			"f": [
+				0.75,
+				0.749879
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3504,
+				2067
+			]
+		},
+		"pop-a-corn/stage/bloques": {
+			"f": [
+				0.75,
+				0.749879
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3504,
+				2067
+			]
+		},
+		"pop-a-corn/stage/luther_fondo": {
+			"f": [
+				0.75,
+				0.75
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3632,
+				2080
+			]
+		},
+		"pop-a-corn/stage/luther_plataforma4": {
+			"f": [
+				0.749499,
+				0.747748
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3632,
+				2080
+			]
+		},
+		"pop-a-corn/stage/luther_montanas": {
+			"f": [
+				0.75,
+				0.7506
+			],
+			"crop": [
+				0,
+				338
+			],
+			"size": [
+				3632,
+				2080
+			]
+		},
+		"pop-a-corn/stage/luther_plataforma3": {
+			"f": [
+				0.75,
+				0.750351
+			],
+			"crop": [
+				0,
+				654
+			],
+			"size": [
+				3632,
+				2080
+			]
+		},
+		"pop-a-corn/stage/luther_plataforma2": {
+			"f": [
+				0.750296,
+				0.749791
+			],
+			"crop": [
+				1942,
+				0
+			],
+			"size": [
+				3632,
+				2080
+			]
+		},
+		"pop-a-corn/stage/luther_plataforma1": {
+			"f": [
+				0.75,
+				0.749409
+			],
+			"crop": [
+				0,
+				1340
+			],
+			"size": [
+				3632,
+				2080
+			]
+		},
+		"pop-a-corn/stage/luther_ojos": {
+			"f": [
+				0.750083,
+				0.74987
+			],
+			"crop": [
+				271,
+				153
+			],
+			"size": [
+				3632,
+				2080
+			]
+		}
+	},
+	"songLength": 297133
+}

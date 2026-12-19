@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Funkin Packer v0.1.3 https://neeeoo.github.io/funkin-packer/
+-->
+<TextureAtlas imagePath="black.png" width="2056" height="1783">
+	<SubTexture name="run0000" x="1" y="1" width="763" height="525" frameX="-90" frameY="-37" frameWidth="929" frameHeight="689"/>
+	<SubTexture name="run0001" x="765" y="1" width="733" height="546" frameX="-115" frameY="-31" frameWidth="929" frameHeight="689"/>
+	<SubTexture name="run0002" x="1499" y="1" width="556" height="685" rotated="true" frameX="-144" frameY="-25" frameWidth="929" frameHeight="689"/>
+	<SubTexture name="run0003" x="569" y="1103" width="534" height="560" frameX="-233" frameY="-61" frameWidth="929" frameHeight="689"/>
+	<SubTexture name="run0004" x="1266" y="687" width="572" height="545" frameX="-186" frameY="-38" frameWidth="929" frameHeight="689"/>
+	<SubTexture name="run0005" x="694" y="548" width="571" height="554" frameX="-180" frameY="-35" frameWidth="929" frameHeight="689"/>
+	<SubTexture name="run0006" x="1" y="1091" width="567" height="556" frameX="-179" frameY="-42" frameWidth="929" frameHeight="689"/>
+	<SubTexture name="run0007" x="1" y="527" width="692" height="563" frameX="-127" frameY="-58" frameWidth="929" frameHeight="689"/>
+	<SubTexture name="walk0000" x="1104" y="1233" width="451" height="549" frameX="-93" frameY="-72" frameWidth="607" frameHeight="689"/>
+	<SubTexture name="walk0001" x="1556" y="1233" width="448" height="544" frameX="-91" frameY="-78" frameWidth="607" frameHeight="689"/>
+</TextureAtlas>

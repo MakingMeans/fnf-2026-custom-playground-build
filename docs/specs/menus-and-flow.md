@@ -50,7 +50,7 @@ Desde el 18/12/2026, al estilo de Hakurei II: primero el mod (carrusel), luego l
 
 | Pantalla | Música | Archivo |
 |---|---|---|
-| Título y menús | *Awakening of the Earth Spirits* (TH11) | `music/freakyMenu.ogg` (154 BPM desde el milisegundo 0, en compases de 3: `NightScene`) |
+| Título y menús | *Awakening of the Earth Spirits* (TH11) | `music/freakyMenu.ogg` (154 BPM desde el milisegundo 0, en compases de 3: `MenuBeat`) |
 | Mapas | Por mundo (ver `worlds.md`) | `music/overworld/<mundo>.ogg` |
 | Códigos | *Higan Retour* (TH09) | `music/codes.ogg` |
 | Opciones | *The Sky Where Cherry Blossoms Flutter Down* (TH16) | `music/options.ogg` |

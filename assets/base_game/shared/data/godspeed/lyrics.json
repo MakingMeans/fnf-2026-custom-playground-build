@@ -1,0 +1,66 @@
+{
+	"en-US":  {
+				  "lyrics.godspeed.1":  "Why; are; you; try;ing; to",
+				  "lyrics.godspeed.2":  "run; a;way; from; your; GOD?"
+			  },
+	"es-419":  {
+				  "lyrics.godspeed.1":  "Por; que; tra;tas; de",
+				  "lyrics.godspeed.2":  "es;ca;par; de; tu; Dios?"
+			  },
+	"pt-BR":  {
+				  "lyrics.godspeed.1":  "Por; que; es;ta; ten;tando fugir",
+				  "lyrics.godspeed.2":  "do; seu; De;us;,; eh?"
+			  },
+	"fr-FR":  {
+				  "lyrics.godspeed.1":  "Pour;quoi; fuis;-tu; ton; Dieu?",
+				  "lyrics.godspeed.2":  "pour;quoi; fuis;-tu; ton; DIEU?"
+			  },
+	"de-DE":  {
+				  "lyrics.godspeed.1":  "Wa;rum; fluech;test; du; vor deinem",
+				  "lyrics.godspeed.2":  "Got;t;?; Wir;k;lich"
+			  },
+	"ru-RU":  {
+				  "lyrics.godspeed.1":  "По;че;му; ты; пы;таешься",
+				  "lyrics.godspeed.2":  "убе;жать; от; сво;его; БОГА?"
+			  },
+	"uk-UA":  {
+				  "lyrics.godspeed.1":  "На;що; ти; нама;га;єшся",
+				  "lyrics.godspeed.2":  "вте;кти; від; сво;го; БОГА?"
+			  },
+	"uz-UZ":  {
+				  "lyrics.godspeed.1":  "Nega; o‘z; Xu;do;ying;dan",
+				  "lyrics.godspeed.2":  "qo;chish;ga; uri;nya;psan?"
+			  },
+	"ja-JP":  {
+				  "lyrics.godspeed.1":  "なぜ; 神か; ら; 逃げ; よう; と",
+				  "lyrics.godspeed.2":  "す; る; ん; だ; よ;?"
+			  },
+	"zh-CN":  {
+				  "lyrics.godspeed.1":  "你; 为; 何; 要; 逃; 离",
+				  "lyrics.godspeed.2":  "你; 的; 神;到;底;?"
+			  },
+	"ko-KR":  {
+				  "lyrics.godspeed.1":  "왜; 신에; 게서; 도망; 치려; 하냐?",
+				  "lyrics.godspeed.2":  "왜; 그; 러; 냐;고;?"
+			  },
+	"en-PIRATE":  {
+				  "lyrics.godspeed.1":  "Why; be; ye; run;ning; from",
+				  "lyrics.godspeed.2":  "yer; GOD,; ye; land;lub;ber?"
+			  },
+	"it-IT":  {
+				  "lyrics.godspeed.1":  "Per;ché; stai; cer;can;do; di",
+				  "lyrics.godspeed.2":  "scap;pa;re; dal; tuo; DIO?"
+			  },
+	"pl-PL":  {
+				  "lyrics.godspeed.1":  "Dla;cze;go; pró;bu;jesz; u;ciec",
+				  "lyrics.godspeed.2":  "przed; swo;im; BO;GIEM?"
+			  },
+	"tr-TR":  {
+				  "lyrics.godspeed.1": "Ne; den; ka;çı;yor;sun",
+    			  "lyrics.godspeed.2": "Tan;rın;dan; mı; kaçıyor;sun?"
+			  },
+	"hu-HU":  {
+				  "lyrics.godspeed.1":  "Miért; pró;bálsz; el; fut;ni",
+				  "lyrics.godspeed.2":  "ha; e;lőt;ted; egy; ISTEN?"
+			  }
+}

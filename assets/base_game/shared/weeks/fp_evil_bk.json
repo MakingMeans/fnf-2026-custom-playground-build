@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Launch Sequence",
+			"bk",
+			[
+				126,
+				38,
+				50
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Tuesday 1",
+	"weekBefore": "",
+	"weekName": "Evil B01-K1LL3R",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

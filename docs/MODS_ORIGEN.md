@@ -34,7 +34,7 @@ anteriores usan el nombre viejo. Los scripts de `tools/` piden cada mod con `mod
 | `teto1` | `qsych-teto-pack` | Pack del Qsych Engine (YARARARA y otros de Teto y Miku) | Qsych (Psych 1.0.4) | Mod a la vista | No hace falta |
 | `clubpe` | `clubp-literature` | ClubP Literature (World of Chaos) | Codename | Mod a la vista | No hace falta |
 | `hakurei` | `hakurei-ii` | Amazing!Oneshots (Hakurei II) | Codename | Mod a la vista | No hace falta |
-| `ogmod` | `fnf-2024-copy-paste` | Build de Psych con los packs Main, Miku, Trollge, Xeno y Zmemes (recreaciones) | Psych | Mod a la vista | No |
+| `ogmod` | `fnf-2024-copy-paste` | Build de Psych con los packs Main, Miku, Trollge, Xeno y Zmemes (recreaciones). De aquí, por decisión del 19/12/2026, solo Night of Nights (pack Miku) y su Sakuya | Psych 0.7.2h | Mod a la vista | No |
 
 ## Descargas del 17/12/2026 (ya descomprimidas)
 
@@ -60,6 +60,9 @@ están). Comprobado después: cada carpeta tiene todos los archivos de su compri
 | `carti dropped.rar` (672 MB) | `hit-single` | Hit Single (build "carti dropped"; `content/<semana>/`) | Motor propio (`Friday n Fnightfunkin.exe`) | Scripts `.hxs` a la vista; el motor, en el exe | No |
 | `ddto-bad-ending-_101_.zip` | `doki-doki-takeover-bad-ending` | Doki Doki Takeover: BAD ENDING 1.0.1 | Psych 0.5.1 (`DokiTakeover.exe`) | En el exe | Sí: https://github.com/Team-TBD-Studio/Doki-Doki-Takeover-BAD-ENDING (Apache-2.0) |
 | `skeletons_vs_jellybean_8f79f.zip` (sustituida el 18/12/2026) | `skeletons-vs-jellybean` | **Atrocity Fan Sprites** (`pack.json`; antes aquí estaba Skeletons vs JellyBean, con Atrocity Showdown) | Psych 0.5.2+ (carpeta de mod, sin exe) | Mod a la vista (Lua) | No hace falta |
+| (ya descomprimida por él, 18/12/2026) | `hatsune-miku-project-funkin` | Hatsune Miku: Project Funkin | Psych 0.7.2 (exe + `mods/HatsuneMiku-ProjectFunkin`) | Mod a la vista (Lua) | No hace falta |
+| (ya descomprimida por él, 18/12/2026) | `evil-b01-k1ll3r` | Evil B01-K1LL3R | FPS Plus 1.9 (carpeta de mod, sin exe) | Mod a la vista (`.hxc`) | El motor, sí: https://github.com/ThatRozebudDude/FPS-Plus-Public |
+| (ya descomprimida por él, 19/12/2026) | `cirno-funky` | Cirno's Funky Rappin' | Psych 0.6.2 (`Cirno's Funky Rappin'.exe`) | En el exe | No encontrado |
 | `indie_cross_-_crossed_out_aafc0.zip` (596 MB) | `indie-cross-crossed-out` | Indie Cross: Crossed Out (GameBanana 633697) | Motor de Indie Cross (`Indie Cross - Crossed Out.exe`) | En el exe, **charts incluidos** (no hay `.json` de canciones) | No encontrado |
 
 Los V-Slice y los Codename se portan como Gorefield y Dustin: chart, eventos y scripts del mod, adaptados. Hex V3 trae
@@ -103,6 +106,10 @@ Sacado del listado de cada comprimido, sin descomprimir. ✔ = ya portada. ★ =
   Tri-torial (Voltex).
 - **Doki Doki Takeover: BAD ENDING** (4): **Markov** (y Markov Old), Stagnant, Home.
 - **Atrocity Fan Sprites** (1, en `skeletons-vs-jellybean`): **Atrocity**. Sustituye a Skeletons vs JellyBean (Atrocity y Atrocity Showdown, ya fuera del juego).
+- **Hatsune Miku: Project Funkin** (2): **Future Sound** ✔, **Fantasy Girl 01** ✔.
+- **Evil B01-K1LL3R** (4): **Launch Sequence** ✔ (la única que pidió) y las tres de su semana.
+- **Cirno's Funky Rappin'** (2): **Perfect Math** ✔ (la única que pidió) y Chirumiru.
+- **FNF 2024 Copy-Paste**: **Night of Nights** ✔ (pack Miku; la única que pidió).
 - **Indie Cross: Crossed Out** (2): **Crossed Out**, Choma.
 
 ## Pedidas el 17/12/2026

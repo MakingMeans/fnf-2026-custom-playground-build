@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="crowd.png">
+	<SubTexture name="Crowd0000" x="0" y="3337" width="2277" height="821" frameX="0" frameY="-11" frameWidth="2277" frameHeight="837"/>
+	<SubTexture name="Crowd0001" x="0" y="3337" width="2277" height="821" frameX="0" frameY="-11" frameWidth="2277" frameHeight="837"/>
+	<SubTexture name="Crowd0002" x="0" y="2507" width="2277" height="829" frameX="0" frameY="-5" frameWidth="2277" frameHeight="837"/>
+	<SubTexture name="Crowd0003" x="0" y="2507" width="2277" height="829" frameX="0" frameY="-5" frameWidth="2277" frameHeight="837"/>
+	<SubTexture name="Crowd0004" x="0" y="1674" width="2277" height="832" frameX="0" frameY="-3" frameWidth="2277" frameHeight="837"/>
+	<SubTexture name="Crowd0005" x="0" y="1674" width="2277" height="832" frameX="0" frameY="-3" frameWidth="2277" frameHeight="837"/>
+	<SubTexture name="Crowd0006" x="0" y="838" width="2277" height="834" frameX="0" frameY="-2" frameWidth="2277" frameHeight="837"/>
+	<SubTexture name="Crowd0007" x="0" y="838" width="2277" height="834" frameX="0" frameY="-2" frameWidth="2277" frameHeight="837"/>
+	<SubTexture name="Crowd0008" x="0" y="0" width="2277" height="837"/>
+	<SubTexture name="Crowd0009" x="0" y="0" width="2277" height="837"/>
+	<SubTexture name="Crowd0010" x="0" y="0" width="2277" height="837"/>
+	<SubTexture name="Crowd0011" x="0" y="0" width="2277" height="837"/>
+	<SubTexture name="Crowd0012" x="0" y="0" width="2277" height="837"/>
+	<SubTexture name="Crowd0013" x="0" y="0" width="2277" height="837"/>
+</TextureAtlas>

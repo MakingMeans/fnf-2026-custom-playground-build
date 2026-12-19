@@ -117,7 +117,7 @@ def write_ui():
     anims = {}
     for i, color in enumerate(('purple', 'blue', 'green', 'red')):
         for n in (1, 2):
-            anims['%s%d' % (color, n)] = {'name': '%s%d' % (color, n), 'noteData': i,
+            anims['%s%d' % (color, n)] = {'name': '%s%d' % (color, n), 'noteData': i + (n - 1) * 4,
                                            'prefix': 'note splash %s %d' % (color, n), 'indices': [],
                                            'offsets': [0, 0], 'fps': [22, 26]}
     cn.write_json(dst('images', 'badending', 'noteSplashes.json'),

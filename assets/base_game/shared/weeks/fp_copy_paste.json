@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Night of Nights (Classic)",
+			"touhou-sakuya",
+			[
+				168,
+				168,
+				182
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "KeroKero Underground",
+	"weekBefore": "",
+	"weekName": "FNF 2024 Copy-Paste",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

@@ -36,6 +36,11 @@ class ExtraSingers
 	public static final SING_ANIMS:Array<String> = ['singLEFT', 'singDOWN', 'singUP', 'singRIGHT'];
 
 	public var singers:Array<ExtraSinger> = [];
+	/**
+	 * Personajes cuya animacion especial no cortan las notas (LOCK de "Play Animation" de Codename). Sin ponerlo, ninguna
+	 * nota corta una animacion especial; puesto, las que no son LOCK si se cortan, como en Codename (18/12/2026).
+	 */
+	public var isLocked:Character->Bool = null;
 
 	public function new() {}
 
@@ -87,7 +92,7 @@ class ExtraSingers
 				var anim:String = base + singer.suffix + (note.type == 'Alt Animation' ? '-alt' : '');
 				if (!char.hasAnimation(anim)) anim = base + singer.suffix;
 				if (!char.hasAnimation(anim)) anim = base;
-				if (!char.hasAnimation(anim) || char.specialAnim) continue;
+				if (!char.hasAnimation(anim) || (char.specialAnim && (isLocked == null || isLocked(char)))) continue;
 				char.playAnim(anim, true);
 				char.holdTimer = 0;
 				singer.holdUntil = Math.max(singer.holdUntil, note.time + note.length);

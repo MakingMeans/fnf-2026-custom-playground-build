@@ -53,8 +53,7 @@ class MusicPlayer extends FlxGroup
 		playbackBG = new FlxSprite(271, PANEL_Y).makeGraphic(FlxG.width - 271, 1, LINE);
 		add(playbackBG);
 
-		songTxt = new FlxText(300, PANEL_Y + 10, 760, "", 22);
-		songTxt.setFormat(Paths.font("EurostileTBla.ttf"), 22, PINK, LEFT);
+		songTxt = HakureiStyle.text(300, PANEL_Y + 10, 760, '', 20, PINK);
 		add(songTxt);
 
 		timeTxt = new FlxText(FlxG.width - 330, PANEL_Y + 12, 300, "", 18);
@@ -82,6 +81,12 @@ class MusicPlayer extends FlxGroup
 		switchPlayMusic();
 	}
 
+	/** El titulo, en una linea: si no cabe, encoge la letra. Se llama en cada fotograma. */
+	function setTitle(title:String)
+	{
+		if (songTxt.text != title) HakureiStyle.fitBox(songTxt, title, 20, PANEL_Y + 10, 28);
+	}
+
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
@@ -93,9 +98,9 @@ class MusicPlayer extends FlxGroup
 
 		var songName:String = instance.songs[FreeplayState.curSelected].songName.toUpperCase();
 		if (playing && !wasPlaying)
-			songTxt.text = Language.getPhrase('musicplayer_playing', 'PLAYING: {1}', [songName]);
+			setTitle(Language.getPhrase('musicplayer_playing', 'PLAYING: {1}', [songName]));
 		else
-			songTxt.text = Language.getPhrase('musicplayer_paused', 'PLAYING: {1} (PAUSED)', [songName]);
+			setTitle(Language.getPhrase('musicplayer_paused', 'PLAYING: {1} (PAUSED)', [songName]));
 
 		//if(FlxG.keys.justPressed.K) trace('Time: ${FreeplayState.vocals.time}, Playing: ${FreeplayState.vocals.playing}');
 

@@ -30,4 +30,4 @@ foreach ($entry in $Songs.Split(",")) {
 	} finally { Set-Content $lock "libre" -NoNewline }
 	Start-Sleep -Seconds 8  # hueco para que otra linea de trabajo coja el candado
 }
-"Capturas en $Out. Siguiente paso: python -I tools\freeplay_stage_covers.py `"$Out`""
+"Capturas en $Out. Siguiente paso: python -I tools\freeplay_stage_covers.py --add `"$Out`" (y el encuadre de las nuevas, en su CROPS)"

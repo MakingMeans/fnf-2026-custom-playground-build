@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="twim-effect.png">
+	<SubTexture name="effectstage0000" x="0" y="1712" width="1678" height="813" frameX="-61" frameY="-32" frameWidth="1794" frameHeight="875"/>
+	<SubTexture name="effectstage0001" x="0" y="1712" width="1678" height="813" frameX="-61" frameY="-32" frameWidth="1794" frameHeight="875"/>
+	<SubTexture name="effectstage0002" x="0" y="1712" width="1678" height="813" frameX="-61" frameY="-32" frameWidth="1794" frameHeight="875"/>
+	<SubTexture name="effectstage0003" x="0" y="1712" width="1678" height="813" frameX="-61" frameY="-32" frameWidth="1794" frameHeight="875"/>
+	<SubTexture name="effectstage0004" x="0" y="1712" width="1678" height="813" frameX="-61" frameY="-32" frameWidth="1794" frameHeight="875"/>
+	<SubTexture name="effectstage0005" x="0" y="0" width="1794" height="875"/>
+	<SubTexture name="effectstage0006" x="0" y="0" width="1794" height="875"/>
+	<SubTexture name="effectstage0007" x="0" y="0" width="1794" height="875"/>
+	<SubTexture name="effectstage0008" x="0" y="0" width="1794" height="875"/>
+	<SubTexture name="effectstage0009" x="0" y="0" width="1794" height="875"/>
+	<SubTexture name="effectstage0010" x="0" y="877" width="1734" height="833" frameX="-47" frameY="-22" frameWidth="1794" frameHeight="875"/>
+	<SubTexture name="effectstage0011" x="0" y="877" width="1734" height="833" frameX="-47" frameY="-22" frameWidth="1794" frameHeight="875"/>
+	<SubTexture name="effectstage0012" x="0" y="877" width="1734" height="833" frameX="-47" frameY="-22" frameWidth="1794" frameHeight="875"/>
+	<SubTexture name="effectstage0013" x="0" y="877" width="1734" height="833" frameX="-47" frameY="-22" frameWidth="1794" frameHeight="875"/>
+</TextureAtlas>

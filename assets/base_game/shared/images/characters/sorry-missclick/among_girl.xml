@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="among_girl.png">
+	<SubTexture name="die0000" x="2" y="2" width="238" height="367" frameX="-85" frameY="-48" frameWidth="529" frameHeight="460"/>
+	<SubTexture name="die0001" x="242" y="2" width="244" height="363" frameX="-83" frameY="-52" frameWidth="529" frameHeight="460"/>
+	<SubTexture name="die0002" x="693" y="342" width="333" height="262" frameX="-92" frameY="-86" frameWidth="529" frameHeight="460" rotated="true"/>
+	<SubTexture name="die0003" x="2" y="505" width="342" height="125" frameX="-132" frameY="-302" frameWidth="529" frameHeight="460"/>
+	<SubTexture name="die0004" x="488" y="2" width="132" height="348" frameX="-130" frameY="-295" frameWidth="529" frameHeight="460" rotated="true"/>
+	<SubTexture name="die0005" x="2" y="371" width="350" height="132" frameX="-130" frameY="-295" frameWidth="529" frameHeight="460"/>
+	<SubTexture name="idle0000" x="622" y="2" width="234" height="338" frameX="-78" frameY="-43" frameWidth="368" frameHeight="422"/>
+	<SubTexture name="idle0001" x="354" y="367" width="337" height="235" frameX="-68" frameY="-45" frameWidth="368" frameHeight="422" rotated="true"/>
+	<SubTexture name="idle0002" x="346" y="604" width="335" height="232" frameX="-69" frameY="-47" frameWidth="368" frameHeight="422" rotated="true"/>
+	<SubTexture name="2idle0003" x="2" y="632" width="335" height="225" frameX="-78" frameY="-46" frameWidth="368" frameHeight="422" rotated="true"/>
+	<SubTexture name="2idle0004" x="683" y="606" width="332" height="224" frameX="-90" frameY="-48" frameWidth="368" frameHeight="422" rotated="true"/>
+	<SubTexture name="2idle0005" x="858" y="2" width="228" height="333" frameX="-88" frameY="-48" frameWidth="368" frameHeight="422"/>
+</TextureAtlas>

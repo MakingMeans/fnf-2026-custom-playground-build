@@ -1,0 +1,57 @@
+{
+	"animations": [
+		{
+			"anim": "danceLeft",
+			"name": "idle",
+			"fps": 10,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				5.0
+			]
+		},
+		{
+			"anim": "danceRight",
+			"name": "2idle",
+			"fps": 10,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				5.0
+			]
+		},
+		{
+			"anim": "die",
+			"name": "die",
+			"fps": 5,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				5.0,
+				40.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/sorry-missclick/among_girl",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-bobeltriste",
+	"flip_x": false,
+	"healthbar_colors": [
+		172,
+		143,
+		16
+	],
+	"camera_position": [
+		194.5,
+		60.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

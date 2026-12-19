@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="amongbobmeeting.png">
+	<SubTexture name="down0000" x="517" y="1" width="513" height="345" frameX="-158" frameY="-165" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="down0001" x="1" y="1" width="515" height="357" frameX="-162" frameY="-147" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="fumble0000" x="807" y="1332" width="288" height="312" frameX="-166" frameY="-151" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="fumble0001" x="529" y="1332" width="277" height="318" frameX="-171" frameY="-145" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="idle0000" x="1" y="1046" width="441" height="299" frameX="-179" frameY="-174" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="idle0001" x="599" y="347" width="439" height="308" frameX="-181" frameY="-178" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="idle0002" x="1" y="1618" width="435" height="299" frameX="-182" frameY="-180" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="left0000" x="587" y="711" width="481" height="284" frameX="-90" frameY="-175" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="left0001" x="437" y="1651" width="477" height="276" frameX="-97" frameY="-185" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="right0000" x="443" y="1046" width="522" height="285" frameX="-186" frameY="-169" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="right0001" x="1" y="1346" width="527" height="271" frameX="-171" frameY="-184" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="up0000" x="1" y="359" width="597" height="351" frameX="-30" frameY="-115" frameWidth="744" frameHeight="581"/>
+	<SubTexture name="up0001" x="1" y="711" width="585" height="334" frameX="-35" frameY="-131" frameWidth="744" frameHeight="581"/>
+</TextureAtlas>

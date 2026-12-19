@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Funkin Packer v0.1.3 https://neeeoo.github.io/funkin-packer/
+-->
+<TextureAtlas imagePath="kevin.png" width="1102" height="947">
+	<SubTexture name="die0000" x="1" y="721" width="408" height="225" frameX="-72" frameY="-62" frameWidth="549" frameHeight="327"/>
+	<SubTexture name="run0000" x="1" y="1" width="366" height="359" frameX="-54" frameY="-62" frameWidth="451" frameHeight="485"/>
+	<SubTexture name="run0001" x="1" y="361" width="366" height="359" frameX="-54" frameY="-62" frameWidth="451" frameHeight="485"/>
+	<SubTexture name="run0002" x="368" y="1" width="366" height="359" frameX="-54" frameY="-62" frameWidth="451" frameHeight="485"/>
+	<SubTexture name="run0003" x="368" y="361" width="366" height="359" frameX="-54" frameY="-62" frameWidth="451" frameHeight="485"/>
+	<SubTexture name="run0004" x="735" y="1" width="366" height="359" frameX="-54" frameY="-62" frameWidth="451" frameHeight="485"/>
+	<SubTexture name="run0005" x="735" y="361" width="366" height="359" frameX="-54" frameY="-62" frameWidth="451" frameHeight="485"/>
+</TextureAtlas>

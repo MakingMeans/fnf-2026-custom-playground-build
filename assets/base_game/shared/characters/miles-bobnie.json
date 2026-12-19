@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-123.19,
+				-144.34
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-121.19,
+				-176.34
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-117.19,
+				-148.34
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-124.19,
+				-177.34
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-114.19,
+				-123.34
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/miles-de-likes/bobnie",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-icon",
+	"flip_x": false,
+	"healthbar_colors": [
+		190,
+		225,
+		46
+	],
+	"camera_position": [
+		474.0,
+		280.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.612903,
+	"vocals_file": ""
+}

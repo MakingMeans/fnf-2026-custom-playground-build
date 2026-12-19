@@ -12,16 +12,18 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 | Archivo | Papel |
 |---|---|
 | `source/states/FreeplayState.hx` | Las dos pantallas, el buscador, escuchar (MusicPlayer) y la salida al jugar |
+| `source/objects/HakureiStyle.hx`, `source/objects/HakureiBackground.hx` | Colores, letras, barras y fondo de Hakurei II, comunes con el menú principal y los logros (18/12/2026) |
 | `source/objects/MusicPlayer.hx` | El panel de «escuchando» (ESPACIO), abajo de la tabla |
 | `assets/shared/data/freeplay.json` | Grupos, su orden y los datos de cada canción (lo genera `tools/song_difficulty.py`) |
 | `assets/shared/images/freeplay/covers/<grupo>.png` | Portada de cada mod (400×400): logo oficial sobre arte del mod, o su álbum |
 | `assets/shared/images/freeplay/covers/extras/<mod>.png` | Portadas sueltas de los mods de Extras (aún sin usar) |
-| `assets/shared/images/freeplay/songs/<id>.png` | Portada de cada canción (300×300): arte oficial o captura de su escenario |
+| `assets/shared/images/freeplay/songs/<id>.png` | Portada de cada canción (300×300): arte oficial o captura de su escenario, siempre llenando el cuadro entero |
 | `assets/shared/images/freeplay/ui/locked.png` | La portada «?» de lo cerrado (`covers/stacks239` de Hakurei II) |
 | `assets/base_game/shared/shaders/hakurei-menu.frag` | El fondo de Hakurei II (luna, niebla, pétalos), sin cambios |
 | `assets/shared/sounds/touhou/menu_*.ogg` | Mover, aceptar, volver y «no se puede» (Touhou 11, `tools/ports/touhou_menu_sfx.py`) |
 | `tools/build_freeplay_art.py` | Rehace las portadas desde los mods (`--no-copy`, `--sheets DIR`) |
-| `tools/freeplay_stage_shots.ps1`, `tools/freeplay_stage_covers.py` | Portadas de las canciones sin arte oficial, a partir de una captura de su escenario sin HUD |
+| `tools/freeplay_stage_shots.ps1`, `tools/freeplay_stage_covers.py` | Portadas de las canciones sin arte oficial: un cuadrado de una captura de su escenario sin HUD. Capturas en `.claude/capturas-freeplay/` (local); el encuadre de cada una, en `CROPS` |
+| `assets/fonts/Airnt.otf`, `tools/build_menu_font.py` | La letra de Hakurei II, sin ligaduras y con los signos que no traía |
 
 ## Datos
 
@@ -48,21 +50,28 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
   más pequeñas, inclinadas y oscurecidas. Debajo, el nombre y «X / Y songs unlocked» con su barra. ENTER abre el mod;
   un mod sin ninguna canción abierta sale como «? ? ?» con la portada «?» y no se abre (sonido de «no se puede»).
 - Pantalla de canciones: tabla de 10 filas con barra de desplazamiento; la elegida, en rosa con fondo y un rombo.
+  El nombre que no cabe encoge la letra (nunca se corta).
   Panel izquierdo: nombre, «from» (el mod de origen), portada (la de la canción o, si no tiene, la del mod), duración,
   récord (acierto y letra: S ≥ 95, A ≥ 90, B ≥ 80, C ≥ 70, D), dificultad de Psych si hay más de una y mecánicas.
+  Todo tiene su sitio fijo: el nombre y el mod van centrados en huecos de dos líneas (si no caben, encoge la letra:
+  `HakureiStyle.fitBox`), así que la portada y lo de debajo no se mueven de una canción a otra.
 - Una canción cerrada: «? ? ?», portada «?» y «unlock it on the map» (o «enter its code to unlock it» si es de código).
 - Teclas: flechas, ENTER jugar, ESPACIO escuchar, CTRL modificadores, RESET borrar récord (vacío por defecto), ESC volver.
 - F abre el buscador (en las dos pantallas): lo que se escribe filtra por nombre de canción o de mod entre las abiertas
   de todos los mods; con el buscador abierto, las letras escriben (y las teclas de volumen no suenan); flechas, ENTER y ESC.
 - Al volver de una canción se vuelve a la misma lista (mod o búsqueda) con esa canción elegida.
-- Letra Airnt (la de Hakurei II); el texto con signos que Airnt no tiene (`:`, `%`, `-`, `(`...) va en Eurostile.
+- Letra Airnt (la de Hakurei II) para todo, también las mecánicas; las duraciones y los récords, en Eurostile, porque los números de Airnt se leen
+  peor. Si un texto lleva un signo que Airnt no tiene (`&`, `♪`...), solo ese signo va en Eurostile, nunca el texto entero.
 - Salida al jugar, la de Mario's Madness: destello, su sonido, la fila elegida se queda, zoom y fundido en 3 s.
 
 ## Invariantes (no romper)
 
 - Solo salen abiertas las canciones de niveles ya abiertos en el mapa (`OverworldData.lockedSongs()`) y las de códigos
   conseguidos (`CodesState.lockedCodeSongs()`); las demás cuentan en el total y se ven como «? ? ?» (decisión del 18/12).
-- Extras = los mods de una y dos canciones (decisión del 18/12); Markov va con Doki Doki Takeover.
+- Extras = los mods de una y dos canciones (decisión del 18/12); Markov va con Doki Doki Takeover. También están ahí, por decisión
+  suya, Laughing Fit e Ievan Polkka BF Mix, las dos del pack Vocaloid en el concierto de Project Funkin.
+- Las portadas de canción llenan el cuadro: ni franjas desenfocadas ni márgenes (pedido el 18/12).
+- La letra no junta las repetidas (EE, OO...): `Airnt.otf` se hace con `build_menu_font.py`, no se copia del mod.
 - MusicPlayer usa `songs`, `curSelected` y `holdTime` del estado: si se renombran, cambiarlo también allí.
 
 ## Cómo se prueba
@@ -80,3 +89,4 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 | Fecha | Cambio |
 |---|---|
 | 18/12/2026 | Freeplay nuevo al estilo de Hakurei II: carrusel de mods, tabla de canciones, buscador, portadas oficiales |
+| 18/12/2026 | Corregido tras su revisión: letras repetidas, ficha con sitios fijos, 76 portadas que no llenaban el cuadro y las mecánicas en la misma letra |

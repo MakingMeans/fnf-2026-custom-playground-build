@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="YouCannotBeatUS_Fellas_Assets.png">
+	
+	
+	<SubTexture name="Bird Up0000" x="1084" y="469" width="356" height="455" pivotX="-813.8" pivotY="-351.95" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Bird Up0001" x="1442" y="469" width="356" height="455" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Bird Up0002" x="1800" y="469" width="356" height="455" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Bird Up0003" x="1800" y="469" width="356" height="455" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Bird Up0004" x="1800" y="469" width="356" height="455" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Bird Up0005" x="1800" y="469" width="356" height="455" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Bird Up0006" x="1800" y="469" width="356" height="455" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Bird Up0007" x="1800" y="469" width="356" height="455" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Bird Up0008" x="1442" y="469" width="356" height="455" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Bird Up0009" x="1084" y="469" width="356" height="455" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Bird Up0010" x="1084" y="469" width="356" height="455" frameX="-44" frameY="-30" frameWidth="435" frameHeight="507" />
+	<SubTexture name="Lakitu0000" x="0" y="0" width="391" height="467" pivotX="-56" pivotY="-367.85" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Lakitu0001" x="393" y="0" width="391" height="467" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Lakitu0002" x="786" y="0" width="391" height="467" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Lakitu0003" x="786" y="0" width="391" height="467" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Lakitu0004" x="786" y="0" width="391" height="467" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Lakitu0005" x="786" y="0" width="391" height="467" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Lakitu0006" x="786" y="0" width="391" height="467" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Lakitu0007" x="786" y="0" width="391" height="467" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Lakitu0008" x="393" y="0" width="391" height="467" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Lakitu0009" x="0" y="0" width="391" height="467" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Lakitu0010" x="0" y="0" width="391" height="467" frameX="-19" frameY="-9" frameWidth="428" frameHeight="487" />
+	<SubTexture name="Rotat e0000" x="607" y="929" width="344" height="449" pivotX="212.05" pivotY="316.05" frameX="-133" frameY="-65" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0001" x="274" y="1381" width="337" height="435" frameX="-146" frameY="-78" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0002" x="953" y="929" width="345" height="449" frameX="-152" frameY="-65" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0003" x="0" y="469" width="366" height="458" frameX="-145" frameY="-56" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0004" x="1179" y="0" width="370" height="462" frameX="-146" frameY="-53" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0005" x="1923" y="0" width="348" height="459" frameX="-159" frameY="-56" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0006" x="0" y="929" width="301" height="450" frameX="-185" frameY="-65" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0007" x="1903" y="929" width="272" height="437" frameX="-223" frameY="-77" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0008" x="1300" y="929" width="300" height="438" frameX="-214" frameY="-77" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0009" x="613" y="1381" width="332" height="435" frameX="-185" frameY="-80" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0010" x="1280" y="1381" width="343" height="428" frameX="-163" frameY="-87" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0011" x="1969" y="1381" width="346" height="419" frameX="-150" frameY="-96" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0012" x="349" y="1819" width="333" height="406" frameX="-147" frameY="-108" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0013" x="1021" y="1819" width="331" height="393" frameX="-151" frameY="-121" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0014" x="684" y="1819" width="335" height="406" frameX="-153" frameY="-108" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0015" x="0" y="1819" width="347" height="418" frameX="-137" frameY="-97" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0016" x="1625" y="1381" width="342" height="427" frameX="-127" frameY="-88" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0017" x="947" y="1381" width="331" height="434" frameX="-116" frameY="-81" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0018" x="1602" y="929" width="299" height="438" frameX="-119" frameY="-77" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0019" x="0" y="1381" width="272" height="436" frameX="-136" frameY="-78" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0020" x="303" y="929" width="302" height="450" frameX="-144" frameY="-65" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0021" x="368" y="469" width="347" height="458" frameX="-124" frameY="-57" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0022" x="1551" y="0" width="370" height="462" frameX="-114" frameY="-53" frameWidth="605" frameHeight="601" />
+	<SubTexture name="Rotat e0023" x="717" y="469" width="365" height="458" frameX="-119" frameY="-56" frameWidth="605" frameHeight="601" />
+</TextureAtlas>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bobscare.png">
+	<SubTexture name="Jumpscare0000" x="1" y="1" width="377" height="236" frameX="-472" frameY="-573" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0001" x="379" y="1" width="1064" height="515" frameX="-128" frameY="-286" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0002" x="379" y="1" width="1064" height="515" frameX="-128" frameY="-286" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0003" x="1444" y="1" width="1317" height="999"/>
+	<SubTexture name="Jumpscare0004" x="1444" y="1" width="1317" height="999"/>
+	<SubTexture name="Jumpscare0005" x="2762" y="1" width="1285" height="940" frameX="-16" frameY="-41" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0006" x="4048" y="1" width="1179" height="920" frameX="-68" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0007" x="5228" y="1" width="1146" height="927" frameX="-87" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0008" x="6375" y="1" width="1146" height="920" frameX="-87" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0009" x="1" y="1001" width="1146" height="927" frameX="-85" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0010" x="1148" y="1001" width="1146" height="920" frameX="-85" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0011" x="2295" y="1001" width="1179" height="927" frameX="-68" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0012" x="3475" y="1001" width="1179" height="920" frameX="-68" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0013" x="4655" y="1001" width="1146" height="927" frameX="-87" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0014" x="5802" y="1001" width="1146" height="920" frameX="-87" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0015" x="6949" y="1001" width="1146" height="927" frameX="-85" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0016" x="1" y="1929" width="1146" height="920" frameX="-85" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0017" x="1148" y="1929" width="1179" height="927" frameX="-68" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0018" x="4048" y="1" width="1179" height="920" frameX="-68" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0019" x="5228" y="1" width="1146" height="927" frameX="-87" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0020" x="6375" y="1" width="1146" height="920" frameX="-87" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0021" x="1" y="1001" width="1146" height="927" frameX="-85" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0022" x="1148" y="1001" width="1146" height="920" frameX="-85" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0023" x="2295" y="1001" width="1179" height="927" frameX="-68" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0024" x="3475" y="1001" width="1179" height="920" frameX="-68" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0025" x="4655" y="1001" width="1146" height="927" frameX="-87" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0026" x="5802" y="1001" width="1146" height="920" frameX="-87" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0027" x="6949" y="1001" width="1146" height="927" frameX="-85" frameY="-25" frameWidth="1317" frameHeight="999"/>
+	<SubTexture name="Jumpscare0028" x="1" y="1929" width="1146" height="920" frameX="-85" frameY="-25" frameWidth="1317" frameHeight="999"/>
+</TextureAtlas>

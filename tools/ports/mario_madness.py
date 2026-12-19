@@ -624,6 +624,10 @@ def add_to_list(list_file, entry):
 
 def port_chart(song, info):
     chart = read_json('data/songData/%s/%s.json' % (song, song))['song']
+    if info.get('events_file'):
+        # el mod cargaba ademas un events.json aparte (PlayState.generateSong): sus eventos pasan al chart
+        for section in read_json(info['events_file'])['song']['notes']:
+            chart['notes'][0]['sectionNotes'].extend(n for n in section['sectionNotes'] if n[1] < 0)
     names = info['characters']
     chart['player1'] = names[chart['player1']]
     chart['player2'] = names[chart['player2']]
