@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="nothing.png">
+	<SubTexture name="idle0000" x="0" y="0" width="290" height="185" frameX="1" frameY="1" frameWidth="290" frameHeight="185"/>
+</TextureAtlas>

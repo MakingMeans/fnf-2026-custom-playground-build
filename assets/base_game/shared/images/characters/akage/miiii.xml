@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="miiii.png">
+	<SubTexture name="idle0000" x="457" y="0" width="454" height="691" frameX="-145" frameY="-69" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0001" x="457" y="0" width="454" height="691" frameX="-145" frameY="-69" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0002" x="0" y="0" width="455" height="691" frameX="-145" frameY="-69" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0003" x="1375" y="693" width="454" height="685" frameX="-142" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0004" x="458" y="1380" width="455" height="684" frameX="-142" frameY="-75" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0005" x="459" y="693" width="456" height="685" frameX="-142" frameY="-76" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0006" x="5492" y="693" width="456" height="684" frameX="-141" frameY="-76" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0007" x="0" y="1380" width="456" height="684" frameX="-142" frameY="-76" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0008" x="4110" y="1380" width="458" height="683" frameX="-139" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0009" x="5499" y="0" width="457" height="685" frameX="-139" frameY="-75" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0010" x="1832" y="0" width="457" height="687" frameX="-137" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0011" x="2291" y="0" width="457" height="687" frameX="-138" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0012" x="2750" y="0" width="457" height="687" frameX="-137" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0013" x="3209" y="0" width="456" height="687" frameX="-138" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0014" x="1831" y="693" width="454" height="685" frameX="-141" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0015" x="2287" y="693" width="454" height="685" frameX="-142" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0016" x="2743" y="693" width="454" height="685" frameX="-141" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0017" x="3200" y="1380" width="453" height="684" frameX="-142" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0018" x="915" y="1380" width="455" height="684" frameX="-140" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0019" x="1372" y="1380" width="455" height="684" frameX="-140" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0020" x="1829" y="1380" width="455" height="684" frameX="-140" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0021" x="2286" y="1380" width="455" height="684" frameX="-140" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0022" x="4115" y="693" width="457" height="684" frameX="-138" frameY="-75" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0023" x="4574" y="693" width="457" height="684" frameX="-139" frameY="-75" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0024" x="5033" y="693" width="457" height="684" frameX="-138" frameY="-75" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0025" x="4584" y="0" width="457" height="686" frameX="-139" frameY="-75" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0026" x="3655" y="693" width="458" height="684" frameX="-137" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0027" x="917" y="693" width="456" height="685" frameX="-138" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0028" x="917" y="693" width="456" height="685" frameX="-138" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0029" x="0" y="693" width="457" height="685" frameX="-137" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0030" x="3199" y="693" width="454" height="685" frameX="-142" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0031" x="5043" y="0" width="454" height="686" frameX="-141" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0032" x="5043" y="0" width="454" height="686" frameX="-141" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0033" x="3655" y="1380" width="453" height="684" frameX="-142" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0034" x="2743" y="1380" width="455" height="684" frameX="-140" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0035" x="4570" y="1380" width="455" height="683" frameX="-140" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0036" x="4570" y="1380" width="455" height="683" frameX="-140" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0037" x="3667" y="0" width="455" height="687" frameX="-140" frameY="-77" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0038" x="913" y="0" width="457" height="690" frameX="-139" frameY="-75" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0039" x="1372" y="0" width="458" height="689" frameX="-138" frameY="-75" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0040" x="1372" y="0" width="458" height="689" frameX="-138" frameY="-75" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0041" x="4124" y="0" width="458" height="686" frameX="-139" frameY="-75" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="Miii0042" x="3655" y="693" width="458" height="684" frameX="-137" frameY="-77" frameWidth="716" frameHeight="819"/>
+</TextureAtlas>

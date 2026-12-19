@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="ddto-monika-pixel.png">
+	<SubTexture name="Mka Alt Down0000" x="616" y="239" width="57" height="108" frameX="-28" frameY="-22" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0001" x="616" y="239" width="57" height="108" frameX="-28" frameY="-22" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0002" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0003" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0004" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0005" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0006" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0007" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0008" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0009" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0010" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0011" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0012" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0013" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Down0014" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0000" x="637" y="0" width="70" height="116" frameX="-24" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0001" x="637" y="0" width="70" height="116" frameX="-24" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0002" x="573" y="121" width="69" height="115" frameX="-24" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0003" x="573" y="121" width="69" height="115" frameX="-24" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0004" x="213" y="121" width="68" height="116" frameX="-24" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0005" x="213" y="121" width="68" height="116" frameX="-24" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0006" x="345" y="0" width="70" height="117" frameX="-23" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0007" x="345" y="0" width="70" height="117" frameX="-23" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0008" x="423" y="121" width="73" height="115" frameX="-22" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0009" x="423" y="121" width="73" height="115" frameX="-22" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0010" x="489" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0011" x="489" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0012" x="489" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0013" x="489" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0014" x="489" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Idle0015" x="489" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0000" x="315" y="239" width="58" height="114" frameX="-31" frameY="-15" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0001" x="315" y="239" width="58" height="114" frameX="-31" frameY="-15" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0002" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0003" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0004" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0005" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0006" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0007" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0008" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0009" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0010" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0011" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0012" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0013" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Left0014" x="132" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0000" x="715" y="121" width="68" height="115" frameX="-30" frameY="-15" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0001" x="715" y="121" width="68" height="115" frameX="-30" frameY="-15" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0002" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0003" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0004" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0005" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0006" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0007" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0008" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0009" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0010" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0011" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0012" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0013" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Right0014" x="0" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0000" x="0" y="0" width="57" height="119" frameX="-36" frameY="-11" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0001" x="0" y="0" width="57" height="119" frameX="-36" frameY="-11" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0002" x="0" y="0" width="57" height="119" frameX="-36" frameY="-11" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0003" x="174" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0004" x="174" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0005" x="174" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0006" x="174" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0007" x="174" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0008" x="174" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0009" x="174" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Alt Up0010" x="174" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0000" x="555" y="239" width="59" height="108" frameX="-27" frameY="-22" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0001" x="555" y="239" width="59" height="108" frameX="-27" frameY="-22" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0002" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0003" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0004" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0005" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0006" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0007" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0008" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0009" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0010" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0011" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0012" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0013" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Down0014" x="495" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0000" x="70" y="239" width="60" height="115" frameX="-31" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0001" x="70" y="239" width="60" height="115" frameX="-31" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0002" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0003" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0004" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0005" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0006" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0007" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0008" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0009" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0010" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0011" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0012" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0013" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Left0014" x="193" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0000" x="283" y="121" width="68" height="116" frameX="-28" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0001" x="283" y="121" width="68" height="116" frameX="-28" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0002" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0003" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0004" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0005" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0006" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0007" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0008" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0009" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0010" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0011" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0012" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0013" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Right0014" x="71" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0000" x="118" y="0" width="54" height="119" frameX="-37" frameY="-11" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0001" x="118" y="0" width="54" height="119" frameX="-37" frameY="-11" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0002" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0003" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0004" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0005" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0006" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0007" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0008" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0009" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0010" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0011" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0012" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0013" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="Mka Miss Up0014" x="231" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0000" x="616" y="239" width="57" height="108" frameX="-28" frameY="-22" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0001" x="616" y="239" width="57" height="108" frameX="-28" frameY="-22" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0002" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0003" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0004" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0005" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0006" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0007" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0008" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0009" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0010" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0011" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0012" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0013" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaDown0014" x="435" y="239" width="58" height="109" frameX="-28" frameY="-21" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0000" x="709" y="0" width="70" height="116" frameX="-24" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0001" x="709" y="0" width="70" height="116" frameX="-24" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0002" x="644" y="121" width="69" height="115" frameX="-24" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0003" x="644" y="121" width="69" height="115" frameX="-24" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0004" x="353" y="121" width="68" height="116" frameX="-24" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0005" x="353" y="121" width="68" height="116" frameX="-24" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0006" x="417" y="0" width="70" height="117" frameX="-23" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0007" x="417" y="0" width="70" height="117" frameX="-23" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0008" x="498" y="121" width="73" height="115" frameX="-22" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0009" x="498" y="121" width="73" height="115" frameX="-22" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0010" x="563" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0011" x="563" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0012" x="563" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0013" x="563" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0014" x="563" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaIdle0015" x="563" y="0" width="72" height="116" frameX="-22" frameY="-13" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0000" x="375" y="239" width="58" height="114" frameX="-31" frameY="-15" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0001" x="375" y="239" width="58" height="114" frameX="-31" frameY="-15" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0002" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0003" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0004" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0005" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0006" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0007" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0008" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0009" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0010" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0011" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0012" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0013" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaLeft0014" x="254" y="239" width="59" height="115" frameX="-32" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0000" x="0" y="239" width="68" height="115" frameX="-30" frameY="-15" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0001" x="0" y="239" width="68" height="115" frameX="-30" frameY="-15" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0002" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0003" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0004" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0005" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0006" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0007" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0008" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0009" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0010" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0011" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0012" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0013" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaRight0014" x="142" y="121" width="69" height="116" frameX="-27" frameY="-14" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0000" x="59" y="0" width="57" height="119" frameX="-36" frameY="-11" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0001" x="59" y="0" width="57" height="119" frameX="-36" frameY="-11" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0002" x="59" y="0" width="57" height="119" frameX="-36" frameY="-11" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0003" x="288" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0004" x="288" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0005" x="288" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0006" x="288" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0007" x="288" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0008" x="288" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0009" x="288" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+	<SubTexture name="MkaUp0010" x="288" y="0" width="55" height="118" frameX="-36" frameY="-12" frameWidth="115" frameHeight="140"/>
+</TextureAtlas>

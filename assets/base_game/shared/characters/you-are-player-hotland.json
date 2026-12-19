@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "hotlandidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-185.29,
+				-286.49
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "hotlanddown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-177.73,
+				-296.75
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "hotlandleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.51,
+				-298.91
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "hotlandright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-155.59,
+				-287.03
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "hotlandup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-138.85,
+				-298.37
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/you-are/you-are_playerhotland",
+	"position": [
+		730.0,
+		100.0
+	],
+	"healthicon": "you-are-player",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		255,
+		255
+	],
+	"camera_position": [
+		181.5,
+		661.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

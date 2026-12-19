@@ -1,0 +1,36 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Ani gif",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				4,
+				-466
+			]
+		}
+	],
+	"image": "characters/akage/teto-animation",
+	"scale": 1.7,
+	"sing_duration": 4,
+	"healthicon": "akage-teto",
+	"position": [
+		-672,
+		-1001
+	],
+	"camera_position": [
+		0,
+		-513
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		193,
+		94,
+		108
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

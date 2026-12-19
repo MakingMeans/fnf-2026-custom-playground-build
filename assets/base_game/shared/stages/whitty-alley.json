@@ -1,0 +1,109 @@
+{
+	"directory": "",
+	"defaultZoom": 0.8,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": false,
+	"boyfriend": [
+		1205,
+		860
+	],
+	"opponent": [
+		480,
+		860
+	],
+	"girlfriend": [
+		785,
+		800
+	],
+	"camera_boyfriend": [
+		-150,
+		-100
+	],
+	"camera_opponent": [
+		100,
+		-100
+	],
+	"camera_girlfriend": [
+		30,
+		-80
+	],
+	"camera_speed": 1,
+	"vslice": {
+		"props": [
+			{
+				"name": "theEVILandFUCKEDUPcameraCheatingBlock",
+				"x": -870,
+				"y": -230,
+				"zIndex": 1,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					3500,
+					1600
+				],
+				"color": "#5A4F3B"
+			},
+			{
+				"name": "bg",
+				"x": -870,
+				"y": -130,
+				"zIndex": 2,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/whittyBack"
+			},
+			{
+				"name": "front",
+				"x": -870,
+				"y": 670,
+				"zIndex": 10,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/whittyFront"
+			}
+		],
+		"overlays": [],
+		"zIndex": {
+			"bf": 60,
+			"dad": 70,
+			"gf": 50
+		},
+		"scroll": {}
+	}
+}

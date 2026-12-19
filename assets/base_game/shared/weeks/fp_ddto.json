@@ -1,0 +1,107 @@
+{
+	"songs": [
+		[
+			"High School Conflict",
+			"ddto-monika-pixel",
+			[
+				255,
+				184,
+				227
+			]
+		],
+		[
+			"Your Reality",
+			"ddto-monika-pixel",
+			[
+				255,
+				184,
+				227
+			]
+		],
+		[
+			"Poems n' Thorns",
+			"ddto-duet",
+			[
+				255,
+				184,
+				227
+			]
+		],
+		[
+			"Your Demise",
+			"ddto-monika-pixel",
+			[
+				255,
+				184,
+				227
+			]
+		],
+		[
+			"Beathoven (Natsuki Mix)",
+			"ddto-natsuki",
+			[
+				255,
+				184,
+				227
+			]
+		],
+		[
+			"It's Complicated (Sayori Mix)",
+			"ddto-sayori",
+			[
+				255,
+				184,
+				227
+			]
+		],
+		[
+			"Crucify (Yuri Mix)",
+			"ddto-yuri",
+			[
+				255,
+				184,
+				227
+			]
+		],
+		[
+			"Glitcher (Monika Mix)",
+			"ddto-monika",
+			[
+				255,
+				184,
+				227
+			]
+		],
+		[
+			"Epiphany",
+			"ddto-bigmonika",
+			[
+				255,
+				184,
+				227
+			]
+		],
+		[
+			"Epiphany (Lyrics)",
+			"ddto-bigmonika",
+			[
+				255,
+				184,
+				227
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"weekBefore": "",
+	"storyName": "Doki Doki Takeover",
+	"weekName": "Doki Doki Takeover",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

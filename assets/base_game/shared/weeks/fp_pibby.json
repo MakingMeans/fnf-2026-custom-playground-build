@@ -1,0 +1,44 @@
+{
+	"songs": [
+		[
+			"Suffering Siblings",
+			"pibby-finn",
+			[
+				168,
+				160,
+				179
+			]
+		],
+		[
+			"No Hero Remix",
+			"pibby-finn-black",
+			[
+				49,
+				176,
+				209
+			]
+		],
+		[
+			"Suffering Siblings V3",
+			"pibby-finn",
+			[
+				168,
+				160,
+				179
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"weekBefore": "",
+	"storyName": "Pibby: Apocalypse",
+	"weekName": "Pibby: Apocalypse",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

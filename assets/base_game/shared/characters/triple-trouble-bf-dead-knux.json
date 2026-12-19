@@ -1,0 +1,57 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				-104.3,
+				-117.9
+			],
+			"anim": "firstDeath",
+			"fps": 24,
+			"name": "deadintro",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [
+				307.8,
+				520.4
+			],
+			"anim": "deathLoop",
+			"fps": 24,
+			"name": "deadloop",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				330.1,
+				520.5
+			],
+			"anim": "deathConfirm",
+			"fps": 24,
+			"name": "deadend",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/triple-trouble/bfknux-dead",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "you-cant-run-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		58,
+		205,
+		241
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 0.7
+}

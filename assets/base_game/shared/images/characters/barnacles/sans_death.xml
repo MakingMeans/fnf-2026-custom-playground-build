@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sans_death.png">
+	<SubTexture name="death0000" x="2" y="2" width="292" height="297" pivotX="306.35" pivotY="301.95"/>
+	<SubTexture name="death0001" x="296" y="2" width="292" height="297"/>
+	<SubTexture name="death0002" x="590" y="2" width="292" height="297"/>
+	<SubTexture name="death0003" x="884" y="2" width="292" height="297"/>
+	<SubTexture name="death0004" x="1178" y="2" width="292" height="297"/>
+	<SubTexture name="death0005" x="1472" y="2" width="292" height="297"/>
+	<SubTexture name="death0006" x="2" y="302" width="292" height="296"/>
+	<SubTexture name="death0007" x="296" y="302" width="292" height="296"/>
+	<SubTexture name="death0008" x="590" y="302" width="292" height="296"/>
+	<SubTexture name="death0009" x="884" y="302" width="292" height="296"/>
+	<SubTexture name="death0010" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0011" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0012" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0013" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0014" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0015" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0016" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0017" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0018" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0019" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0020" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0021" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0022" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0023" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0024" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0025" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0026" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="death0027" x="1178" y="302" width="292" height="296"/>
+	<SubTexture name="idle0000" x="1472" y="302" width="292" height="290" pivotX="306.35" pivotY="288.75"/>
+	<SubTexture name="idle0001" x="1472" y="302" width="292" height="290"/>
+	<SubTexture name="idle0002" x="1472" y="302" width="292" height="290"/>
+	<SubTexture name="idle0003" x="1472" y="302" width="292" height="290"/>
+	<SubTexture name="idle0004" x="1472" y="302" width="292" height="290"/>
+	<SubTexture name="idle0005" x="1472" y="302" width="292" height="290"/>
+	<SubTexture name="idle0006" x="1472" y="302" width="292" height="290"/>
+	<SubTexture name="idle0007" x="1472" y="302" width="292" height="290"/>
+	<SubTexture name="idleded0000" x="2" y="600" width="292" height="230" pivotX="306.35" pivotY="166.55"/>
+	<SubTexture name="idleded0001" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0002" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0003" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0004" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0005" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0006" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0007" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0008" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0009" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0010" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0011" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0012" x="2" y="600" width="292" height="230"/>
+	<SubTexture name="idleded0013" x="2" y="600" width="292" height="230"/>
+</TextureAtlas>

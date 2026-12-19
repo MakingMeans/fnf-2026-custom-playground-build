@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Cardcrap.png">
+	<SubTexture name="Card Normal Pop out instance 10000" x="115" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10001" x="184" y="213" width="80" height="143" frameX="-14" frameY="0" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10002" x="0" y="358" width="28" height="142" frameX="-38" frameY="-4" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10003" x="30" y="358" width="12" height="142" frameX="-49" frameY="-9" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10004" x="372" y="213" width="41" height="142" frameX="-34" frameY="-15" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10005" x="98" y="213" width="84" height="143" frameX="-12" frameY="-32" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10006" x="0" y="502" width="108" height="121" frameX="0" frameY="-68" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10007" x="213" y="0" width="96" height="143" frameX="-6" frameY="-38" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10008" x="213" y="0" width="96" height="143" frameX="-6" frameY="-36" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10009" x="213" y="0" width="96" height="143" frameX="-6" frameY="-35" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10010" x="213" y="0" width="96" height="143" frameX="-6" frameY="-34" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10011" x="213" y="0" width="96" height="143" frameX="-6" frameY="-34" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10012" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10013" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10014" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10015" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10016" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10017" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10018" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10019" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10020" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10021" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10022" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10023" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10024" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10025" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Normal Pop out instance 10026" x="213" y="0" width="96" height="143" frameX="-6" frameY="-33" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="Card Used instance 10000" x="311" y="0" width="96" height="143" frameX="0" frameY="0" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10001" x="311" y="0" width="96" height="143" frameX="0" frameY="-1" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10002" x="0" y="213" width="96" height="143" frameX="0" frameY="-3" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10003" x="44" y="358" width="96" height="138" frameX="0" frameY="-8" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10004" x="142" y="358" width="96" height="131" frameX="0" frameY="-15" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10005" x="240" y="358" width="96" height="122" frameX="0" frameY="-24" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10006" x="110" y="502" width="96" height="112" frameX="0" frameY="-34" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10007" x="208" y="502" width="96" height="99" frameX="0" frameY="-47" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10008" x="306" y="502" width="96" height="85" frameX="0" frameY="-61" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10009" x="0" y="625" width="96" height="69" frameX="0" frameY="-77" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10010" x="98" y="625" width="96" height="51" frameX="0" frameY="-95" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10011" x="196" y="625" width="96" height="30" frameX="0" frameY="-116" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10012" x="294" y="625" width="96" height="8" frameX="0" frameY="-138" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10013" x="0" y="696" width="96" height="8" frameX="0" frameY="-138" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10014" x="0" y="696" width="96" height="8" frameX="0" frameY="-138" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10015" x="0" y="696" width="96" height="8" frameX="0" frameY="-138" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10016" x="0" y="696" width="96" height="8" frameX="0" frameY="-138" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10017" x="0" y="696" width="96" height="8" frameX="0" frameY="-138" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10018" x="0" y="696" width="96" height="8" frameX="0" frameY="-138" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10019" x="0" y="696" width="96" height="8" frameX="0" frameY="-138" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10020" x="0" y="696" width="96" height="8" frameX="0" frameY="-138" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="Card Used instance 10021" x="0" y="696" width="96" height="8" frameX="0" frameY="-138" frameWidth="97" frameHeight="147"/>
+	<SubTexture name="PARRY Card Pop out  instance 10000" x="83" y="0" width="30" height="189" frameX="-39" frameY="-235" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10001" x="266" y="213" width="53" height="142" frameX="-27" frameY="-149" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10002" x="0" y="0" width="81" height="211" frameX="-13" frameY="-68" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10003" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10004" x="98" y="213" width="84" height="143" frameX="-12" frameY="-11" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10005" x="372" y="213" width="41" height="142" frameX="-33" frameY="-6" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10006" x="30" y="358" width="12" height="142" frameX="-49" frameY="-2" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10007" x="321" y="213" width="49" height="142" frameX="-28" frameY="-3" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10008" x="115" y="0" width="96" height="143" frameX="-6" frameY="-2" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10009" x="184" y="213" width="80" height="143" frameX="-14" frameY="0" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10010" x="0" y="358" width="28" height="142" frameX="-40" frameY="-4" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10011" x="30" y="358" width="12" height="142" frameX="-48" frameY="-9" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10012" x="372" y="213" width="41" height="142" frameX="-33" frameY="-15" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10013" x="98" y="213" width="84" height="143" frameX="-12" frameY="-32" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10014" x="0" y="502" width="108" height="121" frameX="0" frameY="-53" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10015" x="213" y="0" width="96" height="143" frameX="-6" frameY="-32" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10016" x="213" y="0" width="96" height="143" frameX="-6" frameY="-27" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10017" x="213" y="0" width="96" height="143" frameX="-6" frameY="-23" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10018" x="213" y="0" width="96" height="143" frameX="-6" frameY="-20" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10019" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10020" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10021" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10022" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10023" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10024" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10025" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10026" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10027" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10028" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10029" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10030" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+	<SubTexture name="PARRY Card Pop out  instance 10031" x="213" y="0" width="96" height="143" frameX="-6" frameY="-18" frameWidth="109" frameHeight="425"/>
+</TextureAtlas>

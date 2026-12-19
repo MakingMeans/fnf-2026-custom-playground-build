@@ -18,6 +18,7 @@ otra sin fundido. La lista del menú va a la izquierda y, a la derecha, sobre la
 | `tools/build_menu_art.py`, `tools/menu_art/art.html` | Dibuja las capas y prepara las visiones |
 | `assets/shared/images/nightmenu/` | Capas, los cuatro kanjis, la carta de los logros y `visions/` |
 | `assets/fonts/P052-*.ttf` | Las letras |
+| `assets/shared/sounds/touhou/menu_*.ogg` | Sonidos de mover, aceptar y volver: los del menú de Touhou 11 (18/12/2026, `tools/ports/touhou_menu_sfx.py`) |
 
 ## Datos
 

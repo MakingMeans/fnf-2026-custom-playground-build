@@ -1,0 +1,80 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "sarvente idle0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "sarvente left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				56,
+				21
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "sarvente down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-3,
+				-53
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "sarvente up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				11,
+				39
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "sarvente right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-159,
+				-5
+			]
+		}
+	],
+	"image": "characters/mfm/mfm-sarvente",
+	"scale": 1.0,
+	"sing_duration": 4,
+	"healthicon": "mfm-sarvente",
+	"position": [
+		-253,
+		-757
+	],
+	"camera_position": [
+		0,
+		-378
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

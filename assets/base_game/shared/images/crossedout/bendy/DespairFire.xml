@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="DespairFire.png">
+	<SubTexture name="Penis instance 10000" x="1287" y="3904" width="1285" height="609" frameX="-4" frameY="-60" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10001" x="0" y="4520" width="1287" height="599" frameX="-2" frameY="-74" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10002" x="0" y="1327" width="1288" height="649" frameX="-2" frameY="-28" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10003" x="0" y="2623" width="1285" height="640" frameX="-5" frameY="-39" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10004" x="1289" y="1978" width="1285" height="643" frameX="-4" frameY="-26" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10005" x="1287" y="2623" width="1287" height="637" frameX="-2" frameY="-36" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10006" x="0" y="674" width="1288" height="651" frameX="-2" frameY="-26" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10007" x="0" y="0" width="1285" height="672" frameX="-5" frameY="-7" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10008" x="0" y="3904" width="1285" height="614" frameX="-4" frameY="-55" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10009" x="1289" y="4520" width="1287" height="599" frameX="-2" frameY="-74" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10010" x="1287" y="3265" width="1288" height="630" frameX="-2" frameY="-47" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10011" x="1290" y="1327" width="1285" height="646" frameX="-5" frameY="-33" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10012" x="0" y="3265" width="1285" height="637" frameX="-4" frameY="-32" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10013" x="0" y="1978" width="1287" height="643" frameX="-2" frameY="-30" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10014" x="1290" y="674" width="1288" height="650" frameX="-2" frameY="-27" frameWidth="1297" frameHeight="685"/>
+	<SubTexture name="Penis instance 10015" x="1287" y="0" width="1285" height="663" frameX="-5" frameY="-16" frameWidth="1297" frameHeight="685"/>
+</TextureAtlas>

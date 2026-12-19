@@ -1,0 +1,142 @@
+{
+	"title": "the upRising",
+	"subtitle": "* by Zeroh/pause(0.5)/\n* ft. Skie & Chezzar",
+	"color": "#FFFFFF",
+	"stageZoom": 0.4,
+	"lineZooms": {
+		"0": -1,
+		"1": -1,
+		"2": 0.7
+	},
+	"linePoints": {
+		"2": [
+			787.5,
+			577.5
+		]
+	},
+	"skins": {
+		"health": "uprising",
+		"time": "uprising",
+		"notes": "uprising",
+		"splash": null
+	},
+	"strumRatios": {
+		"0": 0.25,
+		"1": 0.75,
+		"2": 0.5,
+		"3": 0.25,
+		"4": 0.25,
+		"5": 0.25,
+		"6": 0.25
+	},
+	"pause": {
+		"character": "the-uprising",
+		"x": 0,
+		"y": 0,
+		"stats": "* TANKMAN - 25 ATK 40 DEF\n* Last survivor of his army.\n* He looks damaged already.",
+		"isMonster": false
+	},
+	"gameOver": {
+		"isMonster": false,
+		"quote": "Honey, get up, I'm still here.",
+		"voice": "gf",
+		"music": "the-uprising/gameover",
+		"retry": "the-uprising/gameover-retry"
+	},
+	"events": [
+		"Bloom Effect",
+		"Camera Flash",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Camera Speed",
+		"Change Char Anim Suffix",
+		"Change HUD Alpha",
+		"Change Scroll Speed",
+		"Change Stage Zoom",
+		"Cinematic Bars",
+		"Contrast Effect",
+		"Lyrics",
+		"Play Animation",
+		"Saturation Effect",
+		"Screen Coverer",
+		"Update Pause Infos"
+	],
+	"videos": {},
+	"extraLines": {
+		"2": {
+			"slot": "girlfriend",
+			"player": false,
+			"characters": [
+				"the-uprising-pico"
+			]
+		},
+		"3": {
+			"slot": "girlfriend",
+			"player": false,
+			"characters": [
+				"the-uprising-tankman-ghost"
+			]
+		},
+		"4": {
+			"slot": "girlfriend",
+			"player": false,
+			"characters": [
+				"the-uprising-steve-ghost"
+			]
+		},
+		"5": {
+			"slot": "girlfriend",
+			"player": false,
+			"characters": [
+				"the-uprising-drummer-ghost"
+			]
+		},
+		"6": {
+			"slot": "dad",
+			"player": false,
+			"characters": [
+				"the-uprising-steve"
+			]
+		}
+	},
+	"camOffsets": {
+		"the-uprising-tankman": [
+			-100.0,
+			-400.0
+		],
+		"the-uprising-bf": [
+			-350.0,
+			-80.0
+		],
+		"the-uprising-pico": [
+			-150.0,
+			-100.0
+		],
+		"the-uprising-tankman-ghost": [
+			-500.0,
+			-300.0
+		],
+		"the-uprising-steve-ghost": [
+			-500.0,
+			-300.0
+		],
+		"the-uprising-drummer-ghost": [
+			-500.0,
+			-300.0
+		],
+		"the-uprising-steve": [
+			-100.0,
+			-400.0
+		],
+		"the-uprising-player": [
+			0.0,
+			0.0
+		]
+	},
+	"iconOffsets": {},
+	"textures": {
+		"the-uprising/surface/ground": 0.8,
+		"the-uprising/surface/ground_mask": 0.8
+	},
+	"songLength": 279254
+}

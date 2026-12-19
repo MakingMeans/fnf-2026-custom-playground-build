@@ -1,0 +1,101 @@
+{
+	"animations": [
+		{
+			"anim": "entrance",
+			"name": "entrance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-44.62,
+				876.88
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-57.62,
+				-57.12
+			]
+		},
+		{
+			"anim": "shoot",
+			"name": "shoot",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				306.38,
+				254.88
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-43.62,
+				22.88
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				72.38,
+				-28.12
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-143.62,
+				-11.12
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10.62,
+				6.88
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/the-uprising/the_uprising_picouprising",
+	"position": [
+		380.0,
+		300.0
+	],
+	"healthicon": "the-uprising-pico",
+	"flip_x": false,
+	"healthbar_colors": [
+		236,
+		95,
+		12
+	],
+	"camera_position": [
+		629.0,
+		374.5
+	],
+	"sing_duration": 6.364,
+	"scale": 1.25,
+	"vocals_file": ""
+}

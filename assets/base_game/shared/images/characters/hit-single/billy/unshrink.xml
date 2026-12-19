@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="unshrink.png">
+	<SubTexture name="ElUnshrink0000" x="0" y="4469" width="434" height="459" frameX="-189" frameY="-606" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0001" x="436" y="4469" width="443" height="436" frameX="-182" frameY="-628" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0002" x="436" y="4469" width="443" height="436" frameX="-182" frameY="-628" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0003" x="1775" y="4469" width="461" height="411" frameX="-173" frameY="-653" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0004" x="1775" y="4469" width="461" height="411" frameX="-173" frameY="-653" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0005" x="1321" y="4469" width="452" height="415" frameX="-177" frameY="-649" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0006" x="1321" y="4469" width="452" height="415" frameX="-177" frameY="-649" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0007" x="881" y="4469" width="438" height="419" frameX="-182" frameY="-645" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0008" x="1790" y="3288" width="741" height="586" frameX="-32" frameY="-327" frameWidth="941" frameHeight="1088" rotated="true"/>
+	<SubTexture name="ElUnshrink0009" x="1342" y="1893" width="618" height="700" frameX="-32" frameY="-368" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0010" x="0" y="1893" width="659" height="729" frameX="-42" frameY="-339" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0011" x="0" y="1893" width="659" height="729" frameX="-42" frameY="-339" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0012" x="661" y="1893" width="679" height="711" frameX="-51" frameY="-357" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0013" x="661" y="1893" width="679" height="711" frameX="-51" frameY="-357" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0014" x="1089" y="3288" width="699" height="597" frameX="-84" frameY="-481" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0015" x="1089" y="3288" width="699" height="597" frameX="-84" frameY="-481" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0016" x="0" y="3892" width="789" height="575" frameX="-152" frameY="-507" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0017" x="1323" y="1089" width="575" height="789" frameX="-152" frameY="-507" frameWidth="941" frameHeight="1088" rotated="true"/>
+	<SubTexture name="ElUnshrink0018" x="791" y="3892" width="763" height="572" frameX="-149" frameY="-510" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0019" x="791" y="3892" width="763" height="572" frameX="-149" frameY="-510" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0020" x="1556" y="3892" width="743" height="569" frameX="-137" frameY="-515" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0021" x="1556" y="3892" width="743" height="569" frameX="-137" frameY="-515" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0022" x="816" y="2624" width="635" height="654" frameX="-145" frameY="-430" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0023" x="1900" y="1089" width="626" height="781" frameX="-111" frameY="-304" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0024" x="0" y="0" width="625" height="1087" frameX="-41" frameY="0" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0025" x="0" y="3288" width="1087" height="602" frameX="-64" frameY="0" frameWidth="941" frameHeight="1088" rotated="true"/>
+	<SubTexture name="ElUnshrink0026" x="627" y="0" width="632" height="1068" frameX="-38" frameY="-18" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0027" x="627" y="0" width="632" height="1068" frameX="-38" frameY="-18" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0028" x="1261" y="0" width="671" height="898" frameX="-1" frameY="-188" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0029" x="1261" y="0" width="671" height="898" frameX="-1" frameY="-188" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0030" x="642" y="1089" width="679" height="791" frameX="0" frameY="-297" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0031" x="1934" y="0" width="682" height="810" frameX="-66" frameY="-276" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0032" x="1934" y="0" width="682" height="810" frameX="-66" frameY="-276" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0033" x="0" y="2624" width="814" height="662" frameX="-82" frameY="-272" frameWidth="941" frameHeight="1088" rotated="true"/>
+	<SubTexture name="ElUnshrink0034" x="0" y="2624" width="814" height="662" frameX="-82" frameY="-272" frameWidth="941" frameHeight="1088" rotated="true"/>
+	<SubTexture name="ElUnshrink0035" x="0" y="1089" width="640" height="802" frameX="-84" frameY="-284" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0036" x="0" y="1089" width="640" height="802" frameX="-84" frameY="-284" frameWidth="941" frameHeight="1088"/>
+	<SubTexture name="ElUnshrink0037" x="1453" y="2624" width="802" height="641" frameX="-84" frameY="-284" frameWidth="941" frameHeight="1088" rotated="true"/>
+	<SubTexture name="ElUnshrink0038" x="1453" y="2624" width="802" height="641" frameX="-84" frameY="-284" frameWidth="941" frameHeight="1088" rotated="true"/>
+	<SubTexture name="ElUnshrink0039" x="1453" y="2624" width="802" height="641" frameX="-84" frameY="-284" frameWidth="941" frameHeight="1088" rotated="true"/>
+</TextureAtlas>

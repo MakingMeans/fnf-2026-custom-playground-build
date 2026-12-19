@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="koabop.png">
+	<SubTexture name="koabop0000" x="556" y="0" width="139" height="281" frameX="-15" frameY="-40" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0001" x="556" y="0" width="139" height="281" frameX="-15" frameY="-40" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0002" x="417" y="0" width="139" height="297" frameX="-15" frameY="-25" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0003" x="417" y="0" width="139" height="297" frameX="-15" frameY="-25" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0004" x="278" y="0" width="139" height="301" frameX="-15" frameY="-20" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0005" x="278" y="0" width="139" height="301" frameX="-15" frameY="-20" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0006" x="139" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0007" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0008" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0009" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0010" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0011" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0012" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0013" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0014" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0015" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0016" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0017" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+	<SubTexture name="koabop0018" x="0" y="0" width="139" height="303" frameX="-15" frameY="-19" frameWidth="176" frameHeight="332"/>
+</TextureAtlas>

@@ -1,0 +1,187 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "prevoice",
+			"name": "voiceline",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8
+			],
+			"offsets": [
+				100.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				29.0,
+				-29.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				27.0,
+				9.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				16.0,
+				-40.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				35.0,
+				52.0
+			]
+		},
+		{
+			"anim": "voiceline",
+			"name": "voiceline",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				99,
+				100,
+				101,
+				102,
+				103,
+				104,
+				105,
+				106,
+				107,
+				108,
+				109,
+				110,
+				111,
+				112,
+				113,
+				114,
+				115,
+				116,
+				117,
+				118,
+				119,
+				120,
+				121,
+				122,
+				123,
+				124,
+				125,
+				126,
+				127,
+				128,
+				129,
+				130,
+				131,
+				132,
+				133,
+				134,
+				135,
+				136,
+				137,
+				138,
+				139,
+				140,
+				141,
+				142,
+				143,
+				144,
+				145,
+				146,
+				147,
+				148,
+				149,
+				150,
+				151,
+				152,
+				153,
+				154,
+				155,
+				156,
+				157,
+				158,
+				159,
+				160
+			],
+			"offsets": [
+				100.0,
+				3.0
+			]
+		},
+		{
+			"anim": "voiceline-loop",
+			"name": "voiceline",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				160
+			],
+			"offsets": [
+				100.0,
+				3.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/kinemorto/kinemorto_sans",
+	"position": [
+		-50.0,
+		150.0
+	],
+	"healthicon": "kinemorto-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		57,
+		49,
+		119
+	],
+	"camera_position": [
+		652.5,
+		253.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

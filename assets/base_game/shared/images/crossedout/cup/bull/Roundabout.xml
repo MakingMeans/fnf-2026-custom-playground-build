@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Roundabout.png">
+	<SubTexture name="Roundabout instance 10000" x="0" y="624" width="308" height="292" frameX="-7" frameY="-16" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10001" x="575" y="0" width="309" height="307" frameX="-6" frameY="-1" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10002" x="0" y="0" width="284" height="314" frameX="-16" frameY="-3" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10003" x="286" y="0" width="287" height="312" frameX="-24" frameY="-1" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10004" x="0" y="316" width="298" height="306" frameX="-9" frameY="-5" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10005" x="300" y="316" width="307" height="299" frameX="-9" frameY="-7" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10006" x="609" y="316" width="296" height="294" frameX="-10" frameY="-12" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10007" x="310" y="624" width="314" height="290" frameX="-5" frameY="-17" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10008" x="626" y="624" width="326" height="289" frameX="0" frameY="-14" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10009" x="636" y="918" width="325" height="271" frameX="-3" frameY="-22" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10010" x="0" y="918" width="319" height="284" frameX="0" frameY="-15" frameWidth="333" frameHeight="320"/>
+	<SubTexture name="Roundabout instance 10011" x="321" y="918" width="313" height="284" frameX="-4" frameY="-19" frameWidth="333" frameHeight="320"/>
+</TextureAtlas>

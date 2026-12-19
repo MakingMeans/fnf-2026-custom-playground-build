@@ -1,0 +1,59 @@
+{
+	"animations": [
+		{
+			"anim": "death",
+			"name": "death",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-146.12,
+				-132.38
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				1
+			],
+			"offsets": [
+				-146.12,
+				-148.62
+			]
+		},
+		{
+			"anim": "idleded",
+			"name": "idleded",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-146.12,
+				-301.12
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/sans_death",
+	"position": [
+		-1000.0,
+		350.0
+	],
+	"healthicon": "bikini-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		254,
+		253,
+		255
+	],
+	"camera_position": [
+		-708.5,
+		796.5
+	],
+	"sing_duration": 5.545,
+	"scale": 2.5,
+	"vocals_file": ""
+}

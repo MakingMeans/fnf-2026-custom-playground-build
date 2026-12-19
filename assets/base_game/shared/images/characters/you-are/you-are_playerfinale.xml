@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="you-are_playerfinale.png">
+	<SubTexture name="YAdown0000" x="911" y="524" width="368" height="403" frameX="0" frameY="0" frameWidth="407" frameHeight="369" rotated="true"/>
+	<SubTexture name="YAdown0001" x="1280" y="524" width="369" height="403" frameX="0" frameY="0" frameWidth="407" frameHeight="369" rotated="true"/>
+	<SubTexture name="YAdown0002" x="599" y="524" width="311" height="406" frameX="0" frameY="-58" frameWidth="407" frameHeight="369" rotated="true"/>
+	<SubTexture name="YAdown0003" x="599" y="524" width="311" height="406" frameX="0" frameY="-58" frameWidth="407" frameHeight="369" rotated="true"/>
+	<SubTexture name="YAdown0004" x="599" y="524" width="311" height="406" frameX="0" frameY="-58" frameWidth="407" frameHeight="369" rotated="true"/>
+	<SubTexture name="YAdown0005" x="599" y="524" width="311" height="406" frameX="0" frameY="-58" frameWidth="407" frameHeight="369" rotated="true"/>
+	<SubTexture name="YAdown0006" x="599" y="524" width="311" height="406" frameX="0" frameY="-58" frameWidth="407" frameHeight="369" rotated="true"/>
+	<SubTexture name="YAidle0000" x="845" y="974" width="415" height="254" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0001" x="845" y="974" width="415" height="254" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0002" x="845" y="974" width="415" height="254" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0003" x="845" y="974" width="415" height="254" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0004" x="845" y="974" width="415" height="254" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0005" x="845" y="974" width="415" height="254" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0006" x="845" y="974" width="415" height="254" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0007" x="0" y="974" width="416" height="260" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0008" x="0" y="974" width="416" height="260" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0009" x="0" y="974" width="416" height="260" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0010" x="0" y="974" width="416" height="260" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0011" x="0" y="974" width="416" height="260" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0012" x="0" y="974" width="416" height="260" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAidle0013" x="0" y="974" width="416" height="260" frameX="0" frameY="0" frameWidth="260" frameHeight="416" rotated="true"/>
+	<SubTexture name="YAleft0000" x="623" y="0" width="359" height="469" frameX="0" frameY="-4" frameWidth="469" frameHeight="363" rotated="true"/>
+	<SubTexture name="YAleft0001" x="983" y="0" width="358" height="469" frameX="0" frameY="-4" frameWidth="469" frameHeight="362" rotated="true"/>
+	<SubTexture name="YAleft0002" x="1342" y="0" width="359" height="454" frameX="-51" frameY="0" frameWidth="505" frameHeight="359" rotated="true"/>
+	<SubTexture name="YAleft0003" x="1342" y="0" width="359" height="454" frameX="-51" frameY="0" frameWidth="505" frameHeight="359" rotated="true"/>
+	<SubTexture name="YAleft0004" x="1342" y="0" width="359" height="454" frameX="-51" frameY="0" frameWidth="505" frameHeight="359" rotated="true"/>
+	<SubTexture name="YAleft0005" x="1342" y="0" width="359" height="454" frameX="-51" frameY="0" frameWidth="505" frameHeight="359" rotated="true"/>
+	<SubTexture name="YAleft0006" x="1342" y="0" width="359" height="454" frameX="-51" frameY="0" frameWidth="505" frameHeight="359" rotated="true"/>
+	<SubTexture name="YAright0000" x="342" y="524" width="256" height="427" frameX="-2" frameY="-9" frameWidth="429" frameHeight="265" rotated="true"/>
+	<SubTexture name="YAright0001" x="417" y="974" width="427" height="256" frameX="-2" frameY="-9" frameWidth="429" frameHeight="265"/>
+	<SubTexture name="YAright0002" x="1261" y="974" width="422" height="242" frameX="0" frameY="0" frameWidth="428" frameHeight="256"/>
+	<SubTexture name="YAright0003" x="1261" y="974" width="422" height="242" frameX="0" frameY="0" frameWidth="428" frameHeight="256"/>
+	<SubTexture name="YAright0004" x="1261" y="974" width="422" height="242" frameX="0" frameY="0" frameWidth="428" frameHeight="256"/>
+	<SubTexture name="YAright0005" x="1261" y="974" width="422" height="242" frameX="0" frameY="0" frameWidth="428" frameHeight="256"/>
+	<SubTexture name="YAright0006" x="1261" y="974" width="422" height="242" frameX="0" frameY="0" frameWidth="428" frameHeight="256"/>
+	<SubTexture name="YAup0000" x="0" y="0" width="311" height="523" frameX="-16" frameY="0" frameWidth="341" frameHeight="523"/>
+	<SubTexture name="YAup0001" x="312" y="0" width="310" height="523" frameX="-16" frameY="0" frameWidth="341" frameHeight="523"/>
+	<SubTexture name="YAup0002" x="0" y="524" width="341" height="449" frameX="0" frameY="-74" frameWidth="341" frameHeight="523"/>
+	<SubTexture name="YAup0003" x="0" y="524" width="341" height="449" frameX="0" frameY="-74" frameWidth="341" frameHeight="523"/>
+	<SubTexture name="YAup0004" x="0" y="524" width="341" height="449" frameX="0" frameY="-74" frameWidth="341" frameHeight="523"/>
+	<SubTexture name="YAup0005" x="0" y="524" width="341" height="449" frameX="0" frameY="-74" frameWidth="341" frameHeight="523"/>
+	<SubTexture name="YAup0006" x="0" y="524" width="341" height="449" frameX="0" frameY="-74" frameWidth="341" frameHeight="523"/>
+</TextureAtlas>

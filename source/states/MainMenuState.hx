@@ -215,7 +215,7 @@ class MainMenuState extends MusicBeatState
 	function changeItem(change:Int)
 	{
 		curSelected = FlxMath.wrap(curSelected + change, 0, OPTIONS.length - 1);
-		FlxG.sound.play(Paths.sound('scrollMenu'));
+		FlxG.sound.play(Paths.sound('touhou/menu_select'));
 		visions.show(OPTIONS[curSelected].visions);
 		about.text = OPTIONS[curSelected].about;
 		aboutAge = 0;
@@ -253,7 +253,7 @@ class MainMenuState extends MusicBeatState
 	{
 		selectedSomethin = true;
 		FlxG.mouse.visible = false;
-		FlxG.sound.play(Paths.sound('cancelMenu'));
+		FlxG.sound.play(Paths.sound('touhou/menu_cancel'));
 		leaving = 0;
 		scene.menu = false;
 		NightScene.gust = 0.5;
@@ -272,7 +272,7 @@ class MainMenuState extends MusicBeatState
 	{
 		selectedSomethin = true;
 		FlxG.mouse.visible = false;
-		FlxG.sound.play(Paths.sound('confirmMenu'));
+		FlxG.sound.play(Paths.sound('touhou/menu_ok'));
 		chosen = curSelected;
 		NightScene.gust = 1;
 

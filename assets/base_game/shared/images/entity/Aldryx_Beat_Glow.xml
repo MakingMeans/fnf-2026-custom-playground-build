@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Aldryx_Beat_Glow.png">
+	<SubTexture name="Aldryx_Bop0000" x="3" y="3" width="265" height="643" frameX="0" frameY="-2" frameWidth="267" frameHeight="645" pivotX="150.55" pivotY="153"/>
+	<SubTexture name="Aldryx_Bop0001" x="3" y="3" width="265" height="643" frameX="0" frameY="-2" frameWidth="267" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0002" x="270" y="3" width="262" height="641" frameX="-6" frameY="-4" frameWidth="268" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0003" x="270" y="3" width="262" height="641" frameX="-6" frameY="-4" frameWidth="268" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0004" x="534" y="3" width="261" height="644" frameX="-4" frameY="-1" frameWidth="267" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0005" x="534" y="3" width="261" height="644" frameX="-4" frameY="-1" frameWidth="267" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0006" x="797" y="3" width="261" height="644" frameX="-4" frameY="-1" frameWidth="267" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0007" x="797" y="3" width="261" height="644" frameX="-4" frameY="-1" frameWidth="267" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0008" x="1060" y="3" width="261" height="645" frameX="-4" frameY="0" frameWidth="267" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0009" x="1060" y="3" width="261" height="645" frameX="-4" frameY="0" frameWidth="267" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0010" x="1323" y="3" width="260" height="645" frameX="-4" frameY="0" frameWidth="267" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0011" x="1323" y="3" width="260" height="645" frameX="-4" frameY="0" frameWidth="267" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0012" x="1323" y="3" width="260" height="645" frameX="-4" frameY="0" frameWidth="267" frameHeight="645"/>
+	<SubTexture name="Aldryx_Bop0013" x="1323" y="3" width="260" height="645" frameX="-4" frameY="0" frameWidth="267" frameHeight="645"/>
+</TextureAtlas>

@@ -1,0 +1,145 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				-89.0
+			]
+		},
+		{
+			"anim": "idle-alt",
+			"name": "alt_idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				66.5,
+				-143.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				-89.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "alt_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				419.0,
+				-501.5
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				-78.5
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "alt_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				366.5,
+				-254.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				-66.5
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "alt_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				21.5,
+				-126.5
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				-17.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "alt_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-38.5,
+				91.0
+			]
+		},
+		{
+			"anim": "transition",
+			"name": "transition",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-46.0,
+				-89.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/barnaclesfinal",
+	"position": [
+		-1550.0,
+		600.0
+	],
+	"healthicon": "bikini-doesbarnaclethingssponge",
+	"flip_x": false,
+	"healthbar_colors": [
+		163,
+		73,
+		63
+	],
+	"camera_position": [
+		-965.0,
+		777.0
+	],
+	"sing_duration": 5.545,
+	"scale": 2.0,
+	"vocals_file": ""
+}

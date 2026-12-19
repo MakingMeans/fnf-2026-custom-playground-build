@@ -1,0 +1,87 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				-65.8,
+				-98.4
+			],
+			"anim": "idle",
+			"fps": 24,
+			"shadow_offsets": [
+				0,
+				0
+			],
+			"name": "Tales Idle lel",
+			"indices": []
+		},
+		{
+			"offsets": [
+				-31.8,
+				-18.2
+			],
+			"loop": false,
+			"shadow_offsets": [
+				0,
+				0
+			],
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Tails Up"
+		},
+		{
+			"offsets": [
+				13.7,
+				-74.1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "Tails Left"
+		},
+		{
+			"offsets": [
+				-121.9,
+				-163.7
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "Tails Down"
+		},
+		{
+			"offsets": [
+				-101.3,
+				-122.4
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "Tails Right"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/triple-trouble/tails",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "triple-trouble-tails",
+	"flip_x": false,
+	"healthbar_colors": [
+		62,
+		54,
+		65
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 8,
+	"scale": 0.9
+}

@@ -5,7 +5,8 @@ Sirve para saber qué comportamiento propio vive en PlayState, los substates o `
 
 Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2026). `Project.xml` no cambia desde
 `3af9163`: el renombrado (FNF 2026 Custom Playground, `FNF2026Playground`, versión 0.1.0) y `BASE_GAME_FILES` /
-`VIDEOS_ALLOWED` fuera de `officialBuild` ya venían en ese commit base.
+`VIDEOS_ALLOWED` fuera de `officialBuild` ya venían en ese commit base. Único cambio después (17/12/2026): la línea
+`<haxeflag name="-cp" value="source"/>` tras hxvlc, para la copia arreglada de su `Video.hx` (ver "Trampas conocidas").
 
 ## Resumen por archivo
 
@@ -17,7 +18,7 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `states/TitleState.hx` | Reescrito: intro y portada propias (`title-and-menu.md`). Fuera los easter eggs de Psych y `gfDanceTitle.json` | `static initialized`, `closedState`, `startAt` |
 | `states/MainMenuState.hx` | Reescrito: menú propio con visiones (`title-and-menu.md`); opciones `codes` y `extras`; Story Mode = overworld; asegura `freakyMenu` | `static ensureMenuMusic(fadeIn)`, `ensureMusic(key, fadeIn)` |
 | `states/AchievementsMenuState.hx` | Reescrito: lista y carta (`title-and-menu.md`); los datos siguen siendo los de `backend/Achievements.hx` | `resetSelected()` |
-| `states/FreeplayState.hx` | Oculta canciones cerradas; sonidos y salida de Mario's Madness | usa `OverworldData.lockedSongs()`, `CodesState.lockedCodeSongs()` |
+| `states/FreeplayState.hx` | Reescrito el 18/12/2026 al estilo de Hakurei II: carrusel de mods y tabla (`specs/freeplay.md`); lo cerrado sale como «? ? ?» | usa `OverworldData.lockedSongs()`, `CodesState.lockedCodeSongs()`, `data/freeplay.json` |
 | `states/StoryMenuState.hx` | `OverworldState.fromOverworld = false` al entrar | — |
 | `states/LoadingState.hx` | `loaded++` protegido con mutex | `loadedLock` (privado) |
 | `states/editors/MasterEditorMenu.hx` | Opción "Overworld Editor"; limpia `fromOverworld` | — |
@@ -27,16 +28,16 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `backend/StageData.hx` | `vanillaSongStage()` siempre `'stage'` | — |
 | `backend/Achievements.hx` | Fuera `weekN_nomiss`, `weekend1_nomiss`, `roadkill_enthusiast` | — |
 | `backend/BaseStage.hx` | Nuevo gancho al final del update de PlayState | `updatePost(elapsed)` |
-| `backend/ClientPrefs.hx` | "GPU Caching" encendida por defecto (`cacheOnGPUDefaultOn`); acciones `dodge`, `dm_*`, `ow_*` y `note6k_*` (teclado y mando) | claves `dodge`, `dm_up/left/down/right/shoot/bomb/focus`, `ow_up/left/down/right/accept/back/explore/inventory`, `note6k_left/down/midleft/midright/up/right` |
+| `backend/ClientPrefs.hx` | "GPU Caching" encendida por defecto (`cacheOnGPUDefaultOn`); acciones `dodge`, `attack` (18/12/2026), `dm_*`, `ow_*` y `note6k_*` (teclado y mando) | claves `dodge`, `attack` (Mayús / gatillo izquierdo), `dm_up/left/down/right/shoot/bomb/focus`, `ow_up/left/down/right/accept/back/explore/inventory`, `note6k_left/down/midleft/midright/up/right` |
 | `backend/InputFormatter.hx` | Nombre de la tecla o el botón que tiene puesto una acción | `static actionName(accion)` |
 | `backend/Controls.hx` | Pulsaciones inyectables para pruebas | `static testPresses:Array<String>` |
 | `backend/Paths.hx` | `localTrackedAssets` sin repetidos; imágenes solo en la gráfica aunque "GPU Caching" esté apagado; al volver de una canción se suelta todo; copia legible de una imagen que solo está en la gráfica | `forceGPUCaching`, `gpuCaching()`, `freeOnNextMenu`, `clearAllMemory()`, `readablePixels(graphic)` |
 | `backend/ui/PsychUIDropDownMenu.hx` | Registro de listas abiertas para que el clic no atraviese | `static openMenus`, `lastItemClick`, `mouseOnOpenList()` |
 | `backend/ui/PsychUIButton.hx`, `PsychUICheckBox.hx` | Ignoran el clic si cae en una lista abierta | — |
-| `objects/Character.hx` | Atlas: pide el símbolo exacto si existe | — |
+| `objects/Character.hx` | Atlas: pide el símbolo exacto si existe; un atlas de Animate por animación (campo `atlas`, 18/12/2026); `hitbox` opcional en el JSON (`[ancho, alto]`: tamaño fijo en vez de `updateHitbox`, para personajes cuyo motor no lo recalcula al escalar, como Crossed Out; 18/12/2026) | `mainAtlas`, `animAtlas`, `loadExtraAtlas()` |
 | `objects/VideoSprite.hx` | El "mantener para saltar" de Psych (círculo suelto, ENTER) es ahora `HoldToSkip`: Esquivar o ENTER, con texto | `skip()`, `skipper` |
 | `objects/Note.hx` | Tipo de nota `Black Note` (flechas negras), que sale en el editor de charts; `splashSkin` vacío = splash por defecto | `BLACK_NOTE` |
-| `options/ControlsSubState.hx` | Filas Dodge y secciones 6 KEYS, DANMAKU y OVERWORLD | — |
+| `options/ControlsSubState.hx` | Filas Dodge y Attack, y secciones 6 KEYS, DANMAKU y OVERWORLD | — |
 | `psychlua/FunkinLua.hx` | `songLength` sin música no revienta; en debug, avisos Lua por consola; los tweens de flechas pasan por `Cards.tweenTarget` y `setHealth(0)` por `cardSavesLife` | — |
 | `psychlua/ReflectionFunctions.hx` | `setProperty('health', 0)` pasa por `cardSavesLife` | — |
 | `Main.hx` | Arranques directos por argumentos; `initDirectLaunch()`; `MusicLoops.init()`; partida en memoria en las pruebas (`TestSave`) | `-song`, `-overworld`, `-overworld-editor`, `-danmaku`, `-extras`, `-codes`... |
@@ -53,7 +54,11 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
   (`turmoilsweep`, `superbad`, `fleetw`, `majin`, `mazin`, `landstage`, `piracy`, `hakurei-ii`,
   `gorefield-ultrasansfield`, `gorefield-sans`, `gorefield-god`, `ncd`, `prey`, `core`, `waterfall`, `ruins_exit`,
   `hall`, `club`). Una stage nueva con lógica se registra ahí. De Sonic.exe (extras, 15/12): `you-cant-run`, `starved`
-  (Fight or Flight) y `fatal` (Fatality).
+  (Fight or Flight) y `fatal` (Fatality). De Friday Night Dustin' (17/12): `bone_stage` (Bonetravaganza), `snowdin_river`
+  (Kinemorto) y `lab` (Avulsion). De Indie Cross: Crossed Out (18/12): `crossed-out` (`CrossedOutStage`) y `choma`
+  (`ChomaStage`).
+- **`popUpScore`**: si la nota lleva `extraData.overrideRating` (nombre de una calificación), cuenta como esa sin mirar el
+  tiempo (notas STOLEN de Kinemorto: siempre "bad").
 - **`storyDifficulty`** arranca en `0` (antes `1`): con `Difficulty.defaultList = ['Hard']`, 0 es Hard.
 - **Al crear**: tras `GameOverSubstate.resetVariables()` pone `OverworldState.songSecret = false` (la salida secreta
   que decide la canción la pone su escenario) y `OverworldState.songKeys = []`.
@@ -131,6 +136,9 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
   (`strumGroup.members[noteData]`) ya valen para 6. Otra canción con más teclas puede hacer lo mismo.
 - `Controls.testPresses`: acciones que `justPressed`/`pressed` dan por pulsadas (las usa `SongTester -press`; no son
   teclas simuladas).
+- **RESET vacío por defecto** (18/12/2026, petición del usuario): `reset` no tiene tecla ni botón de mando (antes R y
+  BACK); la opción sigue en Controles. Una partida de controles (`controls_v3`) que aún tenía justo la de antes la pierde
+  una vez (marca `resetUnbound18`); si el jugador la había cambiado, se respeta. Las pruebas (`-mute`) no lo guardan.
 
 ### Cinemáticas saltables (`objects/HoldToSkip.hx`, 16/12/2026)
 Revisión del usuario: toda cinemática de entrada se salta **manteniendo** Esquivar (ESPACIO por defecto) y un círculo que
@@ -174,6 +182,9 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 - `ClientPrefs.loadPrefs()`: con `-mute`, además de callar el sonido, el juego no se pausa al no tener la ventana delante.
 - `Character`: con atlas de Animate, si `symbolDictionary` tiene el nombre exacto se pide con `\` final (flxanimate
   buscaba por prefijo: `1` cogía `1idle`).
+- `Character` (18/12/2026): una animación con `"atlas": "<carpeta de images>"` en el JSON se carga en su propio
+  FlxAnimate (uno por carpeta) y, al ponerla, el personaje dibuja ese atlas; las demás vuelven al principal (Sparrow o
+  Animate). Es el "multianimateatlas" de V-Slice; también vale para un BF Sparrow con poses sueltas de Animate.
 - `Paths`: no repite claves en `localTrackedAssets` (en editores con miles de sprites crecía sin parar).
 - `Paths.forceGPUCaching` (15/12/2026): mientras está encendido, `cacheBitmap` sube cada imagen a la gráfica y suelta la
   copia en memoria como si "GPU Caching" estuviera activado (`gpuCaching()` = la opción o el interruptor; también lo usa
@@ -218,22 +229,36 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `states/stages/` | `MarioStage` → `TurmoilSweep`, `SuperBad`, `LandStage`, `PiracyStage` | Mario's Madness (base común + Last Course, Bad Day, Golden Land, No Party) |
 | `states/stages/` | `SonicStage` → `FleetwayStage`, `MajinStage` → `MazinStage`, `NCDStage`, `PreyStage` | Vs Sonic.exe (chaos, endless-us, endless-jp, Found You, Prey) |
 | `states/stages/` | `SonicStage` → `YouCantRunStage` (+ `YouCantRunPixelHUD`, `YouCantRunGameOver`), `FightOrFlightStage` (+ `FightOrFlightHUD`, `FightOrFlightGameOver`), `FatalityStage` (+ `FatalPopup`, `FatalHand`, `FatalityGameOver`); `objects/SonicStartScreen` | Vs Sonic.exe extras (You Can't Run, Fight or Flight, Fatality). Fatality cambia el orden de las cámaras (escritorio y manos debajo de `camGame`; borde, barras y ventanas encima de `camOther`) y encoge `camGame`/`camHUD` a 960x720 a 0,75 en el centro; enseña el ratón con su cursor y lo devuelve al salir |
-| `states/stages/` | `CodenameStage` → `GorefieldStage` (`UltraFieldStage`, `MondaylovaniaStage`, `CataclysmStage`), `DustinStage` (`ThermalShockStage`, `CorneredStage`, `PerseveranceStage`, `BrokenRealityStage`), `HakureiStage` | Base de Codename Engine y sus mods |
+| `states/stages/` | `CodenameStage` → `GorefieldStage` (`UltraFieldStage`, `MondaylovaniaStage`, `CataclysmStage`), `DustinStage` (`ThermalShockStage`, `CorneredStage`, `PerseveranceStage`, `BrokenRealityStage`, `BonetravaganzaStage`, `KinemortoStage`, `AvulsionStage`), `HakureiStage` | Base de Codename Engine y sus mods |
 | `states/stages/` | `ClubStage` | World of Chaos (cámara/eventos de Codename propios) |
+| `states/stages/` | `CrossedOutStage`, `ChomaStage` | Indie Cross: Crossed Out (lógica sacada del exe). Choma añade una cámara (`camChoma`, las cajas) entre `camGame` y `camHUD` |
 | `states/stages/` | `OurpleStage` | Vs Ourple Guy (5 escenarios `ourple-*`): HUD pixel del exe rehecho, flechas ×8 (`daPixelZoom`, vuelve a 6 al salir), eventos del exe (`tweenZoom`, `setNotePosition`, `PlayVideoSprite`, `dismantledShader`), `hudAssets`/`stars` para los Lua del mod, cámara del game over al centro del muerto |
 | `states/stages/objects/` | `SonicHUD`, `SonicLyrics`, `SonicSplashes`, `DokiHUD`, `DustinHUD`, `GorefieldHUD`, `GorefieldTrail`, `HakureiHUD` | HUD, letras, splashes y rastros de los mods |
-| `states/stages/objects/` | `Prey*` (`Floors`, `HUD`, `Hazards`, `Lights`, `SkyParade`, `Splashes`), `DSWriting`, `ExtraSingers`, `BackgroundImageLoader` | Piezas de Prey, dibujo de No Party, cantantes extra (`extra-singers.json`), carga por fases en otro hilo (Cataclysm) |
+| `states/stages/objects/` | `Prey*` (`Floors`, `HUD`, `Hazards`, `Lights`, `SkyParade`, `Splashes`), `DSWriting`, `ExtraSingers`, `BackgroundImageLoader`, `LazyCharacters` | Piezas de Prey, dibujo de No Party, cantantes extra (`extra-singers.json`), carga por fases en otro hilo (Cataclysm, Crossed Out, Choma), personajes a demanda (Bikini Horrors; `fromList` con una lista propia, Crossed Out) |
 | `substates/` | `GameOverCustom` | Base de los game over propios (ver arriba) |
+| `hxvlc/openfl/` | `Video` | Copia de la de hxvlc 2.0.1 con un arreglo (17/12/2026). Tapa a la de la librería porque `Project.xml` vuelve a poner `-cp source` al final (el `include.xml` de hxvlc añade su carpeta después de la nuestra y en Haxe gana la última). Ver "Trampas conocidas" |
 | `substates/` | `MarioPauseSubState`, `SonicPauseSubState`, `WoCPauseSubState`, `GorefieldPauseSubState`, `DustinPauseSubState`, `HakureiPauseSubState` | Pausas propias, vía `PlayState.pauseMenuFactory` |
 
 Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (canciones portadas, códigos).
 
 ## Trampas conocidas
 
+- **hxvlc 2.0.1 cerraba el juego de vez en cuando al abrir un vídeo** (0xc0000005 en `Dynamic::operator()`, `Dynamic.h:304`): sus
+  callbacks, que corren en hilos de VLC, se registraban en el GC con `hx::SetTopOfStack((int *)99, true)` (el número 99 como
+  dirección) en vez de con la dirección de una variable local, como pide hxcpp (`docs/ThreadsAndStacks.md` de hxcpp). Así el GC
+  no miraba la pila de esos hilos y podía liberar un cierre de `MainLoop.runInMainThread` recién creado; el hilo principal lo
+  llamaba después. Pasaba sobre todo al cargar (3 de 63 cargas del pack Vocaloid el 17/12). Arreglado en
+  `source/hxvlc/openfl/Video.hx` (`int hxTop = 99; hx::SetTopOfStack(&hxTop, true)`), que gana a la de la librería por el
+  `<haxeflag name="-cp" value="source"/>` de `Project.xml`. Al actualizar hxvlc, mirar si la versión nueva lo trae arreglado y,
+  si es así, borrar la copia y esa línea; si no, rehacer la copia sobre la versión nueva.
 - **Con "GPU Caching" (encendida por defecto desde el 16/12/2026) una imagen de `Paths.image` no tiene píxeles**: `pixels.getPixel32`,
   `copyPixels`/`frame.paint` desde ella, `updateFramePixels`, `createImageBar`, `replaceColor`, `clone()` o `loadGraphic(..., unique)`
   fallan o salen vacíos. Lo que vaya a leerla o copiarla tiene que cargarla con `allowGPU = false` (`Paths.image(clave, null, false)`)
   o leer con `Paths.readablePixels(graphic)`. Las de `makeGraphic`, `FlxText` y `FlxPieDial` no tienen el problema.
+- **Con "GPU Caching" la carga de una canción con muchos atlas grandes tiene un pico de memoria de un segundo** (cientos de MB
+  por encima de lo que gasta luego): las copias en RAM de lo que se sube a la GPU no se sueltan a la vez. Bonetravaganza
+  (ocho personajes) va de 1,09 a 1,53 GB en uso en ese segundo según la vez y luego baja a ~1 GB. Un `System.gc()` entre
+  personajes no lo bajaba de forma fiable (17/12/2026).
 
 - **Una cámara con filtros (`cam.filters`) que se queda sin nada que dibujar genera basura grande sin parar**: OpenFL le
   rehace las texturas de filtros (ancho x alto x 4 bytes; 3,7 MB a 1280x720) cada vez que se vuelven a pintar, y la memoria
@@ -263,6 +288,8 @@ Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (can
   ponerlo a false, o `endSong` completará el nodo del mapa.
 - **`botplayTxt.visible` lo reescribe PlayState cada fotograma**: no se puede ocultar desde un script; ocultar `uiGroup`.
 - **`countdownReady/Set/Go` ya no existen en partida**: scripts o stages que los toquen reciben null.
+- **Atlas de Animate con matrices "MX"** (BTA 1.3, los de V-Slice 0.8): el flxanimate de Psych solo lee "M3D" y no
+  dibuja nada, sin error. `vslice.copy_animate` las convierte al copiar el atlas.
 - **Atlas de Animate**: flxanimate busca símbolos por prefijo; `Character` lo evita con el sufijo `\`, pero el código
   propio que llame a `addBySymbol` debe hacer lo mismo.
 - **`GameOverSubstate.custom` y los nombres de sonido `''`** se reinician en `resetVariables()`: la stage debe ponerlos

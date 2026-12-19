@@ -1,0 +1,172 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-76.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				26.0,
+				118.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				29.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down  instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-149.0,
+				22.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-176.0,
+				180.0
+			]
+		},
+		{
+			"anim": "idle-alt",
+			"name": "Beamm instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-308.0,
+				-16.0
+			]
+		},
+		{
+			"anim": "attack2",
+			"name": "ShootDown instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-148.0,
+				52.0
+			]
+		},
+		{
+			"anim": "attackEnd",
+			"name": "Dodgez instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-179.0,
+				75.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "ShootDown instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-149.0,
+				51.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "ShootUp instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-94.0,
+				109.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "ShootRight instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-135.0,
+				9.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "ShootLeft instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-196.0,
+				121.0
+			]
+		},
+		{
+			"anim": "hit",
+			"name": "Dodgez instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-178.0,
+				77.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-cupheadNightmare",
+	"scale": 1.25,
+	"sing_duration": 6,
+	"healthicon": "co-cupheadNightmare",
+	"position": [
+		-406.0,
+		234.0
+	],
+	"camera_position": [
+		0.0,
+		285.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		22,
+		22,
+		22
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		468.0,
+		341.0
+	]
+}

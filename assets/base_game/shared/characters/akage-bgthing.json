@@ -1,0 +1,47 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-50,
+				-29
+			]
+		},
+		{
+			"anim": "animation",
+			"name": "animation",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-48,
+				-29
+			]
+		}
+	],
+	"image": "characters/akage/bgthing",
+	"scale": 1.0582010582010581,
+	"sing_duration": 4,
+	"healthicon": "akage-teto",
+	"position": [
+		-875,
+		-1050
+	],
+	"camera_position": [
+		0,
+		-525
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		193,
+		94,
+		108
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

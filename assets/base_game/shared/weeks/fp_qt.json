@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Termination",
+			"qt-kb",
+			[
+				255,
+				0,
+				0
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "QT",
+	"weekBefore": "",
+	"weekName": "QT",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

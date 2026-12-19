@@ -1,0 +1,57 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				-116,
+				151
+			],
+			"anim": "firstDeath",
+			"fps": 24,
+			"name": "death",
+			"indices": []
+		},
+		{
+			"offsets": [
+				54,
+				141
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "deathLoop",
+			"indices": [],
+			"name": "loopdeath"
+		},
+		{
+			"offsets": [
+				-45,
+				143
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "deathConfirm",
+			"indices": [],
+			"name": "retrydeath"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pibby/pibby-assbf",
+	"position": [
+		-40,
+		460
+	],
+	"healthicon": "pibby-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"camera_position": [
+		-60,
+		-30
+	],
+	"sing_duration": 6,
+	"scale": 2,
+	"vocals_file": ""
+}

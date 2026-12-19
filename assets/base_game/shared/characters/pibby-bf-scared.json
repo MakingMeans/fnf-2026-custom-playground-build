@@ -1,0 +1,52 @@
+{
+	"animations": [
+		{
+			"loop": true,
+			"offsets": [
+				-14,
+				37
+			],
+			"anim": "scared",
+			"fps": 10,
+			"name": "scared",
+			"indices": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				4,
+				3
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pibby/pibby-bf-scared",
+	"position": [
+		90,
+		400
+	],
+	"healthicon": "pibby-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"camera_position": [
+		180,
+		-220
+	],
+	"sing_duration": 4,
+	"scale": 1.8,
+	"vocals_file": ""
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="BoneAttacksNM.png">
+	<SubTexture name="Alarm instance 10000" x="488" y="275" width="455" height="250" frameX="0" frameY="0" frameWidth="456" frameHeight="250"/>
+	<SubTexture name="Alarm instance 10001" x="0" y="543" width="455" height="250" frameX="0" frameY="0" frameWidth="456" frameHeight="250"/>
+	<SubTexture name="Alarm instance 10002" x="705" y="795" width="1" height="1" frameX="0" frameY="0" frameWidth="456" frameHeight="250"/>
+	<SubTexture name="Alarm instance 10003" x="488" y="275" width="455" height="250" frameX="0" frameY="0" frameWidth="456" frameHeight="250"/>
+	<SubTexture name="Alarm instance 10004" x="0" y="543" width="455" height="250" frameX="0" frameY="0" frameWidth="456" frameHeight="250"/>
+	<SubTexture name="Alarm instance 10005" x="705" y="795" width="1" height="1" frameX="0" frameY="0" frameWidth="456" frameHeight="250"/>
+	<SubTexture name="Alarm instance 10006" x="488" y="275" width="455" height="250" frameX="0" frameY="0" frameWidth="456" frameHeight="250"/>
+	<SubTexture name="Alarm instance 10007" x="705" y="795" width="1" height="1" frameX="0" frameY="0" frameWidth="456" frameHeight="250"/>
+	<SubTexture name="Alarm instance 10008" x="488" y="275" width="455" height="250" frameX="0" frameY="0" frameWidth="456" frameHeight="250"/>
+	<SubTexture name="Bones boi instance 10000" x="417" y="795" width="185" height="60" frameX="-116" frameY="-209" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10001" x="0" y="795" width="415" height="131" frameX="-3" frameY="-143" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10002" x="457" y="543" width="487" height="202" frameX="-3" frameY="-72" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10003" x="0" y="0" width="487" height="273" frameX="-3" frameY="-1" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10004" x="489" y="0" width="487" height="267" frameX="-3" frameY="-7" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10005" x="0" y="275" width="486" height="266" frameX="-3" frameY="-8" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10006" x="489" y="0" width="487" height="267" frameX="-3" frameY="-7" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10007" x="0" y="0" width="487" height="273" frameX="-3" frameY="-1" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10008" x="457" y="543" width="487" height="202" frameX="-3" frameY="-72" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10009" x="0" y="795" width="415" height="131" frameX="-3" frameY="-143" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10010" x="417" y="795" width="185" height="60" frameX="-116" frameY="-209" frameWidth="492" frameHeight="277"/>
+	<SubTexture name="Bones boi instance 10011" x="604" y="795" width="99" height="36" frameX="-145" frameY="-233" frameWidth="492" frameHeight="277"/>
+</TextureAtlas>

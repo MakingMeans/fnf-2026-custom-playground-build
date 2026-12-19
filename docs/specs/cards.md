@@ -46,8 +46,11 @@ mismo poder en pequeño— y dorso rojo con la admiración de los interruptores.
 ## Datos
 
 - Partida: `cards` (ids de color), `cardsEquipped`, `gasterItems` (`{card_slot: true}`), `overworldTutorial`.
-- `overworld_songs.json`: `defaultXP` (500), `repeatPercent` (20) y `songs.<canción>`: `xp` y `secrets` (`[{time: ms, key: ""}]`;
+- `overworld_songs.json`: `defaultXP` (500), `repeatPercent` (20) y `songs.<canción>`: `secrets` (`[{time: ms, key: ""}]`;
   con `key`, el secreto es esa llave; sin ella, la salida secreta del nodo).
+- **EXP de una canción = sus segundos** (18/12/2026, petición del usuario; `SongRewards.firstXP`): la duración medida al
+  jugarla (PlayState la apunta en `SongRewards.lengths`) o, si no, `length` de `data/freeplay.json`; `defaultXP` solo si no
+  se sabe. Repetirla da el `repeatPercent` %; la carta naranja, un 20 % más. El campo `xp` ya no se usa.
 - Qué nodo es un interruptor lo dice su imagen (`OverworldData.switchCard`: un nivel con `overworld/nodes/smw_switch`; la carta es
   su animación). No hay que tocar el JSON del mundo, y la canción que tenga puesta no se usa.
 

@@ -1,0 +1,128 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "1 instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				125.0,
+				35.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				30.0,
+				-30.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-40.0,
+				-31.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10.0,
+				120.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "PewUp instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				80.0,
+				50.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "pewdown instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-35.0,
+				-30.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "Pewleft instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-38.0,
+				112.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "PewRight instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				26.0,
+				-29.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-cupheadWF",
+	"scale": 1.7,
+	"sing_duration": 6,
+	"healthicon": "co-cupheadWF",
+	"position": [
+		-10.6,
+		385.0
+	],
+	"camera_position": [
+		0.0,
+		0.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		171,
+		22,
+		74
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		242.0,
+		261.0
+	]
+}

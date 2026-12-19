@@ -1,0 +1,177 @@
+{
+	"animations": [
+		{
+			"anim": "danceLeft",
+			"name": "EReree ee instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				24,
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12
+			],
+			"offsets": [
+				-92.67,
+				-104.0
+			]
+		},
+		{
+			"anim": "danceRight",
+			"name": "EReree ee instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23
+			],
+			"offsets": [
+				-92.67,
+				-104.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "UpUT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-63.67,
+				-106.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "RightUT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-92.67,
+				-106.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "DownUT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-91.67,
+				-108.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "LeftUT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-90.67,
+				-55.0
+			]
+		},
+		{
+			"anim": "miss",
+			"name": "Sike instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				15.33,
+				318.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "UpUT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-63.67,
+				-106.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "RightUT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-92.67,
+				-106.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "DownUT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-91.67,
+				-108.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "LeftUT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-90.67,
+				-55.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-sansbattle",
+	"scale": 1.666667,
+	"sing_duration": 6,
+	"healthicon": "co-sansbattle",
+	"position": [
+		155.1,
+		436.5
+	],
+	"camera_position": [
+		-125.0,
+		375.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		463.0,
+		520.0
+	]
+}

@@ -1,0 +1,80 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Miku estandar",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-510,
+				-7
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Miku Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-535,
+				-9
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Miku Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-506,
+				33
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Miku Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-448,
+				-76
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Miku Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-373,
+				-44
+			]
+		}
+	],
+	"image": "characters/akage/miku",
+	"scale": 1.05,
+	"sing_duration": 4,
+	"healthicon": "akage-teto",
+	"position": [
+		-523,
+		-572
+	],
+	"camera_position": [
+		0,
+		-360
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		193,
+		94,
+		108
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

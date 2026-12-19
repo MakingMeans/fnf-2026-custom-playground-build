@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-71.75,
+				-56.5
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-73.25,
+				-56.5
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-71.75,
+				-56.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-73.25,
+				-56.5
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-71.75,
+				-56.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/rainbowspatula",
+	"position": [
+		-1300.0,
+		500.0
+	],
+	"healthicon": "bikini-rd",
+	"flip_x": true,
+	"healthbar_colors": [
+		70,
+		81,
+		141
+	],
+	"camera_position": [
+		-1113.5,
+		707.0
+	],
+	"sing_duration": 5.545,
+	"scale": 2.0,
+	"vocals_file": ""
+}

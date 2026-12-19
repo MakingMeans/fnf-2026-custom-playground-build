@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="you-are_playerhotland.png">
+	<SubTexture name="hotlanddown0000" x="0" y="0" width="247" height="371" frameX="0" frameY="0" frameWidth="252" frameHeight="390"/>
+	<SubTexture name="hotlanddown0001" x="0" y="0" width="247" height="371" frameX="0" frameY="0" frameWidth="252" frameHeight="390"/>
+	<SubTexture name="hotlanddown0002" x="249" y="0" width="252" height="390" frameX="-1" frameY="-6" frameWidth="253" frameHeight="396"/>
+	<SubTexture name="hotlanddown0003" x="249" y="0" width="252" height="390" frameX="-1" frameY="-6" frameWidth="253" frameHeight="396"/>
+	<SubTexture name="hotlanddown0004" x="249" y="0" width="252" height="390" frameX="-1" frameY="-6" frameWidth="253" frameHeight="396"/>
+	<SubTexture name="hotlanddown0005" x="249" y="0" width="252" height="390" frameX="-1" frameY="-6" frameWidth="253" frameHeight="396"/>
+	<SubTexture name="hotlanddown0006" x="249" y="0" width="252" height="390" frameX="-1" frameY="-6" frameWidth="253" frameHeight="396"/>
+	<SubTexture name="hotlanddown0007" x="249" y="0" width="252" height="390" frameX="-1" frameY="-6" frameWidth="253" frameHeight="396"/>
+	<SubTexture name="hotlanddown0008" x="249" y="0" width="252" height="390" frameX="-1" frameY="-6" frameWidth="253" frameHeight="396"/>
+	<SubTexture name="hotlanddown0009" x="249" y="0" width="252" height="390" frameX="-1" frameY="-6" frameWidth="253" frameHeight="396"/>
+	<SubTexture name="hotlandidle0000" x="0" y="408" width="245" height="434" frameX="0" frameY="-6" frameWidth="245" frameHeight="440"/>
+	<SubTexture name="hotlandidle0001" x="0" y="408" width="245" height="434" frameX="0" frameY="-6" frameWidth="245" frameHeight="440"/>
+	<SubTexture name="hotlandidle0002" x="0" y="408" width="245" height="434" frameX="0" frameY="-6" frameWidth="245" frameHeight="440"/>
+	<SubTexture name="hotlandidle0003" x="0" y="408" width="245" height="434" frameX="0" frameY="-6" frameWidth="245" frameHeight="440"/>
+	<SubTexture name="hotlandidle0004" x="0" y="408" width="245" height="434" frameX="0" frameY="-6" frameWidth="245" frameHeight="440"/>
+	<SubTexture name="hotlandidle0005" x="246" y="408" width="243" height="437" frameX="-1" frameY="0" frameWidth="244" frameHeight="437"/>
+	<SubTexture name="hotlandidle0006" x="246" y="408" width="243" height="437" frameX="-1" frameY="0" frameWidth="244" frameHeight="437"/>
+	<SubTexture name="hotlandidle0007" x="246" y="408" width="243" height="437" frameX="-1" frameY="0" frameWidth="244" frameHeight="437"/>
+	<SubTexture name="hotlandidle0008" x="246" y="408" width="243" height="437" frameX="-1" frameY="0" frameWidth="244" frameHeight="437"/>
+	<SubTexture name="hotlandidle0009" x="246" y="408" width="243" height="437" frameX="-1" frameY="0" frameWidth="244" frameHeight="437"/>
+	<SubTexture name="hotlandleft0000" x="1063" y="0" width="307" height="332" frameX="0" frameY="0" frameWidth="332" frameHeight="315" rotated="true"/>
+	<SubTexture name="hotlandleft0001" x="1063" y="0" width="307" height="332" frameX="0" frameY="0" frameWidth="332" frameHeight="315" rotated="true"/>
+	<SubTexture name="hotlandleft0002" x="746" y="0" width="316" height="316" frameX="-26" frameY="-2" frameWidth="342" frameHeight="318"/>
+	<SubTexture name="hotlandleft0003" x="746" y="0" width="316" height="316" frameX="-26" frameY="-2" frameWidth="342" frameHeight="318"/>
+	<SubTexture name="hotlandleft0004" x="746" y="0" width="316" height="316" frameX="-26" frameY="-2" frameWidth="342" frameHeight="318"/>
+	<SubTexture name="hotlandleft0005" x="746" y="0" width="316" height="316" frameX="-26" frameY="-2" frameWidth="342" frameHeight="318"/>
+	<SubTexture name="hotlandleft0006" x="746" y="0" width="316" height="316" frameX="-26" frameY="-2" frameWidth="342" frameHeight="318"/>
+	<SubTexture name="hotlandleft0007" x="746" y="0" width="316" height="316" frameX="-26" frameY="-2" frameWidth="342" frameHeight="318"/>
+	<SubTexture name="hotlandleft0008" x="746" y="0" width="316" height="316" frameX="-26" frameY="-2" frameWidth="342" frameHeight="318"/>
+	<SubTexture name="hotlandleft0009" x="746" y="0" width="316" height="316" frameX="-26" frameY="-2" frameWidth="342" frameHeight="318"/>
+	<SubTexture name="hotlandright0000" x="776" y="408" width="271" height="428" frameX="-42" frameY="-5" frameWidth="313" frameHeight="448"/>
+	<SubTexture name="hotlandright0001" x="776" y="408" width="271" height="428" frameX="-42" frameY="-5" frameWidth="313" frameHeight="448"/>
+	<SubTexture name="hotlandright0002" x="1049" y="408" width="299" height="448" frameX="0" frameY="0" frameWidth="300" frameHeight="448"/>
+	<SubTexture name="hotlandright0003" x="1049" y="408" width="299" height="448" frameX="0" frameY="0" frameWidth="300" frameHeight="448"/>
+	<SubTexture name="hotlandright0004" x="1049" y="408" width="299" height="448" frameX="0" frameY="0" frameWidth="300" frameHeight="448"/>
+	<SubTexture name="hotlandright0005" x="1049" y="408" width="299" height="448" frameX="0" frameY="0" frameWidth="300" frameHeight="448"/>
+	<SubTexture name="hotlandright0006" x="1049" y="408" width="299" height="448" frameX="0" frameY="0" frameWidth="300" frameHeight="448"/>
+	<SubTexture name="hotlandright0007" x="1049" y="408" width="299" height="448" frameX="0" frameY="0" frameWidth="300" frameHeight="448"/>
+	<SubTexture name="hotlandright0008" x="1049" y="408" width="299" height="448" frameX="0" frameY="0" frameWidth="300" frameHeight="448"/>
+	<SubTexture name="hotlandright0009" x="1049" y="408" width="299" height="448" frameX="0" frameY="0" frameWidth="300" frameHeight="448"/>
+	<SubTexture name="hotlandup0000" x="490" y="408" width="284" height="376" frameX="0" frameY="0" frameWidth="284" frameHeight="406"/>
+	<SubTexture name="hotlandup0001" x="490" y="408" width="284" height="376" frameX="0" frameY="0" frameWidth="284" frameHeight="406"/>
+	<SubTexture name="hotlandup0002" x="502" y="0" width="243" height="407" frameX="-38" frameY="0" frameWidth="284" frameHeight="407"/>
+	<SubTexture name="hotlandup0003" x="502" y="0" width="243" height="407" frameX="-38" frameY="0" frameWidth="284" frameHeight="407"/>
+	<SubTexture name="hotlandup0004" x="502" y="0" width="243" height="407" frameX="-38" frameY="0" frameWidth="284" frameHeight="407"/>
+	<SubTexture name="hotlandup0005" x="502" y="0" width="243" height="407" frameX="-38" frameY="0" frameWidth="284" frameHeight="407"/>
+	<SubTexture name="hotlandup0006" x="502" y="0" width="243" height="407" frameX="-38" frameY="0" frameWidth="284" frameHeight="407"/>
+	<SubTexture name="hotlandup0007" x="502" y="0" width="243" height="407" frameX="-38" frameY="0" frameWidth="284" frameHeight="407"/>
+	<SubTexture name="hotlandup0008" x="502" y="0" width="243" height="407" frameX="-38" frameY="0" frameWidth="284" frameHeight="407"/>
+	<SubTexture name="hotlandup0009" x="502" y="0" width="243" height="407" frameX="-38" frameY="0" frameWidth="284" frameHeight="407"/>
+</TextureAtlas>

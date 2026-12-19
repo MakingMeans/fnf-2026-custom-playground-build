@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="SammyBg.png">
+	<SubTexture name="Sam instance 10000" x="1300" y="0" width="223" height="463" frameX="0" frameY="-21" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10001" x="1300" y="0" width="223" height="463" frameX="0" frameY="-21" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10002" x="1083" y="0" width="215" height="473" frameX="-4" frameY="-11" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10003" x="1083" y="0" width="215" height="473" frameX="-4" frameY="-11" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10004" x="866" y="0" width="215" height="478" frameX="-5" frameY="-6" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10005" x="866" y="0" width="215" height="478" frameX="-5" frameY="-6" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10006" x="650" y="0" width="214" height="480" frameX="-5" frameY="-4" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10007" x="650" y="0" width="214" height="480" frameX="-5" frameY="-4" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10008" x="434" y="0" width="214" height="483" frameX="-6" frameY="-1" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10009" x="434" y="0" width="214" height="483" frameX="-6" frameY="-1" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10010" x="217" y="0" width="215" height="483" frameX="-6" frameY="-1" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10011" x="217" y="0" width="215" height="483" frameX="-6" frameY="-1" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10012" x="0" y="0" width="215" height="484" frameX="-6" frameY="0" frameWidth="223" frameHeight="484"/>
+	<SubTexture name="Sam instance 10013" x="0" y="0" width="215" height="484" frameX="-6" frameY="0" frameWidth="223" frameHeight="484"/>
+</TextureAtlas>

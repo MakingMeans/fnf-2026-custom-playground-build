@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="atrocity-skeleton.png">
+	<SubTexture name="Skeleton Idle0000" x="1906" y="1017" width="321" height="458" frameX="0" frameY="-11" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0001" x="1906" y="1017" width="321" height="458" frameX="0" frameY="-11" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0002" x="1266" y="1017" width="318" height="461" frameX="-3" frameY="-8" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0003" x="1266" y="1017" width="318" height="461" frameX="-3" frameY="-8" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0004" x="630" y="1017" width="316" height="467" frameX="-5" frameY="-3" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0005" x="630" y="1017" width="316" height="467" frameX="-5" frameY="-3" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0006" x="1849" y="542" width="314" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0007" x="1849" y="542" width="314" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0008" x="2481" y="542" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0009" x="2481" y="542" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0010" x="2796" y="542" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0011" x="2796" y="542" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0012" x="2796" y="542" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton Idle0013" x="2796" y="542" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="Skeleton NOTE DOWN0000" x="2782" y="1017" width="236" height="215" frameX="0" frameY="-8" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0001" x="2782" y="1017" width="236" height="215" frameX="0" frameY="-8" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0002" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0003" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0004" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0005" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0006" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0007" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0008" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0009" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0010" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0011" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0012" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE DOWN0013" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="Skeleton NOTE LEFT0000" x="2452" y="0" width="435" height="473" frameX="0" frameY="-5" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0001" x="2452" y="0" width="435" height="473" frameX="0" frameY="-5" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0002" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0003" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0004" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0005" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0006" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0007" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0008" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0009" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0010" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0011" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0012" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE LEFT0013" x="1582" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="Skeleton NOTE Right0000" x="437" y="542" width="355" height="471" frameX="0" frameY="0" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0001" x="437" y="542" width="355" height="471" frameX="0" frameY="0" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0002" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0003" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0004" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0005" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0006" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0007" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0008" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0009" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0010" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0011" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0012" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE Right0013" x="1151" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="Skeleton NOTE UP0000" x="0" y="0" width="397" height="540" frameX="0" frameY="0" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0001" x="0" y="0" width="397" height="540" frameX="0" frameY="0" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0002" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0003" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0004" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0005" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0006" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0007" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0008" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0009" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0010" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0011" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0012" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="Skeleton NOTE UP0013" x="798" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE Idle0000" x="2229" y="1017" width="321" height="458" frameX="0" frameY="-11" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0001" x="2229" y="1017" width="321" height="458" frameX="0" frameY="-11" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0002" x="1586" y="1017" width="318" height="461" frameX="-3" frameY="-8" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0003" x="1586" y="1017" width="318" height="461" frameX="-3" frameY="-8" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0004" x="948" y="1017" width="316" height="467" frameX="-5" frameY="-3" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0005" x="948" y="1017" width="316" height="467" frameX="-5" frameY="-3" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0006" x="2165" y="542" width="314" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0007" x="2165" y="542" width="314" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0008" x="0" y="1017" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0009" x="0" y="1017" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0010" x="315" y="1017" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0011" x="315" y="1017" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0012" x="315" y="1017" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE Idle0013" x="315" y="1017" width="313" height="470" frameX="-5" frameY="0" frameWidth="322" frameHeight="470"/>
+	<SubTexture name="SkeletonE NOTE DOWN0000" x="2782" y="1017" width="236" height="215" frameX="0" frameY="-8" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0001" x="2782" y="1017" width="236" height="215" frameX="0" frameY="-8" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0002" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0003" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0004" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0005" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0006" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0007" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0008" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0009" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0010" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0011" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0012" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE DOWN0013" x="2552" y="1017" width="228" height="222" frameX="-4" frameY="-1" frameWidth="236" frameHeight="223"/>
+	<SubTexture name="SkeletonE NOTE LEFT0000" x="0" y="542" width="435" height="473" frameX="0" frameY="-5" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0001" x="0" y="542" width="435" height="473" frameX="0" frameY="-5" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0002" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0003" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0004" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0005" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0006" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0007" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0008" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0009" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0010" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0011" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0012" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE LEFT0013" x="2017" y="0" width="433" height="478" frameX="-9" frameY="0" frameWidth="442" frameHeight="478"/>
+	<SubTexture name="SkeletonE NOTE Right0000" x="794" y="542" width="355" height="471" frameX="0" frameY="0" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0001" x="794" y="542" width="355" height="471" frameX="0" frameY="0" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0002" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0003" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0004" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0005" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0006" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0007" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0008" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0009" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0010" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0011" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0012" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE Right0013" x="1500" y="542" width="347" height="470" frameX="0" frameY="-1" frameWidth="356" frameHeight="471"/>
+	<SubTexture name="SkeletonE NOTE UP0000" x="399" y="0" width="397" height="540" frameX="0" frameY="0" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0001" x="399" y="0" width="397" height="540" frameX="0" frameY="0" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0002" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0003" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0004" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0005" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0006" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0007" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0008" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0009" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0010" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0011" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0012" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+	<SubTexture name="SkeletonE NOTE UP0013" x="1190" y="0" width="390" height="533" frameX="-9" frameY="-7" frameWidth="400" frameHeight="540"/>
+</TextureAtlas>

@@ -1,0 +1,106 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "DeathBendy instance 1",
+			"fps": 25,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up instance 1",
+			"fps": 25,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				420.0,
+				90.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "FUCK YOU instance 1",
+			"fps": 25,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				90.0,
+				-111.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down instance 1",
+			"fps": 25,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-468.0,
+				-129.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left instance 1",
+			"fps": 25,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				24.0,
+				408.0
+			]
+		},
+		{
+			"anim": "ink",
+			"name": "bye bitch instance 1",
+			"fps": 25,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-144.0,
+				501.0
+			]
+		},
+		{
+			"anim": "fall",
+			"name": "Intro instance 1",
+			"fps": 25,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				3300.0,
+				-390.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bendyNightmare",
+	"scale": 3.0,
+	"sing_duration": 6,
+	"healthicon": "co-bendyNightmare",
+	"position": [
+		-555.0,
+		14.0
+	],
+	"camera_position": [
+		0.0,
+		0.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		33,
+		33,
+		33
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		708.0,
+		652.0
+	]
+}

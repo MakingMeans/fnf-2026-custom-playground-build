@@ -1,0 +1,44 @@
+{
+	"songs": [
+		[
+			"Vamp",
+			"vamp",
+			[
+				138,
+				21,
+				56
+			]
+		],
+		[
+			"Violent",
+			"vamp",
+			[
+				138,
+				21,
+				56
+			]
+		],
+		[
+			"Vivacious",
+			"vamp",
+			[
+				138,
+				21,
+				56
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "VS VAMP",
+	"weekBefore": "",
+	"weekName": "VS VAMP",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

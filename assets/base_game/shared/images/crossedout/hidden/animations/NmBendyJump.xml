@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="NmBendyJump.png">
+	<SubTexture name="Anim0000" x="1355" y="2571" width="672" height="593" frameX="-294" frameY="-989" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0001" x="729" y="2571" width="624" height="645" frameX="-329" frameY="-936" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0002" x="0" y="2571" width="727" height="653" frameX="-285" frameY="-928" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0003" x="590" y="1115" width="761" height="722" frameX="-265" frameY="-859" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0004" x="774" y="1853" width="803" height="709" frameX="-244" frameY="-872" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0005" x="1353" y="1115" width="757" height="717" frameX="-263" frameY="-864" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0006" x="0" y="1853" width="772" height="716" frameX="-264" frameY="-865" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0007" x="1132" y="0" width="814" height="917" frameX="-238" frameY="-825" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0008" x="0" y="0" width="1130" height="1113" frameX="-47" frameY="-761" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0009" x="0" y="1115" width="588" height="736" frameX="-312" frameY="-684" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0010" x="1579" y="1853" width="327" height="693" frameX="-461" frameY="0" frameWidth="1228" frameHeight="1927"/>
+	<SubTexture name="Anim0011" x="1908" y="1853" width="327" height="693" frameX="-461" frameY="0" frameWidth="1228" frameHeight="1927"/>
+</TextureAtlas>

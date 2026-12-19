@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="grassBack">
+	<!-- Created with Adobe Animate version 24.0.10.14 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="topgrass0000" x="10" y="10" width="3529" height="674" frameX="0" frameY="-2" frameWidth="3529" frameHeight="676"/>
+	<SubTexture name="topgrass0001" x="10" y="694" width="3524" height="673" frameX="-4" frameY="0" frameWidth="3529" frameHeight="676"/>
+</TextureAtlas>

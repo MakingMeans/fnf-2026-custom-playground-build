@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="hodo.png">
+	<SubTexture name="idle mi0000" x="1370" y="2862" width="455" height="645" frameX="-135" frameY="-139" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0001" x="1370" y="2862" width="455" height="645" frameX="-135" frameY="-139" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0002" x="1827" y="2862" width="455" height="645" frameX="-135" frameY="-140" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0003" x="916" y="2150" width="455" height="705" frameX="-135" frameY="-74" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0004" x="458" y="2150" width="456" height="705" frameX="-133" frameY="-74" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0005" x="1369" y="0" width="457" height="714" frameX="-133" frameY="-65" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0006" x="1828" y="0" width="456" height="714" frameX="-133" frameY="-64" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0007" x="1823" y="718" width="452" height="714" frameX="-136" frameY="-64" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0008" x="454" y="1434" width="448" height="714" frameX="-140" frameY="-64" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0009" x="913" y="718" width="453" height="714" frameX="-137" frameY="-64" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0010" x="0" y="1434" width="452" height="714" frameX="-137" frameY="-66" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0011" x="1368" y="718" width="453" height="714" frameX="-137" frameY="-66" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0012" x="457" y="718" width="454" height="714" frameX="-135" frameY="-66" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0013" x="904" y="1434" width="454" height="713" frameX="-136" frameY="-67" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0014" x="0" y="0" width="455" height="716" frameX="-135" frameY="-66" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0015" x="914" y="0" width="453" height="716" frameX="-136" frameY="-66" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0016" x="457" y="0" width="455" height="716" frameX="-135" frameY="-66" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0017" x="0" y="718" width="455" height="714" frameX="-136" frameY="-68" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0018" x="0" y="2150" width="456" height="710" frameX="-135" frameY="-69" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0019" x="1360" y="1434" width="458" height="710" frameX="-137" frameY="-69" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0020" x="1820" y="1434" width="457" height="710" frameX="-137" frameY="-69" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0021" x="0" y="2862" width="456" height="704" frameX="-141" frameY="-74" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0022" x="1373" y="2150" width="453" height="705" frameX="-145" frameY="-74" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0023" x="1828" y="2150" width="452" height="705" frameX="-147" frameY="-74" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0024" x="1828" y="2150" width="452" height="705" frameX="-147" frameY="-74" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0025" x="458" y="2862" width="453" height="704" frameX="-147" frameY="-74" frameWidth="716" frameHeight="819"/>
+	<SubTexture name="hodo mi0026" x="913" y="2862" width="455" height="700" frameX="-144" frameY="-79" frameWidth="716" frameHeight="819"/>
+</TextureAtlas>

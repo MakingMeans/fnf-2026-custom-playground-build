@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "YAidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-239.69,
+				-217.71
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "YAdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-191.63,
+				-267.39
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "YAleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				27.07,
+				-284.67
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "YAright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-313.13,
+				-416.43
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "YAup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-227.81,
+				-86.49
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/you-are/you-are_playerfinale",
+	"position": [
+		5100.0,
+		2450.0
+	],
+	"healthicon": "you-are-player",
+	"flip_x": true,
+	"healthbar_colors": [
+		0,
+		0,
+		0
+	],
+	"camera_position": [
+		4883.0,
+		2712.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.176471,
+	"vocals_file": ""
+}

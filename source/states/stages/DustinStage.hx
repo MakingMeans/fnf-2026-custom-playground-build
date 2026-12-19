@@ -186,6 +186,14 @@ class DustinStage extends CodenameStage
 	var oldTilt:Bool;
 	var perfLog:Array<String>;
 	var perfNext:Float;
+	/**
+	 * Pruebas (-test): sprites vigilados (nombre => sprite) y la escala mas alta a la que se han visto en pantalla (zoom de su
+	 * camara x escala: pixeles de pantalla de 1280x720 por pixel de su textura de ahora), por tramos de 5 s. Si el maximo de
+	 * todos los tramos en que se ve queda por debajo de 1, la textura se puede reducir a ese factor sin que cambie nada
+	 * (`dustin_perf.txt`, "escala").
+	 */
+	var zoomWatch:Map<String, FlxSprite>;
+	var zoomSeen:Map<String, Float>;
 
 	override function create()
 	{
@@ -251,6 +259,8 @@ class DustinStage extends CodenameStage
 		oldTilt = Sys.args().contains('-dustinold');
 		perfLog = #if debug states.SongTester.running ? [] : #end null; // SongTester solo existe en debug
 		perfNext = 0;
+		zoomWatch = new Map();
+		zoomSeen = new Map();
 		autoTitleCard = true;
 		strumScale = NOTES_SCALE / 0.7;
 		bopInterval = 4; // Codename: cada 4 pulsos con fuerza 1 hasta que un evento diga otra cosa
@@ -450,6 +460,46 @@ class DustinStage extends CodenameStage
 		}
 	}
 
+	/** Pruebas: apunta la escala en pantalla de los sprites vigilados (solo si se ven: visibles, alfa > 0 y dentro de la camara). */
+	function watchZoom()
+	{
+		if (perfLog == null) return;
+		// los personajes de cada momento (con su nombre) y los sprites que apunte cada escenario
+		var chars:Array<Character> = [dad, boyfriend, gf];
+		if (lineChars != null) for (c in lineChars) chars.push(c);
+		for (c in chars) if (c != null) noteZoom(c.curCharacter, c);
+		for (name => spr in zoomWatch) noteZoom(name, spr);
+	}
+
+	/** Pruebas: noteZoom con el nombre del sprite (personaje o vigilado); para los que se dibujan en otra camara a mano. */
+	function noteZoomOf(spr:FlxSprite)
+	{
+		if (perfLog == null) return;
+		if (Std.isOfType(spr, Character))
+		{
+			var c:Character = cast spr;
+			noteZoom(c.curCharacter, spr);
+			return;
+		}
+		for (name => s in zoomWatch) if (s == spr)
+		{
+			noteZoom(name, spr);
+			return;
+		}
+	}
+
+	function noteZoom(name:String, spr:FlxSprite)
+	{
+		if (spr == null || !spr.visible || spr.alpha <= 0.001 || !spr.alive) return;
+		for (cam in spr.cameras)
+		{
+			if (cam == null || !cam.visible || cam.alpha <= 0 || !spr.isOnScreen(cam)) continue;
+			var z:Float = cam.zoom * Math.max(Math.abs(spr.scale.x), Math.abs(spr.scale.y));
+			var prev:Null<Float> = zoomSeen.get(name);
+			if (prev == null || z > prev) zoomSeen.set(name, z);
+		}
+	}
+
 	/**
 	 * Probador (SongTester): cada 5 s de cancion apunta en dustin_perf.txt las llamadas de dibujo, las pasadas de shader
 	 * de camara y los megapixeles que mueven (tamano de la textura de filtros x numero de filtros, camaras visibles).
@@ -472,7 +522,11 @@ class DustinStage extends CodenameStage
 			pixels += bitmap.width * bitmap.height * n;
 			sizes.push('${bitmap.width}x${bitmap.height}*$n');
 		}
-		perfLog.push('${Math.round(Conductor.songPosition / 100) / 10}s dibujos=${FlxDrawBaseItem.drawCalls} pasadas=$passes Mpx=${Math.round(pixels / 10000) / 100} [${sizes.join(' ')}]');
+		var seen:Array<String> = [for (name => z in zoomSeen) '$name=${Math.round(z * 1000) / 1000}'];
+		seen.sort(Reflect.compare);
+		perfLog.push('${Math.round(Conductor.songPosition / 100) / 10}s dibujos=${FlxDrawBaseItem.drawCalls} pasadas=$passes Mpx=${Math.round(pixels / 10000) / 100} [${sizes.join(' ')}]'
+			+ (seen.length > 0 ? ' escala ' + seen.join(' ') : ''));
+		zoomSeen.clear(); // la escala de cada tramo de 5 s
 		try sys.io.File.saveContent('dustin_perf.txt', perfLog.join('\n')) catch (e:Dynamic) {}
 	}
 
@@ -781,6 +835,22 @@ class DustinStage extends CodenameStage
 		spr.scale.set(Math.max(0.0001, w / spr.frameWidth / z), Math.max(0.0001, h / spr.frameHeight / z));
 		spr.updateHitbox();
 		spr.setPosition(cx + (x - cx) / z, cy + (y - cy) / z);
+	}
+
+	/**
+	 * makeSolid con zoomFactor 0 de los scripts del mod: un velo de un color que tapa la pantalla entera con cualquier zoom de
+	 * su camara (un pixel escalado: sin textura de pantalla).
+	 */
+	function screenVeil(color:FlxColor, cam:FlxCamera):FlxSprite
+	{
+		var spr:DustinZoomSprite = new DustinZoomSprite();
+		spr.zoomFactor = 0;
+		spr.makeGraphic(1, 1, color);
+		spr.scale.set(FlxG.width, FlxG.height);
+		spr.updateHitbox();
+		spr.scrollFactor.set();
+		spr.cameras = [cam];
+		return spr;
 	}
 
 	function solid():FlxSprite
@@ -1231,6 +1301,7 @@ class DustinStage extends CodenameStage
 		updateScreenFx();
 		updateTypeConfirms();
 		applyActiveFilters();
+		watchZoom();
 		logPerf();
 		if (hud != null) hud.update(elapsed);
 		if (hud != null && hud.iconGroup != null)
@@ -1883,6 +1954,9 @@ class DustinGameOver extends GameOverCustom
 			if (sub.isEnding) return;
 			if (info.music != null) FlxG.sound.playMusic(Paths.music(info.music), 0.8);
 			if (soul != null) FlxG.sound.play(Paths.sound('dustin/end_break'), 0.8);
+			// su gameOverUndertale.hx: en Kinemorto, 1 de cada 10 veces suena tambien "umano"
+			if (soul != null && Paths.formatToSongPath(PlayState.SONG.song) == 'kinemorto' && FlxG.random.float() < 0.1)
+				FlxG.sound.play(Paths.sound('dustin/umano'), 0.8);
 			if (bloom != null && glitch != null)
 				cam.filters = [new openfl.filters.ShaderFilter(bloom), new openfl.filters.ShaderFilter(glitch)];
 			if (soul != null)

@@ -1,0 +1,343 @@
+{
+	"directory": "",
+	"defaultZoom": 0.6,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": false,
+	"boyfriend": [
+		1800,
+		1050
+	],
+	"opponent": [
+		780,
+		1035
+	],
+	"girlfriend": [
+		1220,
+		990
+	],
+	"camera_boyfriend": [
+		-200,
+		-150
+	],
+	"camera_opponent": [
+		150,
+		-100
+	],
+	"camera_girlfriend": [
+		0,
+		-100
+	],
+	"camera_speed": 1,
+	"vslice": {
+		"props": [
+			{
+				"name": "sky",
+				"x": -700,
+				"y": -400,
+				"zIndex": 1,
+				"scroll": [
+					0.3,
+					0.3
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/skyErect"
+			},
+			{
+				"name": "city3",
+				"x": -1230,
+				"y": -50,
+				"zIndex": 25,
+				"scroll": [
+					0.64,
+					0.64
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/city3"
+			},
+			{
+				"name": "city3windows",
+				"x": -1230,
+				"y": -50,
+				"zIndex": 26,
+				"scroll": [
+					0.64,
+					0.64
+				],
+				"alpha": 0.5,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/city3windows"
+			},
+			{
+				"name": "city2",
+				"x": -1100,
+				"y": 200,
+				"zIndex": 27,
+				"scroll": [
+					0.67,
+					0.67
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/city2"
+			},
+			{
+				"name": "city2windows",
+				"x": -1100,
+				"y": 200,
+				"zIndex": 28,
+				"scroll": [
+					0.67,
+					0.67
+				],
+				"alpha": 0.5,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/city2windows"
+			},
+			{
+				"name": "city1",
+				"x": -1200,
+				"y": 140,
+				"zIndex": 29,
+				"scroll": [
+					0.7,
+					0.7
+				],
+				"alpha": 0.5,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/city1"
+			},
+			{
+				"name": "city1windows",
+				"x": -1200,
+				"y": 140,
+				"zIndex": 30,
+				"scroll": [
+					0.7,
+					0.7
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/city1windows"
+			},
+			{
+				"name": "bridge",
+				"x": -1100,
+				"y": 30,
+				"zIndex": 35,
+				"scroll": [
+					0.8,
+					0.8
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/bridgeErect"
+			},
+			{
+				"name": "bg",
+				"x": -1000,
+				"y": -500,
+				"zIndex": 40,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/alleyErect"
+			},
+			{
+				"name": "floorLight",
+				"x": 273,
+				"y": 937,
+				"zIndex": 45,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/floorLight"
+			},
+			{
+				"name": "bottle",
+				"x": 976,
+				"y": 954,
+				"zIndex": 80,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/bottle"
+			},
+			{
+				"name": "fastCar",
+				"x": -3000,
+				"y": 1800,
+				"zIndex": 90,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 0.5,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1.5,
+					1.5
+				],
+				"image": "whitty/erect/carNyooom"
+			},
+			{
+				"name": "lampLight",
+				"x": 377,
+				"y": 20,
+				"zIndex": 100,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "whitty/erect/lampLight"
+			}
+		],
+		"overlays": [
+			{
+				"name": "overlay",
+				"image": "whitty/erect/overlayErect",
+				"x": -1400,
+				"y": -700,
+				"w": 4831,
+				"h": 2960,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1
+			}
+		],
+		"zIndex": {
+			"bf": 60,
+			"dad": 70,
+			"gf": 50
+		},
+		"scroll": {}
+	}
+}

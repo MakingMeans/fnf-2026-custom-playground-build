@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "sans",
+			"name": "sans",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-583.09,
+				-491.97
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/sanschrashout",
+	"position": [
+		-1250.0,
+		-200.0
+	],
+	"healthicon": "bikini-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		254,
+		253,
+		255
+	],
+	"camera_position": [
+		-741.5,
+		801.0
+	],
+	"sing_duration": 5.545,
+	"scale": 2.222222,
+	"vocals_file": ""
+}

@@ -46,14 +46,14 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets', 'shared', 'overworlds', 'world1.json')
 IMAGES = os.path.join(ROOT, 'assets', 'shared', 'images')
 OWN_DIR = os.path.join(IMAGES, 'overworld', 'world1')
 SHEET = os.path.join(ROOT, 'art', 'overworld_source', 'smw_overworld_tiles.png')
-MM_WARPZONE = MODS + '/mamami/assets/images/warpzone/1'
+MM_WARPZONE = mod_dir('mamami') + '/assets/images/warpzone/1'
 MM_FISH = MM_WARPZONE + '/bg2'
 MM_GB = os.path.join(os.path.dirname(MM_WARPZONE), '4')  # el nivel corrupto de Game Boy del mundo 4
 MM_ISLAND = MM_WARPZONE + '/bg1.png'
@@ -469,7 +469,7 @@ def copy_fish():
 
 
 # Sonidos y musica del mapa de Mario's Madness (los usa OverworldState en todos los mundos)
-MM_ASSETS = MODS + '/mamami/assets'
+MM_ASSETS = mod_dir('mamami') + '/assets'
 MM_AUDIO = [
     ('sounds/owCuts/wz_move.ogg', 'sounds/overworld/move.ogg'),          # BF llega a un nodo
     ('sounds/owCuts/smw_boom.ogg', 'sounds/overworld/unlock.ogg'),       # se abre un camino

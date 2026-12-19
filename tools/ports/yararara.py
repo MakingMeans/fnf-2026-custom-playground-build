@@ -1,7 +1,7 @@
 """Importa la cancion "yararara" del mod YARARARA (teto1, motor Qsych / Psych 1.0.4) a este juego.
 
 Uso:  python tools/ports/yararara.py [carpeta del mod]
-      (por defecto <MODS>/teto1/mods/YARARARA)
+      (por defecto <MODS>/qsych-teto-pack (antes teto1)/mods/YARARARA)
 
 Todo va directo a las carpetas del juego (nada en mods/):
   assets/base_game/shared/data/yararara/    chart (yararara-hard.json) y scripts de la cancion
@@ -32,10 +32,10 @@ import re
 import shutil
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = sys.argv[1] if len(sys.argv) > 1 else MODS + '/teto1/mods/YARARARA'
+SRC = sys.argv[1] if len(sys.argv) > 1 else mod_dir('teto1') + '/mods/YARARARA'
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 SONGS = os.path.join(ROOT, 'assets', 'base_game', 'songs')
 VIDEOS = os.path.join(ROOT, 'assets', 'videos')

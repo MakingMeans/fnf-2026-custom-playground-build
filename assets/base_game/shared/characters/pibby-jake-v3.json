@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 16,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-114,
+				-48
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left",
+			"fps": 19,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				57,
+				3
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 19,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-95,
+				-131
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up",
+			"fps": 19,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				14,
+				316
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right",
+			"fps": 19,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-75,
+				40
+			]
+		}
+	],
+	"image": "characters/pibby/pibby-jake",
+	"scale": 2,
+	"sing_duration": 9999,
+	"healthicon": "pibby-finn",
+	"position": [
+		0,
+		0
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		255,
+		217,
+		67
+	],
+	"vocals_file": ""
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="DodgeAnims.png">
+	<SubTexture name="Dodge instance 10000" x="413" y="0" width="375" height="389" frameX="-33" frameY="-24" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10001" x="377" y="414" width="420" height="372" frameX="-32" frameY="-64" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10002" x="0" y="2248" width="435" height="330" frameX="-56" frameY="-124" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10003" x="0" y="1895" width="406" height="351" frameX="-54" frameY="-88" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10004" x="0" y="1538" width="407" height="355" frameX="-52" frameY="-84" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10005" x="422" y="805" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10006" x="0" y="1179" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10007" x="0" y="1179" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10008" x="0" y="1179" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10009" x="0" y="1179" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10010" x="0" y="1179" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10011" x="0" y="1179" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10012" x="0" y="1179" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10013" x="0" y="1179" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10014" x="0" y="1179" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10015" x="409" y="1179" width="407" height="357" frameX="-52" frameY="-82" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10016" x="409" y="1538" width="416" height="353" frameX="-54" frameY="-86" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10017" x="408" y="1895" width="432" height="341" frameX="-56" frameY="-113" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10018" x="0" y="805" width="420" height="372" frameX="-32" frameY="-64" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10019" x="0" y="414" width="375" height="389" frameX="-33" frameY="-24" frameWidth="491" frameHeight="454"/>
+	<SubTexture name="Dodge instance 10020" x="0" y="0" width="411" height="412" frameX="0" frameY="0" frameWidth="491" frameHeight="454"/>
+</TextureAtlas>

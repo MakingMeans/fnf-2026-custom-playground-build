@@ -1,0 +1,112 @@
+{
+	"animations": [
+		{
+			"anim": "die",
+			"name": "shoot",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				205.38,
+				-42.25
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-129.62,
+				-134.25
+			]
+		},
+		{
+			"anim": "laugh",
+			"name": "laugh",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-134.62,
+				-110.25
+			]
+		},
+		{
+			"anim": "prettygood",
+			"name": "prettygood",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-122.62,
+				-139.25
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				356.38,
+				202.75
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-33.62,
+				-157.25
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				225.38,
+				270.75
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				260.38,
+				285.75
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/the-uprising/the_uprising_tankman",
+	"position": [
+		80.0,
+		0.0
+	],
+	"healthicon": "the-uprising-tankman",
+	"flip_x": false,
+	"healthbar_colors": [
+		242,
+		139,
+		60
+	],
+	"camera_position": [
+		778.0,
+		171.5
+	],
+	"sing_duration": 6.364,
+	"scale": 1.25,
+	"vocals_file": ""
+}

@@ -17,12 +17,12 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, 'assets', 'shared', 'images', 'overworld', 'props')
 SHEET = os.path.join(ROOT, 'art', 'overworld_source', 'smw_overworld_tiles.png')
-MM = MODS + '/mamami/assets/images/warpzone'
+MM = mod_dir('mamami') + '/assets/images/warpzone'
 
 ORANGE = (255, 178, 127)  # fondo de la hoja de SMW (y de sus lineas de rejilla)
 ATLAS_W = 512

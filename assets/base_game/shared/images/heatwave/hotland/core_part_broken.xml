@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="core_part_broken.png">
+	<SubTexture name="machine part0000" x="1" y="1" width="2014" height="1517" frameX="-10" frameY="-9" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0001" x="1" y="1" width="2014" height="1517" frameX="-10" frameY="-9" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0002" x="1" y="1" width="2014" height="1517" frameX="-10" frameY="-9" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0003" x="1" y="1" width="2014" height="1517" frameX="-10" frameY="-9" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0004" x="1" y="1521" width="2014" height="1516" frameX="-10" frameY="-10" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0005" x="1" y="1521" width="2014" height="1516" frameX="-10" frameY="-10" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0006" x="1" y="1521" width="2014" height="1516" frameX="-10" frameY="-10" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0007" x="1" y="1521" width="2014" height="1516" frameX="-10" frameY="-10" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0008" x="1" y="3040" width="2014" height="1516" frameX="-10" frameY="-10" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0009" x="1" y="3040" width="2014" height="1516" frameX="-10" frameY="-10" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0010" x="1" y="3040" width="2014" height="1516" frameX="-10" frameY="-10" frameWidth="2024" frameHeight="1643"/>
+	<SubTexture name="machine part0011" x="1" y="3040" width="2014" height="1516" frameX="-10" frameY="-10" frameWidth="2024" frameHeight="1643"/>
+</TextureAtlas>

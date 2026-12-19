@@ -1,0 +1,134 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-153.62,
+				-86.37
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-153.62,
+				-91.62
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "dmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-153.62,
+				-91.62
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "right0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-153.62,
+				-86.37
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "rmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-153.62,
+				-86.37
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "left0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-153.62,
+				-86.37
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "lmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-153.62,
+				-86.37
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-153.62,
+				-86.37
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "umiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-153.62,
+				-86.37
+			]
+		},
+		{
+			"anim": "what",
+			"name": "peroné",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-153.62,
+				-86.37
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/the-uprising/the_uprising_bf_uprising",
+	"position": [
+		-640.0,
+		-75.0
+	],
+	"healthicon": "the-uprising-bf",
+	"flip_x": false,
+	"healthbar_colors": [
+		242,
+		143,
+		62
+	],
+	"camera_position": [
+		-130.0,
+		285.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.25,
+	"vocals_file": ""
+}

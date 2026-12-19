@@ -1,0 +1,108 @@
+{
+	"directory": "",
+	"defaultZoom": 0.6,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": false,
+	"boyfriend": [
+		1100,
+		700
+	],
+	"opponent": [
+		-360,
+		600
+	],
+	"girlfriend": [
+		760,
+		640
+	],
+	"camera_boyfriend": [
+		0,
+		0
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"camera_speed": 1,
+	"entity": {
+		"layers": [
+			{
+				"name": "sky",
+				"image": "entity/BG_Sol_1",
+				"x": -1000,
+				"y": -425,
+				"scroll": 0.4,
+				"hq": false,
+				"dx": 0.0,
+				"dy": 0.0,
+				"w": 3840,
+				"h": 2160
+			},
+			{
+				"name": "bgCity",
+				"image": "entity/BG_Sol_2",
+				"x": -1000,
+				"y": -425,
+				"scroll": 0.7,
+				"hq": true,
+				"dx": 0.0,
+				"dy": 124.0,
+				"w": 3840,
+				"h": 2036
+			},
+			{
+				"name": "ground",
+				"image": "entity/BG_Sol_3",
+				"x": -1000,
+				"y": -425,
+				"scroll": 1,
+				"hq": false,
+				"dx": 0.0,
+				"dy": 0.0,
+				"w": 3840,
+				"h": 2160
+			},
+			{
+				"name": "limo",
+				"image": "entity/BG_Sol_Limo",
+				"x": 0,
+				"y": 300,
+				"scroll": 1,
+				"hq": false,
+				"dx": 702.6,
+				"dy": 371.7,
+				"w": 1841.3999999999999,
+				"h": 818.4
+			},
+			{
+				"name": "agoti",
+				"image": "entity/Agoti_Beat_Glow",
+				"x": 1190,
+				"y": 330,
+				"scroll": 1,
+				"hq": true,
+				"anim": "Agoti beat",
+				"scale": 1.5873015873015874,
+				"dx": 135.86625,
+				"dy": 153.05275
+			},
+			{
+				"name": "aldryx",
+				"image": "entity/Aldryx_Beat_Glow",
+				"x": 1740,
+				"y": 270,
+				"scroll": 1,
+				"hq": true,
+				"anim": "Aldryx_Bop",
+				"scale": 1.5873015873015874,
+				"dx": 115.89275,
+				"dy": 279.86125000000004
+			}
+		]
+	}
+}

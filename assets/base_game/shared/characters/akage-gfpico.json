@@ -1,0 +1,69 @@
+{
+	"animations": [
+		{
+			"anim": "gf",
+			"name": "GF",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-109,
+				59
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-131,
+				73
+			]
+		},
+		{
+			"anim": "pico",
+			"name": "Pico",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-130,
+				-2
+			]
+		},
+		{
+			"anim": "bf",
+			"name": "BF",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-92,
+				64
+			]
+		}
+	],
+	"image": "characters/akage/gfpico",
+	"scale": 1.8,
+	"sing_duration": 4,
+	"healthicon": "bf",
+	"position": [
+		220,
+		-373
+	],
+	"camera_position": [
+		0,
+		-461
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		238,
+		220,
+		219
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true
+}

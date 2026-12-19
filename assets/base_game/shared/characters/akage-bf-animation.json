@@ -1,0 +1,47 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-68,
+				241
+			]
+		},
+		{
+			"anim": "animation",
+			"name": "animation",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-66,
+				241
+			]
+		}
+	],
+	"image": "characters/akage/bf-animation",
+	"scale": 1.8,
+	"sing_duration": 4,
+	"healthicon": "bf",
+	"position": [
+		256,
+		-212
+	],
+	"camera_position": [
+		0,
+		-336
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		238,
+		220,
+		219
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true
+}

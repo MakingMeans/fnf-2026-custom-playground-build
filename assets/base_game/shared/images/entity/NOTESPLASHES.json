@@ -1,0 +1,64 @@
+{
+	"animations": {
+		"purple": {
+			"name": "purple",
+			"noteData": 0,
+			"prefix": "Note_Impact_Purple",
+			"indices": [],
+			"offsets": [
+				-2.9,
+				-30.5
+			],
+			"fps": [
+				22,
+				26
+			]
+		},
+		"blue": {
+			"name": "blue",
+			"noteData": 1,
+			"prefix": "Note_Impact_Blue",
+			"indices": [],
+			"offsets": [
+				-11.4,
+				-32.5
+			],
+			"fps": [
+				22,
+				26
+			]
+		},
+		"green": {
+			"name": "green",
+			"noteData": 2,
+			"prefix": "Note_Impact_Green",
+			"indices": [],
+			"offsets": [
+				-6.4,
+				-21.0
+			],
+			"fps": [
+				22,
+				26
+			]
+		},
+		"red": {
+			"name": "red",
+			"noteData": 3,
+			"prefix": "Note_Impact_Red",
+			"indices": [],
+			"offsets": [
+				-2.9,
+				-30.0
+			],
+			"fps": [
+				22,
+				26
+			]
+		}
+	},
+	"scale": 1,
+	"allowRGB": false,
+	"allowPixel": false,
+	"rgb": null
+}

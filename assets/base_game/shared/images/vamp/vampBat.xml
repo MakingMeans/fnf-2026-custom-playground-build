@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="vampBat.png">
+	<!-- Created with Adobe Animate version 24.0.10.14 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="bat0000" x="10" y="10" width="124" height="116" frameX="-10" frameY="-100" frameWidth="180" frameHeight="216"/>
+	<SubTexture name="bat0001" x="10" y="10" width="124" height="116" frameX="-10" frameY="-100" frameWidth="180" frameHeight="216"/>
+	<SubTexture name="bat0002" x="144" y="10" width="106" height="113" frameX="-10" frameY="-89" frameWidth="180" frameHeight="216"/>
+	<SubTexture name="bat0003" x="144" y="10" width="106" height="113" frameX="-10" frameY="-89" frameWidth="180" frameHeight="216"/>
+	<SubTexture name="bat0004" x="260" y="10" width="143" height="144" frameX="0" frameY="0" frameWidth="180" frameHeight="216"/>
+	<SubTexture name="bat0005" x="260" y="10" width="143" height="144" frameX="0" frameY="0" frameWidth="180" frameHeight="216"/>
+	<SubTexture name="bat0006" x="10" y="164" width="152" height="113" frameX="-8" frameY="-17" frameWidth="180" frameHeight="216"/>
+	<SubTexture name="bat0007" x="10" y="164" width="152" height="113" frameX="-8" frameY="-17" frameWidth="180" frameHeight="216"/>
+	<SubTexture name="bat0008" x="172" y="164" width="169" height="76" frameX="-11" frameY="-65" frameWidth="180" frameHeight="216"/>
+	<SubTexture name="bat0009" x="172" y="164" width="169" height="76" frameX="-11" frameY="-65" frameWidth="180" frameHeight="216"/>
+</TextureAtlas>

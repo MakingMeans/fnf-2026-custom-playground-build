@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="co-sansbattle.png">
+	<SubTexture name="DownUT instance 10000" x="2178" y="1635" width="277" height="292" frameX="0" frameY="-20" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10001" x="2178" y="1635" width="277" height="292" frameX="0" frameY="-20" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10002" x="265" y="1635" width="265" height="308" frameX="-5" frameY="-4" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10003" x="265" y="1635" width="265" height="308" frameX="-5" frameY="-4" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10004" x="2883" y="1321" width="264" height="310" frameX="-5" frameY="-2" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10005" x="2883" y="1321" width="264" height="310" frameX="-5" frameY="-2" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10006" x="790" y="1321" width="258" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10007" x="790" y="1321" width="258" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10008" x="1050" y="1321" width="257" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10009" x="1050" y="1321" width="257" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10010" x="1625" y="1635" width="277" height="301" frameX="0" frameY="-11" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10011" x="1625" y="1635" width="277" height="301" frameX="0" frameY="-11" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10012" x="0" y="1321" width="263" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10013" x="0" y="1321" width="263" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10014" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10015" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10016" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10017" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10018" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10019" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10020" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10021" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10022" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10023" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="DownUT instance 10024" x="265" y="1321" width="262" height="312" frameX="-5" frameY="0" frameWidth="278" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10000" x="2603" y="1007" width="264" height="312" frameX="-5" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="EReree ee instance 10001" x="2603" y="1007" width="264" height="312" frameX="-5" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="EReree ee instance 10002" x="1820" y="1321" width="264" height="311" frameX="-5" frameY="-1" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10003" x="1820" y="1321" width="264" height="311" frameX="-5" frameY="-1" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10004" x="0" y="1635" width="263" height="310" frameX="-3" frameY="-2" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10005" x="0" y="1635" width="263" height="310" frameX="-3" frameY="-2" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10006" x="1082" y="1635" width="264" height="307" frameX="0" frameY="-5" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10007" x="1082" y="1635" width="264" height="307" frameX="0" frameY="-5" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10008" x="0" y="1635" width="263" height="310" frameX="-3" frameY="-2" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10009" x="0" y="1635" width="263" height="310" frameX="-3" frameY="-2" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10010" x="1820" y="1321" width="264" height="311" frameX="-5" frameY="-1" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10011" x="1820" y="1321" width="264" height="311" frameX="-5" frameY="-1" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10012" x="2603" y="1007" width="264" height="312" frameX="-5" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="EReree ee instance 10013" x="2603" y="1007" width="264" height="312" frameX="-5" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="EReree ee instance 10014" x="2086" y="1321" width="263" height="311" frameX="-7" frameY="-1" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10015" x="2086" y="1321" width="263" height="311" frameX="-7" frameY="-1" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10016" x="3149" y="1321" width="264" height="310" frameX="-8" frameY="-2" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10017" x="3149" y="1321" width="264" height="310" frameX="-8" frameY="-2" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10018" x="814" y="1635" width="266" height="307" frameX="-10" frameY="-5" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10019" x="814" y="1635" width="266" height="307" frameX="-10" frameY="-5" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10020" x="3149" y="1321" width="264" height="310" frameX="-8" frameY="-2" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10021" x="3149" y="1321" width="264" height="310" frameX="-8" frameY="-2" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10022" x="2351" y="1321" width="263" height="311" frameX="-7" frameY="-1" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="EReree ee instance 10023" x="2351" y="1321" width="263" height="311" frameX="-7" frameY="-1" frameWidth="276" frameHeight="312"/>
+	<SubTexture name="LeftUT instance 10000" x="2678" y="0" width="284" height="313" frameX="0" frameY="-1" frameWidth="308" frameHeight="314"/>
+	<SubTexture name="LeftUT instance 10001" x="2964" y="0" width="260" height="313" frameX="-26" frameY="-1" frameWidth="308" frameHeight="314"/>
+	<SubTexture name="LeftUT instance 10002" x="2964" y="0" width="260" height="313" frameX="-26" frameY="-1" frameWidth="308" frameHeight="314"/>
+	<SubTexture name="LeftUT instance 10003" x="0" y="378" width="253" height="313" frameX="-32" frameY="0" frameWidth="308" frameHeight="313"/>
+	<SubTexture name="LeftUT instance 10004" x="0" y="378" width="253" height="313" frameX="-32" frameY="0" frameWidth="308" frameHeight="313"/>
+	<SubTexture name="LeftUT instance 10005" x="1567" y="1321" width="251" height="312" frameX="-35" frameY="-1" frameWidth="308" frameHeight="313"/>
+	<SubTexture name="LeftUT instance 10006" x="1567" y="1321" width="251" height="312" frameX="-35" frameY="-1" frameWidth="308" frameHeight="313"/>
+	<SubTexture name="LeftUT instance 10007" x="1348" y="1635" width="275" height="306" frameX="-33" frameY="-7" frameWidth="308" frameHeight="313"/>
+	<SubTexture name="LeftUT instance 10008" x="1348" y="1635" width="275" height="306" frameX="-33" frameY="-7" frameWidth="308" frameHeight="313"/>
+	<SubTexture name="LeftUT instance 10009" x="2616" y="1321" width="265" height="310" frameX="-36" frameY="-4" frameWidth="308" frameHeight="314"/>
+	<SubTexture name="LeftUT instance 10010" x="2616" y="1321" width="265" height="310" frameX="-36" frameY="-4" frameWidth="308" frameHeight="314"/>
+	<SubTexture name="LeftUT instance 10011" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="LeftUT instance 10012" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="LeftUT instance 10013" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="LeftUT instance 10014" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="LeftUT instance 10015" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="LeftUT instance 10016" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="LeftUT instance 10017" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="LeftUT instance 10018" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="LeftUT instance 10019" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="LeftUT instance 10020" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="LeftUT instance 10021" x="2603" y="1007" width="264" height="312" frameX="-37" frameY="-1" frameWidth="301" frameHeight="329"/>
+	<SubTexture name="RightUT instance 10000" x="2041" y="1007" width="290" height="312" frameX="-14" frameY="0" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10001" x="2333" y="1007" width="268" height="312" frameX="-19" frameY="0" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10002" x="2333" y="1007" width="268" height="312" frameX="-19" frameY="0" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10003" x="2869" y="1007" width="264" height="312" frameX="-11" frameY="0" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10004" x="2869" y="1007" width="264" height="312" frameX="-11" frameY="0" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10005" x="529" y="1321" width="259" height="312" frameX="-7" frameY="0" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10006" x="529" y="1321" width="259" height="312" frameX="-7" frameY="0" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10007" x="1309" y="1321" width="256" height="312" frameX="-6" frameY="0" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10008" x="1309" y="1321" width="256" height="312" frameX="-6" frameY="0" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10009" x="532" y="1635" width="280" height="307" frameX="0" frameY="-4" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10010" x="532" y="1635" width="280" height="307" frameX="0" frameY="-4" frameWidth="305" frameHeight="312"/>
+	<SubTexture name="RightUT instance 10011" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="RightUT instance 10012" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="RightUT instance 10013" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="RightUT instance 10014" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="RightUT instance 10015" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="RightUT instance 10016" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="RightUT instance 10017" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="RightUT instance 10018" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="RightUT instance 10019" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="RightUT instance 10020" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="0" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="Sike instance 10000" x="0" y="0" width="385" height="376" frameX="-165" frameY="0" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10001" x="894" y="0" width="333" height="343" frameX="-160" frameY="-34" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10002" x="1466" y="0" width="441" height="325" frameX="-109" frameY="-52" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10003" x="948" y="1007" width="439" height="312" frameX="-72" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10004" x="387" y="0" width="505" height="367" frameX="-45" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10005" x="480" y="1007" width="466" height="312" frameX="-26" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10006" x="0" y="1007" width="478" height="312" frameX="-14" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10007" x="2961" y="693" width="486" height="312" frameX="-7" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10008" x="2470" y="693" width="489" height="312" frameX="-3" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10009" x="0" y="693" width="492" height="312" frameX="-1" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10010" x="494" y="693" width="492" height="312" frameX="-1" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10011" x="988" y="693" width="492" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10012" x="255" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10013" x="750" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10014" x="1245" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10015" x="1482" y="693" width="492" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10016" x="1740" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10017" x="1976" y="693" width="492" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10018" x="2235" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10019" x="2730" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10020" x="2730" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10021" x="2730" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10022" x="2730" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10023" x="2730" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10024" x="2730" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10025" x="2730" y="378" width="493" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10026" x="1389" y="1007" width="324" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10027" x="1389" y="1007" width="324" height="312" frameX="0" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10028" x="1715" y="1007" width="324" height="312" frameX="-2" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10029" x="1715" y="1007" width="324" height="312" frameX="-7" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10030" x="1715" y="1007" width="324" height="312" frameX="-14" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10031" x="1715" y="1007" width="324" height="312" frameX="-25" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10032" x="1715" y="1007" width="324" height="312" frameX="-40" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10033" x="1715" y="1007" width="324" height="312" frameX="-57" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10034" x="1715" y="1007" width="324" height="312" frameX="-77" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10035" x="1715" y="1007" width="324" height="312" frameX="-101" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10036" x="1715" y="1007" width="324" height="312" frameX="-127" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10037" x="1715" y="1007" width="324" height="312" frameX="-157" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10038" x="1715" y="1007" width="324" height="312" frameX="-190" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10039" x="1715" y="1007" width="324" height="312" frameX="-226" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10040" x="1715" y="1007" width="324" height="312" frameX="-226" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10041" x="1715" y="1007" width="324" height="312" frameX="-226" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10042" x="1715" y="1007" width="324" height="312" frameX="-226" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10043" x="1715" y="1007" width="324" height="312" frameX="-226" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="Sike instance 10044" x="1715" y="1007" width="324" height="312" frameX="-226" frameY="-64" frameWidth="550" frameHeight="431"/>
+	<SubTexture name="UpUT instance 10000" x="1229" y="0" width="235" height="330" frameX="-14" frameY="0" frameWidth="272" frameHeight="330"/>
+	<SubTexture name="UpUT instance 10001" x="1909" y="0" width="255" height="314" frameX="-4" frameY="-16" frameWidth="272" frameHeight="330"/>
+	<SubTexture name="UpUT instance 10002" x="1909" y="0" width="255" height="314" frameX="-4" frameY="-16" frameWidth="272" frameHeight="330"/>
+	<SubTexture name="UpUT instance 10003" x="2166" y="0" width="255" height="314" frameX="-4" frameY="-16" frameWidth="272" frameHeight="330"/>
+	<SubTexture name="UpUT instance 10004" x="2166" y="0" width="255" height="314" frameX="-4" frameY="-16" frameWidth="272" frameHeight="330"/>
+	<SubTexture name="UpUT instance 10005" x="2423" y="0" width="253" height="314" frameX="-4" frameY="-16" frameWidth="272" frameHeight="330"/>
+	<SubTexture name="UpUT instance 10006" x="2423" y="0" width="253" height="314" frameX="-4" frameY="-16" frameWidth="272" frameHeight="330"/>
+	<SubTexture name="UpUT instance 10007" x="1904" y="1635" width="272" height="300" frameX="0" frameY="-28" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10008" x="1904" y="1635" width="272" height="300" frameX="0" frameY="-28" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10009" x="3135" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10010" x="3135" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10011" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10012" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10013" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10014" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10015" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10016" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10017" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10018" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10019" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10020" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10021" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10022" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10023" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10024" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10025" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10026" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+	<SubTexture name="UpUT instance 10027" x="2603" y="1007" width="264" height="312" frameX="-4" frameY="-17" frameWidth="272" frameHeight="329"/>
+</TextureAtlas>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="pibby-badfinn.png">
+	<SubTexture name="finn atack0000" x="2704" y="0" width="443" height="331" frameX="-7" frameY="-36" frameWidth="450" frameHeight="367"/>
+	<SubTexture name="finn atack0001" x="1594" y="0" width="441" height="365" frameX="-3" frameY="-2" frameWidth="450" frameHeight="367"/>
+	<SubTexture name="finn atack0002" x="1186" y="0" width="406" height="367" frameX="0" frameY="0" frameWidth="450" frameHeight="367"/>
+	<SubTexture name="finn atack0003" x="2372" y="0" width="330" height="346" frameX="-2" frameY="-21" frameWidth="450" frameHeight="367"/>
+	<SubTexture name="finn atack0004" x="2037" y="0" width="333" height="355" frameX="0" frameY="-12" frameWidth="450" frameHeight="367"/>
+	<SubTexture name="finn down0000" x="2731" y="696" width="248" height="228" frameX="-8" frameY="-8" frameWidth="259" frameHeight="236"/>
+	<SubTexture name="finn down0001" x="2477" y="696" width="252" height="228" frameX="-7" frameY="-8" frameWidth="259" frameHeight="236"/>
+	<SubTexture name="finn down0002" x="1732" y="696" width="247" height="235" frameX="0" frameY="0" frameWidth="259" frameHeight="236"/>
+	<SubTexture name="finn down0003" x="2230" y="696" width="245" height="234" frameX="-3" frameY="-1" frameWidth="259" frameHeight="236"/>
+	<SubTexture name="finn down0004" x="1981" y="696" width="247" height="235" frameX="0" frameY="0" frameWidth="259" frameHeight="236"/>
+	<SubTexture name="finn idle0000" x="1403" y="696" width="327" height="278" frameX="-6" frameY="-13" frameWidth="337" frameHeight="295"/>
+	<SubTexture name="finn idle0001" x="339" y="696" width="328" height="285" frameX="-9" frameY="-9" frameWidth="337" frameHeight="295"/>
+	<SubTexture name="finn idle0002" x="1938" y="377" width="335" height="295" frameX="-2" frameY="0" frameWidth="337" frameHeight="295"/>
+	<SubTexture name="finn idle0003" x="2517" y="377" width="322" height="290" frameX="-14" frameY="-5" frameWidth="337" frameHeight="295"/>
+	<SubTexture name="finn idle0004" x="0" y="696" width="337" height="286" frameX="0" frameY="-7" frameWidth="337" frameHeight="295"/>
+	<SubTexture name="finn idle0005" x="2841" y="377" width="322" height="290" frameX="-14" frameY="-5" frameWidth="337" frameHeight="295"/>
+	<SubTexture name="finn left0000" x="0" y="377" width="333" height="317" frameX="-17" frameY="0" frameWidth="361" frameHeight="322"/>
+	<SubTexture name="finn left0001" x="1335" y="377" width="354" height="301" frameX="0" frameY="-6" frameWidth="361" frameHeight="322"/>
+	<SubTexture name="finn left0002" x="335" y="377" width="331" height="316" frameX="-23" frameY="-6" frameWidth="361" frameHeight="322"/>
+	<SubTexture name="finn left0003" x="1001" y="377" width="332" height="315" frameX="-29" frameY="-5" frameWidth="361" frameHeight="322"/>
+	<SubTexture name="finn left0004" x="668" y="377" width="331" height="316" frameX="-23" frameY="-6" frameWidth="361" frameHeight="322"/>
+	<SubTexture name="finn right0000" x="669" y="696" width="237" height="282" frameX="-29" frameY="-16" frameWidth="281" frameHeight="298"/>
+	<SubTexture name="finn right0001" x="1156" y="696" width="245" height="280" frameX="-26" frameY="-18" frameWidth="281" frameHeight="298"/>
+	<SubTexture name="finn right0002" x="908" y="696" width="246" height="280" frameX="-35" frameY="-18" frameWidth="281" frameHeight="298"/>
+	<SubTexture name="finn right0003" x="1691" y="377" width="245" height="298" frameX="0" frameY="0" frameWidth="281" frameHeight="298"/>
+	<SubTexture name="finn right0004" x="2275" y="377" width="240" height="292" frameX="-2" frameY="-6" frameWidth="281" frameHeight="298"/>
+	<SubTexture name="finn up0000" x="0" y="0" width="231" height="375" frameX="-15" frameY="0" frameWidth="246" frameHeight="375"/>
+	<SubTexture name="finn up0001" x="956" y="0" width="228" height="369" frameX="-11" frameY="-6" frameWidth="246" frameHeight="375"/>
+	<SubTexture name="finn up0002" x="466" y="0" width="243" height="369" frameX="0" frameY="-4" frameWidth="246" frameHeight="375"/>
+	<SubTexture name="finn up0003" x="233" y="0" width="231" height="370" frameX="-6" frameY="-3" frameWidth="246" frameHeight="375"/>
+	<SubTexture name="finn up0004" x="711" y="0" width="243" height="369" frameX="0" frameY="-4" frameWidth="246" frameHeight="375"/>
+</TextureAtlas>

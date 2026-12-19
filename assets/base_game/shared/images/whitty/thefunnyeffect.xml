@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="thefunnyeffect">
+<SubTexture name="RoaringKnightAhOverlay0000" x="0" y="0" width="2444" height="1404" frameX="0" frameY="0" frameWidth="2440" frameHeight="1400" />
+<SubTexture name="RoaringKnightAhOverlay0001" x="0" y="1404" width="2444" height="1404" frameX="0" frameY="0" frameWidth="2440" frameHeight="1400" />
+<SubTexture name="RoaringKnightAhOverlay0002" x="0" y="2808" width="2444" height="1404" frameX="0" frameY="0" frameWidth="2440" frameHeight="1400" />
+</TextureAtlas>

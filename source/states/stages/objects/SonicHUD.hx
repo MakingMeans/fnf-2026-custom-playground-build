@@ -28,6 +28,11 @@ class SonicHUD
 	public var iconBF:HealthIcon;
 	public var iconOpp:HealthIcon;
 	public var scoreText:FlxText;
+	/**
+	 * "Flip Health Bar" (Triple Trouble, cuando BF canta a la izquierda): el color del rival llena la barra y el de BF crece
+	 * desde la izquierda, y los iconos cambian de lado (y de sentido). Ver flip().
+	 */
+	public var flipped(default, null):Bool = false;
 
 	var play:PlayState;
 	var frameOffset:FlxPoint;
@@ -144,8 +149,8 @@ class SonicHUD
 	/** Colores e iconos de los personajes actuales (tras "Change Character"). */
 	public function updateColors()
 	{
-		playerFill.color = healthColor(play.boyfriend);
-		opponentFill.color = healthColor(play.dad);
+		playerFill.color = healthColor(flipped ? play.dad : play.boyfriend);
+		opponentFill.color = healthColor(flipped ? play.boyfriend : play.dad);
 		if (iconBF.getCharacter() != play.boyfriend.healthIcon) iconBF.changeIcon(play.boyfriend.healthIcon);
 		if (iconOpp.getCharacter() != play.dad.healthIcon) iconOpp.changeIcon(play.dad.healthIcon);
 	}
@@ -155,16 +160,17 @@ class SonicHUD
 		var rate:Float = play.playbackRate;
 		lerpHealth = FlxMath.lerp(play.health, lerpHealth, Math.exp(-elapsed * 12 * rate));
 
-		iconOpp.x = bg.x - 75 + opponentOffset.x;
+		iconOpp.x = bg.x + (flipped ? bg.width - 75 : -75) + opponentOffset.x;
 		iconOpp.y = bg.y + bg.height / 2 - 75 + opponentOffset.y;
-		iconBF.x = bg.x + bg.width - 75 + playerOffset.x;
+		iconBF.x = bg.x + (flipped ? -75 : bg.width - 75) + playerOffset.x;
 		iconBF.y = bg.y + bg.height / 2 - 75 + playerOffset.y;
 
 		var inner:Float = bg.width - gapSize * 2;
-		opponentFill.setGraphicSize(FlxMath.bound(FlxMath.lerp(inner, 1, Math.abs(lerpHealth / 2)), 1, inner), bg.height - gapSize * 2);
+		var ratio:Float = Math.abs((flipped ? -1 : 0) + lerpHealth / 2);
+		opponentFill.setGraphicSize(FlxMath.bound(FlxMath.lerp(inner, 1, ratio), 1, inner), bg.height - gapSize * 2);
 		opponentFill.updateHitbox();
 		var room:Float = playerFill.width - separatorWidth;
-		separator.x = playerFill.x + FlxMath.bound(FlxMath.lerp(room, 0, Math.abs(lerpHealth / 2)), 0, room);
+		separator.x = playerFill.x + FlxMath.bound(FlxMath.lerp(room, 0, ratio), 0, room);
 		if (frame != null)
 		{
 			frame.setPosition(bg.x + frameOffset.x, bg.y + frameOffset.y);
@@ -199,6 +205,15 @@ class SonicHUD
 		iconOpp.scale.set(mult, mult);
 		mult = FlxMath.lerp(playerScale, iconBF.scale.x, Math.exp(-elapsed * 9 * rate));
 		iconBF.scale.set(mult, mult);
+	}
+
+	/** "Flip Health Bar" de customHealthBar.lua: cambia de lado la barra y los iconos (otra vez, los deja como estaban). */
+	public function flip()
+	{
+		flipped = !flipped;
+		updateColors();
+		iconBF.flipX = !iconBF.flipX;
+		iconOpp.flipX = !iconOpp.flipX;
 	}
 
 	public function beatHit()

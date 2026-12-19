@@ -1,0 +1,19 @@
+{
+	"stageZoom": 0.6,
+	"introSteps": 8,
+	"holdFreeze": true,
+	"beatsPerMeasure": 2,
+	"strumRatios": {
+		"player": 0.8,
+		"opponent": 0.2
+	},
+	"background": {
+		"image": "fmn/doll-house",
+		"x": -1642.325,
+		"y": -1025.649,
+		"scaleX": 0.716422,
+		"scaleY": 0.740873
+	},
+	"bfAngle": 0.0,
+	"dadAngle": 0.0
+}

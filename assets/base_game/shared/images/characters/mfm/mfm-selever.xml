@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="mfm-selever.png">
+	<SubTexture name="selever down0000" x="4840" y="805" width="491" height="670" frameX="-3" frameY="-7" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0001" x="4840" y="805" width="491" height="670" frameX="-3" frameY="-7" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0002" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0003" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0004" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0005" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0006" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0007" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0008" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0009" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0010" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0011" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0012" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever down0013" x="4350" y="805" width="488" height="676" frameX="-3" frameY="0" frameWidth="552" frameHeight="677"/>
+	<SubTexture name="selever idle0000" x="2380" y="805" width="473" height="723" frameX="-33" frameY="-10" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0001" x="2380" y="805" width="473" height="723" frameX="-33" frameY="-10" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0002" x="2855" y="805" width="474" height="722" frameX="-21" frameY="-11" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0003" x="2855" y="805" width="474" height="722" frameX="-21" frameY="-11" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0004" x="1904" y="805" width="474" height="726" frameX="-14" frameY="-8" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0005" x="1904" y="805" width="474" height="726" frameX="-14" frameY="-8" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0006" x="1428" y="805" width="474" height="731" frameX="-18" frameY="-3" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0007" x="1428" y="805" width="474" height="731" frameX="-18" frameY="-3" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0008" x="0" y="805" width="474" height="735" frameX="-21" frameY="0" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0009" x="0" y="805" width="474" height="735" frameX="-21" frameY="0" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0010" x="476" y="805" width="474" height="735" frameX="-21" frameY="0" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0011" x="476" y="805" width="474" height="735" frameX="-21" frameY="0" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0012" x="952" y="805" width="474" height="735" frameX="-21" frameY="0" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever idle0013" x="952" y="805" width="474" height="735" frameX="-21" frameY="0" frameWidth="542" frameHeight="735"/>
+	<SubTexture name="selever left0000" x="4640" y="0" width="548" height="747" frameX="-50" frameY="0" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0001" x="4640" y="0" width="548" height="747" frameX="-50" frameY="0" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0002" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0003" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0004" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0005" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0006" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0007" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0008" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0009" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0010" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0011" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0012" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever left0013" x="5190" y="0" width="545" height="745" frameX="-53" frameY="-2" frameWidth="598" frameHeight="748"/>
+	<SubTexture name="selever lemme eyp0000" x="1795" y="0" width="541" height="771" frameX="-23" frameY="0" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0001" x="1248" y="0" width="545" height="771" frameX="-23" frameY="0" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0002" x="3513" y="0" width="565" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0003" x="2933" y="0" width="578" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0004" x="2933" y="0" width="578" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0005" x="2338" y="0" width="593" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0006" x="2338" y="0" width="593" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0007" x="4080" y="0" width="558" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0008" x="4080" y="0" width="558" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0009" x="4080" y="0" width="558" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0010" x="4080" y="0" width="558" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0011" x="4080" y="0" width="558" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0012" x="4080" y="0" width="558" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever lemme eyp0013" x="4080" y="0" width="558" height="765" frameX="-3" frameY="-5" frameWidth="596" frameHeight="771"/>
+	<SubTexture name="selever right0000" x="3331" y="805" width="508" height="717" frameX="-4" frameY="-1" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0001" x="3331" y="805" width="508" height="717" frameX="-4" frameY="-1" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0002" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0003" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0004" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0005" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0006" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0007" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0008" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0009" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0010" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0011" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0012" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever right0013" x="3841" y="805" width="507" height="715" frameX="-2" frameY="-3" frameWidth="542" frameHeight="718"/>
+	<SubTexture name="selever up0000" x="0" y="0" width="613" height="803" frameX="-33" frameY="0" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0001" x="0" y="0" width="613" height="803" frameX="-33" frameY="0" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0002" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0003" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0004" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0005" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0006" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0007" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0008" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0009" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0010" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0011" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0012" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+	<SubTexture name="selever up0013" x="615" y="0" width="631" height="800" frameX="-20" frameY="-3" frameWidth="670" frameHeight="803"/>
+</TextureAtlas>

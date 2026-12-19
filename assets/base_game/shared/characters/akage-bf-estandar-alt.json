@@ -1,0 +1,124 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF Estandar",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-74,
+				-243
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Bf Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-126,
+				-233
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Bf Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-91,
+				-228
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Bf Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-44,
+				-280
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "Bf up Miss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-91,
+				-228
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "Bf right Miss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-126,
+				-234
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "Bf Left Miss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10,
+				-272
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "Bf down Miss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-44,
+				-280
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Bf left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10,
+				-272
+			]
+		}
+	],
+	"image": "characters/akage/bf-estandar",
+	"scale": 1.8,
+	"sing_duration": 4,
+	"healthicon": "bf",
+	"position": [
+		293,
+		-495
+	],
+	"camera_position": [
+		0,
+		-297
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		238,
+		220,
+		219
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true
+}

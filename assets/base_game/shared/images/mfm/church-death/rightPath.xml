@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="rightPath.png">
+	<SubTexture name="pathway cracked right instance 10000" x="0" y="0" width="3794" height="1623"/>
+	<SubTexture name="pathway cracked right instance 10001" x="0" y="0" width="3794" height="1623"/>
+	<SubTexture name="pathway cracked right instance 10002" x="0" y="0" width="3794" height="1623"/>
+	<SubTexture name="pathway cracked right instance 10003" x="0" y="1625" width="3791" height="1609" frameX="-1" frameY="-14" frameWidth="3794" frameHeight="1623"/>
+	<SubTexture name="pathway cracked right instance 10004" x="0" y="1625" width="3791" height="1609" frameX="-1" frameY="-14" frameWidth="3794" frameHeight="1623"/>
+	<SubTexture name="pathway cracked right instance 10005" x="0" y="1625" width="3791" height="1609" frameX="-1" frameY="-14" frameWidth="3794" frameHeight="1623"/>
+	<SubTexture name="pathway cracked right instance 10006" x="0" y="3236" width="3792" height="1602" frameX="-1" frameY="-21" frameWidth="3794" frameHeight="1623"/>
+	<SubTexture name="pathway cracked right instance 10007" x="0" y="3236" width="3792" height="1602" frameX="-1" frameY="-21" frameWidth="3794" frameHeight="1623"/>
+	<SubTexture name="pathway cracked right instance 10008" x="0" y="3236" width="3792" height="1602" frameX="-1" frameY="-21" frameWidth="3794" frameHeight="1623"/>
+</TextureAtlas>

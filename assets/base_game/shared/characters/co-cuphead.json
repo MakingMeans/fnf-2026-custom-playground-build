@@ -1,0 +1,106 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Cuphead_standing instance ",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "idle-alt",
+			"name": "Shoot instance ",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				3.48,
+				-5.22
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up instance ",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-20.88,
+				88.74
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right instance ",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-34.8,
+				-17.4
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left instance ",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				69.6,
+				-13.92
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down instance ",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-41.76,
+				-27.84
+			]
+		},
+		{
+			"anim": "hit",
+			"name": "Hurt instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				208.8,
+				109.62
+			]
+		}
+	],
+	"image": "characters/crossedout/co-cuphead",
+	"scale": 1.74,
+	"sing_duration": 6,
+	"healthicon": "co-cuphead",
+	"position": [
+		-129.0,
+		472.0
+	],
+	"camera_position": [
+		0.0,
+		0.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		171,
+		22,
+		74
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		369.0,
+		272.0
+	]
+}

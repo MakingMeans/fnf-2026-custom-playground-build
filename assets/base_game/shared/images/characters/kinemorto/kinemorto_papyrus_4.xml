@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="kinemorto_papyrus_4.png">
+	<SubTexture name="voiceline30000" x="2505" y="1513" width="598" height="735" frameX="-13" frameY="-26" frameWidth="795" frameHeight="762" pivotX="268.05" pivotY="136.25"/>
+	<SubTexture name="voiceline30001" x="3105" y="1513" width="597" height="735" frameX="-13" frameY="-26" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30002" x="1250" y="2987" width="781" height="707" frameX="-13" frameY="-54" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30003" x="2033" y="2987" width="782" height="707" frameX="-13" frameY="-54" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30004" x="2509" y="2251" width="781" height="709" frameX="-13" frameY="-52" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30005" x="628" y="2987" width="620" height="709" frameX="-13" frameY="-52" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30006" x="628" y="1513" width="620" height="736" frameX="-13" frameY="-25" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30007" x="3185" y="763" width="627" height="736" frameX="-13" frameY="-25" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30008" x="0" y="0" width="626" height="761" frameX="-13" frameY="0" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30009" x="628" y="0" width="626" height="761" frameX="-13" frameY="0" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30010" x="2511" y="0" width="626" height="748" frameX="-13" frameY="-13" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30011" x="3139" y="0" width="626" height="748" frameX="-13" frameY="-13" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30012" x="0" y="2251" width="626" height="734" frameX="-13" frameY="-27" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30013" x="628" y="2251" width="626" height="734" frameX="-13" frameY="-27" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30014" x="628" y="763" width="639" height="742" frameX="0" frameY="-19" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30015" x="1268" y="763" width="639" height="742" frameX="0" frameY="-19" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30016" x="1250" y="1513" width="626" height="735" frameX="-13" frameY="-26" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30017" x="1877" y="1513" width="626" height="735" frameX="-13" frameY="-26" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30018" x="2816" y="2987" width="627" height="707" frameX="-13" frameY="-54" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30019" x="3444" y="2987" width="626" height="707" frameX="-13" frameY="-54" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30020" x="3292" y="2251" width="626" height="709" frameX="-13" frameY="-52" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30021" x="0" y="2987" width="626" height="709" frameX="-13" frameY="-52" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30022" x="0" y="1513" width="626" height="736" frameX="-13" frameY="-25" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30023" x="0" y="1513" width="626" height="736" frameX="-13" frameY="-25" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30024" x="1256" y="0" width="626" height="761" frameX="-13" frameY="0" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30025" x="1883" y="0" width="626" height="761" frameX="-13" frameY="0" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30026" x="0" y="763" width="626" height="748" frameX="-13" frameY="-13" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30027" x="0" y="763" width="626" height="748" frameX="-13" frameY="-13" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30028" x="1256" y="2251" width="626" height="734" frameX="-13" frameY="-27" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30029" x="1883" y="2251" width="624" height="734" frameX="-13" frameY="-27" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30030" x="1909" y="763" width="637" height="742" frameX="0" frameY="-19" frameWidth="795" frameHeight="762"/>
+	<SubTexture name="voiceline30031" x="2547" y="763" width="637" height="742" frameX="0" frameY="-19" frameWidth="795" frameHeight="762"/>
+</TextureAtlas>

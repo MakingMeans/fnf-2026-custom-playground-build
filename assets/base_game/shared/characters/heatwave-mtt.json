@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "mtt_idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "mtt_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				40.59,
+				-253.44
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "mtt_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				213.84,
+				53.46
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "mtt_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-283.14,
+				27.72
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "mtt_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				125.73,
+				202.95
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/heatwave/heatwave_mtt",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "heatwave-mtt",
+	"flip_x": false,
+	"healthbar_colors": [
+		146,
+		10,
+		10
+	],
+	"camera_position": [
+		724.0,
+		275.5
+	],
+	"sing_duration": 3.636,
+	"scale": 0.9900000000000001,
+	"vocals_file": ""
+}

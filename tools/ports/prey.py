@@ -1,7 +1,7 @@
 """Importa "Prey" (Vs Sonic.exe, carpeta STARVED) a este juego.
 
 Uso:  python tools/ports/prey.py [carpeta sanic] [--debug-floors=<carpeta>]
-      (por defecto <MODS>/sanic)
+      (por defecto <MODS>/vs-sonic-exe (antes sanic))
       --debug-floors: ademas guarda en esa carpeta una imagen de cada suelo con la linea deducida.
 Necesita Pillow y numpy. Usa las piezas de tools/ports/sonic_exe.py (lectura del exe, recortes de las .webp).
 

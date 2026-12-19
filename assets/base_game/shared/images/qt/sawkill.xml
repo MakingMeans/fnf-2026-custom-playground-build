@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sawkill.png">
+	<SubTexture name="kb_attack_animation_kill_idle0000" x="0" y="3390" width="1218" height="178"/>
+	<SubTexture name="kb_attack_animation_kill_moving0000" x="0" y="3570" width="1218" height="178" frameX="-9" frameY="-40" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0001" x="0" y="781" width="1221" height="189" frameX="-7" frameY="-26" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0002" x="0" y="1733" width="1217" height="186" frameX="-4" frameY="-26" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0003" x="0" y="2293" width="1221" height="183" frameX="-3" frameY="-28" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0004" x="0" y="2847" width="1206" height="180" frameX="0" frameY="-29" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0005" x="0" y="1544" width="1217" height="187" frameX="-2" frameY="-21" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0006" x="0" y="1921" width="1217" height="185" frameX="-3" frameY="-21" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0007" x="0" y="588" width="1214" height="191" frameX="-5" frameY="-13" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0008" x="0" y="394" width="1212" height="192" frameX="-7" frameY="-11" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0009" x="0" y="3029" width="1209" height="179" frameX="-9" frameY="-22" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0010" x="0" y="2478" width="1217" height="183" frameX="-10" frameY="-20" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0011" x="0" y="3210" width="1220" height="178" frameX="-12" frameY="-25" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0012" x="0" y="2108" width="1222" height="183" frameX="-14" frameY="-22" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0013" x="0" y="1354" width="1221" height="188" frameX="-15" frameY="-19" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0014" x="0" y="1163" width="1204" height="189" frameX="-17" frameY="-20" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0015" x="0" y="198" width="1221" height="194" frameX="-15" frameY="-16" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0016" x="0" y="972" width="1220" height="189" frameX="-14" frameY="-23" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0017" x="0" y="0" width="1216" height="196" frameX="-12" frameY="-18" frameWidth="1256" frameHeight="218"/>
+	<SubTexture name="kb_attack_animation_kill_moving0018" x="0" y="2663" width="1217" height="182" frameX="-10" frameY="-34" frameWidth="1256" frameHeight="218"/>
+</TextureAtlas>

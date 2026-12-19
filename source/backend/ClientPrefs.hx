@@ -112,8 +112,9 @@ class ClientPrefs {
 		'accept'		=> [SPACE, ENTER],
 		'back'			=> [BACKSPACE, ESCAPE],
 		'pause'			=> [ENTER, ESCAPE],
-		'reset'			=> [R],
+		'reset'			=> [], // vacio por defecto (18/12/2026, peticion del usuario); la opcion sigue en Controles
 		'dodge'			=> [SPACE], // esquivar (Last Course, chaos...)
+		'attack'		=> [SHIFT], // atacar (Crossed Out de Indie Cross)
 
 		// minijuego danmaku de los castillos (DanmakuState)
 		'dm_up'			=> [UP, W],
@@ -162,8 +163,9 @@ class ClientPrefs {
 		'accept'		=> [A, START],
 		'back'			=> [B],
 		'pause'			=> [START],
-		'reset'			=> [BACK],
+		'reset'			=> [],
 		'dodge'			=> [LEFT_SHOULDER, RIGHT_SHOULDER],
+		'attack'		=> [LEFT_TRIGGER],
 
 		'dm_up'			=> [DPAD_UP, LEFT_STICK_DIGITAL_UP],
 		'dm_left'		=> [DPAD_LEFT, LEFT_STICK_DIGITAL_LEFT],
@@ -302,6 +304,22 @@ class ClientPrefs {
 				var loadedControls:Map<String, Array<FlxGamepadInputID>> = save.data.gamepad;
 				for (control => keys in loadedControls)
 					if(gamepadBinds.exists(control)) gamepadBinds.set(control, keys);
+			}
+			// 18/12/2026: RESET pasa a estar vacio por defecto. Una partida que aun tenia el de antes (R / BACK del mando)
+			// lo pierde una vez; si el jugador lo habia cambiado a otra tecla, se respeta.
+			if (save.data.resetUnbound18 != true)
+			{
+				var kb:Array<FlxKey> = keyBinds.get('reset');
+				if (kb != null && kb.length == 1 && kb[0] == FlxKey.R) keyBinds.set('reset', []);
+				var gp:Array<FlxGamepadInputID> = gamepadBinds.get('reset');
+				if (gp != null && gp.length == 1 && gp[0] == FlxGamepadInputID.BACK) gamepadBinds.set('reset', []);
+				if (!Main.isTestRun())
+				{
+					save.data.keyboard = keyBinds;
+					save.data.gamepad = gamepadBinds;
+					save.data.resetUnbound18 = true;
+					save.flush();
+				}
 			}
 			reloadVolumeKeys();
 		}

@@ -1,0 +1,166 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13
+			],
+			"offsets": [
+				-63,
+				-33
+			],
+			"name": "Vamp"
+		},
+		{
+			"anim": "singUP",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				44,
+				45,
+				46,
+				47,
+				48,
+				49,
+				50,
+				51,
+				52,
+				53
+			],
+			"offsets": [
+				-63,
+				-33
+			],
+			"name": "Vamp"
+		},
+		{
+			"anim": "singDOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23
+			],
+			"offsets": [
+				-63,
+				-33
+			],
+			"name": "Vamp"
+		},
+		{
+			"anim": "singLEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				24,
+				25,
+				26,
+				27,
+				28,
+				29,
+				30,
+				31,
+				32,
+				33
+			],
+			"offsets": [
+				-63,
+				-33
+			],
+			"name": "Vamp"
+		},
+		{
+			"anim": "singRIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				34,
+				35,
+				36,
+				37,
+				38,
+				39,
+				40,
+				41,
+				42,
+				43
+			],
+			"offsets": [
+				-63,
+				-33
+			],
+			"name": "Vamp"
+		},
+		{
+			"anim": "hey",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				54,
+				55,
+				56,
+				57,
+				58,
+				59,
+				60,
+				61,
+				62,
+				63,
+				64,
+				65,
+				66,
+				67,
+				68
+			],
+			"offsets": [
+				-63,
+				-33
+			],
+			"name": "Vamp"
+		}
+	],
+	"image": "characters/vamp/vamp",
+	"scale": 1.0,
+	"sing_duration": 8.0,
+	"healthicon": "vamp",
+	"position": [
+		-295,
+		-549
+	],
+	"camera_position": [
+		11,
+		-269
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="rightFoliage.png">
+	<SubTexture name="large foliage stormy instance 10000" x="0" y="0" width="2435" height="1457" frameX="0" frameY="0" frameWidth="2443" frameHeight="1461"/>
+	<SubTexture name="large foliage stormy instance 10001" x="0" y="0" width="2435" height="1457" frameX="0" frameY="0" frameWidth="2443" frameHeight="1461"/>
+	<SubTexture name="large foliage stormy instance 10002" x="0" y="1459" width="2435" height="1442" frameX="-4" frameY="-7" frameWidth="2443" frameHeight="1461"/>
+	<SubTexture name="large foliage stormy instance 10003" x="0" y="1459" width="2435" height="1442" frameX="-4" frameY="-7" frameWidth="2443" frameHeight="1461"/>
+</TextureAtlas>

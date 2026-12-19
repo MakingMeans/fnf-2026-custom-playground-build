@@ -1,0 +1,128 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "NMBFIdle instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-58.67,
+				-60.33
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "NMBFUp instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				113.33,
+				-82.33
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "NMBFRight instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-65.67,
+				-78.33
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "NMBFLeft instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-58.67,
+				162.67
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "NMBFDown instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-71.67,
+				-29.33
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "NMBFUp instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				113.33,
+				-82.33
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "NMBFRight instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-65.67,
+				-78.33
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "NMBFLeft instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-58.67,
+				162.67
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "NMBFDown instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-71.67,
+				-29.33
+			]
+		}
+	],
+	"image": "characters/crossedout/co-BfPovNM",
+	"scale": 1.333333,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		434.0,
+		965.0
+	],
+	"camera_position": [
+		-150.0,
+		-150.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		470.0,
+		483.0
+	]
+}

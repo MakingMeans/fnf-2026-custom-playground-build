@@ -5,6 +5,190 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Pendiente de la prueba del usuario
 
+- **Freeplay nuevo** (18/12/2026, `specs/freeplay.md`): probado con capturas de la ventana (carrusel, tabla, buscador, cerrado
+  con `-fp-lockdemo`, efecto al empezar y entrada en la canción). Mirar a mano:
+  - Moverse por el carrusel (mantener izquierda/derecha, rueda del ratón), abrir un mod, volver con ESC y que recuerde dónde estaba
+    al volver de una canción.
+  - El buscador (F, escribir, BORRAR, ESC) y que no suba ni baje el volumen al escribir.
+  - ESPACIO para escuchar: el panel de abajo (nombre, tiempo, barra, velocidad con CTRL) y volver a la tabla.
+  - Que las portadas de canción hechas con capturas del escenario (las que no tienen arte oficial) se entiendan; si alguna sobra
+    o está mal encuadrada, se cambia en `assets/shared/images/freeplay/songs/<id>.png`.
+  - La portada de Mario's Madness es el logo de neón rojo de su v2 (`MMv2LogoFINAL`): decir si se quiere otra.
+  - La dificultad 1-10 de cada canción (`data/freeplay.json`, con `tools/song_difficulty.py`): Terminated sale con 3 y
+    Mondaylovania con 4; corregir a mano las que no cuadren.
+- **EXP = segundos de la canción** (18/12/2026): ver que al acabar una canción por primera vez da tantos puntos como segundos
+  dura (Golden Land, 140) y la quinta parte al repetirla.
+- **RESET** (18/12/2026): en Controles debe salir vacío (también si antes estaba en R) y poderse poner otra vez.
+- **Sonidos de Touhou 11** (18/12/2026) en la portada, el menú principal, los logros y el Freeplay: que no suenen fuertes.
+- **Barnacles** (Bikini Horrors, 18/12/2026): probada entera con el bot y con capturas (`SONG_PORTS.md`). Mirar a mano:
+  - El **fuego del final** (desde 277,8 s): sale como ruido de píxeles rojos y amarillos sobre la mitad de abajo; viene del
+    shader `roaring_flame_cut` del mod tal cual (con `intensitiy` 6 y `zoom` = 1/(ventana/juego)); si en el mod se ve como llamas
+    de verdad, avisar (apuesto a que allí también sale así: dibuja sobre un sprite de 1x1, y el shader cuenta píxeles de ventana).
+  - El **vídeo del final** (uno de 14 al azar, 1280x720, sale a los 304,5 s y se salta manteniendo ESPACIO) y que después vuelva al
+    mapa o a Freeplay con su puntuación y EXP; el vídeo de entrada (24,5 s, negro de 8 a 20 s por el propio vídeo) y el de 217 s.
+  - Decisiones mías: el vídeo del final se puede saltar (en el mod no) y la puntuación se guarda al acabar el vídeo (en el mod,
+    antes); el cambio de estado del paso 3820 pasa por `finishSong` y el final normal de Psych; los vídeos van a 720p.
+  - Dificultad puesta en el registro: Fácil (726 notas, 2,7 notas/s, ráfaga 7,8; sin mecánicas); la dificultad 1-10 de
+    `tools/song_difficulty.py` le da 3.
+- **`partida.bat`** (18/12/2026): probado solo con `-mute` (copia en memoria) y capturas del mapa, nunca sobre `funkin.sol`. Mirar a mano:
+  cerrar el juego, poner por ejemplo `mundos = 1, 2` e `interruptores = 1` en `partida.txt`, ejecutar `partida.bat` y abrir el juego: W1 y W2
+  superados, las tuberías 1 y 2 de W0 abiertas, solo la carta 8 en el inventario. Después `partida.bat nada` debe dejar el mapa como recién empezado.
+  Que la ventana que se abre un instante no moleste. Si se quiere en la release, recompilarla (`build-release.bat`).
+- **Primera noche de la cuarta tanda** (17/12/2026): 48 canciones nuevas, compiladas (debug y release) y probadas con el bot
+  (todas enteras). La pantalla estaba apagada y **no hay ninguna captura**:
+  mirar a mano:
+  - Bonetravaganza: la tele (3, 45 y 100 s), la grieta (~208 s), Undyne (245-262 s), la guitarra (318 s) y el final (343 s).
+  - Kinemorto: 10,9, 19, 60, 86,6, 95, 100, 133, 178 y 190 s.
+  - Avulsion (con shaders): 3, 64, 90, 145, 160, 192, 197 y 202 s, y el encuadre de Papyrus de 145 a 160 s.
+  - Perseverance: la niebla (se tocó el shader `dustin-fog`; debe verse igual).
+  - Pack Vocaloid: que el vídeo vaya a la par (Bad Apple, una Sekai, Rabbit Hole (Metal), Mesmerizer). OEEA: las flechas
+    rebotando. Ghost Train: vaivén, temblor y notas de Miku y Teto.
+  - Decisiones tomadas por él, a confirmar: Rabbit Hole (Metal) acaba 3,8 s antes que su vídeo (ese final no se ve); las del
+    pack se pueden pausar (en el mod no); al acabar, el vídeo se queda en su último fotograma; OEEA y Ghost Train sin escenario
+    ni personajes (el vídeo los tapa) y sus vídeos a 720p; Ghost Train sin iconos ni barra de tiempo; Tenna (Bonetravaganza)
+    sin reducir. Las diferencias a propósito de cada una, en `SONG_PORTS.md`.
+  - **Arreglo de hxvlc** (él lo dejó el 17/12): el juego se cerraba a veces al cargar una canción con vídeo (fallo de hxvlc
+    2.0.1; 3 de 63 cargas del pack Vocaloid). Arreglado con una copia de su `Video.hx` en `source/hxvlc/openfl/` y una línea
+    en `Project.xml` (`engine-changes.md`, "Trampas conocidas"); afecta a todos los vídeos. Si un vídeo vuelve a cerrar el
+    juego, avisar.
+  - **HUD del pack Vocaloid** (17/12, elegido por él con maquetas): jugar alguna con midscroll apagado y con downscroll, y
+    mirar las flechas y chispazos M1KU, la barra y sus colores. Un color se cambia en `HUD_COLORS` de `tools/ports/vocaloid.py`
+    (y volver a ejecutarlo).
+  - **Vídeos del pack Vocaloid en mejor calidad** (noche del 18/12): 40 de los 43 cambiados por los originales a 720p (60 fps
+    los que lo traen, decisión suya). Probados con el bot World Is Mine e Ievan Polkka (~400 MB, 144 FPS, desfase de 2-5 ms).
+    Mirar a mano que van a la par de la música, sobre todo Machine Love e Ievan Polkka (empiezan 31 y 4 s más tarde que el
+    original). Un vídeo se puede volver al del mod con `HQ_KEEP_MOD` de `tools/ports/vocaloid.py`.
+- **Noche del 18/12/2026, línea A** (probadas con el bot y con capturas: `SONG_PORTS.md`). Mirar a mano:
+  - Touhou Funkin' (Lunadial, Flowering Night, Night of Nights, Scarlet): las notas cuchillo, rojas, reloj y de Flandre
+    jugando sin bot; el Invert de Flowering Night; la música de la pausa y del game over.
+  - Ursed: perder los corazones (medio por fallo, 1 s sin poder perder otro), la muerte de BF y el diario del game over;
+    la cámara que asoma según la animación.
+  - Laughing Fit e Ievan Polkka BF Mix: dónde está Miku en el escenario base (ahora `[40, 85]`, en `MIKU_POSITION` de
+    `vocaloid.py`), el HUD del pack y los colores de la barra (el de Miku y el de BF).
+  - Doki Doki Takeover Plus (High School Conflict, Your Reality, Poems n' Thorns, Your Demise): tocar una nota markov
+    (Your Demise) tiene que matar; la vida por calificación del mod; el tamaño y la posición de las calificaciones pixel
+    (son las de Psych); el rótulo y la barra de tiempo; la pausa del mod con su música.
+  - Doki Doki Takeover Plus, festival (Beathoven, It's Complicated, Crucify, Glitcher): cuánto oscurece el tinte y cuánto
+    brilla el bloom; las Dokis del fondo; en Glitcher, el pixelado antes de cada cambio y que las notas largas pixel de
+    las secciones `noteSwap` se vean bien (se recargan al empezar).
+  - Epiphany y Epiphany (Lyrics): tocar una markov mata (y una de cada veinte, el susto, que vuelve al menú en vez de
+    cerrar el juego como el mod); dónde sale Monika en el game over de la normal (su animación lleva −102 px, del mod);
+    el parpadeo de las nubes y las luces; la letra.
+  - Markov (Bad Ending): cuánto se ve la estática en los glitches (su build la deja casi transparente después del primero);
+    los ojos de Markov; la viñeta y la oscuridad; el BF del game over.
+  - Suffering Siblings (Pibby): la aberración cromática de la pelea (186-215 s) es muy fuerte, como la lógica del mod
+    (sube con cada nota del rival); si molesta, se baja. Las espadas (la tercera mata) y el perdón por cada cinco balas;
+    el negro del final (el mod apaga la cámara del juego; aquí la tapa un negro).
+  - No Hero Remix (Pibby): la cuenta atrás se queda (el mod la quitaba tarde, en onCreatePost, y no llegaba a quitarla);
+    los zooms tan cerrados del final (sus CamaraZoom1 llegan a 1,6); la barra de vida animada y su color.
+  - Suffering Siblings V3 (Pibby): los destellos blancos y negros son muchos y fuertes (con luces intermitentes apagadas
+    se quitan los de "Flashing Camera"); los últimos ~45 s se ven en negro con solo la música (el mod apaga la cámara del
+    juego en el paso 5795); el HUD que se agranda en la pelea de espadas (cada nota doble del rival le suma 0,06 de zoom,
+    como en el mod). Rendimiento: en la release va a 144 FPS toda la canción (comprobado el 18/12 con capturas del
+    contador cada 20 s); los ~40 FPS de 344-367 s y de 385 s al final solo pasan en la build debug, que va sin optimizar.
+    Su game over verde sale del tamaño del zoom de ese momento (al morir a los 70 s, más grande que a los 390 s), como
+    en Psych: ver si se queda así.
+  - Heatwave (Friday Night Dustin'): la batalla a mano (mover el alma, disparar con Z a la bomba del tutorial, esquivar
+    huesos, bombas y rayos; que los golpes quiten lo que dice SONG_PORTS) y que la parte de Mettaton (125-140 s) se vea como
+    en el mod. Las chispas de Thermal Shock ahora se animan (antes, quietas).
+  - Silly Billy (Hit Single): las flechas del rival dentro del espejo (sitio, tamaño, cómo salen de detrás del suelo y
+    las notas largas) comparadas con el mod, y con abajo (como en su motor, quedan detrás del suelo); la letra animada del
+    final (dónde sale), las flechas de BF en el centro encima del vídeo y la barra de vida con abajo. Jugarla sin bot.
+  - Triple Trouble (Sonic.exe): los anillos con ESPACIO (ventana, contador, que perdonen fallos), el cambio de lado de
+    las flechas y la barra al revés, la entrada de BF la primera vez y el game over de cada fase con su frase. Decidido
+    por él: la Phantom Note quita 0,3 de golpe como en You Can't Run (sin anillos) y el polvo se limita a 48 motas.
+  - Paranoia (Mario's Madness): las notas largas pixel con downscroll (el mod las ponía 100 px a la izquierda, seguramente
+    por error; aquí van centradas como con upscroll); el logo de Luigi del botplay; la pantalla repetida y en espejo de
+    182-208 s; el game over (a 0 vuelve al menú en vez de cerrar el juego).
+- **Noche del 18/12/2026, línea B** (probadas con el bot y con capturas: `SONG_PORTS.md`). Mirar a mano:
+  - Atrocity (ahora la de Atrocity Fan Sprites, que sustituyó a la vieja y a Showdown el 18/12/2026): mirar a mano las animaciones
+    de mitad de canción (Jellybean leyendo y los eventos de personaje a 10, 119, 123, 131, 143 y 146 s), los esqueletos de fondo
+    que se transforman en el paso 1529, el HUD que entra en el paso 128, la cámara (salta hasta el 128 y desde el 1856) y que
+    Jellybean desaparezca en el paso 1921. El game over es el de BF de siempre (el mod no trae scripts de muerte).
+  - Space Girl, Mortal Dash y Red Terror (Funky Murder Night): lo supuesto del "Camera Bop" (fuerza del golpe) y la
+    cámara de las barras de cine a 1,05.
+  - Whitty X-PANSION (Lo-Fight, Overhead, Ballistic y sus Erect): el sitio de BF y GF (cuentas de V-Slice), las poses alt
+    de BF en las Erect y la muerte falsa de Overhead Erect con nuestro BF (decisión suya).
+  - VS VAMP (Vamp, Violent, Vivacious): oír las frases de Vamp en el game over; jugar sin bot las notas de espacio
+    (ESPACIO), la sangre del HUD y el receptor de en medio.
+  - Glitcher y Glitcher 2026 Ver. (Hex V3): el borde de luz de BF y GF, la pantalla azul del game over con las teclas de
+    verdad (izquierda y derecha, "Retry" y "Quit"), el sitio de las flechas (las de Psych) y el BF de cable, 64 px más
+    abajo (es lo que hace V-Slice con su atlas).
+  - Mid-Fight Masses (Casanova, Parish, Worship, Zavodila, Gospel): el "EYP" de Selever con la cámara al empezar (va con la
+    SongCard), la lluvia, la niebla y los pétalos en movimiento, el borde rojo de Gospel y la vida que quita Sarvente
+    demonio jugando sin bot.
+  - Entity (Promenade, Shotgun Shell, Parasite, Godrays): lo supuesto del exe (sin código publicado): el vídeo de fondo
+    de Parasite tapando toda la pantalla, el game over con el BF de siempre y si en el mod pasa algo más en estas canciones.
+  - Akage Reimagined: jugarla sin bot (los golpes de vida y el tramo de 60-70 s en que la vida no sube), el sitio de las
+    flechas y de las salpicaduras de Teto y de Miku, la barra con los iconos (abajo del todo, como en el mod), el fantasma
+    de Miku arriba a la izquierda (como en el mod), la estela y el game over de la pera.
+  - Let There Be Light: jugarla sin bot (al fallar, BF parpadea en blanco), las flechas encima de la escena (y con abajo,
+    50 px más arriba para no tapar la letra), dónde quedan Mega Man y Dust Man y la cámara en la fase 2, las dos muertes
+    (dónde sale la explosión de la fase 1) y los vídeos del game over con sonido, y ATRÁS en el game over.
+  - Termination: jugarla sin bot (esquivar con ESPACIO: el aviso, el momento de la sierra, el aturdido y la barra que se
+    acorta; las flechas que hacen daño y lo que quita KB al cantar), las pinzas y el HUD que tiembla (y con abajo), cómo se
+    ven los "404" del pantallazo azul (entran a los 190,3 s y salen a los 224,9 s: comprobado con `-animlog`), la sierra
+    del game over y su texto.
+- **Crossed Out y Choma** (Indie Cross: Crossed Out, 18/12/2026 de día), sacadas del exe del mod sin código publicado y
+  probadas con el bot, con abajo y muriendo (`SONG_PORTS.md`). Lo que más conviene comparar jugando el original:
+  - Crossed Out: los cambios de acto (dónde y cuándo); esquivar con ESPACIO y disparar a Cuphead con Mayús (tecla nueva
+    **Attack**, en Controles) cuando la carta está cargada; las notas azules, naranjas, Ink y Sin; los recortes de Bendy; el
+    KR de la barra de Sans; el final con los portales. Supuestos míos: el orden de colores de la guitarra, cómo se revelan
+    los círculos del final, el medidor de la carta (sale vacío) y el KR simplificado; sin la fuente Bronx; game over de
+    Psych; sin el alma ni los huesos de la batalla, ni los eventos azul y naranja del final, ni la cámara `nightmareFocus`;
+    la banda de Bendy no se va al rugir.
+  - Choma: los velos de cada caja y los textos, que se correspondan con el original; la risa de BF (1:13); el BF con
+    guitarra (3:17-3:41: supuse que se esconde al volver el normal); el paso a pesadilla (4:54) y los NM que se salen de las
+    cajas (5:20). Sin el aura ni la viñeta (no parecen salir en el modo de cajas); sin barra de vida, como en el mod.
+  - Variantes no portadas, por si las quiere: Choma "Stage based" (la de escenarios), la ruta genocida (atacar a Sans en
+    su parte: aquí no hace nada) y los carniceros de Bendy (Striker y Piper).
+- **Crossed Out Nightmare** (18/12/2026 por la tarde), sacada del exe como la normal y probada con el bot. Mirar a mano:
+  los láseres (1:08) y Cuphead pesadilla (1:11-1:35: esquivar el bumerán dos veces, el DeathBlast); el alma en las
+  batallas (1:58-2:06, 2:10-2:16, 2:34-2:40 y la guitarra, 3:10-3:21): que se mueva bien con las flechas, que los Gaster
+  Blasters y los huesos den donde se ven y que la caja se vea entera; los huesos azules y naranjas del pasillo pesadilla y
+  la cascada; Bendy pesadilla (3:57-4:44): que la flecha avise bien del lado y que correr con ESPACIO llegue a tiempo; el
+  final (4:44). Supuestos: dónde va la alarma de huesos del paso 512, el choque del alma por rectángulos y la cámara del
+  final (`SONG_PORTS.md`).
+- **Revisión contra los mods originales** (18/12/2026 por la tarde, `SONG_PORTS.md` de cada uno). Mirar a mano:
+  - Suffering Siblings (1:04-1:25 y 1:57-2:42): las franjas de cine, ahora detrás de flechas, iconos y puntuación.
+  - Suffering Siblings V3: a los 2:22 vuelven primero las flechas del jugador y medio segundo después las del rival; de
+    6:19 a 6:49, solo las del jugador.
+  - Mid-Fight Masses: los personajes, recolocados con la caja de su primer baile (Sarvente enfadada, 123 px; BF, 87;
+    el demonio, 80): que pisen el suelo y queden donde en el original; barra del rival roja; Gospel (0:03-0:12,
+    0:27-0:40, 1:20) con la cámara quieta aunque el demonio flote; la estela de Selever en Casanova.
+  - Akage Reimagined: sin barra de tiempo; las Tetos con los pies a la misma altura al cambiar de ropa (0:30-0:40,
+    1:54-2:04); la Miku final, más arriba (1:34-1:53).
+  - Glitcher y Glitcher 2026 Ver. (0:49, 1:11, 1:33, 1:55): BF no salta de altura al cambiar al de cable; pies en el suelo.
+  - Vamp/Violent: GF anima con combo 50 y al romper uno de 70; en Violent, BF dice "hey" en las notas de espacio;
+    Vivacious: murciélagos suaves y Vamp con viento en las notas largas (sus "-loop", dudoso).
+  - Ghost Train: sin "sick" ni números de combo.
+  - Termination: GF asustada (3:10-3:45) quieta; fallos y notas largas (la barra no sube al mantener); las flechas de KB
+    saltan al cantar; RESET dice "Reset button pressed.".
+  - DDTO: Monika en su sitio (pixel, grande y colegio maldito versión 1); las markov del rival no la mueven (Your Demise,
+    Epiphany); la precisión del HUD; Epiphany desde el pulso 785, iconos según la barra. Dudoso: Poems n' Thorns empieza
+    ~0,87 s más tarde que en el mod; el sitio del rating y el combo.
+  - Entity: las flechas del mod (Promenade) y el tamaño de sus chispazos (supuesto a 0,5), las poses de BF (Shotgun
+    Shell y Parasite), la música de game over.
+  - Kinemorto: las STOLEN llegan más tarde (10-13 s); el corazón del alma azul sobre el pecho de BF (58-86 s, 107-168 s).
+  - Bonetravaganza (4:09-4:54) y Cornered: las notas de Undyne caen más despacio.
+  - Avulsion: `dtOVER` tapa el extractor (2:44, 3:09-3:22); desde el paso 2084 pulsar sin nota no es fallo.
+  - The Uprising: Pico delante de Tankman en los iconos; Pico y los fantasmas se mueven con el suelo.
+  - Heatwave: la niebla a ras de suelo (0-13 s), la saturación de los personajes (1:28-1:43), Mettaton delante en los
+    iconos (2:20-4:22) y los Gaster Blasters al entrar (3:49-4:14). Dudoso, para todas las de Dustin: el orden de los
+    filtros (el mod pone bloom, contraste, saturación y viñeta antes que los del escenario; aquí, al revés).
+  - Pack Vocaloid: el game over (la música entra a ~0,9 s); Ievan Polkka (1:10, 2:00) y Machine Love nítidos.
+  - OEEA: los golpes de cámara, ahora dobles como en el mod (0:56-1:32; si se ven exagerados, borrar
+    `data/oeea/events.json`).
+  - Let There Be Light: si el original tiene cuenta atrás (su script la quita en `onCreatePost`, que en los motores de
+    Psych llega tarde, como en Pibby No Hero; aquí sale).
+- **You Are y The Uprising** (Dustin, 17/12/2026 de día), probadas con el bot (`SONG_PORTS.md`). Mirar a mano:
+  - You Are: el rótulo tras saltar el vídeo de entrada (22 s), Kinemorto (66-89 s), la puerta con Papyrus flotando (89-113 s),
+    los corazones (113-138 s), los cinco estilos (138-201 s), saltar el vídeo final y la parte de Sans (232 s) con su reflejo
+    boca abajo debajo de él, y el glitch de BF (271 s).
+  - The Uprising: el rótulo (3-14 s), el oscurecido del principio y los fantasmas (31 s), Pico y su rótulo (103-110 s), el
+    batería (123 s), las sombras de Tankman, BF y Pico, y el calor del fondo y el agua de los fantasmas.
+  - Decisiones tomadas por él, a confirmar: sin el aviso de epilepsia de You Are (caía debajo del vídeo); los dos vídeos de
+    The Uprising, fuera (solo historia); `pixel_bg` sin reducir (se ve a 0,36).
 - Sus respuestas del 16/12/2026 (noche), compiladas y probadas con el bot y capturas el mismo día. Falta a mano:
   - Perseverance: tras la fase pixel, que las notas caigan sobre sus flechas (también las largas).
   - Cornered: el hueso sobre la barra en la fase de Undyne la Inmortal (192,9-269,5 s): la vida baja sola hasta el 55 % y
@@ -115,9 +299,15 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Por decidir (él)
 
-- **Canciones nuevas** (la cuarta tanda, más adelante: 16/12/2026): cuáles de sus sugerencias (`plan/sugerencias1-3.txt`) se portan.
-  Lo que se averiguó de cada una y dónde descargarla (sección 4b), en `.claude/plan-revision-y-sugerencias.md` (local). Nada de
-  `ogmod` por ahora. Paso a paso: él las descarga y descomprime en una carpeta de solo lectura y dice cuáles portar.
+- **Qué canción va en cada nodo** (18/12/2026): propuesta en `docs/PROPUESTA_MUNDOS.md` (dificultad 1-10 por mundo, castillos
+  largos, por temática), sin aplicar. Decide también: cartas verde y roja a ±10 %, morada no antes de W9, Joker y naranja;
+  precios de los huecos del inventario por EXP (5.000 y 12.000, ahora que la EXP son segundos); los atajos del grafo que abren
+  W14 pronto; y si las 3 canciones de más (Glitcher 2026 Ver., Kyu-kurarin y Bake no Hana Sekai) se abren con su gemela
+  (`unlocksWith` en `freeplay.json`: anotado, no programado).
+- **Cuarta tanda** (17/12/2026): eligió 102 canciones y están todas (la última, Crossed Out y Choma, el 18/12/2026 de día);
+  mods en `docs/MODS_ORIGEN.md`, orden en `docs/PLAN_CUARTA_TANDA.md`. Falta: las escenas solo de historia (DDTO, Whitty,
+  Mid-Fight Masses, Vamp, Touhou Funkin') para cuando cada canción vaya a un mundo, y saber de dónde sale Theorizing V2 (sin
+  localizar). Nada de `ogmod` por ahora.
 - Sustituto para `key_door`/`gaster_door` (Mario's Madness no tiene puertas).
 - Salida de W14 (hoy solo se vuelve por donde se entra o por la tubería gris).
 - Cuál de los prototipos de `art/world_prototypes/` se convierte en mundo.
@@ -137,6 +327,13 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Problemas conocidos
 
+- Bonetravaganza: al cargar, el pico llega un segundo a ~1,5 GB en uso (2 de 5 medidas); en la canción, 0,75-1,12 GB. Parece
+  la subida de los atlas a la gráfica con "GPU Caching"; arreglarlo sería un cambio del motor (17/12/2026).
+- Cornered: pico de carga de 1.104 MB (el 16/12, 888), sin aclarar; en la canción, 670-715 MB. Puede ser la pantalla completa:
+  las pruebas del 17/12 fueron a 1920×1080 porque leen `fullscreen` de su partida (sin escribirla).
+- Perseverance y Broken Reality: el velo del HUD se encoge con el zoom del HUD (en Kinemorto y Avulsion ya cubre toda la pantalla).
+- Con la pantalla apagada, las capturas de ventana y las internas (`-shots`) salen negras; y `-shots` con "GPU Caching" cierra el
+  juego (hay que pasar `-nogpucache`).
 - Bajones cortos de FPS en Mondaylovania (peor segundo 50) y Found You (43).
 - En la release, capturar con PrintWindow durante Cataclysm la llegó a colgar.
 - La captura interna `-snap` en Opciones → Controles pinta en negro las casillas de las teclas y, con `-press` moviéndose por el

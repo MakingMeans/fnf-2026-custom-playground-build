@@ -1,0 +1,47 @@
+{
+	"animations": [
+		{
+			"anim": "aishite2",
+			"name": "mikuaishi2",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				23,
+				82
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				23,
+				82
+			]
+		}
+	],
+	"image": "characters/akage/mikuaishi2",
+	"scale": 1.0582010582010581,
+	"sing_duration": 4,
+	"healthicon": "akage-teto",
+	"position": [
+		-381,
+		-694
+	],
+	"camera_position": [
+		0,
+		-434
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		193,
+		94,
+		108
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

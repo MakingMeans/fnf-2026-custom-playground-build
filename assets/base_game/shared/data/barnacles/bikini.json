@@ -1,0 +1,202 @@
+{
+	"title": "Barnacles",
+	"windowTitle": "DO NOT OPEN!!!!!!!!!!",
+	"description": "BARNACLES GUY has invited RAINBOWDASH and SANS to his house for a lovely picnic, but with one condition, to not enter the library... Like Adam and Eve, they go into it only to find the bodies of all his lost friends, they try to escape, but it's too late, HE found them.",
+	"stageZoom": 1.0,
+	"slots": {
+		"boyfriend": {
+			"alpha": 1
+		},
+		"girlfriend": {
+			"alpha": 1
+		},
+		"dad": {
+			"alpha": 1
+		}
+	},
+	"events": [
+		"Change HUD Alpha",
+		"VideoSprite",
+		"Camera Movement",
+		"Camera Modulo Change",
+		"BPM Change",
+		"Camera Flash",
+		"Change Character",
+		"Play Animation",
+		"Cinematic Bars",
+		"Lyrics",
+		"Contrast Effect",
+		"Bloom Effect",
+		"Saturation Effect",
+		"Screen Vignette",
+		"Set Default Cam Zoom",
+		"CameraSpeed",
+		"Screen Coverer",
+		"Alt Animation Toggle",
+		"Add Camera Zoom"
+	],
+	"videos": {
+		"barnacles-intro": "barnacles/barnacles-intro",
+		"paralimpico": "barnacles/paralimpico"
+	},
+	"gameOver": {
+		"chars": {},
+		"video": "barnacles/credits"
+	},
+	"extraLines": {
+		"2": {
+			"gf": true
+		}
+	},
+	"holdNoteAnim": [],
+	"camOffsets": {
+		"barnacles-gacha": [
+			0.0,
+			20.0
+		],
+		"barnacles-hereweare": [
+			0.0,
+			20.0
+		],
+		"barnacles-main": [
+			250.0,
+			-80.0
+		],
+		"barnacles-perspective": [
+			-200.0,
+			20.0
+		],
+		"barnacles-void": [
+			250.0,
+			-80.0
+		],
+		"barnacles-crashout": [
+			250.0,
+			-80.0
+		],
+		"barnacles-phase2": [
+			250.0,
+			-80.0
+		],
+		"barnacles-final": [
+			250.0,
+			-80.0
+		],
+		"barnacles-rd-gacha": [
+			0.0,
+			80.0
+		],
+		"barnacles-rd": [
+			-150.0,
+			-70.0
+		],
+		"barnacles-rd-sad": [
+			-150.0,
+			-70.0
+		],
+		"barnacles-rainbow-spatula": [
+			0.0,
+			80.0
+		],
+		"barnacles-rd-bw": [
+			-150.0,
+			-70.0
+		],
+		"barnacles-rd-crashout": [
+			-150.0,
+			-70.0
+		],
+		"barnacles-rd-angry": [
+			-150.0,
+			-70.0
+		],
+		"barnacles-sans-gacha": [
+			-150.0,
+			0.0
+		],
+		"barnacles-sans": [
+			-2150.0,
+			250.0
+		],
+		"barnacles-sans-bw": [
+			-2150.0,
+			0.0
+		],
+		"barnacles-sans-crashout": [
+			-3150.0,
+			250.0
+		],
+		"barnacles-sans-death": [
+			-2150.0,
+			250.0
+		]
+	},
+	"poses": {},
+	"cnScales": {
+		"barnacles-gacha": 1.5,
+		"barnacles-hereweare": 1.5,
+		"barnacles-main": 1.5,
+		"barnacles-perspective": 1.5,
+		"barnacles-void": 1.5,
+		"barnacles-crashout": 1.1099999999999999,
+		"barnacles-phase2": 1.5,
+		"barnacles-final": 1.5,
+		"barnacles-rd-gacha": 1.5,
+		"barnacles-rd": 1.5,
+		"barnacles-rd-sad": 1.5,
+		"barnacles-rainbow-spatula": 1.5,
+		"barnacles-rd-bw": 1.5,
+		"barnacles-rd-crashout": 1.5,
+		"barnacles-rd-angry": 1.5,
+		"barnacles-sans-gacha": 1.25,
+		"barnacles-sans": 1.25,
+		"barnacles-sans-bw": 1.25,
+		"barnacles-sans-crashout": 0.9375,
+		"barnacles-sans-death": 1.25
+	},
+	"textures": {
+		"barnacles/stage/bg_barnacles1": {
+			"f": [
+				0.779987,
+				0.780049
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				6236,
+				4060
+			]
+		},
+		"barnacles/stage/bg_barnacles2": {
+			"f": [
+				0.780052,
+				0.779755
+			],
+			"crop": [
+				316,
+				1716
+			],
+			"size": [
+				6236,
+				4060
+			]
+		},
+		"barnacles/stage/fg_barnacles": {
+			"f": [
+				0.779922,
+				0.779995
+			],
+			"crop": [
+				70,
+				351
+			],
+			"size": [
+				6236,
+				4060
+			]
+		}
+	},
+	"songLength": 308252
+}

@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="fuseBurn.png">
+	<!-- Created with Adobe Animate version 23.0.0.407 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="fuseBurn0000" x="10" y="10" width="117" height="109"/>
+	<SubTexture name="fuseBurn0001" x="10" y="10" width="117" height="109"/>
+	<SubTexture name="fuseBurn0002" x="137" y="10" width="92" height="98" frameX="-15" frameY="-8" frameWidth="117" frameHeight="109"/>
+	<SubTexture name="fuseBurn0003" x="137" y="10" width="92" height="98" frameX="-15" frameY="-8" frameWidth="117" frameHeight="109"/>
+	<SubTexture name="fuseBurn0004" x="137" y="118" width="99" height="76" frameX="-8" frameY="-20" frameWidth="117" frameHeight="109"/>
+	<SubTexture name="fuseBurn0005" x="137" y="118" width="99" height="76" frameX="-8" frameY="-20" frameWidth="117" frameHeight="109"/>
+</TextureAtlas>

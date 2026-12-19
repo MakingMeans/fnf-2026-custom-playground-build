@@ -1,0 +1,61 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				7,
+				-160
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "finn idle",
+			"indices": []
+		},
+		{
+			"offsets": [
+				8,
+				-116
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "laugh",
+			"indices": [],
+			"name": "finn laugh"
+		},
+		{
+			"loop": true,
+			"offsets": [
+				7,
+				-160
+			],
+			"anim": "idle-loop",
+			"fps": 24,
+			"name": "finn idle",
+			"indices": [
+				12,
+				13,
+				14
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pibby/pibby-falsefinn",
+	"position": [
+		82,
+		160
+	],
+	"healthicon": "pibby-finn-black",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		0,
+		0
+	],
+	"camera_position": [
+		-92,
+		40
+	],
+	"sing_duration": 3.8,
+	"scale": 2.5,
+	"vocals_file": ""
+}

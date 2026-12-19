@@ -1,0 +1,160 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "ruv idle0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "idle-loop",
+			"name": "ruv idle0",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "ruv left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				162,
+				9
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "ruv down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				3,
+				-71
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "ruv up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				11,
+				44
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "ruv right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-58,
+				-16
+			]
+		},
+		{
+			"anim": "singLEFT-loop",
+			"name": "ruv left",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				164,
+				9
+			]
+		},
+		{
+			"anim": "singDOWN-loop",
+			"name": "ruv down",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				3,
+				-71
+			]
+		},
+		{
+			"anim": "singUP-loop",
+			"name": "ruv up",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				11,
+				44
+			]
+		},
+		{
+			"anim": "singRIGHT-loop",
+			"name": "ruv right",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				-63,
+				-21
+			]
+		}
+	],
+	"image": "characters/mfm/mfm-ruv",
+	"scale": 1.0,
+	"sing_duration": 4,
+	"healthicon": "mfm-ruv",
+	"position": [
+		-240,
+		-761
+	],
+	"camera_position": [
+		0,
+		-380
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

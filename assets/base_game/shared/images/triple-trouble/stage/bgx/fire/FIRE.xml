@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="fire.png">
+	<!-- Created with Adobe Animate version 24.0.10.14 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="fuego true instancia 10000" x="0" y="248" width="1165" height="244" frameX="-16" frameY="-12" frameWidth="1206" frameHeight="266"/>
+	<SubTexture name="fuego true instancia 10001" x="0" y="248" width="1165" height="244" frameX="-16" frameY="-12" frameWidth="1206" frameHeight="266"/>
+	<SubTexture name="fuego true instancia 10002" x="0" y="738" width="1169" height="236" frameX="-9" frameY="-20" frameWidth="1206" frameHeight="266"/>
+	<SubTexture name="fuego true instancia 10003" x="0" y="738" width="1169" height="236" frameX="-9" frameY="-20" frameWidth="1206" frameHeight="266"/>
+	<SubTexture name="fuego true instancia 10004" x="0" y="0" width="1156" height="246" frameX="-11" frameY="-11" frameWidth="1206" frameHeight="266"/>
+	<SubTexture name="fuego true instancia 10005" x="0" y="0" width="1156" height="246" frameX="-11" frameY="-11" frameWidth="1206" frameHeight="266"/>
+	<SubTexture name="fuego true instancia 10006" x="0" y="976" width="1183" height="234" frameX="-12" frameY="-22" frameWidth="1206" frameHeight="266"/>
+	<SubTexture name="fuego true instancia 10007" x="0" y="976" width="1183" height="234" frameX="-12" frameY="-22" frameWidth="1206" frameHeight="266"/>
+	<SubTexture name="fuego true instancia 10008" x="0" y="494" width="1172" height="242" frameX="-11" frameY="-14" frameWidth="1206" frameHeight="266"/>
+	<SubTexture name="fuego true instancia 10009" x="0" y="494" width="1172" height="242" frameX="-11" frameY="-14" frameWidth="1206" frameHeight="266"/>
+</TextureAtlas>

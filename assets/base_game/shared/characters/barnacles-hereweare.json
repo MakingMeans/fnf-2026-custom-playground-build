@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "hereweare",
+			"name": "see",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/here_we_are",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-dbtg-gacha",
+	"flip_x": false,
+	"healthbar_colors": [
+		133,
+		107,
+		0
+	],
+	"camera_position": [
+		579.0,
+		170.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.5,
+	"vocals_file": ""
+}

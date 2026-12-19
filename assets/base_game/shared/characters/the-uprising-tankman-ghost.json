@@ -1,0 +1,145 @@
+{
+	"animations": [
+		{
+			"anim": "angry",
+			"name": "angry",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-67.75,
+				-62.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-65.75,
+				-68.0
+			]
+		},
+		{
+			"anim": "idle-mad",
+			"name": "idle-mad",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-65.75,
+				-68.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-71.75,
+				-72.0
+			]
+		},
+		{
+			"anim": "singDOWN-mad",
+			"name": "down-mad",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-68.75,
+				-79.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-56.75,
+				-68.0
+			]
+		},
+		{
+			"anim": "singLEFT-mad",
+			"name": "left-mad",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-54.75,
+				-63.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-61.75,
+				-65.0
+			]
+		},
+		{
+			"anim": "singRIGHT-mad",
+			"name": "right-mad",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-66.75,
+				-58.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-74.75,
+				-43.0
+			]
+		},
+		{
+			"anim": "singUP-mad",
+			"name": "up-mad",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-55.75,
+				-35.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/the-uprising/the_uprising_tankmanghost",
+	"position": [
+		1000.0,
+		0.0
+	],
+	"healthicon": "tankman",
+	"flip_x": false,
+	"healthbar_colors": [
+		18,
+		30,
+		66
+	],
+	"camera_position": [
+		978.5,
+		-60.0
+	],
+	"sing_duration": 6.364,
+	"scale": 1.25,
+	"vocals_file": ""
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="lava_part_2.png">
+	<SubTexture name="lava part 20000" x="1" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20001" x="1" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20002" x="1" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20003" x="1" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20004" x="1" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20005" x="1" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20006" x="1" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20007" x="2662" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20008" x="2662" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20009" x="2662" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20010" x="2662" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20011" x="2662" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20012" x="2662" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20013" x="2662" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+	<SubTexture name="lava part 20014" x="1" y="1" width="2658" height="799" frameX="-0" frameY="-56" frameWidth="2658" frameHeight="855"/>
+</TextureAtlas>

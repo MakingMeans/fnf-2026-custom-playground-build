@@ -1,0 +1,90 @@
+{
+	"title": "kinemOrto",
+	"subtitle": "* by Chezzar/pause(0.5)/\n* ft. David0414",
+	"color": null,
+	"stageZoom": 0.55,
+	"lineZooms": {
+		"0": -1,
+		"1": 0.63,
+		"2": -1
+	},
+	"linePoints": {
+		"2": [
+			901.5,
+			358.5
+		]
+	},
+	"skins": {
+		"health": "snowdin",
+		"time": "snowdin",
+		"notes": "default",
+		"splash": null
+	},
+	"strumRatios": {
+		"0": 0.25,
+		"1": 0.75
+	},
+	"pause": {
+		"character": "kinemorto",
+		"x": 0,
+		"y": 0,
+		"stats": "* PAPYRUS - 8 ATK 2 DEF\n* He likes to say NYEH HEH HEH.\n* Will capture the human.",
+		"isMonster": false
+	},
+	"gameOver": {
+		"isMonster": false,
+		"quote": "BOYFRIEND, you need to wake up!",
+		"voice": "gf",
+		"music": "kinemorto/gameover",
+		"retry": "kinemorto/gameover-retry"
+	},
+	"events": [
+		"Add Camera Zoom",
+		"Bloom Effect",
+		"Camera Flash",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Change Character",
+		"Change Character Offset",
+		"Change HUD Alpha",
+		"Change Scroll Speed",
+		"Change Stage Zoom",
+		"Character Ecco",
+		"Cinematic Bars",
+		"Contrast Effect",
+		"HScript Call",
+		"Idle Cam Movement",
+		"Lyrics",
+		"Play Animation",
+		"Saturation Effect",
+		"Screen Coverer",
+		"Screen Vignette",
+		"Update Pause Infos"
+	],
+	"videos": {},
+	"extraLines": {},
+	"camOffsets": {
+		"kinemorto-papyrus": [
+			80.0,
+			20.0
+		],
+		"kinemorto-sans": [
+			290.0,
+			-100.0
+		],
+		"kinemorto-bf": [
+			-265.0,
+			-80.0
+		]
+	},
+	"iconOffsets": {
+		"kinemorto-sans": [
+			0.0,
+			-2.0
+		]
+	},
+	"textures": {
+		"kinemorto/snowdin_river/papyrus_blowing_up": 0.68
+	},
+	"songLength": 192857
+}

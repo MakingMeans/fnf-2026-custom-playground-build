@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="papyrus_blowing_up.png">
+	<SubTexture name="pop off girl0000" x="1" y="1" width="1305" height="734" frameX="0" frameY="0" frameWidth="1306" frameHeight="734"/>
+	<SubTexture name="pop off girl0001" x="1308" y="1" width="1306" height="734" frameX="0" frameY="0" frameWidth="1306" frameHeight="734"/>
+	<SubTexture name="pop off girl0001" x="1308" y="1" width="1306" height="734" frameX="0" frameY="0" frameWidth="1306" frameHeight="734"/>
+</TextureAtlas>

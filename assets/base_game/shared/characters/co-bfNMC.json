@@ -1,0 +1,161 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF idle dance instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-159.12,
+				-38.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-207.12,
+				16.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE RIGHT instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-194.12,
+				-38.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE LEFT instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-130.12,
+				-41.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-187.12,
+				-75.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "BF NOTE UP MISS instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-215.12,
+				-23.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "BF NOTE RIGHT MISS instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-215.12,
+				-16.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "BF NOTE LEFT MISS instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-182.12,
+				-21.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "BF NOTE UP MISS instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-212.12,
+				-18.0
+			]
+		},
+		{
+			"anim": "attack",
+			"name": "0BF attack instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				937.88,
+				-47.0
+			]
+		},
+		{
+			"anim": "dodge",
+			"name": "boyfriend dodge instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-175.12,
+				-50.0
+			]
+		},
+		{
+			"anim": "hurt",
+			"name": "BF hit instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-111.12,
+				14.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bfNMC",
+	"scale": 1.25,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		816.0,
+		933.0
+	],
+	"camera_position": [
+		720.0,
+		-50.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		1551.0,
+		400.0
+	]
+}

@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				318.7,
+				316.9
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "Carpeta de elementos duplicados/idle copia 2",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				280.1,
+				317.5
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				558.6,
+				301.2
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				445.8,
+				210.5
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "Carpeta de elementos duplicados/down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				432.3,
+				379.2
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				511.0,
+				81.3
+			],
+			"anim": "laugh",
+			"fps": 24,
+			"name": "risa",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/triple-trouble/xeno",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "triple-trouble-xeno",
+	"flip_x": true,
+	"healthbar_colors": [
+		36,
+		0,
+		116
+	],
+	"camera_position": [
+		-170,
+		-80
+	],
+	"sing_duration": 7.99999999999999,
+	"scale": 2
+}

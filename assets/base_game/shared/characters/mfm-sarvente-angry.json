@@ -1,0 +1,279 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "sarvente idle angry0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "tired",
+			"name": "sarvente tired",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-82,
+				-63
+			]
+		},
+		{
+			"anim": "idle-loop",
+			"name": "sarvente idle angry0",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				11,
+				12,
+				13,
+				14
+			],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "sarvente left angry0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				202,
+				22
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "sarvente down angry0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				69,
+				-50
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "sarvente up angry0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1,
+				86
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "sarvente right angry0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-88,
+				13
+			]
+		},
+		{
+			"anim": "singLEFT-loop",
+			"name": "sarvente left angry0",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				202,
+				22
+			]
+		},
+		{
+			"anim": "singDOWN-loop",
+			"name": "sarvente down angry0",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				69,
+				-50
+			]
+		},
+		{
+			"anim": "singUP-loop",
+			"name": "sarvente up angry0",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				1,
+				86
+			]
+		},
+		{
+			"anim": "singRIGHT-loop",
+			"name": "sarvente right angry0",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				-88,
+				13
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "sarvente left angry alt0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				128,
+				-10
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "sarvente down angry alt0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				31,
+				-73
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "sarvente up angry alt0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-51,
+				116
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "sarvente right angry alt0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-87,
+				16
+			]
+		},
+		{
+			"anim": "singLEFT-alt-loop",
+			"name": "sarvente left angry alt0",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				128,
+				-10
+			]
+		},
+		{
+			"anim": "singDOWN-alt-loop",
+			"name": "sarvente down angry alt0",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				31,
+				-73
+			]
+		},
+		{
+			"anim": "singUP-alt-loop",
+			"name": "sarvente up angry alt0",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				-51,
+				116
+			]
+		},
+		{
+			"anim": "singRIGHT-alt-loop",
+			"name": "sarvente right angry alt0",
+			"fps": 24,
+			"loop": true,
+			"indices": [
+				3,
+				4,
+				5,
+				6
+			],
+			"offsets": [
+				-87,
+				16
+			]
+		}
+	],
+	"image": "characters/mfm/mfm-sarvente-angry",
+	"scale": 1.0,
+	"sing_duration": 4,
+	"healthicon": "mfm-sarvente-angry",
+	"position": [
+		-254,
+		-743
+	],
+	"camera_position": [
+		0,
+		-372
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

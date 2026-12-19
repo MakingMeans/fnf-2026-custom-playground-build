@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				125.3,
+				243.7
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				101.8,
+				208.8
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				121.6,
+				282.9
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				61.7,
+				227.1
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				115.2,
+				400.6
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/fmn/fmn-doll",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "fmn-doll",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"camera_position": [
+		421.0,
+		160.0
+	],
+	"sing_duration": 3.636,
+	"scale": 0.7,
+	"vocals_file": ""
+}

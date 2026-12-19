@@ -2,7 +2,7 @@
 boton "codes" del menu principal.
 
 Uso:  python tools/ports/gorefield_codes.py [carpeta del mod] [--force]
-      (por defecto <MODS>/field/mods/gorefield)
+      (por defecto <MODS>/gorefield (antes field)/mods/gorefield)
 Solo lee la carpeta del mod (no la toca).
 
 En el mod los codigos estan dentro del menu de historia (data/states/gorefield/StoryMenuScreen.hx, "CODES MENU" y
@@ -40,14 +40,14 @@ import os
 import shutil
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 args = list(sys.argv[1:])
 FORCE = '--force' in args
 if FORCE:
     args.remove('--force')
-MOD = args[0] if args else MODS + '/field/mods/gorefield'
+MOD = args[0] if args else mod_dir('field') + '/mods/gorefield'
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 FONTS = os.path.join(ROOT, 'assets', 'fonts')
 

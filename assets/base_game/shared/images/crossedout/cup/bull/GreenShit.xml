@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="GreenShit.png">
+	<SubTexture name="GreenShit01 instance 10000" x="217" y="707" width="135" height="134" frameX="0" frameY="-79" frameWidth="914" frameHeight="280"/>
+	<SubTexture name="GreenShit01 instance 10001" x="169" y="529" width="122" height="141" frameX="-73" frameY="-75" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10002" x="0" y="707" width="113" height="140" frameX="-142" frameY="-75" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10003" x="268" y="849" width="119" height="133" frameX="-203" frameY="-80" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10004" x="137" y="849" width="129" height="133" frameX="-264" frameY="-83" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10005" x="354" y="707" width="111" height="134" frameX="-337" frameY="-83" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10006" x="115" y="707" width="100" height="138" frameX="-407" frameY="-82" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10007" x="293" y="529" width="119" height="140" frameX="-456" frameY="-79" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10008" x="0" y="849" width="135" height="133" frameX="-519" frameY="-82" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10009" x="169" y="529" width="122" height="141" frameX="-592" frameY="-78" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10010" x="0" y="707" width="113" height="140" frameX="-661" frameY="-78" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10011" x="0" y="849" width="135" height="133" frameX="-714" frameY="-83" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10012" x="0" y="529" width="167" height="176" frameX="-709" frameY="-61" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10013" x="0" y="281" width="224" height="246" frameX="-685" frameY="-16" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10014" x="239" y="0" width="226" height="257" frameX="-681" frameY="-17" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10015" x="0" y="0" width="237" height="279" frameX="-675" frameY="0" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10016" x="0" y="0" width="237" height="279" frameX="-675" frameY="0" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10017" x="226" y="281" width="206" height="239" frameX="-690" frameY="-20" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10018" x="226" y="281" width="206" height="239" frameX="-690" frameY="-20" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit01 instance 10019" x="226" y="281" width="206" height="239" frameX="-690" frameY="-20" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10000" x="0" y="849" width="135" height="133" frameX="0" frameY="-126" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10001" x="169" y="529" width="122" height="141" frameX="-73" frameY="-86" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10002" x="0" y="707" width="113" height="140" frameX="-142" frameY="-58" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10003" x="268" y="849" width="119" height="133" frameX="-204" frameY="-40" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10004" x="137" y="849" width="129" height="133" frameX="-265" frameY="-27" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10005" x="354" y="707" width="111" height="134" frameX="-337" frameY="-17" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10006" x="115" y="707" width="100" height="138" frameX="-408" frameY="-13" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10007" x="293" y="529" width="119" height="140" frameX="-456" frameY="-12" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10008" x="0" y="849" width="135" height="133" frameX="-520" frameY="-21" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10009" x="169" y="529" width="122" height="141" frameX="-592" frameY="-27" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10010" x="0" y="707" width="113" height="140" frameX="-662" frameY="-41" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10011" x="0" y="849" width="135" height="133" frameX="-714" frameY="-64" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10012" x="0" y="529" width="167" height="176" frameX="-707" frameY="-61" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10013" x="0" y="281" width="224" height="246" frameX="-683" frameY="-16" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10014" x="239" y="0" width="226" height="257" frameX="-679" frameY="-17" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10015" x="0" y="0" width="237" height="279" frameX="-673" frameY="0" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10016" x="0" y="0" width="237" height="279" frameX="-673" frameY="0" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10017" x="226" y="281" width="206" height="239" frameX="-688" frameY="-20" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10018" x="226" y="281" width="206" height="239" frameX="-688" frameY="-20" frameWidth="922" frameHeight="299"/>
+	<SubTexture name="GreenShit02 instance 10019" x="226" y="281" width="206" height="239" frameX="-688" frameY="-20" frameWidth="922" frameHeight="299"/>
+</TextureAtlas>

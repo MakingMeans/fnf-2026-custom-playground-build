@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Cuphead Hadoken.png">
+	<SubTexture name="BurstFX instance 10000" x="0" y="2536" width="505" height="470" frameX="-226" frameY="-210" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="BurstFX instance 10001" x="2299" y="1788" width="592" height="543" frameX="-181" frameY="-170" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="BurstFX instance 10002" x="1610" y="1788" width="687" height="637" frameX="-138" frameY="-127" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="BurstFX instance 10003" x="844" y="1788" width="764" height="698" frameX="-105" frameY="-106" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="BurstFX instance 10004" x="0" y="1788" width="842" height="746" frameX="-69" frameY="-86" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="BurstFX instance 10005" x="1909" y="917" width="879" height="777" frameX="-55" frameY="-71" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="BurstFX instance 10006" x="982" y="917" width="925" height="834" frameX="-37" frameY="-41" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="BurstFX instance 10007" x="0" y="917" width="980" height="869" frameX="-17" frameY="-30" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="BurstFX instance 10008" x="1873" y="0" width="971" height="870" frameX="-2" frameY="-23" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="BurstFX instance 10009" x="940" y="0" width="931" height="915" frameX="-63" frameY="-1" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="BurstFX instance 10010" x="0" y="0" width="938" height="915" frameX="-56" frameY="-1" frameWidth="1002" frameHeight="919"/>
+	<SubTexture name="Hadolen instance 10000" x="676" y="3008" width="820" height="315" frameX="0" frameY="-15" frameWidth="831" frameHeight="369"/>
+	<SubTexture name="Hadolen instance 10001" x="0" y="3008" width="674" height="316" frameX="-142" frameY="-17" frameWidth="831" frameHeight="369"/>
+	<SubTexture name="Hadolen instance 10002" x="0" y="3326" width="744" height="308" frameX="-81" frameY="-20" frameWidth="831" frameHeight="369"/>
+	<SubTexture name="Hadolen instance 10003" x="1918" y="2536" width="765" height="322" frameX="-66" frameY="-16" frameWidth="831" frameHeight="369"/>
+	<SubTexture name="Hadolen instance 10004" x="507" y="2536" width="699" height="345" frameX="-119" frameY="0" frameWidth="831" frameHeight="369"/>
+	<SubTexture name="Hadolen instance 10005" x="1208" y="2536" width="708" height="335" frameX="-109" frameY="-18" frameWidth="831" frameHeight="369"/>
+	<SubTexture name="Hadolen instance 10006" x="746" y="3326" width="703" height="306" frameX="-123" frameY="-29" frameWidth="831" frameHeight="369"/>
+	<SubTexture name="Hadolen instance 10007" x="1498" y="3008" width="765" height="310" frameX="-58" frameY="-31" frameWidth="831" frameHeight="369"/>
+</TextureAtlas>

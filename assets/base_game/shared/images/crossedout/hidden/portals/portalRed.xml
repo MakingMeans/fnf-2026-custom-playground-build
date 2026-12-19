@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="portalRed.png">
+	<SubTexture name="Idle instance 10000" x="286" y="0" width="139" height="145" frameX="-28" frameY="-23" frameWidth="198" frameHeight="198"/>
+	<SubTexture name="Idle instance 10001" x="281" y="295" width="138" height="142" frameX="-28" frameY="-26" frameWidth="197" frameHeight="198"/>
+	<SubTexture name="Idle instance 10002" x="0" y="148" width="139" height="145" frameX="-28" frameY="-23" frameWidth="198" frameHeight="198"/>
+	<SubTexture name="Idle instance 10003" x="140" y="295" width="139" height="143" frameX="-28" frameY="-26" frameWidth="198" frameHeight="199"/>
+	<SubTexture name="Idle instance 10004" x="0" y="295" width="138" height="144" frameX="-28" frameY="-25" frameWidth="197" frameHeight="199"/>
+	<SubTexture name="Idle instance 10005" x="0" y="0" width="144" height="146" frameX="-25" frameY="-26" frameWidth="198" frameHeight="199"/>
+	<SubTexture name="Idle instance 10006" x="141" y="148" width="139" height="145" frameX="-28" frameY="-23" frameWidth="198" frameHeight="198"/>
+	<SubTexture name="Idle instance 10007" x="146" y="0" width="138" height="146" frameX="-28" frameY="-26" frameWidth="197" frameHeight="198"/>
+	<SubTexture name="Idle instance 10008" x="282" y="148" width="139" height="145" frameX="-28" frameY="-23" frameWidth="198" frameHeight="198"/>
+</TextureAtlas>

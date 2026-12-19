@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="alert.png">
+	<SubTexture name="kb_attack_animation_alert-single0000" x="635" y="216" width="232" height="205" frameX="-13" frameY="-27" frameWidth="256" frameHeight="256"/>
+	<SubTexture name="kb_attack_animation_alert-single0001" x="0" y="430" width="230" height="203" frameX="-14" frameY="-28" frameWidth="256" frameHeight="256"/>
+	<SubTexture name="kb_attack_animation_alert-single0002" x="232" y="430" width="230" height="203" frameX="-14" frameY="-28" frameWidth="256" frameHeight="256"/>
+	<SubTexture name="kb_attack_animation_alert-single0003" x="464" y="430" width="230" height="203" frameX="-14" frameY="-28" frameWidth="256" frameHeight="256"/>
+	<SubTexture name="kb_attack_animation_alert-single0004" x="696" y="430" width="230" height="203" frameX="-14" frameY="-28" frameWidth="256" frameHeight="256"/>
+	<SubTexture name="kb_attack_animation_alert-single0005" x="928" y="430" width="1" height="1" frameX="0" frameY="0" frameWidth="256" frameHeight="256"/>
+	<SubTexture name="kb_attack_animation_alert-double0000" x="0" y="0" width="318" height="214" frameX="-31" frameY="-37" frameWidth="378" frameHeight="277"/>
+	<SubTexture name="kb_attack_animation_alert-double0001" x="320" y="0" width="317" height="212" frameX="-31" frameY="-38" frameWidth="378" frameHeight="277"/>
+	<SubTexture name="kb_attack_animation_alert-double0002" x="639" y="0" width="317" height="212" frameX="-31" frameY="-38" frameWidth="378" frameHeight="277"/>
+	<SubTexture name="kb_attack_animation_alert-double0003" x="0" y="216" width="316" height="212" frameX="-31" frameY="-38" frameWidth="378" frameHeight="277"/>
+	<SubTexture name="kb_attack_animation_alert-double0004" x="318" y="216" width="315" height="212" frameX="-31" frameY="-38" frameWidth="378" frameHeight="277"/>
+	<SubTexture name="kb_attack_animation_alert-double0005" x="928" y="430" width="1" height="1" frameX="0" frameY="0" frameWidth="378" frameHeight="277"/>
+</TextureAtlas>

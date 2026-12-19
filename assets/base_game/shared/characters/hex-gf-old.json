@@ -1,0 +1,127 @@
+{
+	"animations": [
+		{
+			"anim": "danceLeft",
+			"name": "GF Dancing Beat",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				30,
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			],
+			"offsets": [
+				0,
+				-9
+			]
+		},
+		{
+			"anim": "danceRight",
+			"name": "GF Dancing Beat",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23,
+				24,
+				25,
+				26,
+				27,
+				28,
+				29
+			],
+			"offsets": [
+				0,
+				-9
+			]
+		},
+		{
+			"anim": "cheer",
+			"name": "GF Cheer",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "combo50",
+			"name": "GF Cheer",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "drop70",
+			"name": "gf sad",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12
+			],
+			"offsets": [
+				2,
+				-21
+			]
+		}
+	],
+	"image": "characters/hex/hex-gf-old",
+	"scale": 1,
+	"sing_duration": 8.0,
+	"healthicon": "gf",
+	"position": [
+		-352,
+		-648
+	],
+	"camera_position": [
+		0,
+		-324
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		165,
+		0,
+		77
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

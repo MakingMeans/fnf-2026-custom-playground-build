@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="teto-house.png">
+	<SubTexture name="Teto Estandar0000" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0001" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0002" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0003" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0004" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0005" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0006" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0007" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0008" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0009" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0010" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0011" x="0" y="430" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0012" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0013" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0014" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0015" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0016" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0017" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0018" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0019" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0020" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0021" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0022" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0023" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0024" x="919" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto House Down0000" x="739" y="430" width="222" height="326" frameX="-4" frameY="-1" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0001" x="739" y="430" width="222" height="326" frameX="-4" frameY="-1" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0002" x="739" y="430" width="222" height="326" frameX="-4" frameY="-1" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0003" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0004" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0005" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0006" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0007" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0008" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0009" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0010" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0011" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0012" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0013" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Down0014" x="963" y="430" width="218" height="324" frameX="0" frameY="0" frameWidth="227" frameHeight="327"/>
+	<SubTexture name="Teto House Left0000" x="459" y="0" width="228" height="417" frameX="0" frameY="-2" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0001" x="459" y="0" width="228" height="417" frameX="0" frameY="-2" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0002" x="459" y="0" width="228" height="417" frameX="0" frameY="-2" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0003" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0004" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0005" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0006" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0007" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0008" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0009" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0010" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0011" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0012" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0013" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Left0014" x="235" y="0" width="222" height="419" frameX="-10" frameY="0" frameWidth="232" frameHeight="419"/>
+	<SubTexture name="Teto House Right0000" x="469" y="430" width="268" height="362" frameX="0" frameY="-4" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0001" x="469" y="430" width="268" height="362" frameX="0" frameY="-4" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0002" x="469" y="430" width="268" height="362" frameX="0" frameY="-4" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0003" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0004" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0005" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0006" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0007" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0008" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0009" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0010" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0011" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0012" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0013" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Right0014" x="224" y="430" width="243" height="371" frameX="-17" frameY="0" frameWidth="268" frameHeight="371"/>
+	<SubTexture name="Teto House Up0000" x="0" y="0" width="233" height="428" frameX="0" frameY="0" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0001" x="0" y="0" width="233" height="428" frameX="0" frameY="0" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0002" x="0" y="0" width="233" height="428" frameX="0" frameY="0" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0003" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0004" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0005" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0006" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0007" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0008" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0009" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0010" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0011" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0012" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0013" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+	<SubTexture name="Teto House Up0014" x="689" y="0" width="228" height="415" frameX="-6" frameY="-10" frameWidth="234" frameHeight="428"/>
+</TextureAtlas>

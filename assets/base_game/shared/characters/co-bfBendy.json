@@ -1,0 +1,172 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF idle dance copy 2 instance ",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-116.06,
+				-89.82
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP copy 2 instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-156.31,
+				-27.72
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE RIGHT copy 2 instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-134.46,
+				-88.67
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE LEFT copy 2 instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-62.01,
+				-94.42
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN copy 2 instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-133.31,
+				-128.92
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "BF NOTE UP copy 2 instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-150.56,
+				-25.42
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "BF NOTE RIGHT copy 2 instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-134.46,
+				-89.82
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "BF NOTE LEFT copy 2 instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-62.01,
+				-93.27
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "BF NOTE DOWN copy 2 instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-133.31,
+				-128.92
+			]
+		},
+		{
+			"anim": "attackRight",
+			"name": "Attack instance 2",
+			"fps": 28,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-142.51,
+				78.08
+			]
+		},
+		{
+			"anim": "attackLeft",
+			"name": "Attack instance 1",
+			"fps": 28,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				392.24,
+				76.93
+			]
+		},
+		{
+			"anim": "dodge",
+			"name": "Dodge instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-97.66,
+				-72.57
+			]
+		},
+		{
+			"anim": "ouchy",
+			"name": "Ouch instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-101.11,
+				76.93
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bfBendy",
+	"scale": 1.552795,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		700.0,
+		710.0
+	],
+	"camera_position": [
+		400.0,
+		-50.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		851.0,
+		693.0
+	]
+}

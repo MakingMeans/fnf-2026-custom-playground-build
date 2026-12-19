@@ -1,0 +1,108 @@
+{
+	"directory": "",
+	"defaultZoom": 0.9,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": false,
+	"boyfriend": [
+		989.5,
+		885
+	],
+	"opponent": [
+		335,
+		885
+	],
+	"girlfriend": [
+		751.5,
+		787
+	],
+	"camera_boyfriend": [
+		-100,
+		-100
+	],
+	"camera_opponent": [
+		150,
+		-100
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"camera_speed": 1,
+	"vslice": {
+		"props": [
+			{
+				"name": "stageBack",
+				"x": -600,
+				"y": -200,
+				"zIndex": 10,
+				"scroll": [
+					0.9,
+					0.9
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "hex/hex-glitcher/weekx_back"
+			},
+			{
+				"name": "stageFront",
+				"x": -650,
+				"y": 600,
+				"zIndex": 20,
+				"scroll": [
+					0.9,
+					0.9
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1.1,
+					1.1
+				],
+				"image": "hex/hex-glitcher/weekx_front"
+			},
+			{
+				"name": "wireBack",
+				"x": -600,
+				"y": -200,
+				"zIndex": 11,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "hex/wire_weekx_back"
+			}
+		],
+		"overlays": [],
+		"zIndex": {
+			"bf": 300,
+			"dad": 200,
+			"gf": 100
+		}
+	}
+}

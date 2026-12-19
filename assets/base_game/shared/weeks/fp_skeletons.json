@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Atrocity",
+			"atrocity-skeleton",
+			[
+				195,
+				195,
+				195
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "atrocity",
+	"weekBefore": "",
+	"weekName": "Atrocity Fan Sprites",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

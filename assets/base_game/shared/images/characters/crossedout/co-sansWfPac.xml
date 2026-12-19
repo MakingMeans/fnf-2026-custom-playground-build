@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="co-sansWfPac.png">
+	<SubTexture name="Down Tired instance 10000" x="1406" y="2587" width="485" height="470" frameX="0" frameY="-28" frameWidth="522" frameHeight="498"/>
+	<SubTexture name="Down Tired instance 10001" x="936" y="2587" width="468" height="488" frameX="-8" frameY="-10" frameWidth="522" frameHeight="498"/>
+	<SubTexture name="Down Tired instance 10002" x="936" y="2587" width="468" height="488" frameX="-8" frameY="-10" frameWidth="522" frameHeight="498"/>
+	<SubTexture name="Down Tired instance 10003" x="2090" y="2083" width="466" height="496" frameX="-10" frameY="-2" frameWidth="522" frameHeight="498"/>
+	<SubTexture name="Down Tired instance 10004" x="2090" y="2083" width="466" height="496" frameX="-10" frameY="-2" frameWidth="522" frameHeight="498"/>
+	<SubTexture name="Down Tired instance 10005" x="1625" y="2083" width="463" height="498" frameX="-12" frameY="0" frameWidth="522" frameHeight="498"/>
+	<SubTexture name="Down Tired instance 10006" x="1625" y="2083" width="463" height="498" frameX="-12" frameY="0" frameWidth="522" frameHeight="498"/>
+	<SubTexture name="Down Tired instance 10007" x="1105" y="2083" width="518" height="498" frameX="-4" frameY="0" frameWidth="522" frameHeight="498"/>
+	<SubTexture name="Down Tired instance 10008" x="1105" y="2083" width="518" height="498" frameX="-4" frameY="0" frameWidth="522" frameHeight="498"/>
+	<SubTexture name="Left Tired instance 10000" x="508" y="2083" width="595" height="498" frameX="0" frameY="-15" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Left Tired instance 10001" x="1958" y="0" width="550" height="513" frameX="-28" frameY="0" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Left Tired instance 10002" x="1958" y="0" width="550" height="513" frameX="-28" frameY="0" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Left Tired instance 10003" x="0" y="542" width="529" height="513" frameX="-40" frameY="0" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Left Tired instance 10004" x="0" y="542" width="529" height="513" frameX="-40" frameY="0" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Left Tired instance 10005" x="531" y="542" width="504" height="513" frameX="-56" frameY="0" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Left Tired instance 10006" x="531" y="542" width="504" height="513" frameX="-56" frameY="0" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Left Tired instance 10007" x="1037" y="542" width="490" height="513" frameX="-61" frameY="0" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Left Tired instance 10008" x="1037" y="542" width="490" height="513" frameX="-61" frameY="0" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Left Tired instance 10009" x="515" y="2587" width="419" height="492" frameX="-59" frameY="-21" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Left Tired instance 10010" x="515" y="2587" width="419" height="492" frameX="-59" frameY="-21" frameWidth="595" frameHeight="513"/>
+	<SubTexture name="Right Tired instance 10000" x="1474" y="1571" width="465" height="507" frameX="-21" frameY="-5" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10001" x="0" y="1057" width="453" height="512" frameX="-12" frameY="0" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10002" x="0" y="1057" width="453" height="512" frameX="-12" frameY="0" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10003" x="455" y="1057" width="448" height="512" frameX="-6" frameY="0" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10004" x="455" y="1057" width="448" height="512" frameX="-6" frameY="0" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10005" x="1394" y="1057" width="453" height="511" frameX="-2" frameY="-1" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10006" x="1394" y="1057" width="453" height="511" frameX="-2" frameY="-1" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10007" x="1394" y="1057" width="453" height="511" frameX="-2" frameY="-1" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10008" x="1849" y="1057" width="453" height="511" frameX="-1" frameY="-1" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10009" x="1849" y="1057" width="453" height="511" frameX="-1" frameY="-1" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10010" x="1849" y="1057" width="453" height="511" frameX="-1" frameY="-1" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10011" x="1941" y="1571" width="512" height="504" frameX="0" frameY="-8" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Right Tired instance 10012" x="1941" y="1571" width="512" height="504" frameX="0" frameY="-8" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10000" x="0" y="2083" width="506" height="502" frameX="0" frameY="-10" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10001" x="0" y="2083" width="506" height="502" frameX="0" frameY="-10" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10002" x="981" y="1571" width="491" height="508" frameX="-6" frameY="-4" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10003" x="981" y="1571" width="491" height="508" frameX="-6" frameY="-4" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10004" x="490" y="1571" width="489" height="509" frameX="-8" frameY="-3" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10005" x="490" y="1571" width="489" height="509" frameX="-8" frameY="-3" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10006" x="0" y="1571" width="488" height="510" frameX="-9" frameY="-2" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10007" x="0" y="1571" width="488" height="510" frameX="-9" frameY="-2" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10008" x="905" y="1057" width="487" height="511" frameX="-10" frameY="-1" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10009" x="905" y="1057" width="487" height="511" frameX="-10" frameY="-1" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10010" x="1529" y="542" width="486" height="512" frameX="-11" frameY="0" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10011" x="1529" y="542" width="486" height="512" frameX="-11" frameY="0" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10012" x="2017" y="542" width="486" height="512" frameX="-11" frameY="0" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Sans FNF Tired instance 10013" x="2017" y="542" width="486" height="512" frameX="-11" frameY="0" frameWidth="506" frameHeight="512"/>
+	<SubTexture name="Up Tired instance 10000" x="0" y="0" width="466" height="540" frameX="-19" frameY="0" frameWidth="564" frameHeight="540"/>
+	<SubTexture name="Up Tired instance 10001" x="468" y="0" width="489" height="518" frameX="-7" frameY="-22" frameWidth="564" frameHeight="540"/>
+	<SubTexture name="Up Tired instance 10002" x="468" y="0" width="489" height="518" frameX="-7" frameY="-22" frameWidth="564" frameHeight="540"/>
+	<SubTexture name="Up Tired instance 10003" x="1459" y="0" width="497" height="516" frameX="-1" frameY="-24" frameWidth="564" frameHeight="540"/>
+	<SubTexture name="Up Tired instance 10004" x="1459" y="0" width="497" height="516" frameX="-1" frameY="-24" frameWidth="564" frameHeight="540"/>
+	<SubTexture name="Up Tired instance 10005" x="959" y="0" width="498" height="517" frameX="0" frameY="-23" frameWidth="564" frameHeight="540"/>
+	<SubTexture name="Up Tired instance 10006" x="959" y="0" width="498" height="517" frameX="0" frameY="-23" frameWidth="564" frameHeight="540"/>
+	<SubTexture name="Up Tired instance 10007" x="0" y="2587" width="513" height="492" frameX="-51" frameY="-48" frameWidth="564" frameHeight="540"/>
+	<SubTexture name="Up Tired instance 10008" x="0" y="2587" width="513" height="492" frameX="-51" frameY="-48" frameWidth="564" frameHeight="540"/>
+</TextureAtlas>

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-127.57,
+				-101.01
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-127.57,
+				-101.01
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-127.57,
+				-101.01
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-127.57,
+				-101.01
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-127.57,
+				-101.01
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/sansnegroblanco",
+	"position": [
+		-950.0,
+		800.0
+	],
+	"healthicon": "bikini-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		254,
+		253,
+		255
+	],
+	"camera_position": [
+		-758.5,
+		931.5
+	],
+	"sing_duration": 5.545,
+	"scale": 2.222222,
+	"vocals_file": ""
+}

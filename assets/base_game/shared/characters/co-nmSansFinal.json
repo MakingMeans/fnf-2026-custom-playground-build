@@ -1,0 +1,84 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "NMSansIdle instance",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-1.65
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "NMSansUp instance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				84.15,
+				-298.65
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "NMSansRight instance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-4.95,
+				-313.5
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "NMSansDown instance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				16.5,
+				-260.7
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "NMSansLeft instance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				14.85,
+				140.25
+			]
+		}
+	],
+	"image": "characters/crossedout/co-nmSansFinal",
+	"scale": 1.65,
+	"sing_duration": 6,
+	"healthicon": "co-nmSansFinal",
+	"position": [
+		-1011.0,
+		542.0
+	],
+	"camera_position": [
+		0.0,
+		0.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		509.0,
+		719.0
+	]
+}

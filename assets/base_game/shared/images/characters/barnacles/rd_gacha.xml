@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="rd_gacha.png">
+	<SubTexture name="idle0000" x="496" y="0" width="252" height="251" frameX="-280" frameY="-193" frameWidth="850" frameHeight="500"/>
+	<SubTexture name="down0000" x="0" y="263" width="252" height="237" frameX="-280" frameY="-207" frameWidth="850" frameHeight="500"/>
+	<SubTexture name="left0000" x="0" y="500" width="244" height="244" frameX="-275" frameY="-199" frameWidth="850" frameHeight="500"/>
+	<SubTexture name="right0000" x="0" y="0" width="249" height="263" frameX="-299" frameY="-195" frameWidth="850" frameHeight="500"/>
+	<SubTexture name="up0000" x="249" y="0" width="247" height="258" frameX="-283" frameY="-190" frameWidth="850" frameHeight="500"/>
+</TextureAtlas>

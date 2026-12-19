@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="foliageLeft.png">
+	<SubTexture name="mini bush0000" x="0" y="411" width="848" height="405" frameX="-1" frameY="0" frameWidth="853" frameHeight="410"/>
+	<SubTexture name="mini bush0001" x="0" y="411" width="848" height="405" frameX="-1" frameY="0" frameWidth="853" frameHeight="410"/>
+	<SubTexture name="mini bush0002" x="0" y="0" width="852" height="409" frameX="0" frameY="-1" frameWidth="853" frameHeight="410"/>
+	<SubTexture name="mini bush0003" x="0" y="0" width="852" height="409" frameX="0" frameY="-1" frameWidth="853" frameHeight="410"/>
+</TextureAtlas>

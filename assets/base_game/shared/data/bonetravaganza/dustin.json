@@ -1,0 +1,136 @@
+{
+	"title": "bonetrAvaganza",
+	"subtitle": "* by Chezzar/pause(0.5)/\n* ft. Mar Mar & Skie",
+	"color": null,
+	"stageZoom": 0.45,
+	"lineZooms": {
+		"0": -1,
+		"1": -1,
+		"2": -1
+	},
+	"linePoints": {
+		"2": [
+			961.5,
+			298.5
+		]
+	},
+	"skins": {
+		"health": "snowdin",
+		"time": "snowdin",
+		"notes": "default",
+		"splash": null
+	},
+	"strumRatios": {
+		"0": 0.25,
+		"1": 0.75,
+		"2": 0.25,
+		"3": 0.25,
+		"4": 0.5
+	},
+	"pause": {
+		"character": "bonetravaganza",
+		"x": 0,
+		"y": 0,
+		"stats": "* PAPYRUS - VERY POWERFUL AND COOL \n* EVERYBODY LOVES HIM!!\n* HUMAN GET BACK TO THE SONG!!",
+		"isMonster": false
+	},
+	"gameOver": {
+		"isMonster": false,
+		"quote": "HUMAN, THE SHOW MUST GO ON!",
+		"voice": "paps",
+		"music": "bonetravaganza/gameover",
+		"retry": "bonetravaganza/gameover-retry"
+	},
+	"events": [
+		"Bloom Effect",
+		"Camera Bump Modulo",
+		"Camera Flash",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Camera Speed",
+		"Change Character",
+		"Change HUD Alpha",
+		"Change Scroll Speed",
+		"Change Stage Zoom",
+		"Change Strum Skin",
+		"Cinematic Bars",
+		"Contrast Effect",
+		"HScript Call",
+		"Lyrics",
+		"New Change HUD Alpha",
+		"Play Animation",
+		"Saturation Effect",
+		"Screen Coverer",
+		"Update Pause Infos",
+		"Video Cutscene"
+	],
+	"videos": {
+		"intro_b": "bonetravaganza/intro_b",
+		"averagesansreaction": "bonetravaganza/averagesansreaction",
+		"special_attack": "bonetravaganza/special_attack"
+	},
+	"extraLines": {
+		"2": {
+			"slot": "dad",
+			"player": false,
+			"characters": [
+				"bonetravaganza-sans"
+			]
+		},
+		"3": {
+			"slot": "dad",
+			"player": false,
+			"characters": [
+				"bonetravaganza-undyne"
+			]
+		},
+		"4": {
+			"slot": "girlfriend",
+			"player": false,
+			"characters": [
+				"bonetravaganza-gf",
+				"bonetravaganza-gf-red",
+				"bonetravaganza-gf-blue"
+			]
+		}
+	},
+	"camOffsets": {
+		"bonetravaganza-paps": [
+			250.0,
+			0.0
+		],
+		"bonetravaganza-bf": [
+			-450.0,
+			0.0
+		],
+		"bonetravaganza-bf-guitar": [
+			50.0,
+			100.0
+		],
+		"bonetravaganza-sans": [
+			250.0,
+			-100.0
+		],
+		"bonetravaganza-undyne": [
+			-180.0,
+			200.0
+		],
+		"bonetravaganza-gf": [
+			-180.0,
+			200.0
+		],
+		"bonetravaganza-gf-red": [
+			-180.0,
+			200.0
+		],
+		"bonetravaganza-gf-blue": [
+			-180.0,
+			200.0
+		]
+	},
+	"iconOffsets": {},
+	"textures": {
+		"bonetravaganza/bone_stage/monster_heart": 0.200195
+	},
+	"songLength": 349200
+}

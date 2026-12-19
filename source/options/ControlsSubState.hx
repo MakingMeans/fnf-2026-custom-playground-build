@@ -43,6 +43,7 @@ class ControlsSubState extends MusicBeatSubstate
 		[true, 'Back', 'back', 'Back'],
 		[true, 'Pause', 'pause', 'Pause'],
 		[true, 'Dodge', 'dodge', 'Dodge'],
+		[true, 'Attack', 'attack', 'Attack'],
 		[true],
 		[true, 'DANMAKU'],
 		[true, 'Up', 'dm_up', 'Danmaku Up'],

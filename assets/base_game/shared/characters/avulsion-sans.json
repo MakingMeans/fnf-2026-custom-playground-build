@@ -1,0 +1,101 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "loop",
+			"name": "press_loop",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-74.0,
+				-58.0
+			]
+		},
+		{
+			"anim": "press",
+			"name": "press0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-74.0,
+				-58.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-35.0,
+				-62.45
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-75.0,
+				-58.45
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-73.27,
+				-55.9
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-73.5,
+				-57.2
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/avulsion/avulsion_sans_avulsion",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "avulsion-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		61,
+		60,
+		69
+	],
+	"camera_position": [
+		841.5,
+		380.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

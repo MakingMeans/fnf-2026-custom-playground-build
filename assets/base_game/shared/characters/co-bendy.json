@@ -1,0 +1,95 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Bendy Idle instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				242.4,
+				312.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "B-Right instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-38.4,
+				163.2
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "bendydown instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-79.2,
+				165.6
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				28.8,
+				580.8
+			]
+		},
+		{
+			"anim": "roar",
+			"name": "Scream instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				14.4,
+				144.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bendy",
+	"scale": 2.4,
+	"sing_duration": 6,
+	"healthicon": "co-bendy",
+	"position": [
+		-340.0,
+		170.0
+	],
+	"camera_position": [
+		350.0,
+		0.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		22,
+		22,
+		22
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		634.0,
+		534.0
+	]
+}

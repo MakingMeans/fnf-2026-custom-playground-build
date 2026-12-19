@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="branchLeft">
+	<!-- Created with Adobe Animate version 24.0.10.14 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="branch right instance 10000" x="10" y="10" width="1177" height="1089" frameX="-8" frameY="-4" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10001" x="10" y="10" width="1177" height="1089" frameX="-8" frameY="-4" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10002" x="10" y="10" width="1177" height="1089" frameX="-8" frameY="-4" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10003" x="10" y="10" width="1177" height="1089" frameX="-8" frameY="-4" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10004" x="1197" y="10" width="1177" height="1092" frameX="-3" frameY="0" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10005" x="1197" y="10" width="1177" height="1092" frameX="-3" frameY="0" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10006" x="1197" y="10" width="1177" height="1092" frameX="-3" frameY="0" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10007" x="1197" y="10" width="1177" height="1092" frameX="-3" frameY="0" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10008" x="2384" y="10" width="1199" height="1116" frameX="0" frameY="-1" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10009" x="2384" y="10" width="1199" height="1116" frameX="0" frameY="-1" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10010" x="2384" y="10" width="1199" height="1116" frameX="0" frameY="-1" frameWidth="1199" frameHeight="1117"/>
+	<SubTexture name="branch right instance 10011" x="2384" y="10" width="1199" height="1116" frameX="0" frameY="-1" frameWidth="1199" frameHeight="1117"/>
+</TextureAtlas>

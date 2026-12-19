@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Cupheadshoot.png">
+	<SubTexture name="BulletFX_H-Tween_02 instance 10000" x="226" y="1156" width="47" height="23" frameX="0" frameY="-207" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10001" x="585" y="1128" width="101" height="25" frameX="-53" frameY="-206" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10002" x="200" y="1128" width="199" height="25" frameX="-60" frameY="-205" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10003" x="568" y="1048" width="218" height="26" frameX="-146" frameY="-203" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10004" x="401" y="1128" width="182" height="25" frameX="-285" frameY="-206" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10005" x="0" y="1048" width="220" height="78" frameX="-370" frameY="-174" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10006" x="360" y="815" width="113" height="112" frameX="-487" frameY="-158" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10007" x="0" y="815" width="233" height="231" frameX="-427" frameY="-87" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10008" x="369" y="417" width="341" height="351" frameX="-370" frameY="-30" frameWidth="711" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10009" x="0" y="417" width="367" height="396" frameX="-365" frameY="-6" frameWidth="732" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10010" x="0" y="0" width="387" height="415" frameX="-352" frameY="0" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 10011" x="443" y="1156" width="1" height="1" frameX="1870" frameY="812" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20000" x="226" y="1156" width="47" height="23" frameX="0" frameY="-207" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20001" x="585" y="1128" width="101" height="25" frameX="-53" frameY="-206" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20002" x="200" y="1128" width="199" height="25" frameX="-60" frameY="-205" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20003" x="568" y="1048" width="218" height="26" frameX="-146" frameY="-203" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20004" x="401" y="1128" width="182" height="25" frameX="-285" frameY="-205" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20005" x="0" y="1048" width="220" height="78" frameX="-370" frameY="-174" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20006" x="360" y="815" width="113" height="112" frameX="-487" frameY="-158" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20007" x="0" y="815" width="233" height="231" frameX="-427" frameY="-87" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20008" x="369" y="417" width="341" height="351" frameX="-370" frameY="-30" frameWidth="711" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20009" x="0" y="417" width="367" height="396" frameX="-365" frameY="-6" frameWidth="732" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20010" x="389" y="0" width="387" height="415" frameX="-352" frameY="0" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_02 instance 20011" x="443" y="1156" width="1" height="1" frameX="1864" frameY="778" frameWidth="739" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10000" x="688" y="1128" width="55" height="25" frameX="0" frameY="-203" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10001" x="480" y="1048" width="86" height="28" frameX="-54" frameY="-202" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10002" x="0" y="1156" width="224" height="24" frameX="-15" frameY="-204" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10003" x="275" y="1156" width="166" height="22" frameX="-162" frameY="-205" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10004" x="0" y="1128" width="198" height="26" frameX="-215" frameY="-203" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10005" x="222" y="1048" width="256" height="77" frameX="-280" frameY="-175" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10006" x="360" y="815" width="113" height="112" frameX="-434" frameY="-158" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10007" x="0" y="815" width="233" height="231" frameX="-374" frameY="-88" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10008" x="369" y="417" width="341" height="351" frameX="-317" frameY="-30" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10009" x="0" y="417" width="367" height="396" frameX="-312" frameY="-7" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10010" x="0" y="0" width="387" height="415" frameX="-299" frameY="0" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10011" x="443" y="1156" width="1" height="1" frameX="1877" frameY="842" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10012" x="443" y="1156" width="1" height="1" frameX="1877" frameY="842" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFX_H-Tween_03 instance 10013" x="443" y="1156" width="1" height="1" frameX="1877" frameY="842" frameWidth="686" frameHeight="415"/>
+	<SubTexture name="BulletFlashFX instance 10000" x="663" y="815" width="66" height="79" frameX="-28" frameY="-23" frameWidth="124" frameHeight="119"/>
+	<SubTexture name="BulletFlashFX instance 10001" x="586" y="815" width="75" height="92" frameX="-23" frameY="-17" frameWidth="124" frameHeight="119"/>
+	<SubTexture name="BulletFlashFX instance 10002" x="475" y="815" width="109" height="102" frameX="0" frameY="-14" frameWidth="124" frameHeight="119"/>
+	<SubTexture name="BulletFlashFX instance 10003" x="235" y="815" width="123" height="119" frameX="-1" frameY="0" frameWidth="124" frameHeight="119"/>
+</TextureAtlas>

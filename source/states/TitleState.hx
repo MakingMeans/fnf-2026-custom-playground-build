@@ -307,7 +307,7 @@ class TitleState extends MusicBeatState
 		press.alpha = 1;
 		flash(0.5, 0.9);
 		NightScene.gust = 1.3;
-		FlxG.sound.play(Paths.sound('confirmMenu'), 0.7);
+		FlxG.sound.play(Paths.sound('touhou/menu_ok'), 0.7);
 	}
 
 	function updateLeaving(elapsed:Float)

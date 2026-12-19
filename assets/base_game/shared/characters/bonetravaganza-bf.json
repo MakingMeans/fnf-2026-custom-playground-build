@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "bonetravaganza_bf idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "bonetravaganza_bf down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				7.0,
+				2.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "bonetravaganza_bf dmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				5.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "bonetravaganza_bf left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-39.0,
+				-34.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "bonetravaganza_bf lmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-37.0,
+				-33.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "bonetravaganza_bf right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				4.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "bonetravaganza_bf rmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "bonetravaganza_bf up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-11.0,
+				1.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "bonetravaganza_bf umiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-12.0,
+				5.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/bonetravaganza/bonetravaganza_bonetravaganza_bf",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bonetravaganza-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		53,
+		186,
+		210
+	],
+	"camera_position": [
+		410.0,
+		440.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

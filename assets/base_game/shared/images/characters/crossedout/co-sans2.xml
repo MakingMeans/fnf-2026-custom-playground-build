@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="co-sans2.png">
+	<SubTexture name="Down 02 instance 10000" x="3881" y="2629" width="491" height="477" frameX="0" frameY="-28" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down 02 instance 10001" x="3406" y="2629" width="473" height="495" frameX="-9" frameY="-10" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down 02 instance 10002" x="3406" y="2629" width="473" height="495" frameX="-9" frameY="-10" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down 02 instance 10003" x="943" y="2629" width="471" height="503" frameX="-11" frameY="-2" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down 02 instance 10004" x="943" y="2629" width="471" height="503" frameX="-11" frameY="-2" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down 02 instance 10005" x="0" y="2629" width="468" height="505" frameX="-13" frameY="0" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down 02 instance 10006" x="0" y="2629" width="468" height="505" frameX="-13" frameY="0" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down 02 instance 10007" x="3198" y="2116" width="526" height="505" frameX="-4" frameY="0" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down 02 instance 10008" x="3198" y="2116" width="526" height="505" frameX="-4" frameY="0" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down instance 10000" x="3881" y="2629" width="491" height="477" frameX="0" frameY="-28" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down instance 10001" x="3406" y="2629" width="473" height="495" frameX="-9" frameY="-10" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down instance 10002" x="3406" y="2629" width="473" height="495" frameX="-9" frameY="-10" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down instance 10003" x="470" y="2629" width="471" height="504" frameX="-11" frameY="-2" frameWidth="530" frameHeight="507"/>
+	<SubTexture name="Down instance 10004" x="470" y="2629" width="471" height="504" frameX="-11" frameY="-2" frameWidth="530" frameHeight="507"/>
+	<SubTexture name="Down instance 10005" x="0" y="2629" width="468" height="505" frameX="-13" frameY="0" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down instance 10006" x="0" y="2629" width="468" height="505" frameX="-13" frameY="0" frameWidth="530" frameHeight="506"/>
+	<SubTexture name="Down instance 10007" x="3726" y="2116" width="525" height="505" frameX="-4" frameY="-1" frameWidth="530" frameHeight="507"/>
+	<SubTexture name="Down instance 10008" x="3726" y="2116" width="525" height="505" frameX="-4" frameY="-1" frameWidth="530" frameHeight="507"/>
+	<SubTexture name="Left 02 instance 10000" x="2052" y="2116" width="603" height="505" frameX="0" frameY="-16" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left 02 instance 10001" x="3781" y="0" width="557" height="521" frameX="-28" frameY="0" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left 02 instance 10002" x="3781" y="0" width="557" height="521" frameX="-28" frameY="0" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left 02 instance 10003" x="0" y="550" width="535" height="521" frameX="-41" frameY="0" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left 02 instance 10004" x="0" y="550" width="535" height="521" frameX="-41" frameY="0" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left 02 instance 10005" x="537" y="550" width="511" height="521" frameX="-56" frameY="0" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left 02 instance 10006" x="537" y="550" width="511" height="521" frameX="-56" frameY="0" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left 02 instance 10007" x="1050" y="550" width="497" height="521" frameX="-61" frameY="0" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left 02 instance 10008" x="1050" y="550" width="497" height="521" frameX="-61" frameY="0" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left 02 instance 10009" x="2980" y="2629" width="424" height="499" frameX="-60" frameY="-22" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left 02 instance 10010" x="2980" y="2629" width="424" height="499" frameX="-60" frameY="-22" frameWidth="603" frameHeight="521"/>
+	<SubTexture name="Left instance 10000" x="2657" y="2116" width="539" height="505" frameX="-1" frameY="-15" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Left instance 10001" x="2043" y="550" width="509" height="520" frameX="-29" frameY="0" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Left instance 10002" x="2043" y="550" width="509" height="520" frameX="-29" frameY="0" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Left instance 10003" x="0" y="1073" width="488" height="520" frameX="-42" frameY="0" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Left instance 10004" x="0" y="1073" width="488" height="520" frameX="-42" frameY="0" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Left instance 10005" x="490" y="1073" width="471" height="520" frameX="-57" frameY="0" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Left instance 10006" x="490" y="1073" width="471" height="520" frameX="-57" frameY="0" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Left instance 10007" x="963" y="1073" width="466" height="520" frameX="-62" frameY="0" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Left instance 10008" x="963" y="1073" width="466" height="520" frameX="-62" frameY="0" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Left instance 10009" x="2460" y="2629" width="518" height="499" frameX="-61" frameY="-21" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Left instance 10010" x="2460" y="2629" width="518" height="499" frameX="-61" frameY="-21" frameWidth="579" frameHeight="521"/>
+	<SubTexture name="Right 02 instance 10000" x="3740" y="1595" width="471" height="514" frameX="-22" frameY="-5" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10001" x="3387" y="1073" width="459" height="519" frameX="-12" frameY="0" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10002" x="3387" y="1073" width="459" height="519" frameX="-12" frameY="0" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10003" x="1844" y="1595" width="453" height="519" frameX="-7" frameY="0" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10004" x="1844" y="1595" width="453" height="519" frameX="-7" frameY="0" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10005" x="3848" y="1073" width="459" height="519" frameX="-3" frameY="0" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10006" x="3848" y="1073" width="459" height="519" frameX="-3" frameY="0" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10007" x="3848" y="1073" width="459" height="519" frameX="-3" frameY="0" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10008" x="0" y="1595" width="459" height="519" frameX="-2" frameY="0" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10009" x="0" y="1595" width="459" height="519" frameX="-2" frameY="0" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10010" x="0" y="1595" width="459" height="519" frameX="-2" frameY="0" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10011" x="0" y="2116" width="520" height="511" frameX="0" frameY="-8" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right 02 instance 10012" x="0" y="2116" width="520" height="511" frameX="0" frameY="-8" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10000" x="2913" y="1073" width="472" height="519" frameX="-17" frameY="-1" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10001" x="461" y="1595" width="459" height="519" frameX="-12" frameY="-1" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10002" x="461" y="1595" width="459" height="519" frameX="-12" frameY="-1" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10003" x="2299" y="1595" width="453" height="519" frameX="-6" frameY="-1" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10004" x="2299" y="1595" width="453" height="519" frameX="-6" frameY="-1" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10005" x="922" y="1595" width="459" height="519" frameX="-2" frameY="-1" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10006" x="922" y="1595" width="459" height="519" frameX="-2" frameY="-1" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10007" x="1383" y="1595" width="459" height="519" frameX="-1" frameY="-1" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10008" x="1383" y="1595" width="459" height="519" frameX="-1" frameY="-1" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10009" x="522" y="2116" width="519" height="511" frameX="0" frameY="-9" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Right instance 10010" x="522" y="2116" width="519" height="511" frameX="0" frameY="-9" frameWidth="520" frameHeight="520"/>
+	<SubTexture name="Sans FNF instance 10000" x="2554" y="550" width="492" height="520" frameX="-26" frameY="-1" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10001" x="2554" y="550" width="492" height="520" frameX="-26" frameY="-1" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10002" x="2554" y="550" width="492" height="520" frameX="-26" frameY="-1" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10003" x="1043" y="2116" width="500" height="508" frameX="-26" frameY="-13" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10004" x="1043" y="2116" width="500" height="508" frameX="-26" frameY="-13" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10005" x="2754" y="1595" width="492" height="518" frameX="-28" frameY="-3" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10006" x="2754" y="1595" width="492" height="518" frameX="-28" frameY="-3" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10007" x="3048" y="550" width="492" height="520" frameX="-26" frameY="-1" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10008" x="3048" y="550" width="492" height="520" frameX="-26" frameY="-1" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10009" x="3542" y="550" width="492" height="520" frameX="-22" frameY="-1" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10010" x="3542" y="550" width="492" height="520" frameX="-22" frameY="-1" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10011" x="1549" y="550" width="492" height="521" frameX="-18" frameY="0" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10012" x="1549" y="550" width="492" height="521" frameX="-18" frameY="0" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10013" x="1431" y="1073" width="492" height="519" frameX="-16" frameY="-2" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10014" x="1431" y="1073" width="492" height="519" frameX="-16" frameY="-2" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10015" x="1925" y="1073" width="492" height="519" frameX="-13" frameY="-2" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10016" x="1925" y="1073" width="492" height="519" frameX="-13" frameY="-2" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10017" x="1545" y="2116" width="505" height="507" frameX="0" frameY="-13" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10018" x="1545" y="2116" width="505" height="507" frameX="0" frameY="-13" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10019" x="3248" y="1595" width="490" height="516" frameX="-11" frameY="-5" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10020" x="3248" y="1595" width="490" height="516" frameX="-11" frameY="-5" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10021" x="2419" y="1073" width="492" height="519" frameX="-13" frameY="-2" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10022" x="2419" y="1073" width="492" height="519" frameX="-13" frameY="-2" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10023" x="2419" y="1073" width="492" height="519" frameX="-13" frameY="-2" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10024" x="1431" y="1073" width="492" height="519" frameX="-16" frameY="-2" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10025" x="1431" y="1073" width="492" height="519" frameX="-16" frameY="-2" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10026" x="1431" y="1073" width="492" height="519" frameX="-16" frameY="-2" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10027" x="1549" y="550" width="492" height="521" frameX="-18" frameY="0" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10028" x="1549" y="550" width="492" height="521" frameX="-18" frameY="0" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10029" x="4036" y="550" width="492" height="520" frameX="-22" frameY="-1" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Sans FNF instance 10030" x="4036" y="550" width="492" height="520" frameX="-22" frameY="-1" frameWidth="526" frameHeight="521"/>
+	<SubTexture name="Up 02 instance 10000" x="0" y="0" width="472" height="548" frameX="-20" frameY="-1" frameWidth="573" frameHeight="550"/>
+	<SubTexture name="Up 02 instance 10001" x="905" y="0" width="496" height="525" frameX="-7" frameY="-24" frameWidth="573" frameHeight="550"/>
+	<SubTexture name="Up 02 instance 10002" x="905" y="0" width="496" height="525" frameX="-7" frameY="-24" frameWidth="573" frameHeight="550"/>
+	<SubTexture name="Up 02 instance 10003" x="2362" y="0" width="505" height="524" frameX="-1" frameY="-25" frameWidth="573" frameHeight="550"/>
+	<SubTexture name="Up 02 instance 10004" x="2362" y="0" width="505" height="524" frameX="-1" frameY="-25" frameWidth="573" frameHeight="550"/>
+	<SubTexture name="Up 02 instance 10005" x="1854" y="0" width="506" height="524" frameX="0" frameY="-25" frameWidth="573" frameHeight="550"/>
+	<SubTexture name="Up 02 instance 10006" x="1854" y="0" width="506" height="524" frameX="0" frameY="-25" frameWidth="573" frameHeight="550"/>
+	<SubTexture name="Up 02 instance 10007" x="1416" y="2629" width="520" height="500" frameX="-52" frameY="-50" frameWidth="573" frameHeight="550"/>
+	<SubTexture name="Up 02 instance 10008" x="1416" y="2629" width="520" height="500" frameX="-52" frameY="-50" frameWidth="573" frameHeight="550"/>
+	<SubTexture name="Up instance 10000" x="474" y="0" width="429" height="548" frameX="-11" frameY="0" frameWidth="520" frameHeight="549"/>
+	<SubTexture name="Up instance 10001" x="1403" y="0" width="449" height="525" frameX="-2" frameY="-23" frameWidth="520" frameHeight="549"/>
+	<SubTexture name="Up instance 10002" x="1403" y="0" width="449" height="525" frameX="-2" frameY="-23" frameWidth="520" frameHeight="549"/>
+	<SubTexture name="Up instance 10003" x="3325" y="0" width="454" height="523" frameX="0" frameY="-25" frameWidth="520" frameHeight="549"/>
+	<SubTexture name="Up instance 10004" x="3325" y="0" width="454" height="523" frameX="0" frameY="-25" frameWidth="520" frameHeight="549"/>
+	<SubTexture name="Up instance 10005" x="2869" y="0" width="454" height="524" frameX="0" frameY="-24" frameWidth="520" frameHeight="549"/>
+	<SubTexture name="Up instance 10006" x="2869" y="0" width="454" height="524" frameX="0" frameY="-24" frameWidth="520" frameHeight="549"/>
+	<SubTexture name="Up instance 10007" x="1938" y="2629" width="520" height="500" frameX="0" frameY="-49" frameWidth="520" frameHeight="549"/>
+	<SubTexture name="Up instance 10008" x="1938" y="2629" width="520" height="500" frameX="0" frameY="-49" frameWidth="520" frameHeight="549"/>
+</TextureAtlas>

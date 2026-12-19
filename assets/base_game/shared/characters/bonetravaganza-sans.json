@@ -1,0 +1,101 @@
+{
+	"animations": [
+		{
+			"anim": "danceLeft",
+			"name": "bonetravaganza_sans danceLeft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "danceRight",
+			"name": "bonetravaganza_sans danceRight",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "rift",
+			"name": "bonetravaganza_sans guitar",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "bonetravaganza_sans down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.0,
+				1.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "bonetravaganza_sans left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "bonetravaganza_sans right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				4.0,
+				-2.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "bonetravaganza_sans up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				2.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/bonetravaganza/bonetravaganza_bonetravaganza_sans",
+	"position": [
+		-150.0,
+		170.0
+	],
+	"healthicon": "bonetravaganza-paps",
+	"flip_x": false,
+	"healthbar_colors": [
+		208,
+		96,
+		47
+	],
+	"camera_position": [
+		1210.0,
+		510.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

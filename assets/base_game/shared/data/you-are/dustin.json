@@ -1,0 +1,141 @@
+{
+	"title": "yOu are",
+	"subtitle": "* by Chezzar/pause(0.5)/\n* ft. Ug32t & Chezzar",
+	"color": "#FFFFFF",
+	"stageZoom": 0.6,
+	"lineZooms": {
+		"0": -1,
+		"1": 0.35,
+		"2": 0.3
+	},
+	"linePoints": {
+		"2": [
+			3701.5,
+			2228.5
+		]
+	},
+	"skins": {
+		"health": "uprising",
+		"time": "uprising",
+		"notes": "youare",
+		"splash": null
+	},
+	"strumRatios": {
+		"0": 0.25,
+		"1": 0.51,
+		"2": 0.5
+	},
+	"pause": {
+		"character": "you-are",
+		"x": 0,
+		"y": 0,
+		"stats": "* BOYFRIEND - 37 ATK 30 DEF\n* Your vessel.\n* You are losing control over him.",
+		"isMonster": false
+	},
+	"gameOver": {
+		"isMonster": false,
+		"quote": "...get out of his body.",
+		"voice": "gf",
+		"music": "you-are/gameover",
+		"retry": "you-are/gameover-retry"
+	},
+	"events": [
+		"Add Camera Zoom",
+		"BPM Change",
+		"Bloom Effect",
+		"Camera Flash",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Camera Speed",
+		"Change Character",
+		"Change HUD Alpha",
+		"Change Scroll Speed",
+		"Change Stage Zoom",
+		"Change Strum Skin",
+		"Cinematic Bars",
+		"Contrast Effect",
+		"New Change HUD Alpha",
+		"Saturation Effect",
+		"Screen Coverer",
+		"Video Cutscene"
+	],
+	"videos": {
+		"youare-intro": "you-are/youare-intro",
+		"youare_end": "you-are/youare_end"
+	},
+	"extraLines": {},
+	"camOffsets": {
+		"you-are-player": [
+			-170.0,
+			-10.0
+		],
+		"you-are-player-opp": [
+			-170.0,
+			10.0
+		],
+		"you-are-papyrus-corrupted": [
+			70.0,
+			0.0
+		],
+		"you-are-player-playable": [
+			-260.0,
+			-80.0
+		],
+		"you-are-papyrus-finale": [
+			-320.0,
+			180.0
+		],
+		"you-are-player-bf": [
+			110.0,
+			-240.0
+		],
+		"you-are-player-copy": [
+			-170.0,
+			-10.0
+		],
+		"you-are-player-flowers": [
+			530.0,
+			10.0
+		],
+		"you-are-player-waterfall": [
+			-1010.0,
+			-220.0
+		],
+		"you-are-player-hotland": [
+			-1010.0,
+			180.0
+		],
+		"you-are-player-lab": [
+			490.0,
+			380.0
+		],
+		"you-are-player-pixel": [
+			-170.0,
+			10.0
+		],
+		"you-are-sans": [
+			90.0,
+			-20.0
+		],
+		"you-are-player-finale": [
+			-560.0,
+			-40.0
+		]
+	},
+	"iconOffsets": {},
+	"textures": {
+		"you-are/youare/bg_player": 0.8,
+		"you-are/youare/tv_player": 0.799783,
+		"you-are/youare/ground_player": 0.800136,
+		"you-are/youare/flowers": 0.525,
+		"you-are/youare/waterfall": 0.525,
+		"you-are/youare/lab": 0.525,
+		"you-are/youare/sans_bg": 0.594994,
+		"you-are/youare/sans_fg": 0.510055,
+		"you-are/youare/heart": 0.068359,
+		"you-are/youare/hotlandfinale": 0.525,
+		"you-are/youare/youaretitlecard": 0.7,
+		"you-are/youare/monster_heart": 0.064453
+	},
+	"songLength": 273684
+}

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "singdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				41.65,
+				-56.95
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "singleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				107.1,
+				-20.4
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "singright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-43.35,
+				-6.8
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "singup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-53.55,
+				57.8
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/heatwave/heatwave_bf",
+	"position": [
+		0.0,
+		310.0
+	],
+	"healthicon": "heatwave-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		193,
+		87,
+		0
+	],
+	"camera_position": [
+		-143.0,
+		336.0
+	],
+	"sing_duration": 3.636,
+	"scale": 0.85,
+	"vocals_file": ""
+}

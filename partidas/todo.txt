@@ -1,0 +1,4 @@
+# Todo superado: los 18 mundos y los 8 interruptores (usar: partida.bat todo)
+mundos = todos
+interruptores = todos
+empezar_en =

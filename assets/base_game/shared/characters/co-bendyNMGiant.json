@@ -1,0 +1,84 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Bendo Idle instance 1",
+			"fps": 25,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Bendo Up instance 1",
+			"fps": 25,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				196.0,
+				562.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Bendo Right instance 1",
+			"fps": 25,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-314.0,
+				344.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Bendo Down instance 1",
+			"fps": 25,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				80.0,
+				200.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Bendo Left instance 1",
+			"fps": 25,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-22.0,
+				110.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bendyNMGiant",
+	"scale": 2.0,
+	"sing_duration": 6,
+	"healthicon": "co-bendyNMGiant",
+	"position": [
+		309.0,
+		151.0
+	],
+	"camera_position": [
+		0.0,
+		0.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		1045.0,
+		928.0
+	]
+}

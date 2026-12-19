@@ -1,0 +1,19 @@
+{
+	"stageZoom": 0.65,
+	"introSteps": 10,
+	"holdFreeze": true,
+	"beatsPerMeasure": 2,
+	"strumRatios": {
+		"player": 0.75,
+		"opponent": 0.25
+	},
+	"background": {
+		"image": "fmn/vground",
+		"x": -1143.322,
+		"y": -788.586,
+		"scaleX": 0.833241,
+		"scaleY": 0.803309
+	},
+	"bfAngle": 0.0,
+	"dadAngle": 0.0
+}

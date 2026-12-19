@@ -77,8 +77,9 @@ class ThermalShockStage extends DustinStage
 		bgHomicide = stageSprite(PATH + 'bg', 0, 0);
 		bgHomicide.alpha = 0;
 		add(bgHomicide);
-		// sin <anim> en el XML: Codename lo deja en su primer fotograma
-		bgSpark = stageSprite(PATH + 'bg_spark', 0, 0, 1, 1, 1, []);
+		// sin <anim> en el XML: Codename le pone una "idle" con todos sus fotogramas en bucle a 24 fps
+		// (XMLUtil.loadSpriteFromXML; antes del 18/12 se quedaba en el primero)
+		bgSpark = stageSprite(PATH + 'bg_spark', 0, 0, 1, 1, 1, [['idle', 'light_spark_animation', 24, true]]);
 		bgSpark.alpha = 0;
 		add(bgSpark);
 		fondo = stageSprite(PATH + 'fondo', 1200, 700, 2.3, 0.8, 1, [['idle', 'first_layer', 24, true]]);

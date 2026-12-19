@@ -1,0 +1,134 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				7,
+				-160
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "i",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-67,
+				-167
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "l",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-199,
+				-295
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "d",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-68,
+				-88
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "u",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-200,
+				-149
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "r",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-32,
+				-17
+			],
+			"anim": "singLEFT-alt",
+			"fps": 24,
+			"name": "altl",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-188,
+				-243
+			],
+			"anim": "singDOWN-alt",
+			"fps": 24,
+			"name": "altd",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-131,
+				93
+			],
+			"anim": "singUP-alt",
+			"fps": 24,
+			"name": "altu",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-284,
+				-144
+			],
+			"anim": "singRIGHT-alt",
+			"fps": 24,
+			"name": "altr",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-95,
+				-112
+			],
+			"anim": "attack",
+			"fps": 24,
+			"name": "slash",
+			"indices": []
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pibby/pibby-noherofinn",
+	"position": [
+		99,
+		142
+	],
+	"healthicon": "pibby-finnbad",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		160,
+		255
+	],
+	"camera_position": [
+		5,
+		105
+	],
+	"sing_duration": 3.8,
+	"scale": 2,
+	"vocals_file": ""
+}

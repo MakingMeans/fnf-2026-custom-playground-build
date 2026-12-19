@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-175.65,
+				-281.04
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-151.08,
+				-300.64
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-32.04,
+				-317.31
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-213.97,
+				-390.15
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-170.68,
+				-204.12
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/you-are/you-are_altplayer",
+	"position": [
+		0.0,
+		290.0
+	],
+	"healthicon": "you-are-player",
+	"flip_x": true,
+	"healthbar_colors": [
+		14,
+		70,
+		147
+	],
+	"camera_position": [
+		-76.5,
+		563.5
+	],
+	"sing_duration": 3.636,
+	"scale": 0.769231,
+	"vocals_file": ""
+}

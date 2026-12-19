@@ -1,0 +1,172 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF idle dance instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-280.22,
+				-76.08
+			]
+		},
+		{
+			"anim": "idle-alt",
+			"name": "BF idle dance instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-280.22,
+				-76.08
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-225.22,
+				-124.08
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE LEFT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-282.22,
+				-37.08
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE RIGHT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-280.22,
+				-113.08
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-321.22,
+				-105.08
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "BF NOTE UP MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-261.22,
+				-132.08
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "BF NOTE LEFT MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-259.22,
+				-96.08
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "BF NOTE RIGHT MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-255.22,
+				-134.08
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "BF NOTE DOWN MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-294.22,
+				-107.08
+			]
+		},
+		{
+			"anim": "attack",
+			"name": "0BF attack instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-291.22,
+				1003.92
+			]
+		},
+		{
+			"anim": "hurt",
+			"name": "BF NOTE UP MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-261.22,
+				-133.08
+			]
+		},
+		{
+			"anim": "dodge",
+			"name": "boyfriend dodge instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-289.22,
+				-94.08
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bfDuo",
+	"scale": 1.581028,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		209.0,
+		735.0
+	],
+	"camera_position": [
+		365.0,
+		-50.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		1530.0,
+		403.0
+	]
+}

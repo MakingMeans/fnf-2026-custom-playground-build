@@ -68,6 +68,7 @@ void main()
     st *= res.xy / res.y;    
     vec2 pos = vec2(st * ZOOM);
     
+    if (worldCoord.y > applyY + float(FEATHER) || worldCoord.y < applyY - applyRange) { gl_FragColor = col; return; }
     vec2 motion = vec2(fractal_brownian_motion(pos + vec2(time * -0.2, time * -0.2)));
     float fogAmount = fractal_brownian_motion(pos + motion) * INTENSITY;
     

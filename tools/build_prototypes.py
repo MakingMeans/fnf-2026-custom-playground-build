@@ -16,11 +16,11 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_world1 as w1  # noqa: E402  (formas, distancias al borde y los fotogramas de nodos)
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 W, H = w1.W, w1.H  # una pantalla, como el mundo 1
 PROPS_DIR = os.path.join(w1.IMAGES, 'overworld', 'props')
-MM = MODS + '/mamami/assets/images/warpzone'
+MM = mod_dir('mamami') + '/assets/images/warpzone'
 BLACK = (13, 12, 13)
 ROAD = (248, 232, 176)
 

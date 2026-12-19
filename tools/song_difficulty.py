@@ -1,0 +1,417 @@
+#!/usr/bin/env python3
+"""Dificultad 1-10 de cada canción del juego, calculada del chart Hard y de las mecánicas de `docs/CANCIONES.md`.
+
+Es una PROPUESTA reproducible: no toca ningún mundo ni el código del juego. Escribe (con `--write`) el archivo
+`assets/shared/data/freeplay.json` que lee el Freeplay nuevo: grupos (mods), orden, dificultad, duración y mecánicas.
+
+Uso:
+    python tools/song_difficulty.py              # imprime la tabla y la fórmula
+    python tools/song_difficulty.py --write      # además escribe assets/shared/data/freeplay.json
+    python tools/song_difficulty.py --csv ruta   # además guarda la tabla en CSV
+
+Qué se mide (todo del chart `<canción>-hard.json`, formato Psych; el jugador son las notas con columna < 4, como en
+`PlayState.hx`; Barnacles, que aún no está portada, se lee del chart de Codename del mod original, solo lectura):
+
+    notas       notas del jugador SIN las que no hay que tocar (veneno, fantasma, Markov, Flandre...: `TRAMPA`)
+    activa      segundos entre la primera y la última nota del jugador (los vídeos de entrada no cuentan)
+    dens        notas / activa                   (la «Notas/s de media» de CANCIONES.md)
+    pico5       máximo de notas en una ventana deslizante de 5 s, por segundo (la «Ráfaga máxima»)
+    rapidas     proporción de notas a menos de 170 ms de la anterior (≥ ~6 notas/s instantáneas: streams)
+    jacks       proporción de notas en la misma columna que la anterior a menos de 200 ms
+    sostenidas  proporción de notas largas (≥ 200 ms)
+    duracion    segundos del Inst.ogg (lo que dura la canción para el jugador y para la EXP)
+
+Fórmula (puntuación bruta → se redondea y se recorta a 1-10):
+
+    base   = 1 + 1,5·(dens − 1,7)            si dens < 3          (1,7 → 1;  3 → 2,95)
+           = 3 + 2,0·(dens − 3)              si 3 ≤ dens < 5      (3 → 3;    4 → 5;    5 → 7)
+           = 7 + 1,5·(dens − 5)              si dens ≥ 5          (6 → 8,5;  7 → 10)
+    pico   = clip(0,35·(pico5 − 8,5), −0,8, +1,5)                  ráfagas de 11+ notas/s suben, las de ≤ 6 bajan
+    tecnica= 2·(rapidas − 0,30) + 1·(jacks − 0,10), recortado a ±0,6 (streams y jacks puntúan más que las lentas)
+    sost   = −0,6·sostenidas                                      (las largas aflojan el ritmo)
+    largo  = clip(0,4·(duracion/60 − 4), 0, 1,5)                  (resistencia: a partir de 4 min, hasta +1,5 a los 7:45)
+    mecan  = 1,4 · suma de la penalización de las mecánicas (tabla MECANICAS), tope 3
+    bruta  = base + pico + tecnica + sost + largo + mecan
+    final  = bruta                           si bruta ≤ 8
+           = 8 + 2·(1 − e^(−(bruta − 8)/3,5)) si bruta > 8      (curva que se aplana: 10 solo para lo desmesurado)
+
+Calibrado para que las etiquetas de 5 niveles de CANCIONES.md caigan en: Fácil 1-3, Normal 3-5, Difícil 5-7,
+Muy difícil 7-9, Extrema 9-10 (la tabla final lo comprueba: media de la dificultad por etiqueta).
+"""
+import csv
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from mods_root import mod_dir  # noqa: E402
+
+DATA = os.path.join(ROOT, 'assets', 'base_game', 'shared', 'data')
+SONGS = os.path.join(ROOT, 'assets', 'base_game', 'songs')
+OUT = os.path.join(ROOT, 'assets', 'shared', 'data', 'freeplay.json')
+
+# ---------------------------------------------------------------------------------------------------------------
+# Grupos de Freeplay: (id, nombre que se ve, [(canción, mod de origen)]). El orden es el de la semana de cada mod
+# (assets/base_game/shared/weeks/fp_*.json); las de la semana vieja `world1` van con su mod de verdad.
+# ---------------------------------------------------------------------------------------------------------------
+MM = "Mario's Madness V2"
+SONIC = 'Vs Sonic.exe'
+DUSTIN = "Friday Night Dustin'"
+VOC = 'Vocaloid Pack'
+DDTO = 'Doki Doki Takeover Plus'
+GROUPS = [
+    ('mario_madness', "Mario's Madness", [
+        (s, MM) for s in ('golden-land', 'no-party', 'dictator', 'demise', 'paranoia', 'last-course', 'bad-day')]),
+    ('sonic_exe', 'Vs Sonic.exe', [
+        (s, SONIC) for s in ('endless-jp', 'endless-us', 'found-you', 'prey', 'you-cant-run', 'chaos', 'fight-or-flight',
+                             'fatality', 'triple-trouble')]),
+    ('dustin', "Friday Night Dustin'", [
+        (s, DUSTIN) for s in ('thermal-shock', 'cornered', 'perseverance', 'broken-reality', 'bonetravaganza', 'kinemorto',
+                              'avulsion', 'you-are', 'the-uprising', 'heatwave')]),
+    ('gorefield', 'Gorefield', [
+        (s, 'Gorefield') for s in ('ultra-field', 'mondaylovania', 'cataclysm', 'cat-patella')]),
+    ('ourple_guy', 'Vs Ourple Guy', [
+        (s, 'Vs Ourple Guy') for s in ('lore', 'midnight', 'dismantle', 'terminated', 'bite')]),
+    ('bikini_horrors', 'Bikini Horrors', [
+        (s, 'Bikini Horrors') for s in ('powerscaling', 'paracetamol', 'rempalago', 'trick-or-trouble', 'steamunlocked',
+                                        'barnacles')]),
+    ('vocaloid', 'Vocaloid Pack', [(s, VOC) for s in (
+        'mesmerizer', 'teto-the-31st', 'looping-the-rooms', 'young-girl-a', 'baumkuchen-end-credits', 'kyu-kurarin',
+        'retry-now', 'butcher-vanity', 'bake-no-hana', 'bad-apple', 'popipo', 'monitoring', 'weathergirl', 'static',
+        'spoken-for', 'human', 'ego-renegade-boy', 'tetoris', 'hito-mania', 'medicine', 'birdbrain', 'machine-love',
+        'so-sorry', 'ievan-polkka', 'toxic-gossip-train', 'split-dance', 'rabbit-hole', 'miku', 'rolling-girl',
+        'world-is-mine', 'laughing-fit', 'konton-boogie', 'im-talking-to-you', 'rot-for-clout', 'execution-clap',
+        'override', 'larping-the-rooms', 'kyu-kurarin-sekai', 'bake-no-hana-sekai', 'bad-apple-sekai',
+        'konton-boogie-sekai', 'override-sekai', 'monitoring-best-friend-remix', 'ievan-polkka-bf-mix',
+        'rabbit-hole-metal')]),
+    ('ddto', 'Doki Doki Takeover', [(s, DDTO) for s in (
+        'high-school-conflict', 'your-reality', 'poems-n-thorns', 'your-demise', 'beathoven-(natsuki-mix)',
+        "its-complicated-(sayori-mix)", 'crucify-(yuri-mix)', 'glitcher-(monika-mix)', 'epiphany',
+        'epiphany-(lyrics)')] + [('markov', 'Doki Doki Takeover: Bad Ending')]),
+    ('whitty', 'V.S. Whitty', [
+        (s, 'V.S. Whitty X-PANSION') for s in ('lo-fight', 'overhead', 'ballistic', 'lo-fight-erect', 'overhead-erect')]),
+    ('mid_fight_masses', 'Mid-Fight Masses', [
+        (s, 'Mid-Fight Masses') for s in ('casanova', 'parish', 'worship', 'zavodila', 'gospel')]),
+    ('pibby', 'Pibby: Apocalypse', [
+        (s, 'Pibby: Apocalypse') for s in ('suffering-siblings', 'no-hero-remix', 'suffering-siblings-v3')]),
+    ('entity', 'Entity', [(s, 'Entity') for s in ('promenade', 'shotgun-shell', 'parasite', 'godrays')]),
+    ('hit_single', 'Hit Single', [(s, 'Hit Single') for s in ('ursed', 'let-there-be-light', 'silly-billy')]),
+    ('touhou_funkin', "Touhou Funkin'", [
+        (s, "Touhou Funkin'") for s in ('lunadial', 'flowering-night', 'night-of-nights', 'scarlet')]),
+    ('crossed_out', 'Indie Cross: Crossed Out', [
+        (s, 'Indie Cross: Crossed Out') for s in ('crossed-out', 'crossed-out-nightmare', 'choma')]),
+    ('vamp', 'VS VAMP', [(s, 'VS VAMP') for s in ('vamp', 'violent', 'vivacious')]),
+    ('funky_murder_night', 'Funky Murder Night', [
+        (s, 'Funky Murder Night') for s in ('space-girl', 'mortal-dash', 'red-terror')]),
+    ('extras', 'Extras', [
+        ('akage-reimagined', 'Akage Reimagined'), ('oeea', 'Vs OEEA Cat'), ('ghost-train', 'Ghost Train'),
+        ('hakurei-ii', 'Hakurei II'), ('termination', 'QT'), ('atrocity', 'Atrocity Fan Sprites'),
+        ('glitcher', 'VS Hex'), ('glitcher-2026-ver', 'VS Hex'),
+        # sin grupo propio en la lista del usuario: mods de una sola canción
+        ('yararara', 'Teto (YARARARA)'), ('world-of-chaos', 'ClubP Literature'),
+        # la canción del código TEST (semana fp_codes)
+        ('test', 'Code song')]),
+]
+
+# Canciones de la base o de pruebas que Freeplay no debe enseñar nunca.
+OCULTAS = ['tutorial', 'tutorial1', 'tutorial2', 'tutorial3', 'tutorial4', 'tutorial5']
+
+# Propuesta (docs/PROPUESTA_MUNDOS.md): hay 137 nodos de canción y 140 canciones; estas tres, con el MISMO chart que su
+# gemela (solo cambia la voz o la mezcla), no llevan nodo: se desbloquean en Freeplay al superar la otra.
+SIN_NODO = {'glitcher-2026-ver': 'glitcher', 'kyu-kurarin-sekai': 'kyu-kurarin', 'bake-no-hana-sekai': 'bake-no-hana'}
+
+# Canciones que no se leen del repositorio sino de su mod (aún no están portadas o están a medio cambiar).
+# 'atrocity': el mod nuevo (skeletons-vs-jellybean) sustituye a las dos Atrocity de hoy. 'barnacles': Bikini Horrors.
+EXTERNAS = {
+    'atrocity': ('skeletons-vs-jellybean', 'data/atrocity/atrocity-hard.json', 'songs/atrocity/Inst.ogg', 'psych'),
+    'barnacles': ('bikini-horrors', 'mods/bikini-horrors/songs/barnacles/charts/hard.json',
+                  'mods/bikini-horrors/songs/barnacles/song/Inst.ogg', 'codename'),
+}
+
+# Tipos de nota que NO hay que tocar (o que no son del ritmo normal): no cuentan como notas del jugador.
+TRAMPA = {'Bad Poison', 'Phantom Note', 'Ring Note', 'Glitch', 'GlitchAltSing', 'DDTO Markov', 'GhostNote',
+          'HorrorNote', 'danmaku_NOTE', 'power_NOTE', 'Flandre Note', 'Hurt Note', 'Blue Note', 'Dodge Note',
+          'Attack Note', 'Glitch Note', 'Second Char Glitch', 'Sword', 'Bullet Bill', 'Bullet2', 'STOLEN', 'emerald',
+          'Extra Lane', 'opponentMiss', 'Ink', 'Blue', 'Sin'}
+
+# ---------------------------------------------------------------------------------------------------------------
+# Mecánicas: canción -> [(etiqueta para el jugador, penalización a la dificultad)]. Salen de docs/CANCIONES.md.
+# Las etiquetas (máx. 3 por canción, las tres primeras) van al freeplay.json; la suma de las penalizaciones (tope 2,5)
+# entra en la fórmula. Una penalización 0 es una etiqueta informativa. No se anotan cosas que no son de jugar
+# («saltar el vídeo con ESPACIO», decorados, filtros...).
+# ---------------------------------------------------------------------------------------------------------------
+MECANICAS = {
+    'fatality': [('Mouse popups', 1.2), ('Moving window', 0.5)],
+    'avulsion': [('Misses x2', 0.6), ('Health drain', 0.4)],
+    'bonetravaganza': [('Misses x2', 0.6), ('Bones cover arrows', 0.5)],
+    'kinemorto': [('Misses x2', 0.6), ('Bouncing arrows', 0.8), ('Stolen notes', 0.4)],
+    'you-are': [('Misses x2', 0.6), ('Hidden enemy arrows', 0.1)],
+    'the-uprising': [('Misses x2', 0.6)],
+    'heatwave': [('Misses x2', 0.6), ('Undertale battle', 0.8), ('Wavy arrows', 0.3)],
+    'oeea': [('Video covers screen', 0.8), ('Bouncing arrows', 0.8)],
+    'ghost-train': [('Video covers screen', 0.6), ('Invisible arrows', 0.8)],
+    'lunadial': [('Middlescroll', 0.3), ('Knife notes', 0.5), ('Clock slows speed', 0.3)],
+    'flowering-night': [('Middlescroll', 0.3), ('Knife notes', 0.5), ('Clock slows speed', 0.3)],
+    'night-of-nights': [('Middlescroll', 0.3), ('Knife notes', 0.5), ("Don't hit Flandre", 0.5)],
+    'scarlet': [('Middlescroll', 0.3), ("Don't hit Flandre", 0.5)],
+    'ursed': [('Heart health', 0.4)],
+    'your-demise': [('Deadly Markov notes', 0.8)],
+    'epiphany': [('Deadly Markov notes', 1.0), ('Jump scares', 0.2)],
+    'suffering-siblings': [('Sword notes', 0.8), ('Health drain', 0.4)],
+    'no-hero-remix': [('Sword notes', 0.8), ('Glitch notes', 0.5), ('Health drain', 0.3)],
+    'suffering-siblings-v3': [('Sword notes', 0.8), ('Health drain', 0.4), ('Dark sections', 0.4)],
+    'paranoia': [('Mirrored screen', 0.5), ('Flashing lights', 0.0)],
+    'triple-trouble': [('Phantom notes', 0.6), ('Ring notes: SPACE', 0.5), ('Health drain', 0.4)],
+    'crossed-out': [('Dodge with SPACE', 0.6), ('Notes to avoid', 0.5), ('Parry with SHIFT', 0.2)],
+    'crossed-out-nightmare': [('Dodge with SPACE', 0.7), ('Notes to avoid', 0.5), ('Soul battle', 1.2)],
+    'violent': [('SPACE notes', 0.5)],
+    'vivacious': [('SPACE notes', 0.5)],
+    'gospel': [('Health drain', 0.3)],
+    'akage-reimagined': [('Health hits', 0.6), ('Health frozen', 0.4)],
+    'let-there-be-light': [('Swapped sides', 0.2), ('Middlescroll phase', 0.2)],
+    'silly-billy': [('Health drain', 0.3), ('Mirrored arrows', 0.3)],
+    'termination': [('Dodge with SPACE', 1.4), ('Hurt arrows', 0.5), ('Health drain', 0.4)],
+    'hakurei-ii': [('Star health', 0.8), ('Danmaku notes', 0.4), ('Bomb with SPACE', 0.3)],
+    'perseverance': [('Misses x2', 0.6), ('Dodge with SPACE', 0.3)],
+    'broken-reality': [('Misses x2', 0.6), ('Attacks with SPACE', 0.3), ('Flipping arrows', 0.5)],
+    'cornered': [('Misses x2', 0.6), ('Spinning notes', 0.3), ('Health drain', 0.3)],
+    'thermal-shock': [('Misses x2', 0.6), ('Weak healing', 0.2)],
+    'terminated': [('Swapping sides', 0.2)],
+    'rempalago': [('6 keys', 0.8), ('Health drain', 0.3)],
+    'trick-or-trouble': [('Dodge with SPACE', 0.6), ('Trap notes', 0.5), ('Traffic light', 0.2)],
+    'steamunlocked': [('Bullet-hell battle', 0.7), ('5 hearts', 0.3)],
+    'endless-jp': [('Spinning arrows', 0.6)],
+    'prey': [('Jump with SPACE', 0.6), ('Ring health', 0.4)],
+    'you-cant-run': [('Phantom notes', 0.6), ('Pixel section', 0.0)],
+    'fight-or-flight': [('Fear meter', 0.7)],
+    'chaos': [('Dodge laser: SPACE', 1.0), ('Hidden emeralds', 0.0)],
+    'no-party': [('Mouse tracing', 0.8)],
+    'dictator': [('Bullet notes', 0.8)],
+    'last-course': [('Dodge with SPACE', 0.6), ('Health drain', 0.3)],
+    'bad-day': [('Poison notes', 0.4), ('Hidden key', 0.0)],
+    'ultra-field': [('Blue and Orange notes', 0.7)],
+    'mondaylovania': [('Blue and Orange notes', 0.6), ('Forced botplay', 0.0)],
+    'glitcher-(monika-mix)': [('Pixel flips', 0.0)],
+}
+
+ETIQUETAS = ['Fácil', 'Normal', 'Difícil', 'Muy difícil', 'Extrema']
+
+
+def clip(x, lo, hi):
+    return max(lo, min(hi, x))
+
+
+def ogg_len(path):
+    """Segundos de un .ogg Vorbis sin librerías: tasa de la cabecera y posición de la última página."""
+    import struct
+    with open(path, 'rb') as f:
+        data = f.read()
+    i = data.find(b'\x01vorbis')
+    rate = struct.unpack('<I', data[i + 12:i + 16])[0]
+    j = data.rfind(b'OggS')
+    gran = struct.unpack('<q', data[j + 6:j + 14])[0]
+    return gran / rate
+
+
+def psych_notes(path):
+    """Notas del jugador de un chart Psych: [(ms, columna, largo ms, tipo)] con columna < 4 (como PlayState.hx)."""
+    with open(path, encoding='utf-8') as f:
+        j = json.load(f)
+    s = j['song'] if isinstance(j.get('song'), dict) else j
+    # PlayState: un chart cuyo `format` empieza por psych_v1 va tal cual (jugador = columna < 4); los demás los convierte
+    # Song.convert() con mustHitSection (jugador = columna < 4 en secciones mustHit, columna >= 4 en las otras)
+    directo = str(s.get('format') or 'unknown').startswith('psych_v1')
+    out = []
+    for sec in s['notes']:
+        for n in sec['sectionNotes']:
+            lane = int(n[1])
+            if (lane < 4) if directo else ((lane < 4) == bool(sec.get('mustHitSection'))):
+                typ = n[3] if len(n) > 3 and isinstance(n[3], str) else ''
+                out.append((float(n[0]), lane, float(n[2] or 0), typ))
+    return out
+
+
+def codename_notes(path):
+    """Notas del jugador de un chart de Codename Engine: la línea de tipo 1 (boyfriend)."""
+    with open(path, encoding='utf-8') as f:
+        j = json.load(f)
+    out = []
+    for sl in j['strumLines']:
+        if sl.get('type') == 1:
+            for n in sl['notes']:
+                out.append((float(n['time']), int(n['id']) % 4, float(n.get('sLen') or 0), ''))
+    return out
+
+
+def metrics(notes):
+    """Métricas del chart (ver docstring del módulo)."""
+    real = sorted(n for n in notes if n[3] not in TRAMPA)
+    t = [n[0] / 1000 for n in real]
+    if len(t) < 2:
+        return dict(notas=len(real), activa=0, dens=0, pico5=0, rapidas=0, jacks=0, sostenidas=0, trampas=len(notes) - len(real))
+    activa = max(t[-1] - t[0], 1.0)
+    pico = 0
+    lo = 0
+    for hi in range(len(t)):
+        while t[hi] - t[lo] > 5:
+            lo += 1
+        pico = max(pico, hi - lo + 1)
+    rap = sum(1 for a, b in zip(t, t[1:]) if b - a < 0.17) / (len(t) - 1)
+    jack = sum(1 for a, b in zip(real, real[1:]) if a[1] == b[1] and 0 < b[0] - a[0] < 200) / (len(t) - 1)
+    sost = sum(1 for n in real if n[2] >= 200) / len(real)
+    return dict(notas=len(real), activa=activa, dens=len(real) / activa, pico5=pico / 5, rapidas=rap, jacks=jack,
+                sostenidas=sost, trampas=len(notes) - len(real))
+
+
+def puntuar(m, duracion, pen):
+    """Puntuación bruta (sin redondear) y sus partes."""
+    d = m['dens']
+    if d < 3:
+        base = 1 + 1.5 * (d - 1.7)
+    elif d < 5:
+        base = 3 + 2.0 * (d - 3)
+    else:
+        base = 7 + 1.5 * (d - 5)
+    pico = clip(0.35 * (m['pico5'] - 8.5), -0.8, 1.5)
+    tec = clip(2 * (m['rapidas'] - 0.30) + 1 * (m['jacks'] - 0.10), -0.6, 0.6)
+    sost = -0.6 * m['sostenidas']
+    largo = clip(0.4 * (duracion / 60 - 4), 0, 1.5)
+    return dict(base=base, pico=pico, tec=tec, sost=sost, largo=largo, mecan=pen,
+                bruta=base + pico + tec + sost + largo + pen)
+
+
+def suave(x):
+    """Por encima de 8 la puntuación se aplana hacia 10 (un 10 es lo desmesurado, no todo lo de 'muy difícil')."""
+    import math
+    return x if x <= 8 else 8 + 2 * (1 - math.exp(-(x - 8) / 3.5))
+
+
+def cargar(song):
+    """(notas, duración s) de una canción, del repositorio o de su mod si está en EXTERNAS."""
+    if song in EXTERNAS:
+        mod, chart, inst, fmt = EXTERNAS[song]
+        base = mod_dir(mod)
+        notes = (codename_notes if fmt == 'codename' else psych_notes)(os.path.join(base, chart))
+        return notes, ogg_len(os.path.join(base, inst))
+    chart = os.path.join(DATA, song, song + '-hard.json')
+    if not os.path.exists(chart):  # Crossed Out, su Nightmare y Choma: un solo chart sin sufijo de dificultad
+        chart = os.path.join(DATA, song, song + '.json')
+    notes = psych_notes(chart)
+    return notes, ogg_len(os.path.join(SONGS, song, 'Inst.ogg'))
+
+
+def etiqueta_doc():
+    """Etiqueta de 5 niveles de cada canción en docs/CANCIONES.md (columna Dificultad de las tablas), por id."""
+    out = {}
+    with open(os.path.join(ROOT, 'docs', 'CANCIONES.md'), encoding='utf-8') as f:
+        for line in f:
+            c = [x.strip() for x in line.split('|')]
+            if len(c) > 7 and c[5] in ETIQUETAS:
+                out[c[2].strip('`')] = c[5]
+    return out
+
+
+def notas_doc():
+    """Notas del jugador de cada canción según la tabla de medidas de docs/CANCIONES.md (para contrastar con `--check`)."""
+    names, out = {}, {}
+    with open(os.path.join(ROOT, 'docs', 'CANCIONES.md'), encoding='utf-8') as f:
+        for line in f:
+            c = [x.strip() for x in line.split('|')]
+            if len(c) > 7 and c[5] in ETIQUETAS:
+                names[c[1]] = c[2].strip('`')
+            elif len(c) == 7 and c[1] in names and re.match(r'^[\d.]+', c[2]):
+                out[names[c[1]]] = int(c[2].split()[0].replace('.', ''))
+    return out
+
+
+def comprobar(res):
+    """Diferencias entre las notas contadas aquí y las de la tabla de CANCIONES.md (>3 %)."""
+    doc = notas_doc()
+    print('\nNotas distintas de CANCIONES.md (canción: aquí / doc):')
+    for s, n in doc.items():
+        if s in res and abs(res[s]['m']['notas'] - n) > 0.03 * n:
+            print('  %-30s %5d / %5d' % (s, res[s]['m']['notas'], n))
+
+
+def calcular():
+    docs = etiqueta_doc()
+    res = {}
+    for gid, gname, songs in GROUPS:
+        for s, mod in songs:
+            notes, dur = cargar(s)
+            m = metrics(notes)
+            pen = min(3.0, 1.4 * sum(p for _, p in MECANICAS.get(s, [])))
+            p = puntuar(m, dur, pen)
+            res[s] = dict(group=gid, mod=mod, dur=dur, m=m, p=p, diff=int(clip(round(suave(p['bruta'])), 1, 10)),
+                          tags=[t for t, _ in MECANICAS.get(s, [])][:3], doc=docs.get(s, ''))
+    return res
+
+
+def fmt_t(sec):
+    return '%d:%02d' % (sec // 60, sec % 60)
+
+
+def tabla(res):
+    print('%-30s %-16s %5s %5s %5s %4s %4s %4s %5s %5s | %s' % (
+        'canción', 'grupo', 'dur', 'notas', 'dens', 'pico', 'rap', 'jack', 'bruta', 'DIFF', 'etiqueta doc'))
+    for gid, _, songs in GROUPS:
+        for s, _ in songs:
+            r = res[s]
+            m = r['m']
+            print('%-30s %-16s %5s %5d %5.2f %4.1f %4.2f %4.2f %5.2f %5d | %s' % (
+                s[:30], gid[:16], fmt_t(round(r['dur'])), m['notas'], m['dens'], m['pico5'], m['rapidas'], m['jacks'],
+                r['p']['bruta'], r['diff'], r['doc']))
+
+
+def resumen(res):
+    print('\nMedia de la dificultad por etiqueta de CANCIONES.md (objetivo: Fácil 1-3, Normal 3-5, Difícil 5-7, '
+          'Muy difícil 7-9, Extrema 9-10):')
+    for e in ETIQUETAS:
+        v = [r['diff'] for r in res.values() if r['doc'] == e]
+        if v:
+            print('  %-12s %3d canciones  media %.1f  rango %d-%d' % (e, len(v), sum(v) / len(v), min(v), max(v)))
+    print('\nReparto de la dificultad (%d canciones):' % len(res))
+    for d in range(1, 11):
+        n = sum(1 for r in res.values() if r['diff'] == d)
+        print('  %2d  %3d  %s' % (d, n, '#' * n))
+
+
+def escribir(res):
+    data = {'hidden': OCULTAS, 'groups': [{'id': gid, 'name': gname, 'songs': [s for s, _ in songs]} for gid, gname, songs in GROUPS],
+            'songs': {}}
+    for gid, _, songs in GROUPS:
+        for s, _ in songs:
+            r = res[s]
+            data['songs'][s] = {'mod': r['mod'], 'difficulty': r['diff'], 'length': int(round(r['dur'])),
+                                'mechanics': r['tags']}
+            if s in SIN_NODO:  # campo opcional: se desbloquea al superar la canción gemela (ver PROPUESTA_MUNDOS.md)
+                data['songs'][s]['unlocksWith'] = SIN_NODO[s]
+    with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    print('\nEscrito', OUT)
+
+
+def main():
+    res = calcular()
+    tabla(res)
+    resumen(res)
+    if '--check' in sys.argv:
+        comprobar(res)
+    if '--write' in sys.argv:
+        escribir(res)
+    if '--csv' in sys.argv:
+        path = sys.argv[sys.argv.index('--csv') + 1]
+        with open(path, 'w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f)
+            w.writerow(['song', 'group', 'mod', 'length', 'notes', 'dens', 'peak5', 'raw', 'difficulty', 'doc_label'])
+            for s, r in res.items():
+                w.writerow([s, r['group'], r['mod'], round(r['dur']), r['m']['notas'], round(r['m']['dens'], 2),
+                            round(r['m']['pico5'], 1), round(r['p']['bruta'], 2), r['diff'], r['doc']])
+
+
+if __name__ == '__main__':
+    main()

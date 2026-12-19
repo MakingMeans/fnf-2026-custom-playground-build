@@ -1,5 +1,5 @@
 {
-	"_help": "xp: EXP de superar la cancion por primera vez (sin ella, defaultXP); las demas veces da repeatPercent por ciento. secrets: [{\"time\": ms, \"key\": llave o vacio = la salida secreta del nodo}], para la carta amarilla (Bad Day y Chaos avisan solas).",
+	"_help": "La EXP de cada cancion son sus segundos de duracion (18/12/2026; defaultXP solo si no se sabe); las demas veces da repeatPercent por ciento. secrets: [{\"time\": ms, \"key\": llave o vacio = la salida secreta del nodo}], para la carta amarilla (Bad Day y Chaos avisan solas).",
 	"defaultXP": 500,
 	"repeatPercent": 20,
 	"songs": {}

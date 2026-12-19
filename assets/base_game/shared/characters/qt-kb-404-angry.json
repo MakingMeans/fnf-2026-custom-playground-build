@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				188,
+				202
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "KB_Left"
+		},
+		{
+			"offsets": [
+				-175,
+				8
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "KB_Right"
+		},
+		{
+			"offsets": [
+				125,
+				-9
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "KB_Down"
+		},
+		{
+			"offsets": [
+				99,
+				223
+			],
+			"loop": false,
+			"anim": "singUP",
+			"fps": 24,
+			"name": "KB_Up",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [
+				87,
+				32
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "KB_idleBabyRage",
+			"indices": []
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/qt/qt-kb-404-angry",
+	"position": [
+		-160,
+		210
+	],
+	"healthicon": "qt-kb",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"camera_position": [
+		-180,
+		-50
+	],
+	"sing_duration": 4,
+	"scale": 1.1627906976744187,
+	"vocals_file": ""
+}

@@ -1,0 +1,84 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "NMCupIdle instance",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "NMCupUp instance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				160.05,
+				138.6
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "NMCupRight instance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-39.6,
+				-84.15
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "NMCupDown instance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-112.2,
+				66.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "NMCupLeft instance",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.65,
+				750.75
+			]
+		}
+	],
+	"image": "characters/crossedout/co-nmCupFinal",
+	"scale": 1.65,
+	"sing_duration": 6,
+	"healthicon": "co-nmCupFinal",
+	"position": [
+		1358.0,
+		492.0
+	],
+	"camera_position": [
+		0.0,
+		0.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		708.0,
+		747.0
+	]
+}

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-114.75,
+				-110.5
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-114.75,
+				-374.5
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				297.75,
+				-244.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-285.75,
+				-170.5
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-107.25,
+				399.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/dbtsphase2",
+	"position": [
+		-1550.0,
+		550.0
+	],
+	"healthicon": "bikini-doesbarnaclethingssponge",
+	"flip_x": false,
+	"healthbar_colors": [
+		163,
+		73,
+		63
+	],
+	"camera_position": [
+		-863.5,
+		645.5
+	],
+	"sing_duration": 5.545,
+	"scale": 2.5,
+	"vocals_file": ""
+}

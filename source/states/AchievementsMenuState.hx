@@ -194,13 +194,13 @@ class AchievementsMenuState extends MusicBeatState
 			if (add != 0 && options.length > 1)
 			{
 				curSelected = FlxMath.wrap(curSelected + add, 0, options.length - 1);
-				FlxG.sound.play(Paths.sound('scrollMenu'));
+				FlxG.sound.play(Paths.sound('touhou/menu_select'));
 				refreshCard();
 			}
 			if (controls.RESET && (options[curSelected].unlocked || options[curSelected].curProgress > 0)) openSubState(new ResetAchievementSubstate(this));
 			else if (controls.BACK)
 			{
-				FlxG.sound.play(Paths.sound('cancelMenu'));
+				FlxG.sound.play(Paths.sound('touhou/menu_cancel'));
 				NightScene.gust = 0.5;
 				leaving = 0;
 			}
@@ -341,19 +341,19 @@ class ResetAchievementSubstate extends MusicBeatSubstate
 		super.update(elapsed);
 		if (controls.BACK)
 		{
-			FlxG.sound.play(Paths.sound('cancelMenu'));
+			FlxG.sound.play(Paths.sound('touhou/menu_cancel'));
 			close();
 		}
 		else if (controls.UI_LEFT_P || controls.UI_RIGHT_P)
 		{
 			onYes = !onYes;
-			FlxG.sound.play(Paths.sound('scrollMenu'));
+			FlxG.sound.play(Paths.sound('touhou/menu_select'));
 			refresh();
 		}
 		else if (controls.ACCEPT)
 		{
 			if (onYes) parent.resetSelected();
-			FlxG.sound.play(Paths.sound('cancelMenu'));
+			FlxG.sound.play(Paths.sound('touhou/menu_cancel'));
 			close();
 		}
 	}

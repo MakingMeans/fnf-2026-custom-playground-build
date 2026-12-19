@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="nmBone.png">
+	<SubTexture name="alarm instance 10000" x="0" y="309" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10001" x="0" y="456" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10002" x="0" y="309" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10003" x="0" y="309" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10004" x="0" y="456" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10005" x="0" y="309" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10006" x="0" y="309" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10007" x="0" y="456" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10008" x="0" y="309" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10009" x="0" y="309" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10010" x="0" y="456" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10011" x="0" y="309" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="alarm instance 10012" x="0" y="309" width="757" height="145" frameX="0" frameY="0" frameWidth="758" frameHeight="146"/>
+	<SubTexture name="bones instance 10000" x="0" y="771" width="769" height="36" frameX="-8" frameY="-127" frameWidth="791" frameHeight="177"/>
+	<SubTexture name="bones instance 10001" x="0" y="603" width="771" height="126" frameX="-7" frameY="-37" frameWidth="791" frameHeight="177"/>
+	<SubTexture name="bones instance 10002" x="0" y="158" width="771" height="149" frameX="-7" frameY="-13" frameWidth="791" frameHeight="177"/>
+	<SubTexture name="bones instance 10003" x="0" y="0" width="771" height="156" frameX="-7" frameY="-7" frameWidth="791" frameHeight="177"/>
+	<SubTexture name="bones instance 10004" x="0" y="0" width="771" height="156" frameX="-7" frameY="-7" frameWidth="791" frameHeight="177"/>
+	<SubTexture name="bones instance 10005" x="0" y="0" width="771" height="156" frameX="-7" frameY="-7" frameWidth="791" frameHeight="177"/>
+	<SubTexture name="bones instance 10006" x="0" y="0" width="771" height="156" frameX="-7" frameY="-7" frameWidth="791" frameHeight="177"/>
+	<SubTexture name="bones instance 10007" x="0" y="731" width="769" height="38" frameX="-8" frameY="-125" frameWidth="791" frameHeight="177"/>
+	<SubTexture name="bones instance 10008" x="0" y="809" width="767" height="19" frameX="-9" frameY="-144" frameWidth="791" frameHeight="177"/>
+	<SubTexture name="bones instance 10009" x="0" y="809" width="767" height="19" frameX="-9" frameY="-144" frameWidth="791" frameHeight="177"/>
+	<SubTexture name="bones instance 10010" x="0" y="809" width="767" height="19" frameX="-9" frameY="-144" frameWidth="791" frameHeight="177"/>
+</TextureAtlas>

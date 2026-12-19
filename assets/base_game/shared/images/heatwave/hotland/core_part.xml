@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="core_part.png">
+	<SubTexture name="machine part0000" x="1" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0001" x="1" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0002" x="1" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0003" x="1" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0004" x="1" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0005" x="1" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0006" x="1" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0007" x="2018" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0008" x="2018" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0009" x="2018" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0010" x="2018" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0011" x="2018" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0012" x="2018" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0013" x="2018" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+	<SubTexture name="machine part0014" x="4035" y="1" width="2014" height="1470" frameX="-10" frameY="-20" frameWidth="2024" frameHeight="1607"/>
+</TextureAtlas>

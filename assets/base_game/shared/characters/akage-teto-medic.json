@@ -1,0 +1,80 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Teto Estandar",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-146,
+				-279
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Teto Medic Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-238,
+				-362
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Teto Medic Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-184,
+				-246
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Teto medic Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-202,
+				-421
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Teto medic left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-57,
+				-298
+			]
+		}
+	],
+	"image": "characters/akage/teto-medic",
+	"scale": 1.7,
+	"sing_duration": 4,
+	"healthicon": "akage-teto",
+	"position": [
+		-784,
+		-595
+	],
+	"camera_position": [
+		0,
+		-353
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		193,
+		94,
+		108
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

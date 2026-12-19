@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "labidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-155.52,
+				-148.82
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "labdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-157.77,
+				-149.95
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "lableft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-154.4,
+				-147.7
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "labright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-152.15,
+				-147.14
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "labup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-157.21,
+				-63.32
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/you-are/you-are_playerlab",
+	"position": [
+		-970.0,
+		-250.0
+	],
+	"healthicon": "you-are-player",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		255,
+		255
+	],
+	"camera_position": [
+		-61.0,
+		287.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

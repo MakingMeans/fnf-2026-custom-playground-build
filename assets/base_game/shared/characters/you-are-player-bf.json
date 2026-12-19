@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BFidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-317.52,
+				-299.21
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BFdown0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-347.72,
+				-346.24
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BFleft0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-230.4,
+				-298.72
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BFright0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-482.36,
+				-302.68
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BFup0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-361.08,
+				-183.88
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/you-are/you-are_bfplayer",
+	"position": [
+		0.0,
+		310.0
+	],
+	"healthicon": "you-are-player",
+	"flip_x": true,
+	"healthbar_colors": [
+		14,
+		70,
+		147
+	],
+	"camera_position": [
+		515.0,
+		446.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

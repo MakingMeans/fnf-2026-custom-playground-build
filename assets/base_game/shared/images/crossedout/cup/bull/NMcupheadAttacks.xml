@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="NMcupheadAttacks.png">
+	<SubTexture name="DeathBlast instance 10000" x="682" y="1180" width="797" height="342" frameX="0" frameY="-36" frameWidth="807" frameHeight="433"/>
+	<SubTexture name="DeathBlast instance 10001" x="690" y="810" width="655" height="366" frameX="-138" frameY="-20" frameWidth="807" frameHeight="433"/>
+	<SubTexture name="DeathBlast instance 10002" x="0" y="0" width="724" height="416" frameX="-79" frameY="-9" frameWidth="807" frameHeight="433"/>
+	<SubTexture name="DeathBlast instance 10003" x="726" y="0" width="743" height="392" frameX="-64" frameY="-5" frameWidth="807" frameHeight="433"/>
+	<SubTexture name="DeathBlast instance 10004" x="0" y="1180" width="680" height="361" frameX="-115" frameY="-21" frameWidth="807" frameHeight="433"/>
+	<SubTexture name="DeathBlast instance 10005" x="0" y="810" width="688" height="368" frameX="-106" frameY="-20" frameWidth="807" frameHeight="433"/>
+	<SubTexture name="DeathBlast instance 10006" x="0" y="418" width="683" height="390" frameX="-119" frameY="-9" frameWidth="807" frameHeight="433"/>
+	<SubTexture name="DeathBlast instance 10007" x="685" y="418" width="744" height="387" frameX="-57" frameY="-18" frameWidth="807" frameHeight="433"/>
+</TextureAtlas>

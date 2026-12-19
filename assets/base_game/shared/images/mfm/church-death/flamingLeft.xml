@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="flamingLeft.png">
+	<SubTexture name="fire animation wit fade instance 10000" x="3952" y="1876" width="1713" height="1688" frameX="-52" frameY="-180" frameWidth="2275" frameHeight="1973"/>
+	<SubTexture name="fire animation wit fade instance 10001" x="3952" y="1876" width="1713" height="1688" frameX="-52" frameY="-180" frameWidth="2275" frameHeight="1973"/>
+	<SubTexture name="fire animation wit fade instance 10002" x="2147" y="1876" width="1803" height="1691" frameX="0" frameY="-141" frameWidth="2275" frameHeight="1973"/>
+	<SubTexture name="fire animation wit fade instance 10003" x="2147" y="1876" width="1803" height="1691" frameX="0" frameY="-141" frameWidth="2275" frameHeight="1973"/>
+	<SubTexture name="fire animation wit fade instance 10004" x="2093" y="0" width="2043" height="1835" frameX="-34" frameY="-6" frameWidth="2275" frameHeight="1973"/>
+	<SubTexture name="fire animation wit fade instance 10005" x="2093" y="0" width="2043" height="1835" frameX="-34" frameY="-6" frameWidth="2275" frameHeight="1973"/>
+	<SubTexture name="fire animation wit fade instance 10006" x="0" y="0" width="2091" height="1874" frameX="-82" frameY="0" frameWidth="2275" frameHeight="1973"/>
+	<SubTexture name="fire animation wit fade instance 10007" x="0" y="0" width="2091" height="1874" frameX="-82" frameY="0" frameWidth="2275" frameHeight="1973"/>
+	<SubTexture name="fire animation wit fade instance 10008" x="0" y="1876" width="2145" height="1701" frameX="-130" frameY="-175" frameWidth="2275" frameHeight="1973"/>
+	<SubTexture name="fire animation wit fade instance 10009" x="0" y="1876" width="2145" height="1701" frameX="-130" frameY="-175" frameWidth="2275" frameHeight="1973"/>
+</TextureAtlas>

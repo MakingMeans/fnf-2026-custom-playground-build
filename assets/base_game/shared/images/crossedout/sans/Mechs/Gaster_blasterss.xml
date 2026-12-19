@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Gaster_blasterss.png">
+	<SubTexture name="fefe instance 10000" x="226" y="1888" width="225" height="176" frameX="0" frameY="-33" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10001" x="2177" y="1704" width="221" height="181" frameX="-97" frameY="-27" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10002" x="1709" y="0" width="201" height="185" frameX="-197" frameY="-29" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10003" x="913" y="0" width="182" height="198" frameX="-298" frameY="-18" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10004" x="541" y="0" width="183" height="215" frameX="-371" frameY="-5" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10005" x="178" y="0" width="175" height="225" frameX="-444" frameY="-1" frameWidth="3082" frameHeight="226"/>
+	<SubTexture name="fefe instance 10006" x="0" y="0" width="176" height="225" frameX="-514" frameY="0" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10007" x="355" y="0" width="184" height="216" frameX="-568" frameY="-1" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10008" x="726" y="0" width="185" height="203" frameX="-619" frameY="-7" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10009" x="1097" y="0" width="188" height="193" frameX="-665" frameY="-16" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10010" x="1912" y="0" width="199" height="184" frameX="-708" frameY="-22" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10011" x="1502" y="0" width="205" height="185" frameX="-746" frameY="-18" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10012" x="1287" y="0" width="213" height="185" frameX="-773" frameY="-15" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10013" x="2270" y="967" width="219" height="183" frameX="-796" frameY="-14" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10014" x="2400" y="1704" width="222" height="180" frameX="-814" frameY="-14" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10015" x="0" y="1888" width="224" height="178" frameX="-827" frameY="-14" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10016" x="453" y="1888" width="224" height="176" frameX="-835" frameY="-14" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10017" x="679" y="1888" width="225" height="175" frameX="-838" frameY="-14" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10018" x="2264" y="1888" width="224" height="174" frameX="-840" frameY="-14" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10019" x="2490" y="1888" width="224" height="174" frameX="-842" frameY="-14" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10020" x="2037" y="1888" width="225" height="174" frameX="-843" frameY="-15" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10021" x="906" y="1888" width="225" height="175" frameX="-845" frameY="-15" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10022" x="0" y="2068" width="224" height="174" frameX="-846" frameY="-15" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10023" x="226" y="2068" width="224" height="174" frameX="-848" frameY="-16" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10024" x="1133" y="1888" width="224" height="175" frameX="-850" frameY="-16" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10025" x="1359" y="1888" width="224" height="175" frameX="-852" frameY="-16" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10026" x="1585" y="1888" width="224" height="175" frameX="-854" frameY="-17" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10027" x="1811" y="1888" width="224" height="175" frameX="-855" frameY="-17" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10028" x="0" y="1704" width="2175" height="182" frameX="-858" frameY="-13" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10029" x="0" y="1520" width="2221" height="182" frameX="-813" frameY="-13" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10030" x="0" y="967" width="2268" height="183" frameX="-768" frameY="-13" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10031" x="0" y="782" width="2314" height="183" frameX="-723" frameY="-13" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10032" x="0" y="597" width="2361" height="183" frameX="-678" frameY="-13" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10033" x="0" y="1336" width="2408" height="182" frameX="-632" frameY="-13" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10034" x="0" y="1152" width="2532" height="182" frameX="-516" frameY="-15" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10035" x="0" y="412" width="2658" height="183" frameX="-399" frameY="-18" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10036" x="0" y="227" width="2771" height="183" frameX="-283" frameY="-19" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10037" x="0" y="2244" width="2712" height="104" frameX="-346" frameY="-54" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10038" x="0" y="2430" width="2716" height="65" frameX="-346" frameY="-75" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10039" x="0" y="2350" width="2721" height="78" frameX="-347" frameY="-68" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10040" x="0" y="2497" width="2725" height="59" frameX="-347" frameY="-79" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10041" x="0" y="2558" width="2730" height="33" frameX="-348" frameY="-93" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10042" x="0" y="2593" width="2734" height="31" frameX="-348" frameY="-94" frameWidth="3082" frameHeight="225"/>
+	<SubTexture name="fefe instance 10043" x="0" y="2626" width="2739" height="17" frameX="-342" frameY="-97" frameWidth="3082" frameHeight="225"/>
+</TextureAtlas>

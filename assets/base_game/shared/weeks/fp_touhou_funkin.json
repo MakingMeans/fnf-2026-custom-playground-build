@@ -1,0 +1,53 @@
+{
+	"songs": [
+		[
+			"Lunadial",
+			"touhou-sakuya",
+			[
+				126,
+				113,
+				153
+			]
+		],
+		[
+			"Flowering Night",
+			"touhou-sakuya",
+			[
+				126,
+				113,
+				153
+			]
+		],
+		[
+			"Night of Nights",
+			"touhou-sakuya",
+			[
+				126,
+				113,
+				153
+			]
+		],
+		[
+			"Scarlet",
+			"touhou-flandre",
+			[
+				246,
+				33,
+				73
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Touhou Funkin'",
+	"weekBefore": "",
+	"weekName": "Touhou Funkin'",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

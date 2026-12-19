@@ -1,0 +1,128 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF idle dance instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				2.0,
+				-4.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				59.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE RIGHT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-4.0,
+				76.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE LEFT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10.0,
+				-32.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-30.0,
+				-24.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "BF NOTE UP instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				59.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "BF NOTE RIGHT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-4.0,
+				76.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "BF NOTE LEFT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10.0,
+				-32.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "BF NOTE DOWN instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-30.0,
+				-24.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-chomaBFGuitar",
+	"scale": 1.0,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		0.0,
+		0.0
+	],
+	"camera_position": [
+		-450.0,
+		-80.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		470.0,
+		424.0
+	]
+}

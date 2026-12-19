@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1.5,
+				0.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1.5,
+				-1.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-6.0,
+				1.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/barnacles_gacha",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-dbtg-gacha",
+	"flip_x": false,
+	"healthbar_colors": [
+		133,
+		107,
+		0
+	],
+	"camera_position": [
+		575.0,
+		170.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.5,
+	"vocals_file": ""
+}

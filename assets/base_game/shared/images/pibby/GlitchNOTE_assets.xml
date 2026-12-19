@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="GlitchNOTE_assets.png">
+<SubTexture name="blue0000" x="0" y="157" width="159" height="154" frameX="0" frameY="0" frameWidth="159" frameHeight="154" />
+<SubTexture name="blue hold end0000" x="318" y="0" width="66" height="64" frameX="-3" frameY="0" frameWidth="69" frameHeight="64" />
+<SubTexture name="blue hold piece0000" x="318" y="256" width="52" height="44" frameX="0" frameY="0" frameWidth="52" frameHeight="44" />
+<SubTexture name="green0000" x="159" y="157" width="157" height="154" frameX="0" frameY="0" frameWidth="157" frameHeight="154" />
+<SubTexture name="green hold end0000" x="318" y="64" width="57" height="64" frameX="0" frameY="0" frameWidth="59" frameHeight="64" />
+<SubTexture name="green hold piece0000" x="318" y="256" width="52" height="44" frameX="0" frameY="0" frameWidth="52" frameHeight="44" />
+<SubTexture name="pruple end hold0000" x="318" y="128" width="64" height="64" frameX="0" frameY="0" frameWidth="64" frameHeight="64" />
+<SubTexture name="purple0000" x="0" y="0" width="160" height="157" frameX="0" frameY="0" frameWidth="160" frameHeight="157" />
+<SubTexture name="purple hold piece0000" x="318" y="256" width="52" height="44" frameX="0" frameY="0" frameWidth="52" frameHeight="44" />
+<SubTexture name="red0000" x="160" y="0" width="158" height="157" frameX="0" frameY="0" frameWidth="158" frameHeight="157" />
+<SubTexture name="red hold end0000" x="318" y="192" width="58" height="64" frameX="0" frameY="0" frameWidth="65" frameHeight="64" />
+<SubTexture name="red hold piece0000" x="318" y="256" width="52" height="44" frameX="0" frameY="0" frameWidth="52" frameHeight="44" />
+</TextureAtlas>

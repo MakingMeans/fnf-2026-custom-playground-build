@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-49.09,
+				-211.11
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-40.38,
+				-245.87
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "Miss_Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-54.61,
+				-188.84
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-18.76,
+				-201.31
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "Miss_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-28.84,
+				-156.6
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-28.69,
+				-196.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "Miss_Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-34.21,
+				-155.81
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-63.75,
+				-182.19
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "Miss_Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-66.85,
+				-103.9
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/fmn/fmn-bf-drone",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "fmn-bf-drone",
+	"flip_x": true,
+	"healthbar_colors": [
+		0,
+		201,
+		255
+	],
+	"camera_position": [
+		123.0,
+		363.0
+	],
+	"sing_duration": 3.636,
+	"scale": 0.85,
+	"vocals_file": ""
+}

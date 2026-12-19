@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="flamingRight.png">
+	<SubTexture name="foliage fire instance 10000" x="0" y="2234" width="2286" height="2140" frameX="-15" frameY="-52" frameWidth="2364" frameHeight="2305"/>
+	<SubTexture name="foliage fire instance 10001" x="0" y="2234" width="2286" height="2140" frameX="-15" frameY="-52" frameWidth="2364" frameHeight="2305"/>
+	<SubTexture name="foliage fire instance 10002" x="2211" y="0" width="2363" height="2173" frameX="0" frameY="-95" frameWidth="2364" frameHeight="2305"/>
+	<SubTexture name="foliage fire instance 10003" x="2211" y="0" width="2363" height="2173" frameX="0" frameY="-95" frameWidth="2364" frameHeight="2305"/>
+	<SubTexture name="foliage fire instance 10004" x="2288" y="2234" width="2265" height="2114" frameX="-18" frameY="-103" frameWidth="2364" frameHeight="2305"/>
+	<SubTexture name="foliage fire instance 10005" x="2288" y="2234" width="2265" height="2114" frameX="-18" frameY="-103" frameWidth="2364" frameHeight="2305"/>
+	<SubTexture name="foliage fire instance 10006" x="0" y="0" width="2209" height="2232" frameX="-40" frameY="0" frameWidth="2364" frameHeight="2305"/>
+	<SubTexture name="foliage fire instance 10007" x="0" y="0" width="2209" height="2232" frameX="-40" frameY="0" frameWidth="2364" frameHeight="2305"/>
+	<SubTexture name="foliage fire instance 10008" x="4576" y="0" width="2222" height="2161" frameX="-26" frameY="-97" frameWidth="2364" frameHeight="2305"/>
+	<SubTexture name="foliage fire instance 10009" x="4576" y="0" width="2222" height="2161" frameX="-26" frameY="-97" frameWidth="2364" frameHeight="2305"/>
+</TextureAtlas>

@@ -1,0 +1,84 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "SansIdle instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "SansUp instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				39.0,
+				-39.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "SansLeft instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				6.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "SansRight instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				3.0,
+				72.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "SansDown instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-11.0,
+				-21.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-chomaSansNM",
+	"scale": 1.0,
+	"sing_duration": 6,
+	"healthicon": "co-chomaSansNM",
+	"position": [
+		0.0,
+		0.0
+	],
+	"camera_position": [
+		-565.0,
+		-180.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		441.0,
+		315.0
+	]
+}

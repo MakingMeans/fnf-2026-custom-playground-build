@@ -1,0 +1,68 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				68,
+				113
+			],
+			"anim": "1",
+			"fps": 24,
+			"name": "BF 1",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				68,
+				-15
+			],
+			"anim": "go",
+			"fps": 24,
+			"name": "BF Go",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				12,
+				83
+			],
+			"anim": "3",
+			"fps": 24,
+			"name": "BF 3",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-1,
+				-2
+			],
+			"anim": "2",
+			"fps": 24,
+			"name": "BF 2",
+			"indices": []
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pibby/pibby-bf-intro",
+	"position": [
+		218,
+		485
+	],
+	"healthicon": "pibby-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"camera_position": [
+		150,
+		-150
+	],
+	"sing_duration": 4,
+	"scale": 2,
+	"vocals_file": ""
+}

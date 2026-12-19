@@ -1,0 +1,44 @@
+{
+	"songs": [
+		[
+			"Space Girl",
+			"fmn-uzi",
+			[
+				77,
+				25,
+				105
+			]
+		],
+		[
+			"Mortal Dash",
+			"fmn-v",
+			[
+				255,
+				255,
+				255
+			]
+		],
+		[
+			"Red Terror",
+			"fmn-doll",
+			[
+				52,
+				0,
+				0
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Funky Murder Night",
+	"weekBefore": "",
+	"weekName": "Funky Murder Night",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

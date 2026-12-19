@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TextureAtlas imagePath="space-splash.png" width="359" height="1640">
+	<SubTexture name="splash0001" x="3" y="1396" width="231" height="241" frameX="-56" frameY="-64" frameWidth="382" frameHeight="395"/>
+	<SubTexture name="splash0002" x="3" y="1097" width="297" height="296" frameX="-37" frameY="-49" frameWidth="382" frameHeight="395"/>
+	<SubTexture name="splash0003" x="3" y="752" width="311" height="342" frameX="-38" frameY="-27" frameWidth="382" frameHeight="395"/>
+	<SubTexture name="splash0004" x="3" y="381" width="338" height="368" frameX="-18" frameY="-11" frameWidth="382" frameHeight="395"/>
+	<SubTexture name="splash0005" x="3" y="3" width="353" height="375" frameX="-10" frameY="-10" frameWidth="382" frameHeight="395"/>
+</TextureAtlas>

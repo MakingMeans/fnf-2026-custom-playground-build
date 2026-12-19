@@ -1,0 +1,68 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				-56,
+				-62
+			],
+			"anim": "3",
+			"fps": 24,
+			"name": "Pibby 3",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-30,
+				85
+			],
+			"anim": "2",
+			"fps": 24,
+			"name": "Pibby 2",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-54,
+				-79
+			],
+			"anim": "1",
+			"fps": 24,
+			"name": "Pibby 1",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-78,
+				-89
+			],
+			"anim": "go",
+			"fps": 24,
+			"name": "Pibby Go",
+			"indices": []
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pibby/pibby-pibby-intro",
+	"position": [
+		10,
+		340
+	],
+	"healthicon": "pibby-pibby",
+	"flip_x": false,
+	"healthbar_colors": [
+		238,
+		97,
+		170
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 2,
+	"vocals_file": ""
+}

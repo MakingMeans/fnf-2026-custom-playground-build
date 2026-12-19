@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Agoti_Beat_Glow.png">
+	<SubTexture name="Agoti beat0000" x="3" y="3" width="309" height="347" frameX="0" frameY="-6" frameWidth="313" frameHeight="353" pivotX="280.9" pivotY="311.9"/>
+	<SubTexture name="Agoti beat0001" x="3" y="3" width="309" height="347" frameX="0" frameY="-6" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0002" x="315" y="3" width="310" height="350" frameX="0" frameY="-2" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0003" x="315" y="3" width="310" height="350" frameX="0" frameY="-2" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0004" x="628" y="3" width="309" height="352" frameX="-1" frameY="-1" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0005" x="628" y="3" width="309" height="352" frameX="-1" frameY="-1" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0006" x="940" y="3" width="310" height="352" frameX="-1" frameY="-1" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0007" x="1253" y="3" width="310" height="352" frameX="-1" frameY="-1" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0008" x="1565" y="3" width="310" height="352" frameX="-1" frameY="-1" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0009" x="1878" y="3" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0010" x="3" y="358" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0011" x="3" y="358" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0012" x="315" y="358" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0013" x="315" y="358" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0014" x="315" y="358" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0015" x="628" y="358" width="311" height="350" frameX="-3" frameY="-3" frameWidth="314" frameHeight="353"/>
+	<SubTexture name="Agoti beat0016" x="628" y="358" width="311" height="350" frameX="-3" frameY="-3" frameWidth="314" frameHeight="353"/>
+	<SubTexture name="Agoti beat0017" x="941" y="358" width="311" height="352" frameX="-2" frameY="-1" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0018" x="941" y="358" width="311" height="352" frameX="-2" frameY="-1" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0019" x="1255" y="358" width="310" height="353" frameX="-2" frameY="-1" frameWidth="313" frameHeight="354"/>
+	<SubTexture name="Agoti beat0020" x="1255" y="358" width="310" height="353" frameX="-2" frameY="-1" frameWidth="313" frameHeight="354"/>
+	<SubTexture name="Agoti beat0021" x="1568" y="358" width="310" height="353" frameX="-2" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0022" x="1568" y="358" width="310" height="353" frameX="-2" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0023" x="1881" y="358" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0024" x="1881" y="358" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0025" x="3" y="714" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0026" x="3" y="714" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0027" x="3" y="714" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0028" x="315" y="358" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+	<SubTexture name="Agoti beat0029" x="315" y="358" width="310" height="353" frameX="-1" frameY="0" frameWidth="313" frameHeight="353"/>
+</TextureAtlas>

@@ -22,11 +22,11 @@ import sys
 import shutil
 import subprocess
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 FFMPEG = 'C:/Program Files/Krita (x64)/bin/ffmpeg.exe'  # el unico ffmpeg del equipo (no se pueden instalar paquetes)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MOD = MODS + '/dustin/mods/dustin'
+MOD = mod_dir('dustin') + '/mods/dustin'
 SHARED = os.path.join(ROOT, 'assets', 'shared')
 
 COPIES = [

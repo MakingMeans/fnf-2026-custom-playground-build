@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="ddto-bf-pixel-angry.png">
+	<SubTexture name="BFPISSED Down Miss0000" x="0" y="245" width="52" height="57" frameX="-14" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0001" x="0" y="245" width="52" height="57" frameX="-14" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0002" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0003" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0004" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0005" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0006" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0007" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0008" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0009" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0010" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0011" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0012" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0013" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Down Miss0014" x="53" y="304" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0000" x="111" y="63" width="50" height="59" frameX="-14" frameY="-16" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0001" x="111" y="63" width="50" height="59" frameX="-14" frameY="-16" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0002" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0003" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0004" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0005" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0006" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0007" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0008" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0009" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0010" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0011" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0012" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0013" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Left Miss0014" x="0" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0000" x="56" y="63" width="53" height="59" frameX="-19" frameY="-16" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0001" x="56" y="63" width="53" height="59" frameX="-19" frameY="-16" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0002" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0003" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0004" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0005" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0006" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0007" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0008" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0009" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0010" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0011" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0012" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0013" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Right Miss0014" x="0" y="125" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0000" x="0" y="0" width="53" height="61" frameX="-18" frameY="-14" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0001" x="0" y="0" width="53" height="61" frameX="-18" frameY="-14" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0002" x="0" y="0" width="53" height="61" frameX="-18" frameY="-14" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0003" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0004" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0005" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0006" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0007" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0008" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0009" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0010" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0011" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0012" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0013" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSED Up Miss0014" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0000" x="107" y="363" width="51" height="54" frameX="-16" frameY="-21" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0001" x="107" y="363" width="51" height="54" frameX="-16" frameY="-21" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0002" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0003" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0004" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0005" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0006" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0007" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0008" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0009" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0010" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0011" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0012" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0013" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDDown0014" x="54" y="363" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0000" x="106" y="304" width="54" height="55" frameX="-14" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0001" x="106" y="304" width="54" height="55" frameX="-14" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0002" x="0" y="363" width="52" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0003" x="0" y="363" width="52" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0004" x="108" y="245" width="51" height="57" frameX="-17" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0005" x="108" y="245" width="51" height="57" frameX="-17" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0006" x="53" y="185" width="51" height="58" frameX="-17" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0007" x="53" y="185" width="51" height="58" frameX="-17" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0008" x="54" y="125" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0009" x="54" y="125" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0010" x="54" y="125" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0011" x="54" y="125" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0012" x="54" y="125" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0013" x="54" y="125" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDIdle0014" x="54" y="125" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0000" x="108" y="125" width="52" height="58" frameX="-13" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0001" x="108" y="125" width="52" height="58" frameX="-13" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0002" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0003" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0004" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0005" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0006" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0007" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0008" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0009" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0010" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0011" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0012" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0013" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDLeft0014" x="106" y="185" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0000" x="0" y="304" width="51" height="57" frameX="-20" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0001" x="0" y="304" width="51" height="57" frameX="-20" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0002" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0003" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0004" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0005" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0006" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0007" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0008" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0009" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0010" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0011" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0012" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0013" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDRight0014" x="54" y="245" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0000" x="55" y="0" width="53" height="61" frameX="-18" frameY="-14" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0001" x="55" y="0" width="53" height="61" frameX="-18" frameY="-14" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0002" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0003" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0004" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0005" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0006" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0007" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0008" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0009" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0010" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0011" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0012" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0013" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFPISSEDUp0014" x="0" y="63" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+</TextureAtlas>

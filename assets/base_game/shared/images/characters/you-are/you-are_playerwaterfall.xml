@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="you-are_playerwaterfall.png">
+	<SubTexture name="waterfalldown0000" x="696" y="403" width="257" height="339" frameX="-5" frameY="-7" frameWidth="354" frameHeight="269" rotated="true"/>
+	<SubTexture name="waterfalldown0001" x="696" y="403" width="257" height="339" frameX="-5" frameY="-7" frameWidth="354" frameHeight="269" rotated="true"/>
+	<SubTexture name="waterfalldown0002" x="0" y="403" width="268" height="354" frameX="0" frameY="0" frameWidth="354" frameHeight="269" rotated="true"/>
+	<SubTexture name="waterfalldown0003" x="0" y="403" width="268" height="354" frameX="0" frameY="0" frameWidth="354" frameHeight="269" rotated="true"/>
+	<SubTexture name="waterfalldown0004" x="0" y="403" width="268" height="354" frameX="0" frameY="0" frameWidth="354" frameHeight="269" rotated="true"/>
+	<SubTexture name="waterfalldown0005" x="0" y="403" width="268" height="354" frameX="0" frameY="0" frameWidth="354" frameHeight="269" rotated="true"/>
+	<SubTexture name="waterfallidle0000" x="537" y="757" width="272" height="311" frameX="-2" frameY="0" frameWidth="317" frameHeight="272" rotated="true"/>
+	<SubTexture name="waterfallidle0001" x="537" y="757" width="272" height="311" frameX="-2" frameY="0" frameWidth="317" frameHeight="272" rotated="true"/>
+	<SubTexture name="waterfallidle0002" x="537" y="757" width="272" height="311" frameX="-2" frameY="0" frameWidth="317" frameHeight="272" rotated="true"/>
+	<SubTexture name="waterfallidle0003" x="537" y="757" width="272" height="311" frameX="-2" frameY="0" frameWidth="317" frameHeight="272" rotated="true"/>
+	<SubTexture name="waterfallidle0004" x="537" y="757" width="272" height="311" frameX="-2" frameY="0" frameWidth="317" frameHeight="272" rotated="true"/>
+	<SubTexture name="waterfallidle0005" x="273" y="757" width="264" height="317" frameX="0" frameY="-8" frameWidth="317" frameHeight="272" rotated="true"/>
+	<SubTexture name="waterfallidle0006" x="273" y="757" width="264" height="317" frameX="0" frameY="-8" frameWidth="317" frameHeight="272" rotated="true"/>
+	<SubTexture name="waterfallidle0007" x="273" y="757" width="264" height="317" frameX="0" frameY="-8" frameWidth="317" frameHeight="272" rotated="true"/>
+	<SubTexture name="waterfallidle0008" x="273" y="757" width="264" height="317" frameX="0" frameY="-8" frameWidth="317" frameHeight="272" rotated="true"/>
+	<SubTexture name="waterfallidle0009" x="273" y="757" width="264" height="317" frameX="0" frameY="-8" frameWidth="317" frameHeight="272" rotated="true"/>
+	<SubTexture name="waterfallleft0000" x="269" y="403" width="426" height="344" frameX="0" frameY="-4" frameWidth="426" frameHeight="348"/>
+	<SubTexture name="waterfallleft0001" x="269" y="403" width="426" height="344" frameX="0" frameY="-4" frameWidth="426" frameHeight="348"/>
+	<SubTexture name="waterfallleft0002" x="0" y="0" width="343" height="402" frameX="-62" frameY="0" frameWidth="464" frameHeight="345" rotated="true"/>
+	<SubTexture name="waterfallleft0003" x="0" y="0" width="343" height="402" frameX="-62" frameY="0" frameWidth="464" frameHeight="345" rotated="true"/>
+	<SubTexture name="waterfallleft0004" x="0" y="0" width="343" height="402" frameX="-62" frameY="0" frameWidth="464" frameHeight="345" rotated="true"/>
+	<SubTexture name="waterfallleft0005" x="0" y="0" width="343" height="402" frameX="-62" frameY="0" frameWidth="464" frameHeight="345" rotated="true"/>
+	<SubTexture name="waterfallright0000" x="0" y="757" width="272" height="330" frameX="0" frameY="-7" frameWidth="330" frameHeight="283" rotated="true"/>
+	<SubTexture name="waterfallright0001" x="0" y="757" width="272" height="330" frameX="0" frameY="-7" frameWidth="330" frameHeight="283" rotated="true"/>
+	<SubTexture name="waterfallright0002" x="810" y="757" width="282" height="308" frameX="-23" frameY="0" frameWidth="331" frameHeight="283" rotated="true"/>
+	<SubTexture name="waterfallright0003" x="810" y="757" width="282" height="308" frameX="-23" frameY="0" frameWidth="331" frameHeight="283" rotated="true"/>
+	<SubTexture name="waterfallright0004" x="810" y="757" width="282" height="308" frameX="-23" frameY="0" frameWidth="331" frameHeight="283" rotated="true"/>
+	<SubTexture name="waterfallright0005" x="810" y="757" width="282" height="308" frameX="-23" frameY="0" frameWidth="331" frameHeight="283" rotated="true"/>
+	<SubTexture name="waterfallup0000" x="343" y="0" width="383" height="392" frameX="0" frameY="0" frameWidth="392" frameHeight="383" rotated="true"/>
+	<SubTexture name="waterfallup0001" x="343" y="0" width="383" height="392" frameX="0" frameY="0" frameWidth="392" frameHeight="383" rotated="true"/>
+	<SubTexture name="waterfallup0002" x="727" y="0" width="367" height="367" frameX="-8" frameY="-11" frameWidth="392" frameHeight="383"/>
+	<SubTexture name="waterfallup0003" x="727" y="0" width="367" height="367" frameX="-8" frameY="-11" frameWidth="392" frameHeight="383"/>
+	<SubTexture name="waterfallup0004" x="727" y="0" width="367" height="367" frameX="-8" frameY="-11" frameWidth="392" frameHeight="383"/>
+	<SubTexture name="waterfallup0005" x="727" y="0" width="367" height="367" frameX="-8" frameY="-11" frameWidth="392" frameHeight="383"/>
+</TextureAtlas>

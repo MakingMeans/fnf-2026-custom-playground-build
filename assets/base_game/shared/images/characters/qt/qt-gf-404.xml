@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="qt-gf-404.png">
+	<SubTexture name="GF Cheer0000" x="0" y="0" width="601" height="565" frameX="-2" frameY="0" frameWidth="605" frameHeight="565"/>
+	<SubTexture name="GF Dancing Beat0000" x="607" y="3876" width="601" height="545" frameX="-2" frameY="-12" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0001" x="0" y="3876" width="605" height="545" frameX="0" frameY="-12" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0002" x="1210" y="3876" width="605" height="544" frameX="0" frameY="-14" frameWidth="605" frameHeight="558"/>
+	<SubTexture name="GF Dancing Beat0003" x="0" y="4423" width="601" height="544" frameX="-2" frameY="-14" frameWidth="605" frameHeight="558"/>
+	<SubTexture name="GF Dancing Beat0004" x="603" y="3327" width="602" height="546" frameX="-2" frameY="-11" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0005" x="1207" y="3327" width="601" height="546" frameX="-2" frameY="-11" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0006" x="1210" y="1680" width="601" height="547" frameX="-2" frameY="-9" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0007" x="1207" y="0" width="601" height="557" frameX="-2" frameY="0" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0008" x="1207" y="0" width="601" height="557" frameX="-2" frameY="0" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0009" x="1207" y="0" width="601" height="557" frameX="-2" frameY="0" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0010" x="603" y="0" width="602" height="557" frameX="-2" frameY="0" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0011" x="603" y="0" width="602" height="557" frameX="-2" frameY="0" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0012" x="603" y="0" width="602" height="557" frameX="-2" frameY="0" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0013" x="0" y="567" width="601" height="557" frameX="-2" frameY="0" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0014" x="0" y="567" width="601" height="557" frameX="-2" frameY="0" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0015" x="0" y="2229" width="601" height="547" frameX="-2" frameY="-10" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0016" x="1206" y="1126" width="604" height="547" frameX="0" frameY="-10" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0017" x="0" y="1680" width="604" height="547" frameX="0" frameY="-10" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0018" x="603" y="2229" width="601" height="547" frameX="-2" frameY="-10" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0019" x="1206" y="2229" width="601" height="547" frameX="-2" frameY="-9" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0020" x="0" y="2778" width="601" height="547" frameX="-2" frameY="-9" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0021" x="603" y="1126" width="601" height="548" frameX="-2" frameY="-9" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0022" x="1207" y="567" width="601" height="552" frameX="-2" frameY="-4" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0023" x="1207" y="567" width="601" height="552" frameX="-2" frameY="-4" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0024" x="1207" y="567" width="601" height="552" frameX="-2" frameY="-4" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0025" x="0" y="1126" width="601" height="552" frameX="-2" frameY="-5" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0026" x="0" y="1126" width="601" height="552" frameX="-2" frameY="-5" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0027" x="0" y="1126" width="601" height="552" frameX="-2" frameY="-5" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0028" x="603" y="567" width="602" height="552" frameX="-2" frameY="-5" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="GF Dancing Beat0029" x="603" y="567" width="602" height="552" frameX="-2" frameY="-5" frameWidth="605" frameHeight="557"/>
+	<SubTexture name="gf sad0000" x="603" y="4423" width="601" height="544" frameX="0" frameY="-3" frameWidth="601" frameHeight="547"/>
+	<SubTexture name="gf sad0001" x="603" y="4423" width="601" height="544" frameX="0" frameY="-3" frameWidth="601" frameHeight="547"/>
+	<SubTexture name="gf sad0002" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0003" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0004" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0005" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0006" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0007" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0008" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0009" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0010" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0011" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0012" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0013" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0014" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0015" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0016" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0017" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0018" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0019" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0020" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0021" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0022" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0023" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0024" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0025" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0026" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0027" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0028" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0029" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0030" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0031" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0032" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0033" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0034" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0035" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0036" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0037" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0038" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0039" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0040" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0041" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0042" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0043" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0044" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0045" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0046" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0047" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0048" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0049" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0050" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0051" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0052" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0053" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0054" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0055" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0056" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0057" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0058" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0059" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0060" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0061" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0062" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0063" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0064" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0065" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0066" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0067" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0068" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0069" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0070" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0071" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0072" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0073" x="0" y="3327" width="601" height="547"/>
+	<SubTexture name="gf sad0074" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0075" x="606" y="1680" width="602" height="547"/>
+	<SubTexture name="gf sad0076" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0077" x="603" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0078" x="1206" y="2778" width="601" height="547"/>
+	<SubTexture name="gf sad0079" x="1206" y="2778" width="601" height="547"/>
+</TextureAtlas>

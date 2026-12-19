@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="you-are_papyrusfinale.png">
+	<SubTexture name="PAPSdown0000" x="0" y="668" width="456" height="591" frameX="0" frameY="-128" frameWidth="618" frameHeight="590" rotated="true"/>
+	<SubTexture name="PAPSdown0001" x="1192" y="668" width="455" height="567" frameX="-24" frameY="-128" frameWidth="618" frameHeight="590" rotated="true"/>
+	<SubTexture name="PAPSdown0002" x="1699" y="2089" width="492" height="429" frameX="-122" frameY="-70" frameWidth="618" frameHeight="590" rotated="true"/>
+	<SubTexture name="PAPSdown0003" x="637" y="2089" width="492" height="460" frameX="-90" frameY="-70" frameWidth="618" frameHeight="590" rotated="true"/>
+	<SubTexture name="PAPSidle0000" x="457" y="668" width="372" height="712" frameX="0" frameY="-1" frameWidth="717" frameHeight="382" rotated="true"/>
+	<SubTexture name="PAPSidle0001" x="1648" y="668" width="371" height="694" frameX="-17" frameY="-1" frameWidth="717" frameHeight="382" rotated="true"/>
+	<SubTexture name="PAPSidle0002" x="0" y="1386" width="370" height="692" frameX="-21" frameY="-1" frameWidth="717" frameHeight="382" rotated="true"/>
+	<SubTexture name="PAPSleft0000" x="830" y="668" width="361" height="717" frameX="-19" frameY="-17" frameWidth="774" frameHeight="378" rotated="true"/>
+	<SubTexture name="PAPSleft0001" x="754" y="1386" width="361" height="689" frameX="-46" frameY="-17" frameWidth="774" frameHeight="378" rotated="true"/>
+	<SubTexture name="PAPSleft0002" x="1116" y="1386" width="338" height="702" frameX="-68" frameY="-2" frameWidth="774" frameHeight="378" rotated="true"/>
+	<SubTexture name="PAPSleft0003" x="1455" y="1386" width="325" height="702" frameX="-68" frameY="-16" frameWidth="774" frameHeight="378" rotated="true"/>
+	<SubTexture name="PAPSright0000" x="371" y="1386" width="382" height="659" frameX="0" frameY="-20" frameWidth="700" frameHeight="408" rotated="true"/>
+	<SubTexture name="PAPSright0001" x="0" y="2089" width="636" height="357" frameX="-24" frameY="-45" frameWidth="700" frameHeight="408"/>
+	<SubTexture name="PAPSright0002" x="1781" y="1386" width="400" height="568" frameX="-62" frameY="0" frameWidth="700" frameHeight="408" rotated="true"/>
+	<SubTexture name="PAPSright0003" x="1130" y="2089" width="568" height="386" frameX="-62" frameY="-15" frameWidth="700" frameHeight="408"/>
+	<SubTexture name="PAPSup0000" x="0" y="0" width="544" height="667" frameX="-10" frameY="-5" frameWidth="556" frameHeight="673"/>
+	<SubTexture name="PAPSup0001" x="545" y="0" width="544" height="667" frameX="-10" frameY="-5" frameWidth="556" frameHeight="673"/>
+	<SubTexture name="PAPSup0002" x="1090" y="0" width="552" height="645" frameX="-6" frameY="-12" frameWidth="558" frameHeight="673"/>
+	<SubTexture name="PAPSup0003" x="1643" y="0" width="552" height="645" frameX="-6" frameY="-12" frameWidth="558" frameHeight="673"/>
+</TextureAtlas>

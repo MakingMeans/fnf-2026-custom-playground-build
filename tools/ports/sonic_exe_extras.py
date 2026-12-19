@@ -1,14 +1,14 @@
-"""Importa "You Can't Run" (STORY MODE), "Fight or Flight" (STARVED) y "Fatality" (FATAL) de Vs Sonic.exe
+"""Importa "You Can't Run" y "Triple Trouble" (STORY MODE), "Fight or Flight" (STARVED) y "Fatality" (FATAL) de Vs Sonic.exe
 (carpeta sanic) a este juego, solo para Freeplay (semana fp_sonic_exe).
 
 Uso:  python tools/ports/sonic_exe_extras.py [carpeta sanic] [--only=cancion[,cancion]]
-      (por defecto <MODS>/sanic)
-      --only=fatality: solo esas canciones (you-cant-run, fight-or-flight, fatality)
+      (por defecto <MODS>/vs-sonic-exe (antes sanic))
+      --only=fatality: solo esas canciones (you-cant-run, fight-or-flight, fatality, triple-trouble)
 Necesita Pillow y numpy. Usa las piezas de tools/ports/sonic_exe.py (lectura del exe, recortes de las .webp, atlas de
 Animate, pausa y splashes), como prey.py.
 
-La logica de cada cancion va en Haxe: source/states/stages/YouCantRunStage.hx, FightOrFlightStage.hx y FatalityStage.hx
-(las tres heredan de SonicStage). No se copia ningun Lua: lo que el mod tenia en scripts (stages/*.hx, data/<cancion>/*.lua
+La logica de cada cancion va en Haxe: source/states/stages/YouCantRunStage.hx, FightOrFlightStage.hx, FatalityStage.hx y
+TripleTroubleStage.hx (las cuatro heredan de SonicStage). No se copia ningun Lua: lo que el mod tenia en scripts (stages/*.hx, data/<cancion>/*.lua
 y *.hx, custom_events y custom_notetypes) esta en esas clases.
 Es idempotente: se puede volver a ejecutar. Anade las canciones a fp_sonic_exe.json, los escenarios a stageList.txt y los
 personajes a characterList.txt.
@@ -378,7 +378,102 @@ def port_fatality(mod):
     print('fatality: %d notas, %d eventos' % (notes, events))
 
 
-SONGS = {YCR: port_you_cant_run, FOF: port_fight_or_flight, FAT: port_fatality}
+# ---------------------------------------------------------------- Triple Trouble (STORY MODE)
+TT = 'triple-trouble'
+TT_CHARACTERS = {  # personaje del mod -> aqui (bf y bfexe-dead son los de You Can't Run)
+    'bf': 'you-cant-run-bf',
+    'tails': 'triple-trouble-tails',
+    'BEAST': 'triple-trouble-xeno',
+    'BEAST-RIGHT': 'triple-trouble-xeno-right',
+    'knux': 'triple-trouble-knux',
+    'eggman': 'triple-trouble-eggman',
+    'bf-perspective': 'triple-trouble-bf-perspective',
+    'bfexe-dead': 'you-cant-run-bf-dead',
+    'bftails-dead': 'triple-trouble-bf-dead-tails',
+    'bfknux-dead': 'triple-trouble-bf-dead-knux',
+    'bfegg-dead': 'triple-trouble-bf-dead-egg',
+}
+# fondo de stages/triple-trouble.hx (tt/...): cada fase en su carpeta; las de fuego (fire/) son la version quemada
+TT_STAGE = {
+    'bgn': ['bg', 'trees4', 'trees3', 'trees2', 'trees1', 'floor', 'foreground', 'glow'],
+    'bgn/fire': ['bg', 'trees4', 'trees3', 'trees2', 'trees1', 'floor', 'foreground', 'FIRE 2', 'fire'],
+    'bgx': ['bg', 'trees4', 'trees3', 'trees2', 'trees1', 'crystals', 'floor', 'foreground2', 'foreground', 'NewTitleMenuBG'],
+    'bgx/fire': ['bg', 'trees4', 'trees3', 'trees2', 'trees1', 'crystals', 'floor', 'foreground2', 'foreground', 'FIRE 2', 'FIRE'],
+    'tails': ['bg5', 'bg4', 'bg3', 'bg2', 'bg1', 'floor'],
+    'knux': ['bg', 'platform3', 'fog2', 'platform2', 'platform', 'fog', 'floor'],
+    'egg': ['sky', 'bg1', 'bg2', 'bg3', 'floor', 'overlay'],
+}
+TT_MINIS = ['triple-trouble'] + ['triple-trouble-%d' % i for i in range(2, 8)]
+
+
+def port_triple_trouble(mod):
+    names = TT_CHARACTERS
+    notes, _ = chart(mod, STORY + 'data/triple-trouble/triple-trouble.json', TT, names, 'triple-trouble', 'sonic_exe/NOTE_assets', {
+        # gameOver.hx: el BF de cada fase (lo cambia el escenario), su musica (Xeno) y su sonido
+        'gameOverChar': names['bftails-dead'], 'gameOverSound': 'triple-trouble/dead',
+        'gameOverLoop': 'triple-trouble/gameOverXeno', 'gameOverEnd': 'triple-trouble/gameOverEndXeno'})
+    copy(mod, STORY + 'data/triple-trouble/cameraSettings.json', 'data/triple-trouble/cameraSettings.json')
+    stage_json(mod, STORY + 'stages/triple-trouble.json', 'triple-trouble', stageUI='normal')
+
+    # personajes (bf y su muerte normal ya estan con You Can't Run; aqui se vuelven a escribir igual)
+    character(mod, 'assets/shared/characters/bf.json', names['bf'], 'assets/shared/images/characters/bfUnofficial',
+              'you-cant-run/bf', names['bf'], 'assets/shared/images/icons/icon-bf')
+    character(mod, STORY + 'characters/tails.json', names['tails'], STORY + 'images/characters/TalesDead',
+              'triple-trouble/tails', names['tails'], STORY + 'images/icons/tails')
+    character(mod, STORY + 'characters/BEAST.json', names['BEAST'], STORY + 'images/characters/xenott',
+              'triple-trouble/xeno', names['BEAST'], STORY + 'images/icons/XENO-P3')
+    character(mod, STORY + 'characters/BEAST-RIGHT.json', names['BEAST-RIGHT'], STORY + 'images/characters/xenott',
+              'triple-trouble/xeno', names['BEAST'])
+    character(mod, STORY + 'characters/knux.json', names['knux'], STORY + 'images/characters/knux',
+              'triple-trouble/knux', names['knux'], STORY + 'images/icons/knux')
+    character(mod, STORY + 'characters/eggman.json', names['eggman'], STORY + 'images/characters/eggman',
+              'triple-trouble/eggman', names['eggman'], STORY + 'images/icons/eggman')
+    character(mod, STORY + 'characters/bf-perspective.json', names['bf-perspective'], STORY + 'images/characters/bf perpectiva',
+              'triple-trouble/bf-perspective', names['bf-perspective'], STORY + 'images/icons/icon-bfperpective')
+    character(mod, STORY + 'characters/bfexe-dead.json', names['bfexe-dead'], STORY + 'images/gameovers/tooslow/gameluisover',
+              'you-cant-run/bf-dead', names['bf'])
+    for old, folder in (('bftails-dead', 'overTails'), ('bfknux-dead', 'overKnux'), ('bfegg-dead', 'overEgg')):
+        character(mod, STORY + 'characters/%s.json' % old, names[old], STORY + 'images/gameovers/tripletrouble/' + folder,
+                  'triple-trouble/' + old, names['bf'])
+
+    for folder, files in TT_STAGE.items():
+        for name in files:
+            image(mod, STORY + 'images/tt/%s/%s' % (folder, name), 'triple-trouble/stage/%s/%s' % (folder, name))
+    for i in range(1, 7):
+        image(mod, STORY + 'images/tt/particles/dust%d' % i, 'triple-trouble/particles/dust%d' % i)
+    for name in ('Tails', 'Knuckles', 'Eggman'):
+        image(mod, STORY + 'images/tt/jump/' + name, 'triple-trouble/jump/' + name)
+    for name in ('Phase3Static', 'Counter', 'heatwave'):
+        image(mod, STORY + 'images/tt/' + name, 'triple-trouble/' + name)
+    image(mod, STORY + 'images/overlay/fog', 'triple-trouble/fog')
+    image(mod, STORY + 'images/slow/hitStatic', 'triple-trouble/hitStatic')  # Static Note fallada sin anillos
+    image(mod, STORY + 'images/noteSkins/ring', 'triple-trouble/ring')  # Ring Note y su flecha
+    image(mod, STORY + 'images/noteSkins/static nouts', 'triple-trouble/static')  # Static Note
+    image(mod, STORY + 'images/noteSkins/dani', 'you-cant-run/phantom')  # Phantom Note
+    image(mod, 'contents/images/VG', 'sonic_exe/VG')
+    image(mod, 'contents/images/hud/hud_general', 'sonic_exe/hud/hud_general')
+    blood_splashes(mod)
+    start_screen(mod, 'triple-trouble', TT)
+    pause_minis(mod, TT, TT_MINIS)
+
+    for name in ('HeatwaveShader', 'chromabber', 'glitchChromatic', 'wavyDistortion'):  # shaders.lua y el escenario
+        copy(mod, STORY + 'shaders/%s.frag' % name, 'shaders/triple-trouble-%s.frag' % name)
+    for name in ('Ringer', 'hitStatic1', 'TailsScream', 'KnucklesScream', 'EggmanScream', 'dead'):
+        copy(mod, STORY + 'sounds/%s.ogg' % name, 'sounds/triple-trouble/%s.ogg' % name)
+    copy(mod, STORY + 'sounds/phantom.ogg', 'sounds/you-cant-run/phantom.ogg')
+    for line in ('1', '2', '3', 't', 'k', 'e'):
+        copy(mod, STORY + 'sounds/voicelines/ttxeno-%s.ogg' % line, 'sounds/triple-trouble/voicelines/ttxeno-%s.ogg' % line)
+    for name in ('gameOverXeno', 'gameOverEndXeno'):
+        copy(mod, STORY + 'music/%s.ogg' % name, 'music/triple-trouble/%s.ogg' % name)
+    with open(os.path.join(mod.root, 'contents', 'STORY MODE', 'fonts', 'EurostileTBla.ttf'), 'rb') as f:  # fuera del exe
+        S.write(os.path.join(S.ROOT, 'assets', 'fonts', 'EurostileTBla.ttf'), f.read())
+    S.port_audio(mod, 'STORY MODE', TT, ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    S.port_week_and_lists([('Triple Trouble', names['BEAST'], [125, 20, 145])], ['triple-trouble'],
+                          [v for v in names.values()], 'fp_sonic_exe')
+    print("triple-trouble: %d notas" % notes)
+
+
+SONGS = {YCR: port_you_cant_run, FOF: port_fight_or_flight, FAT: port_fatality, TT: port_triple_trouble}
 
 
 def main():

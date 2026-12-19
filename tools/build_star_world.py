@@ -31,14 +31,14 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_world1 as w1  # noqa: E402  (atlas, formato del JSON y aspectos de los nodos)
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = w1.ROOT
 NAME = 'star_world'
 OUT = os.path.join(ROOT, 'assets', 'shared', 'overworlds', NAME + '.json')
 OWN_DIR = os.path.join(w1.IMAGES, 'overworld', NAME)
-MM3 = MODS + '/mamami/assets/images/warpzone/3'
-MM_MUSIC = MODS + '/mamami/assets/music/warpzone/3.ogg'
+MM3 = mod_dir('mamami') + '/assets/images/warpzone/3'
+MM_MUSIC = mod_dir('mamami') + '/assets/music/warpzone/3.ogg'
 
 T = 8
 W, H = 416, 224  # una pantalla, como el mundo 1

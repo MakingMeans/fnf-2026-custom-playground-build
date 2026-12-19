@@ -1,0 +1,62 @@
+{
+	"songs": [
+		[
+			"Lo-Fight",
+			"whitty",
+			[
+				76,
+				59,
+				92
+			]
+		],
+		[
+			"Overhead",
+			"whitty",
+			[
+				76,
+				59,
+				92
+			]
+		],
+		[
+			"Ballistic",
+			"whitty",
+			[
+				76,
+				59,
+				92
+			]
+		],
+		[
+			"Lo-Fight Erect",
+			"whitty",
+			[
+				76,
+				59,
+				92
+			]
+		],
+		[
+			"Overhead Erect",
+			"whitty",
+			[
+				76,
+				59,
+				92
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "V.S. Whitty",
+	"weekBefore": "",
+	"weekName": "V.S. Whitty",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

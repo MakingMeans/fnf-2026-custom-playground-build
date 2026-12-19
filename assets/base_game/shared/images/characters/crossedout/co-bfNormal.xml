@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="co-bfNormal.png">
+	<SubTexture name="0BF attack instance 10000" x="1640" y="1134" width="259" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10001" x="1640" y="1134" width="259" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10002" x="1901" y="1134" width="259" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10003" x="1901" y="1134" width="259" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10004" x="594" y="1134" width="260" height="251" frameX="-762" frameY="-15" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10005" x="594" y="1134" width="260" height="251" frameX="-762" frameY="-15" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10006" x="1901" y="1134" width="259" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10007" x="1901" y="1134" width="259" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10008" x="2393" y="864" width="664" height="268" frameX="-352" frameY="0" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10009" x="0" y="864" width="874" height="268" frameX="-142" frameY="0" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10010" x="1019" y="594" width="998" height="268" frameX="-18" frameY="0" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10011" x="0" y="594" width="1017" height="268" frameX="0" frameY="0" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10012" x="2019" y="594" width="910" height="268" frameX="-107" frameY="0" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10013" x="2931" y="594" width="907" height="268" frameX="-109" frameY="0" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10014" x="876" y="864" width="826" height="268" frameX="-191" frameY="0" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10015" x="1704" y="864" width="687" height="268" frameX="-330" frameY="0" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10016" x="3059" y="864" width="504" height="268" frameX="-513" frameY="0" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10017" x="1364" y="1134" width="274" height="250" frameX="-767" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10018" x="1364" y="1134" width="274" height="250" frameX="-767" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10019" x="1640" y="1134" width="259" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10020" x="1640" y="1134" width="259" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10021" x="2162" y="1134" width="257" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10022" x="2162" y="1134" width="257" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10023" x="2162" y="1134" width="257" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10024" x="2162" y="1134" width="257" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10025" x="2162" y="1134" width="257" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10026" x="2162" y="1134" width="257" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10027" x="2162" y="1134" width="257" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10028" x="2162" y="1134" width="257" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10029" x="2162" y="1134" width="257" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="0BF attack instance 10030" x="2162" y="1134" width="257" height="250" frameX="-762" frameY="-16" frameWidth="1041" frameHeight="268"/>
+	<SubTexture name="BF NOTE DOWN instance 10000" x="3937" y="1134" width="262" height="232" frameX="0" frameY="-17" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10001" x="3686" y="1134" width="249" height="243" frameX="-5" frameY="-8" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10002" x="3686" y="1134" width="249" height="243" frameX="-5" frameY="-8" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10003" x="3434" y="1134" width="250" height="245" frameX="-4" frameY="-6" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10004" x="3434" y="1134" width="250" height="245" frameX="-4" frameY="-6" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10005" x="2928" y="1134" width="251" height="247" frameX="-3" frameY="-4" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10006" x="3181" y="1134" width="251" height="247" frameX="-3" frameY="-4" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10007" x="2675" y="1134" width="251" height="249" frameX="-3" frameY="-2" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10008" x="2675" y="1134" width="251" height="249" frameX="-3" frameY="-2" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10009" x="2421" y="1134" width="252" height="250" frameX="-3" frameY="-1" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10010" x="2421" y="1134" width="252" height="250" frameX="-3" frameY="-1" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10011" x="856" y="1134" width="252" height="251" frameX="-3" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10012" x="856" y="1134" width="252" height="251" frameX="-3" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10013" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10014" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10015" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10016" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10017" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10018" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10019" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10020" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10021" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10022" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10023" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10024" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10025" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10026" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10027" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10028" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10029" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10030" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10031" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10032" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10033" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10034" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE DOWN instance 10035" x="1110" y="1134" width="252" height="251" frameX="-2" frameY="0" frameWidth="262" frameHeight="251"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10000" x="1538" y="0" width="247" height="289" frameX="-1" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10001" x="1538" y="0" width="247" height="289" frameX="-1" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10002" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10003" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10004" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10005" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10006" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10007" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10008" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10009" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10010" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10011" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10012" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10013" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10014" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10015" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10016" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10017" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10018" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10019" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10020" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10021" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10022" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10023" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10024" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10025" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10026" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10027" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10028" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10029" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10030" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10031" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT MISS instance 10032" x="1288" y="0" width="248" height="289" frameX="0" frameY="0" frameWidth="249" frameHeight="289"/>
+	<SubTexture name="BF NOTE LEFT instance 10000" x="0" y="1134" width="297" height="262" frameX="0" frameY="-10" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10001" x="2168" y="318" width="260" height="273" frameX="-23" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10002" x="2168" y="318" width="260" height="273" frameX="-23" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10003" x="2944" y="318" width="253" height="273" frameX="-29" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10004" x="2944" y="318" width="253" height="273" frameX="-29" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10005" x="3454" y="318" width="251" height="273" frameX="-34" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10006" x="3454" y="318" width="251" height="273" frameX="-34" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10007" x="3199" y="318" width="253" height="273" frameX="-37" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10008" x="3199" y="318" width="253" height="273" frameX="-37" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10009" x="2430" y="318" width="255" height="273" frameX="-39" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10010" x="2430" y="318" width="255" height="273" frameX="-39" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10011" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10012" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10013" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10014" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10015" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10016" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10017" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10018" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10019" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10020" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE LEFT instance 10021" x="2687" y="318" width="255" height="273" frameX="-40" frameY="0" frameWidth="297" frameHeight="273"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10000" x="1021" y="0" width="265" height="290" frameX="0" frameY="0" frameWidth="269" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10001" x="1021" y="0" width="265" height="290" frameX="0" frameY="0" frameWidth="269" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10002" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10003" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10004" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10005" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10006" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10007" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10008" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10009" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10010" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10011" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10012" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10013" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10014" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10015" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10016" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10017" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10018" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10019" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10020" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10021" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10022" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10023" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10024" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10025" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10026" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10027" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10028" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10029" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10030" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10031" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10032" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10033" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10034" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10035" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10036" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10037" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10038" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10039" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10040" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10041" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10042" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10043" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT MISS instance 10044" x="750" y="0" width="269" height="290" frameX="-1" frameY="0" frameWidth="270" frameHeight="291"/>
+	<SubTexture name="BF NOTE RIGHT instance 10000" x="3844" y="864" width="309" height="262" frameX="-11" frameY="-13" frameWidth="320" frameHeight="276"/>
+	<SubTexture name="BF NOTE RIGHT instance 10001" x="3590" y="0" width="273" height="276" frameX="-19" frameY="0" frameWidth="320" frameHeight="276"/>
+	<SubTexture name="BF NOTE RIGHT instance 10002" x="3590" y="0" width="273" height="276" frameX="-19" frameY="0" frameWidth="320" frameHeight="276"/>
+	<SubTexture name="BF NOTE RIGHT instance 10003" x="3865" y="0" width="268" height="275" frameX="-14" frameY="-1" frameWidth="320" frameHeight="276"/>
+	<SubTexture name="BF NOTE RIGHT instance 10004" x="3865" y="0" width="268" height="275" frameX="-14" frameY="-1" frameWidth="320" frameHeight="276"/>
+	<SubTexture name="BF NOTE RIGHT instance 10005" x="826" y="318" width="266" height="274" frameX="-8" frameY="-2" frameWidth="320" frameHeight="276"/>
+	<SubTexture name="BF NOTE RIGHT instance 10006" x="826" y="318" width="266" height="274" frameX="-8" frameY="-2" frameWidth="320" frameHeight="276"/>
+	<SubTexture name="BF NOTE RIGHT instance 10007" x="1094" y="318" width="265" height="274" frameX="-3" frameY="-2" frameWidth="320" frameHeight="276"/>
+	<SubTexture name="BF NOTE RIGHT instance 10008" x="1094" y="318" width="265" height="274" frameX="-3" frameY="-2" frameWidth="320" frameHeight="276"/>
+	<SubTexture name="BF NOTE RIGHT instance 10009" x="1627" y="318" width="263" height="274" frameX="-1" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10010" x="1627" y="318" width="263" height="274" frameX="-1" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10011" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10012" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10013" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10014" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10015" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10016" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10017" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10018" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10019" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10020" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10021" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10022" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10023" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10024" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10025" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10026" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE RIGHT instance 10027" x="1361" y="318" width="264" height="274" frameX="0" frameY="-3" frameWidth="320" frameHeight="277"/>
+	<SubTexture name="BF NOTE UP MISS instance 10000" x="2551" y="0" width="241" height="287" frameX="0" frameY="-2" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10001" x="2551" y="0" width="241" height="287" frameX="0" frameY="-2" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10002" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10003" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10004" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10005" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10006" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10007" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10008" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10009" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10010" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10011" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10012" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10013" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10014" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10015" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10016" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10017" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10018" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10019" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10020" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10021" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP MISS instance 10022" x="1787" y="0" width="239" height="289" frameX="-1" frameY="0" frameWidth="242" frameHeight="289"/>
+	<SubTexture name="BF NOTE UP instance 10000" x="0" y="0" width="239" height="316" frameX="-12" frameY="0" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10001" x="241" y="0" width="250" height="296" frameX="-7" frameY="-17" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10002" x="241" y="0" width="250" height="296" frameX="-7" frameY="-17" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10003" x="493" y="0" width="255" height="291" frameX="-4" frameY="-23" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10004" x="493" y="0" width="255" height="291" frameX="-4" frameY="-23" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10005" x="2028" y="0" width="260" height="287" frameX="-2" frameY="-27" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10006" x="2290" y="0" width="259" height="287" frameX="-2" frameY="-27" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10007" x="2794" y="0" width="262" height="284" frameX="-1" frameY="-30" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10008" x="2794" y="0" width="262" height="284" frameX="-1" frameY="-30" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10009" x="3058" y="0" width="264" height="282" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10010" x="3058" y="0" width="264" height="282" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10011" x="3324" y="0" width="264" height="281" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10012" x="3324" y="0" width="264" height="281" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10013" x="3324" y="0" width="264" height="281" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10014" x="3324" y="0" width="264" height="281" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10015" x="3324" y="0" width="264" height="281" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10016" x="3324" y="0" width="264" height="281" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10017" x="3324" y="0" width="264" height="281" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10018" x="3324" y="0" width="264" height="281" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10019" x="3324" y="0" width="264" height="281" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF NOTE UP instance 10020" x="3324" y="0" width="264" height="281" frameX="0" frameY="-32" frameWidth="264" frameHeight="316"/>
+	<SubTexture name="BF idle dance instance 10000" x="299" y="1134" width="293" height="260" frameX="0" frameY="-13" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10001" x="299" y="1134" width="293" height="260" frameX="0" frameY="-13" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10002" x="3565" y="864" width="277" height="268" frameX="-9" frameY="-5" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10003" x="3565" y="864" width="277" height="268" frameX="-9" frameY="-5" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10004" x="3707" y="318" width="275" height="271" frameX="-9" frameY="-3" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10005" x="3707" y="318" width="275" height="271" frameX="-9" frameY="-3" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10006" x="1892" y="318" width="274" height="273" frameX="-11" frameY="-1" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10007" x="1892" y="318" width="274" height="273" frameX="-11" frameY="-1" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10008" x="276" y="318" width="273" height="274" frameX="-11" frameY="-1" frameWidth="293" frameHeight="275"/>
+	<SubTexture name="BF idle dance instance 10009" x="276" y="318" width="273" height="274" frameX="-11" frameY="-1" frameWidth="293" frameHeight="275"/>
+	<SubTexture name="BF idle dance instance 10010" x="0" y="318" width="274" height="274" frameX="-11" frameY="0" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10011" x="0" y="318" width="274" height="274" frameX="-11" frameY="0" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10012" x="551" y="318" width="273" height="274" frameX="-11" frameY="0" frameWidth="293" frameHeight="274"/>
+	<SubTexture name="BF idle dance instance 10013" x="551" y="318" width="273" height="274" frameX="-11" frameY="0" frameWidth="293" frameHeight="274"/>
+</TextureAtlas>

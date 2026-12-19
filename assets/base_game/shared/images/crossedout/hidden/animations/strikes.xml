@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="strikes.png">
+	<SubTexture name="strikeFirst0000" x="2063" y="0" width="103" height="189" frameX="-110" frameY="0" frameWidth="361" frameHeight="664"/>
+	<SubTexture name="strikeFirst0001" x="1958" y="0" width="103" height="349" frameX="-110" frameY="0" frameWidth="361" frameHeight="664"/>
+	<SubTexture name="strikeFirst0002" x="305" y="0" width="293" height="641" frameX="-17" frameY="-4" frameWidth="361" frameHeight="664"/>
+	<SubTexture name="strikeFirst0003" x="0" y="0" width="303" height="648" frameX="-26" frameY="-15" frameWidth="361" frameHeight="664"/>
+	<SubTexture name="strikeFirst0004" x="1102" y="0" width="361" height="627" frameX="0" frameY="-16" frameWidth="361" frameHeight="664"/>
+	<SubTexture name="strikeLoop0000" x="867" y="0" width="233" height="639" frameX="-19" frameY="-1" frameWidth="267" frameHeight="648"/>
+	<SubTexture name="strikeLoop0001" x="1729" y="0" width="227" height="624" frameX="-25" frameY="-16" frameWidth="267" frameHeight="648"/>
+	<SubTexture name="strikeLoop0002" x="600" y="0" width="265" height="640" frameX="-2" frameY="0" frameWidth="267" frameHeight="648"/>
+	<SubTexture name="strikeLoop0003" x="1465" y="0" width="262" height="625" frameX="0" frameY="-23" frameWidth="267" frameHeight="648"/>
+</TextureAtlas>

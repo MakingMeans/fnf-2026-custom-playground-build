@@ -1,0 +1,150 @@
+{
+	"directory": "",
+	"defaultZoom": 0.6,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": false,
+	"boyfriend": [
+		300,
+		100
+	],
+	"opponent": [
+		-500,
+		160
+	],
+	"girlfriend": [
+		-75,
+		0
+	],
+	"camera_boyfriend": [
+		-100,
+		-100
+	],
+	"camera_opponent": [
+		150,
+		-100
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"camera_speed": 1,
+	"vslice": {
+		"props": [
+			{
+				"name": "seleverSign",
+				"x": -1020,
+				"y": -315,
+				"zIndex": 300,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1.2690355329949239,
+					1.2690355329949239
+				],
+				"factor": 0.788,
+				"image": "mfm/void/seleverSign"
+			},
+			{
+				"name": "seleverSignFragments",
+				"x": -940,
+				"y": 150,
+				"zIndex": 101,
+				"scroll": [
+					1.05,
+					1.05
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 20,
+				"antialias": true,
+				"scale": [
+					1.2690355329949239,
+					1.2690355329949239
+				],
+				"factor": 0.788,
+				"image": "mfm/void/seleverSignFragments"
+			},
+			{
+				"name": "voidGradient",
+				"x": -1450,
+				"y": -1000,
+				"zIndex": 1,
+				"scroll": [
+					0.5,
+					0.5
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1.2690355329949239,
+					1.2690355329949239
+				],
+				"factor": 0.788,
+				"image": "mfm/void/voidGradient"
+			},
+			{
+				"name": "seleverPentagram",
+				"x": -750,
+				"y": -600,
+				"zIndex": 99,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 0,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0.5,
+				"antialias": true,
+				"scale": [
+					1.2690355329949239,
+					1.2690355329949239
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "demon pentagram",
+						"fps": 24,
+						"loop": false,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"factor": 0.788,
+				"image": "mfm/void/seleverPentagram"
+			}
+		],
+		"overlays": [],
+		"zIndex": {
+			"bf": 101,
+			"dad": 102,
+			"gf": 100
+		},
+		"scroll": {}
+	}
+}

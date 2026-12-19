@@ -2,7 +2,7 @@
 
 Uso:  python tools/ports/bikini_horrors.py [carpeta mods/bikini-horrors del mod] [--only=powerscaling,paracetamol]
                                            [--screen-scale 1.5] [--register]
-      (por defecto <MODS>/sponge/mods/bikini-horrors)
+      (por defecto <MODS>/bikini-horrors (antes sponge)/mods/bikini-horrors)
 Necesita Pillow y el ffmpeg de Krita (tools/ports/codename.py). Es idempotente.
   --register  solo anade escenarios y personajes a stageList/characterList y la semana a weekList.txt (listas
               compartidas: se hace aparte, con el candado de compilar si hay otra linea de trabajo a la vez)
@@ -54,7 +54,7 @@ import codename as cn  # noqa: E402
 import texture_fit as tf  # noqa: E402
 from PIL import Image  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -79,7 +79,7 @@ for a in list(args):
     if a.startswith('--only='):
         ONLY = [s.strip() for s in a[len('--only='):].split(',') if s.strip()]
         args.remove(a)
-SRC = args[0] if args else MODS + '/sponge/mods/bikini-horrors'
+SRC = args[0] if args else mod_dir('sponge') + '/mods/bikini-horrors'
 
 copied = []
 report = []
@@ -156,6 +156,8 @@ def port_common():
         text = fix_shader(open(src('shaders', name + '.frag'), encoding='utf-8-sig').read())
         path = dst('shaders/bikini-%s.frag' % name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        if name == 'splitScreen' and os.path.exists(path) and 'iView' in open(path, encoding='utf-8').read():
+            continue  # el arreglo de Paracetamol (iView, 16/12/2026) no se pisa con el del mod
         with open(path, 'w', encoding='utf-8', newline='\n') as f:
             f.write(text)
         copied.append(path)
@@ -534,6 +536,47 @@ def stage_basement(song, textures):
     copied.append(out)
 
 
+def reencode_if_big(source, out, max_bitrate=2500000):
+    """Video a assets/videos/...: si pasa de 720p se recodifica a 1280x720 con los mismos fps (regla de los ports,
+    como gorefield.port_video; el mod de Barnacles estira sus videos a 1280x720 sin mas), a como mucho el 80 % del
+    bitrate del original (entre 0,5 y 2,5 Mb/s: uno de 0,7 Mb/s no tiene por que crecer); si no, se copia."""
+    r = cn._run([cn.FFPROBE, '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                 'stream=width,height,r_frame_rate:format=bit_rate', '-of', 'json', source])
+    data = json.loads(r.stdout or '{}')
+    stream = (data.get('streams') or [{}])[0]
+    num, _, den = str(stream.get('r_frame_rate', '30/1')).partition('/')
+    fps = float(num) / float(den or 1) if float(den or 1) else 30.0
+    if int(stream.get('height', 0)) > 720:
+        source_rate = int(float((data.get('format') or {}).get('bit_rate', max_bitrate)))
+        rate = int(min(max_bitrate, max(500000, source_rate * 0.8)))
+        before, after = cn.reencode_video(source, out, 1280, 720, int(round(min(fps, 60))), str(rate), str(int(rate * 1.8)))
+        report.append('video %s: %sx%s -> 1280x720 a %.1f Mb/s (%.1f -> %.1f MB)' % (
+            os.path.relpath(out, VIDEOS).replace('\\', '/'), stream.get('width'), stream.get('height'), rate / 1e6,
+            before / 1048576, after / 1048576))
+    else:
+        cn.copy_file(source, out)
+    copied.append(out)
+
+
+def stage_barnacles(song, textures):
+    """Barnacles, escenario "a" del mod (data/stages/a.xml: carpeta stages/gacha). La habitacion gacha (zoom 1 hasta el
+    paso 445, a escala 1.4: sin reducir, es pequena) y despues el fondo de la biblioteca: tres capas de 6236x4060 a 1.2
+    con zoom de camara 0.25-0.6 (+ "Add Camera Zoom" de 0.1 en los pasos finales): 0.65. Tambien el shader de las llamas
+    del final (roaring_flame_cut.frag) y los 14 videos del final (uno al azar, BarnaclesCutscenesState)."""
+    img = lambda *p: src('images', 'stages', 'gacha', *p)  # noqa: E731
+    base = song['name'] + '/stage/'
+    fit_loose(img('gacha.png'), base + 'gacha', 1.4, 1.0, textures)
+    for name in ('bg_barnacles1', 'bg_barnacles2', 'fg_barnacles'):
+        fit_loose(img(name + '.png'), base + name, 1.2, 0.65, textures)
+    text = fix_shader(open(src('shaders', 'roaring_flame_cut.frag'), encoding='utf-8-sig').read())
+    path = dst('shaders/bikini-roaringFlame.frag')
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+    copied.append(path)
+    for i in range(1, 15):
+        reencode_if_big(src('videos', 'barnacles', '%d.mp4' % i), os.path.join(VIDEOS, song['name'], 'end', '%d.mp4' % i))
+
+
 #: Pasos de Rempalago en que el mod enseña las flechas de Mattpants (camStrumMtt) en vez de las de Shaggy (karate.hx;
 #: desde el 1880 las dos filas del rival estan ocultas)
 REMPALAGO_MTT_STEPS = [(443, 737), (890, 1057), (1585, 1841)]
@@ -611,6 +654,50 @@ SONGS = [
         'window_title': 'THE GREAT MERMAID BOB!!!!!!!!',
         'videos': ['tortilla_de_overdue'],
         'card': {'subtitle': 'Mermaid Bob vs. Bubbleman'},
+    },
+    {
+        # Barnacles (0, la habitacion gacha y despues la biblioteca) contra Rainbow Dash (1) y Sans (2: la GF de Psych, con
+        # su strumline oculta que canta con extra-singers.json). 20 personajes, algunos de 8192x8192: "Change
+        # Character" sin precarga (lazy_chars). Intro en video (24,5 s con el HUD oculto), llamas del final (shader) y,
+        # en el paso 3820, uno de los 14 videos del final al azar (BarnaclesStage).
+        'name': 'barnacles', 'title': 'Barnacles', 'folder': 'barnacles', 'stage': 'bikini-gacha',
+        'stage_xml': 'a', 'stage_func': stage_barnacles, 'hide_gf': False, 'lazy_chars': True, 'reencode_videos': True,
+        'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad', 2: 'gf'},
+        'player1': 'barnacles-rd-gacha', 'player2': 'barnacles-gacha', 'gf': 'barnacles-sans-gacha',
+        'voices': {'Voices.ogg': 'Voices.ogg'},
+        'note_types': {},
+        'icons': ['icon-dbtg-gacha', 'icon-rd-gacha', 'icon-sans', 'icon-doesbarnaclethingssponge', 'icon-rd',
+                  'icon-bnwdbts'],
+        'characters': {
+            # zoom 1.0 en la habitacion gacha (hasta el paso 445); despues 0.25-0.6: cada uno, el de su parte
+            # (sin margen de mas: "Add Camera Zoom" +0.1 solo en los ultimos pasos)
+            'barnacles_gacha': ('barnacles-gacha', 'dad', False, 1.0),
+            'hereweare': ('barnacles-hereweare', 'dad', False, 1.0),
+            'doesbarnaclethingssponge': ('barnacles-main', 'dad', False, 0.5),
+            'DBTSPperspective': ('barnacles-perspective', 'dad', False, 0.5),
+            'temiroasibienvoid': ('barnacles-void', 'dad', False, 0.45),
+            'barnacles-crashout': ('barnacles-crashout', 'dad', False, 0.45),
+            'dbtsphase2': ('barnacles-phase2', 'dad', False, 0.4),
+            'barnaclesfinal+': ('barnacles-final', 'dad', False, 0.5),
+            'rd_gacha': ('barnacles-rd-gacha', 'boyfriend', True, 1.0),
+            # rd y rdsad comparten atlas (rd.png): el mismo factor
+            'rd': ('barnacles-rd', 'boyfriend', True, 0.5),
+            'rdsad': ('barnacles-rd-sad', 'boyfriend', True, 0.5),
+            'rainbowspatula': ('barnacles-rainbow-spatula', 'boyfriend', True, 0.5),
+            'rdblanconegro': ('barnacles-rd-bw', 'boyfriend', True, 0.45),
+            'rainbow-crashout': ('barnacles-rd-crashout', 'boyfriend', True, 0.45),
+            'rdangry': ('barnacles-rd-angry', 'boyfriend', True, 0.65),
+            'sans_gacha': ('barnacles-sans-gacha', 'girlfriend', False, 1.0),
+            'sans': ('barnacles-sans', 'girlfriend', False, 0.5),
+            'sansnegroblanco': ('barnacles-sans-bw', 'girlfriend', False, 0.45),
+            'sans-crashout': ('barnacles-sans-crashout', 'girlfriend', False, 0.45),
+            'sans_death': ('barnacles-sans-death', 'girlfriend', False, 0.4),
+        },
+        'week_icon': 'bikini-doesbarnaclethingssponge', 'week_color': [163, 73, 63],
+        'window_title': 'DO NOT OPEN!!!!!!!!!!',
+        'videos': ['barnacles-intro', 'paralimpico'],
+        'gameover_video': 'credits',
+        'card': {'subtitle': 'Barnacles vs. Rainbow Dash & Sans'},
     },
     {
         # Krabity Pattity (1) contra Mr. Ketchup y los suyos (0); la 2 esta vacia y la 3 es TMK (la GF, invisible:
@@ -803,8 +890,11 @@ def port_song(song):
     videos = {}
     for video in song.get('videos', []):
         out = os.path.join(VIDEOS, name, video + '.mp4')
-        cn.copy_file(src('videos', video + '.mp4'), out)
-        copied.append(out)
+        if song.get('reencode_videos'):  # los de mas de 720p pasan a 1280x720
+            reencode_if_big(src('videos', video + '.mp4'), out)
+        else:
+            cn.copy_file(src('videos', video + '.mp4'), out)
+            copied.append(out)
         videos[video] = '%s/%s' % (name, video)
     game_over_video = None
     if song.get('gameover_video'):

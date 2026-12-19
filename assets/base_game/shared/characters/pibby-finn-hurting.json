@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"loop": true,
+			"offsets": [
+				144,
+				94
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "Idle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				426,
+				192
+			],
+			"anim": "dodgeLEFT",
+			"fps": 24,
+			"name": "Hurt1",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				427,
+				192
+			],
+			"anim": "dodgeUP",
+			"fps": 24,
+			"name": "Hurt1",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				428,
+				253
+			],
+			"anim": "dodgeDOWN",
+			"fps": 24,
+			"name": "Hurt2",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				427,
+				252
+			],
+			"anim": "dodgeRIGHT",
+			"fps": 24,
+			"name": "Hurt2",
+			"indices": []
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pibby/pibby-finn-hurting",
+	"position": [
+		330,
+		340
+	],
+	"healthicon": "pibby-finn",
+	"flip_x": false,
+	"healthbar_colors": [
+		168,
+		160,
+		179
+	],
+	"camera_position": [
+		-260,
+		-200
+	],
+	"sing_duration": 6.1,
+	"scale": 1.8,
+	"vocals_file": ""
+}

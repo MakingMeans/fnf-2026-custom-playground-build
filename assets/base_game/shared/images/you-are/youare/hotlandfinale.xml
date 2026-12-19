@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="hotlandfinale.png">
+	<SubTexture name="hotlandbg0000" x="10" y="10" width="2016" height="1134"/>
+	<SubTexture name="hotlandbg0001" x="10" y="10" width="2016" height="1134"/>
+	<SubTexture name="hotlandbg0002" x="10" y="10" width="2016" height="1134"/>
+	<SubTexture name="hotlandbg0003" x="10" y="10" width="2016" height="1134"/>
+	<SubTexture name="hotlandbg0004" x="10" y="10" width="2016" height="1134"/>
+	<SubTexture name="hotlandbg0005" x="2037" y="10" width="2016" height="1134"/>
+	<SubTexture name="hotlandbg0006" x="2037" y="10" width="2016" height="1134"/>
+	<SubTexture name="hotlandbg0007" x="2037" y="10" width="2016" height="1134"/>
+	<SubTexture name="hotlandbg0008" x="2037" y="10" width="2016" height="1134"/>
+	<SubTexture name="hotlandbg0009" x="2037" y="10" width="2016" height="1134"/>
+</TextureAtlas>

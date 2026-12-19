@@ -1,0 +1,91 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "selever idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				-50
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "selever left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				140,
+				-38
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "selever down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-57,
+				-110
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "selever up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				128,
+				19
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "selever right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-112,
+				-68
+			]
+		},
+		{
+			"anim": "EYP",
+			"name": "selever lemme eyp",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				39,
+				-15
+			]
+		}
+	],
+	"image": "characters/mfm/mfm-selever",
+	"scale": 1.0,
+	"sing_duration": 8,
+	"healthicon": "mfm-selever",
+	"position": [
+		-271,
+		-785
+	],
+	"camera_position": [
+		0,
+		-418
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

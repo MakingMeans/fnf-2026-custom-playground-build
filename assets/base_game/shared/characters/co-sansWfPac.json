@@ -1,0 +1,128 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Sans FNF Tired instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up Tired instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				29.0,
+				50.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right Tired instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-2.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down Tired instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-12.0,
+				4.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left Tired instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				62.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "Up Tired instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				29.0,
+				50.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "Right Tired instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				-2.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "Down Tired instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-12.0,
+				4.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "Left Tired instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				62.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-sansWfPac",
+	"scale": 1.0,
+	"sing_duration": 6,
+	"healthicon": "co-sansWfPac",
+	"position": [
+		-390.6,
+		245.0
+	],
+	"camera_position": [
+		0.0,
+		0.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		522.0,
+		498.0
+	]
+}

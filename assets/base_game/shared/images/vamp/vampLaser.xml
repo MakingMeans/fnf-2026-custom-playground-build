@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="vampLaser">
+	<!-- Created with Adobe Animate version 24.0.10.14 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="vamplaser0000" x="5" y="5" width="110" height="1326" frameX="-14" frameY="0" frameWidth="137" frameHeight="1326"/>
+	<SubTexture name="vamplaser0001" x="120" y="5" width="119" height="1326" frameX="-9" frameY="0" frameWidth="137" frameHeight="1326"/>
+	<SubTexture name="vamplaser0002" x="244" y="5" width="126" height="1326" frameX="-6" frameY="0" frameWidth="137" frameHeight="1326"/>
+	<SubTexture name="vamplaser0003" x="375" y="5" width="132" height="1326" frameX="-3" frameY="0" frameWidth="137" frameHeight="1326"/>
+	<SubTexture name="vamplaser0004" x="512" y="5" width="135" height="1326" frameX="-1" frameY="0" frameWidth="137" frameHeight="1326"/>
+	<SubTexture name="vamplaser0005" x="652" y="5" width="137" height="1326"/>
+	<SubTexture name="vamplaser0006" x="794" y="5" width="132" height="1326" frameX="-3" frameY="0" frameWidth="137" frameHeight="1326"/>
+	<SubTexture name="vamplaser0007" x="931" y="5" width="127" height="1326" frameX="-5" frameY="0" frameWidth="137" frameHeight="1326"/>
+	<SubTexture name="vamplaser0008" x="1063" y="5" width="123" height="1326" frameX="-7" frameY="0" frameWidth="137" frameHeight="1326"/>
+	<SubTexture name="vamplaser0009" x="1191" y="5" width="119" height="1326" frameX="-9" frameY="0" frameWidth="137" frameHeight="1326"/>
+	<SubTexture name="vamplaser0010" x="1315" y="5" width="115" height="1326" frameX="-11" frameY="0" frameWidth="137" frameHeight="1326"/>
+</TextureAtlas>

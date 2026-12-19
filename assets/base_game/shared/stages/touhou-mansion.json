@@ -1,0 +1,219 @@
+{
+	"directory": "",
+	"defaultZoom": 0.6,
+	"isPixelStage": false,
+	"stageUI": "touhou-funkin",
+	"boyfriend": [
+		1200,
+		280
+	],
+	"girlfriend": [
+		600,
+		250
+	],
+	"opponent": [
+		300,
+		280
+	],
+	"hide_girlfriend": false,
+	"camera_boyfriend": [
+		0,
+		0
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"camera_speed": 1,
+	"objects": [
+		{
+			"type": "sprite",
+			"name": "mansion",
+			"image": "touhou-funkin/mansion",
+			"x": -450,
+			"y": -120,
+			"scale": [
+				1.5384615384615383,
+				1.5384615384615383
+			],
+			"scroll": [
+				1,
+				1
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "animatedSprite",
+			"name": "patchybop",
+			"image": "touhou-funkin/patchybop",
+			"x": 1600,
+			"y": 350,
+			"scale": [
+				1.5384615384615383,
+				1.5384615384615383
+			],
+			"scroll": [
+				0.95,
+				0.95
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3,
+			"animations": [
+				{
+					"anim": "dance",
+					"name": "patchybop",
+					"fps": 24,
+					"loop": true,
+					"offsets": [
+						0,
+						0
+					],
+					"indices": []
+				}
+			],
+			"firstAnimation": "dance"
+		},
+		{
+			"type": "animatedSprite",
+			"name": "koabop",
+			"image": "touhou-funkin/koabop",
+			"x": 1300,
+			"y": 380,
+			"scale": [
+				1.5384615384615383,
+				1.5384615384615383
+			],
+			"scroll": [
+				0.95,
+				0.95
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3,
+			"animations": [
+				{
+					"anim": "dance",
+					"name": "koabop",
+					"fps": 24,
+					"loop": true,
+					"offsets": [
+						0,
+						0
+					],
+					"indices": []
+				}
+			],
+			"firstAnimation": "dance"
+		},
+		{
+			"type": "animatedSprite",
+			"name": "meilingbop",
+			"image": "touhou-funkin/meilingbop",
+			"x": -40,
+			"y": 220,
+			"scale": [
+				1.5384615384615383,
+				1.5384615384615383
+			],
+			"scroll": [
+				0.95,
+				0.95
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3,
+			"animations": [
+				{
+					"anim": "dance",
+					"name": "meilingbop",
+					"fps": 24,
+					"loop": true,
+					"offsets": [
+						0,
+						0
+					],
+					"indices": []
+				}
+			],
+			"firstAnimation": "dance"
+		},
+		{
+			"type": "gfGroup"
+		},
+		{
+			"type": "dadGroup"
+		},
+		{
+			"type": "boyfriendGroup"
+		},
+		{
+			"type": "sprite",
+			"name": "mansion2",
+			"image": "touhou-funkin/mansion2",
+			"x": -450,
+			"y": -120,
+			"scale": [
+				1.5384615384615383,
+				1.5384615384615383
+			],
+			"scroll": [
+				1,
+				1
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3
+		},
+		{
+			"type": "animatedSprite",
+			"name": "cirnobop",
+			"image": "touhou-funkin/cirnobop",
+			"x": -300,
+			"y": 750,
+			"scale": [
+				2.0,
+				2.0
+			],
+			"scroll": [
+				0.8,
+				0.8
+			],
+			"color": "#FFFFFF",
+			"alpha": 1,
+			"angle": 0,
+			"antialiasing": true,
+			"filters": 3,
+			"animations": [
+				{
+					"anim": "dance",
+					"name": "Cirno Bop",
+					"fps": 24,
+					"loop": true,
+					"offsets": [
+						0,
+						0
+					],
+					"indices": []
+				}
+			],
+			"firstAnimation": "dance"
+		}
+	]
+}

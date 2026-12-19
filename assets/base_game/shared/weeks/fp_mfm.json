@@ -1,0 +1,62 @@
+{
+	"songs": [
+		[
+			"Casanova",
+			"mfm-selever",
+			[
+				247,
+				165,
+				200
+			]
+		],
+		[
+			"Parish",
+			"mfm-sarvente",
+			[
+				247,
+				165,
+				200
+			]
+		],
+		[
+			"Worship",
+			"mfm-sarvente-angry",
+			[
+				247,
+				165,
+				200
+			]
+		],
+		[
+			"Zavodila",
+			"mfm-ruv",
+			[
+				247,
+				165,
+				200
+			]
+		],
+		[
+			"Gospel",
+			"mfm-sarvente-demon",
+			[
+				247,
+				165,
+				200
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Mid-Fight Masses",
+	"weekBefore": "",
+	"weekName": "Mid-Fight Masses",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

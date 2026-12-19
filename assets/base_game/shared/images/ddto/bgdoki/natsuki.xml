@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="natsuki.png">
+	<SubTexture name="Natsu BG0000" x="7" y="7" width="260" height="446"/>
+	<SubTexture name="Natsu BG0001" x="7" y="7" width="260" height="446"/>
+	<SubTexture name="Natsu BG0002" x="274" y="7" width="261" height="446"/>
+	<SubTexture name="Natsu BG0003" x="274" y="7" width="261" height="446"/>
+	<SubTexture name="Natsu BG0004" x="542" y="7" width="260" height="446"/>
+	<SubTexture name="Natsu BG0005" x="542" y="7" width="260" height="446"/>
+	<SubTexture name="Natsu BG0006" x="809" y="7" width="261" height="446"/>
+	<SubTexture name="Natsu BG0007" x="809" y="7" width="261" height="446"/>
+	<SubTexture name="Natsu BG0008" x="1077" y="7" width="260" height="446"/>
+	<SubTexture name="Natsu BG0009" x="1077" y="7" width="260" height="446"/>
+	<SubTexture name="Natsu BG0010" x="1077" y="7" width="260" height="446"/>
+	<SubTexture name="Natsu BG0011" x="1077" y="7" width="260" height="446"/>
+</TextureAtlas>

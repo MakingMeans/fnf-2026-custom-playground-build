@@ -1,0 +1,1267 @@
+{
+ "hidden": [
+  "tutorial",
+  "tutorial1",
+  "tutorial2",
+  "tutorial3",
+  "tutorial4",
+  "tutorial5"
+ ],
+ "groups": [
+  {
+   "id": "mario_madness",
+   "name": "Mario's Madness",
+   "songs": [
+    "golden-land",
+    "no-party",
+    "dictator",
+    "demise",
+    "paranoia",
+    "last-course",
+    "bad-day"
+   ]
+  },
+  {
+   "id": "sonic_exe",
+   "name": "Vs Sonic.exe",
+   "songs": [
+    "endless-jp",
+    "endless-us",
+    "found-you",
+    "prey",
+    "you-cant-run",
+    "chaos",
+    "fight-or-flight",
+    "fatality",
+    "triple-trouble"
+   ]
+  },
+  {
+   "id": "dustin",
+   "name": "Friday Night Dustin'",
+   "songs": [
+    "thermal-shock",
+    "cornered",
+    "perseverance",
+    "broken-reality",
+    "bonetravaganza",
+    "kinemorto",
+    "avulsion",
+    "you-are",
+    "the-uprising",
+    "heatwave"
+   ]
+  },
+  {
+   "id": "gorefield",
+   "name": "Gorefield",
+   "songs": [
+    "ultra-field",
+    "mondaylovania",
+    "cataclysm",
+    "cat-patella"
+   ]
+  },
+  {
+   "id": "ourple_guy",
+   "name": "Vs Ourple Guy",
+   "songs": [
+    "lore",
+    "midnight",
+    "dismantle",
+    "terminated",
+    "bite"
+   ]
+  },
+  {
+   "id": "bikini_horrors",
+   "name": "Bikini Horrors",
+   "songs": [
+    "powerscaling",
+    "paracetamol",
+    "rempalago",
+    "trick-or-trouble",
+    "steamunlocked",
+    "barnacles"
+   ]
+  },
+  {
+   "id": "vocaloid",
+   "name": "Vocaloid Pack",
+   "songs": [
+    "mesmerizer",
+    "teto-the-31st",
+    "looping-the-rooms",
+    "young-girl-a",
+    "baumkuchen-end-credits",
+    "kyu-kurarin",
+    "retry-now",
+    "butcher-vanity",
+    "bake-no-hana",
+    "bad-apple",
+    "popipo",
+    "monitoring",
+    "weathergirl",
+    "static",
+    "spoken-for",
+    "human",
+    "ego-renegade-boy",
+    "tetoris",
+    "hito-mania",
+    "medicine",
+    "birdbrain",
+    "machine-love",
+    "so-sorry",
+    "ievan-polkka",
+    "toxic-gossip-train",
+    "split-dance",
+    "rabbit-hole",
+    "miku",
+    "rolling-girl",
+    "world-is-mine",
+    "laughing-fit",
+    "konton-boogie",
+    "im-talking-to-you",
+    "rot-for-clout",
+    "execution-clap",
+    "override",
+    "larping-the-rooms",
+    "kyu-kurarin-sekai",
+    "bake-no-hana-sekai",
+    "bad-apple-sekai",
+    "konton-boogie-sekai",
+    "override-sekai",
+    "monitoring-best-friend-remix",
+    "ievan-polkka-bf-mix",
+    "rabbit-hole-metal"
+   ]
+  },
+  {
+   "id": "ddto",
+   "name": "Doki Doki Takeover",
+   "songs": [
+    "high-school-conflict",
+    "your-reality",
+    "poems-n-thorns",
+    "your-demise",
+    "beathoven-(natsuki-mix)",
+    "its-complicated-(sayori-mix)",
+    "crucify-(yuri-mix)",
+    "glitcher-(monika-mix)",
+    "epiphany",
+    "epiphany-(lyrics)",
+    "markov"
+   ]
+  },
+  {
+   "id": "whitty",
+   "name": "V.S. Whitty",
+   "songs": [
+    "lo-fight",
+    "overhead",
+    "ballistic",
+    "lo-fight-erect",
+    "overhead-erect"
+   ]
+  },
+  {
+   "id": "mid_fight_masses",
+   "name": "Mid-Fight Masses",
+   "songs": [
+    "casanova",
+    "parish",
+    "worship",
+    "zavodila",
+    "gospel"
+   ]
+  },
+  {
+   "id": "pibby",
+   "name": "Pibby: Apocalypse",
+   "songs": [
+    "suffering-siblings",
+    "no-hero-remix",
+    "suffering-siblings-v3"
+   ]
+  },
+  {
+   "id": "entity",
+   "name": "Entity",
+   "songs": [
+    "promenade",
+    "shotgun-shell",
+    "parasite",
+    "godrays"
+   ]
+  },
+  {
+   "id": "hit_single",
+   "name": "Hit Single",
+   "songs": [
+    "ursed",
+    "let-there-be-light",
+    "silly-billy"
+   ]
+  },
+  {
+   "id": "touhou_funkin",
+   "name": "Touhou Funkin'",
+   "songs": [
+    "lunadial",
+    "flowering-night",
+    "night-of-nights",
+    "scarlet"
+   ]
+  },
+  {
+   "id": "crossed_out",
+   "name": "Indie Cross: Crossed Out",
+   "songs": [
+    "crossed-out",
+    "crossed-out-nightmare",
+    "choma"
+   ]
+  },
+  {
+   "id": "vamp",
+   "name": "VS VAMP",
+   "songs": [
+    "vamp",
+    "violent",
+    "vivacious"
+   ]
+  },
+  {
+   "id": "funky_murder_night",
+   "name": "Funky Murder Night",
+   "songs": [
+    "space-girl",
+    "mortal-dash",
+    "red-terror"
+   ]
+  },
+  {
+   "id": "extras",
+   "name": "Extras",
+   "songs": [
+    "akage-reimagined",
+    "oeea",
+    "ghost-train",
+    "hakurei-ii",
+    "termination",
+    "atrocity",
+    "glitcher",
+    "glitcher-2026-ver",
+    "yararara",
+    "world-of-chaos",
+    "test"
+   ]
+  }
+ ],
+ "songs": {
+  "golden-land": {
+   "mod": "Mario's Madness V2",
+   "difficulty": 4,
+   "length": 140,
+   "mechanics": []
+  },
+  "no-party": {
+   "mod": "Mario's Madness V2",
+   "difficulty": 4,
+   "length": 153,
+   "mechanics": [
+    "Mouse tracing"
+   ]
+  },
+  "dictator": {
+   "mod": "Mario's Madness V2",
+   "difficulty": 6,
+   "length": 167,
+   "mechanics": [
+    "Bullet notes"
+   ]
+  },
+  "demise": {
+   "mod": "Mario's Madness V2",
+   "difficulty": 9,
+   "length": 217,
+   "mechanics": []
+  },
+  "paranoia": {
+   "mod": "Mario's Madness V2",
+   "difficulty": 3,
+   "length": 232,
+   "mechanics": [
+    "Mirrored screen",
+    "Flashing lights"
+   ]
+  },
+  "last-course": {
+   "mod": "Mario's Madness V2",
+   "difficulty": 6,
+   "length": 176,
+   "mechanics": [
+    "Dodge with SPACE",
+    "Health drain"
+   ]
+  },
+  "bad-day": {
+   "mod": "Mario's Madness V2",
+   "difficulty": 5,
+   "length": 202,
+   "mechanics": [
+    "Poison notes",
+    "Hidden key"
+   ]
+  },
+  "endless-jp": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 8,
+   "length": 203,
+   "mechanics": [
+    "Spinning arrows"
+   ]
+  },
+  "endless-us": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 5,
+   "length": 259,
+   "mechanics": []
+  },
+  "found-you": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 8,
+   "length": 357,
+   "mechanics": []
+  },
+  "prey": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 4,
+   "length": 294,
+   "mechanics": [
+    "Jump with SPACE",
+    "Ring health"
+   ]
+  },
+  "you-cant-run": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 7,
+   "length": 161,
+   "mechanics": [
+    "Phantom notes",
+    "Pixel section"
+   ]
+  },
+  "chaos": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 8,
+   "length": 164,
+   "mechanics": [
+    "Dodge laser: SPACE",
+    "Hidden emeralds"
+   ]
+  },
+  "fight-or-flight": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 3,
+   "length": 218,
+   "mechanics": [
+    "Fear meter"
+   ]
+  },
+  "fatality": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 7,
+   "length": 164,
+   "mechanics": [
+    "Mouse popups",
+    "Moving window"
+   ]
+  },
+  "triple-trouble": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 9,
+   "length": 508,
+   "mechanics": [
+    "Phantom notes",
+    "Ring notes: SPACE",
+    "Health drain"
+   ]
+  },
+  "thermal-shock": {
+   "mod": "Friday Night Dustin'",
+   "difficulty": 7,
+   "length": 271,
+   "mechanics": [
+    "Misses x2",
+    "Weak healing"
+   ]
+  },
+  "cornered": {
+   "mod": "Friday Night Dustin'",
+   "difficulty": 4,
+   "length": 308,
+   "mechanics": [
+    "Misses x2",
+    "Spinning notes",
+    "Health drain"
+   ]
+  },
+  "perseverance": {
+   "mod": "Friday Night Dustin'",
+   "difficulty": 4,
+   "length": 249,
+   "mechanics": [
+    "Misses x2",
+    "Dodge with SPACE"
+   ]
+  },
+  "broken-reality": {
+   "mod": "Friday Night Dustin'",
+   "difficulty": 8,
+   "length": 455,
+   "mechanics": [
+    "Misses x2",
+    "Attacks with SPACE",
+    "Flipping arrows"
+   ]
+  },
+  "bonetravaganza": {
+   "mod": "Friday Night Dustin'",
+   "difficulty": 8,
+   "length": 349,
+   "mechanics": [
+    "Misses x2",
+    "Bones cover arrows"
+   ]
+  },
+  "kinemorto": {
+   "mod": "Friday Night Dustin'",
+   "difficulty": 5,
+   "length": 193,
+   "mechanics": [
+    "Misses x2",
+    "Bouncing arrows",
+    "Stolen notes"
+   ]
+  },
+  "avulsion": {
+   "mod": "Friday Night Dustin'",
+   "difficulty": 2,
+   "length": 210,
+   "mechanics": [
+    "Misses x2",
+    "Health drain"
+   ]
+  },
+  "you-are": {
+   "mod": "Friday Night Dustin'",
+   "difficulty": 5,
+   "length": 274,
+   "mechanics": [
+    "Misses x2",
+    "Hidden enemy arrows"
+   ]
+  },
+  "the-uprising": {
+   "mod": "Friday Night Dustin'",
+   "difficulty": 3,
+   "length": 279,
+   "mechanics": [
+    "Misses x2"
+   ]
+  },
+  "heatwave": {
+   "mod": "Friday Night Dustin'",
+   "difficulty": 6,
+   "length": 310,
+   "mechanics": [
+    "Misses x2",
+    "Undertale battle",
+    "Wavy arrows"
+   ]
+  },
+  "ultra-field": {
+   "mod": "Gorefield",
+   "difficulty": 7,
+   "length": 192,
+   "mechanics": [
+    "Blue and Orange notes"
+   ]
+  },
+  "mondaylovania": {
+   "mod": "Gorefield",
+   "difficulty": 4,
+   "length": 188,
+   "mechanics": [
+    "Blue and Orange notes",
+    "Forced botplay"
+   ]
+  },
+  "cataclysm": {
+   "mod": "Gorefield",
+   "difficulty": 8,
+   "length": 475,
+   "mechanics": []
+  },
+  "cat-patella": {
+   "mod": "Gorefield",
+   "difficulty": 2,
+   "length": 148,
+   "mechanics": []
+  },
+  "lore": {
+   "mod": "Vs Ourple Guy",
+   "difficulty": 6,
+   "length": 214,
+   "mechanics": []
+  },
+  "midnight": {
+   "mod": "Vs Ourple Guy",
+   "difficulty": 6,
+   "length": 201,
+   "mechanics": []
+  },
+  "dismantle": {
+   "mod": "Vs Ourple Guy",
+   "difficulty": 5,
+   "length": 197,
+   "mechanics": []
+  },
+  "terminated": {
+   "mod": "Vs Ourple Guy",
+   "difficulty": 3,
+   "length": 257,
+   "mechanics": [
+    "Swapping sides"
+   ]
+  },
+  "bite": {
+   "mod": "Vs Ourple Guy",
+   "difficulty": 5,
+   "length": 265,
+   "mechanics": []
+  },
+  "powerscaling": {
+   "mod": "Bikini Horrors",
+   "difficulty": 6,
+   "length": 222,
+   "mechanics": []
+  },
+  "paracetamol": {
+   "mod": "Bikini Horrors",
+   "difficulty": 3,
+   "length": 295,
+   "mechanics": []
+  },
+  "rempalago": {
+   "mod": "Bikini Horrors",
+   "difficulty": 5,
+   "length": 305,
+   "mechanics": [
+    "6 keys",
+    "Health drain"
+   ]
+  },
+  "trick-or-trouble": {
+   "mod": "Bikini Horrors",
+   "difficulty": 8,
+   "length": 519,
+   "mechanics": [
+    "Dodge with SPACE",
+    "Trap notes",
+    "Traffic light"
+   ]
+  },
+  "steamunlocked": {
+   "mod": "Bikini Horrors",
+   "difficulty": 4,
+   "length": 368,
+   "mechanics": [
+    "Bullet-hell battle",
+    "5 hearts"
+   ]
+  },
+  "barnacles": {
+   "mod": "Bikini Horrors",
+   "difficulty": 3,
+   "length": 308,
+   "mechanics": []
+  },
+  "mesmerizer": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 9,
+   "length": 156,
+   "mechanics": []
+  },
+  "teto-the-31st": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 139,
+   "mechanics": []
+  },
+  "looping-the-rooms": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 134,
+   "mechanics": []
+  },
+  "young-girl-a": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 242,
+   "mechanics": []
+  },
+  "baumkuchen-end-credits": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 5,
+   "length": 146,
+   "mechanics": []
+  },
+  "kyu-kurarin": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 216,
+   "mechanics": []
+  },
+  "retry-now": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 123,
+   "mechanics": []
+  },
+  "butcher-vanity": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 2,
+   "length": 186,
+   "mechanics": []
+  },
+  "bake-no-hana": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 116,
+   "mechanics": []
+  },
+  "bad-apple": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 219,
+   "mechanics": []
+  },
+  "popipo": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 105,
+   "mechanics": []
+  },
+  "monitoring": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 6,
+   "length": 181,
+   "mechanics": []
+  },
+  "weathergirl": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 1,
+   "length": 261,
+   "mechanics": []
+  },
+  "static": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 244,
+   "mechanics": []
+  },
+  "spoken-for": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 1,
+   "length": 254,
+   "mechanics": []
+  },
+  "human": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 1,
+   "length": 268,
+   "mechanics": []
+  },
+  "ego-renegade-boy": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 198,
+   "mechanics": []
+  },
+  "tetoris": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 7,
+   "length": 143,
+   "mechanics": []
+  },
+  "hito-mania": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 5,
+   "length": 127,
+   "mechanics": []
+  },
+  "medicine": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 6,
+   "length": 120,
+   "mechanics": []
+  },
+  "birdbrain": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 2,
+   "length": 256,
+   "mechanics": []
+  },
+  "machine-love": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 2,
+   "length": 221,
+   "mechanics": []
+  },
+  "so-sorry": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 198,
+   "mechanics": []
+  },
+  "ievan-polkka": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 7,
+   "length": 149,
+   "mechanics": []
+  },
+  "toxic-gossip-train": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 7,
+   "length": 172,
+   "mechanics": []
+  },
+  "split-dance": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 6,
+   "length": 147,
+   "mechanics": []
+  },
+  "rabbit-hole": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 9,
+   "length": 162,
+   "mechanics": []
+  },
+  "miku": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 1,
+   "length": 219,
+   "mechanics": []
+  },
+  "rolling-girl": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 5,
+   "length": 189,
+   "mechanics": []
+  },
+  "world-is-mine": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 1,
+   "length": 258,
+   "mechanics": []
+  },
+  "laughing-fit": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 8,
+   "length": 117,
+   "mechanics": []
+  },
+  "konton-boogie": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 155,
+   "mechanics": []
+  },
+  "im-talking-to-you": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 138,
+   "mechanics": []
+  },
+  "rot-for-clout": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 228,
+   "mechanics": []
+  },
+  "execution-clap": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 194,
+   "mechanics": []
+  },
+  "override": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 5,
+   "length": 139,
+   "mechanics": []
+  },
+  "larping-the-rooms": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 150,
+   "mechanics": []
+  },
+  "kyu-kurarin-sekai": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 217,
+   "mechanics": [],
+   "unlocksWith": "kyu-kurarin"
+  },
+  "bake-no-hana-sekai": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 119,
+   "mechanics": [],
+   "unlocksWith": "bake-no-hana"
+  },
+  "bad-apple-sekai": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 3,
+   "length": 231,
+   "mechanics": []
+  },
+  "konton-boogie-sekai": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 123,
+   "mechanics": []
+  },
+  "override-sekai": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 118,
+   "mechanics": []
+  },
+  "monitoring-best-friend-remix": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 6,
+   "length": 183,
+   "mechanics": []
+  },
+  "ievan-polkka-bf-mix": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 4,
+   "length": 147,
+   "mechanics": []
+  },
+  "rabbit-hole-metal": {
+   "mod": "Vocaloid Pack",
+   "difficulty": 10,
+   "length": 162,
+   "mechanics": []
+  },
+  "high-school-conflict": {
+   "mod": "Doki Doki Takeover Plus",
+   "difficulty": 2,
+   "length": 116,
+   "mechanics": []
+  },
+  "your-reality": {
+   "mod": "Doki Doki Takeover Plus",
+   "difficulty": 1,
+   "length": 181,
+   "mechanics": []
+  },
+  "poems-n-thorns": {
+   "mod": "Doki Doki Takeover Plus",
+   "difficulty": 1,
+   "length": 139,
+   "mechanics": []
+  },
+  "your-demise": {
+   "mod": "Doki Doki Takeover Plus",
+   "difficulty": 4,
+   "length": 162,
+   "mechanics": [
+    "Deadly Markov notes"
+   ]
+  },
+  "beathoven-(natsuki-mix)": {
+   "mod": "Doki Doki Takeover Plus",
+   "difficulty": 5,
+   "length": 109,
+   "mechanics": []
+  },
+  "its-complicated-(sayori-mix)": {
+   "mod": "Doki Doki Takeover Plus",
+   "difficulty": 3,
+   "length": 148,
+   "mechanics": []
+  },
+  "crucify-(yuri-mix)": {
+   "mod": "Doki Doki Takeover Plus",
+   "difficulty": 4,
+   "length": 174,
+   "mechanics": []
+  },
+  "glitcher-(monika-mix)": {
+   "mod": "Doki Doki Takeover Plus",
+   "difficulty": 1,
+   "length": 165,
+   "mechanics": [
+    "Pixel flips"
+   ]
+  },
+  "epiphany": {
+   "mod": "Doki Doki Takeover Plus",
+   "difficulty": 9,
+   "length": 190,
+   "mechanics": [
+    "Deadly Markov notes",
+    "Jump scares"
+   ]
+  },
+  "epiphany-(lyrics)": {
+   "mod": "Doki Doki Takeover Plus",
+   "difficulty": 8,
+   "length": 190,
+   "mechanics": []
+  },
+  "markov": {
+   "mod": "Doki Doki Takeover: Bad Ending",
+   "difficulty": 7,
+   "length": 231,
+   "mechanics": []
+  },
+  "lo-fight": {
+   "mod": "V.S. Whitty X-PANSION",
+   "difficulty": 1,
+   "length": 113,
+   "mechanics": []
+  },
+  "overhead": {
+   "mod": "V.S. Whitty X-PANSION",
+   "difficulty": 4,
+   "length": 128,
+   "mechanics": []
+  },
+  "ballistic": {
+   "mod": "V.S. Whitty X-PANSION",
+   "difficulty": 9,
+   "length": 153,
+   "mechanics": []
+  },
+  "lo-fight-erect": {
+   "mod": "V.S. Whitty X-PANSION",
+   "difficulty": 4,
+   "length": 194,
+   "mechanics": []
+  },
+  "overhead-erect": {
+   "mod": "V.S. Whitty X-PANSION",
+   "difficulty": 8,
+   "length": 191,
+   "mechanics": []
+  },
+  "casanova": {
+   "mod": "Mid-Fight Masses",
+   "difficulty": 4,
+   "length": 121,
+   "mechanics": []
+  },
+  "parish": {
+   "mod": "Mid-Fight Masses",
+   "difficulty": 1,
+   "length": 109,
+   "mechanics": []
+  },
+  "worship": {
+   "mod": "Mid-Fight Masses",
+   "difficulty": 3,
+   "length": 112,
+   "mechanics": []
+  },
+  "zavodila": {
+   "mod": "Mid-Fight Masses",
+   "difficulty": 3,
+   "length": 135,
+   "mechanics": []
+  },
+  "gospel": {
+   "mod": "Mid-Fight Masses",
+   "difficulty": 6,
+   "length": 140,
+   "mechanics": [
+    "Health drain"
+   ]
+  },
+  "suffering-siblings": {
+   "mod": "Pibby: Apocalypse",
+   "difficulty": 8,
+   "length": 319,
+   "mechanics": [
+    "Sword notes",
+    "Health drain"
+   ]
+  },
+  "no-hero-remix": {
+   "mod": "Pibby: Apocalypse",
+   "difficulty": 7,
+   "length": 128,
+   "mechanics": [
+    "Sword notes",
+    "Glitch notes",
+    "Health drain"
+   ]
+  },
+  "suffering-siblings-v3": {
+   "mod": "Pibby: Apocalypse",
+   "difficulty": 9,
+   "length": 494,
+   "mechanics": [
+    "Sword notes",
+    "Health drain",
+    "Dark sections"
+   ]
+  },
+  "promenade": {
+   "mod": "Entity",
+   "difficulty": 1,
+   "length": 146,
+   "mechanics": []
+  },
+  "shotgun-shell": {
+   "mod": "Entity",
+   "difficulty": 2,
+   "length": 131,
+   "mechanics": []
+  },
+  "parasite": {
+   "mod": "Entity",
+   "difficulty": 3,
+   "length": 126,
+   "mechanics": []
+  },
+  "godrays": {
+   "mod": "Entity",
+   "difficulty": 2,
+   "length": 130,
+   "mechanics": []
+  },
+  "ursed": {
+   "mod": "Hit Single",
+   "difficulty": 1,
+   "length": 166,
+   "mechanics": [
+    "Heart health"
+   ]
+  },
+  "let-there-be-light": {
+   "mod": "Hit Single",
+   "difficulty": 1,
+   "length": 307,
+   "mechanics": [
+    "Swapped sides",
+    "Middlescroll phase"
+   ]
+  },
+  "silly-billy": {
+   "mod": "Hit Single",
+   "difficulty": 5,
+   "length": 375,
+   "mechanics": [
+    "Health drain",
+    "Mirrored arrows"
+   ]
+  },
+  "lunadial": {
+   "mod": "Touhou Funkin'",
+   "difficulty": 9,
+   "length": 163,
+   "mechanics": [
+    "Middlescroll",
+    "Knife notes",
+    "Clock slows speed"
+   ]
+  },
+  "flowering-night": {
+   "mod": "Touhou Funkin'",
+   "difficulty": 9,
+   "length": 215,
+   "mechanics": [
+    "Middlescroll",
+    "Knife notes",
+    "Clock slows speed"
+   ]
+  },
+  "night-of-nights": {
+   "mod": "Touhou Funkin'",
+   "difficulty": 10,
+   "length": 203,
+   "mechanics": [
+    "Middlescroll",
+    "Knife notes",
+    "Don't hit Flandre"
+   ]
+  },
+  "scarlet": {
+   "mod": "Touhou Funkin'",
+   "difficulty": 6,
+   "length": 121,
+   "mechanics": [
+    "Middlescroll",
+    "Don't hit Flandre"
+   ]
+  },
+  "crossed-out": {
+   "mod": "Indie Cross: Crossed Out",
+   "difficulty": 8,
+   "length": 344,
+   "mechanics": [
+    "Dodge with SPACE",
+    "Notes to avoid",
+    "Parry with SHIFT"
+   ]
+  },
+  "crossed-out-nightmare": {
+   "mod": "Indie Cross: Crossed Out",
+   "difficulty": 8,
+   "length": 344,
+   "mechanics": [
+    "Dodge with SPACE",
+    "Notes to avoid",
+    "Soul battle"
+   ]
+  },
+  "choma": {
+   "mod": "Indie Cross: Crossed Out",
+   "difficulty": 6,
+   "length": 350,
+   "mechanics": []
+  },
+  "vamp": {
+   "mod": "VS VAMP",
+   "difficulty": 1,
+   "length": 96,
+   "mechanics": []
+  },
+  "violent": {
+   "mod": "VS VAMP",
+   "difficulty": 2,
+   "length": 95,
+   "mechanics": [
+    "SPACE notes"
+   ]
+  },
+  "vivacious": {
+   "mod": "VS VAMP",
+   "difficulty": 2,
+   "length": 133,
+   "mechanics": [
+    "SPACE notes"
+   ]
+  },
+  "space-girl": {
+   "mod": "Funky Murder Night",
+   "difficulty": 2,
+   "length": 201,
+   "mechanics": []
+  },
+  "mortal-dash": {
+   "mod": "Funky Murder Night",
+   "difficulty": 3,
+   "length": 279,
+   "mechanics": []
+  },
+  "red-terror": {
+   "mod": "Funky Murder Night",
+   "difficulty": 2,
+   "length": 262,
+   "mechanics": []
+  },
+  "akage-reimagined": {
+   "mod": "Akage Reimagined",
+   "difficulty": 8,
+   "length": 138,
+   "mechanics": [
+    "Health hits",
+    "Health frozen"
+   ]
+  },
+  "oeea": {
+   "mod": "Vs OEEA Cat",
+   "difficulty": 10,
+   "length": 107,
+   "mechanics": [
+    "Video covers screen",
+    "Bouncing arrows"
+   ]
+  },
+  "ghost-train": {
+   "mod": "Ghost Train",
+   "difficulty": 8,
+   "length": 154,
+   "mechanics": [
+    "Video covers screen",
+    "Invisible arrows"
+   ]
+  },
+  "hakurei-ii": {
+   "mod": "Hakurei II",
+   "difficulty": 9,
+   "length": 481,
+   "mechanics": [
+    "Star health",
+    "Danmaku notes",
+    "Bomb with SPACE"
+   ]
+  },
+  "termination": {
+   "mod": "QT",
+   "difficulty": 9,
+   "length": 316,
+   "mechanics": [
+    "Dodge with SPACE",
+    "Hurt arrows",
+    "Health drain"
+   ]
+  },
+  "atrocity": {
+   "mod": "Atrocity Fan Sprites",
+   "difficulty": 4,
+   "length": 154,
+   "mechanics": []
+  },
+  "glitcher": {
+   "mod": "VS Hex",
+   "difficulty": 1,
+   "length": 166,
+   "mechanics": []
+  },
+  "glitcher-2026-ver": {
+   "mod": "VS Hex",
+   "difficulty": 1,
+   "length": 165,
+   "mechanics": [],
+   "unlocksWith": "glitcher"
+  },
+  "yararara": {
+   "mod": "Teto (YARARARA)",
+   "difficulty": 5,
+   "length": 154,
+   "mechanics": []
+  },
+  "world-of-chaos": {
+   "mod": "ClubP Literature",
+   "difficulty": 2,
+   "length": 255,
+   "mechanics": []
+  },
+  "test": {
+   "mod": "Code song",
+   "difficulty": 2,
+   "length": 102,
+   "mechanics": []
+  }
+ }
+}

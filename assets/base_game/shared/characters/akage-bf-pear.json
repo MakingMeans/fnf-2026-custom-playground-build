@@ -1,0 +1,58 @@
+{
+	"animations": [
+		{
+			"anim": "firstDeath",
+			"name": "Bf Pear Act1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "deathLoop",
+			"name": "Bf Pear Act2",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "deathConfirm",
+			"name": "Bf Pear Act2",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		}
+	],
+	"image": "characters/akage/pears",
+	"scale": 1.0,
+	"sing_duration": 4,
+	"healthicon": "bf",
+	"position": [
+		0,
+		0
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		238,
+		220,
+		219
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true
+}

@@ -1,0 +1,124 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Bf Shadow",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10,
+				-8
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "bf right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-43,
+				-11
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "bf up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-11,
+				0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "bf down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-10,
+				-21
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "bf umiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-11,
+				-1
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "bf rmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-43,
+				-11
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "bf lmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				27,
+				-7
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "bf dmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-9,
+				-21
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "bf left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				27,
+				-8
+			]
+		}
+	],
+	"image": "characters/akage/bf-shadow",
+	"scale": 1.0582010582010581,
+	"sing_duration": 4,
+	"healthicon": "bf",
+	"position": [
+		294,
+		-299
+	],
+	"camera_position": [
+		0,
+		-150
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		238,
+		220,
+		219
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true
+}

@@ -1,0 +1,84 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.0,
+				74.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				30.0,
+				140.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-13.0,
+				30.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				20.0,
+				50.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-chomaCupheadNMNew",
+	"scale": 1.0,
+	"sing_duration": 6,
+	"healthicon": "co-chomaCupheadNMNew",
+	"position": [
+		0.0,
+		0.0
+	],
+	"camera_position": [
+		-565.0,
+		-180.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		445.0,
+		583.0
+	]
+}

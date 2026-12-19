@@ -1,0 +1,360 @@
+{
+	"directory": "",
+	"defaultZoom": 0.32,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": false,
+	"boyfriend": [
+		300,
+		100
+	],
+	"opponent": [
+		-500,
+		140
+	],
+	"girlfriend": [
+		500,
+		-20
+	],
+	"camera_boyfriend": [
+		-100,
+		-100
+	],
+	"camera_opponent": [
+		150,
+		-50
+	],
+	"camera_girlfriend": [
+		0,
+		75
+	],
+	"camera_speed": 1,
+	"vslice": {
+		"props": [
+			{
+				"name": "sky",
+				"x": -2700,
+				"y": -1800,
+				"zIndex": 10,
+				"scroll": [
+					0.4,
+					0.4
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-death/sky_black"
+			},
+			{
+				"name": "deathMoon",
+				"x": -200,
+				"y": -800,
+				"zIndex": 10,
+				"scroll": [
+					0.45,
+					0.45
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-death/deathMoon"
+			},
+			{
+				"name": "darkMountain",
+				"x": -3450,
+				"y": -960,
+				"zIndex": 60,
+				"scroll": [
+					0.6,
+					0.6
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-death/darkMountain"
+			},
+			{
+				"name": "churchEvil",
+				"x": -800,
+				"y": -1450,
+				"zIndex": 70,
+				"scroll": [
+					0.8,
+					0.8
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-death/churchEvil"
+			},
+			{
+				"name": "rightPath",
+				"x": -450,
+				"y": -200,
+				"zIndex": 90,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "pathway cracked right instance 1",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "mfm/church-death/rightPath"
+			},
+			{
+				"name": "leftPath",
+				"x": -2900,
+				"y": -100,
+				"zIndex": 80,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "path left instance 1",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "mfm/church-death/leftPath"
+			},
+			{
+				"name": "burntTree",
+				"x": -2350,
+				"y": -1600,
+				"zIndex": 91,
+				"scroll": [
+					1.05,
+					1.05
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-death/burntTree"
+			},
+			{
+				"name": "flamingLeft",
+				"x": -2500,
+				"y": -2100,
+				"zIndex": 105,
+				"scroll": [
+					1.05,
+					1.05
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "fire animation wit fade instance 1",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "mfm/church-death/flamingLeft"
+			},
+			{
+				"name": "evilBush",
+				"x": 670,
+				"y": -670,
+				"zIndex": 105,
+				"scroll": [
+					1.05,
+					1.05
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "bush red",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "mfm/church-death/evilBush"
+			},
+			{
+				"name": "flamingRight",
+				"x": 850,
+				"y": -1800,
+				"zIndex": 105,
+				"scroll": [
+					1.05,
+					1.05
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "foliage fire instance 1",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "mfm/church-death/flamingRight"
+			},
+			{
+				"name": "theGradient",
+				"x": -3000,
+				"y": -2450,
+				"zIndex": 105,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-death/theGradient"
+			}
+		],
+		"overlays": [],
+		"zIndex": {
+			"bf": 101,
+			"dad": 102,
+			"gf": 100
+		},
+		"scroll": {}
+	}
+}

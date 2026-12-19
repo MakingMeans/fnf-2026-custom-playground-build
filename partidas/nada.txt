@@ -1,0 +1,4 @@
+# Partida vacia: nada superado, ninguna carta (usar: partida.bat nada)
+mundos = ninguno
+interruptores = ninguno
+empezar_en =

@@ -162,6 +162,17 @@ class Main extends Sprite
 		#if sys
 		var launchArgs:Array<String> = Sys.args();
 		var editorArg:Int = launchArgs.indexOf('-overworld-editor');
+		// -setprogress <archivo>: pone la partida del overworld como diga el archivo (partida.bat) y cierra el juego.
+		// Con -overworld no cierra: sigue al mapa con esa partida (mas abajo). Con -mute, sobre la copia en memoria.
+		if (launchArgs.contains('-setprogress') && !launchArgs.contains('-overworld'))
+		{
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				Sys.exit(backend.ProgressSetter.runFromArgs() ? 0 : 1);
+				return null;
+			};
+		}
 		#if debug
 		// -check-worlds: revisa todos los mundos (con la partida completa), lo escribe en
 		// check_worlds.txt junto al exe y se cierra
@@ -292,6 +303,7 @@ class Main extends Sprite
 			{
 				initDirectLaunch();
 				FlxG.autoPause = false;
+				menuPresses(); // -press "ui_right@7,accept@9": recorrer el Freeplay sin teclas simuladas
 				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); // Freeplay da por hecho que suena la del menu
 				return new states.FreeplayState();
 			};
@@ -408,6 +420,7 @@ class Main extends Sprite
 				firstState = function():flixel.FlxState
 				{
 					initDirectLaunch();
+					backend.ProgressSetter.runFromArgs(); // -setprogress <archivo>: esta partida (con -mute, la copia en memoria)
 					states.OverworldState.reset();
 					// -shot: si la ventana arranca sin foco, flixel se pausaria y la captura no llegaria nunca
 					if (launchArgs.contains('-shot')) FlxG.autoPause = false;

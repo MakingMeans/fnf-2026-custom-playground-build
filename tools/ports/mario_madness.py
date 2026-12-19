@@ -1,8 +1,8 @@
-"""Importa "Last Course", "Bad Day", "Golden Land", "No Party", "Dictator" y "Demise" de Mario's Madness V2 (carpeta
+"""Importa "Last Course", "Bad Day", "Golden Land", "No Party", "Dictator", "Demise" y "Paranoia" de Mario's Madness V2 (carpeta
 mamami) a este juego.
 
 Uso:  python tools/ports/mario_madness.py [carpeta assets del mod] [--pause] [--only=<cancion>] [--fonts=<carpeta>]
-      (por defecto <MODS>/mamami/assets)
+      (por defecto <MODS>/marios-madness-v2 (antes mamami)/assets)
       --pause: solo copia lo del menu de pausa (substates/MarioPauseSubState.hx), sin rehacer las canciones
       --only=no-party: solo esa cancion (y lo que comparte: piezas comunes, fuentes, su escenario, semana y listas)
       --fonts=<carpeta>: busca ahi las fuentes (assets/fonts de una copia del repo del mod) antes de descargarlas
@@ -61,10 +61,10 @@ import shutil
 import sys
 import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = next((a for a in sys.argv[1:] if not a.startswith('--')), MODS + '/mamami/assets')
+SRC = next((a for a in sys.argv[1:] if not a.startswith('--')), mod_dir('mamami') + '/assets')
 ONLY = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--only=')), None)
 LOCAL_FONTS = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--fonts=')), None)
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
@@ -93,12 +93,23 @@ COMMON_FILES.update({'shared/images/%s.png' % name: 'images/mario_madnessUI/%s.p
 COMMON_FILES.update({'shared/images/rating/%s.png' % name: 'images/mario_madnessUI/%s.png' % name
                      for name in ('sick', 'good', 'bad', 'shit', 'combo')})
 COMMON_FILES.update({'images/numbers/num%d.png' % i: 'images/mario_madnessUI/num%d.png' % i for i in range(10)})
-FONT_FILES = ['mariones.ttf', 'mario2.ttf', 'BIOSNormal.ttf', 'arial-rounded-mt-bold.ttf']
+FONT_FILES = ['mariones.ttf', 'mario2.ttf', 'BIOSNormal.ttf', 'arial-rounded-mt-bold.ttf', 'ModernDOS.ttf']
 # Sonidos del Freeplay de Mario's Madness (su CustomFreeplayState): cambiar de cancion y elegirla.
 # Van en assets/shared (son del menu, no de una cancion); los usa states/FreeplayState.hx
 MENU_SOUNDS = {
     'sounds/scrollMenu.ogg': 'sounds/freeplay/scroll.ogg',
     'sounds/FREEPLAY_START.ogg': 'sounds/freeplay/start.ogg',
+}
+
+# Paranoia: lo que tienen dibujado los fondos de 3840x2160 del escenario "virtual" (izquierda, arriba, derecha, abajo).
+# ParanoiaStage.hx tiene las mismas esquinas (CROPS).
+PARANOIA_CROPS = {
+    'wall-bg': (1167, 0, 2568, 1369),
+    'back-pipes': (447, 753, 3330, 1325),
+    'back-platform': (1076, 1206, 2689, 1610),
+    'front-pipes': (0, 684, 3840, 1735),
+    'main-platform': (310, 1431, 3447, 2160),
+    'corner-pipes': (0, 0, 1787, 438),
 }
 
 SONG_DATA = {
@@ -387,6 +398,66 @@ SONG_DATA = {
             'gameOverEnd': 'demise/MXconfirm',
         },
     },
+    'paranoia': {
+        'title': 'Paranoia',
+        'week': 'fp_mario_madness',  # de momento solo en Freeplay
+        'week_icon': 'paranoia-mrv',
+        'week_color': [150, 16, 16],
+        'stage': 'virtual',
+        # Mr. Virtual (mrv2) pasa a su dialogo (vDialog2) a los 99,5 s, a la GF poseida (vGF2, mismo atlas que mrv2) a
+        # los 107,6 s y vuelve a ser mrv2 a los 139,4 s. La GF de verdad la creaba invisible: aqui no se crea.
+        'characters': {'vBF': 'paranoia-bf', 'mrv2': 'paranoia-mrv', 'vDialog2': 'paranoia-mrv-dialogue',
+                       'vGF2': 'paranoia-mrv-gf', 'gf': 'gf'},
+        'extra_characters': {},
+        'images': {
+            'characters/MRV_Boyfriend_Assets': 'characters/paranoia/MRV_Boyfriend_Assets',
+            'characters/Mr_Virtual_V2_Assets': 'characters/paranoia/Mr_Virtual_V2_Assets',
+            'characters/Mr_Virtual_V2_DIALOGUE': 'characters/paranoia/Mr_Virtual_V2_DIALOGUE',
+        },
+        'icons': {'bfv': 'paranoia-bf', 'v': 'paranoia-mrv', 'gfv': 'paranoia-mrv-gf'},
+        # Escenario pixel ("stageUI": "paranoia-pixel"): flechas de Virtual Boy en pixelUI/paranoia/ (ParanoiaStage pone
+        # PlayState.daPixelZoom a 3.5, como el mod) y calificaciones en paranoiaUI/<nombre>-pixel
+        'chart': {'arrowSkin': 'paranoia/Virtual_NOTE_assets', 'splashSkin': 'paranoia/noteSplashes'},
+        # Los "Change Character" pasan a "Bikini Change Character" (LazyCharacters): el dialogo (un atlas de 8192x8192)
+        # solo se carga poco antes de salir y se suelta al acabar, en vez de estar cargado toda la cancion
+        'lazy_chars': True,
+        'files': dict({
+            'shared/images/mario/virtual/%s.png' % name: 'images/paranoia/%s.png' % new for name, new in (
+                ('Wall Bg', 'wall-bg'), ('Back Pipes', 'back-pipes'), ('Back Platform', 'back-platform'),
+                ('Front Pipes', 'front-pipes'), ('Main Platform', 'main-platform'),
+                ('Corner top Left Pipes', 'corner-pipes'), ('headbg', 'headbg'),
+                ('MrVGameover1', 'gameover-bf'), ('MrVGameover2', 'gameover-head'), ('MrVGameover3', 'gameover-hand'),
+                ('MrVGameover4', 'gameover-continue'))}, **{
+            'shared/images/mario/virtual/v_koopa_thorny.%s' % ext: 'images/paranoia/koopa.%s' % ext for ext in ('png', 'xml')}, **{
+            'shared/images/characters/Mr_Virtual_Girlfriend_Assets_jaj.%s' % ext: 'images/paranoia/gf-taken.%s' % ext
+            for ext in ('png', 'xml')}, **{
+            'images/pixelUI/Virtual_NOTE_assets.png': 'images/pixelUI/paranoia/Virtual_NOTE_assets.png',
+            'images/pixelUI/Virtual_NOTE_assetsENDS.png': 'images/pixelUI/paranoia/Virtual_NOTE_assetsENDS.png',
+            'images/modstuff/luigi/luigiV.png': 'images/paranoia/luigiV.png',
+            'shared/sounds/virtualintro.ogg': 'sounds/paranoia/virtualintro.ogg',
+            'shared/music/mrvover.ogg': 'music/paranoia/mrvover.ogg',
+        }, **{'sounds/virtual/line%d.ogg' % i: 'sounds/paranoia/line%d.ogg' % i for i in range(1, 6)},
+           # las calificaciones normales de Mario's Madness (en rojo: lo hace el escenario)
+           **{'shared/images/rating/%s.png' % name: 'images/paranoiaUI/%s-pixel.png' % name
+              for name in ('sick', 'good', 'bad', 'shit', 'combo')},
+           **{'images/numbers/num%d.png' % i: 'images/paranoiaUI/num%d-pixel.png' % i for i in range(10)}),
+        # Fondos de 3840x2160 casi vacios: se recortan a lo que tienen (ParanoiaStage suma la esquina a su posicion)
+        'crop_images': {'images/paranoia/' + name: box for name, box in PARANOIA_CROPS.items()},
+        # el dialogo reempaquetado no cabe en 8192x8192 (sale 8192x8786): solo se recorta
+        'crop_atlases': ['images/characters/paranoia/Mr_Virtual_V2_DIALOGUE'],
+        'repack_atlases': ['images/characters/paranoia/' + name for name in ('MRV_Boyfriend_Assets', 'Mr_Virtual_V2_Assets')]
+                          + ['images/paranoia/gf-taken', 'images/paranoia/koopa'],
+        # el chispazo rojo para las cuatro direcciones, como en el mod (sin pixelar)
+        'red_splash': ('shared/images/noteSplashes', 'images/paranoia/noteSplashes'),
+        'game_over': {
+            # BF no se ve: el game over son las imagenes de Mr. Virtual con su cuenta atras (ParanoiaGameOver). Con el
+            # mismo nombre que el jugador, GameOverSubstate reutiliza el BF de la partida en vez de cargar otro.
+            'gameOverChar': 'paranoia-bf',
+            'gameOverSound': 'fnf_loss_sfx',
+            'gameOverLoop': 'paranoia/mrvover',
+            'gameOverEnd': 'mario_madness/gameOverEndNew',
+        },
+    },
 }
 
 # Semanas que crea este script si no existen (solo Freeplay: ocultas en el modo historia). world1 ya existe.
@@ -483,6 +554,22 @@ STAGES = {
         'opponent': [1900, 100],
         'hide_girlfriend': True,  # el mod la ocultaba (y el chart no trae)
         'stageUI': 'mario_madness',
+        'camera_boyfriend': [0, 0],
+        'camera_opponent': [0, 0],
+        'camera_girlfriend': [0, 0],
+        'camera_speed': 1,
+    },
+    # stages/virtual.json del mod: boyfriend [1100, 100, 1220, 550, 0.7, 30], girlfriend [870, 100],
+    # opponent [100, 200, 260, 270, 0.45, 30]
+    'virtual': {
+        'directory': '',
+        'defaultZoom': 0.6,
+        'isPixelStage': True,
+        'boyfriend': [1100, 100],
+        'girlfriend': [870, 100],
+        'opponent': [100, 200],
+        'hide_girlfriend': True,  # el mod la creaba invisible
+        'stageUI': 'paranoia-pixel',
         'camera_boyfriend': [0, 0],
         'camera_opponent': [0, 0],
         'camera_girlfriend': [0, 0],
@@ -590,6 +677,12 @@ def port_chart(song, info):
                     for target, name in lazy[item[1].strip()]:
                         events.setdefault(round(time + delay, 3), []).append(['Bikini Change Character', target, name])
 
+    if info.get('lazy_chars'):
+        for items in events.values():
+            for item in items:
+                if item[0] == 'Change Character':
+                    item[0] = 'Bikini Change Character'
+
     chart['events'] = [[time, events[time]] for time in sorted(events)]
     chart['format'] = 'psych_v1'
     chart['arrowSkin'] = 'mario_madness/Mario_NOTE_assets'
@@ -648,6 +741,35 @@ def crop_atlas(rel):
         cropped = img.crop((0, 0, min(right, img.width), min(bottom, img.height)))
     cropped.save(png)
     return before, cropped.size
+
+
+def crop_image(rel, box):
+    """Recorta una imagen ya copiada (rel: relativo a shared/, sin .png) a la caja (izquierda, arriba, derecha, abajo)."""
+    from PIL import Image
+    png = os.path.join(SHARED, *rel.split('/')) + '.png'
+    with Image.open(png) as img:
+        before = img.size
+        if before == (box[2] - box[0], box[3] - box[1]):
+            return before, before  # ya recortada
+        cropped = img.crop(box)
+    cropped.save(png, optimize=True)
+    return before, cropped.size
+
+
+def port_red_splash(from_rel, to_rel):
+    """Paranoia: el chispazo rojo de siempre ("note splash red 1/2") en las cuatro direcciones, como el mod."""
+    dst = os.path.join(SHARED, *to_rel.split('/'))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    copy(from_rel + '.png', dst + '.png')
+    copy(from_rel + '.xml', dst + '.xml')
+    animations = {}
+    for num in (1, 2):
+        for data, color in enumerate(('purple', 'blue', 'green', 'red')):
+            name = color if num == 1 else color + str(num)
+            animations[name] = {'prefix': 'note splash red %d' % num, 'fps': [22, 26], 'offsets': [0, 0],
+                                'indices': [], 'name': name, 'noteData': data + (num - 1) * 4}
+    write_json(dst + '.json', {'animations': animations, 'scale': 1, 'allowRGB': False, 'allowPixel': False,
+                               'rgb': None})
 
 
 def repack_atlas(rel, max_width=8192, padding=2):
@@ -959,6 +1081,10 @@ def main():
             sizes = crop_atlas(rel)
             if sizes and sizes[0] != sizes[1]:
                 print('  recortado %s: %dx%d -> %dx%d' % ((rel.split('/')[-1],) + sizes[0] + sizes[1]))
+        for rel, box in info.get('crop_images', {}).items():
+            sizes = crop_image(rel, box)
+            if sizes[0] != sizes[1]:
+                print('  recortado %s: %dx%d -> %dx%d' % ((rel.split('/')[-1],) + sizes[0] + sizes[1]))
         for rel in info.get('repack_atlases', []):
             sizes = repack_atlas(rel)
             if sizes:
@@ -967,6 +1093,8 @@ def main():
             port_gray_splash(*info['gray_splash'])
         if 'color_splash' in info:
             port_gray_splash(*info['color_splash'], gray=False)
+        if 'red_splash' in info:
+            port_red_splash(*info['red_splash'])
         if 'ds_frame' in info:
             port_ds_frame(info['ds_frame'])
         port_audio(song)

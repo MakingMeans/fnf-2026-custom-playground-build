@@ -1,0 +1,84 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle i",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up i",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				864.0,
+				63.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right i",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				189.0,
+				-24.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down i",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				150.0,
+				213.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left i",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				147.0,
+				195.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-nmBendyFinal",
+	"scale": 3.0,
+	"sing_duration": 6,
+	"healthicon": "co-nmBendyFinal",
+	"position": [
+		441.0,
+		335.0
+	],
+	"camera_position": [
+		0.0,
+		0.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		469.0,
+		382.0
+	]
+}

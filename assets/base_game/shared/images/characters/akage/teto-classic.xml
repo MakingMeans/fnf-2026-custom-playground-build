@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="teto-classic.png">
+	<SubTexture name="Teto Classic Down0000" x="737" y="417" width="214" height="299" frameX="-9" frameY="-4" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0001" x="737" y="417" width="214" height="299" frameX="-9" frameY="-4" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0002" x="737" y="417" width="214" height="299" frameX="-9" frameY="-4" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0003" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0004" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0005" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0006" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0007" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0008" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0009" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0010" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0011" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0012" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0013" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Down0014" x="953" y="417" width="212" height="299" frameX="0" frameY="0" frameWidth="223" frameHeight="305"/>
+	<SubTexture name="Teto Classic Left0000" x="0" y="417" width="220" height="382" frameX="0" frameY="0" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0001" x="0" y="417" width="220" height="382" frameX="0" frameY="0" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0002" x="0" y="417" width="220" height="382" frameX="0" frameY="0" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0003" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0004" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0005" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0006" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0007" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0008" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0009" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0010" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0011" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0012" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0013" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Left0014" x="917" y="0" width="220" height="383" frameX="-12" frameY="-3" frameWidth="232" frameHeight="386"/>
+	<SubTexture name="Teto Classic Right0000" x="464" y="417" width="271" height="343" frameX="0" frameY="-3" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0001" x="464" y="417" width="271" height="343" frameX="0" frameY="-3" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0002" x="464" y="417" width="271" height="343" frameX="0" frameY="-3" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0003" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0004" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0005" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0006" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0007" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0008" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0009" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0010" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0011" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0012" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0013" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Right0014" x="222" y="417" width="240" height="347" frameX="-19" frameY="0" frameWidth="271" frameHeight="347"/>
+	<SubTexture name="Teto Classic Up0000" x="448" y="0" width="232" height="400" frameX="-3" frameY="0" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0001" x="448" y="0" width="232" height="400" frameX="-3" frameY="0" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0002" x="448" y="0" width="232" height="400" frameX="-3" frameY="0" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0003" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0004" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0005" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0006" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0007" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0008" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0009" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0010" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0011" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0012" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0013" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Classic Up0014" x="682" y="0" width="233" height="390" frameX="0" frameY="-12" frameWidth="235" frameHeight="402"/>
+	<SubTexture name="Teto Estandar0000" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0001" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0002" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0003" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0004" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0005" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0006" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0007" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0008" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0009" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0010" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0011" x="224" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0012" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0013" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0014" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0015" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0016" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0017" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0018" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0019" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0020" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0021" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0022" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0023" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0024" x="0" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+</TextureAtlas>

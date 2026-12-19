@@ -1,0 +1,159 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				33,
+				-6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "cmon",
+			"indices": [],
+			"name": "Cmon"
+		},
+		{
+			"offsets": [
+				28,
+				-234
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"indices": [],
+			"name": "MissD"
+		},
+		{
+			"offsets": [
+				-199,
+				52
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"indices": [],
+			"name": "MissR"
+		},
+		{
+			"offsets": [
+				-156,
+				97
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUPmiss",
+			"indices": [],
+			"name": "MissU"
+		},
+		{
+			"offsets": [
+				81,
+				28
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"indices": [],
+			"name": "MissL"
+		},
+		{
+			"offsets": [
+				-123,
+				-155
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "Idle alt"
+		},
+		{
+			"offsets": [
+				78,
+				-103
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "Left Alt"
+		},
+		{
+			"offsets": [
+				89,
+				-73
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "Down Alt"
+		},
+		{
+			"offsets": [
+				61,
+				-116
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Up Alt"
+		},
+		{
+			"offsets": [
+				-89,
+				-175
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "Right Alt"
+		},
+		{
+			"offsets": [
+				-260,
+				-180
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle-alt",
+			"indices": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "Idle"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pibby/pibby-pibby-angy",
+	"position": [
+		-20,
+		380
+	],
+	"healthicon": "pibby-pibby",
+	"flip_x": false,
+	"healthbar_colors": [
+		238,
+		97,
+		170
+	],
+	"camera_position": [
+		-550,
+		-140
+	],
+	"sing_duration": 5,
+	"scale": 3,
+	"vocals_file": ""
+}

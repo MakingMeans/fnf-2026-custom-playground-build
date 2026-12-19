@@ -33,6 +33,12 @@ class MusicPlayer extends FlxGroup
 	var holdPitchTime:Float = 0;
 	var playbackRate(default, set):Float = 1;
 
+	// el panel de "escuchando" del Freeplay (18/12/2026: al estilo de Hakurei II, abajo de la tabla de canciones)
+	static inline final PINK:FlxColor = 0xFFFF21B3;
+	static inline final LIGHT:FlxColor = 0xFFFFA8DB;
+	static inline final LINE:FlxColor = 0xFF82105C;
+	static inline final PANEL_Y:Float = 596;
+
 	public function new(instance:FreeplayState)
 	{
 		super();
@@ -40,42 +46,37 @@ class MusicPlayer extends FlxGroup
 		this.instance = instance;
 		this.controls = instance.controls;
 
-		var xPos:Float = FlxG.width * 0.7;
-
-		songBG = new FlxSprite(xPos - 6, 0).makeGraphic(1, 100, 0xFF000000);
-		songBG.alpha = 0.6;
+		songBG = new FlxSprite(271, PANEL_Y).makeGraphic(FlxG.width - 271, 90, 0xFF12021F);
+		songBG.alpha = 0.97;
 		add(songBG);
 
-		playbackBG = new FlxSprite(xPos - 6, 0).makeGraphic(1, 100, 0xFF000000);
-		playbackBG.alpha = 0.6;
+		playbackBG = new FlxSprite(271, PANEL_Y).makeGraphic(FlxG.width - 271, 1, LINE);
 		add(playbackBG);
 
-		songTxt = new FlxText(FlxG.width * 0.7, 5, 0, "", 32);
-		songTxt.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, RIGHT);
+		songTxt = new FlxText(300, PANEL_Y + 10, 760, "", 22);
+		songTxt.setFormat(Paths.font("EurostileTBla.ttf"), 22, PINK, LEFT);
 		add(songTxt);
 
-		timeTxt = new FlxText(xPos, songTxt.y + 60, 0, "", 32);
-		timeTxt.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, RIGHT);
+		timeTxt = new FlxText(FlxG.width - 330, PANEL_Y + 12, 300, "", 18);
+		timeTxt.setFormat(Paths.font("EurostileTBla.ttf"), 18, FlxColor.WHITE, RIGHT);
 		add(timeTxt);
 
 		for (i in 0...2)
 		{
 			var text:FlxText = new FlxText();
-			text.setFormat(Paths.font('vcr.ttf'), 32, FlxColor.WHITE, CENTER);
-			text.text = '^';
-			if (i == 1)
-				text.flipY = true;
+			text.setFormat(Paths.font("EurostileTBla.ttf"), 14, LIGHT, CENTER);
+			text.text = i == 0 ? '+' : '-';
 			text.visible = false;
 			playbackSymbols.push(text);
 			add(text);
 		}
 
-		progressBar = new FlxBar(timeTxt.x, timeTxt.y + timeTxt.height, LEFT_TO_RIGHT, Std.int(timeTxt.width), 8, null, "", 0, Math.POSITIVE_INFINITY);
-		progressBar.createFilledBar(FlxColor.WHITE, FlxColor.BLACK);
+		progressBar = new FlxBar(300, PANEL_Y + 46, LEFT_TO_RIGHT, FlxG.width - 330, 6, null, "", 0, Math.POSITIVE_INFINITY);
+		progressBar.createFilledBar(0xFF3A0A2A, PINK);
 		add(progressBar);
 
-		playbackTxt = new FlxText(FlxG.width * 0.6, 20, 0, "", 32);
-		playbackTxt.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE);
+		playbackTxt = new FlxText(300, PANEL_Y + 60, 0, "", 16);
+		playbackTxt.setFormat(Paths.font("EurostileTBla.ttf"), 16, LIGHT, LEFT);
 		add(playbackTxt);
 
 		switchPlayMusic();
@@ -90,7 +91,7 @@ class MusicPlayer extends FlxGroup
 			return;
 		}
 
-		var songName:String = instance.songs[FreeplayState.curSelected].songName;
+		var songName:String = instance.songs[FreeplayState.curSelected].songName.toUpperCase();
 		if (playing && !wasPlaying)
 			songTxt.text = Language.getPhrase('musicplayer_playing', 'PLAYING: {1}', [songName]);
 		else
@@ -246,11 +247,10 @@ class MusicPlayer extends FlxGroup
 		FlxG.autoPause = (!playingMusic && ClientPrefs.data.autoPause);
 		active = visible = playingMusic;
 
-		instance.scoreBG.visible = instance.diffText.visible = instance.scoreText.visible = !playingMusic; //Hide Freeplay texts and boxes if playingMusic is true
 		songTxt.visible = timeTxt.visible = songBG.visible = playbackTxt.visible = playbackBG.visible = progressBar.visible = playingMusic; //Show Music Player texts and boxes if playingMusic is true
 
 		for (i in playbackSymbols)
-			i.visible = playingMusic;
+			i.visible = false; // los signos +/- sueltos confundian: la barra de abajo ya dice UP/DOWN SPEED
 		
 		holdPitchTime = 0;
 		instance.holdTime = 0;
@@ -259,7 +259,7 @@ class MusicPlayer extends FlxGroup
 
 		if (playingMusic)
 		{
-			instance.bottomText.text = Language.getPhrase('musicplayer_tip', 'Press SPACE to Pause / Press ESCAPE to Exit / Press R to Reset the Song');
+			instance.onMusicPlayer(true);
 			positionSong();
 			
 			progressBar.setRange(0, FlxG.sound.music.length);
@@ -274,8 +274,7 @@ class MusicPlayer extends FlxGroup
 			progressBar.setParent(null, "");
 			progressBar.numDivisions = 0;
 
-			instance.bottomText.text = instance.bottomString;
-			instance.positionHighscore();
+			instance.onMusicPlayer(false);
 		}
 		progressBar.updateBar();
 	}
@@ -293,58 +292,24 @@ class MusicPlayer extends FlxGroup
 
 			text = playbackRate;
 		}
-		playbackTxt.text = text + 'x';
+		playbackTxt.text = 'SPEED  ' + text + 'x';
 	}
 
 	function positionSong() 
 	{
-		var length:Int = instance.songs[FreeplayState.curSelected].songName.length;
-		var shortName:Bool = length < 5; // Fix for song names like Ugh, Guns
-		songTxt.x = FlxG.width - songTxt.width - 6;
-		if (shortName)
-			songTxt.x -= 10 * length - length;
-		songBG.scale.x = FlxG.width - songTxt.x + 12;
-		if (shortName) 
-			songBG.scale.x += 6 * length;
-		songBG.x = FlxG.width - (songBG.scale.x / 2);
-		timeTxt.x = Std.int(songBG.x + (songBG.width / 2));
-		timeTxt.x -= timeTxt.width / 2;
-		if (shortName)
-			timeTxt.x -= length - 5;
-
-		playbackBG.scale.x = playbackTxt.width + 30;
-		playbackBG.x = songBG.x - (songBG.scale.x / 2);
-		playbackBG.x -= playbackBG.scale.x;
-
-		playbackTxt.x = playbackBG.x - playbackTxt.width / 2;
-		playbackTxt.y = playbackTxt.height;
-
-		progressBar.setGraphicSize(Std.int(songTxt.width), 5);
-		progressBar.y = songTxt.y + songTxt.height + 10;
-		progressBar.x = songTxt.x + songTxt.width / 2 - 15;
-		if (shortName)
-		{
-			progressBar.scale.x += length / 2;
-			progressBar.x -= length - 10;
-		}
-
+		// el panel tiene sitio fijo; solo los signos de la velocidad siguen al texto
 		for (i in 0...2)
 		{
 			var text = playbackSymbols[i];
-			text.x = playbackTxt.x + playbackTxt.width / 2 - 10;
-			text.y = playbackTxt.y;
-
-			if (i == 0)
-				text.y -= playbackTxt.height;
-			else
-				text.y += playbackTxt.height;
+			text.x = playbackTxt.x + playbackTxt.width + 8 + i * 14;
+			text.y = playbackTxt.y + 1;
 		}
 	}
 
 	function updateTimeTxt()
 	{
 		var text = FlxStringUtil.formatTime(FlxG.sound.music.time / 1000, false) + ' / ' + FlxStringUtil.formatTime(FlxG.sound.music.length / 1000, false);
-		timeTxt.text = '< ' + text + ' >';
+		timeTxt.text = text;
 	}
 
 	function setPlaybackRate() 

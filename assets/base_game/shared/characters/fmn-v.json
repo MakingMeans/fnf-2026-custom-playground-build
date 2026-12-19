@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				177.63,
+				375.6
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				314.42,
+				215.75
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				290.56,
+				347.43
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				18.51,
+				357.43
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				172.18,
+				617.75
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/fmn/fmn-v",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "fmn-v",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		252,
+		0
+	],
+	"camera_position": [
+		359.5,
+		127.5
+	],
+	"sing_duration": 3.636,
+	"scale": 0.85,
+	"vocals_file": ""
+}

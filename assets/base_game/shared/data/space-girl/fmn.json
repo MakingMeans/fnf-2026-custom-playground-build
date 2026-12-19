@@ -1,0 +1,19 @@
+{
+	"stageZoom": 0.6,
+	"introSteps": 10,
+	"holdFreeze": false,
+	"beatsPerMeasure": 4,
+	"strumRatios": {
+		"player": 0.75,
+		"opponent": 0.25
+	},
+	"background": {
+		"image": "fmn/murder-drones",
+		"x": -1642.0,
+		"y": -1539.0,
+		"scaleX": 0.952348,
+		"scaleY": 0.952351
+	},
+	"bfAngle": -0.303550448163222,
+	"dadAngle": 0.0
+}

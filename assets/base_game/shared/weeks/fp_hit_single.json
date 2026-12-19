@@ -1,0 +1,44 @@
+{
+	"songs": [
+		[
+			"Ursed",
+			"hit-single-ursed",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"Let There Be Light",
+			"hit-single-megamanlight",
+			[
+				255,
+				0,
+				0
+			]
+		],
+		[
+			"Silly Billy",
+			"hit-single-billy",
+			[
+				49,
+				176,
+				209
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Hit Single",
+	"weekBefore": "",
+	"weekName": "Hit Single",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

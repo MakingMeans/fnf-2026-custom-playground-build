@@ -1,0 +1,139 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF idle dance instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-49.0,
+				58.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE RIGHT instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-34.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE LEFT instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				29.0,
+				-3.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-23.0,
+				-32.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "U-Miss instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-56.0,
+				113.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "R-Miss instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				15.0,
+				23.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "L-Miss instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-26.0,
+				25.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "D-Miss instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-34.0,
+				-24.0
+			]
+		},
+		{
+			"anim": "attack",
+			"name": "0BF attack instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1091.0,
+				-10.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bfSans2",
+	"scale": 1.0,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		616.3,
+		375.1
+	],
+	"camera_position": [
+		720.0,
+		-50.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		1551.0,
+		400.0
+	]
+}

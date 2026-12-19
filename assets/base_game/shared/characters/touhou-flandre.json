@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-66.77,
+				-125.73
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": false,
+			"name": "Flan idle"
+		},
+		{
+			"offsets": [
+				-76.77,
+				-125.73
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "Flan left note"
+		},
+		{
+			"offsets": [
+				-106.77,
+				-105.73
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "Flan Right note"
+		},
+		{
+			"offsets": [
+				-102.77,
+				-54.73
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "Flan up note"
+		},
+		{
+			"offsets": [
+				-86.77,
+				-245.73
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "Flan down"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/touhou-funkin/touhou-flandre",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "touhou-flandre",
+	"flip_x": false,
+	"healthbar_colors": [
+		243,
+		178,
+		189
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 1.538462,
+	"vocals_file": ""
+}

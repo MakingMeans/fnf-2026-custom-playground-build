@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sayori.png">
+	<SubTexture name="Sayori BG0000" x="7" y="7" width="206" height="487"/>
+	<SubTexture name="Sayori BG0001" x="7" y="7" width="206" height="487"/>
+	<SubTexture name="Sayori BG0002" x="220" y="7" width="206" height="487"/>
+	<SubTexture name="Sayori BG0003" x="220" y="7" width="206" height="487"/>
+	<SubTexture name="Sayori BG0004" x="433" y="7" width="205" height="487"/>
+	<SubTexture name="Sayori BG0005" x="433" y="7" width="205" height="487"/>
+	<SubTexture name="Sayori BG0006" x="645" y="7" width="206" height="487"/>
+	<SubTexture name="Sayori BG0007" x="645" y="7" width="206" height="487"/>
+	<SubTexture name="Sayori BG0008" x="858" y="7" width="206" height="487"/>
+	<SubTexture name="Sayori BG0009" x="858" y="7" width="206" height="487"/>
+	<SubTexture name="Sayori BG0010" x="858" y="7" width="206" height="487"/>
+	<SubTexture name="Sayori BG0011" x="858" y="7" width="206" height="487"/>
+</TextureAtlas>

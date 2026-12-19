@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="entity-niku.png">
+	<SubTexture name="NikusaUp0000" x="0" y="0" width="725" height="1348" frameX="0" frameY="0" frameWidth="760" frameHeight="1348" pivotX="182.15" pivotY="161.5"/>
+	<SubTexture name="NikusaUp0001" x="0" y="0" width="725" height="1348" frameX="0" frameY="0" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0002" x="1563" y="0" width="737" height="1327" frameX="-3" frameY="-19" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0003" x="1563" y="0" width="737" height="1327" frameX="-3" frameY="-19" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0004" x="6115" y="0" width="745" height="1319" frameX="-6" frameY="-26" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0005" x="6115" y="0" width="745" height="1319" frameX="-6" frameY="-26" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0006" x="3061" y="1350" width="750" height="1314" frameX="-7" frameY="-30" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0007" x="3061" y="1350" width="750" height="1314" frameX="-7" frameY="-30" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0008" x="4649" y="1350" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0009" x="4649" y="1350" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0010" x="5404" y="1350" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0011" x="6159" y="1350" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0012" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0013" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0014" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0015" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0016" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0017" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0018" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0019" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0020" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0021" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0022" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0023" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0024" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0025" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0026" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0027" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0028" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="NikusaUp0029" x="0" y="2670" width="753" height="1312" frameX="-7" frameY="-32" frameWidth="760" frameHeight="1348"/>
+	<SubTexture name="Nikusa_Down0000" x="5350" y="5287" width="742" height="1281" frameX="-11" frameY="-11" frameWidth="779" frameHeight="1292" pivotX="395.7" pivotY="616.15"/>
+	<SubTexture name="Nikusa_Down0001" x="5350" y="5287" width="742" height="1281" frameX="-11" frameY="-11" frameWidth="779" frameHeight="1292"/>
+	<SubTexture name="Nikusa_Down0002" x="3820" y="5287" width="754" height="1292" frameX="-6" frameY="0" frameWidth="779" frameHeight="1292"/>
+	<SubTexture name="Nikusa_Down0003" x="3820" y="5287" width="754" height="1292" frameX="-6" frameY="0" frameWidth="779" frameHeight="1292"/>
+	<SubTexture name="Nikusa_Down0004" x="4576" y="5287" width="772" height="1290" frameX="-1" frameY="-2" frameWidth="779" frameHeight="1292"/>
+	<SubTexture name="Nikusa_Down0005" x="4576" y="5287" width="772" height="1290" frameX="-1" frameY="-2" frameWidth="779" frameHeight="1292"/>
+	<SubTexture name="Nikusa_Down0006" x="3041" y="5287" width="777" height="1292" frameX="0" frameY="0" frameWidth="779" frameHeight="1292"/>
+	<SubTexture name="Nikusa_Down0007" x="3041" y="5287" width="777" height="1292" frameX="0" frameY="0" frameWidth="779" frameHeight="1292"/>
+	<SubTexture name="Nikusa_Down0008" x="698" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0009" x="698" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0010" x="1479" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0011" x="1479" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0012" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0013" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0014" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0015" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0016" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0017" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0018" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0019" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0020" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0021" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0022" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0023" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0024" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0025" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0026" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0027" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0028" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Down0029" x="2260" y="5287" width="779" height="1292"/>
+	<SubTexture name="Nikusa_Idle0000" x="3146" y="3984" width="768" height="1299" frameX="0" frameY="-21" frameWidth="803" frameHeight="1320" pivotX="394.4" pivotY="641.3"/>
+	<SubTexture name="Nikusa_Idle0001" x="4710" y="2670" width="768" height="1302" frameX="0" frameY="-18" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0002" x="2376" y="3984" width="768" height="1300" frameX="0" frameY="-20" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0003" x="824" y="3984" width="774" height="1300" frameX="0" frameY="-20" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0004" x="1600" y="3984" width="774" height="1300" frameX="0" frameY="-20" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0005" x="2317" y="2670" width="776" height="1304" frameX="-1" frameY="-16" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0006" x="2317" y="2670" width="776" height="1304" frameX="-1" frameY="-16" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0007" x="2295" y="1350" width="764" height="1315" frameX="-9" frameY="-5" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0008" x="0" y="1350" width="755" height="1318" frameX="-15" frameY="-2" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0009" x="0" y="1350" width="755" height="1318" frameX="-15" frameY="-2" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0010" x="757" y="1350" width="754" height="1318" frameX="-19" frameY="-2" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0011" x="757" y="1350" width="754" height="1318" frameX="-19" frameY="-2" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0012" x="5356" y="0" width="757" height="1319" frameX="-18" frameY="-1" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0013" x="5356" y="0" width="757" height="1319" frameX="-18" frameY="-1" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0014" x="5356" y="0" width="757" height="1319" frameX="-18" frameY="-1" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0015" x="3095" y="2670" width="778" height="1303" frameX="-13" frameY="-17" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0016" x="1537" y="2670" width="778" height="1305" frameX="-13" frameY="-15" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0017" x="1537" y="2670" width="778" height="1305" frameX="-13" frameY="-15" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0018" x="755" y="2670" width="780" height="1308" frameX="-16" frameY="-12" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0019" x="755" y="2670" width="780" height="1308" frameX="-16" frameY="-12" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0020" x="1513" y="1350" width="780" height="1315" frameX="-22" frameY="-5" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0021" x="1513" y="1350" width="780" height="1315" frameX="-22" frameY="-5" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0022" x="2302" y="0" width="770" height="1320" frameX="-24" frameY="0" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0023" x="3835" y="0" width="755" height="1320" frameX="-20" frameY="0" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0024" x="3835" y="0" width="755" height="1320" frameX="-20" frameY="0" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0025" x="3074" y="0" width="759" height="1320" frameX="-18" frameY="0" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0026" x="3074" y="0" width="759" height="1320" frameX="-18" frameY="0" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0027" x="4592" y="0" width="762" height="1319" frameX="-17" frameY="-1" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0028" x="4592" y="0" width="762" height="1319" frameX="-17" frameY="-1" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Idle0029" x="4592" y="0" width="762" height="1319" frameX="-17" frameY="-1" frameWidth="803" frameHeight="1320"/>
+	<SubTexture name="Nikusa_Left0000" x="0" y="5287" width="696" height="1294" frameX="0" frameY="-5" frameWidth="729" frameHeight="1299" pivotX="408.35" pivotY="612.95"/>
+	<SubTexture name="Nikusa_Left0001" x="0" y="5287" width="696" height="1294" frameX="0" frameY="-5" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0002" x="6095" y="3984" width="716" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0003" x="6095" y="3984" width="716" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0004" x="3916" y="3984" width="725" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0005" x="3916" y="3984" width="725" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0006" x="4643" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0007" x="4643" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0008" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0009" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0010" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0011" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0012" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0013" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0014" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0015" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0016" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0017" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0018" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0019" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0020" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0021" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0022" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0023" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0024" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0025" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0026" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0027" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0028" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Left0029" x="5369" y="3984" width="724" height="1299" frameX="-4" frameY="0" frameWidth="729" frameHeight="1299"/>
+	<SubTexture name="Nikusa_Right0000" x="727" y="0" width="834" height="1335" pivotX="396.1" pivotY="637.35"/>
+	<SubTexture name="Nikusa_Right0001" x="727" y="0" width="834" height="1335"/>
+	<SubTexture name="Nikusa_Right0002" x="3813" y="1350" width="834" height="1313" frameX="0" frameY="-13" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0003" x="3813" y="1350" width="834" height="1313" frameX="0" frameY="-13" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0004" x="3875" y="2670" width="833" height="1302" frameX="0" frameY="-10" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0005" x="3875" y="2670" width="833" height="1302" frameX="0" frameY="-10" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0006" x="5480" y="2670" width="826" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0007" x="5480" y="2670" width="826" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0008" x="6308" y="2670" width="824" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0009" x="6308" y="2670" width="824" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0010" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0011" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0012" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0013" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0014" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0015" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0016" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0017" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0018" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0019" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0020" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0021" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0022" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0023" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0024" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0025" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0026" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0027" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0028" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+	<SubTexture name="Nikusa_Right0029" x="0" y="3984" width="822" height="1301" frameX="0" frameY="-11" frameWidth="834" frameHeight="1335"/>
+</TextureAtlas>

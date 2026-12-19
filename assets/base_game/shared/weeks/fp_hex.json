@@ -1,0 +1,35 @@
+{
+	"songs": [
+		[
+			"Glitcher",
+			"hex-wire",
+			[
+				239,
+				58,
+				45
+			]
+		],
+		[
+			"Glitcher 2026 Ver.",
+			"hex-wire",
+			[
+				239,
+				58,
+				45
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "VS Hex",
+	"weekBefore": "",
+	"weekName": "VS Hex",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

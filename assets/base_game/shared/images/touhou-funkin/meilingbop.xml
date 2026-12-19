@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="meilingbop.png">
+	<SubTexture name="meilingbop0000" x="677" y="0" width="169" height="370" frameX="-43" frameY="-40" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0001" x="677" y="0" width="169" height="370" frameX="-43" frameY="-40" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0002" x="508" y="0" width="169" height="385" frameX="-43" frameY="-26" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0003" x="508" y="0" width="169" height="385" frameX="-43" frameY="-26" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0004" x="339" y="0" width="168" height="389" frameX="-43" frameY="-22" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0005" x="339" y="0" width="168" height="389" frameX="-43" frameY="-22" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0006" x="169" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0007" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0008" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0009" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0010" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0011" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0012" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0013" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0014" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0015" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0016" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0017" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+	<SubTexture name="meilingbop0018" x="0" y="0" width="169" height="391" frameX="-43" frameY="-20" frameWidth="232" frameHeight="423"/>
+</TextureAtlas>

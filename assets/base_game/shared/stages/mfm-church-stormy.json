@@ -1,0 +1,499 @@
+{
+	"directory": "",
+	"defaultZoom": 0.7,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": false,
+	"boyfriend": [
+		300,
+		100
+	],
+	"opponent": [
+		-500,
+		140
+	],
+	"girlfriend": [
+		25,
+		0
+	],
+	"camera_boyfriend": [
+		-100,
+		-100
+	],
+	"camera_opponent": [
+		150,
+		-50
+	],
+	"camera_girlfriend": [
+		0,
+		75
+	],
+	"camera_speed": 1,
+	"vslice": {
+		"props": [
+			{
+				"name": "rainySky",
+				"x": -2700,
+				"y": -1800,
+				"zIndex": 10,
+				"scroll": [
+					0.4,
+					0.4
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-stormy/stormySky"
+			},
+			{
+				"name": "moon",
+				"x": -105,
+				"y": -1800,
+				"zIndex": 20,
+				"scroll": [
+					0.5,
+					0.5
+				],
+				"alpha": 0.5,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-stormy/zavodillaMoon"
+			},
+			{
+				"name": "moonglow",
+				"x": -105,
+				"y": -1800,
+				"zIndex": 20,
+				"scroll": [
+					0.5,
+					0.5
+				],
+				"alpha": 0.5,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-stormy/zavodillaMoonGlow"
+			},
+			{
+				"name": "clouds1",
+				"x": -2700,
+				"y": -1800,
+				"zIndex": 20,
+				"scroll": [
+					0.4,
+					0.4
+				],
+				"alpha": 0.5,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-stormy/clouds1"
+			},
+			{
+				"name": "clouds2",
+				"x": -2700,
+				"y": -1800,
+				"zIndex": 30,
+				"scroll": [
+					0.4,
+					0.4
+				],
+				"alpha": 0.5,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-stormy/clouds2"
+			},
+			{
+				"name": "backgroundFoliage1",
+				"x": -1450,
+				"y": -300,
+				"zIndex": 40,
+				"scroll": [
+					0.82,
+					0.82
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-stormy/backgroundFoliage"
+			},
+			{
+				"name": "backgroundFoliage2",
+				"x": 500,
+				"y": -300,
+				"zIndex": 50,
+				"scroll": [
+					0.82,
+					0.82
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-stormy/backgroundFoliage"
+			},
+			{
+				"name": "foliageLeft",
+				"x": -1700,
+				"y": -380,
+				"zIndex": 82,
+				"scroll": [
+					0.94,
+					0.94
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "mini bush stormy instance 1",
+						"fps": 48,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "mfm/church-stormy/foliageLeft"
+			},
+			{
+				"name": "foliageLeftALT",
+				"x": 250,
+				"y": -380,
+				"zIndex": 81,
+				"scroll": [
+					0.94,
+					0.94
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "mini bush stormy instance 1",
+						"fps": 48,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "mfm/church-stormy/foliageLeft"
+			},
+			{
+				"name": "stormyGradient",
+				"x": -2800,
+				"y": -1700,
+				"zIndex": 69,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": true,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					2.2,
+					2.2
+				],
+				"image": "mfm/church-stormy/stormyGradient"
+			},
+			{
+				"name": "cathedralInterior",
+				"x": -510,
+				"y": -340,
+				"zIndex": 70,
+				"scroll": [
+					0.84,
+					0.84
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					0.9,
+					0.9
+				],
+				"image": "mfm/church-stormy/cathedralInterior"
+			},
+			{
+				"name": "churchCathedral",
+				"x": -600,
+				"y": -1825,
+				"zIndex": 80,
+				"scroll": [
+					0.9,
+					0.9
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					0.9,
+					0.9
+				],
+				"image": "mfm/church-stormy/churchCathedral"
+			},
+			{
+				"name": "pathofPearl",
+				"x": -2740,
+				"y": -180,
+				"zIndex": 90,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-stormy/pathofPearl"
+			},
+			{
+				"name": "rightFoliage",
+				"x": 510,
+				"y": -553,
+				"zIndex": 201,
+				"scroll": [
+					1.02,
+					1.02
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					0.88,
+					0.88
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "large foliage stormy instance 1",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "mfm/church-stormy/rightFoliage"
+			},
+			{
+				"name": "sakuraTree",
+				"x": -2000,
+				"y": -1550,
+				"zIndex": 200,
+				"scroll": [
+					1.1,
+					1.1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					0.88,
+					0.88
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "sakuraTree stormty instance 1",
+						"fps": 48,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "mfm/church-stormy/sakuraTree"
+			},
+			{
+				"name": "holyCross1",
+				"x": 700,
+				"y": -650,
+				"zIndex": 500,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-stormy/holyCross"
+			},
+			{
+				"name": "holyCross2",
+				"x": -1200,
+				"y": -650,
+				"zIndex": 500,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": true,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "mfm/church-stormy/holyCross"
+			},
+			{
+				"name": "zavodillaGradient",
+				"x": -2800,
+				"y": -3200,
+				"zIndex": 1200,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 0.5,
+				"flipX": true,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1.2,
+					2.2
+				],
+				"image": "mfm/church-stormy/zavodillaGradient"
+			}
+		],
+		"overlays": [],
+		"zIndex": {
+			"bf": 101,
+			"dad": 102,
+			"gf": 100
+		},
+		"scroll": {}
+	}
+}

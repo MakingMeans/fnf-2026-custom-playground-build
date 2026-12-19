@@ -1,0 +1,134 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				7,
+				-164
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "finn idle"
+		},
+		{
+			"offsets": [
+				-57,
+				-151
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "finn left"
+		},
+		{
+			"offsets": [
+				-239,
+				-288
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "finn down"
+		},
+		{
+			"offsets": [
+				-162,
+				-10
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "finn up"
+		},
+		{
+			"offsets": [
+				-182,
+				-157
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "finn right"
+		},
+		{
+			"offsets": [
+				-57,
+				-151
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-alt",
+			"indices": [],
+			"name": "finn left"
+		},
+		{
+			"offsets": [
+				-239,
+				-288
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-alt",
+			"indices": [],
+			"name": "finn down"
+		},
+		{
+			"offsets": [
+				-162,
+				-10
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-alt",
+			"indices": [],
+			"name": "finn up"
+		},
+		{
+			"offsets": [
+				-182,
+				-157
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-alt",
+			"indices": [],
+			"name": "finn right"
+		},
+		{
+			"offsets": [
+				-242,
+				-36
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "attack",
+			"indices": [],
+			"name": "finn atack"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pibby/pibby-badfinn",
+	"position": [
+		120,
+		140
+	],
+	"healthicon": "pibby-finnbad",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		160,
+		255
+	],
+	"camera_position": [
+		-70,
+		-20
+	],
+	"sing_duration": 6.09999999999999,
+	"scale": 2,
+	"vocals_file": ""
+}

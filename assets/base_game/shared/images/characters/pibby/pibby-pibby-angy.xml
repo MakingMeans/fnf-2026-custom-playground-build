@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="pibby-pibby-angy.png">
+	<SubTexture name="Cmon0000" x="1207" y="373" width="117" height="138" frameX="-99" frameY="-57" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0001" x="1207" y="373" width="117" height="138" frameX="-99" frameY="-57" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0002" x="851" y="373" width="117" height="141" frameX="-98" frameY="-54" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0003" x="970" y="373" width="117" height="141" frameX="-98" frameY="-54" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0004" x="370" y="657" width="117" height="127" frameX="-64" frameY="-67" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0005" x="370" y="657" width="117" height="127" frameX="-64" frameY="-67" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0006" x="2040" y="522" width="120" height="128" frameX="-53" frameY="-67" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0007" x="0" y="657" width="120" height="128" frameX="-53" frameY="-67" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0008" x="990" y="657" width="128" height="125" frameX="-42" frameY="-71" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0009" x="990" y="657" width="128" height="125" frameX="-42" frameY="-71" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0010" x="859" y="657" width="129" height="125" frameX="-44" frameY="-72" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0011" x="859" y="657" width="129" height="125" frameX="-44" frameY="-72" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0012" x="241" y="657" width="127" height="127" frameX="-47" frameY="-68" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0013" x="241" y="657" width="127" height="127" frameX="-47" frameY="-68" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0014" x="812" y="522" width="126" height="130" frameX="-54" frameY="-65" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0015" x="812" y="522" width="126" height="130" frameX="-54" frameY="-65" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0016" x="563" y="522" width="125" height="131" frameX="-59" frameY="-64" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0017" x="563" y="522" width="125" height="131" frameX="-59" frameY="-64" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0018" x="690" y="522" width="120" height="131" frameX="-65" frameY="-64" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0019" x="690" y="522" width="120" height="131" frameX="-65" frameY="-64" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0020" x="940" y="522" width="117" height="130" frameX="-69" frameY="-65" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0021" x="940" y="522" width="117" height="130" frameX="-69" frameY="-65" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0022" x="1600" y="522" width="116" height="129" frameX="-73" frameY="-66" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0023" x="1600" y="522" width="116" height="129" frameX="-73" frameY="-66" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0024" x="1089" y="373" width="116" height="139" frameX="-81" frameY="-56" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0025" x="2010" y="0" width="116" height="156" frameX="-93" frameY="-39" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0026" x="2128" y="0" width="116" height="156" frameX="-93" frameY="-39" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0027" x="242" y="0" width="120" height="160" frameX="-97" frameY="-35" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0028" x="364" y="0" width="119" height="160" frameX="-97" frameY="-35" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0029" x="485" y="0" width="127" height="159" frameX="-98" frameY="-36" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0030" x="614" y="0" width="127" height="159" frameX="-98" frameY="-36" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0031" x="743" y="0" width="129" height="157" frameX="-97" frameY="-38" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0032" x="874" y="0" width="128" height="157" frameX="-97" frameY="-38" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0033" x="1004" y="0" width="128" height="157" frameX="-94" frameY="-38" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0034" x="1134" y="0" width="128" height="157" frameX="-94" frameY="-38" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0035" x="1264" y="0" width="124" height="157" frameX="-94" frameY="-38" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0036" x="1390" y="0" width="124" height="157" frameX="-94" frameY="-38" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0037" x="1516" y="0" width="122" height="157" frameX="-93" frameY="-38" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0038" x="1640" y="0" width="122" height="157" frameX="-93" frameY="-38" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0039" x="1764" y="0" width="121" height="156" frameX="-93" frameY="-39" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0040" x="1887" y="0" width="121" height="156" frameX="-93" frameY="-39" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0041" x="0" y="216" width="121" height="155" frameX="-92" frameY="-40" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0042" x="123" y="216" width="121" height="155" frameX="-92" frameY="-40" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0043" x="246" y="216" width="120" height="155" frameX="-92" frameY="-40" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0044" x="368" y="216" width="120" height="155" frameX="-92" frameY="-40" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0045" x="490" y="216" width="120" height="155" frameX="-92" frameY="-40" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0046" x="612" y="216" width="120" height="155" frameX="-92" frameY="-40" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0047" x="734" y="216" width="120" height="155" frameX="-92" frameY="-40" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0048" x="856" y="216" width="120" height="155" frameX="-92" frameY="-40" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0049" x="1802" y="216" width="115" height="152" frameX="-97" frameY="-43" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0050" x="1919" y="216" width="115" height="152" frameX="-97" frameY="-43" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0051" x="2036" y="216" width="115" height="151" frameX="-91" frameY="-43" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Cmon0052" x="1683" y="373" width="112" height="137" frameX="-74" frameY="-57" frameWidth="267" frameHeight="241"/>
+	<SubTexture name="Down Alt0000" x="1321" y="657" width="201" height="111" frameX="-5" frameY="-66" frameWidth="276" frameHeight="201"/>
+	<SubTexture name="Down Alt0001" x="1321" y="657" width="201" height="111" frameX="-5" frameY="-66" frameWidth="276" frameHeight="201"/>
+	<SubTexture name="Down Alt0002" x="1945" y="657" width="205" height="110" frameX="-2" frameY="-68" frameWidth="276" frameHeight="201"/>
+	<SubTexture name="Down Alt0003" x="1945" y="657" width="205" height="110" frameX="-2" frameY="-68" frameWidth="276" frameHeight="201"/>
+	<SubTexture name="Down Alt0004" x="1524" y="657" width="209" height="110" frameX="-1" frameY="-67" frameWidth="276" frameHeight="201"/>
+	<SubTexture name="Down Alt0005" x="1735" y="657" width="208" height="110" frameX="-1" frameY="-67" frameWidth="276" frameHeight="201"/>
+	<SubTexture name="Idle0000" x="1059" y="522" width="117" height="130" frameX="-2" frameY="-8" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0001" x="1178" y="522" width="117" height="130" frameX="-2" frameY="-8" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0002" x="122" y="657" width="117" height="128" frameX="0" frameY="-10" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0003" x="122" y="657" width="117" height="128" frameX="0" frameY="-10" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0004" x="1297" y="522" width="117" height="130" frameX="0" frameY="-8" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0005" x="1297" y="522" width="117" height="130" frameX="0" frameY="-8" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0006" x="2102" y="373" width="117" height="134" frameX="-1" frameY="-4" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0007" x="2102" y="373" width="117" height="134" frameX="-1" frameY="-4" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0008" x="1797" y="373" width="117" height="136" frameX="-2" frameY="-1" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0009" x="1797" y="373" width="117" height="136" frameX="-2" frameY="-1" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0010" x="1326" y="373" width="117" height="137" frameX="-2" frameY="0" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0011" x="1445" y="373" width="117" height="137" frameX="-2" frameY="0" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0012" x="1564" y="373" width="117" height="137" frameX="-2" frameY="0" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle0013" x="1564" y="373" width="117" height="137" frameX="-2" frameY="0" frameWidth="119" frameHeight="138"/>
+	<SubTexture name="Idle alt0000" x="731" y="373" width="118" height="144" frameX="-5" frameY="-3" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0001" x="731" y="373" width="118" height="144" frameX="-5" frameY="-3" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0002" x="608" y="373" width="121" height="145" frameX="-2" frameY="-2" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0003" x="608" y="373" width="121" height="145" frameX="-2" frameY="-2" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0004" x="237" y="373" width="124" height="146" frameX="0" frameY="-1" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0005" x="237" y="373" width="124" height="146" frameX="0" frameY="-1" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0006" x="363" y="373" width="123" height="146" frameX="-2" frameY="-1" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0007" x="363" y="373" width="123" height="146" frameX="-2" frameY="-1" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0008" x="488" y="373" width="118" height="146" frameX="-7" frameY="-1" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0009" x="488" y="373" width="118" height="146" frameX="-7" frameY="-1" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0010" x="0" y="373" width="117" height="147" frameX="-9" frameY="0" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0011" x="0" y="373" width="117" height="147" frameX="-9" frameY="0" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0012" x="119" y="373" width="116" height="147" frameX="-9" frameY="0" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Idle alt0013" x="119" y="373" width="116" height="147" frameX="-9" frameY="0" frameWidth="125" frameHeight="147"/>
+	<SubTexture name="Left Alt0000" x="1416" y="522" width="182" height="129" frameX="-2" frameY="-33" frameWidth="274" frameHeight="192"/>
+	<SubTexture name="Left Alt0001" x="1416" y="522" width="182" height="129" frameX="-1" frameY="-33" frameWidth="274" frameHeight="192"/>
+	<SubTexture name="Left Alt0002" x="1718" y="522" width="184" height="128" frameX="-1" frameY="-34" frameWidth="274" frameHeight="192"/>
+	<SubTexture name="Left Alt0003" x="1718" y="522" width="184" height="128" frameX="-1" frameY="-34" frameWidth="274" frameHeight="192"/>
+	<SubTexture name="Left Alt0004" x="489" y="657" width="183" height="126" frameX="-1" frameY="-36" frameWidth="274" frameHeight="192"/>
+	<SubTexture name="Left Alt0005" x="674" y="657" width="183" height="126" frameX="-1" frameY="-36" frameWidth="274" frameHeight="192"/>
+	<SubTexture name="MissD0000" x="1904" y="522" width="134" height="128" frameX="-50" frameY="0" frameWidth="199" frameHeight="131"/>
+	<SubTexture name="MissL0000" x="1120" y="657" width="199" height="124" frameX="-6" frameY="-82" frameWidth="270" frameHeight="235"/>
+	<SubTexture name="MissR0000" x="123" y="0" width="117" height="181" frameX="-18" frameY="-33" frameWidth="216" frameHeight="263"/>
+	<SubTexture name="MissU0000" x="0" y="0" width="121" height="214" frameX="-27" frameY="-17" frameWidth="179" frameHeight="282"/>
+	<SubTexture name="Right Alt0000" x="1916" y="373" width="184" height="134" frameX="-1" frameY="-4" frameWidth="195" frameHeight="140"/>
+	<SubTexture name="Right Alt0001" x="1916" y="373" width="184" height="134" frameX="-1" frameY="-4" frameWidth="195" frameHeight="140"/>
+	<SubTexture name="Right Alt0002" x="0" y="522" width="187" height="133" frameX="0" frameY="-5" frameWidth="195" frameHeight="140"/>
+	<SubTexture name="Right Alt0003" x="0" y="522" width="187" height="133" frameX="0" frameY="-5" frameWidth="195" frameHeight="140"/>
+	<SubTexture name="Right Alt0004" x="189" y="522" width="185" height="132" frameX="-2" frameY="-6" frameWidth="195" frameHeight="140"/>
+	<SubTexture name="Right Alt0005" x="376" y="522" width="185" height="132" frameX="-2" frameY="-6" frameWidth="195" frameHeight="140"/>
+	<SubTexture name="Up Alt0000" x="1599" y="216" width="201" height="153" frameX="-5" frameY="-5" frameWidth="212" frameHeight="159"/>
+	<SubTexture name="Up Alt0001" x="1599" y="216" width="201" height="153" frameX="-5" frameY="-5" frameWidth="212" frameHeight="159"/>
+	<SubTexture name="Up Alt0002" x="978" y="216" width="203" height="154" frameX="-2" frameY="-3" frameWidth="212" frameHeight="159"/>
+	<SubTexture name="Up Alt0003" x="978" y="216" width="203" height="154" frameX="-2" frameY="-3" frameWidth="212" frameHeight="159"/>
+	<SubTexture name="Up Alt0004" x="1183" y="216" width="206" height="153" frameX="0" frameY="-5" frameWidth="212" frameHeight="159"/>
+	<SubTexture name="Up Alt0005" x="1391" y="216" width="206" height="153" frameX="0" frameY="-5" frameWidth="212" frameHeight="159"/>
+</TextureAtlas>

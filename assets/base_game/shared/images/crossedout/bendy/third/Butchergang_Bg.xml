@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Butchergang_Bg.png">
+	<SubTexture name="Symbol 1 instance 10000" x="0" y="1180" width="1221" height="550" frameX="-2" frameY="-30" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10001" x="0" y="1180" width="1221" height="550" frameX="-2" frameY="-30" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10002" x="0" y="0" width="1181" height="594" frameX="-22" frameY="-2" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10003" x="0" y="0" width="1181" height="594" frameX="-22" frameY="-2" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10004" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10005" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10006" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10007" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10008" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10009" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10010" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10011" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10012" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10013" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+	<SubTexture name="Symbol 1 instance 10014" x="0" y="596" width="1193" height="582" frameX="-16" frameY="-10" frameWidth="1229" frameHeight="601"/>
+</TextureAtlas>

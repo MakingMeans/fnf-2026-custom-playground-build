@@ -1,0 +1,65 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "look loop",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-69.25,
+				-114.89
+			]
+		},
+		{
+			"anim": "look",
+			"name": "look",
+			"fps": 10,
+			"loop": false,
+			"indices": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18
+			],
+			"offsets": [
+				-18.25,
+				-84.89
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/temiroasibienvoid",
+	"position": [
+		-1550.0,
+		550.0
+	],
+	"healthicon": "bikini-bnwdbts",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		255,
+		255
+	],
+	"camera_position": [
+		-923.5,
+		722.0
+	],
+	"sing_duration": 5.545,
+	"scale": 2.222222,
+	"vocals_file": ""
+}

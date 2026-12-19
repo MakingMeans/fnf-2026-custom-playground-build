@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="arrowFlicker.png">
+	<SubTexture name="flicker0000" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0001" x="155" y="0" width="1" height="1" frameX="-76" frameY="-199" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0002" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0003" x="155" y="0" width="1" height="1" frameX="-76" frameY="-199" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0004" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0005" x="155" y="0" width="1" height="1" frameX="-76" frameY="-199" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0006" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0007" x="155" y="0" width="1" height="1" frameX="-76" frameY="-199" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0008" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0009" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0010" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0011" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0012" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0013" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0014" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0015" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0016" x="0" y="0" width="153" height="395" frameX="0" frameY="-5" frameWidth="153" frameHeight="400"/>
+	<SubTexture name="flicker0017" x="155" y="0" width="1" height="1" frameX="-76" frameY="-199" frameWidth="153" frameHeight="400"/>
+</TextureAtlas>

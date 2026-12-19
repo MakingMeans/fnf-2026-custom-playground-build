@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-171.62,
+				-139.44
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-112.71,
+				-199.33
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-2.33,
+				-101.32
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-178.55,
+				-116.67
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-59.25,
+				18.96
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/you-are/you-are_papyruscorrupted",
+	"position": [
+		-630.0,
+		150.0
+	],
+	"healthicon": "kinemorto-papyrus",
+	"flip_x": false,
+	"healthbar_colors": [
+		171,
+		51,
+		73
+	],
+	"camera_position": [
+		71.5,
+		441.5
+	],
+	"sing_duration": 5.545,
+	"scale": 0.769231,
+	"vocals_file": ""
+}

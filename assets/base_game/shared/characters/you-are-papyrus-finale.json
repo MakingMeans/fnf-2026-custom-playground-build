@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "PAPSidle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-606.8,
+				-579.31
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "PAPSdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-607.25,
+				-498.31
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "PAPSleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-519.5,
+				-589.66
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "PAPSright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-665.3,
+				-582.01
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "PAPSup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-631.1,
+				-337.21
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/you-are/you-are_papyrusfinale",
+	"position": [
+		-180.0,
+		-390.0
+	],
+	"healthicon": "broken-reality-phantom-paps",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"camera_position": [
+		566.0,
+		564.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

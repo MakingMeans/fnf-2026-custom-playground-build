@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "bonetravaganza_undyne idle0",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "bonetravaganza_undyne down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.0,
+				1.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "bonetravaganza_undyne left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2.0,
+				3.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "bonetravaganza_undyne right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				56.0,
+				5.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "bonetravaganza_undyne up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				2.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/bonetravaganza/bonetravaganza_bonetravaganza_undyne",
+	"position": [
+		710.0,
+		-1050.0
+	],
+	"healthicon": "bonetravaganza-paps",
+	"flip_x": false,
+	"healthbar_colors": [
+		208,
+		96,
+		47
+	],
+	"camera_position": [
+		1680.0,
+		50.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

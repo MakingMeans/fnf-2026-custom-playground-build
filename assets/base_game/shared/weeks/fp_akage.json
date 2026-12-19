@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Akage Reimagined",
+			"akage-teto",
+			[
+				193,
+				94,
+				108
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Akage Reimagined",
+	"weekBefore": "",
+	"weekName": "Akage Reimagined",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

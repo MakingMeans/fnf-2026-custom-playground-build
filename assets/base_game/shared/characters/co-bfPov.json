@@ -1,0 +1,139 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF idle dance instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-44.5,
+				-56.33
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				6.5,
+				-69.33
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE RIGHT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-28.5,
+				-58.33
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE LEFT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-39.5,
+				-4.33
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-54.5,
+				-47.33
+			]
+		},
+		{
+			"anim": "dodge",
+			"name": "boyfriend dodge instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-52.5,
+				-65.33
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "BF NOTE UP MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-14.5,
+				-74.33
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "BF NOTE RIGHT MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-12.5,
+				-74.33
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "BF NOTE LEFT MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-20.5,
+				-47.33
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "BF NOTE DOWN MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				9.5,
+				-76.33
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bfPov",
+	"scale": 1.333333,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		380.0,
+		592.0
+	],
+	"camera_position": [
+		-150.0,
+		-150.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		356.0,
+		450.0
+	]
+}

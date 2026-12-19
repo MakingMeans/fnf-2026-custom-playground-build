@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="miku-ghost.png">
+	<SubTexture name="Símbolo 10000" x="0" y="2269" width="390" height="572" frameX="-205" frameY="-116" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10001" x="0" y="2269" width="390" height="572" frameX="-205" frameY="-116" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10002" x="2243" y="1544" width="435" height="632" frameX="-175" frameY="-71" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10003" x="2243" y="1544" width="435" height="632" frameX="-175" frameY="-71" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10004" x="597" y="790" width="507" height="748" frameX="-133" frameY="-44" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10005" x="597" y="790" width="507" height="748" frameX="-133" frameY="-44" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10006" x="1688" y="1544" width="553" height="692" frameX="-109" frameY="-39" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10007" x="1688" y="1544" width="553" height="692" frameX="-109" frameY="-39" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10008" x="1077" y="1544" width="609" height="703" frameX="-72" frameY="-29" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10009" x="1077" y="1544" width="609" height="703" frameX="-72" frameY="-29" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10010" x="479" y="1544" width="596" height="706" frameX="-74" frameY="-24" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10011" x="479" y="1544" width="596" height="706" frameX="-74" frameY="-24" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10012" x="1697" y="790" width="590" height="739" frameX="-79" frameY="-9" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10013" x="1697" y="790" width="590" height="739" frameX="-79" frameY="-9" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10014" x="1106" y="790" width="589" height="743" frameX="-72" frameY="-6" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10015" x="1106" y="790" width="589" height="743" frameX="-72" frameY="-6" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10016" x="0" y="790" width="595" height="752" frameX="-71" frameY="-5" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10017" x="0" y="790" width="595" height="752" frameX="-71" frameY="-5" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10018" x="2144" y="0" width="581" height="753" frameX="-77" frameY="0" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10019" x="2144" y="0" width="581" height="753" frameX="-77" frameY="0" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10020" x="545" y="0" width="571" height="777" frameX="-89" frameY="-3" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10021" x="545" y="0" width="571" height="777" frameX="-89" frameY="-3" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10022" x="0" y="0" width="543" height="788" frameX="-102" frameY="0" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10023" x="0" y="0" width="543" height="788" frameX="-102" frameY="0" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10024" x="1620" y="0" width="522" height="774" frameX="-118" frameY="-6" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10025" x="1620" y="0" width="522" height="774" frameX="-118" frameY="-6" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10026" x="1118" y="0" width="500" height="777" frameX="-135" frameY="-10" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10027" x="1118" y="0" width="500" height="777" frameX="-135" frameY="-10" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10028" x="2289" y="790" width="477" height="729" frameX="-133" frameY="-23" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10029" x="2289" y="790" width="477" height="729" frameX="-133" frameY="-23" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10030" x="0" y="1544" width="477" height="723" frameX="-133" frameY="-23" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10031" x="0" y="1544" width="477" height="723" frameX="-133" frameY="-23" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10032" x="1099" y="2269" width="637" height="317" frameX="-71" frameY="-240" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10033" x="1099" y="2269" width="637" height="317" frameX="-71" frameY="-240" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10034" x="1738" y="2269" width="704" height="290" frameX="-36" frameY="-265" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10035" x="1738" y="2269" width="704" height="290" frameX="-36" frameY="-265" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10036" x="392" y="2269" width="705" height="569" frameX="0" frameY="-202" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10037" x="392" y="2269" width="705" height="569" frameX="0" frameY="-202" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10038" x="2444" y="2269" width="1" height="1" frameX="-71" frameY="0" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10039" x="2444" y="2269" width="1" height="1" frameX="-71" frameY="0" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10040" x="2444" y="2269" width="1" height="1" frameX="-71" frameY="0" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10041" x="2444" y="2269" width="1" height="1" frameX="-71" frameY="0" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10042" x="2444" y="2269" width="1" height="1" frameX="-71" frameY="0" frameWidth="740" frameHeight="792"/>
+	<SubTexture name="Símbolo 10043" x="2444" y="2269" width="1" height="1" frameX="-71" frameY="0" frameWidth="740" frameHeight="792"/>
+</TextureAtlas>

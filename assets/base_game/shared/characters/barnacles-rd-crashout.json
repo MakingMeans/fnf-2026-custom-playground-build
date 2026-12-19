@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "rd",
+			"name": "rd",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-70.33,
+				-79.78
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/rainbowcrashout",
+	"position": [
+		-400.0,
+		750.0
+	],
+	"healthicon": "bikini-sans",
+	"flip_x": true,
+	"healthbar_colors": [
+		253,
+		253,
+		253
+	],
+	"camera_position": [
+		-435.0,
+		825.0
+	],
+	"sing_duration": 5.545,
+	"scale": 2.222222,
+	"vocals_file": ""
+}

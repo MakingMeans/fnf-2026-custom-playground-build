@@ -1,0 +1,36 @@
+# ============================================================================
+#  partida.txt  -  edita tu partida del overworld para probar cosas
+#  Se aplica con partida.bat (cierra el juego antes: si esta abierto, al
+#  cerrarse pisaria el cambio). Lo que NO aparezca en las listas queda CERRADO.
+#  No hace copia de seguridad: modifica la partida real (funkin.sol).
+# ============================================================================
+#
+#  mundos = lista de numeros. Cada mundo de la lista queda SUPERADO entero:
+#           todos sus niveles superados (con su salida secreta), asi que los
+#           caminos que abre estan abiertos. Los demas, sin nada superado.
+#             1-14  = W1 ... W14
+#             15    = W1X     16 = W2X     17 = W3X     18 = Lost World
+#           Se puede escribir "1, 2, 5" o rangos "1-6", o "todos" / "ninguno".
+#           Las tuberias del mundo principal (W0, Warp Zone) no tienen lista:
+#           se abren solas con los mundos que hayas puesto (W1 a W14).
+#
+#  interruptores = lista de numeros, en el orden de las cartas:
+#             1 = 8 (amarilla, W1)      2 = 9 (verde, W2)
+#             3 = 10 (roja, W4)         4 = J (azul, W5)
+#             5 = Q (naranja, W8)       6 = K (morada, W9)
+#             7 = A (cafe, W10)         8 = JOKER (negra, Lost World)
+#           Los que pongas: interruptor pulsado y carta en el inventario.
+#           Los que no: sin pulsar y sin la carta (tambien se desequipa).
+#           Un interruptor es un nivel, y esta lista MANDA sobre la de mundos:
+#           si pones un mundo pero no su interruptor, ese nivel queda sin pulsar.
+#
+#  empezar_en = (opcional) donde aparece BF: 0 = W0, 1-18 = ese mundo (en su
+#           nodo inicial, si esta abierto). Vacio = al principio del juego (W1).
+#
+#  Lo que no se toca: EXP, llaves, tienda de Gaster, tutorial, records,
+#  codigos y minijuego.
+# ============================================================================
+
+mundos = 1, 2, 3
+interruptores = 1, 2
+empezar_en =

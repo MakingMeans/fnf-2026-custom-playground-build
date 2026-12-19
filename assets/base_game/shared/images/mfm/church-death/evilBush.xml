@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="evilBush.png">
+	<SubTexture name="bush red0000" x="0" y="0" width="1977" height="1675"/>
+	<SubTexture name="bush red0001" x="0" y="0" width="1977" height="1675"/>
+	<SubTexture name="bush red0002" x="1979" y="0" width="1974" height="1674" frameX="0" frameY="-1" frameWidth="1977" frameHeight="1675"/>
+	<SubTexture name="bush red0003" x="1979" y="0" width="1974" height="1674" frameX="0" frameY="-1" frameWidth="1977" frameHeight="1675"/>
+</TextureAtlas>

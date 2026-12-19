@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "barnacles",
+			"name": "barnacles",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-570.28,
+				-308.13
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/barnacles/barnacles_crashout",
+	"position": [
+		-2250.0,
+		150.0
+	],
+	"healthicon": "bikini-bnwdbts",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		255,
+		255
+	],
+	"camera_position": [
+		-703.5,
+		585.5
+	],
+	"sing_duration": 5.545,
+	"scale": 2.222222,
+	"vocals_file": ""
+}

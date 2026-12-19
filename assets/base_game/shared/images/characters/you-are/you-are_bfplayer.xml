@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="you-are_bfplayer.png">
+	<SubTexture name="BFdown0000" x="1110" y="457" width="336" height="375" frameX="0" frameY="-11" frameWidth="375" frameHeight="353" rotated="true"/>
+	<SubTexture name="BFdown0001" x="1110" y="457" width="336" height="375" frameX="0" frameY="-11" frameWidth="375" frameHeight="353" rotated="true"/>
+	<SubTexture name="BFdown0002" x="1447" y="457" width="353" height="361" frameX="-3" frameY="0" frameWidth="375" frameHeight="353" rotated="true"/>
+	<SubTexture name="BFdown0003" x="1447" y="457" width="353" height="361" frameX="-3" frameY="0" frameWidth="375" frameHeight="353" rotated="true"/>
+	<SubTexture name="BFidle0000" x="368" y="457" width="367" height="403" frameX="-3" frameY="-1" frameWidth="408" frameHeight="369" rotated="true"/>
+	<SubTexture name="BFidle0001" x="368" y="457" width="367" height="403" frameX="-3" frameY="-1" frameWidth="408" frameHeight="369" rotated="true"/>
+	<SubTexture name="BFidle0002" x="0" y="457" width="367" height="404" frameX="-1" frameY="-1" frameWidth="408" frameHeight="369" rotated="true"/>
+	<SubTexture name="BFidle0003" x="0" y="457" width="367" height="404" frameX="-1" frameY="-1" frameWidth="408" frameHeight="369" rotated="true"/>
+	<SubTexture name="BFleft0000" x="660" y="0" width="376" height="430" frameX="0" frameY="0" frameWidth="430" frameHeight="376" rotated="true"/>
+	<SubTexture name="BFleft0001" x="660" y="0" width="376" height="430" frameX="0" frameY="0" frameWidth="430" frameHeight="376" rotated="true"/>
+	<SubTexture name="BFleft0002" x="736" y="457" width="373" height="375" frameX="-32" frameY="-5" frameWidth="430" frameHeight="378" rotated="true"/>
+	<SubTexture name="BFleft0003" x="736" y="457" width="373" height="375" frameX="-32" frameY="-5" frameWidth="430" frameHeight="378" rotated="true"/>
+	<SubTexture name="BFright0000" x="1037" y="0" width="377" height="425" frameX="0" frameY="0" frameWidth="425" frameHeight="378" rotated="true"/>
+	<SubTexture name="BFright0001" x="1037" y="0" width="377" height="425" frameX="0" frameY="0" frameWidth="425" frameHeight="378" rotated="true"/>
+	<SubTexture name="BFright0002" x="1414" y="0" width="372" height="404" frameX="-2" frameY="-6" frameWidth="425" frameHeight="378" rotated="true"/>
+	<SubTexture name="BFright0003" x="1414" y="0" width="372" height="404" frameX="-2" frameY="-6" frameWidth="425" frameHeight="378" rotated="true"/>
+	<SubTexture name="BFup0000" x="0" y="0" width="317" height="456" frameX="-19" frameY="0" frameWidth="342" frameHeight="456"/>
+	<SubTexture name="BFup0001" x="0" y="0" width="317" height="456" frameX="-19" frameY="0" frameWidth="342" frameHeight="456"/>
+	<SubTexture name="BFup0002" x="318" y="0" width="342" height="433" frameX="0" frameY="-24" frameWidth="342" frameHeight="457"/>
+	<SubTexture name="BFup0003" x="318" y="0" width="342" height="433" frameX="0" frameY="-24" frameWidth="342" frameHeight="457"/>
+</TextureAtlas>

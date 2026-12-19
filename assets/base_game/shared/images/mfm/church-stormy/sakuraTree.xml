@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sakuraTree.png">
+	<SubTexture name="sakuraTree stormty instance 10000" x="1548" y="2159" width="1534" height="2096" frameX="-56" frameY="-63" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10001" x="1548" y="2159" width="1534" height="2096" frameX="-56" frameY="-63" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10002" x="1548" y="2159" width="1534" height="2096" frameX="-56" frameY="-63" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10003" x="0" y="2159" width="1546" height="2126" frameX="-32" frameY="-33" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10004" x="0" y="2159" width="1546" height="2126" frameX="-32" frameY="-33" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10005" x="0" y="2159" width="1546" height="2126" frameX="-32" frameY="-33" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10006" x="0" y="0" width="1572" height="2157" frameX="0" frameY="0" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10007" x="0" y="0" width="1572" height="2157" frameX="0" frameY="0" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10008" x="0" y="0" width="1572" height="2157" frameX="0" frameY="0" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10009" x="1574" y="0" width="1543" height="2140" frameX="-22" frameY="-17" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10010" x="1574" y="0" width="1543" height="2140" frameX="-22" frameY="-17" frameWidth="1590" frameHeight="2163"/>
+	<SubTexture name="sakuraTree stormty instance 10011" x="1574" y="0" width="1543" height="2140" frameX="-22" frameY="-17" frameWidth="1590" frameHeight="2163"/>
+</TextureAtlas>

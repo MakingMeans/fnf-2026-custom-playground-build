@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="co-bendy.png">
+	<SubTexture name="B-Right instance 10000" x="616" y="4428" width="622" height="418" frameX="-12" frameY="-111" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10001" x="0" y="4428" width="614" height="429" frameX="-9" frameY="-102" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10002" x="3080" y="3987" width="614" height="432" frameX="-6" frameY="-99" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10003" x="3696" y="3987" width="614" height="432" frameX="-6" frameY="-99" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10004" x="1848" y="3987" width="614" height="436" frameX="-4" frameY="-96" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10005" x="2464" y="3987" width="614" height="436" frameX="-4" frameY="-96" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10006" x="0" y="3987" width="614" height="439" frameX="-2" frameY="-94" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10007" x="616" y="3987" width="614" height="439" frameX="-2" frameY="-94" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10008" x="1232" y="3987" width="614" height="439" frameX="-2" frameY="-94" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10009" x="3749" y="3027" width="615" height="440" frameX="-1" frameY="-93" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10010" x="0" y="3545" width="614" height="440" frameX="-1" frameY="-93" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10011" x="616" y="3545" width="614" height="440" frameX="-1" frameY="-93" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10012" x="1232" y="3545" width="614" height="440" frameX="-1" frameY="-93" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10013" x="1848" y="3545" width="614" height="440" frameX="-1" frameY="-93" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10014" x="2464" y="3545" width="614" height="440" frameX="-1" frameY="-93" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10015" x="1848" y="3545" width="614" height="440" frameX="-1" frameY="-93" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10016" x="2464" y="3545" width="614" height="440" frameX="-1" frameY="-93" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10017" x="3080" y="3545" width="611" height="440" frameX="-1" frameY="-93" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10018" x="3693" y="3545" width="611" height="440" frameX="-1" frameY="-93" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10019" x="2537" y="3027" width="604" height="443" frameX="0" frameY="-90" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10020" x="3143" y="3027" width="604" height="443" frameX="0" frameY="-90" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10021" x="1945" y="3027" width="590" height="447" frameX="0" frameY="-87" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10022" x="1380" y="3027" width="563" height="467" frameX="-5" frameY="-60" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10023" x="881" y="3027" width="497" height="495" frameX="-41" frameY="-32" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="B-Right instance 10024" x="2836" y="2482" width="440" height="527" frameX="-54" frameY="0" frameWidth="634" frameHeight="534"/>
+	<SubTexture name="Bendy Idle instance 10000" x="2413" y="2482" width="421" height="534" frameX="0" frameY="-12" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10001" x="2413" y="2482" width="421" height="534" frameX="0" frameY="-12" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10002" x="878" y="2482" width="417" height="542" frameX="-4" frameY="-4" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10003" x="878" y="2482" width="417" height="542" frameX="-4" frameY="-4" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10004" x="2754" y="1927" width="417" height="545" frameX="-4" frameY="-1" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10005" x="2754" y="1927" width="417" height="545" frameX="-4" frameY="-1" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10006" x="3173" y="1927" width="417" height="545" frameX="-4" frameY="-1" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10007" x="3173" y="1927" width="417" height="545" frameX="-4" frameY="-1" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10008" x="3173" y="1927" width="417" height="545" frameX="-4" frameY="-1" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10009" x="1916" y="1927" width="417" height="546" frameX="-4" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10010" x="1916" y="1927" width="417" height="546" frameX="-4" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10011" x="1916" y="1927" width="417" height="546" frameX="-4" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10012" x="2335" y="1927" width="417" height="546" frameX="-4" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10013" x="2335" y="1927" width="417" height="546" frameX="-4" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10014" x="2335" y="1927" width="417" height="546" frameX="-4" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10015" x="2335" y="1927" width="417" height="546" frameX="-4" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10016" x="2335" y="1927" width="417" height="546" frameX="-4" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10017" x="2335" y="1927" width="417" height="546" frameX="-4" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10018" x="1495" y="1927" width="419" height="547" frameX="-3" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10019" x="1495" y="1927" width="419" height="547" frameX="-3" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10020" x="1495" y="1927" width="419" height="547" frameX="-3" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10021" x="1495" y="1927" width="419" height="547" frameX="-3" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10022" x="1495" y="1927" width="419" height="547" frameX="-3" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10023" x="1495" y="1927" width="419" height="547" frameX="-3" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10024" x="1495" y="1927" width="419" height="547" frameX="-3" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Bendy Idle instance 10025" x="1495" y="1927" width="419" height="547" frameX="-3" frameY="0" frameWidth="422" frameHeight="547"/>
+	<SubTexture name="Left instance 10000" x="3592" y="1927" width="579" height="543" frameX="0" frameY="-14" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10001" x="1626" y="1294" width="569" height="557" frameX="-16" frameY="0" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10002" x="1626" y="1294" width="569" height="557" frameX="-16" frameY="0" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10003" x="2197" y="1294" width="569" height="555" frameX="-20" frameY="-2" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10004" x="2197" y="1294" width="569" height="555" frameX="-20" frameY="-2" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10005" x="2197" y="1294" width="569" height="555" frameX="-20" frameY="-2" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10006" x="2768" y="1294" width="567" height="554" frameX="-22" frameY="-3" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10007" x="2768" y="1294" width="567" height="554" frameX="-22" frameY="-3" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10008" x="2768" y="1294" width="567" height="554" frameX="-22" frameY="-3" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10009" x="2768" y="1294" width="567" height="554" frameX="-22" frameY="-3" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10010" x="0" y="1927" width="565" height="553" frameX="-25" frameY="-4" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10011" x="0" y="1927" width="565" height="553" frameX="-25" frameY="-4" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10012" x="0" y="1927" width="565" height="553" frameX="-25" frameY="-4" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10013" x="0" y="1927" width="565" height="553" frameX="-25" frameY="-4" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10014" x="3337" y="1294" width="566" height="553" frameX="-28" frameY="-4" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10015" x="3337" y="1294" width="566" height="553" frameX="-28" frameY="-4" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10016" x="3337" y="1294" width="566" height="553" frameX="-28" frameY="-4" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10017" x="1827" y="2482" width="584" height="537" frameX="-28" frameY="-20" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10018" x="1827" y="2482" width="584" height="537" frameX="-28" frameY="-20" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Left instance 10019" x="1297" y="2482" width="528" height="539" frameX="-93" frameY="-18" frameWidth="621" frameHeight="558"/>
+	<SubTexture name="Scream instance 10000" x="1075" y="1927" width="418" height="548" frameX="-62" frameY="0" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10001" x="1075" y="1927" width="418" height="548" frameX="-62" frameY="0" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10002" x="1075" y="1927" width="418" height="548" frameX="-62" frameY="0" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10003" x="0" y="2482" width="437" height="543" frameX="-52" frameY="-5" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10004" x="0" y="2482" width="437" height="543" frameX="-52" frameY="-5" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10005" x="3278" y="2482" width="535" height="526" frameX="0" frameY="-22" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10006" x="2368" y="4859" width="618" height="385" frameX="-77" frameY="-173" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10007" x="1190" y="4859" width="590" height="394" frameX="-87" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10008" x="597" y="4859" width="591" height="394" frameX="-87" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10009" x="1782" y="4859" width="584" height="393" frameX="-89" frameY="-166" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10010" x="2101" y="4428" width="591" height="397" frameX="-87" frameY="-162" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10011" x="0" y="4859" width="595" height="394" frameX="-85" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10012" x="2694" y="4428" width="591" height="397" frameX="-87" frameY="-162" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10013" x="1190" y="4859" width="590" height="394" frameX="-87" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10014" x="597" y="4859" width="591" height="394" frameX="-87" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10015" x="1782" y="4859" width="584" height="393" frameX="-89" frameY="-166" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10016" x="2101" y="4428" width="591" height="397" frameX="-87" frameY="-162" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10017" x="0" y="4859" width="595" height="394" frameX="-85" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10018" x="2694" y="4428" width="591" height="397" frameX="-87" frameY="-162" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10019" x="1190" y="4859" width="590" height="394" frameX="-87" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10020" x="597" y="4859" width="591" height="394" frameX="-87" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10021" x="1782" y="4859" width="584" height="393" frameX="-89" frameY="-166" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10022" x="2101" y="4428" width="591" height="397" frameX="-87" frameY="-162" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10023" x="0" y="4859" width="595" height="394" frameX="-85" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10024" x="2694" y="4428" width="591" height="397" frameX="-87" frameY="-162" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10025" x="1190" y="4859" width="590" height="394" frameX="-87" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10026" x="597" y="4859" width="591" height="394" frameX="-87" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10027" x="1782" y="4859" width="584" height="393" frameX="-89" frameY="-166" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10028" x="2101" y="4428" width="591" height="397" frameX="-87" frameY="-162" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10029" x="0" y="4859" width="595" height="394" frameX="-85" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10030" x="2694" y="4428" width="591" height="397" frameX="-87" frameY="-162" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10031" x="1190" y="4859" width="590" height="394" frameX="-87" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10032" x="597" y="4859" width="591" height="394" frameX="-87" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10033" x="1782" y="4859" width="584" height="393" frameX="-89" frameY="-166" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10034" x="2101" y="4428" width="591" height="397" frameX="-87" frameY="-162" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10035" x="0" y="4859" width="595" height="394" frameX="-85" frameY="-165" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10036" x="2694" y="4428" width="591" height="397" frameX="-87" frameY="-162" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10037" x="3287" y="4428" width="574" height="396" frameX="-87" frameY="-163" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10038" x="3815" y="2482" width="523" height="526" frameX="0" frameY="-22" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10039" x="3815" y="2482" width="523" height="526" frameX="0" frameY="-22" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10040" x="439" y="2482" width="437" height="543" frameX="-52" frameY="-5" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10041" x="439" y="2482" width="437" height="543" frameX="-52" frameY="-5" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Scream instance 10042" x="1075" y="1927" width="418" height="548" frameX="-62" frameY="0" frameWidth="696" frameHeight="559"/>
+	<SubTexture name="Up instance 10000" x="0" y="0" width="500" height="652" frameX="-20" frameY="0" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10001" x="502" y="0" width="520" height="641" frameX="-10" frameY="-11" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10002" x="1024" y="0" width="534" height="640" frameX="-4" frameY="-13" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10003" x="1560" y="0" width="534" height="640" frameX="-4" frameY="-13" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10004" x="2096" y="0" width="539" height="639" frameX="-2" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10005" x="2637" y="0" width="539" height="639" frameX="-2" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10006" x="2096" y="0" width="539" height="639" frameX="-2" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10007" x="545" y="654" width="541" height="638" frameX="-1" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10008" x="1088" y="654" width="541" height="638" frameX="-1" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10009" x="1631" y="654" width="541" height="638" frameX="-1" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10010" x="2174" y="654" width="541" height="638" frameX="-1" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10011" x="2717" y="654" width="541" height="638" frameX="-1" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10012" x="3178" y="0" width="543" height="638" frameX="0" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10013" x="3723" y="0" width="543" height="638" frameX="0" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10014" x="0" y="654" width="543" height="638" frameX="0" frameY="-14" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10015" x="3260" y="654" width="542" height="631" frameX="-11" frameY="-21" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10016" x="3804" y="654" width="542" height="631" frameX="-11" frameY="-21" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10017" x="0" y="1294" width="542" height="631" frameX="-11" frameY="-21" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10018" x="544" y="1294" width="539" height="607" frameX="-21" frameY="-48" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10019" x="1085" y="1294" width="539" height="607" frameX="-21" frameY="-48" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10020" x="567" y="1927" width="506" height="550" frameX="-74" frameY="-101" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="Up instance 10021" x="0" y="3027" width="453" height="516" frameX="-119" frameY="-131" frameWidth="580" frameHeight="655"/>
+	<SubTexture name="bendydown instance 10000" x="2966" y="5597" width="512" height="310" frameX="0" frameY="-200" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10001" x="1966" y="5597" width="498" height="324" frameX="-5" frameY="-187" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10002" x="2466" y="5597" width="498" height="324" frameX="-5" frameY="-187" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10003" x="978" y="5597" width="492" height="331" frameX="-7" frameY="-180" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10004" x="1472" y="5597" width="492" height="331" frameX="-7" frameY="-180" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10005" x="3890" y="5255" width="487" height="336" frameX="-8" frameY="-175" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10006" x="0" y="5597" width="487" height="336" frameX="-8" frameY="-175" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10007" x="489" y="5597" width="487" height="336" frameX="-8" frameY="-175" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10008" x="1455" y="5255" width="485" height="339" frameX="-9" frameY="-172" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10009" x="1942" y="5255" width="485" height="339" frameX="-9" frameY="-172" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10010" x="2429" y="5255" width="485" height="339" frameX="-9" frameY="-172" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10011" x="2916" y="5255" width="485" height="339" frameX="-9" frameY="-172" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10012" x="3403" y="5255" width="485" height="339" frameX="-9" frameY="-172" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10013" x="0" y="5255" width="483" height="340" frameX="-10" frameY="-171" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10014" x="485" y="5255" width="483" height="340" frameX="-10" frameY="-171" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10015" x="970" y="5255" width="483" height="340" frameX="-10" frameY="-171" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10016" x="485" y="5255" width="483" height="340" frameX="-10" frameY="-171" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10017" x="2988" y="4859" width="457" height="361" frameX="-18" frameY="-153" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10018" x="3447" y="4859" width="456" height="361" frameX="-18" frameY="-153" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10019" x="3905" y="4859" width="456" height="361" frameX="-18" frameY="-153" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10020" x="1671" y="4428" width="428" height="400" frameX="-34" frameY="-112" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10021" x="1240" y="4428" width="429" height="400" frameX="-34" frameY="-112" frameWidth="512" frameHeight="515"/>
+	<SubTexture name="bendydown instance 10022" x="455" y="3027" width="424" height="511" frameX="-64" frameY="0" frameWidth="512" frameHeight="515"/>
+</TextureAtlas>

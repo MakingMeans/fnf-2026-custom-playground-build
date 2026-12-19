@@ -1,0 +1,87 @@
+{
+	"title": "heAtwave",
+	"subtitle": "* by Madhayter/pause(0.5)/\n* ft. Chezzar",
+	"color": "#FFFFFF",
+	"stageZoom": 0.6,
+	"lineZooms": {
+		"0": -1,
+		"1": -1,
+		"2": 0.55
+	},
+	"linePoints": {},
+	"skins": {
+		"health": "heatwave",
+		"time": "heatwave",
+		"notes": "heatwave",
+		"splash": null
+	},
+	"strumRatios": {
+		"0": 0.25,
+		"1": 0.75,
+		"2": 0.25
+	},
+	"pause": {
+		"character": "heatwave",
+		"x": 0,
+		"y": 0,
+		"stats": "* SANS 67 ATK 56 DEF\n* You've never seen him this upset.\n* More dust sticks to him than before.",
+		"isMonster": false
+	},
+	"gameOver": {
+		"isMonster": false,
+		"quote": "kid, i think that's enough.",
+		"voice": "sans",
+		"music": "heatwave/gameover",
+		"retry": "heatwave/gameover-retry"
+	},
+	"events": [
+		"Add Camera Zoom",
+		"BPM Change",
+		"Bloom Effect",
+		"Camera Flash",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Change Character",
+		"Change Character Offset",
+		"Change HUD Alpha",
+		"Change Scroll Speed",
+		"Change Stage Zoom",
+		"Character Ecco",
+		"Cinematic Bars",
+		"Contrast Effect",
+		"Idle Cam Movement",
+		"Lyrics",
+		"Play Animation",
+		"Saturation Effect",
+		"Screen Coverer",
+		"Screen Vignette",
+		"Update Pause Infos"
+	],
+	"videos": {},
+	"extraLines": {
+		"2": {
+			"gf": true
+		}
+	},
+	"camOffsets": {
+		"heatwave-sans": [
+			230.0,
+			-30.0
+		],
+		"heatwave-sans-2": [
+			230.0,
+			-30.0
+		],
+		"heatwave-bf": [
+			-240.0,
+			-110.0
+		],
+		"heatwave-mtt": [
+			-200.0,
+			-30.0
+		]
+	},
+	"iconOffsets": {},
+	"textures": {},
+	"songLength": 309969
+}

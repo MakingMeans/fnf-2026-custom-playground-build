@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bgthing.png">
+	<SubTexture name="Idle0000" x="2702" y="995" width="474" height="993" frameX="-590" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="Idle0001" x="2702" y="995" width="474" height="993" frameX="-590" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0000" x="3178" y="995" width="473" height="993" frameX="-590" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0001" x="3178" y="995" width="473" height="993" frameX="-590" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0002" x="2200" y="995" width="500" height="993" frameX="-576" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0003" x="2200" y="995" width="500" height="993" frameX="-576" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0004" x="1676" y="995" width="522" height="993" frameX="-567" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0005" x="1676" y="995" width="522" height="993" frameX="-567" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0006" x="1018" y="995" width="656" height="993" frameX="-499" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0007" x="1018" y="995" width="656" height="993" frameX="-499" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0008" x="0" y="995" width="1016" height="993" frameX="-319" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0009" x="0" y="995" width="1016" height="993" frameX="-319" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0010" x="1656" y="0" width="1579" height="993" frameX="-37" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0011" x="1656" y="0" width="1579" height="993" frameX="-37" frameY="0" frameWidth="1654" frameHeight="994"/>
+	<SubTexture name="animation0012" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0013" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0014" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0015" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0016" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0017" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0018" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0019" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0020" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0021" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0022" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0023" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0024" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0025" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0026" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0027" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0028" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0029" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0030" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0031" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0032" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0033" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+	<SubTexture name="animation0034" x="0" y="0" width="1654" height="993" frameX="0" frameY="0" frameWidth="1655" frameHeight="994"/>
+</TextureAtlas>

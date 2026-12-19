@@ -1,0 +1,80 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Teto Estandar",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-146,
+				-279
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Teto House Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-64,
+				-285
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Teto House Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-241,
+				-342
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Teto House Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-177,
+				-257
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Teto House Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-216,
+				-407
+			]
+		}
+	],
+	"image": "characters/akage/teto-house",
+	"scale": 1.7,
+	"sing_duration": 4,
+	"healthicon": "akage-teto",
+	"position": [
+		-784,
+		-595
+	],
+	"camera_position": [
+		0,
+		-353
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		193,
+		94,
+		108
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

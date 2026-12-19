@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"loop": true,
+			"offsets": [
+				0,
+				0
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "Charge",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-449,
+				106
+			],
+			"anim": "shootLEFT",
+			"fps": 24,
+			"name": "Hit",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-362,
+				-56
+			],
+			"anim": "shootDOWN",
+			"fps": 24,
+			"name": "Second-Hit",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-449,
+				106
+			],
+			"anim": "shootUP",
+			"fps": 24,
+			"name": "Hit",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-363,
+				-56
+			],
+			"anim": "shootRIGHT",
+			"fps": 24,
+			"name": "Second-Hit",
+			"indices": []
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pibby/pibby-finn-slash",
+	"position": [
+		-200,
+		90
+	],
+	"healthicon": "pibby-finn",
+	"flip_x": false,
+	"healthbar_colors": [
+		168,
+		160,
+		179
+	],
+	"camera_position": [
+		100,
+		-30
+	],
+	"sing_duration": 6.1,
+	"scale": 1.8,
+	"vocals_file": ""
+}

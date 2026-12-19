@@ -1,0 +1,161 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF idle dance instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-259.21,
+				-63.7
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-307.21,
+				-9.7
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE RIGHT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-293.21,
+				-64.7
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE LEFT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-220.21,
+				-71.7
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-287.21,
+				-100.7
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "BF NOTE UP MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-315.21,
+				-48.7
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "BF NOTE LEFT MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-282.21,
+				-46.7
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "BF NOTE RIGHT MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-315.21,
+				-41.7
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "BF NOTE UP MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-292.21,
+				-82.7
+			]
+		},
+		{
+			"anim": "attack",
+			"name": "0BF attack instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				827.79,
+				-72.7
+			]
+		},
+		{
+			"anim": "hurt",
+			"name": "BF hit instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-215.21,
+				-15.7
+			]
+		},
+		{
+			"anim": "dodge",
+			"name": "boyfriend dodge instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-275.21,
+				-75.7
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bfRain",
+	"scale": 1.490313,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		904.0,
+		411.0
+	],
+	"camera_position": [
+		720.0,
+		-50.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		1551.0,
+		400.0
+	]
+}

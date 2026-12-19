@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-92.39,
+				-101.43
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-41.15,
+				-241.76
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				59.08,
+				-118.51
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-29.27,
+				-113.31
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-80.51,
+				86.42
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/you-are/you-are_sansfinale",
+	"position": [
+		2600.0,
+		2400.0
+	],
+	"healthicon": "you-are-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		199,
+		230,
+		230
+	],
+	"camera_position": [
+		3090.5,
+		2555.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.176471,
+	"vocals_file": ""
+}

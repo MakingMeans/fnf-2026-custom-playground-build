@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="teto-chef.png">
+	<SubTexture name="Teto Chef Down0000" x="968" y="431" width="213" height="313" frameX="-3" frameY="-5" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0001" x="968" y="431" width="213" height="313" frameX="-3" frameY="-5" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0002" x="968" y="431" width="213" height="313" frameX="-3" frameY="-5" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0003" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0004" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0005" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0006" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0007" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0008" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0009" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0010" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0011" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0012" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0013" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Down0014" x="756" y="431" width="210" height="318" frameX="0" frameY="0" frameWidth="216" frameHeight="318"/>
+	<SubTexture name="Teto Chef Left0000" x="909" y="0" width="214" height="401" frameX="0" frameY="0" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0001" x="909" y="0" width="214" height="401" frameX="0" frameY="0" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0002" x="909" y="0" width="214" height="401" frameX="0" frameY="0" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0003" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0004" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0005" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0006" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0007" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0008" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0009" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0010" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0011" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0012" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0013" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Left0014" x="0" y="431" width="220" height="399" frameX="-7" frameY="-1" frameWidth="227" frameHeight="401"/>
+	<SubTexture name="Teto Chef Right0000" x="222" y="431" width="270" height="359" frameX="-3" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0001" x="222" y="431" width="270" height="359" frameX="-3" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0002" x="222" y="431" width="270" height="359" frameX="-3" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0003" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0004" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0005" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0006" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0007" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0008" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0009" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0010" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0011" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0012" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0013" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Right0014" x="494" y="431" width="260" height="357" frameX="0" frameY="0" frameWidth="273" frameHeight="359"/>
+	<SubTexture name="Teto Chef Up0000" x="0" y="0" width="230" height="429" frameX="0" frameY="0" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0001" x="0" y="0" width="230" height="429" frameX="0" frameY="0" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0002" x="0" y="0" width="230" height="429" frameX="0" frameY="0" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0003" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0004" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0005" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0006" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0007" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0008" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0009" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0010" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0011" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0012" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0013" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Chef Up0014" x="232" y="0" width="227" height="422" frameX="-3" frameY="-8" frameWidth="231" frameHeight="430"/>
+	<SubTexture name="Teto Estandar0000" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0001" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0002" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0003" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0004" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0005" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0006" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0007" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0008" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0009" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0010" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0011" x="685" y="0" width="222" height="411" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0012" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0013" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0014" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0015" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0016" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0017" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0018" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0019" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0020" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0021" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0022" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0023" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+	<SubTexture name="Teto Estandar0024" x="461" y="0" width="222" height="415" frameX="0" frameY="0" frameWidth="222" frameHeight="415"/>
+</TextureAtlas>

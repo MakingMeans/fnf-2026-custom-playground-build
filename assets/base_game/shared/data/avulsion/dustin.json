@@ -1,0 +1,83 @@
+{
+	"title": "avulsiOn",
+	"subtitle": "* by Mar Mar/pause(0.5)/\n* ft. Chezzar & Skie",
+	"color": "#FFFFFF",
+	"stageZoom": 1.05,
+	"lineZooms": {
+		"0": -1,
+		"1": 0.56,
+		"2": 0.7
+	},
+	"linePoints": {
+		"2": [
+			2288.5,
+			1388.5
+		]
+	},
+	"skins": {
+		"health": "avulsion",
+		"time": "avulsion",
+		"notes": "avulsion",
+		"splash": null
+	},
+	"strumRatios": {
+		"0": 0.25,
+		"1": 0.75,
+		"2": 0.25
+	},
+	"pause": {
+		"character": "avulsion",
+		"x": 0,
+		"y": 0,
+		"stats": "* SANS 91 ATK 76 DEF \n* His look pierces through your mind.\n* He holds a strange remote.",
+		"isMonster": false
+	},
+	"gameOver": {
+		"isMonster": false,
+		"quote": "you won't be using this for much longer.",
+		"voice": "sans",
+		"music": "avulsion/gameover",
+		"retry": "avulsion/gameover-retry"
+	},
+	"events": [
+		"Add Camera Zoom",
+		"BPM Change",
+		"Bloom Effect",
+		"Camera Flash",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Camera Speed",
+		"Change Character Offset",
+		"Change HUD Alpha",
+		"Change Scroll Speed",
+		"Change Stage Zoom",
+		"Cinematic Bars",
+		"Contrast Effect",
+		"HScript Call",
+		"Idle Cam Movement",
+		"Lyrics",
+		"New Change HUD Alpha",
+		"Play Animation",
+		"Saturation Effect",
+		"Screen Coverer",
+		"Screen Vignette"
+	],
+	"videos": {},
+	"extraLines": {},
+	"camOffsets": {
+		"avulsion-sans": [
+			250.0,
+			90.0
+		],
+		"avulsion-bf": [
+			-150.0,
+			-40.0
+		]
+	},
+	"iconOffsets": {},
+	"textures": {
+		"avulsion/lab/wireback": 0.610133,
+		"avulsion/lab/dtover": 0.777654
+	},
+	"songLength": 209636
+}

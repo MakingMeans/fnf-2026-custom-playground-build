@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="mfm-ruv.png">
+	<SubTexture name="ruv down0000" x="2043" y="3825" width="509" height="695" frameX="0" frameY="-3" frameWidth="518" frameHeight="699"/>
+	<SubTexture name="ruv down0001" x="2554" y="3825" width="504" height="695" frameX="0" frameY="-3" frameWidth="518" frameHeight="699"/>
+	<SubTexture name="ruv down0002" x="517" y="3825" width="513" height="698" frameX="-3" frameY="0" frameWidth="518" frameHeight="699"/>
+	<SubTexture name="ruv down0003" x="0" y="3825" width="515" height="698" frameX="-3" frameY="0" frameWidth="518" frameHeight="699"/>
+	<SubTexture name="ruv down0004" x="1032" y="3825" width="507" height="698" frameX="-3" frameY="0" frameWidth="518" frameHeight="699"/>
+	<SubTexture name="ruv down0005" x="1541" y="3825" width="500" height="698" frameX="-3" frameY="0" frameWidth="518" frameHeight="699"/>
+	<SubTexture name="ruv down0006" x="517" y="3825" width="513" height="698" frameX="-3" frameY="0" frameWidth="518" frameHeight="699"/>
+	<SubTexture name="ruv idle0000" x="1614" y="2328" width="461" height="751" frameX="0" frameY="-10" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0001" x="2077" y="2328" width="461" height="751" frameX="0" frameY="-10" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0002" x="1162" y="2328" width="450" height="754" frameX="-6" frameY="-6" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0003" x="0" y="808" width="476" height="759" frameX="-3" frameY="-1" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0004" x="953" y="808" width="450" height="758" frameX="-4" frameY="-3" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0005" x="2304" y="808" width="446" height="758" frameX="-8" frameY="-3" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0006" x="451" y="1569" width="445" height="757" frameX="-9" frameY="-3" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0007" x="1855" y="808" width="447" height="758" frameX="-7" frameY="-2" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0008" x="2752" y="808" width="451" height="757" frameX="-4" frameY="-3" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0009" x="0" y="1569" width="449" height="757" frameX="-6" frameY="-3" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0010" x="1405" y="808" width="448" height="758" frameX="-7" frameY="-3" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0011" x="478" y="808" width="473" height="759" frameX="-6" frameY="-2" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0012" x="2752" y="808" width="451" height="757" frameX="-4" frameY="-3" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv idle0013" x="0" y="1569" width="449" height="757" frameX="-6" frameY="-3" frameWidth="479" frameHeight="761"/>
+	<SubTexture name="ruv left0000" x="898" y="1569" width="579" height="755"/>
+	<SubTexture name="ruv left0001" x="1479" y="1569" width="579" height="755"/>
+	<SubTexture name="ruv left0002" x="2060" y="1569" width="579" height="754" frameX="0" frameY="0" frameWidth="579" frameHeight="755"/>
+	<SubTexture name="ruv left0003" x="2641" y="1569" width="579" height="754" frameX="0" frameY="0" frameWidth="579" frameHeight="755"/>
+	<SubTexture name="ruv left0004" x="0" y="2328" width="579" height="754" frameX="0" frameY="0" frameWidth="579" frameHeight="755"/>
+	<SubTexture name="ruv left0005" x="581" y="2328" width="579" height="754" frameX="0" frameY="0" frameWidth="579" frameHeight="755"/>
+	<SubTexture name="ruv right0000" x="1775" y="3084" width="596" height="737" frameX="-1" frameY="-7" frameWidth="607" frameHeight="745"/>
+	<SubTexture name="ruv right0001" x="2373" y="3084" width="588" height="737" frameX="-1" frameY="-7" frameWidth="607" frameHeight="745"/>
+	<SubTexture name="ruv right0002" x="0" y="3084" width="596" height="739" frameX="0" frameY="-5" frameWidth="607" frameHeight="745"/>
+	<SubTexture name="ruv right0003" x="2540" y="2328" width="598" height="741" frameX="0" frameY="-3" frameWidth="607" frameHeight="745"/>
+	<SubTexture name="ruv right0004" x="598" y="3084" width="591" height="739" frameX="0" frameY="-5" frameWidth="607" frameHeight="745"/>
+	<SubTexture name="ruv right0005" x="1191" y="3084" width="582" height="739" frameX="-1" frameY="-5" frameWidth="607" frameHeight="745"/>
+	<SubTexture name="ruv right0006" x="0" y="3084" width="596" height="739" frameX="0" frameY="-5" frameWidth="607" frameHeight="745"/>
+	<SubTexture name="ruv up0000" x="511" y="0" width="502" height="806" frameX="-12" frameY="-14" frameWidth="517" frameHeight="821"/>
+	<SubTexture name="ruv up0001" x="0" y="0" width="509" height="806" frameX="-5" frameY="-14" frameWidth="517" frameHeight="821"/>
+	<SubTexture name="ruv up0002" x="1531" y="0" width="511" height="803" frameX="-6" frameY="-16" frameWidth="517" frameHeight="821"/>
+	<SubTexture name="ruv up0003" x="1015" y="0" width="514" height="803" frameX="-3" frameY="-16" frameWidth="517" frameHeight="821"/>
+	<SubTexture name="ruv up0004" x="2557" y="0" width="508" height="803" frameX="-9" frameY="-16" frameWidth="517" frameHeight="821"/>
+	<SubTexture name="ruv up0005" x="2044" y="0" width="511" height="803" frameX="-6" frameY="-16" frameWidth="517" frameHeight="821"/>
+	<SubTexture name="ruv up0006" x="1531" y="0" width="511" height="803" frameX="-6" frameY="-16" frameWidth="517" frameHeight="821"/>
+</TextureAtlas>

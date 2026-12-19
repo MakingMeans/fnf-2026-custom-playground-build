@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Ghost Train",
+			"vocaloid",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Ghost Train",
+	"weekBefore": "",
+	"weekName": "Ghost Train",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

@@ -660,7 +660,8 @@ class DustinHUD
 		for (p in parts) if (p.alpha > 0) FlxTween.tween(p, {alpha: 0}, 0.5, {ease: FlxEase.circOut});
 		titleCard.start(function()
 		{
-			for (i => p in parts) FlxTween.tween(p, {alpha: titleAlphas[i]}, 0.3, {ease: FlxEase.circIn});
+			// doHealthbarFade se mira otra vez al acabar (Kinemorto lo apaga en el paso 2, con el rotulo ya fuera)
+			if (titleFadesHealth) for (i => p in parts) FlxTween.tween(p, {alpha: titleAlphas[i]}, 0.3, {ease: FlxEase.circIn});
 		});
 	}
 

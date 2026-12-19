@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="yuri.png">
+	<SubTexture name="Yuri BG0000" x="7" y="7" width="235" height="559"/>
+	<SubTexture name="Yuri BG0001" x="7" y="7" width="235" height="559"/>
+	<SubTexture name="Yuri BG0002" x="249" y="7" width="235" height="559"/>
+	<SubTexture name="Yuri BG0003" x="249" y="7" width="235" height="559"/>
+	<SubTexture name="Yuri BG0004" x="491" y="7" width="236" height="559"/>
+	<SubTexture name="Yuri BG0005" x="491" y="7" width="236" height="559"/>
+	<SubTexture name="Yuri BG0006" x="734" y="7" width="235" height="559"/>
+	<SubTexture name="Yuri BG0007" x="734" y="7" width="235" height="559"/>
+	<SubTexture name="Yuri BG0008" x="976" y="7" width="235" height="559"/>
+	<SubTexture name="Yuri BG0009" x="976" y="7" width="235" height="559"/>
+	<SubTexture name="Yuri BG0010" x="976" y="7" width="235" height="559"/>
+	<SubTexture name="Yuri BG0011" x="976" y="7" width="235" height="559"/>
+</TextureAtlas>

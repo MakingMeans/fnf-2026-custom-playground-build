@@ -1,0 +1,95 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "NMUTSans Idle instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-116.0,
+				-216.33
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "NMUTSans Up instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-37.0,
+				-208.33
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "NMUTSans Right instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-119.0,
+				-108.33
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "NMUTSans Down instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-94.0,
+				-187.33
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "NMUTSans Left instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-125.0,
+				-13.33
+			]
+		},
+		{
+			"anim": "soul",
+			"name": "NMUTSans Soul instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-102.0,
+				-172.33
+			]
+		}
+	],
+	"image": "characters/crossedout/co-sansNightmareUT",
+	"scale": 1.666667,
+	"sing_duration": 6,
+	"healthicon": "co-sansNightmareUT",
+	"position": [
+		169.0,
+		21.0
+	],
+	"camera_position": [
+		-40.0,
+		50.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		580.0,
+		1082.0
+	]
+}

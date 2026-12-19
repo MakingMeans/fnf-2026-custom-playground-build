@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="strum_covering_bones2.png">
+	<SubTexture name="evil0000" x="918" y="1170" width="950" height="1124" frameX="0" frameY="-21" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0001" x="918" y="1170" width="950" height="1124" frameX="0" frameY="-21" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0002" x="1871" y="1155" width="906" height="1157" frameX="-44" frameY="0" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0003" x="1871" y="1155" width="906" height="1157" frameX="-44" frameY="0" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0004" x="1863" y="1" width="914" height="1151" frameX="-36" frameY="-4" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0005" x="1863" y="1" width="914" height="1151" frameX="-36" frameY="-4" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0006" x="1863" y="1" width="914" height="1151" frameX="-36" frameY="-4" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0007" x="1863" y="1" width="914" height="1151" frameX="-36" frameY="-4" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0008" x="1863" y="1" width="914" height="1151" frameX="-36" frameY="-4" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0009" x="1" y="1" width="950" height="1133" frameX="0" frameY="-21" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0010" x="1" y="1" width="950" height="1133" frameX="0" frameY="-21" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0011" x="954" y="1" width="906" height="1166" frameX="-44" frameY="0" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0012" x="954" y="1" width="906" height="1166" frameX="-44" frameY="0" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0013" x="1" y="1137" width="914" height="1160" frameX="-36" frameY="-4" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0014" x="1" y="1137" width="914" height="1160" frameX="-36" frameY="-4" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0015" x="1" y="1137" width="914" height="1160" frameX="-36" frameY="-4" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0016" x="1" y="1137" width="914" height="1160" frameX="-36" frameY="-4" frameWidth="950" frameHeight="1166"/>
+	<SubTexture name="evil0017" x="1" y="1137" width="914" height="1160" frameX="-36" frameY="-4" frameWidth="950" frameHeight="1166"/>
+</TextureAtlas>

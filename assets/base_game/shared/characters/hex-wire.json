@@ -1,0 +1,135 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Hex crazy idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				3,
+				14
+			]
+		},
+		{
+			"anim": "idle-loop",
+			"name": "Hex crazy idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				3,
+				14
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Hex crazy left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				151,
+				83
+			]
+		},
+		{
+			"anim": "singLEFT-loop",
+			"name": "Hex crazy left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				151,
+				83
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Hex crazy down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				61,
+				-44
+			]
+		},
+		{
+			"anim": "singDOWN-loop",
+			"name": "Hex crazy down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				61,
+				-44
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Hex crazy up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				80,
+				130
+			]
+		},
+		{
+			"anim": "singUP-loop",
+			"name": "Hex crazy up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				80,
+				130
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Hex crazy right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				19,
+				-5
+			]
+		},
+		{
+			"anim": "singRIGHT-loop",
+			"name": "Hex crazy right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				19,
+				-5
+			]
+		}
+	],
+	"image": "characters/hex/hex-wire",
+	"scale": 1,
+	"sing_duration": 3.5,
+	"healthicon": "hex-wire",
+	"position": [
+		-200,
+		-638
+	],
+	"camera_position": [
+		0,
+		-319
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		239,
+		58,
+		45
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

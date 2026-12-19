@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="NewBallisticBG">
+<SubTexture name="balling0000" x="0" y="0" width="1960" height="1606" frameX="0" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="balling0001" x="0" y="0" width="1960" height="1606" frameX="0" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="balling0002" x="0" y="1606" width="1970" height="1606" frameX="0" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="balling0003" x="0" y="1606" width="1970" height="1606" frameX="0" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="balling0004" x="0" y="3212" width="1915" height="1606" frameX="0" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="balling0005" x="0" y="3212" width="1915" height="1606" frameX="0" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="balling0006" x="0" y="4818" width="1921" height="1606" frameX="0" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="balling0007" x="0" y="4818" width="1921" height="1606" frameX="0" frameY="0" frameWidth="3500" frameHeight="1600" />
+</TextureAtlas>

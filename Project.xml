@@ -123,6 +123,9 @@
 	<haxelib name="linc_luajit" if="LUA_ALLOWED"/>
 	<haxelib name="hscript-iris" if="HSCRIPT_ALLOWED" version="1.1.3"/>
 	<haxelib name="hxvlc" if="VIDEOS_ALLOWED" version="2.0.1"/>
+	<!-- Copia arreglada de hxvlc/openfl/Video.hx en source (17/12/2026, docs/specs/engine-changes.md): el include.xml de hxvlc
+	     anade su carpeta despues de la nuestra y en Haxe gana la ultima; esto vuelve a poner source al final. -->
+	<haxeflag name="-cp" value="source" if="VIDEOS_ALLOWED"/>
 	<haxelib name="hxdiscord_rpc" version="1.2.4" if="DISCORD_ALLOWED"/>
 	<haxelib name="flxanimate"/>
 

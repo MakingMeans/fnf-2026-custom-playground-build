@@ -1,0 +1,80 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Teto Estandar",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-144,
+				-245
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Teto Chef Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-64,
+				-239
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Teto Chef Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-242,
+				-303
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Teto Chef Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-178,
+				-180
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Teto Chef Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-214,
+				-351
+			]
+		}
+	],
+	"image": "characters/akage/teto-chef",
+	"scale": 1.7,
+	"sing_duration": 4,
+	"healthicon": "akage-teto",
+	"position": [
+		-784,
+		-595
+	],
+	"camera_position": [
+		0,
+		-353
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		193,
+		94,
+		108
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

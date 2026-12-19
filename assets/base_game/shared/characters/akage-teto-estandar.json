@@ -1,0 +1,80 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Teto Estandar",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-169,
+				-579
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Teto Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-263,
+				-639
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Teto Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-136,
+				-558
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Teto Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-194,
+				-673
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Teto Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-8,
+				-632
+			]
+		}
+	],
+	"image": "characters/akage/teto-estandar",
+	"scale": 1.7,
+	"sing_duration": 4,
+	"healthicon": "akage-teto",
+	"position": [
+		-529,
+		-799
+	],
+	"camera_position": [
+		0,
+		-353
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		193,
+		94,
+		108
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

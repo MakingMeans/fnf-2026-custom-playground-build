@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="ddto-bf-pixel.png">
+	<SubTexture name="BF Down Miss0000" x="321" y="63" width="52" height="57" frameX="-14" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0001" x="321" y="63" width="52" height="57" frameX="-14" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0002" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0003" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0004" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0005" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0006" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0007" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0008" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0009" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0010" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0011" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0012" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0013" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Down Miss0014" x="159" y="123" width="51" height="56" frameX="-15" frameY="-19" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0000" x="332" y="0" width="50" height="59" frameX="-14" frameY="-16" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0001" x="332" y="0" width="50" height="59" frameX="-14" frameY="-16" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0002" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0003" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0004" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0005" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0006" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0007" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0008" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0009" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0010" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0011" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0012" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0013" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Left Miss0014" x="162" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0000" x="222" y="0" width="53" height="59" frameX="-19" frameY="-16" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0001" x="222" y="0" width="53" height="59" frameX="-19" frameY="-16" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0002" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0003" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0004" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0005" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0006" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0007" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0008" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0009" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0010" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0011" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0012" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0013" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Right Miss0014" x="0" y="63" width="52" height="58" frameX="-19" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0000" x="0" y="0" width="53" height="61" frameX="-18" frameY="-14" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0001" x="0" y="0" width="53" height="61" frameX="-18" frameY="-14" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0002" x="0" y="0" width="53" height="61" frameX="-18" frameY="-14" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0003" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0004" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0005" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0006" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0007" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0008" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0009" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0010" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0011" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0012" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0013" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BF Up Miss0014" x="110" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0000" x="375" y="123" width="51" height="54" frameX="-16" frameY="-21" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0001" x="375" y="123" width="51" height="54" frameX="-16" frameY="-21" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0002" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0003" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0004" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0005" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0006" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0007" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0008" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0009" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0010" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0011" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0012" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0013" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFDown0014" x="322" y="123" width="51" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0000" x="0" y="123" width="51" height="57" frameX="-16" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0001" x="0" y="123" width="51" height="57" frameX="-16" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0002" x="277" y="0" width="53" height="59" frameX="-17" frameY="-16" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0003" x="277" y="0" width="53" height="59" frameX="-17" frameY="-16" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0004" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0005" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0006" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0007" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0008" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0009" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0010" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0011" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0012" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0013" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFHey0014" x="384" y="0" width="53" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0000" x="212" y="123" width="54" height="55" frameX="-14" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0001" x="212" y="123" width="54" height="55" frameX="-14" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0002" x="268" y="123" width="52" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0003" x="268" y="123" width="52" height="55" frameX="-15" frameY="-20" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0004" x="53" y="123" width="51" height="57" frameX="-17" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0005" x="53" y="123" width="51" height="57" frameX="-17" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0006" x="215" y="63" width="51" height="58" frameX="-17" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0007" x="215" y="63" width="51" height="58" frameX="-17" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0008" x="54" y="63" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0009" x="54" y="63" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0010" x="54" y="63" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0011" x="54" y="63" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0012" x="54" y="63" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0013" x="54" y="63" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFIdle0014" x="54" y="63" width="52" height="58" frameX="-16" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0000" x="108" y="63" width="52" height="58" frameX="-13" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0001" x="108" y="63" width="52" height="58" frameX="-13" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0002" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0003" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0004" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0005" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0006" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0007" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0008" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0009" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0010" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0011" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0012" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0013" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFLeft0014" x="268" y="63" width="51" height="58" frameX="-14" frameY="-17" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0000" x="106" y="123" width="51" height="57" frameX="-20" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0001" x="106" y="123" width="51" height="57" frameX="-20" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0002" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0003" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0004" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0005" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0006" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0007" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0008" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0009" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0010" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0011" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0012" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0013" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFRight0014" x="375" y="63" width="52" height="57" frameX="-19" frameY="-18" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0000" x="55" y="0" width="53" height="61" frameX="-18" frameY="-14" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0001" x="55" y="0" width="53" height="61" frameX="-18" frameY="-14" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0002" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0003" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0004" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0005" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0006" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0007" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0008" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0009" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0010" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0011" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0012" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0013" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+	<SubTexture name="BFUp0014" x="166" y="0" width="54" height="60" frameX="-17" frameY="-15" frameWidth="84" frameHeight="84"/>
+</TextureAtlas>

@@ -1,0 +1,139 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF idle dance instance 1",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				2.0,
+				-4.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				54.0,
+				-53.0
+			]
+		},
+		{
+			"anim": "laugh",
+			"name": "laugh instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				12.0,
+				-57.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE RIGHT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				8.0,
+				24.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE LEFT instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-6.0,
+				-71.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-30.0,
+				-74.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "BF NOTE UP MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				26.0,
+				-34.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "BF NOTE RIGHT MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				58.0,
+				-45.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "BF NOTE LEFT MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				50.0,
+				-92.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "BF NOTE DOWN MISS instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				10.0,
+				-92.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-chomaBF",
+	"scale": 1.0,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		0.0,
+		0.0
+	],
+	"camera_position": [
+		-450.0,
+		-80.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		343.0,
+		339.0
+	]
+}

@@ -1,0 +1,134 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-67.48,
+				-54.94
+			]
+		},
+		{
+			"anim": "intro",
+			"name": "voiceline1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-69.48,
+				-55.94
+			]
+		},
+		{
+			"anim": "intro2",
+			"name": "voiceline2",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				71.52,
+				-53.94
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				51.52,
+				-175.94
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				274.52,
+				22.06
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-81.48,
+				-8.94
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				159.52,
+				265.06
+			]
+		},
+		{
+			"anim": "stoopidDeath",
+			"name": "voiceline3",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-70.48,
+				-54.94
+			]
+		},
+		{
+			"anim": "stoopidDeath2",
+			"name": "voiceline4",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-73.48,
+				-54.94
+			]
+		},
+		{
+			"anim": "stoopidDeath3",
+			"name": "voiceline5",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				182.52,
+				192.06
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/kinemorto/kinemorto_papyrus_1,characters/kinemorto/kinemorto_papyrus_2,characters/kinemorto/kinemorto_papyrus_3,characters/kinemorto/kinemorto_papyrus_4,characters/kinemorto/kinemorto_papyrus_5,characters/kinemorto/kinemorto_papyrus_6",
+	"position": [
+		0.0,
+		-50.0
+	],
+	"healthicon": "kinemorto-papyrus",
+	"flip_x": false,
+	"healthbar_colors": [
+		171,
+		51,
+		73
+	],
+	"camera_position": [
+		711.5,
+		262.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.162791,
+	"vocals_file": ""
+}

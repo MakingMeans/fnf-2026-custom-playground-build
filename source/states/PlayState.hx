@@ -401,6 +401,12 @@ class PlayState extends MusicBeatState
 			case 'gorefield-patella': new CatPatellaStage(); //Cat Patella (Gorefield, Codename Engine)
 			case 'secretbg': new SecretStage(); //Dictator (Mario's Madness)
 			case 'demiseport': new DemiseStage(); //Demise (Mario's Madness)
+			case 'crossed-out': new CrossedOutStage(); //Crossed Out (Indie Cross: Crossed Out)
+			case 'crossed-out-nightmare': new CrossedOutNightmareStage(); //Crossed Out Nightmare (Indie Cross: Crossed Out)
+			case 'choma': new ChomaStage(); //Choma (Indie Cross: Crossed Out)
+			case 'virtual': new ParanoiaStage(); //Paranoia (Mario's Madness)
+			case 'triple-trouble': new TripleTroubleStage(); //Triple Trouble (Sonic.exe)
+			case 'hotland': new HeatwaveStage(); //Heatwave (Friday Night Dustin')
 			case 'ncd': new NCDStage(); //Found You (Vs Sonic.exe)
 			case 'prey': new PreyStage(); //Prey (Vs Sonic.exe)
 			case 'you-cant-run': new YouCantRunStage(); //You Can't Run (Vs Sonic.exe)
@@ -410,6 +416,11 @@ class PlayState extends MusicBeatState
 			case 'waterfall': new CorneredStage(); //Cornered (Friday Night Dustin', Codename Engine)
 			case 'ruins_exit': new PerseveranceStage(); //Perseverance (Friday Night Dustin', Codename Engine)
 			case 'hall': new BrokenRealityStage(); //Broken Reality (Friday Night Dustin', Codename Engine)
+			case 'bone_stage': new BonetravaganzaStage(); //Bonetravaganza (Friday Night Dustin', Codename Engine)
+			case 'snowdin_river': new KinemortoStage(); //Kinemorto (Friday Night Dustin', Codename Engine)
+			case 'lab': new AvulsionStage(); //Avulsion (Friday Night Dustin', Codename Engine)
+			case 'youare': new YouAreStage(); //You Are (Friday Night Dustin', Codename Engine)
+			case 'surface': new UprisingStage(); //The Uprising (Friday Night Dustin', Codename Engine)
 			case 'club': new ClubStage(); //World of Chaos (ClubP Literature, Codename Engine)
 			case 'ourple-lore' | 'ourple-jrs' | 'ourple-dismantle' | 'ourple-terminated' | 'ourple-bite': new OurpleStage(); //Vs Ourple Guy
 			case 'bikini-bob-cave': new PowerscalingStage(); //Powerscaling (Bikini Horrors, Codename Engine)
@@ -417,6 +428,29 @@ class PlayState extends MusicBeatState
 			case 'bikini-karate': new RempalagoStage(); //Rempalago (Bikini Horrors, Codename Engine, 6 teclas)
 			case 'bikini-tot': new TrickOrTroubleStage(); //Trick or Trouble (Bikini Horrors, Codename Engine)
 			case 'bikini-basement': new SteamUnlockedStage(); //SteamUnlocked (Bikini Horrors, Codename Engine)
+			case 'bikini-gacha': new BarnaclesStage(); //Barnacles (Bikini Horrors, Codename Engine)
+			case 'vocaloid-video': new VocaloidVideoStage(); //Pack Vocaloid V10: las 43 canciones de video
+			case 'oeea': new OeeaStage(); //Vs OEEA Cat: video que tapa todo y eventos de flechas del mod
+			case 'ghost-train': new GhostTrainStage(); //Ghost Train (V-Slice): video, notas de Miku y Teto y modchart del HUD
+			case 'atrocity': new AtrocityStage(); //Atrocity (Atrocity Fan Sprites, Psych 0.5.2+)
+			case 'fmn-murder-drones' | 'fmn-vground' | 'fmn-doll-house': new FunkyMurderStage(); //Space Girl, Mortal Dash y Red Terror (Funky Murder Night, Codename)
+			case 'touhou-mansion': new TouhouStage(); //Lunadial, Flowering Night, Night of Nights y Scarlet (Touhou Funkin', Psych 0.5.2h)
+			case 'hit-single-isaac': new UrsedStage(); //Ursed (Hit Single, V-Slice)
+			case 'vocaloid-miku': new VocaloidMikuStage(); //Laughing Fit e Ievan Polkka BF Mix (pack Vocaloid V10, Miku de Project Funkin)
+			case 'ddto-school' | 'ddto-school-evil' | 'ddto-festival' | 'ddto-glitcher' | 'ddto-epiphany': new DDTOStage(); //Doki Doki Takeover Plus (colegio pixel, festival y Epiphany)
+			case 'be-markov': new BadEndingStage(); //Doki Doki Takeover BAD ENDING (Markov)
+			case 'pibby-lab': new PibbyStage(); //Pibby: Apocalypse (Suffering Siblings)
+			case 'pibby-lab-nh': new PibbyNoHeroStage(); //Pibby: Apocalypse (No Hero Remix)
+			case 'pibby-lab5': new PibbyV3Stage(); //Pibby: Apocalypse (Suffering Siblings V3)
+			case 'whitty-alley' | 'whitty-alley-erect' | 'whitty-alley-ballistic': new WhittyStage(); //Lo-Fight, Overhead, Ballistic y sus Erect (V.S. Whitty X-PANSION, V-Slice)
+			case 'vamp-castle' | 'vamp-castle-evil': new VampStage(); //Vamp, Violent y Vivacious (VS VAMP, V-Slice)
+			case 'hex-glitcher' | 'hex-glitcher-2026': new HexStage(); //Glitcher y Glitcher 2026 Ver. (Hex V3, V-Slice)
+			case 'mfm-void' | 'mfm-church' | 'mfm-church-rainy' | 'mfm-church-stormy' | 'mfm-church-death': new MFMStage(); //Mid-Fight Masses: Repented (V-Slice)
+			case 'entity-hall' | 'entity-market' | 'entity-void' | 'entity-city': new EntityStage(); //Entity (demo final, Psych 0.4.2)
+			case 'akage-blanco': new AkageStage(); //AKAGE: Reimagined (V-Slice 0.8)
+			case 'hit-single-ltbl': new LetThereBeLightStage(); //Let There Be Light (Hit Single)
+			case 'hit-single-billy': new SillyBillyStage(); //Silly Billy (Hit Single)
+			case 'qt-street-termination': new TerminationStage(); //Termination (QT Psyched Up)
 		}
 		if(isPixelStage) introSoundsSuffix = '-pixel';
 
@@ -1240,6 +1274,7 @@ class PlayState extends MusicBeatState
 
 		// Song duration in a float, useful for the time left feature
 		songLength = FlxG.sound.music.length;
+		backend.SongRewards.lengths.set(Paths.formatToSongPath(SONG.song), songLength); // la EXP de la cancion son sus segundos
 		FlxTween.tween(timeBar, {alpha: 1}, 0.5, {ease: FlxEase.circOut});
 		FlxTween.tween(timeTxt, {alpha: 1}, 0.5, {ease: FlxEase.circOut});
 
@@ -2709,6 +2744,9 @@ class PlayState extends MusicBeatState
 
 		//tryna do MS based judgment due to popular demand
 		var daRating:Rating = Conductor.judgeNote(ratingsData, noteDiff / playbackRate);
+		// una nota puede fijar su calificacion (Kinemorto: las STOLEN del mod siempre son "bad")
+		var forcedRating:Dynamic = note.extraData.get('overrideRating');
+		if (forcedRating != null) for (r in ratingsData) if (r.name == forcedRating) daRating = r;
 
 		totalNotesHit += daRating.ratingMod;
 		note.ratingMod = daRating.ratingMod;

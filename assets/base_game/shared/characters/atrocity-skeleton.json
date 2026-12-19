@@ -1,0 +1,144 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				80,
+				6
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "Skeleton NOTE LEFT",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-5,
+				1
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "Skeleton NOTE Right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-40,
+				-251
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "Skeleton NOTE DOWN",
+			"indices": []
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle-alt",
+			"indices": [],
+			"name": "SkeletonE Idle"
+		},
+		{
+			"offsets": [
+				75,
+				8
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-alt",
+			"indices": [],
+			"name": "SkeletonE NOTE LEFT"
+		},
+		{
+			"offsets": [
+				-5,
+				1
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-alt",
+			"indices": [],
+			"name": "SkeletonE NOTE Right"
+		},
+		{
+			"offsets": [
+				-40,
+				-251
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-alt",
+			"indices": [],
+			"name": "SkeletonE NOTE DOWN"
+		},
+		{
+			"offsets": [
+				64,
+				69
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Skeleton NOTE UP"
+		},
+		{
+			"offsets": [
+				64,
+				69
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-alt",
+			"indices": [],
+			"name": "SkeletonE NOTE UP"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "danceLeft",
+			"loop": false,
+			"name": "Skeleton Idle"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "danceRight",
+			"loop": false,
+			"name": "Skeleton Idle"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/atrocity/atrocity-skeleton",
+	"position": [
+		90,
+		310
+	],
+	"healthicon": "atrocity-skeleton",
+	"flip_x": false,
+	"healthbar_colors": [
+		142,
+		82,
+		89
+	],
+	"camera_position": [
+		-70,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 1
+}

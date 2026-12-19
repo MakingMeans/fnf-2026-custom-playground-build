@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-136.1,
+				-217.72
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-78.85,
+				-258.27
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				142.4,
+				-298.77
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-227.35,
+				-459.52
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-119.05,
+				-44.42
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/the-uprising/the_uprising_player_tu",
+	"position": [
+		400.0,
+		0.0
+	],
+	"healthicon": "the-uprising-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		242,
+		143,
+		62
+	],
+	"camera_position": [
+		33.5,
+		353.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.25,
+	"vocals_file": ""
+}

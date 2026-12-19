@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="graveGrassL">
+	<!-- Created with Adobe Animate version 24.0.10.14 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="gravestone grass left0000" x="10" y="10" width="299" height="156" frameX="0" frameY="0" frameWidth="303" frameHeight="158"/>
+	<SubTexture name="gravestone grass left0001" x="10" y="176" width="303" height="157" frameX="0" frameY="-1" frameWidth="303" frameHeight="158"/>
+</TextureAtlas>

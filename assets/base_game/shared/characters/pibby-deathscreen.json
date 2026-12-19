@@ -1,0 +1,58 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				1,
+				0
+			],
+			"anim": "firstDeath",
+			"fps": 24,
+			"name": "deathscreen first",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [
+				1,
+				0
+			],
+			"anim": "deathLoop",
+			"fps": 24,
+			"name": "deathscreen deathloop",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				410,
+				188
+			],
+			"anim": "deathConfirm",
+			"fps": 24,
+			"name": "deathscreen confirm",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/pibby/pibby-deathscreen",
+	"position": [
+		1220,
+		730
+	],
+	"healthicon": "pibby-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"camera_position": [
+		-110,
+		-150
+	],
+	"sing_duration": 4,
+	"scale": 2.5,
+	"_editor_isPlayer": false
+}

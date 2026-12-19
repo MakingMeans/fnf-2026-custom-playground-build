@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "waterfallidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-260.25,
+				-197.32
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "waterfalldown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-201.39,
+				-294.52
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "waterfallleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-88.53,
+				-180.04
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "waterfallright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-295.35,
+				-173.56
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "waterfallup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-221.91,
+				-68.26
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/you-are/you-are_playerwaterfall",
+	"position": [
+		800.0,
+		430.0
+	],
+	"healthicon": "you-are-player",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		255,
+		255
+	],
+	"camera_position": [
+		377.5,
+		441.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.333333,
+	"vocals_file": ""
+}

@@ -1,17 +1,17 @@
 # Registro de canciones
 
-Última revisión: 16/12/2026
+Última revisión: 18/12/2026 (Crossed Out Nightmare, aparte de la cuarta tanda)
 
 Todas las canciones del juego (sin contar los tutoriales ni la canción "Test" del código): en qué estado están, cuánto duran, lo
-difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy son **35**, y todas se juegan desde Freeplay,
-abiertas desde el principio.
+difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **140** en el juego, y todas se juegan
+desde Freeplay, abiertas desde el principio. No queda ninguna anotada: la cuarta tanda está entera.
 
 ## Estados
 
 | Estado | Qué quiere decir | Cuántas |
 |---|---|---|
 | **Anotada, sin programar** | El usuario la quiere, pero aún no está en el código | 0 |
-| **Programada, sin revisar** | Está en el juego y probada con el bot, pero el usuario aún no la ha revisado | 1 |
+| **Programada, sin revisar** | Está en el juego y probada con el bot, pero el usuario aún no la ha revisado | 106 |
 | **Revisada, falta jugarla más** | El usuario la revisó y le dio el visto bueno, pero tiene que volver a jugarla | 18 |
 | **Completamente lista** | Revisada y jugada: no hay que tocarla | 16 |
 
@@ -26,11 +26,120 @@ pone en el mapa.
 
 ## Programadas, sin revisar
 
-Fatality no salía en su revisión del 16/12/2026.
+Fatality no salía en su revisión del 16/12/2026. 48 son de la primera noche de la cuarta tanda (17/12/2026): las tres de
+Dustin, OEEA, Ghost Train y las 43 de vídeo del pack Vocaloid. You Are y The Uprising (Dustin) entraron ese mismo día, de mañana. Las capturas de ventana de esa noche quedan pendientes (pantalla
+apagada): `docs/history/BACKLOG.md`. Las otras 52 son de la segunda noche (18/12/2026): las 52 que faltaban de la tanda menos
+Crossed Out y Choma, más Epiphany (Lyrics) y Glitcher 2026 Ver.; todas probadas con el bot y con capturas (lo que hay que
+mirar a mano, en `BACKLOG.md`). Crossed Out y Choma, las dos últimas, entraron el 18/12/2026 de día (sacadas del exe del mod),
+y Crossed Out Nightmare, que pidió aparte, esa misma tarde. Barnacles (Bikini Horrors) entró el 18/12/2026 por la tarde. En total, 106 (Atrocity Showdown se quitó el 18/12/2026).
 
 | Canción | Archivos | Mod | Duración | Dificultad | Mecánicas | Mundo y nodo |
 |---|---|---|---|---|---|---|
 | Fatality | `fatality` | Vs Sonic.exe | 2:43 · corta | Muy difícil | Ventanas de error que se cierran con el ratón (15 abiertas = muerte); la ventana del juego se mueve por la pantalla | Ninguno |
+| Avulsion | `avulsion` | Friday Night Dustin' | 3:30 · media | Normal | Fallos ×2; en un tramo la vida baja sola y ESPACIO cura | Ninguno |
+| Bonetravaganza | `bonetravaganza` | Friday Night Dustin' | 5:49 · larga | Muy difícil | Fallos ×2; tres vídeos que se saltan manteniendo ESPACIO; una tele con otra cámara dentro | Ninguno |
+| Kinemorto | `kinemorto` | Friday Night Dustin' | 3:13 · media | Muy difícil | Fallos ×2; notas STOLEN (cuentan como "bad"); huesos que tapan las flechas; flechas que rebotan y ondulan; notas de Sans que salen tarde y aceleran | Ninguno |
+| You Are | `you-are` | Friday Night Dustin' | 4:33 · media | Normal | Fallos ×2; dos vídeos que se saltan manteniendo ESPACIO; las flechas del rival no se ven | Ninguno |
+| The Uprising | `the-uprising` | Friday Night Dustin' | 4:39 · media | Fácil | Fallos ×2 | Ninguno |
+| Heatwave | `heatwave` | Friday Night Dustin' | 5:10 · larga | Normal | Fallos ×2; batalla de Undertale: mover el alma con las flechas dentro de la caja (al empezar, tutorial con el alma amarilla que dispara con Z; a los 229-254 s, muros de huesos, bombas de Mettaton y Gaster Blasters: −0,1 o −0,3 por golpe); flechas que ondulan desde los 199 s | Ninguno |
+| OEEA | `oeea` | Vs OEEA Cat | 1:47 · corta | Extrema | Ninguna (vídeo que tapa todo; las flechas se mueven y rebotan) | Ninguno |
+| Ghost Train | `ghost-train` | Ghost Train | 2:34 · corta | Muy difícil | Ninguna (vídeo que tapa todo; el HUD se balancea, salta y tiembla, y las flechas llegan a hacerse invisibles) | Ninguno |
+| Bad Apple | `bad-apple` | Pack Vocaloid V10 | 3:39 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Bad Apple Sekai | `bad-apple-sekai` | Pack Vocaloid V10 | 3:51 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Bake no Hana | `bake-no-hana` | Pack Vocaloid V10 | 1:56 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Bake no Hana Sekai | `bake-no-hana-sekai` | Pack Vocaloid V10 | 1:59 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Baumkuchen End Credits | `baumkuchen-end-credits` | Pack Vocaloid V10 | 2:26 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Birdbrain | `birdbrain` | Pack Vocaloid V10 | 4:16 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Butcher Vanity | `butcher-vanity` | Pack Vocaloid V10 | 3:06 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Ego Renegade Boy | `ego-renegade-boy` | Pack Vocaloid V10 | 3:18 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Execution Clap | `execution-clap` | Pack Vocaloid V10 | 3:14 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Hito Mania | `hito-mania` | Pack Vocaloid V10 | 2:07 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Human | `human` | Pack Vocaloid V10 | 4:28 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| I'm Talking to You | `im-talking-to-you` | Pack Vocaloid V10 | 2:18 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Ievan Polkka | `ievan-polkka` | Pack Vocaloid V10 | 2:29 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Konton Boogie | `konton-boogie` | Pack Vocaloid V10 | 2:35 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Konton Boogie Sekai | `konton-boogie-sekai` | Pack Vocaloid V10 | 2:03 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Kyu-kurarin | `kyu-kurarin` | Pack Vocaloid V10 | 3:36 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Kyu-kurarin Sekai | `kyu-kurarin-sekai` | Pack Vocaloid V10 | 3:37 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Larping the Rooms | `larping-the-rooms` | Pack Vocaloid V10 | 2:30 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Looping the Rooms | `looping-the-rooms` | Pack Vocaloid V10 | 2:14 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Machine Love | `machine-love` | Pack Vocaloid V10 | 3:41 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Medicine | `medicine` | Pack Vocaloid V10 | 2:00 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Mesmerizer | `mesmerizer` | Pack Vocaloid V10 | 2:36 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Miku | `miku` | Pack Vocaloid V10 | 3:39 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Monitoring | `monitoring` | Pack Vocaloid V10 | 3:01 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Monitoring Best Friend Remix | `monitoring-best-friend-remix` | Pack Vocaloid V10 | 3:03 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Override | `override` | Pack Vocaloid V10 | 2:19 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Override Sekai | `override-sekai` | Pack Vocaloid V10 | 1:58 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| PoPiPo | `popipo` | Pack Vocaloid V10 | 1:45 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Rabbit Hole | `rabbit-hole` | Pack Vocaloid V10 | 2:42 · corta | Extrema | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Rabbit Hole Metal | `rabbit-hole-metal` | Pack Vocaloid V10 | 2:42 · corta | Extrema | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Retry Now | `retry-now` | Pack Vocaloid V10 | 2:03 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Rolling Girl | `rolling-girl` | Pack Vocaloid V10 | 3:09 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Rot for Clout | `rot-for-clout` | Pack Vocaloid V10 | 3:48 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| So Sorry | `so-sorry` | Pack Vocaloid V10 | 3:18 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Split Dance | `split-dance` | Pack Vocaloid V10 | 2:27 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Spoken For | `spoken-for` | Pack Vocaloid V10 | 4:14 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Static | `static` | Pack Vocaloid V10 | 4:04 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Teto the 31st | `teto-the-31st` | Pack Vocaloid V10 | 2:19 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Tetoris | `tetoris` | Pack Vocaloid V10 | 2:23 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Toxic Gossip Train | `toxic-gossip-train` | Pack Vocaloid V10 | 2:52 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Weathergirl | `weathergirl` | Pack Vocaloid V10 | 4:21 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| World Is Mine | `world-is-mine` | Pack Vocaloid V10 | 4:18 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Young Girl A | `young-girl-a` | Pack Vocaloid V10 | 4:02 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Atrocity | `atrocity` | Atrocity Fan Sprites | 2:34 · corta | Normal | Ninguna (animaciones a mitad de canción: Jellybean leyendo, cambios de personaje, esqueletos de fondo que se transforman y HUD que entra a los 10 s) | Ninguno |
+| Space Girl | `space-girl` | Funky Murder Night | 3:21 · media | Fácil | Ninguna (barras de cine, blanco y negro) | Ninguno |
+| Mortal Dash | `mortal-dash` | Funky Murder Night | 4:38 · media | Fácil | Ninguna (las notas largas congelan al personaje; barras de cine) | Ninguno |
+| Red Terror | `red-terror` | Funky Murder Night | 4:22 · media | Fácil | Ninguna (las notas largas congelan al personaje) | Ninguno |
+| Lunadial | `lunadial` | Touhou Funkin' | 2:42 · corta | Extrema | Middlescroll; notas cuchillo (fallarlas quita 0,85) y reloj (fallarla baja la velocidad a 0,6) | Ninguno |
+| Flowering Night | `flowering-night` | Touhou Funkin' | 3:35 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85) y reloj (baja la velocidad); un tramo con los personajes en blanco y BF congelado | Ninguno |
+| Night of Nights | `night-of-nights` | Touhou Funkin' | 3:23 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85), reloj (baja la velocidad) y de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo); entra Flandre un rato | Ninguno |
+| Scarlet | `scarlet` | Touhou Funkin' | 2:00 · corta | Difícil | Middlescroll; notas de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo) | Ninguno |
+| Ursed | `ursed` | Hit Single | 2:45 · corta | Normal | Vida en corazones (6 medios): cada fallo quita medio corazón con 1 s de invulnerabilidad; sin corazones, muerte | Ninguno |
+| Laughing Fit | `laughing-fit` | Pack Vocaloid V10 | 1:57 · corta | Normal | Ninguna (Miku de Project Funkin en el escenario base; midscroll y barra del pack) | Ninguno |
+| Ievan Polkka BF Mix | `ievan-polkka-bf-mix` | Pack Vocaloid V10 | 2:26 · corta | Fácil | Ninguna (canta solo BF; Miku de Project Funkin en el escenario base; midscroll y barra del pack) | Ninguno |
+| High School Conflict | `high-school-conflict` | Doki Doki Takeover Plus | 1:56 · corta | Fácil | Ninguna (colegio pixel de la semana 6 con Monika) | Ninguno |
+| Your Reality | `your-reality` | Doki Doki Takeover Plus | 3:00 · media | Fácil | Ninguna (el jugador es Senpai; Monika canta) | Ninguno |
+| Poems n' Thorns | `poems-n-thorns` | Doki Doki Takeover Plus | 2:18 · corta | Fácil | Ninguna (Monika y Senpai a dúo; las chicas del fondo, asustadas) | Ninguno |
+| Your Demise | `your-demise` | Doki Doki Takeover Plus | 2:42 · corta | Normal | Notas markov (tocarlas mata; dejarlas pasar no es fallo); el colegio cambia tres veces y Monika pasa a su forma grande | Ninguno |
+| Beathoven (Natsuki Mix) | `beathoven-(natsuki-mix)` | Doki Doki Takeover Plus | 1:48 · corta | Fácil | Ninguna (festival de noche con las Dokis bailando al fondo) | Ninguno |
+| It's Complicated (Sayori Mix) | `its-complicated-(sayori-mix)` | Doki Doki Takeover Plus | 2:27 · corta | Fácil | Ninguna (festival) | Ninguno |
+| Crucify (Yuri Mix) | `crucify-(yuri-mix)` | Doki Doki Takeover Plus | 2:53 · corta | Normal | Ninguna (festival) | Ninguno |
+| Glitcher (Monika Mix) | `glitcher-(monika-mix)` | Doki Doki Takeover Plus | 2:44 · corta | Fácil | Ninguna (el festival pasa al colegio pixel y vuelve seis veces, con flechas pixel) | Ninguno |
+| Epiphany | `epiphany` | Doki Doki Takeover Plus | 3:10 · media | Muy difícil | Notas markov (248; tocarlas mata y, una de cada veinte, el susto de Monika te saca al menú) | Ninguno |
+| Epiphany (Lyrics) | `epiphany-(lyrics)` | Doki Doki Takeover Plus | 3:10 · media | Difícil | Ninguna (la versión con letra; las markov son de Monika) | Ninguno |
+| Markov | `markov` | Doki Doki Takeover BAD ENDING | 3:50 · media | Normal | Ninguna (el armario, la sala del vacío y el poema; ojos de Markov y estática) | Ninguno |
+| Suffering Siblings | `suffering-siblings` | Pibby: Apocalypse | 5:19 · larga | Difícil | Espadas (fallar tres mata; cada cinco balas se perdona una) y el rival quita vida al cantar; flechas del rival que tiemblan, aberración cromática | Ninguno |
+| No Hero Remix | `no-hero-remix` | Pibby: Apocalypse | 2:08 · corta | Difícil | Espadas (fallar una mata) y notas Glitch (tocarlas quita mucha vida); el rival quita vida al cantar | Ninguno |
+| Suffering Siblings V3 | `suffering-siblings-v3` | Pibby: Apocalypse | 8:14 · muy larga | Extrema | Espadas (fallar tres mata; cada cinco balas se perdona una) y el rival quita vida al cantar; destellos, recuerdos y tramos a oscuras | Ninguno |
+| Paranoia | `paranoia` | Mario's Madness V2 | 3:52 · media | Normal | Ninguna; flechas pixel de Virtual Boy, pantalla repetida y en espejo 26 s (con luces intermitentes); game over con cuenta atrás que vuelve al menú | Ninguno |
+| Triple Trouble | `triple-trouble` | Vs Sonic.EXE | 8:28 · muy larga | Extrema | Phantom Note (no tocarla: quita vida de golpe y envenena 10 s), Static Note (fallarla, estática) y Ring Note (quinta flecha con ESPACIO: los anillos perdonan fallos); el rival quita vida al cantar; seis fases, flechas que cambian de lado con Knuckles y Eggman, sustos y estática | Ninguno |
+| Crossed Out | `crossed-out` | Indie Cross: Crossed Out | 5:43 · larga | Difícil | Ocho actos (Cuphead, Sans, Bendy y el final con los tres); balas de Cuphead, hadoken y huesos que se esquivan con ESPACIO, y la carta del parry dispara a Cuphead con Mayús; notas azules y Sin (no tocarlas: −0,8), naranjas (hay que darlas) e Ink (manchan; cinco seguidas matan); recortes de Bendy que asustan | Ninguno |
+| Crossed Out Nightmare | `crossed-out-nightmare` | Indie Cross: Crossed Out | 5:43 · larga | Extrema | La misma canción en versión pesadilla: láseres y Cuphead pesadilla (rayos, DeathBlast y un bumerán que vuelve: esquivar dos veces), huesos azules (no pulsar ESPACIO) y naranjas (pulsarlo), el alma de Undertale (se mueve con las flechas entre Gaster Blasters y huesos; en la guitarra las notas van solas) y Bendy pesadilla, que salta: con el icono RUN encendido, ESPACIO para correr al otro lado (si cae encima, muerte); las notas de la normal | Ninguno |
+| Choma | `choma` | Indie Cross: Crossed Out | 5:50 · larga | Normal | Ninguna (cuatro cajas con BF, Cuphead, Sans y Bendy; a los 4:54 pasan a pesadilla y a los 5:20 salen de las cajas; sin barra de vida, como en el mod) | Ninguno |
+| Lo-Fight | `lo-fight` | V.S. Whitty X-PANSION | 1:52 · corta | Fácil | Ninguna | Ninguno |
+| Overhead | `overhead` | V.S. Whitty X-PANSION | 2:07 · corta | Normal | Ninguna (las flechas aparecen al empezar) | Ninguno |
+| Ballistic | `ballistic` | V.S. Whitty X-PANSION | 2:33 · corta | Muy difícil | Ninguna (bomba con mecha decorativa; la pantalla tiembla con cada nota de Whitty) | Ninguno |
+| Lo-Fight Erect | `lo-fight-erect` | V.S. Whitty X-PANSION | 3:14 · media | Normal | Ninguna | Ninguno |
+| Overhead Erect | `overhead-erect` | V.S. Whitty X-PANSION | 3:10 · media | Muy difícil | Ninguna (las flechas aparecen al empezar; segunda cámara de media pantalla) | Ninguno |
+| Vamp | `vamp` | VS VAMP | 1:35 · corta | Fácil | Ninguna | Ninguno |
+| Violent | `violent` | VS VAMP | 1:35 · corta | Normal | Notas de espacio (ESPACIO) en medio de las flechas: fallar salpica sangre y tres seguidas quitan vida poco a poco; pulsar sin nota también resta | Ninguno |
+| Vivacious | `vivacious` | VS VAMP | 2:12 · corta | Normal | Notas de espacio, como Violent (45) | Ninguno |
+| Glitcher | `glitcher` | Hex V3 | 2:45 · corta | Fácil | Ninguna (Hex y BF de cable en dos tramos, con destello rojo; game over de pantalla azul) | Ninguno |
+| Glitcher 2026 Ver. | `glitcher-2026-ver` | Hex V3 | 2:44 · corta | Fácil | Ninguna (la de 2026 del mod: otro arreglo y otro fondo) | Ninguno |
+| Casanova | `casanova` | Mid-Fight Masses | 2:01 · corta | Normal | Ninguna (estela de Selever; al empezar, la cámara se acerca a él) | Ninguno |
+| Parish | `parish` | Mid-Fight Masses | 1:49 · corta | Fácil | Ninguna (pétalos de sakura) | Ninguno |
+| Worship | `worship` | Mid-Fight Masses | 1:51 · corta | Normal | Ninguna (lluvia, niebla y pétalos) | Ninguno |
+| Zavodila | `zavodila` | Mid-Fight Masses | 2:15 · corta | Fácil | Ninguna (tormenta; la pantalla tiembla con cada nota de Ruv) | Ninguno |
+| Gospel | `gospel` | Mid-Fight Masses | 2:19 · corta | Difícil | Cada nota de Sarvente demonio quita vida (no baja de 0,1: no mata) | Ninguno |
+| Promenade | `promenade` | Entity | 2:26 · corta | Fácil | Ninguna | Ninguno |
+| Shotgun Shell | `shotgun-shell` | Entity | 2:10 · corta | Fácil | Ninguna | Ninguno |
+| Parasite | `parasite` | Entity | 2:06 · corta | Normal | Ninguna (vídeo de fondo en bucle y una roca que flota) | Ninguno |
+| Godrays | `godrays` | Entity | 2:10 · corta | Fácil | Ninguna | Ninguno |
+| Akage Reimagined | `akage-reimagined` | AKAGE: Reimagined | 2:17 · corta | Muy difícil | "Hurt Player": 39 golpes de vida a tiempo fijo (hasta 0,25; no bajan de 0,05, no matan) y, de 60 a 70 s, la vida no puede subir (Teto que da miedo); 28 personajes que cambian, notas de Teto y de Miku | Ninguno |
+| Let There Be Light | `let-there-be-light` | Hit Single | 5:06 · larga | Fácil | Ninguna (lados cambiados; a mitad, una escena de vídeo de 50 s y las flechas del jugador vuelven encima de ella, en el centro; luego la fase 2 con middlescroll y sin barra de vida) | Ninguno |
+| Termination | `termination` | QT Psyched Up | 5:16 · larga | Extrema | Sierras de KB: se esquivan con ESPACIO; cada una quita 0,265, aturde y sube el suelo de la vida (la barra se acorta) y la cuarta (o la primera, a los 8 s) mata; flechas que hacen daño (0,3); KB quita vida al cantar; pinzas que mueven y giran las flechas y HUD que tiembla | Ninguno |
+| Silly Billy | `silly-billy` | Hit Single | 6:14 · larga | Normal | El rival quita vida al cantar (no baja de 0,1) y le pega 6 veces (−0,05 con más de 0,5); sus flechas, dentro del espejo y en perspectiva; vídeos al empezar y al final (encima del segundo se toca en el centro) y filtro azul al acabar | Ninguno |
 
 ## Revisadas, falta jugarlas más (arreglos del 16/12/2026)
 
@@ -57,10 +166,16 @@ cartas, que ahora funcionan con sus anillos. Qué se cambió en cada una: `docs/
 | Rempalago | `rempalago` | Bikini Horrors | 5:05 · larga | Difícil | 6 teclas desde la mitad (S D F J K L); al final el rival quita vida al cantar | Ninguno (más adelante, jefe de W8: aún no ponerla) |
 | Trick or Trouble | `trick-or-trouble` | Bikini Horrors | 8:38 · muy larga | Extrema | Semáforo: esquivar con ESPACIO al ponerse verde (−1,4; aviso la primera vez); notas trampa Ghost y Horror (no tocarlas; aviso la primera vez) | Ninguno |
 | SteamUnlocked | `steamunlocked` | Bikini Horrors | 6:08 · larga | Normal | Batalla: mover a Isaac con las flechas y esquivar filas y columnas (−0,5 por golpe); 5 corazones de vida | Ninguno |
+| Barnacles | `barnacles` | Bikini Horrors | 5:08 · larga | Fácil | Ninguna (vídeo de entrada de 24,5 s; al final, uno de 14 vídeos al azar, que se salta manteniendo ESPACIO) | Ninguno |
 
 ## Anotadas, sin programar
 
-Ninguna por ahora.
+Ninguna. La cuarta tanda (elegida el 17/12/2026) eran **102** y están todas: 48 la primera noche, You Are y The Uprising esa
+mañana (17/12/2026), las otras 50 la noche del 18/12/2026, más Epiphany (Lyrics) y Glitcher 2026 Ver., que pidió aparte, y
+Crossed Out y Choma el 18/12/2026 de día (la lógica estaba dentro del exe del mod). Origen, motor y código de cada mod:
+`MODS_ORIGEN.md`. Orden de trabajo y decisiones: `PLAN_CUARTA_TANDA.md`.
+
+Sin localizar: **Theorizing V2** (una wiki la atribuye a Blantados; ninguna descarga la trae).
 
 ## Completamente listas
 
@@ -84,6 +199,61 @@ Las que marcó "listo" o "todo bien" sin pedir nada en su revisión del 16/12/20
 | Powerscaling | `powerscaling` | Bikini Horrors | 3:41 · media | Difícil | Ninguna | Ninguno |
 | Fight or Flight | `fight-or-flight` | Vs Sonic.exe | 3:38 · media | Normal | Barra de miedo: sube con las notas del rival y los fallos, y mientras hay miedo se pierde vida | Ninguno |
 | Cat Patella | `cat-patella` | Gorefield | 2:28 · corta | Fácil | Ninguna (cambia de escenario a mitad) | Ninguno |
+
+## Repetidas, versiones y remixes (17/12/2026)
+
+Qué canciones del juego, de las anotadas y del pack de Teto (`qsych-teto-pack`, 15 mods pequeños) son la misma canción,
+versiones unas de otras o remixes, para decidir si se meten las dos. Comprobado con los metadatos de cada chart y mod
+(`artist`, `songMeta.json`, `meta.json`, créditos), comparando los instrumentales de ~525 canciones (huella del espectro:
+el mismo tema con otra mezcla da 0,43-0,75; sin relación, hasta 0,36) y, para los remixes, con wikis públicas. "Sin
+confirmar": hay indicios, pero ni el audio ni una fuente lo aseguran. Solo hechos: cuál se mete lo decide él.
+
+**La misma canción en dos mods**
+
+| Canción | La del juego (o anotada) | La otra, sin portar | Prueba |
+|---|---|---|---|
+| YARARARA | Pack de Teto: 2:34, 1.032 notas, 3 vídeos | Pack Vocaloid: 2:36, 606 notas, 1 vídeo, con easy, normal y hard | Mismo audio (0,63; onda 0,88); ABM feat. Kasane Teto en las dos |
+| Execution Clap | Pack Vocaloid: 3:14, 595 notas, 1 vídeo | Pack de Teto: 3:11, 1.004 notas, 4 vídeos | 0,44; TRAP CHICK feat. Kasane Teto en las dos |
+| Teto the 31st | Pack Vocaloid: 2:19, 408 notas, BPM 160 | Pack de Teto, como **BF-31world**: 2:19, ~371 notas, BPM 175, normal y hard, 2 vídeos | 0,64; HalloCel feat. Kasane Teto en las dos |
+| Young Girl A | Pack Vocaloid (Kagamine Rin) | **Red Demon O** de Friday Night Dustin' (la canta Sans; 4:01, BPM 130) | 0,51; `meta.json`: "Original by Shiina Mota" |
+| Glitcher | Hex V3 (en el juego, con su 2026 Ver.) | **Glitcher (Monika Mix)** de DDTO+ (también en el juego) | Sin confirmar: mismo título, BPM 175, duración y YingYang48 en los créditos, pero el audio no coincide (otro arreglo) |
+
+El "miku" del pack de Teto **no** es el Miku del pack Vocaloid: es una pista de prueba de 25 s (como "teto", de 17 s).
+Fuera del juego y de lo anotado: Fakebaby está igual en Hit Single y en Vs Sonic.exe (NMI).
+
+**Versiones de una canción dentro de su mod**
+
+- En el juego: las cinco Sekai del pack Vocaloid (Bad Apple, Bake no Hana, Konton Boogie, Kyu-kurarin y Override, con otros
+  cantantes de Project Sekai), Monitoring y su Best Friend Remix, Rabbit Hole y su Metal, Endless US y JP (dos arreglos), Lo-Fight y
+  Overhead con sus Erect (Whitty; cada una tiene además una Pico Mix, sin portar), Glitcher y su 2026 Ver. (Hex V3; su
+  Glitcher (Remix) es otra canción, sin portar).
+- Anotada junto a la del juego: Ievan Polkka (BF Mix, de GenoX).
+- Anotadas las dos: Suffering Siblings y V3 (remix del mismo autor), Atrocity y Atrocity Showdown (esta última, quitada el 18/12/2026 cuando Atrocity pasó a ser la de Atrocity Fan Sprites).
+- Sin portar ni anotar: la variante "Final Hours" de Avulsion, Cornered, Perseverance, Thermal Shock y You Are (otro
+  instrumental); las "-old" de Demise, Dictator, Golden Land y No Party (otro chart); Pico Mix y Erect de Gospel, Vamp,
+  Violent, Vivacious, Casanova, Parish, Worship y Zavodila, y la dificultad "alt" de Casanova; el instrumental viejo de Termination.
+- Sin confirmar: Larping the Rooms y Looping the Rooms (mismo autor y títulos casi iguales, pero el audio no se parece).
+
+**Remixes y parodias de otras canciones de FNF**
+
+- **Bikini Horrors** parodia a Sonic.exe, Mario's Madness y otros mods de terror (su wiki), pero **ningún instrumental es un
+  retake**: ninguno se parece al de la canción parodiada. Trick or Trouble parodia Triple Trouble (personajes y fases).
+  Paracetamol, según Pixiv, a Paranoia (y Menticide). Powerscaling y Chaos: ninguna fuente los une (Fandom dice que parodia a
+  Mermaid Man y Barnacle Boy). Rempalago es la secuela de Powerscaling ("after the events of POWERSCALING"). SteamUnlocked no
+  se empareja con nada.
+- No Hero Remix (Pibby) es el remix de "No Hero" (AthenGem), que no está en el mod.
+- Your Reality (DDTO+) es la "Takeover Mix" del tema de Doki Doki Literature Club.
+- Sin confirmar: Akage Reimagined (de "AKAGE", feat. Hatsune Miku) y Mondaylovania (los créditos citan al músico original;
+  el título recuerda a Megalovania).
+
+**El mismo tema original fuera de FNF**
+
+- Touhou: Flowering Night, Lunadial y Night of Nights (Touhou Funkin'). Night of Nights es el arreglo que junta los otros dos.
+  Bad Apple (pack Vocaloid) es otro tema de Touhou.
+
+Sin ninguna relación: el resto de canciones del juego y de las anotadas, y del pack de Teto Brain-rot, cocktail, Don't Let Me
+Down, Hate Hate Hate (Hatsune Miku Project Funkin), Ochame Kinou, Q&A, Signaling, This is Fiction, Unknown Mother Goose,
+Usotsuki Macaron y Teto vs Jeff (Tyrannosaurus Warrior no trae canción).
 
 ## Cómo se miden la duración y la dificultad
 
@@ -134,9 +304,116 @@ Salen de los archivos de cada canción, no de jugarlas a mano: si al jugarla te 
 | Rempalago | 932 | 3,4 | 8,2 | 185 |
 | Trick or Trouble | 1.922 | 4,2 | 9,6 | 148 |
 | SteamUnlocked | 802 | 2,3 | 8,0 | 145 |
+| Barnacles | 726 | 2,7 | 7,8 | 127-197 |
+| Avulsion | 368 | 2,3 | 6,4 | 165 |
+| Bonetravaganza | 1.100 | 3,5 | 13,0 | 150 |
+| Kinemorto | 510 | 3,1 | 7,0 | 140 |
+| You Are | 805 | 3,3 | 9,6 | 174 |
+| The Uprising | 668 | 2,7 | 6,2 | 195 |
+| Heatwave | 678 | 2,5 | 10,2 | 130-140 |
+| OEEA | 319 | 8,7 | 10,0 | 150 |
+| Ghost Train | 660 | 4,4 | 9,6 | 160 |
+| Atrocity | 441 | 3,5 | 8,0 | 190 |
+| Space Girl | 486 | 2,7 | 6,4 | 240 |
+| Mortal Dash | 792 | 2,9 | 7,6 | 115 |
+| Red Terror | 565 | 2,5 | 8,2 | 160 |
+| Lo-Fight | 174 | 1,7 | 4,2 | 120,5 |
+| Overhead | 366 | 3,3 | 7,2 | 180,5 |
+| Ballistic | 823 | 5,7 | 14,2 | 210,5 |
+| Lo-Fight Erect | 652 | 3,6 | 6,2 | 110 |
+| Overhead Erect | 964 | 5,4 | 9 | 190 |
+| Vamp | 174 | 2,1 | 4,2 | 128 |
+| Violent | 201 (+21 de espacio) | 2,6 | 5,8 | 136 |
+| Vivacious | 274 (+45 de espacio) | 2,3 | 6,0 | 206 |
+| Glitcher | 373 | 2,5 | 7,4 | 175 |
+| Glitcher 2026 Ver. | 373 | 2,5 | 7,4 | 175 |
+| Casanova | 381 | 3,4 | 6,4 | 131 |
+| Parish | 194 | 2,0 | 6,6 | 110 |
+| Worship | 295 | 3,1 | 6,8 | 116 |
+| Zavodila | 372 | 2,9 | 9,8 | 132 |
+| Gospel | 442 | 3,8 | 10,0 | 141 |
+| Promenade | 221 | 1,7 | 3,6 | 128 |
+| Shotgun Shell | 321 | 2,7 | 6,2 | 180 |
+| Parasite | 336 | 3,3 | 7,2 | 160 |
+| Godrays | 318 | 2,7 | 7,4 | 153 |
+| Akage Reimagined | 546 | 4,1 | 12,8 | 195 |
+| Let There Be Light | 552 | 2,0 | 6,6 | 115-155 |
+| Termination | 1.533 | 5,2 | 21,4 | 222 |
+| Silly Billy | 1.027 | 2,97 | 9,6 | 173 |
+| Lunadial | 975 | 6,0 | 7,8 | 144 |
+| Flowering Night | 1.369 | 6,4 | 9,6 | 155 |
+| Night of Nights | 1.473 | 7,2 | 10,8 | 180 |
+| Scarlet | 408 | 3,4 | 8,6 | 160 |
+| Ursed | 330 | 2,0 | 6,2 | 145 |
+| Laughing Fit | 458 | 3,9 | 10,6 | 200 |
+| Ievan Polkka BF Mix | 423 | 2,9 | 6,2 | 119 |
+| High School Conflict | 280 | 2,4 | 6,0 | 151 |
+| Your Reality | 349 | 1,9 | 5,8 | 105 |
+| Poems n' Thorns | 283 | 2,0 | 5,6 | 135 |
+| Your Demise | 453 (sin las 202 markov) | 2,8 | 7,6 | 180 |
+| Beathoven (Natsuki Mix) | 290 | 2,7 | 7,2 | 168 |
+| It's Complicated (Sayori Mix) | 379 | 2,6 | 7,8 | 185 |
+| Crucify (Yuri Mix) | 532 | 3,1 | 6,8 | 200 |
+| Glitcher (Monika Mix) | 366 | 2,2 | 7,2 | 175 |
+| Epiphany | 874 (sin las 248 markov) | 4,6 | 8,8 | 263 |
+| Epiphany (Lyrics) | 874 | 4,6 | 8,8 | 263 |
+| Markov | 855 | 3,7 | 11,2 | 146 |
+| Suffering Siblings | 1.242 | 3,9 | 11,0 | 180 |
+| No Hero Remix | 455 (sin las 19 Glitch) | 3,6 | 8,6 | 150 |
+| Suffering Siblings V3 | 1.620 | 3,3 | 13,4 | 195 |
+| Paranoia | 673 | 3,0 | 7,6 | 145 |
+| Triple Trouble | 2.132 (sin las 317 Phantom ni las 92 Ring) | 4,2 | 10,6 | 146-166 |
+| Crossed Out | 1.149 (sin las 81 azules, 92 Ink ni 79 Sin) | 3,3 | 10,4 | 162 |
+| Crossed Out Nightmare | 1.149 (el chart de la normal) | 3,3 | 10,4 | 162 |
+| Choma | 1.229 | 3,5 | 10,8 | 156 |
+| Bad Apple | 780 | 3,8 | 6,2 | 138 |
+| Bad Apple Sekai | 780 | 3,8 | 6,2 | 138 |
+| Bake no Hana | 317 | 3,6 | 5,6 | 180 |
+| Bake no Hana Sekai | 317 | 3,6 | 5,6 | 180 |
+| Baumkuchen End Credits | 587 | 4,2 | 7,2 | 125 |
+| Birdbrain | 773 | 3,1 | 5,2 | 160 |
+| Butcher Vanity | 615 | 3,4 | 5,6 | 142 |
+| Ego Renegade Boy | 714 | 3,8 | 6,0 | 186 |
+| Execution Clap | 595 | 3,6 | 7,2 | 137 |
+| Hito Mania | 359 | 3,7 | 8,6 | 150 |
+| Human | 520 | 2,2 | 4,8 | 199 |
+| I'm Talking to You | 466 | 3,5 | 5,2 | 178 |
+| Ievan Polkka | 590 | 5,2 | 6,2 | 119 |
+| Konton Boogie | 481 | 3,6 | 5,6 | 190 |
+| Konton Boogie Sekai | 437 | 4,0 | 5,6 | 190 |
+| Kyu-kurarin | 645 | 3,4 | 6,0 | 110 |
+| Kyu-kurarin Sekai | 645 | 3,4 | 6,2 | 220 |
+| Larping the Rooms | 345 | 3,4 | 8,0 | 160 |
+| Looping the Rooms | 407 | 3,5 | 6,0 | 162 |
+| Machine Love | 653 | 3,1 | 5,2 | 175 |
+| Medicine | 458 | 4,4 | 9,0 | 170 |
+| Mesmerizer | 848 | 5,9 | 11,0 | 185 |
+| Miku | 446 | 2,3 | 5,2 | 128 |
+| Monitoring | 790 | 4,6 | 6,8 | 132 |
+| Monitoring Best Friend Remix | 789 | 4,6 | 6,8 | 132 |
+| Override | 509 | 4,0 | 6,6 | 204 |
+| Override Sekai | 386 | 3,6 | 6,0 | 204 |
+| PoPiPo | 335 | 3,5 | 5,6 | 150 |
+| Rabbit Hole | 1.062 | 6,8 | 11,6 | 173 |
+| Rabbit Hole Metal | 1.241 | 7,9 | 12,8 | 173 |
+| Retry Now | 396 | 3,3 | 6,8 | 146 |
+| Rolling Girl | 759 | 4,1 | 8,0 | 200 |
+| Rot for Clout | 810 | 3,8 | 6,8 | 172 |
+| So Sorry | 684 | 3,5 | 5,4 | 170 |
+| Split Dance | 667 | 4,7 | 6,6 | 185 |
+| Spoken For | 705 | 2,9 | 4,8 | 138 |
+| Static | 756 | 3,2 | 8,0 | 190 |
+| Teto the 31st | 408 | 3,2 | 8,2 | 160 |
+| Tetoris | 658 | 4,7 | 8,4 | 170 |
+| Toxic Gossip Train | 752 | 4,5 | 11,8 | 175 |
+| Weathergirl | 524 | 2,2 | 4,2 | 169 |
+| World Is Mine | 646 | 2,7 | 4,8 | 165 |
+| Young Girl A | 642 | 3,6 | 6,2 | 130 |
 
 Resumen: 3 fáciles (World of Chaos, Paracetamol, Cat Patella), 10 normales, 12 difíciles, 6 muy difíciles (Chaos, Endless JP,
 Ultra Field, You Can't Run, Fatality y Dictator) y 4 extremas (Hakurei II, Broken Reality, Trick or Trouble y Demise).
+
+Cuarta tanda (las 103 que hay en el juego: las 102 elegidas, más Epiphany (Lyrics) y Glitcher 2026 Ver.): 26 fáciles, 43 normales, 15 difíciles, 10 muy difíciles (Bonetravaganza, Kinemorto, Ghost Train, Ievan Polkka, Mesmerizer, Toxic Gossip Train, Epiphany, Ballistic, Overhead Erect y Akage Reimagined) y 9 extremas (OEEA, Rabbit Hole, Rabbit Hole Metal, Lunadial, Flowering Night, Night of Nights, Suffering Siblings V3, Triple Trouble y Termination). OEEA es tan densa porque sus 319 notas caen en 37 s (los primeros 56 s son solo vídeo). En total, con las 35 de antes (138): 29 fáciles, 53 normales, 27 difíciles, 16 muy difíciles y 13 extremas.
 
 ## Los dos secretos
 
@@ -164,8 +441,8 @@ llave) y Chaos (cada esmeralda) ya está. Para otra canción, el momento se apun
 
 ## EXP de cada canción
 
-La primera vez que se supera en el mapa da su EXP; al repetirla, el 20 %. Se pone en el mismo archivo: `"songs": {"chaos": {"xp": 1200}}`.
-**Hoy ninguna la tiene puesta: todas dan 500.**
+La primera vez que se supera en el mapa da su EXP; al repetirla, el 20 %. Desde el 18/12/2026 **la EXP de cada canción son
+sus segundos de duración** (Cornered, 5:07 → 307 EXP; petición del usuario): no hay que apuntar nada.
 
 ## Salidas secretas que no dependen de la canción
 

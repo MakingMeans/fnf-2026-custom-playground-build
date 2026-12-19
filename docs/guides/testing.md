@@ -24,6 +24,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-overworld [mundo]` | Abre ese mapa. Sin mundo o con `DEFAULT_WORLD` (y sin `-from`/`-warp-from`) sigue donde estaba BF (`restorePosition`). | debug y release | **Sí**: posición y progreso, como el juego |
 | `-overworld <m> -from <mundo>` | Entra como si BF llegara de `<mundo>` por una salida `exit` (transiciones laterales). | debug y release | Sí (posición al llegar) |
 | `-overworld <m> -warp-from <mundo>` | Entra como si llegara por un warp (iris abriéndose, como en el juego). | debug y release | Sí |
+| `-setprogress <archivo>` | Pone la partida del overworld como diga ese archivo de texto (`partida.txt`) y cierra el juego sin abrir nada; escribe `partida_resultado.txt` junto al exe. Con `-overworld` no cierra: sigue al mapa con esa partida. Con `-mute` trabaja sobre la copia en memoria (así se prueba). Detalle: «Editar la partida (`partida.bat`)». | debug y release (con `-overworld`, solo debug) | **Sí** (la real, salvo con `-mute`) |
 | `-overworld-editor [mundo]` | Abre el editor de overworld (con ese mundo). | debug y release | Guarda JSON de mundos al guardar; puede tocar progreso de nodos renombrados/borrados |
 | `-danmaku <jefe>` | Minijuego de un castillo como desde Extras. Jefes: `conch`, `sentinel`, `metronome`, `turntable`, `crystal`, `amp`, `drum`, `maestro` (`assets/shared/data/danmaku/`). | debug y release | **No** (`DanmakuState.noSave`) |
 | `-danmaku <j> -dm-map <mundo> <nodo>` | Como si se entrara desde ese castillo: al ganar, su canción (`fromOverworld = false`, no cuenta para el mapa). | debug y release | No |
@@ -32,10 +33,10 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-title` | La intro y la portada, como al abrir el juego. `-intro-at <s>`: empieza en ese segundo. `-intro-seen`: como si ya se hubiera visto (se puede saltar; solo con `-mute`). | solo debug | Apunta `introSeen` al acabar (no con `-mute`) |
 | `-achievements` | Los logros directamente. | solo debug | Solo si se borra uno (no con `-mute`) |
 | `-options` | Las opciones directamente. | solo debug | Guarda las opciones, como al entrar a mano (no con `-mute`) |
-| `-title`/`-mainmenu`/`-achievements`/`-options` con `-press "accept@3,back@8"` | A esos segundos la acción llega a los controles (`Main.menuPresses`, `Controls.testPresses`; sin teclas simuladas). Vale de una pantalla a otra. | solo debug | — |
+| `-title`/`-mainmenu`/`-achievements`/`-options`/`-freeplay` con `-press "accept@3,back@8"` | A esos segundos la acción llega a los controles (`Main.menuPresses`, `Controls.testPresses`; sin teclas simuladas). Vale de una pantalla a otra. | solo debug | — |
 | `-codes` | Pantalla de códigos de Gorefield (`CodesState`). | solo debug | Normal si se escribe un código a mano |
 | `-codes -codes-try <código>` | Escribe ese código solo, en `dryRun`: no da EXP, llaves ni desbloquea canciones. | solo debug | No |
-| `-freeplay` | Freeplay directo, empieza en la última canción y escribe `freeplay_songs.txt` junto al exe. | solo debug | No |
+| `-freeplay` | Freeplay directo; escribe `freeplay_songs.txt` junto al exe (grupo, canción, id, abierta o no, dificultad, duración y mod). Con `-fp-group <grupo>`, `-fp-song <id>` o `-fp-search <texto>` (guion bajo = espacio), abre esa pantalla (`specs/freeplay.md`); con `-fp-lockdemo`, cierra parte de las canciones para ver «? ? ?»; con `-fp-listen`, pone a sonar la elegida (panel del MusicPlayer); con `-press "ui_right@6,accept@8"`, se mueve sin teclas simuladas. | solo debug | No |
 | `-gaster-shop <tienda>` | Tienda de Gaster con `remember = false` (no apunta la visita). | solo debug | No |
 | `-gaster-shop <t> -forget` | Además borra la marca "ya visitada" de esa tienda. | solo debug | **Sí** (borra `gasterShops.<t>`) |
 
@@ -46,8 +47,9 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | Argumento | Qué hace | Build | Partida / salida |
 |---|---|---|---|
 | `-song <c> -test` | `SongTester`: canción entera en botplay forzado, `autoPause` off; al acabar (o morir) escribe `song_test.txt` y cierra. Tiempo máx. 900 s. | solo debug | No. Archivos junto al exe |
-| `-shots 10,45.5` | Capturas internas (`BitmapData.draw`) en esos segundos de canción → `song_shots/<c>-<s>.png`. No dibujan vídeos ni cámaras con shader. | solo debug (`-test`) | `song_shots/` |
+| `-shots 10,45.5` | Capturas internas (`BitmapData.draw`) en esos segundos de canción → `song_shots/<c>-<s>.png`. No dibujan vídeos ni cámaras con shader. Con "GPU Caching" (por defecto) el juego se cierra al capturar: pasar también `-nogpucache` (y no medir la memoria en esa ejecución). Los sprites lisos semitransparentes (Screen Coverer, parpadeos, tintes) salen opacos en la captura, no en el juego. | solo debug (`-test`) | `song_shots/` |
 | `-winshots 3,27` | En esos segundos escribe `song_winshot.txt`; `run_songtest.ps1` captura la ventana real (PrintWindow, con vídeos y shaders). | solo debug (`-test`) | `song_winshot.txt` |
+| `-nohud`, `-quitaftershots` | Sin el HUD (para las portadas del Freeplay); cerrar el juego en cuanto se recoge la última de `-winshots`, sin esperar al final. Con `-Extra "-nohud -quitaftershots"`. | solo debug (`-test`) | — |
 | `-wallshots 4,6.5` | Igual, pero en segundos de reloj desde el arranque (intros antes de la canción). | solo debug (`-test`) | idem |
 | `-die <s>` | Vida a 0 en ese segundo de canción (negativo = durante la cuenta atrás). | solo debug (`-test`) | — |
 | `-deathshots 0.5,3` | Capturas de ventana en esos segundos desde que abre el game over. | solo debug (`-test`) | — |
@@ -58,10 +60,10 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-exp <s>` | Enseña la pantalla de EXP (sin sumar EXP), dos capturas (`exp-a`, `exp-b`) y acaba. | solo debug (`-test`) | No |
 | `-press "dodge@12.5,dodge@40"` | En esos segundos la acción cuenta como pulsada un fotograma (`Controls.testPresses`, sin teclas simuladas). | solo debug (`-test`) | — |
 | `-holdskip 2,4` | Mantiene Esquivar (`dodge`) cada fotograma entre esos segundos de reloj desde el arranque, como `-wallshots` (también antes de empezar la canción): prueba el "mantener para saltar" de las cinemáticas (`HoldToSkip`). Con `-Extra "-holdskip 2,4"`. | solo debug (`-test`) | — |
-| `-dustinold` | Canciones de Dustin' (`DustinStage`): la cámara se gira como en flixel y todos los filtros quedan puestos, como antes de la revisión del 16/12/2026, para comparar. Con el probador, `dustin_perf.txt` (junto al exe) apunta cada 5 s las llamadas de dibujo, las pasadas de filtro y sus megapíxeles. Con `-Extra "-dustinold"`. | solo pruebas | — |
+| `-dustinold` | Canciones de Dustin' (`DustinStage`): la cámara se gira como en flixel y todos los filtros quedan puestos, como antes de la revisión del 16/12/2026, para comparar. Con el probador, `dustin_perf.txt` (junto al exe) apunta cada 5 s las llamadas de dibujo, las pasadas de filtro y sus megapíxeles, y tras "escala" el zoom de cámara x escala más alto de ese tramo de cada personaje y de los sprites que vigila el escenario (`zoomWatch`): por debajo de 1, su textura se puede reducir a eso (`texture_fit`). El tamaño de las pasadas sigue a la ventana: si la partida guardó pantalla completa (`FlxG.save.data.fullscreen`), el probador también va a pantalla completa (1921x1081 por pasada en una pantalla de 1920x1080, 2,25 veces los píxeles de la ventana de 1280x720), y la memoria sube algo; comparar medidas solo con el mismo tamaño. Con `-Extra "-dustinold"`. | solo pruebas | — |
 | `-memreport 2` | Cada 2 s de canción apunta en `mem_report.txt` (junto al exe) la memoria por dentro: GC de hxcpp (en uso, reservado y bloques grandes, que son píxeles de imágenes decodificadas y texturas de filtros), gráficos cacheados (con copia en RAM o solo textura), las imágenes mayores y las texturas de filtros que OpenFL estrena en cada cámara. Con `-Extra "-memreport 2"`; junto con `-MemLog` se cruza con la memoria del proceso por el segundo de reloj. | solo debug (`-test`) | — |
 | `-start 340` | La canción empieza en ese segundo (`PlayState.startOnTime`, como "jugar desde aquí" del editor de charts; sin vídeos de entrada): para mirar el final de una canción larga sin esperarla entera. Los `-shots`/`-winshots` siguen en segundos de canción. Con `-Extra "-start 340"`. | solo debug (`-test`) | — |
-| `-animlog 2,4` | Animación/fotograma de BF y rival, cámara y su objetivo cada fotograma entre esos segundos → `anim_log.txt`. | solo debug (`-test`) | `anim_log.txt` |
+| `-animlog 2,4` | Personaje, animación y fotograma de BF y rival, cámara y su objetivo cada fotograma entre esos segundos → `anim_log.txt` (el personaje, desde el 18/12/2026: sirve para ver si entra un "Change Character"). | solo debug (`-test`) | `anim_log.txt` |
 | `-noshaders` | Con `-test`: `ClientPrefs.data.shaders = false` en esta partida. En el mapa: sin shaders del overworld. | solo debug | No se guarda |
 | `-downscroll` | Con `-test`: downscroll solo en esta partida. | solo debug (`-test`) | No se guarda |
 | `-chain b,c -chainsec 30 [-chainto freeplay\|map\|menu] [-chainworld zz_x]` | Con `-test`: prueba de memoria encadenada. Juega `chainsec` s de cada canción en botplay, sale como con «Exit to menu» (a Freeplay, al mapa —`chainworld`: una copia `zz_`— o al menú principal) y en cada vuelta apunta la memoria por dentro (GC de hxcpp, imágenes cacheadas con copia en RAM o solo textura, lo que lleva `Paths`, las 4 mayores) a los 4 s y tras una recolección completa; escribe `song_memmark.txt` para que `run_memchain.ps1` mida desde fuera. | solo debug (`-test`) | No (`-mute`: partida en memoria) |
@@ -81,7 +83,9 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-card a,b` | Con `-song`: esas cartas valen en la canción, como si se abriera desde el mapa. | solo debug | No |
 | `-blast <s>` | Un ataque mortal en ese segundo de canción (para la carta café). | solo debug (`-test`) | — |
 | `-nobot` | Sin botplay y sin nadie tocando: cuánto quita cada fallo. | solo debug (`-test`) | — |
-| `-nododge` | SteamUnlocked: con botplay, Isaac no se aparta en la batalla (para ver que los golpes quitan vida). | con `-song steamunlocked` | — |
+| `-fakeout` | Overhead Erect (Whitty): fuerza la muerte falsa del game over (en partida sale 1 de cada 4096 veces). | debug y release | — |
+| `-spacemiss` | Violent y Vivacious (VS VAMP): el bot no toca las notas de espacio (se ven la sangre y la vida que baja) y lo pulsado con `-press "dodge@N"` cuenta. | debug y release |
+| `-nododge` | SteamUnlocked: con botplay, Isaac no se aparta en la batalla (para ver que los golpes quitan vida). Termination: el bot solo esquiva las sierras que matan (las demás le dan: barra más corta, aturdido). | con `-song steamunlocked` o `-song termination` | — |
 | `-shop-menu`, `-shop-buy` | Con `-gaster-shop`: salta al menú de la tienda, o compra lo primero. | solo debug | Compra (no con `-mute`) |
 | `-snap 1,2.5` | En cualquier arranque directo: capturas internas en esos segundos (`snap_<s>.png` junto al exe); cierra tras la última. En Opciones → Controles pinta en negro las casillas de las teclas y, con `-press`, llegó a cerrar el juego: ahí, capturar la ventana. | solo debug | — |
 | `-explore` | Con `-shot`: a los 0,5 s entra en el modo explorar y sube la cámara (capturar el modo sin teclas). | solo debug | — |
@@ -148,15 +152,57 @@ Lanza `-song <Song> -test -mute` + lo pedido; vigila `song_winshot.txt` para cap
 | `-TimeoutSec` | — | Por defecto 900; luego mata el proceso |
 
 Produce: `<Out>\winshots_<Song>\*.png` (se vacía al empezar), `<Out>\songtest_<Song>.log` (consola),
-`bin\song_test.txt` (resultado: inicio, capturas, game over, FPS medios, peor segundo real, segundos < 60 FPS,
-saltos de cámara > 30 px). Al acabar imprime el resultado, las líneas de error de scripts (`[lua]`, `Error`,
+`bin\song_test.txt` (resultado: inicio, capturas, game over, FPS medios, peor segundo real, segundos < 60 FPS y sus
+tramos —segundo de la canción y el peor FPS de cada uno, hasta 20—, y al empezar cada tramo los tweens, temporizadores,
+objetos, notas y sprites de puntuación, y lo que se dibuja: cuántos sprites, su área en pantallas de 1280×720 y los cuatro
+que más ocupan, el zoom del juego y del HUD, y en qué se va cada fotograma: `update` y `draw` de flixel y el resto, que es
+el render de OpenFL, la gráfica y la espera de la pantalla (18/12/2026); saltos de cámara > 30 px). Al acabar imprime el resultado, las líneas de error de scripts (`[lua]`, `Error`,
 `Exception`...) y la lista de capturas.
+
+Los FPS del probador son los de la **build debug**, que va sin optimizar: un tramo lento puede ir bien en la release
+(Suffering Siblings V3, 18/12/2026: ~40 FPS en debug, 144 en release). Para mirarlo en la release:
+`tools/run_releaseshots.ps1 -Song <c> -From <s> -To <s> -Every <s>` la abre con `-song <c> -botplay -mute` y captura la
+ventana cada `-Every` segundos de reloj (con el contador de FPS si está puesto) en `%TEMP%\fnf-songtest\release_<c>\`.
 
 ### `tools/run_playtest.ps1`
 
 Lanza `-playtest` (**sin `-mute`**). Parámetros: `-Out` (por defecto `$env:TEMP\fnf-playtest`, log en
 `playtest_log.txt`) y `-TimeoutSec` (300). Produce `bin\playtest_result.txt` y `bin\playtest_shots\*.png`.
 Es una prueba vieja del grafo: ver reglas.
+
+## Editar la partida (`partida.bat`)
+
+Para probar sin jugar el mapa entero (18/12/2026). Se edita `partida.txt` (en la raíz), se cierra el juego y se ejecuta `partida.bat`. **Lo que no
+aparece en las listas queda cerrado. No hace copia de seguridad: toca la partida real** (`funkin.sol`, la misma en debug y en release).
+
+```
+mundos = 1, 2, 3, 15        # 1-14 = W1..W14; 15 = W1X, 16 = W2X, 17 = W3X, 18 = Lost World (también "1-6", "todos", "ninguno")
+interruptores = 1, 2        # 1-8 = las cartas 8, 9, 10, J, Q, K, A, JOKER (amarilla, verde, roja, azul, naranja, morada, café, negra)
+empezar_en =                # opcional: 0 = W0, 1-18 = ese mundo (en su nodo inicial); vacío = al principio del juego
+```
+
+`partida.bat todo` y `partida.bat nada` usan `partidas/todo.txt` y `partidas/nada.txt`; también acepta una ruta. Código: `source/backend/ProgressSetter.hx`
+(el archivo se lee entero y se valida antes: con un error no se toca nada) y los ganchos de `Main.hx`.
+
+Qué pone exactamente (reescribe `overworldProgress`, `overworldVisited`, `cards`, `cardsEquipped` y `overworldPosition`; lo demás de la partida no se toca):
+
+| Campo | Resultado |
+|---|---|
+| Mundo de la lista | Todos sus niveles superados (`mundo::nodo`), con su salida secreta (`#secret`) si el nivel la tiene. Los caminos que abre quedan abiertos. Hoy ningún mundo tiene llaves ni puertas; si las hubiera, se marcan solo si ya se tiene su llave (las llaves no se tocan) |
+| Mundo que no está | Sin nada superado (se borra todo lo guardado antes en `overworldProgress`) y sin marca de visitado |
+| W0 (Warp Zone) | No tiene niveles ni lista. Sus tuberías se abren solas: la de un mundo se abre con su castillo (la tubería gris de ese mundo) y con el mundo marcado como visitado. Con algún mundo W1-W14 en la lista, W0 también se marca visitado |
+| Visitados | Los mundos de la lista (más W0). Los que no están, sin marca, para que tampoco abran puertas del otro lado |
+| Interruptor de la lista | Su nodo (`palacio` de W1, W2, W4, W5, W8, W9, W10 y Lost World) superado y la carta en `cards` |
+| Interruptor que no está | Nodo sin pulsar, carta fuera de `cards` y fuera de `cardsEquipped`. **Manda sobre la lista de mundos**: con W2 y sin el interruptor 2, W2 queda a 8/9 (el resumen lo avisa) |
+| Posición de BF | Sin `empezar_en`, se borra (el juego empieza en W1). Con él, el nodo inicial de ese mundo si está abierto con esta partida |
+| Sin tocar | EXP y EXP ya dada (repetir un nivel superado da el 20 %), llaves, tienda de Gaster y mejoras (`card_slot`), tutorial, records, códigos, minijuego y ajustes |
+
+Al acabar, el `.bat` enseña `partida_resultado.txt` (junto al exe): mundos y niveles superados, el estado de cada interruptor, qué tuberías de W0 están abiertas
+y avisos (un mundo sin su interruptor, o al revés). El `.bat` se niega si el juego está abierto (al cerrarse reescribiría la partida) y usa debug si existe, si no release;
+la release solo sirve si se ha recompilado desde este cambio. El juego abre una ventana un instante y la cierra (la crea la librería antes de que corra nuestro código).
+
+**Probarlo sin tocar la partida**: `FNF2026Playground.exe -setprogress <archivo> -mute` (copia en memoria: nada se escribe, el resumen lo dice) y, para verlo en el mapa,
+`-overworld [mundo] -shot -mute -setprogress <archivo>` (captura `world_shot.png`). Sin `-mute`, escribe de verdad.
 
 ## Lanzadores `.bat`
 
@@ -172,6 +218,7 @@ Raíz (los que abren el juego pasan por `play.bat`, que hace `start /D <carpeta 
 | `play-song.bat <canción>` | `play.bat -song <canción>`. |
 | `run-world.bat [mundo]` | `play.bat -overworld [mundo]`. |
 | `run-editor.bat [mundo]` | `play.bat -overworld-editor [mundo]`. |
+| `partida.bat [archivo]` | Edita la partida del overworld con `partida.txt` (o `partidas/<nombre>.txt`, o una ruta): `-setprogress`. Ver «Editar la partida». |
 | `sync-overworlds.bat` | Copia `export/*/windows/bin/assets/shared/overworlds/*.json` al repo. |
 | `sync-overworld-art.bat` | Copia `assets/shared/images/overworld/` a las dos builds (arte nuevo sin recompilar). |
 

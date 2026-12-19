@@ -2,7 +2,7 @@
 (carpeta sanic) a este juego.
 
 Uso:  python tools/ports/sonic_exe.py [carpeta sanic] [--pause] [--only=cancion[,cancion]]
-      (por defecto <MODS>/sanic)
+      (por defecto <MODS>/vs-sonic-exe (antes sanic))
       --pause: solo copia lo del menu de pausa (substates/SonicPauseSubState.hx), sin rehacer las canciones
       --only=endless-jp: solo esas canciones (chaos, endless-us, endless-jp, found-you); la pausa se copia siempre
 Necesita Pillow (para pasar las imagenes .webp a .png) y numpy.
@@ -36,10 +36,10 @@ import urllib.parse
 import numpy as np
 from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = next((a for a in sys.argv[1:] if not a.startswith('--')), MODS + '/sanic')
+SRC = next((a for a in sys.argv[1:] if not a.startswith('--')), mod_dir('sanic'))
 EXE = os.path.join(SRC, 'Vs Sonic.exe')
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 SONGS = os.path.join(ROOT, 'assets', 'base_game', 'songs')

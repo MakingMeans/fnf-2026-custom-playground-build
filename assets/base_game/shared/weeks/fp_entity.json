@@ -1,0 +1,53 @@
+{
+	"songs": [
+		[
+			"Promenade",
+			"entity-niku",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"Shotgun Shell",
+			"entity-aldryx",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"Parasite",
+			"entity-agoti",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"Godrays",
+			"entity-sol",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Entity",
+	"weekBefore": "",
+	"weekName": "Entity",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

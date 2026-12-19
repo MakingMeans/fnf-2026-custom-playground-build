@@ -17,6 +17,8 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | La música de Touhou sale de sus propios juegos; no descargar música | 05/12/2026 |
 | La música de todos los mundos se vuelve a elegir, y solo de la banda sonora oficial de TH06 a TH16 | 13/12/2026 |
 | Elegidas las 19 (tabla en `docs/OVERWORLD.md`, "Música de Touhou") | 14/12/2026 |
+| Controles: RESET vacío por defecto, pero la opción sigue | 18/12/2026 |
+| Primero se toman sus decisiones (maquetas y preguntas) y lo que puedo hacer solo, después, cuando se ha ido y con su visto bueno | 18/12/2026 |
 
 ## Mapa
 
@@ -113,10 +115,12 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Las cartas, de póker, entre ocho diseños (póker, dos de casino, coleccionable, power card, de colores, tarot y hanafuda). Amarilla 8, verde 9, roja 10, azul J, naranja Q, morada K, café A y negra JOKER | 14/12/2026 |
 | Cartas: ocho, del color de los interruptores, permanentes. Se lleva una puesta, o dos con la mejora de Gaster; se eligen en el mapa, en un inventario al estilo de Undertale, nunca en medio de una canción. Amarillo: suena Gaster cuando llega un secreto pendiente. Verde: +5 % de vida ganada. Rojo: -5 % de vida perdida. Azul: inmune al veneno y a lo que quita el rival al cantar. Naranja: +20 % de EXP. Morado: las flechas no se mueven. Café: evita el primer ataque mortal. Negro: se pueden pulsar las flechas negras, que si no son imposibles y quitan un 5 % cada una | 14/12/2026 |
 | EXP: cada canción da la suya la primera vez, según su dificultad (500 si no se dice otra), y un 20 % las siguientes | 14/12/2026 |
+| **La EXP de cada canción son sus segundos de duración** (cambia lo de arriba) | 18/12/2026 |
 | Las teclas de andar, confirmar, cancelar, explorar e inventario del mapa se cambian en Controles | 14/12/2026 |
 | La primera vez en el mapa sale el aviso de Mario's Madness con la superficie de W1 y un tutorial rápido | 14/12/2026 |
 | La escalera y el montículo de W3X no se ven hasta desbloquearse, y mientras tanto W1 se ve entera, sin el corte | 14/12/2026 |
 | Fuera los mundos de prueba (`test_graph`, `test_subworld`, `test_world2`, `test_hub` y `pilot_island`) y sus lanzadores | 16/12/2026 |
+| Editar la partida con `partida.bat`: `mundos` 1-18 (superado entero), `interruptores` 1-8 (carta incluida) y lo no nombrado, cerrado; sin copia de seguridad | 18/12/2026 |
 
 ## Canciones
 
@@ -153,6 +157,25 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Terminated: el game over de verdad en negro, como en el mod | 16/12/2026 |
 | Carta azul en Prey: un golpe quitará la mitad de los anillos. Por ahora solo se anota en `specs/cards.md`: antes de programar efectos de una carta propios de una canción, el jugador tiene que poder verlos | 16/12/2026 |
 | La cuarta tanda de canciones, más adelante | 16/12/2026 |
+| Cuarta tanda elegida: 102 canciones (lista en `CANCIONES.md`, "Anotadas, sin programar"), con el pack Vocaloid entero y toda la historia principal de Dustin | 17/12/2026 |
+| De las últimas descargas: Suffering Siblings (la normal y la V3) y No Hero Remix; Silly Billy, Let There Be Light y Ursed; Markov; Atrocity y Atrocity Showdown; Crossed Out y Choma | 17/12/2026 |
+| Whitty X-PANSION: Ballistic, Lo-Fight y Overhead y las Erect de las dos últimas, todas con BF; nada de Pico | 17/12/2026 |
+| Touhou Funkin' entra (sus 4 canciones) aunque su música son arreglos de Touhou sacados del mod | 17/12/2026 |
+| "There Is No Light" era Let There Be Light (Hit Single, con Silly Billy); Crossed Out es el de https://gamebanana.com/mods/633697 | 17/12/2026 |
+| Los mods de origen viven en `D:/fnf-mods`, uno por carpeta, con los nombres de `MODS_ORIGEN.md` (también se renombran las carpetas viejas, junto con las rutas de `tools/`) | 17/12/2026 |
+| Primera noche de la cuarta tanda (17/12, de 3:00 a 10:00): la fase 1 (las 43 de vídeo del pack Vocaloid, OEEA y Ghost Train) y tres de Dustin (Bonetravaganza, Kinemorto y Avulsion); al acabar, también la release | 17/12/2026 |
+| Los diálogos de los mods no se portan ("sin los diálogos") | 17/12/2026 |
+| Se queda el arreglo de hxvlc (copia de su `Video.hx` en `source/hxvlc/openfl/` y `-cp source` al final en `Project.xml`) contra los cierres al abrir vídeos | 17/12/2026 |
+| Se añaden You Are y The Uprising (Friday Night Dustin'): tienen paso para portarse; Heatwave y el resto de la cuarta tanda siguen esperando a que lo diga | 17/12/2026 |
+| HUD propio para las canciones del pack Vocaloid (elegido con maquetas): midscroll siempre, barra de vida sin iconos de Hatsune Miku: Project Funkin, flechas M1KU de ese mismo mod y colores del relleno distintos en cada canción (los que propuse sacados de cada vídeo, aprobados tal cual); los adornos de color de los extremos de la barra, en blanco y negro. Las flechas del rival, ocultas (los charts no tienen notas suyas) | 17/12/2026 |
+| Vídeos originales del pack Vocaloid a 720p (`VIDEOS_VOCALOID_HQ.md`): los busca y baja `tools/vocaloid_hq.py` (solo la imagen); los de 60 fps se quedan a 60 si los FPS y la memoria aguantan | 18/12/2026 |
+| Segunda noche (18/12): intentar **las 52 canciones que faltan** de la cuarta tanda, sin perder calidad ni fidelidad, y seguir hasta que él diga que pare (plan local `.claude/plan-noche-2026-12-18.md`) | 18/12/2026 |
+| Laughing Fit e Ievan Polkka (BF Mix): con la Miku normal (`M1KU`) de *Hatsune Miku: Project Funkin* y el escenario base del juego (el pack no trae su Miku ni `mainStage`) | 18/12/2026 |
+| Epiphany: la normal y la "Lyrics", como dos canciones. Glitcher de Hex: la clásica y la "2026 Ver.", como dos canciones | 18/12/2026 |
+| Overhead (Erect): la muerte falsa se rehace con nuestro BF (la del mod usa sprites del juego base de V-Slice que no trae). Atrocity: sin fondo, como el original (falta `purple.png`) | 18/12/2026 |
+| Atrocity y Atrocity Showdown (Skeletons vs JellyBean) se quitan y se sustituyen por el mod nuevo de la carpeta `skeletons-vs-jellybean`, **Atrocity Fan Sprites**: una sola canción, Atrocity, con sprites y animaciones a mitad de canción; Showdown desaparece del todo | 18/12/2026 |
+| Crossed Out y Choma se portan aunque su lógica esté dentro del exe (sacándola de él, sin ejecutarlo), con toda la calidad y fidelidad posibles; trabajar de corrido hasta que él diga que pare. La variante, mía: la de por defecto de cada una (Crossed Out normal y Choma en las cajas); Nightmare, Choma "Stage based" y la ruta genocida, como extras si las pide | 18/12/2026 |
+| Crossed Out Nightmare, sí (como canción aparte); y mientras él no está, comparar con el mod original las canciones que puedan haber quedado mal (Pibby, Sarvente, Akage y el resto) y arreglarlas | 18/12/2026 |
 
 ## Minijuego y menús
 
@@ -177,3 +200,9 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | En la intro, los letreros por líneas (no palabra por palabra), los kanjis rápidos y a ritmo, y la cámara desde más arriba, cayendo cada vez más rápido | 14/12/2026 |
 | Fuera las imágenes del menú de Psych | 14/12/2026 |
 | En el menú, donde estaban BF y GF, vistas previas de cada opción que van cambiando, con los bordes casi transparentes, como visiones | 14/12/2026 |
+| **Freeplay nuevo al estilo de Hakurei II**: primero el mod (carrusel de portadas, sin la lista de canciones debajo; arriba, «songs unlocked X / Y»), luego la canción en tabla (duración, dificultad en 10 estrellas, récord; a la izquierda, portada, duración, récord y mecánicas). Logos reales de los mods (de sus archivos o de GameBanana; los exe no se ejecutan) | 18/12/2026 |
+| En Freeplay, lo cerrado en el mapa se ve como «? ? ?» (mod y canción) | 18/12/2026 |
+| Extras = los mods de una y dos canciones; Markov va con Doki Doki Takeover | 18/12/2026 |
+| Buscador en el Freeplay (una tecla para escribir y buscar entre las canciones abiertas de todos los mods) | 18/12/2026 |
+| Sonidos del menú principal: los del menú de Touhou 11 (el juego de su música), de su copia | 18/12/2026 |
+| «Saltar el vídeo con ESPACIO» no es una mecánica que haya que mostrar | 18/12/2026 |

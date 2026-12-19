@@ -1,0 +1,134 @@
+{
+	"animations": [
+		{
+			"anim": "end",
+			"name": "extraction",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				687.0,
+				656.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				49.0,
+				-67.0
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "downmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				49.0,
+				-67.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				126.0,
+				-24.0
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "leftmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				126.0,
+				-24.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-51.0,
+				-8.0
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "rightmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-51.0,
+				-8.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-63.0,
+				64.0
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "upmiss",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-63.0,
+				68.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/avulsion/avulsion_bf_avulsion",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "avulsion-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		12,
+		33,
+		41
+	],
+	"camera_position": [
+		-20.5,
+		58.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

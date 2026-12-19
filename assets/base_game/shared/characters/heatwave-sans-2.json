@@ -1,0 +1,46 @@
+{
+	"animations": [
+		{
+			"anim": "explosion",
+			"name": "explosionsans2",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				7.04,
+				0.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/heatwave/heatwave_hw_sans2",
+	"position": [
+		0.0,
+		160.0
+	],
+	"healthicon": "heatwave-sans",
+	"flip_x": false,
+	"healthbar_colors": [
+		168,
+		35,
+		0
+	],
+	"camera_position": [
+		633.5,
+		359.0
+	],
+	"sing_duration": 3.636,
+	"scale": 0.8800000000000001,
+	"vocals_file": ""
+}

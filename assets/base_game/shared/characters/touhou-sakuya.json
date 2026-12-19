@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-70.0,
+				-122.5
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": false,
+			"name": "Sakyua Idle"
+		},
+		{
+			"offsets": [
+				180.0,
+				-145.5
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "Sakyua Left Pose"
+		},
+		{
+			"offsets": [
+				-60.0,
+				-182.5
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "Sakyua Pose Right"
+		},
+		{
+			"offsets": [
+				-50.0,
+				-282.5
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "Sakyua DOWN POSE"
+		},
+		{
+			"offsets": [
+				-56.0,
+				-51.5
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "Sakyua Up Pose"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/touhou-funkin/touhou-sakuya",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "touhou-sakuya",
+	"flip_x": false,
+	"healthbar_colors": [
+		171,
+		171,
+		171
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 1.538462,
+	"vocals_file": ""
+}

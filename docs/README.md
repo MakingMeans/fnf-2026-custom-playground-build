@@ -18,9 +18,14 @@ pendientes. Leer solo lo que pida la tarea.
 | El minijuego danmaku o Extras | `specs/danmaku.md` |
 | La pantalla de códigos | `specs/codes.md` |
 | La intro, la portada, el menú principal o los logros | `specs/title-and-menu.md` |
-| Flujo entre pantallas, Freeplay, opciones, música y bucles | `specs/menus-and-flow.md` |
+| Flujo entre pantallas, opciones, música y bucles | `specs/menus-and-flow.md` |
+| El Freeplay (carrusel de mods, tabla de canciones, portadas, buscador) | `specs/freeplay.md` |
 | Saber qué canciones hay hechas, sus secretos y en qué nodo están | `CANCIONES.md` |
+| Ver la propuesta de qué canción va en qué mundo y nodo, la dificultad 1-10 y el balance de las cartas | `PROPUESTA_MUNDOS.md` (datos: `tools/song_difficulty.py`, `assets/shared/data/freeplay.json`) |
 | Portar o arreglar una canción | `specs/songs.md` → `SONG_PORTS.md` (sección de la canción) |
+| Saber qué mod hay en cada carpeta de `D:/fnf-mods`, su motor, sus canciones y si su código es público | `MODS_ORIGEN.md` |
+| Portar una canción de la cuarta tanda: orden, dificultad, memoria y decisiones | `PLAN_CUARTA_TANDA.md` |
+| Cambiar los vídeos del pack Vocaloid por otros de mejor calidad: qué buscar y cómo se ponen | `VIDEOS_VOCALOID_HQ.md` |
 | Tocar PlayState, pausa, game over, controles u otro archivo original de Psych | `specs/engine-changes.md` |
 | Compilar, probar, capturar o arrancar directo en algo | `guides/testing.md` |
 | Usar o cambiar un script de `tools/` | `guides/tools.md` |
@@ -47,6 +52,9 @@ docs/
   OVERWORLD.md         manual largo del overworld y del editor (tutorial, controles, cada mundo)
   CANCIONES.md         lista de canciones hechas: secretos y mundo y nodo de cada una
   SONG_PORTS.md        detalle de cada canción portada
+  MODS_ORIGEN.md       mods de origen: carpeta, motor, canciones y código publicado de cada uno
+  PLAN_CUARTA_TANDA.md orden de la cuarta tanda (102), por fases, con dificultad y memoria
+  VIDEOS_VOCALOID_HQ.md lista de los 43 vídeos originales del pack Vocaloid para buscarlos en mejor calidad
   CREDITS.md           créditos de canciones, mods, arte, fuentes y música
   BUILDING.md          guía de compilación original de Psych
   PSYCH_ENGINE_README.md

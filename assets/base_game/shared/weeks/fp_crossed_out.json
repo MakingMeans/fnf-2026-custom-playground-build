@@ -1,0 +1,44 @@
+{
+	"songs": [
+		[
+			"Crossed Out",
+			"co-cuphead",
+			[
+				171,
+				22,
+				74
+			]
+		],
+		[
+			"Crossed Out Nightmare",
+			"co-cupheadNightmare",
+			[
+				22,
+				22,
+				22
+			]
+		],
+		[
+			"Choma",
+			"co-cuphead",
+			[
+				37,
+				75,
+				120
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Indie Cross: Crossed Out",
+	"weekBefore": "",
+	"weekName": "Indie Cross: Crossed Out",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

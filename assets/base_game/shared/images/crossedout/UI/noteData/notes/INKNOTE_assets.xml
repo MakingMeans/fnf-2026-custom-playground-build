@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="INKNOTE_assets.png">
+	<SubTexture name="blue0000" x="0" y="318" width="156" height="155" frameX="0" frameY="-1" frameWidth="156" frameHeight="156"/>
+	<SubTexture name="green0000" x="0" y="475" width="156" height="152"/>
+	<SubTexture name="purple0000" x="0" y="0" width="156" height="157" frameX="-1" frameY="0" frameWidth="157" frameHeight="157"/>
+	<SubTexture name="red0000" x="0" y="159" width="155" height="157" frameX="-1" frameY="0" frameWidth="156" frameHeight="157"/>
+</TextureAtlas>

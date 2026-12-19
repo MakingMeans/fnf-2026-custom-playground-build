@@ -1,0 +1,9377 @@
+{
+ "BfPovNM": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "NMBFIdle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "NMBFUp instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "NMBFRight instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "NMBFLeft instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "NMBFDown instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "NMBFUp instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "NMBFRight instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "NMBFLeft instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "NMBFDown instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    172.0,
+    -22.0
+   ],
+   "singRIGHT": [
+    -7.0,
+    -18.0
+   ],
+   "singLEFT": [
+    0.0,
+    223.0
+   ],
+   "singDOWN": [
+    -13.0,
+    31.0
+   ],
+   "singUPmiss": [
+    172.0,
+    -22.0
+   ],
+   "singRIGHTmiss": [
+    -7.0,
+    -18.0
+   ],
+   "singLEFTmiss": [
+    0.0,
+    223.0
+   ],
+   "singDOWNmiss": [
+    -13.0,
+    31.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BfPovNM",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -150.0,
+   -150.0
+  ]
+ },
+ "NMSans": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "NMUTSans Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "NMUTSans Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "NMUTSans Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "NMUTSans Down instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "NMUTSans Left instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    109.0,
+    -12.0
+   ],
+   "singRIGHT": [
+    6.0,
+    77.0
+   ],
+   "singLEFT": [
+    -9.0,
+    223.0
+   ],
+   "singDOWN": [
+    -8.0,
+    9.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/sans/NMSans",
+  "healthIcon": "cuphead",
+  "cameraPosition": [
+   -40.0,
+   50.0
+  ],
+  "startAnim": "idle",
+  "fields": {
+   "noIcon": "1"
+  }
+ },
+ "bendy": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Bendy Idle instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "B-Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "bendydown instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "roar": {
+    "name": "roar",
+    "prefix": "Scream instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "roar"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    101.0,
+    130.0
+   ],
+   "singRIGHT": [
+    -16.0,
+    68.0
+   ],
+   "singLEFT": [
+    12.0,
+    242.0
+   ],
+   "singDOWN": [
+    -33.0,
+    69.0
+   ],
+   "roar": [
+    6.0,
+    60.0
+   ]
+  },
+  "zoom": 2.4,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/bendy/Bendy_remastered",
+  "startAnim": "idle",
+  "healthIcon": "bendy",
+  "cameraPosition": [
+   350.0,
+   0.0
+  ],
+  "fields": {
+   "singleFrameIcon": "1"
+  }
+ },
+ "bendyChase": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Bendy Run instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Upp instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Dowwn instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Leftr instance 1",
+    "fps": 24,
+    "loop": true
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT"
+  ],
+  "offsets": {
+   "idle": [
+    20.0,
+    -150.0
+   ],
+   "singUP": [
+    105.0,
+    -160.0
+   ],
+   "singRIGHT": [
+    10.0,
+    -150.0
+   ],
+   "singLEFT": [
+    90.0,
+    -90.0
+   ],
+   "singDOWN": [
+    -30.0,
+    -160.0
+   ]
+  },
+  "zoom": 2.5,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/bendy/Bendy_run_Remastered",
+  "startAnim": "idle",
+  "healthIcon": "bendy",
+  "cameraPosition": [
+   350.0,
+   0.0
+  ],
+  "fields": {
+   "constantLooping": "1",
+   "singleFrameIcon": "1"
+  }
+ },
+ "bendyChaseDark": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Bendy Run instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Upp instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Dowwn instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Leftr instance 1",
+    "fps": 24,
+    "loop": true
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT"
+  ],
+  "offsets": {
+   "idle": [
+    20.0,
+    -150.0
+   ],
+   "singUP": [
+    105.0,
+    -160.0
+   ],
+   "singRIGHT": [
+    10.0,
+    -150.0
+   ],
+   "singLEFT": [
+    90.0,
+    -90.0
+   ],
+   "singDOWN": [
+    -30.0,
+    -160.0
+   ]
+  },
+  "zoom": 2.5,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/bendy/Bendy_run_Remastered-Dark",
+  "startAnim": "idle",
+  "healthIcon": "bendy",
+  "cameraPosition": [
+   350.0,
+   0.0
+  ],
+  "fields": {
+   "constantLooping": "1",
+   "singleFrameIcon": "1"
+  }
+ },
+ "bendyNMGiant": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Bendo Idle instance 1",
+    "fps": 25,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Bendo Up instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Bendo Right instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Bendo Down instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Bendo Left instance 1",
+    "fps": 25,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    98.0,
+    281.0
+   ],
+   "singRIGHT": [
+    -157.0,
+    172.0
+   ],
+   "singLEFT": [
+    -11.0,
+    55.0
+   ],
+   "singDOWN": [
+    40.0,
+    100.0
+   ]
+  },
+  "zoom": 2.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/bendy/NMBendyGiant",
+  "startAnim": "idle"
+ },
+ "bendyNightmare": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "DeathBendy instance 1",
+    "fps": 25,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "FUCK YOU instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "ink": {
+    "name": "ink",
+    "prefix": "bye bitch instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "fall": {
+    "name": "fall",
+    "prefix": "Intro instance 1",
+    "fps": 25,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "ink",
+   "fall"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    140.0,
+    30.0
+   ],
+   "singRIGHT": [
+    30.0,
+    -37.0
+   ],
+   "singLEFT": [
+    8.0,
+    136.0
+   ],
+   "singDOWN": [
+    -156.0,
+    -43.0
+   ],
+   "ink": [
+    -48.0,
+    167.0
+   ],
+   "fall": [
+    1100.0,
+    -130.0
+   ]
+  },
+  "zoom": 3.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/bendy/NMB",
+  "startAnim": "idle",
+  "fields": {
+   "hasWinIcon": "1"
+  }
+ },
+ "bendyNightmareFlip": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "DeathBendy instance 1",
+    "fps": 25,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "FUCK YOU instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 25,
+    "loop": false
+   },
+   "fall": {
+    "name": "fall",
+    "prefix": "Intro instance 1",
+    "fps": 25,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "fall"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    138.0,
+    -29.0
+   ],
+   "singRIGHT": [
+    24.0,
+    432.0
+   ],
+   "singLEFT": [
+    9.0,
+    155.0
+   ],
+   "singDOWN": [
+    -161.0,
+    40.0
+   ],
+   "fall": [
+    1100.0,
+    170.0
+   ]
+  },
+  "zoom": 3.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/bendy/NMB",
+  "startAnim": "idle"
+ },
+ "bfBendy": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance copy 2 instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP copy 2 instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT copy 2 instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT copy 2 instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN copy 2 instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP copy 2 instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT copy 2 instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT copy 2 instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN copy 2 instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "attackRight": {
+    "name": "attackRight",
+    "prefix": "Attack instance 2",
+    "fps": 28,
+    "loop": false
+   },
+   "attackLeft": {
+    "name": "attackLeft",
+    "prefix": "Attack instance 1",
+    "fps": 28,
+    "loop": false
+   },
+   "dodge": {
+    "name": "dodge",
+    "prefix": "Dodge instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "ouchy": {
+    "name": "ouchy",
+    "prefix": "Ouch instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss",
+   "attackRight",
+   "attackLeft",
+   "dodge",
+   "ouchy"
+  ],
+  "offsets": {
+   "idle": [
+    -5.0,
+    0.0
+   ],
+   "singUP": [
+    -40.0,
+    54.0
+   ],
+   "singRIGHT": [
+    -21.0,
+    1.0
+   ],
+   "singLEFT": [
+    42.0,
+    -4.0
+   ],
+   "singDOWN": [
+    -20.0,
+    -34.0
+   ],
+   "singUPmiss": [
+    -35.0,
+    56.0
+   ],
+   "singRIGHTmiss": [
+    -21.0,
+    0.0
+   ],
+   "singLEFTmiss": [
+    42.0,
+    -3.0
+   ],
+   "singDOWNmiss": [
+    -20.0,
+    -34.0
+   ],
+   "attackRight": [
+    -28.0,
+    146.0
+   ],
+   "attackLeft": [
+    437.0,
+    145.0
+   ],
+   "dodge": [
+    11.0,
+    15.0
+   ],
+   "ouchy": [
+    8.0,
+    145.0
+   ]
+  },
+  "zoom": 1.15,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFBendy",
+  "xml": "characters/bf/bfBendy.xml",
+  "xmlPos": [
+   214.5,
+   13.5
+  ],
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   400.0,
+   -50.0
+  ]
+ },
+ "bfBendyAngry": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    87.0,
+    -39.0
+   ],
+   "singRIGHT": [
+    -6.0,
+    5.0
+   ],
+   "singLEFT": [
+    3.0,
+    49.0
+   ],
+   "singDOWN": [
+    -61.0,
+    -2.0
+   ],
+   "singUPmiss": [
+    98.0,
+    -61.0
+   ],
+   "singRIGHTmiss": [
+    12.0,
+    -40.0
+   ],
+   "singLEFTmiss": [
+    15.0,
+    0.0
+   ],
+   "singDOWNmiss": [
+    -30.0,
+    -50.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": null,
+  "image": "characters/boyfriend/BF_BendyAngry",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   720.0,
+   -50.0
+  ]
+ },
+ "bfBendyNM": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance copy 2 instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP copy 2 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT copy 2 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT copy 2 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN copy 2 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "U-Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "L-Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "R-Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "D-Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "running": {
+    "name": "running",
+    "prefix": "RUN BITCH instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "dodge": {
+    "name": "dodge",
+    "prefix": "Dodge instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "hurt": {
+    "name": "hurt",
+    "prefix": "Ouch instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "ouchy": {
+    "name": "ouchy",
+    "prefix": "Ouch instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "attackLeft": {
+    "name": "attackLeft",
+    "prefix": "Attack instance 1",
+    "fps": 28,
+    "loop": false
+   },
+   "attackRight": {
+    "name": "attackRight",
+    "prefix": "Attack instance 2",
+    "fps": 28,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss",
+   "running",
+   "dodge",
+   "hurt",
+   "ouchy",
+   "attackLeft",
+   "attackRight"
+  ],
+  "offsets": {
+   "idle": [
+    -205.0,
+    0.0
+   ],
+   "singUP": [
+    -136.0,
+    -39.0
+   ],
+   "singRIGHT": [
+    -200.0,
+    -21.0
+   ],
+   "singLEFT": [
+    -205.0,
+    55.0
+   ],
+   "singDOWN": [
+    -244.0,
+    -20.0
+   ],
+   "singUPmiss": [
+    -63.0,
+    -43.0
+   ],
+   "singRIGHTmiss": [
+    -170.0,
+    38.0
+   ],
+   "singLEFTmiss": [
+    -166.0,
+    -13.0
+   ],
+   "singDOWNmiss": [
+    -236.0,
+    1.0
+   ],
+   "dodge": [
+    -186.0,
+    15.0
+   ],
+   "ouchy": [
+    -6.0,
+    15.0
+   ],
+   "hurt": [
+    -4.0,
+    10.0
+   ],
+   "attackRight": [
+    -6.0,
+    -40.0
+   ],
+   "attackLeft": [
+    -5.0,
+    537.0
+   ],
+   "running": [
+    -145.0,
+    1931.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BoyFriend_NM_Bendy",
+  "startAnim": "idle",
+  "vcalls": [
+   [
+    "v1c8",
+    null,
+    [
+     1.15,
+     null
+    ]
+   ]
+  ],
+  "healthIcon": null,
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   720.0,
+   -50.0
+  ]
+ },
+ "bfBendyNMFlip": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance copy 2 instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP copy 2 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT copy 2 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT copy 2 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN copy 2 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "U-Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "L-Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "R-Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "D-Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "running": {
+    "name": "running",
+    "prefix": "RUN BITCH instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "dodge": {
+    "name": "dodge",
+    "prefix": "Dodge instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "hurt": {
+    "name": "hurt",
+    "prefix": "Ouch instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "ouchy": {
+    "name": "ouchy",
+    "prefix": "Ouch instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "attackLeft": {
+    "name": "attackLeft",
+    "prefix": "Attack instance 1",
+    "fps": 28,
+    "loop": false
+   },
+   "attackRight": {
+    "name": "attackRight",
+    "prefix": "Attack instance 2",
+    "fps": 28,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss",
+   "running",
+   "dodge",
+   "hurt",
+   "ouchy",
+   "attackLeft",
+   "attackRight"
+  ],
+  "offsets": {
+   "idle": [
+    -205.0,
+    0.0
+   ],
+   "singUP": [
+    -126.0,
+    21.0
+   ],
+   "singRIGHT": [
+    -196.0,
+    112.0
+   ],
+   "singLEFT": [
+    -205.0,
+    -16.0
+   ],
+   "singDOWN": [
+    -244.0,
+    -20.0
+   ],
+   "singUPmiss": [
+    -63.0,
+    -43.0
+   ],
+   "singRIGHTmiss": [
+    -170.0,
+    38.0
+   ],
+   "singLEFTmiss": [
+    -176.0,
+    127.0
+   ],
+   "singDOWNmiss": [
+    -236.0,
+    1.0
+   ],
+   "dodge": [
+    -186.0,
+    15.0
+   ],
+   "ouchy": [
+    -6.0,
+    85.0
+   ],
+   "hurt": [
+    -6.0,
+    85.0
+   ],
+   "attackRight": [
+    4.0,
+    30.0
+   ],
+   "attackLeft": [
+    -5.0,
+    537.0
+   ],
+   "running": [
+    -135.0,
+    1.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BoyFriend_NM_Bendy",
+  "startAnim": "idle",
+  "vcalls": [
+   [
+    "v1c8",
+    null,
+    [
+     1.15,
+     null
+    ]
+   ]
+  ],
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   720.0,
+   -50.0
+  ]
+ },
+ "bfChase": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Run_cycle instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "Run_When Bendy is Close instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Leftt instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Rightt instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "Up Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "Left Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "Right Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "Down Miss instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "idle-alt",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    -5.0
+   ],
+   "idle-alt": [
+    0.0,
+    -5.0
+   ],
+   "singUP": [
+    0.0,
+    -2.0
+   ],
+   "singRIGHT": [
+    -5.0,
+    -6.0
+   ],
+   "singLEFT": [
+    -6.0,
+    5.0
+   ],
+   "singDOWN": [
+    -2.0,
+    4.0
+   ],
+   "singUPmiss": [
+    -15.0,
+    -7.0
+   ],
+   "singRIGHTmiss": [
+    -18.0,
+    7.0
+   ],
+   "singLEFTmiss": [
+    -19.0,
+    -5.0
+   ],
+   "singDOWNmiss": [
+    -19.0,
+    3.0
+   ]
+  },
+  "zoom": 1.4,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/NM_run_BF",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "cameraPosition": [
+   50.0,
+   -100.0
+  ],
+  "fields": {
+   "constantLooping": "1"
+  }
+ },
+ "bfChaseDark": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Run_cycle instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "Run_When Bendy is Close instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Leftt instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Rightt instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "Up Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "Left Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "Right Miss instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "Down Miss instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "idle-alt",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    -5.0
+   ],
+   "idle-alt": [
+    0.0,
+    -5.0
+   ],
+   "singUP": [
+    0.0,
+    -2.0
+   ],
+   "singRIGHT": [
+    -5.0,
+    -6.0
+   ],
+   "singLEFT": [
+    -6.0,
+    5.0
+   ],
+   "singDOWN": [
+    -2.0,
+    4.0
+   ],
+   "singUPmiss": [
+    -15.0,
+    -7.0
+   ],
+   "singRIGHTmiss": [
+    -18.0,
+    7.0
+   ],
+   "singLEFTmiss": [
+    -19.0,
+    -5.0
+   ],
+   "singDOWNmiss": [
+    -19.0,
+    3.0
+   ]
+  },
+  "zoom": 1.4,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/NM-run-BF-Dark",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "cameraPosition": [
+   50.0,
+   -150.0
+  ],
+  "fields": {
+   "constantLooping": "1"
+  }
+ },
+ "bfDuo": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "attack": {
+    "name": "attack",
+    "prefix": "0BF attack instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "hurt": {
+    "name": "hurt",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "dodge": {
+    "name": "dodge",
+    "prefix": "boyfriend dodge instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "idle-alt",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss",
+   "attack",
+   "hurt",
+   "dodge"
+  ],
+  "offsets": {
+   "idle": [
+    1.0,
+    -2.0
+   ],
+   "idle-alt": [
+    1.0,
+    -2.0
+   ],
+   "singUP": [
+    56.0,
+    -50.0
+   ],
+   "singRIGHT": [
+    1.0,
+    -39.0
+   ],
+   "singLEFT": [
+    -1.0,
+    37.0
+   ],
+   "singDOWN": [
+    -40.0,
+    -31.0
+   ],
+   "singUPmiss": [
+    20.0,
+    -58.0
+   ],
+   "singRIGHTmiss": [
+    26.0,
+    -60.0
+   ],
+   "singLEFTmiss": [
+    22.0,
+    -22.0
+   ],
+   "singDOWNmiss": [
+    -13.0,
+    -33.0
+   ],
+   "attack": [
+    -10.0,
+    1078.0
+   ],
+   "hurt": [
+    20.0,
+    -59.0
+   ],
+   "dodge": [
+    -8.0,
+    -20.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/bfDuo",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   365.0,
+   -50.0
+  ]
+ },
+ "bfFall": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Idle",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up",
+    "fps": 24,
+    "loop": true
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right",
+    "fps": 24,
+    "loop": true
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left",
+    "fps": 24,
+    "loop": true
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down",
+    "fps": 24,
+    "loop": true
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "Up",
+    "fps": 24,
+    "loop": true
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "Right",
+    "fps": 24,
+    "loop": true
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "Left",
+    "fps": 24,
+    "loop": true
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "Down",
+    "fps": 24,
+    "loop": true
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    -1.0,
+    -3.0
+   ],
+   "singUP": [
+    17.0,
+    -19.0
+   ],
+   "singRIGHT": [
+    13.0,
+    -8.0
+   ],
+   "singLEFT": [
+    4.0,
+    -8.0
+   ],
+   "singDOWN": [
+    -10.0,
+    -10.0
+   ],
+   "singUPmiss": [
+    17.0,
+    -19.0
+   ],
+   "singRIGHTmiss": [
+    13.0,
+    -8.0
+   ],
+   "singLEFTmiss": [
+    4.0,
+    -8.0
+   ],
+   "singDOWNmiss": [
+    -10.0,
+    -10.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BfFall",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -150.0,
+   150.0
+  ],
+  "fields": {
+   "constantLooping": "1"
+  }
+ },
+ "bfFinal": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance",
+    "fps": 24,
+    "loop": false
+   },
+   "idle-alt2": {
+    "name": "idle-alt2",
+    "prefix": "Idle Alt",
+    "fps": 24,
+    "loop": false
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "Idle Alt Up",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP0",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT0",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT0",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN0",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS",
+    "fps": 24,
+    "loop": false
+   },
+   "attack": {
+    "name": "attack",
+    "prefix": "0BF attack",
+    "fps": 24,
+    "loop": false
+   },
+   "hurt": {
+    "name": "hurt",
+    "prefix": "BF hit",
+    "fps": 24,
+    "loop": false
+   },
+   "dodge": {
+    "name": "dodge",
+    "prefix": "boyfriend dodge",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "idle-alt2",
+   "idle-alt",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss",
+   "attack",
+   "hurt",
+   "dodge"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "idle-alt": [
+    2.0,
+    -4.0
+   ],
+   "idle-alt2": [
+    2.0,
+    -4.0
+   ],
+   "singUP": [
+    55.0,
+    -51.0
+   ],
+   "singRIGHT": [
+    1.0,
+    -38.0
+   ],
+   "singLEFT": [
+    3.0,
+    24.0
+   ],
+   "singDOWN": [
+    -35.0,
+    -32.0
+   ],
+   "singUPmiss": [
+    17.0,
+    -60.0
+   ],
+   "singRIGHTmiss": [
+    24.0,
+    -60.0
+   ],
+   "singLEFTmiss": [
+    19.0,
+    -27.0
+   ],
+   "singDOWNmiss": [
+    -17.0,
+    -37.0
+   ],
+   "attack": [
+    -7.0,
+    1069.0
+   ],
+   "hurt": [
+    53.0,
+    42.0
+   ],
+   "dodge": [
+    -7.0,
+    -20.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BF_FINALE",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   400.0,
+   -120.0
+  ]
+ },
+ "bfGuitarNormal": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    27.0,
+    -5.0
+   ],
+   "singRIGHT": [
+    -8.0,
+    -18.0
+   ],
+   "singLEFT": [
+    -10.0,
+    57.0
+   ],
+   "singDOWN": [
+    -20.0,
+    6.0
+   ],
+   "singUPmiss": [
+    -3.0,
+    -46.0
+   ],
+   "singRIGHTmiss": [
+    -8.0,
+    -44.0
+   ],
+   "singLEFTmiss": [
+    -11.0,
+    7.0
+   ],
+   "singDOWNmiss": [
+    -29.0,
+    -25.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BfGuitar",
+  "startAnim": "idle",
+  "positionArray": [
+   -615.0,
+   65.0
+  ],
+  "cameraPosition": [
+   -70.0,
+   100.0
+  ]
+ },
+ "bfNMC": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE UP MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "attack": {
+    "name": "attack",
+    "prefix": "0BF attack instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "dodge": {
+    "name": "dodge",
+    "prefix": "boyfriend dodge instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "hurt": {
+    "name": "hurt",
+    "prefix": "BF hit instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss",
+   "attack",
+   "dodge",
+   "hurt"
+  ],
+  "offsets": {
+   "idle": [
+    -4.0,
+    2.0
+   ],
+   "singUP": [
+    -52.0,
+    56.0
+   ],
+   "singRIGHT": [
+    -39.0,
+    2.0
+   ],
+   "singLEFT": [
+    25.0,
+    -1.0
+   ],
+   "singDOWN": [
+    -32.0,
+    -35.0
+   ],
+   "singUPmiss": [
+    -60.0,
+    17.0
+   ],
+   "singRIGHTmiss": [
+    -60.0,
+    24.0
+   ],
+   "singLEFTmiss": [
+    -27.0,
+    19.0
+   ],
+   "singDOWNmiss": [
+    -57.0,
+    22.0
+   ],
+   "attack": [
+    1093.0,
+    -7.0
+   ],
+   "dodge": [
+    -20.0,
+    -10.0
+   ],
+   "hurt": [
+    44.0,
+    54.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BoyFriend_NMC",
+  "xml": "characters/bf/bfNMC.xml",
+  "xmlPos": [
+   -135.5,
+   160.0
+  ],
+  "healthIcon": "bf",
+  "startAnim": "idle",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   720.0,
+   -50.0
+  ]
+ },
+ "bfNMS": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    -5.0,
+    0.0
+   ],
+   "singUP": [
+    -53.0,
+    55.0
+   ],
+   "singRIGHT": [
+    -39.0,
+    3.0
+   ],
+   "singLEFT": [
+    24.0,
+    -3.0
+   ],
+   "singDOWN": [
+    -26.0,
+    -37.0
+   ],
+   "singUPmiss": [
+    -55.0,
+    14.0
+   ],
+   "singRIGHTmiss": [
+    -63.0,
+    24.0
+   ],
+   "singLEFTmiss": [
+    -30.0,
+    21.0
+   ],
+   "singDOWNmiss": [
+    -37.0,
+    -24.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BF-BS-shader",
+  "xml": "characters/bf/bfNMS.xml",
+  "xmlPos": [
+   -135.5,
+   160.0
+  ],
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   300.0,
+   -50.0
+  ]
+ },
+ "bfNormal": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE UP MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "attack": {
+    "name": "attack",
+    "prefix": "0BF attack instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss",
+   "attack"
+  ],
+  "offsets": {
+   "idle": [
+    -4.0,
+    2.0
+   ],
+   "singUP": [
+    -52.0,
+    56.0
+   ],
+   "singRIGHT": [
+    -40.0,
+    5.0
+   ],
+   "singLEFT": [
+    26.0,
+    -1.0
+   ],
+   "singDOWN": [
+    -32.0,
+    -35.0
+   ],
+   "singUPmiss": [
+    -60.0,
+    17.0
+   ],
+   "singRIGHTmiss": [
+    -60.0,
+    24.0
+   ],
+   "singLEFTmiss": [
+    -28.0,
+    28.0
+   ],
+   "singDOWNmiss": [
+    -56.0,
+    22.0
+   ],
+   "attack": [
+    1083.0,
+    -7.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFMain",
+  "xml": "characters/bf/bfNormal.xml",
+  "xmlPos": [
+   -135.5,
+   160.0
+  ],
+  "startAnim": "idle",
+  "healthIcon": null,
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   720.0,
+   -50.0
+  ]
+ },
+ "bfPov": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "dodge": {
+    "name": "dodge",
+    "prefix": "boyfriend dodge instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "dodge",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    51.0,
+    -13.0
+   ],
+   "singRIGHT": [
+    16.0,
+    -2.0
+   ],
+   "singLEFT": [
+    5.0,
+    52.0
+   ],
+   "singDOWN": [
+    -10.0,
+    9.0
+   ],
+   "singUPmiss": [
+    30.0,
+    -18.0
+   ],
+   "singRIGHTmiss": [
+    32.0,
+    -18.0
+   ],
+   "singLEFTmiss": [
+    24.0,
+    9.0
+   ],
+   "singDOWNmiss": [
+    54.0,
+    -20.0
+   ],
+   "dodge": [
+    -8.0,
+    -9.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BfPov",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -150.0,
+   -150.0
+  ]
+ },
+ "bfRain": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "attack": {
+    "name": "attack",
+    "prefix": "0BF attack instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "hurt": {
+    "name": "hurt",
+    "prefix": "BF hit instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "dodge": {
+    "name": "dodge",
+    "prefix": "boyfriend dodge instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss",
+   "attack",
+   "hurt",
+   "dodge"
+  ],
+  "offsets": {
+   "idle": [
+    -4.0,
+    2.0
+   ],
+   "singUP": [
+    -52.0,
+    56.0
+   ],
+   "singRIGHT": [
+    -38.0,
+    1.0
+   ],
+   "singLEFT": [
+    35.0,
+    -6.0
+   ],
+   "singDOWN": [
+    -32.0,
+    -35.0
+   ],
+   "singUPmiss": [
+    -60.0,
+    17.0
+   ],
+   "singRIGHTmiss": [
+    -60.0,
+    24.0
+   ],
+   "singLEFTmiss": [
+    -27.0,
+    19.0
+   ],
+   "singDOWNmiss": [
+    -37.0,
+    -17.0
+   ],
+   "attack": [
+    1083.0,
+    -7.0
+   ],
+   "hurt": [
+    40.0,
+    50.0
+   ],
+   "dodge": [
+    -20.0,
+    -10.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFRain",
+  "xml": "characters/bf/bfRain.xml",
+  "xmlPos": [
+   -137.0,
+   158.5
+  ],
+  "healthIcon": null,
+  "startAnim": "idle",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   720.0,
+   -50.0
+  ]
+ },
+ "bfRun": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Run_cycle instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "Run_When Bendy is Close instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Rightt instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Leftt instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "Up Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "Right Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "Left Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "Down Miss instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "idle-alt",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    -5.0,
+    0.0
+   ],
+   "idle-alt": [
+    -5.0,
+    0.0
+   ],
+   "singUP": [
+    -2.0,
+    0.0
+   ],
+   "singRIGHT": [
+    -6.0,
+    -5.0
+   ],
+   "singLEFT": [
+    5.0,
+    -6.0
+   ],
+   "singDOWN": [
+    4.0,
+    -2.0
+   ],
+   "singUPmiss": [
+    -7.0,
+    -15.0
+   ],
+   "singRIGHTmiss": [
+    7.0,
+    -18.0
+   ],
+   "singLEFTmiss": [
+    -5.0,
+    -19.0
+   ],
+   "singDOWNmiss": [
+    3.0,
+    -19.0
+   ]
+  },
+  "zoom": 1.4,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFRun",
+  "xml": "characters/bf/bfRun.xml",
+  "xmlPos": [
+   478.0,
+   226.5
+  ],
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   50.0,
+   -100.0
+  ],
+  "fields": {
+   "constantLooping": "1"
+  }
+ },
+ "bfRunDark": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Run_cycle instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "Run_When Bendy is Close instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Rightt instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Leftt instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "Up Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "Right Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "Left Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "Down Miss instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "idle-alt",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    -5.0,
+    0.0
+   ],
+   "idle-alt": [
+    -5.0,
+    0.0
+   ],
+   "singUP": [
+    -2.0,
+    0.0
+   ],
+   "singRIGHT": [
+    -6.0,
+    -5.0
+   ],
+   "singLEFT": [
+    5.0,
+    -6.0
+   ],
+   "singDOWN": [
+    4.0,
+    -2.0
+   ],
+   "singUPmiss": [
+    -7.0,
+    -15.0
+   ],
+   "singRIGHTmiss": [
+    7.0,
+    -18.0
+   ],
+   "singLEFTmiss": [
+    -5.0,
+    -19.0
+   ],
+   "singDOWNmiss": [
+    3.0,
+    -19.0
+   ]
+  },
+  "zoom": 1.4,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFRunDark",
+  "xml": "characters/bf/bfRunDark.xml",
+  "xmlPos": [
+   478.0,
+   226.5
+  ],
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   50.0,
+   -100.0
+  ],
+  "fields": {
+   "constantLooping": "1"
+  }
+ },
+ "bfSans2": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "U-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "R-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "L-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "D-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "attack": {
+    "name": "attack",
+    "prefix": "0BF attack instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss",
+   "attack"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    -49.0,
+    58.0
+   ],
+   "singRIGHT": [
+    -34.0,
+    3.0
+   ],
+   "singLEFT": [
+    29.0,
+    -3.0
+   ],
+   "singDOWN": [
+    -23.0,
+    -32.0
+   ],
+   "singUPmiss": [
+    -56.0,
+    113.0
+   ],
+   "singRIGHTmiss": [
+    -26.0,
+    25.0
+   ],
+   "singLEFTmiss": [
+    15.0,
+    23.0
+   ],
+   "singDOWNmiss": [
+    -34.0,
+    -24.0
+   ],
+   "attack": [
+    1091.0,
+    -10.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFHall",
+  "xml": "characters/bf/bfSans.xml",
+  "xmlPos": [
+   -135.5,
+   160.0
+  ],
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   720.0,
+   -50.0
+  ]
+ },
+ "bfSans": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "U-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "R-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "L-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "D-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "attack": {
+    "name": "attack",
+    "prefix": "0BF attack instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss",
+   "attack"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    -49.0,
+    58.0
+   ],
+   "singRIGHT": [
+    -34.0,
+    3.0
+   ],
+   "singLEFT": [
+    29.0,
+    -3.0
+   ],
+   "singDOWN": [
+    -23.0,
+    -32.0
+   ],
+   "singUPmiss": [
+    -56.0,
+    113.0
+   ],
+   "singRIGHTmiss": [
+    -26.0,
+    25.0
+   ],
+   "singLEFTmiss": [
+    15.0,
+    23.0
+   ],
+   "singDOWNmiss": [
+    -34.0,
+    -24.0
+   ],
+   "attack": [
+    1091.0,
+    -10.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFHall",
+  "xml": "characters/bf/bfSans.xml",
+  "xmlPos": [
+   -135.5,
+   160.0
+  ],
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   720.0,
+   -50.0
+  ],
+  "aliasOf": "bfSans2"
+ },
+ "bfWF": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    -4.0,
+    2.0
+   ],
+   "singUP": [
+    -52.0,
+    58.0
+   ],
+   "singRIGHT": [
+    -38.0,
+    4.0
+   ],
+   "singLEFT": [
+    29.0,
+    -1.0
+   ],
+   "singDOWN": [
+    -29.0,
+    -37.0
+   ],
+   "singUPmiss": [
+    -60.0,
+    17.0
+   ],
+   "singRIGHTmiss": [
+    -60.0,
+    25.0
+   ],
+   "singLEFTmiss": [
+    -27.0,
+    24.0
+   ],
+   "singDOWNmiss": [
+    -37.0,
+    -17.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFWaterfall",
+  "xml": "characters/bf/bfWF.xml",
+  "xmlPos": [
+   -135.5,
+   160.0
+  ],
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   680.0,
+   -50.0
+  ]
+ },
+ "bfbattle": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BfOuch instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BfOuch instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BfOuch instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BfOuch instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    -5.0,
+    0.0
+   ],
+   "singUP": [
+    -52.0,
+    56.0
+   ],
+   "singRIGHT": [
+    -38.0,
+    -9.0
+   ],
+   "singLEFT": [
+    5.0,
+    -15.0
+   ],
+   "singDOWN": [
+    -11.0,
+    -26.0
+   ],
+   "singUPmiss": [
+    32.0,
+    74.0
+   ],
+   "singRIGHTmiss": [
+    32.0,
+    74.0
+   ],
+   "singLEFTmiss": [
+    32.0,
+    74.0
+   ],
+   "singDOWNmiss": [
+    32.0,
+    74.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/UT BF",
+  "xml": "characters/bf/bfUT.xml",
+  "xmlPos": [
+   417.5,
+   156.0
+  ],
+  "healthIcon": "bf",
+  "cameraPosition": [
+   -100.0,
+   0.0
+  ],
+  "startAnim": "idle"
+ },
+ "bfbattleChoma": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BfOuch instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BfOuch instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BfOuch instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BfOuch instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    -5.0
+   ],
+   "singUP": [
+    83.0,
+    -99.0
+   ],
+   "singRIGHT": [
+    -7.0,
+    -112.0
+   ],
+   "singLEFT": [
+    -2.0,
+    38.0
+   ],
+   "singDOWN": [
+    -15.0,
+    -21.0
+   ],
+   "singUPmiss": [
+    -14.0,
+    20.0
+   ],
+   "singRIGHTmiss": [
+    -14.0,
+    20.0
+   ],
+   "singLEFTmiss": [
+    -14.0,
+    20.0
+   ],
+   "singDOWNmiss": [
+    -14.0,
+    20.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/boyfriendUT",
+  "healthIcon": "bf",
+  "cameraPosition": [
+   -100.0,
+   0.0
+  ],
+  "startAnim": "idle"
+ },
+ "bfchara": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "0Idle instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "0UPPP instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "0EEEE instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "0EERR instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "0Ouu instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "U-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "L-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "R-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "D-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "firstDeath": {
+    "name": "firstDeath",
+    "prefix": "gdgdg instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "attack": {
+    "name": "attack",
+    "prefix": "0BF attack copy instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss",
+   "firstDeath",
+   "attack"
+  ],
+  "offsets": {
+   "idle": [
+    -5.0,
+    0.0
+   ],
+   "singUP": [
+    -46.0,
+    57.0
+   ],
+   "singRIGHT": [
+    -37.0,
+    -2.0
+   ],
+   "singLEFT": [
+    66.0,
+    -5.0
+   ],
+   "singDOWN": [
+    -20.0,
+    -30.0
+   ],
+   "singUPmiss": [
+    -59.0,
+    107.0
+   ],
+   "singRIGHTmiss": [
+    -28.0,
+    24.0
+   ],
+   "singLEFTmiss": [
+    13.0,
+    21.0
+   ],
+   "singDOWNmiss": [
+    -33.0,
+    -20.0
+   ],
+   "firstDeath": [
+    10.0,
+    30.0
+   ],
+   "attack": [
+    1107.0,
+    -13.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFChara",
+  "xml": "characters/bf/bfchara.xml",
+  "xmlPos": [
+   -146.0,
+   160.0
+  ],
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   720.0,
+   -50.0
+  ]
+ },
+ "bfded": {
+  "anims": {
+   "firstDeath": {
+    "name": "firstDeath",
+    "prefix": "BF dies instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "deathLoop": {
+    "name": "deathLoop",
+    "prefix": "BF Dead Loop instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "deathConfirm": {
+    "name": "deathConfirm",
+    "prefix": "BF Dead confirm instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "firstDeath",
+   "deathLoop",
+   "deathConfirm"
+  ],
+  "offsets": {
+   "firstDeath": [
+    11.0,
+    37.0
+   ],
+   "deathLoop": [
+    5.0,
+    37.0
+   ],
+   "deathConfirm": [
+    69.0,
+    37.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFDeathFrames",
+  "startAnim": "firstDeath",
+  "healthIcon": "bf"
+ },
+ "bfswagFull": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "attack": {
+    "name": "attack",
+    "prefix": "0BF attack instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "hurt": {
+    "name": "hurt",
+    "prefix": "BF hit instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "dodge": {
+    "name": "dodge",
+    "prefix": "boyfriend dodge instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss",
+   "attack",
+   "hurt",
+   "dodge"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "singUP": [
+    16.0,
+    -32.0
+   ],
+   "singRIGHT": [
+    -5.0,
+    -47.0
+   ],
+   "singLEFT": [
+    -5.0,
+    -23.0
+   ],
+   "singDOWN": [
+    -55.0,
+    -2.0
+   ],
+   "singUPmiss": [
+    15.0,
+    -59.0
+   ],
+   "singRIGHTmiss": [
+    18.0,
+    -22.0
+   ],
+   "singLEFTmiss": [
+    19.0,
+    -67.0
+   ],
+   "singDOWNmiss": [
+    -17.0,
+    -37.0
+   ],
+   "attack": [
+    -15.0,
+    1061.0
+   ],
+   "hurt": [
+    154.0,
+    228.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BFMainFull",
+  "healthIcon": "bf",
+  "startAnim": "idle",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   720.0,
+   -50.0
+  ]
+ },
+ "bfwhoareyou": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF annoyed instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP copy instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT copy instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT copy instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN copy instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "U-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "R-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "L-Miss instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "D-Miss instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    -5.0,
+    0.0
+   ],
+   "singUP": [
+    -40.0,
+    37.0
+   ],
+   "singRIGHT": [
+    -31.0,
+    0.0
+   ],
+   "singLEFT": [
+    12.0,
+    -4.0
+   ],
+   "singDOWN": [
+    -15.0,
+    -24.0
+   ],
+   "singUPmiss": [
+    -43.0,
+    74.0
+   ],
+   "singRIGHTmiss": [
+    4.0,
+    15.0
+   ],
+   "singLEFTmiss": [
+    -19.0,
+    15.0
+   ],
+   "singDOWNmiss": [
+    -20.0,
+    -17.0
+   ]
+  },
+  "zoom": 1.481171548117155,
+  "scale": null,
+  "flipX": true,
+  "library": "shared",
+  "image": "characters/boyfriend/BoyfriendBendy",
+  "xml": "characters/bf/bfWhoareyou.xml",
+  "xmlPos": [
+   507.0,
+   233.0
+  ],
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   250.0,
+   -50.0
+  ]
+ },
+ "cadence": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "backIdle": {
+    "name": "backIdle",
+    "prefix": "IdleBack instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "sideIdleRight": {
+    "name": "sideIdleRight",
+    "prefix": "IdleSide instance 1",
+    "fps": 20,
+    "loop": true
+   },
+   "sideIdleLeft": {
+    "name": "sideIdleLeft",
+    "prefix": "IdleSide instance 2",
+    "fps": 20,
+    "loop": true
+   },
+   "SideMoveRight1": {
+    "name": "SideMoveRight1",
+    "prefix": "WalkSide instance 2",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "SideMoveRight2": {
+    "name": "SideMoveRight2",
+    "prefix": "WalkSide instance 2",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "SideMoveLeft1": {
+    "name": "SideMoveLeft1",
+    "prefix": "WalkSide instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "SideMoveLeft2": {
+    "name": "SideMoveLeft2",
+    "prefix": "WalkSide instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "DownMove1": {
+    "name": "DownMove1",
+    "prefix": "WalkDown instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "DownMove2": {
+    "name": "DownMove2",
+    "prefix": "WalkDown instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "UpMove1": {
+    "name": "UpMove1",
+    "prefix": "WalkUp instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "UpMove2": {
+    "name": "UpMove2",
+    "prefix": "WalkUp instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "order": [
+   "idle",
+   "backIdle",
+   "sideIdleRight",
+   "sideIdleLeft",
+   "SideMoveRight1",
+   "SideMoveRight2",
+   "SideMoveLeft1",
+   "SideMoveLeft2",
+   "DownMove1",
+   "DownMove2",
+   "UpMove1",
+   "UpMove2"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "backIdle": [
+    0.0,
+    0.0
+   ],
+   "sideIdleRight": [
+    0.0,
+    0.0
+   ],
+   "sideIdleLeft": [
+    0.0,
+    0.0
+   ],
+   "SideMoveRight1": [
+    0.0,
+    0.0
+   ],
+   "SideMoveRight2": [
+    0.0,
+    0.0
+   ],
+   "SideMoveLeft1": [
+    0.0,
+    0.0
+   ],
+   "SideMoveLeft2": [
+    0.0,
+    0.0
+   ],
+   "DownMove1": [
+    0.0,
+    0.0
+   ],
+   "DownMove2": [
+    0.0,
+    0.0
+   ],
+   "UpMove1": [
+    0.0,
+    0.0
+   ],
+   "UpMove2": [
+    0.0,
+    0.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/BF",
+  "startAnim": "idle"
+ },
+ "charabattle": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE LEFT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE RIGHT instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BfOuch instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BfOuch instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BfOuch instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BfOuch instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "singUPmiss",
+   "singRIGHTmiss",
+   "singLEFTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    -5.0,
+    0.0
+   ],
+   "singUP": [
+    -2.0,
+    66.0
+   ],
+   "singRIGHT": [
+    -8.0,
+    -10.0
+   ],
+   "singLEFT": [
+    88.0,
+    -6.0
+   ],
+   "singDOWN": [
+    29.0,
+    -27.0
+   ],
+   "singUPmiss": [
+    1.0,
+    -26.0
+   ],
+   "singRIGHTmiss": [
+    1.0,
+    -26.0
+   ],
+   "singLEFTmiss": [
+    1.0,
+    -26.0
+   ],
+   "singDOWNmiss": [
+    1.0,
+    -26.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/boyfriend/CharaUT",
+  "xml": "characters/bf/bfCharaUT.xml",
+  "xmlPos": [
+   396.0,
+   156.0
+  ],
+  "healthIcon": "bf"
+ },
+ "chomaBF": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "laugh": {
+    "name": "laugh",
+    "prefix": "laugh instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "laugh",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "singUP": [
+    54.0,
+    -53.0
+   ],
+   "laugh": [
+    12.0,
+    -57.0
+   ],
+   "singRIGHT": [
+    -6.0,
+    -71.0
+   ],
+   "singLEFT": [
+    8.0,
+    24.0
+   ],
+   "singDOWN": [
+    -30.0,
+    -74.0
+   ],
+   "singUPmiss": [
+    26.0,
+    -34.0
+   ],
+   "singRIGHTmiss": [
+    50.0,
+    -92.0
+   ],
+   "singLEFTmiss": [
+    58.0,
+    -45.0
+   ],
+   "singDOWNmiss": [
+    10.0,
+    -92.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/chomaBFNew",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -450.0,
+   -80.0
+  ]
+ },
+ "chomaBFFinal": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "anim": {
+    "name": "anim",
+    "prefix": "Bfanim instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "anim",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "anim": [
+    10.0,
+    20.0
+   ],
+   "singUP": [
+    60.0,
+    -70.0
+   ],
+   "singRIGHT": [
+    -9.0,
+    -61.0
+   ],
+   "singLEFT": [
+    -8.0,
+    14.0
+   ],
+   "singDOWN": [
+    -48.0,
+    -53.0
+   ],
+   "singUPmiss": [
+    25.0,
+    -66.0
+   ],
+   "singRIGHTmiss": [
+    17.0,
+    -66.0
+   ],
+   "singLEFTmiss": [
+    18.0,
+    -52.0
+   ],
+   "singDOWNmiss": [
+    -20.0,
+    -62.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/boyfriendFinal",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   -65.0
+  ]
+ },
+ "chomaBFFull": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "anim": {
+    "name": "anim",
+    "prefix": "Bfanim instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "anim",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "anim": [
+    21.0,
+    -36.0
+   ],
+   "singUP": [
+    68.0,
+    -66.0
+   ],
+   "singRIGHT": [
+    -2.0,
+    -63.0
+   ],
+   "singLEFT": [
+    -1.0,
+    13.0
+   ],
+   "singDOWN": [
+    -41.0,
+    -53.0
+   ],
+   "singUPmiss": [
+    25.0,
+    -66.0
+   ],
+   "singRIGHTmiss": [
+    17.0,
+    -66.0
+   ],
+   "singLEFTmiss": [
+    18.0,
+    -52.0
+   ],
+   "singDOWNmiss": [
+    -20.0,
+    -62.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/boyfriend",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   -65.0
+  ]
+ },
+ "chomaBFFullBendy": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "singUP": [
+    58.0,
+    -66.0
+   ],
+   "singRIGHT": [
+    -10.0,
+    -62.0
+   ],
+   "singLEFT": [
+    -8.0,
+    13.0
+   ],
+   "singDOWN": [
+    -51.0,
+    -48.0
+   ],
+   "singUPmiss": [
+    12.0,
+    -66.0
+   ],
+   "singRIGHTmiss": [
+    8.0,
+    -71.0
+   ],
+   "singLEFTmiss": [
+    8.0,
+    -49.0
+   ],
+   "singDOWNmiss": [
+    -21.0,
+    -60.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/boyfriendBendy",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   80.0,
+   -100.0
+  ]
+ },
+ "chomaBFFullGuitar": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "singUP": [
+    68.0,
+    -33.0
+   ],
+   "singRIGHT": [
+    -2.0,
+    9.0
+   ],
+   "singLEFT": [
+    2.0,
+    109.0
+   ],
+   "singDOWN": [
+    -48.0,
+    6.0
+   ],
+   "singUPmiss": [
+    68.0,
+    -33.0
+   ],
+   "singRIGHTmiss": [
+    -2.0,
+    9.0
+   ],
+   "singLEFTmiss": [
+    2.0,
+    109.0
+   ],
+   "singDOWNmiss": [
+    -48.0,
+    6.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/boyfriendGuitar",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   -65.0
+  ]
+ },
+ "chomaBFFullHall": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "singUP": [
+    68.0,
+    -66.0
+   ],
+   "singRIGHT": [
+    -2.0,
+    -66.0
+   ],
+   "singLEFT": [
+    2.0,
+    13.0
+   ],
+   "singDOWN": [
+    -41.0,
+    -53.0
+   ],
+   "singUPmiss": [
+    25.0,
+    -66.0
+   ],
+   "singRIGHTmiss": [
+    17.0,
+    -66.0
+   ],
+   "singLEFTmiss": [
+    18.0,
+    -52.0
+   ],
+   "singDOWNmiss": [
+    -20.0,
+    -62.0
+   ]
+  },
+  "zoom": 0.8,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/boyfriendHall",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   -30.0
+  ]
+ },
+ "chomaBFFullWF": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT MISS instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN MISS instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "singUP": [
+    68.0,
+    -66.0
+   ],
+   "singRIGHT": [
+    -2.0,
+    -66.0
+   ],
+   "singLEFT": [
+    2.0,
+    13.0
+   ],
+   "singDOWN": [
+    -41.0,
+    -53.0
+   ],
+   "singUPmiss": [
+    25.0,
+    -66.0
+   ],
+   "singRIGHTmiss": [
+    17.0,
+    -66.0
+   ],
+   "singLEFTmiss": [
+    18.0,
+    -52.0
+   ],
+   "singDOWNmiss": [
+    -20.0,
+    -62.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/boyfriendWF",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   -65.0
+  ]
+ },
+ "chomaBFGuitar": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "singUP": [
+    59.0,
+    3.0
+   ],
+   "singRIGHT": [
+    -10.0,
+    -32.0
+   ],
+   "singLEFT": [
+    -4.0,
+    76.0
+   ],
+   "singDOWN": [
+    -30.0,
+    -24.0
+   ],
+   "singUPmiss": [
+    59.0,
+    3.0
+   ],
+   "singRIGHTmiss": [
+    -10.0,
+    -32.0
+   ],
+   "singLEFTmiss": [
+    -4.0,
+    76.0
+   ],
+   "singDOWNmiss": [
+    -30.0,
+    -24.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/ChomaBFGuitar",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -450.0,
+   -80.0
+  ]
+ },
+ "chomaBFRun": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "BF idle dance instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 26,
+    "loop": true
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 26,
+    "loop": true
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 26,
+    "loop": true
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 26,
+    "loop": true
+   },
+   "singUPmiss": {
+    "name": "singUPmiss",
+    "prefix": "BF NOTE UP instance 1",
+    "fps": 26,
+    "loop": true
+   },
+   "singLEFTmiss": {
+    "name": "singLEFTmiss",
+    "prefix": "BF NOTE LEFT instance 1",
+    "fps": 26,
+    "loop": true
+   },
+   "singRIGHTmiss": {
+    "name": "singRIGHTmiss",
+    "prefix": "BF NOTE RIGHT instance 1",
+    "fps": 26,
+    "loop": true
+   },
+   "singDOWNmiss": {
+    "name": "singDOWNmiss",
+    "prefix": "BF NOTE DOWN instance 1",
+    "fps": 26,
+    "loop": true
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN",
+   "singUPmiss",
+   "singLEFTmiss",
+   "singRIGHTmiss",
+   "singDOWNmiss"
+  ],
+  "offsets": {
+   "idle": [
+    2.0,
+    -4.0
+   ],
+   "singUP": [
+    8.0,
+    -6.0
+   ],
+   "singRIGHT": [
+    -2.0,
+    -16.0
+   ],
+   "singLEFT": [
+    2.0,
+    3.0
+   ],
+   "singDOWN": [
+    -1.0,
+    -13.0
+   ],
+   "singUPmiss": [
+    8.0,
+    -6.0
+   ],
+   "singRIGHTmiss": [
+    -2.0,
+    -16.0
+   ],
+   "singLEFTmiss": [
+    2.0,
+    3.0
+   ],
+   "singDOWNmiss": [
+    -1.0,
+    -13.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/ChomaBFRun",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   -65.0
+  ]
+ },
+ "chomaBendy": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "bendoIdle",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "bendoUp",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "bendoLeft",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "bendoRight",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "bendoDown",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    -11.0,
+    205.0
+   ],
+   "singRIGHT": [
+    25.0,
+    281.0
+   ],
+   "singLEFT": [
+    1.0,
+    48.0
+   ],
+   "singDOWN": [
+    4.0,
+    127.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaBendy",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -565.0,
+   -180.0
+  ]
+ },
+ "chomaBendyFull": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Bendy Idle",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Bendy Up",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Bendy Left",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Bendy Right",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Bendy Down",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    130.0,
+    96.0
+   ],
+   "singRIGHT": [
+    -76.0,
+    60.0
+   ],
+   "singLEFT": [
+    -12.0,
+    250.0
+   ],
+   "singDOWN": [
+    -177.0,
+    67.0
+   ]
+  },
+  "zoom": 2.4,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaBendyFull",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   200.0,
+   50.0
+  ]
+ },
+ "chomaBendyFullNM": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Bendy Idle",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Bendy Up",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Bendy Left",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Bendy Right",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Bendy Down",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    -1.0
+   ],
+   "singUP": [
+    439.0,
+    -15.0
+   ],
+   "singRIGHT": [
+    30.0,
+    -131.0
+   ],
+   "singLEFT": [
+    98.0,
+    420.0
+   ],
+   "singDOWN": [
+    -117.0,
+    7.0
+   ]
+  },
+  "zoom": 2.4,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaBendyFullNM",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   200.0,
+   50.0
+  ]
+ },
+ "chomaBendyNM": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "bendoIdle",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "bendoUp",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "bendoLeft",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "bendoRight",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "bendoDown",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    -2.0,
+    205.0
+   ],
+   "singRIGHT": [
+    19.0,
+    271.0
+   ],
+   "singLEFT": [
+    0.0,
+    69.0
+   ],
+   "singDOWN": [
+    -26.0,
+    136.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaBendyNM",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -565.0,
+   -180.0
+  ]
+ },
+ "chomaBendyNMNew": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "bendoIdle",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "bendoUp",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "bendoLeft",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "bendoRight",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "bendoDown",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    -2.0,
+    244.0
+   ],
+   "singRIGHT": [
+    19.0,
+    261.0
+   ],
+   "singLEFT": [
+    -1.0,
+    58.0
+   ],
+   "singDOWN": [
+    14.0,
+    136.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaBendyNMNew",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -565.0,
+   -180.0
+  ]
+ },
+ "chomaCuphead": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    16.0,
+    24.0
+   ],
+   "singRIGHT": [
+    -23.0,
+    40.0
+   ],
+   "singLEFT": [
+    30.0,
+    100.0
+   ],
+   "singDOWN": [
+    0.0,
+    50.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaCuphead",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -565.0,
+   -180.0
+  ]
+ },
+ "chomaCupheadNM": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    16.0,
+    24.0
+   ],
+   "singRIGHT": [
+    -23.0,
+    40.0
+   ],
+   "singLEFT": [
+    30.0,
+    100.0
+   ],
+   "singDOWN": [
+    0.0,
+    50.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaCupheadNM",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -565.0,
+   -180.0
+  ]
+ },
+ "chomaCupheadNMNew": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    -1.0,
+    74.0
+   ],
+   "singRIGHT": [
+    -13.0,
+    30.0
+   ],
+   "singLEFT": [
+    30.0,
+    140.0
+   ],
+   "singDOWN": [
+    20.0,
+    50.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaCupheadNMNew",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -565.0,
+   -180.0
+  ]
+ },
+ "chomaCupheadfull": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Cuphead Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "CupheadUp instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Cuphead Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Cuphead Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Cuphead Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    9.0,
+    14.0
+   ],
+   "singRIGHT": [
+    -20.0,
+    -22.0
+   ],
+   "singLEFT": [
+    -30.0,
+    60.0
+   ],
+   "singDOWN": [
+    -33.0,
+    -70.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaCupFull",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   50.0
+  ]
+ },
+ "chomaCupheadfullNM": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "CupIdle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "CupheadUp instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Cuphead Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Cuphead Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Cuphead Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    125.0,
+    24.0
+   ],
+   "singRIGHT": [
+    -31.0,
+    8.0
+   ],
+   "singLEFT": [
+    0.0,
+    390.0
+   ],
+   "singDOWN": [
+    -5.0,
+    -10.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaCupFullNM",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   50.0
+  ]
+ },
+ "chomaCupheadfullWF": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Cuphead Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "CupheadUp instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Cuphead Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Cuphead Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Cuphead Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    9.0,
+    14.0
+   ],
+   "singRIGHT": [
+    -20.0,
+    -22.0
+   ],
+   "singLEFT": [
+    -30.0,
+    60.0
+   ],
+   "singDOWN": [
+    -33.0,
+    -70.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaCupFullWF",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   50.0
+  ]
+ },
+ "chomaSans": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "SansIdle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "SansUp instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "SansLeft instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "SansRight instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "SansDown instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    39.0,
+    -39.0
+   ],
+   "singRIGHT": [
+    3.0,
+    72.0
+   ],
+   "singLEFT": [
+    2.0,
+    6.0
+   ],
+   "singDOWN": [
+    -11.0,
+    -21.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/ChomaSans",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -565.0,
+   -180.0
+  ]
+ },
+ "chomaSansFull": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Sans Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Sans Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Sans Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Sans Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Sans Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    56.0,
+    24.0
+   ],
+   "singRIGHT": [
+    -4.0,
+    -33.0
+   ],
+   "singLEFT": [
+    -8.0,
+    69.0
+   ],
+   "singDOWN": [
+    -26.0,
+    -10.0
+   ]
+  },
+  "zoom": 0.8,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/SansFull",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   50.0
+  ]
+ },
+ "chomaSansFullNM": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Sans Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Sans Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Sans Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Sans Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Sans Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    -2.0,
+    0.0
+   ],
+   "singUP": [
+    311.0,
+    -3.0
+   ],
+   "singRIGHT": [
+    -38.0,
+    133.0
+   ],
+   "singLEFT": [
+    -39.0,
+    270.0
+   ],
+   "singDOWN": [
+    -26.0,
+    -4.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/ChomaSansNMFull",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   50.0
+  ]
+ },
+ "chomaSansFullNormal": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Sans Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Sans Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Sans Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Sans Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Sans Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    63.0,
+    27.0
+   ],
+   "singRIGHT": [
+    4.0,
+    -33.0
+   ],
+   "singLEFT": [
+    0.0,
+    71.0
+   ],
+   "singDOWN": [
+    -20.0,
+    -2.0
+   ]
+  },
+  "zoom": 0.8,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/SansFullNormal",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   50.0
+  ]
+ },
+ "chomaSansFullUT": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Sans Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Sans Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Sans Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Sans Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Sans Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    26.0,
+    -22.0
+   ],
+   "singRIGHT": [
+    -6.0,
+    -31.0
+   ],
+   "singLEFT": [
+    3.0,
+    72.0
+   ],
+   "singDOWN": [
+    -30.0,
+    -10.0
+   ]
+  },
+  "zoom": 0.8,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/SansFullUT",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   50.0
+  ]
+ },
+ "chomaSansFullWF": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Sans Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Sans Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Sans Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Sans Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Sans Down instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    63.0,
+    27.0
+   ],
+   "singRIGHT": [
+    4.0,
+    -33.0
+   ],
+   "singLEFT": [
+    0.0,
+    71.0
+   ],
+   "singDOWN": [
+    -20.0,
+    -2.0
+   ]
+  },
+  "zoom": 0.8,
+  "scale": null,
+  "flipX": false,
+  "library": "hidden",
+  "image": "characters/SansFullWF",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -75.0,
+   50.0
+  ]
+ },
+ "chomaSansNM": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "SansIdle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "SansUp instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "SansLeft instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "SansRight instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "SansDown instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    39.0,
+    -39.0
+   ],
+   "singRIGHT": [
+    3.0,
+    72.0
+   ],
+   "singLEFT": [
+    2.0,
+    6.0
+   ],
+   "singDOWN": [
+    -11.0,
+    -21.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/ChomaSansNM",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -565.0,
+   -180.0
+  ]
+ },
+ "chomaSansNMNew": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "SansIdle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "SansUp instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "SansLeft instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "SansRight instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "SansDown instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singLEFT",
+   "singRIGHT",
+   "singDOWN"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    -26.0,
+    -40.0
+   ],
+   "singRIGHT": [
+    4.0,
+    69.0
+   ],
+   "singLEFT": [
+    -49.0,
+    6.0
+   ],
+   "singDOWN": [
+    -14.0,
+    -22.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": true,
+  "library": "hidden",
+  "image": "characters/ChomaSansNMnEW",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "cameraPosition": [
+   -565.0,
+   -180.0
+  ]
+ },
+ "cuphead": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Cuphead_standing instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "Shoot instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "hit": {
+    "name": "hit",
+    "prefix": "Hurt instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "idle-alt",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "hit"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "idle-alt": [
+    2.0,
+    -3.0
+   ],
+   "singUP": [
+    -12.0,
+    51.0
+   ],
+   "singRIGHT": [
+    -20.0,
+    -10.0
+   ],
+   "singLEFT": [
+    40.0,
+    -8.0
+   ],
+   "singDOWN": [
+    -24.0,
+    -16.0
+   ],
+   "hit": [
+    120.0,
+    63.0
+   ]
+  },
+  "zoom": 1.74,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/cuphead/Cuphead_Remastered",
+  "xml": "characters/cuphead/cuphead.xml",
+  "xmlPos": [
+   455.5,
+   224.0
+  ],
+  "healthIcon": "cuphead",
+  "healthColor": [
+   171,
+   22,
+   74
+  ],
+  "startAnim": "idle"
+ },
+ "cuphead-mad": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "1 instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "DIE BITCH instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "idle-alt2": {
+    "name": "idle-alt2",
+    "prefix": "",
+    "fps": 24,
+    "loop": false
+   },
+   "attack2": {
+    "name": "attack2",
+    "prefix": "Hadoken!! instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "hit": {
+    "name": "hit",
+    "prefix": "Ouch instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP-alt": {
+    "name": "singUP-alt",
+    "prefix": "PewUp instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN-alt": {
+    "name": "singDOWN-alt",
+    "prefix": "pewdown instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT-alt": {
+    "name": "singLEFT-alt",
+    "prefix": "Pewleft instance ",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT-alt": {
+    "name": "singRIGHT-alt",
+    "prefix": "PewRight instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "idle-alt",
+   "idle-alt2",
+   "attack2",
+   "hit",
+   "singUP-alt",
+   "singDOWN-alt",
+   "singLEFT-alt",
+   "singRIGHT-alt"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    35.0,
+    125.0
+   ],
+   "singRIGHT": [
+    -30.0,
+    30.0
+   ],
+   "singLEFT": [
+    120.0,
+    -10.0
+   ],
+   "singDOWN": [
+    -31.0,
+    -40.0
+   ],
+   "idle-alt": [
+    0.0,
+    -13.0
+   ],
+   "idle-alt2": [
+    -30.0,
+    -35.0
+   ],
+   "attack2": [
+    350.0,
+    270.0
+   ],
+   "hit": [
+    110.0,
+    -20.0
+   ],
+   "singUP-alt": [
+    50.0,
+    80.0
+   ],
+   "singDOWN-alt": [
+    -30.0,
+    -35.0
+   ],
+   "singLEFT-alt": [
+    112.0,
+    -38.0
+   ],
+   "singRIGHT-alt": [
+    -29.0,
+    26.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": [
+   1.7,
+   1.7
+  ],
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/cuphead/Cuphead Pissed",
+  "xml": "characters/cuphead/cuphead-mad.xml",
+  "xmlPos": [
+   519.0,
+   229.5
+  ],
+  "healthIcon": "cuphead-pissed",
+  "healthColor": [
+   171,
+   22,
+   74
+  ],
+  "startAnim": "idle"
+ },
+ "cupheadAnnoyed": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Cuphead Idle instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "shoot instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "CupheadUp instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Cuphead Right instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Cuphead Left instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Cuphead Down instance ",
+    "fps": 24,
+    "loop": true
+   },
+   "hit": {
+    "name": "hit",
+    "prefix": "hurt instance ",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "idle-alt",
+   "singUP",
+   "singRIGHT",
+   "singLEFT",
+   "singDOWN",
+   "hit"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "idle-alt": [
+    -24.0,
+    5.0
+   ],
+   "singUP": [
+    -12.0,
+    13.0
+   ],
+   "singRIGHT": [
+    -50.0,
+    -30.0
+   ],
+   "singLEFT": [
+    82.0,
+    -30.0
+   ],
+   "singDOWN": [
+    -35.0,
+    -26.0
+   ],
+   "hit": [
+    160.0,
+    123.0
+   ]
+  },
+  "zoom": 1.15,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/cuphead/Cuphead_RemasteredMad",
+  "xml": "characters/cuphead/cupheadAnnoyed.xml",
+  "xmlPos": [
+   429.5,
+   154.5
+  ],
+  "healthIcon": "cuphead",
+  "healthColor": [
+   171,
+   22,
+   74
+  ],
+  "startAnim": "idle"
+ },
+ "cupheadNightmare": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down  instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "Beamm instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "attack2": {
+    "name": "attack2",
+    "prefix": "ShootDown instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "attackEnd": {
+    "name": "attackEnd",
+    "prefix": "Dodgez instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN-alt": {
+    "name": "singDOWN-alt",
+    "prefix": "ShootDown instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP-alt": {
+    "name": "singUP-alt",
+    "prefix": "ShootUp instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT-alt": {
+    "name": "singRIGHT-alt",
+    "prefix": "ShootRight instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT-alt": {
+    "name": "singLEFT-alt",
+    "prefix": "ShootLeft instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "hit": {
+    "name": "hit",
+    "prefix": "Dodgez instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "idle-alt",
+   "attack2",
+   "attackEnd",
+   "singDOWN-alt",
+   "singUP-alt",
+   "singRIGHT-alt",
+   "singLEFT-alt",
+   "hit"
+  ],
+  "offsets": {
+   "idle": [
+    -76.0,
+    0.0
+   ],
+   "idle-alt": [
+    -308.0,
+    -16.0
+   ],
+   "singUP": [
+    26.0,
+    118.0
+   ],
+   "singRIGHT": [
+    -125.0,
+    29.0
+   ],
+   "singLEFT": [
+    -176.0,
+    180.0
+   ],
+   "singDOWN": [
+    -149.0,
+    22.0
+   ],
+   "attack2": [
+    -148.0,
+    52.0
+   ],
+   "attackEnd": [
+    -179.0,
+    75.0
+   ],
+   "singUP-alt": [
+    -94.0,
+    109.0
+   ],
+   "singRIGHT-alt": [
+    -135.0,
+    9.0
+   ],
+   "singLEFT-alt": [
+    -196.0,
+    121.0
+   ],
+   "singDOWN-alt": [
+    -149.0,
+    51.0
+   ],
+   "hit": [
+    -178.0,
+    77.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": [
+   1.25,
+   1.25
+  ],
+  "flipX": false,
+  "library": null,
+  "image": "characters/cuphead/Nightmare_Cuphead",
+  "startAnim": "idle",
+  "fields": {
+   "singleFrameIcon": "1"
+  },
+  "cameraPosition": [
+   0.0,
+   285.0
+  ],
+  "positionArray": [
+   0.0,
+   130.0
+  ]
+ },
+ "cupheadWF": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "1 instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP-alt": {
+    "name": "singUP-alt",
+    "prefix": "PewUp instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN-alt": {
+    "name": "singDOWN-alt",
+    "prefix": "pewdown instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT-alt": {
+    "name": "singLEFT-alt",
+    "prefix": "Pewleft instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT-alt": {
+    "name": "singRIGHT-alt",
+    "prefix": "PewRight instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "singUP-alt",
+   "singDOWN-alt",
+   "singLEFT-alt",
+   "singRIGHT-alt"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    125.0,
+    35.0
+   ],
+   "singRIGHT": [
+    30.0,
+    -30.0
+   ],
+   "singLEFT": [
+    -10.0,
+    120.0
+   ],
+   "singDOWN": [
+    -40.0,
+    -31.0
+   ],
+   "singUP-alt": [
+    80.0,
+    50.0
+   ],
+   "singDOWN-alt": [
+    -35.0,
+    -30.0
+   ],
+   "singLEFT-alt": [
+    -38.0,
+    112.0
+   ],
+   "singRIGHT-alt": [
+    26.0,
+    -29.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": [
+   1.7,
+   1.7
+  ],
+  "flipX": false,
+  "library": null,
+  "image": "characters/cuphead/CupheadPissedWF",
+  "healthIcon": "cuphead-pissed",
+  "healthColor": [
+   171,
+   22,
+   74
+  ],
+  "startAnim": "idle"
+ },
+ "nmBendyFinal": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Idle i",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up i",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right i",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down i",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left i",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    288.0,
+    21.0
+   ],
+   "singRIGHT": [
+    63.0,
+    -8.0
+   ],
+   "singLEFT": [
+    49.0,
+    65.0
+   ],
+   "singDOWN": [
+    50.0,
+    71.0
+   ]
+  },
+  "zoom": 3.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/bendy/NMBendy",
+  "startAnim": "idle"
+ },
+ "nmCupFinal": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "NMCupIdle instance",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "NMCupUp instance",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "NMCupRight instance",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "NMCupDown instance",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "NMCupLeft instance",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    97.0,
+    84.0
+   ],
+   "singRIGHT": [
+    -24.0,
+    -51.0
+   ],
+   "singLEFT": [
+    -1.0,
+    455.0
+   ],
+   "singDOWN": [
+    -68.0,
+    40.0
+   ]
+  },
+  "zoom": 1.65,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/cuphead/NMCup",
+  "startAnim": "idle"
+ },
+ "nmSansFinal": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "NMSansIdle instance",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "NMSansUp instance",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "NMSansRight instance",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "NMSansDown instance",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "NMSansLeft instance",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    -1.0
+   ],
+   "singUP": [
+    51.0,
+    -181.0
+   ],
+   "singRIGHT": [
+    -3.0,
+    -190.0
+   ],
+   "singLEFT": [
+    9.0,
+    85.0
+   ],
+   "singDOWN": [
+    10.0,
+    -158.0
+   ]
+  },
+  "zoom": 1.65,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/sans/nmSansGiant",
+  "startAnim": "idle"
+ },
+ "sans": {
+  "anims": {
+   "danceLeft": {
+    "name": "danceLeft",
+    "prefix": "Sans FNF instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     28,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "danceRight": {
+    "name": "danceRight",
+    "prefix": "Sans FNF instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ]
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "Sans FNF 02 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP-alt": {
+    "name": "singUP-alt",
+    "prefix": "Up 02 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT-alt": {
+    "name": "singRIGHT-alt",
+    "prefix": "Right 02 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN-alt": {
+    "name": "singDOWN-alt",
+    "prefix": "Down 02 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT-alt": {
+    "name": "singLEFT-alt",
+    "prefix": "Left 02 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "miss": {
+    "name": "miss",
+    "prefix": "SansDodge instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "snap": {
+    "name": "snap",
+    "prefix": "Switch to UT mode instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "danceLeft",
+   "danceRight",
+   "idle-alt",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "singUP-alt",
+   "singRIGHT-alt",
+   "singDOWN-alt",
+   "singLEFT-alt",
+   "miss",
+   "snap"
+  ],
+  "offsets": {
+   "danceLeft": [
+    0.0,
+    0.0
+   ],
+   "danceRight": [
+    0.0,
+    0.0
+   ],
+   "idle-alt": [
+    0.0,
+    0.0
+   ],
+   "singUP-alt": [
+    28.0,
+    36.0
+   ],
+   "singRIGHT-alt": [
+    -1.0,
+    -17.0
+   ],
+   "singLEFT-alt": [
+    1.0,
+    46.0
+   ],
+   "singDOWN-alt": [
+    -15.0,
+    -11.0
+   ],
+   "miss": [
+    35.0,
+    76.0
+   ],
+   "snap": [
+    0.0,
+    20.0
+   ],
+   "singUP": [
+    28.0,
+    -16.0
+   ],
+   "singRIGHT": [
+    -1.0,
+    -18.0
+   ],
+   "singLEFT": [
+    1.0,
+    48.0
+   ],
+   "singDOWN": [
+    -15.0,
+    -12.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/sans/Sans",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "healthIcon": "bf",
+  "startAnim": "danceRight",
+  "fields": {
+   "noIcon": "1"
+  }
+ },
+ "sans2": {
+  "anims": {
+   "danceLeft": {
+    "name": "danceLeft",
+    "prefix": "Sans FNF instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     28,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "danceRight": {
+    "name": "danceRight",
+    "prefix": "Sans FNF instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ]
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP-alt": {
+    "name": "singUP-alt",
+    "prefix": "Up 02 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT-alt": {
+    "name": "singRIGHT-alt",
+    "prefix": "Right 02 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN-alt": {
+    "name": "singDOWN-alt",
+    "prefix": "Down 02 instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT-alt": {
+    "name": "singLEFT-alt",
+    "prefix": "Left 02 instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "danceLeft",
+   "danceRight",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "singUP-alt",
+   "singRIGHT-alt",
+   "singDOWN-alt",
+   "singLEFT-alt"
+  ],
+  "offsets": {
+   "danceLeft": [
+    0.0,
+    0.0
+   ],
+   "danceRight": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    28.0,
+    -16.0
+   ],
+   "singRIGHT": [
+    -1.0,
+    -18.0
+   ],
+   "singLEFT": [
+    1.0,
+    48.0
+   ],
+   "singDOWN": [
+    -15.0,
+    -12.0
+   ],
+   "singUP-alt": [
+    28.0,
+    36.0
+   ],
+   "singRIGHT-alt": [
+    -1.0,
+    -17.0
+   ],
+   "singLEFT-alt": [
+    1.0,
+    46.0
+   ],
+   "singDOWN-alt": [
+    -15.0,
+    -11.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": null,
+  "image": "characters/sans/Sans",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "healthIcon": "bf",
+  "startAnim": "danceRight",
+  "fields": {
+   "noIcon": "1"
+  }
+ },
+ "sansNightmare": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Nightmare SANS Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "UPP instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Rightt instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "DOWNN instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Leftt instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    61.0,
+    -85.0
+   ],
+   "singRIGHT": [
+    -93.0,
+    60.0
+   ],
+   "singLEFT": [
+    -85.0,
+    109.0
+   ],
+   "singDOWN": [
+    10.0,
+    2.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/sans/DeathSans002",
+  "healthIcon": "cuphead",
+  "cameraPosition": [
+   0.0,
+   150.0
+  ],
+  "startAnim": "idle",
+  "fields": {
+   "noIcon": "1"
+  }
+ },
+ "sansNightmareUT": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "NMUTSans Idle instance 1",
+    "fps": 24,
+    "loop": true
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "NMUTSans Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "NMUTSans Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "NMUTSans Down instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "NMUTSans Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "soul": {
+    "name": "soul",
+    "prefix": "NMUTSans Soul instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "soul"
+  ],
+  "offsets": {
+   "idle": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    79.0,
+    8.0
+   ],
+   "singRIGHT": [
+    -3.0,
+    108.0
+   ],
+   "singLEFT": [
+    -9.0,
+    203.0
+   ],
+   "singDOWN": [
+    22.0,
+    29.0
+   ],
+   "soul": [
+    14.0,
+    44.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/sans/SansNMUT",
+  "healthIcon": "cuphead",
+  "cameraPosition": [
+   -40.0,
+   50.0
+  ],
+  "startAnim": "idle",
+  "fields": {
+   "noIcon": "1"
+  }
+ },
+ "sansScared": {
+  "anims": {
+   "danceLeft": {
+    "name": "danceLeft",
+    "prefix": "Sans FNF instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     28,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "danceRight": {
+    "name": "danceRight",
+    "prefix": "Sans FNF instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ]
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "miss": {
+    "name": "miss",
+    "prefix": "SansDodge instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "idle-alt": {
+    "name": "idle-alt",
+    "prefix": "Sans FNF Tired instance 1",
+    "fps": 30,
+    "loop": true
+   },
+   "singUP-alt": {
+    "name": "singUP-alt",
+    "prefix": "Up Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT-alt": {
+    "name": "singRIGHT-alt",
+    "prefix": "Right Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN-alt": {
+    "name": "singDOWN-alt",
+    "prefix": "Down Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT-alt": {
+    "name": "singLEFT-alt",
+    "prefix": "Left Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "miss-alt": {
+    "name": "miss-alt",
+    "prefix": "SansDodgeTired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "snap": {
+    "name": "snap",
+    "prefix": "Snap to UT mode instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "danceLeft",
+   "danceRight",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "miss",
+   "idle-alt",
+   "singUP-alt",
+   "singRIGHT-alt",
+   "singDOWN-alt",
+   "singLEFT-alt",
+   "miss-alt",
+   "snap"
+  ],
+  "offsets": {
+   "danceLeft": [
+    0.0,
+    0.0
+   ],
+   "danceRight": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    28.0,
+    -17.0
+   ],
+   "singRIGHT": [
+    1.0,
+    -19.0
+   ],
+   "singLEFT": [
+    1.0,
+    47.0
+   ],
+   "singDOWN": [
+    -15.0,
+    -13.0
+   ],
+   "miss": [
+    22.0,
+    100.0
+   ],
+   "idle-alt": [
+    0.0,
+    -14.0
+   ],
+   "singUP-alt": [
+    30.0,
+    37.0
+   ],
+   "singRIGHT-alt": [
+    0.0,
+    -18.0
+   ],
+   "singLEFT-alt": [
+    1.0,
+    48.0
+   ],
+   "singDOWN-alt": [
+    -14.0,
+    -13.0
+   ],
+   "miss-alt": [
+    35.0,
+    76.0
+   ],
+   "snap": [
+    0.0,
+    20.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": null,
+  "image": "characters/sans/Sans_Phase_3",
+  "startAnim": "danceLeft",
+  "healthIcon": "bf",
+  "fields": {
+   "noIcon": "1"
+  }
+ },
+ "sansWfPac": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Sans FNF Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP-alt": {
+    "name": "singUP-alt",
+    "prefix": "Up Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT-alt": {
+    "name": "singRIGHT-alt",
+    "prefix": "Right Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN-alt": {
+    "name": "singDOWN-alt",
+    "prefix": "Down Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT-alt": {
+    "name": "singLEFT-alt",
+    "prefix": "Left Tired instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "singUP-alt",
+   "singRIGHT-alt",
+   "singDOWN-alt",
+   "singLEFT-alt"
+  ],
+  "offsets": {
+   "idle": [
+    1.0,
+    0.0
+   ],
+   "singUP": [
+    29.0,
+    50.0
+   ],
+   "singRIGHT": [
+    0.0,
+    -2.0
+   ],
+   "singLEFT": [
+    2.0,
+    62.0
+   ],
+   "singDOWN": [
+    -12.0,
+    4.0
+   ],
+   "singUP-alt": [
+    29.0,
+    50.0
+   ],
+   "singRIGHT-alt": [
+    0.0,
+    -2.0
+   ],
+   "singLEFT-alt": [
+    2.0,
+    62.0
+   ],
+   "singDOWN-alt": [
+    -12.0,
+    4.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": null,
+  "image": "characters/sans/SansWFPac",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "fields": {
+   "noIcon": "1"
+  }
+ },
+ "sansbattle": {
+  "anims": {
+   "danceLeft": {
+    "name": "danceLeft",
+    "prefix": "EReree ee instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     24,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "danceRight": {
+    "name": "danceRight",
+    "prefix": "EReree ee instance 1",
+    "fps": 24,
+    "loop": false,
+    "indices": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ]
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "UpUT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "RightUT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "DownUT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "LeftUT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "miss": {
+    "name": "miss",
+    "prefix": "Sike instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP-alt": {
+    "name": "singUP-alt",
+    "prefix": "UpUT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT-alt": {
+    "name": "singRIGHT-alt",
+    "prefix": "RightUT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN-alt": {
+    "name": "singDOWN-alt",
+    "prefix": "DownUT instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT-alt": {
+    "name": "singLEFT-alt",
+    "prefix": "LeftUT instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "danceLeft",
+   "danceRight",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "miss",
+   "singUP-alt",
+   "singRIGHT-alt",
+   "singDOWN-alt",
+   "singLEFT-alt"
+  ],
+  "offsets": {
+   "danceLeft": [
+    0.0,
+    0.0
+   ],
+   "danceRight": [
+    0.0,
+    0.0
+   ],
+   "singUP": [
+    29.0,
+    -2.0
+   ],
+   "singRIGHT": [
+    0.0,
+    -2.0
+   ],
+   "singLEFT": [
+    2.0,
+    49.0
+   ],
+   "singDOWN": [
+    1.0,
+    -4.0
+   ],
+   "miss": [
+    108.0,
+    422.0
+   ],
+   "singUP-alt": [
+    29.0,
+    -2.0
+   ],
+   "singRIGHT-alt": [
+    0.0,
+    -2.0
+   ],
+   "singLEFT-alt": [
+    2.0,
+    49.0
+   ],
+   "singDOWN-alt": [
+    1.0,
+    -4.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/sans/Sans_but_Rip_colors",
+  "startAnim": "danceLeft",
+  "healthIcon": "bf",
+  "cameraPosition": [
+   -125.0,
+   375.0
+  ],
+  "fields": {
+   "noIcon": "1"
+  }
+ },
+ "sanswaterfall": {
+  "anims": {
+   "idle": {
+    "name": "idle",
+    "prefix": "Sans FNF Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP": {
+    "name": "singUP",
+    "prefix": "Up Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT": {
+    "name": "singRIGHT",
+    "prefix": "Right Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN": {
+    "name": "singDOWN",
+    "prefix": "Down Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT": {
+    "name": "singLEFT",
+    "prefix": "Left Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singUP-alt": {
+    "name": "singUP-alt",
+    "prefix": "Up Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singRIGHT-alt": {
+    "name": "singRIGHT-alt",
+    "prefix": "Right Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singDOWN-alt": {
+    "name": "singDOWN-alt",
+    "prefix": "Down Tired instance 1",
+    "fps": 24,
+    "loop": false
+   },
+   "singLEFT-alt": {
+    "name": "singLEFT-alt",
+    "prefix": "Left Tired instance 1",
+    "fps": 24,
+    "loop": false
+   }
+  },
+  "order": [
+   "idle",
+   "singUP",
+   "singRIGHT",
+   "singDOWN",
+   "singLEFT",
+   "singUP-alt",
+   "singRIGHT-alt",
+   "singDOWN-alt",
+   "singLEFT-alt"
+  ],
+  "offsets": {
+   "idle": [
+    1.0,
+    0.0
+   ],
+   "singUP": [
+    29.0,
+    50.0
+   ],
+   "singRIGHT": [
+    0.0,
+    -2.0
+   ],
+   "singLEFT": [
+    2.0,
+    62.0
+   ],
+   "singDOWN": [
+    -12.0,
+    4.0
+   ],
+   "singUP-alt": [
+    29.0,
+    50.0
+   ],
+   "singRIGHT-alt": [
+    0.0,
+    -2.0
+   ],
+   "singLEFT-alt": [
+    2.0,
+    62.0
+   ],
+   "singDOWN-alt": [
+    -12.0,
+    4.0
+   ]
+  },
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": null,
+  "image": "characters/sans/SansWF",
+  "startAnim": "idle",
+  "healthIcon": "bf",
+  "healthColor": [
+   49,
+   176,
+   209
+  ],
+  "fields": {
+   "noIcon": "1"
+  }
+ },
+ "testBF": {
+  "anims": {},
+  "order": [],
+  "offsets": {},
+  "zoom": 1.0,
+  "scale": null,
+  "flipX": false,
+  "library": "shared",
+  "image": "characters/boyfriend/BOYFRIEND",
+  "xml": "characters/testBF.xml",
+  "xmlMissing": true,
+  "healthIcon": "bf",
+  "fields": {
+   "originalFlipX": "cl",
+   "hasMissAnimations": "1"
+  }
+ }
+}

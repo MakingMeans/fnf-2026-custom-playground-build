@@ -1,0 +1,553 @@
+{
+	"directory": "",
+	"defaultZoom": 0.5,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": false,
+	"boyfriend": [
+		1022,
+		885
+	],
+	"opponent": [
+		335,
+		885
+	],
+	"girlfriend": [
+		751.5,
+		787
+	],
+	"camera_boyfriend": [
+		-100,
+		-80
+	],
+	"camera_opponent": [
+		280,
+		-50
+	],
+	"camera_girlfriend": [
+		0,
+		-50
+	],
+	"camera_speed": 1,
+	"vslice": {
+		"props": [
+			{
+				"name": "vampSky",
+				"x": -1360,
+				"y": -1000,
+				"zIndex": 1,
+				"scroll": [
+					0.2,
+					0.2
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					0.8
+				],
+				"image": "vamp/newvampsky"
+			},
+			{
+				"name": "vampLaser",
+				"x": -170,
+				"y": -500,
+				"zIndex": 30,
+				"scroll": [
+					0.4,
+					0.4
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": -10,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					0.5,
+					1
+				],
+				"anims": [
+					{
+						"name": "vamplaser",
+						"prefix": "vamplaser",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "vamplaser",
+				"image": "vamp/vampLaser"
+			},
+			{
+				"name": "whiteMoon",
+				"x": 800,
+				"y": -330,
+				"zIndex": 30,
+				"scroll": [
+					0.1,
+					0.1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					0.7,
+					0.7
+				],
+				"image": "vamp/whiteMoon"
+			},
+			{
+				"name": "stars",
+				"x": 60,
+				"y": -330,
+				"zIndex": 30,
+				"scroll": [
+					0.1,
+					0.1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					0.7,
+					0.7
+				],
+				"image": "vamp/stars"
+			},
+			{
+				"name": "gothicCastle",
+				"x": -1100,
+				"y": -230,
+				"zIndex": 35,
+				"scroll": [
+					0.2,
+					0.41
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "vamp/gothicCastle"
+			},
+			{
+				"name": "rosebushRight",
+				"x": 1300,
+				"y": 510,
+				"zIndex": 40,
+				"scroll": [
+					0.85,
+					0.85
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "vamp/rosebushRight"
+			},
+			{
+				"name": "rosebushLeft",
+				"x": -1000,
+				"y": 540,
+				"zIndex": 45,
+				"scroll": [
+					0.85,
+					0.85
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "vamp/rosebushLeft"
+			},
+			{
+				"name": "stonePathway",
+				"x": -1000,
+				"y": 720,
+				"zIndex": 50,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "vamp/stonePathway"
+			},
+			{
+				"name": "grassBack",
+				"x": -1000,
+				"y": 650,
+				"zIndex": 55,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "topgrass",
+						"fps": 16,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "vamp/grassBack"
+			},
+			{
+				"name": "grassFront",
+				"x": -980,
+				"y": 790,
+				"zIndex": 400,
+				"scroll": [
+					1.01,
+					1.01
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "grass front",
+						"fps": 16,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "vamp/grassFront"
+			},
+			{
+				"name": "gravestone",
+				"x": 1500,
+				"y": 610,
+				"zIndex": 60,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "vamp/gravestone"
+			},
+			{
+				"name": "gravestoneFront",
+				"x": -200,
+				"y": 990,
+				"zIndex": 405,
+				"scroll": [
+					1.01,
+					1.01
+				],
+				"alpha": 1,
+				"flipX": true,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1.1,
+					1.1
+				],
+				"image": "vamp/gravestone"
+			},
+			{
+				"name": "graveGrassL",
+				"x": -300,
+				"y": 1200,
+				"zIndex": 410,
+				"scroll": [
+					1.01,
+					1.01
+				],
+				"alpha": 1,
+				"flipX": true,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1.1,
+					1.1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "gravestone grass left",
+						"fps": 16,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "vamp/graveGrassL"
+			},
+			{
+				"name": "branchRight",
+				"x": 1300,
+				"y": 80,
+				"zIndex": 415,
+				"scroll": [
+					1.6,
+					1.3
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "branch right instance 1",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "vamp/branchRight"
+			},
+			{
+				"name": "branchLeft",
+				"x": -1000,
+				"y": -420,
+				"zIndex": 415,
+				"scroll": [
+					1.6,
+					1.3
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "branch right instance 1",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"image": "vamp/branchLeft"
+			},
+			{
+				"name": "vampLaser2",
+				"x": 1530,
+				"y": -600,
+				"zIndex": 420,
+				"scroll": [
+					1.3,
+					1.3
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 10,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					2
+				],
+				"anims": [
+					{
+						"name": "vamplaser",
+						"prefix": "vamplaser",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "vamplaser",
+				"image": "vamp/vampLaser"
+			},
+			{
+				"name": "vampShadow",
+				"x": -1490,
+				"y": -1330,
+				"zIndex": 417,
+				"scroll": [
+					0.25,
+					0.25
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "multiply",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					4,
+					4
+				],
+				"image": "vamp/vampShadow"
+			}
+		],
+		"overlays": [
+			{
+				"name": "vampVignette",
+				"image": "vamp/vampVignette",
+				"x": -1330,
+				"y": -700,
+				"w": 4475,
+				"h": 2230,
+				"scroll": [
+					0.2,
+					0.2
+				],
+				"alpha": 0.5,
+				"mode": 0,
+				"zIndex": 418
+			},
+			{
+				"name": "redNuts",
+				"image": "vamp/redNuts",
+				"x": -2540,
+				"y": -1510,
+				"w": 6246,
+				"h": 3488,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 0.3,
+				"mode": 0,
+				"zIndex": 500
+			}
+		],
+		"zIndex": {
+			"bf": 300,
+			"dad": 200,
+			"gf": 100
+		},
+		"scroll": {}
+	}
+}

@@ -1,0 +1,73 @@
+{
+	"directory": "",
+	"defaultZoom": 0.55,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": false,
+	"boyfriend": [
+		1300,
+		100
+	],
+	"opponent": [
+		0,
+		140
+	],
+	"girlfriend": [
+		700,
+		-130
+	],
+	"camera_boyfriend": [
+		0,
+		0
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"camera_speed": 1,
+	"entity": {
+		"layers": [
+			{
+				"name": "tower",
+				"image": "entity/tower",
+				"x": -225,
+				"y": -425,
+				"scroll": 0.5,
+				"hq": false,
+				"dx": 931.0,
+				"dy": 0.0,
+				"w": 2084,
+				"h": 2058
+			},
+			{
+				"name": "agotirock",
+				"image": "entity/rock",
+				"x": -300,
+				"y": -200,
+				"scroll": 0.8,
+				"hq": true,
+				"dx": 282.0,
+				"dy": 271.0,
+				"w": 2872,
+				"h": 808
+			},
+			{
+				"name": "ground",
+				"image": "entity/floor",
+				"x": -830,
+				"y": -720,
+				"scroll": 1,
+				"hq": false,
+				"dx": -323.99999999999994,
+				"dy": 1322.3999999999999,
+				"w": 3888.0,
+				"h": 987.5999999999999
+			}
+		],
+		"video": "entity/agoti"
+	}
+}

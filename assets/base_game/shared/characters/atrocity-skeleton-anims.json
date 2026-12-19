@@ -1,0 +1,56 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				0,
+				0
+			],
+			"anim": "ah",
+			"fps": 24,
+			"name": "Skeleton AH",
+			"indices": []
+		},
+		{
+			"offsets": [
+				129,
+				98
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "watch",
+			"indices": [],
+			"name": "Skeleton WATCH"
+		},
+		{
+			"offsets": [
+				0,
+				3
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "braim",
+			"indices": [],
+			"name": "SkeletonE BRAIN"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/atrocity/atrocity-skeleton-anims",
+	"position": [
+		95,
+		309
+	],
+	"healthicon": "atrocity-skeleton",
+	"flip_x": false,
+	"healthbar_colors": [
+		142,
+		82,
+		89
+	],
+	"camera_position": [
+		-170,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 1
+}

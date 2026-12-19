@@ -39,6 +39,8 @@ class CorneredStage extends DustinStage
 	/** NOTE_undyne: la ventana del mod (hitWindow 250 x 0.7, la mitad) y 255 ms de viaje antes. */
 	static inline final UNDYNE_FINISH:Float = 87.5;
 	static inline final UNDYNE_START:Float = 87.5 + 255;
+	/** NOTE_undyne: baseScrollFactor 0.35 frente al 0.45 de las demas notas (como en Bonetravaganza). */
+	static inline final UNDYNE_SCROLL:Float = 0.35 / 0.45;
 	static final FADE_TAGS:Array<String> = ['bg', 'bg_front', 'wall_left', 'wall_right', 'bridge', 'shards', 'cracks', 'bones'];
 
 	var sprites:Map<String, FlxSprite>;
@@ -144,6 +146,9 @@ class CorneredStage extends DustinStage
 	{
 		super.createPost();
 		gfGroup.scrollFactor.set(1, 1); // <girlfriend scroll="1"/>
+		// NOTE_undyne.hx coloca la nota con 0.35 x velocidad en vez del 0.45 normal: caen un 22 % mas despacio (llegan a
+		// la vez, pero se ven mas cerca de las flechas). Revision del 18/12.
+		for (note in play.unspawnNotes) if (note.noteType == 'NOTE_undyne') note.multSpeed = UNDYNE_SCROLL;
 		hud.timeLengthOverride = 199000; // song_events.hx: la barra dice 3:19 (luego se estira)
 
 		// detras de Sans y BF pero delante de Undyne

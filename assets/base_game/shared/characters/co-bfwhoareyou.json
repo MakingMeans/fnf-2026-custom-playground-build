@@ -1,0 +1,128 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF annoyed instance ",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-7.41,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP copy instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-59.25,
+				54.8
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE RIGHT copy instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-45.92,
+				0.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE LEFT copy instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				17.77,
+				-5.92
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN copy instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-22.22,
+				-35.55
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "U-Miss instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-63.69,
+				109.61
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "R-Miss instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				5.92,
+				22.22
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "L-Miss instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-28.14,
+				22.22
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "D-Miss instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-29.62,
+				-25.18
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bfwhoareyou",
+	"scale": 1.481172,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		700.0,
+		710.0
+	],
+	"camera_position": [
+		250.0,
+		-50.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		266.0,
+		254.0
+	]
+}

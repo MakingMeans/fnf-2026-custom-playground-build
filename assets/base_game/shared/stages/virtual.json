@@ -1,0 +1,32 @@
+{
+	"directory": "",
+	"defaultZoom": 0.6,
+	"isPixelStage": true,
+	"boyfriend": [
+		1100,
+		100
+	],
+	"girlfriend": [
+		870,
+		100
+	],
+	"opponent": [
+		100,
+		200
+	],
+	"hide_girlfriend": true,
+	"stageUI": "paranoia-pixel",
+	"camera_boyfriend": [
+		0,
+		0
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"camera_speed": 1
+}

@@ -1,0 +1,5647 @@
+{
+	"song": "Ghost Train",
+	"notes": [
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					1500,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					1593.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					1687.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					1781.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					1875,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					1968.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					2062.5,
+					1,
+					93.75,
+					"Miku"
+				],
+				[
+					2250,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					2343.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					2437.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					2531.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					2625,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					2718.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					2812.5,
+					1,
+					93.75,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					3000,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					3093.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					3187.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					3281.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					3375,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					3468.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					3609.375,
+					3,
+					93.75,
+					"Miku"
+				],
+				[
+					3796.875,
+					1,
+					93.75,
+					"Miku"
+				],
+				[
+					3984.375,
+					2,
+					93.75,
+					"Miku"
+				],
+				[
+					4171.875,
+					0,
+					93.75,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					4500,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					4593.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					4687.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					4781.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					4875,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					4968.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					5062.5,
+					2,
+					93.75,
+					"Miku"
+				],
+				[
+					5250,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					5343.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					5437.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					5531.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					5625,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					5718.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					5812.5,
+					1,
+					93.75,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					6000,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					6093.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					6187.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					6281.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					6375,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					6468.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					6562.5,
+					2,
+					281.25,
+					"Miku"
+				],
+				[
+					7265.625,
+					0,
+					140.625,
+					"Miku"
+				],
+				[
+					7406.25,
+					1,
+					234.375,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					7968.75,
+					3,
+					281.25,
+					"Miku"
+				],
+				[
+					8671.875,
+					2,
+					375,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					9421.875,
+					1,
+					328.125,
+					"Miku"
+				],
+				[
+					9890.625,
+					0,
+					375,
+					"Miku"
+				],
+				[
+					10312.5,
+					3,
+					375,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					10734.375,
+					2,
+					328.125,
+					"Miku"
+				],
+				[
+					11109.375,
+					1,
+					281.25,
+					"Miku"
+				],
+				[
+					11437.5,
+					0,
+					328.125,
+					"Miku"
+				],
+				[
+					11812.5,
+					3,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					12140.625,
+					1,
+					328.125,
+					"Miku"
+				],
+				[
+					12515.625,
+					2,
+					328.125,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					13500,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					13687.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					13875,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					14062.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					14390.625,
+					1,
+					234.375,
+					"Miku"
+				],
+				[
+					14812.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					15000,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					15187.5,
+					0,
+					281.25,
+					"Miku"
+				],
+				[
+					15562.5,
+					1,
+					93.75,
+					"Miku"
+				],
+				[
+					16125,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					16406.25,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					16593.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					16781.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					16968.75,
+					1,
+					93.75,
+					"Miku"
+				],
+				[
+					17437.5,
+					2,
+					187.5,
+					"Miku"
+				],
+				[
+					17812.5,
+					3,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					18000,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					18187.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					18375,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					18562.5,
+					1,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					19500,
+					0,
+					93.75,
+					"Miku"
+				],
+				[
+					19687.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					19781.25,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					19875,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					19968.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					20062.5,
+					0,
+					281.25,
+					"Miku"
+				],
+				[
+					20437.5,
+					3,
+					234.375,
+					"Miku"
+				],
+				[
+					20812.5,
+					1,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					21000,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					21187.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					21375,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					21562.5,
+					0,
+					140.625,
+					"Miku"
+				],
+				[
+					21937.5,
+					1,
+					140.625,
+					"Miku"
+				],
+				[
+					22218.75,
+					3,
+					187.5,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					22687.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					22875,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					23062.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					23250,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					23437.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					23718.75,
+					1,
+					890.625,
+					"Miku"
+				],
+				[
+					23718.75,
+					2,
+					890.625,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					25406.25,
+					2,
+					140.625,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					25687.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					25781.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					25875,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					26062.5,
+					2,
+					93.75,
+					"Miku"
+				],
+				[
+					26250,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					26343.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					26437.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					26531.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					26625,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					26718.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					26812.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					26906.25,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					27000,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					27093.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					27187.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					27281.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					27375,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					27468.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					27562.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					27656.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					27750,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					27843.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					27937.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					28031.25,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					28125,
+					3,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					28500,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					28593.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					28687.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					28875,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					29062.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					29250,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					29437.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					29625,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					29812.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					30000,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					30187.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					30375,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					30562.5,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					31125,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					31171.875,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					31218.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					31265.625,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					31406.25,
+					3,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					31500,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					31593.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					31687.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					31781.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					31875,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					31968.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					32109.375,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					32203.125,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					32296.875,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					32390.625,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					32484.375,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					32578.125,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					32671.875,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					32671.875,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					32812.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					32906.25,
+					1,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					33000,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					33093.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					33187.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					33281.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					33375,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					33468.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					33562.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					33656.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					33750,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					33843.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					33937.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					34031.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					34125,
+					3,
+					46.875,
+					"Miku"
+				],
+				[
+					34312.5,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					34500,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					34687.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					34875,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					35062.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					35250,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					35437.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					35625,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					35812.5,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					36000,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					36187.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					36281.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					36375,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					36562.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					36750,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					37312.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					37359.375,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					37406.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					37453.125,
+					3,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					37546.875,
+					2,
+					1171.875,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					39093.75,
+					0,
+					375,
+					"Miku"
+				],
+				[
+					39562.5,
+					3,
+					375,
+					"Miku"
+				],
+				[
+					40031.25,
+					1,
+					187.5,
+					"Miku"
+				],
+				[
+					40312.5,
+					0,
+					2343.75,
+					"Miku"
+				],
+				[
+					40312.5,
+					3,
+					2343.75,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					43312.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					43406.25,
+					3,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					43500,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					43593.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					43687.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					43875,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					44062.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					44250,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					44343.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					44437.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					44531.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					44625,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					44812.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					45000,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					45093.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					45187.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					45281.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					45375,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					45468.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					45562.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					45750,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					45843.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					45937.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					46125,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					46218.75,
+					0,
+					468.75,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					46781.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					46968.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					47156.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					47343.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					47531.25,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					47718.75,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					48187.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					48562.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					49312.5,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					49312.5,
+					2,
+					234.375,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					49687.5,
+					3,
+					234.375,
+					"Miku"
+				],
+				[
+					49687.5,
+					1,
+					234.375,
+					"Miku"
+				],
+				[
+					50062.5,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					50062.5,
+					2,
+					234.375,
+					"Miku"
+				],
+				[
+					50437.5,
+					1,
+					234.375,
+					"Miku"
+				],
+				[
+					50437.5,
+					3,
+					234.375,
+					"Miku"
+				],
+				[
+					50812.5,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					51000,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					51187.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					51375,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					51562.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					51750,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					51937.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					52125,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					52312.5,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					52500,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					52687.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					52875,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					53062.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					53250,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					53437.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					53625,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					53812.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					54000,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					54187.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					54375,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					54562.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					54750,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					54750,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					54937.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					54937.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					55125,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					55125,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					55312.5,
+					1,
+					234.375,
+					"Miku"
+				],
+				[
+					55312.5,
+					2,
+					234.375,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					55687.5,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					55687.5,
+					3,
+					234.375,
+					"Miku"
+				],
+				[
+					56062.5,
+					1,
+					234.375,
+					"Miku"
+				],
+				[
+					56062.5,
+					2,
+					234.375,
+					"Miku"
+				],
+				[
+					56437.5,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					56437.5,
+					3,
+					234.375,
+					"Miku"
+				],
+				[
+					56812.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					57000,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					57187.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					57375,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					57562.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					57937.5,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					58312.5,
+					1,
+					140.625,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					58687.5,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					59062.5,
+					1,
+					140.625,
+					"Miku"
+				],
+				[
+					59343.75,
+					2,
+					328.125,
+					"Miku"
+				],
+				[
+					59812.5,
+					3,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					60000,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					60187.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					60375,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					60562.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					61500,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					61593.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					61687.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					61781.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					61875,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					61968.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					62062.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					62250,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					62437.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					62625,
+					3,
+					187.5,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					63000,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					63093.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					63187.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					63281.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					63375,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					63468.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					63562.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					63750,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					63937.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					64125,
+					3,
+					187.5,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					64500,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					64687.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					64875,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					65062.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					65250,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					65437.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					65625,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					65812.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					66000,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					66187.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					66375,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					66562.5,
+					3,
+					140.625,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					67500,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					67593.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					67687.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					67781.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					67875,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					67968.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					68062.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					68250,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					68437.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					68625,
+					0,
+					187.5,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					69000,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					69093.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					69187.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					69281.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					69375,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					69468.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					69562.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					69750,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					69937.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					70125,
+					0,
+					187.5,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					70500,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					70593.75,
+					0,
+					375,
+					"Miku"
+				],
+				[
+					70781.25,
+					3,
+					187.5,
+					"Miku"
+				],
+				[
+					71062.5,
+					1,
+					281.25,
+					"Miku"
+				],
+				[
+					71437.5,
+					3,
+					187.5,
+					"Miku"
+				],
+				[
+					71812.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					72000,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					72187.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					72375,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					72562.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					74812.5,
+					3,
+					93.75,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					75187.5,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					75375,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					75562.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					75750,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					75843.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					76031.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					76218.75,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					76312.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					76406.25,
+					2,
+					0,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					76500,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					76593.75,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					76687.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					76781.25,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					76875,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					76968.75,
+					1,
+					187.5,
+					"Teto"
+				],
+				[
+					77250,
+					3,
+					93.75,
+					"Miku"
+				],
+				[
+					77437.5,
+					0,
+					93.75,
+					"Miku"
+				],
+				[
+					77718.75,
+					2,
+					421.875,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					78187.5,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					78281.25,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					78375,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					78468.75,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					78562.5,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					78656.25,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					78750,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					78843.75,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					78937.5,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					79031.25,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					79125,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					79218.75,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					79312.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					79406.25,
+					0,
+					0,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					79500,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					79687.5,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					79875,
+					2,
+					187.5,
+					"Teto"
+				],
+				[
+					80156.25,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					80156.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					80343.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					80343.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					80531.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					80531.25,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					80718.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					80718.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					80906.25,
+					0,
+					140.625,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					81187.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					81375,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					81562.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					81750,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					81937.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					82125,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					82312.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					82406.25,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					82500,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					82593.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					82687.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					82781.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					82875,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					82968.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					83062.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					83250,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					83343.75,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					83437.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					83531.25,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					83765.625,
+					0,
+					187.5,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					84000,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					84093.75,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					84187.5,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					84281.25,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					84375,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					84468.75,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					84562.5,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					84656.25,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					84750,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					85218.75,
+					3,
+					890.625,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					87000,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					87093.75,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					87187.5,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					87375,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					87562.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					87750,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					87937.5,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					88125,
+					3,
+					187.5,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					88500,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					88593.75,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					88687.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					88781.25,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					88875,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					88968.75,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					89062.5,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					89156.25,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					89250,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					89343.75,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					89437.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					89625,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					89812.5,
+					3,
+					0,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					90000,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					90187.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					90375,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					90562.5,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					90750,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					90937.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					91125,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					91312.5,
+					0,
+					0,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					91500,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					91687.5,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					91875,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					92062.5,
+					0,
+					140.625,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					93000,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					93093.75,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					93187.5,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					93375,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					93562.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					93750,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					93937.5,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					94125,
+					2,
+					0,
+					"Teto"
+				],
+				[
+					94312.5,
+					2,
+					0,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					94500,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					94687.5,
+					1,
+					0,
+					"Teto"
+				],
+				[
+					94875,
+					0,
+					0,
+					"Teto"
+				],
+				[
+					95062.5,
+					3,
+					0,
+					"Teto"
+				],
+				[
+					95625,
+					3,
+					93.75,
+					"Teto"
+				],
+				[
+					95765.625,
+					1,
+					187.5,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					96375,
+					3,
+					93.75,
+					"Teto"
+				],
+				[
+					96515.625,
+					1,
+					234.375,
+					"Teto"
+				],
+				[
+					96937.5,
+					3,
+					281.25,
+					"Teto"
+				],
+				[
+					97312.5,
+					1,
+					187.5,
+					"Teto"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					98718.75,
+					2,
+					609.375,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					99421.875,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					99562.5,
+					2,
+					609.375,
+					"Miku"
+				],
+				[
+					100171.875,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					100312.5,
+					2,
+					375,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					100781.25,
+					3,
+					46.875,
+					"Miku"
+				],
+				[
+					100968.75,
+					0,
+					46.875,
+					"Miku"
+				],
+				[
+					101156.25,
+					2,
+					281.25,
+					"Miku"
+				],
+				[
+					101812.5,
+					0,
+					281.25,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					102187.5,
+					1,
+					281.25,
+					"Miku"
+				],
+				[
+					102562.5,
+					3,
+					375,
+					"Miku"
+				],
+				[
+					103031.25,
+					2,
+					281.25,
+					"Miku"
+				],
+				[
+					103406.25,
+					1,
+					187.5,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					103687.5,
+					0,
+					281.25,
+					"Miku"
+				],
+				[
+					104062.5,
+					3,
+					328.125,
+					"Miku"
+				],
+				[
+					104718.75,
+					0,
+					93.75,
+					"Miku"
+				],
+				[
+					104906.25,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					105000,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					105093.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					105187.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					105281.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					105375,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					105468.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					105562.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					105656.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					105750,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					105843.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					105937.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					106031.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					106125,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					106218.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					106312.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					106406.25,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					106500,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					106593.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					106687.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					106781.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					106875,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					106968.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					107062.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					107156.25,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					107250,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					107343.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					107437.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					107531.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					107625,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					107718.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					107812.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					107906.25,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					108000,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					108093.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					108187.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					108281.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					108375,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					108468.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					108562.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					108656.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					108750,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					108843.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					108937.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					109031.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					109125,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					109218.75,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					113906.25,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					114093.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					114843.5,
+					2,
+					234.375,
+					"Miku"
+				],
+				[
+					115218.75,
+					0,
+					234.375,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					115593.5,
+					2,
+					234.375,
+					"Miku"
+				],
+				[
+					115968.75,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					116343.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					116531.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					116718.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					116906,
+					1,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					117093.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					117281.25,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					117750,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					117937.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					118125,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					118312.5,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					118500,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					118687.5,
+					1,
+					234.375,
+					"Miku"
+				],
+				[
+					119250,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					119437.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					119625,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					119812.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					120093.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					120281.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					120468.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					120468.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					120656.25,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					120656.25,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					120843.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					120843.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					121031.25,
+					1,
+					234.375,
+					"Miku"
+				],
+				[
+					121031.25,
+					3,
+					234.375,
+					"Miku"
+				],
+				[
+					121406.25,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					121406.25,
+					3,
+					234.375,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					121781.25,
+					1,
+					234.375,
+					"Miku"
+				],
+				[
+					121781.25,
+					2,
+					234.375,
+					"Miku"
+				],
+				[
+					122156.25,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					122156.25,
+					2,
+					234.375,
+					"Miku"
+				],
+				[
+					122531,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					122718.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					122906,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					123093.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					123281.25,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					123562.5,
+					0,
+					234.375,
+					"Miku"
+				],
+				[
+					123937.5,
+					1,
+					234.375,
+					"Miku"
+				],
+				[
+					124312.5,
+					2,
+					281.25,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					124687.5,
+					3,
+					281.25,
+					"Miku"
+				],
+				[
+					125062.5,
+					1,
+					187.5,
+					"Miku"
+				],
+				[
+					125437.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					125625,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					125812.5,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					126000,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					126187.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					127125,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					127218.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					127312.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					127406.25,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					127500,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					127593.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					127687.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					127875,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					128062.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					128250,
+					3,
+					187.5,
+					"Miku"
+				],
+				[
+					128625,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					128718.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					128812.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					128906.25,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					129000,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					129093.75,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					129187.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					129375,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					129562.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					129750,
+					3,
+					187.5,
+					"Miku"
+				],
+				[
+					130125,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					130312.5,
+					2,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					130500,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					130687.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					130875,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					131062.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					131250,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					131437.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					131625,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					131812.5,
+					1,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					132000,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					132187.5,
+					3,
+					140.625,
+					"Miku"
+				],
+				[
+					133125,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					133218.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					133312.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					133406.25,
+					1,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					133500,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					133593.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					133687.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					133875,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					134062.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					134250,
+					0,
+					187.5,
+					"Miku"
+				],
+				[
+					134625,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					134718.75,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					134812.5,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					134906.25,
+					1,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					135000,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					135093.75,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					135187.5,
+					1,
+					0,
+					"Miku"
+				],
+				[
+					135375,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					135562.5,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					135750,
+					0,
+					187.5,
+					"Miku"
+				],
+				[
+					136312.5,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					136500,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					136687.5,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					137062.5,
+					1,
+					234.375,
+					"Miku"
+				],
+				[
+					137437.5,
+					3,
+					187.5,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					138093.75,
+					0,
+					281.25,
+					"Miku"
+				],
+				[
+					138843.75,
+					1,
+					750,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					139687.5,
+					3,
+					656.25,
+					"Miku"
+				],
+				[
+					140437.5,
+					2,
+					5953.125,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					150890.625,
+					0,
+					0,
+					"Miku"
+				],
+				[
+					151078.125,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					151218.75,
+					3,
+					0,
+					"Miku"
+				],
+				[
+					151312.5,
+					0,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [
+				[
+					151500,
+					2,
+					0,
+					"Miku"
+				],
+				[
+					151687.5,
+					1,
+					0,
+					"Miku"
+				]
+			],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false,
+			"changeBPM": false,
+			"bpm": 160.0
+		}
+	],
+	"events": [
+		[
+			0.0,
+			[
+				[
+					"SetCameraBop",
+					"1200",
+					"1.015"
+				]
+			]
+		],
+		[
+			1500.0,
+			[
+				[
+					"SetCameraBop",
+					"4",
+					"1.115"
+				]
+			]
+		],
+		[
+			12656.25,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":0,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			13031.25,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			23671.875,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":7.5}"
+				]
+			]
+		],
+		[
+			24609.375,
+			[
+				[
+					"ArrowsControl",
+					"reset",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":0}"
+				]
+			]
+		],
+		[
+			25406.25,
+			[
+				[
+					"SetCameraBop",
+					"1",
+					"1.115"
+				],
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":false,\"swayStyle\":\"smooth\",\"swayPower\":6,\"swayBeats\":1,\"swaySharpness\":5,\"beatBop\":true,\"jumpStyle\":\"sharp\",\"jumpPower\":5,\"jumpBeats\":1,\"beatZoom\":0.015,\"flashBop\":false,\"flashPower\":0.15}"
+				]
+			]
+		],
+		[
+			36750.0,
+			[
+				[
+					"SetCameraBop",
+					"1200",
+					"1.115"
+				]
+			]
+		],
+		[
+			36796.875,
+			[
+				[
+					"ControlHUD",
+					"reset",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":false,\"swayStyle\":\"smooth\",\"swayPower\":6,\"swayBeats\":1,\"swaySharpness\":5,\"beatBop\":true,\"jumpStyle\":\"sharp\",\"jumpPower\":5,\"jumpBeats\":1,\"beatZoom\":0.015,\"flashBop\":false,\"flashPower\":0.15}"
+				]
+			]
+		],
+		[
+			40265.625,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":8}"
+				]
+			]
+		],
+		[
+			42703.125,
+			[
+				[
+					"ArrowsControl",
+					"reset",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":8}"
+				]
+			]
+		],
+		[
+			43265.625,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":false,\"flashPower\":0.15}"
+				]
+			]
+		],
+		[
+			43312.5,
+			[
+				[
+					"SetCameraBop",
+					"1",
+					"1.115"
+				]
+			]
+		],
+		[
+			46171.875,
+			[
+				[
+					"ControlHUD",
+					"reset",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":false,\"flashPower\":0.15}"
+				]
+			]
+		],
+		[
+			46218.75,
+			[
+				[
+					"SetCameraBop",
+					"4",
+					"1.115"
+				]
+			]
+		],
+		[
+			48000.0,
+			[
+				[
+					"SetCameraBop",
+					"1200",
+					"1.115"
+				]
+			]
+		],
+		[
+			49218.75,
+			[
+				[
+					"SetCameraBop",
+					"1",
+					"1.115"
+				],
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":false,\"flashPower\":0.15}"
+				]
+			]
+		],
+		[
+			54750.0,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":true,\"flashPower\":0.1}"
+				]
+			]
+		],
+		[
+			54937.5,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":true,\"flashPower\":0.1}"
+				]
+			]
+		],
+		[
+			55125.0,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":true,\"flashPower\":0.1}"
+				]
+			]
+		],
+		[
+			55312.5,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":true,\"flashPower\":0.1}"
+				]
+			]
+		],
+		[
+			60515.625,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":0,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			60656.25,
+			[
+				[
+					"ControlHUD",
+					"reset",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":true,\"flashPower\":0.05}"
+				]
+			]
+		],
+		[
+			61031.25,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			61453.125,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":false,\"flashPower\":0.05}"
+				]
+			]
+		],
+		[
+			71765.625,
+			[
+				[
+					"ControlHUD",
+					"reset",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":false,\"flashPower\":0.05}"
+				]
+			]
+		],
+		[
+			72843.75,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":0,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			72937.5,
+			[
+				[
+					"SetCameraBop",
+					"12000",
+					"1.115"
+				]
+			]
+		],
+		[
+			74156.25,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":0.5,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			74343.75,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			74765.625,
+			[
+				[
+					"ArrowsControl",
+					"reset",
+					"{\"strumControl\":true,\"strumAlpha\":0.5,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			74812.5,
+			[
+				[
+					"SetCameraBop",
+					"4",
+					"1.115"
+				]
+			]
+		],
+		[
+			84000.0,
+			[
+				[
+					"SetCameraBop",
+					"1200",
+					"1.115"
+				]
+			]
+		],
+		[
+			86906.25,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":false,\"swayStyle\":\"smooth\",\"swayPower\":6,\"swayBeats\":1,\"swaySharpness\":5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":10,\"jumpBeats\":4,\"beatZoom\":0.03,\"flashBop\":false,\"flashPower\":0.15}"
+				],
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":2.5}"
+				],
+				[
+					"SetCameraBop",
+					"2",
+					"1.115"
+				]
+			]
+		],
+		[
+			98625.0,
+			[
+				[
+					"ControlHUD",
+					"reset",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":false,\"swayStyle\":\"smooth\",\"swayPower\":6,\"swayBeats\":1,\"swaySharpness\":5,\"beatBop\":true,\"jumpStyle\":\"sharp\",\"jumpPower\":8,\"jumpBeats\":4,\"beatZoom\":0.03,\"flashBop\":false,\"flashPower\":0.15}"
+				],
+				[
+					"ArrowsControl",
+					"reset",
+					"{\"strumControl\":false,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			98718.75,
+			[
+				[
+					"SetCameraBop",
+					"12000",
+					"1.115"
+				]
+			]
+		],
+		[
+			107625.0,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":3}"
+				]
+			]
+		],
+		[
+			108000.0,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":5.5}"
+				]
+			]
+		],
+		[
+			108375.0,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":8}"
+				]
+			]
+		],
+		[
+			108750.0,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":10}"
+				]
+			]
+		],
+		[
+			109265.625,
+			[
+				[
+					"ArrowsControl",
+					"reset",
+					"{\"strumControl\":false,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":true,\"arrow\":-1,\"arrowAlpha\":0,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			109312.5,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":false,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":true,\"arrow\":-1,\"arrowAlpha\":0,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			113343.75,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":false,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":true,\"arrow\":2,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			114281.25,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":false,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":true,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			114750.0,
+			[
+				[
+					"SetCameraBop",
+					"2",
+					"1.115"
+				]
+			]
+		],
+		[
+			114890.625,
+			[
+				[
+					"ArrowsControl",
+					"reset",
+					"{\"strumControl\":false,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":true,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			117187.5,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":0,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			117421.875,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			117656.25,
+			[
+				[
+					"SetCameraBop",
+					"1",
+					"1.115"
+				],
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":false,\"flashPower\":0.15}"
+				]
+			]
+		],
+		[
+			120468.75,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":true,\"flashPower\":0.1}"
+				]
+			]
+		],
+		[
+			120656.25,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":true,\"flashPower\":0.1}"
+				]
+			]
+		],
+		[
+			120843.75,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":true,\"flashPower\":0.1}"
+				]
+			]
+		],
+		[
+			121031.25,
+			[
+				[
+					"ControlHUD",
+					"apply",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":true,\"flashPower\":0.1}"
+				]
+			]
+		],
+		[
+			126140.625,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":0,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			126656.25,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			137343.75,
+			[
+				[
+					"ControlHUD",
+					"reset",
+					"{\"duration\":1,\"turnBeats\":1,\"returnBeats\":0.5,\"sway\":true,\"swayStyle\":\"bop\",\"swayPower\":7,\"swayBeats\":1,\"swaySharpness\":1.5,\"beatBop\":true,\"jumpStyle\":\"smooth\",\"jumpPower\":12,\"jumpBeats\":1,\"beatZoom\":0.03,\"flashBop\":false,\"flashPower\":0.15}"
+				]
+			]
+		],
+		[
+			140390.625,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":false,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":7.5}"
+				]
+			]
+		],
+		[
+			144750.0,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":false,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		],
+		[
+			145218.75,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":false,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":2.5}"
+				]
+			]
+		],
+		[
+			146156.25,
+			[
+				[
+					"ArrowsControl",
+					"reset",
+					"{\"strumControl\":false,\"strumAlpha\":1,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":true,\"shakeEnabled\":true,\"shakeStrength\":2.5}"
+				]
+			]
+		],
+		[
+			149437.5,
+			[
+				[
+					"SetCameraBop",
+					"12000",
+					"1.115"
+				]
+			]
+		],
+		[
+			151781.25,
+			[
+				[
+					"ArrowsControl",
+					"apply",
+					"{\"strumControl\":true,\"strumAlpha\":0,\"strumMoveBeats\":1,\"arrowControl\":false,\"arrow\":-1,\"arrowAlpha\":1,\"arrowMoveBeats\":1,\"shakeControl\":false,\"shakeEnabled\":true,\"shakeStrength\":5}"
+				]
+			]
+		]
+	],
+	"bpm": 160.0,
+	"needsVoices": false,
+	"speed": 2.7,
+	"offset": 0,
+	"player1": "vocaloid-blank",
+	"player2": "vocaloid-blank",
+	"gfVersion": "vocaloid-blank",
+	"gameOverChar": "vocaloid-blank",
+	"stage": "ghost-train",
+	"format": "psych_v1",
+	"artist": "TRAP CHICK",
+	"charter": "_JNG_"
+}

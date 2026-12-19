@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="NewRAINLayer01.png">
+	<SubTexture name="RainFirstlayer instance 10000" x="0" y="0" width="1280" height="720"/>
+	<SubTexture name="RainFirstlayer instance 10001" x="0" y="722" width="1280" height="720"/>
+	<SubTexture name="RainFirstlayer instance 10002" x="0" y="1444" width="1280" height="720"/>
+	<SubTexture name="RainFirstlayer instance 10003" x="0" y="2166" width="1280" height="720"/>
+</TextureAtlas>

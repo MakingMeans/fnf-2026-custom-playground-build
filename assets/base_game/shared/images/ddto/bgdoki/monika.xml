@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="monika.png">
+	<SubTexture name="Moni BG0000" x="7" y="7" width="418" height="568"/>
+	<SubTexture name="Moni BG0001" x="7" y="7" width="418" height="568"/>
+	<SubTexture name="Moni BG0002" x="432" y="7" width="418" height="568"/>
+	<SubTexture name="Moni BG0003" x="432" y="7" width="418" height="568"/>
+	<SubTexture name="Moni BG0004" x="857" y="7" width="418" height="568"/>
+	<SubTexture name="Moni BG0005" x="857" y="7" width="418" height="568"/>
+	<SubTexture name="Moni BG0006" x="7" y="582" width="418" height="567"/>
+	<SubTexture name="Moni BG0007" x="7" y="582" width="418" height="567"/>
+	<SubTexture name="Moni BG0008" x="432" y="582" width="418" height="567"/>
+	<SubTexture name="Moni BG0009" x="432" y="582" width="418" height="567"/>
+	<SubTexture name="Moni BG0010" x="432" y="582" width="418" height="567"/>
+	<SubTexture name="Moni BG0011" x="432" y="582" width="418" height="567"/>
+</TextureAtlas>

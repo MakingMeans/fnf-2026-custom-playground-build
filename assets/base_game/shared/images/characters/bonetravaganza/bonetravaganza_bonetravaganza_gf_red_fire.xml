@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bonetravaganza_bonetravaganza_gf_red_fire.png">
+	<SubTexture name="bonetravaganza_gf_red_fire left0000" x="0" y="6069" width="1300" height="892" frameX="-727" frameY="-918" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0001" x="0" y="6069" width="1300" height="892" frameX="-727" frameY="-918" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0002" x="0" y="3912" width="1661" height="1248" frameX="-542" frameY="-562" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0003" x="0" y="3912" width="1661" height="1248" frameX="-542" frameY="-562" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0004" x="0" y="2610" width="1759" height="1300" frameX="-493" frameY="-510" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0005" x="0" y="2610" width="1759" height="1300" frameX="-493" frameY="-510" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0006" x="0" y="1308" width="1793" height="1300" frameX="-476" frameY="-510" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0007" x="0" y="1308" width="1793" height="1300" frameX="-476" frameY="-510" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0008" x="0" y="0" width="1819" height="1306" frameX="-463" frameY="-504" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0009" x="0" y="0" width="1819" height="1306" frameX="-463" frameY="-504" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0010" x="0" y="5162" width="1293" height="905" frameX="-732" frameY="-905" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire left0011" x="0" y="5162" width="1293" height="905" frameX="-732" frameY="-905" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0000" x="1302" y="6069" width="1300" height="892" frameX="-727" frameY="-918" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0001" x="1302" y="6069" width="1300" height="892" frameX="-727" frameY="-918" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0002" x="1663" y="3912" width="1661" height="1248" frameX="-542" frameY="-562" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0003" x="1663" y="3912" width="1661" height="1248" frameX="-542" frameY="-562" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0004" x="1761" y="2610" width="1759" height="1300" frameX="-493" frameY="-510" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0005" x="1761" y="2610" width="1759" height="1300" frameX="-493" frameY="-510" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0006" x="1795" y="1308" width="1793" height="1300" frameX="-476" frameY="-510" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0007" x="1795" y="1308" width="1793" height="1300" frameX="-476" frameY="-510" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0008" x="1821" y="0" width="1819" height="1306" frameX="-463" frameY="-504" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0009" x="1821" y="0" width="1819" height="1306" frameX="-463" frameY="-504" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0010" x="1295" y="5162" width="1293" height="905" frameX="-732" frameY="-905" frameWidth="2827" frameHeight="2329"/>
+	<SubTexture name="bonetravaganza_gf_red_fire right0011" x="1295" y="5162" width="1293" height="905" frameX="-732" frameY="-905" frameWidth="2827" frameHeight="2329"/>
+</TextureAtlas>

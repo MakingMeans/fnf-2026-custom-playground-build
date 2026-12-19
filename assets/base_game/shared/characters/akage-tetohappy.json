@@ -1,0 +1,36 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "happy",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-285,
+				24
+			]
+		}
+	],
+	"image": "characters/akage/tetohappy",
+	"scale": 1.05,
+	"sing_duration": 4,
+	"healthicon": "akage-teto",
+	"position": [
+		-368,
+		-632
+	],
+	"camera_position": [
+		0,
+		-395
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		193,
+		94,
+		108
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

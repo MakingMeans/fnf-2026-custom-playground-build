@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="seleverPentagram.png">
+	<SubTexture name="demon pentagram0000" x="0" y="0" width="442" height="443"/>
+	<SubTexture name="demon pentagram0001" x="0" y="0" width="442" height="443"/>
+	<SubTexture name="demon pentagram0002" x="0" y="445" width="441" height="438" frameX="-1" frameY="0" frameWidth="442" frameHeight="443"/>
+	<SubTexture name="demon pentagram0003" x="0" y="445" width="441" height="438" frameX="-1" frameY="0" frameWidth="442" frameHeight="443"/>
+</TextureAtlas>

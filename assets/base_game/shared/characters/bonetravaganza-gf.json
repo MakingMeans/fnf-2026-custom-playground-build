@@ -1,0 +1,46 @@
+{
+	"animations": [
+		{
+			"anim": "danceLeft",
+			"name": "bonetravaganza_gf_no_fire left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "danceRight",
+			"name": "bonetravaganza_gf_no_fire right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/bonetravaganza/bonetravaganza_bonetravaganza_gf_no_fire",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bonetravaganza-paps",
+	"flip_x": false,
+	"healthbar_colors": [
+		208,
+		96,
+		47
+	],
+	"camera_position": [
+		1383.5,
+		1264.5
+	],
+	"sing_duration": 3.636,
+	"scale": 1.0,
+	"vocals_file": ""
+}

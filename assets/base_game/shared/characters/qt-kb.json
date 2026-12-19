@@ -1,0 +1,101 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				182,
+				197
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "KB_Left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-181,
+				3
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "KB_Right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				119,
+				-14
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "KB_Down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				81,
+				56
+			],
+			"fps": 24,
+			"anim": "danceLeft",
+			"indices": [],
+			"name": "KB_DanceLeft"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				40,
+				65
+			],
+			"fps": 24,
+			"anim": "danceRight",
+			"indices": [],
+			"name": "KB_DanceRight"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				93,
+				218
+			],
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "KB_Up"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				9,
+				43
+			],
+			"anim": "idle-alt",
+			"fps": 24,
+			"name": "KB_idleTired",
+			"indices": []
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/qt/qt-kb",
+	"position": [
+		-160,
+		210
+	],
+	"healthicon": "qt-kb",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"camera_position": [
+		-180,
+		-50
+	],
+	"sing_duration": 4,
+	"scale": 1.1627906976744187,
+	"vocals_file": ""
+}

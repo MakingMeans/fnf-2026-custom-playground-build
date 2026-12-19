@@ -1,7 +1,7 @@
 """Importa "Hakurei II" (mod de Codename Engine de OneQuart, carpeta hakurei) a este juego.
 
 Uso:  python tools/ports/hakurei.py [carpeta del mod] [--screen-scale 1.5]
-      (por defecto <MODS>/hakurei)
+      (por defecto <MODS>/hakurei-ii (antes hakurei))
       --screen-scale: tamano de la ventana para el que se reducen las texturas (1 = 1280x720, el de la regla del
       17/11/2026; 1.5 = pantalla completa a 1080p: atlas mas grandes)
 Necesita Pillow y el ffmpeg de Krita (tools/ports/codename.py).
@@ -37,7 +37,7 @@ import codename as cn  # noqa: E402
 import texture_fit as tf  # noqa: E402
 from PIL import Image  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 args = [a for a in sys.argv[1:]]
@@ -46,7 +46,7 @@ if '--screen-scale' in args:
     i = args.index('--screen-scale')
     SCREEN_SCALE = float(args[i + 1])
     del args[i:i + 2]
-SRC = args[0] if args else MODS + '/hakurei'
+SRC = args[0] if args else mod_dir('hakurei')
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 SONGS = os.path.join(ROOT, 'assets', 'base_game', 'songs')
 LISTS = os.path.join(ROOT, 'assets', 'shared')

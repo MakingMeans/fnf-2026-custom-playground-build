@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-108.89,
+				1.7
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-99.2,
+				-146.64
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				87.5,
+				-62.43
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "RIght",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-108.12,
+				-89.42
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-102.01,
+				72.51
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/fmn/fmn-uzi",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "fmn-uzi",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"camera_position": [
+		363.0,
+		207.0
+	],
+	"sing_duration": 3.636,
+	"scale": 0.9373459873459876,
+	"vocals_file": ""
+}

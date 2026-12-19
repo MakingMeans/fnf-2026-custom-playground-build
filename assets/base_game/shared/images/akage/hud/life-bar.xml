@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="life-bar">
+	<!-- Created with Adobe Animate version 21.0.0.35450 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Bar0000" x="10" y="10" width="990" height="45" frameX="-1" frameY="-2" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0001" x="10" y="10" width="990" height="45" frameX="-1" frameY="-2" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0002" x="10" y="10" width="990" height="45" frameX="-1" frameY="-2" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0003" x="10" y="65" width="988" height="44" frameX="-3" frameY="0" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0004" x="10" y="65" width="988" height="44" frameX="-3" frameY="0" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0005" x="10" y="65" width="988" height="44" frameX="-3" frameY="0" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0006" x="10" y="119" width="988" height="43" frameX="-3" frameY="-2" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0007" x="10" y="119" width="988" height="43" frameX="-3" frameY="-2" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0008" x="10" y="119" width="988" height="43" frameX="-3" frameY="-2" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0009" x="10" y="172" width="996" height="46" frameX="0" frameY="0" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0010" x="10" y="172" width="996" height="46" frameX="0" frameY="0" frameWidth="996" frameHeight="47"/>
+	<SubTexture name="Bar0011" x="10" y="172" width="996" height="46" frameX="0" frameY="0" frameWidth="996" frameHeight="47"/>
+</TextureAtlas>

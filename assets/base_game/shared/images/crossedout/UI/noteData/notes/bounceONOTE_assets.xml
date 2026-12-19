@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bounceONOTE_assets.png">
+	<SubTexture name="blue0000" x="0" y="318" width="157" height="154"/>
+	<SubTexture name="green0000" x="0" y="474" width="157" height="154"/>
+	<SubTexture name="purple0000" x="0" y="0" width="154" height="157"/>
+	<SubTexture name="red0000" x="0" y="159" width="154" height="157"/>
+</TextureAtlas>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="NOTESPLASHES.png">
+	<SubTexture name="Note_Impact_Blue0000" x="2" y="2" width="320" height="289" pivotX="359.95" pivotY="288.4"/>
+	<SubTexture name="Note_Impact_Blue0001" x="325" y="2" width="320" height="289"/>
+	<SubTexture name="Note_Impact_Blue0002" x="648" y="2" width="320" height="289"/>
+	<SubTexture name="Note_Impact_Blue0003" x="970" y="2" width="320" height="289"/>
+	<SubTexture name="Note_Impact_Blue0004" x="1292" y="2" width="320" height="289"/>
+	<SubTexture name="Note_Impact_Blue0005" x="1292" y="2" width="320" height="289"/>
+	<SubTexture name="Note_Impact_Blue0006" x="1615" y="2" width="320" height="289"/>
+	<SubTexture name="Note_Impact_Blue0007" x="1615" y="2" width="320" height="289"/>
+	<SubTexture name="Note_Impact_Blue0008" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0009" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0010" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0011" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0012" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0013" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0014" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0015" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0016" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0017" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0018" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Blue0019" x="2" y="294" width="320" height="288"/>
+	<SubTexture name="Note_Impact_Green0000" x="325" y="294" width="330" height="312" pivotX="393.2" pivotY="300.45"/>
+	<SubTexture name="Note_Impact_Green0001" x="658" y="294" width="330" height="312"/>
+	<SubTexture name="Note_Impact_Green0002" x="990" y="294" width="330" height="312"/>
+	<SubTexture name="Note_Impact_Green0003" x="1322" y="294" width="330" height="312"/>
+	<SubTexture name="Note_Impact_Green0004" x="1655" y="294" width="330" height="312"/>
+	<SubTexture name="Note_Impact_Green0005" x="1655" y="294" width="330" height="312"/>
+	<SubTexture name="Note_Impact_Green0006" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0007" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0008" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0009" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0010" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0011" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0012" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0013" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0014" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0015" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0016" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0017" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0018" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Green0019" x="2" y="609" width="330" height="313"/>
+	<SubTexture name="Note_Impact_Purple0000" x="335" y="609" width="337" height="293" pivotX="399.6" pivotY="261.05"/>
+	<SubTexture name="Note_Impact_Purple0001" x="674" y="609" width="338" height="293"/>
+	<SubTexture name="Note_Impact_Purple0002" x="1014" y="609" width="337" height="293"/>
+	<SubTexture name="Note_Impact_Purple0003" x="1354" y="609" width="336" height="293"/>
+	<SubTexture name="Note_Impact_Purple0004" x="1693" y="609" width="337" height="293"/>
+	<SubTexture name="Note_Impact_Purple0005" x="1693" y="609" width="337" height="293"/>
+	<SubTexture name="Note_Impact_Purple0006" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0007" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0008" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0009" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0010" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0011" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0012" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0013" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0014" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0015" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0016" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0017" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0018" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Purple0019" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0000" x="342" y="924" width="337" height="294" pivotX="399.6" pivotY="261.05"/>
+	<SubTexture name="Note_Impact_Red0001" x="682" y="924" width="336" height="294"/>
+	<SubTexture name="Note_Impact_Red0002" x="1021" y="924" width="337" height="294"/>
+	<SubTexture name="Note_Impact_Red0003" x="1360" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0004" x="1700" y="924" width="337" height="294"/>
+	<SubTexture name="Note_Impact_Red0005" x="1700" y="924" width="337" height="294"/>
+	<SubTexture name="Note_Impact_Red0006" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0007" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0008" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0009" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0010" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0011" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0012" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0013" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0014" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0015" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0016" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0017" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0018" x="2" y="924" width="338" height="294"/>
+	<SubTexture name="Note_Impact_Red0019" x="2" y="924" width="338" height="294"/>
+</TextureAtlas>

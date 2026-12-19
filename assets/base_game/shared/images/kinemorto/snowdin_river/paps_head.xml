@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="paps_head.png">
+	<SubTexture name="PAPS_HEAD0000" x="586" y="559" width="192" height="231" frameX="0" frameY="-2" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0001" x="586" y="559" width="192" height="231" frameX="0" frameY="-2" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0002" x="192" y="919" width="190" height="232" frameX="-1" frameY="-1" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0003" x="192" y="919" width="190" height="232" frameX="-1" frameY="-1" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0004" x="385" y="886" width="190" height="232" frameX="-1" frameY="-1" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0005" x="385" y="886" width="190" height="232" frameX="-1" frameY="-1" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0006" x="623" y="238" width="190" height="233" frameX="-1" frameY="0" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0007" x="623" y="238" width="190" height="233" frameX="-1" frameY="0" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0008" x="586" y="793" width="190" height="233" frameX="-1" frameY="0" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0009" x="586" y="793" width="190" height="233" frameX="-1" frameY="0" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0010" x="586" y="793" width="190" height="233" frameX="-1" frameY="0" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0011" x="586" y="793" width="190" height="233" frameX="-1" frameY="0" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0012" x="586" y="793" width="190" height="233" frameX="-1" frameY="0" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0013" x="586" y="793" width="190" height="233" frameX="-1" frameY="0" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="PAPS_HEAD0014" x="586" y="793" width="190" height="233" frameX="-1" frameY="0" frameWidth="192" frameHeight="234"/>
+	<SubTexture name="fucking_dies0000" x="1" y="679" width="188" height="237" frameX="-1" frameY="-136" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0001" x="1" y="679" width="188" height="237" frameX="-1" frameY="-136" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0002" x="627" y="1" width="190" height="234" frameX="0" frameY="-139" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0003" x="627" y="1" width="190" height="234" frameX="0" frameY="-139" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0004" x="1" y="919" width="188" height="235" frameX="-1" frameY="-138" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0005" x="1" y="919" width="188" height="235" frameX="-1" frameY="-138" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0006" x="1" y="919" width="188" height="235" frameX="-1" frameY="-138" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0007" x="192" y="679" width="187" height="237" frameX="-2" frameY="-136" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0008" x="384" y="559" width="199" height="299" frameX="-7" frameY="-74" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0009" x="384" y="559" width="199" height="299" frameX="-7" frameY="-74" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0010" x="384" y="221" width="236" height="335" frameX="-20" frameY="-38" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0011" x="384" y="221" width="236" height="335" frameX="-20" frameY="-38" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0012" x="1" y="1" width="322" height="372" frameX="-75" frameY="0" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0013" x="1" y="1" width="322" height="372" frameX="-75" frameY="0" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0014" x="1" y="376" width="380" height="300" frameX="-85" frameY="-71" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0015" x="1" y="376" width="380" height="300" frameX="-85" frameY="-71" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0016" x="326" y="1" width="298" height="217" frameX="-85" frameY="-154" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0017" x="326" y="1" width="298" height="217" frameX="-85" frameY="-154" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0018" x="382" y="861" width="110" height="22" frameX="-85" frameY="-349" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0019" x="382" y="861" width="110" height="22" frameX="-85" frameY="-349" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0020" x="382" y="861" width="110" height="22" frameX="-85" frameY="-349" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0021" x="382" y="861" width="110" height="22" frameX="-85" frameY="-349" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0022" x="382" y="861" width="110" height="22" frameX="-85" frameY="-349" frameWidth="380" frameHeight="372"/>
+	<SubTexture name="fucking_dies0023" x="382" y="861" width="110" height="22" frameX="-85" frameY="-349" frameWidth="380" frameHeight="372"/>
+</TextureAtlas>

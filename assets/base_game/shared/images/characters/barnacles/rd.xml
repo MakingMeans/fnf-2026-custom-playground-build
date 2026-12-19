@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="rd.png">
+	<SubTexture name="down0000" x="4" y="4" width="235" height="318" pivotX="184.85" pivotY="190.8"/>
+	<SubTexture name="down0001" x="4" y="4" width="235" height="318"/>
+	<SubTexture name="down0002" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="down0003" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="down0004" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="down0005" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="down0006" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="down0007" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="down0008" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="down0009" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="down0010" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="down0011" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="down0012" x="243" y="4" width="235" height="318"/>
+	<SubTexture name="angry_down0000" x="482" y="4" width="240" height="320" pivotX="184.85" pivotY="193.35"/>
+	<SubTexture name="angry_down0001" x="482" y="4" width="240" height="320"/>
+	<SubTexture name="angry_down0002" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="angry_down0003" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="angry_down0004" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="angry_down0005" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="angry_down0006" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="angry_down0007" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="angry_down0008" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="angry_down0009" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="angry_down0010" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="angry_down0011" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="angry_down0012" x="725" y="4" width="239" height="320"/>
+	<SubTexture name="miss_down0000" x="968" y="4" width="306" height="370" pivotX="212.45" pivotY="262.25"/>
+	<SubTexture name="miss_down0001" x="968" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0002" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0003" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0004" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0005" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0006" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0007" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0008" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0009" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0010" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0011" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="miss_down0012" x="1278" y="4" width="306" height="370"/>
+	<SubTexture name="sad_down0000" x="1588" y="4" width="248" height="308" pivotX="184.85" pivotY="177.15"/>
+	<SubTexture name="sad_down0001" x="1588" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0002" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0003" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0004" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0005" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0006" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0007" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0008" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0009" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0010" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0011" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="sad_down0012" x="1840" y="4" width="248" height="308"/>
+	<SubTexture name="idle0000" x="2092" y="4" width="243" height="371" pivotX="103.1" pivotY="165.55"/>
+	<SubTexture name="idle0001" x="2092" y="4" width="243" height="371"/>
+	<SubTexture name="idle0002" x="2092" y="4" width="243" height="371"/>
+	<SubTexture name="idle0003" x="2338" y="4" width="244" height="371"/>
+	<SubTexture name="idle0004" x="2338" y="4" width="244" height="371"/>
+	<SubTexture name="idle0005" x="2338" y="4" width="244" height="371"/>
+	<SubTexture name="angry_idle0000" x="2585" y="4" width="243" height="371" pivotX="103.1" pivotY="165.55"/>
+	<SubTexture name="angry_idle0001" x="2585" y="4" width="243" height="371"/>
+	<SubTexture name="angry_idle0002" x="2585" y="4" width="243" height="371"/>
+	<SubTexture name="angry_idle0003" x="4" y="379" width="243" height="371"/>
+	<SubTexture name="angry_idle0004" x="4" y="379" width="243" height="371"/>
+	<SubTexture name="angry_idle0005" x="4" y="379" width="243" height="371"/>
+	<SubTexture name="sad_idle0000" x="250" y="379" width="244" height="371" pivotX="103.1" pivotY="165.55"/>
+	<SubTexture name="sad_idle0001" x="250" y="379" width="244" height="371"/>
+	<SubTexture name="sad_idle0002" x="250" y="379" width="244" height="371"/>
+	<SubTexture name="sad_idle0003" x="497" y="379" width="243" height="371"/>
+	<SubTexture name="sad_idle0004" x="497" y="379" width="243" height="371"/>
+	<SubTexture name="sad_idle0005" x="497" y="379" width="243" height="371"/>
+	<SubTexture name="left0000" x="744" y="379" width="315" height="343" pivotX="215.5" pivotY="141.3"/>
+	<SubTexture name="left0001" x="744" y="379" width="315" height="343"/>
+	<SubTexture name="left0002" x="1063" y="379" width="315" height="343"/>
+	<SubTexture name="left0003" x="1063" y="379" width="315" height="343"/>
+	<SubTexture name="left0004" x="1063" y="379" width="315" height="343"/>
+	<SubTexture name="left0005" x="1063" y="379" width="315" height="343"/>
+	<SubTexture name="left0006" x="1063" y="379" width="315" height="343"/>
+	<SubTexture name="left0007" x="1063" y="379" width="315" height="343"/>
+	<SubTexture name="left0008" x="1063" y="379" width="315" height="343"/>
+	<SubTexture name="angry_left0000" x="1382" y="379" width="326" height="342" pivotX="230.1" pivotY="140.25"/>
+	<SubTexture name="angry_left0001" x="1382" y="379" width="326" height="342"/>
+	<SubTexture name="angry_left0002" x="1712" y="379" width="326" height="342"/>
+	<SubTexture name="angry_left0003" x="1712" y="379" width="326" height="342"/>
+	<SubTexture name="angry_left0004" x="1712" y="379" width="326" height="342"/>
+	<SubTexture name="angry_left0005" x="1712" y="379" width="326" height="342"/>
+	<SubTexture name="angry_left0006" x="1712" y="379" width="326" height="342"/>
+	<SubTexture name="angry_left0007" x="1712" y="379" width="326" height="342"/>
+	<SubTexture name="angry_left0008" x="1712" y="379" width="326" height="342"/>
+	<SubTexture name="miss_left0000" x="2042" y="379" width="330" height="361" pivotX="238.55" pivotY="155.2"/>
+	<SubTexture name="miss_left0001" x="2042" y="379" width="330" height="361"/>
+	<SubTexture name="miss_left0002" x="2376" y="379" width="331" height="361"/>
+	<SubTexture name="miss_left0003" x="2376" y="379" width="331" height="361"/>
+	<SubTexture name="miss_left0004" x="2376" y="379" width="331" height="361"/>
+	<SubTexture name="miss_left0005" x="2376" y="379" width="331" height="361"/>
+	<SubTexture name="miss_left0006" x="2376" y="379" width="331" height="361"/>
+	<SubTexture name="miss_left0007" x="2376" y="379" width="331" height="361"/>
+	<SubTexture name="miss_left0008" x="2376" y="379" width="331" height="361"/>
+	<SubTexture name="sad_left0000" x="2710" y="379" width="337" height="345" pivotX="244.9" pivotY="144.95"/>
+	<SubTexture name="sad_left0001" x="2710" y="379" width="337" height="345"/>
+	<SubTexture name="sad_left0002" x="4" y="754" width="336" height="345"/>
+	<SubTexture name="sad_left0003" x="4" y="754" width="336" height="345"/>
+	<SubTexture name="sad_left0004" x="4" y="754" width="336" height="345"/>
+	<SubTexture name="sad_left0005" x="4" y="754" width="336" height="345"/>
+	<SubTexture name="sad_left0006" x="4" y="754" width="336" height="345"/>
+	<SubTexture name="sad_left0007" x="4" y="754" width="336" height="345"/>
+	<SubTexture name="sad_left0008" x="4" y="754" width="336" height="345"/>
+	<SubTexture name="right0000" x="344" y="754" width="356" height="383" pivotX="309.5" pivotY="379.35"/>
+	<SubTexture name="right0001" x="344" y="754" width="356" height="383"/>
+	<SubTexture name="right0002" x="704" y="754" width="356" height="383"/>
+	<SubTexture name="right0003" x="704" y="754" width="356" height="383"/>
+	<SubTexture name="right0004" x="704" y="754" width="356" height="383"/>
+	<SubTexture name="right0005" x="704" y="754" width="356" height="383"/>
+	<SubTexture name="right0006" x="704" y="754" width="356" height="383"/>
+	<SubTexture name="right0007" x="704" y="754" width="356" height="383"/>
+	<SubTexture name="angry_right0000" x="1064" y="754" width="365" height="368" pivotX="309.5" pivotY="359.35"/>
+	<SubTexture name="angry_right0001" x="1064" y="754" width="365" height="368"/>
+	<SubTexture name="angry_right0002" x="1432" y="754" width="365" height="368"/>
+	<SubTexture name="angry_right0003" x="1432" y="754" width="365" height="368"/>
+	<SubTexture name="angry_right0004" x="1432" y="754" width="365" height="368"/>
+	<SubTexture name="angry_right0005" x="1432" y="754" width="365" height="368"/>
+	<SubTexture name="angry_right0006" x="1432" y="754" width="365" height="368"/>
+	<SubTexture name="angry_right0007" x="1432" y="754" width="365" height="368"/>
+	<SubTexture name="miss_right0000" x="1801" y="754" width="425" height="382" pivotX="310.2" pivotY="362.2"/>
+	<SubTexture name="miss_right0001" x="1801" y="754" width="425" height="382"/>
+	<SubTexture name="miss_right0002" x="2230" y="754" width="425" height="382"/>
+	<SubTexture name="miss_right0003" x="2230" y="754" width="425" height="382"/>
+	<SubTexture name="miss_right0004" x="2230" y="754" width="425" height="382"/>
+	<SubTexture name="miss_right0005" x="2230" y="754" width="425" height="382"/>
+	<SubTexture name="miss_right0006" x="2230" y="754" width="425" height="382"/>
+	<SubTexture name="miss_right0007" x="2230" y="754" width="425" height="382"/>
+	<SubTexture name="sad_right0000" x="2659" y="754" width="369" height="356" pivotX="309.5" pivotY="343.25"/>
+	<SubTexture name="sad_right0001" x="2659" y="754" width="369" height="356"/>
+	<SubTexture name="sad_right0002" x="4" y="1141" width="369" height="356"/>
+	<SubTexture name="sad_right0003" x="4" y="1141" width="369" height="356"/>
+	<SubTexture name="sad_right0004" x="4" y="1141" width="369" height="356"/>
+	<SubTexture name="sad_right0005" x="4" y="1141" width="369" height="356"/>
+	<SubTexture name="sad_right0006" x="4" y="1141" width="369" height="356"/>
+	<SubTexture name="sad_right0007" x="4" y="1141" width="369" height="356"/>
+	<SubTexture name="up0000" x="376" y="1141" width="262" height="447" pivotX="180.95" pivotY="348.85"/>
+	<SubTexture name="up0001" x="376" y="1141" width="262" height="447"/>
+	<SubTexture name="up0002" x="641" y="1141" width="261" height="447"/>
+	<SubTexture name="up0003" x="641" y="1141" width="261" height="447"/>
+	<SubTexture name="up0004" x="641" y="1141" width="261" height="447"/>
+	<SubTexture name="up0005" x="641" y="1141" width="261" height="447"/>
+	<SubTexture name="up0006" x="641" y="1141" width="261" height="447"/>
+	<SubTexture name="up0007" x="641" y="1141" width="261" height="447"/>
+	<SubTexture name="up0008" x="641" y="1141" width="261" height="447"/>
+	<SubTexture name="up0009" x="641" y="1141" width="261" height="447"/>
+	<SubTexture name="up0010" x="641" y="1141" width="261" height="447"/>
+	<SubTexture name="angry_up0000" x="906" y="1141" width="258" height="421" pivotX="180.95" pivotY="313.2"/>
+	<SubTexture name="angry_up0001" x="906" y="1141" width="258" height="421"/>
+	<SubTexture name="angry_up0002" x="1168" y="1141" width="258" height="421"/>
+	<SubTexture name="angry_up0003" x="1168" y="1141" width="258" height="421"/>
+	<SubTexture name="angry_up0004" x="1168" y="1141" width="258" height="421"/>
+	<SubTexture name="angry_up0005" x="1168" y="1141" width="258" height="421"/>
+	<SubTexture name="angry_up0006" x="1168" y="1141" width="258" height="421"/>
+	<SubTexture name="angry_up0007" x="1168" y="1141" width="258" height="421"/>
+	<SubTexture name="angry_up0008" x="1168" y="1141" width="258" height="421"/>
+	<SubTexture name="angry_up0009" x="1168" y="1141" width="258" height="421"/>
+	<SubTexture name="angry_up0010" x="1168" y="1141" width="258" height="421"/>
+	<SubTexture name="miss_up0000" x="1430" y="1141" width="272" height="521" pivotX="184.3" pivotY="442.15"/>
+	<SubTexture name="miss_up0001" x="1430" y="1141" width="272" height="521"/>
+	<SubTexture name="miss_up0002" x="1706" y="1141" width="272" height="521"/>
+	<SubTexture name="miss_up0003" x="1706" y="1141" width="272" height="521"/>
+	<SubTexture name="miss_up0004" x="1706" y="1141" width="272" height="521"/>
+	<SubTexture name="miss_up0005" x="1706" y="1141" width="272" height="521"/>
+	<SubTexture name="miss_up0006" x="1706" y="1141" width="272" height="521"/>
+	<SubTexture name="miss_up0007" x="1706" y="1141" width="272" height="521"/>
+	<SubTexture name="miss_up0008" x="1706" y="1141" width="272" height="521"/>
+	<SubTexture name="miss_up0009" x="1706" y="1141" width="272" height="521"/>
+	<SubTexture name="miss_up0010" x="1706" y="1141" width="272" height="521"/>
+	<SubTexture name="sad_up0000" x="1982" y="1141" width="260" height="439" pivotX="180.95" pivotY="338.05"/>
+	<SubTexture name="sad_up0001" x="1982" y="1141" width="260" height="439"/>
+	<SubTexture name="sad_up0002" x="2246" y="1141" width="260" height="439"/>
+	<SubTexture name="sad_up0003" x="2246" y="1141" width="260" height="439"/>
+	<SubTexture name="sad_up0004" x="2246" y="1141" width="260" height="439"/>
+	<SubTexture name="sad_up0005" x="2246" y="1141" width="260" height="439"/>
+	<SubTexture name="sad_up0006" x="2246" y="1141" width="260" height="439"/>
+	<SubTexture name="sad_up0007" x="2246" y="1141" width="260" height="439"/>
+	<SubTexture name="sad_up0008" x="2246" y="1141" width="260" height="439"/>
+	<SubTexture name="sad_up0009" x="2246" y="1141" width="260" height="439"/>
+	<SubTexture name="sad_up0010" x="2246" y="1141" width="260" height="439"/>
+</TextureAtlas>

@@ -35,6 +35,60 @@
 				16,
 				59
 			]
+		],
+		[
+			"Bonetravaganza",
+			"bonetravaganza-paps",
+			[
+				208,
+				96,
+				47
+			]
+		],
+		[
+			"Kinemorto",
+			"kinemorto-papyrus",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"Avulsion",
+			"avulsion-sans",
+			[
+				61,
+				60,
+				69
+			]
+		],
+		[
+			"You Are",
+			"you-are-player",
+			[
+				18,
+				30,
+				66
+			]
+		],
+		[
+			"The Uprising",
+			"the-uprising-tankman",
+			[
+				242,
+				139,
+				60
+			]
+		],
+		[
+			"Heatwave",
+			"heatwave-sans",
+			[
+				168,
+				35,
+				0
+			]
 		]
 	],
 	"weekCharacters": [

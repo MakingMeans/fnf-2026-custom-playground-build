@@ -27,6 +27,9 @@ typedef CharacterFile = {
 	var healthbar_colors:Array<Int>;
 	var vocals_file:String;
 	@:optional var _editor_isPlayer:Null<Bool>;
+	// Ancho y alto fijos (sin updateHitbox tras escalar), para personajes de motores que no lo llaman (Indie Cross):
+	// asi getMidpoint, y con el la camara, dan lo mismo que en el original. Ver docs/specs/engine-changes.md.
+	@:optional var hitbox:Array<Float>;
 }
 
 typedef AnimArray = {
@@ -175,11 +178,25 @@ class Character extends FlxSprite
 		}
 		#end
 
+		#if flxanimate
+		// Atlas de Animate por animacion (personajes de V-Slice "multianimateatlas", 18/12/2026): una animacion con
+		// "atlas" en el JSON se carga en su propio FlxAnimate y al ponerla se dibuja ese (tambien si el personaje es
+		// un Sparrow: BF con animaciones sueltas de Animate). Ver vslice.convert_character.
+		mainIsAtlas = isAnimateAtlas;
+		mainAtlas = isAnimateAtlas ? atlas : null;
+		animAtlas = new Map();
+		extraAtlases = new Map();
+		#end
+
 		imageFile = json.image;
 		jsonScale = json.scale;
 		if(json.scale != 1) {
 			scale.set(jsonScale, jsonScale);
-			updateHitbox();
+			if(json.hitbox == null) updateHitbox();
+		}
+		if(json.hitbox != null && json.hitbox.length > 1) {
+			width = json.hitbox[0];
+			height = json.hitbox[1];
 		}
 
 		// positioning
@@ -209,7 +226,18 @@ class Character extends FlxSprite
 				var animLoop:Bool = !!anim.loop; //Bruh
 				var animIndices:Array<Int> = anim.indices;
 
-				if(!isAnimateAtlas)
+				#if flxanimate
+				var target:FlxAnimate = isAnimateAtlas ? atlas : null;
+				var extraPath:String = Reflect.field(anim, 'atlas');
+				if (extraPath != null && extraPath.length > 0)
+				{
+					target = loadExtraAtlas(extraPath);
+					if (target != null) animAtlas.set(animAnim, target);
+				}
+				#else
+				var target:Dynamic = null;
+				#end
+				if(target == null)
 				{
 					if(animIndices != null && animIndices.length > 0)
 						animation.addByIndices(animAnim, animName, animIndices, "", animFps, animLoop);
@@ -220,13 +248,13 @@ class Character extends FlxSprite
 				else
 				{
 					if(animIndices != null && animIndices.length > 0)
-						atlas.anim.addBySymbolIndices(animAnim, animName, animIndices, animFps, animLoop);
+						target.anim.addBySymbolIndices(animAnim, animName, animIndices, animFps, animLoop);
 					else
 					{
 						// flxanimate busca el simbolo por prefijo: con "1" podia coger "1idle", o con "left"
-						// "left hand". Si existe uno con ese nombre exacto, se pide ese ("\" al final = exacto)
-						var symbols = atlas.anim.symbolDictionary;
-						atlas.anim.addBySymbol(animAnim, (symbols != null && symbols.exists(animName)) ? animName + '\\' : animName, animFps, animLoop);
+						// "left hand". Si existe uno con ese nombre exacto, se pide ese ("\\" al final = exacto)
+						var symbols = target.anim.symbolDictionary;
+						target.anim.addBySymbol(animAnim, (symbols != null && symbols.exists(animName)) ? animName + '\\' : animName, animFps, animLoop);
 					}
 				}
 				#end
@@ -383,6 +411,19 @@ class Character extends FlxSprite
 	public function playAnim(AnimName:String, Force:Bool = false, Reversed:Bool = false, Frame:Int = 0):Void
 	{
 		specialAnim = false;
+		#if flxanimate
+		if (animAtlas != null && hasAnimation(AnimName))
+		{
+			var extra:FlxAnimate = animAtlas.get(AnimName);
+			if (extra != null)
+			{
+				atlas = extra;
+				isAnimateAtlas = true;
+			}
+			else if (mainIsAtlas) atlas = mainAtlas;
+			else isAnimateAtlas = false;
+		}
+		#end
 		if(!isAnimateAtlas)
 		{
 			animation.play(AnimName, Force, Reversed, Frame);
@@ -535,9 +576,40 @@ class Character extends FlxSprite
 		}
 	}
 
+	var mainIsAtlas:Bool = false;
+	var mainAtlas:FlxAnimate;
+	/** Animacion -> su atlas de Animate (solo las que tienen "atlas" en el JSON). */
+	var animAtlas:Map<String, FlxAnimate>;
+	var extraAtlases:Map<String, FlxAnimate>;
+
+	function loadExtraAtlas(path:String):FlxAnimate
+	{
+		if (extraAtlases.exists(path)) return extraAtlases.get(path);
+		var a:FlxAnimate = new FlxAnimate();
+		a.showPivot = false;
+		try
+		{
+			Paths.loadAnimateAtlas(a, path);
+		}
+		catch(e:haxe.Exception)
+		{
+			FlxG.log.warn('Could not load atlas $path: $e');
+			a.destroy();
+			return null;
+		}
+		extraAtlases.set(path, a);
+		return a;
+	}
+
 	public override function destroy()
 	{
-		atlas = FlxDestroyUtil.destroy(atlas);
+		var all:Array<FlxAnimate> = [];
+		for (a in [atlas, mainAtlas]) if (a != null && !all.contains(a)) all.push(a);
+		if (extraAtlases != null) for (a in extraAtlases) if (a != null && !all.contains(a)) all.push(a);
+		for (a in all) FlxDestroyUtil.destroy(a);
+		atlas = mainAtlas = null;
+		extraAtlases = null;
+		animAtlas = null;
 		super.destroy();
 	}
 	#end

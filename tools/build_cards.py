@@ -18,13 +18,12 @@ import sys
 import tempfile
 
 from PIL import Image, ImageDraw
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED = os.path.join(ROOT, 'assets', 'shared')
-Q = MODS + '/'
-MM = Q + 'mamami/assets/'
-DUSTIN = Q + 'dustin/mods/dustin/'
+MM = mod_dir('mamami') + '/assets/'
+DUSTIN = mod_dir('dustin') + '/mods/dustin/'
 
 # color de cada carta: (claro, normal, oscuro)
 COLORS = {

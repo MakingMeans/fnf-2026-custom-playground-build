@@ -1,0 +1,136 @@
+{
+	"directory": "",
+	"defaultZoom": 0.9,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": false,
+	"boyfriend": [
+		0,
+		150
+	],
+	"opponent": [
+		0,
+		150
+	],
+	"girlfriend": [
+		0,
+		400
+	],
+	"camera_boyfriend": [
+		0,
+		0
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"camera_speed": 1,
+	"vslice": {
+		"props": [],
+		"overlays": [],
+		"zIndex": {
+			"bf": 3000,
+			"dad": 2000,
+			"gf": 500
+		},
+		"scroll": {},
+		"akage": {
+			"hud": {
+				"a": [
+					-24,
+					0
+				],
+				"ak": [
+					-24,
+					0
+				],
+				"aka": [
+					-24,
+					0
+				],
+				"akage": [
+					-24,
+					0
+				],
+				"AHH": [
+					-24,
+					0
+				],
+				"dropit": [
+					0,
+					0
+				],
+				"yep": [
+					-24,
+					0
+				]
+			},
+			"game": {
+				"tetored1": [
+					-24,
+					0
+				],
+				"tetored2": [
+					-24,
+					0
+				],
+				"tetored3": [
+					-24,
+					0
+				],
+				"tetosmile1": [
+					-24,
+					0
+				],
+				"tetosmile2": [
+					-24,
+					0
+				],
+				"tetosmile3": [
+					-24,
+					0
+				],
+				"tetoslender1": [
+					-24,
+					0
+				],
+				"tetoslender2": [
+					-24,
+					0
+				],
+				"tetoslender3": [
+					-24,
+					0
+				],
+				"tet1": [
+					-24,
+					0
+				],
+				"tet2": [
+					-24,
+					0
+				],
+				"bfscared": [
+					-24,
+					0
+				]
+			},
+			"jump": {
+				"BfHappy": {
+					"w": 4093,
+					"h": 2894,
+					"f": 0.21525362819626814
+				},
+				"TetoHappy": {
+					"w": 4093,
+					"h": 2894,
+					"f": 0.21525362819626814
+				}
+			}
+		}
+	}
+}

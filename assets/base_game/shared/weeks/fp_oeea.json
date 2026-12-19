@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"OEEA",
+			"oeea-cat",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "PLANT SHOP",
+	"weekBefore": "",
+	"weekName": "Vs OEEA Cat",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

@@ -1,7 +1,7 @@
 """Importa a Freeplay las canciones de Vs Ourple Guy (motor propio sobre Psych 0.6, VsOurpleGuy.exe).
 
 Uso:  python tools/ports/ourple.py [carpeta del mod] [cancion ...]
-      (por defecto <MODS>/ourple y las cinco canciones)
+      (por defecto <MODS>/vs-ourple-guy (antes ourple) y las cinco canciones)
 
 Canciones: Lore, Midnight, Dismantle, Terminated y Bite (semana fp_ourple, solo Freeplay).
 Todo va directo a las carpetas del juego (nada en mods/):
@@ -36,10 +36,10 @@ import sys
 
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
-from mods_root import MODS  # noqa: E402  (carpeta de los mods de origen, solo lectura)
+from mods_root import mod_dir  # noqa: E402  (carpeta de los mods de origen, solo lectura)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = MODS + '/ourple'
+SRC = mod_dir('ourple')
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 SONGS_DIR = os.path.join(ROOT, 'assets', 'base_game', 'songs')
 VIDEOS = os.path.join(ROOT, 'assets', 'videos')

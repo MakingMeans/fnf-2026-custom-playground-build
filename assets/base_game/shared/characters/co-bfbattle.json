@@ -1,0 +1,128 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "BF idle dance instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-94.0,
+				-81.67
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "BF NOTE UP instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-141.0,
+				-25.67
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "BF NOTE RIGHT instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-127.0,
+				-90.67
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "BF NOTE LEFT instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-84.0,
+				-96.67
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "BF NOTE DOWN instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-100.0,
+				-107.67
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "BfOuch instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-57.0,
+				-7.67
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "BfOuch instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-57.0,
+				-7.67
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "BfOuch instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-57.0,
+				-7.67
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "BfOuch instance ",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-57.0,
+				-7.67
+			]
+		}
+	],
+	"image": "characters/crossedout/co-bfbattle",
+	"scale": 1.666667,
+	"sing_duration": 6,
+	"healthicon": "bf",
+	"position": [
+		158.3,
+		1248.7
+	],
+	"camera_position": [
+		-100.0,
+		0.0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		9,
+		192,
+		228
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": true,
+	"hitbox": [
+		445.0,
+		408.0
+	]
+}

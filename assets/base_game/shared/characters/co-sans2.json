@@ -1,0 +1,170 @@
+{
+	"animations": [
+		{
+			"anim": "danceLeft",
+			"name": "Sans FNF instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				28,
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12
+			],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "danceRight",
+			"name": "Sans FNF instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23,
+				24,
+				25,
+				26,
+				27
+			],
+			"offsets": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				28.0,
+				-16.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.0,
+				-18.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-15.0,
+				-12.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1.0,
+				48.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "Up 02 instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				28.0,
+				36.0
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "Right 02 instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1.0,
+				-17.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "Down 02 instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-15.0,
+				-11.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "Left 02 instance 1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1.0,
+				46.0
+			]
+		}
+	],
+	"image": "characters/crossedout/co-sans2",
+	"scale": 1.0,
+	"sing_duration": 6,
+	"healthicon": "co-sans2",
+	"position": [
+		-310.6,
+		245.0
+	],
+	"camera_position": [
+		0.0,
+		0.0
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"vocals_file": "",
+	"_editor_isPlayer": false,
+	"hitbox": [
+		530.0,
+		506.0
+	]
+}

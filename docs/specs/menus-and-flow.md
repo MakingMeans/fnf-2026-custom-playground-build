@@ -29,10 +29,12 @@ TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState
 
 ## Freeplay
 
-- Esconde las canciones de niveles aún cerrados en la partida (`OverworldData.lockedSongs()`) y las de códigos sin
-  conseguir (`CodesState.lockedCodeSongs()`). Las que no son de ningún nivel salen siempre.
+Desde el 18/12/2026, al estilo de Hakurei II: primero el mod (carrusel), luego la canción (tabla). Todo, en
+`specs/freeplay.md`.
+- Las canciones de niveles aún cerrados en la partida (`OverworldData.lockedSongs()`) y las de códigos sin conseguir
+  (`CodesState.lockedCodeSongs()`) salen como «? ? ?». Las que no son de ningún nivel salen siempre.
 - Una sola dificultad: Hard (`Difficulty.defaultList = ['Hard']`; carga `<song>-hard.json` o el chart base).
-- Sonidos de Mario's Madness (`sounds/freeplay/scroll`, `start`) y salida al elegir: destello, zoom y fundido en 3 s.
+- Sonidos de Touhou 11 al moverse y salida de Mario's Madness al elegir (`sounds/freeplay/start`): destello, zoom y fundido en 3 s.
 - Semanas ocultas en Story (`hideStoryMode`) solo para Freeplay: `world1`, `test_levels`, `fp_*`.
 
 ## Canciones: entrada y pausa
