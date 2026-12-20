@@ -1,0 +1,141 @@
+{
+  "RUMIA_PINWHEEL_1": {
+    "type": "helix",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 3,
+    "startAngle": 0,
+    "sweepAngle": "PI*2.1",
+    "speed": 100,
+    "cooldown": 0.04,
+    "delay": 0.4,
+    "maxShots": 40,
+    "difficulties": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "LUNATIC"
+    ]
+  },
+  "RUMIA_PINWHEEL_2": {
+    "type": "helix",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 3,
+    "startAngle": "PI/4",
+    "sweepAngle": "PI*2.1",
+    "speed": 100,
+    "cooldown": 0.04,
+    "delay": 0.6,
+    "maxShots": 40,
+    "difficulties": [
+      "NORMAL",
+      "HARD",
+      "LUNATIC"
+    ]
+  },
+  "RUMIA_PINWHEEL_SUPER": {
+    "type": "helix",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 3,
+    "startAngle": "PI*3/4",
+    "sweepAngle": "PI*2.1",
+    "speed": 85,
+    "cooldown": 0.03,
+    "delay": 1.2,
+    "maxShots": 40,
+    "difficulties": [
+      "HARD",
+      "LUNATIC"
+    ]
+  },
+  "RUMIA_PINWHEEL_SUPER_2": {
+    "type": "helix",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 3,
+    "startAngle": "PI*3/4",
+    "sweepAngle": "PI*2.1",
+    "speed": 85,
+    "cooldown": 0.03,
+    "delay": 1.3,
+    "maxShots": 40,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "RUMIA_ORB_RINGS_1_EN": {
+    "type": "circle",
+    "bullet": "orb",
+    "color": "yellow",
+    "count": 12,
+    "speed": 75,
+    "startAngle": 0,
+    "cooldown": 0.45,
+    "delay": 2.5,
+    "maxShots": 3
+  },
+  "RUMIA_ORB_RINGS_2_EN": {
+    "type": "circle",
+    "bullet": "orb",
+    "color": "orange",
+    "count": 12,
+    "speed": 95,
+    "startAngle": "PI/32",
+    "cooldown": 0.45,
+    "delay": 2.5,
+    "maxShots": 3,
+    "difficulties": [
+      "NORMAL"
+    ]
+  },
+  "RUMIA_ORB_RINGS_1_H": {
+    "type": "circle",
+    "bullet": "orb",
+    "color": "yellow",
+    "count": 18,
+    "speed": 75,
+    "startAngle": 0,
+    "cooldown": 0.45,
+    "delay": 2.5,
+    "maxShots": 3,
+    "difficulties": "HARD"
+  },
+  "RUMIA_ORB_RINGS_2_H": {
+    "type": "circle",
+    "bullet": "orb",
+    "color": "orange",
+    "count": 18,
+    "speed": 95,
+    "startAngle": "PI/32",
+    "cooldown": 0.45,
+    "delay": 2.5,
+    "maxShots": 3,
+    "difficulties": "HARD"
+  },
+  "RUMIA_ORB_RINGS_1_L": {
+    "type": "circle",
+    "bullet": "orb",
+    "color": "yellow",
+    "count": 20,
+    "speed": 75,
+    "startAngle": 0,
+    "cooldown": 0.45,
+    "delay": 2.5,
+    "maxShots": 3,
+    "difficulties": "LUNATIC"
+  },
+  "RUMIA_ORB_RINGS_2_L": {
+    "type": "circle",
+    "bullet": "orb",
+    "color": "orange",
+    "count": 20,
+    "speed": 95,
+    "startAngle": "PI/32",
+    "cooldown": 0.45,
+    "delay": 2.5,
+    "maxShots": 3,
+    "difficulties": "LUNATIC"
+  }
+}

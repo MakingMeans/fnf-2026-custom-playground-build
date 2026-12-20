@@ -5,6 +5,14 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Pendiente de la prueba del usuario
 
+- **El W1 nuevo** (19/12/2026; qué decidí yo, en `docs/DECISIONES_W1.md`): probado con el bot y con capturas, nunca con teclado. Mirar a mano:
+  - `partida-guardar.bat` y `partida-nueva.bat` sobre la partida de verdad (solo probados en carpetas aparte), y que al abrir se empiece en la casa azul.
+  - El **danmaku**: cómo se mueven Reimu y Marisa, si las bombas y el láser se notan, la dificultad de Daiyousei (el bot la pasa sin golpes; una persona no), el
+    diálogo, y el sonido de todo (se probó en silencio).
+  - El **menú previo** con las teclas: arriba y abajo entre NORMAL y REMIX, a los lados hasta BACK, ESC.
+  - Usar, tirar y vender objetos, y morir con un 1-Up puesto en una canción normal y en una con vida propia.
+  - Ganar una estrella y volver al mapa: la estrella, el camino secreto que crece y el cuadro del objeto.
+  - Comprar un traje en la tienda de W3 y verlo en la pantalla de elegir.
 - **Freeplay nuevo** (18/12/2026, `specs/freeplay.md`): probado con capturas de la ventana (carrusel, tabla, buscador, cerrado
   con `-fp-lockdemo`, efecto al empezar y entrada en la canción). Mirar a mano:
   - Moverse por el carrusel (mantener izquierda/derecha, rueda del ratón), abrir un mod, volver con ESC y que recuerde dónde estaba
@@ -255,13 +263,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
     Terminated no cambian de lado con la carta morada ni con middlescroll; en Broken Reality la GF fantasma va detrás de BF
     (el código del mod la deja delante); Markiplier va encima del HUD y tapa la parte de las flechas que cae bajo su recuadro.
 
-- Todo lo del 05-06/12/2026 (commit `e62ce8c`): mundos 2-7, star_world, música de Touhou, minijuego danmaku y su
-  interfaz, balas y menús de ToD, victoria con STAGE CLEAR, Extras, castillos con cartel. La hitbox ya es la de ToD
-  (radio 1, mucho más pequeña que el punto de antes): puede que ahora haya que apretar algún ataque.
-  Deathbomb (0,15 s) sin probar a mano. Los terceros
-  ataques nuevos (rayos, rebotes, gravedad, partirse) están sin equilibrar: solo vistos en capturas. El reequilibrio
-  del 06/12/2026 (densidad por castillo, vida de los ataques, poder) solo está probado con el bot: falta su prueba a
-  mano, sobre todo si los ataques se derriban a tiempo y si los jefes nuevos le gustan.
+- Del 05-06/12/2026 (commit `e62ce8c`): música de Touhou y castillos con cartel.
 - Segunda tanda de canciones (17-18/11/2026): probar a mano el dibujo de No Party, la bomba de Hakurei, el salto de
   Prey, el Blaster de Perseverance, la barra de ataque y saltar el vídeo de Broken Reality.
 - Sonic.exe extras (15/12/2026), probadas con el bot: falta a mano cerrar con el ratón las ventanas de error de Fatality
@@ -310,19 +312,18 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Mapa principal (cuando él lo diga)
 
-- **Jefes de danmaku, guardados** (13/12/2026, el usuario): ningún castillo los lleva. Cuando los quiera de vuelta: en qué castillos (los de
-  antes, en `specs/danmaku.md`), si se reequilibran Magma Drum e Iron Amplifier para W4 y W5, y los rótulos «Castle N» y «Reach this castle to
-  unlock it» de EXTRAS, que hoy no llevan a ningún castillo.
+- **Danmaku en los demás castillos**: solo lo lleva el de Let There Be Light, en W1. Al diseñar cada mundo, elegir jefe, oleadas y fondo de `touhou-tales`
+  (cómo se añade un nivel: `specs/danmaku.md`).
 - En W9 (antes WC) vio «un error» sin decir cuál (13/12/2026). Se arreglaron los tres que se encontraron: la lápida que tapaba la tubería, el camino
   que se cortaba antes de la estrella y la línea rota debajo del cuadro de hierba. Falta que confirme si era alguno.
 - Ideas para el mar, sin elegir (`art/world_sketches/1_IDEAS_MAR.png`): barco hundido (nivel bajo el agua), isla del
   tesoro (llave o EXP), remolino (atajo) e isla de los cuatro palacios (se abre con los cuatro "!").
-- Minijefe de danmaku en el anillo de rocas de W1 (`w1-9`, hoy un nivel normal).
-- **Canciones de cada mundo**: aún no las ha definido (14/12/2026). Al decidirlas, ponerlas en sus nodos con sus secretos (`docs/CANCIONES.md`) y,
-  con ellas, lo que depende de eso:
-  - **qué canciones llevan flechas negras**: el tipo de nota está (editor de charts, `Black Note`), pero hoy no las lleva ninguna;
-  - **cuánta EXP da cada una**, según su dificultad, y sus momentos con secreto (`assets/shared/data/overworld_songs.json`): hoy todas dan 500.
-- El jefe de W2 (Dune Turntable) y su campo siguen siendo de desierto, y W2 ya no lo es.
+- **Canciones de cada mundo**: W1 está hecho (19/12/2026). Los demás siguen con los niveles de prueba: se diseñan uno a uno con él, con sus estrellas, premios
+  y dificultades, y entonces se decide **qué canciones llevan flechas negras** (el tipo de nota está, `Black Note`, pero no las lleva ninguna).
+- **W6 por la tubería gris** (19/12/2026, `world_graph.py`; ya pasaba antes): entrando por el río y superando el castillo sin `w6-2` ni `w6-3`, la tubería
+  de vuelta puede quedar sin camino a esos dos niveles. Nadie se queda encerrado. No se ha tocado: el grafo se queda como está.
+- **Captura interna (`-shot`, `-shots`, `-snap`) en el mapa y en las canciones** (19/12/2026): el exe se cierra a los 5 s, dentro de `lime.ndll`. En los menús va
+  bien. Se usan capturas de la ventana (`docs/guides/testing.md`).
 
 ## Por decidir (él)
 

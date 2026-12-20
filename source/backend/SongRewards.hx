@@ -10,9 +10,10 @@ typedef SecretHint =
 /**
  * La EXP de cada cancion y sus momentos con secreto (data/overworld_songs.json, que se edita a mano). La primera vez que se
  * supera un nivel da toda su EXP y las demas, una parte (14/12/2026, peticion del usuario).
- * Desde el 18/12/2026 la EXP de una cancion son **sus segundos de duracion** (peticion del usuario): la medida al jugarla
- * (PlayState la apunta al empezar), si no la de data/freeplay.json, y si no `defaultXP`. Un `xp` en overworld_songs.json
- * ya no se usa.
+ * La EXP de una cancion son **sus segundos de duracion** (18/12/2026, peticion del usuario) **por un multiplicador segun su
+ * dificultad** (19/12/2026): de x0,5 con 1 a x1,5 con 10. Los segundos y la dificultad son los de data/freeplay.json; si no
+ * esta alli, la duracion medida al jugarla (PlayState la apunta al empezar) y, sin ella, `defaultXP`. Un `xp` en
+ * overworld_songs.json ya no se usa.
  */
 class SongRewards
 {
@@ -22,20 +23,52 @@ class SongRewards
 	/** La duracion (ms) de cada cancion jugada en esta sesion, por nombre de carpeta: la apunta PlayState.startSong. */
 	public static var lengths:Map<String, Float> = new Map<String, Float>();
 
-	/** Los segundos de una cancion: los medidos al jugarla o los de data/freeplay.json ("songs.<id>.length"); -1 si no se sabe. */
-	public static function seconds(song:String):Int
+	/** El multiplicador de cada dificultad, de 1 a 10 (5, la de en medio, la deja igual). */
+	static final BY_DIFFICULTY:Array<Float> = [0.5, 0.625, 0.75, 0.875, 1, 1.1, 1.2, 1.3, 1.4, 1.5];
+
+	/** Los datos de una cancion en data/freeplay.json (mod, difficulty, length, mechanics), o null. */
+	public static function songInfo(song:String):Dynamic
 	{
-		if (song == null) return -1;
-		var id:String = Paths.formatToSongPath(song);
-		if (lengths.exists(id) && lengths.get(id) > 0) return Math.round(lengths.get(id) / 1000);
+		if (song == null) return null;
 		if (freeplay == null)
 		{
 			try { freeplay = haxe.Json.parse(Paths.getTextFromFile('data/freeplay.json')); }
 			catch (e:Dynamic) {}
 			if (freeplay == null) freeplay = {};
 		}
-		var info:Dynamic = freeplay.songs != null ? Reflect.field(freeplay.songs, id) : null;
-		return info != null && info.length != null ? Std.int(info.length) : -1;
+		return freeplay.songs != null ? Reflect.field(freeplay.songs, Paths.formatToSongPath(song)) : null;
+	}
+
+	/** Los segundos de una cancion: los de data/freeplay.json o, si no esta, los medidos al jugarla; -1 si no se sabe. */
+	public static function seconds(song:String):Int
+	{
+		var info:Dynamic = songInfo(song);
+		if (info != null && info.length != null) return Std.int(info.length);
+		var id:String = song == null ? '' : Paths.formatToSongPath(song);
+		return lengths.exists(id) && lengths.get(id) > 0 ? Math.round(lengths.get(id) / 1000) : -1;
+	}
+
+	/** La dificultad de una cancion, de 1 a 10 (data/freeplay.json); -1 si no la tiene. */
+	public static function difficulty(song:String):Int
+	{
+		var info:Dynamic = songInfo(song);
+		return info != null && info.difficulty != null ? Std.int(FlxMath.bound(info.difficulty, 1, 10)) : -1;
+	}
+
+	static var names:Map<String, String> = null;
+
+	/** El nombre de una cancion para el jugador, como en el Freeplay (el de las semanas). */
+	public static function songName(song:String):String
+	{
+		if (names == null)
+		{
+			names = new Map<String, String>();
+			WeekData.reloadWeekFiles(false);
+			for (week in WeekData.weeksLoaded)
+				for (entry in week.songs) names.set(Paths.formatToSongPath(entry[0]), entry[0]);
+		}
+		var id:String = Paths.formatToSongPath(song);
+		return names.exists(id) ? names.get(id) : song;
 	}
 
 	static function load():Dynamic
@@ -56,11 +89,12 @@ class SongRewards
 		return songs == null || song == null ? null : Reflect.field(songs, Paths.formatToSongPath(song));
 	}
 
-	/** La EXP de superarla por primera vez: sus segundos de duracion. */
+	/** La EXP de superarla por primera vez: sus segundos por el multiplicador de su dificultad. */
 	public static function firstXP(song:String):Int
 	{
 		var secs:Int = seconds(song);
-		if (secs > 0) return secs;
+		var level:Int = difficulty(song);
+		if (secs > 0) return Math.round(secs * (level > 0 ? BY_DIFFICULTY[level - 1] : 1));
 		return load().defaultXP != null ? Std.int(load().defaultXP) : 500;
 	}
 

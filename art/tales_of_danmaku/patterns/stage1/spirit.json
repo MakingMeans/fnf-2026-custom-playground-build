@@ -1,0 +1,210 @@
+{
+  "S1_SPIRIT_CIRCLE_NORMAL": {
+    "type": "circle",
+    "bullet": "arrowhead",
+    "color": "purple",
+    "count": 20,
+    "speed": 90,
+    "delay": 0.5,
+    "cooldown": 2.5,
+    "maxShots": 2,
+    "difficulties": [
+      "EASY",
+      "NORMAL"
+    ]
+  },
+  "S1_SPIRIT_CIRCLE_HARD": {
+    "type": "circle",
+    "bullet": "arrowhead",
+    "color": "purple",
+    "count": 28,
+    "speed": 100,
+    "delay": 0.5,
+    "cooldown": 2.5,
+    "maxShots": 2,
+    "difficulties": [
+      "HARD"
+    ]
+  },
+  "S1_SPIRIT_CIRCLE_LUNA": {
+    "type": "circle",
+    "bullet": "arrowhead",
+    "color": "purple",
+    "count": 36,
+    "speed": 110,
+    "delay": 0.5,
+    "cooldown": 2.5,
+    "maxShots": 2,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "S1_SPIRIT_CIRCLE_LUNA_2": {
+    "type": "circle",
+    "bullet": "arrowhead",
+    "color": "purple",
+    "count": 36,
+    "speed": 110,
+    "delay": 0.8,
+    "cooldown": 2.5,
+    "maxShots": 2,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "S1_FALLING_RICE1_LEFT": {
+    "type": "fixed",
+    "bullet": "rice",
+    "color": "purple",
+    "count": 1,
+    "startAngle": 1.3207963267948966,
+    "speed": 90,
+    "delay": 0.1,
+    "cooldown": 0.22,
+    "maxShots": 15,
+    "difficulties": [
+      "HARD"
+    ]
+  },
+  "S1_FALLING_RICE2_LEFT": {
+    "type": "fixed",
+    "bullet": "rice",
+    "color": "purple",
+    "count": 1,
+    "startAngle": 1.3207963267948966,
+    "speed": 80,
+    "delay": 0.1,
+    "cooldown": 0.15,
+    "maxShots": 30,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "S1_FALLING_RICE1_RIGHT": {
+    "type": "fixed",
+    "bullet": "rice",
+    "color": "purple",
+    "count": 1,
+    "startAngle": 1.8207963267948966,
+    "speed": 90,
+    "delay": 0.1,
+    "cooldown": 0.22,
+    "maxShots": 15,
+    "difficulties": [
+      "HARD"
+    ]
+  },
+  "S1_FALLING_RICE2_RIGHT": {
+    "type": "fixed",
+    "bullet": "rice",
+    "color": "purple",
+    "count": 1,
+    "startAngle": 1.8207963267948966,
+    "speed": 80,
+    "delay": 0.1,
+    "cooldown": 0.15,
+    "maxShots": 30,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "S1_SPIRAL_PURPLE_1": {
+    "type": "helix",
+    "bullet": "rice",
+    "color": "purple",
+    "count": 1,
+    "startAngle": 0,
+    "sweepAngle": "PI*4",
+    "speed": 20,
+    "speedProfile": [
+      { "speed": 20, "duration": 0.05 },
+      { "speed": 0, "duration": 0.5 },
+      { "speed": 60, "duration": 1.0 }
+    ],
+    "cooldown": 0.05,
+    "delay": 0.1,
+    "maxShots": 36,
+    "difficulties": [
+      "NORMAL"
+    ]
+  },
+  "S1_SPIRAL_PURPLE_2": {
+    "type": "helix",
+    "bullet": "rice",
+    "color": "purple",
+    "count": 1,
+    "startAngle": 0,
+    "sweepAngle": "PI*4",
+    "speed": 20,
+    "speedProfile": [
+      { "speed": 20, "duration": 0.05 },
+      { "speed": 0, "duration": 0.5 },
+      { "speed": 60, "duration": 1.0 }
+    ],
+    "cooldown": 0.025,
+    "delay": 0.1,
+    "maxShots": 72,
+    "difficulties": [
+      "HARD", "LUNATIC"
+    ]
+  },
+  "S1_SPIRAL_BALL_RED_1": {
+    "type": "helix",
+    "bullet": "ball",
+    "color": "red",
+    "count": 3,
+    "startAngle": 0,
+    "sweepAngle": "PI*4",
+    "speed": 85,
+    "cooldown": 0.1,
+    "delay": 0.3,
+    "maxShots": 36,
+    "difficulties": [
+      "EASY"
+    ]
+  },
+  "S1_SPIRAL_BALL_RED_2": {
+    "type": "helix",
+    "bullet": "ball",
+    "color": "red",
+    "count": 3,
+    "startAngle": 0,
+    "sweepAngle": "PI*4",
+    "speed": 85,
+    "cooldown": 0.06,
+    "delay": 0.3,
+    "maxShots": 52,
+    "difficulties": [
+      "NORMAL"
+    ]
+  },
+  "S1_SPIRAL_BALL_RED_3": {
+    "type": "helix",
+    "bullet": "ball",
+    "color": "red",
+    "count": 3,
+    "startAngle": 0,
+    "sweepAngle": "PI*4",
+    "speed": 85,
+    "cooldown": 0.04,
+    "delay": 0.3,
+    "maxShots": 100,
+    "difficulties": [
+      "HARD",
+      "LUNATIC"
+    ]
+  },
+  "S1_RED_SPIRIT_BONUS": {
+    "type": "spread",
+    "bullet": "arrowhead",
+    "color": "red",
+    "speed": 100,
+    "delay": 1.5,
+    "maxShots": 1,
+    "count": 10,
+    "spread": 0.35,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  }
+}

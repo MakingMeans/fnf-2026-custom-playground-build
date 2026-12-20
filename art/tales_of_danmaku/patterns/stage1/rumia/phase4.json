@@ -1,0 +1,87 @@
+{
+  "RUMIA_P4_LANTERN_SHOT_E": {
+    "type": "circle",
+    "bullet": "rice",
+    "color": "yellow",
+    "count": 13,
+    "speed": 40,
+    "difficulties": ["EASY"]
+  },
+  "RUMIA_P4_LANTERN_SHOT_N": {
+    "type": "circle",
+    "bullet": "rice",
+    "color": "yellow",
+    "count": 15,
+    "speed": 40,
+    "difficulties": ["NORMAL"]
+  },
+  "RUMIA_P4_LANTERN_SHOT_H": {
+    "type": "circle",
+    "bullet": "rice",
+    "color": "yellow",
+    "count": 17,
+    "speed": 40,
+    "difficulties": ["HARD"]
+  },
+  "RUMIA_P4_LANTERN_SHOT_L": {
+    "type": "circle",
+    "bullet": "rice",
+    "color": "yellow",
+    "count": 21,
+    "speed": 40,
+    "difficulties": ["LUNATIC"]
+  },
+  "RUMIA_P4_LANTERN_VOLLEY_H": {
+    "type": "volley-circle",
+    "bullet": "ball",
+    "color": "yellow",
+    "count": 9,
+    "streams": 3,
+    "speed": 30,
+    "deltaSpeed": 4,
+    "difficulties": ["HARD"]
+  },
+  "RUMIA_P4_LANTERN_VOLLEY_L": {
+    "type": "volley-circle",
+    "bullet": "ball",
+    "color": "yellow",
+    "count": 15,
+    "streams": 6,
+    "speed": 30,
+    "deltaSpeed": 4,
+    "difficulties": ["LUNATIC"]
+  },
+
+  "RUMIA_P4_RISING_E": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 5,
+    "speed": 18,
+    "difficulties": ["EASY"]
+  },
+  "RUMIA_P4_RISING_N": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 6,
+    "speed": 18,
+    "difficulties": ["NORMAL"]
+  },
+  "RUMIA_P4_RISING_H": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 7,
+    "speed": 18,
+    "difficulties": ["HARD"]
+  },
+  "RUMIA_P4_RISING_L": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 8,
+    "speed": 18,
+    "difficulties": ["LUNATIC"]
+  }
+}

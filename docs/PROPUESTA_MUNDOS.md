@@ -1,6 +1,7 @@
 # Propuesta: qué canción va en cada nodo
 
 > Estado: **propuesta para revisar, sin aplicar** · Rehecha el 19/12/2026 con las 155 canciones (la anterior, del 18/12, era de 140)
+> **W1 ya no es como se dice aquí** (19/12/2026): lo diseñó el usuario y está hecho (`PLAN_W1.md`). Parish y Bad Day, que aquí van en W2 y W10, están en W1.
 > Láminas con el mapa numerado y las portadas: `.claude/propuesta-mundos/01_W1.png` a `18_W3X.png` (local)
 > Datos: `.claude/propuesta-mundos/reparto.py` (lo comprueba) y `reparto.json`; este documento lo escribe `tablas.py`
 

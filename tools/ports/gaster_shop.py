@@ -151,17 +151,25 @@ DIALOGUES = {
     },
 }
 
-# Lo que vende Gaster, en EXP, en cualquiera de sus tiendas (14/12/2026). El id es lo que se apunta en la partida (gasterItems) y lo
-# que mira el juego (backend/Cards.hx). Las frases: "offer" al acabar de hablar si queda algo, "soldout" si ya no, y las de comprar.
+# Lo que vende Gaster, en EXP. El id es lo que se apunta en la partida (gasterItems) y lo que mira el juego (backend/Cards.hx); los que son
+# objetos del inventario (one_up, backend/Items.hx) van alli y se pueden comprar siempre. `shop`: solo en esa tienda. Los trajes del
+# danmaku, uno en cada una (19/12/2026). Las frases: "offer" al acabar de hablar, y las de comprar y vender.
 STOCK = {
     'items': [
         {'id': 'card_slot', 'name': 'CARD SLOT', 'price': 3000, 'text': 'EQUIP TWO CARDS AT ONCE.'},
+        {'id': 'one_up', 'name': '1-UP', 'price': 450, 'text': 'LOSE, AND COME BACK. ONCE.'},
+        {'id': 'outfit_reimu_blue', 'name': 'BLUE REIMU', 'price': 750, 'text': 'AN OUTFIT FOR THE SHRINE MAIDEN.', 'shop': 'gaster_w3'},
+        {'id': 'outfit_marisa_purple', 'name': 'PURPLE MARISA', 'price': 750, 'text': 'AN OUTFIT FOR THE MAGICIAN.', 'shop': 'gaster_w5'},
+        {'id': 'outfit_marisa_green', 'name': 'GREEN MARISA', 'price': 750, 'text': 'AN OUTFIT FOR THE MAGICIAN.', 'shop': 'gaster_w6'},
+        {'id': 'outfit_reimu_green', 'name': 'GREEN REIMU', 'price': 750, 'text': 'AN OUTFIT FOR THE SHRINE MAIDEN.', 'shop': 'gaster_w8'},
     ],
     'lines': {
         'offer': {'text': 'MY SHELVES ARE NOT EMPTY.\nTAKE A LOOK.', 'face': 'talk'},
-        'soldout': {'text': 'YOU HAVE TAKEN ALL I HAD.\nFOR NOW.', 'face': 'talk'},
         'poor': {'text': 'THAT IS NOT ENOUGH.\nGO AND SING SOME MORE.', 'face': 'focus'},
+        'full': {'text': 'YOU CANNOT CARRY MORE.\nMAKE ROOM FIRST.', 'face': 'focus'},
         'bought': {'text': 'A FINE CHOICE.\nUSE IT WELL.', 'face': 'goofy'},
+        'nothing': {'text': 'YOU CARRY NOTHING\nTHAT INTERESTS ME.', 'face': 'focus'},
+        'sold': {'text': 'HOW CURIOUS.\nIT IS MINE NOW.', 'face': 'surprised'},
         'leave': {'text': 'ANOTHER TIME, THEN.', 'face': 'talk'},
     },
 }

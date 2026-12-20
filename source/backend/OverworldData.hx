@@ -2,6 +2,14 @@ package backend;
 
 import states.editors.content.PsychJsonPrinter;
 
+/** Una estrella de un nivel ademas de la primera (que es superar la cancion normal). Ver OverworldData.stars. */
+typedef OverworldMission =
+{
+	var type:String; // 'remix' (superarlo) | 'accuracy' (mas de `value` %) | 'misses' (menos de `value` fallos) | 'key' (encontrar `key`)
+	@:optional var value:Float;
+	@:optional var key:String;
+}
+
 /**
  * Un nodo del mapa: un nivel (cancion), una entrada a otro mundo, o un punto de paso.
  */
@@ -30,8 +38,12 @@ typedef OverworldNodeFile =
 	var secretAccuracy:Float; // con 'accuracy': % minimo (0-100)
 	@:optional var key:String;  // la llave que lo abre (se gana en una cancion: OverworldData.giveKey). Una 'door' se
 	                            // abre con ella; cualquier otro nodo sigue cerrado hasta tenerla (isKeyed)
-	@:optional var danmaku:String; // castillo: jefe del minijuego danmaku (data/danmaku/<id>.json) que se juega antes de
-	                               // su cancion la primera vez (states/DanmakuState.hx)
+	@:optional var danmaku:String; // castillo: nivel danmaku (data/danmaku/<id>.json) que se juega antes de
+	                               // su cancion la primera vez (states/DanmakuSelectState.hx)
+	@:optional var remix:String;  // 'level': la otra version de su cancion; se abre al superar la normal (menu previo)
+	@:optional var missions:Array<OverworldMission>; // 'level': sus estrellas, ademas de la de superar la cancion. Con alguna,
+	                               // la salida secreta la sacan todas las estrellas y no `secretMode`
+	@:optional var item:String;   // 'level': el objeto que da con todas las estrellas, una sola vez (backend/Items.hx)
 	@:optional var shop:String; // type 'shop': la tienda que abre (p. ej. 'gaster_w1': data/gaster_shop/gaster_w1.json)
 	@:optional var pair:String; // 'warp' y 'exit': el id de su pareja en `world`, si entre los dos mundos hay mas de una
 	                            // puerta (W5 y W2X) o si la de alli es del otro tipo (una tuberia que alli es una salida).
@@ -238,7 +250,7 @@ class OverworldData
 	}
 
 	public static function stringify(file:OverworldFile):String
-		return PsychJsonPrinter.print(file, ['nodes', 'sprites', 'paths', 'points', 'unlocks', 'camera', 'zones', 'bridges', 'stone', 'cliffs', 'edges']);
+		return PsychJsonPrinter.print(file, ['nodes', 'sprites', 'paths', 'points', 'unlocks', 'missions', 'camera', 'zones', 'bridges', 'stone', 'cliffs', 'edges']);
 
 	/**
 	 * Guarda un mundo en la build (lo que lee el juego) y, si el juego corre desde
@@ -613,6 +625,7 @@ class OverworldData
 		if (isCompleted(world, id)) setCompleted(world, id, false);
 		if (isSecretCompleted(world, id)) setCompleted(world, id + SECRET, false);
 		if (isCompleted(world, id + KEYED)) setCompleted(world, id + KEYED, false);
+		for (type in MISSION_TYPES) if (isCompleted(world, id + STAR + type)) setCompleted(world, id + STAR + type, false);
 	}
 
 	/**
@@ -640,6 +653,111 @@ class OverworldData
 		if (node == null || node.type != 'level') return false;
 		if (node.secretUnlocks != null && node.secretUnlocks.length > 0) return true;
 		return Lambda.exists(file.paths, p -> p.secret && p.unlockedBy == node.id);
+	}
+
+	// ------------------------------------------------------------------ estrellas (19/12/2026, peticion del usuario)
+	/** Sufijo de la clave de progreso de cada estrella que no es la primera ("mundo::nodo#star-remix"). */
+	public static inline final STAR:String = '#star-';
+	public static final MISSION_TYPES:Array<String> = ['remix', 'accuracy', 'misses', 'key'];
+	/** La primera estrella de todos los niveles: superar su cancion normal (es `isCompleted`). */
+	static final NORMAL_STAR:OverworldMission = {type: 'normal'};
+
+	/** Las estrellas de un nivel, en orden: la de superarlo y las de sus `missions`. Lo que no lleva cancion no tiene. */
+	public static function stars(node:OverworldNodeFile):Array<OverworldMission>
+	{
+		if (node == null || node.type != 'level' || node.song == null || node.song.length < 1 || switchCard(node) != null) return [];
+		return node.missions == null ? [NORMAL_STAR] : [NORMAL_STAR].concat(node.missions);
+	}
+
+	/** Como se escriben en el editor: la palabra de cada mision. Con `remix` va su cancion y con `objeto`, lo que dan todas. */
+	static final STAR_WORDS:Map<String, String> = ['remix' => 'remix', 'accuracy' => 'precision', 'misses' => 'fallos', 'key' => 'llave'];
+
+	/** Las estrellas de un nodo en una linea, para el editor: "remix vanilla-milk, precision 80, fallos 30, objeto sunky_cereal". */
+	public static function starsText(node:OverworldNodeFile):String
+	{
+		var parts:Array<String> = [];
+		if (node.missions != null)
+			for (star in node.missions)
+				parts.push(STAR_WORDS.get(star.type) + ' ' + switch (star.type)
+				{
+					case 'remix': node.remix != null ? node.remix : '';
+					case 'key': star.key != null ? star.key : '';
+					default: Std.string(star.value);
+				});
+		if (node.item != null && node.item.length > 0) parts.push('objeto ' + node.item);
+		return parts.join(', ');
+	}
+
+	/** Al reves que `starsText`: cambia `missions`, `remix` e `item`. Devuelve lo que no ha entendido. */
+	public static function setStarsText(node:OverworldNodeFile, text:String):Array<String>
+	{
+		var wrong:Array<String> = [];
+		var missions:Array<OverworldMission> = [];
+		for (field in ['missions', 'remix', 'item']) Reflect.deleteField(node, field);
+		for (raw in text.split(','))
+		{
+			var part:String = raw.trim();
+			if (part.length < 1) continue;
+			var space:Int = part.indexOf(' ');
+			var word:String = space < 0 ? part : part.substr(0, space);
+			var value:String = space < 0 ? '' : part.substr(space + 1).trim();
+			var type:String = Lambda.find(MISSION_TYPES, t -> STAR_WORDS.get(t) == word);
+			if (word == 'objeto' && value.length > 0) node.item = value;
+			else if (type == null || value.length < 1 || Lambda.exists(missions, m -> m.type == type)) wrong.push(part);
+			else if (type == 'remix')
+			{
+				node.remix = value;
+				missions.push({type: type});
+			}
+			else if (type == 'key') missions.push({type: type, key: value});
+			else if (Math.isNaN(Std.parseFloat(value))) wrong.push(part);
+			else missions.push({type: type, value: Std.parseFloat(value)});
+		}
+		if (missions.length > 0) node.missions = missions;
+		return wrong;
+	}
+
+	public static function hasStar(world:String, node:OverworldNodeFile, star:OverworldMission):Bool
+		return isCompleted(world, star.type == 'normal' ? node.id : node.id + STAR + star.type);
+
+	public static function allStars(world:String, node:OverworldNodeFile):Bool
+	{
+		var list:Array<OverworldMission> = stars(node);
+		return list.length > 0 && !Lambda.exists(list, star -> !hasStar(world, node, star));
+	}
+
+	/** El objeto que un nivel tiene ganado y aun no ha dado (el inventario estaba lleno), o null. */
+	public static function waitingItem(world:String, node:OverworldNodeFile):String
+	{
+		if (node == null || node.item == null || node.item.length < 1 || Items.info(node.item) == null) return null;
+		return allStars(world, node) && !Items.nodeGave(world, node.id) ? node.item : null;
+	}
+
+	/**
+	 * Las estrellas que se sacan al superar un nivel, sin contar las que ya se tenian: se apuntan y se devuelven (los `type`).
+	 * `remix`: se ha jugado esa version, que solo cuenta para su estrella; las demas misiones son de la normal.
+	 */
+	public static function takeStars(world:String, node:OverworldNodeFile, remix:Bool, misses:Int, accuracy:Float):Array<String>
+	{
+		var taken:Array<String> = [];
+		for (star in stars(node))
+		{
+			if (hasStar(world, node, star)) continue;
+			var done:Bool = switch (star.type)
+			{
+				case 'normal': !remix;
+				case 'remix': remix;
+				case 'accuracy': !remix && accuracy * 100 > star.value;
+				case 'misses': !remix && misses >= 0 && misses < star.value;
+				case 'key': !remix && hasKey(star.key); // PlayState las da justo antes
+				default: false;
+			};
+			if (!done) continue;
+			setCompleted(world, star.type == 'normal' ? node.id : node.id + STAR + star.type, true, false);
+			taken.push(star.type);
+		}
+		if (taken.length > 0) FlxG.save.flush();
+		return taken;
 	}
 
 	/** Si el resultado de una cancion saca la salida secreta del nivel: sin fallos, o con la precision minima. */
@@ -753,6 +871,11 @@ class OverworldData
 				var song:String = Paths.formatToSongPath(node.song);
 				if (isUnlocked(world, file, node)) open.set(song, true);
 				else locked.set(song, true);
+				// el remix, al superar la normal: lo mismo que en el menu previo
+				if (node.remix == null || node.remix.length < 1) continue;
+				var remix:String = Paths.formatToSongPath(node.remix);
+				if (isCompleted(world, node.id)) open.set(remix, true);
+				else locked.set(remix, true);
 			}
 		}
 		for (song in open.keys()) locked.remove(song);
@@ -1075,6 +1198,12 @@ class OverworldData
 		{
 			progress.remove('$world::$oldId$SECRET');
 			progress.set('$world::$newId$SECRET', true);
+		}
+		for (type in MISSION_TYPES)
+		{
+			if (!progress.exists('$world::$oldId$STAR$type')) continue;
+			progress.remove('$world::$oldId$STAR$type');
+			progress.set('$world::$newId$STAR$type', true);
 		}
 		FlxG.save.data.overworldProgress = progress;
 		FlxG.save.flush();
@@ -1750,22 +1879,33 @@ class OverworldData
 
 	/**
 	 * Da la EXP de superar un nivel (14/12/2026, peticion del usuario): la de su cancion (SongRewards) la primera vez y solo
-	 * una parte las demas; con la carta naranja, un 20% mas. La lista de los que ya la dieron entera
-	 * (FlxG.save.data.overworldXPGiven, "mundo::nodo") no se borra al reiniciar un mundo con R. Devuelve la EXP dada.
+	 * una parte las demas; con la carta naranja, un 20% mas. La lista de las que ya la dieron entera
+	 * (FlxG.save.data.overworldXPGiven, "song::cancion"; hasta el 19/12/2026 iba por nodo) no se borra al reiniciar un mundo
+	 * con R. El remix es otra cancion: da la suya. Devuelve la EXP dada.
 	 */
-	public static function awardLevelXP(world:String, nodeId:String, song:String):Int
+	public static function awardLevelXP(song:String):Int
 	{
-		var key:String = world + '::' + nodeId;
-		var data:Dynamic = FlxG.save.data;
-		if (data.overworldXPGiven == null) data.overworldXPGiven = [];
-		var given:Array<String> = data.overworldXPGiven;
-		var first:Bool = !given.contains(key);
-		if (first) given.push(key);
+		var first:Bool = !gaveXP(song);
+		if (first) xpGiven().push(xpKey(song));
 		var amount:Float = first ? SongRewards.firstXP(song) : SongRewards.repeatXP(song);
 		if (Cards.on('orange')) amount *= Cards.EXP_GAIN;
 		addXP(Math.round(amount)); // tambien guarda la lista
 		return Math.round(amount);
 	}
+
+	static inline function xpKey(song:String):String
+		return 'song::' + Paths.formatToSongPath(song);
+
+	static function xpGiven():Array<String>
+	{
+		var data:Dynamic = FlxG.save.data;
+		if (data.overworldXPGiven == null || !Std.isOfType(data.overworldXPGiven, Array)) data.overworldXPGiven = [];
+		return data.overworldXPGiven;
+	}
+
+	/** Si una cancion ya dio su EXP entera: desde entonces da solo una parte. */
+	public static function gaveXP(song:String):Bool
+		return xpGiven().contains(xpKey(song));
 
 	/** La imagen de los palacios de los interruptores: un color por animacion. */
 	public static inline final SWITCH_IMAGE:String = 'overworld/nodes/smw_switch';
@@ -1961,6 +2101,30 @@ class OverworldData
 				}
 			}
 
+			// estrellas: solo las tiene un nivel con cancion; cada tipo, una vez (su clave de progreso es el tipo)
+			if (node.missions != null && node.missions.length > 0)
+			{
+				if (stars(node).length < 1) warn(node.id, '"${node.id}": solo un nivel con cancion tiene estrellas, asi que sus misiones no hacen nada.');
+				var types:Array<String> = [];
+				for (star in node.missions)
+				{
+					if (!MISSION_TYPES.contains(star.type)) warn(node.id, '"${node.id}": mision "${star.type}" desconocida (${MISSION_TYPES.join(', ')}).');
+					else if (types.contains(star.type)) warn(node.id, '"${node.id}": tiene dos misiones "${star.type}" y solo cuenta una.');
+					types.push(star.type);
+					if (star.type == 'remix' && (node.remix == null || node.remix.length < 1)) warn(node.id, '"${node.id}": pide superar el remix, pero no tiene remix.');
+					if (star.type == 'key' && (star.key == null || star.key.length < 1)) warn(node.id, '"${node.id}": pide una llave sin decir cual.');
+					if (star.type == 'accuracy' && (star.value == null || star.value < 0 || star.value >= 100))
+						warn(node.id, '"${node.id}": la precision tiene que ser de 0 a 99 (hay que pasar de ella).');
+					if (star.type == 'misses' && (star.value == null || star.value < 1))
+						warn(node.id, '"${node.id}": pide menos de ${star.value} fallos, que no se puede.');
+				}
+			}
+			if (node.item != null && node.item.length > 0)
+			{
+				if (stars(node).length < 1) warn(node.id, '"${node.id}": da un objeto con sus estrellas, pero no tiene ninguna.');
+				if (Items.info(node.item) == null) warn(node.id, '"${node.id}": el objeto "${node.item}" no existe (backend/Items.hx).');
+			}
+
 			// warp: tuberia de ida y vuelta con un warp del mundo destino que apunte aqui
 			if (node.type == 'warp')
 			{
@@ -1993,7 +2157,7 @@ class OverworldData
 			if (node.type == 'shop' && (node.shop == null || node.shop.length < 1))
 				warn(node.id, '"${node.id}": es una tienda sin "Tienda": no lleva a ninguna.');
 			if (node.danmaku != null && node.danmaku.length > 0 && !DanmakuData.exists(node.danmaku))
-				warn(node.id, '"${node.id}": su jefe danmaku "${node.danmaku}" no existe (data/danmaku/${node.danmaku}.json).');
+				warn(node.id, '"${node.id}": su nivel danmaku "${node.danmaku}" no existe (data/danmaku/${node.danmaku}.json).');
 
 			if (node.type == 'world')
 			{

@@ -44,23 +44,30 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 0,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Lo-Fight",
+			"song": "lo-fight",
+			"week": "fp_whitty",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
 			"unlocks": [
-				"w1-1",
 				"w1-3"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"w1-1"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"remix": "lo-fight-erect",
+			"missions": [
+				{
+					"type": "remix"
+				}
+			]
 		},
 		{
 			"id": "salida-sur",
@@ -92,12 +99,12 @@
 			"y": 232,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_red",
+			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Parish",
+			"song": "parish",
+			"week": "fp_mfm",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -145,9 +152,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Poems n' Thorns",
+			"song": "poems-n-thorns",
+			"week": "fp_ddto",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -171,9 +178,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 5",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Miku",
+			"song": "miku",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -193,13 +200,13 @@
 			"x": 216,
 			"y": 200,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Chocolate Milk",
+			"song": "chocolate-milk",
+			"week": "fp_sonic_exe",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -212,7 +219,14 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"remix": "vanilla-milk",
+			"item": "sunky_cereal",
+			"missions": [
+				{
+					"type": "remix"
+				}
+			]
 		},
 		{
 			"id": "w1-6",
@@ -223,9 +237,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "World Is Mine",
+			"song": "world-is-mine",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -249,9 +263,9 @@
 			"anim": "r1",
 			"animDone": "dead_r1",
 			"fps": 0,
-			"name": "Grass Castle",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Let There Be Light",
+			"song": "let-there-be-light",
+			"week": "fp_hit_single",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -265,7 +279,8 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"danmaku": "castle1"
 		},
 		{
 			"id": "w1-7",
@@ -276,9 +291,9 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 0,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Ursed",
+			"song": "ursed",
+			"week": "fp_hit_single",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -299,26 +314,37 @@
 			"y": 6,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"anim": "mid_red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 5",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Bad Day",
+			"song": "bad-day",
+			"week": "world1",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
 			"unlocks": [
-				"salida-norte",
-				"w1-9"
+				"salida-norte"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"w1-9"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "key",
+					"key": "world1_key"
+				},
+				{
+					"type": "accuracy",
+					"value": 80
+				}
+			]
 		},
 		{
 			"id": "salida-norte",
@@ -350,12 +376,12 @@
 			"y": 48,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_red",
+			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "High School Conflict",
+			"song": "high-school-conflict",
+			"week": "fp_ddto",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -379,9 +405,9 @@
 			"anim": "idle",
 			"animDone": "dead",
 			"fps": 0,
-			"name": "Islet Castle",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Red Terror",
+			"song": "red-terror",
+			"week": "fp_funky_murder_night",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -394,7 +420,14 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"item": "tarnished_oil",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 30
+				}
+			]
 		},
 		{
 			"id": "salida-este",

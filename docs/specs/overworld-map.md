@@ -1,6 +1,6 @@
 # Overworld: el mapa en juego
 
-> Estado: núcleo probado y commiteado; lo del 05/12/2026 en adelante pendiente de la prueba del usuario · Última revisión: 14/12/2026
+> Estado: núcleo probado y commiteado; lo del 05/12/2026 en adelante pendiente de la prueba del usuario · Última revisión: 19/12/2026
 > Manual de uso y detalle largo: `docs/OVERWORLD.md` · Formato y validación: `overworld-data.md` · Editor: `overworld-editor.md`
 
 El modo historia es un mapa al estilo Super Mario World, presentado como el de Mario's Madness. BF anda de nodo en
@@ -29,7 +29,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 
 | Tipo | Qué hace |
 |---|---|
-| `level` | ENTER = su canción (`song`, `week`). Con `danmaku` pasa antes por el minijuego (ver `danmaku.md`). Si su imagen es un interruptor, lleva a la sala del botón (ver `cards.md`) |
+| `level` | ENTER = el menú previo de su canción, con sus estrellas (ver `pre-song-menu.md`). Con `danmaku`, la primera vez PLAY lleva antes al danmaku (ver `danmaku.md`). Si su imagen es un interruptor, lleva a la sala del botón (ver `cards.md`) |
 | `world` | Castillo o submundo: entra al mundo `world` (se apila en `worldStack`). Superado = todo lo de dentro superado |
 | `empty` | Paso o cruce, sin acción (ENTER no hace nada ni suena). Sin imagen = invisible |
 | `exit` | Al pisarlo: sin `world`, sale del submundo; con `world`, transición lateral a ese mundo (entra andando por la salida de vuelta, `arrivalPlan`) |
@@ -105,17 +105,18 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   ya abiertos (`prepareReveal`), con `unlock` + humo cada 2 trozos. La cámara va a mirarlos si se salen de la vista
   (`revealFocus`). Al acabar, BF anda solo al nodo recién abierto (`pickAutoWalk`: la salida normal antes que la
   secreta, nunca a un `exit`).
-- Salida secreta: `secretMode` `fc` (≤ `secretMisses` fallos), `accuracy` (≥ `secretAccuracy` %) o `song` (la decide
+- Salida secreta: con `missions`, tener todas las estrellas del nodo. Sin ellas, `secretMode` `fc` (≤ `secretMisses` fallos), `accuracy` (≥ `secretAccuracy` %) o `song` (la decide
   la canción con `OverworldState.songSecret`; chaos con las 7 esmeraldas).
 - Niveles superados: cambian a `animDone` si lo tienen; si no, no cambian (SMW). En world1, amarillos y rojos (con
   salida secreta).
 
 **Entrar y volver**
-- Entrar a un nivel: BF hace `level start`, la música se apaga en 0,7 s, mosaico 1→20 y fundido a negro a saltos, y
+- Entrar a un nivel (PLAY en el menú previo): BF hace `level start`, la música se apaga en 0,7 s, mosaico 1→20 y fundido a negro a saltos, y
   la canción al segundo. No suena nada (pedido del usuario). Sin shaders, sin mosaico.
 - Volver de una canción (fin, pausa o game over): el negro se aclara a saltos y la música del mapa entra en fundido.
   No suena `freakyMenu` (`backToOverworld`). Al perder no hay game over del mapa: se vuelve sin más.
-- Superar un nivel da EXP, con su pantalla: la de la canción la primera vez y el 20 % las siguientes (ver `gaster-shop.md`).
+- Superar un nivel da EXP, con su pantalla: la de la canción la primera vez y el 20 % las siguientes (ver `pre-song-menu.md`).
+- Las estrellas nuevas salen una a una junto al nombre del nivel, antes de crecer los caminos, y después el cuadro del objeto si lo da (`items.md`).
 - Tuberías (`pipeExit`/`pipeArrival`): saltito, se hunde recortado por la boca (`pipeMouthY`), iris; al llegar sale.
   Estrellas (`starExit`/`starArrival`): gira con la pluma, vuela, fundido a saltos; al llegar baja girando.
 - Salida o warp a un mundo que no existe: aviso y BF vuelve al nodo de antes (`failExit`).
@@ -125,7 +126,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 **Menú y reinicio**
 - ESC abre el menú principal (`menuFromMap = true`); Story Mode vuelve al mismo mapa y nodo. No saca de un submundo.
 - R dos veces (la primera pide confirmación): reinicia el mundo actual y sus submundos (`worldTree`), quita las
-  llaves que abren algo en ellos, olvida sus tiendas y sus castillos de danmaku. No toca la EXP.
+  llaves que abren algo en ellos, olvida sus estrellas, sus tiendas y sus castillos de danmaku. No toca la EXP ni vuelve a dar los objetos únicos.
 - Mapa sin nodos abiertos: BF vuelve al padre o al mundo por defecto (`escapeClosedWorld`), salvo probando desde el
   editor.
 
@@ -150,8 +151,8 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   plataforma redonda como la de un nivel, radio 9 y 2 px más arriba, que asoma alrededor de su base (07/12/2026). Estrellas: 3 px más arriba que el centro.
 - Sonidos: ENTER en lo que no es un nivel (cruces, puertas, warps o mundos que no existen, tiendas sin tienda) no
   suena; los avisos de texto se quedan. Las tuberías no suenan al entrar ni al salir.
-- Marco de SMW (`overworld_overlay`), nombre del nivel arriba con `smwWORLDS.ttf` (`????` si está cerrado), contadores
-  CLEARED/SECRETS abajo con `mario2.ttf` y, a la izquierda, el número y el nombre del mundo (`addBorderText`, 13/12/2026). Sin ayudas de teclas.
+- Marco de SMW (`overworld_overlay`), nombre del nivel arriba con `smwWORLDS.ttf` (`????` si está cerrado) y a su lado sus estrellas, contadores
+  CLEARED/SECRETS abajo (SECRETS, solo si cabe) con `mario2.ttf` y, a la izquierda, el número y el nombre del mundo (`addBorderText`, 13/12/2026). Sin ayudas de teclas.
 
 ## Invariantes (no romper)
 

@@ -3,7 +3,9 @@ package backend;
 /**
  * La partida en las pruebas y las capturas (Main.isTestRun): una copia en memoria, para que nada de lo que hagan llegue a la
  * del jugador (ni siquiera al cerrar el juego, que la reescribe solo). En debug, la copia se puede preparar al arrancar:
- * `-cards <all|carta,carta>`, `-equip <carta,carta>`, `-slots 2`, `-xp <n>`.
+ * `-cards <all|carta,carta>`, `-equip <carta,carta>`, `-slots 2`, `-xp <n>`, `-items <objeto,objeto+>` (con +, en uso),
+ * `-stars <clave,clave>` (superado, tal cual se guarda: `world1::w1-2`, `world1::w1-2#star-remix`...), `-gave <cancion,cancion>`
+ * (ya dieron su EXP) y `-record <cancion=puntos:precision:fallos,...>`. `-fresh` borra antes el modo historia, como una partida nueva.
  */
 class TestSave
 {
@@ -18,11 +20,44 @@ class TestSave
 		FlxG.save.data = copy;
 
 		#if debug
+		if (Sys.args().contains('-fresh')) ProgressSetter.wipeStory(copy);
+		var items:String = arg('-items');
+		if (items != null) copy.items = [for (id in items.split(',')) {id: id.split('+')[0], on: id.indexOf('+') > -1}];
+		var stars:String = arg('-stars');
+		if (stars != null)
+		{
+			if (copy.overworldProgress == null) copy.overworldProgress = new Map<String, Bool>();
+			for (key in stars.split(',')) (copy.overworldProgress : Map<String, Bool>).set(key, true);
+		}
+		var gave:String = arg('-gave');
+		if (gave != null) copy.overworldXPGiven = [for (song in gave.split(',')) 'song::$song'];
+		var records:String = arg('-record');
+		if (records != null)
+		{
+			if (copy.songScores == null) copy.songScores = new Map<String, Int>();
+			if (copy.songRating == null) copy.songRating = new Map<String, Float>();
+			if (copy.songMisses == null) copy.songMisses = new Map<String, Int>();
+			for (entry in records.split(','))
+			{
+				var song:String = entry.split('=')[0];
+				var bits:Array<String> = entry.split('=')[1].split(':');
+				(copy.songScores : Map<String, Int>).set(song, Std.parseInt(bits[0]));
+				(copy.songRating : Map<String, Float>).set(song, Std.parseFloat(bits[1]) / 100);
+				(copy.songMisses : Map<String, Int>).set(song, Std.parseInt(bits[2]));
+			}
+		}
 		var cards:String = arg('-cards');
 		if (cards != null) copy.cards = cards == 'all' ? [for (card in Cards.ALL) card.id] : cards.split(',');
 		var equip:String = arg('-equip');
 		if (equip != null) copy.cardsEquipped = equip.split(',');
 		if (arg('-slots') == '2') copy.gasterItems = {card_slot: true};
+		// -bought outfit_reimu_blue,...: lo comprado a Gaster
+		var bought:String = arg('-bought');
+		if (bought != null)
+		{
+			if (copy.gasterItems == null) copy.gasterItems = {};
+			for (id in bought.split(',')) Reflect.setField(copy.gasterItems, id, true);
+		}
 		var xp:String = arg('-xp');
 		if (xp != null) copy.overworldXP = Std.parseInt(xp);
 		#end

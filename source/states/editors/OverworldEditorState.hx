@@ -294,6 +294,14 @@ class OverworldEditorState extends MusicBeatState implements PsychUIEventHandler
 			if (selectedNode != null) UI_box.selectedName = 'Nodo';
 			updateUI();
 		}
+		// -save-as <mundo> (19/12/2026): pasa las estrellas de cada nivel por su casilla, guarda una copia y cierra
+		var saveArg:Int = Sys.args().indexOf('-save-as');
+		if (saveArg > -1 && saveArg + 1 < Sys.args().length)
+		{
+			for (node in worldFile.nodes) if (node.type == 'level') OverworldData.setStarsText(node, OverworldData.starsText(node));
+			OverworldData.saveWorldFiles(Sys.args()[saveArg + 1], worldFile);
+			Sys.exit(0);
+		}
 		var paletteArg:Int = Sys.args().indexOf('-palette');
 		if (paletteArg > -1 && paletteArg + 1 < Sys.args().length)
 		{
@@ -968,7 +976,7 @@ class OverworldEditorState extends MusicBeatState implements PsychUIEventHandler
 		worldList = OverworldData.listWorlds().copy();
 		if (worldList.length < 1) worldList = [''];
 
-		UI_box = new PsychUIBox(FlxG.width - 380, 10, 370, 600, ['Mundo', 'Nodo', 'Deco', 'Camino', 'Tiles', 'Capas']);
+		UI_box = new PsychUIBox(FlxG.width - 380, 10, 370, 630, ['Mundo', 'Nodo', 'Deco', 'Camino', 'Tiles', 'Capas']);
 		UI_box.cameras = [camHUD];
 		UI_box.scrollFactor.set();
 		add(UI_box);
@@ -1332,9 +1340,8 @@ si se abre con una llave, escribela en "Llave"');
 		}, 100);
 		tab.add(nodeTypeDropDown);
 
-		// tienda: cual abre (data/gaster_shop/<tienda>.json). En un nivel, el jefe del minijuego danmaku que se juega
-		// antes de su cancion la primera vez (data/danmaku/<jefe>.json: sentinel, metronome, turntable, crystal, amp,
-		// drum, maestro); vacio = sin minijuego.
+		// tienda: cual abre (data/gaster_shop/<tienda>.json). En un nivel, el danmaku que se juega antes de su cancion la
+		// primera vez (data/danmaku/<nivel>.json: castle1); vacio = sin danmaku.
 		nodeParamLabel = label(tab, x + 240, y - 17, 'Tienda:');
 		nodeParamInput = new PsychUIInputText(x + 240, y, 100, '', 10);
 		nodeParamInput.onChange = function(old:String, cur:String)
@@ -1600,15 +1607,30 @@ si se abre con una llave, escribela en "Llave"');
 		};
 		tab.add(nodeSecretInput);
 
+		y += 36;
+		label(tab, x, y - 17, 'Estrellas (como se escriben, abajo):');
+		nodeStarsInput = new PsychUIInputText(x, y + 2, 330, '', 10);
+		nodeStarsInput.onChange = function(old:String, cur:String)
+		{
+			if (selectedNode == null || selectedNode.type != 'level') return;
+			var wrong:Array<String> = OverworldData.setStarsText(selectedNode, cur);
+			unsavedProgress = true;
+			markProblemsDirty();
+			if (wrong.length > 0) showOutput('No se entiende: ' + wrong.join(', '), true);
+			else showOutput('"${selectedNode.id}": ' + OverworldData.stars(selectedNode).length + ' estrella(s), contando la de superarlo');
+		};
+		tab.add(nodeStarsInput);
+
 		y += 34;
 		tab.add(new PsychUIButton(x, y, 'Probar desde aqui', function() testWorld(true), 130));
 		tab.add(new PsychUIButton(x + 140, y, 'Elegir aspecto (A)', function() openLooksPalette(), 150));
 
 		y += 30;
 		tab.add(new FlxText(x, y, 340,
-			'La semana filtra las canciones (sin semana: todas las de la build).\n'
-			+ 'N superados: ademas se abre al tener N superados en este mundo.\n'
-			+ 'Salida secreta: superar el nivel con esos fallos como mucho, o ese % minimo.', 11));
+			'Semana: filtra las canciones (vacia, todas).\n'
+			+ 'N superados: se abre con N de este mundo.\n'
+			+ 'Salida secreta: con esos fallos o ese %;\ncon mas estrellas, al tenerlas todas.\n'
+			+ 'Estrellas: remix <cancion>, precision <%>,\nfallos <n>, llave <id>, objeto <id>.', 11));
 	}
 
 	function addDecorTab()
@@ -3310,6 +3332,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 			nodeSecretModeDropDown.selectedLabel = switch (selectedNode.secretMode) { case 'accuracy': 'precision'; case 'song': 'cancion'; default: 'fallos'; };
 			nodeSecretAccStepper.value = selectedNode.secretMode == 'accuracy' ? selectedNode.secretAccuracy : selectedNode.secretMisses;
 			nodeSecretInput.text = selectedNode.secretUnlocks.join(', ');
+			nodeStarsInput.text = OverworldData.starsText(selectedNode);
 			nodeXStepper.value = selectedNode.x;
 			nodeYStepper.value = selectedNode.y;
 		}
@@ -5390,6 +5413,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 	var nodeSecretModeDropDown:PsychUIDropDownMenu;
 	var nodeSecretAccStepper:PsychUINumericStepper;
 	var nodeSecretInput:PsychUIInputText;
+	var nodeStarsInput:PsychUIInputText;
 	var pathByDropDown:PsychUIDropDownMenu;
 	var pathSecretCheck:PsychUICheckBox;
 	var pathRoadCheck:PsychUICheckBox;

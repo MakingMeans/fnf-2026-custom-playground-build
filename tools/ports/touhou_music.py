@@ -73,15 +73,8 @@ TRACKS = [
     (TH11, 'th11_00.wav', 'freakyMenu', 'No.1  Awakening of the Earth Spirits'),
     (TH09, 'th09_00.wav', 'codes', 'No.1  Flower Viewing Mound ~ Higan Retour'),
     (TH16, 'th16_01.wav', 'options', 'No.1  The Sky Where Cherry Blossoms Flutter Down'),
-    # temas de jefe para el minijuego danmaku de los castillos (states/DanmakuState.hx, data/danmaku/<jefe>.json)
-    (TH10, 'th10_06.wav', 'danmaku/conch', "No.7  Akutagawa Ryuunosuke's Kappa ~ Candid Friend"),
-    (TH10, 'th10_04.wav', 'danmaku/sentinel', 'No.5  The Dark Side of Fortune'),
-    (TH07, 'th07_03.wav', 'danmaku/metronome', 'No.3  Crystallized Silver'),
-    (TH08, 'th08_07.wav', 'danmaku/turntable', 'No.7  Plain Asia'),
-    (TH11, 'th11_05.wav', 'danmaku/crystal', 'No.5  Green-Eyed Jealousy'),
-    (TH07, 'th07_09.wav', 'danmaku/amp', 'No.9  Phantom Ensemble'),
-    (TH11, 'th11_16.wav', 'danmaku/drum', 'No.13  Solar Sect of Mystic Wisdom ~ Nuclear Fusion'),
-    (TH08, 'th08_15.wav', 'danmaku/maestro', 'No.15  Flight of the Bamboo Cutter ~ Lunatic Princess'),
+    # los niveles del danmaku de los castillos (data/danmaku/<nivel>.json)
+    (TH06, 'th06_04.wav', 'danmaku/castle1', 'No.4  Lunate Elf'),
 ]
 
 

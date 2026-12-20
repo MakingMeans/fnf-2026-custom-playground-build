@@ -1,0 +1,53 @@
+{
+	"castle": "Castle 1",
+	"place": "Meadow of Harmony",
+	"intro": "The fairies have taken the castle road",
+	"name": "Daiyousei",
+	"boss": "daiyousei",
+	"color": "#40D25A",
+	"music": "danmaku/castle1",
+	"musicTitle": "Lunate Elf (Touhou 6: The Embodiment of Scarlet Devil)",
+	"bossAt": 51,
+	"waves": [
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
+		{"at": 2.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
+		{"at": 6.5, "enemy": "fairy_green", "path": "turn-right", "x": [60], "y": -16, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
+		{"at": 7, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 40], "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S3_FAIRY_AIMED_GREEN_E"]},
+		{"at": 9.5, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 40], "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S3_FAIRY_AIMED_GREEN_E"]},
+		{"at": 13.5, "enemy": "mandragora", "path": "mandragora", "x": [128], "y": -10, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
+		{"at": 14.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
+		{"at": 17, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 40], "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S3_FAIRY_AIMED_GREEN_E"]},
+		{"at": 20, "enemy": "mandragora", "path": "mandragora", "x": [40, 216], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
+		{"at": 21, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 40], "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S3_FAIRY_AIMED_GREEN_E"]},
+		{"at": 23, "enemy": "fairy_green", "path": "turn-left", "x": [196], "y": -16, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
+		{"at": 26, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 60, "patterns": ["S1_MOTH_ORB_EASY"]},
+		{"at": 28.5, "enemy": "bubblefairy", "path": "descend", "x": [128], "y": -16, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
+		{"at": 31.5, "enemy": "fairy_blue", "path": "straight", "x": [40, 92], "y": -16, "count": 2, "gap": 0.3, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
+		{"at": 31.5, "enemy": "fairy_red", "path": "straight", "x": [216, 164], "y": -16, "count": 2, "gap": 0.3, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
+		{"at": 33.5, "enemy": "moth", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["S1_MOTH_ORB_EASY"]},
+		{"at": 35, "enemy": "bubblefairy", "path": "descend", "x": [60, 196], "y": -16, "count": 2, "gap": 0.6, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
+		{"at": 39, "enemy": "fairy_blue", "path": "straight", "x": [40, 164], "y": -16, "count": 2, "gap": 0.6, "hp": 14, "patterns": ["S3_CIRCLE_BALL_PURPLE_EN"]},
+		{"at": 39.3, "enemy": "fairy_red", "path": "straight", "x": [92, 216], "y": -16, "count": 2, "gap": 0.6, "hp": 14, "patterns": ["S3_CIRCLE_BALL_GREEN_EN"]},
+		{"at": 41.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
+		{"at": 43, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 100], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
+		{"at": 43, "enemy": "fairy_red", "path": "turn-left", "x": [216, 156], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
+		{"at": 45.5, "enemy": "moth", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["S1_MOTH_ORB_EASY"]},
+		{"at": 46, "enemy": "fairy_red", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["S3_CIRCLE_BALL_GREEN_EN"]}
+	],
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "text": "Stop right there! This\nmeadow belongs to the\nfairies!"},
+			{"who": "player", "face": "neutral", "text": "I just need that castle\nopen. A kid has to sing\nin there."},
+			{"who": "boss", "text": "Then you'll have to get\npast my flowers first!"}
+		],
+		"marisa": [
+			{"who": "boss", "text": "A witch! Go away, this\nmeadow belongs to the\nfairies!"},
+			{"who": "player", "face": "playful", "text": "Just passin' through.\nThat castle won't open\nitself, ya know!"},
+			{"who": "boss", "text": "Not before you get\npast my flowers!"}
+		]
+	},
+	"phases": [
+		{"hp": 420, "time": 30, "drift": 95, "every": 8, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["DAIYOUSEI_GREEN_HELIX_1", "DAIYOUSEI_GREEN_HELIX_2", "DAIYOUSEI_YELLOW_HELIX_1", "DAIYOUSEI_YELLOW_HELIX_2", "DAIYOUSEI_SUNFLOWER_CIRCLE", "DAIYOUSEI_JELLYBEAN_HELIX_N"]},
+		{"name": "Fairy Sign \"Daiyousei's Vernal Storm\"", "hp": 380, "time": 35, "drift": 40, "every": 8, "drops": {"point": 4}, "patterns": ["DAIYOUSEI_SUNFLOWER_BOUNCE_EN", "DAIYOUSEI_CIRCLE_ARROWHEAD", "DAIYOUSEI_CIRCLE_AIMED_1"]}
+	]
+}

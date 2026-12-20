@@ -1,6 +1,6 @@
 # Cartas, inventario, interruptores y tutorial del mapa
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 16/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 19/12/2026
 
 Los ocho interruptores del mapa no llevan a una canción: se entra a una sala con el botón enorme delante, se pulsa con el ratón
 y sale una **carta** de su color, para siempre. En el mapa, la tecla de **inventario** (I) abre un menú al estilo de Undertale
@@ -18,7 +18,7 @@ La primera vez que se entra al mapa sale un **tutorial** en el cuadro de bienven
 | `source/substates/OverworldTutorialSubState.hx` | El tutorial de la primera vez |
 | `source/objects/UndertaleUI.hx` | Cuadros, letras, cartas y corazón de los menús (los usa también la tienda de Gaster) |
 | `source/backend/CardLife.hx` | Las cartas en las canciones con vida propia en enteros (ver «Vidas propias») |
-| `source/objects/CardHud.hx` | Las cartas en la canción: abajo a la izquierda 4 s, y otra vez cuando una actúa |
+| `source/objects/CardHud.hx` | Las cartas y los objetos en la canción: abajo a la izquierda los 4 primeros segundos de canción, y otra vez cuando uno actúa |
 | `source/states/PlayState.hx` | Los efectos: `cardSavesLife` (café), `drainHealth` (azul), `secretHint` (amarilla), `holdStrums`/`releaseStrums` (morada) |
 | `source/objects/Note.hx` | Las flechas negras (`Note.BLACK_NOTE`, tipo `Black Note`) |
 | `source/states/OverworldState.hx` | `enterSwitch`, `pressSwitch`, `backFromSwitch`, `openTutorial`, `secretExitPending` |
@@ -48,9 +48,8 @@ mismo poder en pequeño— y dorso rojo con la admiración de los interruptores.
 - Partida: `cards` (ids de color), `cardsEquipped`, `gasterItems` (`{card_slot: true}`), `overworldTutorial`.
 - `overworld_songs.json`: `defaultXP` (500), `repeatPercent` (20) y `songs.<canción>`: `secrets` (`[{time: ms, key: ""}]`;
   con `key`, el secreto es esa llave; sin ella, la salida secreta del nodo).
-- **EXP de una canción = sus segundos** (18/12/2026, petición del usuario; `SongRewards.firstXP`): la duración medida al
-  jugarla (PlayState la apunta en `SongRewards.lengths`) o, si no, `length` de `data/freeplay.json`; `defaultXP` solo si no
-  se sabe. Repetirla da el `repeatPercent` %; la carta naranja, un 20 % más. El campo `xp` ya no se usa.
+- **EXP de una canción = sus segundos por el multiplicador de su dificultad** (19/12/2026; `pre-song-menu.md`). Repetirla da el
+  `repeatPercent` %; la carta naranja, un 20 % más. El campo `xp` ya no se usa; `defaultXP`, solo si no se sabe cuánto dura.
 - Qué nodo es un interruptor lo dice su imagen (`OverworldData.switchCard`: un nivel con `overworld/nodes/smw_switch`; la carta es
   su animación). No hay que tocar el JSON del mundo, y la canción que tenga puesta no se usa.
 
@@ -64,13 +63,13 @@ mismo poder en pequeño— y dorso rojo con la admiración de los interruptores.
   los de sus interruptores del mapa (`nodes/smw_switch`): los de la hoja, sin pulsar, eran rosa y lila.
 - Una partida de antes que ya tenía superado un interruptor puede volver a entrar y pulsarlo para llevarse la carta.
 - Pulsar un interruptor no da EXP (no hay canción).
-- **Inventario**: se abre parado en el mapa, con el mapa atenuado detrás y moviéndose (`persistentUpdate`). Confirmar pone o quita la carta; sin sitio,
+- **Inventario**: dos páginas, ITEMS (`items.md`) y CARDS. Se abre parado en el mapa, con el mapa atenuado detrás y moviéndose (`persistentUpdate`). Confirmar pone o quita la carta; sin sitio,
   sale la que llevaba más tiempo puesta. Dentro de una canción no se puede cambiar.
 - **Teclas del mapa** (Opciones → Controles → OVERWORLD): andar, confirmar, cancelar, explorar e inventario (`ow_up`, `ow_left`,
   `ow_down`, `ow_right`, `ow_accept`, `ow_back`, `ow_explore`, `ow_inventory`). Las usan también el inventario, la sala, el tutorial y la tienda.
 - **Tutorial**: cuatro hojas con las teclas que tenga puestas el jugador. Al cerrarlo se apunta `overworldTutorial` y no vuelve a salir.
-- **Freeplay**: no hay cartas equipadas ni EXP. Las flechas negras se pueden pulsar si se tiene la carta negra.
-- **EXP**: la de la canción la primera vez que se supera el nivel y el 20 % las siguientes (`OverworldData.awardLevelXP`).
+- **Freeplay**: no hay cartas equipadas, objetos ni EXP. Las flechas negras se pueden pulsar si se tiene la carta negra.
+- **EXP**: la de la canción la primera vez que se supera y el 20 % las siguientes (`OverworldData.awardLevelXP`).
 
 ## Vidas propias (16/12/2026)
 
@@ -133,6 +132,7 @@ la barra baja la vida 0,1/s hasta el 55 % por `healthLoss` (la roja la reduce; l
 
 | Fecha | Cambio |
 |---|---|
+| 19/12/2026 | El inventario tiene dos páginas: los objetos y las cartas |
 | 14/12/2026 | Cartas, inventario, salas de los interruptores, tutorial, EXP por canción y flechas negras |
 | 14/12/2026 | Botón, bloques y sala, con los dibujos del Switch Palace de SMW (la hoja del usuario) |
 | 14/12/2026 | Botón y bloques rojos y azules, con el rojo y el azul de los interruptores del mapa. Cartas de póker, elegidas entre ocho maquetas |

@@ -6,6 +6,31 @@ class Highscore
 	public static var songScores:Map<String, Int> = new Map<String, Int>();
 	public static var songRating:Map<String, Float> = new Map<String, Float>();
 
+	/** Los fallos de la vez que menos se ha fallado cada cancion (19/12/2026, para las estrellas de menos de N fallos). */
+	static function missesMap():Map<String, Int>
+	{
+		var data:Dynamic = FlxG.save.data;
+		if (data.songMisses == null || !Std.isOfType(data.songMisses, haxe.ds.StringMap)) data.songMisses = new Map<String, Int>();
+		return data.songMisses;
+	}
+
+	/** Al acabar una cancion: apunta sus fallos si son menos que los de antes. */
+	public static function saveMisses(song:String, misses:Int, ?diff:Int = 0)
+	{
+		if (song == null || misses < 0) return;
+		var best:Int = getMisses(song, diff);
+		if (best > -1 && best <= misses) return;
+		missesMap().set(formatSong(song, diff), misses);
+		FlxG.save.flush();
+	}
+
+	/** Los fallos de su mejor vez, o -1 si no se sabe (nunca acabada, o acabada antes de que se apuntaran). */
+	public static function getMisses(song:String, ?diff:Int = 0):Int
+	{
+		var key:String = formatSong(song, diff);
+		return missesMap().exists(key) ? missesMap().get(key) : -1;
+	}
+
 	public static function resetSong(song:String, diff:Int = 0):Void
 	{
 		var daSong:String = formatSong(song, diff);

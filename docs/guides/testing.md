@@ -26,14 +26,15 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-overworld <m> -warp-from <mundo>` | Entra como si llegara por un warp (iris abriéndose, como en el juego). | debug y release | Sí |
 | `-setprogress <archivo>` | Pone la partida del overworld como diga ese archivo de texto (`partida.txt`) y cierra el juego sin abrir nada; escribe `partida_resultado.txt` junto al exe. Con `-overworld` no cierra: sigue al mapa con esa partida. Con `-mute` trabaja sobre la copia en memoria (así se prueba). Detalle: «Editar la partida (`partida.bat`)». | debug y release (con `-overworld`, solo debug) | **Sí** (la real, salvo con `-mute`) |
 | `-overworld-editor [mundo]` | Abre el editor de overworld (con ese mundo). | debug y release | Guarda JSON de mundos al guardar; puede tocar progreso de nodos renombrados/borrados |
-| `-danmaku <jefe>` | Minijuego de un castillo como desde Extras. Jefes: `conch`, `sentinel`, `metronome`, `turntable`, `crystal`, `amp`, `drum`, `maestro` (`assets/shared/data/danmaku/`). | debug y release | **No** (`DanmakuState.noSave`) |
-| `-danmaku <j> -dm-map <mundo> <nodo>` | Como si se entrara desde ese castillo: al ganar, su canción (`fromOverworld = false`, no cuenta para el mapa). | debug y release | No |
+| `-danmaku castle1` | El danmaku de un castillo como desde Extras, sin elegir jugable (por defecto, el último elegido). Niveles: los de `assets/shared/data/danmaku/`. | debug y release | **No** (`DanmakuState.noSave`) |
+| `-danmaku <n> -dm-map <mundo> <nodo>` | Como si se entrara desde ese castillo: al ganar, su canción (`fromOverworld = false`, no cuenta para el mapa). | debug y release | No |
+| `-danmaku <n> -dm-select` | Empieza en la pantalla de elegir jugable. | solo debug | No |
 | `-extras` | Menú EXTRAS (`ExtrasState`). | debug y release | Normal si se juega desde ahí (récords) |
 | `-mainmenu` | Menú principal directo (música del menú a volumen 0, `autoPause` off). | solo debug | No por sí mismo |
 | `-title` | La intro y la portada, como al abrir el juego. `-intro-at <s>`: empieza en ese segundo. `-intro-seen`: como si ya se hubiera visto (se puede saltar; solo con `-mute`). | solo debug | Apunta `introSeen` al acabar (no con `-mute`) |
 | `-achievements` | Los logros directamente. | solo debug | Solo si se borra uno (no con `-mute`) |
 | `-options` | Las opciones directamente. | solo debug | Guarda las opciones, como al entrar a mano (no con `-mute`) |
-| `-title`/`-mainmenu`/`-achievements`/`-options`/`-freeplay` con `-press "accept@3,back@8"` | A esos segundos la acción llega a los controles (`Main.menuPresses`, `Controls.testPresses`; sin teclas simuladas). Vale de una pantalla a otra. | solo debug | — |
+| `-title`/`-mainmenu`/`-achievements`/`-options`/`-freeplay`/`-danmaku`/`-gaster-shop`/`-overworld` (sin `-shot`) con `-press "accept@3,back@8"` | A esos segundos la acción llega a los controles (`Main.menuPresses`, `Controls.testPresses`; sin teclas simuladas). Vale de una pantalla a otra. | solo debug | — |
 | `-codes` | Pantalla de códigos de Gorefield (`CodesState`). | solo debug | Normal si se escribe un código a mano |
 | `-codes -codes-try <código>` | Escribe ese código solo, en `dryRun`: no da EXP, llaves ni desbloquea canciones. | solo debug | No |
 | `-freeplay` | Freeplay directo; escribe `freeplay_songs.txt` junto al exe (grupo, canción, id, abierta o no, dificultad, duración y mod). Con `-fp-group <grupo>`, `-fp-song <id>` o `-fp-search <texto>` (guion bajo = espacio), abre esa pantalla (`specs/freeplay.md`); con `-fp-lockdemo`, cierra parte de las canciones para ver «? ? ?»; con `-fp-listen`, pone a sonar la elegida (panel del MusicPlayer); con `-press "ui_right@6,accept@8"`, se mueve sin teclas simuladas. | solo debug | No |
@@ -78,7 +79,13 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-reveal <nodo>` | Con `-overworld`: como si se acabara de superar ese nodo (solo en esa ejecución, `OverworldData.testCompleted`), para ver cómo se revelan sus caminos y se deshacen las rocas de W2 y W4 o los árboles de W7. Empieza a los 0,4 s y dura menos de 1 s: usar `-shotat 0.5`, `0.7`... | solo debug | No se guarda |
 | `-enter [n]` | Con `-overworld` y `-mute`: BF entra solo en su nodo cuando lleva 1,5 s parado, `n` veces (al volver de la canción, otra vez). Con `-snap`, para ver el recorrido completo con su EXP. | solo debug | No (con `-mute`) |
 | `-inventory [n]` | Con `-shot`: pulsa la acción del inventario a los 1,5 s, con el cursor en la casilla `n`. | solo debug | — |
-| `-press "<acción>@<s>,..."` | Con `-shot`: esas acciones (`ow_right`, `ow_accept`...) cuentan como recién pulsadas un fotograma entero, en el mapa y en lo que tenga abierto encima. Como el `-press` de las canciones: no son teclas simuladas. | solo debug | — |
+| `-press "<acción>@<s>,..."` | Con `-overworld`: esas acciones (`ow_right`, `ow_accept`...) cuentan como recién pulsadas un fotograma entero, en el mapa, en lo que tenga abierto encima y en las pantallas a las que se pase. No son teclas simuladas. | solo debug | — |
+| `-node <id>` | Con `-overworld`: BF empieza en ese nodo (tiene que estar abierto). | solo debug | No |
+| `-presong [remix\|back]` | Con `-overworld -shot`: abre el menú previo del nodo. | solo debug | — |
+| `-fresh`, `-stars a,b`, `-items a,b+`, `-gave a,b`, `-record c=puntos:%:fallos`, `-bought a,b` | Preparan la partida en memoria: de cero; lo superado, tal cual se guarda (`world1::w1-2`, `world1::w1-2#star-remix`); objetos (con `+`, en uso); canciones que ya dieron su EXP; récords; lo comprado a Gaster. | solo debug, con `-mute` | No |
+| `-win <s>` | Con `-overworld` y `-mute`: la canción que se abra desde el mapa se gana sola en ese segundo, sin fallos, para ver la vuelta (estrellas, caminos, objeto). | solo debug | No (con `-mute`) |
+| `-item a,b` | Con `-song`: esos objetos están en uso en la canción. | solo debug | No |
+| `-lifelog` | Con `-test`: apunta en `song_test.txt` la vida, los fallos y los objetos en uso de cada segundo. | solo debug (`-test`) | — |
 | `-tutorial [hoja]` | Con `-overworld`: enseña el tutorial de la primera vez, por esa hoja. | solo debug | — |
 | `-cards all\|a,b`, `-equip a,b`, `-slots 2`, `-xp <n>` | Preparan la partida en memoria de la prueba: cartas que se tienen, las puestas, dos ranuras y EXP. | solo debug, con `-mute` | No |
 | `-card a,b` | Con `-song`: esas cartas valen en la canción, como si se abriera desde el mapa. | solo debug | No |
@@ -87,7 +94,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-fakeout` | Overhead Erect (Whitty): fuerza la muerte falsa del game over (en partida sale 1 de cada 4096 veces). | debug y release | — |
 | `-spacemiss` | Violent y Vivacious (VS VAMP): el bot no toca las notas de espacio (se ven la sangre y la vida que baja) y lo pulsado con `-press "dodge@N"` cuenta. | debug y release |
 | `-nododge` | SteamUnlocked: con botplay, Isaac no se aparta en la batalla (para ver que los golpes quitan vida). Termination: el bot solo esquiva las sierras que matan (las demás le dan: barra más corta, aturdido). | con `-song steamunlocked` o `-song termination` | — |
-| `-shop-menu`, `-shop-buy` | Con `-gaster-shop`: salta al menú de la tienda, o compra lo primero. | solo debug | Compra (no con `-mute`) |
+| `-shop-menu [fila]`, `-shop-sell [fila]`, `-shop-buy [fila]` | Con `-gaster-shop`: salta al menú de la tienda o a la lista de vender, en esa fila; `-shop-buy` la elige a los 2 s (dos veces si pregunta). | solo debug | Compra (no con `-mute`) |
 | `-snap 1,2.5` | En cualquier arranque directo: capturas internas en esos segundos (`snap_<s>.png` junto al exe); cierra tras la última. En Opciones → Controles pinta en negro las casillas de las teclas y, con `-press`, llegó a cerrar el juego: ahí, capturar la ventana. | solo debug | — |
 | `-explore` | Con `-shot`: a los 0,5 s entra en el modo explorar y sube la cámara (capturar el modo sin teclas). | solo debug | — |
 | `cruce a <mundo>: N ms` (traza) | Lo que tarda en montarse el mundo vecino al cruzar andando (W1 ↔ W2, W1 ↔ W6, W6 ↔ W7, W7 ↔ W8). Se provoca en copias `zz_` con `-walk up` desde `w1-8` o `-walk right` desde `castillo-islote` (W1), `-walk down` desde `w2-1` o `w6-1`, `-walk up` desde `castillo` (W6) o `w7-4`, y `-walk down` desde `w8-3`. | solo debug | — |
@@ -107,9 +114,10 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-overworld-editor test_graph -selftest` | Autoprueba del editor: crea mundos `zz_*`, los comprueba y los borra. **No cierra el juego. No ejecutar salvo petición.** Necesita `test_graph`, borrado el 16/12/2026 (está en git, commit `96792dc`). | Toca solo `zz_*` |
 | `-dm-god` | Danmaku: invencible. | — |
 | `-dm-bot` | Danmaku: juega solo. | — |
-| `-dm-attack <n>` | Danmaku: empieza en el ataque `n`. | — |
+| `-dm-attack <n>` | Danmaku: empieza en esa fase de la jefa (0 o 1). `-dm-from <s>`: en ese segundo de las oleadas. | — |
+| `-dm-player <quién>[:<traje>]`, `-dm-power <p>`, `-dm-bomb <s>` | Danmaku: jugable (`reimu`, `marisa`) y traje, poder al empezar y una bomba en ese segundo. | — |
 | `-dm-menu <pause\|over\|clear> <s>` | Danmaku: abre la pausa, el game over o la victoria (STAGE CLEAR, como si cayera el último ataque; necesita `-dm-attack`) a los `s` segundos del minijuego, que empiezan a contar unos 3 s después de abrir la ventana. Para capturarlos sin teclado. | — |
-| `-extras-all` | Extras: enseña todos los jefes aunque no se hayan visto. | — |
+| `-extras-all` | Extras: enseña todos los niveles aunque no se hayan visto. | — |
 | `-dm-forget` | Borra todos los campos del minijuego de la partida (`DanmakuData.resetSave`). **No usar.** | **Sí, borra récords reales** |
 | `-mute` | Sin sonido en esta ejecución (`FlxG.sound.muted`; solo en arranques directos). También en release. | No se guarda |
 
@@ -189,7 +197,7 @@ Qué pone exactamente (reescribe `overworldProgress`, `overworldVisited`, `cards
 
 | Campo | Resultado |
 |---|---|
-| Mundo de la lista | Todos sus niveles superados (`mundo::nodo`), con su salida secreta (`#secret`) si el nivel la tiene. Los caminos que abre quedan abiertos. Hoy ningún mundo tiene llaves ni puertas; si las hubiera, se marcan solo si ya se tiene su llave (las llaves no se tocan) |
+| Mundo de la lista | Todos sus niveles superados (`mundo::nodo`), con todas sus estrellas y su salida secreta (`#secret`) si el nivel la tiene. Los objetos de esos nodos los da el mapa al pisarlos. Los caminos que abre quedan abiertos. Hoy ningún mundo tiene llaves ni puertas; si las hubiera, se marcan solo si ya se tiene su llave (las llaves no se tocan) |
 | Mundo que no está | Sin nada superado (se borra todo lo guardado antes en `overworldProgress`) y sin marca de visitado |
 | W0 (Warp Zone) | No tiene niveles ni lista. Sus tuberías se abren solas: la de un mundo se abre con su castillo (la tubería gris de ese mundo) y con el mundo marcado como visitado. Con algún mundo W1-W14 en la lista, W0 también se marca visitado |
 | Visitados | Los mundos de la lista (más W0). Los que no están, sin marca, para que tampoco abran puertas del otro lado |
@@ -201,6 +209,14 @@ Qué pone exactamente (reescribe `overworldProgress`, `overworldVisited`, `cards
 Al acabar, el `.bat` enseña `partida_resultado.txt` (junto al exe): mundos y niveles superados, el estado de cada interruptor, qué tuberías de W0 están abiertas
 y avisos (un mundo sin su interruptor, o al revés). El `.bat` se niega si el juego está abierto (al cerrarse reescribiría la partida) y usa debug si existe, si no release;
 la release solo sirve si se ha recompilado desde este cambio. El juego abre una ventana un instante y la cierra (la crea la librería antes de que corra nuestro código).
+
+### Guardar y empezar de cero (19/12/2026)
+
+- `partida-guardar.bat minombre` guarda la partida de ahora y `partida-cargar.bat minombre` la vuelve a poner (antes guarda la que hubiera en `antes_de_cargar`). Copian
+  `funkin.sol` entero, con récords y todo.
+- `partida-nueva.bat` deja el modo historia de cero: mapa, estrellas, EXP, cartas, objetos, llaves, Gaster, tutorial y danmaku (`ProgressSetter.STORY_FIELDS`). **No toca**
+  récords, logros, códigos, opciones ni la intro. Antes guarda una copia en `antes_de_empezar`.
+- Los tres se niegan con el juego abierto. Para probarlos sin tocar la partida: `FNF_SAVE_DIR`, `FNF_COPIES_DIR`, `FNF_YES=1`, `FNF_NO_PAUSE=1` y `FNF_GAME_ARGS=-mute`.
 
 **Probarlo sin tocar la partida**: `FNF2026Playground.exe -setprogress <archivo> -mute` (copia en memoria: nada se escribe, el resumen lo dice) y, para verlo en el mapa,
 `-overworld [mundo] -shot -mute -setprogress <archivo>` (captura `world_shot.png`). Sin `-mute`, escribe de verdad.
@@ -220,6 +236,8 @@ Raíz (los que abren el juego pasan por `play.bat`, que hace `start /D <carpeta 
 | `run-world.bat [mundo]` | `play.bat -overworld [mundo]`. |
 | `run-editor.bat [mundo]` | `play.bat -overworld-editor [mundo]`. |
 | `partida.bat [archivo]` | Edita la partida del overworld con `partida.txt` (o `partidas/<nombre>.txt`, o una ruta): `-setprogress`. Ver «Editar la partida». |
+| `partida-guardar.bat [nombre]` / `partida-cargar.bat [nombre]` | Guarda una copia de la partida en `partidas/guardadas/` (fuera del repo) o pone una. Ver «Guardar y empezar de cero». |
+| `partida-nueva.bat` | El modo historia, de cero (`-newgame`), con copia antes. |
 | `sync-overworlds.bat` | Copia `export/*/windows/bin/assets/shared/overworlds/*.json` al repo. |
 | `sync-overworld-art.bat` | Copia `assets/shared/images/overworld/` a las dos builds (arte nuevo sin recompilar). |
 
@@ -228,7 +246,7 @@ Raíz (los que abren el juego pasan por `play.bat`, que hace `start /D <carpeta 
 | Archivo | Abre |
 |---|---|
 | `test-world1.bat` / `edit-world1.bat` | Mapa / editor con `world1` |
-| `test-danmaku.bat [jefe]` | `-danmaku <jefe>` (por defecto `sentinel`; sin tocar la partida) |
+| `test-danmaku.bat [nivel]` | `-danmaku <nivel>` (por defecto `castle1`; sin tocar la partida) |
 | `test-extras.bat` | `-extras` |
 | `test-yararara.bat`, `test-bad-day.bat`, `test-last-course.bat`, `test-chaos.bat`, `test-endless-us.bat`, `test-world-of-chaos.bat` | Canciones del mundo 1 (`play-song.bat`) |
 | `test-endless-jp.bat`, `test-golden-land.bat`, `test-hakurei-ii.bat`, `test-ultra-field.bat`, `test-mondaylovania.bat`, `test-thermal-shock.bat`, `test-cornered.bat`, `test-found-you.bat`, `test-perseverance.bat`, `test-broken-reality.bat`, `test-cataclysm.bat`, `test-no-party.bat`, `test-prey.bat` | Canciones de Freeplay (`play-song.bat`) |
@@ -246,6 +264,8 @@ Ninguno pasa `-mute`.
   `world1`. No usar `-dm-forget` (la partida guarda récords reales del danmaku).
 - No ejecutar las pruebas viejas del grafo (`-selftest` del editor sobre `test_graph` ni el playtest `zz_demo`)
   salvo que el usuario lo pida.
+- **La captura interna (`-shot`, `-shots`) cierra el juego pasados unos 5 s** en el mapa y en las canciones desde el 19/12/2026: falla `lime.ndll` al dibujar por software, no
+  el juego. Capturar la ventana con PrintWindow (`-winshots`, `run_songtest.ps1 -WinShots`). En los menús sigue yendo bien (`-snap`).
 - Una instancia abierta ocupa el puerto de depuración 6972 y cuelga la siguiente (se queda en negro, con "Connected to vsc debugger"). Pasa con la
   autoprueba del editor, que no cierra el juego, y con `-song` de una canción que no existe, que se queda en el menú.
 - En debug no hay `CRASH_HANDLER` (cierre mudo); en release los crashes dejan log en

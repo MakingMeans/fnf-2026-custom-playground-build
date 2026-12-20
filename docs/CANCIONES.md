@@ -4,7 +4,7 @@
 
 Todas las canciones del juego (sin contar los tutoriales ni la canción "Test" del código): en qué estado están, cuánto duran, lo
 difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **155** en el juego, y todas se juegan
-desde Freeplay, abiertas desde el principio. No queda ninguna anotada: la cuarta tanda está entera.
+desde Freeplay, abiertas desde el principio menos las trece que ya están en el mapa. No queda ninguna anotada: la cuarta tanda está entera.
 
 ## Estados
 
@@ -19,8 +19,8 @@ Una canción nueva entra como *programada, sin revisar*. Solo el usuario la pasa
 
 ## Mundo y nodo
 
-**Ahora mismo ninguna está en ningún mundo.** Las que estaban en W1 ya no cuentan: el usuario va a reorganizar todo el mapa.
-Todos los niveles usan las canciones de prueba (`tutorial1` a `tutorial5`, de 3 segundos). La semana `world1` de Freeplay
+**W1 ya tiene las suyas: trece canciones** en once nodos (19/12/2026, las eligió el usuario; tabla en `docs/specs/worlds.md`). Esas salen en Freeplay al llegar a su nodo, y los
+remixes al superar la normal. Los demás mundos, sin definir: sus niveles usan las canciones de prueba (`tutorial1` a `tutorial5`, de 3 segundos). La semana `world1` de Freeplay
 (YARARARA, Last Course, Bad Day, Chaos, Endless US y World of Chaos) es solo un grupo de Freeplay con un nombre viejo: no las
 pone en el mapa.
 
@@ -69,7 +69,7 @@ En total, 121.
 | Machine Love | `machine-love` | Pack Vocaloid V10 | 3:41 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Medicine | `medicine` | Pack Vocaloid V10 | 2:00 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Mesmerizer | `mesmerizer` | Pack Vocaloid V10 | 2:36 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Miku | `miku` | Pack Vocaloid V10 | 3:39 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Miku | `miku` | Pack Vocaloid V10 | 3:39 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W1 · `w1-4` |
 | Monitoring | `monitoring` | Pack Vocaloid V10 | 3:01 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Monitoring Best Friend Remix | `monitoring-best-friend-remix` | Pack Vocaloid V10 | 3:03 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Override | `override` | Pack Vocaloid V10 | 2:19 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
@@ -88,22 +88,22 @@ En total, 121.
 | Tetoris | `tetoris` | Pack Vocaloid V10 | 2:23 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Toxic Gossip Train | `toxic-gossip-train` | Pack Vocaloid V10 | 2:52 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Weathergirl | `weathergirl` | Pack Vocaloid V10 | 4:21 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| World Is Mine | `world-is-mine` | Pack Vocaloid V10 | 4:18 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| World Is Mine | `world-is-mine` | Pack Vocaloid V10 | 4:18 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W1 · `w1-6` |
 | Young Girl A | `young-girl-a` | Pack Vocaloid V10 | 4:02 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Atrocity | `atrocity` | Atrocity Fan Sprites | 2:34 · corta | Normal | Ninguna (animaciones a mitad de canción: Jellybean leyendo, cambios de personaje, esqueletos de fondo que se transforman y HUD que entra a los 10 s) | Ninguno |
 | Space Girl | `space-girl` | Funky Murder Night | 3:21 · media | Fácil | Ninguna (barras de cine, blanco y negro) | Ninguno |
 | Mortal Dash | `mortal-dash` | Funky Murder Night | 4:38 · media | Fácil | Ninguna (las notas largas congelan al personaje; barras de cine) | Ninguno |
-| Red Terror | `red-terror` | Funky Murder Night | 4:22 · media | Fácil | Ninguna (las notas largas congelan al personaje) | Ninguno |
+| Red Terror | `red-terror` | Funky Murder Night | 4:22 · media | Fácil | Ninguna (las notas largas congelan al personaje) | W1 · `castillo-islote` |
 | Lunadial | `lunadial` | Touhou Funkin' | 2:42 · corta | Extrema | Middlescroll; notas cuchillo (fallarlas quita 0,85) y reloj (fallarla baja la velocidad a 0,6) | Ninguno |
 | Flowering Night | `flowering-night` | Touhou Funkin' | 3:35 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85) y reloj (baja la velocidad); un tramo con los personajes en blanco y BF congelado | Ninguno |
 | Night of Nights | `night-of-nights` | Touhou Funkin' | 3:23 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85), reloj (baja la velocidad) y de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo); entra Flandre un rato | Ninguno |
 | Scarlet | `scarlet` | Touhou Funkin' | 2:00 · corta | Difícil | Middlescroll; notas de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo) | Ninguno |
-| Ursed | `ursed` | Hit Single | 2:45 · corta | Normal | Vida en corazones (6 medios): cada fallo quita medio corazón con 1 s de invulnerabilidad; sin corazones, muerte | Ninguno |
+| Ursed | `ursed` | Hit Single | 2:45 · corta | Normal | Vida en corazones (6 medios): cada fallo quita medio corazón con 1 s de invulnerabilidad; sin corazones, muerte | W1 · `w1-7` |
 | Laughing Fit | `laughing-fit` | Pack Vocaloid V10 | 1:57 · corta | Normal | Ninguna (en el concierto de Project Funkin, con su Miku y su BF; midscroll y barra del pack) | Ninguno |
 | Ievan Polkka BF Mix | `ievan-polkka-bf-mix` | Pack Vocaloid V10 | 2:26 · corta | Fácil | Ninguna (canta solo BF; en el concierto de Project Funkin, con su Miku y su BF; midscroll y barra del pack) | Ninguno |
-| High School Conflict | `high-school-conflict` | Doki Doki Takeover Plus | 1:56 · corta | Fácil | Ninguna (colegio pixel de la semana 6 con Monika) | Ninguno |
+| High School Conflict | `high-school-conflict` | Doki Doki Takeover Plus | 1:56 · corta | Fácil | Ninguna (colegio pixel de la semana 6 con Monika) | W1 · `w1-9` |
 | Your Reality | `your-reality` | Doki Doki Takeover Plus | 3:00 · media | Fácil | Ninguna (el jugador es Senpai; Monika canta) | Ninguno |
-| Poems n' Thorns | `poems-n-thorns` | Doki Doki Takeover Plus | 2:18 · corta | Fácil | Ninguna (Monika y Senpai a dúo; las chicas del fondo, asustadas) | Ninguno |
+| Poems n' Thorns | `poems-n-thorns` | Doki Doki Takeover Plus | 2:18 · corta | Fácil | Ninguna (Monika y Senpai a dúo; las chicas del fondo, asustadas) | W1 · `w1-3` |
 | Your Demise | `your-demise` | Doki Doki Takeover Plus | 2:42 · corta | Normal | Notas markov (tocarlas mata; dejarlas pasar no es fallo); el colegio cambia tres veces y Monika pasa a su forma grande | Ninguno |
 | Beathoven (Natsuki Mix) | `beathoven-(natsuki-mix)` | Doki Doki Takeover Plus | 1:48 · corta | Fácil | Ninguna (festival de noche con las Dokis bailando al fondo) | Ninguno |
 | It's Complicated (Sayori Mix) | `its-complicated-(sayori-mix)` | Doki Doki Takeover Plus | 2:27 · corta | Fácil | Ninguna (festival) | Ninguno |
@@ -120,10 +120,10 @@ En total, 121.
 | Crossed Out | `crossed-out` | Indie Cross: Crossed Out | 5:43 · larga | Difícil | Ocho actos (Cuphead, Sans, Bendy y el final con los tres); balas de Cuphead, hadoken y huesos que se esquivan con ESPACIO, y la carta del parry dispara a Cuphead con Mayús; notas azules y Sin (no tocarlas: −0,8), naranjas (hay que darlas) e Ink (manchan; cinco seguidas matan); recortes de Bendy que asustan | Ninguno |
 | Crossed Out Nightmare | `crossed-out-nightmare` | Indie Cross: Crossed Out | 5:43 · larga | Extrema | La misma canción en versión pesadilla: láseres y Cuphead pesadilla (rayos, DeathBlast y un bumerán que vuelve: esquivar dos veces), huesos azules (no pulsar ESPACIO) y naranjas (pulsarlo), el alma de Undertale (se mueve con las flechas entre Gaster Blasters y huesos; en la guitarra las notas van solas) y Bendy pesadilla, que salta: con el icono RUN encendido, ESPACIO para correr al otro lado (si cae encima, muerte); las notas de la normal | Ninguno |
 | Choma | `choma` | Indie Cross: Crossed Out | 5:50 · larga | Normal | Ninguna (cuatro cajas con BF, Cuphead, Sans y Bendy; a los 4:54 pasan a pesadilla y a los 5:20 salen de las cajas; sin barra de vida, como en el mod) | Ninguno |
-| Lo-Fight | `lo-fight` | V.S. Whitty X-PANSION | 1:52 · corta | Fácil | Ninguna | Ninguno |
+| Lo-Fight | `lo-fight` | V.S. Whitty X-PANSION | 1:52 · corta | Fácil | Ninguna | W1 · `w1-2` |
 | Overhead | `overhead` | V.S. Whitty X-PANSION | 2:07 · corta | Normal | Ninguna (las flechas aparecen al empezar) | Ninguno |
 | Ballistic | `ballistic` | V.S. Whitty X-PANSION | 2:33 · corta | Muy difícil | Ninguna (bomba con mecha decorativa; la pantalla tiembla con cada nota de Whitty) | Ninguno |
-| Lo-Fight Erect | `lo-fight-erect` | V.S. Whitty X-PANSION | 3:14 · media | Normal | Ninguna | Ninguno |
+| Lo-Fight Erect | `lo-fight-erect` | V.S. Whitty X-PANSION | 3:14 · media | Normal | Ninguna | W1 · `w1-2` (remix) |
 | Overhead Erect | `overhead-erect` | V.S. Whitty X-PANSION | 3:10 · media | Muy difícil | Ninguna (las flechas aparecen al empezar; segunda cámara de media pantalla) | Ninguno |
 | Vamp | `vamp` | VS VAMP | 1:35 · corta | Fácil | Ninguna | Ninguno |
 | Violent | `violent` | VS VAMP | 1:35 · corta | Normal | Notas de espacio (ESPACIO) en medio de las flechas: fallar salpica sangre y tres seguidas quitan vida poco a poco; pulsar sin nota también resta | Ninguno |
@@ -131,7 +131,7 @@ En total, 121.
 | Glitcher | `glitcher` | Hex V3 | 2:45 · corta | Fácil | Ninguna (Hex y BF de cable en dos tramos, con destello rojo; game over de pantalla azul) | Ninguno |
 | Glitcher 2026 Ver. | `glitcher-2026-ver` | Hex V3 | 2:44 · corta | Fácil | Ninguna (la de 2026 del mod: otro arreglo y otro fondo) | Ninguno |
 | Casanova | `casanova` | Mid-Fight Masses | 2:01 · corta | Normal | Ninguna (estela de Selever; al empezar, la cámara se acerca a él) | Ninguno |
-| Parish | `parish` | Mid-Fight Masses | 1:49 · corta | Fácil | Ninguna (pétalos de sakura) | Ninguno |
+| Parish | `parish` | Mid-Fight Masses | 1:49 · corta | Fácil | Ninguna (pétalos de sakura) | W1 · `w1-1` |
 | Worship | `worship` | Mid-Fight Masses | 1:51 · corta | Normal | Ninguna (lluvia, niebla y pétalos) | Ninguno |
 | Zavodila | `zavodila` | Mid-Fight Masses | 2:15 · corta | Fácil | Ninguna (tormenta; la pantalla tiembla con cada nota de Ruv) | Ninguno |
 | Gospel | `gospel` | Mid-Fight Masses | 2:19 · corta | Difícil | Cada nota de Sarvente demonio quita vida (no baja de 0,1: no mata) | Ninguno |
@@ -145,7 +145,7 @@ En total, 121.
 | Night of Nights (Classic) | `night-of-nights-(classic)` | FNF 2024 Copy-Paste | 3:10 · media | Difícil | Cada nota de Sakuya quita vida (no baja de 0,1: no mata); las flechas se mueven hacia dentro cuando se esconde el HUD. No es la de Touhou Funkin': otro chart y otra mezcla | Ninguno |
 | Perfect Math | `perfect-math` | Cirno's Funky Rappin' | 2:06 · corta | Normal | 71 notas de hielo que no hay que tocar (cada una, −0,3 de vida y un fallo); en la segunda tormenta el HUD se ladea en cada pulso | Ninguno |
 | Akage Reimagined | `akage-reimagined` | AKAGE: Reimagined | 2:17 · corta | Muy difícil | "Hurt Player": 39 golpes de vida a tiempo fijo (hasta 0,25; no bajan de 0,05, no matan) y, de 60 a 70 s, la vida no puede subir (Teto que da miedo); 28 personajes que cambian, notas de Teto y de Miku | Ninguno |
-| Let There Be Light | `let-there-be-light` | Hit Single | 5:06 · larga | Fácil | Ninguna (lados cambiados; a mitad, una escena de vídeo de 50 s y las flechas del jugador vuelven encima de ella, en el centro; luego la fase 2 con middlescroll y sin barra de vida) | Ninguno |
+| Let There Be Light | `let-there-be-light` | Hit Single | 5:06 · larga | Fácil | Ninguna (lados cambiados; a mitad, una escena de vídeo de 50 s y las flechas del jugador vuelven encima de ella, en el centro; luego la fase 2 con middlescroll y sin barra de vida) | W1 · `castillo-final` |
 | Termination | `termination` | QT Psyched Up | 5:16 · larga | Extrema | Sierras de KB: se esquivan con ESPACIO; cada una quita 0,265, aturde y sube el suelo de la vida (la barra se acorta) y la cuarta (o la primera, a los 8 s) mata; flechas que hacen daño (0,3); KB quita vida al cantar; pinzas que mueven y giran las flechas y HUD que tiembla | Ninguno |
 | Silly Billy | `silly-billy` | Hit Single | 6:14 · larga | Normal | El rival quita vida al cantar (no baja de 0,1) y le pega 6 veces (−0,05 con más de 0,5); sus flechas, dentro del espejo y en perspectiva; vídeos al empezar y al final (encima del segundo se toca en el centro) y filtro azul al acabar | Ninguno |
 | Barnacles | `barnacles` | Bikini Horrors | 5:08 · larga | Fácil | Ninguna (vídeo de entrada de 24,5 s; al final, uno de 14 vídeos al azar, que se salta manteniendo ESPACIO) | Ninguno |
@@ -154,8 +154,8 @@ En total, 121.
 | Sorry Missclick | `sorry-missclick` | Bikini Horrors | 3:13 · media | Normal | Las flechas botan en la segunda mitad y las del jugador pasan al centro al final; tres vídeos en medio de la canción | Ninguno |
 | Flintstone | `flintstone` | Bikini Horrors | 5:41 · larga | Fácil | Barro que tapa media pantalla tres veces (unos 9 s cada una); vídeo final que se salta manteniendo ESPACIO | Ninguno |
 | Godspeed | `godspeed` | Vs Sonic.exe | 6:04 · larga | Difícil | La vida no se cura: empieza llena y solo baja (unos 28 fallos de margen); el vídeo de en medio se salta manteniendo ESPACIO | Ninguno |
-| Vanilla Milk | `vanilla-milk` | Vs Sonic.exe | 3:14 · media | Difícil | Ninguna (pantalla en 4:3) | Ninguno |
-| Chocolate Milk | `chocolate-milk` | Vs Sonic.exe | 2:40 · corta | Fácil | Ninguna (pantalla en 4:3) | Ninguno |
+| Vanilla Milk | `vanilla-milk` | Vs Sonic.exe | 3:14 · media | Difícil | Ninguna (pantalla en 4:3) | W1 · `w1-5` (remix) |
+| Chocolate Milk | `chocolate-milk` | Vs Sonic.exe | 2:40 · corta | Fácil | Ninguna (pantalla en 4:3) | W1 · `w1-5` |
 | Mario Sing and Game Rythm 9 | `mario-sing-and-game-rythm-9` | Mario's Madness V2 | 3:20 · media | Difícil | Los anillos son la vida: un fallo quita la mitad (todos con 5 o menos) y sin anillos mata; pulsar en vacío también cuenta | Ninguno |
 | Abandoned | `abandoned` | Mario's Madness V2 | 3:39 · media | Difícil | Inundación cinco veces: el agua sube y quita vida; cada Water Note (la de la gota) la baja; vídeo de entrada que se salta manteniendo ESPACIO | Ninguno |
 | Unbeatable | `unbeatable` | Mario's Madness V2 | 10:36 · muy larga | Extrema | De 2:23 a 2:54 fallar una nota mata; golpes que quitan vida (el pato, los podoboos, la barra de fuego, nunca hasta matar) | Ninguno |
@@ -203,7 +203,7 @@ Las que marcó "listo" o "todo bien" sin pedir nada en su revisión del 16/12/20
 |---|---|---|---|---|---|---|
 | YARARARA | `yararara` | Teto (YARARARA) | 2:33 · corta | Difícil | Ninguna | Ninguno |
 | Last Course | `last-course` | Mario's Madness V2 | 2:56 · corta | Difícil | Esquivar las lenguas con ESPACIO (−1,2); el rival quita vida al cantar | Ninguno |
-| Bad Day | `bad-day` | Mario's Madness V2 | 3:22 · media | Difícil | Notas de veneno (no tocarlas), caparazones, flechas hundidas. **Secreto: llave escondida** | Ninguno |
+| Bad Day | `bad-day` | Mario's Madness V2 | 3:22 · media | Difícil | Notas de veneno (no tocarlas), caparazones, flechas hundidas. **Secreto: llave escondida** | W1 · `w1-8` |
 | Chaos | `chaos` | Vs Sonic.exe | 2:43 · corta | Muy difícil | Esquivar el láser con ESPACIO (si pilla, muerte). **Secreto: 7 esmeraldas** | Ninguno |
 | Endless US | `endless-us` | Vs Sonic.exe | 4:19 · media | Normal | Ninguna (giros suaves de las flechas) | Ninguno |
 | World of Chaos | `world-of-chaos` | ClubP Literature | 4:14 · media | Fácil | Ninguna | Ninguno |

@@ -59,6 +59,7 @@ class SomariStage extends MarioStage
 	var hurt:Bool;
 	var goodRating:Bool;
 	var cardLife:CardLife;
+	var itemLife:backend.ItemLife;
 	var ringSounds:Bool;
 
 	override function create()
@@ -71,6 +72,10 @@ class SomariStage extends MarioStage
 		goodRating = false;
 		botplaySine = 0;
 		cardLife = new CardLife();
+		// objetos (docs/specs/items.md): un anillo cada 5 s, un 35 % mas por nota y, con el 1-Up, vuelve con 10
+		itemLife = new backend.ItemLife(5);
+		play.itemHealRate = 0;
+		play.itemRevive = function() rings = 10;
 		GameOverSubstate.custom = new SomariGameOver(this);
 		// el mod no tiene música ni sonido de game over: los personajes caen y se reinicia solo
 		GameOverSubstate.deathSoundName = '';
@@ -249,6 +254,7 @@ class SomariStage extends MarioStage
 		// el mod fijaba la escala del HUD en cada fotograma (y el zoom del juego); Psych 1.0 acerca el HUD al pulsar
 		camHUD.zoom = HUD_SCALE * VIEW_SCALE;
 		camGame.zoom = VIEW_SCALE;
+		rings += itemLife.update(elapsed);
 		if (luigiLogo != null)
 		{
 			luigiLogo.visible = play.cpuControlled;
@@ -314,7 +320,7 @@ class SomariStage extends MarioStage
 		super.goodNoteHit(note);
 		if (note.noteType == 'Ring Note')
 		{
-			rings += cardLife.gain(1); // carta verde: uno más de cada 20
+			rings += cardLife.gain(itemLife.gain(1)); // carta verde: uno más de cada 20
 			FlxG.sound.play(Paths.sound('mario-sing/ringhit'));
 		}
 		if (!note.isSustainNote) popRating(note.rating);

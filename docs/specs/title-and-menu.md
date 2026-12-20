@@ -119,3 +119,4 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 | 18/12/2026 | Fuera la opción Mods. El menú y los logros, al estilo de Hakurei II (maquetas D sin cerezos y B, elegidas entre diez); las visiones, en círculo |
 | 18/12/2026 | La intro y la portada, también al estilo de Hakurei II, con los mismos textos y golpes; el logo viaja entre la portada y el menú. Fuera la noche de Touhou (`NightScene`, `NightText`, sus capas y P052) |
 | 18/12/2026 | Corregido tras su revisión: el título de la intro sale en dos segundos, la visión no se agranda al elegir y las letras repetidas ya no se juntan |
+| 19/12/2026 | Las tres visiones de EXTRAS, del danmaku nuevo (pantalla de elegir, oleadas y Daiyousei) |

@@ -15,13 +15,16 @@ pendientes. Leer solo lo que pida la tarea.
 | Crear o cambiar un mundo concreto | `specs/worlds.md` (+ `OVERWORLD.md`, sección de ese mundo) |
 | La tienda de Gaster, llaves o EXP | `specs/gaster-shop.md` |
 | Las cartas, el inventario, los interruptores o el tutorial del mapa | `specs/cards.md` |
-| El minijuego danmaku o Extras | `specs/danmaku.md` |
+| El danmaku de los castillos o Extras | `specs/danmaku.md` |
+| Los objetos de un solo uso del inventario | `specs/items.md` |
+| El menú previo a una canción, las estrellas de los niveles o cuánta EXP da cada una | `specs/pre-song-menu.md` |
 | La pantalla de códigos | `specs/codes.md` |
 | La intro, la portada, el menú principal o los logros | `specs/title-and-menu.md` |
 | Flujo entre pantallas, opciones, música y bucles | `specs/menus-and-flow.md` |
 | El Freeplay (carrusel de mods, tabla de canciones, portadas, buscador) | `specs/freeplay.md` |
 | Saber qué canciones hay hechas, sus secretos y en qué nodo están | `CANCIONES.md` |
 | Ver la propuesta de qué canción va en qué mundo y nodo, la dificultad 1-10 y el balance de las cartas | `PROPUESTA_MUNDOS.md` (datos: `tools/song_difficulty.py`, `assets/shared/data/freeplay.json`) |
+| Saber cómo se diseñó el W1 nuevo y qué decidió Claude por su cuenta al programarlo | `PLAN_W1.md`, `PLAN_W1_TRABAJO.md` y `DECISIONES_W1.md` |
 | Portar o arreglar una canción | `specs/songs.md` → `SONG_PORTS.md` (sección de la canción) |
 | Saber qué mod hay en cada carpeta de `D:/fnf-mods`, su motor, sus canciones y si su código es público | `MODS_ORIGEN.md` |
 | Portar una canción de la cuarta tanda: orden, dificultad, memoria y decisiones | `PLAN_CUARTA_TANDA.md` |
@@ -41,6 +44,7 @@ docs/
   specs/               una spec por funcionalidad (plantilla: specs/_TEMPLATE.md)
     overworld-map.md   overworld-data.md   overworld-editor.md   worlds.md   world-graph.md
     gaster-shop.md     cards.md            danmaku.md            codes.md
+    items.md           pre-song-menu.md    freeplay.md
     title-and-menu.md  menus-and-flow.md   songs.md              engine-changes.md
   guides/
     testing.md         arranques de depuración, scripts de prueba, reglas de las pruebas

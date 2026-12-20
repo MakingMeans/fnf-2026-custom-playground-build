@@ -45,6 +45,7 @@ class UrsedStage extends BaseStage
 	var deathTimer:FlxTimer;
 	var bopEvery:Int;
 	var gameOver:UrsedGameOver;
+	var itemLife:backend.ItemLife;
 
 	override function create()
 	{
@@ -93,6 +94,16 @@ class UrsedStage extends BaseStage
 
 		play.healthGain = 0;
 		play.healthLoss = 0;
+		// objetos (docs/specs/items.md): medio corazon cada 28 s o cada 110 aciertos; el 1-Up vuelve con corazon y medio
+		itemLife = new backend.ItemLife(28, 110);
+		play.itemHealRate = 0;
+		play.itemRevive = function()
+		{
+			curHealth = 2;
+			invincTime = 2;
+			showHearts();
+			FlxG.sound.play(Paths.sound('$IMG/hurt-grunt-' + FlxG.random.int(0, 2)));
+		};
 		play.showRating = play.showCombo = play.showComboNum = false;
 		play.camZoomingMult = 0; // los botes van en beatHit, cada bopEvery pulsos
 
@@ -271,18 +282,37 @@ class UrsedStage extends BaseStage
 		invincTime = 1;
 
 		curHealth -= 1;
+		showHearts();
+
+		if (curHealth < 0)
+		{
+			if (!play.practiceMode && !play.itemSavesLife()) die();
+		}
+		else FlxG.sound.play(Paths.sound('$IMG/hurt-grunt-' + FlxG.random.int(0, 2)));
+	}
+
+	function showHearts()
+	{
 		for (i in 0...hearts.length)
 		{
 			hearts[i].animation.play('full');
 			if (i == curHealth / 2) hearts[i].animation.play('half', true);
 			if (i > curHealth / 2) hearts[i].animation.play('empty');
 		}
+	}
 
-		if (curHealth < 0)
-		{
-			if (!play.practiceMode) die();
-		}
-		else FlxG.sound.play(Paths.sound('$IMG/hurt-grunt-' + FlxG.random.int(0, 2)));
+	/** Medios corazones que da un objeto. */
+	function healHearts(halves:Int)
+	{
+		if (halves < 1 || dying || curHealth >= 5) return;
+		curHealth = Std.int(Math.min(5, curHealth + halves));
+		showHearts();
+	}
+
+	override function goodNoteHit(note:Note)
+	{
+		super.goodNoteHit(note);
+		if (!note.isSustainNote) healHearts(itemLife.hit(curHealth >= 5));
 	}
 
 	function die()
@@ -308,6 +338,7 @@ class UrsedStage extends BaseStage
 	override function updatePost(elapsed:Float)
 	{
 		invincTime -= elapsed;
+		if (!dying) healHearts(itemLife.update(elapsed, curHealth >= 5));
 		for (icon in [bfIcon, oppIcon])
 		{
 			if (icon == null) continue;

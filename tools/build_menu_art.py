@@ -26,12 +26,11 @@ SIZE = 400
 MARGIN = 24  # alrededor del circulo: con la ondulacion (VisionShader), sin el se cortaria
 
 # vision -> (x, y, diametro): el centro y lo ancho del circulo que se ensena de su captura, <vision>.png
-FIELD = (336, 260, 440)
 VISIONS = {
     'world1': (640, 330, 400), 'world12': (660, 360, 400), 'world4': (618, 380, 400), 'world9': (640, 346, 400), 'world8': (640, 346, 400),  # -overworld <mundo>
     'song1': (500, 420, 560), 'song2': (490, 368, 380), 'song3': (320, 340, 380), 'song4': (800, 280, 400),  # hakurei-ii, thermal-shock, prey, yararara
     'codes': (200, 425, 440),
-    'extras1': FIELD, 'extras2': FIELD, 'extras3': FIELD,  # -danmaku maestro / metronome / crystal, con -dm-bot -dm-god
+    'extras1': (330, 262, 500), 'extras2': (330, 300, 490), 'extras3': (352, 524, 380),  # -danmaku castle1: la jefa, su carta (-dm-attack 1) y Fantasy Seal (-dm-bomb)
     'achievements': (640, 216, 330), 'credits': (640, 380, 480), 'options': (385, 340, 500),
 }
 

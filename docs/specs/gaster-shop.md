@@ -1,6 +1,6 @@
 # Tienda de Gaster, llaves y EXP
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 14/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 19/12/2026
 > Detalle largo: `docs/OVERWORLD.md`, secciones "Puertas con llave y tiendas" y "EXP"
 
 Las canciones dan **llaves** que abren caminos del mapa, y superar niveles da **EXP**, la moneda de las tiendas. La
@@ -8,7 +8,14 @@ tienda es la de Gaster de Friday Night Dustin' (diálogos nuestros, en inglés).
 **W6** y **W8** (`gaster_w3`, `gaster_w5`, `gaster_w6`, `gaster_w8`), que abre superar un nivel (decisión del usuario, 13/12/2026: las de W1 y W2 pasaron a ser
 los palacios amarillo y verde). Los diálogos de `gaster_w1`, `gaster_w2` y `gaster_w4` siguen en
 su carpeta, sin usar. En el mapa la tienda es el vacío de Gaster (`overworld/gb_void`, encima de todo menos de BF).
-Tras hablar, Gaster enseña lo que vende: hoy, la mejora para llevar **dos cartas** a la vez (3000 EXP; `cards.md`).
+Tras hablar, Gaster enseña lo que vende y compra los objetos del inventario:
+
+| Qué | Precio | Dónde |
+|---|---|---|
+| Segunda ranura de cartas (`cards.md`) | 3000, una vez | Todas |
+| 1-Up (`items.md`) | 450, siempre | Todas |
+| Traje de Reimu azul / Marisa morada / Marisa verde / Reimu verde (`danmaku.md`) | 750, una vez | W3 / W5 / W6 / W8 |
+| **Compra**: 1-Up, Sunky's Cereal, Tarnished Oil | Paga 75, 540 y 390 | Todas |
 
 ## Archivos
 
@@ -21,7 +28,7 @@ Tras hablar, Gaster enseña lo que vende: hoy, la mejora para llevar **dos carta
 | `source/states/stages/SuperBad.hx` | Bad Day: `spawnKey` deja la llave dorada en el disparador 14 (62,4 s); clic = `songKeys` |
 | `source/states/PlayState.hx` | `endSong` entrega las llaves de la canción (no con `chartingMode`); `showExpGain` (pantalla de EXP de Dustin') |
 | `assets/shared/data/gaster_shop/<tienda>.json` | Diálogos: `first` (primera visita) y `return` |
-| `assets/shared/data/gaster_shop/items.json` | Lo que vende, igual en todas: `id`, `name`, `text`, `price` y lo que dice Gaster (ofrecer, vendido todo, sin EXP, comprado, irse) |
+| `assets/shared/data/gaster_shop/items.json` | Lo que vende: `id`, `name`, `text`, `price` y, si es solo de una, `shop`; y lo que dice Gaster (ofrecer, sin EXP, sin sitio, comprado, nada que vender, vendido, irse). Lo que paga por cada objeto está en `Items.ALL` |
 | `assets/shared/images/gaster_shop/` | Gaster, fondo, luz, llaves; `sounds/gaster_shop/` (`key_get`, `levelup`...) |
 | `tools/ports/gaster_shop.py` | Copia lo del mod (`dustin`) y escribe el JSON de diálogos (`--dialogues`: solo los diálogos) |
 
@@ -47,12 +54,13 @@ Tras hablar, Gaster enseña lo que vende: hoy, la mejora para llevar **dos carta
   el vacío GB hace `unlock` (parpadea y la estática se junta en un punto) y queda `open`. Sin camino visible hasta ella, sigue blanca.
 - ENTER en la tienda: se entra como a un nivel (mosaico y fundido), la sala se aclara desde negro con su música. Al
   salir: se va Gaster, luego el cuadro, negro, y el mapa se aclara a saltos.
-- Al acabar el diálogo sale el menú: lo que aún no se ha comprado y LEAVE, con un corazón de cursor. Se elige con las teclas del mapa
-  (`ow_*`). Comprar resta la EXP al momento y apunta `gasterItems`; sin EXP suficiente, Gaster lo dice y no pasa nada. Cuando ya no queda
-  nada por vender, solo LEAVE.
+- Al acabar el diálogo sale el menú: lo que aún no se ha comprado, SELL y LEAVE, con un corazón de cursor y el dibujo de lo elegido a la derecha. Se
+  elige con las teclas del mapa (`ow_*`). Comprar resta la EXP al momento; sin EXP suficiente o sin sitio en el inventario, Gaster lo dice y no pasa nada.
+- SELL enseña el inventario, con lo que paga por cada objeto. Vender pide ENTER dos veces: no hay vuelta atrás. Volver (ESC o BACK) deja en el menú de comprar.
+- Caben cinco filas; con más, la lista se desplaza.
 - Gaster habla un wingding por letra a volumen 0,7.
-- **EXP** (14/12/2026, petición del usuario): la primera vez que se supera un nivel desde el mapa se gana la EXP de su canción (500 si no
-  tiene otra puesta en `overworld_songs.json`) y, cada vez que se repite, el 20 %. Con la carta naranja, un 20 % más. Sale la pantalla
+- **EXP** (14/12/2026, petición del usuario): la primera vez que se supera una canción desde el mapa se gana su EXP (sus segundos por el
+  multiplicador de su dificultad: `pre-song-menu.md`) y, cada vez que se repite, el 20 %. Con la carta naranja, un 20 % más. Sale la pantalla
   "+ N EXP" (2,6 s) y luego el mapa. Los interruptores y Freeplay no dan. R no borra la EXP ni la lista de los que ya la dieron.
 - El código LASAGNA de la pantalla de códigos da +500 EXP; CATNIP da la llave `catnip_key`.
 - R dos veces en un mundo quita las llaves que abren algo en él y olvida sus tiendas.
@@ -67,7 +75,7 @@ Tras hablar, Gaster enseña lo que vende: hoy, la mejora para llevar **dos carta
 
 ## Cómo se prueba
 
-`-gaster-shop <tienda> [-forget] [-shop-leave | -shop-menu | -shop-buy]` (con `-xp <n>`, la EXP de la prueba), `-overworld <mundo> -test-key <llave>` (la llave solo en esa
+`-gaster-shop <tienda> [-forget] [-shop-leave | -shop-menu [fila] | -shop-sell [fila]] [-shop-buy [fila]]` (con `-xp <n>` la EXP de la prueba, `-items` el inventario y `-bought` lo ya comprado), `-overworld <mundo> -test-key <llave>` (la llave solo en esa
 ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin sumarla).
 
 ## Historial
@@ -84,3 +92,4 @@ ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin s
 | 13/12/2026 | Tienda de WD (`gaster_wd`) |
 | 13/12/2026 | Números nuevos: las del mapa son `gaster_w3`, `w5` (antes `w9`), `w6` (antes `w4`) y `w8` (antes `wd`); `gaster_w4` es la de antes de W8, sin usar |
 | 14/12/2026 | Vende la segunda ranura de cartas; EXP por canción, y un 20 % al repetir |
+| 19/12/2026 | Vende 1-Up y un traje del danmaku en cada tienda; compra objetos (SELL); dibujo de lo elegido |

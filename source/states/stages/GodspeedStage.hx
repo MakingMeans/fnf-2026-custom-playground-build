@@ -65,6 +65,7 @@ class GodspeedStage extends SonicStage
 	var assist:Bool;
 	var wasBot:Bool;
 	var scoreHidden:Bool;
+	var itemLife:backend.ItemLife;
 
 	// sombreadores
 	var bloom:ErrorHandledRuntimeShader;
@@ -226,6 +227,9 @@ class GodspeedStage extends SonicStage
 		// healthBar.hx
 		play.health = 2;
 		play.healthGain = 0;
+		// objetos (docs/specs/items.md): el cereal, 0,27 % por segundo; el aceite, 1 % cada 24 aciertos
+		play.itemHealRate = 0.0054;
+		itemLife = new backend.ItemLife(1, 24);
 		play.healthLoss = 0.7 * (Cards.on('red') ? Cards.HEALTH_LOSS : 1);
 		var down:Bool = ClientPrefs.data.downScroll;
 		healthColor = hudPart(new FlxSprite(320, down ? 80 : FlxG.height - 80).makeGraphic(660, 20, FlxColor.WHITE));
@@ -340,6 +344,12 @@ class GodspeedStage extends SonicStage
 		var uv = char.frame.uv;
 		s.setFloatArray('uFrameBounds', [uv.x, uv.y, uv.width, uv.height]);
 		s.setFloat('angOffset', char.frame.angle * Math.PI / 180);
+	}
+
+	override function goodNoteHit(note:Note)
+	{
+		super.goodNoteHit(note);
+		if (!note.isSustainNote && itemLife.hit() > 0) play.health = Math.min(2, play.health + 0.02);
 	}
 
 	override function updatePost(elapsed:Float)

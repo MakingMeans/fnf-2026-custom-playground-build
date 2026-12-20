@@ -167,6 +167,7 @@ class HakureiStage extends CodenameStage
 	var invulnTimer:Float;
 	/** Las cartas con las estrellas: la azul para las balas (danmaku_NOTE) y la cafe para la que dejaria sin ninguna. */
 	var cardLife:backend.CardLife;
+	var itemLife:backend.ItemLife;
 	var camOffsetTarget:FlxPoint;
 	var camOffset:FlxPoint;
 
@@ -282,6 +283,15 @@ class HakureiStage extends CodenameStage
 		play.pauseMenuFactory = function() return new HakureiPauseSubState();
 		play.pressMissDamage = 0; // los fallos los cobra esta clase (noteMissPress)
 		play.health = START_STARS * 2 / HakureiHUD.MAX_STARS; // 2 de vida = 10 estrellas
+		// objetos (docs/specs/items.md): una estrella cada 69 s o cada 535 aciertos, sin tocar las notas de poder; el 1-Up vuelve con 5
+		itemLife = new backend.ItemLife(69, 535);
+		play.healthGain /= 1 + backend.Items.OIL_GAIN * backend.Items.count(backend.Items.OIL);
+		play.itemHealRate = 0;
+		play.itemRevive = function()
+		{
+			play.health = 1;
+			invulnTimer = INVULN_TIME;
+		};
 		setupNotes();
 
 		// en camGame, delante de los personajes (en el orden del mod)
@@ -1085,6 +1095,7 @@ class HakureiStage extends CodenameStage
 			clearBullets();
 		}
 		if (invulnTimer > 0) invulnTimer -= elapsed;
+		healStars(itemLife.update(elapsed, play.health >= 2));
 
 		var shader:ErrorHandledRuntimeShader = phase == 1 ? phase1Shader : phase2Shader;
 		if (shader != null) shader.setFloat('iTime', shaderTime);
@@ -1162,10 +1173,17 @@ class HakureiStage extends CodenameStage
 		}
 	}
 
+	/** Las estrellas que da un objeto. */
+	function healStars(stars:Int)
+	{
+		if (stars > 0 && !play.isDead && play.health > 0.0001) play.health = Math.min(2, play.health + stars * 2 / HakureiHUD.MAX_STARS);
+	}
+
 	override function goodNoteHit(note:Note)
 	{
 		super.goodNoteHit(note);
 		nudgeCamera(note.noteData);
+		if (!note.isSustainNote) healStars(itemLife.hit(play.health >= 2));
 		switch (note.extraData.get('hakurei'))
 		{
 			case 'danmaku':

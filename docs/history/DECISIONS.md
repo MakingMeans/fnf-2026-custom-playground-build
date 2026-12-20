@@ -25,6 +25,10 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Decisión | Desde |
 |---|---|
 | Parado, BF camina en el sitio | 10/11/2026 |
+| Estrellas por nodo, menú previo con normal y remix, objetos de un uso al estilo de Undertale y EXP según la dificultad (`docs/PLAN_W1.md`); el Freeplay no cambia | 19/12/2026 |
+| Se planea mundo a mundo, empezando por W1, con las canciones y dificultades que dio él | 19/12/2026 |
+| Bad Day: superarla abre W2 y sus tres estrellas, High School Conflict | 19/12/2026 |
+| Los objetos de los nodos son únicos (se venden caros) y se puede tirar uno en uso, preguntando antes | 19/12/2026 |
 | Salidas `exit` = al pisar (fuera de cámara); `warp` = con ENTER | 12/11/2026 |
 | ~~El warp de cada mundo lo abre su castillo; el mundo central solo lleva a mundos con el castillo derrumbado~~ (sustituida el 07/12/2026) | 12/11/2026 |
 | Mundos renumerados W0-W10 (W0 hub con 10 tuberías, W1 pasto, W2 desierto, W3 subterráneo, W4 el bosque actual, W5-W7 copias exactas del bosque, las estrellas y el castillo de MM, W8 lava, W9 fortaleza, W10 sin definir); se hacen uno a uno de W0 a W9 | 07/12/2026 |
@@ -192,6 +196,15 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Objetos de ToD con pequeños y grandes; el 4/4 de poder tiene que poder alcanzarse en cada nivel | 06/12/2026 |
 | Hitbox de BF como la de ToD, en dibujo y en funcionamiento (radio 1 contra el radio de cada bala), en vez del choque por píxeles; y con deathbomb | 06/12/2026 |
 | En el danmaku vuelven el BF del mapa trepando y sus micrófonos de siempre (ni el BF de estilo ToD ni las propuestas B/C/D); la hitbox de ToD se queda, centrada exactamente en BF | 06/12/2026 |
+| El danmaku vuelve a los castillos, con las jugables, los enemigos, los jefes y los patrones de `touhou-tales` (Nyux, MIT), no los nuestros. **Cambia lo del 05 y 06/12** (diseño propio, sin personajes ni patrones de Touhou). Se empieza por el castillo de W1 | 19/12/2026 |
+| Ya no se juega con BF: se elige entre Reimu y Marisa al entrar, cada una con su movimiento, sus disparos por nivel de poder y su bomba | 19/12/2026 |
+| Skins de Reimu y de Marisa, que se compran en la tienda de Gaster | 19/12/2026 |
+| Daiyousei, jefa del castillo de W1. El danmaku hay que ganarlo: ya no se salta a la tercera derrota | 19/12/2026 |
+| Los ocho jefes de danmaku propios salen del juego; en EXTRAS van los niveles nuevos, empezando por Castle 1 | 19/12/2026 |
+| Tarnished Oil a +35 %. Comprar: 1-Up 450 y skins 750; vender: 1-Up 75, Sunky's Cereal 540 y Tarnished Oil 390. La tienda de Gaster, entera ya | 19/12/2026 |
+| Con el nuevo W1, su partida empieza de cero, con un `.bat` para guardar la actual y cargarla cuando quiera | 19/12/2026 |
+| Las canciones de W1 se abren en Freeplay al llegar a su nodo, y los remixes al superar la normal | 19/12/2026 |
+| Los fondos del danmaku, los de `touhou-tales` con el color del mundo, en tonos no claros | 19/12/2026 |
 | Códigos con botón en el menú principal; efectos nuestros en un JSON | 05/12/2026 |
 | Intro, menú principal y logros propios, no los de Psych. La pantalla de opciones se queda igual, con su propia música de Touhou | 14/12/2026 |
 | De las cuatro maquetas, la de Touhou, sin BF, GF, altavoces ni notas pixel | 14/12/2026 |

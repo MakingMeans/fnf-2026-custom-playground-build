@@ -1,0 +1,166 @@
+{
+  "S3_FAIRY_AIMED_GREEN_E": {
+    "type": "volley",
+    "bullet": "arrowhead",
+    "color": "green",
+    "count": 6,
+    "speed": 100,
+    "deltaSpeed": 20,
+    "speedProfile": [
+      { "speed": 100, "duration": 0.5 },
+      { "speed": 250, "duration": 0.6 }
+    ],
+    "delay": 0.2,
+    "cooldown": 0.5,
+    "maxShots": 2,
+    "difficulties": [
+      "EASY"
+    ]
+  },
+  "S3_FAIRY_AIMED_GREEN_N": {
+    "type": "volley-spread",
+    "bullet": "arrowhead",
+    "color": "green",
+    "count": 3,
+    "speed": 100,
+    "streams": 8,
+    "deltaSpeed": 20,
+    "spread": 0.05,
+    "speedProfile": [
+      { "speed": 100, "duration": 0.5 },
+      { "speed": 250, "duration": 0.6 }
+    ],
+    "delay": 0.2,
+    "cooldown": 0.5,
+    "maxShots": 2,
+    "difficulties": [
+      "NORMAL"
+    ]
+  },
+  "S3_FAIRY_AIMED_GREEN_H": {
+    "type": "volley-spread",
+    "bullet": "arrowhead",
+    "color": "green",
+    "count": 3,
+    "speed": 100,
+    "streams": 9,
+    "deltaSpeed": 20,
+    "spread": 0.08,
+    "speedProfile": [
+      { "speed": 100, "duration": 0.5 },
+      { "speed": 250, "duration": 0.6 }
+    ],
+    "delay": 0.2,
+    "cooldown": 0.5,
+    "maxShots": 2,
+    "difficulties": [
+      "HARD"
+    ]
+  },
+  "S3_FAIRY_AIMED_GREEN_L": {
+    "type": "volley-spread",
+    "bullet": "arrowhead",
+    "color": "green",
+    "count": 3,
+    "speed": 100,
+    "streams": 11,
+    "deltaSpeed": 20,
+    "spread": 0.1,
+    "speedProfile": [
+      { "speed": 100, "duration": 0.5 },
+      { "speed": 250, "duration": 0.6 }
+    ],
+    "delay": 0.2,
+    "cooldown": 0.5,
+    "maxShots": 2,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "S3_CIRCLE_BALL_GREEN_EN": {
+    "type": "circle-fan",
+    "bullet": "arrowhead",
+    "color": "green",
+    "count": 10,
+    "streams": 3,
+    "speed": 80,
+    "spread": 0.2,
+    "delay": 2,
+    "maxShots": 1,
+    "difficulties": [
+      "EASY",
+      "NORMAL"
+    ]
+  },
+  "S3_CIRCLE_BALL_GREEN_H": {
+    "type": "circle-fan",
+    "bullet": "arrowhead",
+    "color": "green",
+    "count": 12,
+    "streams": 3,
+    "speed": 80,
+    "spread": 0.2,
+    "delay": 2,
+    "maxShots": 1,
+    "difficulties": [
+      "HARD"
+    ]
+  },
+  "S3_CIRCLE_BALL_GREEN_L": {
+    "type": "circle-fan",
+    "bullet": "arrowhead",
+    "color": "green",
+    "count": 14,
+    "streams": 3,
+    "speed": 80,
+    "spread": 0.2,
+    "delay": 2,
+    "maxShots": 1,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "S3_CIRCLE_BALL_PURPLE_EN": {
+    "type": "circle-fan",
+    "bullet": "arrowhead",
+    "color": "purple",
+    "count": 10,
+    "streams": 3,
+    "speed": 60,
+    "spread": 0.2,
+    "delay": 2,
+    "maxShots": 1,
+    "difficulties": [
+      "EASY",
+      "NORMAL"
+    ]
+  },
+  "S3_CIRCLE_BALL_PURPLE_H": {
+    "type": "circle-fan",
+    "bullet": "arrowhead",
+    "color": "purple",
+    "count": 12,
+    "streams": 3,
+    "speed": 60,
+    "spread": 0.2,
+    "delay": 2,
+    "maxShots": 1,
+    "difficulties": [
+      "HARD"
+    ]
+  },
+  "S3_CIRCLE_BALL_PURPLE_L": {
+    "type": "circle-fan",
+    "bullet": "arrowhead",
+    "color": "purple",
+    "count": 14,
+    "streams": 3,
+    "speed": 60,
+    "spread": 0.2,
+    "delay": 2,
+    "maxShots": 1,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  }
+}

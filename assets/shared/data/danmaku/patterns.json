@@ -1,0 +1,18 @@
+{
+	"DAIYOUSEI_CIRCLE_AIMED_1": {"type": "circle", "bullet": "orb", "color": "yellow", "count": 8, "speed": 12, "startAngle": 0, "rotStep": 0.392699, "delay": 2.8, "cooldown": 7, "initSpeed": 40, "accelTime": 1.6, "morphDelay": 2.2, "morphDeactivate": true, "morphConfig": {"type": "aimed", "bullet": "orb", "color": "yellow", "speed": 150, "initSpeed": 12, "accelTime": 2.1}},
+	"DAIYOUSEI_CIRCLE_ARROWHEAD": {"type": "circle", "bullet": "arrowhead", "color": "green", "count": 12, "speed": 50, "initSpeed": 120, "accelTime": 2, "startAngle": 0, "delay": 0.8, "cooldown": 0.2},
+	"DAIYOUSEI_GREEN_HELIX_1": {"type": "helix", "bullet": "arrowhead", "color": "green", "count": 1, "speed": 100, "sweepAngle": 18.849556, "startAngle": 0, "delay": 1.1, "cooldown": 0.015, "maxShots": 90},
+	"DAIYOUSEI_GREEN_HELIX_2": {"type": "helix", "bullet": "arrowhead", "color": "green", "count": 1, "speed": 110, "sweepAngle": 18.849556, "startAngle": 0, "delay": 1.2, "cooldown": 0.013, "maxShots": 90},
+	"DAIYOUSEI_JELLYBEAN_HELIX_N": {"type": "helix", "bullet": "jellybean", "color": "green", "count": 3, "speed": 110, "sweepAngle": 28.274334, "delay": 3.9, "cooldown": 0.08, "maxShots": 50},
+	"DAIYOUSEI_SUNFLOWER_BOUNCE_EN": {"type": "circle", "bullet": "sunflower_bounce", "count": 10, "speed": 55, "startAngle": 1.570796, "rotStep": 0.523599, "delay": 0.5, "cooldown": 7, "maxShots": 1},
+	"DAIYOUSEI_SUNFLOWER_CIRCLE": {"type": "circle", "bullet": "sunflower", "count": 10, "speed": 70, "startAngle": 0, "rotStep": 1.570796, "delay": 3.8, "cooldown": 0.45, "maxShots": 3, "ringAngleStep": 0.448799},
+	"DAIYOUSEI_YELLOW_HELIX_1": {"type": "helix", "bullet": "arrowhead", "color": "yellow", "count": 1, "speed": 100, "sweepAngle": -18.849556, "startAngle": 0, "delay": 2.2, "cooldown": 0.015, "maxShots": 90},
+	"DAIYOUSEI_YELLOW_HELIX_2": {"type": "helix", "bullet": "arrowhead", "color": "yellow", "count": 1, "speed": 110, "sweepAngle": -18.849556, "startAngle": 0, "delay": 2.3, "cooldown": 0.013, "maxShots": 90},
+	"S1_MOTH_ORB_EASY": {"type": "circle", "bullet": "jellybean", "color": "orange", "count": 12, "speed": 70, "delay": 3.5, "cooldown": 0.5, "maxShots": 1},
+	"S2_FAIRY_AIMED_CYAN_NORMAL": {"type": "spread", "bullet": "arrowhead", "color": "cyan", "count": 3, "spread": 0.7, "speed": 90, "delay": 1, "cooldown": 1, "maxShots": 1},
+	"S3_BUBBLEFAIRY_EN": {"type": "burst", "bullet": "bubble-big", "count": 3, "burstInterval": 0.13, "spread": 0.3, "speed": 70, "delay": 0.7, "cooldown": 1},
+	"S3_CIRCLE_BALL_GREEN_EN": {"type": "circle-fan", "bullet": "arrowhead", "color": "green", "count": 10, "streams": 3, "speed": 80, "spread": 0.2, "delay": 2, "maxShots": 1},
+	"S3_CIRCLE_BALL_PURPLE_EN": {"type": "circle-fan", "bullet": "arrowhead", "color": "purple", "count": 10, "streams": 3, "speed": 60, "spread": 0.2, "delay": 2, "maxShots": 1},
+	"S3_FAIRY_AIMED_GREEN_E": {"type": "volley", "bullet": "arrowhead", "color": "green", "count": 6, "speed": 100, "deltaSpeed": 20, "speedProfile": [{"speed": 100, "duration": 0.5}, {"speed": 250, "duration": 0.6}], "delay": 0.2, "cooldown": 0.5, "maxShots": 2},
+	"S3_MANDRAGORA_N": {"type": "circle", "bullet": "jellybean", "color": "gray", "count": 20, "speed": 220, "initSpeed": 80, "accelTime": 1, "delay": 2.3, "maxShots": 1, "cooldown": 0.4}
+}

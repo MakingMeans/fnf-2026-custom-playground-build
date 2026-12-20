@@ -7,13 +7,13 @@ import flixel.text.FlxText.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 
 /**
- * Menu de Extras (boton EXTRAS del menu principal): los minijuegos danmaku de los castillos, para jugarlos cuando se
- * quiera. Un jefe sale en la lista en cuanto se ha visto en su castillo; los demas, como "???".
- * Mismo marco que el minijuego: a la izquierda el jefe elegido sobre su fondo, a la derecha la lista.
+ * Menu de Extras (boton EXTRAS del menu principal): los niveles danmaku de los castillos (DanmakuData.LIST), para jugarlos cuando se
+ * quiera. Un nivel sale en la lista en cuanto se ha entrado en su castillo; los demas, como "???". Al elegirlo se pasa por la pantalla
+ * de Reimu y Marisa (DanmakuSelectState). Mismo marco que el minijuego: a la izquierda el jefe sobre su fondo, a la derecha la lista.
  */
 class ExtrasState extends MusicBeatState
 {
-	/** Depuracion (Main -extras-all): todos los jefes disponibles aunque no se hayan visto. */
+	/** Depuracion (Main -extras-all): todos los niveles disponibles aunque no se hayan visto. */
 	public static var showAll:Bool = false;
 
 	var selected:Int = 0;
@@ -24,6 +24,7 @@ class ExtrasState extends MusicBeatState
 	var nameText:FlxText;
 	var infoText:FlxText;
 	var musicText:FlxText;
+	var frame:FlxSprite;
 	var lastField:String = null;
 	var leaving:Bool = false;
 
@@ -39,17 +40,13 @@ class ExtrasState extends MusicBeatState
 		persistentUpdate = true;
 		MainMenuState.ensureMenuMusic(true);
 
-		// el fondo del jefe elegido se repite en vertical; el marco va encima y solo deja verlo por el hueco del campo
+		// el fondo del nivel elegido se repite en vertical; el marco va encima y solo deja verlo por el hueco del campo
 		fieldBg = new FlxBackdrop(null, FlxAxes.Y);
 		fieldBg.antialiasing = false;
 		fieldBg.velocity.y = 40; // a x2: 20 px/s del campo, como en el minijuego
 		add(fieldBg);
-		var shade:FlxSprite = new FlxSprite(16, 8).makeGraphic(640, 704, 0x40000000);
-		add(shade);
-		var frame:FlxSprite = new FlxSprite().loadGraphic(Paths.image('danmaku/frame'));
+		frame = new FlxSprite();
 		frame.antialiasing = false;
-		frame.setGraphicSize(FlxG.width, FlxG.height);
-		frame.updateHitbox();
 		add(frame);
 
 		preview = new FlxSprite();
@@ -100,7 +97,7 @@ class ExtrasState extends MusicBeatState
 			var mark:String = i == selected ? '> ' : '  ';
 			if (available(id) && data != null)
 			{
-				rows[i].text = mark + castle.toUpperCase() + '  ' + DanmakuData.str(data, 'name', id);
+				rows[i].text = mark + castle.toUpperCase() + '  ' + DanmakuData.str(data, 'place', id);
 				var hi:Float = DanmakuData.hiScore(id);
 				subRows[i].text = (DanmakuData.isCleared(id) ? 'CLEARED' : 'NOT CLEARED') + (hi > 0 ? '   HI ' + Std.string(Std.int(hi)) : '');
 			}
@@ -115,19 +112,21 @@ class ExtrasState extends MusicBeatState
 		var id:String = DanmakuData.LIST[selected];
 		var data:Dynamic = DanmakuData.load(id);
 		var open:Bool = available(id) && data != null;
-		var field:String = DanmakuData.str(data, 'field', 'bowser');
-		if (field != lastField)
+		if (id != lastField)
 		{
-			lastField = field;
-			fieldBg.loadGraphic(Paths.image('danmaku/fields/$field'));
+			lastField = id;
+			frame.loadGraphic(Paths.image('danmaku/frames/$id'));
+			frame.setGraphicSize(FlxG.width, FlxG.height);
+			frame.updateHitbox();
+			fieldBg.loadGraphic(Paths.image('danmaku/fields/$id'));
 			fieldBg.scale.set(2, 2);
 			fieldBg.updateHitbox();
 			fieldBg.x = 16;
 		}
 		preview.animation.destroyAnimations();
-		preview.animation.addByPrefix('idle', 'boss_$id', 6, true);
+		preview.animation.addByPrefix('idle', 'boss_' + DanmakuData.str(data, 'boss', id) + '_', 8, true);
 		preview.animation.play('idle');
-		preview.scale.set(5, 5); // los jefes miden 40x40 (estilo ToD)
+		preview.scale.set(7, 7); // los jefes de ToD miden 32x32
 		preview.updateHitbox();
 		preview.setPosition(336 - preview.width / 2, 260 - preview.height / 2);
 		preview.color = open ? FlxColor.WHITE : FlxColor.BLACK;
@@ -163,8 +162,7 @@ class ExtrasState extends MusicBeatState
 			}
 			leaving = true;
 			FlxG.sound.play(Paths.sound('confirmMenu'));
-			if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(0.6, 0);
-			new FlxTimer().start(0.6, function(_) MusicBeatState.switchState(new DanmakuState(id, false)));
+			MusicBeatState.switchState(new DanmakuSelectState(id, false));
 		}
 	}
 }

@@ -1372,7 +1372,7 @@ class FatalityStage extends SonicStage
 	function corruptionOverflow()
 	{
 		warningTime = -1;
-		if (play.practiceMode || play.cardSavesLife())
+		if (play.practiceMode || play.cardSavesLife() || play.itemSavesLife())
 		{
 			clearPopups();
 			return;

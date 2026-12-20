@@ -38,3 +38,6 @@ Thumbs.db
 ### Contexto local para Claude Code (no se sube)
 CLAUDE.md
 CLAUDE.local.md
+
+### Copias de la partida (partida-guardar.bat)
+partidas/guardadas/

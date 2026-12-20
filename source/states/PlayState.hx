@@ -2,6 +2,7 @@ package states;
 
 import backend.Cards;
 import backend.Highscore;
+import backend.Items;
 import backend.StageData;
 import backend.WeekData;
 import backend.Song;
@@ -310,6 +311,9 @@ class PlayState extends MusicBeatState
 		Cards.startSong(states.OverworldState.fromOverworld);
 		if (Cards.on('green')) healthGain *= Cards.HEALTH_GAIN;
 		if (Cards.on('red')) healthLoss *= Cards.HEALTH_LOSS;
+		// y los objetos en uso (docs/specs/items.md): el aceite hace que cada nota cure mas
+		Items.startSong(states.OverworldState.fromOverworld);
+		healthGain *= 1 + Items.OIL_GAIN * Items.count(Items.OIL);
 
 		// var gameCam:FlxCamera = FlxG.camera;
 		camGame = initPsychCamera();
@@ -644,7 +648,7 @@ class PlayState extends MusicBeatState
 		noteGroup.cameras = [camHUD];
 		comboGroup.cameras = [camHUD];
 
-		if (Cards.active.length > 0)
+		if (Cards.active.length > 0 || Items.active.length > 0)
 		{
 			cardHud = new objects.CardHud();
 			cardHud.cameras = [camOther];
@@ -1769,6 +1773,46 @@ class PlayState extends MusicBeatState
 		return true;
 	}
 
+	// ------------------------------------------------------------------ objetos del inventario (docs/specs/items.md)
+	/** Segundos sin poder perder vida despues de que salve un 1-Up. */
+	static inline final ITEM_SHIELD:Float = 2;
+	var itemShield:Float = 0;
+	/** Se ha pulsado RESET: es rendirse, y el 1-Up no actua. */
+	var gaveUp:Bool = false;
+
+	/** Lo que cura por segundo cada Sunky's Cereal en `health` (0 a 2). Un escenario con vida propia lo cambia o lo quita. */
+	public var itemHealRate:Float = Items.CEREAL_HEAL;
+	/** Como queda la vida al salvar un 1-Up, si no es la mitad de la barra: sus corazones, anillos... */
+	public var itemRevive:Void->Void = null;
+
+	/** Si los objetos que curan con el tiempo estan curando: la cancion suena y BF sigue vivo. */
+	public function itemsWorking():Bool
+		return !startingSong && !endingSong && !paused && !isDead && !inCutscene && health > 0;
+
+	function updateItems(elapsed:Float)
+	{
+		if (itemShield > 0) itemShield -= elapsed;
+		var cereals:Int = Items.count(Items.CEREAL);
+		if (cereals > 0 && itemHealRate > 0 && itemsWorking() && health < 2) health = Math.min(2, health + itemHealRate * cereals * elapsed);
+	}
+
+	/**
+	 * BF va a perder: con un 1-Up en uso se queda con media vida y unos segundos sin poder perderla. Devuelve true si ha
+	 * salvado. Lo llama doDeathCheck; un escenario que empieza su propia muerte antes de poner `health` a 0 lo llama el. La carta
+	 * cafe actua antes (cardSavesLife), y entonces el 1-Up se guarda.
+	 */
+	public function itemSavesLife():Bool
+	{
+		if (gaveUp || practiceMode || isDead || endingSong || !Items.spendLife()) return false;
+		health = 1;
+		if (itemRevive != null) itemRevive();
+		itemShield = ITEM_SHIELD;
+		FlxG.sound.play(Paths.sound('touhou/extend'));
+		if (ClientPrefs.data.flashing) camOther.flash(0x8060E878, 0.5);
+		if (cardHud != null) cardHud.useItem(Items.ONE_UP);
+		return true;
+	}
+
 	/** Carta morada: como estan las flechas antes de que corra un script, para dejarlas igual despues (releaseStrums). */
 	function holdStrums():Array<Array<Dynamic>>
 	{
@@ -1792,9 +1836,22 @@ class PlayState extends MusicBeatState
 		}
 	}
 
+	#if debug
+	/** `-win <s>`: una cancion abierta desde el mapa se gana sola en ese segundo, sin fallos (para ver la vuelta al mapa). */
+	static var testWinAt:Float = -1;
+	#end
 	override public function update(elapsed:Float)
 	{
 		if (secretHints.length > 0 && !startingSong && !endingSong) updateSecretHints();
+		if (Items.active.length > 0) updateItems(elapsed);
+		#if debug
+		if (testWinAt < 0) testWinAt = Sys.args().indexOf('-win') < 0 || !Sys.args().contains('-mute') ? Math.POSITIVE_INFINITY : Std.parseFloat(Sys.args()[Sys.args().indexOf('-win') + 1]);
+		if (states.OverworldState.fromOverworld && !startingSong && !endingSong && Conductor.songPosition > testWinAt * 1000)
+		{
+			KillNotes();
+			finishSong(true);
+		}
+		#end
 		if(!inCutscene && !paused && !freezeCamera) {
 			FlxG.camera.followLerp = 0.04 * cameraSpeed * playbackRate;
 			var idleAnim:Bool = (boyfriend.getAnimationName().startsWith('idle') || boyfriend.getAnimationName().startsWith('danceLeft') || boyfriend.getAnimationName().startsWith('danceRight'));
@@ -1894,6 +1951,7 @@ class PlayState extends MusicBeatState
 		// RESET = Quick Game Over Screen
 		if (!ClientPrefs.data.noReset && controls.RESET && canReset && !inCutscene && startedCountdown && !endingSong)
 		{
+			gaveUp = true;
 			health = 0;
 			trace("RESET = True");
 		}
@@ -2022,6 +2080,7 @@ class PlayState extends MusicBeatState
 	{
 		value = FlxMath.roundDecimal(value, 5); //Fix Float imprecision
 		// mas de una barra entera de golpe (el laser de Chaos): un ataque mortal, que la carta cafe puede parar
+		if (itemShield > 0 && value < health && !gaveUp) return health; // recien salvado por un 1-Up
 		if (value <= 0 && health - value > 2 && cardSavesLife()) return health;
 		if(!iconsAnimations || healthBar == null || !healthBar.enabled || healthBar.valueFunction == null)
 		{
@@ -2133,6 +2192,8 @@ class PlayState extends MusicBeatState
 	function doDeathCheck(?skipHealthCheck:Bool = false) {
 		if (((skipHealthCheck && instakillOnMiss) || health <= 0) && !practiceMode && !isDead && gameOverTimer == null)
 		{
+			if (skipHealthCheck && itemShield > 0) return false;
+			if (itemSavesLife()) return false;
 			var ret:Dynamic = callOnScripts('onGameOver', null, true);
 			if(ret != LuaUtils.Function_Stop)
 			{
@@ -2594,6 +2655,7 @@ class PlayState extends MusicBeatState
 			var percent:Float = ratingPercent;
 			if(Math.isNaN(percent)) percent = 0;
 			Highscore.saveScore(Song.loadedSongName, songScore, storyDifficulty, percent);
+			if (!practiceMode && !cpuControlled) Highscore.saveMisses(Song.loadedSongName, songMisses, storyDifficulty);
 			#end
 			playbackRate = 1;
 

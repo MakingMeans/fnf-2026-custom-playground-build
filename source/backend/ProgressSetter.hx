@@ -72,6 +72,40 @@ class ProgressSetter
 	}
 	#end
 
+	#if sys
+	/** Lo que es del modo historia en la partida. Lo demas (records, logros, codigos, opciones, la intro) no se toca. */
+	static final STORY_FIELDS:Array<String> = [
+		'overworldProgress', 'overworldVisited', 'overworldPosition', 'overworldXP', 'overworldXPGiven', 'overworldKeys', 'overworldTutorial',
+		'cards', 'cardsEquipped', 'items', 'itemsGiven', 'gasterItems', 'gasterShops', 'danmakuDone', 'danmakuCleared', 'danmakuSeen',
+		'danmakuHiScore', 'danmakuPlayer'
+	];
+
+	/** Quita de `data` (la partida o una copia) lo del modo historia. Devuelve los campos que tenia. */
+	public static function wipeStory(data:Dynamic):Array<String>
+	{
+		var gone:Array<String> = [for (field in STORY_FIELDS) if (Reflect.field(data, field) != null) field];
+		for (field in gone) Reflect.deleteField(data, field);
+		data.overworldNumbering = 2;
+		return gone;
+	}
+
+	/** `-newgame` (partida-nueva.bat): el modo historia, de cero. La copia de antes la hace el .bat. Escribe RESULT_FILE. */
+	public static function newGame():Bool
+	{
+		var data:Dynamic = FlxG.save.data;
+		var report:Array<String> = ['Borrado de la partida:'];
+		for (field in wipeStory(data)) report.push('  $field');
+		FlxG.save.flush();
+		var kept:Array<String> = Reflect.fields(data);
+		kept.sort(Reflect.compare);
+		report.push('');
+		report.push('Se queda igual: ${kept.join(', ')}');
+		if (Main.isTestRun()) report.push('(prueba con -mute: la partida real NO se ha escrito)');
+		File.saveContent(RESULT_FILE, report.join('\n') + '\n');
+		return true;
+	}
+	#end
+
 	// ------------------------------------------------------------------ el archivo
 
 	/** Lee `mundos = 1, 2`, `interruptores = 1-3`, `empezar_en = 5`. Los `#` empiezan un comentario. Errores en `errors`. */
@@ -177,6 +211,8 @@ class ProgressSetter
 				{
 					OverworldData.setCompleted(name, node.id, true, false);
 					if (OverworldData.hasSecret(file, node)) OverworldData.setCompleted(name, node.id + OverworldData.SECRET, true, false);
+					for (star in OverworldData.stars(node)) // y todas sus estrellas (su objeto lo da el mapa al pisar el nodo)
+						if (star.type != 'normal') OverworldData.setCompleted(name, node.id + OverworldData.STAR + star.type, true, false);
 				}
 				// una puerta o un nodo con llave se abre si se tiene su llave (las llaves no se tocan)
 				if (node.key != null && node.key.length > 0 && OverworldData.hasKey(node.key))
@@ -270,7 +306,7 @@ class ProgressSetter
 		report.push('');
 		report.push('Cartas: ${cards.length > 0 ? cards.join(', ') : '(ninguna)'}');
 		report.push('BF empieza: $startText');
-		report.push('Sin tocar: EXP, llaves, tienda de Gaster, tutorial, records, codigos y el minijuego.');
+		report.push('Sin tocar: EXP, llaves, objetos, tienda de Gaster, tutorial, records, codigos y el danmaku.');
 		#if sys
 		if (Main.isTestRun()) report.push('(prueba con -mute: la partida real NO se ha escrito)');
 		#end

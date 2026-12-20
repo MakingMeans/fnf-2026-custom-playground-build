@@ -12,7 +12,7 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 
 | Archivo | Qué se cambió | Ganchos / flags públicos |
 |---|---|---|
-| `states/PlayState.hx` | Stages vanilla → stages portadas; sin cuenta atrás (rótulo SongCard); fin de canción → overworld; EXP; llaves; scripts de la carpeta del chart; efectos de las cartas (`cards.md`) | `secretHint()`, `drainHealth()`, `cardSavesLife()`, `songCard`, `pauseMenuFactory`, `storyDifficulty = 0`; usa `OverworldState.songSecret/songKeys/fromOverworld` |
+| `states/PlayState.hx` | Stages vanilla → stages portadas; sin cuenta atrás (rótulo SongCard); fin de canción → overworld; EXP; llaves; scripts de la carpeta del chart; efectos de las cartas (`cards.md`) y de los objetos (`items.md`) | `secretHint()`, `drainHealth()`, `cardSavesLife()`, `itemSavesLife()`, `updateItems()`, `songCard`, `pauseMenuFactory`, `storyDifficulty = 0`; usa `OverworldState.songSecret/songKeys/fromOverworld` |
 | `substates/GameOverSubstate.hx` | Game over propio por escenario, sonidos `''` = ninguno, BACK vuelve al mapa | `static custom:GameOverCustom`, `exitToMenu()`, `startDeathLoop()`, `isEnding` (lectura pública) |
 | `substates/PauseSubState.hx` | "Options" y "Exit to menu" extraídos a estáticos; salir vuelve al mapa | `static openOptions()`, `static exitToMenu()` |
 | `states/TitleState.hx` | Reescrito: intro y portada propias (`title-and-menu.md`). Fuera los easter eggs de Psych y `gfDanceTitle.json` | `static initialized`, `closedState`, `startAt` |
@@ -221,7 +221,10 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | Carpeta | Archivos | Para qué |
 |---|---|---|
 | `backend/` | `OverworldData`, `OverworldTerrain` | Datos, progreso y validación del overworld; terreno por color de los tiles (carreteras) |
-| `backend/` | `DanmakuData`, `MusicLoops` | Jefes y partida del minijuego danmaku; puntos de bucle de la música |
+| `backend/` | `DanmakuData`, `MusicLoops` | Niveles, trajes y partida del danmaku; puntos de bucle de la música |
+| `backend/` | `Items`, `ItemLife` | Objetos del inventario, y lo que curan en las canciones con vida propia: `docs/specs/items.md` |
+| `substates/` | `PreSongSubState`, `ItemGetSubState` | Menú previo con las estrellas, y el cuadro de un objeto conseguido: `docs/specs/pre-song-menu.md`, `items.md` |
+| `objects/danmaku/` | `DmSprite`, `DmPattern`, `DmBullet`, `DmEnemy`, `DmPlayer` | El motor del danmaku: `docs/specs/danmaku.md` |
 | `backend/` | `CardLife` | Las cartas en las canciones con vida propia en enteros (anillos, estrellas, corazones): `docs/specs/cards.md` |
 | `objects/` | `SongCard` | Rótulo de la canción en lugar de la cuenta atrás |
 | `objects/` | `PerspectiveSkewSprite` | Suelo, techo o pared en perspectiva, con un scroll en cada borde (de FPS Plus; Launch Sequence) |
@@ -230,7 +233,7 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `shaders/` | `RippleShader`, `TVStaticShader`, `VCRBorderShader` | Shaders de Mario's Madness (Bad Day, pausa, Golden Land) |
 | `states/` | `OverworldState`, `editors/OverworldEditorState`, `OverworldPlaytest` | Mapa, su editor y su prueba automática (debug) |
 | `states/` | `QuickSongState`, `SongTester` | `-song <c>` directo; prueba automática de canciones (debug) |
-| `states/` | `CodesState`, `GasterShopState`, `DanmakuState`, `ExtrasState` | Códigos de Gorefield, tienda de Gaster, minijuego danmaku y su menú |
+| `states/` | `CodesState`, `GasterShopState`, `DanmakuSelectState`, `DanmakuState`, `ExtrasState` | Códigos de Gorefield, tienda de Gaster, danmaku (elegir jugable y jugarlo) y su menú |
 | `states/stages/` | `MarioStage` → `TurmoilSweep`, `SuperBad`, `LandStage`, `PiracyStage` | Mario's Madness (base común + Last Course, Bad Day, Golden Land, No Party) |
 | `states/stages/` | `SonicStage` → `FleetwayStage`, `MajinStage` → `MazinStage`, `NCDStage`, `PreyStage` | Vs Sonic.exe (chaos, endless-us, endless-jp, Found You, Prey) |
 | `states/stages/` | `SonicStage` → `YouCantRunStage` (+ `YouCantRunPixelHUD`, `YouCantRunGameOver`), `FightOrFlightStage` (+ `FightOrFlightHUD`, `FightOrFlightGameOver`), `FatalityStage` (+ `FatalPopup`, `FatalHand`, `FatalityGameOver`); `objects/SonicStartScreen` | Vs Sonic.exe extras (You Can't Run, Fight or Flight, Fatality). Fatality cambia el orden de las cámaras (escritorio y manos debajo de `camGame`; borde, barras y ventanas encima de `camOther`) y encoge `camGame`/`camHUD` a 960x720 a 0,75 en el centro; enseña el ratón con su cursor y lo devuelve al salir |

@@ -1,6 +1,7 @@
 package states;
 
 import backend.Cards;
+import backend.Items;
 import backend.OverworldData;
 import backend.OverworldMusic;
 import backend.OverworldRegions;
@@ -20,6 +21,7 @@ import flixel.text.FlxText.FlxTextFormat;
 import flixel.text.FlxText.FlxTextFormatMarkerPair;
 import shaders.IrisShader;
 import shaders.MosaicShader;
+import objects.UndertaleUI;
 import openfl.filters.ShaderFilter;
 
 /**
@@ -35,6 +37,9 @@ class OverworldState extends MusicBeatState
 	/** true mientras una cancion lanzada desde aqui esta en marcha. */
 	public static var fromOverworld:Bool = false;
 	public static var lastLevelNode:String = null;
+
+	/** Al volver sin empezar el danmaku de un castillo (DanmakuSelectState): su nodo, para abrir otra vez su menu previo. */
+	public static var reopenMenu:String = null;
 
 	/** true cuando se entra desde el editor: BACK devuelve al editor en vez de al menu. */
 	public static var returnToEditor:Bool = false;
@@ -206,22 +211,32 @@ class OverworldState extends MusicBeatState
 	/** Por que puerta de este mundo se llega (con `arrivingFrom` o `arrivingByWarp`): entre W5 y W2X hay varias. */
 	static var arrivingAt:String = null;
 
+	/** Se esta jugando el remix del nodo y no su cancion normal (lo elige el menu previo). */
+	public static var playingRemix:Bool = false;
+
+	/** Las estrellas que se acaban de sacar (`type`), para llenarlas a la vista al volver al mapa. */
+	static var newStars:Array<String> = [];
+
 	/**
-	 * Llamado al terminar una cancion lanzada desde el overworld. Con `misses` y `accuracy` (0-1) de
-	 * la partida se mira tambien la salida secreta del nivel (sin fallos o con precision minima).
+	 * Llamado al terminar una cancion lanzada desde el overworld: marca el nivel como superado, da sus estrellas y, con `misses`
+	 * y `accuracy` (0-1) de la partida, su salida secreta (la sacan todas las estrellas o, sin misiones, `secretMode`).
+	 * Devuelve la EXP ganada: entera la primera vez que se supera esa cancion y una parte las demas.
 	 */
-	/** Marca el nivel jugado como superado. Devuelve la EXP ganada: solo la primera vez que se supera (0 si no). */
 	public static function completeCurrentNode(?misses:Int = -1, ?accuracy:Float = 0):Int
 	{
 		if (!fromOverworld || lastLevelNode == null) return 0;
 
-		var firstTime:Bool = !OverworldData.isCompleted(curWorld, lastLevelNode);
-		OverworldData.setCompleted(curWorld, lastLevelNode);
-
 		var file:OverworldFile = OverworldData.loadCached(curWorld);
 		var node:OverworldNodeFile = OverworldData.findNode(file, lastLevelNode);
+		var firstTime:Bool = !OverworldData.isCompleted(curWorld, lastLevelNode);
+		newStars = OverworldData.takeStars(curWorld, node, playingRemix, misses, accuracy);
+		if (!playingRemix) OverworldData.setCompleted(curWorld, lastLevelNode);
+		else firstTime = false; // el remix solo da su estrella (y solo se juega con la normal superada)
+
+		var byStars:Bool = node != null && node.missions != null && node.missions.length > 0;
 		var secretNow:Bool = misses >= 0 && node != null && OverworldData.hasSecret(file, node)
-			&& !OverworldData.isSecretCompleted(curWorld, node.id) && OverworldData.secretAchieved(node, misses, accuracy, songSecret);
+			&& !OverworldData.isSecretCompleted(curWorld, node.id)
+			&& (byStars ? OverworldData.allStars(curWorld, node) : OverworldData.secretAchieved(node, misses, accuracy, songSecret));
 		if (secretNow)
 		{
 			OverworldData.setCompleted(curWorld, node.id + OverworldData.SECRET);
@@ -234,7 +249,8 @@ class OverworldState extends MusicBeatState
 		else if (secretNow) pendingReveal = [curWorld, lastLevelNode + OverworldData.SECRET];
 
 		// EXP (la moneda de las tiendas de Gaster): entera la primera vez, aunque luego se reinicie el mundo con R; despues, una parte
-		return (node != null && node.type == 'level') ? OverworldData.awardLevelXP(curWorld, node.id, node.song) : 0;
+		Items.songWon();
+		return (node != null && node.type == 'level') ? OverworldData.awardLevelXP(playingRemix ? node.remix : node.song) : 0;
 	}
 
 	/** Si el nivel que se esta jugando tiene una salida secreta sin sacar (la carta amarilla avisa). Con -card, siempre. */
@@ -3160,25 +3176,110 @@ class OverworldState extends MusicBeatState
 		// abajo en el borde del marco, pequenos y en negro (MM no los tiene): a la izquierda, el nombre del mundo
 		// (13/12/2026, los que eligio el usuario) y, a la derecha, el progreso y los secretos
 		var worldName:String = worldFile.displayName != null ? worldFile.displayName : '';
-		if (worldName.length > 0) addBorderText(worldName.toUpperCase(), LEFT);
+		var nameWidth:Float = worldName.length > 0 ? addBorderText(worldName.toUpperCase(), LEFT) : 0;
 		var parts:Array<String> = [];
 		var count:Array<Int> = OverworldData.levelCount(curWorld, worldFile, parentWorlds());
 		if (count[1] > 0) parts.push('CLEARED ${count[0]}/${count[1]}');
 		var secrets:Array<Int> = OverworldData.secretCount(curWorld, worldFile);
 		if (secrets[1] > 0) parts.push('SECRETS ${secrets[0]}/${secrets[1]}');
-		if (parts.length > 0) addBorderText(parts.join('   '), RIGHT);
+		// con un nombre de mundo largo no caben las dos cuentas (W1): se queda la de niveles
+		if (parts.length > 0) addBorderText(parts.join('   '), RIGHT, nameWidth, parts[0]);
 
 		updateNameText();
+		startNewStars();
+	}
+
+	// ------------------------------------------------------------------ estrellas del nivel (19/12/2026, peticion del usuario)
+	static inline final STAR_STEP:Float = 36;
+	static inline final STAR_POP_TIME:Float = 0.4;
+	var starSprites:Array<FlxSprite> = [];
+	/** Las que se acaban de sacar: se llenan de una en una al volver al mapa, antes de abrirse los caminos. */
+	var poppingStars:Array<FlxSprite> = [];
+	var starTimer:Float = 0;
+
+	/** Las estrellas del nodo en el que esta BF, llenas o vacias, detras de su nombre. */
+	function updateStars(node:OverworldNodeFile)
+	{
+		for (star in starSprites)
+		{
+			FlxTween.cancelTweensOf(star);
+			FlxTween.cancelTweensOf(star.scale);
+			remove(star, true);
+			star.destroy();
+		}
+		starSprites = [];
+		poppingStars = [];
+		if (node == null || !OverworldData.isUnlocked(curWorld, worldFile, node)) return;
+
+		var x:Float = Math.round(nameTxt.x + nameTxt.textField.textWidth + 14);
+		for (mission in OverworldData.stars(node))
+		{
+			var full:Bool = OverworldData.hasStar(curWorld, node, mission);
+			var pop:Bool = full && newStars.contains(mission.type) && node.id == lastLevelNode;
+			var star:FlxSprite = UndertaleUI.star(x, 61, full && !pop ? 'map_full' : 'map_empty', 3);
+			star.cameras = [camHUD];
+			add(star);
+			starSprites.push(star);
+			if (pop) poppingStars.push(star);
+			x += STAR_STEP;
+		}
+	}
+
+	/** Al volver de una cancion con estrellas nuevas: los caminos esperan a que se llenen. */
+	function startNewStars()
+	{
+		wonStars = newStars.length > 0;
+		newStars = [];
+		if (poppingStars.length < 1) return;
+		starTimer = (fadeOpenNext ? FADE_STEPS * FADE_STEP_TIME : 0) + 0.35;
+		if (revealing) revealTimer += poppingStars.length * STAR_POP_TIME + 0.3;
+		if (quaking) quakeTime -= poppingStars.length * STAR_POP_TIME + 0.3;
+	}
+
+	function updateNewStars(elapsed:Float)
+	{
+		starTimer -= elapsed;
+		if (starTimer > 0) return;
+		starTimer += STAR_POP_TIME;
+		var star:FlxSprite = poppingStars.shift();
+		UndertaleUI.setFrame(star, 'map_full');
+		star.scale.set(5, 5);
+		FlxTween.tween(star.scale, {x: 3, y: 3}, 0.3, {ease: FlxEase.backOut});
+		sfx('overworld/smw_feather_get', 0.7);
+	}
+
+	// ------------------------------------------------------------------ el objeto de un nivel
+	/** Se vuelve de sacar una estrella: si el objeto no cabe, se dice una vez. */
+	var wonStars:Bool = false;
+	/** El nodo en el que ya se ha mirado si espera un objeto. */
+	var itemCheckedAt:String = null;
+
+	/** Al pisar un nodo con todas sus estrellas que aun no ha dado su objeto, lo da (si cabe) y lo ensena. */
+	function checkNodeItem():Bool
+	{
+		if (itemCheckedAt == curNodeId) return false;
+		itemCheckedAt = curNodeId;
+		var node:OverworldNodeFile = getCurrentNode();
+		var item:String = returnToEditor ? null : OverworldData.waitingItem(curWorld, node);
+		if (item == null) return false;
+		var got:Bool = Items.giveFromNode(curWorld, node.id, item);
+		if (!got && !wonStars) return false;
+		openSubState(new substates.ItemGetSubState(camHUD, item, got));
+		return true;
 	}
 
 	/** Un texto en el borde de abajo del marco. mario2.ttf (la del HUD de Mario's Madness): la de SMW no tiene "/". */
-	function addBorderText(text:String, side:FlxTextAlign)
+	/** Devuelve lo que ocupa. `taken`: lo que ya ocupa el otro lado; si no caben los dos, se escribe `short`. */
+	function addBorderText(text:String, side:FlxTextAlign, taken:Float = 0, ?short:String):Float
 	{
-		var txt:FlxText = new FlxText(VIEW_X, VIEW_Y + VIEW_H + 14, VIEW_W, text, 16);
+		var txt:FlxText = new FlxText(VIEW_X, VIEW_Y + VIEW_H + 14, 0, text, 16);
 		txt.setFormat(Paths.font('mario2.ttf'), 16, FlxColor.BLACK, side);
 		txt.antialiasing = false;
+		if (short != null && taken + txt.width + 24 > VIEW_W) txt.text = short;
+		if (side == RIGHT) txt.x = VIEW_X + VIEW_W - txt.width;
 		txt.cameras = [camHUD];
 		add(txt);
+		return txt.width;
 	}
 
 	static inline final SECRET_COLOR:FlxColor = 0xFFFFD84A;
@@ -3201,6 +3302,8 @@ class OverworldState extends MusicBeatState
 			return;
 		}
 
+		if (poppingStars.length > 0) updateNewStars(elapsed);
+
 		if (subState != null) {} // el inventario o el tutorial, encima: el mapa sigue vivo pero no se toca
 		else if (exploring) updateExplore(elapsed);
 		else if (quaking) updateQuake(elapsed);
@@ -3209,7 +3312,7 @@ class OverworldState extends MusicBeatState
 		else if (!busy && !entering)
 		{
 			if (tutorialDue) openTutorial();
-			else updateInput();
+			else if (poppingStars.length < 1 && !checkNodeItem()) updateInput();
 		}
 
 		// mientras se revela un camino fuera de pantalla, la camara va a mirarlo
@@ -3340,6 +3443,7 @@ class OverworldState extends MusicBeatState
 		{
 			testPresses = [];
 			if (args.contains('-inventory')) testPresses.push({time: 1.5, action: 'ow_inventory'});
+			if (args.contains('-presong')) testPresses.push({time: 1.5, action: 'ow_accept'});
 			var at:Int = args.indexOf('-press');
 			if (at > -1 && at + 1 < args.length)
 				for (part in args[at + 1].split(','))
@@ -3397,11 +3501,12 @@ class OverworldState extends MusicBeatState
 
 		if (controls.justPressed('ow_inventory'))
 		{
+			itemCheckedAt = null; // si se hace sitio, el nodo puede dar ya su objeto
 			openSubState(new substates.InventorySubState(camHUD));
 			return;
 		}
 
-		if (controls.justPressed('ow_accept'))
+		if (controls.justPressed('ow_accept') || (reopenMenu != null && reopenMenu == curNodeId))
 		{
 			enterNode();
 			return;
@@ -3961,6 +4066,7 @@ class OverworldState extends MusicBeatState
 		if (node == null)
 		{
 			nameTxt.text = '';
+			updateStars(null);
 			return;
 		}
 
@@ -3968,6 +4074,7 @@ class OverworldState extends MusicBeatState
 		if (node.type == 'exit')
 		{
 			nameTxt.text = '';
+			updateStars(null);
 			return;
 		}
 
@@ -3975,12 +4082,14 @@ class OverworldState extends MusicBeatState
 		var text:String = node.name != null && node.name.length > 0 ? node.name : node.id;
 		if (!OverworldData.isUnlocked(curWorld, worldFile, node)) text = '????';
 		nameTxt.text = text.toUpperCase();
+		updateStars(node);
 	}
 
 	// ------------------------------------------------------------- entrar
 	function enterNode()
 	{
 		var node:OverworldNodeFile = getCurrentNode();
+		reopenMenu = null;
 		if (node == null) return;
 
 		switch (node.type)
@@ -4030,8 +4139,7 @@ class OverworldState extends MusicBeatState
 					showError('This level has no song assigned');
 					return;
 				}
-				if (backend.DanmakuData.pendingFor(node)) startDanmaku(node);
-				else startLevel(node);
+				openPreSong(node);
 
 			case 'warp':
 				warpTo(node);
@@ -4085,7 +4193,7 @@ class OverworldState extends MusicBeatState
 		});
 	}
 
-	/** Vuelve al mapa desde una tienda (al mismo nodo): el negro se aclara a saltos, como al volver de un nivel. */
+	/** Vuelve al mapa desde una tienda o desde la pantalla de elegir del danmaku (al mismo nodo): el negro se aclara a saltos, como al volver de un nivel. */
 	public static function backFromShop()
 	{
 		if (FlxG.sound.music != null) FlxG.sound.music.stop();
@@ -4330,9 +4438,23 @@ class OverworldState extends MusicBeatState
 		arrivingAt = partner == null ? null : partner.id;
 	}
 
-	function startLevel(node:OverworldNodeFile)
+	/** El menu previo a una cancion (19/12/2026, peticion del usuario): sus datos, sus estrellas y si se juega la normal o el remix. */
+	function openPreSong(node:OverworldNodeFile)
 	{
-		var error:String = prepareSong(node);
+		var menu:substates.PreSongSubState = null;
+		menu = new substates.PreSongSubState(camHUD, curWorld, node, function(remix:Bool)
+		{
+			menu.close();
+			// el danmaku de un castillo va antes de su cancion, solo hasta ganarlo
+			if (!remix && backend.DanmakuData.pendingFor(node)) startDanmaku(node);
+			else startLevel(node, remix);
+		});
+		openSubState(menu);
+	}
+
+	function startLevel(node:OverworldNodeFile, ?remix:Bool = false)
+	{
+		var error:String = prepareSong(node, remix);
 		if (error != null)
 		{
 			sfx(SFX_WRONG);
@@ -4357,9 +4479,9 @@ class OverworldState extends MusicBeatState
 	 * Deja lista la cancion de un nivel (semana, dificultad, chart) y apunta el nodo como el que se esta jugando.
 	 * Devuelve el error si no se puede cargar. La usa tambien el minijuego del castillo (DanmakuState) al ganarlo.
 	 */
-	public static function prepareSong(node:OverworldNodeFile):String
+	public static function prepareSong(node:OverworldNodeFile, ?remix:Bool = false):String
 	{
-		var songName:String = Paths.formatToSongPath(node.song);
+		var songName:String = Paths.formatToSongPath(remix ? node.remix : node.song);
 
 		WeekData.reloadWeekFiles(false);
 		var weekIndex:Int = (node.week != null) ? WeekData.weeksList.indexOf(node.week) : -1;
@@ -4395,6 +4517,7 @@ ${e.message}';
 		fromOverworld = true;
 		lastLevelNode = node.id;
 		curNodeId = node.id;
+		playingRemix = remix;
 		return null;
 	}
 
@@ -4415,7 +4538,7 @@ ${e.message}';
 		#end
 	}
 
-	/** Castillo con minijuego danmaku pendiente: primero el minijuego; al ganarlo, su cancion. */
+	/** Castillo con danmaku pendiente: se elige jugable, se juega y, al ganarlo, su cancion. */
 	function startDanmaku(node:OverworldNodeFile)
 	{
 		busy = true;
@@ -4428,7 +4551,7 @@ ${e.message}';
 		{
 			FlxTransitionableState.skipNextTransIn = true;
 			OverworldMusic.forget();
-			MusicBeatState.switchState(new DanmakuState(node.danmaku, true));
+			MusicBeatState.switchState(new DanmakuSelectState(node.danmaku, true));
 		});
 	}
 

@@ -131,8 +131,7 @@ def graph():
         # nado al norte. Por tener salida secreta es rojo, como en SMW
         node('chaos', X_STAIRS, CROSS, 'Chaos', song='chaos', look=SECRET_LOOK, unlocks=['last-course'], secret=['endless'], secret_mode='song'),
         node('last-course', X_STAIRS, TOP, 'Last Course', song='last-course', look=LEVEL_MID_LOOK, unlocks=['castillo']),
-        dict(node('castillo', 296, TOP, 'World of Chaos', song='world-of-chaos', look=CASTLE_LOOK, unlocks=['estrella']),
-             danmaku='conch'),
+        dict(node('castillo', 296, TOP, 'World of Chaos', song='world-of-chaos', look=CASTLE_LOOK, unlocks=['estrella'])),
         # la estrella del final lleva al mundo 2 (cuando exista, con una estrella que apunte de vuelta aqui)
         node('estrella', 376, TOP, 'To World 2', kind='warp', look=STAR_LOOK, world='world2'),
         node('endless', X_NORTH, 42, 'Endless', song='endless-us', look=LEVEL_MID_LOOK, unlocks=['salida-norte']),

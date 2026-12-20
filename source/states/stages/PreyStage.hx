@@ -94,6 +94,7 @@ class PreyStage extends BaseStage
 	var rings:Int;
 	/** Las cartas con los anillos (16/12/2026): verde al cogerlos, roja al perderlos, cafe en la muerte. */
 	var cardLife:backend.CardLife;
+	var itemLife:backend.ItemLife;
 	var jumpSprite:FlxSprite;
 	var hazards:PreyHazards;
 	var hud:PreyHUD;
@@ -143,6 +144,16 @@ class PreyStage extends BaseStage
 		invulnTimer = airTime = holdTimer = 0;
 		rings = 10;
 		cardLife = new backend.CardLife();
+		// objetos (docs/specs/items.md): un anillo cada 5 s, un 35 % mas por nota y, con el 1-Up, vuelve con 10
+		itemLife = new backend.ItemLife(5);
+		play.itemHealRate = 0;
+		play.itemRevive = function()
+		{
+			play.health = 2;
+			setRings(10);
+			invulnerable = true;
+			invulnTimer = INVULN_TIME;
+		};
 
 		tweens = new Map<String, FlxTween>();
 		timers = new Map<String, FlxTimer>();
@@ -567,6 +578,8 @@ class PreyStage extends BaseStage
 		}
 		if (hud != null) hud.update(elapsed);
 		play.health = 2; // preyHUD.lua: la vida son los anillos
+		var healed:Int = itemLife.update(elapsed, rings >= MAX_RINGS);
+		if (healed > 0) setRings(Std.int(Math.min(rings + healed, MAX_RINGS)));
 		if (splashes != null) splashes.update(elapsed);
 	}
 
@@ -664,7 +677,7 @@ class PreyStage extends BaseStage
 	}
 
 	public function addRings(count:Int)
-		setRings(Std.int(Math.min(rings + cardLife.gain(count), MAX_RINGS))); // carta verde: +5 % (uno mas de cada 20)
+		setRings(Std.int(Math.min(rings + cardLife.gain(itemLife.gain(count)), MAX_RINGS))); // carta verde: +5 % (uno mas de cada 20)
 
 	function setRings(value:Int)
 	{

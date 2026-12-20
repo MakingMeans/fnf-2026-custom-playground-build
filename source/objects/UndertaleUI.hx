@@ -66,8 +66,37 @@ class UndertaleUI
 	}
 
 	public static function heart(scale:Float):FlxSprite
+		return picture(0, 0, 'cards/heart', scale);
+
+	/** Un objeto del inventario (backend/Items.hx), de 16x15 sin ampliar. */
+	public static function item(x:Float, y:Float, id:String, scale:Float):FlxSprite
+		return frameOf('items/items', x, y, id, scale);
+
+	/** Una estrella de 11x11: map_full y map_empty (cabecera del mapa), menu_full y menu_empty (cuadros negros). */
+	public static function star(x:Float, y:Float, name:String, scale:Float):FlxSprite
+		return frameOf('items/stars', x, y, name, scale);
+
+	/** Cambia el dibujo de un `item` o una `star`. */
+	public static function setFrame(spr:FlxSprite, name:String)
 	{
-		var spr:FlxSprite = new FlxSprite().loadGraphic(Paths.image('cards/heart'));
+		if (spr.animation.getByName(name) == null) spr.animation.addByPrefix(name, name + '0', 1, false);
+		spr.animation.play(name);
+	}
+
+	static function frameOf(atlas:String, x:Float, y:Float, name:String, scale:Float):FlxSprite
+	{
+		var spr:FlxSprite = new FlxSprite(x, y);
+		spr.frames = Paths.getSparrowAtlas(atlas);
+		setFrame(spr, name);
+		return pixelated(spr, scale);
+	}
+
+	/** Una imagen entera, ampliada sin suavizar. */
+	public static function picture(x:Float, y:Float, image:String, scale:Float):FlxSprite
+		return pixelated(new FlxSprite(x, y).loadGraphic(Paths.image(image)), scale);
+
+	static function pixelated(spr:FlxSprite, scale:Float):FlxSprite
+	{
 		spr.antialiasing = false;
 		spr.scrollFactor.set();
 		spr.scale.set(scale, scale);

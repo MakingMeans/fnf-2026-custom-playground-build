@@ -1,0 +1,219 @@
+{
+  "RUMIALANTERN_CIRCLE_RIGHT_PAUSE_E": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 18,
+    "speed": 130,
+    "speedProfile": [
+      { "speed": 0,   "duration": 0.9 },
+      { "speed": 0,   "duration": 0.4 },
+      { "speed": 170, "duration": 0.2 }
+    ],
+    "startAngle": 0,
+    "rotStep": "PI/64",
+    "delay": 0.6,
+    "cooldown": 0.15,
+    "maxShots": 8,
+    "difficulties": [
+      "EASY"
+    ]
+  },
+  "RUMIALANTERN_CIRCLE_LEFT_PAUSE_E": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "blue",
+    "count": 18,
+    "speed": 130,
+    "speedProfile": [
+      { "speed": 0,   "duration": 0.9 },
+      { "speed": 0,   "duration": 0.4 },
+      { "speed": 170, "duration": 0.2 }
+    ],
+    "startAngle": 0,
+    "rotStep": "-PI/64",
+    "delay": 2.36,
+    "cooldown": 0.15,
+    "maxShots": 8,
+    "difficulties": [
+      "EASY"
+    ]
+  },
+  "RUMIALANTERN_CIRCLE_RIGHT_PAUSE_N": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 18,
+    "speed": 130,
+    "speedProfile": [
+      { "speed": 0,   "duration": 0.9 },
+      { "speed": 0,   "duration": 0.4 },
+      { "speed": 170, "duration": 0.2 }
+    ],
+    "startAngle": 0,
+    "rotStep": "PI/64",
+    "delay": 0.6,
+    "cooldown": 0.08,
+    "maxShots": 8,
+    "difficulties": [
+      "NORMAL"
+    ]
+  },
+  "RUMIALANTERN_CIRCLE_LEFT_PAUSE_N": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "blue",
+    "count": 18,
+    "speed": 130,
+    "speedProfile": [
+      { "speed": 0,   "duration": 0.9 },
+      { "speed": 0,   "duration": 0.4 },
+      { "speed": 170, "duration": 0.2 }
+    ],
+    "startAngle": 0,
+    "rotStep": "-PI/64",
+    "delay": 1.8,
+    "cooldown": 0.08,
+    "maxShots": 8,
+    "difficulties": [
+      "NORMAL"
+    ]
+  },
+  "RUMIALANTERN_CIRCLE_RIGHT_PAUSE_H": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 18,
+    "speed": 130,
+    "speedProfile": [
+      { "speed": 0,   "duration": 0.9 },
+      { "speed": 0,   "duration": 0.4 },
+      { "speed": 170, "duration": 0.2 }
+    ],
+    "startAngle": 0,
+    "rotStep": "PI/64",
+    "delay": 0.6,
+    "cooldown": 0.05,
+    "maxShots": 8,
+    "difficulties": [
+      "HARD"
+    ]
+  },
+  "RUMIALANTERN_CIRCLE_LEFT_PAUSE_H": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "blue",
+    "count": 18,
+    "speed": 130,
+    "speedProfile": [
+      { "speed": 0,   "duration": 0.9 },
+      { "speed": 0,   "duration": 0.4 },
+      { "speed": 170, "duration": 0.2 }
+    ],
+    "startAngle": 0,
+    "rotStep": "-PI/64",
+    "delay": 1.56,
+    "cooldown": 0.05,
+    "maxShots": 8,
+    "difficulties": [
+      "HARD"
+    ]
+  },
+  "RUMIALANTERN_CIRCLE_RIGHT_PAUSE_L": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 18,
+    "speed": 130,
+    "speedProfile": [
+      { "speed": 0,   "duration": 0.9 },
+      { "speed": 0,   "duration": 0.4 },
+      { "speed": 170, "duration": 0.2 }
+    ],
+    "startAngle": 0,
+    "rotStep": "PI/64",
+    "delay": 0.6,
+    "cooldown": 0.03,
+    "maxShots": 8,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "RUMIALANTERN_CIRCLE_LEFT_PAUSE_L": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "blue",
+    "count": 18,
+    "speed": 130,
+    "speedProfile": [
+      { "speed": 0,   "duration": 0.9 },
+      { "speed": 0,   "duration": 0.4 },
+      { "speed": 170, "duration": 0.2 }
+    ],
+    "startAngle": 0,
+    "rotStep": "-PI/64",
+    "delay": 1.4,
+    "cooldown": 0.03,
+    "maxShots": 8,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "RUMIALANTERN_CIRCLE_SLOW_EN": {
+    "type": "volley-circle",
+    "bullet": "ball",
+    "color": "yellow",
+    "count": 10,
+    "streams": 5,
+    "deltaSpeed": 60,
+    "speed": 170,
+    "speedProfile": [
+      { "speed": 0,  "duration": 1.1 },
+      { "speed": 0,  "duration": 0.5 },
+      { "speed": 60, "duration": 0.5 }
+    ],
+    "startAngle": 0,
+    "delay": 1.0,
+    "cooldown": 1.0,
+    "maxShots": 1,
+    "difficulties": ["EASY", "NORMAL"]
+  },
+  "RUMIALANTERN_CIRCLE_SLOW_H": {
+    "type": "volley-circle",
+    "bullet": "ball",
+    "color": "yellow",
+    "count": 15,
+    "streams": 5,
+    "deltaSpeed": 60,
+    "speed": 170,
+    "speedProfile": [
+      { "speed": 0,  "duration": 1.1 },
+      { "speed": 0,  "duration": 0.5 },
+      { "speed": 60, "duration": 0.5 }
+    ],
+    "startAngle": 0,
+    "delay": 1.0,
+    "cooldown": 1.0,
+    "maxShots": 1,
+    "difficulties": ["HARD"]
+  },
+  "RUMIALANTERN_CIRCLE_SLOW_L": {
+    "type": "volley-circle",
+    "bullet": "ball",
+    "color": "yellow",
+    "count": 20,
+    "streams": 7,
+    "deltaSpeed": 45,
+    "speed": 170,
+    "speedProfile": [
+      { "speed": 0,  "duration": 1.1 },
+      { "speed": 0,  "duration": 0.5 },
+      { "speed": 60, "duration": 0.5 }
+    ],
+    "startAngle": 0,
+    "delay": 1.0,
+    "cooldown": 1.0,
+    "maxShots": 1,
+    "difficulties": ["LUNATIC"]
+  }
+}

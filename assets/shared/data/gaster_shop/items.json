@@ -5,6 +5,40 @@
 			"name": "CARD SLOT",
 			"price": 3000,
 			"text": "EQUIP TWO CARDS AT ONCE."
+		},
+		{
+			"id": "one_up",
+			"name": "1-UP",
+			"price": 450,
+			"text": "LOSE, AND COME BACK. ONCE."
+		},
+		{
+			"id": "outfit_reimu_blue",
+			"name": "BLUE REIMU",
+			"price": 750,
+			"text": "AN OUTFIT FOR THE SHRINE MAIDEN.",
+			"shop": "gaster_w3"
+		},
+		{
+			"id": "outfit_marisa_purple",
+			"name": "PURPLE MARISA",
+			"price": 750,
+			"text": "AN OUTFIT FOR THE MAGICIAN.",
+			"shop": "gaster_w5"
+		},
+		{
+			"id": "outfit_marisa_green",
+			"name": "GREEN MARISA",
+			"price": 750,
+			"text": "AN OUTFIT FOR THE MAGICIAN.",
+			"shop": "gaster_w6"
+		},
+		{
+			"id": "outfit_reimu_green",
+			"name": "GREEN REIMU",
+			"price": 750,
+			"text": "AN OUTFIT FOR THE SHRINE MAIDEN.",
+			"shop": "gaster_w8"
 		}
 	],
 	"lines": {
@@ -12,17 +46,25 @@
 			"text": "MY SHELVES ARE NOT EMPTY.\nTAKE A LOOK.",
 			"face": "talk"
 		},
-		"soldout": {
-			"text": "YOU HAVE TAKEN ALL I HAD.\nFOR NOW.",
-			"face": "talk"
-		},
 		"poor": {
 			"text": "THAT IS NOT ENOUGH.\nGO AND SING SOME MORE.",
+			"face": "focus"
+		},
+		"full": {
+			"text": "YOU CANNOT CARRY MORE.\nMAKE ROOM FIRST.",
 			"face": "focus"
 		},
 		"bought": {
 			"text": "A FINE CHOICE.\nUSE IT WELL.",
 			"face": "goofy"
+		},
+		"nothing": {
+			"text": "YOU CARRY NOTHING\nTHAT INTERESTS ME.",
+			"face": "focus"
+		},
+		"sold": {
+			"text": "HOW CURIOUS.\nIT IS MINE NOW.",
+			"face": "surprised"
 		},
 		"leave": {
 			"text": "ANOTHER TIME, THEN.",

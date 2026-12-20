@@ -1,0 +1,342 @@
+package substates;
+
+import backend.Cards;
+import backend.Highscore;
+import backend.Items;
+import backend.OverworldData;
+import backend.SongRewards;
+import flixel.util.FlxStringUtil;
+import objects.UndertaleUI;
+
+/**
+ * El menu previo a una cancion del mapa (19/12/2026, peticion del usuario), al estilo del inventario: su portada, los datos del
+ * Freeplay, sus estrellas y como se sacan, lo que dan todas y, abajo, jugar o volver. Arriba y abajo cambian entre NORMAL y
+ * REMIX (bloqueado hasta superar la normal); con los lados se pasa a BACK y la tecla de volver sale siempre. A la derecha van,
+ * sin texto, los objetos en uso (de 0 a 3) y las cartas equipadas (de 0 a 2). Ver docs/specs/pre-song-menu.md.
+ */
+class PreSongSubState extends MusicBeatSubstate
+{
+	static final DIM:FlxColor = 0xFF686874;    // lo bloqueado
+	static final WAITING:FlxColor = 0xFFCDCDD6; // una estrella que falta
+	static final EMPTY:FlxColor = 0xFF2C2C36;  // un cuadrito de dificultad apagado
+	static inline final INFO_X:Float = 556;
+	static inline final VALUE_X:Float = 740;
+	static inline final ROW:Float = 34;
+	static inline final BAR_Y:Float = 590;
+	static inline final BACK_X:Float = 548;
+
+	var world:String;
+	var node:OverworldNodeFile;
+	var onPlay:Bool->Void;
+	var hasRemix:Bool;
+	var remixOpen:Bool;
+	var remix:Bool = false;
+	var onBack:Bool = false;
+	var chosen:Bool = false;
+	#if debug var testTime:Float = 0; #end
+	var opening:Bool = true; // el fotograma en que se abre
+
+	/** Lo que cambia al pasar de NORMAL a REMIX. */
+	var page:FlxTypedGroup<FlxSprite>;
+	var heart:FlxSprite;
+	var playTxt:FlxText;
+	var backTxt:FlxText;
+	var arrows:Array<FlxSprite> = [];
+	var lock:FlxSprite;
+	var lockEdge:FlxSprite;
+
+	/** `onPlay`: se ha elegido jugar; true con el remix. Cerrarlo es cosa de quien lo abre. */
+	public function new(camera:FlxCamera, world:String, node:OverworldNodeFile, onPlay:Bool->Void)
+	{
+		super();
+		cameras = [camera];
+		this.world = world;
+		this.node = node;
+		this.onPlay = onPlay;
+		hasRemix = node.remix != null && node.remix.length > 0;
+		remixOpen = OverworldData.isCompleted(world, node.id);
+	}
+
+	override function create()
+	{
+		super.create();
+		#if debug
+		// -presong <remix|back>: como sale al abrirlo, para las capturas
+		var at:Int = Sys.args().indexOf('-presong');
+		var how:String = at > -1 && at + 1 < Sys.args().length ? Sys.args()[at + 1] : '';
+		if (how == 'remix') remix = hasRemix;
+		else if (how == 'back') onBack = true;
+		#end
+
+		var dim:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
+		dim.alpha = 0.6;
+		dim.scrollFactor.set();
+		add(dim);
+
+		add(UndertaleUI.box(200, 40, 312, 312));
+		add(UndertaleUI.box(528, 40, 552, 312));
+		add(UndertaleUI.box(200, 368, 880, 206));
+		add(UndertaleUI.box(200, BAR_Y, 880, 90));
+		page = new FlxTypedGroup<FlxSprite>();
+		add(page);
+
+		// abajo: jugar (con su hueco fijo, del ancho de NORMAL), BACK y lo que se lleva puesto
+		var slot:Float = hasRemix ? 144 : 300;
+		playTxt = UndertaleUI.text(hasRemix ? 266 : 276, BAR_Y + 30, slot, 'PLAY', UndertaleUI.YELLOW, hasRemix ? CENTER : LEFT, 32, UndertaleUI.HUD_FONT);
+		backTxt = UndertaleUI.text(BACK_X, BAR_Y + 30, 200, 'BACK', FlxColor.WHITE, LEFT, 32, UndertaleUI.HUD_FONT);
+		add(playTxt);
+		add(backTxt);
+		if (hasRemix)
+		{
+			for (i in 0...2)
+			{
+				var arrow:FlxSprite = UndertaleUI.picture(0, BAR_Y + (i == 0 ? 13 : 69), 'items/arrow', 2);
+				arrow.x = Math.round(playTxt.x + slot / 2 - arrow.width / 2);
+				arrow.flipY = i == 1;
+				arrows.push(arrow);
+				add(arrow);
+			}
+			lock = UndertaleUI.picture(0, BAR_Y + 31, 'items/lock', 3);
+			lock.x = Math.round(playTxt.x + slot / 2 - lock.width / 2);
+			lock.color = 0xFFC4C4CE;
+			// un borde negro para que el candado se separe de las letras
+			lockEdge = new FlxSprite(lock.x - 4, lock.y - 2).makeGraphic(Std.int(lock.width) + 8, Std.int(lock.height) + 4, FlxColor.BLACK);
+			lockEdge.scrollFactor.set();
+			add(lockEdge);
+			add(lock);
+		}
+		heart = UndertaleUI.heart(2);
+		heart.y = BAR_Y + 29;
+		add(heart);
+
+		// cada grupo tiene sus huecos (tres de objetos y dos de cartas) y se llena desde la derecha
+		var items:Array<String> = Items.inUse();
+		for (i in 0...items.length)
+		{
+			var icon:FlxSprite = UndertaleUI.item(902 - i * 62, BAR_Y + 22, items[items.length - 1 - i], 3);
+			add(icon);
+		}
+		var cards:Array<String> = Cards.equipped();
+		for (i in 0...cards.length) add(UndertaleUI.card(1022 - i * 44, BAR_Y + 18, cards[cards.length - 1 - i], 1));
+
+		refresh();
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		// el mapa sigue vivo debajo (persistentUpdate): la pulsacion que lo abre llega aqui en el mismo fotograma
+		if (opening)
+		{
+			opening = false;
+			return;
+		}
+		if (chosen) return;
+		#if debug
+		// -enter: las pruebas sin teclas entran solas a la cancion
+		testTime += elapsed;
+		if (testTime > 0.7 && Sys.args().contains('-enter'))
+		{
+			chosen = true;
+			onPlay(remix);
+			return;
+		}
+		#end
+
+		if (controls.justPressed('ow_back')) leave();
+		else if (controls.justPressed('ow_accept'))
+		{
+			if (onBack) leave();
+			else if (remix && !remixOpen) FlxG.sound.play(Paths.sound('overworld/wrong'));
+			else
+			{
+				chosen = true;
+				onPlay(remix);
+			}
+		}
+		else if (controls.justPressed('ow_left') || controls.justPressed('ow_right'))
+		{
+			onBack = !onBack;
+			move();
+		}
+		else if ((controls.justPressed('ow_up') || controls.justPressed('ow_down')) && hasRemix && !onBack)
+		{
+			remix = !remix;
+			move();
+		}
+	}
+
+	function leave()
+	{
+		FlxG.sound.play(Paths.sound('overworld/back'), 0.7);
+		close();
+	}
+
+	function move()
+	{
+		FlxG.sound.play(Paths.sound('cards/move'), 0.7);
+		refresh();
+	}
+
+	function refresh()
+	{
+		var locked:Bool = remix && !remixOpen;
+		playTxt.text = !hasRemix ? 'PLAY' : (remix ? 'REMIX' : 'NORMAL');
+		playTxt.color = locked ? DIM : (onBack ? FlxColor.WHITE : UndertaleUI.YELLOW);
+		backTxt.color = onBack ? UndertaleUI.YELLOW : FlxColor.WHITE;
+		heart.x = onBack ? BACK_X - 42 : 226;
+		for (arrow in arrows) arrow.color = onBack ? DIM : FlxColor.WHITE;
+		if (lock != null) lock.visible = lockEdge.visible = locked;
+
+		for (spr in page.members) if (spr != null) spr.destroy();
+		page.clear();
+		var song:String = remix ? node.remix : node.song;
+		buildCover(song, locked);
+		buildInfo(song, locked);
+		buildStars();
+	}
+
+	function buildCover(song:String, locked:Bool)
+	{
+		var key:String = 'freeplay/songs/' + Paths.formatToSongPath(song);
+		if (!Paths.fileExists('images/$key.png', IMAGE)) key = 'freeplay/ui/locked';
+		var cover:FlxSprite = new FlxSprite(206, 46).loadGraphic(Paths.image(key));
+		cover.setGraphicSize(300, 300);
+		cover.updateHitbox();
+		cover.antialiasing = ClientPrefs.data.antialiasing;
+		cover.scrollFactor.set();
+		if (locked)
+		{
+			var gray:shaders.ColorSwap = new shaders.ColorSwap();
+			gray.saturation = -1;
+			gray.brightness = -0.55;
+			cover.shader = gray.shader;
+		}
+		page.add(cover);
+	}
+
+	/** Lo mismo que ensena el Freeplay de la cancion, con la EXP. */
+	function buildInfo(song:String, locked:Bool)
+	{
+		var white:FlxColor = locked ? DIM : FlxColor.WHITE;
+		var gray:FlxColor = locked ? DIM : UndertaleUI.GRAY;
+		var info:Dynamic = SongRewards.songInfo(song);
+		var title:String = !remix && node.name != null && node.name.length > 0 ? node.name : SongRewards.songName(song);
+		page.add(UndertaleUI.text(INFO_X, 52, 520, title.toUpperCase(), white, LEFT, 32, UndertaleUI.HUD_FONT));
+		if (info != null && info.mod != null) page.add(UndertaleUI.text(INFO_X, 86, 520, Std.string(info.mod), gray));
+
+		for (i => label in ['Length', 'Difficulty', 'EXP', 'Best', 'Mechanics']) page.add(UndertaleUI.text(INFO_X, 128 + i * ROW, 184, label, gray));
+		inline function value(row:Int, text:String, ?color:FlxColor):FlxText
+		{
+			var txt:FlxText = UndertaleUI.text(VALUE_X, 128 + row * ROW, 0, text, color == null ? white : color);
+			page.add(txt);
+			return txt;
+		}
+		var secs:Int = SongRewards.seconds(song);
+		value(0, secs > 0 ? FlxStringUtil.formatTime(secs) : '?');
+
+		// la barra de dificultad, de un solo color: verde con 1, amarillo a la mitad y rojo con 10
+		var level:Int = SongRewards.difficulty(song);
+		value(1, level > 0 ? '$level/10' : '?');
+		var color:FlxColor = locked ? DIM : FlxColor.fromHSB((1 - (level - 1) / 9) * 122.4, 0.82, 0.95 - 0.08 * (level - 1) / 9);
+		for (i in 0...10)
+		{
+			var square:FlxSprite = new FlxSprite(INFO_X + 290 + i * 20, 128 + ROW + 10).makeGraphic(15, 17, i < level ? color : EMPTY);
+			square.scrollFactor.set();
+			page.add(square);
+		}
+
+		// ya superada: lo que dio la primera vez, tachado, y al lado lo que da ahora
+		if (OverworldData.gaveXP(song))
+		{
+			var first:FlxText = value(2, '+' + SongRewards.firstXP(song), gray);
+			var line:FlxSprite = new FlxSprite(first.x - 2, 128 + 2 * ROW + 17).makeGraphic(Std.int(first.width) + 2, 3, gray);
+			line.scrollFactor.set();
+			page.add(line);
+			var now:FlxText = value(2, '+' + SongRewards.repeatXP(song));
+			now.x = first.x + first.width + 16;
+		}
+		else value(2, '+' + SongRewards.firstXP(song));
+
+		var key:String = Highscore.formatSong(song, 0);
+		var score:Int = Highscore.songScores.exists(key) ? Highscore.songScores.get(key) : 0;
+		value(3, score > 0 ? FlxStringUtil.formatMoney(score, false) + ' (' + CoolUtil.floorDecimal(bestAccuracy(song), 2) + '%)' : 'No record yet');
+		var mechanics:Array<String> = info != null && info.mechanics != null ? info.mechanics : [];
+		// caben dos renglones
+		var text:String = mechanics.length < 3 ? mechanics.join('\n') : mechanics[0] + '\n' + mechanics.slice(1).join(', ');
+		var list:FlxText = value(4, mechanics.length > 0 ? text : 'None');
+		if (mechanics.length > 2) list.fieldWidth = 330;
+	}
+
+	function bestAccuracy(song:String):Float
+	{
+		var key:String = Highscore.formatSong(song, 0);
+		return Highscore.songRating.exists(key) ? Highscore.songRating.get(key) * 100 : 0;
+	}
+
+	/** Las misiones, con su estrella de vineta, y lo que dan todas. Con una sola y sin premio, en el centro. */
+	function buildStars()
+	{
+		var stars:Array<OverworldMission> = OverworldData.stars(node);
+		var path:Bool = OverworldData.hasSecret(OverworldData.loadCached(world), node);
+		var item:String = node.item != null && Items.info(node.item) != null ? node.item : null;
+		var prize:Bool = path || item != null;
+
+		if (stars.length == 1 && !prize)
+		{
+			var done:Bool = OverworldData.hasStar(world, node, stars[0]);
+			var txt:FlxText = UndertaleUI.text(0, 455, 0, describe(stars[0]), done ? FlxColor.WHITE : WAITING);
+			txt.x = Math.round(640 - (50 + txt.width) / 2) + 50;
+			page.add(UndertaleUI.star(txt.x - 50, 454, done ? 'menu_full' : 'menu_empty', 3));
+			page.add(txt);
+			return;
+		}
+
+		var step:Float = stars.length < 3 ? 66 : (stars.length < 4 ? 60 : 46);
+		var y:Float = stars.length < 3 ? 412 : (stars.length < 4 ? 386 : 380);
+		if (stars.length == 1) y = 454;
+		for (star in stars)
+		{
+			var done:Bool = OverworldData.hasStar(world, node, star);
+			page.add(UndertaleUI.star(230, y, done ? 'menu_full' : 'menu_empty', 3));
+			page.add(UndertaleUI.text(280, y + 1, prize ? 520 : 780, describe(star), done ? FlxColor.WHITE : WAITING));
+			var extra:String = done ? '' : note(star);
+			if (extra.length > 0) page.add(UndertaleUI.text(280, y + 32, 520, extra, UndertaleUI.GRAY, LEFT, 16));
+			y += step;
+		}
+		if (!prize) return;
+
+		var line:FlxSprite = new FlxSprite(806, 374).makeGraphic(4, 194, 0xFF464650);
+		line.scrollFactor.set();
+		page.add(line);
+		var all:Bool = OverworldData.allStars(world, node);
+		page.add(UndertaleUI.text(812, 384, 260, 'ALL STARS', all ? UndertaleUI.YELLOW : UndertaleUI.GRAY, CENTER, 24, UndertaleUI.HUD_FONT));
+		var icon:FlxSprite = path ? UndertaleUI.picture(0, 418, 'items/secret_path', 4) : UndertaleUI.item(0, 420, item, 4);
+		icon.x = Math.round(942 - icon.width / 2);
+		page.add(icon);
+		var text:String = path ? 'Opens a\nsecret path' : Items.info(item).name.split(' ').join('\n');
+		if (OverworldData.waitingItem(world, node) != null) text = 'Make room\nfor it!';
+		// dos renglones, mas juntos que los de un FlxText
+		for (i => part in text.split('\n')) page.add(UndertaleUI.text(812, 496 + i * 28, 260, part, FlxColor.WHITE, CENTER));
+	}
+
+	static function describe(star:OverworldMission):String
+		return switch (star.type)
+		{
+			case 'normal': 'Beat the song normally';
+			case 'remix': 'Beat the remix';
+			case 'accuracy': 'Finish with more than ${star.value}% accuracy';
+			case 'misses': 'Finish with fewer than ${Std.int(star.value)} misses';
+			case 'key': 'Find the secret key';
+			default: '???';
+		}
+
+	/** El renglon pequeno de una estrella que falta: lo que se lleva hecho o lo que hace falta antes. */
+	function note(star:OverworldMission):String
+	{
+		if (star.type == 'remix' && remix && !remixOpen) return 'Beat the song normally first';
+		if (star.type == 'accuracy' && bestAccuracy(node.song) > 0) return 'Your best: ${CoolUtil.floorDecimal(bestAccuracy(node.song), 2)}%';
+		if (star.type == 'misses' && Highscore.getMisses(node.song) > -1) return 'Your best: ${Highscore.getMisses(node.song)} misses';
+		return '';
+	}
+}

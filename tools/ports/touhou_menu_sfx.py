@@ -29,6 +29,7 @@ SOUNDS = {
     'menu_ok': 'se_ok00.wav',          # aceptar
     'menu_cancel': 'se_cancel00.wav',  # volver
     'menu_invalid': 'se_invalid.wav',  # algo que no se puede elegir (bloqueado)
+    'extend': 'se_extend.wav',         # vida extra: el 1-Up del inventario (19/12/2026)
 }
 
 

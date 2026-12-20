@@ -173,6 +173,16 @@ class Main extends Sprite
 				return null;
 			};
 		}
+		// -newgame: el modo historia, de cero (partida-nueva.bat, que antes guarda una copia) y cierra el juego. Con -mute, en memoria.
+		if (launchArgs.contains('-newgame'))
+		{
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				Sys.exit(backend.ProgressSetter.newGame() ? 0 : 1);
+				return null;
+			};
+		}
 		#if debug
 		// -check-worlds: revisa todos los mundos (con la partida completa), lo escribe en
 		// check_worlds.txt junto al exe y se cierra
@@ -317,6 +327,7 @@ class Main extends Sprite
 			{
 				initDirectLaunch();
 				FlxG.autoPause = false;
+				#if debug menuPresses(); #end
 				// -forget: borra la marca de "ya visitada" de esa tienda en la partida
 				if (launchArgs.contains('-forget')) states.GasterShopState.forgetVisit(shopToOpen);
 				return new states.GasterShopState(shopToOpen, false);
@@ -324,17 +335,25 @@ class Main extends Sprite
 		}
 		else
 		#end
-		// -danmaku <jefe> [-dm-god] [-dm-bot] [-dm-attack <n>] [-dm-menu <menu> <s>]: abre el minijuego de un castillo como desde Extras
-		// (sin tocar el mapa). -extras [-extras-all]: abre el menu de Extras.
+		// -danmaku <nivel> [-dm-god] [-dm-bot] [-dm-attack <n>] [-dm-from <s>] [-dm-power <p>] [-dm-bomb <s>] [-dm-player <jugable>[:<traje>]] [-dm-select]
+		// [-dm-menu <menu> <s>]: abre el danmaku de un castillo como desde Extras (sin tocar el mapa). -extras [-extras-all]: el menu de Extras.
 		if (launchArgs.contains('-danmaku') || launchArgs.contains('-extras'))
 		{
-			var bossIndex:Int = launchArgs.indexOf('-danmaku');
-			var boss:String = bossIndex > -1 && bossIndex + 1 < launchArgs.length ? launchArgs[bossIndex + 1] : null;
+			function after(name:String):String
+			{
+				var at:Int = launchArgs.indexOf(name);
+				return at > -1 && at + 1 < launchArgs.length ? launchArgs[at + 1] : null;
+			}
+			var level:String = after('-danmaku');
+			var player:Array<String> = after('-dm-player') != null ? after('-dm-player').split(':') : [];
 			#if debug
 			states.DanmakuState.godMode = launchArgs.contains('-dm-god');
 			states.DanmakuState.bot = launchArgs.contains('-dm-bot');
-			var attackIndex:Int = launchArgs.indexOf('-dm-attack');
-			if (attackIndex > -1 && attackIndex + 1 < launchArgs.length) states.DanmakuState.startAttackIndex = Std.parseInt(launchArgs[attackIndex + 1]);
+			if (after('-dm-attack') != null) states.DanmakuState.startAttackIndex = Std.parseInt(after('-dm-attack'));
+			if (after('-dm-from') != null) states.DanmakuState.startAt = Std.parseFloat(after('-dm-from'));
+			if (after('-dm-power') != null) states.DanmakuState.startPower = Std.parseFloat(after('-dm-power'));
+			if (after('-dm-bomb') != null) states.DanmakuState.bombAt = Std.parseFloat(after('-dm-bomb'));
+			if (player.length > 0) states.DanmakuSelectState.debugPick = player.join(':');
 			// -dm-menu <pause|over|clear> <segundos>: abre ese menu (o la victoria) a esa altura, para capturarlo sin teclado
 			var menuIndex:Int = launchArgs.indexOf('-dm-menu');
 			if (menuIndex > -1 && menuIndex + 2 < launchArgs.length)
@@ -344,7 +363,7 @@ class Main extends Sprite
 			}
 			states.ExtrasState.showAll = launchArgs.contains('-extras-all');
 			#end
-			states.DanmakuState.noSave = boss != null; // las pruebas directas no tocan la partida
+			states.DanmakuState.noSave = level != null; // las pruebas directas no tocan la partida
 			// -dm-map <mundo> <nodo>: como si se entrara desde ese castillo (al ganar, su cancion; sin apuntar nada)
 			var mapIndex:Int = launchArgs.indexOf('-dm-map');
 			if (mapIndex > -1 && mapIndex + 2 < launchArgs.length)
@@ -358,8 +377,10 @@ class Main extends Sprite
 			{
 				initDirectLaunch();
 				FlxG.autoPause = false;
+				#if debug menuPresses(); #end
 				if (forget) backend.DanmakuData.resetSave();
-				if (boss != null) return new states.DanmakuState(boss, mapIndex > -1);
+				if (level != null && launchArgs.contains('-dm-select')) return new states.DanmakuSelectState(level, mapIndex > -1);
+				if (level != null) return new states.DanmakuState(level, mapIndex > -1, player[0], player.length > 1 ? player[1] : (player.length > 0 ? 'default' : null));
 				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
 				return new states.ExtrasState();
 			};
@@ -424,12 +445,25 @@ class Main extends Sprite
 					states.OverworldState.reset();
 					// -shot: si la ventana arranca sin foco, flixel se pausaria y la captura no llegaria nunca
 					if (launchArgs.contains('-shot')) FlxG.autoPause = false;
+					#if debug
+					// -press sin -shot: recorrer el mapa y lo que se abra desde el (tiendas, danmaku...) sin teclas simuladas
+					else if (launchArgs.contains('-press'))
+					{
+						FlxG.autoPause = false;
+						menuPresses();
+					}
+					#end
 
 					// Como el juego normal (sin mundo o con el de por defecto): se sigue donde se dejo
 					// a BF. Pidiendo otro mundo concreto, o con -from, se empieza en ese mundo.
 					var normalStart:Bool = worldToPlay == null || worldToPlay == backend.OverworldData.DEFAULT_WORLD;
 					var restored:Bool = arriveFrom == null && warpFrom == null && normalStart && states.OverworldState.restorePosition();
 
+					#if debug
+					// -node <id>: BF empieza en ese nodo (tiene que estar abierto: ver -stars)
+					var nodeArg:Int = launchArgs.indexOf('-node');
+					if (nodeArg > -1 && nodeArg + 1 < launchArgs.length) states.OverworldState.curNodeId = launchArgs[nodeArg + 1];
+					#end
 					states.OverworldState.arrivingFrom = arriveFrom;
 					states.OverworldState.arrivingByWarp = warpFrom;
 					// como en el juego: la llegada por un warp empieza al abrirse el iris (no durante la carga)

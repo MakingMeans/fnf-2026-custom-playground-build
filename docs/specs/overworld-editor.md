@@ -1,6 +1,6 @@
 # Overworld: el editor
 
-> Estado: probado y commiteado (último bloque grande, 16/11/2026) · Última revisión: 13/12/2026
+> Estado: probado y commiteado (último bloque grande, 16/11/2026) · Última revisión: 19/12/2026
 > Manual completo con teclas y tutorial: `docs/OVERWORLD.md`, secciones 1-4
 
 Editor visual de mundos (`source/states/editors/OverworldEditorState.hx`). El editor y sus avisos van **en
@@ -27,6 +27,8 @@ español** (lo del jugador, en inglés). Se abre desde el menú de editores o co
 - E salta al siguiente aviso; U muestra las flechas de desbloqueo; F resalta lo de delante de BF.
 - CTRL+T prueba el mundo; CTRL+SHIFT+T prueba desde el nodo elegido.
 - Pestañas: Nodo, Camino, Deco, Mundo, Capas. Botones "Crear submundo", "Crear pareja", "Ir al destino".
+- **Estrellas** (19/12/2026, pestaña Nodo): una línea con `remix <canción>`, `precision <%>`, `fallos <n>`, `llave <id>` y `objeto <id>`, separados por comas
+  (`OverworldData.starsText` y `setStarsText`). Lo que no entienda, lo dice y no lo guarda. Con alguna, "Su salida secreta desbloquea" se abre al tenerlas todas.
   En un `warp` o un `exit`, "Pareja (id allí)" es su campo `pair`. En un camino, "Lo abre" tiene además `*` (cualquiera de las
   dos puntas).
 

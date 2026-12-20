@@ -112,7 +112,7 @@ La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 | Mundo | Tema | Orden de los niveles | Castillos | Especial |
 |---|---|---|---|---|
 | `world0` | Meseta roja con 14 tuberías grises y sus carteles, impares arriba y pares abajo | — | — | `tuberia-1`..`tuberia-14` |
-| `world1` | Pradera, con tres islotes en el mar | `w1-2` (la casa azul, donde empieza la partida) → `w1-1` (rojo), o `w1-3` → ... → `w1-6` → castillo final → puente → `w1-7` (casa, en el islote) → `w1-8` (en el agua) → W2, o `w1-9` (rojo, en el anillo de rocas) → castillo del islote → W6 | Grass Castle, Islet Castle | Yellow Switch (`palacio`), lo abre `w1-1`. De la casa se baja a W3X cuando se ha llegado desde allí |
+| `world1` | Pradera, con tres islotes en el mar | `w1-2` (la casa azul, donde empieza la partida) → `w1-3` → ... → `w1-6` → castillo final → puente → `w1-7` (casa, en el islote) → `w1-8` (en el agua) → W2. Con todas las estrellas: de `w1-2`, `w1-1`; de `w1-8`, `w1-9` (en el anillo de rocas) → castillo del islote → W6 | Let There Be Light, Red Terror | Yellow Switch (`palacio`), lo abre `w1-1`. De la casa se baja a W3X cuando se ha llegado desde allí |
 | `world2` | Volcán marrón con agua: una cascada baja del cráter al mar | `w2-1` → `w2-2` (en el puente) → `w2-3` → castillo → tubería gris, y `w2-4` (en el lago) → `w2-5` (rojo) → `w2-6` → castillo final → tubería verde | Falls Castle, Cliff Castle | Green Switch (`palacio`), justo encima de `w2-5`, que lo abre. Los caminos cerrados están tapados por rocas, menos en el agua |
 | `world3` | Subterráneo con cristales de hielo | `w3-1` → ... → `w3-8` (`w3-3` y `w3-4` rojos, `w3-7` casa) → castillo | Crystal Castle | Tienda `gaster_w3`, la abre `w3-4`. De `w3-3`, en el puente del río, se nada a la cueva que sale en W6 |
 | `world4` | Infierno. Se llega por la tubería verde de W1X | `w4-1` (rojo) abre dos ramas: `w4-2` → ... → castillo → `w4-6`, `w4-7` → castillo final → estrella; y `w4-8` → palacio | Ash Castle, Inferno Castle | Red Switch. Los caminos cerrados están tapados por rocas, solo en el suelo |
@@ -131,14 +131,33 @@ La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 | `world3x` | Dos islas nevadas y un islote verde, debajo de W1 en el mapa principal. Es la vuelta al principio desde el Lost World | tubería dorada → `x3-1` → `x3-2` (las setas) → a nado → castillo → puente → `x3-3` (en el islote) → casa azul de W1 | Homeward Castle, como el del Lost World | Calcado del dibujo del usuario. El islote (`mound`) sale con un terremoto al superar el castillo |
 | `worldl` | Lost World: el camino de la captura del usuario sobre el cielo negro, con menos nodos. BF anda a 72 px/s | `wl-1` → ... → `wl-4` → castillo → palacio → tubería dorada a W3X | Lost Castle, con la torre suelta del castillo de Bowser (`smw_lost_castle`) | Black Switch. Se llega desde W13 por detrás del castillo de Bowser. Las estrellas que forman las letras parpadean (`twinkle()`) |
 
-- Todos los niveles son de prueba (`tutorialN` con `quick-end.lua`: acaban solos a
+- Menos en W1, todos los niveles son de prueba (`tutorialN` con `quick-end.lua`: acaban solos a
   los 3 s y cuentan sin fallos). Qué canciones hay hechas y dónde están puestas: `docs/CANCIONES.md`. IDs neutros para cambiar las canciones sin renombrar nada.
 - **Palacios del "!"** (amarillo W1, verde W2, rojo W4, azul W5, naranja W8, morado W9, café W10 y negro Lost World): niveles
   con el aspecto del interruptor. Llevan a la sala de su botón, que da la carta de su color (`cards.md`).
-- **Ningún castillo lleva jefe de danmaku** (13/12/2026, el usuario): se guardan para más adelante (`danmaku.md`).
+- **Danmaku**: hoy solo en el castillo de W1 (`danmaku.md`).
 - **Tiendas de Gaster**: W3, W5, W6 y W8 (`gaster-shop.md`).
 - **Música** (14/12/2026): cada mundo tiene la suya, `music/overworld/<mundo>.ogg`, de TH06 a TH16; las eligió el usuario. La lista, en
   `docs/OVERWORLD.md`, "Música de Touhou"; se sacan con `tools/ports/touhou_music.py`.
+
+## W1, el primero con canciones (19/12/2026)
+
+Lo eligió el usuario (`docs/PLAN_W1.md`). 16 estrellas y 1.726 EXP la primera vez. El menú previo y las estrellas, en `pre-song-menu.md`; los objetos, en `items.md`.
+
+| Nodo | Canción | Estrellas, además de superarla | Con todas |
+|---|---|---|---|
+| `w1-2` | Lo-Fight | Superar el remix, Lo-Fight Erect | Camino secreto a `w1-1` |
+| `w1-1` | Parish | — | — |
+| `palacio` | — (Yellow Switch) | — | — |
+| `w1-3` | Poems n' Thorns | — | — |
+| `w1-4` | Miku | — | — |
+| `w1-5` | Chocolate Milk | Superar el remix, Vanilla Milk | Sunky's Cereal |
+| `w1-6` | World Is Mine | — | — |
+| `castillo-final` | Let There Be Light (antes, el danmaku de Daiyousei) | — | — |
+| `w1-7` | Ursed | — | — |
+| `w1-8` | Bad Day | Encontrar la llave secreta; más del 80 % de precisión | Camino secreto a `w1-9`, y de ahí a W6 |
+| `w1-9` | High School Conflict | — | — |
+| `castillo-islote` | Red Terror | Menos de 30 fallos | Tarnished Oil |
 
 ## Quién genera cada uno
 
@@ -163,13 +182,15 @@ Ninguno.
 
 ## Mundos de prueba (no borrar por separado)
 
-| Mundo | Para qué## Mundos de prueba
+## Mundos de prueba
 
 Borrados el 16/12/2026 (decisión del usuario): `test_graph`, `test_subworld`, `test_world2`, `test_hub` (el grafo de la autoprueba
 del editor) y `pilot_island` (isla de muestra con tiles de SMW), con sus lanzadores de `tests/`, `tools/build_pilot_island.py` y el
 fondo `overworld/backgrounds/smw_sea`, que solo usaba la isla. Si hicieran falta, están en git (commit `96792dc`).
 
-indows/bin/assets/shared/overworlds/`.
+## Reglas
+
+- Al borrar un mundo, borrarlo también de `export/*/windows/bin/assets/shared/overworlds/`.
 - Qué es pared y qué es suelo: los colores de W1 y W6 los reconoce `OverworldTerrain.classify`; un mundo con otra
   paleta lo dice en su campo `terrain` y el aspecto de sus caminos en `roads` (`overworld-data.md`).
 - Un fondo en mosaico necesita fotogramas sin recortar y de tamaño múltiplo del periodo de su patrón.
@@ -196,3 +217,4 @@ Hasta la última fila, con los números de antes (tabla de arriba).
 | 14/12/2026 | El montículo y la escalera de W3X, ocultos hasta superar el castillo; entretanto, W1 con su costa entera |
 | 14/12/2026 | Música definitiva de los 19 mundos. El grafo se queda como está (decisión del usuario) |
 | 16/12/2026 | Borrados los mundos de prueba y la isla piloto |
+| 19/12/2026 | W1 con canciones, estrellas, objetos y danmaku; `w1-1` y el anillo pasan a abrirse con todas las estrellas de `w1-2` y `w1-8` |

@@ -391,6 +391,7 @@ class SteamUnlockedStage extends BikiniStage
 
 	function createHearts(x:Float, y:Float, scale:Float)
 	{
+		if (play.cardHud != null) play.cardHud.lift = y > 360 ? 56 : 0; // las cartas y los objetos, encima de los corazones
 		for (i in 0...5)
 		{
 			var heart:FlxSprite = new FlxSprite().loadGraphic(Paths.image(HUD + '1'));

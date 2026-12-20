@@ -439,13 +439,13 @@
   },
   "vanilla-milk": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 5,
+   "difficulty": 4,
    "length": 194,
    "mechanics": []
   },
   "chocolate-milk": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 1,
+   "difficulty": 2,
    "length": 160,
    "mechanics": []
   },
@@ -853,7 +853,7 @@
   },
   "world-is-mine": {
    "mod": "Vocaloid Pack",
-   "difficulty": 1,
+   "difficulty": 2,
    "length": 258,
    "mechanics": []
   },
@@ -951,7 +951,7 @@
   },
   "poems-n-thorns": {
    "mod": "Doki Doki Takeover Plus",
-   "difficulty": 1,
+   "difficulty": 2,
    "length": 139,
    "mechanics": []
   },
@@ -1030,7 +1030,7 @@
   },
   "lo-fight-erect": {
    "mod": "V.S. Whitty X-PANSION",
-   "difficulty": 4,
+   "difficulty": 3,
    "length": 194,
    "mechanics": []
   },
@@ -1048,7 +1048,7 @@
   },
   "parish": {
    "mod": "Mid-Fight Masses",
-   "difficulty": 1,
+   "difficulty": 2,
    "length": 109,
    "mechanics": []
   },
@@ -1127,7 +1127,7 @@
   },
   "ursed": {
    "mod": "Hit Single",
-   "difficulty": 1,
+   "difficulty": 3,
    "length": 166,
    "mechanics": [
     "Heart health"
@@ -1135,7 +1135,7 @@
   },
   "let-there-be-light": {
    "mod": "Hit Single",
-   "difficulty": 1,
+   "difficulty": 3,
    "length": 307,
    "mechanics": [
     "Swapped sides",
@@ -1252,7 +1252,7 @@
   },
   "red-terror": {
    "mod": "Funky Murder Night",
-   "difficulty": 2,
+   "difficulty": 3,
    "length": 262,
    "mechanics": []
   },

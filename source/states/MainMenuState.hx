@@ -326,9 +326,13 @@ class MainMenuState extends MusicBeatState
 				// el modo historia es el overworld (el menu de semanas, si no hay mundo)
 				if (backend.OverworldData.exists(backend.OverworldData.DEFAULT_WORLD))
 				{
-					// recien abierto el juego, BF sale del inicio del primer mundo; si se
-					// salio del mapa con ESC, vuelve al mismo mapa y nodo
-					if (!OverworldState.menuFromMap) OverworldState.reset();
+					// recien abierto el juego, BF sale donde se quedo la ultima vez (19/12/2026; si no hay sitio guardado, del
+					// inicio del primer mundo); si se salio del mapa con ESC, vuelve al mismo mapa y nodo
+					if (!OverworldState.menuFromMap)
+					{
+						OverworldState.reset();
+						OverworldState.restorePosition();
+					}
 					OverworldState.menuFromMap = false;
 					MusicBeatState.switchState(new OverworldState());
 				}

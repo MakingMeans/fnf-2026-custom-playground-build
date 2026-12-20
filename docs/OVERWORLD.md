@@ -577,14 +577,12 @@ que abren algo en ellos (la de Bad Day vuelve a salir en la canción) y olvida l
 
 ### EXP: la moneda de las tiendas
 
-Superar un nivel (`level`) **por primera vez** desde el mapa da la EXP de su canción: 500, o la que diga
-`assets/shared/data/overworld_songs.json`. Repetirlo da el 20 % de esa. Sale la pantalla de EXP ganada de Friday Night
-Dustin' (`PlayState.showExpGain`: todo a negro, "+ N EXP" contando con su sonido `levelup`, 2,6 s) y luego se vuelve al
-mapa. La EXP se guarda al momento en la partida
-(`FlxG.save.data.overworldXP`, `getXP`/`addXP`) y los niveles que ya la dieron, en
-`FlxG.save.data.overworldXPGiven` (`"mundo::nodo"`): reiniciar un mundo con R no la vuelve a dar entera. La
-tienda de Gaster enseña la que se tiene (cuadro "EXP:" encima del de diálogo) y con ella se paga la mejora para llevar dos
-cartas (`docs/specs/cards.md`). Prueba de la pantalla sin sumar EXP: `run_songtest.ps1 -Song <canción> -Exp 20`.
+Superar una canción **por primera vez** desde el mapa da su EXP: sus segundos por el multiplicador de su dificultad (`docs/specs/pre-song-menu.md`). Repetirla da el 20 %. Sale
+la pantalla de EXP ganada de Friday Night Dustin' (`PlayState.showExpGain`: todo a negro, "+ N EXP" contando con su sonido `levelup`, 2,6 s) y luego se vuelve al
+mapa. La EXP se guarda al momento en la partida (`FlxG.save.data.overworldXP`, `getXP`/`addXP`) y las canciones que ya la dieron, en
+`FlxG.save.data.overworldXPGiven` (`"song::<canción>"`): reiniciar un mundo con R no la vuelve a dar entera. La
+tienda de Gaster enseña la que se tiene (cuadro "EXP:" encima del de diálogo); qué vende y qué compra, en `docs/specs/gaster-shop.md`. Prueba de la pantalla sin sumar EXP:
+`run_songtest.ps1 -Song <canción> -Exp 20`.
 
 ### Regla: tuberías grises
 
@@ -730,7 +728,11 @@ de la build al repo. También existe **Guardar como...** para elegir la ruta a m
       "secretUnlocks": [],            // lo que abre su salida secreta (solo niveles)
       "secretMode": "fc",             // "fc" = pocos fallos | "accuracy" = precision minima | "song" = lo decide la cancion
       "secretMisses": 0,              // con "fc": fallos maximos permitidos
-      "secretAccuracy": 95            // con "accuracy": % minimo
+      "secretAccuracy": 95,           // con "accuracy": % minimo
+      "remix": "",                    // la otra version de su cancion (menu previo)
+      "missions": [],                 // sus otras estrellas: {"type": "remix|accuracy|misses|key", "value": 80, "key": ""}; con alguna,
+                                      // secretUnlocks se abre al tenerlas todas y secretMode no se mira
+      "item": ""                      // el objeto que da con todas (docs/specs/items.md)
     }
   ],
 
@@ -858,21 +860,21 @@ desbloquea; en *Camino*, la carretera y si BF anda, nada o trepa. Cada roca o ma
 un clic y usa la barra *Mover / Copiar / Borrar* (bloquea los TILES con F3 para no coger la hierba de debajo). **CTRL+S**
 guarda en la build (para probar sin compilar) y en el repo (`assets/shared/overworlds/world1.json`); **CTRL+T** lo prueba.
 
-Todos sus niveles son de prueba: qué canciones hay hechas y cómo ponerlas en un nodo, en `docs/CANCIONES.md`.
+Desde el 19/12/2026 tiene sus canciones y sus estrellas: la tabla, en `docs/specs/worlds.md` («W1, el primero con canciones»). Los demás mundos siguen con canciones de prueba.
 
 | Nodo | Qué es |
 |---|---|
-| `w1-2` | La casa azul, donde empieza la partida (abierta). Abre `w1-1` y `w1-3` |
+| `w1-2` | La casa azul, donde empieza la partida (abierta). Abre `w1-3` y, con sus dos estrellas, `w1-1` |
 | `w1-1` | Nivel rojo a la izquierda de la casa. Abre el palacio |
 | `salida-sur` | La bajada de la casa al islote de W3X. Se abre al llegar desde allí |
 | `tuberia` | Tubería gris a W0 (`world0`, "Warp Zone"), que abre `castillo-final`. Pareja de su `tuberia-1` |
-| `palacio` | Yellow Switch, el palacio amarillo del "!", a la izquierda. Es un nivel normal, sin llave |
+| `palacio` | Yellow Switch, el palacio amarillo del "!", a la izquierda. Es un interruptor (`docs/specs/cards.md`) |
 | `w1-3` ... `w1-6` | La vuelta a la pradera |
-| `castillo-final` | Grass Castle, la torre con el cartel del 1, en la meseta. Abre el puente al islote |
+| `castillo-final` | La torre con el cartel del 1, en la meseta. Antes de su canción, el danmaku. Abre el puente al islote |
 | `w1-7` | La casa del islote |
-| `w1-8` | Nivel en el agua. Abre las dos rutas: al norte, `salida-norte` (W2); al este, el anillo (W6) |
-| `w1-9` | Nivel rojo en el anillo de rocas (de momento normal; se propuso como minijefe de danmaku) |
-| `castillo-islote` | Islet Castle, el castillo del otro islote, cuadrado con las esquinas redondeadas. Abre `salida-este` (W6) |
+| `w1-8` | Nivel en el agua. Abre, al norte, `salida-norte` (W2) y, con sus tres estrellas, el anillo, al este (W6) |
+| `w1-9` | Nivel rojo en el anillo de rocas |
+| `castillo-islote` | El castillo del otro islote, cuadrado con las esquinas redondeadas. Abre `salida-este` (W6) |
 
 **Tuberías, castillos y estrellas** (las imágenes con `pipe`, `castle` o `star` en el nombre) no van
 centradas en su nodo como las demás: BF se pone encima, así que su cuerpo (sin la sombra negra) se centra
@@ -930,118 +932,16 @@ El chart de esas carpetas lleva `"song": "Tutorial"` (reutilizan audio y eventos
 los scripts solo en `data/tutorial/`. Ahora también los carga de la carpeta del chart (`Song.loadedSongName`), así
 cada copia puede tener los suyos.
 
-## Minijuego danmaku (05/12/2026)
+## Danmaku de los castillos (rehecho el 19/12/2026)
 
-Un shoot 'em up de balas en vertical, de diseño propio (inspirado en el género, no copia ningún Touhou: ni personajes
-ni patrones). La interfaz, los fondos, las balas y los menús son los de Touhou Tales of Danmaku (Nyux, MIT). El usuario pidió un jefe distinto por castillo. **Se juega solo la primera vez** que se entra
-en el castillo y luego empieza la canción. Desde el menú principal, **EXTRAS** deja repetirlo cuando se quiera.
+Desde el 19/12/2026 es un nivel de balas con **Reimu o Marisa**, hecho con los sprites, los patrones y los fondos de *Touhou Tales of Danmaku* (Nyux, MIT; copia de
+las piezas en `art/tales_of_danmaku/`). Los ocho jefes de antes (instrumentos de música, con BF) se borraron. Todo el detalle está en `docs/specs/danmaku.md`.
 
-**En el mapa.** Un nodo `level` con el campo `danmaku` (id del jefe) pasa primero por `states/DanmakuState.hx` si ese
-jefe aún no está en `danmakuDone`. En el editor, el campo "Danmaku:" de la pestaña Nodo (vacío = sin jefe; en las
-tiendas el mismo campo es "Tienda:"). `checkWorld` avisa si el jefe no existe.
-- Al ganar se apunta el castillo y **no hay menú**: sale el STAGE CLEAR de ToD con su tarjeta de resultados
-  (puntuación, tiempo, fallos, bombas) mientras BF sube trepando hasta salirse por arriba; la música se apaga, se
-  desvanece y se funde a negro (3,4 s + 0,5 + 0,5); luego la canción (desde el mapa) o Extras (`win`,
-  `buildStageClear`, `updateOutro`; pedidos del 05 y 06/12/2026).
-- Balas, enemigos y efectos del jefe salen de ToD; el tercer ataque de cada jefe usa rayos, rebotes, gravedad y
-  balas que se parten (detalle en `docs/specs/danmaku.md`).
-- La pausa y el game over son los de ToD (BACK TO MAP/EXTRAS, RESTART). Tras 3 derrotas, el game over ofrece también
-  "SKIP TO THE SONG" (también lo apunta).
-- R dos veces en el mapa olvida los castillos de ese mundo (`DanmakuData.forgetDone`).
+**En el mapa.** Un nodo `level` con el campo `danmaku` (el id de un nivel de `data/danmaku/`) lo pide antes de su canción, **hasta que se gana una vez**: en el menú previo,
+PLAY lleva a elegir jugable. No se puede saltar. Hoy lo lleva uno: `castillo-final` de W1 (`castle1`, con Daiyousei). Desde EXTRAS se repite cuando se quiera.
+En el editor, el campo "Danmaku:" de la pestaña Nodo (vacío = sin él; en las tiendas el mismo campo es "Tienda:"). `checkWorld` avisa si ese nivel no existe.
 
-Desde el 13/12/2026 **ningún castillo lleva jefe** (el usuario prefiere guardarlos): se entra directo a la canción, y los jefes ya vistos se
-repiten en EXTRAS. La tabla dice en qué mundo estaba cada uno.
-
-| Jefe | Castillo | Campo | Música (Touhou, de las copias del usuario) |
-|---|---|---|---|
-| `conch` (Tidal Conch) | W1 | isla (mar) | *Akutagawa Ryuunosuke's Kappa ~ Candid Friend* (TH10) |
-| `sentinel` (Speaker Sentinel) | W6 | bosque | *The Dark Side of Fortune* (TH10) |
-| `metronome` (Star Metronome) | W12 | estrellas | *Crystallized Silver* (TH07) |
-| `turntable` (Dune Turntable) | W2 | desierto (el de antes; W2 ya no lo es) | *Plain Asia* (TH08) |
-| `crystal` (Echo Crystal) | W3 | cueva | *Green-Eyed Jealousy* (TH11) |
-| `amp` (Iron Amplifier) | W5 | fortaleza | *Phantom Ensemble* (TH07) |
-| `drum` (Magma Drum) | W4 | lava | *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (TH11) |
-| `maestro` (The Dark Maestro) | W11 | castillo | *Flight of the Bamboo Cutter ~ Lunatic Princess* (TH08) |
-
-**Cómo se juega.** Unos 25 s de oleadas de enemigos y luego el jefe con 4 ataques (5 el último): normal, carta de
-hechizo, normal, carta.
-- Hay 3 vidas y 3 bombas.
-- El poder (1 a 4) añade micrófonos y disparos.
-- Concentrado (FOCUS) se va más despacio y se ve el punto de impacto. **El choque es tal cual se ve**: una bala
-  da si algún píxel del punto (7x7) pisa un píxel sólido de la bala, girada si gira; el halo semitransparente de las
-  bolas no cuenta (`bulletHits`, máscaras por fotograma). El punto, el anillo y el dibujo de BF van centrados en el
-  mismo píxel (`placePlayer`: el dibujo de BF no está centrado en su fotograma, ver "BF centrado").
-- Rozar balas da puntos.
-- Arriba del todo se recogen solos los objetos.
-- Una carta capturada sin morir ni bombear da bono. Si se acaba el tiempo, se pasa al siguiente ataque.
-- La ventana pierde el foco = pausa.
-
-**Controles.** Sección propia DANMAKU en Opciones > Controles: Up/Left/Down/Right (flechas y WASD), Shoot (Z, J),
-Bomb (X, K), Focus (SHIFT, L); en mando, cruceta/stick, A/gatillo, X/Y y bumpers. Pausa con ACCEPT o BACK. El panel
-de la derecha enseña las teclas que haya configuradas.
-
-**Datos.**
-- Cada jefe es `data/danmaku/<id>.json`: nombre, castillo, sitio, música, campo, colores, oleadas (`waves`), `bossAt`
-  y ataques. Las balas se describen con emisores (`ring`, `spiral`, `fan`, `rain`, `rise`, `sides`, `lanes`,
-  `stopaim`); los campos que faltan toman su valor por defecto (`DanmakuData.num/str/flag`).
-- Arte: `tools/build_danmaku.py` (Pillow y numpy). Genera el atlas `images/danmaku/sprites` (balas, objetos, BF,
-  enemigos y los jefes).
-- Fondos e interfaz: diseño de **Touhou Tales of Danmaku** (ver abajo), con `python tools/ports/tales_of_danmaku.py`.
-
-**Interfaz de Tales of Danmaku** (pedida el 05/12/2026). Diseño tomado de
-https://github.com/NyuxRGB/Touhou-Tales-of-Danmaku (licencia MIT, © 2026 Nyux; sprites de Nyux). Las piezas usadas
-están copiadas en `art/tales_of_danmaku/` con su LICENSE, así que el script no necesita el repositorio.
-- Marco (`danmaku/frame`): su bosque rojo (`menubg`) a x2 y oscurecido al 42 % (`FRAME_DIM`), con el hueco del campo
-  y su borde de 1 px #333. Lo usan el minijuego y Extras.
-- Panel: rótulos en **Sburbits** con los colores de ToD (Hi-Score amarillo, Score y Graze gris, Life lila, Bomb verde,
-  Power rojo, Notes azul) y cifras en **Press Start 2P**; vidas y bombas con sus gemas (`danmaku/gems/*`). Nítidas a
-  32 y a 16 px (cada píxel de la fuente = 2 de pantalla, como el arte).
-- Campo de 320x352 (640x704 en pantalla): lo más grande que cabe a x2 con el panel al lado (pedido el 05/12/2026; antes
-  260x336). Las `x` de las oleadas de los JSON están escritas para 260 de ancho y se escalan (`DATA_W`, `dataX`); los
-  carriles de `lanes` reparten el ancho en 8. Mientras se juega se esconde el contador de FPS (taparía el tiempo).
-- Campo: barra del jefe de 4 px a todo lo ancho (roja; morada en las cartas), tiempo dorado arriba a la izquierda, nombre
-  de la carta y bono arriba a la derecha.
-- Rótulos del centro como su "stage card": franja oscura, etiqueta dorada (CASTLE N, BOSS), raya, nombre y descripción.
-- Al declarar una carta su nombre sale grande en el centro y sube a la esquina; detrás, su fondo gira en dos capas en
-  sentidos contrarios (0,22 y -0,38 rad/s, la segunda al 55 %) con viñeta radial y un destello blanco
-  (`declareSpell`, `updateSpellBg`; son los números de `SpellcardBackground.ts`).
-- Fondos de cada campo (`danmaku/fields/<campo>`, se repiten en vertical a 20 px/s) y de sus cartas
-  (`danmaku/spells/<campo>`). Los que no tienen uno de ToD a juego van recoloreados (degradado sobre la luminancia, con
-  el brillo medio de la imagen de origen):
-
-| Campo | Fondo | Cartas |
-|---|---|---|
-| `island` | lago (stage 2) | flores de Daiyousei, en turquesa |
-| `forest` | bosque (stage 1) | la de la stage 1 |
-| `snow` | lago, helado | copos de Cirno |
-| `desert` | tierra (stage 3), arena | dragones de Meiling |
-| `cave` | bosque, azul oscuro | plumas de Mystia |
-| `fortress` | tierra, gris piedra | la de la stage 1, acero |
-| `lava` | tierra, rojo | dragones, en llamas |
-| `bowser` | lago, rojo sangre | plumas, carmesí y oro |
-
-  La sombra de encima de cada campo (`shade` del JSON del jefe) se bajó: los fondos de ToD ya son oscuros.
-- Efectos de sonido: los de Touhou 10, sacados con `python tools/ports/touhou_sfx.py`. `build_danmaku.py` solo
-  escribe un sonido sintetizado si falta.
-- Música: `python tools/ports/touhou_music.py` (`music/danmaku/<id>`, con su bucle en `music/loops.json`).
-
-**Partida.**
-- `danmakuDone`: castillos que ya no lo piden.
-- `danmakuCleared`: jefes vencidos ("CLEARED" en Extras).
-- `danmakuSeen`: jefes vistos. Los que no se han visto salen como "???" en Extras.
-- `danmakuHiScore`: récord por jefe.
-
-**Arranques directos** (`tests/test-danmaku.bat [jefe]`, `tests/test-extras.bat`). Estos dos valen también en release:
-- `-danmaku <jefe>`: juega ese jefe sin tocar la partida.
-- `-extras`: abre el menú de Extras.
-
-Solo en debug:
-- `-dm-god`: invencible.
-- `-dm-bot`: dispara, esquiva y acepta solo.
-- `-dm-attack <n>`: empieza en ese ataque del jefe.
-- `-dm-map <mundo> <nodo>`: como si se entrara desde ese castillo; al ganar, su canción, sin apuntar nada.
-- `-extras-all`: todos los jefes disponibles.
-- `-dm-forget`: borra de la partida todo lo del minijuego.
+**R dos veces** en el mapa olvida los castillos de ese mundo (`DanmakuData.forgetDone`).
 
 ## BF centrado (05/12/2026)
 

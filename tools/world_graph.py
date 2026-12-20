@@ -5,6 +5,7 @@ Uso:  python tools/world_graph.py            resumen y uniones entre mundos
 
 Lee los mundos de assets/shared/overworlds/ y aplica las reglas de OverworldData (isUnlocked, isPathUnlocked, partnerOpen...).
 Dos comprobaciones: desde W1 se llega a todo, y partidas al azar en las que nunca se pierde el camino de vuelta.
+La salida secreta de un nivel (todas sus estrellas) cuenta como un paso aparte, despues de superarlo: `<nodo>#secret`.
 """
 import json
 import os
@@ -14,10 +15,17 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORLDS = ['world%d' % i for i in range(15)] + ['world1x', 'world2x', 'world3x', 'worldl']
 START = ('world1', 'w1-2')
+SECRET = '#secret'
 
 
 def code(world):
     return 'W' + world[len('world'):].upper()
+
+
+def by_of(path):
+    """Quien abre un camino con condicion: un nodo, su salida secreta o '*' (cualquiera de sus puntas)."""
+    by = path['unlockedBy']
+    return by + SECRET if by and path.get('secret') else by
 
 
 class Game:
@@ -30,8 +38,12 @@ class Game:
         self.paths = [(w, p) for w in WORLDS for p in self.file[w]['paths']]
         self.openers = {}  # nodo -> los niveles que lo abren
         for (w, i), n in self.node.items():
-            for target in n.get('unlocks') or []:
-                self.openers.setdefault((w, target), []).append((w, i))
+            for field, suffix in (('unlocks', ''), ('secretUnlocks', SECRET)):
+                for target in n.get(field) or []:
+                    self.openers.setdefault((w, target), []).append((w, i + suffix))
+        self.levels = {k for k, n in self.node.items() if n['type'] == 'level'}
+        self.secrets = {o for openers in self.openers.values() for o in openers if o[1].endswith(SECRET)}
+        self.secrets |= {(w, by_of(p)) for w, p in self.paths if p['unlockedBy'] and p.get('secret')}
         self.edges = {}
         for w, p in self.paths:
             self.edges.setdefault((w, p['a']), []).append((w, p, (w, p['b'])))
@@ -74,7 +86,7 @@ class Game:
     def door_reached(self, door, done, seen):
         """Si en su mundo hay un camino abierto hasta esa salida."""
         for world, path, end in self.edges.get(door, []):
-            by = path['unlockedBy']
+            by = by_of(path)
             if by and not (door in done or end in done if by == '*' else (world, by) in done):
                 continue
             if self.opened_here(end, done) or (self.node[end]['type'] == 'warp' and self.open_node(end, done, seen)):
@@ -82,7 +94,7 @@ class Game:
         return False
 
     def open_path(self, world, path, done, seen):
-        a, b, by = (world, path['a']), (world, path['b']), path['unlockedBy']
+        a, b, by = (world, path['a']), (world, path['b']), by_of(path)
         if not self.open_node(a, done, seen) or not self.open_node(b, done, seen):
             return False
         return not by or (a in done or b in done if by == '*' else (world, by) in done)
@@ -107,12 +119,16 @@ class Game:
                     pending.append(key)
         return found
 
+    def to_do(self, found, done):
+        """Los niveles a los que se llega y las salidas secretas de los que ya se han superado."""
+        return {k for k in found if k in self.levels} | {s for s in self.secrets if (s[0], s[1][:-len(SECRET)]) in done & found}
+
     def play(self, cut=None, skip=()):
         """Se juega todo lo que se puede (menos los niveles de `skip`). Devuelve lo superado, lo visitado y adonde se llega."""
         done, seen = set(), {START[0]}
         while True:
             found = self.reach(START, done, seen, cut)
-            now = {k for k in found if self.node[k]['type'] == 'level' and k not in skip}
+            now = {k for k in self.to_do(found, done) if k not in skip}
             worlds = {k[0] for k in found}
             if now == done and worlds <= seen:
                 return done, seen, found
@@ -128,11 +144,12 @@ class Game:
             found = self.reach(here, done, seen)
             assert before <= found, ('sin vuelta a', before - found, 'desde', here)
             before = found
-            left = sorted(k for k in found if self.node[k]['type'] == 'level' and k not in done)
+            left = sorted(self.to_do(found, done) - done)
             if not left:
                 return steps, found
             here = rng.choice(left)
             done.add(here)
+            here = (here[0], here[1].replace(SECRET, ''))
             steps += 1
 
     # ------------------------------------------------------------ quien abre que
@@ -140,7 +157,8 @@ class Game:
         """Quien abre un camino: 'uno' (superar el nivel de una punta abre la otra), 'dos' (cualquiera de las dos), 'lejos' (un nivel
         que no esta en ninguna punta), 'vecino' (se abre desde el otro mundo) o 'entrada' (nadie: ya esta abierto)."""
         a, b, by = (world, path['a']), (world, path['b']), path['unlockedBy']
-        forward, back = a in self.openers.get(b, []), b in self.openers.get(a, [])
+        opened = lambda end: [(w, i.replace(SECRET, '')) for w, i in self.openers.get(end, [])]
+        forward, back = a in opened(b), b in opened(a)
         if by == '*' or (forward and back):
             return 'dos'
         if forward or back or by in (path['a'], path['b']):
@@ -168,19 +186,20 @@ class Game:
 def main(args):
     game = Game()
     done, seen, found = game.play()
-    levels = [k for k, n in game.node.items() if n['type'] == 'level']
+    levels = sorted(game.levels)
     unions = sorted({tuple(sorted(pair)) for pair in game.doors.items()})
-    print('%d mundos, %d nodos (%d niveles), %d caminos y %d uniones entre mundos' % (len(WORLDS), len(game.node), len(levels), len(game.paths), len(unions)))
+    print('%d mundos, %d nodos (%d niveles, %d con salida secreta), %d caminos y %d uniones entre mundos'
+          % (len(WORLDS), len(game.node), len(levels), len(game.secrets), len(game.paths), len(unions)))
     missing = set(game.node) - found
     print('Se llega a todo desde %s de %s: %s' % (START[1], code(START[0]), 'si' if not missing else 'NO, falta %s' % sorted(missing)))
     rng = random.Random(1)
     for _ in range(300):
         steps, reached = game.random_play(rng)
-        assert steps == len(levels) and reached == found
+        assert steps == len(levels) + len(game.secrets) and reached == found
     print('300 partidas en orden al azar: todas acaban con los %d niveles y siempre hay vuelta atras' % len(levels))
 
     for level in levels:  # sin superar cada uno de los niveles, por si algun atajo lleva a una puerta que abre el
-        game.play(skip={level})
+        game.play(skip={level, (level[0], level[1] + SECRET)})
     print('Puertas que llevan a un sitio cerrado: %s' % (', '.join('%s %s -> %s' % (code(a[0]), a[1], code(b[0])) for a, b in sorted(game.closed)) or 'ninguna'))
 
     grey = [u for u in unions if 'world0' in (u[0][0], u[1][0])]

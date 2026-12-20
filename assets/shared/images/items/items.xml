@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="items.png">
+	<SubTexture name="one_up0000" x="0" y="0" width="16" height="15"/>
+	<SubTexture name="sunky_cereal0000" x="18" y="0" width="16" height="15"/>
+	<SubTexture name="tarnished_oil0000" x="36" y="0" width="16" height="15"/>
+</TextureAtlas>

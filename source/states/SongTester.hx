@@ -54,6 +54,9 @@ class SongTester extends FlxBasic
 	var noHud:Bool = false;
 	/** -quitaftershots: cierra el juego en cuanto el script ha recogido la ultima de -winshots (portadas: no espera al final). */
 	var quitAfterShots:Bool = false;
+	var lifeLog:Bool = false;
+	var nextLife:Float = 0;
+	var lives:Array<String> = [];
 	var wroteWinShot:Bool = false;
 	var taken:Array<String> = [];
 	var log:Array<String> = [];
@@ -182,6 +185,7 @@ class SongTester extends FlxBasic
 		// editor de charts): para probar el final de una cancion larga sin esperarla entera
 		var memIndex:Int = args.indexOf('-memreport');
 		if (memIndex > -1 && memIndex + 1 < args.length) tester.memReportEvery = Std.parseFloat(args[memIndex + 1]) * 1000;
+		tester.lifeLog = args.contains('-lifelog');
 		var startIndex:Int = args.indexOf('-start');
 		if (startIndex > -1 && startIndex + 1 < args.length)
 		{
@@ -671,6 +675,12 @@ class SongTester extends FlxBasic
 		while (shots.length > 0 && lastPos >= shots[0])
 			capture(shots.shift(), play);
 
+		// -lifelog (19/12/2026): la vida y los fallos de cada segundo, para probar objetos y cartas
+		if (lifeLog && lastPos >= nextLife)
+		{
+			nextLife = (Math.floor(lastPos / 1000) + 1) * 1000;
+			lives.push('${Math.round(lastPos / 1000)}:${Math.round(play.health * 1000) / 1000}/${play.songMisses}/${backend.Items.active.length}');
+		}
 		if (winShots.length > 0 && lastPos >= winShots[0] && !FileSystem.exists('song_winshot.txt'))
 		{
 			var seconds:String = Std.string(Math.round(winShots.shift() / 100) / 10);
@@ -742,6 +752,7 @@ class SongTester extends FlxBasic
 '));
 		if (finished) return;
 		finished = true;
+		if (lives.length > 0) log.push('Vida (segundo:vida/fallos/objetos en uso): ' + lives.join(' '));
 
 		var play:PlayState = PlayState.instance;
 		if (play != null) log.push('Final: segundo ${Math.round(lastPos / 100) / 10}, puntos ${play.songScore}, fallos ${play.songMisses}, vida ${Math.round(play.health * 100) / 100}');

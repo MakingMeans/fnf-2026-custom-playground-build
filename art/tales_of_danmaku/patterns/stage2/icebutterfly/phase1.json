@@ -1,0 +1,152 @@
+{
+  "S2_ICEBUTTERFLY_FIRSTCIRCLE_E": {
+    "type": "circle",
+    "bullet": "jellybean",
+    "color": "blue",
+    "count": 16,
+    "speed": 100,
+    "startAngle": "PI/4",
+    "delay": 2.7,
+    "cooldown": 0.45,
+    "maxShots": 1,
+    "difficulties": [
+      "EASY"
+    ]
+  },
+  "S2_ICEBUTTERFLY_SECONDCIRCLE_E": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "cyan",
+    "count": 16,
+    "speed": 100,
+    "startAngle": "PI/4",
+    "delay": 2.8,
+    "cooldown": 0.45,
+    "maxShots": 1,
+    "difficulties": [
+      "EASY"
+    ]
+  },
+  "S2_ICEBUTTERFLY_FIRSTCIRCLE_NH": {
+    "type": "circle",
+    "bullet": "jellybean",
+    "color": "blue",
+    "count": 22,
+    "speed": 100,
+    "startAngle": "PI/4",
+    "delay": 2.7,
+    "cooldown": 0.45,
+    "maxShots": 1,
+    "difficulties": [
+      "NORMAL",
+      "HARD"
+    ]
+  },
+  "S2_ICEBUTTERFLY_SECONDCIRCLE_NH": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "cyan",
+    "count": 22,
+    "speed": 100,
+    "startAngle": "PI/4",
+    "delay": 2.8,
+    "cooldown": 0.45,
+    "maxShots": 1,
+    "difficulties": [
+      "NORMAL",
+      "HARD"
+    ]
+  },
+  "S2_ICEBUTTERFLY_FIRSTCIRCLE_L": {
+    "type": "circle",
+    "bullet": "jellybean",
+    "color": "blue",
+    "count": 30,
+    "speed": 100,
+    "startAngle": "PI/4",
+    "delay": 2.7,
+    "cooldown": 0.45,
+    "maxShots": 1,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "S2_ICEBUTTERFLY_SECONDCIRCLE_L": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "cyan",
+    "count": 30,
+    "speed": 100,
+    "startAngle": "PI/4",
+    "delay": 2.8,
+    "cooldown": 0.45,
+    "maxShots": 1,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "S2_ICEBUTTERFLY_GRAYBURST_E": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "gray",
+    "count": 8,
+    "speed": 200,
+    "speedProfile": [
+      { "speed": 200, "duration": 0.05 },
+      { "speed": 0, "duration": 0.05 },
+      { "speed": 0, "duration": 1.1 },
+      { "speed": 70, "duration": 0.5 }
+    ],
+    "startAngle": 0,
+    "rotStep": "PI/24",
+    "delay": 0.1,
+    "cooldown": 0.4,
+    "maxshots": 6,
+    "difficulties": [
+      "EASY"
+    ]
+  },
+  "S2_ICEBUTTERFLY_GRAYBURST_NH": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "gray",
+    "count": 10,
+    "speed": 200,
+    "speedProfile": [
+      { "speed": 200, "duration": 0.05 },
+      { "speed": 0, "duration": 0.05 },
+      { "speed": 0, "duration": 1.1 },
+      { "speed": 70, "duration": 0.5 }
+    ],
+    "startAngle": 0,
+    "rotStep": "PI/24",
+    "delay": 0.1,
+    "cooldown": 0.4,
+    "maxshots": 6,
+    "difficulties": [
+      "NORMAL",
+      "HARD"
+    ]
+  },
+  "S2_ICEBUTTERFLY_GRAYBURST_L": {
+    "type": "circle",
+    "bullet": "ball",
+    "color": "gray",
+    "count": 14,
+    "speed": 200,
+    "speedProfile": [
+      { "speed": 200, "duration": 0.05 },
+      { "speed": 0, "duration": 0.05 },
+      { "speed": 0, "duration": 1.1 },
+      { "speed": 70, "duration": 0.5 }
+    ],
+    "startAngle": 0,
+    "rotStep": "PI/24",
+    "delay": 0.1,
+    "cooldown": 0.4,
+    "maxshots": 6,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  }
+}

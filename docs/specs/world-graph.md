@@ -78,11 +78,12 @@ puente sin abrir: el mapa no enseña un camino que aún no se puede usar.
 2. **Se llega a todo** desde la casa azul: los 240 nodos y los 145 niveles.
 3. **Siempre hay vuelta**: en cualquier orden, se puede volver a todos los sitios por los que se ha pasado. No hay callejones sin
    salida.
-4. **Ninguna puerta lleva a un sitio cerrado**: donde se llega hay siempre un camino abierto.
+4. **Ninguna puerta lleva a un sitio cerrado**: donde se llega hay siempre un camino abierto. Una excepción, vista el 19/12/2026 y que ya estaba: si se entra a W6 por el río
+   y se gana su castillo sin pasar por `w6-2` ni `w6-3`, la tubería gris de W0 deja en la de W6 sin camino abierto. Se vuelve por ella, así que nadie se queda atrapado.
 5. Cada tubería gris la abre un castillo de su mundo, y cada salida, el nivel que tiene al lado.
 
 Las cuatro primeras las comprueba `python tools/world_graph.py` (un minuto y medio): juega 300 partidas ganando los niveles en un
-orden al azar y, además, una sin cada uno de los niveles. Se ejecuta al cambiar un camino, un desbloqueo o una unión.
+orden al azar y, además, una sin cada uno de los niveles. La salida secreta de un nivel (todas sus estrellas) cuenta como un paso aparte. Se ejecuta al cambiar un camino, un desbloqueo o una unión.
 
 ## Con palabras de grafos
 
@@ -110,3 +111,4 @@ la isla de W1X, a la que no se llega hasta que se abre su estrella.
 | Fecha | Cambio |
 |---|---|
 | 13/12/2026 | Primera versión, con los mundos ya numerados |
+| 19/12/2026 | `w1-1` y `w1-9` se abren con todas las estrellas de `w1-2` y `w1-8`; `world_graph.py` cuenta esas salidas secretas como un paso más |

@@ -8,14 +8,14 @@ Cómo se pasa de una pantalla a otra y qué música suena en cada una. La portad
 
 ```
 TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState (DEFAULT_WORLD o la posición guardada)
-                              │                    ├─ nivel ──▶ (DanmakuState si tiene jefe; hoy, ninguno) ──▶ PlayState ──▶ mapa
+                              │                    ├─ nivel ──▶ PreSongSubState ──▶ (DanmakuSelectState ──▶ DanmakuState, la primera vez, si lo tiene) ──▶ PlayState ──▶ mapa
                               │                    ├─ interruptor ──▶ SwitchRoomState (la carta) ──▶ mapa
                               │                    ├─ tienda ──▶ GasterShopState ──▶ mapa
                               │                    ├─ inventario y tutorial: encima del mapa (InventorySubState, OverworldTutorialSubState)
                               │                    └─ ESC ──▶ MainMenuState (menuFromMap: BACK/Story vuelven al mapa)
                               ├─ Freeplay ──▶ PlayState ──▶ Freeplay
                               ├─ Codes ──▶ CodesState
-                              ├─ Extras ──▶ ExtrasState ──▶ DanmakuState ──▶ Extras
+                              ├─ Extras ──▶ ExtrasState ──▶ DanmakuSelectState ──▶ DanmakuState ──▶ Extras
                               ├─ Achievements ──▶ AchievementsMenuState (sin fundido, como la portada)
                               └─ Mods, Credits, Options y, con la tecla de depuración, los editores (MasterEditorMenu: Overworld Editor)
 ```
@@ -31,7 +31,7 @@ TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState
 
 Desde el 18/12/2026, al estilo de Hakurei II: primero el mod (carrusel), luego la canción (tabla). Todo, en
 `specs/freeplay.md`.
-- Las canciones de niveles aún cerrados en la partida (`OverworldData.lockedSongs()`) y las de códigos sin conseguir
+- Las canciones de niveles aún cerrados en la partida, los remixes sin superar su normal (`OverworldData.lockedSongs()`) y las de códigos sin conseguir
   (`CodesState.lockedCodeSongs()`) salen como «? ? ?». Las que no son de ningún nivel salen siempre.
 - Una sola dificultad: Hard (`Difficulty.defaultList = ['Hard']`; carga `<song>-hard.json` o el chart base).
 - Sonidos de Touhou 11 al moverse y salida de Mario's Madness al elegir (`sounds/freeplay/start`): destello, zoom y fundido en 3 s.
@@ -54,7 +54,7 @@ Desde el 18/12/2026, al estilo de Hakurei II: primero el mod (carrusel), luego l
 | Mapas | Por mundo (ver `worlds.md`) | `music/overworld/<mundo>.ogg` |
 | Códigos | *Higan Retour* (TH09) | `music/codes.ogg` |
 | Opciones | *The Sky Where Cherry Blossoms Flutter Down* (TH16) | `music/options.ogg` |
-| Danmaku | Tema de cada jefe | `music/danmaku/<id>.ogg` |
+| Danmaku | La de cada nivel (hoy, *Lunate Elf*, TH06) | `music/danmaku/<id>.ogg` |
 | Tienda de Gaster | La del mod | `music/gaster_shop` |
 
 - Toda la música de Touhou sale de los juegos del usuario (`touhou_music.py`). Nunca descargar música.

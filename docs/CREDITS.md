@@ -358,37 +358,25 @@ que documenta thtk). Todas son de ZUN:
 - *Flower Viewing Mound ~ Higan Retour* (Touhou 9, *Phantasmagoria of Flower View*): pantalla de códigos.
 - *The Sky Where Cherry Blossoms Flutter Down* (Touhou 16, *Hidden Star in Four Seasons*): opciones.
 
-Temas de jefe del minijuego danmaku de los castillos (mismo método):
+Danmaku de los castillos (mismo método):
 
-- *Akutagawa Ryuunosuke's Kappa ~ Candid Friend* (Touhou 10): castillo 1.
-- *The Dark Side of Fortune* (Touhou 10): castillo 2.
-- *Crystallized Silver* (Touhou 7): castillo 3.
-- *Plain Asia* (Touhou 8): castillo 4.
-- *Green-Eyed Jealousy* (Touhou 11): castillo 5.
-- *Phantom Ensemble* (Touhou 7): castillo 6.
-- *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (Touhou 11): castillo 7.
-- *Flight of the Bamboo Cutter ~ Lunatic Princess* (Touhou 8): castillo de Bowser.
+- *Lunate Elf* (Touhou 6, *The Embodiment of Scarlet Devil*): castillo 1, nivel y jefa.
 
 Efectos de sonido del minijuego: los de Touhou 10 (*Mountain of Faith*, `th10.dat`), sacados con
 `tools/ports/touhou_sfx.py`. Sonidos de los menús (portada, menú principal, logros y Freeplay: mover, aceptar, volver y
 «no se puede»): los de Touhou 11 (*Subterranean Animism*, `th11.dat`), sacados con `tools/ports/touhou_menu_sfx.py`.
 
-El minijuego en sí (BF, jefes, enemigos y patrones) es de diseño propio, hecho por código en
-`tools/build_danmaku.py` y `tools/danmaku_pixel.py` (los jefes y los enemigos antiguos, dibujados imitando el
-estilo de pixel art de Touhou Tales of Danmaku); no usa personajes de Touhou. Las balas, los objetos y parte de los
-enemigos son los de Touhou Tales of Danmaku (abajo).
+Reimu Hakurei, Marisa Kirisame y Daiyousei son de *Touhou Project* (ZUN / Team Shanghai Alice).
 
-### Interfaz, fondos, balas y menús del minijuego: Touhou Tales of Danmaku
+### Danmaku: Touhou Tales of Danmaku
 
-- Diseño de la interfaz, fondos de los campos y de las cartas de hechizo, el bosque rojo del marco, las gemas de vida y
-  bomba, las balas (algunos colores recoloreados), los objetos de poder y puntos (pequeños y grandes), los disparos de BF (amuletos), los enemigos (polilla, espíritus,
-  hada, mandrágora, mariposa de hielo y remolino, recoloreados y combinados en enemigos nuevos), los efectos del jefe
-  (carga, golpe, explosión) y su sonido de carga, el diseño de la pausa, el game over y el STAGE CLEAR, y sus sonidos
-  de menú (pausa, mover, elegir, game over): [Touhou Tales of Danmaku](https://github.com/NyuxRGB/Touhou-Tales-of-Danmaku), de **Nyux** (licencia MIT,
-  © 2026 Nyux; copia de la licencia en `art/tales_of_danmaku/LICENSE`). Algunos fondos van recoloreados.
+- Desde el 19/12/2026, el danmaku está hecho con [Touhou Tales of Danmaku](https://github.com/NyuxRGB/Touhou-Tales-of-Danmaku), de **Nyux** (licencia MIT,
+  © 2026 Nyux; copia de la licencia en `art/tales_of_danmaku/LICENSE`): los sprites y retratos de Reimu, Marisa y Daiyousei, los enemigos, las balas, los objetos, los
+  patrones de la primera fase y sus oleadas, los números de cada jugable, las bombas (Fantasy Seal y Master Spark), los fondos, el marco, las gemas, el diseño de la
+  pausa, el game over y el STAGE CLEAR, y sus sonidos. Rehecho en Haxe para este juego; algunos fondos, trajes y balas van recoloreados.
 - Fuente **Sburbits**: JewishDanny (2023), basada en *Courierstuck* de ducdat0507 (FontStruct); Open Font License.
 - Fuente **Press Start 2P**: CodeMan38 (The Press Start 2P Project Authors, 2012); SIL Open Font License 1.1.
-- Importado con `tools/ports/tales_of_danmaku.py` (las balas, con `tools/build_danmaku.py`).
+- Importado con `tools/ports/tales_of_danmaku.py` (los sprites, con `tools/build_danmaku.py`).
 
 ## Pendiente de confirmar
 
@@ -419,4 +407,6 @@ enemigos son los de Touhou Tales of Danmaku (abajo).
   anillo de la luna y los kanjis son nuestros: los dibuja `tools/build_menu_art.py`.
 - **Letra del anillo**: P052, la versión libre de Palatino de URW++ (`ArtifexSoftware/urw-base35-fonts`, AGPL con excepción para documentos). Los cuatro
   kanjis del título, con KaiTi. Los dos van ya dibujados.
+- **Objetos y estrellas del inventario** (19/12/2026): nuestros, `tools/build_items.py`. El cuadro, la letra y el corazón son los de Undertale (Toby Fox), como en las cartas. Sunky es
+  de LooneyDude.
 - **Visiones del menú**: capturas de este mismo juego; las canciones y los mapas que salen en ellas están acreditados arriba.

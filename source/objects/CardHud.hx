@@ -3,8 +3,9 @@ package objects;
 import backend.Cards;
 
 /**
- * Las cartas que se llevan en la cancion, en pequeno en la esquina de abajo a la izquierda: salen al empezar, se esconden y
- * vuelven un momento cuando una hace algo (la amarilla avisa, la cafe salva). Va en camOther y no tapa ninguna flecha.
+ * Las cartas y los objetos que se llevan en la cancion, en pequeno en la esquina de abajo a la izquierda: salen al empezar, se
+ * esconden y vuelven un momento cuando uno hace algo (la amarilla avisa, la cafe y el 1-Up salvan). Va en camOther y no tapa
+ * ninguna flecha.
  */
 class CardHud extends FlxSpriteGroup
 {
@@ -13,10 +14,14 @@ class CardHud extends FlxSpriteGroup
 	static inline final FIRST_SHOW:Float = 4;
 	static inline final USE_SHOW:Float = 2.4;
 
+	/** Cuanto mas arriba van, si la cancion tiene algo en esa esquina (los corazones de SteamUnlocked). */
+	public var lift:Float = 0;
+
 	var cards:Map<String, FlxSprite> = [];
 	var time:Float = FIRST_SHOW; // lo que queda a la vista
 	var slide:Float = 0; // 0 escondidas, 1 fuera
-	var used:String = null;
+	var items:Array<{id:String, spr:FlxSprite, spent:Bool}> = [];
+	var used:FlxSprite = null;
 	var useTime:Float = 0;
 
 	public function new()
@@ -37,8 +42,26 @@ class CardHud extends FlxSpriteGroup
 			cards.set(id, card);
 			add(card);
 		}
+		for (id in backend.Items.active)
+		{
+			if (backend.Items.info(id) == null) continue;
+			var icon:FlxSprite = UndertaleUI.item(x, 0, id, 4);
+			x += icon.width + GAP;
+			items.push({id: id, spr: icon, spent: false});
+			add(icon);
+		}
 		scrollFactor.set();
 		place();
+	}
+
+	/** Un objeto hace su efecto y se gasta: salta a la vista y se queda en gris. */
+	public function useItem(id:String)
+	{
+		var item = Lambda.find(items, entry -> entry.id == id && !entry.spent);
+		if (item == null) return;
+		item.spent = true;
+		item.spr.color = 0xFF666670;
+		jump(item.spr);
 	}
 
 	/** La carta hace su efecto: salta a la vista. `spent` = se gasta en esta cancion (se queda en gris). */
@@ -46,15 +69,22 @@ class CardHud extends FlxSpriteGroup
 	{
 		var card:FlxSprite = cards.get(id);
 		if (card == null) return;
-		time = Math.max(time, USE_SHOW);
-		used = id;
-		useTime = 0;
+		jump(card);
 		if (spent) card.color = 0xFF666670;
+	}
+
+	function jump(spr:FlxSprite)
+	{
+		time = Math.max(time, USE_SHOW);
+		used = spr;
+		useTime = 0;
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		// los segundos a la vista cuentan desde que suena la cancion: con una intro larga (SteamUnlocked) no llegaban a verse
+		if (PlayState.instance != null && PlayState.instance.startingSong) return;
 		time -= elapsed;
 		slide = FlxMath.bound(slide + (time > 0 ? elapsed : -elapsed) / 0.3, 0, 1);
 		useTime += elapsed;
@@ -64,10 +94,10 @@ class CardHud extends FlxSpriteGroup
 	function place()
 	{
 		visible = slide > 0;
-		for (id => card in cards)
+		for (card in members)
 		{
-			var y:Float = FlxG.height - (card.height + GAP * 2) * FlxEase.quadOut(slide);
-			if (id == used && useTime < 0.6) y -= Math.abs(Math.sin(useTime / 0.3 * Math.PI)) * 26;
+			var y:Float = FlxG.height - (card.height + GAP * 2 + lift) * FlxEase.quadOut(slide);
+			if (card == used && useTime < 0.6) y -= Math.abs(Math.sin(useTime / 0.3 * Math.PI)) * 26;
 			card.y = Math.round(y);
 		}
 	}

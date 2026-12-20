@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="stars.png">
+	<SubTexture name="map_full0000" x="0" y="0" width="11" height="11"/>
+	<SubTexture name="map_empty0000" x="13" y="0" width="11" height="11"/>
+	<SubTexture name="menu_full0000" x="26" y="0" width="11" height="11"/>
+	<SubTexture name="menu_empty0000" x="39" y="0" width="11" height="11"/>
+</TextureAtlas>

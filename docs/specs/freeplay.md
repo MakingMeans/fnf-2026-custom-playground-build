@@ -1,6 +1,6 @@
 # Freeplay
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 18/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 19/12/2026
 > Maquetas: `.claude/maquetas-freeplay/` (local; las elegidas, `capturas/hk_1b.png` sin la lista de abajo y `hk_2a.png`)
 
 El Freeplay al estilo del mod Hakurei II (pedido el 18/12/2026). Primero se elige el mod de origen en un carrusel de
@@ -39,8 +39,8 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 
 - `groups`: en el orden del carrusel. `id` = nombre de su portada; `songs` = ids de canción (`Paths.formatToSongPath`).
 - Una canción de las semanas que no esté en ningún grupo ni en `hidden` va a `extras` (así no se pierde una nueva).
-- `songs.<id>`: `difficulty` 1-10 (0 o sin poner = sin estrellas), `length` en segundos (también la usa la EXP del mapa,
-  `SongRewards.seconds`), `mechanics` (en inglés, lo ve el jugador) y `mod` (el mod de origen, el «from» del panel).
+- `songs.<id>`: `difficulty` 1-10 (0 o sin poner = sin estrellas), `length` en segundos (con la dificultad, también da la EXP del mapa,
+  `SongRewards.firstXP`), `mechanics` (en inglés, lo ve el jugador) y `mod` (el mod de origen, el «from» del panel).
 - Sin `freeplay.json`, un grupo por semana (su `storyName`).
 - No escribe nada en la partida.
 
@@ -66,7 +66,7 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 
 ## Invariantes (no romper)
 
-- Solo salen abiertas las canciones de niveles ya abiertos en el mapa (`OverworldData.lockedSongs()`) y las de códigos
+- Solo salen abiertas las canciones de niveles ya abiertos en el mapa y los remixes cuya normal ya se ha superado (`OverworldData.lockedSongs()`) y las de códigos
   conseguidos (`CodesState.lockedCodeSongs()`); las demás cuentan en el total y se ven como «? ? ?» (decisión del 18/12).
 - Extras = los mods de una y dos canciones (decisión del 18/12); Markov va con Doki Doki Takeover. También están ahí, por decisión
   suya, Laughing Fit e Ievan Polkka BF Mix, las dos del pack Vocaloid en el concierto de Project Funkin.
@@ -89,4 +89,5 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 | Fecha | Cambio |
 |---|---|
 | 18/12/2026 | Freeplay nuevo al estilo de Hakurei II: carrusel de mods, tabla de canciones, buscador, portadas oficiales |
+| 19/12/2026 | Las trece canciones de W1 se abren al llegar a su nodo, y los remixes al superar la normal; dificultad de las trece, la que decidió el usuario |
 | 18/12/2026 | Corregido tras su revisión: letras repetidas, ficha con sitios fijos, 76 portadas que no llenaban el cuadro y las mecánicas en la misma letra |

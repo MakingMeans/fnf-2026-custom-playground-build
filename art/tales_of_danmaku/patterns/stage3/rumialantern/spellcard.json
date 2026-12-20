@@ -1,0 +1,110 @@
+{
+  "RUMIALANTERN_DARK_TENTACLES": {
+    "type": "orbit",
+    "bullet": "ball",
+    "color": "purple",
+    "count": 7,
+    "angularVel": "PI/5",
+    "radialVel": 75,
+    "startAngle": 0,
+    "delay": 0.1,
+    "cooldown": 0.1
+  },
+  "RUMIALANTERN_DARK_STARS_ENH": {
+    "type": "orbit",
+    "bullet": "star",
+    "color": "yellow",
+    "count": 10,
+    "angularVel": "-PI/5",
+    "radialVel": 150,
+    "startAngle": "PI/8",
+    "delay": 1.8,
+    "cooldown": 1.8,
+    "difficulties": [
+      "EASY",
+      "NORMAL",
+      "HARD"
+    ]
+  },
+  "RUMIALANTERN_DARK_STARS_INV_H": {
+    "type": "orbit",
+    "bullet": "star",
+    "color": "yellow",
+    "count": 10,
+    "angularVel": "PI/5",
+    "radialVel": 150,
+    "startAngle": "-PI/8",
+    "delay": 2.7,
+    "cooldown": 1.8,
+    "difficulties": [
+      "HARD"
+    ]
+  },
+  "RUMIALANTERN_DARK_STARS_L": {
+    "type": "orbit",
+    "bullet": "star",
+    "color": "yellow",
+    "count": 10,
+    "angularVel": "-PI/5",
+    "radialVel": 150,
+    "startAngle": "PI/8",
+    "delay": 1.2,
+    "cooldown": 1.2,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "RUMIALANTERN_DARK_STARS_INV_L": {
+    "type": "orbit",
+    "bullet": "star",
+    "color": "yellow",
+    "count": 10,
+    "angularVel": "PI/5",
+    "radialVel": 150,
+    "startAngle": "-PI/8",
+    "delay": 1.8,
+    "cooldown": 1.2,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  },
+  "RUMIALANTERN_RICE_CIRCLE_N": {
+    "type": "circle",
+    "bullet": "rice",
+    "color": "yellow",
+    "count": 24,
+    "speed": 50,
+    "rotStep": "PI/12",
+    "delay": 2.5,
+    "cooldown": 2.5,
+    "difficulties": [
+      "NORMAL"
+    ]
+  },
+  "RUMIALANTERN_RICE_CIRCLE_H": {
+    "type": "circle",
+    "bullet": "rice",
+    "color": "yellow",
+    "count": 36,
+    "speed": 50,
+    "rotStep": "PI/12",
+    "delay": 2.5,
+    "cooldown": 2.5,
+    "difficulties": [
+      "HARD"
+    ]
+  },
+  "RUMIALANTERN_RICE_CIRCLE_L": {
+    "type": "circle",
+    "bullet": "rice",
+    "color": "yellow",
+    "count": 42,
+    "speed": 50,
+    "rotStep": "PI/12",
+    "delay": 2.5,
+    "cooldown": 2.5,
+    "difficulties": [
+      "LUNATIC"
+    ]
+  }
+}

@@ -136,6 +136,8 @@ class TerminationStage extends BaseStage
 
 		// "Very Hard": +28,8 % de vida perdida y +5,1 % ganada (los eventos lo cambian luego)
 		baseGain = play.healthGain;
+		// el 1-Up (docs/specs/items.md) vuelve a la mitad de lo que le queda de barra
+		play.itemRevive = function() play.health = floor + (2 - floor) / 2;
 		baseLoss = play.healthLoss;
 		play.healthGain = baseGain * 1.051;
 		play.healthLoss = baseLoss * 1.288;

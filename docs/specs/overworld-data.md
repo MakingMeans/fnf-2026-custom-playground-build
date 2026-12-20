@@ -1,6 +1,6 @@
 # Overworld: formato, partida y validación
 
-> Estado: probado y commiteado (ampliado hasta el 05/12/2026); `overworldVisited` (07/12/2026), `camera`, `terrain`, `roads` y regiones (13/12/2026) sin probar · Última revisión: 14/12/2026
+> Estado: probado y commiteado (ampliado hasta el 05/12/2026); `overworldVisited` (07/12/2026), `camera`, `terrain`, `roads` y regiones (13/12/2026) y estrellas (19/12/2026) sin probar · Última revisión: 19/12/2026
 > Formato comentado campo a campo: `docs/OVERWORLD.md`, sección "5. Formato del JSON"
 
 Todo lo que es dato del mapa: el JSON de cada mundo, lo que se guarda en la partida y las comprobaciones que avisan
@@ -24,7 +24,8 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
 - **Nodo**: `id`, `x`/`y` (centro, en píxeles del mapa), `type` (`level|world|empty|exit|warp|shop|door`), `image`,
   `anim`, `animDone`, `fps`, `name`, `song`, `week`, `difficulty` (no se usa: todo es Hard), `world`, `unlocked`,
   `unlocks`, `needLevels`, `secretUnlocks`, `secretMode` (`fc|accuracy|song`), `secretMisses`, `secretAccuracy`,
-  `key`, `shop`, `danmaku`, `pair` (en un `warp` o un `exit`: el `id` de su pareja en el mundo `world`; solo hace falta si
+  `key`, `shop`, `danmaku` (el nivel que se juega antes de su canción la primera vez), `remix` (la otra versión de su canción), `missions`
+  (`[{type, value, key}]`: sus estrellas además de la de superarlo; `pre-song-menu.md`), `item` (lo que da con todas; `items.md`), `pair` (en un `warp` o un `exit`: el `id` de su pareja en el mundo `world`; solo hace falta si
   entre los dos mundos hay más de una puerta, o si la pareja es del otro tipo: una tubería que sale por un camino).
 - **Camino**: `a`, `b`, `points` (curvas), `dots`/`dotAnim`/`dotSpacing`, `unlockedBy` (un nodo, o `*`: cualquiera de las dos puntas), `secret`, `road`, `move`
   (`walk|swim|climb`), `style` (`''|rainbow`).
@@ -47,16 +48,18 @@ sitio del mundo de verdad.
 
 | Clave | Contenido |
 |---|---|
-| `overworldProgress` | `"<mundo>::<nodo>"` superado; `#secret` salida secreta; `#key` nodo con llave ya abierto |
+| `overworldProgress` | `"<mundo>::<nodo>"` superado; `#star-<misión>` cada estrella que no es la primera; `#secret` salida secreta; `#key` nodo con llave ya abierto |
 | `overworldPosition` | Mundo, nodo y pila de submundos donde está BF |
 | `overworldKeys` | Llaves que se tienen |
 | `overworldVisited` | Mundos en los que ha estado BF (lo apunta `OverworldState.savePosition`; las partidas viejas cuentan también los mundos con algo superado: `isWorldVisited`) |
-| `overworldXP`, `overworldXPGiven` | EXP y niveles que ya la dieron la primera vez (repetirlos da el 20 %) |
+| `overworldXP`, `overworldXPGiven` | EXP y canciones que ya la dieron la primera vez (`song::<canción>`; repetirlas da el 20 %) |
+| `items`, `itemsGiven` | Inventario de objetos y nodos que ya dieron el suyo (`items.md`) |
+| `songMisses` | Mejor número de fallos de cada canción (`Highscore`) |
 | `cards`, `cardsEquipped` | Cartas que se tienen y las que se llevan puestas (ver `cards.md`) |
-| `gasterItems` | Lo comprado a Gaster (`card_slot`: segunda carta) |
+| `gasterItems` | Lo comprado a Gaster (`card_slot`: segunda carta; `outfit_<jugable>_<traje>`: trajes del danmaku) |
 | `overworldTutorial` | El tutorial de la primera vez ya ha salido |
 | `overworldNumbering` | 2 = ya convertida a los números del 13/12/2026 (abajo) |
-| `danmakuDone/Cleared/Seen/HiScore` | Minijuego (ver `danmaku.md`) |
+| `danmakuDone/Cleared/Seen/HiScore/Player` | Danmaku (ver `danmaku.md`) |
 | `gottenCodes`, `codeSongs` | Códigos (ver `codes.md`) |
 
 La debug y la release comparten partida (`funkin.sol`). El juego la reescribe al salir.
@@ -86,7 +89,8 @@ los nombres nuevos el progreso, los mundos visitados, la EXP dada, la posición 
 - `isNodeCompleted`: un `world` cuenta como superado si su mundo está superado (`isWorldCleared`, recursivo; los
   nodos que vuelven a un padre son salidas y no cuentan).
 - `canBeCompleted`: `level` con canción, `world` con destino, `door`/nodo con llave si se tiene la llave.
-- `lockedSongs()`: canciones de niveles aún cerrados en la partida (Freeplay las esconde).
+- `lockedSongs()`: canciones de niveles aún cerrados y remixes sin superar su normal (el Freeplay las esconde).
+- `takeStars(...)`: las estrellas que saca una canción al acabar. Con `missions`, la salida secreta (`isSecretCompleted`) es tenerlas todas; sin ellas, `secretMode`.
 - `categoryOf(imagen)`: `player` (anim con "walk"), `bg` (≥120x90 o carpeta `backgrounds/`) o `node`.
 - `isStarWarp`: "star" en el nombre de la imagen.
 
@@ -97,7 +101,8 @@ los nombres nuevos el progreso, los mundos visitados, la EXP dada, la posición 
 - nodos sin caminos, cerrados sin quien los abra (`hasOpener`), niveles sin canción, `world` roto o a sí mismo,
   submundos sin `exit`, bucles de `world`, varios mapas padre, nodo inicial `exit` o cerrado;
 - warps sin pareja, dos warps/salidas al mismo mundo sin decir su `pair`, parejas que se esperan entre sí;
-- tuberías grises que no van al mundo principal (`HUB_WORLD` = `world0`) o más de una gris en un mundo (fuera de world0; desde el 07/12/2026, en lugar de "castillos que abren una tubería no gris"); jefe de danmaku inexistente;
+- tuberías grises que no van al mundo principal (`HUB_WORLD` = `world0`) o más de una gris en un mundo (fuera de world0; desde el 07/12/2026, en lugar de "castillos que abren una tubería no gris"); nivel de danmaku inexistente;
+- misiones desconocidas, repetidas, sin valor o sin llave, remix pedido sin remix y objetos que no existen;
 - lo inalcanzable: `simulateReachable` (este mundo, desde `entryNodes`, completando lo alcanzable hasta un punto fijo)
   y `simulateGame` (la partida entera desde `gameStartWorld()`, siguiendo la pila con `returnTo`).
 - **Pendientes** (`pending`, aparte y sin contorno rojo): warps/salidas hacia mundos que aún no existen.
