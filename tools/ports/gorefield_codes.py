@@ -116,7 +116,8 @@ def video_entry(code, source):
     return entry
 
 
-#: Los codigos de ejemplo (data/codes.json). Formato: ver la cabecera de source/states/CodesState.hx.
+#: Los codigos del mod y los nuestros de prueba. El usuario los quito todos el 19/12/2026 (ahora cada codigo sale de una nota del
+#: mapa; ver docs/specs/codes.md): solo se escriben con --force. Formato: ver la cabecera de source/states/CodesState.hx.
 EXAMPLE_CODES = {
     'codes': [
         {'code': 'LASAGNA', 'action': 'exp', 'value': 500,
@@ -200,7 +201,8 @@ def main():
             shutil.copyfile(src, dst)
         written.append(dst)
     write_json(out('data/codes.json'), EXAMPLE_CODES, True)
-    write_json(out('weeks/fp_codes.json'), CODES_WEEK, True)
+    if FORCE:
+        write_json(out('weeks/fp_codes.json'), CODES_WEEK, True)  # quitada con ellos: hay que ponerla tambien en weekList.txt
     for path in written:
         print('  ' + os.path.relpath(path, ROOT))
     print('%d archivos.' % len(written))

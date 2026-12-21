@@ -637,7 +637,7 @@ class PerseveranceStage extends DustinStage
 				FlxTween.tween(blaster, {y: 920}, stepTime(10), {ease: FlxEase.sineInOut});
 				FlxTween.tween(blaster, {x: 1080}, stepTime(13), {ease: FlxEase.cubeOut});
 			case 2278:
-				if (play.cpuControlled && !manualDodge && !dodging) startDodge();
+				if (!manualDodge && !dodging && (play.cpuControlled || play.autoDodge())) startDodge(); // carta o bloque cafe
 			case 2279:
 				if (flickerSprite != null) flickerSprite.alpha = 0;
 			case 2280:

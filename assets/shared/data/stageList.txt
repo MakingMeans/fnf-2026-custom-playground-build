@@ -100,3 +100,7 @@ wetworld
 nesbeat
 wiik4
 pmath
+cp-vecindad
+cp-trialgrounds
+cp-bedroom
+cp-sakura

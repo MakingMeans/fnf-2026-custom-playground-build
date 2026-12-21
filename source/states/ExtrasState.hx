@@ -2,6 +2,7 @@ package states;
 
 import backend.DanmakuData;
 import flixel.addons.display.FlxBackdrop;
+import flixel.addons.transition.FlxTransitionableState;
 import flixel.text.FlxText.FlxTextAlign;
 import flixel.text.FlxText.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
@@ -10,11 +11,22 @@ import flixel.util.FlxAxes;
  * Menu de Extras (boton EXTRAS del menu principal): los niveles danmaku de los castillos (DanmakuData.LIST), para jugarlos cuando se
  * quiera. Un nivel sale en la lista en cuanto se ha entrado en su castillo; los demas, como "???". Al elegirlo se pasa por la pantalla
  * de Reimu y Marisa (DanmakuSelectState). Mismo marco que el minijuego: a la izquierda el jefe sobre su fondo, a la derecha la lista.
+ * A esa pantalla se pasa, y se vuelve, sin fundido (19/12, peticion del usuario): la lista y el jefe se van por los lados, se cambia de
+ * pantalla con solo el fondo y el marco a la vista (iguales en las dos) y alli se abre el marco y entran las fichas.
+ * Los sonidos son los del menu principal (Touhou 11).
  */
 class ExtrasState extends MusicBeatState
 {
 	/** Depuracion (Main -extras-all): todos los niveles disponibles aunque no se hayan visto. */
 	public static var showAll:Bool = false;
+
+	/** Volviendo de elegir personaje: por donde iba el fondo. La lista entra deslizandose. */
+	public static var slideFrom:Null<Float> = null;
+	public static inline final SLIDE:Float = 0.35;
+	public static inline final SFX_MOVE:String = 'touhou/menu_select';
+	public static inline final SFX_OK:String = 'touhou/menu_ok';
+	public static inline final SFX_BACK:String = 'touhou/menu_cancel';
+	public static inline final SFX_LOCKED:String = 'touhou/menu_invalid';
 
 	var selected:Int = 0;
 	var rows:Array<FlxText> = [];
@@ -37,6 +49,9 @@ class ExtrasState extends MusicBeatState
 
 	override function create()
 	{
+		var from:Null<Float> = slideFrom;
+		slideFrom = null;
+		if (from != null) FlxTransitionableState.skipNextTransOut = true;
 		persistentUpdate = true;
 		MainMenuState.ensureMenuMusic(true);
 
@@ -70,6 +85,24 @@ class ExtrasState extends MusicBeatState
 
 		refresh();
 		super.create();
+		if (from == null) return;
+		fieldBg.y = from;
+		leaving = true;
+		slide(false, function() leaving = false);
+	}
+
+	/** La lista sale por la derecha, los rotulos del nivel por abajo y el jefe por arriba (o entran, si `out` es false). */
+	function slide(out:Bool, done:Void->Void)
+	{
+		for (obj in members)
+		{
+			var spr:FlxSprite = Std.downcast(obj, FlxSprite);
+			if (spr == null || spr == frame || spr == fieldBg) continue;
+			var way:Dynamic = spr == preview ? {y: spr.y - 520} : (spr.x > 656 ? {x: spr.x + 640} : {y: spr.y + 270});
+			if (out) FlxTween.tween(spr, way, SLIDE, {ease: FlxEase.quadIn});
+			else FlxTween.tween(spr, way, SLIDE, {ease: FlxEase.quadIn, type: BACKWARD});
+		}
+		new FlxTimer().start(SLIDE, function(_:FlxTimer) done());
 	}
 
 	function text(x:Float, y:Float, w:Float, str:String, size:Int, color:FlxColor, ?align:FlxTextAlign, ?font:String):FlxText
@@ -143,13 +176,13 @@ class ExtrasState extends MusicBeatState
 		if (controls.UI_UP_P || controls.UI_DOWN_P)
 		{
 			selected = FlxMath.wrap(selected + (controls.UI_UP_P ? -1 : 1), 0, DanmakuData.LIST.length - 1);
-			FlxG.sound.play(Paths.sound('scrollMenu'), 0.5);
+			FlxG.sound.play(Paths.sound(SFX_MOVE));
 			refresh();
 		}
 		if (controls.BACK)
 		{
 			leaving = true;
-			FlxG.sound.play(Paths.sound('cancelMenu'));
+			FlxG.sound.play(Paths.sound(SFX_BACK));
 			MusicBeatState.switchState(new MainMenuState());
 		}
 		else if (controls.ACCEPT)
@@ -157,12 +190,17 @@ class ExtrasState extends MusicBeatState
 			var id:String = DanmakuData.LIST[selected];
 			if (!available(id) || DanmakuData.load(id) == null)
 			{
-				FlxG.sound.play(Paths.sound('cancelMenu'));
+				FlxG.sound.play(Paths.sound(SFX_LOCKED));
 				return;
 			}
 			leaving = true;
-			FlxG.sound.play(Paths.sound('confirmMenu'));
-			MusicBeatState.switchState(new DanmakuSelectState(id, false));
+			FlxG.sound.play(Paths.sound(SFX_OK));
+			slide(true, function()
+			{
+				DanmakuSelectState.slideFrom = fieldBg.y;
+				FlxTransitionableState.skipNextTransIn = true;
+				MusicBeatState.switchState(new DanmakuSelectState(id, false));
+			});
 		}
 	}
 }

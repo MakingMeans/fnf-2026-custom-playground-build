@@ -1,6 +1,6 @@
 # Menú previo y estrellas
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 19/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
 > Diseño aprobado: `docs/PLAN_W1.md` (maquetas 04 a 11 y 16, locales)
 
 Al entrar en un nivel del mapa sale un cuadro de Undertale con su portada, los datos del Freeplay, sus **estrellas** y cómo se saca cada una, lo que dan todas,
@@ -18,8 +18,9 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
 
 ## Datos
 
-- Nodo: `remix` (la otra versión), `missions` (las estrellas que no son la primera), `item` y `secretUnlocks` (lo que dan todas). Formato en `overworld-data.md`.
-- Misiones: `remix` (superarlo), `accuracy` (pasar de `value` %), `misses` (menos de `value` fallos), `key` (tener la llave `key` al acabar).
+- Nodo: `remix` (la otra versión), `missions` (las estrellas que no son la primera), `item`, `note` (un código: `codes.md`) y `secretUnlocks` (lo que dan todas). Formato en `overworld-data.md`.
+- Misiones: `remix` (superarlo), `accuracy` (pasar de `value` %), `misses` (menos de `value` fallos), `key` (tener la llave `key` al acabar),
+  `dodge` (que no le dé ningún ataque del rival: `PlayState.attackHits` a 0; su escenario los cuenta y, si la canción no tiene, vale -1 y no se gana).
 - Partida: `mundo::nodo` (la primera estrella) y `mundo::nodo#star-<misión>`. `songMisses`, el mejor número de fallos de cada canción.
 
 ## Comportamiento
@@ -51,3 +52,4 @@ y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. Con `-check-worlds` se a
 | Fecha | Cambio |
 |---|---|
 | 19/12/2026 | Hecho: menú, estrellas, misiones, remixes y EXP con multiplicador |
+| 19/12/2026 | Misión `dodge` y premio `note` (Let There Be Light); con tres mecánicas, la letra encoge para que quepan |

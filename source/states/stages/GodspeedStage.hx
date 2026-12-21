@@ -230,7 +230,8 @@ class GodspeedStage extends SonicStage
 		// objetos (docs/specs/items.md): el cereal, 0,27 % por segundo; el aceite, 1 % cada 24 aciertos
 		play.itemHealRate = 0.0054;
 		itemLife = new backend.ItemLife(1, 24);
-		play.healthLoss = 0.7 * (Cards.on('red') ? Cards.HEALTH_LOSS : 1);
+		play.healthLoss = 0.7;
+		play.noHealing = true; // carta naranja: aqui casi no se cura, y los fallos quitan la mitad
 		var down:Bool = ClientPrefs.data.downScroll;
 		healthColor = hudPart(new FlxSprite(320, down ? 80 : FlxG.height - 80).makeGraphic(660, 20, FlxColor.WHITE));
 		healthColor.color = 0xFF24CDF1;

@@ -43,6 +43,8 @@ class SuperBad extends MarioStage
 	static final KEY_SPOT:Array<Float> = [452, 404];
 
 	var key:FlxSprite;
+	/** La llave mide 16 px: asi queda del tamano de la de antes (unos 55 px). */
+	static inline final KEY_SCALE:Float = 3.5;
 	var keyReady:Bool;
 	var keyCollected:Bool;
 
@@ -140,7 +142,7 @@ class SuperBad extends MarioStage
 				note.ignoreNote = note.mustPress;
 				note.noAnimation = true;
 				note.hitCausesMiss = true;
-				if (backend.Cards.on('blue')) note.missHealth = 0; // carta azul: el veneno no hace nada
+				if (backend.Cards.on('red')) note.missHealth = 0; // carta roja (20/12/2026): las notas malas no hacen nada
 			}
 		}
 
@@ -164,6 +166,7 @@ class SuperBad extends MarioStage
 		if (badGrad1.alpha >= gradMin) badGrad1.alpha -= 0.01 * frames;
 		if (badGrad2.alpha >= gradMin) badGrad2.alpha -= 0.01 * frames;
 		badPoisonVG.alpha -= 0.0005 * frames;
+		if (play.distractionsHidden()) badPoisonVG.alpha = 0; // carta o bloque verde: el veneno no tapa la pantalla
 
 		if (ripple != null)
 		{
@@ -207,7 +210,7 @@ class SuperBad extends MarioStage
 
 	override function noteMiss(note:Note)
 	{
-		if (note.noteType == 'Bad Poison' && !backend.Cards.on('blue'))
+		if (note.noteType == 'Bad Poison' && !backend.Cards.on('red'))
 		{
 			FlxG.sound.play(Paths.sound('bad-day/smw_scroll'), 0.8);
 			eventTweens.push(FlxTween.tween(badPoisonVG, {alpha: badPoisonVG.alpha + 0.15}, 0.1, {ease: FlxEase.quadOut}));
@@ -498,12 +501,12 @@ class SuperBad extends MarioStage
 	 */
 	function spawnKey()
 	{
-		// una vez ganada (y con ella abierta la puerta) no vuelve a salir: la llave no se gasta al abrir
-		if (key != null || keyCollected || backend.OverworldData.hasKey(KEY_ID)) return;
-		play.secretHint(); // carta amarilla
-		key = new FlxSprite().loadGraphic(Paths.image('gaster_shop/keys/guilty'));
-		key.antialiasing = ClientPrefs.data.antialiasing;
-		key.scale.set(0.42, 0.42);
+		// sale siempre, aunque ya se tenga (20/12/2026): cogerla otra vez no da nada nuevo
+		if (key != null || keyCollected) return;
+		// la llave de SMW (20/12/2026, maqueta 05e; antes, la de Friday Night Dustin'), ampliada sin suavizar
+		key = new FlxSprite().loadGraphic(Paths.image('items/key'));
+		key.antialiasing = false;
+		key.scale.set(KEY_SCALE, KEY_SCALE);
 		key.updateHitbox();
 
 		var startX:Float = camGame.viewLeft + FlxG.width * 0.5 / camGame.zoom - key.width * 0.5;
@@ -544,7 +547,7 @@ class SuperBad extends MarioStage
 		if (!states.OverworldState.songKeys.contains(KEY_ID)) states.OverworldState.songKeys.push(KEY_ID);
 		// rafaga de susurros de Gaster sobre la cola de su desvanecerse (la monta tools/ports/gaster_shop.py)
 		FlxG.sound.play(Paths.sound('gaster_shop/key_get'), 1);
-		FlxTween.tween(key.scale, {x: 0.45, y: 0.45}, 0.5, {ease: FlxEase.quadOut});
+		FlxTween.tween(key.scale, {x: KEY_SCALE * 1.07, y: KEY_SCALE * 1.07}, 0.5, {ease: FlxEase.quadOut});
 		FlxTween.tween(key, {alpha: 0, y: key.y - 40, angle: key.angle + 25}, 0.6, {ease: FlxEase.quadIn, onComplete: function(_)
 		{
 			key.kill();

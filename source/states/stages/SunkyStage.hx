@@ -1,6 +1,5 @@
 package states.stages;
 
-import backend.Cards;
 import flixel.FlxBasic;
 import flixel.sound.FlxSound;
 import objects.Character;
@@ -18,7 +17,8 @@ import substates.GameOverSubstate;
  * dos cosas propias de cada una estan en VanillaMilkStage y ChocolateMilkStage.
  *  - Se juegan en 4:3 (960x720, el mod pone `PlayState.isLetterboxedAspectRatio`): las camaras del juego, del HUD y de arriba
  *    miden 960 y estan a 160 del borde; las flechas del rival pegadas a la izquierda y las del jugador a la derecha, con el
- *    hueco entre ellas cerrado (con la carta morada o con middlescroll no se tocan).
+ *    hueco entre ellas cerrado. Tambien con la carta morada: no es un movimiento, es su sitio en esta pantalla (19/12: con ella
+ *    puesta se quedaban en el de 1280 y se salian por la derecha). Con middlescroll solo se centran.
  *  - En cada seccion el color de la barra de vida (fondo y separador) y el borde de la puntuacion cambia (6 colores).
  *  - Todos los personajes que bailan lo hacen en cada pulso (danceLeft/danceRight alternando).
  *  - Los altavoces botan cada dos pulsos y la bola de discoteca gira.
@@ -183,7 +183,6 @@ class SunkyStage extends SonicStage
 			for (strum in play.strumLineNotes.members) strum.x -= SIDE;
 			return;
 		}
-		if (Cards.on('purple')) return;
 		var strumW:Float = 0;
 		for (i in 0...4)
 		{

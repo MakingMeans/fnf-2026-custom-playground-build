@@ -1,6 +1,6 @@
 # Intro, portada, menú principal y logros
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 18/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
 
 Las pantallas propias del juego, todas al estilo de Hakurei II desde el 18/12/2026, como el Freeplay (su fondo, sus letras y sus colores): la **intro y
 la portada** siguen el guion de ocho fotogramas `INTRO_MENU_A.png`; el **menú principal** es la maqueta D sin cerezos, y los **logros**, la B (todo en
@@ -80,6 +80,15 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 - Debajo, la ficha del elegido: icono grande, nombre, descripción (también de los que faltan), estado, número y, si tiene contador, su progreso con barra.
 - Flechas (las cuatro), la rueda o el ratón cambian el elegido. Salen los no ocultos y los ocultos ya conseguidos, por orden.
 - RESET pregunta y borra el elegido.
+- **La lista** (20/12/2026, `Achievements.init`, por grupos): canciones (Perfectionist ahora pide un **95 %**, What a Funkin' Disaster! **menos del 30 %**;
+  fuera Toaster Gamer), exploración (Welcome to the Warp Zone, Click!, Open the Box, Something's Off...), cada mundo con su castillo, todo al 100 % y
+  su danmaku sin que te den y sin bombas (`world1_castle`, `_complete`, `_nohit`, `_nobomb`: Let There Be Victory, Pure Harmony, Untouched Wings,
+  No Fireworks), y muertes (First Blue Balls, Getting Used to It con 10, Still Standing? con 50 y Six Seven con 67, con contador).
+- Cuándo: los de exploración y los de cada mundo, al entrar al mapa si la partida ya los cumple (`OverworldState.checkAchievements`; Open the Box,
+  también al empezar una canción del mapa con objetos en uso o al usar el Skip Ticket); los del danmaku, al ganarlo (`DanmakuState.win`, el
+  `castle<N>` de cada mundo, sin bot); las muertes, en cada game over de una canción sin botplay (`PlayState.countDeath`; no las del danmaku).
+- **Dibujos** (`tools/build_achievements.py`): pixel art de 30x30 a x5, con marco y fondo tramado del color de su grupo y un dibujo del juego encima
+  (la versión 2, elegida el 20/12/2026). Las reglas para hacer los que falten, en `specs/achievement-art.md`.
 
 ### Común
 

@@ -40,8 +40,12 @@ class SongTester extends FlxBasic
 	var deathTime:Float = -1; // s desde que se abre el game over
 	var hitTypes:Array<String> = []; // -hit: tipos de nota que el bot tambien pulsa
 	var skipTypes:Array<String> = []; // -skip: tipos de nota que el bot deja pasar (p. ej. "emerald")
+	var missEvery:Int = 0; // -missevery n: el bot deja pasar una de cada n notas (fallos de verdad, para probar objetos)
+	var letGo:Bool = false; // -letgo: el bot suelta las notas largas a la mitad (Cape Feather)
+	var notesMarked:Bool = false;
 	var pauseAt:Float = -1; // -pause: ms de cancion en que se abre el menu de pausa (se captura y se acaba)
 	var pauseTime:Float = -1;
+	var pauseConfirm:Bool = false; // -pauseconfirm: con -pause, la captura es la de "Really?" (la de Restart Song)
 	var expAt:Float = -1; // -exp: ms de cancion en que se ensena la pantalla de EXP ganada (sin sumar EXP; se captura y se acaba)
 	var expTime:Float = -1;
 	var presses:Array<{time:Float, key:String}> = []; // -press "dodge@12.5,dodge@40": acciones pulsadas por codigo
@@ -54,6 +58,10 @@ class SongTester extends FlxBasic
 	var noHud:Bool = false;
 	/** -quitaftershots: cierra el juego en cuanto el script ha recogido la ultima de -winshots (portadas: no espera al final). */
 	var quitAfterShots:Bool = false;
+	/** -nochars (20/12/2026): tras la primera captura de ventana, esconde a los tres personajes (el escenario limpio para las
+		portadas del Freeplay) y apunta en song_test.txt dónde estaba el rival en pantalla (DADBOX x y ancho alto). */
+	var noChars:Bool = false;
+	var shotsTaken:Int = 0;
 	var lifeLog:Bool = false;
 	var nextLife:Float = 0;
 	var lives:Array<String> = [];
@@ -134,6 +142,7 @@ class SongTester extends FlxBasic
 		var tester:SongTester = new SongTester(song);
 		tester.noHud = args.contains('-nohud');
 		tester.quitAfterShots = args.contains('-quitaftershots');
+		tester.noChars = args.contains('-nochars');
 		readTimes(args, '-shots', tester.shots);
 		// -winshots: en esos segundos escribe song_winshot.txt para que un script capture la ventana
 		// real (PrintWindow), que si incluye videos y shaders
@@ -152,12 +161,16 @@ class SongTester extends FlxBasic
 		var hitIndex:Int = args.indexOf('-hit');
 		if (hitIndex > -1 && hitIndex + 1 < args.length)
 			tester.hitTypes = [for (type in args[hitIndex + 1].split(',')) type.trim()];
+		var missIndex:Int = args.indexOf('-missevery');
+		if (missIndex > -1 && missIndex + 1 < args.length) tester.missEvery = Std.parseInt(args[missIndex + 1]);
+		tester.letGo = args.contains('-letgo');
 		var skipIndex:Int = args.indexOf('-skip');
 		if (skipIndex > -1 && skipIndex + 1 < args.length)
 			tester.skipTypes = [for (type in args[skipIndex + 1].split(',')) type.trim()];
 		times = [];
 		readTimes(args, '-pause', times);
 		if (times.length > 0) tester.pauseAt = times[0];
+		tester.pauseConfirm = args.contains('-pauseconfirm');
 		times = [];
 		readTimes(args, '-exp', times);
 		if (times.length > 0) tester.expAt = times[0];
@@ -424,6 +437,12 @@ class SongTester extends FlxBasic
 			+ ', dibujados $drawn (${Math.round(area * 10) / 10} pantallas: $topText), zoom ${Math.round(FlxG.camera.zoom * 100) / 100} / HUD ${Math.round(play.camHUD.zoom * 100) / 100}';
 	}
 
+	static function markMiss(note:objects.Note)
+	{
+		note.blockHit = true;
+		note.extraData.set('testMiss', true);
+	}
+
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
@@ -518,6 +537,11 @@ class SongTester extends FlxBasic
 		if (pauseTime >= 0)
 		{
 			pauseTime += elapsed;
+			if (pauseConfirm && pauseTime >= 0.6 && Std.isOfType(FlxG.state.subState, substates.PauseSubState))
+			{
+				pauseConfirm = false;
+				cast(FlxG.state.subState, substates.PauseSubState).askConfirm('Restart Song');
+			}
 			if (pauseTime >= 1.5 && pauseTime < 100 && !FileSystem.exists('song_winshot.txt'))
 			{
 				File.saveContent('song_winshot.txt', '$song-pause');
@@ -569,6 +593,20 @@ class SongTester extends FlxBasic
 					play.goodNoteHit(note);
 				}
 			});
+		}
+		if (!notesMarked && (missEvery > 0 || letGo) && play.unspawnNotes.length > 0)
+		{
+			// -missevery y -letgo (20/12/2026): el bot no la toca (blockHit) y PlayState la cuenta como fallo aunque haya bot (testMiss)
+			notesMarked = true;
+			var heads:Int = 0;
+			for (note in play.unspawnNotes)
+			{
+				if (!note.mustPress || note.isSustainNote) continue;
+				heads++;
+				var miss:Bool = missEvery > 0 && heads % missEvery == 0;
+				if (miss) markMiss(note);
+				for (i => piece in note.tail) if (miss || (letGo && i >= note.tail.length / 2)) markMiss(piece);
+			}
 		}
 		if (skipTypes.length > 0)
 		{
@@ -679,13 +717,23 @@ class SongTester extends FlxBasic
 		if (lifeLog && lastPos >= nextLife)
 		{
 			nextLife = (Math.floor(lastPos / 1000) + 1) * 1000;
-			lives.push('${Math.round(lastPos / 1000)}:${Math.round(play.health * 1000) / 1000}/${play.songMisses}/${backend.Items.active.length}');
+			lives.push('${Math.round(lastPos / 1000)}:${Math.round(play.health * 1000) / 1000}/${play.songMisses}/${backend.Items.active.length}/${play.combo}');
+		}
+		if (noChars && shotsTaken > 0 && !FileSystem.exists('song_winshot.txt'))
+		{
+			for (char in [play.dad, play.boyfriend, play.gf]) if (char != null) char.visible = false;
 		}
 		if (winShots.length > 0 && lastPos >= winShots[0] && !FileSystem.exists('song_winshot.txt'))
 		{
 			var seconds:String = Std.string(Math.round(winShots.shift() / 100) / 10);
+			if (noChars && shotsTaken == 0 && play.dad != null)
+			{
+				var box = play.dad.getScreenBounds(null, play.camGame);
+				log.push('DADBOX ${Math.round(box.x)} ${Math.round(box.y)} ${Math.round(box.width)} ${Math.round(box.height)} visible=${play.dad.visible} alpha=${play.dad.alpha}');
+			}
 			File.saveContent('song_winshot.txt', '$song-$seconds');
 			wroteWinShot = true;
+			shotsTaken++;
 		}
 	}
 
@@ -752,7 +800,9 @@ class SongTester extends FlxBasic
 '));
 		if (finished) return;
 		finished = true;
-		if (lives.length > 0) log.push('Vida (segundo:vida/fallos/objetos en uso): ' + lives.join(' '));
+		if (lives.length > 0) log.push('Vida (segundo:vida/fallos/objetos en uso/combo): ' + lives.join(' '));
+		if (backend.Items.active.length > 0)
+			log.push('Objetos: mejor combo ${backend.Items.bestCombo}, EXP fija ${backend.Items.bonusXP()} (P-Switch ${backend.Items.switchXP}, SICK! del final ${backend.Items.lateSicks})');
 
 		var play:PlayState = PlayState.instance;
 		if (play != null) log.push('Final: segundo ${Math.round(lastPos / 100) / 10}, puntos ${play.songScore}, fallos ${play.songMisses}, vida ${Math.round(play.health * 100) / 100}');

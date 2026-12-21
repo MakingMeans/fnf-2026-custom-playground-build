@@ -1,17 +1,17 @@
 # Registro de canciones
 
-Última revisión: 19/12/2026 (quince canciones sueltas, las últimas antes de definir los mundos)
+Última revisión: 20/12/2026 (cuatro más de FNF 2024 Copy-Paste, y Red Terror y Let There Be Light con mecánicas nuevas)
 
-Todas las canciones del juego (sin contar los tutoriales ni la canción "Test" del código): en qué estado están, cuánto duran, lo
-difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **155** en el juego, y todas se juegan
-desde Freeplay, abiertas desde el principio menos las trece que ya están en el mapa. No queda ninguna anotada: la cuarta tanda está entera.
+Todas las canciones del juego (sin contar los tutoriales): en qué estado están, cuánto duran, lo
+difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **159** en el juego, y todas se juegan
+desde Freeplay, abiertas desde el principio menos las trece que ya están en el mapa y PoPiPo, que se abre con un código. No queda ninguna anotada: la cuarta tanda está entera.
 
 ## Estados
 
 | Estado | Qué quiere decir | Cuántas |
 |---|---|---|
 | **Anotada, sin programar** | El usuario la quiere, pero aún no está en el código | 0 |
-| **Programada, sin revisar** | Está en el juego y probada con el bot, pero el usuario aún no la ha revisado | 121 |
+| **Programada, sin revisar** | Está en el juego y probada con el bot, pero el usuario aún no la ha revisado | 125 |
 | **Revisada, falta jugarla más** | El usuario la revisó y le dio el visto bueno, pero tiene que volver a jugarla | 18 |
 | **Completamente lista** | Revisada y jugada: no hay que tocarla | 16 |
 
@@ -33,8 +33,8 @@ Crossed Out y Choma, más Epiphany (Lyrics) y Glitcher 2026 Ver.; todas probadas
 mirar a mano, en `BACKLOG.md`). Crossed Out y Choma, las dos últimas, entraron el 18/12/2026 de día (sacadas del exe del mod),
 y Crossed Out Nightmare, que pidió aparte, esa misma tarde. Barnacles (Bikini Horrors) entró el 18/12/2026 por la tarde (Atrocity Showdown se quitó ese día). Las quince últimas, la noche del
 18 al 19/12/2026: cuatro de Bikini Horrors, dos de Project Funkin, Launch Sequence, tres de Vs Sonic.exe, tres de Mario's Madness,
-Night of Nights (Classic) y Perfect Math.
-En total, 121.
+Night of Nights (Classic) y Perfect Math. Las cuatro de FNF 2024 Copy-Paste, el 19/12/2026 por la noche.
+En total, 125.
 
 | Canción | Archivos | Mod | Duración | Dificultad | Mecánicas | Mundo y nodo |
 |---|---|---|---|---|---|---|
@@ -74,7 +74,7 @@ En total, 121.
 | Monitoring Best Friend Remix | `monitoring-best-friend-remix` | Pack Vocaloid V10 | 3:03 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Override | `override` | Pack Vocaloid V10 | 2:19 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Override Sekai | `override-sekai` | Pack Vocaloid V10 | 1:58 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| PoPiPo | `popipo` | Pack Vocaloid V10 | 1:45 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| PoPiPo | `popipo` | Pack Vocaloid V10 | 1:45 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno; se abre con el código PIPIPI CRIES |
 | Rabbit Hole | `rabbit-hole` | Pack Vocaloid V10 | 2:42 · corta | Extrema | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Rabbit Hole Metal | `rabbit-hole-metal` | Pack Vocaloid V10 | 2:42 · corta | Extrema | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
 | Retry Now | `retry-now` | Pack Vocaloid V10 | 2:03 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
@@ -93,7 +93,7 @@ En total, 121.
 | Atrocity | `atrocity` | Atrocity Fan Sprites | 2:34 · corta | Normal | Ninguna (animaciones a mitad de canción: Jellybean leyendo, cambios de personaje, esqueletos de fondo que se transforman y HUD que entra a los 10 s) | Ninguno |
 | Space Girl | `space-girl` | Funky Murder Night | 3:21 · media | Fácil | Ninguna (barras de cine, blanco y negro) | Ninguno |
 | Mortal Dash | `mortal-dash` | Funky Murder Night | 4:38 · media | Fácil | Ninguna (las notas largas congelan al personaje; barras de cine) | Ninguno |
-| Red Terror | `red-terror` | Funky Murder Night | 4:22 · media | Fácil | Ninguna (las notas largas congelan al personaje) | W1 · `castillo-islote` |
+| Red Terror | `red-terror` | Funky Murder Night | 4:22 · media | Difícil | Doll quita vida al cantar (no baja del 15 %); flechas que se mueven y cambian de lado; tramos a oscuras | W1 · `castillo-islote` |
 | Lunadial | `lunadial` | Touhou Funkin' | 2:42 · corta | Extrema | Middlescroll; notas cuchillo (fallarlas quita 0,85) y reloj (fallarla baja la velocidad a 0,6) | Ninguno |
 | Flowering Night | `flowering-night` | Touhou Funkin' | 3:35 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85) y reloj (baja la velocidad); un tramo con los personajes en blanco y BF congelado | Ninguno |
 | Night of Nights | `night-of-nights` | Touhou Funkin' | 3:23 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85), reloj (baja la velocidad) y de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo); entra Flandre un rato | Ninguno |
@@ -143,9 +143,13 @@ En total, 121.
 | Fantasy Girl 01 | `fantasy-girl-01` | Hatsune Miku: Project Funkin | 3:22 · media | Normal | Ninguna (intro en vídeo que se salta manteniendo ESPACIO) | Ninguno |
 | Launch Sequence | `launch-sequence` | Evil B01-K1LL3R | 1:54 · corta | Difícil | Ninguna (flechas siempre en el centro; canta solo BK) | Ninguno |
 | Night of Nights (Classic) | `night-of-nights-(classic)` | FNF 2024 Copy-Paste | 3:10 · media | Difícil | Cada nota de Sakuya quita vida (no baja de 0,1: no mata); las flechas se mueven hacia dentro cuando se esconde el HUD. No es la de Touhou Funkin': otro chart y otra mezcla | Ninguno |
+| Su Vecindad | `su-vecindad` | FNF 2024 Copy-Paste | 2:48 · corta | Difícil | Los rivales quitan vida al cantar (no bajan de 0,4 de 2: no matan) | Ninguno |
+| Blackened | `blackened` | FNF 2024 Copy-Paste (de *FNF: Non-Stop Debate*) | 4:33 · media | Difícil | Ninguna (dos tramos en rojo, primeros planos y subtítulos) | Ninguno |
+| Power Hour | `power-hour` | FNF 2024 Copy-Paste | 2:59 · corta | Normal | La pantalla y el HUD se ladean en cada pulso | Ninguno |
+| Daisuki | `daisuki` | FNF 2024 Copy-Paste | 3:27 · media | Fácil | Se empieza casi sin vida y sin HUD hasta los 23 s | Ninguno |
 | Perfect Math | `perfect-math` | Cirno's Funky Rappin' | 2:06 · corta | Normal | 71 notas de hielo que no hay que tocar (cada una, −0,3 de vida y un fallo); en la segunda tormenta el HUD se ladea en cada pulso | Ninguno |
 | Akage Reimagined | `akage-reimagined` | AKAGE: Reimagined | 2:17 · corta | Muy difícil | "Hurt Player": 39 golpes de vida a tiempo fijo (hasta 0,25; no bajan de 0,05, no matan) y, de 60 a 70 s, la vida no puede subir (Teto que da miedo); 28 personajes que cambian, notas de Teto y de Miku | Ninguno |
-| Let There Be Light | `let-there-be-light` | Hit Single | 5:06 · larga | Fácil | Ninguna (lados cambiados; a mitad, una escena de vídeo de 50 s y las flechas del jugador vuelven encima de ella, en el centro; luego la fase 2 con middlescroll y sin barra de vida) | W1 · `castillo-final` |
+| Let There Be Light | `let-there-be-light` | Hit Single | 5:06 · larga | Difícil | 39 rayos que se esquivan con ESPACIO (el 35 % de la barra cada uno desde el 20/12; los dos primeros no matan). Lados cambiados (a mitad, una escena de vídeo de 50 s y las flechas del jugador vuelven encima de ella, en el centro; luego la fase 2 con middlescroll y sin barra de vida) | W1 · `castillo-final` |
 | Termination | `termination` | QT Psyched Up | 5:16 · larga | Extrema | Sierras de KB: se esquivan con ESPACIO; cada una quita 0,265, aturde y sube el suelo de la vida (la barra se acorta) y la cuarta (o la primera, a los 8 s) mata; flechas que hacen daño (0,3); KB quita vida al cantar; pinzas que mueven y giran las flechas y HUD que tiembla | Ninguno |
 | Silly Billy | `silly-billy` | Hit Single | 6:14 · larga | Normal | El rival quita vida al cantar (no baja de 0,1) y le pega 6 veces (−0,05 con más de 0,5); sus flechas, dentro del espejo y en perspectiva; vídeos al empezar y al final (encima del segundo se toca en el centro) y filtro azul al acabar | Ninguno |
 | Barnacles | `barnacles` | Bikini Horrors | 5:08 · larga | Fácil | Ninguna (vídeo de entrada de 24,5 s; al final, uno de 14 vídeos al azar, que se salta manteniendo ESPACIO) | Ninguno |
@@ -379,6 +383,10 @@ Salen de los archivos de cada canción, no de jugarlas a mano: si al jugarla te 
 | Fantasy Girl 01 | 560 | 3,0 | 10,6 | 200 |
 | Launch Sequence | 452 | 4,3 | 6,0 | 114 |
 | Night of Nights (Classic) | 664 | 4,0 | 7,4 | 260 |
+| Su Vecindad | 520 | 3,8 | 10,8 | 172 |
+| Blackened | 1.217 | 4,8 | 11,4 | 145 |
+| Power Hour | 487 | 2,9 | 6,8 | 180 |
+| Daisuki | 258 | 1,8 | 7,6 | 160 |
 | Perfect Math | 272 (sin las 71 de hielo) | 2,5 | 8,4 | 175 |
 | Ievan Polkka BF Mix | 423 | 2,9 | 6,2 | 119 |
 | High School Conflict | 280 | 2,4 | 6,0 | 151 |
@@ -449,7 +457,8 @@ Ultra Field, You Can't Run, Fatality y Dictator) y 4 extremas (Hakurei II, Broke
 
 Cuarta tanda (las 103 que hay en el juego: las 102 elegidas, más Epiphany (Lyrics) y Glitcher 2026 Ver.): 26 fáciles, 43 normales, 15 difíciles, 10 muy difíciles (Bonetravaganza, Kinemorto, Ghost Train, Ievan Polkka, Mesmerizer, Toxic Gossip Train, Epiphany, Ballistic, Overhead Erect y Akage Reimagined) y 9 extremas (OEEA, Rabbit Hole, Rabbit Hole Metal, Lunadial, Flowering Night, Night of Nights, Suffering Siblings V3, Triple Trouble y Termination). OEEA es tan densa porque sus 319 notas caen en 37 s (los primeros 56 s son solo vídeo). En total, con las 35 de antes (138): 29 fáciles, 53 normales, 27 difíciles, 16 muy difíciles y 13 extremas.
 
-Con las diecisiete de después (Crossed Out Nightmare, Barnacles y las quince del 19/12/2026), **155**: 33 fáciles, 57 normales, 34 difíciles, 16 muy difíciles y 15 extremas.
+Con las diecisiete de después (Crossed Out Nightmare, Barnacles y las quince del 19/12/2026), 155. Con las cuatro de FNF 2024 Copy-Paste y las mecánicas nuevas de Red Terror
+y Let There Be Light, **159**: 32 fáciles, 58 normales, 38 difíciles, 16 muy difíciles y 15 extremas (el 20/12 Let There Be Light pasó a 6, y Ursed y Red Terror a 4).
 
 ## Los dos secretos
 

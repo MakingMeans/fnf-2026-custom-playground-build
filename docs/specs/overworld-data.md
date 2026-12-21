@@ -25,7 +25,8 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
   `anim`, `animDone`, `fps`, `name`, `song`, `week`, `difficulty` (no se usa: todo es Hard), `world`, `unlocked`,
   `unlocks`, `needLevels`, `secretUnlocks`, `secretMode` (`fc|accuracy|song`), `secretMisses`, `secretAccuracy`,
   `key`, `shop`, `danmaku` (el nivel que se juega antes de su canción la primera vez), `remix` (la otra versión de su canción), `missions`
-  (`[{type, value, key}]`: sus estrellas además de la de superarlo; `pre-song-menu.md`), `item` (lo que da con todas; `items.md`), `pair` (en un `warp` o un `exit`: el `id` de su pareja en el mundo `world`; solo hace falta si
+  (`[{type, value, key}]`: sus estrellas además de la de superarlo; `pre-song-menu.md`), `item` (lo que da con todas; `items.md`), `needStars`
+  (20/12/2026: además de lo que lo abra, cerrado hasta tener ese star power; en el editor, «Star power»), `pair` (en un `warp` o un `exit`: el `id` de su pareja en el mundo `world`; solo hace falta si
   entre los dos mundos hay más de una puerta, o si la pareja es del otro tipo: una tubería que sale por un camino).
 - **Camino**: `a`, `b`, `points` (curvas), `dots`/`dotAnim`/`dotSpacing`, `unlockedBy` (un nodo, o `*`: cualquiera de las dos puntas), `secret`, `road`, `move`
   (`walk|swim|climb`), `style` (`''|rainbow`).
@@ -48,7 +49,7 @@ sitio del mundo de verdad.
 
 | Clave | Contenido |
 |---|---|
-| `overworldProgress` | `"<mundo>::<nodo>"` superado; `#star-<misión>` cada estrella que no es la primera; `#secret` salida secreta; `#key` nodo con llave ya abierto |
+| `overworldProgress` | `"<mundo>::<nodo>"` superado; `#star-<misión>` cada estrella que no es la primera; `#secret` salida secreta; `#key` nodo con llave ya abierto; `#skip` (20/12/2026) camino abierto con el Skip Ticket sin superar el nivel; `#stars` nodo con `needStars` ya abierto (para revelarlo una vez) |
 | `overworldPosition` | Mundo, nodo y pila de submundos donde está BF |
 | `overworldKeys` | Llaves que se tienen |
 | `overworldVisited` | Mundos en los que ha estado BF (lo apunta `OverworldState.savePosition`; las partidas viejas cuentan también los mundos con algo superado: `isWorldVisited`) |
@@ -58,9 +59,11 @@ sitio del mundo de verdad.
 | `cards`, `cardsEquipped` | Cartas que se tienen y las que se llevan puestas (ver `cards.md`) |
 | `gasterItems` | Lo comprado a Gaster (`card_slot`: segunda carta; `outfit_<jugable>_<traje>`: trajes del danmaku) |
 | `overworldTutorial` | El tutorial de la primera vez ya ha salido |
+| `overworldTutorials` | Los otros tutoriales que ya han salido (2 a 4: `cards.md`) |
+| `starShards` | Star power comprado a Gaster (Star Shard); se suma al de las estrellas (`starPower`) |
 | `overworldNumbering` | 2 = ya convertida a los números del 13/12/2026 (abajo) |
 | `danmakuDone/Cleared/Seen/HiScore/Player` | Danmaku (ver `danmaku.md`) |
-| `gottenCodes`, `codeSongs` | Códigos (ver `codes.md`) |
+| `gottenCodes`, `codeSongs`, `codeNotes` | Códigos usados, canciones que abrieron y notas encontradas (ver `codes.md`) |
 
 La debug y la release comparten partida (`funkin.sol`). El juego la reescribe al salir.
 
@@ -74,6 +77,10 @@ los nombres nuevos el progreso, los mundos visitados, la EXP dada, la posición 
 
 ## Reglas de apertura (funciones clave)
 
+- **Star power** (20/12/2026, idea del usuario): cada estrella de cualquier mundo da 1, y los interruptores dan una (la de pulsarlos), más las
+  Star Shards (`starPower`, `worldStars`). Un nodo con `needStars` no se abre hasta tenerlo, aunque se haya superado lo de antes; Gaster lo usa
+  también para lo que vende (`gaster-shop.md`). Dónde se pone, lo decide el usuario: hoy ningún nodo lo lleva.
+- Un nivel con `#skip` abre lo que abriría superado (`opensNormal`), pero sigue sin superar: no cuenta para `needLevels`, el castillo ni el 100 %.
 - `isUnlocked(...)` → `openedInWorld` (+ `partnerOpen`, con `loadCached`: la pareja abierta **y su mundo
   ya visitado**, `isWorldVisited`; y, si es una salida, con un camino abierto hasta ella: `doorReached`), `isKeyed`, `needLevels`
   (`completedCount`, que no cuenta los `world` de vuelta: `isBackLink`).

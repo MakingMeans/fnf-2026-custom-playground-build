@@ -1,6 +1,7 @@
 # Danmaku de los castillos
 
-> Estado: hecho el nivel del castillo 1 (19/12/2026) · Última revisión: 19/12/2026
+> Estado: hecho el nivel del castillo 1 (19/12/2026) · Última revisión: 20/12/2026
+> Los otros trece, planeados sin programar: `docs/PLAN_DANMAKUS.md`
 > Diseño aprobado: `docs/PLAN_W1.md` y `.claude/maquetas-w1/` (local, 20 a 35)
 
 Un nivel corto de balas en vertical antes de la canción de un castillo, **con Reimu o Marisa** (ya no se juega con BF). Las jugables, los
@@ -58,10 +59,12 @@ Las dos bombas borran todas las balas al salir y la hacen invulnerable mientras 
 
 ## Comportamiento
 
+- **De EXTRAS a elegir jugable, y de vuelta, sin fundido** (petición del usuario): la lista y la jefa se van por los lados, el marco se abre hasta salirse de la
+  pantalla y las fichas entran (`ExtrasState.slide`, `DanmakuSelectState.slide`). Las dos pantallas suenan con los sonidos del menú principal (Touhou 11, `ExtrasState.SFX_*`).
 - Pantalla interna de 640x360 a x2. Campo de 320x352 en (8, 4); a la derecha, el panel. Cámaras: `camBack`, `camField` y `camHUD`.
 - **Los patrones van a pasos fijos de 1/60 s** (`DmEngine.STEP`), como en ToD, y las balas de un paso salen ya adelantadas lo que tocaba: el
   dibujo es igual a 30, 60 o 144 fps. Los enemigos solo disparan dentro del campo y por encima de su 80 %.
-- 3 vidas y 3 bombas (máximo 5). Con 0 vidas se sigue jugando: el siguiente golpe es el game over. Perder **repite el nivel entero**.
+- 3 vidas y 3 bombas (máximo 5), que en el panel son **estrellas** rosas y verdes, como en los Touhou (petición del usuario; `build_gems`). Con 0 vidas se sigue jugando: el siguiente golpe es el game over. Perder **repite el nivel entero**.
 - **Objetos**: poder y puntos (pequeños y grandes), bomba (la sueltan las hadas verdes) y vida (al derribar la primera fase del jefe). Poder
   pequeño +0,05 y grande +0,25. Por encima de `COLLECT_LINE` van solos hacia ella. Morir cuesta 0,5 de poder, que se puede recuperar.
 - **Choque**: círculo de radio 1 (`HITBOX_RADIUS`) contra el de la bala, desde una esquina de píxel en su centro; con FOCUS se ven el punto y las
@@ -93,6 +96,9 @@ SHIFT/L FOCUS. Pausa con ACCEPT o BACK. En la pantalla de elegir: izquierda y de
   sonidos de las copias del usuario. De ningún otro juego se recrean niveles, personajes ni patrones.
 - Los fondos son los de ToD, con el color del mundo y **oscuros**.
 - Las pruebas directas (`-danmaku`) no escriben en la partida (`DanmakuState.noSave`). **No usar `-dm-forget`**.
+- **Ningún sonido de menos de 0,15 s**: uno de 20 ms se queda en cero muestras al comprimirlo, no acaba nunca y gasta uno de los 32 canales. Con el de las letras del
+  diálogo, al empezar la pelea ya no sonaba nada más (`build_sounds` los alarga con silencio).
+- Los retratos de Reimu cambian de color enteros, también el pañuelo de abajo (`portrait`).
 - Fuentes nítidas solo a múltiplos: Sburbits a 16/32/48 y Press Start 2P a 8/16.
 
 ## Cómo se prueba
@@ -127,3 +133,4 @@ Metronome), quitados del juego por decisión del usuario junto con su música, s
 | 13/12/2026 | Números nuevos: cambian el orden de Extras y los "Castle N". `drum` y `amp`, equilibrados como los penúltimos, caen ahora en W4 y W5 |
 | 13/12/2026 | Ningún castillo lleva ya jefe: se guardan para más adelante |
 | 19/12/2026 | Motor nuevo con las piezas y los patrones de ToD: Reimu y Marisa, trajes, pantalla de elegir, diálogo, `castle1` con Daiyousei. Fuera BF y los ocho jefes |
+| 19/12/2026 | Sonidos que desaparecían al llegar a Daiyousei, vidas y bombas en estrellas, pañuelo de Reimu del color del traje, paso de EXTRAS a elegir sin fundido y con los sonidos del menú |

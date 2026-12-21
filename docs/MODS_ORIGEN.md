@@ -109,7 +109,7 @@ Sacado del listado de cada comprimido, sin descomprimir. ✔ = ya portada. ★ =
 - **Hatsune Miku: Project Funkin** (2): **Future Sound** ✔, **Fantasy Girl 01** ✔.
 - **Evil B01-K1LL3R** (4): **Launch Sequence** ✔ (la única que pidió) y las tres de su semana.
 - **Cirno's Funky Rappin'** (2): **Perfect Math** ✔ (la única que pidió) y Chirumiru.
-- **FNF 2024 Copy-Paste**: **Night of Nights** ✔ (pack Miku; la única que pidió).
+- **FNF 2024 Copy-Paste**: **Night of Nights** ✔ (pack Miku), **Su Vecindad** ✔, **Blackened** ✔, **Daisuki** ✔ (`Zmemes`) y **Power Hour** ✔ (`Main`).
 - **Indie Cross: Crossed Out** (2): **Crossed Out**, Choma.
 
 ## Pedidas el 17/12/2026

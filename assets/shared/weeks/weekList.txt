@@ -6,7 +6,6 @@ fp_mario_madness
 fp_hakurei
 fp_gorefield
 fp_dustin
-fp_codes
 fp_ourple
 fp_bikini_horrors
 fp_vocaloid

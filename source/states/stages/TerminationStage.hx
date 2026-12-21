@@ -416,7 +416,7 @@ class TerminationStage extends BaseStage
 		saw.offset.set(1600, 0);
 		FlxG.camera.shake(0.001675, 0.6);
 		camHUD.shake(0.001675, 0.2);
-		if (play.cpuControlled && (!noDodge || instaKill)) dodge();
+		if ((play.cpuControlled && (!noDodge || instaKill)) || (!dodging && play.autoDodge())) dodge(); // carta o bloque cafe
 		new FlxTimer().start(0.09, function(_) if (!dodging) sawHit(instaKill));
 	}
 

@@ -1,0 +1,53 @@
+{
+	"ursed": [
+		{
+			"time": 36413.8,
+			"lane": 1,
+			"color": "yellow"
+		},
+		{
+			"time": 66206.9,
+			"lane": 0,
+			"color": "yellow"
+		},
+		{
+			"time": 96000.0,
+			"lane": 1,
+			"color": "yellow"
+		},
+		{
+			"time": 125793.1,
+			"lane": 2,
+			"color": "yellow"
+		}
+	],
+	"red-terror": [
+		{
+			"time": 84375.0,
+			"lane": 1,
+			"color": "purple"
+		},
+		{
+			"time": 192375.0,
+			"lane": 1,
+			"color": "purple"
+		}
+	],
+	"let-there-be-light": [
+		{
+			"time": 148812.4,
+			"lane": 0,
+			"color": "brown"
+		},
+		{
+			"time": 221586.6,
+			"lane": 2,
+			"color": "brown"
+		},
+		{
+			"time": 241328.6,
+			"lane": 1,
+			"color": "brown"
+		}
+	]
+}

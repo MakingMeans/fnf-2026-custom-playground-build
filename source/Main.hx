@@ -294,7 +294,7 @@ class Main extends Sprite
 			var tryIndex:Int = launchArgs.indexOf('-codes-try');
 			if (tryIndex > -1 && tryIndex + 1 < launchArgs.length)
 			{
-				states.CodesState.dryRun = true;
+				states.CodesState.dryRun = !isTestRun(); // con -mute la partida ya es una copia: se hace todo
 				states.CodesState.autoCode = launchArgs[tryIndex + 1];
 			}
 			firstState = function():flixel.FlxState

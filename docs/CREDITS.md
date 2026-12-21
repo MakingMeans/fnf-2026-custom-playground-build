@@ -88,6 +88,7 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 | Future Sound, Fantasy Girl 01 | *Hatsune Miku: Project Funkin* (Psych 0.7.2, Spikes n Claws Team; `data/credits.txt`) | KoiM4, Blueby87 | EsoMarx, KoiM4 | EsoMarx (dirección, arte y sprites), Valengarfy (sprites), Paipp (arte), Klade y BRN101 (código). *The World Is Mine* (ryo), *Rolling Girl* (wowaka) y *Triple Baka* (LamazeP), citadas dentro de Fantasy Girl 01 (*deducido*); Hatsune Miku (Crypton Future Media), Kasane Teto (TWINDRILL) y Akita Neru |
 | Launch Sequence | *Evil B01-K1LL3R* (carpeta de mod de FPS Plus 1.9; `meta.json`, que en la licencia pone «no ai okay alright buddy»: tenerlo en cuenta si esto saliera de ser privado) | Rozebud, Speedz y JADS (*el mod no dice quién hizo cada una*) | no consta | Mr. DJ (dirección, idea, arte y animación), Rozebud (programación y arte) y Elikapika (arte); `PerspectiveSkewSprite` y la cámara, de FPS Plus (Rozebud) |
 | Night of Nights (Classic) | *FNF 2024 Copy-Paste* (build de Psych 0.7.2h con recreaciones de varios mods, pack «Miku», semana 4 «KeroKero Underground»; no dice de dónde sale cada una) | no consta (arreglo de *Night of Nights*, de beatMARIO, sobre *Flowering Night*, de ZUN: *deducido*) | no consta | Sakuya, el escenario, GF y el esqueleto del game over, del pack (sin autor); BF, el de *Hatsune Miku: Project Funkin*; evento Cinematics de RamenDominoes y contador de combo de SilverSpringing, rehechos; Sakuya Izayoi es de *Touhou Project* (ZUN / Team Shanghai Alice) |
+| Su Vecindad, Blackened, Power Hour, Daisuki | *FNF 2024 Copy-Paste* (la misma build, packs «Zmemes» y «Main»; no dice de dónde sale cada una ni quién las hizo) | no consta | no consta | Personajes, escenarios, rótulo y scripts, del pack (sin autor; los scripts, rehechos). Blackened es de *FNF: Non-Stop Debate* y *Danganronpa V3* (Spike Chunsoft) (*deducido*); Su Vecindad parodia *El Chavo del 8* (*deducido*) |
 | Perfect Math | *Cirno's Funky Rappin'* (Psych 0.6.2; créditos dentro de su exe) | FriedFrick (sobre *Cirno's Perfect Math Class*, de IOSYS: *deducido*) | Ult | Sector (programación y animación), Egg Overlord (arte); Cirno es de *Touhou Project* (ZUN / Team Shanghai Alice) |
 | High School Conflict, Your Reality (Takeover Mix), Poems n' Thorns, Your Demise, Beathoven (Natsuki Mix), It's Complicated (Sayori Mix), Crucify (Yuri Mix), Glitcher (Monika Mix), Epiphany, Epiphany (Lyrics) | *Friday Night Funkin': Doki Doki Takeover Plus* (Team TBD; motor propio derivado de Kade Engine, código en GitHub con licencia Apache 2.0; autores de cada canción en su `meta.json`) | GGalactigal (HSC), Unstorm (Your Reality), Saruky (Poems n' Thorns), DPZ (Your Demise) | los del mod (Team TBD) | Monika, Senpai, el dúo y BF/GF pixel nuevos, el colegio maldito, sus flechas (también las markov), chispazos, HUD, pausa y logo, del mod. Escenario del colegio y chicas del fondo de la semana 6 de *Friday Night Funkin'*. *Doki Doki Literature Club* es de Team Salvato |
 | Markov | *Friday Night Funkin': Doki Doki Takeover BAD ENDING* (Team TBD; Psych Engine 0.5.1 modificado, código en GitHub con licencia Apache 2.0) | Matt$ ("Musician - STAGNANT and MARKOV" en su `CreditsState.hx`) | DiscWraith *(deducido: el único "Charting" de sus créditos)* | Yuri (armario, de cerca, loca y con sangre), la GF de Markov, BF triste y el de su game over, fondos (sala del vacío, boceto, papel, armario), ojos de Markov, viñeta, flechas, chispazos, calificaciones, estática (`StaticShader`) y música del game over, del mod. *Doki Doki Literature Club* es de Team Salvato |
@@ -327,6 +328,11 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 - La sala de los interruptores (botón, bloques «!», bloques rayados y fondo) sale de una hoja del Switch Palace que dio el usuario
   (`art/overworld_source/smw_switch_palace.png`). No dice quién la recortó. El rojo, el azul, el naranja, el morado, el café y el negro
   son recoloreados nuestros del verde.
+- Las hojas de objetos animados y estáticos de SMW (`art/overworld_source/smw_animated_sprite_objects.png` y `smw_static_sprite_objects.png`,
+  recortes en `sprites/smw_objects/` con su índice `LEEME.md`) las dio el usuario el 20/12/2026; las recortó **Barack Obama** (firma de las hojas).
+  De ahí sale el hongo del 1-Up (recoloreado a verde), que sale también en el logro Open the Box.
+- La hoja de Yoshi (`art/overworld_source/smw_yoshi.png`) la dio el usuario el 20/12/2026; la recortó **Sonikku** ("No credit needed", dice la
+  hoja, pero se cita). De ahí sale el huevo de Yoshi.
 - Como referencia de diseño (no está en el juego) se usó el mapa completo de SMW de Rick N. Bruns
   (vgmaps.com / snesmaps.com).
 
@@ -365,6 +371,12 @@ Danmaku de los castillos (mismo método):
 Efectos de sonido del minijuego: los de Touhou 10 (*Mountain of Faith*, `th10.dat`), sacados con
 `tools/ports/touhou_sfx.py`. Sonidos de los menús (portada, menú principal, logros y Freeplay: mover, aceptar, volver y
 «no se puede»): los de Touhou 11 (*Subterranean Animism*, `th11.dat`), sacados con `tools/ports/touhou_menu_sfx.py`.
+
+Menú de pausa (20/12/2026): copia el aspecto de la pausa de Touhou 11 con el parche en inglés de la comunidad (*Touhou
+Patch Center*, de donde salen las frases «Cancel this Moratorium», «Redo from the Beginning», «Is This Truly
+Alright?»...). El óvalo de hojas es el del propio juego (`front.anm` de `th11.dat`, ZUN), ampliado; el sonido de abrirla,
+`se_pause.wav`. Las letras (Gabriola y Bahnschrift, de Windows) van ya dibujadas en `assets/shared/images/pause/th11.png`
+con `tools/build_pause_th11.py`.
 
 Reimu Hakurei, Marisa Kirisame y Daiyousei son de *Touhou Project* (ZUN / Team Shanghai Alice).
 

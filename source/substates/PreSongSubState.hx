@@ -262,10 +262,16 @@ class PreSongSubState extends MusicBeatSubstate
 		var score:Int = Highscore.songScores.exists(key) ? Highscore.songScores.get(key) : 0;
 		value(3, score > 0 ? FlxStringUtil.formatMoney(score, false) + ' (' + CoolUtil.floorDecimal(bestAccuracy(song), 2) + '%)' : 'No record yet');
 		var mechanics:Array<String> = info != null && info.mechanics != null ? info.mechanics : [];
-		// caben dos renglones
-		var text:String = mechanics.length < 3 ? mechanics.join('\n') : mechanics[0] + '\n' + mechanics.slice(1).join(', ');
-		var list:FlxText = value(4, mechanics.length > 0 ? text : 'None');
-		if (mechanics.length > 2) list.fieldWidth = 330;
+		var list:FlxText = value(4, mechanics.length > 0 ? mechanics.join('\n') : 'None');
+		if (mechanics.length > 2)
+		{
+			// una por renglon; con tres, la letra encoge lo justo para ocupar lo que dos
+			list.text = mechanics[0];
+			var room:Float = list.height * 2 - 2;
+			list.text = mechanics.join('\n');
+			while (list.height > room && list.size > 12) list.size -= 1;
+			list.y += 1;
+		}
 	}
 
 	function bestAccuracy(song:String):Float
@@ -280,7 +286,8 @@ class PreSongSubState extends MusicBeatSubstate
 		var stars:Array<OverworldMission> = OverworldData.stars(node);
 		var path:Bool = OverworldData.hasSecret(OverworldData.loadCached(world), node);
 		var item:String = node.item != null && Items.info(node.item) != null ? node.item : null;
-		var prize:Bool = path || item != null;
+		var paper:Bool = item == null && node.note != null && node.note.length > 0; // una nota con un codigo
+		var prize:Bool = path || item != null || paper;
 
 		if (stars.length == 1 && !prize)
 		{
@@ -311,16 +318,16 @@ class PreSongSubState extends MusicBeatSubstate
 		page.add(line);
 		var all:Bool = OverworldData.allStars(world, node);
 		page.add(UndertaleUI.text(812, 384, 260, 'ALL STARS', all ? UndertaleUI.YELLOW : UndertaleUI.GRAY, CENTER, 24, UndertaleUI.HUD_FONT));
-		var icon:FlxSprite = path ? UndertaleUI.picture(0, 418, 'items/secret_path', 4) : UndertaleUI.item(0, 420, item, 4);
+		var icon:FlxSprite = path ? UndertaleUI.picture(0, 418, 'items/secret_path', 4) : UndertaleUI.item(0, 420, paper ? 'note' : item, 4);
 		icon.x = Math.round(942 - icon.width / 2);
 		page.add(icon);
-		var text:String = path ? 'Opens a\nsecret path' : Items.info(item).name.split(' ').join('\n');
+		var text:String = path ? 'Opens a\nsecret path' : paper ? 'A strange\nnote' : Items.info(item).name.split(' ').join('\n');
 		if (OverworldData.waitingItem(world, node) != null) text = 'Make room\nfor it!';
 		// dos renglones, mas juntos que los de un FlxText
 		for (i => part in text.split('\n')) page.add(UndertaleUI.text(812, 496 + i * 28, 260, part, FlxColor.WHITE, CENTER));
 	}
 
-	static function describe(star:OverworldMission):String
+	public static function describe(star:OverworldMission):String
 		return switch (star.type)
 		{
 			case 'normal': 'Beat the song normally';
@@ -328,6 +335,7 @@ class PreSongSubState extends MusicBeatSubstate
 			case 'accuracy': 'Finish with more than ${star.value}% accuracy';
 			case 'misses': 'Finish with fewer than ${Std.int(star.value)} misses';
 			case 'key': 'Find the secret key';
+			case 'dodge': OverworldData.dodgeLimit(star) > 0 ? 'Get hit ${OverworldData.dodgeLimit(star)} times or less' : 'Dodge every attack';
 			default: '???';
 		}
 

@@ -15,8 +15,8 @@ class SonicPauseSubState extends MusicBeatSubstate
 {
 	static final PIXEL:Float = 3;
 	static final ITEMS:Array<String> = ['continue', 'restart', 'options', 'exit'];
-	static final PANEL_X:Float = 872;  // 1280 - 136 * 3
-	static final TEXT_X:Float = 952;   // pasado el borde en sierra
+	static final PANEL_W:Float = 408;  // 136 * 3
+	static final EDGE_W:Float = 80;    // el borde en sierra
 	static final FIRST_Y:Float = 250;
 	static final STEP_Y:Float = 96;
 
@@ -31,6 +31,8 @@ class SonicPauseSubState extends MusicBeatSubstate
 	var curSelected:Int = 0;
 	var leaving:Bool = false;
 	var miniName:String;
+	/** El ancho de la pantalla de la cancion: 1280, o 960 en las de Sunky (4:3). */
+	var screenW:Float;
 
 	/** @param mini  nombre en sonic_exe/pause/mini/ (null = el de la cancion) */
 	public function new(?mini:String)
@@ -42,6 +44,10 @@ class SonicPauseSubState extends MusicBeatSubstate
 	override function create()
 	{
 		super.create();
+		var cam:FlxCamera = FlxG.cameras.list[FlxG.cameras.list.length - 1];
+		screenW = cam.width;
+		var panelX:Float = screenW - PANEL_W;
+		var textX:Float = panelX + EDGE_W;
 		music = new FlxSound().loadEmbedded(Paths.music('sonic_exe/pause'), true, true);
 		music.volume = 0;
 		music.play();
@@ -56,11 +62,11 @@ class SonicPauseSubState extends MusicBeatSubstate
 		add(bg);
 		FlxTween.tween(bg, {alpha: 0.5}, 0.3);
 
-		panel = pixelSprite('separator', PANEL_X, (FlxG.height - 241 * PIXEL) / 2);
+		panel = pixelSprite('separator', panelX, (FlxG.height - 241 * PIXEL) / 2);
 		title = pixelSprite('pauseText', 0, 70);
-		title.x = TEXT_X + (FlxG.width - TEXT_X - title.width) / 2;
-		for (i => item in ITEMS) options.push(pixelSprite(item, TEXT_X, FIRST_Y + i * STEP_Y));
-		underline = pixelSprite('selected', TEXT_X - 12, 0);
+		title.x = textX + (screenW - textX - title.width) / 2;
+		for (i => item in ITEMS) options.push(pixelSprite(item, textX, FIRST_Y + i * STEP_Y));
+		underline = pixelSprite('selected', textX - 12, 0);
 
 		var miniKey:String = 'sonic_exe/pause/mini/' + (miniName != null ? miniName : PlayState.instance.songName);
 		if (Paths.fileExists('images/$miniKey.png', IMAGE))
@@ -70,7 +76,7 @@ class SonicPauseSubState extends MusicBeatSubstate
 			mini.updateHitbox();
 			mini.antialiasing = false;
 			mini.scrollFactor.set();
-			mini.x = FlxG.width - mini.width - 8;
+			mini.x = screenW - mini.width - 8;
 			add(mini);
 			parts.push(mini);
 		}
@@ -79,11 +85,11 @@ class SonicPauseSubState extends MusicBeatSubstate
 		for (spr in parts)
 		{
 			var x:Float = spr.x;
-			spr.x += FlxG.width - PANEL_X;
+			spr.x += PANEL_W;
 			FlxTween.tween(spr, {x: x}, 0.35, {ease: FlxEase.quintOut});
 		}
 		changeSelection(0, false);
-		cameras = [FlxG.cameras.list[FlxG.cameras.list.length - 1]];
+		cameras = [cam];
 	}
 
 	function pixelSprite(name:String, x:Float, y:Float):FlxSprite
@@ -142,7 +148,7 @@ class SonicPauseSubState extends MusicBeatSubstate
 		music.fadeOut(0.2, 0);
 		FlxTween.tween(bg, {alpha: 0}, 0.2);
 		for (spr in parts)
-			FlxTween.tween(spr, {x: spr.x + FlxG.width - PANEL_X}, 0.2, {ease: FlxEase.quintIn});
+			FlxTween.tween(spr, {x: spr.x + PANEL_W}, 0.2, {ease: FlxEase.quintIn});
 		new FlxTimer().start(0.21, function(_) close());
 	}
 

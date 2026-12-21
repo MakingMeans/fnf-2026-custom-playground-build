@@ -14,7 +14,7 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 |---|---|---|
 | `states/PlayState.hx` | Stages vanilla → stages portadas; sin cuenta atrás (rótulo SongCard); fin de canción → overworld; EXP; llaves; scripts de la carpeta del chart; efectos de las cartas (`cards.md`) y de los objetos (`items.md`) | `secretHint()`, `drainHealth()`, `cardSavesLife()`, `itemSavesLife()`, `updateItems()`, `songCard`, `pauseMenuFactory`, `storyDifficulty = 0`; usa `OverworldState.songSecret/songKeys/fromOverworld` |
 | `substates/GameOverSubstate.hx` | Game over propio por escenario, sonidos `''` = ninguno, BACK vuelve al mapa | `static custom:GameOverCustom`, `exitToMenu()`, `startDeathLoop()`, `isEnding` (lectura pública) |
-| `substates/PauseSubState.hx` | "Options" y "Exit to menu" extraídos a estáticos; salir vuelve al mapa | `static openOptions()`, `static exitToMenu()` |
+| `substates/PauseSubState.hx` | Rehecha al estilo de Touhou 11 con las opciones de Psych (`pause-menu.md`); "Options" y "Exit to menu" extraídos a estáticos; salir vuelve al mapa | `static openOptions()`, `static exitToMenu()`, `askConfirm()` |
 | `states/TitleState.hx` | Reescrito: intro y portada propias (`title-and-menu.md`). Fuera los easter eggs de Psych y `gfDanceTitle.json` | `static initialized`, `closedState`, `startAt` |
 | `states/MainMenuState.hx` | Reescrito: menú propio con visiones (`title-and-menu.md`); opciones `codes` y `extras`; Story Mode = overworld; asegura `freakyMenu` | `static ensureMenuMusic(fadeIn)`, `ensureMusic(key, fadeIn)` |
 | `states/AchievementsMenuState.hx` | Reescrito: lista y carta (`title-and-menu.md`); los datos siguen siendo los de `backend/Achievements.hx` | `resetSelected()` |
@@ -36,7 +36,7 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `backend/ui/PsychUIButton.hx`, `PsychUICheckBox.hx` | Ignoran el clic si cae en una lista abierta | — |
 | `objects/Character.hx` | Atlas: pide el símbolo exacto si existe; un atlas de Animate por animación (campo `atlas`, 18/12/2026); `hitbox` opcional en el JSON (`[ancho, alto]`: tamaño fijo en vez de `updateHitbox`, para personajes cuyo motor no lo recalcula al escalar, como Crossed Out; 18/12/2026) | `mainAtlas`, `animAtlas`, `loadExtraAtlas()` |
 | `objects/VideoSprite.hx` | El "mantener para saltar" de Psych (círculo suelto, ENTER) es ahora `HoldToSkip`: Esquivar o ENTER, con texto | `skip()`, `skipper` |
-| `objects/Note.hx` | Tipo de nota `Black Note` (flechas negras), que sale en el editor de charts; `splashSkin` vacío = splash por defecto | `BLACK_NOTE` |
+| `objects/Note.hx` | Tipo de nota `Black Note` (flechas negras), que sale en el editor de charts; `splashSkin` vacío = splash por defecto; el cuerpo de las notas largas se centra con su propio ancho y no con el de la cola (Psych lo dejaba a un lado si medían distinto: Murder Drones, 8 px; Ourple Guy, 10; 20/12/2026) | `BLACK_NOTE` |
 | `options/ControlsSubState.hx` | Filas Dodge y Attack, y secciones 6 KEYS, DANMAKU y OVERWORLD | — |
 | `psychlua/FunkinLua.hx` | `songLength` sin música no revienta; en debug, avisos Lua por consola; los tweens de flechas pasan por `Cards.tweenTarget` y `setHealth(0)` por `cardSavesLife` | — |
 | `psychlua/ReflectionFunctions.hx` | `setProperty('health', 0)` pasa por `cardSavesLife` | — |
@@ -62,7 +62,7 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
   (`removeCombo`, 19/12/2026): Psych solo los destruía, y el grupo, que se recorre en cada fotograma, crecía con cada nota (11.356
   al final de Unbeatable).
 - **`useModHealth()`** (19/12/2026): la vida por nota de Psych 0.4 a 0.7 (0,023 por acierto, 0,0475 por fallo, y cada trozo de nota
-  larga también cura). La llaman en `createPost` los escenarios que quitan vida solos (Abandoned, Unbeatable, Night of Nights (Classic)).
+  larga también cura). La llaman en `createPost` los escenarios que quitan vida solos (Abandoned, Unbeatable, las de FNF 2024 Copy-Paste).
 - **`storyDifficulty`** arranca en `0` (antes `1`): con `Difficulty.defaultList = ['Hard']`, 0 es Hard.
 - **Al crear**: tras `GameOverSubstate.resetVariables()` pone `OverworldState.songSecret = false` (la salida secreta
   que decide la canción la pone su escenario) y `OverworldState.songKeys = []`.
@@ -72,7 +72,9 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
   (5 pulsos) y `onCountdownTick`/`countdownTick`. `createCountdownSprite()` borrada; `countdownReady/Set/Go` quedan
   como campos pero ya no se crean.
 - **SongCard**: en `startCountdown()`, si `songCard && startOnTime <= 0`, llama a `showSongCard()`
-  (`objects/SongCard`, estilo en `data/<canción>/songcard.json`). Las stages con rótulo propio ponen `songCard = false`.
+  (`objects/SongCard`, estilo en `data/<canción>/songcard.json`; sin él, `jukebox`, la barra de FNF 2024 Copy-Paste con «mod - canción»). Las stages con rótulo propio
+  ponen `songCard = false`.
+- **`attackHits`** (19/12/2026): ataques del rival que han dado a BF; -1 si la canción no tiene. Lo pone y lo cuenta su escenario (`RayAttacks`) y lo mira la estrella `dodge`.
 - **`pauseMenuFactory:Void->FlxSubState`**: si no es null, `openPauseMenu()` abre ese substate en vez de `PauseSubState`
   (lo usan las pausas propias: Mario, Sonic, WoC, Gorefield, Dustin, Hakurei).
 - **Botplay**: cada fotograma `botplayTxt.visible = cpuControlled` (un script lo ocultaba para siempre). Para ocultarlo

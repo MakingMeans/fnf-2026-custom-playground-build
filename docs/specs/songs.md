@@ -1,6 +1,6 @@
 # Catálogo de canciones portadas
 
-> Estado: las 155 jugables en Freeplay; 16 completamente listas, 18 arregladas que falta jugar y 121 sin revisar (`docs/CANCIONES.md`) · Última revisión: 19/12/2026
+> Estado: las 159 jugables en Freeplay; 16 completamente listas, 18 arregladas que falta jugar y 125 sin revisar (`docs/CANCIONES.md`) · Última revisión: 20/12/2026
 > Registro (estado de revisión, duración, dificultad, mecánicas, secretos y mundo; hoy ninguna en el mapa): `docs/CANCIONES.md`
 > Detalle por canción (decisiones, trampas, pruebas): `docs/SONG_PORTS.md` · Créditos: `docs/CREDITS.md`
 
@@ -69,7 +69,7 @@ clases Haxe de escenario y se compila todo. Cada una tiene su script de importac
 | OEEA | `fp_oeea` | `vs-oeea-cat` (Psych, `mods/My-Mod`) | `OeeaStage` | `oeea.py` |
 | Ghost Train | `fp_ghost_train` | `ghost-train` (V-Slice 0.8.6) | `GhostTrainStage` | `ghost_train.py` |
 | Atrocity | `fp_skeletons` | `skeletons-vs-jellybean` ("Atrocity Fan Sprites", carpeta de mod de Psych 0.5.2+) | `AtrocityStage` (`atrocity`) | `skeletons.py` |
-| Space Girl, Mortal Dash, Red Terror | `fp_funky_murder_night` | `funky-murder-night` (Codename 1.0.1) | `FunkyMurderStage` (base `CodenameStage`; `fmn-murder-drones`, `fmn-vground`, `fmn-doll-house`) | `funky_murder_night.py` |
+| Space Girl, Mortal Dash, Red Terror | `fp_funky_murder_night` | `funky-murder-night` (Codename 1.0.1) | `FunkyMurderStage` (base `CodenameStage`; `fmn-murder-drones`, `fmn-vground`) y `RedTerrorStage` (`fmn-doll-house`) | `funky_murder_night.py` |
 | Lo-Fight, Overhead, Ballistic, Lo-Fight Erect, Overhead Erect | `fp_whitty` | `whitty-x-pansion` (V-Slice 0.8) | `WhittyStage` (base `VSliceStage`; `whitty-alley`, `whitty-alley-ballistic`, `whitty-alley-erect`) | `whitty.py` (con `vslice.py`) |
 | Vamp, Violent, Vivacious | `fp_vamp` | `vs-vamp` (V-Slice 0.8) | `VampStage` (base `VSliceStage`; `vamp-castle`, `vamp-castle-evil`) | `vamp.py` (con `vslice.py`) |
 | Glitcher, Glitcher 2026 Ver. | `fp_hex` | `hex-v3` (V-Slice, API 0.9.0) | `HexStage` (base `VSliceStage`; `hex-glitcher`, `hex-glitcher-2026`; HUD en `objects/HexHUD.hx`) | `hex.py` (con `vslice.py` y `atlas_tools.py`) |
@@ -85,10 +85,10 @@ clases Haxe de escenario y se compila todo. Cada una tiene su script de importac
 | Laughing Fit, Ievan Polkka BF Mix | `fp_vocaloid` | `vocaloid-pack` (escenario y personajes, de `hatsune-miku-project-funkin`) | `VocaloidMikuStage` (`vocaloid-miku`, base `ConcertStage`) | `vocaloid.py` (después de `project_funkin.py`) |
 | Future Sound, Fantasy Girl 01 | `fp_project_funkin` | `hatsune-miku-project-funkin` (Psych 0.7.2) | `FutureSoundStage` (`pf-concert2`), `FantasyGirlStage` (`pf-concert`, base `ConcertStage`); las dos sobre `ProjectFunkinStage` | `project_funkin.py` |
 | Launch Sequence | `fp_evil_bk` | `evil-b01-k1ll3r` (FPS Plus 1.9) | `LaunchSequenceStage` (`bk-garage`; paredes con `objects/PerspectiveSkewSprite.hx`) | `evil_bk.py` (con `vslice.py`) |
-| Night of Nights (Classic) | `fp_copy_paste` | `fnf-2024-copy-paste` (Psych 0.7.2h, `mods/Miku`) | `Wiik4Stage` (`wiik4`) | `copy_paste.py` (después de `project_funkin.py`: usa su BF) |
+| Night of Nights (Classic) | `fp_copy_paste` | `fnf-2024-copy-paste` (Psych 0.7.2h, `mods/Miku`) | `Wiik4Stage` (`wiik4`, base `CopyPasteStage`) | `copy_paste.py` (después de `project_funkin.py`: usa su BF) |
+| Su Vecindad, Blackened, Daisuki, Power Hour | `fp_copy_paste` | `fnf-2024-copy-paste` (`mods/Zmemes`; Power Hour, `mods/Main`) | `VecindadStage` (`cp-vecindad`), `TrialgroundsStage` (`cp-trialgrounds`), `SakuraStage` (`cp-sakura`), `BedroomPowerStage` (`cp-bedroom`); base `CopyPasteStage` | `copy_paste_songs.py` |
 | Perfect Math | `fp_cirno_funky` | `cirno-funky` (Psych 0.6.2, la lógica en el exe) | `PerfectMathStage` (`pmath`) | `cirno_funky.py` |
 | High School Conflict, Your Reality, Poems n' Thorns, Your Demise, Beathoven, It's Complicated, Crucify, Glitcher, Epiphany (y Lyrics) | `fp_ddto` | `doki-doki-takeover-plus` (motor propio, Kade) | `DDTOStage` (`ddto-school`, `ddto-school-evil`, `ddto-festival`, `ddto-glitcher`, `ddto-epiphany`) | `ddto.py` |
-| Test | `fp_codes` | Psych | — (se desbloquea con el código TEST) | — |
 
 Además: `tutorial` (semana `tutorial`) y `tutorial1..5` (semana `test_levels`, niveles de prueba de 3 s). Las clases
 están en `source/states/stages/` y se registran en el `switch (curStage)` de `PlayState`.
@@ -164,7 +164,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   evento Invert (personajes en ADD y BF congelado), cámara que se asoma hacia la flecha y sus textos de abajo.
 - Ursed: vida en 3 corazones (cada fallo quita medio, 1 s de invulnerabilidad; al sexto, muerte con animación), HUD de
   papel, cámara que asoma según la animación, eventos "Hit Single Bop" y "Hit Single Cut", game over con el diario encima.
-- Let There Be Light: lados cambiados y barra dada la vuelta; a mitad, una escena de vídeo de 50 s con las flechas del
+- Let There Be Light: 39 rayos que se esquivan con ESPACIO (`RayAttacks`, nuestros); lados cambiados y barra dada la vuelta; a mitad, una escena de vídeo de 50 s con las flechas del
   jugador encima, en el centro; fase 2 en el desguace (middlescroll, solo la puntuación); parpadeo blanco al fallar y
   game over con la muerte de su fase y tres vídeos.
 - Silly Billy: las flechas del rival dentro del espejo, en la cámara del juego, con el modchart de su motor (Nightmare
@@ -202,6 +202,8 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   nota del mod (`PlayState.useModHealth`).
 - Night of Nights (Classic) (`Wiik4Stage`): cada nota de Sakuya quita vida, también con la vida por nota del mod; siluetas negras sobre
   blanco (`badapplelol`), barras de cine que esconden el HUD y meten las flechas hacia dentro (`Cinematics`) y combo en texto.
+- Red Terror (`RedTerrorStage`, nuestro): oscuridad por partes, cámara que se asoma y se inclina, Doll quita vida al cantar y flechas que se mueven y cambian de lado.
+- Su Vecindad: los rivales quitan vida al cantar. Power Hour: la pantalla se ladea en cada pulso. Daisuki: se empieza casi sin vida y sin HUD.
 - Perfect Math (`PerfectMathStage`): tres fases (`Cirno Change BG`), notas de hielo que no hay que tocar, viento que se lleva las
   calificaciones en el autobús y HUD que se ladea en la segunda tormenta. Nombres de calificación propios, que se devuelven al salir.
 - Paranoia (`ParanoiaStage`, base `MarioStage`): flechas pixel de Virtual Boy a ×3.5, entrada con mosaico sin cuenta

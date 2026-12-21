@@ -5,7 +5,8 @@ Uso:  python tools/ports/touhou_menu_sfx.py
 Touhou 11 (Subterranean Animism) es el juego de la musica del menu (freakyMenu). Los efectos van como .wav dentro de
 th11.dat (formato THA1, tools/ports/thdat.py); se pasan a OGG Vorbis con el ffmpeg de Krita a
 assets/shared/sounds/touhou/<nombre>.ogg y se copian a las builds que existan. Los usan las pantallas al estilo de
-Touhou: la portada (TitleState), el menu principal (MainMenuState), los logros (AchievementsMenuState) y el Freeplay.
+Touhou: la portada (TitleState), el menu principal (MainMenuState), los logros (AchievementsMenuState), el Freeplay y la
+pausa (PauseSubState).
 """
 import os
 import shutil
@@ -30,6 +31,7 @@ SOUNDS = {
     'menu_cancel': 'se_cancel00.wav',  # volver
     'menu_invalid': 'se_invalid.wav',  # algo que no se puede elegir (bloqueado)
     'extend': 'se_extend.wav',         # vida extra: el 1-Up del inventario (19/12/2026)
+    'pause': 'se_pause.wav',           # abrir el menu de pausa (PauseSubState, 20/12/2026)
 }
 
 

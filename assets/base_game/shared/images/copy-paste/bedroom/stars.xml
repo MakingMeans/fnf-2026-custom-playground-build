@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="stars.png">
+	<SubTexture name="stars0000" x="0" y="0" width="304" height="279" frameX="-122" frameY="-19" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0001" x="0" y="0" width="304" height="279" frameX="-122" frameY="-19" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0002" x="306" y="0" width="319" height="275" frameX="-114" frameY="-21" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0003" x="306" y="0" width="319" height="275" frameX="-114" frameY="-21" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0004" x="627" y="0" width="339" height="262" frameX="-104" frameY="-28" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0005" x="627" y="0" width="339" height="262" frameX="-104" frameY="-28" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0006" x="968" y="0" width="367" height="257" frameX="-90" frameY="-31" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0007" x="968" y="0" width="367" height="257" frameX="-90" frameY="-31" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0008" x="0" y="281" width="374" height="237" frameX="-88" frameY="-41" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0009" x="0" y="281" width="374" height="237" frameX="-88" frameY="-41" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0010" x="376" y="281" width="316" height="200" frameX="-132" frameY="-57" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0011" x="376" y="281" width="316" height="200" frameX="-132" frameY="-57" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0012" x="694" y="281" width="230" height="200" frameX="-161" frameY="-57" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0013" x="694" y="281" width="230" height="200" frameX="-161" frameY="-57" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0014" x="694" y="281" width="230" height="200" frameX="-161" frameY="-57" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0015" x="0" y="0" width="304" height="279" frameX="-122" frameY="-19" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0016" x="0" y="0" width="304" height="279" frameX="-122" frameY="-19" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0017" x="306" y="0" width="319" height="275" frameX="-114" frameY="-21" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0018" x="306" y="0" width="319" height="275" frameX="-114" frameY="-21" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0019" x="627" y="0" width="339" height="262" frameX="-104" frameY="-28" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0020" x="627" y="0" width="339" height="262" frameX="-104" frameY="-28" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0021" x="968" y="0" width="367" height="257" frameX="-90" frameY="-31" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0022" x="968" y="0" width="367" height="257" frameX="-90" frameY="-31" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0023" x="0" y="281" width="374" height="237" frameX="-88" frameY="-41" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0024" x="0" y="281" width="374" height="237" frameX="-88" frameY="-41" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0025" x="376" y="281" width="316" height="200" frameX="-132" frameY="-57" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0026" x="376" y="281" width="316" height="200" frameX="-132" frameY="-57" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0027" x="694" y="281" width="230" height="200" frameX="-161" frameY="-57" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0028" x="694" y="281" width="230" height="200" frameX="-161" frameY="-57" frameWidth="555" frameHeight="317"/>
+	<SubTexture name="stars0029" x="694" y="281" width="230" height="200" frameX="-161" frameY="-57" frameWidth="555" frameHeight="317"/>
+</TextureAtlas>

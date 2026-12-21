@@ -218,18 +218,18 @@ class OverworldState extends MusicBeatState
 	static var newStars:Array<String> = [];
 
 	/**
-	 * Llamado al terminar una cancion lanzada desde el overworld: marca el nivel como superado, da sus estrellas y, con `misses`
-	 * y `accuracy` (0-1) de la partida, su salida secreta (la sacan todas las estrellas o, sin misiones, `secretMode`).
+	 * Llamado al terminar una cancion lanzada desde el overworld: marca el nivel como superado, da sus estrellas (`hits`: los
+	 * ataques que le han dado, -1 si la cancion no tiene) y, con `misses` y `accuracy` (0-1) de la partida, su salida secreta (la sacan todas las estrellas o, sin misiones, `secretMode`).
 	 * Devuelve la EXP ganada: entera la primera vez que se supera esa cancion y una parte las demas.
 	 */
-	public static function completeCurrentNode(?misses:Int = -1, ?accuracy:Float = 0):Int
+	public static function completeCurrentNode(?misses:Int = -1, ?accuracy:Float = 0, ?hits:Int = -1):Int
 	{
 		if (!fromOverworld || lastLevelNode == null) return 0;
 
 		var file:OverworldFile = OverworldData.loadCached(curWorld);
 		var node:OverworldNodeFile = OverworldData.findNode(file, lastLevelNode);
 		var firstTime:Bool = !OverworldData.isCompleted(curWorld, lastLevelNode);
-		newStars = OverworldData.takeStars(curWorld, node, playingRemix, misses, accuracy);
+		newStars = OverworldData.takeStars(curWorld, node, playingRemix, misses, accuracy, hits);
 		if (!playingRemix) OverworldData.setCompleted(curWorld, lastLevelNode);
 		else firstTime = false; // el remix solo da su estrella (y solo se juega con la normal superada)
 
@@ -240,7 +240,8 @@ class OverworldState extends MusicBeatState
 		if (secretNow)
 		{
 			OverworldData.setCompleted(curWorld, node.id + OverworldData.SECRET);
-			secretMessage = true;
+			// se abre sin aviso ni sonido, como un camino normal (20/12/2026): la estrella que lo saca se llena en silencio
+			silentStar = byStars;
 		}
 
 		// repetir un nivel ya superado no abre nada nuevo: solo se anima la primera vez (o la
@@ -248,9 +249,96 @@ class OverworldState extends MusicBeatState
 		if (firstTime) pendingReveal = [curWorld, lastLevelNode];
 		else if (secretNow) pendingReveal = [curWorld, lastLevelNode + OverworldData.SECRET];
 
-		// EXP (la moneda de las tiendas de Gaster): entera la primera vez, aunque luego se reinicie el mundo con R; despues, una parte
+		// EXP (la moneda de las tiendas de Gaster): entera la primera vez, aunque luego se reinicie el mundo con R; despues, una parte.
+		// Los objetos en uso la cambian (antes de gastarse): monedas y la de dos caras, que suena segun salga
+		var multiplier:Float = Items.expMultiplier();
+		if (Items.coinFlips.length > 0)
+			FlxG.sound.play(Paths.sound(multiplier > 0 ? 'touhou/extend' : 'overworld/wrong'));
+		var bonus:Int = Items.bonusXP(); // P-Switch, Gray P-Switch y bayas: EXP fija, aparte
 		Items.songWon();
-		return (node != null && node.type == 'level') ? OverworldData.awardLevelXP(playingRemix ? node.remix : node.song) : 0;
+		return (node != null && node.type == 'level') ? OverworldData.awardLevelXP(playingRemix ? node.remix : node.song, multiplier, bonus) : 0;
+	}
+
+	/** Por que no vale aqui el Skip Ticket (null: vale). Solo en un nivel con cancion sin superar, que no sea castillo ni interruptor. */
+	public static function skipProblem():String
+	{
+		var node:OverworldNodeFile = OverworldData.findNode(OverworldData.loadCached(curWorld), curNodeId);
+		if (node == null || node.type != 'level' || node.song == null || node.song.length < 1) return 'Stand on a level first.';
+		if (OverworldData.switchCard(node) != null || OverworldData.isCastle(node)) return "It doesn't work on castles\nor switches.";
+		if (OverworldData.isCompleted(curWorld, node.id) || OverworldData.isSkipped(curWorld, node.id)) return 'This level is already open.';
+		return null;
+	}
+
+	/** Usa el Skip Ticket en el nivel donde esta BF: se apunta y el mapa se vuelve a abrir, revelando su camino. */
+	public static function useSkipTicket()
+	{
+		#if ACHIEVEMENTS_ALLOWED Achievements.unlock('first_item'); #end
+		OverworldData.setCompleted(curWorld, curNodeId + OverworldData.SKIPPED);
+		pendingReveal = [curWorld, curNodeId + OverworldData.SKIPPED];
+		switchToMap(true);
+	}
+
+	/** BF llega volando por el P-Balloon: baja como por una estrella. */
+	static var balloonArrival:Bool = false;
+
+	/**
+	 * P-Balloon (20/12/2026, el usuario): se elige adonde en la lista de niveles (la de 'ow_levels', con los mundos ya
+	 * visitados). Si se vuelve atras sin elegir, el globo se queda.
+	 */
+	public function chooseBalloonTarget()
+		openSubState(new substates.LevelListSubState(camHUD, curWorld, useBalloon));
+
+	/** Usa el P-Balloon: se gasta, BF sale volando como por una estrella y baja en ese nodo (solo llega: no entra). */
+	function useBalloon(world:String, node:OverworldNodeFile)
+	{
+		Items.removeOne(Items.P_BALLOON);
+		#if ACHIEVEMENTS_ALLOWED Achievements.unlock('first_item'); #end
+		busy = true;
+		var changing:Bool = world != curWorld;
+		starExit(function()
+		{
+			if (changing)
+			{
+				curWorld = world;
+				worldStack = []; // como un warp: las salidas sin pila encuentran solas su mapa de fuera
+			}
+			curNodeId = node.id;
+			balloonArrival = true;
+			switchToMap(true);
+		});
+		if (changing) new FlxTimer().start(1.3, function(_:FlxTimer) leaveMusic(world, 1.2));
+	}
+
+	/**
+	 * Logros del mapa (20/12/2026): se dan al entrar si la partida ya los cumple (tambien la de antes de que existieran).
+	 * Los de cada mundo (`world<N>_castle` y `_complete`) se miran para los mundos que tengan el suyo en Achievements.
+	 */
+	function checkAchievements()
+	{
+		#if ACHIEVEMENTS_ALLOWED
+		var visited:Dynamic = FlxG.save.data.overworldVisited;
+		if (curWorld == 'world0' || (visited != null && Std.isOfType(visited, Array) && (visited : Array<String>).contains('world0')))
+			Achievements.unlock('warp_zone');
+		if (Cards.owned().length > 0) Achievements.unlock('first_switch');
+		for (key in OverworldData.getProgress().keys())
+			if (key.endsWith(OverworldData.SECRET))
+			{
+				Achievements.unlock('first_secret');
+				break;
+			}
+		for (n in 1...15)
+		{
+			var world:String = 'world$n';
+			if (!Achievements.exists('${world}_castle') || Achievements.isUnlocked('${world}_complete')) continue;
+			var file:OverworldFile = OverworldData.loadCached(world);
+			if (file == null) continue;
+			for (node in file.nodes)
+				if (OverworldData.isCastle(node) && OverworldData.isCompleted(world, node.id)) Achievements.unlock('${world}_castle');
+			var stars:Array<Int> = OverworldData.worldStars(world, file);
+			var secrets:Array<Int> = OverworldData.secretCount(world, file);
+			if (stars[1] > 0 && stars[0] >= stars[1] && secrets[0] >= secrets[1]) Achievements.unlock('${world}_complete');
+		}
+		#end
 	}
 
 	/** Si el nivel que se esta jugando tiene una salida secreta sin sacar (la carta amarilla avisa). Con -card, siempre. */
@@ -282,7 +370,10 @@ class OverworldState extends MusicBeatState
 		switchToMap(true);
 
 	/** Al volver al mapa se avisa de que se acaba de sacar una salida secreta. */
-	static var secretMessage:Bool = false;
+	/** BF anda un 15 % mas rapido que lo que dice cada mundo (`walkSpeed`), sin tocar sus JSON (20/12/2026). */
+	static inline final WALK_BOOST:Float = 1.15;
+	/** La ultima estrella que se llena al volver es la que abre la salida secreta: se llena sin sonido (20/12/2026). */
+	static var silentStar:Bool = false;
 
 	/**
 	 * Salida secreta en modo 'song': la pone a true la cancion (su escenario) cuando el jugador la
@@ -529,7 +620,8 @@ class OverworldState extends MusicBeatState
 
 		persistentUpdate = true; // con el inventario abierto, el mapa sigue moviendose
 		FlxG.mouse.visible = false;
-		tutorialDue = !returnToEditor && (Main.isTestRun() ? Sys.args().contains('-tutorial') : FlxG.save.data.overworldTutorial != true);
+		tutorialDue = returnToEditor ? 0 : (Main.isTestRun() ? testTutorial() : substates.OverworldTutorialSubState.due());
+		if (!returnToEditor) checkAchievements();
 
 		#if DISCORD_ALLOWED
 		DiscordClient.changePresence('Overworld', worldFile.displayName);
@@ -587,12 +679,6 @@ class OverworldState extends MusicBeatState
 			if (quaking) quakeTime -= IRIS_OPEN_TIME;
 		}
 		else if (entrance != null) entrance();
-
-		if (secretMessage)
-		{
-			secretMessage = false;
-			showError('Secret exit!', 0xFFFFD84A);
-		}
 
 		OverworldMusic.play(worldFile.music);
 
@@ -852,6 +938,13 @@ class OverworldState extends MusicBeatState
 		// sale con su animacion al abrirse la pantalla (si no, se le veria de pie antes de tiempo)
 		if (warpEntrance != null && start != null && start.id == warpDoor.id) player.visible = false;
 		else warpEntrance = null;
+		// llegando por el P-Balloon: baja como por una estrella
+		if (balloonArrival && start != null && warpEntrance == null)
+		{
+			warpEntrance = 'star';
+			player.visible = false;
+		}
+		balloonArrival = false;
 
 		// ...y entra andando hasta el primer nodo en cuanto termina la transicion de pantalla
 		if (arrival != null && start != null && start.id == curNodeId)
@@ -1506,8 +1599,9 @@ class OverworldState extends MusicBeatState
 	{
 		doorsOpening = syncDoorNodes();
 		var keyed:Array<String> = syncKeyNodes();
-		// "id#key": isUnlocked lo ignora para saber como estaba antes de tener la llave
-		var result:Array<String> = syncWorldNodes().concat(doorsOpening).concat([for (id in keyed) id + OverworldData.KEYED]);
+		// "id#key": isUnlocked lo ignora para saber como estaba antes de tener la llave (y "id#stars", antes del star power)
+		var result:Array<String> = syncWorldNodes().concat(doorsOpening).concat([for (id in keyed) id + OverworldData.KEYED])
+			.concat([for (id in syncStarNodes()) id + OverworldData.STARS_OPEN]);
 		if (pendingReveal != null && pendingReveal[0] == curWorld && !result.contains(pendingReveal[1]))
 			result.push(pendingReveal[1]);
 		pendingReveal = null;
@@ -1537,6 +1631,25 @@ class OverworldState extends MusicBeatState
 		{
 			if (node.type != 'door' || !OverworldData.hasKey(node.key) || OverworldData.isCompleted(curWorld, node.id)) continue;
 			OverworldData.setCompleted(curWorld, node.id);
+			newly.push(node.id);
+		}
+		return newly;
+	}
+
+	/**
+	 * Abre los nodos que piden star power (`needStars`, 20/12/2026) en cuanto se tiene y lo demas ya los abriria: los apunta como
+	 * "id#stars" (asi no se cierran aunque luego baje, al reiniciar un mundo) y devuelve sus ids, para revelar sus caminos.
+	 */
+	function syncStarNodes():Array<String>
+	{
+		var newly:Array<String> = [];
+		var power:Int = -1;
+		for (node in worldFile.nodes)
+		{
+			if (node.needStars == null || node.needStars <= 0 || OverworldData.isCompleted(curWorld, node.id + OverworldData.STARS_OPEN)) continue;
+			if (power < 0) power = OverworldData.starPower();
+			if (power < node.needStars || !OverworldData.openedNormally(curWorld, worldFile, node)) continue;
+			OverworldData.setCompleted(curWorld, node.id + OverworldData.STARS_OPEN);
 			newly.push(node.id);
 		}
 		return newly;
@@ -3218,7 +3331,8 @@ class OverworldState extends MusicBeatState
 			var pop:Bool = full && newStars.contains(mission.type) && node.id == lastLevelNode;
 			var star:FlxSprite = UndertaleUI.star(x, 61, full && !pop ? 'map_full' : 'map_empty', 3);
 			star.cameras = [camHUD];
-			add(star);
+			// junto al nombre y no al final de todo: asi el fundido, que va encima, tambien las tapa (19/12)
+			insert(members.indexOf(nameTxt) + 1, star);
 			starSprites.push(star);
 			if (pop) poppingStars.push(star);
 			x += STAR_STEP;
@@ -3245,7 +3359,8 @@ class OverworldState extends MusicBeatState
 		UndertaleUI.setFrame(star, 'map_full');
 		star.scale.set(5, 5);
 		FlxTween.tween(star.scale, {x: 3, y: 3}, 0.3, {ease: FlxEase.backOut});
-		sfx('overworld/smw_feather_get', 0.7);
+		if (silentStar && poppingStars.length < 1) silentStar = false;
+		else sfx('overworld/smw_feather_get', 0.7);
 	}
 
 	// ------------------------------------------------------------------ el objeto de un nivel
@@ -3257,14 +3372,28 @@ class OverworldState extends MusicBeatState
 	/** Al pisar un nodo con todas sus estrellas que aun no ha dado su objeto, lo da (si cabe) y lo ensena. */
 	function checkNodeItem():Bool
 	{
+		// un Yoshi Egg se ha abierto al ganar: su 1-Up ya esta en el inventario
+		if (Items.hatched > 0 && !returnToEditor)
+		{
+			Items.hatched--;
+			openSubState(new substates.ItemGetSubState(camHUD, Items.ONE_UP, true, false, Items.YOSHI_EGG));
+			return true;
+		}
 		if (itemCheckedAt == curNodeId) return false;
 		itemCheckedAt = curNodeId;
 		var node:OverworldNodeFile = getCurrentNode();
+		if (!returnToEditor && OverworldData.waitingNote(curWorld, node))
+		{
+			CodesState.findNote(node.note);
+			openSubState(new substates.ItemGetSubState(camHUD, node.note, true, true));
+			return true;
+		}
 		var item:String = returnToEditor ? null : OverworldData.waitingItem(curWorld, node);
 		if (item == null) return false;
 		var got:Bool = Items.giveFromNode(curWorld, node.id, item);
 		if (!got && !wonStars) return false;
 		openSubState(new substates.ItemGetSubState(camHUD, item, got));
+		if (got && !Main.isTestRun()) tutorialDue = substates.OverworldTutorialSubState.due(); // el de los objetos, si es el primero
 		return true;
 	}
 
@@ -3311,7 +3440,8 @@ class OverworldState extends MusicBeatState
 		else if (walking) updateWalk(elapsed);
 		else if (!busy && !entering)
 		{
-			if (tutorialDue) openTutorial();
+			// el aviso, cuando ya se han llenado las estrellas nuevas
+			if (tutorialDue > 0 && poppingStars.length < 1) openTutorial();
 			else if (poppingStars.length < 1 && !checkNodeItem()) updateInput();
 		}
 
@@ -3443,6 +3573,7 @@ class OverworldState extends MusicBeatState
 		{
 			testPresses = [];
 			if (args.contains('-inventory')) testPresses.push({time: 1.5, action: 'ow_inventory'});
+			if (args.contains('-levels')) testPresses.push({time: 1.5, action: 'ow_levels'});
 			if (args.contains('-presong')) testPresses.push({time: 1.5, action: 'ow_accept'});
 			var at:Int = args.indexOf('-press');
 			if (at > -1 && at + 1 < args.length)
@@ -3506,6 +3637,12 @@ class OverworldState extends MusicBeatState
 			return;
 		}
 
+		if (controls.justPressed('ow_levels'))
+		{
+			openSubState(new substates.LevelListSubState(camHUD, curWorld));
+			return;
+		}
+
 		if (controls.justPressed('ow_accept') || (reopenMenu != null && reopenMenu == curNodeId))
 		{
 			enterNode();
@@ -3540,13 +3677,26 @@ class OverworldState extends MusicBeatState
 	/** Las teclas del mapa para mover a BF, entrar y volver (14/12/2026, peticion del usuario: con las suyas en Controles, no las de los menus). */
 	static final MAP_ACTIONS:Array<String> = ['ow_accept', 'ow_back', 'ow_left', 'ow_right', 'ow_up', 'ow_down'];
 
-	/** La primera vez que se entra al mapa sale el aviso con lo que hay que saber (OverworldTutorialSubState). */
-	var tutorialDue:Bool = false;
+	/**
+	 * El aviso que toca ensenar (OverworldTutorialSubState, 1 a 4; 0: ninguno): el del mapa la primera vez que se entra y, desde el
+	 * 20/12/2026, el de las canciones y estrellas, el de las cartas y bloques y el de los objetos, la primera vez que hacen falta.
+	 */
+	var tutorialDue:Int = 0;
 
 	function openTutorial()
 	{
-		tutorialDue = false;
-		openSubState(new substates.OverworldTutorialSubState(camHUD));
+		var set:Int = tutorialDue;
+		tutorialDue = 0;
+		openSubState(new substates.OverworldTutorialSubState(camHUD, set));
+	}
+
+	/** Pruebas: -tutorial [hoja] saca el del mapa, o el de -tutorial-set <1 a 4>. */
+	static function testTutorial():Int
+	{
+		if (!Sys.args().contains('-tutorial')) return 0;
+		var at:Int = Sys.args().indexOf('-tutorial-set');
+		var set:Null<Int> = at > -1 && at + 1 < Sys.args().length ? Std.parseInt(Sys.args()[at + 1]) : null;
+		return set != null ? set : 1;
 	}
 
 	/**
@@ -3819,7 +3969,7 @@ class OverworldState extends MusicBeatState
 
 	function updateWalk(elapsed:Float)
 	{
-		var budget:Float = worldFile.walkSpeed * elapsed;
+		var budget:Float = worldFile.walkSpeed * WALK_BOOST * elapsed;
 
 		while (budget > 0 && walkQueue.length > 0)
 		{

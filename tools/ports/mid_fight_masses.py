@@ -123,7 +123,8 @@ def write_char(out, data, anims, image, origin, *, is_player, color, icon):
         'position': [round(-W / 2 + goff[0] * scale), round(-H + goff[1] * scale)],
         # V-Slice: el punto de camara es el centro del sprite YA colocado (con los offsets globales) mas cameraOffsets
         'camera_position': [round(cam[0] + goff[0] * scale), round(-H / 2 + cam[1] + goff[1] * scale)],
-        'flip_x': bool(data.get('flipX', False)) != is_player,
+        # igual que en V-Slice, tambien en el jugador: alli Stage.addCharacter lo gira (flipX = !flipX) y aqui lo hace Character
+        'flip_x': bool(data.get('flipX', False)),
         'no_antialiasing': bool(data.get('isPixel', False)),
         'healthbar_colors': color,
         'vocals_file': '',

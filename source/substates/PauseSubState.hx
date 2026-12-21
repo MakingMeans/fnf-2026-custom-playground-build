@@ -4,15 +4,47 @@ import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
 
+import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.util.FlxStringUtil;
 
+import objects.HakureiStyle;
 import states.StoryMenuState;
 import states.FreeplayState;
 import options.OptionsState;
 
+/**
+ * La pausa de siempre (la de Psych, para las canciones sin pausa propia) con el aspecto de la de Touhou 11 (20/12/2026, peticion
+ * del usuario, sobre su captura del juego con el parche en ingles): el ovalo de hojas a la izquierda, "Pause Menu / Suspension"
+ * arriba y cada opcion con una frase larga en blanco y debajo su nombre de verdad en amarillo; lo elegido, claro, y lo demas, oscuro;
+ * los sonidos de Touhou 11. Las opciones son las de Psych; Restart Song y Exit to menu preguntan antes "Really?" (Yes / No), como
+ * Touhou al reintentar o volver al titulo. Los dibujos (en alta, no a 640x480 como el juego): tools/build_pause_th11.py.
+ * Ver docs/specs/pause-menu.md.
+ */
 class PauseSubState extends MusicBeatSubstate
 {
-	var grpMenuShit:FlxTypedGroup<Alphabet>;
+	// donde va cada cosa: la captura de Touhou 11 del usuario llevada a 720 de alto
+	static inline final OVAL_X:Float = 94;
+	static inline final OVAL_Y:Float = 73;
+	static inline final TITLE_X:Float = 53;
+	static inline final TITLE_Y:Float = 134;
+	static inline final TITLE_SUB_X:Float = 76;
+	static inline final TITLE_SUB_Y:Float = 115;
+	static inline final ITEM_X:Float = 131;
+	static inline final ITEM_Y:Float = 281;
+	static inline final ITEM_GAP:Float = 91;
+	/** El nombre pequeno, debajo de la frase y un poco a la derecha de su centro. */
+	static inline final SUB_Y:Float = 41;
+	static inline final SUB_SHIFT:Float = 84;
+	/** Lo que no esta elegido. */
+	static inline final DIM:FlxColor = 0xFF5E5E5E;
+
+	/** Opcion de Psych -> su dibujo en pause/th11 (frase y, con _sub, su nombre pequeno). */
+	static final KEYS:Map<String, String> = [
+		'Resume' => 'resume', 'Restart Song' => 'restart', 'Change Difficulty' => 'difficulty', 'Options' => 'options',
+		'Exit to menu' => 'exit', 'Leave Charting Mode' => 'charting', 'Skip Time' => 'skip', 'End Song' => 'end',
+		'Toggle Practice Mode' => 'practice', 'Toggle Botplay' => 'botplay', 'BACK' => 'back', 'Hard' => 'hard', 'Yes' => 'yes',
+		'No' => 'no'
+	];
 
 	var menuItems:Array<String> = [];
 	var menuItemsOG:Array<String> = ['Resume', 'Restart Song', 'Change Difficulty', 'Options', 'Exit to menu'];
@@ -22,11 +54,18 @@ class PauseSubState extends MusicBeatSubstate
 	var pauseMusic:FlxSound;
 	var practiceText:FlxText;
 	var skipTimeText:FlxText;
-	var skipTimeTracker:Alphabet;
 	var curTime:Float = Math.max(0, Conductor.songPosition);
 
 	var missingTextBG:FlxSprite;
 	var missingText:FlxText;
+
+	var atlas:FlxAtlasFrames;
+	/** Todo lo de la lista que se ve ahora (se rehace al cambiar de lista). */
+	var rows:FlxTypedGroup<FlxSprite>;
+	var lines:Array<FlxSprite> = [];
+	var subs:Array<FlxSprite> = [];
+	/** 'Restart Song' o 'Exit to menu' mientras se pregunta "Really?". */
+	var confirming:String = null;
 
 	public static var songName:String = null;
 
@@ -66,6 +105,7 @@ class PauseSubState extends MusicBeatSubstate
 		pauseMusic.play(false, FlxG.random.int(0, Std.int(pauseMusic.length / 2)));
 
 		FlxG.sound.list.add(pauseMusic);
+		FlxG.sound.play(Paths.sound('touhou/pause'), 0.8);
 
 		var bg:FlxSprite = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
 		bg.scale.set(FlxG.width, FlxG.height);
@@ -73,57 +113,50 @@ class PauseSubState extends MusicBeatSubstate
 		bg.alpha = 0;
 		bg.scrollFactor.set();
 		add(bg);
+		FlxTween.tween(bg, {alpha: 0.82}, 0.25, {ease: FlxEase.quartOut}); // Touhou 11 deja el juego casi a oscuras
 
-		var levelInfo:FlxText = new FlxText(20, 15, 0, PlayState.SONG.song, 32);
-		levelInfo.scrollFactor.set();
-		levelInfo.setFormat(Paths.font("vcr.ttf"), 32);
-		levelInfo.updateHitbox();
-		add(levelInfo);
+		// Touhou 11: el ovalo y el titulo
+		atlas = Paths.getSparrowAtlas('pause/th11');
+		var oval:FlxSprite = piece('oval', OVAL_X, OVAL_Y);
+		add(oval);
+		slideIn(oval, 0, 0.3);
+		var title:FlxSprite = piece('title', TITLE_X, TITLE_Y);
+		add(title);
+		slideIn(title, 0.04, 0.25);
+		var titleSub:FlxSprite = piece('title_sub', TITLE_SUB_X, TITLE_SUB_Y);
+		add(titleSub);
+		slideIn(titleSub, 0.04, 0.25);
 
-		var levelDifficulty:FlxText = new FlxText(20, 15 + 32, 0, Difficulty.getString().toUpperCase(), 32);
-		levelDifficulty.scrollFactor.set();
-		levelDifficulty.setFormat(Paths.font('vcr.ttf'), 32);
-		levelDifficulty.updateHitbox();
-		add(levelDifficulty);
+		// arriba a la derecha, como en Psych: la cancion, la dificultad y las muertes
+		var levelInfo:FlxText = HakureiStyle.text(0, 15, 0, PlayState.SONG.song, 36, FlxColor.WHITE);
+		var levelDifficulty:FlxText = HakureiStyle.plain(0, 15 + 44, 0, Difficulty.getString().toUpperCase(), 22, 0xFFCDCDD6);
+		var blueballedTxt:FlxText = HakureiStyle.plain(0, 15 + 72, 0, Language.getPhrase("blueballed", "Blueballed: {1}", [PlayState.deathCounter]), 22, 0xFFF0DE28);
+		for (text in [levelInfo, levelDifficulty, blueballedTxt])
+		{
+			text.setBorderStyle(SHADOW, FlxColor.BLACK, 2);
+			text.x = FlxG.width - (text.width + 24);
+			text.alpha = 0;
+			add(text);
+		}
+		FlxTween.tween(levelInfo, {alpha: 1, y: 20}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.1});
+		FlxTween.tween(levelDifficulty, {alpha: 1, y: levelDifficulty.y + 5}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.2});
+		FlxTween.tween(blueballedTxt, {alpha: 1, y: blueballedTxt.y + 5}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.3});
 
-		var blueballedTxt:FlxText = new FlxText(20, 15 + 64, 0, Language.getPhrase("blueballed", "Blueballed: {1}", [PlayState.deathCounter]), 32);
-		blueballedTxt.scrollFactor.set();
-		blueballedTxt.setFormat(Paths.font('vcr.ttf'), 32);
-		blueballedTxt.updateHitbox();
-		add(blueballedTxt);
-
-		practiceText = new FlxText(20, 15 + 101, 0, Language.getPhrase("Practice Mode").toUpperCase(), 32);
-		practiceText.scrollFactor.set();
-		practiceText.setFormat(Paths.font('vcr.ttf'), 32);
-		practiceText.x = FlxG.width - (practiceText.width + 20);
-		practiceText.updateHitbox();
+		practiceText = HakureiStyle.plain(0, 15 + 110, 0, Language.getPhrase("Practice Mode").toUpperCase(), 22, 0xFFF0DE28);
+		practiceText.setBorderStyle(SHADOW, FlxColor.BLACK, 2);
+		practiceText.x = FlxG.width - (practiceText.width + 24);
 		practiceText.visible = PlayState.instance.practiceMode;
 		add(practiceText);
 
-		var chartingText:FlxText = new FlxText(20, 15 + 101, 0, Language.getPhrase("Charting Mode").toUpperCase(), 32);
-		chartingText.scrollFactor.set();
-		chartingText.setFormat(Paths.font('vcr.ttf'), 32);
-		chartingText.x = FlxG.width - (chartingText.width + 20);
+		var chartingText:FlxText = HakureiStyle.plain(0, 0, 0, Language.getPhrase("Charting Mode").toUpperCase(), 22, 0xFFF0DE28);
+		chartingText.setBorderStyle(SHADOW, FlxColor.BLACK, 2);
+		chartingText.x = FlxG.width - (chartingText.width + 24);
 		chartingText.y = FlxG.height - (chartingText.height + 20);
-		chartingText.updateHitbox();
 		chartingText.visible = PlayState.chartingMode;
 		add(chartingText);
 
-		blueballedTxt.alpha = 0;
-		levelDifficulty.alpha = 0;
-		levelInfo.alpha = 0;
-
-		levelInfo.x = FlxG.width - (levelInfo.width + 20);
-		levelDifficulty.x = FlxG.width - (levelDifficulty.width + 20);
-		blueballedTxt.x = FlxG.width - (blueballedTxt.width + 20);
-
-		FlxTween.tween(bg, {alpha: 0.6}, 0.4, {ease: FlxEase.quartInOut});
-		FlxTween.tween(levelInfo, {alpha: 1, y: 20}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.3});
-		FlxTween.tween(levelDifficulty, {alpha: 1, y: levelDifficulty.y + 5}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.5});
-		FlxTween.tween(blueballedTxt, {alpha: 1, y: blueballedTxt.y + 5}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.7});
-
-		grpMenuShit = new FlxTypedGroup<Alphabet>();
-		add(grpMenuShit);
+		rows = new FlxTypedGroup<FlxSprite>();
+		add(rows);
 
 		missingTextBG = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
 		missingTextBG.scale.set(FlxG.width, FlxG.height);
@@ -131,7 +164,7 @@ class PauseSubState extends MusicBeatSubstate
 		missingTextBG.alpha = 0.6;
 		missingTextBG.visible = false;
 		add(missingTextBG);
-		
+
 		missingText = new FlxText(50, 0, FlxG.width - 100, '', 24);
 		missingText.setFormat(Paths.font("vcr.ttf"), 24, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		missingText.scrollFactor.set();
@@ -143,7 +176,7 @@ class PauseSubState extends MusicBeatSubstate
 
 		super.create();
 	}
-	
+
 	function getPauseSong()
 	{
 		var formattedSongName:String = (songName != null ? Paths.formatToSongPath(songName) : '');
@@ -165,6 +198,13 @@ class PauseSubState extends MusicBeatSubstate
 
 		if(controls.BACK)
 		{
+			// en "Really?" o en las dificultades se vuelve a la lista; en la lista, se sigue jugando
+			FlxG.sound.play(Paths.sound('touhou/menu_cancel'), 0.7);
+			if (confirming != null || menuItems != menuItemsOG)
+			{
+				backToMain();
+				return;
+			}
 			close();
 			return;
 		}
@@ -177,7 +217,6 @@ class PauseSubState extends MusicBeatSubstate
 			MusicBeatState.resetState();
 		}
 
-		updateSkipTextStuff();
 		if (controls.UI_UP_P)
 		{
 			changeSelection(-1);
@@ -193,13 +232,13 @@ class PauseSubState extends MusicBeatSubstate
 			case 'Skip Time':
 				if (controls.UI_LEFT_P)
 				{
-					FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+					FlxG.sound.play(Paths.sound('touhou/menu_select'), 0.4);
 					curTime -= 1000;
 					holdTime = 0;
 				}
 				if (controls.UI_RIGHT_P)
 				{
-					FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+					FlxG.sound.play(Paths.sound('touhou/menu_select'), 0.4);
 					curTime += 1000;
 					holdTime = 0;
 				}
@@ -220,6 +259,21 @@ class PauseSubState extends MusicBeatSubstate
 
 		if (controls.ACCEPT && (cantUnpause <= 0 || !controls.controllerMode))
 		{
+			if (confirming != null)
+			{
+				if (daSelected != 'Yes')
+				{
+					FlxG.sound.play(Paths.sound('touhou/menu_cancel'), 0.7);
+					backToMain();
+					return;
+				}
+				FlxG.sound.play(Paths.sound('touhou/menu_ok'), 0.7);
+				if (confirming == 'Restart Song') restartSong();
+				else exitToMenu();
+				confirming = null;
+				return;
+			}
+
 			if (menuItems == difficultyChoices)
 			{
 				var songLowercase:String = Paths.formatToSongPath(PlayState.SONG.song);
@@ -228,6 +282,7 @@ class PauseSubState extends MusicBeatSubstate
 				{
 					if(menuItems.length - 1 != curSelected && difficultyChoices.contains(daSelected))
 					{
+						FlxG.sound.play(Paths.sound('touhou/menu_ok'), 0.7);
 						Song.loadFromJson(poop, songLowercase);
 						PlayState.storyDifficulty = curSelected;
 						MusicBeatState.resetState();
@@ -240,7 +295,7 @@ class PauseSubState extends MusicBeatSubstate
 				catch(e:haxe.Exception)
 				{
 					trace('ERROR! ${e.message}');
-	
+
 					var errorStr:String = e.message;
 					if(errorStr.startsWith('[lime.utils.Assets] ERROR:')) errorStr = 'Missing file: ' + errorStr.substring(errorStr.indexOf(songLowercase), errorStr.length-1); //Missing chart
 					else errorStr += '\n\n' + e.stack;
@@ -249,31 +304,31 @@ class PauseSubState extends MusicBeatSubstate
 					missingText.screenCenter(Y);
 					missingText.visible = true;
 					missingTextBG.visible = true;
-					FlxG.sound.play(Paths.sound('cancelMenu'));
+					FlxG.sound.play(Paths.sound('touhou/menu_invalid'));
 
 					super.update(elapsed);
 					return;
 				}
 
-
-				menuItems = menuItemsOG;
-				regenMenu();
+				FlxG.sound.play(Paths.sound('touhou/menu_cancel'), 0.7);
+				backToMain();
+				return;
 			}
 
+			FlxG.sound.play(Paths.sound(daSelected == 'Resume' ? 'touhou/menu_cancel' : 'touhou/menu_ok'), 0.7);
 			switch (daSelected)
 			{
 				case "Resume":
 					close();
 				case 'Change Difficulty':
 					menuItems = difficultyChoices;
-					deleteSkipTimeText();
 					regenMenu();
 				case 'Toggle Practice Mode':
 					PlayState.instance.practiceMode = !PlayState.instance.practiceMode;
 					PlayState.changedDifficulty = true;
 					practiceText.visible = PlayState.instance.practiceMode;
-				case "Restart Song":
-					restartSong();
+				case "Restart Song" | "Exit to menu":
+					askConfirm(daSelected);
 				case "Leave Charting Mode":
 					restartSong();
 					PlayState.chartingMode = false;
@@ -311,10 +366,25 @@ class PauseSubState extends MusicBeatSubstate
 						FlxTween.tween(FlxG.sound.music, {volume: 1}, 0.8);
 						FlxG.sound.music.time = pauseMusic.time;
 					}
-				case "Exit to menu":
-					exitToMenu();
 			}
 		}
+	}
+
+	/** Como Touhou al reintentar o al volver al titulo: "Really?" (Yes / No). Publica para SongTester (-pauseconfirm). */
+	public function askConfirm(item:String)
+	{
+		confirming = item;
+		menuItems = ['Yes', 'No'];
+		regenMenu();
+	}
+
+	/** De "Really?" o de las dificultades a la lista de siempre, con el cursor donde estaba. */
+	function backToMain()
+	{
+		var from:String = confirming != null ? confirming : 'Change Difficulty';
+		confirming = null;
+		menuItems = menuItemsOG;
+		regenMenu(Std.int(Math.max(0, menuItems.indexOf(from))));
 	}
 
 	/** Lo que hace "Options" (tambien lo usan las pausas propias de algunas canciones). */
@@ -351,18 +421,6 @@ class PauseSubState extends MusicBeatSubstate
 		FlxG.camera.followLerp = 0;
 	}
 
-	function deleteSkipTimeText()
-	{
-		if(skipTimeText != null)
-		{
-			skipTimeText.kill();
-			remove(skipTimeText);
-			skipTimeText.destroy();
-		}
-		skipTimeText = null;
-		skipTimeTracker = null;
-	}
-
 	public static function restartSong(noTrans:Bool = false)
 	{
 		PlayState.instance.paused = true; // For lua
@@ -383,69 +441,139 @@ class PauseSubState extends MusicBeatSubstate
 		super.destroy();
 	}
 
-	function changeSelection(change:Int = 0):Void
+	function changeSelection(change:Int = 0, silent:Bool = false):Void
 	{
 		curSelected = FlxMath.wrap(curSelected + change, 0, menuItems.length - 1);
-		for (num => item in grpMenuShit.members)
+		for (num => line in lines)
 		{
-			item.targetY = num - curSelected;
-			item.alpha = 0.6;
-			if (item.targetY == 0)
+			var color:FlxColor = num == curSelected ? FlxColor.WHITE : DIM;
+			line.color = color;
+			if (subs[num] != null) subs[num].color = color;
+		}
+		if (skipTimeText != null)
+		{
+			skipTimeText.visible = menuItems[curSelected] == 'Skip Time';
+			if (skipTimeText.visible)
 			{
-				item.alpha = 1;
-				if(item == skipTimeTracker)
-				{
-					curTime = Math.max(0, Conductor.songPosition);
-					updateSkipTimeText();
-				}
+				curTime = Math.max(0, Conductor.songPosition);
+				updateSkipTimeText();
 			}
 		}
 		missingText.visible = false;
 		missingTextBG.visible = false;
-		FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+		if (!silent) FlxG.sound.play(Paths.sound('touhou/menu_select'), 0.6);
 	}
 
-	function regenMenu():Void {
-		for (i in 0...grpMenuShit.members.length)
-		{
-			var obj:Alphabet = grpMenuShit.members[0];
-			obj.kill();
-			grpMenuShit.remove(obj, true);
-			obj.destroy();
-		}
-
-		for (num => str in menuItems) {
-			var item = new Alphabet(90, 320, Language.getPhrase('pause_$str', str), true);
-			item.isMenuItem = true;
-			item.targetY = num;
-			grpMenuShit.add(item);
-
-			if(str == 'Skip Time')
+	/** Rehace la lista (la de siempre, las dificultades o "Really?") y la hace entrar desde la izquierda. */
+	function regenMenu(selected:Int = 0):Void
+	{
+		for (spr in rows.members)
+			if (spr != null)
 			{
-				skipTimeText = new FlxText(0, 0, 0, '', 64);
-				skipTimeText.setFormat(Paths.font("vcr.ttf"), 64, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-				skipTimeText.scrollFactor.set();
-				skipTimeText.borderSize = 2;
-				skipTimeTracker = item;
-				add(skipTimeText);
+				FlxTween.cancelTweensOf(spr);
+				spr.destroy();
+			}
+		rows.clear();
+		lines = [];
+		subs = [];
+		skipTimeText = null;
 
-				updateSkipTextStuff();
+		// con el modo charting hay hasta nueve: se juntan y se encogen para que quepan
+		var count:Int = menuItems.length + (confirming != null ? 1 : 0);
+		var gap:Float = count > 5 ? Math.min(ITEM_GAP, 400 / (count - 1)) : ITEM_GAP;
+		var size:Float = gap / ITEM_GAP;
+		var y:Float = ITEM_Y;
+		var delay:Float = 0.06;
+		if (confirming != null)
+		{
+			// la pregunta: siempre clara y no se elige
+			var head:Array<FlxSprite> = row('confirm', 'Really?', y, size);
+			for (spr in head) if (spr != null) slideIn(spr, delay, 0.2);
+			y += gap;
+			delay += 0.04;
+		}
+		for (str in menuItems)
+		{
+			var key:String = KEYS.get(str);
+			var pair:Array<FlxSprite> = row(key, str, y, size);
+			if (str == 'Exit to menu' && states.OverworldState.fromOverworld && pair[1] != null)
+			{
+				// desde el mapa se vuelve al mapa
+				pair[1].animation.frameName = 'exit_map_sub0000';
+				pair[1].updateHitbox();
+				placeSub(pair[0], pair[1], size);
+			}
+			lines.push(pair[0]);
+			subs.push(pair[1]);
+			for (spr in pair) if (spr != null) slideIn(spr, delay, 0.2);
+			if (str == 'Skip Time')
+			{
+				skipTimeText = HakureiStyle.plain(0, 0, 0, '', Std.int(32 * size), FlxColor.WHITE);
+				skipTimeText.setBorderStyle(SHADOW, FlxColor.BLACK, 2);
+				skipTimeText.setPosition(pair[0].x + pair[0].width + 40, pair[0].y + 6 * size);
+				rows.add(skipTimeText);
 				updateSkipTimeText();
 			}
+			y += gap;
+			delay += 0.04;
 		}
-		curSelected = 0;
-		changeSelection();
+		curSelected = selected;
+		changeSelection(0, true);
 	}
-	
-	function updateSkipTextStuff()
-	{
-		if(skipTimeText == null || skipTimeTracker == null) return;
 
-		skipTimeText.x = skipTimeTracker.x + skipTimeTracker.width + 60;
-		skipTimeText.y = skipTimeTracker.y;
-		skipTimeText.visible = (skipTimeTracker.alpha >= 1);
+	/** La frase y su nombre pequeno de una opcion; si no tiene dibujo (otra dificultad), en letra normal. */
+	function row(key:String, label:String, y:Float, size:Float):Array<FlxSprite>
+	{
+		var line:FlxSprite;
+		var sub:FlxSprite = null;
+		if (key != null && atlas.getByName(key + '0000') != null)
+		{
+			line = piece(key, ITEM_X, y, size);
+			if (atlas.getByName(key + '_sub0000') != null) sub = piece(key + '_sub', 0, 0, size);
+		}
+		else
+		{
+			var text:FlxText = HakureiStyle.text(ITEM_X, y, 0, label, Std.int(40 * size), FlxColor.WHITE);
+			text.setBorderStyle(SHADOW, FlxColor.BLACK, 3);
+			line = text;
+		}
+		rows.add(line);
+		if (sub != null)
+		{
+			placeSub(line, sub, size);
+			rows.add(sub);
+		}
+		return [line, sub];
+	}
+
+	function placeSub(line:FlxSprite, sub:FlxSprite, size:Float)
+		sub.setPosition(Math.round(line.x + line.width / 2 + SUB_SHIFT * size - sub.width / 2), Math.round(line.y + SUB_Y * size));
+
+	/** Un dibujo de pause/th11 en su sitio. */
+	function piece(key:String, x:Float, y:Float, size:Float = 1):FlxSprite
+	{
+		var spr:FlxSprite = new FlxSprite(x, y);
+		spr.frames = atlas;
+		spr.animation.frameName = key + '0000';
+		spr.scale.set(size, size);
+		spr.updateHitbox();
+		spr.scrollFactor.set();
+		spr.antialiasing = ClientPrefs.data.antialiasing;
+		return spr;
+	}
+
+	/** Entra desde un poco a la izquierda, apareciendo. */
+	function slideIn(spr:FlxSprite, delay:Float, time:Float)
+	{
+		var x:Float = spr.x;
+		spr.x -= 36;
+		spr.alpha = 0;
+		FlxTween.tween(spr, {x: x, alpha: 1}, time, {ease: FlxEase.quartOut, startDelay: delay});
 	}
 
 	function updateSkipTimeText()
+	{
+		if (skipTimeText == null) return;
 		skipTimeText.text = FlxStringUtil.formatTime(Math.max(0, Math.floor(curTime / 1000)), false) + ' / ' + FlxStringUtil.formatTime(Math.max(0, Math.floor(FlxG.sound.music.length / 1000)), false);
+	}
 }

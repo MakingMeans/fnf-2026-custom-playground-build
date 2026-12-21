@@ -36,7 +36,9 @@ Ninguna canción tiene ya la cuenta atrás "3, 2, 1, go": ni se ve ni suena. Se 
 que baja desde arriba; `slide`: las pantallas de inicio de Vs Sonic.exe con imágenes a pantalla
 completa, `circleImage` por la derecha y `textImage` por la izquierda, con `background` opcional),
 `font`, `color`, `accent`, `textColor`, `subtitleColor`, `titleSize`, `delay`, `hold` y `at` (segundo
-de canción en que sale). Sin ese archivo sale la franja por defecto con el nombre de la canción. Va en
+de canción en que sale). Sin ese archivo sale `jukebox` (desde el 19/12/2026, petición del usuario; antes, la franja): la barra con la nota
+musical de FNF 2024 Copy-Paste (`INTRO.lua`), con «mod - canción», que entra por la derecha al empezar la música y se va a los 3 s; con un
+título largo la barra se alarga. El mod sale del grupo de la canción en `data/freeplay.json`. Va en
 una cámara propia creada al aparecer, por encima de todo, también de un vídeo que ya esté sonando.
 Un escenario también puede crear el rótulo por su cuenta (`new objects.SongCard(...)`) en otro
 momento: así lo hace chaos.
@@ -826,15 +828,15 @@ Opción *codes* del menú principal (`states/CodesState.hx`), rehecha a partir d
 (`data/states/gorefield/StoryMenuScreen.hx`): el panel con su pestaña, el cuadro de texto con cursor, el botón ENTER,
 el temblor en rojo al fallar, la hoja con los códigos conseguidos, la tele y el fondo con glow y warp son como en el mod.
 Lo que hace cada código es nuestro y está en `assets/base_game/shared/data/codes.json` (formato en la cabecera de
-`CodesState.hx`): `exp` (EXP de las tiendas), `key` (llaves del mapa), `song` (desbloquea una canción oculta de Freeplay,
-semana `fp_codes`; `CodesState.lockedCodeSongs()` la esconde hasta entonces), `image` (una o una lista seguida),
+`CodesState.hx`): `exp` (EXP de las tiendas), `key` (llaves del mapa), `song` (desbloquea una canción oculta de Freeplay;
+`CodesState.lockedCodeSongs()` la esconde hasta entonces), `image` (una o una lista seguida),
 `video` (pantalla completa con la música callada; ENTER/ESC lo cortan) y `message`; `warning` = aviso antes (OK / ESC). Partida:
 `gottenCodes` y `codeSongs`. Los archivos los copia `tools/ports/gorefield_codes.py` (no sobrescribe `codes.json` sin
 `--force`).
 Música propia: *Flower Viewing Mound ~ Higan Retour* de Touhou 9 (`music/codes.ogg`, en fundido; al salir vuelve la del
 menú). La saca `tools/ports/touhou_music.py` (ver `docs/OVERWORLD.md`, "Música de Touhou").
-Nuestros: LASAGNA (+500 EXP), CATNIP (llave `catnip_key`; en el mod abría Breaking Cat), TEST (canción `test`), MONDAY
-(mensaje). Del mod, tal cual: imágenes HUMUNGOSAURIO, PERUFIELD, PIJURRO, BUFFIELD y PENKARU (sus 4 seguidas, sin el
+**Los códigos de hasta el 19/12/2026, quitados todos ese día** (los de ahora se ganan con notas: `docs/specs/codes.md`). Nuestros: LASAGNA (+500 EXP),
+CATNIP (llave `catnip_key`; en el mod abría Breaking Cat), TEST (canción `test`), MONDAY (mensaje). Del mod, tal cual: imágenes HUMUNGOSAURIO, PERUFIELD, PIJURRO, BUFFIELD y PENKARU (sus 4 seguidas, sin el
 estado Penkaru del final) y los 23 vídeos de `CodesFunctions.meme` en `assets/videos/gorefield_codes/<código>.mp4`
 (~240 MB): TANUKI, CABROS, CANDEL, MAGO, SOY NOCHE, DASITO, PEDAZO, TAEYAI, NIFFIRG, CASSETTE, ESTOY (con su aviso de
 copyright), RECIPE, GOKU BLACK, CHART, RETURN, MANIAS, FREE DIAMOND, SPIDERS, SANS, JLOOR, FNF, TOP 5, PUEBLO MARRON.
@@ -1435,6 +1437,16 @@ del mod. Escenarios `fmn-murder-drones` (Space Girl), `fmn-vground` (Mortal Dash
   cine, blanco y negro en juego y HUD, Middle Focus, fundido a negro, el game over del BF-Drone. El `anim_log` de Mortal
   Dash muestra a BF y a V quietos en su fotograma mientras dura la nota larga. Falta: la pausa.
 - Con abajo (18/12, `-Downscroll`, una captura): Space Girl a 40 s, bien; sin errores.
+- **Red Terror, retocada** (19/12/2026, petición del usuario; nada de esto es del mod): **`RedTerrorStage`**, sobre `FunkyMurderStage`, con una tabla por partes de la
+  canción (`PARTS`, en pasos, medida sobre su música):
+  - **Cámara**: se asoma hacia la flecha que se canta, cambia de zoom en cada turno y se inclina con los golpes; en el parón (2:12 a 2:24) se acerca despacio a Doll.
+  - **Oscuridad**: un negro detrás de los personajes y una viñeta, por debajo del HUD. La intro y la parte tranquila, las más negras; en el parón late en rojo con el bombo,
+    y en los redobles del final de cada frase las luces fallan. Pavesas en los estribillos.
+  - **Doll quita vida al cantar** (de 0,012 a 0,02 por nota), sin bajar del 15 %: no mata sola. Con la carta azul, nada.
+  - **Flechas**: balanceo, saltos por carril y olas, y en el parón los dos lados se cambian el sitio hasta los 3:11. Con la carta morada, quietas.
+  - Entera con el bot: 599 MB en uso, sin errores.
+- **Notas largas** (20/12/2026, lo vio el usuario en las tres): el cuerpo salía 8 px a la izquierda de su flecha, porque el motor lo centraba con el ancho de la cola.
+  Arreglado en `Note.hx` para todas las pieles; también descuadraba la de Ourple Guy (10 px).
 
 ### Lo-Fight, Overhead, Ballistic, Lo-Fight Erect y Overhead Erect (V.S. Whitty: X-PANSION, V-Slice 0.8, noche del 18/12/2026)
 
@@ -1655,6 +1667,8 @@ las Pico Mix, ni los escenarios Erect).
     fotograma) y si Sarvente se queda cansada en Worship hasta su siguiente nota.
   - Probado tras la revisión (bot y capturas, 18/12 por la tarde): Parish (543 MB), Gospel (662; los saltos de cámara
     de 1:06-1:07 son cortes del mod, ya estaban) y Casanova (876): pies en el suelo, GF en los altavoces, la estela.
+- **BF dado la vuelta** (19/12/2026, lo vio el usuario): en las cinco, BF salía en espejo. En V-Slice el `flipX` del JSON ya cuenta con que el escenario gira al jugador,
+  y aquí lo gira también `Character`: el script lo giraba una vez de más.
 
 ### Promenade, Shotgun Shell, Parasite y Godrays (Entity, demo final, Psych 0.4.2, noche del 18/12/2026)
 
@@ -1842,6 +1856,15 @@ Nights y Scarlet. Escenario `touhou-mansion` (la `mansion` del mod), **`TouhouSt
   a la fase 2); muerte en la fase 1 (60 s y, ya con la muerte reducida, 30 s: 688 MB) y en la fase 2 (160 s: 884 MB),
   con los vídeos del game over y reintento bien; pausa a mitad de la escena bien. Con abajo (capturas a 40 y 150 s, 823 MB):
   barra y puntuación arriba y flechas abajo en las dos fases. Sin probar a mano.
+- **Retocada el 19/12/2026** (petición del usuario; nada de esto es del mod):
+  - **Flechas**: las del jugador empiezan a la izquierda también con la carta morada. Cuando se van las del rival, en vez de esconderse van una tras otra al centro, dando
+    una vuelta (pasos 832 a 856), y vuelven ahí encima de la escena.
+  - **Rayos de Dust Man** (`objects/RayAttacks.hx`): la mecánica de las sierras de QT, con su aviso y sus sonidos. Dos avisos, a dos pulsos y a uno, y el rayo; se
+    esquiva con ESPACIO (0,22 s a salvo) y que te dé cuesta media barra de vida. Son 39, en once tandas, en pulsos sin notas cerca; dos van dobles. Los dos primeros
+    enseñan la tecla y no matan.
+  - `PlayState.attackHits` cuenta los golpes: la estrella «Dodge every attack» pide cero. Con las dos estrellas, la nota de PIPIPI CRIES (`specs/codes.md`).
+  - Para probar: `-nododge` (no esquiva ninguno).
+  - Entera con el bot (20/12): 870 MB en uso, 144 FPS (peor segundo 124), sin errores.
 
 ### Silly Billy (Hit Single, motor propio derivado de Nightmare Vision, noche del 18/12/2026)
 
@@ -2572,7 +2595,7 @@ cámara se apunta al centro de su caja con `camera_position` (más los 90 px de 
 ### Night of Nights (Classic) (FNF 2024 Copy-Paste, Psych 0.7.2h, 19/12/2026)
 
 `python -I tools/ports/copy_paste.py` (después de `project_funkin.py`). De la build `fnf-2024-copy-paste` (el antiguo `ogmod`), solo
-esta canción del pack `mods/Miku` y su Sakuya. Semana `fp_copy_paste`. Escenario `wiik4`, **`Wiik4Stage`**. No es la Night of
+esta canción del pack `mods/Miku` y su Sakuya (otras cuatro, al final de este archivo). Semana `fp_copy_paste`. Escenario `wiik4`, **`Wiik4Stage`**. No es la Night of
 Nights de Touhou Funkin' (otra mezcla, otro chart): por eso «(Classic)», que sale de su propio rótulo, «A classic - Night Of Nights».
 - 3:10 (la última nota, a 2:49), 664 notas, 260 BPM. Chart tal cual; los eventos venían dos veces (chart y `events.json`, iguales).
   `Voices.ogg` dura 0 segundos: sin voces.
@@ -2621,3 +2644,25 @@ capas, las velocidades y las cámaras se leyeron desensamblando su exe, sin ejec
 Pruebas (bot, `-mute`): entera, 144 FPS (peor segundo 87), 522 MB en uso, sin errores. 25 capturas: las tres fases, el cartel, el
 viento, los hielos y el HUD ladeado. Los dos game over (el de la tormenta estalla en medio segundo y se queda en negro, como su
 dibujo) y flechas abajo, bien.
+
+### Su Vecindad, Blackened, Power Hour y Daisuki (FNF 2024 Copy-Paste, Psych 0.7.2h, 19/12/2026)
+
+`python -I tools/ports/copy_paste_songs.py [canción ...]`. Tres de `mods/Zmemes` y Power Hour, de `mods/Main`; con Night of Nights (Classic), semana `fp_copy_paste` y
+grupo propio en Freeplay. Solo Hard, la que tenían. Lo que el pack repetía en todas (Set Cam Zoom, Cam Boom Speed, Cinematics, combo en texto, asomarse a la flecha)
+está en **`CopyPasteStage`**, que ahora también usa `Wiik4Stage`. La vida por nota es la del mod (`useModHealth`).
+
+- **Su Vecindad** (2:48, `cp-vecindad`, **`VecindadStage`**): Chavo y, desde el paso 895, Quico; el patio, o el primer plano del barril. Cada nota de los rivales quita
+  0,014 con más de 0,4. Final a oscuras.
+- **Blackened** (4:33, `cp-trialgrounds`, **`TrialgroundsStage`**; el pack la sacó de *FNF: Non-Stop Debate*): el juicio de Danganronpa V3 con Kokichi y Shuichi, los dos
+  «mass panic debate» en rojo, los ojos que cruzan la pantalla, Monokuma, el duelo de cerca y los subtítulos. Una de cada cien veces sale Nagito.
+  - **Los errores de script que se veían en el mod** eran de Lua: `luaDebugMode` encendido y scripts que usaban un texto, un sprite y funciones que no existían, y el del
+    combo, que fallaba en cada nota. Aquí todo va en el escenario, sin Lua: no hay ninguno.
+- **Power Hour** (2:59, `cp-bedroom`, **`BedroomPowerStage`**): el dormitorio, la pantalla que se ladea en cada pulso (`Kaboom`), el velo marrón y la barra de vida con
+  marco rojo.
+- **Daisuki** (3:27, `cp-sakura`, **`SakuraStage`**): el bosque de cerezos. Empieza en negro, sin HUD hasta los 23 s y **casi sin vida** (0,01 de 2), como en el mod, así
+  que los primeros fallos matan. Al final, la carta de los dos en cinco pantallas.
+- Personajes reempaquetados sin pérdida (`cp-*`). El del game over de Blackened solo traía la entrada: el bucle y el final son la misma imagen.
+
+Pruebas (bot, `-mute`, 20/12): las cuatro enteras, sin errores, a 144 FPS (peor segundo 133, en Blackened). Pico en uso: Su Vecindad
+619 MB, Blackened 505 MB, Power Hour 775 MB, Daisuki 582 MB. Night of Nights (Classic), que comparte el escenario de base, repetida entera:
+456 MB.

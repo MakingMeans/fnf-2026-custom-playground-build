@@ -9,21 +9,23 @@ import flixel.util.FlxSpriteUtil;
  *
  * Cada cancion elige su estilo en data/<cancion>/songcard.json:
  *   title      texto grande (por defecto, el nombre de la cancion)
- *   subtitle   texto pequeno de debajo (por defecto, nada)
- *   style      "banner" (franja desde la izquierda), "circle" (circulo dibujado desde la derecha y
+ *   subtitle   texto pequeno de debajo (por defecto, nada; en "jukebox", el mod del que viene)
+ *   style      "jukebox" (el de por defecto: la barra con la nota musical de FNF 2024 Copy-Paste, INTRO.lua de sus
+ *              canciones; entra por la derecha con "<subtitle> - <title>" al empezar la musica y se va a los 3 s),
+ *              "banner" (franja desde la izquierda), "circle" (circulo dibujado desde la derecha y
  *              titulo desde la izquierda), "panel" (tarjeta redondeada que baja desde arriba) o
  *              "slide" (las pantallas de inicio de Vs Sonic.exe con sus imagenes: ver abajo)
  *   slide:     circleImage y textImage, imagenes a pantalla completa (1280x720) que entran por la
  *              derecha y por la izquierda en 1 s, se quedan `hold` s (0.5) y se funden en 1 s, como
  *              StartScreen.lua de MAJIN; background, color del fondo (por defecto, ninguno: con la
  *              cancion empezando detras se veria negro)
- *   font       fuente de assets/fonts (por defecto vcr.ttf)
+ *   font       fuente de assets/fonts (por defecto vcr.ttf; en "jukebox", copypaste-cuphead.ttf)
  *   color      color principal (la franja, el circulo o el fondo de la tarjeta)
  *   accent     color de los bordes y detalles
  *   textColor  color del titulo; subtitleColor, el del subtitulo (por defecto, el del titulo)
  *   titleSize  tamano del titulo (por defecto 52)
  *   delay      segundos antes de entrar (0.15) y hold, segundos que se queda (2.2)
- *   at         segundo de cancion en que sale (por defecto, al empezar la entrada de la cancion)
+ *   at         segundo de cancion en que sale (por defecto, al empezar la entrada de la cancion; "jukebox", en el 0)
  */
 class SongCard extends FlxSpriteGroup
 {
@@ -65,7 +67,7 @@ class SongCard extends FlxSpriteGroup
 			return parsed != null ? parsed : FlxColor.fromString(fallback);
 		}
 
-		style = text('style', 'banner');
+		style = text('style', 'jukebox');
 		delay = num('delay', 0.15);
 		hold = num('hold', 2.2);
 		var title:String = text('title', displayName);
@@ -81,6 +83,8 @@ class SongCard extends FlxSpriteGroup
 		{
 			switch (style)
 			{
+				case 'jukebox':
+					buildJukebox(title, text('subtitle', modName(Paths.formatToSongPath(song))), Paths.font(text('font', 'copypaste-cuphead.ttf')), Std.int(num('titleSize', 40)));
 				case 'circle': buildCircle(title, subtitle, font, main, accent, textColor, subColor, size);
 				case 'slide': buildSlide(text('circleImage', ''), text('textImage', ''), text('background', ''));
 				case 'panel': buildPanel(title, subtitle, font, main, accent, textColor, subColor, size);
@@ -94,7 +98,7 @@ class SongCard extends FlxSpriteGroup
 			cameras = [cam];
 		};
 		// "at": segundo de cancion en que sale (p. ej. despues del video de entrada de yararara)
-		var at:Float = num('at', -1);
+		var at:Float = num('at', style == 'jukebox' ? 0 : -1);
 		if (at < 0) build();
 		else
 		{
@@ -124,6 +128,59 @@ class SongCard extends FlxSpriteGroup
 		txt.borderSize = Math.max(2, size / 16);
 		txt.antialiasing = ClientPrefs.data.antialiasing;
 		return txt;
+	}
+
+	// ------------------------------------------------------------------ barra de FNF 2024 Copy-Paste
+	static inline final BAR_ICON:Int = 100;
+
+	/** El mod de la cancion: el nombre de su grupo en Freeplay. */
+	static function modName(song:String):String
+	{
+		try
+		{
+			var groups:Array<Dynamic> = haxe.Json.parse(Paths.getTextFromFile('data/freeplay.json')).groups;
+			for (group in groups)
+			{
+				var songs:Array<String> = group.songs;
+				if (songs.contains(song)) return group.name;
+			}
+		}
+		catch (e:Dynamic) {}
+		return '';
+	}
+
+	/**
+	 * INTRO.lua, tal cual: musicBar.png de x 1400 a 550 y el texto a 630 en 1 s (circInOut), a 0,7 de alfa; a los 3 s de empezar, fuera
+	 * en 1,5 s. Con un titulo largo la barra se para mas a la izquierda y se alarga (la nota del principio no se deforma).
+	 */
+	function buildJukebox(title:String, from:String, font:String, size:Int)
+	{
+		var txt:FlxText = label(from.length > 0 && from != title ? '$from - $title' : title, font, size, FlxColor.WHITE);
+		txt.borderSize = 2;
+		var restX:Float = Math.min(550, FlxG.width - 30 - txt.width - 80);
+		var parts:Array<FlxSprite> = [];
+		for (i in 0...2)
+		{
+			var bar:FlxSprite = new FlxSprite().loadGraphic(Paths.image('copy-paste/musicBar'));
+			var stretch:Float = i == 0 ? 1 : (1337 - restX - BAR_ICON) / (bar.width - BAR_ICON);
+			bar.clipRect = i == 0 ? new flixel.math.FlxRect(0, 0, BAR_ICON, bar.height) : new flixel.math.FlxRect(BAR_ICON, 0, bar.width - BAR_ICON, bar.height);
+			bar.origin.set(0, 0);
+			bar.scale.x = stretch;
+			bar.x = i == 0 ? 0 : BAR_ICON * (1 - stretch);
+			bar.antialiasing = ClientPrefs.data.antialiasing;
+			parts.push(bar);
+		}
+		txt.x = 80;
+		parts.push(txt);
+		for (part in parts)
+		{
+			var home:Float = restX + part.x;
+			part.alpha = 0.7;
+			part.setPosition(home + FlxG.width + 120 - restX, 450);
+			add(part);
+			FlxTween.tween(part, {x: home}, 1, {ease: FlxEase.circInOut});
+			FlxTween.tween(part, {x: home + FlxG.width + 120 - restX}, 1.5, {ease: FlxEase.circInOut, startDelay: 3, onComplete: part == txt ? function(_) finish() : null});
+		}
 	}
 
 	// ------------------------------------------------------------------ franja

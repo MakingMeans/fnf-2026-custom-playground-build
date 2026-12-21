@@ -1,0 +1,57 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "firstDeath",
+			"loop": false,
+			"name": "lol"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "deathLoop",
+			"loop": false,
+			"name": "lol"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "deathConfirm",
+			"loop": false,
+			"name": "lol"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/copy-paste/shuichi-dead",
+	"position": [
+		-640,
+		-600
+	],
+	"healthicon": "cp-shuichi",
+	"flip_x": true,
+	"healthbar_colors": [
+		56,
+		109,
+		238
+	],
+	"camera_position": [
+		-600,
+		630
+	],
+	"sing_duration": 6.1,
+	"scale": 0.5,
+	"vocals_file": ""
+}

@@ -27,6 +27,7 @@ typedef GasterItem =
 	var price:Int;
 	var text:String;
 	@:optional var shop:String; // solo en esa tienda; sin el, en todas
+	@:optional var stars:Int;   // el star power que hace falta para comprarlo (20/12/2026); sin el, nada
 }
 
 /** Una fila de la lista: lo que pone, el precio, la ayuda de abajo, el dibujo del cuadro de la derecha y lo que hace. */
@@ -37,6 +38,7 @@ typedef GasterRow =
 	var text:String;
 	var picture:String;
 	var pick:Void->Void;
+	@:optional var stars:Int; // cerrado hasta tener ese star power: sale como ? ? ? con una estrella
 }
 
 /**
@@ -44,9 +46,10 @@ typedef GasterRow =
  * aqui): el fondo, la luz, Gaster con sus caras, su musica y un cuadro de dialogo con el texto letra a
  * letra, con su eco en wingdings detras y sus susurros. Cada mundo tiene la suya: lo que dice esta en
  * data/gaster_shop/<tienda>.json ("first" la primera vez y "return" las siguientes; los copia
- * tools/ports/gaster_shop.py). Al acabar de hablar ensena lo que vende por EXP: en todas, el segundo hueco de cartas y 1-Up; en
- * cada una, un traje del danmaku (19/12/2026). Tambien compra los objetos del inventario (SELL). Al salir, Gaster se desvanece y se
- * vuelve al mapa, al mismo nodo.
+ * tools/ports/gaster_shop.py). Al acabar de hablar ensena lo que vende por EXP: en todas, el segundo hueco de cartas, 1-Up y los
+ * objetos genericos (20/12/2026); en cada una, un traje del danmaku (19/12/2026). Antes de comprar pregunta (empieza en NO) y lo que
+ * pide mas star power del que se tiene sale como ? ? ? (20/12/2026). Tambien compra los objetos del inventario (SELL). Al salir,
+ * Gaster se desvanece y se vuelve al mapa, al mismo nodo.
  */
 class GasterShopState extends MusicBeatState
 {
@@ -156,6 +159,7 @@ class GasterShopState extends MusicBeatState
 	var lastBuy:Int = 0;
 	var previewParts:Array<FlxSprite> = [];
 	var preview:FlxSprite;
+	var rowStars:Array<FlxSprite> = [];
 
 	static inline final MAX_ROWS:Int = 5;
 	static inline final ROW_HEIGHT:Int = 36;
@@ -193,9 +197,12 @@ class GasterShopState extends MusicBeatState
 
 	/** Dice una frase (null: nada) y despues hace `then`. */
 	function speak(name:String, then:Void->Void)
+		say(itemLine(name), then);
+
+	/** Dice una frase hecha aqui (null: nada) y despues hace `then`. */
+	function say(line:GasterLine, then:Void->Void)
 	{
 		closeMenu();
-		var line:GasterLine = itemLine(name);
 		lines = line != null ? [line] : [];
 		lineIndex = -1;
 		onLinesEnd = then;
@@ -207,7 +214,15 @@ class GasterShopState extends MusicBeatState
 	{
 		selling = false;
 		row = lastBuy;
-		var rows:Array<GasterRow> = [for (item in items) {name: item.name, price: item.price + ' EXP', text: item.text, picture: item.id, pick: buy.bind(item)}];
+		var power:Int = OverworldData.starPower();
+		var rows:Array<GasterRow> = [
+			for (item in items)
+			{
+				var need:Int = needsStars(item);
+				need > power ? {name: '? ? ?', price: '$need', text: 'NEEDS $need STAR POWER.', picture: '?', pick: notYet.bind(need), stars: need}
+					: {name: item.name, price: item.price + ' EXP', text: item.text, picture: item.id, pick: buy.bind(item)};
+			}
+		];
 		rows.push({name: 'SELL', price: '', text: 'GASTER BUYS STRANGE THINGS.', picture: null, pick: function()
 		{
 			lastBuy = row;
@@ -260,6 +275,10 @@ class GasterShopState extends MusicBeatState
 			var y:Float = LIST_Y + 12 + i * ROW_HEIGHT;
 			rows.push(menuText(590, y, 590, '', LEFT));
 			prices.push(menuText(590, y, 590, '', RIGHT));
+			var star:FlxSprite = UndertaleUI.star(0, y + 6, 'menu_empty', 3);
+			star.scrollFactor.set(1, 1);
+			rowStars.push(star);
+			add(star);
 		}
 		detail = menuText(550, LIST_Y + 12 + MAX_ROWS * ROW_HEIGHT + 4, 650, '', LEFT);
 		detail.color = UndertaleUI.GRAY;
@@ -300,7 +319,7 @@ class GasterShopState extends MusicBeatState
 		if (choosing) placeBox(BOX_Y, BOX_H);
 		choosing = false;
 		asked = -1;
-		var parts:Array<FlxSprite> = [detail, heart, preview].concat(previewParts);
+		var parts:Array<FlxSprite> = [detail, heart, preview].concat(previewParts).concat(rowStars);
 		for (txt in rows.concat(prices)) parts.push(txt);
 		for (spr in parts)
 		{
@@ -310,6 +329,7 @@ class GasterShopState extends MusicBeatState
 		}
 		rows = [];
 		prices = [];
+		rowStars = [];
 		previewParts = [];
 		detail = null;
 		heart = preview = null;
@@ -326,6 +346,9 @@ class GasterShopState extends MusicBeatState
 			rows[i].text = list[topRow + i].name;
 			prices[i].text = list[topRow + i].price;
 			rows[i].color = prices[i].color = topRow + i == row ? UndertaleUI.YELLOW : FlxColor.WHITE;
+			var locked:Bool = list[topRow + i].stars != null && list[topRow + i].stars > 0;
+			rowStars[i].visible = locked;
+			if (locked) rowStars[i].x = prices[i].x + prices[i].width - prices[i].textField.textWidth - rowStars[i].width - 18;
 		}
 		var at:FlxText = rows[row - topRow];
 		heart.setPosition(546, at.y + (at.height - heart.height) / 2);
@@ -344,7 +367,13 @@ class GasterShopState extends MusicBeatState
 		}
 		for (spr in previewParts) spr.visible = id != null;
 		if (id == null) return;
-		if (Items.info(id) != null) preview = UndertaleUI.item(0, 0, id, 8);
+		if (id == '?')
+		{
+			var mark:FlxText = new FlxText(0, 0, 0, '?', 40);
+			mark.setFormat(Paths.font('8bit-jve.ttf'), 80, UndertaleUI.GRAY, CENTER);
+			preview = mark;
+		}
+		else if (Items.info(id) != null || id == Items.STAR_SHARD) preview = UndertaleUI.item(0, 0, id, 8);
 		else if (id.startsWith('outfit_'))
 		{
 			preview = new FlxSprite();
@@ -373,6 +402,24 @@ class GasterShopState extends MusicBeatState
 		else if (controls.justPressed('ow_accept')) list[row].pick();
 	}
 
+	/** El star power que pide (con -shop-need <n>, en las pruebas, lo que cuesta 1500 o mas pide n). */
+	function needsStars(item:GasterItem):Int
+	{
+		#if debug
+		var at:Int = Sys.args().indexOf('-shop-need');
+		if (at > -1 && at + 1 < Sys.args().length && item.price >= 1500) return Std.parseInt(Sys.args()[at + 1]);
+		#end
+		return item.stars != null ? item.stars : 0;
+	}
+
+	/** Lo cerrado: Gaster dice cuanto falta. */
+	function notYet(need:Int)
+	{
+		lastBuy = row;
+		FlxG.sound.play(Paths.sound('overworld/wrong'));
+		say({text: '* NOT YET.\n* COME BACK WITH\n  $need STAR POWER.', face: 'focus'}, openMenu);
+	}
+
 	function buy(item:GasterItem)
 	{
 		lastBuy = row;
@@ -383,15 +430,102 @@ class GasterShopState extends MusicBeatState
 			speak(OverworldData.getXP() < item.price ? 'poor' : 'full', openMenu);
 			return;
 		}
+		askBuy(item);
+	}
+
+	/** Ya pagado: al inventario, a la partida (lo que se compra una vez) o, el fragmento de estrella, al star power. */
+	function pay(item:GasterItem)
+	{
 		OverworldData.addXP(-item.price);
-		if (bagItem) Items.give(item.id);
+		if (item.id == Items.STAR_SHARD) OverworldData.addStarShard();
+		else if (Items.info(item.id) != null) Items.give(item.id);
 		else
 		{
 			Cards.giveItem(item.id);
 			items.remove(item);
 		}
+		addExpBox();
 		FlxG.sound.play(Paths.sound('cards/equip'));
 		speak('bought', openMenu);
+	}
+
+	// ------------------------------------------------------------------ la pregunta antes de comprar (20/12/2026)
+	/** Lo que se va a comprar mientras Gaster pregunta; null si no pregunta. */
+	var confirmItem:GasterItem = null;
+	var confirmYes:Bool = false;
+	var answers:Array<FlxText> = [];
+	var confirmHeart:FlxSprite;
+
+	function askBuy(item:GasterItem)
+	{
+		closeMenu();
+		confirmItem = item;
+		confirmYes = false; // empieza en NO
+		placeBox(LIST_Y, LIST_H);
+		var border:FlxSprite = new FlxSprite(BOX_X + BOX_W + 14, LIST_Y).makeGraphic(BOX_H, LIST_H, FlxColor.WHITE);
+		var fill:FlxSprite = new FlxSprite(border.x + 5, border.y + 5).makeGraphic(BOX_H - 10, LIST_H - 10, FlxColor.BLACK);
+		previewParts = [border, fill];
+		for (spr in previewParts) add(spr);
+		showPicture(item.id);
+		for (i => word in ['YES', 'NO'])
+		{
+			var answer:FlxText = menuText(i == 0 ? 640 : 900, LIST_Y + LIST_H - 62, 200, word, LEFT);
+			answer.visible = false;
+			answers.push(answer);
+		}
+		confirmHeart = UndertaleUI.heart(2);
+		confirmHeart.scrollFactor.set(1, 1);
+		confirmHeart.visible = false;
+		add(confirmHeart);
+		lines = [{text: '* THE ${item.name}.\n* FOR ${item.price} EXP.\n* ARE YOU SURE?', face: 'talk'}];
+		lineIndex = -1;
+		onLinesEnd = openMenu;
+		nextLine();
+	}
+
+	function updateConfirm()
+	{
+		for (answer in answers) answer.visible = true;
+		confirmHeart.visible = true;
+		if (controls.justPressed('ow_left') || controls.justPressed('ow_right'))
+		{
+			confirmYes = !confirmYes;
+			FlxG.sound.play(Paths.sound('cards/move'), 0.7);
+		}
+		for (i => answer in answers) answer.color = (i == 0) == confirmYes ? UndertaleUI.YELLOW : FlxColor.WHITE;
+		var at:FlxText = answers[confirmYes ? 0 : 1];
+		confirmHeart.setPosition(at.x - confirmHeart.width - 12, at.y + (at.height - confirmHeart.height) / 2);
+
+		var item:GasterItem = confirmItem;
+		if (controls.justPressed('ow_accept') && confirmYes)
+		{
+			closeConfirm();
+			pay(item);
+		}
+		else if (controls.justPressed('ow_back') || controls.justPressed('ow_accept'))
+		{
+			closeConfirm();
+			FlxG.sound.play(Paths.sound('overworld/back'));
+			openMenu();
+		}
+	}
+
+	function closeConfirm()
+	{
+		confirmItem = null;
+		var parts:Array<FlxSprite> = [confirmHeart, preview].concat(previewParts);
+		for (answer in answers) parts.push(answer);
+		for (spr in parts)
+		{
+			if (spr == null) continue;
+			remove(spr, true);
+			spr.destroy();
+		}
+		answers = [];
+		previewParts = [];
+		confirmHeart = preview = null;
+		placeBox(BOX_Y, BOX_H);
+		text.text = echo.text = fullText = '';
 	}
 
 	/** Lo que se vende no vuelve: hay que pulsar ENTER dos veces. */
@@ -431,6 +565,22 @@ class GasterShopState extends MusicBeatState
 		var fill:FlxSprite = new FlxSprite(border.x + 5, border.y + 5).makeGraphic(width - 10, 45, FlxColor.BLACK);
 		expText.setPosition(Math.floor(border.x + (width - expText.width) / 2), Math.floor(border.y + (55 - expText.height) / 2));
 		for (spr in [border, fill, expText])
+		{
+			add(spr);
+			expParts.push(spr);
+		}
+
+		// a su izquierda, el star power (20/12/2026)
+		var powerText:FlxText = new FlxText(0, 0, 0, '' + OverworldData.starPower(), 40);
+		powerText.setFormat(Paths.font('8bit-jve.ttf'), 40, UndertaleUI.YELLOW, LEFT);
+		var star:FlxSprite = UndertaleUI.star(0, 0, 'map_full', 3);
+		star.scrollFactor.set(1, 1);
+		var powerWidth:Int = Std.int(star.width + powerText.width + 34);
+		var powerBorder:FlxSprite = new FlxSprite(border.x - powerWidth - 10, border.y).makeGraphic(powerWidth, 55, FlxColor.WHITE);
+		var powerFill:FlxSprite = new FlxSprite(powerBorder.x + 5, powerBorder.y + 5).makeGraphic(powerWidth - 10, 45, FlxColor.BLACK);
+		star.setPosition(powerBorder.x + 12, Math.floor(powerBorder.y + (55 - star.height) / 2));
+		powerText.setPosition(star.x + star.width + 8, Math.floor(powerBorder.y + (55 - powerText.height) / 2));
+		for (spr in [powerBorder, powerFill, star, powerText])
 		{
 			add(spr);
 			expParts.push(spr);
@@ -550,6 +700,18 @@ class GasterShopState extends MusicBeatState
 		}
 		// el eco en wingdings tiembla un poco, como el del mod
 		echo.offset.set(FlxG.random.int(-1, 1), FlxG.random.int(-1, 1));
+
+		// la pregunta antes de comprar: YES y NO salen al acabar de escribirla
+		if (confirmItem != null)
+		{
+			if (!typing()) updateConfirm();
+			else if (controls.justPressed('ow_accept'))
+			{
+				shown = fullText.length;
+				text.text = echo.text = fullText;
+			}
+			return;
+		}
 
 		if (controls.justPressed('ow_back'))
 		{

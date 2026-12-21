@@ -1,6 +1,6 @@
 # Tienda de Gaster, llaves y EXP
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 19/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
 > Detalle largo: `docs/OVERWORLD.md`, secciones "Puertas con llave y tiendas" y "EXP"
 
 Las canciones dan **llaves** que abren caminos del mapa, y superar niveles da **EXP**, la moneda de las tiendas. La
@@ -55,14 +55,20 @@ Tras hablar, Gaster enseña lo que vende y compra los objetos del inventario:
 - ENTER en la tienda: se entra como a un nivel (mosaico y fundido), la sala se aclara desde negro con su música. Al
   salir: se va Gaster, luego el cuadro, negro, y el mapa se aclara a saltos.
 - Al acabar el diálogo sale el menú: lo que aún no se ha comprado, SELL y LEAVE, con un corazón de cursor y el dibujo de lo elegido a la derecha. Se
-  elige con las teclas del mapa (`ow_*`). Comprar resta la EXP al momento; sin EXP suficiente o sin sitio en el inventario, Gaster lo dice y no pasa nada.
+  elige con las teclas del mapa (`ow_*`). Sin EXP suficiente o sin sitio en el inventario, Gaster lo dice y no pasa nada. Si se puede, **pregunta**
+  (20/12/2026, petición del usuario): «THE X. / FOR N EXP. / ARE YOU SURE?», con YES y NO al acabar de escribirlo y el corazón en NO; izquierda y
+  derecha cambian, YES compra (resta la EXP), NO o BACK vuelven al menú (`askBuy`, `pay`).
+- **Star power** (20/12/2026): a la izquierda de la EXP, una estrella con el star power de la partida. Lo que pide más del que se tiene (`stars` en su
+  ficha de `items.json`) sale como «? ? ?», con el precio en estrellas vacías, «NEEDS N STAR POWER.» y una «?» de dibujo; elegirlo, Gaster dice
+  «NOT YET. COME BACK WITH N STAR POWER.». Hoy ninguno lo pide: dónde, lo decide el usuario (`-shop-need <n>` lo prueba con lo de 1500 EXP o más).
+- Vende los doce genéricos (`items.md`): Green Tea, Hot Tea, Plaster, Iron Plate, Lucky Penny, Gold Coin, Pocket Watch, Eraser, Energy Drink,
+  Two-Faced Coin, Skip Ticket y la Star Shard, que da 1 de star power y no va al inventario.
 - SELL enseña el inventario, con lo que paga por cada objeto. Vender pide ENTER dos veces: no hay vuelta atrás. Volver (ESC o BACK) deja en el menú de comprar.
 - Caben cinco filas; con más, la lista se desplaza.
 - Gaster habla un wingding por letra a volumen 0,7.
 - **EXP** (14/12/2026, petición del usuario): la primera vez que se supera una canción desde el mapa se gana su EXP (sus segundos por el
-  multiplicador de su dificultad: `pre-song-menu.md`) y, cada vez que se repite, el 20 %. Con la carta naranja, un 20 % más. Sale la pantalla
+  multiplicador de su dificultad: `pre-song-menu.md`) y, cada vez que se repite, el 20 %. La Lucky Penny, la Gold Coin y la Two-Faced Coin la cambian (`items.md`). Sale la pantalla
   "+ N EXP" (2,6 s) y luego el mapa. Los interruptores y Freeplay no dan. R no borra la EXP ni la lista de los que ya la dieron.
-- El código LASAGNA de la pantalla de códigos da +500 EXP; CATNIP da la llave `catnip_key`.
 - R dos veces en un mundo quita las llaves que abren algo en él y olvida sus tiendas.
 
 ## Invariantes (no romper)

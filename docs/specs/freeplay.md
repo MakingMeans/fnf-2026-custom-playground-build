@@ -1,6 +1,6 @@
 # Freeplay
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 19/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
 > Maquetas: `.claude/maquetas-freeplay/` (local; las elegidas, `capturas/hk_1b.png` sin la lista de abajo y `hk_2a.png`)
 
 El Freeplay al estilo del mod Hakurei II (pedido el 18/12/2026). Primero se elige el mod de origen en un carrusel de
@@ -68,7 +68,7 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 
 - Solo salen abiertas las canciones de niveles ya abiertos en el mapa y los remixes cuya normal ya se ha superado (`OverworldData.lockedSongs()`) y las de códigos
   conseguidos (`CodesState.lockedCodeSongs()`); las demás cuentan en el total y se ven como «? ? ?» (decisión del 18/12).
-- Extras = los mods de una y dos canciones (decisión del 18/12); Markov va con Doki Doki Takeover. También están ahí, por decisión
+- Extras = los mods de una y dos canciones (decisión del 18/12; FNF 2024 Copy-Paste, con cinco, ya tiene su grupo); Markov va con Doki Doki Takeover. También están ahí, por decisión
   suya, Laughing Fit e Ievan Polkka BF Mix, las dos del pack Vocaloid en el concierto de Project Funkin.
 - Las portadas de canción llenan el cuadro: ni franjas desenfocadas ni márgenes (pedido el 18/12).
 - La letra no junta las repetidas (EE, OO...): `Airnt.otf` se hace con `build_menu_font.py`, no se copia del mod.
@@ -91,3 +91,7 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 | 18/12/2026 | Freeplay nuevo al estilo de Hakurei II: carrusel de mods, tabla de canciones, buscador, portadas oficiales |
 | 19/12/2026 | Las trece canciones de W1 se abren al llegar a su nodo, y los remixes al superar la normal; dificultad de las trece, la que decidió el usuario |
 | 18/12/2026 | Corregido tras su revisión: letras repetidas, ficha con sitios fijos, 76 portadas que no llenaban el cuadro y las mecánicas en la misma letra |
+| 19/12/2026 | Portadas de Poems n' Thorns, Ursed, Bad Day, High School Conflict y Red Terror con el rival centrado; grupo FNF 2024 Copy-Paste y sus cinco portadas (`RIVALS`, `pack_cover`) |
+| 20/12/2026 | **Corrección del usuario**: las de `AUTO` estaban mal (fondo de la captura muy desenfocado, con BF detrás, y el rival entero y pequeño). Las buenas son Poems n' Thorns y High School Conflict. Método nuevo para todas las de captura (`RETRATO`, `portrait_cover`): el escenario sin personajes (`-nochars`) alrededor del rival, poco desenfocado, y el rival grande, cortado por abajo si es alto. Pendiente de sacar las capturas limpias |
+| 20/12/2026 | 40 portadas más con el rival del chart encajado sobre su captura muy desenfocada (`AUTO`) y las 17 del Vocaloid Pack de vídeo, un fotograma del vídeo centrado en la cara (`VIDEO`). Siguen con la captura: Atrocity, Termination, Test, Future Sound, Glitcher (las dos) y World of Chaos |
+| 20/12/2026 | Las 51 de retrato hechas con las capturas limpias (`-NoChars`): el escenario sin personajes y el rival grande. World of Chaos con `woc-monica` (la del chart sale de espaldas); Termination y Atrocity, recortadas de la captura. Test se queda con la de antes (su rival no existe en la build) |

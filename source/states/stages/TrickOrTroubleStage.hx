@@ -431,7 +431,7 @@ class TrickOrTroubleStage extends BikiniStage
 		if (pressed && lightOn) manualDodge = true;
 		if (!canDodge) return;
 		// el bot esquiva solo a mitad de la ventana (si se pulso a mano durante el semaforo, manda lo pulsado)
-		if (pressed || (play.cpuControlled && !manualDodge && dodgeTimer <= DODGE_TIME / 2)) dodge();
+		if (pressed || (!manualDodge && dodgeTimer <= DODGE_TIME / 2 && (play.cpuControlled || play.autoDodge()))) dodge(); // carta o bloque cafe
 		else
 		{
 			dodgeTimer -= elapsed;

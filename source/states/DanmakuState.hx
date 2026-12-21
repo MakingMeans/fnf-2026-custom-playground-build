@@ -1296,7 +1296,7 @@ class DanmakuState extends MusicBeatState
 		attackIndex = index;
 		attack = attacks[index];
 		#if debug
-		if (bot) trace('bot: ataque $index, poder ${Math.round(player.power * 100) / 100}, segundo ${Math.round(stageTime)}, golpes $botHits, vidas $lives, bombas $bombs');
+		if (bot) trace('bot: ataque $index, poder ${Math.round(player.power * 100) / 100}, segundo ${Math.round(stageTime)}, golpes $botHits, canales de sonido ${@:privateAccess openfl.media.SoundMixer.__soundChannels.length}, vidas $lives, bombas $bombs');
 		#end
 		phase = 'attack';
 		attackTime = 0;
@@ -2187,6 +2187,15 @@ class DanmakuState extends MusicBeatState
 		player.body.color = FlxColor.WHITE;
 		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(CLEAR_SHOW + CLEAR_LEAVE + CLEAR_BLACKOUT, 0);
 		if (noSave) return;
+		#if ACHIEVEMENTS_ALLOWED
+		// el danmaku del castillo de un mundo (castle<N>): sin que te den y sin bombas (20/12/2026)
+		if (!bot && !godMode && levelId.startsWith('castle'))
+		{
+			var world:String = 'world' + levelId.substr('castle'.length);
+			if (deaths == 0 && Achievements.exists('${world}_nohit')) Achievements.unlock('${world}_nohit');
+			if (bombsUsed == 0 && Achievements.exists('${world}_nobomb')) Achievements.unlock('${world}_nobomb');
+		}
+		#end
 		DanmakuData.markCleared(levelId);
 		if (fromMap) DanmakuData.markDone(levelId);
 		DanmakuData.setHiScore(levelId, score);

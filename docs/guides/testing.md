@@ -36,7 +36,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-options` | Las opciones directamente. | solo debug | Guarda las opciones, como al entrar a mano (no con `-mute`) |
 | `-title`/`-mainmenu`/`-achievements`/`-options`/`-freeplay`/`-danmaku`/`-gaster-shop`/`-overworld` (sin `-shot`) con `-press "accept@3,back@8"` | A esos segundos la acción llega a los controles (`Main.menuPresses`, `Controls.testPresses`; sin teclas simuladas). Vale de una pantalla a otra. | solo debug | — |
 | `-codes` | Pantalla de códigos de Gorefield (`CodesState`). | solo debug | Normal si se escribe un código a mano |
-| `-codes -codes-try <código>` | Escribe ese código solo, en `dryRun`: no da EXP, llaves ni desbloquea canciones. | solo debug | No |
+| `-codes -codes-try <código>` | Escribe ese código solo. Sin `-mute`, en `dryRun`: no da EXP, llaves ni desbloquea canciones; con `-mute` lo hace todo sobre la copia. Con `-` abre la hoja. | solo debug | No |
 | `-freeplay` | Freeplay directo; escribe `freeplay_songs.txt` junto al exe (grupo, canción, id, abierta o no, dificultad, duración y mod). Con `-fp-group <grupo>`, `-fp-song <id>` o `-fp-search <texto>` (guion bajo = espacio), abre esa pantalla (`specs/freeplay.md`); con `-fp-lockdemo`, cierra parte de las canciones para ver «? ? ?»; con `-fp-listen`, pone a sonar la elegida (panel del MusicPlayer); con `-press "ui_right@6,accept@8"`, se mueve sin teclas simuladas. | solo debug | No |
 | `-gaster-shop <tienda>` | Tienda de Gaster con `remember = false` (no apunta la visita). | solo debug | No |
 | `-gaster-shop <t> -forget` | Además borra la marca "ya visitada" de esa tienda. | solo debug | **Sí** (borra `gasterShops.<t>`) |
@@ -57,7 +57,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-deathconfirm <s>` | Pulsa "reintentar" a los `<s>` s del game over (si el game over lo permite; se rinde a los +15 s). | solo debug (`-test`) | — |
 | `-hit "Bad Poison"` | El bot también pulsa esas notas (lista con comas). | solo debug (`-test`) | — |
 | `-skip "emerald"` | El bot deja pasar esas notas. | solo debug (`-test`) | — |
-| `-pause <s>` | Abre la pausa en ese segundo, pide captura a los 1,5 s y acaba. | solo debug (`-test`) | — |
+| `-pause <s>` | Abre la pausa en ese segundo, pide captura a los 1,5 s y acaba. Con `-pauseconfirm`, la captura es la de «Really?» (Restart Song). | solo debug (`-test`) | — |
 | `-exp <s>` | Enseña la pantalla de EXP (sin sumar EXP), dos capturas (`exp-a`, `exp-b`) y acaba. | solo debug (`-test`) | No |
 | `-press "dodge@12.5,dodge@40"` | En esos segundos la acción cuenta como pulsada un fotograma (`Controls.testPresses`, sin teclas simuladas). | solo debug (`-test`) | — |
 | `-holdskip 2,4` | Mantiene Esquivar (`dodge`) cada fotograma entre esos segundos de reloj desde el arranque, como `-wallshots` (también antes de empezar la canción): prueba el "mantener para saltar" de las cinemáticas (`HoldToSkip`). Con `-Extra "-holdskip 2,4"`. | solo debug (`-test`) | — |
@@ -78,22 +78,27 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-fullmap [-region] [-from-row <fila>]` | Con `-shot`: mapa entero a escala 1, sin HUD, marco ni BF (imágenes de `art/world_previews/`, con `tools/world_preview.py`). Con `-region`, el mapa principal entero con sus islas: como no cabe en la ventana (720 px de alto), `-from-row 720` saca lo que falta. | solo debug | — |
 | `-reveal <nodo>` | Con `-overworld`: como si se acabara de superar ese nodo (solo en esa ejecución, `OverworldData.testCompleted`), para ver cómo se revelan sus caminos y se deshacen las rocas de W2 y W4 o los árboles de W7. Empieza a los 0,4 s y dura menos de 1 s: usar `-shotat 0.5`, `0.7`... | solo debug | No se guarda |
 | `-enter [n]` | Con `-overworld` y `-mute`: BF entra solo en su nodo cuando lleva 1,5 s parado, `n` veces (al volver de la canción, otra vez). Con `-snap`, para ver el recorrido completo con su EXP. | solo debug | No (con `-mute`) |
-| `-inventory [n]` | Con `-shot`: pulsa la acción del inventario a los 1,5 s, con el cursor en la casilla `n`. | solo debug | — |
+| `-inventory [n]` | Con `-shot`: pulsa la acción del inventario a los 1,5 s, con el cursor en la casilla `n`. `help:<n>`: en la página HELP, fila `n`. | solo debug | — |
+| `-levels` | Con `-overworld -shot`: abre la lista de niveles del mundo (`specs/level-list.md`). | solo debug | — |
+| `-nochars` | Con `-test` y `-winshots a,b`: tras la primera captura esconde al rival, a BF y a GF (el escenario limpio para las portadas) y apunta en `song_test.txt` dónde estaba el rival en pantalla (`DADBOX x y ancho alto`). Lo usa `freeplay_stage_shots.ps1 -NoChars`. | solo debug (`-test`) | — |
 | `-press "<acción>@<s>,..."` | Con `-overworld`: esas acciones (`ow_right`, `ow_accept`...) cuentan como recién pulsadas un fotograma entero, en el mapa, en lo que tenga abierto encima y en las pantallas a las que se pase. No son teclas simuladas. | solo debug | — |
 | `-node <id>` | Con `-overworld`: BF empieza en ese nodo (tiene que estar abierto). | solo debug | No |
 | `-presong [remix\|back]` | Con `-overworld -shot`: abre el menú previo del nodo. | solo debug | — |
-| `-fresh`, `-stars a,b`, `-items a,b+`, `-gave a,b`, `-record c=puntos:%:fallos`, `-bought a,b` | Preparan la partida en memoria: de cero; lo superado, tal cual se guarda (`world1::w1-2`, `world1::w1-2#star-remix`); objetos (con `+`, en uso); canciones que ya dieron su EXP; récords; lo comprado a Gaster. | solo debug, con `-mute` | No |
+| `-fresh`, `-stars a,b`, `-items a,b+`, `-gave a,b`, `-notes código,código`, `-record c=puntos:%:fallos`, `-bought a,b` | Preparan la partida en memoria: de cero; lo superado, tal cual se guarda (`world1::w1-2`, `world1::w1-2#star-remix`); objetos (con `+`, en uso); canciones que ya dieron su EXP; récords; lo comprado a Gaster. | solo debug, con `-mute` | No |
 | `-win <s>` | Con `-overworld` y `-mute`: la canción que se abra desde el mapa se gana sola en ese segundo, sin fallos, para ver la vuelta (estrellas, caminos, objeto). | solo debug | No (con `-mute`) |
 | `-item a,b` | Con `-song`: esos objetos están en uso en la canción. | solo debug | No |
-| `-lifelog` | Con `-test`: apunta en `song_test.txt` la vida, los fallos y los objetos en uso de cada segundo. | solo debug (`-test`) | — |
-| `-tutorial [hoja]` | Con `-overworld`: enseña el tutorial de la primera vez, por esa hoja. | solo debug | — |
+| `-lifelog` | Con `-test`: apunta en `song_test.txt` la vida, los fallos, los objetos en uso y el combo de cada segundo, y la EXP fija de los objetos. | solo debug (`-test`) | — |
+| `-missevery <n>`, `-letgo` | Con `-test`: el bot deja pasar una de cada `n` notas (fallos de verdad) / suelta las notas largas a la mitad (Cape Feather). | solo debug (`-test`) | — |
+| `-tutorial [hoja]` | Con `-overworld`: enseña el tutorial de la primera vez, por esa hoja. `-tutorial-set <2-4>`: otro de los cuatro (Songs and Stars, Cards and Blocks, Items). | solo debug | — |
 | `-cards all\|a,b`, `-equip a,b`, `-slots 2`, `-xp <n>` | Preparan la partida en memoria de la prueba: cartas que se tienen, las puestas, dos ranuras y EXP. | solo debug, con `-mute` | No |
-| `-card a,b` | Con `-song`: esas cartas valen en la canción, como si se abriera desde el mapa. | solo debug | No |
+| `-card a,b` | Con `-song`: esas cartas valen en la canción, como si se abriera desde el mapa (y salen los bloques «!»). | solo debug | No |
+| `-blocks` | Con `-song` o `-test`: salen los bloques «!», que fuera del mapa no salen. | solo debug | No |
 | `-blast <s>` | Un ataque mortal en ese segundo de canción (para la carta café). | solo debug (`-test`) | — |
 | `-nobot` | Sin botplay y sin nadie tocando: cuánto quita cada fallo. | solo debug (`-test`) | — |
 | `-fakeout` | Overhead Erect (Whitty): fuerza la muerte falsa del game over (en partida sale 1 de cada 4096 veces). | debug y release | — |
 | `-spacemiss` | Violent y Vivacious (VS VAMP): el bot no toca las notas de espacio (se ven la sangre y la vida que baja) y lo pulsado con `-press "dodge@N"` cuenta. | debug y release |
-| `-nododge` | SteamUnlocked: con botplay, Isaac no se aparta en la batalla (para ver que los golpes quitan vida). Termination: el bot solo esquiva las sierras que matan (las demás le dan: barra más corta, aturdido). | con `-song steamunlocked` o `-song termination` | — |
+| `-nododge` | Let There Be Light: no se esquiva ningún rayo. SteamUnlocked: con botplay, Isaac no se aparta en la batalla (para ver que los golpes quitan vida). Termination: el bot solo esquiva las sierras que matan (las demás le dan: barra más corta, aturdido). | con `-song steamunlocked` o `-song termination` | — |
+| `-shop-need <n>` | Con `-gaster-shop`: lo de 1500 EXP o más pide ese star power (para ver lo cerrado; con `-fresh`, que no haya). | solo debug | — |
 | `-shop-menu [fila]`, `-shop-sell [fila]`, `-shop-buy [fila]` | Con `-gaster-shop`: salta al menú de la tienda o a la lista de vender, en esa fila; `-shop-buy` la elige a los 2 s (dos veces si pregunta). | solo debug | Compra (no con `-mute`) |
 | `-snap 1,2.5` | En cualquier arranque directo: capturas internas en esos segundos (`snap_<s>.png` junto al exe); cierra tras la última. En Opciones → Controles pinta en negro las casillas de las teclas y, con `-press`, llegó a cerrar el juego: ahí, capturar la ventana. | solo debug | — |
 | `-explore` | Con `-shot`: a los 0,5 s entra en el modo explorar y sube la cámara (capturar el modo sin teclas). | solo debug | — |

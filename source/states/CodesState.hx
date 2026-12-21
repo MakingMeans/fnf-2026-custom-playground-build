@@ -28,6 +28,7 @@ typedef CodeEntry =
 	var play:Bool;
 	var repeat:Bool;
 	var warning:String;
+	var note:Bool;
 }
 
 /**
@@ -42,7 +43,8 @@ typedef CodeEntry =
  *    *[]^_.,'!?, todo en mayusculas, 28 como mucho. Flechas, Inicio, Fin, Retroceso y CTRL+V. Cada letra suena.
  *  - El boton ENTER comprueba el codigo. Bien: suena, se apunta en la hoja y hace lo suyo. Mal: tiembla la pantalla,
  *    el panel se pone rojo y vuelve poco a poco a blanco, y suena "locked".
- *  - La hoja de la derecha (clic en su borde de arriba) lista los codigos ya conseguidos.
+ *  - La hoja de la derecha (clic en su borde de arriba) lista los codigos: los de las notas encontradas, desde que se
+ *    encuentran, y los demas al usarlos. Los ya usados, mas claros.
  *  - Fondo: el mosaico de lasanas y Garfields que se mueve y cambia de verde a naranja, con brillo y curvatura
  *    (shaders gorefield-glow y gorefield-warp, si estan activados).
  * Anadido aqui: ENTER del teclado tambien comprueba el codigo, ENTER/ESPACIO sin estar escribiendo empieza a escribir
@@ -54,7 +56,7 @@ typedef CodeEntry =
  * Lo que hace cada codigo es nuestro y lo dice data/codes.json (assets/base_game/shared/data/codes.json):
  *
  *   { "codes": [
- *       { "code": "LASAGNA", "action": "exp", "value": 500, "message": "+500 EXP!" },
+ *       { "code": "PIPIPI CRIES", "note": true, "action": "song", "value": "popipo" },
  *       ...
  *   ] }
  *
@@ -75,11 +77,13 @@ typedef CodeEntry =
  *   message  opcional: texto del aviso (ingles: lo ve el jugador; \n = salto de linea). Sin el, uno por defecto.
  *   play     solo "song": false = solo desbloquearla (y ensenar el aviso).
  *   repeat   solo "exp" y "key": true = se puede volver a cobrar. Por defecto una vez por partida.
- *   warning  opcional: aviso antes de hacer lo suyo (OK sigue, ESC lo cancela); p. ej. el del copyright de ESTOY.
+ *   warning  opcional: aviso antes de hacer lo suyo (OK sigue, ESC lo cancela).
+ *   note     true = hay que encontrar antes su nota: la da un nivel del mapa con todas sus estrellas (`note` del nodo, con el
+ *            codigo). Sin ella, el codigo no hace nada y sale NO_NOTE (19/12/2026, peticion del usuario).
  *
- * Partida: FlxG.save.data.gottenCodes (codigos conseguidos, en mayusculas, lo que lista la hoja) y
- * FlxG.save.data.codeSongs (canciones desbloqueadas, con Paths.formatToSongPath). FreeplayState pregunta a
- * lockedCodeSongs() que canciones ocultar.
+ * Partida: FlxG.save.data.gottenCodes (codigos conseguidos, en mayusculas), FlxG.save.data.codeNotes (los de las notas
+ * encontradas) y FlxG.save.data.codeSongs (canciones desbloqueadas, con Paths.formatToSongPath). FreeplayState pregunta a
+ * lockedCodeSongs() que canciones tapar.
  */
 class CodesState extends MusicBeatState
 {
@@ -92,6 +96,8 @@ class CodesState extends MusicBeatState
 	static inline final SYMBOLS:String = "*[]^_.,'!?";
 	static inline final MAX_LENGTH:Int = 28;
 	static inline final PLACEHOLDER:String = 'TYPE CODE HERE!!!';
+	/** Se escribe el codigo de una nota que aun no se ha encontrado. */
+	static inline final NO_NOTE:String = "You, as a player, shouldn't\nknow about that...";
 
 	/** Escala del panel (el mod lo deja a 551 px de alto) y su x cerrado / abierto. */
 	static inline final PANEL_HEIGHT:Float = 551;
@@ -146,7 +152,8 @@ class CodesState extends MusicBeatState
 				message: message != null ? Std.string(message) : null,
 				play: Reflect.field(item, 'play') != false,
 				repeat: Reflect.field(item, 'repeat') == true,
-				warning: warning != null ? Std.string(warning) : null
+				warning: warning != null ? Std.string(warning) : null,
+				note: Reflect.field(item, 'note') == true
 			};
 			if (entry.code.length < 1) continue;
 			#if debug
@@ -175,6 +182,22 @@ class CodesState extends MusicBeatState
 	{
 		var list:Array<String> = FlxG.save.data.gottenCodes;
 		return list != null ? list : [];
+	}
+
+	/** Los codigos de las notas encontradas en el mapa, en orden. */
+	public static function notes():Array<String>
+	{
+		var list:Dynamic = FlxG.save.data.codeNotes;
+		return list != null && Std.isOfType(list, Array) ? (list : Array<String>) : [];
+	}
+
+	/** Se encuentra la nota con ese codigo: queda apuntado en la hoja. */
+	public static function findNote(code:String)
+	{
+		code = normalize(code);
+		if (notes().contains(code)) return;
+		FlxG.save.data.codeNotes = notes().concat([code]);
+		FlxG.save.flush();
 	}
 
 	/** Canciones desbloqueadas con un codigo (Paths.formatToSongPath). */
@@ -447,10 +470,14 @@ class CodesState extends MusicBeatState
 			autoTimer += elapsed;
 			if (autoTimer > 2)
 			{
-				startTyping();
-				typeText(autoCode);
+				if (autoCode == '-') setPaper(true); // solo abre la hoja
+				else
+				{
+					startTyping();
+					typeText(autoCode);
+					new FlxTimer().start(0.6, function(_:FlxTimer) submit());
+				}
 				autoCode = null;
-				new FlxTimer().start(0.6, function(_:FlxTimer) submit());
 			}
 		}
 		super.update(elapsed);
@@ -765,7 +792,7 @@ class CodesState extends MusicBeatState
 		else FlxG.sound.play(Paths.sound('gorefield_codes/hide_paper'));
 	}
 
-	/** updateCodesList() del mod: un texto por codigo conseguido, en tres colores que se alternan. */
+	/** updateCodesList() del mod: un texto por codigo, en tres colores que se alternan. Primero los de las notas. */
 	function rebuildPaperTexts()
 	{
 		for (txt in paperTexts)
@@ -775,7 +802,9 @@ class CodesState extends MusicBeatState
 		}
 		paperTexts = [];
 
-		var list:Array<String> = gottenCodes();
+		var gotten:Array<String> = gottenCodes();
+		var list:Array<String> = notes().filter(code -> codes.exists(code));
+		for (code in gotten) if (codes.exists(code) && !codes.get(code).note) list.push(code); // los que ya no existen, fuera
 		for (i in 0...list.length)
 		{
 			var color:FlxColor = (i % 3 == 0) ? 0xFF2B5325 : ((i % 3 == 2) ? 0xFF172556 : 0xFF3D2F23);
@@ -786,6 +815,7 @@ class CodesState extends MusicBeatState
 			txt.updateHitbox();
 			txt.antialiasing = ClientPrefs.data.antialiasing;
 			txt.ID = i;
+			if (gotten.contains(list[i])) txt.alpha = 0.5;
 			// encima de la hoja y debajo de la vineta (en la camara del panel)
 			insert(members.indexOf(paper) + 1 + i, txt);
 			paperTexts.push(txt);
@@ -796,7 +826,8 @@ class CodesState extends MusicBeatState
 	// ------------------------------------------------------------------ comprobar el codigo
 	/**
 	 * Pruebas (debug, Main -codes-try <codigo>): se escribe y se envia ese codigo solo a los 2 s, sin teclas simuladas
-	 * y sin tocar la partida (no se apunta ni da EXP, llaves o canciones: solo se ve la respuesta).
+	 * y sin tocar la partida (no se apunta ni da EXP, llaves o canciones: solo se ve la respuesta). Con -mute, la partida es una
+	 * copia (TestSave) y lo hace todo, como entrar en su cancion. Con `-` abre la hoja.
 	 */
 	public static var dryRun:Bool = false;
 	public static var autoCode:String = null;
@@ -819,6 +850,11 @@ class CodesState extends MusicBeatState
 		FlxG.sound.play(Paths.sound('gorefield_codes/enter'));
 		if (paperOpen) setPaper(false);
 
+		if (entry.note && !notes().contains(entry.code))
+		{
+			showMessage(NO_NOTE);
+			return;
+		}
 		var list:Array<String> = FlxG.save.data.gottenCodes;
 		if (list == null) list = FlxG.save.data.gottenCodes = [];
 		var firstTime:Bool = !list.contains(entry.code);

@@ -63,6 +63,7 @@ class ControlsSubState extends MusicBeatSubstate
 		[true, 'Back', 'ow_back', 'Map Back'],
 		[true, 'Explore', 'ow_explore', 'Map Explore'],
 		[true, 'Inventory', 'ow_inventory', 'Map Inventory'],
+		[true, 'Level List', 'ow_levels', 'Map Level List'],
 		[false],
 		[false, 'VOLUME'],
 		[false, 'Mute', 'volume_mute', 'Volume Mute'],

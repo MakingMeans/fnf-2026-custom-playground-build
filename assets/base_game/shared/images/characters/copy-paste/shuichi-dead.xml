@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="shuichi-dead.png">
+	<SubTexture name="lol0001" x="0" y="0" width="1777" height="1822" frameX="-177" frameY="-139" frameWidth="2048" frameHeight="2048"/>
+</TextureAtlas>

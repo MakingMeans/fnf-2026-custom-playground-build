@@ -1,17 +1,59 @@
 # Objetos del inventario
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 19/12/2026
-> Diseño aprobado: `docs/PLAN_W1.md` (maquetas 12 a 15, locales)
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
+> Diseño aprobado: `docs/PLAN_W1.md` (maquetas 12 a 15, locales); los doce genéricos, `docs/PLAN_SIGUIENTE.md` (lista del usuario, 20/12/2026);
+> los catorce de Super Mario World, maqueta 05e (`.claude/maquetas-plan-siguiente/`, local), aprobada el 20/12/2026
 
 Objetos de un solo uso al estilo de Undertale: caben ocho, se usan **antes** de una canción y duran hasta que se gana una. Puede haber **tres en uso a la
 vez**, también iguales; las cartas van aparte (`cards.md`). Solo valen en las canciones que se abren desde el mapa: ni en Freeplay ni en el danmaku.
 
 | Objeto | Qué hace | De dónde sale | Se vende por |
 |---|---|---|---|
-| **1-Up** (`one_up`) | Al ir a perder, sigue con media vida y 2 s sin poder perderla. Una vez | Tienda de Gaster, 450 EXP | 75 |
+| **1-Up** (`one_up`; el hongo de SMW en verde, desde el 20/12/2026) | Al ir a perder, sigue con media vida y 2 s sin poder perderla. Una vez | Tienda de Gaster, 450 EXP | 75 |
 | **Sunky's Cereal** (`sunky_cereal`) | Cura el 2 % de la vida cada segundo | Todas las estrellas de Chocolate Milk (W1). Único | 540 |
 | **Tarnished Oil** (`tarnished_oil`) | Cada nota cura un 35 % más | Todas las estrellas de Red Terror (W1). Único | 390 |
 
+Los dibujos (`tools/build_items.py`, 20/12/2026): al estilo de Super Mario World (maqueta 05d), 16x16 con la paleta de SMW; las monedas, la Star Shard,
+las alas del Skip Ticket y el 1-Up salen de las hojas de SMW (`art/overworld_source/sprites/smw_objects/`).
+
+**Genéricos** (20/12/2026, lista del usuario): los vende Gaster y no son únicos.
+
+| Objeto | Qué hace | Precio | Se vende por |
+|---|---|---|---|
+| **Green Tea** / **Hot Tea** | Cada nota cura un 10 % / 25 % más (se multiplica con el aceite y entre ellos) | 300 / 600 | 50 / 100 |
+| **Plaster** / **Iron Plate** | Lo que quita un fallo baja un 10 % / 25 % | 300 / 600 | 50 / 100 |
+| **Lucky Penny** / **Gold Coin** | Un 10 % / 25 % más de EXP al ganar | 250 / 500 | 41 / 83 |
+| **Pocket Watch** | En los últimos 20 s de la canción suena un tic cada segundo, bajito (`danmaku/timeout` al 40 %) | 100 | 16 |
+| **Eraser** | Los 10 primeros fallos no quitan vida, puntos ni combo (sí cuentan como fallos). Vale también para pulsar sin nota; no para el daño propio de un escenario | 400 | 66 |
+| **Energy Drink** | Empieza la canción con la vida llena (donde la vida es propia, no hace nada) | 350 | 58 |
+| **Two-Faced Coin** | Al ganar, cara: el doble de EXP (suena el `extend`); cruz: nada de EXP (suena `overworld/wrong`) | 300 | 50 |
+| **Skip Ticket** | Se usa **en el mapa**, parado en un nivel cerrado del todo: se abre el camino de delante como si se hubiera superado, y el nivel sigue sin superar (`#skip`). No vale en castillos ni interruptores | 1500 | 250 |
+
+La **Star Shard** (2000 EXP) también se compra a Gaster pero no va al inventario: da 1 de star power (`OverworldData.addStarShard`).
+
+**De Super Mario World** (20/12/2026, maqueta 05e; los P-Switch, con la opción B y la EXP que pidió el usuario): los vende Gaster y no son únicos. Su
+dibujo es el sprite de SMW tal cual (`art/overworld_source/sprites/smw_objects/`).
+
+| Objeto | Qué hace | Precio | Se vende por |
+|---|---|---|---|
+| **Super Mushroom** | Escudo: el primer 25 % de la barra que se perdería lo pierde él (fallos, drenajes, ataques). Se ve en gris encima del trozo de barra que protege; al romperse suena `danmaku/damage` | 400 | 66 |
+| **Fire Flower** | Los SICK! curan el doble (dos flores, el cuádruple) | 350 | 58 |
+| **Cape Feather** | Soltar antes una nota larga con la cabeza tocada no es fallo y el resto de la nota cura igual | 300 | 50 |
+| **Starman** | Al bajar al 15 % de vida o menos, 8 s sin perder vida; el icono de BF cambia de color y el objeto parpadea. Una vez por canción (cada uno) | 500 | 83 |
+| **P-Switch** | Tras el primer fallo de la canción, durante 10 s cada nota tocada da 3 EXP | 250 | 41 |
+| **Note Block** | Los fallos no rompen el combo (siguen contando como fallos y en la precisión) | 250 | 41 |
+| **Yoshi Egg** | No se gasta al ganar: cuenta las canciones ganadas con él en uso y a la tercera se abre; en su hueco queda un 1-Up (sin usar) y el mapa lo dice | 300 | 50 |
+| **? Block** | Se abre en el inventario (sin ponerlo en uso, aunque haya tres): en su hueco queda un genérico al azar de los once (no la Star Shard) | 200 | 33 |
+| **Red Berry** | Cada 10 notas seguidas curan un 3 % | 120 | 20 |
+| **Pink Berry** | Al ganar, 1 EXP por cada 20 notas del mejor combo | 120 | 20 |
+| **Green Berry** | Al ganar, 20 EXP | 150 | 25 |
+| **Skull** | Los fallos quitan el doble y la EXP de la canción se dobla | 300 | 50 |
+| **Gray P-Switch** | Al ganar, 5 EXP por cada SICK! de los últimos 30 s | 500 | 83 |
+| **P-Balloon** | Se usa **en el mapa**: se abre la lista de niveles (`level-list.md`) para elegir un nodo abierto de cualquier mundo ya visitado; BF sale volando (como por una estrella) y baja en él, sin entrar. Se gasta al elegir; volviendo atrás sin elegir, se queda | 300 | 50 |
+
+- La EXP fija (P-Switch, Gray P-Switch, bayas rosa y verde, `Items.bonusXP`) se suma aparte: las monedas, la calavera y la de dos caras no la tocan.
+- Los que curan o protegen la barra (Super Mushroom, Starman, Fire Flower, Red Berry) no hacen nada en las canciones con vida propia (`itemHealRate` = 0).
+- La **llave** de Bad Day (`stages/SuperBad`) es la de SMW (`images/items/key.png`) y la **nota** con un código, el bloque de mensaje de SMW.
 Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se gaste, se tire, se venda o se reinicie el mundo.
 
 ## Archivos
@@ -20,7 +62,8 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 |---|---|
 | `source/backend/Items.hx` | La lista (`ALL`), el inventario (`bag`, `give`, `use`, `remove`), el objeto de cada nodo y los de la canción (`startSong`, `spendLife`, `songWon`) |
 | `source/backend/ItemLife.hx` | Los que curan en las canciones con vida propia contada en enteros |
-| `source/states/PlayState.hx` | `updateItems` (cereal), `healthGain` (aceite) e `itemSavesLife` (1-Up) |
+| `source/states/PlayState.hx` | `updateItems` (cereal, reloj, Starman, P-Switch y la barra del Super Mushroom), `healthGain`/`healthLoss` (aceite, tés, tirita, placa y calavera), la goma y el Note Block en `noteMissCommon`, la pluma en `noteMiss`, la bebida en `startCountdown`, `itemSavesLife` (1-Up), `itemsHealth` (Super Mushroom y Starman, desde `set_health`), `itemsNoteHit` (bayas y P-Switch) y `flowerHeal` |
+| `source/states/OverworldState.hx` | La EXP con las monedas (`Items.expMultiplier`) y la fija (`Items.bonusXP`), el Skip Ticket (`skipProblem`, `useSkipTicket`), el P-Balloon (`chooseBalloonTarget`, `useBalloon`) y el aviso del Yoshi Egg (`checkNodeItem`) |
 | `source/substates/InventorySubState.hx` | Inventario: páginas ITEMS y CARDS, usar y tirar |
 | `source/substates/ItemGetSubState.hx` | El cuadro que sale en el mapa al conseguir uno |
 | `source/objects/CardHud.hx` | En la canción, los que están en uso, abajo a la izquierda junto a las cartas |
@@ -28,10 +71,10 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 
 ## Datos
 
-- Partida: `items` (`[{id, on}]`, `on` = en uso) e `itemsGiven` (`"mundo::nodo"` que ya dieron el suyo).
+- Partida: `items` (`[{id, on}]`, `on` = en uso; el Yoshi Egg lleva `wins`) e `itemsGiven` (`"mundo::nodo"` que ya dieron el suyo).
 - Nodo: campo `item`. Lo da con **todas** sus estrellas (`overworld-data.md`).
 
-**Un objeto nuevo**: su ficha en `Items.ALL`, su dibujo de 16x15 en `tools/build_items.py` y lo que haga en `PlayState`. Si lo vende Gaster, en `STOCK` de
+**Un objeto nuevo**: su ficha en `Items.ALL`, su dibujo de 16x16 en `tools/build_items.py` y lo que haga en `PlayState`. Si lo vende Gaster, en `STOCK` de
 `tools/ports/gaster_shop.py`.
 
 ## Comportamiento
@@ -68,10 +111,13 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 ## Cómo se prueba
 
 - `-items one_up,sunky_cereal+on` (la partida de la prueba empieza con ellos; `+on`, en uso), `-overworld world1 -shot -inventory 0`.
-- En una canción: `-item one_up,tarnished_oil` (como si estuvieran en uso; no toca la partida).
+- En una canción: `-item one_up,tarnished_oil` (como si estuvieran en uso; no toca la partida). Con `-test -lifelog`, la vida, los fallos y el combo de
+  cada segundo y la EXP fija; `-missevery <n>` hace que el bot falle una de cada n notas y `-letgo`, que suelte las largas a la mitad.
 
 ## Historial
 
 | Fecha | Cambio |
 |---|---|
+| 20/12/2026 | Catorce objetos de Super Mario World (maqueta 05e) y la llave y la nota con los sprites de SMW |
+| 20/12/2026 | Doce objetos genéricos (once en el inventario y la Star Shard), en la tienda de Gaster. HELP, tercera página del inventario |
 | 19/12/2026 | Hecho: tres objetos, inventario con dos páginas, objetos en canciones con vida propia |

@@ -23,6 +23,9 @@ class CardHud extends FlxSpriteGroup
 	var items:Array<{id:String, spr:FlxSprite, spent:Bool}> = [];
 	var used:FlxSprite = null;
 	var useTime:Float = 0;
+	/** El que parpadea mientras dura su efecto (Starman, P-Switch) y lo que le queda. */
+	var flicker:FlxSprite = null;
+	var flickerTime:Float = 0;
 
 	public function new()
 	{
@@ -64,6 +67,25 @@ class CardHud extends FlxSpriteGroup
 		jump(item.spr);
 	}
 
+	/** Un objeto que actua sin gastarse (la baya roja cura): salta a la vista. */
+	public function pingItem(id:String)
+	{
+		var item = Lambda.find(items, entry -> entry.id == id);
+		if (item != null) jump(item.spr);
+	}
+
+	/** Un objeto que dura unos segundos (Starman, P-Switch): se gasta, se queda a la vista y parpadea mientras dura. */
+	public function flickerItem(id:String, seconds:Float)
+	{
+		var item = Lambda.find(items, entry -> entry.id == id && !entry.spent);
+		if (item == null) return;
+		useItem(id);
+		if (flicker != null) flicker.visible = true;
+		flicker = item.spr;
+		flickerTime = seconds;
+		time = Math.max(time, seconds);
+	}
+
 	/** La carta hace su efecto: salta a la vista. `spent` = se gasta en esta cancion (se queda en gris). */
 	public function use(id:String, ?spent:Bool = false)
 	{
@@ -88,6 +110,12 @@ class CardHud extends FlxSpriteGroup
 		time -= elapsed;
 		slide = FlxMath.bound(slide + (time > 0 ? elapsed : -elapsed) / 0.3, 0, 1);
 		useTime += elapsed;
+		if (flicker != null)
+		{
+			flickerTime -= elapsed;
+			flicker.visible = flickerTime <= 0 || Std.int(flickerTime * 8) % 2 == 0;
+			if (flickerTime <= 0) flicker = null;
+		}
 		place();
 	}
 

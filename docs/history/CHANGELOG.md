@@ -221,3 +221,30 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 19/12/2026 | | `partida-guardar.bat`, `partida-cargar.bat` y `partida-nueva.bat` (`-newgame`) |
 | 19/12/2026 | | BF aparece en el mapa donde se quedó la última vez que se jugó; `tools/world_graph.py` cuenta las salidas secretas como un paso aparte; `SongTester -lifelog` |
 | 19/12/2026 | | Documentación: specs nuevas `items.md` y `pre-song-menu.md`, `docs/DECISIONES_W1.md` (lo que decidió Claude trabajando solo) |
+| 19/12/2026 | `e7ae1b0` | Commit del W1 nuevo |
+| 19/12/2026 | | **Correcciones del W1**: las estrellas del título se apagan con el mapa al entrar en una canción; vidas y bombas del danmaku en estrellas; pañuelo de Reimu del color del traje; sonidos que se perdían al llegar a Daiyousei (el de las letras gastaba todos los canales); de EXTRAS a elegir jugable, con los elementos moviéndose y sin fundido, y los sonidos del menú principal |
+| 19/12/2026 | | **Rótulo por defecto nuevo** (`SongCard`, `jukebox`): la barra con la nota musical de FNF 2024 Copy-Paste, con «mod - canción» |
+| 19/12/2026 | | **Red Terror** (`RedTerrorStage`): cámara que se asoma y se inclina, tramos a oscuras con la música, Doll quita vida al cantar y flechas que se mueven y cambian de lado |
+| 19/12/2026 | | **Let There Be Light**: flechas a la izquierda que van al centro dando una vuelta, 39 rayos que se esquivan con ESPACIO (`RayAttacks`) y su misión `dodge`; con las dos estrellas, una nota con un código |
+| 19/12/2026 | | **Códigos con nota**: `note` en el nodo y en `codes.json`, `codeNotes` en la partida; PIPIPI CRIES abre y carga PoPiPo. Fuera los 32 códigos de antes y la semana `fp_codes` |
+| 19/12/2026 | | **Su Vecindad, Blackened, Power Hour y Daisuki** (FNF 2024 Copy-Paste; `copy_paste_songs.py`, `CopyPasteStage` y sus cuatro escenarios), sin los errores de script de Blackened; grupo propio en Freeplay. 159 canciones |
+| 19/12/2026 | | BF al derecho en las cinco de Sarvente; las dos de Sunky, con las flechas en su sitio de la pantalla 4:3 también con la carta morada, la pausa dentro de ella y, en Chocolate Milk, la GF del banco |
+| 19/12/2026 | | Portadas de Poems n' Thorns, Ursed, Bad Day, High School Conflict y Red Terror, con el rival centrado (`freeplay_stage_covers.py`, `RIVALS`) |
+| 20/12/2026 | | Las notas largas de las pieles con cuerpo y cola de distinto ancho, centradas (`Note.hx`): Murder Drones, Ourple Guy y Pibby |
+| 20/12/2026 | | Propuestas, sin programar: cartas rehechas y flechas de bloque (`PROPUESTA_CARTAS.md`) y los catorce danmakus (`PLAN_DANMAKUS.md`) |
+| 20/12/2026 | | **El plan siguiente** (`PLAN_SIGUIENTE.md`, aprobado con sus correcciones a las maquetas): |
+| 20/12/2026 | | **Cartas reformadas** (diseño del usuario): cada una anula una mecánica y cobra algo (`cards.md`); dibujos nuevos de la amarilla, la roja, la azul y la café; fuera el susurro de Gaster y la EXP de la naranja |
+| 20/12/2026 | | **Bloques «!»** (`Note` `<Color> Block`, `song_blocks.json`, `tools/song_blocks.py`): 4 amarillos en Ursed, 2 morados en Red Terror y 3 cafés en Let There Be Light, con su indicador abajo a la izquierda |
+| 20/12/2026 | | **Star power**: 1 por estrella, los interruptores dan una; `needStars` en los nodos (editor: «Star power»), Star Shard en la tienda y lo que Gaster vende cerrado hasta tenerlo |
+| 20/12/2026 | | **Doce objetos genéricos** en la tienda de Gaster (tés, tirita, placa, monedas, reloj, goma, bebida, moneda de dos caras, Skip Ticket y Star Shard), y Gaster pregunta antes de vender |
+| 20/12/2026 | | **Lista de niveles** del mundo (tecla L; `level-list.md`), con los iconos de la barra de vida (Miku de Project Funkin' en las que no tienen) |
+| 20/12/2026 | | **Tutoriales**: cuatro (mapa; canciones y estrellas; cartas y bloques; objetos), cada uno cuando toca, y página HELP en el inventario para leerlos otra vez |
+| 20/12/2026 | | **Logros**: 12 nuevos (exploración, W1 y su danmaku, muertes), Perfectionist al 95 %, Disaster al 30 %, fuera Toaster Gamer; dibujos en pixel art (la versión 2 que eligió, `achievement-art.md`) |
+| 20/12/2026 | | Los bloques «!» solo en los niveles del mapa (no en el Freeplay). Carta naranja con el corazón partido sombreado. El 1-Up, con el hongo de Super Mario World, y todos los objetos redibujados al estilo de SMW (maqueta 05d). Las dos hojas de SMW que dio el usuario, guardadas y recortadas (`tools/cut_smw_objects.py`) |
+| 20/12/2026 | | **Objetos de Super Mario World** (maqueta 05e): catorce más en la tienda de Gaster (Super Mushroom, Fire Flower, Cape Feather, Starman, los dos P-Switch, Note Block, Yoshi Egg, ? Block, tres bayas, Skull y P-Balloon). La llave de Bad Day y la nota con código, con sprites de SMW. `-missevery` y `-letgo` para probarlos |
+| 20/12/2026 | | **Combo al lado de las flechas** en las 43 de vídeo del Vocaloid Pack (el lado más libre de cada vídeo, `tools/vocaloid_combo_side.py`) y en Let There Be Light |
+| 20/12/2026 | | **Portadas**: 40 con el rival del chart (`AUTO`) y las 17 de vídeo del Vocaloid Pack con un fotograma centrado en la cara (`VIDEO`) |
+| 20/12/2026 | | Let There Be Light: el rayo quita el 35 % y su estrella pide 5 golpes o menos. BF anda un 15 % más rápido. Los secretos se abren sin sonido ni texto. La llave de Bad Day sale aunque ya se tenga. Icono del ejecutable nuevo (夜). Dificultades: Red Terror y Ursed 4, Let There Be Light 6 |
+| 20/12/2026 | | **P-Balloon**: en el mapa abre la lista de niveles para elegir adonde volar (cualquier nivel abierto de los mundos visitados); solo lleva al nodo. Se gasta al elegir |
+| 20/12/2026 | | **Pausa al estilo de Touhou 11** (`specs/pause-menu.md`): la de siempre de Psych, con sus opciones, el óvalo y las frases de la de Touhou 11 en inglés, en alta, «Really?» antes de reintentar o salir y sus sonidos |
+| 20/12/2026 | | **Portadas de retrato**: las 51 de captura rehechas como Poems n' Thorns (el escenario limpio, poco desenfocado, y el rival grande cortado por abajo) |

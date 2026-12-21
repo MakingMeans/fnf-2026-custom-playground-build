@@ -2,57 +2,75 @@ package backend;
 
 /**
  * Las cartas del inventario en los escenarios con una vida propia contada en enteros (16/12/2026): los anillos de Prey,
- * las estrellas de Hakurei II y los corazones de SteamUnlocked. Cada escenario crea uno al empezar y pasa por aqui lo que
- * gana y lo que pierde (docs/specs/cards.md, "Vidas propias"):
- *  - `gain(n)`: carta verde, +5 % de lo ganado. Se acumula: de cada 20 ganadas, una mas.
- *  - `lose(n)`: carta roja, -5 % de lo perdido. Se acumula igual: de cada 20 perdidas, una no se pierde (y de un golpe
- *    que quita 40, se quedan 2).
- *  - `poison(n)`: dano de lo que en esa cancion hace de veneno (lo que hay que no tocar): con la carta azul, 0.
- *  - `savesLife()`: lo que va a pasar le deja sin vidas: con la carta cafe, la primera vez de la cancion no pasa nada
- *    (true = no quitar nada; ya ha sonado y se ha visto en el HUD de las cartas).
- * Cada vez que una carta actua sale en CardHud. Una vida que sea `play.health` (0 a 2) no necesita esto: la verde y la
- * roja ya van en `play.healthGain`/`healthLoss`, la azul en `play.drainHealth` y la cafe en `play.cardSavesLife`.
+ * las estrellas de Hakurei II, los corazones de SteamUnlocked y de Ursed. Cada escenario crea uno al empezar y pasa por aqui
+ * lo que gana y lo que pierde (docs/specs/cards.md, "Vidas propias"). Con las cartas reformadas (20/12/2026):
+ *  - `gain(n)`: carta verde, la mitad de lo ganado. Se acumula: de cada dos ganadas, una.
+ *  - `lose(n)`: carta amarilla, un golpe (quite lo que quite) tiene un 50 % de no costar nada y un 5 % de costar el doble.
+ *    Suena bajito lo que ha tocado.
+ *  - `poison(n)`: dano de lo que en esa cancion hace de veneno (lo que hay que no tocar): con la carta roja, 0 (las cosas
+ *    malas no hacen nada). Por revisar cancion a cancion al repartir los mundos.
+ *  - `savesLife()`: ya no salva nunca (la cafe de antes); se queda por quien lo llama.
+ * Cada vez que una carta actua sale en CardHud. Una vida que sea `play.health` (0 a 2) no necesita esto: la verde va en
+ * `play.healthGain`, la roja y la naranja en PlayState.noteMissCommon y la azul en `play.drainHealth`.
  */
 class CardLife
 {
 	var gained:Float = 0;
-	var spared:Float = 0;
+	var halved:Float = 0;
+	/** La cancion no deja curar (carta naranja: lo que se pierde, la mitad). */
+	public var noHealing:Bool = false;
 
 	public function new() {}
 
-	/** Lo que se gana de verdad al ganar `count` (carta verde). */
+	/** Lo que se gana de verdad al ganar `count` (carta verde: la mitad, acumulando lo que sobra). */
 	public function gain(count:Int):Int
 	{
 		if (count <= 0 || !Cards.on('green')) return count;
-		gained += count * (Cards.HEALTH_GAIN - 1);
-		var extra:Int = Math.floor(gained + 0.0001);
-		gained -= extra;
-		if (extra > 0) used('green');
-		return count + extra;
+		gained += count * Cards.GREEN_HEAL;
+		var kept:Int = Math.floor(gained + 0.0001);
+		gained -= kept;
+		return kept;
 	}
 
-	/** Lo que se pierde de verdad al perder `count` (carta roja). */
+	/** Lo que se pierde de verdad en un golpe que quitaria `count` (carta amarilla: nada o el doble, a veces). */
 	public function lose(count:Int):Int
 	{
-		if (count <= 0 || !Cards.on('red')) return count;
-		spared += count * (1 - Cards.HEALTH_LOSS);
-		var kept:Int = Std.int(Math.min(count, Math.floor(spared + 0.0001)));
-		spared -= kept;
-		if (kept > 0) used('red');
-		return count - kept;
+		if (count > 0 && noHealing && Cards.on('orange'))
+		{
+			halved += count * 0.5; // carta naranja: la mitad, acumulando (de cada dos golpes, uno no cuesta)
+			var paid:Int = Math.floor(halved + 0.0001);
+			halved -= paid;
+			if (paid < count) used('orange');
+			count = paid;
+		}
+		if (count <= 0 || !Cards.on('yellow')) return count;
+		var roll:Float = FlxG.random.float(0, 100);
+		if (roll < Cards.YELLOW_FREE)
+		{
+			used('yellow');
+			FlxG.sound.play(Paths.sound('danmaku/graze'), 0.5);
+			return 0;
+		}
+		if (roll < Cards.YELLOW_FREE + Cards.YELLOW_DOUBLE)
+		{
+			used('yellow');
+			FlxG.sound.play(Paths.sound('danmaku/boss_hit_low'), 0.5);
+			return count * 2;
+		}
+		return count;
 	}
 
-	/** Lo que quita de verdad un "veneno" que quitaria `count` (carta azul: nada). */
+	/** Lo que quita de verdad un "veneno" que quitaria `count` (carta roja: nada). */
 	public function poison(count:Int):Int
 	{
-		if (count <= 0 || !Cards.on('blue')) return count;
-		used('blue');
+		if (count <= 0 || !Cards.on('red')) return count;
+		used('red');
 		return 0;
 	}
 
-	/** Se iba a quedar sin vidas: con la carta cafe, la primera vez no (true = no quitar nada). */
+	/** La carta cafe de antes salvaba de quedarse sin vidas; ya no (20/12/2026). */
 	public function savesLife():Bool
-		return PlayState.instance != null && PlayState.instance.cardSavesLife();
+		return false;
 
 	static function used(id:String)
 	{

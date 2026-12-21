@@ -32,13 +32,28 @@ enum abstract AchievementOp(String)
 class Achievements {
 	public static function init()
 	{
+		// por grupos (20/12/2026): canciones, exploracion, cada mundo (con su danmaku) y muertes. Ver docs/specs/title-and-menu.md
 		createAchievement('friday_night_play',		{name: "Freaky on a Friday Night", description: "Play on a Friday... Night.", hidden: true});
-		createAchievement('ur_bad',					{name: "What a Funkin' Disaster!", description: "Complete a Song with a rating lower than 20%."});
-		createAchievement('ur_good',				{name: "Perfectionist", description: "Complete a Song with a rating of 100%."});
+		createAchievement('ur_bad',					{name: "What a Funkin' Disaster!", description: "Complete a Song with a rating lower than 30%."});
+		createAchievement('ur_good',				{name: "Perfectionist", description: "Complete a Song with a rating of 95% or more."});
 		createAchievement('oversinging', 			{name: "Oversinging Much...?", description: "Sing for 10 seconds without going back to Idle."});
 		createAchievement('hype',					{name: "Hyperactive", description: "Finish a Song without going back to Idle."});
 		createAchievement('two_keys',				{name: "Just the Two of Us", description: "Finish a Song pressing only two keys."});
-		createAchievement('toastie',				{name: "Toaster Gamer", description: "Have you tried to run the game on a toaster?"});
+		// exploracion (los da OverworldState.checkAchievements al entrar al mapa, si la partida ya los cumple)
+		createAchievement('warp_zone',				{name: "Welcome to the Warp Zone", description: "Visit the Warp Zone."});
+		createAchievement('first_switch',			{name: "Click!", description: "Press your first switch."});
+		createAchievement('first_item',				{name: "Open the Box", description: "Use your first item."});
+		createAchievement('first_secret',			{name: "Something's Off...", description: "Find your first secret exit."});
+		// cada mundo: world<N>_castle, _complete, _nohit y _nobomb (los dos ultimos, del danmaku de su castillo)
+		createAchievement('world1_castle',			{name: "Let There Be Victory", description: "Beat the castle of the Meadow of Harmony."});
+		createAchievement('world1_complete',		{name: "Pure Harmony", description: "Get every star and both secret exits\nin the Meadow of Harmony."});
+		createAchievement('world1_nohit',			{name: "Untouched Wings", description: "Beat the castle danmaku of the Meadow\nof Harmony without getting hit."});
+		createAchievement('world1_nobomb',			{name: "No Fireworks", description: "Beat the castle danmaku of the Meadow\nof Harmony without using a bomb."});
+		// muertes en canciones (del mapa y de Freeplay; no las del danmaku): PlayState.countDeath
+		createAchievement('death_1',				{name: "First Blue Balls", description: "Die for the first time."});
+		createAchievement('death_10',				{name: "Getting Used to It", description: "Die 10 times.", maxScore: 10, maxDecimals: 0});
+		createAchievement('death_50',				{name: "Still Standing?", description: "Die 50 times.", maxScore: 50, maxDecimals: 0});
+		createAchievement('death_67',				{name: "Six Seven", description: "Die 67 times.", maxScore: 67, maxDecimals: 0});
 		#if BASE_GAME_FILES
 		createAchievement('debugger',				{name: "Debugger", description: "Beat the \"Test\" Stage from the Chart Editor.", hidden: true});
 		#end

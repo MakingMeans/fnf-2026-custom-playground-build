@@ -7,12 +7,13 @@ Touhou Funkin' en Lunadial, Flowering Night y Night of Nights. Deja:
   assets/base_game/shared/data/night-of-nights-(classic)/    chart (dificil) con sus eventos
   assets/base_game/songs/night-of-nights-(classic)/Inst.ogg  (su Voices.ogg dura 0 segundos: needsVoices false)
   assets/base_game/shared/stages/wiik4.json, images/copy-paste/wiik4/   las diez capas, recortadas sin perdida
-  assets/base_game/shared/images/copy-paste/musicBar.png y assets/fonts/copypaste-comic.ttf   el rotulo del principio
+  assets/base_game/shared/images/copy-paste/musicBar.png, assets/fonts/copypaste-comic.ttf y copypaste-cuphead.ttf (mods/Main)   el
+      rotulo del principio; desde el 19/12, tambien el de todas las canciones sin rotulo propio (objects/SongCard, estilo "jukebox")
   assets/base_game/shared/characters/sakuya-classic, bf-copypaste, bf-copypaste-dead y gf-copypaste (.json)
   assets/base_game/shared/images/characters/copy-paste/      la muerte de BF y GF del mod (BF es el de Project Funkin)
   assets/base_game/shared/characters/touhou-sakuya.json e images/characters/touhou-funkin/touhou-sakuya.*  (write_sakuya,
       que tambien llama touhou_funkin.py: un solo atlas para las dos)
-  assets/base_game/shared/weeks/fp_copy_paste.json
+  assets/base_game/shared/weeks/fp_copy_paste.json           la semana, con las cuatro canciones de copy_paste_songs.py
 Lo que hacen sus scripts (wiik4.lua, aaa.lua, INTRO.lua, combo_counter_v110.lua y los eventos Set Cam Zoom, badapplelol y
 Cinematics), en Wiik4Stage.hx.
 
@@ -130,6 +131,7 @@ def write_stage():
     cn.add_to_list(os.path.join(LISTS, 'data', 'stageList.txt'), STAGE)
     cn.copy_file(mod_path('images', 'musicBar.png'), dst('images', KEY, 'musicBar.png'))
     cn.copy_file(mod_path('fonts', 'sans.ttf'), os.path.join(ROOT, 'assets', 'fonts', 'copypaste-comic.ttf'))
+    cn.copy_file(mod_path('..', 'Main', 'fonts', 'CupheadICFont.ttf'), os.path.join(ROOT, 'assets', 'fonts', 'copypaste-cuphead.ttf'))
 
 
 def write_song():
@@ -142,8 +144,14 @@ def write_song():
                 needsVoices=False, gameOverChar='bf-copypaste-dead')
     cn.write_json(dst('data', SONG, SONG + '-hard.json'), chart)
     cn.convert_audio(mod_path('songs', 'night-of-nights', 'Inst.ogg'), os.path.join(SONGS, SONG, 'Inst.ogg'))
+    write_week()
+
+
+def write_week():
+    from copy_paste_songs import SONGS as MORE
+    songs = [[TITLE, 'touhou-sakuya', [168, 168, 182]]] + [[info['title'], info['icon'], info['color']] for info in MORE.values()]
     cn.write_json(dst('weeks', 'fp_copy_paste.json'), {
-        'songs': [[TITLE, 'touhou-sakuya', [168, 168, 182]]], 'weekCharacters': ['', 'bf', 'gf'], 'weekBackground': 'stage',
+        'songs': songs, 'weekCharacters': ['', 'bf', 'gf'], 'weekBackground': 'stage',
         'storyName': 'KeroKero Underground', 'weekBefore': '', 'weekName': 'FNF 2024 Copy-Paste', 'startUnlocked': True,
         'difficulties': '', 'hideStoryMode': True, 'hideFreeplay': False,
     })

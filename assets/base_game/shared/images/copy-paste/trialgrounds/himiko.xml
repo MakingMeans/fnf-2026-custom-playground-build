@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="himiko.png">
+	<SubTexture name="himiko0000" x="1339" y="0" width="461" height="796" frameX="-4" frameY="-25" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0001" x="1339" y="0" width="461" height="796" frameX="-4" frameY="-25" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0002" x="888" y="0" width="449" height="805" frameX="-16" frameY="-16" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0003" x="888" y="0" width="449" height="805" frameX="-16" frameY="-16" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0004" x="443" y="0" width="443" height="816" frameX="-12" frameY="-5" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0005" x="443" y="0" width="443" height="816" frameX="-12" frameY="-5" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0006" x="0" y="0" width="441" height="817" frameX="-12" frameY="-4" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0007" x="0" y="0" width="441" height="817" frameX="-12" frameY="-4" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0008" x="0" y="0" width="441" height="817" frameX="-12" frameY="-4" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0009" x="0" y="0" width="441" height="817" frameX="-12" frameY="-4" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0010" x="0" y="0" width="441" height="817" frameX="-12" frameY="-4" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0011" x="0" y="0" width="441" height="817" frameX="-12" frameY="-4" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0012" x="0" y="0" width="441" height="817" frameX="-12" frameY="-4" frameWidth="478" frameHeight="821"/>
+	<SubTexture name="himiko0013" x="0" y="0" width="441" height="817" frameX="-12" frameY="-4" frameWidth="478" frameHeight="821"/>
+</TextureAtlas>

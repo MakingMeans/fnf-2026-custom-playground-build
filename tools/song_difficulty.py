@@ -107,23 +107,24 @@ GROUPS = [
     ('vamp', 'VS VAMP', [(s, 'VS VAMP') for s in ('vamp', 'violent', 'vivacious')]),
     ('funky_murder_night', 'Funky Murder Night', [
         (s, 'Funky Murder Night') for s in ('space-girl', 'mortal-dash', 'red-terror')]),
+    ('copy_paste', 'FNF 2024 Copy-Paste', [
+        (s, 'FNF 2024 Copy-Paste') for s in ('night-of-nights-(classic)', 'su-vecindad', 'blackened', 'power-hour', 'daisuki')]
+        # Future Sound y Fantasy Girl 01 son de este mod: pasan aquí desde Extras (20/12/2026, decisión suya)
+        + [('future-sound', MIKU), ('fantasy-girl-01', MIKU)]),
     ('extras', 'Extras', [
         ('akage-reimagined', 'Akage Reimagined'), ('oeea', 'Vs OEEA Cat'), ('ghost-train', 'Ghost Train'),
         ('hakurei-ii', 'Hakurei II'), ('termination', 'QT'), ('atrocity', 'Atrocity Fan Sprites'),
         ('glitcher', 'VS Hex'), ('glitcher-2026-ver', 'VS Hex'),
-        ('future-sound', MIKU), ('fantasy-girl-01', MIKU),
         # las dos del pack Vocaloid sin vídeo, en el concierto de Project Funkin (pasan aquí por decisión suya, 18/12/2026)
         ('laughing-fit', VOC), ('ievan-polkka-bf-mix', VOC),
         ('launch-sequence', 'Evil B01-K1LL3R'),
-        ('night-of-nights-(classic)', 'FNF 2024 Copy-Paste'), ('perfect-math', "Cirno's Funky Rappin'"),
+        ('perfect-math', "Cirno's Funky Rappin'"),
         # sin grupo propio en la lista del usuario: mods de una sola canción
-        ('yararara', 'Teto (YARARARA)'), ('world-of-chaos', 'ClubP Literature'),
-        # la canción del código TEST (semana fp_codes)
-        ('test', 'Code song')]),
+        ('yararara', 'Teto (YARARARA)'), ('world-of-chaos', 'ClubP Literature')]),
 ]
 
-# Canciones de la base o de pruebas que Freeplay no debe enseñar nunca.
-OCULTAS = ['tutorial', 'tutorial1', 'tutorial2', 'tutorial3', 'tutorial4', 'tutorial5']
+# Canciones de la base o de pruebas que Freeplay no debe enseñar nunca (Test, desde que se quitó su código, 19/12/2026).
+OCULTAS = ['test', 'tutorial', 'tutorial1', 'tutorial2', 'tutorial3', 'tutorial4', 'tutorial5']
 
 # Las que no llevan nodo y se abren en Freeplay al superar su gemela. Son tres de las 18 de la propuesta (docs/PROPUESTA_MUNDOS.md,
 # 19/12/2026); las demás se apuntan aquí cuando él la apruebe. El juego aún no lee `unlocksWith`.
@@ -177,7 +178,8 @@ MECANICAS = {
     'vivacious': [('SPACE notes', 0.5)],
     'gospel': [('Health drain', 0.3)],
     'akage-reimagined': [('Health hits', 0.6), ('Health frozen', 0.4)],
-    'let-there-be-light': [('Swapped sides', 0.2), ('Middlescroll phase', 0.2)],
+    'let-there-be-light': [('Dodge with SPACE', 0.8), ('Swapped sides', 0.2), ('Middlescroll phase', 0.2)],
+    'red-terror': [('Health drain', 0.3), ('Moving arrows', 0.3)],
     'silly-billy': [('Health drain', 0.3), ('Mirrored arrows', 0.3)],
     'termination': [('Dodge with SPACE', 1.4), ('Hurt arrows', 0.5), ('Health drain', 0.4)],
     'hakurei-ii': [('Star health', 0.8), ('Danmaku notes', 0.4), ('Bomb with SPACE', 0.3)],
@@ -203,6 +205,9 @@ MECANICAS = {
     'glitcher-(monika-mix)': [('Pixel flips', 0.0)],
     'launch-sequence': [('Middlescroll', 0.0)],
     'night-of-nights-(classic)': [('Health drain', 0.3)],
+    'su-vecindad': [('Health drain', 0.2)],
+    'daisuki': [('Starts almost dead', 0.3), ('Hidden HUD', 0.0)],
+    'power-hour': [('Tilting screen', 0.3)],
     'perfect-math': [("Don't hit the ice", 0.4), ('Tilting HUD', 0.2)],
     'godspeed': [('No healing', 0.8)],
     'mario-sing-and-game-rythm-9': [('Ring health', 0.4)],
@@ -211,6 +216,12 @@ MECANICAS = {
     'sorry-missclick': [('Bouncing arrows', 0.5)],
     'flintstone': [('Mud on screen', 0.5)],
 }
+
+# Las que ha decidido el usuario (W1, 19/12/2026): mandan sobre la cuenta.
+DECIDIDAS = {
+    'lo-fight': 1, 'lo-fight-erect': 3, 'parish': 2, 'poems-n-thorns': 2, 'miku': 1, 'chocolate-milk': 2, 'vanilla-milk': 4,
+    'world-is-mine': 2, 'let-there-be-light': 6, 'ursed': 4, 'bad-day': 5, 'high-school-conflict': 2, 'red-terror': 4,
+}  # el 20/12/2026 subió Let There Be Light (3 → 6), Ursed y Red Terror (3 → 4)
 
 ETIQUETAS = ['Fácil', 'Normal', 'Difícil', 'Muy difícil', 'Extrema']
 
@@ -360,7 +371,7 @@ def calcular():
             m = metrics(notes)
             pen = min(3.0, 1.4 * sum(p for _, p in MECANICAS.get(s, [])))
             p = puntuar(m, dur, pen)
-            res[s] = dict(group=gid, mod=mod, dur=dur, m=m, p=p, diff=int(clip(round(suave(p['bruta'])), 1, 10)),
+            res[s] = dict(group=gid, mod=mod, dur=dur, m=m, p=p, diff=DECIDIDAS.get(s) or int(clip(round(suave(p['bruta'])), 1, 10)),
                           tags=[t for t, _ in MECANICAS.get(s, [])][:3], doc=docs.get(s, ''))
     return res
 

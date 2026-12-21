@@ -1,0 +1,55 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				35,
+				10
+			],
+			"anim": "mami",
+			"fps": 26,
+			"name": "QuicoMami mami",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [
+				35,
+				10
+			],
+			"anim": "idle",
+			"fps": 15,
+			"name": "QuicoMami mami",
+			"indices": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/copy-paste/quico-hit",
+	"position": [
+		-150,
+		290
+	],
+	"healthicon": "cp-quico",
+	"flip_x": false,
+	"healthbar_colors": [
+		233,
+		240,
+		125
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 1,
+	"vocals_file": ""
+}

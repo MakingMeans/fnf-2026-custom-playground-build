@@ -134,6 +134,7 @@ class ClientPrefs {
 		'ow_back'		=> [BACKSPACE, ESCAPE],
 		'ow_explore'	=> [C, TAB],
 		'ow_inventory'	=> [I, E],
+		'ow_levels'		=> [L], // la lista de niveles del mundo (20/12/2026). Sin NONE: NONE cuenta como pulsada si no se pulsa nada
 
 		'volume_mute'	=> [ZERO],
 		'volume_up'		=> [NUMPADPLUS, PLUS],
@@ -181,7 +182,8 @@ class ClientPrefs {
 		'ow_accept'		=> [A, START],
 		'ow_back'		=> [B],
 		'ow_explore'	=> [Y, RIGHT_STICK_CLICK],
-		'ow_inventory'	=> [X, LEFT_STICK_CLICK]
+		'ow_inventory'	=> [X, LEFT_STICK_CLICK],
+		'ow_levels'		=> [LEFT_TRIGGER]
 	];
 	public static var defaultKeys:Map<String, Array<FlxKey>> = null;
 	public static var defaultButtons:Map<String, Array<FlxGamepadInputID>> = null;

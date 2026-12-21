@@ -10,7 +10,6 @@ Escribe (y lo copia a las builds que existan):
   assets/shared/images/danmaku/frame.png            el fondo rojo del bosque de su HUD (menubg) a 640x360, con el hueco
                                                     del campo y su borde de 1 px #333
   assets/shared/images/danmaku/spell_vignette.png   vineta radial de las cartas (0 -> 0,4 de negro)
-  assets/shared/images/danmaku/gems/life.png, bomb.png
   assets/fonts/sburbits.ttf, PressStart2P-Regular.ttf
   assets/shared/images/danmaku/effects/bosscharge, bosshurt, destruction.png    efectos del jefe
   assets/shared/sounds/danmaku/menu_pause, menu_move, menu_select, gameover, boss_charge.ogg   sonidos (menus, carga)
@@ -77,8 +76,6 @@ def main():
     # efectos del jefe (hojas en fila): carga al entrar y al declarar carta, golpe al acabar un ataque, explosion final
     for effect in ('bosscharge', 'bosshurt', 'destruction'):
         save(Image.open(os.path.join(SRC, 'effects', effect + '.png')).convert('RGBA'), 'effects', effect + '.png')
-    for gem, name in (('lifegem', 'life'), ('bombgem', 'bomb')):
-        save(Image.open(os.path.join(SRC, 'ui', gem + '.png')).convert('RGBA'), 'gems', name + '.png')
 
     os.makedirs(FONTS, exist_ok=True)
     for font in ('sburbits.ttf', 'PressStart2P-Regular.ttf'):

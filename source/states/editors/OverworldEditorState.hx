@@ -1609,7 +1609,7 @@ si se abre con una llave, escribela en "Llave"');
 
 		y += 36;
 		label(tab, x, y - 17, 'Estrellas (como se escriben, abajo):');
-		nodeStarsInput = new PsychUIInputText(x, y + 2, 330, '', 10);
+		nodeStarsInput = new PsychUIInputText(x, y + 2, 240, '', 10);
 		nodeStarsInput.onChange = function(old:String, cur:String)
 		{
 			if (selectedNode == null || selectedNode.type != 'level') return;
@@ -1621,6 +1621,21 @@ si se abre con una llave, escribela en "Llave"');
 		};
 		tab.add(nodeStarsInput);
 
+		// star power para abrirlo (20/12/2026): 0, nada
+		label(tab, x + 250, y - 17, 'Star power:');
+		nodeStarPowerStepper = new PsychUINumericStepper(x + 250, y, 1, 0, 0, 999, 0, 40);
+		nodeStarPowerStepper.onValueChange = function()
+		{
+			if (selectedNode == null) return;
+			var value:Int = Std.int(nodeStarPowerStepper.value);
+			if (value > 0) selectedNode.needStars = value;
+			else Reflect.deleteField(selectedNode, 'needStars');
+			unsavedProgress = true;
+			reloadMap(true);
+			if (value > 0) showOutput('"${selectedNode.id}" pide ademas $value de star power (una vez abierto, ya no se cierra)');
+		};
+		tab.add(nodeStarPowerStepper);
+
 		y += 34;
 		tab.add(new PsychUIButton(x, y, 'Probar desde aqui', function() testWorld(true), 130));
 		tab.add(new PsychUIButton(x + 140, y, 'Elegir aspecto (A)', function() openLooksPalette(), 150));
@@ -1630,7 +1645,8 @@ si se abre con una llave, escribela en "Llave"');
 			'Semana: filtra las canciones (vacia, todas).\n'
 			+ 'N superados: se abre con N de este mundo.\n'
 			+ 'Salida secreta: con esos fallos o ese %;\ncon mas estrellas, al tenerlas todas.\n'
-			+ 'Estrellas: remix <cancion>, precision <%>,\nfallos <n>, llave <id>, objeto <id>.', 11));
+			+ 'Estrellas: remix <cancion>, precision <%>,\nfallos <n>, llave <id>, objeto <id>.\n'
+			+ 'Star power: ademas, cerrado hasta tenerlo.', 11));
 	}
 
 	function addDecorTab()
@@ -3333,6 +3349,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 			nodeSecretAccStepper.value = selectedNode.secretMode == 'accuracy' ? selectedNode.secretAccuracy : selectedNode.secretMisses;
 			nodeSecretInput.text = selectedNode.secretUnlocks.join(', ');
 			nodeStarsInput.text = OverworldData.starsText(selectedNode);
+			nodeStarPowerStepper.value = selectedNode.needStars != null ? selectedNode.needStars : 0;
 			nodeXStepper.value = selectedNode.x;
 			nodeYStepper.value = selectedNode.y;
 		}
@@ -5410,6 +5427,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 	var nodePairInput:PsychUIInputText;
 	var nodeGotoButton:PsychUIButton;
 	var nodeNeedStepper:PsychUINumericStepper;
+	var nodeStarPowerStepper:PsychUINumericStepper;
 	var nodeSecretModeDropDown:PsychUIDropDownMenu;
 	var nodeSecretAccStepper:PsychUINumericStepper;
 	var nodeSecretInput:PsychUIInputText;

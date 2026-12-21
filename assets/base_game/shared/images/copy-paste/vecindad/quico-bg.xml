@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="quico-bg.png">
+	<SubTexture name="Quico_Background Idle0000" x="247" y="732" width="255" height="348" frameX="-999" frameY="-408" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0001" x="502" y="367" width="251" height="357" frameX="-999" frameY="-399" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0002" x="250" y="367" width="250" height="362" frameX="-1000" frameY="-394" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0003" x="500" y="0" width="249" height="363" frameX="-1000" frameY="-393" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0004" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0005" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0006" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0007" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0008" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0009" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0010" x="504" y="732" width="240" height="346" frameX="-999" frameY="-410" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0011" x="0" y="732" width="245" height="356" frameX="-1000" frameY="-400" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0012" x="0" y="367" width="248" height="363" frameX="-1000" frameY="-393" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0013" x="250" y="0" width="248" height="364" frameX="-1000" frameY="-392" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0014" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0015" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0016" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0017" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0018" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+	<SubTexture name="Quico_Background Idle0019" x="0" y="0" width="248" height="365" frameX="-1000" frameY="-391" frameWidth="3000" frameHeight="1500"/>
+</TextureAtlas>

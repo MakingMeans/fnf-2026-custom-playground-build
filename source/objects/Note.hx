@@ -47,11 +47,61 @@ class Note extends FlxSprite
 		'Hurt Note',
 		'GF Sing',
 		'No Animation',
-		'Black Note'
+		'Black Note',
+		'Yellow Block',
+		'Green Block',
+		'Red Block',
+		'Blue Block',
+		'Orange Block',
+		'Purple Block',
+		'Brown Block',
+		'Black Block'
 	];
 
 	/** Flecha negra (la carta negra): solo se puede pulsar con ella, y perderla quita un 5% de la vida. */
 	public static inline final BLACK_NOTE:String = 'Black Note';
+
+	/**
+	 * Bloques «!» (20/12/2026, diseno del usuario): el tipo de nota '<Color> Block' (o los de data/song_blocks.json) es un
+	 * bloque del Switch Palace en el carril, sin flecha. Con el interruptor de su color pulsado (su carta en la partida) se
+	 * puede tocar y hace su efecto (PlayState.hitBlock); si no, sale punteado y ni se toca ni cuenta. Dejarlo pasar nunca es
+	 * un fallo. Ver docs/specs/cards.md, "Bloques".
+	 */
+	public static inline final BLOCK_SUFFIX:String = ' Block';
+	public static final BLOCK_COLORS:Array<String> = ['yellow', 'green', 'red', 'blue', 'orange', 'purple', 'brown', 'black'];
+	/** El color del bloque ('' si no lo es). */
+	public var blockColor:String = '';
+
+	public static function blockOf(type:String):String
+	{
+		if (type == null || !StringTools.endsWith(type, BLOCK_SUFFIX)) return '';
+		var color:String = type.substr(0, type.length - BLOCK_SUFFIX.length).toLowerCase();
+		return BLOCK_COLORS.contains(color) ? color : '';
+	}
+
+	/** Le pone la cara de bloque (otra vez si un escenario le ha cambiado la piel a todas las notas). */
+	public function makeBlock()
+	{
+		if (blockColor.length < 1 || isSustainNote) return;
+		var lit:Bool = inEditor || backend.Cards.has(blockColor);
+		frames = Paths.getSparrowAtlas('cards/blocks');
+		animation.destroyAnimations();
+		animation.addByPrefix('block', (lit ? '' : 'empty_') + blockColor, 24, false);
+		animation.play('block');
+		rgbShader.enabled = false;
+		antialiasing = false;
+		scale.set(6.5, 6.5);
+		updateHitbox();
+		offsetX = (swagWidth - width) / 2;
+		copyAngle = false;
+		ignoreNote = true; // dejarlo pasar no es un fallo
+		lowPriority = true;
+		noAnimation = noMissAnimation = true;
+		hitsoundDisabled = true;
+		noteSplashData.disabled = true;
+		if (mustPress && !inEditor) blockHit = !lit;
+		if (!lit) multAlpha = 0.85;
+	}
 
 	public var extraData:Map<String, Dynamic> = new Map<String, Dynamic>();
 
@@ -245,6 +295,9 @@ class Note extends FlxSprite
 					noteSplashData.b = 0xFF463E5C;
 					missHealth = 0.1; // 5% de la barra (que mide 2)
 					if (mustPress && !inEditor) blockHit = !backend.Cards.canHitBlackNotes();
+				case type if (blockOf(type).length > 0):
+					blockColor = blockOf(type);
+					makeBlock();
 			}
 			if (value != null && value.length > 1) NoteTypesConfig.applyNoteTypeData(this, value);
 			if (hitsound != 'hitsound' && hitsoundVolume > 0) Paths.sound(hitsound); //precache new sound for being idiot-proof
@@ -327,7 +380,14 @@ class Note extends FlxSprite
 					prevNote.scale.y *= 1.19;
 					prevNote.scale.y *= (6 / height); //Auto adjust note size
 				}
+				// al crearse se centro con el ancho de la cola: si el cuerpo mide otra cosa, quedaba a un lado de su flecha
+				var endWidth:Float = prevNote.width;
 				prevNote.updateHitbox();
+				if(!PlayState.isPixelStage)
+				{
+					prevNote.offsetX += (endWidth - prevNote.width) / 2;
+					prevNote.x += (endWidth - prevNote.width) / 2;
+				}
 				// prevNote.setGraphicSize();
 			}
 

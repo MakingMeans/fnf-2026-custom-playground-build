@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="th11.png">
+	<SubTexture name="oval0000" x="0" y="0" width="76" height="618"/>
+	<SubTexture name="title0000" x="78" y="0" width="203" height="56"/>
+	<SubTexture name="title_sub0000" x="211" y="342" width="127" height="22"/>
+	<SubTexture name="resume0000" x="405" y="171" width="367" height="43"/>
+	<SubTexture name="resume_sub0000" x="340" y="342" width="166" height="22"/>
+	<SubTexture name="restart0000" x="283" y="0" width="387" height="55"/>
+	<SubTexture name="restart_sub0000" x="818" y="272" width="186" height="27"/>
+	<SubTexture name="difficulty0000" x="672" y="0" width="290" height="55"/>
+	<SubTexture name="difficulty_sub0000" x="193" y="272" width="177" height="28"/>
+	<SubTexture name="options0000" x="729" y="58" width="293" height="54"/>
+	<SubTexture name="options_sub0000" x="78" y="313" width="83" height="27"/>
+	<SubTexture name="exit0000" x="78" y="58" width="356" height="55"/>
+	<SubTexture name="exit_sub0000" x="78" y="342" width="131" height="23"/>
+	<SubTexture name="charting0000" x="78" y="227" width="350" height="43"/>
+	<SubTexture name="charting_sub0000" x="372" y="272" width="219" height="28"/>
+	<SubTexture name="skip0000" x="78" y="115" width="295" height="54"/>
+	<SubTexture name="skip_sub0000" x="163" y="313" width="104" height="27"/>
+	<SubTexture name="end0000" x="375" y="115" width="390" height="54"/>
+	<SubTexture name="end_sub0000" x="269" y="313" width="100" height="27"/>
+	<SubTexture name="practice0000" x="430" y="227" width="327" height="43"/>
+	<SubTexture name="practice_sub0000" x="593" y="272" width="223" height="28"/>
+	<SubTexture name="botplay0000" x="436" y="58" width="291" height="55"/>
+	<SubTexture name="botplay_sub0000" x="371" y="313" width="158" height="27"/>
+	<SubTexture name="back0000" x="759" y="227" width="134" height="43"/>
+	<SubTexture name="back_sub0000" x="508" y="342" width="54" height="22"/>
+	<SubTexture name="confirm0000" x="78" y="171" width="325" height="54"/>
+	<SubTexture name="confirm_sub0000" x="628" y="313" width="77" height="26"/>
+	<SubTexture name="yes0000" x="78" y="272" width="59" height="39"/>
+	<SubTexture name="no0000" x="139" y="272" width="52" height="39"/>
+	<SubTexture name="hard0000" x="895" y="227" width="89" height="43"/>
+	<SubTexture name="hard_sub0000" x="531" y="313" width="95" height="27"/>
+	<SubTexture name="exit_map_sub0000" x="707" y="313" width="188" height="26"/>
+</TextureAtlas>

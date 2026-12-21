@@ -142,7 +142,7 @@ La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 
 ## W1, el primero con canciones (19/12/2026)
 
-Lo eligió el usuario (`docs/PLAN_W1.md`). 16 estrellas y 1.726 EXP la primera vez. El menú previo y las estrellas, en `pre-song-menu.md`; los objetos, en `items.md`.
+Lo eligió el usuario (`docs/PLAN_W1.md`). 17 estrellas y 1.726 EXP la primera vez. El menú previo y las estrellas, en `pre-song-menu.md`; los objetos, en `items.md`.
 
 | Nodo | Canción | Estrellas, además de superarla | Con todas |
 |---|---|---|---|
@@ -153,7 +153,7 @@ Lo eligió el usuario (`docs/PLAN_W1.md`). 16 estrellas y 1.726 EXP la primera v
 | `w1-4` | Miku | — | — |
 | `w1-5` | Chocolate Milk | Superar el remix, Vanilla Milk | Sunky's Cereal |
 | `w1-6` | World Is Mine | — | — |
-| `castillo-final` | Let There Be Light (antes, el danmaku de Daiyousei) | — | — |
+| `castillo-final` | Let There Be Light (antes, el danmaku de Daiyousei) | Esquivar todos los rayos | Una nota con el código PIPIPI CRIES (`codes.md`) |
 | `w1-7` | Ursed | — | — |
 | `w1-8` | Bad Day | Encontrar la llave secreta; más del 80 % de precisión | Camino secreto a `w1-9`, y de ahí a W6 |
 | `w1-9` | High School Conflict | — | — |

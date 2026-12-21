@@ -280,7 +280,14 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"danmaku": "castle1"
+			"danmaku": "castle1",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 5
+				}
+			],
+			"note": "PIPIPI CRIES"
 		},
 		{
 			"id": "w1-7",

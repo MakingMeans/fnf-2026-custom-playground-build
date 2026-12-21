@@ -7,7 +7,9 @@
 #   id@segundos cambia el segundo de la captura de esa cancion (si a los 35 s sale una escena en negro, por ejemplo).
 # Respeta el candado .claude/build.lock (espera a que diga "libre" y lo suelta despues de cada cancion). Siempre -mute
 # (lo pone run_songtest.ps1) y sin tocar la partida del usuario. Solo debug.
-param([string]$Songs = "", [string]$At = "35", [string]$Out = "$env:TEMP\fnf-stage-shots")
+# -NoChars (20/12/2026): dos capturas por cancion, la normal y, 1,5 s despues, sin personajes (el escenario limpio), y en
+# winshots_<id>\dadbox.txt donde estaba el rival en pantalla. Las usan las portadas de retrato (RETRATO en freeplay_stage_covers.py).
+param([string]$Songs = "", [string]$At = "35", [string]$Out = "$env:TEMP\fnf-stage-shots", [switch]$NoChars)
 $repo = Split-Path -Parent $PSScriptRoot
 $lock = Join-Path $repo ".claude\build.lock"
 if ($Songs -eq "") {
@@ -25,8 +27,14 @@ foreach ($entry in $Songs.Split(",")) {
 	if (Test-Path $lock) { while ((Get-Content $lock -Raw).Trim() -notmatch "^libre") { Start-Sleep -Seconds 5 } }
 	Set-Content $lock ("stage-shots " + (Get-Date -Format "HH:mm")) -NoNewline
 	try {
-		& powershell -NoProfile -File (Join-Path $PSScriptRoot "run_songtest.ps1") -Song $song -WinShots $t -Extra "-nohud -quitaftershots" -TimeoutSec 200 -Out $Out |
-			Select-String "pico|TIMEOUT|QUITAFTER" | ForEach-Object { "$song :: " + $_.Line }
+		$shots = $t; $extra = "-nohud -quitaftershots"
+		if ($NoChars) { $shots = "$t," + ([double]$t + 1.5); $extra += " -nochars" }
+		& powershell -NoProfile -File (Join-Path $PSScriptRoot "run_songtest.ps1") -Song $song -WinShots $shots -Extra $extra -TimeoutSec 200 -Out $Out |
+			Select-String "pico|TIMEOUT|QUITAFTER|DADBOX" | ForEach-Object { "$song :: " + $_.Line }
+		if ($NoChars) {
+			$box = Select-String -Path (Join-Path $repo "export\debug\windows\bin\song_test.txt") -Pattern "DADBOX" -ErrorAction SilentlyContinue | Select-Object -First 1
+			if ($box) { Set-Content (Join-Path $Out "winshots_$song\dadbox.txt") $box.Line -NoNewline }
+		}
 	} finally { Set-Content $lock "libre" -NoNewline }
 	Start-Sleep -Seconds 8  # hueco para que otra linea de trabajo coja el candado
 }

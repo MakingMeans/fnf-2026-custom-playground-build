@@ -14,13 +14,16 @@ pendientes. Leer solo lo que pida la tarea.
 | Cambiar qué abre un camino o unir dos mundos; saber cómo funciona el grafo | `specs/world-graph.md` |
 | Crear o cambiar un mundo concreto | `specs/worlds.md` (+ `OVERWORLD.md`, sección de ese mundo) |
 | La tienda de Gaster, llaves o EXP | `specs/gaster-shop.md` |
-| Las cartas, el inventario, los interruptores o el tutorial del mapa | `specs/cards.md` |
-| El danmaku de los castillos o Extras | `specs/danmaku.md` |
+| Las cartas, sus bloques «!», el inventario, los interruptores o los tutoriales del mapa | `specs/cards.md` (la propuesta del usuario, en `PROPUESTA_CARTAS.md`) |
+| La lista de niveles del mundo (tecla L en el mapa) | `specs/level-list.md` |
+| El danmaku de los castillos o Extras | `specs/danmaku.md`; los trece que faltan, en `PLAN_DANMAKUS.md` |
 | Los objetos de un solo uso del inventario | `specs/items.md` |
 | El menú previo a una canción, las estrellas de los niveles o cuánta EXP da cada una | `specs/pre-song-menu.md` |
 | La pantalla de códigos | `specs/codes.md` |
 | La intro, la portada, el menú principal o los logros | `specs/title-and-menu.md` |
+| El dibujo de un logro nuevo (pixel art, colores, chapa del mundo) | `specs/achievement-art.md` |
 | Flujo entre pantallas, opciones, música y bucles | `specs/menus-and-flow.md` |
+| El menú de pausa de siempre (al estilo de Touhou 11) | `specs/pause-menu.md` |
 | El Freeplay (carrusel de mods, tabla de canciones, portadas, buscador) | `specs/freeplay.md` |
 | Saber qué canciones hay hechas, sus secretos y en qué nodo están | `CANCIONES.md` |
 | Ver la propuesta de qué canción va en qué mundo y nodo, la dificultad 1-10 y el balance de las cartas | `PROPUESTA_MUNDOS.md` (datos: `tools/song_difficulty.py`, `assets/shared/data/freeplay.json`) |
@@ -46,6 +49,7 @@ docs/
     gaster-shop.md     cards.md            danmaku.md            codes.md
     items.md           pre-song-menu.md    freeplay.md
     title-and-menu.md  menus-and-flow.md   songs.md              engine-changes.md
+    achievement-art.md
   guides/
     testing.md         arranques de depuración, scripts de prueba, reglas de las pruebas
     tools.md           scripts de tools/ (generadores de mapas, ports, música)
@@ -57,6 +61,9 @@ docs/
   CANCIONES.md         lista de canciones hechas: secretos y mundo y nodo de cada una
   SONG_PORTS.md        detalle de cada canción portada
   MODS_ORIGEN.md       mods de origen: carpeta, motor, canciones y código publicado de cada uno
+  PLAN_DANMAKUS.md     plan de los catorce danmakus (hecho solo el 1)
+  PLAN_SIGUIENTE.md    lo que pidió el 20/12 para el siguiente plan, anotado sin programar
+  PROPUESTA_CARTAS.md  las cartas reformadas y las flechas de bloque (diseño suyo), sin programar
   PLAN_CUARTA_TANDA.md orden de la cuarta tanda (102), por fases, con dificultad y memoria
   VIDEOS_VOCALOID_HQ.md lista de los 43 vídeos originales del pack Vocaloid para buscarlos en mejor calidad
   CREDITS.md           créditos de canciones, mods, arte, fuentes y música

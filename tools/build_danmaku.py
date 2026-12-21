@@ -303,7 +303,7 @@ def build_effects():
 
 
 def portrait(who, outfit, face):
-    """El retrato de ToD con el color del traje: en Reimu cambian los rojos de los lazos (no los ojos) y en Marisa la ropa."""
+    """El retrato de ToD con el color del traje: en Reimu cambian los rojos de los lazos y del panuelo (no los ojos) y en Marisa la ropa."""
     img = sprite('portraits/%s/%s_%s' % (who, who, face))
     if outfit == 'default':
         return img
@@ -314,7 +314,12 @@ def portrait(who, outfit, face):
             if not a:
                 continue
             h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-            if who == 'reimu' and s > .75 and v > .25 and (h > .9 or h < .03) and not (18 < x < 46 and 26 < y < 42):
+            red = s > .75 and v > .25 and (h > .9 or h < .03) and not (18 < x < 46 and 26 < y < 42)
+            # el panuelo del pecho (las dos ultimas filas): en la cara "neutral" ToD lo pinta de un rojo mas apagado
+            scarf = y > 62 and s > .55 and v > .25 and (h > .9 or h < .06)
+            if who == 'reimu' and (red or scarf):
+                if scarf:
+                    v = .784  # el rojo de las otras tres caras
                 new = {'blue': (.61, .85, min(1, v * 1.15)), 'green': (.30, .8, v * .85)}[outfit]
             elif who == 'marisa' and s < .2 and .2 < v < .5:
                 new = {'green': (.33, .62, v * .95), 'purple': (.81, .62, v * 1.1)}[outfit]
@@ -322,6 +327,34 @@ def portrait(who, outfit, face):
                 continue
             px[x, y] = (*(int(c * 255) for c in colorsys.hsv_to_rgb(*new)), a)
     return img
+
+
+# vidas y bombas del panel: estrellas, como en los Touhou (peticion del usuario, 19/12). Contorno, luz, color y sombra
+GEM_STAR = '''......#......
+.....#L#.....
+.....#L#.....
+....#LFF#....
+#####LFF#####
+#LLLLFFFFFSS#
+.#LLFFFFFSS#.
+..#LFFFFSS#..
+...#FFFFS#...
+..#LFFFFFS#..
+..#FFFSFFS#..
+.#FFS###SSS#.
+.####...####.'''
+GEMS = {'life': ((255, 224, 255), (255, 112, 200), (176, 48, 144)), 'bomb': ((228, 255, 208), (112, 232, 80), (40, 152, 48))}
+
+
+def build_gems():
+    for name, (light, fill, shade) in GEMS.items():
+        colors = {'#': (0, 0, 0), 'L': light, 'F': fill, 'S': shade}
+        img, _ = canvas(13, 13)
+        for y, row in enumerate(GEM_STAR.split('\n')):
+            for x, char in enumerate(row):
+                if char in colors:
+                    img.putpixel((x, y), colors[char] + (255,))
+        save(img, 'gems', name + '.png')
 
 
 def build_portraits():
@@ -336,8 +369,11 @@ def build_portraits():
 def build_sounds():
     for src, dst in SOUNDS.items():
         path = os.path.join(SHARED, 'sounds', 'danmaku', dst + '.ogg')
-        # el vorbis nativo de este ffmpeg solo hace estereo
-        subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', tod('sfx/' + src + '.wav', 'assets/audio'), '-ac', '2', '-c:a', 'vorbis',
+        # el vorbis nativo de este ffmpeg solo hace estereo. Con silencio hasta 0,15 s: un sonido de 20 ms (ui/letter) se quedaba en
+        # cero muestras al comprimirlo, el motor no lo daba nunca por acabado y cada letra del dialogo gastaba uno de sus 32 canales:
+        # al empezar la pelea ya no sonaba nada mas (19/12)
+        subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', tod('sfx/' + src + '.wav', 'assets/audio'), '-af', 'apad=whole_dur=0.15',
+                        '-ac', '2', '-c:a', 'vorbis',
                         '-strict', '-2', '-b:a', '96k', path], check=True)
         written.append(path)
 
@@ -356,6 +392,7 @@ def main():
     print('atlas: %d fotogramas, %dx%d' % (len(frames), *sheet.size))
     build_levels()
     build_effects()
+    build_gems()
     build_portraits()
     build_sounds()
     for build in BUILDS:

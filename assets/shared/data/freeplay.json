@@ -1,5 +1,6 @@
 {
  "hidden": [
+  "test",
   "tutorial",
   "tutorial1",
   "tutorial2",
@@ -249,6 +250,19 @@
    ]
   },
   {
+   "id": "copy_paste",
+   "name": "FNF 2024 Copy-Paste",
+   "songs": [
+    "night-of-nights-(classic)",
+    "su-vecindad",
+    "blackened",
+    "power-hour",
+    "daisuki",
+    "future-sound",
+    "fantasy-girl-01"
+   ]
+  },
+  {
    "id": "extras",
    "name": "Extras",
    "songs": [
@@ -260,16 +274,12 @@
     "atrocity",
     "glitcher",
     "glitcher-2026-ver",
-    "future-sound",
-    "fantasy-girl-01",
     "laughing-fit",
     "ievan-polkka-bf-mix",
     "launch-sequence",
-    "night-of-nights-(classic)",
     "perfect-math",
     "yararara",
-    "world-of-chaos",
-    "test"
+    "world-of-chaos"
    ]
   }
  ],
@@ -1127,7 +1137,7 @@
   },
   "ursed": {
    "mod": "Hit Single",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 166,
    "mechanics": [
     "Heart health"
@@ -1135,9 +1145,10 @@
   },
   "let-there-be-light": {
    "mod": "Hit Single",
-   "difficulty": 3,
+   "difficulty": 6,
    "length": 307,
    "mechanics": [
+    "Dodge with SPACE",
     "Swapped sides",
     "Middlescroll phase"
    ]
@@ -1252,8 +1263,62 @@
   },
   "red-terror": {
    "mod": "Funky Murder Night",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 262,
+   "mechanics": [
+    "Health drain",
+    "Moving arrows"
+   ]
+  },
+  "night-of-nights-(classic)": {
+   "mod": "FNF 2024 Copy-Paste",
+   "difficulty": 5,
+   "length": 191,
+   "mechanics": [
+    "Health drain"
+   ]
+  },
+  "su-vecindad": {
+   "mod": "FNF 2024 Copy-Paste",
+   "difficulty": 6,
+   "length": 168,
+   "mechanics": [
+    "Health drain"
+   ]
+  },
+  "blackened": {
+   "mod": "FNF 2024 Copy-Paste",
+   "difficulty": 8,
+   "length": 273,
+   "mechanics": []
+  },
+  "power-hour": {
+   "mod": "FNF 2024 Copy-Paste",
+   "difficulty": 3,
+   "length": 179,
+   "mechanics": [
+    "Tilting screen"
+   ]
+  },
+  "daisuki": {
+   "mod": "FNF 2024 Copy-Paste",
+   "difficulty": 1,
+   "length": 207,
+   "mechanics": [
+    "Starts almost dead",
+    "Hidden HUD"
+   ]
+  },
+  "future-sound": {
+   "mod": "Hatsune Miku: Project Funkin",
+   "difficulty": 3,
+   "length": 205,
+   "mechanics": []
+  },
+  "fantasy-girl-01": {
+   "mod": "Hatsune Miku: Project Funkin",
+   "difficulty": 4,
+   "length": 202,
    "mechanics": []
   },
   "akage-reimagined": {
@@ -1322,18 +1387,6 @@
    "mechanics": [],
    "unlocksWith": "glitcher"
   },
-  "future-sound": {
-   "mod": "Hatsune Miku: Project Funkin",
-   "difficulty": 3,
-   "length": 205,
-   "mechanics": []
-  },
-  "fantasy-girl-01": {
-   "mod": "Hatsune Miku: Project Funkin",
-   "difficulty": 4,
-   "length": 202,
-   "mechanics": []
-  },
   "laughing-fit": {
    "mod": "Vocaloid Pack",
    "difficulty": 8,
@@ -1352,14 +1405,6 @@
    "length": 114,
    "mechanics": [
     "Middlescroll"
-   ]
-  },
-  "night-of-nights-(classic)": {
-   "mod": "FNF 2024 Copy-Paste",
-   "difficulty": 5,
-   "length": 191,
-   "mechanics": [
-    "Health drain"
    ]
   },
   "perfect-math": {
@@ -1381,12 +1426,6 @@
    "mod": "ClubP Literature",
    "difficulty": 2,
    "length": 255,
-   "mechanics": []
-  },
-  "test": {
-   "mod": "Code song",
-   "difficulty": 2,
-   "length": 102,
    "mechanics": []
   }
  }

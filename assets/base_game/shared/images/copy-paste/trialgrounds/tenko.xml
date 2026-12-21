@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="tenko.png">
+	<SubTexture name="tenki0000" x="2096" y="0" width="548" height="1012" frameX="-63" frameY="-38" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0001" x="2096" y="0" width="548" height="1012" frameX="-63" frameY="-38" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0002" x="0" y="0" width="532" height="1033" frameX="-72" frameY="-17" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0003" x="0" y="0" width="532" height="1033" frameX="-72" frameY="-17" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0004" x="534" y="0" width="519" height="1022" frameX="-81" frameY="-28" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0005" x="534" y="0" width="519" height="1022" frameX="-81" frameY="-28" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0006" x="1576" y="0" width="518" height="1017" frameX="-82" frameY="-33" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0007" x="1576" y="0" width="518" height="1017" frameX="-82" frameY="-33" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0008" x="1055" y="0" width="519" height="1019" frameX="-81" frameY="-31" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0009" x="1055" y="0" width="519" height="1019" frameX="-81" frameY="-31" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0010" x="1055" y="0" width="519" height="1019" frameX="-81" frameY="-31" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0011" x="1055" y="0" width="519" height="1019" frameX="-81" frameY="-31" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0012" x="1055" y="0" width="519" height="1019" frameX="-81" frameY="-31" frameWidth="613" frameHeight="1105"/>
+	<SubTexture name="tenki0013" x="1055" y="0" width="519" height="1019" frameX="-81" frameY="-31" frameWidth="613" frameHeight="1105"/>
+</TextureAtlas>

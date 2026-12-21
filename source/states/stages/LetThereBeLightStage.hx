@@ -6,6 +6,7 @@ import objects.Note;
 import objects.StrumNote;
 import openfl.display.BlendMode;
 import states.stages.objects.BackgroundImageLoader;
+import states.stages.objects.RayAttacks;
 import states.stages.objects.SyncedVideo;
 import substates.GameOverCustom;
 import substates.GameOverSubstate;
@@ -18,7 +19,9 @@ import hxvlc.flixel.FlxVideoSprite;
  * su stages/ltbl.hx y scripts/menus/substates/VideoGO.hx (tools/ports/hit_single.py, write_ltbl):
  *  - Fase 1: el fondo de luz; las flechas del jugador a la izquierda y las del rival a la derecha (su "opponentSwap")
  *    y la barra de vida dada la vuelta (su flipBar: la parte e icono de BF, a la izquierda).
- *  - Pasos 824-832: todas las flechas se desvanecen y van al centro; el evento "vid" funde el HUD (0,75 s) y pone la
+ *  - Pasos 824-832: se desvanecen las flechas del rival; las del jugador se quedan a la vista y, del 832 al 856, van una tras
+ *    otra al centro dando una vuelta (19/12/2026, peticion del usuario: en el mod iban ya invisibles); luego tambien se
+ *    desvanecen. El evento "vid" funde el HUD (0,75 s) y pone la
  *    escena (videos/hit-single/ltbl/scene.mp4, 49,5 s, sin sonido: la musica es la del Inst) a pantalla completa en
  *    camHUD. Pasos 1081-1086: vuelven las flechas del jugador, ya en el centro, encima de la escena (en el mod, con
  *    abajo, 50 px mas arriba para no tapar la letra); paso 1090: las voces, a tope.
@@ -30,9 +33,10 @@ import hxvlc.flixel.FlxVideoSprite;
  *  - Muerte (LTBLGameOver): la camara se acerca a BF, el HUD se funde y la musica se ralentiza y se apaga (0,625 s);
  *    golpe, BF se deshace (animacion de 2 s de la fase en que se este) y luego los videos del game over: el de
  *    entrada, el bucle y, al reintentar (ACEPTAR, cuando ya va el bucle), el del final.
+ *  - Los rayos del rival (RayAttacks, 19/12/2026, peticion del usuario): no son del mod.
  * Diferencias a proposito: la escena va detras de las flechas (en el mod se anade la ultima en camHUD; las del jugador
- * vuelven a mitad de ella para tocarlas); con la carta morada o el middlescroll las flechas no cambian de lado ni se
- * mueven; ATRAS en el game over sale (el mod no tiene salida); las muertes (~190 MB cada una) se cargan en segundo
+ * vuelven a mitad de ella para tocarlas); con middlescroll las flechas no cambian de lado ni se mueven, y con la carta morada
+ * empiezan igualmente a la izquierda (es su sitio en esta cancion) pero no van al centro; ATRAS en el game over sale (el mod no tiene salida); las muertes (~190 MB cada una) se cargan en segundo
  * plano, la de la fase 1 al empezar y la de la fase 2 al acabar la escena (el mod carga las dos al empezar).
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
@@ -61,6 +65,7 @@ class LetThereBeLightStage extends BaseStage
 	public var post(default, null):Bool;
 	public var loader(default, null):BackgroundImageLoader;
 	var gameOver:LTBLGameOver;
+	var rays:RayAttacks;
 	var strumX:Array<Float>;
 	var strumY:Array<Float>;
 	var hidden:Bool;
@@ -117,6 +122,7 @@ class LetThereBeLightStage extends BaseStage
 
 	override function createPost()
 	{
+		play.comboSide = 1; // el SICK!! y el combo, justo a la derecha de las flechas del jugador
 		gameOver = new LTBLGameOver(this);
 		GameOverSubstate.custom = gameOver;
 		GameOverSubstate.deathSoundName = GameOverSubstate.loopSoundName = GameOverSubstate.endSoundName = '';
@@ -164,12 +170,16 @@ class LetThereBeLightStage extends BaseStage
 		add(logo);
 
 		setupStrums();
+
+		rays = new RayAttacks(play);
+		rays.aim = rayLine;
+		rays.onHit = function() missFeedback(-1);
 	}
 
 	// ------------------------------------------------------------------ flechas
 
 	inline function strumsMove():Bool
-		return !backend.Cards.on('purple') && !ClientPrefs.data.middleScroll; // la carta morada las deja quietas
+		return !backend.Cards.on('purple') && !ClientPrefs.data.middleScroll; // la carta morada las deja donde empiezan
 
 	function allStrums():Array<StrumNote>
 		return [for (s in play.playerStrums.members) s].concat([for (s in play.opponentStrums.members) s]);
@@ -181,7 +191,7 @@ class LetThereBeLightStage extends BaseStage
 		if (strums.length == 0 || strumX != null) return;
 		strumX = [for (s in strums) s.x];
 		strumY = [for (s in strums) s.y];
-		if (!strumsMove()) return;
+		if (ClientPrefs.data.middleScroll) return;
 		var n:Int = play.playerStrums.length;
 		for (i in 0...n)
 			play.playerStrums.members[i].x = strumX[n + i];
@@ -200,19 +210,24 @@ class LetThereBeLightStage extends BaseStage
 		var strums:Array<StrumNote> = allStrums();
 		if (curStep >= 824 && !hidden)
 		{
-			// alpha 1 y opponentSwap 0,5 en 8 pasos: todas desaparecen y van al medio
 			hidden = true;
 			for (i in 0...strums.length)
 			{
 				var s:StrumNote = strums[i];
 				FlxTween.cancelTweensOf(s, ['alpha', 'x']);
-				var to:Dynamic = {alpha: 0};
-				if (strumsMove())
+				if (i >= n)
 				{
-					var lane:Int = i < n ? i : i - n;
-					to.x = (strumX[lane] + strumX[n + lane]) / 2;
+					FlxTween.tween(s, {alpha: 0}, steps(8), {ease: FlxEase.quadInOut});
+					continue;
 				}
-				FlxTween.tween(s, to, steps(8), {ease: FlxEase.quadInOut});
+				// al centro, una detras de otra (la de la derecha, primero) y con una vuelta; luego se van con la escena
+				if (strumsMove())
+					FlxTween.tween(s, {x: (strumX[i] + strumX[n + i]) / 2, angle: 360}, steps(16), {
+						ease: FlxEase.cubeInOut,
+						startDelay: steps(8 + (n - 1 - i) * 2),
+						onComplete: function(_) s.angle = 0
+					});
+				FlxTween.tween(s, {alpha: 0}, steps(10), {ease: FlxEase.quadInOut, startDelay: steps(36)});
 			}
 		}
 		if (curStep >= 834 && !lifted)
@@ -264,6 +279,8 @@ class LetThereBeLightStage extends BaseStage
 	function startPhaseTwo()
 	{
 		phaseTwo = true;
+		rays.land();
+		rays.jumps = false; // ahora el rayo viene hacia la camara: BF se echa a un lado
 		#if VIDEOS_ALLOWED
 		if (scene.sprite != null) scene.sprite.visible = false;
 		#end
@@ -352,6 +369,21 @@ class LetThereBeLightStage extends BaseStage
 		super.update(elapsed);
 		loader.update();
 		scene.update(elapsed);
+		rays.update(elapsed);
+	}
+
+	/** De la pantalla de la cabeza de Dust Man a BF: en la fase 1, de lado; en la 2, hacia abajo y pasando de largo. */
+	function rayLine():Array<Float>
+	{
+		var bf:FlxPoint = boyfriend.getMidpoint();
+		var shift:Array<Float> = rays.bfShift();
+		bf.x -= shift[0];
+		bf.y -= shift[1];
+		var line:Array<Float> = phaseTwo
+			? [dad.x + dad.width * 0.5, dad.y + dad.height * 0.16, bf.x, bf.y + 500, 380]
+			: [dad.x + dad.width * 0.3, dad.y + dad.height * 0.16, bf.x - 900, bf.y + 250, 300];
+		bf.put();
+		return line;
 	}
 
 	override function updatePost(elapsed:Float)
@@ -363,6 +395,7 @@ class LetThereBeLightStage extends BaseStage
 			if (section != null) defaultCamZoom = section.mustHitSection ? ZOOM_BF : ZOOM_DAD; // su onMoveCamera
 		}
 		updateCamera();
+		rays.updatePost(elapsed);
 		// lo que el game over necesita del momento de morir
 		lastSongPos = Conductor.songPosition;
 		lastScroll.set(camGame.scroll.x, camGame.scroll.y);
@@ -394,6 +427,7 @@ class LetThereBeLightStage extends BaseStage
 	public function bfCameraPos():FlxPoint
 	{
 		var p:FlxPoint = boyfriend.getMidpoint();
+		if (rays != null) p.subtract(rays.bfShift()[0], rays.bfShift()[1]); // la camara no sigue el salto
 		p.x -= 100 + boyfriend.cameraPosition[0] - play.boyfriendCameraOffset[0]; // moveCamera de Psych: x -= camera_position - camera_boyfriend
 		p.y += -100 + boyfriend.cameraPosition[1] + play.boyfriendCameraOffset[1];
 		return p;

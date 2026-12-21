@@ -5,6 +5,39 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Pendiente de la prueba del usuario
 
+- **El plan siguiente** (20/12/2026, `docs/PLAN_SIGUIENTE.md`): probado con el bot y con capturas de la ventana, en silencio, sobre copias `zz_` y la
+  partida en memoria. Lo que decidí yo, en «Decidido por mí al programar» del plan. Mirar a mano:
+  - **Cartas** en canciones, una a una: la amarilla en Ursed (50 %/5 %, con sonido), la verde (mitad de cura; el veneno de Bad Day no se ve), la roja
+    en Bad Day (el veneno no hace nada y un fallo quita el triple), la azul en Red Terror (sin drenaje; cura menos al fallar), la naranja en Godspeed y
+    Ursed (fallos a la mitad; el reloj bajo el 10 %), la **morada** (al acabar tu turno, 8 ESPACIOS; el medidor encima de tus flechas: si se ve y si
+    molesta) y la café en Let There Be Light (esquiva sola, cuenta como golpe; vida a media barra).
+  - **Bloques**: tocarlos con el teclado (el bot sí los toca), los punteados sin el interruptor, el indicador de abajo a la izquierda, el morado de Red Terror
+    (que entren y salgan poco a poco) y el café antes del rayo. Si los sitios elegidos (`tools/song_blocks.py`) están bien.
+  - **Tienda**: comprar con la pregunta (YES/NO), la Star Shard y algún objeto genérico; luego usarlos (goma, reloj, bebida, monedas) en canciones.
+  - **Skip Ticket** en un nivel cerrado del todo y en un castillo (no deja).
+  - **Objetos de SMW** (`docs/specs/items.md`): comprarlos; la barra gris del Super Mushroom y su ruptura, el Starman al 15 % (icono de colores), la
+    pluma soltando una larga, el Note Block, las bayas y los P-Switch (la EXP de la pantalla del final), el Yoshi Egg tras 3 victorias (el aviso del
+    mapa), abrir un ? Block y el vuelo del P-Balloon a un nivel elegido en la lista (también a otro mundo). La llave de Bad Day y la nota con código, con los dibujos de SMW.
+  - **Pausa al estilo de Touhou 11** (`docs/specs/pause-menu.md`): en una canción sin pausa propia; moverse, el «Really?» de Restart Song y Exit to menu, los
+    sonidos y Options. Si las frases mías (Options, Exit, modo charting) le valen.
+  - **Lista de niveles** (L) en W1 y cambiando de mundo; **HELP** del inventario; los **tutoriales** 2 a 4 cuando toquen (primera estrella, carta, objeto).
+  - **Logros**: que salgan al entrar al mapa con la partida de verdad (Warp Zone, Click!, castillo de W1...) y al morir. Los dibujos nuevos.
+  - **SICK!! al lado** en varias de vídeo de Vocaloid (a la derecha: World Is Mine, Rabbit Hole...; a la izquierda: Miku...) y en Let There Be Light.
+  - Las **portadas** nuevas del Freeplay, ya como Poems n' Thorns (51 de retrato y las 17 de vídeo) y el icono del ejecutable. Test se queda con la de
+    antes: su rival (`bf-pixel-opponent`) no existe en la build y en la canción sale el texto de error en su lugar.
+
+- **Correcciones del W1** (19 y 20/12/2026): probadas con el bot y con capturas, en silencio. Mirar a mano:
+  - **Let There Be Light**: si los 39 rayos se esquivan bien (aviso a dos pulsos y a uno, 0,22 s a salvo), si caen donde tocan con la música y si cuesta demasiado
+    la misión. Los momentos, en `SHOTS` de `RayAttacks.hx`.
+  - **Red Terror**: si las flechas molestan mucho o poco (`PARTS` de `RedTerrorStage.hx`) y si tanta oscuridad deja leerlas. En el menú previo sigue con 3 de
+    dificultad, la que puso él antes de estos cambios.
+  - Ganar la nota de verdad, ver el código en la hoja, escribirlo y que cargue PoPiPo; y escribirlo antes, sin la nota.
+  - El danmaku **con sonido**: que los disparos y los golpes sigan oyéndose en Daiyousei.
+  - EXTRAS: la transición a elegir personaje, y volver con ESC.
+  - Las dos de Sunky, con y sin la carta morada, y su pausa.
+  - Su Vecindad, Blackened, Power Hour y Daisuki: jugarlas. Daisuki empieza casi sin vida, como en el mod: decir si se le pone la vida normal.
+  - El rótulo nuevo, en varias canciones (los títulos largos alargan la barra).
+
 - **El W1 nuevo** (19/12/2026; qué decidí yo, en `docs/DECISIONES_W1.md`): probado con el bot y con capturas, nunca con teclado. Mirar a mano:
   - `partida-guardar.bat` y `partida-nueva.bat` sobre la partida de verdad (solo probados en carpetas aparte), y que al abrir se empiece en la casa azul.
   - El **danmaku**: cómo se mueven Reimu y Marisa, si las bombas y el láser se notan, la dificultad de Daiyousei (el bot la pasa sin golpes; una persona no), el
@@ -312,8 +345,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Mapa principal (cuando él lo diga)
 
-- **Danmaku en los demás castillos**: solo lo lleva el de Let There Be Light, en W1. Al diseñar cada mundo, elegir jefe, oleadas y fondo de `touhou-tales`
-  (cómo se añade un nivel: `specs/danmaku.md`).
+- **Danmaku en los otros trece castillos**: planeados en `docs/PLAN_DANMAKUS.md` (jefas, ataques, música y lo que le falta al motor). Cada uno se hace con su mundo.
 - En W9 (antes WC) vio «un error» sin decir cuál (13/12/2026). Se arreglaron los tres que se encontraron: la lápida que tapaba la tubería, el camino
   que se cortaba antes de la estrella y la línea rota debajo del cuadro de hierba. Falta que confirme si era alguno.
 - Ideas para el mar, sin elegir (`art/world_sketches/1_IDEAS_MAR.png`): barco hundido (nivel bajo el agua), isla del
@@ -325,9 +357,22 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **Captura interna (`-shot`, `-shots`, `-snap`) en el mapa y en las canciones** (19/12/2026): el exe se cierra a los 5 s, dentro de `lime.ndll`. En los menús va
   bien. Se usan capturas de la ventana (`docs/guides/testing.md`).
 
+## Siguiente plan (cuando él lo diga)
+
+- **`docs/PLAN_SIGUIENTE.md`**: hecho el 20/12/2026 (arriba, en su prueba a mano). Queda: las cartas en las canciones de los demás mundos al
+  repartirlas (los ataques con ESPACIO que faltan para la café, lo que tapa la pantalla para la verde, `noHealing` para la naranja: `cards.md`).
+
 ## Por decidir (él)
 
-- **Qué canción va en cada nodo**: propuesta rehecha el 19/12/2026 con las 155 (`docs/PROPUESTA_MUNDOS.md`; láminas en
+- **Cartas sombreadas** (20/12/2026): que dé el visto bueno a la 02e (todas como la café; `cartas5.py` en `.claude/maquetas-plan-siguiente/`, local) para
+  pasar a `tools/build_cards.py` la amarilla, la verde (B), la roja, la azul y la morada. En el juego ya están la naranja y la café.
+- **Dónde va el star power**: qué nodos lo piden (`needStars`) y qué vende Gaster con él. Hoy, nada.
+- **Dudas 1 a 3 del plan** (`PLAN_SIGUIENTE.md`, al final) y las decisiones que tomé yo al programar (mismo archivo).
+- **Los catorce danmakus** (`docs/PLAN_DANMAKUS.md`, 20/12/2026): el reparto de jefas, el final del 14, la red de seguridad de vidas y la música.
+- **BF en espejo en Glitcher y en Akage**: les pasa lo mismo que a las de Sarvente (`tools/ports/hex.py` y `akage.py`). Sin tocar: solo pidió las de Sarvente.
+- **Vídeos e imágenes de los códigos de antes** (`assets/videos/gorefield_codes/`, ~240 MB, y `images/gorefield_codes/easter/`): ya no los usa nada. Borrarlos o guardarlos.
+
+- **Qué canción va en cada nodo**: propuesta rehecha el 19/12/2026 con las 155 de entonces (faltan las cuatro de FNF 2024 Copy-Paste, y PoPiPo ya se abre con un código) (`docs/PROPUESTA_MUNDOS.md`; láminas en
   `.claude/propuesta-mundos/`, local), sin aplicar. Una canción por nodo (137) y las otras 18 versiones, en Freeplay al superar la
   suya. Decide también: si esas versiones se venden en la tienda, que W14 pida los tres brazos de W2X, cartas verde y roja a ±10 % y
   precios de las ranuras (5.000 y 12.000).
@@ -336,7 +381,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **Cuarta tanda** (17/12/2026): eligió 102 canciones y están todas (la última, Crossed Out y Choma, el 18/12/2026 de día);
   mods en `docs/MODS_ORIGEN.md`, orden en `docs/PLAN_CUARTA_TANDA.md`. Falta: las escenas solo de historia (DDTO, Whitty,
   Mid-Fight Masses, Vamp, Touhou Funkin') para cuando cada canción vaya a un mundo, y saber de dónde sale Theorizing V2 (sin
-  localizar). De `ogmod`, solo Night of Nights y su Sakuya (19/12/2026).
+  localizar). De `ogmod`, cinco canciones y su Sakuya (19/12/2026).
 - Sustituto para `key_door`/`gaster_door` (Mario's Madness no tiene puertas).
 - Salida de W14 (hoy solo se vuelve por donde se entra o por la tubería gris).
 - Cuál de los prototipos de `art/world_prototypes/` se convierte en mundo.

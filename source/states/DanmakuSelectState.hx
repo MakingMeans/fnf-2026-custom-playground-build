@@ -3,6 +3,7 @@ package states;
 import backend.DanmakuData;
 import flixel.FlxCamera;
 import flixel.addons.display.FlxBackdrop;
+import flixel.addons.transition.FlxTransitionableState;
 import flixel.text.FlxText.FlxTextAlign;
 import flixel.text.FlxText.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
@@ -14,7 +15,8 @@ import objects.danmaku.DmSprite.DmTarget;
  * Elegir con quien se juega un danmaku (19/12/2026, decision del usuario): Reimu o Marisa, a izquierda y derecha, y su traje, arriba y
  * abajo. Cada ficha lleva sus datos y una ventana donde dispara de verdad (DmPlayer). Los trajes que no son el de siempre los vende
  * Gaster: sin comprar se ven en gris con un candado y no se puede empezar. Se acuerda de la ultima eleccion.
- * Sale al entrar en un castillo con danmaku pendiente (BACK vuelve a su menu previo) y desde Extras.
+ * Sale al entrar en un castillo con danmaku pendiente (BACK vuelve a su menu previo) y desde Extras. Desde Extras se llega, y se vuelve,
+ * sin fundido: el marco de alli se abre hasta salirse de la pantalla y las fichas entran por los lados (`open`). Suena como el menu principal.
  */
 class DanmakuSelectState extends MusicBeatState
 {
@@ -42,6 +44,21 @@ class DanmakuSelectState extends MusicBeatState
 	var fightTexts:Array<FlxText> = [];
 	var leaving:Bool = false;
 
+	/** Viniendo de Extras: por donde iba el fondo. */
+	public static var slideFrom:Null<Float> = null;
+	static inline final OPEN_TIME:Float = 0.55;
+	/** El hueco del marco de Extras (640x704): su centro y cuanto hay que agrandarlo para que se salga por los cuatro lados. */
+	static inline final HOLE_X:Float = 336;
+	static inline final HOLE_Y:Float = 360;
+	static inline final HOLE_SCALE:Float = 3;
+	var bg:FlxBackdrop;
+	var frame:FlxSprite;
+	var frameScale:Float = 1;
+	var topParts:Array<FlxSprite> = [];
+	var bottomParts:Array<FlxSprite> = [];
+	/** Cuanto les falta a los rotulos y a las fichas para estar en su sitio (1: fuera de la pantalla). */
+	var awayNow:Float = 0;
+
 	public function new(levelId:String, fromMap:Bool = false)
 	{
 		super();
@@ -51,30 +68,47 @@ class DanmakuSelectState extends MusicBeatState
 
 	override function create()
 	{
+		var from:Null<Float> = slideFrom;
+		slideFrom = null;
+		if (from != null) FlxTransitionableState.skipNextTransOut = true;
 		persistentUpdate = true;
 		if (Main.fpsVar != null) Main.fpsVar.visible = false;
 		data = DanmakuData.load(levelId);
 		MainMenuState.ensureMenuMusic(true);
 		super.create();
 
-		var bg:FlxBackdrop = new FlxBackdrop(Paths.image('danmaku/fields/$levelId'), FlxAxes.XY);
+		bg = new FlxBackdrop(Paths.image('danmaku/fields/$levelId'), FlxAxes.XY);
 		bg.antialiasing = false;
 		bg.scale.set(2, 2);
 		bg.updateHitbox();
 		bg.color = 0xFF999999;
 		bg.velocity.y = 16;
+		bg.x = 16; // donde lo tiene Extras
 		add(bg);
+		if (!fromMap)
+		{
+			frame = new FlxSprite().loadGraphic(Paths.image('danmaku/frames/$levelId'));
+			frame.antialiasing = false;
+			frameScale = FlxG.width / frame.frameWidth;
+			frame.visible = false;
+			add(frame);
+		}
+		var mark:Int = members.length;
 		text(0, 22, 1280, 'CHOOSE YOUR CHARACTER', 48, GOLD, CENTER);
 		text(0, 78, 1280, DanmakuData.str(data, 'castle', '') + ' - ' + DanmakuData.str(data, 'place', ''), 32, 0xFFC8C8DC, CENTER);
+
+		topParts = cast members.slice(mark);
 
 		goldFrame = new FlxSprite(0, CARD_Y - 5).makeGraphic(CARD_W + 10, CARD_H + 10, GOLD);
 		add(goldFrame);
 		for (i => who in DanmakuData.CHARACTERS) cards.push(new DmCard(this, who, 40 + i * 624, i));
 
+		mark = members.length;
 		legend(72, '<>', 'Character');
 		legend(382, '^v', 'Outfit');
 		fightTexts = legend(650, 'ENTER', 'Fight');
 		legend(946, 'ESC', 'Back');
+		bottomParts = cast members.slice(mark);
 
 		pick = DanmakuData.CHARACTERS.indexOf(DanmakuData.lastCharacter());
 		#if debug
@@ -87,6 +121,31 @@ class DanmakuSelectState extends MusicBeatState
 		}
 		#end
 		refresh();
+		if (from == null) return;
+		bg.y = from;
+		leaving = true;
+		slide(0);
+		FlxTween.num(0, 1, OPEN_TIME, {onComplete: function(_:FlxTween) leaving = false}, slide);
+	}
+
+	/** Entre la pantalla de Extras (0: solo el fondo y su marco) y esta (1): el marco se abre y las fichas entran por los lados. */
+	function slide(t:Float)
+	{
+		var zoom:Float = 1 + (HOLE_SCALE - 1) * FlxEase.quadIn(Math.min(1, t / 0.8));
+		frame.visible = zoom < HOLE_SCALE;
+		frame.scale.set(frameScale * zoom, frameScale * zoom);
+		frame.updateHitbox();
+		frame.setPosition(HOLE_X * (1 - zoom), HOLE_Y * (1 - zoom));
+		var light:Float = 1 - 0.4 * t;
+		bg.color = FlxColor.fromRGBFloat(light, light, light);
+		bg.velocity.y = 40 - 24 * t;
+
+		var away:Float = 1 - FlxEase.quadOut(Math.max(0, (t - 0.2) / 0.8));
+		for (o in topParts) o.y += (awayNow - away) * 130;
+		for (o in bottomParts) o.y -= (awayNow - away) * 90;
+		awayNow = away;
+		for (i => card in cards) card.slide((i * 2 - 1) * away * 660);
+		goldFrame.x = cards[pick].x + cards[pick].shift - 5;
 	}
 
 	public function text(x:Float, y:Float, w:Float, str:String, size:Int, color:FlxColor, ?align:FlxTextAlign, ?font:String):FlxText
@@ -153,37 +212,42 @@ class DanmakuSelectState extends MusicBeatState
 		if (controls.UI_LEFT_P || controls.UI_RIGHT_P)
 		{
 			pick = FlxMath.wrap(pick + (controls.UI_LEFT_P ? -1 : 1), 0, cards.length - 1);
-			FlxG.sound.play(Paths.sound('danmaku/menu_move'), 0.5);
+			FlxG.sound.play(Paths.sound(ExtrasState.SFX_MOVE));
 			refresh();
 		}
 		else if (controls.UI_UP_P || controls.UI_DOWN_P)
 		{
 			cards[pick].next(controls.UI_UP_P ? -1 : 1);
-			FlxG.sound.play(Paths.sound('danmaku/menu_move'), 0.5);
+			FlxG.sound.play(Paths.sound(ExtrasState.SFX_MOVE));
 			refresh();
 		}
 
 		if (controls.BACK)
 		{
 			leaving = true;
-			FlxG.sound.play(Paths.sound('cancelMenu'));
+			FlxG.sound.play(Paths.sound(ExtrasState.SFX_BACK));
 			if (fromMap)
 			{
 				OverworldState.reopenMenu = OverworldState.curNodeId;
 				OverworldState.backFromShop();
 			}
-			else MusicBeatState.switchState(new ExtrasState(levelId));
+			else FlxTween.num(1, 0, OPEN_TIME, {onComplete: function(_:FlxTween)
+			{
+				ExtrasState.slideFrom = bg.y;
+				FlxTransitionableState.skipNextTransIn = true;
+				MusicBeatState.switchState(new ExtrasState(levelId));
+			}}, slide);
 		}
 		else if (controls.ACCEPT)
 		{
 			var card:DmCard = cards[pick];
 			if (!card.owned())
 			{
-				FlxG.sound.play(Paths.sound('overworld/wrong'));
+				FlxG.sound.play(Paths.sound(ExtrasState.SFX_LOCKED));
 				return;
 			}
 			leaving = true;
-			FlxG.sound.play(Paths.sound('danmaku/menu_select'), 0.7);
+			FlxG.sound.play(Paths.sound(ExtrasState.SFX_OK));
 			if (!DanmakuState.noSave) DanmakuData.saveChoice(card.who, card.outfit);
 			if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(0.5, 0);
 			FlxG.camera.fade(FlxColor.BLACK, 0.5, false, function() MusicBeatState.switchState(new DanmakuState(levelId, fromMap, card.who, card.outfit)));
@@ -224,6 +288,9 @@ private class DmCard
 	var enemy:DmTarget;
 	var gray:shaders.ColorSwap = new shaders.ColorSwap();
 	var time:Float = 0;
+	/** Lo de la ficha que esta en la pantalla (lo de dentro de la ventana de los disparos va con su camara). */
+	var parts:Array<FlxSprite> = [];
+	public var shift(default, null):Float = 0;
 
 	/** La ventana de los disparos: 160x84 del campo, a x2. Cada ficha mira a su trozo del mismo campo. */
 	static inline final VIEW_W:Int = 160;
@@ -236,6 +303,7 @@ private class DmCard
 		this.who = who;
 		this.x = x;
 		outfit = DanmakuData.lastOutfit(who);
+		var mark:Int = state.members.length;
 		var y:Int = DanmakuSelectState.CARD_Y;
 		var w:Int = DanmakuSelectState.CARD_W;
 		var h:Int = DanmakuSelectState.CARD_H;
@@ -300,6 +368,19 @@ private class DmCard
 		shade = rect(0, 0, w, h, FlxColor.BLACK);
 		shade.alpha = 0.62;
 		wear(outfit);
+		for (obj in state.members.slice(mark))
+		{
+			var spr:FlxSprite = Std.downcast(obj, FlxSprite);
+			if (spr != null && !spr.cameras.contains(cam)) parts.push(spr);
+		}
+	}
+
+	/** La ficha entera a `to` pixeles de su sitio. */
+	public function slide(to:Float)
+	{
+		for (spr in parts) spr.x += to - shift;
+		cam.x += to - shift;
+		shift = to;
 	}
 
 	function onCamera(spr:FlxSprite)

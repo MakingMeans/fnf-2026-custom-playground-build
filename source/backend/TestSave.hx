@@ -5,7 +5,7 @@ package backend;
  * del jugador (ni siquiera al cerrar el juego, que la reescribe solo). En debug, la copia se puede preparar al arrancar:
  * `-cards <all|carta,carta>`, `-equip <carta,carta>`, `-slots 2`, `-xp <n>`, `-items <objeto,objeto+>` (con +, en uso),
  * `-stars <clave,clave>` (superado, tal cual se guarda: `world1::w1-2`, `world1::w1-2#star-remix`...), `-gave <cancion,cancion>`
- * (ya dieron su EXP) y `-record <cancion=puntos:precision:fallos,...>`. `-fresh` borra antes el modo historia, como una partida nueva.
+ * (ya dieron su EXP), `-notes <codigo,codigo>` (notas encontradas) y `-record <cancion=puntos:precision:fallos,...>`. `-fresh` borra antes el modo historia, como una partida nueva.
  */
 class TestSave
 {
@@ -29,6 +29,8 @@ class TestSave
 			if (copy.overworldProgress == null) copy.overworldProgress = new Map<String, Bool>();
 			for (key in stars.split(',')) (copy.overworldProgress : Map<String, Bool>).set(key, true);
 		}
+		var notes:String = arg('-notes');
+		if (notes != null) copy.codeNotes = notes.split(',');
 		var gave:String = arg('-gave');
 		if (gave != null) copy.overworldXPGiven = [for (song in gave.split(',')) 'song::$song'];
 		var records:String = arg('-record');

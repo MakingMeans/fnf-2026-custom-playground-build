@@ -13,27 +13,28 @@ typedef CardInfo =
  * Las cartas de los interruptores (14/12/2026, peticion del usuario): pulsar el de cada color da su carta para siempre. En el
  * mapa se equipa una (dos con la mejora de Gaster) y su efecto vale en las canciones que se juegan desde el mapa; a media
  * cancion no se puede cambiar. Lo que hace cada una esta repartido por donde actua: buscar `Cards.on(`.
- * Ver docs/specs/cards.md.
+ * Desde el 20/12/2026 (diseno del usuario) cada una anula un tipo de mecanica y cobra algo a cambio. Ver docs/specs/cards.md.
  */
 class Cards
 {
 	public static final ALL:Array<CardInfo> = [
-		{id: 'yellow', name: 'YELLOW CARD', text: 'A familiar whisper tells you when\na song is hiding a secret.', color: 0xFFFFE14A},
-		{id: 'green', name: 'GREEN CARD', text: 'Health gain +5%.', color: 0xFF6CF060},
-		{id: 'red', name: 'RED CARD', text: 'Health loss -5%.', color: 0xFFFF7878},
-		{id: 'blue', name: 'BLUE CARD', text: 'Poison cannot hurt you, and neither\ncan the enemy by singing.', color: 0xFF78B0FF},
-		{id: 'orange', name: 'ORANGE CARD', text: 'You get 20% more EXP after a song.', color: 0xFFFFA84A},
-		{id: 'purple', name: 'PURPLE CARD', text: 'The arrows stay still, no matter\nwhat the song does to them.', color: 0xFFC78CFF},
-		{id: 'brown', name: 'BROWN CARD', text: 'Survive the first attack of a song\nthat would kill you in one hit.', color: 0xFFD8A878},
+		{id: 'yellow', name: 'YELLOW CARD', text: 'When your health is a counter, a hit\nhas a 50% chance to cost nothing\nand a 5% chance to cost double.', color: 0xFFFFE14A},
+		{id: 'green', name: 'GREEN CARD', text: 'Nothing covers the screen or the\nnotes. Notes heal half as much.', color: 0xFF6CF060},
+		{id: 'red', name: 'RED CARD', text: 'Bad notes do nothing, hit or missed.\nOther misses hurt three times as much.', color: 0xFFFF7878},
+		{id: 'blue', name: 'BLUE CARD', text: 'Health drain cannot hurt you. Miss\ntoo much and notes heal less, then\nnot at all.', color: 0xFF78B0FF},
+		{id: 'orange', name: 'ORANGE CARD', text: 'Where you cannot heal, misses hurt\nhalf as much. Below 10% health, a\nclock keeps ticking.', color: 0xFFFFA84A},
+		{id: 'purple', name: 'PURPLE CARD', text: 'The arrows stay still. After your\nturn, mash SPACE to free your keys.', color: 0xFFC78CFF},
+		{id: 'brown', name: 'BROWN CARD', text: 'Attacks you dodge with SPACE are\ndodged for you. Your health stays\nbelow half.', color: 0xFFD8A878},
 		{id: 'black', name: 'BLACK CARD', text: 'You can hit the glitched black\narrows.', color: 0xFFB0B0C8}
 	];
 
 	/** Lo que vende Gaster para llevar dos cartas (data/gaster_shop/items.json). */
 	public static inline final SLOT_ITEM:String = 'card_slot';
 
-	public static inline final HEALTH_GAIN:Float = 1.05;
-	public static inline final HEALTH_LOSS:Float = 0.95;
-	public static inline final EXP_GAIN:Float = 1.2;
+	/** Verde: lo que cura cada nota. Amarilla: en las vidas que se cuentan, cada golpe no cuesta nada o cuesta el doble. */
+	public static inline final GREEN_HEAL:Float = 0.5;
+	public static inline final YELLOW_FREE:Float = 50;
+	public static inline final YELLOW_DOUBLE:Float = 5;
 
 	public static function info(id:String):CardInfo
 		return Lambda.find(ALL, card -> card.id == id);

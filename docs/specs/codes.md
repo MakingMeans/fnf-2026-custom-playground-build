@@ -1,45 +1,56 @@
 # Pantalla de códigos
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 05/12/2026
-> Detalle largo: `docs/SONG_PORTS.md`, sección "Pantalla de códigos"
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
+> Detalle de la pantalla: `docs/SONG_PORTS.md`, sección "Pantalla de códigos"
 
 Opción **codes** del menú principal: se escribe un código y, si existe, hace algo (dar EXP, una llave, desbloquear
 una canción, enseñar imágenes o vídeos, un mensaje). La presentación es la del menú de códigos de Gorefield; los
 efectos son nuestros y están en un JSON.
 
+Desde el 19/12/2026, los códigos se consiguen con **notas** que se ganan en el mapa, y los de antes se quitaron (decisión del usuario).
+
 ## Archivos
 
 | Archivo | Papel |
 |---|---|
-| `source/states/CodesState.hx` | La pantalla (panel con pestaña, cuadro con cursor, ENTER, temblor rojo al fallar, hoja de conseguidos, tele, fondo con glow y warp). Formato del JSON en su cabecera. `lockedCodeSongs()`, `unlockCodeSong()`, `gottenCodes()`, `codeSongs()` |
+| `source/states/CodesState.hx` | La pantalla (panel con pestaña, cuadro con cursor, ENTER, temblor rojo al fallar, hoja de códigos, tele, fondo con glow y warp). Formato del JSON en su cabecera. `lockedCodeSongs()`, `unlockCodeSong()`, `gottenCodes()`, `codeSongs()`, `notes()`, `findNote()` |
+| `source/states/OverworldState.hx`, `source/substates/ItemGetSubState.hx` | Al volver de una canción con todas las estrellas, dan la nota del nodo (`OverworldData.waitingNote`) y enseñan su cuadro |
 | `source/states/MainMenuState.hx` | Opción `codes` |
 | `source/states/FreeplayState.hx` | Esconde las canciones de `CodesState.lockedCodeSongs()` |
 | `assets/base_game/shared/data/codes.json` | Los códigos y su acción |
-| `assets/base_game/shared/weeks/fp_codes.json` | Semana de las canciones que se desbloquean con código |
-| `assets/videos/gorefield_codes/<código>.mp4` | 23 vídeos del mod (~240 MB) |
+| `assets/videos/gorefield_codes/`, `assets/base_game/shared/images/gorefield_codes/easter/` | Los 23 vídeos (~240 MB) y las imágenes de los códigos del mod: **ya no los usa ninguno** |
 | `assets/shared/music/codes.ogg` | *Flower Viewing Mound ~ Higan Retour* (TH09), en fundido |
 | `tools/ports/gorefield_codes.py` | Copia del mod los archivos; no sobrescribe `codes.json` sin `--force` |
 
 ## Datos
 
 Acciones de un código: `exp`, `key`, `song`, `image` (una o una lista seguida), `video` (pantalla completa, música
-callada, ENTER/ESC lo cortan), `message`; `warning` = aviso antes (OK / ESC). Partida: `gottenCodes`, `codeSongs`.
+callada, ENTER/ESC lo cortan), `message`; `warning` = aviso antes (OK / ESC). Con `song`, `play: true` la abre en el momento.
+`note: true`: el código solo vale con su nota. Partida: `gottenCodes`, `codeSongs`, `codeNotes` (notas encontradas).
 
 ## Códigos
 
-- Nuestros: LASAGNA (+500 EXP), CATNIP (llave `catnip_key`), TEST (canción `test`), MONDAY (mensaje).
-- Del mod: imágenes HUMUNGOSAURIO, PERUFIELD, PIJURRO, BUFFIELD, PENKARU; vídeos TANUKI, CABROS, CANDEL, MAGO,
-  SOY NOCHE, DASITO, PEDAZO, TAEYAI, NIFFIRG, CASSETTE, ESTOY (con aviso), RECIPE, GOKU BLACK, CHART, RETURN, MANIAS,
-  FREE DIAMOND, SPIDERS, SANS, JLOOR, FNF, TOP 5, PUEBLO MARRON.
-- Sin portar: los de canciones que no tenemos, FULLCAT/RESET, CATBOT, MOUSTACHE, el secreto de Laughter and Cries y
-  la tele con vídeos.
+| Código | Nota | Qué hace |
+|---|---|---|
+| PIPIPI CRIES | Todas las estrellas de Let There Be Light (W1, `castillo-final`: superarla y esquivar todos los rayos) | Abre PoPiPo en Freeplay y empieza a jugarla |
+
+## Comportamiento
+
+- La nota **no es un objeto**: no ocupa sitio en el inventario. En el menú previo del nodo sale como "A strange note" y, al ganarla, un cuadro en el mapa dice el código.
+- Desde ese momento el código está escrito en la hoja de la pantalla de códigos; después de usarlo se ve más claro.
+- Escribirlo **sin tener la nota** no hace nada: sale "You, as a player, shouldn't know about that...".
+- La canción de un código no sale en Freeplay ("? ? ?") hasta usarlo una vez; después se queda abierta.
+
+**Un código nuevo**: su entrada en `codes.json` con `note: true` y el campo `note` del nodo (en el editor, casilla «Estrellas»: `nota PIPIPI CRIES`). `-check-worlds` avisa si no casan.
 
 ## Cómo se prueba
 
-`-codes [-codes-try <código>]` (lo escribe y envía solo, sin tocar la partida: `CodesState.dryRun`), `-mainmenu`.
+`-codes [-codes-try <código>]`: lo escribe y envía solo. Sin `-mute` no toca la partida (`CodesState.dryRun`); con `-mute`, que ya juega con una copia, lo hace
+todo, también entrar en la canción. `-codes-try -` abre la hoja y `-notes "PIPIPI CRIES"` da la nota. También, `-mainmenu`.
 
 ## Historial
 
 | Fecha | Cambio |
 |---|---|
 | 05/12/2026 | Pantalla de códigos; después, códigos de vídeo e imagen del mod y CHART = vídeo |
+| 19/12/2026 | Fuera todos los códigos de antes (4 nuestros y 28 del mod) y `fp_codes`; notas que se ganan en el mapa, PIPIPI CRIES y el mensaje de no tenerla |

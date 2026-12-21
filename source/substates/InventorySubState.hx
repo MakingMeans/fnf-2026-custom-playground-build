@@ -13,6 +13,8 @@ import objects.UndertaleUI;
  *  - ITEMS: los ocho huecos de objetos (backend/Items.hx). Al elegir uno se puede usar o tirar, y pregunta antes. Los que estan
  *    en uso van en amarillo y siguen ahi hasta que se gana una cancion con ellos; tres a la vez, como mucho.
  *  - CARDS: las cartas de los interruptores, que se ponen y se quitan. Una, o dos con la mejora de Gaster.
+ *  - HELP (20/12/2026): los avisos del mapa ya vistos (OverworldTutorialSubState), para leerlos otra vez.
+ * Arriba, junto a BF, el star power (OverworldData.starPower).
  */
 class InventorySubState extends MusicBeatSubstate
 {
@@ -25,10 +27,26 @@ class InventorySubState extends MusicBeatSubstate
 	static inline final TEXT_Y:Float = 474;
 	static inline final EMPTY:FlxColor = 0xFF464650;
 
-	/** La ultima pagina y lo ultimo en lo que estaba el corazon en cada una. */
-	static var onCards:Bool = false;
+	/** La ultima pagina (0 ITEMS, 1 CARDS, 2 HELP) y lo ultimo en lo que estaba el corazon en cada una. */
+	static var page:Int = 0;
 	static var curCard:Int = 0;
 	static var curItem:Int = 0;
+	static var curHelp:Int = 0;
+	static inline final TAB_Y:Float = 256;
+	static inline final TAB_STEP:Float = 30;
+
+	var onCards(get, never):Bool;
+	inline function get_onCards():Bool
+		return page == 1;
+	var onHelp(get, never):Bool;
+	inline function get_onHelp():Bool
+		return page == 2;
+
+	var helpPage:FlxTypedGroup<FlxSprite>;
+	var helpNames:Array<FlxText> = [];
+	var helpIcons:Array<FlxSprite> = [];
+	var helpRead:FlxText;
+	var starText:FlxText;
 
 	/** Donde esta el corazon: 'tabs', 'list' (objetos o cartas), 'action' (USE o DROP), 'ask' (YES o NO) o 'notice' (un aviso). */
 	var focus:String = 'tabs';
@@ -59,10 +77,13 @@ class InventorySubState extends MusicBeatSubstate
 	var bigIcon:FlxSprite;
 	var opening:Bool = true; // el fotograma en que se abre
 
+	var cam:FlxCamera;
+
 	public function new(camera:FlxCamera)
 	{
 		super();
 		cameras = [camera];
+		cam = camera;
 	}
 
 	override function create()
@@ -77,21 +98,25 @@ class InventorySubState extends MusicBeatSubstate
 		// arriba a la izquierda, como el cuadro de datos del menu de Undertale
 		add(UndertaleUI.box(BOX_X, BOX_Y, 264, 178));
 		add(UndertaleUI.text(BOX_X + 28, BOX_Y + 12, 200, 'BF', FlxColor.WHITE, LEFT, 48, UndertaleUI.HUD_FONT));
+		// el star power: todas las estrellas, los interruptores y los fragmentos (20/12/2026)
+		add(UndertaleUI.star(BOX_X + 120, BOX_Y + 22, 'map_full', 3));
+		starText = UndertaleUI.text(BOX_X + 160, BOX_Y + 14, 100, '${OverworldData.starPower()}', UndertaleUI.YELLOW, LEFT, 48, UndertaleUI.HUD_FONT);
+		add(starText);
 		add(UndertaleUI.text(BOX_X + 28, BOX_Y + 70, 110, 'EXP\nCARDS\nITEMS\nIN USE', FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT));
 		stats = UndertaleUI.text(BOX_X + 136, BOX_Y + 70, 124, '', FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
 		add(stats);
 
 		// debajo, las dos paginas y las cartas que se llevan puestas
 		add(UndertaleUI.box(BOX_X, 246, 264, 212));
-		for (i => name in ['ITEMS', 'CARDS'])
+		for (i => name in ['ITEMS', 'CARDS', 'HELP'])
 		{
-			var tab:FlxText = UndertaleUI.text(BOX_X + 62, 260 + i * 34, 190, name, FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
+			var tab:FlxText = UndertaleUI.text(BOX_X + 62, TAB_Y + i * TAB_STEP, 190, name, FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
 			tabs.push(tab);
 			add(tab);
 		}
 		for (i in 0...2)
 		{
-			var slot:FlxSprite = UndertaleUI.card(BOX_X + 50 + i * 88, 338, 'slot', SLOT_SCALE);
+			var slot:FlxSprite = UndertaleUI.card(BOX_X + 50 + i * 88, 344, 'slot', SLOT_SCALE);
 			add(slot);
 			slots.push(slot);
 		}
@@ -99,6 +124,7 @@ class InventorySubState extends MusicBeatSubstate
 		add(UndertaleUI.box(LIST_X, BOX_Y, 600, 406));
 		buildCards();
 		buildItems();
+		buildHelp();
 
 		// abajo, el texto
 		add(UndertaleUI.box(BOX_X, TEXT_Y, 880, 206));
@@ -132,7 +158,14 @@ class InventorySubState extends MusicBeatSubstate
 		var at:Int = Sys.args().indexOf('-inventory');
 		if (at < 0 || at + 1 >= Sys.args().length) return;
 		var bits:Array<String> = Sys.args()[at + 1].split(':');
-		onCards = bits[0] != 'item';
+		if (bits[0] == 'help')
+		{
+			page = 2;
+			curHelp = bits.length > 1 ? Std.parseInt(bits[1]) : 0;
+			focus = 'list';
+			return;
+		}
+		page = bits[0] != 'item' ? 1 : 0;
 		if (onCards)
 		{
 			if (Std.parseInt(bits[0]) == null) return;
@@ -165,6 +198,47 @@ class InventorySubState extends MusicBeatSubstate
 			marks.push(mark);
 		}
 		add(cardPage);
+	}
+
+	/** HELP: los cuatro avisos del mapa; los que no se han visto, - - - */
+	function buildHelp()
+	{
+		helpPage = new FlxTypedGroup<FlxSprite>();
+		for (i in 0...OverworldTutorialSubState.NAMES.length)
+		{
+			var y:Float = 72 + i * 40;
+			var icon:FlxSprite = switch (i)
+			{
+				case 0: UndertaleUI.picture(0, 0, 'items/secret_path', 1.6);
+				case 1: UndertaleUI.star(0, 0, 'map_full', 2.4);
+				case 2: UndertaleUI.card(0, 0, 'yellow', 0.55);
+				default: UndertaleUI.item(0, 0, Items.ONE_UP, 2);
+			}
+			icon.setPosition(Math.round(564 - icon.width / 2), Math.round(y + 17 - icon.height / 2));
+			helpIcons.push(icon);
+			helpPage.add(icon);
+			var name:FlxText = UndertaleUI.text(594, y, 420);
+			helpNames.push(name);
+			helpPage.add(name);
+		}
+		var line:FlxSprite = new FlxSprite(500, 400).makeGraphic(561, 3, EMPTY);
+		line.scrollFactor.set();
+		helpPage.add(line);
+		helpRead = UndertaleUI.text(594, 410, 150, 'READ', FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
+		helpPage.add(helpRead);
+		add(helpPage);
+	}
+
+	/** Vuelve a leer un aviso ya visto, encima del inventario. */
+	function readHelp()
+	{
+		if (!OverworldTutorialSubState.seen(curHelp + 1))
+		{
+			wrong();
+			return;
+		}
+		FlxG.sound.play(Paths.sound('cards/equip'));
+		openSubState(new OverworldTutorialSubState(cam, curHelp + 1));
 	}
 
 	function buildItems()
@@ -225,15 +299,21 @@ class InventorySubState extends MusicBeatSubstate
 		{
 			case 'tabs':
 				if (back) close();
-				else if (vertical != 0) show(() -> onCards = !onCards);
+				else if (vertical != 0) show(() -> page = (page + vertical + 3) % 3);
 				else if (accept || sideways > 0)
 				{
-					if (!onCards && Items.bag().length < 1) wrong(); // nada que elegir
+					if (page == 0 && Items.bag().length < 1) wrong(); // nada que elegir
 					else show(() -> focus = 'list');
 				}
 
 			case 'list':
 				if (back) show(() -> focus = 'tabs');
+				else if (onHelp)
+				{
+					if (accept) readHelp();
+					else if (vertical != 0) show(() -> curHelp = FlxMath.wrap(curHelp + vertical, 0, OverworldTutorialSubState.NAMES.length - 1));
+					else if (sideways < 0) show(() -> focus = 'tabs');
+				}
 				else if (onCards)
 				{
 					var row:Int = Std.int(curCard / COLS);
@@ -259,7 +339,7 @@ class InventorySubState extends MusicBeatSubstate
 					else confirm();
 				}
 
-			case 'notice':
+			case 'notice' | 'opened':
 				if (accept || back) show(() -> focus = 'list');
 		}
 	}
@@ -292,7 +372,11 @@ class InventorySubState extends MusicBeatSubstate
 	/** Pregunta antes de usarlo o de tirarlo; el corazon empieza en NO solo al tirar. */
 	function ask()
 	{
-		if (!dropping && (Items.bag()[curItem].on || Items.inUse().length >= Items.MAX_ON))
+		notice = null;
+		var item:BagItem = Items.bag()[curItem];
+		var onMap:Bool = Items.info(item.id).onMap == true;
+		if (!dropping && onMap) notice = mapProblem(item.id); // el Skip Ticket, solo en un nivel que valga
+		if (!dropping && (notice != null || (!onMap && (item.on || Items.inUse().length >= Items.MAX_ON))))
 		{
 			wrong();
 			focus = 'notice';
@@ -302,12 +386,49 @@ class InventorySubState extends MusicBeatSubstate
 		show(() -> { focus = 'ask'; saidNo = dropping; });
 	}
 
+	/** Un aviso propio (por que no se puede usar aqui un objeto del mapa); null: los de siempre. */
+	var notice:String = null;
+
+	/** Por que no vale aqui un objeto que se usa en el mapa (null: vale). */
+	static function mapProblem(id:String):String
+	{
+		return switch (id)
+		{
+			case Items.SKIP_TICKET: states.OverworldState.skipProblem();
+			default: null; // el ? Block se abre donde sea
+		}
+	}
+
 	function confirm()
 	{
 		if (dropping)
 		{
 			Items.remove(curItem);
 			FlxG.sound.play(Paths.sound('overworld/back'));
+		}
+		else if (Items.bag()[curItem].id == Items.QUESTION_BLOCK)
+		{
+			// el ? Block se abre aqui mismo: en su hueco queda lo que tenia
+			Items.openBlock(curItem); // y se dice que era (focus 'opened')
+			FlxG.sound.play(Paths.sound('danmaku/item'));
+			focus = 'opened';
+			refresh();
+			return;
+		}
+		else if (Items.info(Items.bag()[curItem].id).onMap == true)
+		{
+			FlxG.sound.play(Paths.sound('cards/equip'));
+			close();
+			// el P-Balloon abre la lista de niveles para elegir adonde (se gasta al elegir)
+			if (Items.bag()[curItem].id == Items.P_BALLOON)
+			{
+				cast(FlxG.state, states.OverworldState).chooseBalloonTarget();
+				return;
+			}
+			// el Skip Ticket hace lo suyo en el momento: se gasta y el mapa se vuelve a abrir con el camino nuevo
+			Items.remove(curItem);
+			states.OverworldState.useSkipTicket();
+			return;
 		}
 		else
 		{
@@ -324,12 +445,22 @@ class InventorySubState extends MusicBeatSubstate
 		var bag:Array<BagItem> = Items.bag();
 		curItem = Std.int(FlxMath.bound(curItem, 0, Math.max(0, bag.length - 1)));
 		curCard = Std.int(FlxMath.bound(curCard, 0, cards.length - 1));
-		if (!onCards && bag.length < 1) focus = 'tabs';
+		if (page == 0 && bag.length < 1) focus = 'tabs';
+		starText.text = '${OverworldData.starPower()}';
 
 		stats.text = '${OverworldData.getXP()}\n${Cards.owned().length}/${Cards.ALL.length}\n${bag.length}/${Items.SIZE}\n${Items.inUse().length}/${Items.MAX_ON}';
-		for (i => tab in tabs) tab.color = (i == 1) == onCards ? UndertaleUI.YELLOW : FlxColor.WHITE;
+		for (i => tab in tabs) tab.color = i == page ? UndertaleUI.YELLOW : FlxColor.WHITE;
 		cardPage.visible = onCards;
-		itemPage.visible = !onCards;
+		itemPage.visible = page == 0;
+		helpPage.visible = onHelp;
+		for (i => name in helpNames)
+		{
+			var seen:Bool = OverworldTutorialSubState.seen(i + 1);
+			name.text = seen ? OverworldTutorialSubState.NAMES[i] : '- - -';
+			name.color = !seen ? EMPTY : (onHelp && focus == 'list' && i == curHelp ? UndertaleUI.YELLOW : FlxColor.WHITE);
+			helpIcons[i].visible = seen;
+		}
+		helpRead.color = onHelp && focus == 'list' && OverworldTutorialSubState.seen(curHelp + 1) ? FlxColor.WHITE : UndertaleUI.GRAY;
 
 		var equipped:Array<String> = Cards.equipped();
 		for (i => info in Cards.ALL)
@@ -351,7 +482,7 @@ class InventorySubState extends MusicBeatSubstate
 			names[i].color = item == null ? EMPTY : (item.on ? UndertaleUI.YELLOW : FlxColor.WHITE);
 			if (item != null) UndertaleUI.setFrame(icons[i], item.id);
 		}
-		var acting:Bool = focus == 'action' || focus == 'ask' || focus == 'notice';
+		var acting:Bool = focus == 'action' || focus == 'ask' || focus == 'notice' || focus == 'opened';
 		for (i => action in actions)
 			action.color = !acting ? UndertaleUI.GRAY : ((i == 1) == dropping ? UndertaleUI.YELLOW : FlxColor.WHITE);
 
@@ -363,7 +494,8 @@ class InventorySubState extends MusicBeatSubstate
 	{
 		switch (focus)
 		{
-			case 'tabs': heart.setPosition(BOX_X + 22, 260 + (onCards ? 34 : 0));
+			case 'tabs': heart.setPosition(BOX_X + 22, TAB_Y + page * TAB_STEP);
+			case 'list' if (onHelp): heart.setPosition(504, 74 + curHelp * 40);
 			case 'list' if (onCards):
 				var card:FlxSprite = cards[curCard];
 				heart.setPosition(card.x - heart.width / 2, card.y + card.height - heart.height - 10);
@@ -379,9 +511,21 @@ class InventorySubState extends MusicBeatSubstate
 		title.color = body.color = FlxColor.WHITE;
 		foot.color = UndertaleUI.GRAY;
 		for (answer in answers) answer.visible = focus == 'ask';
-		bigIcon.visible = !onCards && bag.length > 0;
+		bigIcon.visible = page == 0 && bag.length > 0;
 		var accept:String = InputFormatter.actionName('ow_accept');
 		var back:String = InputFormatter.actionName('ow_back');
+
+		if (onHelp)
+		{
+			var seen:Bool = OverworldTutorialSubState.seen(curHelp + 1);
+			title.text = seen ? '* ' + OverworldTutorialSubState.NAMES[curHelp].toUpperCase() : '* - - -';
+			title.color = seen ? UndertaleUI.YELLOW : UndertaleUI.GRAY;
+			body.color = seen ? FlxColor.WHITE : UndertaleUI.GRAY;
+			body.text = indent(seen ? OverworldTutorialSubState.ABOUT[curHelp] : "You haven't seen this one yet.");
+			if (focus == 'list') foot2.text = (seen ? '[$accept] Read it again    ' : '') + '[$back] Back';
+			foot2.color = UndertaleUI.GRAY;
+			return;
+		}
 
 		if (onCards)
 		{
@@ -417,11 +561,39 @@ class InventorySubState extends MusicBeatSubstate
 				lines.push(info.unique == true ? "It's one of a kind: it won't come back." : 'You will have to buy another one.');
 				body.text = indent(lines.join('\n'));
 				paintAnswers();
+			case 'ask' if (item.id == Items.QUESTION_BLOCK):
+				title.text = '* Open the $loud?';
+				body.color = UndertaleUI.GRAY;
+				body.text = "  Something is inside.\n  You can't put it back.";
+				paintAnswers();
+			case 'ask' if (item.id == Items.P_BALLOON):
+				title.text = '* Use the $loud?';
+				body.color = UndertaleUI.GRAY;
+				body.text = '  Pick a level in the list\n  and you fly there.';
+				paintAnswers();
+			case 'ask' if (info.onMap == true):
+				title.text = '* Use $loud here?';
+				body.color = UndertaleUI.GRAY;
+				body.text = "  The road ahead of this level opens.\n  It stays unbeaten.";
+				paintAnswers();
+			case 'ask' if (item.id == Items.YOSHI_EGG):
+				title.text = '* Use $loud?';
+				body.color = UndertaleUI.GRAY;
+				body.text = "  It hatches after you beat 3 songs\n  with it. You can't take it back.";
+				paintAnswers();
+			case 'opened':
+				title.text = '* There was a ${loud} inside!';
+				title.color = UndertaleUI.YELLOW;
+				body.text = indent(info.text);
 			case 'ask':
 				title.text = '* Use $loud?';
 				body.color = UndertaleUI.GRAY;
 				body.text = "  It will work in your songs until\n  you beat one. You can't take it back.";
 				paintAnswers();
+			case 'notice' if (notice != null):
+				title.text = "* You can't use it here.";
+				body.color = UndertaleUI.GRAY;
+				body.text = indent(notice);
 			case 'notice' if (item.on):
 				title.text = "* You're already using it.";
 				body.color = UndertaleUI.GRAY;
@@ -436,7 +608,8 @@ class InventorySubState extends MusicBeatSubstate
 				body.text = indent(info.text);
 				foot.text = '  ' + (info.unique == true ? 'One of a kind. ' : '') + 'Worth ${info.sell} EXP.';
 				foot2.color = UndertaleUI.YELLOW;
-				if (item.on) foot2.text = '  In use until you beat a song with it.';
+				if (item.id == Items.YOSHI_EGG && item.on) foot2.text = '  In use. Songs beaten with it: ${Items.eggWins(item)}/${Items.EGG_WINS}.';
+				else if (item.on) foot2.text = '  In use until you beat a song with it.';
 		}
 	}
 

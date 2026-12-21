@@ -128,7 +128,30 @@ def icon(card):
 def icon_art(card):
     light, mid, dark = COLORS[card]
     pal = {'#': K, 'W': W, 'l': light, 'c': mid, 'd': dark}
-    if card == 'yellow':  # la cara de Gaster: avisa de los secretos
+    # las cartas reformadas (20/12/2026, maqueta 02 aprobada): el dado de la amarilla y la nota mala con cruz de la roja; la azul, la
+    # de la lamina 02, y la cafe, la A de la 02b (elegidas el 20/12/2026); la naranja, el corazon partido en zigzag (C de la 02c)
+    # sombreado como la cafe (02d). La verde sigue con su dibujo de antes hasta que elija el ojo en el triangulo (02d)
+    if card == 'orange':  # corazon partido: los fallos quitan la mitad
+        return art(['..ddd...kkk..', '.dlccd.kGggk.', 'dlWWd#kkgHHgk', 'dcWccdd#kgggk', 'dcccd#kkGgggk', '.dcccdd#kggk.', '..dcd#kkGgk..',
+                    '...dcd#kgk...', '....dd#kk....', '.....d#k.....', '......#......'],
+                   dict(pal, g=(72, 72, 86), G=(120, 120, 138), k=(40, 40, 50), H=(170, 170, 186)))
+    if card == 'blue':  # escudo con corazon: el drenaje no entra
+        return art(['ddddddddddd', 'dcccccccccd', 'dccWWcWWccd', 'dcWWWWWWWcd', 'dcWWWWWWWcd', 'dccWWWWWccd', 'dcccWWWcccd',
+                    '.dcccWcccd.', '..dcccccd..', '...dcccd...', '....ddd....'], pal)
+    if card == 'brown':  # la tecla ESPACIO: se pulsa sola
+        return art(['.ddddddddddd.', 'dWlllllllllcd', 'dll#lllll#lcd', 'dll#######lcd', 'dlllllllllccd', 'dcccccccccccd', '.ddddddddddd.'], pal)
+    if card == 'yellow':  # dado: el azar de las vidas que se cuentan
+        return art(['.llllllllll.', 'lWWWWWWWWWWl', 'lW##WWWW##Wl', 'lW##WWWW##Wl', 'lWWWWWWWWWWl', 'lWWWW##WWWWl', 'lWWWW##WWWWl',
+                    'lWWWWWWWWWWl', 'lW##WWWW##Wl', 'lW##WWWW##Wl', 'lWWWWWWWWWWl', '.cccccccccc.', '..dddddddd..'], pal)
+    if card == 'red':  # nota mala con una cruz: las notas malas no hacen nada
+        bad = {'#': K, 'W': W, 'r': (232, 32, 40)}
+        img = new(15, 15)
+        img.alpha_composite(art(['.....g.....', '....gGg....', '...gGGGg...', '..gGGGGGg..', '.gGGGGGGGg.', 'gggGGGGGggg', '...gGGGg...', '...gGGGg...',
+                                 '...gGGGg...', '...ggggg...'], {'g': (70, 70, 84), 'G': (150, 150, 168)}), (0, 0))
+        badge = art(['rrrrrrr', 'rWrrrWr', 'rrWrWrr', 'rrrWrrr', 'rrWrWrr', 'rWrrrWr', 'rrrrrrr'], bad)
+        img.alpha_composite(outline(pad(badge)), (6, 6))
+        return img
+    if card == 'yellow-old':  # la cara de Gaster: avisaba de los secretos (hasta el 20/12/2026)
         return art([
             '....WWWWW....',
             '..WWW#WWWWW..',
@@ -159,7 +182,7 @@ def icon_art(card):
             '....ccccd....',
             '.....ccd.....',
             '......d......'], pal)
-    if card == 'red':  # escudo: se pierde menos vida
+    if card == 'red-old':  # escudo: se perdia menos vida (hasta el 20/12/2026)
         return art([
             'WWWWWWWWWWWWW',
             'WlllllcccccdW',
@@ -175,7 +198,7 @@ def icon_art(card):
             '...WWcdWW....',
             '....WWWWW....',
             '......W......'], pal)
-    if card == 'blue':  # gota de veneno dentro de una burbuja
+    if card == 'blue-old':  # gota de veneno dentro de una burbuja (hasta el 20/12/2026)
         img = new(15, 15)
         d = ImageDraw.Draw(img)
         d.ellipse((0, 0, 14, 14), fill=rgba(mid), outline=rgba(light))
@@ -193,7 +216,7 @@ def icon_art(card):
         d.point((3, 4), W)
         d.point((4, 3), W)
         return img
-    if card == 'orange':  # estrella: mas EXP
+    if card == 'orange-old':  # estrella: mas EXP (hasta el 20/12/2026)
         return art([
             '......W......',
             '.....lWl.....',
@@ -232,7 +255,7 @@ def icon_art(card):
             'yyy#yyy',
             'yyyyyyy'], {'y': (255, 224, 96), '#': K}))), (7, 6))
         return img
-    if card == 'brown':  # calavera con una tirita: se salva de un golpe mortal
+    if card == 'brown-old':  # calavera con una tirita: se salvaba de un golpe mortal (hasta el 20/12/2026)
         return art([
             '...WWWWWWW...',
             '..WWWWWWWWW..',

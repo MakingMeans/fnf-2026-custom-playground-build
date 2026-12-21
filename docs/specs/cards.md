@@ -1,6 +1,9 @@
 # Cartas, inventario, interruptores y tutorial del mapa
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 19/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
+> Cartas reformadas y bloques «!» (diseño del usuario, 20/12/2026; su propuesta, `docs/PROPUESTA_CARTAS.md`): programados el 20/12/2026.
+> Dibujos: la azul (escudo con corazón, lámina 02), la café (tecla ESPACIO, 02b A) y la naranja (corazón partido en zigzag y sombreado, 02d), elegidas
+> y puestas el 20/12/2026. La verde sigue con el de antes hasta que elija el ojo en el triángulo, plano o sombreado (maqueta 02d, `.claude/maquetas-plan-siguiente/`, local).
 
 Los ocho interruptores del mapa no llevan a una canción: se entra a una sala con el botón enorme delante, se pulsa con el ratón
 y sale una **carta** de su color, para siempre. En el mapa, la tecla de **inventario** (I) abre un menú al estilo de Undertale
@@ -19,8 +22,9 @@ La primera vez que se entra al mapa sale un **tutorial** en el cuadro de bienven
 | `source/objects/UndertaleUI.hx` | Cuadros, letras, cartas y corazón de los menús (los usa también la tienda de Gaster) |
 | `source/backend/CardLife.hx` | Las cartas en las canciones con vida propia en enteros (ver «Vidas propias») |
 | `source/objects/CardHud.hx` | Las cartas y los objetos en la canción: abajo a la izquierda los 4 primeros segundos de canción, y otra vez cuando uno actúa |
-| `source/states/PlayState.hx` | Los efectos: `cardSavesLife` (café), `drainHealth` (azul), `secretHint` (amarilla), `holdStrums`/`releaseStrums` (morada) |
-| `source/objects/Note.hx` | Las flechas negras (`Note.BLACK_NOTE`, tipo `Black Note`) |
+| `source/states/PlayState.hx` | Los efectos: `cardDodges`/`autoDodge` y el tope de media barra (café), `drainHealth` y `blueHeal` (azul), `cardIgnoresBadNote` y el triple en `noteMissCommon` (roja), `noHealing` y `updateOrangeClock` (naranja), `holdStrums`/`releaseStrums` y `purpleLock` (morada); los bloques (`addSongBlocks`, `hitBlock`, `updateBlocks`) |
+| `source/objects/Note.hx` | Las flechas negras (`Note.BLACK_NOTE`, tipo `Black Note`) y los bloques (`<Color> Block`, `makeBlock`) |
+| `assets/shared/data/song_blocks.json` | Los bloques de cada canción; lo escribe `tools/song_blocks.py` |
 | `source/states/OverworldState.hx` | `enterSwitch`, `pressSwitch`, `backFromSwitch`, `openTutorial`, `secretExitPending` |
 | `source/backend/TestSave.hx` | La partida en memoria de las pruebas |
 | `tools/build_cards.py` | Dibuja las cartas, el cuadro del tutorial y las flechas negras, y monta el botón, los bloques y la sala (`--preview`: lámina en `%TEMP%`) |
@@ -34,13 +38,21 @@ mismo poder en pequeño— y dorso rojo con la admiración de los interruptores.
 
 | Carta | Índice | Mundo de su interruptor | Efecto |
 |---|---|---|---|
-| Amarilla | 8 | W1 | Suena el susurro de Gaster (`gaster_shop/key_get`) cuando llega un secreto que aún no se ha sacado |
-| Verde | 9 | W2 | +5 % de vida ganada |
-| Roja | 10 | W4 | -5 % de vida perdida |
-| Azul | J | W5 | El veneno no hace daño y el rival no quita vida al cantar |
-| Naranja | Q | W8 | +20 % de EXP al acabar la canción |
-| Morada | K | W9 | Las flechas de arriba no se mueven: ni por scripts Lua o HScript ni por el escenario |
-| Café | A | W10 | El primer ataque de la canción que mataría de un golpe no hace nada |
+Desde el 20/12/2026 (diseño del usuario) cada carta anula un tipo de mecánica y cobra algo a cambio:
+
+| Carta | Índice | Mundo de su interruptor | Lo que anula | Lo que cobra |
+|---|---|---|---|---|
+| Amarilla | 8 | W1 | Donde la vida es un contador (`CardLife.lose`: Ursed, Prey, Somari...), cada golpe tiene un 50 % de no costar nada (suena `danmaku/graze`) | ...y un 5 % de costar el doble (`danmaku/boss_hit_low`) |
+| Verde | 9 | W2 | Lo que tapa la pantalla o las notas no sale (`play.distractionsHidden()`; hoy, el veneno de Bad Day) | Cada nota cura la mitad (`GREEN_HEAL`) |
+| Roja | 10 | W4 | Las notas malas (las que cuentan como fallo al tocarlas) no hacen nada, ni tocadas ni dejadas pasar | Los fallos de notas normales quitan el triple, por nota entera (una larga no cuenta cada trozo) |
+| Azul | J | W5 | El rival no quita vida al cantar (`drainHealth` y la vida que se le restaura en `opponentNoteHit`) | Cada 5 fallos, las notas curan un 10 % menos; con 50, nada |
+| Naranja | Q | W8 | Donde no se puede curar (el escenario pone `play.noHealing` o `cardLife.noHealing`: Godspeed, Ursed), los fallos quitan la mitad | Con un 10 % de vida o menos suena sin parar el aviso de tiempo de Touhou 11 (`danmaku/timeout`) |
+| Morada | K | W9 | Las flechas de arriba no se mueven: ni por scripts Lua o HScript ni por el escenario | Al acabar tu turno se bloquean tus teclas hasta pulsar ESPACIO 8 veces (se puede durante todo el turno del rival); un medidor encima de tus flechas |
+| Café | A | W10 | Los ataques que se esquivan con ESPACIO se esquivan solos (`play.autoDodge()`) | La vida no pasa de la mitad de la barra. En Let There Be Light, los rayos que esquiva la carta cuentan como golpes para su estrella |
+| Negra | JOKER | Lost World | Se pueden pulsar las flechas negras. Sin ella, no; y cada una que se pasa quita un 5 % de la vida (una larga, también un 5 % en total) | — |
+
+La carta amarilla ya no avisa de los secretos (se quitó el susurro: `secretHint` queda vacío para no tocar a quien lo llama) y la naranja ya no da EXP.
+La café ya no salva del primer ataque mortal: `cardSavesLife` devuelve siempre `false`.
 | Negra | JOKER | Lost World | Se pueden pulsar las flechas negras. Sin ella, no; y cada una que se pasa quita un 5 % de la vida (una larga, también un 5 % en total) |
 
 ## Datos
@@ -49,7 +61,7 @@ mismo poder en pequeño— y dorso rojo con la admiración de los interruptores.
 - `overworld_songs.json`: `defaultXP` (500), `repeatPercent` (20) y `songs.<canción>`: `secrets` (`[{time: ms, key: ""}]`;
   con `key`, el secreto es esa llave; sin ella, la salida secreta del nodo).
 - **EXP de una canción = sus segundos por el multiplicador de su dificultad** (19/12/2026; `pre-song-menu.md`). Repetirla da el
-  `repeatPercent` %; la carta naranja, un 20 % más. El campo `xp` ya no se usa; `defaultXP`, solo si no se sabe cuánto dura.
+  `repeatPercent` % (la carta naranja ya no da más; desde el 20/12/2026 eso lo hacen la Lucky Penny y la Gold Coin, `items.md`). El campo `xp` ya no se usa; `defaultXP`, solo si no se sabe cuánto dura.
 - Qué nodo es un interruptor lo dice su imagen (`OverworldData.switchCard`: un nivel con `overworld/nodes/smw_switch`; la carta es
   su animación). No hay que tocar el JSON del mundo, y la canción que tenga puesta no se usa.
 
@@ -63,11 +75,14 @@ mismo poder en pequeño— y dorso rojo con la admiración de los interruptores.
   los de sus interruptores del mapa (`nodes/smw_switch`): los de la hoja, sin pulsar, eran rosa y lila.
 - Una partida de antes que ya tenía superado un interruptor puede volver a entrar y pulsarlo para llevarse la carta.
 - Pulsar un interruptor no da EXP (no hay canción).
-- **Inventario**: dos páginas, ITEMS (`items.md`) y CARDS. Se abre parado en el mapa, con el mapa atenuado detrás y moviéndose (`persistentUpdate`). Confirmar pone o quita la carta; sin sitio,
+- **Inventario**: tres páginas, ITEMS (`items.md`), CARDS y HELP (los cuatro tutoriales, para leerlos otra vez; los que aún no han salido, `- - -`).
+  Arriba, junto a BF, el star power (`OverworldData.starPower`). Se abre parado en el mapa, con el mapa atenuado detrás y moviéndose (`persistentUpdate`). Confirmar pone o quita la carta; sin sitio,
   sale la que llevaba más tiempo puesta. Dentro de una canción no se puede cambiar.
 - **Teclas del mapa** (Opciones → Controles → OVERWORLD): andar, confirmar, cancelar, explorar e inventario (`ow_up`, `ow_left`,
   `ow_down`, `ow_right`, `ow_accept`, `ow_back`, `ow_explore`, `ow_inventory`). Las usan también el inventario, la sala, el tutorial y la tienda.
-- **Tutorial**: cuatro hojas con las teclas que tenga puestas el jugador. Al cerrarlo se apunta `overworldTutorial` y no vuelve a salir.
+- **Tutoriales** (20/12/2026, cuatro): *The Map* (la primera vez: bienvenida, teclas —con la lista de niveles—, mapa y explorar), *Songs and Stars*
+  (al tener star power), *Cards and Blocks* (al tener una carta) e *Items* (al tener un objeto). Cada uno sale una vez (`overworldTutorial` el
+  primero, `overworldTutorials` los demás) y se puede volver a leer en HELP. `OverworldTutorialSubState.due()` dice cuál toca.
 - **Freeplay**: no hay cartas equipadas, objetos ni EXP. Las flechas negras se pueden pulsar si se tiene la carta negra.
 - **EXP**: la de la canción la primera vez que se supera y el 20 % las siguientes (`OverworldData.awardLevelXP`).
 
@@ -76,17 +91,19 @@ mismo poder en pequeño— y dorso rojo con la admiración de los interruptores.
 Algunas canciones no usan la barra de vida: Prey cuenta **anillos**, Hakurei II **estrellas** y SteamUnlocked **corazones**. Para que las
 cartas también valgan ahí, cada escenario crea un `backend/CardLife` al empezar y le pasa lo que gana y lo que pierde:
 
+Con las cartas reformadas (20/12/2026):
+
 | Método | Carta | Qué hace |
 |---|---|---|
-| `gain(n)` | Verde | Devuelve lo que se gana de verdad: +5 %, acumulado (de cada 20 ganadas, una más) |
-| `lose(n)` | Roja | Devuelve lo que se pierde de verdad: −5 %, acumulado (de cada 20 perdidas, una no; de un golpe que quita 40, se quedan 2) |
-| `poison(n)` | Azul | Lo que en esa canción hace de veneno (lo que hay que no tocar) no quita nada: devuelve 0 |
-| `savesLife()` | Café | Lo que va a pasar le deja sin vidas: la primera vez de la canción no pasa (devuelve `true`, ya suena y sale en el HUD) |
+| `gain(n)` | Verde | Devuelve lo que se gana de verdad: la mitad, acumulado (de cada dos ganadas, una) |
+| `lose(n)` | Naranja y amarilla | Con `noHealing` y la naranja, la mitad (de cada dos golpes, uno no cuesta); luego, con la amarilla, 50 % de nada y 5 % del doble |
+| `poison(n)` | Roja | Lo que en esa canción hace de veneno (lo que hay que no tocar) no quita nada: devuelve 0 |
+| `savesLife()` | — | Ya no salva (era la café de antes): devuelve `false` |
 
-Cada vez que una actúa sale en `CardHud`. Si la vida propia es `play.health` (Hakurei II: 2 de vida = 10 estrellas), la verde y la roja
-ya van en `healthGain`/`healthLoss` y solo hacen falta `poison` y `savesLife`.
+Cada vez que una actúa sale en `CardHud`. Si la vida propia es `play.health` (Hakurei II: 2 de vida = 10 estrellas), la verde ya va en
+`healthGain` y la roja y la naranja en `noteMissCommon`. Ursed usa `CardLife` desde el 20/12/2026 (amarilla y naranja en `lostHP`).
 
-## Efectos propios de una canción (planeados, sin programar)
+## Efectos propios de una canción (planeados, sin programar; con las cartas de antes del 20/12/2026, por revisar)
 
 Algunas cartas no tienen nada sobre lo que actuar en una canción concreta. Ahí pueden tener un efecto propio, distinto del general.
 **Decisión del usuario (16/12/2026): se anotan aquí y no se programan todavía.** Antes hay que enseñarle al jugador qué hace cada carta en
@@ -106,15 +123,43 @@ la barra baja la vida 0,1/s hasta el 55 % por `healthLoss` (la roja la reduce; l
 | Hakurei II (estrellas) | `power_NOTE` (por `healthGain`) | Fallos y balas (por `healthLoss`) | Tocar una `danmaku_NOTE` no quita estrella | La que dejaría sin ninguna; después, 2 s de invulnerabilidad |
 | SteamUnlocked (corazones = `play.health`: 2 de vida = 5 corazones) | Notas (por `healthGain`) | Fallos (por `healthLoss`) y golpes de la batalla (`0,5 × healthLoss`) | Los golpes de la batalla (filas y columnas: lo que no hay que tocar) no quitan nada | El golpe de la batalla que dejaría sin corazones; los 0,5 s de invulnerabilidad de siempre |
 
+## Bloques «!» (20/12/2026)
+
+**Solo en los niveles del mapa**: en el Freeplay y en Codes no salen, ni los de `song_blocks.json` ni los del chart (20/12/2026, petición del usuario;
+`PlayState.blocksAllowed`). Diseño del usuario: un bloque del Switch Palace en el carril, sin flecha (`cards/blocks`, de `tools/build_cards.py`). Con el interruptor de su
+color pulsado (su carta en la partida, `Cards.has`) se puede tocar y hace su efecto; si no, sale punteado (`empty_<color>`), ni se toca ni
+cuenta. **Dejarlo pasar nunca es un fallo** (`ignoreNote`), no da puntos ni combo ni cura, y el bot también los toca.
+
+| Bloque | Efecto |
+|---|---|
+| Amarillo | +1 donde la vida es un contador (el escenario pone `play.blockCounter`; en Ursed, medio corazón), sin pasar del máximo |
+| Verde | 10 s sin los dibujos que distraen (`distractionsHidden`) |
+| Rojo | Las 5 notas malas siguientes no hacen nada (se suman: dos bloques, 10) |
+| Azul | 10 s en los que el drenaje del rival cura en vez de quitar |
+| Naranja | 10 s en los que se cura donde no se puede (`noHealing`: cada nota, lo normal de Psych) |
+| Morado | 10 s con las flechas en su sitio (las de al empezar la canción): entran poco a poco y al acabar vuelven poco a poco a lo que haga la canción |
+| Café | El siguiente ataque con ESPACIO se esquiva solo (se suman), y **no cuenta como golpe** en la estrella de Let There Be Light |
+| Negro | Malo: un segundo con la pantalla llena de glitch |
+
+- Otro bloque del mismo color vuelve a empezar los 10 s. Con la carta del mismo color, el bloque no añade nada (ya se tiene).
+- Abajo a la izquierda, lo que dura cada uno (icono, segundos y una barra) o lo que queda (`x5`, `x1`).
+- Dónde van (`tools/song_blocks.py`, por paso de la canción; el script busca un carril sin notas a ±250 ms): **Ursed**, 4 amarillos (pasos 352,
+  640, 928 y 1216); **Red Terror**, 2 morados al empezar las partes que más mueven las flechas (900 y 2052); **Let There Be Light**, 3 cafés antes
+  de los rayos más difíciles (1448, 2200 y 2404). También se pueden poner en el editor de charts con los tipos `Yellow Block`... `Black Block`.
+
 ## Invariantes (no romper)
 
 - R dos veces en un mundo no quita las cartas: son permanentes (petición del usuario).
 - Un escenario que quite vida porque el rival canta tiene que usar `play.drainHealth`, no `health -=`.
-- Un ataque nuevo que mate de un golpe: si quita más de una barra (2) ya lo para la café en `set_health`; si deja la vida a un valor fijo, hay
-  que preguntar antes a `play.cardSavesLife()`. Una canción con vida propia en enteros (anillos, estrellas, corazones) pasa por `CardLife`
+- Un ataque nuevo que se esquive con ESPACIO tiene que preguntar a `play.autoDodge()` al llegar (carta y bloque café). Hoy lo hacen Let There Be
+  Light (`RayAttacks`, que separa carta y bloque), Termination, Perseverance, Trick or Trouble y Fleetway; **faltan** Avulsion, Broken Reality,
+  Crossed Out y su Nightmare, Hakurei II, Prey, Turmoil y Vamp (se hará al repartir sus canciones por los mundos).
+- Lo que tape la pantalla o las notas tiene que no salir con `play.distractionsHidden()` (hoy, solo Bad Day); lo mismo, al repartir las canciones.
+- Una canción donde no se pueda curar tiene que poner `play.noHealing` (o `cardLife.noHealing`) para la naranja. Una canción con vida propia en enteros (anillos, estrellas, corazones) pasa por `CardLife`
   (abajo): desde el 16/12/2026 los anillos de Prey sí cuentan, por la revisión del usuario («cartas y vida en steamunlocked, prey, hakurei II»).
-- Un escenario que mueva las flechas por su cuenta tiene que no hacerlo con `Cards.on('purple')`.
-- El veneno con la carta azul sigue contando como fallo: solo no hace daño.
+- Un escenario que mueva las flechas por su cuenta tiene que no hacerlo con `Cards.on('purple')`, y mirarlo **cada fotograma** (no solo al
+  empezar): el bloque morado mete `purple` en `Cards.active` durante sus 10 s. El bloqueo de teclas solo va con la carta de verdad (`purpleCard`).
+- Una nota mala con la carta roja (o un bloque rojo) no cuenta como fallo ni hace daño.
 - Con `persistentUpdate`, Flixel no borra las teclas al abrir un subestado, y su primer `update` llega en el mismo fotograma: lo que se abra con una
   tecla encima del mapa tiene que saltarse ese primer `update` (`opening` en `InventorySubState`), o esa pulsación también le llega.
 
@@ -124,7 +169,9 @@ la barra baja la vida 0,1/s hasta el 55 % por `healthLoss` (la roja la reduce; l
   `-gaster-shop <t> -shop-menu` o `-shop-buy`. `-shot -press "ow_inventory@1.5,ow_right@2,ow_accept@2.3"` maneja el inventario con las
   acciones del juego (no son teclas simuladas). Con `-cards all|a,b`, `-equip a,b`, `-slots 2`, `-xp <n>` se prepara la partida de la prueba.
 - El recorrido completo (nivel del mapa → EXP → mapa): `-overworld <copia zz_> -mute -enter 2 -snap 1,2,...`.
-- En una canción: `-song <c> -test -card brown -blast 18` (`-blast`: un ataque mortal en ese segundo).
+- En una canción: `-song <c> -test -card <carta> -lifelog` (la vida y los fallos de cada segundo). Los bloques, con `-cards all` (se tienen
+  todos los interruptores): `run_songtest.ps1 -Song ursed -WinShots "35.9,36.5" -Extra "-start 32 -cards all"`; en Let There Be Light,
+  `-nododge` para que el bot no esquive y se vea el café.
 - `-snap 1,2.5`: capturas en esos segundos en cualquier pantalla. La captura interna pinta opaco lo que es medio transparente encima
   del mapa (el fondo del inventario): para eso, capturar la ventana con PrintWindow.
 
@@ -132,6 +179,7 @@ la barra baja la vida 0,1/s hasta el 55 % por `healthLoss` (la roja la reduce; l
 
 | Fecha | Cambio |
 |---|---|
+| 20/12/2026 | Cartas reformadas (diseño del usuario): cada una anula una mecánica y cobra algo. Dibujos nuevos de la amarilla (dado) y la roja (nota mala con cruz). Bloques «!» en Ursed, Red Terror y Let There Be Light |
 | 19/12/2026 | El inventario tiene dos páginas: los objetos y las cartas |
 | 14/12/2026 | Cartas, inventario, salas de los interruptores, tutorial, EXP por canción y flechas negras |
 | 14/12/2026 | Botón, bloques y sala, con los dibujos del Switch Palace de SMW (la hoja del usuario) |

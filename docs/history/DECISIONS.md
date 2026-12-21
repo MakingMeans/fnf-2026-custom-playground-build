@@ -230,3 +230,47 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Seis canciones más, y con ellas se cierra lo de añadir canciones: Godspeed y las dos de Sunky (Vanilla Milk y Chocolate Milk) de Vs Sonic.exe, y Mario Sing and Game Rythm 9, Abandoned y Unbeatable de Mario's Madness | 18/12/2026 |
 | Dos más: Night of Nights de `fnf-2024-copy-paste` (el antiguo `ogmod`: solo esa, y a Extras con el título «Night of Nights (Classic)», que puse yo porque ya había otra) y Perfect Math de Cirno's Funky Rappin', en Extras | 19/12/2026 |
 | La Sakuya de `fnf-2024-copy-paste` sustituye a la de Touhou Funkin' en Lunadial, Flowering Night y Night of Nights | 19/12/2026 |
+| El rótulo de las canciones sin estilo propio, el de FNF 2024 Copy-Paste (la barra con la nota musical), no la franja | 19/12/2026 |
+| Red Terror, con más calidad: cámara, tramos oscuros con la música, Doll quita vida y flechas que se mueven, un poco desafiante pero no difícil | 19/12/2026 |
+| Let There Be Light: las flechas del jugador empiezan a la izquierda y van al centro con un movimiento; rayos que se esquivan como las sierras de QT (media vida cada uno), con una misión de esquivarlos todos | 19/12/2026 |
+| Con todas las estrellas de Let There Be Light, una nota (que no es un objeto) con el código PIPIPI CRIES, que abre y carga PoPiPo. Fuera todos los códigos de antes; escribir uno sin su nota dice que el jugador no debería saberlo | 19/12/2026 |
+| Cuatro canciones más de FNF 2024 Copy-Paste: Su Vecindad, Blackened (sin los errores de script que salían en el mod), Power Hour y Daisuki | 19/12/2026 |
+| Las cartas se reforman para que sean útiles y equilibradas, menos la negra, que no se toca. Habrá flechas de bloque, una por interruptor: apagadas no hacen nada ni cuentan; encendidas, un efecto por color, y solo en algunas canciones difíciles. Falta que elija los efectos (`PROPUESTA_CARTAS.md`) | 19/12/2026 |
+| Catorce danmakus, uno por castillo numerado, de menos a más difíciles, con los patrones de `touhou-tales`. El de W1 le gustó. Falta que apruebe el reparto (`PLAN_DANMAKUS.md`) | 19/12/2026 |
+| En el danmaku, vidas y bombas con estrellas; de EXTRAS a elegir jugable, con movimiento y sin oscurecer; los sonidos de EXTRAS, los del menú principal | 19/12/2026 |
+| Red Terror pasa a dificultad 4, Ursed a 4 y Let There Be Light a 6 (por programar, `PLAN_SIGUIENTE.md`) | 20/12/2026 |
+| La llave de Bad Day se puede conseguir siempre, aunque ya se tenga (por programar) | 20/12/2026 |
+| El combo y la precisión, fuera del recorrido de las notas, solo en las 43 canciones de vídeo del Vocaloid Pack y en Let There Be Light, sin que se note mucho el cambio (por programar) | 20/12/2026 |
+| El rayo de Let There Be Light quita el 35 % de la vida, con la misma ventana para esquivar, y la misión es que peguen 5 veces o menos (por programar) | 20/12/2026 |
+| Una pantalla en el mapa con los niveles del mundo, sus estrellas y su puntuación, como la de *Super Mario 3D World* pero al estilo de Undertale (por programar) | 20/12/2026 |
+| Un secreto se abre como un camino normal: sin el sonido de la capa y sin texto que lo anuncie (por programar) | 20/12/2026 |
+| Las cartas son diseño suyo: cada una anula un tipo de mecánica y cobra algo a cambio (`PROPUESTA_CARTAS.md`); la negra no se toca (por programar) | 20/12/2026 |
+| Las flechas de bloque conservan el dibujo del bloque con la admiración, sin flecha dibujada; siguen siendo notas que se tocan. Cada color contrarresta un momento la mecánica de su carta; efectos en `PROPUESTA_CARTAS.md`, sin ponerlos aún en ninguna canción | 20/12/2026 |
+| Bloques: el negro es malo y no da nada; dejar pasar un bloque nunca es un fallo; habrá pocos, y si se toca otro igual con el efecto activo, los de tiempo vuelven a 10 s y el rojo y el café se suman; las notas malas que castigan al dejarlas pasar también gastan una de las cinco del rojo | 20/12/2026 |
+| Bloques: el amarillo no pasa del máximo y el morado devuelve las flechas poco a poco. Los primeros, por ahora solo anotados: unos 4 amarillos en Ursed, 2 morados en Red Terror y 3 café en Let There Be Light | 20/12/2026 |
+| Star power: todas las estrellas sacadas en el overworld, sumadas; podrá bloquear algún camino o alguna compra de Gaster, y se explica en el tutorial de las estrellas (por programar) | 20/12/2026 |
+| Gaster pregunta si está seguro antes de venderle algo al jugador; lista de objetos genéricos en `PLAN_SIGUIENTE.md` (por programar) | 20/12/2026 |
+| Future Sound y Fantasy Girl 01 van en el grupo FNF 2024 Copy-Paste (por programar) | 20/12/2026 |
+| Aprueba `PLAN_SIGUIENTE.md`, sus cartas y los bloques, pero primero maquetas de todo lo que se ve; se programa cuando diga qué le parecen | 20/12/2026 |
+| Al ver las maquetas: se programa ya `PLAN_SIGUIENTE.md` con sus cartas y bloques; las correcciones, en su sección 0 | 20/12/2026 |
+| Lista de niveles: los interruptores dan 1 de star power (W1, 18); premios sin GOT!, con color si se tienen y oscuros si no; iconos de la barra de vida del rival (Vocaloid: Miku de Miku Funkin' Project) | 20/12/2026 |
+| Icono del ejecutable: 夜 (la A) | 20/12/2026 |
+| Logros: dibujos trazados como los originales, no pixel art; los de cada mundo, distintos entre sí y de los demás | 20/12/2026 |
+| Cartas: proponer otros dibujos para la naranja, la café, la verde y la azul | 20/12/2026 |
+| Cartas: la azul, la de la lámina 02 (escudo con corazón); la café, la A de la 02b (tecla ESPACIO); la verde y la naranja, las de la lámina 02 con otro estilo de ojo y de corazón (maqueta 02c, por elegir) | 20/12/2026 |
+| Cartas: la naranja, la C (grieta en zigzag) sombreada como la café; la verde, ver una versión con el ojo en el triángulo (02d: plana o sombreada) | 20/12/2026 |
+| Cartas: le gusta el estilo sombreado de la verde y la naranja; ver todas así (02e). La verde, la B sombreada | 20/12/2026 |
+| Logros: la versión 2 (07e, el pixel de la 07 con marco y fondo nuevos). Anotar sus reglas de diseño para hacer igual los que falten (`specs/achievement-art.md`) | 20/12/2026 |
+| Bloques «!»: no salen en el Freeplay, solo en los niveles del mapa | 20/12/2026 |
+| Hoja de SMW (objetos animados: hongo, estrellas, alas...) para guardar y usar; el hongo del 1-Up, el de SMW. Remasterizar los dibujos de los objetos a partir de ella | 20/12/2026 |
+| Le gusta el estilo de los objetos remasterizados (05d). Las hojas de SMW (la de objetos animados y la de estáticos) son para **objetos nuevos**, no para cambiar los que hay; las dos, bien guardadas para usarlas más adelante, como las de los mapas. Tiene claros el hongo rojo, la flor de fuego, la pluma y el botón P | 20/12/2026 |
+| Objetos nuevos (05e): le gustan todos menos los dos P-Switch (demasiado fuertes y complicados de programar): nuevas propuestas para esos dos. El huevo de Yoshi, el de su hoja de Yoshi (Sonikku). Programar y compilar cuando dé el visto bueno | 20/12/2026 |
+| Los P-Switch, la opción B con más EXP: el azul, tras el primer fallo y durante 10 s, +3 EXP por nota tocada; el gris, al ganar, +5 EXP por cada SICK! de los últimos 30 s | 20/12/2026 |
+| Con los opcionales: P-Balloon, la llave de Bad Day y la nota con código con los sprites de SMW. Programar y compilar ya | 20/12/2026 |
+| P-Balloon: en el mapa lleva al nivel que se elija en la lista de niveles de cada mundo; solo lleva al nodo, no entra | 20/12/2026 |
+| Decidido por mí al programarlos: precios de la 05e (P-Balloon, 300) y venta a la sexta parte; la EXP fija va aparte de monedas y calavera; el ? Block saca uno de los once genéricos; el 1-Up del Yoshi Egg queda sin usar en su hueco; los que curan o protegen la barra no hacen nada con vida propia | 20/12/2026 |
+| Logros: tampoco le gustan los de la 07c; probar tres: con los iconos de la barra de vida, con el pixel de la 07 y otro marco y fondo, y con dibujos propios en pixel con fondo pixel (07d, 07e, 07f), mirando cómo los hace Vs Sonic.exe | 20/12/2026 |
+| Portadas del Freeplay: las de AUTO están mal; las buenas son Poems n' Thorns y High School Conflict (el escenario de fondo, poco desenfocado, y el rival grande, cortado por abajo como una foto). Rehacer así todas las que no tengan portada oficial del mod | 20/12/2026 |
+| Logros: no le gustan los de la 07b; los dibujos son los ya decididos en la 07 (castillo del mapa, estrella, Reimu, bomba tachada, estrella del Warp Zone, interruptor, champiñón, punto rojo, BF con aureola), solo que trazados (maqueta 07c; falta elegir cómo se distinguen los de cada mundo) | 20/12/2026 |
+| Menú de pausa de siempre: idéntico al de Touhou 11, con las opciones de la pausa de Psych y con sus efectos de sonido; antes de la release. Mandó una captura del juego (parche inglés): mejorar la calidad | 20/12/2026 |
+| Decidido por mí en la pausa: las frases del parche inglés en Gabriola y los nombres pequeños en Bahnschrift, dibujados en el atlas (las letras no van en el juego); frases propias para lo que Touhou no tiene (Options = Adjust the Settings, Exit = Leave this Performance, las del modo charting); «Really?» con el cursor en Yes antes de Restart Song y Exit to menu, como Touhou; Esc en «Really?» vuelve a la lista; fondo al 82 %; la canción, la dificultad y las muertes siguen arriba a la derecha, en las letras de los menús Hakurei II | 20/12/2026 |

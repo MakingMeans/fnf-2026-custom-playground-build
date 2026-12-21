@@ -23,6 +23,10 @@ import states.stages.objects.VocaloidHUD;
  */
 class VocaloidVideoStage extends BaseStage
 {
+	/** Las que llevan el SICK!! a la derecha de las flechas; las demas, a la izquierda (tools/vocaloid_combo_side.py, 20/12/2026). */
+	static final COMBO_RIGHT:Array<String> = ['bad-apple', 'ievan-polkka', 'konton-boogie', 'medicine', 'mesmerizer', 'monitoring-best-friend-remix',
+		'rabbit-hole', 'rabbit-hole-metal', 'rot-for-clout', 'so-sorry', 'spoken-for', 'tetoris', 'toxic-gossip-train', 'weathergirl', 'world-is-mine'];
+
 	var video:SyncedVideo;
 	var play(get, never):PlayState;
 	inline function get_play():PlayState return PlayState.instance;
@@ -45,6 +49,8 @@ class VocaloidVideoStage extends BaseStage
 
 	override function createPost()
 	{
+		// el SICK!! y el combo, justo al lado de las flechas (no tapan las notas que suben), por donde el video deja mas sitio
+		play.comboSide = COMBO_RIGHT.contains(Paths.formatToSongPath(PlayState.SONG.song)) ? 1 : -1;
 		// lo que oculta el Lua del mod: personajes de relleno y puntuacion (la barra y los iconos, VocaloidHUD)
 		for (char in [boyfriend, dad, gf])
 			if (char != null) char.visible = false;

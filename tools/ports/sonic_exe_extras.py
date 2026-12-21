@@ -919,7 +919,8 @@ def port_vanilla_milk(mod):
 def port_chocolate_milk(mod):
     names = CM_CHARACTERS
     sunky_common(mod)
-    notes, events = chart(mod, SUNKY + 'data/chocolate-milk/chocolate-milk.json', CM, names, 'sunkeh', 'sunky/NOTE_assets')
+    notes, events = chart(mod, SUNKY + 'data/chocolate-milk/chocolate-milk.json', CM, names, 'sunkeh', 'sunky/NOTE_assets',
+                          {'gfVersion': names['gf-sunkeh']})  # la del banco con los cereales (port_chart pone la de siempre)
     for name in ('cameraSettings.json', 'healthProps.json'):
         copy(mod, SUNKY + 'data/chocolate-milk/' + name, 'data/chocolate-milk/' + name)
     stage_json(mod, SUNKY + 'stages/sunkeh.json', 'sunkeh', stageUI='normal')

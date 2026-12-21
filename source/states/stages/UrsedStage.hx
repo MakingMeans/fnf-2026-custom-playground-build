@@ -38,6 +38,7 @@ class UrsedStage extends BaseStage
 	var bfIcon:FlxSprite;
 	var oppIcon:FlxSprite;
 	var curHealth:Int;
+	var cardLife:backend.CardLife = new backend.CardLife();
 	var invincTime:Float;
 	var dying:Bool;
 	var lockConductor:Bool;
@@ -75,6 +76,8 @@ class UrsedStage extends BaseStage
 
 	override function createPost()
 	{
+		play.blockCounter = function(halves:Int) healHearts(halves); // bloque amarillo: medio corazon, sin pasar del maximo
+		cardLife.noHealing = true; // las notas no curan corazones: carta naranja, la mitad
 		// el game over reutiliza el BF de la partida (no carga otro)
 		GameOverSubstate.characterName = boyfriend.curCharacter;
 
@@ -271,6 +274,13 @@ class UrsedStage extends BaseStage
 	function lostHP()
 	{
 		if (invincTime > 0 || dying) return;
+		// carta amarilla (20/12/2026): el golpe puede no costar nada (o costar el doble)
+		var lost:Int = cardLife.lose(1);
+		if (lost < 1)
+		{
+			invincTime = 1;
+			return;
+		}
 
 		FlxFlicker.flicker(boyfriend, 1, 0.08, true, true, function(_)
 		{
@@ -281,7 +291,7 @@ class UrsedStage extends BaseStage
 		boyfriend.skipDance = true;
 		invincTime = 1;
 
-		curHealth -= 1;
+		curHealth -= lost;
 		showHearts();
 
 		if (curHealth < 0)

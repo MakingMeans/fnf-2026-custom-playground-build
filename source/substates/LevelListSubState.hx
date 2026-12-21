@@ -1,0 +1,412 @@
+package substates;
+
+import backend.Cards;
+import backend.Highscore;
+import backend.Items;
+import backend.OverworldData;
+import backend.WeekData;
+import objects.HealthIcon;
+import objects.UndertaleUI;
+
+/**
+ * La lista de niveles del mundo (20/12/2026, peticion del usuario): como la "Course List" de Super Mario 3D World, con el
+ * estilo de Undertale del inventario. Se abre en el mapa con 'ow_levels' (L por defecto, en Controles) y se maneja con las
+ * teclas del mapa: arriba y abajo, los niveles; izquierda y derecha, los otros mundos ya visitados.
+ *
+ * Cada fila es un nodo con estrellas (los niveles con cancion y los interruptores, cuya estrella es pulsarlo): el icono de la
+ * barra de vida del rival (el que usaba el Freeplay antes de las portadas; las del pack Vocaloid, el de Miku de Miku Funkin'
+ * Project), el nombre, sus estrellas, el record, la precision y los menos fallos, y el premio de tenerlas todas, con su color
+ * si ya se tiene y oscuro si no. Lo que aun no se ha abierto sale como ? ? ?. Abajo, las misiones de la fila elegida.
+ * Con `onPick` (el P-Balloon, 20/12/2026) sirve para elegir un nivel abierto: aceptar lo elige y volver lo cierra sin elegir.
+ * Ver docs/specs/level-list.md.
+ */
+class LevelListSubState extends MusicBeatSubstate
+{
+	static inline final ROWS:Int = 12;
+	static inline final ROW_H:Float = 35;
+	static inline final LIST_Y:Float = 178;
+	static inline final COL_NAME:Float = 140;
+	static inline final COL_STARS:Float = 560;
+	static inline final COL_BEST:Float = 700;
+	static inline final COL_ACC:Float = 868;
+	static inline final COL_MISS:Float = 1012;
+	static inline final COL_REWARD:Float = 1150;
+	static final LOCKED:FlxColor = 0xFF5A5A64;
+	static final NONE:FlxColor = 0xFF6E6E78;
+	/** Un premio que aun no se tiene: oscurecido. */
+	static final DARK:FlxColor = 0xFF4A4A4A;
+	/** El icono que no tienen las canciones sin rival propio (las de video del pack Vocaloid). */
+	static inline final MIKU_ICON:String = 'pf-miku';
+
+	/** cancion -> icono de la barra de vida, de las semanas (WeekData), como el Freeplay de antes. */
+	static var songIcons:Map<String, String> = null;
+	/** El ultimo mundo y fila: se vuelve a ellos al abrirla otra vez. */
+	static var lastWorld:String = null;
+	static var lastRow:Int = 0;
+
+	var world:String;
+	var file:OverworldFile;
+	var worlds:Array<String>;
+	var nodes:Array<OverworldNodeFile> = [];
+	var cur:Int = 0;
+	var top:Int = 0;
+	var opening:Bool = true;
+	var page:FlxTypedGroup<FlxSprite>;
+	/** P-Balloon: a quien se le dice el nivel elegido (mundo y nodo); null = la lista de siempre. */
+	var onPick:(String, OverworldNodeFile) -> Void;
+
+	public function new(camera:FlxCamera, world:String, ?onPick:(String, OverworldNodeFile) -> Void)
+	{
+		super();
+		cameras = [camera];
+		this.world = world;
+		this.onPick = onPick;
+	}
+
+	override function create()
+	{
+		super.create();
+
+		var dim:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
+		dim.alpha = 0.75;
+		dim.scrollFactor.set();
+		add(dim);
+		add(UndertaleUI.box(40, 20, 1200, 100));
+		add(UndertaleUI.box(40, 134, 1200, 474));
+		add(UndertaleUI.box(40, 620, 1200, 84));
+		var heads:Array<{name:String, x:Float}> = [
+			{name: 'STARS', x: COL_STARS}, {name: 'BEST', x: COL_BEST}, {name: 'ACCURACY', x: COL_ACC}, {name: 'MISSES', x: COL_MISS},
+			{name: 'REWARD', x: COL_REWARD - 10}
+		];
+		for (head in heads) add(UndertaleUI.text(head.x, 150, 200, head.name, UndertaleUI.GRAY, LEFT, 16));
+		if (onPick == null) add(UndertaleUI.text(1060, 664, 160, 'BACK', FlxColor.WHITE, RIGHT, 24, UndertaleUI.HUD_FONT));
+		else
+		{
+			var accept:String = backend.InputFormatter.actionName('ow_accept');
+			var back:String = backend.InputFormatter.actionName('ow_back');
+			// en la cabecera de la lista, a la izquierda de STARS: abajo a la derecha esta el record del remix
+			add(UndertaleUI.text(100, 150, 440, '[$accept] FLY HERE   [$back] BACK', UndertaleUI.YELLOW, LEFT, 16));
+		}
+
+		page = new FlxTypedGroup<FlxSprite>();
+		add(page);
+
+		worlds = [for (name in OverworldData.listWorlds()) if (name == world || (order(name) < 1000 && OverworldData.isWorldVisited(name))) name];
+		worlds.sort((a, b) -> order(a) - order(b));
+		if (lastWorld == world) cur = lastRow;
+		load(world);
+	}
+
+	/** El orden de los mundos: W0, W1... W14, los X y Lost World; lo que no es un mundo del juego (pruebas), fuera. */
+	static function order(name:String):Int
+	{
+		if (name == 'worldl') return 200;
+		if (!name.startsWith('world')) return 1000;
+		var rest:String = name.substr(5);
+		if (rest.endsWith('x'))
+		{
+			var n:Null<Int> = Std.parseInt(rest.substr(0, rest.length - 1));
+			return n == null ? 1000 : 100 + n;
+		}
+		var n:Null<Int> = Std.parseInt(rest);
+		return n == null ? 1000 : n;
+	}
+
+	/** "WORLD 1" y "W1" (Lost World: "LOST WORLD" y "LW"). */
+	static function label(name:String, short:Bool):String
+	{
+		if (name == 'worldl') return short ? 'LW' : 'LOST WORLD';
+		var n:String = name.startsWith('world') ? name.substr(5).toUpperCase() : name.toUpperCase();
+		return short ? 'W' + n : 'WORLD ' + n;
+	}
+
+	function load(name:String)
+	{
+		world = name;
+		file = OverworldData.loadCached(name);
+		nodes = file == null ? [] : [for (node in file.nodes) if (OverworldData.stars(node).length > 0) node];
+		cur = Std.int(FlxMath.bound(cur, 0, Math.max(0, nodes.length - 1)));
+		top = Std.int(FlxMath.bound(cur - ROWS + 1, 0, Math.max(0, nodes.length - ROWS)));
+		redraw();
+	}
+
+	// ------------------------------------------------------------------ dibujo
+	function put(spr:FlxSprite):FlxSprite
+	{
+		spr.scrollFactor.set();
+		page.add(spr);
+		return spr;
+	}
+
+	inline function text(x:Float, y:Float, width:Float, content:String, color:FlxColor, size:Int = 32, align:flixel.text.FlxText.FlxTextAlign = LEFT,
+			font:String = UndertaleUI.FONT):FlxText
+		return cast put(UndertaleUI.text(x, y, width, content, color, align, size, font));
+
+	function redraw()
+	{
+		for (spr in page.members) if (spr != null) spr.destroy();
+		page.clear();
+		if (file == null) return;
+
+		// cabecera: el mundo, sus estrellas y el star power de toda la partida; a los lados, los mundos de al lado
+		var at:Int = worlds.indexOf(world);
+		if (at > 0) text(56, 46, 200, '< ' + label(worlds[at - 1], true), UndertaleUI.GRAY, 32, LEFT, UndertaleUI.HUD_FONT);
+		if (at > -1 && at < worlds.length - 1) text(1024, 46, 200, label(worlds[at + 1], true) + ' >', UndertaleUI.GRAY, 32, RIGHT, UndertaleUI.HUD_FONT);
+		text(340, 30, 600, label(world, false), UndertaleUI.YELLOW, 32, CENTER, UndertaleUI.HUD_FONT);
+		var shown:String = file.displayName != null ? file.displayName.toUpperCase() : '';
+		text(340, 68, 600, shown, FlxColor.WHITE, 24, CENTER, UndertaleUI.HUD_FONT);
+		var count:Array<Int> = OverworldData.worldStars(world, file);
+		put(UndertaleUI.star(220, 40, 'map_full', 3));
+		text(260, 38, 160, '${count[0]}/${count[1]}', FlxColor.WHITE);
+		text(220, 82, 200, 'STAR POWER ${OverworldData.starPower()}', UndertaleUI.GRAY, 16);
+		var cleared:Array<Int> = OverworldData.levelCount(world, file);
+		var secrets:Array<Int> = OverworldData.secretCount(world, file);
+		if (cleared[1] > 0) text(800, 44, 230, 'CLEARED ${cleared[0]}/${cleared[1]}', FlxColor.WHITE, 16, RIGHT);
+		if (secrets[1] > 0) text(800, 70, 230, 'SECRETS ${secrets[0]}/${secrets[1]}', FlxColor.WHITE, 16, RIGHT);
+
+		for (i in 0...Std.int(Math.min(ROWS, nodes.length - top)))
+			row(nodes[top + i], LIST_Y + i * ROW_H, top + i == cur);
+		if (top > 0) text(1180, 150, 40, '^', UndertaleUI.GRAY, 16);
+		if (top + ROWS < nodes.length) text(1180, 586, 40, 'v', UndertaleUI.GRAY, 16);
+
+		details(nodes[cur]);
+	}
+
+	function row(node:OverworldNodeFile, y:Float, selected:Bool)
+	{
+		if (selected) put(UndertaleUI.heart(1)).setPosition(58, y + 9);
+		if (!isOpen(node))
+		{
+			text(COL_NAME, y, 400, '? ? ?', LOCKED);
+			return;
+		}
+
+		var card:String = OverworldData.switchCard(node);
+		var icon:FlxSprite;
+		if (card != null)
+		{
+			icon = states.OverworldState.buildSprite(node.image, node.anim, 0, false);
+			icon.scale.set(2, 2);
+			icon.updateHitbox();
+		}
+		else
+		{
+			var health:HealthIcon = new HealthIcon(iconFor(node.song));
+			health.autoAdjustOffset = false;
+			health.scale.set(0.27, 0.27);
+			health.updateHitbox();
+			icon = health;
+		}
+		icon.setPosition(Math.round(104 - icon.width / 2), Math.round(y + 17 - icon.height / 2));
+		put(icon);
+
+		var name:String = node.name != null && node.name.length > 0 ? node.name : node.id;
+		if (onPick != null && isHere(node)) name += ' (HERE)'; // P-Balloon: alli ya esta BF
+		text(COL_NAME, y, 410, name, selected ? UndertaleUI.YELLOW : FlxColor.WHITE);
+
+		var x:Float = COL_STARS;
+		for (star in OverworldData.stars(node))
+		{
+			put(UndertaleUI.star(x, y + 5, OverworldData.hasStar(world, node, star) ? 'menu_full' : 'menu_empty', 2));
+			x += 34;
+		}
+
+		if (card != null)
+		{
+			var pressed:Bool = OverworldData.isCompleted(world, node.id);
+			text(COL_BEST, y, 300, pressed ? 'PRESSED' : '---', pressed ? FlxColor.WHITE : NONE);
+		}
+		else
+		{
+			var best:Array<String> = record(node.song);
+			var played:Bool = best != null;
+			text(COL_BEST, y, 168, played ? best[0] : '---', played ? FlxColor.WHITE : NONE);
+			text(COL_ACC, y, 144, played ? best[1] : '---', played ? FlxColor.WHITE : NONE);
+			text(COL_MISS, y, 128, played ? best[2] : '---', played ? FlxColor.WHITE : NONE);
+		}
+
+		var prize:FlxSprite = reward(node);
+		if (prize != null)
+		{
+			prize.setPosition(Math.round(COL_REWARD + 18 - prize.width / 2), Math.round(y + 17 - prize.height / 2));
+			if (!rewardTaken(node)) prize.color = DARK;
+			put(prize);
+		}
+	}
+
+	/** P-Balloon: BF ya esta en ese nodo. */
+	function isHere(node:OverworldNodeFile):Bool
+		return world == states.OverworldState.curWorld && node.id == states.OverworldState.curNodeId;
+
+	/** Si la fila se ensena: abierto o ya superado. */
+	function isOpen(node:OverworldNodeFile):Bool
+		return OverworldData.isUnlocked(world, file, node) || OverworldData.isCompleted(world, node.id);
+
+	/** [record, precision, fallos] de una cancion, o null si no se ha acabado nunca. */
+	static function record(song:String):Array<String>
+	{
+		var key:String = Highscore.formatSong(song, 0);
+		var score:Int = Highscore.songScores.exists(key) ? Highscore.songScores.get(key) : 0;
+		if (score <= 0) return null;
+		var rating:Float = Highscore.songRating.exists(key) ? Highscore.songRating.get(key) * 100 : 0;
+		var misses:Int = Highscore.getMisses(song);
+		return [flixel.util.FlxStringUtil.formatMoney(score, false), '${CoolUtil.floorDecimal(rating, 2)}%', misses > -1 ? '$misses' : '-'];
+	}
+
+	/** El dibujo del premio de tener todas las estrellas: la carta, el objeto, la nota o el camino secreto. */
+	function reward(node:OverworldNodeFile):FlxSprite
+	{
+		var card:String = OverworldData.switchCard(node);
+		if (card != null) return UndertaleUI.card(0, 0, card, 0.7);
+		if (node.item != null && Items.info(node.item) != null) return UndertaleUI.item(0, 0, node.item, 2);
+		if (node.note != null && node.note.length > 0) return UndertaleUI.item(0, 0, 'note', 2);
+		if (OverworldData.hasSecret(file, node)) return UndertaleUI.picture(0, 0, 'items/secret_path', 2); // el del menu previo
+		return null;
+	}
+
+	function rewardTaken(node:OverworldNodeFile):Bool
+	{
+		var card:String = OverworldData.switchCard(node);
+		if (card != null) return Cards.has(card);
+		if (node.item != null && Items.info(node.item) != null) return Items.nodeGave(world, node.id);
+		if (node.note != null && node.note.length > 0) return states.CodesState.notes().contains(node.note);
+		return OverworldData.isSecretCompleted(world, node.id);
+	}
+
+	/** Abajo: las estrellas de la fila elegida, lo que da tenerlas todas y, si tiene remix, su record. */
+	function details(node:OverworldNodeFile)
+	{
+		if (node == null) return;
+		if (!isOpen(node))
+		{
+			text(70, 640, 900, 'Not open yet.', NONE, 16);
+			return;
+		}
+
+		var card:String = OverworldData.switchCard(node);
+		var x:Float = 70;
+		for (star in OverworldData.stars(node))
+		{
+			var has:Bool = OverworldData.hasStar(world, node, star);
+			put(UndertaleUI.star(x, 640, has ? 'menu_full' : 'menu_empty', 2));
+			var line:FlxText = text(x + 30, 640, 520, card != null ? 'Press the switch' : PreSongSubState.describe(star), has ? FlxColor.WHITE : 0xFFCDCDD6, 16);
+			x += 30 + line.textField.textWidth + 34;
+		}
+
+		var prize:String = null;
+		if (card != null) prize = 'Gives the ${Cards.info(card).name} and 1 star power';
+		else
+		{
+			var what:String = null;
+			if (node.item != null && Items.info(node.item) != null) what = Items.info(node.item).name;
+			else if (node.note != null && node.note.length > 0) what = 'a note with a code';
+			else if (OverworldData.hasSecret(file, node)) what = 'a secret path';
+			if (what != null)
+			{
+				var byStars:Bool = node.missions != null && node.missions.length > 0;
+				prize = (byStars ? 'All stars: ' : 'Secret exit: ') + what;
+			}
+		}
+		if (prize != null) text(70, 668, 700, prize, UndertaleUI.GRAY, 16);
+
+		if (card == null && node.remix != null && node.remix.length > 0)
+		{
+			var best:Array<String> = record(node.remix);
+			var remixName:String = remixTitle(node.remix);
+			text(560, 668, 480, 'Remix: $remixName' + (best != null ? '   BEST ${best[0]}   ${best[1]}' : ''), FlxColor.WHITE, 16, RIGHT);
+		}
+	}
+
+	static function remixTitle(song:String):String
+	{
+		var words:Array<String> = song.split('-');
+		return [for (word in words) word.length > 0 ? word.charAt(0).toUpperCase() + word.substr(1) : word].join(' ');
+	}
+
+	// ------------------------------------------------------------------ iconos
+	/** El icono de la barra de vida de una cancion, de su semana; sin el suyo (o con el generico del pack Vocaloid), el de Miku. */
+	static function iconFor(song:String):String
+	{
+		if (songIcons == null)
+		{
+			songIcons = new Map<String, String>();
+			WeekData.reloadWeekFiles(false);
+			for (name in WeekData.weeksList)
+			{
+				var week:WeekData = WeekData.weeksLoaded.get(name);
+				if (week == null || week.songs == null) continue;
+				for (entry in week.songs)
+				{
+					var id:String = Paths.formatToSongPath(entry[0]);
+					if (!songIcons.exists(id)) songIcons.set(id, entry[1]);
+				}
+			}
+		}
+		var icon:String = songIcons.get(Paths.formatToSongPath(song));
+		if (icon == null || icon == 'face' || icon == 'vocaloid' || !iconExists(icon)) return MIKU_ICON;
+		return icon;
+	}
+
+	static function iconExists(name:String):Bool
+		return Paths.fileExists('images/icons/$name.png', IMAGE) || Paths.fileExists('images/icons/icon-$name.png', IMAGE);
+
+	// ------------------------------------------------------------------ teclas
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		// el mapa sigue vivo debajo: la pulsacion que la abre llegaria tambien aqui y la cerraria
+		if (opening)
+		{
+			opening = false;
+			return;
+		}
+
+		if (onPick != null && controls.justPressed('ow_accept'))
+		{
+			// P-Balloon: solo a un nodo abierto (donde BF puede estar) que no sea en el que ya esta
+			var node:OverworldNodeFile = nodes[cur];
+			if (node == null || !OverworldData.isUnlocked(world, file, node) || isHere(node))
+			{
+				FlxG.sound.play(Paths.sound('overworld/wrong'));
+				return;
+			}
+			FlxG.sound.play(Paths.sound('cards/equip'));
+			lastWorld = world;
+			lastRow = cur;
+			close();
+			onPick(world, node);
+			return;
+		}
+		if (controls.justPressed('ow_back') || controls.justPressed('ow_levels') || controls.justPressed('ow_accept'))
+		{
+			FlxG.sound.play(Paths.sound('overworld/back'));
+			lastWorld = world;
+			lastRow = cur;
+			close();
+			return;
+		}
+
+		var vertical:Int = (controls.justPressed('ow_down') ? 1 : 0) - (controls.justPressed('ow_up') ? 1 : 0);
+		var sideways:Int = (controls.justPressed('ow_right') ? 1 : 0) - (controls.justPressed('ow_left') ? 1 : 0);
+		if (vertical != 0 && nodes.length > 1)
+		{
+			cur = (cur + vertical + nodes.length) % nodes.length;
+			if (cur < top) top = cur;
+			if (cur >= top + ROWS) top = cur - ROWS + 1;
+			FlxG.sound.play(Paths.sound('cards/move'), 0.7);
+			redraw();
+		}
+		else if (sideways != 0)
+		{
+			var at:Int = worlds.indexOf(world) + sideways;
+			if (at < 0 || at >= worlds.length)
+			{
+				FlxG.sound.play(Paths.sound('overworld/wrong'));
+				return;
+			}
+			FlxG.sound.play(Paths.sound('cards/move'), 0.7);
+			cur = 0;
+			load(worlds[at]);
+		}
+	}
+}
