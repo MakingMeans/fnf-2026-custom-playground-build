@@ -101,6 +101,13 @@ GOMA = ['.kkkkkkkkkkkkkk.', '.kWppppkBBBBBbk.', '.kpPPPPkBbbbbnk.', '.kpPPPPkBWb
 LATA = ['....kkkkkkkk....', '....k1W1112k....', '....kkkkkkkk....', '....kRWRYYrk....', '....kRWYYRrk....', '....kRYYYYrk....',
         '....kRWRYYrk....', '....kRWYYRrk....', '....kRWYRRrk....', '....kRWRRRrk....', '....kRRRRmrk....', '....kkkkkkkk....',
         '....k111112k....', '....kkkkkkkk....']
+# Paracetamol (21/12/2026): un blister de cuatro pastillas blancas con la franja roja de la caja
+PARACETAMOL = ['.kkkkkkkkkkkkkk.', 'kRRRRRRRRRRRRRrk', 'k11kkk1111kkk12k', 'k1kWWWk11kWWWk2k', 'k1kWW1k11kWW1k2k', 'k1k112k11k112k2k',
+               'k11kkk1111kkk12k', 'k11111111111112k', 'k11kkk1111kkk12k', 'k1kWWWk11kWWWk2k', 'k1kWW1k11kWW1k2k', 'k1k112k11k112k2k',
+               'k11kkk1111kkk12k', 'k12222222222222k', '.kkkkkkkkkkkkkk.']
+# Safety Goggles (W3, casa de Avulsion; 21/12/2026): gafas de laboratorio con cristales azules y la goma naranja
+GAFAS = ['.kkkkkkkkkkkkkk.', 'k11111111111112k', 'k1kkkkk11kkkkk2k', 'okWCCck11kWCCcko', 'okCCcck11kCCccko', 'okCccck22kCcccko',
+         'okcccck22kccccko', 'k2kkkkk22kkkkk2k', '.k222222222222k.', '..kkkkkkkkkkkk..']
 TICKET = ['................', '................', '................', '................', '................', '................',
           '................', '.kkkkkkkkkkkkkk.', '.kWTTTTTTTTTTtk.', '.kTTkTTTkTTTTtk.', '.kTTkkTTkkTTTtk.', '.kTTkTTTkTTTTtk.',
           '.kttttttttttDDk.', '.kkkkkkkkkkkkkk.', '................', '................']
@@ -194,6 +201,8 @@ def items():
         'one_up': centrar(recolor(smw('mushroom'), ONE_UP_GREEN)),
         'sunky_cereal': dibu(CEREAL),
         'tarnished_oil': dibu(ACEITE),
+        'paracetamol': dibu(PARACETAMOL),
+        'safety_goggles': dibu(GAFAS, {'C': (160, 232, 248), 'c': (88, 184, 232)}),
         'green_tea': dibu(TAZA, {'T': (0, 248, 0), 't': (0, 184, 0), 's': (192, 192, 192)}),
         'hot_tea': dibu(TAZA, {'T': (248, 136, 0), 't': (184, 40, 0), 's': (248, 160, 160)}),
         'plaster': dibu(TIRITA),
@@ -207,6 +216,8 @@ def items():
         'star_shard': esquirla(),
         'two_faced_coin': dos_caras(),
         **{key: centrar(smw(sprite)) for key, sprite in NUEVOS.items()},
+        # el cuchillo de carnicero (21/12/2026, W3): dibujo propio en pixel art 16x16, guardado en art/items/ (no sale de las hojas de SMW)
+        'butcher_knife': Image.open(os.path.join(ROOT, 'art', 'items', 'butcher_knife.png')).convert('RGBA'),
     }
 
 

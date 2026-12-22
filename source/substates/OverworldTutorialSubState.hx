@@ -238,10 +238,10 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 
 			case 'blocks':
 				addRows([
-					[block('yellow'), 'A switch also fills its\nblocks. In some songs\nthey fall with the notes.'],
-					[block('purple'), 'Hit one for a short help\nagainst the song’s\nmechanic.'],
-					[block('empty_green'), 'Dotted ones belong to a\nswitch you haven’t\npressed yet.'],
-					[block('black'), 'Letting a block go by\nis never a miss.']
+					[block('yellow_left'), 'A switch also fills its\nblocks. In some songs\nthey fall with the notes.'],
+					[block('purple_down'), 'Hit one for a short help\nagainst the song’s\nmechanic.'],
+					[block('empty_green_up'), 'Dotted ones belong to a\nswitch you haven’t\npressed yet.'],
+					[block('black_right'), 'Letting a block go by\nis never a miss.']
 				], 110);
 
 			case 'items':
@@ -283,11 +283,11 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 		}
 	}
 
-	/** Un bloque de los interruptores (images/cards/blocks): su color, o empty_<color> (el de punteado). */
+	/** Una flecha de bloque, la pixel (images/cards/block_arrows_pixel): <color>_<dirección>, o empty_<color>_<dirección> (la de trazos). */
 	function block(name:String):FlxSprite
 	{
 		var spr:FlxSprite = pixelSprite(0, 0);
-		spr.frames = Paths.getSparrowAtlas('cards/blocks');
+		spr.frames = Paths.getSparrowAtlas('cards/block_arrows_pixel');
 		spr.animation.addByPrefix('idle', name + '0', 1, false);
 		spr.animation.play('idle');
 		spr.scale.set(4, 4);

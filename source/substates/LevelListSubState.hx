@@ -18,6 +18,8 @@ import objects.UndertaleUI;
  * Project), el nombre, sus estrellas, el record, la precision y los menos fallos, y el premio de tenerlas todas, con su color
  * si ya se tiene y oscuro si no. Lo que aun no se ha abierto sale como ? ? ?. Abajo, las misiones de la fila elegida.
  * Con `onPick` (el P-Balloon, 20/12/2026) sirve para elegir un nivel abierto: aceptar lo elige y volver lo cierra sin elegir.
+ * Sin `onPick`, aceptar sobre un nivel lo abre en el menu previo, solo para mirarlo (21/12/2026), y los interruptores van al final.
+ * En W0 (la Warp Zone) la lista son sus tuberias abiertas, solo de consulta, cada una con su color.
  * Ver docs/specs/level-list.md.
  */
 class LevelListSubState extends MusicBeatSubstate
@@ -74,11 +76,6 @@ class LevelListSubState extends MusicBeatSubstate
 		add(UndertaleUI.box(40, 20, 1200, 100));
 		add(UndertaleUI.box(40, 134, 1200, 474));
 		add(UndertaleUI.box(40, 620, 1200, 84));
-		var heads:Array<{name:String, x:Float}> = [
-			{name: 'STARS', x: COL_STARS}, {name: 'BEST', x: COL_BEST}, {name: 'ACCURACY', x: COL_ACC}, {name: 'MISSES', x: COL_MISS},
-			{name: 'REWARD', x: COL_REWARD - 10}
-		];
-		for (head in heads) add(UndertaleUI.text(head.x, 150, 200, head.name, UndertaleUI.GRAY, LEFT, 16));
 		if (onPick == null) add(UndertaleUI.text(1060, 664, 160, 'BACK', FlxColor.WHITE, RIGHT, 24, UndertaleUI.HUD_FONT));
 		else
 		{
@@ -124,7 +121,15 @@ class LevelListSubState extends MusicBeatSubstate
 	{
 		world = name;
 		file = OverworldData.loadCached(name);
-		nodes = file == null ? [] : [for (node in file.nodes) if (OverworldData.stars(node).length > 0) node];
+		nodes = [];
+		if (file != null && name == OverworldData.HUB_WORLD && onPick == null)
+			nodes = [for (node in file.nodes) if (isPipe(node) && isOpen(node)) node]; // W0: una fila por tuberia abierta
+		else if (file != null)
+		{
+			// los interruptores, siempre al final de la lista (21/12/2026)
+			nodes = [for (node in file.nodes) if (OverworldData.stars(node).length > 0 && OverworldData.switchCard(node) == null) node];
+			for (node in file.nodes) if (OverworldData.stars(node).length > 0 && OverworldData.switchCard(node) != null) nodes.push(node);
+		}
 		cur = Std.int(FlxMath.bound(cur, 0, Math.max(0, nodes.length - 1)));
 		top = Std.int(FlxMath.bound(cur - ROWS + 1, 0, Math.max(0, nodes.length - ROWS)));
 		redraw();
@@ -152,24 +157,83 @@ class LevelListSubState extends MusicBeatSubstate
 		var at:Int = worlds.indexOf(world);
 		if (at > 0) text(56, 46, 200, '< ' + label(worlds[at - 1], true), UndertaleUI.GRAY, 32, LEFT, UndertaleUI.HUD_FONT);
 		if (at > -1 && at < worlds.length - 1) text(1024, 46, 200, label(worlds[at + 1], true) + ' >', UndertaleUI.GRAY, 32, RIGHT, UndertaleUI.HUD_FONT);
+		var hub:Bool = world == OverworldData.HUB_WORLD && onPick == null;
 		text(340, 30, 600, label(world, false), UndertaleUI.YELLOW, 32, CENTER, UndertaleUI.HUD_FONT);
-		var shown:String = file.displayName != null ? file.displayName.toUpperCase() : '';
+		// el nombre guardado lleva el prefijo del mundo ("W3 Iron Blue") y ya esta en "WORLD 3": sin el prefijo repetido (21/12/2026)
+		var shown:String = file.displayName != null ? ~/^W(\d+X?|L)\s+/.replace(file.displayName, '').toUpperCase() : '';
 		text(340, 68, 600, shown, FlxColor.WHITE, 24, CENTER, UndertaleUI.HUD_FONT);
 		var count:Array<Int> = OverworldData.worldStars(world, file);
-		put(UndertaleUI.star(220, 40, 'map_full', 3));
-		text(260, 38, 160, '${count[0]}/${count[1]}', FlxColor.WHITE);
+		if (!hub) // la Warp Zone no tiene estrellas propias
+		{
+			put(UndertaleUI.star(220, 40, 'map_full', 3));
+			text(260, 38, 160, '${count[0]}/${count[1]}', FlxColor.WHITE);
+		}
 		text(220, 82, 200, 'STAR POWER ${OverworldData.starPower()}', UndertaleUI.GRAY, 16);
-		var cleared:Array<Int> = OverworldData.levelCount(world, file);
-		var secrets:Array<Int> = OverworldData.secretCount(world, file);
-		if (cleared[1] > 0) text(800, 44, 230, 'CLEARED ${cleared[0]}/${cleared[1]}', FlxColor.WHITE, 16, RIGHT);
-		if (secrets[1] > 0) text(800, 70, 230, 'SECRETS ${secrets[0]}/${secrets[1]}', FlxColor.WHITE, 16, RIGHT);
+		if (hub)
+		{
+			var open:Int = nodes.length;
+			var all:Int = [for (node in file.nodes) if (isPipe(node)) node].length;
+			text(800, 44, 230, 'WARPS $open/$all', FlxColor.WHITE, 16, RIGHT);
+		}
+		else
+		{
+			var cleared:Array<Int> = OverworldData.levelCount(world, file);
+			var secrets:Array<Int> = OverworldData.secretCount(world, file);
+			if (cleared[1] > 0) text(800, 44, 230, 'CLEARED ${cleared[0]}/${cleared[1]}', FlxColor.WHITE, 16, RIGHT);
+			if (secrets[1] > 0) text(800, 70, 230, 'SECRETS ${secrets[0]}/${secrets[1]}', FlxColor.WHITE, 16, RIGHT);
+		}
+
+		var heads:Array<{name:String, x:Float}> = hub ? [{name: 'WARP', x: COL_NAME}, {name: 'STARS', x: COL_STARS}, {name: 'CLEARED', x: COL_BEST},
+			{name: 'SECRETS', x: COL_ACC}] : [{name: 'STARS', x: COL_STARS}, {name: 'BEST', x: COL_BEST}, {name: 'ACCURACY', x: COL_ACC},
+			{name: 'MISSES', x: COL_MISS}, {name: 'REWARD', x: COL_REWARD - 10}];
+		for (head in heads) text(head.x, 150, 200, head.name, UndertaleUI.GRAY, 16);
+		// ENTER mira el nivel (con el P-Balloon, la cabecera ya lleva su propio rotulo)
+		if (onPick == null && !hub && nodes.length > 0)
+			text(100, 150, 440, '[${backend.InputFormatter.actionName('ow_accept')}] VIEW LEVEL', UndertaleUI.GRAY, 16);
 
 		for (i in 0...Std.int(Math.min(ROWS, nodes.length - top)))
-			row(nodes[top + i], LIST_Y + i * ROW_H, top + i == cur);
+			if (hub) pipeRow(nodes[top + i], LIST_Y + i * ROW_H, top + i == cur);
+			else row(nodes[top + i], LIST_Y + i * ROW_H, top + i == cur);
 		if (top > 0) text(1180, 150, 40, '^', UndertaleUI.GRAY, 16);
 		if (top + ROWS < nodes.length) text(1180, 586, 40, 'v', UndertaleUI.GRAY, 16);
 
-		details(nodes[cur]);
+		if (hub) text(70, 640, 900, nodes.length > 0 ? 'Only the warps you have opened are listed.' : 'No warp is open yet.', NONE, 16);
+		else details(nodes[cur]);
+	}
+
+	/** Una tuberia de la Warp Zone que lleva a otro mundo. */
+	static inline function isPipe(node:OverworldNodeFile):Bool
+		return node.type == 'warp' && node.world != null && node.world.length > 0;
+
+	/** El color de la tuberia de cada mundo (21/12/2026, decidido por mi): el de su tema, con las cinco que hay dibujadas. */
+	static final PIPE_COLORS:Map<String, String> = [
+		'world1' => 'smw_pipe', 'world2' => 'smw_pipe_gold', 'world3' => 'smw_pipe_ice', 'world4' => 'smw_pipe_dark', 'world5' => 'smw_pipe_purple',
+		'world6' => 'smw_pipe', 'world7' => 'smw_pipe_dark', 'world8' => 'smw_pipe_gold', 'world9' => 'smw_pipe_ice', 'world10' => 'smw_pipe_dark',
+		'world11' => 'smw_pipe_ice', 'world12' => 'smw_pipe_purple', 'world13' => 'smw_pipe_gold', 'world14' => 'smw_pipe_purple'
+	];
+
+	/** W0: el icono de la tuberia, el mundo al que lleva, sus estrellas, lo superado y las salidas secretas. Solo consulta. */
+	function pipeRow(node:OverworldNodeFile, y:Float, selected:Bool)
+	{
+		if (selected) put(UndertaleUI.heart(1)).setPosition(58, y + 9);
+		var image:String = PIPE_COLORS.exists(node.world) ? PIPE_COLORS.get(node.world) : 'smw_pipe';
+		var icon:FlxSprite = UndertaleUI.picture(0, 0, 'overworld/nodes/$image', image == 'smw_pipe' ? 1.875 : 1.5); // las dos, de unos 30 px de alto
+		icon.setPosition(Math.round(104 - icon.width / 2), Math.round(y + 17 - icon.height / 2));
+		put(icon);
+
+		var target:OverworldFile = OverworldData.loadCached(node.world);
+		var title:String = target != null && target.displayName != null ? target.displayName : node.name;
+		// "W1 Meadow of Harmony" -> "World 1  Meadow of Harmony"
+		title = ~/^W(\d+X?|L)\s+/.replace(title, "World $1  ");
+		text(COL_NAME, y, 600, title, selected ? UndertaleUI.YELLOW : FlxColor.WHITE); // los nombres largos no se parten
+		if (target == null) return;
+		var stars:Array<Int> = OverworldData.worldStars(node.world, target);
+		var cleared:Array<Int> = OverworldData.levelCount(node.world, target);
+		var secrets:Array<Int> = OverworldData.secretCount(node.world, target);
+		put(UndertaleUI.star(COL_STARS, y + 5, 'menu_full', 2));
+		text(COL_STARS + 34, y, 110, '${stars[0]}/${stars[1]}', FlxColor.WHITE);
+		text(COL_BEST, y, 150, cleared[1] > 0 ? '${cleared[0]}/${cleared[1]}' : '---', cleared[1] > 0 ? FlxColor.WHITE : NONE);
+		text(COL_ACC, y, 150, secrets[1] > 0 ? '${secrets[0]}/${secrets[1]}' : '---', secrets[1] > 0 ? FlxColor.WHITE : NONE);
 	}
 
 	function row(node:OverworldNodeFile, y:Float, selected:Bool)
@@ -350,6 +414,18 @@ class LevelListSubState extends MusicBeatSubstate
 	static function iconExists(name:String):Bool
 		return Paths.fileExists('images/icons/$name.png', IMAGE) || Paths.fileExists('images/icons/icon-$name.png', IMAGE);
 
+	// ------------------------------------------------------------------ ver un nivel
+	function view(node:OverworldNodeFile)
+	{
+		FlxG.sound.play(Paths.sound('cards/move'), 0.7);
+		lastWorld = world;
+		lastRow = cur;
+		var pre:PreSongSubState = new PreSongSubState(cameras[0], world, node, null, true);
+		persistentDraw = false; // el menu previo trae su propio fondo: la lista no se ve detras
+		pre.closeCallback = function() persistentDraw = true;
+		openSubState(pre);
+	}
+
 	// ------------------------------------------------------------------ teclas
 	override function update(elapsed:Float)
 	{
@@ -377,7 +453,15 @@ class LevelListSubState extends MusicBeatSubstate
 			onPick(world, node);
 			return;
 		}
-		if (controls.justPressed('ow_back') || controls.justPressed('ow_levels') || controls.justPressed('ow_accept'))
+		if (onPick == null && controls.justPressed('ow_accept'))
+		{
+			// ENTER sobre un nivel abierto: el menu previo, solo para mirarlo. Interruptores, tuberias y cerrados no se miran.
+			var node:OverworldNodeFile = nodes[cur];
+			if (node == null || (world != OverworldData.HUB_WORLD && !isOpen(node))) FlxG.sound.play(Paths.sound('overworld/wrong'));
+			else if (world != OverworldData.HUB_WORLD && OverworldData.switchCard(node) == null) view(node);
+			return;
+		}
+		if (controls.justPressed('ow_back') || controls.justPressed('ow_levels'))
 		{
 			FlxG.sound.play(Paths.sound('overworld/back'));
 			lastWorld = world;

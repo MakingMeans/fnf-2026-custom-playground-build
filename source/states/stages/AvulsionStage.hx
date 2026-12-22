@@ -35,17 +35,26 @@ class AvulsionStage extends DustinStage
 	static inline final PAPS_Y:Float = 1100;
 	/** papyrus_lyrics.xml: x/y del personaje (globalOffset), escala y offset de su animacion (Codename lo aplica antes de la escala). */
 	static inline final PAPS_SCALE:Float = 2.2;
-	/** Punto de camara de Codename para Papyrus: hueco + (150, -100) + x/y del XML + camx/camy + camxoffset/camyoffset. */
+	/** Punto de camara de Papyrus hasta medirlo (el de Codename sin su punto medio: hueco + (150, -100) + x/y del XML + camx/camy + camxoffset/camyoffset). */
 	static inline final PAPS_CAM_X:Float = PAPS_X + 150 + 410 - 300 + 7;
 	static inline final PAPS_CAM_Y:Float = PAPS_Y - 100 + 350 + 40 + 60;
 	/** song_events.hx: lo que sube la vida cada ESPACIO y las pulsaciones por segundo del bot. */
 	static inline final GAIN:Float = 0.053;
 	static inline final BOT_PRESSES:Float = 10;
+	/** El paso donde empieza lo de ESPACIO (CNE Camera Movement [2], 2108,3): desde aqui hasta el final la camara es de BF. */
+	static inline final SPAM_FROM:Int = 2109;
 
 	var camPaps:FlxCamera;
 	var papyrus:FlxAnimate;
 	var papsVoice:FlxSound;
 	var papsShift:FlxPoint;
+	/**
+	 * Centro de Papyrus en el mundo, el de su primer fotograma (21/12/2026, revision del usuario: en el mod sale centrado y aqui
+	 * se quedaba a la derecha con el brazo cortado; la formula de arriba no tenia su punto medio). Se mide al dibujarlo la
+	 * primera vez (flxanimate deja los limites en width/height/relativeX/Y, en coordenadas de pantalla).
+	 */
+	var papsCenter:FlxPoint;
+	var papsDraws:Int = 0;
 	var papsShiftTweens:Array<FlxTween>;
 
 	// escenario
@@ -271,6 +280,9 @@ class AvulsionStage extends DustinStage
 		papyrus.alpha = 0;
 		if (papsDark != null) papyrus.shader = papsDark;
 		add(papyrus);
+		// su primer fotograma, quieto y transparente, para medir su centro antes de que la camara vaya a el (paso 1548)
+		papyrus.anim.play('lyrics', true);
+		papyrus.anim.pause();
 
 		// la voz de Papyrus (Voices_Papyrus del mod), aparte
 		papsVoice = FlxG.sound.load(Paths.voices(songName, 'Papyrus'));
@@ -327,10 +339,28 @@ class AvulsionStage extends DustinStage
 		applyFilters();
 	}
 
+	/**
+	 * El destello rojo del paso 2108 (CNE Camera Flash, -65536 en camGame) empezaba al 100 % y duraba 0,7 s: un fotograma de BF y
+	 * del laboratorio enteros rojos. Ahora entra al 45 % y se va en 0,3 s (punto 6a de PLAN_CORRECCIONES_W1_W3.md, 21/12/2026).
+	 */
+	override function flashTweak(cam:FlxCamera, color:FlxColor, time:Float):{color:FlxColor, time:Float}
+	{
+		if (cam == camGame && lastStep >= SPAM_FROM - 3 && color.red > 200 && color.green < 40 && color.blue < 40)
+			return {color: FlxColor.fromRGBFloat(color.redFloat, color.greenFloat, color.blueFloat, 0.45), time: Math.min(time, 0.3)};
+		return {color: color, time: time};
+	}
+
 	// ------------------------------------------------------------------ camara de Papyrus
 	override function targetPoint(line:Int):FlxPoint
 	{
+		// la mecanica de ESPACIO (CNE Camera Movement [2] del paso 2108): la camara enfocaba el punto de Papyrus, que ya no esta, y miraba
+		// al suelo con BF recortado arriba a la izquierda. Se queda en BF: el punto de la linea 1, con sus desplazamientos (camx/camy de su
+		// personaje: sin ellos la camara cae abajo a la derecha de BF) (21/12/2026)
+		if (line == 2 && lastStep >= SPAM_FROM - 1)
+			return super.targetPoint(1);
 		if (line != 2) return super.targetPoint(line);
+		// centrado en Papyrus, mas los eventos del mod (Change Character Offset: 100 mas arriba; Idle Cam Movement)
+		if (papsCenter != null) return FlxPoint.get(papsCenter.x + papsShift.x, papsCenter.y + papsShift.y);
 		return FlxPoint.get(PAPS_CAM_X + papsShift.x, PAPS_CAM_Y + papsShift.y);
 	}
 
@@ -598,6 +628,21 @@ class AvulsionStage extends DustinStage
 		lightTimer += elapsed * 2.5;
 		totalTimer += elapsed;
 		coolTimer += elapsed;
+		// el centro de Papyrus, del dibujo anterior (camPaps.scroll aun es el de ese dibujo: se copia en updatePost)
+		if (papsCenter == null && papyrus != null && ++papsDraws > 2 && papyrus.width > 1 && papyrus.height > 1)
+		{
+			papsCenter = FlxPoint.get(papyrus.x + papyrus.relativeX + camPaps.scroll.x + papyrus.width / 2,
+				papyrus.y + papyrus.relativeY + camPaps.scroll.y + papyrus.height / 2);
+			// punto 6b (21/12/2026): Papyrus sale en el centro de la maquina de DT (la cara, dtEyes), no donde caia el hueco de la GF; la
+			// camara que le enfoca (targetPoint(2)) va a ese mismo centro
+			var eyes:FlxSprite = sprite('dtEyes');
+			var cx:Float = eyes.x - eyes.offset.x + eyes.frameWidth * 0.5;
+			var cy:Float = eyes.y - eyes.offset.y + eyes.frameHeight * 0.5;
+			papyrus.x += cx - papsCenter.x;
+			papyrus.y += cy - papsCenter.y;
+			papsCenter.set(cx, cy);
+			#if debug trace('Papyrus: centro ${papsCenter.x}, ${papsCenter.y} (antes ${PAPS_CAM_X}, ${PAPS_CAM_Y}; ${papyrus.width} x ${papyrus.height})'); #end
+		}
 		var frames:Float = elapsed * 60;
 
 		// lab.hx: las luces del extractor respiran (lerp 0,05 por fotograma)
@@ -647,17 +692,21 @@ class AvulsionStage extends DustinStage
 		// la mecanica del final: la vida baja y Esquivar la sube
 		if (drainHealth && !play.isDead)
 		{
-			play.health -= drainAmount * 0.96 * elapsed * play.healthLoss;
-			if (play.cpuControlled)
+			// W3 (21/12/2026), para que se pueda ganar con cualquier carta u objeto: la calavera no dobla el drenaje (su texto dice
+			// «los fallos»; con ella se moria hasta sin fallar) y la verde no parte la cura de ESPACIO (cobra «cada nota»)
+			play.health -= drainAmount * 0.96 * elapsed * play.healthLoss / backend.Items.skullDamage();
+			var gain:Float = GAIN * play.healthGain / (backend.Cards.on('green') ? backend.Cards.GREEN_HEAL : 1);
+			// el bot, y la carta o el bloque cafe (play.autoDodge: los ESPACIOS que se esquivan se pulsan solos), a 10 por segundo
+			if (play.cpuControlled || play.autoDodge())
 			{
 				botMash += elapsed * BOT_PRESSES;
 				while (botMash >= 1)
 				{
 					botMash--;
-					play.health += GAIN * play.healthGain;
+					play.health += gain;
 				}
 			}
-			else if (Controls.instance.justPressed('dodge')) play.health += GAIN * play.healthGain;
+			else if (Controls.instance.justPressed('dodge')) play.health += gain;
 		}
 	}
 
@@ -682,6 +731,8 @@ class AvulsionStage extends DustinStage
 		if (ghostForced) ClientPrefs.data.ghostTapping = oldGhost;
 		if (papsShift != null) papsShift.put();
 		papsShift = null;
+		if (papsCenter != null) papsCenter.put();
+		papsCenter = null;
 		super.destroy();
 	}
 }

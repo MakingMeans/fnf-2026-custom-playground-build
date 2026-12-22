@@ -117,6 +117,10 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   No suena `freakyMenu` (`backToOverworld`). Al perder no hay game over del mapa: se vuelve sin más.
 - Superar un nivel da EXP, con su pantalla: la de la canción la primera vez y el 20 % las siguientes (ver `pre-song-menu.md`).
 - Las estrellas nuevas salen una a una junto al nombre del nivel, antes de crecer los caminos, y después el cuadro del objeto si lo da (`items.md`).
+- **Caminos que acaban en otro lugar** (nodo `exit` con mundo destino, 21/12/2026): BF no se vuelve de frente al llegar al final (no se llama a
+  `idleAnim`); cruzando de región se corta con un fundido de dos saltos de 0,1 s (`quickFade`, `fadeClose`/`fadeOpen` con `fadeSteps()`) en vez del iris de
+  0,5 s, y en el mundo de destino BF aparece ya andando hacia el primer nodo (`updateFacing` en `buildMap`, no en idle). Dentro de una región sigue el
+  cruce de `crossTo` sin iris ni fundido. Las salidas sin destino (vuelta al castillo) conservan el iris.
 - Tuberías (`pipeExit`/`pipeArrival`): saltito, se hunde recortado por la boca (`pipeMouthY`), iris; al llegar sale.
   Estrellas (`starExit`/`starArrival`): gira con la pluma, vuela, fundido a saltos; al llegar baja girando.
 - Salida o warp a un mundo que no existe: aviso y BF vuelve al nodo de antes (`failExit`).
@@ -125,7 +129,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 
 **Menú y reinicio**
 - ESC abre el menú principal (`menuFromMap = true`); Story Mode vuelve al mismo mapa y nodo. No saca de un submundo.
-- R dos veces (la primera pide confirmación): reinicia el mundo actual y sus submundos (`worldTree`), quita las
+- ~~R dos veces~~: quitado el 21/12/2026 (lo pidió él); `resetWorldProgress` solo lo usa `OverworldPlaytest`. Antes: reiniciaba el mundo actual y sus submundos (`worldTree`), quitaba las
   llaves que abren algo en ellos, olvida sus estrellas, sus tiendas y sus castillos de danmaku. No toca la EXP ni vuelve a dar los objetos únicos.
 - Mapa sin nodos abiertos: BF vuelve al padre o al mundo por defecto (`escapeClosedWorld`), salvo probando desde el
   editor.

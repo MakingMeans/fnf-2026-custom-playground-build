@@ -1,0 +1,57 @@
+{
+	"castle": "Castle 9",
+	"place": "Frozen Cascade",
+	"subtitle": "The Strongest Waterfall",
+	"intro": "The waterfall stopped. Someone froze it.",
+	"name": "Cirno",
+	"boss": "cirno",
+	"color": "#80E0FF",
+	"music": "danmaku/castle9_stage",
+	"musicBoss": "danmaku/castle9_boss",
+	"musicTitle": "Fall of Fall ~ Autumnal Waterfall (Touhou 10: Mountain of Faith)",
+	"bossTitle": "Tomboyish Girl in Love (Touhou 6: The Embodiment of Scarlet Devil)",
+	"power": 3,
+	"bossAt": 56,
+	"waves": [
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
+		{"at": 7.5, "enemy": "spirit_blue", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_HARD"]},
+		{"at": 12, "enemy": "spinning_blue", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.35, "stop": [0, 70], "patterns": ["S2_SPINNING_VOLLEY_2"]},
+		{"at": 15, "enemy": "icebutterfly", "path": "butterfly", "x": [80], "y": 310, "hp": 140, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_SECONDCIRCLE_NH", "S2_ICEBUTTERFLY_SNOWFLAKE_HL"]},
+		{"at": 17, "enemy": "icebutterfly", "path": "butterfly", "x": [176], "y": 310, "hp": 140, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_GRAYBURST_NH"]},
+		{"at": 25, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
+		{"at": 28, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["S2_SGRAVITY_NH"]},
+		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["S2_GRAVITY_NH"]},
+		{"at": 33, "enemy": "fairycannon", "path": "cannon", "x": [60, 196], "y": -20, "count": 2, "gap": 0, "patterns": ["S3_FAIRYCANNON_FIRE_H"]},
+		{"at": 37, "enemy": "spirit_purple", "path": "pass-left", "x": [280], "y": [40], "patterns": ["S3_SPIRIT_FAN_H"]},
+		{"at": 38.5, "enemy": "spirit_purple", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["S3_SPIRIT_FAN_H"]},
+		{"at": 42, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["S1_ACCEL_HARD"]},
+		{"at": 46, "enemy": "spinning_red", "path": "spin", "x": [90, 166], "y": -16, "count": 2, "gap": 0.3, "stop": [0, 65], "patterns": ["S2_SSPINNING_VOLLEY_2"]},
+		{"at": 49, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
+		{"at": 49, "enemy": "fairy_red", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]}
+	],
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "face": "confident", "text": "Ha! You came all\nthe way here to lose\nto me again?"},
+			{"who": "player", "face": "neutral", "text": "I've never lost to\nyou."},
+			{"who": "boss", "face": "smile", "text": "That's because I let\nyou win! Strategy!"},
+			{"who": "player", "face": "smug", "text": "What's 4 times 3?"},
+			{"who": "boss", "face": "neutral", "text": "..."},
+			{"who": "boss", "face": "angry", "text": "STRATEGY!"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "confident", "text": "I froze the whole\nwaterfall! Am I\namazing or what?"},
+			{"who": "player", "face": "playful", "text": "The fish look kinda\nsad, ze."},
+			{"who": "boss", "face": "smile", "text": "They're not sad,\nthey're FROZEN!"},
+			{"who": "player", "face": "tuff", "text": "That's worse!"},
+			{"who": "boss", "face": "confident", "text": "Not for me!"}
+		]
+	},
+	"phases": [
+		{"bar": 0, "hp": 420, "time": 30, "drift": 40, "every": 7, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["CIRNO_ICE_HELIX_L", "CIRNO_ICE_HELIX_CW_L"]},
+		{"bar": 1, "hp": 440, "time": 34, "drift": 40, "every": 2.2, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["CIRNO_GRAVITY_ICECUBES_H", "CIRNO_BLUE_CIRCLE_H", "CIRNO_SPECIAL_SPREAD_H", "CIRNO_SIMPLE_CIRCLE_H"]},
+		{"bar": 1, "name": "Freeze Sign \"Perfect Freeze\"", "hp": 460, "time": 42, "drops": {"point": 3, "bomb": 1}, "patterns": ["CIRNO_SNOWFLAKE", "CIRNO_PERFECT_FREEZE_BLUE", "CIRNO_PERFECT_FREEZE_GREEN", "CIRNO_PERFECT_FREEZE_RED", "CIRNO_PERFECT_FREEZE_PURPLE", "CIRNO_PERFECT_FREEZE_YELLOW"]},
+		{"bar": 2, "hp": 440, "time": 34, "drift": 50, "every": 6, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["CIRNO_ARROWHEAD_CIRCLE_BLUE_HL", "CIRNO_ARROWHEAD_CIRCLE_CYAN_HL", "CIRNO_ORB_EXPLOSION_BLUE_H", "CIRNO_P5_SNOWFLAKE_RAIN_H"]},
+		{"bar": 2, "name": "Cold Sign \"Frozen Eternity\"", "hp": 560, "time": 50, "drops": {"point": 4}, "patterns": ["CIRNO_LASER_CIRCLE_H", "CIRNO_RAIN_ORB", "CIRNO_RICE_RAIN_H"]}
+	]
+}

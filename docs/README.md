@@ -17,6 +17,7 @@ pendientes. Leer solo lo que pida la tarea.
 | Las cartas, sus bloques «!», el inventario, los interruptores o los tutoriales del mapa | `specs/cards.md` (la propuesta del usuario, en `PROPUESTA_CARTAS.md`) |
 | La lista de niveles del mundo (tecla L en el mapa) | `specs/level-list.md` |
 | El danmaku de los castillos o Extras | `specs/danmaku.md`; los trece que faltan, en `PLAN_DANMAKUS.md` |
+| El arte nuevo del danmaku hecho con GPT (Remilia, Reimu, Marisa, jefas, fondos) | `PLAN_ARTE_GPT.md` |
 | Los objetos de un solo uso del inventario | `specs/items.md` |
 | El menú previo a una canción, las estrellas de los niveles o cuánta EXP da cada una | `specs/pre-song-menu.md` |
 | La pantalla de códigos | `specs/codes.md` |
@@ -28,6 +29,8 @@ pendientes. Leer solo lo que pida la tarea.
 | Saber qué canciones hay hechas, sus secretos y en qué nodo están | `CANCIONES.md` |
 | Ver la propuesta de qué canción va en qué mundo y nodo, la dificultad 1-10 y el balance de las cartas | `PROPUESTA_MUNDOS.md` (datos: `tools/song_difficulty.py`, `assets/shared/data/freeplay.json`) |
 | Saber cómo se diseñó el W1 nuevo y qué decidió Claude por su cuenta al programarlo | `PLAN_W1.md`, `PLAN_W1_TRABAJO.md` y `DECISIONES_W1.md` |
+| W2 (canciones, misiones y premios), programado y por corregir; la auditoría de W1 y W2 | `PLAN_W2.md` |
+| W3 (canciones, misiones, premios y sinergias), programado y por corregir | `PLAN_W3.md` |
 | Portar o arreglar una canción | `specs/songs.md` → `SONG_PORTS.md` (sección de la canción) |
 | Saber qué mod hay en cada carpeta de `D:/fnf-mods`, su motor, sus canciones y si su código es público | `MODS_ORIGEN.md` |
 | Portar una canción de la cuarta tanda: orden, dificultad, memoria y decisiones | `PLAN_CUARTA_TANDA.md` |
@@ -61,6 +64,7 @@ docs/
   CANCIONES.md         lista de canciones hechas: secretos y mundo y nodo de cada una
   SONG_PORTS.md        detalle de cada canción portada
   MODS_ORIGEN.md       mods de origen: carpeta, motor, canciones y código publicado de cada uno
+  PLAN_ARTE_GPT.md     el arte del danmaku que dibuja GPT: qué pedirle de cada personaje y en qué orden
   PLAN_DANMAKUS.md     plan de los catorce danmakus (hecho solo el 1)
   PLAN_SIGUIENTE.md    lo que pidió el 20/12 para el siguiente plan, anotado sin programar
   PROPUESTA_CARTAS.md  las cartas reformadas y las flechas de bloque (diseño suyo), sin programar

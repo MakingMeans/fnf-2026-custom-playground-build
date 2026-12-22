@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="birds.png">
+	<SubTexture name="green0000" x="0" y="0" width="8" height="8"/>
+	<SubTexture name="green0001" x="8" y="0" width="8" height="8"/>
+	<SubTexture name="green0002" x="16" y="0" width="8" height="8"/>
+	<SubTexture name="green0003" x="24" y="0" width="8" height="8"/>
+	<SubTexture name="green0004" x="32" y="0" width="8" height="8"/>
+	<SubTexture name="red0000" x="0" y="8" width="8" height="8"/>
+	<SubTexture name="red0001" x="8" y="8" width="8" height="8"/>
+	<SubTexture name="red0002" x="16" y="8" width="8" height="8"/>
+	<SubTexture name="red0003" x="24" y="8" width="8" height="8"/>
+	<SubTexture name="red0004" x="32" y="8" width="8" height="8"/>
+	<SubTexture name="blue0000" x="0" y="16" width="8" height="8"/>
+	<SubTexture name="blue0001" x="8" y="16" width="8" height="8"/>
+	<SubTexture name="blue0002" x="16" y="16" width="8" height="8"/>
+	<SubTexture name="blue0003" x="24" y="16" width="8" height="8"/>
+	<SubTexture name="blue0004" x="32" y="16" width="8" height="8"/>
+	<SubTexture name="yellow0000" x="0" y="24" width="8" height="8"/>
+	<SubTexture name="yellow0001" x="8" y="24" width="8" height="8"/>
+	<SubTexture name="yellow0002" x="16" y="24" width="8" height="8"/>
+	<SubTexture name="yellow0003" x="24" y="24" width="8" height="8"/>
+	<SubTexture name="yellow0004" x="32" y="24" width="8" height="8"/>
+</TextureAtlas>

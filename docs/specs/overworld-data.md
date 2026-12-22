@@ -24,8 +24,8 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
 - **Nodo**: `id`, `x`/`y` (centro, en píxeles del mapa), `type` (`level|world|empty|exit|warp|shop|door`), `image`,
   `anim`, `animDone`, `fps`, `name`, `song`, `week`, `difficulty` (no se usa: todo es Hard), `world`, `unlocked`,
   `unlocks`, `needLevels`, `secretUnlocks`, `secretMode` (`fc|accuracy|song`), `secretMisses`, `secretAccuracy`,
-  `key`, `shop`, `danmaku` (el nivel que se juega antes de su canción la primera vez), `remix` (la otra versión de su canción), `missions`
-  (`[{type, value, key}]`: sus estrellas además de la de superarlo; `pre-song-menu.md`), `item` (lo que da con todas; `items.md`), `needStars`
+  `key`, `shop`, `danmaku` (el nivel que se juega antes de su canción hasta ganarlo desde el mapa; con la misión `danmaku`, da una estrella), `remix` (la otra versión de su canción), `missions`
+  (`[{type, value, key, id}]`: sus estrellas además de la de superarlo; `id` opcional para dos del mismo tipo; `pre-song-menu.md`), `item` (lo que da con todas; `items.md`), `needStars`
   (20/12/2026: además de lo que lo abra, cerrado hasta tener ese star power; en el editor, «Star power»), `pair` (en un `warp` o un `exit`: el `id` de su pareja en el mundo `world`; solo hace falta si
   entre los dos mundos hay más de una puerta, o si la pareja es del otro tipo: una tubería que sale por un camino).
 - **Camino**: `a`, `b`, `points` (curvas), `dots`/`dotAnim`/`dotSpacing`, `unlockedBy` (un nodo, o `*`: cualquiera de las dos puntas), `secret`, `road`, `move`
@@ -97,6 +97,9 @@ los nombres nuevos el progreso, los mundos visitados, la EXP dada, la posición 
   nodos que vuelven a un padre son salidas y no cuentan).
 - `canBeCompleted`: `level` con canción, `world` con destino, `door`/nodo con llave si se tiene la llave.
 - `lockedSongs()`: canciones de niveles aún cerrados y remixes sin superar su normal (el Freeplay las esconde).
+- `danmakuStar(node)`, `takeDanmakuStar(world, node)` y `migrateDanmakuStars()` (22/12/2026): la misión `danmaku` («Beat the danmaku») de un castillo con `danmaku`. Clave de progreso
+  `mundo::nodo#star-danmaku`. La apunta `DanmakuState.win` al ganar desde el mapa (nunca desde EXTRAS) y `stars()` la pone **la primera**; `takeStars` no la da. La migración (Main, tras abrir la
+  partida y una sola vez: marca `danmakuStarsMigrated`) da la estrella a los castillos con `danmakuDone`. `-check-worlds` avisa de una misión `danmaku` en un nodo sin `danmaku` válido.
 - `takeStars(...)`: las estrellas que saca una canción al acabar. Con `missions`, la salida secreta (`isSecretCompleted`) es tenerlas todas; sin ellas, `secretMode`.
 - `categoryOf(imagen)`: `player` (anim con "walk"), `bg` (≥120x90 o carpeta `backgrounds/`) o `node`.
 - `isStarWarp`: "star" en el nombre de la imagen.

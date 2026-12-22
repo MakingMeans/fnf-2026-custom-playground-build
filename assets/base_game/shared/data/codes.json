@@ -6,6 +6,20 @@
 			"action": "song",
 			"value": "popipo",
 			"play": true
+		},
+		{
+			"code": "ALREADY TAKEN",
+			"note": true,
+			"action": "song",
+			"value": "spoken-for",
+			"play": true
+		},
+		{
+			"code": "NOT A ROBOT",
+			"note": true,
+			"action": "song",
+			"value": "human",
+			"play": true
 		}
 	]
 }

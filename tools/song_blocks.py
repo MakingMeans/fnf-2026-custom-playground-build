@@ -20,6 +20,9 @@ BLOCKS = {
     'red-terror': [(900, 'purple'), (2052, 'purple')],
     # Let There Be Light: tres cafes antes de los rayos mas dificiles (el primero tras la escena y los dos dobles)
     'let-there-be-light': [(1448, 'brown'), (2200, 'brown'), (2404, 'brown')],
+    # Butcher Vanity (W3, 21/12/2026): tres morados en tres partes densas (a 34 s, 84 s y 126 s)
+    'butcher-vanity': [(322, 'purple'), (795, 'purple'), (1193, 'purple')],
+    # OJO: los verdes de Flintstone (W2) se pusieron a mano en song_blocks.json y este script los borraria si se ejecuta
 }
 LANE_ORDER = [1, 2, 0, 3]
 GAP_MS = 250

@@ -20,10 +20,15 @@ S = 150        # lado del logro en el juego
 P = 30         # lado del cuadro de pixel art (se amplia x5)
 NEGRO = (0, 0, 0)
 BLANCO = (255, 255, 255)
-# el color de cada grupo: el mapa (sus mundos), el danmaku, explorar y morir. Un grupo nuevo, un color nuevo
-GRUPO = {'mapa': (255, 204, 0), 'danmaku': (70, 150, 255), 'explorar': (70, 200, 80), 'morir': (232, 60, 60)}
+# el color de cada grupo: el mapa (sus mundos), el danmaku, explorar, morir, las canciones (los de Psych, 21/12/2026) y los ocultos de
+# Psych. Un grupo nuevo, un color nuevo
+GRUPO = {'mapa': (255, 204, 0), 'danmaku': (70, 150, 255), 'explorar': (70, 200, 80), 'morir': (232, 60, 60),
+         'canciones': (168, 96, 255), 'oculto': (40, 196, 196), 'starpower': (255, 110, 180)}
+# las flechas de pixel del juego (pixelUI/noteSkins/NOTE_assets: mascara RGB) se pintan como en el juego, con ClientPrefs.arrowRGBPixel
+FLECHA = [((0xE2, 0x76, 0xFF), (0xFF, 0xF9, 0xFF), (0x60, 0x00, 0x8D)), ((0x3D, 0xCA, 0xFF), (0xF4, 0xFF, 0xFF), (0x00, 0x30, 0x60)),
+          ((0x71, 0xE3, 0x00), (0xF6, 0xFF, 0xE6), (0x00, 0x31, 0x00)), ((0xFF, 0x88, 0x4E), (0xFF, 0xFA, 0xF5), (0x6C, 0x00, 0x00))]
 # la chapa W<n> de los logros de un mundo, con el color del mundo (los demas, al disenarlos)
-MUNDO = {1: (72, 186, 60), 2: (226, 84, 34)}
+MUNDO = {1: (72, 186, 60), 2: (226, 84, 34), 3: (88, 120, 210)}
 TACHA = (232, 40, 50)
 
 # la letra de 3x5 (y la W y el % de 5 de ancho)
@@ -50,6 +55,36 @@ def atlas(ruta, prefijo, n=0):
 def imagen(ruta):
     im = Image.open(os.path.join(IMG, ruta)).convert('RGBA')
     return im.crop(im.getbbox())
+
+
+def flecha(columna, fila=1):
+    """La flecha de pixel del juego (17x17): fila 0, la gris de la linea de notas; fila 1, la nota, pintada como RGBPalette.hx."""
+    hoja = Image.open(os.path.join(IMG, 'pixelUI', 'noteSkins', 'NOTE_assets.png')).convert('RGBA')
+    im = hoja.crop((columna * 17, fila * 17, columna * 17 + 17, fila * 17 + 17))
+    if fila == 1:
+        r_, g_, b_ = FLECHA[columna]
+        px = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                r, g, b, a = px[x, y]
+                if a: px[x, y] = tuple(min(255, round((r * r_[i] + g * g_[i] + b * b_[i]) / 255)) for i in range(3)) + (a,)
+    return im.crop(im.getbbox())
+
+
+def smw(nombre):
+    """Un recorte de la hoja de SMW que dio el usuario (art/overworld_source/sprites/smw_objects)."""
+    im = Image.open(os.path.join(REPO, 'art', 'overworld_source', 'sprites', 'smw_objects', nombre + '.png')).convert('RGBA')
+    return im.crop(im.getbbox())
+
+
+def juntas(*dibujos, sep=2):
+    """Varios dibujos uno al lado del otro, centrados en alto."""
+    out = Image.new('RGBA', (sum(d.width for d in dibujos) + sep * (len(dibujos) - 1), max(d.height for d in dibujos)))
+    x = 0
+    for d in dibujos:
+        out.alpha_composite(d, (x, (out.height - d.height) // 2))
+        x += d.width + sep
+    return out
 
 
 def bf_muerto():
@@ -118,6 +153,11 @@ def fondo(grupo):
     if grupo == 'danmaku':  # balas tenues
         for p in ((3, 4), (17, 3), (5, 16), (18, 17), (11, 2), (2, 10), (19, 10)):
             bg.putpixel(p, mezcla(color, BLANCO, .3) + (255,))
+    if grupo == 'canciones':  # un pentagrama tenue: cinco lineas
+        px = bg.load()
+        for y in (5, 8, 11, 14, 17):
+            for x in range(1, lado - 1):
+                if px[x, y][:3] != c2: px[x, y] = mezcla(px[x, y][:3], BLANCO, .12) + (255,)
     if grupo == 'explorar':  # un damero tenue de 4x4
         px = bg.load()
         for y in range(lado):
@@ -175,6 +215,18 @@ def logro(grupo, dibujo, alto, dy=0, mundo=None, numero=None, tachado=False, aba
 # los logros nuevos, por su id de backend/Achievements.hx
 def logros():
     bf = bf_muerto()
+    mundos = {}
+    for n in MUNDO:  # los cuatro de cada mundo: el mismo dibujo con la chapa W<n> de su color (el jugable del danmaku, Reimu, si cambia en un mundo, se cambia aqui)
+        mundos['world%d_castle' % n] = logro('mapa', atlas('overworld/nodes/smw_castle', ''), 100, mundo=n)
+        mundos['world%d_complete' % n] = logro('mapa', atlas('items/stars', 'menu_full'), 80, -10, mundo=n, abajo='100%')
+        mundos['world%d_nohit' % n] = logro('danmaku', atlas('danmaku/sprites', 'reimu_default_'), 100, mundo=n)
+        mundos['world%d_nobomb' % n] = logro('danmaku', atlas('danmaku/sprites', 'item_bomb'), 80, mundo=n, tachado=True)
+    # star power (21/12/2026): la estrella llena del menu previo y el numero; escalones = Achievements.STAR_POWER_STEPS
+    poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120)}
+    return {**mundos, **poder, **logros_otros(bf)}
+
+
+def logros_otros(bf):
     return {
         'warp_zone': logro('explorar', atlas('overworld/nodes/smw_star', ''), 90),
         'first_switch': logro('explorar', atlas('overworld/nodes/smw_switch', ''), 90),
@@ -184,10 +236,15 @@ def logros():
         'death_10': logro('morir', bf, 100, numero='10'),
         'death_50': logro('morir', bf, 100, numero='50'),
         'death_67': logro('morir', bf, 100, numero='67'),
-        'world1_castle': logro('mapa', atlas('overworld/nodes/smw_castle', ''), 100, mundo=1),
-        'world1_complete': logro('mapa', atlas('items/stars', 'menu_full'), 80, -10, mundo=1, abajo='100%'),
-        'world1_nohit': logro('danmaku', atlas('danmaku/sprites', 'reimu_default_'), 100, mundo=1),
-        'world1_nobomb': logro('danmaku', atlas('danmaku/sprites', 'item_bomb'), 80, mundo=1, tachado=True),
+        # los de Psych, a nuestro estilo (21/12/2026, el usuario: «que los logros con diseño vanilla se adapten a nuestro estilo»)
+        'friday_night_play': logro('canciones', smw('disco_light_inactive'), 90),
+        'ur_bad': logro('canciones', flecha(0, 0), 80, -10, abajo='30%'),
+        'ur_good': logro('canciones', flecha(0), 80, -10, abajo='95%'),
+        'oversinging': logro('canciones', smw('note_block'), 90, numero='10'),
+        'hype': logro('canciones', smw('starman_1'), 90),
+        'two_keys': logro('canciones', juntas(flecha(0), flecha(3)), 60),
+        'debugger': logro('oculto', smw('message_block'), 90),
+        'pessy_easter_egg': logro('oculto', smw('pink_berry'), 90),
     }
 
 
@@ -196,7 +253,11 @@ def main():
     if '--out' in sys.argv: out = sys.argv[sys.argv.index('--out') + 1]
     os.makedirs(out, exist_ok=True)
     for name, im in logros().items():
-        im.save(os.path.join(out, name + '.png'), optimize=True)
+        # los dos ocultos de Psych viven en base_game (los demas, en shared)
+        sitio = out
+        if out == OUT and name in ('debugger', 'pessy_easter_egg'):
+            sitio = os.path.join(REPO, 'assets', 'base_game', 'shared', 'images', 'achievements')
+        im.save(os.path.join(sitio, name + '.png'), optimize=True)
         print('hecho', name)
 
 

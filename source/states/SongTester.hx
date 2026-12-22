@@ -72,6 +72,11 @@ class SongTester extends FlxBasic
 	var finished:Bool = false;
 	var wallTime:Float = 0;
 	var lastPos:Float = 0;
+	/** Lo de las estrellas al acabar (PlayState.instance ya no esta cuando la cancion termina): golpes, ESPACIO, precision. */
+	var lastStars:Array<Float> = null;
+	var lastStats:backend.OverworldData.SongStats = null; // lo que leen las misiones del mapa, del ultimo fotograma de la cancion
+	/** Cuantas de cada calificacion (sick, good, bad, shit), tambien las del bot: lo comprueba -ratebad con las Safety Goggles. */
+	var lastRatings:String = '';
 
 	// rendimiento mientras suena la cancion
 	var frames:Int = 0;
@@ -582,6 +587,9 @@ class SongTester extends FlxBasic
 		}
 
 		lastPos = Conductor.songPosition;
+		if (play.attackHits >= 0 || play.spaceMisses >= 0) lastStars = [play.attackHits, play.spaceMisses, play.ratingPercent];
+		lastStats = play.songStats();
+		if (play.ratingsData != null) lastRatings = [for (r in play.ratingsData) '${r.name} ${r.hits}'].join(', ');
 		if (hitTypes.length > 0)
 		{
 			// -hit <tipos>: el bot tambien pulsa esas notas (normalmente las ignora), p. ej. "Bad Poison"
@@ -806,6 +814,14 @@ class SongTester extends FlxBasic
 
 		var play:PlayState = PlayState.instance;
 		if (play != null) log.push('Final: segundo ${Math.round(lastPos / 100) / 10}, puntos ${play.songScore}, fallos ${play.songMisses}, vida ${Math.round(play.health * 100) / 100}');
+		if (lastRatings.length > 0) log.push('Calificaciones: $lastRatings');
+		if (lastStats != null) // lo que leen las misiones del mapa (21/12/2026)
+		{
+			var s:backend.OverworldData.SongStats = lastStats;
+			log.push('Misiones: fallos ${s.misses}, sucias ${s.sloppy}, vida ${Math.round(s.health * 100)}%, corazones ${s.hearts}, objetos/cartas en uso ${s.gearUsed}, karma max ${Math.round(s.karma * 100)}%, golpes del alma ${s.hits}');
+		}
+		if (lastStars != null)
+			log.push('Estrellas: golpes ${lastStars[0]}, notas de ESPACIO falladas ${lastStars[1]}, precision ${Math.round(lastStars[2] * 10000) / 100}%');
 		if (frames > 0)
 			log.push('Rendimiento: ${Math.round(frames / frameTime)} FPS de media, peor fotograma ${Math.round(worstFrame * 1000)} ms');
 			if (worstSecond < 9999)
@@ -817,6 +833,7 @@ class SongTester extends FlxBasic
 			log.push('Saltos de camara (> ${CAM_JUMP} px en un fotograma): $camJumps' + (camJumpTimes.length > 0 ? ' -> ' + camJumpTimes.join(', ') : ''));
 		if (shots.length > 0) log.push('Capturas sin hacer (la cancion acabo antes): ${shots.length}');
 
+		for (line in PlayState.testLog) log.push(line); // lo que apunta la cancion (-purplebot)
 		File.saveContent('song_test.txt', log.join('\n') + '\n');
 		trace('SONGTEST FIN');
 		Sys.exit(0);

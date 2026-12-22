@@ -65,14 +65,14 @@ clases Haxe de escenario y se compila todo. Cada una tiene su script de importac
 | Pop-a-Corn | `fp_bikini_horrors` | `sponge` | `PopACornStage` (`bikini-circus`, base `BikiniStage`) | `bikini_horrors.py` |
 | Sorry Missclick | `fp_bikini_horrors` | `sponge` | `SorryMissclickStage` (`bikini-missclick`, base `BikiniStage`) | `bikini_horrors.py` |
 | Flintstone | `fp_bikini_horrors` | `sponge` | `FlintstoneStage` (`bikini-flintstone`, base `BikiniStage`) | `bikini_horrors.py` |
-| Vocaloid Pack (43 canciones de vídeo: Bad Apple, Mesmerizer, Rabbit Hole Metal, las Sekai...) | `fp_vocaloid` | `vocaloid-pack` (Psych 1.0.4) | `VocaloidVideoStage` (`vocaloid-video`) | `vocaloid.py` |
+| Vocaloid Pack (43 canciones de vídeo: Bad Apple, Mesmerizer, Rabbit Hole Metal, las Sekai...) | `fp_vocaloid` | `vocaloid-pack` (Psych 1.0.4) | `VocaloidVideoStage` (`vocaloid-video`; Butcher Vanity con `ButcherVanityStage` y Bird Brain con `BirdBrainStage`, elegidas por nombre en `PlayState`) | `vocaloid.py` |
 | OEEA | `fp_oeea` | `vs-oeea-cat` (Psych, `mods/My-Mod`) | `OeeaStage` | `oeea.py` |
 | Ghost Train | `fp_ghost_train` | `ghost-train` (V-Slice 0.8.6) | `GhostTrainStage` | `ghost_train.py` |
 | Atrocity | `fp_skeletons` | `skeletons-vs-jellybean` ("Atrocity Fan Sprites", carpeta de mod de Psych 0.5.2+) | `AtrocityStage` (`atrocity`) | `skeletons.py` |
-| Space Girl, Mortal Dash, Red Terror | `fp_funky_murder_night` | `funky-murder-night` (Codename 1.0.1) | `FunkyMurderStage` (base `CodenameStage`; `fmn-murder-drones`, `fmn-vground`) y `RedTerrorStage` (`fmn-doll-house`) | `funky_murder_night.py` |
+| Space Girl, Mortal Dash, Red Terror | `fp_funky_murder_night` | `funky-murder-night` (Codename 1.0.1) | `FunkyMurderStage` (base `CodenameStage`; `fmn-murder-drones`, `fmn-vground`; Space Girl y Mortal Dash con `SpaceGirlStage` y `MortalDashStage`, sobre `DroneFxStage`) y `RedTerrorStage` (`fmn-doll-house`) | `funky_murder_night.py` |
 | Lo-Fight, Overhead, Ballistic, Lo-Fight Erect, Overhead Erect | `fp_whitty` | `whitty-x-pansion` (V-Slice 0.8) | `WhittyStage` (base `VSliceStage`; `whitty-alley`, `whitty-alley-ballistic`, `whitty-alley-erect`) | `whitty.py` (con `vslice.py`) |
 | Vamp, Violent, Vivacious | `fp_vamp` | `vs-vamp` (V-Slice 0.8) | `VampStage` (base `VSliceStage`; `vamp-castle`, `vamp-castle-evil`) | `vamp.py` (con `vslice.py`) |
-| Glitcher, Glitcher 2026 Ver. | `fp_hex` | `hex-v3` (V-Slice, API 0.9.0) | `HexStage` (base `VSliceStage`; `hex-glitcher`, `hex-glitcher-2026`; HUD en `objects/HexHUD.hx`) | `hex.py` (con `vslice.py` y `atlas_tools.py`) |
+| Glitcher, Glitcher 2026 Ver. | `fp_hex` | `hex-v3` (V-Slice, API 0.9.0) | `HexStage` (base `VSliceStage`; `hex-glitcher`, `hex-glitcher-2026` con `Glitcher2026Stage`; HUD en `objects/HexHUD.hx`) | `hex.py` (con `vslice.py` y `atlas_tools.py`) |
 | Casanova, Parish, Worship, Zavodila, Gospel | `fp_mfm` | `mid-fight-masses` (V-Slice, API 0.6.3) | `MFMStage` (base `VSliceStage`; `mfm-void`, `mfm-church`, `mfm-church-rainy`, `mfm-church-stormy`, `mfm-church-death`) | `mid_fight_masses.py` (con `vslice.py` y `atlas_tools.py`) |
 | Promenade, Shotgun Shell, Parasite, Godrays | `fp_entity` | `entity-demo` (Psych 0.4.2, lógica en el exe) | `EntityStage` (`entity-hall`, `entity-market`, `entity-void`, `entity-city`) | `entity.py` (con `atlas_tools.py` y `texture_fit.py`) |
 | Akage Reimagined | `fp_akage` | `akage-reimagined` (V-Slice 0.8) | `AkageStage` (base `VSliceStage`; `akage-blanco`) | `akage.py` (con `vslice.py`, `atlas_tools.py` y `texture_fit.py`) |
@@ -104,6 +104,52 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Heatwave: batalla de Undertale (mover el alma con las flechas; el alma amarilla dispara con Z): tutorial al empezar y
   ataque a los 229-254 s con muros de huesos, bombas y Gaster Blasters. Ghost tapping forzado mientras está la caja; con el
   bot no quita vida; cartas: azul anula, roja reduce, café salva.
+- Cat Patella (`CatPatellaStage`, 21/12/2026): **karma** de Undertale. Un fallo no quita vida de golpe: suma karma
+  (`PlayState.addKarma`, el 8 % de la barra: 1,6 × lo que quitaría) que se ve **morado** en el borde de la vida del jugador
+  (`GorefieldHUD.showKarma`, con el rótulo «KR») y se cobra a 1 % de la barra por segundo; **8 notas seguidas** lo borran
+  entero (`graze`). El karma nunca pasa de la vida que queda. La misión `karma` pide que alguna vez cubra el 70 % **de la
+  vida que queda** (`PlayState.karmaPeak`, el mayor cociente karma / vida; respuesta P5). **Fase del alma** (`objects/SoulPhase`): en los
+  huecos de más de 6,5 s sin notas del jugador pasado el segundo 80 (la parte de Sans: unos 21 s hacia el 83 s y 7 s hacia el
+  112 s) sale una caja de Undertale en el centro (en `camOther`, que no se apaga con el HUD) con el alma roja, que se mueve con
+  las cuatro flechas (210 px/s) entre huesos que cruzan con un hueco de 82 px (un patrón cada dos pulsos, seis formas, el último
+  segundo y medio sin ninguno). Un golpe (zona de 8x8) da 0,12 de karma, deja 0,7 s de invulnerabilidad y cuenta en
+  `attackHits` (misión `nohit`: ni un fallo ni un golpe). La carta roja los anula (`CardLife.poison`); con el bot el alma no se
+  mueve y los golpes no dan nada. Se fuerza el ghost tapping mientras la caja está (como Heatwave) y se restaura al acabar,
+  al pausar y al salir.
+- Mortal Dash (`FunkyMurderStage`, `fmn.json` → `noHeal`, 21/12/2026): sin curación. La barra empieza llena y las notas (ni las
+  largas) no curan (`healthGain` = 0); con la carta naranja los fallos quitan la mitad (`noHealing`). Los objetos que curan siguen
+  valiendo. La misión `health` (acabar con más del 50 %) se hizo pensando en esto.
+- **Efectos del bloque 5 (22/12/2026)** (`PLAN_CORRECCIONES_W1_W3.md`, puntos 10, 12, 14 y 16; no son de los mods). Los cuatro tienen **flechas con
+  modchart** (`backend/ArrowMods.hx`: tabla de `set` / `ease` / `pulse` por paso, al estilo del `modManager` de Mew4Mew) y cámara por pasos. Con la **carta morada
+  o el bloque morado las flechas no se mueven** (`ArrowMods.strength` = 0); nunca tapan las notas (espiral de 1,0 como mucho, ola de 52 px, tope de 330 px).
+  - **Glitcher 2026 Ver.** (`Glitcher2026Stage`, sobre `HexStage`; 175 BPM, paso = 85,7 ms): tabla `PARTS` (golpe de zoom, inclinación que cambia de lado cada pulso,
+    balanceo, respiración, cromática y cortes de imagen) con cortes en 0, 64, 320, 576, 832, 1024, 1088, 1344, 1408, 1536 y 1760. Flechas: onda y balanceo en las frases de
+    BF, golpes de lado en 320-576, **espiral que gira** en los dos tramos de cable (576-832 y 1088-1344: segundos 49-71 y 93-115), **cambio de sitio con Hex** en el clima
+    (1020-1090) y giros de las receptoras. Destello blanco (solo con «flashing» encendido), sacudida, corte y golpe de zoom en el 1024 y el 1408; bajada final en 1700-1740.
+  - **Mortal Dash** (`MortalDashStage`, sobre `DroneFxStage`; 115 BPM, 130 ms): seis partes (`PARTS`), viñeta naranja que late con el bombo y un «escáner de dron» (barra
+    de luz que baja por la pantalla cada dos compases). Los golpes de cámara del chart (505, 1273 y los zooms secos del 1608-1712) llevan su corte y su pulso de viñeta.
+    Flechas: onda y vaivén en la parte A, suspense con las filas abiertas en 496-522, espiral que gira en la B y la C, balanceo de lado en 768-896, **cambio de sitio en
+    los dos duetos** (890-1026 y 1466-1540) y espiral fuerte al final.
+  - **Space Girl** (`SpaceGirlStage`, sobre `DroneFxStage`; 240 BPM, 62,5 ms): doce partes; calma larga en 768-1344 (balanceo en órbita), subida en 1344, partes fuertes
+    en 1512-1800 y 1832-2368, momento limpio en blanco y negro en **2368-2408 (todo quieto)**, calma de salida y final desde 2896. Viñeta azul y **rayas de «velocidad de
+    la luz»** que salen del centro (28 sprites; ninguna con la calidad baja). Flechas: onda y vaivén en el verso, espiral en las dos partes fuertes y en el final, cambio de
+    sitio con Uzi en el dueto del 1530-1606 y giros cada cuatro compases.
+  - **Bird Brain** (`BirdBrainStage`, subclase solo de esta canción de `VocaloidVideoStage`, elegida por nombre en `PlayState`; 160 BPM, 93,75 ms): **ojos de Trick or Trouble**
+    (`objects/TotEye`, compartido con `TrickOrTroubleStage`) pegados a los lados de la pantalla que se abren en 448, 640, 896, 1152, 1504 (cierran), 1680, 1960 (cierran),
+    2096 y 2704 (cierran); **pájaros de SMW** (`birdbrain/birds`, 40 en total, 30 por detrás de las notas y 10 por delante) en bandadas que cruzan; y las **flechas que bailan como
+    en Sorry Missclick** (`hop`: cuatro saltos, uno por pulso) al final de cada cuatro compases del estribillo y más seguidos en las caídas (448, 1680, 2096, 2352).
+    **Hueco sin notas** (pasos 1880-2348, segundos 176-220; es el único hueco largo del chart: el audio dura 255,7 s y el vídeo 255,6 s, así que no hay un «último minuto»
+    sin notas): bailan las receptoras (saltos, giros, ondas y aperturas, según la energía de la música) y la cámara se mueve (zoom en cada pulso, inclinación de ±2,8° del
+    vídeo y ±5,5° del HUD, con un zoom de +0,1 que tapa las esquinas). **Carta verde o bloque verde** (`play.distractionsHidden()`): sin ojos, pájaros ni baile durante las notas;
+    en el hueco las receptoras y la cámara siguen, porque no hay notas que estorben.
+- Butcher Vanity (`ButcherVanityStage`, subclase de `VocaloidVideoStage`, 21/12/2026): las flechas del jugador **se van al centro
+  de la pantalla**: el pack ya las pone en el centro en horizontal (midscroll), así que el desplazamiento es vertical, desde su
+  borde (arriba, o abajo con downscroll) hacia el centro, entre el segundo 20 y el 85 % de la canción, hasta el 62 % del camino.
+  Las notas siguen a su flecha. Con la carta morada o el bloque morado no se mueven (como Sorry Missclick). Objeto único
+  **Butcher's Knife** (`items.md`): cada 10 fallos la vida sube hasta la mitad.
+- Avulsion (21/12/2026): en el final de ESPACIO (paso 2108 en adelante) la cámara enfoca a BF, no el punto de Papyrus, y el
+  destello rojo del 2108 entra al 45 % y dura 0,3 s (antes un fotograma entero en rojo); Papyrus sale centrado en la cara de la
+  máquina (`dtEyes`) y la cámara que le enfoca va a ese centro.
 - Llave escondida en Bad Day (`SuperBad.spawnKey`, `world1_key`).
 - No Party: dibujo con el ratón (`DSWriting`), vista vertical con bandas.
 - Dictator: balas Bill (pares de notas en carriles vecinos: si se escapa alguna, muerte en el acto; la carta café salva
@@ -135,9 +181,11 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Godspeed: la vida empieza llena y no se cura; baja con los fallos (x0,7) y un poco sola. En las frases en rojo juega el bot un momento.
 - Vanilla Milk y Chocolate Milk: sin mecánicas; se juegan en 4:3 (`SunkyStage`).
 - HUD del pack Vocaloid (las 43): midscroll siempre, flechas y chispazos M1KU y barra de vida sin iconos de Hatsune Miku:
-  Project Funkin, con dos colores propios en cada canción (`data/<canción>/vocaloid.json`).
+  Project Funkin, con dos colores propios en cada canción (`data/<canción>/vocaloid.json`). **La puntuación, los fallos y la nota se ven en
+  todas** (21/12/2026, lo pidió él; antes se ocultaban como en el Lua del mod): `VocaloidHUD` pone `scoreTxt` justo debajo del borde de la barra.
 - Vídeos a la par de la música (`objects/SyncedVideo.hx`): las 43 de Vocaloid (detrás de todo, con el zoom de la cámara),
-  OEEA y Ghost Train (encima de todo). Se pueden pausar; al acabar se quedan en su último fotograma.
+  OEEA y Ghost Train (encima de todo). Se pueden pausar; al acabar se quedan en su último fotograma. Se abren sin sonido
+  (`:no-audio`, 21/12/2026): la música es la del Inst, y el audio de hxvlc 2.0.1, en el hilo de VLC, cerraba el juego a veces.
 - OEEA: eventos del mod en Haxe (StrumControl, DadStrumTransform, StrumBounce: flechas que rebotan por la pantalla).
 - Ghost Train: notas de Miku y Teto, golpe de cámara de V-Slice (SetCameraBop) y modchart del HUD (ControlHUD: salto,
   zoom, vaivén; ArrowsControl: transparencia y temblor de las flechas).
@@ -154,8 +202,11 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Mid-Fight Masses: lluvia, niebla y pétalos en la iglesia (Worship, Zavodila; pétalos también en Parish), borde rojo
   y Sarvente demonio que quita vida con cada nota (Gospel), la cámara que tiembla con Ruv (Zavodila) y la estela y el
   "EYP" del principio de Selever (Casanova).
-- Entity: sin mecánicas. Parasite lleva de fondo un vídeo en bucle y una roca que flota; Godrays, a AGOTI y Aldryx
-  bailando detrás de la limusina.
+- Entity: Parasite lleva de fondo un vídeo en bucle y una roca que flota; Godrays, a AGOTI y Aldryx bailando detrás de la
+  limusina. **Cubrir** (21/12/2026, W2; `EntityStage` + `objects/StrumFog`): en **Promenade** y **Godrays** una niebla oscura
+  tapa a ratos las flechas del jugador y las notas que llegan (ciclos de 12 s desde el segundo 20: entra en 0,8 s, ~3,5 s al
+  máximo y se va en 1 s; nunca pasa del 86 % de opacidad, así que se adivinan las notas). Con la carta o el bloque verde no sale
+  (`play.distractionsHidden()`). Shotgun Shell y Parasite no la llevan.
 - Akage Reimagined: "Hurt Player" (golpes de vida a tiempo fijo que no matan) y un tramo en que la vida no sube; barra de
   vida propia con iconos animados, sin flechas del rival ni ratings, 28 personajes que cambian (Mikus de un solo baile),
   estela del rival, rótulos y caras a pantalla completa, notas de Teto que pasan a las de Miku y vuelven, y game over

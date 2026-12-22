@@ -1,12 +1,15 @@
 {
 	"castle": "Castle 1",
 	"place": "Meadow of Harmony",
+	"subtitle": "The Fairy Road",
 	"intro": "The fairies have taken the castle road",
 	"name": "Daiyousei",
 	"boss": "daiyousei",
 	"color": "#40D25A",
-	"music": "danmaku/castle1",
-	"musicTitle": "Lunate Elf (Touhou 6: The Embodiment of Scarlet Devil)",
+	"music": "danmaku/castle1_stage",
+	"musicBoss": "danmaku/castle1_boss",
+	"musicTitle": "Paradise ~ Deep Mountain (Touhou 7: Perfect Cherry Blossom)",
+	"bossTitle": "Lunate Elf (Touhou 6: The Embodiment of Scarlet Devil)",
 	"bossAt": 51,
 	"waves": [
 		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
@@ -36,18 +39,22 @@
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "text": "Stop right there! This\nmeadow belongs to the\nfairies!"},
-			{"who": "player", "face": "neutral", "text": "I just need that castle\nopen. A kid has to sing\nin there."},
-			{"who": "boss", "text": "Then you'll have to get\npast my flowers first!"}
+			{"who": "boss", "text": "Oh! A visitor! Nobody\never visits the meadow!"},
+			{"who": "player", "face": "neutral", "text": "I'm not visiting. I'm\nexterminating. It's\nbasically the same."},
+			{"who": "boss", "text": "That is NOT the same!"},
+			{"who": "player", "face": "smug", "text": "Shrine maiden logic.\nDonations are welcome,\nby the way."},
+			{"who": "boss", "text": "I'll donate you some\nbullets, then!"}
 		],
 		"marisa": [
-			{"who": "boss", "text": "A witch! Go away, this\nmeadow belongs to the\nfairies!"},
-			{"who": "player", "face": "playful", "text": "Just passin' through.\nThat castle won't open\nitself, ya know!"},
-			{"who": "boss", "text": "Not before you get\npast my flowers!"}
+			{"who": "boss", "text": "Halt! You smell like\nmushrooms and crime!"},
+			{"who": "player", "face": "playful", "text": "That's just my natural\nscent, ze."},
+			{"who": "boss", "text": "Did you steal the\nflowers too?!"},
+			{"who": "player", "face": "happy", "text": "Borrowed! I'll give\n'em back when I die."},
+			{"who": "boss", "text": "That's what everyone\nsays!"}
 		]
 	},
 	"phases": [
-		{"hp": 420, "time": 30, "drift": 95, "every": 8, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["DAIYOUSEI_GREEN_HELIX_1", "DAIYOUSEI_GREEN_HELIX_2", "DAIYOUSEI_YELLOW_HELIX_1", "DAIYOUSEI_YELLOW_HELIX_2", "DAIYOUSEI_SUNFLOWER_CIRCLE", "DAIYOUSEI_JELLYBEAN_HELIX_N"]},
-		{"name": "Fairy Sign \"Daiyousei's Vernal Storm\"", "hp": 380, "time": 35, "drift": 40, "every": 8, "drops": {"point": 4}, "patterns": ["DAIYOUSEI_SUNFLOWER_BOUNCE_EN", "DAIYOUSEI_CIRCLE_ARROWHEAD", "DAIYOUSEI_CIRCLE_AIMED_1"]}
+		{"bar": 0, "hp": 420, "time": 30, "drift": 95, "every": 8, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["DAIYOUSEI_GREEN_HELIX_1", "DAIYOUSEI_GREEN_HELIX_2", "DAIYOUSEI_YELLOW_HELIX_1", "DAIYOUSEI_YELLOW_HELIX_2", "DAIYOUSEI_SUNFLOWER_CIRCLE", "DAIYOUSEI_JELLYBEAN_HELIX_N"]},
+		{"bar": 0, "name": "Fairy Sign \"Daiyousei's Vernal Storm\"", "hp": 380, "time": 35, "drift": 40, "every": 8, "drops": {"point": 4}, "patterns": ["DAIYOUSEI_SUNFLOWER_BOUNCE_EN", "DAIYOUSEI_CIRCLE_ARROWHEAD", "DAIYOUSEI_CIRCLE_AIMED_1"]}
 	]
 }

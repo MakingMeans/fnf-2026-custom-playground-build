@@ -26,7 +26,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-overworld <m> -warp-from <mundo>` | Entra como si llegara por un warp (iris abriéndose, como en el juego). | debug y release | Sí |
 | `-setprogress <archivo>` | Pone la partida del overworld como diga ese archivo de texto (`partida.txt`) y cierra el juego sin abrir nada; escribe `partida_resultado.txt` junto al exe. Con `-overworld` no cierra: sigue al mapa con esa partida. Con `-mute` trabaja sobre la copia en memoria (así se prueba). Detalle: «Editar la partida (`partida.bat`)». | debug y release (con `-overworld`, solo debug) | **Sí** (la real, salvo con `-mute`) |
 | `-overworld-editor [mundo]` | Abre el editor de overworld (con ese mundo). | debug y release | Guarda JSON de mundos al guardar; puede tocar progreso de nodos renombrados/borrados |
-| `-danmaku castle1` | El danmaku de un castillo como desde Extras, sin elegir jugable (por defecto, el último elegido). Niveles: los de `assets/shared/data/danmaku/`. | debug y release | **No** (`DanmakuState.noSave`) |
+| `-danmaku castle1` | El danmaku de un castillo como desde Extras, sin elegir jugable (por defecto, el último elegido). Niveles: los de `assets/shared/data/danmaku/` (`castle4` a `castle14`, que aún no están en el mapa ni en EXTRAS, solo así). | debug y release | **No** (`DanmakuState.noSave`) |
 | `-danmaku <n> -dm-map <mundo> <nodo>` | Como si se entrara desde ese castillo: al ganar, su canción (`fromOverworld = false`, no cuenta para el mapa). | debug y release | No |
 | `-danmaku <n> -dm-select` | Empieza en la pantalla de elegir jugable. | solo debug | No |
 | `-extras` | Menú EXTRAS (`ExtrasState`). | debug y release | Normal si se juega desde ahí (récords) |
@@ -47,7 +47,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 
 | Argumento | Qué hace | Build | Partida / salida |
 |---|---|---|---|
-| `-song <c> -test` | `SongTester`: canción entera en botplay forzado, `autoPause` off; al acabar (o morir) escribe `song_test.txt` y cierra. Tiempo máx. 900 s. | solo debug | No. Archivos junto al exe |
+| `-song <c> -test` | `SongTester`: canción entera en botplay forzado, `autoPause` off; al acabar (o morir) escribe `song_test.txt` y cierra. Tiempo máx. 900 s. Escribe también la línea `Misiones:` (fallos, sucias, vida, corazones y objetos/cartas, lo que leen las misiones del mapa). | solo debug | No. Archivos junto al exe |
 | `-shots 10,45.5` | Capturas internas (`BitmapData.draw`) en esos segundos de canción → `song_shots/<c>-<s>.png`. No dibujan vídeos ni cámaras con shader. Con "GPU Caching" (por defecto) el juego se cierra al capturar: pasar también `-nogpucache` (y no medir la memoria en esa ejecución). Los sprites lisos semitransparentes (Screen Coverer, parpadeos, tintes) salen opacos en la captura, no en el juego. | solo debug (`-test`) | `song_shots/` |
 | `-winshots 3,27` | En esos segundos escribe `song_winshot.txt`; `run_songtest.ps1` captura la ventana real (PrintWindow, con vídeos y shaders). | solo debug (`-test`) | `song_winshot.txt` |
 | `-nohud`, `-quitaftershots` | Sin el HUD (para las portadas del Freeplay); cerrar el juego en cuanto se recoge la última de `-winshots`, sin esperar al final. Con `-Extra "-nohud -quitaftershots"`. | solo debug (`-test`) | — |
@@ -83,6 +83,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-nochars` | Con `-test` y `-winshots a,b`: tras la primera captura esconde al rival, a BF y a GF (el escenario limpio para las portadas) y apunta en `song_test.txt` dónde estaba el rival en pantalla (`DADBOX x y ancho alto`). Lo usa `freeplay_stage_shots.ps1 -NoChars`. | solo debug (`-test`) | — |
 | `-press "<acción>@<s>,..."` | Con `-overworld`: esas acciones (`ow_right`, `ow_accept`...) cuentan como recién pulsadas un fotograma entero, en el mapa, en lo que tenga abierto encima y en las pantallas a las que se pase. No son teclas simuladas. | solo debug | — |
 | `-node <id>` | Con `-overworld`: BF empieza en ese nodo (tiene que estar abierto). | solo debug | No |
+| `-itemfull <objeto>` | Con `-overworld -shot` y la bolsa llena (`-items` con ocho): a los 1,5 s, el cuadro de un premio con la bolsa llena (`ItemGetSubState`, cuadrícula para elegir cuál tirar). El nodo es de mentira (`zz-itemfull`); con `-mute` no escribe. Se maneja con `-press`. | solo debug | No (con `-mute`) |
 | `-presong [remix\|back]` | Con `-overworld -shot`: abre el menú previo del nodo. | solo debug | — |
 | `-fresh`, `-stars a,b`, `-items a,b+`, `-gave a,b`, `-notes código,código`, `-record c=puntos:%:fallos`, `-bought a,b` | Preparan la partida en memoria: de cero; lo superado, tal cual se guarda (`world1::w1-2`, `world1::w1-2#star-remix`); objetos (con `+`, en uso); canciones que ya dieron su EXP; récords; lo comprado a Gaster. | solo debug, con `-mute` | No |
 | `-win <s>` | Con `-overworld` y `-mute`: la canción que se abra desde el mapa se gana sola en ese segundo, sin fallos, para ver la vuelta (estrellas, caminos, objeto). | solo debug | No (con `-mute`) |
@@ -119,10 +120,18 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-overworld-editor test_graph -selftest` | Autoprueba del editor: crea mundos `zz_*`, los comprueba y los borra. **No cierra el juego. No ejecutar salvo petición.** Necesita `test_graph`, borrado el 16/12/2026 (está en git, commit `96792dc`). | Toca solo `zz_*` |
 | `-dm-god` | Danmaku: invencible. | — |
 | `-dm-bot` | Danmaku: juega solo. | — |
+| `-dm-focus` | Danmaku: FOCUS siempre puesto (se ven la hitbox y las aspas, y los orbes en sus huecos de FOCUS), para capturarlos sin teclado. | — |
 | `-dm-attack <n>` | Danmaku: empieza en esa fase de la jefa (0 o 1). `-dm-from <s>`: en ese segundo de las oleadas. | — |
 | `-dm-player <quién>[:<traje>]`, `-dm-power <p>`, `-dm-bomb <s>` | Danmaku: jugable (`reimu`, `marisa`) y traje, poder al empezar y una bomba en ese segundo. | — |
 | `-dm-menu <pause\|over\|clear> <s>` | Danmaku: abre la pausa, el game over o la victoria (STAGE CLEAR, como si cayera el último ataque; necesita `-dm-attack`) a los `s` segundos del minijuego, que empiezan a contar unos 3 s después de abrir la ventana. Para capturarlos sin teclado. | — |
+| `-dm-lock <s>`, `-dm-count <s>` | Danmaku (UX bloque 1, 22/12/2026): alargan a `<s>` segundos el bloqueo de entrada de la pausa y el game over (normal, 0,5 s; barra fina de 4 px) y la cuenta atrás al reanudar (normal, 1 s), para poder capturarlos. Con `-dm-menu pause 5 -dm-lock 6`, la barra a medias a los ~3 s del menú; con `-press "accept@9" -dm-count 6`, la cuenta atrás tras elegir RESUME. | — |
+| `-dm-pad` | Danmaku: las leyendas de teclas (panel, elegir jugable, EXTRAS) y el rótulo «Hold ... to skip» del diálogo salen como si lo último usado fuera un mando. Sin mando conectado, los botones salen con los nombres de un mando desconocido («Action Down»). | — |
+| `-dm-lives <n>`, `-dm-die <s>`, `-dm-help-seen`, `-dm-skip <s>` | Danmaku (UX bloque 2, 22/12/2026), solo debug: empezar con `n` vidas de reserva (con `0`, LAST LIFE desde el principio); perder una vida a ese segundo del nivel (`-dm-lives 1 -dm-die 8 -dm-god`: LAST LIFE y, 3 s después, el aro de la invulnerabilidad); dar por vistas las ayudas de la primera vez (línea de la tarjeta de entrada y pista del primer golpe; sin esta opción salen siempre en una prueba directa, porque lo visto va a un objeto suelto). El diálogo de la jefa: `-dm-from <s>` justo antes de que entre (castillo 3: `-dm-from 54`); `-dm-skip <s>` lo salta a esos segundos de empezar, para comprobar que lleva a la jefa (mantener ESPACIO de verdad no se puede simular: `-press` solo dura un fotograma). | — |
+| `-extras-14`, `-dm-dim <v>` | Danmaku (UX bloque 3, 22/12/2026), solo debug: `-extras-14` pone en EXTRAS la lista de los **catorce** castillos (hoy `DanmakuData.LIST` tiene 3) para probar el desplazamiento: los no vistos salen como «???» y con `-extras-all` se abren todos; combinar con `-extras-records -mute` y moverse con `-press "ui_down@5.5,ui_down@6,..."` (las pulsaciones llegan a la pantalla unos segundos después de abrir la ventana y alguna se pierde: poner varias de más y capturar tarde). `-dm-dim 0.5` pone el «Danmaku Background Dim» (0, 0,25 o 0,5) solo en esa ejecución, sin tocar las opciones guardadas. Para ver el ajuste en Opciones: `-options -mute -press "ui_down@5,ui_down@5.4,ui_down@5.8,ui_down@6.2,accept@6.8,ui_down@12.6,..."` (en Visuals, 6 abajo desde la primera fila; la pantalla va ~4 s por detrás del reloj de la ventana). El STAGE CLEAR dura 13 s: `-dm-menu clear 4 -dm-attack 1` y capturar de los 15 a los 29 s de la ventana. | — |
 | `-extras-all` | Extras: enseña todos los niveles aunque no se hayan visto. | — |
+| `-dm-done castle1,castle2` | Con `-mute` (partida en memoria; UX bloque 4, 22/12/2026), solo debug: esos danmakus cuentan como ya ganados desde el mapa (`danmakuDone`) y sin la marca `danmakuStarsMigrated`, así que al arrancar corre la migración que da la estrella «Beat the danmaku» a esos castillos (ver con `-overworld ... -presong`). Sin esta opción, una partida de prueba sin `danmakuDone` no recibe nada. | No (copia en memoria) |
+| `-dm-save` | Con `-danmaku <n> -dm-map <mundo> <nodo>` y `-mute` (UX bloque 4, 22/12/2026): en vez de no apuntar nada, lo apunta todo en la **copia en memoria** de la partida. Sirve para probar el recorrido entero del castillo sin teclas: `-danmaku castle1 -dm-map zz_x castillo-final -dm-save -dm-menu clear 3 -win 5 -mute` gana el danmaku, da su estrella, gana la canción y vuelve al mapa. Sin `-mute` no hace nada. | solo debug | No (copia en memoria) |
+| `-extras-records` | Solo con `-extras` y `-mute`: apunta records inventados de cartas y niveles en la copia en memoria de la partida, para capturar el panel de EXTRAS. | solo debug | No (copia en memoria) |
 | `-dm-forget` | Borra todos los campos del minijuego de la partida (`DanmakuData.resetSave`). **No usar.** | **Sí, borra récords reales** |
 | `-mute` | Sin sonido en esta ejecución (`FlxG.sound.muted`; solo en arranques directos). También en release. | No se guarda |
 
@@ -219,8 +228,9 @@ la release solo sirve si se ha recompilado desde este cambio. El juego abre una 
 
 - `partida-guardar.bat minombre` guarda la partida de ahora y `partida-cargar.bat minombre` la vuelve a poner (antes guarda la que hubiera en `antes_de_cargar`). Copian
   `funkin.sol` entero, con récords y todo.
-- `partida-nueva.bat` deja el modo historia de cero: mapa, estrellas, EXP, cartas, objetos, llaves, Gaster, tutorial y danmaku (`ProgressSetter.STORY_FIELDS`). **No toca**
-  récords, logros, códigos, opciones ni la intro. Antes guarda una copia en `antes_de_empezar`.
+- `partida-nueva.bat` deja el juego de cero: mapa, estrellas, EXP, cartas, objetos, llaves, Gaster, tutorial y danmaku (`ProgressSetter.STORY_FIELDS`) y, desde el
+  21/12/2026, también récords, logros, códigos y la intro vista. **Solo se quedan las opciones** (`ClientPrefs.data`, el volumen; las teclas van en otro archivo).
+  Antes guarda una copia en `antes_de_empezar`.
 - Los tres se niegan con el juego abierto. Para probarlos sin tocar la partida: `FNF_SAVE_DIR`, `FNF_COPIES_DIR`, `FNF_YES=1`, `FNF_NO_PAUSE=1` y `FNF_GAME_ARGS=-mute`.
 
 **Probarlo sin tocar la partida**: `FNF2026Playground.exe -setprogress <archivo> -mute` (copia en memoria: nada se escribe, el resumen lo dice) y, para verlo en el mapa,
@@ -274,6 +284,9 @@ Ninguno pasa `-mute`.
 - Una instancia abierta ocupa el puerto de depuración 6972 y cuelga la siguiente (se queda en negro, con "Connected to vsc debugger"). Pasa con la
   autoprueba del editor, que no cierra el juego, y con `-song` de una canción que no existe, que se queda en el menú.
 - En debug no hay `CRASH_HANDLER` (cierre mudo); en release los crashes dejan log en
-  `export/release/windows/bin/crash/`.
+  `export/release/windows/bin/crash/`. En los dos, Windows guarda un volcado en `%LOCALAPPDATA%\CrashDumps`:
+  `python tools/crash_dump.py [volcado]` (sin nada, el último) dice el hilo, si había un vídeo abierto y la pila con las funciones
+  del `.pdb` de `export/debug/windows/obj` (21/12/2026). Si se ha vuelto a compilar desde el cierre, las funciones de Haxe pueden
+  salir corridas: lo avisa.
 - Compilar: `export HAXELIB_PATH='<raiz>\.haxelib'` antes de `haxelib run lime build windows -debug|-release`
   (desde Bash); los `.bat` ya lo hacen.

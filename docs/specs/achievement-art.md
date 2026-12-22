@@ -1,18 +1,18 @@
 # Dibujos de los logros (pixel art)
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 21/12/2026
 > Elegido por el usuario: la versión 2 (maqueta `07e-logros-pixel-07.png`, `.claude/maquetas-plan-siguiente/`, local), entre tres.
 
 Cómo se dibuja cada logro nuevo, para que todos se vean iguales: un cuadro de **pixel art de 30x30 ampliado x5** (150x150) con un marco del color de
-su grupo, un fondo tramado oscuro de ese color y, encima, **un dibujo que ya está en el juego** ampliado por un entero. Los seis de Psych que siguen
-(`friday_night_play`, `ur_bad`, `ur_good`, `hype`, `oversinging`, `two_keys`) tienen su dibujo de siempre.
+su grupo, un fondo tramado oscuro de ese color y, encima, **un dibujo que ya está en el juego** ampliado por un entero. Desde el 21/12/2026 también los ocho de Psych
+(«que los logros con diseño vanilla se adapten a nuestro estilo»): ya no queda ninguno con su dibujo de siempre.
 
 ## Archivos
 
 | Archivo | Papel |
 |---|---|
 | `tools/build_achievements.py` | Genera los logros nuevos (`logros()`: uno por id de `backend/Achievements.hx`) |
-| `assets/shared/images/achievements/<id>.png` | El dibujo de cada logro (150x150) |
+| `assets/shared/images/achievements/<id>.png` | El dibujo de cada logro (150x150); `debugger` y `pessy_easter_egg`, en `assets/base_game/shared/images/achievements/` |
 | `art/overworld_source/sprites/smw_objects/` | Recortes de la hoja de SMW que dio el usuario (hongo, estrellas, alas, monedas, P...): la fuente de dibujos nuevos |
 
 ## Comportamiento
@@ -23,7 +23,8 @@ su grupo, un fondo tramado oscuro de ese color y, encima, **un dibujo que ya est
 - El fondo: degradado radial desde el centro (radio 0,7 del lado) con tres tonos, el color del grupo al 55 % y al 78 % hacia el negro y casi negro
   `(8, 8, 12)`, mezclados con tramado de Bayer 4x4 (nada de degradados suaves).
 - Adorno del grupo sobre el fondo: el danmaku, siete balas tenues (el color del grupo al 30 % hacia el blanco) en puntos fijos; explorar, un damero
-  de 4x4 oscurecido un 30 %; el mapa y morir, nada.
+  de 4x4 oscurecido un 30 %; las canciones, un pentagrama (cinco líneas, en las filas 5, 8, 11, 14 y 17, aclaradas un 12 %); el mapa, morir y los
+  ocultos, nada.
 
 **Colores de los grupos** (uno por grupo; un grupo nuevo lleva un color nuevo, distinto de estos)
 
@@ -33,9 +34,12 @@ su grupo, un fondo tramado oscuro de ese color y, encima, **un dibujo que ya est
 | Danmaku | `(70, 150, 255)` azul | sin que te den, sin bombas |
 | Explorar | `(70, 200, 80)` verde | Warp Zone, primer interruptor, primer objeto, primer secreto |
 | Morir | `(232, 60, 60)` rojo | 1, 10, 50 y 67 muertes |
+| Canciones | `(168, 96, 255)` violeta | los de Psych al jugar: viernes, menos del 30 %, 95 %, cantar 10 s, sin volver al reposo, dos teclas |
+| Ocultos | `(40, 196, 196)` turquesa | los dos ocultos de Psych: Debugger y Pessy |
+| Star power | `(255, 110, 180)` rosa | 1, 8, 30, 50, 67, 70 y 120 de star power (21/12/2026) |
 
 **La chapa del mundo**: los logros de un mundo llevan arriba a la izquierda un rectángulo negro de 13x9 con el color del mundo dentro (de 1,1 a 11,7) y
-`W<n>` en blanco, sin borde (la W en 2,2 y el número en 8,2). Colores: W1 `(72, 186, 60)` verde, W2 `(226, 84, 34)` naranja; los demás, al diseñar
+`W<n>` en blanco, sin borde (la W en 2,2 y el número en 8,2). Colores: W1 `(72, 186, 60)` verde, W2 `(226, 84, 34)` naranja, W3 `(88, 120, 210)` azul violáceo (de prueba, 21/12/2026); los demás, al diseñar
 cada mundo (`MUNDO` en el script).
 
 **El dibujo**
@@ -58,10 +62,20 @@ descripción van en el menú.
 | `first_item` | explorar | el 1-Up (`items/items`, el hongo de SMW en verde) | |
 | `first_secret` | explorar | el camino secreto (`items/secret_path.png`) | |
 | `death_1`, `_10`, `_50`, `_67` | morir | BF del mapa azulado con la aureola de su muerte | el número |
+| `friday_night_play` | canciones | la bola de discoteca de SMW (`disco_light_inactive`) | |
+| `ur_bad` | canciones | la flecha de pixel gris de la línea de notas (`pixelUI/noteSkins/NOTE_assets`, fila 0) | `30%` abajo |
+| `ur_good` | canciones | la nota de pixel izquierda, pintada como en el juego (`flecha()`: la máscara RGB con `arrowRGBPixel`) | `95%` abajo |
+| `oversinging` | canciones | el bloque de nota de SMW (`note_block`) | `10` |
+| `hype` | canciones | la estrella de SMW (`starman_1`) | |
+| `two_keys` | canciones | dos notas de pixel, izquierda y derecha (`juntas()`) | |
+| `debugger` | ocultos | el bloque de mensaje de SMW (`message_block`) | |
+| `pessy_easter_egg` | ocultos | la baya rosa de SMW (`pink_berry`) | |
+| `star_power_1`, `_8`, `_30`, `_50`, `_67`, `_70`, `_120` | star power | la estrella llena del menú previo (`items/stars`, `menu_full`), 10 px más arriba | el número, abajo y centrado |
 | `world1_castle` | mapa | el castillo (`overworld/nodes/smw_castle`) | W1 |
 | `world1_complete` | mapa | la estrella llena del menú previo (`items/stars`, `menu_full`), 10 px más arriba | W1 y `100%` |
 | `world1_nohit` | danmaku | Reimu (`danmaku/sprites`, `reimu_default_`) | W1 |
 | `world1_nobomb` | danmaku | la bomba del danmaku (`item_bomb`) | W1, tachada |
+| `world2_*`, `world3_*` | mapa y danmaku | los mismos cuatro dibujos que W1 (`castle`, `complete`, `nohit`, `nobomb`) | la chapa W2 (naranja) o W3 (azul violáceo) |
 
 ## Invariantes (no romper)
 
@@ -79,3 +93,5 @@ descripción van en el menú.
 | Fecha | Cambio |
 |---|---|
 | 20/12/2026 | La versión 2 (07e), elegida entre tres (iconos de la barra de vida, esta y escenas propias en pixel); sustituye a los trazados de la 07b, que no le gustaron. El 1-Up, con el hongo de SMW |
+| 21/12/2026 | Los ocho de Psych, a este estilo: grupos nuevos «canciones» (violeta, con pentagrama) y «ocultos» (turquesa); las flechas de pixel del juego pintadas con su paleta |
+| 21/12/2026 | Los cuatro de W2 y de W3 (chapa naranja y azul violáceo) y los siete de star power (grupo nuevo, rosa); `logros()` los genera con un bucle por mundo |

@@ -594,6 +594,9 @@ semana `fp_dustin`. Sin las variantes "Final Hours" ni los diálogos. Los atlas 
   flechas no se mueven.
 - **Avulsion** (`lab`, `AvulsionStage`): Sans contra BF en el laboratorio, delante del extractor de DT. Papyrus (strumline sin notas)
   es un atlas de Animate que canta la letra (141-190 s) en su propia cámara (`camPaps`, encima del HUD, con su viñeta y su ruido);
+  la cámara va al centro de su primer fotograma, medido al dibujarlo (21/12/2026: Codename suma el punto medio del personaje y nuestro
+  punto fijo no, y salía a la derecha con el brazo cortado), más los «Change Character Offset» del mod. De 91 a 141 s todo va en gris
+  (saturación 0,01) y vuelve al color justo cuando entra Papyrus: el rojo es ese regreso, con `g_OVER` restando y `drakOVER` multiplicando;
   su voz (`Voices-Papyrus`) suena aparte y se resincroniza con la canción (pausa, reintentar). Sombras rojas (`DropShadow`) en Sans
   y BF, polvo (`lab_dust`), dos ruidos, bloom de las luces del suelo y ojos del extractor con resplandor rojo. **Mecánica del final**
   (191,7-202,4 s): la vida (de 0 a 2) empieza llena y baja 0,29 por segundo, y desde 192,2 s de 0,44 a 0,63 en 10 s; Esquivar
@@ -1267,6 +1270,12 @@ YARARARA (ya está, del pack de Teto). Laughing Fit e Ievan Polkka (BF Mix), sin
   empezar a mitad (`-start`, editor de charts), y si se va más de 0,7 s (un tirón largo) se recoloca. VLC da el tiempo del
   vídeo a saltos de 250-500 ms: el desfase se mide solo cuando cambia (si no, parecía de -220 ms y se recolocaba de más).
   Medido: -23 ms de media y -39 ms como mucho, sin recolocar. `file-caching=30` (VLC lee 300 ms por delante al arrancar).
+  `:no-audio` (21/12/2026): no se decodifica el sonido del vídeo (ya iba a volumen 0). El audio de hxvlc 2.0.1 (`amem`)
+  crea arrays de Haxe desde el hilo de VLC. De los diez cierres del juego del 15 al 20/12 (`%LOCALAPPDATA%\CrashDumps`), los
+  seis con un vídeo abierto fallaron en el hilo principal al crear un array normal (Machine Love: `PlayState.update` →
+  `callOnLuas` → `hx::ArrayBase::__SetSizeExact`, leyendo la dirección -1): la memoria del GC ya estaba rota. Los otros cuatro,
+  sin vídeo, fallaron dentro de `lime.ndll`. Es la causa más probable, no está demostrada: si vuelve a pasar con `:no-audio`,
+  mirar el volcado con `python tools/crash_dump.py`.
 - **Rabbit Hole Metal**: su vídeo (otro, la actuación de YABOiMATOi) dura 3,8 s más que la música y no acaba en negro;
   los dos Inst empiezan con ~0,39 s de silencio. Como en el mod: vídeo y canción empiezan juntos y los 3,8 s del final no
   se ven. **Mesmerizer**: el vídeo dura 0,81 s más, pero sus últimos ~2,5 s son negro: empezando juntos va a la par.
@@ -1569,6 +1578,9 @@ Erect, en otro escenario, y las Pico Mix no se portan).
 - Personajes: Hex "glitcher" y Hex de cable, BF y GF viejos del mod (bf-old, gf-old) y BF de cable. Los
   "SwitchCharacters" del chart pasan a "Change Character" de Psych (pulsos 144-208 y 272-336); como en el mod, el nuevo
   sigue con la animación y el fotograma del de antes. Barra de vida con los colores de `KE_QOL.hx` (Hex rojo, BF azul).
+  BF viejo y BF de cable llevan `flip_x: true` (21/12/2026): su hoja mira a la izquierda y el json de V-Slice tiene dos `flipX`, el del
+  icono (false) antes que el del personaje (true); el port cogía el primero y BF salía volteado. Revisados los 513 personajes portados
+  contra sus fuentes: solo estos dos.
 - **Lo de la canción** (`glitcher.hxc`): con los de cable sale el fondo de cable (encima del fondo, con scroll 1 como un
   StageProp nuevo), se van el suelo y GF, y la cámara destella en rojo al entrar y al salir.
 - **Borde de luz** (`CharacterRim.hx`, look "glitcher"): BF y GF viejos llevan el shader del mod

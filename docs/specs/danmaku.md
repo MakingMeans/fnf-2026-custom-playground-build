@@ -1,16 +1,71 @@
 # Danmaku de los castillos
 
-> Estado: hecho el nivel del castillo 1 (19/12/2026) · Última revisión: 20/12/2026
-> Los otros trece, planeados sin programar: `docs/PLAN_DANMAKUS.md`
+> Estado: hechos los catorce: el 1 (19/12/2026), el 2 y el 3 en sus castillos, y del 4 al 14 (21/12/2026) sin poner en el mapa · Última revisión: 22/12/2026 (UX bloque 3: STAGE CLEAR que se va solo a los 13 s con barra y «ENTER Continue» parpadeando, EXTRAS con la lista desplazable, la paleta de la guía de estilo en todo el danmaku, «Hold SPACE to skip» dentro del campo y el ajuste «Danmaku Background Dim»; antes, UX bloque 2: placa de la carta, muescas y «SPELL CARD», LAST LIFE, parpadeo y aro de la invulnerabilidad, ayudas de la primera vez y saltar el diálogo manteniendo ESPACIO; antes, UX bloque 1: bloqueo de 0,5 s, cuenta atrás, START en el diálogo, leyendas de teclado y mando, «Change Character» en la pausa y tabla del game over; antes, bloque 6: música en dos pistas, barra de jefa y reloj a la TH11, última fase siempre carta, bonos; y ese mismo día, a petición del usuario: orbes de Reimu que giran, hitbox exacta de ToD y pausa y game over como la maqueta 12)
+> Los once últimos los hice yo («que los hagas tú y yo luego corrijo», 21/12/2026), siguiendo `docs/PLAN_DANMAKUS.md`: se juegan con `-danmaku castleN`
+> y se enganchan a su castillo cuando se diseñe su mundo
 > Diseño aprobado: `docs/PLAN_W1.md` y `.claude/maquetas-w1/` (local, 20 a 35)
 
 Un nivel corto de balas en vertical antes de la canción de un castillo, **con Reimu o Marisa** (ya no se juega con BF). Las jugables, los
 enemigos, los jefes, los patrones, los fondos y los efectos son de *Touhou ～ Tales of Danmaku* (ToD; Nyux, MIT), por decisión del usuario.
 
-- Sale en los nodos con `danmaku`, **solo la primera vez** que se entra desde el mapa, después de PLAY en el menú previo. Hay que
-  **ganarlo**: no se puede saltar. Al ganar empieza la canción. No da estrella ni EXP, y los objetos y las cartas no hacen nada en él.
+- Sale en los nodos con `danmaku`, **hasta ganarlo desde el mapa**, después de PLAY en el menú previo. Hay que
+  **ganarlo**: no se puede saltar. Al ganar empieza la canción. No da EXP, y los objetos y las cartas no hacen nada en él.
+- **Estrella de star power** (22/12/2026, decisión del usuario): vencerlo es la misión `danmaku` («Beat the danmaku») del castillo, la primera fila de su menú previo, y da **una estrella más**
+  que se suma a las de siempre (W1, W2 y W3). **Solo se gana desde el mapa** (`DanmakuState.win`, `fromMap`); ganarlo en EXTRAS no la da ni apaga el danmaku del castillo, así que
+  quien lo gane antes en EXTRAS lo juega otra vez al entrar desde el mapa (`DanmakuData.pendingFor` mira `danmakuDone` y la estrella, no `danmakuCleared`). **No abre caminos**: ganar el
+  danmaku no supera el nivel; los caminos siguen dependiendo de la canción. La estrella se llena a la vista al volver de la canción del castillo. Las partidas que ya lo habían ganado
+  desde el mapa la reciben al abrir el juego (`OverworldData.migrateDanmakuStars`). Nada la borra (la R del mapa no existe).
 - Después se puede repetir siempre desde **EXTRAS**, en el menú principal, donde cada nivel sale al llegar a su castillo (antes, `???`).
-- Hoy hay uno: `castle1` (*Meadow of Harmony*, jefa **Daiyousei**), en el castillo de Let There Be Light de W1.
+- En el mapa hay tres:
+
+| Nivel | Lugar | Jefa | Castillo |
+|---|---|---|---|
+| `castle1` | *Meadow of Harmony* | **Daiyousei** | Let There Be Light, W1 |
+| `castle2` | *Smoldering Falls* | **Rumia**, con la sombra de Rumia de jefa intermedia | Cliff Castle (Flintstone), W2 |
+| `castle3` | *Crystal Hollow* | **Cirno** | Crystal Castle (Avulsion), W3 |
+
+- Y once más, hechos y **sin enganchar** (no están en `DanmakuData.LIST` ni en EXTRAS; la lista de EXTRAS ya se desplaza —bloque 3—, así que solo falta engancharlos): se juegan con
+  `-danmaku castleN`. Las fases, de los `.ts` de ToD; la dificultad (F/N/D/L), la de sus patrones; «Poder», con el que se empieza.
+
+| Nivel | Lugar | Jefa | Ataques | Poder |
+|---|---|---|---|---|
+| `castle4` | *Lantern Inferno* | **Rumia con farol** | Anillos que se paran D · Estelas N · *Boundary of Jet-Black* F, a oscuras con luz solo cerca de ella | 1 |
+| `castle5` | *Iron Gate* | **Meiling** | Remolinos de color D · Anillos al embestir D · *Vibrant Flower* N | 2 |
+| `castle6` | *Night Sparrow's Woods* | **Mystia** | Lluvia L, de lado a lado · *Hooting in the Night* D · Plumas en ráfaga F, de esquina a esquina · *Nocturne of Falling Feathers* (carta final nueva) | 2 |
+| `castle7` | *Forest of No Light* | **Rumia y su sombra** | *Night Fog Miasma* L (la sombra) · Estelas D · *Abyssal Veil* · las dos a la vez | 2 |
+| `castle8` | *Fairy Lagoon* | **Daiyousei y Cirno** | Hélices D (Daiyousei) · Cubitos D · *Perfect Freeze* · las dos a la vez | 2 |
+| `castle9` | *Frozen Cascade* | **Cirno** | Hélice L · Cubitos D · *Perfect Freeze* · Granizo D · *Frozen Eternity* D | 3 |
+| `castle10` | *Sunken Chorus* | **Mystia** | Lluvia L · *Hooting* L · Plumas D · *Mystia Lullaby* D | 3 |
+| `castle11` | *White Tower* | **Cirno**, con dos mariposas de hielo antes | *Icicle Homing Missile* L · *Perfect Freeze* con hélice · *Frozen Eternity* L, con ventisca | 3 |
+| `castle12` | *Starless Sky* | **Las tres Rumias** | Estrellas L · Estelas L · *Jet-Black* L (con farol) · *Abyssal Veil* L · las tres a la vez | 4 |
+| `castle13` | *Dragon's Furnace* | **Meiling** | Remolinos L · *Vibrant Flower* L · Anillos al embestir L · *Qi Wall* D · *Aromatic Flowing Clouds* D · Arcoíris · *Ember Mandala* (carta final nueva) | 4 |
+| `castle14` | *Dread Gate* | **Todas** | Una de cada jefa (con su dibujo y su nombre) y Meiling al final con tres, la última *Five Elements Eight Trigrams Palm* L | 4 |
+
+## Música (22/12/2026, punto 28 y P11)
+
+Cada castillo lleva **dos pistas**, como los Touhou: la del nivel suena mientras dura el nivel y, en cuanto **entra la jefa** (no la intermedia), la suya
+la sustituye con **1 s de fundido** (`DanmakuState.startBossMusic`: la vieja baja mientras la nueva sube). Las elegí yo siguiendo a Touhou: la pista
+de la fase donde sale esa jefa y su tema (el usuario las revisa después). Claves `danmaku/castleN_stage` y `danmaku/castleN_boss` en `assets/shared/music/`
+y `loops.json`, sacadas de las copias del usuario con `tools/ports/touhou_music.py` (`TRACKS`). En el JSON: `music` (nivel), `musicBoss`, `musicTitle` y
+`bossTitle` (el panel de la derecha cambia de título; EXTRAS enseña el de la jefa). La pista única de antes (`danmaku/castleN`, mezcla de las dos) ya no
+existe. Game over: `danmaku/game_over` (ver «Pantallas»).
+
+| Castillo | Jefa | Música del nivel | Música de la jefa |
+|---|---|---|---|
+| `castle1` | Daiyousei | *Paradise ~ Deep Mountain* (TH07) | *Lunate Elf* (TH06) |
+| `castle2` | Rumia | *A Soul as Scarlet as a Ground Cherry* (TH06) | *Apparitions Stalk the Night* (TH06) |
+| `castle3` | Cirno | *Lunate Elf* (TH06) | *Tomboyish Girl in Love* (TH06) |
+| `castle4` | Rumia con farol | *Lullaby of Deserted Hell* (TH11) | *Apparitions Stalk the Night* (TH06) |
+| `castle5` | Meiling | *Shanghai Teahouse ~ Chinese Tea* (TH06) | *Shanghai Alice of Meiji 17* (TH06) |
+| `castle6` | Mystia | *Song of the Night Sparrow ~ Night Bird* (TH08) | *Deaf to All but the Song* (TH08) |
+| `castle7` | Rumia y su sombra | *The Road of the Misfortune God ~ Dark Road* (TH10) | *Apparitions Stalk the Night* (TH06) |
+| `castle8` | Daiyousei y Cirno | *Spring Lane ~ Colorful Path* (TH09) | *Adventure of the Lovestruck Tomboy* (TH09) |
+| `castle9` | Cirno | *Fall of Fall ~ Autumnal Waterfall* (TH10) | *Tomboyish Girl in Love* (TH06) |
+| `castle10` | Mystia | *Higan Retour ~ Riverside View* (TH09) | *Deaf to All but the Song ~ Flower Mix* (TH09) |
+| `castle11` | Cirno | *Ghostly Dream ~ Snow or Cherry Petal* (TH07) | *Crystallized Silver* (TH07) |
+| `castle12` | Las tres Rumias | *Voyage 1969* (TH08) | *Oriental Dark Flight* (TH09) |
+| `castle13` | Meiling | *Walking the Streets of a Former Hell* (TH11) | *Shanghai Alice of Meiji 17* (TH06) |
+| `castle14` | Todas | *The Maid and the Pocket Watch of Blood* (TH06) | *U.N. Owen was Her?* (TH06) |
 
 ## Archivos
 
@@ -18,30 +73,58 @@ enemigos, los jefes, los patrones, los fondos y los efectos son de *Touhou ～ T
 |---|---|
 | `source/states/DanmakuSelectState.hx` | Elegir jugable y traje; enseña cómo dispara cada una |
 | `source/states/DanmakuState.hx` | El nivel: oleadas, diálogo, jefe, bombas, objetos, HUD, pausa, game over y STAGE CLEAR |
-| `source/objects/danmaku/DmPlayer.hx` | Reimu y Marisa: velocidad, orbes, disparos (`STYLES`) |
+| `source/objects/danmaku/DmPlayer.hx` | Reimu y Marisa: velocidad, orbes (los de Reimu giran), hitbox, disparos (`STYLES`) |
 | `source/objects/danmaku/DmPattern.hx` | Los patrones de ToD (`DmPattern`) y quién los dispara paso a paso (`DmEngine`) |
 | `source/objects/danmaku/DmBullet.hx`, `DmEnemy.hx`, `DmSprite.hx` | Balas, enemigos con sus rutas y lo que se puede disparar (`DmTarget`) |
 | `source/backend/DanmakuData.hx` | Carga de los JSON, jugables, trajes y lo que se guarda en la partida |
-| `source/states/ExtrasState.hx` | Menú EXTRAS: la lista sale de `DanmakuData.LIST` |
+| `source/backend/DanmakuKeys.hx` | Las leyendas de teclas: qué teclas o botones funcionan ahora (teclado o mando) en el panel, elegir jugable y EXTRAS; `one(acción)` da solo la primera, para las frases de ayuda |
+| `source/objects/HoldToSkip.hx` | «Hold SPACE to skip» (la pieza de las canciones): aquí salta el diálogo de la jefa; con `dialX`/`dialY` se pone en otro sitio que la esquina de la ventana |
+| `source/states/ExtrasState.hx` | Menú EXTRAS: la lista sale de `DanmakuData.LIST` (`levelList()`), con 8 filas visibles y desplazamiento |
 | `source/states/OverworldState.hx` | `startDanmaku`, `prepareSong`, `goToSong`, `reopenMenu` (volver sin jugar reabre el menú previo) |
 | `assets/shared/data/danmaku/<nivel>.json` | Un nivel por archivo; se edita a mano |
 | `assets/shared/data/danmaku/patterns.json` | Los patrones de ToD que se usan, por su nombre. Lo genera `tools/build_danmaku.py` |
 | `assets/shared/images/danmaku/` | `sprites` (atlas), `masterspark`, `wave`, `portraits/`, `fields/`, `spells/`, `frames/`, `effects/`, `gems/` |
 | `tools/build_danmaku.py` | Copia de ToD a `art/tales_of_danmaku/` lo que se usa y monta atlas, fondos teñidos, retratos, patrones y sonidos |
+| `tools/danmaku_hitbox_canvas.html` | La hitbox de ToD rasterizada con su propio código de canvas (ver «Comportamiento», Choque) |
+| `tools/build_pause_th11.py` | Genera `pause/th11` (canciones) y `pause/th11_danmaku` (pausa y game over del danmaku) |
 | `tools/ports/tales_of_danmaku.py` | Marco de antes, viñeta, gemas, fuentes y sonidos de los menús (también de ToD) |
 
 ## Un nivel (JSON)
 
-- `castle`, `place`, `intro`: el rótulo de entrada. `name`, `boss`, `color`: el jefe. `music`, `musicTitle`.
+- `castle`, `place`, `intro`: el rótulo de entrada. `subtitle` (22/12/2026): el subtítulo del nivel («The Frozen Gate»); **los 14 los escribí yo y son provisionales**: el usuario los cambiará.
+  Hoy no se enseñan en ninguna pantalla (iban en la maqueta 17-04, el título del nivel, que no eligió), solo están guardados para cuando haya donde ponerlos. `name`, `boss`, `color`: el jefe. `music` (la pista del nivel) y `musicBoss` (la de la jefa), con sus
+  títulos `musicTitle` y `bossTitle` (ver «Música»).
 - `waves`: cada oleada lleva `at` (segundo), `enemy`, `path`, `x` e `y`, `count`, `gap`, `hp` y `patterns`. `x: [desde, hasta]` se reparte entre
   los enemigos; `y` puede ser una lista, que se alterna. Las posiciones son **las de ToD (campo de 256x280)**: el juego las pasa al nuestro
   (320x352) multiplicando por `DmPlayer.K` = 1,25, igual que todas las velocidades. Los tiempos no cambian.
 - `bossAt`: cuándo entra el jefe (espera hasta 8 s a que no queden enemigos).
-- `dialogue`: por jugable, líneas con `who` (`boss` o `player`), `face` y `text`.
+- `dialogue`: por jugable, líneas con `who` (`boss` o `player`), `face` y `text`. **Diálogos de Touhou sin nada que ver con BF ni con la canción**,
+  absurdos y con memes (lo pidió él, 21/12/2026): Rumia y «Is that so~?», Cirno y el nueve, Reimu y las donaciones, Marisa y lo que «toma prestado».
+  La cara de la jefa (`face`) busca `portraits/<jefa>_<cara>.png` y, si no está, la de siempre.
 - `phases`: los ataques. `hp`, `time`, `drift` y `every` (cada `every` s se va a un lado o vuelve), `drops` (por nombre de objeto), `patterns` y,
-  si es una carta de hechizo, `name`.
+  si es una carta de hechizo, `name`. **`bar`** (22/12/2026): a qué barra de la jefa pertenece. Un ataque normal y la carta que le sigue comparten barra (el tramo
+  blanco es el normal; el rojo, la carta); una carta sin normal delante lleva su barra entera. La **última fase de cada nivel es siempre una carta**.
+- Campos del 21/12/2026 (castillos 4-14), todos opcionales:
+  - Nivel: `power` (con el que se empieza; 1 por defecto) y `wind` (`force`, `period`, `flakes`): una **ventisca** que empuja a la jugable de lado
+    a lado (seno de `period` s) y arrastra copos.
+  - Fase: `move` (cómo se mueve el jefe): `drift` (lo de siempre), `sides` (de un lado al otro cada `every` s), `stops` (por la lista `stops`, en
+    `moveTime` s), `ellipse` (vuelta lenta, `center` y `radii`) y `charge` (**embiste** hacia donde está la jugable a `speed`, sin bajar de `low`; al llegar
+    dispara, espera `pause` s y vuelve a embestir). `at` lo pone en un sitio al empezar. Al moverse (`drift`, `sides`, `stops`) los patrones empiezan otra vez, como en ToD:
+    sin moverse, uno con `maxShots` se acaba y no vuelve. Con `afterDone: true`, en cuanto acaban todos se mueve (o, en la elipse, sigue) y empiezan otra
+    vez, como RumiaLantern en ToD.
+  - Fase: `cycle` (grupos de patrones) y `cycleTime` (segundos, uno para todos o uno por grupo): los grupos **se turnan**, como los estados
+    de Meiling y la fase 3 de Mystia en ToD. `patterns` lleva todos (lo usa `build_danmaku.py`). Moverse no los reinicia.
+  - Fase: `boss` y `who` cambian el dibujo y el nombre del jefe en ese ataque (Daiyousei antes de Cirno, la sombra de Rumia, el desfile del 14).
+  - Fase: `partners`: **otras jefas a la vez**, cada una con `boss`, `x`/`y` (respecto a la jefa), `spin` (radianes por segundo, girando a su alrededor) y sus
+    `patterns`. Se les puede disparar y el daño va a la vida de la fase.
+  - Fase: `veil`: **a oscuras**. Un velo crece desde la jefa (`grow` px/s) y solo se ve cerca de los faroles (`lanterns`, 0 = ninguno), de la jugable y,
+    si hay `bossLight`, de la jefa. Los faroles caen y sueltan un anillo de `ring` balas a `ringSpeed`; `balls` y `rise`, bolas moradas que suben.
+  - Oleada: `stop [x, y]`, dónde se para en las rutas nuevas.
+- `midboss` (opcional): `at` (segundo de las oleadas), `boss` (su carpeta de sprites), `name`, `color` y sus `phases`, como las del jefe. Entra sin
+  diálogo, y al vencer o acabarse su tiempo **se va volando por arriba** (fase `leave`) y siguen las oleadas desde donde iban: mientras está, el
+  reloj de las oleadas se para, como en ToD.
 
-**Un nivel nuevo**: su JSON, su id en `DanmakuData.LIST`, sus sprites, fondo, carta, marco y retrato en `tools/build_danmaku.py` (el fondo de ToD, teñido
+**Un nivel nuevo**: su JSON, su id en `DanmakuData.LIST` (la lista de EXTRAS ya se desplaza: 8 filas visibles), sus sprites, fondo, carta, marco y retrato en `tools/build_danmaku.py` (el fondo de ToD, teñido
 con el color del mundo y oscuro, como pidió el usuario), su música en `tools/ports/touhou_music.py` y el campo `danmaku` del nodo.
 
 ## Las dos jugables
@@ -50,9 +133,14 @@ con el color del mundo y oscuro, como pidió el usuario), su música en `tools/p
 |---|---|---|
 | Velocidad (con FOCUS) | 150 (60) | 180 (70), en px de ToD por segundo |
 | Disparo de frente | Amuletos, 1 de daño | Igual |
-| Orbes (uno por nivel de poder, hasta 4) | Yin-yang con amuletos que persiguen, 0,2 | Hakkeros con láser recto, **0,4** (en ToD, 0,2: decisión apuntada) |
+| Orbes (uno por nivel de poder, hasta 4) | Yin-yang que **giran** (103°/s = 1,8 rad/s de ToD; ver abajo) con amuletos que persiguen, 0,2 | Hakkeros con láser recto, **0,4** (en ToD, 0,2: decisión apuntada) |
 | Bomba | **Fantasy Seal**: 12 sellos que giran 1,3 s y salen uno a uno hacia lo más cercano, 20 de daño, borran balas | **Master Spark**: 4 s de rayo, 50 de daño por segundo a todo lo que tenga delante; la frena al 30 % |
 | Trajes | Rojo, azul (tienda de W3), verde (W8) | Negro, morado (W5), verde (W6) |
+
+**Giro de los yin-yang** (22/12/2026, vuelve a petición del usuario; sustituye al «quietos» del mismo día): `DmPlayer.spin` suma `SPIN_SPEED` (103) × `dt` en
+`place` y se lo pone a `angle` de los cuatro a la vez; también en la vista previa de elegir jugable. Para que no tiemblen: el origen es el centro del dibujo y la
+posición (el centro del orbe) se redondea a pixel entero junto con la de la jugable, así el centro no se mueve y solo gira el dibujo. Los hakkeros de Marisa siguen quietos.
+Al girar sin suavizar, el borde de 12 px cambia de píxel entre fotogramas (es lo que ToD tiene con su canvas, solo que allí lo suaviza).
 
 Las dos bombas borran todas las balas al salir y la hacen invulnerable mientras duran. Los trajes solo cambian el dibujo; los vende Gaster
 (`docs/specs/gaster-shop.md`) y, sin comprar, se ven en gris y no se puede empezar con ellos.
@@ -68,27 +156,152 @@ Las dos bombas borran todas las balas al salir y la hacen invulnerable mientras 
 - **Objetos**: poder y puntos (pequeños y grandes), bomba (la sueltan las hadas verdes) y vida (al derribar la primera fase del jefe). Poder
   pequeño +0,05 y grande +0,25. Por encima de `COLLECT_LINE` van solos hacia ella. Morir cuesta 0,5 de poder, que se puede recuperar.
 - **Choque**: círculo de radio 1 (`HITBOX_RADIUS`) contra el de la bala, desde una esquina de píxel en su centro; con FOCUS se ven el punto y las
-  aspas. Tocar a un enemigo también es un golpe.
+  aspas: **la hitbox de ToD tal cual la dibuja su canvas** (22/12/2026; `Player.ts`, `render` y `renderHitbox`: cuatro púas cian de 12 por 1,2 con `shadowBlur` 4 y un
+  círculo de radio 1 relleno `rgb(0,129,180)`, con trazo blanco de 3 y `shadowBlur` 6 cian). Se rasteriza ejecutando **ese mismo código** en el navegador
+  (`tools/danmaku_hitbox_canvas.html`, que guarda `art/tales_of_danmaku/hitbox_canvas/*.png`) con `ctx.scale(1,25)` y `shadowBlur` ×1,25, así sale ya a
+  nuestro tamaño (campo 320×352 frente a 256×280) y entra en el atlas **sin escalar**: `focus_ring` 48×48 y `hitbox` 32×32, centro en una esquina de píxel
+  (`DmPlayer.place` los pone por la mitad de su tamaño). Ya no hay imitación en PIL. La zona de choque (`HITBOX_RADIUS`) no cambia. Tocar a un enemigo también es un golpe.
 - **Deathbomb**: 0,15 s tras el golpe para salvarse con una bomba.
+- **Mariposas de hielo** (`icebutterfly`): suben, se paran arriba 3,5 s disparando y se van acelerando. Llevan un **aura fría** de radio 64 que
+  frena a la jugable al 32 % mientras está dentro (y 0,12 s después); los **copos gigantes** (`giantsnowflake`), igual con radio 48. El aura se
+  dibuja en el propio sprite (`build_danmaku.py`, `AURAS`).
+- **Balas de ToD que hay** (`DmBullet`): orbe, girasol, bola, arroz, **estrella** (gira), **cubito de hielo** (el que rebota cae con gravedad y
+  rebota en los bordes), **copo gigante** (crece) y **sombra** (no hace daño: crece de 4 a 96 px en 3 s y tapa la vista; va por encima de las
+  balas, en su propio grupo). Una bala puede **convertirse** en otras (`morph`: círculo, fija, hélice, apuntada, al azar, ráfaga en círculo), girar
+  alrededor del jefe (`orbit`), caer (`gravity`) o llover desde arriba (`rain`). Patrones nuevos: `rose`, `volley`, `volley-spread`, `volley-circle`,
+  `circle-fan`, `orbit`, `gravity` y `rain`, además de los de antes.
+- **Balas nuevas del 21/12/2026**: plumas (giran con su rumbo), notas (zigzag), flores moradas (se paran, barren y avanzan a saltos), farol (cae
+  y suelta anillos), roca, bala de cañón (estalla en láseres ovalados y una onda como la de la mandrágora), *chi* de seis colores, estela (va dejando
+  puntos de su color que se apagan) y estrellas que sueltan orbes. **Láseres** (`DmLaser`): los de círculo (aviso 1,5 s y luego dañan 0,5 s) y los
+  de *Mystia Lullaby* (apuntan 2 s, se fijan parpadeando y sueltan plumas). Patrones nuevos: `star-shed-orbit`, `sweep-shed-orbit`, `orbiting-spiral`,
+  `lullaby-laser`, `laser-circle`, `cannonball`, `rice-thread-spray`, `qi-wall` y `edge-swarm`.
+- **Enemigos nuevos**: espíritus (blanco, rojo, azul y morado; bajan despacio, esperan 2,5 s y se van), miniespíritus, hadas cañón (caen y disparan
+  balas de cañón), nenúfares y hadas que giran (suben a su sitio, esperan 1,5 s y se van en diagonal). Rutas `pass-left`, `pass-right`, `stop-descend`,
+  `nenuphar`, `spin` y `cannon`.
+- **Sin vidas extra al reintentar** (decisión del usuario, 22/12/2026): se empieza siempre con las 3 de serie (`START_LIVES`). La «red de seguridad» del 21/12 (una vida más por cada game over, `losses`) **se quitó**.
 - **Mandrágoras**: salen del suelo y gritan; la onda crece hasta 162,5 px en 0,7 s y golpea al pasar. **Polillas**: suben desde abajo, con un aviso
   parpadeando 1,5 s antes. **Burbujas**: se parten a disparos (grande, medianas, pequeñas).
 - **Jefe**: entra, hablan (el texto va letra a letra; disparar o ENTER lo completa y pasa) y empieza. Es invulnerable el primer segundo de cada ataque. Cada
-  `every` s se mueve y sus patrones empiezan otra vez. Si se acaba el tiempo, pasa al siguiente ataque y solo suelta poder.
-- Carta capturada sin morir ni bombear = bono. El fondo de las cartas gira en dos capas, con viñeta y destello.
+  `every` s se mueve y sus patrones empiezan otra vez. Si se acaba el tiempo, pasa al siguiente ataque, solo suelta poder y, si era una carta, sale «Bonus Failed».
+- **Barra de la jefa y reloj** (22/12/2026, punto 28; lo que hace la de Touhou 11, con los dibujos del juego; `buildBossBar`, `updateBossBar`, `setClock`):
+  arriba del campo, una barra de 440 px (`BAR_X`, `BAR_W`) hecha con las fases de una misma `bar`: la **última va a la izquierda** y la primera a la derecha,
+  y se gasta de derecha a izquierda; **blanco = ataque normal, rojo = carta**, cada tramo del largo de su `hp`. Debajo, el nombre de la jefa y **una estrella
+  (la gema de bomba de ToD) por cada barra que queda**, la actual incluida; en la última, una. A la derecha, el **reloj**: segundos grandes (Sburbits 48)
+  y centésimas pequeñas, **rojo en los últimos 10 s**. Entre dos ataques se ve ya la barra del siguiente, llena, con su reloj entero.
+  **Tic** en cada segundo de los últimos 10 (`danmaku/timeout`) y otro más agudo en los 3 últimos (`danmaku/timeout2`), los dos de Touhou 11.
+  Al acabarse el reloj salta al siguiente ataque, sin matarla.
+- **Cartas**: el nombre sale grande al declararla y sube a la esquina (bajo el reloj) con su bono. **Bono** (decisión mía, 22/12/2026, `baseBonus`):
+  1.000.000 + 100.000 por número de castillo + 250.000 por cada carta anterior de la jefa; baja del 100 % al 30 % a lo largo del tiempo de la carta.
+  Capturar sin morir ni bombear (`captured`) = **«Get Spell Card Bonus!!»** con el bono y «CLEAR TIME»; si no, **«Bonus Failed»** («You were hit or used a bomb»
+  o «Time over»). El fondo de las cartas gira en dos capas, con viñeta y destello.
 - Perder el foco pausa. El contador de FPS se esconde.
-- **Pausa, game over y victoria como en ToD**. El game over ofrece RESTART, CHANGE CHARACTER y BACK TO MAP/EXTRAS. La victoria no lleva menú: STAGE CLEAR, sus
-  resultados, y a la canción o a EXTRAS.
-- R dos veces en el mapa olvida los castillos de ese mundo (`DanmakuData.forgetDone`).
+- **Pantallas** (22/12/2026, puntos 28-29; de Touhou 11 solo se toma **qué hacen**, los dibujos y textos son los de ToD y del juego):
+  - **Pausa dentro del campo, como la de Touhou 11 de las canciones** (22/12/2026, maqueta `12-danmaku-pantallas-th11.png`; sustituye a la «PAUSED» de ToD del bloque 6):
+    oscurece solo el campo (78 %, parado, para que se vea que el juego está en pausa; el panel de la derecha se queda) y lleva el óvalo de hojas, «Pause Menu / Suspension» y cuatro opciones (la de cambiar de heroína, desde el 22/12), cada una con su frase y su nombre
+    pequeño amarillo: *Cancel this Moratorium* / Return to Game, *Redo from the Beginning* / Give up and Retry, *Choose Another Heroine* / Change Character y *Leave this Performance* / **Back to Extras** (o
+    **Back to the Map** si se viene del mapa). **Más pequeña que la de las canciones, como en TH11** (corrección del usuario, 22/12/2026): el menú va a 0,72 (el óvalo de 55×445, las frases a 35 px y los nombres a
+    17) y deja holgura alrededor; las letras están dibujadas ya a ese tamaño (`dp_*` en `pause/th11_danmaku`, `tools/build_pause_th11.py`), no reducidas, y el atlas de las
+    canciones no cambia. **Usabilidad**: la opción elegida va en blanco con una banda clara y una barra amarilla a la izquierda (`addCursor`); las demás, en gris
+    (`MENU_DIM`); las apagadas, bastante más oscuras (`MENU_OFF`); entra deslizándose desde la izquierda. Los sitios están en `DanmakuState.buildPause`.
+  - **Game over como el de TH11** (maqueta 12): el campo en púrpura oscuro, óvalo **rojo**, «Game Over / Severely Wounded», el nombre del nivel (`place`, y su `castle` debajo)
+    al fondo (sin el «Castle N» de la maqueta), y las cinco opciones, **a 0,65 de la escala de las canciones** (frases a 32 px, nombres a 16), en este orden: *Keep at it & Rechallenge* / Continue (**apagada**: perder repite el nivel entero) · *Return to Title Screen* /
+    Back to Extras o Back to the Map · *Store a Replay* / Save Replay (**apagada**: no hay repeticiones) · *Redo from the Beginning* / Give up and Retry (la elegida al
+    abrirse; es RESTART) · *Choose Another Heroine* / Change Character (nuestra). El cursor se salta las apagadas. **Conserva el resumen** de resultados (P14, decisión
+    del usuario), arriba a la derecha y sin tapar nada, ahora **con la misma tabla y palabras que el STAGE CLEAR** (22/12/2026: `statRows`, la misma función que usa
+    la tarjeta de la victoria: Stage Score, Spell Cards Captured n / m, Graze, Misses, Bombs Used y Playing Time; etiquetas Sburbits 16 `D2D2E1` y cifras Press Start 2P 16 `A0F0B8`, como allí).
+    Misma banda de cursor y mismos tonos que la pausa. Suena `danmaku/game_over`
+    (la pista de la pantalla de puntuación de Touhou 11, «Player's Score»; TH11 no tiene otra para el game over), con su bucle desde 10,65 s. Los textos nuevos están
+    dibujados en `pause/th11_danmaku` (`tools/build_pause_th11.py`: `DP_*`, `DM_SUBS`, `GO_LINES`, nombres de nivel); **sin el kanji vertical «東方城» de la maqueta**.
+  - **Bloqueo de entrada** (22/12/2026, decisión del usuario; `openMenu`, `updateMenu`, `buildLockBar`): al abrir la pausa y el game over se ignoran ACCEPT y el movimiento del cursor
+    durante `LOCK_TIME` = 0,5 s (machacar A al morir reiniciaba el nivel sin verlo). **Solo se ve una barra de 4 px** (gris tenue con relleno dorado `F0DE28`, del ancho de la banda del
+    cursor) bajo la última opción que se llena y desaparece; **el menú se ve exactamente igual que antes**: las opciones no se apagan y no hay cuadro, fondo ni tinte nuevo
+    (lo pidió expresamente). En la pausa, ESC / el botón de pausa sí dejan volver a jugar durante el bloqueo.
+  - **Pausa, lo añadido el 22/12/2026** (sobre la maqueta 12): una **línea de contexto** pequeña bajo el título (`pauseContext`: «Cirno · Attack 3 of 4 · 00:41»; con oleadas, «Crystal Hollow · Stage · 00:41»;
+    en el diálogo, «… · Dialogue · …»; datos del HUD) y los **subtítulos no elegidos legibles** (`MENU_SUB` `B0B0B0` sobre el amarillo del dibujo, ≥ 4,5 : 1; en el game over también). Una **cuarta fila**,
+    *Choose Another Heroine* / Change Character (`dp_change`; va entre RESTART y volver), que lleva a `DanmakuSelectState` como la del game over. Restart y Back siguen a una pulsación, sin confirmaciones.
+  - **Cuenta atrás al reanudar** (22/12/2026; `resume`, `startCountdown`, `updateCountdown`, `endCountdown`): al elegir RESUME, 1 s con **todo parado** (balas, jefa, tweens, temporizadores, música y Master Spark con su sonido siguen en pausa
+    y se reanudan **juntos** al acabar, para que no se desincronice nada): un aro que se llena alrededor de la jugable, el número (2, 1) encima y «Get ready» en medio del campo. ACCEPT la salta. Tras perder el foco (alt-tab) se abre la pausa
+    como siempre y el RESUME hace la cuenta; si el foco se pierde otra vez durante la cuenta, se cancela y vuelve la pausa. Volver a pausar durante la cuenta también la cancela.
+  - **STAGE CLEAR** como el de la maqueta `17-07-resultados-stage-clear.png` (22/12/2026; sustituye al de ToD del bloque 6; el usuario aprobó **solo** esta de las
+    maquetas 17): «STAGE CLEAR» rojo grande y una raya, **CLEAR BONUS** con su cifra, la tabla (Stage Score = la puntuación antes del bono, Spell Cards Captured
+    n / m **de esta partida**, Graze, Misses, Bombs Used, Playing Time), una línea con los **records del nivel** (`RECORD  Captured n / m  Tries t  Best 01:52`, y
+    `NEW` en dorado si este tiempo es el mejor), «Total Score» con el bono ya sumado, «NEW HI SCORE!» si supera el récord y «ENTER Continue». El rótulo y el bono entran
+    primero y la tarjeta, 1,4 s después; **ENTER sigue sin esperar** (si no, se va solo a los 13 s, desde el bloque 3). El bono se suma a la puntuación antes de comprobar el récord.
+    Fórmula del bono (decisión mía, `clearBonusFor`, no cambia): 500.000 + 100.000 por número de castillo + 300.000 por cada vida y 150.000 por cada bomba que sobran +
+    1.000 por cada roce, y +1.000.000 si no te dieron nunca y +500.000 si no usaste ninguna bomba. Luego, a la canción o a EXTRAS.
+    **Nada más de las maquetas 17**: ni HUD nuevo, ni declaración de carta, ni diálogo, ni título del nivel, ni EXTRAS ni selección nuevos.
+- **EXTRAS y elegir jugable** con el aire de los menús de TH11: lo elegido en una banda azul y lo demás apagado, títulos azules con borde blanco y la velocidad en estrellas.
+- `DanmakuData.forgetDone` olvida los castillos de un mundo; desde el 21/12/2026 solo lo llama `OverworldPlaytest` (fuera el R dos veces del mapa).
 
 ## Partida (`FlxG.save.data`)
 
-`danmakuDone` (castillos que ya no lo piden), `danmakuCleared` (niveles ganados), `danmakuSeen` (niveles a los que se ha entrado), `danmakuHiScore` (récord),
-`danmakuPlayer` (última jugable y último traje de cada una). Los trajes comprados, en `gasterItems` (`outfit_<jugable>_<traje>`).
+`danmakuDone` (castillos que ya no lo piden: ganado desde el mapa), `danmakuStarsMigrated` (ya se dio la estrella del danmaku a los ganados antes), `danmakuCleared` (niveles ganados), `danmakuSeen` (niveles a los que se ha entrado), `danmakuHiScore` (récord),
+`danmakuPlayer` (última jugable y último traje de cada una), `danmakuHelp` (ayudas de la primera vez ya vistas: `entry`, `hit`; 22/12/2026, bloque 2; no se borra al empezar partida nueva, es de interfaz) y, desde el 22/12/2026, dos **records nuevos** (decisión del usuario: los dos):
+`danmakuCards` (`nivel -> carta -> [capturas, intentos]`, la **«History»** de cada carta) y `danmakuStats` (`nivel -> {tries, best}`: intentos del nivel, que cuenta cada
+vez que se empieza —también tras un game over o un RESTART—, y mejor tiempo de victoria en segundos). **Captured** del nivel no se guarda: sale de contar las cartas del
+nivel con alguna captura (`DanmakuData.cardsCaptured`). En las pruebas directas (`-danmaku`, `noSave`) los records van a un objeto suelto que no se guarda nunca
+(`DanmakuData.scratch`); con `-mute`, además, la partida entera es una copia en memoria (`TestSave`). Dónde se ven: «History n / m» pequeño bajo el «Bonus» de la carta
+(en el HUD de siempre), `CAPTURED n / m   TRIES t   BEST mm:ss` en el panel de EXTRAS y la línea `RECORD` del STAGE CLEAR. `-dm-forget` también los borra (no usarlo). Los trajes comprados, en `gasterItems` (`outfit_<jugable>_<traje>`).
 
 ## Controles
 
 Sección DANMAKU en Opciones > Controles (`dm_up/left/down/right`, `dm_shoot`, `dm_bomb`, `dm_focus`). Por defecto: flechas o WASD, Z/J disparar, X/K bomba,
-SHIFT/L FOCUS. Pausa con ACCEPT o BACK. En la pantalla de elegir: izquierda y derecha, la jugable; arriba y abajo, el traje.
+SHIFT/L FOCUS; con mando, cruceta o palanca izquierda, A/RT disparar, X/Y bomba, RB/LB FOCUS. En la pantalla de elegir: izquierda y derecha, la jugable; arriba y abajo, el traje.
+
+**Pausa** (22/12/2026, `pauseRequested`): la tecla `pause` (ENTER o ESC) y, con mando, START o **SELECT** (`FlxGamepadInputID.BACK`). **En el diálogo** la tecla o el botón que a la vez acepta pasa la línea
+en vez de pausar: con teclado, ENTER pasa la línea y ESC pausa; con mando, START pasa la línea y se pausa con **SELECT o manteniendo START 0,5 s** (hay que soltarlo antes de poder repetir; el primer toque
+también pasa una línea).
+
+**Leyendas** (`DanmakuKeys`): el panel de la derecha (Move, Shoot, Bomb, Focus, Pause), la leyenda de abajo de elegir jugable y la de EXTRAS dicen **las teclas que funcionan en ese momento**,
+leídas de lo que tiene puesto el jugador, y **cambian a los botones del mando si lo último usado fue un mando** (`Controls.controllerMode`), con los nombres de Psych (`InputFormatter.getGamepadName`:
+LB/RB en Xbox, L1/R1 en PlayStation; los grupos «D-PAD», «L STICK», «ARROWS» y «WASD» son de aquí). En el diálogo, la fila Pause muestra solo lo que pausa ahí (`ESCAPE`, o `SELECT / HOLD START`) y una línea dorada
+«Next line: ENTER / Z» (con mando, «A / START»). Los menús aceptan con ENTER y vuelven con ESC (con mando, A y B): ya no dicen Z ni «ACCEPT / BACK». Formato de la guía `ux-01`: tecla en dorado y verbo en blanco.
+
+## Avisos y ayudas del HUD (UX bloque 2, 22/12/2026)
+
+Lo que el usuario eligió en la auditoría (`docs/AUDITORIA_UX_DANMAKU.md`) y vio en las maquetas `decidido/d01` y `d02`. Todo va en `DanmakuState` (`buildHUD`, `buildBossBar`, `buildHelp`, `updateExtras`), con las fuentes y colores de la guía `ux-01`
+(Sburbits 16/32, Press Start 2P, dorado `FFD700` y `C8A060`, rojo `FF4040`). Los temporizadores van **a mano en `update`**, no con tweens: los menús y la cuenta atrás paran `update` (y los tweens) y así todo se congela a la vez.
+
+- **Placa de la carta** (`spellPlate`, `updatePlate`): negro al 65 % detrás del nombre de la carta, el bono y la History, en el mismo sitio de siempre. Mide el texto más largo, se pega al borde derecho del campo
+  y toma la transparencia de esos textos (entra y sale con ellos; el bono fallido cambia de ancho y ella lo sigue). Se esconde con el game over.
+- **Muescas** (`barNotches`, en `updateBossBar`): una muesca (negra con el centro blanco) en cada punto donde acaba un ataque y empieza el siguiente **de la misma barra** (hoy, el paso de un ataque normal a su
+  carta). **«SPELL CARD»** (`spellTag`, dorado, 16 px): al pasar de un ataque normal a su carta sale 3,4 s (entra 0,25 s, sale 0,6 s) bajo la barra, a la derecha de la muesca o del nombre de la jefa si este llega más lejos. **Flashing Lights**
+  (`ClientPrefs.data.flashing`): encendido, el tramo rojo da un destello blanco de 0,35 s al salir el aviso; apagado, solo la entrada suave. Las cartas sin ataque normal delante no llevan aviso (ni muesca si la barra es de una sola fase).
+- **LAST LIFE** (`lastLifeText`, `lastLifeFrame`): con 0 vidas de reserva, el rótulo rojo «LAST LIFE» ocupa el sitio de las estrellas de Life y un marco rojo suave (raya de 3 px al 85 % y otra de 3 px al 30 % por dentro) rodea el campo.
+  **Fijo, sin parpadeo**. Se quita si se recupera una vida y con el game over, la victoria o la muerte de la jefa.
+- **Invulnerabilidad tras morir** (3 s, `die`): el parpadeo de siempre (8 ciclos/s) pasa al **doble de rápido en el último medio segundo** (`INVULN_WARN`) y, al acabar, sale un **aro blanco** (`startEndRing`, `FlxPieDial` de radio 26, 3 px) que se
+  cierra en 0,4 s alrededor de la jugable. Solo tras morir (`invulnRing`); la bomba y el modo dios no lo llevan.
+- **Ayuda de la primera vez** (`showEntryHelp`): **la primera vez que se juega cualquier danmaku**, bajo la tarjeta de entrada, una placa negra con la raya dorada de la tarjeta y dos líneas con las teclas reales (`DanmakuKeys.one`): «Hold SHIFT: slow down, see your hitbox» (32 px) y «X: bomb · graze bullets for points» (16 px); con mando, los botones. Se ve 3,5 s (algo más que la tarjeta, que se va a los 2,2 s: son dos líneas que leer).
+- **Pista del primer golpe** (`showHitHint`): la primera vez que te dan en un danmaku (al empezar el golpe, aunque luego una bomba te salve), una placa con borde dorado, centrada y a 460 px de la ventana, 4 s: «Only the small dot can be hit» y, debajo, «Hold SHIFT to show
+  it at the center of your character» o, si ya se usó FOCUS en este nivel (`usedFocus`), «It sits at the center of your character». Sale **una sola vez** en toda la partida.
+- **Lo visto** se guarda en `danmakuHelp` (`DanmakuData.helpSeen` / `markHelp`, claves `entry` y `hit`): ver «Partida». Abrir la pausa o el game over esconde las dos ayudas y el aro.
+- **Saltar el diálogo** (`startTalk`, `skipTalk`, `endTalk`): al empezar el diálogo se crea un `HoldToSkip` (la pieza de las canciones, en `camHUD`, abajo a la derecha): mantener Esquivar 1 s (**ESPACIO**; con mando, el botón de `dodge`, LB/RB por defecto, y sale en su rótulo
+  «Hold LB to skip») cierra el cuadro y va **directo a la jefa**. La pieza solo cuenta durante el diálogo (con un menú, la cuenta atrás o al salir se para). Como ESPACIO también es ACCEPT, **tocarlo ya no pasa la línea** ni pausa en el diálogo (la leyenda del panel dice «Next line: ENTER / Z»);
+  la leyenda del diálogo es, a la vez, esa línea y el «Hold SPACE to skip» de la esquina. Con mando, LB/RB siguen siendo FOCUS y saltar (decisión del usuario: no chocan, uno es del diálogo y otro del juego).
+
+## Pulido de UX, bloque 3 (22/12/2026)
+
+Lo que el usuario eligió en la auditoría y vio en las maquetas `decidido/d05`, `d06` y `d09`. Capturas en `.claude/maquetas-ux-danmaku/decidido/capturas-bloque3/`.
+
+- **STAGE CLEAR sale solo a los 13 s** (`CLEAR_SHOW`; antes 5,5; decisión: 12-15 s). Mientras ENTER ya sirve (`CLEAR_CARD_AT` + 0,4 s) hay una **barra fina de 6 px** bajo la leyenda (`clearBarFill`, amarilla `F0DE28` sobre una pista `3C4858`) que se **llena hasta que se va sola**
+  (el tiempo transcurrido, no el que queda: es lo que aprobó la maqueta) y la leyenda **«ENTER Continue» parpadea** (alfa 100 % ↔ 50 %, 1 Hz, `CLEAR_BLINK`; solo alfa, no cuenta como destello). La leyenda
+  es la de la guía: la tecla real (`DanmakuKeys.accept()`; con mando, su botón) en dorado Press Start 2P 16 y «Continue» en blanco Sburbits 32 (antes todo en un solo texto dorado). ENTER sigue acelerando
+  (a partir de `CLEAR_CARD_AT + 0,4`). La música se apaga en 14 s (`CLEAR_SHOW + CLEAR_LEAVE + CLEAR_BLACKOUT`) en vez de 6,5. Las filas no se renombran.
+- **EXTRAS desplazable** (`ExtrasState`: `VISIBLE` = 8, `top`, `levelList()`): **solo scroll**, de fila en fila y siguiendo a lo elegido (sin salto por páginas ni «LB/RB page»). Con más de 8 niveles aparecen el **contador «3 / 14»**
+  (PS2P 16, a la derecha de «Castle danmaku») y las **flechas de «hay más»** (triángulos blancos de 14×8 a la derecha, arriba en y=112 y abajo en y=622, sin pisar el título ni la leyenda). La **banda** de la elegida es de 64 px (antes 62) y
+  empieza 6 px por encima de la fila: el contorno del texto de la 2.ª línea ya no toca su borde inferior ni tapa la fila de arriba. **Hi con comas** (`DanmakuData.commas`, la misma cifra que el HUD). La leyenda, sobre una franja oscura
+  al 80 %. Con 3 niveles (hoy) no hay contador ni flechas: se ve como antes.
+- **Guía de estilo en todo el danmaku** (decisión del usuario: «en todo el danmaku»; `docs/AUDITORIA_UX_DANMAKU.md` 5.2). Constantes `PAL_*` en `DanmakuState`: Point **`4854FF` → `7C8CFF`** (3,2 → 5,7 : 1), Power **`FF3838` → `FF5050`**, los grises de rótulos y valores
+  (`B8B8B8`, `C8C8DC`, `C8C8C8`, `AAAABE`) → **`B4B4D2`** (secundario), tramo de la carta en la barra **`FF3030` → `FF4040`** (el mismo rojo que el reloj y LAST LIFE), «Bonus Failed» y el bono fallido **`9A9A9A` / `888888` → `8A8A8A`** (inactivo),
+  «NEW HI SCORE!» **`FF7878` → `FF4838`** (evento, como «STAGE CLEAR»), la línea RECORD en `B4B4D2` y, con `NEW`, en dorado `FFD700` (antes `FFE066`). Sin cambio: `FFF200` Hi-Score, `D561FF` vidas, `82FF58` bombas, `9CEBFF` jefa / bono conseguido,
+  `FFE066` bono, `B4DCFF` History, `8C8CAA` rótulos. **EXTRAS**: elegida en blanco, abiertas `B4B4D2` (antes `9A9AB4`), cerradas «???» `7A7A98` (antes `5A5A72`), subtítulos `8C8CAA` (`B4B4D2` sobre la banda; antes `6E6E8C` / `C8D8FF`), «Castle danmaku» y la música
+  `B4B4D2`, la línea de records `B4DCFF`. **Elegir jugable**: subtítulo y títulos de ficha `C8C8DC` → `B4B4D2`, «Fight» no disponible `5A5A60` → `5A5A72`, traje no comprado `9696A0` → `8A8A8A`. **Sin tocar** por decisión: la pausa y el game over (maqueta 12), las piezas del mapa
+  (menú previo, tienda), el marco dorado de 5 px del selector (el usuario pidió los retratos de elegir personaje «como estaban» y la guía dice que las pantallas ya decididas conservan su cursor) y el cursor azul de EXTRAS (d06). Escala de letra: todo el danmaku usa ya solo 64 (STAGE CLEAR), 48, 32, 16 de Sburbits y 16 de Press Start 2P.
+- **«Hold SPACE to skip» en el campo** (`startTalk`): `HoldToSkip` recibe `dialX` y `dialY` y en el diálogo se pone **dentro del campo, encima del cuadro y pegado a su borde derecho** (antes, abajo a la derecha de la ventana, pisaba la línea «Music:» del panel). Las canciones lo siguen
+  poniendo donde siempre.
+- **«Danmaku Background Dim»** (Opciones → Visuals, justo después de «Flashing Lights»; `ClientPrefs.data.danmakuDim`, 0 / 0,25 / 0,5, por defecto 0; en `VisualsSettingsSubState` como un `PERCENT` con `changeValue` 0,25): `DanmakuState.buildField` pone un velo negro (`dimVeil`) **sobre el fondo, las capas de las
+  cartas y la viñeta, y por debajo del destello de la carta, de las balas, la jugable, la jefa y el HUD**. No cambia nada en la pausa ni el game over.
+
 
 ## Invariantes (no romper)
 
@@ -105,9 +318,23 @@ SHIFT/L FOCUS. Pausa con ACCEPT o BACK. En la pantalla de elegir: izquierda y de
 
 - `-danmaku castle1` (también release) y `-extras`; `tests/test-danmaku.bat`, `tests/test-extras.bat`. Con `-dm-select` empieza en la pantalla de elegir y
   con `-dm-player marisa:purple` se elige sin pasar por ella.
-- Solo debug: `-dm-god` (los golpes no matan), `-dm-bot` (juega solo y escribe en la consola el poder, los golpes y la victoria), `-dm-attack <n>`, `-dm-from <s>`
-  (empieza en ese segundo), `-dm-power <p>`, `-dm-bomb <s>` (tira una bomba en ese segundo), `-dm-map <mundo> <nodo>`, `-extras-all`, `-dm-menu <pause|over|clear> <s>`.
-- El nivel dura unos 2 minutos; el bot lo termina con las dos sin recibir golpes.
+- **UX bloque 1** (22/12/2026), solo debug: `-dm-lock <s>` y `-dm-count <s>` alargan el bloqueo de 0,5 s y la cuenta atrás de 1 s para capturarlos (con la duración normal no da tiempo); `-dm-pad` pone las leyendas
+  como si lo último usado fuera un mando (sin mando real, los nombres salen como los de un mando desconocido: «ACTION DOWN»…). Con `-dm-menu pause|over <s>` y `-press "ui_down@7,accept@9"` se ve cada menú.
+- **UX bloque 2** (22/12/2026), solo debug: `-dm-lives <n>` empieza con `n` vidas de reserva (con `0`, LAST LIFE ya desde el principio), `-dm-die <s>` pierde una vida a ese segundo del nivel (con `-dm-lives 1`: LAST LIFE y, 3 s después, el aro; con `-dm-god`, que no te maten antes),
+  `-dm-help-seen` da por vistas las ayudas de la primera vez (para comprobar que no salen), `-dm-skip <s>` salta el diálogo a esos segundos de empezar (la ruta de `skipTalk`), `-dm-pad` pone también el rótulo de «Hold ... to skip» como el de un mando. Las ayudas de la primera vez salen siempre en una prueba directa (los records de `noSave` son un objeto suelto y empiezan vacíos).
+  El diálogo de la jefa se ve con `-dm-from <s>` justo antes de `bossAt`.
+- **UX bloque 3** (22/12/2026), solo debug: `-extras-14` pone la lista de los **catorce** castillos en EXTRAS (los 4 a 14 aún no están en `DanmakuData.LIST`; los no vistos salen como «???», con `-extras-all` abiertos) para probar el desplazamiento; `-dm-dim <0|0.25|0.5>` pone el «Danmaku Background Dim» solo en esa ejecución (sin tocar las opciones). EXTRAS con `-extras -extras-14 -extras-records -mute -press "ui_down@5.5,..."`.
+- Solo debug: `-dm-god` (los golpes no matan), `-dm-focus` (FOCUS siempre puesto), `-dm-bot` (juega solo y escribe en la consola el poder, los golpes y la victoria), `-dm-attack <n>`, `-dm-from <s>`
+  (empieza en ese segundo), `-dm-power <p>`, `-dm-bomb <s>` (tira una bomba en ese segundo), `-dm-map <mundo> <nodo>`, `-extras-all`, `-dm-menu <pause|over|clear> <s>`, `-extras-records` (con `-mute`: records inventados en la copia en memoria para capturar EXTRAS).
+- `castle4` a `castle14`: `-danmaku castleN` (se pueden jugar sin haber llegado). Comprobado el 21/12/2026 con el bot y capturas: las oleadas
+  de los once con Marisa (y su diálogo), y cada jefa entera con `-dm-attack 0 -dm-god` (Reimu; el 7 y la última fase del 14, con Marisa): el bot
+  gana todas. La jefa dura de 1,5 min (castillo 4) a 5 (castillo 14). El bot no esquiva láseres (recibe muchos golpes en *Frozen Eternity*) y a
+  muchas fases se les acaba el tiempo antes de bajarles la vida: la proporción vida/tiempo es la de los castillos 1-3.
+- Bloque 6 (22/12/2026), comprobado con capturas de la ventana: las cartas nuevas de los castillos 3, 6 y 13 (el bot las pasa con 0 o 1 golpe), la barra con
+  el reloj, el cambio de música (en el registro: `MusicLoops: danmaku/castleN_stage` y luego `_boss`; con `-mute` no se oye), pausa, bono, bono fallido, victoria con CLEAR BONUS
+  y game over. `-dm-menu clear 5` con `-dm-attack 1` enseña «Get Spell Card Bonus!!» y luego STAGE CLEAR; `-dm-bomb 9`, «Bonus Failed».
+- `castle1` dura unos 2 minutos; el bot lo termina con las dos sin recibir golpes. `castle2` y `castle3`, unos 2,5: el bot los termina, con algún
+  golpe (comprobado el 21/12/2026 con capturas: jefa intermedia, diálogo de Marisa, mariposas con su aura, hélice de hielo e *Icicle Homing Missile*).
 
 ## Antes (hasta el 19/12/2026)
 
@@ -134,3 +361,11 @@ Metronome), quitados del juego por decisión del usuario junto con su música, s
 | 13/12/2026 | Ningún castillo lleva ya jefe: se guardan para más adelante |
 | 19/12/2026 | Motor nuevo con las piezas y los patrones de ToD: Reimu y Marisa, trajes, pantalla de elegir, diálogo, `castle1` con Daiyousei. Fuera BF y los ocho jefes |
 | 19/12/2026 | Sonidos que desaparecían al llegar a Daiyousei, vidas y bombas en estrellas, pañuelo de Reimu del color del traje, paso de EXTRAS a elegir sin fundido y con los sonidos del menú |
+| 21/12/2026 | `castle2` (Rumia, con su sombra de jefa intermedia) y `castle3` (Cirno), en los castillos de W2 y W3; balas que se convierten, giran, caen o llueven; mariposas y copos que frenan; sombras; caras de la jefa en el diálogo; diálogos nuevos en `castle1`; la puntuación sin ceros delante |
+| 22/12/2026 | Bloque 6: música en dos pistas (nivel y jefa, fundido de 1 s), barra de la jefa y reloj a la TH11 (`bar`), tic de TH11, cartas finales nuevas en los castillos 3, 6 y 13, «Get Spell Card Bonus!!» / «Bonus Failed», pausa dentro del campo, game over con las opciones de TH11 y su música, CLEAR BONUS, orbes de Reimu quietos, hitbox ×1,25, EXTRAS y elegir jugable con el aire de TH11 |
+| 22/12/2026 | Tras ver las maquetas 17, el usuario aprobó **solo la 17-07** (anuncio de STAGE CLEAR nuevo, el CLEAR BONUS de hoy se queda) y pidió dos records nuevos: «History» por carta y, por nivel, Captured / Tries / Best time; subtítulos provisionales en los JSON; retratos de elegir personaje, como estaban |
+| 22/12/2026 | A petición del usuario tras verlo: los yin-yang de Reimu **vuelven a girar** (sin que tiemble el centro), la hitbox es la **exacta de ToD** (canvas rasterizado en el navegador, sin escalar) y la **pausa y el game over** pasan a ser como la maqueta 12 (óvalo de hojas, frases de Touhou 11, game over con las cinco opciones y el resumen) |
+| 22/12/2026 | UX bloque 1 (mando y entradas, pausa y game over): bloqueo de 0,5 s con barra fina, START pasa línea en el diálogo (pausa con SELECT o manteniendo START), leyendas de teclado y mando (`DanmakuKeys`), pausa con contexto, subtítulos legibles, cuenta atrás de 1 s y «Change Character»; game over con la tabla del STAGE CLEAR; sin vidas extra al reintentar |
+| 22/12/2026 | UX bloque 2 (HUD, ayudas y diálogo): placa negra detrás de la carta, muescas y «SPELL CARD» en la barra de la jefa, aviso LAST LIFE (rótulo y marco rojo fijo), parpadeo rápido y aro al acabar la invulnerabilidad de después de morir, línea de ayuda en la tarjeta de entrada (primera vez) y pista del primer golpe (una vez), guardadas en `danmakuHelp`; el diálogo de la jefa se salta manteniendo ESPACIO (`HoldToSkip`) |
+| 21/12/2026 | `castle4` a `castle14`, sin enganchar al mapa: láseres, plumas, notas, flores, faroles, balas de cañón, estelas; espíritus, hadas cañón, nenúfares y hadas que giran; jefas que embisten o paran en sitios, varias a la vez, a oscuras y con ventisca; poder inicial; red de seguridad |
+| 22/12/2026 | UX bloque 3 (STAGE CLEAR, EXTRAS, guía de estilo, ajustes): el STAGE CLEAR se va solo a los 13 s con barra fina y «ENTER Continue» parpadeando (tecla real); EXTRAS se desplaza (8 filas, contador, flechas, banda arreglada, Hi con comas); paleta de la guía (`PAL_*`) en el HUD, la tarjeta de entrada, EXTRAS, elegir jugable y el STAGE CLEAR; «Hold SPACE to skip» dentro del campo; ajuste «Danmaku Background Dim» 0 / 25 / 50 % |

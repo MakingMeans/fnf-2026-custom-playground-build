@@ -73,8 +73,40 @@ TRACKS = [
     (TH11, 'th11_00.wav', 'freakyMenu', 'No.1  Awakening of the Earth Spirits'),
     (TH09, 'th09_00.wav', 'codes', 'No.1  Flower Viewing Mound ~ Higan Retour'),
     (TH16, 'th16_01.wav', 'options', 'No.1  The Sky Where Cherry Blossoms Flutter Down'),
-    # los niveles del danmaku de los castillos (data/danmaku/<nivel>.json)
-    (TH06, 'th06_04.wav', 'danmaku/castle1', 'No.4  Lunate Elf'),
+    # los niveles del danmaku de los castillos (data/danmaku/<nivel>.json). Desde el 21/12/2026, dos pistas por castillo, como en Touhou:
+    # la del nivel (la de la fase donde sale esa jefa) y, al llegar la jefa, su tema (respuesta P11 del plan de correcciones). Las elegí yo;
+    # él las revisa. Tabla con el porqué en docs/specs/danmaku.md.
+    (TH07, 'th07_02.wav', 'danmaku/castle1_stage', 'No.2  Paradise ~ Deep Mountain'),
+    (TH06, 'th06_04.wav', 'danmaku/castle1_boss', 'No.4  Lunate Elf'),
+    (TH06, 'th06_02.wav', 'danmaku/castle2_stage', 'No.2  A Soul as Scarlet as a Ground Cherry'),
+    (TH06, 'th06_03.wav', 'danmaku/castle2_boss', 'No.3  Apparitions Stalk the Night'),
+    (TH06, 'th06_04.wav', 'danmaku/castle3_stage', 'No.4  Lunate Elf'),
+    (TH06, 'th06_05.wav', 'danmaku/castle3_boss', 'No.5  Tomboyish Girl in Love'),
+    (TH11, 'th11_12.wav', 'danmaku/castle4_stage', 'No.10  Lullaby of Deserted Hell'),
+    (TH06, 'th06_03.wav', 'danmaku/castle4_boss', 'No.3  Apparitions Stalk the Night'),
+    (TH06, 'th06_06.wav', 'danmaku/castle5_stage', 'No.6  Shanghai Teahouse ~ Chinese Tea'),
+    (TH06, 'th06_07.wav', 'danmaku/castle5_boss', 'No.7  Shanghai Alice of Meiji 17'),
+    (TH08, 'th08_04.wav', 'danmaku/castle6_stage', 'No.4  Song of the Night Sparrow ~ Night Bird'),
+    (TH08, 'th08_05.wav', 'danmaku/castle6_boss', 'No.5  Deaf to All but the Song'),
+    (TH10, 'th10_03.wav', 'danmaku/castle7_stage', 'No.4  The Road of the Misfortune God ~ Dark Road'),
+    (TH06, 'th06_03.wav', 'danmaku/castle7_boss', 'No.3  Apparitions Stalk the Night'),
+    (TH09, 'th09_01.wav', 'danmaku/castle8_stage', 'No.2  Spring Lane ~ Colorful Path'),
+    (TH09, 'th09_05.wav', 'danmaku/castle8_boss', 'No.7  Adventure of the Lovestruck Tomboy'),
+    (TH10, 'th10_07.wav', 'danmaku/castle9_stage', 'No.8  Fall of Fall ~ Autumnal Waterfall'),
+    (TH06, 'th06_05.wav', 'danmaku/castle9_boss', 'No.5  Tomboyish Girl in Love'),
+    (TH09, 'th09_09.wav', 'danmaku/castle10_stage', 'No.14  Higan Retour ~ Riverside View'),
+    (TH09, 'th09_07.wav', 'danmaku/castle10_boss', 'No.9  Deaf to All but the Song ~ Flower Mix'),
+    (TH07, 'th07_01.wav', 'danmaku/castle11_stage', 'No.1  Ghostly Dream ~ Snow or Cherry Petal'),
+    (TH07, 'th07_03.wav', 'danmaku/castle11_boss', 'No.3  Crystallized Silver'),
+    (TH08, 'th08_13.wav', 'danmaku/castle12_stage', 'No.13  Voyage 1969'),
+    (TH09, 'th09_00b.wav', 'danmaku/castle12_boss', 'No.3  Oriental Dark Flight'),
+    (TH11, 'th11_06.wav', 'danmaku/castle13_stage', 'No.6  Walking the Streets of a Former Hell'),
+    (TH06, 'th06_07.wav', 'danmaku/castle13_boss', 'No.7  Shanghai Alice of Meiji 17'),
+    (TH06, 'th06_10.wav', 'danmaku/castle14_stage', 'No.10  The Maid and the Pocket Watch of Blood'),
+    (TH06, 'th06_15.wav', 'danmaku/castle14_boss', 'No.15  U.N. Owen was Her?'),
+    # la pantalla de game over (22/12/2026, punto 29): Touhou 11 no tiene pista propia para ella; en la pantalla de resultados suena
+    # la de la puntuacion, que su thbgm.fmt guarda al final con nombre de TH10
+    (TH11, 'th10_17.wav', 'danmaku/game_over', "No.18  Player's Score"),
 ]
 
 

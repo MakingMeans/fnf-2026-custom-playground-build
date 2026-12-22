@@ -1,6 +1,7 @@
 package states;
 
 import backend.DanmakuData;
+import backend.DanmakuKeys;
 import flixel.FlxCamera;
 import flixel.addons.display.FlxBackdrop;
 import flixel.addons.transition.FlxTransitionableState;
@@ -94,8 +95,8 @@ class DanmakuSelectState extends MusicBeatState
 			add(frame);
 		}
 		var mark:Int = members.length;
-		text(0, 22, 1280, 'CHOOSE YOUR CHARACTER', 48, GOLD, CENTER);
-		text(0, 78, 1280, DanmakuData.str(data, 'castle', '') + ' - ' + DanmakuData.str(data, 'place', ''), 32, 0xFFC8C8DC, CENTER);
+		text(0, 22, 1280, 'CHOOSE YOUR CHARACTER', 48, 0xFF58A8FF, CENTER).setBorderStyle(OUTLINE, FlxColor.WHITE, 2);
+		text(0, 78, 1280, DanmakuData.str(data, 'castle', '') + ' - ' + DanmakuData.str(data, 'place', ''), 32, 0xFFB4B4D2, CENTER);
 
 		topParts = cast members.slice(mark);
 
@@ -106,8 +107,10 @@ class DanmakuSelectState extends MusicBeatState
 		mark = members.length;
 		legend(72, '<>', 'Character');
 		legend(382, '^v', 'Outfit');
-		fightTexts = legend(650, 'ENTER', 'Fight');
-		legend(946, 'ESC', 'Back');
+		// las teclas (o botones) que de verdad aceptan y vuelven, con el dispositivo que se use (`DanmakuKeys`)
+		fightTexts = legend(650, DanmakuKeys.accept(), 'Fight');
+		backTexts = legend(946, DanmakuKeys.back(), 'Back');
+		legendPad = DanmakuKeys.pad();
 		bottomParts = cast members.slice(mark);
 
 		pick = DanmakuData.CHARACTERS.indexOf(DanmakuData.lastCharacter());
@@ -159,6 +162,23 @@ class DanmakuSelectState extends MusicBeatState
 		return t;
 	}
 
+	var backTexts:Array<FlxText>;
+	var legendPad:Bool = false;
+
+	/** Si cambia el dispositivo (teclado o mando), las dos leyendas de abajo dicen las teclas o botones del nuevo. */
+	function refreshKeys()
+	{
+		legendPad = DanmakuKeys.pad();
+		setKey(fightTexts, DanmakuKeys.accept());
+		setKey(backTexts, DanmakuKeys.back());
+	}
+
+	function setKey(texts:Array<FlxText>, key:String)
+	{
+		texts[0].text = key;
+		texts[1].x = texts[0].x + texts[0].width + 10;
+	}
+
 	/** Abajo: la tecla (o las flechas, dibujadas) y lo que hace. */
 	function legend(x:Float, key:String, what:String):Array<FlxText>
 	{
@@ -200,7 +220,7 @@ class DanmakuSelectState extends MusicBeatState
 		for (i => card in cards) card.select(i == pick);
 		goldFrame.x = cards[pick].x - 5;
 		var open:Bool = cards[pick].owned();
-		for (i => t in fightTexts) t.color = !open ? 0xFF5A5A60 : (i == 0 ? GOLD : FlxColor.WHITE);
+		for (i => t in fightTexts) t.color = !open ? 0xFF5A5A72 : (i == 0 ? GOLD : FlxColor.WHITE);
 	}
 
 	override function update(elapsed:Float)
@@ -208,6 +228,7 @@ class DanmakuSelectState extends MusicBeatState
 		super.update(elapsed);
 		for (card in cards) card.update(elapsed);
 		if (leaving) return;
+		if (DanmakuKeys.pad() != legendPad) refreshKeys();
 
 		if (controls.UI_LEFT_P || controls.UI_RIGHT_P)
 		{
@@ -316,13 +337,23 @@ private class DmCard
 		face = new FlxSprite(x + 23, y + 23);
 		state.add(face);
 		state.text(x + 244, y + 18, 330, DanmakuData.fullName(who), 32, color);
-		state.text(x + 244, y + 54, 330, TITLES.get(who), 16, 0xFFC8C8DC);
+		state.text(x + 244, y + 54, 330, TITLES.get(who), 16, 0xFFB4B4D2);
 		for (i => row in [['Speed', null], ['Shot', SHOTS.get(who)], ['Bomb', BOMBS.get(who)]])
 		{
 			var ry:Int = 92 + i * 44;
 			state.text(x + 244, y + ry, 90, row[0], 32, 0xFF8C8CAA);
 			if (row[1] != null) state.text(x + 332, y + ry, 242, row[1], 32, FlxColor.WHITE);
-			else for (q in 0...5) rect(334 + q * 30, ry + 12, 23, 15, q < SPEEDS.get(who) ? 0xFF78E678 : 0xFF2C3430);
+			else
+				for (q in 0...5)
+				{
+					// la velocidad en estrellas (las gemas de ToD), encendidas o apagadas
+					var star:FlxSprite = new FlxSprite(x + 336 + q * 32, y + ry + 4).loadGraphic(Paths.image('danmaku/gems/bomb'));
+					star.antialiasing = false;
+					star.scale.set(2, 2);
+					star.updateHitbox();
+					if (q >= SPEEDS.get(who)) star.color = 0xFF2C3430;
+					state.add(star);
+				}
 		}
 		rect(20, 242, w - 40, 2, 0xFF3C4842);
 
@@ -426,7 +457,7 @@ private class DmCard
 		gray.brightness = open ? 0 : -0.45;
 		lock.visible = !open;
 		nameText.text = DanmakuSelectState.OUTFIT_NAMES.get('${who}_$outfit');
-		nameText.color = open ? FlxColor.WHITE : 0xFF9696A0;
+		nameText.color = open ? FlxColor.WHITE : 0xFF8A8A8A;
 		countText.text = open ? (list.indexOf(outfit) + 1) + ' / ' + list.length : 'Sold by Gaster';
 		countText.color = open ? 0xFF8C8CAA : 0xFFFFD700;
 		player.wear(outfit);

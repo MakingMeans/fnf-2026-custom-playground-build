@@ -60,6 +60,14 @@ class TestSave
 			if (copy.gasterItems == null) copy.gasterItems = {};
 			for (id in bought.split(',')) Reflect.setField(copy.gasterItems, id, true);
 		}
+		// -dm-done castle1,castle2: esos danmakus ya ganados desde el mapa (`danmakuDone`), sin la marca de la migracion: al arrancar
+		// se ve la migracion que da su estrella «Beat the danmaku» (con `-dm-done` solo, sin `-stars`, el castillo la recibe al cargar)
+		var done:String = arg('-dm-done');
+		if (done != null)
+		{
+			copy.danmakuDone = done.split(',');
+			Reflect.deleteField(copy, 'danmakuStarsMigrated');
+		}
 		var xp:String = arg('-xp');
 		if (xp != null) copy.overworldXP = Std.parseInt(xp);
 		#end

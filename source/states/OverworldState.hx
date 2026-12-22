@@ -106,7 +106,6 @@ class OverworldState extends MusicBeatState
 	}
 
 	/** Momento del primer R: el progreso solo se borra si se vuelve a pulsar enseguida. */
-	var resetAskedAt:Float = -100;
 
 	// modo explorar (07/12/2026, peticion del usuario): con 'ow_explore' (C/TAB por defecto, en Controles) las
 	// flechas mueven la camara por lo visible del mapa en vez de a BF; la misma tecla (o BACK) vuelve a BF
@@ -216,20 +215,28 @@ class OverworldState extends MusicBeatState
 
 	/** Las estrellas que se acaban de sacar (`type`), para llenarlas a la vista al volver al mapa. */
 	static var newStars:Array<String> = [];
+	/** La estrella del danmaku recien ganada (`DanmakuState.win`): se llena a la vista al volver de la cancion del castillo, con las demas. */
+	public static var danmakuStarName:String = null;
 
 	/**
 	 * Llamado al terminar una cancion lanzada desde el overworld: marca el nivel como superado, da sus estrellas (`hits`: los
 	 * ataques que le han dado, -1 si la cancion no tiene) y, con `misses` y `accuracy` (0-1) de la partida, su salida secreta (la sacan todas las estrellas o, sin misiones, `secretMode`).
 	 * Devuelve la EXP ganada: entera la primera vez que se supera esa cancion y una parte las demas.
 	 */
-	public static function completeCurrentNode(?misses:Int = -1, ?accuracy:Float = 0, ?hits:Int = -1):Int
+	public static function completeCurrentNode(?misses:Int = -1, ?accuracy:Float = 0, ?hits:Int = -1, ?space:Int = -1, ?stats:backend.OverworldData.SongStats):Int
 	{
 		if (!fromOverworld || lastLevelNode == null) return 0;
 
 		var file:OverworldFile = OverworldData.loadCached(curWorld);
 		var node:OverworldNodeFile = OverworldData.findNode(file, lastLevelNode);
 		var firstTime:Bool = !OverworldData.isCompleted(curWorld, lastLevelNode);
-		newStars = OverworldData.takeStars(curWorld, node, playingRemix, misses, accuracy, hits);
+		newStars = OverworldData.takeStars(curWorld, node, playingRemix, misses, accuracy, hits, space, stats);
+		if (danmakuStarName != null)
+		{
+			// solo si se vuelve del propio castillo: ganado el danmaku se puede salir de la cancion y superar despues otro nivel
+			if (OverworldData.danmakuStar(node) != null && !newStars.contains(danmakuStarName)) newStars.unshift(danmakuStarName);
+			danmakuStarName = null;
+		}
 		if (!playingRemix) OverworldData.setCompleted(curWorld, lastLevelNode);
 		else firstTime = false; // el remix solo da su estrella (y solo se juega con la normal superada)
 
@@ -338,6 +345,9 @@ class OverworldState extends MusicBeatState
 			var secrets:Array<Int> = OverworldData.secretCount(world, file);
 			if (stars[1] > 0 && stars[0] >= stars[1] && secrets[0] >= secrets[1]) Achievements.unlock('${world}_complete');
 		}
+		var power:Int = OverworldData.starPower();
+		for (step in Achievements.STAR_POWER_STEPS)
+			if (power >= step && Achievements.exists('star_power_$step')) Achievements.unlock('star_power_$step');
 		#end
 	}
 
@@ -667,9 +677,10 @@ class OverworldState extends MusicBeatState
 		{
 			fadeOpenNext = false;
 			irisOpenNext = false;
+			var fadeTime:Float = fadeSteps() * FADE_STEP_TIME; // antes de abrir: fadeOpen deja el fundido corto para la siguiente vez
 			fadeOpen(entrance);
-			if (revealing) revealTimer += FADE_STEPS * FADE_STEP_TIME;
-			if (quaking) quakeTime -= FADE_STEPS * FADE_STEP_TIME;
+			if (revealing) revealTimer += fadeTime;
+			if (quaking) quakeTime -= fadeTime;
 		}
 		else if (irisOpenNext)
 		{
@@ -957,6 +968,8 @@ class OverworldState extends MusicBeatState
 			walkMove = arrivalPath != null ? arrivalPath.move : 'walk';
 			walkRoad = arrivalPath != null && arrivalPath.road;
 			walking = true;
+			// entra ya andando, nunca de frente: no se le ve girar hasta salir del agujero (punto 9, 21/12/2026)
+			if (walkQueue.length > 0) updateFacing(walkQueue[0][0] - playerX, walkQueue[0][1] - playerY);
 		}
 
 		camFollow = new FlxObject(playerX, playerY, 1, 1);
@@ -1582,12 +1595,24 @@ class OverworldState extends MusicBeatState
 	/** El paseo automatico tras superar un nivel (la prueba jugable lo apaga salvo en su paso propio). */
 	public static var autoWalk:Bool = true;
 
-	/** Lanza el paseo automatico pendiente (al acabar de revelarse los caminos nuevos). */
+	/** El paseo que espera a que se cierre el premio del nodo (objeto o nota) para salir. */
+	var walkAfterPrize:OverworldPathFile = null;
+
+	/**
+	 * Lanza el paseo automatico pendiente (al acabar de revelarse los caminos nuevos). Si el nivel que se acaba de superar
+	 * tiene un premio esperando (todas sus estrellas de una vez), primero el premio y luego el paseo (21/12/2026: BF se iba
+	 * andando y el objeto o la nota no salian hasta volver a pisar el nivel).
+	 */
 	function startAutoWalk()
 	{
 		var pth:OverworldPathFile = autoWalkPath;
 		autoWalkPath = null;
 		if (pth == null || busy || !autoWalk) return;
+		if (checkNodeItem())
+		{
+			walkAfterPrize = pth;
+			return;
+		}
 		walkAlong(pth, OverworldData.findNode(worldFile, curNodeId));
 	}
 
@@ -3328,7 +3353,7 @@ class OverworldState extends MusicBeatState
 		for (mission in OverworldData.stars(node))
 		{
 			var full:Bool = OverworldData.hasStar(curWorld, node, mission);
-			var pop:Bool = full && newStars.contains(mission.type) && node.id == lastLevelNode;
+			var pop:Bool = full && newStars.contains(OverworldData.starName(mission)) && node.id == lastLevelNode;
 			var star:FlxSprite = UndertaleUI.star(x, 61, full && !pop ? 'map_full' : 'map_empty', 3);
 			star.cameras = [camHUD];
 			// junto al nombre y no al final de todo: asi el fundido, que va encima, tambien las tapa (19/12)
@@ -3345,7 +3370,7 @@ class OverworldState extends MusicBeatState
 		wonStars = newStars.length > 0;
 		newStars = [];
 		if (poppingStars.length < 1) return;
-		starTimer = (fadeOpenNext ? FADE_STEPS * FADE_STEP_TIME : 0) + 0.35;
+		starTimer = (fadeOpenNext ? fadeSteps() * FADE_STEP_TIME : 0) + 0.35;
 		if (revealing) revealTimer += poppingStars.length * STAR_POP_TIME + 0.3;
 		if (quaking) quakeTime -= poppingStars.length * STAR_POP_TIME + 0.3;
 	}
@@ -3392,7 +3417,8 @@ class OverworldState extends MusicBeatState
 		if (item == null) return false;
 		var got:Bool = Items.giveFromNode(curWorld, node.id, item);
 		if (!got && !wonStars) return false;
-		openSubState(new substates.ItemGetSubState(camHUD, item, got));
+		// bolsa llena: la cuadricula para elegir que tirar (o dejar el premio aqui); ella misma da el objeto si se cambia
+		openSubState(new substates.ItemGetSubState(camHUD, item, got, false, null, curWorld, node.id));
 		if (got && !Main.isTestRun()) tutorialDue = substates.OverworldTutorialSubState.due(); // el de los objetos, si es el primero
 		return true;
 	}
@@ -3442,6 +3468,12 @@ class OverworldState extends MusicBeatState
 		{
 			// el aviso, cuando ya se han llenado las estrellas nuevas
 			if (tutorialDue > 0 && poppingStars.length < 1) openTutorial();
+			else if (walkAfterPrize != null && poppingStars.length < 1)
+			{
+				var pth:OverworldPathFile = walkAfterPrize;
+				walkAfterPrize = null;
+				walkAlong(pth, OverworldData.findNode(worldFile, curNodeId));
+			}
 			else if (poppingStars.length < 1 && !checkNodeItem()) updateInput();
 		}
 
@@ -3559,6 +3591,7 @@ class OverworldState extends MusicBeatState
 	#if debug
 	var testPresses:Array<{time:Float, action:String}> = null; // -press y -inventory, lo que queda por pulsar
 	var testTime:Float = 0;
+	var itemFullShown:Bool = false;
 
 	/**
 	 * -shot -press "ow_inventory@1.5,ow_right@2": esas acciones cuentan como recien pulsadas en un fotograma entero, el del mapa y el
@@ -3584,6 +3617,13 @@ class OverworldState extends MusicBeatState
 				}
 		}
 		testTime += elapsed;
+		// -itemfull <objeto>: a los 1,5 s, el cuadro de un premio con la bolsa llena (hay que llenarla con -items); el nodo es de mentira
+		var full:Int = args.indexOf('-itemfull');
+		if (full > -1 && full + 1 < args.length && !itemFullShown && testTime >= 1.5)
+		{
+			itemFullShown = true;
+			openSubState(new substates.ItemGetSubState(camHUD, args[full + 1], false, false, null, curWorld, 'zz-itemfull'));
+		}
 		Controls.testPresses = [for (press in testPresses) if (testTime >= press.time) press.action];
 		testPresses = testPresses.filter(press -> testTime < press.time);
 	}
@@ -3649,20 +3689,7 @@ class OverworldState extends MusicBeatState
 			return;
 		}
 
-		if (FlxG.keys.justPressed.R)
-		{
-			// borra el progreso de verdad: se pide confirmacion pulsando R otra vez
-			var now:Float = haxe.Timer.stamp();
-			if (now - resetAskedAt < 3)
-			{
-				resetWorldProgress();
-				return;
-			}
-			resetAskedAt = now;
-			sfx(SFX_WRONG);
-			showError('Press R again to erase the progress of this world and its subworlds');
-			return;
-		}
+		// 21/12/2026 (el usuario): fuera el borrado del mundo con R dos veces; resetWorldProgress queda para OverworldPlaytest
 
 		var dirX:Float = 0;
 		var dirY:Float = 0;
@@ -3759,12 +3786,15 @@ class OverworldState extends MusicBeatState
 				crossTo(lateral);
 				return;
 			}
-			leaveMusic(lateral, IRIS_CLOSE_TIME);
-			irisClose(function()
+			// punto 9 (21/12/2026): un camino que acaba en otro lugar se cruza sin iris, con un fundido de dos saltos de 0,1 s (como un
+			// corte): BF llega aqui andando y sale andando alli
+			leaveMusic(lateral, 0.3);
+			quickFade = true;
+			fadeClose(function()
 			{
 				curWorld = lateral;
 				curNodeId = null;
-				switchToMap();
+				switchToMap(true);
 			});
 			return;
 		}
@@ -4003,8 +4033,8 @@ class OverworldState extends MusicBeatState
 			var arrived:OverworldNodeFile = walkTarget;
 			if (arrived != null) curNodeId = arrived.id;
 			walkTarget = null;
-			// al pasar a otro mundo de la misma region, BF sigue andando
-			if (arrived == null || arrived.type != 'exit' || !OverworldRegions.same(curWorld, arrived.world)) idleAnim();
+			// al pasar a otro mundo (un camino que acaba en otro lugar), BF sigue andando: no se vuelve de frente (21/12/2026)
+			if (arrived == null || arrived.type != 'exit' || arrived.world == null || arrived.world.length < 1) idleAnim();
 
 			if (arrived != null && arrived.type == 'exit')
 			{
@@ -4108,6 +4138,8 @@ class OverworldState extends MusicBeatState
 	function inWater(node:OverworldNodeFile):Bool
 	{
 		if (node == null) return false;
+		// sobre un puente no hay agua para BF aunque no haya suelo debajo (Cat Patella, 21/12/2026)
+		if (onBridgeAt(node.x, node.y) || nodeOnBridgeH(worldFile, node, terrain)) return false;
 		for (pth in worldFile.paths)
 			if ((pth.a == node.id || pth.b == node.id) && pth.move == 'swim') return !isLandAt(node.x, node.y);
 		return false;
@@ -4531,17 +4563,31 @@ class OverworldState extends MusicBeatState
 
 	var fade:FlxSprite;
 
+	/** Cruce de un camino que acaba en otro lugar: el fundido que cierra y el que abre en el mapa nuevo son de solo dos saltos (0,2 s). */
+	static var quickFade:Bool = false;
+	static inline final QUICK_FADE_STEPS:Int = 2;
+
+	/** Los saltos del fundido de ahora (5, o 2 al cruzar un camino que acaba en otro lugar). */
+	static inline function fadeSteps():Int
+		return quickFade ? QUICK_FADE_STEPS : FADE_STEPS;
+
 	/** Fundido a negro en 5 saltos, como en SMW y en el mapa de Mario's Madness; despues `onDone`. */
 	function fadeClose(onDone:Void->Void)
 	{
 		busy = true;
 		fade.visible = true;
 		fade.alpha = 0;
+		var steps:Int = fadeSteps();
+		var quick:Bool = quickFade;
 		new FlxTimer().start(FADE_STEP_TIME, function(tmr:FlxTimer)
 		{
-			fade.alpha = tmr.elapsedLoops / FADE_STEPS;
-			if (tmr.loopsLeft == 0) new FlxTimer().start(0.12, function(_:FlxTimer) onDone());
-		}, FADE_STEPS);
+			fade.alpha = tmr.elapsedLoops / steps;
+			if (tmr.loopsLeft == 0)
+			{
+				if (quick) onDone(); // sin la pausa de despues: el corte es directo
+				else new FlxTimer().start(0.12, function(_:FlxTimer) onDone());
+			}
+		}, steps);
 	}
 
 	function fadeOpen(?onDone:Void->Void)
@@ -4549,16 +4595,18 @@ class OverworldState extends MusicBeatState
 		busy = true;
 		fade.visible = true;
 		fade.alpha = 1;
+		var steps:Int = fadeSteps();
+		quickFade = false; // vale para este mapa y se acaba aqui
 		new FlxTimer().start(FADE_STEP_TIME, function(tmr:FlxTimer)
 		{
-			fade.alpha = 1 - tmr.elapsedLoops / FADE_STEPS;
+			fade.alpha = 1 - tmr.elapsedLoops / steps;
 			if (tmr.loopsLeft == 0)
 			{
 				fade.visible = false;
 				busy = false;
 				if (onDone != null) onDone();
 			}
-		}, FADE_STEPS);
+		}, steps);
 	}
 
 	/** Llegando por un warp: el warp de este mundo que apunta de vuelta (su pareja), o null. */
@@ -4596,7 +4644,7 @@ class OverworldState extends MusicBeatState
 		{
 			menu.close();
 			// el danmaku de un castillo va antes de su cancion, solo hasta ganarlo
-			if (!remix && backend.DanmakuData.pendingFor(node)) startDanmaku(node);
+			if (!remix && backend.DanmakuData.pendingFor(node, curWorld)) startDanmaku(node);
 			else startLevel(node, remix);
 		});
 		openSubState(menu);

@@ -70,6 +70,7 @@ class SyncedVideo
 			{
 				if (sprite != v || stopped) return;
 				ready = true;
+				#if debug trace('video $key: pistas de audio ${v.bitmap.trackCount}, la que suena ${v.bitmap.track}'); #end // con no-audio: 0 pistas y -1 (visto en Miku, 21/12/2026)
 				if (!started)
 				{
 					v.pause(); // precargado: quieto en su primer fotograma hasta que arranque
@@ -79,8 +80,10 @@ class SyncedVideo
 			});
 		});
 		v.bitmap.onEndReached.add(function() ended = true);
-		// file-caching: con los 300 ms de VLC, cada arranque o reanudacion llegaba tarde
-		if (!v.load(Paths.video(key), ['file-caching=' + FILE_CACHING]))
+		// file-caching: con los 300 ms de VLC, cada arranque o reanudacion llegaba tarde. no-audio (21/12/2026): ni se decodifica
+		// el sonido del video (ya iba a volumen 0). El audio de hxvlc 2.0.1 crea arrays de Haxe desde el hilo de VLC, y los seis
+		// cierres del 15 al 20/12 con un video abierto (Miku, Machine Love...) saltaban luego en el hilo principal al crear un array
+		if (!v.load(Paths.video(key), ['file-caching=' + FILE_CACHING, ':no-audio']))
 		{
 			trace('video: no se pudo cargar videos/$key');
 			v.destroy();

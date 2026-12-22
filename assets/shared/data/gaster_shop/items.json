@@ -207,7 +207,7 @@
 			"face": "focus"
 		},
 		"full": {
-			"text": "YOU CANNOT CARRY MORE.\nMAKE ROOM FIRST.",
+			"text": "YOUR POCKETS ARE\nFULL, KID.\nSELL OR DROP SOMETHING.",
 			"face": "focus"
 		},
 		"bought": {

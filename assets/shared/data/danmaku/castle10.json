@@ -1,0 +1,55 @@
+{
+	"castle": "Castle 10",
+	"place": "Sunken Chorus",
+	"subtitle": "A Song Beneath the Water",
+	"intro": "The swamp is humming a song",
+	"name": "Mystia Lorelei",
+	"boss": "mystia",
+	"color": "#C070FF",
+	"music": "danmaku/castle10_stage",
+	"musicBoss": "danmaku/castle10_boss",
+	"musicTitle": "Higan Retour ~ Riverside View (Touhou 9: Phantasmagoria of Flower View)",
+	"bossTitle": "Deaf to All but the Song ~ Flower Mix (Touhou 9: Phantasmagoria of Flower View)",
+	"power": 3,
+	"bossAt": 56,
+	"waves": [
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["S3_FAIRY_AIMED_GREEN_H"]},
+		{"at": 4.5, "enemy": "fairy_green", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["S3_FAIRY_AIMED_GREEN_H"]},
+		{"at": 7.5, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
+		{"at": 11, "enemy": "spirit_purple", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["S3_SPIRIT_FAN_H", "S1_SPIRAL_PURPLE_2"]},
+		{"at": 16, "enemy": "mandragora", "path": "mandragora", "x": [50, 128, 206], "y": -10, "count": 3, "gap": 0, "hp": 38, "patterns": ["S3_MANDRAGORA_H"]},
+		{"at": 19, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["S1_SPREAD_ARROWHEAD_BLUE_3"]},
+		{"at": 22, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 30, "patterns": ["S3_BUBBLEFAIRY_H"]},
+		{"at": 26, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["S3_FAIRYCANNON_FIRE_H"]},
+		{"at": 28, "enemy": "fairy_red", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["S3_CIRCLE_BALL_GREEN_H"]},
+		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["S3_CIRCLE_BALL_PURPLE_H"]},
+		{"at": 33, "enemy": "spirit_red", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S1_SPIRAL_BALL_RED_3"]},
+		{"at": 37, "enemy": "spinning_red", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.35, "stop": [0, 70], "patterns": ["S2_SPINNING_JELLY_CIRCLE_NH"]},
+		{"at": 41, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["S3_CIRCLE_PURPLE_BALL_C"]},
+		{"at": 44, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["S3_CIRCLE_PURPLE_BALL_C"]},
+		{"at": 48, "enemy": "nenuphar", "path": "nenuphar", "x": [60, 196], "y": -16, "count": 2, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
+		{"at": 50, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 16, "patterns": ["S3_CIRCLE_BALL_GREEN_H"]}
+	],
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "face": "happy", "text": "Chin chin~!\nYou again!"},
+			{"who": "player", "face": "neutral", "text": "You moved your stand\nto a swamp?"},
+			{"who": "boss", "text": "The acoustics are\namazing here! Listen!"},
+			{"who": "player", "face": "angry", "text": "I can't see anything\nwhen you sing!"},
+			{"who": "boss", "face": "happy", "text": "That's the encore~!"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "happy", "text": "Chin chin~! Paying\nthis time?"},
+			{"who": "player", "face": "playful", "text": "Nope! But I'll give\nya a review."},
+			{"who": "boss", "text": "A good one?"},
+			{"who": "player", "face": "happy", "text": "Five stars, would\nsteal again, ze!"},
+			{"who": "boss", "face": "happy", "text": "THAT'S NOT A REVIEW!"}
+		]
+	},
+	"phases": [
+		{"bar": 0, "hp": 420, "time": 32, "move": "sides", "drift": 85, "every": 3.5, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_RAIN_BALL_GREEN_L", "S3_MYSTIA_BOSS_RAIN_ORB_PURPLE_L", "S3_MYSTIA_BOSS_FEATHER_CIRCLE_L"]},
+		{"bar": 0, "name": "Vocal Sign \"Hooting in the Night\"", "hp": 500, "time": 40, "drift": 60, "every": 3, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["S3_MYSTIA_BOSS_SPIRAL_MED_CW_L", "S3_MYSTIA_BOSS_SPIRAL_SMALL_CW_L", "S3_MYSTIA_BOSS_SPIRAL_MED_CCW_L", "S3_MYSTIA_BOSS_SPIRAL_SMALL_CCW_L"]},
+		{"bar": 1, "hp": 420, "time": 34, "cycle": [["S3_MYSTIA_BOSS_P3_FEATHER_H"], ["S3_MYSTIA_BOSS_P3_ORB_VOLLEY_H"]], "cycleTime": [2.6, 3.0], "move": "stops", "stops": [[38, 60], [218, 60]], "every": 0.65, "moveTime": 0.45, "drops": {"point": 3, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_P3_FEATHER_H", "S3_MYSTIA_BOSS_P3_ORB_VOLLEY_H"]},
+		{"bar": 1, "name": "Song Sign \"Mystia Lullaby\"", "hp": 560, "time": 50, "drops": {"point": 4, "life": 1}, "patterns": ["S3_MYSTIA_BOSS_P4_NOTE_H", "S3_MYSTIA_BOSS_P4_LASER_H", "S3_MYSTIA_BOSS_P4_ORB_SIDE_LEFT", "S3_MYSTIA_BOSS_P4_ORB_SIDE_RIGHT", "S3_MYSTIA_BOSS_P4_PURPLEFLOWER"]}
+	]
+}

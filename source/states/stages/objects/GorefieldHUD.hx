@@ -15,6 +15,8 @@ import objects.Character;
  *    Pierde el jugador por debajo del 20 % y el rival por encima del 80 %.
  *  - Los tres textos del HUD de Codename (Score / Misses / Accuracy con la letra de la precision en su color; las letras
  *    y colores de los escenarios de Sansfield), en vcr.ttf y por encima de la barra.
+ * Karma (Cat Patella, 21/12/2026, `showKarma`): un tramo morado en el borde de la vida del jugador, tan largo como el karma que le queda por
+ * cobrar (`play.karma`), y el rotulo «KR» al lado, como la barra de Undertale.
  * Sustituye a la barra de vida, los iconos, la puntuacion y la barra de tiempo de Psych (Codename no tiene).
  * En downscroll Codename volteaba la camara del HUD: aqui la barra, los iconos y los textos se colocan arriba en espejo.
  * El escenario llama a `update()` en cada fotograma (updatePost) y a `reloadIcons()` tras "Change Character".
@@ -42,6 +44,9 @@ class GorefieldHUD
 	public var scoreText:FlxText;
 	public var missesText:FlxText;
 	public var accuracyText:FlxText;
+	/** El tramo morado del karma encima de la barra (null sin `showKarma`) y su rotulo. */
+	public var karmaBar:FlxSprite;
+	public var karmaText:FlxText;
 	/** healthBardisabled del mod: oculta los iconos. */
 	public var disabled:Bool = false;
 
@@ -91,6 +96,40 @@ class GorefieldHUD
 		play.updateIconsScale = function(elapsed:Float) {};
 		play.health -= 0.02; // "ZERO WHY DO YOU DO THIS TO ME" (ui_healthbar.hx): la barra empieza algo desplazada
 		update(0);
+	}
+
+	/** Cat Patella: dibuja el karma en la barra (encima del relleno, debajo de los iconos). */
+	public function showKarma()
+	{
+		if (karmaBar != null) return;
+		karmaBar = new FlxSprite().makeGraphic(1, 1, 0xFFD020FF);
+		karmaBar.origin.set(0, 0);
+		karmaBar.visible = false;
+		karmaText = new FlxText(0, 0, 0, 'KR', 16);
+		karmaText.setFormat(Paths.font('vcr.ttf'), 16, 0xFFD020FF, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		karmaText.borderSize = 1;
+		karmaText.antialiasing = ClientPrefs.data.antialiasing;
+		karmaText.visible = false;
+		for (part in [karmaBar, karmaText]) addPart(part);
+		// debajo de los iconos: justo detras del primero
+		var at:Int = play.members.indexOf(iconP2);
+		if (at > -1) for (part in [karmaBar, karmaText]) { play.remove(part, true); play.insert(at, part); }
+		update(0);
+	}
+
+	/** El tramo morado: de donde acaba la vida hacia dentro, `karma` de largo (la barra entera son 2). */
+	function updateKarma()
+	{
+		if (karmaBar == null) return;
+		var amount:Float = Math.min(play.karma, play.health);
+		var show:Bool = amount > 0.0005 && !ClientPrefs.data.hideHud;
+		karmaBar.visible = show;
+		karmaText.visible = !ClientPrefs.data.hideHud && karmaBar.alpha > 0;
+		var edge:Float = bar.x + bar.width * (1 - FlxMath.bound(play.health, 0, 2) / 2);
+		karmaBar.scale.set(Math.max(1, bar.width * amount / 2), bar.height);
+		karmaBar.setPosition(edge, bar.y);
+		karmaText.setPosition(bar.x - 34, bar.y + bar.height / 2 - karmaText.height / 2);
+		karmaText.alpha = bar.alpha;
 	}
 
 	function addPart(spr:FlxSprite)
@@ -195,6 +234,7 @@ class GorefieldHUD
 	public function update(elapsed:Float)
 	{
 		bar.value = play.health;
+		updateKarma();
 		updateIcons();
 		updateTexts();
 	}
@@ -256,7 +296,8 @@ class GorefieldHUD
 
 	// ------------------------------------------------------------------ transparencia (util_shit.hx)
 	public function parts():Array<FlxSprite>
-		return [bg, bar, iconP1, iconP2, scoreText, missesText, accuracyText];
+		return karmaBar != null ? [bg, bar, karmaBar, karmaText, iconP1, iconP2, scoreText, missesText, accuracyText]
+			: [bg, bar, iconP1, iconP2, scoreText, missesText, accuracyText];
 
 	/** tweenHealthBar(a, time) del mod. */
 	public function tweenAlpha(alpha:Float, time:Float)

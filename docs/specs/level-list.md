@@ -33,6 +33,15 @@ No escribe nada en la partida. Lee el mundo (`OverworldData.loadCached`), lo sup
   suyo, el sonido de error. Volver la cierra sin elegir y el globo se queda.
 - **Premio** (corrección del usuario): la carta, el objeto, la nota o el camino secreto, con su color si ya se tiene y oscurecido si no; sin «GOT!».
 - Un nivel que no está abierto ni superado sale como `? ? ?`.
+- **ENTER sobre un nivel** (21/12/2026) lo abre en el menú previo, solo para mirarlo (`pre-song-menu.md`, `viewOnly`): sin PLAY, con su récord y precisión. Sobre un
+  `? ? ?` suena el «no se puede»; sobre un interruptor no hace nada (no tienen menú previo). Volver o la tecla L cierran la lista. En la cabecera, a la izquierda, `[ENTER] VIEW LEVEL`.
+  Con el P-Balloon (`onPick`) ENTER sigue siendo elegir adónde volar.
+- **Los interruptores van siempre al final** de la lista del mundo (21/12/2026), después de los niveles con canción, en su orden.
+- **W0 (la Warp Zone)** (21/12/2026): la lista son sus tuberías abiertas (`type: warp` hacia otro mundo y abiertas con `isUnlocked`): una fila por tubería con su icono de tubería
+  de color (`PIPE_COLORS`: `smw_pipe` verde, `smw_pipe_gold`, `smw_pipe_ice`, `smw_pipe_purple`, `smw_pipe_dark`), `World N  Nombre`, sus estrellas, lo superado (`CLEARED`) y las salidas
+  secretas del mundo al que lleva (`SECRETS`). **Solo consulta** (respuesta del usuario: ENTER no hace nada). La cabecera dice `WARPS abiertas/todas` en lugar de CLEARED y
+  no enseña el contador de estrellas del mundo (no tiene). Con el P-Balloon, W0 sigue vacía: no se vuela a una tubería. El color de cada mundo lo elegí yo: el de su tema
+  (verde, W1 y W6; dorada, W2, W8 y W13; hielo, W3, W9 y W11; oscura, W4, W7 y W10; morada, W5, W12 y W14).
 - Arriba y abajo cambian de nivel; izquierda y derecha, de mundo (entre los visitados, en el orden W0, W1... W14, los X y Lost World; en los extremos
   suena «no se puede»). Volver, confirmar o la misma tecla cierran. Recuerda el último mundo y fila.
 
@@ -43,12 +52,15 @@ No escribe nada en la partida. Lee el mundo (`OverworldData.loadCached`), lo sup
 
 ## Cómo se prueba
 
-- `-overworld <copia zz_> -shot -shotat 30 -levels -mute` (abre la lista sola) con `-stars`, `-record` y `-items` para tener algo, y capturar la
+- `-overworld <copia zz_> -shot -shotat 30 -levels -mute` (abre la lista sola; con `-press "ow_accept@3"`, el menú previo de la fila elegida) con `-stars`, `-record` y `-items` para tener algo, y capturar la
   ventana con PrintWindow: la captura interna del mapa pinta mal lo que ya está en la GPU.
 
 ## Historial
 
 | Fecha | Cambio |
 |---|---|
+| 22/12/2026 | Cuenta la estrella «Beat the danmaku» de los castillos sin cambios en el código (primera de sus estrellas, `describe` y `hasStar` la leen solos) |
+| 21/12/2026 | ENTER mira el nivel (menú previo sin PLAY), los interruptores al final y la lista de tuberías de W0, solo de consulta |
+| 21/12/2026 | La cabecera ya no repite el mundo: «WORLD 3» y debajo «IRON BLUE» (se quita el prefijo `Wn ` del nombre guardado) |
 | 20/12/2026 | Hecha, con sus correcciones a la maqueta: iconos de la barra de vida, interruptores con una estrella y premios sin «GOT!» |
 | 20/12/2026 | Modo de elegir destino para el P-Balloon (`onPick`) |

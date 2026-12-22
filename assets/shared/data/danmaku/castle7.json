@@ -1,0 +1,57 @@
+{
+	"castle": "Castle 7",
+	"place": "Forest of No Light",
+	"subtitle": "The Road Without Light",
+	"intro": "Even the moon gave up on this forest",
+	"name": "Rumia",
+	"boss": "rumia",
+	"color": "#9A5CFF",
+	"music": "danmaku/castle7_stage",
+	"musicBoss": "danmaku/castle7_boss",
+	"musicTitle": "The Road of the Misfortune God ~ Dark Road (Touhou 10: Mountain of Faith)",
+	"bossTitle": "Apparitions Stalk the Night (Touhou 6: The Embodiment of Scarlet Devil)",
+	"power": 2,
+	"bossAt": 58,
+	"waves": [
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S1_FAIRY_HARD"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S1_FAIRY_HARD"]},
+		{"at": 7, "enemy": "spirit_purple", "path": "pass-left", "x": [280], "y": [40], "patterns": ["S1_SPIRAL_PURPLE_1"]},
+		{"at": 8.5, "enemy": "spirit_purple", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["S1_SPIRAL_PURPLE_1"]},
+		{"at": 12, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["S1_SPREAD_ARROWHEAD_BLUE_2"]},
+		{"at": 15, "enemy": "moth", "path": "rise", "x": [64], "y": 300, "hp": 70, "patterns": ["S1_MOTH_ORB_HARD", "S1_MOTH_SIDE_LEFT_1_H"]},
+		{"at": 16, "enemy": "moth", "path": "rise", "x": [192], "y": 300, "hp": 70, "patterns": ["S1_MOTH_ORB_HARD", "S1_MOTH_SIDE_RIGHT_1_H"]},
+		{"at": 20, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "patterns": ["S1_SPIRAL_BALL_RED_3"]},
+		{"at": 25, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["S3_FAIRYCANNON_FIRE_H"]},
+		{"at": 27, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.4, "hp": 10, "patterns": ["S1_SPREAD_RICE_2"]},
+		{"at": 29, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.4, "hp": 10, "patterns": ["S1_SPREAD_RICE_2"]},
+		{"at": 32, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["S1_SPIRIT_CIRCLE_HARD"]},
+		{"at": 35, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["S1_SPIRIT_CIRCLE_HARD"]},
+		{"at": 39, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 38, "patterns": ["S3_MANDRAGORA_H"]},
+		{"at": 42, "enemy": "spirit_blue", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_HARD"]},
+		{"at": 46, "enemy": "minispirit", "path": "straight", "x": [226, 30], "y": -16, "count": 10, "gap": 0.2, "patterns": ["S1_ACCEL_HARD"]},
+		{"at": 50, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 70, "patterns": ["S1_MOTH_ORB_HARD"]}
+	],
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "face": "smile", "text": "Is that so~?"},
+			{"who": "boss", "face": "happy", "text": "...Is that so~?"},
+			{"who": "player", "face": "neutral", "text": "Why are there two\nof you saying it?"},
+			{"who": "boss", "face": "smile", "text": "She's my shadow.\nShe repeats things."},
+			{"who": "player", "face": "smug", "text": "So you're both\nnight-blind idiots."},
+			{"who": "boss", "face": "angry", "text": "We're not blind!\nWe just can't see!"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "smile", "text": "Is that so~?"},
+			{"who": "player", "face": "playful", "text": "Hey, I heard that\none in the volcano!"},
+			{"who": "boss", "face": "neutral", "text": "That was a different\nme. Probably."},
+			{"who": "player", "face": "tuff", "text": "So there's more of\nya? Great..."},
+			{"who": "boss", "face": "happy", "text": "You'll be the main\ncourse for both~!"}
+		]
+	},
+	"phases": [
+		{"bar": 0, "name": "Dark Sign \"Night Fog Miasma\"", "hp": 400, "time": 40, "boss": "rumiadark", "who": "Rumia's Shadow", "drift": 75, "every": 6, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["RUMIA_ROSE_3", "RUMIA_SHADOW_CIRCLE_2", "RUMIA_VOLLEY_2"]},
+		{"bar": 1, "hp": 400, "time": 34, "drift": 40, "every": 7, "who": "Rumia", "drops": {"point": 3, "powermini": 4}, "patterns": ["RUMIA_SPECTRAL_COMET", "RUMIA_SHEDDING_ORB_H_CCW", "RUMIA_SHEDDING_ORB_SWEEP_H"]},
+		{"bar": 1, "name": "Night Sign \"Abyssal Veil\"", "hp": 480, "time": 45, "drift": 65, "every": 2.5, "veil": {"lanterns": 3, "ring": 17, "ringSpeed": 40, "balls": 3, "rise": 1.5}, "drops": {"point": 3, "life": 1}, "patterns": []},
+		{"bar": 2, "name": "Twin Sign \"Two Rumias, No Light\"", "hp": 520, "time": 50, "drift": 40, "every": 8, "partners": [{"boss": "rumiadark", "x": 70, "y": 10, "patterns": ["RUMIA_PINWHEEL_SUPER", "RUMIA_ORB_RINGS_1_H"]}], "drops": {"point": 4, "bomb": 1}, "patterns": ["RUMIA_WHEEL_CW_2", "RUMIA_ORB_RINGS_PURPLE_2"]}
+	]
+}

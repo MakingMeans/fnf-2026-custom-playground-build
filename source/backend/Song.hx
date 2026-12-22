@@ -27,6 +27,8 @@ typedef SwagSong =
 	@:optional var gameOverEnd:String;
 	
 	@:optional var disableNoteRGB:Bool;
+	/** Con `disableNoteRGB`, las chispas (splashes) sí se tiñen con el color de cada flecha (las dos Glitcher de Hex, 21/12/2026). */
+	@:optional var splashRGB:Bool;
 
 	@:optional var arrowSkin:String;
 	@:optional var splashSkin:String;
@@ -57,6 +59,7 @@ class Song
 	public var gameOverLoop:String;
 	public var gameOverEnd:String;
 	public var disableNoteRGB:Bool = false;
+	public var splashRGB:Bool = false;
 	public var speed:Float = 1;
 	public var stage:String;
 	public var player1:String = 'bf';

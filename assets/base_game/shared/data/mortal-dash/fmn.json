@@ -2,6 +2,7 @@
 	"stageZoom": 0.65,
 	"introSteps": 10,
 	"holdFreeze": true,
+	"noHeal": true,
 	"beatsPerMeasure": 2,
 	"strumRatios": {
 		"player": 0.75,

@@ -165,11 +165,17 @@ FFMPEG = 'C:/Program Files/Krita (x64)/bin/ffmpeg.exe'
 # cortado por abajo como en una foto si es alto, o entero si es bajito. Aqui, lo que cambia de cada cancion:
 #   char/anim/frame: otro personaje o pose; zoom: mas grande o mas pequeno; dx: correrlo; recorte: sacarlo de la captura
 #   (diferencia con la limpia) porque no tiene sprites
-SIN_RETRATO = {'future-sound'}  # su rival es invisible: se queda con la captura
+# 21/12/2026 (eligio «el rival de la partida»): las siete que seguian con la captura, ya con el rival de su atlas. Test, con el BF pixel
+# rival que se habia borrado con el juego base (vuelto a poner); Atrocity y Termination, con otra animacion (no tienen idle); Future Sound,
+# con Miku (su rival es invisible); World of Chaos, entera; las dos Glitcher, con la Hex mas clara y un halo para que se vea en su fondo.
+SIN_RETRATO = set()
 RETRATO = {
     'its-complicated-(sayori-mix)': {'anim': 'danceLeft'},
-    'termination': {'recorte': True}, 'atrocity': {'recorte': True},
-    'world-of-chaos': {'char': 'woc-monica'},  # la del chart (woc-monica-faker) sale de espaldas
+    'termination': {'anim': 'singUP'}, 'atrocity': {'anim': 'ah', 'frame': 4},
+    'future-sound': {'char': 'pf-miku-fs'},
+    'world-of-chaos': {'char': 'woc-monica', 'zoom': 0.86},  # la del chart (woc-monica-faker) sale de espaldas
+    'glitcher': {'brillo': 1.8, 'halo': (150, 215, 255), 'zoom': 0.68, 'luz': 1.3},
+    'glitcher-2026-ver': {'brillo': 1.8, 'halo': (150, 215, 255), 'zoom': 0.68, 'luz': 1.3, 'anim': 'singLEFT'},
 }
 
 # la portada de Copy-Paste: (personaje, animacion, fotograma, alto, centro x, pies) y el fondo de cada franja
@@ -343,6 +349,10 @@ def portrait_cover(song):
         k = min(kw, 470 / fh) * o.get('zoom', 1)
         top = o.get('top', 10)
     figure = figure.resize((max(1, round(fw * k)), max(1, round(fh * k))), Image.NEAREST if pixel else Image.LANCZOS)
+    if o.get('brillo'):
+        a = figure.getchannel('A')
+        figure = ImageEnhance.Brightness(figure.convert('RGB')).enhance(o['brillo']).convert('RGBA')
+        figure.putalpha(a)
     # se centra la cara y el pecho (lo opaco del 40 % de arriba), no el recuadro entero
     alpha = figure.getchannel('A').crop((0, 0, figure.width, max(1, int(figure.height * .4))))
     cols = [sum(alpha.crop((i, 0, i + 1, alpha.height)).tobytes()) for i in range(figure.width)]
@@ -350,7 +360,7 @@ def portrait_cover(song):
     centro = sum(i * c for i, c in enumerate(cols)) / total
     fx, fy = round(S / 2 + o.get('dx', 0) - centro), round(top)
     glow = Image.new('RGBA', (S, S))
-    glow.paste((0, 0, 0, 170), (fx, fy), figure.getchannel('A'))
+    glow.paste(tuple(o['halo']) + (150,) if o.get('halo') else (0, 0, 0, 170), (fx, fy), figure.getchannel('A'))
     out = Image.alpha_composite(back.convert('RGBA'), glow.filter(ImageFilter.GaussianBlur(9)))
     out.alpha_composite(figure, (max(0, fx), max(0, fy)), (max(0, -fx), max(0, -fy)))
     return out.convert('RGB')

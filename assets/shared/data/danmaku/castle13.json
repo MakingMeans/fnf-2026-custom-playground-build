@@ -1,0 +1,52 @@
+{
+	"castle": "Castle 13",
+	"place": "Dragon's Furnace",
+	"subtitle": "Embers of the Gate",
+	"intro": "The gatekeeper is not sleeping this time",
+	"name": "Hong Meiling",
+	"boss": "meiling",
+	"color": "#FF5030",
+	"music": "danmaku/castle13_stage",
+	"musicBoss": "danmaku/castle13_boss",
+	"musicTitle": "Walking the Streets of a Former Hell (Touhou 11: Subterranean Animism)",
+	"bossTitle": "Shanghai Alice of Meiji 17 (Touhou 6: The Embodiment of Scarlet Devil)",
+	"power": 4,
+	"bossAt": 42,
+	"waves": [
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["S3_FAIRY_AIMED_GREEN_L"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["S3_FAIRY_AIMED_GREEN_L"]},
+		{"at": 8, "enemy": "fairycannon", "path": "cannon", "x": [50, 128, 206], "y": -20, "count": 3, "gap": 0, "patterns": ["S3_FAIRYCANNON_FIRE_L"]},
+		{"at": 13, "enemy": "spinning_blue", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.3, "stop": [0, 70], "patterns": ["S2_SPINNING_JELLY_CIRCLE_L"]},
+		{"at": 17, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
+		{"at": 21, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["S1_SPIRAL_BALL_RED_3"]},
+		{"at": 25, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 32, "patterns": ["S3_BUBBLEFAIRY_L"]},
+		{"at": 29, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["S3_CIRCLE_BALL_GREEN_L"]},
+		{"at": 31, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["S3_CIRCLE_BALL_PURPLE_L"]},
+		{"at": 34, "enemy": "spirit_blue", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_LUNA"]}
+	],
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "face": "neutral", "text": "You won't get past\nme. I'm wide awake!"},
+			{"who": "player", "face": "neutral", "text": "How many coffees?"},
+			{"who": "boss", "face": "worried", "text": "Eleven."},
+			{"who": "player", "face": "smug", "text": "Your hands are\nshaking."},
+			{"who": "boss", "face": "angry", "text": "That's my qi!\nIt's very excited!"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "angry", "text": "Not one more book\nleaves this mansion!"},
+			{"who": "player", "face": "playful", "text": "This is a volcano,\nnot a mansion, ze."},
+			{"who": "boss", "face": "worried", "text": "...The mistress moved\nthe gate here. Don't\nask."},
+			{"who": "player", "face": "happy", "text": "Then there's no books\nto guard!"},
+			{"who": "boss", "face": "smile", "text": "I guard the GATE!\nThe gate is the\nprinciple!"}
+		]
+	},
+	"phases": [
+		{"bar": 0, "hp": 460, "time": 30, "drift": 60, "every": 3.2, "cycle": [["S3_MEILING_BOSS_SWIRL_FWD_RED_PRE", "S3_MEILING_BOSS_SWIRL_FWD_RED", "S3_MEILING_BOSS_SWIRL_FWD_PURPLE", "S3_MEILING_BOSS_SWIRL_FWD_BLUE", "S3_MEILING_BOSS_SWIRL_FWD_CYAN", "S3_MEILING_BOSS_SWIRL_FWD_GREEN", "S3_MEILING_BOSS_SWIRL_FWD_YELLOW", "S3_MEILING_BOSS_SWIRL_FWD_ORANGE", "S3_MEILING_BOSS_SWIRL_FWD_ORANGE_POST"], ["S3_MEILING_BOSS_SWIRL_REV_RED_PRE", "S3_MEILING_BOSS_SWIRL_REV_RED", "S3_MEILING_BOSS_SWIRL_REV_PURPLE", "S3_MEILING_BOSS_SWIRL_REV_BLUE", "S3_MEILING_BOSS_SWIRL_REV_CYAN", "S3_MEILING_BOSS_SWIRL_REV_GREEN", "S3_MEILING_BOSS_SWIRL_REV_YELLOW", "S3_MEILING_BOSS_SWIRL_REV_ORANGE", "S3_MEILING_BOSS_SWIRL_REV_ORANGE_POST"], ["S3_MEILING_BOSS_VAR_RED_L", "S3_MEILING_BOSS_VAR_BLUE_L", "S3_MEILING_BOSS_VAR_GREEN_L", "S3_MEILING_BOSS_VAR_PURPLE_L", "S3_MEILING_BOSS_VAR_YELLOW_L"]], "cycleTime": [1.8, 1.8, 1.6], "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["S3_MEILING_BOSS_SWIRL_FWD_RED_PRE", "S3_MEILING_BOSS_SWIRL_FWD_RED", "S3_MEILING_BOSS_SWIRL_FWD_PURPLE", "S3_MEILING_BOSS_SWIRL_FWD_BLUE", "S3_MEILING_BOSS_SWIRL_FWD_CYAN", "S3_MEILING_BOSS_SWIRL_FWD_GREEN", "S3_MEILING_BOSS_SWIRL_FWD_YELLOW", "S3_MEILING_BOSS_SWIRL_FWD_ORANGE", "S3_MEILING_BOSS_SWIRL_FWD_ORANGE_POST", "S3_MEILING_BOSS_SWIRL_REV_RED_PRE", "S3_MEILING_BOSS_SWIRL_REV_RED", "S3_MEILING_BOSS_SWIRL_REV_PURPLE", "S3_MEILING_BOSS_SWIRL_REV_BLUE", "S3_MEILING_BOSS_SWIRL_REV_CYAN", "S3_MEILING_BOSS_SWIRL_REV_GREEN", "S3_MEILING_BOSS_SWIRL_REV_YELLOW", "S3_MEILING_BOSS_SWIRL_REV_ORANGE", "S3_MEILING_BOSS_SWIRL_REV_ORANGE_POST", "S3_MEILING_BOSS_VAR_RED_L", "S3_MEILING_BOSS_VAR_BLUE_L", "S3_MEILING_BOSS_VAR_GREEN_L", "S3_MEILING_BOSS_VAR_PURPLE_L", "S3_MEILING_BOSS_VAR_YELLOW_L"]},
+		{"bar": 0, "name": "Gate Sign \"Vibrant Flower\"", "hp": 520, "time": 40, "drift": 60, "every": 3.2, "cycle": [["S3_MEILING_BOSS_P2_FWD_RED", "S3_MEILING_BOSS_P2_FWD_PURPLE", "S3_MEILING_BOSS_P2_FWD_BLUE", "S3_MEILING_BOSS_P2_FWD_CYAN", "S3_MEILING_BOSS_P2_FWD_GREEN", "S3_MEILING_BOSS_P2_FWD_YELLOW", "S3_MEILING_BOSS_P2_FWD_ORANGE"], ["S3_MEILING_BOSS_P2_REV_RED", "S3_MEILING_BOSS_P2_REV_PURPLE", "S3_MEILING_BOSS_P2_REV_BLUE", "S3_MEILING_BOSS_P2_REV_CYAN", "S3_MEILING_BOSS_P2_REV_GREEN", "S3_MEILING_BOSS_P2_REV_YELLOW", "S3_MEILING_BOSS_P2_REV_ORANGE"], ["S3_MEILING_BOSS_P2_FLAT_RED", "S3_MEILING_BOSS_P2_FLAT_PURPLE", "S3_MEILING_BOSS_P2_FLAT_BLUE", "S3_MEILING_BOSS_P2_FLAT_CYAN", "S3_MEILING_BOSS_P2_FLAT_GREEN", "S3_MEILING_BOSS_P2_FLAT_YELLOW", "S3_MEILING_BOSS_P2_FLAT_ORANGE"]], "cycleTime": 0.8, "drops": {"point": 3, "life": 1}, "patterns": ["S3_MEILING_BOSS_P2_FWD_RED", "S3_MEILING_BOSS_P2_FWD_PURPLE", "S3_MEILING_BOSS_P2_FWD_BLUE", "S3_MEILING_BOSS_P2_FWD_CYAN", "S3_MEILING_BOSS_P2_FWD_GREEN", "S3_MEILING_BOSS_P2_FWD_YELLOW", "S3_MEILING_BOSS_P2_FWD_ORANGE", "S3_MEILING_BOSS_P2_REV_RED", "S3_MEILING_BOSS_P2_REV_PURPLE", "S3_MEILING_BOSS_P2_REV_BLUE", "S3_MEILING_BOSS_P2_REV_CYAN", "S3_MEILING_BOSS_P2_REV_GREEN", "S3_MEILING_BOSS_P2_REV_YELLOW", "S3_MEILING_BOSS_P2_REV_ORANGE", "S3_MEILING_BOSS_P2_FLAT_RED", "S3_MEILING_BOSS_P2_FLAT_PURPLE", "S3_MEILING_BOSS_P2_FLAT_BLUE", "S3_MEILING_BOSS_P2_FLAT_CYAN", "S3_MEILING_BOSS_P2_FLAT_GREEN", "S3_MEILING_BOSS_P2_FLAT_YELLOW", "S3_MEILING_BOSS_P2_FLAT_ORANGE"]},
+		{"bar": 1, "hp": 460, "time": 32, "move": "charge", "speed": 200, "pause": 1, "low": 140, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["S3_MEILING_BOSS_P3_RING_RED", "S3_MEILING_BOSS_P3_RING_PURPLE", "S3_MEILING_BOSS_P3_RING_BLUE", "S3_MEILING_BOSS_P3_RING_CYAN", "S3_MEILING_BOSS_P3_RING_GREEN", "S3_MEILING_BOSS_P3_RING_YELLOW", "S3_MEILING_BOSS_P3_RING_ORANGE", "S3_MEILING_BOSS_P3_NOISE_RED_L", "S3_MEILING_BOSS_P3_NOISE_BLUE_L", "S3_MEILING_BOSS_P3_NOISE_GREEN_L", "S3_MEILING_BOSS_P3_NOISE_YELLOW_L"]},
+		{"bar": 1, "name": "Color Sign \"Seven-Colored Qi Wall\"", "hp": 560, "time": 45, "at": [128, 40], "drops": {"point": 3, "bomb": 1}, "patterns": ["S3_MEILING_BOSS_P4_QI_WALL_H", "S3_MEILING_BOSS_P4_BALL_H"]},
+		{"bar": 2, "name": "Color Sign \"Aromatic Flowing Clouds\"", "hp": 580, "time": 45, "move": "stops", "stops": [[128, 50], [84.5, 50], [128, 50], [171.5, 50]], "every": 3, "at": [128, 50], "drops": {"point": 3, "life": 1}, "patterns": ["S3_MEILING_BOSS_P6_FOUNTAIN_H", "S3_MEILING_BOSS_P6_EDGE_SWARM", "S3_MEILING_BOSS_P6_ORBS_H"]},
+		{"bar": 3, "hp": 420, "time": 32, "drift": 60, "every": 3.2, "cycle": [["S3_MEILING_BOSS_P5_RING_RED", "S3_MEILING_BOSS_P5_RING_PURPLE", "S3_MEILING_BOSS_P5_RING_BLUE", "S3_MEILING_BOSS_P5_RING_CYAN", "S3_MEILING_BOSS_P5_RING_GREEN", "S3_MEILING_BOSS_P5_RING_YELLOW", "S3_MEILING_BOSS_P5_RING_ORANGE", "S3_MEILING_BOSS_P5_BALL_N"], ["S3_MEILING_BOSS_P5_RING_REV_RED", "S3_MEILING_BOSS_P5_RING_REV_PURPLE", "S3_MEILING_BOSS_P5_RING_REV_BLUE", "S3_MEILING_BOSS_P5_RING_REV_CYAN", "S3_MEILING_BOSS_P5_RING_REV_GREEN", "S3_MEILING_BOSS_P5_RING_REV_YELLOW", "S3_MEILING_BOSS_P5_RING_REV_ORANGE", "S3_MEILING_BOSS_P5_BALL_N"]], "cycleTime": 1.4, "drops": {"point": 4}, "patterns": ["S3_MEILING_BOSS_P5_RING_RED", "S3_MEILING_BOSS_P5_RING_PURPLE", "S3_MEILING_BOSS_P5_RING_BLUE", "S3_MEILING_BOSS_P5_RING_CYAN", "S3_MEILING_BOSS_P5_RING_GREEN", "S3_MEILING_BOSS_P5_RING_YELLOW", "S3_MEILING_BOSS_P5_RING_ORANGE", "S3_MEILING_BOSS_P5_BALL_N", "S3_MEILING_BOSS_P5_RING_REV_RED", "S3_MEILING_BOSS_P5_RING_REV_PURPLE", "S3_MEILING_BOSS_P5_RING_REV_BLUE", "S3_MEILING_BOSS_P5_RING_REV_CYAN", "S3_MEILING_BOSS_P5_RING_REV_GREEN", "S3_MEILING_BOSS_P5_RING_REV_YELLOW", "S3_MEILING_BOSS_P5_RING_REV_ORANGE"]},
+		{"bar": 3, "name": "Furnace Sign \"Ember Mandala\"", "hp": 600, "time": 50, "move": "stops", "stops": [[128, 50], [84.5, 50], [128, 50], [171.5, 50]], "every": 3, "at": [128, 50], "drops": {"point": 5, "life": 1}, "cycle": [["DM_MEILING_MANDALA_CW_RED", "DM_MEILING_MANDALA_CW_ORANGE", "DM_MEILING_MANDALA_CW_YELLOW", "DM_MEILING_MANDALA_CW_GREEN", "DM_MEILING_MANDALA_CW_CYAN", "DM_MEILING_MANDALA_CW_BLUE", "DM_MEILING_MANDALA_CW_PURPLE"], ["DM_MEILING_MANDALA_CCW_RED", "DM_MEILING_MANDALA_CCW_ORANGE", "DM_MEILING_MANDALA_CCW_YELLOW", "DM_MEILING_MANDALA_CCW_GREEN", "DM_MEILING_MANDALA_CCW_CYAN", "DM_MEILING_MANDALA_CCW_BLUE", "DM_MEILING_MANDALA_CCW_PURPLE", "DM_MEILING_MANDALA_RAIN"], ["S3_MEILING_BOSS_P4_QI_WALL_L", "S3_MEILING_BOSS_P6_EDGE_SWARM", "DM_MEILING_MANDALA_RAIN"]], "cycleTime": [4, 4, 5], "patterns": ["DM_MEILING_MANDALA_CW_RED", "DM_MEILING_MANDALA_CW_ORANGE", "DM_MEILING_MANDALA_CW_YELLOW", "DM_MEILING_MANDALA_CW_GREEN", "DM_MEILING_MANDALA_CW_CYAN", "DM_MEILING_MANDALA_CW_BLUE", "DM_MEILING_MANDALA_CW_PURPLE", "DM_MEILING_MANDALA_CCW_RED", "DM_MEILING_MANDALA_CCW_ORANGE", "DM_MEILING_MANDALA_CCW_YELLOW", "DM_MEILING_MANDALA_CCW_GREEN", "DM_MEILING_MANDALA_CCW_CYAN", "DM_MEILING_MANDALA_CCW_BLUE", "DM_MEILING_MANDALA_CCW_PURPLE", "DM_MEILING_MANDALA_RAIN", "S3_MEILING_BOSS_P4_QI_WALL_L", "S3_MEILING_BOSS_P6_EDGE_SWARM"]}
+	]
+}

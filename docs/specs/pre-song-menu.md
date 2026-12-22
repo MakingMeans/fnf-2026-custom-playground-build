@@ -20,14 +20,31 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
 
 - Nodo: `remix` (la otra versión), `missions` (las estrellas que no son la primera), `item`, `note` (un código: `codes.md`) y `secretUnlocks` (lo que dan todas). Formato en `overworld-data.md`.
 - Misiones: `remix` (superarlo), `accuracy` (pasar de `value` %), `misses` (menos de `value` fallos), `key` (tener la llave `key` al acabar),
-  `dodge` (que no le dé ningún ataque del rival: `PlayState.attackHits` a 0; su escenario los cuenta y, si la canción no tiene, vale -1 y no se gana).
-- Partida: `mundo::nodo` (la primera estrella) y `mundo::nodo#star-<misión>`. `songMisses`, el mejor número de fallos de cada canción.
+  `dodge` (que no le dé ningún ataque del rival: `PlayState.attackHits` a 0; su escenario los cuenta y, si la canción no tiene, vale -1 y no se gana),
+  `space` (fallar `value` notas de ESPACIO o menos, o ninguna sin `value`: `PlayState.spaceMisses`, que cuenta `VampStage`; las que toca sola la
+  carta café cuentan como falladas, las del bloque café no). `misses` con `value` 1 se lee «Don't miss a single note».
+  **Desde el 21/12/2026** (`OverworldData.takeStars`, que recibe además un `SongStats` que arma `PlayState.songStats()`):
+  `fc` (combo completo: 0 fallos; «Get a full combo»), `hearts` (acabar con `value` corazones o menos; `PlayState.heartsLeft`, que lleva
+  `UrsedStage`: 0,5 = medio corazón, 3 = los tres; «Win with only half a heart left»), `sloppy` (bad + shit + fallos ≤ `value`),
+  `danmaku` (**«Beat the danmaku»**, 22/12/2026: la estrella de un castillo con `danmaku`; la da `DanmakuState.win` al ganarlo **desde el mapa**, no `takeStars`; ver `danmaku.md`; va en la **primera fila**, encima de «Beat the song normally»), `nogear` (ningún objeto ni carta en uso: `Items.active`/`Cards.active` vacíos al acabar) y `health` (vida al acabar, de 0 a 100 %, por
+  encima de `value`; la barra va de 0 a 2). `dodge` habla de **rayos** («Take 5 lightning hits or less» / «Dodge every lightning bolt»): hoy
+  solo lo usa Let There Be Light. **Cat Patella** (21/12/2026): `karma` (el mayor cociente karma / vida que queda, `PlayState.karmaPeak`, llega a `value` %; ver
+  `songs.md`) y `nohit` (ni un fallo ni un golpe del alma). `SongStats.karma` vale -1 en las canciones sin karma.
+- **Id de misión** (21/12/2026): un campo `id` opcional en la misión (`{"type":"dodge","id":"0","value":0}`) deja tener dos del mismo tipo en un
+  nodo. Su clave de progreso es `mundo::nodo#star-<tipo>#<id>`; sin `id` sigue siendo `#star-<tipo>`, así que **las claves de las misiones que ya
+  existían no cambian** (la partida las conserva). En el editor se escribe `tipo#id valor` (`esquivar#0 0`). `OverworldData.starName`/`starKey`
+  construyen el nombre y la clave; borrar o renombrar un nodo arrastra todas sus claves `#star-`.
+- Partida: `mundo::nodo` (la primera estrella) y `mundo::nodo#star-<misión>` (o `#star-<tipo>#<id>`). `songMisses`, el mejor número de fallos de cada canción.
 
 ## Comportamiento
 
 - **Arriba y abajo** cambian entre NORMAL y REMIX, en el mismo hueco, con las flechas encima y debajo. **Izquierda y derecha** pasan a BACK. ESC sale siempre.
 - El remix está en gris con candado hasta superar la normal, pero se ven su portada y sus datos.
-- Las misiones que no son el remix solo cuentan jugando la **normal**. Se pueden sacar en intentos distintos y nunca se pierden.
+- Las misiones que no son el remix valen jugando **cualquiera de las dos** (21/12/2026; antes, solo la normal). Se pueden sacar en intentos
+  distintos y nunca se pierden.
+- **Orden de las filas** (`OverworldData.stars`): «Beat the danmaku», si el nodo la tiene, va la primera; luego la canción normal y las demás misiones. Es solo el orden en que se ven
+  (también junto al nombre en el mapa y en la lista de niveles): **los caminos y todo lo que depende de «superar el nivel» siguen mirando la clave del nodo** (la canción), nunca la
+  estrella del danmaku. Con 4 filas ya cabía (`buildStars`, paso 46).
 - Con todas las estrellas, el nodo abre su camino secreto o da su objeto. Un nodo sin misiones sigue con la salida secreta de antes (`secretMode`).
 - La dificultad son cuadritos de un solo color según el nivel, de verde (1) a rojo (10).
 - **EXP** = segundos × multiplicador por dificultad (×0,5 con 1, ×1 con 5, ×1,5 con 10), por canción: el remix da la suya. Repetir da el 20 %, y entonces la de la primera vez
@@ -36,6 +53,9 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
 - En un castillo con `danmaku` pendiente, PLAY lleva a elegir jugable (`danmaku.md`).
 - Los nodos de otros mundos tienen el mismo menú con una sola estrella y sin premio. Los interruptores no lo tienen.
 - Con el título del mundo y CLEARED escritos en el marco del mapa, SECRETS solo sale si cabe (en W1 no cabe).
+- **Solo mirar** (21/12/2026, la lista de niveles con L; `PreSongSubState(..., viewOnly = true)`): ENTER sobre un nivel de la lista (`level-list.md`) abre este mismo menú
+  sin PLAY: solo BACK (con el corazón puesto), con el récord y la precisión de la fila «Best». Sin remix, BACK ocupa el sitio de PLAY; con remix, arriba y abajo siguen
+  cambiando entre NORMAL y REMIX (en blanco, sin poder jugarlo). No escribe nada en la partida.
 
 ## Invariantes (no romper)
 
@@ -52,4 +72,10 @@ y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. Con `-check-worlds` se a
 | Fecha | Cambio |
 |---|---|
 | 19/12/2026 | Hecho: menú, estrellas, misiones, remixes y EXP con multiplicador |
+| 21/12/2026 | Las misiones valen también jugando el remix (lo pidió él) |
 | 19/12/2026 | Misión `dodge` y premio `note` (Let There Be Light); con tres mecánicas, la letra encoge para que quepan |
+| 21/12/2026 | Misión `space` (Violent y Vivacious, W2) y el texto de `misses` 1 |
+| 21/12/2026 | Misiones `fc`, `hearts`, `sloppy`, `nogear` y `health`, id de misión (`tipo#id`) y textos de rayos para `dodge` (bloque 2 de `PLAN_CORRECCIONES_W1_W3.md`) |
+| 21/12/2026 | Misiones `karma` (que el karma cubra `value` % de la vida que queda; `PlayState.karmaPeak`, solo Cat Patella: «Let karma poison 70% of your remaining health») y `nohit` (ni un fallo ni un golpe del alma: `misses == 0` y `attackHits <= 0`; «Don't miss a note or get hit by the soul's attacks») |
+| 22/12/2026 | Misión `danmaku` («Beat the danmaku») en los castillos de W1, W2 y W3: primera fila, +1 de star power, no abre caminos |
+| 21/12/2026 | Modo «solo mirar» (`viewOnly`) para la lista de niveles: sin PLAY, solo BACK |

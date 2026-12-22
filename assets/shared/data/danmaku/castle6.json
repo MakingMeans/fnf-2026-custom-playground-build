@@ -1,0 +1,56 @@
+{
+	"castle": "Castle 6",
+	"place": "Night Sparrow's Woods",
+	"subtitle": "A Song in the Dark",
+	"intro": "Someone is singing between the trees",
+	"name": "Mystia Lorelei",
+	"boss": "mystia",
+	"color": "#FF70B0",
+	"music": "danmaku/castle6_stage",
+	"musicBoss": "danmaku/castle6_boss",
+	"musicTitle": "Song of the Night Sparrow ~ Night Bird (Touhou 8: Imperishable Night)",
+	"bossTitle": "Deaf to All but the Song (Touhou 8: Imperishable Night)",
+	"power": 2,
+	"bossAt": 56,
+	"waves": [
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 10, "patterns": ["S3_FAIRY_AIMED_GREEN_N"]},
+		{"at": 4.5, "enemy": "fairy_green", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 10, "patterns": ["S3_FAIRY_AIMED_GREEN_N"]},
+		{"at": 7.5, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [40, 60], "count": 3, "gap": 0.8, "patterns": ["S3_SPIRIT_FAN_N"]},
+		{"at": 11, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 8, "gap": 0.25, "patterns": ["S1_SPREAD_ARROWHEAD_BLUE_2"]},
+		{"at": 14, "enemy": "nenuphar", "path": "nenuphar", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["S2_NENUPHAR_ORBS_N"]},
+		{"at": 17.5, "enemy": "spirit_purple", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S1_SPIRAL_PURPLE_1", "S3_SPIRIT_FAN_N"]},
+		{"at": 22, "enemy": "fairy_red", "path": "diagonal-left", "x": [272], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S3_CIRCLE_BALL_GREEN_EN"]},
+		{"at": 24, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S3_CIRCLE_BALL_PURPLE_EN"]},
+		{"at": 27, "enemy": "spinning_red", "path": "spin", "x": [60, 196], "y": -16, "count": 2, "gap": 0.3, "stop": [0, 70], "patterns": ["S2_SPINNING_JELLY_CIRCLE_NH"]},
+		{"at": 31, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [45, 65], "count": 3, "gap": 0.8, "patterns": ["S3_SPIRIT_FAN_N"]},
+		{"at": 34, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
+		{"at": 38, "enemy": "minispirit", "path": "straight", "x": [226, 30], "y": -16, "count": 8, "gap": 0.25, "patterns": ["S1_ACCEL_NORMAL"]},
+		{"at": 41, "enemy": "spirit_red", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S1_SPIRAL_BALL_RED_2"]},
+		{"at": 45, "enemy": "mandragora", "path": "mandragora", "x": [50, 128, 206], "y": -10, "count": 3, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
+		{"at": 49, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["S3_FAIRY_AIMED_GREEN_N"]},
+		{"at": 49, "enemy": "fairy_green", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["S3_FAIRY_AIMED_GREEN_N"]}
+	],
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "face": "happy", "text": "Chin chin~!\nWelcome to my stand!"},
+			{"who": "player", "face": "neutral", "text": "Is that... grilled\nlamprey?"},
+			{"who": "boss", "text": "Fresh from the lake!\nOne order?"},
+			{"who": "player", "face": "smile", "text": "...I have no money."},
+			{"who": "boss", "face": "happy", "text": "Then you can pay\nwith your eyesight~!"},
+			{"who": "player", "face": "angry", "text": "That's not how\nmoney works!"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "happy", "text": "Chin chin~!\nA customer!"},
+			{"who": "player", "face": "playful", "text": "Put it on my tab,\nze."},
+			{"who": "boss", "text": "You don't HAVE a\ntab!"},
+			{"who": "player", "face": "happy", "text": "Then open one!"},
+			{"who": "boss", "face": "happy", "text": "I'll open a\nconcert instead!"}
+		]
+	},
+	"phases": [
+		{"bar": 0, "hp": 380, "time": 32, "move": "sides", "drift": 85, "every": 3.5, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_RAIN_BALL_GREEN_L", "S3_MYSTIA_BOSS_RAIN_ORB_PURPLE_L", "S3_MYSTIA_BOSS_FEATHER_CIRCLE_L"]},
+		{"bar": 0, "name": "Vocal Sign \"Hooting in the Night\"", "hp": 460, "time": 40, "drift": 60, "every": 3, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["S3_MYSTIA_BOSS_SPIRAL_MED_CW_H", "S3_MYSTIA_BOSS_SPIRAL_SMALL_CW_H", "S3_MYSTIA_BOSS_SPIRAL_MED_CCW_H", "S3_MYSTIA_BOSS_SPIRAL_SMALL_CCW_H"]},
+		{"bar": 1, "hp": 380, "time": 34, "cycle": [["S3_MYSTIA_BOSS_P3_FEATHER_E"], ["S3_MYSTIA_BOSS_P3_ORB_VOLLEY_E"]], "cycleTime": [2.6, 3.0], "move": "stops", "stops": [[38, 60], [218, 60]], "every": 0.65, "moveTime": 0.45, "drops": {"point": 4, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_P3_FEATHER_E", "S3_MYSTIA_BOSS_P3_ORB_VOLLEY_E"]},
+		{"bar": 1, "name": "Song Sign \"Nocturne of Falling Feathers\"", "hp": 520, "time": 45, "move": "sides", "drift": 85, "every": 3.2, "drops": {"point": 5, "bomb": 1}, "cycle": [["DM_MYSTIA_NOCTURNE_FEATHERS", "DM_MYSTIA_NOCTURNE_NOTES"], ["DM_MYSTIA_NOCTURNE_FEATHERS_REV", "DM_MYSTIA_NOCTURNE_ORBS"]], "cycleTime": 4.5, "patterns": ["DM_MYSTIA_NOCTURNE_FEATHERS", "DM_MYSTIA_NOCTURNE_FEATHERS_REV", "DM_MYSTIA_NOCTURNE_NOTES", "DM_MYSTIA_NOCTURNE_ORBS"]}
+	]
+}

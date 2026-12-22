@@ -243,5 +243,6 @@ Lo que hacía falta para programar y no estaba decidido. Todo se puede cambiar; 
     y 28 a la izquierda. En Let There Be Light, a la derecha; sigue a las flechas cuando se mueven.
 18. **Portadas**: 40 con el rival del chart y su captura muy desenfocada detrás; 17 de vídeo, el fotograma elegido a mano con la cara en el centro. Siguen con la captura
     Atrocity, Termination y Test (el rival no está en sprites), Future Sound (su rival es invisible), las dos Glitcher (salía muy oscuro) y World of Chaos (salía cortado).
+    **21/12/2026**: eligió el rival de la partida para esas siete, y ya están (`specs/freeplay.md`).
     Las tres de Sakuya, las tres de Miku y las dos de Siblings y de Monika llevan poses distintas para no repetirse.
 19. **Logros**: las muertes se cuentan desde hoy (no había contador antes). Open the Box no se puede dar a partidas de antes (no queda rastro de haber usado un objeto).

@@ -6,6 +6,7 @@ import flixel.math.FlxRect;
 import backend.InputFormatter;
 import openfl.display.BlendMode;
 import objects.Note;
+import states.stages.objects.TotEye;
 
 /**
  * Trick or Trouble (Bikini Horrors), escenario "tot" (data/stages/tot.xml y .hx del mod; songs/trick-or-trouble/scripts:
@@ -448,18 +449,7 @@ class TrickOrTroubleStage extends BikiniStage
 	// ------------------------------------------------------------------ ojos (eyes.hx) y victimas (killCount.hx)
 	function eye(key:String, x:Float, y:Float, scale:Float):FlxSprite
 	{
-		var spr:FlxSprite = new FlxSprite(x, y);
-		spr.frames = Paths.getSparrowAtlas(HUD + key);
-		spr.animation.addByPrefix('idle', 'idle', 24, true);
-		spr.animation.addByPrefix('open', 'open', 24, false);
-		spr.animation.addByPrefix('look', 'look', 24, true);
-		spr.animation.addByPrefix('close', 'close', 24, false);
-		spr.animation.finishCallback = function(name:String) if (name == 'open') spr.animation.play('look', true);
-		spr.scale.set(scale, scale);
-		spr.updateHitbox();
-		spr.animation.play('idle');
-		spr.antialiasing = ClientPrefs.data.antialiasing;
-		spr.cameras = [camHUD];
+		var spr:FlxSprite = new TotEye(HUD + key, x, y, scale, camHUD);
 		play.add(spr);
 		return spr;
 	}

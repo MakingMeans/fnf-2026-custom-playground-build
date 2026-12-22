@@ -30,7 +30,11 @@ class HoldToSkip extends FlxSpriteGroup
 	var label:FlxText;
 	var shownTime:Float = 0;
 
-	public function new(?onSkip:Void->Void, ?camera:FlxCamera, alsoAccept:Bool = false)
+	/**
+	 * `dialX` y `dialY` (opcionales, 22/12/2026): la esquina de arriba a la izquierda del circulo, para ponerlo en otro sitio que la esquina de la ventana
+	 * (el dialogo del danmaku lo pone en el campo, encima de su cuadro, para no pisar el panel de la derecha). Sin ellos, abajo a la derecha como siempre.
+	 */
+	public function new(?onSkip:Void->Void, ?camera:FlxCamera, alsoAccept:Bool = false, ?dialX:Float, ?dialY:Float)
 	{
 		super();
 		this.onSkip = onSkip;
@@ -38,8 +42,8 @@ class HoldToSkip extends FlxSpriteGroup
 		scrollFactor.set();
 		cameras = [camera ?? FlxG.cameras.list[FlxG.cameras.list.length - 1]];
 
-		var x:Float = FlxG.width - RADIUS * 2 - 36;
-		var y:Float = FlxG.height - RADIUS * 2 - 30;
+		var x:Float = dialX != null ? dialX : FlxG.width - RADIUS * 2 - 36;
+		var y:Float = dialY != null ? dialY : FlxG.height - RADIUS * 2 - 30;
 		// aro de fondo (siempre lleno y tenue) y el relleno encima
 		ring = new FlxPieDial(x, y, RADIUS, FlxColor.WHITE, 40, true, 14);
 		ring.replaceColor(FlxColor.BLACK, FlxColor.TRANSPARENT);

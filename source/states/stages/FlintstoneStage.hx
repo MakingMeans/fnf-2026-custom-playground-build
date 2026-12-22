@@ -255,6 +255,7 @@ class FlintstoneStage extends BikiniStage
 	// ------------------------------------------------------------------ bucle
 	override function update(elapsed:Float)
 	{
+		if (mud != null) mud.visible = !play.distractionsHidden(); // carta o bloque verde: el barro no tapa nada (W2, 21/12/2026)
 		super.update(elapsed);
 		timer += elapsed;
 		if (wave != null) wave.setFloat('time', timer);

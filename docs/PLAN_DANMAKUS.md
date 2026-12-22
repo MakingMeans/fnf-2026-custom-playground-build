@@ -1,6 +1,8 @@
 # Plan: los 14 danmakus de los castillos
 
-> Estado: **plan, sin programar** (20/12/2026). Hecho solo el 1. Los otros trece se hacen cuando se diseñe cada mundo y tú lo digas.
+> Estado: plan del 20/12/2026. **Hechos los catorce**: el 1, el 2 (Rumia) y el 3 (Cirno), en sus castillos de W1, W2 y W3; del 4 al 14, el
+> 21/12/2026 («que los hagas tú y yo luego corrijo»), que se juegan con `-danmaku castleN` y se enganchan al mapa cuando se diseñe su mundo.
+> Cómo quedó cada uno y lo que decidí yo: `specs/danmaku.md` y `history/DECISIONS.md` (21/12/2026).
 > Lámina con los catorce: `.claude/maquetas-danmaku14/01-los-catorce.png` (local). Cómo está hecho el motor: `specs/danmaku.md`.
 
 Uno por cada castillo con número (W1 a W14). Todo sale de *Touhou ～ Tales of Danmaku* (Nyux, MIT): jefes, enemigos, patrones y fondos, con el color de cada mundo y oscuros.
@@ -20,8 +22,8 @@ Como hay catorce castillos, los jefes vuelven: la primera vez con su mitad senci
 | | Castillo | Nombre (en el juego) | Jefe | Ataques, en orden | Balas | Lo nuevo |
 |---|---|---|---|---|---|---|
 | 1 | Let There Be Light | Meadow of Harmony | **Daiyousei** | Hélices N · *Vernal Storm* N | 58 | Hecho |
-| 2 | Cliff Castle | Smoldering Falls | **Rumia** | Su sombra a mitad de nivel D · Ruedas de estrellas N · *Demarcation* L | 52 | Balas que giran alrededor del jefe; minijefe |
-| 3 | Crystal Castle | Crystal Hollow | Mariposa de hielo y **Cirno** | Mariposa D, dos · Hélice de hielo D · *Icicle Homing Missile* D · Cubitos que rebotan D | 59 | Carámbanos que se paran y te buscan |
+| 2 | Cliff Castle | Smoldering Falls | **Rumia** | Su sombra a mitad de nivel D · Ruedas de estrellas N · *Demarcation* L | 52 | Hecho (21/12/2026) |
+| 3 | Crystal Castle | Crystal Hollow | Mariposa de hielo y **Cirno** | Mariposa D, dos · Hélice de hielo D · *Icicle Homing Missile* D · Cubitos que rebotan D | 59 | Hecho (21/12/2026) |
 | 4 | Inferno Castle | Lantern Inferno | **Rumia con farol** | Anillos que se paran D · Estelas N · *Boundary of Jet-Black* F | 75 | Solo se ve bien cerca del farol |
 | 5 | Iron Fortress | Iron Gate | **Meiling** | Remolinos de color D · Anillos en abanico D · *Vibrant Flower* N | 88 | La puerta de hierro como fondo; hadas con cañón |
 | 6 | Forest Castle | Night Sparrow's Woods | **Mystia** | Lluvia de plumas L · *Hooting in the Night* D · Plumas en ráfaga F | 116 | Balas que caen desde arriba |

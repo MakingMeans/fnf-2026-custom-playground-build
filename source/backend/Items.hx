@@ -32,6 +32,12 @@ class Items
 	public static inline final ONE_UP:String = 'one_up';
 	public static inline final CEREAL:String = 'sunky_cereal';
 	public static inline final OIL:String = 'tarnished_oil';
+	/** El de Paracetamol (W2, castillo; 21/12/2026). */
+	public static inline final PARACETAMOL:String = 'paracetamol';
+	/** El de Avulsion (W3, casa; 21/12/2026): los BAD y los SHIT cuentan como GOOD. */
+	public static inline final GOGGLES:String = 'safety_goggles';
+	/** El de Butcher Vanity (W3, casa; 21/12/2026): cada 10 fallos, la vida se rellena hasta la mitad. */
+	public static inline final KNIFE:String = 'butcher_knife';
 	// los genericos (20/12/2026, lista del usuario; nombres mios): los vende Gaster en todas las tiendas, una y otra vez
 	public static inline final GREEN_TEA:String = 'green_tea';
 	public static inline final HOT_TEA:String = 'hot_tea';
@@ -67,6 +73,9 @@ class Items
 		{id: ONE_UP, name: '1-Up', text: 'When you would lose, you come back\nwith half of your health. Once.', sell: 75},
 		{id: CEREAL, name: "Sunky's Cereal", text: 'Soggy, but filling. Heals 2% of your\nhealth every second.', sell: 540, unique: true},
 		{id: OIL, name: 'Tarnished Oil', text: 'It stains everything. Singing heals\nyou 35% more.', sell: 390, unique: true},
+		{id: PARACETAMOL, name: 'Paracetamol', text: 'At 20% health or less, you heal\nup to 60%. Once.', sell: 516, unique: true},
+		{id: GOGGLES, name: 'Safety Goggles', text: 'From the lab. Your BAD and SHIT\nhits count as GOOD.', sell: 420, unique: true},
+		{id: KNIFE, name: "Butcher's Knife", text: 'Every 10 misses, your health\nfills back up to 50%.', sell: 326, unique: true},
 		{id: GREEN_TEA, name: 'Green Tea', text: 'Singing heals you 10% more.', sell: 50},
 		{id: HOT_TEA, name: 'Hot Tea', text: 'Singing heals you 25% more.', sell: 100},
 		{id: PLASTER, name: 'Plaster', text: 'Misses hurt you 10% less.', sell: 50},
@@ -131,9 +140,17 @@ class Items
 	public static inline final SKULL_DAMAGE:Float = 2;
 	public static inline final SKULL_EXP:Float = 2;
 
+	/** Butcher's Knife: cada cuantos fallos actua y hasta donde sube la vida (la mitad de la barra, que va de 0 a 2). */
+	public static inline final KNIFE_MISSES:Int = 10;
+	public static inline final KNIFE_HEALTH:Float = 1.0;
+
 	/** Cuantos caben y cuantos pueden estar en uso a la vez. */
 	public static inline final SIZE:Int = 8;
 	public static inline final MAX_ON:Int = 3;
+
+	/** Paracetamol: con cuanta vida salta (un 20 %) y hasta cuanta sube (un 60 %). */
+	public static inline final PARA_HEALTH:Float = 0.4;
+	public static inline final PARA_TO:Float = 1.2;
 
 	/** Sunky's Cereal: lo que cura por segundo (la barra entera son 2). */
 	public static inline final CEREAL_HEAL:Float = 0.04;
@@ -253,6 +270,21 @@ class Items
 		return give(id);
 	}
 
+	/**
+	 * Con la bolsa llena (21/12/2026): tira el objeto del hueco `drop` y da en su sitio el de un nodo, una sola vez, como giveFromNode.
+	 * false (y no tira nada) si el nodo ya lo dio o el hueco no existe.
+	 */
+	public static function swapFromNode(world:String, node:String, drop:Int, id:String):Bool
+	{
+		if (nodeGave(world, node) || info(id) == null || drop < 0 || drop >= bag().length) return false;
+		remove(drop);
+		return giveFromNode(world, node, id);
+	}
+
+	/** Cuantos huecos libres quedan en la bolsa (las cartas y lo que se lleva puesto no cuentan: no son de la bolsa). */
+	public static inline function freeSlots():Int
+		return SIZE - bag().length;
+
 	// ------------------------------------------------------------------ en la cancion
 	/** Los que valen en la cancion que se esta jugando: se apuntan al empezarla. */
 	public static var active:Array<String> = [];
@@ -285,6 +317,10 @@ class Items
 	/** Cuanto cura cada nota con los objetos en uso (1: lo normal). Se multiplica: dos tes verdes, 1,1 x 1,1. */
 	public static function healMultiplier():Float
 		return (1 + OIL_GAIN * count(OIL)) * Math.pow(1 + GREEN_TEA_GAIN, count(GREEN_TEA)) * Math.pow(1 + HOT_TEA_GAIN, count(HOT_TEA));
+
+	/** Lo que dobla la calavera (1 sin ella; 2 con una). Va dentro de `damageMultiplier`; esta es para quitarla donde no toca. */
+	public static inline function skullDamage():Float
+		return Math.pow(SKULL_DAMAGE, count(SKULL));
 
 	/** Cuanto quitan los fallos con los objetos en uso (1: lo normal). */
 	public static function damageMultiplier():Float

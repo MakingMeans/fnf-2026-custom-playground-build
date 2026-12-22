@@ -79,20 +79,34 @@ class Note extends FlxSprite
 		return BLOCK_COLORS.contains(color) ? color : '';
 	}
 
-	/** Le pone la cara de bloque (otra vez si un escenario le ha cambiado la piel a todas las notas). */
+	static final BLOCK_DIRS:Array<String> = ['left', 'down', 'up', 'right'];
+
+	/**
+	 * Le pone la cara de bloque (otra vez si un escenario le ha cambiado la piel a todas las notas): la flecha vanilla
+	 * con la paleta del bloque y la «!» encima, o, sin la carta, solo su borde a trazos (maqueta 02e, `tools/build_block_arrows.py`).
+	 * En las canciones pixel, la flecha pixel. Mismo tamaño que una nota normal, así que no necesita desplazamiento.
+	 */
 	public function makeBlock()
 	{
 		if (blockColor.length < 1 || isSustainNote) return;
 		var lit:Bool = inEditor || backend.Cards.has(blockColor);
-		frames = Paths.getSparrowAtlas('cards/blocks');
+		var pixel:Bool = PlayState.isPixelStage;
+		frames = Paths.getSparrowAtlas(pixel ? 'cards/block_arrows_pixel' : 'cards/block_arrows');
 		animation.destroyAnimations();
-		animation.addByPrefix('block', (lit ? '' : 'empty_') + blockColor, 24, false);
+		animation.addByPrefix('block', (lit ? '' : 'empty_') + blockColor + '_' + BLOCK_DIRS[noteData % 4], 24, false);
 		animation.play('block');
 		rgbShader.enabled = false;
-		antialiasing = false;
-		scale.set(6.5, 6.5);
+		antialiasing = !pixel && ClientPrefs.data.antialiasing;
+		scale.set(1, 1);
 		updateHitbox();
-		offsetX = (swagWidth - width) / 2;
+		setGraphicSize(Std.int(width * (pixel ? PlayState.daPixelZoom : 0.7)));
+		updateHitbox();
+		if (!pixel)
+		{
+			centerOffsets();
+			centerOrigin();
+		}
+		offsetX = 0;
 		copyAngle = false;
 		ignoreNote = true; // dejarlo pasar no es un fallo
 		lowPriority = true;
@@ -615,6 +629,14 @@ class Note extends FlxSprite
 				}
 				y -= (frameHeight * scale.y) - (Note.swagWidth / 2);
 			}
+		}
+
+		// modcharts de las flechas (ArrowMods, 22/12/2026): espirales y ondas que dependen de lo lejos que esta la nota
+		if (backend.ArrowMods.current != null && copyX && copyY)
+		{
+			backend.ArrowMods.current.warp(this, distance);
+			x += backend.ArrowMods.wx;
+			y += backend.ArrowMods.wy;
 		}
 	}
 

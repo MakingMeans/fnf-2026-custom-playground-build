@@ -7,15 +7,16 @@ import haxe.Json;
  * Desde el 19/12/2026 (decision del usuario) todo es de Touhou Tales of Danmaku (Nyux, MIT): Reimu y Marisa, enemigos, jefes y patrones.
  *
  * Cada nivel es un JSON en `data/danmaku/<id>.json` (ver docs/specs/danmaku.md). Lo que falte toma su valor por defecto (`num`/`str`/...).
- *   castle, place, intro (el rotulo de entrada), name y boss (el jefe), color, music, musicTitle
+ *   castle, place, intro (el rotulo de entrada), name y boss (el jefe), color, music y musicBoss (las dos pistas: nivel y jefa), musicTitle y bossTitle
  *   waves      oleadas: `at` (segundo), enemy, path, x e y (en el campo de ToD, 256x280), count, gap, hp, patterns
  *   bossAt     segundo en que entra el jefe
  *   dialogue   lo que se dicen antes de pelear, por jugable: who ('boss' o 'player'), face y text
- *   phases     los ataques del jefe: hp, time, drift, every, drops, patterns y, si es una carta de hechizo, name
+ *   phases     los ataques del jefe: bar (a que barra de la jefa pertenece), hp, time, drift, every, drops, patterns y, si es una carta de hechizo, name
  * Los patrones, por su nombre en ToD, salen de `data/danmaku/patterns.json` (tools/build_danmaku.py).
  *
  * Partida (`FlxG.save.data`):
- *   danmakuDone     castillos que ya no lo piden (ganado). R en el mapa lo olvida.
+ *   danmakuDone     castillos que ya no lo piden (ganado desde el mapa; en EXTRAS no se apunta). Se olvida con `resetProgress` de su mundo.
+ *   danmakuStarsMigrated  ya se dio la estrella «Beat the danmaku» a los castillos ganados antes de que existiera (`OverworldData.migrateDanmakuStars`).
  *   danmakuCleared  niveles ganados alguna vez.
  *   danmakuSeen     niveles a los que se ha entrado (salen en Extras; los demas, como "???").
  *   danmakuHiScore  record por nivel.
@@ -25,7 +26,7 @@ import haxe.Json;
 class DanmakuData
 {
 	/** Orden de los castillos (y de la lista de Extras). */
-	public static final LIST:Array<String> = ['castle1'];
+	public static final LIST:Array<String> = ['castle1', 'castle2', 'castle3'];
 
 	public static final CHARACTERS:Array<String> = ['reimu', 'marisa'];
 	public static final OUTFITS:Map<String, Array<String>> = ['reimu' => ['default', 'blue', 'green'], 'marisa' => ['default', 'green', 'purple']];
@@ -184,18 +185,219 @@ class DanmakuData
 		FlxG.save.flush();
 	}
 
+	// ------------------------------------------------------------------ records de cartas y de niveles (22/12/2026)
+	/**
+	 * Donde se escriben los records: la partida (`FlxG.save.data`) o, en las pruebas directas (`-danmaku`, `DanmakuState.noSave`), un objeto suelto que
+	 * no se guarda nunca: asi la prueba ensena «History» y los records del nivel sin tocar la partida.
+	 */
+	static var scratch:Dynamic = {};
+
+	static inline function box():Dynamic
+		return states.DanmakuState.noSave ? scratch : FlxG.save.data;
+
+	static inline function commit()
+	{
+		if (!states.DanmakuState.noSave) FlxG.save.flush();
+	}
+
+	/** `danmakuCards[nivel][carta] = [capturas, intentos]`. */
+	static function cardList(level:String, create:Bool):Dynamic
+	{
+		var all:Dynamic = Reflect.field(box(), 'danmakuCards');
+		if (all == null)
+		{
+			if (!create) return null;
+			all = {};
+			Reflect.setField(box(), 'danmakuCards', all);
+		}
+		var cards:Dynamic = Reflect.field(all, level);
+		if (cards == null && create)
+		{
+			cards = {};
+			Reflect.setField(all, level, cards);
+		}
+		return cards;
+	}
+
+	/** La carta: [veces capturada, veces declarada] («History n / m» bajo el bono). */
+	public static function cardHistory(level:String, card:String):Array<Int>
+	{
+		var cards:Dynamic = cardList(level, false);
+		var rec:Dynamic = cards == null ? null : Reflect.field(cards, card);
+		return Std.isOfType(rec, Array) && rec.length >= 2 ? [Std.int(rec[0]), Std.int(rec[1])] : [0, 0];
+	}
+
+	/** Una carta declarada: un intento. */
+	public static function recordCardTry(level:String, card:String)
+	{
+		var rec:Array<Int> = cardHistory(level, card);
+		rec[1]++;
+		Reflect.setField(cardList(level, true), card, rec);
+		commit();
+	}
+
+	/** Una carta capturada (sin morir ni bombear hasta derribarla). */
+	public static function recordCardCapture(level:String, card:String)
+	{
+		var rec:Array<Int> = cardHistory(level, card);
+		rec[0]++;
+		if (rec[1] < rec[0]) rec[1] = rec[0];
+		Reflect.setField(cardList(level, true), card, rec);
+		commit();
+	}
+
+	/** Cuantas cartas del nivel se han capturado alguna vez y cuantas tiene. */
+	public static function cardsCaptured(level:String):Int
+	{
+		var n:Int = 0;
+		for (name in cardNames(level)) if (cardHistory(level, name)[0] > 0) n++;
+		return n;
+	}
+
+	/** Los nombres de las cartas del nivel (jefa e intermedia). */
+	public static function cardNames(level:String):Array<String>
+	{
+		var out:Array<String> = [];
+		var data:Dynamic = load(level);
+		if (data == null) return out;
+		var groups:Array<Array<Dynamic>> = [list(data, 'phases'), list(Reflect.field(data, 'midboss'), 'phases')];
+		for (phases in groups)
+			for (p in phases)
+			{
+				var name:String = str(p, 'name', '');
+				if (name != '' && !out.contains(name)) out.push(name);
+			}
+		return out;
+	}
+
+	static function statsFor(level:String, create:Bool):Dynamic
+	{
+		var all:Dynamic = Reflect.field(box(), 'danmakuStats');
+		if (all == null)
+		{
+			if (!create) return null;
+			all = {};
+			Reflect.setField(box(), 'danmakuStats', all);
+		}
+		var rec:Dynamic = Reflect.field(all, level);
+		if (rec == null && create)
+		{
+			rec = {tries: 0, best: 0};
+			Reflect.setField(all, level, rec);
+		}
+		return rec;
+	}
+
+	/** Intentos del nivel (cada vez que se empieza, tambien tras un game over o un RESTART). */
+	public static function tries(level:String):Int
+		return Std.int(num(statsFor(level, false), 'tries', 0));
+
+	/** Mejor tiempo de victoria, en segundos (0 = nunca ganado). */
+	public static function bestTime(level:String):Float
+		return num(statsFor(level, false), 'best', 0);
+
+	public static function recordTry(level:String)
+	{
+		var rec:Dynamic = statsFor(level, true);
+		Reflect.setField(rec, 'tries', Std.int(num(rec, 'tries', 0)) + 1);
+		commit();
+	}
+
+	/** Apunta el tiempo de una victoria; dice si es el mejor. */
+	public static function recordTime(level:String, seconds:Float):Bool
+	{
+		var rec:Dynamic = statsFor(level, true);
+		var old:Float = num(rec, 'best', 0);
+		var better:Bool = old <= 0 || seconds < old;
+		if (better)
+		{
+			Reflect.setField(rec, 'best', seconds);
+			commit();
+		}
+		return better;
+	}
+
+	/** Solo para capturas de prueba (`-extras-records` con -mute: la partida es una copia en memoria): records inventados. */
+	public static function seedDemoRecords()
+	{
+		if (!Main.isTestRun()) return;
+		var demo:Array<Array<Dynamic>> = [['castle1', 3, 3, 5, 112.0], ['castle2', 1, 2, 3, 168.0], ['castle3', 0, 1, 1, 0.0]];
+		for (d in demo)
+		{
+			var level:String = d[0];
+			var names:Array<String> = cardNames(level);
+			for (i in 0...names.length)
+			{
+				Reflect.setField(cardList(level, true), names[i], i < d[1] ? [i + 1, i + 3] : [0, 1]);
+			}
+			var rec:Dynamic = statsFor(level, true);
+			Reflect.setField(rec, 'tries', d[3]);
+			Reflect.setField(rec, 'best', d[4]);
+		}
+	}
+
+	// ------------------------------------------------------------------ ayudas de la primera vez (22/12/2026, bloque 2 de la auditoria de UX)
+	/**
+	 * Las ayudas que ya se han visto (`danmakuHelp`: `entry` = la linea de la tarjeta de entrada, `hit` = la pista del primer golpe). Salen **una sola vez** en toda la
+	 * partida; en las pruebas directas (`noSave`) se guardan en el objeto suelto y no se escriben nunca.
+	 */
+	public static function helpSeen(key:String):Bool
+	{
+		var v:Dynamic = Reflect.field(box(), 'danmakuHelp');
+		return Std.isOfType(v, Array) && (cast v : Array<String>).contains(key);
+	}
+
+	public static function markHelp(key:String)
+	{
+		var v:Dynamic = Reflect.field(box(), 'danmakuHelp');
+		var arr:Array<String> = Std.isOfType(v, Array) ? cast v : [];
+		if (arr.contains(key)) return;
+		arr.push(key);
+		Reflect.setField(box(), 'danmakuHelp', arr);
+		commit();
+	}
+
+	/** `3,046,110`: una cifra con comas (como el HUD y el STAGE CLEAR; tambien en EXTRAS). */
+	public static function commas(v:Float):String
+	{
+		var s:String = Std.string(Std.int(Math.min(v, 999999999)));
+		var out:String = '';
+		var n:Int = 0;
+		var i:Int = s.length - 1;
+		while (i >= 0)
+		{
+			out = s.charAt(i) + out;
+			if (++n % 3 == 0 && i > 0) out = ',' + out;
+			i--;
+		}
+		return out;
+	}
+
+	/** `01:52` */
+	public static function clockText(seconds:Float):String
+	{
+		var secs:Int = Std.int(seconds);
+		return StringTools.lpad(Std.string(Std.int(secs / 60)), '0', 2) + ':' + StringTools.lpad(Std.string(secs % 60), '0', 2);
+	}
+
 	/** Borra todo lo del minijuego de la partida (depuracion: Main -dm-forget). */
 	public static function resetSave()
 	{
-		for (field in ['danmakuDone', 'danmakuCleared', 'danmakuSeen', 'danmakuHiScore', 'danmakuPlayer'])
+		for (field in ['danmakuDone', 'danmakuCleared', 'danmakuSeen', 'danmakuHiScore', 'danmakuPlayer', 'danmakuCards', 'danmakuStats', 'danmakuHelp'])
 			Reflect.deleteField(FlxG.save.data, field);
 		FlxG.save.flush();
 	}
 
-	/** El castillo de este nodo tiene que pasar antes por el minijuego (solo la primera vez). */
-	public static function pendingFor(node:backend.OverworldData.OverworldNodeFile):Bool
+	/**
+	 * El castillo de este nodo tiene que pasar antes por el minijuego (hasta ganarlo desde el mapa). Con `world`, tampoco si el nodo
+	 * ya tiene la estrella «Beat the danmaku» (una partida con las estrellas puestas, como la de `partida.bat`). Ganarlo en EXTRAS
+	 * no lo da por hecho (22/12/2026): solo `markDone`, que se apunta al ganar desde el mapa, o la estrella lo apagan.
+	 */
+	public static function pendingFor(node:backend.OverworldData.OverworldNodeFile, ?world:String):Bool
 	{
 		if (node == null || node.danmaku == null || node.danmaku.length < 1) return false;
-		return !isDone(node.danmaku) && exists(node.danmaku);
+		if (isDone(node.danmaku) || !exists(node.danmaku)) return false;
+		var star:backend.OverworldData.OverworldMission = backend.OverworldData.danmakuStar(node);
+		return !(world != null && star != null && backend.OverworldData.hasStar(world, node, star));
 	}
 }

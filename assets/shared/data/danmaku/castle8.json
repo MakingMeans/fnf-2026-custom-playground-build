@@ -1,0 +1,55 @@
+{
+	"castle": "Castle 8",
+	"place": "Fairy Lagoon",
+	"subtitle": "Two Friends, One Lagoon",
+	"intro": "Two fairies are guarding the lagoon",
+	"name": "Cirno",
+	"boss": "cirno",
+	"color": "#40C8FF",
+	"music": "danmaku/castle8_stage",
+	"musicBoss": "danmaku/castle8_boss",
+	"musicTitle": "Spring Lane ~ Colorful Path (Touhou 9: Phantasmagoria of Flower View)",
+	"bossTitle": "Adventure of the Lovestruck Tomboy (Touhou 9: Phantasmagoria of Flower View)",
+	"power": 2,
+	"bossAt": 56,
+	"waves": [
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
+		{"at": 7.5, "enemy": "nenuphar", "path": "nenuphar", "x": [60, 128, 196], "y": -16, "count": 3, "gap": 0.4, "patterns": ["S2_NENUPHAR_ORBS_H"]},
+		{"at": 12, "enemy": "spinning_blue", "path": "spin", "x": [40, 216], "y": -16, "count": 3, "gap": 0.4, "stop": [0, 70], "patterns": ["S2_SPINNING_VOLLEY_1"]},
+		{"at": 15, "enemy": "fairy_green", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["S2_GRAVITY_NH"]},
+		{"at": 18, "enemy": "icebutterfly", "path": "butterfly", "x": [128], "y": 310, "hp": 130, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_SECONDCIRCLE_NH", "S2_ICEBUTTERFLY_SNOWFLAKE_HL"]},
+		{"at": 26, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S2_SGRAVITY_NH"]},
+		{"at": 28, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S2_SGRAVITY_NH"]},
+		{"at": 31, "enemy": "spirit_blue", "path": "pass-left", "x": [280], "y": [45], "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_HARD"]},
+		{"at": 32.5, "enemy": "spirit_blue", "path": "pass-right", "x": [-24], "y": [65], "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_HARD"]},
+		{"at": 36, "enemy": "spinning_red", "path": "spin", "x": [128], "y": -16, "stop": [128, 65], "patterns": ["S2_SSPINNING_VOLLEY_1"]},
+		{"at": 38, "enemy": "fairycannon", "path": "cannon", "x": [60, 196], "y": -20, "count": 2, "gap": 0, "patterns": ["S3_FAIRYCANNON_FIRE_H"]},
+		{"at": 42, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 216], "y": -16, "count": 2, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
+		{"at": 45, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
+		{"at": 45, "enemy": "fairy_blue", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
+		{"at": 49, "enemy": "spirit_white", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S3_CIRCLE_PURPLE_BALL_B"]}
+	],
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "face": "confident", "text": "Stop right there!\nThis is MY lagoon!"},
+			{"who": "player", "face": "neutral", "text": "Wasn't it a lake\nlast time?"},
+			{"who": "boss", "face": "smile", "text": "I upgraded it!\nBecause I'm the\nstrongest!"},
+			{"who": "player", "face": "smug", "text": "Your friend is the\none doing all the\nwork."},
+			{"who": "boss", "face": "angry", "text": "Dai-chan is my\nsidekick! Sidekicks\ndo the work!"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "confident", "text": "A witch! I'll\nfreeze ya solid!"},
+			{"who": "player", "face": "playful", "text": "Bet ya can't count\nto ten, ze."},
+			{"who": "boss", "face": "smile", "text": "1, 2, 9!"},
+			{"who": "player", "face": "happy", "text": "Close enough!"},
+			{"who": "boss", "face": "angry", "text": "Dai-chan, she's\nmaking fun of me!"}
+		]
+	},
+	"phases": [
+		{"bar": 0, "hp": 380, "time": 30, "drift": 50, "every": 6, "boss": "daiyousei", "who": "Daiyousei", "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["DAIYOUSEI_GREEN_HELIX_1", "DAIYOUSEI_GREEN_HELIX_2", "DAIYOUSEI_YELLOW_HELIX_1", "DAIYOUSEI_JELLYBEAN_HELIX_H"]},
+		{"bar": 1, "hp": 420, "time": 34, "drift": 40, "every": 2.2, "who": "Cirno", "drops": {"point": 3, "powermini": 4}, "patterns": ["CIRNO_GRAVITY_ICECUBES_H", "CIRNO_BLUE_CIRCLE_H", "CIRNO_SPECIAL_SPREAD_H"]},
+		{"bar": 1, "name": "Freeze Sign \"Perfect Freeze\"", "hp": 460, "time": 42, "drops": {"point": 3, "life": 1}, "patterns": ["CIRNO_SNOWFLAKE", "CIRNO_PERFECT_FREEZE_BLUE", "CIRNO_PERFECT_FREEZE_GREEN", "CIRNO_PERFECT_FREEZE_RED", "CIRNO_PERFECT_FREEZE_PURPLE", "CIRNO_PERFECT_FREEZE_YELLOW"]},
+		{"bar": 2, "name": "Fairy Sign \"Lagoon Duet\"", "hp": 520, "time": 50, "drift": 40, "every": 8, "partners": [{"boss": "daiyousei", "x": -70, "y": 8, "patterns": ["DAIYOUSEI_SUNFLOWER_BOUNCE_H", "DAIYOUSEI_CIRCLE_AIMED_1"]}], "drops": {"point": 4, "bomb": 1}, "patterns": ["CIRNO_AIMED_ICECUBES_H", "CIRNO_CIRCLE_CRISTALS_H"]}
+	]
+}

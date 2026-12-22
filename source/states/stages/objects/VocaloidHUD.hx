@@ -7,6 +7,7 @@ import flixel.math.FlxRect;
  * Lo usan VocaloidVideoStage (las 43 de video) y VocaloidMikuStage (Laughing Fit e Ievan Polkka BF Mix):
  *  - Midscroll siempre: tus flechas al centro aunque la opcion este apagada, y las del rival ocultas, con sus notas.
  *  - Flechas y chispazos M1KU de Hatsune Miku: Project Funkin (van en el chart: arrowSkin, splashSkin).
+ *  - La puntuacion, los fallos y la nota se ven, justo debajo de la barra (desde el 21/12/2026; antes se ocultaban como en el Lua del mod).
  *  - Barra de vida de ese mod, sin iconos: borde images/vocaloid/healthbarBorder (adornos en blanco y negro) y el
  *    relleno healthbarWhite dos veces, tenido con los colores de data/<cancion>/vocaloid.json (rival a la izquierda,
  *    tu a la derecha) y recortado donde va la vida. Va donde Psych pone su barra (tambien con downscroll), con su
@@ -56,6 +57,8 @@ class VocaloidHUD
 		barBorder = new FlxSprite().loadGraphic(Paths.image('vocaloid/healthbarBorder'));
 		barBorder.screenCenter(X);
 		barBorder.y = Math.round(play.healthBar.y + play.healthBar.height / 2 - barBorder.height / 2);
+		// la puntuacion, los fallos y la nota (21/12/2026): justo debajo del borde de la barra, sin tocarlo, y lejos del SICK!! y el combo
+		play.scoreTxt.y = barBorder.y + barBorder.height + 2;
 		barRival = makeFill(colors.rival, FlxColor.RED);
 		barPlayer = makeFill(colors.player, FlxColor.LIME);
 

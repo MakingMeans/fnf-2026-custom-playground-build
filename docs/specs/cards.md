@@ -1,9 +1,11 @@
 # Cartas, inventario, interruptores y tutorial del mapa
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 21/12/2026
 > Cartas reformadas y bloques «!» (diseño del usuario, 20/12/2026; su propuesta, `docs/PROPUESTA_CARTAS.md`): programados el 20/12/2026.
 > Dibujos: la azul (escudo con corazón, lámina 02), la café (tecla ESPACIO, 02b A) y la naranja (corazón partido en zigzag y sombreado, 02d), elegidas
-> y puestas el 20/12/2026. La verde sigue con el de antes hasta que elija el ojo en el triángulo, plano o sombreado (maqueta 02d, `.claude/maquetas-plan-siguiente/`, local).
+> y puestas el 20/12/2026. **El 21/12/2026 aprobó los sombreados de la maqueta 02e**: la amarilla (dado), la azul (escudo con corazón), la verde
+> (ojo en el triángulo), la roja (flecha gris con la cruz) y la morada (flecha con el candado de oro) van ya sombreadas, con el negro azulado y los
+> grises de la naranja (`tools/build_cards.py`, `shade`); los de antes se guardan como `-old2`.
 
 Los ocho interruptores del mapa no llevan a una canción: se entra a una sala con el botón enorme delante, se pulsa con el ratón
 y sale una **carta** de su color, para siempre. En el mapa, la tecla de **inventario** (I) abre un menú al estilo de Undertale
@@ -46,8 +48,8 @@ Desde el 20/12/2026 (diseño del usuario) cada carta anula un tipo de mecánica 
 | Verde | 9 | W2 | Lo que tapa la pantalla o las notas no sale (`play.distractionsHidden()`; hoy, el veneno de Bad Day) | Cada nota cura la mitad (`GREEN_HEAL`) |
 | Roja | 10 | W4 | Las notas malas (las que cuentan como fallo al tocarlas) no hacen nada, ni tocadas ni dejadas pasar | Los fallos de notas normales quitan el triple, por nota entera (una larga no cuenta cada trozo) |
 | Azul | J | W5 | El rival no quita vida al cantar (`drainHealth` y la vida que se le restaura en `opponentNoteHit`) | Cada 5 fallos, las notas curan un 10 % menos; con 50, nada |
-| Naranja | Q | W8 | Donde no se puede curar (el escenario pone `play.noHealing` o `cardLife.noHealing`: Godspeed, Ursed), los fallos quitan la mitad | Con un 10 % de vida o menos suena sin parar el aviso de tiempo de Touhou 11 (`danmaku/timeout`) |
-| Morada | K | W9 | Las flechas de arriba no se mueven: ni por scripts Lua o HScript ni por el escenario | Al acabar tu turno se bloquean tus teclas hasta pulsar ESPACIO 8 veces (se puede durante todo el turno del rival); un medidor encima de tus flechas |
+| Naranja | Q | W8 | Donde no se puede curar (el escenario pone `play.noHealing` o `cardLife.noHealing`: Godspeed, Ursed), los fallos quitan la mitad | Con un 20 % de vida o menos (`PlayState.ORANGE_TICK_HEALTH`, 0,4 de la barra de 0 a 2; antes el 10 %, subido el 21/12/2026) suena sin parar el aviso de tiempo de Touhou 11 (`danmaku/timeout`) |
+| Morada | K | W9 | Las flechas de arriba no se mueven: ni por scripts Lua o HScript ni por el escenario | Al acabar tu turno se bloquean tus teclas hasta pulsar ESPACIO N veces (se puede durante todo el turno del rival). N = `floor(segundos del hueco hasta tu siguiente nota × 3)`, entre 6 y 24 (`PURPLE_MIN/MAX/PER_SEC`, calculado en `startPurpleLock`; 21/12/2026, opción B del usuario); un candado sobre cada flecha tuya (`items/lock`, vibra al pulsar), un cuadrito por pulsación que desaparece al pulsar y el rótulo `SPACE xN`, del lado de las flechas contrario al reloj (debajo con el scroll arriba, encima con downscroll). Fuera la barra morada que pisaba el reloj. El turno se acaba con tu última nota antes de un hueco de 2 s o más (`PURPLE_GAP`; 21/12/2026: antes era el `mustHitSection`, y en Let There Be Light, donde cantas en secciones del rival, el bloqueo caía con notas encima). Los bloques «!» se pueden tocar durante el bloqueo (21/12/2026: en Red Terror se comía los dos morados) |
 | Café | A | W10 | Los ataques que se esquivan con ESPACIO se esquivan solos (`play.autoDodge()`) | La vida no pasa de la mitad de la barra. En Let There Be Light, los rayos que esquiva la carta cuentan como golpes para su estrella |
 | Negra | JOKER | Lost World | Se pueden pulsar las flechas negras. Sin ella, no; y cada una que se pasa quita un 5 % de la vida (una larga, también un 5 % en total) | — |
 
@@ -126,9 +128,12 @@ la barra baja la vida 0,1/s hasta el 55 % por `healthLoss` (la roja la reduce; l
 ## Bloques «!» (20/12/2026)
 
 **Solo en los niveles del mapa**: en el Freeplay y en Codes no salen, ni los de `song_blocks.json` ni los del chart (20/12/2026, petición del usuario;
-`PlayState.blocksAllowed`). Diseño del usuario: un bloque del Switch Palace en el carril, sin flecha (`cards/blocks`, de `tools/build_cards.py`). Con el interruptor de su
-color pulsado (su carta en la partida, `Cards.has`) se puede tocar y hace su efecto; si no, sale punteado (`empty_<color>`), ni se toca ni
-cuenta. **Dejarlo pasar nunca es un fallo** (`ignoreNote`), no da puntos ni combo ni cura, y el bot también los toca.
+`PlayState.blocksAllowed`). Desde el 22/12/2026 (su corrección 27, maqueta aprobada `02e-flechas-bloque-final.png`): **la flecha vanilla con la paleta del bloque y la «!» centrada**
+(`cards/block_arrows`, de `noteSkins/NOTE_assets.png`) y, en las canciones pixel, la pixel (`cards/block_arrows_pixel`, de `pixelUI/noteSkins/NOTE_assets.png`), las dos de
+`tools/build_block_arrows.py`; frames `<color>_<left|down|up|right>`, del tamaño de una nota normal (`Note.makeBlock`). Con el interruptor de su
+color pulsado (su carta en la partida, `Cards.has`) se puede tocar y hace su efecto; si no, sale **solo el borde a trazos** (`empty_<color>_<dir>`: trazos de 2 y
+hueco de 1, simétricos desde la punta, sin relleno ni «!»), ni se toca ni cuenta. Antes era el bloque del Switch Palace sin flecha (`cards/blocks`, que siguen
+usando la sala del interruptor y el contador de bloques del HUD). El tutorial «BLOCKS» enseña las pixel. **Dejarlo pasar nunca es un fallo** (`ignoreNote`), no da puntos ni combo ni cura, y el bot también los toca.
 
 | Bloque | Efecto |
 |---|---|
@@ -145,16 +150,19 @@ cuenta. **Dejarlo pasar nunca es un fallo** (`ignoreNote`), no da puntos ni comb
 - Abajo a la izquierda, lo que dura cada uno (icono, segundos y una barra) o lo que queda (`x5`, `x1`).
 - Dónde van (`tools/song_blocks.py`, por paso de la canción; el script busca un carril sin notas a ±250 ms): **Ursed**, 4 amarillos (pasos 352,
   640, 928 y 1216); **Red Terror**, 2 morados al empezar las partes que más mueven las flechas (900 y 2052); **Let There Be Light**, 3 cafés antes
-  de los rayos más difíciles (1448, 2200 y 2404). También se pueden poner en el editor de charts con los tipos `Yellow Block`... `Black Block`.
+  de los rayos más difíciles (1448, 2200 y 2404); **Flintstone** (W2, 21/12/2026), 3 verdes un poco antes de cada barro (202,1 s, 224,2 s y 240,9 s; puestos a
+  mano en `data/song_blocks.json`); **Butcher Vanity** (W3, 21/12/2026), 3 morados (34 s, 84 s y 126 s, pasos 322, 795 y 1193 de `tools/song_blocks.py`). También se pueden poner en el editor de charts con los tipos `Yellow Block`... `Black Block`.
 
 ## Invariantes (no romper)
 
-- R dos veces en un mundo no quita las cartas: son permanentes (petición del usuario).
+- Las cartas son permanentes (petición del usuario). El borrado con R dos veces ya no existe (21/12/2026).
 - Un escenario que quite vida porque el rival canta tiene que usar `play.drainHealth`, no `health -=`.
 - Un ataque nuevo que se esquive con ESPACIO tiene que preguntar a `play.autoDodge()` al llegar (carta y bloque café). Hoy lo hacen Let There Be
-  Light (`RayAttacks`, que separa carta y bloque), Termination, Perseverance, Trick or Trouble y Fleetway; **faltan** Avulsion, Broken Reality,
-  Crossed Out y su Nightmare, Hakurei II, Prey, Turmoil y Vamp (se hará al repartir sus canciones por los mundos).
-- Lo que tape la pantalla o las notas tiene que no salir con `play.distractionsHidden()` (hoy, solo Bad Day); lo mismo, al repartir las canciones.
+  Light (`RayAttacks`, que separa carta y bloque), Termination, Perseverance, Trick or Trouble, Fleetway y Avulsion (21/12/2026: machaca solo el
+  ESPACIO del final, a 10 por segundo); **faltan** Broken Reality,
+  Crossed Out y su Nightmare, Hakurei II, Prey y Turmoil (se hará al repartir sus canciones por los mundos). En Violent y Vivacious (21/12/2026) la
+  café toca sola las notas de ESPACIO; con la carta cuentan como falladas para la estrella `space`, con el bloque no (`cardDodgedLast`).
+- Lo que tape la pantalla o las notas tiene que no salir con `play.distractionsHidden()` (hoy, Bad Day y el barro de Flintstone); lo mismo, al repartir las canciones.
 - Una canción donde no se pueda curar tiene que poner `play.noHealing` (o `cardLife.noHealing`) para la naranja. Una canción con vida propia en enteros (anillos, estrellas, corazones) pasa por `CardLife`
   (abajo): desde el 16/12/2026 los anillos de Prey sí cuentan, por la revisión del usuario («cartas y vida en steamunlocked, prey, hakurei II»).
 - Un escenario que mueva las flechas por su cuenta tiene que no hacerlo con `Cards.on('purple')`, y mirarlo **cada fotograma** (no solo al
@@ -179,7 +187,11 @@ cuenta. **Dejarlo pasar nunca es un fallo** (`ignoreNote`), no da puntos ni comb
 
 | Fecha | Cambio |
 |---|---|
+| 21/12/2026 | Naranja: el tic de Touhou 11 suena desde el 20 % de vida (antes, el 10 %) |
 | 20/12/2026 | Cartas reformadas (diseño del usuario): cada una anula una mecánica y cobra algo. Dibujos nuevos de la amarilla (dado) y la roja (nota mala con cruz). Bloques «!» en Ursed, Red Terror y Let There Be Light |
+| 21/12/2026 | Morada: el bloqueo va por huecos entre tus notas, no por secciones (arregla Let There Be Light), y deja tocar los bloques «!». Verde en Flintstone y café en las notas de ESPACIO de VAMP; con la morada, quitar el bloqueo en VAMP ya no cuenta como pulsar ESPACIO sin nota Avulsion (W3): la café machaca sola el ESPACIO del final y la verde ya no parte su cura. |
+| 21/12/2026 | Dibujos sombreados de la maqueta 02e (los aprobó él) en la amarilla, la azul, la verde, la roja y la morada |
+| 21/12/2026 | Morada: pulsaciones según el hueco (6 a 24), candados sobre las flechas y un cuadrito por pulsación (maqueta 01, opción B) |
 | 19/12/2026 | El inventario tiene dos páginas: los objetos y las cartas |
 | 14/12/2026 | Cartas, inventario, salas de los interruptores, tutorial, EXP por canción y flechas negras |
 | 14/12/2026 | Botón, bloques y sala, con los dibujos del Switch Palace de SMW (la hoja del usuario) |

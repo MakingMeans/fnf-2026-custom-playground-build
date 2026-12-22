@@ -35,6 +35,8 @@ class DmPlayer
 	static inline final LASER_SPEED:Float = 500;
 	static inline final LASER_DAMAGE:Float = 0.4;
 	static inline final HIT_SIZE:Float = 15; // los enemigos miden 32
+	/** Giro de los yin-yang de Reimu: 1,8 rad/s en ToD (YingYangOrb.ts). */
+	static inline final SPIN_SPEED:Float = 103;
 
 	public static final STYLES:Map<String, DmStyle> = [
 		'reimu' => {
@@ -71,6 +73,8 @@ class DmPlayer
 	var cooldown:Float = 0;
 	var soundToggle:Bool = false;
 	var moved:Bool = false;
+	/** Grados que lleva girados el yin-yang de Reimu (todos a la vez, como en ToD). */
+	var spin:Float = 0;
 
 	public function new(atlas:FlxAtlasFrames, who:String, outfit:String)
 	{
@@ -93,6 +97,8 @@ class DmPlayer
 		ring.frameTo('focus_ring');
 		hitbox = new DmSprite(atlas);
 		hitbox.frameTo('hitbox');
+		// el dibujo de ToD (canvas de Player.ts, rasterizado ya a la escala de nuestro campo; 22/12/2026): sin escalar. La zona de choque
+		// (`HITBOX_RADIUS`) no depende de el
 	}
 
 	public function wear(outfit:String)
@@ -117,13 +123,16 @@ class DmPlayer
 		body.setPosition(hitX - 16, hitY - 16);
 		body.visible = visible;
 		ring.visible = hitbox.visible = focused && visible;
-		ring.setPosition(hitX - 16, hitY - 16);
-		hitbox.setPosition(hitX - 10, hitY - 10);
+		// los dos dibujos llevan su centro en una esquina de pixel (tamano par): quedan exactos sobre el punto de impacto
+		ring.setPosition(hitX - ring.frameWidth / 2, hitY - ring.frameHeight / 2);
+		hitbox.setPosition(hitX - hitbox.frameWidth / 2, hitY - hitbox.frameHeight / 2);
 
 		var count:Int = orbs();
 		var spots:Array<Array<Float>> = count > 0 ? (focused ? style.focusSpots : style.spots)[count - 1] : [];
 		var slide:Float = moved ? Math.min(1, dt * 18) : 1;
 		moved = true;
+		// los yin-yang de Reimu giran (YingYangOrb.ts, SPIN_SPEED 1,8 rad/s = 103 grados/s); los hakkeros de Marisa, no
+		if (who == 'reimu') spin = (spin + SPIN_SPEED * dt) % 360;
 		for (i in 0...options.length)
 		{
 			var orb:DmSprite = options[i];
@@ -142,7 +151,6 @@ class DmPlayer
 			}
 			orb.cx += (spots[i][0] - orb.cx) * slide;
 			orb.cy += (spots[i][1] - orb.cy) * slide;
-			if (who == 'reimu') orb.angle += 103 * dt;
 			orb.setPosition(Math.round(hitX + orb.cx - orb.frameWidth / 2), Math.round(hitY + orb.cy - orb.frameHeight / 2));
 		}
 	}

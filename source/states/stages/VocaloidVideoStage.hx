@@ -10,8 +10,8 @@ import states.stages.objects.VocaloidHUD;
  * (videos/vocaloid/<cancion>.mp4) detras de todo en camGame, fijo en pantalla pero recibiendo el zoom de la
  * camara (1.05 del escenario y los golpes de seccion) y escalado al ancho de la pantalla y centrado como
  * VideoSprite (los de 4:3 y los cuadrados se recortan por arriba y por abajo, igual que en el mod); la barra
- * de vida, los iconos y la puntuacion ocultos (la barra de tiempo y el rotulo de botplay se ven); los
- * personajes, vacios.
+ * de vida y los iconos ocultos (la barra de tiempo, el rotulo de botplay y, desde el 21/12/2026, la puntuacion, los
+ * fallos y la nota se ven); los personajes, vacios.
  *
  * Diferencias a proposito: el video se abre en create (parado en su primer fotograma) y arranca con la
  * musica en vez de abrirse al empezar la cancion, y va a la par de ella (SyncedVideo: pausa, reanudar,
@@ -51,10 +51,11 @@ class VocaloidVideoStage extends BaseStage
 	{
 		// el SICK!! y el combo, justo al lado de las flechas (no tapan las notas que suben), por donde el video deja mas sitio
 		play.comboSide = COMBO_RIGHT.contains(Paths.formatToSongPath(PlayState.SONG.song)) ? 1 : -1;
-		// lo que oculta el Lua del mod: personajes de relleno y puntuacion (la barra y los iconos, VocaloidHUD)
+		// lo que oculta el Lua del mod: personajes de relleno (la barra y los iconos, VocaloidHUD). La puntuacion, los fallos y la
+		// nota SI se ven desde el 21/12/2026 (lo pidio el usuario; antes se ocultaban como en el Lua del mod): VocaloidHUD la
+		// deja justo debajo del borde de la barra.
 		for (char in [boyfriend, dad, gf])
 			if (char != null) char.visible = false;
-		game.scoreTxt.visible = false;
 		hud = new VocaloidHUD(play);
 	}
 

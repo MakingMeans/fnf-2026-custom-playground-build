@@ -13,6 +13,8 @@ import states.TitleState;
 	public var opponentStrums:Bool = true;
 	public var showFPS:Bool = true;
 	public var flashing:Bool = true;
+	/** Oscurece solo el fondo del campo del danmaku (0, 0,25 o 0,5): ayuda a ver las balas sobre fondos claros (22/12/2026, ajuste «Danmaku Background Dim»). */
+	public var danmakuDim:Float = 0;
 	public var autoPause:Bool = true;
 	public var antialiasing:Bool = true;
 	public var noteSkin:String = 'Default';

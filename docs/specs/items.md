@@ -12,6 +12,9 @@ vez**, también iguales; las cartas van aparte (`cards.md`). Solo valen en las c
 | **1-Up** (`one_up`; el hongo de SMW en verde, desde el 20/12/2026) | Al ir a perder, sigue con media vida y 2 s sin poder perderla. Una vez | Tienda de Gaster, 450 EXP | 75 |
 | **Sunky's Cereal** (`sunky_cereal`) | Cura el 2 % de la vida cada segundo | Todas las estrellas de Chocolate Milk (W1). Único | 540 |
 | **Tarnished Oil** (`tarnished_oil`) | Cada nota cura un 35 % más | Todas las estrellas de Red Terror (W1). Único | 390 |
+| **Paracetamol** (`paracetamol`) | Una vez: cuando la vida baja al 20 % o menos, sube al 60 % (`itemsHealth`, antes que el Starman; solo donde la vida es la barra) | Todas las estrellas de Paracetamol (W2, castillo). Único | 516 (el doble de su EXP, 258; antes 442 con la dificultad 3) |
+| **Butcher's Knife** (`butcher_knife`; el cuchillo de pixel art 16x16 de `art/items/butcher_knife.png`, 21/12/2026) | Cada 10 fallos de la canción (los que borra la goma también cuentan), la vida se rellena hasta la mitad de la barra si estaba por debajo (`PlayState.itemsKnife`: `health = max(health, 1.0)`; suena el `extend` y el objeto salta en el HUD). Con dos puestos no se suman | Todas las estrellas de Butcher Vanity (W3, `w3-7`: ganarla y el combo completo). Único | 326 (el doble de su EXP, 163) |
+| **Safety Goggles** (`safety_goggles`; gafas de laboratorio) | Los BAD y los SHIT cuentan como GOOD: calificación, puntos y precisión (`popUpScore`). Para las misiones de precisión | Sin colocar desde el 21/12/2026 (antes, todas las estrellas de Butcher Vanity, W3): se guarda para otra ocasión; sigue en `Items` y en la tienda | 420 |
 
 Los dibujos (`tools/build_items.py`, 20/12/2026): al estilo de Super Mario World (maqueta 05d), 16x16 con la paleta de SMW; las monedas, la Star Shard,
 las alas del Skip Ticket y el 1-Up salen de las hojas de SMW (`art/overworld_source/sprites/smw_objects/`).
@@ -47,7 +50,7 @@ dibujo es el sprite de SMW tal cual (`art/overworld_source/sprites/smw_objects/`
 | **Red Berry** | Cada 10 notas seguidas curan un 3 % | 120 | 20 |
 | **Pink Berry** | Al ganar, 1 EXP por cada 20 notas del mejor combo | 120 | 20 |
 | **Green Berry** | Al ganar, 20 EXP | 150 | 25 |
-| **Skull** | Los fallos quitan el doble y la EXP de la canción se dobla | 300 | 50 |
+| **Skull** | Los fallos quitan el doble y la EXP de la canción se dobla. Va por `healthLoss`, así que dobla también el daño de los escenarios, menos el drenaje del final de Avulsion (`Items.skullDamage()`: con ella no se podía ganar) | 300 | 50 |
 | **Gray P-Switch** | Al ganar, 5 EXP por cada SICK! de los últimos 30 s | 500 | 83 |
 | **P-Balloon** | Se usa **en el mapa**: se abre la lista de niveles (`level-list.md`) para elegir un nodo abierto de cualquier mundo ya visitado; BF sale volando (como por una estrella) y baja en él, sin entrar. Se gasta al elegir; volviendo atrás sin elegir, se queda | 300 | 50 |
 
@@ -65,7 +68,7 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 | `source/states/PlayState.hx` | `updateItems` (cereal, reloj, Starman, P-Switch y la barra del Super Mushroom), `healthGain`/`healthLoss` (aceite, tés, tirita, placa y calavera), la goma y el Note Block en `noteMissCommon`, la pluma en `noteMiss`, la bebida en `startCountdown`, `itemSavesLife` (1-Up), `itemsHealth` (Super Mushroom y Starman, desde `set_health`), `itemsNoteHit` (bayas y P-Switch) y `flowerHeal` |
 | `source/states/OverworldState.hx` | La EXP con las monedas (`Items.expMultiplier`) y la fija (`Items.bonusXP`), el Skip Ticket (`skipProblem`, `useSkipTicket`), el P-Balloon (`chooseBalloonTarget`, `useBalloon`) y el aviso del Yoshi Egg (`checkNodeItem`) |
 | `source/substates/InventorySubState.hx` | Inventario: páginas ITEMS y CARDS, usar y tirar |
-| `source/substates/ItemGetSubState.hx` | El cuadro que sale en el mapa al conseguir uno |
+| `source/substates/ItemGetSubState.hx` | El cuadro que sale en el mapa al conseguir uno y, con la bolsa llena, la cuadrícula para elegir cuál tirar (`Items.swapFromNode`) |
 | `source/objects/CardHud.hx` | En la canción, los que están en uso, abajo a la izquierda junto a las cartas |
 | `assets/shared/images/items/` | `items`, `stars`, `lock`, `arrow`, `chevron` y `secret_path`; los dibuja `tools/build_items.py` |
 
@@ -81,9 +84,14 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 
 - **Usar** pregunta (el corazón empieza en YES). Uno en uso no se puede guardar otra vez: solo tirar. Con tres en uso avisa y no hace nada.
 - **Tirar** pregunta con el corazón en NO, esté en uso o no.
+- **Premio con la bolsa llena** (21/12/2026, respuesta del usuario; `ItemGetSubState`): al volver de ganar un nivel cuyo objeto no cabe, sale «YOUR POCKETS ARE FULL!» con una cuadrícula
+  de los ocho objetos de la bolsa (los que están en uso llevan «IN USE») y, al final de la fila de arriba, el premio («PRIZE»). Se elige uno con el corazón y ENTER pregunta
+  «Drop X and take the Y?»: **YES, DROP IT** tira el objeto y da el premio (`Items.swapFromNode`, que apunta el nodo como dado), **NO, LEAVE THE PRIZE** vuelve a la cuadrícula
+  (empieza en NO: lo tirado no vuelve). Elegir el premio o volver lo deja esperando en el nodo, como antes (se da al pisarlo con sitio). Las cartas y los objetos
+  ya puestos en el equipo no son de la bolsa: no salen. Solo sale al volver de ganar el nivel (`wonStars`); pisándolo después con la bolsa llena no pregunta.
 - **Al ganar** una canción se gastan los que estaban en uso, menos los 1-Up que no hayan hecho falta, que siguen en uso. **Al perder** no se gasta nada.
 - Al sacar la última estrella de un nodo con objeto, al volver al mapa sale el cuadro. Si el inventario está lleno, el cuadro lo dice una vez y el objeto
-  espera: se da al pisar el nodo con sitio.
+  espera: se da al pisar el nodo con sitio. Si esa victoria abre un camino nuevo, el cuadro sale antes de que BF se vaya andando por él (`walkAfterPrize`).
 - El 1-Up no salva si se pulsa RESET ni hace nada en modo práctica. Si se lleva la carta café, actúa ella antes y el 1-Up se guarda. Suena el `extend` de
   Touhou 11.
 - El cereal y el aceite iguales se suman; los 1-Up salvan de uno en uno.
@@ -110,7 +118,7 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 
 ## Cómo se prueba
 
-- `-items one_up,sunky_cereal+on` (la partida de la prueba empieza con ellos; `+on`, en uso), `-overworld world1 -shot -inventory 0`.
+- `-items one_up,sunky_cereal+on` (la partida de la prueba empieza con ellos; `+on`, en uso), `-overworld world1 -shot -itemfull super_mushroom -items <ocho objetos>` (a los 1,5 s, el cuadro de la bolsa llena; con `-press "ow_right@3"`... se mueve), `-overworld world1 -shot -inventory 0`.
 - En una canción: `-item one_up,tarnished_oil` (como si estuvieran en uso; no toca la partida). Con `-test -lifelog`, la vida, los fallos y el combo de
   cada segundo y la EXP fija; `-missevery <n>` hace que el bot falle una de cada n notas y `-letgo`, que suelte las largas a la mitad.
 
@@ -118,6 +126,10 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 
 | Fecha | Cambio |
 |---|---|
+| 21/12/2026 | Butcher's Knife, el objeto único de Butcher Vanity (`w3-7`); el dibujo se guarda en `art/items/` y `build_items.py` lo mete en el atlas |
+| 21/12/2026 | Premio con la bolsa llena: cuadrícula para elegir cuál tirar, con confirmación; `Items.freeSlots` y `swapFromNode` |
+| 21/12/2026 | Las Safety Goggles salen del nodo de Butcher Vanity (`w3-7`), que pasa a tener la misión de combo completo (`pre-song-menu.md`); el objeto sigue existiendo |
+| 21/12/2026 | Paracetamol, el único de W2 (efecto mío, por confirmar). Safety Goggles, el único de W3 (también mío). El premio sale antes del paseo automático al nivel siguiente (si no, BF se iba sin él) La Skull ya no dobla el drenaje del final de Avulsion. |
 | 20/12/2026 | Catorce objetos de Super Mario World (maqueta 05e) y la llave y la nota con los sprites de SMW |
 | 20/12/2026 | Doce objetos genéricos (once en el inventario y la Star Shard), en la tienda de Gaster. HELP, tercera página del inventario |
 | 19/12/2026 | Hecho: tres objetos, inventario con dos páginas, objetos en canciones con vida propia |

@@ -577,7 +577,7 @@
   },
   "cat-patella": {
    "mod": "Gorefield",
-   "difficulty": 2,
+   "difficulty": 4,
    "length": 148,
    "mechanics": []
   },
@@ -621,7 +621,7 @@
   },
   "paracetamol": {
    "mod": "Bikini Horrors",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 295,
    "mechanics": []
   },
@@ -681,7 +681,7 @@
   },
   "flintstone": {
    "mod": "Bikini Horrors",
-   "difficulty": 4,
+   "difficulty": 5,
    "length": 341,
    "mechanics": [
     "Mud on screen"
@@ -731,7 +731,7 @@
   },
   "butcher-vanity": {
    "mod": "Vocaloid Pack",
-   "difficulty": 2,
+   "difficulty": 4,
    "length": 186,
    "mechanics": []
   },
@@ -761,7 +761,7 @@
   },
   "weathergirl": {
    "mod": "Vocaloid Pack",
-   "difficulty": 1,
+   "difficulty": 2,
    "length": 261,
    "mechanics": []
   },
@@ -809,7 +809,7 @@
   },
   "birdbrain": {
    "mod": "Vocaloid Pack",
-   "difficulty": 2,
+   "difficulty": 3,
    "length": 256,
    "mechanics": []
   },
@@ -993,7 +993,7 @@
   },
   "glitcher-(monika-mix)": {
    "mod": "Doki Doki Takeover Plus",
-   "difficulty": 1,
+   "difficulty": 3,
    "length": 165,
    "mechanics": [
     "Pixel flips"
@@ -1113,7 +1113,7 @@
   },
   "promenade": {
    "mod": "Entity",
-   "difficulty": 1,
+   "difficulty": 3,
    "length": 146,
    "mechanics": []
   },
@@ -1131,7 +1131,7 @@
   },
   "godrays": {
    "mod": "Entity",
-   "difficulty": 2,
+   "difficulty": 3,
    "length": 130,
    "mechanics": []
   },
@@ -1229,35 +1229,39 @@
   },
   "vamp": {
    "mod": "VS VAMP",
-   "difficulty": 1,
+   "difficulty": 2,
    "length": 96,
-   "mechanics": []
+   "mechanics": [
+    "Health drain"
+   ]
   },
   "violent": {
    "mod": "VS VAMP",
-   "difficulty": 2,
+   "difficulty": 3,
    "length": 95,
    "mechanics": [
-    "SPACE notes"
+    "SPACE notes",
+    "Health drain"
    ]
   },
   "vivacious": {
    "mod": "VS VAMP",
-   "difficulty": 2,
+   "difficulty": 4,
    "length": 133,
    "mechanics": [
-    "SPACE notes"
+    "SPACE notes",
+    "Health drain"
    ]
   },
   "space-girl": {
    "mod": "Funky Murder Night",
-   "difficulty": 2,
+   "difficulty": 4,
    "length": 201,
    "mechanics": []
   },
   "mortal-dash": {
    "mod": "Funky Murder Night",
-   "difficulty": 3,
+   "difficulty": 6,
    "length": 279,
    "mechanics": []
   },
@@ -1382,7 +1386,7 @@
   },
   "glitcher-2026-ver": {
    "mod": "VS Hex",
-   "difficulty": 1,
+   "difficulty": 5,
    "length": 165,
    "mechanics": [],
    "unlocksWith": "glitcher"

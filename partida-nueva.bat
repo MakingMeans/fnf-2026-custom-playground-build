@@ -1,6 +1,6 @@
 @echo off
-REM Empieza el modo historia de cero: borra el mapa, las estrellas, la EXP, las cartas, los objetos, las llaves, lo de Gaster y el danmaku.
-REM NO borra los records de las canciones, los logros, los codigos ni las opciones.
+REM Empieza el juego de cero: borra el mapa, las estrellas, la EXP, las cartas, los objetos, las llaves, lo de Gaster, el danmaku,
+REM los records de las canciones, los logros, los codigos y la intro vista. Solo se quedan las opciones (y las teclas).
 REM Antes guarda tu partida en partidas\guardadas\antes_de_empezar.sol (y, si ya habia una, con un numero).
 
 setlocal

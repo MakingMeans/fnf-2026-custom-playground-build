@@ -222,6 +222,12 @@ DECIDIDAS = {
     'lo-fight': 1, 'lo-fight-erect': 3, 'parish': 2, 'poems-n-thorns': 2, 'miku': 1, 'chocolate-milk': 2, 'vanilla-milk': 4,
     'world-is-mine': 2, 'let-there-be-light': 6, 'ursed': 4, 'bad-day': 5, 'high-school-conflict': 2, 'red-terror': 4,
 }  # el 20/12/2026 subió Let There Be Light (3 → 6), Ursed y Red Terror (3 → 4)
+# W2 y W3 (21/12/2026, sus correcciones: PLAN_CORRECCIONES_W1_W3.md, puntos 7 y 10-16)
+DECIDIDAS.update({
+    'vamp': 2, 'your-reality': 1, 'promenade': 3, 'paracetamol': 4, 'violent': 3, 'vivacious': 4, 'godrays': 3, 'flintstone': 5,
+    'glitcher-(monika-mix)': 3, 'glitcher-2026-ver': 5, 'weathergirl': 2, 'cat-patella': 4, 'mortal-dash': 6, 'machine-love': 2,
+    'space-girl': 4, 'butcher-vanity': 4, 'birdbrain': 3,
+})
 
 ETIQUETAS = ['Fácil', 'Normal', 'Difícil', 'Muy difícil', 'Extrema']
 

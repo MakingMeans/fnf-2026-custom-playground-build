@@ -58,6 +58,11 @@ Tras hablar, Gaster enseña lo que vende y compra los objetos del inventario:
   elige con las teclas del mapa (`ow_*`). Sin EXP suficiente o sin sitio en el inventario, Gaster lo dice y no pasa nada. Si se puede, **pregunta**
   (20/12/2026, petición del usuario): «THE X. / FOR N EXP. / ARE YOU SURE?», con YES y NO al acabar de escribirlo y el corazón en NO; izquierda y
   derecha cambian, YES compra (resta la EXP), NO o BACK vuelven al menú (`askBuy`, `pay`).
+- **Cantidad** (21/12/2026, respuesta del usuario): lo que se puede repetir (los objetos del inventario y la Star Shard) pregunta antes **cuántos**, con una fila `< N >` que se
+  cambia con las cuatro flechas (a la derecha, `FREE SPACE` y `TOTAL: N EXP`). Máximo = `min(huecos libres de la bolsa, EXP / precio, 8)` (`maxQuantity`; la Star Shard no
+  usa la bolsa). Con máximo 1, o con lo que se compra una vez, salta directa a YES/NO. ENTER lleva a «N x THE X. FOR T EXP. ARE YOU SURE?» y BACK sale al menú.
+- **Bolsa llena** (21/12/2026): con la EXP justa pero sin huecos, Gaster se niega («YOUR POCKETS ARE FULL, KID. SELL OR DROP SOMETHING.», `items.json: full`) y ofrece
+  `SELL` (lleva a la lista de vender) o `BACK` (`askFull`). Sin EXP sigue diciendo «THAT IS NOT ENOUGH».
 - **Star power** (20/12/2026): a la izquierda de la EXP, una estrella con el star power de la partida. Lo que pide más del que se tiene (`stars` en su
   ficha de `items.json`) sale como «? ? ?», con el precio en estrellas vacías, «NEEDS N STAR POWER.» y una «?» de dibujo; elegirlo, Gaster dice
   «NOT YET. COME BACK WITH N STAR POWER.». Hoy ninguno lo pide: dónde, lo decide el usuario (`-shop-need <n>` lo prueba con lo de 1500 EXP o más).
@@ -69,7 +74,7 @@ Tras hablar, Gaster enseña lo que vende y compra los objetos del inventario:
 - **EXP** (14/12/2026, petición del usuario): la primera vez que se supera una canción desde el mapa se gana su EXP (sus segundos por el
   multiplicador de su dificultad: `pre-song-menu.md`) y, cada vez que se repite, el 20 %. La Lucky Penny, la Gold Coin y la Two-Faced Coin la cambian (`items.md`). Sale la pantalla
   "+ N EXP" (2,6 s) y luego el mapa. Los interruptores y Freeplay no dan. R no borra la EXP ni la lista de los que ya la dieron.
-- R dos veces en un mundo quita las llaves que abren algo en él y olvida sus tiendas.
+- (Hasta el 21/12/2026, R dos veces en un mundo quitaba sus llaves y olvidaba sus tiendas; ya no existe.)
 
 ## Invariantes (no romper)
 
@@ -81,7 +86,7 @@ Tras hablar, Gaster enseña lo que vende y compra los objetos del inventario:
 
 ## Cómo se prueba
 
-`-gaster-shop <tienda> [-forget] [-shop-leave | -shop-menu [fila] | -shop-sell [fila]] [-shop-buy [fila]]` (con `-xp <n>` la EXP de la prueba, `-items` el inventario y `-bought` lo ya comprado), `-overworld <mundo> -test-key <llave>` (la llave solo en esa
+`-gaster-shop <tienda> [-forget] [-shop-leave | -shop-menu [fila] | -shop-sell [fila]] [-shop-buy [fila]]` (con `-press "ow_accept@4,ow_right@5"` se recorre la cantidad sin teclas; `-xp <n>` la EXP de la prueba, `-items` el inventario y `-bought` lo ya comprado), `-overworld <mundo> -test-key <llave>` (la llave solo en esa
 ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin sumarla).
 
 ## Historial
@@ -99,3 +104,4 @@ ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin s
 | 13/12/2026 | Números nuevos: las del mapa son `gaster_w3`, `w5` (antes `w9`), `w6` (antes `w4`) y `w8` (antes `wd`); `gaster_w4` es la de antes de W8, sin usar |
 | 14/12/2026 | Vende la segunda ranura de cartas; EXP por canción, y un 20 % al repetir |
 | 19/12/2026 | Vende 1-Up y un traje del danmaku en cada tienda; compra objetos (SELL); dibujo de lo elegido |
+| 21/12/2026 | Cantidad (`< N >`, tope 8) y bolsa llena (SELL o BACK) al comprar |

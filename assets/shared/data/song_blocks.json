@@ -49,5 +49,39 @@
 			"lane": 1,
 			"color": "brown"
 		}
+	],
+	"flintstone": [
+		{
+			"time": 202125.0,
+			"lane": 0,
+			"color": "green"
+		},
+		{
+			"time": 224175.0,
+			"lane": 0,
+			"color": "green"
+		},
+		{
+			"time": 240900.0,
+			"lane": 3,
+			"color": "green"
+		}
+	],
+	"butcher-vanity": [
+		{
+			"time": 34014.1,
+			"lane": 3,
+			"color": "purple"
+		},
+		{
+			"time": 83978.9,
+			"lane": 1,
+			"color": "purple"
+		},
+		{
+			"time": 126021.1,
+			"lane": 1,
+			"color": "purple"
+		}
 	]
 }

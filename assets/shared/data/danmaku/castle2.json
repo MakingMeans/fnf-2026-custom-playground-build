@@ -1,0 +1,64 @@
+{
+	"castle": "Castle 2",
+	"place": "Smoldering Falls",
+	"subtitle": "Where the Light Goes Out",
+	"intro": "Something dark is floating over the lava",
+	"name": "Rumia",
+	"boss": "rumia",
+	"color": "#E8C030",
+	"music": "danmaku/castle2_stage",
+	"musicBoss": "danmaku/castle2_boss",
+	"musicTitle": "A Soul as Scarlet as a Ground Cherry (Touhou 6: The Embodiment of Scarlet Devil)",
+	"bossTitle": "Apparitions Stalk the Night (Touhou 6: The Embodiment of Scarlet Devil)",
+	"bossAt": 52,
+	"waves": [
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S1_FAIRY_NORMAL"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S1_FAIRY_NORMAL"]},
+		{"at": 7.5, "enemy": "moth", "path": "rise", "x": [64], "y": 300, "hp": 60, "patterns": ["S1_MOTH_ORB_NORMAL", "S1_MOTH_SIDE_LEFT_1_N"]},
+		{"at": 8.5, "enemy": "moth", "path": "rise", "x": [192], "y": 300, "hp": 60, "patterns": ["S1_MOTH_ORB_NORMAL", "S1_MOTH_SIDE_RIGHT_1_N"]},
+		{"at": 11, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 9, "patterns": ["S1_SPREAD_RICE"]},
+		{"at": 13, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 9, "patterns": ["S1_SPREAD_RICE"]},
+		{"at": 15.5, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["S1_STREAM_BLUE_NORMAL"]},
+		{"at": 16.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
+		{"at": 19, "enemy": "fairy_blue", "path": "straight", "x": [40, 216], "y": -16, "count": 4, "gap": 0.4, "hp": 12, "patterns": ["S1_SPREAD_BALL_RED_EN"]},
+		{"at": 21.5, "enemy": "bubblefairy", "path": "descend", "x": [128], "y": -16, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
+		{"at": 23, "enemy": "fairy_red", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S1_FAIRY_NORMAL"]},
+		{"at": 28, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["S1_FAIRY_HARD"]},
+		{"at": 30, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["S1_FAIRY_HARD"]},
+		{"at": 32.5, "enemy": "moth", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["S1_MOTH_ORB_NORMAL", "S1_MOTH_SIDE_LEFT_2_N", "S1_MOTH_SIDE_RIGHT_2_N"]},
+		{"at": 34, "enemy": "fairy_green", "path": "turn-left", "x": [196], "y": -16, "hp": 9, "patterns": ["S1_SPREAD_RICE"]},
+		{"at": 35, "enemy": "mandragora", "path": "mandragora", "x": [40, 216], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
+		{"at": 37, "enemy": "fairy_blue", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["S1_STREAM_BLUE_NORMAL"]},
+		{"at": 39.5, "enemy": "bubblefairy", "path": "descend", "x": [60, 196], "y": -16, "count": 2, "gap": 0.6, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
+		{"at": 42, "enemy": "fairy_red", "path": "turn-left", "x": [216, 156], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S1_SPREAD_BALL_RED_EN"]},
+		{"at": 42, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 100], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S1_SPREAD_BALL_RED_EN"]},
+		{"at": 45.5, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 60, "patterns": ["S1_MOTH_ORB_NORMAL"]},
+		{"at": 47, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["S1_FAIRY_ORB_BURST"]}
+	],
+	"midboss": {"at": 27, "boss": "rumiadark", "name": "Rumia's Shadow", "color": "#9A5CFF", "phases": [
+		{"bar": 0, "hp": 260, "time": 25, "drift": 60, "every": 6, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["RUMIA_PINWHEEL_1", "RUMIA_PINWHEEL_2", "RUMIA_PINWHEEL_SUPER", "RUMIA_ORB_RINGS_1_H", "RUMIA_ORB_RINGS_2_H"]}
+	]},
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "face": "smile", "text": "Is that so~?"},
+			{"who": "player", "face": "neutral", "text": "I didn't say anything."},
+			{"who": "boss", "face": "happy", "text": "I know. I just like\nsaying it."},
+			{"who": "player", "face": "angry", "text": "Why is it pitch black\nnext to a volcano?"},
+			{"who": "boss", "face": "smile", "text": "Lava is too bright.\nI fixed it~"},
+			{"who": "player", "face": "smug", "text": "Great. Now I'll fix\nyou."},
+			{"who": "boss", "face": "neutral", "text": "Are you the kind of\nhuman I can eat?"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "smile", "text": "Is that so~?"},
+			{"who": "player", "face": "playful", "text": "Is what so?"},
+			{"who": "boss", "face": "happy", "text": "Everything. Everything\nis so~"},
+			{"who": "player", "face": "tuff", "text": "Deep. Can ya move? I\ncan't see the castle."},
+			{"who": "boss", "face": "neutral", "text": "Nope. I spread my arms\nlike this, see? I'm a\ncross now."},
+			{"who": "player", "face": "happy", "text": "A cross that's about to\nget blasted, ze!"}
+		]
+	},
+	"phases": [
+		{"bar": 0, "hp": 390, "time": 30, "drift": 60, "every": 7, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["RUMIA_STARWHEEL", "RUMIA_STARWHEEL_CCW", "RUMIA_JELLYBEAN_SPIRAL_2", "RUMIA_ORB_RINGS_NH"]},
+		{"bar": 0, "name": "Dark Sign \"Demarcation\"", "hp": 390, "time": 35, "drift": 40, "every": 8, "drops": {"point": 4, "bomb": 1}, "patterns": ["RUMIA_WHEEL_CW_2", "RUMIA_WHEEL_CCW_2", "RUMIA_SHADOW_AIMED", "RUMIA_ORB_RINGS_PURPLE_1", "RUMIA_ORB_RINGS_PURPLE_2"]}
+	]
+}

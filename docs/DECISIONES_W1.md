@@ -25,7 +25,7 @@ Las marcadas con **★** son las que más se notan al jugar: mira esas primero.
 
 | # | Qué decidí | Por qué | Si lo quieres de otra forma |
 |---|---|---|---|
-| 12 ★ | Las misiones que no son el remix (precisión, fallos, llave) **solo cuentan en la versión normal** | Si no, el remix más fácil serviría de atajo | Una línea en `takeStars` |
+| 12 ★ | Las misiones que no son el remix (precisión, fallos, llave) **solo cuentan en la versión normal** | Si no, el remix más fácil serviría de atajo | Una línea en `takeStars` · **Cambiada el 21/12/2026: valen también en el remix.** |
 | 13 | La estrella de la llave de Bad Day vale si tienes la llave **al acabar** la canción, aunque la sacaras en otro intento | Dijiste que no hace falta sacarlas en el mismo intento | — |
 | 14 | «Menos de 30 fallos» es 29 o menos, y «más del 80 %» es estrictamente más | Es lo que dicen los textos | — |
 | 15 | La EXP va **por canción**, no por nodo: si una canción estuviera en dos nodos, solo da la entera una vez | El remix tenía que contar aparte | — |
@@ -33,7 +33,7 @@ Las marcadas con **★** son las que más se notan al jugar: mira esas primero.
 | 17 | Las estrellas nuevas salen una a una con el sonido de la pluma, **antes** de que crezcan los caminos | Para que se vea por qué se abre | — |
 | 18 | En el marco de abajo de W1 solo pone CLEARED: el contador SECRETS no cabe con el nombre del mundo | Se montaba encima | Acortar el nombre del mundo |
 | 19 | El nombre de los castillos de W1 pasa a ser el de su canción (antes, Grass Castle e Islet Castle) | Te lo dije en el plan y no pusiste pegas | Campo Nombre del editor |
-| 20 | Pulsar **R dos veces** en el mapa borra las estrellas del mundo, pero **no** vuelve a dar los objetos únicos ni la EXP entera | Si no, se podrían vender sin fin | — |
+| 20 | Pulsar **R dos veces** en el mapa borra las estrellas del mundo, pero **no** vuelve a dar los objetos únicos ni la EXP entera | Si no, se podrían vender sin fin | — · **Cambiada el 21/12/2026: el R dos veces ya no existe.** |
 
 ## Objetos
 
@@ -66,7 +66,7 @@ Las marcadas con **★** son las que más se notan al jugar: mira esas primero.
 
 | # | Qué decidí | Por qué | Si lo quieres de otra forma |
 |---|---|---|---|
-| 38 ★ | `partida-nueva.bat` **no borra** los récords, los logros, los códigos, las opciones ni que ya viste la intro. Sí borra mapa, estrellas, EXP, cartas, objetos, tienda, tutorial y danmaku. **No lo he ejecutado yo**: tu partida sigue como la dejaste | Empezar de cero es del modo historia | `STORY_FIELDS` en `ProgressSetter` |
+| 38 ★ | `partida-nueva.bat` **no borra** los récords, los logros, los códigos, las opciones ni que ya viste la intro. Sí borra mapa, estrellas, EXP, cartas, objetos, tienda, tutorial y danmaku. **No lo he ejecutado yo**: tu partida sigue como la dejaste | Empezar de cero es del modo historia | `STORY_FIELDS` en `ProgressSetter` · **Cambiada el 21/12/2026: ahora lo borra todo menos las opciones.** |
 | 39 | Con una partida nueva, en Freeplay salen como «? ? ?» doce de las trece canciones de W1 (Lo-Fight, la primera, está abierta). Un nodo cuenta como alcanzado cuando su camino está abierto, aunque no lo hayas pisado | Lo pediste así | — |
 | 40 | En el editor, las estrellas se escriben en una línea: `remix vanilla-milk, objeto sunky_cereal` | Ocupa poco y se copia fácil | — |
 | 41 | Los demás mundos siguen con sus canciones de prueba: menú previo con una estrella y sin premio | Se diseñan después | — |

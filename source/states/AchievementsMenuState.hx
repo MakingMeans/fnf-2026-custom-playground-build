@@ -22,16 +22,22 @@ private typedef Entry =
 
 /**
  * Los logros al estilo de Hakurei II (18/12/2026; antes, el registro de cartas de Touhou del 14/12): arriba la barra con cuantos hay,
- * una fila de iconos (se desplaza si hay mas de siete; los cerrados, con la interrogacion del Freeplay) y, debajo, la ficha del elegido.
+ * una cuadricula de iconos (diez por fila; con mas de dos filas, baja para tener a la vista la del elegido; los cerrados, con la
+ * interrogacion del Freeplay) y, debajo, la ficha del elegido.
  * Mismo fondo que el menu principal: se entra y se sale sin fundido. RESET borra el elegido. Spec: docs/specs/title-and-menu.md.
  */
 class AchievementsMenuState extends MusicBeatState
 {
-	static inline var COLUMNS:Int = 7;
+	/** 21/12/2026 (el usuario): la fila no se sale de la pantalla, sigue en mas filas hacia abajo. */
+	static inline var COLUMNS:Int = 10;
 	static inline var GRID_X:Float = 60;
 	static inline var GRID_W:Float = 1160;
-	static inline var GRID_Y:Float = 112;
-	static inline var ICON:Int = 144;
+	static inline var GRID_Y:Float = 70;
+	static inline var ICON:Int = 100;
+	/** De una fila a la siguiente: icono, nombre (hasta dos lineas) y hueco. */
+	static inline var ROW_H:Float = 160;
+	/** Las filas que se ven a la vez (las demas, al bajar). */
+	static inline var ROWS_SHOWN:Int = 2;
 	static inline var STRIP_Y:Float = 404;
 	static inline var STRIP_H:Int = 236;
 	static inline var BIG:Int = 188;
@@ -71,7 +77,10 @@ class AchievementsMenuState extends MusicBeatState
 	var arrived:Float = 0;
 	var leaving:Float = -1;
 	var gone:Bool = false;
-	var scroll:Float = 0;
+	var scroll:Float = 0; // en filas
+	var firstRow:Int = 0; // la primera fila a la vista
+	var scrollBack:FlxSprite;
+	var scrollThumb:FlxSprite;
 	var changed:Float = 1; // la ficha se rehace al cambiar: 0 a 1
 	var timeNotMoving:Float = 0;
 
@@ -108,12 +117,22 @@ class AchievementsMenuState extends MusicBeatState
 			var icon:FlxSprite = new FlxSprite();
 			icons.push(icon);
 			add(icon);
-			var label:FlxText = HakureiStyle.plain(0, 0, ICON, '', 14, FlxColor.WHITE);
+			var label:FlxText = HakureiStyle.plain(0, 0, labelWidth(), '', 14, FlxColor.WHITE);
 			label.alignment = CENTER;
 			labels.push(label);
 			add(label);
 			refreshIcon(i);
 		}
+
+		// la barra de la derecha, si hay mas filas de las que se ven
+		var viewH:Int = Std.int(ROW_H * ROWS_SHOWN - 30);
+		scrollBack = new FlxSprite(GRID_X + GRID_W + 22, GRID_Y).makeGraphic(4, viewH, HakureiStyle.LINE);
+		scrollThumb = new FlxSprite(scrollBack.x, GRID_Y).makeGraphic(4, 1, HakureiStyle.PINK);
+		scrollThumb.origin.set(0, 0);
+		scrollThumb.scale.y = viewH * Math.min(1, ROWS_SHOWN / Math.max(1, rows()));
+		scrollBack.visible = scrollThumb.visible = rows() > ROWS_SHOWN;
+		add(scrollBack);
+		add(scrollThumb);
 
 		// la ficha del elegido
 		var back:FlxSprite = new FlxSprite(GRID_X, STRIP_Y).makeGraphic(Std.int(GRID_W), STRIP_H, HakureiStyle.BAR_DARK);
@@ -218,9 +237,31 @@ class AchievementsMenuState extends MusicBeatState
 		spr.updateHitbox();
 	}
 
-	/** Con mas logros de los que caben, la fila se desplaza para tener el elegido en medio. */
+	inline function rows():Int
+		return Math.ceil(options.length / COLUMNS);
+
+	/** El nombre de cada icono ocupa su columna, un poco mas que el icono. */
+	inline function labelWidth():Int
+		return Std.int((GRID_W - ICON) / (COLUMNS - 1) - 6);
+
+	/** Con mas filas de las que se ven, se baja (o se sube) lo justo para tener a la vista la del elegido. */
 	function targetScroll():Float
-		return FlxMath.bound(curSelected - Std.int(COLUMNS / 2), 0, Math.max(0, options.length - COLUMNS));
+	{
+		var row:Int = Std.int(curSelected / COLUMNS);
+		if (row < firstRow) firstRow = row;
+		else if (row >= firstRow + ROWS_SHOWN) firstRow = row - ROWS_SHOWN + 1;
+		firstRow = Std.int(FlxMath.bound(firstRow, 0, Math.max(0, rows() - ROWS_SHOWN)));
+		return firstRow;
+	}
+
+	/** Arriba y abajo cambian de fila en la misma columna; desde la primera o la ultima, a la otra punta (o al ultimo, si esa fila es corta). */
+	function rowMove(dir:Int):Int
+	{
+		var col:Int = curSelected % COLUMNS, row:Int = Std.int(curSelected / COLUMNS) + dir;
+		if (row < 0) row = rows() - 1;
+		else if (row >= rows()) row = 0;
+		return Std.int(Math.min(row * COLUMNS + col, options.length - 1));
+	}
 
 	function refreshCount()
 	{
@@ -271,9 +312,11 @@ class AchievementsMenuState extends MusicBeatState
 	{
 		if (leaving < 0 && subState == null)
 		{
-			var add:Int = (controls.UI_RIGHT_P || controls.UI_DOWN_P ? 1 : 0) - (controls.UI_LEFT_P || controls.UI_UP_P ? 1 : 0);
-			if (FlxG.mouse.wheel != 0) add = FlxG.mouse.wheel > 0 ? -1 : 1;
+			var add:Int = (controls.UI_RIGHT_P ? 1 : 0) - (controls.UI_LEFT_P ? 1 : 0);
 			if (add != 0 && options.length > 1) select(FlxMath.wrap(curSelected + add, 0, options.length - 1));
+			var down:Int = (controls.UI_DOWN_P ? 1 : 0) - (controls.UI_UP_P ? 1 : 0);
+			if (FlxG.mouse.wheel != 0) down = FlxG.mouse.wheel > 0 ? -1 : 1;
+			if (down != 0 && rows() > 1) select(rowMove(down));
 			updateMouse(elapsed);
 			if (options.length > 0 && controls.RESET && (options[curSelected].unlocked || options[curSelected].curProgress > 0))
 				openSubState(new ResetAchievementSubstate(this));
@@ -337,18 +380,19 @@ class AchievementsMenuState extends MusicBeatState
 		var step:Float = (GRID_W - ICON) / (COLUMNS - 1);
 		for (i in 0...options.length)
 		{
-			var slot:Float = i - scroll;
-			var late:Float = FlxEase.quartOut(FlxMath.bound(arrived * 1.8 - FlxMath.bound(slot, 0, COLUMNS) * 0.08, 0, 1)) * (1 - out);
-			// los que se salen de la fila se desvanecen
-			var alpha:Float = late * FlxMath.bound(slot + 1, 0, 1) * FlxMath.bound(COLUMNS - slot, 0, 1);
-			var x:Float = GRID_X + slot * step, y:Float = GRID_Y + 30 * (1 - late);
+			var col:Int = i % COLUMNS;
+			var slot:Float = Std.int(i / COLUMNS) - scroll; // la fila, contando desde la primera a la vista
+			var late:Float = FlxEase.quartOut(FlxMath.bound(arrived * 1.8 - (col + FlxMath.bound(slot, 0, ROWS_SHOWN) * 3) * 0.05, 0, 1)) * (1 - out);
+			// las filas que quedan fuera se desvanecen
+			var alpha:Float = late * FlxMath.bound(slot + 1, 0, 1) * FlxMath.bound(ROWS_SHOWN - slot, 0, 1);
+			var x:Float = GRID_X + col * step, y:Float = GRID_Y + slot * ROW_H + 30 * (1 - late);
 			icons[i].setPosition(x, y);
 			backs[i].setPosition(x, y);
 			var on:Bool = i == curSelected, border:Int = on ? 2 : 1;
 			frames[i].setPosition(x - border, y - border);
 			frames[i].scale.set(ICON + border * 2, ICON + border * 2);
 			frames[i].color = on ? HakureiStyle.PINK : HakureiStyle.LINE;
-			labels[i].setPosition(x, y + ICON + 8);
+			labels[i].setPosition(x + ICON / 2 - labels[i].fieldWidth / 2, y + ICON + 8);
 			icons[i].alpha = backs[i].alpha = frames[i].alpha = labels[i].alpha = alpha;
 			icons[i].visible = backs[i].visible = frames[i].visible = labels[i].visible = alpha > 0.01;
 			if (on)
@@ -358,6 +402,12 @@ class AchievementsMenuState extends MusicBeatState
 			}
 		}
 		iconGlow.visible = options.length > 0;
+		if (scrollBack.visible)
+		{
+			scrollBack.alpha = here * 0.55;
+			scrollThumb.alpha = here;
+			scrollThumb.y = scrollBack.y + scrollBack.height * scroll / rows();
+		}
 
 		var low:Float = FlxEase.quartOut(FlxMath.bound(arrived * 1.4 - 0.25, 0, 1)) * (1 - out);
 		for (spr in strip)

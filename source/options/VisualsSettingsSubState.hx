@@ -98,6 +98,18 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 			BOOL);
 		addOption(option);
 
+		// oscurece el fondo del campo del danmaku para que se vean las balas sobre fondos claros (el castillo 1): 0, 25 o 50 % (22/12/2026)
+		var option:Option = new Option('Danmaku Background Dim',
+			'Darkens the danmaku field behind the bullets (0, 25 or 50%).',
+			'danmakuDim',
+			PERCENT);
+		option.scrollSpeed = 0.0001; // solo de 25 en 25: mantener pulsado no debe dejarlo en un valor intermedio
+		option.minValue = 0.0;
+		option.maxValue = 0.5;
+		option.changeValue = 0.25;
+		option.decimals = 2;
+		addOption(option);
+
 		var option:Option = new Option('Camera Zooms',
 			"If unchecked, the camera won't zoom in on a beat hit.",
 			'camZooms',

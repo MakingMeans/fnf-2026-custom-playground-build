@@ -1,0 +1,53 @@
+{
+	"castle": "Castle 12",
+	"place": "Starless Sky",
+	"subtitle": "Three Moons, No Stars",
+	"intro": "Somebody turned off the stars",
+	"name": "Rumia",
+	"boss": "rumia",
+	"color": "#B080FF",
+	"music": "danmaku/castle12_stage",
+	"musicBoss": "danmaku/castle12_boss",
+	"musicTitle": "Voyage 1969 (Touhou 8: Imperishable Night)",
+	"bossTitle": "Oriental Dark Flight (Touhou 9: Phantasmagoria of Flower View)",
+	"power": 4,
+	"bossAt": 40,
+	"waves": [
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["S1_FAIRY_LUNA"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["S1_FAIRY_LUNA"]},
+		{"at": 8, "enemy": "spirit_purple", "path": "pass-left", "x": [280], "y": [40], "patterns": ["S1_SPIRAL_PURPLE_2"]},
+		{"at": 9.5, "enemy": "spirit_purple", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["S1_SPIRAL_PURPLE_2"]},
+		{"at": 13, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 12, "gap": 0.18, "patterns": ["S1_SPREAD_ARROWHEAD_BLUE_3"]},
+		{"at": 17, "enemy": "moth", "path": "rise", "x": [64, 192], "y": 300, "count": 2, "gap": 0, "hp": 80, "patterns": ["S1_MOTH_ORB_HARD", "S1_MOTH_SIDE_LEFT_2_H", "S1_MOTH_SIDE_RIGHT_2_H"]},
+		{"at": 23, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["S1_SPIRAL_BALL_RED_3", "S1_RED_SPIRIT_BONUS"]},
+		{"at": 28, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["S1_SPREAD_RICE_3"]},
+		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["S1_SPREAD_RICE_3"]},
+		{"at": 33, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.6, "patterns": ["S1_SPIRIT_CIRCLE_LUNA"]},
+		{"at": 35, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.6, "patterns": ["S1_SPIRIT_CIRCLE_LUNA"]}
+	],
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "face": "smile", "text": "Is that so~?"},
+			{"who": "boss", "face": "happy", "text": "Is that so~?"},
+			{"who": "boss", "face": "neutral", "text": "Is that so~?"},
+			{"who": "player", "face": "angry", "text": "THREE?!"},
+			{"who": "boss", "face": "happy", "text": "We're a trio now!\nWe have a manager!"},
+			{"who": "player", "face": "smug", "text": "Who's the manager?"},
+			{"who": "boss", "face": "weak", "text": "...We forgot."}
+		],
+		"marisa": [
+			{"who": "boss", "face": "smile", "text": "Is that so~?"},
+			{"who": "player", "face": "playful", "text": "Lemme guess. There's\nmore of ya?"},
+			{"who": "boss", "face": "happy", "text": "Three of us! One\nfor each meal of\nthe day~!"},
+			{"who": "player", "face": "tuff", "text": "I ain't breakfast,\nlunch OR dinner!"},
+			{"who": "boss", "face": "smile", "text": "Dessert, then~!"}
+		]
+	},
+	"phases": [
+		{"bar": 0, "hp": 460, "time": 30, "drift": 60, "every": 7, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["RUMIA_STARWHEEL", "RUMIA_STARWHEEL_CCW", "RUMIA_JELLYBEAN_SPIRAL_3", "RUMIA_ORB_RINGS_L"]},
+		{"bar": 1, "hp": 460, "time": 34, "drift": 40, "every": 7, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["RUMIA_SPECTRAL_COMET", "RUMIA_SPECTRAL_COMET_CCW", "RUMIA_SHEDDING_ORB_L", "RUMIA_SHEDDING_ORB_SWEEP_L"]},
+		{"bar": 1, "name": "Dark Sign \"Boundary of Jet-Black\"", "hp": 500, "time": 42, "move": "ellipse", "afterDone": true, "boss": "rumialantern", "drops": {"point": 3, "bomb": 1}, "patterns": ["RUMIALANTERN_DARK_TENTACLES", "RUMIALANTERN_DARK_STARS_L", "RUMIALANTERN_DARK_STARS_INV_L", "RUMIALANTERN_RICE_CIRCLE_L"]},
+		{"bar": 2, "name": "Night Sign \"Abyssal Veil\"", "hp": 540, "time": 46, "drift": 65, "every": 2.5, "veil": {"lanterns": 3, "ring": 21, "ringSpeed": 40, "balls": 6, "rise": 1.2}, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": []},
+		{"bar": 3, "name": "Dark Sign \"Trinity of the New Moon\"", "hp": 640, "time": 60, "drift": 40, "every": 8, "partners": [{"boss": "rumiadark", "x": -80, "y": 0, "spin": 0.5, "patterns": ["RUMIA_ROSE_2"]}, {"boss": "rumialantern", "x": 80, "y": 0, "spin": 0.5, "patterns": ["RUMIALANTERN_RICE_CIRCLE_H"]}], "drops": {"point": 5}, "patterns": ["RUMIA_WHEEL_CW_2", "RUMIA_ORB_RINGS_PURPLE_2"]}
+	]
+}

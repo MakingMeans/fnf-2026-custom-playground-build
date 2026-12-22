@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Hitbox de Tales of Danmaku, rasterizada con su propio codigo de canvas</title>
+<!--
+  Reproduce EXACTAMENTE lo que dibuja ToD (Nyux, MIT; src/entities/Player.ts, render() y renderHitbox()): las cuatro puas cian y el
+  circulo de radio 1, con sus mismos colores, trazo y shadowBlur. El navegador hace el suavizado y la sombra, igual que en ToD.
+  El campo de ToD es de 256x280 y el nuestro, de 320x352 (K = 1,25): se dibuja el mismo codigo con la escala de por medio
+  (ctx.scale(K) y shadowBlur * K, que el canvas no escala solo), para que salga ya a nuestro tamano, sin remuestrear.
+  Se usa con tools/danmaku_hitbox_canvas.py (servidor de usar y tirar que recibe los PNG).
+-->
+<body style="background:#101820;color:#ccc;font:14px sans-serif">
+<pre id="log">...</pre>
+<script>
+// Constantes de Player.ts, tal cual
+const L = 12, W = 1.2, HITBOX_RADIUS = 1;
+const CYAN = 'rgba(0, 247, 255, 1)';
+
+/** render(): las aspas. (x, y) es el centro; k, la escala del campo. */
+function drawBlades(ctx, x, y, k) {
+	ctx.save();
+	ctx.translate(x, y);
+	ctx.scale(k, k);
+	ctx.shadowColor = CYAN;
+	ctx.shadowBlur = 4 * k;            // el canvas no escala la sombra con la transformacion
+	ctx.fillStyle = CYAN;
+	for (let i = 0; i < 4; i++) {
+		ctx.rotate(Math.PI / 2);
+		ctx.beginPath();
+		ctx.moveTo(0, -L);
+		ctx.lineTo(-W, 0);
+		ctx.lineTo(W, 0);
+		ctx.closePath();
+		ctx.fill();
+	}
+	ctx.shadowBlur = 0;
+	ctx.restore();
+}
+
+/** renderHitbox(): el circulo. */
+function drawHitbox(ctx, x, y, k) {
+	ctx.save();
+	ctx.translate(x, y);
+	ctx.scale(k, k);
+	ctx.beginPath();
+	ctx.arc(0, 0, HITBOX_RADIUS, 0, Math.PI * 2);
+	ctx.shadowColor = CYAN;
+	ctx.shadowBlur = 6 * k;
+	ctx.fillStyle = 'rgb(0, 129, 180)';
+	ctx.fill();
+	ctx.strokeStyle = 'rgb(255, 255, 255)';
+	ctx.lineWidth = 3;
+	ctx.stroke();
+	ctx.restore();
+}
+
+function make(w, h, fn, k) {
+	const c = document.createElement('canvas');
+	c.width = w; c.height = h;
+	const ctx = c.getContext('2d');
+	fn(ctx, w / 2, h / 2, k);          // centro en una esquina de pixel (w y h pares)
+	return c;
+}
+
+async function save(name, canvas) {
+	const r = await fetch('/save?name=' + name, {method: 'POST', body: canvas.toDataURL('image/png')});
+	return name + ': ' + (await r.text());
+}
+
+(async () => {
+	const out = [];
+	// a nuestro tamano (K = 1,25) y, para comparar, tal como los ve ToD (K = 1) y a x2 / x3
+	for (const [tag, k] of [['k125', 1.25], ['k100', 1.0]]) {
+		out.push(await save('focus_ring_' + tag, make(48, 48, drawBlades, k)));
+		out.push(await save('hitbox_' + tag, make(32, 32, drawHitbox, k)));
+	}
+	document.getElementById('log').textContent = out.join('\n');
+	document.title = 'listo';
+})();
+</script>

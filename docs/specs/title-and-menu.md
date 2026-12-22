@@ -13,7 +13,7 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 |---|---|
 | `source/states/TitleState.hx` | Intro y portada |
 | `source/states/MainMenuState.hx` | Menú principal (`OPTIONS`: id, nombre, descripción y visiones de cada opción) |
-| `source/states/AchievementsMenuState.hx` | Logros: fila de iconos y ficha del elegido; `ResetAchievementSubstate` borra uno |
+| `source/states/AchievementsMenuState.hx` | Logros: cuadrícula de iconos y ficha del elegido; `ResetAchievementSubstate` borra uno |
 | `source/objects/HakureiStyle.hx`, `source/objects/HakureiBackground.hx` | El estilo de Hakurei II, común con el Freeplay: colores, letras (Airnt y Eurostile), logo, barras, brillo y el fondo con su shader (`shaders/hakurei-menu.frag`) |
 | `source/backend/MenuBeat.hx` | El compás de `freakyMenu`: en qué golpe va la música y el latido del anillo |
 | `source/objects/Visions.hx`, `source/shaders/VisionShader.hx` | Las visiones del menú y su ondulación |
@@ -75,20 +75,24 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 
 - Mismo fondo que el menú, con el velo al 55 % (cambia poco a poco al pasar de uno a otro).
 - Barra de arriba: «★ Achievements» y, a la derecha, «unlocked 5 / 7» con su barra. Abajo, las teclas.
-- Una fila de iconos de 144 px (caben 7; con más, se desplaza para tener el elegido en medio). El elegido, con borde y brillo rosas. Los que faltan, con
-  la interrogación de lo cerrado del Freeplay y «? ? ?».
+- Una cuadrícula de iconos de 100 px, **diez por fila**, con el nombre debajo (21/12/2026: antes era una fila que se salía de la pantalla). Se ven
+  dos filas; con más, la vista baja o sube lo justo para tener a la vista la del elegido, y a la derecha sale una barra con lo que queda. El elegido,
+  con borde y brillo rosas. Los que faltan, con la interrogación de lo cerrado del Freeplay y «? ? ?».
 - Debajo, la ficha del elegido: icono grande, nombre, descripción (también de los que faltan), estado, número y, si tiene contador, su progreso con barra.
-- Flechas (las cuatro), la rueda o el ratón cambian el elegido. Salen los no ocultos y los ocultos ya conseguidos, por orden.
+- Izquierda y derecha, uno a uno (de una fila pasa a la siguiente); arriba, abajo y la rueda, de fila en fila en la misma columna (desde la última,
+  a la primera; si la fila es corta, al último). El ratón elige el que tiene debajo. Salen los no ocultos y los ocultos ya conseguidos, por orden.
 - RESET pregunta y borra el elegido.
 - **La lista** (20/12/2026, `Achievements.init`, por grupos): canciones (Perfectionist ahora pide un **95 %**, What a Funkin' Disaster! **menos del 30 %**;
   fuera Toaster Gamer), exploración (Welcome to the Warp Zone, Click!, Open the Box, Something's Off...), cada mundo con su castillo, todo al 100 % y
   su danmaku sin que te den y sin bombas (`world1_castle`, `_complete`, `_nohit`, `_nobomb`: Let There Be Victory, Pure Harmony, Untouched Wings,
-  No Fireworks), y muertes (First Blue Balls, Getting Used to It con 10, Still Standing? con 50 y Six Seven con 67, con contador).
-- Cuándo: los de exploración y los de cada mundo, al entrar al mapa si la partida ya los cumple (`OverworldState.checkAchievements`; Open the Box,
+  No Fireworks; W2 y W3 desde el 21/12/2026: Over the Edge, Not a Stone Unturned, Light on the Rocks, Bare Hands y Forged in Blue, Iron to the Core, Blue Steel, No Sparks Flew), de star power
+  (`star_power_1`, `_8`, `_30`, `_50`, `_67`, `_70` y `_120`: A Star Is Born, Star Collector, Constellation, Halfway to the Sky, Six Seven Stars, Seventy Shining, Every Star in the Sky) y muertes (First Blue Balls, Getting Used to It con 10, Still Standing? con 50 y Six Seven con 67, con contador).
+- Cuándo: los de exploración, los de star power (`OverworldData.starPower()` ≥ el escalón, `Achievements.STAR_POWER_STEPS`) y los de cada mundo, al entrar al mapa si la partida ya los cumple (`OverworldState.checkAchievements`; Open the Box,
   también al empezar una canción del mapa con objetos en uso o al usar el Skip Ticket); los del danmaku, al ganarlo (`DanmakuState.win`, el
   `castle<N>` de cada mundo, sin bot); las muertes, en cada game over de una canción sin botplay (`PlayState.countDeath`; no las del danmaku).
 - **Dibujos** (`tools/build_achievements.py`): pixel art de 30x30 a x5, con marco y fondo tramado del color de su grupo y un dibujo del juego encima
-  (la versión 2, elegida el 20/12/2026). Las reglas para hacer los que falten, en `specs/achievement-art.md`.
+  (la versión 2, elegida el 20/12/2026). Desde el 21/12/2026, también los ocho de Psych. Las reglas para hacer los que falten, en
+  `specs/achievement-art.md`.
 
 ### Común
 
@@ -129,3 +133,5 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 | 18/12/2026 | La intro y la portada, también al estilo de Hakurei II, con los mismos textos y golpes; el logo viaja entre la portada y el menú. Fuera la noche de Touhou (`NightScene`, `NightText`, sus capas y P052) |
 | 18/12/2026 | Corregido tras su revisión: el título de la intro sale en dos segundos, la visión no se agranda al elegir y las letras repetidas ya no se juntan |
 | 19/12/2026 | Las tres visiones de EXTRAS, del danmaku nuevo (pantalla de elegir, oleadas y Daiyousei) |
+| 21/12/2026 | Logros en cuadrícula de diez por fila (dos a la vista, barra a la derecha; arriba y abajo cambian de fila) y los ocho de Psych redibujados a nuestro estilo |
+| 21/12/2026 | Logros de W2 y W3 y siete de star power (el de 120 no se alcanza con las 50 estrellas de hoy) |

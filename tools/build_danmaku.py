@@ -46,20 +46,66 @@ K = 1.25  # ToD juega en 256x280: posiciones y velocidades x1,25 (DanmakuState.K
 # nivel -> campo (fondo suyo, tono 0-360 y saturacion del mundo), fondo de la carta y color del marco
 LEVELS = {
     'castle1': dict(field=('stage3_bg', 112, .62), spell='stage2_daiyousei_spellcard', frame=(120, .5)),
+    # W2, el volcan con agua: el bosque de Rumia en rojo; W3, el subterraneo de cristal: el lago de Cirno en azul hielo (21/12/2026)
+    'castle2': dict(field=('stage1_forest', 8, .7), spell='stage1_spellcard', frame=(10, .55)),
+    'castle3': dict(field=('stage2_lake', 196, .55), spell='stage2_cirno_spellcard', frame=(200, .5)),
+    # los otros once (21/12/2026; se juegan con -danmaku hasta que se disene su mundo), con el color de cada mundo (worlds.md)
+    'castle4': dict(field=('stage1_forest', 0, .8), spell='stage1_spellcard', frame=(0, .6)),  # W4, infierno
+    'castle5': dict(field=('stage3_gate_bg', 215, .25), spell='stage3_meiling_spellcard', frame=(215, .25)),  # W5, fortaleza
+    'castle6': dict(field=('stage3_bg', 105, .6), spell='stage3_mystia_spellcard', frame=(105, .5)),  # W6, bosque
+    'castle7': dict(field=('stage1_forest', 150, .55), spell='stage1_spellcard', frame=(150, .45)),  # W7, bosque oscuro
+    'castle8': dict(field=('stage2_lake', 172, .6), spell='stage2_cirno_spellcard', frame=(172, .5)),  # W8, tropico
+    'castle9': dict(field=('stage2_lake', 210, .65), spell='stage2_cirno_spellcard', frame=(210, .55)),  # W9, cataratas
+    'castle10': dict(field=('stage3_bg', 70, .55), spell='stage3_mystia_spellcard', frame=(70, .5)),  # W10, pantano
+    'castle11': dict(field=('stage2_lake', 200, .2), spell='stage2_cirno_spellcard', frame=(200, .2)),  # W11, nieve
+    'castle12': dict(field=('stage1_forest', 265, .6), spell='stage1_spellcard', frame=(265, .5)),  # W12, estrellas
+    'castle13': dict(field=('stage3_gate_bg', 22, .8), spell='stage3_meiling_spellcard', frame=(22, .65)),  # W13, lava
+    'castle14': dict(field=('stage3_gate_bg', 310, .6), spell='stage3_meiling_spellcard', frame=(310, .5)),  # W14, el final
 }
 CHARACTERS = {'reimu': (19, ('default', 'blue', 'green')), 'marisa': (6, ('default', 'green', 'purple'))}
 # el retrato de la eleccion y los de los dialogos (los jefes no tienen trajes)
 FACES = {'reimu': ('neutral', 'smug', 'angry', 'smile'), 'marisa': ('tuff', 'playful', 'happy', 'neutral')}
-BOSSES = {'daiyousei': (7, 'daiyouseimoving')}
+# jefe -> (carpeta, dibujo quieto, ancho de cada fotograma, fotogramas, dibujo al moverse o None si es el mismo)
+BOSSES = {
+    'daiyousei': ('daiyousei', 'daiyousei_spritesheet', 32, 7, 'daiyouseimoving'),
+    'rumia': ('rumia', 'rumia', 32, 1, 'rumiamoving'),
+    'rumiadark': ('rumia', 'rumiadark', 32, 1, 'rumiadarkmoving'),
+    'cirno': ('cirno', 'cirno_spritesheet', 32, 5, None),
+    'rumialantern': ('rumia', 'rumialantern', 32, 1, None),
+    'mystia': ('mystia', 'mystia_spritesheet', 36, 4, None),
+    'meiling': ('meiling', 'meiling_spritesheet', 40, 4, None),
+}
+# los retratos de cada jefe: (carpeta, [caras]); el primero tambien va sin cara (<jefe>.png). Daiyousei solo tiene uno
+BOSS_FACES = {
+    'daiyousei': ('daiyousei', ['daiyousei']),
+    'rumia': ('rumia', ['rumia_neutral', 'rumia_angry', 'rumia_happy', 'rumia_smile', 'rumia_weak']),
+    'rumiadark': ('rumia', ['darkrumia']),
+    'cirno': ('cirno', ['cirno_confident', 'cirno_angry', 'cirno_neutral', 'cirno_smile']),
+    'rumialantern': ('rumia', ['rumia_neutral', 'rumia_angry', 'rumia_happy', 'rumia_smile', 'rumia_weak']),
+    'mystia': ('mystia', ['mystia_happy']),
+    'meiling': ('meiling', ['meiling_neutral', 'meiling_angry', 'meiling_sleep', 'meiling_smile', 'meiling_worried']),
+}
 # nombre -> (hoja, ancho de cada fotograma, fotogramas)
 ENEMIES = {
     'fairy_blue': ('fairies/bluefairy_spritesheet', 32, 5), 'fairy_red': ('fairies/redfairy_spritesheet', 32, 5),
     'fairy_green': ('fairies/greenfairy_spritesheet', 32, 5), 'bubblefairy': ('fairies/bubblefairy_spritesheet', 32, 5),
     'moth': ('bugs/moth_spritesheet', 32, 3), 'mandragora_hidden': ('mandragora/mandragora-hidden', 32, 1),
     'mandragora_screaming': ('mandragora/mandragora-screaming', 32, 1),
+    'icebutterfly': ('bugs/icebutterfly_spritesheet', 40, 5),
+    # 21/12/2026, para los castillos 4-14: Spirit.ts, MiniSpirit.ts, Nenuphar.ts, Spinning.ts y FairyCannon.ts
+    'spirit_white': ('spirits/spirit_spritesheet', 32, 7), 'spirit_red': ('spirits/redspirit_spritesheet', 32, 7),
+    'spirit_blue': ('spirits/bluespirit_spritesheet', 32, 7), 'spirit_purple': ('spirits/purplespirit_spritesheet', 32, 7),
+    'minispirit': ('spirits/minispirit_spritesheet', 16, 7), 'nenuphar': ('spirits/nenupharspirit_spritesheet', 24, 5),
+    'spinning_blue': ('spinning/spinningblue_spritesheet', 24, 4), 'spinning_red': ('spinning/spinningred_spritesheet', 24, 4),
+    'fairycannon': ('fairies/cannonfairy', 39, 1),
 }
+# con su aura de frio pintada alrededor (radio de ToD; drawFreezeAura.ts): IceButterfly.ts y GiantSnowflakeBullet.ts
+AURAS = {'icebutterfly': 64, 'giantsnowflake': 48}
 SOUNDS = {'player/seal': 'seal', 'player/masterspark': 'masterspark', 'player/bomblife': 'bomblife', 'enemies/mandragora': 'mandragora',
-          'ui/letter': 'letter'}
+          'ui/letter': 'letter',
+          # 21/12/2026, castillos 4-14: laseres, canon de Meiling, barrido de Mystia y pared de chi
+          'enemies/laser': 'laser', 'enemies/cannon': 'cannon', 'enemies/cannonball': 'cannonball', 'enemies/mystiasweep': 'mystiasweep',
+          'enemies/wall': 'wall'}
 
 frames = {}  # nombre -> imagen RGBA
 written = []
@@ -110,6 +156,11 @@ def number(v):
     return round(calc(ast.parse(v.strip(), mode='eval').body), 6)
 
 
+def numbers(p):
+    """Las cuentas con PI de un patron, tambien las de su transformacion (morphConfig)."""
+    return {k: numbers(v) if isinstance(v, dict) else number(v) for k, v in p.items() if k != 'difficulties'}
+
+
 def all_patterns():
     local = os.path.join(ART, 'patterns')
     if not os.path.isdir(local):
@@ -118,7 +169,12 @@ def all_patterns():
     for base, _, files in os.walk(local):
         for f in files:
             for name, p in json.load(open(os.path.join(base, f), encoding='utf-8')).items():
-                out[name] = {k: number(v) for k, v in p.items() if k != 'difficulties'}
+                out[name] = numbers(p)
+    # los propios (22/12/2026): tools/danmaku_custom_patterns.py
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import danmaku_custom_patterns
+    out.update(danmaku_custom_patterns.PATTERNS)
     return out
 
 
@@ -127,29 +183,96 @@ def build_patterns():
     known, used = all_patterns(), {}
     for level in LEVELS:
         data = json.load(open(os.path.join(DATA, level + '.json'), encoding='utf-8'))
-        for part in data['waves'] + data['phases']:
-            for name in part.get('patterns', []):
+        for part in data['waves'] + data['phases'] + data.get('midboss', {}).get('phases', []):
+            for name in part.get('patterns', []) + [n for mate in part.get('partners', []) for n in mate.get('patterns', [])]:
                 used[name] = known[name]
     path = os.path.join(DATA, 'patterns.json')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('{\n' + ',\n'.join('\t%s: %s' % (json.dumps(n), json.dumps(used[n])) for n in sorted(used)) + '\n}\n')
     written.append(path)
     bullets = set()
+    rainbow = ('red', 'purple', 'blue', 'cyan', 'green', 'yellow', 'orange')
     for p in used.values():
         for q in (p, p.get('morphConfig')):
             if q:
                 bullets.add((q.get('bullet', 'ball'), q.get('color', 'blue')))
+        # lo que sueltan los tipos de patron que crean sus propias balas (PatternEngine.ts)
+        t, c = p.get('type'), p.get('color', 'blue')
+        if p.get('bullet') == 'lasertrail':
+            bullets |= {('orb', c if c in ('blue', 'yellow', 'orange', 'purple', 'cyan') else 'purple'), ('traildot', '')}
+        if t in ('star-shed-orbit', 'sweep-shed-orbit'):
+            bullets |= {('orb', 'yellow'), ('star', 'yellow')}
+        elif t == 'orbiting-spiral':
+            bullets |= {('arrowhead', c), ('arrowhead', p.get('finalColor', 'blue'))}
+        elif t == 'lullaby-laser':
+            bullets.add(('feather', ''))
+        elif t == 'cannonball':
+            bullets |= {('cannonball', ''), ('rice', 'orange'), ('ovallaser', ''), ('cannonfire', '')}
+        elif t == 'rice-thread-spray':
+            bullets |= {('rice', x) for x in p.get('threadColors', rainbow)}
+        elif t == 'edge-swarm':
+            bullets |= {('ball', x) for x in p.get('threadColors', rainbow)}
+        elif t == 'qi-wall':
+            bullets.add(('chi', ''))
+    # el velo de Rumia (Abyssal Veil): faroles, su anillo de arroz y bolas, y las bolas que suben
+    for level in LEVELS:
+        data = json.load(open(os.path.join(DATA, level + '.json'), encoding='utf-8'))
+        for ph in data['phases'] + data.get('midboss', {}).get('phases', []):
+            if 'veil' in ph:
+                bullets |= {('lantern', ''), ('rice', 'yellow'), ('ball', 'yellow'), ('ball', 'purple')}
     return bullets
 
 
 # ------------------------------------------------------------------------------------------------- atlas
+def aura(img, radius):
+    """El dibujo en medio de su aura de frio: un circulo celeste casi transparente con el borde algo mas marcado (x K: es distancia)."""
+    r = int(round(radius * K))
+    size = max(2 * r + 4, img.width, img.height)
+    out, d = canvas(size, size)
+    c = size // 2
+    d.ellipse((c - r, c - r, c + r, c + r), fill=(80, 180, 255, 20), outline=(120, 220, 255, 64))
+    out.alpha_composite(img, (c - img.width // 2, c - img.height // 2))
+    return out
+
+
 def build_bullets(bullets):
     for kind, color in sorted(bullets):
         if kind.startswith('sunflower'):
             frames['sunflower'] = sprite('bullets/hostile/sunflower')
+        elif kind == 'star':
+            frames['star_yellow'] = sprite('bullets/hostile/staryellow')
+        elif kind == 'shadow':
+            frames['shadow'] = sprite('bullets/hostile/shadowbullet')
+        elif kind.startswith('icecube'):
+            frames['icecube'] = sprite('bullets/hostile/icecube')
+        elif kind == 'giantsnowflake':
+            frames['giantsnowflake'] = aura(sprite('bullets/hostile/giantsnowflake'), AURAS['giantsnowflake'])
         elif kind.startswith('bubble'):
             for size in ('big', 'medium', 'small'):
                 frames['bubble_' + size] = sprite('bullets/hostile/bubble' + size)
+        elif kind in ('feather', 'purpleflower', 'rock', 'cannonball'):
+            frames[kind] = sprite('bullets/hostile/' + kind)
+        elif kind == 'musicnote':  # 4 fotogramas de 25, uno cada 0,22 s
+            for i, img in enumerate(strip('bullets/hostile/musicnote_spritesheet', 25, 4)):
+                frames['musicnote_%d' % i] = img
+        elif kind == 'lantern':  # 38 fotogramas de 30x49 a 0,08 s: se queda uno de cada dos (a 0,16 s)
+            for i, img in enumerate(strip('bullets/hostile/lantern_spritesheet', 30, 38)[::2]):
+                frames['lantern_%d' % i] = img
+        elif kind == 'chi':
+            for i in range(1, 7):
+                frames['chi_%d' % i] = sprite('bullets/hostile/chi%d' % i)
+        elif kind == 'ovallaser':
+            frames['ovallaser'] = sprite('bullets/hostile/laserorange')
+        elif kind == 'cannonfire':  # CannonballBullet.ts: 8 fotogramas de 80 al estallar (como effects/destruction, aparte)
+            save(sprite('effects/cannonfire'), 'effects', 'cannonfire.png')
+        elif kind == 'traildot':  # LaserTrailBullet.ts: la estela son circulos de 18 px de un color; blanco, se tine en el juego
+            img, d = canvas(19, 19)
+            d.ellipse((0, 0, 18, 18), fill=(255, 255, 255, 255))
+            frames['traildot'] = img
+        elif kind in ('invisible', 'lasertrail'):  # la estela lleva el orbe de su color (build_patterns)
+            pass
+        elif kind == 'burstshadow':
+            frames['shadow'] = sprite('bullets/hostile/shadowbullet')
         else:
             frames['%s_%s' % (kind, color)] = sprite('bullets/hostile/' + kind + color)
 
@@ -177,50 +300,36 @@ def build_characters():
 def build_enemies():
     for name, (rel, w, count) in ENEMIES.items():
         for i, img in enumerate(strip('entities/enemies/' + rel, w, count)):
-            frames['%s_%d' % (name, i)] = img
-    for name, (count, moving) in BOSSES.items():
-        for i, img in enumerate(strip('entities/enemies/bosses/%s/%s_spritesheet' % (name, name), 32, count)):
+            frames['%s_%d' % (name, i)] = aura(img, AURAS[name]) if name in AURAS else img
+    for name, (folder, idle, w, count, moving) in BOSSES.items():
+        still = strip('entities/enemies/bosses/%s/%s' % (folder, idle), w, count)
+        for i, img in enumerate(still):
             frames['boss_%s_%d' % (name, i)] = img
-        frames['bossmove_%s_0' % name] = sprite('entities/enemies/bosses/%s/%s' % (name, moving))
+        if moving:
+            frames['bossmove_%s_0' % name] = sprite('entities/enemies/bosses/%s/%s' % (folder, moving))
+        else:
+            for i, img in enumerate(still):
+                frames['bossmove_%s_%d' % (name, i)] = img
 
 
 TOD_CYAN = (0, 247, 255)
-SUPER = 8  # supermuestreo para imitar el suavizado del canvas de ToD
+SUPER = 8  # supermuestreo (solo para las zonas de choque de las pruebas; el dibujo del punto y las aspas sale del canvas, mas abajo)
+CANVAS_DIR = os.path.join(ART, 'hitbox_canvas')
 
 
-def glow_compose(cover, fill_rgb, glow_rgb, blur):
-    """Forma (cobertura 0-1) con su color encima de su sombra de canvas (shadowBlur = blur, sigma = blur / 2)."""
-    g = Image.fromarray((cover * 255).astype(np.uint8), 'L').filter(ImageFilter.GaussianBlur(blur / 2))
-    glow = np.asarray(g).astype(float) / 255
-    out_a = cover + glow * (1 - cover)
-    rgb = np.zeros(cover.shape + (3,))
-    for i in range(3):
-        rgb[..., i] = np.where(out_a > 0, (fill_rgb[i] * cover + glow_rgb[i] * glow * (1 - cover)) / np.maximum(out_a, 1e-6), 0)
-    return Image.fromarray(np.dstack([rgb, out_a * 255]).round().clip(0, 255).astype(np.uint8), 'RGBA')
-
-
-def coverage(size, inside):
-    """Cobertura 0-1 de una forma centrada en la esquina (size/2, size/2), con formulas: queda simetrica al pixel."""
-    n = size * SUPER
-    k = (np.arange(n) + 0.5) / SUPER - size / 2
-    dx, dy = np.meshgrid(k, k)
-    return inside(dx, dy).astype(float).reshape(size, SUPER, size, SUPER).mean(axis=(1, 3))
-
-
-def blades(dx, dy):
-    """4 aspas de 12 px (base de 2,4) en cruz alrededor del punto (Player.ts)."""
-    out = np.zeros(dx.shape, bool)
-    for along, across in ((dx, dy), (-dx, dy), (dy, dx), (-dy, dx)):
-        out |= (along >= 0) & (along <= 12) & (np.abs(across) <= 1.2 * (1 - along / 12))
-    return out
+def hitbox_canvas(name):
+    """Las aspas y el punto de FOCUS tal como los pinta ToD (Player.ts, render y renderHitbox), rasterizados con **su mismo codigo de canvas**
+    en el navegador: tools/danmaku_hitbox_canvas.html. Estan a K = 1,25 (ctx.scale y shadowBlur por K), asi salen ya a nuestro tamano
+    (campo de 320x352 frente a su 256x280) sin remuestrear: nada de borron ni de pixeles desiguales. Centro en una esquina de pixel."""
+    return Image.open(os.path.join(CANVAS_DIR, name + '_k125.png')).convert('RGBA')
 
 
 def build_bits():
     for name in ('power', 'powermini', 'point', 'pointmini', 'bomb', 'life'):
         frames['item_' + name] = sprite('entities/items/' + name)
-    # el punto de impacto (radio 1 con trazo de 3: un punto blanco de 2,5) y las aspas de FOCUS, con el centro en una esquina de pixel
-    frames['hitbox'] = glow_compose(coverage(20, lambda dx, dy: dx * dx + dy * dy <= 2.5 * 2.5), (255, 255, 255), TOD_CYAN, 6)
-    frames['focus_ring'] = glow_compose(coverage(32, blades), TOD_CYAN, TOD_CYAN, 4)
+    # el punto de impacto y las aspas de FOCUS, los dibujos de canvas de ToD (22/12/2026: antes, una imitacion con PIL)
+    frames['hitbox'] = hitbox_canvas('hitbox')
+    frames['focus_ring'] = hitbox_canvas('focus_ring')
     frames['warning'] = sprite('effects/warning')  # por donde va a subir un enemigo desde abajo
     img, d = canvas(5, 5)  # chispa
     d.ellipse((0, 0, 4, 4), fill=(255, 255, 255, 200))
@@ -362,8 +471,13 @@ def build_portraits():
         for outfit in CHARACTERS[who][1]:
             for face in faces:
                 save(portrait(who, outfit, face), 'portraits', '%s_%s_%s.png' % (who, outfit, face))
-    for boss in BOSSES:
-        save(sprite('portraits/%s/%s' % (boss, boss)), 'portraits', boss + '.png')
+    for boss, (folder, faces) in BOSS_FACES.items():
+        for i, face in enumerate(faces):
+            img = sprite('portraits/%s/%s' % (folder, face))
+            if i == 0:
+                save(img, 'portraits', boss + '.png')
+            if '_' in face:
+                save(img, 'portraits', boss + '_' + face.split('_')[-1] + '.png')
 
 
 def build_sounds():

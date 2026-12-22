@@ -130,20 +130,45 @@ def icon_art(card):
     pal = {'#': K, 'W': W, 'l': light, 'c': mid, 'd': dark}
     # las cartas reformadas (20/12/2026, maqueta 02 aprobada): el dado de la amarilla y la nota mala con cruz de la roja; la azul, la
     # de la lamina 02, y la cafe, la A de la 02b (elegidas el 20/12/2026); la naranja, el corazon partido en zigzag (C de la 02c)
-    # sombreado como la cafe (02d). La verde sigue con su dibujo de antes hasta que elija el ojo en el triangulo (02d)
+    # sombreado como la cafe (02d)
+    # 21/12/2026: visto bueno a la 02e, todas sombreadas como la cafe (la verde, el ojo en el triangulo: la B de la 02d)
+    shade = dict(pal, p=tuple((a + b) // 2 for a, b in zip(W, light)), k=(46, 46, 58), H=(210, 210, 226), G=(150, 150, 168), g=(98, 98, 116))
+    if card == 'yellow':  # dado: el azar de las vidas que se cuentan
+        return art(['.ddddddddddd.', 'dWWWWWWWWWWld', 'dW##WWWW##Wld', 'dW##WWWW##Wld', 'dWWWWWWWWWWld', 'dWWWW##WWWWld', 'dWWWW##WWWWld',
+                    'dWWWWWWWWWWld', 'dW##WWWW##Wld', 'dW##WWWW##Wld', 'dllllllllllld', 'dcccccccccccd', '.ddddddddddd.'], shade)
+    if card == 'blue':  # escudo con corazon: el drenaje no entra
+        return art(['ddddddddddd', 'dWllllllccd', 'dllWWlWWccd', 'dlWWWWWWpcd', 'dlWWWWWWpcd', 'dllWWWWpccd', '.dllWWpccd.', '.dlllpcccd.',
+                    '..dllcccd..', '...dlccd...', '....dcd....', '.....d.....'], shade)
+    if card == 'green':  # el ojo en el triangulo: se gana mas vida
+        return art(['......d......', '.....dWd.....', '.....dld.....', '....dllcd....', '....dllcd....', '...dlWWWcd...', '...dWcdcWd...',
+                    '..dWWd#dWWd..', '..dlWcdcWcd..', '.dllWWWWWccd.', '.dlllllccccd.', 'ddddddddddddd'], shade)
+    if card == 'red':  # nota mala con una cruz: las notas malas no hacen nada
+        img = new(15, 15)
+        img.alpha_composite(art(['.....k.....', '....kHk....', '...kHGgk...', '..kHGGGgk..', '.kHGGGGGgk.', 'kkkHGGGgkkk', '..kHGGGgk..', '..kHGGGgk..',
+                                 '..kHGGGgk..', '..kgggggk..', '..kkkkkkk..'], shade), (0, 0))
+        img.alpha_composite(outline(pad(art(['.ddddddd.', 'dllllllcd', 'dlWllcWcd', 'dllWlWccd', 'dlllWcccd', 'dllWcWccd', 'dlWcccWcd', 'dcccccccd',
+                                             '.ddddddd.'], shade))), (5, 5))
+        return img
+    if card == 'purple':  # flecha con candado: las flechas no se mueven
+        img = new(17, 16)
+        img.alpha_composite(art(['......d......', '.....dWd.....', '....dWlcd....', '...dWllccd...', '..dWlllcccd..', '.dWllllccccd.', 'ddddWllccdddd',
+                                 '...dWllccd...', '...dlllccd...', '...dlllccd...', '...dcccccd...', '...ddddddd...'], shade))
+        img.alpha_composite(outline(pad(art(['..ooooo..', '.oo...oo.', '.o.....o.', 'ooooooooo', 'oWyyyyyYo', 'oyyy#yyYo', 'oyyy#YYYo', 'oYYYYYYYo',
+                                             'ooooooooo'], {'o': (168, 104, 16), 'y': (255, 224, 96), 'Y': (232, 168, 32), '#': K, 'W': W}))), (6, 5))
+        return img
     if card == 'orange':  # corazon partido: los fallos quitan la mitad
         return art(['..ddd...kkk..', '.dlccd.kGggk.', 'dlWWd#kkgHHgk', 'dcWccdd#kgggk', 'dcccd#kkGgggk', '.dcccdd#kggk.', '..dcd#kkGgk..',
                     '...dcd#kgk...', '....dd#kk....', '.....d#k.....', '......#......'],
                    dict(pal, g=(72, 72, 86), G=(120, 120, 138), k=(40, 40, 50), H=(170, 170, 186)))
-    if card == 'blue':  # escudo con corazon: el drenaje no entra
+    if card == 'blue-old2':  # escudo con corazon, plano (hasta el 21/12/2026)
         return art(['ddddddddddd', 'dcccccccccd', 'dccWWcWWccd', 'dcWWWWWWWcd', 'dcWWWWWWWcd', 'dccWWWWWccd', 'dcccWWWcccd',
                     '.dcccWcccd.', '..dcccccd..', '...dcccd...', '....ddd....'], pal)
     if card == 'brown':  # la tecla ESPACIO: se pulsa sola
         return art(['.ddddddddddd.', 'dWlllllllllcd', 'dll#lllll#lcd', 'dll#######lcd', 'dlllllllllccd', 'dcccccccccccd', '.ddddddddddd.'], pal)
-    if card == 'yellow':  # dado: el azar de las vidas que se cuentan
+    if card == 'yellow-old2':  # dado plano (hasta el 21/12/2026)
         return art(['.llllllllll.', 'lWWWWWWWWWWl', 'lW##WWWW##Wl', 'lW##WWWW##Wl', 'lWWWWWWWWWWl', 'lWWWW##WWWWl', 'lWWWW##WWWWl',
                     'lWWWWWWWWWWl', 'lW##WWWW##Wl', 'lW##WWWW##Wl', 'lWWWWWWWWWWl', '.cccccccccc.', '..dddddddd..'], pal)
-    if card == 'red':  # nota mala con una cruz: las notas malas no hacen nada
+    if card == 'red-old2':  # nota mala con una cruz, plana (hasta el 21/12/2026)
         bad = {'#': K, 'W': W, 'r': (232, 32, 40)}
         img = new(15, 15)
         img.alpha_composite(art(['.....g.....', '....gGg....', '...gGGGg...', '..gGGGGGg..', '.gGGGGGGGg.', 'gggGGGGGggg', '...gGGGg...', '...gGGGg...',
@@ -167,7 +192,7 @@ def icon_art(card):
             '.WW#######WW.',
             '..WWWWWWWWW..',
             '....WWWWW....'], pal)
-    if card == 'green':  # corazon con un mas: se gana mas vida
+    if card == 'green-old2':  # corazon con un mas (hasta el 21/12/2026)
         return art([
             '..lll...ccc..',
             '.llccc.ccccc.',
@@ -231,7 +256,7 @@ def icon_art(card):
             '..lccd.dcccd.',
             '.lcd.....dcd.',
             '.dd.......dd.'], pal)
-    if card == 'purple':  # flecha con candado: las flechas no se mueven
+    if card == 'purple-old2':  # flecha con candado, plana (hasta el 21/12/2026)
         img = new(17, 16)
         img.alpha_composite(art([
             '......W......',

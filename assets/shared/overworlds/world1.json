@@ -117,7 +117,12 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "fc"
+				}
+			]
 		},
 		{
 			"id": "palacio",
@@ -225,6 +230,10 @@
 			"missions": [
 				{
 					"type": "remix"
+				},
+				{
+					"type": "accuracy",
+					"value": 95
 				}
 			]
 		},
@@ -283,8 +292,16 @@
 			"danmaku": "castle1",
 			"missions": [
 				{
+					"type": "danmaku"
+				},
+				{
 					"type": "dodge",
 					"value": 5
+				},
+				{
+					"type": "dodge",
+					"id": "0",
+					"value": 0
 				}
 			],
 			"note": "PIPIPI CRIES"
@@ -313,7 +330,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "hearts",
+					"value": 0.5
+				}
+			]
 		},
 		{
 			"id": "w1-8",
@@ -401,7 +424,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "sloppy",
+					"value": 10
+				}
+			]
 		},
 		{
 			"id": "castillo-islote",
@@ -432,7 +461,10 @@
 			"missions": [
 				{
 					"type": "misses",
-					"value": 30
+					"value": 15
+				},
+				{
+					"type": "fc"
 				}
 			]
 		},

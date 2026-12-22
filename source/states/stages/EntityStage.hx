@@ -4,6 +4,7 @@ package states.stages;
 import hxvlc.flixel.FlxVideoSprite;
 #end
 import backend.StageData;
+import states.stages.objects.StrumFog;
 import substates.GameOverSubstate;
 
 /**
@@ -19,8 +20,12 @@ import substates.GameOverSubstate;
  *   no se sabe: aquí tapa toda la pantalla, quieto con la cámara.
  * - 'entity-city': AGOTI y Aldryx de fondo, cada uno a su ritmo (onBeatHit del Lua: AGOTI cada pulso, empezando en el
  *   fotograma 15 en los impares; Aldryx en los pares).
+ * - Promenade y Godrays (W2, 21/12/2026, mecanica de "cubrir"): una niebla oscura (objects/StrumFog) tapa a ratos las flechas del
+ *   jugador y las notas que llegan. Sale en ciclos de 12 s desde el segundo 20 (0,8 s de entrada, unos 3,5 s al maximo y 1 s de
+ *   salida); con la carta o el bloque verde no sale (`distractionsHidden`). Las otras dos canciones de Entity no la llevan.
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
+@:access(states.PlayState)
 class EntityStage extends BaseStage
 {
 	var layers:Map<String, FlxSprite>;
@@ -28,6 +33,10 @@ class EntityStage extends BaseStage
 	var rockDy:Float;
 	var beatAgoti:FlxSprite;
 	var beatAldryx:FlxSprite;
+	var fog:StrumFog;
+	/** Cada cuanto vuelve la niebla y desde cuando (segundos de cancion). */
+	static inline final FOG_PERIOD:Float = 12;
+	static inline final FOG_START:Float = 20;
 	#if VIDEOS_ALLOWED
 	var video:FlxVideoSprite;
 	#end
@@ -46,6 +55,25 @@ class EntityStage extends BaseStage
 		rock = layers.get('agotirock');
 		beatAgoti = layers.get('agoti');
 		beatAldryx = layers.get('aldryx');
+	}
+
+	override function createPost()
+	{
+		var song:String = Paths.formatToSongPath(PlayState.SONG.song);
+		if (song != 'promenade' && song != 'godrays') return;
+		fog = new StrumFog(PlayState.instance);
+		PlayState.instance.add(fog); // al final: por encima de las flechas y las notas
+	}
+
+	/** 0 a 1: la niebla de ahora mismo. Entra en 0,8 s, aguanta, y se va en 1 s. */
+	function fogAt(seconds:Float):Float
+	{
+		if (seconds < FOG_START) return 0;
+		var u:Float = (seconds - FOG_START) % FOG_PERIOD;
+		if (u < 0.8) return u / 0.8;
+		if (u < 4.3) return 1;
+		if (u < 5.3) return 1 - (u - 4.3);
+		return 0;
 	}
 
 	function addLayer(l:Dynamic)
@@ -98,6 +126,7 @@ class EntityStage extends BaseStage
 
 	override function updatePost(elapsed:Float)
 	{
+		if (fog != null) fog.follow(elapsed, PlayState.instance.startedCountdown ? fogAt(Conductor.songPosition / 1000) : 0);
 		if (rock != null)
 			rock.y = -350 + Math.sin((Conductor.songPosition / 2000) * (Conductor.bpm / 60) * 1.5) * 22.5 + rockDy;
 	}
@@ -137,6 +166,7 @@ class EntityStage extends BaseStage
 
 	override function destroy()
 	{
+		fog = null;
 		#if VIDEOS_ALLOWED
 		video = null;
 		#end

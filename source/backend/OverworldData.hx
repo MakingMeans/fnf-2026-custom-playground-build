@@ -6,10 +6,34 @@ import states.editors.content.PsychJsonPrinter;
 typedef OverworldMission =
 {
 	// 'remix' (superarlo) | 'accuracy' (mas de `value` %) | 'misses' (menos de `value` fallos) | 'key' (encontrar `key`) |
-	// 'dodge' (que le den `value` ataques del rival o menos, PlayState.attackHits; sin `value`, ninguno)
+	// 'dodge' (que le den `value` ataques del rival o menos, PlayState.attackHits; sin `value`, ninguno) |
+	// 'space' (fallar `value` notas de ESPACIO o menos, PlayState.spaceMisses; sin `value`, ninguna. VS VAMP, 21/12/2026)
+	// 'fc' (combo completo: ningun fallo) | 'hearts' (acabar con `value` corazones o menos, PlayState.heartsLeft; Ursed: 0,5 = medio) |
+	// 'sloppy' (bad + shit + fallos: `value` o menos) | 'nogear' (sin objetos ni cartas en uso) | 'health' (acabar con mas de `value` % de vida) |
+	// 'karma' (que el karma cubra `value` % de la vida que queda en algun momento, PlayState.karmaPeak; Cat Patella) |
+	// 'nohit' (ni un fallo ni un golpe del alma; Cat Patella)
 	var type:String;
 	@:optional var value:Float;
 	@:optional var key:String;
+	/** Para tener dos misiones del mismo tipo en un nodo (21/12/2026): su clave de progreso es `#star-tipo#id`. Sin id, `#star-tipo` como siempre. */
+	@:optional var id:String;
+}
+
+/**
+ * Lo que se sabe de la partida acabada, para las misiones nuevas (21/12/2026). PlayState lo rellena al superar un nivel del mapa
+ * (`PlayState.songStats`); lo que una cancion no tiene va a -1.
+ */
+typedef SongStats =
+{
+	var misses:Int;
+	var accuracy:Float;      // 0-1
+	var hits:Int;            // ataques del rival que han dado (-1: la cancion no tiene)
+	var space:Int;           // notas de ESPACIO falladas (-1: no tiene)
+	var sloppy:Int;          // bad + shit + fallos
+	var health:Float;        // vida al acabar, 0-1 (la barra va de 0 a 2)
+	var hearts:Float;        // corazones que quedan (-1: la cancion no los tiene)
+	var gearUsed:Bool;       // habia algun objeto o carta en uso
+	var karma:Float;         // el mayor cociente karma / vida que quedaba en la cancion, 0-1 (-1: la cancion no tiene karma)
 }
 
 /**
@@ -632,7 +656,10 @@ class OverworldData
 		if (isCompleted(world, id + KEYED)) setCompleted(world, id + KEYED, false);
 		if (isCompleted(world, id + SKIPPED)) setCompleted(world, id + SKIPPED, false);
 		if (isCompleted(world, id + STARS_OPEN)) setCompleted(world, id + STARS_OPEN, false);
-		for (type in MISSION_TYPES) if (isCompleted(world, id + STAR + type)) setCompleted(world, id + STAR + type, false);
+		// todas las estrellas del nodo, con y sin id de mision (las claves "id#star-tipo" y "id#star-tipo#n")
+		var progress:Map<String, Bool> = getProgress();
+		for (key in [for (k in progress.keys()) k])
+			if (key.startsWith('$world::$id$STAR')) progress.remove(key);
 	}
 
 	/**
@@ -682,7 +709,19 @@ class OverworldData
 	// ------------------------------------------------------------------ estrellas (19/12/2026, peticion del usuario)
 	/** Sufijo de la clave de progreso de cada estrella que no es la primera ("mundo::nodo#star-remix"). */
 	public static inline final STAR:String = '#star-';
-	public static final MISSION_TYPES:Array<String> = ['remix', 'accuracy', 'misses', 'key', 'dodge'];
+	public static final MISSION_TYPES:Array<String> = ['remix', 'accuracy', 'misses', 'key', 'dodge', 'space', 'fc', 'hearts', 'sloppy', 'nogear', 'health', 'karma', 'nohit', 'danmaku'];
+
+	/** Si una mision lleva id (dos del mismo tipo en un nodo). */
+	public static inline function hasId(star:OverworldMission):Bool
+		return star.id != null && Std.string(star.id).length > 0;
+
+	/** El nombre de una mision para guardarla y buscarla: su tipo, y con id, "tipo#id". */
+	public static function starName(star:OverworldMission):String
+		return star.type + (hasId(star) ? '#' + Std.string(star.id) : '');
+
+	/** La clave de progreso de una estrella dentro de su mundo: el nodo (la primera) o "nodo#star-tipo" / "nodo#star-tipo#id". */
+	public static function starKey(node:OverworldNodeFile, star:OverworldMission):String
+		return star.type == 'normal' ? node.id : node.id + STAR + starName(star);
 	/** La primera estrella de todos los niveles: superar su cancion normal (es `isCompleted`). */
 	static final NORMAL_STAR:OverworldMission = {type: 'normal'};
 
@@ -695,7 +734,55 @@ class OverworldData
 		if (node == null || node.type != 'level') return [];
 		if (switchCard(node) != null) return [NORMAL_STAR];
 		if (node.song == null || node.song.length < 1) return [];
-		return node.missions == null ? [NORMAL_STAR] : [NORMAL_STAR].concat(node.missions);
+		if (node.missions == null) return [NORMAL_STAR];
+		// «Beat the danmaku» (22/12/2026) va en la primera fila, encima de la cancion. Es solo el orden en que se ven: los
+		// caminos y todo lo que depende de «superar el nivel» miran la clave del nodo (`isCompleted(world, node.id)`), no esta lista.
+		var danmaku:Array<OverworldMission> = node.missions.filter(m -> m.type == 'danmaku');
+		return danmaku.concat([NORMAL_STAR]).concat(node.missions.filter(m -> m.type != 'danmaku'));
+	}
+
+	/** La mision «Beat the danmaku» del nodo (solo la de un castillo con `danmaku`), o null. */
+	public static function danmakuStar(node:OverworldNodeFile):OverworldMission
+	{
+		if (node == null || node.type != 'level' || node.danmaku == null || node.danmaku.length < 1 || node.missions == null) return null;
+		return Lambda.find(node.missions, m -> m.type == 'danmaku');
+	}
+
+	/**
+	 * Vencer el danmaku de un castillo desde el mapa (`DanmakuState.win`, `fromMap`): apunta su estrella y devuelve su nombre
+	 * (`starName`) si es nueva, o null (no tiene esa mision o ya la tenia). Desde EXTRAS no se llama.
+	 */
+	public static function takeDanmakuStar(world:String, node:OverworldNodeFile):String
+	{
+		var star:OverworldMission = danmakuStar(node);
+		if (star == null || hasStar(world, node, star)) return null;
+		setCompleted(world, starKey(node, star), true, false);
+		FlxG.save.flush();
+		return starName(star);
+	}
+
+	/**
+	 * Migracion de una sola vez (22/12/2026): una partida que ya ganó el danmaku de un castillo desde el mapa (`danmakuDone`)
+	 * recibe la estrella de «Beat the danmaku» de ese castillo. La marca `danmakuStarsMigrated` evita repetir el recorrido de
+	 * los mundos. Devuelve cuántas estrellas dio. Se llama al abrir la partida (Main).
+	 */
+	public static function migrateDanmakuStars():Int
+	{
+		var data:Dynamic = FlxG.save.data;
+		if (data == null || Reflect.field(data, 'danmakuStarsMigrated') == true) return 0;
+		var given:Int = 0;
+		var done:Dynamic = Reflect.field(data, 'danmakuDone');
+		if (Std.isOfType(done, Array) && (cast done : Array<String>).length > 0)
+			for (world in listWorlds())
+			{
+				var file:OverworldFile = loadCached(world);
+				if (file == null) continue;
+				for (node in file.nodes)
+					if (danmakuStar(node) != null && DanmakuData.isDone(node.danmaku) && takeDanmakuStar(world, node) != null) given++;
+			}
+		Reflect.setField(data, 'danmakuStarsMigrated', true);
+		FlxG.save.flush();
+		return given;
 	}
 
 	/**
@@ -707,7 +794,16 @@ class OverworldData
 		'accuracy' => 'precision',
 		'misses' => 'fallos',
 		'key' => 'llave',
-		'dodge' => 'esquivar'
+		'dodge' => 'esquivar',
+		'space' => 'espacio',
+		'fc' => 'combo',
+		'hearts' => 'corazones',
+		'sloppy' => 'sucias',
+		'nogear' => 'sinobjetos',
+		'health' => 'vida',
+		'karma' => 'karma',
+		'nohit' => 'sinhits',
+		'danmaku' => 'danmaku'
 	];
 
 	/** Las estrellas de un nodo en una linea, para el editor: "remix vanilla-milk, precision 80, fallos 30, objeto sunky_cereal". */
@@ -716,11 +812,12 @@ class OverworldData
 		var parts:Array<String> = [];
 		if (node.missions != null)
 			for (star in node.missions)
-				parts.push(STAR_WORDS.get(star.type) + switch (star.type)
+				parts.push(STAR_WORDS.get(star.type) + (hasId(star) ? '#' + star.id : '') + switch (star.type)
 				{
 					case 'remix': ' ' + (node.remix != null ? node.remix : '');
 					case 'key': ' ' + (star.key != null ? star.key : '');
-					case 'dodge': dodgeLimit(star) > 0 ? ' ' + dodgeLimit(star) : '';
+					case 'dodge' | 'space': dodgeLimit(star) > 0 ? ' ' + dodgeLimit(star) : '';
+					case 'fc' | 'nogear' | 'nohit' | 'danmaku': '';
 					default: ' ' + star.value;
 				});
 		if (node.item != null && node.item.length > 0) parts.push('objeto ' + node.item);
@@ -739,22 +836,34 @@ class OverworldData
 			var part:String = raw.trim();
 			if (part.length < 1) continue;
 			var space:Int = part.indexOf(' ');
-			var word:String = space < 0 ? part : part.substr(0, space);
+			var first:String = space < 0 ? part : part.substr(0, space);
 			var value:String = space < 0 ? '' : part.substr(space + 1).trim();
+			// "precision#2 85": la palabra puede llevar el id de la mision (dos del mismo tipo en un nodo)
+			var hash:Int = first.indexOf('#');
+			var word:String = hash < 0 ? first : first.substr(0, hash);
+			var id:String = hash < 0 ? '' : first.substr(hash + 1);
 			var type:String = Lambda.find(MISSION_TYPES, t -> STAR_WORDS.get(t) == word);
+			var make:Dynamic->OverworldMission = function(fields:Dynamic):OverworldMission
+			{
+				if (id.length > 0) Reflect.setField(fields, 'id', id);
+				return fields;
+			};
+			var same:OverworldMission->Bool = m -> m.type == type && (m.id == null ? '' : m.id) == id;
 			if (word == 'objeto' && value.length > 0) node.item = value;
 			else if (word == 'nota' && value.length > 0) node.note = states.CodesState.normalize(value);
-			else if (type == 'dodge' && !Lambda.exists(missions, m -> m.type == type) && (value.length < 1 || !Math.isNaN(Std.parseFloat(value))))
-				missions.push(value.length < 1 ? {type: type} : {type: type, value: Std.parseFloat(value)});
-			else if (type == null || value.length < 1 || Lambda.exists(missions, m -> m.type == type)) wrong.push(part);
+			else if ((type == 'dodge' || type == 'space') && !Lambda.exists(missions, same) && (value.length < 1 || !Math.isNaN(Std.parseFloat(value))))
+				missions.push(make(value.length < 1 ? {type: type} : {type: type, value: Std.parseFloat(value)}));
+			else if ((type == 'fc' || type == 'nogear' || type == 'nohit' || type == 'danmaku') && !Lambda.exists(missions, same) && value.length < 1)
+				missions.push(make({type: type}));
+			else if (type == null || value.length < 1 || Lambda.exists(missions, same)) wrong.push(part);
 			else if (type == 'remix')
 			{
 				node.remix = value;
-				missions.push({type: type});
+				missions.push(make({type: type}));
 			}
-			else if (type == 'key') missions.push({type: type, key: value});
+			else if (type == 'key') missions.push(make({type: type, key: value}));
 			else if (Math.isNaN(Std.parseFloat(value))) wrong.push(part);
-			else missions.push({type: type, value: Std.parseFloat(value)});
+			else missions.push(make({type: type, value: Std.parseFloat(value)}));
 		}
 		if (missions.length > 0) node.missions = missions;
 		return wrong;
@@ -811,7 +920,7 @@ class OverworldData
 		FlxG.save.flush();
 	}
 
-	/** Los golpes que permite la estrella 'dodge' (0 si no dice). */
+	/** Los golpes que permite la estrella 'dodge' (0 si no dice); tambien los fallos de ESPACIO de la 'space'. */
 	public static function dodgeLimit(star:OverworldMission):Int
 	{
 		var value:Dynamic = Reflect.field(star, 'value');
@@ -819,7 +928,7 @@ class OverworldData
 	}
 
 	public static function hasStar(world:String, node:OverworldNodeFile, star:OverworldMission):Bool
-		return isCompleted(world, star.type == 'normal' ? node.id : node.id + STAR + star.type);
+		return isCompleted(world, starKey(node, star));
 
 	public static function allStars(world:String, node:OverworldNodeFile):Bool
 	{
@@ -840,10 +949,13 @@ class OverworldData
 
 	/**
 	 * Las estrellas que se sacan al superar un nivel, sin contar las que ya se tenian: se apuntan y se devuelven (los `type`).
-	 * `remix`: se ha jugado esa version, que solo cuenta para su estrella; las demas misiones son de la normal. `hits`: los
-	 * ataques que le han dado (-1 si la cancion no tiene).
+	 * `remix`: se ha jugado esa version. La normal y el remix dan cada una su estrella; las misiones (precision, fallos, llave, golpes,
+	 * ESPACIO) valen jugando cualquiera de las dos (21/12/2026, el usuario; antes solo la normal). `hits`: los
+	 * ataques que le han dado (-1 si la cancion no tiene). `space`: las notas de ESPACIO falladas (-1 si no tiene).
+	 * `stats` (21/12/2026): el resto de la partida, para fc, hearts, sloppy, nogear y health (sin ello, esas no se sacan). Devuelve
+	 * el nombre de cada estrella nueva (`starName`: el tipo, o "tipo#id").
 	 */
-	public static function takeStars(world:String, node:OverworldNodeFile, remix:Bool, misses:Int, accuracy:Float, hits:Int = -1):Array<String>
+	public static function takeStars(world:String, node:OverworldNodeFile, remix:Bool, misses:Int, accuracy:Float, hits:Int = -1, space:Int = -1, ?stats:SongStats):Array<String>
 	{
 		var taken:Array<String> = [];
 		for (star in stars(node))
@@ -853,15 +965,24 @@ class OverworldData
 			{
 				case 'normal': !remix;
 				case 'remix': remix;
-				case 'accuracy': !remix && accuracy * 100 > star.value;
-				case 'misses': !remix && misses >= 0 && misses < star.value;
-				case 'key': !remix && hasKey(star.key); // PlayState las da justo antes
-				case 'dodge': !remix && hits >= 0 && hits <= dodgeLimit(star);
+				case 'accuracy': accuracy * 100 > star.value;
+				case 'misses': misses >= 0 && misses < star.value;
+				case 'key': hasKey(star.key); // PlayState las da justo antes
+				case 'dodge': hits >= 0 && hits <= dodgeLimit(star);
+				case 'space': space >= 0 && space <= dodgeLimit(star);
+				case 'fc': misses == 0; // combo completo: ni un fallo (los bad y shit no lo rompen, como en FNF)
+				case 'hearts': stats != null && stats.hearts >= 0 && stats.hearts <= star.value + 0.001;
+				case 'sloppy': stats != null && stats.sloppy >= 0 && stats.sloppy <= star.value;
+				case 'nogear': stats != null && !stats.gearUsed && misses >= 0;
+				case 'health': stats != null && stats.health * 100 > star.value;
+				case 'karma': stats != null && stats.karma >= 0 && stats.karma * 100 + 0.001 >= star.value;
+				case 'nohit': misses == 0 && hits <= 0; // ni un fallo ni un golpe del alma (hits -1: la cancion no tiene)
+				case 'danmaku': false; // se gana en el minijuego (`takeDanmakuStar`, desde el mapa), no con la cancion
 				default: false;
 			};
 			if (!done) continue;
-			setCompleted(world, star.type == 'normal' ? node.id : node.id + STAR + star.type, true, false);
-			taken.push(star.type);
+			setCompleted(world, starKey(node, star), true, false);
+			taken.push(starName(star));
 		}
 		if (taken.length > 0) FlxG.save.flush();
 		return taken;
@@ -1320,11 +1441,13 @@ class OverworldData
 			progress.remove('$world::$oldId$SECRET');
 			progress.set('$world::$newId$SECRET', true);
 		}
-		for (type in MISSION_TYPES)
+		// todas las estrellas del nodo, con o sin id de mision ("#star-tipo" y "#star-tipo#id")
+		for (key in [for (k in progress.keys()) k])
 		{
-			if (!progress.exists('$world::$oldId$STAR$type')) continue;
-			progress.remove('$world::$oldId$STAR$type');
-			progress.set('$world::$newId$STAR$type', true);
+			var prefix:String = '$world::$oldId$STAR';
+			if (!key.startsWith(prefix)) continue;
+			progress.remove(key);
+			progress.set('$world::$newId$STAR' + key.substr(prefix.length), true);
 		}
 		FlxG.save.data.overworldProgress = progress;
 		FlxG.save.flush();
@@ -2223,7 +2346,7 @@ class OverworldData
 				}
 			}
 
-			// estrellas: solo las tiene un nivel con cancion; cada tipo, una vez (su clave de progreso es el tipo)
+			// estrellas: solo las tiene un nivel con cancion; cada tipo, una vez (su clave de progreso es el tipo, o tipo#id)
 			if (node.missions != null && node.missions.length > 0)
 			{
 				if (stars(node).length < 1) warn(node.id, '"${node.id}": solo un nivel con cancion tiene estrellas, asi que sus misiones no hacen nada.');
@@ -2231,14 +2354,23 @@ class OverworldData
 				for (star in node.missions)
 				{
 					if (!MISSION_TYPES.contains(star.type)) warn(node.id, '"${node.id}": mision "${star.type}" desconocida (${MISSION_TYPES.join(', ')}).');
-					else if (types.contains(star.type)) warn(node.id, '"${node.id}": tiene dos misiones "${star.type}" y solo cuenta una.');
-					types.push(star.type);
+					else if (types.contains(starName(star)))
+						warn(node.id, '"${node.id}": tiene dos misiones "${starName(star)}" y solo cuenta una (ponles un id distinto: "id").');
+					types.push(starName(star));
 					if (star.type == 'remix' && (node.remix == null || node.remix.length < 1)) warn(node.id, '"${node.id}": pide superar el remix, pero no tiene remix.');
 					if (star.type == 'key' && (star.key == null || star.key.length < 1)) warn(node.id, '"${node.id}": pide una llave sin decir cual.');
+					if (star.type == 'danmaku' && (node.danmaku == null || node.danmaku.length < 1 || !DanmakuData.exists(node.danmaku)))
+						warn(node.id, '"${node.id}": pide vencer el danmaku, pero no tiene un nivel danmaku que exista (campo "danmaku").');
 					if (star.type == 'accuracy' && (star.value == null || star.value < 0 || star.value >= 100))
 						warn(node.id, '"${node.id}": la precision tiene que ser de 0 a 99 (hay que pasar de ella).');
 					if (star.type == 'misses' && (star.value == null || star.value < 1))
 						warn(node.id, '"${node.id}": pide menos de ${star.value} fallos, que no se puede.');
+					if ((star.type == 'hearts' || star.type == 'sloppy') && (star.value == null || star.value < 0))
+						warn(node.id, '"${node.id}": la mision "${star.type}" necesita un numero (0 o mas).');
+					if (star.type == 'karma' && (star.value == null || star.value < 1 || star.value > 100))
+						warn(node.id, '"${node.id}": el karma tiene que ser de 1 a 100 (% de la vida que queda).');
+					if (star.type == 'health' && (star.value == null || star.value < 0 || star.value >= 100))
+						warn(node.id, '"${node.id}": la vida tiene que ser de 0 a 99 (hay que pasar de ella).');
 				}
 			}
 			if (node.item != null && node.item.length > 0)

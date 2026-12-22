@@ -222,7 +222,9 @@ class NoteSplash extends FlxSprite
 		if (config.allowRGB)
 		{
 			Note.initializeGlobalRGBShader(noteData % Note.colArray.length);
-			if (inEditor || (note == null || note.noteSplashData.useRGBShader) && (PlayState.SONG == null || !PlayState.SONG.disableNoteRGB))
+			// `splashRGB` del chart: las notas no usan el shader RGB, pero las chispas si (Glitcher, 21/12/2026)
+			var forceRGB:Bool = PlayState.SONG != null && PlayState.SONG.splashRGB == true;
+			if (inEditor || forceRGB || (note == null || note.noteSplashData.useRGBShader) && (PlayState.SONG == null || !PlayState.SONG.disableNoteRGB))
 			{
 				tempShader = new RGBPalette();
 				// If Note RGB is enabled:

@@ -94,6 +94,8 @@ class Main extends Sprite
 		if (isTestRun()) backend.TestSave.isolate(); // las pruebas no tocan la partida
 		// una partida de antes del 13/12/2026 lleva los numeros viejos de los mundos
 		if (!isTestRun() && backend.OverworldData.updateNumbering(FlxG.save.data)) FlxG.save.flush();
+		// los castillos con el danmaku ya ganado reciben su estrella «Beat the danmaku» (una vez; en las pruebas, sobre la copia en memoria)
+		backend.OverworldData.migrateDanmakuStars();
 		Highscore.load();
 
 		#if HSCRIPT_ALLOWED
@@ -348,6 +350,7 @@ class Main extends Sprite
 			var player:Array<String> = after('-dm-player') != null ? after('-dm-player').split(':') : [];
 			#if debug
 			states.DanmakuState.godMode = launchArgs.contains('-dm-god');
+			states.DanmakuState.debugFocus = launchArgs.contains('-dm-focus');
 			states.DanmakuState.bot = launchArgs.contains('-dm-bot');
 			if (after('-dm-attack') != null) states.DanmakuState.startAttackIndex = Std.parseInt(after('-dm-attack'));
 			if (after('-dm-from') != null) states.DanmakuState.startAt = Std.parseFloat(after('-dm-from'));
@@ -361,9 +364,25 @@ class Main extends Sprite
 				states.DanmakuState.debugMenu = launchArgs[menuIndex + 1];
 				states.DanmakuState.debugMenuAt = Std.parseFloat(launchArgs[menuIndex + 2]);
 			}
+			// -dm-lock <s> / -dm-count <s>: alargan el bloqueo de entrada de los menus y la cuenta atras al reanudar (para capturarlos); -dm-pad: leyendas de mando
+			if (after('-dm-lock') != null) states.DanmakuState.debugLock = Std.parseFloat(after('-dm-lock'));
+			if (after('-dm-count') != null) states.DanmakuState.debugCount = Std.parseFloat(after('-dm-count'));
+			// bloque 2 (22/12/2026): -dm-lives <n> (vidas de reserva al empezar), -dm-die <s> (pierde una vida a ese segundo), -dm-help-seen (da por vistas las ayudas de la primera vez)
+			if (after('-dm-lives') != null) states.DanmakuState.debugLives = Std.parseInt(after('-dm-lives'));
+			if (after('-dm-die') != null) states.DanmakuState.debugDie = Std.parseFloat(after('-dm-die'));
+			states.DanmakuState.debugHelpSeen = launchArgs.contains('-dm-help-seen');
+			if (after('-dm-skip') != null) states.DanmakuState.debugSkip = Std.parseFloat(after('-dm-skip')); // salta el dialogo de la jefa a esos segundos de empezar
+			backend.DanmakuKeys.forcePad = launchArgs.contains('-dm-pad');
+			if (after('-dm-dim') != null) states.DanmakuState.debugDim = Std.parseFloat(after('-dm-dim')); // «Danmaku Background Dim» solo en esta ejecucion
 			states.ExtrasState.showAll = launchArgs.contains('-extras-all');
+			states.ExtrasState.demoRecords = launchArgs.contains('-extras-records');
+			states.ExtrasState.testAllCastles = launchArgs.contains('-extras-14'); // la lista de los 14 castillos (los 4 a 14 aun no estan en el mapa), para probar el desplazamiento
 			#end
 			states.DanmakuState.noSave = level != null; // las pruebas directas no tocan la partida
+			#if debug
+			// -dm-save: con -mute (la partida ya es una copia en memoria) se apunta todo, para probar el recorrido del castillo entero con -dm-map
+			if (launchArgs.contains('-dm-save') && isTestRun()) states.DanmakuState.noSave = false;
+			#end
 			// -dm-map <mundo> <nodo>: como si se entrara desde ese castillo (al ganar, su cancion; sin apuntar nada)
 			var mapIndex:Int = launchArgs.indexOf('-dm-map');
 			if (mapIndex > -1 && mapIndex + 2 < launchArgs.length)
@@ -377,7 +396,10 @@ class Main extends Sprite
 			{
 				initDirectLaunch();
 				FlxG.autoPause = false;
-				#if debug menuPresses(); #end
+				#if debug
+				menuPresses();
+				if (backend.DanmakuKeys.forcePad && Controls.instance != null) Controls.instance.controllerMode = true; // -dm-pad: tambien la pieza de «Hold ... to skip» dice el boton
+				#end
 				if (forget) backend.DanmakuData.resetSave();
 				if (level != null && launchArgs.contains('-dm-select')) return new states.DanmakuSelectState(level, mapIndex > -1);
 				if (level != null) return new states.DanmakuState(level, mapIndex > -1, player[0], player.length > 1 ? player[1] : (player.length > 0 ? 'default' : null));

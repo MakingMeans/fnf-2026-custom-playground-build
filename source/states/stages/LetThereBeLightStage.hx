@@ -298,6 +298,7 @@ class LetThereBeLightStage extends BaseStage
 		logo.visible = true;
 		FlxTween.tween(logo, {alpha: 0}, 8, {startDelay: 1, onComplete: function(_) logo.visible = false});
 
+		stopMissFlicker();
 		play.triggerEvent('Change Character', 'bf', 'hit-single-megaman-2', Conductor.songPosition);
 		play.triggerEvent('Change Character', 'dad', 'hit-single-dustman-2', Conductor.songPosition);
 		dad.screenCenter(X);
@@ -354,12 +355,25 @@ class LetThereBeLightStage extends BaseStage
 			missFlicker = null;
 		}
 		bf.visible = true;
-		bf.setColorTransform(1, 1, 1, 1, 100, 100, 100, 0);
+		// setColorTransform tambien pone el alpha: se le pasa el que tenga. Con 1, un fallo justo antes de la fase 2 volvia a
+		// enseñar al Mega Man de la fase 1 (Change Character lo deja con alpha 0,00001) para el resto de la cancion (21/12/2026)
+		bf.setColorTransform(1, 1, 1, bf.alpha, 100, 100, 100, 0);
 		missFlicker = FlxFlicker.flicker(bf, 1, 0.05, true, true, function(_)
 		{
-			bf.setColorTransform(1, 1, 1, 1, 0, 0, 0, 0);
+			bf.setColorTransform(1, 1, 1, bf.alpha, 0, 0, 0, 0);
 			missFlicker = null;
 		});
+	}
+
+	/** Quita el parpadeo blanco de un fallo (antes de cambiar de Mega Man). */
+	function stopMissFlicker()
+	{
+		if (missFlicker != null)
+		{
+			missFlicker.stop();
+			missFlicker = null;
+		}
+		if (boyfriend != null) boyfriend.setColorTransform(1, 1, 1, boyfriend.alpha, 0, 0, 0, 0);
 	}
 
 	// ------------------------------------------------------------------ cada fotograma

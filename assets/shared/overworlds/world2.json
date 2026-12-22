@@ -44,9 +44,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Vamp",
+			"song": "vamp",
+			"week": "fp_vamp",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -70,9 +70,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Your Reality",
+			"song": "your-reality",
+			"week": "fp_ddto",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -85,20 +85,27 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "accuracy",
+					"value": 85
+				}
+			],
+			"note": "ALREADY TAKEN"
 		},
 		{
 			"id": "w2-3",
 			"x": 208,
 			"y": 200,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_house",
+			"anim": "idle",
 			"animDone": "",
-			"fps": 6,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"fps": 0,
+			"name": "Promenade",
+			"song": "promenade",
+			"week": "fp_entity",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -122,9 +129,9 @@
 			"anim": "idle",
 			"animDone": "dead",
 			"fps": 0,
-			"name": "Falls Castle",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Paracetamol",
+			"song": "paracetamol",
+			"week": "fp_bikini_horrors",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -138,7 +145,14 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 25
+				}
+			],
+			"item": "paracetamol"
 		},
 		{
 			"id": "tuberia",
@@ -173,9 +187,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 5",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Violent",
+			"song": "violent",
+			"week": "fp_vamp",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -188,7 +202,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "space",
+					"value": 3
+				}
+			]
 		},
 		{
 			"id": "w2-5",
@@ -199,23 +219,33 @@
 			"anim": "mid_red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Vivacious",
+			"song": "vivacious",
+			"week": "fp_vamp",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
 			"unlocks": [
-				"w2-6",
-				"palacio"
+				"w2-6"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"palacio"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "space"
+				},
+				{
+					"type": "accuracy",
+					"value": 90
+				}
+			]
 		},
 		{
 			"id": "palacio",
@@ -250,9 +280,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Godrays",
+			"song": "godrays",
+			"week": "fp_entity",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -265,7 +295,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 1
+				}
+			]
 		},
 		{
 			"id": "castillo-final",
@@ -276,9 +312,9 @@
 			"anim": "r2",
 			"animDone": "dead_r2",
 			"fps": 0,
-			"name": "Cliff Castle",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Flintstone",
+			"song": "flintstone",
+			"week": "fp_bikini_horrors",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -291,7 +327,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"danmaku": "castle2",
+			"missions": [
+				{
+					"type": "danmaku"
+				},
+				{
+					"type": "misses",
+					"value": 30
+				}
+			]
 		},
 		{
 			"id": "tuberia-verde",

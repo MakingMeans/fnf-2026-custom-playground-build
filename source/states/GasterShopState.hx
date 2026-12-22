@@ -424,21 +424,34 @@ class GasterShopState extends MusicBeatState
 	{
 		lastBuy = row;
 		var bagItem:Bool = Items.info(item.id) != null;
-		if (OverworldData.getXP() < item.price || (bagItem && !Items.hasRoom()))
+		if (OverworldData.getXP() < item.price)
 		{
 			FlxG.sound.play(Paths.sound('overworld/wrong'));
-			speak(OverworldData.getXP() < item.price ? 'poor' : 'full', openMenu);
+			speak('poor', openMenu);
+			return;
+		}
+		if (bagItem && !Items.hasRoom())
+		{
+			// bolsa llena (21/12/2026): Gaster se niega y ofrece vender (o volver)
+			FlxG.sound.play(Paths.sound('overworld/wrong'));
+			askFull(item);
 			return;
 		}
 		askBuy(item);
 	}
 
-	/** Ya pagado: al inventario, a la partida (lo que se compra una vez) o, el fragmento de estrella, al star power. */
-	function pay(item:GasterItem)
+	/** Ya pagado: al inventario, a la partida (lo que se compra una vez) o, el fragmento de estrella, al star power. `qty` unidades. */
+	function pay(item:GasterItem, qty:Int = 1)
 	{
-		OverworldData.addXP(-item.price);
-		if (item.id == Items.STAR_SHARD) OverworldData.addStarShard();
-		else if (Items.info(item.id) != null) Items.give(item.id);
+		OverworldData.addXP(-item.price * qty);
+		if (item.id == Items.STAR_SHARD)
+		{
+			for (i in 0...qty) OverworldData.addStarShard();
+		}
+		else if (Items.info(item.id) != null)
+		{
+			for (i in 0...qty) Items.give(item.id);
+		}
 		else
 		{
 			Cards.giveItem(item.id);
@@ -450,13 +463,34 @@ class GasterShopState extends MusicBeatState
 	}
 
 	// ------------------------------------------------------------------ la pregunta antes de comprar (20/12/2026)
+	/** Cuantos se pueden comprar de una vez, como mucho (21/12/2026). */
+	static inline final MAX_QTY:Int = 8;
 	/** Lo que se va a comprar mientras Gaster pregunta; null si no pregunta. */
 	var confirmItem:GasterItem = null;
 	var confirmYes:Bool = false;
+	/** Que se esta preguntando: 0, YES o NO a comprar; 1, cuantos; 2, la bolsa llena (SELL o BACK). */
+	var confirmMode:Int = 0;
+	var confirmQty:Int = 1;
+	var confirmMax:Int = 1;
 	var answers:Array<FlxText> = [];
 	var confirmHeart:FlxSprite;
+	var qtyParts:Array<FlxText> = [];
 
-	function askBuy(item:GasterItem)
+	/**
+	 * Cuantos caben: lo que se puede repetir (los objetos de la bolsa y la Star Shard) tiene un tope de MAX_QTY, lo que da la EXP y, los de la
+	 * bolsa, los huecos libres. Lo que se compra una vez es siempre 1.
+	 */
+	function maxQuantity(item:GasterItem):Int
+	{
+		var bagItem:Bool = Items.info(item.id) != null;
+		if (!bagItem && item.id != Items.STAR_SHARD) return 1;
+		var most:Int = Std.int(Math.min(MAX_QTY, Std.int(OverworldData.getXP() / Math.max(1, item.price))));
+		if (bagItem) most = Std.int(Math.min(most, Items.freeSlots()));
+		return Std.int(Math.max(1, most));
+	}
+
+	/** La caja grande con el dibujo de lo elegido a la derecha, que usan las tres preguntas. */
+	function openPrompt(item:GasterItem)
 	{
 		closeMenu();
 		confirmItem = item;
@@ -467,9 +501,13 @@ class GasterShopState extends MusicBeatState
 		previewParts = [border, fill];
 		for (spr in previewParts) add(spr);
 		showPicture(item.id);
-		for (i => word in ['YES', 'NO'])
+	}
+
+	function addAnswers(first:String, second:String)
+	{
+		for (i => word in [first, second])
 		{
-			var answer:FlxText = menuText(i == 0 ? 640 : 900, LIST_Y + LIST_H - 62, 200, word, LEFT);
+			var answer:FlxText = menuText(i == 0 ? 640 : 900, LIST_Y + LIST_H - 62, 250, word, LEFT);
 			answer.visible = false;
 			answers.push(answer);
 		}
@@ -477,14 +515,68 @@ class GasterShopState extends MusicBeatState
 		confirmHeart.scrollFactor.set(1, 1);
 		confirmHeart.visible = false;
 		add(confirmHeart);
-		lines = [{text: '* THE ${item.name}.\n* FOR ${item.price} EXP.\n* ARE YOU SURE?', face: 'talk'}];
+	}
+
+	function say2(line:GasterLine)
+	{
+		lines = [line];
 		lineIndex = -1;
 		onLinesEnd = openMenu;
 		nextLine();
 	}
 
+	/** Comprar: primero cuantos (si caben varios) y luego YES o NO. */
+	function askBuy(item:GasterItem, qty:Int = 0)
+	{
+		confirmMax = maxQuantity(item);
+		if (qty < 1 && confirmMax > 1)
+		{
+			askQuantity(item);
+			return;
+		}
+		qty = Std.int(Math.max(1, qty));
+		openPrompt(item);
+		confirmMode = 0;
+		confirmQty = qty;
+		addAnswers('YES', 'NO');
+		say2({text: qty > 1 ? '* $qty x THE ${item.name}.\n* FOR ${item.price * qty} EXP.\n* ARE YOU SURE?' : '* THE ${item.name}.\n* FOR ${item.price} EXP.\n* ARE YOU SURE?', face: 'talk'});
+	}
+
+	/** "< N >": se cambia con las cuatro flechas. */
+	function askQuantity(item:GasterItem)
+	{
+		openPrompt(item);
+		confirmMode = 1;
+		confirmQty = 1;
+		addAnswers('', '');
+		for (answer in answers) answer.visible = false;
+		qtyParts = [menuText(560, LIST_Y + LIST_H - 62, 250, '', LEFT)];
+		var side:FlxText = new FlxText(800, LIST_Y + LIST_H - 74, 400, '', 24);
+		side.setFormat(Paths.font('8bit-jve.ttf'), 24, UndertaleUI.GRAY, LEFT);
+		UndertaleUI.spaceLetters(side, 2);
+		add(side);
+		qtyParts.push(side);
+		for (part in qtyParts) part.visible = false;
+		say2({text: '* THE ${item.name}.\n* ${item.price} EXP EACH.\n* HOW MANY?', face: 'talk'});
+	}
+
+	/** La bolsa llena: Gaster dice que no y deja elegir entre vender o volver. */
+	function askFull(item:GasterItem)
+	{
+		openPrompt(item);
+		confirmMode = 2;
+		addAnswers('SELL', 'BACK');
+		var full:GasterLine = itemLine('full');
+		say2(full != null ? full : {text: 'YOUR POCKETS ARE\nFULL, KID.\nSELL OR DROP SOMETHING.', face: 'focus'});
+	}
+
 	function updateConfirm()
 	{
+		if (confirmMode == 1)
+		{
+			updateQuantity();
+			return;
+		}
 		for (answer in answers) answer.visible = true;
 		confirmHeart.visible = true;
 		if (controls.justPressed('ow_left') || controls.justPressed('ow_right'))
@@ -497,12 +589,49 @@ class GasterShopState extends MusicBeatState
 		confirmHeart.setPosition(at.x - confirmHeart.width - 12, at.y + (at.height - confirmHeart.height) / 2);
 
 		var item:GasterItem = confirmItem;
+		var qty:Int = confirmQty;
+		var mode:Int = confirmMode;
 		if (controls.justPressed('ow_accept') && confirmYes)
 		{
 			closeConfirm();
-			pay(item);
+			if (mode == 2) // SELL
+			{
+				lastBuy = row;
+				row = 0;
+				openSell();
+			}
+			else pay(item, qty);
 		}
 		else if (controls.justPressed('ow_back') || controls.justPressed('ow_accept'))
+		{
+			closeConfirm();
+			FlxG.sound.play(Paths.sound('overworld/back'));
+			openMenu();
+		}
+	}
+
+	function updateQuantity()
+	{
+		var item:GasterItem = confirmItem;
+		var by:Int = (controls.justPressed('ow_right') || controls.justPressed('ow_up') ? 1 : 0) - (controls.justPressed('ow_left') || controls.justPressed('ow_down') ? 1 : 0);
+		if (by != 0)
+		{
+			confirmQty = Std.int(FlxMath.bound(confirmQty + by, 1, confirmMax));
+			FlxG.sound.play(Paths.sound('cards/move'), 0.7);
+		}
+		for (part in qtyParts) part.visible = true;
+		qtyParts[0].text = '< $confirmQty >';
+		qtyParts[0].color = UndertaleUI.YELLOW;
+		var bagItem:Bool = Items.info(item.id) != null;
+		qtyParts[1].text = (bagItem ? 'FREE SPACE: ${Items.freeSlots()}\n' : '') + 'TOTAL: ${item.price * confirmQty} EXP';
+
+		if (controls.justPressed('ow_accept'))
+		{
+			var qty:Int = confirmQty;
+			closeConfirm();
+			askBuy(item, qty);
+		}
+		else if (controls.justPressed('ow_back'))
 		{
 			closeConfirm();
 			FlxG.sound.play(Paths.sound('overworld/back'));
@@ -515,6 +644,7 @@ class GasterShopState extends MusicBeatState
 		confirmItem = null;
 		var parts:Array<FlxSprite> = [confirmHeart, preview].concat(previewParts);
 		for (answer in answers) parts.push(answer);
+		for (part in qtyParts) parts.push(part);
 		for (spr in parts)
 		{
 			if (spr == null) continue;
@@ -522,6 +652,7 @@ class GasterShopState extends MusicBeatState
 			spr.destroy();
 		}
 		answers = [];
+		qtyParts = [];
 		previewParts = [];
 		confirmHeart = preview = null;
 		placeBox(BOX_Y, BOX_H);

@@ -27,6 +27,8 @@ import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
  *    camGame y camHUD, shaders/fmn-grayscale.frag) y "Middle Focus" [pasos, ease, tipo, strumline 1, strumline 2]
  *    (camara al punto medio de las dos).
  *
+ * `fmn.json` -> `noHeal` (Mortal Dash, 21/12/2026): la barra empieza llena y las notas no curan; solo se puede perder.
+ *
  * Ojo: nada de campos con valor inicial (create() se llama desde el constructor de BaseStage).
  */
 @:access(states.PlayState)
@@ -102,6 +104,14 @@ class FunkyMurderStage extends CodenameStage
 		play.showRating = false;
 		play.showComboNum = false;
 		play.showCombo = false;
+		// Mortal Dash (21/12/2026, W3): sin curacion y con la vida llena. Las notas no curan (ni las largas) y los fallos de una cancion
+		// donde no se puede curar quitan la mitad con la carta naranja. Los objetos que curan (cereal, bayas, Paracetamol...) si valen.
+		if (config.noHeal == true)
+		{
+			play.healthGain = 0;
+			play.noHealing = true;
+			play.health = 2;
+		}
 		// angle="" del hueco en el XML del escenario (BF-Drone en el de Uzi)
 		boyfriend.angle = CodenameStage.num(config.bfAngle);
 		dad.angle = CodenameStage.num(config.dadAngle);

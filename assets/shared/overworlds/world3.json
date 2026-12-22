@@ -40,13 +40,13 @@
 			"x": 8,
 			"y": 128,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Glitcher (Monika Mix)",
+			"song": "glitcher-(monika-mix)",
+			"week": "fp_ddto",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -59,7 +59,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"remix": "glitcher-2026-ver",
+			"missions": [
+				{
+					"type": "remix"
+				}
+			]
 		},
 		{
 			"id": "w3-2",
@@ -70,9 +76,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Weathergirl",
+			"song": "weathergirl",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -85,7 +91,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "accuracy",
+					"value": 90
+				}
+			]
 		},
 		{
 			"id": "tuberia",
@@ -120,9 +132,9 @@
 			"anim": "mid_red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Cat Patella",
+			"song": "cat-patella",
+			"week": "fp_gorefield",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -137,7 +149,20 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 10
+				},
+				{
+					"type": "karma",
+					"value": 70
+				},
+				{
+					"type": "nohit"
+				}
+			]
 		},
 		{
 			"id": "rio",
@@ -168,13 +193,13 @@
 			"x": 200,
 			"y": 96,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_red",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Mortal Dash",
+			"song": "mortal-dash",
+			"week": "fp_funky_murder_night",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -188,7 +213,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "health",
+					"value": 50
+				},
+				{
+					"type": "accuracy",
+					"value": 85
+				}
+			]
 		},
 		{
 			"id": "tienda",
@@ -223,9 +258,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 5",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Machine Love",
+			"song": "machine-love",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -238,20 +273,27 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "accuracy",
+					"value": 92
+				}
+			],
+			"note": "NOT A ROBOT"
 		},
 		{
 			"id": "w3-6",
 			"x": 152,
 			"y": 16,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Space Girl",
+			"song": "space-girl",
+			"week": "fp_funky_murder_night",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -264,7 +306,16 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 5
+				},
+				{
+					"type": "nogear"
+				}
+			]
 		},
 		{
 			"id": "w3-7",
@@ -275,9 +326,9 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 0,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Butcher Vanity",
+			"song": "butcher-vanity",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -290,7 +341,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "fc"
+				}
+			],
+			"item": "butcher_knife"
 		},
 		{
 			"id": "w3-8",
@@ -301,9 +358,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Birdbrain",
+			"song": "birdbrain",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -316,7 +373,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 8
+				}
+			]
 		},
 		{
 			"id": "castillo-final",
@@ -327,9 +390,9 @@
 			"anim": "r3",
 			"animDone": "dead_r3",
 			"fps": 0,
-			"name": "Crystal Castle",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Avulsion",
+			"song": "avulsion",
+			"week": "fp_dustin",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -343,7 +406,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"danmaku": "castle3",
+			"missions": [
+				{
+					"type": "danmaku"
+				},
+				{
+					"type": "misses",
+					"value": 10
+				}
+			]
 		},
 		{
 			"id": "tuberia-verde",

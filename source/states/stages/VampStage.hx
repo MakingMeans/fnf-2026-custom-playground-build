@@ -22,6 +22,8 @@ import substates.GameOverSubstate;
  *  - notekinds/vampHeyNote: la nota hace a Vamp decir "hey".
  *  - modules/VampGameoverVoicelines.hxc: en el game over Vamp dice una frase y no se puede reintentar hasta que acaba.
  *  - modules/VampDeathAnims.hxc: muerte "combust" en Violent y Vivacious (personaje de game over propio en el chart).
+ * Nuestro (21/12/2026, lo pidio el usuario: «que las canciones de VS VAMP tengan health drain»): cada nota de Vamp chupa
+ * vida (DRAIN_PER_NOTE), sin bajar de DRAIN_FLOOR: el drenaje solo no mata. El mod no lo tenia.
  */
 @:access(states.PlayState)
 class VampStage extends VSliceStage
@@ -203,6 +205,7 @@ class VampStage extends VSliceStage
 	function initSpace()
 	{
 		spaceReady = true;
+		play.spaceMisses = 0; // estrella 'space' del mapa
 		Paths.sound('vamp/bloodNote');
 		// el receptor en medio de las flechas del jugador, que se separan 52 px a cada lado
 		var strums = play.playerStrums.members;
@@ -304,10 +307,11 @@ class VampStage extends VSliceStage
 
 	function strumAnim(name:String)
 	{
+		// como MiddleNote.hxc del mod (V-Slice): updateHitbox en cada fotograma, anclado arriba a la izquierda donde esta la flecha
+		// quieta; el desplazamiento de cada animacion (frameX/frameY de strum.xml: confirm 37,30; press -3,-2) lo pone el propio
+		// atlas. Con centerOffsets (antes) se re-centraba el lienzo de 224 px y el confirm salia ~27 px a la izquierda (21/12/2026)
 		spaceStrum.animation.play(name, true);
-		var y:Float = spaceStrum.y;
-		spaceStrum.centerOffsets();
-		spaceStrum.y = y;
+		spaceStrum.updateHitbox();
 	}
 
 	override function update(elapsed:Float)
@@ -325,7 +329,7 @@ class VampStage extends VSliceStage
 		var speed:Float = 0.45 * play.songSpeed * (ClientPrefs.data.downScroll ? -1 : 1);
 		// -spacemiss (pruebas): el bot no toca las notas de espacio y cuenta lo pulsado con -press
 		var bot:Bool = play.cpuControlled && !spaceMissTest;
-		var pressed:Bool = !bot && play.startedCountdown && Controls.instance.justPressed('dodge');
+		var pressed:Bool = !bot && play.startedCountdown && Controls.instance.justPressed('dodge') && !play.purpleAte; // la morada se lo come
 		var released:Bool = !bot && Controls.instance.justReleased('dodge');
 		var hit:Int = -1;
 		for (i in nextSpace...spaceSprites.length)
@@ -342,6 +346,13 @@ class VampStage extends VSliceStage
 			else note.visible = true;
 			if (bot && pos >= t)
 				hit = i;
+			else if (!bot && pos >= t && play.autoDodge())
+			{
+				// carta o bloque cafe (21/12/2026): la nota de ESPACIO se toca sola. Con la carta, la estrella 'space' la
+				// cuenta como fallada (como los rayos de Let There Be Light); con el bloque, no
+				hit = i;
+				if (play.cardDodgedLast && play.spaceMisses >= 0) play.spaceMisses++;
+			}
 			else if (pos - t > HIT_WINDOW)
 			{
 				spaceDone[i] = true;
@@ -445,13 +456,22 @@ class VampStage extends VSliceStage
 		}
 		play.combo = 0;
 		play.songMisses++;
+		if (play.spaceMisses >= 0) play.spaceMisses++;
 		play.totalPlayed++;
 		play.RecalculateRating(true);
 	}
 
+	/** Lo que chupa cada nota de Vamp (sin las largas): un poco menos de lo que cura una tuya (0,023). */
+	public static inline final DRAIN_PER_NOTE:Float = 0.012;
+	/** Por debajo de esto (un 10 % de la barra) ya no chupa. */
+	public static inline final DRAIN_FLOOR:Float = 0.2;
+
 	// ------------------------------------------------------------------ notas y pausa
 	override function opponentNoteHit(note:Note)
 	{
+		// el drenaje: el Plaster y la Iron Plate lo bajan (healthLoss); la Skull no lo dobla (su texto dice «los fallos»)
+		if (!note.isSustainNote && play.health > DRAIN_FLOOR)
+			play.health = Math.max(DRAIN_FLOOR, play.health - DRAIN_PER_NOTE * play.healthLoss / backend.Items.skullDamage());
 		// vampHeyNote: "hey" de Vamp que las notas no cortan hasta que acaba
 		if (note.noteType == 'vampHeyNote' && dad != null && dad.hasAnimation('hey'))
 		{

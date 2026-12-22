@@ -5609,6 +5609,7 @@
 	"arrowSkin": "hex/notes/hex",
 	"splashSkin": "",
 	"disableNoteRGB": true,
+	"splashRGB": true,
 	"gameOverChar": "vocaloid-blank",
 	"gameOverLoop": "hex/gameOverHex"
 }

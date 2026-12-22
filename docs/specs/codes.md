@@ -33,6 +33,8 @@ callada, ENTER/ESC lo cortan), `message`; `warning` = aviso antes (OK / ESC). Co
 | Código | Nota | Qué hace |
 |---|---|---|
 | PIPIPI CRIES | Todas las estrellas de Let There Be Light (W1, `castillo-final`: superarla y esquivar todos los rayos) | Abre PoPiPo en Freeplay y empieza a jugarla |
+| ALREADY TAKEN | Todas las estrellas de Your Reality (W2, `w2-2`: superarla y pasar del 85 %) | Abre Spoken For en Freeplay y empieza a jugarla (se quedó sin nodo al rehacer W1) |
+| NOT A ROBOT | Todas las estrellas de Machine Love (W3, `w3-6`: superarla y pasar del 85 %) | Abre Human en Freeplay y empieza a jugarla (se quedó sin castillo en W2) |
 
 ## Comportamiento
 
@@ -53,4 +55,5 @@ todo, también entrar en la canción. `-codes-try -` abre la hoja y `-notes "PIP
 | Fecha | Cambio |
 |---|---|
 | 05/12/2026 | Pantalla de códigos; después, códigos de vídeo e imagen del mod y CHART = vídeo |
+| 21/12/2026 | ALREADY TAKEN (W2) y NOT A ROBOT (W3) |
 | 19/12/2026 | Fuera todos los códigos de antes (4 nuestros y 28 del mod) y `fp_codes`; notas que se ganan en el mapa, PIPIPI CRIES y el mensaje de no tenerla |

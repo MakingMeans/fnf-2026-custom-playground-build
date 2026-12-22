@@ -1,0 +1,55 @@
+{
+	"castle": "Castle 11",
+	"place": "White Tower",
+	"subtitle": "Snow on the Stairs",
+	"intro": "A blizzard is blowing around the tower",
+	"name": "Cirno",
+	"boss": "cirno",
+	"color": "#E0F4FF",
+	"music": "danmaku/castle11_stage",
+	"musicBoss": "danmaku/castle11_boss",
+	"musicTitle": "Ghostly Dream ~ Snow or Cherry Petal (Touhou 7: Perfect Cherry Blossom)",
+	"bossTitle": "Crystallized Silver (Touhou 7: Perfect Cherry Blossom)",
+	"power": 3,
+	"bossAt": 58,
+	"wind": {"force": 35, "period": 9, "flakes": 40},
+	"waves": [
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
+		{"at": 8, "enemy": "spinning_blue", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.35, "stop": [0, 70], "patterns": ["S2_SPINNING_VOLLEY_2"]},
+		{"at": 12, "enemy": "icebutterfly", "path": "butterfly", "x": [70], "y": 310, "hp": 150, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_SECONDCIRCLE_NH", "S2_ICEBUTTERFLY_SNOWFLAKE_HL", "S2_ICEBUTTERFLY_GRAYBURST_NH"]},
+		{"at": 14, "enemy": "icebutterfly", "path": "butterfly", "x": [186], "y": 310, "hp": 150, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_SECONDCIRCLE_NH", "S2_ICEBUTTERFLY_SNOWFLAKE_HL", "S2_ICEBUTTERFLY_GRAYBURST_NH"]},
+		{"at": 23, "enemy": "spirit_blue", "path": "pass-left", "x": [280], "y": [40], "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_LUNA"]},
+		{"at": 24.5, "enemy": "spirit_blue", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_LUNA"]},
+		{"at": 28, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["S2_SGRAVITY_NH"]},
+		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["S2_GRAVITY_NH"]},
+		{"at": 33, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
+		{"at": 36, "enemy": "fairycannon", "path": "cannon", "x": [60, 196], "y": -20, "count": 2, "gap": 0, "patterns": ["S3_FAIRYCANNON_FIRE_L"]},
+		{"at": 40, "enemy": "spirit_purple", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S3_SPIRIT_FAN_L"]},
+		{"at": 44, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["S1_ACCEL_LUNA"]},
+		{"at": 47, "enemy": "spinning_red", "path": "spin", "x": [90, 166], "y": -16, "count": 2, "gap": 0.3, "stop": [0, 65], "patterns": ["S2_SSPINNING_VOLLEY_2"]},
+		{"at": 50, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
+		{"at": 50, "enemy": "fairy_red", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]}
+	],
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "face": "confident", "text": "Welcome to the top\nof the world!"},
+			{"who": "player", "face": "angry", "text": "It's freezing! Turn\nthe wind off!"},
+			{"who": "boss", "face": "smile", "text": "I can't! I don't\nknow how I turned\nit on!"},
+			{"who": "player", "face": "neutral", "text": "...Of course you\ndon't."},
+			{"who": "boss", "face": "confident", "text": "But it makes me look\ncool! Literally!"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "confident", "text": "Bet ya can't fly\nstraight in this\nwind!"},
+			{"who": "player", "face": "tuff", "text": "I fly on a broom.\nI never fly straight."},
+			{"who": "boss", "face": "neutral", "text": "Huh. Fair."},
+			{"who": "player", "face": "playful", "text": "So, can I borrow\nthat tower?"},
+			{"who": "boss", "face": "angry", "text": "NO! It's my\nfortress of solitude!"}
+		]
+	},
+	"phases": [
+		{"bar": 0, "name": "Ice Sign \"Icicle Homing Missile\"", "hp": 480, "time": 40, "drift": 50, "every": 7, "drops": {"point": 3, "powermini": 6, "bomb": 1}, "patterns": ["CIRNO_AIMED_ICECUBES_L", "CIRNO_CIRCLE_CRISTALS_L", "CIRNO_SIMPLE_CIRCLE_H"]},
+		{"bar": 1, "name": "Freeze Sign \"Perfect Freeze\"", "hp": 520, "time": 42, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": ["CIRNO_SNOWFLAKE", "CIRNO_PERFECT_FREEZE_BLUE", "CIRNO_PERFECT_FREEZE_GREEN", "CIRNO_PERFECT_FREEZE_RED", "CIRNO_PERFECT_FREEZE_PURPLE", "CIRNO_PERFECT_FREEZE_YELLOW", "CIRNO_ICE_HELIX_N"]},
+		{"bar": 2, "name": "Cold Sign \"Frozen Eternity\"", "hp": 600, "time": 50, "drops": {"point": 4, "life": 1}, "patterns": ["CIRNO_LASER_CIRCLE_L", "CIRNO_RAIN_ORB", "CIRNO_RICE_RAIN_H"]}
+	]
+}

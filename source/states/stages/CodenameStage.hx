@@ -36,6 +36,10 @@ class CodenameStage extends BaseStage
 	var play(get, never):PlayState;
 	inline function get_play():PlayState return PlayState.instance;
 
+	/** El color (con su transparencia) y la duracion de un "Camera Flash" justo antes de ponerlo: las subclases lo suavizan (Avulsion). */
+	function flashTweak(cam:FlxCamera, color:FlxColor, time:Float):{color:FlxColor, time:Float}
+		return {color: color, time: time};
+
 	// --- configuracion (la cambian las subclases despues de super.create())
 	/** Indice de la strumline de Codename que es BF (carriles 0-3). En Codename suele ser la 1. */
 	var playerLine:Int;
@@ -385,7 +389,10 @@ class CodenameStage extends BaseStage
 				if (params[0] == true) // al reves: fundido a ese color y, al acabar, de golpe fuera
 					cam.fade(color, stepTime(params[2]), false, function() cam._fxFadeAlpha = 0, true);
 				else if (ClientPrefs.data.flashing)
-					cam.flash(color, stepTime(params[2]), null, true);
+				{
+					var tweaked:{color:FlxColor, time:Float} = flashTweak(cam, color, stepTime(params[2]));
+					cam.flash(tweaked.color, tweaked.time, null, true);
+				}
 
 			case 'Scroll Speed Change':
 				if (play.songSpeedType == 'constant') return;

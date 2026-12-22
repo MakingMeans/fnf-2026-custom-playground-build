@@ -114,7 +114,7 @@ La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 | `world0` | Meseta roja con 14 tuberías grises y sus carteles, impares arriba y pares abajo | — | — | `tuberia-1`..`tuberia-14` |
 | `world1` | Pradera, con tres islotes en el mar | `w1-2` (la casa azul, donde empieza la partida) → `w1-3` → ... → `w1-6` → castillo final → puente → `w1-7` (casa, en el islote) → `w1-8` (en el agua) → W2. Con todas las estrellas: de `w1-2`, `w1-1`; de `w1-8`, `w1-9` (en el anillo de rocas) → castillo del islote → W6 | Let There Be Light, Red Terror | Yellow Switch (`palacio`), lo abre `w1-1`. De la casa se baja a W3X cuando se ha llegado desde allí |
 | `world2` | Volcán marrón con agua: una cascada baja del cráter al mar | `w2-1` → `w2-2` (en el puente) → `w2-3` → castillo → tubería gris, y `w2-4` (en el lago) → `w2-5` (rojo) → `w2-6` → castillo final → tubería verde | Falls Castle, Cliff Castle | Green Switch (`palacio`), justo encima de `w2-5`, que lo abre. Los caminos cerrados están tapados por rocas, menos en el agua |
-| `world3` | Subterráneo con cristales de hielo | `w3-1` → ... → `w3-8` (`w3-3` y `w3-4` rojos, `w3-7` casa) → castillo | Crystal Castle | Tienda `gaster_w3`, la abre `w3-4`. De `w3-3`, en el puente del río, se nada a la cueva que sale en W6 |
+| `world3` | Subterráneo con cristales de hielo | `w3-1` → ... → `w3-8` (`w3-3` y `w3-4` rojos, `w3-4` de tierra roja, `w3-1` y `w3-6` de tierra amarilla, `w3-7` casa) → castillo | Avulsion (el nodo se llama como su canción) | Tienda `gaster_w3`, la abre `w3-4`. De `w3-3`, en el puente del río, se nada a la cueva que sale en W6 |
 | `world4` | Infierno. Se llega por la tubería verde de W1X | `w4-1` (rojo) abre dos ramas: `w4-2` → ... → castillo → `w4-6`, `w4-7` → castillo final → estrella; y `w4-8` → palacio | Ash Castle, Inferno Castle | Red Switch. Los caminos cerrados están tapados por rocas, solo en el suelo |
 | `world5` | Fortaleza sobre veneno morado | `w5-1` (rojo) → ... → `w5-4` → palacio y `w5-5` → `w5-6` → castillo → estrella. Aparte, a la izquierda: tubería morada → `w5-7` (rojo) → tienda y la otra tubería morada | Iron Fortress | Blue Switch. El trozo de la izquierda solo se alcanza por las tuberías moradas de W2X. Tienda `gaster_w5`, la abre `w5-7` |
 | `world6` | Bosque con un entrante de mar en medio, que se cruza por el puente | `w6-1` → `w6-2` → `w6-3` (rojo) → `w6-4` (abre la tienda) y `w6-5` (abre el castillo) | Forest Castle | Tienda `gaster_w6`, en su islote. Del castillo sale el camino a W7. De `w6-5` (rojo) se nada a la cueva de la laguna, que sale en W3 |
@@ -142,22 +142,22 @@ La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 
 ## W1, el primero con canciones (19/12/2026)
 
-Lo eligió el usuario (`docs/PLAN_W1.md`). 17 estrellas y 1.726 EXP la primera vez. El menú previo y las estrellas, en `pre-song-menu.md`; los objetos, en `items.md`.
+Lo eligió el usuario (`docs/PLAN_W1.md`). 24 estrellas (21/12/2026: seis misiones nuevas; antes, 18) y 1.726 EXP la primera vez. El menú previo y las estrellas, en `pre-song-menu.md`; los objetos, en `items.md`.
 
 | Nodo | Canción | Estrellas, además de superarla | Con todas |
 |---|---|---|---|
 | `w1-2` | Lo-Fight | Superar el remix, Lo-Fight Erect | Camino secreto a `w1-1` |
-| `w1-1` | Parish | — | — |
+| `w1-1` | Parish | Combo completo | — |
 | `palacio` | — (Yellow Switch) | — | — |
 | `w1-3` | Poems n' Thorns | — | — |
 | `w1-4` | Miku | — | — |
-| `w1-5` | Chocolate Milk | Superar el remix, Vanilla Milk | Sunky's Cereal |
+| `w1-5` | Chocolate Milk | Superar el remix, Vanilla Milk; más del 95 % de precisión (jugando cualquiera de las dos) | Sunky's Cereal |
 | `w1-6` | World Is Mine | — | — |
-| `castillo-final` | Let There Be Light (antes, el danmaku de Daiyousei) | Esquivar todos los rayos | Una nota con el código PIPIPI CRIES (`codes.md`) |
-| `w1-7` | Ursed | — | — |
+| `castillo-final` | Let There Be Light (antes, el danmaku de Daiyousei) | Recibir 5 rayos o menos (`dodge` 5); esquivar todos los rayos (`dodge` con id `0`) | Una nota con el código PIPIPI CRIES (`codes.md`) |
+| `w1-7` | Ursed | Ganar con solo medio corazón (`hearts` 0,5) | — |
 | `w1-8` | Bad Day | Encontrar la llave secreta; más del 80 % de precisión | Camino secreto a `w1-9`, y de ahí a W6 |
-| `w1-9` | High School Conflict | — | — |
-| `castillo-islote` | Red Terror | Menos de 30 fallos | Tarnished Oil |
+| `w1-9` | High School Conflict | Bad + Shit + fallos: 10 o menos en total (`sloppy` 10) | — |
+| `castillo-islote` | Red Terror | Menos de 15 fallos (antes 30); combo completo | Tarnished Oil |
 
 ## Quién genera cada uno
 
@@ -191,6 +191,11 @@ fondo `overworld/backgrounds/smw_sea`, que solo usaba la isla. Si hicieran falta
 ## Reglas
 
 - Al borrar un mundo, borrarlo también de `export/*/windows/bin/assets/shared/overworlds/`.
+- **Un nodo con canción se llama como su canción, nunca como el castillo** (regla del usuario, 21/12/2026, para todos los mundos; antes,
+  `castillo-final` de W3 se llamaba «Crystal Castle» y llevaba Avulsion). El danmaku de ese castillo puede seguir con su propio título dentro
+  (el de Cirno, «Crystal Hollow»). Los castillos de W4 en adelante, que llevan canciones de prueba, se renombran cuando tengan canción.
+- **Los nodos «de tierra»** (`smw_dirt_level`, animación `yellow` o `red`) y **las casas** (`smw_house`, `idle`, fps 0): ver cada mundo; en
+  W3, `w3-1` y `w3-6` son de tierra amarilla y `w3-4`, de tierra roja; en W2, `w2-3` (Promenade) es una casa (fantasma).
 - Qué es pared y qué es suelo: los colores de W1 y W6 los reconoce `OverworldTerrain.classify`; un mundo con otra
   paleta lo dice en su campo `terrain` y el aspecto de sus caminos en `roads` (`overworld-data.md`).
 - Un fondo en mosaico necesita fotogramas sin recortar y de tamaño múltiplo del periodo de su patrón.
@@ -218,3 +223,6 @@ Hasta la última fila, con los números de antes (tabla de arriba).
 | 14/12/2026 | Música definitiva de los 19 mundos. El grafo se queda como está (decisión del usuario) |
 | 16/12/2026 | Borrados los mundos de prueba y la isla piloto |
 | 19/12/2026 | W1 con canciones, estrellas, objetos y danmaku; `w1-1` y el anillo pasan a abrirse con todas las estrellas de `w1-2` y `w1-8` |
+| 21/12/2026 | W2 con canciones y estrellas (`PLAN_W2.md`); el Green Switch (`palacio`) se abre con todas las estrellas de `w2-5`. Sin danmaku en Cliff Castle todavía |
+| 21/12/2026 | W3 con canciones y estrellas (`PLAN_W3.md`): el remix de Glitcher, la nota NOT A ROBOT y las Safety Goggles. Sin danmaku en Crystal Castle todavía |
+| 21/12/2026 | Correcciones (bloques 1 y 2 de `PLAN_CORRECCIONES_W1_W3.md`): `w2-3` pasa a casa fantasma; `w3-1` y `w3-6` a tierra amarilla y `w3-4` a tierra roja; el castillo de W3 se llama «Avulsion»; misiones nuevas en W1, W2 (Vivacious 90 %) y W3 (`pre-song-menu.md`); Butcher Vanity pierde las Safety Goggles (el objeto sigue existiendo, sin colocar) |

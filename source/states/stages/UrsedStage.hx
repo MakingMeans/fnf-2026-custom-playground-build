@@ -52,6 +52,7 @@ class UrsedStage extends BaseStage
 	{
 		hearts = [];
 		curHealth = 5;
+		play.heartsLeft = 3; // sin golpes, los tres corazones (mision 'hearts' del mapa; showHearts lo actualiza)
 		invincTime = 1;
 		dying = lockConductor = false;
 		lockTime = 0;
@@ -303,6 +304,7 @@ class UrsedStage extends BaseStage
 
 	function showHearts()
 	{
+		play.heartsLeft = (curHealth + 1) / 2; // 0 = medio corazon, 5 = los tres (mision 'hearts' del mapa)
 		for (i in 0...hearts.length)
 		{
 			hearts[i].animation.play('full');
@@ -347,6 +349,10 @@ class UrsedStage extends BaseStage
 
 	override function updatePost(elapsed:Float)
 	{
+		// Las flechas del rival no se ven nunca. La cuenta atrás de PlayState les quita el copyAlpha a las notas que ya
+		// han salido (para que se vean mientras aparecen los receptores), y esas salían a alfa 1 los primeros segundos.
+		for (strum in play.opponentStrums.members) strum.alpha = 0;
+		play.notes.forEachAlive(function(note:Note) if (!note.mustPress) note.alpha = 0);
 		invincTime -= elapsed;
 		if (!dying) healHearts(itemLife.update(elapsed, curHealth >= 5));
 		for (icon in [bfIcon, oppIcon])

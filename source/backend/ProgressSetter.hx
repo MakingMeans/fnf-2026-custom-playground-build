@@ -89,17 +89,31 @@ class ProgressSetter
 		return gone;
 	}
 
-	/** `-newgame` (partida-nueva.bat): el modo historia, de cero. La copia de antes la hace el .bat. Escribe RESULT_FILE. */
+	/** Lo que se queda en una partida nueva ademas de las opciones (`ClientPrefs.data`): el volumen y el numero de version del mapa. */
+	static final NEW_GAME_KEEPS:Array<String> = ['volume', 'mute', 'fullscreen', 'overworldNumbering'];
+
+	/**
+	 * `-newgame` (partida-nueva.bat): todo de cero **menos las opciones** (21/12/2026, el usuario; antes se quedaban tambien los
+	 * records, los logros, los codigos y la intro vista). Las teclas van en otro archivo y no se tocan. La copia de antes la hace el
+	 * .bat. Escribe RESULT_FILE.
+	 */
 	public static function newGame():Bool
 	{
 		var data:Dynamic = FlxG.save.data;
 		var report:Array<String> = ['Borrado de la partida:'];
 		for (field in wipeStory(data)) report.push('  $field');
+		var options:Array<String> = Reflect.fields(ClientPrefs.data).concat(NEW_GAME_KEEPS);
+		for (field in Reflect.fields(data))
+			if (!options.contains(field))
+			{
+				Reflect.deleteField(data, field);
+				report.push('  $field');
+			}
 		FlxG.save.flush();
 		var kept:Array<String> = Reflect.fields(data);
 		kept.sort(Reflect.compare);
 		report.push('');
-		report.push('Se queda igual: ${kept.join(', ')}');
+		report.push('Se quedan (las opciones): ${kept.join(', ')}');
 		if (Main.isTestRun()) report.push('(prueba con -mute: la partida real NO se ha escrito)');
 		File.saveContent(RESULT_FILE, report.join('\n') + '\n');
 		return true;
@@ -212,7 +226,7 @@ class ProgressSetter
 					OverworldData.setCompleted(name, node.id, true, false);
 					if (OverworldData.hasSecret(file, node)) OverworldData.setCompleted(name, node.id + OverworldData.SECRET, true, false);
 					for (star in OverworldData.stars(node)) // y todas sus estrellas (su objeto lo da el mapa al pisar el nodo)
-						if (star.type != 'normal') OverworldData.setCompleted(name, node.id + OverworldData.STAR + star.type, true, false);
+						if (star.type != 'normal') OverworldData.setCompleted(name, OverworldData.starKey(node, star), true, false);
 				}
 				// una puerta o un nodo con llave se abre si se tiene su llave (las llaves no se tocan)
 				if (node.key != null && node.key.length > 0 && OverworldData.hasKey(node.key))

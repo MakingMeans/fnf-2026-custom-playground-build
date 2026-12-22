@@ -49,6 +49,22 @@ class Achievements {
 		createAchievement('world1_complete',		{name: "Pure Harmony", description: "Get every star and both secret exits\nin the Meadow of Harmony."});
 		createAchievement('world1_nohit',			{name: "Untouched Wings", description: "Beat the castle danmaku of the Meadow\nof Harmony without getting hit."});
 		createAchievement('world1_nobomb',			{name: "No Fireworks", description: "Beat the castle danmaku of the Meadow\nof Harmony without using a bomb."});
+		createAchievement('world2_castle',			{name: "Over the Edge", description: "Beat the castle of the Ripped Cliffs."});
+		createAchievement('world2_complete',		{name: "Not a Stone Unturned", description: "Get every star and every secret exit\nin the Ripped Cliffs."});
+		createAchievement('world2_nohit',			{name: "Light on the Rocks", description: "Beat the castle danmaku of the Ripped\nCliffs without getting hit."});
+		createAchievement('world2_nobomb',			{name: "Bare Hands", description: "Beat the castle danmaku of the Ripped\nCliffs without using a bomb."});
+		createAchievement('world3_castle',			{name: "Forged in Blue", description: "Beat the castle of Iron Blue."});
+		createAchievement('world3_complete',		{name: "Iron to the Core", description: "Get every star and every secret exit\nin Iron Blue."});
+		createAchievement('world3_nohit',			{name: "Blue Steel", description: "Beat the castle danmaku of Iron Blue\nwithout getting hit."});
+		createAchievement('world3_nobomb',			{name: "No Sparks Flew", description: "Beat the castle danmaku of Iron Blue\nwithout using a bomb."});
+		// star power (21/12/2026): se dan al volver al mapa, si la cuenta de OverworldData.starPower() ya llega (STAR_POWER_STEPS)
+		createAchievement('star_power_1',			{name: "A Star Is Born", description: "Reach 1 star power."});
+		createAchievement('star_power_8',			{name: "Star Collector", description: "Reach 8 star power."});
+		createAchievement('star_power_30',			{name: "Constellation", description: "Reach 30 star power."});
+		createAchievement('star_power_50',			{name: "Halfway to the Sky", description: "Reach 50 star power."});
+		createAchievement('star_power_67',			{name: "Six Seven Stars", description: "Reach 67 star power."});
+		createAchievement('star_power_70',			{name: "Seventy Shining", description: "Reach 70 star power."});
+		createAchievement('star_power_120',			{name: "Every Star in the Sky", description: "Reach 120 star power."});
 		// muertes en canciones (del mapa y de Freeplay; no las del danmaku): PlayState.countDeath
 		createAchievement('death_1',				{name: "First Blue Balls", description: "Die for the first time."});
 		createAchievement('death_10',				{name: "Getting Used to It", description: "Die 10 times.", maxScore: 10, maxDecimals: 0});
@@ -64,6 +80,9 @@ class Achievements {
 		//dont delete this thing below
 		_originalLength = _sortID + 1;
 	}
+
+	/** Los escalones de star power con logro (`star_power_<n>`); los mira OverworldState.checkAchievements. */
+	public static final STAR_POWER_STEPS:Array<Int> = [1, 8, 30, 50, 67, 70, 120];
 
 	public static var achievements:Map<String, Achievement> = new Map<String, Achievement>();
 	public static var variables:Map<String, Float> = [];

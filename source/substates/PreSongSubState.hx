@@ -13,6 +13,8 @@ import objects.UndertaleUI;
  * Freeplay, sus estrellas y como se sacan, lo que dan todas y, abajo, jugar o volver. Arriba y abajo cambian entre NORMAL y
  * REMIX (bloqueado hasta superar la normal); con los lados se pasa a BACK y la tecla de volver sale siempre. A la derecha van,
  * sin texto, los objetos en uso (de 0 a 3) y las cartas equipadas (de 0 a 2). Ver docs/specs/pre-song-menu.md.
+ * Con `viewOnly` (21/12/2026, la lista de niveles con L): solo se mira, sin PLAY; el corazon se queda en BACK y arriba y abajo
+ * siguen cambiando entre NORMAL y REMIX. No escribe nada.
  */
 class PreSongSubState extends MusicBeatSubstate
 {
@@ -28,6 +30,8 @@ class PreSongSubState extends MusicBeatSubstate
 	var world:String;
 	var node:OverworldNodeFile;
 	var onPlay:Bool->Void;
+	/** Solo mirar: sin PLAY (la lista de niveles). */
+	var viewOnly:Bool;
 	var hasRemix:Bool;
 	var remixOpen:Bool;
 	var remix:Bool = false;
@@ -44,15 +48,18 @@ class PreSongSubState extends MusicBeatSubstate
 	var arrows:Array<FlxSprite> = [];
 	var lock:FlxSprite;
 	var lockEdge:FlxSprite;
+	var backX:Float = BACK_X;
 
-	/** `onPlay`: se ha elegido jugar; true con el remix. Cerrarlo es cosa de quien lo abre. */
-	public function new(camera:FlxCamera, world:String, node:OverworldNodeFile, onPlay:Bool->Void)
+	/** `onPlay`: se ha elegido jugar; true con el remix. Cerrarlo es cosa de quien lo abre. Con `viewOnly`, `onPlay` no se usa. */
+	public function new(camera:FlxCamera, world:String, node:OverworldNodeFile, onPlay:Bool->Void, viewOnly:Bool = false)
 	{
 		super();
 		cameras = [camera];
 		this.world = world;
 		this.node = node;
 		this.onPlay = onPlay;
+		this.viewOnly = viewOnly;
+		if (viewOnly) onBack = true;
 		hasRemix = node.remix != null && node.remix.length > 0;
 		remixOpen = OverworldData.isCompleted(world, node.id);
 	}
@@ -82,9 +89,11 @@ class PreSongSubState extends MusicBeatSubstate
 
 		// abajo: jugar (con su hueco fijo, del ancho de NORMAL), BACK y lo que se lleva puesto
 		var slot:Float = hasRemix ? 144 : 300;
+		// solo mirar y sin remix: BACK ocupa el sitio de PLAY (maqueta 04)
+		backX = viewOnly && !hasRemix ? 276 : BACK_X;
 		playTxt = UndertaleUI.text(hasRemix ? 266 : 276, BAR_Y + 30, slot, 'PLAY', UndertaleUI.YELLOW, hasRemix ? CENTER : LEFT, 32, UndertaleUI.HUD_FONT);
-		backTxt = UndertaleUI.text(BACK_X, BAR_Y + 30, 200, 'BACK', FlxColor.WHITE, LEFT, 32, UndertaleUI.HUD_FONT);
-		add(playTxt);
+		backTxt = UndertaleUI.text(backX, BAR_Y + 30, 200, 'BACK', FlxColor.WHITE, LEFT, 32, UndertaleUI.HUD_FONT);
+		if (!viewOnly || hasRemix) add(playTxt);
 		add(backTxt);
 		if (hasRemix)
 		{
@@ -135,7 +144,7 @@ class PreSongSubState extends MusicBeatSubstate
 		#if debug
 		// -enter: las pruebas sin teclas entran solas a la cancion
 		testTime += elapsed;
-		if (testTime > 0.7 && Sys.args().contains('-enter'))
+		if (testTime > 0.7 && !viewOnly && Sys.args().contains('-enter'))
 		{
 			chosen = true;
 			onPlay(remix);
@@ -146,7 +155,7 @@ class PreSongSubState extends MusicBeatSubstate
 		if (controls.justPressed('ow_back')) leave();
 		else if (controls.justPressed('ow_accept'))
 		{
-			if (onBack) leave();
+			if (onBack || viewOnly) leave();
 			else if (remix && !remixOpen) FlxG.sound.play(Paths.sound('overworld/wrong'));
 			else
 			{
@@ -154,12 +163,12 @@ class PreSongSubState extends MusicBeatSubstate
 				onPlay(remix);
 			}
 		}
-		else if (controls.justPressed('ow_left') || controls.justPressed('ow_right'))
+		else if (!viewOnly && (controls.justPressed('ow_left') || controls.justPressed('ow_right')))
 		{
 			onBack = !onBack;
 			move();
 		}
-		else if ((controls.justPressed('ow_up') || controls.justPressed('ow_down')) && hasRemix && !onBack)
+		else if ((controls.justPressed('ow_up') || controls.justPressed('ow_down')) && hasRemix && (!onBack || viewOnly))
 		{
 			remix = !remix;
 			move();
@@ -184,8 +193,8 @@ class PreSongSubState extends MusicBeatSubstate
 		playTxt.text = !hasRemix ? 'PLAY' : (remix ? 'REMIX' : 'NORMAL');
 		playTxt.color = locked ? DIM : (onBack ? FlxColor.WHITE : UndertaleUI.YELLOW);
 		backTxt.color = onBack ? UndertaleUI.YELLOW : FlxColor.WHITE;
-		heart.x = onBack ? BACK_X - 42 : 226;
-		for (arrow in arrows) arrow.color = onBack ? DIM : FlxColor.WHITE;
+		heart.x = onBack ? backX - 42 : 226;
+		for (arrow in arrows) arrow.color = onBack && !viewOnly ? DIM : FlxColor.WHITE;
 		if (lock != null) lock.visible = lockEdge.visible = locked;
 
 		for (spr in page.members) if (spr != null) spr.destroy();
@@ -333,11 +342,25 @@ class PreSongSubState extends MusicBeatSubstate
 			case 'normal': 'Beat the song normally';
 			case 'remix': 'Beat the remix';
 			case 'accuracy': 'Finish with more than ${star.value}% accuracy';
-			case 'misses': 'Finish with fewer than ${Std.int(star.value)} misses';
+			case 'misses': star.value <= 1 ? "Don't miss a single note" : 'Finish with fewer than ${Std.int(star.value)} misses';
 			case 'key': 'Find the secret key';
-			case 'dodge': OverworldData.dodgeLimit(star) > 0 ? 'Get hit ${OverworldData.dodgeLimit(star)} times or less' : 'Dodge every attack';
+			// 'dodge' solo lo usa Let There Be Light (RayAttacks): sus ataques son rayos (21/12/2026)
+			case 'dodge': OverworldData.dodgeLimit(star) > 0 ? 'Take ${OverworldData.dodgeLimit(star)} lightning hits or less' : 'Dodge every lightning bolt';
+			case 'space': OverworldData.dodgeLimit(star) > 0 ? 'Miss ${OverworldData.dodgeLimit(star)} SPACE notes or less' : "Don't miss a single SPACE note";
+			case 'fc': 'Get a full combo';
+			case 'hearts': star.value <= 0.5 ? 'Win with only half a heart left' : 'Win with ${trimNumber(star.value)} hearts or less';
+			case 'sloppy': 'Bads, Shits and misses: ${Std.int(star.value)} or less in total';
+			case 'nogear': 'Win without items or cards';
+			case 'health': 'Finish with more than ${trimNumber(star.value)}% health';
+			case 'karma': 'Let karma poison ${trimNumber(star.value)}% of your remaining health';
+			case 'nohit': "Don't miss a note or get hit by the soul's attacks";
+			case 'danmaku': 'Beat the danmaku';
 			default: '???';
 		}
+
+	/** 0.5 -> "0.5", 2.0 -> "2". */
+	static function trimNumber(value:Float):String
+		return value == Math.floor(value) ? Std.string(Std.int(value)) : Std.string(value);
 
 	/** El renglon pequeno de una estrella que falta: lo que se lleva hecho o lo que hace falta antes. */
 	function note(star:OverworldMission):String

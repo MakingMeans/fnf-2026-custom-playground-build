@@ -1,6 +1,6 @@
 # Menú de pausa (al estilo de Touhou 11)
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 22/12/2026 (la pausa del danmaku reutiliza este atlas)
 
 La pausa de siempre (la de Psych, la de las canciones que no traen pausa propia) con el aspecto de la de *Touhou 11 ~
 Subterranean Animism* con el parche en inglés, que el usuario mandó en una captura. Tiene las mismas opciones que la de
@@ -12,6 +12,7 @@ Psych, y los sonidos son los de Touhou 11. Se pidió el 20/12/2026 para antes de
 |---|---|
 | `source/substates/PauseSubState.hx` | La pausa: opciones de Psych, dibujos de `pause/th11` y sonidos `touhou/*` |
 | `assets/shared/images/pause/th11.png` / `.xml` | Atlas Sparrow: el óvalo, el título y cada opción (frase y nombre pequeño) |
+| `assets/shared/images/pause/th11_danmaku.png` / `.xml` | Segundo atlas, **solo del danmaku** (`DanmakuState`, 22/12/2026): la pausa del danmaku **a escala 0,72** (`dp_oval`, `dp_title`, `dp_resume`, `dp_restart`, `dp_exit`, «Back to Extras» / «Back to the Map»; las letras, dibujadas a ese tamaño), el óvalo rojo, las cinco opciones del game over (a 32 y 16), «Game Over / Severely Wounded» y el nombre de cada nivel. Las canciones no lo cargan y el danmaku ya no necesita `th11`. Desde el 22/12/2026 lleva también `dp_change` / `dp_change_sub` (la fila «Choose Another Heroine / Change Character» de la pausa del danmaku). Para regenerar **solo** este atlas: `python tools/build_pause_th11.py --solo-danmaku` (`pause/th11`, el de las canciones, no cambia). Ver `specs/danmaku.md`, «Pantallas» |
 | `assets/shared/sounds/touhou/pause.ogg` | Sonido al abrir la pausa (`se_pause.wav` de Touhou 11) |
 | `tools/build_pause_th11.py` | Genera el atlas (y lo copia a las builds). El óvalo, de `front.anm` de la copia del usuario de `th11.dat` |
 | `tools/ports/touhou_menu_sfx.py` | Saca `pause` junto a los demás sonidos de menú de Touhou 11 |
@@ -63,4 +64,6 @@ Psych, y los sonidos son los de Touhou 11. Se pidió el 20/12/2026 para antes de
 
 | Fecha | Cambio |
 |---|---|
+| 22/12/2026 | `th11_danmaku` gana `dp_change`; `build_pause_th11.py --solo-danmaku` regenera solo ese atlas (el de las canciones no se toca) |
+| 22/12/2026 | `tools/build_pause_th11.py` genera también `pause/th11_danmaku` para la pausa y el game over del danmaku; el atlas de las canciones no cambia |
 | 20/12/2026 | Hecha sobre la captura del usuario (Touhou 11 con el parche inglés), en alta, con las opciones de Psych y los sonidos de Touhou 11 |
