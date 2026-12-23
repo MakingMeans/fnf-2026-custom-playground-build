@@ -329,7 +329,7 @@ class VampStage extends VSliceStage
 		var speed:Float = 0.45 * play.songSpeed * (ClientPrefs.data.downScroll ? -1 : 1);
 		// -spacemiss (pruebas): el bot no toca las notas de espacio y cuenta lo pulsado con -press
 		var bot:Bool = play.cpuControlled && !spaceMissTest;
-		var pressed:Bool = !bot && play.startedCountdown && Controls.instance.justPressed('dodge') && !play.purpleAte; // la morada se lo come
+		var pressed:Bool = !bot && play.startedCountdown && Controls.instance.justPressed('dodge') && !play.lockAte; // el bloqueo de la naranja se lo come
 		var released:Bool = !bot && Controls.instance.justReleased('dodge');
 		var hit:Int = -1;
 		for (i in nextSpace...spaceSprites.length)

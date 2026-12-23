@@ -107,7 +107,7 @@ aquí se cambia en `assets/shared/overworlds/world2.json` (a mano o en el editor
 ## Auditoría (21/12/2026)
 
 Con el bot (`run_songtest.ps1`), cada canción de W1 y W2 jugada por un «jugador» distinto: con cartas, objetos, fallos cada N notas (`-missevery`),
-sin pulsar ESPACIO (`-spacemiss`) o con la morada respetando su bloqueo (`-purplebot`). 21 partidas y 9 repeticiones, más el mapa de W2 (los ocho
+sin pulsar ESPACIO (`-spacemiss`) o con la morada respetando su bloqueo (`-purplebot`; desde el 22/12, `-lockbot` y con la naranja). 21 partidas y 9 repeticiones, más el mapa de W2 (los ocho
 menús previos y tres victorias desde el mapa con `-win`).
 
 | Canción | Jugador | Resultado |

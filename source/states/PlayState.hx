@@ -313,6 +313,7 @@ class PlayState extends MusicBeatState
 		if (Cards.on('green')) healthGain *= Cards.GREEN_HEAL;
 		brownCap = Cards.on('brown');
 		purpleCard = Cards.on('purple');
+		orangeCard = Cards.on('orange');
 		// y los objetos en uso (docs/specs/items.md): el aceite y los tes hacen que cada nota cure mas; la tirita y la placa, que
 		// los fallos quiten menos
 		Items.startSong(states.OverworldState.fromOverworld);
@@ -1883,58 +1884,65 @@ class PlayState extends MusicBeatState
 
 	/**
 	 * Carta naranja (20/12/2026): en las canciones donde no se puede curar (las marca su escenario con `noHealing`), los fallos
-	 * quitan la mitad. A cambio, con un 20 % de vida o menos suena sin parar el aviso de tiempo de Touhou 11.
+	 * quitan la mitad. A cambio, el bloqueo de teclas de abajo (`startKeyLock`): el 22/12/2026 el usuario intercambio lo que
+	 * cobran la naranja y la morada.
 	 */
 	public var noHealing:Bool = false;
-	var orangeTick:Float = 0;
-	/** La vida (la barra va de 0 a 2) por debajo de la cual suena el tic de la carta naranja: 0,4 = el 20 % de la barra (21/12/2026; antes 0,2, el 10 %). */
-	static inline final ORANGE_TICK_HEALTH:Float = 0.4;
 
-	function updateOrangeClock(elapsed:Float)
+	/**
+	 * Lo que cobra la carta morada (22/12/2026; antes, la naranja): con un 20 % de vida o menos suena sin parar el aviso de
+	 * tiempo de Touhou 11. Solo con la carta de verdad (`purpleCard`): el bloque morado, que mete `purple` en `Cards.active`, no.
+	 */
+	var purpleCard:Bool = false;
+	var clockTick:Float = 0;
+	/** La vida (la barra va de 0 a 2) por debajo de la cual suena: 0,4 = el 20 % de la barra (21/12/2026; antes 0,2, el 10 %). */
+	static inline final CLOCK_HEALTH:Float = 0.4;
+
+	function updateHealthClock(elapsed:Float)
 	{
-		if (health > ORANGE_TICK_HEALTH || startingSong || endingSong || paused || isDead) return;
-		orangeTick -= elapsed;
-		if (orangeTick > 0) return;
-		orangeTick = 0.5;
+		if (health > CLOCK_HEALTH || startingSong || endingSong || paused || isDead) return;
+		clockTick -= elapsed;
+		if (clockTick > 0) return;
+		clockTick = 0.5;
 		FlxG.sound.play(Paths.sound('danmaku/timeout'), 0.7);
 	}
 
 	/**
-	 * Carta morada (20/12/2026): al acabar el turno del jugador, sus teclas se bloquean hasta pulsar ESPACIO N veces (se
+	 * Lo que cobra la carta naranja (22/12/2026; antes, la morada): al acabar el turno del jugador, sus teclas se bloquean hasta pulsar ESPACIO N veces (se
 	 * puede hacer durante todo el turno del rival). Un candado sobre cada flecha y un cuadrito por pulsacion (desaparece al
 	 * pulsar; 21/12/2026, opcion B de su respuesta: antes, una barra morada que pisaba el reloj).
-	 * N depende del hueco hasta la siguiente nota del jugador: floor(segundos x PURPLE_PER_SEC), entre PURPLE_MIN y PURPLE_MAX.
-	 * El turno se acaba con la ultima nota del jugador antes de un hueco de PURPLE_GAP o mas (21/12/2026): antes se miraba el
+	 * N depende del hueco hasta la siguiente nota del jugador: floor(segundos x LOCK_PER_SEC), entre LOCK_MIN y LOCK_MAX.
+	 * El turno se acaba con la ultima nota del jugador antes de un hueco de LOCK_GAP o mas (21/12/2026): antes se miraba el
 	 * mustHitSection del chart, y en canciones como Let There Be Light, donde el jugador canta en secciones del rival, el bloqueo
 	 * caia con notas encima y no daba tiempo a quitarlo.
 	 */
-	static inline final PURPLE_MIN:Int = 6;
-	static inline final PURPLE_MAX:Int = 24;
-	static inline final PURPLE_PER_SEC:Float = 3;
-	/** Hueco minimo (ms reales) hasta la siguiente nota del jugador para que haya bloqueo: tiempo de sobra para PURPLE_MIN pulsaciones. */
-	static inline final PURPLE_GAP:Float = 2000;
-	var purpleCard:Bool = false;
+	static inline final LOCK_MIN:Int = 6;
+	static inline final LOCK_MAX:Int = 24;
+	static inline final LOCK_PER_SEC:Float = 3;
+	/** Hueco minimo (ms reales) hasta la siguiente nota del jugador para que haya bloqueo: tiempo de sobra para LOCK_MIN pulsaciones. */
+	static inline final LOCK_GAP:Float = 2000;
+	var orangeCard:Bool = false;
 	/** Pulsaciones que faltan (0 = sin bloqueo) y las de este bloqueo. */
-	var purpleLock:Int = 0;
-	var purpleTotal:Int = PURPLE_MIN;
+	var keyLock:Int = 0;
+	var lockTotal:Int = LOCK_MIN;
 	/** El HUD del bloqueo: panel tras las flechas, un candado por flecha, un cuadrito por pulsacion y el rotulo. */
-	var purplePanel:FlxSprite;
-	var purpleLocks:Array<FlxSprite> = [];
-	var purpleBoxes:Array<FlxSprite> = [];
-	var purpleLabel:FlxText;
+	var lockPanel:FlxSprite;
+	var lockSprites:Array<FlxSprite> = [];
+	var lockBoxes:Array<FlxSprite> = [];
+	var lockLabel:FlxText;
 	/** Vibracion de los candados al pulsar (1 -> 0). */
-	var purpleShake:Float = 0;
+	var lockShake:Float = 0;
 	/** ms de cancion en que empieza el bloqueo (al acabar la ultima nota del turno, con su nota larga); -1, ninguno. */
-	var purpleAt:Float = -1;
+	var lockAt:Float = -1;
 	/** En este fotograma el bloqueo se ha comido un ESPACIO: los escenarios donde ESPACIO es una nota (VS VAMP) no lo cuentan
-		como pulsar sin nota (21/12/2026: con la morada, quitar el bloqueo en Violent quitaba vida). */
-	public var purpleAte(default, null):Bool = false;
+		como pulsar sin nota (21/12/2026: con el bloqueo, quitar el bloqueo en Violent quitaba vida). */
+	public var lockAte(default, null):Bool = false;
 	#if debug
-	/** `-purplebot`: el bot respeta el bloqueo (no toca mientras dura; las que se le pasan cuentan como fallo) y lo quita
+	/** `-lockbot`: el bot respeta el bloqueo (no toca mientras dura; las que se le pasan cuentan como fallo) y lo quita
 	 * pulsando ESPACIO cada 0,12 s. Con 0 fallos, ningun bloqueo cayo con notas encima. */
-	static var purpleBot:Bool = Sys.args().contains('-purplebot');
+	static var lockBot:Bool = Sys.args().contains('-lockbot');
 	static var rateBad:Bool = Sys.args().contains('-ratebad');
-	var purpleBotTime:Float = 0;
+	var lockBotTime:Float = 0;
 	/** Lo que la prueba apunta en song_test.txt (SongTester lo lee al acabar). */
 	public static var testLog:Array<String> = [];
 	#end
@@ -1964,110 +1972,110 @@ class PlayState extends MusicBeatState
 	}
 
 	/** Al tocar o fallar una nota del jugador: si es la ultima antes de un hueco largo, el bloqueo empieza al acabar ella. */
-	function purpleNoteDone(note:Note)
+	function lockNoteDone(note:Note)
 	{
-		if (!isTurnNote(note) || purpleLock > 0) return;
+		if (!isTurnNote(note) || keyLock > 0) return;
 		var end:Float = note.strumTime + note.sustainLength;
 		var next:Float = nextTurnNote(note.strumTime, note);
 		if (next < 0) return; // la ultima de la cancion
-		if ((next - end) / playbackRate >= PURPLE_GAP) purpleAt = end;
-		else if (purpleAt >= 0 && next < purpleAt) purpleAt = -1;
+		if ((next - end) / playbackRate >= LOCK_GAP) lockAt = end;
+		else if (lockAt >= 0 && next < lockAt) lockAt = -1;
 	}
 
-	function startPurpleLock()
+	function startKeyLock()
 	{
-		purpleAt = -1;
+		lockAt = -1;
 		var next:Float = nextTurnNote(Conductor.songPosition, null);
-		var gap:Float = next < 0 ? PURPLE_GAP / 1000 : (next - Conductor.songPosition) / 1000 / playbackRate;
-		purpleTotal = Std.int(Math.max(PURPLE_MIN, Math.min(PURPLE_MAX, Math.floor(gap * PURPLE_PER_SEC))));
-		purpleLock = purpleTotal;
-		purpleShake = 0;
-		purpleBuildBoxes();
+		var gap:Float = next < 0 ? LOCK_GAP / 1000 : (next - Conductor.songPosition) / 1000 / playbackRate;
+		lockTotal = Std.int(Math.max(LOCK_MIN, Math.min(LOCK_MAX, Math.floor(gap * LOCK_PER_SEC))));
+		keyLock = lockTotal;
+		lockShake = 0;
+		lockBuildBoxes();
 		FlxG.sound.play(Paths.sound('cards/move'), 0.8);
-		if (cardHud != null) cardHud.use('purple');
+		if (cardHud != null) cardHud.use('orange');
 		#if debug
-		testLog.push('PURPLE ${Math.round(Conductor.songPosition / 100) / 10}s, siguiente nota ${next < 0 ? 'ninguna' : Std.string(Math.round(next / 100) / 10) + 's'}, pulsaciones $purpleTotal');
+		testLog.push('LOCK ${Math.round(Conductor.songPosition / 100) / 10}s, siguiente nota ${next < 0 ? 'ninguna' : Std.string(Math.round(next / 100) / 10) + 's'}, pulsaciones $lockTotal');
 		#end
 	}
 
 	/** Los cuadritos del bloqueo (uno por pulsacion): se rehacen en cada bloqueo porque N cambia. */
-	function purpleBuildBoxes()
+	function lockBuildBoxes()
 	{
-		for (b in purpleBoxes)
+		for (b in lockBoxes)
 		{
 			remove(b, true);
 			b.destroy();
 		}
-		purpleBoxes = [];
-		for (i in 0...purpleTotal)
+		lockBoxes = [];
+		for (i in 0...lockTotal)
 		{
-			var b:FlxSprite = new FlxSprite().makeGraphic(8, 8, 0xFFC78CFF);
+			var b:FlxSprite = new FlxSprite().makeGraphic(8, 8, 0xFFFFA84A);
 			b.cameras = [camHUD];
 			add(b);
-			purpleBoxes.push(b);
+			lockBoxes.push(b);
 		}
 	}
 
 	/** Crea (una vez) los candados, el panel y el rotulo del bloqueo. Hay uno por flecha del jugador. */
-	function purpleBuildHud()
+	function lockBuildHud()
 	{
-		purplePanel = new FlxSprite().makeGraphic(8, 8, 0xFF2A1440);
-		purplePanel.alpha = 0.55;
-		purplePanel.cameras = [camHUD];
-		add(purplePanel);
+		lockPanel = new FlxSprite().makeGraphic(8, 8, 0xFF3A1E08);
+		lockPanel.alpha = 0.55;
+		lockPanel.cameras = [camHUD];
+		add(lockPanel);
 		for (i in 0...playerStrums.length)
 		{
 			var lk:FlxSprite = new FlxSprite().loadGraphic(Paths.image('items/lock'));
 			lk.antialiasing = false;
-			lk.color = 0xFFE9D4FF;
+			lk.color = 0xFFFFE2C0;
 			lk.cameras = [camHUD];
 			add(lk);
-			purpleLocks.push(lk);
+			lockSprites.push(lk);
 		}
-		purpleLabel = new FlxText(0, 0, 400, '', 22);
-		purpleLabel.setFormat(Paths.font('vcr.ttf'), 22, 0xFFE9D4FF, CENTER, FlxTextBorderStyle.OUTLINE, 0xFF2A1440);
-		purpleLabel.borderSize = 2;
-		purpleLabel.cameras = [camHUD];
-		add(purpleLabel);
+		lockLabel = new FlxText(0, 0, 400, '', 22);
+		lockLabel.setFormat(Paths.font('vcr.ttf'), 22, 0xFFFFE2C0, CENTER, FlxTextBorderStyle.OUTLINE, 0xFF3A1E08);
+		lockLabel.borderSize = 2;
+		lockLabel.cameras = [camHUD];
+		add(lockLabel);
 	}
 
-	function updatePurpleLock(elapsed:Float)
+	function updateKeyLock(elapsed:Float)
 	{
-		if (purpleLocks.length < 1)
+		if (lockSprites.length < 1)
 		{
 			if (playerStrums.members[0] == null) return;
-			purpleBuildHud();
+			lockBuildHud();
 		}
-		if (purpleAt >= 0 && purpleLock <= 0 && Conductor.songPosition >= purpleAt && !endingSong) startPurpleLock();
-		var on:Bool = purpleLock > 0;
-		purplePanel.visible = purpleLabel.visible = on;
-		for (lk in purpleLocks) lk.visible = on;
+		if (lockAt >= 0 && keyLock <= 0 && Conductor.songPosition >= lockAt && !endingSong) startKeyLock();
+		var on:Bool = keyLock > 0;
+		lockPanel.visible = lockLabel.visible = on;
+		for (lk in lockSprites) lk.visible = on;
 		if (!on)
 		{
-			for (b in purpleBoxes) b.visible = false;
+			for (b in lockBoxes) b.visible = false;
 			return;
 		}
 		var press:Bool = FlxG.keys.justPressed.SPACE;
 		#if debug
-		if (purpleBot && cpuControlled && !paused && (purpleBotTime += FlxG.elapsed) >= 0.12)
+		if (lockBot && cpuControlled && !paused && (lockBotTime += FlxG.elapsed) >= 0.12)
 		{
-			purpleBotTime = 0;
+			lockBotTime = 0;
 			press = true;
 		}
 		#end
 		if (press && !paused)
 		{
-			purpleAte = true;
-			purpleLock--;
-			purpleShake = 1;
-			FlxG.sound.play(Paths.sound(purpleLock > 0 ? 'cards/move' : 'cards/equip'), 0.6);
+			lockAte = true;
+			keyLock--;
+			lockShake = 1;
+			FlxG.sound.play(Paths.sound(keyLock > 0 ? 'cards/move' : 'cards/equip'), 0.6);
 		}
-		purpleShake = Math.max(0, purpleShake - elapsed * 5);
-		purpleLayout();
+		lockShake = Math.max(0, lockShake - elapsed * 5);
+		lockLayout();
 	}
 
 	/** Coloca todo siguiendo a las flechas (que a veces se mueven): candados encima, cuadritos y rotulo al otro lado del reloj. */
-	function purpleLayout()
+	function lockLayout()
 	{
 		var first:StrumNote = playerStrums.members[0];
 		var last:StrumNote = playerStrums.members[playerStrums.length - 1];
@@ -2077,38 +2085,38 @@ class PlayState extends MusicBeatState
 		var width:Float = Math.max(first.x, last.x) + last.width - left;
 		var top:Float = first.y;
 		var h:Float = first.height;
-		purplePanel.setPosition(left, top);
-		purplePanel.setGraphicSize(Std.int(width), Std.int(h));
-		purplePanel.updateHitbox();
-		purplePanel.setPosition(left, top);
-		for (i in 0...purpleLocks.length)
+		lockPanel.setPosition(left, top);
+		lockPanel.setGraphicSize(Std.int(width), Std.int(h));
+		lockPanel.updateHitbox();
+		lockPanel.setPosition(left, top);
+		for (i in 0...lockSprites.length)
 		{
 			var st:StrumNote = playerStrums.members[i];
-			var lk:FlxSprite = purpleLocks[i];
+			var lk:FlxSprite = lockSprites[i];
 			if (st == null) continue;
 			var sc:Float = Math.max(3, Math.min(8, Math.floor(st.width * 0.5 / 8)));
 			lk.scale.set(sc, sc);
 			lk.updateHitbox();
-			var sh:Float = purpleShake * 5;
+			var sh:Float = lockShake * 5;
 			lk.setPosition(st.x + (st.width - lk.width) / 2 + FlxG.random.float(-sh, sh), st.y + (st.height - lk.height) / 2 + FlxG.random.float(-sh, sh));
 		}
 		// cuadritos: una fila al lado de las flechas del lado contrario al reloj (debajo si el scroll va arriba, encima si va abajo)
-		var n:Int = purpleBoxes.length;
+		var n:Int = lockBoxes.length;
 		var gapPx:Float = 3;
 		var size:Float = Math.max(5, Math.min(18, Math.floor((width - gapPx * (n - 1)) / n)));
 		var rowW:Float = size * n + gapPx * (n - 1);
 		var rowY:Float = down ? top - size - 8 : top + h + 8;
 		for (i in 0...n)
 		{
-			var b:FlxSprite = purpleBoxes[i];
-			b.visible = i < purpleLock;
+			var b:FlxSprite = lockBoxes[i];
+			b.visible = i < keyLock;
 			b.setGraphicSize(Std.int(size), Std.int(size));
 			b.updateHitbox();
 			b.setPosition(left + (width - rowW) / 2 + i * (size + gapPx), rowY);
 		}
-		purpleLabel.text = 'SPACE x$purpleLock';
-		purpleLabel.fieldWidth = width;
-		purpleLabel.setPosition(left, down ? rowY - purpleLabel.height - 2 : rowY + size + 4);
+		lockLabel.text = 'SPACE x$keyLock';
+		lockLabel.fieldWidth = width;
+		lockLabel.setPosition(left, down ? rowY - lockLabel.height - 2 : rowY + size + 4);
 	}
 
 	/**
@@ -2607,12 +2615,12 @@ class PlayState extends MusicBeatState
 	#end
 	override public function update(elapsed:Float)
 	{
-		purpleAte = false;
+		lockAte = false;
 		if (Items.active.length > 0) updateItems(elapsed);
 		if (Cards.active.length > 0)
 		{
-			if (Cards.on('orange')) updateOrangeClock(elapsed);
-			if (purpleCard && playerStrums != null && playerStrums.length > 0) updatePurpleLock(elapsed);
+			if (purpleCard) updateHealthClock(elapsed);
+			if (orangeCard && playerStrums != null && playerStrums.length > 0) updateKeyLock(elapsed);
 		}
 		if (blockNotes) updateBlocks(elapsed);
 		#if debug
@@ -2780,12 +2788,12 @@ class PlayState extends MusicBeatState
 								{
 									#if debug
 									var head:Note = daNote.isSustainNote ? daNote.parent : daNote;
-									if (purpleBot && head != null && head.blockColor.length < 1 && (head.extraData.exists('testMiss') || (purpleLock > 0 && !daNote.isSustainNote)))
+									if (lockBot && head != null && head.blockColor.length < 1 && (head.extraData.exists('testMiss') || (keyLock > 0 && !daNote.isSustainNote)))
 									{
 										if (!head.extraData.exists('testMiss'))
 										{
 											head.extraData.set('testMiss', true);
-											testLog.push('PURPLE nota bloqueada en ${Math.round(head.strumTime / 100) / 10}s');
+											testLog.push('LOCK nota bloqueada en ${Math.round(head.strumTime / 100) / 10}s');
 										}
 									}
 									else
@@ -3782,7 +3790,7 @@ class PlayState extends MusicBeatState
 	private function keyPressed(key:Int)
 	{
 		if(cpuControlled || paused || inCutscene || key < 0 || key >= playerStrums.length || !generatedMusic || endingSong || boyfriend.stunned) return;
-		if (purpleLock > 0) // carta morada: las teclas, bloqueadas hasta machacar ESPACIO
+		if (keyLock > 0) // carta naranja: las teclas, bloqueadas hasta machacar ESPACIO
 		{
 			// menos para los bloques «!» (21/12/2026: en Red Terror el bloqueo se comia el bloque morado de 84 s)
 			for (n in notes.members)
@@ -3955,7 +3963,7 @@ class PlayState extends MusicBeatState
 	}
 
 	function noteMiss(daNote:Note):Void { //You didn't hit the key and let it go offscreen, also used by Hurt Notes
-		if (purpleCard && !daNote.isSustainNote) purpleNoteDone(daNote);
+		if (orangeCard && !daNote.isSustainNote) lockNoteDone(daNote);
 		// Cape Feather: soltar antes una nota larga (con su cabeza tocada) no es fallo, y el trozo cura como si se tuviera pulsada
 		if (daNote.isSustainNote && daNote.parent != null && daNote.parent.wasGoodHit && !daNote.hitCausesMiss
 			&& Items.count(Items.CAPE_FEATHER) > 0)
@@ -4154,7 +4162,7 @@ class PlayState extends MusicBeatState
 		var isSus:Bool = note.isSustainNote; //GET OUT OF MY HEAD, GET OUT OF MY HEAD, GET OUT OF MY HEAD
 		var leData:Int = Math.round(Math.abs(note.noteData));
 		var leType:String = note.noteType;
-		if (purpleCard && !isSus) purpleNoteDone(note);
+		if (orangeCard && !isSus) lockNoteDone(note);
 
 		var result:Dynamic = callOnLuas('goodNoteHitPre', [notes.members.indexOf(note), leData, leType, isSus]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) result = callOnHScript('goodNoteHitPre', [note]);

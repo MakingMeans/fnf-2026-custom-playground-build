@@ -833,7 +833,7 @@ class SongTester extends FlxBasic
 			log.push('Saltos de camara (> ${CAM_JUMP} px en un fotograma): $camJumps' + (camJumpTimes.length > 0 ? ' -> ' + camJumpTimes.join(', ') : ''));
 		if (shots.length > 0) log.push('Capturas sin hacer (la cancion acabo antes): ${shots.length}');
 
-		for (line in PlayState.testLog) log.push(line); // lo que apunta la cancion (-purplebot)
+		for (line in PlayState.testLog) log.push(line); // lo que apunta la cancion (-lockbot)
 		File.saveContent('song_test.txt', log.join('\n') + '\n');
 		trace('SONGTEST FIN');
 		Sys.exit(0);

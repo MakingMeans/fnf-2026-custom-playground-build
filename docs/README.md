@@ -27,10 +27,11 @@ pendientes. Leer solo lo que pida la tarea.
 | El menú de pausa de siempre (al estilo de Touhou 11) | `specs/pause-menu.md` |
 | El Freeplay (carrusel de mods, tabla de canciones, portadas, buscador) | `specs/freeplay.md` |
 | Saber qué canciones hay hechas, sus secretos y en qué nodo están | `CANCIONES.md` |
-| Ver la propuesta de qué canción va en qué mundo y nodo, la dificultad 1-10 y el balance de las cartas | `PROPUESTA_MUNDOS.md` (datos: `tools/song_difficulty.py`, `assets/shared/data/freeplay.json`) |
+| Ver la propuesta antigua (19/12) de qué canción va en qué mundo, la dificultad 1-10 y el balance de las cartas; de W4 en adelante manda `PLAN_W4_EN_ADELANTE.md` | `PROPUESTA_MUNDOS.md` (datos: `tools/song_difficulty.py`, `assets/shared/data/freeplay.json`) |
 | Saber cómo se diseñó el W1 nuevo y qué decidió Claude por su cuenta al programarlo | `PLAN_W1.md`, `PLAN_W1_TRABAJO.md` y `DECISIONES_W1.md` |
 | W2 (canciones, misiones y premios), programado y por corregir; la auditoría de W1 y W2 | `PLAN_W2.md` |
 | W3 (canciones, misiones, premios y sinergias), programado y por corregir | `PLAN_W3.md` |
+| De W4 en adelante (canción de cada nodo, misiones, premios, objetos, bloques y danmakus): plan sin programar, con lo que tiene que decidir él | `PLAN_W4_EN_ADELANTE.md` |
 | Portar o arreglar una canción | `specs/songs.md` → `SONG_PORTS.md` (sección de la canción) |
 | Saber qué mod hay en cada carpeta de `D:/fnf-mods`, su motor, sus canciones y si su código es público | `MODS_ORIGEN.md` |
 | Portar una canción de la cuarta tanda: orden, dificultad, memoria y decisiones | `PLAN_CUARTA_TANDA.md` |
