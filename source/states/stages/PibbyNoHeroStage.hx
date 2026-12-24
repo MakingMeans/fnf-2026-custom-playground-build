@@ -51,6 +51,7 @@ class PibbyNoHeroStage extends PibbyStage
 	{
 		initState();
 		cineState = 0;
+		replaySteps = true;
 		cineSpeed = 1;
 		boomSpeed = 4;
 		boomAmount = 1;

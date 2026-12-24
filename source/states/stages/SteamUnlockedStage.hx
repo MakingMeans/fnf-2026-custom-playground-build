@@ -267,6 +267,7 @@ class SteamUnlockedStage extends BikiniStage
 	override function createPost()
 	{
 		super.createPost();
+		play.attackHits = 0; // los golpes de la batalla (mision 'dodge')
 		// el rojo de Codename (<box> antes de <dad>): por detras de los personajes
 		redTint = stageBox(FlxColor.RED, FlxG.width, FlxG.height, 0, 0);
 		redTint.alpha = 0;
@@ -760,6 +761,7 @@ class SteamUnlockedStage extends BikiniStage
 		}
 		iFrames = 0.5;
 		boyfriend.playAnim('hurt', true);
+		play.attackHits++; // la mision cuenta el golpe aunque una carta lo pare
 		// cartas (docs/specs/cards.md, "Vidas propias"): los ataques de la sala son lo que no hay que tocar (carta azul: nada),
 		// la roja quita su 5 % (healthLoss) y la cafe para el golpe que dejaria sin corazones
 		if (cardLife.poison(1) == 0) return;
@@ -865,6 +867,13 @@ class SteamUnlockedStage extends BikiniStage
 		attacks = [];
 	}
 
+	/** La capa negra. Corta el fundido que quede a medias: con un tirón (al entrar a mitad, sobre todo) el de ir a negro acababa después del de volver, y se quedaba en negro. */
+	function fade(alpha:Float, time:Float)
+	{
+		FlxTween.cancelTweensOf(blackOverlay);
+		FlxTween.tween(blackOverlay, {alpha: alpha}, time);
+	}
+
 	// ------------------------------------------------------------------ pasos
 	function requestPhases(step:Int)
 	{
@@ -898,7 +907,7 @@ class SteamUnlockedStage extends BikiniStage
 				camGame.scroll.set(1100, 600);
 			case 1:
 				FlxTween.tween(camGame, {zoom: 0.5}, 3.25, {ease: FlxEase.quartInOut});
-				FlxTween.tween(blackOverlay, {alpha: 0}, 3.5);
+				fade(0, 3.5);
 				FlxTween.num(1, 0, 3.5, {ease: FlxEase.quadInOut}, function(v:Float) pixelStrength = v);
 			case 32:
 				camGame.target = play.camFollow;
@@ -991,7 +1000,7 @@ class SteamUnlockedStage extends BikiniStage
 				FlxTween.tween(boyfriend, {x: povIsaacBaseX}, 0.75, {ease: FlxEase.quartInOut});
 				FlxTween.tween(dad, {x: povCrisBaseX + 1800}, 0.75, {ease: FlxEase.quartInOut});
 			case 1728:
-				FlxTween.tween(blackOverlay, {alpha: 1}, 0.7);
+				fade(1, 0.7);
 				FlxTween.num(0, 1, 0.7, {ease: FlxEase.quadInOut}, function(v:Float) pixelStrength = v);
 			case 1740:
 				camGame.target = null;
@@ -1003,7 +1012,7 @@ class SteamUnlockedStage extends BikiniStage
 				createHearts(150, 45, 3);
 			case 1752:
 				p('pixelBasement').alpha = 1;
-				FlxTween.tween(blackOverlay, {alpha: 0}, 1.5);
+				fade(0, 1.5);
 				FlxTween.num(1, 0, 1.5, {ease: FlxEase.quadInOut}, function(v:Float) pixelStrength = v);
 				for (txt in [hud.accuracyTxt, hud.missesTxt, hud.scoreTxt]) txt.alpha = 0;
 				startBattle();
@@ -1038,10 +1047,11 @@ class SteamUnlockedStage extends BikiniStage
 				notResponding.alpha = 0;
 				notResponding.cameras = [camHUD];
 				play.add(notResponding);
+				FlxTween.cancelTweensOf(blackOverlay);
 				blackOverlay.alpha = 1;
 				FlxTween.tween(notResponding, {alpha: 1}, 0.07);
 			case 2268:
-				FlxTween.tween(blackOverlay, {alpha: 1}, 1.5);
+				fade(1, 1.5);
 				FlxTween.tween(notResponding, {alpha: 0}, 1.5);
 				if (whiteOverlay != null) FlxTween.tween(whiteOverlay, {alpha: 0}, 1.5);
 			case 2288:
@@ -1059,7 +1069,7 @@ class SteamUnlockedStage extends BikiniStage
 				for (spr in gameplayHud) removeSprite(spr);
 				gameplayHud.clear();
 			case 2300:
-				FlxTween.tween(blackOverlay, {alpha: 0}, 1);
+				fade(0, 1);
 			case 2506:
 				baseVoidX = camGame.scroll.x;
 				camGame.target = null;
@@ -1118,6 +1128,7 @@ class SteamUnlockedStage extends BikiniStage
 				p('voidBg').alpha = 0;
 				degradado.alpha = 0;
 			case 2908:
+				FlxTween.cancelTweensOf(blackOverlay);
 				blackOverlay.alpha = 0;
 				coloredSings = false; // el mod solo lo saca de la strumline: Isaac angel sigue ahi
 			case 3077:

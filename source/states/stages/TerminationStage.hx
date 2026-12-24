@@ -131,6 +131,7 @@ class TerminationStage extends BaseStage
 
 	override function createPost()
 	{
+		play.attackHits = 0; // las sierras (mision 'dodge')
 		GameOverSubstate.characterName = 'qt-bf'; // el mod muere siempre con el BF normal
 		GameOverSubstate.custom = new TerminationGameOver(this);
 
@@ -439,18 +440,28 @@ class TerminationStage extends BaseStage
 		saw.offset.set(1600, 0);
 		FlxG.camera.shake(0.001675, 0.6);
 		camHUD.shake(0.001675, 0.2);
-		if ((play.cpuControlled && (!noDodge || instaKill)) || (!dodging && play.autoDodge())) dodge(); // carta o bloque cafe
+		if (play.cpuControlled && (!noDodge || instaKill)) dodge();
+		else saveMe(); // carta o bloque cafe
 		new FlxTimer().start(0.09, function(_)
 		{
-			if (!dodging && play.autoDodge()) dodge(); // quien esquivo un poco pronto puede haber vuelto ya
+			saveMe(); // quien esquivo un poco pronto puede haber vuelto ya
 			if (!dodging) sawHit(instaKill);
 		});
+	}
+
+	/** Si no se ha esquivado, lo hacen solos la carta o el bloque cafe; con la carta, la mision lo cuenta como golpe (24/12/2026). */
+	function saveMe()
+	{
+		if (dodging || !play.autoDodge()) return;
+		dodge();
+		if (play.cardDodgedLast) play.attackHits++;
 	}
 
 	function sawHit(instaKill:Bool)
 	{
 		if (play.isDead) return;
 		sawHits++;
+		play.attackHits++;
 		var bf = play.boyfriend;
 		if (instaKill || sawHits > 3)
 		{
@@ -503,6 +514,8 @@ class TerminationStage extends BaseStage
 		barFiller.visible = bar.visible;
 	}
 
+	var dodgeTimer:FlxTimer;
+
 	function dodge()
 	{
 		var bf = play.boyfriend;
@@ -513,7 +526,8 @@ class TerminationStage extends BaseStage
 		lockAnim = 'dodge';
 		lockFrame = 0;
 		FlxG.sound.play(Paths.sound('$IMG/dodge01'));
-		new FlxTimer().start(DODGE_TIME, function(_)
+		if (dodgeTimer != null) dodgeTimer.cancel(); // dos sierras seguidas (carta, bloque o botplay): que el final de la primera esquiva no corte la segunda
+		dodgeTimer = new FlxTimer().start(DODGE_TIME, function(_)
 		{
 			dodging = false;
 			if (lockAnim == 'dodge') lockAnim = bf.stunned ? 'hurt' : null;

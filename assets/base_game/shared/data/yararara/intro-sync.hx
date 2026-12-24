@@ -6,6 +6,7 @@ var waiting:Bool = false;
 function onCreate()
 {
 	game.skipCountdown = true;
+	if (PlayState.startOnTime > 0) return; // a mitad (la jeringa, «jugar desde aqui»): sin entrada
 	cover = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 	cover.cameras = [game.camOther];
 	game.add(cover);
@@ -14,6 +15,7 @@ function onCreate()
 // la primera vez se para la cancion y se abre el video; cuando ya avanza, se vuelve a llamar y sigue
 function onStartCountdown()
 {
+	if (PlayState.startOnTime > 0) return Function_Continue;
 	if (intro != null || waiting) return waiting ? Function_Stop : Function_Continue;
 
 	intro = game.startVideo('yararara/1', true, false, false, true);

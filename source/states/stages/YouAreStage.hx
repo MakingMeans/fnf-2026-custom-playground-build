@@ -119,6 +119,7 @@ class YouAreStage extends DustinStage
 		autoTitleCard = false; // el rotulo es YOUAREtitlecard (paso 258)
 		play.skipCountdown = true; // onCountdown: countdown.cancel()
 		lastStep = -1;
+		replaySteps = true;
 		totalTimer = FlxG.random.float(100, 1000); // tottalTimer
 		glitchTimer = particleTimer = heartFloatTime = dadFloatPhase = 0;
 		dadFloating = particlesActive = false;
@@ -443,7 +444,7 @@ class YouAreStage extends DustinStage
 		while (lastStep < curStep)
 		{
 			lastStep++;
-			updatePhases(lastStep, curStep);
+			updatePhases(lastStep, play.replaying ? play.replayLast : curStep);
 			runStep(lastStep);
 		}
 	}

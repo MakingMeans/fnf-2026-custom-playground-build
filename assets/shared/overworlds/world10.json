@@ -59,7 +59,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 10
+				},
+				{
+					"type": "with",
+					"key": "gold_coin"
+				}
+			]
 		},
 		{
 			"id": "w10-2",
@@ -85,7 +95,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Dodge the blaster"
+				},
+				{
+					"type": "accuracy",
+					"value": 90
+				}
+			]
 		},
 		{
 			"id": "castillo",
@@ -111,7 +132,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 27
+				},
+				{
+					"type": "nogear"
+				}
+			],
+			"item": "real_like"
 		},
 		{
 			"id": "w10-3",
@@ -137,7 +168,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "gauge",
+					"value": 70,
+					"text": "Never let the battery go under 30%"
+				},
+				{
+					"type": "combo",
+					"value": 240
+				}
+			]
 		},
 		{
 			"id": "w10-4",
@@ -155,16 +197,28 @@
 			"world": "",
 			"unlocked": false,
 			"unlocks": [
-				"w10-5",
-				"palacio"
+				"w10-5"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"palacio"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "gauge",
+					"value": 80,
+					"text": "Keep the water below 80% of the screen"
+				},
+				{
+					"type": "misses",
+					"value": 17
+				}
+			]
 		},
 		{
 			"id": "w10-5",
@@ -190,7 +244,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 17
+				},
+				{
+					"type": "combo",
+					"value": 270
+				}
+			]
 		},
 		{
 			"id": "castillo-final",
@@ -222,6 +286,15 @@
 			"missions": [
 				{
 					"type": "danmaku"
+				},
+				{
+					"type": "dodge",
+					"value": 3,
+					"text": "Take 3 hits or fewer in the battle"
+				},
+				{
+					"type": "misses",
+					"value": 20
 				}
 			]
 		},

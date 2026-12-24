@@ -285,6 +285,8 @@ class AkageStage extends VSliceStage
 		{
 			// bloque naranja: mientras dura, aqui si se cura
 			if (play.blockOn('orange')) scaryCap = Math.max(scaryCap, Math.min(play.health, 2));
+			else if (backend.Items.count(backend.Items.ICE_FLOWER) > 0 && play.health > scaryCap) // Ice Flower: la mitad de lo que curaria
+				scaryCap = Math.min(2, scaryCap + (play.health - scaryCap) / 3);
 			if (play.health > scaryCap) play.health = scaryCap;
 			if (play.health < 0.05) play.health = 0.05;
 		}
@@ -317,7 +319,7 @@ class AkageStage extends VSliceStage
 					valid = !Math.isNaN(parsed) && parsed > 0;
 					if (valid) damage = Math.min(parsed, 0.25);
 				}
-				if (valid)
+				if (valid && !backend.Cards.on('blue') && !play.blockOn('blue')) // la carta y el bloque azules paran los golpes (24/12/2026, decision suya)
 				{
 					var next:Float = Math.max(0.05, play.health - damage);
 					play.health = next;

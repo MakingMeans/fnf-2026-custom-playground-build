@@ -25,7 +25,7 @@ import struct
 import subprocess
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCAL = os.path.join(REPO, '.claude', 'maquetas-raymond')
@@ -320,7 +320,32 @@ def page():
         f.write(html)
 
 
-STEPS = {'dibujos': drawings, 'susto': scare, 'iconos': icons, 'sonidos': sounds, 'pagina': page}
+def note():
+    """La hoja de la nota de Hellbent (key item): papel arrancado y con los filos quemados, y lo que alguien escribio al margen. El codigo lo escribe el juego."""
+    rng = random.Random(4)
+    w, h = 700, 540
+    top = [(x, rng.randrange(0, 16)) for x in range(0, w, 18)] + [(w - 1, 6)]
+    outline = top + [(w - 1, h - 1), (0, h - 1)]
+    mask = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(mask).polygon(outline, fill=255)
+    paper = Image.new('RGB', (w, h), (228, 216, 188))
+    grain = Image.frombytes('L', (w // 3, h // 3), bytes(rng.randrange(225, 256) for _ in range(w // 3 * (h // 3))))
+    paper = ImageChops.multiply(paper, grain.resize((w, h), Image.BILINEAR).convert('RGB'))
+    burn = Image.new('L', (w, h), 255)
+    ImageDraw.Draw(burn).line(outline + [outline[0]], fill=0, width=34, joint='curve')
+    paper = Image.composite(paper, Image.new('RGB', (w, h), (110, 62, 34)), burn.filter(ImageFilter.GaussianBlur(16))).convert('RGBA')
+    paper.putalpha(mask)
+    ink = Image.new('RGBA', (w, 150), (0, 0, 0, 0))
+    hand = ImageFont.truetype('C:/Windows/Fonts/Inkfree.ttf', 36)
+    pen, red = ImageDraw.Draw(ink), (170, 20, 26, 255)
+    pen.text((24, 18), "That web page can't touch her.", font=hand, fill=red, stroke_width=1, stroke_fill=red)
+    pen.text((52, 66), 'She lives in here. So do it in here.', font=hand, fill=red, stroke_width=1, stroke_fill=red)
+    pen.line((60, 116, 420, 108), fill=red, width=3)
+    paper.alpha_composite(ink.rotate(4, resample=Image.BICUBIC), (0, 282))
+    paper.save(os.path.join(IMAGES, 'note_paper.png'), optimize=True)
+
+
+STEPS = {'nota': note, 'dibujos': drawings, 'susto': scare, 'iconos': icons, 'sonidos': sounds, 'pagina': page}
 
 if __name__ == '__main__':
     for folder in (IMAGES, DATA, SOUNDS):

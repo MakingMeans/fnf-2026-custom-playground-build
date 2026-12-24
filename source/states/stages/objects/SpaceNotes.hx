@@ -38,7 +38,10 @@ class SpaceNotes
 	var burstTime:Float = 1;
 	var missTest:Bool = Sys.args().contains('-spacemiss');
 
-	/** Se crea en createPost, con las flechas ya en su sitio. `times`, en ms de cancion y en orden. */
+	/** Ya se ha abierto el hueco entre las cuatro flechas. */
+	var opened:Bool;
+
+	/** Se crea en createPost. Con un video de entrada (Fantasy Girl 01) las flechas todavia no existen: el hueco se abre en cuanto salen. `times`, en ms de cancion y en orden. */
 	public function new(play:PlayState, times:Array<Float>, image:String, sound:String)
 	{
 		this.play = play;
@@ -46,24 +49,20 @@ class SpaceNotes
 		hitSound = sound;
 		Paths.sound(sound);
 		play.spaceMisses = 0; // esta cancion tiene notas de ESPACIO
-		var strums = play.playerStrums.members;
-		var mid:Float = (strums[0].x + strums[3].x + strums[3].width) / 2;
-		var y:Float = strums[0].y + strums[0].height / 2;
-		for (i in 0...4) strums[i].x += i < 2 ? -X_SHIFT : X_SHIFT;
-		center = FlxPoint.get(mid, y);
-
+		center = FlxPoint.get();
 		strum = make(image + '-strum');
-		strum.setPosition(center.x - strum.width / 2, center.y - strum.height / 2);
+		strum.visible = false;
 		burst = make(image + '-burst');
-		burst.setPosition(center.x - burst.width / 2, center.y - burst.height / 2);
 		burst.visible = false;
+		opened = false;
+		follow();
 		for (time in times)
 		{
 			var note:FlxSprite = make(image);
 			note.visible = false;
 			note.x = center.x - note.width / 2;
 			notes.push(note);
-			done.push(false);
+			done.push(time < PlayState.startOnTime); // empezando a mitad, las de antes ya no estan
 		}
 		// para el SICK!! y la precision de Psych
 		scoreNote = new Note(0, 0, null, false, true);
@@ -84,6 +83,7 @@ class SpaceNotes
 	public function update(elapsed:Float)
 	{
 		if (play.paused || play.endingSong || play.isDead) return;
+		follow();
 		press = Math.max(0, press - elapsed * 6);
 		strum.scale.set(1 - press * 0.14, 1 - press * 0.14);
 		if (burst.visible)
@@ -110,6 +110,7 @@ class SpaceNotes
 				earsAt = i;
 				if (pos < time && (i == 0 || time - times[i - 1] > EARS_GAP)) play.earsCue();
 			}
+			note.x = center.x - note.width / 2;
 			note.y = center.y + (time - pos) * speed - note.height / 2;
 			note.visible = note.y < FlxG.height + 50 && note.y > -note.height - 50;
 			if (!note.visible && time > pos) break; // las siguientes, aun mas lejos
@@ -138,6 +139,21 @@ class SpaceNotes
 			play.health -= GHOST * play.healthLoss;
 			FlxG.sound.play(Paths.soundRandom('missnote', 1, 3), 0.3);
 		}
+	}
+
+	/** El hueco sigue a las flechas: Future Sound las lleva al centro despues de crear esto. */
+	function follow()
+	{
+		var strums = play.playerStrums.members;
+		if (strums.length < 4) return;
+		if (!opened)
+		{
+			opened = strum.visible = true;
+			for (i in 0...4) strums[i].x += i < 2 ? -X_SHIFT : X_SHIFT;
+		}
+		center.set((strums[0].x + strums[3].x + strums[3].width) / 2, strums[0].y + strums[0].height / 2);
+		strum.setPosition(center.x - strum.width / 2, center.y - strum.height / 2);
+		burst.setPosition(center.x - burst.width / 2, center.y - burst.height / 2);
 	}
 
 	function strike(i:Int)

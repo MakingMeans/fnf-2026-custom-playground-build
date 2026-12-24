@@ -80,7 +80,9 @@ class ProgressSetter
 		'danmakuHiScore', 'danmakuPlayer', 'overworldTutorials', 'starShards', 'scenesSeen', // estos dos, desde el 20/12/2026
 		// la historia de Raymond (24/12/2026, backend/Raymond): una partida nueva empieza por ella
 		'raymondPhase', 'raymondName', 'raymondCard', 'raymondCode', 'raymondWrong', 'raymondTries', 'raymondBanned', 'raymondVisit', 'raymondLastBoot',
-		'raymondPerfect', 'raymondCastle', 'raymondChats' // las charlas de los castillos (backend/RaymondCastles)
+		'raymondPerfect', 'raymondCastle', 'raymondChats', // las charlas de los castillos (backend/RaymondCastles)
+		'raymondFinale', 'raymondParked', 'raymondBad1', 'raymondBad2', 'raymondBad3', 'raymondGood', 'raymondYouAre', 'raymondTriesYouAre', // su final (backend/RaymondFinale)
+		'taskKillerNumber', 'taskKillerSeed' // los dos codigos del TASK KILLER (backend/TaskKiller)
 	];
 
 	/** Quita de `data` (la partida o una copia) lo del modo historia. Devuelve los campos que tenia. */

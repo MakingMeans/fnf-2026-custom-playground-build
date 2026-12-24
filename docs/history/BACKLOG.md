@@ -5,6 +5,19 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Pendiente de la prueba del usuario
 
+- **W1X y W10 a W3X (24/12/2026)**: probado con capturas y con el bot, que ha jugado enteras las 168 canciones del juego sin que ninguna se cierre; en silencio, y ninguna jugada entera a mano. **A mano y con sonido:**
+  - **Si se puede ganar** y si las misiones salen: lo que más dudas me deja son Hellbent (Lord X quita vida y tres tramos sin cura), Thermal Shock (el termómetro), Shotgun Shell (seis cartuchos), Toxic Gossip Train (30 rumores), Ballistic (la mecha),
+    So Sorry (12 HP) y la mezcla final de Unbeatable. Los números se cambian arriba de cada clase, en `source/states/stages/extras/`.
+  - **Los tiempos de ESPACIO**: la mirilla de Monitoring, las mentiras de Blackened, los pisotones de Demise, las bombas de Ballistic y Overhead, los puerros de Ievan Polkka y las palmas de Future Sound.
+  - **Lo que tapa** (nubes de It's Complicated, ojos de Markov, mensajes de Toxic Gossip Train, HUD roto de World of Chaos): que moleste sin ser injusto. Con la carta verde, nada.
+  - **La jeringa** (Return by Death): morir con ella en una canción con vídeo y en una con muchos personajes.
+  - **Las escenas de Golden Land y Cataclysm**, la primera vez, y saltarlas con ESPACIO.
+- **El final de Raymond (24/12/2026)**: probado por escenas. **A mano:** las dos batallas (dificultad y si se lee todo), el paso de Broken Reality a su batalla y al Lost World, meter el código con `PASTE` y tecleándolo, You Are entera con 350
+  de star power, y los créditos. Para verlo sin jugar tanto: las escenas de `docs/specs/raymond.md`, «Pruebas».
+  En las batallas: si la de aguantar resulta floja (el bot la pasa sin un golpe), si la imposible parece una pelea antes de subir (a los 28 s), la dificultad de «Last Resort», si sus ventanas de error molestan, y el sonido de las dos.
+- **Notas largas sin tocar (24/12/2026, decidido, sin programar)**: como en el engine, ignorar una larga entera no cuenta como fallo; hay que quitarlo de Teto the 31st, Killbind, Split Dance, Found You, So Sorry y Shotgun Shell.
+  Falta que diga si tampoco lo cobran las canciones con medidor propio. Todo, en `docs/PLAN_W4_EN_ADELANTE.md`, sección 17.
+- **TASK KILLER (24/12/2026)**: los ocho candados con tu navegador y con sonido (el morse y el espectrograma no los he podido oír), y rellenar el `.env` con el Bloc de notas.
 - **Las 14 correcciones de Raymond (24/12/2026)**: a mano y con sonido, empezando una partida con `partida-nueva.bat`: volumen de su voz, los sonidos de Undertale, la página en su navegador, que el juego se vuelva a abrir solo tras el susto con
   `play.bat`, que en TR-BK y Killbind con ella no salte ningún logro pero el récord se vea luego en Freeplay, el tajo del final de TR-BK (y con full combo) y, en el mapa, la charla y el txt de los castillos finales. En Poems n' Thorns, si el drenaje se nota lo justo (`DDTOStage.DRAIN`).
 - **Raymond, la primera sesión (24/12/2026)**: probada por escenas con capturas y en silencio. Para verla hace falta una partida nueva (guardar antes la tuya con `partida-guardar.bat`). **A mano y con sonido:** el pitido de su
@@ -457,9 +470,9 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **Dificultad de las canciones de W2 y W3**: las pone él cuando pueda jugar los mundos (21/12/2026); con ellas se recalculan la EXP y los precios.
 - **Dónde va el star power**: qué nodos lo piden (`needStars`); hoy, ninguno. Lo que vende Gaster con él ya está (23/12/2026).
 
-- **De W10 a W3X, y W1X**: mecánicas, misiones y objetos **definidos con él** el 23 y 24/12/2026 (`docs/PLAN_W4_EN_ADELANTE.md`, sección 5), **sin programar**: no se empieza hasta que lo diga. Los bloques son míos.
-- **El resto de la historia de Raymond: la nota y el código, los danmakus secretos, los finales y el TASK KILLER** (`docs/PLAN_RAYMOND.md`): definidos, sin programar (la primera sesión ya está: `docs/specs/raymond.md`).
-- **El secreto final de los cuatro key items** (Heart Locket, Yin-Yang Orb, Garfield's Plush y Love Letter): qué se abre al juntarlos. Por diseñar con él (23/12/2026).
+- **Los finales de Raymond** (24/12/2026): qué se ve en cada uno, sus frases y los créditos. Lo que hay es mío y provisional (`images/raymond/ending1..3.png` y `good.png`, `script.json`, `tools/build_raymond_credits.py`).
+- **Las preguntas del Quiz Time** de Mesmerizer: las de ahora son mías (`MesmerizerExtra.QUESTIONS`).
+- **Unbeatable**: si, además del código, tiene que pedir 200 de star power para entrar (hoy, no).
 - **Textos de las notas TEAL TWINTAILS y CHOMASTERED**: son míos; los de las demás los puso él.
 - **Los trajes de color nuevos del danmaku** (Reimu negra y Marisa azul oscuro): por ahora los vende Gaster (lo dijo él), en W5 y W3 (las tiendas las elegí yo). Idea suya para más adelante: desbloquearlos con canciones de tema Touhou (23/12/2026).
 - **Cinco dibujos de objetos sin uso** (diplopia, plan_c, r_key, steam_sale y twitter_old) que venían con los 35: decir para qué son. En `entrega-2026-12-23/objetos/provisionales_no_implementar/`.
@@ -478,7 +491,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 - Logros por canción: precisión, menos de 10 fallos y uno especial (p. ej. 7 esmeraldas, esquivar todas las lenguas).
 - Hakurei II: balas con colisión de verdad.
-- Escenas solo de historia: final de Mondaylovania, Cataclysm (vídeo y créditos), Golden Land (`cutscene2.mp4`).
+- Escenas solo de historia: final de Mondaylovania y créditos de Cataclysm (las de entrada de Cataclysm y Golden Land, puestas el 24/12/2026).
 - Condiciones de salida secreta dentro de la canción (hoy: fallos, precisión o la canción).
 - Dificultad por nodo (el campo `difficulty` existe pero no se usa).
 - Elegir el mundo inicial desde el editor.

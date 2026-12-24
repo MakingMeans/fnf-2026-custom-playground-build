@@ -72,6 +72,22 @@ class CardHud extends FlxSpriteGroup
 		jump(item.spr);
 	}
 
+	/** Los objetos ya gastados (en gris), con los repetidos. */
+	public function spentItems():Array<String>
+		return [for (entry in items) if (entry.spent) entry.id];
+
+	/** Al volver con la jeringa: los que ya estaban gastados siguen en gris, sin saltar. */
+	public function markSpent(ids:Array<String>)
+	{
+		for (id in ids)
+		{
+			var item = Lambda.find(items, entry -> entry.id == id && !entry.spent);
+			if (item == null) continue;
+			item.spent = true;
+			item.spr.color = 0xFF666670;
+		}
+	}
+
 	/** Un objeto que actua sin gastarse (la baya roja cura): salta a la vista. */
 	public function pingItem(id:String)
 	{

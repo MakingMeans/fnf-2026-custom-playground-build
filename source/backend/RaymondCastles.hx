@@ -28,7 +28,7 @@ class RaymondCastles
 	/** Superado un nodo del mapa por primera vez. Solo cuenta el castillo final de un mundo (el del danmaku), con la primera sesion ya acabada. */
 	public static function beaten(world:String, node:backend.OverworldData.OverworldNodeFile)
 	{
-		if (Raymond.phase != Raymond.DONE || !OverworldData.isCastle(node) || OverworldData.danmakuStar(node) == null) return;
+		if (Raymond.phase != Raymond.DONE || RaymondFinale.ended || !OverworldData.isCastle(node) || OverworldData.danmakuStar(node) == null) return;
 		if (talked().contains(world) || Raymond.lines('castle_$world').length < 1) return;
 		FlxG.save.data.raymondCastle = world;
 		FlxG.save.flush();
@@ -41,6 +41,11 @@ class RaymondCastles
 	/** Del final del nivel (PlayState) a la charla o, si no la hay, al mapa. */
 	public static function backToMap()
 	{
+		if (RaymondFinale.step != null && RaymondFinale.fromMap) // Broken Reality o Unbeatable: la historia sigue
+		{
+			RaymondFinale.open();
+			return;
+		}
 		if (!fromMap)
 		{
 			states.OverworldState.backToOverworld();

@@ -1,0 +1,213 @@
+package backend;
+
+import backend.OverworldData.OverworldNodeFile;
+import states.RaymondFinaleState;
+import states.RaymondState;
+
+/**
+ * El final de la historia de Raymond (24/12/2026, docs/specs/raymond.md), lo que no se ve: por donde va, que hace falta para cada cosa y a donde se
+ * pasa despues. Las escenas estan en states/RaymondFinaleState.
+ *
+ *  - Ganar **Broken Reality** desde el mapa -> batalla `raymond1`. Con menos de SURVIVE_STARS de star power no se puede sobrevivir (BAD ENDING 1).
+ *    Sobrevivir da la mision «Survive Raymond», que es la que abre el Lost World; una vez superada, no vuelve a salir.
+ *  - Ganar **Unbeatable** desde el mapa con la nota de Hellbent -> el codigo. Sin los cuatro key items (Items.SECRET_KEYS), BAD ENDING 2. Con ellos,
+ *    batalla `raymond2` y You Are: con menos de WIN_STARS, le vacia la vida al final (BAD ENDING 2); con ellas se puede ganar.
+ *  - Ganada, la ultima conversacion: sin el TASK KILLER, BAD ENDING 3; con el, GOOD ENDING, Daisuki y los creditos.
+ *
+ * Tras un final malo no se pierde nada: se vuelve al mapa y hay que ganar otra vez esa cancion. `step` se guarda: si se cierra el juego en medio,
+ * sigue por ahi al abrirlo, y si se sale de una batalla, el menu previo de ese nodo deja volver a ella.
+ */
+class RaymondFinale
+{
+	public static inline final SURVIVE_STARS:Int = 200;
+	public static inline final WIN_STARS:Int = 350;
+
+	static inline final FIRST_FIGHT:String = 'broken-reality';
+	static inline final LAST_FIGHT:String = 'unbeatable';
+	public static inline final HER_SONG:String = 'you-are';
+	public static inline final LAST_SONG:String = 'daisuki';
+
+	/** La cancion suya que se esta jugando (You Are o Daisuki), o null. */
+	public static var playing:String = null;
+	/** Se viene del mapa: al acabar, se vuelve a el. Si no (se cerro el juego a medias), a la portada. */
+	public static var fromMap:Bool = false;
+
+	/** Por que escena va ('survive', 'code', 'battle', 'song', 'talk', 'daisuki'), o null si no hay nada a medias. */
+	public static var step(get, set):String;
+
+	static function get_step():String
+		return FlxG.save.data == null ? null : FlxG.save.data.raymondFinale;
+
+	static function set_step(value:String):String
+	{
+		FlxG.save.data.raymondFinale = value;
+		FlxG.save.data.raymondParked = false;
+		FlxG.save.flush();
+		return value;
+	}
+
+	/** Se cerro el juego en medio: al abrirlo sigue por ahi. Si se salio a proposito (la pausa), no: espera en el menu previo de su nodo. */
+	public static var interrupted(get, never):Bool;
+
+	static function get_interrupted():Bool
+		return step != null && FlxG.save.data.raymondParked != true;
+
+	/** Ya se vio el final bueno: ella no vuelve. */
+	public static var ended(get, never):Bool;
+
+	static function get_ended():Bool
+		return FlxG.save.data != null && FlxG.save.data.raymondGood == true;
+
+	/** Cuantas veces se ha visto ese final malo (1 a 3). */
+	public static function seen(ending:Int):Int
+	{
+		var value:Null<Int> = Reflect.field(FlxG.save.data, 'raymondBad$ending');
+		return value == null ? 0 : value;
+	}
+
+	// ------------------------------------------------------------------ lo que hace falta
+
+	public static function canSurvive():Bool
+		return OverworldData.starPower() >= SURVIVE_STARS;
+
+	public static function canWin():Bool
+		return OverworldData.starPower() >= WIN_STARS;
+
+	/** Los key items del secreto que faltan. */
+	public static function missingKeys():Array<String>
+		return Items.SECRET_KEYS.filter(id -> !Items.hasKey(id));
+
+	// ------------------------------------------------------------------ cuando empieza
+
+	/** Se ha ganado un nodo del mapa (cada vez, no solo la primera). */
+	public static function beaten(world:String, node:OverworldNodeFile)
+	{
+		if (ended || node == null || node.song == null) return;
+		var song:String = Paths.formatToSongPath(node.song);
+		if (song == FIRST_FIGHT && OverworldData.raymondStar(node) != null && !survived(world, node)) step = 'survive';
+		else if (song == LAST_FIGHT) step = step == null || step == 'survive' ? 'code' : step; // si esperaba mas adelante (You Are), sigue por ahi
+		else return;
+		fromMap = true;
+	}
+
+	static function survived(world:String, node:OverworldNodeFile):Bool
+		return OverworldData.hasStar(world, node, OverworldData.raymondStar(node));
+
+	/** Ha sobrevivido: la mision de su nodo, este donde este. */
+	public static function survive()
+	{
+		for (world in OverworldData.listWorlds())
+		{
+			if (world.startsWith('zz_') && world != states.OverworldState.curWorld) continue; // copias de prueba
+			var file = OverworldData.loadCached(world);
+			if (file == null) continue;
+			for (node in file.nodes)
+			{
+				var star:String = OverworldData.takeRaymondStar(world, node);
+				if (star != null) states.OverworldState.raymondSurvived(world, node.id, star);
+			}
+		}
+	}
+
+	/** Se salio de una batalla a medias y es la de este nodo: el menu previo deja volver a ella. */
+	public static function waiting(node:OverworldNodeFile):Bool
+	{
+		if (step == null || node == null || node.song == null) return false;
+		return Paths.formatToSongPath(node.song) == (step == 'survive' ? FIRST_FIGHT : LAST_FIGHT);
+	}
+
+	/** A la escena que toca. */
+	public static function open(?scene:String)
+	{
+		FlxG.save.data.raymondParked = false;
+		FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
+		if (FlxG.sound.music != null) FlxG.sound.music.stop();
+		MusicBeatState.switchState(scene0(scene != null ? scene : step));
+	}
+
+	/** El estado de una escena de Raymond, sea de la primera sesion o de estas. */
+	public static function scene0(scene:String):RaymondState
+		return RaymondFinaleState.SCENES.contains(scene) ? new RaymondFinaleState(scene) : new RaymondState(scene);
+
+	/** Se acabo por ahora: al mapa o, si se abrio el juego a medias, a la portada. `keep`: lo que quedaba sigue esperando (salir de una batalla o de You Are). */
+	public static function leave(keep:Bool = false)
+	{
+		if (!keep) step = null;
+		else
+		{
+			FlxG.save.data.raymondParked = true;
+			FlxG.save.flush();
+		}
+		playing = null;
+		Raymond.playing = false;
+		FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
+		if (fromMap)
+		{
+			fromMap = false;
+			states.OverworldState.backToOverworld();
+		}
+		else MusicBeatState.switchState(new states.TitleState());
+	}
+
+	// ------------------------------------------------------------------ sus dos canciones
+
+	/** Carga You Are o Daisuki. Despues, `LoadingState.loadAndSwitchState(new PlayState())`. */
+	public static function prepareSong(song:String):Bool
+	{
+		if (!states.QuickSongState.prepare(song)) return false;
+		playing = song;
+		Raymond.playing = true;
+		states.OverworldState.fromOverworld = false;
+		PlayState.chartingMode = false;
+		PlayState.deathCounter = 0;
+		if (song == HER_SONG) FlxG.save.data.raymondYouAre = true; // ya se ha jugado contra ella: abierta en Freeplay
+		FlxG.save.flush();
+		#if debug if (Raymond.debugAt > 0) PlayState.startOnTime = Raymond.debugAt * 1000; #end
+		return true;
+	}
+
+	/** De You Are se puede salir y volver otro dia; de Daisuki no hace falta: no se puede perder. */
+	public static function canLeave():Bool
+		return playing == HER_SONG;
+
+	/** Lo que cambia en PlayState con una de las suyas (se llama al crear los escenarios). */
+	public static function setUp(play:PlayState)
+	{
+		if (playing == LAST_SONG) play.noDeath = true; // nada que ganar ni que perder
+		else if (playing == HER_SONG && !canWin()) new states.stages.objects.RaymondDrain();
+	}
+
+	/** Se acabo la cancion. */
+	public static function songOver(won:Bool)
+	{
+		var song:String = playing;
+		playing = null;
+		Raymond.playing = false;
+		if (song == LAST_SONG)
+		{
+			step = null;
+			FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
+			MusicBeatState.switchState(new states.RaymondCreditsState(true));
+			return;
+		}
+		if (won) step = 'talk';
+		open(won ? 'talk' : 'ending2');
+	}
+
+	/** Lo que suelta en el game over de You Are. */
+	public static function gameOverLine():String
+	{
+		var tries:Int = Raymond.count('raymondTriesYouAre');
+		var lines = Raymond.lines('game_over_youare');
+		return Raymond.fill(lines[tries <= lines.length ? tries - 1 : FlxG.random.int(0, lines.length - 1)].text);
+	}
+
+	/** Las que Freeplay ensena cerradas: You Are, hasta jugarla contra ella; Daisuki, hasta el final bueno. */
+	public static function lockedSongs():Array<String>
+	{
+		var list:Array<String> = [];
+		if (FlxG.save.data.raymondYouAre != true) list.push(HER_SONG);
+		if (!ended) list.push(LAST_SONG);
+		return list;
+	}
+}

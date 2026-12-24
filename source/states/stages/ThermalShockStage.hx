@@ -59,6 +59,7 @@ class ThermalShockStage extends DustinStage
 		opponentLine = 0; // Chara
 		cameraTarget = 0;
 		lastStep = -1;
+		replaySteps = true;
 		totalTime = 0;
 		shakeTimer = 0;
 		foreverShake = floating = floating2 = false;

@@ -59,7 +59,16 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 40
+				},
+				{
+					"type": "nogear"
+				}
+			]
 		},
 		{
 			"id": "wl-2",
@@ -85,7 +94,14 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "accuracy",
+					"value": 75
+				}
+			],
+			"item": "catnip"
 		},
 		{
 			"id": "wl-3",
@@ -112,7 +128,17 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "night-of-nights-(classic)"
+			"remix": "night-of-nights-(classic)",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "bad",
+					"value": 3,
+					"text": "Touch 3 Flandre notes or fewer"
+				}
+			]
 		},
 		{
 			"id": "wl-4",
@@ -139,7 +165,21 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "rabbit-hole-metal"
+			"remix": "rabbit-hole-metal",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "bad",
+					"value": 3,
+					"text": "Touch 3 broken hearts or fewer"
+				},
+				{
+					"type": "misses",
+					"value": 60
+				}
+			]
 		},
 		{
 			"id": "castillo",
@@ -166,7 +206,19 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"keyItem": "yin_yang_orb"
+			"keyItem": "yin_yang_orb",
+			"missions": [
+				{
+					"type": "own",
+					"value": 4,
+					"text": "Finish with 4 life stars or more"
+				},
+				{
+					"type": "gauge",
+					"value": 0,
+					"text": "Win without using a bomb"
+				}
+			]
 		},
 		{
 			"id": "palacio",

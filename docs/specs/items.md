@@ -1,6 +1,6 @@
 # Objetos del inventario
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 24/12/2026
 > Diseño aprobado: `docs/PLAN_W1.md` (maquetas 12 a 15, locales); los doce genéricos, `docs/PLAN_SIGUIENTE.md` (lista del usuario, 20/12/2026);
 > los catorce de Super Mario World, maqueta 05e (`.claude/maquetas-plan-siguiente/`, local), aprobada el 20/12/2026
 
@@ -15,9 +15,8 @@ vez**, también iguales; las cartas van aparte (`cards.md`). Solo valen en las c
 | **Paracetamol** (`paracetamol`) | Una vez: cuando la vida baja al 20 % o menos, sube al 60 % (`itemsHealth`, antes que el Starman; solo donde la vida es la barra) | Todas las estrellas de Paracetamol (W2, castillo). Único | 516 (el doble de su EXP, 258; antes 442 con la dificultad 3) |
 | **Butcher's Knife** (`butcher_knife`; el cuchillo de pixel art 16x16 de `art/items/butcher_knife.png`, 21/12/2026) | Cada 10 fallos de la canción (los que borra la goma también cuentan), la vida se rellena hasta la mitad de la barra si estaba por debajo (`PlayState.itemsKnife`: `health = max(health, 1.0)`; suena el `extend` y el objeto salta en el HUD). Con dos puestos no se suman | Todas las estrellas de Butcher Vanity (W3, `w3-7`: ganarla y el combo completo). Único | 326 (el doble de su EXP, 163) |
 
-**Especiales de W4 en adelante** (23/12/2026, elegidos con el usuario; `docs/PLAN_W4_EN_ADELANTE.md`, sección 6). Programados los diecinueve; **colocados, los
-diez de W4 a W9** (en negrita): los demás entran cuando se diseñe su mundo. Son únicos y se venden por el doble de la EXP de su nodo. Lo que hacen en la
-canción está en `source/objects/SpecialItems.hx`. Falta la **Return by Death Syringe** (rebobinar 15 s al morir), que va con W14.
+**Especiales de W4 en adelante** (23/12/2026, elegidos con el usuario; `docs/PLAN_W4_EN_ADELANTE.md`, sección 6). Los veintitrés, programados y colocados (los de W10 a W3X, el 24/12). Son únicos y se venden por el doble de la EXP de su nodo. Lo que hacen en la
+canción está en `source/objects/SpecialItems.hx`; la Return by Death Syringe, en `source/substates/RewindSubState.hx`.
 
 | Objeto | Qué hace | De dónde sale | Se vende por |
 |---|---|---|---|
@@ -39,6 +38,10 @@ canción está en `source/objects/SpecialItems.hx`. Falta la **Return by Death S
 | **Pet Rock** (`pet_rock`) | Nada: se queda en el HUD mirándote | W2X, Crossed Out | 1788 |
 | **Leek** (`leek`) | Las notas largas curan el doble | W2X, Ievan Polkka | 616 |
 | **Catnip** (`catnip`) | Nada: un gato da vueltas en el HUD al ritmo de la canción (`items/catnip_cat`) | WL, OEEA | 320 |
+| **Wind-up Key** (`wind_up_key`) | El contador propio de la canción (batería, termómetro, rumores, mecha, ego, aplausos, calor, miedo, cartuchos o HP) empieza con un 25 % a favor (`Items.windReserve`): esa reserva se gasta antes. En Power Hour, el sueño tarda un 25 % más | W13, Lore | 470 |
+| **Ice Flower** (`ice_flower`) | Donde nada cura (`noHealing`, y el final de Akage), tus notas curan la mitad de lo normal | W13, Thermal Shock | 650 |
+| **Return by Death Syringe** (`return_by_death`) | Al ir a perder (después de los 1-Up), la canción **vuelve 15 s atrás**, con la vida, los puntos, los fallos y el combo de entonces y 2,5 s de protección. Una vez. Los objetos que ya se habían gastado siguen gastados y en gris | W14, Termination | 884 |
+| **Lemon** (`lemon`) | En el Quiz Time de Mesmerizer tacha una respuesta mala de cada pregunta | W14, Mesmerizer | 436 |
 | **Cat Ears** (`cat_ears`) | Los avisos de los ataques de ESPACIO salen medio segundo antes (`PlayState.warnAhead()`; canción a canción, en «Cat Ears», abajo) | W3X, Mew 4 Mew | 630 |
 
 **Cat Ears, canción a canción** (23/12/2026). Se adelanta **el primer aviso** de cada ataque; los que marcan el compás (el «1, 2, 3» de las sierras, el amarillo y
@@ -157,14 +160,16 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 
 ## Key items (23/12/2026)
 
-Cinco, en `Items.KEY_ITEMS`. Cuatro los dan canciones y son los del secreto: `heart_locket` (The Uprising), `garfields_plush` (Cataclysm), `yin_yang_orb` (Hakurei II) y `love_letter` (World of Chaos).
-El quinto, `spell_bookmark`, lo **vende Gaster** en W3 (1200 EXP, una vez) y **no cuenta** para ese secreto: en el game over de un castillo deja volver a la jefa (`docs/specs/danmaku.md`).
+En `Items.KEY_ITEMS`. Cuatro los dan canciones y son los del secreto (`Items.SECRET_KEYS`: sin ellos, Raymond se escapa al meter el código, `raymond.md`): `heart_locket` (The Uprising), `garfields_plush` (Cataclysm), `yin_yang_orb` (Hakurei II) y `love_letter` (World of Chaos).
+Otros tres son de la historia de Raymond: `shutdown_note` (Hellbent; ENTER la abre, con el código y su `COPY`), `glitched_item` (Gaster, W5) y `task_killer` (`task-killer.md`).
+El otro, `spell_bookmark`, lo **vende Gaster** en W3 (1200 EXP, una vez) y **no cuenta** para ese secreto: en el game over de un castillo deja volver a la jefa (`docs/specs/danmaku.md`).
 
 - No ocupan bolsa, no se ponen en uso, no se tiran ni se venden. Se guardan en `keyItems` (`Items.keys/hasKey/giveKey/keyInfo`), que cuenta como
   partida del modo historia (`ProgressSetter.STORY_FIELDS`).
 - Los da un nodo con `keyItem: "<id>"` al tener todas sus estrellas, con el mismo cuadro de premio («KEY ITEM», sin mirar la bolsa), una sola vez.
   El menú previo lo anuncia donde iría el objeto.
-- Se ven en el inventario, página KEY ITEMS (entre CARDS y HELP), tres por fila: el que falta sale en silueta con «???».
+- Se ven en el inventario, página KEY ITEMS (entre CARDS y HELP), **igual que la lista de objetos** (icono, nombre y descripción al lado; 24/12/2026, petición del usuario) pero sin USE ni DROP. Los cuatro del secreto que faltan salen
+  en silueta con «???»; los demás, solo cuando se tienen.
 - Sus dibujos, y los de los objetos nuevos, están en `art/items/<id>.png`: `tools/build_items.py` mete en el atlas todo lo que haya allí (cambiar
   el PNG y volver a ejecutarlo basta).
 - El **? Block** solo da lo que ya se podría comprar con el star power que se tiene (`Items.blockPool()`).
@@ -186,6 +191,7 @@ El quinto, `spell_bookmark`, lo **vende Gaster** en W3 (1200 EXP, una vez) y **n
 
 | Fecha | Cambio |
 |---|---|
+| 24/12/2026 | Colocados los de W10 a W3X; nuevos la Return by Death Syringe, la Wind-up Key, la Ice Flower y el Lemon; tres key items de Raymond; la página KEY ITEMS, como la de objetos |
 | 23/12/2026 | Colocados el Stale Popcorn (W8) y el Glow Stick (W9); Cat Ears en Powerscaling, Rempalago, Fantasy Girl 01 y Power Hour |
 | 23/12/2026 | Diecinueve objetos especiales de W4 en adelante (Tsundere Cupcake sustituye a las Safety Goggles); colocados Bible, Rosary, Old Ring y Task Manager |
 | 23/12/2026 | Los 35 dibujos de GPT al estilo de SMW sustituyen a los míos en `art/items/` |

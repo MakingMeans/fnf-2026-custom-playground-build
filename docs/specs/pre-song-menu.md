@@ -36,6 +36,7 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
   (encontrar el secreto de la canción), `with` (ganar con la carta o el objeto `key` en uso), `holds` (soltar `value` notas largas o menos; `holdsLost`) y `ghost` (pulsar en
   vacío `value` veces o menos; `ghostTaps`). Y una más ese día, por Zavodila: `revive` («Win after a 1-Up saves you»), ganar en la misma partida en que un 1-Up te ha salvado
   (`PlayState.livesSpent`, que suma `itemSavesLife`); en el editor, `salvado`.
+  **`raymond`** (24/12/2026, solo Broken Reality): «Survive Raymond». Como `danmaku`, no la da `takeStars`: la da `RaymondFinale.survive()` al aguantar su batalla (`raymond.md`). Mientras falte, superar la canción no abre `unlocks`.
 - **Texto propio** (23/12/2026): `text`, opcional, cambia lo que se lee (en inglés): los huesos de Atrocity, los caparazones de Paranoia, las palmadas, los anillos...
   Sin él, sale el texto general del tipo.
 - **Id de misión** (21/12/2026): un campo `id` opcional en la misión (`{"type":"dodge","id":"0","value":0}`) deja tener dos del mismo tipo en un
@@ -65,6 +66,8 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
   sin PLAY: solo BACK (con el corazón puesto), con el récord y la precisión de la fila «Best». Sin remix, BACK ocupa el sitio de PLAY; con remix, arriba y abajo siguen
   cambiando entre NORMAL y REMIX (en blanco, sin poder jugarlo). No escribe nada en la partida.
 
+- **RAYMOND** (24/12/2026): si se salió de una de sus batallas a medias, el nodo de Broken Reality o de Unbeatable tiene una opción más en el hueco de NORMAL/REMIX, y PLAY vuelve a la batalla sin jugar la canción (`RaymondFinale.waiting`).
+
 ## Invariantes (no romper)
 
 - Los iconos de abajo a la derecha van **sin texto** y las cartas y los objetos no se prestan los huecos (decisión del usuario, 19/12/2026).
@@ -79,6 +82,7 @@ y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. Con `-check-worlds` se a
 
 | Fecha | Cambio |
 |---|---|
+| 24/12/2026 | Misión `raymond` y la opción RAYMOND; misiones de W1X y W10 a W3X (408 estrellas en total) |
 | 23/12/2026 | Misión `revive` (Zavodila), y la llave escondida de Sorry Missclick (`world9_key`) |
 | 23/12/2026 | Nueve misiones nuevas (`combo`, `bad`, `steady`, `gauge`, `own`, `secret`, `with`, `holds`, `ghost`) y el texto propio de cada misión |
 | 19/12/2026 | Hecho: menú, estrellas, misiones, remixes y EXP con multiplicador |

@@ -22,7 +22,8 @@ pendientes. Leer solo lo que pida la tarea.
 | El menú previo a una canción, las estrellas de los niveles o cuánta EXP da cada una | `specs/pre-song-menu.md` |
 | La pantalla de códigos | `specs/codes.md` |
 | La intro, la portada, el menú principal o los logros | `specs/title-and-menu.md` |
-| Raymond: la primera sesión, la key card, el susto, el cambio de icono, sus visitas o las charlas de los castillos | `specs/raymond.md` (lo que falta de su historia, en `PLAN_RAYMOND.md`) |
+| Raymond: la primera sesión, la key card, el susto, el cambio de icono, sus visitas o las charlas de los castillos | `specs/raymond.md` (el reparto de su historia, en `PLAN_RAYMOND.md`) |
+| El TASK KILLER: el objeto glitcheado de Gaster, sus dos códigos y los ocho candados | `specs/task-killer.md` |
 | El dibujo de un logro nuevo (pixel art, colores, chapa del mundo) | `specs/achievement-art.md` |
 | Flujo entre pantallas, opciones, música y bucles | `specs/menus-and-flow.md` |
 | El menú de pausa de siempre (al estilo de Touhou 11) | `specs/pause-menu.md` |
@@ -32,8 +33,8 @@ pendientes. Leer solo lo que pida la tarea.
 | Saber cómo se diseñó el W1 nuevo y qué decidió Claude por su cuenta al programarlo | `PLAN_W1.md`, `PLAN_W1_TRABAJO.md` y `DECISIONES_W1.md` |
 | W2 (canciones, misiones y premios), programado y por corregir; la auditoría de W1 y W2 | `PLAN_W2.md` |
 | W3 (canciones, misiones, premios y sinergias), programado y por corregir | `PLAN_W3.md` |
-| De W4 en adelante (canción de cada nodo, mecánicas, misiones, premios, objetos, bloques y danmakus): W4 a W9 programados; W1X y W10 a W3X, definidos con él y sin programar | `PLAN_W4_EN_ADELANTE.md` |
-| La historia: Raymond, la primera sesión, el código de 32 caracteres, los finales y el TASK KILLER (sin programar) | `PLAN_RAYMOND.md` |
+| De W4 en adelante (canción de cada nodo, mecánicas, misiones, premios, objetos, bloques y danmakus): todos programados (24/12/2026) | `PLAN_W4_EN_ADELANTE.md` |
+| La historia: Raymond, la primera sesión, el código de 32 caracteres, los finales y el TASK KILLER (programada el 24/12/2026) | `PLAN_RAYMOND.md` |
 | Portar o arreglar una canción | `specs/songs.md` → `SONG_PORTS.md` (sección de la canción) |
 | Saber qué mod hay en cada carpeta de `D:/fnf-mods`, su motor, sus canciones y si su código es público | `MODS_ORIGEN.md` |
 | Portar una canción de la cuarta tanda: orden, dificultad, memoria y decisiones | `PLAN_CUARTA_TANDA.md` |
@@ -54,7 +55,7 @@ docs/
     overworld-map.md   overworld-data.md   overworld-editor.md   worlds.md   world-graph.md
     gaster-shop.md     cards.md            danmaku.md            codes.md
     items.md           pre-song-menu.md    freeplay.md
-    raymond.md
+    raymond.md         task-killer.md
     title-and-menu.md  menus-and-flow.md   songs.md              engine-changes.md
     achievement-art.md
   guides/

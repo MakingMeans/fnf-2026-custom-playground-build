@@ -113,6 +113,7 @@ class PibbyStage extends BaseStage
 
 	override function create()
 	{
+		replaySteps = true;
 		initState();
 		mid = true;
 		buildLab();

@@ -125,7 +125,7 @@ class Drowsiness
 
 		time += elapsed;
 		punch = Math.max(0, punch - elapsed * 7);
-		level += (RATE + RATE_MORE * next) * elapsed * play.playbackRate;
+		level += (RATE + RATE_MORE * next) * (1 - backend.Items.windReserve() / 100) * elapsed * play.playbackRate; // Wind-up Key: entra un 25 % mas despacio
 		if (pressed(elapsed))
 		{
 			level -= PRESS;

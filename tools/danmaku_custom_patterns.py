@@ -47,3 +47,8 @@ PATTERNS['DM_MEILING_MANDALA_RAIN'] = {'type': 'rain', 'bullet': 'rice', 'color'
 from danmaku_boss_patterns import PATTERNS as _BOSSES  # noqa: E402
 
 PATTERNS.update(_BOSSES)
+
+# las dos batallas de Raymond (24/12/2026)
+from danmaku_raymond import PATTERNS as _RAYMOND  # noqa: E402
+
+PATTERNS.update(_RAYMOND)

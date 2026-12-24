@@ -45,8 +45,9 @@ class NesBeatStage extends NesBeatBase
 		return tween;
 	}
 
+	/** Mientras dura, lo que curan las notas se pierde: por eso va con la velocidad de la canción (a 4x mataba jugando perfecto). */
 	function healthTo(value:Float, time:Float = 0.1)
-		tw(play, {health: value}, time, {ease: FlxEase.quadOut});
+		tw(play, {health: value}, time / play.playbackRate, {ease: FlxEase.quadOut});
 
 	/** "Triggers Unbeatable" del mod. `raw2` es value2 tal cual (el 18 y el 5.5 lo leen como texto). */
 	function unbeatable(trigger:Float, raw2:String, time:Float)

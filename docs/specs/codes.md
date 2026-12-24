@@ -41,6 +41,7 @@ callada, ENTER/ESC lo cortan), `message`; `warning` = aviso antes (OK / ESC). Co
 
 ## Comportamiento
 
+- Los dos códigos del TASK KILLER (`ARG_SYBER_XXXX` y `VERIFY_BUILD_XXXX`) no están en `codes.json`: salen de la partida y no se apuntan en la hoja (`specs/task-killer.md`).
 - La nota **no es un objeto**: no ocupa sitio en el inventario. En el menú previo del nodo sale como "A strange note" y, al ganarla, un cuadro en el mapa dice el código.
 - Desde ese momento el código está escrito en la hoja de la pantalla de códigos; después de usarlo se ve más claro.
 - Escribirlo **sin tener la nota** no hace nada: sale "You, as a player, shouldn't know about that...".

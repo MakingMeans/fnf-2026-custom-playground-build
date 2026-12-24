@@ -122,8 +122,8 @@ class RaymondState extends MusicBeatState
 		dark.updateHitbox();
 		add(dark);
 
-		var visit:Bool = scene == 'visit';
-		add(dialogue = new RaymondDialogue(BOX_X, visit ? 440 : BOX_Y, BOX_W, visit ? 150 : BOX_H));
+		var box:Array<Int> = boxFrame();
+		add(dialogue = new RaymondDialogue(BOX_X, box[0], BOX_W, box[1]));
 		dialogue.visible = false;
 		add(voice = new RaymondDialogue(90, 280, 1100, 160, false));
 		voice.visible = false;
@@ -137,6 +137,10 @@ class RaymondState extends MusicBeatState
 
 		start();
 	}
+
+	/** Donde va el cuadro y lo que mide de alto. */
+	function boxFrame():Array<Int>
+		return scene == 'visit' ? [440, 150] : [BOX_Y, BOX_H];
 
 	/** Cada escena, desde su principio. Las que no estan en la lista de arriba son atajos para las pruebas (-raymond). */
 	function start()
@@ -1197,6 +1201,7 @@ class RaymondState extends MusicBeatState
 
 	override function destroy()
 	{
+		if (FlxG.sound.music != null) FlxG.sound.music.pitch = 1; // si no, la musica del mapa o de la portada saldria igual de lenta
 		FlxG.stage.window.onTextInput.remove(onTextInput);
 		FlxG.stage.window.onKeyDown.remove(onKeyDown);
 		FlxG.stage.window.textInputEnabled = prevTextInput;

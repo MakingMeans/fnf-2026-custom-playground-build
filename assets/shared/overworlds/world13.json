@@ -59,7 +59,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "steady",
+					"value": 30
+				},
+				{
+					"type": "accuracy",
+					"value": 93
+				}
+			]
 		},
 		{
 			"id": "w13-2",
@@ -85,7 +95,19 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Always wind the suit up in time"
+				},
+				{
+					"type": "combo",
+					"value": 400
+				}
+			],
+			"item": "wind_up_key"
 		},
 		{
 			"id": "w13-3",
@@ -111,7 +133,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't take a single bad pill"
+				},
+				{
+					"type": "accuracy",
+					"value": 93
+				}
+			]
 		},
 		{
 			"id": "w13-4",
@@ -137,7 +170,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "accuracy",
+					"value": 91
+				}
+			]
 		},
 		{
 			"id": "w13-5",
@@ -163,7 +202,20 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "gauge",
+					"value": 70,
+					"text": "Never let it get over 70% hot"
+				},
+				{
+					"type": "dodge",
+					"value": 2,
+					"text": "Take 2 hits or fewer to the heart"
+				}
+			],
+			"item": "ice_flower"
 		},
 		{
 			"id": "castillo",
@@ -190,7 +242,16 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "suffering-siblings-v3"
+			"remix": "suffering-siblings-v3",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "misses",
+					"value": 40
+				}
+			]
 		},
 		{
 			"id": "w13-6",
@@ -216,7 +277,19 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "space",
+					"value": 0,
+					"text": "Object to every single lie"
+				},
+				{
+					"type": "dodge",
+					"value": 2,
+					"text": "Take 2 hits or fewer to the heart"
+				}
+			]
 		},
 		{
 			"id": "w13-7",
@@ -242,7 +315,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Dodge every shotgun blast"
+				},
+				{
+					"type": "fc"
+				}
+			]
 		},
 		{
 			"id": "castillo-final",
@@ -274,8 +357,18 @@
 			"missions": [
 				{
 					"type": "danmaku"
+				},
+				{
+					"type": "dodge",
+					"value": 5
+				},
+				{
+					"type": "dodge",
+					"id": "all",
+					"value": 0
 				}
 			],
+			"note": "PIPIPI CRIES",
 			"note": "PIPIPI CRIES"
 		},
 		{
@@ -350,7 +443,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "health",
+					"value": 50
+				},
+				{
+					"type": "misses",
+					"value": 17
+				}
+			],
+			"keyItem": "shutdown_note"
 		},
 		{
 			"id": "castillo-bowser",
@@ -376,7 +480,21 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 2,
+					"text": "Miss 2 attacks or fewer"
+				},
+				{
+					"type": "misses",
+					"value": 33
+				},
+				{
+					"type": "raymond"
+				}
+			]
 		},
 		{
 			"id": "lost-world",

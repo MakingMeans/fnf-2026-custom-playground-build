@@ -194,6 +194,7 @@ def port_scripts():
         if name == 'hud-videos.lua':
             for old, new in VIDEO_NAMES.items():
                 text = replace_once(text, 'name = "%s",' % old, 'name = "%s",' % new, name) if ('name = "%s",' % old) in text else text
+            text = replace_once(text, 'function onStepHit()\n', "function onStepHit()\n    if getProperty('replaying') then return end -- empezando a mitad: ese video ya paso\n", name)
         elif name == 'hud-intro.lua':
             # el rotulo de botplay va dentro de uiGroup (que ya se oculta): el mod lo dejaba oculto para siempre,
             # asi que con botplay no salia nunca
@@ -240,6 +241,7 @@ var waiting:Bool = false;
 function onCreate()
 {
 	game.skipCountdown = true;
+	if (PlayState.startOnTime > 0) return; // a mitad (la jeringa, «jugar desde aqui»): sin entrada
 	cover = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 	cover.cameras = [game.camOther];
 	game.add(cover);
@@ -248,6 +250,7 @@ function onCreate()
 // la primera vez se para la cancion y se abre el video; cuando ya avanza, se vuelve a llamar y sigue
 function onStartCountdown()
 {
+	if (PlayState.startOnTime > 0) return Function_Continue;
 	if (intro != null || waiting) return waiting ? Function_Stop : Function_Continue;
 
 	intro = game.startVideo('yararara/1', true, false, false, true);

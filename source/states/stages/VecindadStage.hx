@@ -29,6 +29,7 @@ class VecindadStage extends CopyPasteStage
 	{
 		super.create();
 		lean = 12.5;
+		replaySteps = true;
 		boomEvery = 4;
 		add(yard = sprite('vecindad/yard', -600, 200));
 		add(quicoBack = animated('vecindad/quico-bg', 'Quico_Background Idle', -700, 200, 15));

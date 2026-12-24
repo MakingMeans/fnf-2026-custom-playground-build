@@ -81,6 +81,7 @@ class CorneredStage extends DustinStage
 		opponentLine = 0;
 		cameraTarget = 0;
 		lastStep = -1;
+		replaySteps = true;
 		boneOn = false;
 		snowOn = snowOnCamera = false;
 		snowTime = FlxG.random.float(10, 100);

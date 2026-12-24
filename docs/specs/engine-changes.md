@@ -75,6 +75,15 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 - **Cuenta atrás eliminada**: `cacheCountdown()` vacío, sin sprites ni sonidos `intro*`; se conserva el tiempo
   (5 pulsos) y `onCountdownTick`/`countdownTick`. `createCountdownSprite()` borrada; `countdownReady/Set/Go` quedan
   como campos pero ya no se crean.
+- **Empezar una canción a mitad** (`startOnTime`: la jeringa, «jugar desde aquí», `-start`; 24/12/2026): los escenarios con `BaseStage.replaySteps` y los guiones Lua y HScript (`onStepHit`, `onBeatHit`) reciben uno a uno los pasos que se han saltado, y los eventos del chart se lanzan en su sitio
+  (`PlayState.replaySteps`), con sus tweens y temporizadores avanzando lo que dura cada paso y sin sonidos. Antes los que llevan `lastStep` los corrían de golpe y las transiciones se pisaban (pantalla
+  negra en Cataclysm). Un escenario nuevo que cambie cosas en `stepHit` o `beatHit` debe poner `replaySteps = true` en su `create`;
+  si reparte sus pasos desde `update` (Gorefield), que los corra también en `stepHit` cuando `play.replaying`. Lo que esos pasos hagan a la vida, a los fallos o a las misiones no cuenta: se guarda antes y
+  se vuelve a poner después (`RewindSubState.snapshot` / `apply`), y mientras tanto los ataques se dan por esquivados sin gastar nada.
+  Hasta que la canción suena, `MusicBeatState` no da pasos (`waitingSong`): si no, el primero ya traía el número de la mitad y los escenarios con `lastStep` se los saltaban.
+  `PlayState.startVideo` no abre nada durante el repaso; un guion que cree vídeos por su cuenta mira `getProperty('replaying')` (Yararara) y su vídeo de entrada, `PlayState.startOnTime > 0`.
+  El `startSong` de los escenarios va antes del repaso (sus fundidos llegan acabados), con `play.startedMid` a verdadero para que el rótulo del título no salga otra vez. Un escenario que arranque un vídeo desde
+  un evento o un paso pregunta `play.videoAt(video)`: por dónde tiene que ir (ms), o -1 si ya habría acabado (Dismantle, Barnacles).
 - **SongCard**: en `startCountdown()`, si `songCard && startOnTime <= 0`, llama a `showSongCard()`
   (`objects/SongCard`, estilo en `data/<canción>/songcard.json`; sin él, `jukebox`, la barra de FNF 2024 Copy-Paste con «mod - canción»). Las stages con rótulo propio
   ponen `songCard = false`.

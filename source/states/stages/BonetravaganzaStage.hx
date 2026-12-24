@@ -89,6 +89,7 @@ class BonetravaganzaStage extends DustinStage
 		opponentLine = 0; // Papyrus
 		cameraTarget = 0;
 		lastStep = -1;
+		replaySteps = true;
 		autoTitleCard = false; // sale en el paso 292
 		play.skipCountdown = true; // introLength = 1 y la cuenta atras del principio cancelada (sale en el paso 144)
 		skipDone = false;

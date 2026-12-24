@@ -106,6 +106,7 @@ class UprisingStage extends DustinStage
 		opponentLine = 0; // Tankman
 		autoTitleCard = false; // los rotulos son text_appear2 (paso 40) y text_appear (Pico, paso 1344)
 		lastStep = -1;
+		replaySteps = true;
 		time = floatPhase = drummerPhase = playerLastHit = 0;
 		floatRadius = targetRadius = 20;
 		floatSpeed = targetSpeed = 2;

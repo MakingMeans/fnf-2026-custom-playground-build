@@ -41,6 +41,11 @@ class Achievements {
 		createAchievement('two_keys',				{name: "Just the Two of Us", description: "Finish a Song pressing only two keys."});
 		// la primera sesion con Raymond, acabada (24/12/2026): lo da el menu principal, la primera vez que se llega
 		createAchievement('raymond_met',			{name: "Shady Download", description: "Meet Raymond. She already knew you.", hidden: true});
+		// sus cuatro finales (states/RaymondFinaleState), ocultos
+		createAchievement('raymond_bad1',			{name: "Desk Ornament", description: "See the first bad ending.", hidden: true});
+		createAchievement('raymond_bad2',			{name: "Still Running", description: "See the second bad ending.", hidden: true});
+		createAchievement('raymond_bad3',			{name: "Access Denied", description: "See the third bad ending.", hidden: true});
+		createAchievement('raymond_good',			{name: "End Task", description: "See the good ending.", hidden: true});
 		// exploracion (los da OverworldState.checkAchievements al entrar al mapa, si la partida ya los cumple)
 		createAchievement('warp_zone',				{name: "Welcome to the Warp Zone", description: "Visit the Warp Zone."});
 		createAchievement('first_switch',			{name: "Click!", description: "Press your first switch."});
@@ -83,6 +88,33 @@ class Achievements {
 		createAchievement('world9_complete',		{name: "Over the Falls", description: "Get every star and every secret exit\nin Niagara Falls."});
 		createAchievement('world9_nohit',			{name: "Not a Drop", description: "Beat the castle danmaku of Niagara Falls\nwithout getting hit."});
 		createAchievement('world9_nobomb',			{name: "Against the Current", description: "Beat the castle danmaku of Niagara Falls\nwithout using a bomb."});
+		createAchievement('world10_castle',		{name: "Free Download", description: "Beat the last castle of the Dwelling of\nDoom."});
+		createAchievement('world10_complete',		{name: "Doom Sweet Doom", description: "Get every star and every secret exit in\nthe Dwelling of Doom."});
+		createAchievement('world10_nohit',			{name: "Dry Feet", description: "Beat the castle danmaku of the Dwelling of\nDoom without getting hit."});
+		createAchievement('world10_nobomb',		{name: "Hold Your Breath", description: "Beat the castle danmaku of the Dwelling of\nDoom without using a bomb."});
+		createAchievement('world11_castle',		{name: "Skyfall", description: "Beat the last castle of the Sky Sanctuary."});
+		createAchievement('world11_complete',		{name: "Cloud Nine", description: "Get every star and every secret exit in\nthe Sky Sanctuary."});
+		createAchievement('world11_nohit',			{name: "Fresh Snow", description: "Beat the castle danmaku of the Sky\nSanctuary without getting hit."});
+		createAchievement('world11_nobomb',		{name: "Snowball Fight", description: "Beat the castle danmaku of the Sky\nSanctuary without using a bomb."});
+		createAchievement('world12_castle',		{name: "Trick or Treat", description: "Beat the castle of the Circle of the Moon."});
+		createAchievement('world12_complete',		{name: "Full Moon", description: "Get every star and every secret exit in\nthe Circle of the Moon."});
+		createAchievement('world12_nohit',			{name: "Moonwalk", description: "Beat the castle danmaku of the Circle of\nthe Moon without getting hit."});
+		createAchievement('world12_nobomb',		{name: "One Small Step", description: "Beat the castle danmaku of the Circle of\nthe Moon without using a bomb."});
+		createAchievement('world13_castle',		{name: "Let There Be Dark", description: "Beat the skull castle of the Valley of\nDespair."});
+		createAchievement('world13_complete',		{name: "Despair No More", description: "Get every star and every secret exit in\nthe Valley of Despair."});
+		createAchievement('world13_nohit',			{name: "Sunscreen", description: "Beat the castle danmaku of the Valley of\nDespair without getting hit."});
+		createAchievement('world13_nobomb',		{name: "Nuclear Treaty", description: "Beat the castle danmaku of the Valley of\nDespair without using a bomb."});
+		createAchievement('world14_castle',		{name: "Triple Victory", description: "Beat the dread castle of the Abyss of\nSorrow."});
+		createAchievement('world14_complete',		{name: "Bottom of the Abyss", description: "Get every star and every secret exit in\nthe Abyss of Sorrow."});
+		createAchievement('world14_nohit',			{name: "Bloodless", description: "Beat the castle danmaku of the Abyss of\nSorrow without getting hit."});
+		createAchievement('world14_nobomb',		{name: "No Garlic Needed", description: "Beat the castle danmaku of the Abyss of\nSorrow without using a bomb."});
+		createAchievement('world1x_complete',		{name: "Golden Hour", description: "Get every star and every secret exit in\nthe Twilight Pass."});
+		createAchievement('world2x_castle',		{name: "No More Mondays", description: "Beat the castle of the Belmont Pass."});
+		createAchievement('world2x_complete',		{name: "Family Tradition", description: "Get every star and every secret exit in\nthe Belmont Pass."});
+		createAchievement('worldl_castle',			{name: "Shrine Visit", description: "Beat the castle of the Lost World."});
+		createAchievement('worldl_complete',		{name: "Lost and Found", description: "Get every star and every secret exit in\nthe Lost World."});
+		createAchievement('world3x_castle',		{name: "Last Dance", description: "Beat the castle of the Rondo of Return."});
+		createAchievement('world3x_complete',		{name: "Full Circle", description: "Get every star and every secret exit in\nthe Rondo of Return."});
 		// star power (21/12/2026): se dan al volver al mapa, si la cuenta de OverworldData.starPower() ya llega (STAR_POWER_STEPS)
 		createAchievement('star_power_1',			{name: "A Star Is Born", description: "Reach 1 star power."});
 		createAchievement('star_power_8',			{name: "Star Collector", description: "Reach 8 star power."});
@@ -91,6 +123,9 @@ class Achievements {
 		createAchievement('star_power_67',			{name: "Six Seven Stars", description: "Reach 67 star power."});
 		createAchievement('star_power_70',			{name: "Seventy Shining", description: "Reach 70 star power."});
 		createAchievement('star_power_120',			{name: "Every Star in the Sky", description: "Reach 120 star power."});
+		createAchievement('star_power_200',		{name: "Respect", description: "Reach 200 star power."});
+		createAchievement('star_power_350',		{name: "Brighter Than Her", description: "Reach 350 star power."});
+		createAchievement('star_power_408',		{name: "There Are No More Stars", description: "Reach 408 star power."});
 		// muertes en canciones (del mapa y de Freeplay; no las del danmaku): PlayState.countDeath
 		createAchievement('death_1',				{name: "First Blue Balls", description: "Die for the first time."});
 		createAchievement('death_10',				{name: "Getting Used to It", description: "Die 10 times.", maxScore: 10, maxDecimals: 0});
@@ -108,7 +143,7 @@ class Achievements {
 	}
 
 	/** Los escalones de star power con logro (`star_power_<n>`); los mira OverworldState.checkAchievements. */
-	public static final STAR_POWER_STEPS:Array<Int> = [1, 8, 30, 50, 67, 70, 120];
+	public static final STAR_POWER_STEPS:Array<Int> = [1, 8, 30, 50, 67, 70, 120, 200, 350, 408];
 
 	public static var achievements:Map<String, Achievement> = new Map<String, Achievement>();
 	public static var variables:Map<String, Float> = [];

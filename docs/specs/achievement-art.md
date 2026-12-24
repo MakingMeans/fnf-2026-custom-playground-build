@@ -35,8 +35,8 @@ su grupo, un fondo tramado oscuro de ese color y, encima, **un dibujo que ya est
 | Explorar | `(70, 200, 80)` verde | Warp Zone, primer interruptor, primer objeto, primer secreto |
 | Morir | `(232, 60, 60)` rojo | 1, 10, 50 y 67 muertes |
 | Canciones | `(168, 96, 255)` violeta | los de Psych al jugar: viernes, menos del 30 %, 95 %, cantar 10 s, sin volver al reposo, dos teclas |
-| Ocultos | `(40, 196, 196)` turquesa | los dos ocultos de Psych: Debugger y Pessy |
-| Star power | `(255, 110, 180)` rosa | 1, 8, 30, 50, 67, 70 y 120 de star power (21/12/2026) |
+| Ocultos | `(40, 196, 196)` turquesa | los dos ocultos de Psych (Debugger y Pessy) y los cinco de Raymond |
+| Star power | `(255, 110, 180)` rosa | 1, 8, 30, 50, 67, 70 y 120 de star power (21/12/2026); 200, 350 y 408 (24/12/2026) |
 
 **La chapa del mundo**: los logros de un mundo llevan arriba a la izquierda un rectángulo negro de 13x9 con el color del mundo dentro (de 1,1 a 11,7) y
 `W<n>` en blanco, sin borde (la W en 2,2 y el número en 8,2). Colores: W1 `(72, 186, 60)` verde, W2 `(226, 84, 34)` naranja, W3 `(88, 120, 210)` azul violáceo (de prueba, 21/12/2026), W4 `(196, 40, 48)` rojo y W5 `(128, 136, 152)` acero (de prueba, 23/12/2026); los demás, al diseñar
@@ -75,7 +75,7 @@ descripción van en el menú.
 | `world1_complete` | mapa | la estrella llena del menú previo (`items/stars`, `menu_full`), 10 px más arriba | W1 y `100%` |
 | `world1_nohit` | danmaku | Reimu (`danmaku/sprites`, `reimu_default_`) | W1 |
 | `world1_nobomb` | danmaku | la bomba del danmaku (`item_bomb`) | W1, tachada |
-| `world2_*` a `world9_*` | mapa y danmaku | los mismos cuatro dibujos que W1 (`castle`, `complete`, `nohit`, `nobomb`) | la chapa W2 (naranja), W3 (azul violáceo), W4 (rojo), W5 (acero), W6 (verde oliva), W7 (añil), W8 (turquesa) o W9 (azul agua) |
+| `world2_*` a `world14_*`, y `world1x_complete`, `world2x_*`, `world3x_*` y `worldl_*` (sin danmaku: solo castillo y 100 %) | mapa y danmaku | los mismos cuatro dibujos que W1 (`castle`, `complete`, `nohit`, `nobomb`) | la chapa W2 (naranja), W3 (azul violáceo), W4 (rojo), W5 (acero), W6 (verde oliva), W7 (añil), W8 (turquesa) o W9 (azul agua) |
 
 ## Invariantes (no romper)
 

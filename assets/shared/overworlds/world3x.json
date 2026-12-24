@@ -59,7 +59,19 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "own",
+					"value": 8,
+					"text": "Finish with 8 HP or more"
+				},
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single broken heart"
+				}
+			]
 		},
 		{
 			"id": "x3-2",
@@ -86,7 +98,17 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "mew-4-mew-(meaner-mix)"
+			"remix": "mew-4-mew-(meaner-mix)",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "misses",
+					"value": 25
+				}
+			],
+			"item": "cat_ears"
 		},
 		{
 			"id": "castillo",
@@ -113,7 +135,17 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"keyItem": "love_letter"
+			"keyItem": "love_letter",
+			"missions": [
+				{
+					"type": "fc"
+				},
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single Markov note"
+				}
+			]
 		},
 		{
 			"id": "x3-3",
@@ -139,7 +171,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "space",
+					"value": 0,
+					"text": "Don't miss a single clap"
+				},
+				{
+					"type": "combo",
+					"value": 300
+				}
+			]
 		},
 		{
 			"id": "salida-w1",

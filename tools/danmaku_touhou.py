@@ -12,6 +12,8 @@ import glob, math, os, re, shutil, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+import danmaku_raymond
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'art', 'touhou_combate'); PIXEL = os.path.join(ROOT, 'art', 'danmaku_pixel')
 OUT = os.path.join(ROOT, 'assets', 'shared', 'images', 'danmaku')
@@ -245,6 +247,7 @@ def build(old):
     F['item_powermini'] = up(cut(I, 0, 208), .6); F['item_pointmini'] = up(cut(I, 16, 208), .6)
     F['focus_ring'] = up(cut(I, 0, 16, 64)); F['hitbox'] = fit(small(32, 'red'), 10, 10)
     F['shadow'] = shadow(); F['magic_circle'] = up(cut(I, 128, 80, 128), 1.15)
+    F.update(danmaku_raymond.frames())  # las balas y el sprite de Raymond (24/12/2026)
     return F
 
 
@@ -327,6 +330,7 @@ def original():
         if re.match(r'(lean_)?(reimu|marisa)_(default|kourindou|pc98|blue|green|black|purple)_\d', n):  # su punto de impacto es el (24, 26) de 48x48: con cuatro filas mas, el centro
             pad = Image.new('RGBA', (im.width, im.height + 4)); pad.paste(im, (0, 0)); im = pad
         cells[n] = double(im)
+    cells.update(danmaku_raymond.frames())  # Raymond sale igual en los dos juegos de dibujos
     sheet, place = pack(cells); sheet.save(os.path.join(to, 'sprites.png'), optimize=True); write_xml(os.path.join(to, 'sprites.xml'), place)
     for f in glob.glob(os.path.join(PIXEL, 'effects', '*.png')): double(Image.open(f).convert('RGBA')).save(os.path.join(to, 'effects', os.path.basename(f)), optimize=True)
     double(Image.open(os.path.join(PIXEL, 'masterspark.png')).convert('RGBA')).save(os.path.join(to, 'masterspark.png'), optimize=True)
@@ -368,7 +372,7 @@ def pack(F, width=2048):
 def main():
     old = read_pixel(); new = build(old); left = []; touhou = {re.sub(r'_\d+$', '', k) for k in new if re.search(r'_\d+$', k)}
     for n in list(new):
-        if n not in old and not re.match(r'(boss|bossmove)_|mandragora|fairycannon|youmu_petalo', n): print('nombre que no existia:', n)
+        if n not in old and not re.match(r'(boss|bossmove)_|mandragora|fairycannon|youmu_petalo|raymond_', n): print('nombre que no existia:', n)
     for n, im in old.items():
         if n in new: continue
         base = re.sub(r'_?\d+$', '', n)

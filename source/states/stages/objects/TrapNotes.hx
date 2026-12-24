@@ -26,6 +26,7 @@ class TrapNotes
 			note.x += FlxG.width / 2;
 			note.noteType = type;
 			note.texture = image;
+			note.rgbShader.enabled = false; // dibujo con su color: fuera de los videos de Vocaloid las flechas si llevan RGB
 			note.offsetX -= (note.width - Note.swagWidth) / 2; // puede ser mayor que una flecha: centrada en su carril
 			note.offsetY -= (note.height - Note.swagWidth) / 2;
 			note.hitCausesMiss = true;

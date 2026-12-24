@@ -159,6 +159,7 @@ class GorefieldStage extends CodenameStage
 		bopPower = 1;
 
 		lastStep = -1;
+		replaySteps = true;
 		laneHit = [false, false, false, false];
 		tintColors = [for (i in 0...4) new GorefieldColor(FlxColor.WHITE)];
 		forcedBot = false;
@@ -412,11 +413,14 @@ class GorefieldStage extends CodenameStage
 
 	override function updateBops() {} // los bops van en runSteps (beatHit de stage_camzooming.hx)
 
+	/** Empezando a mitad, PlayState repasa los pasos saltados por aqui; tocando, van en update. */
+	override function stepHit() if (play.replaying) runSteps();
+
 	/** Cada paso, pulso y compas una vez (Codename: stepHit, beatHit, measureHit). */
 	function runSteps()
 	{
-		if (!play.startedCountdown) return;
-		var step:Int = play.curStep;
+		if (!play.startedCountdown || play.waitingSong()) return;
+		var step:Int = play.replaying ? curStep : play.curStep;
 		while (lastStep < step)
 		{
 			lastStep++;

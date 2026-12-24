@@ -174,6 +174,7 @@ class HakureiStage extends CodenameStage
 	var hud:HakureiHUD;
 	#if VIDEOS_ALLOWED
 	var video:FlxVideoSprite;
+	static inline final VIDEO_STEP:Int = 4080;
 	var videoReady:Bool;
 	var videoStarted:Bool;
 	#end
@@ -272,6 +273,7 @@ class HakureiStage extends CodenameStage
 
 	override function createPost()
 	{
+		play.trackGauge(0); // las bombas gastadas (mision 'gauge')
 		super.createPost();
 		// fondos raymarching (iTime = segundos) y la saturacion/contraste de Maze of Love (sin shaders: fondo negro)
 		phase1Shader = makeShader('hakurei-ii-phase1', ['iTime' => 0.0]);
@@ -631,7 +633,7 @@ class HakureiStage extends CodenameStage
 			showOverlay(false);
 			silhouettes(true);
 		}
-		if (s == 4080) playVideo();
+		if (s == VIDEO_STEP) playVideo();
 		if (s == 4304) fadeVideo();
 		if (s == 4400) startPhase1b();
 		if (s == 4656) startFourOfAKind();
@@ -741,6 +743,7 @@ class HakureiStage extends CodenameStage
 	function triggerBomb()
 	{
 		bombs--;
+		play.trackGauge(HakureiHUD.MAX_BOMBS - bombs);
 		hud.bombs = bombs;
 		FlxG.sound.play(Paths.sound('hakurei-ii/spellcard'));
 		cutin(bombCutin, FRAME_X + 350, FRAME_Y + 250);
@@ -1057,13 +1060,16 @@ class HakureiStage extends CodenameStage
 	{
 		#if VIDEOS_ALLOWED
 		if (video == null) return;
-		videoStarted = videoPlaying = true;
+		var late:Int = play.curStep - VIDEO_STEP; // empezando a mitad, llega tarde a su paso
+		videoStarted = true;
+		if (late > 224) return; // ya se ha ido (fadeVideo)
+		videoPlaying = true;
 		FlxTween.cancelTweensOf(video);
 		video.alpha = 1;
 		video.volumeAdjust = 1;
 		if (videoReady)
 		{
-			video.bitmap.time = 0;
+			video.bitmap.time = late > 8 ? Std.int(late * Conductor.stepCrochet) : 0;
 			video.resume();
 		}
 		#end
@@ -1072,7 +1078,7 @@ class HakureiStage extends CodenameStage
 	function fadeVideo()
 	{
 		#if VIDEOS_ALLOWED
-		if (video == null) return;
+		if (video == null || !videoPlaying) return;
 		FlxTween.tween(video, {alpha: 0}, stepTime(32), {onComplete: function(_)
 		{
 			video.stop();
@@ -1087,6 +1093,7 @@ class HakureiStage extends CodenameStage
 		super.update(elapsed);
 		runSteps();
 		shaderTime += elapsed;
+		play.ownScore = Math.round(play.health / 2 * HakureiHUD.MAX_STARS); // las estrellas de vida (mision 'own')
 
 		if (Controls.instance.justPressed('dodge') && canBomb()) triggerBomb();
 		if (bombTimer > 0)

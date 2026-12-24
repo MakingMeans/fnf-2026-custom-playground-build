@@ -35,7 +35,7 @@ class TrialgroundsStage extends CopyPasteStage
 	var eyesShuichi:FlxSprite;
 	var endScreen:FlxSprite;
 	var black:FlxSprite;
-	var subtitles:FlxText;
+	public var subtitles:FlxText;
 	var kaitoTween:FlxTween;
 	var barTweens:Array<FlxTween>;
 	var panic:Bool;
@@ -45,6 +45,7 @@ class TrialgroundsStage extends CopyPasteStage
 	{
 		super.create();
 		lean = 12.5;
+		replaySteps = true;
 		panic = playerIsGF = false;
 		barTweens = [];
 

@@ -1350,7 +1350,7 @@ class DustinStage extends CodenameStage
 	override function startSong()
 	{
 		play.timeBar.visible = play.timeTxt.visible = false;
-		if (autoTitleCard && hud != null) hud.showTitleCard();
+		if (autoTitleCard && hud != null && !play.startedMid) hud.showTitleCard();
 	}
 
 	// ------------------------------------------------------------------ notas
@@ -1452,7 +1452,7 @@ class DustinStage extends CodenameStage
 				pauseInfo.x = CodenameStage.num(p[3]);
 				pauseInfo.y = CodenameStage.num(p[4]);
 			case 'Lyrics': lyrics.event(p);
-			case 'Video Cutscene': playVideo(Std.string(p[0]));
+			case 'Video Cutscene': playVideo(Std.string(p[0]), Conductor.songPosition - strumTime);
 			case 'HScript Call':
 				scriptCall(Std.string(p[0]), p[1] == null ? '' : Std.string(p[1]));
 			default:
@@ -1668,17 +1668,24 @@ class DustinStage extends CodenameStage
 		#end
 	}
 
-	function playVideo(name:String)
+	/** `late`: lo que hace que tenia que haber salido, en ms (empezando a mitad de cancion): sigue por donde iria o, si ya habria acabado, no sale. */
+	function playVideo(name:String, late:Float = 0)
 	{
 		#if VIDEOS_ALLOWED
 		var video:FlxVideoSprite = videos != null ? videos.get(name) : null;
 		if (video == null) return;
+		if (late < 1000) late = 0;
+		if (late > 0 && late > haxe.Int64.toInt(video.bitmap.length) - 300)
+		{
+			video.stop(); // ya no hace falta
+			return;
+		}
 		if (curVideo != null && curVideo != video) endVideo(curVideo);
 		curVideo = video;
 		videoPlaying = true;
 		video.visible = true;
 		video.volumeAdjust = 1;
-		video.bitmap.time = 0;
+		video.bitmap.time = Std.int(late);
 		video.resume();
 		camWasVisible = camGame.visible;
 		camGame.visible = false;

@@ -567,5 +567,736 @@
 			"lane": 2,
 			"color": "purple"
 		}
+	],
+	"golden-land": [
+		{
+			"time": 72528.5,
+			"lane": 0,
+			"color": "orange"
+		}
+	],
+	"perseverance": [
+		{
+			"time": 192020.3,
+			"lane": 3,
+			"color": "brown"
+		}
+	],
+	"miles-de-likes": [
+		{
+			"time": 22500.0,
+			"lane": 2,
+			"color": "green"
+		},
+		{
+			"time": 268214.3,
+			"lane": 2,
+			"color": "green"
+		}
+	],
+	"hito-mania": [
+		{
+			"time": 50066.7,
+			"lane": 0,
+			"color": "yellow"
+		},
+		{
+			"time": 91683.3,
+			"lane": 0,
+			"color": "yellow"
+		}
+	],
+	"abandoned": [
+		{
+			"time": 136066.7,
+			"lane": 0,
+			"color": "yellow"
+		}
+	],
+	"dictator": [
+		{
+			"time": 66130.4,
+			"lane": 3,
+			"color": "red"
+		},
+		{
+			"time": 124173.9,
+			"lane": 0,
+			"color": "red"
+		}
+	],
+	"steamunlocked": [
+		{
+			"time": 119302.5,
+			"lane": 2,
+			"color": "yellow"
+		},
+		{
+			"time": 250102.5,
+			"lane": 0,
+			"color": "yellow"
+		}
+	],
+	"parasite": [
+		{
+			"time": 57937.5,
+			"lane": 3,
+			"color": "blue"
+		}
+	],
+	"baumkuchen-end-credits": [
+		{
+			"time": 62945.0,
+			"lane": 3,
+			"color": "orange"
+		}
+	],
+	"kinemorto": [
+		{
+			"time": 17089.3,
+			"lane": 0,
+			"color": "green"
+		},
+		{
+			"time": 56035.7,
+			"lane": 0,
+			"color": "purple"
+		},
+		{
+			"time": 105535.7,
+			"lane": 2,
+			"color": "purple"
+		}
+	],
+	"its-complicated-(sayori-mix)": [
+		{
+			"time": 95918.9,
+			"lane": 0,
+			"color": "green"
+		}
+	],
+	"perfect-math": [
+		{
+			"time": 30000.0,
+			"lane": 2,
+			"color": "red"
+		}
+	],
+	"young-girl-a": [
+		{
+			"time": 75000.0,
+			"lane": 0,
+			"color": "red"
+		}
+	],
+	"bonetravaganza": [
+		{
+			"time": 37000.0,
+			"lane": 3,
+			"color": "green"
+		},
+		{
+			"time": 94650.0,
+			"lane": 1,
+			"color": "green"
+		},
+		{
+			"time": 322000.0,
+			"lane": 2,
+			"color": "green"
+		}
+	],
+	"override": [
+		{
+			"time": 45085.8,
+			"lane": 0,
+			"color": "red"
+		}
+	],
+	"monitoring": [
+		{
+			"time": 28636.4,
+			"lane": 1,
+			"color": "brown"
+		},
+		{
+			"time": 114053.0,
+			"lane": 1,
+			"color": "brown"
+		}
+	],
+	"ultra-field": [
+		{
+			"time": 33672.4,
+			"lane": 3,
+			"color": "red"
+		},
+		{
+			"time": 87931.0,
+			"lane": 0,
+			"color": "red"
+		}
+	],
+	"trick-or-trouble": [
+		{
+			"time": 148581.1,
+			"lane": 0,
+			"color": "red"
+		},
+		{
+			"time": 163783.8,
+			"lane": 0,
+			"color": "red"
+		},
+		{
+			"time": 327926.3,
+			"lane": 2,
+			"color": "brown"
+		},
+		{
+			"time": 419426.1,
+			"lane": 1,
+			"color": "brown"
+		}
+	],
+	"lunadial": [
+		{
+			"time": 12291.7,
+			"lane": 0,
+			"color": "red"
+		},
+		{
+			"time": 83958.3,
+			"lane": 2,
+			"color": "red"
+		}
+	],
+	"godspeed": [
+		{
+			"time": 59763.2,
+			"lane": 0,
+			"color": "orange"
+		},
+		{
+			"time": 170052.6,
+			"lane": 0,
+			"color": "orange"
+		},
+		{
+			"time": 286736.8,
+			"lane": 1,
+			"color": "orange"
+		}
+	],
+	"yararara": [
+		{
+			"time": 113340.0,
+			"lane": 0,
+			"color": "blue"
+		}
+	],
+	"lore": [
+		{
+			"time": 33000.0,
+			"lane": 2,
+			"color": "brown"
+		},
+		{
+			"time": 119727.3,
+			"lane": 3,
+			"color": "brown"
+		}
+	],
+	"medicine": [
+		{
+			"time": 30301.5,
+			"lane": 3,
+			"color": "orange"
+		},
+		{
+			"time": 69375.0,
+			"lane": 2,
+			"color": "red"
+		}
+	],
+	"laughing-fit": [
+		{
+			"time": 82275.0,
+			"lane": 0,
+			"color": "purple"
+		}
+	],
+	"thermal-shock": [
+		{
+			"time": 71892.9,
+			"lane": 3,
+			"color": "yellow"
+		},
+		{
+			"time": 103392.9,
+			"lane": 1,
+			"color": "orange"
+		},
+		{
+			"time": 160017.9,
+			"lane": 1,
+			"color": "yellow"
+		}
+	],
+	"suffering-siblings": [
+		{
+			"time": 154916.7,
+			"lane": 3,
+			"color": "blue"
+		},
+		{
+			"time": 265041.7,
+			"lane": 3,
+			"color": "blue"
+		}
+	],
+	"blackened": [
+		{
+			"time": 97913.8,
+			"lane": 3,
+			"color": "brown"
+		},
+		{
+			"time": 191069.0,
+			"lane": 1,
+			"color": "brown"
+		}
+	],
+	"shotgun-shell": [
+		{
+			"time": 62000.0,
+			"lane": 0,
+			"color": "yellow"
+		},
+		{
+			"time": 83916.7,
+			"lane": 3,
+			"color": "brown"
+		}
+	],
+	"hellbent": [
+		{
+			"time": 46011.2,
+			"lane": 2,
+			"color": "blue"
+		},
+		{
+			"time": 127761.0,
+			"lane": 3,
+			"color": "orange"
+		},
+		{
+			"time": 165813.6,
+			"lane": 3,
+			"color": "blue"
+		}
+	],
+	"broken-reality": [
+		{
+			"time": 56958.3,
+			"lane": 3,
+			"color": "blue"
+		},
+		{
+			"time": 83916.7,
+			"lane": 0,
+			"color": "purple"
+		},
+		{
+			"time": 299416.7,
+			"lane": 2,
+			"color": "blue"
+		},
+		{
+			"time": 319666.7,
+			"lane": 0,
+			"color": "purple"
+		}
+	],
+	"akage-reimagined": [
+		{
+			"time": 56923.1,
+			"lane": 2,
+			"color": "blue"
+		},
+		{
+			"time": 66461.5,
+			"lane": 2,
+			"color": "orange"
+		},
+		{
+			"time": 131307.7,
+			"lane": 0,
+			"color": "blue"
+		}
+	],
+	"no-hero-remix": [
+		{
+			"time": 28000.0,
+			"lane": 2,
+			"color": "red"
+		},
+		{
+			"time": 75800.0,
+			"lane": 0,
+			"color": "blue"
+		}
+	],
+	"toxic-gossip-train": [
+		{
+			"time": 60600.0,
+			"lane": 1,
+			"color": "yellow"
+		},
+		{
+			"time": 117850.0,
+			"lane": 1,
+			"color": "yellow"
+		}
+	],
+	"you-cant-run": [
+		{
+			"time": 92142.9,
+			"lane": 0,
+			"color": "red"
+		},
+		{
+			"time": 134464.3,
+			"lane": 0,
+			"color": "red"
+		}
+	],
+	"markov": [
+		{
+			"time": 62002.4,
+			"lane": 0,
+			"color": "red"
+		},
+		{
+			"time": 152152.4,
+			"lane": 3,
+			"color": "red"
+		}
+	],
+	"termination": [
+		{
+			"time": 47027.0,
+			"lane": 1,
+			"color": "brown"
+		},
+		{
+			"time": 88378.4,
+			"lane": 1,
+			"color": "purple"
+		},
+		{
+			"time": 100945.9,
+			"lane": 1,
+			"color": "purple"
+		},
+		{
+			"time": 189324.3,
+			"lane": 2,
+			"color": "brown"
+		}
+	],
+	"ballistic": [
+		{
+			"time": 50023.8,
+			"lane": 3,
+			"color": "yellow"
+		},
+		{
+			"time": 77886.0,
+			"lane": 1,
+			"color": "brown"
+		},
+		{
+			"time": 114014.2,
+			"lane": 0,
+			"color": "yellow"
+		}
+	],
+	"mesmerizer": [
+		{
+			"time": 41932.4,
+			"lane": 0,
+			"color": "purple"
+		},
+		{
+			"time": 121945.9,
+			"lane": 0,
+			"color": "purple"
+		}
+	],
+	"epiphany": [
+		{
+			"time": 50475.0,
+			"lane": 3,
+			"color": "red"
+		},
+		{
+			"time": 118117.0,
+			"lane": 3,
+			"color": "red"
+		}
+	],
+	"demise": [
+		{
+			"time": 65447.3,
+			"lane": 1,
+			"color": "brown"
+		},
+		{
+			"time": 177000.0,
+			"lane": 3,
+			"color": "brown"
+		}
+	],
+	"triple-trouble": [
+		{
+			"time": 178304.8,
+			"lane": 2,
+			"color": "red"
+		},
+		{
+			"time": 252123.3,
+			"lane": 1,
+			"color": "blue"
+		},
+		{
+			"time": 282123.3,
+			"lane": 0,
+			"color": "red"
+		},
+		{
+			"time": 400928.8,
+			"lane": 1,
+			"color": "blue"
+		},
+		{
+			"time": 470055.3,
+			"lane": 3,
+			"color": "red"
+		}
+	],
+	"unbeatable": [
+		{
+			"time": 507214.2,
+			"lane": 0,
+			"color": "green"
+		},
+		{
+			"time": 532935.0,
+			"lane": 3,
+			"color": "red"
+		},
+		{
+			"time": 564729.5,
+			"lane": 2,
+			"color": "blue"
+		},
+		{
+			"time": 590036.3,
+			"lane": 2,
+			"color": "purple"
+		}
+	],
+	"su-vecindad": [
+		{
+			"time": 49840.1,
+			"lane": 1,
+			"color": "blue"
+		},
+		{
+			"time": 107930.2,
+			"lane": 0,
+			"color": "blue"
+		}
+	],
+	"retry-now": [
+		{
+			"time": 64948.6,
+			"lane": 1,
+			"color": "orange"
+		}
+	],
+	"the-uprising": [
+		{
+			"time": 182153.8,
+			"lane": 0,
+			"color": "orange"
+		}
+	],
+	"overhead": [
+		{
+			"time": 78988.9,
+			"lane": 2,
+			"color": "brown"
+		}
+	],
+	"ego-renegade-boy": [
+		{
+			"time": 112123.7,
+			"lane": 1,
+			"color": "yellow"
+		}
+	],
+	"flowering-night": [
+		{
+			"time": 78967.7,
+			"lane": 0,
+			"color": "red"
+		},
+		{
+			"time": 92322.6,
+			"lane": 2,
+			"color": "red"
+		}
+	],
+	"crossed-out": [
+		{
+			"time": 78013.9,
+			"lane": 0,
+			"color": "brown"
+		},
+		{
+			"time": 148425.9,
+			"lane": 0,
+			"color": "brown"
+		},
+		{
+			"time": 248042.8,
+			"lane": 0,
+			"color": "brown"
+		}
+	],
+	"scarlet": [
+		{
+			"time": 21375.0,
+			"lane": 3,
+			"color": "red"
+		},
+		{
+			"time": 55500.0,
+			"lane": 3,
+			"color": "red"
+		},
+		{
+			"time": 92812.5,
+			"lane": 0,
+			"color": "red"
+		}
+	],
+	"ievan-polkka": [
+		{
+			"time": 48025.2,
+			"lane": 3,
+			"color": "brown"
+		},
+		{
+			"time": 82983.4,
+			"lane": 1,
+			"color": "purple"
+		}
+	],
+	"too-slow": [
+		{
+			"time": 120037.0,
+			"lane": 1,
+			"color": "purple"
+		}
+	],
+	"cataclysm": [
+		{
+			"time": 34200.0,
+			"lane": 2,
+			"color": "purple"
+		},
+		{
+			"time": 173166.7,
+			"lane": 3,
+			"color": "blue"
+		},
+		{
+			"time": 213916.7,
+			"lane": 1,
+			"color": "green"
+		},
+		{
+			"time": 234416.7,
+			"lane": 1,
+			"color": "red"
+		}
+	],
+	"ghost-train": [
+		{
+			"time": 43359.4,
+			"lane": 1,
+			"color": "green"
+		},
+		{
+			"time": 104062.5,
+			"lane": 1,
+			"color": "green"
+		}
+	],
+	"oeea": [
+		{
+			"time": 56503.7,
+			"lane": 3,
+			"color": "purple"
+		},
+		{
+			"time": 77803.7,
+			"lane": 0,
+			"color": "purple"
+		}
+	],
+	"night-of-nights": [
+		{
+			"time": 59791.7,
+			"lane": 1,
+			"color": "red"
+		},
+		{
+			"time": 96083.3,
+			"lane": 1,
+			"color": "red"
+		},
+		{
+			"time": 114583.3,
+			"lane": 0,
+			"color": "red"
+		}
+	],
+	"rabbit-hole": [
+		{
+			"time": 57882.9,
+			"lane": 3,
+			"color": "red"
+		},
+		{
+			"time": 109855.5,
+			"lane": 0,
+			"color": "red"
+		}
+	],
+	"hakurei-ii": [
+		{
+			"time": 104785.7,
+			"lane": 1,
+			"color": "red"
+		},
+		{
+			"time": 264199.5,
+			"lane": 1,
+			"color": "red"
+		}
 	]
 }

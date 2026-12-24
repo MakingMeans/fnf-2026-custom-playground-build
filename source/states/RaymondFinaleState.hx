@@ -1,0 +1,618 @@
+package states;
+
+import backend.Items;
+import backend.Raymond;
+import backend.RaymondFinale;
+import flixel.group.FlxGroup.FlxTypedGroup;
+import flixel.text.FlxText;
+import lime.ui.KeyCode;
+import lime.ui.KeyModifier;
+import objects.RaymondDialogue;
+import objects.UndertaleUI;
+
+/**
+ * El final de la historia de Raymond (24/12/2026): lo que se ve de backend/RaymondFinale. Usa el escenario, el cuadro y la voz de RaymondState y las
+ * frases de data/raymond/script.json. Escenas:
+ *   'survive'   ganada Broken Reality: se enfada y empieza la batalla que solo se puede aguantar
+ *   'survived'  la ha aguantado: el Lost World se abre
+ *   'code'      ganada Unbeatable: el codigo (lamina 26), con PASTE, CLEAR y SHUT DOWN
+ *   'battle'    la segunda batalla, si se cerro el juego antes de acabarla o se salio de ella
+ *   'song'      You Are
+ *   'talk'      la ultima conversacion: solo texto
+ *   'ending1', 'ending2', 'ending3', 'good'   los cuatro finales: sus frases, su lamina y los creditos
+ *   'daisuki'   la ultima cancion, tras el final bueno
+ * Las laminas de los finales (images/raymond/ending_*) y los creditos son provisionales: los define el usuario mas adelante.
+ */
+class RaymondFinaleState extends RaymondState
+{
+	public static final SCENES:Array<String> = ['survive', 'survived', 'code', 'battle', 'song', 'talk', 'ending1', 'ending2', 'ending3', 'good', 'daisuki'];
+
+	static inline final CODE_LENGTH:Int = 32;
+	static inline final PANEL_X:Int = 222;
+	static inline final PANEL_Y:Int = 318;
+	static final BUTTONS:Array<{name:String, x:Int, width:Int}> = [{name: 'PASTE', x: 286, width: 180}, {name: 'CLEAR', x: 498, width: 180}, {name: 'SHUT DOWN', x: 710, width: 284}];
+
+	override function boxFrame():Array<Int>
+		return scene == 'code' ? [560, 140] : super.boxFrame();
+
+	override function start()
+	{
+		if (scene != 'survive' && scene != 'survived') bg.alpha = light.alpha = 0; // desde Unbeatable ya no hay nada detras de ella
+		switch (scene)
+		{
+			case 'survive': lightsOn(survive);
+			case 'survived': lightsOn(survived);
+			case 'code': lightsOn(code);
+			case 'battle': lightsOn(say.bind('battle_again', lastBattle));
+			case 'song': lightsOn(herSong);
+			case 'talk': lastTalk();
+			case 'daisuki': playLast(RaymondFinale.LAST_SONG);
+			default: ending(scene);
+		}
+	}
+
+	/** Todo a negro de golpe, sin ella. */
+	function blackout()
+	{
+		dialogue.visible = false;
+		her.visible = false;
+		dark.visible = true;
+		dark.alpha = 1;
+		stopMusic(0.4);
+	}
+
+	// ------------------------------------------------------------------ Broken Reality
+
+	function survive()
+	{
+		var strong:Bool = RaymondFinale.canSurvive();
+		var again:Bool = RaymondFinale.seen(1) > 0;
+		var first:Array<RaymondLine> = Raymond.lines(again ? 'survive_again' : 'survive');
+		if (!again && Raymond.phase < Raymond.DONE) first = Raymond.lines('stranger').concat(first); // una partida de antes de que existiera
+		play(first.concat(Raymond.lines(strong ? 'survive_strong' : 'survive_weak')), function()
+		{
+			blackout();
+			sound('noise');
+			delay(0.9, () -> DanmakuState.startStory('raymond1', !strong, function(won:Bool)
+			{
+				if (won) RaymondFinale.open('survived');
+				else if (!strong && !DanmakuState.storyQuit) RaymondFinale.open('ending1');
+				else RaymondFinale.leave(true); // ha salido: la batalla espera en su nodo
+			}));
+		});
+	}
+
+	function survived()
+	{
+		RaymondFinale.survive(); // lo primero, apuntarlo
+		RaymondFinale.step = null; // ya esta: si se cierra el juego aqui, no hay que repetir la batalla
+		say('survived', function()
+		{
+			blackout();
+			sound('noise');
+			delay(1, () -> RaymondFinale.leave());
+		});
+	}
+
+	// ------------------------------------------------------------------ Unbeatable: el codigo
+
+	var panel:FlxTypedGroup<FlxSprite>;
+	var cells:Array<FlxText> = [];
+	var buttons:Array<FlxText> = [];
+	var frames:Array<Array<FlxSprite>> = [];
+	var counter:FlxText;
+	var panelHeart:FlxSprite;
+	var typed:String = '';
+	var button:Int = 0;
+	var typing:Bool = false;
+	var tremble:Bool = false;
+	var wrong:Int = 0;
+
+	function code()
+	{
+		var tries:Int = RaymondFinale.seen(2) + RaymondFinale.seen(3);
+		var intro:String = tries > 0 ? 'code_again' : 'code';
+		if (!Items.hasKey(Items.NOTE_OF_CODE))
+		{
+			say(intro, say.bind('code_nothing', function()
+			{
+				blackout();
+				delay(1, () -> RaymondFinale.leave());
+			}));
+			return;
+		}
+		say(intro, function()
+		{
+			dialogue.visible = false;
+			FlxTween.num(herY, -92, 0.45, {ease: FlxEase.quadInOut, onComplete: function(_) // sube para dejar sitio al cuadro
+			{
+				openPanel();
+				dialogue.visible = tremble = true;
+				say('code_ask', waitCode);
+			}}, value -> herY = value);
+		});
+	}
+
+	/** El cuadro del codigo: dos filas de 16 casillas en grupos de cuatro y tres botones. */
+	function openPanel()
+	{
+		panel = new FlxTypedGroup<FlxSprite>();
+		insert(members.indexOf(dialogue), panel);
+		for (i in 0...26) // ella se pierde en lo negro por debajo del pecho
+		{
+			var shade:FlxSprite = new FlxSprite(0, 170 + i * 4).makeGraphic(1, 1, FlxColor.BLACK);
+			shade.scale.set(FlxG.width, 4);
+			shade.updateHitbox();
+			shade.alpha = i / 25;
+			panel.add(shade);
+		}
+		var floor:FlxSprite = new FlxSprite(0, 274).makeGraphic(1, 1, FlxColor.BLACK);
+		floor.scale.set(FlxG.width, 240);
+		floor.updateHitbox();
+		panel.add(floor);
+		panel.add(UndertaleUI.text(PANEL_X, 276, 500, 'SHUTDOWN CODE', UndertaleUI.GRAY, LEFT, 32));
+		panel.add(counter = UndertaleUI.text(858, 276, 200, '0 / 32', UndertaleUI.GRAY, RIGHT, 32));
+		for (i in 0...CODE_LENGTH)
+		{
+			var column:Int = i % 16;
+			var x:Float = PANEL_X + column * 50 + Std.int(column / 4) * 12;
+			var y:Float = PANEL_Y + Std.int(i / 16) * 60;
+			for (part in [[0, 0, 44, 52, 0xFFFFFFFF], [3, 3, 38, 46, 0xFF000000]])
+			{
+				var spr:FlxSprite = new FlxSprite(x + part[0], y + part[1]).makeGraphic(part[2], part[3], part[4]);
+				panel.add(spr);
+			}
+			var letter:FlxText = UndertaleUI.text(x, y - 2, 46, '', FlxColor.WHITE, CENTER, 48);
+			cells.push(letter);
+			panel.add(letter);
+		}
+		for (data in BUTTONS)
+		{
+			var pair:Array<FlxSprite> = [];
+			for (part in [[0, 0], [6, 6]])
+			{
+				var spr:FlxSprite = new FlxSprite(data.x + part[0], 440 + part[1]).makeGraphic(data.width - part[0] * 2, 58 - part[1] * 2, FlxColor.WHITE);
+				if (part[0] > 0) spr.color = FlxColor.BLACK;
+				pair.push(spr);
+				panel.add(spr);
+			}
+			frames.push(pair);
+			var label:FlxText = UndertaleUI.text(data.x + (data.name == 'SHUT DOWN' ? 70 : 0), 441, data.width - (data.name == 'SHUT DOWN' ? 70 : 0), data.name, FlxColor.WHITE,
+				data.name == 'SHUT DOWN' ? LEFT : CENTER, 48);
+			buttons.push(label);
+			panel.add(label);
+		}
+		panel.add(panelHeart = UndertaleUI.heart(2));
+		mark(0);
+		setCode('');
+	}
+
+	function mark(by:Int)
+	{
+		button = FlxMath.wrap(button + by, 0, BUTTONS.length - 1);
+		for (i => label in buttons)
+		{
+			label.color = i == button ? UndertaleUI.YELLOW : FlxColor.WHITE;
+			frames[i][0].color = i == button && i == 2 ? RaymondState.RED : FlxColor.WHITE;
+		}
+		panelHeart.setPosition(button == 2 ? BUTTONS[2].x + 18 : BUTTONS[button].x - 40, 453);
+		if (by != 0) sound('squeak');
+	}
+
+	function setCode(text:String)
+	{
+		typed = text;
+		for (i => cell in cells)
+		{
+			cell.text = text.charAt(i);
+			cell.color = FlxColor.WHITE;
+		}
+		counter.text = '${text.length} / $CODE_LENGTH';
+		counter.color = text.length == CODE_LENGTH ? UndertaleUI.YELLOW : UndertaleUI.GRAY;
+	}
+
+	function waitCode()
+	{
+		typing = true;
+		cool = 0.15;
+		FlxG.stage.window.textInputEnabled = true;
+		ClientPrefs.toggleVolumeKeys(false);
+		#if debug
+		// -raymond-type KEY: se pega el bueno y se pulsa solo; otra cosa, eso
+		if (Raymond.debugType != null)
+		{
+			var text:String = Raymond.debugType;
+			Raymond.debugType = null;
+			delay(1, () -> addLetters(text == 'KEY' ? Raymond.code() : text));
+			delay(2.2, submit);
+		}
+		#end
+	}
+
+	/** Solo letras y numeros, hasta 32. */
+	function addLetters(text:String)
+	{
+		if (!typing || text == null) return;
+		var out:String = typed;
+		for (i in 0...text.length)
+		{
+			var char:String = text.charAt(i).toUpperCase();
+			if (out.length < CODE_LENGTH && ~/[A-Z0-9]/.match(char)) out += char;
+		}
+		if (out != typed) setCode(out);
+	}
+
+	/** Lo copiado o, si en el portapapeles no hay un codigo (con mando, por ejemplo), el de la nota que se lleva encima. */
+	function paste()
+	{
+		var text:String = lime.system.Clipboard.text;
+		var clean:String = text == null ? '' : ~/[^A-Za-z0-9]/g.replace(text, '');
+		setCode('');
+		addLetters(clean.length == CODE_LENGTH ? clean : Raymond.code());
+		sound('select');
+	}
+
+	override function onTextInput(text:String)
+	{
+		if (typing) addLetters(text);
+		else super.onTextInput(text);
+	}
+
+	override function onKeyDown(key:KeyCode, modifier:KeyModifier)
+	{
+		if (!typing)
+		{
+			super.onKeyDown(key, modifier);
+			return;
+		}
+		switch (key)
+		{
+			case BACKSPACE: setCode(modifier.ctrlKey ? '' : typed.substr(0, typed.length - 1));
+			case V if (modifier.ctrlKey || modifier.metaKey): paste();
+			default:
+		}
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		if (tremble) her.x += Math.sin(time * 47) * 2.4;
+		if (waitKey != null) updateKey();
+		if (!typing || cool > 0) return;
+		// escribiendo, las letras de moverse son letras: solo las flechas
+		var pad:Bool = controls.controllerMode;
+		if (FlxG.keys.justPressed.LEFT || pad && controls.UI_LEFT_P) mark(-1);
+		else if (FlxG.keys.justPressed.RIGHT || pad && controls.UI_RIGHT_P) mark(1);
+		else if (FlxG.keys.justPressed.ENTER || pad && controls.ACCEPT)
+		{
+			switch (button)
+			{
+				case 0: paste();
+				case 1:
+					setCode('');
+					sound('squeak');
+				default: submit();
+			}
+		}
+	}
+
+	function submit()
+	{
+		if (typed.length < CODE_LENGTH)
+		{
+			sound('noise');
+			return;
+		}
+		typing = false;
+		ClientPrefs.toggleVolumeKeys(true);
+		if (typed != Raymond.code())
+		{
+			FlxG.sound.play(Paths.sound('dustin/undertale/snd_hurt1'), 0.8);
+			for (cell in cells) cell.color = RaymondState.RED;
+			var lines:Array<RaymondLine> = Raymond.lines('code_wrong');
+			play([lines[wrong++ % lines.length]], function()
+			{
+				setCode('');
+				waitCode();
+			});
+			return;
+		}
+		sound('power');
+		for (cell in cells) cell.color = RaymondState.GREEN;
+		stopMusic(0.3);
+		say('code_right', shutDown);
+	}
+
+	/** La barra llega al 99 % y se para. Con los cuatro key items no puede soltarse; sin alguno, si. */
+	function shutDown()
+	{
+		dialogue.visible = false;
+		for (i in 0...BUTTONS.length)
+		{
+			for (spr in frames[i]) spr.visible = false;
+			buttons[i].visible = false;
+		}
+		panelHeart.visible = false;
+		var percent:FlxText = UndertaleUI.text(0, 442, FlxG.width, '', UndertaleUI.YELLOW, CENTER, 48);
+		panel.add(percent);
+		var last:Int = -1;
+		FlxTween.num(0, 99, 5.2, {ease: FlxEase.quadOut, onComplete: _ -> delay(1.4, function()
+		{
+			percent.visible = false;
+			if (RaymondFinale.missingKeys().length > 0) missing();
+			else held();
+		})}, function(v:Float)
+		{
+			var now:Int = Std.int(v);
+			if (now == last) return;
+			if (now % 6 == 0) FlxG.sound.play(Paths.sound('raymond/snd_squeak'), 0.35);
+			last = now;
+			percent.text = 'SHUTTING DOWN RAYMOND...  $now%';
+			her.alpha = 1 - now / 160;
+		});
+	}
+
+	/** Los cuatro huecos de los key items, donde estaba el codigo: con su dibujo los que se tienen. */
+	function showKeys():Array<FlxSprite>
+	{
+		for (spr in panel.members) if (spr != null && spr.y > 274 && spr.height < 200) spr.visible = false;
+		var icons:Array<FlxSprite> = [];
+		for (i => id in Items.SECRET_KEYS)
+		{
+			var x:Float = 640 + (i - 1.5) * 170 - 66;
+			panel.add(UndertaleUI.box(x, 330, 132, 132));
+			var icon:FlxSprite = Items.hasKey(id) ? UndertaleUI.item(0, 0, id, 5) : UndertaleUI.text(0, 0, 0, '?', UndertaleUI.GRAY, LEFT, 64);
+			icon.setPosition(Math.round(x + 66 - icon.width / 2), Math.round(396 - icon.height / 2));
+			icon.visible = false;
+			icons.push(icon);
+			panel.add(icon);
+		}
+		return icons;
+	}
+
+	function reveal(icons:Array<FlxSprite>, then:Void->Void)
+	{
+		for (i => icon in icons)
+			delay(0.5 + i * 0.7, function()
+			{
+				icon.visible = true;
+				sound(Items.hasKey(Items.SECRET_KEYS[i]) ? 'bell' : 'noise');
+			});
+		delay(0.5 + icons.length * 0.7 + 0.4, function()
+		{
+			dialogue.visible = true;
+			then();
+		});
+	}
+
+	function missing()
+	{
+		var icons:Array<FlxSprite> = showKeys();
+		her.alpha = 1;
+		tremble = false;
+		reveal(icons, function()
+		{
+			playMusic(0.75);
+			say('code_missing', function()
+			{
+				blackout();
+				panel.visible = false;
+				ending('ending2');
+			});
+		});
+	}
+
+	/** Los cuatro la sujetan: no puede hacer trampas, solo pelear. */
+	function held()
+	{
+		RaymondFinale.step = 'battle';
+		her.alpha = 1;
+		reveal(showKeys(), say.bind('code_held', lastBattle));
+	}
+
+	function lastBattle()
+	{
+		RaymondFinale.step = 'battle';
+		blackout();
+		if (panel != null) panel.visible = false;
+		sound('noise');
+		delay(0.9, () -> DanmakuState.startStory('raymond2', false, function(won:Bool)
+		{
+			if (won)
+			{
+				RaymondFinale.step = 'song';
+				RaymondFinale.open('song');
+			}
+			else RaymondFinale.leave(true); // ha salido: espera en el nodo de Unbeatable
+		}));
+	}
+
+	// ------------------------------------------------------------------ You Are
+
+	function herSong()
+	{
+		RaymondFinale.step = 'song';
+		say('song', function()
+		{
+			blackout();
+			delay(0.7, playLast.bind(RaymondFinale.HER_SONG));
+		});
+	}
+
+	function playLast(song:String)
+	{
+		blackout();
+		if (!RaymondFinale.prepareSong(song))
+		{
+			trace('No se pudo cargar $song');
+			RaymondFinale.songOver(true); // sin la cancion no hay pelea: que no se quede aqui para siempre
+			return;
+		}
+		FlxTransitionableState.skipNextTransIn = true;
+		FlxTransitionableState.skipNextTransOut = true;
+		LoadingState.loadAndSwitchState(new PlayState());
+	}
+
+	// ------------------------------------------------------------------ la ultima conversacion
+
+	/** Lo que se espera con un boton en medio de lo negro. */
+	var waitKey:Void->Void;
+	var keyLabel:FlxText;
+	var keyTime:Float = 0;
+
+	/** Solo su voz, sobre negro. Al pulsar SHUT DOWN no pasa nada; con el TASK KILLER hay otro boton. */
+	function lastTalk()
+	{
+		blackout();
+		delay(2.2, function()
+		{
+			var keys:FlxText = addKeys();
+			play(Raymond.lines('talk'), function()
+			{
+				keys.visible = false;
+				voice.empty();
+				askKey('SHUT DOWN', function()
+				{
+					sound('select');
+					delay(3.4, function()
+					{
+						keys.visible = true;
+						play(Raymond.lines('talk_nothing'), function()
+						{
+							keys.visible = false;
+							voice.empty();
+							if (!Items.hasKey(Items.TASK_KILLER))
+							{
+								playLaugh('medium', null);
+								delay(1.2, ending.bind('ending3'));
+								return;
+							}
+							killer(keys);
+						}, false, voice);
+					});
+				});
+			}, false, voice);
+		});
+	}
+
+	function killer(keys:FlxText)
+	{
+		var icon:FlxSprite = UndertaleUI.item(0, 120, Items.TASK_KILLER, 7);
+		icon.x = Math.round((FlxG.width - icon.width) / 2);
+		delay(1, function()
+		{
+			add(icon);
+			sound('bell');
+			delay(1.3, function()
+			{
+				keys.visible = true;
+				play(Raymond.lines('talk_killer'), function()
+				{
+					keys.visible = false;
+					voice.empty();
+					askKey('END TASK', function()
+					{
+						sound('vaporized');
+						remove(icon, true).destroy();
+						FlxG.save.data.raymondGood = true; // lo primero, apuntarlo
+						RaymondFinale.step = 'good';
+						delay(3, ending.bind('good'));
+					});
+				}, false, voice);
+			});
+		});
+	}
+
+	function askKey(label:String, then:Void->Void)
+	{
+		mode = WAIT;
+		keyTime = 0;
+		keyLabel = UndertaleUI.text(0, 336, FlxG.width, '[ $label ]', RaymondState.RED, CENTER, 64);
+		add(keyLabel);
+		waitKey = then;
+		cool = 0.6;
+	}
+
+	function updateKey()
+	{
+		keyTime += FlxG.elapsed;
+		if (keyLabel != null) keyLabel.alpha = 0.7 + 0.3 * Math.sin(keyTime * 4);
+		if (cool > 0 || !controls.ACCEPT) return;
+		var go:Void->Void = waitKey;
+		waitKey = null;
+		if (keyLabel != null) remove(keyLabel, true).destroy();
+		keyLabel = null;
+		go();
+	}
+
+	// ------------------------------------------------------------------ los finales
+
+	/** Sus frases a oscuras (en los malos), la lamina con su nombre y, con ENTER, los creditos (en el bueno, antes, Daisuki). */
+	function ending(name:String)
+	{
+		var good:Bool = name == 'good';
+		var bad:Int = good ? 0 : Std.parseInt(name.substr(6));
+		blackout();
+		if (!good)
+		{
+			Raymond.count('raymondBad$bad');
+			RaymondFinale.step = null; // para volver a intentarlo hay que ganar otra vez esa cancion
+		}
+		#if ACHIEVEMENTS_ALLOWED Achievements.unlock(good ? 'raymond_good' : 'raymond_bad$bad'); #end
+		delay(1.4, function()
+		{
+			var keys:FlxText = addKeys();
+			var lines:Array<RaymondLine> = Raymond.lines(name == 'ending2' && RaymondFinale.missingKeys().length > 0 ? 'ending2_keys' : name);
+			play(lines, function()
+			{
+				keys.visible = false;
+				voice.empty();
+				delay(0.8, picture.bind(name, good, keys));
+			}, false, voice);
+		});
+	}
+
+	function picture(name:String, good:Bool, keys:FlxText)
+	{
+		var words:Array<RaymondLine> = Raymond.lines('${name}_card'); // titulo, nombre y pista
+		var art:FlxSprite = new FlxSprite().loadGraphic(Paths.image('raymond/$name'));
+		top.add(art);
+		var texts:Array<FlxText> = [
+			UndertaleUI.text(0, 520, FlxG.width, words[0].text, good ? 0xFFFFE9A8 : RaymondState.RED, CENTER, 64),
+			UndertaleUI.text(0, 590, FlxG.width, words[1].text, FlxColor.WHITE, CENTER, 48),
+			UndertaleUI.text(0, 648, FlxG.width, Raymond.fill(words[2].text), UndertaleUI.GRAY, CENTER, 32)
+		];
+		if (!good) FlxG.sound.play(Paths.sound('raymond/scare'), 0.35);
+		art.alpha = 0;
+		FlxTween.tween(art, {alpha: 1}, good ? 2.4 : 0.7);
+		for (i => text in texts)
+		{
+			top.add(text);
+			text.visible = false;
+			delay((good ? 2.4 : 1) + i * 0.7, function()
+			{
+				text.visible = true;
+				sound(good ? 'bell' : 'impact');
+			});
+		}
+		delay((good ? 2.4 : 1) + 2.8, function()
+		{
+			waitKey = function()
+			{
+				sound('select');
+				for (spr in ([art].concat(cast texts) : Array<FlxSprite>)) FlxTween.tween(spr, {alpha: 0}, 0.9);
+				delay(1.3, function()
+				{
+					FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
+					if (good)
+					{
+						RaymondFinale.step = 'daisuki';
+						playLast(RaymondFinale.LAST_SONG);
+					}
+					else MusicBeatState.switchState(new RaymondCreditsState(false));
+				});
+			};
+			cool = 0;
+		});
+	}
+}

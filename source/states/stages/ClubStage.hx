@@ -95,6 +95,7 @@ class ClubStage extends BaseStage
 
 	override function create()
 	{
+		replaySteps = true; // sus fundidos por paso (timeline), uno a uno al empezar a mitad
 		GameOverSubstate.custom = new WoCGameOver();
 		// el game over del mod no tiene personaje, sonido de muerte ni musica de Psych
 		GameOverSubstate.deathSoundName = GameOverSubstate.loopSoundName = GameOverSubstate.endSoundName = '';

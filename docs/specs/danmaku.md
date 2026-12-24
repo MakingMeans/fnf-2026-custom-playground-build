@@ -452,6 +452,31 @@ Lo que el usuario eligió en la auditoría y vio en las maquetas `decidido/d05`,
 - `castle1` dura unos 2 minutos; el bot lo termina con las dos sin recibir golpes. `castle2` y `castle3`, unos 2,5: el bot los termina, con algún
   golpe (comprobado el 21/12/2026 con capturas: jefa intermedia, diálogo de Marisa, mariposas con su aura, hélice de hielo e *Icicle Homing Missile*).
 
+## Las dos batallas de Raymond (24/12/2026)
+
+Secretas: no salen en EXTRAS ni en la lista de castillos, no apuntan visto, intentos, récords ni cartas en la partida, no dan estrella ni logros. Las abre su
+historia con `DanmakuState.startStory(level, doomed, onEnd)`; `onEnd(ganada)` se llama al acabar y quien llama decide a qué pantalla se va. Jugable y traje, los
+últimos elegidos, sin pantalla de elegir. Son de la historia los niveles que empiezan por `raymond`.
+
+| | `raymond1`, «Survive Raymond» | `raymond2`, «Last Resort» |
+|---|---|---|
+| Disparo y bombas | No (aviso «Your shots don't come out.») | Sí |
+| Música | Ninguna: `music/danmaku/raymond_ambient.ogg`, un zumbido grave | Dream Battle (Touhou 8, `danmaku/raymond2_boss`) |
+| Ataques | 5 cartas de tiempo (16, 18, 18, 20, 20 s); ella no tiene vida | 6 fases, 4 cartas, sin oleadas, poder 4 |
+| Extras | `survival`, `doomAt`, `doom`, `doomLines` | `glitch`: `DmGlitch` (tiras, ceros y unos y ventanas de error bajo las balas) |
+| Game over | RESTART o salir (`onEnd(false)`) | Igual; reintentos infinitos |
+
+- **Reintento** (RESTART): sin el diálogo. En sus menús no existen CONTINUE, SAVE REPLAY ni CHANGE CHARACTER.
+- **Ganada**: sin STAGE CLEAR; sus frases (`win`), fundido a negro y `onEnd(true)`.
+- **La imposible** (`doomed`, solo `raymond1`): igual hasta los 28 s; ahí se suman los patrones de `doom` y, 9 s después, corros cerrados alrededor de la jugable
+  cada 1,7 s (112 balas a 8 px: no cabe el punto de impacto). Desde los 28 s un golpe la acaba, queden las vidas que queden. Sin menú: negro, su risa, sus frases
+  (con su pista del star power; avanzan con ENTER, nunca solas) y `onEnd(false)`. Si en vez de caer se sale desde la pausa, `DanmakuState.storyQuit` es true y no cuenta como derrota: la batalla espera en su nodo. La última carta no termina nunca.
+- **Ella**: la Reimu rival de Touhou 8 recoloreada en negro, en los dos juegos de dibujos; retratos y arte de carta, de `images/raymond/`; balas propias
+  (amuletos, agujas, orbes y yin-yang en negro, morado y rojo, `data/danmaku/bullets_raymond.json`). Los ataques son nuestros.
+- **Se genera** con `python -B tools/danmaku_raymond.py` (patrones `PATTERNS`, retratos, fondos, marcos, ambiente), después `tools/danmaku_touhou.py` (atlas) y
+  `build_patterns()` de `tools/build_danmaku.py`. Niveles a mano: `data/danmaku/raymond1.json` y `raymond2.json` (los huecos `{STARS}`... de sus frases son los de `Raymond.fill`).
+- **Pruebas**: `-danmaku raymond1` (`-dm-doomed`) y `-danmaku raymond2`; sin historia detrás, `onEnd` se escribe en la consola y se va a EXTRAS.
+
 ## Antes (hasta el 19/12/2026)
 
 Minijuego propio con BF y ocho jefes inventados (Tidal Conch, Dune Turntable, Echo Crystal, Magma Drum, Iron Amplifier, Speaker Sentinel, The Dark Maestro y Star

@@ -33,6 +33,8 @@ class PreSongSubState extends MusicBeatSubstate
 	/** Solo mirar: sin PLAY (la lista de niveles). */
 	var viewOnly:Bool;
 	var hasRemix:Bool;
+	/** Su batalla espera (backend/RaymondFinale.waiting). */
+	public var raymond(default, null):Bool = false;
 	var remixOpen:Bool;
 	var remix:Bool = false;
 	var onBack:Bool = false;
@@ -62,6 +64,9 @@ class PreSongSubState extends MusicBeatSubstate
 		if (viewOnly) onBack = true;
 		hasRemix = node.remix != null && node.remix.length > 0;
 		remixOpen = OverworldData.isCompleted(world, node.id);
+		// se salio a medias de la batalla de Raymond que va detras de esta cancion: en el sitio del remix, volver con ella
+		raymond = !viewOnly && !hasRemix && backend.RaymondFinale.waiting(node);
+		if (raymond) hasRemix = remix = remixOpen = true;
 	}
 
 	override function create()
@@ -88,7 +93,7 @@ class PreSongSubState extends MusicBeatSubstate
 		add(page);
 
 		// abajo: jugar (con su hueco fijo, del ancho de NORMAL), BACK y lo que se lleva puesto
-		var slot:Float = hasRemix ? 144 : 300;
+		var slot:Float = raymond ? 176 : (hasRemix ? 144 : 300); // RAYMOND tiene una letra mas que NORMAL
 		// solo mirar y sin remix: BACK ocupa el sitio de PLAY (maqueta 04)
 		backX = viewOnly && !hasRemix ? 276 : BACK_X;
 		playTxt = UndertaleUI.text(hasRemix ? 266 : 276, BAR_Y + 30, slot, 'PLAY', UndertaleUI.YELLOW, hasRemix ? CENTER : LEFT, 32, UndertaleUI.HUD_FONT);
@@ -190,7 +195,7 @@ class PreSongSubState extends MusicBeatSubstate
 	function refresh()
 	{
 		var locked:Bool = remix && !remixOpen;
-		playTxt.text = !hasRemix ? 'PLAY' : (remix ? 'REMIX' : 'NORMAL');
+		playTxt.text = !hasRemix ? 'PLAY' : (remix ? (raymond ? 'RAYMOND' : 'REMIX') : 'NORMAL');
 		playTxt.color = locked ? DIM : (onBack ? FlxColor.WHITE : UndertaleUI.YELLOW);
 		backTxt.color = onBack ? UndertaleUI.YELLOW : FlxColor.WHITE;
 		heart.x = onBack ? backX - 42 : 226;
@@ -199,7 +204,7 @@ class PreSongSubState extends MusicBeatSubstate
 
 		for (spr in page.members) if (spr != null) spr.destroy();
 		page.clear();
-		var song:String = remix ? node.remix : node.song;
+		var song:String = remix && !raymond ? node.remix : node.song;
 		buildCover(song, locked);
 		buildInfo(song, locked);
 		buildStars();
@@ -333,10 +338,28 @@ class PreSongSubState extends MusicBeatSubstate
 		icon.x = Math.round(942 - icon.width / 2);
 		page.add(icon);
 		var text:String = path ? 'Opens a\nsecret path' : paper ? 'A strange\nnote'
-			: (key != null ? Items.keyInfo(key).name : Items.info(item).name).split(' ').join('\n');
+			: twoLines(key != null ? Items.keyInfo(key).name : Items.info(item).name);
 		if (key == null && OverworldData.waitingItem(world, node) != null) text = 'Make room\nfor it!';
 		// dos renglones, mas juntos que los de un FlxText
 		for (i => part in text.split('\n')) page.add(UndertaleUI.text(812, 496 + i * 28, 260, part, FlxColor.WHITE, CENTER));
+	}
+
+	/** Un nombre en dos renglones, lo mas igualados que se pueda (Return by / Death Syringe). */
+	static function twoLines(name:String):String
+	{
+		var words:Array<String> = name.split(' ');
+		var best:String = name;
+		var width:Int = name.length;
+		for (i in 1...words.length)
+		{
+			var top:String = words.slice(0, i).join(' ');
+			var low:String = words.slice(i).join(' ');
+			var wide:Int = Std.int(Math.max(top.length, low.length));
+			if (wide >= width) continue;
+			width = wide;
+			best = top + '\n' + low;
+		}
+		return best;
 	}
 
 	public static function describe(star:OverworldMission):String
@@ -360,6 +383,7 @@ class PreSongSubState extends MusicBeatSubstate
 			case 'karma': 'Let karma poison ${trimNumber(star.value)}% of your remaining health';
 			case 'nohit': "Don't miss a note or get hit by the soul's attacks";
 			case 'danmaku': 'Beat the danmaku';
+			case 'raymond': 'Survive Raymond';
 			case 'combo': 'Reach a ${Std.int(star.value)} combo';
 			case 'bad': star.value < 1 ? "Don't hit a single bad note" : 'Hit ${Std.int(star.value)} bad notes or fewer';
 			case 'steady': 'Never drop below ${trimNumber(star.value)}% health';

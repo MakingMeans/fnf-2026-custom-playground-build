@@ -107,6 +107,7 @@ class DDTOStage extends BaseStage
 		songId = Paths.formatToSongPath(PlayState.SONG.song);
 		pixel = PlayState.isPixelStage;
 		lastStep = -1;
+		replaySteps = true;
 		stageVER = 0;
 		girlsDanceDir = false;
 		festival = pixelMode = epiphany = lyricsVersion = crashDeath = false;

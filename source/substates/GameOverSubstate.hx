@@ -198,7 +198,7 @@ class GameOverSubstate extends MusicBeatSubstate
 				if(custom == null || custom.canConfirm())
 					endBullshit();
 			}
-			else if (controls.BACK && !backend.Raymond.playing)
+			else if (controls.BACK && (!backend.Raymond.playing || backend.RaymondFinale.canLeave()))
 			{
 				exitToMenu();
 			}
@@ -235,7 +235,8 @@ class GameOverSubstate extends MusicBeatSubstate
 	/** Raymond se burla debajo, sin su dibujo; de vez en cuando se le oye la risa. No hay «volver»: solo reintentar. */
 	function raymondTaunts()
 	{
-		var tries:Int = backend.Raymond.count('raymondTries');
+		var finale:Bool = backend.RaymondFinale.playing != null; // You Are, en su final: otras frases y otra cuenta
+		var tries:Int = finale ? PlayState.deathCounter : backend.Raymond.count('raymondTries');
 		var dialogue:objects.RaymondDialogue = new objects.RaymondDialogue(90, 500, 1100, 196);
 		var hint:FlxText = objects.UndertaleUI.text(90, 646, 1066, '[ENTER] Try again', objects.UndertaleUI.GRAY, RIGHT);
 		dialogue.arrow = false;
@@ -249,7 +250,7 @@ class GameOverSubstate extends MusicBeatSubstate
 		{
 			if (isEnding) return;
 			if (tries % 4 == 2) FlxG.sound.play(Paths.sound('raymond/laugh_short'), 1);
-			dialogue.say(backend.Raymond.gameOverLine(tries));
+			dialogue.say(finale ? backend.RaymondFinale.gameOverLine() : backend.Raymond.gameOverLine(tries));
 			hint.visible = true;
 		});
 	}
@@ -270,7 +271,8 @@ class GameOverSubstate extends MusicBeatSubstate
 		PlayState.chartingMode = false;
 
 		Mods.loadTopMod();
-		if (states.OverworldState.fromOverworld)
+		if (backend.RaymondFinale.playing != null) backend.RaymondFinale.leave(true); // You Are espera en el nodo de Unbeatable
+		else if (states.OverworldState.fromOverworld)
 		{
 			states.OverworldState.backToOverworld(); // el mapa pone su musica
 		}

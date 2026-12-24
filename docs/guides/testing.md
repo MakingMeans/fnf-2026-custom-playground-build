@@ -35,7 +35,10 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-achievements` | Los logros directamente. | solo debug | Solo si se borra uno (no con `-mute`) |
 | `-options` | Las opciones directamente. | solo debug | Guarda las opciones, como al entrar a mano (no con `-mute`) |
 | `-title`/`-mainmenu`/`-achievements`/`-options`/`-freeplay`/`-danmaku`/`-gaster-shop`/`-overworld` (sin `-shot`) con `-press "accept@3,back@8"` | A esos segundos la acción llega a los controles (`Main.menuPresses`, `Controls.testPresses`; sin teclas simuladas). Vale de una pantalla a otra. | solo debug | — |
+| `-song golden-land -scene` (o `cataclysm`) | La escena de entrada que solo sale la primera vez desde el mapa (`objects/MapScene.hx`). | solo debug | No |
 | `-raymond <escena>` | Una escena de Raymond, con `-raymond-pc`, `-raymond-type`, `-raymond-phase`, `-raymond-world`, `-raymond-bot` y `-raymond-swap` (`docs/specs/raymond.md`, «Pruebas»). | solo debug | No (copia en memoria) |
+| `-codes -tk-route` | Recorre sin interfaz los dos códigos del TASK KILLER (`docs/specs/task-killer.md`); informe en `raymond_test/tk_report.txt`. Borra los archivos de `raymond_test/Documents/`. | solo debug, con `-mute` | No |
+| `-tk-seed <hex>`, `-tk-number <dddd>` | La semilla y el número del TASK KILLER. Con `-keys shutdown_note,glitched_item -codes -codes-try ARG_SYBER_<dddd>` (o `VERIFY_BUILD_…`) se prueban a mano; `-gaster-shop gaster_w5 -keys shutdown_note -xp 7000 -shop-buy 0` lo compra. | solo debug, con `-mute` | No |
 | `-codes` | Pantalla de códigos de Gorefield (`CodesState`). | solo debug | Normal si se escribe un código a mano |
 | `-codes -codes-try <código>` | Escribe ese código solo. Sin `-mute`, en `dryRun`: no da EXP, llaves ni desbloquea canciones; con `-mute` lo hace todo sobre la copia. Con `-` abre la hoja. | solo debug | No |
 | `-freeplay` | Freeplay directo; escribe `freeplay_songs.txt` junto al exe (grupo, canción, id, abierta o no, dificultad, duración y mod). Con `-fp-group <grupo>`, `-fp-song <id>` o `-fp-search <texto>` (guion bajo = espacio), abre esa pantalla (`specs/freeplay.md`); con `-fp-lockdemo`, cierra parte de las canciones para ver «? ? ?»; con `-fp-listen`, pone a sonar la elegida (panel del MusicPlayer); con `-press "ui_right@6,accept@8"`, se mueve sin teclas simuladas. | solo debug | No |
@@ -126,6 +129,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 |---|---|---|
 | `-playtest` | `OverworldPlaytest`: monta `zz_demo*` con funciones del editor, los juega por código, escribe `playtest_result.txt` y `playtest_shots/`, los borra y cierra. **No ejecutar salvo petición.** | Escribe y luego resetea el progreso de los `zz_` |
 | `-overworld-editor test_graph -selftest` | Autoprueba del editor: crea mundos `zz_*`, los comprueba y los borra. **No cierra el juego. No ejecutar salvo petición.** Necesita `test_graph`, borrado el 16/12/2026 (está en git, commit `96792dc`). | Toca solo `zz_*` |
+| `-danmaku raymond1` / `raymond2`, `-dm-doomed` | Las dos batallas de Raymond (24/12/2026, `specs/danmaku.md`). Con `-dm-doomed`, `raymond1` es la imposible. Al acabar escriben en la consola `Raymond: <nivel> onEnd(true|false)` y van a EXTRAS. Capturas, con `-raymond-pc Alex`. | — |
 | `-dm-god` | Danmaku: invencible. | — |
 | `-dm-bot` | Danmaku: juega solo. | — |
 | `-dm-focus` | Danmaku: FOCUS siempre puesto (se ven la hitbox y las aspas, y los orbes en sus huecos de FOCUS), para capturarlos sin teclado. | — |
@@ -196,6 +200,13 @@ Los FPS del probador son los de la **build debug**, que va sin optimizar: un tra
 (Suffering Siblings V3, 18/12/2026: ~40 FPS en debug, 144 en release). Para mirarlo en la release:
 `tools/run_releaseshots.ps1 -Song <c> -From <s> -To <s> -Every <s>` la abre con `-song <c> -botplay -mute` y captura la
 ventana cada `-Every` segundos de reloj (con el contador de FPS si está puesto) en `%TEMP%\fnf-songtest\release_<c>\`.
+
+**Una canción entera** (24/12/2026): sin `-start` y con `-Extra "-rate 4"`, cerca de un minuto por canción. Las capturas a mitad no enseñan ni el vídeo de
+entrada de la primera vez ni cuánta vida queda al final; así salieron Fantasy Girl 01 (se cerraba al entrar), Termination, Found You y Parasite. Qué mirar:
+
+- `vida` y `vida minima` del bot, que no falla: si una misión de vida pide más de lo que saca él, es imposible. La de Gospel lo es a propósito (carta azul).
+- A 4x salen avisos falsos en lo que va con el reloj: en Power Hour el bot se duerme. Repetirlo a velocidad normal antes de tocar nada.
+- Una nota tuya cura 0,02 y un fallo quita 0,1, con la barra entera en 2 (`Note.hitHealth`, `missHealth`).
 
 ### `tools/run_playtest.ps1`
 

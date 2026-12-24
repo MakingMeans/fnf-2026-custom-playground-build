@@ -82,6 +82,7 @@ class ChomaStage extends BaseStage
 	override function create()
 	{
 		stepMs = 60000 / PlayState.SONG.bpm / 4;
+		replaySteps = true;
 		loader = new BackgroundImageLoader();
 
 		// camaras del fork en Choma: camGame, camChoma (las cajas), camHUD, camOther

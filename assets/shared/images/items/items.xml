@@ -40,22 +40,28 @@
 	<SubTexture name="cold_lasagna0000" x="666" y="0" width="16" height="16"/>
 	<SubTexture name="dark_emerald0000" x="684" y="0" width="16" height="16"/>
 	<SubTexture name="garfields_plush0000" x="702" y="0" width="16" height="16"/>
-	<SubTexture name="glow_stick0000" x="720" y="0" width="16" height="16"/>
-	<SubTexture name="ham_sandwich0000" x="738" y="0" width="16" height="16"/>
-	<SubTexture name="heart_locket0000" x="756" y="0" width="16" height="16"/>
-	<SubTexture name="leek0000" x="774" y="0" width="16" height="16"/>
-	<SubTexture name="love_letter0000" x="792" y="0" width="16" height="16"/>
-	<SubTexture name="moon_dial0000" x="810" y="0" width="16" height="16"/>
-	<SubTexture name="old_ring0000" x="828" y="0" width="16" height="16"/>
-	<SubTexture name="papyrus_spaghetti0000" x="846" y="0" width="16" height="16"/>
-	<SubTexture name="pet_rock0000" x="864" y="0" width="16" height="16"/>
-	<SubTexture name="real_like0000" x="882" y="0" width="16" height="16"/>
-	<SubTexture name="return_by_death0000" x="900" y="0" width="16" height="16"/>
-	<SubTexture name="rosary0000" x="918" y="0" width="16" height="16"/>
-	<SubTexture name="security_badge0000" x="936" y="0" width="16" height="16"/>
-	<SubTexture name="spell_bookmark0000" x="954" y="0" width="16" height="16"/>
-	<SubTexture name="stale_popcorn0000" x="972" y="0" width="16" height="16"/>
-	<SubTexture name="task_manager0000" x="990" y="0" width="16" height="16"/>
-	<SubTexture name="tsundere_cupcake0000" x="1008" y="0" width="16" height="16"/>
-	<SubTexture name="yin_yang_orb0000" x="1026" y="0" width="16" height="16"/>
+	<SubTexture name="glitched_item0000" x="720" y="0" width="16" height="16"/>
+	<SubTexture name="glow_stick0000" x="738" y="0" width="16" height="16"/>
+	<SubTexture name="ham_sandwich0000" x="756" y="0" width="16" height="16"/>
+	<SubTexture name="heart_locket0000" x="774" y="0" width="16" height="16"/>
+	<SubTexture name="ice_flower0000" x="792" y="0" width="16" height="16"/>
+	<SubTexture name="leek0000" x="810" y="0" width="16" height="16"/>
+	<SubTexture name="lemon0000" x="828" y="0" width="16" height="16"/>
+	<SubTexture name="love_letter0000" x="846" y="0" width="16" height="16"/>
+	<SubTexture name="moon_dial0000" x="864" y="0" width="16" height="16"/>
+	<SubTexture name="old_ring0000" x="882" y="0" width="16" height="16"/>
+	<SubTexture name="papyrus_spaghetti0000" x="900" y="0" width="16" height="16"/>
+	<SubTexture name="pet_rock0000" x="918" y="0" width="16" height="16"/>
+	<SubTexture name="real_like0000" x="936" y="0" width="16" height="16"/>
+	<SubTexture name="return_by_death0000" x="954" y="0" width="16" height="16"/>
+	<SubTexture name="rosary0000" x="972" y="0" width="16" height="16"/>
+	<SubTexture name="security_badge0000" x="990" y="0" width="16" height="16"/>
+	<SubTexture name="shutdown_note0000" x="1008" y="0" width="16" height="16"/>
+	<SubTexture name="spell_bookmark0000" x="1026" y="0" width="16" height="16"/>
+	<SubTexture name="stale_popcorn0000" x="1044" y="0" width="16" height="16"/>
+	<SubTexture name="task_killer0000" x="1062" y="0" width="16" height="16"/>
+	<SubTexture name="task_manager0000" x="1080" y="0" width="16" height="16"/>
+	<SubTexture name="tsundere_cupcake0000" x="1098" y="0" width="16" height="16"/>
+	<SubTexture name="wind_up_key0000" x="1116" y="0" width="16" height="16"/>
+	<SubTexture name="yin_yang_orb0000" x="1134" y="0" width="16" height="16"/>
 </TextureAtlas>

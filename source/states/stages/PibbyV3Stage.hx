@@ -60,6 +60,7 @@ class PibbyV3Stage extends PibbyStage
 		cmon = false;
 		op = 0;
 		lastStep = -1;
+		replaySteps = true;
 
 		// stages/lab5.lua
 		bg = labSprite('bg', 500, 400, 3);

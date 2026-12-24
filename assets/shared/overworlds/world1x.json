@@ -59,7 +59,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "health",
+					"value": 75
+				},
+				{
+					"type": "misses",
+					"value": 13
+				}
+			],
+			"item": "ham_sandwich"
 		},
 		{
 			"id": "x1-2",
@@ -84,7 +95,21 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "overhead-erect"
+			"remix": "overhead-erect",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Send every bomb back"
+				},
+				{
+					"type": "misses",
+					"value": 5
+				}
+			]
 		},
 		{
 			"id": "ciudad",
@@ -134,7 +159,12 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "fc"
+				}
+			]
 		},
 		{
 			"id": "hueco",
@@ -187,7 +217,18 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"keyItem": "heart_locket"
+			"keyItem": "heart_locket",
+			"missions": [
+				{
+					"type": "steady",
+					"value": 50
+				},
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Never get hit in the heart"
+				}
+			]
 		},
 		{
 			"id": "tuberia-w4",

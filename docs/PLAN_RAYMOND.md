@@ -1,6 +1,6 @@
 # Raymond: la primera sesión, el código y los finales
 
-> Estado: **la primera sesión (sección 1) y las visitas, programadas el 24/12/2026** (`docs/specs/raymond.md`). **El resto está definido con el usuario, sin programar**: no se empieza hasta que él lo diga. Las maquetas están en
+> Estado: **programado entero el 24/12/2026** (`docs/specs/raymond.md`, `docs/specs/task-killer.md` y, sus dos batallas, `docs/specs/danmaku.md`); falta su prueba a mano y que él defina los finales y los créditos, que son provisionales. Las maquetas están en
 > `.claude/maquetas-raymond/` (local): cinco hojas, `guion.md` (el texto entero), `tecnico.md` (cómo se hace cada cosa en Windows), `killbind.md` (qué trae la canción) y la plantilla de la página. Lo que decidí yo va marcado como **mío**. Los créditos y qué se ve en cada final los define él más adelante.
 
 **Raymond** es una entidad que vive dentro de esta copia de FNF: la Reimu negra (recolor de sus retratos de Touhou 12.3), con el carácter de Reimu Hakurei pero más engreída, egocéntrica y burlona.
@@ -95,6 +95,9 @@ El key item que decide el final bueno. No confundirlo con el objeto **Task Manag
 varios archivos de la carpeta y un puzle final que junta los demás.
 
 ## 6. Por definir con él
+
+> Mientras no lo diga, está puesto lo que elegí yo (24/12/2026): cuatro láminas de pixel art con sus frases, créditos con los mods de origen, tras el final bueno ella no vuelve y el juego sigue igual, y el secreto de los cuatro
+> key items es que la sujetan mientras se apaga. A quien se salte la página del botón no se le empuja a probarla.
 
 - Qué se ve en cada final malo, en el bueno y en los créditos.
 - Los dos danmakus de Raymond: cartas, nombres y duración.

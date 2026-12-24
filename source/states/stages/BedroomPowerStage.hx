@@ -39,6 +39,7 @@ class BedroomPowerStage extends CopyPasteStage
 	{
 		super.create();
 		lean = 15;
+		replaySteps = true;
 		boomEvery = 4;
 		shaking = false;
 		side = 1;

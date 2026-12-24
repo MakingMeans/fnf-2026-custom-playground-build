@@ -227,6 +227,7 @@ class CrossedOutStage extends BaseStage
 	override function create()
 	{
 		stepMs = 60000 / PlayState.SONG.bpm / 4;
+		replaySteps = true;
 		loader = new BackgroundImageLoader();
 
 		// camaras del fork: camGame, camAura (lluvia, videos, guitarra), camHUD, camOVERLAY (motas), camOther
@@ -277,6 +278,7 @@ class CrossedOutStage extends BaseStage
 
 	override function createPost()
 	{
+		play.attackHits = 0; // los ataques de los jefes (mision 'dodge')
 		// el fork pinta al rival delante de BF
 		var dadIndex:Int = members.indexOf(dadGroup);
 		if (dadIndex >= 0)
@@ -1480,7 +1482,9 @@ class CrossedOutStage extends BaseStage
 	/** Si el ataque se esquiva: se ha pulsado, lo hace el bot (con `-nododge`, no) o lo hacen la carta o el bloque cafe. */
 	function dodgesIt():Bool
 	{
-		var dodged:Bool = pressedSpace || (play.cpuControlled && !noDodge) || play.autoDodge();
+		var alone:Bool = pressedSpace || (play.cpuControlled && !noDodge);
+		var dodged:Bool = alone || play.autoDodge();
+		if (!dodged || (!alone && play.cardDodgedLast)) play.attackHits++; // la carta esquiva sola, pero la mision lo cuenta
 		#if debug
 		trace('ESQUIVA $dodgeType a ${Math.round(Conductor.songPosition) / 1000}s: ${dodged ? 'si' : 'NO'}');
 		#end

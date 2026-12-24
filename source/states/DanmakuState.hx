@@ -7,6 +7,7 @@ import backend.Items;
 import backend.OverworldData;
 import backend.OverworldData.OverworldFile;
 import backend.OverworldData.OverworldNodeFile;
+import backend.Raymond;
 import flixel.FlxCamera;
 import flixel.addons.display.FlxBackdrop;
 import flixel.addons.display.FlxPieDial;
@@ -19,9 +20,11 @@ import flixel.text.FlxText.FlxTextAlign;
 import flixel.text.FlxText.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import objects.HoldToSkip;
+import objects.RaymondDialogue;
 import objects.danmaku.DmMenu;
 import objects.danmaku.DmBullet;
 import objects.danmaku.DmEnemy;
+import objects.danmaku.DmGlitch;
 import objects.danmaku.DmLaser;
 import objects.danmaku.DmPattern;
 import objects.danmaku.DmPattern.DmEngine;
@@ -455,12 +458,61 @@ class DanmakuState extends MusicBeatState
 	/** El poder al entrar la jefa en esta partida; -1 si no se ha llegado. */
 	var bossPower:Float = -1;
 
+	// ------------------------------------------------------------------------------------------- las dos batallas de Raymond (24/12/2026)
+	/** La batalla en curso de su historia: lo que hay que hacer al acabar, si no se puede sobrevivir y si ya es un reintento (sin dialogo). */
+	static var storyEnd:Bool->Void = null;
+	public static var storyDoomed:Bool = false;
+	static var storyRetry:Bool = false;
+	/** La ultima acabo porque el jugador salio por el menu (y no por caer en la imposible). */
+	public static var storyQuit(default, null):Bool = false;
+
+	/** Abre una batalla de la historia de Raymond. `doomed`: no se puede sobrevivir. `onEnd(ganada)`: se llama al acabar; quien llama decide a que pantalla se va. */
+	public static function startStory(level:String, doomed:Bool, onEnd:Bool->Void):Void
+	{
+		storyEnd = onEnd;
+		storyDoomed = doomed;
+		storyRetry = storyQuit = false;
+		MusicBeatState.switchState(new DanmakuState(level, true));
+	}
+
+	/** Es una de las suyas: no apunta nada en la partida, ni da logros ni estrella. */
+	var story(get, never):Bool;
+	inline function get_story():Bool
+		return levelId.startsWith('raymond');
+
+	/** «Survive Raymond»: no se dispara ni hay bombas; sus cartas se aguantan hasta que acaba el tiempo. */
+	var survival:Bool = false;
+	var doomed(get, never):Bool;
+	inline function get_doomed():Bool
+		return story && survival && storyDoomed;
+
+	/** Segundos desde que empezo a atacar (con los descansos): en la imposible, a partir de `doomAt` sube. */
+	var storyClock:Float = 0;
+	var doomEngines:Array<DmEngine> = null;
+	var wallClock:Float = 0;
+	var wallTurn:Float = 0;
+	static inline final DOOM_WALL_AFTER:Float = 9; // segundos entre que sube y que llega el cerco
+	static inline final DOOM_WALL_EVERY:Float = 1.7;
+	var glitch:DmGlitch = null;
+	var noticeText:FlxText = null;
+	var noticeTime:Float = 0;
+	/** El dialogo del final (ganada): al acabar se va a negro y se llama a quien la abrio. */
+	var winTalk:Bool = false;
+	var endCam:FlxCamera = null;
+	var endBlack:FlxSprite = null;
+	var endVoice:RaymondDialogue = null;
+	var endLines:Array<Dynamic> = null;
+	var endTime:Float = -1;
+	var endIndex:Int = -1;
+	var endWait:Float = 0;
+	var endWon:Bool = false;
+
 	public function new(levelId:String, fromMap:Bool = false, ?who:String, ?outfit:String, fromBoss:Float = -1)
 	{
 		super();
 		this.fromBoss = fromBoss;
 		this.levelId = levelId;
-		this.fromMap = fromMap;
+		this.fromMap = fromMap || story; // las suyas, con «BACK TO MAP»
 		this.who = who != null ? who : DanmakuData.lastCharacter();
 		this.outfit = outfit != null ? outfit : DanmakuData.lastOutfit(this.who);
 	}
@@ -471,12 +523,23 @@ class DanmakuState extends MusicBeatState
 		// el campo llega a la esquina de arriba: el contador de FPS taparia el tiempo (vuelve en destroy)
 		if (Main.fpsVar != null) Main.fpsVar.visible = false;
 		data = DanmakuData.load(levelId);
-		if (data != null && !noSave) DanmakuData.markSeen(levelId);
-		hiScore = DanmakuData.hiScore(levelId);
+		survival = data != null && DanmakuData.flag(data, 'survival', false);
+		if (data != null && !noSave && !story) DanmakuData.markSeen(levelId);
+		hiScore = story ? 0 : DanmakuData.hiScore(levelId);
 		if (data != null)
 		{
-			DanmakuData.recordTry(levelId);
+			if (!story) DanmakuData.recordTry(levelId);
 			cardTotal = DanmakuData.cardNames(levelId).length;
+		}
+		// arranque directo de prueba (-danmaku raymond1): sin quien la abrio, se apunta en la consola y se va a Extras
+		if (story && storyEnd == null)
+		{
+			var from:String = levelId;
+			storyEnd = function(won:Bool)
+			{
+				trace('Raymond: $from onEnd($won)');
+				MusicBeatState.switchState(new ExtrasState());
+			};
 		}
 
 		// camaras propias: MusicBeatState.create() pondria su PsychCamera encima (reset) si no se lo impidiera esto
@@ -533,6 +596,8 @@ class DanmakuState extends MusicBeatState
 			bossAt = 0.5;
 		}
 		lives = START_LIVES; // sin vidas extra al reintentar (decision del usuario, 22/12/2026): siempre las de serie
+		if (survival) bombs = 0;
+		if (story && storyRetry) talkLines = [];
 		#if debug
 		if (debugLives >= 0) lives = debugLives;
 		if (startPower >= 0) player.power = startPower;
@@ -560,7 +625,10 @@ class DanmakuState extends MusicBeatState
 		super.create();
 
 		// primero la musica del nivel; al entrar la jefa, la suya (bossEnter)
-		FlxG.sound.playMusic(Paths.music(DanmakuData.str(data, 'music', 'freakyMenu')), 1); // la musica manda, como en Touhou (docs/ANALISIS_AUDIO_DANMAKU.md)
+		var track:String = DanmakuData.str(data, 'music', 'freakyMenu');
+		if (track == '') track = DanmakuData.str(data, 'ambient', ''); // «Survive Raymond» va sin musica: solo un zumbido grave
+		if (track != '') FlxG.sound.playMusic(Paths.music(track), 1);
+		else if (FlxG.sound.music != null) FlxG.sound.music.stop();
 		if (fromBoss < 0) showTitle();
 		#if debug
 		if (debugHelpSeen)
@@ -570,14 +638,14 @@ class DanmakuState extends MusicBeatState
 		}
 		#end
 		// la primera vez que se juega cualquier danmaku: una linea de ayuda bajo la tarjeta de entrada (se guarda y no vuelve a salir)
-		if (!DanmakuData.helpSeen('entry'))
+		if (!story && !DanmakuData.helpSeen('entry'))
 		{
 			DanmakuData.markHelp('entry');
 			showEntryHelp();
 		}
 
 		#if DISCORD_ALLOWED
-		DiscordClient.changePresence('Castle danmaku', DanmakuData.str(data, 'place', levelId));
+		DiscordClient.changePresence(story ? 'Raymond' : 'Castle danmaku', DanmakuData.str(data, 'place', levelId));
 		#end
 	}
 
@@ -605,9 +673,15 @@ class DanmakuState extends MusicBeatState
 
 		for (l in DanmakuData.list(Reflect.field(data, 'dialogue'), who))
 		{
-			var isBoss:Bool = DanmakuData.str(l, 'who', 'boss') == 'boss';
-			talkLines.push({boss: isBoss, face: DanmakuData.str(l, 'face', isBoss ? '' : 'neutral'), text: DanmakuData.str(l, 'text', '')});
+			talkLines.push(dialogueLine(l));
 		}
+	}
+
+	function dialogueLine(l:Dynamic):DmLine
+	{
+		var isBoss:Bool = DanmakuData.str(l, 'who', 'boss') == 'boss';
+		var text:String = DanmakuData.str(l, 'text', '');
+		return {boss: isBoss, face: DanmakuData.str(l, 'face', isBoss ? '' : 'neutral'), text: story ? Raymond.fill(text) : text};
 	}
 
 	// ------------------------------------------------------------------------------------------- construccion
@@ -698,6 +772,12 @@ class DanmakuState extends MusicBeatState
 		spellAttack.moves = false;
 		spellAttack.visible = false;
 		addToField(spellAttack);
+		if (DanmakuData.flag(data, 'glitch', false))
+		{
+			glitch = new DmGlitch(FIELD_W, FIELD_H);
+			for (s in glitch.members) s.cameras = [camField];
+			add(glitch);
+		}
 		// «Danmaku Background Dim» (Opciones > Visuals, 22/12/2026): un velo negro sobre el fondo y las capas de las cartas, **por debajo** de las balas, la jugable, la jefa y el HUD
 		var dim:Float = ClientPrefs.data.danmakuDim;
 		#if debug
@@ -928,7 +1008,10 @@ class DanmakuState extends MusicBeatState
 
 	/** La linea de la musica, al pie del panel. */
 	function showMusic(field:String)
-		musicText.text = '\u266A ' + DanmakuData.str(data, field, '');
+	{
+		var title:String = DanmakuData.str(data, field, '');
+		musicText.text = title == '' ? '' : '\u266A ' + title;
+	}
 
 	/**
 	 * Lo de la auditoria de UX, bloque 2 (22/12/2026): el aviso LAST LIFE (rotulo en el panel y marco rojo suave, **sin parpadeo**) y las dos ayudas de la primera vez
@@ -1037,6 +1120,7 @@ class DanmakuState extends MusicBeatState
 	function showBossBar(on:Bool)
 	{
 		barBack.visible = timerBig.visible = timerSmall.visible = bossName.visible = on;
+		if (survival) barBack.visible = false;
 		if (!on)
 		{
 			for (b in barSegs) b.visible = false;
@@ -1093,6 +1177,7 @@ class DanmakuState extends MusicBeatState
 		for (i in members.length - 1...barNotches.length) barNotches[i].visible = false;
 		var last:Int = barOf(attacks.length - 1);
 		for (i in 0...bossStars.length) bossStars[i].visible = i < last - current + 1;
+		if (survival) for (s in barSegs.concat(barNotches)) s.visible = false;
 	}
 
 	// ---- la carta y los mensajes, con las medidas de Touhou 11 (23/12/2026). Van en `camTalk`: se recortan al campo
@@ -1282,9 +1367,10 @@ class DanmakuState extends MusicBeatState
 			talkLabel.push(t);
 			labelX.push(t.x);
 		}
-		label(DanmakuData.str(DmMenu.castle(levelId), 'epithet', ''), 464, 22, FlxColor.interpolate(color, FlxColor.WHITE, 0.6), 2);
+		label(DanmakuData.str(story ? data : DmMenu.castle(levelId), 'epithet', ''), 464, 22, FlxColor.interpolate(color, FlxColor.WHITE, 0.6), 2);
 		label(DanmakuData.str(data, 'name', ''), 484, 40, FlxColor.WHITE, 3);
-		label('\u266A ' + DanmakuData.str(data, 'bossTitle', '').split(' (')[0], 533, 19, 0xFFDCDCDC, 2);
+		var theme:String = DanmakuData.str(data, 'bossTitle', '').split(' (')[0];
+		label(theme == '' ? '' : '\u266A ' + theme, 533, 19, 0xFFDCDCDC, 2);
 		// el triangulo de "sigue"
 		talkArrow = new FlxSprite(FIELD_X * 2 + 586, FIELD_Y * 2 + 662).makeGraphic(14, 8, FlxColor.TRANSPARENT, true);
 		for (row in 0...4) talkArrow.pixels.fillRect(new openfl.geom.Rectangle(row * 2, row * 2, 14 - row * 4, 2), FlxColor.WHITE);
@@ -1361,7 +1447,8 @@ class DanmakuState extends MusicBeatState
 			skipHold.destroy();
 			skipHold = null;
 		}
-		startFight();
+		if (winTalk) showEnd(true);
+		else startFight();
 	}
 
 	function skipTalk()
@@ -1472,6 +1559,16 @@ class DanmakuState extends MusicBeatState
 		super.update(elapsed);
 		if (data == null) return;
 		refreshLegend();
+		if (noticeTime > 0)
+		{
+			if (menuMode == null) noticeTime -= elapsed;
+			noticeText.alpha = menuMode != null ? 0 : FlxMath.bound(noticeTime / 0.5, 0, 1);
+		}
+		if (endTime >= 0)
+		{
+			updateEnd(elapsed);
+			return;
+		}
 
 		if (menuMode != null)
 		{
@@ -1573,6 +1670,168 @@ class DanmakuState extends MusicBeatState
 		updateSpellBg(dt);
 		updateHUD();
 		updateExtras(dt);
+		if (glitch != null)
+		{
+			glitch.level = attacks.length > 1 ? FlxMath.bound(attackIndex / (attacks.length - 1), 0, 1) : 0;
+			glitch.tick(dt);
+		}
+	}
+
+	// ------------------------------------------------------------------------------------------- Raymond
+	/** Una linea en medio del campo, unos segundos. */
+	function notice(text:String, color:FlxColor)
+	{
+		if (text == '') return;
+		if (noticeText == null) noticeText = hudText(FIELD_X * 2, FIELD_Y * 2 + 440, FIELD_W * 2, '', 30, FlxColor.WHITE, CENTER);
+		noticeText.text = text;
+		noticeText.color = color;
+		noticeTime = 3.5;
+	}
+
+	/** La imposible: pasado `doomAt`, a sus cartas se les suma `doom` y, unos segundos despues, corros que se cierran sobre ella sin un hueco por el que quepa. */
+	function updateStory(dt:Float, steps:Int)
+	{
+		storyClock += dt;
+		if (!doomed) return;
+		var at:Float = DanmakuData.num(data, 'doomAt', 28);
+		if (storyClock < at) return;
+		if (doomEngines == null)
+		{
+			doomEngines = enginesFor(DanmakuData.list(data, 'doom'));
+			notice(DanmakuData.str(data, 'doomWarning', ''), 0xFFFF6080);
+			FlxG.sound.play(Paths.sound('raymond/laugh_short'), 0.9);
+			camField.shake(0.008, 0.6);
+		}
+		for (i in 0...steps) runEngines(doomEngines, boss.cx, boss.cy, patternClock + (steps - 1 - i) * DmEngine.STEP);
+		if (storyClock < at + DOOM_WALL_AFTER) return;
+		wallClock -= dt;
+		if (wallClock > 0) return;
+		wallClock = DOOM_WALL_EVERY;
+		wall();
+	}
+
+	static var wallPattern:DmPattern = null;
+
+	/** Un corro cerrado alrededor de la jugable que se le viene encima. */
+	function wall()
+	{
+		if (wallPattern == null) wallPattern = new DmPattern({type: 'aimed', bullet: 'ball', color: 'red', skin: 'raymond_orbe_rojo', noBoundsTime: 2.0});
+		var radius:Float = 150;
+		var count:Int = 112; // 8 px entre centros: no cabe el punto de impacto
+		wallTurn += 0.37;
+		sfx.play('bullet_ring', player.x);
+		for (i in 0...count)
+		{
+			var a:Float = wallTurn + i / count * Math.PI * 2;
+			spawnBullet(wallPattern, player.x + Math.cos(a) * radius, player.y + Math.sin(a) * radius, a + Math.PI, 70);
+		}
+	}
+
+	/** Aguantada (o vencida): ella dice lo suyo y se acaba. */
+	function startWinTalk()
+	{
+		if (winTalk || leaving) return;
+		winTalk = true;
+		dying = 0; // un golpe en el ultimo instante ya no cuenta
+		clearBullets(true);
+		for (l in lasers.members) if (l != null) l.kill();
+		hideSpellHud();
+		if (noticeText != null) noticeTime = noticeText.alpha = 0;
+		invuln = 999;
+		talkLines = [for (l in DanmakuData.list(Reflect.field(data, 'win'), who)) dialogueLine(l)];
+		talkIndex = -1;
+		if (talkLines.length == 0)
+		{
+			showEnd(true);
+			return;
+		}
+		// sin dialogo antes (reintento) no hay nadie cargado, y si ya se fueron del todo se solto el grupo
+		if (talkPlayer == null)
+		{
+			if (talkers == null)
+			{
+				talkers = new FlxTypedGroup<DmTalker>();
+				talkers.cameras = [camTalk];
+				talkers.active = false;
+				add(talkers);
+			}
+			loadTalkers();
+		}
+		else talkPlayer.leaving = talkBoss.leaving = false;
+		labelSeen = true; // su rotulo ya se vio
+		startTalk();
+	}
+
+	/** Caida en la imposible: sin menu, a negro de golpe y con su voz. */
+	function startDoomEnd()
+	{
+		if (FlxG.sound.music != null) FlxG.sound.music.stop();
+		showEnd(false);
+		FlxG.sound.play(Paths.sound('raymond/laugh_long'), 1);
+	}
+
+	/** El final: todo a negro (con un fundido si se ha ganado) y, si no, sus frases encima. */
+	function showEnd(won:Bool)
+	{
+		endWon = won;
+		endTime = 0;
+		closeMenuNow();
+		hideHelp();
+		endCam = new FlxCamera();
+		endCam.bgColor = FlxColor.TRANSPARENT;
+		FlxG.cameras.add(endCam, false);
+		endBlack = new FlxSprite().makeGraphic(1280, 720, FlxColor.BLACK);
+		endBlack.alpha = won ? 0 : 1;
+		endBlack.cameras = [endCam];
+		add(endBlack);
+		endLines = won ? [] : DanmakuData.list(data, 'doomLines');
+		endIndex = -1;
+		endWait = won ? 1.3 : 1.6;
+		if (won) return;
+		endVoice = new RaymondDialogue(140, 260, 1000, 200, false);
+		endVoice.cameras = [endCam];
+		for (part in endVoice.members) part.cameras = [endCam];
+		endVoice.visible = false;
+		add(endVoice);
+	}
+
+	function updateEnd(elapsed:Float)
+	{
+		if (leaving) return;
+		endTime += elapsed;
+		if (endWon) endBlack.alpha = Math.min(1, endTime);
+		// sus textos no avanzan solos: ENTER completa la frase y, entera, pasa a la siguiente
+		if (endVoice != null && endIndex >= 0)
+		{
+			if (!controls.ACCEPT) return;
+			if (!endVoice.finished)
+			{
+				endVoice.finish();
+				return;
+			}
+		}
+		else if ((endWait -= elapsed) > 0) return;
+		endIndex++;
+		if (endIndex >= endLines.length)
+		{
+			storyFinish(endWon);
+			return;
+		}
+		var line:Array<String> = endLines[endIndex];
+		endVoice.say(Raymond.fill(line[1]), line.length > 2 ? line[2] : '');
+	}
+
+	/** Se acabo: la batalla llama a quien la abrio, que decide a donde se va. */
+	function storyFinish(won:Bool)
+	{
+		leaving = true;
+		FlxTimer.globalManager.active = true;
+		FlxTween.globalManager.active = true;
+		if (FlxG.sound.music != null) FlxG.sound.music.stop();
+		var call:Bool->Void = storyEnd;
+		storyEnd = null;
+		storyDoomed = storyRetry = false;
+		if (call != null) call(won);
 	}
 
 	// ------------------------------------------------------------------------------------------- jugador
@@ -1641,7 +1900,7 @@ class DanmakuState extends MusicBeatState
 		#end
 
 		var bombing:Bool = bombTime >= 0;
-		if (phase == 'clear' || phase == 'dying') shooting = false;
+		if (survival || phase == 'clear' || phase == 'dying') shooting = false;
 		var speed:Float = player.speed() * (bombing && who == 'marisa' ? SPARK_SLOW : 1) * (frozenTime > 0 ? FREEZE_SLOW : 1);
 		if (dx != 0 && dy != 0) speed *= 0.7071;
 		player.x = FlxMath.bound(player.x + (dx * speed + windNow()) * dt, 8, FIELD_W - 8);
@@ -1841,7 +2100,7 @@ class DanmakuState extends MusicBeatState
 	/** Golpe: suena ya (como en el genero) y empieza el margen del deathbomb; si no bombardea, die(). 06/12/2026. */
 	function hitPlayer()
 	{
-		if (!hintShown && dying <= 0 && phase != 'over') showHitHint();
+		if (!story && !hintShown && dying <= 0 && phase != 'over') showHitHint();
 		#if debug
 		botHits++;
 		if (bot) trace('bot: golpe $botHits, segundo ${Math.round(stageTime)}, ataque $attackIndex');
@@ -1865,16 +2124,19 @@ class DanmakuState extends MusicBeatState
 		captured = false;
 		burst(player.x, player.y, player.style.color, 14);
 		camField.shake(0.01, 0.3);
+		// con el cerco encima, un golpe es el ultimo: ni vidas ni nada
+		if (doomed && storyClock >= DanmakuData.num(data, 'doomAt', 28)) lives = 0;
 		// las vidas son las que quedan de reserva: con 0 se sigue jugando y el siguiente golpe es el game over
 		if (lives <= 0)
 		{
 			player.visible = false;
 			phase = 'over';
-			new FlxTimer().start(1, function(_) openMenu('over'));
+			if (doomed) startDoomEnd();
+			else new FlxTimer().start(1, function(_) openMenu('over'));
 			return;
 		}
 		lives--;
-		bombs = Std.int(Math.max(bombs, START_BOMBS));
+		if (!survival) bombs = Std.int(Math.max(bombs, START_BOMBS));
 		// como en ToD: el poder perdido sale disparado en objetos (grandes y pequenos) que se pueden recuperar
 		var lost:Float = Math.max(0, Math.min(DEATH_POWER, player.power - 1));
 		player.power -= lost;
@@ -1970,6 +2232,7 @@ class DanmakuState extends MusicBeatState
 	// ------------------------------------------------------------------------------------------- fases
 	function updateStage(dt:Float, steps:Int)
 	{
+		if (story && (phase == 'attack' || phase == 'break')) updateStory(dt, steps);
 		switch (phase)
 		{
 			case 'waves':
@@ -2025,7 +2288,8 @@ class DanmakuState extends MusicBeatState
 					lastTick = remain;
 					sfx.play(remain <= 3 ? 'timeout2' : 'timeout');
 				}
-				if (attackTime >= attackLimit) endAttack(false);
+				// en «Survive Raymond» aguantar la carta es ganarla
+				if (attackTime >= attackLimit) endAttack(survival);
 
 			case 'break':
 				moveBoss(dt);
@@ -2056,7 +2320,7 @@ class DanmakuState extends MusicBeatState
 					burst(boss.cx, boss.cy, FlxColor.WHITE, 30);
 					boom(boss.cx, boss.cy);
 					phase = 'clear';
-					new FlxTimer().start(1.6, function(_) win());
+					new FlxTimer().start(1.6, function(_) if (story) startWinTalk() else win());
 				}
 		}
 
@@ -2341,6 +2605,11 @@ class DanmakuState extends MusicBeatState
 		bossMusicOn = true;
 		var key:String = DanmakuData.str(data, 'musicBoss', '');
 		if (key == '') return;
+		if (key == DanmakuData.str(data, 'music', ''))
+		{
+			showMusic('bossTitle'); // la misma desde el principio: no se corta
+			return;
+		}
 		var old:FlxSound = FlxG.sound.music;
 		if (old != null)
 		{
@@ -2402,8 +2671,9 @@ class DanmakuState extends MusicBeatState
 		#end
 		phase = 'attack';
 		attackTime = 0;
+		if (survival && index == 0 && storyClock == 0) notice(DanmakuData.str(data, 'notice', ''), FlxColor.WHITE);
 		boss.hp = boss.maxHp = DanmakuData.num(attack, 'hp', 600);
-		boss.open = true;
+		boss.open = !survival; // a ella no se le puede hacer dano: ni se le dispara
 		attackLimit = DanmakuData.num(attack, 'time', 30);
 		bossMoveTimer = 0;
 		lastTick = -1;
@@ -2463,9 +2733,9 @@ class DanmakuState extends MusicBeatState
 			declareSpell(name);
 			bossCut.play(bossLook != '' ? bossLook : DanmakuData.str(mid ? midboss : data, 'boss', levelId));
 			spellBonus = baseBonus();
-			DanmakuData.recordCardTry(levelId, name);
+			if (!story) DanmakuData.recordCardTry(levelId, name);
 			var history:Array<Int> = DanmakuData.cardHistory(levelId, name);
-			historyText.text = history[0] + '/' + history[1];
+			historyText.text = story ? '-/-' : history[0] + '/' + history[1];
 		}
 	}
 
@@ -2490,7 +2760,7 @@ class DanmakuState extends MusicBeatState
 			{
 				score += spellBonus;
 				runCaptured++;
-				DanmakuData.recordCardCapture(levelId, DanmakuData.str(attack, 'name', ''));
+				if (!story) DanmakuData.recordCardCapture(levelId, DanmakuData.str(attack, 'name', ''));
 				sfx.play('capture');
 				showMessage('get_bonus', formatScore(spellBonus), 'Clear Time  ' + seconds(attackTime), true);
 			}
@@ -2511,6 +2781,20 @@ class DanmakuState extends MusicBeatState
 			phaseTimer = 1.4;
 			showBossBar(false);
 			moveBossTo(boss.cx, -50, 1.3);
+			return;
+		}
+		// la imposible no se acaba: si aguantara hasta la ultima carta, vuelve a empezarla
+		if (doomed && attackIndex >= attacks.length - 1)
+		{
+			attackIndex--;
+			phase = 'break';
+			phaseTimer = 0.4;
+			return;
+		}
+		if (story && survival && attackIndex >= attacks.length - 1)
+		{
+			showBossBar(false);
+			startWinTalk();
 			return;
 		}
 		if (attackIndex >= attacks.length - 1)
@@ -3188,7 +3472,7 @@ class DanmakuState extends MusicBeatState
 		part(place);
 		part(DmMenu.text(584 - place.textField.textWidth - 26, 326, DanmakuData.str(data, 'castle', ''), 28, FlxColor.interpolate(bossColor(), FlxColor.WHITE, 0.35), RIGHT));
 		var music:Array<String> = DanmakuData.str(data, 'musicTitle', '').split(' (');
-		part(DmMenu.text(612, music.length > 1 ? 668 : 692, 'BGM. ' + music[0], 25, FlxColor.WHITE, RIGHT));
+		if (music[0] != '') part(DmMenu.text(612, music.length > 1 ? 668 : 692, 'BGM. ' + music[0], 25, FlxColor.WHITE, RIGHT));
 		if (music.length > 1) part(DmMenu.text(612, 692, music[1].split(')')[0], 19, DmMenu.LABEL, RIGHT));
 	}
 
@@ -3484,7 +3768,7 @@ class DanmakuState extends MusicBeatState
 			case 'pause':
 				// la fila de cambiar de heroina tambien aqui (22/12/2026), como la del game over
 				menuOptions = ['RESUME', 'RESTART', 'CHANGE CHARACTER', backLabel()];
-				menuEnabled = [true, true, true, true];
+				menuEnabled = [true, true, !story, true];
 				if (FlxG.sound.music != null) FlxG.sound.music.pause();
 				FlxG.sound.play(Paths.sound('danmaku/menu_pause'), 1);
 				buildPause();
@@ -3493,7 +3777,7 @@ class DanmakuState extends MusicBeatState
 				// las cinco de Touhou 11 y en su orden, las que no existen apagadas (CONTINUE: perder repite el nivel, salvo con el Spell Bookmark, que vuelve a la jefa si se habia llegado; SAVE REPLAY: no hay
 				// repeticiones); CHANGE CHARACTER es nuestra. Empieza elegida «Redo from the Beginning» (RESTART)
 				menuOptions = ['CONTINUE', backLabel(), 'SAVE REPLAY', 'RESTART', 'CHANGE CHARACTER'];
-				menuEnabled = [canRechallenge(), true, false, true, true];
+				menuEnabled = story ? [false, true, false, true, false] : [canRechallenge(), true, false, true, true];
 				menuSel = menuEnabled[0] ? 0 : 3;
 				// la musica del game over (la de Touhou 11) sustituye a la del nivel
 				FlxG.sound.playMusic(Paths.music('danmaku/game_over'), 1);
@@ -3963,6 +4247,7 @@ class DanmakuState extends MusicBeatState
 				case 'RESTART':
 					pauseTweens(false);
 					leaving = true;
+					if (story) storyRetry = true;
 					MusicBeatState.switchState(new DanmakuState(levelId, fromMap, who, outfit));
 				case 'CHANGE CHARACTER':
 					pauseTweens(false);
@@ -4320,7 +4605,12 @@ class DanmakuState extends MusicBeatState
 		FlxTimer.globalManager.active = true;
 		FlxTween.globalManager.active = true;
 		if (FlxG.sound.music != null) FlxG.sound.music.stop();
-		if (fromMap) MusicBeatState.switchState(new OverworldState());
+		if (story)
+		{
+			storyQuit = true; // salir es no haberla ganado, pero tampoco perderla: la batalla espera en su nodo
+			storyFinish(false);
+		}
+		else if (fromMap) MusicBeatState.switchState(new OverworldState());
 		else MusicBeatState.switchState(new ExtrasState(levelId));
 	}
 

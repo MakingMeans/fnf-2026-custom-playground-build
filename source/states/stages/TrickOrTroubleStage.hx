@@ -141,6 +141,7 @@ class TrickOrTroubleStage extends BikiniStage
 
 	override function createPost()
 	{
+		play.attackHits = 0; // los semaforos (mision 'dodge')
 		super.createPost();
 		// por delante de los personajes (despues de <bf>/<dad> en el XML)
 		muelto = addStage('muelto', 2398, 1144, 1, 0);
@@ -436,7 +437,12 @@ class TrickOrTroubleStage extends BikiniStage
 		if (pressed && lightOn) manualDodge = true;
 		if (!canDodge) return;
 		// el bot esquiva solo a mitad de la ventana (si se pulso a mano durante el semaforo, manda lo pulsado)
-		if (pressed || (!manualDodge && dodgeTimer <= DODGE_TIME / 2 && (play.cpuControlled || play.autoDodge()))) dodge(); // carta o bloque cafe
+		if (pressed || (!manualDodge && dodgeTimer <= DODGE_TIME / 2 && play.cpuControlled)) dodge();
+		else if (!manualDodge && dodgeTimer <= DODGE_TIME / 2 && play.autoDodge()) // carta o bloque cafe
+		{
+			dodge();
+			if (play.cardDodgedLast) play.attackHits++; // con la carta, la mision lo cuenta
+		}
 		else
 		{
 			dodgeTimer -= elapsed;
@@ -444,6 +450,7 @@ class TrickOrTroubleStage extends BikiniStage
 			{
 				canDodge = false;
 				hideDodgeHint();
+				play.attackHits++;
 				play.health -= DODGE_DAMAGE;
 				FlxG.sound.play(Paths.sound('bikini/crash'));
 			}

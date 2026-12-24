@@ -14,6 +14,7 @@ Tras el saludo sale el menú **BUY, SELL, TALK y LEAVE** (23/12/2026); los objet
 |---|---|---|
 | 1-Up (`items.md`) | 450, siempre | Todas |
 | Trajes del danmaku (`danmaku.md`): Reimu azul y Marisa azul / Marisa morada y Reimu negra / Marisa verde / Reimu verde | 750 cada uno, una vez | W3 / W5 / W6 / W8 |
+| El objeto glitcheado (`task-killer.md`): 6767, una vez, con la nota de Hellbent | 6767 | W5 |
 | **Compra**: 1-Up, Sunky's Cereal, Tarnished Oil | Paga 75, 540 y 390 | Todas |
 
 ## Archivos

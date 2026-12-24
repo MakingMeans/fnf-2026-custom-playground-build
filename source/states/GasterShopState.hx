@@ -207,7 +207,7 @@ class GasterShopState extends MusicBeatState
 			itemLines = data.lines;
 			items = [
 				for (item in (data.items : Array<GasterItem>))
-					if (!Cards.hasItem(item.id) && !Items.hasKey(item.id) && soldHere(item.shop)) item
+					if (!Cards.hasItem(item.id) && !Items.hasKey(item.id) && soldHere(item.shop) && backend.TaskKiller.forSale(item.id)) item
 			];
 		}
 		catch (e:Dynamic) items = [];
@@ -440,6 +440,7 @@ class GasterShopState extends MusicBeatState
 			rows[i].text = list[topRow + i].name;
 			prices[i].text = list[topRow + i].price;
 			rows[i].color = prices[i].color = topRow + i == row ? UndertaleUI.YELLOW : FlxColor.WHITE;
+			rows[i].offset.x = 0;
 			var locked:Bool = list[topRow + i].stars != null && list[topRow + i].stars > 0;
 			rowStars[i].visible = locked;
 			if (locked) rowStars[i].x = prices[i].x + prices[i].width - prices[i].textField.textWidth - rowStars[i].width - 18;
@@ -485,8 +486,30 @@ class GasterShopState extends MusicBeatState
 		add(preview);
 	}
 
+	var glitchTime:Float = 0;
+
+	/** El objeto glitcheado de W5 (backend/TaskKiller) no se esta quieto: su nombre parpadea en la lista. */
+	function glitchRows(elapsed:Float)
+	{
+		glitchTime += elapsed;
+		if (glitchTime < 0.09) return;
+		glitchTime = 0;
+		for (i in 0...rows.length)
+		{
+			var entry:GasterRow = list[topRow + i];
+			if (entry.picture != Items.GLITCHED) continue;
+			var letters:Array<String> = entry.name.split('');
+			if (FlxG.random.bool(55))
+				for (n in 0...FlxG.random.int(1, 3))
+					letters[FlxG.random.int(0, letters.length - 1)] = FlxG.random.getObject(['#', '1', '3', '?', '%', '0', '/', '_']);
+			rows[i].text = letters.join('');
+			rows[i].offset.x = FlxG.random.bool(15) ? FlxG.random.float(-5, 5) : 0;
+		}
+	}
+
 	function updateMenu()
 	{
+		glitchRows(FlxG.elapsed);
 		if (controls.justPressed('ow_back'))
 		{
 			if (screen == 'main') speak('leave', leave);
@@ -555,7 +578,7 @@ class GasterShopState extends MusicBeatState
 		}
 		addExpBox();
 		FlxG.sound.play(Paths.sound('cards/equip'));
-		speak('bought', openMenu);
+		speak(item.id == Items.GLITCHED ? 'bought_glitched' : 'bought', openMenu);
 	}
 
 	// ------------------------------------------------------------------ la pregunta antes de comprar (20/12/2026)

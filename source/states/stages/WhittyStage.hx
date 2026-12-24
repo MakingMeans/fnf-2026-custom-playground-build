@@ -73,6 +73,7 @@ class WhittyStage extends VSliceStage
 	override function create()
 	{
 		super.create();
+		replaySteps = true;
 		kindSuffixes.set('xplode', '-xplode');
 		hiddenStrums = false;
 		erect = PlayState.curStage == 'whitty-alley-erect';
@@ -557,6 +558,11 @@ class WhittyStage extends VSliceStage
 			var strums = player ? play.playerStrums : play.opponentStrums;
 			for (i in first...first + 2) if (strums.members[i] != null) strums.members[i].visible = true;
 			if (beat == 15) hiddenStrums = false;
+		}
+		else if (beat > 15 && hiddenStrums) // empezando a mitad (la jeringa, «jugar desde aqui»)
+		{
+			hiddenStrums = false;
+			for (s in play.strumLineNotes.members) if (s != null) s.visible = true;
 		}
 	}
 }

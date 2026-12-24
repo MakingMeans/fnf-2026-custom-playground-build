@@ -59,7 +59,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "gauge",
+					"value": 50,
+					"text": "Never let the ego drop below half"
+				},
+				{
+					"type": "accuracy",
+					"value": 92
+				}
+			]
 		},
 		{
 			"id": "x2-2",
@@ -85,7 +96,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Don't miss a single knife"
+				},
+				{
+					"type": "misses",
+					"value": 60
+				}
+			]
 		},
 		{
 			"id": "estrella-w12",
@@ -136,7 +158,18 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "crossed-out-nightmare"
+			"remix": "crossed-out-nightmare",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "dodge",
+					"value": 5,
+					"text": "Take 5 boss hits or fewer"
+				}
+			],
+			"item": "pet_rock"
 		},
 		{
 			"id": "x2-4",
@@ -163,7 +196,18 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"note": "CHOMASTERED"
+			"note": "CHOMASTERED",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single Flandre note"
+				},
+				{
+					"type": "misses",
+					"value": 25
+				}
+			]
 		},
 		{
 			"id": "x2-5",
@@ -189,7 +233,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Don't miss a single Static Note"
+				},
+				{
+					"type": "misses",
+					"value": 20
+				}
+			]
 		},
 		{
 			"id": "cueva",
@@ -264,7 +319,22 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "ievan-polkka-bf-mix"
+			"remix": "ievan-polkka-bf-mix",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "space",
+					"value": 0,
+					"text": "Spin the leek every single time"
+				},
+				{
+					"type": "misses",
+					"value": 25
+				}
+			],
+			"item": "leek"
 		},
 		{
 			"id": "morada-ida",
@@ -341,7 +411,22 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"keyItem": "garfields_plush"
+			"keyItem": "garfields_plush",
+			"missions": [
+				{
+					"type": "accuracy",
+					"value": 85
+				},
+				{
+					"type": "steady",
+					"value": 20
+				},
+				{
+					"type": "dodge",
+					"value": 3,
+					"text": "Take 3 hits or fewer to the heart"
+				}
+			]
 		}
 	],
 	"sprites": [

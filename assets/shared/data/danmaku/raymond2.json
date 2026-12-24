@@ -1,0 +1,58 @@
+{
+	"castle": "Raymond",
+	"place": "Last Resort",
+	"subtitle": "She Is Not Leaving",
+	"intro": "The code broke her. Finish it",
+	"name": "Raymond",
+	"boss": "raymond",
+	"epithet": "The Shrine Maiden in Black",
+	"color": "#E03068",
+	"music": "danmaku/raymond2_boss",
+	"musicBoss": "danmaku/raymond2_boss",
+	"musicTitle": "Maiden's Capriccio ~ Dream Battle (Touhou 8: Imperishable Night)",
+	"bossTitle": "Maiden's Capriccio ~ Dream Battle (Touhou 8: Imperishable Night)",
+	"power": 4,
+	"bossAt": 2,
+	"glitch": true,
+	"waves": [],
+	"dialogue": {
+		"reimu": [
+			{"who": "boss", "face": "surprised", "text": "A code? You actually typed it in?"},
+			{"who": "player", "face": "confident", "text": "Every letter."},
+			{"who": "boss", "face": "angry", "text": "Do you know how long it took me to make this place mine?"},
+			{"who": "player", "face": "neutral", "text": "About five minutes."},
+			{"who": "boss", "face": "worried", "text": "...Six. Shut up."},
+			{"who": "boss", "face": "determined", "text": "Fine. All or nothing. For real this time."}
+		],
+		"marisa": [
+			{"who": "boss", "face": "surprised", "text": "A code? You actually typed it in?"},
+			{"who": "player", "face": "happy", "text": "Found it lyin' around, ze."},
+			{"who": "boss", "face": "angry", "text": "That was not LYING AROUND. That was hidden!"},
+			{"who": "player", "face": "confident", "text": "Then hide better."},
+			{"who": "boss", "face": "worried", "text": "Everything is flickering. You did that. You did that to ME."},
+			{"who": "boss", "face": "determined", "text": "Fine. All or nothing. For real this time."}
+		]
+	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "No. No, no. Those were my files."},
+			{"who": "player", "face": "neutral", "text": "They were never yours."},
+			{"who": "boss", "face": "worried", "text": "If you delete me... who watches you play?"},
+			{"who": "boss", "face": "defeated", "text": "...Don't answer that."}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "No. No, no. Those were my files."},
+			{"who": "player", "face": "confident", "text": "Finders keepers only works once."},
+			{"who": "boss", "face": "worried", "text": "If you delete me... who watches you play?"},
+			{"who": "boss", "face": "defeated", "text": "...Don't answer that."}
+		]
+	},
+	"phases": [
+		{"bar": 0, "hp": 460, "time": 34, "drift": 60, "every": 5, "drops": {"point": 3, "powermini": 2}, "patterns": ["DM_RAYMOND_LAST_RING", "DM_RAYMOND_LAST_NEEDLES"]},
+		{"bar": 0, "name": "Glitch Sign \"Access Denied\"", "hp": 540, "time": 45, "drift": 40, "every": 9, "drops": {"point": 3, "bomb": 1}, "patterns": ["DM_RAYMOND_DENIED_LASERS", "DM_RAYMOND_DENIED_KEYS", "DM_RAYMOND_DENIED_LOCKS"]},
+		{"bar": 1, "hp": 480, "time": 34, "drift": 60, "every": 5, "drops": {"point": 3, "life": 1}, "patterns": ["DM_RAYMOND_ERR_ARMS", "DM_RAYMOND_ERR_ARMS_REV", "DM_RAYMOND_ERR_ORBS"]},
+		{"bar": 1, "name": "Error Sign \"Raymond Is Not Responding\"", "hp": 560, "time": 45, "drift": 40, "every": 8, "drops": {"point": 3, "bomb": 1}, "patterns": ["DM_RAYMOND_HANG_RING", "DM_RAYMOND_HANG_RING_REV", "DM_RAYMOND_HANG_RAIN"]},
+		{"bar": 2, "name": "Final Offer \"All or Nothing\"", "hp": 580, "time": 50, "at": [128, 76], "drops": {"point": 4, "life": 1, "bomb": 1}, "patterns": ["DM_RAYMOND_DOUBLE_CW", "DM_RAYMOND_DOUBLE_CCW", "DM_RAYMOND_DOUBLE_AIM", "DM_RAYMOND_DOUBLE_CHIPS"]},
+		{"bar": 3, "name": "Last Word \"This Build Is Mine\"", "hp": 700, "time": 60, "at": [128, 64], "cycle": [["DM_RAYMOND_MINE_SEEDS", "DM_RAYMOND_MINE_AIM"], ["DM_RAYMOND_MINE_FLOOD", "DM_RAYMOND_LAST_RING_REV"], ["DM_RAYMOND_MINE_SIDE", "DM_RAYMOND_ERR_ORBS"], ["DM_RAYMOND_DENIED_LASERS", "DM_RAYMOND_LAST_RING_REV"]], "cycleTime": [6.0, 5.0, 5.0, 5.0], "drops": {"point": 6}, "patterns": ["DM_RAYMOND_MINE_SEEDS", "DM_RAYMOND_MINE_AIM", "DM_RAYMOND_MINE_FLOOD", "DM_RAYMOND_LAST_RING_REV", "DM_RAYMOND_MINE_SIDE", "DM_RAYMOND_ERR_ORBS", "DM_RAYMOND_DENIED_LASERS"]}
+	]
+}

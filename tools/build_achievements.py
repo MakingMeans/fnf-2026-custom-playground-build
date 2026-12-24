@@ -28,12 +28,13 @@ GRUPO = {'mapa': (255, 204, 0), 'danmaku': (70, 150, 255), 'explorar': (70, 200,
 FLECHA = [((0xE2, 0x76, 0xFF), (0xFF, 0xF9, 0xFF), (0x60, 0x00, 0x8D)), ((0x3D, 0xCA, 0xFF), (0xF4, 0xFF, 0xFF), (0x00, 0x30, 0x60)),
           ((0x71, 0xE3, 0x00), (0xF6, 0xFF, 0xE6), (0x00, 0x31, 0x00)), ((0xFF, 0x88, 0x4E), (0xFF, 0xFA, 0xF5), (0x6C, 0x00, 0x00))]
 # la chapa W<n> de los logros de un mundo, con el color del mundo (los demas, al disenarlos)
-MUNDO = {1: (72, 186, 60), 2: (226, 84, 34), 3: (88, 120, 210), 4: (196, 40, 48), 5: (128, 136, 152), 6: (150, 158, 40), 7: (62, 60, 128), 8: (24, 176, 164), 9: (64, 140, 208)}
+MUNDO = {1: (72, 186, 60), 2: (226, 84, 34), 3: (88, 120, 210), 4: (196, 40, 48), 5: (128, 136, 152), 6: (150, 158, 40), 7: (62, 60, 128), 8: (24, 176, 164), 9: (64, 140, 208), 10: (46, 104, 116), 11: (122, 176, 224), 12: (92, 60, 176),
+         13: (176, 52, 20), 14: (96, 16, 44), '1x': (232, 130, 60), '2x': (170, 30, 60), 'l': (120, 96, 140), '3x': (110, 190, 214)}
 TACHA = (232, 40, 50)
 
 # la letra de 3x5 (y la W y el % de 5 de ancho)
 F35 = {'0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001',
-       '5': '111100111001111', '6': '111100111101111', '7': '111001001010010', '8': '111101111101111', '9': '111101111001111'}
+       '5': '111100111001111', '6': '111100111101111', '7': '111001001010010', '8': '111101111101111', '9': '111101111001111', 'x': '101101010101101', 'l': '100100100100111'}
 ANCHAS = {'W': ['10001', '10001', '10101', '10101', '01010'], '%': ['11001', '11010', '00100', '01011', '10011']}
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
@@ -189,8 +190,9 @@ def marco(grupo):
 def chapa(im, mundo):
     """W<n> arriba a la izquierda, en blanco sobre el color del mundo."""
     d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, 12, 8), fill=NEGRO)
-    d.rectangle((1, 1, 11, 7), fill=MUNDO[mundo])
+    w = 7 + ancho(str(mundo))  # con dos cifras, mas ancha
+    d.rectangle((0, 0, w + 2, 8), fill=NEGRO)
+    d.rectangle((1, 1, w + 1, 7), fill=MUNDO[mundo])
     texto(im, 2, 2, 'W', borde=None)
     texto(im, 8, 2, str(mundo), borde=None)
 
@@ -198,12 +200,12 @@ def chapa(im, mundo):
 def logro(grupo, dibujo, alto, dy=0, mundo=None, numero=None, tachado=False, abajo=None):
     """El logro: el cuadro de pixel art a x5 y, encima, el dibujo del juego ampliado por un entero (el mayor que no pase de `alto`)."""
     peq = marco(grupo)
-    if mundo: chapa(peq, mundo)
     im = peq.resize((S, S), Image.NEAREST)
     k = max(1, alto // dibujo.height)
     dibujo = dibujo.resize((dibujo.width * k, dibujo.height * k), Image.NEAREST)
     im.alpha_composite(dibujo, ((S - dibujo.width) // 2, (S - dibujo.height) // 2 + dy))
     capa = Image.new('RGBA', (P, P))
+    if mundo: chapa(capa, mundo)  # encima del dibujo: con dos cifras lo pisa
     if tachado:
         d = ImageDraw.Draw(capa)
         d.line((6, 23, 23, 6), fill=NEGRO, width=4)
@@ -216,17 +218,22 @@ def logro(grupo, dibujo, alto, dy=0, mundo=None, numero=None, tachado=False, aba
     return im
 
 
+def atlas_corazon():
+    return recorte(imagen('cards/heart.png'))
+
+
 # los logros nuevos, por su id de backend/Achievements.hx
 def logros():
     bf = bf_muerto()
     mundos = {}
     for n in MUNDO:  # los cuatro de cada mundo: el mismo dibujo con la chapa W<n> de su color (el jugable del danmaku, Reimu, si cambia en un mundo, se cambia aqui)
-        mundos['world%d_castle' % n] = logro('mapa', atlas('overworld/nodes/smw_castle', ''), 100, mundo=n)
-        mundos['world%d_complete' % n] = logro('mapa', atlas('items/stars', 'menu_full'), 80, -10, mundo=n, abajo='100%')
+        if n != '1x': mundos['world%s_castle' % n] = logro('mapa', atlas('overworld/nodes/smw_castle', ''), 100, mundo=n)
+        mundos['world%s_complete' % n] = logro('mapa', atlas('items/stars', 'menu_full'), 80, -10, mundo=n, abajo='100%')
+        if isinstance(n, str): continue  # los de X y el Lost World no tienen danmaku
         mundos['world%d_nohit' % n] = logro('danmaku', atlas('danmaku/original/sprites', 'reimu_default_'), 100, mundo=n)
         mundos['world%d_nobomb' % n] = logro('danmaku', atlas('danmaku/original/sprites', 'item_bomb'), 80, mundo=n, tachado=True)
     # star power (21/12/2026): la estrella llena del menu previo y el numero; escalones = Achievements.STAR_POWER_STEPS
-    poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120)}
+    poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120, 200, 350, 408)}
     return {**mundos, **poder, **logros_otros(bf)}
 
 
@@ -249,6 +256,11 @@ def logros_otros(bf):
         'two_keys': logro('canciones', juntas(flecha(0), flecha(3)), 60),
         # Raymond (24/12/2026): la pequeña del «Girls are now playing...» de sus visitas
         'raymond_met': logro('oculto', recorte(imagen('raymond/girls.png').crop((0, 0, 48, 48))), 100),
+        # sus finales: el alma en la campana, la barra al 99 %, el error y lo que se borra
+        'raymond_bad1': logro('oculto', atlas_corazon(), 100, abajo='1'),
+        'raymond_bad2': logro('oculto', imagen('raymond/stake_ram.png'), 60, -14, abajo='99%'),
+        'raymond_bad3': logro('oculto', imagen('raymond/stake_door.png'), 90, tachado=True),
+        'raymond_good': logro('oculto', atlas('items/items', 'task_killer'), 100),
         'debugger': logro('oculto', smw('message_block'), 90),
         'pessy_easter_egg': logro('oculto', smw('pink_berry'), 90),
     }

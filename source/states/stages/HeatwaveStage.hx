@@ -164,6 +164,7 @@ class HeatwaveStage extends DustinStage
 		opponentLine = 0; // Sans
 		cameraTarget = 0;
 		lastStep = -1;
+		replaySteps = true;
 		totalTimer = FlxG.random.float(100, 1000);
 		coolTimer = flickerTime = 0;
 		cancelCamMove = mttOnChars = arrowSine = false;

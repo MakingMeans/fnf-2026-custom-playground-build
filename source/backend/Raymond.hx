@@ -70,6 +70,7 @@ class Raymond
 	public static final BOT:Bool = Sys.args().contains('-raymond-bot');
 	public static var debugType:String = null;
 	public static var debugPC:String = null;
+	public static var debugAt:Float = 0;
 	#end
 
 	// ------------------------------------------------------------------ la partida
@@ -135,6 +136,8 @@ class Raymond
 		if (debugScene != null) return true;
 		#end
 		if (Main.isTestRun()) return false;
+		if (RaymondFinale.interrupted) return true; // se cerro el juego en medio de su final
+		if (RaymondFinale.ended) return false; // ya no esta
 		return phase == NONE ? !hasStory() : phase < DONE || RaymondCastles.pending != null || visitDue();
 	}
 
@@ -144,6 +147,7 @@ class Raymond
 		#if debug
 		if (debugScene != null) return debugScene;
 		#end
+		if (RaymondFinale.interrupted) return RaymondFinale.step;
 		return switch (phase)
 		{
 			case NONE: 'start';
@@ -218,7 +222,8 @@ class Raymond
 		'FOLDER' => () -> inDocuments ? 'In your Documents.' : 'Right next to the game.',
 		'SCROLL' => () -> scroll,
 		'STARS' => () -> '${OverworldData.starPower()}',
-		'CASTLES' => () -> '${RaymondCastles.count()}'
+		'CASTLES' => () -> '${RaymondCastles.count()}',
+		'HAVE' => () -> '${4 - RaymondFinale.missingKeys().length}'
 	];
 
 	/** Rellena los huecos de una frase. */
@@ -483,13 +488,19 @@ class Raymond
 	 */
 	public static function lockedSongs():Array<String>
 	{
-		if (phase == NONE && hasStory()) return [];
-		return [for (song in [FIRST_SONG, FINAL_SONG]) if (phase < (song == FIRST_SONG ? WON : LOST)) song];
+		var finale:Array<String> = RaymondFinale.lockedSongs(); // You Are y Daisuki, en cualquier partida
+		if (phase == NONE && hasStory()) return finale;
+		return finale.concat([for (song in [FIRST_SONG, FINAL_SONG]) if (phase < (song == FIRST_SONG ? WON : LOST)) song]);
 	}
 
 	/** Se acabo la cancion: la primera, ganada (`perfect`: sin un solo fallo); Killbind, siempre perdida. Se vuelve con ella. */
 	public static function songOver(perfect:Bool)
 	{
+		if (RaymondFinale.playing != null)
+		{
+			RaymondFinale.songOver(true);
+			return;
+		}
 		playing = false;
 		if (phase == SONG) FlxG.save.data.raymondPerfect = perfect;
 		phase = phase == LAST_SONG ? LOST : WON;

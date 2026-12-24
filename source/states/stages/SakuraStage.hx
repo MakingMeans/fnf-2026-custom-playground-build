@@ -16,6 +16,7 @@ class SakuraStage extends CopyPasteStage
 
 	override function create()
 	{
+		replaySteps = true; // la cortina negra se va en el paso 1
 		super.create();
 		lean = 12.5;
 		add(sprite('sakura/forest', -500, -160));

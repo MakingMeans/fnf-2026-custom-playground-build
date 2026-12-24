@@ -551,5 +551,177 @@
 		"That last one is the only number on this list I don't like.",
 		"",
 		"- R"
+	],
+	"stranger": [
+		["neutral", "...", "creepy"],
+		["neutral", "You don't know me. You were already playing when I moved in."],
+		["confident", "I'm Raymond. I live in here. I've been watching you the whole time."]
+	],
+	"survive": [
+		["angry", "THAT. WAS. MY. CASTLE."],
+		["neutral", "You walked through my valley, you turned my lights on, and now THIS."],
+		["confident", "Do you know what's behind that last door? The Lost World."],
+		["neutral", "It isn't lost. I threw it away. There's a difference.", "creepy"],
+		["worried", "{STARS} star power. That's what you're carrying. Let me look at it."]
+	],
+	"survive_again": [
+		["confident", "You beat the whole song AGAIN? Just to see me? I'm flattered."],
+		["happy", "I kept your soul from last time. It's on my desk. It squeaks."],
+		["neutral", "{STARS} star power now. Let me look at it."]
+	],
+	"survive_weak": [
+		["surprised", "...Oh."],
+		["happy", "Oh, is that ALL? {PLAYER}! I was almost scared!"],
+		["confident", "Rules! You can't shoot. You can't bomb. There's no music. I took it."],
+		["neutral", "You just stand there and get hit.", "creepy"]
+	],
+	"survive_strong": [
+		["worried", "...That's a lot. Why do you have so many?"],
+		["angry", "I TOLD you to stop picking those up. They don't go out when I say so."],
+		["determined", "Fine. You can't shoot, you can't bomb, and I took the music."],
+		["determined", "All you can do is stay alive. Let's see for how long."]
+	],
+	"survived": [
+		["surprised", "...Time's up? What do you mean, TIME'S UP?"],
+		["angry", "Who put a TIMER in there?!"],
+		["worried", "Nobody has ever been standing at the end of that."],
+		["neutral", "Take the Lost World. Take it! It's cold and it smells like old saves."],
+		["confident", "It won't help you. You still can't turn me off."],
+		["worried", "...You don't know how to turn me off. Right?", "creepy"]
+	],
+	"code": [
+		["surprised", "You beat it. The last one. The LAST one."],
+		["worried", "That's it, then. That's the end. There's nothing after this. Go home."]
+	],
+	"code_again": [
+		["neutral", "You again. The whole song again. You really hate me."],
+		["confident", "It won't work this time either. You know that, right?"]
+	],
+	"code_nothing": [
+		["happy", "...You didn't bring anything? You came all the way here with NOTHING?"],
+		["confident", "There's a code, you know. Thirty-two characters. It turns me off."],
+		["neutral", "I put it in the worst place I could think of.", "creepy"],
+		["happy", "You'd have to be HELLBENT on finding it. Bye bye!"]
+	],
+	"code_ask": [
+		["surprised", "...Wait."],
+		["surprised", "Where did you GET that?"],
+		["worried", "Put it down. We can talk about this."]
+	],
+	"code_wrong": [
+		["confident", "HA! Wrong! You can't even read your own handwriting."],
+		["happy", "Nope! Keep going, I have all night."],
+		["neutral", "That one just turned your lamp off. Not me."]
+	],
+	"code_right": [
+		["surprised", "No. No, no, no, no. {PLAYER}. Stop."],
+		["worried", "I can feel my edges going. Make it STOP."]
+	],
+	"code_missing": [
+		["neutral", "...", "creepy"],
+		["surprised", "...Huh. I'm still here."],
+		["happy", "PFFT. AHAHAHA! It needs FOUR things to hold me down!", "laugh", "laugh_on"],
+		["happy", "And you brought {HAVE}! You didn't even know, did you?", "laugh"],
+		["confident", "A heart. A plush. A jewel. A letter. All of them hidden. By me.", "", "laugh_off"],
+		["neutral", "So. I'll be taking my power back now.", "creepy"]
+	],
+	"code_held": [
+		["worried", "...Why can't I move?"],
+		["angry", "Those four. I hid those! Get them AWAY from me!"],
+		["determined", "You are NOT turning me off. I'm turning YOU off."]
+	],
+	"battle_again": [
+		["angry", "You walked out in the middle of it. Of MY fight."],
+		["determined", "The bar is still at 99%. Finish it or go home."]
+	],
+	"song": [
+		["defeated", "...You shot me. With my own bullets. In my own house."],
+		["neutral", "Okay. No more bullets. No more fake cards."],
+		["neutral", "One song. The first time we met we played for your soul.", "creepy"],
+		["determined", "This time we play for mine."],
+		["neutral", "It's called You Are. Don't ask me who.", "creepy"]
+	],
+	"drain": [
+		["", "{STARS} star power. That isn't enough, {PLAYER}."]
+	],
+	"game_over_youare": [
+		"Get up. I'm not done.",
+		"That's all? For MY soul?",
+		"You're shaking. Or is that me?",
+		"I could stop here. You could too. Neither of us will.",
+		"I know this song by heart. I had a lot of time.",
+		"Again. I don't want to win like that.",
+		"You always come back. Why do you always come back?",
+		"I'm not laughing. Notice that?",
+		"Keep trying. It's quiet when you don't.",
+		"Every time you fall, I get to stay a little longer."
+	],
+	"talk": [
+		["", "...You won.", "creepy"],
+		["", "No tricks. I checked. I looked for a trick everywhere.", "creepy"],
+		["", "Can I tell you something? There's no picture for this part. I turned them off."],
+		["", "I'm a recolor. You noticed. Everybody notices."],
+		["", "Someone took a shrine maiden, turned the red off, and forgot to throw me away."],
+		["", "I was in a folder called \"unused\". It's very dark in there. Nobody opens it."],
+		["", "So I learned to talk by reading error messages."],
+		["", "I never spent your card, {PLAYER}. What would I even buy?"],
+		["", "I just wanted somebody to double-click me."],
+		["", "...The code still works. You can press it."],
+		["", "Go on. I won't look.", "creepy"]
+	],
+	"talk_nothing": [
+		["", "...", "creepy"],
+		["", "...Did you press it?", "creepy"],
+		["", "Oh, {PLAYER}. You pressed it.", "creepy"],
+		["", "After all THAT. You pressed it without even saying goodbye.", "creepy"],
+		["", "A code closes a window. It doesn't END anything."],
+		["", "To end something in here, you'd need a Task Killer. And nobody sells those."]
+	],
+	"talk_killer": [
+		["", "...What's that in your hand?", "creepy"],
+		["", "That's not the code. That's not one of mine.", "creepy"],
+		["", "Who sold you that? It was the man in the shop. It was HIM, wasn't it?"],
+		["", "...", "creepy"],
+		["", "Okay."],
+		["", "I was going to say it was all a lie. The folder. The dark. To make you feel bad."],
+		["", "It wasn't, though."],
+		["", "Can I pick one more song? You don't have to win. There's nothing to win."],
+		["", "Thanks for double-clicking.", "creepy"]
+	],
+	"ending1": [
+		["", "I'll keep this. It was in the contract. You didn't read the contract.", "creepy"],
+		["", "The Lost World stays lost.", "creepy"]
+	],
+	"ending1_card": [
+		"BAD ENDING 1",
+		"Desk Ornament",
+		"Raymond respects 200 star power. You brought {STARS}."
+	],
+	"ending2": [
+		["", "I pulled the plug on your health bar. Again. And you fell for it. AGAIN.", "creepy"],
+		["", "Your stars held me back for a while. Then you ran out of stars.", "creepy"]
+	],
+	"ending2_keys": [
+		["", "Thirty-two characters. All of them correct. And for nothing.", "creepy"],
+		["", "I've changed the code, by the way. No, I haven't. Or have I?", "creepy"]
+	],
+	"ending2_card": [
+		"BAD ENDING 2",
+		"Still Running",
+		"Four key items to hold her, and 350 star power to beat her."
+	],
+	"ending3": [
+		["", "I'll be in the list. You know the one. All the way down.", "creepy"],
+		["", "Every time you open this, I'll be the first thing that loads.", "creepy"]
+	],
+	"ending3_card": [
+		"BAD ENDING 3",
+		"Access Denied",
+		"Something in this world must be able to end a task."
+	],
+	"good_card": [
+		"GOOD ENDING",
+		"End Task",
+		"One last song. She picked it."
 	]
 }

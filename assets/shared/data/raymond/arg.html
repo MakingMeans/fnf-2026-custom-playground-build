@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Prop de un videojuego (el TASK KILLER, docs/specs/task-killer.md). Todo va dentro del archivo y la politica de abajo corta cualquier
+     peticion a la red. Sin formularios ni campos de texto. Plantilla: art/raymond/arg.html; tools/build_task_killer.py la comprueba y la
+     copia a assets/shared/data/raymond/arg.html, y backend/TaskKiller rellena SEED, WORDS y WARDEN. Las cuentas (rnd, respuestas, ultimo
+     candado) tienen que ser las mismas que las del juego. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight Small Locks - private page</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow-y:scroll;padding:14px 12px;background:#101a2a radial-gradient(#1c2c46 1.5px,transparent 1.5px);background-size:14px 14px;color:#000;font:14px/1.55 Verdana,Tahoma,sans-serif}
+a{color:#0000cc}
+a:hover{color:#cc0000}
+h1{font:bold 32px/1.1 "Comic Sans MS",cursive;color:#7dff9c;text-shadow:2px 2px 0 #004d1f}
+h2{font-size:21px;line-height:1.25;margin-bottom:8px;color:#400040}
+p+p,p+div,div+p{margin-top:10px}
+button{cursor:pointer;font:bold 14px Verdana,Tahoma,sans-serif;background:#c0c0c0;color:#000;border:3px outset #fff;min-height:36px;padding:0 14px}
+button:active,button[aria-pressed="true"]{border-style:inset;background:#ffffcc}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffbf00;outline-offset:1px}
+.window{max-width:1000px;margin:0 auto;background:#c0c0c0;border:3px outset #fff}
+.title{display:flex;align-items:center;gap:8px;padding:5px 8px;background:linear-gradient(90deg,#2b0040,#7a2a8c);color:#fff;font-weight:bold}
+.body{padding:8px 12px 14px}
+.ticker{background:#000;color:#00ff00;font:bold 13px "Courier New",monospace;padding:4px 0;text-align:center;white-space:nowrap;overflow:hidden}
+header{padding:10px 14px;margin:8px 0;background:linear-gradient(90deg,#001020,#123a5a);color:#fff;border:2px outset #9ab}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+nav a{padding:6px 12px;background:#d4d0c8;border:2px outset #fff;color:#000;text-decoration:none;font-weight:bold}
+nav a:hover{background:#ffffcc;color:#000}
+nav a[aria-current]{background:#ffffcc;border-style:inset}
+.sheet{display:none}
+.sheet.on{display:block}
+.card{background:#d4d0c8;border:3px outset #fff;padding:14px 16px}
+.say{background:#ffffcc;border:2px solid #000;padding:9px 12px;font-style:italic;margin-bottom:10px}
+.slot{margin-top:12px;font-weight:bold;color:#800000}
+.mono{font:bold 19px/1.7 Consolas,"Courier New",monospace;letter-spacing:.06em;background:#000;color:#00ff66;border:3px inset #fff;padding:12px 14px;word-break:break-word}
+.screen{display:block;max-width:100%;background:#000;border:3px inset #fff}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+table{border-collapse:collapse;background:#fff}
+td,th{border:1px solid #808080;padding:3px 9px;text-align:center;font:13px Consolas,"Courier New",monospace}
+th{background:#000080;color:#fff}
+details{margin-top:12px;background:#fff;border:2px inset #fff;padding:6px 10px}
+summary{cursor:pointer;font-weight:bold}
+.scroll{overflow-x:auto;margin-top:8px}
+.lamps{display:inline-grid;grid-auto-flow:row;gap:6px;background:#111;border:3px inset #fff;padding:14px}
+.lamps div{display:flex;gap:10px}
+.lamp{width:22px;height:22px;border-radius:50%;background:#3a3a30;border:2px solid #000}
+.lamp.lit{background:#ffe766;box-shadow:0 0 9px 2px #ffd200}
+.flame{display:inline-block;width:18px;height:28px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#4a4438;border:2px solid #222}
+.flame.on{background:#ffb000;box-shadow:0 0 14px 5px #ff8800}
+.wheel{font:bold 15px Consolas,"Courier New",monospace;background:#fff;border:2px inset #fff;padding:8px;overflow-x:auto;white-space:pre}
+input[type=range]{width:320px;max-width:100%}
+footer{margin-top:12px;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="title">Eight Small Locks - do not show this to her</div>
+  <div class="body">
+    <div class="ticker">*** SHE CANNOT SEE THIS PAGE *** AS LONG AS YOU DO NOT READ IT OUT LOUD ***</div>
+    <header>
+      <h1>Eight Small Locks</h1>
+      <p>Somebody kept a key to her. Somebody does not want to be thanked.</p>
+    </header>
+
+    <nav id="nav" aria-label="Locks">
+      <a href="#start">Start</a>
+      <a href="#l1">I</a><a href="#l2">II</a><a href="#l3">III</a><a href="#l4">IV</a>
+      <a href="#l5">V</a><a href="#l6">VI</a><a href="#l7">VII</a><a href="#l8">VIII</a>
+    </nav>
+
+    <main>
+      <section class="sheet card" id="p-start">
+        <h2>Read this once. Then read it again.</h2>
+        <p>Each of the eight locks hides <b>one word</b>. Each word goes in one line of the file named <b>.env</b>, in the folder where you found this page. Open it with any text editor, write after the = sign, save it.</p>
+        <p>When all eight are written, go back to where you type codes. The other sheet of commands tells you what to type. Nothing on this page checks your answers: only the game can, and it will only tell you how many are wrong.</p>
+        <p>If a file is lost or broken, type the first code again. Everything is written anew, with new words, so copy nothing from anybody.</p>
+        <div class="say">I kept a little of what she threw away. That is all this is. - someone who is not her</div>
+      </section>
+
+      <section class="sheet card" id="p-l1">
+        <h2>I. The seal</h2>
+        <div class="say">Julius marched the alphabet a few steps forward and forgot how many. The sentence did not mind. Turn the ring until it speaks.</div>
+        <div class="mono" id="c1"></div>
+        <div class="row"><button type="button" id="ringDown">Turn back</button><button type="button" id="ringUp">Turn forward</button><b id="ringCount"></b></div>
+        <div class="wheel" id="wheel"></div>
+        <p class="slot">The word it names goes in TK_SEAL.</p>
+      </section>
+
+      <section class="sheet card" id="p-l2">
+        <h2>II. The handle</h2>
+        <div class="say">The lamps were hung in rows. The name was written downwards, one column for each letter, the heaviest lamp on top.</div>
+        <div class="lamps" id="lamps"></div>
+        <details><summary>A scrap of an old table</summary><div class="scroll"><table id="ascii"></table></div><p>A lit lamp is a one. A dark lamp is a zero.</p></details>
+        <p class="slot">The name goes in TK_HANDLE.</p>
+      </section>
+
+      <section class="sheet card" id="p-l3">
+        <h2>III. The pulse</h2>
+        <div class="say">There is nothing to read here. Listen. The candle leans when it hears it, if your ears are not enough.</div>
+        <div class="row">
+          <button type="button" id="play3">Listen</button>
+          <button type="button" id="slow3">Listen slowly</button>
+          <button type="button" id="stop3">Stop</button>
+          <span class="flame" id="flame" aria-hidden="true"></span>
+        </div>
+        <details><summary>The old alphabet of short and long</summary><div class="scroll"><table id="morse"></table></div></details>
+        <p class="slot">The word it beats goes in TK_PULSE.</p>
+      </section>
+
+      <section class="sheet card" id="p-l4">
+        <h2>IV. The warden</h2>
+        <div class="say">This one is locked twice. Its key is not on this page and not in this folder. Go back to where you typed me, and look for a long while at the thing that is switched off.</div>
+        <div class="mono" id="c4">{{WARDEN}}</div>
+        <details><summary>The square of the alphabets</summary><div class="scroll"><table id="square"></table></div><p>Find the key letter on the left, walk right to the coded letter, look up. The key starts again when it runs out. Spaces and dots do not use it up.</p></details>
+        <p class="slot">The word it guards goes in TK_WARDEN.</p>
+      </section>
+
+      <section class="sheet card" id="p-l5">
+        <h2>V. The glass</h2>
+        <div class="say">What you see is the loud part. I whisper in one colour, in its quietest bits. And a glass, remember, gives everything back the wrong way round.</div>
+        <canvas class="screen" id="picture" width="480" height="160"></canvas>
+        <div class="row" id="colours"><b>Lens colour:</b></div>
+        <div class="row" id="depths"><b>Lens depth (1 is the quietest):</b></div>
+        <canvas class="screen" id="lens" width="480" height="160"></canvas>
+        <p class="slot">The word behind the glass goes in TK_GLASS.</p>
+      </section>
+
+      <section class="sheet card" id="p-l6">
+        <h2>VI. The echo</h2>
+        <div class="say">Somebody painted with sound. The loud humming at the bottom is only there to keep you busy. Play it, and move your window up until you can read.</div>
+        <div class="row"><button type="button" id="play6">Play</button><button type="button" id="stop6">Stop</button></div>
+        <canvas class="screen" id="spectro" width="640" height="220"></canvas>
+        <div class="row"><label for="band"><b>Window:</b></label><input type="range" id="band" min="0" max="36" step="1" value="0"><b id="bandText"></b></div>
+        <p>The picture is drawn while the sound plays, left to right. Time goes across, pitch goes up.</p>
+        <p class="slot">The word it paints goes in TK_ECHO.</p>
+      </section>
+
+      <section class="sheet card" id="p-l7">
+        <h2>VII. The order</h2>
+        <div class="say">This one is not here either. It was torn in four and left beside me, in this very folder. Every page knows what time it was. Put the night back together and read only how each minute begins.</div>
+        <p>The pages are the files named <b>torn_page</b>.</p>
+        <p class="slot">The last word of that sentence goes in TK_ORDER.</p>
+      </section>
+
+      <section class="sheet card" id="p-l8">
+        <h2>VIII. The last word</h2>
+        <div class="say">You already own it. It is scattered across the other seven. It is not a word anybody would say, and that is why she cannot guess it.</div>
+        <p>For each line: take the word of that lock, pick the letter at that place (the first letter is place 1), then walk that many steps forward in the alphabet (after Z comes A). The seven letters you get are read <b>in the order of the locks, I to VII</b>, not in the order of this list.</p>
+        <div class="scroll"><table id="last"></table></div>
+        <div class="mono" id="abc">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
+        <p class="slot">The seven letters, together, go in TK_LASTWORD.</p>
+      </section>
+    </main>
+
+    <footer>This page is part of a video game. It works offline, sends nothing anywhere and never asks for personal data.</footer>
+  </div>
+</div>
+
+<script>
+(function () {
+'use strict';
+var SEED = '{{SEED}}';
+var WORDS = {{WORDS}};
+var ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function $(id) { return document.getElementById(id); }
+function el(tag, text, parent, cls) {
+  var node = document.createElement(tag);
+  if (text !== null) node.textContent = text;
+  if (cls) node.className = cls;
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+/* las mismas cuentas que backend/TaskKiller */
+function rnd(what, i, n) {
+  var text = SEED + '|' + what + '|' + i, h = 0x811C9DC5;
+  for (var k = 0; k < text.length; k++) h = Math.imul(h ^ (text.charCodeAt(k) & 255), 0x01000193);
+  return (h >>> 8) % n;
+}
+var pool = WORDS.slice(), word = [];
+for (var w = 0; w < 7; w++) word.push(pool.splice(rnd('word', w, pool.length), 1)[0]);
+function shiftLetter(c, by) {
+  var at = ABC.indexOf(c);
+  return at < 0 ? c : ABC.charAt((at + by + 260) % 26);
+}
+
+/* un azar aparte, solo para el ruido de los dibujos */
+var noiseState = parseInt(SEED, 16) >>> 0 || 1;
+function noise(n) {
+  noiseState ^= noiseState << 13; noiseState >>>= 0;
+  noiseState ^= noiseState >>> 17;
+  noiseState ^= noiseState << 5; noiseState >>>= 0;
+  return noiseState % n;
+}
+
+/* letras de 5x7, fila a fila (bit 16 = columna izquierda) */
+var FONT = {
+  A: [14,17,17,31,17,17,17], B: [30,17,17,30,17,17,30], C: [14,17,16,16,16,17,14], D: [30,17,17,17,17,17,30],
+  E: [31,16,16,30,16,16,31], F: [31,16,16,30,16,16,16], G: [14,17,16,23,17,17,15], H: [17,17,17,31,17,17,17],
+  I: [14,4,4,4,4,4,14], J: [7,2,2,2,2,18,12], K: [17,18,20,24,20,18,17], L: [16,16,16,16,16,16,31],
+  M: [17,27,21,21,17,17,17], N: [17,25,21,19,17,17,17], O: [14,17,17,17,17,17,14], P: [30,17,17,30,16,16,16],
+  Q: [14,17,17,17,21,18,13], R: [30,17,17,30,20,18,17], S: [15,16,16,14,1,1,30], T: [31,4,4,4,4,4,4],
+  U: [17,17,17,17,17,17,14], V: [17,17,17,17,17,10,4], W: [17,17,17,21,21,21,10], X: [17,17,10,4,10,17,17],
+  Y: [17,17,10,4,4,4,4], Z: [31,1,2,4,8,16,31]
+};
+/* la palabra como filas de puntos: 7 filas, 6 columnas por letra menos el ultimo hueco */
+function dots(text) {
+  var rows = [[], [], [], [], [], [], []];
+  for (var i = 0; i < text.length; i++)
+    for (var r = 0; r < 7; r++) {
+      for (var c = 0; c < 5; c++) rows[r].push((FONT[text.charAt(i)][r] >> (4 - c)) & 1);
+      if (i < text.length - 1) rows[r].push(0);
+    }
+  return rows;
+}
+
+/* un WAV mono de 16 bits en una URL data: */
+function wav(samples, rate) {
+  var bytes = new Uint8Array(44 + samples.length * 2), view = new DataView(bytes.buffer);
+  function tag(at, text) { for (var i = 0; i < 4; i++) bytes[at + i] = text.charCodeAt(i); }
+  tag(0, 'RIFF'); view.setUint32(4, 36 + samples.length * 2, true); tag(8, 'WAVE'); tag(12, 'fmt ');
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  tag(36, 'data'); view.setUint32(40, samples.length * 2, true);
+  for (var i = 0; i < samples.length; i++) view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 32767, true);
+  var text = '';
+  for (var k = 0; k < bytes.length; k += 8192) text += String.fromCharCode.apply(null, bytes.subarray(k, k + 8192));
+  return 'data:audio/wav;base64,' + btoa(text);
+}
+
+/* ---------------------------------------------------------------- I. Cesar */
+(function () {
+  var shift = 3 + rnd('shift', 0, 20), ring = 0;
+  var coded = ('THE FIRST SEAL IS ' + word[0] + '. NOTHING ELSE GOES ON THE LINE.').split('').map(function (c) { return shiftLetter(c, shift); }).join('');
+  $('c1').textContent = coded;
+  function draw() {
+    $('ringCount').textContent = 'Ring turned ' + ring + ' steps';
+    $('wheel').textContent = 'on the page  ' + ABC.split('').join(' ') + '\nmeans        ' + ABC.split('').map(function (c) { return shiftLetter(c, -ring); }).join(' ');
+  }
+  $('ringUp').onclick = function () { ring = (ring + 1) % 26; draw(); };
+  $('ringDown').onclick = function () { ring = (ring + 25) % 26; draw(); };
+  draw();
+})();
+
+/* ---------------------------------------------------------------- II. binario en columnas */
+(function () {
+  for (var bit = 7; bit >= 0; bit--) {
+    var row = el('div', null, $('lamps'));
+    for (var i = 0; i < word[1].length; i++)
+      el('span', null, row, 'lamp' + ((word[1].charCodeAt(i) >> bit) & 1 ? ' lit' : ''));
+  }
+  var table = $('ascii');
+  for (var start = 0; start < 26; start += 13) {
+    var head = el('tr', null, table), values = el('tr', null, table);
+    for (var k = start; k < start + 13; k++) {
+      el('th', ABC.charAt(k), head);
+      el('td', String(65 + k), values);
+    }
+  }
+})();
+
+/* ---------------------------------------------------------------- III. morse */
+(function () {
+  var CODE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--',
+    N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..' };
+  var table = $('morse');
+  for (var start = 0; start < 26; start += 13) {
+    var head = el('tr', null, table), values = el('tr', null, table);
+    for (var k = start; k < start + 13; k++) {
+      el('th', ABC.charAt(k), head);
+      el('td', CODE[ABC.charAt(k)].replace(/\./g, '\u00B7').replace(/-/g, '\u2212'), values);
+    }
+  }
+  var audio = null, spans = [], timer = 0, made = {};
+  function build(unit) {
+    if (made[unit]) return made[unit];
+    var at = 0.3, on = [];
+    word[2].split('').forEach(function (c) {
+      CODE[c].split('').forEach(function (mark) {
+        var long = mark === '-' ? 3 : 1;
+        on.push([at, at + long * unit]);
+        at += (long + 1) * unit;
+      });
+      at += 2 * unit;
+    });
+    var rate = 8000, samples = new Float32Array(Math.ceil((at + 0.3) * rate));
+    on.forEach(function (span) {
+      for (var i = Math.floor(span[0] * rate); i < span[1] * rate; i++) {
+        var edge = Math.min(1, (i - span[0] * rate) / 40, (span[1] * rate - i) / 40);
+        samples[i] = 0.5 * edge * Math.sin(2 * Math.PI * 620 * i / rate);
+      }
+    });
+    return (made[unit] = { url: wav(samples, rate), on: on });
+  }
+  function stop() {
+    if (audio) audio.pause();
+    clearInterval(timer);
+    $('flame').className = 'flame';
+  }
+  function play(unit) {
+    stop();
+    var made3 = build(unit);
+    spans = made3.on;
+    audio = new Audio(made3.url);
+    audio.play().catch(function () {});
+    timer = setInterval(function () {
+      var now = audio.currentTime;
+      $('flame').className = spans.some(function (s) { return now >= s[0] && now < s[1]; }) ? 'flame on' : 'flame';
+      if (audio.ended) stop();
+    }, 15);
+  }
+  $('play3').onclick = function () { play(0.09); };
+  $('slow3').onclick = function () { play(0.18); };
+  $('stop3').onclick = stop;
+})();
+
+/* ---------------------------------------------------------------- IV. el cuadrado del Vigenere (el mensaje ya viene cifrado del juego) */
+(function () {
+  var table = $('square'), head = el('tr', null, table);
+  el('th', 'key', head);
+  ABC.split('').forEach(function (c) { el('th', c, head); });
+  ABC.split('').forEach(function (key, k) {
+    var row = el('tr', null, table);
+    el('th', key, row);
+    ABC.split('').forEach(function (c, i) { el('td', shiftLetter(c, k), row); });
+  });
+})();
+
+/* ---------------------------------------------------------------- V. el texto en un solo bit de un solo color, al reves */
+(function () {
+  var picture = $('picture').getContext('2d'), lens = $('lens').getContext('2d');
+  var W = 480, H = 160, grid = dots(word[4]), cell = Math.floor(440 / grid[0].length);
+  var left = Math.floor((W - grid[0].length * cell) / 2), top = Math.floor((H - 7 * cell) / 2);
+  var channel = rnd('chan', 0, 3), bit = rnd('bit', 0, 2);
+  var image = picture.createImageData(W, H);
+  for (var y = 0; y < H; y++)
+    for (var x = 0; x < W; x++) {
+      var col = Math.floor((W - 1 - x - left) / cell), line = Math.floor((y - top) / cell); // W - 1 - x: en espejo
+      var mask = col >= 0 && col < grid[0].length && line >= 0 && line < 7 ? grid[line][col] : 0;
+      var at = (y * W + x) * 4;
+      var base = [60 + 90 * y / H, 40 + 60 * x / W, 120 - 50 * y / H];
+      for (var c = 0; c < 3; c++) {
+        var value = Math.floor(base[c]) + noise(48);
+        if (c === channel) value = (value & ~(1 << bit)) | (mask << bit);
+        image.data[at + c] = value;
+      }
+      image.data[at + 3] = 255;
+    }
+  picture.putImageData(image, 0, 0);
+  var colour = 0, depth = 7;
+  function draw() {
+    var out = lens.createImageData(W, H);
+    for (var i = 0; i < W * H; i++) {
+      var on = (image.data[i * 4 + colour] >> depth) & 1 ? 255 : 0;
+      out.data[i * 4] = out.data[i * 4 + 1] = out.data[i * 4 + 2] = on;
+      out.data[i * 4 + 3] = 255;
+    }
+    lens.putImageData(out, 0, 0);
+  }
+  function choice(parent, names, current, pick) {
+    var buttons = names.map(function (name, i) {
+      var button = el('button', name, parent);
+      button.type = 'button';
+      button.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+      button.onclick = function () {
+        buttons.forEach(function (other) { other.setAttribute('aria-pressed', other === button ? 'true' : 'false'); });
+        pick(i);
+        draw();
+      };
+      return button;
+    });
+  }
+  choice($('colours'), ['Red', 'Green', 'Blue'], 0, function (i) { colour = i; });
+  choice($('depths'), ['1', '2', '3', '4', '5', '6', '7', '8'], 7, function (i) { depth = i; });
+  draw();
+})();
+
+/* ---------------------------------------------------------------- VI. el espectrograma */
+(function () {
+  var RATE = 22050, STEP = 220, COL = 0.09, grid = dots(word[5]);
+  var base = 3000 + rnd('band', 0, 6) * 800; // la fila de abajo
+  var samples = new Float32Array(Math.ceil((grid[0].length * COL + 0.4) * RATE));
+  var i, c, r, t;
+  for (c = 0; c < grid[0].length; c++)
+    for (r = 0; r < 7; r++) {
+      if (!grid[r][c]) continue;
+      var freq = base + (6 - r) * STEP, from = Math.floor((0.2 + c * COL) * RATE), length = Math.floor(COL * RATE);
+      for (i = 0; i < length; i++)
+        samples[from + i] += 0.085 * Math.min(1, i / 150, (length - i) / 150) * Math.sin(2 * Math.PI * freq * (from + i) / RATE);
+    }
+  for (i = 0; i < samples.length; i++) { // el zumbido de abajo
+    t = i / RATE;
+    samples[i] += 0.13 * Math.sin(2 * Math.PI * (180 + 60 * Math.sin(t * 2.1)) * t) + 0.1 * Math.sin(2 * Math.PI * 437 * t) * (0.6 + 0.4 * Math.sin(t * 5))
+      + 0.07 * Math.sin(2 * Math.PI * (880 + 220 * Math.sin(t * 0.9)) * t);
+  }
+  var url = wav(samples, RATE);
+
+  var N = 512, HOP = 256, columns = [];
+  for (var start = 0; start + N <= samples.length; start += HOP) {
+    var re = new Float64Array(N), im = new Float64Array(N);
+    for (i = 0; i < N; i++) re[i] = samples[start + i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1)));
+    for (i = 1, r = 0; i < N; i++) { // FFT de Cooley-Tukey
+      var half = N >> 1;
+      for (; r & half; half >>= 1) r ^= half;
+      r |= half;
+      if (i < r) { t = re[i]; re[i] = re[r]; re[r] = t; }
+    }
+    for (var size = 2; size <= N; size <<= 1)
+      for (i = 0; i < N; i += size)
+        for (var k = 0; k < size / 2; k++) {
+          var angle = -2 * Math.PI * k / size, a = i + k, b = a + size / 2;
+          var xr = re[b] * Math.cos(angle) - im[b] * Math.sin(angle), xi = re[b] * Math.sin(angle) + im[b] * Math.cos(angle);
+          re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+        }
+    var mags = new Float32Array(N / 2);
+    for (i = 0; i < N / 2; i++) mags[i] = Math.sqrt(re[i] * re[i] + im[i] * im[i]);
+    columns.push(mags);
+  }
+
+  var canvas = $('spectro'), ctx = canvas.getContext('2d'), audio = null, timer = 0, reached = 0;
+  var SPAN = 2000, LEFT = 62;
+  function low() { return $('band').value * 250; }
+  function draw() {
+    var W = canvas.width, H = canvas.height, image = ctx.createImageData(W, H), lo = low();
+    for (var x = 0; x < W; x++) {
+      var column = Math.floor(x / W * columns.length);
+      for (var y = 0; y < H; y++) {
+        var bin = Math.round((lo + SPAN * (1 - y / H)) / (RATE / N)), at = (y * W + x) * 4;
+        var level = column < reached && bin < N / 2 ? Math.max(0, Math.min(1, (columns[column][bin] - 1.5) / 7)) : 0;
+        image.data[at] = 255 * level * level;
+        image.data[at + 1] = 255 * level;
+        image.data[at + 2] = 40 + 120 * level * (1 - level);
+        image.data[at + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    $('bandText').textContent = lo + ' Hz to ' + (lo + SPAN) + ' Hz';
+  }
+  function stop() {
+    if (audio) audio.pause();
+    clearInterval(timer);
+  }
+  $('play6').onclick = function () {
+    stop();
+    audio = new Audio(url);
+    var began = Date.now(), seconds = samples.length / RATE;
+    audio.play().catch(function () {});
+    timer = setInterval(function () {
+      // sin sonido (bloqueado o sin altavoces) se pinta igual, por el reloj
+      var now = audio.currentTime > 0 ? audio.currentTime : (Date.now() - began) / 1000;
+      reached = Math.max(reached, Math.ceil(now / seconds * columns.length));
+      draw();
+      if (now >= seconds || audio.ended) { reached = columns.length; draw(); stop(); }
+    }, 60);
+  };
+  $('stop6').onclick = stop;
+  $('band').oninput = draw;
+  draw();
+})();
+
+/* ---------------------------------------------------------------- VIII. de que letra de cada palabra sale la ultima */
+(function () {
+  var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'], rows = [];
+  for (var i = 0; i < 7; i++) rows.push({ lock: ROMAN[i], place: rnd('p', i, word[i].length) + 1, steps: rnd('q', i, 9) + 1, order: rnd('order', i, 1000) });
+  rows.sort(function (a, b) { return a.order - b.order; });
+  var table = $('last'), head = el('tr', null, table);
+  ['Word of lock', 'Take the letter at place', 'Then walk forward'].forEach(function (name) { el('th', name, head); });
+  rows.forEach(function (row) {
+    var line = el('tr', null, table);
+    el('td', row.lock, line); el('td', String(row.place), line); el('td', '+' + row.steps, line);
+  });
+})();
+
+/* las hojas: cada una es un #, asi el boton de atras del navegador vale */
+function show() {
+  var name = location.hash.slice(1) || 'start';
+  if (!$('p-' + name)) name = 'start';
+  Array.prototype.forEach.call(document.querySelectorAll('.sheet'), function (sheet) { sheet.className = 'sheet card' + (sheet.id === 'p-' + name ? ' on' : ''); });
+  Array.prototype.forEach.call($('nav').children, function (link) {
+    if (link.getAttribute('href') === '#' + name) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.onhashchange = show;
+show();
+})();
+</script>
+</body>
+</html>

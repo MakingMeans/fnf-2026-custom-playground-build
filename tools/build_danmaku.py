@@ -48,7 +48,7 @@ FIELD_W, FIELD_H = 320, 352
 K = 1.25  # ToD juega en 256x280: posiciones y velocidades x1,25 (DanmakuState.K)
 
 # los niveles: sus JSON dicen que enemigos y que balas hacen falta
-LEVELS = ['castle%d' % i for i in range(1, 15)]
+LEVELS = ['castle%d' % i for i in range(1, 15)] + ['raymond1', 'raymond2']
 # jefe -> (carpeta, dibujo quieto, ancho de cada fotograma, fotogramas, dibujo al moverse o None si es el mismo)
 BOSSES = {
     'daiyousei': ('daiyousei', 'daiyousei_spritesheet', 32, 7, 'daiyouseimoving'),
@@ -163,7 +163,7 @@ def build_patterns():
     known, used = all_patterns(), {}
     for level in LEVELS:
         data = json.load(open(os.path.join(DATA, level + '.json'), encoding='utf-8'))
-        for part in data['waves'] + data['phases'] + data.get('midboss', {}).get('phases', []):
+        for part in data['waves'] + data['phases'] + data.get('midboss', {}).get('phases', []) + [{'patterns': data.get('doom', [])}]:
             for name in part.get('patterns', []) + [n for mate in part.get('partners', []) for n in mate.get('patterns', [])]:
                 used[name] = danmaku_gpt.pattern(name, known)
     path = os.path.join(DATA, 'patterns.json')

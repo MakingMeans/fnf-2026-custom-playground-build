@@ -141,6 +141,7 @@ class TooSlowStage extends SonicStage
 
 	override function createPost()
 	{
+		play.attackHits = 0; // las Static Note falladas (mision 'dodge')
 		for (note in play.unspawnNotes)
 		{
 			if (note.noteType != 'Static Note') continue;
@@ -337,6 +338,8 @@ class TooSlowStage extends SonicStage
 	{
 		super.noteMiss(note);
 		if (note.noteType != 'Static Note' || note.isSustainNote) return;
+		play.attackHits++;
+		if (play.distractionsHidden()) return; // carta o bloque verde: sin estatica ni temblor
 		FlxG.sound.play(Paths.sound('too-slow/hitStatic1'), FlxG.random.float(0.4, 0.8));
 		camGame.shake(0.005, 0.1);
 		camHUD.shake(0.005, 0.1);
@@ -381,12 +384,13 @@ class TooSlowStage extends SonicStage
 				else dadCam.set(x, y);
 
 			case 'TooSlowStatic':
-				if (!ClientPrefs.data.flashing) return;
+				if (!ClientPrefs.data.flashing || play.distractionsHidden()) return; // la verde quita la estatica y los sustos (24/12/2026)
 				screenStatic.visible = true;
 				screenStatic.animation.play('idle', true);
 				FlxG.sound.play(Paths.sound('too-slow/staticBUZZ'), 1, false, null, true, function() screenStatic.visible = false);
 
 			case 'EXEJumscareBIG':
+				if (play.distractionsHidden()) return;
 				FlxG.sound.play(Paths.sound('too-slow/simplejumpsound'));
 				if (!ClientPrefs.data.flashing) return;
 				var big:FlxSprite = still('simplejump', 0, 0, 0.8);
@@ -557,6 +561,7 @@ class TooSlowStage extends SonicStage
 
 	function jumpscare()
 	{
+		if (play.distractionsHidden()) return;
 		FlxG.sound.play(Paths.sound('too-slow/jumpscareSound'));
 		play.cameraSpeed = 1;
 		if (!ClientPrefs.data.flashing) return;

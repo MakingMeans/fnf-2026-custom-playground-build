@@ -67,6 +67,8 @@ class TouhouStage extends BaseStage
 	override function createPost()
 	{
 		for (note in play.unspawnNotes)
+			if (note.mustPress && (note.noteType == 'Knife Note' || note.noteType == 'Red Note')) play.attackHits = 0; // los cuchillos fallados (mision 'dodge')
+		for (note in play.unspawnNotes)
 		{
 			switch (note.noteType)
 			{
@@ -151,10 +153,28 @@ class TouhouStage extends BaseStage
 		{
 			case 'Knife Note' | 'Red Note':
 				sound('knife');
+				boyfriend.playAnim('hurt', true);
+				// carta roja o un bloque rojo (una de sus cinco): es un fallo normal (24/12/2026). La mision de no fallar ninguno, con la carta
+				// lo cuenta igual; con el bloque, no
+				if (!backend.Cards.on('red') && play.redBlocks > 0)
+				{
+					play.redBlocks--;
+					return;
+				}
+				play.attackHits++;
+				if (backend.Cards.on('red'))
+				{
+					if (play.cardHud != null) play.cardHud.use('red');
+					return;
+				}
 				sound('shot');
 				play.health -= 0.85;
-				boyfriend.playAnim('hurt', true);
 			case 'Clock Note':
+				if (backend.Cards.on('red')) // con la roja, los relojes no frenan
+				{
+					if (play.cardHud != null) play.cardHud.use('red');
+					return;
+				}
 				sound('timestop');
 				camGame.flash(FlxColor.WHITE, 2, null, true);
 				camGame.shake(0.01, 0.3);

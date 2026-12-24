@@ -307,7 +307,9 @@
    "mod": "Mario's Madness V2",
    "difficulty": 4,
    "length": 140,
-   "mechanics": []
+   "mechanics": [
+    "No healing"
+   ]
   },
   "no-party": {
    "mod": "Mario's Madness V2",
@@ -329,7 +331,9 @@
    "mod": "Mario's Madness V2",
    "difficulty": 9,
    "length": 217,
-   "mechanics": []
+   "mechanics": [
+    "Dodge with SPACE"
+   ]
   },
   "paranoia": {
    "mod": "Mario's Madness V2",
@@ -382,7 +386,8 @@
    "length": 636,
    "mechanics": [
     "No-miss section",
-    "Health hits"
+    "Health hits",
+    "Everything at once"
    ]
   },
   "endless-jp": {
@@ -497,7 +502,9 @@
    "difficulty": 6,
    "length": 203,
    "mechanics": [
-    "Forced botplay"
+    "Forced botplay",
+    "Health drain",
+    "No healing"
    ]
   },
   "thermal-shock": {
@@ -506,7 +513,9 @@
    "length": 271,
    "mechanics": [
     "Misses x2",
-    "Weak healing"
+    "Weak healing",
+    "Thermometer",
+    "Soul battle"
    ]
   },
   "cornered": {
@@ -581,7 +590,9 @@
    "difficulty": 3,
    "length": 279,
    "mechanics": [
-    "Misses x2"
+    "Misses x2",
+    "No healing",
+    "Soul battle"
    ]
   },
   "heatwave": {
@@ -615,7 +626,12 @@
    "mod": "Gorefield",
    "difficulty": 8,
    "length": 475,
-   "mechanics": []
+   "mechanics": [
+    "Moving arrows",
+    "Health drain",
+    "Bad lasagna",
+    "Soul battle"
+   ]
   },
   "cat-patella": {
    "mod": "Gorefield",
@@ -630,7 +646,9 @@
    "mod": "Vs Ourple Guy",
    "difficulty": 6,
    "length": 214,
-   "mechanics": []
+   "mechanics": [
+    "Wind up with SPACE"
+   ]
   },
   "midnight": {
    "mod": "Vs Ourple Guy",
@@ -750,7 +768,10 @@
    "mod": "Vocaloid Pack",
    "difficulty": 9,
    "length": 156,
-   "mechanics": []
+   "mechanics": [
+    "Hypnosis",
+    "Quiz Time"
+   ]
   },
   "teto-the-31st": {
    "mod": "Vocaloid Pack",
@@ -772,13 +793,17 @@
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 242,
-   "mechanics": []
+   "mechanics": [
+    "Crossed-out notes"
+   ]
   },
   "baumkuchen-end-credits": {
    "mod": "Vocaloid Pack",
    "difficulty": 5,
    "length": 146,
-   "mechanics": []
+   "mechanics": [
+    "No healing in the rain"
+   ]
   },
   "kyu-kurarin": {
    "mod": "Vocaloid Pack",
@@ -792,7 +817,10 @@
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 123,
-   "mechanics": []
+   "mechanics": [
+    "Hidden notes",
+    "No healing"
+   ]
   },
   "butcher-vanity": {
    "mod": "Vocaloid Pack",
@@ -826,7 +854,9 @@
    "mod": "Vocaloid Pack",
    "difficulty": 6,
    "length": 181,
-   "mechanics": []
+   "mechanics": [
+    "Hide with SPACE"
+   ]
   },
   "weathergirl": {
    "mod": "Vocaloid Pack",
@@ -860,7 +890,9 @@
    "mod": "Vocaloid Pack",
    "difficulty": 4,
    "length": 198,
-   "mechanics": []
+   "mechanics": [
+    "Ego meter"
+   ]
   },
   "tetoris": {
    "mod": "Vocaloid Pack",
@@ -874,13 +906,17 @@
    "mod": "Vocaloid Pack",
    "difficulty": 5,
    "length": 127,
-   "mechanics": []
+   "mechanics": [
+    "Phone battery"
+   ]
   },
   "medicine": {
    "mod": "Vocaloid Pack",
    "difficulty": 6,
    "length": 120,
-   "mechanics": []
+   "mechanics": [
+    "Only the pills heal"
+   ]
   },
   "birdbrain": {
    "mod": "Vocaloid Pack",
@@ -902,19 +938,27 @@
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 198,
-   "mechanics": []
+   "mechanics": [
+    "12 HP",
+    "Broken hearts"
+   ]
   },
   "ievan-polkka": {
    "mod": "Vocaloid Pack",
    "difficulty": 7,
    "length": 149,
-   "mechanics": []
+   "mechanics": [
+    "SPACE leeks",
+    "Circling arrows"
+   ]
   },
   "toxic-gossip-train": {
    "mod": "Vocaloid Pack",
    "difficulty": 7,
    "length": 172,
-   "mechanics": []
+   "mechanics": [
+    "Rumors"
+   ]
   },
   "split-dance": {
    "mod": "Vocaloid Pack",
@@ -930,7 +974,10 @@
    "mod": "Vocaloid Pack",
    "difficulty": 9,
    "length": 162,
-   "mechanics": []
+   "mechanics": [
+    "Broken hearts",
+    "Circling arrows"
+   ]
   },
   "miku": {
    "mod": "Vocaloid Pack",
@@ -992,7 +1039,9 @@
    "mod": "Vocaloid Pack",
    "difficulty": 5,
    "length": 139,
-   "mechanics": []
+   "mechanics": [
+    "Error notes"
+   ]
   },
   "larping-the-rooms": {
    "mod": "Vocaloid Pack",
@@ -1040,19 +1089,26 @@
    "mod": "Vocaloid Pack",
    "difficulty": 4,
    "length": 118,
-   "mechanics": []
+   "mechanics": [
+    "Error notes"
+   ]
   },
   "monitoring-best-friend-remix": {
    "mod": "Vocaloid Pack",
    "difficulty": 6,
    "length": 183,
-   "mechanics": []
+   "mechanics": [
+    "Hide with SPACE"
+   ]
   },
   "rabbit-hole-metal": {
    "mod": "Vocaloid Pack",
    "difficulty": 10,
    "length": 162,
-   "mechanics": []
+   "mechanics": [
+    "Broken hearts",
+    "Circling arrows"
+   ]
   },
   "high-school-conflict": {
    "mod": "Doki Doki Takeover Plus",
@@ -1095,7 +1151,9 @@
    "mod": "Doki Doki Takeover Plus",
    "difficulty": 3,
    "length": 148,
-   "mechanics": []
+   "mechanics": [
+    "Rain clouds"
+   ]
   },
   "crucify-(yuri-mix)": {
    "mod": "Doki Doki Takeover Plus",
@@ -1134,7 +1192,10 @@
    "mod": "Doki Doki Takeover: Bad Ending",
    "difficulty": 7,
    "length": 231,
-   "mechanics": []
+   "mechanics": [
+    "Markov notes",
+    "Covering eyes"
+   ]
   },
   "lo-fight": {
    "mod": "V.S. Whitty X-PANSION",
@@ -1146,13 +1207,18 @@
    "mod": "V.S. Whitty X-PANSION",
    "difficulty": 4,
    "length": 128,
-   "mechanics": []
+   "mechanics": [
+    "Return bombs"
+   ]
   },
   "ballistic": {
    "mod": "V.S. Whitty X-PANSION",
    "difficulty": 9,
    "length": 153,
-   "mechanics": []
+   "mechanics": [
+    "Burning fuse",
+    "Return bombs"
+   ]
   },
   "lo-fight-erect": {
    "mod": "V.S. Whitty X-PANSION",
@@ -1164,7 +1230,9 @@
    "mod": "V.S. Whitty X-PANSION",
    "difficulty": 8,
    "length": 191,
-   "mechanics": []
+   "mechanics": [
+    "Return bombs"
+   ]
   },
   "casanova": {
    "mod": "Mid-Fight Masses",
@@ -1242,13 +1310,18 @@
    "mod": "Entity",
    "difficulty": 2,
    "length": 131,
-   "mechanics": []
+   "mechanics": [
+    "6 shells",
+    "Dodge with SPACE"
+   ]
   },
   "parasite": {
    "mod": "Entity",
    "difficulty": 3,
    "length": 126,
-   "mechanics": []
+   "mechanics": [
+    "Health drain"
+   ]
   },
   "godrays": {
    "mod": "Entity",
@@ -1418,7 +1491,10 @@
    "mod": "FNF 2024 Copy-Paste",
    "difficulty": 8,
    "length": 273,
-   "mechanics": []
+   "mechanics": [
+    "Object with SPACE",
+    "Soul battle"
+   ]
   },
   "power-hour": {
    "mod": "FNF 2024 Copy-Paste",
@@ -1442,7 +1518,10 @@
    "mod": "Hatsune Miku: Project Funkin",
    "difficulty": 3,
    "length": 205,
-   "mechanics": []
+   "mechanics": [
+    "Applause",
+    "SPACE claps"
+   ]
   },
   "fantasy-girl-01": {
    "mod": "Hatsune Miku: Project Funkin",
@@ -1579,13 +1658,18 @@
    "mod": "Vocaloid Pack",
    "difficulty": 8,
    "length": 117,
-   "mechanics": []
+   "mechanics": [
+    "Shaking arrows"
+   ]
   },
   "ievan-polkka-bf-mix": {
    "mod": "Vocaloid Pack",
    "difficulty": 4,
    "length": 147,
-   "mechanics": []
+   "mechanics": [
+    "SPACE leeks",
+    "Circling arrows"
+   ]
   },
   "perfect-math": {
    "mod": "Cirno's Funky Rappin'",
@@ -1600,13 +1684,18 @@
    "mod": "Teto (YARARARA)",
    "difficulty": 5,
    "length": 154,
-   "mechanics": []
+   "mechanics": [
+    "Health drain"
+   ]
   },
   "world-of-chaos": {
    "mod": "ClubP Literature",
    "difficulty": 2,
    "length": 255,
-   "mechanics": []
+   "mechanics": [
+    "Markov notes",
+    "Broken HUD"
+   ]
   }
  }
 }

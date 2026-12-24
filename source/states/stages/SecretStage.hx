@@ -193,6 +193,17 @@ class SecretStage extends MarioStage
 	{
 		FlxG.sound.play(Paths.sound('dictator/SHbulletmiss'), 0.5);
 		if (play.cardSavesLife()) return;
+		// carta roja (24/12/2026): la bala que se escapa no mata, es un fallo normal; un bloque rojo la gasta (una de sus cinco)
+		if (backend.Cards.on('red'))
+		{
+			if (play.cardHud != null) play.cardHud.use('red');
+			return;
+		}
+		if (play.redBlocks > 0)
+		{
+			play.redBlocks--;
+			return;
+		}
 		if (!play.practiceMode)
 		{
 			play.health = 0;

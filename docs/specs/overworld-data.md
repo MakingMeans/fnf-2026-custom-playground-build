@@ -103,6 +103,7 @@ los nombres nuevos el progreso, los mundos visitados, la EXP dada, la posición 
 - `danmakuStar(node)`, `takeDanmakuStar(world, node)` y `migrateDanmakuStars()` (22/12/2026): la misión `danmaku` («Beat the danmaku») de un castillo con `danmaku`. Clave de progreso
   `mundo::nodo#star-danmaku`. La apunta `DanmakuState.win` al ganar desde el mapa (nunca desde EXTRAS) y `stars()` la pone **la primera**; `takeStars` no la da. La migración (Main, tras abrir la
   partida y una sola vez: marca `danmakuStarsMigrated`) da la estrella a los castillos con `danmakuDone`. `-check-worlds` avisa de una misión `danmaku` en un nodo sin `danmaku` válido.
+- `raymondStar(node)` y `takeRaymondStar(world, node)` (24/12/2026): la misión `raymond`. En un nodo que la tiene, `opensNormal` abre sus `unlocks` solo con esa estrella (`#star-raymond`), no al superar la canción.
 - `takeStars(...)`: las estrellas que saca una canción al acabar. Con `missions`, la salida secreta (`isSecretCompleted`) es tenerlas todas; sin ellas, `secretMode`.
 - `categoryOf(imagen)`: `player` (anim con "walk"), `bg` (≥120x90 o carpeta `backgrounds/`) o `node`.
 - `isStarWarp`: "star" en el nombre de la imagen.

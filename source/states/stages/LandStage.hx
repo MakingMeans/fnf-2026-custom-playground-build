@@ -56,6 +56,8 @@ class LandStage extends MarioStage
 	override function create()
 	{
 		super.create();
+		// la primera vez que se entra desde el mapa, la escena de la historia del mod
+		setStartCallback(() -> states.stages.objects.MapScene.show(PlayState.instance, 'golden-land', 'golden-land/intro', () -> PlayState.instance.startCountdown()));
 		// stages/landstage.json del mod: boyfriend [869, 133, 720, 500, 1, 30], opponent [-21, 103, 420, 450, 1, 30]
 		setCameraPoints([720, 500, 1, 30], [420, 450, 1, 30]);
 		songAuthor = 'FriedFrick';

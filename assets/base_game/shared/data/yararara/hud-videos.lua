@@ -29,6 +29,7 @@ local videoConfigs = {
 local activeVideos = {}
 
 function onStepHit()
+    if getProperty('replaying') then return end -- empezando a mitad: ese video ya paso
     for _, config in ipairs(videoConfigs) do
         if curStep == config.step then
             createVideoSprite(config)

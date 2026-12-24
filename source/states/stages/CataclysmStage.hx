@@ -211,7 +211,8 @@ class CataclysmStage extends GorefieldStage
 
 		// sin cuenta atras: el video de entrada se abre al empezar y la cancion arranca cuando ya avanza (como yararara)
 		play.skipCountdown = true;
-		setStartCallback(beginIntro);
+		// la primera vez que se entra desde el mapa, antes, la escena de su semana
+		setStartCallback(() -> states.stages.objects.MapScene.show(play, 'cataclysm', 'cataclysm/cutscene', beginIntro));
 
 		// escenario por detras de los personajes, en el orden del XML (la fase 1 ya cargada: la precarga LoadingState)
 		loader.ensure(PHASE1_IMAGES);
@@ -232,6 +233,7 @@ class CataclysmStage extends GorefieldStage
 		lasagnaBg = godSprite('BG_LASAGNA_GOD', -1200, -600, 1, 1, 1, null, false, HIDDEN);
 		add(lasagnaBg);
 
+		replaySteps = true;
 		#if VIDEOS_ALLOWED
 		var first:Int = 0;
 		while (first < VIDEO_TIMES.length && PlayState.startOnTime > VIDEO_TIMES[first]) first++;
@@ -883,6 +885,7 @@ class CataclysmStage extends GorefieldStage
 
 	function moveStrumsX(group:FlxTypedGroup<StrumNote>, amount:Float, time:Float)
 	{
+		if (backend.ArrowMods.slide(group == play.playerStrums, amount, time, FlxEase.quadInOut)) return; // con el baile de CataclysmExtra
 		for (strum in group.members)
 			if (strum != null) FlxTween.tween(strum, {x: strum.x + amount}, time, {ease: FlxEase.quadInOut});
 	}

@@ -218,6 +218,17 @@ class FightOrFlightStage extends SonicStage
 		}
 	}
 
+	var windReserve:Float = -1;
+
+	/** Sube el miedo; con la Wind-up Key, los primeros 25 puntos no cuentan. */
+	function scare(amount:Float)
+	{
+		if (windReserve < 0) windReserve = backend.Items.windReserve();
+		var eaten:Float = Math.min(windReserve, amount);
+		windReserve -= eaten;
+		fear += amount - eaten;
+	}
+
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
@@ -292,18 +303,18 @@ class FightOrFlightStage extends SonicStage
 	override function opponentNoteHit(note:Note)
 	{
 		super.opponentNoteHit(note);
-		if (!note.isSustainNote) fear += 0.15;
+		if (!note.isSustainNote) scare(0.15);
 	}
 
 	override function noteMiss(note:Note)
 	{
 		super.noteMiss(note);
-		if (!note.isSustainNote) fear += 5 * CardLife.roll();
+		if (!note.isSustainNote) scare(5 * CardLife.roll());
 	}
 
 	override function noteMissPress(direction:Int)
 	{
-		fear += 5 * CardLife.roll();
+		scare(5 * CardLife.roll());
 	}
 
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)

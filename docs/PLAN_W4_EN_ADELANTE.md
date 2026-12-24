@@ -1,8 +1,8 @@
 # Plan de W4 en adelante: canciones, misiones, premios e interacciones
 
 > Estado: plan terminado el 22/12/2026 y **bloque grande programado en la noche del 23/12** (sección 13): W4 y W5 enteros, los mapas, los filtros, las tiendas, las cinco canciones portadas,
-> las correcciones de la sección 16 y la canción de cada nodo. W6 a W9, programados ese mismo día. **De W10 a W3X, y W1X, solo tienen puesta la canción.** Lo que decidí yo va marcado; lo que tiene que decidir él, en la sección 2.
-> **Definido con él el 23 y 24/12/2026:** mecánicas, misiones y objetos de W1X y de W10 a W3X, canción por canción (sección 5). **Nada de eso está programado y no se empieza hasta que lo diga.**
+> las correcciones de la sección 16 y la canción de cada nodo. W6 a W9, programados ese mismo día, y **W1X y W10 a W3X, el 24/12**: están todos. Lo que decidí yo va marcado; lo que tiene que decidir él, en la sección 2.
+> **Definido con él el 23 y 24/12/2026:** mecánicas, misiones y objetos de W1X y de W10 a W3X, canción por canción (sección 5). **Programado el 24/12/2026**, cuando dio el sí; lo que elegí yo, al final de la sección 14.
 > La historia (Raymond, el código, los finales y el TASK KILLER), en `docs/PLAN_RAYMOND.md`.
 > **Segunda versión, el mismo día:** el reparto se rehízo por temática, con los cambios que él fijó (sección 4). La primera, en `.claude/plan-w4/v1/`.
 > **Correcciones del 23/12:** canciones que cambian de sitio (también en W1 y W3), mecánicas nuevas, tiendas y skins, en la **sección 16**. Las tablas de abajo ya las llevan.
@@ -1065,7 +1065,7 @@ Números y detalles que elegí yo mientras dormías; todos se ajustan jugando.
 
 1. **Atrocity**: 15 huesos, cada uno con aviso dos pulsos antes; un golpe quita el 20 % de la barra.
 2. **Your Demise**: Monika borra una flecha al empezar cada turno tuyo (siete veces), con su línea de consola `os.remove("arrows/down.chr")`.
-3. **Teto the 31st**: no tocar una larga entera cuenta como fallo (Psych no lo cuenta). Lo mismo en Split Dance y Found You.
+3. **Teto the 31st**: no tocar una larga entera cuenta como fallo (Psych no lo cuenta). Lo mismo en Split Dance y Found You. **Se quita** (él, 24/12: sección 17).
 4. **Execution Clap**: palmada en el cuarto pulso de cada compás de los estribillos y una más cada cuatro compases. Fallarla cuenta también como fallo.
 5. **Crucify**: una de cada tres notas es fantasma, nunca las largas; pulsar sin nota quita el 2,5 %.
 6. **Rot for Clout**: 10 seguidores o más por acierto, según el combo; −250 por fallo. Los 10.000 salen con unos 7 fallos o menos.
@@ -1109,6 +1109,25 @@ Las mecánicas, las misiones y los premios son suyos; estos números y detalles,
 11. **Con mando**: un cursor que se mueve con el stick izquierdo y hace clic con el botón de esquivar, en Fatality y en las llaves de Sorry Missclick y Silly Billy.
 12. **Bloques** de W8 y W9: el sitio de los 31, siempre en un turno tuyo.
 13. Los nombres de los ocho logros nuevos y los textos en inglés de las misiones.
+
+### Al programar W1X y W10 a W3X (24/12/2026)
+
+Las mecánicas, las misiones y los premios son suyos; estos números y detalles, míos. Todos se ajustan jugando.
+
+1. **Abandoned**: la misión decidida («que el agua no cubra media pantalla») no se puede cumplir: el agua del mod sube hasta el 73 % aunque se toquen todas las notas de agua. Pide que no pase del **80 %**.
+2. **Hellbent**: que nada cure en toda la canción la hacía imposible con Lord X quitando vida. Nada cura en **tres tramos**, y él quita vida siempre, hasta el 15 % como mucho (el 0,6 % por nota suya; sustituye a la del mod, que bajaba hasta el 2 %).
+3. **Mesmerizer**: tres preguntas, sobre el dibujo que se ve en el vídeo (goma, limón y molécula), con tres versiones de cada una. Son provisionales.
+4. **Medidores**: Hito Mania pierde un 7 % por fallo y gana un 4 % cada 12 notas; Thermal Shock sube 7 por fallo y baja 9 por flecha de hielo; Toxic Gossip Train, 30 rumores; Ballistic, 4 por fallo y 18 por bomba; Ego Renegade Boy, 6 por fallo;
+   So Sorry, 12 HP; Shotgun Shell, 6 cartuchos.
+5. **Que el rival quite vida** nunca mata: cada canción tiene su suelo (entre el 12 % y el 21 % de la barra).
+6. **Notas malas**, siempre en los mismos sitios y en un carril libre; los avisos y las palmas, en compases con pocas notas tuyas.
+7. **Blackened** (las mentiras) y **Baumkuchen** (los créditos): los textos son míos.
+8. **Rabbit Hole** pasa a tener corazones rotos y flechas que giran también en su Metal.
+9. **Los bloques** de estos mundos: el sitio de cada uno, siempre en un turno tuyo.
+10. **Wind-up Key**: el 25 % de lo malo del contador no cuenta. En Power Hour, que no tiene contador, el sueño tarda un 25 % más. **Ice Flower** también vale en el final de Akage.
+11. **Return by Death Syringe**: actúa después de los 1-Up, vuelve con la vida de entonces y deja 2,5 s sin poder perder.
+12. Los nombres de los 34 logros nuevos (27 de estos mundos, tres de star power y los cuatro finales de Raymond) y los textos en inglés de las misiones.
+13. **Escenas de entrada**: Golden Land lleva `cutscene2.mp4` de Mario's Madness (16 s) y Cataclysm, la escena de su semana (11 s). Las de Doki Doki, Whitty, Mid-Fight Masses y Touhou, sin poner.
 
 ## 15. Cómo está comprobado
 
@@ -1323,3 +1342,22 @@ El dato que pidió (lámina: `laminas/cartas_w5.png`). Hoy hay 31 canciones en e
 - **La café se queda sin bloques** hasta W5, porque los tres que había eran de Let There Be Light. Se podrían poner en Violent, Vivacious o Atrocity.
 - Mirando esto salieron dos fallos: en **Avulsion** las flechas ondulan aunque lleves la morada, y la amarilla **no hace nada** en Heatwave, SteamUnlocked ni Hakurei II, aunque este plan decía que sí
   (sección 9, ya corregida). El primero se arregla en el bloque; los otros, con su mundo.
+
+## 17. Notas largas sin tocar: como en el engine (24/12/2026, sin programar)
+
+**Decidido por él:** dejar pasar una nota larga entera no cuenta como fallo en ninguna canción, como hace Psych. Hay que quitarlo de las seis donde lo puse yo.
+Lo demás sigue igual: soltar una larga antes de tiempo es un fallo (−5 % y combo roto), y dejar pasar una nota normal, también.
+
+| Canción | Tus largas | Qué se quita |
+|---|---|---|
+| Teto the 31st | 249 de 408 | `play.longMissCounts` en `Teto31Stage` |
+| Split Dance | 397 de 667 | lo mismo en `SplitDanceStage` (soltarla antes sigue quitando el doble) |
+| Found You | 620 de 1.485 | lo mismo en `NCDStage` |
+| Killbind | 80 de 349 | lo mismo en `KillbindStage` |
+| So Sorry | 426 de 684 | lo mismo en `SongCounter`, y que ignorarla no gaste un HP |
+| Shotgun Shell | 40 de 321 | lo mismo en `SongCounter`, y que ignorarla no gaste un cartucho |
+
+- Al acabar, `PlayState.longMissCounts` no lo usa nadie: se borra. Cambiar también `docs/specs/songs.md` (Teto the 31st).
+- **Por decidir él: las que tienen medidor propio.** En estas, ignorar una larga no es un fallo, pero el escenario sí lo cobra, porque recibe el aviso de `noteMiss` igual: Ursed (un corazón), Rot for Clout (seguidores), Paranoia (oscuridad),
+  Launch Sequence (calor), Fight or Flight (miedo), Prey y Mario Sing (anillos), Hito Mania, Thermal Shock, Toxic Gossip Train, Ballistic, Ego Renegade Boy, Future Sound y Unbeatable (de 2:23 a 2:54 mata).
+- **Fallo a corregir en Triple Trouble:** con anillos, ignorar una larga gasta uno y además **cura** un 5 %, porque devuelve una vida que no se había quitado. En Termination pasa lo mismo si BF está aturdido.

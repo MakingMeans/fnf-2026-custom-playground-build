@@ -31,7 +31,7 @@ class VocaloidVideoStage extends BaseStage
 	var play(get, never):PlayState;
 	inline function get_play():PlayState return PlayState.instance;
 
-	var hud:VocaloidHUD;
+	public var hud(default, null):VocaloidHUD;
 
 	override function create()
 	{

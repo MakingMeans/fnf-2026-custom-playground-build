@@ -17,6 +17,7 @@ import objects.StrumNote;
  *    distancia a la receptora, `d * valor * 0.1 * cos(d * (periodo + 1) * 0.01 + desfase)`); `spiralXPeriod`, `spiralXOffset`, `spiralYPeriod`...
  *  - `split`: los dos carriles de la izquierda a un lado y los dos de la derecha al otro (1 = `SPLIT` px).  `mirror`: el orden de los carriles
  *    al reves (0 a 1).
+ *  - `shake`: cada flecha tiembla por su cuenta (1 = 14 px; la risa de Laughing Fit, 24/12/2026).
  *  - `spin`: la flecha (solo el dibujo de la receptora) gira esos grados.
  *  - `circle`: la fila da vueltas en circulo (1 = `CIRCLE` px de radio); `circleTurn` = por donde va, en vueltas. Cada carril, 1/16 de vuelta detras.
  * Lo que mueve a las notas (la espiral y la onda del `drunk`) lo pide `Note.followStrumNote` por `ArrowMods.current`; el resto son
@@ -55,6 +56,10 @@ class ArrowMods
 	var baseX:Array<Array<Float>> = [];
 	var baseY:Array<Array<Float>> = [];
 	var started:Bool = false;
+	/** `start` se ha llamado antes de que hubiera flechas (Cataclysm: el video de entrada retrasa la cuenta atras). */
+	var waiting:Bool = false;
+	/** Lo que el escenario ha corrido cada fila hacia un lado (`slide`). */
+	var shift:Array<Float> = [0, 0];
 	var wasOff:Bool = true;
 
 	public function new(play:PlayState)
@@ -66,13 +71,34 @@ class ArrowMods
 	public function start(?withOpponent:Bool = true)
 	{
 		mirrorOpponent = withOpponent;
+		// las receptoras giran solas: las notas no deben heredar ese giro (las largas no se doblan)
+		for (note in play.unspawnNotes) note.copyAngle = false;
+		current = this;
+		if (play.playerStrums.length > 0) place();
+		else waiting = true;
+	}
+
+	/** Apunta donde estan las flechas. */
+	function place()
+	{
+		waiting = false;
 		lines = [play.playerStrums.members, mirrorOpponent ? play.opponentStrums.members : []];
 		baseX = [for (line in lines) [for (s in line) s == null ? 0.0 : s.x]];
 		baseY = [for (line in lines) [for (s in line) s == null ? 0.0 : s.y]];
-		// las receptoras giran solas: las notas no deben heredar ese giro (las largas no se doblan)
-		for (note in play.unspawnNotes) note.copyAngle = false;
 		started = true;
-		current = this;
+	}
+
+	/**
+	 * El escenario corre una fila `amount` px hacia un lado. Con un baile en marcha no puede mover las flechas el (cada fotograma se vuelven a colocar),
+	 * asi que se suma aqui. Devuelve false si aqui no se mueve nada (sin baile o con la carta morada) y tiene que hacerlo el escenario.
+	 */
+	public static function slide(player:Bool, amount:Float, time:Float, ?ease:Float->Float):Bool
+	{
+		var mods:ArrowMods = current;
+		if (mods == null || !mods.started || Cards.on('purple') || (!player && !mods.mirrorOpponent)) return false;
+		var line:Int = player ? 0 : 1;
+		FlxTween.num(mods.shift[line], mods.shift[line] + amount, time, {ease: ease}, v -> mods.shift[line] = v);
+		return true;
 	}
 
 	public function stop()
@@ -129,7 +155,10 @@ class ArrowMods
 
 	// ------------------------------------------------------------------ cada fotograma
 	function songStep():Float
-		return Conductor.songPosition / Conductor.stepCrochet;
+		return Conductor.songPosition / (stepMs > 0 ? stepMs : Conductor.stepCrochet);
+
+	/** Lo que dura un paso de la tabla, en ms, si la cancion cambia de BPM (Cataclysm, Unbeatable): fijo, el de cuando se escribio. */
+	public var stepMs:Float = 0;
 
 	/** La carta morada la deja quieta; el bloque morado la aparta (PlayState las lleva a su sitio). */
 	function blocked():Bool
@@ -137,6 +166,7 @@ class ArrowMods
 
 	public function update(elapsed:Float)
 	{
+		if (waiting && play.startedCountdown && play.playerStrums.length > 0) place();
 		if (!started || play.paused) return;
 		var off:Bool = blocked() || Conductor.songPosition < 0 || !play.startedCountdown;
 		if (off && Cards.on('purple'))
@@ -196,6 +226,12 @@ class ArrowMods
 					dx += circle * CIRCLE * Math.cos(turn);
 					dy += circle * (CIRCLE * Math.sin(turn) + 8 * down);
 				}
+				var shake:Float = v('shake');
+				if (shake != 0)
+				{
+					dx += FlxG.random.float(-14, 14) * shake;
+					dy += FlxG.random.float(-14, 14) * shake;
+				}
 				var tilt:Float = 0;
 				var hop:Float = v('hop');
 				if (hop != 0)
@@ -208,7 +244,7 @@ class ArrowMods
 				}
 				dx = FlxMath.bound(dx, -LIMIT, LIMIT);
 				dy = FlxMath.bound(dy, -LIMIT, LIMIT);
-				strum.x = bx + dx * s;
+				strum.x = bx + shift[li] + dx * s;
 				strum.y = by + dy * s;
 				strum.angle = (v('spin') * (li == 0 ? 1 : -1) + tilt) * s;
 			}

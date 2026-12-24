@@ -194,6 +194,7 @@ class BrokenRealityStage extends DustinStage
 		opponentLine = 0; // Sans, a la derecha
 		cameraTarget = 1;
 		lastStep = -1;
+		replaySteps = true;
 		timer = FlxG.random.float(100, 1000);
 		flickerTime = 0;
 		hiddenCams = [];
@@ -288,6 +289,7 @@ class BrokenRealityStage extends DustinStage
 
 	override function createPost()
 	{
+		play.attackHits = 0; // los ataques fallados (mision 'dodge')
 		super.createPost();
 		autoTitleCard = false; // sale en el paso 176
 		for (event in play.eventNotes)
@@ -921,7 +923,11 @@ class BrokenRealityStage extends DustinStage
 			// botplay: ataca solo cuando el cursor pasa por el centro (salvo que en este ataque se haya pulsado a mano)
 			if (play.cpuControlled && !manualAttack && !noDodge && judgement == 2) justPressedZ = true;
 			// carta o bloque cafe: el ESPACIO del ataque se pulsa solo en el centro (si no se ha pulsado antes)
-			if (!justPressedZ && judgement == 2 && play.autoDodge()) justPressedZ = true;
+			if (!justPressedZ && judgement == 2 && play.autoDodge())
+			{
+				justPressedZ = true;
+				if (play.cardDodgedLast) play.attackHits++; // con la carta, la mision lo cuenta como fallado
+			}
 			if (justPressedZ && judgement != -1)
 			{
 				didDamage = true;
@@ -953,6 +959,7 @@ class BrokenRealityStage extends DustinStage
 				choiceState++;
 				boyfriend.playAnim('attack_back', true);
 				targetText.text = 'MISS...';
+				play.attackHits++;
 				targetText.color = 0xFFFF0000;
 				targetChoice.alpha = 0.00001;
 				camGame.stopFX();

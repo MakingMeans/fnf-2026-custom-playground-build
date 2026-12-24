@@ -100,6 +100,8 @@ TRACKS = [
     (TH07, 'th07_13.wav', 'danmaku/castle11_boss', 'No.13  Bloom Nobly, Ink-Black Cherry Blossom ~ Border of Life'),
     (TH08, 'th08_13.wav', 'danmaku/castle12_stage', 'No.13  Voyage 1969'),
     (TH08, 'th08_15.wav', 'danmaku/castle12_boss', 'No.15  Flight of the Bamboo Cutter ~ Lunatic Princess'),
+    # la ultima batalla de Raymond (24/12/2026)
+    (TH08, 'th08_09.wav', 'danmaku/raymond2_boss', 'No.9  Maiden\'s Capriccio ~ Dream Battle'),
     (TH11, 'th11_06.wav', 'danmaku/castle13_stage', 'No.6  Walking the Streets of a Former Hell'),
     (TH11, 'th11_16.wav', 'danmaku/castle13_boss', 'No.13  Solar Sect of Mystic Wisdom ~ Nuclear Fusion'),
     (TH06, 'th06_12.wav', 'danmaku/castle14_stage', 'No.12  The Young Descendant of Tepes'),

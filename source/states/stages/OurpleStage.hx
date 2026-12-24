@@ -551,9 +551,16 @@ class OurpleStage extends BaseStage
 		#if VIDEOS_ALLOWED
 		var v = videos.get(name);
 		if (v == null) return;
+		var at:Int = play.videoAt(v);
+		if (at < 0)
+		{
+			videos.remove(name);
+			v.stop();
+			return;
+		}
 		videoPlaying = v;
 		v.visible = true;
-		v.bitmap.time = 0;
+		v.bitmap.time = at;
 		v.resume();
 		#end
 	}

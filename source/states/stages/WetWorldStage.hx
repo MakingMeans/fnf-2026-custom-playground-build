@@ -24,7 +24,7 @@ import hxvlc.flixel.FlxVideoSprite;
  *    delante (adelante) y BF se ven; en el de Luigi, se funden (sectionHit del mod, 0,13 s).
  *  - Inundación (disparador 0 la sube, 1 y 2 la paran): el agua (camEst) sube 90 px/s desde abajo y, ya por encima de
  *    y = 660, quita vida; al subir, la música baja y entra `instALT` (la pista ahogada). Cada Water Note acertada la baja
- *    60 px. La vida que quita sigue el mismo reparto del mod, ajustado por la carta roja (healthLoss).
+ *    100 px (60 en el mod). La vida que quita sigue el mismo reparto del mod, ajustado por la carta roja (healthLoss).
  *  - Intro (camEst, 0 a 11,7 s): pantalla negra con el televisor rojo y estática que se acerca (zoom 0,5 a 1); HUD oculto
  *    hasta los 12,8 s. La primera vez, antes, el video abandoncut (19,1 s; la cuenta empieza a los 18,4 s), saltable
  *    manteniendo Esquivar.
@@ -120,6 +120,7 @@ class WetWorldStage extends MarioStage
 		flood.cameras = [camEst];
 		flood.alpha = 0.7;
 		add(flood);
+		play.blockCounter = function(n:Int) lowerWater(n * 2); // bloque amarillo: como dos Water Notes
 
 		blackBar = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
 		blackBar.scale.set(FlxG.width * 10, FlxG.height * 10);
@@ -343,6 +344,7 @@ class WetWorldStage extends MarioStage
 			if (flood.y >= -90) flood.y -= 1.5 * frames;
 		}
 		if (flood.y > 720) flood.y = 720;
+		if (!play.endingSong && !play.isDead) play.trackGauge(FlxMath.bound((720 - flood.y) / 7.2, 0, 100)); // cuanto tapa (mision 'gauge')
 
 		if (flood.y < 390)
 		{
@@ -513,8 +515,24 @@ class WetWorldStage extends MarioStage
 	{
 		super.goodNoteHit(note);
 		if (note.noteType != 'Water Note') return;
-		eventTweens.push(FlxTween.tween(flood, {y: flood.y + 60}, 0.35, {ease: FlxEase.quadInOut}));
+		lowerWater();
+	}
+
+	/** Lo que baja una Water Note, en px. En el mod, 60: ni sin fallar una se libraba la pantalla de quedar entera bajo el agua, y la mision del
+		nodo (24/12/2026) pide que no la cubra casi toda. */
+	static inline final WATER_NOTE:Float = 100;
+
+	function lowerWater(times:Int = 1)
+	{
+		eventTweens.push(FlxTween.tween(flood, {y: flood.y + WATER_NOTE * times}, 0.35, {ease: FlxEase.quadInOut}));
 		FlxG.sound.play(Paths.sound(IMAGES + 'waterswitch'));
+	}
+
+	/** Una Water Note que se escapa. El agua es el contador de esta cancion (24/12/2026): con la carta amarilla, la mitad la bajan igual. */
+	override function noteMiss(note:Note)
+	{
+		super.noteMiss(note);
+		if (note.noteType == 'Water Note' && backend.Cards.on('yellow') && backend.CardLife.roll() == 0) lowerWater();
 	}
 
 	/** El game over le devuelve su brillo al juego (el mod) y para la pista ahogada. */

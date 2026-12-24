@@ -253,6 +253,7 @@ class NCDStage extends SonicStage
 	{
 		rests = 0;
 		play.noHealing = true;
+		healthDamage = 0; // el rival del mod quita vida con cada nota: sin cura, se acababa al 1 % jugando perfecto
 		play.longMissCounts = true;
 		play.health = 2;
 		for (note in unspawnNotes)

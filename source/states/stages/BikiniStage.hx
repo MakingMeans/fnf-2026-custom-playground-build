@@ -160,6 +160,7 @@ class BikiniStage extends CodenameStage
 		zooming = false;
 		hudZoom = 1;
 		lastStep = -1;
+		replaySteps = true;
 		fxValues = ['bloom' => 1.0, 'contrast' => 1.0, 'saturation' => 1.0];
 		fxTweens = new Map();
 		coverers = new Map();
@@ -1171,12 +1172,18 @@ class BikiniStage extends CodenameStage
 		#if VIDEOS_ALLOWED
 		var video:FlxVideoSprite = videos != null ? videos.get(name) : null;
 		if (video == null) return;
+		var at:Int = PlayState.instance.videoAt(video);
+		if (at < 0)
+		{
+			video.stop(); // empezando a mitad: ya habria acabado
+			return;
+		}
 		if (curVideo != null && curVideo != video) endVideo(curVideo);
 		curVideo = video;
 		videoPlaying = true;
 		video.visible = true;
 		video.volumeAdjust = 1;
-		video.bitmap.time = 0;
+		video.bitmap.time = at;
 		video.resume();
 		#end
 	}

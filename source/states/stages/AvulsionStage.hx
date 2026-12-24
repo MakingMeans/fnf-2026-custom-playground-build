@@ -102,6 +102,7 @@ class AvulsionStage extends DustinStage
 		opponentLine = 0; // Sans
 		autoTitleCard = false; // lab.hx: sale en el paso 64
 		lastStep = -1;
+		replaySteps = true;
 		lightTimer = coolTimer = flickerTime = eyeIntensity = botMash = 0;
 		totalTimer = FlxG.random.float(100, 1000);
 		updateDTLights = true;

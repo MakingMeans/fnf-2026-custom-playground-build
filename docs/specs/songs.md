@@ -113,7 +113,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   - `GhostNotes`: **Crucify**, una de cada tres notas (nunca las largas) se hace transparente a mitad de camino. Además, pulsar sin nota quita un 2,5 % de la barra (`DDTOStage.ghostTap`).
   - `ClosingDark`: **Paranoia**, cada fallo cierra la oscuridad y el combo la abre. `PhoneNotices`: **Rot for Clout**, notificaciones que nunca tapan las flechas. `BorderFlames`:
     **Gospel**, llamas en los bordes, más altas con menos vida; por detrás de las notas y sin quitar nada.
-  - **Teto the 31st** (`Teto31Stage`): solo curan las largas (la cabeza, un 1 %; cada trozo, un 0,55 %), y no tocar una larga entera cuenta como fallo (`PlayState.longMissCounts`; Psych no lo cuenta).
+  - **Teto the 31st** (`Teto31Stage`): solo curan las largas (la cabeza, un 1 %; cada trozo, un 0,55 %), y no tocar una larga entera cuenta como fallo (`PlayState.longMissCounts`; Psych no lo cuenta). También en Killbind, Split Dance, Found You y las que llevan `SongCounter` (So Sorry, Shotgun Shell).
   - **Rot for Clout** (`RotForCloutStage`): seguidores, de 10 a más por acierto según el combo, −250 por fallo. Con 10.000 al final hay estrella (salen con unos 7 fallos o menos).
   - **Bite**: la energía (la vida) baja un 1,5 % de la barra por segundo (`OurpleStage.BITE_POWER`), y los toques a la nariz de Freddy cuentan en `ownScore`. Ninguna carta la para.
   - **Kyu-kurarin** y su Sekai (`KyuKurarinStage`): en los estribillos las flechas se juntan y se separan con el pulso (`ArrowMods` `spread`).
@@ -122,7 +122,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   - **Killbind**: las notas del robot quitan vida sin matar, hay X que no se pueden pulsar y desde 96,5 s no se puede morir (final obligado, `PlayState.noDeath`).
   - **Fight or Flight**: acertar baja el miedo 0,3 (antes 0,1) y nunca pasa por debajo de 0. La primera vez, desde el mapa, sale su vídeo de entrada (`OverworldData.firstScene`, `scenesSeen`; ESPACIO mantenido lo salta).
   - **Split Dance** (`SplitDanceStage`): tramos con dos flechas a cada lado (`ArrowMods` `split`) y otros en espejo (`mirror`), con aviso un compás antes; soltar una larga quita el doble.
-  - **Found You**: no se cura. Empieza con toda la vida; +25 % a los 3:36 y a los 4:40; cada fallo quita el 5 % (`NCDStage`, `noHealing`).
+  - **Found You**: no se cura. Empieza con toda la vida; +25 % a los 3:36 y a los 4:40; cada fallo quita el 5 % y el rival no quita nada (`NCDStage`, `noHealing`).
   - **Somari** y **Prey**: los anillos al acabar son su misión (`ownScore`). La amarilla también salva a Somari con cero anillos.
 - **W6 y W7** (23/12/2026, elegidas con el usuario; mismas tablas del plan). Los momentos salen del chart y de la música, y el arte y los sonidos son propios (`tools/build_w6_w7_art.py`):
   - **Bake no Hana** y su Sekai (`BakeNoHanaStage`, `objects/EyePetals`): pétalos con ojos que cruzan por encima de las notas, siempre los mismos; uno cada 2,3 s en las estrofas y cada
@@ -159,6 +159,26 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   - **Power Hour** (`BedroomPowerStage.SLEEPY`, `objects/Drowsiness`): nueve veces entra el sueño. La pantalla y el audio se apagan en 7 a 9 s y se despierta machacando ESPACIO; dormirse del
     todo es perder. El audio baja con un grupo de sonido propio que se suelta al acabar, morir o salir. La carta café (o su bloque) despierta sola. Con la morada, el HUD ni se ladea ni sube y baja (solo late con el pulso).
     Prueba, `-spacemiss`.
+- **W10 a W3X, y W1X** (24/12/2026, elegidas con el usuario; mismas tablas del plan). Cada canción lleva su mecánica en un **`SongExtra`** (`source/states/stages/extras/`, una clase por canción en `W10Extras` a `WXExtras`), que convive con
+  el escenario portado sin tocarlo: lo crea `SongExtras.make` justo después. Los momentos (notas malas, avisos, tramos) están medidos en el chart y en la música y viven en `data/song_extras.json`, que escribe `tools/song_extras.py`; el arte y
+  los sonidos, propios (`tools/build_w10_w3x_art.py`). Piezas nuevas en `objects/`: `SongMeter` (medidor vertical), `SongCounter` (vidas sueltas), `Covers` (cosas que tapan notas y nunca las flechas), `SpaceCues` (ESPACIO a tiempo) y
+  `MashPhase` (ESPACIO varias veces). Que el rival quite vida nunca mata: cada una tiene su suelo.
+  - **No se cura a ratos** (`NoHealZones`): Golden Land (4 tramos), Baumkuchen End Credits (en las partes grises, con lluvia; en las de color, los créditos suben por encima de las notas), The Uprising (al ponerse el sol), Retry Now (las
+    escenas negras; en las de la Miku mágica se cura el doble) y Hellbent (3 tramos, y Lord X quita vida siempre).
+  - **El rival quita vida** (azul): Parasite, Yararara (estribillos), Hellbent, Unbeatable (mezcla final) y Cataclysm (castigo y rayo).
+  - **Medidores**: Hito Mania, la batería (fallo −7 %, 12 seguidas +4 %, a 0 se pierde); Thermal Shock, el termómetro (fallo +7; lo bajan 9 las flechas de hielo, que aquí sí se pulsan); Toxic Gossip Train, 30 rumores (20 seguidas quitan uno); Ballistic, la
+    mecha (fallo 4, bomba 18, 15 seguidas la alargan 4); Ego Renegade Boy, el ego (fallo −6, 14 seguidas +5; por debajo de la mitad, estática); Future Sound, los aplausos. Lo peor que ha llegado, en `gaugePeak`.
+  - **Vidas propias**: Shotgun Shell, 6 cartuchos (25 seguidas devuelven uno; 8 escopetazos con ESPACIO); So Sorry, 12 HP (fallo −1, 20 seguidas +1, corazón roto −3).
+  - **Notas malas** (`TrapNotes`, siempre las mismas): Young Girl A 46, Override 34 (27 en su Sekai), Medicine 25, Markov 43 (quitan casi media barra), Unbeatable 27, Cataclysm 13, Rabbit Hole 30 (25 en Metal), So Sorry 39 y World of Chaos 37.
+  - **Tapan** (verde): It's Complicated, 11 nubes; Markov, sus ojos; World of Chaos, el HUD roto; Toxic Gossip Train, los mensajes; Hito Mania con poca batería; Overhead, la farola que se apaga.
+  - **ESPACIO**: Monitoring, la mirilla (11, esconderse); Lore, dar cuerda (7); Blackened, 8 mentiras que objetar y 3 cajas del corazón; Shotgun Shell; Demise, 14 pisotones; Ballistic (12) y Overhead (8, 9 en Erect), **bombas que se devuelven**; Ievan Polkka,
+    30 puerros; Future Sound, 39 palmas.
+  - **Flechas que se mueven** (morada): Laughing Fit (6 risas), Mesmerizer (3 espirales), Rabbit Hole, Ievan Polkka, Cataclysm y Unbeatable.
+  - **Medicine**: las notas de siempre no curan; curan 38 pastillas rojas y blancas (8 % de la barra cada una).
+  - **Mesmerizer**, Quiz Time (1:09 a 1:18): tres preguntas; por tres carriles bajan A, B y C. Fallar quita el 90 % de la vida que haya. Ninguna carta ayuda; el Lemon tacha una mala. **Las preguntas son provisionales.**
+  - **Cataclysm**, una cosa por fase: flechas, ángeles que quitan vida, trozos de lasaña que tapan (y notas de lasaña mala), la caja del corazón y, en el rayo, todas por turnos.
+  - **Abandoned**: la misión mide lo más alto que ha llegado el agua (`gaugePeak`, 0 a 100 de la pantalla). Por cómo sube en el mod, no se puede quedar por debajo de la mitad: pide 80.
+  - Escenas de entrada (`objects/MapScene`): **Golden Land** (`golden-land/intro`) y **Cataclysm** (`cataclysm/cutscene`), los vídeos de historia de sus mods; solo la primera vez, desde el mapa. Prueba, `-scene`.
 - Notas especiales: veneno de Bad Day (`Bad Poison`), esmeraldas de Chaos (salida secreta del mapa), Blue/Orange de
   Mondaylovania y de Ultra Field (en Ultra Field quitan el doble: `specialDamageMult` de `GorefieldStage`, revisión del
   16/12/2026), danmaku/power de Hakurei, ataques de Broken Reality.

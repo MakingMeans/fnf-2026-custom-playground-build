@@ -88,6 +88,7 @@ class PauseSubState extends MusicBeatSubstate
 			menuItemsOG.insert(3, 'Skip Time');
 		// en la cancion de Raymond no se sale, ni se practica, ni se cambia la dificultad (backend/Raymond)
 		if (backend.Raymond.playing) menuItemsOG = ['Resume', 'Restart Song', 'Options'];
+		if (backend.RaymondFinale.canLeave()) menuItemsOG.push('Exit to menu'); // You Are: se puede dejar para otro dia
 		menuItems = menuItemsOG;
 
 		for (i in 0...Difficulty.list.length) {
@@ -408,7 +409,8 @@ class PauseSubState extends MusicBeatSubstate
 
 		PlayState.instance.canResync = false;
 		Mods.loadTopMod();
-		if(states.OverworldState.fromOverworld)
+		if (backend.RaymondFinale.playing != null) backend.RaymondFinale.leave(true); // espera en el nodo de Unbeatable
+		else if(states.OverworldState.fromOverworld)
 			states.OverworldState.backToOverworld(); // el mapa pone su musica
 		else
 		{

@@ -241,6 +241,7 @@ class OverworldState extends MusicBeatState
 		{
 			OverworldData.setCompleted(curWorld, lastLevelNode);
 			if (firstTime) backend.RaymondCastles.beaten(curWorld, node); // el castillo final: una charla con ella antes del mapa
+			backend.RaymondFinale.beaten(curWorld, node); // Broken Reality y Unbeatable: lo que viene despues (cada vez, hasta resolverlo)
 		}
 		else firstTime = false; // el remix solo da su estrella (y solo se juega con la normal superada)
 
@@ -268,6 +269,14 @@ class OverworldState extends MusicBeatState
 		var bonus:Int = Items.bonusXP(); // P-Switch, Gray P-Switch y bayas: EXP fija, aparte
 		Items.songWon();
 		return (node != null && node.type == 'level') ? OverworldData.awardLevelXP(playingRemix ? node.remix : node.song, multiplier, bonus) : 0;
+	}
+
+	/** Se ha sobrevivido a Raymond: al volver al mapa se llena su estrella y se abre el camino que esperaba por ella. */
+	public static function raymondSurvived(world:String, id:String, star:String)
+	{
+		if (world != curWorld) return;
+		if (!newStars.contains(star)) newStars.push(star);
+		pendingReveal = [world, id];
 	}
 
 	/** Por que no vale aqui el Skip Ticket (null: vale). Solo en un nivel con cancion sin superar, que no sea castillo ni interruptor. */
@@ -337,15 +346,15 @@ class OverworldState extends MusicBeatState
 				Achievements.unlock('first_secret');
 				break;
 			}
-		for (n in 1...15)
+		for (world in [for (n in 1...15) 'world$n'].concat(['world1x', 'world2x', 'world3x', 'worldl']))
 		{
-			var world:String = 'world$n';
-			if (!Achievements.exists('${world}_castle') || Achievements.isUnlocked('${world}_complete')) continue;
+			if (Achievements.isUnlocked('${world}_complete')) continue;
 			var file:OverworldFile = OverworldData.loadCached(world);
 			if (file == null) continue;
 			for (node in file.nodes)
 				// el de la torre, el que lleva danmaku: W2 y W4 tienen otro castillo antes (23/12/2026)
-				if (OverworldData.isCastle(node) && node.danmaku != null && node.danmaku.length > 0 && OverworldData.isCompleted(world, node.id)) Achievements.unlock('${world}_castle');
+				if (OverworldData.isCastle(node) && (node.danmaku != null && node.danmaku.length > 0 || Std.parseInt(world.substr(5)) == null || world.endsWith('x'))
+					&& Achievements.exists('${world}_castle') && OverworldData.isCompleted(world, node.id)) Achievements.unlock('${world}_castle');
 			var stars:Array<Int> = OverworldData.worldStars(world, file);
 			var secrets:Array<Int> = OverworldData.secretCount(world, file);
 			if (stars[1] > 0 && stars[0] >= stars[1] && secrets[0] >= secrets[1]) Achievements.unlock('${world}_complete');
@@ -4682,6 +4691,14 @@ class OverworldState extends MusicBeatState
 		menu = new substates.PreSongSubState(camHUD, curWorld, node, function(remix:Bool)
 		{
 			menu.close();
+			if (menu.raymond && remix) // se salio de su batalla a medias: vuelta a ella
+			{
+				lastLevelNode = node.id;
+				backend.RaymondFinale.fromMap = true;
+				if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(0.3);
+				backend.RaymondFinale.open();
+				return;
+			}
 			// el danmaku de un castillo va antes de su cancion, solo hasta ganarlo
 			if (!remix && backend.DanmakuData.pendingFor(node, curWorld)) startDanmaku(node);
 			else startLevel(node, remix);

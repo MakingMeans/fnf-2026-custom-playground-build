@@ -82,6 +82,10 @@ class VocaloidHUD
 		return fill;
 	}
 
+	/** Sin barra de vida (So Sorry lleva 12 HP; 24/12/2026). */
+	public function hideBar()
+		barBorder.visible = barRival.visible = barPlayer.visible = false;
+
 	/** Como la barra de Psych (leftToRight = false): tu parte, a la derecha, crece con la vida. */
 	public function update()
 	{

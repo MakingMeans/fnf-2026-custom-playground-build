@@ -34,6 +34,7 @@ class AtrocityStage extends BaseStage
 	override function create()
 	{
 		camHUD.alpha = 0.001;
+		replaySteps = true;
 
 		var background:BGSprite = new BGSprite('atrocity/ourple', -850, -770, 1, 1);
 		add(background);

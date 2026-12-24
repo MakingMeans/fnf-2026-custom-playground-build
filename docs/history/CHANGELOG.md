@@ -335,3 +335,35 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 24/12/2026 | | The Offering Box, rehecha: secciones, Back, Home, icono y barra de ventana, ayuda y galería, con fumos de Reimu en vez de Raymond |
 | 24/12/2026 | | **Charlas con Raymond en los castillos finales** de W1 a W14, cada una con un txt en Documentos que presume de algo del PC (solo cantidades) |
 | 24/12/2026 | | Poems n' Thorns con drenaje de vida; el tutorial de star power insinúa que sirve contra Raymond |
+| 24/12/2026 | | **W1X y de W10 a W3X, enteros**: mecánicas de 37 canciones (`source/states/stages/extras/`), misiones, premios, bloques y textos; el juego suma sus 408 estrellas |
+| 24/12/2026 | | Piezas nuevas para las canciones: medidores (`SongMeter`), vidas sueltas (`SongCounter`), cosas que tapan (`Covers`), ESPACIO a tiempo (`SpaceCues`) y machacar ESPACIO (`MashPhase`); las bombas de Whitty se devuelven |
+| 24/12/2026 | | Objetos: **Return by Death Syringe** (la canción vuelve 15 s atrás), **Wind-up Key**, **Ice Flower** y **Lemon**, y colocados los diez que faltaban |
+| 24/12/2026 | | Escenas de entrada de **Golden Land** y **Cataclysm**, la primera vez que se entra desde el mapa |
+| 24/12/2026 | | **El final de Raymond** (`docs/specs/raymond.md`): la nota de Hellbent, la batalla de Broken Reality y su estrella «Survive Raymond», el código tras Unbeatable, la segunda batalla, You Are, la última conversación, cuatro finales, Daisuki y los créditos |
+| 24/12/2026 | | **TASK KILLER** (`docs/specs/task-killer.md`): el objeto glitcheado de Gaster, los dos códigos y la página con ocho candados |
+| 24/12/2026 | | Danmaku: dos batallas contra Raymond (`raymond1`, solo aguantar, y `raymond2`) |
+| 24/12/2026 | | You Are y Daisuki, cerradas en Freeplay hasta el final de Raymond |
+| 24/12/2026 | | La página **KEY ITEMS** del inventario, como la lista de objetos, sin usar ni tirar |
+| 24/12/2026 | | 34 logros: los de W10 a W14, W1X, W2X, W3X y el Lost World, tres de star power (200, 350 y 408) y los cuatro finales |
+| 24/12/2026 | | SteamUnlocked no contaba los golpes de su batalla para la misión; corregido |
+| 24/12/2026 | | Cataclysm: las flechas aparecían en la esquina en una partida normal (el baile se preparaba antes de que existieran) y el corrimiento del escenario se perdía; corregido (`ArrowMods.slide`) |
+| 24/12/2026 | | Morir con la caja del corazón abierta dejaba el game over oscurecido (Thermal Shock, Blackened, The Uprising y Cataclysm); corregido |
+| 24/12/2026 | | La jeringa ya no devuelve los objetos gastados, ni el 1-Up olvida la marca de So Sorry; los medidores al tope matan en cuanto se acaba el Starman |
+| 24/12/2026 | | Al empezar a mitad, los avisos de ESPACIO ya pasados no cuentan como fallos, los pasos repasados no tocan la vida ni las misiones y un vídeo que ya habría acabado no tapa la canción (You Are) |
+| 24/12/2026 | | Al empezar a mitad, los pasos de antes esperan a que la canción suene (`waitingSong`): Cataclysm perdía el HUD y las flechas; Daisuki deja de quedarse en negro |
+| 24/12/2026 | | El repaso al empezar a mitad llega también a los guiones Lua y HScript y a los eventos de todas las canciones: con la jeringa, Yararara se quedaba sin flechas y con el vídeo de entrada encima |
+| 24/12/2026 | | Al empezar a mitad, los vídeos que lanza un evento van por donde irían o no salen (Dismantle quedaba tapada 80 s; `PlayState.videoAt`), World of Chaos ya no se queda sin HUD ni flechas, y el rótulo del título de las canciones de Dustin no se repite |
+| 24/12/2026 | | Fantasy Girl 01 cerraba el juego la primera vez que se jugaba, con su vídeo de entrada: las palmas buscaban unas flechas que aún no existían (`SpaceNotes`); corregido |
+| 24/12/2026 | | Parasite: el parásito quita 0,75 % por nota en vez del 1 %; aun sin fallar se acababa al 57 % y la estrella pide más del 60 % |
+| 24/12/2026 | | Found You: el rival ya no quita vida al cantar; como ahí no se cura, se terminaba al 1 % sin fallar y la estrella de «más del 50 %» era imposible |
+| 24/12/2026 | | SteamUnlocked: entrando entre los 201 y los 205 s (o con un tirón ahí) la pantalla se quedaba en negro el resto del tramo; cada fundido corta ahora el anterior |
+| 24/12/2026 | | Unbeatable: con la velocidad de la canción subida, los golpes de vida duraban lo mismo de reloj y se comían las curas de las notas (a 4x mataba jugando perfecto); a velocidad normal no cambia nada |
+| 24/12/2026 | | Hellbent: Lord X nunca baja la vida del 15 %; el mod ya la quitaba por su cuenta y, tras un tramo sin cura, se quedaba en el 2 % jugando perfecto |
+| 24/12/2026 | | Termination: con dos sierras seguidas, el final de la primera esquiva automática (carta café, bloque o botplay) cortaba la segunda; corregido |
+| 24/12/2026 | | Final de Raymond: de You Are se puede salir y volver otro día desde el nodo de Unbeatable (antes, el EXIT de su pausa llevaba a Freeplay con la historia a medias y su game over no dejaba salir), y una batalla dejada a propósito ya no salta sola al abrir el juego |
+| 24/12/2026 | | Final de Raymond: cerrar el juego justo tras END TASK ya no salta el final bueno ni su logro, y cerrarlo durante su despedida en Broken Reality ya no obliga a repetir la batalla |
+| 24/12/2026 | | Danmaku: un golpe en el último instante de la última carta ya no abre el game over encima de la despedida de la jefa |
+| 24/12/2026 | | La nota de las palmas de Future Sound sigue a las flechas cuando el escenario las lleva al centro, y el aviso «NO HEALING!» sale debajo del combo con las flechas en medio |
+| 24/12/2026 | | En So Sorry y Shotgun Shell, no tocar una larga entera cuenta también como fallo (ya gastaba un corazón o un cartucho) |
+| 24/12/2026 | | Batalla imposible de Raymond: sus frases esperan a ENTER, y salir desde la pausa ya no da el final malo: la batalla espera en su nodo (`DanmakuState.storyQuit`) |
+| 24/12/2026 | | La música del mapa se quedaba lenta tras hablar con Raymond en un castillo; corregido |

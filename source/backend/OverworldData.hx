@@ -16,7 +16,8 @@ typedef OverworldMission =
 	// 'steady' (no bajar nunca del `value` % de vida) | 'gauge' (que el contador de la cancion no pase de `value`, PlayState.gaugePeak) |
 	// 'own' (acabar con una marca de `value` o mas, PlayState.ownScore) | 'secret' (el secreto de la cancion, OverworldState.songSecret) |
 	// 'with' (ganar llevando `key`: el id de un objeto o de una carta) | 'holds' (soltar `value` notas largas o menos) |
-	// 'ghost' (`value` teclas sin nota o menos) | 'revive' (ganar despues de que un 1-Up te salve, PlayState.livesSpent; Zavodila)
+	// 'ghost' (`value` teclas sin nota o menos) | 'revive' (ganar despues de que un 1-Up te salve, PlayState.livesSpent; Zavodila) |
+	// 'raymond' (24/12/2026: sobrevivir a la batalla secreta de despues de la cancion; Broken Reality. El nodo no abre sus `unlocks` sin ella)
 	var type:String;
 	@:optional var value:Float;
 	@:optional var key:String;
@@ -695,7 +696,7 @@ class OverworldData
 
 	/** Si un nodo abre ya lo suyo (sus `unlocks` y sus caminos normales): superado o saltado. `ignore` "id#skip": como antes de saltarlo. */
 	static function opensNormal(world:String, node:OverworldNodeFile, ?ignore:Array<String>):Bool
-		return isNodeCompleted(world, node) || (isSkipped(world, node.id) && (ignore == null || !ignore.contains(node.id + SKIPPED)));
+		return raymondStar(node) != null ? hasStar(world, node, raymondStar(node)) : isNodeCompleted(world, node) || (isSkipped(world, node.id) && (ignore == null || !ignore.contains(node.id + SKIPPED)));
 
 	/**
 	 * Sufijo de la clave de progreso de un nodo con llave ya abierto ("mundo::nodo#key"). Lo apunta el mapa
@@ -728,7 +729,7 @@ class OverworldData
 	/** Sufijo de la clave de progreso de cada estrella que no es la primera ("mundo::nodo#star-remix"). */
 	public static inline final STAR:String = '#star-';
 	public static final MISSION_TYPES:Array<String> = ['remix', 'accuracy', 'misses', 'key', 'dodge', 'space', 'fc', 'hearts', 'sloppy', 'nogear', 'health', 'karma', 'nohit', 'danmaku',
-		'combo', 'bad', 'steady', 'gauge', 'own', 'secret', 'with', 'holds', 'ghost', 'revive'];
+		'combo', 'bad', 'steady', 'gauge', 'own', 'secret', 'with', 'holds', 'ghost', 'revive', 'raymond'];
 
 	/** Si una mision lleva id (dos del mismo tipo en un nodo). */
 	public static inline function hasId(star:OverworldMission):Bool
@@ -765,6 +766,24 @@ class OverworldData
 	{
 		if (node == null || node.type != 'level' || node.danmaku == null || node.danmaku.length < 1 || node.missions == null) return null;
 		return Lambda.find(node.missions, m -> m.type == 'danmaku');
+	}
+
+	/** La mision «Survive Raymond» del nodo (Broken Reality), o null. Mientras falte, superar la cancion no abre su camino. */
+	public static function raymondStar(node:OverworldNodeFile):OverworldMission
+	{
+		if (node == null || node.type != 'level' || node.missions == null) return null;
+		return Lambda.find(node.missions, m -> m.type == 'raymond');
+	}
+
+	/** Sobrevivir a Raymond: apunta la estrella y devuelve su nombre si es nueva. */
+	public static function takeRaymondStar(world:String, node:OverworldNodeFile):String
+	{
+		var star:OverworldMission = raymondStar(node);
+		if (star == null || hasStar(world, node, star)) return null;
+		setCompleted(world, starKey(node, star), true, false);
+		if (allStars(world, node)) setCompleted(world, node.id + SECRET, true, false);
+		FlxG.save.flush();
+		return starName(star);
 	}
 
 	/**
@@ -832,7 +851,8 @@ class OverworldData
 		'with' => 'llevando',
 		'holds' => 'largas',
 		'ghost' => 'aire',
-		'revive' => 'salvado'
+		'revive' => 'salvado',
+		'raymond' => 'raymond'
 	];
 
 	/** Las estrellas de un nodo en una linea, para el editor: "remix vanilla-milk, precision 80, fallos 30, objeto sunky_cereal". */
@@ -846,7 +866,7 @@ class OverworldData
 					case 'remix': ' ' + (node.remix != null ? node.remix : '');
 					case 'key' | 'with': ' ' + (star.key != null ? star.key : '');
 					case 'dodge' | 'space': dodgeLimit(star) > 0 ? ' ' + dodgeLimit(star) : '';
-					case 'fc' | 'nogear' | 'nohit' | 'danmaku' | 'secret' | 'revive': '';
+					case 'fc' | 'nogear' | 'nohit' | 'danmaku' | 'secret' | 'revive' | 'raymond': '';
 					default: ' ' + star.value;
 				});
 		if (node.item != null && node.item.length > 0) parts.push('objeto ' + node.item);
@@ -887,7 +907,7 @@ class OverworldData
 			else if (word == 'nota' && value.length > 0) node.note = states.CodesState.normalize(value);
 			else if ((type == 'dodge' || type == 'space') && !Lambda.exists(missions, same) && (value.length < 1 || !Math.isNaN(Std.parseFloat(value))))
 				missions.push(make(value.length < 1 ? {type: type} : {type: type, value: Std.parseFloat(value)}));
-			else if ((type == 'fc' || type == 'nogear' || type == 'nohit' || type == 'danmaku' || type == 'secret' || type == 'revive') && !Lambda.exists(missions, same) && value.length < 1)
+			else if ((type == 'fc' || type == 'nogear' || type == 'nohit' || type == 'danmaku' || type == 'secret' || type == 'revive' || type == 'raymond') && !Lambda.exists(missions, same) && value.length < 1)
 				missions.push(make({type: type}));
 			else if (type == null || value.length < 1 || Lambda.exists(missions, same)) wrong.push(part);
 			else if (type == 'remix')
@@ -1030,6 +1050,7 @@ class OverworldData
 				case 'holds': stats != null && stats.holds <= star.value;
 				case 'ghost': stats != null && stats.ghost <= star.value;
 				case 'revive': stats != null && stats.revived;
+				case 'raymond': false; // se da al sobrevivir (`takeRaymondStar`)
 				case 'danmaku': false; // se gana en el minijuego (`takeDanmakuStar`, desde el mapa), no con la cancion
 				default: false;
 			};

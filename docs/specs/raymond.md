@@ -1,11 +1,11 @@
-# Raymond: la primera sesión y las visitas
+# Raymond: la primera sesión, las visitas y el final
 
-> Estado: primera sesión programada, pendiente de la prueba del usuario · Última revisión: 24/12/2026
-> El resto de su historia (el código en Hellbent, los danmakus, los cuatro finales y TASK KILLER) está definido en `docs/PLAN_RAYMOND.md` y **no se programa hasta que él lo diga**.
+> Estado: programado entero, pendiente de la prueba del usuario · Última revisión: 24/12/2026
+> Las láminas de los cuatro finales, sus frases y los créditos son **provisionales** (míos): los define él. El TASK KILLER está en `docs/specs/task-killer.md`; sus dos batallas, en `docs/specs/danmaku.md`; el reparto, en `docs/PLAN_RAYMOND.md`.
 
 La Reimu negra vive en esta copia del juego. En una partida sin empezar sale ella en vez de la intro: pregunta el nombre, pide una key card falsa, apuesta una canción (TR-BK, que se puede
 ganar) y, al ganarla, un todo o nada con otra (Killbind, que no); después da un susto y le cambia el nombre y el icono al juego. Luego sale la intro de siempre y, de vez en cuando, una visita suya. Desde
-entonces, al superar el castillo final de cada mundo hay una charla con ella, que deja un txt en Documentos. Todo lo que dice va en inglés.
+entonces, al superar el castillo final de cada mundo hay una charla con ella, que deja un txt en Documentos. Al final, Hellbent da el código que la apaga y Broken Reality y Unbeatable acaban en ella, con cuatro finales. Todo lo que dice va en inglés.
 
 ## Archivos
 
@@ -13,7 +13,13 @@ entonces, al superar el castillo final de cada mundo hay una charla con ella, qu
 |---|---|
 | `source/backend/Raymond.hx` | Lo que no se ve: por dónde va la partida, el nombre del PC, la tarjeta falsa, la key card, el código, sus archivos, la tienda, el título y el icono |
 | `source/backend/RaymondCastles.hx` | Las charlas de los castillos finales, sus txt y lo que presume de saber del PC |
-| `source/states/RaymondState.hx` | Todas las escenas menos las dos canciones |
+| `source/states/RaymondState.hx` | Las escenas de la primera sesión, las visitas y las charlas, menos las dos canciones |
+| `source/backend/RaymondFinale.hx` | El final: cuándo empieza cada parte, qué hace falta y por dónde va (`raymondFinale`) |
+| `source/states/RaymondFinaleState.hx` | Las escenas del final (hereda el escenario, el cuadro y la voz de `RaymondState`) |
+| `source/states/RaymondCreditsState.hx` | Los créditos; las líneas, en `assets/shared/data/raymond/credits.json` (`tools/build_raymond_credits.py`) |
+| `source/states/stages/objects/RaymondDrain.hx` | You Are sin bastante star power: vacía la vida desde 4:00 |
+| `source/substates/ShutdownNoteSubState.hx` | La nota de Hellbent abierta, con su `COPY` |
+| `assets/shared/images/raymond/ending1..3.png`, `good.png` | Las láminas provisionales de los finales (`tools/build_raymond_endings.py`) |
 | `source/objects/RaymondDialogue.hx` | El cuadro de diálogo: letra a letra, con su pitido y tres tonos (normal, `laugh`, `creepy`). También sin cuadro, sobre negro |
 | `assets/shared/data/raymond/script.json` | Todo lo que dice. Cada frase: `[cara, texto, tono, acción]` (los dos últimos, opcionales) |
 | `art/raymond/shop.html`, `art/raymond/fumos/` | La página de la tienda (se edita aquí) y los fumos de Reimu que dio el usuario; `angry` es `classic` con cejas |
@@ -119,13 +125,47 @@ Que el star power sirve contra ella solo se insinúa: le molesta en varias charl
 
 El logro oculto **Shady Download** (`raymond_met`) se da al llegar al menú principal con la primera sesión acabada.
 
+## El final (24/12/2026)
+
+```
+Hellbent (W13) con todas sus estrellas -> key item «Shutdown Note», con el código de 32 letras y números
+Broken Reality (castillo de Bowser, W13), ganada desde el mapa -> batalla `raymond1`: no se dispara, se aguanta
+  menos de 200 de star power -> imposible -> BAD ENDING 1 -> créditos
+  200 o más -> al sobrevivir, estrella «Survive Raymond», que es la que abre el Lost World
+Unbeatable (W14), ganada desde el mapa -> el código
+  sin la nota -> se ríe y se va
+  con el código, la barra llega al 99 %
+    falta alguno de los cuatro key items -> BAD ENDING 2 -> créditos
+    están los cuatro -> batalla `raymond2`, con disparo y bombas -> You Are
+      menos de 350 de star power -> desde 4:00 la vida se vacía sola -> BAD ENDING 2 -> créditos
+      350 o más -> se puede ganar, con intentos infinitos -> última conversación, solo texto
+        sin TASK KILLER -> BAD ENDING 3 -> créditos
+        con TASK KILLER -> END TASK -> GOOD ENDING -> Daisuki -> créditos
+```
+
+- **Los cuatro key items** (`Items.SECRET_KEYS`): Heart Locket, Garfield's Plush, Yin-Yang Orb y Love Letter.
+- **Por dónde va** se guarda en `raymondFinale` (`survive`, `code`, `battle`, `song`, `talk`, `good`, `daisuki`). Si se cierra el juego en medio, sigue por ahí al abrirlo. Si se sale a propósito, con la pausa, de una batalla o de You Are
+  (también desde su game over), no salta sola al abrirlo (`raymondParked`): el menú previo de ese nodo tiene una opción **RAYMOND** al lado de NORMAL y REMIX para volver a ella sin repetir la canción.
+- **Un final malo no quita nada**: se vuelve al mapa y, para reintentarlo, hay que ganar otra vez esa canción. Ella se burla de que vuelvas (`survive_again`, `code_again`). Cuántas veces se ha visto cada uno: `raymondBad1` a `raymondBad3`.
+- **La estrella «Survive Raymond»** (misión `raymond`) no la da la canción: la da `RaymondFinale.survive()`. Con ella en un nodo, `unlocks` espera a esa estrella (`OverworldData.opensNormal`). Una vez conseguida, la batalla no vuelve a salir.
+- **El código**: se escribe, se pega con Ctrl+V o con `PASTE`. Si en el portapapeles no hay 32 letras y números, `PASTE` pone el de la nota: así con mando no hay que teclear nada. Los botones, con las flechas (escribiendo, WASD son letras).
+- **You Are y Daisuki** salen cerradas en Freeplay («? ? ?») en todas las partidas: You Are se abre al jugarla contra Raymond y Daisuki, con el final bueno. Daisuki con ella no se puede perder.
+- **Después del final bueno** (`raymondGood`) Raymond no vuelve: ni visitas, ni charlas de castillo, ni batallas. El título y el icono se quedan como están.
+- **Logros ocultos**: `raymond_bad1`, `raymond_bad2`, `raymond_bad3` y `raymond_good`. Durante You Are y Daisuki con ella no salta ningún otro, y la puntuación sí se guarda.
+- **Una partida de antes de que existiera Raymond** (fase 0) también tiene final: se presenta con `stranger` antes de la primera batalla.
+
+Las frases, en `script.json`: `stranger`, `survive*`, `survived`, `code*`, `battle_again`, `song`, `drain`, `game_over_youare`, `talk*`, `ending1` a `ending3`, `good` y las `*_card` (título, nombre y pista de cada lámina).
+
 ## Pruebas (solo debug)
 
-`-raymond <escena>` abre esa escena: `start`, `closed`, `name`, `pc`, `shop`, `menu`, `card`, `laugh`, `bet`, `choice`, `leave` (con `-raymond-phase 5`, a Killbind), `won`, `scroll`, `castle` (con `-raymond-world world<n>`), `map` (lo mismo, como si se acabara de ganar ese castillo: charla y mapa), `end` (Killbind desde el segundo 94; con `-raymond-phase 4`, el final de TR-BK), `lost`, `scare`, `after` o `visit`. Se le puede añadir:
+`-raymond <escena>` abre esa escena: `start`, `closed`, `name`, `pc`, `shop`, `menu`, `card`, `laugh`, `bet`, `choice`, `leave` (con `-raymond-phase 5`, a Killbind), `won`, `scroll`, `castle` (con `-raymond-world world<n>`), `map` (lo mismo, como si se acabara de ganar ese castillo: charla y mapa), `end` (Killbind desde el segundo 94; con `-raymond-phase 4`, el final de TR-BK), `lost`, `scare`, `after` o `visit`. Las del final: `survive`, `survived`, `code`, `battle`, `song`, `talk`, `ending1`, `ending2`, `ending3`, `good` y `daisuki`; lo que cambian se elige con `-power <n>` (star power de más) y `-keys <id,id>` (`shutdown_note`, los cuatro del secreto, `task_killer`). Se le puede añadir:
 
 - `-raymond-pc <nombre>`: el nombre del ordenador que ve ella. **Usarlo siempre en las capturas**, para que no salga el de verdad.
-- `-raymond-type <texto>`: lo escribe solo en el primer cuadro que salga; `KEY` es la key card buena.
+- `-raymond-type <texto>`: lo escribe solo en el primer cuadro que salga; `KEY` es la key card buena (en la escena `code`, el código bueno, y pulsa SHUT DOWN).
 - `-raymond-phase <n>`: empieza con esa fase.
+- `-raymond-at <segundo>`: You Are y Daisuki empiezan ahí (escenas `song` y `daisuki`).
+- `-dm-bot`, `-dm-god` y `-dm-attack <n>` valen también en `survive` y `battle`, que abren sus danmakus.
+- Con `-overworld world13`: `-raymond-step survive` (o `code`) deja su batalla a medias, para el menú previo, y `-raymond-survived` llega al mapa justo después de sobrevivirla.
 - `-raymond-bot`: sus dos canciones, en botplay (solo en debug); sirve para ver el diálogo de full combo.
 - `-press "accept@3,…"`: pulsaciones, como en los menús.
 

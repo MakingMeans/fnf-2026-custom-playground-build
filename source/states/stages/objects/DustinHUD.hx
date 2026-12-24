@@ -649,7 +649,7 @@ class DustinHUD
 	/** showTitleCard del mod: la barra de vida se desvanece mientras esta el rotulo. */
 	public function showTitleCard()
 	{
-		if (titleCard == null) return;
+		if (titleCard == null || PlayState.instance.replaying) return; // empezando a mitad, el rotulo ya paso
 		if (!titleFadesHealth)
 		{
 			titleCard.start(null);

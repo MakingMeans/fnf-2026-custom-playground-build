@@ -106,7 +106,7 @@ class TitleState extends MusicBeatState
 		{
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
-			MusicBeatState.switchState(new RaymondState(backend.Raymond.firstScene()));
+			MusicBeatState.switchState(backend.RaymondFinale.scene0(backend.Raymond.firstScene()));
 			return;
 		}
 

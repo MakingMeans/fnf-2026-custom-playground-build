@@ -108,6 +108,7 @@ class FleetwayStage extends SonicStage
 	{
 		super.create();
 		hudFrame = 'chaos/hud/hud_chaos';
+		replaySteps = true;
 		hudFrameOffset.set(-190, -75);
 		GameOverSubstate.custom = new ChaosGameOver();
 		canTransform = false;

@@ -206,12 +206,12 @@ class VanillaMilkStage extends SunkyStage
 
 			#if hxvlc
 			case 'ahh':
-				if (ahh != null) ahh.play();
+				if (ahh != null && !play.replaying) ahh.play(); // empezando a mitad, los videos cortos de antes ya han pasado
 
 			case 'bestday':
 				dispose(ahh);
 				ahh = null;
-				if (bestday != null) bestday.play();
+				if (bestday != null && !play.replaying) bestday.play();
 
 			case 'fadeday':
 				if (bestday != null) tweenTo('fadeday', bestday, {alpha: 0}, crochet / 500);
@@ -289,6 +289,7 @@ class VanillaMilkStage extends SunkyStage
 
 			#if hxvlc
 			case 'arin':
+				if (play.replaying) return;
 				arin.play();
 				arin.alpha = 0;
 				tweenTo('arin', arin, {alpha: 0.35}, 3);

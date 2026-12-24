@@ -12,6 +12,9 @@ import objects.Character;
  *  - El dano pasa por `healthLoss`: la Skull lo dobla y la tirita lo baja.
  *  - Cat Ears: los dos avisos salen medio segundo antes.
  * En botplay se esquivan solos (con -nododge, ninguno).
+ *
+ * 24/12/2026: con `returns`, ESPACIO no esquiva sino que **devuelve** lo que llega (las bombas de Whitty, W1X y W14): vuelve por donde vino y, al llegar,
+ * `onReturn`. `onSave`: al librarse de uno.
  */
 @:access(states.PlayState)
 class SpaceAttacks
@@ -28,12 +31,19 @@ class SpaceAttacks
 	/** Lo que gira el dibujo por segundo, en grados, y cuanto se arquea su camino, en pixeles. */
 	public var spin:Float = 0;
 	public var arc:Float = 0;
-	/** De donde sale y a donde llega (el centro del dibujo, en el mundo). */
+	/** De donde sale y a donde llega (el centro del dibujo, en el mundo); sin decirlo, del rival a BF. */
 	public var from:Void->Array<Float>;
 	public var to:Void->Array<Float>;
 	/** Al salir y al dar: sonidos y animaciones del escenario. */
 	public var onThrow:Void->Void;
 	public var onHit:Void->Void;
+	public var onSave:Void->Void;
+	/** El primer aviso. */
+	public var onWarn:Void->Void;
+	public var returns:Bool = false;
+	public var onReturn:Void->Void;
+	/** Lo que tarda en volver, en ms, y lo que dice la ayuda. */
+	static inline final BACK_TIME:Float = 300;
 
 	var play:PlayState;
 	var image:String;
@@ -52,12 +62,13 @@ class SpaceAttacks
 	static var noDodge:Bool = Sys.args().contains('-nododge');
 
 	/** `times`: los golpes, en ms de cancion. `lead`: cuantos ms antes sale (y suena el segundo aviso); el primero, al doble. */
-	public function new(play:PlayState, image:String, times:Array<Float>, lead:Float, teach:Int = 2)
+	public function new(play:PlayState, image:String, times:Array<Float>, lead:Float, teach:Int = 2, verb:String = 'TO DODGE!')
 	{
 		this.play = play;
 		this.image = image;
 		play.attackHits = 0; // esta cancion tiene ataques
 		for (i => time in times)
+			if (PlayState.startOnTime <= 0 || time > PlayState.startOnTime + 400) // empezando a mitad, los de antes no salen
 			shots.push({time: time, lead: lead, teach: i < teach, stage: 0, spr: null, x: 0, y: 0});
 		for (sound in ['qt/alert', 'qt/dodge01', 'qt/sawbladeHit']) Paths.sound(sound);
 		Paths.image(image);
@@ -70,7 +81,7 @@ class SpaceAttacks
 		alert.visible = false;
 		play.add(alert);
 
-		help = new FlxText(0, 0, 0, 'PRESS [${InputFormatter.actionName("dodge").toUpperCase()}] TO DODGE!', 34);
+		help = new FlxText(0, 0, 0, 'PRESS [${InputFormatter.actionName("dodge").toUpperCase()}] $verb', 34);
 		help.setFormat(Paths.font('vcr.ttf'), 34, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		help.borderSize = 3;
 		help.cameras = [play.camOther];
@@ -87,6 +98,11 @@ class SpaceAttacks
 			dodge();
 		for (shot in shots)
 		{
+			if (shot.stage == 5)
+			{
+				flyBack(shot, pos, elapsed);
+				continue;
+			}
 			if (shot.stage > 3) continue;
 			if (pos > shot.time + 1500 || play.isDead || play.endingSong) // saltados (empezar a mitad de cancion)
 			{
@@ -97,6 +113,7 @@ class SpaceAttacks
 			{
 				shot.stage = 1;
 				warn(shot);
+				if (onWarn != null) onWarn();
 			}
 			if (shot.stage == 1 && pos >= shot.time - shot.lead)
 			{
@@ -145,7 +162,7 @@ class SpaceAttacks
 
 	function launch(shot:SpaceShot)
 	{
-		var start:Array<Float> = from();
+		var start:Array<Float> = from != null ? from() : middle(play.dad);
 		shot.x = start[0];
 		shot.y = start[1];
 		shot.spr = new FlxSprite().loadGraphic(Paths.image(image));
@@ -159,12 +176,15 @@ class SpaceAttacks
 	function fly(shot:SpaceShot, pos:Float, elapsed:Float)
 	{
 		var k:Float = (pos - (shot.time - shot.lead)) / shot.lead;
-		var end:Array<Float> = to();
+		var end:Array<Float> = to != null ? to() : middle(play.boyfriend);
 		var spr:FlxSprite = shot.spr;
 		spr.setPosition(shot.x + (end[0] - shot.x) * k - spr.width / 2, shot.y + (end[1] - shot.y) * k - Math.sin(Math.min(k, 1.6) * Math.PI) * arc - spr.height / 2);
 		spr.angle += spin * elapsed;
 		if (k > 1.9) finish(shot);
 	}
+
+	static function middle(char:Character):Array<Float>
+		return [char.x + char.width / 2, char.y + char.height / 2];
 
 	function finish(shot:SpaceShot)
 	{
@@ -180,7 +200,34 @@ class SpaceAttacks
 		if (play.cpuControlled && !noDodge) dodge();
 		else saved();
 		// se pregunta otra vez al llegar: quien esquivo un poco pronto puede haber caido ya
-		new FlxTimer().start(HIT_DELAY / play.playbackRate, function(_) if (!play.isDead && !play.endingSong && !saved()) hit(shot));
+		new FlxTimer().start(HIT_DELAY / play.playbackRate, function(_)
+		{
+			if (play.isDead || play.endingSong) return;
+			if (!saved())
+			{
+				hit(shot);
+				return;
+			}
+			if (onSave != null) onSave();
+			if (!returns || shot.spr == null) return;
+			shot.stage = 5;
+			shot.time = Conductor.songPosition;
+			shot.x = shot.spr.x + shot.spr.width / 2;
+			shot.y = shot.spr.y + shot.spr.height / 2;
+		});
+	}
+
+	/** Vuelve a quien la tiro. */
+	function flyBack(shot:SpaceShot, pos:Float, elapsed:Float)
+	{
+		var k:Float = Math.min(1, (pos - shot.time) / BACK_TIME);
+		var end:Array<Float> = from != null ? from() : middle(play.dad);
+		var spr:FlxSprite = shot.spr;
+		spr.setPosition(shot.x + (end[0] - shot.x) * k - spr.width / 2, shot.y + (end[1] - shot.y) * k - Math.sin(k * Math.PI) * arc * 0.5 - spr.height / 2);
+		spr.angle -= (spin + 360) * elapsed;
+		if (k < 1 && !play.isDead) return;
+		finish(shot);
+		if (onReturn != null) onReturn();
 	}
 
 	/** Si no le da: esta esquivando, o lo esquivan solos el bloque, la carta cafe o el Task Manager. */
@@ -232,7 +279,7 @@ typedef SpaceShot =
 	var time:Float;
 	var lead:Float;
 	var teach:Bool;
-	var stage:Int; // 0 espera, 1 primer aviso, 2 volando, 3 ha llegado, 4 acabado
+	var stage:Int; // 0 espera, 1 primer aviso, 2 volando, 3 ha llegado, 4 acabado, 5 de vuelta a quien la tiro
 	var spr:FlxSprite;
 	var x:Float;
 	var y:Float;

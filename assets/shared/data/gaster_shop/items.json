@@ -1,6 +1,13 @@
 {
 	"items": [
 		{
+			"id": "glitched_item",
+			"name": "G#1TCH3D 1T#M",
+			"price": 6767,
+			"text": "D0N'T L3T H3R S3E Y0U BUY 1T.",
+			"shop": "gaster_w5"
+		},
+		{
 			"id": "one_up",
 			"name": "1-UP",
 			"price": 450,
@@ -288,6 +295,10 @@
 		"nothing": {
 			"text": "YOU CARRY NOTHING\nTHAT INTERESTS ME.",
 			"face": "focus"
+		},
+		"bought_glitched": {
+			"text": "I DID NOT SELL YOU\nANYTHING. NOTHING.\nDO NOT TELL HER.",
+			"face": "scary"
 		},
 		"sold": {
 			"text": "HOW CURIOUS.\nIT IS MINE NOW.",

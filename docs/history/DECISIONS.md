@@ -18,6 +18,7 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | La música de todos los mundos se vuelve a elegir, y solo de la banda sonora oficial de TH06 a TH16 | 13/12/2026 |
 | Elegidas las 19 (tabla en `docs/OVERWORLD.md`, "Música de Touhou") | 14/12/2026 |
 | Controles: RESET vacío por defecto, pero la opción sigue | 18/12/2026 |
+| Dejar pasar una nota larga entera no cuenta como fallo en ninguna canción, como en el engine; se quita de las seis donde contaba (sin programar) | 24/12/2026 |
 | Primero se toman sus decisiones (maquetas y preguntas) y lo que puedo hacer solo, después, cuando se ha ido y con su visto bueno | 18/12/2026 |
 
 ## Mapa
@@ -407,3 +408,6 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | **En cada mundo, al superar el castillo final, charla con Raymond y un txt** que presume más del PC (24/12/2026, él lo pidió). Mío: qué castillo cuenta (el del danmaku, W1 a W14), los textos, un dato distinto por mundo y que sean **solo cantidades**, nunca nombres ni contenido de sus archivos | 24/12/2026 |
 | Poems n' Thorns lleva drenaje de vida y los tutoriales insinúan que el star power sirve contra Raymond (24/12/2026, él lo pidió). Mío: cuánto quita (un 1,4 % por nota, sin bajar del 10 %) y que solo lo vea quien ya la conoce | 24/12/2026 |
 | Evil B01-K1LL3R tiene sección propia en Freeplay y sale de Extras; el game over por defecto lleva la música de Mario's Madness sin las voces; y los pitidos de Raymond siguen sonando mientras se ríe (24/12/2026, suyas). Mío: TR-BK y Killbind también están en esa sección, cerradas hasta jugarlas con Raymond (abiertas en las partidas ya empezadas, donde ella no sale) | 24/12/2026 |
+| **Se programa todo lo que faltaba** (24/12/2026, él lo pidió antes de dormir): las mecánicas y misiones de W1X y W10 a W3X y lo que ya se conoce de Raymond (nota, código, danmakus, finales y TASK KILLER), con control completo. Lo que elegí yo, en `PLAN_W4_EN_ADELANTE.md` (sección 14) y `PLAN_RAYMOND.md` (sección 6) | 24/12/2026 |
+| La lista de **key items** se ve como la de objetos normales, sin poder usarlos ni tirarlos (él lo pidió) | 24/12/2026 |
+| Con Raymond en la primera sesión no salta ningún logro y **sí** se guardan los puntos y el récord (él lo confirmó) | 24/12/2026 |

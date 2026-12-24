@@ -248,8 +248,115 @@ Igual: elegidas con el usuario, canción por canción.
 | `w9-7` | Power Hour | No pasar de media oscuridad; sin cartas ni objetos | — |
 | `castillo-final` | Terminated | El danmaku (`castle9`); menos de 25 fallos; más del 94 % | — |
 
-Los demás mundos (W1X y de W10 a W3X) llevan desde ese día **su canción, su remix y el color del nodo**, y nada más: superarla es su estrella. Las misiones, los premios, los
-bloques y las mecánicas de esas tablas del plan se programan mundo a mundo, después de verlas con él.
+**W1X y W10 a W3X** (24/12/2026): misiones y premios, también en el juego; entre comillas, el texto propio de la misión. Las mecánicas, en `songs.md`.
+
+**W10**
+
+| Nodo | Canción | Estrellas, además de superarla | Premio |
+|---|---|---|---|
+| `w10-1` | Golden Land | Menos de 10 fallos; ganar con `gold_coin` | — |
+| `w10-2` | Perseverance | «Dodge the blaster»; más del 90 % | — |
+| `castillo` | Miles de Likes | Menos de 27 fallos; sin cartas ni objetos | Real Like |
+| `w10-3` | Hito Mania | «Never let the battery go under 30%»; combo de 240 | — |
+| `w10-4` | Abandoned | «Keep the water below 80% of the screen»; menos de 17 fallos | abre `palacio` |
+| `w10-5` | Dictator | Menos de 17 fallos; combo de 270 | — |
+| `castillo-final` | SteamUnlocked | El danmaku (`castle10`); «Take 3 hits or fewer in the battle»; menos de 20 fallos | — |
+
+**W11**
+
+| Nodo | Canción | Estrellas, además de superarla | Premio |
+|---|---|---|---|
+| `w11-1` | Parasite | Acabar con más del 60 % de vida; menos de 10 fallos | — |
+| `w11-2` | Baumkuchen End Credits | Menos de 25 fallos; combo de 250 | — |
+| `w11-3` | Kinemorto | Más del 82 %; menos de 25 fallos | Papyrus Spaghetti |
+| `castillo` | It's Complicated (Sayori Mix) | Más del 92 %; menos de 8 fallos | — |
+| `w11-4` | Perfect Math | «Don't touch a single ice note»; 9 malas o menos | Cirno 9 |
+| `w11-5` | Young Girl A | «Don't touch a single crossed-out note»; combo de 300 | — |
+| `castillo-final` | Bonetravaganza | El danmaku (`castle11`); menos de 45 fallos; más del 85 % | — |
+
+**W12**
+
+| Nodo | Canción | Estrellas, además de superarla | Premio |
+|---|---|---|---|
+| `w12-1` | Override (remix: Override Sekai) | El remix; «Don't touch a single error note»; más del 93 % | — |
+| `w12-2` | Monitoring (remix: Monitoring Best Friend Remix) | El remix; «Never let the eyes catch you»; más del 91 % | — |
+| `w12-3` | Ultra Field | «Don't break a single Blue or Orange note»; menos de 17 fallos | — |
+| `castillo` | Trick or Trouble | El danmaku (`castle12`); «Stop at every traffic light»; «Touch 3 trap notes or fewer» | — |
+| `w12-4` | Lunadial | «Don't miss a single knife»; más del 88 % | Moon Dial |
+| `w12-5` | Godspeed | Acabar con más del 50 % de vida; menos de 10 fallos | abre `estrella-w1x` |
+
+**W13**
+
+| Nodo | Canción | Estrellas, además de superarla | Premio |
+|---|---|---|---|
+| `w13-1` | YARARARA | No bajar nunca del 30 % de vida; más del 93 % | — |
+| `w13-2` | Lore | «Always wind the suit up in time»; combo de 400 | Wind Up Key |
+| `w13-3` | Medicine | «Don't take a single bad pill»; más del 93 % | — |
+| `w13-4` | Laughing Fit | Más del 91 % | — |
+| `w13-5` | Thermal Shock | «Never let it get over 70% hot»; «Take 2 hits or fewer to the heart» | Ice Flower |
+| `castillo` | Suffering Siblings (remix: Suffering Siblings V3) | El remix; menos de 40 fallos | — |
+| `w13-6` | Blackened | «Object to every single lie»; «Take 2 hits or fewer to the heart» | — |
+| `w13-7` | Shotgun Shell | «Dodge every shotgun blast»; combo completo | — |
+| `castillo-final` | Let There Be Light | El danmaku (`castle13`); «dodge»; «dodge» | nota PIPIPI CRIES |
+| `castillo-isla` | Hellbent | Acabar con más del 50 % de vida; menos de 17 fallos | Shutdown Note (key item) |
+| `castillo-bowser` | Broken Reality | «Miss 2 attacks or fewer»; menos de 33 fallos; sobrevivir a Raymond (`raymond.md`) | — |
+
+**W14**
+
+| Nodo | Canción | Estrellas, además de superarla | Premio |
+|---|---|---|---|
+| `w14-1` | Akage Reimagined | Menos de 28 fallos; sin cartas ni objetos | — |
+| `w14-2` | No Hero Remix | «Don't touch a single Glitch note»; menos de 25 fallos | — |
+| `w14-3` | Toxic Gossip Train | «Never go over 15 rumors»; combo de 250 | — |
+| `w14-4` | You Can't Run | «Touch 3 Phantom Notes or fewer»; menos de 30 fallos | — |
+| `w14-5` | Markov | «Don't touch a single Markov note»; menos de 40 fallos | — |
+| `castillo` | Termination | «Take 1 saw or fewer»; menos de 80 fallos | Return By Death |
+| `w14-6` | Ballistic | «Send every bomb back»; más del 82 % | — |
+| `w14-7` | Mesmerizer | «Get the whole Quiz Time right»; combo de 250 | Lemon |
+| `w14-8` | Epiphany (Lyrics) (remix: Epiphany) | El remix; menos de 45 fallos | — |
+| `w14-9` | Demise | «Dodge every stomp»; más del 82 % | — |
+| `castillo-14` | Triple Trouble | El danmaku (`castle14`); «Touch 10 Phantom Notes or fewer»; menos de 110 fallos | — |
+| `castillo-final` | Unbeatable | Menos de 120 fallos; sin cartas ni objetos | — |
+
+**W1X**
+
+| Nodo | Canción | Estrellas, además de superarla | Premio |
+|---|---|---|---|
+| `x1-1` | Su Vecindad | Acabar con más del 75 % de vida; menos de 13 fallos | Ham Sandwich |
+| `x1-2` | Overhead (remix: Overhead Erect) | El remix; «Send every bomb back»; menos de 5 fallos | — |
+| `x1-3` | Retry Now | Combo completo | — |
+| `x1-4` | The Uprising | No bajar nunca del 50 % de vida; «Never get hit in the heart» | Heart Locket (key item) |
+
+**W2X**
+
+| Nodo | Canción | Estrellas, además de superarla | Premio |
+|---|---|---|---|
+| `x2-1` | Ego Renegade Boy | «Never let the ego drop below half»; más del 92 % | — |
+| `x2-2` | Flowering Night | «Don't miss a single knife»; menos de 60 fallos | — |
+| `x2-3` | Crossed Out (remix: Crossed Out Nightmare) | El remix; «Take 5 boss hits or fewer» | Pet Rock |
+| `x2-4` | Scarlet | «Don't touch a single Flandre note»; menos de 25 fallos | nota CHOMASTERED |
+| `x2-5` | Too Slow | «Don't miss a single Static Note»; menos de 20 fallos | — |
+| `x2-6` | Ievan Polkka (remix: Ievan Polkka BF Mix) | El remix; «Spin the leek every single time»; menos de 25 fallos | Leek |
+| `castillo` | Cataclysm | Más del 85 %; no bajar nunca del 20 % de vida; «Take 3 hits or fewer to the heart» | Garfield's Plush (key item) |
+
+**Lost World**
+
+| Nodo | Canción | Estrellas, además de superarla | Premio |
+|---|---|---|---|
+| `wl-1` | Ghost Train | Menos de 40 fallos; sin cartas ni objetos | — |
+| `wl-2` | OEEA | Más del 75 % | Catnip |
+| `wl-3` | Night of Nights (remix: Night of Nights (Classic)) | El remix; «Touch 3 Flandre notes or fewer» | — |
+| `wl-4` | Rabbit Hole (remix: Rabbit Hole Metal) | El remix; «Touch 3 broken hearts or fewer»; menos de 60 fallos | — |
+| `castillo` | Hakurei II | «Finish with 4 life stars or more»; «Win without using a bomb» | Yin-Yang Orb (key item) |
+
+**W3X**
+
+| Nodo | Canción | Estrellas, además de superarla | Premio |
+|---|---|---|---|
+| `x3-1` | So Sorry | «Finish with 8 HP or more»; «Don't touch a single broken heart» | — |
+| `x3-2` | Mew 4 Mew (remix: Mew 4 Mew (Meaner Mix)) | El remix; menos de 25 fallos | Cat Ears |
+| `castillo` | World of Chaos | Combo completo; «Don't touch a single Markov note» | Love Letter (key item) |
+| `x3-3` | Future Sound | «Don't miss a single clap»; combo de 300 | — |
 
 ## Quién genera cada uno
 

@@ -62,7 +62,7 @@ class MusicBeatState extends FlxState
 
 		if (oldStep != curStep)
 		{
-			if(curStep > 0)
+			if(curStep > 0 && !waitingSong())
 				stepHit();
 
 			if(PlayState.SONG != null)
@@ -82,6 +82,9 @@ class MusicBeatState extends FlxState
 
 		super.update(elapsed);
 	}
+
+	/** La cancion va a empezar a mitad y todavia no suena: los pasos de antes los da PlayState.replaySteps, no de golpe aqui. */
+	function waitingSong():Bool return false;
 
 	private function updateSection():Void
 	{

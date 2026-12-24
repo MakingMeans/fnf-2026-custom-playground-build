@@ -60,7 +60,21 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "override-sekai"
+			"remix": "override-sekai",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single error note"
+				},
+				{
+					"type": "accuracy",
+					"value": 93
+				}
+			]
 		},
 		{
 			"id": "w12-2",
@@ -87,7 +101,21 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "monitoring-best-friend-remix"
+			"remix": "monitoring-best-friend-remix",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Never let the eyes catch you"
+				},
+				{
+					"type": "accuracy",
+					"value": 91
+				}
+			]
 		},
 		{
 			"id": "tuberia",
@@ -137,7 +165,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't break a single Blue or Orange note"
+				},
+				{
+					"type": "misses",
+					"value": 17
+				}
+			]
 		},
 		{
 			"id": "castillo",
@@ -169,6 +208,16 @@
 			"missions": [
 				{
 					"type": "danmaku"
+				},
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Stop at every traffic light"
+				},
+				{
+					"type": "bad",
+					"value": 3,
+					"text": "Touch 3 trap notes or fewer"
 				}
 			]
 		},
@@ -196,7 +245,19 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Don't miss a single knife"
+				},
+				{
+					"type": "accuracy",
+					"value": 88
+				}
+			],
+			"item": "moon_dial"
 		},
 		{
 			"id": "w12-5",
@@ -214,16 +275,27 @@
 			"world": "",
 			"unlocked": false,
 			"unlocks": [
-				"estrella-w2x",
-				"estrella-w1x"
+				"estrella-w2x"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"estrella-w1x"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "health",
+					"value": 50
+				},
+				{
+					"type": "misses",
+					"value": 10
+				}
+			]
 		},
 		{
 			"id": "estrella-w2x",

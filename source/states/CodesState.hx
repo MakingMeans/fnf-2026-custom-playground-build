@@ -360,6 +360,11 @@ class CodesState extends MusicBeatState
 		tv.animation.play('off');
 		tv.antialiasing = aa;
 		add(tv);
+		tvWord = new FlxText(0, 0, 400, '', 48);
+		tvWord.setFormat(Paths.font('gorefield-pixelart.ttf'), 48, 0xFF9CFFB0, CENTER);
+		add(tvWord);
+		updateTvWord();
+		#if debug backend.TaskKiller.debugRoute(); updateTvWord(); #end
 
 		codesText = new FlxText(0, 0, 0, PLACEHOLDER, 24);
 		codesText.setFormat(Paths.font('gorefield-pixelart.ttf'), 24, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -491,6 +496,7 @@ class CodesState extends MusicBeatState
 		}
 
 		updatePanel(elapsed);
+		flickerTvWord();
 		updatePaperTexts();
 		updatePrompt(elapsed);
 
@@ -838,8 +844,40 @@ class CodesState extends MusicBeatState
 	{
 		enterButton.animation.play('press', true);
 		var typed:String = codesText.alpha == 1 ? normalize(codesText.text) : '';
-		if (typed.length > 0 && codes.exists(typed)) selectCode(codes.get(typed));
+		// los dos codigos del TASK KILLER (backend/TaskKiller) no estan en codes.json: salen de la partida
+		var task:String = dryRun || typed.length < 1 ? null : backend.TaskKiller.submit(typed);
+		if (task != null) taskCode(task);
+		else if (typed.length > 0 && codes.exists(typed)) selectCode(codes.get(typed));
 		else incorrectCode();
+	}
+
+	/** Lo que contesta un codigo del TASK KILLER. */
+	function taskCode(message:String)
+	{
+		canMove = false;
+		setFocus(false);
+		FlxG.sound.play(Paths.sound('gorefield_codes/enter'));
+		if (message == backend.TaskKiller.DONE_MESSAGE) FlxG.sound.play(Paths.sound('cards/equip'));
+		if (paperOpen) setPaper(false);
+		updateTvWord();
+		showMessage(message);
+	}
+
+	/** La palabra que asoma en la tele apagada mientras se tiene el objeto glitcheado: la clave de uno de sus candados. */
+	var tvWord:FlxText;
+
+	function updateTvWord()
+	{
+		var word:String = backend.TaskKiller.screenWord();
+		tvWord.text = word != null ? word : '';
+	}
+
+	/** Casi invisible; cada pocos segundos da un chispazo. */
+	function flickerTvWord()
+	{
+		var beat:Float = totalTime % 5.5;
+		tvWord.alpha = beat < 1.1 ? (Math.sin(totalTime * 47) > -0.6 ? 0.55 : 0.2) : 0.06;
+		tvWord.setPosition(tv.x + 25, tv.y + 205 + (beat < 1.1 ? FlxG.random.float(-2, 2) : 0));
 	}
 
 	/** selectCode() del mod: suena, se esconde la hoja, se apunta el codigo y se hace lo suyo. */

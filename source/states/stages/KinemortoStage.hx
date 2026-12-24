@@ -111,6 +111,7 @@ class KinemortoStage extends DustinStage
 		opponentLine = 0; // Papyrus / Sans
 		cameraTarget = 0;
 		lastStep = -1;
+		replaySteps = true;
 		stageTime = flickerTime = modTime = 0;
 		snowTime = FlxG.random.float(100, 1000);
 		cancelCamMove = false;

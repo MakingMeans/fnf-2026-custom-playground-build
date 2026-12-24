@@ -59,7 +59,16 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 28
+				},
+				{
+					"type": "nogear"
+				}
+			]
 		},
 		{
 			"id": "w14-2",
@@ -85,7 +94,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single Glitch note"
+				},
+				{
+					"type": "misses",
+					"value": 25
+				}
+			]
 		},
 		{
 			"id": "w14-3",
@@ -111,7 +131,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "gauge",
+					"value": 50,
+					"text": "Never go over 15 rumors"
+				},
+				{
+					"type": "combo",
+					"value": 250
+				}
+			]
 		},
 		{
 			"id": "w14-4",
@@ -137,7 +168,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 3,
+					"text": "Touch 3 Phantom Notes or fewer"
+				},
+				{
+					"type": "misses",
+					"value": 30
+				}
+			]
 		},
 		{
 			"id": "w14-5",
@@ -163,7 +205,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single Markov note"
+				},
+				{
+					"type": "misses",
+					"value": 40
+				}
+			]
 		},
 		{
 			"id": "castillo",
@@ -189,7 +242,19 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 1,
+					"text": "Take 1 saw or fewer"
+				},
+				{
+					"type": "misses",
+					"value": 80
+				}
+			],
+			"item": "return_by_death"
 		},
 		{
 			"id": "w14-6",
@@ -215,7 +280,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Send every bomb back"
+				},
+				{
+					"type": "accuracy",
+					"value": 82
+				}
+			]
 		},
 		{
 			"id": "w14-7",
@@ -241,7 +317,19 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Get the whole Quiz Time right"
+				},
+				{
+					"type": "combo",
+					"value": 250
+				}
+			],
+			"item": "lemon"
 		},
 		{
 			"id": "w14-8",
@@ -268,7 +356,16 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "epiphany"
+			"remix": "epiphany",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "misses",
+					"value": 45
+				}
+			]
 		},
 		{
 			"id": "tuberia",
@@ -318,7 +415,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Dodge every stomp"
+				},
+				{
+					"type": "accuracy",
+					"value": 82
+				}
+			]
 		},
 		{
 			"id": "castillo-14",
@@ -350,6 +458,15 @@
 			"missions": [
 				{
 					"type": "danmaku"
+				},
+				{
+					"type": "bad",
+					"value": 10,
+					"text": "Touch 10 Phantom Notes or fewer"
+				},
+				{
+					"type": "misses",
+					"value": 110
 				}
 			]
 		},
@@ -375,7 +492,16 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 120
+				},
+				{
+					"type": "nogear"
+				}
+			]
 		}
 	],
 	"sprites": [

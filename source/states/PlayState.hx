@@ -325,6 +325,7 @@ class PlayState extends MusicBeatState
 		healthGain *= Items.healMultiplier();
 		if (Items.count(Items.MOON_DIAL) > 0) for (rating in ratingsData) rating.hitWindow *= Items.DIAL_WINDOW; // ventanas mas anchas
 		healthLoss *= Items.damageMultiplier(); // tambien la calavera, que dobla
+		tapeOn = substates.RewindSubState.begin();
 		mushroomLeft = Items.MUSHROOM_SHIELD * Items.count(Items.SUPER_MUSHROOM);
 
 		// var gameCam:FlxCamera = FlxG.camera;
@@ -516,6 +517,8 @@ class PlayState extends MusicBeatState
 			case 'hit-single-billy': new SillyBillyStage(); //Silly Billy (Hit Single)
 			case 'qt-street-termination': new TerminationStage(); //Termination (QT Psyched Up)
 		}
+		states.stages.extras.SongExtras.make(songName); // la mecanica propia que lleva encima, si tiene (24/12/2026)
+		if (backend.RaymondFinale.playing != null) backend.RaymondFinale.setUp(this); // You Are o Daisuki, en el final de Raymond
 		if(isPixelStage) introSoundsSuffix = '-pixel';
 
 		#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
@@ -781,6 +784,7 @@ class PlayState extends MusicBeatState
 		resetRPC();
 
 		stagesFunc(function(stage:BaseStage) stage.createPost());
+		substates.RewindSubState.restore(this); // Return by Death: lo que se llevaba 15 s antes de morir
 		callOnScripts('onCreatePost');
 		addSongBlocks();
 		
@@ -984,6 +988,7 @@ class PlayState extends MusicBeatState
 	public var videoCutscene:VideoSprite = null;
 	public function startVideo(name:String, forMidSong:Bool = false, canSkip:Bool = true, loop:Bool = false, playOnLoad:Bool = true)
 	{
+		if (replaying) return null; // al empezar a mitad: ese video ya paso
 		#if VIDEOS_ALLOWED
 		inCutscene = !forMidSong;
 		canPause = forMidSong;
@@ -1125,7 +1130,7 @@ class PlayState extends MusicBeatState
 
 			startedCountdown = true;
 			// Energy Drink: la cancion empieza con la vida llena (no en las de vida propia: anillos, corazones...)
-			if (Items.count(Items.ENERGY_DRINK) > 0 && itemHealRate > 0 && health < 2)
+			if (startOnTime <= 0 && Items.count(Items.ENERGY_DRINK) > 0 && itemHealRate > 0 && health < 2)
 			{
 				health = 2;
 				if (cardHud != null) cardHud.useItem(Items.ENERGY_DRINK);
@@ -1334,6 +1339,100 @@ class PlayState extends MusicBeatState
 		callOnScripts('onSkipDialogue', [dialogueCount]);
 	}
 
+	override function waitingSong():Bool return startingSong && startOnTime > 0;
+
+	/** Los golpes de zoom de cada pulso se deshacen solos con el tiempo: repasando cientos seguidos, se amontonarian. */
+	function unbump(zooms:Array<Float>)
+		for (i => cam in [camGame, camHUD])
+			if (Math.abs(cam.zoom - zooms[i]) < 0.12) cam.zoom = zooms[i];
+
+	/** Se estan repasando pasos (`replaySteps`): los ataques de por medio ya pasaron. */
+	public var replaying(default, null):Bool = false;
+	/** Repasando: los ms que hace de este paso cuando suene la cancion (por donde iria un video que arranque en el); si no, 0. */
+	public var replayAge(default, null):Float = 0;
+	#if VIDEOS_ALLOWED
+	/** Por donde tiene que ir (ms) un video que arranca ahora: 0, o lo que ya llevaria si se esta repasando; -1 si ya habria acabado. */
+	public function videoAt(video:hxvlc.flixel.FlxVideoSprite):Int
+		return replayAge > 0 && replayAge > haxe.Int64.toInt(video.bitmap.length) - 300 ? -1 : Std.int(replayAge);
+	#end
+	/** La cancion ha empezado a mitad (la jeringa, «jugar desde aqui», `-start`). */
+	public var startedMid(default, null):Bool = false;
+	/** Hasta que paso se repasan: lo que ya habria acabado para entonces no hace falta cargarlo. */
+	public var replayLast(default, null):Int = 0;
+
+	/**
+	 * Empezando a mitad, los escenarios que lo piden (`BaseStage.replaySteps`) y los guiones Lua y HScript reciben los pasos que se han saltado, con los
+	 * eventos del chart en su sitio y los tweens y temporizadores avanzando lo que dura cada paso, para que la escena quede como estaria. El reloj de la cancion ya esta en su sitio, y lo que suene por el camino se corta.
+	 */
+	function replaySteps(until:Float)
+	{
+		var list:Array<BaseStage> = stages.filter(stage -> stage.replaySteps);
+		var now:Array<Float> = [curStep, curBeat, curDecStep, curDecBeat];
+		var sounds:Array<FlxSound> = FlxG.sound.list.members.filter(sound -> sound != null && sound.playing);
+		var last:Int = replayLast = Math.floor(Conductor.getStep(until));
+		// lo que esos pasos hacen a la vida y a las misiones (un ataque, una cura) ya paso: se queda como estaba
+		var before = substates.RewindSubState.snapshot(this, until);
+		var shield:Float = itemShield;
+		itemShield = 1;
+		replaying = true;
+		for (step in 0...last)
+		{
+			var beat:Int = Math.floor(step / 4);
+			var change = Conductor.getBPMFromStep(step);
+			if (!Conductor.bpmChangeMap.contains(change)) change.stepCrochet = Conductor.calculateCrochet(SONG.bpm) / 4; // antes del primer cambio, el BPM de ahora no vale
+			curStep = step;
+			curDecStep = step;
+			curBeat = beat;
+			curDecBeat = step / 4;
+			for (stage in stages)
+			{
+				stage.curStep = step;
+				stage.curDecStep = step;
+				stage.curBeat = beat;
+				stage.curDecBeat = step / 4;
+			}
+			var at:Float = change.songTime + (step - change.stepTime) * change.stepCrochet;
+			replayAge = until - at;
+			var zooms:Array<Float> = [camGame.zoom, camHUD.zoom];
+			fireEvents(at); // los eventos de por medio, en su sitio
+			unbump(zooms);
+			zooms = [camGame.zoom, camHUD.zoom];
+			setOnScripts('curStep', step);
+			callOnScripts('onStepHit');
+			if (step % 4 == 0)
+			{
+				setOnScripts('curBeat', beat);
+				callOnScripts('onBeatHit');
+			}
+			unbump(zooms);
+			for (stage in list)
+			{
+				zooms = [camGame.zoom, camHUD.zoom];
+				stage.stepHit();
+				if (step % 4 != 0)
+				{
+					unbump(zooms);
+					continue;
+				}
+				stage.beatHit();
+				unbump(zooms);
+			}
+			var time:Float = change.stepCrochet / 1000;
+			FlxTween.globalManager.update(time);
+			FlxTimer.globalManager.update(time);
+		}
+		curStep = Std.int(now[0]);
+		curBeat = Std.int(now[1]);
+		curDecStep = now[2];
+		curDecBeat = now[3];
+		itemShield = 0;
+		substates.RewindSubState.apply(this, before);
+		replaying = false;
+		replayAge = 0;
+		itemShield = shield;
+		for (sound in FlxG.sound.list.members) if (sound != null && sound.playing && !sounds.contains(sound)) sound.stop();
+	}
+
 	function startSong():Void
 	{
 		startingSong = false;
@@ -1348,8 +1447,16 @@ class PlayState extends MusicBeatState
 		vocals.play();
 		opponentVocals.play();
 
-		setSongTime(Math.max(0, startOnTime - 500) + Conductor.offset);
+		var from:Float = Math.max(0, startOnTime - 500);
+		setSongTime(from + Conductor.offset);
 		startOnTime = 0;
+		startedMid = from > 0;
+		if (startedMid) // en su orden: el escenario empieza la cancion y luego pasan los pasos (con los fundidos y rotulos del principio ya acabados)
+		{
+			stagesFunc(function(stage:BaseStage) stage.startSong());
+			replaySteps(from);
+		}
+		substates.RewindSubState.land(this);
 
 		if(paused) {
 			//trace('Oopsie doopsie! Paused sound');
@@ -1358,7 +1465,7 @@ class PlayState extends MusicBeatState
 			opponentVocals.pause();
 		}
 
-		stagesFunc(function(stage:BaseStage) stage.startSong());
+		if (!startedMid) stagesFunc(function(stage:BaseStage) stage.startSong());
 
 		// Song duration in a float, useful for the time left feature
 		songLength = FlxG.sound.music.length;
@@ -1923,6 +2030,7 @@ class PlayState extends MusicBeatState
 	 */
 	public function cardDodges():Bool
 	{
+		if (replaying) return true; // ya paso: ni gasta nada ni cuenta
 		if (practiceMode || isDead || endingSong) return false;
 		if (!Cards.on('brown')) return special != null && special.endTask(); // Task Manager: los tres primeros
 		if (cardHud != null) cardHud.use('brown');
@@ -2599,7 +2707,7 @@ class PlayState extends MusicBeatState
 	/** Los objetos de SMW que cambian la vida, antes de que cambie (set_health). Devuelve la vida que queda de verdad. */
 	function itemsHealth(value:Float):Float
 	{
-		if (value >= health || itemHealRate <= 0 || gaveUp || !itemsWorking()) return value;
+		if (value >= health || itemHealRate <= 0 || gaveUp || replaying || !itemsWorking()) return value;
 		if (special != null && special.protects(health, value)) return health;
 		if (mushroomLeft > 0)
 		{
@@ -2700,6 +2808,12 @@ class PlayState extends MusicBeatState
 		}
 	}
 
+	/** Return by Death Syringe: se graba como va la partida para poder volver 15 s atras (substates/RewindSubState). */
+	var tapeOn:Bool = false;
+	/** Una cancion con contador propio (SongMeter, SongCounter) lo da y lo recibe aqui al rebobinar. */
+	public var saveCounter:Void->Dynamic;
+	public var loadCounter:Dynamic->Void;
+
 	/** El ultimo segundo en que ha hecho tic el Pocket Watch (-1: aun no). */
 	var watchTick:Int = -1;
 	/** Los fallos que ya han borrado las gomas (Eraser) en esta cancion. */
@@ -2712,7 +2826,8 @@ class PlayState extends MusicBeatState
 	 */
 	public function itemSavesLife():Bool
 	{
-		if (gaveUp || practiceMode || isDead || endingSong || !Items.spendLife()) return false;
+		if (gaveUp || practiceMode || isDead || endingSong) return false;
+		if (!Items.spendLife()) return tapeOn && substates.RewindSubState.save(this); // sin 1-Up, la jeringa de Return by Death
 		livesSpent++;
 		health = 1;
 		if (itemRevive != null) itemRevive();
@@ -2754,6 +2869,7 @@ class PlayState extends MusicBeatState
 	{
 		lockAte = false;
 		if (Items.active.length > 0) updateItems(elapsed);
+		if (tapeOn) substates.RewindSubState.sample(this);
 		if (orangeClock) updateHealthClock(elapsed);
 		// el bloqueo de teclas: con la carta cafe o si un escenario lo ha pedido, lleve o no cartas (lockSprites: para esconderlo al acabar)
 		if ((brownLock || keyLock > 0 || lockSprites.length > 0) && playerStrums != null && playerStrums.length > 0) updateKeyLock(elapsed);
@@ -3186,10 +3302,13 @@ class PlayState extends MusicBeatState
 		return false;
 	}
 
-	public function checkEventNote() {
+	public function checkEventNote() fireEvents(Conductor.songPosition);
+
+	/** Los eventos hasta ese momento de la cancion. */
+	function fireEvents(until:Float) {
 		while(eventNotes.length > 0) {
 			var leStrumTime:Float = eventNotes[0].strumTime;
-			if(Conductor.songPosition < leStrumTime) {
+			if(until < leStrumTime) {
 				return;
 			}
 
@@ -4445,6 +4564,8 @@ class PlayState extends MusicBeatState
 			if (!note.isSustainNote && Items.active.length > 0) itemsNoteHit(note);
 			if (!note.isSustainNote && special != null) special.noteHit(note);
 			if (noHealing && blockOn('orange') && !note.isSustainNote) health += 0.023; // bloque naranja: aqui si se cura
+			else if (noHealing && itemHealRate > 0 && !note.isSustainNote && Items.count(Items.ICE_FLOWER) > 0) // Ice Flower: la mitad de lo normal
+				health += 0.023 * Items.healMultiplier() * Items.ICE_HEAL * Items.count(Items.ICE_FLOWER);
 
 		}
 		else //Notes that count as a miss if you hit them (Hurt notes for example)

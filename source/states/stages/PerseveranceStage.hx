@@ -125,6 +125,7 @@ class PerseveranceStage extends DustinStage
 		opponentLine = 0; // Sans
 		cameraTarget = 0;
 		lastStep = -1;
+		replaySteps = true;
 		stageTime = staticTime = shakeTime = flickerTime = 0;
 		snowTime = FlxG.random.float(100, 1000);
 		cancelCamMove = false;
@@ -241,6 +242,7 @@ class PerseveranceStage extends DustinStage
 
 	override function createPost()
 	{
+		play.attackHits = 0; // el blaster (mision 'dodge')
 		super.createPost();
 		bopStrength = 0; // camZoomingStrength = 0 hasta el primer "Camera Modulo Change"
 		setFollowLerp(0.007);
@@ -644,7 +646,11 @@ class PerseveranceStage extends DustinStage
 				FlxTween.tween(blaster, {y: 920}, stepTime(10), {ease: FlxEase.sineInOut});
 				FlxTween.tween(blaster, {x: 1080}, stepTime(13), {ease: FlxEase.cubeOut});
 			case 2278:
-				if (!manualDodge && !dodging && (play.cpuControlled || play.autoDodge())) startDodge(); // carta o bloque cafe
+				if (!manualDodge && !dodging && (play.cpuControlled || play.autoDodge()))
+				{
+					startDodge(); // carta o bloque cafe
+					if (!play.cpuControlled && play.cardDodgedLast) play.attackHits++; // la carta esquiva sola, pero la mision lo cuenta
+				}
 			case 2279:
 				if (flickerSprite != null) flickerSprite.alpha = 0;
 			case 2280:
@@ -652,6 +658,7 @@ class PerseveranceStage extends DustinStage
 				tweenVal('gfAlpha', 0, 0.7, 8, FlxEase.quadOut);
 			case 2281:
 				// "makes it where you can actually press space on beat now"
+				if (!dodging) play.attackHits++;
 				if (!dodging && !play.cardSavesLife()) play.health = 0.05;
 				canDodge = false;
 			case 2284:

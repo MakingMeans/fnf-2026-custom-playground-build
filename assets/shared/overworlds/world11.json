@@ -59,7 +59,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "health",
+					"value": 60
+				},
+				{
+					"type": "misses",
+					"value": 10
+				}
+			]
 		},
 		{
 			"id": "w11-2",
@@ -85,7 +95,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 25
+				},
+				{
+					"type": "combo",
+					"value": 250
+				}
+			]
 		},
 		{
 			"id": "w11-3",
@@ -113,7 +133,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "accuracy",
+					"value": 82
+				},
+				{
+					"type": "misses",
+					"value": 25
+				}
+			],
+			"item": "papyrus_spaghetti"
 		},
 		{
 			"id": "tuberia-helada",
@@ -163,7 +194,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "accuracy",
+					"value": 92
+				},
+				{
+					"type": "misses",
+					"value": 8
+				}
+			]
 		},
 		{
 			"id": "w11-4",
@@ -189,7 +230,19 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single ice note"
+				},
+				{
+					"type": "sloppy",
+					"value": 9
+				}
+			],
+			"item": "cirno_9"
 		},
 		{
 			"id": "w11-5",
@@ -215,7 +268,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single crossed-out note"
+				},
+				{
+					"type": "combo",
+					"value": 300
+				}
+			]
 		},
 		{
 			"id": "tuberia",
@@ -271,6 +335,14 @@
 			"missions": [
 				{
 					"type": "danmaku"
+				},
+				{
+					"type": "misses",
+					"value": 45
+				},
+				{
+					"type": "accuracy",
+					"value": 85
 				}
 			]
 		},

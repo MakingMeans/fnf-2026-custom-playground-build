@@ -60,6 +60,7 @@ class AchievementPopup extends openfl.display.Sprite {
 		{
 			if(achievement.name != null) name = Language.getPhrase('achievement_$achieve', achievement.name);
 			if(achievement.description != null)  desc = Language.getPhrase('description_$achieve', achievement.description);
+			desc = desc.split('\n').join(' '); // los saltos son para la lista de logros: aqui parte el solo, en menos renglones
 		}
 
 		var textX = sizeX + imgX + 15;

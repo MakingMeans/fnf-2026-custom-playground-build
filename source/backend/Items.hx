@@ -58,6 +58,10 @@ class Items
 	public static inline final LEEK:String = 'leek';
 	public static inline final CATNIP:String = 'catnip';
 	public static inline final CAT_EARS:String = 'cat_ears';
+	public static inline final RETURN:String = 'return_by_death';
+	public static inline final WIND_KEY:String = 'wind_up_key';
+	public static inline final ICE_FLOWER:String = 'ice_flower';
+	public static inline final LEMON:String = 'lemon';
 	// los genericos (20/12/2026, lista del usuario; nombres mios): los vende Gaster en todas las tiendas, una y otra vez
 	public static inline final GREEN_TEA:String = 'green_tea';
 	public static inline final HOT_TEA:String = 'hot_tea';
@@ -114,6 +118,10 @@ class Items
 		{id: LEEK, name: 'Leek', text: 'Long notes heal you twice\nas much.', sell: 616, unique: true},
 		{id: CATNIP, name: 'Catnip', text: 'It does nothing. A cat spins to\nthe beat of the song.', sell: 320, unique: true},
 		{id: CAT_EARS, name: 'Cat Ears', text: 'You hear SPACE attacks coming\nhalf a second sooner.', sell: 630, unique: true},
+		{id: RETURN, name: 'Return by Death Syringe', text: 'When you would lose, the song goes\nback 15 seconds. Once.', sell: 884, unique: true},
+		{id: WIND_KEY, name: 'Wind-up Key', text: 'The counter of a song (heat, fear,\nbattery...) starts 25% in your favor.', sell: 470, unique: true},
+		{id: ICE_FLOWER, name: 'Ice Flower', text: 'Where nothing can heal you, your\nnotes still heal half.', sell: 650, unique: true},
+		{id: LEMON, name: 'Lemon', text: 'Sour. It crosses out one wrong\nanswer in Quiz Time.', sell: 436, unique: true},
 		{id: GREEN_TEA, name: 'Green Tea', text: 'Singing heals you 10% more.', sell: 50},
 		{id: HOT_TEA, name: 'Hot Tea', text: 'Singing heals you 25% more.', sell: 100},
 		{id: PLASTER, name: 'Plaster', text: 'Misses hurt you 10% less.', sell: 50},
@@ -202,6 +210,14 @@ class Items
 	public static inline final DIAL_WINDOW:Float = 1.2;
 	public static inline final LEEK_HEAL:Float = 2;
 	public static inline final EARS_SECONDS:Float = 0.5;
+	/** Return by Death Syringe: cuantos segundos vuelve atras la cancion. Wind-up Key: que parte de lo malo de un contador se come. Ice Flower: lo que cura. */
+	public static inline final RETURN_SECONDS:Float = 15;
+	public static inline final WIND_SHARE:Float = 0.25;
+	public static inline final ICE_HEAL:Float = 0.5;
+
+	/** Wind-up Key: lo que se come la llave de lo primero que suba un contador de 0 a 100 (calor, miedo, sueño, bateria...). */
+	public static inline function windReserve():Float
+		return count(WIND_KEY) > 0 ? WIND_SHARE * 100 : 0;
 
 	/** Bible: las cartas puestas no cobran nada, solo hacen su parte buena. */
 	public static inline function freeCards():Bool
@@ -371,14 +387,24 @@ class Items
 	 * ven en su pagina del inventario y los da un nodo con `keyItem` al tener todas sus estrellas, una vez por partida
 	 * (`keyItems` de la partida). Su dibujo, como los demas: un fotograma de images/items/items con su id (art/items/<id>.png).
 	 * El quinto, el Spell Bookmark, no lo da ningun nodo: lo vende Gaster (data/gaster_shop/items.json) y **no cuenta** para el secreto de los cuatro.
+	 * Los tres ultimos son de la historia de Raymond (24/12/2026, docs/PLAN_RAYMOND.md): la nota con su codigo (Hellbent), el objeto glitcheado de
+	 * Gaster y el TASK KILLER, que ocupa el sitio del glitcheado al conseguirlo (backend/TaskKiller).
 	 */
+	public static inline final NOTE_OF_CODE:String = 'shutdown_note';
+	public static inline final GLITCHED:String = 'glitched_item';
+	public static inline final TASK_KILLER:String = 'task_killer';
+	/** Los cuatro del secreto: sin ellos, el codigo no puede con Raymond. */
+	public static final SECRET_KEYS:Array<String> = ['heart_locket', 'garfields_plush', 'yin_yang_orb', 'love_letter'];
 	public static inline final BOOKMARK:String = 'spell_bookmark'; // en el game over del danmaku, reintentar desde la jefa (DanmakuState)
 	public static final KEY_ITEMS:Array<{id:String, name:String, text:String}> = [
 		{id: 'heart_locket', name: 'Heart Locket', text: "There's a tiny picture inside.\nThe uprising was for them."},
 		{id: 'garfields_plush', name: "Garfield's Plush", text: 'It smells like lasagna. It has\nnever forgiven a single Monday.'},
 		{id: 'yin_yang_orb', name: 'Yin-Yang Orb', text: "A shrine maiden's heirloom. She\nwill want it back. Probably."},
 		{id: 'love_letter', name: 'Love Letter', text: "Sealed with a kiss. You should\nnot open someone else's mail."},
-		{id: BOOKMARK, name: 'Spell Bookmark', text: "Fell to a castle's boss? It opens\nthe fight again on that very page."}
+		{id: BOOKMARK, name: 'Spell Bookmark', text: "Fell to a castle's boss? It opens\nthe fight again on that very page."},
+		{id: NOTE_OF_CODE, name: 'Shutdown Note', text: 'A page torn out of hell. Thirty-two\ncharacters, and a scribble.'},
+		{id: GLITCHED, name: 'G#1tch3d 1t#m', text: 'It has no name and no price tag. The\nshopkeeper refused to look at it.'},
+		{id: TASK_KILLER, name: 'TASK KILLER', text: 'It ends what refuses to end. It only\nworks once, and only on one thing.'}
 	];
 
 	public static function keyInfo(id:String)

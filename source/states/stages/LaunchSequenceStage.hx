@@ -139,9 +139,18 @@ class LaunchSequenceStage extends BaseStage
 		}
 	}
 
+	var windReserve:Float = -1;
+
 	function addHeat(amount:Float)
 	{
 		if (amount > 0) amount *= CardLife.roll();
+		if (windReserve < 0) windReserve = backend.Items.windReserve(); // Wind-up Key
+		if (amount > 0 && windReserve > 0)
+		{
+			var eaten:Float = Math.min(windReserve, amount);
+			windReserve -= eaten;
+			amount -= eaten;
+		}
 		heat = FlxMath.bound(heat + amount, 0, 100);
 		play.trackGauge(heat);
 		if (heat >= 100 && !play.isDead && !play.endingSong) play.health = 0;

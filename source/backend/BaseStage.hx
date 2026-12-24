@@ -47,6 +47,12 @@ class BaseStage extends FlxBasic
 	public var defaultCamZoom(get, set):Float;
 	public var camFollow(get, never):FlxObject;
 
+	/**
+	 * La escena va por pasos (`stepHit`) y no se puede entrar a mitad sin mas: al empezar la cancion mas adelante (la jeringa, «jugar desde aqui»,
+	 * `-start`), PlayState le repasa los pasos que se ha saltado (`PlayState.replaySteps`). Lo dice el escenario en su `create`.
+	 */
+	public var replaySteps:Bool = false;
+
 	public function new()
 	{
 		if(game == null)

@@ -269,6 +269,13 @@ class Main extends Sprite
 			backend.Raymond.debugScene = given('-raymond');
 			backend.Raymond.debugType = given('-raymond-type');
 			backend.Raymond.debugPC = given('-raymond-pc');
+			if (given('-raymond-at') != null) backend.Raymond.debugAt = Std.parseFloat(given('-raymond-at')); // You Are y Daisuki, desde ese segundo
+			#if debug
+			// sus dos danmakus, como con -danmaku
+			states.DanmakuState.godMode = launchArgs.contains('-dm-god');
+			states.DanmakuState.bot = launchArgs.contains('-dm-bot');
+			if (given('-dm-attack') != null) states.DanmakuState.startAttackIndex = Std.parseInt(given('-dm-attack'));
+			#end
 			firstState = function():flixel.FlxState
 			{
 				initDirectLaunch();
@@ -408,6 +415,8 @@ class Main extends Sprite
 			if (after('-extras-at') != null) states.ExtrasState.debugAt = Std.parseInt(after('-extras-at')); // empieza en ese nivel (0 es el primero)
 			#end
 			states.DanmakuState.noSave = level != null; // las pruebas directas no tocan la partida
+			// -dm-doomed: con -danmaku raymond1, la imposible (menos de 200 de star power)
+			states.DanmakuState.storyDoomed = launchArgs.contains('-dm-doomed');
 			#if debug
 			// -dm-save: con -mute (la partida ya es una copia en memoria) se apunta todo, para probar el recorrido del castillo entero con -dm-map
 			if (launchArgs.contains('-dm-save') && isTestRun()) states.DanmakuState.noSave = false;
@@ -515,6 +524,14 @@ class Main extends Sprite
 					// -node <id>: BF empieza en ese nodo (tiene que estar abierto: ver -stars)
 					var nodeArg:Int = launchArgs.indexOf('-node');
 					if (nodeArg > -1 && nodeArg + 1 < launchArgs.length) states.OverworldState.curNodeId = launchArgs[nodeArg + 1];
+					// -raymond-step <survive|code>: su batalla quedo a medias (menu previo); -raymond-survived: se vuelve de sobrevivirla
+					var stepArg:Int = launchArgs.indexOf('-raymond-step');
+					if (isTestRun() && stepArg > -1 && stepArg + 1 < launchArgs.length) backend.RaymondFinale.step = launchArgs[stepArg + 1];
+					if (isTestRun() && launchArgs.contains('-raymond-survived'))
+					{
+						states.OverworldState.curWorld = worldToPlay;
+						backend.RaymondFinale.survive();
+					}
 					#end
 					states.OverworldState.arrivingFrom = arriveFrom;
 					states.OverworldState.arrivingByWarp = warpFrom;

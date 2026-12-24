@@ -27,6 +27,9 @@ import states.stages.HeatwaveStage.HeatwaveBattleBox;
  *    0,7 s de invulnerabilidad con el alma parpadeando. Cuenta en `play.attackHits` (mision 'nohit'). La carta roja los anula
  *    (`CardLife.poison`, como en Heatwave). Con el bot el alma no se mueve, y los golpes suenan pero no dan nada.
  * El escenario llama a `update(elapsed)` cada fotograma.
+ *
+ * 24/12/2026: la usan tambien The Uprising, Thermal Shock, Blackened y Cataclysm. Con `damage` puesto, un golpe quita esa vida de una vez (sin karma) y
+ * **ninguna carta ayuda** (decision del usuario): ni la roja. Los golpes van igual a `attackHits` (mision 'dodge').
  */
 @:access(states.PlayState)
 class SoulPhase
@@ -58,6 +61,20 @@ class SoulPhase
 
 	/** Los huecos [inicio, fin] en segundos de cancion (se buscan en el primer fotograma, cuando ya estan los bloques «!»). */
 	public var windows:Array<Array<Float>>;
+
+	/** Mas de 0: lo que quita un golpe (la barra entera es 2), en vez de dar karma. */
+	public var damage:Float = 0;
+	/** Cada cuantos segundos sale un patron (0: cada dos pulsos), y como de rapido van. */
+	public var period:Float = 0;
+	public var speed:Float = 1;
+	/** El color de los huesos y las formas que salen (ver `spawn`), en orden. */
+	public var boneColor:FlxColor = FlxColor.WHITE;
+	public var patterns:Array<Int> = [0, 1, 2, 3, 4, 5];
+	/** Hay una fase abierta. */
+	public var isOpen(get, never):Bool;
+	inline function get_isOpen():Bool return current > -1;
+	var help:FlxText;
+	static var hurtTest:Bool = Sys.args().contains('-nododge');
 
 	var play:PlayState;
 	var cam:FlxCamera;
@@ -116,6 +133,14 @@ class SoulPhase
 			spr.visible = false;
 			play.add(spr);
 		}
+		help = new FlxText(0, box.y, FlxG.width, 'MOVE THE SOUL WITH YOUR NOTE KEYS!', 30);
+		help.setFormat(Paths.font('vcr.ttf'), 30, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		help.borderSize = 3;
+		help.scrollFactor.set();
+		help.cameras = [cam];
+		help.y = y - 52;
+		help.visible = false;
+		play.add(help);
 		if (play.attackHits < 0) play.attackHits = 0; // la cancion tiene golpes (mision 'nohit')
 		hurtSound = FlxG.sound.load(Paths.sound('dustin/undertale/snd_hurt1'), 0.8);
 		hurtSound.persist = false;
@@ -223,6 +248,13 @@ class SoulPhase
 		play.camHUD.bgColor = FlxColor.TRANSPARENT;
 	}
 
+	/** Se abre un subestado: la pausa o la muerte. */
+	public function onSubState(state:flixel.FlxSubState)
+	{
+		onPause(true);
+		if (Std.isOfType(state, substates.GameOverSubstate)) onDeath();
+	}
+
 	/** La pausa ve el ghost tapping de verdad (el de las opciones). */
 	public function onPause(open:Bool)
 	{
@@ -243,10 +275,10 @@ class SoulPhase
 			soul.y = FlxMath.bound(soul.y + dy * SOUL_SPEED * SY * elapsed, innerRect.y, innerRect.bottom - SOUL_SIZE);
 		}
 		// los patrones, uno cada dos pulsos, y ninguno en el ultimo segundo y medio
-		var every:Float = Conductor.crochet * 2 / 1000;
+		var every:Float = period > 0 ? period : Conductor.crochet * 2 / 1000;
 		while (t >= nextPattern && nextPattern < w[1] - 1.8)
 		{
-			spawn(patternIndex % 6);
+			spawn(patterns[patternIndex % patterns.length]);
 			patternIndex++;
 			nextPattern += every;
 		}
@@ -305,7 +337,13 @@ class SoulPhase
 	{
 		invis = INVIS;
 		hurtSound.play(true);
-		if (play.cpuControlled) return; // el bot no mueve el alma: sin dano en las pruebas
+		if (play.cpuControlled && !hurtTest) return; // el bot no mueve el alma: sin dano en las pruebas (con -nododge, si)
+		if (damage > 0) // sin cartas que valgan
+		{
+			play.attackHits++;
+			play.health -= damage * play.healthLoss;
+			return;
+		}
 		if (cards.poison(1) == 0) return; // carta roja: lo que no hay que tocar no hace nada
 		play.attackHits++;
 		play.addKarma(HIT_KARMA * play.healthLoss);
@@ -315,8 +353,8 @@ class SoulPhase
 	function spawn(pattern:Int)
 	{
 		var ix:Float = innerRect.x, iy:Float = innerRect.y, iw:Float = innerRect.width, ih:Float = innerRect.height;
-		var speed:Float = 215 * SX; // de lado a lado
-		var fall:Float = 215 * 0.85 * SY; // de arriba abajo
+		var speed:Float = 215 * SX * this.speed; // de lado a lado
+		var fall:Float = 215 * 0.85 * SY * this.speed; // de arriba abajo
 		switch (pattern)
 		{
 			case 0: wallX(ix + iw + 4, -speed);
@@ -360,6 +398,7 @@ class SoulPhase
 		spr.scrollFactor.set();
 		spr.cameras = [cam];
 		spr.antialiasing = false;
+		spr.color = boneColor;
 		spr.visible = false;
 		play.insert(play.members.indexOf(soul), spr); // el alma, siempre encima
 		bones.push({spr: spr, vx: vx, vy: vy, across: across});
@@ -403,6 +442,8 @@ class SoulPhase
 		box.alpha = boxAlpha;
 		soul.visible = shown > 0.02;
 		if (soul.visible && invis <= 0) soul.alpha = shown;
+		help.visible = damage > 0 && current > -1 && windows[current] == windows[0] && shown > 0.1;
+		if (help.visible) help.alpha = shown;
 	}
 
 	public function destroy()
