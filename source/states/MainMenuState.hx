@@ -150,6 +150,7 @@ class MainMenuState extends MusicBeatState
 		var leDate = Date.now();
 		if (leDate.getDay() == 5 && leDate.getHours() >= 18)
 			Achievements.unlock('friday_night_play');
+		if (backend.Raymond.phase == backend.Raymond.DONE) Achievements.unlock('raymond_met'); // acabada su primera sesion, ya con todo el menu
 
 		#if MODS_ALLOWED
 		Achievements.reloadList();

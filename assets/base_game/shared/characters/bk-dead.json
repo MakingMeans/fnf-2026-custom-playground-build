@@ -322,9 +322,9 @@
 	"flip_x": true,
 	"no_antialiasing": false,
 	"healthbar_colors": [
-		102,
-		255,
-		51
+		97,
+		32,
+		42
 	],
 	"vocals_file": "",
 	"_editor_isPlayer": true

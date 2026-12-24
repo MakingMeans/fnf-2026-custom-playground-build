@@ -100,10 +100,10 @@ class HakureiStyle
 	/** Lo que baja la segunda linea del logo respecto a la primera. */
 	public static inline final LOGO_STEP:Float = 52;
 
-	/** El logo, en dos lineas: la portada lo deja en medio y el menu lo lleva a su esquina. */
+	/** El logo, en dos lineas: la portada lo deja en medio y el menu lo lleva a su esquina. Raymond le cambia el nombre (docs/specs/raymond.md). */
 	public static function logo():Array<FlxText>
 	{
-		return [text(0, 0, 0, "Friday Night Funkin'", 40, FlxColor.WHITE), text(0, 0, 0, '♪ Playground 2026', 24, PINK)];
+		return [text(0, 0, 0, "Friday Night Funkin'", 40, FlxColor.WHITE), text(0, 0, 0, backend.Raymond.renamed ? '♪ Raymonds Revenge 2027' : '♪ Playground 2026', 24, PINK)];
 	}
 
 	/** Una barra oscura de lado a lado con su raya: arriba (rosa, por debajo) o abajo (granate, por encima). */

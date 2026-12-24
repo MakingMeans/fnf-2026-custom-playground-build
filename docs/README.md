@@ -22,6 +22,7 @@ pendientes. Leer solo lo que pida la tarea.
 | El menú previo a una canción, las estrellas de los niveles o cuánta EXP da cada una | `specs/pre-song-menu.md` |
 | La pantalla de códigos | `specs/codes.md` |
 | La intro, la portada, el menú principal o los logros | `specs/title-and-menu.md` |
+| Raymond: la primera sesión, la key card, el susto, el cambio de icono, sus visitas o las charlas de los castillos | `specs/raymond.md` (lo que falta de su historia, en `PLAN_RAYMOND.md`) |
 | El dibujo de un logro nuevo (pixel art, colores, chapa del mundo) | `specs/achievement-art.md` |
 | Flujo entre pantallas, opciones, música y bucles | `specs/menus-and-flow.md` |
 | El menú de pausa de siempre (al estilo de Touhou 11) | `specs/pause-menu.md` |
@@ -53,6 +54,7 @@ docs/
     overworld-map.md   overworld-data.md   overworld-editor.md   worlds.md   world-graph.md
     gaster-shop.md     cards.md            danmaku.md            codes.md
     items.md           pre-song-menu.md    freeplay.md
+    raymond.md
     title-and-menu.md  menus-and-flow.md   songs.md              engine-changes.md
     achievement-art.md
   guides/
@@ -67,6 +69,7 @@ docs/
   SONG_PORTS.md        detalle de cada canción portada
   MODS_ORIGEN.md       mods de origen: carpeta, motor, canciones y código publicado de cada uno
   PLAN_RAYMOND.md      la historia: primera sesión, código, finales y TASK KILLER
+  SPRITES_PARA_GPT.md  los dibujos hechos por código que siguen en el juego, para que GPT los rehaga
   PLAN_ARTE_GPT.md     el arte del danmaku que dibuja GPT: qué pedirle de cada personaje y en qué orden
   PLAN_DANMAKUS.md     plan de los catorce danmakus (hecho solo el 1)
   PLAN_SIGUIENTE.md    lo que pidió el 20/12 para el siguiente plan, anotado sin programar

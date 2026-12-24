@@ -308,6 +308,9 @@ def build_mod_covers(report):
     # --- VAMP: álbum oficial
     covers["vamp"] = (cover_crop(load(M("vs-vamp", "images", "freeplay", "albumRoll", "vampvol1.png")), S), "ÁLBUM albumRoll/vampvol1.png")
 
+    # --- Evil B01-K1LL3R: el álbum de su semana
+    covers["evil_bk"] = (cover_crop(load(M("evil-b01-k1ll3r", "images", "menu", "freeplay", "album", "ebk", "album.png")), S), "ÁLBUM album/ebk/album.png")
+
     # --- Funky Murder Night
     f = M("funky-murder-night", "images", "Menu_md")
     logo = first_frame(os.path.join(f, "logo_bumpin.png"))
@@ -486,7 +489,8 @@ def song_sources():
     S["ghost-train"] = (M("ghost-train", "images", "freeplay", "albumRoll", "GhostTrain.png"), (0.5, 0.5), 1.0, "Ghost Train albumRoll/GhostTrain.png")
     S["hakurei-ii"] = (M("hakurei-ii", "images", "covers", "hakurei2.png"), (0.5, 0.5), 1.0, "Hakurei II covers/hakurei2.png")
     # Evil B01-K1LL3R: el álbum de su semana
-    S["launch-sequence"] = (M("evil-b01-k1ll3r", "images", "menu", "freeplay", "album", "ebk", "album.png"), (0.5, 0.5), 1.0, "Evil BK album/ebk/album.png")
+    for sid in ("launch-sequence", "tr-bk", "killbind"):
+        S[sid] = (M("evil-b01-k1ll3r", "images", "menu", "freeplay", "album", "ebk", "album.png"), (0.5, 0.5), 1.0, "Evil BK album/ebk/album.png")
     # las que traen margen propio (franjas negras, marco blanco...), por dentro
     for sid, zoom in {"birdbrain": 1.92, "hakurei-ii": 1.12, "monitoring-best-friend-remix": 1.155}.items():
         path, focus, _, note = S[sid]

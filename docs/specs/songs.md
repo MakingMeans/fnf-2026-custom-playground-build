@@ -90,6 +90,8 @@ clases Haxe de escenario y se compila todo. Cada una tiene su script de importac
 | Laughing Fit, Ievan Polkka BF Mix | `fp_vocaloid` | `vocaloid-pack` (escenario y personajes, de `hatsune-miku-project-funkin`) | `VocaloidMikuStage` (`vocaloid-miku`, base `ConcertStage`) | `vocaloid.py` (después de `project_funkin.py`) |
 | Future Sound, Fantasy Girl 01 | `fp_project_funkin` | `hatsune-miku-project-funkin` (Psych 0.7.2) | `FutureSoundStage` (`pf-concert2`), `FantasyGirlStage` (`pf-concert`, base `ConcertStage`); las dos sobre `ProjectFunkinStage` | `project_funkin.py` |
 | Launch Sequence | `fp_evil_bk` | `evil-b01-k1ll3r` (FPS Plus 1.9) | `LaunchSequenceStage` (`bk-garage`; paredes con `objects/PerspectiveSkewSprite.hx`) | `evil_bk.py` (con `vslice.py`) |
+| TR-BK | `fp_evil_bk` (cerrada hasta ganarla con Raymond) | `evil-b01-k1ll3r` (FPS Plus 1.9) | `KillbindStage` (`killbind-garage`) | `evil_bk_killbind.py` (después de `evil_bk.py`) |
+| Killbind | `fp_evil_bk` (cerrada hasta jugarla con Raymond) | `evil-b01-k1ll3r` (FPS Plus 1.9) | `KillbindStage` (`killbind-garage`) | `evil_bk_killbind.py` (después de `evil_bk.py`) |
 | Night of Nights (Classic) | `fp_copy_paste` | `fnf-2024-copy-paste` (Psych 0.7.2h, `mods/Miku`) | `Wiik4Stage` (`wiik4`, base `CopyPasteStage`) | `copy_paste.py` (después de `project_funkin.py`: usa su BF) |
 | Su Vecindad, Blackened, Daisuki, Power Hour | `fp_copy_paste` | `fnf-2024-copy-paste` (`mods/Zmemes`; Power Hour, `mods/Main`) | `VecindadStage` (`cp-vecindad`), `TrialgroundsStage` (`cp-trialgrounds`), `SakuraStage` (`cp-sakura`), `BedroomPowerStage` (`cp-bedroom`); base `CopyPasteStage` | `copy_paste_songs.py` |
 | Perfect Math | `fp_cirno_funky` | `cirno-funky` (Psych 0.6.2, la lógica en el exe) | `PerfectMathStage` (`pmath`) | `cirno_funky.py` |
@@ -116,6 +118,8 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   - **Bite**: la energía (la vida) baja un 1,5 % de la barra por segundo (`OurpleStage.BITE_POWER`), y los toques a la nariz de Freddy cuentan en `ownScore`. Ninguna carta la para.
   - **Kyu-kurarin** y su Sekai (`KyuKurarinStage`): en los estribillos las flechas se juntan y se separan con el pulso (`ArrowMods` `spread`).
   - **Launch Sequence**: calor de 0 a 100 (fallo +12, shit +8, bad +4, SICK −1); a 100 se pierde. Pita desde 70. El 1-Up lo deja en 50.
+  - **TR-BK**: las notas del robot quitan vida sin matar; entrada saltable la primera vez.
+  - **Killbind**: las notas del robot quitan vida sin matar, hay X que no se pueden pulsar y desde 96,5 s no se puede morir (final obligado, `PlayState.noDeath`).
   - **Fight or Flight**: acertar baja el miedo 0,3 (antes 0,1) y nunca pasa por debajo de 0. La primera vez, desde el mapa, sale su vídeo de entrada (`OverworldData.firstScene`, `scenesSeen`; ESPACIO mantenido lo salta).
   - **Split Dance** (`SplitDanceStage`): tramos con dos flechas a cada lado (`ArrowMods` `split`) y otros en espejo (`mirror`), con aviso un compás antes; soltar una larga quita el doble.
   - **Found You**: no se cura. Empieza con toda la vida; +25 % a los 3:36 y a los 4:40; cada fallo quita el 5 % (`NCDStage`, `noHealing`).
@@ -351,6 +355,8 @@ Los de *Mario's Madness* V2 (decisión del usuario), en las canciones que llevab
 
 - **BF**: `bf`, `vs-bf`, `vs-bf-vamp`, `vs-bf-whitty` y `entity-bf` usan `characters/bf-mm`. No tiene «Hey!»: es su otro «arriba». Las poses COOL son las `-alt` de Overhead Erect y el gesto de Violent.
 - **Game over**: `bf-mm-dead` (la calavera del cuchillo). Lo pone `GameOverSubstate.DEFAULT_BF` si el chart no pide otro y el jugador es `bf` o `entity-bf`; las canciones con su propio BF siguen con el suyo.
+  Su música es la de ese mismo dibujo en el mod (24/12/2026): `mario_madness/mario_gameovernew` y, al reintentar, `mario_retry`, sin las voces de Mario; «RETRY?» late cada 3 s, como en el mod. La pone
+  `GameOverSubstate.useMarioSounds()` solo si la canción no trae la suya (Entity y Touhou Funkin' la traen). El golpe es `fnf_loss_sfx`, el mismo archivo en el mod y en Psych.
 - **GF**: `gf-mm` y `vs-gf`, solo donde está de fondo (Casanova, Vamp, Violent y las cuatro de Touhou). No canta, así que en los tutoriales sigue la de siempre. El BF del coche (Vivacious, Gospel,
   Worship y Zavodila) y la GF de Whitty tampoco cambian.
 - Sus hojas, en memoria: 58, 47 y 42 MB, solo con lo que se usa.

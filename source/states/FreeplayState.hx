@@ -73,6 +73,7 @@ class FreeplayState extends MusicBeatState
 	var totalSongs:Int = 0;
 	var unlockedSongs:Int = 0;
 	var codeLocked:Array<String> = [];
+	var raymondLocked:Array<String> = [];
 
 	private static var curSelected:Int = 0;
 	static var curGroup:Int = 0;
@@ -235,6 +236,8 @@ class FreeplayState extends MusicBeatState
 		var locked:Map<String, Bool> = backend.OverworldData.lockedSongs();
 		codeLocked = CodesState.lockedCodeSongs(); // canciones de codigos aun sin desbloquear
 		for (song in codeLocked) locked.set(song, true);
+		raymondLocked = backend.Raymond.lockedSongs(); // las dos de su apuesta, hasta jugarlas con ella
+		for (song in raymondLocked) locked.set(song, true);
 
 		var byId:Map<String, SongMetadata> = new Map<String, SongMetadata>();
 		var order:Array<SongMetadata> = [];
@@ -1021,7 +1024,7 @@ class FreeplayState extends MusicBeatState
 
 		if (song.locked)
 		{
-			setText(detNote, codeLocked.contains(song.id) ? 'enter its code to unlock it' : 'unlock it on the map');
+			setText(detNote, codeLocked.contains(song.id) ? 'enter its code to unlock it' : raymondLocked.contains(song.id) ? 'only Raymond can unlock it' : 'unlock it on the map');
 			detNote.y = y + 6;
 			detNote.visible = true;
 			return;

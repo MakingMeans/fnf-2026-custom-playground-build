@@ -89,7 +89,7 @@ class LaunchSequenceStage extends BaseStage
 	{
 		dad.visible = dad.active = false;
 		play.iconP2.visible = false;
-		play.healthBar.setColors(FlxColor.RED, 0xFF66FF33);
+		play.healthBar.setColors(FlxColor.RED, 0xFF61202A); // el granate de su icono (24/12/2026)
 
 		boyfriend.scrollFactor.set(1.07, 1.07);
 		gf.scrollFactor.set(0.98, 0.98);

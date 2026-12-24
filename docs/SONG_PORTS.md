@@ -1989,6 +1989,7 @@ Poems n' Thorns y Your Demise. Escenarios `ddto-school` (su `school`) y `ddto-sc
 - **Cámara del mod**: en cada paso mira a quien canta la sección con los puntos propios de cada personaje (Monika −25/−430,
   Senpai −100/−430, el dúo 0/−400, Monika grande −250/−300; BF −400/−300 en el colegio, fijo en el maldito), o al centro
   en las secciones `centeredcamera`. En las `milfZoom`, golpe de zoom en cada pulso.
+- **Poems n' Thorns, drenaje** (24/12/2026, petición del usuario; el mod no lo tiene): cada nota del rival quita 0,028 de vida (de 2), sin bajar de 0,2 (`DDTOStage.DRAIN`). Va por `PlayState.drainHealth`: la carta azul lo quita.
 - **Vida como el mod**: Sick +0,1, Good +0,04, Bad −0,06, Shit −0,1 (las notas largas no dan); fallo −0,04.
 - **Notas markov**: sus dibujos (la sexta fila de sus flechas pixel, `pixelUI/ddto/NOTE_assets-markov.png`). Tocarlas
   mata; el bot no las toca, dejarlas pasar no es fallo y su ventana es más estrecha (lateHitMult 0,3, earlyHitMult 0,2).
@@ -2724,3 +2725,37 @@ Clases `TooSlowStage` (`tooslow`) y `HellbentStage` (`hellbent`), las dos sobre 
 - El vídeo del infierno va algo más grande que en el mod (escala 4 en vez de 3, mismo centro): con sus medidas se veía el borde.
 - Hellbent: tres escenas, vídeo de fondo en bucle, plataformas que flotan, flechas del rival dentro del escenario (no con la carta
   morada ni en calidad baja) y un tramo en que el juego toca solo.
+
+### Killbind (Evil B01-K1LL3R, FPS Plus 1.9, 24/12/2026)
+
+`python -I tools/ports/evil_bk_killbind.py` (después de `evil_bk.py`). La segunda de la semana *tuesday1*, en Hard. Se juega en la
+historia (`docs/specs/raymond.md`) y, después de perderla, en Freeplay (`fp_evil_bk`); no está en el mapa. Pruebas: `-song killbind`. Escenario
+`killbind-garage`, `KillbindStage` (`BkGarage.hxc`, `BKNotes.hxc`, `BKEvents.hxc` y el motor, del código público de FPS Plus).
+- 1:42, 138 BPM, velocidad 2,6; 349 notas de BF y 426 del robot. Tres pistas (`Inst`, `Voices-Player`, `Voices-Opponent`).
+- Personajes: `bf-bk` (atlas propio: preocupado desde 0:55, «Fuck dude...» a los 0:13 y el calambrazo), `bk-rival` (cantos alternativos
+  con una palabra en la cara, risas y el modo naranja), `gf-mm` y los muñecos de Dad y Einhoff.
+- **Notas** (por su tipo en el chart): `damagePlayer;X` quita un X % (sin número, 1 %) y deja como mínimo 0,001; `noHeal` no cura;
+  `forceMiss` (la X azul) no se puede acertar y no cuenta como fallo; `animSet;palabra`, el canto alternativo.
+- **Vida, la de FPS Plus** (`Scoring.hx`): SICK +1,5 %, GOOD +0,75 %, BAD 0, SHIT −1 %, largas 6 % por segundo, fallo −4 %. Con la de Psych
+  las notas del robot quitaban mucho más de lo que se curaba.
+- **Eventos**: `KB <nombre>`, con los de serie del mod ya puestos. Cámara como en Launch Sequence (fija por personaje, la mueven solo los
+  eventos, se asoma 10 px hacia cada nota y da golpes cada `camBopFreq` pulsos).
+- **Final** (96,5 a 102,6 s): `PlayState.noDeath` (nuevo) impide el game over, la vida cae a cero en 0,65 s, BF queda `stunned` (sin teclas),
+  desaparecen HUD, garaje y GF, BF se electrocuta, el robot se ríe cuatro veces y la tele se apaga. Acaba con el `endSong` de siempre.
+- Game over de antes del final: el del BF de Mario's Madness (`bf-bk-dead`; el del mod es el de FPS Plus, que no viene en la carpeta).
+
+Diferencias a propósito: los dos muñecos se ríen cuando fallas (en el mod solo Dad); la barra del robot, del color de su icono; el
+apagado de la tele se monta ya centrado (en el atlas la raya se cierra hacia un lado: `write_turn_off` centra el blanco de
+cada fotograma en la pantalla, sobre un negro); el set «worried» no tiene fallos propios (usa los normales). Sin portar: `bf-ee`/`bk-ee` (la
+tecla 9) y la música de pausa del mod.
+
+### TR-BK (Evil B01-K1LL3R, FPS Plus 1.9, 24/12/2026)
+
+El mismo importador, escenario y personajes que Killbind. La primera de la semana *tuesday1*, en Hard; la primera de las dos de la historia
+de Raymond y **se puede ganar**. Se juega en la historia y, después de ganarla, en Freeplay (`fp_evil_bk`); no está en el mapa. Pruebas: `-song tr-bk`.
+- 2:11, 133 BPM, velocidad 2,1; 286 notas de BF y 279 del robot (`damagePlayer;1.5`). Sin X ni cantos alternativos.
+- Eventos que Killbind no usa: `camBop` (golpe de cámara suelto; intensidad, duración y curva) y `camBopIntensity` (multiplica todos).
+- **Entrada** (`TRBKIntro.hxc`): el robot se enciende (`startUp`, `evil-bk/start-up`), a los 7 s se ríen los muñecos y a los 7,5 s empieza. Solo
+  la primera vez (ni en reintentos ni con `-start`); se salta manteniendo Esquivar (`HoldToSkip`).
+- Muerte y final, los normales (`bf-bk-dead` y el `endSong` de siempre). Sin el final obligado ni el apagado de Killbind.
+

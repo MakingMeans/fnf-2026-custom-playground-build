@@ -589,6 +589,21 @@ class DDTOStage extends BaseStage
 	}
 
 	// ------------------------------------------------------------------ vida
+	/**
+	 * Poems n' Thorns (24/12/2026, peticion del usuario; el mod no lo tiene): cada nota del rival quita vida, sin bajar de un 10 % de la barra. Es la
+	 * facil de W1: quita menos que Vamp y siempre bastante menos de lo que cura una nota buena (0,1).
+	 */
+	static inline final DRAIN:Float = 0.028;
+	static inline final DRAIN_FLOOR:Float = 0.2;
+
+	override function opponentNoteHit(note:Note)
+	{
+		super.opponentNoteHit(note);
+		if (songId != 'poems-n-thorns' || note.isSustainNote || play.health <= DRAIN_FLOOR) return;
+		// por drainHealth: la carta azul lo quita y su bloque lo da la vuelta. El Plaster y la Iron Plate lo bajan (healthLoss); la Skull no lo dobla
+		play.drainHealth(Math.min(DRAIN * play.healthLoss / backend.Items.skullDamage(), play.health - DRAIN_FLOOR));
+	}
+
 	override function goodNoteHit(note:Note)
 	{
 		randomizeSplashes();

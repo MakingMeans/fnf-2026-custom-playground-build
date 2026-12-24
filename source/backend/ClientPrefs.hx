@@ -334,6 +334,8 @@ class ClientPrefs {
 	inline public static function getGameplaySetting(name:String, defaultValue:Dynamic = null, ?customDefaultValue:Bool = false):Dynamic
 	{
 		if(!customDefaultValue) defaultValue = defaultData.gameplaySettings.get(name);
+		#if debug if (Raymond.playing && Raymond.BOT && name == 'botplay') return true; #end
+		if (Raymond.playing) return defaultValue; // su cancion se juega tal cual, sin botplay ni modificadores
 		return /*PlayState.isStoryMode ? defaultValue : */ (data.gameplaySettings.exists(name) ? data.gameplaySettings.get(name) : defaultValue);
 	}
 

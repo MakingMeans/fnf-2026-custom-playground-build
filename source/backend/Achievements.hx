@@ -39,6 +39,8 @@ class Achievements {
 		createAchievement('oversinging', 			{name: "Oversinging Much...?", description: "Sing for 10 seconds without going back to Idle."});
 		createAchievement('hype',					{name: "Hyperactive", description: "Finish a Song without going back to Idle."});
 		createAchievement('two_keys',				{name: "Just the Two of Us", description: "Finish a Song pressing only two keys."});
+		// la primera sesion con Raymond, acabada (24/12/2026): lo da el menu principal, la primera vez que se llega
+		createAchievement('raymond_met',			{name: "Shady Download", description: "Meet Raymond. She already knew you.", hidden: true});
 		// exploracion (los da OverworldState.checkAchievements al entrar al mapa, si la partida ya los cumple)
 		createAchievement('warp_zone',				{name: "Welcome to the Warp Zone", description: "Visit the Warp Zone."});
 		createAchievement('first_switch',			{name: "Click!", description: "Press your first switch."});

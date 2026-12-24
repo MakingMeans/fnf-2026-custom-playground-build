@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="turn-off.png">
+	<SubTexture name="off0000" x="0" y="0" width="1280" height="720" frameX="0" frameY="0" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0001" x="0" y="722" width="1280" height="720" frameX="0" frameY="0" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0002" x="0" y="1444" width="1280" height="558" frameX="0" frameY="-81" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0003" x="0" y="2004" width="1280" height="116" frameX="0" frameY="-315" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0004" x="0" y="2122" width="1280" height="28" frameX="0" frameY="-346" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0005" x="0" y="2122" width="1280" height="28" frameX="0" frameY="-346" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0006" x="0" y="2152" width="1280" height="16" frameX="0" frameY="-352" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0007" x="0" y="2152" width="1280" height="16" frameX="0" frameY="-352" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0008" x="0" y="2152" width="1280" height="16" frameX="0" frameY="-352" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0009" x="0" y="2170" width="1216" height="14" frameX="-32" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0010" x="0" y="2170" width="1216" height="14" frameX="-32" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0011" x="0" y="2186" width="518" height="11" frameX="-381" frameY="-355" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0012" x="0" y="2199" width="99" height="12" frameX="-589" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0013" x="0" y="2213" width="33" height="12" frameX="-624" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0014" x="0" y="2213" width="33" height="12" frameX="-624" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0015" x="0" y="2227" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0016" x="0" y="2242" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0017" x="0" y="2257" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0018" x="0" y="2272" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0019" x="0" y="2287" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0020" x="0" y="2302" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0021" x="0" y="2317" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0022" x="0" y="2332" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0023" x="0" y="2347" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0024" x="0" y="2362" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="off0025" x="0" y="2377" width="24" height="13" frameX="-628" frameY="-354" frameWidth="1280" frameHeight="720"/>
+</TextureAtlas>

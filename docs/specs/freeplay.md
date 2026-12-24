@@ -55,7 +55,7 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
   récord (acierto y letra: S ≥ 95, A ≥ 90, B ≥ 80, C ≥ 70, D), dificultad de Psych si hay más de una y mecánicas.
   Todo tiene su sitio fijo: el nombre y el mod van centrados en huecos de dos líneas (si no caben, encoge la letra:
   `HakureiStyle.fitBox`), así que la portada y lo de debajo no se mueven de una canción a otra.
-- Una canción cerrada: «? ? ?», portada «?» y «unlock it on the map» (o «enter its code to unlock it» si es de código).
+- Una canción cerrada: «? ? ?», portada «?» y «unlock it on the map» (o «enter its code to unlock it» si es de código, o «only Raymond can unlock it» en TR-BK y Killbind: `Raymond.lockedSongs()`).
 - Teclas: flechas, ENTER jugar, ESPACIO escuchar, CTRL modificadores, RESET borrar récord (vacío por defecto), ESC volver.
 - F abre el buscador (en las dos pantallas): lo que se escribe filtra por nombre de canción o de mod entre las abiertas
   de todos los mods; con el buscador abierto, las letras escriben (y las teclas de volumen no suenan); flechas, ENTER y ESC.

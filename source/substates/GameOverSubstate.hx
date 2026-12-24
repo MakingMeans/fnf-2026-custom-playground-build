@@ -58,6 +58,24 @@ class GameOverSubstate extends MusicBeatSubstate
 		}
 	}
 
+	/**
+	 * El game over por defecto, la calavera del cuchillo: con la musica de Mario's Madness para ese mismo dibujo (`bfexenewdeath`), sin las voces
+	 * (el usuario, 24/12/2026). Si la cancion o su escenario ponen su propia musica, se queda la suya.
+	 */
+	static inline final MARIO_DEAD:String = 'characters/bf-mm-dead';
+	/** Cada cuanto repite 'deathLoop' el mod, a 120 BPM. */
+	static inline final MARIO_LOOP:Float = 3;
+	var marioLoop:Float = -1;
+
+	function useMarioSounds()
+	{
+		if (custom != null || boyfriend.imageFile != MARIO_DEAD || loopSoundName != 'gameOver' || endSoundName != 'gameOverEnd') return;
+		loopSoundName = 'mario_madness/mario_gameovernew';
+		endSoundName = 'mario_madness/mario_retry';
+		if (boyfriend.hasAnimation('deathLoop')) boyfriend.animation.getByName('deathLoop').looped = false;
+		marioLoop = 0;
+	}
+
 	var charX:Float = 0;
 	var charY:Float = 0;
 
@@ -77,6 +95,7 @@ class GameOverSubstate extends MusicBeatSubstate
 		}
 		boyfriend.skipDance = true;
 		add(boyfriend);
+		useMarioSounds();
 
 		if(deathSoundName.length > 0) FlxG.sound.play(Paths.sound(deathSoundName)); // '' = sin sonido (game over propio)
 		FlxG.camera.scroll.set();
@@ -86,6 +105,7 @@ class GameOverSubstate extends MusicBeatSubstate
 
 		camFollow = new FlxObject(0, 0, 1, 1);
 		camFollow.setPosition(boyfriend.getGraphicMidpoint().x + boyfriend.cameraPosition[0], boyfriend.getGraphicMidpoint().y + boyfriend.cameraPosition[1]);
+		if (backend.Raymond.playing) camFollow.y += 110; // que su cuadro no tape a BF
 		FlxG.camera.focusOn(new FlxPoint(FlxG.camera.scroll.x + (FlxG.camera.width / 2), FlxG.camera.scroll.y + (FlxG.camera.height / 2)));
 		FlxG.camera.follow(camFollow, LOCKON, 0.01);
 		add(camFollow);
@@ -142,6 +162,7 @@ class GameOverSubstate extends MusicBeatSubstate
 			custom.sub = this;
 			custom.create();
 		}
+		if (backend.Raymond.playing) raymondTaunts();
 
 		super.create();
 	}
@@ -164,6 +185,11 @@ class GameOverSubstate extends MusicBeatSubstate
 			}
 			justPlayedLoop = true;
 		}
+		else if (marioLoop >= 0 && !isEnding && boyfriend.getAnimationName() == 'deathLoop' && (marioLoop += elapsed) >= MARIO_LOOP)
+		{
+			marioLoop -= MARIO_LOOP;
+			boyfriend.playAnim('deathLoop', true);
+		}
 
 		if(!isEnding)
 		{
@@ -172,7 +198,7 @@ class GameOverSubstate extends MusicBeatSubstate
 				if(custom == null || custom.canConfirm())
 					endBullshit();
 			}
-			else if (controls.BACK)
+			else if (controls.BACK && !backend.Raymond.playing)
 			{
 				exitToMenu();
 			}
@@ -204,6 +230,28 @@ class GameOverSubstate extends MusicBeatSubstate
 			}
 		}
 		PlayState.instance.callOnScripts('onUpdatePost', [elapsed]);
+	}
+
+	/** Raymond se burla debajo, sin su dibujo; de vez en cuando se le oye la risa. No hay «volver»: solo reintentar. */
+	function raymondTaunts()
+	{
+		var tries:Int = backend.Raymond.count('raymondTries');
+		var dialogue:objects.RaymondDialogue = new objects.RaymondDialogue(90, 500, 1100, 196);
+		var hint:FlxText = objects.UndertaleUI.text(90, 646, 1066, '[ENTER] Try again', objects.UndertaleUI.GRAY, RIGHT);
+		dialogue.arrow = false;
+		for (spr in ([dialogue, hint] : Array<FlxSprite>))
+		{
+			spr.visible = false;
+			spr.cameras = [PlayState.instance.camOther];
+			add(spr);
+		}
+		new FlxTimer().start(1.4, function(_)
+		{
+			if (isEnding) return;
+			if (tries % 4 == 2) FlxG.sound.play(Paths.sound('raymond/laugh_short'), 1);
+			dialogue.say(backend.Raymond.gameOverLine(tries));
+			hint.visible = true;
+		});
 	}
 
 	public var isEnding(default, null):Bool = false;
@@ -272,7 +320,7 @@ class GameOverSubstate extends MusicBeatSubstate
 			if(endSoundName.length > 0) FlxG.sound.play(Paths.music(endSoundName));
 			new FlxTimer().start(custom != null ? custom.endFadeDelay : 0.7, function(tmr:FlxTimer)
 			{
-				FlxG.camera.fade(FlxColor.BLACK, custom != null ? custom.endFadeTime : 2, false, function()
+				FlxG.camera.fade(FlxColor.BLACK, custom != null ? custom.endFadeTime : marioLoop >= 0 ? 1.3 : 2, false, function()
 				{
 					MusicBeatState.resetState();
 				});

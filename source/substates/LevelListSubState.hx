@@ -400,7 +400,7 @@ class LevelListSubState extends MusicBeatSubstate
 	}
 
 	// ------------------------------------------------------------------ iconos
-	/** El icono de la barra de vida de una cancion, de su semana; sin el suyo (o con el generico del pack Vocaloid), el de Miku. */
+	/** El icono de la barra de vida de una cancion, de su semana; sin el suyo (o con el generico del pack Vocaloid), el de Miku. Las que canta Teto traen el suyo en fp_vocaloid.json. */
 	static function iconFor(song:String):String
 	{
 		if (songIcons == null)

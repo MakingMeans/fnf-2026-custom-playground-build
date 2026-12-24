@@ -95,6 +95,22 @@ class UndertaleUI
 	public static function picture(x:Float, y:Float, image:String, scale:Float):FlxSprite
 		return pixelated(new FlxSprite(x, y).loadGraphic(Paths.image(image)), scale);
 
+	/** El tajo del cuchillo de Undertale (spr_strike), con su sonido: cae sobre (x, y). `scale` 2, el tamano de un alma de 32 px. */
+	public static function slash(x:Float, y:Float, scale:Float = 2):FlxSprite
+	{
+		FlxG.sound.play(Paths.sound('dustin/undertale/snd_laz'));
+		var cut:FlxSprite = new FlxSprite().loadGraphic(Paths.image('raymond/slash'), true, 26, 110);
+		cut.antialiasing = false;
+		cut.scrollFactor.set();
+		cut.animation.add('cut', [for (i in 0...6) i], 14, false);
+		cut.scale.set(scale, scale);
+		cut.updateHitbox();
+		cut.setPosition(x - 13 * scale, y - 72 * scale); // lo mas largo del tajo, a esa altura
+		cut.animation.finishCallback = _ -> cut.visible = false;
+		cut.animation.play('cut');
+		return cut;
+	}
+
 	static function pixelated(spr:FlxSprite, scale:Float):FlxSprite
 	{
 		spr.antialiasing = false;

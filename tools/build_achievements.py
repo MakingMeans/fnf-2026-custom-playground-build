@@ -57,6 +57,10 @@ def imagen(ruta):
     return im.crop(im.getbbox())
 
 
+def recorte(im):
+    return im.crop(im.getbbox())
+
+
 def flecha(columna, fila=1):
     """La flecha de pixel del juego (17x17): fila 0, la gris de la linea de notas; fila 1, la nota, pintada como RGBPalette.hx."""
     hoja = Image.open(os.path.join(IMG, 'pixelUI', 'noteSkins', 'NOTE_assets.png')).convert('RGBA')
@@ -243,6 +247,8 @@ def logros_otros(bf):
         'oversinging': logro('canciones', smw('note_block'), 90, numero='10'),
         'hype': logro('canciones', smw('starman_1'), 90),
         'two_keys': logro('canciones', juntas(flecha(0), flecha(3)), 60),
+        # Raymond (24/12/2026): la pequeña del «Girls are now playing...» de sus visitas
+        'raymond_met': logro('oculto', recorte(imagen('raymond/girls.png').crop((0, 0, 48, 48))), 100),
         'debugger': logro('oculto', smw('message_block'), 90),
         'pessy_easter_egg': logro('oculto', smw('pink_berry'), 90),
     }
@@ -252,7 +258,9 @@ def main():
     out = OUT
     if '--out' in sys.argv: out = sys.argv[sys.argv.index('--out') + 1]
     os.makedirs(out, exist_ok=True)
+    solo = [a for a in sys.argv[1:] if not a.startswith('--') and a != out]  # sin nada, todos
     for name, im in logros().items():
+        if solo and name not in solo: continue
         # los dos ocultos de Psych viven en base_game (los demas, en shared)
         sitio = out
         if out == OUT and name in ('debugger', 'pessy_easter_egg'):

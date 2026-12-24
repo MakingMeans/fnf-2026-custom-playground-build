@@ -3,7 +3,7 @@
 Última revisión: 23/12/2026 (bloque grande: cinco portadas, una canción en cada nodo del mapa y mecánicas nuevas en W4, W5, W1 y W3)
 
 Todas las canciones del juego (sin contar los tutoriales): en qué estado están, cuánto duran, lo
-difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **164** en el juego: **156 en el mapa**, una en cada
+difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **166** en el juego: **156 en el mapa**, una en cada
 nodo y ninguna repetida (los remixes, en el nodo de su normal), y ocho sin nodo. Las del mapa se abren en Freeplay al llegar a su nodo. De las
 otras ocho, seis se abren con un código (PoPiPo, Spoken For, Human, Glitcher, Choma y Miku) y dos están siempre abiertas (Daisuki y You Are).
 Las de Vocaloid no van nunca en un nodo con secreto ni en un castillo. No queda ninguna anotada.
@@ -35,7 +35,7 @@ mirar a mano, en `BACKLOG.md`). Crossed Out y Choma, las dos últimas, entraron 
 y Crossed Out Nightmare, que pidió aparte, esa misma tarde. Barnacles (Bikini Horrors) entró el 18/12/2026 por la tarde (Atrocity Showdown se quitó ese día). Las quince últimas, la noche del
 18 al 19/12/2026: cuatro de Bikini Horrors, dos de Project Funkin, Launch Sequence, tres de Vs Sonic.exe, tres de Mario's Madness,
 Night of Nights (Classic) y Perfect Math. Las cuatro de FNF 2024 Copy-Paste, el 19/12/2026 por la noche.
-En total, 130. Las cinco últimas (23/12/2026): las tres de Mew4Mew y Too Slow y Hellbent (Vs Sonic.exe).
+En total, 132. Las siete últimas: las tres de Mew4Mew, Too Slow y Hellbent (Vs Sonic.exe) (23/12/2026), y TR-BK y Killbind, de la historia de Raymond (24/12/2026).
 
 | Canción | Archivos | Mod | Duración | Dificultad | Mecánicas | Mundo y nodo |
 |---|---|---|---|---|---|---|
@@ -104,7 +104,7 @@ En total, 130. Las cinco últimas (23/12/2026): las tres de Mew4Mew y Too Slow y
 | Ievan Polkka BF Mix | `ievan-polkka-bf-mix` | Pack Vocaloid V10 | 2:26 · corta | Fácil | Ninguna (canta solo BF; en el concierto de Project Funkin, con su Miku y su BF; midscroll y barra del pack) | W2X · `x2-6` (remix) |
 | High School Conflict | `high-school-conflict` | Doki Doki Takeover Plus | 1:56 · corta | Fácil | Ninguna (colegio pixel de la semana 6 con Monika) | W1 · `w1-9` |
 | Your Reality | `your-reality` | Doki Doki Takeover Plus | 3:00 · media | Fácil | Ninguna (el jugador es Senpai; Monika canta) | W2 · `w2-2` |
-| Poems n' Thorns | `poems-n-thorns` | Doki Doki Takeover Plus | 2:18 · corta | Fácil | Ninguna (Monika y Senpai a dúo; las chicas del fondo, asustadas) | W1 · `w1-3` |
+| Poems n' Thorns | `poems-n-thorns` | Doki Doki Takeover Plus | 2:18 · corta | Fácil | Las notas del rival quitan un poco de vida, sin bajar del 10 % (añadido, 24/12/2026). Monika y Senpai a dúo; las chicas del fondo, asustadas | W1 · `w1-3` |
 | Your Demise | `your-demise` | Doki Doki Takeover Plus | 2:42 · corta | Normal | Notas de Markov que matan; Monika borra una de tus flechas 8 s | W4 · `w4-8` |
 | Beathoven (Natsuki Mix) | `beathoven-(natsuki-mix)` | Doki Doki Takeover Plus | 1:48 · corta | Fácil | **Cupcakes quemados** (nuestro): 24 notas malas que quitan un 15 % (festival de noche con las Dokis bailando al fondo). Carta roja | W6 · `w6-3` |
 | It's Complicated (Sayori Mix) | `its-complicated-(sayori-mix)` | Doki Doki Takeover Plus | 2:27 · corta | Fácil | Ninguna (festival) | W11 · `castillo` |
@@ -169,6 +169,8 @@ En total, 130. Las cinco últimas (23/12/2026): las tres de Mew4Mew y Too Slow y
 | Mew 4 Mew (Meaner Mix) | `mew-4-mew-(meaner-mix)` | Mew4Mew | 2:30 · corta | Muy difícil | Flechas que giran, se voltean, aparecen de golpe y aceleran (quietas con la carta morada) | W3X · `x3-2` (remix) |
 | Too Slow | `too-slow` | Vs Sonic.exe | 3:37 · media | Normal | Static Note (al fallarla, estática y temblor); las flechas ondulan en un tramo; sustos; pantalla partida | W2X · `x2-5` |
 | Hellbent | `hellbent` | Vs Sonic.exe | 3:23 · media | Difícil | Las flechas del rival se van dentro del escenario; un tramo lo toca el juego | W13 · `castillo-isla` |
+| TR-BK | `tr-bk` | Evil B01-K1LL3R | 2:12 · corta | Fácil | Las notas del robot quitan vida (no matan) | Ninguno: la primera apuesta de Raymond; después, en Freeplay |
+| Killbind | `killbind` | Evil B01-K1LL3R | 1:43 · corta | Normal | Las notas del robot quitan vida (no matan); al final salen X que no se pueden pulsar y se pierde siempre | Ninguno: el todo o nada de Raymond; después, en Freeplay |
 
 ## Revisadas, falta jugarlas más (arreglos del 16/12/2026)
 
@@ -388,6 +390,8 @@ Salen de los archivos de cada canción, no de jugarlas a mano: si al jugarla te 
 | Future Sound | 570 | 3,3 | 6,0 | 180 |
 | Fantasy Girl 01 | 560 | 3,0 | 10,6 | 200 |
 | Launch Sequence | 452 | 4,3 | 6,0 | 114 |
+| TR-BK | 286 | 2,4 | 7,2 | 133 |
+| Killbind | 349 | 3,7 | 9,0 | 138 |
 | Night of Nights (Classic) | 664 | 4,0 | 7,4 | 260 |
 | Su Vecindad | 520 | 3,8 | 10,8 | 172 |
 | Blackened | 1.217 | 4,8 | 11,4 | 145 |

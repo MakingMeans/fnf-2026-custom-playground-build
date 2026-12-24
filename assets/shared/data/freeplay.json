@@ -274,6 +274,15 @@
    ]
   },
   {
+   "id": "evil_bk",
+   "name": "Evil B01-K1LL3R",
+   "songs": [
+    "launch-sequence",
+    "tr-bk",
+    "killbind"
+   ]
+  },
+  {
    "id": "extras",
    "name": "Extras",
    "songs": [
@@ -287,7 +296,6 @@
     "glitcher-2026-ver",
     "laughing-fit",
     "ievan-polkka-bf-mix",
-    "launch-sequence",
     "perfect-math",
     "yararara",
     "world-of-chaos"
@@ -1062,7 +1070,9 @@
    "mod": "Doki Doki Takeover Plus",
    "difficulty": 2,
    "length": 139,
-   "mechanics": []
+   "mechanics": [
+    "Health drain"
+   ]
   },
   "your-demise": {
    "mod": "Doki Doki Takeover Plus",
@@ -1469,6 +1479,32 @@
     "Invisible arrows"
    ]
   },
+  "launch-sequence": {
+   "mod": "Evil B01-K1LL3R",
+   "difficulty": 6,
+   "length": 114,
+   "mechanics": [
+    "Middlescroll",
+    "Overheating"
+   ]
+  },
+  "tr-bk": {
+   "mod": "Evil B01-K1LL3R",
+   "difficulty": 2,
+   "length": 132,
+   "mechanics": [
+    "Health drain"
+   ]
+  },
+  "killbind": {
+   "mod": "Evil B01-K1LL3R",
+   "difficulty": 5,
+   "length": 103,
+   "mechanics": [
+    "Health drain",
+    "Rigged ending"
+   ]
+  },
   "akage-reimagined": {
    "mod": "Akage Reimagined",
    "difficulty": 8,
@@ -1550,15 +1586,6 @@
    "difficulty": 4,
    "length": 147,
    "mechanics": []
-  },
-  "launch-sequence": {
-   "mod": "Evil B01-K1LL3R",
-   "difficulty": 6,
-   "length": 114,
-   "mechanics": [
-    "Middlescroll",
-    "Overheating"
-   ]
   },
   "perfect-math": {
    "mod": "Cirno's Funky Rappin'",

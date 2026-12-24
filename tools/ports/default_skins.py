@@ -11,6 +11,7 @@ Uso: python -I -X utf8 tools/ports/default_skins.py
 """
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -89,6 +90,9 @@ def main():
     dead = {'no_antialiasing': False, 'image': 'characters/bf-mm-dead', 'position': [-170, 70], 'healthicon': 'bf', 'flip_x': True, 'healthbar_colors': [49, 176, 209], 'camera_position': [0, 0],
             'sing_duration': 4, 'scale': 1, 'animations': anims(DEAD, ('deathLoop',))}
     save(os.path.join(SHARED, 'bf-mm-dead.json'), dead)
+    # su música, sin las voces de Mario (GameOverSubstate del mod, `bfexenewdeath`); el golpe es el mismo fnf_loss_sfx que ya trae el juego
+    for name in ('mario_gameovernew', 'mario_retry'):
+        shutil.copyfile(os.path.join(MOD, 'shared', 'music', name + '.ogg'), os.path.join(BASE, '..', 'music', 'mario_madness', name + '.ogg'))
     # las de origen Codename (vs-bf) cuentan desde los pies: -208 y -768 de más, como vs-bf-dead respecto a bf-dead
     change(os.path.join(BASE, 'vs-bf-dead.json'), 'bf-mm-dead', DEAD, ('deathLoop',), position=[-170 - 208, 70 - 768])
     gf = json.load(open(os.path.join(SHARED, 'gf.json'), encoding='utf-8'))

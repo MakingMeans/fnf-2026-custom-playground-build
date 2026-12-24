@@ -136,7 +136,7 @@ def write_character(folder, name, anims, *, player, icon='bk', position=(0, 0), 
     cn.write_json(dst('characters', name + '.json'), {
         'animations': animations, 'image': image, 'scale': 1, 'sing_duration': 4, 'healthicon': icon,
         'position': [round(-(x1 - x0) / 2 + position[0]), round(-(y1 - y0) + position[1])], 'camera_position': camera,
-        'flip_x': player, 'no_antialiasing': False, 'healthbar_colors': [102, 255, 51], 'vocals_file': '',
+        'flip_x': player, 'no_antialiasing': False, 'healthbar_colors': [97, 32, 42], 'vocals_file': '',
         '_editor_isPlayer': player,
     })
     cn.add_to_list(os.path.join(LISTS, 'data', 'characterList.txt'), name)
@@ -195,7 +195,8 @@ def main():
     })
     cn.add_to_list(os.path.join(LISTS, 'data', 'stageList.txt'), 'bk-garage')
     cn.write_json(dst('weeks', 'fp_evil_bk.json'), {
-        'songs': [['Launch Sequence', 'bk', [126, 38, 50]]],
+        # TR-BK y Killbind (evil_bk_killbind.py) son de la historia de Raymond: cerradas en Freeplay hasta jugarlas con ella
+        'songs': [[name, 'bk', [126, 38, 50]] for name in ('Launch Sequence', 'TR-BK', 'Killbind')],
         'weekCharacters': ['', 'bf', 'gf'], 'weekBackground': 'stage', 'storyName': 'Tuesday 1', 'weekBefore': '',
         'weekName': 'Evil B01-K1LL3R', 'startUnlocked': True, 'difficulties': '', 'hideStoryMode': True,
         'hideFreeplay': False,

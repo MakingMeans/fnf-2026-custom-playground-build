@@ -101,6 +101,14 @@ class TitleState extends MusicBeatState
 			MusicBeatState.switchState(new FlashingState());
 			return;
 		}
+		// la primera sesion con Raymond, o una visita suya: despues vuelve aqui (backend/Raymond)
+		if (!initialized && backend.Raymond.due())
+		{
+			FlxTransitionableState.skipNextTransIn = true;
+			FlxTransitionableState.skipNextTransOut = true;
+			MusicBeatState.switchState(new RaymondState(backend.Raymond.firstScene()));
+			return;
+		}
 
 		persistentUpdate = persistentDraw = true;
 		Conductor.bpm = 154;

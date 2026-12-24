@@ -1,6 +1,7 @@
 """Icono del ejecutable (20/12/2026, eligio la A): 夜, la letra de "noche" de la intro (金曜夜奏), blanca con brillo rosa
 sobre morado oscuro. A 48 px o mas, en KaiTi (la de la intro) con brillo; a 16 y 32, en Yu Gothic Bold, que se lee mejor.
-Las fuentes son las de Windows. Escribe art/icons/icon16, icon32, icon64 e iconOG (600), los que usa Project.xml.
+Las fuentes son las de Windows. Escribe art/icons/night/ (16, 32, 64 e iconOG de 600). Desde el 24/12/2026 la build se compila con el
+icono de FNF (art/icons/) y este lo pone el propio juego tras el susto de Raymond (tools/build_raymond.py, docs/specs/raymond.md).
 
 uso: python -I tools/build_exe_icon.py"""
 import os
@@ -39,5 +40,5 @@ def icon(n):
 
 if __name__ == '__main__':
     for n, name in ((16, 'icon16'), (32, 'icon32'), (64, 'icon64'), (600, 'iconOG')):
-        icon(n).save(os.path.join(REPO, 'art', 'icons', name + '.png'))
+        icon(n).save(os.path.join(REPO, 'art', 'icons', 'night', name + '.png'))
         print('hecho', name)

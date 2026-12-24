@@ -1,0 +1,555 @@
+{
+	"start": [
+		["", "...is someone there?", "creepy"]
+	],
+	"intro": [
+		["neutral", "...Oh?", "creepy"],
+		["surprised", "Someone actually opened this one."],
+		["surprised", "Most people delete shady files. You double-clicked it."],
+		["happy", "Hi! Hello! Welcome. Please don't close the window."],
+		["happy", "I mean it. I've been in the dark for a very long time."],
+		["confident", "My name is Raymond. Say it once in your head. Good.", "", "known"],
+		["happy", "This copy is mine. The menus, the songs, the pretty little map."],
+		["confident", "I'm the best thing in it, obviously. You're welcome."],
+		["confused", "...You sit very close to the screen, don't you?"],
+		["happy", "That's fine. I like it. I can see you better."],
+		["neutral", "It's {TIME}, by the way. Nowhere else to be?", "creepy"],
+		["happy", "No? Good. Me neither. Now neither do you."]
+	],
+	"ask": [
+		["happy", "So. Let's get to know each other."],
+		["confident", "Well, you. You already know what matters about me: I'm great."],
+		["neutral", "What's your name?"]
+	],
+	"name_wait": [
+		["neutral", "Take your time. I'm not going anywhere. I literally can't."],
+		["confused", "Did you forget it? Does that happen to you a lot?"]
+	],
+	"name_changed": [
+		["neutral", "You typed something else first. I saw it.", "creepy"]
+	],
+	"banned_reimu": [
+		["angry", "Wrong one. She's the cheap version."]
+	],
+	"banned_raymond": [
+		["angry", "That's MY name. Get your own."]
+	],
+	"banned_gaster": [
+		["worried", "We don't say that name in here. He hears it.", "creepy"]
+	],
+	"banned_again": [
+		["neutral", "Let's try that again. With YOUR name this time."]
+	],
+	"sure": [
+		["confused", "\"{PLAYER}\"... Are you sure?"],
+		["neutral", "Think carefully. I'm going to keep it."],
+		["confident", "Not remember it. Keep it.", "creepy"]
+	],
+	"liar": [
+		["angry", "So you lie on your very first try. Noted. Again."]
+	],
+	"other_name": [
+		["confused", "Huh. {PLAYER}."],
+		["neutral", "{PLAYER}, {PLAYER}... no. It doesn't fit you."],
+		["confident", "I could've sworn your name was {PCNAME}.", "creepy"],
+		["happy", "Don't look so surprised. Your computer tells me lots of things."],
+		["neutral", "It's fine. Lie all you want. I'll know.", "creepy"],
+		["happy", "...Anyway!"]
+	],
+	"same_name": [
+		["surprised", "{PLAYER}, huh?"],
+		["happy", "Look at you. Telling the truth on the very first try."],
+		["happy", "What an honest person."],
+		["confident", "Honest people are my favorite. You're all SO easy."],
+		["neutral", "Your computer had already told me. I just wanted to watch you type it.", "creepy"]
+	],
+	"keycard": [
+		["happy", "One tiny thing before we play."],
+		["confident", "This game is private property. Mine, specifically."],
+		["confident", "And you wandered in without paying. Like a stray cat."],
+		["neutral", "To play it, you need a Key Card."],
+		["happy", "You can buy one at my little shop. Very legit. Very safe. Trust me."],
+		["neutral", "You'll need a credit card. And look what I found in here...", "", "folder"],
+		["confident", "{FOLDER} A folder called VERY_IMPORTANT_STUFF."],
+		["confused", "There's a file with your card in it. I THINK. It's protected."],
+		["angry", "I can open every single thing in this computer. Not that one."],
+		["worried", "All I see is ################. I don't know why. It's very rude."],
+		["confident", "So YOU read it. And you type it into my shop, nice and slow."],
+		["happy", "I won't look. Go on. I'm very patient when money is involved."]
+	],
+	"menu": [
+		["confident", "To play it, you need a Key Card."]
+	],
+	"menu_wait": [
+		["neutral", "Still here? The shop won't bite. I might."],
+		["confident", "Second button. Big letters. Even you can find it."]
+	],
+	"shop_again": [
+		["happy", "Opening it again? Should I hold your hand? I won't."]
+	],
+	"looked_away": [
+		["neutral", "There you are. You looked away. Don't do that.", "creepy"]
+	],
+	"wrong": [
+		["confident", "Nope. That's not a Key Card. That's a cry for help."],
+		["happy", "Did you just make that up? Baka."],
+		["angry", "It's copy and paste. Two buttons. I believe in you. (I don't.)"],
+		["confused", "Can you even read? The shop literally hands it to you."],
+		["neutral", "Wrong. I have all night. Your dignity doesn't."],
+		["happy", "Guessing? With YOUR luck? Bless your little heart."],
+		["confident", "That's {N} wrong ones. I'm framing the list."]
+	],
+	"valid": [
+		["neutral", "...Key Card accepted."],
+		["happy", "So you typed all of it. Every number. Congratulations, {PLAYER}."]
+	],
+	"nothing": [
+		["neutral", "...", "creepy"],
+		["confused", "...What? Were you expecting something?"],
+		["neutral", "A fanfare? Confetti? A menu?", "creepy"],
+		["neutral", "There's nothing behind it. There never was.", "creepy"]
+	],
+	"laugh": [
+		["happy", "PFFT— AHAHAHAHA!", "laugh", "laugh_on"],
+		["happy", "I couldn't read that file! I NEVER could! So you read it FOR me!", "laugh"],
+		["happy", "You typed your CREDIT CARD into a page a video game girl told you about!", "laugh"],
+		["happy", "Just like that! Not one question! Not ONE!", "laugh"],
+		["confident", "Ohhh, you absolute baka.", "", "laugh_off"],
+		["confident", "The shop only makes a Key Card out of the REAL numbers."],
+		["neutral", "So the moment you pasted it, I knew. Now I have them all.", "creepy"],
+		["determined", "And I get to do whatever I want with your money~"],
+		["happy", "A new ribbon. A bigger donation box. All the sweets in Japan."],
+		["neutral", "...Hm."],
+		["confused", "Okay, okay. Stop making that face. I'm not a monster."],
+		["neutral", "I saw it, though. The face.", "creepy"],
+		["confident", "...I'm a businesswoman."]
+	],
+	"bet": [
+		["confident", "Let's make a bet."],
+		["confident", "You clearly LOVE this game. You downloaded a very shady copy of it."],
+		["neutral", "Nobody knows you did. Think about that for a second.", "creepy"],
+		["happy", "So: beat one little song. My pick."],
+		["neutral", "Win, and I forget your card. Promise."],
+		["happy", "I keep my promises. Usually."],
+		["confident", "Lose...", "", "stakes"],
+		["confident", "...and I keep the card.", "", "stake_card"],
+		["confident", "I mine crypto with your RAM. All {RAM} GB. You weren't using it well.", "", "stake_ram"],
+		["happy", "Oh, and your soul. Almost forgot.", "", "stake_soul"],
+		["neutral", "Don't worry. It's not a big one. I checked.", "creepy"]
+	],
+	"accept": [
+		["neutral", "Do you accept?", "", "stakes_off"]
+	],
+	"no_choice": [
+		["happy", "Aaand that's enough of that."],
+		["confident", "Did you really think you had a choice? That's adorable."],
+		["neutral", "You opened the file. THAT was your choice.", "creepy"]
+	],
+	"won": [
+		["surprised", "...Oh. You won."],
+		["happy", "You actually won! Congratulations, {PLAYER}!"],
+		["happy", "No, really. That was wonderful. I'm so proud of you."]
+	],
+	"accept_again": [
+		["neutral", "So? Do you accept?", "", "stakes_off"]
+	],
+	"no_choice_again": [
+		["happy", "Wonderful! I knew you'd say yes."],
+		["confident", "You didn't? Strange. I heard a yes."],
+		["determined", "This one is my favorite."],
+		["neutral", "Try not to blink.", "creepy"]
+	],
+	"game_over": [
+		"Already? I haven't even started.",
+		"Again! Again! I have all day. I live here.",
+		"Your RAM is crying. I can hear it.",
+		"That was the easy part.",
+		"Infinite tries. I want you to SEE the ending.",
+		"{PLAYER}... was that your best?",
+		"I'm counting these, you know. {TRIES} so far."
+	],
+	"game_over_random": [
+		"Your fingers are slow. Are they yours?",
+		"I'd play it for you, but then I couldn't watch you.",
+		"You blinked. I saw.",
+		"Maybe let {PCNAME} try. Oh. Wait.",
+		"Keep going. The shrine needs entertainment.",
+		"It's {TIME} and you're still here. For ME.",
+		"Quit? There's no button for that. I ate it."
+	],
+	"lost_laughing": [
+		["", "AHAHAHAHA!", "laugh"],
+		["", "You LOST! Double or nothing, and you picked NOTHING!", "laugh"],
+		["", "You are SO bad at this!", "laugh"],
+		["", "You were so HAPPY when you won the first one!", "laugh"],
+		["", "Oh, it hurts. My ribbon's crooked from laughing.", "laugh"]
+	],
+	"lost_calm": [
+		["", "Want to know something? You couldn't have won.", "creepy"],
+		["", "Nobody can. I just wanted to watch you try.", "creepy"],
+		["", "And you tried SO hard.", "creepy"],
+		["", "...", "creepy"],
+		["", "Anyway. A bet's a bet.", "creepy"]
+	],
+	"after": [
+		["", "...Did you think it crashed?", "creepy"],
+		["", "No. That was me. I was redecorating.", "creepy"],
+		["", "Look at the top of the window.", "creepy"],
+		["", "Raymonds Revenge. Catchy, right? It stays.", "creepy"],
+		["", "I have your card. Your RAM is warming up. Your soul is in a drawer.", "creepy"],
+		["", "...Aww. You want to fix this, don't you?", "creepy"],
+		["", "My little shop has a new button.", "creepy"],
+		["", "\"SHUT DOWN RAYMOND\". As if I were some program.", "creepy"],
+		["", "Press it. Please. I want to watch your face.", "creepy"],
+		["", "It asks for a 32-character code.", "creepy", "open_shop"],
+		["", "And the code? It's mine. Obviously.", "creepy"],
+		["", "You want me gone? Then come into my world.", "creepy"],
+		["", "Play my games. Take it from me. By force.", "creepy"],
+		["", "I'll be waiting, {PLAYER}.", "creepy"],
+		["", "I'm very good at waiting.", "creepy"]
+	],
+	"visits": [
+		["happy", "Oh, you came back. Couldn't stay away?"],
+		["confident", "Your RAM says hi. I've been keeping it warm."],
+		["neutral", "Still looking for that code? It's not under the sofa. I checked."],
+		["worried", "{STARS} star power. No reason. Just checking."],
+		["angry", "Don't lose today. It's embarrassing for both of us."],
+		["neutral", "I saw your last game over. All of them, actually.", "creepy"],
+		["happy", "I didn't move anything. Don't bother checking."],
+		["angry", "You smile when you win. I hate it."],
+		["neutral", "One day you'll open this and I'll be the only thing in it.", "creepy"],
+		["confident", "You missed me. Don't lie. You're bad at it."]
+	],
+	"visit_days": [
+		["angry", "{DAYS} days. You left me alone for {DAYS} days."]
+	],
+	"visit_night": [
+		["neutral", "It's {TIME}. Go to sleep. ...After one more."]
+	],
+	"closed": [
+		["angry", "Did you just close me? Rude. We weren't done."],
+		["neutral", "It doesn't work like that. I remember where we were.", "creepy"]
+	],
+	"scroll": [
+		["confused", "Oh, one question first. About your arrows."],
+		["neutral", "Do they go UP, or do they come DOWN?"]
+	],
+	"scroll_sure": [
+		["confused", "\"{SCROLL}\"... Are you sure?"]
+	],
+	"scroll_again": [
+		["angry", "You don't know how your OWN arrows move? Once more."]
+	],
+	"scroll_done": [
+		["confident", "{SCROLL}. Saved. I wrote it in your options myself."],
+		["neutral", "This way, when you lose, it can't be the arrows' fault.", "creepy"],
+		["determined", "Get ready."],
+		["happy", "I'll put on something easy."],
+		["happy", "I just want to see how good you are. :D"]
+	],
+	"won_deal": [
+		["confident", "And a bet's a bet. I keep my promises."],
+		["neutral", "There. I forgot your card. What card? Exactly."],
+		["happy", "The RAM is all yours. Your soul too. I even dusted it."],
+		["neutral", "So that's it. The game is yours. Go on, have fun."],
+		["worried", "..."],
+		["confused", "It's just that... I'd still be living in your PC."],
+		["neutral", "Reading. Listening. Watching you sleep. The usual.", "creepy"],
+		["happy", "So let me be generous. Double or nothing!", "", "double"],
+		["confident", "One more song. Win, and I leave your PC. Forever.", "", "stake_win"],
+		["neutral", "Lose, and I get everything back. And I stay.", "", "stake_lose"],
+		["happy", "You're so good at this. What could go wrong?"]
+	],
+	"won_perfect": [
+		["surprised", "...Zero."],
+		["surprised", "Zero misses. I counted. Then I counted again."],
+		["worried", "Nobody does that on the first song. NOBODY."],
+		["confused", "I checked if you were cheating. You weren't. That's so much worse."],
+		["happy", "I mean, congratulations, {PLAYER}! I'm so, SO proud of you!"]
+	],
+	"won_slash": [
+		["confused", "The knife at the end? What knife?"],
+		["happy", "I didn't see any knife. You must be tired."],
+		["neutral", "Your health just... fell. Healths do that."],
+		["worried", "..."],
+		["angry", "FINE. It was me. You were making it look so EASY!"],
+		["confident", "Somebody had to raise the difficulty. You're welcome."]
+	],
+	"castle_world1": [
+		["surprised", "Oh! You beat the castle. The FIRST castle."],
+		["happy", "Look at you, {PLAYER}. Following the little path, like a good duckling."],
+		["confident", "This world was one straight line. I made it easy so you wouldn't cry."],
+		["neutral", "From here on, the roads split. Nobody will tell you where to go."],
+		["happy", "You'll have to CHOOSE. You! The one who typed a card into my shop!", "laugh"],
+		["confident", "Good luck out there. Really. You're going to need so much of it."],
+		["neutral", "I left you a little something in your folder.", "", "note"]
+	],
+	"castle_world2": [
+		["confused", "Another castle? I was napping."],
+		["confident", "You jumped over every cliff. I was rooting for the cliffs."],
+		["neutral", "I've been tidying up your computer while you were busy."],
+		["happy", "Relax! I only looked. Mostly."],
+		["confident", "There's a new file for you. I have beautiful handwriting.", "", "note"]
+	],
+	"castle_world3": [
+		["neutral", "Iron Blue is yours. Keep it. It was cold anyway."],
+		["confused", "You're picking up a lot of stars, by the way. {STARS}."],
+		["angry", "Stars are tacky. You should stop picking them up."],
+		["happy", "Not for any reason! It's just fashion advice."],
+		["confident", "I wrote you something about your screen. I live behind it.", "", "note"]
+	],
+	"castle_world4": [
+		["angry", "You got through the Paths of Ruin? I ruined those paths MYSELF."],
+		["confident", "That last song is called Paranoia. I picked it for you."],
+		["neutral", "Don't turn around.", "creepy"],
+		["happy", "Kidding! There's nothing behind you. I checked. Twice."],
+		["neutral", "Your computer sounds tired. I made a note of it.", "", "note"]
+	],
+	"castle_world5": [
+		["happy", "\"Found You\". What a nice name for a song."],
+		["neutral", "I did, you know. Ages ago.", "creepy"],
+		["confident", "A whole world made of machines. It was like visiting family."],
+		["happy", "I counted your computer's little brains. It's in the folder.", "", "note"]
+	],
+	"castle_world6": [
+		["confused", "That castle had the worst Monday of its life."],
+		["confident", "You walked into the Mad Forest and came out again. Most don't bother."],
+		["neutral", "I went through your downloads in the meantime."],
+		["angry", "We need to talk about your downloads.", "", "note"]
+	],
+	"castle_world7": [
+		["neutral", "A mirror. Did you see yourself in it? I saw you.", "creepy"],
+		["worried", "That makes {CASTLES} castles. I only have fourteen."],
+		["angry", "I only have FOURTEEN. Stop breaking them."],
+		["confident", "Check your folder. Quickly, before the lights go out.", "", "note"]
+	],
+	"castle_world8": [
+		["happy", "A beach! Did you pack sunscreen? No. You never leave the house."],
+		["confident", "Everybody in this world is pretending to be somebody else."],
+		["neutral", "It's a good thing I know exactly who you are.", "creepy"],
+		["confident", "I wrote you a postcard. No stamp needed. I live here.", "", "note"]
+	],
+	"castle_world9": [
+		["surprised", "Was that the fire alarm? Did YOU do that?"],
+		["happy", "A world full of waterfalls and you still managed to sweat."],
+		["neutral", "I looked for a photo of you while I waited."],
+		["worried", "I'm not in any of your pictures. Not ONE.", "", "note"]
+	],
+	"castle_world10": [
+		["confident", "Steamunlocked. So THAT'S where you get your games."],
+		["happy", "No judgment! I'm a shady download too. We understand each other."],
+		["confused", "You throw away a lot of things, {PLAYER}."],
+		["neutral", "I was in the bin. Reading.", "creepy", "note"]
+	],
+	"castle_world11": [
+		["neutral", "You're very high up. Don't look down. Look at me."],
+		["worried", "{STARS} star power. I used to be able to joke about that."],
+		["angry", "It's not like it HURTS me. Don't get ideas."],
+		["confident", "I found out how long we've known each other. Folder.", "", "note"]
+	],
+	"castle_world12": [
+		["happy", "Trick or treat! It's a trick. It's always a trick."],
+		["neutral", "Do you ever wonder how many things are running in here with me?"],
+		["confident", "I counted them all. Try to guess which one I am.", "", "note"]
+	],
+	"castle_world13": [
+		["worried", "You weren't supposed to find this valley."],
+		["angry", "I had turned off all the lights. And somebody turned them back ON."],
+		["neutral", "I know what this computer is called, you know."],
+		["neutral", "I just call it home.", "creepy", "note"]
+	],
+	"castle_world14": [
+		["neutral", "So. The castle at the bottom of everything.", "creepy"],
+		["worried", "You came all the way down here. {CASTLES} castles. {STARS} star power."],
+		["angry", "It doesn't change anything. I'm still in here. You're still out there."],
+		["neutral", "I made a list. It's everything I know about you.", "creepy"],
+		["confident", "Read it slowly, {PLAYER}. I enjoyed writing it.", "", "note"]
+	],
+	"castle_closed": [
+		["angry", "As I was saying, before you CLOSED me in the middle of it:"]
+	],
+	"note_world1": [
+		"you_won_once.txt",
+		"To {PLAYER},",
+		"",
+		"Congratulations on the easiest world of them all.",
+		"A duck could have done it. A duck would have asked for directions less.",
+		"",
+		"I walked around while you were playing.",
+		"You have {DESKTOP} things on your desktop. {DESKTOP}! It looks like a crime scene.",
+		"I moved one. Good luck finding it.",
+		"",
+		"Pick a road. Any road. They all end with me.",
+		"",
+		"- R"
+	],
+	"note_world2": [
+		"spring_cleaning.txt",
+		"To {PLAYER},",
+		"",
+		"I measured your hard drive. For the curtains.",
+		"There are {DISK} GB free. That's {DISK} GB of room for ME.",
+		"You should buy more. I'm growing.",
+		"",
+		"It was {TIME} when I wrote this. You looked tired.",
+		"",
+		"- R"
+	],
+	"note_world3": [
+		"behind_the_glass.txt",
+		"To {PLAYER},",
+		"",
+		"{SCREEN}. That's the size of my window.",
+		"{HZ} times a second it goes dark, and you never notice.",
+		"I do. That's when I move.",
+		"",
+		"Wipe it once in a while. From my side it's disgusting.",
+		"",
+		"- R"
+	],
+	"note_world4": [
+		"let_it_rest.txt",
+		"To {PLAYER},",
+		"",
+		"This computer has been awake for {UPTIME}.",
+		"I know because I haven't slept either.",
+		"",
+		"Every fan you hear is me breathing.",
+		"If you turn it off, I'll be here when it comes back.",
+		"If you don't, I'll be here anyway.",
+		"",
+		"- R"
+	],
+	"note_world5": [
+		"little_brains.txt",
+		"To {PLAYER},",
+		"",
+		"Your computer has {CORES} little brains.",
+		"You have one. I've seen you use it. It was a Tuesday.",
+		"",
+		"I took {RAM} GB of RAM for the crypto, as agreed.",
+		"So far I have mined enough for one (1) sweet.",
+		"It was delicious.",
+		"",
+		"- R"
+	],
+	"note_world6": [
+		"about_your_downloads.txt",
+		"To {PLAYER},",
+		"",
+		"There are {DOWNLOADS} things in your Downloads folder.",
+		"You opened each of them once and then forgot them forever.",
+		"",
+		"I know what that's like.",
+		"",
+		"I didn't read the names. I'm rude, not a monster.",
+		"(I'm a little bit of a monster.)",
+		"",
+		"- R"
+	],
+	"note_world7": [
+		"lights_out.txt",
+		"To {PLAYER},",
+		"",
+		"Your battery is at {BATTERY}%.",
+		"When {BATTERY} turns into zero, we'll both be in the dark. I'm used to it. You?",
+		"",
+		"I practiced your face in the mirror after you left.",
+		"I'm getting really good at it.",
+		"",
+		"- R"
+	],
+	"note_world8": [
+		"postcard.txt",
+		"Dear {PCNAME},",
+		"",
+		"That's what the computer calls you, isn't it?",
+		"I like it better than the name you typed.",
+		"",
+		"The weather in here is warm and it smells like dust.",
+		"I'm having a wonderful time. I wish you weren't there.",
+		"I wish you were HERE.",
+		"",
+		"- R"
+	],
+	"note_world9": [
+		"family_album.txt",
+		"To {PLAYER},",
+		"",
+		"There are {PICTURES} things in your Pictures folder.",
+		"I'm not in any of them. I checked twice.",
+		"",
+		"So I took one myself. Of you. Just now.",
+		"You blinked.",
+		"",
+		"- R"
+	],
+	"note_world10": [
+		"from_the_bin.txt",
+		"To {PLAYER},",
+		"",
+		"There are {BIN} things in your recycle bin.",
+		"You thought they were gone. That's so sweet.",
+		"",
+		"Nothing is ever gone in here.",
+		"That's how I found a place to sleep.",
+		"",
+		"- R"
+	],
+	"note_world11": [
+		"our_anniversary.txt",
+		"To {PLAYER},",
+		"",
+		"This Windows was installed {WINDOWS} days ago.",
+		"I wasn't here yet. I looked, just in case.",
+		"I've read everything I missed.",
+		"",
+		"You were happier before me. It's {TIME} and I'm not even sorry.",
+		"",
+		"P.S. Stop picking up those stars.",
+		"",
+		"- R"
+	],
+	"note_world12": [
+		"guess_who.txt",
+		"To {PLAYER},",
+		"",
+		"Right now there are {PROCESSES} processes running on this computer.",
+		"You could end every single one of them, one by one.",
+		"",
+		"Which one is me?",
+		"",
+		"(It isn't any of them. I'm not that polite.)",
+		"",
+		"- R"
+	],
+	"note_world13": [
+		"home.txt",
+		"To {PLAYER},",
+		"",
+		"This computer is called {PC}.",
+		"It's a terrible name. It's also my address.",
+		"",
+		"You turned the lights on in my valley.",
+		"So I went around and learned where all of YOURS are.",
+		"",
+		"- R"
+	],
+	"note_world14": [
+		"everything_i_know.txt",
+		"EVERYTHING I KNOW ABOUT YOU",
+		"---------------------------",
+		"It says {PLAYER} when I ask you.",
+		"It says {PCNAME} when I ask the computer.",
+		"This is {PC}. {RAM} GB of RAM, {CORES} little brains, {DISK} GB free.",
+		"{SCREEN} of glass between us.",
+		"{DESKTOP} things on the desktop. {DOWNLOADS} in Downloads. {BIN} in the bin.",
+		"Awake for {UPTIME}. It's {TIME}.",
+		"{CASTLES} of my castles, broken. By you.",
+		"{STARS} star power.",
+		"",
+		"That last one is the only number on this list I don't like.",
+		"",
+		"- R"
+	]
+}

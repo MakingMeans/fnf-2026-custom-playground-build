@@ -77,7 +77,10 @@ class ProgressSetter
 	static final STORY_FIELDS:Array<String> = [
 		'overworldProgress', 'overworldVisited', 'overworldPosition', 'overworldXP', 'overworldXPGiven', 'overworldKeys', 'overworldTutorial',
 		'cards', 'cardsEquipped', 'items', 'itemsGiven', 'keyItems', 'codeNotes', 'gasterItems', 'gasterShops', 'danmakuDone', 'danmakuCleared', 'danmakuSeen',
-		'danmakuHiScore', 'danmakuPlayer', 'overworldTutorials', 'starShards', 'scenesSeen' // estos dos, desde el 20/12/2026
+		'danmakuHiScore', 'danmakuPlayer', 'overworldTutorials', 'starShards', 'scenesSeen', // estos dos, desde el 20/12/2026
+		// la historia de Raymond (24/12/2026, backend/Raymond): una partida nueva empieza por ella
+		'raymondPhase', 'raymondName', 'raymondCard', 'raymondCode', 'raymondWrong', 'raymondTries', 'raymondBanned', 'raymondVisit', 'raymondLastBoot',
+		'raymondPerfect', 'raymondCastle', 'raymondChats' // las charlas de los castillos (backend/RaymondCastles)
 	];
 
 	/** Quita de `data` (la partida o una copia) lo del modo historia. Devuelve los campos que tenia. */

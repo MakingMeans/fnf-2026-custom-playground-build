@@ -223,11 +223,15 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 			case 'power':
 				var white:FlxSprite = UndertaleUI.star(0, 0, 'map_empty', 4);
 				white.setColorTransform(0, 0, 0, 1, 255, 255, 255, 0); // blanca, con su forma
+				// quien ya conoce a Raymond ve, sin decirlo del todo, que el star power sirve contra ella (el usuario, 24/12/2026)
+				var known:Bool = backend.Raymond.phase == backend.Raymond.DONE;
+				var small:FlxSprite = new FlxSprite().loadGraphic(Paths.image('raymond/girls'), true, 48, 48);
+				small.antialiasing = false;
 				addRows([
-					[UndertaleUI.star(0, 0, 'map_full', 4), 'Every star you get adds\nto your STAR POWER.'],
+					[UndertaleUI.star(0, 0, 'map_full', 4), known ? 'Every star adds to your\nSTAR POWER. See it in\nyour inventory.' : 'Every star you get adds\nto your STAR POWER.'],
 					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), 'Some roads and some of\nGaster’s goods stay\nclosed until you have\nenough.'],
-					[white, 'See it in your inventory\nand in the level list.']
-				], 124, [4, 3, 4]);
+					known ? [small, 'She says it’s just a\nnumber. So why does she\nkeep counting yours?'] : [white, 'See it in your inventory\nand in the level list.']
+				], 124, [4, 3, known ? 1 : 4]);
 
 			case 'cards':
 				addRows([

@@ -318,9 +318,9 @@ class PlayState extends MusicBeatState
 		if (!Items.freeCards())
 		{
 			if (Cards.on('green')) healthGain *= Cards.GREEN_HEAL;
-			brownCap = Cards.on('brown');
-			purpleCard = Cards.on('purple');
-			orangeCard = Cards.on('orange');
+			purpleCap = Cards.on('purple');
+			orangeClock = Cards.on('orange');
+			brownLock = Cards.on('brown');
 		}
 		healthGain *= Items.healMultiplier();
 		if (Items.count(Items.MOON_DIAL) > 0) for (rating in ratingsData) rating.hitWindow *= Items.DIAL_WINDOW; // ventanas mas anchas
@@ -423,6 +423,7 @@ class PlayState extends MusicBeatState
 			case 'pf-concert': new FantasyGirlStage(); //Fantasy Girl 01 (Hatsune Miku: Project Funkin)
 			case 'pf-concert2': new FutureSoundStage(); //Future Sound (Hatsune Miku: Project Funkin)
 			case 'bk-garage': new LaunchSequenceStage(); //Launch Sequence (Evil B01-K1LL3R)
+			case 'killbind-garage': new KillbindStage(); //Killbind (Evil B01-K1LL3R)
 			case 'wiik4': new Wiik4Stage(); //Night of Nights (Classic) (FNF 2024 Copy-Paste)
 			case 'cp-vecindad': new VecindadStage(); //Su Vecindad (FNF 2024 Copy-Paste)
 			case 'cp-trialgrounds': new TrialgroundsStage(); //Blackened (FNF 2024 Copy-Paste)
@@ -1780,7 +1781,7 @@ class PlayState extends MusicBeatState
 	function countDeath()
 	{
 		#if ACHIEVEMENTS_ALLOWED
-		if (cpuControlled || chartingMode) return;
+		if (cpuControlled || chartingMode || backend.Raymond.playing) return; // con Raymond no se cuentan (el usuario, 24/12/2026)
 		Achievements.unlock('death_1');
 		for (name in ['death_10', 'death_50', 'death_67']) Achievements.addScore(name);
 		#end
@@ -1928,9 +1929,9 @@ class PlayState extends MusicBeatState
 		return true;
 	}
 
-	/** Carta cafe: la vida no pasa de la mitad de la barra. */
-	static inline final BROWN_CAP:Float = 1;
-	var brownCap:Bool = false;
+	/** Lo que cobra la carta morada (24/12/2026; antes, la cafe): la vida no pasa de la mitad de la barra. Solo la carta, no su bloque. */
+	static inline final PURPLE_CAP:Float = 1;
+	var purpleCap:Bool = false;
 
 	/**
 	 * Carta roja (20/12/2026): una nota mala (de las que cuentan como fallo al tocarlas) no hace nada. Devuelve true si la ha
@@ -2003,16 +2004,14 @@ class PlayState extends MusicBeatState
 
 	/**
 	 * Carta naranja (20/12/2026): en las canciones donde no se puede curar (las marca su escenario con `noHealing`), los fallos
-	 * quitan la mitad. A cambio, el bloqueo de teclas de abajo (`startKeyLock`): el 22/12/2026 el usuario intercambio lo que
-	 * cobran la naranja y la morada.
+	 * quitan la mitad. A cambio, el reloj de abajo (`updateHealthClock`).
 	 */
 	public var noHealing:Bool = false;
 
 	/**
-	 * Lo que cobra la carta morada (22/12/2026; antes, la naranja): con un 20 % de vida o menos suena sin parar el aviso de
-	 * tiempo de Touhou 11. Solo con la carta de verdad (`purpleCard`): el bloque morado, que mete `purple` en `Cards.active`, no.
+	 * Lo que cobra la carta naranja (24/12/2026): con un 20 % de vida o menos suena sin parar el aviso de tiempo de Touhou 11.
 	 */
-	var purpleCard:Bool = false;
+	var orangeClock:Bool = false;
 	var clockTick:Float = 0;
 	/** La vida (la barra va de 0 a 2) por debajo de la cual suena: 0,4 = el 20 % de la barra (21/12/2026; antes 0,2, el 10 %). */
 	static inline final CLOCK_HEALTH:Float = 0.4;
@@ -2027,7 +2026,7 @@ class PlayState extends MusicBeatState
 	}
 
 	/**
-	 * Lo que cobra la carta naranja (22/12/2026; antes, la morada): al acabar el turno del jugador, sus teclas se bloquean hasta pulsar ESPACIO N veces (se
+	 * Lo que cobra la carta cafe (24/12/2026; antes, la naranja): al acabar el turno del jugador, sus teclas se bloquean hasta pulsar ESPACIO N veces (se
 	 * puede hacer durante todo el turno del rival). Un candado sobre cada flecha y un cuadrito por pulsacion (desaparece al
 	 * pulsar; 21/12/2026, opcion B de su respuesta: antes, una barra morada que pisaba el reloj).
 	 * N depende del hueco hasta la siguiente nota del jugador: floor(segundos x LOCK_PER_SEC), entre LOCK_MIN y LOCK_MAX.
@@ -2040,7 +2039,7 @@ class PlayState extends MusicBeatState
 	static inline final LOCK_PER_SEC:Float = 3;
 	/** Hueco minimo (ms reales) hasta la siguiente nota del jugador para que haya bloqueo: tiempo de sobra para LOCK_MIN pulsaciones. */
 	static inline final LOCK_GAP:Float = 2000;
-	var orangeCard:Bool = false;
+	var brownLock:Bool = false;
 	/** Pulsaciones que faltan (0 = sin bloqueo) y las de este bloqueo. */
 	var keyLock:Int = 0;
 	var lockTotal:Int = LOCK_MIN;
@@ -2111,13 +2110,13 @@ class PlayState extends MusicBeatState
 		lockShake = 0;
 		lockBuildBoxes();
 		FlxG.sound.play(Paths.sound('cards/move'), 0.8);
-		if (cardHud != null) cardHud.use('orange');
+		if (cardHud != null) cardHud.use('brown');
 		#if debug
 		testLog.push('LOCK ${Math.round(Conductor.songPosition / 100) / 10}s, siguiente nota ${next < 0 ? 'ninguna' : Std.string(Math.round(next / 100) / 10) + 's'}, pulsaciones $lockTotal');
 		#end
 	}
 
-	/** El mismo bloqueo pedido por un escenario (el captcha de Machine Love, 23/12/2026), lleve o no la carta naranja. */
+	/** El mismo bloqueo pedido por un escenario (el captcha de Machine Love, 23/12/2026), lleve o no la carta cafe. */
 	public function forceKeyLock(presses:Int)
 	{
 		keyLock = Std.int(Math.max(keyLock, presses));
@@ -2145,7 +2144,7 @@ class PlayState extends MusicBeatState
 		lockBoxes = [];
 		for (i in 0...lockTotal)
 		{
-			var b:FlxSprite = new FlxSprite().makeGraphic(8, 8, 0xFFFFA84A);
+			var b:FlxSprite = new FlxSprite().makeGraphic(8, 8, 0xFFD8A878);
 			b.cameras = [camHUD];
 			add(b);
 			lockBoxes.push(b);
@@ -2755,9 +2754,9 @@ class PlayState extends MusicBeatState
 	{
 		lockAte = false;
 		if (Items.active.length > 0) updateItems(elapsed);
-		if (Cards.active.length > 0 && purpleCard) updateHealthClock(elapsed);
-		// el bloqueo de teclas: con la carta naranja o si un escenario lo ha pedido, lleve o no cartas (lockSprites: para esconderlo al acabar)
-		if ((orangeCard || keyLock > 0 || lockSprites.length > 0) && playerStrums != null && playerStrums.length > 0) updateKeyLock(elapsed);
+		if (orangeClock) updateHealthClock(elapsed);
+		// el bloqueo de teclas: con la carta cafe o si un escenario lo ha pedido, lleve o no cartas (lockSprites: para esconderlo al acabar)
+		if ((brownLock || keyLock > 0 || lockSprites.length > 0) && playerStrums != null && playerStrums.length > 0) updateKeyLock(elapsed);
 		if (blockNotes) updateBlocks(elapsed);
 		#if debug
 		if (testWinAt < 0) testWinAt = Sys.args().indexOf('-win') < 0 || !Sys.args().contains('-mute') ? Math.POSITIVE_INFINITY : Std.parseFloat(Sys.args()[Sys.args().indexOf('-win') + 1]);
@@ -2805,7 +2804,7 @@ class PlayState extends MusicBeatState
 			}
 		}
 
-		if(!endingSong && !inCutscene && allowDebugKeys)
+		if(!endingSong && !inCutscene && allowDebugKeys && !backend.Raymond.playing)
 		{
 			if (controls.justPressed('debug_1'))
 				openChartEditor();
@@ -3014,7 +3013,7 @@ class PlayState extends MusicBeatState
 		if (itemShield > 0 && value < health && !gaveUp) return health; // recien salvado por un 1-Up, o con el Starman
 		if (Items.active.length > 0) value = itemsHealth(value); // Super Mushroom y Starman
 		if (value <= 0 && health - value > 2 && cardSavesLife()) return health;
-		if (brownCap && value > BROWN_CAP) value = BROWN_CAP; // carta cafe: nunca mas de media barra
+		if (purpleCap && value > PURPLE_CAP) value = PURPLE_CAP; // carta morada: nunca mas de media barra
 		if (value < lowestHealth && generatedMusic && !startingSong && !endingSong) lowestHealth = value; // mision 'steady'
 		if(!iconsAnimations || healthBar == null || !healthBar.enabled || healthBar.valueFunction == null)
 		{
@@ -3123,8 +3122,10 @@ class PlayState extends MusicBeatState
 
 	public var isDead:Bool = false; //Don't mess with this on Lua!!!
 	public var gameOverTimer:FlxTimer;
+	/** El escenario lo pone cuando ya no se puede morir (el final obligado de Killbind). */
+	public var noDeath:Bool = false;
 	function doDeathCheck(?skipHealthCheck:Bool = false) {
-		if (((skipHealthCheck && instakillOnMiss) || health <= 0) && !practiceMode && !isDead && gameOverTimer == null)
+		if (((skipHealthCheck && instakillOnMiss) || health <= 0) && !practiceMode && !noDeath && !isDead && gameOverTimer == null)
 		{
 			if (skipHealthCheck && itemShield > 0) return false;
 			if (itemSavesLife()) return false;
@@ -3541,6 +3542,15 @@ class PlayState extends MusicBeatState
 
 
 	public var transitioning = false;
+	/** Guarda la puntuacion y los fallos de esta vez, si son mejores que los de antes. */
+	function saveBest()
+	{
+		#if !switch
+		Highscore.saveScore(Song.loadedSongName, songScore, storyDifficulty, Math.isNaN(ratingPercent) ? 0 : ratingPercent);
+		if (!practiceMode && !cpuControlled) Highscore.saveMisses(Song.loadedSongName, songMisses, storyDifficulty);
+		#end
+	}
+
 	public function endSong()
 	{
 		//Should kill you if you tried to cheat
@@ -3579,6 +3589,17 @@ class PlayState extends MusicBeatState
 		#end
 
 		var ret:Dynamic = callOnScripts('onEndSong', null, true);
+		// las de Raymond: se guarda el record y los fallos, pero no dan logros (checkForAchievement), y se vuelve con ella (backend/Raymond)
+		if (backend.Raymond.playing && !transitioning)
+		{
+			saveBest();
+			playbackRate = 1;
+			canResync = false;
+			transitioning = true;
+			Mods.loadTopMod();
+			backend.Raymond.songOver(songMisses < 1);
+			return true;
+		}
 		if(ret != LuaUtils.Function_Stop && !transitioning)
 		{
 			// las llaves recogidas en la cancion (la de Bad Day) se guardan al acabarla (no con el editor de charts)
@@ -3586,12 +3607,7 @@ class PlayState extends MusicBeatState
 				for (key in states.OverworldState.songKeys) backend.OverworldData.giveKey(key);
 			states.OverworldState.songKeys = [];
 
-			#if !switch
-			var percent:Float = ratingPercent;
-			if(Math.isNaN(percent)) percent = 0;
-			Highscore.saveScore(Song.loadedSongName, songScore, storyDifficulty, percent);
-			if (!practiceMode && !cpuControlled) Highscore.saveMisses(Song.loadedSongName, songMisses, storyDifficulty);
-			#end
+			saveBest();
 			playbackRate = 1;
 
 			if (chartingMode)
@@ -3662,9 +3678,9 @@ class PlayState extends MusicBeatState
 				changedDifficulty = false;
 				// pantalla de EXP ganada y luego al mapa
 				if (xp > 0)
-					showExpGain(xp, states.OverworldState.backToOverworld);
+					showExpGain(xp, backend.RaymondCastles.backToMap);
 				else
-					states.OverworldState.backToOverworld(); // el mapa pone su musica
+					backend.RaymondCastles.backToMap(); // el mapa pone su musica
 			}
 			else
 			{
@@ -3929,7 +3945,7 @@ class PlayState extends MusicBeatState
 	private function keyPressed(key:Int)
 	{
 		if(cpuControlled || paused || inCutscene || key < 0 || key >= playerStrums.length || !generatedMusic || endingSong || boyfriend.stunned) return;
-		if (keyLock > 0) // carta naranja: las teclas, bloqueadas hasta machacar ESPACIO
+		if (keyLock > 0) // carta cafe: las teclas, bloqueadas hasta machacar ESPACIO
 		{
 			// menos para los bloques «!» (21/12/2026: en Red Terror el bloqueo se comia el bloque morado de 84 s)
 			for (n in notes.members)
@@ -4107,7 +4123,7 @@ class PlayState extends MusicBeatState
 	}
 
 	function noteMiss(daNote:Note):Void { //You didn't hit the key and let it go offscreen, also used by Hurt Notes
-		if (orangeCard && !daNote.isSustainNote) lockNoteDone(daNote);
+		if (brownLock && !daNote.isSustainNote) lockNoteDone(daNote);
 		// mision 'holds': una larga con su cabeza tocada que se suelta antes de tiempo (una vez por nota, tambien con la pluma)
 		if (daNote.isSustainNote && !daNote.missed && daNote.parent != null && daNote.parent.wasGoodHit && !daNote.hitCausesMiss
 			&& daNote.parent.extraData.get('dropped') != true)
@@ -4351,7 +4367,7 @@ class PlayState extends MusicBeatState
 		var isSus:Bool = note.isSustainNote; //GET OUT OF MY HEAD, GET OUT OF MY HEAD, GET OUT OF MY HEAD
 		var leData:Int = Math.round(Math.abs(note.noteData));
 		var leType:String = note.noteType;
-		if (orangeCard && !isSus) lockNoteDone(note);
+		if (brownLock && !isSus) lockNoteDone(note);
 
 		var result:Dynamic = callOnLuas('goodNoteHitPre', [notes.members.indexOf(note), leData, leType, isSus]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) result = callOnHScript('goodNoteHitPre', [note]);
@@ -4863,7 +4879,7 @@ class PlayState extends MusicBeatState
 	#if ACHIEVEMENTS_ALLOWED
 	private function checkForAchievement(achievesToCheck:Array<String> = null)
 	{
-		if(chartingMode) return;
+		if(chartingMode || backend.Raymond.playing) return; // con Raymond, la primera vez, ni se cuentan ni salen (el usuario, 24/12/2026)
 
 		var usedPractice:Bool = (ClientPrefs.getGameplaySetting('practice') || ClientPrefs.getGameplaySetting('botplay'));
 		if(cpuControlled) return;

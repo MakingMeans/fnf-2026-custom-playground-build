@@ -26,7 +26,7 @@ No escribe nada en la partida. Lee el mundo (`OverworldData.loadCached`), lo sup
   vecinos ya visitados); en medio, los niveles (12 filas, se desplaza); abajo, lo que pide cada estrella del elegido, su premio y el récord del remix.
 - Columnas: nombre con su icono, estrellas (llenas o vacías), mejor puntuación, precisión, menos fallos y premio. Con cinco estrellas (Silly Billy, 23/12/2026) van más juntas, y abajo los huecos entre misiones se encogen para que quepan.
 - **Iconos** (corrección del usuario, 20/12/2026): los de la barra de vida del rival, los que usaba el Freeplay antes de las portadas
-  (`HealthIcon`). Sin icono propio (las de Vocaloid, `face` o ninguno): el de Miku de Project Funkin' (`pf-miku`). Los interruptores, su dibujo del mapa.
+  (`HealthIcon`). Sin icono propio (las de Vocaloid, `face` o ninguno): el de Miku de Project Funkin' (`pf-miku`); las doce que son sobre todo de Teto llevan el suyo, el de Yararara (`yararara-teto`, desde su semana; lista `TETO_SONGS` de `tools/ports/vocaloid.py`, 24/12/2026). Los interruptores, su dibujo del mapa.
 - **Interruptores** (corrección del usuario): una estrella, la de pulsarlo («Press the switch»), y PRESSED o `---`.
 - **Para el P-Balloon** (decisión del usuario, 20/12/2026; `items.md`): la misma pantalla con `onPick`. En la cabecera de la lista, a la izquierda, «[aceptar] FLY HERE [volver] BACK»;
   el nodo donde está BF lleva «(HERE)». Aceptar en un nivel abierto que no sea ese lo elige (BF vuela allí sin entrar); en uno cerrado o en el

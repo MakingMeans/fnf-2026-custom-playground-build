@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Prop de un videojuego. Todo va dentro del archivo y la politica de abajo corta cualquier peticion a la red.
+     Plantilla: art/raymond/shop.html. tools/build_raymond.py le mete los fumos y la deja en assets/shared/data/raymond/shop.html. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Offering Box - Key Cards</title>
+<link rel="icon" type="image/png" href="{{FAVICON}}">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow-y:scroll;padding:14px 12px;background:#008080 radial-gradient(#0b9090 1.5px,transparent 1.5px);background-size:14px 14px;color:#000;font:14px/1.5 Verdana,Tahoma,sans-serif}
+a{color:#0000cc}
+a:hover{color:#cc0000}
+h2{font-size:21px;line-height:1.25;margin-bottom:6px;color:#000080}
+h3{font-size:15px;margin:0 0 4px;color:#800000}
+p+p,p+ul,ul+p{margin-top:10px}
+ul,ol{padding-left:22px}
+button{cursor:pointer;font:bold 14px Verdana,Tahoma,sans-serif;background:#c0c0c0;color:#000;border:3px outset #fff}
+button:active{border-style:inset}
+button:disabled{color:#808080;cursor:default;border-style:outset}
+button:focus-visible,a:focus-visible,.field:focus-visible{outline:3px solid #ffbf00;outline-offset:1px}
+
+/* la ventana */
+.window{max-width:1040px;margin:0 auto;background:#c0c0c0;border:3px outset #fff}
+.window.wide{max-width:none}
+.title{display:flex;align-items:center;gap:8px;padding:4px 5px 4px 8px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold}
+.title img{width:20px;height:20px}
+.title span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title button{width:26px;height:24px;border-width:2px;font-size:13px;line-height:1}
+.tools{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:2px groove #fff}
+.tools button{height:34px;padding:0 12px;border-width:2px}
+.address{flex:1;min-width:0;height:30px;line-height:26px;padding:0 8px;background:#fff;border:2px inset #fff;font:13px/26px "Courier New",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rest{display:none}
+.min .body,.min .tools{display:none}
+.min .rest{display:block;padding:18px;text-align:center}
+.body{padding:8px 12px 14px}
+.ticker{background:#000;color:#00ff00;font:bold 13px "Courier New",monospace;padding:4px 0;text-align:center;white-space:nowrap;overflow:hidden}
+header{display:flex;align-items:center;gap:16px;padding:10px 14px;margin:8px 0;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;border:2px outset #dfdfdf}
+header svg{width:66px;height:58px;flex:none}
+header a{color:inherit;text-decoration:none}
+h1{font:bold 34px/1.1 "Comic Sans MS",cursive;color:#ffff00;text-shadow:2px 2px 0 #ff00aa}
+.badge{margin-left:auto;text-align:center;border:2px solid #fff;padding:4px 10px;font-size:11px;background:#006400;white-space:nowrap}
+
+/* el menu */
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+nav a{padding:7px 14px;background:#d4d0c8;border:2px outset #fff;color:#000;text-decoration:none;font-weight:bold}
+nav a:hover{background:#ffffcc;color:#000}
+nav a[aria-current]{background:#ffffcc;border-style:inset}
+nav .danger{background:#c00000;color:#fff;margin-left:auto}
+nav .danger:hover,nav .danger[aria-current]{background:#800000;color:#fff}
+.danger{display:none}
+.phase-shutdown .danger{display:block}
+
+/* lo de dentro */
+.sheet{display:none}
+.sheet.on{display:block}
+.cols{display:grid;grid-template-columns:300px 1fr;gap:12px;align-items:start}
+.half{grid-template-columns:1fr 1fr}
+.card{background:#d4d0c8;border:3px outset #fff;padding:14px 16px}
+.stack>*+*{margin-top:12px}
+.fumo{display:block;width:100%;background:#fff;border:3px inset #fff}
+.bubble{margin-top:10px;padding:10px 12px;background:#ffffcc;border:2px solid #000}
+.big{display:inline-block;min-height:46px;padding:0 22px;font-size:16px}
+.go{background:#ffd23c}
+.row{display:flex;gap:14px}
+.row>div{flex:1;min-width:0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 10px 40px;min-height:36px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;line-height:26px;text-align:center;font-weight:bold;background:#000080;color:#ffff00;border:2px outset #8a8aff}
+table{width:100%;border-collapse:collapse;background:#fff}
+td,th{border:1px solid #808080;padding:7px 9px;text-align:left}
+th{background:#000080;color:#fff}
+.sold{color:#c00000;font-weight:bold;white-space:nowrap}
+
+/* Los rotulos van por CSS: el navegador no los lee y no toma estos campos por los de una tarjeta. */
+.lbl{font-size:12px;font-weight:bold;letter-spacing:.06em;margin:10px 0 4px}
+.l1::before{content:"CARD NUMBER"}
+.l2::before{content:"EXPIRES (MM/YY)"}
+.l3::before{content:"CVV"}
+.l4::before{content:"SHUTDOWN CODE (32 CHARACTERS)"}
+.field{width:100%;height:44px;line-height:38px;padding:0 12px;font:22px/38px Consolas,"Courier New",monospace;letter-spacing:.06em;white-space:nowrap;overflow:hidden;background:#fff;border:3px inset #fff}
+#d{font-size:19px;letter-spacing:.02em}
+.field:empty::before{content:attr(data-hint);opacity:.4}
+.main-btn{width:100%;height:48px;margin-top:14px;font-size:17px}
+.msg{min-height:21px;margin-top:8px;font-weight:bold;color:#b00000}
+.count{float:right;font:13px Consolas,monospace}
+.keycode{font:bold 29px Consolas,"Courier New",monospace;letter-spacing:.08em;padding:14px 8px;margin:10px 0;text-align:center;user-select:all;background:#000;color:#00ff00;border:3px inset #fff}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.buttons button{min-height:42px;padding:0 18px}
+.part{display:none}
+.part.on{display:block}
+.bar{height:28px;margin:16px 0;padding:2px;border:2px solid #000;background:#fff}
+.bar div{height:100%;width:0;background:repeating-linear-gradient(90deg,#000080 0 12px,transparent 12px 15px)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery button{padding:6px;font-weight:normal;font-size:12px;line-height:1.35;background:#d4d0c8;vertical-align:top}
+.gallery img{display:block;width:100%;height:170px;object-fit:cover;object-position:50% 25%;background:#fff;border:2px inset #fff;margin-bottom:6px}
+.note{background:#fff;border:2px inset #fff;padding:9px 12px}
+.note b{color:#000080}
+.note i{display:block;margin-top:4px;color:#8a0060;font-style:normal}
+.alert{display:none;align-items:center;gap:18px;margin-bottom:10px;padding:10px 16px;background:#ffff00;border:4px ridge #ff0000}
+.phase-shutdown .alert{display:flex}
+.phase-shutdown.killing .alert{display:none}
+.alert small{display:block;font-size:13px}
+.alert button{margin-left:auto;min-height:44px;padding:0 20px;background:#d00000;color:#fff;white-space:nowrap}
+footer{margin-top:12px;font-size:12px;text-align:center}
+
+/* avisos encima de todo */
+.over{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px;z-index:2}
+.over.on{display:flex}
+.dialog{width:430px;max-width:100%;background:#c0c0c0;border:3px outset #fff}
+.dialog .in{padding:16px}
+.dialog.pic{width:560px}
+.dialog.pic img{max-height:62vh;object-fit:contain}
+@media (max-width:820px){.cols,.half{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.badge{display:none}h1{font-size:26px}.keycode{font-size:20px}nav .danger{margin-left:0}}
+</style>
+</head>
+<body class="phase-{{PHASE}}">
+<div class="window" id="window">
+  <div class="title">
+    <img alt="" src="{{FAVICON}}"><span id="caption">The Offering Box</span>
+    <button type="button" id="min" aria-label="Minimize">_</button>
+    <button type="button" id="max" aria-label="Maximize">&#9633;</button>
+    <button type="button" id="close" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="rest"><p>The shop is minimized. The shopkeeper is not.</p><div class="buttons" style="justify-content:center"><button type="button" id="restore">Restore</button></div></div>
+  <div class="tools">
+    <button type="button" id="back" disabled>&#9668; Back</button>
+    <button type="button" id="forward" disabled aria-label="Forward">&#9658;</button>
+    <button type="button" id="home">Home</button>
+    <div class="address" id="address"></div>
+  </div>
+
+  <div class="body">
+    <div class="ticker">{{TICKER}}</div>
+    <header>
+      <svg viewBox="0 0 66 58" aria-hidden="true">
+        <path d="M6 24h54v30H6z" fill="#8a5a2b" stroke="#3b220c" stroke-width="3"/>
+        <path d="M2 18h62v10H2z" fill="#b27a3c" stroke="#3b220c" stroke-width="3"/>
+        <path d="M12 21h42M12 25h42" stroke="#3b220c" stroke-width="2"/>
+        <path d="M14 32v18M24 32v18M42 32v18M52 32v18" stroke="#3b220c" stroke-width="2"/>
+        <circle cx="33" cy="41" r="7" fill="#e8bd48" stroke="#3b220c" stroke-width="2"/>
+        <circle cx="33" cy="9" r="7" fill="#e8bd48" stroke="#3b220c" stroke-width="2"/>
+        <path d="M33 5v8" stroke="#3b220c" stroke-width="2"/>
+      </svg>
+      <div>
+        <h1><a href="#home">The Offering Box</a></h1>
+        <p>Official Key Card vendor of this Playground. Very legit. Very safe.</p>
+      </div>
+      <div class="badge">SHRINE-SAFE<br><b>100%</b></div>
+    </header>
+
+    <nav id="nav" aria-label="Shop">
+      <a href="#home">Home</a>
+      <a href="#shop">Key Cards</a>
+      <a href="#help">Help</a>
+      <a href="#gallery">Fumo gallery</a>
+      <a href="#guestbook">Guestbook</a>
+      <a href="#about">About us</a>
+      <a href="#shutdown" class="danger">&#9888; Shut down</a>
+    </nav>
+
+    <div class="alert">
+      <div>
+        <b>&#9888; EMBEDDED AI DETECTED IN YOUR BUILD: &quot;RAYMOND&quot;</b>
+        <small>An artificial intelligence is running inside FNF2026Playground.exe &middot; Status: ACTIVE &middot; Access level: all of it</small>
+      </div>
+      <button type="button" data-go="shutdown">SHUT DOWN RAYMOND</button>
+    </div>
+
+    <main>
+      <section class="sheet" id="p-home">
+        <div class="cols">
+          <div class="card">
+            <img class="fumo" alt="A Reimu fumo driving a red kart" data-fumo="kart">
+            <div class="bubble">Instant delivery! She has never crashed into anybody important.</div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <h2>Welcome to The Offering Box!</h2>
+              <p>One shop. One product. No competition, because we asked them to stop.</p>
+              <ol class="steps" style="margin-top:14px">
+                <li><b>Open the file with your card.</b><br>It is in your Documents, in <b>VERY_IMPORTANT_STUFF</b>. <a href="#help">I can't find it</a></li>
+                <li><b>Make the offering.</b><br>Type what the file says, exactly as it says it.</li>
+                <li><b>Paste the Key Card into the game.</b><br>That's it. You own it now. Sort of.</li>
+              </ol>
+              <button type="button" class="big go" data-go="shop">GET YOUR KEY CARD &#9658;</button>
+            </div>
+            <div class="card">
+              <h3>Also in stock</h3>
+              <table>
+                <tr><th>Item</th><th>Price</th><th></th></tr>
+                <tr><td>Key Card, genuine</td><td>&yen;500</td><td><a href="#shop">Buy</a></td></tr>
+                <tr><td>Gohei, lightly used on a customer</td><td>&yen;9,800</td><td class="sold">SOLD OUT</td></tr>
+                <tr><td>Your soul (one owner)</td><td>&yen;12</td><td class="sold">RESERVED</td></tr>
+                <tr><td>A normal, quiet evening</td><td>&yen;999,999</td><td class="sold">NEVER HAD ONE</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="p-shop">
+        <div class="cols">
+          <div class="card">
+            <img class="fumo" alt="The shopkeeper, a Reimu fumo" data-fumo="keeper">
+            <div class="bubble">{{BUBBLE}}</div>
+          </div>
+          <div class="card">
+            <div class="part on" id="buy">
+              <h2>Get your Key Card</h2>
+              <p>Price: &yen;500, a very reasonable offering. Delivery: instant.</p>
+              <div class="lbl l1"></div>
+              <div class="field" id="a" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="First line of the file" data-hint="0000 0000 0000 0000"></div>
+              <div class="row">
+                <div>
+                  <div class="lbl l2"></div>
+                  <div class="field" id="b" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Second line of the file" data-hint="MM/YY"></div>
+                </div>
+                <div>
+                  <div class="lbl l3"></div>
+                  <div class="field" id="c" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Third line of the file" data-hint="000"></div>
+                </div>
+              </div>
+              <button type="button" class="main-btn go" id="pay">MAKE THE OFFERING</button>
+              <div class="msg" id="msg" aria-live="polite"></div>
+              <p><a href="#help">Where do I find these numbers?</a></p>
+            </div>
+            <div class="part" id="result">
+              <h2>Thank you for your offering!</h2>
+              <p>Your Key Card. Copy it and paste it into the game.</p>
+              <div class="keycode" id="key"></div>
+              <div class="buttons"><button type="button" class="go" id="copy">COPY</button><button type="button" id="again">Make another offering</button><button type="button" data-go="home">Home</button></div>
+              <div class="msg" id="copied" aria-live="polite" style="color:#006400"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="p-help">
+        <div class="cols">
+          <div class="card">
+            <img class="fumo" alt="A Reimu fumo with glasses and a suit, in an office" data-fumo="office">
+            <div class="bubble">Customer support. She has read your ticket. She is choosing to say nothing.</div>
+          </div>
+          <div class="card stack">
+            <h2>Help</h2>
+            <div><h3>Where is my card?</h3><p>Open your <b>Documents</b> folder, then <b>VERY_IMPORTANT_STUFF</b>, then <b>your_card_info.txt</b>. If there is no such folder there, look right next to the game. Pressing OPEN THE SHOP in the game brings it back if you deleted it.</p></div>
+            <div><h3>It says it's a PROTECTED FILE.</h3><p>Only for some of us. YOU can read it just fine. Now type it here. Out loud, if possible.</p></div>
+            <div><h3>I typed it and it was rejected.</h3><p>Copy the three lines exactly: the number, the date and the CVV. The box won't take any other card, and it forgets whatever you typed.</p></div>
+            <div><h3>I have my Key Card. Now what?</h3><p>Press COPY, go back to the game, choose ENTER KEY CARD and press Ctrl+V.</p></div>
+            <div><h3>Can I get a refund?</h3><p>Ha.</p></div>
+            <div class="buttons"><button type="button" class="go" data-go="shop">Go to Key Cards</button><button type="button" data-go="home">Home</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="p-gallery">
+        <div class="card">
+          <h2>Fumo gallery</h2>
+          <p style="margin-bottom:12px">Our entire staff. Click one to look at it. It is already looking at you.</p>
+          <div class="gallery" id="wall"></div>
+        </div>
+      </section>
+
+      <section class="sheet" id="p-guestbook">
+        <div class="cols">
+          <div class="card">
+            <img class="fumo" alt="A handmade Reimu fumo holding a stick" data-fumo="gohei">
+            <div class="bubble">Be nice in here. She reads every message. She also has a stick.</div>
+          </div>
+          <div class="card stack">
+            <h2>Guestbook</h2>
+            <div class="note"><b>broom_thief</b>: got my key card in 2 seconds!! i did not pay for it<i>Raymond: I know. I'm at your house.</i></div>
+            <div class="note"><b>strongest_9</b>: how do i turn the page<i>Raymond: It's a website.</i></div>
+            <div class="note"><b>strongest_9</b>: how do i turn the website<i>Raymond: ...</i></div>
+            <div class="note"><b>gap_enjoyer</b>: Lovely shop. I came in through the footer.</div>
+            <div class="note"><b>you</b>: ...<i>Raymond: You were going to write something. I saw the cursor move.</i></div>
+            <p>The guestbook is full. It has always been full.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="p-about">
+        <div class="cols half">
+          <div class="card stack">
+            <h2>About us</h2>
+            <p>The Offering Box was founded by <b>Raymond</b>, who is the owner, the cashier, the security guard and the reviews.</p>
+            <p>Every member of the staff goes through a strict job interview.</p>
+            <img class="fumo" alt="A drawing of a job interview between two fumos: fumo fumo fumo fumo? fumo." data-fumo="interview">
+          </div>
+          <div class="card stack">
+            <h3>Is this shop safe?</h3>
+            <p>Of course. We check everybody's ID at the door.</p>
+            <img class="fumo" alt="Reimu showing her ID card and doing the face from the photo" data-fumo="id_card" style="width:260px;margin:12px auto 0">
+            <div class="buttons"><button type="button" class="go" data-go="shop">I trust you</button><button type="button" data-go="home">Home</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="p-shutdown">
+        <div class="cols">
+          <div class="card">
+            <img class="fumo" alt="A very angry Reimu fumo" data-fumo="angry">
+            <div class="bubble" id="bubble2">Oh, you found the button. Go on. Guess.</div>
+          </div>
+          <div class="card">
+            <div class="part on" id="ask">
+              <h2>Shut down RAYMOND</h2>
+              <p>This stops the embedded instance for good. You need the code. She will not give it to you.</p>
+              <div class="lbl"><span class="l4"></span><span class="count" id="count">0 / 32</span></div>
+              <div class="field" id="d" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Shutdown code" data-hint="________________________________"></div>
+              <button type="button" class="main-btn" id="confirm">CONFIRM SHUTDOWN</button>
+              <div class="msg" id="msg2" aria-live="polite"></div>
+              <div class="buttons"><button type="button" data-go="home">Never mind, take me back</button></div>
+            </div>
+            <div class="part" id="loading">
+              <h2>Shutting down RAYMOND...</h2>
+              <p>Do not close this window. Do not make eye contact.</p>
+              <div class="bar"><div id="fill"></div></div>
+              <div class="msg" id="step" aria-live="polite"></div>
+            </div>
+            <div class="part" id="failed">
+              <h2>ERROR 418: this is a donation box, not an exorcist.</h2>
+              <p>Shutdown could not be completed from here.<br>The code has to be entered <b>inside the game</b>.</p>
+              <p>Thank you for trying. No refunds.</p>
+              <div class="buttons"><button type="button" id="retry">Try again anyway</button><button type="button" data-go="home">Home</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+    <footer>This shop is part of a video game. It works offline and sends nothing. Never type a real card here.</footer>
+  </div>
+</div>
+
+<div class="over" id="leave" role="dialog" aria-modal="true" aria-labelledby="leaveT">
+  <div class="dialog">
+    <div class="title"><span id="leaveT">Leaving already?</span></div>
+    <div class="in"><p id="leaveP">If you leave, she will be sad. If she is sad, she will do something about it.</p>
+      <div class="buttons"><button type="button" class="go" id="stay">Stay</button><button type="button" id="go">Leave anyway</button></div></div>
+  </div>
+</div>
+<div class="over" id="photo" role="dialog" aria-modal="true" aria-labelledby="photoT">
+  <div class="dialog pic">
+    <div class="title"><span id="photoT"></span><button type="button" id="shut" aria-label="Close">&#10005;</button></div>
+    <div class="in"><img class="fumo" alt="" id="photoI"><div class="buttons"><button type="button" id="prev">&#9668; Previous</button><button type="button" id="next">Next &#9658;</button><button type="button" id="shut2">Close</button></div></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  // Lo rellena la build. No lleva los datos de la tarjeta ni la key card en claro.
+  var CFG = {salt: '{{SALT}}', check: '{{CHECK}}', shutdown: '{{SHUTDOWN}}'};
+  var LATER = document.body.className.indexOf('phase-shutdown') > -1;
+  var ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var FUMO = {{FUMOS}};
+  var STAFF = [['classic', 'The shopkeeper'], ['kart', 'Head of deliveries'], ['office', 'Customer support'], ['standing', 'Security'],
+               ['gohei', 'Quality control'], ['interview', 'Human resources'], ['id_card', 'Identity check'], ['angry', 'The shopkeeper, after your last question']];
+  FUMO.keeper = LATER ? FUMO.angry : FUMO.classic;
+
+  function $(id){ return document.getElementById(id); }
+  function all(q){ return Array.prototype.slice.call(document.querySelectorAll(q)); }
+  all('img[data-fumo]').forEach(function(i){ i.src = FUMO[i.getAttribute('data-fumo')]; });
+
+  // ------------------------------------------------------------- paginas: cada una es un #, asi que el boton de atras del navegador tambien va
+  var PAGES = {home: 'Home', shop: 'Key Cards', help: 'Help', gallery: 'Fumo gallery', guestbook: 'Guestbook', about: 'About us', shutdown: 'Shut down RAYMOND'};
+  var trail = [], at = -1;
+  function here(){
+    var p = location.hash.slice(1);
+    return PAGES[p] && (p !== 'shutdown' || LATER) ? p : LATER ? 'home' : 'shop';
+  }
+  function show(){
+    var p = here();
+    if (at > 0 && trail[at - 1] === p) at--;
+    else if (trail[at + 1] === p) at++;
+    else if (trail[at] !== p){ trail = trail.slice(0, at + 1); trail.push(p); at++; }
+    all('.sheet').forEach(function(s){ s.classList.toggle('on', s.id === 'p-' + p); });
+    all('#nav a').forEach(function(a){ if (a.getAttribute('href') === '#' + p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('back').disabled = at < 1;
+    $('forward').disabled = at >= trail.length - 1;
+    $('address').textContent = 'http://www.the-offering-box.shrine/' + (p === 'home' ? '' : p + '.html');
+    document.title = $('caption').textContent = 'The Offering Box - ' + PAGES[p];
+    document.body.classList.toggle('killing', p === 'shutdown');
+    window.scrollTo(0, 0);
+  }
+  function go(p){ location.hash = p; }
+  window.addEventListener('hashchange', show);
+  all('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ go(b.getAttribute('data-go')); }); });
+  $('back').addEventListener('click', function(){ history.back(); });
+  $('forward').addEventListener('click', function(){ history.forward(); });
+  $('home').addEventListener('click', function(){ go('home'); });
+
+  // ------------------------------------------------------------- la ventana
+  var win = $('window');
+  $('min').addEventListener('click', function(){ win.classList.toggle('min'); });
+  $('restore').addEventListener('click', function(){ win.classList.remove('min'); });
+  $('max').addEventListener('click', function(){ win.classList.toggle('wide'); });
+  function open(id, on){ $(id).classList.toggle('on', on); }
+  $('close').addEventListener('click', function(){ open('leave', true); $('stay').focus(); });
+  $('stay').addEventListener('click', function(){ open('leave', false); });
+  $('go').addEventListener('click', function(){ $('leaveT').textContent = 'Fine.'; $('leaveP').textContent = 'You can close this tab now. The game is still open. So is she.'; $('go').style.display = 'none'; $('stay').textContent = 'Go back to the shop'; });
+
+  // ------------------------------------------------------------- la galeria
+  var shown = 0;
+  function photo(i){
+    shown = (i + STAFF.length) % STAFF.length;
+    $('photoI').src = FUMO[STAFF[shown][0]]; $('photoI').alt = STAFF[shown][1]; $('photoT').textContent = STAFF[shown][1];
+    open('photo', true);
+  }
+  STAFF.forEach(function(s, i){
+    if (s[0] === 'angry' && !LATER) return;
+    var b = document.createElement('button'), im = document.createElement('img');
+    b.type = 'button'; im.src = FUMO[s[0]]; im.alt = '';
+    b.appendChild(im); b.appendChild(document.createTextNode(s[1]));
+    b.addEventListener('click', function(){ photo(i); });
+    $('wall').appendChild(b);
+  });
+  if (!LATER) STAFF.pop();
+  $('prev').addEventListener('click', function(){ photo(shown - 1); });
+  $('next').addEventListener('click', function(){ photo(shown + 1); });
+  $('shut').addEventListener('click', function(){ open('photo', false); });
+  $('shut2').addEventListener('click', function(){ open('photo', false); });
+  all('.over').forEach(function(o){ o.addEventListener('click', function(ev){ if (ev.target === o) o.classList.remove('on'); }); });
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') all('.over').forEach(function(o){ o.classList.remove('on'); });
+    if ($('photo').classList.contains('on') && ev.key === 'ArrowLeft') photo(shown - 1);
+    if ($('photo').classList.contains('on') && ev.key === 'ArrowRight') photo(shown + 1);
+  });
+
+  // ------------------------------------------------------------- la key card
+  function part(on, group){ group.forEach(function(id){ $(id).classList.toggle('on', id === on); }); }
+  var SHOP = ['buy', 'result'], KILL = ['ask', 'loading', 'failed'];
+  function fnv1a(s){
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i) & 0xff; h = Math.imul(h, 0x01000193) >>> 0; }
+    return h >>> 0;
+  }
+  function keyCard(n, e, v){
+    var out = '';
+    for (var i = 0; i < 16; i++){
+      out += ABC.charAt(fnv1a(CFG.salt + '|' + i + '|' + n + '|' + e + '|' + v) >>> 27);
+      if (i % 4 === 3 && i < 15) out += '-';
+    }
+    return out;
+  }
+  function digits(el, max){ return el.textContent.replace(/\D/g, '').slice(0, max); }
+  function caretEnd(el){
+    if (document.activeElement !== el) return;
+    var r = document.createRange(), s = window.getSelection();
+    r.selectNodeContents(el); r.collapse(false); s.removeAllRanges(); s.addRange(r);
+  }
+  function mask(el, clean){
+    el.addEventListener('input', function(){
+      var t = clean(el.textContent);
+      if (t !== el.textContent){ el.textContent = t; caretEnd(el); }
+      $('msg').textContent = ''; $('msg2').textContent = '';
+      if (el.id === 'd') $('count').textContent = t.length + ' / 32';
+    });
+    el.addEventListener('keydown', function(ev){ if (ev.key === 'Enter'){ ev.preventDefault(); (el.id === 'd' ? $('confirm') : $('pay')).click(); } });
+    el.addEventListener('drop', function(ev){ ev.preventDefault(); });
+  }
+  mask($('a'), function(t){ return t.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 '); });
+  mask($('b'), function(t){ var d = t.replace(/\D/g, '').slice(0, 4); return d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; });
+  mask($('c'), function(t){ return t.replace(/\D/g, '').slice(0, 3); });
+  mask($('d'), function(t){ return t.replace(/[^0-9a-z]/gi, '').slice(0, 32).toUpperCase(); });
+
+  $('pay').addEventListener('click', function(){
+    var n = digits($('a'), 16), e = digits($('b'), 4), v = digits($('c'), 3);
+    var ok = fnv1a(CFG.salt + '|check|' + n + '|' + e + '|' + v).toString(16) === CFG.check;
+    var key = ok ? keyCard(n, e, v) : '';
+    // Con lo bueno o con lo malo, lo escrito se borra: no se guarda ni se envia nada.
+    $('a').textContent = $('b').textContent = $('c').textContent = '';
+    if (!ok){ $('msg').textContent = 'Offering rejected. This box only takes the card in your protected file. Nothing you typed was saved or sent.'; return; }
+    $('key').textContent = key;
+    part('result', SHOP);
+    $('copy').focus();
+  });
+  $('again').addEventListener('click', function(){ $('copied').textContent = ''; part('buy', SHOP); $('a').focus(); });
+
+  $('copy').addEventListener('click', function(){
+    var text = $('key').textContent, done = function(){ $('copied').textContent = 'Copied! Now go back to the game and paste it.'; };
+    function fallback(){
+      var r = document.createRange(), s = window.getSelection();
+      r.selectNodeContents($('key')); s.removeAllRanges(); s.addRange(r);
+      if (document.execCommand('copy')) done(); else $('copied').textContent = 'Select the code and press Ctrl+C.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  });
+
+  // ------------------------------------------------------------- apagarla
+  $('confirm').addEventListener('click', function(){
+    var code = $('d').textContent;
+    if (code.length < 32){ $('msg2').textContent = 'That is ' + code.length + ' characters. It takes 32.'; return; }
+    var ok = fnv1a(CFG.salt + '|off|' + code).toString(16) === CFG.shutdown;
+    $('d').textContent = ''; $('count').textContent = '0 / 32';
+    if (ok) fakeShutdown(); else $('msg2').textContent = 'Invalid shutdown code. Raymond is laughing at you.';
+  });
+  $('retry').addEventListener('click', function(){ part('ask', KILL); });
+
+  // Con el codigo bueno hace que carga un buen rato y no apaga nada: es parte de la historia. Se apaga dentro del juego.
+  var STEPS = [[0, 4, 'Contacting the embedded instance...'], [2500, 19, 'Found her. She is eating something.'],
+               [5000, 41, 'Revoking access to your RAM...'], [7500, 63, 'Returning your soul to its owner...'],
+               [10000, 88, 'Deleting RAYMOND...'], [12000, 99, 'Deleting RAYMOND... any second now...']];
+  function fakeShutdown(){
+    part('loading', KILL);
+    STEPS.forEach(function(s){
+      setTimeout(function(){ $('fill').style.width = s[1] + '%'; $('step').textContent = s[1] + '% - ' + s[2]; }, s[0]);
+    });
+    setTimeout(function(){
+      part('failed', KILL);
+      $('bubble2').textContent = 'Pfft. With a SHOP? Come and do it in my world.';
+    }, 18000);
+  }
+
+  show();
+})();
+</script>
+</body>
+</html>

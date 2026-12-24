@@ -23,6 +23,20 @@ class QuickSongState extends MusicBeatState
 	{
 		super.create();
 
+		if (!prepare(song))
+		{
+			FlxTransitionableState.skipNextTransIn = true;
+			MusicBeatState.switchState(new MainMenuState());
+			return;
+		}
+
+		FlxTransitionableState.skipNextTransIn = true;
+		LoadingState.loadAndSwitchState(new PlayState());
+	}
+
+	/** Deja lista una cancion en la dificultad del juego (tambien lo usa Raymond para Killbind). false: no se pudo cargar. */
+	public static function prepare(song:String):Bool
+	{
 		// la semana de la cancion: su carpeta (si viene de un mod) y su posicion para PlayState
 		WeekData.reloadWeekFiles(false);
 		for (i in 0...WeekData.weeksList.length)
@@ -44,9 +58,7 @@ class QuickSongState extends MusicBeatState
 		catch (e:haxe.Exception)
 		{
 			trace('No se pudo cargar la cancion "$song": ${e.message}');
-			FlxTransitionableState.skipNextTransIn = true;
-			MusicBeatState.switchState(new MainMenuState());
-			return;
+			return false;
 		}
 
 		PlayState.isStoryMode = false;
@@ -61,7 +73,6 @@ class QuickSongState extends MusicBeatState
 		}
 
 		LoadingState.prepareToSong();
-		FlxTransitionableState.skipNextTransIn = true;
-		LoadingState.loadAndSwitchState(new PlayState());
+		return true;
 	}
 }

@@ -852,7 +852,7 @@ Cada uno sale una vez y se vende por el doble de la EXP de su nodo, como los de 
 | Objeto | Sale de | Qué hace | Va bien con | Se vende por |
 |---|---|---|---|---|
 | **Ham Sandwich** | W1X, Su Vecindad | Por debajo de media barra, cura un 3 % por segundo | Con el Starman: remontas mientras dura | 370 |
-| **Bible** | W4, Crucify (Yuri Mix) | Las cartas que lleves puestas no cobran nada: solo su parte buena | Con la café, la vida pasa de la mitad | 348 |
+| **Bible** | W4, Crucify (Yuri Mix) | Las cartas que lleves puestas no cobran nada: solo su parte buena | Con la morada, la vida pasa de la mitad | 348 |
 | **Rosary** | W4, Gospel | El rival no puede bajarte del 40 %: los fallos sí | Silly Billy, Last Course, Rempalago, Broken Reality | 308 |
 | **Old Ring** | W5, MARIO SING AND GAME RYTHM 9 | Cada 50 notas da un anillo (3 como mucho); cada anillo se come un fallo | Con el Note Block no pierdes ni el combo | 350 |
 | **Task Manager** | W5, Split Dance | Los 3 primeros ataques de ESPACIO se esquivan solos | Last Course, Perseverance, Broken Reality; para la misión de esquivar siguen contando como golpe | 352 |

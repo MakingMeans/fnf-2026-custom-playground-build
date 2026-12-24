@@ -319,3 +319,19 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 23/12/2026 | | **Reimu y Marisa del danmaku**, otra vez las de Touhou 11: pelo negro y rubio, con los trajes recoloreados (`tools/danmaku_touhou.py`) |
 | 24/12/2026 | | **Solo se lleva una carta**: fuera el segundo hueco (tienda de W8, inventario y código); al abrir el juego se devuelven los 3.000 EXP a quien lo tuviera. Gaster cambia dos frases |
 | 24/12/2026 | | Definidas con el usuario, sin programar, las mecánicas y misiones de W1X y W10 a W3X, y la historia de Raymond (`PLAN_RAYMOND.md`) |
+| 24/12/2026 | | **Lo que cobran tres cartas**, corregido: café, bloqueo de teclas; morada, media barra; naranja, el reloj |
+| 24/12/2026 | | **Raymond, la primera sesión** (`docs/specs/raymond.md`): presentación, nombre, tienda falsa en el navegador, key card, apuesta con TR-BK, todo o nada con Killbind (final obligado), susto, y título, icono del `.exe` y portada nuevos; visitas suyas antes de la intro |
+| 24/12/2026 | | El `.exe` vuelve a llevar el icono de FNF hasta el susto de Raymond (`art/icons/`; el 夜, en `art/icons/night/`) |
+| 24/12/2026 | | Barra de vida del robot de Launch Sequence y Killbind, del granate de su icono (antes, verde) |
+| 24/12/2026 | | Lista de niveles (tecla L): las 12 canciones del pack Vocaloid que canta Teto llevan su icono de YARARARA |
+| 24/12/2026 | | **Killbind** (Evil B01-K1LL3R) portada para la historia: notas especiales, muñecos que se ríen y el final obligado |
+| 24/12/2026 | | Freeplay: sección propia para **Evil B01-K1LL3R** (Launch Sequence sale de Extras), con TR-BK y Killbind cerradas hasta jugarlas con Raymond |
+| 24/12/2026 | | Game over por defecto (la calavera del cuchillo) con la música de Mario's Madness, sin voces |
+| 24/12/2026 | | **TR-BK** (Evil B01-K1LL3R) portada para la historia, con su entrada saltable; comparte escenario e importador con Killbind |
+| 24/12/2026 | | Raymond: al deshacerse YES y NO, el tajo del cuchillo de Undertale cruza el alma y la parte, con sus sonidos (tajo, golpe y desvanecerse) |
+| 24/12/2026 | | **Raymond, 14 correcciones del usuario**: voz más alta y sonidos de Undertale, ningún texto pasa solo, los datos están en un archivo protegido que ella no puede leer, pregunta por el scroll y lo guarda, tajo al icono de BF al final de TR-BK y diálogo de full combo |
+| 24/12/2026 | | Raymond: sus dos canciones guardan récord y no dan logros mientras se juegan con ella; logro Shady Download, al llegar al menú; el juego se vuelve a abrir tras el susto también en debug (se cierra en el acto, `Native.quit`) |
+| 24/12/2026 | | Raymond: rehechos sus nueve dibujos, con el gohei, las cintas y las mangas enteros (el remate de los bordes los cortaba) |
+| 24/12/2026 | | The Offering Box, rehecha: secciones, Back, Home, icono y barra de ventana, ayuda y galería, con fumos de Reimu en vez de Raymond |
+| 24/12/2026 | | **Charlas con Raymond en los castillos finales** de W1 a W14, cada una con un txt en Documentos que presume de algo del PC (solo cantidades) |
+| 24/12/2026 | | Poems n' Thorns con drenaje de vida; el tutorial de star power insinúa que sirve contra Raymond |

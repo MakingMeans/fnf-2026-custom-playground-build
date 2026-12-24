@@ -97,6 +97,7 @@ class Main extends Sprite
 		// los castillos con el danmaku ya ganado reciben su estrella «Beat the danmaku» (una vez; en las pruebas, sobre la copia en memoria)
 		backend.OverworldData.migrateDanmakuStars();
 		backend.Cards.refundSlot(); // el segundo hueco de carta ya no existe
+		backend.Raymond.boot(); // el icono del .exe, segun por donde vaya su historia
 		Highscore.load();
 
 		#if HSCRIPT_ALLOWED
@@ -253,6 +254,28 @@ class Main extends Sprite
 				var from:Int = launchArgs.indexOf('-intro-at');
 				if (from > -1 && from + 1 < launchArgs.length) states.TitleState.startAt = Std.parseFloat(launchArgs[from + 1]);
 				if (isTestRun() && launchArgs.contains('-intro-seen')) FlxG.save.data.introSeen = true; // en la copia de las pruebas
+				return new states.TitleState();
+			};
+		}
+		else
+		// -raymond <escena> [-raymond-type <texto|KEY>] [-raymond-pc <nombre>] [-raymond-phase <n>] [-press ...]: esa escena de Raymond
+		// (states/RaymondState). -raymond-type escribe eso solo en el primer cuadro que salga (KEY, la key card buena); -raymond-pc es el
+		// nombre del ordenador que ve ella. Cuenta como prueba (partida en memoria) aun sin -mute; sus archivos van a raymond_test/ junto al
+		// exe y no abre el navegador. Con -raymond-swap si cambia de verdad el icono del exe y lo vuelve a abrir (escena scare)
+		if (launchArgs.contains('-raymond'))
+		{
+			function given(name:String):String
+				return launchArgs.contains(name) ? launchArgs[launchArgs.indexOf(name) + 1] : null;
+			backend.Raymond.debugScene = given('-raymond');
+			backend.Raymond.debugType = given('-raymond-type');
+			backend.Raymond.debugPC = given('-raymond-pc');
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				menuPresses();
+				if (isTestRun() && launchArgs.contains('-raymond-phase')) FlxG.save.data.raymondPhase = Std.parseInt(given('-raymond-phase'));
+				if (isTestRun() && launchArgs.contains('-raymond-world')) FlxG.save.data.raymondCastle = given('-raymond-world'); // la escena castle
+				if (isTestRun()) FlxG.save.data.introSeen = true;
 				return new states.TitleState();
 			};
 		}
@@ -525,6 +548,8 @@ class Main extends Sprite
 		FlxG.mouse.visible = false;
 		#end
 
+		backend.Raymond.dressWindow(); // desde su susto, el juego se llama de otra manera
+
 		#if debug
 		// -snap 1,2.5: captura la ventana en esos segundos (snap_1.png, snap_2.5.png junto al exe) y se cierra tras la ultima
 		var snapArg:Int = Sys.args().indexOf('-snap');
@@ -568,7 +593,7 @@ class Main extends Sprite
 	/** Una prueba o una captura (siempre van con -mute): no cambia nada de la partida del jugador. */
 	public static function isTestRun():Bool
 	{
-		for (flag in ['-mute', '-shot', '-check-worlds', '-playtest']) if (Sys.args().contains(flag)) return true;
+		for (flag in ['-mute', '-shot', '-check-worlds', '-playtest', '-raymond']) if (Sys.args().contains(flag)) return true;
 		return false;
 	}
 

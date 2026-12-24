@@ -22,9 +22,9 @@ class Cards
 		{id: 'green', name: 'GREEN CARD', text: 'Nothing covers the screen or the\nnotes. Notes heal half as much.', color: 0xFF6CF060},
 		{id: 'red', name: 'RED CARD', text: 'Bad notes do nothing, hit or missed.\nOther misses hurt three times as much.', color: 0xFFFF7878},
 		{id: 'blue', name: 'BLUE CARD', text: 'Health drain cannot hurt you. Miss\ntoo much and notes heal less, then\nnot at all.', color: 0xFF78B0FF},
-		{id: 'orange', name: 'ORANGE CARD', text: 'Where you cannot heal, misses hurt\nhalf as much. After your turn, mash\nSPACE to free your keys.', color: 0xFFFFA84A},
-		{id: 'purple', name: 'PURPLE CARD', text: 'The arrows stay still. Below 20%\nhealth, a clock keeps ticking.', color: 0xFFC78CFF},
-		{id: 'brown', name: 'BROWN CARD', text: 'Attacks you dodge with SPACE are\ndodged for you. Your health stays\nbelow half.', color: 0xFFD8A878},
+		{id: 'orange', name: 'ORANGE CARD', text: 'Where you cannot heal, misses hurt\nhalf as much. Below 20% health,\na clock keeps ticking.', color: 0xFFFFA84A},
+		{id: 'purple', name: 'PURPLE CARD', text: 'The arrows stay still. Your health\nstays below half.', color: 0xFFC78CFF},
+		{id: 'brown', name: 'BROWN CARD', text: 'Attacks you dodge with SPACE are\ndodged for you. After your turn,\nmash SPACE to free your keys.', color: 0xFFD8A878},
 		{id: 'black', name: 'BLACK CARD', text: 'You can hit the glitched black\narrows.', color: 0xFFB0B0C8}
 	];
 

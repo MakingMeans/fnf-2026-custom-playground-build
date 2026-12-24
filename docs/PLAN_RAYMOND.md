@@ -1,6 +1,6 @@
 # Raymond: la primera sesión, el código y los finales
 
-> Estado: **definido con el usuario el 23 y 24/12/2026, sin programar**. No se empieza hasta que él lo diga. Las maquetas de la primera sesión están hechas y contestadas por él; lo que haya que programar sale de
+> Estado: **la primera sesión (sección 1) y las visitas, programadas el 24/12/2026** (`docs/specs/raymond.md`). **El resto está definido con el usuario, sin programar**: no se empieza hasta que él lo diga. Las maquetas están en
 > `.claude/maquetas-raymond/` (local): cinco hojas, `guion.md` (el texto entero), `tecnico.md` (cómo se hace cada cosa en Windows), `killbind.md` (qué trae la canción) y la plantilla de la página. Lo que decidí yo va marcado como **mío**. Los créditos y qué se ve en cada final los define él más adelante.
 
 **Raymond** es una entidad que vive dentro de esta copia de FNF: la Reimu negra (recolor de sus retratos de Touhou 12.3), con el carácter de Reimu Hakurei pero más engreída, egocéntrica y burlona.
@@ -10,14 +10,19 @@ Todo lo que dice va en inglés. **El objetivo del juego pasa a ser conseguir el 
 
 1. El juego se llama **FNF 2026 Custom Playground** y lleva el icono de FNF vanilla. En vez de la intro sale el fondo de Gaster con Raymond, amable: se presenta y pregunta el nombre de forma incómoda.
 2. El jugador lo escribe; ella pregunta si está seguro. **Reimu, Raymond o Gaster cierran el juego.** Después comenta que creía que se llamaba como el usuario del ordenador; si coincide, que es alguien muy honesto.
-3. Pide la **key card**, que se «compra» en una página HTML local que se abre en el navegador. Los datos de tarjeta los deja ella en `Documentos/VERY_IMPORTANT_STUFF`: son falsos y los genera la build. En el
+3. Pide la **key card**, que se «compra» en una página HTML local que se abre en el navegador. Los datos de tarjeta están en `Documentos/VERY_IMPORTANT_STUFF`: son falsos y los genera la build. **Desde el 24/12/2026 ella no los sabe**: es un archivo protegido que no puede leer, y por eso quiere que se escriban en su página. En el
    juego solo quedan dos opciones, meter la key card o abrir la página. Si es incorrecta, se burla.
-4. La página, con los datos generados, da la key card para copiar. Al meterla: es válida... y no pasa nada. Raymond se ríe (*baka*) y dice que ya tiene su tarjeta; luego propone una **apuesta**: una canción que
+4. La página, con los datos generados, da la key card para copiar. Al meterla: es válida... y no pasa nada. Raymond se ríe (*baka*): si la key card es buena, es que ha escrito sus datos, y ahora sí los tiene; luego propone una **apuesta**: una canción que
    elige ella. Si gana, no toca nada; si pierde, se queda con la tarjeta, la RAM para minar y el alma. Salen las opciones y las hace desaparecer: no hay elección.
-5. Suena **Killbind** (EVIL B01-K1LL3R, por portar). Hacia 1:36 la propia canción quita el control y la vida: no se puede ganar. Perder antes de ese punto da intentos infinitos, con sus burlas en el game over, sin dibujo.
+5. **Desde el 24/12/2026 son dos canciones** (lo pidió él): primero **TR-BK**, la que va antes en ese mod y que sí se puede ganar. Raymond sigue hablando de una sola; al ganarla, felicita, hace como que cumple y
+   propone un **todo o nada** a cambio de dejar el PC. Tampoco deja elegir, y ahí empieza Killbind. Al acabar TR-BK, ataca con un tajo el icono de BF y luego lo niega; con full combo dice algo especial. Al irse, desaparece sin animación.
+   Suena **Killbind** (EVIL B01-K1LL3R). Hacia 1:36 la propia canción quita el control y la vida: no se puede ganar. Perder antes de ese punto da intentos infinitos, con sus burlas en el game over, sin dibujo.
 6. En el final obligado se ríe, hay un susto corto, pantalla negra, y el título y el icono pasan a ser los de siempre en adelante: **FNF 2027 Raymonds Revenge** y el icono actual.
 7. Ya sin dibujo, dice que aún puede arreglarlo: en la página hay un botón para apagarla, que pide un **código de 32 caracteres**, y tendrá que ir a su mundo a quitárselo. Empieza la intro de siempre, la que
    saldrá cada vez que se abra el juego, a veces con una visita corta de Raymond y el «girls are playing» abajo.
+
+8. Desde el 24/12/2026, al superar el castillo final de cada mundo hay una **charla corta** con ella y deja un txt en su carpeta (él lo pidió; ya programado, `docs/specs/raymond.md`). No adelantan nada de lo que falta por programar; solo que el star
+   power le molesta.
 
 **Lo que eligió él sobre las maquetas (23/12/2026):**
 

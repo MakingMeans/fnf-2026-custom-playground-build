@@ -112,13 +112,14 @@ GROUPS = [
         # Future Sound y Fantasy Girl 01 son de este mod: pasan aquí desde Extras (20/12/2026, decisión suya)
         + [('future-sound', MIKU), ('fantasy-girl-01', MIKU)]),
     ('mew_mew', 'Mew4Mew', [(s, 'Mew4Mew') for s in ('cutie-mew-mew-magic', 'mew-4-mew', 'mew-4-mew-(meaner-mix)')]),
+    # con TR-BK y Killbind (Raymond) ya son tres: sale de Extras (24/12/2026, decisión suya)
+    ('evil_bk', 'Evil B01-K1LL3R', [(s, 'Evil B01-K1LL3R') for s in ('launch-sequence', 'tr-bk', 'killbind')]),
     ('extras', 'Extras', [
         ('akage-reimagined', 'Akage Reimagined'), ('oeea', 'Vs OEEA Cat'), ('ghost-train', 'Ghost Train'),
         ('hakurei-ii', 'Hakurei II'), ('termination', 'QT'), ('atrocity', 'Atrocity Fan Sprites'),
         ('glitcher', 'VS Hex'), ('glitcher-2026-ver', 'VS Hex'),
         # las dos del pack Vocaloid sin vídeo, en el concierto de Project Funkin (pasan aquí por decisión suya, 18/12/2026)
         ('laughing-fit', VOC), ('ievan-polkka-bf-mix', VOC),
-        ('launch-sequence', 'Evil B01-K1LL3R'),
         ('perfect-math', "Cirno's Funky Rappin'"),
         # sin grupo propio en la lista del usuario: mods de una sola canción
         ('yararara', 'Teto (YARARARA)'), ('world-of-chaos', 'ClubP Literature')]),
@@ -257,6 +258,8 @@ for _s, _tags in {
     'space-girl': ['Moving arrows'], 'glitcher-2026-ver': ['Moving arrows'], 'cat-patella': ['Soul battle', 'Karma'], 'avulsion': ['Moving arrows'],
     'mew-4-mew': ['Moving arrows', 'Invisible arrows'], 'mew-4-mew-(meaner-mix)': ['Moving arrows', 'Invisible arrows'],
     'too-slow': ['Moving arrows'], 'hellbent': ['Forced botplay'],
+    'poems-n-thorns': ['Health drain'],  # lo pidió él (24/12/2026)
+    'tr-bk': ['Health drain'], 'killbind': ['Health drain', 'Rigged ending'],  # las de Raymond (24/12/2026)
     # W6 y W7 (23/12/2026)
     'bake-no-hana': ['Eyed petals'],
     'bake-no-hana-sekai': ['Eyed petals'],

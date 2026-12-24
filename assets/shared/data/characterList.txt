@@ -590,3 +590,5 @@ mew-mewmew
 mew-maddie
 mew-pink
 mew-maddie-cutie
+bf-bk
+bk-rival

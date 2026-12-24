@@ -85,6 +85,10 @@ ARROW_SKIN = 'vocaloid/NOTE_assets-M1KU'
 SPLASH_SKIN = 'vocaloid/noteSplashes'
 
 # las dos sin video, con la Miku, el BF y el concierto de Project Funkin (project_funkin.py)
+# las que canta sobre todo Kasane Teto (docs/VIDEOS_VOCALOID_HQ.md): en la lista de niveles (tecla L) llevan su icono de YARARARA (24/12/2026).
+# Mesmerizer, Split Dance y Baumkuchen End Credits las canta con Miku: con el de Miku
+TETO_SONGS = ('teto-the-31st', 'spoken-for', 'tetoris', 'hito-mania', 'medicine', 'birdbrain', 'machine-love', 'toxic-gossip-train',
+              'im-talking-to-you', 'rot-for-clout', 'execution-clap', 'override')
 MIKU_SONGS = {'laughing-fit', 'ievan-polkka-bf-mix'}
 MIKU_STAGE = 'vocaloid-miku'
 MIKU_CHAR, MIKU_BF = 'pf-miku', 'pf-bf'
@@ -425,7 +429,7 @@ def main():
     week_songs = []
     for folder, title in SONG_LIST:
         path = port_song(folder, title)
-        week_songs.append([title, MIKU_CHAR if folder in MIKU_SONGS else 'vocaloid', COLOR])
+        week_songs.append([title, MIKU_CHAR if folder in MIKU_SONGS else 'yararara-teto' if folder in TETO_SONGS else 'vocaloid', COLOR])
         print(f'{folder} -> {path}')
     cn.write_json(os.path.join(SHARED, 'weeks', 'fp_vocaloid.json'), {
         'songs': week_songs,

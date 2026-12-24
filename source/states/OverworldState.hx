@@ -237,7 +237,11 @@ class OverworldState extends MusicBeatState
 			if (OverworldData.danmakuStar(node) != null && !newStars.contains(danmakuStarName)) newStars.unshift(danmakuStarName);
 			danmakuStarName = null;
 		}
-		if (!playingRemix) OverworldData.setCompleted(curWorld, lastLevelNode);
+		if (!playingRemix)
+		{
+			OverworldData.setCompleted(curWorld, lastLevelNode);
+			if (firstTime) backend.RaymondCastles.beaten(curWorld, node); // el castillo final: una charla con ella antes del mapa
+		}
 		else firstTime = false; // el remix solo da su estrella (y solo se juega con la normal superada)
 
 		var byStars:Bool = node != null && node.missions != null && node.missions.length > 0;
