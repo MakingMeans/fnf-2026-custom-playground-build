@@ -2,6 +2,8 @@
 
     python tools/crash_dump.py            -> el volcado mas reciente de FNF2026Playground.exe
     python tools/crash_dump.py archivo.dmp
+    python tools/crash_dump.py --colgado       -> el juego esta abierto y no responde: saca un volcado (en la carpeta temporal) y dice en
+                                                  que esta parado cada hilo. Con un numero detras, ese proceso. No lo cierra.
 
 Saca el codigo de la excepcion, el hilo (0 = el principal), si habia un video abierto (VLC) y la pila del momento del fallo,
 traducida a funciones con el .pdb de export/debug/windows/obj. Si el exe se ha vuelto a compilar desde el cierre, las funciones
@@ -116,7 +118,72 @@ class Symbols:
         return text
 
 
+def stack_lines(d, syms, thread, limit):
+    f = d.f
+    _, _, _, _, _, stk_start, stk_size, stk_rva, _, ctx_rva = thread
+    rsp = struct.unpack_from('<Q', f, ctx_rva + 0x98)[0]
+    lines = []
+    for k in range(max(0, rsp - stk_start), stk_size - 7, 8):
+        value = struct.unpack_from('<Q', f, stk_rva + k)[0]
+        mod, rel = d.module_of(value)
+        if not mod or not mod.lower().startswith('fnf') or rel < 0x1000:
+            continue
+        text = syms.name(rel) if syms.ok else None
+        if text and '(' in text:
+            lines.append(text)
+            if len(lines) >= limit:
+                break
+    return lines
+
+
+def hung(pid):
+    import subprocess
+    import tempfile
+    if pid is None:
+        out = subprocess.run(['tasklist', '/fi', 'imagename eq FNF2026Playground.exe', '/fo', 'csv', '/nh'], capture_output=True).stdout.decode('latin-1')
+        ids = [int(l.split('","')[1]) for l in out.splitlines() if l.startswith('"FNF')]
+        if not ids:
+            raise SystemExit('no hay ningun FNF2026Playground.exe abierto')
+        pid = ids[0]
+    k32 = ctypes.WinDLL('kernel32', use_last_error=True)
+    k32.OpenProcess.restype = wintypes.HANDLE
+    k32.CreateFileW.restype = wintypes.HANDLE
+    k32.CreateFileW.argtypes = [ctypes.c_wchar_p, wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    k32.CloseHandle.argtypes = [wintypes.HANDLE]
+    proc = k32.OpenProcess(0x0400 | 0x0010 | 0x0040, False, pid)
+    path = os.path.join(tempfile.gettempdir(), 'fnf-colgado-%d.dmp' % pid)
+    out = k32.CreateFileW(path, 0x40000000, 0, None, 2, 0x80, None)
+    write = ctypes.WinDLL('dbghelp.dll', use_last_error=True).MiniDumpWriteDump
+    write.argtypes = [wintypes.HANDLE, wintypes.DWORD, wintypes.HANDLE, wintypes.DWORD, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
+    ok = write(proc, pid, out, 0, None, None, None)
+    k32.CloseHandle(out)
+    k32.CloseHandle(proc)
+    if not ok:
+        raise SystemExit('no se pudo sacar el volcado (error %d)' % ctypes.get_last_error())
+    all_threads(path)
+
+
+def all_threads(path):
+    d = Dump(path)
+    print('volcado:', path)
+    syms = Symbols()
+    o = d.streams[3][1]
+    n = struct.unpack_from('<I', d.f, o)[0]
+    groups = {}
+    for i in range(n):
+        lines = tuple(stack_lines(d, syms, struct.unpack_from('<IIIIQQIIII', d.f, o + 4 + i * 48), 60 if i == 0 else 24))
+        groups.setdefault(lines[:8], []).append((i, lines))
+    for same in groups.values():
+        print('\nhilos %s%s' % (', '.join(str(i) for i, _ in same), ' (el principal)' if same[0][0] == 0 else ''))
+        for line in same[0][1]:
+            print('  ', line)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == '--colgado':
+        return hung(int(sys.argv[2]) if len(sys.argv) > 2 else None)
+    if len(sys.argv) > 2 and sys.argv[1] == '--hilos':
+        return all_threads(sys.argv[2])
     path = sys.argv[1] if len(sys.argv) > 1 else newest_dump()
     if not path:
         raise SystemExit('no hay volcados de FNF2026Playground.exe en %LOCALAPPDATA%\\CrashDumps')

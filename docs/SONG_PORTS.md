@@ -549,6 +549,9 @@ algo (`setFiltersIfChanged`).
     Offset), como en el mod; la velocidad y el Screen Coverer toman el valor de partida en su primer fotograma.
   - **Screen Coverer**: un solo sprite que cambia de cámara (antes uno por cámara: el negro de camGame del paso 1776 de
     Perseverance se quedaba puesto y el fondo desaparecía desde la fase pixel).
+    Desde el 23/12/2026, un valor fijo para el tween que ya tenía que haber acabado (`covererEnd`): va unos milisegundos por detrás de la
+    canción y, si terminaba después, pisaba el valor. En Perseverance dejaba la escena en negro de 185,4 a 203,2 s, con el Blaster y su
+    cartel de ESPACIO tapados.
   - **Rendimiento**: la inclinación de 0,3° se hace dentro del recorte de cada cámara (`applyTilt`); girando la cámara
     entera OpenFL agrandaba la textura de los filtros (1722x1137 en vez de 1281x721, y no la encogía) y descuadraba la
     viñeta, la niebla y la nieve. Los giros de más de 5° (Perseverance) siguen siendo de flixel y al volver se libera la
@@ -2149,6 +2152,9 @@ cámara, vida que quita el rival, glitch de flechas e iconos). Escenario `pibby-
 - Pruebas: entera con el bot, 545 MB en uso, 144 FPS (peor segundo 125), sin saltos de cámara. Muerte y reintentar,
   437 MB. Capturas de la escena del principio, las siluetas, el laboratorio de antes con la aberración, el azul y el final.
 - Con abajo (18/12, `-Downscroll`, una captura): No Hero Remix a 40 s, bien; sin errores.
+- **Dos Finn y dos BF a la vez** (23/12/2026): desde el segundo 19, los personajes del principio se quedaban a la vista detrás de los nuevos. El
+  evento de las siluetas devuelve el color en el mismo instante en que se cambian los personajes, y `FlxTween.color` también pone la opacidad a 1. Por
+  cómo es su script, en el mod seguramente también pasa. Ahora el color va aparte (`PibbyStage.tweenColor`, también para Suffering Siblings V3).
 
 ### Suffering Siblings V3 (Pibby: Apocalypse, noche del 18/12/2026)
 
@@ -2678,3 +2684,43 @@ está en **`CopyPasteStage`**, que ahora también usa `Wiik4Stage`. La vida por 
 Pruebas (bot, `-mute`, 20/12): las cuatro enteras, sin errores, a 144 FPS (peor segundo 133, en Blackened). Pico en uso: Su Vecindad
 619 MB, Blackened 505 MB, Power Hour 775 MB, Daisuki 582 MB. Night of Nights (Classic), que comparte el escenario de base, repetida entera:
 456 MB.
+
+## Mew4Mew y dos de Vs Sonic.exe (23/12/2026)
+
+Cinco canciones más, solo en Freeplay: **Cutie Mew Mew Magic** (`cutie-mew-mew-magic`), **Mew 4 Mew** (`mew-4-mew`) y su **Meaner Mix**
+(`mew-4-mew-(meaner-mix)`), de `D:/fnf-mods/mew-mew` (grupo «Mew4Mew»; Suki y la Legacy Mix no), y **Too Slow** (`too-slow`) y
+**Hellbent** (`hellbent`), de `vs-sonic-exe` (grupo «Vs Sonic.exe»). Portadas: `python -I tools/build_covers_lote_2312.py`.
+
+### Mew4Mew
+
+`python -I tools/ports/mew_mew.py`. El mod es de NightmareVision (charts de Psych, scripts en `.hx` y un gestor de modchart propio).
+
+| Canción | Escenario (`curStage`) | Clase |
+|---|---|---|
+| Cutie Mew Mew Magic | `mewCutie` (el café) | `MewCutieStage` |
+| Mew 4 Mew | `mewSchool` (el colegio de día) | `Mew4MewStage` |
+| Meaner Mix | `mewNight` (de noche, con un tramo de día) | `MewMeanerStage` |
+
+- Lo común está en `MewStage`: la barra de vida con su marco de corazones, el borde de la pantalla, `Song Credit`, `White Camera Flash`,
+  `Lyrics`, `Lyric Seperation`, `Chants`, las sombras, los colores de flecha por cantante, el tono rosa y la aberración cromática
+  (`shaders/mew-blue.frag` y `mew-chromatic.frag`) y las frases de Pink al morir.
+- Los modcharts van en `states/stages/objects/MewMods.hx` (sobre `ArrowMods`): los mismos pasos, valores y curvas que sus
+  `modchart.hx`. Con la carta morada o su bloqueo las flechas se quedan quietas (y no se cruzan de lado).
+- **Cambio de lado en Cutie:** en dos tramos (pasos 512-848 y 1648-1984) se tocan las flechas de Pink. El chart ya viene con las notas
+  cambiadas de dueño (tipo `Mew Swap`) y el modchart cruza los dos campos (`cross`); un «You» con una flecha dice dónde. Maddie tiene un
+  tercer carril pequeño encima de ella que se toca solo (`data/cutie-mew-mew-magic/maddie.json`). Con middlescroll se cambia de
+  flechas pero no de sitio (los del rival están partidos a los lados), y con la carta morada no hay cambio ni «You» (23/12/2026).
+- El mod pone las flechas al fondo (`transformZ -0.35`): `MewMods` encoge todo el campo hacia el centro (×0,74). Se hace también
+  con la carta morada, porque sin eso el borde tapa las de fuera.
+- **No portado:** el selector de personaje (se juega con Maddie/Kris como en el original por defecto), el menú de pausa propio, el
+  visualizador de audio y los sombreadores de deformación, radial, desenfoque y *glitch*. La barra de vida es una versión simplificada.
+
+### Too Slow y Hellbent
+
+`python -I tools/ports/sonic_exe_extras.py <carpeta de vs-sonic-exe> --only=too-slow,hellbent` (charts y scripts, de dentro de su exe).
+Clases `TooSlowStage` (`tooslow`) y `HellbentStage` (`hellbent`), las dos sobre `SonicStage`.
+
+- Too Slow: flashback, vídeo de entrada (se salta), sustos, pantalla partida y **Static Note** (al fallarla, estática y temblor).
+- El vídeo del infierno va algo más grande que en el mod (escala 4 en vez de 3, mismo centro): con sus medidas se veía el borde.
+- Hellbent: tres escenas, vídeo de fondo en bucle, plataformas que flotan, flechas del rival dentro del escenario (no con la carta
+  morada ni en calidad baja) y un tramo en que el juego toca solo.

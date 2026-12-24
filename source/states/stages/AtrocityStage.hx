@@ -1,5 +1,7 @@
 package states.stages;
 
+import objects.Note;
+import states.stages.objects.SpaceAttacks;
 
 /**
  * Atrocity (Atrocity Fan Sprites, mod de Psych 0.5.2+; tools/ports/skeletons.py). Escenario 'atrocity' (el 'jelly' del mod).
@@ -16,11 +18,18 @@ package states.stages;
  * custom_events/defaultCamZoom: cambia el zoom por defecto de la camara (valor 1).
  * Los demas eventos (Play Animation, Change Character, Alt Idle Animation y Camera Follow Pos, de events.json, dentro de
  * nuestro chart) son los de Psych. Game over: el normal de Psych (el mod no trae scripts).
+ * De la casa (W4, 23/12/2026): los esqueletos tiran huesos que se esquivan con ESPACIO (SpaceAttacks). Caen en los turnos del rival,
+ * en los huecos en que el jugador no tiene notas.
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 class AtrocityStage extends BaseStage
 {
+	/** Los pulsos en que llega cada hueso (a 190 BPM; ninguno con una nota tuya a menos de 0,4 s). */
+	static final BONES:Array<Int> = [74, 136, 196, 204, 212, 220, 260, 268, 276, 284, 326, 390, 398, 406, 410];
+	static inline final BEAT:Float = 60000 / 190;
+
 	var skellies:FlxSprite;
+	var bones:SpaceAttacks;
 
 	override function create()
 	{
@@ -37,6 +46,25 @@ class AtrocityStage extends BaseStage
 		skellies.antialiasing = ClientPrefs.data.antialiasing;
 		add(skellies);
 	}
+
+	override function createPost()
+	{
+		bones = new SpaceAttacks(PlayState.instance, 'atrocity/bone', [for (beat in BONES) beat * BEAT], BEAT * 2);
+		bones.spin = 900;
+		bones.arc = 170;
+		bones.jumpHeight = 210;
+		bones.from = function() return [dad.getMidpoint().x + 60, dad.getMidpoint().y - 60];
+		bones.to = function() return [boyfriend.getMidpoint().x, boyfriend.getMidpoint().y + 40];
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		if (bones != null) bones.update(elapsed);
+	}
+
+	override function updatePost(elapsed:Float)
+		if (bones != null) bones.updatePost(elapsed);
 
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)
 	{

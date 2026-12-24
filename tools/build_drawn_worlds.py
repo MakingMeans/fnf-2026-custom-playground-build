@@ -56,6 +56,7 @@ BOWSER_CASTLE = {'image': 'overworld/nodes/smw_bowser_castle', 'anim': 'nosign',
 PIPE_GOLD = {'image': 'overworld/nodes/smw_pipe_gold', 'anim': 'idle', 'animDone': '', 'fps': 0}
 STAR_RINGS = ((192, 240, 255), (120, 184, 216), (80, 136, 160), (56, 88, 112))  # las estrellas del Lost World
 LOST_CASTLE = {'image': 'overworld/nodes/smw_lost_castle', 'anim': 'idle', 'animDone': '', 'fps': 0}
+SUNK_CASTLE = {'image': 'overworld/nodes/smw_sunk_castle', 'anim': 'idle', 'animDone': '', 'fps': 4}
 MUSHROOMS = {'image': 'overworld/nodes/smw_mushrooms', 'anim': 'idle', 'animDone': '', 'fps': 0}
 DARK_CASTLE = {'image': 'overworld/nodes/smw_bowser_castle_dark', 'anim': 'idle', 'animDone': '', 'fps': 0}
 MID = k.LEVEL_MID
@@ -589,7 +590,7 @@ def world7():
     w.level('w7-2', *at(152, 24), unlocks=['w7-3'])
     w.level('w7-3', *at(104, 24), unlocks=['w7-4', 'w7-2'])
     w.level('w7-4', *at(56, 24), look=LEVEL_RED, unlocked=True, unlocks=['w7-5', 'salida-norte', 'w7-3'])
-    w.exit('salida-norte', 102, -28, 'world8')
+    w.exit('salida-norte', 80, -28, 'world8')
     w.gray(*at(16, 24))
     w.level('w7-5', *at(40, 88), unlocks=['w7-6'])
     w.level('w7-6', *at(40, 152), look=LEVEL_RED, unlocks=['w7-7', 'tuberia-oscura'])
@@ -600,7 +601,7 @@ def world7():
     w.path('salida-sur', 'w7-1')
     w.bend('w7-1', 'w7-2', [at(184, 24)], r=30)
     w.chain('w7-2', 'w7-3', 'w7-4', 'tuberia')
-    w.bend('w7-4', 'salida-norte', [(80, -28)], r=10, move='swim')
+    w.path('w7-4', 'salida-norte', move='swim')
     w.either(('w7-1', 'w7-2'), ('w7-2', 'w7-3'), ('w7-3', 'w7-4'))
     w.bend('w7-4', 'w7-5', [at(56, 40), at(40, 68)], r=10)
     w.chain('w7-5', 'w7-6', 'w7-7', 'castillo', 'estrella-w11')
@@ -622,23 +623,27 @@ def world8():
     w.roads('F8E8B0')
     w.terrain(['E89860'], ['0D0C0D', 'F0F0F0'])
     w.exit('entrada', -12, 80, 'world1x')
-    w.level('w8-1', 32, 80, look=LEVEL_RED, unlocked=True, unlocks=['w8-2', 'palacio', 'tienda'])
+    w.level('w8-1', 32, 80, look=LEVEL_RED, unlocked=True, unlocks=['w8-2', 'palacio'])
     w.level('palacio', 32, 32, look=k.switch('orange'), name='Orange Switch')
     w.node('tienda', 32, 136, "Gaster's Shop", kind='shop', look=dict(w1.SHOP_LOOK))
     w.nodes[-1]['shop'] = 'gaster_w8'
     w.level('w8-2', 112, 80, unlocks=['w8-3'])
-    w.level('w8-3', 112, 112, look=LEVEL_RED, unlocked=True, unlocks=['castillo-final', 'salida-sur', 'w8-2'])
-    w.exit('salida-sur', 90, 176, 'world7')
+    w.level('w8-3', 112, 112, look=LEVEL_RED, unlocked=True, unlocks=['castillo-final', 'w8-5', 'w8-2'])
+    w.exit('salida-sur', 68, 176, 'world7')
     w.level('castillo-final', 176, 112, look=k.smw_castle(8, 'l'), unlocks=['w8-4', 'tuberia'], name='Lagoon Castle')
     w.level('w8-4', 176, 48, unlocks=['puente-w9'])
     w.exit('puente-w9', 208, -10, 'world9')
     w.gray(112, 46)
+    # el nodo de la isla de la tienda (23/12/2026, edicion del usuario): sin puente entre w8-1 y la tienda
+    w.level('w8-5', 68, 136, look=MID, unlocked=True, unlocks=['tienda', 'w8-3', 'salida-sur'])
     w.path('entrada', 'w8-1', move='swim')
     w.path('w8-1', 'w8-2', move='swim')
-    w.chain('palacio', 'w8-1', 'tienda')
+    w.path('palacio', 'w8-1')
     w.chain('tuberia', 'w8-2', 'w8-3', 'castillo-final', 'w8-4')
     w.bend('w8-4', 'puente-w9', [(208, 48)], r=2)
-    w.bend('salida-sur', 'w8-3', [(112, 176)], r=10, move='swim')
+    w.path('w8-5', 'tienda')
+    w.path('salida-sur', 'w8-5', move='swim')
+    w.bend('w8-5', 'w8-3', [(94, 136), (94, 150), (112, 150)], r=5, move='swim', by='*')
     w.either(('w8-1', 'w8-2'), ('w8-2', 'w8-3'))
     w.props('smw_green', rock_sea=[(66, 20), (120, 0), (206, 90), (44, 172, True), (150, 146)])
     for x, y, flip in ((62, 44, True), (196, 118, False)):
@@ -894,29 +899,32 @@ def world2x():
     w.terrain(['786848', '383438'], ['0D0C0D', 'F0F0F0'])
     w.warp('estrella-w5', 226, 78, k.STAR, 'world5')
     w.level('x2-1', 226, 124, unlocked=True, unlocks=['x2-2'])
-    w.level('x2-2', 226, 174, unlocks=['x2-5'])
+    w.level('x2-2', 226, 174, unlocks=['castillo'])
     w.warp('estrella-w12', 137, 21, k.STAR, 'world12')
     w.level('x2-3', 87, 21, unlocked=True, unlocks=['x2-4'])
-    w.level('x2-4', 34, 65, unlocks=['x2-5'])
-    w.level('x2-5', 113, 164, unlocks=['cueva'])
+    w.level('x2-4', 34, 65, unlocks=['castillo'])
+    w.level('x2-5', 113, 220, unlocked=True, unlocks=['castillo'])
     w.exit('cueva', 113, 136, 'world14')
     w.exit('hueco', 341, 72, 'world13')
     w.level('x2-6', 341, 220, unlocked=True, unlocks=['morada-ida'])
     w.warp('morada-ida', 268, 252, PIPE_PURPLE, 'world5', pair='morada-llegada')
     w.warp('morada-llegada', 186, 252, PIPE_PURPLE, 'world5', pair='morada-ida')  # la abre su pareja
-    w.level('castillo', 113, 252, look=LOST_CASTLE, unlocked=True, unlocks=['x2-5'], name='Fossil Castle')
+    # el castillo, hundido en el agua (23/12/2026): su atlas, images/overworld/nodes/smw_sunk_castle (maqueta castillo.py)
+    w.level('castillo', 113, 164, look=SUNK_CASTLE, unlocks=['cueva'], name='Fossil Castle')
     w.chain('estrella-w5', 'x2-1', 'x2-2')
     w.path('estrella-w12', 'x2-3')
     w.bend('x2-3', 'x2-4', [(34, 21)], r=16)
     # el nivel del agua lo abre cualquiera de los tres lados; el camino de los otros, solo su propio ultimo nivel
-    w.bend('x2-2', 'x2-5', [(153, 174), (153, 164)], r=5, move='swim', by='x2-2')
-    w.bend('x2-4', 'x2-5', [(34, 164)], r=14, move='swim', by='x2-4')
-    w.path('castillo', 'x2-5', move='swim')
-    w.paths[-1]['unlockedBy'] = 'castillo'
-    w.path('x2-5', 'cueva', move='swim')
+    w.bend('x2-2', 'castillo', [(153, 174), (153, 164)], r=5, move='swim', by='x2-2')
+    w.bend('x2-4', 'castillo', [(34, 164)], r=14, move='swim', by='x2-4')
+    w.path('x2-5', 'castillo', move='swim')
+    w.paths[-1]['unlockedBy'] = 'x2-5'
+    w.path('castillo', 'cueva', move='swim')
     w.path('hueco', 'x2-6', move='swim')
     w.bend('x2-6', 'morada-ida', [(341, 252)], r=14)
-    w.path('morada-llegada', 'castillo')
+    w.path('morada-llegada', 'x2-5')
+    z = w.paths[-1]  # espejo del camino de la otra tuberia
+    z['points'] = [[round(454 - x, 1), y] for x, y in next(q for q in w.paths if q['a'] == 'x2-6' and q['b'] == 'morada-ida')['points'][::-1]]
     cx, cy = 113, 112  # encima del castillo: el camino sube recto
     for dx, dy in ((0, -42), (-16, -34), (16, -34), (-32, -18), (32, -18), (-48, -2), (48, -2), (-48, 14), (48, 14),
                    (-40, 30), (40, 30), (-24, 38), (24, 38)):
@@ -928,11 +936,12 @@ def world2x():
     w.own_packed.append(('props', [('rock', mound(tones)), ('skull', sprite_file('skull.png'))]
                          + [(name, k.recolor(k.prop_frame('smw_desert', prop), tones)) for name, prop in (('small', 'rock_small'), ('pebbles', 'pebbles'))]))
     # entre las dos tuberias no se pasa andando: un desprendimiento, con piedras sueltas alrededor
-    for name, x, y in (('rock', 226, 235), ('small', 215, 240), ('pebbles', 243, 246), ('rock', 209, 246), ('rock', 231, 250),
-                       ('small', 226, 254), ('pebbles', 203, 264), ('rock', 216, 262), ('small', 247, 262), ('rock', 236, 266),
-                       ('rock', 80, 210), ('pebbles', 96, 222), ('small', 123, 204), ('rock', 130, 213), ('small', 88, 256),
-                       ('rock', 309, 222), ('pebbles', 324, 214), ('small', 299, 242), ('rock', 360, 212),
-                       ('small', 354, 234), ('pebbles', 366, 254), ('rock', 320, 262)):
+    # las piedras de la isla de abajo (23/12/2026): cada una con su pareja al otro lado, y dos en el eje
+    ancho = dict((n, f.size[0]) for n, f in w.own_packed[-1][1])
+    piedras = [('rock', 89, 209), ('small', 97, 227), ('pebbles', 98, 243), ('small', 123, 204), ('rock', 130, 213), ('pebbles', 127, 231),
+               ('small', 143, 239), ('pebbles', 207, 238), ('rock', 202, 244), ('small', 211, 259)]
+    piedras += [(n, 454 - x - ancho[n] + 1, y) for n, x, y in piedras] + [('rock', 227 - ancho['rock'] // 2, 234), ('rock', 227 - ancho['rock'] // 2, 249)]
+    for name, x, y in sorted(piedras, key=lambda v: v[2]):
         w.sprite('overworld/world2x/props', name, x, y)
     skulls(w, 291, 18)
     return w
@@ -943,7 +952,7 @@ def world3x():
     setas, a nado y por el castillo, al islote de donde se sube a la casa azul en la que empezo la partida. Del dibujo del
     usuario. Musica provisional: la de W11."""
     w = Drawn('world3x', 'x3-1')
-    w.roads(zones=[{'x': 16, 'y': 60, 'w': 240, 'h': 84, 'color': 'B8B0E8'}])
+    w.roads(zones=[{'x': 16, 'y': 7, 'w': 240, 'h': 137, 'color': 'B8B0E8'}])
     w.terrain(['ECE2E8', 'D89860'], ['0D0C0D', 'F0F0F0'], zones=[(36, 0, 8, 7, 'planks')])  # el borde del islote, aun en la pared de W1
     w.warp('tuberia', 232, 97, PIPE_GOLD, 'worldl')
     w.level('x3-1', 200, 97, unlocked=True, unlocks=['x3-2'])

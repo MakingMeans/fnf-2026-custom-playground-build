@@ -26,5 +26,147 @@
 			"text": "THE BRIDGE PAST THE CASTLE\nLEADS FURTHER IN.",
 			"face": "focus"
 		}
+	],
+	"talk": [
+		{
+			"name": "THIS PLACE",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "A FOREST WITH\nA PIECE OF SEA\nIN THE MIDDLE.",
+							"face": "talk"
+						},
+						{
+							"text": "NOBODY ASKED\nTHE TREES.",
+							"face": "goofy"
+						},
+						{
+							"text": "THEY ARE STILL\nUPSET.",
+							"face": "scary"
+						}
+					]
+				},
+				{
+					"beaten": "world6::castillo",
+					"lines": [
+						{
+							"text": "THE FOREST CASTLE\nFELL SILENT.",
+							"face": "surprised"
+						},
+						{
+							"text": "THE TREES ARE\nPLEASED WITH YOU.",
+							"face": "talk"
+						},
+						{
+							"text": "MOSTLY.",
+							"face": "scary"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "THE CARDS",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "A CARD ON YOUR BACK\nCHANGES THE SONG.",
+							"face": "talk"
+						},
+						{
+							"text": "PUT IT ON BEFORE\nYOU SING.",
+							"face": "focus"
+						},
+						{
+							"text": "NOT AFTER.\nI HAVE SEEN PEOPLE TRY.",
+							"face": "goofy"
+						}
+					]
+				},
+				{
+					"cards": 6,
+					"lines": [
+						{
+							"text": "YOUR DECK IS\nNEARLY WHOLE.",
+							"face": "surprised"
+						},
+						{
+							"text": "THE LAST CARD IS\nTHE HARDEST TO FIND.",
+							"face": "focus"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "STAR POWER",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "A STAR IS PROOF\nYOU WERE PAYING\nATTENTION.",
+							"face": "talk"
+						},
+						{
+							"text": "I SELL MORE TO\nPEOPLE WHO PAY IT.",
+							"face": "focus"
+						}
+					]
+				},
+				{
+					"stars": 80,
+					"lines": [
+						{
+							"text": "YOUR LIGHT REACHES\nUNDER THE LEAVES.",
+							"face": "surprised"
+						},
+						{
+							"text": "THAT DOES NOT\nHAPPEN OFTEN.",
+							"face": "talk"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "YOU",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "THE EYES IN THE TREES\nARE NOT MINE.",
+							"face": "talk"
+						},
+						{
+							"text": "I HAVE ONLY TWO.",
+							"face": "idle"
+						},
+						{
+							"text": "LAST TIME I CHECKED.",
+							"face": "goofy"
+						}
+					]
+				},
+				{
+					"stars": 80,
+					"lines": [
+						{
+							"text": "YOU WANT TO KNOW\nWHO I AM.",
+							"face": "focus"
+						},
+						{
+							"text": "A VOICE BETWEEN\nTHE SONGS.",
+							"face": "talk"
+						},
+						{
+							"text": "AND A VERY GOOD\nSHOPKEEPER.",
+							"face": "goofy"
+						}
+					]
+				}
+			]
+		}
 	]
 }

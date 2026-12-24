@@ -7,21 +7,22 @@ Desde el 19/12/2026 (decision del usuario) las jugables, los enemigos, los jefes
 art/tales_of_danmaku/ (con su LICENSE), asi que despues el mod no hace falta.
 
 Escribe (y lo copia a las builds que existan):
-  images/danmaku/sprites.png/.xml     Reimu y Marisa con sus trajes, sus disparos y bombas, enemigos, jefes, balas y objetos
-  images/danmaku/masterspark.png      el rayo de Marisa (se suma al campo)
-  images/danmaku/wave.png             la onda del grito de las mandragoras (se escala)
-  images/danmaku/fields/<nivel>.png   el campo: un fondo suyo con su dibujo tal cual y el color del mundo, siempre oscuro
-  images/danmaku/spells/<nivel>.png   el fondo de la carta, sin tocar
-  images/danmaku/frames/<nivel>.png   el marco del panel, del color del mundo
-  images/danmaku/portraits/*.png      los retratos; los de los trajes, recoloreados a juego
+  art/danmaku_pixel/sprites.png/.xml  la hoja de pixel art: Reimu y Marisa con sus trajes, sus disparos y bombas, enemigos, jefes, balas y objetos
+                                      (la del juego y los efectos los hace despues tools/danmaku_touhou.py, con los sprites de Touhou 6 a 11)
+  images/danmaku/portraits/<jefa>*.png  los retratos de pixel de quien no tiene de los de pie (Rumia, Mystia y Daiyousei)
   data/danmaku/patterns.json          los patrones de bala que usan los niveles (data/danmaku/<nivel>.json), con sus numeros
   sounds/danmaku/*.ogg                sus sonidos que no salen de Touhou 10 (tools/ports/touhou_sfx.py)
 
-Un nivel nuevo: su JSON en data/danmaku/, su fila en LEVELS y volver a ejecutar esto. Necesita Pillow y numpy. La vineta, las
+Desde el 23/12/2026 (decision del usuario) no salen de aqui:
+  - las jugadoras, Cirno, Meiling, las jefas nuevas y las balas de las jefas: dibujos de GPT (tools/danmaku_gpt.py, que usa este)
+  - el marco del panel (frames/) y los menus (menu/): las alas y las tarjetas de Touhou 11 (tools/ports/th11_menus.py)
+  - los fondos del campo y de las cartas (fields/ y spells/): texturas de Touhou 6 a 16, hechas a medida (docs/specs/danmaku.md, «Fondos»)
+  - los retratos de pie y el arte de carta (tools/danmaku_portraits.py)
+
+Un nivel nuevo: su JSON en data/danmaku/, sus dos fondos, volver a ejecutar esto y tools/ports/th11_menus.py. Necesita Pillow y numpy. La vineta, las
 gemas, las fuentes, los efectos del jefe y los sonidos de los menus salen de tools/ports/tales_of_danmaku.py.
 """
 import ast
-import colorsys
 import json
 import math
 import os
@@ -29,7 +30,10 @@ import shutil
 import subprocess
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
+
+import danmaku_gpt
+import danmaku_touhou
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED = os.path.join(ROOT, 'assets', 'shared')
@@ -43,47 +47,23 @@ BUILDS = [os.path.join(ROOT, 'export', b, 'windows', 'bin', 'assets', 'shared') 
 FIELD_W, FIELD_H = 320, 352
 K = 1.25  # ToD juega en 256x280: posiciones y velocidades x1,25 (DanmakuState.K)
 
-# nivel -> campo (fondo suyo, tono 0-360 y saturacion del mundo), fondo de la carta y color del marco
-LEVELS = {
-    'castle1': dict(field=('stage3_bg', 112, .62), spell='stage2_daiyousei_spellcard', frame=(120, .5)),
-    # W2, el volcan con agua: el bosque de Rumia en rojo; W3, el subterraneo de cristal: el lago de Cirno en azul hielo (21/12/2026)
-    'castle2': dict(field=('stage1_forest', 8, .7), spell='stage1_spellcard', frame=(10, .55)),
-    'castle3': dict(field=('stage2_lake', 196, .55), spell='stage2_cirno_spellcard', frame=(200, .5)),
-    # los otros once (21/12/2026; se juegan con -danmaku hasta que se disene su mundo), con el color de cada mundo (worlds.md)
-    'castle4': dict(field=('stage1_forest', 0, .8), spell='stage1_spellcard', frame=(0, .6)),  # W4, infierno
-    'castle5': dict(field=('stage3_gate_bg', 215, .25), spell='stage3_meiling_spellcard', frame=(215, .25)),  # W5, fortaleza
-    'castle6': dict(field=('stage3_bg', 105, .6), spell='stage3_mystia_spellcard', frame=(105, .5)),  # W6, bosque
-    'castle7': dict(field=('stage1_forest', 150, .55), spell='stage1_spellcard', frame=(150, .45)),  # W7, bosque oscuro
-    'castle8': dict(field=('stage2_lake', 172, .6), spell='stage2_cirno_spellcard', frame=(172, .5)),  # W8, tropico
-    'castle9': dict(field=('stage2_lake', 210, .65), spell='stage2_cirno_spellcard', frame=(210, .55)),  # W9, cataratas
-    'castle10': dict(field=('stage3_bg', 70, .55), spell='stage3_mystia_spellcard', frame=(70, .5)),  # W10, pantano
-    'castle11': dict(field=('stage2_lake', 200, .2), spell='stage2_cirno_spellcard', frame=(200, .2)),  # W11, nieve
-    'castle12': dict(field=('stage1_forest', 265, .6), spell='stage1_spellcard', frame=(265, .5)),  # W12, estrellas
-    'castle13': dict(field=('stage3_gate_bg', 22, .8), spell='stage3_meiling_spellcard', frame=(22, .65)),  # W13, lava
-    'castle14': dict(field=('stage3_gate_bg', 310, .6), spell='stage3_meiling_spellcard', frame=(310, .5)),  # W14, el final
-}
-CHARACTERS = {'reimu': (19, ('default', 'blue', 'green')), 'marisa': (6, ('default', 'green', 'purple'))}
-# el retrato de la eleccion y los de los dialogos (los jefes no tienen trajes)
-FACES = {'reimu': ('neutral', 'smug', 'angry', 'smile'), 'marisa': ('tuff', 'playful', 'happy', 'neutral')}
+# los niveles: sus JSON dicen que enemigos y que balas hacen falta
+LEVELS = ['castle%d' % i for i in range(1, 15)]
 # jefe -> (carpeta, dibujo quieto, ancho de cada fotograma, fotogramas, dibujo al moverse o None si es el mismo)
 BOSSES = {
     'daiyousei': ('daiyousei', 'daiyousei_spritesheet', 32, 7, 'daiyouseimoving'),
     'rumia': ('rumia', 'rumia', 32, 1, 'rumiamoving'),
     'rumiadark': ('rumia', 'rumiadark', 32, 1, 'rumiadarkmoving'),
-    'cirno': ('cirno', 'cirno_spritesheet', 32, 5, None),
     'rumialantern': ('rumia', 'rumialantern', 32, 1, None),
     'mystia': ('mystia', 'mystia_spritesheet', 36, 4, None),
-    'meiling': ('meiling', 'meiling_spritesheet', 40, 4, None),
 }
-# los retratos de cada jefe: (carpeta, [caras]); el primero tambien va sin cara (<jefe>.png). Daiyousei solo tiene uno
+# los retratos de pixel de quien no tiene de los de pie: (carpeta, [caras]); el primero tambien va sin cara (<jefe>.png). Daiyousei solo tiene uno
 BOSS_FACES = {
     'daiyousei': ('daiyousei', ['daiyousei']),
     'rumia': ('rumia', ['rumia_neutral', 'rumia_angry', 'rumia_happy', 'rumia_smile', 'rumia_weak']),
     'rumiadark': ('rumia', ['darkrumia']),
-    'cirno': ('cirno', ['cirno_confident', 'cirno_angry', 'cirno_neutral', 'cirno_smile']),
     'rumialantern': ('rumia', ['rumia_neutral', 'rumia_angry', 'rumia_happy', 'rumia_smile', 'rumia_weak']),
     'mystia': ('mystia', ['mystia_happy']),
-    'meiling': ('meiling', ['meiling_neutral', 'meiling_angry', 'meiling_sleep', 'meiling_smile', 'meiling_worried']),
 }
 # nombre -> (hoja, ancho de cada fotograma, fotogramas)
 ENEMIES = {
@@ -185,7 +165,7 @@ def build_patterns():
         data = json.load(open(os.path.join(DATA, level + '.json'), encoding='utf-8'))
         for part in data['waves'] + data['phases'] + data.get('midboss', {}).get('phases', []):
             for name in part.get('patterns', []) + [n for mate in part.get('partners', []) for n in mate.get('patterns', [])]:
-                used[name] = known[name]
+                used[name] = danmaku_gpt.pattern(name, known)
     path = os.path.join(DATA, 'patterns.json')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('{\n' + ',\n'.join('\t%s: %s' % (json.dumps(n), json.dumps(used[n])) for n in sorted(used)) + '\n}\n')
@@ -278,23 +258,12 @@ def build_bullets(bullets):
 
 
 def build_characters():
-    for who, (count, outfits) in CHARACTERS.items():
-        for outfit in outfits:
-            name = who if outfit == 'default' else who + '_' + outfit
-            for i, img in enumerate(strip('entities/player/%s/%s_spritesheet' % (who, name), 32, count)):
-                frames['%s_%s_%02d' % (who, outfit, i)] = img
-    frames['shot_reimu'] = sprite('bullets/player/amulet')
-    frames['shot_marisa'] = sprite('bullets/player/stardust')
-    frames['homing'] = sprite('bullets/player/homingamulet')
-    frames['option_reimu'] = sprite('entities/other/yingyang')
-    frames['option_marisa'] = sprite('entities/other/hakkero')
-    for c in ('red', 'blue', 'green'):
-        frames['seal_' + c] = sprite('bullets/player/seal' + c).resize((30, 30), Image.LANCZOS)
-    img, d = canvas(8, 28)  # HakkeroLaser.ts: 4x24, azul con el centro blanco y brillo
-    d.rectangle((1, 1, 6, 26), fill=(74, 184, 255, 70))
-    d.rectangle((2, 2, 5, 25), fill=(74, 184, 255, 255))
-    d.rectangle((3, 2, 4, 25), fill=(255, 255, 255, 255))
-    frames['laser'] = img
+    danmaku_gpt.characters(frames)  # las jugadoras y las jefas con dibujo nuevo
+    path = os.path.join(DATA, 'bullets.json')
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        table = danmaku_gpt.bullets(frames)
+        f.write('{\n' + ',\n'.join('\t%s: %s' % (json.dumps(n), json.dumps(table[n])) for n in sorted(table)) + '\n}\n')
+    written.append(path)
 
 
 def build_enemies():
@@ -337,7 +306,7 @@ def build_bits():
     frames['spark'] = img
 
 
-def pack(names, width=512):
+def pack(names, width=1024):
     x = y = 1
     row_h, pos = 0, {}
     for n in sorted(names, key=lambda n: (-frames[n].height, n)):
@@ -363,79 +332,16 @@ def save(img, *rel):
     written.append(path)
 
 
-def tint(img, hue, sat, top=78):
-    """Su dibujo tal cual con el color del mundo: se guarda la luz de cada pixel (sin pasar de `top`) y cambia el tono."""
-    a = np.asarray(img.convert('RGB')).astype(float)
-    light = np.minimum(a @ [.3, .59, .11], top)
-    c = np.array(colorsys.hsv_to_rgb(hue / 360, sat, 1))
-    return Image.fromarray(np.clip(light[..., None] * (c / (c @ [.3, .59, .11])), 0, 255).astype(np.uint8), 'RGB')
-
-
-def fit_width(img):
-    """Al ancho del campo: los de 256 se completan repitiendose y los mas anchos se recortan por el centro."""
-    if img.width < FIELD_W:
-        out = Image.new('RGB', (FIELD_W, img.height))
-        for x in range(0, FIELD_W, img.width):
-            out.paste(img, (x, 0))
-        return out
-    x = (img.width - FIELD_W) // 2
-    return img.crop((x, 0, x + FIELD_W, img.height))
-
-
-def build_levels():
-    base = Image.open(os.path.join(OUT, 'frame.png')).convert('RGBA')  # el bosque de su HUD (tales_of_danmaku.py)
-    for level, o in LEVELS.items():
-        name, hue, sat = o['field']
-        save(fit_width(tint(sprite('backgrounds/' + name), hue, sat)), 'fields', level + '.png')
-        save(sprite('backgrounds/' + o['spell']).convert('RGB'), 'spells', level + '.png')
-        img = tint(base, *o['frame']).convert('RGBA')
-        img.putalpha(base.getchannel('A'))
-        save(img, 'frames', level + '.png')
-
-
 def build_effects():
-    # el Master Spark de MasterSparkBomb.ts en tres capas de luz, sobre negro (se suma): azul, celeste y el centro blanco
-    half = 58 * K
-    w, h = int(half * 2) + 80, FIELD_H + 80
-    out = np.zeros((h, w, 3))
-    for color, inset, blur, alpha in (((58, 125, 255), 0, 11, .55), ((110, 190, 255), 0, 5, .4), ((255, 255, 255), 14, 5, .33)):
-        m = Image.new('L', (w, h))
-        ImageDraw.Draw(m).rounded_rectangle((40 + inset, -60, w - 41 - inset, h - 41 - inset), 37 - inset, 255)
-        out += np.asarray(m.filter(ImageFilter.GaussianBlur(blur))).astype(float)[..., None] / 255 * np.array(color) * alpha
-    save(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), 'RGB'), 'masterspark.png')
+    """El Master Spark de GPT (las tres piezas, 2 fotogramas) y la onda del grito, para el juego de dibujos de antes (art/danmaku_pixel/)."""
+    beam, width, height = danmaku_gpt.masterspark(int((FIELD_H + 40) / 1.5))
+    beam.save(os.path.join(danmaku_touhou.PIXEL, 'masterspark.png'))
     # la onda de ShockwaveBullet.ts, a su tamano final (radio 130)
     size = int(130 * K) * 2 + 12
     img, d = canvas(size, size)
     for i, a in ((0, 90), (1, 255), (5, 255), (6, 90)):
         d.ellipse((2 + i, 2 + i, size - 3 - i, size - 3 - i), outline=(255, 255, 255, a), width=4 if a == 255 else 1)
-    save(img, 'wave.png')
-
-
-def portrait(who, outfit, face):
-    """El retrato de ToD con el color del traje: en Reimu cambian los rojos de los lazos y del panuelo (no los ojos) y en Marisa la ropa."""
-    img = sprite('portraits/%s/%s_%s' % (who, who, face))
-    if outfit == 'default':
-        return img
-    px = img.load()
-    for y in range(img.height):
-        for x in range(img.width):
-            r, g, b, a = px[x, y]
-            if not a:
-                continue
-            h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-            red = s > .75 and v > .25 and (h > .9 or h < .03) and not (18 < x < 46 and 26 < y < 42)
-            # el panuelo del pecho (las dos ultimas filas): en la cara "neutral" ToD lo pinta de un rojo mas apagado
-            scarf = y > 62 and s > .55 and v > .25 and (h > .9 or h < .06)
-            if who == 'reimu' and (red or scarf):
-                if scarf:
-                    v = .784  # el rojo de las otras tres caras
-                new = {'blue': (.61, .85, min(1, v * 1.15)), 'green': (.30, .8, v * .85)}[outfit]
-            elif who == 'marisa' and s < .2 and .2 < v < .5:
-                new = {'green': (.33, .62, v * .95), 'purple': (.81, .62, v * 1.1)}[outfit]
-            else:
-                continue
-            px[x, y] = (*(int(c * 255) for c in colorsys.hsv_to_rgb(*new)), a)
-    return img
+    img.save(os.path.join(danmaku_touhou.PIXEL, 'wave.png'))
 
 
 # vidas y bombas del panel: estrellas, como en los Touhou (peticion del usuario, 19/12). Contorno, luz, color y sombra
@@ -467,10 +373,6 @@ def build_gems():
 
 
 def build_portraits():
-    for who, faces in FACES.items():
-        for outfit in CHARACTERS[who][1]:
-            for face in faces:
-                save(portrait(who, outfit, face), 'portraits', '%s_%s_%s.png' % (who, outfit, face))
     for boss, (folder, faces) in BOSS_FACES.items():
         for i, face in enumerate(faces):
             img = sprite('portraits/%s/%s' % (folder, face))
@@ -483,6 +385,8 @@ def build_portraits():
 def build_sounds():
     for src, dst in SOUNDS.items():
         path = os.path.join(SHARED, 'sounds', 'danmaku', dst + '.ogg')
+        if os.path.exists(path):  # ya hecho: volver a codificarlo solo cambiaria bytes
+            continue
         # el vorbis nativo de este ffmpeg solo hace estereo. Con silencio hasta 0,15 s: un sonido de 20 ms (ui/letter) se quedaba en
         # cero muestras al comprimirlo, el motor no lo daba nunca por acabado y cada letra del dialogo gastaba uno de sus 32 canales:
         # al empezar la pelea ya no sonaba nada mas (19/12)
@@ -498,14 +402,16 @@ def main():
     build_enemies()
     build_bits()
     sheet, xml = pack(list(frames))
-    save(sheet, 'sprites.png')
-    path = os.path.join(OUT, 'sprites.xml')
-    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+    # la hoja de pixel art se guarda aparte; las dos que usa el juego (Touhou y los de antes, a elegir en las opciones) salen de danmaku_touhou (23/12/2026)
+    os.makedirs(danmaku_touhou.PIXEL, exist_ok=True)
+    sheet.save(os.path.join(danmaku_touhou.PIXEL, 'sprites.png'))
+    with open(os.path.join(danmaku_touhou.PIXEL, 'sprites.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(xml)
-    written.append(path)
-    print('atlas: %d fotogramas, %dx%d' % (len(frames), *sheet.size))
-    build_levels()
     build_effects()
+    danmaku_touhou.main()
+    danmaku_touhou.effects()
+    danmaku_touhou.original()
+    print('atlas: %d fotogramas, %dx%d' % (len(frames), *sheet.size))
     build_gems()
     build_portraits()
     build_sounds()

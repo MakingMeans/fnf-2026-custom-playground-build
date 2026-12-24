@@ -28,7 +28,7 @@ GRUPO = {'mapa': (255, 204, 0), 'danmaku': (70, 150, 255), 'explorar': (70, 200,
 FLECHA = [((0xE2, 0x76, 0xFF), (0xFF, 0xF9, 0xFF), (0x60, 0x00, 0x8D)), ((0x3D, 0xCA, 0xFF), (0xF4, 0xFF, 0xFF), (0x00, 0x30, 0x60)),
           ((0x71, 0xE3, 0x00), (0xF6, 0xFF, 0xE6), (0x00, 0x31, 0x00)), ((0xFF, 0x88, 0x4E), (0xFF, 0xFA, 0xF5), (0x6C, 0x00, 0x00))]
 # la chapa W<n> de los logros de un mundo, con el color del mundo (los demas, al disenarlos)
-MUNDO = {1: (72, 186, 60), 2: (226, 84, 34), 3: (88, 120, 210)}
+MUNDO = {1: (72, 186, 60), 2: (226, 84, 34), 3: (88, 120, 210), 4: (196, 40, 48), 5: (128, 136, 152), 6: (150, 158, 40), 7: (62, 60, 128), 8: (24, 176, 164), 9: (64, 140, 208)}
 TACHA = (232, 40, 50)
 
 # la letra de 3x5 (y la W y el % de 5 de ancho)
@@ -219,8 +219,8 @@ def logros():
     for n in MUNDO:  # los cuatro de cada mundo: el mismo dibujo con la chapa W<n> de su color (el jugable del danmaku, Reimu, si cambia en un mundo, se cambia aqui)
         mundos['world%d_castle' % n] = logro('mapa', atlas('overworld/nodes/smw_castle', ''), 100, mundo=n)
         mundos['world%d_complete' % n] = logro('mapa', atlas('items/stars', 'menu_full'), 80, -10, mundo=n, abajo='100%')
-        mundos['world%d_nohit' % n] = logro('danmaku', atlas('danmaku/sprites', 'reimu_default_'), 100, mundo=n)
-        mundos['world%d_nobomb' % n] = logro('danmaku', atlas('danmaku/sprites', 'item_bomb'), 80, mundo=n, tachado=True)
+        mundos['world%d_nohit' % n] = logro('danmaku', atlas('danmaku/original/sprites', 'reimu_default_'), 100, mundo=n)
+        mundos['world%d_nobomb' % n] = logro('danmaku', atlas('danmaku/original/sprites', 'item_bomb'), 80, mundo=n, tachado=True)
     # star power (21/12/2026): la estrella llena del menu previo y el numero; escalones = Achievements.STAR_POWER_STEPS
     poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120)}
     return {**mundos, **poder, **logros_otros(bf)}

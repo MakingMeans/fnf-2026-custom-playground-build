@@ -39,7 +39,7 @@ su grupo, un fondo tramado oscuro de ese color y, encima, **un dibujo que ya est
 | Star power | `(255, 110, 180)` rosa | 1, 8, 30, 50, 67, 70 y 120 de star power (21/12/2026) |
 
 **La chapa del mundo**: los logros de un mundo llevan arriba a la izquierda un rectángulo negro de 13x9 con el color del mundo dentro (de 1,1 a 11,7) y
-`W<n>` en blanco, sin borde (la W en 2,2 y el número en 8,2). Colores: W1 `(72, 186, 60)` verde, W2 `(226, 84, 34)` naranja, W3 `(88, 120, 210)` azul violáceo (de prueba, 21/12/2026); los demás, al diseñar
+`W<n>` en blanco, sin borde (la W en 2,2 y el número en 8,2). Colores: W1 `(72, 186, 60)` verde, W2 `(226, 84, 34)` naranja, W3 `(88, 120, 210)` azul violáceo (de prueba, 21/12/2026), W4 `(196, 40, 48)` rojo y W5 `(128, 136, 152)` acero (de prueba, 23/12/2026); los demás, al diseñar
 cada mundo (`MUNDO` en el script).
 
 **El dibujo**
@@ -75,7 +75,7 @@ descripción van en el menú.
 | `world1_complete` | mapa | la estrella llena del menú previo (`items/stars`, `menu_full`), 10 px más arriba | W1 y `100%` |
 | `world1_nohit` | danmaku | Reimu (`danmaku/sprites`, `reimu_default_`) | W1 |
 | `world1_nobomb` | danmaku | la bomba del danmaku (`item_bomb`) | W1, tachada |
-| `world2_*`, `world3_*` | mapa y danmaku | los mismos cuatro dibujos que W1 (`castle`, `complete`, `nohit`, `nobomb`) | la chapa W2 (naranja) o W3 (azul violáceo) |
+| `world2_*` a `world9_*` | mapa y danmaku | los mismos cuatro dibujos que W1 (`castle`, `complete`, `nohit`, `nobomb`) | la chapa W2 (naranja), W3 (azul violáceo), W4 (rojo), W5 (acero), W6 (verde oliva), W7 (añil), W8 (turquesa) o W9 (azul agua) |
 
 ## Invariantes (no romper)
 
@@ -95,3 +95,4 @@ descripción van en el menú.
 | 20/12/2026 | La versión 2 (07e), elegida entre tres (iconos de la barra de vida, esta y escenas propias en pixel); sustituye a los trazados de la 07b, que no le gustaron. El 1-Up, con el hongo de SMW |
 | 21/12/2026 | Los ocho de Psych, a este estilo: grupos nuevos «canciones» (violeta, con pentagrama) y «ocultos» (turquesa); las flechas de pixel del juego pintadas con su paleta |
 | 21/12/2026 | Los cuatro de W2 y de W3 (chapa naranja y azul violáceo) y los siete de star power (grupo nuevo, rosa); `logros()` los genera con un bucle por mundo |
+| 23/12/2026 | Los cuatro de W4 y de W5, y los `nohit` de W1 a W3 rehechos con la Reimu nueva. El de castillo (`_castle`) lo da la torre con danmaku, no el primer castillo del mundo |

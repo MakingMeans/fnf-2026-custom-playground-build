@@ -63,12 +63,22 @@ class OurpleStage extends BaseStage
 
 	var zoomTween:FlxTween;
 	var strumDefaults:Array<Float>;
+	/** Midnight (W7, 23/12/2026): los apagones, en ms de su chart (compases de 2,18 s, solo los que llevan menos de 7 notas por segundo). */
+	static final BLACKOUTS:Array<Array<Float>> = [[26200, 30500], [39300, 43600], [61100, 63300], [78500, 82900], [100400, 102500],
+		[126500, 130900], [148400, 152700], [161500, 165800], [185500, 189800]];
+	var blackouts:states.stages.objects.Blackouts;
 
 	/** Bite: camara de Markiplier (el jugador), encima del HUD; copia la del juego (updatePost). */
 	var topCam:FlxCamera;
+	/** Bite: la parte de la energia (la vida entera) que se va cada segundo. */
+	static inline final BITE_POWER:Float = 0.015;
 	/** Terminated: tramos (ms, inicio y fin) en que canta GF; las flechas cambian de lado. null en las demas. */
 	var gfSpans:Array<Array<Float>>;
 	var gfSwapped:Bool;
+	/** Terminated (W9, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): mientras arde no se cura. Del fuego de `firezoom` a su escena, y desde el castillo
+		en llamas (`pov3`) hasta el final (el susto de en medio, unos segundos sin fuego, va dentro para no avisar tres veces). */
+	static final BURNING:Array<Array<Float>> = [[100235, 123882], [170735, 300000]];
+	var zones:states.stages.objects.NoHealZones;
 
 	var shadersOn:Bool;
 	var mosaic:ErrorHandledRuntimeShader;
@@ -125,8 +135,14 @@ class OurpleStage extends BaseStage
 		}
 		switch (songName)
 		{
-			case 'bite': boyfriendOnTop();
-			case 'terminated': findGfSpans();
+			case 'bite':
+				boyfriendOnTop();
+				play.ownScore = 0; // la lleva ourple-bite.lua: los toques a la nariz de Freddy (mision de W4)
+			case 'terminated':
+				findGfSpans();
+				zones = new states.stages.objects.NoHealZones(play, BURNING, 24, 300, pizzaR.x + pizzaR.width + 34,
+					play.healthBar.y + play.healthBar.bg.height / 2);
+			case 'midnight': blackouts = new states.stages.objects.Blackouts(play, BLACKOUTS);
 		}
 	}
 
@@ -182,9 +198,11 @@ class OurpleStage extends BaseStage
 		for (span in gfSpans)
 			if (pos >= span[0] && pos < span[1])
 			{
-				want = true;
+				// si se acaba el bloque morado con el tramo casi hecho, ya no se cruzan
+				want = gfSwapped || span[1] - span[0] < 4000 || span[1] - pos > 2000;
 				break;
 			}
+		if (Cards.on('purple')) want = false; // el bloque morado las devuelve a su lado mientras dura (con la carta no hay tramos)
 		if (want == gfSwapped) return;
 		gfSwapped = want;
 		var player = play.playerStrums.members;
@@ -331,6 +349,11 @@ class OurpleStage extends BaseStage
 	{
 		super.update(elapsed);
 		updateGfSwap();
+		if (blackouts != null) blackouts.update(elapsed);
+		if (zones != null) zones.update(elapsed);
+		// Bite (W4, 23/12/2026): la energia del puesto, que es la vida, se gasta sola. Ninguna carta lo quita
+		if (songName == 'bite' && !play.startingSong && !play.endingSong && !play.paused && !play.isDead)
+			play.health -= BITE_POWER * 2 * elapsed;
 		if (crt != null && crtOn)
 		{
 			shaderTime += elapsed;

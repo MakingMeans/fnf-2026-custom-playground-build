@@ -76,8 +76,8 @@ class ProgressSetter
 	/** Lo que es del modo historia en la partida. Lo demas (records, logros, codigos, opciones, la intro) no se toca. */
 	static final STORY_FIELDS:Array<String> = [
 		'overworldProgress', 'overworldVisited', 'overworldPosition', 'overworldXP', 'overworldXPGiven', 'overworldKeys', 'overworldTutorial',
-		'cards', 'cardsEquipped', 'items', 'itemsGiven', 'codeNotes', 'gasterItems', 'gasterShops', 'danmakuDone', 'danmakuCleared', 'danmakuSeen',
-		'danmakuHiScore', 'danmakuPlayer', 'overworldTutorials', 'starShards' // estos dos, desde el 20/12/2026
+		'cards', 'cardsEquipped', 'items', 'itemsGiven', 'keyItems', 'codeNotes', 'gasterItems', 'gasterShops', 'danmakuDone', 'danmakuCleared', 'danmakuSeen',
+		'danmakuHiScore', 'danmakuPlayer', 'overworldTutorials', 'starShards', 'scenesSeen' // estos dos, desde el 20/12/2026
 	];
 
 	/** Quita de `data` (la partida o una copia) lo del modo historia. Devuelve los campos que tenia. */

@@ -1,8 +1,9 @@
 # Plan de W4 en adelante: canciones, misiones, premios e interacciones
 
-> Estado: **plan terminado el 22/12/2026, sin programar nada**. Lo pidió el usuario: «arma plan completo de meter todas las canciones de W4 a todos
-> los mundos en adelante, planea misiones, interacciones, items, posiciones, etc». Lo que decidí yo va marcado; lo que tiene que decidir él, en la
-> sección 2. No se programa ningún mundo hasta que lo diga.
+> Estado: plan terminado el 22/12/2026 y **bloque grande programado en la noche del 23/12** (sección 13): W4 y W5 enteros, los mapas, los filtros, las tiendas, las cinco canciones portadas,
+> las correcciones de la sección 16 y la canción de cada nodo. W6 a W9, programados ese mismo día. **De W10 a W3X, y W1X, solo tienen puesta la canción.** Lo que decidí yo va marcado; lo que tiene que decidir él, en la sección 2.
+> **Definido con él el 23 y 24/12/2026:** mecánicas, misiones y objetos de W1X y de W10 a W3X, canción por canción (sección 5). **Nada de eso está programado y no se empieza hasta que lo diga.**
+> La historia (Raymond, el código, los finales y el TASK KILLER), en `docs/PLAN_RAYMOND.md`.
 > **Segunda versión, el mismo día:** el reparto se rehízo por temática, con los cambios que él fijó (sección 4). La primera, en `.claude/plan-w4/v1/`.
 > **Correcciones del 23/12:** canciones que cambian de sitio (también en W1 y W3), mecánicas nuevas, tiendas y skins, en la **sección 16**. Las tablas de abajo ya las llevan.
 > **Reparto del 23/12, por la noche:** él movió las canciones de W1X y de W6 en adelante y **todos los nodos tienen ya la suya**. Las tablas ya lo llevan.
@@ -11,9 +12,9 @@
 ## 1. En resumen
 
 - **110 nodos, 125 canciones** en quince mundos: una por nodo y 15 remixes. Con las 31 de W1 a W3 y las que se abren con código, se quedan
-  sin nodo ni nota solo Daisuki y You Are; Choma y Miku se abren con nota (él, 23/12). **Por portar:** las tres de Mew4Mew y las dos de VS Sonic.exe, Too Slow y Hellbent.
-- **295 estrellas nuevas** (361 en todo el juego) y 29.224 de EXP la primera vez.
-- **17 objetos únicos** (16 por programar; las Safety Goggles ya existen), **3 notas nuevas** con código y **6 caminos** que pasan a pedir todas las
+  sin nodo ni nota solo Daisuki y You Are; Choma y Miku se abren con nota (él, 23/12). Las cinco que faltaban (tres de Mew4Mew y, de VS Sonic.exe, Too Slow y Hellbent), portadas el 23/12.
+- **342 estrellas nuevas** (408 en todo el juego, con la de cada interruptor; W1 a W9 suman 208) y 29.227 de EXP la primera vez.
+- **20 objetos únicos** (todos programados el 23/12 menos la Return by Death Syringe, que va con W14; el Tsundere Cupcake son las Safety Goggles de antes con otro nombre y dibujo), **4 key items**, **3 notas nuevas** con código y **6 caminos** que pasan a pedir todas las
   estrellas: cinco interruptores y un atajo.
 - Los **danmakus 4 a 14** van en la torre numerada de cada mundo, como primera estrella.
 - El mapa solo cambia en W8, W2X y W3X, como él lo dibujó (sección 13). En los demás, solo el color de algunos puntos.
@@ -22,22 +23,22 @@
 | Mundo | Canciones | Remixes | Dif. media | Estrellas | Acumulado | EXP | Tiempo |
 |---|---|---|---|---|---|---|---|
 | W1 a W3 (ya hechos, con los cambios del 23/12) | 28 | 3 | | 66 | 66 | 4.610 | |
-| W1X Twilight Pass | 4 | 1 | 4,0 (3-6) | 10 | 76 | 846 | 12 min |
-| W4 Paths of Ruin | 10 | — | 5,3 (4-7) | 28 | 104 | 2.057 | 33 min |
-| W5 Metallic Madness | 8 | 1 | 5,5 (3-8) | 23 | 127 | 2.091 | 31 min |
-| W6 Mad Forest | 6 | 2 | 3,8 (3-5) | 17 | 144 | 1.006 | 14 min |
-| W7 Lament of Innocence | 8 | 1 | 5,5 (4-8) | 22 | 166 | 2.033 | 28 min |
-| W8 Tropic of LARPing | 6 | — | 4,0 (3-6) | 18 | 184 | 1.317 | 25 min |
-| W9 Niagara Falls | 9 | 1 | 4,0 (3-7) | 24 | 208 | 1.443 | 26 min |
-| W10 Dwelling of Doom | 7 | — | 4,9 (4-6) | 21 | 229 | 1.528 | 26 min |
-| W11 Sky Sanctuary | 7 | — | 4,3 (3-8) | 18 | 247 | 1.274 | 22 min |
-| W12 Circle of the Moon | 6 | 2 | 7,0 (5-9) | 19 | 266 | 2.212 | 26 min |
-| W2X Belmont Pass | 7 | 2 | 6,6 (4-9) | 16 | 282 | 2.617 | 29 min |
-| W13 Valley of Despair | 11 | 1 | 6,5 (2-8) | 25 | 307 | 3.725 | 43 min |
-| W14 Abyss of Sorrow | 12 | 1 | 8,2 (7-9) | 31 | 338 | 4.301 | 50 min |
-| WL Lost World REFLUX | 5 | 2 | 9,2 (8-10) | 14 | 352 | 1.998 | 18 min |
-| W3X Rondo of Return | 4 | 1 | 3,5 (2-6) | 9 | 361 | 776 | 13 min |
-| **Total de W4 en adelante** | **110** | **15** | | **295** | **361** | **29.224** | **6,6 h** |
+| W1X Twilight Pass | 4 | 1 | 4,0 (3-6) | 12 | 78 | 846 | 12 min |
+| W4 Paths of Ruin | 10 | — | 5,3 (4-7) | 28 | 106 | 2.057 | 33 min |
+| W5 Metallic Madness | 8 | 1 | 5,5 (3-8) | 23 | 129 | 2.091 | 31 min |
+| W6 Mad Forest | 6 | 2 | 3,8 (3-5) | 18 | 147 | 1.006 | 14 min |
+| W7 Lament of Innocence | 8 | 1 | 5,5 (4-8) | 24 | 171 | 2.033 | 28 min |
+| W8 Tropic of LARPing | 6 | — | 4,0 (3-6) | 19 | 190 | 1.317 | 25 min |
+| W9 Niagara Falls | 9 | 1 | 4,0 (3-7) | 30 | 220 | 1.443 | 26 min |
+| W10 Dwelling of Doom | 7 | — | 4,9 (4-6) | 23 | 243 | 1.528 | 26 min |
+| W11 Sky Sanctuary | 7 | — | 4,3 (3-8) | 22 | 265 | 1.274 | 22 min |
+| W12 Circle of the Moon | 6 | 2 | 7,0 (5-9) | 21 | 286 | 2.212 | 26 min |
+| W2X Belmont Pass | 7 | 2 | 6,6 (4-9) | 23 | 309 | 2.617 | 29 min |
+| W13 Valley of Despair | 11 | 1 | 6,5 (2-8) | 34 | 343 | 3.725 | 43 min |
+| W14 Abyss of Sorrow | 12 | 1 | 8,2 (7-9) | 37 | 380 | 4.301 | 50 min |
+| WL Lost World REFLUX | 5 | 2 | 9,2 (8-10) | 16 | 396 | 1.998 | 18 min |
+| W3X Rondo of Return | 4 | 1 | 3,5 (2-6) | 12 | 408 | 779 | 13 min |
+| **Total de W4 en adelante** | **110** | **15** | | **342** | **408** | **29.227** | **6,6 h** |
 
 **Cómo leer las tablas.** La dificultad de W4 y W5 la puso él (22/12); la de los demás es la del cálculo (`freeplay.json`), con «normal / remix» cuando hay dos. La EXP es la de la primera vez, con el
 remix. «Superarla» siempre es la primera estrella y no se repite en la tabla. Los números de las misiones están ajustados a las notas de cada canción,
@@ -54,10 +55,10 @@ Si no dices nada, se hace lo de la columna «Mi propuesta».
 | 3 | ¿Y la tubería a W10, que ahora sale de Chaos? | **No**: con superarla basta. Es un mundo entero, con la carta café dentro | Todas las estrellas, como un mundo secreto |
 | 4 | ¿Glitcher (VS Hex) pasa a abrirse con la nota BLUE SCREEN de Fatality? | Sí. Deja de estar abierta en Freeplay hasta encontrarla | Se queda como hoy y Fatality da un objeto |
 | 5 | **Contestada (22/12)**: Static va en un nodo nuevo de W8 (`w8-5`), en la isla de la tienda. La nota NO SIGNAL desaparece (Choma, que la daba, se quedó sin nodo el 23/12) | — | — |
-| 6 | ¿La Love Letter, el último objeto, **no se gasta nunca**? | Sí, la única excepción | Se gasta como los demás |
-| 7 | ¿Dónde se pide star power? | Solo en **Unbeatable**, el último castillo: 200 de las 361. Superando todo sin más misiones se llega a unas 145 | En ningún sitio, o también en el Lost World |
-| 8 | ¿Qué da Unbeatable? | Recuperar **un objeto único que ya hayas gastado**, el que elijas | Solo el logro y la EXP |
-| 9 | ¿Logros nuevos de star power? | 200, 300 y las 361 | Se quedan los siete de hoy (hasta 120) |
+| 6 | **Contestada (23/12)**: la Love Letter es un **key item**, sin efecto (sección 6) | — | — |
+| 7 | **Contestada en parte (24/12)**: 200 para sobrevivir a Raymond en Broken Reality y 350 para ganar You Are (`docs/PLAN_RAYMOND.md`), de 408. Si además se piden 200 para entrar en Unbeatable, por confirmar | — | — |
+| 8 | **Contestada (24/12)**: Unbeatable lleva al final: ahí se mete el código (`docs/PLAN_RAYMOND.md`) | — | — |
+| 9 | ¿Logros nuevos de star power? | 200, 300, 350 y las 408 | Se quedan los siete de hoy (hasta 120) |
 | 10 | Koishi era la jefa sorpresa «del castillo de W1X», pero **W1X no tiene castillo**. ¿Dónde sale? | En `x1-2` (Overhead), sin castillo | Dibujar un castillo en W1X |
 | 11 | ¿La cueva a W14 pide los **tres brazos** de W2X? | No: uno basta, como hoy | Sí, los otros seis niveles |
 | 12 | ¿Qué hago con las notas trampa de Trick or Trouble? Hoy las anula la carta **azul** | Pasarlas a la **roja**, que es la de las notas malas | Dejarlo |
@@ -67,7 +68,7 @@ Si no dices nada, se hace lo de la columna «Mi propuesta».
 | 16 | W6 es el mundo con menos temática. ¿Lo dejo? | Sí: no hay más canciones de bosque de día | Dime qué te imaginas para él y busco entre las 125 |
 | 17 | **Contestada (23/12)**: **Miles de Likes** va en **Rusty Castle** y Abandoned, en `w10-4` | — | — |
 | 18 | **Contestada (23/12)**: qué objetos van en todas las tiendas, en dos y en una. Star power en 12 de los 28, a petición suya y con los números aprobados | Sección 16 | — |
-| 19 | Dificultad de las cinco por portar: Cutie Mew Mew Magic, Mew 4 Mew, Meaner Mix, Too Slow y Hellbent | 6, 6 y 7, por notas por segundo; 4 y 6, a ojo | La que diga él al jugarlas |
+| 19 | Dificultad de las cinco portadas: Cutie Mew Mew Magic, Mew 4 Mew, Meaner Mix, Too Slow y Hellbent | 6, 6 y 7, por notas por segundo; 4 y 6, a ojo | La que diga él al jugarlas |
 | 20 | ¿Qué se ve en los diálogos del danmaku mientras no haya retrato de Satori, Rin y Sakuya? | Su sprite de combate ampliado, y se cambia cuando lleguen los retratos | Esperar a los retratos y dejar hasta entonces las jefas de hoy |
 
 Sobre la 10: `PLAN_ARTE_GPT.md` dice que el que no tiene castillo es W2X, y es al revés. W2X (Fossil Castle) y W3X (Homeward Castle) sí tienen: Mokou y
@@ -162,6 +163,8 @@ En el orden en que se suelen jugar. Los nodos rojos son los que abren algo apart
 
 ### W1X · Twilight Pass
 
+**Mecánicas y misiones elegidas por él canción por canción (23 y 24/12/2026). Sin programar: no se empieza hasta que lo diga.** Los bloques son míos.
+
 El crepúsculo: la ciudad en ruinas y el atardecer, cuatro canciones de paso.
 
 **Recorrido.** Cuatro niveles sueltos en el mapa principal, cada uno a la salida de otro mundo; no tiene castillo, interruptor ni tienda. `tuberia-w3` → `x1-1` → `x1-3` → el hueco a W13. En el agua, `x1-4` (**rojo**) abre las tuberías a W4 y a W11. En la otra orilla, `x1-2`, al salir de W10 por la ciudad.
@@ -175,12 +178,19 @@ El crepúsculo: la ciudad en ruinas y el atardecer, cuatro canciones de paso.
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | Su Vecindad | acabar con más del 60 % de vida · menos de 20 fallos | **Ham Sandwich** | 2 azules |
-| 2 | Retry Now | combo completo | — | — |
-| 3 | The Uprising | no bajar nunca del 35 % de vida | — | — |
-| 4 | Overhead | el remix · menos de 8 fallos | — | — |
+| 1 | Su Vecindad | acabar con más del 75 % de vida · menos de 13 fallos | **Ham Sandwich** | 2 azules |
+| 2 | Retry Now | combo completo | — | 1 naranja |
+| 3 | The Uprising | no bajar nunca del 50 % de vida · que no te den en el corazón | Key item **Heart Locket** | 1 naranja |
+| 4 | Overhead | el remix · devolver todas las bombas · menos de 5 fallos | — | 1 café |
 
-- **Filtro de atardecer (pedido por él, 22/12):** al entrar en W1X, el mar azul y las islas pasan a la paleta de The Uprising (la maqueta A, «mar de atardecer»), con una transición que se vea; al salir, se quita igual. Sin programar: `.claude/maquetas-filtros/`.
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Su Vecindad | El rival quita vida | nada | azul |
+| 2 | Retry Now | — | **A oscuras**: en las escenas negras nada cura y las notas casi no se ven hasta acercarse; con la Miku mágica, curan el doble | naranja · verde |
+| 3 | The Uprising | Fallos ×2 | **Fase corta de corazón**, donde no haya notas · **atardecer sin cura**: cuando el sol se pone, nada cura | naranja |
+| 4 | Overhead | — | **Bombas de Whitty**: avisan y se devuelven con ESPACIO (la versión fácil de Ballistic) · **farola que parpadea**: a ratos casi no se ven las notas. También en Erect | café · verde |
+
+- **Filtro de atardecer (pedido por él, 22/12):** al entrar en W1X, el mar azul y las islas pasan a la paleta de The Uprising (la maqueta A, «mar de atardecer»), con una transición que se vea; al salir, se quita igual. Programado el 23/12.
 - **Reparto (23/12, él):** **Su Vecindad**, la vecindad al atardecer, entra en `x1-1` por Shotgun Shell y trae el Ham Sandwich y sus 2 bloques azules: este mundo de paso ya tiene un objeto. El remix de **Overhead** es de 8 y espera a que vuelvas de W10.
 - The Uprising tiene fallos dobles: el Plaster y la Iron Plate se notan aquí más que en ninguna de las fáciles.
 - Aspecto de los nodos: `x1-2` tierra amarilla.
@@ -293,6 +303,8 @@ La fortaleza de Sonic CD: cuatro de Sonic, dos de máquinas, Undyne y un vídeo.
 
 ### W6 · Mad Forest
 
+**Programado el 23/12/2026**, pendiente de su prueba a mano.
+
 El primer bosque: girasoles con ojos, sombras en blanco y negro y, en el castillo, un Sans con cara de Garfield.
 
 **Recorrido.** Desde W1: `w6-1` → `w6-2` → `w6-3` (**rojo**), con el ramal de `w6-4` y la **tienda** → `w6-5` (**rojo**, junto al río a W3) → **Forest Castle** (torre 6) → W7. Se puede entrar también por el río, por `w6-5`.
@@ -309,20 +321,28 @@ El primer bosque: girasoles con ojos, sombras en blanco y negro y, en el castill
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
 | 1 | Casanova | bad + shit + fallos ≤ 15 | — | — |
-| 2 | Bake no Hana | el remix · combo completo | — | — |
-| 3 | Beathoven (Natsuki Mix) | más del 88 % · menos de 12 fallos | **Safety Goggles** | — |
-| 4 | Bad Apple | el remix · combo de 350 | — | — |
-| 5 | Worship | combo completo | — | — |
-| 6 | Mondaylovania | el danmaku · no tocar ni una nota azul · menos de 12 fallos | **Cold Lasagna** | 2 rojos |
+| 2 | Bake no Hana | el remix · sin cartas ni objetos | — | — |
+| 3 | Beathoven (Natsuki Mix) | no tocar ningún cupcake quemado · menos de 12 fallos | **Tsundere Cupcake** | 2 rojos |
+| 4 | Bad Apple | el remix · combo de 350 | — | 2 verdes |
+| 5 | Worship | no bajar nunca del 30 % de vida · combo completo | — | 2 azules |
+| 6 | Mondaylovania | el danmaku · no tocar ni una nota azul · menos de 18 fallos | **Cold Lasagna** | 2 rojos |
+
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Casanova | — | nada (él) | — |
+| 2 | Bake no Hana (y el remix) | — | **Pétalos**: a ratos caen pétalos con ojos que tapan las notas | verde |
+| 3 | Beathoven (Natsuki Mix) | — | **Cupcakes quemados**: notas malas que quitan vida al tocarlas | roja |
+| 4 | Bad Apple (y el remix) | — | **Notas en silueta**: a ratos pierden el color y se quedan del blanco o el negro del vídeo | verde |
+| 5 | Worship | — | **Sarvente quita vida**: cada nota suya baja un poco la barra, sin matar | azul |
+| 6 | Mondaylovania | Notas azules que no se tocan y naranjas que sí; las flechas bailan | nada | roja · morada |
 
 - **Reparto suyo (23/12):** **Mondaylovania** es el castillo, **Bad Apple** va en `w6-4` y **Worship** en `w6-5`. Silly Billy pasa a W7. Casanova se queda en W6, en `w6-1` (mío).
-- **Bad Apple** es de Vocaloid y `w6-4` abre la tienda: es la excepción a mi regla, por decisión suya.
-- Sigue siendo el mundo con menos temática. Sin interruptor ni mecánicas nuevas: el sitio para gastar objetos y probar las cartas de W4 y W5.
-- **Mondaylovania** estrena la carta roja en las notas azules, que no se tocan; las naranjas sí. Trae la Cold Lasagna.
-- **Beathoven** da las Safety Goggles, que sirven en Kinemorto (W11).
+- **Mecánicas, misiones y objetos, elegidos por él** (23/12), canción por canción. Los bloques son míos: donde la carta sirve.
 - Aspecto de los nodos: `w6-2` tierra amarilla, `w6-4` tierra amarilla.
 
 ### W7 · Lament of Innocence
+
+**Programado el 23/12/2026**, pendiente de su prueba a mano.
 
 El bosque oscuro: de noche, con Majin Sonic en un nodo rojo y Silly Billy de castillo.
 
@@ -341,23 +361,34 @@ El bosque oscuro: de noche, con Majin Sonic en un nodo rojo y Silly Billy de cas
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | Last Course | esquivar todas las lenguas · menos de 28 fallos | — | 2 cafés |
-| 2 | Dismantle | bad + shit + fallos ≤ 45 | — | — |
-| 3 | I'm Talking to You | combo completo | — | — |
-| 4 | Endless US | el remix · más del 88 % | — | 2 morados en Endless JP |
-| 5 | Rolling Girl | bad + shit + fallos ≤ 50 | — | — |
-| 6 | Chaos | reunir las 7 esmeraldas · menos de 30 fallos | **Chaos Emerald** | 2 cafés |
-| 7 | Midnight | menos de 25 fallos · bad + shit + fallos ≤ 70 | **Security Badge** | — |
-| 8 | Silly Billy | el danmaku · acabar con más del 50 % de vida · menos de 30 fallos | — | 3 azules |
+| 1 | Last Course | esquivar todas las lenguas · menos de 30 fallos | — | 2 cafés |
+| 2 | Dismantle | con una Skull puesta | — | — |
+| 3 | I'm Talking to You | no bajar nunca del 30 % de vida | — | 2 azules |
+| 4 | Endless US | el remix · más del 90 % | — | 2 morados en Endless JP |
+| 5 | Rolling Girl | no bajar nunca del 30 % de vida | — | 2 naranjas |
+| 6 | Chaos | reunir las 7 esmeraldas · menos de 30 fallos · más del 90 % | **Dark Emerald** | 2 cafés |
+| 7 | Midnight | combo de 200 · sin cartas ni objetos | **Security Badge** | 2 verdes |
+| 8 | Silly Billy | el danmaku · menos de 30 fallos · combo de 300 · encontrar la **llave escondida**, como en Bad Day | — | 3 azules |
+
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Last Course | Lenguas con ESPACIO; el rival quita vida | nada | café · azul |
+| 2 | Dismantle | Flechas que se mueven | nada (él) | morada |
+| 3 | I'm Talking to You | — | **Si callas, pierdes vida**: la barra baja sola y solo acertar la recupera | azul |
+| 4 | Endless US | Giros suaves de las flechas | **Majin quita vida**: cada nota suya baja la barra, sin matar. El remix JP no se toca | azul · morada |
+| 5 | Rolling Girl | — | **Aguantar la respiración**: en los estribillos nada cura, con aviso al empezar y al acabar · **flechas que ruedan** en círculo en los estribillos. Dificultad **6** | naranja · morada |
+| 6 | Chaos | Láser con ESPACIO, que mata | nada | café |
+| 7 | Midnight | Flechas que se mueven | **Apagones**: a ratos se va la luz y solo se ve la zona de tus flechas; un relámpago la devuelve. Nunca en las ráfagas densas | morada · verde |
+| 8 | Silly Billy | El rival quita vida; flechas en perspectiva | **Última parte sin cura** · **llave escondida** en algún momento de la canción | azul · morada · naranja |
 
 - **Reparto suyo (23/12):** **Last Course** abre el mundo, **Endless** va en `w7-4`, un nodo rojo, con Endless JP de remix, **Chaos** llega de W13 a `w7-6` y **Silly Billy** es el castillo. **I'm Talking to You** entra en `w7-3` y Zavodila se va a W9. Dismantle se queda en `w7-2`.
-- **Chaos** ya guarda en el juego si reuniste las 7 esmeraldas; solo hay que leerlo. Da la Chaos Emerald.
-- **Chaos** abre ahora la tubería a W10, donde está la carta café. Con ella se vuelve por los bloques de **Last Course**.
-- **Midnight** da la Security Badge, que tapa los últimos 20 s: para el castillo, que viene detrás.
-- **Silly Billy** quita vida al cantar: la carta azul ya la respeta.
+- **Mecánicas, misiones y objetos, elegidos por él** (23/12), canción por canción. Los bloques son míos: donde la carta sirve.
+- Con W6 y W7, las cartas sirven en: morada 23, verde 14, azul 11, café 9, amarilla 6, roja 6 y naranja 5. Lo pidió él: que las siete acaben repartidas en una cantidad parecida de canciones (la morada puede pasarse). Para W8 en adelante hacen falta **naranjas, rojas y amarillas**.
 - Aspecto de los nodos: `w7-6` tierra roja.
 
 ### W8 · Tropic of LARPing
+
+**Programado el 23/12/2026**, pendiente de su prueba a mano.
 
 El trópico de Bikini Horrors, con Rempalago de jefe (lo elegiste tú).
 
@@ -374,21 +405,33 @@ El trópico de Bikini Horrors, con Rempalago de jefe (lo elegiste tú).
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | Barnacles | menos de 12 fallos · más del 90 % | **Abre el Orange Switch** | — |
-| 2 | Larping the Rooms | combo completo | — | — |
-| 3 | Powerscaling | ganar con la Skull en uso | — | — |
-| 4 | Rempalago | el danmaku · no bajar nunca del 15 % de vida · menos de 45 fallos | — | 2 azules |
-| 5 | Pop-a-Corn | combo de 300 · más del 90 % | **Stale Popcorn** | — |
-| 6 | Static | combo de 250 · menos de 40 fallos | — | — |
+| 1 | Barnacles | menos de 20 fallos · acabar con más del 50 % de vida | **Abre el Orange Switch** | 2 naranjas |
+| 2 | Larping the Rooms | no tocar ninguna puerta falsa · sin cartas ni objetos | — | 2 rojos |
+| 3 | Powerscaling | ganar con una Skull puesta · que te den 3 puñetazos o menos | — | 2 cafés |
+| 4 | Rempalago | el danmaku · esquivar todos los golpes · más del 85 % | — | 2 azules |
+| 5 | Pop-a-Corn | menos de 15 fallos | **Stale Popcorn** | — |
+| 6 | Static | no tocar ninguna nota sin señal · menos de 40 fallos | — | 2 rojos |
 
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Barnacles | — | **Fuego sin cura**: desde que sale el fuego, al final (paso 3469), nada cura | naranja |
+| 2 | Larping the Rooms | — | **Notas trampa**: malas, con forma de puerta falsa, que no se tocan | roja |
+| 3 | Powerscaling | — | **Puñetazos** con aviso que se esquivan con ESPACIO | café |
+| 4 | Rempalago | 6 teclas desde la mitad; al final el rival quita vida | **Golpes de kárate** con ESPACIO, solo en la primera mitad, antes de las 6 teclas | azul · café |
+| 5 | Pop-a-Corn | — | nada (él) | — |
+| 6 | Static | — | **Notas sin señal**: malas, hechas de estática, que no se tocan | roja |
+
+- **Mecánicas, misiones y objetos, elegidos por él** (23/12, noche), canción por canción. Los bloques son míos: donde la carta sirve. **Se programa después de las maquetas** del audio, la piel y los diálogos.
 - **El mapa cambia (dibujo suyo, 22/12):** fuera el puente de `w8-1` a la tienda y nodo nuevo, `w8-5`, en su isla. Es **amarillo** porque lleva **Static**, de Vocaloid. La maqueta, con `mapa_w8.py`; al programarlo, la salida de W7 se endereza para caer en el mismo punto.
-- **Static** no enseña la barra de vida: sus misiones son de combo y fallos (propuesta mía, se ven al llegar a W8). Quien llega desde W7 tiene la tienda enseguida; desde W1X hay que pasar antes por `w8-1`, `w8-2` y `w8-3`.
+- **Static** no enseña la barra de vida: sus misiones son de notas y fallos. Quien llega desde W7 tiene la tienda enseguida; desde W1X hay que pasar antes por `w8-1`, `w8-2` y `w8-3`.
 - **Powerscaling** se gana con la Skull puesta (fallos dobles, EXP doble): se compra en la tienda de este mismo mundo.
-- **Rempalago** quita vida al cantar pero para en el 16 %: el 15 % de la misión solo se pierde fallando.
-- El drenaje llega al final, ya con 6 teclas: hay que comprobar que los bloques azules salen bien ahí; si no, van en la primera mitad.
+- **Rempalago** quita vida al cantar pero para en el 16 %.
+- El drenaje llega al final, ya con 6 teclas: los bloques azules van ahí y salen bien (comprobado al programarlo).
 - Aspecto de los nodos: `w8-1` tierra roja.
 
 ### W9 · Niagara Falls
+
+**Programado el 23/12/2026**, pendiente de su prueba a mano.
 
 Las cataratas: los vídeos azules, y Fatality en el primer castillo.
 
@@ -408,19 +451,36 @@ Las cataratas: los vídeos azules, y Fatality en el primer castillo.
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | Looping the Rooms | más del 92 % | — | — |
-| 2 | Sorry Missclick | más del 88 % · menos de 18 fallos | **Abre el Purple Switch** | 3 morados |
-| 3 | Tetoris | que el tablero no pase de 6 filas | — | 2 amarillos |
-| 4 | Fatality | nunca más de 8 ventanas de error abiertas · menos de 30 fallos | Nota **BLUE SCREEN** (abre Glitcher) | — |
-| 5 | Zavodila | menos de 8 fallos | — | — |
-| 6 | Fantasy Girl 01 | combo de 250 · más del 90 % | **Glow Stick** | — |
-| 7 | Konton Boogie | el remix · más del 92 % | — | — |
-| 8 | Power Hour | más del 88 % | — | — |
-| 9 | Terminated | el danmaku · más del 88 % | — | 2 morados |
+| 1 | Looping the Rooms | tocar 5 ecos o menos · no tocar ninguno | — | 2 rojos |
+| 2 | Sorry Missclick | combo de 150 · encontrar la **llave escondida**, en la persecución por los pasillos | **Abre el Purple Switch** | 3 morados |
+| 3 | Tetoris | que el tablero no pase de 6 filas · acabar con el tablero vacío | — | 2 amarillos |
+| 4 | Fatality | nunca más de 8 ventanas de error abiertas · sin cartas ni objetos | Nota **BLUE SCREEN** (abre Glitcher) | 2 amarillos |
+| 5 | Zavodila | no bajar nunca del 40 % de vida · morir una vez y ganar: que te salve un 1-Up | — | 2 azules |
+| 6 | Fantasy Girl 01 | fallar 3 palmas o menos · acertarlas todas | **Glow Stick** | 2 cafés |
+| 7 | Konton Boogie | el remix · no tocar ningún pincho · combo de 200 | — | 2 rojos |
+| 8 | Power Hour | que la oscuridad no pase de la mitad · sin cartas ni objetos | — | 2 cafés |
+| 9 | Terminated | el danmaku · menos de 25 fallos · más del 94 % | — | 2 morados |
 
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Looping the Rooms | — | **Notas repetidas**: algunas dejan detrás un eco falso, malo, que no se toca | roja |
+| 2 | Sorry Missclick | Las flechas botan en la segunda mitad y acaban en el centro | **Sabotaje sin cura**: mientras la pantalla parpadea en rojo nada cura · **llave escondida** en la persecución | morada · naranja |
+| 3 | Tetoris | — | **Tablero que se llena**: cada fallo mete una fila gris, 20 notas seguidas borran una y con 12 pierdes (números míos, le valen) | amarilla |
+| 4 | Fatality | Ventanas de error que se cierran con el ratón; con 15 abiertas mueres | Se **conecta la amarilla**: la mitad de las ventanas no llega a abrirse | amarilla |
+| 5 | Zavodila | — | **Ruv quita vida**: cada nota suya baja un poco la barra, sin matar | azul |
+| 6 | Fantasy Girl 01 | — | **Palmas**: notas de ESPACIO en el estribillo, como las de Execution Clap | café |
+| 7 | Konton Boogie (y el remix) | — | **Notas con pinchos**, como los de su pelo: malas, que no se tocan | roja |
+| 8 | Power Hour | La pantalla se ladea en cada pulso | **Te duermes** (idea suya): cada cierto rato la pantalla y el audio se van apagando y hay que pulsar ESPACIO muchas veces para despertar; **si te duermes del todo, pierdes** | morada · café: te despierta sola |
+| 9 | Terminated | Las flechas cambian de lado mientras canta GF | **Fuego sin cura**: mientras arde la pantalla nada cura | morada · naranja |
+
+- **Mecánicas, misiones y objetos, elegidos por él** (23/12, noche), canción por canción. Los bloques son míos: donde la carta sirve. **Se programa después de las maquetas** del audio, la piel y los diálogos.
+- **Looping the Rooms** y **Fantasy Girl 01** tienen la misma misión en dos niveles, fácil y perfecta: el que la hace perfecta gana las dos de una vez.
+- **Zavodila**: la del 1-Up y la del 40 % no salen en la misma partida; las estrellas se suman entre partidas. Lleva un tipo de misión nuevo, `revive` («Win after a 1-Up saves you»).
+- La **llave** de Sorry Missclick solo da su estrella, como la de Silly Billy. Sale en la persecución por los pasillos con puertas, que es la segunda mitad del vídeo `amongusviralscene`: de 2:50 a 3:01 (el vídeo empieza en 2:38).
+- Con W8 y W9 las cartas sirven en: morada 26, verde 14, azul 13, café 13, roja 10, amarilla 8 y naranja 8. Para W10 en adelante hacen falta **naranjas y amarillas**. W9 pasa de 24 a 30 estrellas, contando la del interruptor.
 - **Fatality** viene de W5, cambiada por Cornered (22/12): es el pico de W9, un 7. Cierra ventanas con el ratón y al acabar sale una nota con BLUE SCREEN. No pega con las cataratas; se revisa al llegar a W9.
 - **Las cuatro de Vocaloid**: dos azules, Looping the Rooms, por ser la hermana de Larping the Rooms (W8), y **Tetoris**, amarilla, que entró por So Sorry (cambio de él, 23/12). So Sorry vuelve al mapa en W3X.
-- **Tetoris** (un 7, el segundo pico de W9) lleva la mecánica elegida por él: el **tablero que se llena**. Cada fallo mete una fila gris, cada 20 notas seguidas borran una y con 12 filas pierdes; la carta amarilla deja fuera la mitad de las filas y cada bloque amarillo borra 3. Las 12 filas, las 20 notas, las 3 del bloque y las 6 de la misión son números míos, para ajustar jugando.
+- **Tetoris** (un 7, el segundo pico de W9) lleva la mecánica elegida por él: el **tablero que se llena**. Cada fallo mete una fila gris, cada 20 notas seguidas borran una y con 12 filas pierdes; la carta amarilla deja fuera la mitad de las filas y cada bloque amarillo borra 3. Los números son míos y le valen (23/12); se ajustan jugando.
 - **Sorry Missclick** hace botar las flechas y abre el Purple Switch: con la morada, vuelves y se quedan quietas.
 - **Terminated** es el castillo final (él, 23/12), con el danmaku. Miles de Likes pasa a W10.
 - **Zavodila** entra en `w9-4` (él, 23/12), a cambio de I'm Talking to You.
@@ -428,6 +488,8 @@ Las cataratas: los vídeos azules, y Fatality en el primer castillo.
 - Aspecto de los nodos: `w9-6` tierra amarilla.
 
 ### W10 · Dwelling of Doom
+
+**Mecánicas y misiones elegidas por él canción por canción (23 y 24/12/2026). Sin programar: no se empieza hasta que lo diga.** Los bloques son míos.
 
 Las tuberías viejas: consolas antiguas, juegos piratas y sitios abandonados.
 
@@ -445,22 +507,34 @@ Las tuberías viejas: consolas antiguas, juegos piratas y sitios abandonados.
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | Golden Land | ganar con una Gold Coin en uso · combo completo | — | — |
-| 2 | Perseverance | esquivar el Gaster Blaster · menos de 15 fallos | — | 1 café |
-| 3 | Miles de Likes | menos de 40 fallos · sin cartas ni objetos | **Air Bubble** | 2 verdes |
-| 4 | Hito Mania | combo de 180 | — | — |
-| 5 | Abandoned | que el agua no cubra media pantalla · menos de 25 fallos | **Abre el Brown Switch** | — |
-| 6 | Dictator | menos de 25 fallos | — | — |
-| 7 | SteamUnlocked | el danmaku · 3 golpes en la batalla o menos · acabar con más del 50 % de vida | — | 2 amarillos |
+| 1 | Golden Land | menos de 10 fallos · ganar con una Gold Coin en uso | — | 1 naranja |
+| 2 | Perseverance | esquivar el Gaster Blaster · más del 90 % | — | 1 café |
+| 3 | Miles de Likes | menos de 27 fallos · sin cartas ni objetos | **Real Like** | 2 verdes |
+| 4 | Hito Mania | que la batería no baje del 30 % · combo de 240 | — | 2 amarillos |
+| 5 | Abandoned | que el agua no cubra media pantalla · menos de 17 fallos | **Abre el Brown Switch** | 1 amarillo |
+| 6 | Dictator | menos de 17 fallos · combo de 270 | — | 2 rojos |
+| 7 | SteamUnlocked | el danmaku · 3 golpes en la batalla o menos · menos de 20 fallos | — | 2 amarillos |
+
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Golden Land | — | **Mario .EXE no deja curarte**: desde que se vuelve malo (0:45), ratos en los que nada cura | naranja |
+| 2 | Perseverance | Fallos ×2; el Gaster Blaster con ESPACIO | nada | café |
+| 3 | Miles de Likes | Sustos a pantalla completa; la barra de vida no se ve | nada | verde |
+| 4 | Hito Mania | — | **Batería del móvil**: cada fallo la baja, las rachas la cargan y a 0 % se apaga y pierdes; con menos del 20 %, la pantalla se oscurece | amarilla · verde |
+| 5 | Abandoned | Inundación cinco veces; las Water Notes la bajan | **El agua es un contador**: con la amarilla, la mitad de las Water Notes que falles la bajan igual | amarilla |
+| 6 | Dictator | Balas Bill: si se escapa una, mueres | Con la **roja**, dejar pasar una bala no mata | roja |
+| 7 | SteamUnlocked | Batalla de esquivar; 5 corazones | nada | amarilla · roja |
 
 - El hilo es **lo viejo y lo pirata**: Game Boy, Nintendo 64, una DS, un juego grabado en vídeo y otro descargado.
 - **Reparto suyo (23/12):** **SteamUnlocked** es el castillo final, **Miles de Likes** va en Rusty Castle y **Abandoned** en `w10-4`. **Perseverance** llega de W11 a `w10-2` y **Choma** se queda sin nodo.
-- **Por revisar:** los premios se quedan en el nodo: el Brown Switch lo abre ahora Abandoned y la Air Bubble sale de Miles de Likes, aunque el agua es la de Abandoned.
+- **Por revisar:** los premios se quedan en el nodo: el Brown Switch lo abre ahora Abandoned. Miles de Likes da un Real Like (él, 23/12; antes, la Air Bubble).
 - **Perseverance** tiene un solo Gaster Blaster, que deja la vida casi a cero: su bloque café lo esquiva y da la estrella; la carta café y el Task Manager también lo esquivan, pero cuenta como golpe (la regla de W2). La carta café se consigue en este mundo, así que hay que volver a por ella.
 - **Golden Land** pide una Gold Coin en uso: sale por 500 y devuelve el 25 % de la EXP.
 - **Dictator** mata si fallas una bala Bill: el 1-Up te salva una vez.
 
 ### W11 · Sky Sanctuary
+
+**Mecánicas y misiones elegidas por él canción por canción (23 y 24/12/2026). Sin programar: no se empieza hasta que lo diga.** Los bloques son míos.
 
 La nieve: Papyrus y sus huesos, Cirno con su hielo y los vídeos celestes.
 
@@ -478,20 +552,32 @@ La nieve: Papyrus y sus huesos, Cirno con su hielo y los vídeos celestes.
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | Parasite | menos de 6 fallos | — | — |
-| 2 | Baumkuchen End Credits | combo de 250 | — | — |
-| 3 | Kinemorto | más del 82 % · menos de 25 fallos | — | 2 morados y 1 verde |
-| 4 | It's Complicated (Sayori Mix) | más del 90 % | — | — |
-| 5 | Perfect Math | no tocar ni una nota de hielo · bad + shit + fallos ≤ 9 | **Ice Cube** | 1 rojo |
-| 6 | Young Girl A | bad + shit + fallos ≤ 45 | — | — |
+| 1 | Parasite | acabar con más del 60 % de vida · menos de 10 fallos | — | 1 azul |
+| 2 | Baumkuchen End Credits | menos de 25 fallos · combo de 250 | — | 1 naranja |
+| 3 | Kinemorto | más del 82 % · menos de 25 fallos | **Papyrus' Spaghetti** | 2 morados y 1 verde |
+| 4 | It's Complicated (Sayori Mix) | más del 92 % · menos de 8 fallos | — | 1 verde |
+| 5 | Perfect Math | no tocar ni una nota de hielo · bad + shit + fallos ≤ 9 | **Cirno's 9** | 1 rojo |
+| 6 | Young Girl A | no tocar ninguna nota tachada · combo de 300 | — | 1 rojo |
 | 7 | Bonetravaganza | el danmaku · menos de 45 fallos · más del 85 % | — | 3 verdes |
 
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Parasite | — | **El parásito te chupa vida**: cada nota del rival baja un poco la barra, sin matar | azul |
+| 2 | Baumkuchen End Credits | — | **Lluvia sin cura** en las partes grises · **títulos de crédito** que suben por encima de las notas | naranja · verde |
+| 3 | Kinemorto | Fallos ×2; notas STOLEN; huesos que tapan; flechas que rebotan | nada | verde · morada |
+| 4 | It's Complicated (Sayori Mix) | — | **Nubes de lluvia** que tapan parte de las flechas a ratos | verde |
+| 5 | Perfect Math | Notas de hielo que no se tocan | nada | roja |
+| 6 | Young Girl A | — | **Notas tachadas**: malas, con el tachón negro del vídeo | roja |
+| 7 | Bonetravaganza | Fallos ×2; huesos y barras que tapan | nada | verde |
+
 - **Reparto suyo (23/12):** **It's Complicated** es el castillo y **Parasite** abre el mundo, en `w11-1`. Perseverance se va a W10 y You Are se queda sin nodo, solo en Freeplay.
-- **Kinemorto** tiene 15 notas que cuentan siempre como BAD: ahí sirven las Safety Goggles de W6.
-- **Perfect Math** da el Ice Cube y enseña las notas de hielo en una canción fácil.
+- **Kinemorto** tiene 15 notas que cuentan siempre como BAD: ahí sirve el Tsundere Cupcake de W6. Da los Papyrus' Spaghetti.
+- **Perfect Math** da el Cirno's 9 y enseña las notas de hielo en una canción fácil.
 - Los huesos de **Bonetravaganza** y **Kinemorto** tapan la pantalla: es donde más luce la carta verde. Falta programarla ahí.
 
 ### W12 · Circle of the Moon
+
+**Mecánicas y misiones elegidas por él canción por canción (23 y 24/12/2026). Sin programar: no se empieza hasta que lo diga.** Los bloques son míos.
 
 El cielo: un eclipse, un esqueleto gigante y la luna de Sakuya.
 
@@ -508,12 +594,21 @@ El cielo: un eclipse, un esqueleto gigante y la luna de Sakuya.
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | Override | el remix · más del 90 % | — | — |
-| 2 | Monitoring | el remix · más del 88 % | — | — |
-| 3 | Ultra Field | no tocar ni una nota azul · menos de 25 fallos | — | 2 rojos |
-| 4 | Trick or Trouble | el danmaku · esquivar todos los semáforos · 5 notas trampa o menos | — | 2 cafés y 2 rojos |
-| 5 | Lunadial | más del 85 % · menos de 45 fallos | **Moon Dial** | — |
-| 6 | Godspeed | acabar con más del 50 % de vida · menos de 15 fallos | **Abre la estrella a W1X** | 3 naranjas |
+| 1 | Override | el remix · no tocar ninguna nota con error · más del 93 % | — | 1 rojo |
+| 2 | Monitoring | el remix · que el ojo no te pille nunca · más del 91 % | — | 2 cafés |
+| 3 | Ultra Field | no tocar ni una nota azul · menos de 17 fallos | — | 2 rojos |
+| 4 | Trick or Trouble | el danmaku · esquivar todos los semáforos · 3 notas trampa o menos | — | 2 cafés y 2 rojos |
+| 5 | Lunadial | no fallar ningún cuchillo · más del 88 % | **Moon Dial** | 2 rojos |
+| 6 | Godspeed | acabar con más del 50 % de vida · menos de 10 fallos | **Abre la estrella a W1X** | 3 naranjas |
+
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Override | — | **Notas con error**: malas, con una X. También en Sekai | roja |
+| 2 | Monitoring | — | **Esconderse**: se abre el ojo, avisa y hay que pulsar ESPACIO; si no, quita vida. También en el remix | café |
+| 3 | Ultra Field | Notas azules que no se tocan y naranjas que sí, con el doble de daño | nada | roja · morada |
+| 4 | Trick or Trouble | Semáforos con ESPACIO; notas trampa | nada | café · roja |
+| 5 | Lunadial | Cuchillos (fallar uno quita casi media barra) y relojes (frenan) | Con la **roja**, el cuchillo fallado cuenta como uno normal y los relojes no frenan | roja |
+| 6 | Godspeed | Nada cura | nada | naranja |
 
 - **Reparto suyo (23/12):** **Monitoring** va en `w12-2`, con su remix, **Ultra Field** en `w12-3`, **Trick or Trouble** es el castillo y **Godspeed** pasa a `w12-5`.
 - **Godspeed** no cura: la carta naranja ya funciona y sus tres bloques abren ratos en los que sí. **Por revisar:** ahora sus estrellas abren la estrella a W1X, así que para ir por ahí hay que sacarlas todas.
@@ -523,6 +618,8 @@ El cielo: un eclipse, un esqueleto gigante y la luna de Sakuya.
 - Aspecto de los nodos: `w12-1` tierra amarilla, `w12-2` tierra amarilla.
 
 ### W2X · Belmont Pass
+
+**Mecánicas y misiones elegidas por él canción por canción (23 y 24/12/2026). Sin programar: no se empieza hasta que lo diga.** Los bloques son míos.
 
 El paso de los Belmont: las vampiras de la mansión roja, Sonic.exe y el castillo hundido. Tres brazos: el de W5, el de W12 y el de W13.
 
@@ -535,25 +632,37 @@ El paso de los Belmont: las vampiras de la mansión roja, Sonic.exe y el castill
 | 3 | `x2-3` | **Crossed Out** · remix **Crossed Out Nightmare** | Indie Cross: Crossed Out | 8 / 8 | 5:44 | 894 | la pusiste aquí (23/12): el enfrentamiento de Indie Cross, en el brazo de W12 |
 | 4 | `x2-4` | **Scarlet** | Touhou Funkin' | 6 | 2:01 | 133 | brazo de W12, viene de W4: Flandre, la vampira, en su mansión |
 | 5 | `x2-6` | **Ievan Polkka** · remix **Ievan Polkka BF Mix** | Vocaloid Pack | 7 / 4 | 2:29 | 308 | la pusiste aquí (23/12): brazo de W13 |
-| 6 | `x2-5` | **Too Slow** | Vs Sonic.exe | 4 | 3:37 | 190 | la pediste aquí (23/12): Sonic.exe en la isla de abajo; por portar |
+| 6 | `x2-5` | **Too Slow** | Vs Sonic.exe | 4 | 3:37 | 190 | la pediste aquí (23/12): Sonic.exe en la isla de abajo; portada el 23/12 |
 | 7 | `castillo` | **Cataclysm** | Gorefield | 8 | 7:55 | 618 | la pusiste de castillo (23/12): larguísimo, cinco fases, delante de la cueva a W14 |
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | Ego Renegade Boy | más del 92 % | — | — |
-| 2 | Flowering Night | menos de 60 fallos | — | — |
-| 3 | Crossed Out | el remix · 5 golpes o menos | Nota **CHOMASTERED** (abre Choma) | 3 cafés |
-| 4 | Scarlet | no tocar ni una nota de Flandre | — | 3 rojos |
-| 5 | Ievan Polkka | el remix · menos de 25 fallos | **Leek** | — |
-| 6 | Too Slow | — | — | — |
-| 7 | Cataclysm | más del 85 % · no bajar nunca del 20 % de vida | — | — |
+| 1 | Ego Renegade Boy | que el ego no baje de la mitad · más del 92 % | — | 1 amarillo |
+| 2 | Flowering Night | no fallar ningún cuchillo · menos de 60 fallos | — | 2 rojos |
+| 3 | Crossed Out | el remix · 5 golpes o menos | **Pet Rock** | 3 cafés |
+| 4 | Scarlet | no tocar ni una nota de Flandre · menos de 25 fallos | Nota **CHOMASTERED** (abre Choma) | 3 rojos |
+| 5 | Ievan Polkka | el remix · acertar todas las vueltas del puerro · menos de 25 fallos | **Leek** | 1 café y 1 morado |
+| 6 | Too Slow | no fallar ninguna Static Note · menos de 20 fallos | — | 1 morado |
+| 7 | Cataclysm | más del 85 % · no bajar nunca del 20 % de vida · 3 golpes o menos al corazón | Key item **Garfield's Plush** | 1 morado, 1 azul, 1 verde y 1 rojo |
+
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Ego Renegade Boy | — | **Ego**: los fallos lo bajan, las rachas lo suben y a cero pierdes; con el ego bajo, la **estática** de la tele tapa las flechas | amarilla · verde |
+| 2 | Flowering Night | Cuchillos y relojes | Los cuchillos, con la **roja**, como en Lunadial | roja |
+| 3 | Crossed Out | Ocho actos con ataques, notas malas y tinta | nada | café · roja · verde |
+| 4 | Scarlet | Notas de Flandre | nada | roja |
+| 5 | Ievan Polkka | — | **Girar el puerro**: notas de ESPACIO, como las palmas de Fantasy Girl 01 · **flechas que giran** en el estribillo | café · morada |
+| 6 | Too Slow | Static Notes; flechas que ondulan; sustos | Se conectan la **verde** (estática y sustos) y la **morada** | verde · morada |
+| 7 | Cataclysm | — | Una cosa por fase: **cielo**, flechas que se mueven · **castigo**, los ángeles quitan vida · **lasaña**, trozos que tapan y notas de lasaña mala · **Undertale**, corazón · **rayo**, las cuatro a ratos | roja · verde · azul · morada |
 
 - **Niebla escarlata (pedido por él, 22/12):** filtro rojo con bancos de niebla, como en *Touhou 6*. **El castillo se cambia por `x2-5`**, el nodo del agua, y pasa a ser un **castillo hundido** (dibujo aprobado: `.claude/maquetas-filtros/castillo.py`). El terreno, con los bordes que trazó él: más achaflanado, y las islas del centro y de abajo, en espejo consigo mismas (`.claude/maquetas-filtros/terreno_w2x.py`).
-- **Reparto suyo (23/12):** **Crossed Out**, con Nightmare, llega de W13 a `x2-3`; **Ievan Polkka** va en `x2-6`, con la Leek; **Too Slow**, de VS Sonic.exe, en `x2-5` (**por portar**), y **Cataclysm** es el castillo. Flowering Night se queda en `x2-2`.
+- **Reparto suyo (23/12):** **Crossed Out**, con Nightmare, llega de W13 a `x2-3`; **Ievan Polkka** va en `x2-6`, con la Leek; **Too Slow**, de VS Sonic.exe, en `x2-5` (portada el 23/12), y **Cataclysm** es el castillo. Flowering Night se queda en `x2-2`.
 - **Scarlet** es para la carta roja.
 - Aspecto de los nodos: `x2-3` tierra amarilla, `x2-6` tierra amarilla.
 
 ### W13 · Valley of Despair
+
+**Mecánicas y misiones elegidas por él canción por canción (23 y 24/12/2026). Sin programar: no se empieza hasta que lo diga.** Los bloques son míos.
 
 El valle de lava, con cuatro castillos. En la isla de Bowser, la puerta al Lost World.
 
@@ -570,29 +679,45 @@ El valle de lava, con cuatro castillos. En la isla de Bowser, la puerta al Lost 
 | 7 | `w13-6` | **Blackened** | FNF 2024 Copy-Paste | 8 | 4:33 | 355 | nueva en el mapa: el juicio de Danganronpa, en el valle de la desesperación |
 | 8 | `w13-7` | **Shotgun Shell** | Entity | 2 | 2:11 | 82 | suelta (mío): sobraba de W1X; es la que peor encaja |
 | 9 | `castillo-final` | **Let There Be Light** | Hit Single | 7 | 5:07 | 368 | viene del castillo de W1, ya como un 7 (él, 23/12): los rayos del jefe |
-| 10 | `castillo-isla` | **Hellbent** | Vs Sonic.exe | 6 | 3:23 | 223 | la pediste aquí (23/12): Lord X en el castillo de la puerta; por portar |
+| 10 | `castillo-isla` | **Hellbent** | Vs Sonic.exe | 6 | 3:23 | 223 | la pediste aquí (23/12): Lord X en el castillo de la puerta; portada el 23/12 |
 | 11 | `castillo-bowser` | **Broken Reality** | Friday Night Dustin' | 8 | 7:35 | 592 | isla: el castillo grande, el de Bowser, larguísimo; abre el Lost World |
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | YARARARA | más del 90 % | — | — |
-| 2 | Lore | combo de 300 | — | — |
-| 3 | Medicine | más del 90 % | — | — |
-| 4 | Laughing Fit | más del 88 % | — | — |
-| 5 | Thermal Shock | acabar con más del 40 % de vida | — | — |
-| 6 | Suffering Siblings | el remix · menos de 60 fallos | — | 2 azules |
-| 7 | Blackened | combo de 300 | — | — |
-| 8 | Shotgun Shell | combo de 150 | — | — |
+| 1 | YARARARA | no bajar nunca del 30 % de vida · más del 93 % | — | 1 azul |
+| 2 | Lore | dar cuerda siempre a tiempo · combo de 400 | **Wind-up Key** | 2 cafés |
+| 3 | Medicine | no tocar ninguna pastilla mala · más del 93 % | — | 1 naranja y 1 rojo |
+| 4 | Laughing Fit | más del 91 % | — | 1 morado |
+| 5 | Thermal Shock | que la temperatura no pase del 70 % · 2 golpes o menos al corazón | **Ice Flower** | 2 amarillos y 1 naranja |
+| 6 | Suffering Siblings | el remix · menos de 40 fallos | — | 2 azules |
+| 7 | Blackened | rebatir todas las mentiras · 2 golpes o menos al corazón | — | 2 cafés |
+| 8 | Shotgun Shell | esquivar todos los escopetazos · combo completo | — | 1 amarillo y 1 café |
 | 9 | Let There Be Light | el danmaku · recibir 5 rayos o menos · esquivar todos los rayos | Nota **PIPIPI CRIES** (abre PoPiPo) | 3 cafés |
-| 10 | Hellbent | — | — | — |
-| 11 | Broken Reality | fallar 3 ataques o menos · menos de 50 fallos | — | 2 azules y 2 morados |
+| 10 | Hellbent | acabar con más del 50 % de vida · menos de 17 fallos | Key item: **la nota con el código** de Raymond (`docs/PLAN_RAYMOND.md`) | 2 azules y 1 naranja |
+| 11 | Broken Reality | fallar 2 ataques o menos · menos de 33 fallos · **Survive Raymond** | Abre el Lost World **al sobrevivir a Raymond** | 2 azules y 2 morados |
+
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | YARARARA | — | **Teto te quita vida** en los estribillos, sin matar | azul |
+| 2 | Lore | — | **Dar cuerda** al traje de resorte: cada cierto rato, ESPACIO varias veces; si no llegas, quita vida | café |
+| 3 | Medicine | — | **Pastillas**: las notas normales no curan, solo unas pastillas, y bastante; otras, de otro color, hacen daño | naranja · roja |
+| 4 | Laughing Fit | — | **Ataque de risa**: Miku se ríe y las flechas tiemblan unos segundos | morada |
+| 5 | Thermal Shock | Fallos ×2; las notas curan menos | **Termómetro**: sube con los fallos y al máximo pierdes; lo bajan unas **flechas de hielo** (las de Perfect Math) al pulsarlas · **fase homicida sin cura** · **fase de corazón** | amarilla · naranja |
+| 6 | Suffering Siblings | Espadas; el rival quita vida | nada | azul |
+| 7 | Blackened | — | **¡Protesto!**: en los tramos en rojo salen mentiras y hay que pulsar ESPACIO a tiempo; si no, quitan vida · a ratos, **fase de corazón** | café |
+| 8 | Shotgun Shell | — | **Cartuchos**: 6; cada fallo gasta uno, las rachas recargan y sin ninguno pierdes · **escopetazos** con aviso y ESPACIO | amarilla · café |
+| 9 | Let There Be Light | Rayos con ESPACIO | nada | café |
+| 10 | Hellbent | Las flechas del rival se mueven | **Lord X te quita vida** toda la canción, sin matar · **en el infierno nada cura** | azul · naranja |
+| 11 | Broken Reality | Fallos ×2; ataques con ESPACIO; el rival quita vida; flechas que cambian de sentido | Al ganarla, la **batalla secreta contra Raymond** (`docs/PLAN_RAYMOND.md`) | café · azul · morada |
 
 - Casi todo lleva drenaje, ataques o notas que no se tocan: es el mundo donde más hay que elegir las cartas.
 - **Reparto (23/12):** Cataclysm se va a W2X y Chaos a W7 (él), y **Laughing Fit** entra en `w13-4` a cambio de No Hero (él). En Ember Keep, **Suffering Siblings** con la V3 de remix, y en `w13-7`, **Shotgun Shell** (las dos, mías y sin confirmar). Shotgun Shell es la que peor encaja en la lava. En la isla, **Hellbent**, de VS Sonic.exe (**por portar**), ocupa **Gate Castle**, donde estaba Crossed Out (él).
 - **Let There Be Light** es el castillo final, **Skull Castle**, con dificultad 7 y su nota PIPIPI CRIES, que ahora sale aquí (él, 23/12). El danmaku se queda en el castillo. Se llega ya con la carta café de W10, que esquiva los rayos, pero cuentan como golpes para la estrella; los de los bloques cafés, no.
-- **Broken Reality** pasa al castillo grande, **Bowser's Castle**, y superarla abre el Lost World, sin pedir estrellas.
+- **Broken Reality** pasa al castillo grande, **Bowser's Castle**, y ahora el Lost World lo abre **sobrevivir a Raymond** al ganarla (él, 24/12; antes bastaba con superarla).
 
 ### W14 · Abyss of Sorrow
+
+**Mecánicas y misiones elegidas por él canción por canción (23 y 24/12/2026). Sin programar: no se empieza hasta que lo diga.** Los bloques son míos.
 
 El final: de 7 a 9, y los tres castillos más duros.
 
@@ -615,18 +740,33 @@ El final: de 7 a 9, y los tres castillos más duros.
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | Akage Reimagined | menos de 28 fallos | — | 1 naranja |
+| 1 | Akage Reimagined | menos de 28 fallos · sin cartas ni objetos | — | 2 azules y 1 naranja |
 | 2 | No Hero Remix | no tocar ni una nota Glitch · menos de 25 fallos | — | 1 rojo y 1 azul |
-| 3 | Toxic Gossip Train | combo de 250 | — | — |
+| 3 | Toxic Gossip Train | no pasar nunca de 15 rumores · combo de 250 | — | 2 amarillos |
 | 4 | You Can't Run | 3 Phantom Notes o menos · menos de 30 fallos | — | 2 rojos |
-| 5 | Markov | bad + shit + fallos ≤ 80 | — | — |
-| 6 | Termination | 1 sierra o menos · menos de 80 fallos | — | 2 cafés y 2 morados |
-| 7 | Ballistic | más del 82 % | — | — |
-| 8 | Mesmerizer | combo de 250 | — | — |
+| 5 | Markov | no tocar ninguna nota de Markov · menos de 40 fallos | — | 2 rojos |
+| 6 | Termination | 1 sierra o menos · menos de 80 fallos | **Return by Death Syringe** | 2 cafés y 2 morados |
+| 7 | Ballistic | devolver todas las bombas · más del 82 % | — | 2 amarillos y 1 café |
+| 8 | Mesmerizer | acertar todo el Quiz Time · combo de 250 | **Lemon** | 2 morados |
 | 9 | Epiphany (Lyrics) | el remix · menos de 45 fallos | — | 2 rojos en Epiphany |
-| 10 | Demise | más del 82 % | — | — |
+| 10 | Demise | esquivar todos los pisotones · más del 82 % | — | 2 cafés |
 | 11 | Triple Trouble | el danmaku · 10 Phantom Notes o menos · menos de 110 fallos | — | 3 rojos y 2 azules |
-| 12 | Unbeatable | menos de 120 fallos · sin cartas ni objetos | — | — |
+| 12 | Unbeatable | menos de 120 fallos · sin cartas ni objetos | El final: **meter el código** (`docs/PLAN_RAYMOND.md`) | 1 verde, 1 rojo, 1 azul y 1 morado |
+
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Akage Reimagined | 39 golpes a tiempo fijo; de 60 a 70 s no se cura | La **azul** evita los golpes; la naranja, como está | azul · naranja |
+| 2 | No Hero Remix | Espadas que matan; notas Glitch; el rival quita vida | nada | roja · azul |
+| 3 | Toxic Gossip Train | — | **Rumores**: los fallos suman, las rachas bajan y con 30 el tren descarrila y pierdes; cuantos más, más **burbujas de chat** que tapan | amarilla · verde |
+| 4 | You Can't Run | Phantom Notes | nada | roja · azul |
+| 5 | Markov | — | **Notas de Markov**: malas; aquí quitan mucha vida, no matan · los **ojos** tapan | roja · verde |
+| 6 | Termination | Sierras con ESPACIO; KB quita vida; pinzas | nada | café · azul · morada |
+| 7 | Ballistic | La bomba, de decorado | **La mecha cuenta**: los fallos la acortan, las rachas la alargan y al final explota · **bombas** que se devuelven con ESPACIO; cada una que se escapa acorta la mecha | amarilla · café |
+| 8 | Mesmerizer | — | **Hipnosis**: en los estribillos las flechas giran en espiral · **Quiz Time**: pregunta con 3 opciones y una sola buena; fallar quita el 90 % de la vida. Sin carta que ayude. Las preguntas, provisionales: las ajusta él | morada |
+| 9 | Epiphany (Lyrics) | En el remix, notas de Markov que matan | nada | roja (remix) |
+| 10 | Demise | — | **Pisotones** de MX: avisan y se esquivan con ESPACIO; si no, quitan vida | café |
+| 11 | Triple Trouble | Phantom, Static y Ring Notes; el rival quita vida | nada | roja · azul |
+| 12 | Unbeatable | Golpes que quitan vida; un tramo en que fallar mata | Los tres primeros niveles, como en el mod; en la **mezcla final**, las cuatro a la vez: interferencias que tapan, notas de pato malas, Bowser quita vida y flechas que se mueven | verde · roja · azul · morada |
 
 - **Reparto suyo (23/12):** **No Hero** entra en `w14-2` y **Toxic Gossip Train** en la casa, `w14-3`. Unbeatable sigue de castillo final.
 - **Akage** tiene un tramo (60-70 s) sin curar: un bloque naranja justo ahí.
@@ -634,6 +774,8 @@ El final: de 7 a 9, y los tres castillos más duros.
 - **Epiphany** (el remix) tiene las mismas notas de Markov que Your Demise: matan de un toque.
 
 ### WL · Lost World REFLUX
+
+**Mecánicas y misiones elegidas por él canción por canción (23 y 24/12/2026). Sin programar: no se empieza hasta que lo diga.** Los bloques son míos.
 
 Lo más raro y lo más difícil, con Hakurei II de castillo.
 
@@ -649,11 +791,19 @@ Lo más raro y lo más difícil, con Hakurei II de castillo.
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | Ghost Train | menos de 40 fallos | — | 2 verdes |
-| 2 | OEEA | más del 75 % | **Spinning Cat** | 1 verde y 1 morado |
+| 1 | Ghost Train | menos de 40 fallos · sin cartas ni objetos | — | 2 verdes |
+| 2 | OEEA | más del 75 % | **Catnip** | 2 morados |
 | 3 | Night of Nights | el remix · 3 notas de Flandre o menos | — | 3 rojos |
-| 4 | Rabbit Hole | el remix · menos de 60 fallos | — | — |
-| 5 | Hakurei II | acabar con 4 estrellas de vida · ganar sin gastar ni una bomba | — | 2 cafés y 2 amarillos |
+| 4 | Rabbit Hole | el remix · 3 corazones trampa o menos · menos de 60 fallos | — | 2 rojos |
+| 5 | Hakurei II | acabar con 4 estrellas de vida · ganar sin gastar ni una bomba | Key item **Yin-Yang Orb** | 2 rojos |
+
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | Ghost Train | Vídeo que lo tapa todo; flechas que se esconden | nada | verde · morada |
+| 2 | OEEA | Flechas que se mueven y rebotan | nada | morada |
+| 3 | Night of Nights | Cuchillos, relojes y notas de Flandre | Los cuchillos, con la **roja**, como en Lunadial | roja |
+| 4 | Rabbit Hole | — | **Corazones trampa**: rotos, malos · **caída**: en los estribillos las flechas dan vueltas despacio. También en Metal | roja · morada |
+| 5 | Hakurei II | 7 estrellas de vida, notas danmaku y bombas | nada | roja |
 
 - No cambia.
 - **Ghost Train** y **OEEA** son vídeos o efectos que tapan todo: hoy la carta verde no quita nada en ellas.
@@ -662,6 +812,8 @@ Lo más raro y lo más difícil, con Hakurei II de castillo.
 
 ### W3X · Rondo of Return
 
+**Mecánicas y misiones elegidas por él canción por canción (23 y 24/12/2026). Sin programar: no se empieza hasta que lo diga.** Los bloques son míos.
+
 La vuelta a casa: el club de literatura y el concierto de despedida.
 
 **Recorrido.** Desde el Lost World: `x3-1` → `x3-2` (el bosque de setas) → **Homeward Castle** → `x3-3` → la salida a W1.
@@ -669,21 +821,28 @@ La vuelta a casa: el club de literatura y el concierto de despedida.
 | # | Nodo | Canción | Mod | Dif. | Dur. | EXP | Por qué aquí |
 |---|---|---|---|---|---|---|---|
 | 1 | `x3-1` | **So Sorry** | Vocaloid Pack | 3 | 3:18 | 148 | la pusiste aquí (23/12): vídeo azul, de vuelta a casa |
-| 2 | `x3-2` | **Mew 4 Mew** · remix **Mew 4 Mew (Meaner Mix)** | Mew4Mew | 6 / 7 | 2:04 | 315 | la pusiste aquí (23/12): en lugar de Miku |
+| 2 | `x3-2` | **Mew 4 Mew** · remix **Mew 4 Mew (Meaner Mix)** | Mew4Mew | 6 / 7 | 2:05 | 318 | la pusiste aquí (23/12): en lugar de Miku |
 | 3 | `castillo` | **World of Chaos** | ClubP Literature | 2 | 4:15 | 159 | la pusiste de castillo (23/12): el club de literatura, en broma |
 | 4 | `x3-3` | **Future Sound** | Project Funkin | 3 | 3:25 | 154 | el concierto de despedida, a la puerta de casa |
 
 | # | Canción | Estrellas (además de superarla) | Premio por todas | Bloques |
 |---|---|---|---|---|
-| 1 | So Sorry | más del 92 % | — | — |
-| 2 | Mew 4 Mew | el remix · menos de 25 fallos | — | — |
-| 3 | World of Chaos | combo completo | **Love Letter** | — |
-| 4 | Future Sound | combo de 300 | — | — |
+| 1 | So Sorry | acabar con 8 HP o más · no tocar ningún corazón roto | — | — |
+| 2 | Mew 4 Mew | el remix · menos de 25 fallos | **Cat Ears** | — |
+| 3 | World of Chaos | combo completo · no tocar notas de Markov | Key item **Love Letter** | — |
+| 4 | Future Sound | acertar todas las palmas · combo de 300 | — | — |
 
-- **Filtro de nieve (elegido por él, 22/12)**, y el **montículo** de `x3-3`, el que sale del mar junto a W1, pasa de hierba a nieve, con su camino lila. Maquetas en `.claude/maquetas-filtros/`, sin programar.
+| # | Canción | Mecánicas que tiene hoy | Lo que se le agrega | Cartas |
+|---|---|---|---|---|
+| 1 | So Sorry | — | **12 HP** en vez de barra: cada fallo quita 1 y las rachas devuelven 1 · **corazones rotos**: notas malas, −3 HP | amarilla · roja |
+| 2 | Mew 4 Mew | Flechas que giran y se esconden | nada | morada |
+| 3 | World of Chaos | — | **Notas de Markov**, malas · **HUD roto**: a ratos falla, con letras cambiadas y trozos que tapan | roja · verde |
+| 4 | Future Sound | — | **Aplausos**: los fallos los bajan, las rachas los suben y a cero se acaba el concierto · **palmas** con ESPACIO en los estribillos, que los suben | amarilla · café |
+
+- **Filtro de nieve (elegido por él, 22/12)**, y el **montículo** de `x3-3`, el que sale del mar junto a W1, pasa de hierba a nieve, con su camino lila. Programado el 23/12 (`docs/specs/overworld-map.md`).
 - **Reparto suyo (23/12):** **So Sorry** en `x3-1`, **Mew 4 Mew**, con Meaner Mix, en `x3-2`, y **World of Chaos** de castillo. Daisuki y Miku quedan fuera.
-- **Mew 4 Mew** y su remix son del mod Mew4Mew y **hay que portarlas**: las flechas van en espiral, así que la carta morada las deja quietas. Su dificultad (6 y 7) es a ojo.
-- Paseo final: sin bloques. La **Love Letter** es el único objeto que no se gasta (decisión 6).
+- **Mew 4 Mew** y su remix son del mod Mew4Mew (portadas el 23/12): las flechas van en espiral, así que la carta morada las deja quietas. Su dificultad (6 y 7) es a ojo.
+- Paseo final: sin bloques. **World of Chaos** da la **Love Letter**, el último de los cuatro key items (sección 6).
 
 
 ## 6. Objetos únicos
@@ -693,33 +852,63 @@ Cada uno sale una vez y se vende por el doble de la EXP de su nodo, como los de 
 | Objeto | Sale de | Qué hace | Va bien con | Se vende por |
 |---|---|---|---|---|
 | **Ham Sandwich** | W1X, Su Vecindad | Por debajo de media barra, cura un 3 % por segundo | Con el Starman: remontas mientras dura | 370 |
-| **Bible** | W4, Crucify (Yuri Mix) | Las cartas que lleves puestas no cobran nada: solo su parte buena | Con dos cartas a la vez; con la café, la vida pasa de la mitad | 348 |
+| **Bible** | W4, Crucify (Yuri Mix) | Las cartas que lleves puestas no cobran nada: solo su parte buena | Con la café, la vida pasa de la mitad | 348 |
 | **Rosary** | W4, Gospel | El rival no puede bajarte del 40 %: los fallos sí | Silly Billy, Last Course, Rempalago, Broken Reality | 308 |
 | **Old Ring** | W5, MARIO SING AND GAME RYTHM 9 | Cada 50 notas da un anillo (3 como mucho); cada anillo se come un fallo | Con el Note Block no pierdes ni el combo | 350 |
 | **Task Manager** | W5, Split Dance | Los 3 primeros ataques de ESPACIO se esquivan solos | Last Course, Perseverance, Broken Reality; para la misión de esquivar siguen contando como golpe | 352 |
-| **Safety Goggles** | W6, Beathoven (Natsuki Mix) | Ya existe: los BAD y los SHIT cuentan como GOOD | Misiones de precisión; en Kinemorto, las notas STOLEN (siempre BAD) | 218 |
+| **Tsundere Cupcake** | W6, Beathoven (Natsuki Mix) | Los BAD y los SHIT cuentan como GOOD | Misiones de precisión; en Kinemorto, las notas STOLEN (siempre BAD) | 218 |
 | **Cold Lasagna** | W6, Mondaylovania | La vida puede pasar del 100 %: hasta un 25 % de reserva, en naranja | Drenajes largos: Rempalago, Su Vecindad, Broken Reality | 328 |
-| **Chaos Emerald** | W7, Chaos | Al llegar a 100 de combo, 10 s de cura doble y sin perder vida. Una vez | La guardas para una parte difícil | 426 |
+| **Dark Emerald** | W7, Chaos | Al llegar a 100 de combo, 10 s de cura doble y sin perder vida. Una vez | La guardas para una parte difícil | 426 |
 | **Security Badge** | W7, Midnight | En los últimos 20 s nada quita vida | Con el Pocket Watch, que marca justo esos 20 s | 442 |
 | **Stale Popcorn** | W8, Pop-a-Corn | Si acabas con el 90 % de vida o más, un 50 % más de EXP | Con los tés; se multiplica con la Gold Coin | 446 |
 | **Glow Stick** | W9, Fantasy Girl 01 | Cuanto más combo, más cura cada nota: hasta un 50 % más con 200 | Con el Note Block, que guarda el combo | 354 |
-| **Air Bubble** | W10, Miles de Likes | Una vez: el primer golpe que quitaría más del 20 % de la barra no quita nada | Notas de Flandre (42 %) y trampas de Trick or Trouble | 672 |
-| **Ice Cube** | W11, Perfect Math | Las 5 primeras notas malas que toques no hacen nada | Como un bloque rojo, para cualquier canción | 188 |
+| **Real Like** | W10, Miles de Likes | Una vez: el primer golpe que quitaría más del 20 % de la barra no quita nada | Notas de Flandre (42 %) y trampas de Trick or Trouble | 672 |
+| **Papyrus' Spaghetti** | W11, Kinemorto | Mientras canta el rival, cura un 3 % por segundo | Drenajes y canciones de turnos largos: Silly Billy, Rempalago | 386 |
+| **Cirno's 9** | W11, Perfect Math | Las 9 primeras notas malas que toques no hacen nada | Como un bloque rojo, para cualquier canción | 188 |
 | **Moon Dial** | W12, Lunadial | Las ventanas de acierto son un 20 % más anchas | Con la Fire Flower (más SICK!) y el Gray P-Switch | 456 |
+| **Pet Rock** | W2X, Crossed Out | Nada. Se queda en el HUD mirándote | Es la broma de Sans: solo sirve para venderla o presumir | 1788 |
 | **Leek** | W2X, Ievan Polkka | Las notas largas curan el doble | Con la Cape Feather | 616 |
-| **Spinning Cat** | WL, OEEA | Nada. Da vueltas en el HUD al ritmo de la canción | Es la broma del Lost World: solo sirve para venderlo o presumir | 320 |
-| **Love Letter** | W3X, World of Chaos | Una vez por canción: al bajar al 10 %, te llena la vida. **No se gasta al ganar** | El último objeto del camino: se queda contigo | 318 |
+| **Return by Death Syringe** | W14, Termination | Una vez: al morir, la canción vuelve 15 s atrás con la vida que tenías entonces | Castillos largos; con el 1-Up, primero gasta el 1-Up | 884 |
+| **Catnip** | WL, OEEA | Nada. Un gato da vueltas en el HUD al ritmo de la canción | Es la broma del Lost World: solo sirve para venderla o presumir | 320 |
+| **Cat Ears** | W3X, Mew 4 Mew | Los avisos de los ataques de ESPACIO salen medio segundo antes | Last Course, Crossed Out, Termination | 636 |
+| **Wind-up Key** (24/12) | W13, Lore | Los contadores de la canción (batería, rumores, temperatura, mecha, cordura...) empiezan un 25 % a tu favor | Con la amarilla | por poner |
+| **Ice Flower** (24/12) | W13, Thermal Shock | Donde no se puede curar, las notas curan la mitad de lo normal | Con la naranja; en Godspeed, Hellbent, The Uprising | por poner |
+| **Lemon** (24/12) | W14, Mesmerizer | En el Quiz Time tacha una respuesta mala; en las demás canciones es una broma | Solo sirve para venderlo | por poner |
 
-- Las Safety Goggles se venden hoy por 420; con la regla pasan a 218.
+- **Tsundere Cupcake** son las Safety Goggles, que ya están programadas pero no las da ningún nivel: cambian de nombre, de texto y de dibujo. Se venden hoy por 420; con la regla pasan a 218.
+- **Lo que pidió él el 23/12:** los cuatro nuevos (Pet Rock, Papyrus' Spaghetti, Return by Death Syringe y Cat Ears), con el efecto que eligió, y los seis cambiados: Safety Goggles por Tsundere Cupcake,
+  Chaos Emerald por Dark Emerald, Ice Cube por Cirno's 9, Air Bubble por Real Like, Spinning Cat por Catnip y un 67 en la Security Badge. Cambian de nombre y de dibujo, no de efecto; solo Cirno's 9
+  pasa de 5 notas malas a 9 (mío).
+- **Return by Death Syringe** es el más difícil de programar: rebobinar pide volver a colocar las notas, los fallos, el combo y lo que lleve hecho el escenario. Va con W14 y se prueba en todas las canciones;
+  donde el escenario no se pueda rebobinar bien, vuelve al principio del tramo (mío).
 - Los que curan o protegen la barra no hacen nada donde la vida es propia (Prey, Somari, SteamUnlocked, Hakurei II), como los de hoy.
-- El dibujo de cada uno, 16x16 al estilo de Super Mario World. Antes de programarlos te enseño la maqueta con todos.
+- El dibujo de cada uno, 16x16 al estilo de Super Mario World, ya está hecho y visto por él (23/12): `.claude/plan-w4/items_ronda2.py`, función `finales()`, y las láminas `laminas/objetos_especiales_*.png`.
+
+Los tres últimos los eligió él el 24/12/2026, sin programar. Sus dibujos: la llave, tal cual de SMW; la flor, la Fire Flower recoloreada; el limón, un sprite de SMW recoloreado.
+
+### Key items
+
+Idea suya (23/12). Son importantes y **no ocupan espacio del inventario**; tampoco se ponen en uso, se venden ni se tiran.
+
+| Key item | Sale de |
+|---|---|
+| **Heart Locket** | W1X, The Uprising, con todas sus estrellas |
+| **Garfield's Plush** | W2X, Cataclysm, con todas sus estrellas |
+| **Yin-Yang Orb** | WL, Hakurei II, con todas sus estrellas |
+| **Love Letter** | W3X, World of Chaos, con todas sus estrellas |
+
+- **Por separado no hacen nada.** Hacen falta los cuatro para que el código funcione contra Raymond (él, 24/12); además tienen «su secreto propio», sin definir. Salen de los tres mundos X y del Lost World.
+- Se suman dos key items de la historia: **la nota de Hellbent**, con el código, y el **TASK KILLER** (`docs/PLAN_RAYMOND.md`).
+- El peluche es Pooky, el osito de Garfield (lo eligió él).
+- Se ven en una página propia del inventario, KEY ITEMS, entre CARDS y HELP, con el hueco vacío de los que faltan (mío).
+- La Love Letter pide un FC de World of Chaos, que es una canción de dificultad 2.
 
 ## 7. Códigos
 
 | Nota | Sale de | Abre |
 |---|---|---|
 | **BLUE SCREEN** | Fatality (W9): todas las estrellas | Glitcher, de VS Hex |
-| **CHOMASTERED** | Crossed Out (W2X, `x2-3`): todas las estrellas | Choma, de Indie Cross (texto y nodo, míos) |
+| **CHOMASTERED** | Scarlet (W2X, `x2-4`): todas las estrellas (nodo suyo, 23/12: Crossed Out da la Pet Rock) | Choma, de Indie Cross (texto mío) |
 | **TEAL TWINTAILS** | W1 `w1-4`, donde estaba Miku: todas las estrellas | Miku (texto y nodo, míos) |
 
 Con las tres de W1 a W3 (PIPIPI CRIES, ALREADY TAKEN y NOT A ROBOT) son seis. PIPIPI CRIES pasa a salir en W13, con Let There Be Light (23/12).
@@ -746,7 +935,13 @@ Las que ya existen cubren casi todo. Hacen falta nueve tipos más, todos pequeñ
 
 ## 9. Cartas: lo que falta en las canciones
 
+> **En cuántas canciones sirve cada carta** cuando esté todo (24/12/2026, contando W10 en adelante como en la sección 5): amarilla 18 (hoy 8), naranja 17 (8), azul 26 (13), café 28 (13),
+> verde 31 (14), roja 34 (10) y morada 40 (26). La negra espera a que se repartan las flechas negras. **Desde el 24/12/2026 solo se lleva una carta**: el segundo hueco ya no existe.
+
 Mirado en el código canción por canción. Sin esto, la carta se puede llevar pero no hace nada en esas canciones.
+
+> **Programado el 23/12/2026** en las canciones que ya existían (`docs/specs/cards.md`). No hacen nada, porque no hay qué anular: café en Hakurei II (ESPACIO es la bomba) y verde en OEEA y Heatwave. La naranja en Akage está
+> conectada y casi no se nota. Tetoris va con W9, y en Fatality la amarilla sí se conecta (lo eligió él al diseñar W9).
 
 | Carta | Ya funciona en | Hay que programarla en |
 |---|---|---|
@@ -792,11 +987,11 @@ en Homeward Castle (W3X) y **Koishi** en W1X (decisión 10).
 
 ## 11. Star power, logros y EXP
 
-- **Star power**: el requisito ya está programado (`needStars`) y no lo usa ningún nodo. Sin Unbeatable se pueden reunir 358, así que las 200
-  siempre están a tu alcance. La Star Shard de Gaster también suma.
+- **Star power**: el requisito ya está programado (`needStars`) y no lo usa ningún nodo. De las 408, hacen falta **200** para sobrevivir a
+  Raymond en Broken Reality y **350** para ganar You Are (`PLAN_RAYMOND.md`). La Star Shard de Gaster también suma.
 - **Logros por mundo**, los cuatro que pediste: su castillo, el danmaku sin golpes, el danmaku sin bombas y el 100 %. Son 44 en los once mundos con danmaku y 7
   en los demás (el castillo y el 100 %; W1X, solo el 100 %).
-- **EXP**: 29.224 la primera vez. Da para las ranuras de cartas (3.000), los trajes (750) y muchos objetos sin repetir canciones; repetir da el 20 %.
+- **EXP**: 29.227 la primera vez. Da para los trajes (750) y muchos objetos sin repetir canciones; repetir da el 20 %.
 
 ## 12. Escenas de entrada
 
@@ -806,7 +1001,7 @@ Mid-Fight Masses y Touhou: esas no las he contado.
 
 ## 13. En qué orden se programa
 
-**El bloque grande: W4, W5, los mapas, los portados y las canciones de todos los nodos (decidido por él, 23/12).** Todo lo acordado entra junto, cuando él diga de empezar; nada de esto se mete antes:
+**El bloque grande: W4, W5, los mapas, los portados y las canciones de todos los nodos. Programado en la noche del 23/12/2026**, cuando él dio el sí. Lo que hay que mirar a mano, en `docs/history/BACKLOG.md`; lo que elegí yo, en la sección 14. Entró:
 
 - **W4 y W5 enteros**: canciones, orden, misiones, mecánicas nuevas, dificultad, objetos, interruptores y sus danmakus. Antes, lo común del punto 1.
 - **W8**: sin el puente entre `w8-1` y la tienda, y con el nodo nuevo `w8-5` (Static, amarillo) unido a la tienda, a la escalera y a W7. Maqueta: `.claude/plan-w4/mapa_w8.py`.
@@ -828,7 +1023,7 @@ Mid-Fight Masses y Touhou: esas no las he contado.
   Al portar cada una se quita su entrada provisional de `NUEVAS_CANCIONES` (`plan.py`) y se cuentan sus notas de verdad. Con ellas son 164 canciones.
 - **Colocar las canciones de W1X y de W6 a W3X** en sus nodos, según las tablas de la sección 5 (él, 23/12). Solo la canción, su remix y el color del nodo: superarla es su estrella.
   Las misiones, los premios, los bloques y las mecánicas que salen en esas tablas **siguen siendo propuesta mía** hasta verlas con él mundo a mundo.
-- **Las notas nuevas** (sección 7): TEAL TWINTAILS en W1 `w1-4` (abre Miku), CHOMASTERED en W2X `x2-3` (abre Choma) y BLUE SCREEN en Fatality (abre Glitcher); PIPIPI CRIES pasa a Let There Be Light, en W13.
+- **Las notas nuevas** (sección 7): TEAL TWINTAILS en W1 `w1-4` (abre Miku), CHOMASTERED en W2X `x2-4`, Scarlet (abre Choma) y BLUE SCREEN en Fatality (abre Glitcher); PIPIPI CRIES pasa a Let There Be Light, en W13.
   Daisuki y You Are, solo en Freeplay.
 - **Los personajes de GPT en los danmakus** (lo pidió el 23/12). Los 20 tienen ya sprite de combate y sus 76 balas animadas, aprobados por él uno a uno. Están en
   `.claude/prompt-gpt-personajes/resultados/`: lo que va al juego es la carpeta `limpio/` de cada uno y la ficha `proyectiles_anim.json` (celda, fotogramas, ritmo y hacia dónde viaja cada bala).
@@ -864,6 +1059,57 @@ llegado a ese mundo (leído en el código, sin probar). Tienen que abrirse al ll
 - Powerscaling va después de Larping the Rooms y es más difícil (6) que Rempalago (5): es un pico corto antes del castillo, que además lleva danmaku.
 - `x1-4` y los demás nodos que abren otro mundo se quedan como están: nadie se queda sin un mundo por no sacar una misión.
 
+### Al programar W4 y W5 (23/12/2026)
+
+Números y detalles que elegí yo mientras dormías; todos se ajustan jugando.
+
+1. **Atrocity**: 15 huesos, cada uno con aviso dos pulsos antes; un golpe quita el 20 % de la barra.
+2. **Your Demise**: Monika borra una flecha al empezar cada turno tuyo (siete veces), con su línea de consola `os.remove("arrows/down.chr")`.
+3. **Teto the 31st**: no tocar una larga entera cuenta como fallo (Psych no lo cuenta). Lo mismo en Split Dance y Found You.
+4. **Execution Clap**: palmada en el cuarto pulso de cada compás de los estribillos y una más cada cuatro compases. Fallarla cuenta también como fallo.
+5. **Crucify**: una de cada tres notas es fantasma, nunca las largas; pulsar sin nota quita el 2,5 %.
+6. **Rot for Clout**: 10 seguidores o más por acierto, según el combo; −250 por fallo. Los 10.000 salen con unos 7 fallos o menos.
+7. **Bite**: ninguna carta para la energía que se gasta.
+8. **Paranoia**: siete caparazones entre 1:12 y 1:33.
+9. **Fight or Flight**: el miedo nunca baja de 0. Su vídeo de entrada se da por visto en cuanto empieza.
+10. **Launch Sequence**: el medidor de calor va a un lado, pita desde 70 y, con un 1-Up, vuelve a 50.
+11. **Split Dance**: tres tramos partidos y cuatro en espejo, con aviso un compás antes.
+12. **Bloques** de W4 y W5: el sitio de los 23, siempre en un turno tuyo.
+13. El logro «castillo» de cada mundo lo da la torre, la que lleva danmaku (W2 y W4 tienen otro castillo antes). Los nombres de los ocho logros nuevos, míos.
+14. **BF nuevo**: su «Hey!» y el gesto de Violent son su otro «arriba»; en Overhead Erect usa sus cuatro poses especiales.
+15. Los cuatro key items ya están en sus nodos y, como esos nodos aún no tienen misiones, **los da superar la canción**. Cuando se diseñe su mundo pedirán todas las estrellas.
+
+En las correcciones de W1 y W3 (sección 16):
+
+16. **Birdbrain**: el baile de los huecos sin notas empieza a los 180 s, cuando para el temblor, y se calla durante los dos silbidos, para que se vean los saltos. La carta verde quita los ojos y los pájaros, pero no los
+    saltos (eso es de la morada). El trozo de silbido de 1:25 se quedó fuera.
+17. **Weathergirl**: el viento empuja 28 px en el verso y 85 px en el estribillo, y cambia de lado cada ocho compases.
+18. **World is Mine**: 63 coronas, siempre en las mismas notas; estribillos en 1:05, 2:25 y 3:27.
+19. **Machine Love**: el captcha sale en 0:37, 1:04, 1:48, 2:32 y 3:15, con 4 segundos para pulsar ESPACIO. Si no, los candados se quitan con una pulsación.
+20. **Glitcher (Monika Mix)**: cambio de sitio con Monika y espiral suave solo en los dos trozos de píxel.
+21. **Cat Patella**: los huesos son los del repositorio que pasaste; los de otros tamaños se montan con esos dos. El fondo sigue oscuro aunque la canción apague el HUD.
+22. **Las cinco portadas**: de Mew4Mew no traje el selector de personaje, su menú de pausa ni cuatro filtros de pantalla. En Hellbent, con la morada o en calidad baja, las flechas del rival se quedan en su sitio de siempre.
+23. **Carga de canciones**: de paso apareció un cuelgue viejo de la pantalla de carga (1 de unas 50 veces, con cualquier canción). Arreglado.
+
+### Al programar W8 y W9 (23/12/2026)
+
+Las mecánicas, las misiones y los premios son suyos; estos números y detalles, míos. Todos se ajustan jugando.
+
+1. **Notas malas** (Larping 32, Static 43, Looping 33, Konton 37 en cada versión): siempre en los mismos sitios, en un carril libre; tocar una es un fallo y quita el 15 %. El eco de Looping sale tres octavos después de
+   una nota tuya, en su mismo carril. Con la carta roja no hacen nada, pero tocarlas sigue contando para la misión, como en las demás canciones.
+2. **Barnacles**: sin cura de 4:38 a 5:04. **Sorry Missclick**: de 2:07 a 3:01. **Terminated**: de 1:40 a 2:04 y desde 2:51.
+3. **Powerscaling**: 13 puñetazos. **Rempalago**: 11 golpes, el último antes de las 6 teclas. Cada uno quita el 20 % y nunca llega con una viñeta delante.
+4. **La llave de Sorry Missclick** está en el suelo de 2:52 a 3:00; dos personajes la tapan un segundo.
+5. **Tetoris**: la carta amarilla tira su dado en cada fila; un 1-Up deja el tablero en seis.
+6. **Fatality**: para la misión, una ventana cuenta si lleva más de 0,6 s abierta, y la avalancha del final no cuenta. El bloque amarillo cierra tres.
+7. **Zavodila**: cada nota de Ruv quita el 0,25 % y, desde los 22 s, el 0,8 %; nunca baja del 10 %.
+8. **Fantasy Girl 01**: 40 palmas, solo en los estribillos.
+9. **Power Hour**: el sueño entra nueve veces y tarda de 7 a 9 s en dormirte del todo. La café despierta cuando empieza a oscurecer. La **morada** no hacía nada aquí: ahora deja quieto el HUD.
+10. **Terminated**: con el bloque morado las flechas vuelven a su lado, y no cambian si a GF le quedan menos de 2 s.
+11. **Con mando**: un cursor que se mueve con el stick izquierdo y hace clic con el botón de esquivar, en Fatality y en las llaves de Sorry Missclick y Silly Billy.
+12. **Bloques** de W8 y W9: el sitio de los 31, siempre en un turno tuyo.
+13. Los nombres de los ocho logros nuevos y los textos en inglés de las misiones.
+
 ## 15. Cómo está comprobado
 
 `python -X utf8 .claude/plan-w4/plan.py` (local, no toca el juego) comprueba que:
@@ -873,11 +1119,11 @@ llegado a ese mundo (leído en el código, sin probar). Tienen que abrirse al ll
 - no hay más de cuatro estrellas por nodo, ni premios repetidos, ni misiones sin sentido para las notas que tiene la canción;
 - con los caminos nuevos se llega a los 146 niveles del juego (145 de hoy y `w8-5`), y 60 partidas al azar acaban sin quedarse atrapadas.
 
-**Sin comprobar:** los números de las misiones jugando, las mecánicas nuevas de W4 y W5 (ninguna está programada), si las flechas que faltan en la morada molestan de verdad, y los bloques con 6 teclas (Rempalago).
+**Sin comprobar:** los números de las misiones jugando, las mecánicas nuevas de W4 y W5 (programadas y vistas con el bot, no jugadas), si las flechas que faltan en la morada molestan de verdad, y los bloques con 6 teclas (Rempalago).
 
 ## 16. Correcciones del 23/12: W1, W3, W0, tiendas y skins
 
-Las pidió él el 23/12 y entran en el bloque grande de la sección 13. **Nada programado.** Donde pone «mío», el número o el detalle lo elegí yo y se ajusta jugando.
+Las pidió él el 23/12 y entraron en el bloque grande de la sección 13, **programado esa misma noche**. Donde pone «mío», el número o el detalle lo elegí yo y se ajusta jugando.
 
 ### Canciones que se mueven
 
@@ -898,8 +1144,7 @@ Las pidió él el 23/12 y entran en el bloque grande de la sección 13. **Nada p
 - **Tu partida**: lo superado se guarda por nodo, no por canción. Los nodos que cambian saldrán ya superados y no se te cierra ningún camino; las estrellas nuevas llevarán otro nombre
   para que no salgan ganadas con la canción de antes (mío).
 - Cutie Mew Mew Magic es un 6 en el segundo nodo de W3, donde había un 2: por notas (4,1 por segundo, ráfagas de 11), no por haberla jugado.
-- Las tres de Mew4Mew **no están en el juego**: están en `D:/fnf-mods/mew-mew` y hay que portarlas (canción, personajes, escenario y su modchart, de 390 a 667 líneas). Suki y Legacy Mix no las eligió.
-- Tampoco están **Too Slow** y **Hellbent** (él, 23/12): salen de `D:/fnf-mods/vs-sonic-exe`, con las notas dentro del exe. Su dificultad (4 y 6) es a ojo y no tienen misiones hasta portarlas.
+- Las tres de Mew4Mew, **Too Slow** y **Hellbent** están portadas desde el 23/12 (`docs/SONG_PORTS.md`). Suki y Legacy Mix no las eligió. Sus dificultades (6, 6, 7, 4 y 6) son mías, a ojo: dime las tuyas al jugarlas.
 
 ### Mecánicas para las de Vocaloid que no tenían
 
@@ -962,19 +1207,19 @@ Las dos tuberías verdes (W1 y W6) se dibujan a otra escala (×1,875) que las de
 
 | Tienda | Solo aquí | En dos tiendas | Traje | Total |
 |---|---|---|---|---|
-| **W3** | Plaster (6), Lucky Penny (14), P-Switch (17) | Green Tea (1), Red Berry (3), Iron Plate (7) ★20, 1-Up (10) ★30 | Blue Reimu | 17 |
-| **W5** | Two-Faced Coin (16), Pocket Watch (22) | Hot Tea (2) ★45, Fire Flower (4) ★60, Iron Plate (7) ★20, Eraser (11) ★55, Note Block (12) ★50 | Purple Marisa | 17 |
+| **W3** | Plaster (6), Lucky Penny (14), P-Switch (17) | Green Tea (1), Red Berry (3), Iron Plate (7) ★20, 1-Up (10) ★30 | Blue Reimu, Blue Marisa | 18 |
+| **W5** | Two-Faced Coin (16), Pocket Watch (22) | Hot Tea (2) ★45, Fire Flower (4) ★60, Iron Plate (7) ★20, Eraser (11) ★55, Note Block (12) ★50 | Purple Marisa, Black Reimu | 18 |
 | **W6** | Gray P-Switch (18) ★75, Green Berry (20) | Green Tea (1), Red Berry (3), 1-Up (10) ★30, Eraser (11) ★55, Cape Feather (13) | Green Marisa | 17 |
-| **W8** | Gold Coin (15), Pink Berry (19), Card Slot (28) ★100 | Hot Tea (2) ★45, Fire Flower (4) ★60, Note Block (12) ★50, Cape Feather (13) | Green Reimu | 17 |
+| **W8** | Gold Coin (15), Pink Berry (19) | Hot Tea (2) ★45, Fire Flower (4) ★60, Note Block (12) ★50, Cape Feather (13) | Green Reimu | 16 |
 
 | Tienda | Star power al llegar (solo superando niveles / con todo) | Objetos libres | Con bloqueo |
 |---|---|---|---|
 | **W3** | 25 / 54 | 10 | Iron Plate ★20 · Starman ★25 · 1-Up ★30 · ? Block ★35 · Skip Ticket ★70 · Star Shard ★90 |
 | **W5** | 45 / 104 | 7 | Iron Plate ★20 · Starman ★25 · ? Block ★35 · Hot Tea ★45 · Note Block ★50 · Eraser ★55 · Fire Flower ★60 · Skip Ticket ★70 · Star Shard ★90 |
 | **W6** | 54 / 127 | 9 | Starman ★25 · 1-Up ★30 · ? Block ★35 · Eraser ★55 · Skip Ticket ★70 · Gray P-Switch ★75 · Star Shard ★90 |
-| **W8** | 68 / 166 | 8 | Starman ★25 · ? Block ★35 · Hot Tea ★45 · Note Block ★50 · Fire Flower ★60 · Skip Ticket ★70 · Star Shard ★90 · Card Slot ★100 |
+| **W8** | 68 / 166 | 8 | Starman ★25 · ? Block ★35 · Hot Tea ★45 · Note Block ★50 · Fire Flower ★60 · Skip Ticket ★70 · Star Shard ★90 |
 
-- El **Card Slot (28)** no venía en su mensaje y el 20 venía dos veces: va en una sola tienda, W8. Vio la lámina y no lo cambió.
+- El **Card Slot (28)** iba solo en W8, a 100 estrellas; **se quitó el 24/12/2026** (una sola carta siempre) y ya no cuenta en estas tablas.
 - La **Skull** está en las cuatro, así que hay una en W3 para la misión de Atrocity (W4). La **Gold Coin**, en W8, llega antes que Golden Land (W10).
 - **Star power** (números míos, aprobados por él el 23/12): cada tienda tiene objetos que ya puedes comprar al llegar, otros que piden algunas misiones y otros a los que se vuelve más tarde. Lo cerrado sale como «? ? ?» con su estrella, que ya está programado.
 - **Sin bloqueo a propósito**: la Skull y la Gold Coin, porque las piden misiones; y el Yoshi Egg, que es la vía lenta al 1-Up.
@@ -1013,9 +1258,9 @@ lo usa ningún objeto. La lista con números (lámina: `laminas/objetos_tienda.p
 | 25 | **P-BALLOON** | Mapa y mejoras | vuela a cualquier nivel abierto | 300 |
 | 26 | **SKIP TICKET** | Mapa y mejoras | abre el camino de un nivel sin jugarlo | 1.500 |
 | 27 | **STAR SHARD** | Mapa y mejoras | 1 de star power | 2.000 |
-| 28 | **CARD SLOT** | Mapa y mejoras | llevar dos cartas a la vez; una sola vez | 3.000 |
+| 28 | ~~CARD SLOT~~ | Mapa y mejoras | quitado el 24/12/2026 | — |
 
-**Los especiales**, que no se venden (lámina: `laminas/objetos_especiales.png`):
+**Los especiales**, que no se venden (láminas: `laminas/objetos_especiales_1.png`, `_2.png` y, con los key items, `_key.png`):
 
 | Objeto | Sale de | Qué hace | Estado |
 |---|---|---|---|
@@ -1023,23 +1268,26 @@ lo usa ningún objeto. La lista con números (lámina: `laminas/objetos_tienda.p
 | **Tarnished Oil** | W1, Red Terror | cantar cura un 35 % más | hecho |
 | **Paracetamol** | W2, Paracetamol | con un 20 % de vida, cura hasta el 60 % | hecho |
 | **Butcher's Knife** | W3, Butcher Vanity | cada 10 fallos, te sube la vida al 50 % | hecho |
-| **Ham Sandwich** | W1X, Su Vecindad | Por debajo de media barra, cura un 3 % por segundo | por programar |
-| **Bible** | W4, Crucify (Yuri Mix) | Las cartas que lleves puestas no cobran nada: solo su parte buena | por programar |
-| **Rosary** | W4, Gospel | El rival no puede bajarte del 40 %: los fallos sí | por programar |
-| **Old Ring** | W5, MARIO SING AND GAME RYTHM 9 | Cada 50 notas da un anillo (3 como mucho); cada anillo se come un fallo | por programar |
-| **Task Manager** | W5, Split Dance | Los 3 primeros ataques de ESPACIO se esquivan solos | por programar |
-| **Safety Goggles** | W6, Beathoven (Natsuki Mix) | los BAD y los SHIT cuentan como GOOD | hecho |
-| **Cold Lasagna** | W6, Mondaylovania | La vida puede pasar del 100 %: hasta un 25 % de reserva, en naranja | por programar |
-| **Chaos Emerald** | W7, Chaos | Al llegar a 100 de combo, 10 s de cura doble y sin perder vida. Una vez | por programar |
-| **Security Badge** | W7, Midnight | En los últimos 20 s nada quita vida | por programar |
-| **Stale Popcorn** | W8, Pop-a-Corn | Si acabas con el 90 % de vida o más, un 50 % más de EXP | por programar |
-| **Glow Stick** | W9, Fantasy Girl 01 | Cuanto más combo, más cura cada nota: hasta un 50 % más con 200 | por programar |
-| **Air Bubble** | W10, Miles de Likes | Una vez: el primer golpe que quitaría más del 20 % de la barra no quita nada | por programar |
-| **Ice Cube** | W11, Perfect Math | Las 5 primeras notas malas que toques no hacen nada | por programar |
-| **Moon Dial** | W12, Lunadial | Las ventanas de acierto son un 20 % más anchas | por programar |
-| **Leek** | W2X, Ievan Polkka | Las notas largas curan el doble | por programar |
-| **Spinning Cat** | WL, OEEA | Nada. Da vueltas en el HUD al ritmo de la canción | por programar |
-| **Love Letter** | W3X, World of Chaos | Una vez por canción: al bajar al 10 %, te llena la vida. No se gasta al ganar | por programar |
+| **Ham Sandwich** | W1X, Su Vecindad | Por debajo de media barra, cura un 3 % por segundo | hecho el 23/12 |
+| **Bible** | W4, Crucify (Yuri Mix) | Las cartas que lleves puestas no cobran nada: solo su parte buena | hecho el 23/12 |
+| **Rosary** | W4, Gospel | El rival no puede bajarte del 40 %: los fallos sí | hecho el 23/12 |
+| **Old Ring** | W5, MARIO SING AND GAME RYTHM 9 | Cada 50 notas da un anillo (3 como mucho); cada anillo se come un fallo | hecho el 23/12 |
+| **Task Manager** | W5, Split Dance | Los 3 primeros ataques de ESPACIO se esquivan solos | hecho el 23/12 |
+| **Tsundere Cupcake** | W6, Beathoven (Natsuki Mix) | Los BAD y los SHIT cuentan como GOOD | hecho el 23/12 |
+| **Cold Lasagna** | W6, Mondaylovania | La vida puede pasar del 100 %: hasta un 25 % de reserva, en naranja | hecho el 23/12 |
+| **Dark Emerald** | W7, Chaos | Al llegar a 100 de combo, 10 s de cura doble y sin perder vida. Una vez | hecho el 23/12 |
+| **Security Badge** | W7, Midnight | En los últimos 20 s nada quita vida | hecho el 23/12 |
+| **Stale Popcorn** | W8, Pop-a-Corn | Si acabas con el 90 % de vida o más, un 50 % más de EXP | hecho el 23/12 |
+| **Glow Stick** | W9, Fantasy Girl 01 | Cuanto más combo, más cura cada nota: hasta un 50 % más con 200 | hecho el 23/12 |
+| **Real Like** | W10, Miles de Likes | Una vez: el primer golpe que quitaría más del 20 % de la barra no quita nada | hecho el 23/12 |
+| **Papyrus' Spaghetti** | W11, Kinemorto | Mientras canta el rival, cura un 3 % por segundo | hecho el 23/12 |
+| **Cirno's 9** | W11, Perfect Math | Las 9 primeras notas malas que toques no hacen nada | hecho el 23/12 |
+| **Moon Dial** | W12, Lunadial | Las ventanas de acierto son un 20 % más anchas | hecho el 23/12 |
+| **Pet Rock** | W2X, Crossed Out | Nada. Se queda en el HUD mirándote | hecho el 23/12 |
+| **Leek** | W2X, Ievan Polkka | Las notas largas curan el doble | hecho el 23/12 |
+| **Return by Death Syringe** | W14, Termination | Una vez: al morir, la canción vuelve 15 s atrás con la vida que tenías entonces | con W14 |
+| **Catnip** | WL, OEEA | Nada. Un gato da vueltas en el HUD al ritmo de la canción | hecho el 23/12 |
+| **Cat Ears** | W3X, Mew 4 Mew | Los avisos de los ataques de ESPACIO salen medio segundo antes | hecho el 23/12 |
 
 **Menú al entrar.** Después del saludo salen **BUY, SELL, TALK y LEAVE**, y solo al elegir uno se ven los objetos. BUY y SELL son las listas de hoy, con BACK para volver a ese menú. TALK abre
 unos temas por tienda, en inglés y con el tono de Gaster (mío, 4 por tienda): el mundo donde está, las cartas, el star power y él mismo; alguno cambia según lo que lleves hecho.

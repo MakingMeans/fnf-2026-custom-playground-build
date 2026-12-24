@@ -1,15 +1,15 @@
 {
 	"castle": "Castle 4",
 	"place": "Lantern Inferno",
-	"subtitle": "Lanterns in the Dark",
-	"intro": "A small light is floating in the flames",
-	"name": "Rumia",
-	"boss": "rumialantern",
-	"color": "#FF9A30",
+	"subtitle": "The Cart in the Flames",
+	"intro": "A wheelbarrow squeaks between the flames",
+	"name": "Rin Kaenbyou",
+	"boss": "rin",
+	"color": "#FF5848",
 	"music": "danmaku/castle4_stage",
 	"musicBoss": "danmaku/castle4_boss",
 	"musicTitle": "Lullaby of Deserted Hell (Touhou 11: Subterranean Animism)",
-	"bossTitle": "Apparitions Stalk the Night (Touhou 6: The Embodiment of Scarlet Devil)",
+	"bossTitle": "Corpse Voyage ~ Be of good cheer! (Touhou 11: Subterranean Animism)",
 	"power": 1,
 	"bossAt": 54,
 	"waves": [
@@ -33,24 +33,27 @@
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "happy", "text": "Is that a shrine\nmaiden? In HELL?"},
-			{"who": "player", "face": "neutral", "text": "Even hell has\nyoukai to bust."},
-			{"who": "boss", "face": "smile", "text": "I brought a lantern\nso I don't get lost~"},
-			{"who": "player", "face": "smug", "text": "You live in the\ndark. You're always\nlost."},
-			{"who": "boss", "face": "neutral", "text": "...Is that so?"},
-			{"who": "player", "face": "angry", "text": "Don't you dare."}
+			{"who": "boss", "face": "happy", "text": "Nya! A customer! You look a bit too lively for my cart."},
+			{"who": "player", "face": "neutral", "text": "I intend to stay that way."},
+			{"who": "boss", "face": "confident", "text": "No rush. I can wait. I'm on the night shift forever."},
+			{"who": "player", "face": "confident", "text": "Does the job come with a day off?"},
+			{"who": "boss", "face": "neutral", "text": "What's a day off? It's always night down here."},
+			{"who": "player", "face": "angry", "text": "Then clock out and let me through."},
+			{"who": "boss", "face": "happy", "text": "Make me! The spirits want a show!"}
 		],
 		"marisa": [
-			{"who": "boss", "face": "happy", "text": "Ooh, a witch!\nCan I eat you?"},
-			{"who": "player", "face": "playful", "text": "Only if ya like\nmushrooms, ze."},
-			{"who": "boss", "face": "smile", "text": "I like everything\nthat's in front of\nme~"},
-			{"who": "player", "face": "tuff", "text": "Then I'll get\nbehind ya!"},
-			{"who": "boss", "face": "neutral", "text": "I can't see behind\nme anyway."}
+			{"who": "boss", "face": "happy", "text": "Nya~ A witch! Do you need a ride?"},
+			{"who": "player", "face": "confident", "text": "In that thing? Is it clean?"},
+			{"who": "boss", "face": "neutral", "text": "Define clean."},
+			{"who": "player", "face": "determined", "text": "I'll walk, thanks."},
+			{"who": "boss", "face": "confident", "text": "Everyone rides in the end. Some just ride sooner."},
+			{"who": "player", "face": "happy", "text": "Borrow your cart now, return it never!"},
+			{"who": "boss", "face": "angry", "text": "Hands off the cart!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 300, "time": 30, "drift": 50, "every": 6, "afterDone": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["RUMIALANTERN_CIRCLE_RIGHT_PAUSE_H", "RUMIALANTERN_CIRCLE_LEFT_PAUSE_H", "RUMIALANTERN_CIRCLE_SLOW_EN"]},
-		{"bar": 1, "hp": 360, "time": 34, "drift": 40, "every": 7, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["RUMIA_SPECTRAL_COMET", "RUMIA_SHEDDING_ORB_N"]},
-		{"bar": 1, "name": "Dark Sign \"Boundary of Jet-Black\"", "hp": 360, "time": 40, "move": "ellipse", "afterDone": true, "veil": {"lanterns": 0, "rise": 0, "bossLight": 70, "grow": 120}, "drops": {"point": 4, "bomb": 1}, "patterns": ["RUMIALANTERN_DARK_TENTACLES", "RUMIALANTERN_DARK_STARS_ENH"]}
+		{"bar": 0, "hp": 300, "time": 30, "drift": 50, "every": 6, "afterDone": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["RN_RUMIALANTERN_CIRCLE_RIGHT_PAUSE_H", "RN_RUMIALANTERN_CIRCLE_LEFT_PAUSE_H", "RN_RUMIALANTERN_CIRCLE_SLOW_EN"]},
+		{"bar": 1, "hp": 360, "time": 34, "drift": 40, "every": 7, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["RN_RUMIA_SPECTRAL_COMET", "RN_RUMIA_SHEDDING_ORB_N"]},
+		{"bar": 1, "name": "Cart Sign \"Night Shift in the Embers\"", "hp": 360, "time": 40, "move": "ellipse", "afterDone": true, "veil": {"lanterns": 0, "rise": 0, "bossLight": 70, "grow": 120}, "drops": {"point": 4, "bomb": 1}, "patterns": ["RN_RUMIALANTERN_DARK_TENTACLES", "RN_RUMIALANTERN_DARK_STARS_ENH"]}
 	]
 }

@@ -90,9 +90,11 @@ class PreyStage extends BaseStage
 	var airTime:Float;
 	var holdTimer:Float;
 	var canceledJump:Bool;
+	/** El salto de ahora lo ha dado el bot o la carta cafe: nadie tiene la tecla apretada, asi que no se corta. */
+	var autoJumping:Bool;
 	var triggerOnce:Bool;
 	var rings:Int;
-	/** Las cartas con los anillos (16/12/2026): verde al cogerlos, roja al perderlos, cafe en la muerte. */
+	/** Las cartas con los anillos: verde al cogerlos, amarilla al perderlos y azul en los golpes (hurtSonic). */
 	var cardLife:backend.CardLife;
 	var itemLife:backend.ItemLife;
 	var jumpSprite:FlxSprite;
@@ -140,7 +142,7 @@ class PreyStage extends BaseStage
 
 		floorY = lerpFloorY = lerpY = BASE_Y;
 		hitbox = FlxRect.get(0, 0, 160, 170);
-		isJumping = invulnerable = canJump = canceledJump = triggerOnce = false;
+		isJumping = invulnerable = canJump = canceledJump = triggerOnce = autoJumping = false;
 		invulnTimer = airTime = holdTimer = 0;
 		rings = 10;
 		cardLife = new backend.CardLife();
@@ -441,7 +443,10 @@ class PreyStage extends BaseStage
 		camGame.pixelPerfectRender = true;
 		camHUD.pixelPerfectRender = true;
 		play.isCameraOnForcedPos = true;
+		play.ownScore = rings;
+		play.blockCounter = function(n:Int) setRings(Std.int(Math.min(rings + n, MAX_RINGS))); // bloque amarillo: un anillo
 		play.pauseMenuFactory = function() return new substates.SonicPauseSubState(null);
+		if (play.cardHud != null && !ClientPrefs.data.downScroll) play.cardHud.lift = 140; // encima de SCORE, TIME y RINGS
 
 		flashOverlay = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFFFFFF99);
 		flashOverlay.cameras = [camOther];
@@ -623,7 +628,7 @@ class PreyStage extends BaseStage
 			if (held && !isJumping && canJump && holdTimer < 0.15) startJump();
 		}
 		// soltar la tecla corta el salto (salto corto)
-		if (isJumping && !play.cpuControlled && !held && boyfriend.velocity.y < -JUMP_RELEASE) boyfriend.velocity.y = -JUMP_RELEASE;
+		if (isJumping && !autoJumping && !play.cpuControlled && !held && boyfriend.velocity.y < -JUMP_RELEASE) boyfriend.velocity.y = -JUMP_RELEASE;
 
 		if (isJumping && boyfriend.y >= floorY && airTime > 0.1 && boyfriend.velocity.y >= 0) land();
 
@@ -639,6 +644,7 @@ class PreyStage extends BaseStage
 	function startJump()
 	{
 		isJumping = true;
+		autoJumping = false;
 		airTime = 0;
 		jumpSprite.visible = true;
 		jumpSprite.animation.play('jump', true);
@@ -649,10 +655,12 @@ class PreyStage extends BaseStage
 		boyfriend.velocity.y = -JUMP_SPEED;
 	}
 
-	/** Salto de botplay (autoJump del mod; tambien la red de seguridad de PreyHazards). */
+	/** Salto de botplay (autoJump del mod; tambien la red de seguridad de PreyHazards) y el de la carta o el bloque cafe. */
 	public function autoJump()
 	{
-		if (!isJumping) startJump();
+		if (isJumping) return;
+		startJump();
+		autoJumping = true;
 	}
 
 	function land()
@@ -677,15 +685,20 @@ class PreyStage extends BaseStage
 	}
 
 	public function addRings(count:Int)
-		setRings(Std.int(Math.min(rings + cardLife.gain(itemLife.gain(count)), MAX_RINGS))); // carta verde: +5 % (uno mas de cada 20)
+		setRings(Std.int(Math.min(rings + cardLife.gain(itemLife.gain(count)), MAX_RINGS))); // carta verde: la mitad
 
 	function setRings(value:Int)
 	{
 		rings = value;
+		play.ownScore = rings; // mision 'own' (W5): los anillos al acabar
 		if (hud != null) hud.setRings(value);
 	}
 
-	/** Golpe: con anillos, se pierden todos y 2 s de invulnerabilidad; sin anillos, muerte (hurtSonic del mod). */
+	/**
+	 * Golpe: con anillos, se pierden todos y 2 s de invulnerabilidad; sin anillos, muerte (hurtSonic del mod).
+	 * Cartas (23/12/2026, decision del usuario): con la azul (o su bloque), la mitad en vez de todos (con uno, ese uno). La amarilla tira
+	 * su dado sobre lo que toque: nada, eso o el doble (con la azul, el doble de la mitad: todos).
+	 */
 	public function hurtSonic()
 	{
 		FlxG.sound.play(Paths.sound('prey/hit'));
@@ -696,7 +709,12 @@ class PreyStage extends BaseStage
 		}
 		invulnerable = true;
 		invulnTimer = INVULN_TIME;
-		var lost:Int = cardLife.lose(rings); // carta roja: se queda el 5 %
+		var half:Bool = backend.Cards.on('blue') || play.blockOn('blue');
+		var lost:Int = Std.int(Math.min(rings, cardLife.lose(half ? Math.ceil(rings / 2) : rings)));
+		if (half && play.cardHud != null) play.cardHud.use('blue');
+		#if debug
+		trace('PREY: golpe a ${Math.round(Conductor.songPosition) / 1000}s, anillos $rings -> ${rings - lost}');
+		#end
 		hazards.scatterRings(Std.int(Math.min(lost, MAX_SCATTER)));
 		camGame.shake(0.01, 0.1);
 		jumpSprite.visible = false;
@@ -718,10 +736,11 @@ class PreyStage extends BaseStage
 			if (!cardSaves()) killSonic();
 			return;
 		}
-		if (cardLife.lose(1) < 1) return; // carta roja: uno de cada 20 fallos no cuesta
-		hazards.scatterRings(1);
+		var lost:Int = Std.int(Math.min(rings, cardLife.lose(1))); // carta amarilla: nada, uno o dos
+		if (lost < 1) return;
+		hazards.scatterRings(lost);
 		FlxG.sound.play(Paths.sound('prey/loseRings'), 0.15);
-		setRings(rings - 1);
+		setRings(rings - lost);
 	}
 
 	/** Sin anillos, lo siguiente mata: con la carta cafe, la primera vez no (y 2 s de invulnerabilidad, como tras un golpe). */
@@ -982,6 +1001,9 @@ class PreyStage extends BaseStage
 			case 'addbg':
 				addBackground();
 			case 'startsong':
+				// la azul hace aqui algo propio (hurtSonic): que se sepa cuando sale el HUD (antes, el Sonic de la intro lo tapa) y 12 s
+				// antes del primer peligro
+				if (play.cardHud != null) play.cardHud.tell('blue', 'BLUE CARD: hazards take\nhalf your rings, not all.');
 				tag('furnaceX', FlxTween.tween(dad, {x: -666}, beats(8), {ease: FlxEase.cubeOut}));
 				timer('startFloating', beats(8), function() floatX = true);
 				floatY = true;

@@ -25,7 +25,8 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
   `anim`, `animDone`, `fps`, `name`, `song`, `week`, `difficulty` (no se usa: todo es Hard), `world`, `unlocked`,
   `unlocks`, `needLevels`, `secretUnlocks`, `secretMode` (`fc|accuracy|song`), `secretMisses`, `secretAccuracy`,
   `key`, `shop`, `danmaku` (el nivel que se juega antes de su canción hasta ganarlo desde el mapa; con la misión `danmaku`, da una estrella), `remix` (la otra versión de su canción), `missions`
-  (`[{type, value, key, id}]`: sus estrellas además de la de superarlo; `id` opcional para dos del mismo tipo; `pre-song-menu.md`), `item` (lo que da con todas; `items.md`), `needStars`
+  (`[{type, value, key, id, text}]`: sus estrellas además de la de superarlo; `id` opcional para dos del mismo tipo; `text` opcional, en inglés, si el de su tipo no vale; `pre-song-menu.md`), `item` (lo que da con todas; `items.md`), `keyItem`
+  (23/12/2026: el id de un key item que da con todas, en vez de `item`; `items.md`. El editor no lo enseña, pero lo conserva), `needStars`
   (20/12/2026: además de lo que lo abra, cerrado hasta tener ese star power; en el editor, «Star power»), `pair` (en un `warp` o un `exit`: el `id` de su pareja en el mundo `world`; solo hace falta si
   entre los dos mundos hay más de una puerta, o si la pareja es del otro tipo: una tubería que sale por un camino).
 - **Camino**: `a`, `b`, `points` (curvas), `dots`/`dotAnim`/`dotSpacing`, `unlockedBy` (un nodo, o `*`: cualquiera de las dos puntas), `secret`, `road`, `move`
@@ -55,11 +56,13 @@ sitio del mundo de verdad.
 | `overworldVisited` | Mundos en los que ha estado BF (lo apunta `OverworldState.savePosition`; las partidas viejas cuentan también los mundos con algo superado: `isWorldVisited`) |
 | `overworldXP`, `overworldXPGiven` | EXP y canciones que ya la dieron la primera vez (`song::<canción>`; repetirlas da el 20 %) |
 | `items`, `itemsGiven` | Inventario de objetos y nodos que ya dieron el suyo (`items.md`) |
+| `keyItems` | Los key items que se tienen (`items.md`) |
 | `songMisses` | Mejor número de fallos de cada canción (`Highscore`) |
 | `cards`, `cardsEquipped` | Cartas que se tienen y las que se llevan puestas (ver `cards.md`) |
-| `gasterItems` | Lo comprado a Gaster (`card_slot`: segunda carta; `outfit_<jugable>_<traje>`: trajes del danmaku) |
+| `gasterItems` | Lo comprado a Gaster (`outfit_<jugable>_<traje>`: trajes del danmaku) |
 | `overworldTutorial` | El tutorial de la primera vez ya ha salido |
 | `overworldTutorials` | Los otros tutoriales que ya han salido (2 a 4: `cards.md`) |
+| `scenesSeen` | Canciones cuya escena de entrada ya se ha visto (Fight or Flight; `OverworldData.firstScene`) |
 | `starShards` | Star power comprado a Gaster (Star Shard); se suma al de las estrellas (`starPower`) |
 | `overworldNumbering` | 2 = ya convertida a los números del 13/12/2026 (abajo) |
 | `danmakuDone/Cleared/Seen/HiScore/Player` | Danmaku (ver `danmaku.md`) |

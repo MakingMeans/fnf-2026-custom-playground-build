@@ -35,6 +35,8 @@ import substates.GameOverSubstate;
  *  - customHealthBar.lua: la barra sin marco (found-you no estaba en su lista) y escondida hasta "fadeHealth";
  *    noteSplashGlobal.lua: los splashes de sangre (los de por defecto del mod).
  *  - data/found-you/gameOver.hx: NCDGameOver.
+ * De la casa (W5, 23/12/2026): aqui no se cura. Se empieza con la vida llena, cada fallo quita un 5 % (tambien el de una larga entera) y
+ * solo dos veces, en 3:36 y 4:40, vuelve un 25 %. `noHealing`: la carta naranja deja los fallos en la mitad.
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 @:access(states.PlayState)
@@ -74,6 +76,13 @@ class NCDStage extends SonicStage
 	/** La puerta ("doorbangin", 24 fps, desde su fotograma 5): sigue a la cancion, no al reloj (ver updatePost). */
 	static inline final DOOR_FPS:Float = 24;
 	static inline final DOOR_FIRST_FRAME:Int = 5;
+
+	/** Los descansos: segundos de la cancion en que vuelve parte de la vida (0,5 = 25 % de la barra). */
+	static final RESTS:Array<Float> = [216, 280];
+	static inline final REST_HEAL:Float = 0.5;
+	static inline final MISS_COST:Float = 0.1;
+	var rests:Int;
+	var restText:FlxText;
 
 	// ---- escenario (ncd.lua y ncd.hx)
 	var door:FlxSprite;
@@ -227,6 +236,7 @@ class NCDStage extends SonicStage
 		glow.alpha = 0.75;
 		add(glow);
 
+		noHeal();
 		dad.alpha = 0; // aparece con su intro ("Set Property dad.alpha" a los 7,8 s)
 
 		// para que ningun "BF Sing" / "BF and GF Sing" lo cante Amy sola (en una seccion de GF lo serian)
@@ -237,6 +247,41 @@ class NCDStage extends SonicStage
 		buildCard();
 		buildShaders();
 		new FlxTimer().start(0.1, function(_) camGame.snapToTarget()); // snapDelay de StartScreen.lua
+	}
+
+	function noHeal()
+	{
+		rests = 0;
+		play.noHealing = true;
+		play.longMissCounts = true;
+		play.health = 2;
+		for (note in unspawnNotes)
+		{
+			note.hitHealth = 0;
+			note.missHealth = MISS_COST;
+		}
+		restText = new FlxText(0, 0, 0, '+25%', 40);
+		restText.setFormat(Paths.font('vcr.ttf'), 40, 0xFF7CFF8A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		restText.borderSize = 3;
+		restText.cameras = [camHUD];
+		restText.alpha = 0;
+		add(restText);
+	}
+
+	function updateRests()
+	{
+		if (rests >= RESTS.length || Conductor.songPosition < RESTS[rests] * 1000 || play.isDead) return;
+		// si se empieza mas tarde, los pasados no cuentan
+		if (Conductor.songPosition < RESTS[rests] * 1000 + 2000)
+		{
+			play.health = Math.min(2, play.health + REST_HEAL);
+			FlxG.sound.play(Paths.sound('touhou/extend'), 0.6);
+			restText.screenCenter(X);
+			restText.y = play.healthBar.y - 60;
+			restText.alpha = 1;
+			FlxTween.tween(restText, {alpha: 0, y: restText.y - 30}, 1.4, {ease: FlxEase.quadIn});
+		}
+		rests++;
 	}
 
 	/** Un negro del tamano de 5 pantallas centrado en el mundo (makeGraphic + scaleObject 5 + screenCenter). */
@@ -457,6 +502,7 @@ class NCDStage extends SonicStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
+		updateRests();
 
 		// la puerta va al compas de la cancion: al empezar el juego da un tiron y, por reloj, la animacion se quedaba
 		// ~0,35 s atras; el zoom de los 8,4 s (que en el mod coincide con el golpe de la puerta) caia en el suelo vacio

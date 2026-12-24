@@ -76,9 +76,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Weathergirl",
-			"song": "weathergirl",
-			"week": "fp_vocaloid",
+			"name": "Cutie Mew Mew Magic",
+			"song": "cutie-mew-mew-magic",
+			"week": "fp_mew_mew",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -94,8 +94,8 @@
 			"shop": "",
 			"missions": [
 				{
-					"type": "accuracy",
-					"value": 90
+					"type": "misses",
+					"value": 35
 				}
 			]
 		},

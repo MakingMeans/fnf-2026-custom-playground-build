@@ -59,6 +59,15 @@ class VocaloidVideoStage extends BaseStage
 		hud = new VocaloidHUD(play);
 	}
 
+	/** Segundo de la primera nota del chart (en estas todas son tuyas). Del chart y no de `unspawnNotes`: al empezar a mitad ya faltan las de antes. */
+	function firstNote():Float
+	{
+		var first:Float = 1e9;
+		for (section in PlayState.SONG.notes)
+			if (section.sectionNotes != null) for (note in section.sectionNotes) first = Math.min(first, note[0] / 1000);
+		return first;
+	}
+
 	override function startSong()
 		video.start(0); // el 0 del video es el 0 de la cancion
 

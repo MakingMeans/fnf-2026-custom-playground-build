@@ -289,16 +289,20 @@ class TrickOrTroubleStage extends BikiniStage
 			case 3308: FlxTween.tween(press, {alpha: 0}, 0.7);
 			case 4544: FlxTween.tween(semaforo, {y: 900}, 1.5, {ease: FlxEase.quartIn});
 		}
+		// Cat Ears: la luz roja, medio segundo antes (cinco o seis pasos; la verde, que es cuando se pulsa, se queda)
+		var early:Int = Math.round(play.warnAhead() * 1000 / Conductor.stepCrochet);
 		for (red in RED_STEPS)
 		{
+			if (step == red - early)
+			{
+				lightOn = true;
+				manualDodge = false;
+				semaforo.animation.play('red');
+				FlxG.sound.play(Paths.sound('bikini/semaforo'));
+				if (red == RED_STEPS[0]) showDodgeHint();
+			}
 			switch (step - red)
 			{
-				case 0:
-					lightOn = true;
-					manualDodge = false;
-					semaforo.animation.play('red');
-					FlxG.sound.play(Paths.sound('bikini/semaforo'));
-					if (red == RED_STEPS[0]) showDodgeHint();
 				case 8:
 					semaforo.animation.play('yellow');
 					FlxG.sound.play(Paths.sound('bikini/semaforo'));
@@ -508,7 +512,6 @@ class TrickOrTroubleStage extends BikiniStage
 	// ------------------------------------------------------------------ notas trampa (GhostNote, HorrorNote)
 	function setupTrapNotes()
 	{
-		var blue:Bool = backend.Cards.on('blue');
 		for (note in play.unspawnNotes)
 		{
 			var damage:Null<Float> = TRAP_DAMAGE.get(note.noteType);
@@ -522,10 +525,10 @@ class TrickOrTroubleStage extends BikiniStage
 				note.updateHitbox();
 			}
 			if (note.rgbShader != null) note.rgbShader.enabled = false;
-			// el bot no las toca y dejarlas pasar no es fallo; tocarlas quita vida (con la carta azul, nada)
-			note.ignoreNote = true;
+			// el bot no las toca y dejarlas pasar no es fallo; tocarlas quita vida (con la carta roja, nada; hasta el 23/12, la azul)
+			note.ignoreNote = note.badNote = true;
 			note.missHealth = 0;
-			note.hitHealth = blue ? 0 : -damage;
+			note.hitHealth = -damage;
 		}
 	}
 

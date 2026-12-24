@@ -1,6 +1,6 @@
 # Catálogo de canciones portadas
 
-> Estado: las 159 jugables en Freeplay; 16 completamente listas, 18 arregladas que falta jugar y 125 sin revisar (`docs/CANCIONES.md`) · Última revisión: 20/12/2026
+> Estado: las 164 jugables en Freeplay; 16 completamente listas, 18 arregladas que falta jugar y 130 sin revisar (`docs/CANCIONES.md`) · Última revisión: 23/12/2026
 > Registro (estado de revisión, duración, dificultad, mecánicas, secretos y mundo; hoy ninguna en el mapa): `docs/CANCIONES.md`
 > Detalle por canción (decisiones, trampas, pruebas): `docs/SONG_PORTS.md` · Créditos: `docs/CREDITS.md`
 
@@ -27,6 +27,11 @@ clases Haxe de escenario y se compila todo. Cada una tiene su script de importac
 | Godspeed | `fp_sonic_exe` | `sanic` EXE | `GodspeedStage` (`god`, base `SonicStage`) | `sonic_exe_extras.py` |
 | Vanilla Milk | `fp_sonic_exe` | `sanic` SUNKY | `VanillaMilkStage` (`sunky`, base `SunkyStage`) | `sonic_exe_extras.py` |
 | Chocolate Milk | `fp_sonic_exe` | `sanic` SUNKY | `ChocolateMilkStage` (`sunkeh`, base `SunkyStage`) | `sonic_exe_extras.py` |
+| Too Slow | `fp_sonic_exe` | `vs-sonic-exe` STORY MODE | `TooSlowStage` (`tooslow`, base `SonicStage`) | `sonic_exe_extras.py --only=too-slow` |
+| Hellbent | `fp_sonic_exe` | `vs-sonic-exe` LORD X | `HellbentStage` (`hellbent`, base `SonicStage`) | `sonic_exe_extras.py --only=hellbent` |
+| Cutie Mew Mew Magic | `fp_mew_mew` | `mew-mew` | `MewCutieStage` (`mewCutie`, base `MewStage`) | `mew_mew.py` |
+| Mew 4 Mew | `fp_mew_mew` | `mew-mew` | `Mew4MewStage` (`mewSchool`, base `MewStage`) | `mew_mew.py` |
+| Mew 4 Mew (Meaner Mix) | `fp_mew_mew` | `mew-mew` | `MewMeanerStage` (`mewNight`, base `MewStage`) | `mew_mew.py` |
 | Golden Land | `fp_mario_madness` | `mamami` | `LandStage` | `mario_madness.py` |
 | No Party | `fp_mario_madness` | `mamami` | `PiracyStage` | `mario_madness.py` |
 | Dictator | `fp_mario_madness` | `mamami` | `SecretStage` (base `MarioStage`) | `mario_madness.py --only=dictator` |
@@ -96,7 +101,60 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 ## Mecánicas propias (resumen)
 
 - Esquivar con ESPACIO (acción `dodge`): lenguas de Last Course, láser de Chaos, bomba de Hakurei, Blaster de
-  Perseverance, salto de Prey; en Avulsion (191,7-202,4 s) cada pulsación sube la vida mientras baja sola.
+  Perseverance, salto de Prey (con la carta azul un golpe quita la mitad de los anillos: `cards.md`); en Avulsion (191,7-202,4 s) cada pulsación sube la vida mientras baja sola.
+- **W4 y W5** (23/12/2026, elegidas con el usuario; `docs/PLAN_W4_EN_ADELANTE.md`). Las piezas, en `source/states/stages/objects/`:
+  - `SpaceAttacks`: algo que vuela hacia BF y se esquiva con ESPACIO, con aviso dos pulsos antes. **Atrocity**: 15 huesos, en los turnos del rival (`AtrocityStage.BONES`, en pulsos).
+    **Paranoia**: 7 caparazones entre 1:12 y 1:33 (`ParanoiaStage.SHELLS`). Cuentan en `attackHits`; prueba, `-nododge`.
+  - `SpaceNotes`: notas de ESPACIO sueltas. **Execution Clap** (`ExecutionClapStage`): palmadas en los cuatro estribillos, en el pulso 4 de cada compás y una más cada cuatro.
+    Fallarla cuenta también como fallo y en `spaceMisses`; prueba, `-spacemiss <n>`.
+  - `ArrowEraser`: **Your Demise**, Monika borra una flecha 8 s al empezar cada turno tuyo (`DDTOStage.ERASED`); las notas siguen llegando y se pueden tocar.
+  - `GhostNotes`: **Crucify**, una de cada tres notas (nunca las largas) se hace transparente a mitad de camino. Además, pulsar sin nota quita un 2,5 % de la barra (`DDTOStage.ghostTap`).
+  - `ClosingDark`: **Paranoia**, cada fallo cierra la oscuridad y el combo la abre. `PhoneNotices`: **Rot for Clout**, notificaciones que nunca tapan las flechas. `BorderFlames`:
+    **Gospel**, llamas en los bordes, más altas con menos vida; por detrás de las notas y sin quitar nada.
+  - **Teto the 31st** (`Teto31Stage`): solo curan las largas (la cabeza, un 1 %; cada trozo, un 0,55 %), y no tocar una larga entera cuenta como fallo (`PlayState.longMissCounts`; Psych no lo cuenta).
+  - **Rot for Clout** (`RotForCloutStage`): seguidores, de 10 a más por acierto según el combo, −250 por fallo. Con 10.000 al final hay estrella (salen con unos 7 fallos o menos).
+  - **Bite**: la energía (la vida) baja un 1,5 % de la barra por segundo (`OurpleStage.BITE_POWER`), y los toques a la nariz de Freddy cuentan en `ownScore`. Ninguna carta la para.
+  - **Kyu-kurarin** y su Sekai (`KyuKurarinStage`): en los estribillos las flechas se juntan y se separan con el pulso (`ArrowMods` `spread`).
+  - **Launch Sequence**: calor de 0 a 100 (fallo +12, shit +8, bad +4, SICK −1); a 100 se pierde. Pita desde 70. El 1-Up lo deja en 50.
+  - **Fight or Flight**: acertar baja el miedo 0,3 (antes 0,1) y nunca pasa por debajo de 0. La primera vez, desde el mapa, sale su vídeo de entrada (`OverworldData.firstScene`, `scenesSeen`; ESPACIO mantenido lo salta).
+  - **Split Dance** (`SplitDanceStage`): tramos con dos flechas a cada lado (`ArrowMods` `split`) y otros en espejo (`mirror`), con aviso un compás antes; soltar una larga quita el doble.
+  - **Found You**: no se cura. Empieza con toda la vida; +25 % a los 3:36 y a los 4:40; cada fallo quita el 5 % (`NCDStage`, `noHealing`).
+  - **Somari** y **Prey**: los anillos al acabar son su misión (`ownScore`). La amarilla también salva a Somari con cero anillos.
+- **W6 y W7** (23/12/2026, elegidas con el usuario; mismas tablas del plan). Los momentos salen del chart y de la música, y el arte y los sonidos son propios (`tools/build_w6_w7_art.py`):
+  - **Bake no Hana** y su Sekai (`BakeNoHanaStage`, `objects/EyePetals`): pétalos con ojos que cruzan por encima de las notas, siempre los mismos; uno cada 2,3 s en las estrofas y cada
+    1,15 s en los estribillos. Nunca tapan tus flechas ni la puntuación. La de Sekai se cuadra con su primera nota.
+  - **Bad Apple** y su Sekai (`BadAppleStage`): en los estribillos y parte de los puentes las notas pasan a silueta (`w6/silhouette-white` y `-black`, de las flechas M1KU, con borde del color contrario).
+  - **Beathoven** (`DDTOStage.CUPCAKES`): 24 cupcakes quemados (tipo `Cupcake`), notas malas en un carril libre a más de 230 ms de las tuyas y nunca en una ráfaga. Tocar uno es un fallo que
+    quita un 15 %. Prueba, `-hit Cupcake`.
+  - **Worship** (`MFMStage`): cada nota de Sarvente quita un 0,45 % de la barra y, desde los 20,5 s, un 0,75 %, sin bajar del 10 %. **Endless US** (`MajinStage`): 0,35 % y, desde los 13,3 s,
+    0,6 %, con el mismo suelo; Endless JP sigue como en su mod.
+  - **I'm Talking to You** (`TalkingStage`): a los 0,45 s sin acertar, la vida baja un 8 % por segundo hasta la siguiente. Se para en el 5 % y, en los dos descansos largos, en el 45 %.
+  - **Rolling Girl** (`RollingGirlStage`): en los tres estribillos no se cura (`objects/NoHealZones`: aviso al empezar y al acabar, y un corazón tachado junto a la barra) y las flechas
+    ruedan (`ArrowMods` `circle`, `circleTurn` y `spin`).
+  - **Midnight** (`OurpleStage.BLACKOUTS`, `objects/Blackouts`): nueve apagones en compases con menos de siete notas por segundo; solo se ve alrededor de tus flechas (`ClosingDark.force`) hasta que
+    cae un relámpago (sin destellos, solo el trueno).
+  - **Silly Billy** (`SillyBillyStage`): desde que acaba el segundo vídeo (5:37) no se cura; vuelve la barra de vida, llena, y Billy solo baja hasta el 40 %. Al romperse el espejo (4:58) cae la
+    **llave escondida** (`world7_key`, no abre nada) en la base de la columna, que se recoge con un clic como la de Bad Day. Prueba, `-takekey`.
+  - **Last Course**: las lenguas que dan se cuentan en `attackHits`. **Mondaylovania**: con la carta morada las flechas no suben ni cambian de lado.
+- **W8 y W9** (23/12/2026, elegidas con el usuario; mismas tablas del plan). Arte y sonidos propios (`tools/build_w8_w9_art.py`):
+  - **Larping the Rooms, Static, Looping the Rooms** y **Konton Boogie** (y su Sekai) (`TrapVideoStage`, `objects/TrapNotes`): notas malas puestas a mano en tablas, siempre las mismas y en
+    un carril libre: 32 puertas falsas (`Door`), 43 flechas de estática (`NoSignal`), 33 ecos (`Echo`, tres octavos después de una nota tuya y en su mismo carril; se transparentan un poco)
+    y 37 bolas con pinchos (`Spike`). Tocar una es un fallo que quita un 15 %. Prueba, `-hit <tipo>`.
+  - **Tetoris** (`TetorisStage`): tablero de 12 filas a la izquierda. Cada fallo mete una fila gris, 20 notas seguidas borran una y con 12 se pierde. `gaugePeak` es la fila más alta y `ownScore`
+    vale 1 si acaba vacío. La carta amarilla tira su dado por fila; el bloque borra tres; el 1-Up la deja en seis.
+  - **Barnacles**, **Sorry Missclick** y **Terminated**: no se cura (`objects/NoHealZones`, con aviso y corazón tachado) mientras arde (pasos 3469 a 3820), mientras dura el sabotaje (1406 a 2038)
+    y mientras hay fuego (1:40 a 2:04 y desde 2:51).
+  - **Sorry Missclick**: la **llave escondida** (`world9_key`, no abre nada) cae al suelo de los pasillos del vídeo de la persecución (2:52 a 3:00; dos personajes la tapan un segundo).
+    Se coge con un clic, o con el stick y el botón de esquivar (`objects/PadCursor`). Prueba, `-takekey` y `-padclick`.
+  - **Powerscaling** (13 puñetazos) y **Rempalago** (11 golpes de karate, solo antes de las 6 teclas) (`objects/SpaceAttacks`): se esquivan con ESPACIO y quitan un 20 %. Van en compases con
+    pocas notas tuyas y nunca con una viñeta en pantalla (`.claude/lineas/mundos/golpes.py`).
+  - **Fantasy Girl 01** (`FantasyGirlStage.CHORUS`, `objects/SpaceNotes`): 40 palmas con ESPACIO en los estribillos, donde suena la caja.
+  - **Zavodila** (`MFMStage`): cada nota de Ruv quita un 0,25 % de la barra y, desde los 21,9 s, un 0,8 %, sin bajar del 10 %.
+  - **Fatality**: con la carta amarilla, la mitad de las ventanas no llega a abrirse; el bloque cierra tres. `gaugePeak` cuenta las que llevan más de 0,6 s abiertas, sin la avalancha del final. Con
+    mando, un cursor (`PadCursor`).
+  - **Power Hour** (`BedroomPowerStage.SLEEPY`, `objects/Drowsiness`): nueve veces entra el sueño. La pantalla y el audio se apagan en 7 a 9 s y se despierta machacando ESPACIO; dormirse del
+    todo es perder. El audio baja con un grupo de sonido propio que se suelta al acabar, morir o salir. La carta café (o su bloque) despierta sola. Con la morada, el HUD ni se ladea ni sube y baja (solo late con el pulso).
+    Prueba, `-spacemiss`.
 - Notas especiales: veneno de Bad Day (`Bad Poison`), esmeraldas de Chaos (salida secreta del mapa), Blue/Orange de
   Mondaylovania y de Ultra Field (en Ultra Field quitan el doble: `specialDamageMult` de `GorefieldStage`, revisión del
   16/12/2026), danmaku/power de Hakurei, ataques de Broken Reality.
@@ -111,8 +169,11 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   vida que queda** (`PlayState.karmaPeak`, el mayor cociente karma / vida; respuesta P5). **Fase del alma** (`objects/SoulPhase`): en los
   huecos de más de 6,5 s sin notas del jugador pasado el segundo 80 (la parte de Sans: unos 21 s hacia el 83 s y 7 s hacia el
   112 s) sale una caja de Undertale en el centro (en `camOther`, que no se apaga con el HUD) con el alma roja, que se mueve con
-  las cuatro flechas (210 px/s) entre huesos que cruzan con un hueco de 82 px (un patrón cada dos pulsos, seis formas, el último
-  segundo y medio sin ninguno). Un golpe (zona de 8x8) da 0,12 de karma, deja 0,7 s de invulnerabilidad y cuenta en
+  las cuatro flechas entre huesos que cruzan con un hueco (un patrón cada dos pulsos, seis formas, el último
+  segundo y medio sin ninguno). **Desde el 23/12/2026**: caja de 460×320 con borde 8 y alma de 24 px (como Heatwave), el juego de detrás se oscurece a la mitad
+  (`camHUD.bgColor`), la caja entra creciendo y girando y sale igual (`HeatwaveBattleBox`), y los huesos son los de Undertale
+  (`gorefield/stages/patella/soul/`, `spr_s_bonewall_tall_0` y `_wide_0` de Giaxeri/Determination-Battle-Simulator; se dibujan al doble y la caña se repite a la
+  medida). Velocidades (alma 210 px/s y huesos) y huecos (82 px) crecen lo que creció la caja: ×1,345 a lo ancho y ×1,6 a lo alto. Un golpe (zona de 12x12) da 0,12 de karma, deja 0,7 s de invulnerabilidad y cuenta en
   `attackHits` (misión `nohit`: ni un fallo ni un golpe). La carta roja los anula (`CardLife.poison`); con el bot el alma no se
   mueve y los golpes no dan nada. Se fuerza el ghost tapping mientras la caja está (como Heatwave) y se restaura al acabar,
   al pausar y al salir.
@@ -130,18 +191,23 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
     de luz que baja por la pantalla cada dos compases). Los golpes de cámara del chart (505, 1273 y los zooms secos del 1608-1712) llevan su corte y su pulso de viñeta.
     Flechas: onda y vaivén en la parte A, suspense con las filas abiertas en 496-522, espiral que gira en la B y la C, balanceo de lado en 768-896, **cambio de sitio en
     los dos duetos** (890-1026 y 1466-1540) y espiral fuerte al final.
-  - **Space Girl** (`SpaceGirlStage`, sobre `DroneFxStage`; 240 BPM, 62,5 ms): doce partes; calma larga en 768-1344 (balanceo en órbita), subida en 1344, partes fuertes
-    en 1512-1800 y 1832-2368, momento limpio en blanco y negro en **2368-2408 (todo quieto)**, calma de salida y final desde 2896. Viñeta azul y **rayas de «velocidad de
-    la luz»** que salen del centro (28 sprites; ninguna con la calidad baja). Flechas: onda y vaivén en el verso, espiral en las dos partes fuertes y en el final, cambio de
-    sitio con Uzi en el dueto del 1530-1606 y giros cada cuatro compases.
+  - **Space Girl** (`SpaceGirlStage`, sobre `DroneFxStage`; 240 BPM, 62,5 ms): calma larga en 768-1344 (balanceo en órbita), subida en 1344, partes fuertes
+    en 1512-1800 y 1832-2368, momento limpio en blanco y negro en **2368-2408 (todo quieto)**, calma de salida y final desde 2896. Viñeta azul. **Sin rayas de «velocidad de
+    la luz»** (23/12/2026; el efecto sigue en `DroneFxStage`). El blanco y negro también gris en la capa de la viñeta y las barras, y `ScreenFx` ya no borra
+    el filtro al poner los suyos. Final (2896-3136): solo una ola lenta que se apaga con la música, sin giros, saltos ni cortes. Flechas: onda y vaivén en el verso,
+    espiral en las dos partes fuertes, cambio de sitio con Uzi en el dueto del 1530-1606 y giros cada cuatro compases. 3 bloques morados (38, 102 y 135 s).
   - **Bird Brain** (`BirdBrainStage`, subclase solo de esta canción de `VocaloidVideoStage`, elegida por nombre en `PlayState`; 160 BPM, 93,75 ms): **ojos de Trick or Trouble**
     (`objects/TotEye`, compartido con `TrickOrTroubleStage`) pegados a los lados de la pantalla que se abren en 448, 640, 896, 1152, 1504 (cierran), 1680, 1960 (cierran),
     2096 y 2704 (cierran); **pájaros de SMW** (`birdbrain/birds`, 40 en total, 30 por detrás de las notas y 10 por delante) en bandadas que cruzan; y las **flechas que bailan como
-    en Sorry Missclick** (`hop`: cuatro saltos, uno por pulso) al final de cada cuatro compases del estribillo y más seguidos en las caídas (448, 1680, 2096, 2352).
+    en Sorry Missclick** (`hop`: cuatro saltos, uno por pulso) al final de cada cuatro compases del estribillo y más seguidos en las caídas (448, 1680, 2096, 2352),
+    más suaves desde el 23/12/2026 (0,6).
     **Hueco sin notas** (pasos 1880-2348, segundos 176-220; es el único hueco largo del chart: el audio dura 255,7 s y el vídeo 255,6 s, así que no hay un «último minuto»
     sin notas): bailan las receptoras (saltos, giros, ondas y aperturas, según la energía de la música) y la cámara se mueve (zoom en cada pulso, inclinación de ±2,8° del
-    vídeo y ±5,5° del HUD, con un zoom de +0,1 que tapa las esquinas). **Carta verde o bloque verde** (`play.distractionsHidden()`): sin ojos, pájaros ni baile durante las notas;
-    en el hueco las receptoras y la cámara siguen, porque no hay notas que estorben.
+    vídeo y ±5,5° del HUD, con un zoom de +0,1 que tapa las esquinas). **Carta verde o bloque verde** (`play.distractionsHidden()`): sin ojos ni pájaros. **Morada**:
+    flechas quietas (tampoco se inclina el HUD).
+  - **Bird Brain, desde el 23/12/2026** (`updateArrows`): las flechas del jugador se mueven un poco **toda la canción**; **un salto por nota del silbido**
+    (`WHISTLE`: 73 pasos entre 1967 y 2350, la flecha según lo agudo, medido en el audio); **temblor** de 157,5 a 180 s que crece (máximo 172-177); y
+    **quietas en seco en los cortes** de la música (`SILENCES`). El baile del hueco empieza en el paso 1920 (180 s, al parar el temblor) y se calla en los silbidos.
 - Butcher Vanity (`ButcherVanityStage`, subclase de `VocaloidVideoStage`, 21/12/2026): las flechas del jugador **se van al centro
   de la pantalla**: el pack ya las pone en el centro en horizontal (midscroll), así que el desplazamiento es vertical, desde su
   borde (arriba, o abajo con downscroll) hacia el centro, entre el segundo 20 y el 85 % de la canción, hasta el 62 % del camino.
@@ -149,9 +215,21 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   **Butcher's Knife** (`items.md`): cada 10 fallos la vida sube hasta la mitad.
 - Avulsion (21/12/2026): en el final de ESPACIO (paso 2108 en adelante) la cámara enfoca a BF, no el punto de Papyrus, y el
   destello rojo del 2108 entra al 45 % y dura 0,3 s (antes un fotograma entero en rojo); Papyrus sale centrado en la cara de la
-  máquina (`dtEyes`) y la cámara que le enfoca va a ese centro.
+  máquina (`dtEyes`) y la cámara que le enfoca va a ese centro. Desde el 23/12/2026 la onda de las flechas (`arrowSine`) respeta la carta y el bloque morados.
+- **Glitcher (Monika Mix)** (`DDTOStage.buildGlitcherMods`, 23/12/2026; el mod no mueve las flechas): vaivén y golpes de lado con el ritmo; en los trozos de píxel
+  (576-832 y 1088-1343), cambio de sitio con Monika y espiral ligera (0,45; el 2026 Ver. llega a 1). Con la morada, quietas.
+- **Weathergirl** (`WeathergirlStage`, 23/12/2026): lluvia en `camHUD`, por delante de las notas, y viento que empuja las flechas de lado (28 px en el verso, 85 en
+  los estribillos 51-70, 116-135 y 207-245 s; cambia de lado cada ocho compases). Verde: sin lluvia. Morada: sin viento.
+- **World is Mine** (`WorldIsMineStage`, 23/12/2026): notas con **corona** (`world-is-mine/crown`, dibujo propio): curan el triple y fallarlas quita el doble. Se eligen
+  sin azar (1/8 por nota en los estribillos 65-90, 145-183 y 207-231 s; 1/12 fuera).
+- **Machine Love** (`MachineLoveStage`, 23/12/2026): **captcha** «I'm not a robot» a la izquierda de las flechas en 37; 64,4; 108,35; 152,2 y 195 s; 4 s para ESPACIO
+  (o la tecla de esquivar) y, si no, `PlayState.forceKeyLock(1)` (los candados de la naranja) hasta pulsarlo. Café: se marca sola. `attackHits`: los pasados de
+  tiempo y los de la carta café. Bot: la marca al 1,2 s (`-nododge`: deja que bloquee y lo quita a los 3 s).
 - Llave escondida en Bad Day (`SuperBad.spawnKey`, `world1_key`).
-- No Party: dibujo con el ratón (`DSWriting`), vista vertical con bandas.
+- No Party: dibujo con el ratón (`DSWriting`), vista vertical con bandas. **Con mando** (23/12/2026, decisión del usuario): el stick izquierdo mueve el lápiz
+  (430 px/s a tope, `PAD_SPEED`, con zona muerta y curva) y se pinta manteniendo un botón de Esquivar (LB o RB; si ahí hay una nota, el primer botón de atrás libre).
+  El lápiz sale a la izquierda de la palabra, no se sale de la hoja y debajo pone qué botón es. Sale solo si lo último usado es un mando o al mover el
+  stick; al usar el ratón vuelve el cursor de siempre. Prueba sin mando: `-ds-pad`.
 - Dictator: balas Bill (pares de notas en carriles vecinos: si se escapa alguna, muerte en el acto; la carta café salva
   una vez y en modo práctica quita 1 de vida como el mod).
 - Demise: vídeo de entrada del mod (`demise_cutscene`, la primera vez; se salta manteniendo ESPACIO); sin mecánicas de
@@ -207,7 +285,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   tapa a ratos las flechas del jugador y las notas que llegan (ciclos de 12 s desde el segundo 20: entra en 0,8 s, ~3,5 s al
   máximo y se va en 1 s; nunca pasa del 86 % de opacidad, así que se adivinan las notas). Con la carta o el bloque verde no sale
   (`play.distractionsHidden()`). Shotgun Shell y Parasite no la llevan.
-- Akage Reimagined: "Hurt Player" (golpes de vida a tiempo fijo que no matan) y un tramo en que la vida no sube; barra de
+- Akage Reimagined: "Hurt Player" (golpes de vida a tiempo fijo que no matan) y un tramo en que la vida no sube (60-70 s, `noHealing`: los golpes la dejan al mínimo en dos segundos y ahí nada mata); barra de
   vida propia con iconos animados, sin flechas del rival ni ratings, 28 personajes que cambian (Mikus de un solo baile),
   estela del rival, rótulos y caras a pantalla completa, notas de Teto que pasan a las de Miku y vuelven, y game over
   del BF pera sobre blanco.
@@ -243,7 +321,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Suffering Siblings V3 (`PibbyV3Stage`, subclase de `PibbyStage`): laboratorio `lab5` con la luz que parpadea y se
   balancea, encuadres fijos y cortes rápidos de cámara, 19 recuerdos, partes a oscuras con focos, la letra ("chat"),
   destellos de color y el correo del principio.
-- Crossed Out (`CrossedOutStage`): ocho actos por pasos; balas, hadoken y huesos que se esquivan con `dodge` (ESPACIO), la carta del parry dispara a Cuphead con `attack` (Mayús), notas azules y Sin (no tocarlas), naranjas, Ink (manchan: cinco seguidas matan) y recortes de Bendy; HUD del mod por acto (barra de Sans con KR).
+- Crossed Out (`CrossedOutStage`): ocho actos por pasos; balas, hadoken y huesos que se esquivan con `dodge` (ESPACIO), la carta del parry dispara a Cuphead con `attack` (Mayús), notas azules y Sin (no tocarlas), naranjas, Ink (manchan: cinco seguidas matan) y recortes de Bendy; HUD del mod por acto (barra de Sans con KR). Café: esquiva sola; verde: sin manchas ni recortes en pantalla (las manchas cuentan igual).
 - Crossed Out Nightmare (`CrossedOutNightmareStage`, subclase de `CrossedOutStage`): láseres, Cuphead pesadilla con DeathBlast y bumerán, huesos azules y naranjas (`dodge`), el alma de Undertale (se mueve con las flechas; Gaster Blasters y huesos; en la guitarra las notas las toca el bot) y Bendy pesadilla, que salta (`dodge` para correr al otro lado mientras el icono RUN está encendido).
 - Choma (`ChomaStage`): las cuatro cajas en su propia cámara (`camChoma`), quién canta según el tipo de nota, BF con guitarra y los cambios a pesadilla; sin barra de vida, como el mod.
 - Mario Sing and Game Rythm 9 (`SomariStage`): la vida son los anillos (notas Ring Note); un fallo quita la mitad, o todos con 5
@@ -260,6 +338,22 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Paranoia (`ParanoiaStage`, base `MarioStage`): flechas pixel de Virtual Boy a ×3.5, entrada con mosaico sin cuenta
   atrás, koopas y GF que se lleva Mr. Virtual, cabeza de fondo que late, pantalla repetida y en espejo (CamDupe y Angel, solo con
   luces intermitentes) y game over con cuenta atrás de 24 s que vuelve al menú (el mod cerraba el juego).
+- Too Slow (`TooSlowStage`): flashback, vídeo de entrada, sustos, pantalla partida y Static Note (al fallarla, estática y temblor).
+- Hellbent (`HellbentStage`): tres escenas con vídeo de fondo, plataformas, flechas del rival dentro del escenario (no con la carta
+  morada ni en calidad baja) y un tramo que toca el juego.
+- Mew4Mew (`MewStage` y sus tres subclases): HUD propio, rótulo, letra y coros, sombras, sombreadores de tono y aberración, frases al
+  morir y modcharts (`MewMods`, quietos con la carta morada). Cutie: dos tramos tocando las flechas de Pink (`Mew Swap`, campos
+  cruzados y aviso «You») y el tercer carril de Maddie.
+
+## El BF y la GF por defecto (23/12/2026)
+
+Los de *Mario's Madness* V2 (decisión del usuario), en las canciones que llevaban el de siempre. Los hace `tools/ports/default_skins.py`.
+
+- **BF**: `bf`, `vs-bf`, `vs-bf-vamp`, `vs-bf-whitty` y `entity-bf` usan `characters/bf-mm`. No tiene «Hey!»: es su otro «arriba». Las poses COOL son las `-alt` de Overhead Erect y el gesto de Violent.
+- **Game over**: `bf-mm-dead` (la calavera del cuchillo). Lo pone `GameOverSubstate.DEFAULT_BF` si el chart no pide otro y el jugador es `bf` o `entity-bf`; las canciones con su propio BF siguen con el suyo.
+- **GF**: `gf-mm` y `vs-gf`, solo donde está de fondo (Casanova, Vamp, Violent y las cuatro de Touhou). No canta, así que en los tutoriales sigue la de siempre. El BF del coche (Vivacious, Gospel,
+  Worship y Zavodila) y la GF de Whitty tampoco cambian.
+- Sus hojas, en memoria: 58, 47 y 42 MB, solo con lo que se usa.
 
 ## Fuente de los mods
 

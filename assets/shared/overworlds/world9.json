@@ -44,9 +44,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Looping the Rooms",
+			"song": "looping-the-rooms",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -59,7 +59,20 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 5,
+					"text": "Hit 5 echoes or fewer"
+				},
+				{
+					"type": "bad",
+					"id": "all",
+					"value": 0,
+					"text": "Don't hit a single echo"
+				}
+			]
 		},
 		{
 			"id": "w9-2",
@@ -70,23 +83,34 @@
 			"anim": "mid_red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Sorry Missclick",
+			"song": "sorry-missclick",
+			"week": "fp_bikini_horrors",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
 			"unlocks": [
-				"w9-3",
-				"palacio"
+				"w9-3"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"palacio"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "combo",
+					"value": 150
+				},
+				{
+					"type": "key",
+					"key": "world9_key"
+				}
+			]
 		},
 		{
 			"id": "palacio",
@@ -121,9 +145,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Tetoris",
+			"song": "tetoris",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -136,7 +160,19 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "gauge",
+					"value": 6,
+					"text": "Never let the board go over 6 rows"
+				},
+				{
+					"type": "own",
+					"value": 1,
+					"text": "Finish with an empty board"
+				}
+			]
 		},
 		{
 			"id": "castillo",
@@ -147,9 +183,9 @@
 			"anim": "idle",
 			"animDone": "dead",
 			"fps": 0,
-			"name": "Cascade Keep",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Fatality",
+			"song": "fatality",
+			"week": "fp_sonic_exe",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -162,7 +198,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"note": "BLUE SCREEN",
+			"missions": [
+				{
+					"type": "gauge",
+					"value": 8,
+					"text": "Never over 8 windows at once"
+				},
+				{
+					"type": "nogear"
+				}
+			]
 		},
 		{
 			"id": "w9-4",
@@ -173,9 +220,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Zavodila",
+			"song": "zavodila",
+			"week": "fp_mfm",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -188,7 +235,16 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "steady",
+					"value": 40
+				},
+				{
+					"type": "revive"
+				}
+			]
 		},
 		{
 			"id": "w9-5",
@@ -199,9 +255,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Fantasy Girl 01",
+			"song": "fantasy-girl-01",
+			"week": "fp_project_funkin",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -214,20 +270,34 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "space",
+					"value": 3,
+					"text": "Miss 3 claps or fewer"
+				},
+				{
+					"type": "space",
+					"id": "all",
+					"value": 0,
+					"text": "Don't miss a single clap"
+				}
+			],
+			"item": "glow_stick"
 		},
 		{
 			"id": "w9-6",
 			"x": 152,
 			"y": 87,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Konton Boogie",
+			"song": "konton-boogie",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -240,7 +310,22 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"remix": "konton-boogie-sekai",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single spike"
+				},
+				{
+					"type": "combo",
+					"value": 200
+				}
+			]
 		},
 		{
 			"id": "w9-7",
@@ -251,9 +336,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Power Hour",
+			"song": "power-hour",
+			"week": "fp_copy_paste",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -266,7 +351,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "gauge",
+					"value": 50,
+					"text": "Never let it get more than half dark"
+				},
+				{
+					"type": "nogear"
+				}
+			]
 		},
 		{
 			"id": "castillo-final",
@@ -277,9 +372,9 @@
 			"anim": "l9",
 			"animDone": "dead_l9",
 			"fps": 0,
-			"name": "Glacier Castle",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Terminated",
+			"song": "terminated",
+			"week": "fp_ourple",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -293,7 +388,21 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"danmaku": "castle9",
+			"missions": [
+				{
+					"type": "danmaku"
+				},
+				{
+					"type": "misses",
+					"value": 25
+				},
+				{
+					"type": "accuracy",
+					"value": 94
+				}
+			]
 		},
 		{
 			"id": "estrella-w13",

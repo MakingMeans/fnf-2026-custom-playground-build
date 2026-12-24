@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "pink idle",
+			"fps": 8,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "pink down",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2,
+				-1
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "pink left",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1,
+				0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "pink right",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "pink up",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1,
+				-1
+			]
+		}
+	],
+	"image": "characters/mew-mew/pink",
+	"scale": 0.8,
+	"sing_duration": 6.1,
+	"healthicon": "mew-pinktes",
+	"position": [
+		-320,
+		0
+	],
+	"camera_position": [
+		-40,
+		-40
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		255,
+		156,
+		207
+	],
+	"vocals_file": ""
+}

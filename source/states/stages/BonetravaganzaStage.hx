@@ -132,6 +132,9 @@ class BonetravaganzaStage extends DustinStage
 		}
 	}
 
+	override function barsHidden():Bool
+		return play.distractionsHidden();
+
 	override function createPost()
 	{
 		super.createPost();

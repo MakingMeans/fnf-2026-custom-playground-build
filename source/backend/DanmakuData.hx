@@ -26,17 +26,89 @@ import haxe.Json;
 class DanmakuData
 {
 	/** Orden de los castillos (y de la lista de Extras). */
-	public static final LIST:Array<String> = ['castle1', 'castle2', 'castle3'];
+	public static final LIST:Array<String> = ['castle1', 'castle2', 'castle3', 'castle4', 'castle5', 'castle6', 'castle7', 'castle8', 'castle9', 'castle10', 'castle11', 'castle12',
+		'castle13', 'castle14'];
 
 	public static final CHARACTERS:Array<String> = ['reimu', 'marisa'];
-	public static final OUTFITS:Map<String, Array<String>> = ['reimu' => ['default', 'blue', 'green'], 'marisa' => ['default', 'green', 'purple']];
+	public static final OUTFITS:Map<String, Array<String>> = [
+		'reimu' => ['default', 'kourindou', 'pc98', 'blue', 'green', 'black'], 'marisa' => ['default', 'kourindou', 'pc98', 'blue', 'purple', 'green']
+	];
+	/** Se tienen desde el principio; los de color los vende Gaster (data/gaster_shop/items.json, `outfit_<jugable>_<traje>`). */
+	static final FREE_OUTFITS:Array<String> = ['default', 'kourindou', 'pc98'];
 
 	// ------------------------------------------------------------------ jugables
 	public static function fullName(who:String):String
 		return who == 'marisa' ? 'Marisa Kirisame' : 'Reimu Hakurei';
 
 	public static function ownsOutfit(who:String, outfit:String):Bool
-		return outfit == 'default' || Cards.hasItem('outfit_${who}_$outfit');
+		return FREE_OUTFITS.contains(outfit) || Cards.hasItem('outfit_${who}_$outfit');
+
+	/** El mundo donde vende Gaster ese traje (`shop` de data/gaster_shop/items.json: `gaster_w3`), o 0 si no lo vende. */
+	public static function outfitWorld(who:String, outfit:String):Int
+	{
+		var shop:Dynamic = null;
+		try
+		{
+			for (item in list(Json.parse(Paths.getTextFromFile('data/gaster_shop/items.json')), 'items'))
+				if (str(item, 'id', '') == 'outfit_${who}_$outfit') shop = item.shop;
+		}
+		catch (e:Dynamic) trace('DanmakuData.outfitWorld: $e');
+		var name:String = Std.isOfType(shop, Array) ? Std.string(shop[0]) : Std.string(shop);
+		var world:Null<Int> = name.startsWith('gaster_w') ? Std.parseInt(name.substr(8)) : null;
+		return world == null ? 0 : world;
+	}
+
+	// ------------------------------------------------------------------ retratos (23/12/2026)
+	/** Los de Touhou 13.5: su lienzo es mayor, y a 0,8 las cabezas casan con las de los demas. */
+	static final BIG_PORTRAITS:Array<String> = ['reimu', 'marisa', 'koishi', 'nitori'];
+
+	/**
+	 * La imagen de `who` con esa cara, o null si no tiene ninguna: de pie (`portraits/<id>/<cara>.png`, con su `_r` si va a la derecha; una cara que no exista usa
+	 * `neutral`) o, quien no los tiene (Rumia, Mystia y Daiyousei), la de Tales of Danmaku (`portraits/<id>_<cara>.png`). Los trajes de color de las jugables
+	 * tienen los suyos (`portraits/<id>_<traje>/`); los que no, como Kourindou y PC-98, usan los de siempre.
+	 */
+	public static function portrait(who:String, face:String, right:Bool = false, ?outfit:String):String
+	{
+		var names:Array<String> = [];
+		for (f in [face, 'neutral'])
+		{
+			if (outfit != null) names.push('${who}_$outfit/$f');
+			if (right) names.push('$who/${f}_r');
+			names.push('$who/$f');
+		}
+		names.push('${who}_$face');
+		names.push(who);
+		for (name in names)
+			if (Paths.fileExists('images/danmaku/portraits/$name.png', IMAGE)) return 'danmaku/portraits/$name';
+		return null;
+	}
+
+	/** ¿Es un retrato de pie (y no el recuadro de pixel de Tales of Danmaku)? */
+	public static function isStanding(key:String):Bool
+		return key.split('/').length > 3;
+
+	public static function portraitScale(who:String):Float
+		return BIG_PORTRAITS.contains(who) ? 0.8 : 1;
+
+	/** Los dibujos del combate son los de antes (los de GPT y Tales of Danmaku) y no los de Touhou 6 a 11: ajuste «Danmaku Sprites» (23/12/2026, el usuario quiere probar los dos). */
+	public static var originalArt(get, never):Bool;
+	static function get_originalArt():Bool
+		return ClientPrefs.data.danmakuArt == 'Original';
+
+	/** La imagen de combate `name` (`sprites`, `masterspark`, `wave`, `effects/...`) del juego de dibujos elegido. Los dos estan al doble del campo, con los mismos nombres (tools/danmaku_touhou.py). */
+	public static function art(name:String):String
+		return (originalArt ? 'danmaku/original/' : 'danmaku/') + name;
+
+	static var skins:Dynamic = null;
+
+	/** Una bala de los dibujos de GPT (data/danmaku/bullets.json, lo genera tools/danmaku_gpt.py): anim, rate, face y size. */
+	public static function skin(name:String):Dynamic
+	{
+		if (skins == null) skins = load('bullets');
+		var info:Dynamic = skins == null ? null : Reflect.field(skins, name);
+		if (info == null) trace('DanmakuData: no hay dibujo "$name" en data/danmaku/bullets.json');
+		return info;
+	}
 
 	static function savedChoice(field:String):String
 	{

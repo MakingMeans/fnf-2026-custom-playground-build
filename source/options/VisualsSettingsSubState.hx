@@ -110,6 +110,14 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 		option.decimals = 2;
 		addOption(option);
 
+		// los dos juegos de dibujos del combate (23/12/2026); con la tecla de FOCUS tambien se cambia en la pantalla de elegir
+		var option:Option = new Option('Danmaku Sprites',
+			'Which sprites the danmaku stages use for characters, enemies and bullets.',
+			'danmakuArt',
+			STRING,
+			['Touhou', 'Original']);
+		addOption(option);
+
 		var option:Option = new Option('Camera Zooms',
 			"If unchecked, the camera won't zoom in on a beat hit.",
 			'camZooms',

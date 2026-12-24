@@ -44,9 +44,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Casanova",
+			"song": "casanova",
+			"week": "fp_mfm",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -59,20 +59,26 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "sloppy",
+					"value": 15
+				}
+			]
 		},
 		{
 			"id": "w6-2",
 			"x": 44,
 			"y": 82,
 			"type": "level",
-			"image": "overworld/level_dot",
+			"image": "overworld/nodes/smw_dirt_level",
 			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Bake no Hana",
+			"song": "bake-no-hana",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -85,7 +91,16 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"remix": "bake-no-hana-sekai",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "nogear"
+				}
+			]
 		},
 		{
 			"id": "tuberia",
@@ -120,9 +135,9 @@
 			"anim": "red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Beathoven (Natsuki Mix)",
+			"song": "beathoven-(natsuki-mix)",
+			"week": "fp_ddto",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -137,20 +152,32 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single burnt cupcake"
+				},
+				{
+					"type": "misses",
+					"value": 12
+				}
+			],
+			"item": "tsundere_cupcake"
 		},
 		{
 			"id": "w6-4",
 			"x": 212,
 			"y": 76,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Bad Apple",
+			"song": "bad-apple",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -163,7 +190,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"remix": "bad-apple-sekai",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "combo",
+					"value": 350
+				}
+			]
 		},
 		{
 			"id": "w6-5",
@@ -174,9 +211,9 @@
 			"anim": "mid_red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 5",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Worship",
+			"song": "worship",
+			"week": "fp_mfm",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -191,7 +228,16 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "steady",
+					"value": 30
+				},
+				{
+					"type": "fc"
+				}
+			]
 		},
 		{
 			"id": "cueva-rio",
@@ -250,9 +296,9 @@
 			"anim": "l6",
 			"animDone": "dead_l6",
 			"fps": 0,
-			"name": "Forest Castle",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Mondaylovania",
+			"song": "mondaylovania",
+			"week": "fp_gorefield",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -266,7 +312,23 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "danmaku"
+				},
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single blue note"
+				},
+				{
+					"type": "misses",
+					"value": 18
+				}
+			],
+			"item": "cold_lasagna",
+			"danmaku": "castle6"
 		},
 		{
 			"id": "salida-norte",

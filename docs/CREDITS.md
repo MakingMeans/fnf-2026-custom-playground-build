@@ -50,7 +50,7 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 | You Are | *Friday Night Dustin'* | Chezzar, Ug32t, Skie | GojimanPlays | Sprites de Weedeet y Fizzypop; fondos de Weedeet y JFloid (`meta.json` de la canción); shaders warp (aberración cromática de Tech_, Shadertoy wsdBWM, porte de lunar), waterDistortion (Peace; Nex_isDumb y chezzar), tapenoise (Vladimir Storm) y glitching (autor no consta); Sans, Papyrus y los escenarios de Undertale (Toby Fox); vídeos de entrada y final del mod |
 | The Uprising | *Friday Night Dustin'* | Zeroh, Skie, Chezzar | GojimanPlays | Sprites de S-WAY y Meiart; fondo de NEF (`meta.json` de la canción); shaders heatwave, darkenbutlights, shadowProcess y bloom_new (autor no consta) y waterDistortion (Peace; Nex_isDumb y chezzar); Tankman, Steve, Pico y BF de *Friday Night Funkin'* (The Funkin' Crew) |
 | Heatwave | *Friday Night Dustin'* | Madhayter, Chezzar | Curious | Sprites de Merritz, Chezzar y Chuf; fondo de HLOARTS (`meta.json` de la canción); shaders coresparks (ruido simplex de Ian McEwan, Ashima Arts; Shadertoy MlKSWm), firething, roaring_flame, wi, heatlight, heatwave y fog (autor no consta), chromaticWarp (Tech_), waterDistortion (Peace; Nex_isDumb y chezzar), tapenoise (Vladimir Storm), radial (Shadertoy XsfSDs) y glitching2 (lunar); la batalla (caja, alma, bombas de Mettaton, Gaster Blasters y muros de huesos) con sprites y sonidos de Undertale (Toby Fox) y el código del Gaster Blaster de su decompilación, porte de lunar; Sans, Mettaton y Hotland de Undertale |
-| Cat Patella | *Gorefield* V2 (Codename Engine) | BitfoxOriginal (según el rótulo de la canción) | no consta | Créditos generales de Gorefield (fila de Ultra Field / Mondaylovania); Sansfield y BF en negro con los atlas de Mondaylovania; Jon de Jim Davis; shader saturation (Lunar) |
+| Cat Patella | *Gorefield* V2 (Codename Engine) | BitfoxOriginal (según el rótulo de la canción) | no consta | Créditos generales de Gorefield (fila de Ultra Field / Mondaylovania); Sansfield y BF en negro con los atlas de Mondaylovania; Jon de Jim Davis; shader saturation (Lunar). Los dos huesos del cuadro, de *Determination Battle Simulator* (Giaxeri, `github.com/Giaxeri/Determination-Battle-Simulator`, sin licencia escrita), con arte de Undertale de Toby Fox |
 | Cataclysm | *Gorefield* V2 (Codename Engine) | no consta (*deducido*: músicos del mod) | no consta | Créditos generales de Gorefield (fila de Ultra Field / Mondaylovania); Garfield, Jon y Nermal de Jim Davis; shader particles (autor no consta) |
 | World of Chaos | *ClubP Literature* / "FNF Posting Literature" (Team Quetzal) | no consta por canción (*deducido*: Cion_Kion) | no consta (*deducido*: JonaW y/o VisoX) | Shader "Adjust Color" de Rozebud |
 | Lore | *Vs Ourple Guy* | kiwiquest | gibz679 | Arte de Luwigi y Loss; código de cold_vee |
@@ -94,6 +94,11 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 | Markov | *Friday Night Funkin': Doki Doki Takeover BAD ENDING* (Team TBD; Psych Engine 0.5.1 modificado, código en GitHub con licencia Apache 2.0) | Matt$ ("Musician - STAGNANT and MARKOV" en su `CreditsState.hx`) | DiscWraith *(deducido: el único "Charting" de sus créditos)* | Yuri (armario, de cerca, loca y con sangre), la GF de Markov, BF triste y el de su game over, fondos (sala del vacío, boceto, papel, armario), ojos de Markov, viñeta, flechas, chispazos, calificaciones, estática (`StaticShader`) y música del game over, del mod. *Doki Doki Literature Club* es de Team Salvato |
 | Crossed Out, Crossed Out Nightmare, Choma | *Indie Cross: Crossed Out* (GameBanana 633697; fork del motor de Indie Cross sin código publicado: todo sale de su exe; los nombres, de su menú de créditos, dentro del exe) | Mike Geno ("Musician"; *deducido* que es la de Crossed Out); en Choma, Choma41 ("Composer for the remix") | Penkaru ("Charter"; además "Indie Cross Director") | El líder del mod (canal `@stegyt`; su nombre no está en el exe) y Moro ("Indie Cross Ex Director"); BF, Cuphead, Sans y Bendy de cada acto y sus pesadillas, las versiones Choma y las cajas, fondos, HUD, flechas, chispazos, vídeos y sonidos, del mod; los personajes, de *Indie Cross* (Moro y su equipo), que los toma de *Cuphead* (Studio MDHR), *Undertale* (Toby Fox) y *Bendy and the Ink Machine* (Joey Drew Studios) |
 | Suffering Siblings (y su V3), No Hero Remix | *Friday Night Funkin': Pibby: Apocalypse* (carpeta de mod de Psych Engine 0.7; `mod_url.txt` apunta a GameBanana) | — *(el mod no trae créditos en sus archivos: buscarlos en su página antes de unos créditos públicos)* | — *(ídem)* | BF y Finn del mod, Pibby, Jake, Finn con espada y herido, el BF con espada, la pantalla de game over; en la V3, el laboratorio de luz que se balancea, los 19 recuerdos, el correo del principio, la cara del "dont miss", los focos de las partes oscuras y el Jake de la V3; en No Hero Remix, el Finn falso, el de No Hero, el malo, el BF herido (y su game over), la escena del principio, la barra de vida animada y la fuente Gumball; el laboratorio y su luz, flechas (también las de espada y bala), chispazos, barra de iconos, cuenta atrás y sus sonidos, fuentes (Finn y Thunderman), sombreadores (`NewGlitch2`, `Glitchyb`, `vcr`, `blur`) y la música del game over, del mod. *Pibby* es de Dodge Greenley; *Adventure Time* (Finn y Jake), de Cartoon Network |
+| Cutie Mew Mew Magic | *Mew4Mew* (`mew-mew`) | NetoNero y RiruChan (rótulo de la canción) | Skiter | Sprites de Nesso, iconos de Perod_Liz y el resto del equipo de Mew4Mew (`MewCredits.hx`); Mew Mew, de *Undertale* (Toby Fox) |
+| Mew 4 Mew | *Mew4Mew* (`mew-mew`) | adnerryee (rótulo de la canción) | Skiter | Sprites de iHasa; fondos de Blochy y KayyCreation; iconos de Perod_Liz (`MewCredits.hx`); Mew Mew y Kris, de *Undertale* y *Deltarune* (Toby Fox) |
+| Mew 4 Mew (Meaner Mix) | *Mew4Mew* (`mew-mew`) | LunarzNova y adnerryee (rótulo de la canción) | Skiter | Los de Mew 4 Mew |
+| Too Slow | *Vs Sonic.EXE* (`vs-sonic-exe`) | no consta | no consta | Sonic.exe (Xeno) de la creepypasta de JC-the-Hyena (*deducido*) |
+| Hellbent | *Vs Sonic.EXE* (`vs-sonic-exe`, contenido «LORD X») | no consta | no consta | Lord X, versión de Sonic.exe de la comunidad (*deducido*) |
 
 ## Base del juego
 
@@ -166,6 +171,8 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 | Senshi_Z | Charter |
 | Ironik | Música de los menús |
 
+- **El BF por defecto** (`MM_Boyfriend_Assets_CAUSAPE`), su game over y la GF de fondo (`Promotion_GF_Assets`), desde el 23/12/2026: de este
+  mismo mod (`tools/ports/default_skins.py`). No consta quién dibujó cada hoja.
 - **Qué usamos de las canciones**: charts (convertidos), audio, personajes, escenarios, HUD,
   flechas, chispazos, game over, fuentes `mariones.ttf` y `mario2.ttf` (del repo del mod) y la lógica
   de su `PlayState.hx` reescrita en Haxe (`tools/ports/mario_madness.py`, `MarioStage`, `TurmoilSweep`,
@@ -366,7 +373,7 @@ que documenta thtk). Todas son de ZUN:
 
 Danmaku de los castillos (mismo método):
 
-- *Lunate Elf* (Touhou 6, *The Embodiment of Scarlet Devil*): castillo 1, nivel y jefa.
+- Dos pistas por castillo (nivel y jefa), de Touhou 6, 7, 8, 9, 10 y 11: cuáles son, en `docs/specs/danmaku.md`, «Música». El game over, la de la puntuación de Touhou 11.
 
 Efectos de sonido del minijuego: los de Touhou 10 (*Mountain of Faith*, `th10.dat`), sacados con
 `tools/ports/touhou_sfx.py`. Sonidos de los menús (portada, menú principal, logros y Freeplay: mover, aceptar, volver y
@@ -386,6 +393,15 @@ Reimu Hakurei, Marisa Kirisame y Daiyousei son de *Touhou Project* (ZUN / Team S
   © 2026 Nyux; copia de la licencia en `art/tales_of_danmaku/LICENSE`): los sprites y retratos de Reimu, Marisa y Daiyousei, los enemigos, las balas, los objetos, los
   patrones de la primera fase y sus oleadas, los números de cada jugable, las bombas (Fantasy Seal y Master Spark), los fondos, el marco, las gemas, el diseño de la
   pausa, el game over y el STAGE CLEAR, y sus sonidos. Rehecho en Haxe para este juego; algunos fondos, trajes y balas van recoloreados.
+- Desde el 23/12/2026, los **retratos de diálogo y el arte de carta** son de los juegos de lucha de *Touhou Project* (ZUN / Team Shanghai Alice y Twilight Frontier): Touhou 12.3 (*Hisoutensoku*) y,
+  para Reimu, Marisa, Koishi y Nitori, Touhou 13.5 (*Hopeless Masquerade*). Los de Flandre, Kaguya, Mokou, Rin y Satori, de **Soku2**, un mod de fans de 12.3: Kaoru (Flandre, Mokou y Satori) y
+  dairi (Rin y Kaguya), según sus créditos. En los de Reimu y Marisa están cambiados algunos colores de la ropa.
+- Los **fondos** de los catorce danmakus están hechos con texturas de Touhou 6 a 16 (ZUN / Team Shanghai Alice), oscurecidas y ajustadas; de qué textura sale cada uno, en `docs/PLAN_ARTE_GPT.md`, sección 4.
+- Los rótulos, mensajes, cifras y adornos del **HUD del danmaku** son de *Touhou 11 ~ Subterranean Animism* (ZUN / Team Shanghai Alice; «Bomb» y «Point», compuestos con sus letras). La letra de las frases es **Touhou Biolinum**, la del
+  parche inglés de thpatch: Linux Biolinum (Philipp H. Poll, Libertine Open Fonts Project; SIL OFL / GPL con excepción de fuentes) con retoques.
+- La tela, las tarjetas, las alas del marco y el cartel «Clear'd!» de las **pantallas de elegir nivel, jugable y traje** del danmaku son también de *Touhou 11* (ZUN / Team Shanghai Alice), con el rotulado del parche en inglés de la comunidad.
+- Los **sprites de combate y las balas** del danmaku (23/12/2026) son de *Touhou 6* a *Touhou 11* (ZUN / Team Shanghai Alice): jefas, hadas, enemigos, proyectiles y objetos. Reimu y Marisa, y el juego entero de dibujos «Original», son dibujos nuevos hechos con GPT para este juego; se elige entre los dos con «Danmaku Sprites».
+- Los sprites de combate de los personajes, sus balas, los 35 objetos y los cinco castillos en ruinas de W1X los dibujó GPT para este juego.
 - Fuente **Sburbits**: JewishDanny (2023), basada en *Courierstuck* de ducdat0507 (FontStruct); Open Font License.
 - Fuente **Press Start 2P**: CodeMan38 (The Press Start 2P Project Authors, 2012); SIL Open Font License 1.1.
 - Importado con `tools/ports/tales_of_danmaku.py` (los sprites, con `tools/build_danmaku.py`).

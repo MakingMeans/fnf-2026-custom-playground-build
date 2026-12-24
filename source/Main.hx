@@ -96,6 +96,7 @@ class Main extends Sprite
 		if (!isTestRun() && backend.OverworldData.updateNumbering(FlxG.save.data)) FlxG.save.flush();
 		// los castillos con el danmaku ya ganado reciben su estrella «Beat the danmaku» (una vez; en las pruebas, sobre la copia en memoria)
 		backend.OverworldData.migrateDanmakuStars();
+		backend.Cards.refundSlot(); // el segundo hueco de carta ya no existe
 		Highscore.load();
 
 		#if HSCRIPT_ALLOWED
@@ -347,6 +348,9 @@ class Main extends Sprite
 				return at > -1 && at + 1 < launchArgs.length ? launchArgs[at + 1] : null;
 			}
 			var level:String = after('-danmaku');
+			#if debug
+			var debugArt:String = null;
+			#end
 			var player:Array<String> = after('-dm-player') != null ? after('-dm-player').split(':') : [];
 			#if debug
 			states.DanmakuState.godMode = launchArgs.contains('-dm-god');
@@ -371,12 +375,14 @@ class Main extends Sprite
 			if (after('-dm-lives') != null) states.DanmakuState.debugLives = Std.parseInt(after('-dm-lives'));
 			if (after('-dm-die') != null) states.DanmakuState.debugDie = Std.parseFloat(after('-dm-die'));
 			states.DanmakuState.debugHelpSeen = launchArgs.contains('-dm-help-seen');
+			if (after('-dm-talk') != null) states.DanmakuState.debugTalk = Std.parseInt(after('-dm-talk')); // directo a esa linea del dialogo de la jefa
 			if (after('-dm-skip') != null) states.DanmakuState.debugSkip = Std.parseFloat(after('-dm-skip')); // salta el dialogo de la jefa a esos segundos de empezar
 			backend.DanmakuKeys.forcePad = launchArgs.contains('-dm-pad');
 			if (after('-dm-dim') != null) states.DanmakuState.debugDim = Std.parseFloat(after('-dm-dim')); // «Danmaku Background Dim» solo en esta ejecucion
+			if (after('-dm-art') != null) debugArt = after('-dm-art'); // Touhou u Original: «Danmaku Sprites» solo en esta ejecucion
 			states.ExtrasState.showAll = launchArgs.contains('-extras-all');
 			states.ExtrasState.demoRecords = launchArgs.contains('-extras-records');
-			states.ExtrasState.testAllCastles = launchArgs.contains('-extras-14'); // la lista de los 14 castillos (los 4 a 14 aun no estan en el mapa), para probar el desplazamiento
+			if (after('-extras-at') != null) states.ExtrasState.debugAt = Std.parseInt(after('-extras-at')); // empieza en ese nivel (0 es el primero)
 			#end
 			states.DanmakuState.noSave = level != null; // las pruebas directas no tocan la partida
 			#if debug
@@ -398,6 +404,7 @@ class Main extends Sprite
 				FlxG.autoPause = false;
 				#if debug
 				menuPresses();
+				if (debugArt != null) ClientPrefs.data.danmakuArt = debugArt;
 				if (backend.DanmakuKeys.forcePad && Controls.instance != null) Controls.instance.controllerMode = true; // -dm-pad: tambien la pieza de «Hold ... to skip» dice el boton
 				#end
 				if (forget) backend.DanmakuData.resetSave();

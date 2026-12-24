@@ -200,6 +200,9 @@ class Note extends FlxSprite
 	public var noAnimation:Bool = false;
 	public var noMissAnimation:Bool = false;
 	public var hitCausesMiss:Bool = false;
+	/** Una nota de las que no hay que tocar aunque no cuente como fallo (Markov, Flandre, Phantom...): la anula la carta roja y la
+		cuenta la mision 'bad'. La marca su escenario. */
+	public var badNote:Bool = false;
 	public var distance:Float = 2000; //plan on doing scroll directions soon -bb
 
 	public var hitsoundDisabled:Bool = false;

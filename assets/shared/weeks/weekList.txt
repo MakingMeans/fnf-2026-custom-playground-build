@@ -30,3 +30,4 @@ fp_project_funkin
 fp_evil_bk
 fp_copy_paste
 fp_cirno_funky
+fp_mew_mew

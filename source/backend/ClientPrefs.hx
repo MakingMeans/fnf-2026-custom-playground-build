@@ -15,6 +15,8 @@ import states.TitleState;
 	public var flashing:Bool = true;
 	/** Oscurece solo el fondo del campo del danmaku (0, 0,25 o 0,5): ayuda a ver las balas sobre fondos claros (22/12/2026, ajuste «Danmaku Background Dim»). */
 	public var danmakuDim:Float = 0;
+	/** Los dibujos del combate del danmaku: 'Touhou' (los de Touhou 6 a 11) u 'Original' (los de GPT y Tales of Danmaku). Ajuste «Danmaku Sprites»; tambien se cambia en la pantalla de elegir. */
+	public var danmakuArt:String = 'Touhou';
 	public var autoPause:Bool = true;
 	public var antialiasing:Bool = true;
 	public var noteSkin:String = 'Default';

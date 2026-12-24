@@ -3,7 +3,7 @@ package backend;
 /**
  * La partida en las pruebas y las capturas (Main.isTestRun): una copia en memoria, para que nada de lo que hagan llegue a la
  * del jugador (ni siquiera al cerrar el juego, que la reescribe solo). En debug, la copia se puede preparar al arrancar:
- * `-cards <all|carta,carta>`, `-equip <carta,carta>`, `-slots 2`, `-xp <n>`, `-items <objeto,objeto+>` (con +, en uso),
+ * `-keys <id,id>` (key items), `-cards <all|carta,carta>`, `-equip <carta,carta>`, `-slots 2` (el hueco viejo, para probar que se devuelve), `-xp <n>`, `-items <objeto,objeto+>` (con +, en uso),
  * `-stars <clave,clave>` (superado, tal cual se guarda: `world1::w1-2`, `world1::w1-2#star-remix`...), `-gave <cancion,cancion>`
  * (ya dieron su EXP), `-notes <codigo,codigo>` (notas encontradas) y `-record <cancion=puntos:precision:fallos,...>`. `-fresh` borra antes el modo historia, como una partida nueva.
  */
@@ -23,6 +23,9 @@ class TestSave
 		if (Sys.args().contains('-fresh')) ProgressSetter.wipeStory(copy);
 		var items:String = arg('-items');
 		if (items != null) copy.items = [for (id in items.split(',')) {id: id.split('+')[0], on: id.indexOf('+') > -1}];
+		// -keys heart_locket,love_letter: esos key items (la pagina KEY ITEMS del inventario)
+		var keys:String = arg('-keys');
+		if (keys != null) copy.keyItems = keys.split(',');
 		var stars:String = arg('-stars');
 		if (stars != null)
 		{
@@ -68,6 +71,9 @@ class TestSave
 			copy.danmakuDone = done.split(',');
 			Reflect.deleteField(copy, 'danmakuStarsMigrated');
 		}
+		// -power <n>: ese star power de mas (como Star Shards), para ver las tiendas y lo que pide
+		var power:String = arg('-power');
+		if (power != null) copy.starShards = Std.parseInt(power);
 		var xp:String = arg('-xp');
 		if (xp != null) copy.overworldXP = Std.parseInt(xp);
 		#end

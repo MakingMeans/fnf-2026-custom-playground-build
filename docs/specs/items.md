@@ -14,7 +14,51 @@ vez**, también iguales; las cartas van aparte (`cards.md`). Solo valen en las c
 | **Tarnished Oil** (`tarnished_oil`) | Cada nota cura un 35 % más | Todas las estrellas de Red Terror (W1). Único | 390 |
 | **Paracetamol** (`paracetamol`) | Una vez: cuando la vida baja al 20 % o menos, sube al 60 % (`itemsHealth`, antes que el Starman; solo donde la vida es la barra) | Todas las estrellas de Paracetamol (W2, castillo). Único | 516 (el doble de su EXP, 258; antes 442 con la dificultad 3) |
 | **Butcher's Knife** (`butcher_knife`; el cuchillo de pixel art 16x16 de `art/items/butcher_knife.png`, 21/12/2026) | Cada 10 fallos de la canción (los que borra la goma también cuentan), la vida se rellena hasta la mitad de la barra si estaba por debajo (`PlayState.itemsKnife`: `health = max(health, 1.0)`; suena el `extend` y el objeto salta en el HUD). Con dos puestos no se suman | Todas las estrellas de Butcher Vanity (W3, `w3-7`: ganarla y el combo completo). Único | 326 (el doble de su EXP, 163) |
-| **Safety Goggles** (`safety_goggles`; gafas de laboratorio) | Los BAD y los SHIT cuentan como GOOD: calificación, puntos y precisión (`popUpScore`). Para las misiones de precisión | Sin colocar desde el 21/12/2026 (antes, todas las estrellas de Butcher Vanity, W3): se guarda para otra ocasión; sigue en `Items` y en la tienda | 420 |
+
+**Especiales de W4 en adelante** (23/12/2026, elegidos con el usuario; `docs/PLAN_W4_EN_ADELANTE.md`, sección 6). Programados los diecinueve; **colocados, los
+diez de W4 a W9** (en negrita): los demás entran cuando se diseñe su mundo. Son únicos y se venden por el doble de la EXP de su nodo. Lo que hacen en la
+canción está en `source/objects/SpecialItems.hx`. Falta la **Return by Death Syringe** (rebobinar 15 s al morir), que va con W14.
+
+| Objeto | Qué hace | De dónde sale | Se vende por |
+|---|---|---|---|
+| **Ham Sandwich** (`ham_sandwich`) | Por debajo de media barra, cura un 3 % por segundo | W1X, Su Vecindad | 370 |
+| **Bible** (`bible`) | Las cartas puestas no cobran nada (`Cards`: ninguna de sus pegas); lo que esquiva la café sigue contando para las misiones | **W4, Crucify (Yuri Mix)** | 348 |
+| **Rosary** (`rosary`) | El rival no puede bajarte del 40 % (`rosaryStops`); los fallos sí | **W4, Gospel** | 308 |
+| **Old Ring** (`old_ring`) | Cada 50 notas, un anillo (3 como mucho); cada uno se come un fallo | **W5, MARIO SING AND GAME RYTHM 9** | 350 |
+| **Task Manager** (`task_manager`) | Los 3 primeros ataques de ESPACIO se esquivan solos (cuentan como golpe para la misión). En el final de Avulsion no hace nada: no es un ataque, es un drenaje | **W5, Split Dance** | 352 |
+| **Tsundere Cupcake** (`tsundere_cupcake`) | Los BAD y los SHIT cuentan como GOOD. Son las Safety Goggles de antes, con otro nombre y dibujo | **W6, Beathoven (Natsuki Mix)** | 218 |
+| **Cold Lasagna** (`cold_lasagna`) | La vida puede pasar del 100 %: hasta un 25 % de reserva, en naranja (`healthExtra`) | **W6, Mondaylovania** | 328 |
+| **Dark Emerald** (`dark_emerald`) | Al llegar a 100 de combo, 10 s de cura doble y sin perder vida. Una vez | **W7, Chaos** | 426 |
+| **Security Badge** (`security_badge`) | En los últimos 20 s nada quita vida | **W7, Midnight** | 442 |
+| **Stale Popcorn** (`stale_popcorn`) | Acabar con el 90 % de vida o más da un 50 % más de EXP (`Items.endHealth`) | **W8, Pop-a-Corn** | 446 |
+| **Glow Stick** (`glow_stick`) | Cuanto más combo, más cura cada nota: hasta un 50 % más con 200 | **W9, Fantasy Girl 01** | 354 |
+| **Real Like** (`real_like`) | Una vez: el primer golpe que quitaría más del 20 % de la barra no quita nada | W10, Miles de Likes | 672 |
+| **Papyrus' Spaghetti** (`papyrus_spaghetti`) | Mientras canta el rival, cura un 3 % por segundo | W11, Kinemorto | 386 |
+| **Cirno's 9** (`cirno_9`) | Las 9 primeras notas malas que toques no hacen nada | W11, Perfect Math | 188 |
+| **Moon Dial** (`moon_dial`) | Las ventanas de acierto son un 20 % más anchas | W12, Lunadial | 456 |
+| **Pet Rock** (`pet_rock`) | Nada: se queda en el HUD mirándote | W2X, Crossed Out | 1788 |
+| **Leek** (`leek`) | Las notas largas curan el doble | W2X, Ievan Polkka | 616 |
+| **Catnip** (`catnip`) | Nada: un gato da vueltas en el HUD al ritmo de la canción (`items/catnip_cat`) | WL, OEEA | 320 |
+| **Cat Ears** (`cat_ears`) | Los avisos de los ataques de ESPACIO salen medio segundo antes (`PlayState.warnAhead()`; canción a canción, en «Cat Ears», abajo) | W3X, Mew 4 Mew | 630 |
+
+**Cat Ears, canción a canción** (23/12/2026). Se adelanta **el primer aviso** de cada ataque; los que marcan el compás (el «1, 2, 3» de las sierras, el amarillo y
+el verde del semáforo) se quedan en su sitio, porque son los que dicen cuándo pulsar. El momento de esquivar no cambia nunca.
+
+| Canción | Qué sale medio segundo antes |
+|---|---|
+| Atrocity, Paranoia (`SpaceAttacks`), Let There Be Light (`RayAttacks`) | El aviso del hueso, del caparazón y del rayo |
+| Termination | La primera alarma de cada sierra (nunca pegada a la sierra de antes) |
+| Perseverance | El cartel de ESPACIO del Blaster, con el aviso suave (200,9 s en vez de 201,4) |
+| Trick or Trouble | La luz roja del semáforo |
+| Broken Reality | La barra de ataque y su sonido |
+| Crossed Out y su Nightmare | La señal de las balas, el hadoken y los huesos; la flecha del salto de Bendy |
+| Machine Love | El captcha: hay 4,5 s para marcarlo |
+| Prey | Al revés: los peligros salen al azar, así que el aviso sale cuando siempre y **el peligro llega** medio segundo después. La abeja suelta su «!» antes de bajar |
+| Last Course | Un aviso suave (`qt/alert`) medio segundo antes de los tres de la lengua |
+| Chaos | El cartel de ESPACIO del láser, con el aviso suave; pulsarlo entonces protege ese medio segundo de más |
+| Powerscaling, Rempalago | Los dos avisos de cada golpe |
+| Power Hour | Un aviso suave medio segundo antes de cada sueño |
+| Violent, Vivacious, Execution Clap, Fantasy Girl 01, Avulsion | Ahí el aviso es la propia nota (o el machaqueo): suena un aviso suave (`qt/alert`, `PlayState.earsCue()`) medio segundo antes de la primera de cada tanda (hueco de más de 1,1 s) |
 
 Los dibujos (`tools/build_items.py`, 20/12/2026): al estilo de Super Mario World (maqueta 05d), 16x16 con la paleta de SMW; las monedas, la Star Shard,
 las alas del Skip Ticket y el 1-Up salen de las hojas de SMW (`art/overworld_source/sprites/smw_objects/`).
@@ -27,7 +71,7 @@ las alas del Skip Ticket y el 1-Up salen de las hojas de SMW (`art/overworld_sou
 | **Plaster** / **Iron Plate** | Lo que quita un fallo baja un 10 % / 25 % | 300 / 600 | 50 / 100 |
 | **Lucky Penny** / **Gold Coin** | Un 10 % / 25 % más de EXP al ganar | 250 / 500 | 41 / 83 |
 | **Pocket Watch** | En los últimos 20 s de la canción suena un tic cada segundo, bajito (`danmaku/timeout` al 40 %) | 100 | 16 |
-| **Eraser** | Los 10 primeros fallos no quitan vida, puntos ni combo (sí cuentan como fallos). Vale también para pulsar sin nota; no para el daño propio de un escenario | 400 | 66 |
+| **Eraser** | Los 10 primeros fallos no quitan vida, puntos ni combo (sí cuentan como fallos). Vale también para pulsar sin nota y para las notas de ESPACIO (`PlayState.stageMiss`); no para el resto del daño propio de un escenario | 400 | 66 |
 | **Energy Drink** | Empieza la canción con la vida llena (donde la vida es propia, no hace nada) | 350 | 58 |
 | **Two-Faced Coin** | Al ganar, cara: el doble de EXP (suena el `extend`); cruz: nada de EXP (suena `overworld/wrong`) | 300 | 50 |
 | **Skip Ticket** | Se usa **en el mapa**, parado en un nivel cerrado del todo: se abre el camino de delante como si se hubiera superado, y el nivel sigue sin superar (`#skip`). No vale en castillos ni interruptores | 1500 | 250 |
@@ -44,7 +88,7 @@ dibujo es el sprite de SMW tal cual (`art/overworld_source/sprites/smw_objects/`
 | **Cape Feather** | Soltar antes una nota larga con la cabeza tocada no es fallo y el resto de la nota cura igual | 300 | 50 |
 | **Starman** | Al bajar al 15 % de vida o menos, 8 s sin perder vida; el icono de BF cambia de color y el objeto parpadea. Una vez por canción (cada uno) | 500 | 83 |
 | **P-Switch** | Tras el primer fallo de la canción, durante 10 s cada nota tocada da 3 EXP | 250 | 41 |
-| **Note Block** | Los fallos no rompen el combo (siguen contando como fallos y en la precisión) | 250 | 41 |
+| **Note Block** | Los fallos no rompen el combo, tampoco los de ESPACIO (siguen contando como fallos y en la precisión) | 250 | 41 |
 | **Yoshi Egg** | No se gasta al ganar: cuenta las canciones ganadas con él en uso y a la tercera se abre; en su hueco queda un 1-Up (sin usar) y el mapa lo dice | 300 | 50 |
 | **? Block** | Se abre en el inventario (sin ponerlo en uso, aunque haya tres): en su hueco queda un genérico al azar de los once (no la Star Shard) | 200 | 33 |
 | **Red Berry** | Cada 10 notas seguidas curan un 3 % | 120 | 20 |
@@ -64,13 +108,14 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 | Archivo | Papel |
 |---|---|
 | `source/backend/Items.hx` | La lista (`ALL`), el inventario (`bag`, `give`, `use`, `remove`), el objeto de cada nodo y los de la canción (`startSong`, `spendLife`, `songWon`) |
+| `source/objects/SpecialItems.hx` | Lo que hacen en la canción los especiales de W4 en adelante (23/12/2026) |
 | `source/backend/ItemLife.hx` | Los que curan en las canciones con vida propia contada en enteros |
-| `source/states/PlayState.hx` | `updateItems` (cereal, reloj, Starman, P-Switch y la barra del Super Mushroom), `healthGain`/`healthLoss` (aceite, tés, tirita, placa y calavera), la goma y el Note Block en `noteMissCommon`, la pluma en `noteMiss`, la bebida en `startCountdown`, `itemSavesLife` (1-Up), `itemsHealth` (Super Mushroom y Starman, desde `set_health`), `itemsNoteHit` (bayas y P-Switch) y `flowerHeal` |
+| `source/states/PlayState.hx` | `updateItems` (cereal, reloj, Starman, P-Switch y la barra del Super Mushroom), `healthGain`/`healthLoss` (aceite, tés, tirita, placa y calavera), la goma (`eraseMiss`) y el Note Block en `noteMissCommon` y en `stageMiss` (los fallos de ESPACIO que lleva un escenario; `missSpared` dice si un objeto se comió el último), la pluma en `noteMiss`, la bebida en `startCountdown`, `itemSavesLife` (1-Up), `itemsHealth` (Super Mushroom y Starman, desde `set_health`), `itemsNoteHit` (bayas y P-Switch) y `flowerHeal` |
 | `source/states/OverworldState.hx` | La EXP con las monedas (`Items.expMultiplier`) y la fija (`Items.bonusXP`), el Skip Ticket (`skipProblem`, `useSkipTicket`), el P-Balloon (`chooseBalloonTarget`, `useBalloon`) y el aviso del Yoshi Egg (`checkNodeItem`) |
-| `source/substates/InventorySubState.hx` | Inventario: páginas ITEMS y CARDS, usar y tirar |
+| `source/substates/InventorySubState.hx` | Inventario: páginas ITEMS, CARDS, KEY ITEMS y HELP; usar y tirar |
 | `source/substates/ItemGetSubState.hx` | El cuadro que sale en el mapa al conseguir uno y, con la bolsa llena, la cuadrícula para elegir cuál tirar (`Items.swapFromNode`) |
 | `source/objects/CardHud.hx` | En la canción, los que están en uso, abajo a la izquierda junto a las cartas |
-| `assets/shared/images/items/` | `items`, `stars`, `lock`, `arrow`, `chevron` y `secret_path`; los dibuja `tools/build_items.py` |
+| `assets/shared/images/items/` | `items`, `stars`, `lock`, `arrow` y `secret_path`; los dibuja `tools/build_items.py` |
 
 ## Datos
 
@@ -110,6 +155,20 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 - Donde la vida no puede subir (Akage, de 60 a 70 s), el cereal se para.
 - En un escenario nuevo con vida propia: `play.itemHealRate = 0`, un `ItemLife` con cada cuánto cura allí y `play.itemRevive` con lo que devuelve el 1-Up.
 
+## Key items (23/12/2026)
+
+Cinco, en `Items.KEY_ITEMS`. Cuatro los dan canciones y son los del secreto: `heart_locket` (The Uprising), `garfields_plush` (Cataclysm), `yin_yang_orb` (Hakurei II) y `love_letter` (World of Chaos).
+El quinto, `spell_bookmark`, lo **vende Gaster** en W3 (1200 EXP, una vez) y **no cuenta** para ese secreto: en el game over de un castillo deja volver a la jefa (`docs/specs/danmaku.md`).
+
+- No ocupan bolsa, no se ponen en uso, no se tiran ni se venden. Se guardan en `keyItems` (`Items.keys/hasKey/giveKey/keyInfo`), que cuenta como
+  partida del modo historia (`ProgressSetter.STORY_FIELDS`).
+- Los da un nodo con `keyItem: "<id>"` al tener todas sus estrellas, con el mismo cuadro de premio («KEY ITEM», sin mirar la bolsa), una sola vez.
+  El menú previo lo anuncia donde iría el objeto.
+- Se ven en el inventario, página KEY ITEMS (entre CARDS y HELP), tres por fila: el que falta sale en silueta con «???».
+- Sus dibujos, y los de los objetos nuevos, están en `art/items/<id>.png`: `tools/build_items.py` mete en el atlas todo lo que haya allí (cambiar
+  el PNG y volver a ejecutarlo basta).
+- El **? Block** solo da lo que ya se podría comprar con el star power que se tiene (`Items.blockPool()`).
+
 ## Invariantes (no romper)
 
 - **Tres en uso como mucho** y las cartas no cuentan (decisión del usuario, 19/12/2026).
@@ -118,6 +177,7 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 
 ## Cómo se prueba
 
+- `-keys love_letter,heart_locket` (con esos key items), `-power <n>` (star power), `-overworld <mundo> -shot -inventory key:0`.
 - `-items one_up,sunky_cereal+on` (la partida de la prueba empieza con ellos; `+on`, en uso), `-overworld world1 -shot -itemfull super_mushroom -items <ocho objetos>` (a los 1,5 s, el cuadro de la bolsa llena; con `-press "ow_right@3"`... se mueve), `-overworld world1 -shot -inventory 0`.
 - En una canción: `-item one_up,tarnished_oil` (como si estuvieran en uso; no toca la partida). Con `-test -lifelog`, la vida, los fallos y el combo de
   cada segundo y la EXP fija; `-missevery <n>` hace que el bot falle una de cada n notas y `-letgo`, que suelte las largas a la mitad.
@@ -126,6 +186,10 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 
 | Fecha | Cambio |
 |---|---|
+| 23/12/2026 | Colocados el Stale Popcorn (W8) y el Glow Stick (W9); Cat Ears en Powerscaling, Rempalago, Fantasy Girl 01 y Power Hour |
+| 23/12/2026 | Diecinueve objetos especiales de W4 en adelante (Tsundere Cupcake sustituye a las Safety Goggles); colocados Bible, Rosary, Old Ring y Task Manager |
+| 23/12/2026 | Los 35 dibujos de GPT al estilo de SMW sustituyen a los míos en `art/items/` |
+| 23/12/2026 | Cuatro key items y su página del inventario; dibujos de veinte objetos nuevos en `art/items/` y el atlas; el ? Block respeta el star power |
 | 21/12/2026 | Butcher's Knife, el objeto único de Butcher Vanity (`w3-7`); el dibujo se guarda en `art/items/` y `build_items.py` lo mete en el atlas |
 | 21/12/2026 | Premio con la bolsa llena: cuadrícula para elegir cuál tirar, con confirmación; `Items.freeSlots` y `swapFromNode` |
 | 21/12/2026 | Las Safety Goggles salen del nodo de Butcher Vanity (`w3-7`), que pasa a tener la misión de combo completo (`pre-song-menu.md`); el objeto sigue existiendo |

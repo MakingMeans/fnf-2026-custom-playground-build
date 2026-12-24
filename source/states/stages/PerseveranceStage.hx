@@ -630,9 +630,16 @@ class PerseveranceStage extends DustinStage
 				canDodge = true;
 			case 2236:
 				tweenVal('gray', 1, 0.3, 4, FlxEase.quadOut);
+			case 2252:
+				// Cat Ears: el cartel de ESPACIO sale, y suena, medio segundo antes (cuatro pasos: aqui va a 120 BPM)
+				if (play.warnAhead() > 0)
+				{
+					play.earsCue();
+					FlxTween.tween(space, {alpha: 1}, 0.25, {ease: FlxEase.quadOut});
+				}
 			case 2256:
 				hudFade(0, 4, FlxEase.quadOut);
-				FlxTween.tween(space, {alpha: 1}, stepTime(8), {ease: FlxEase.quadOut});
+				if (play.warnAhead() <= 0) FlxTween.tween(space, {alpha: 1}, stepTime(8), {ease: FlxEase.quadOut});
 				blaster.visible = true;
 				FlxTween.tween(blaster, {y: 920}, stepTime(10), {ease: FlxEase.sineInOut});
 				FlxTween.tween(blaster, {x: 1080}, stepTime(13), {ease: FlxEase.cubeOut});

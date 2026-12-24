@@ -294,7 +294,8 @@ class PreSongSubState extends MusicBeatSubstate
 	{
 		var stars:Array<OverworldMission> = OverworldData.stars(node);
 		var path:Bool = OverworldData.hasSecret(OverworldData.loadCached(world), node);
-		var item:String = node.item != null && Items.info(node.item) != null ? node.item : null;
+		var key:String = node.keyItem != null && Items.keyInfo(node.keyItem) != null ? node.keyItem : null;
+		var item:String = key != null ? key : (node.item != null && Items.info(node.item) != null ? node.item : null);
 		var paper:Bool = item == null && node.note != null && node.note.length > 0; // una nota con un codigo
 		var prize:Bool = path || item != null || paper;
 
@@ -308,8 +309,9 @@ class PreSongSubState extends MusicBeatSubstate
 			return;
 		}
 
-		var step:Float = stars.length < 3 ? 66 : (stars.length < 4 ? 60 : 46);
-		var y:Float = stars.length < 3 ? 412 : (stars.length < 4 ? 386 : 380);
+		// el cuadro mide 206 por dentro: con cinco (Silly Billy), mas juntas
+		var step:Float = stars.length < 3 ? 66 : (stars.length < 4 ? 60 : (stars.length < 5 ? 46 : 38));
+		var y:Float = stars.length < 3 ? 412 : (stars.length < 4 ? 386 : (stars.length < 5 ? 380 : 376));
 		if (stars.length == 1) y = 454;
 		for (star in stars)
 		{
@@ -330,13 +332,16 @@ class PreSongSubState extends MusicBeatSubstate
 		var icon:FlxSprite = path ? UndertaleUI.picture(0, 418, 'items/secret_path', 4) : UndertaleUI.item(0, 420, paper ? 'note' : item, 4);
 		icon.x = Math.round(942 - icon.width / 2);
 		page.add(icon);
-		var text:String = path ? 'Opens a\nsecret path' : paper ? 'A strange\nnote' : Items.info(item).name.split(' ').join('\n');
-		if (OverworldData.waitingItem(world, node) != null) text = 'Make room\nfor it!';
+		var text:String = path ? 'Opens a\nsecret path' : paper ? 'A strange\nnote'
+			: (key != null ? Items.keyInfo(key).name : Items.info(item).name).split(' ').join('\n');
+		if (key == null && OverworldData.waitingItem(world, node) != null) text = 'Make room\nfor it!';
 		// dos renglones, mas juntos que los de un FlxText
 		for (i => part in text.split('\n')) page.add(UndertaleUI.text(812, 496 + i * 28, 260, part, FlxColor.WHITE, CENTER));
 	}
 
 	public static function describe(star:OverworldMission):String
+	{
+		if (star.text != null && star.text.length > 0) return star.text;
 		return switch (star.type)
 		{
 			case 'normal': 'Beat the song normally';
@@ -355,8 +360,20 @@ class PreSongSubState extends MusicBeatSubstate
 			case 'karma': 'Let karma poison ${trimNumber(star.value)}% of your remaining health';
 			case 'nohit': "Don't miss a note or get hit by the soul's attacks";
 			case 'danmaku': 'Beat the danmaku';
+			case 'combo': 'Reach a ${Std.int(star.value)} combo';
+			case 'bad': star.value < 1 ? "Don't hit a single bad note" : 'Hit ${Std.int(star.value)} bad notes or fewer';
+			case 'steady': 'Never drop below ${trimNumber(star.value)}% health';
+			case 'gauge': 'Never let the gauge go over ${trimNumber(star.value)}%';
+			case 'own': 'Finish with ${trimNumber(star.value)} or more';
+			case 'secret': 'Find the secret of the song';
+			case 'with': backend.Cards.info(star.key) != null ? 'Win with the ${star.key.charAt(0).toUpperCase()}${star.key.substr(1)} Card on'
+				: 'Win with the ${Items.info(star.key) != null ? Items.info(star.key).name : '???'} in use';
+			case 'holds': star.value < 1 ? "Don't let go of any long note early" : 'Let go of ${Std.int(star.value)} long notes or fewer';
+			case 'ghost': star.value < 1 ? 'Press nothing but notes' : 'Press nothing but notes: ${Std.int(star.value)} empty presses or fewer';
+			case 'revive': 'Win after a 1-Up saves you';
 			default: '???';
 		}
+	}
 
 	/** 0.5 -> "0.5", 2.0 -> "2". */
 	static function trimNumber(value:Float):String

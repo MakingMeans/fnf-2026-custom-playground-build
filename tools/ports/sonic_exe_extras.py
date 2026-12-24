@@ -604,7 +604,7 @@ def port_fight_or_flight(mod):
     for name in ('gameOver', 'gameOverEnd'):
         copy(mod, STARVED + 'music/%s.ogg' % name, 'music/fight-or-flight/%s.ogg' % name)
     # game over: death (no se puede reintentar hasta que acaba) y loop en bucle
-    for name in ('death', 'loop'):
+    for name in ('death', 'loop', 'intro'):
         S.write(os.path.join(S.ROOT, 'assets', 'videos', FOF, name + '.mp4'), mod.read(STARVED + 'videos/%s.mp4' % name))
     S.port_audio(mod, 'STARVED', FOF, ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
     S.port_week_and_lists([('Fight or Flight', names['starved'], [140, 20, 20])], ['starved'],
@@ -950,8 +950,111 @@ def port_chocolate_milk(mod):
     print('chocolate-milk: %d notas, %d eventos' % (notes, events))
 
 
+# ---------------------------------------------------------------- Too Slow (STORY MODE) y Hellbent (LORD X)
+TS = 'too-slow'
+HB = 'hellbent'
+LORDX = 'contents/LORD X/'
+TS_CHARACTERS = {'bf': 'you-cant-run-bf', 'sonic.exe': 'too-slow-xeno', 'im god': 'too-slow-xeno-god',
+                 'bfexe-dead': 'you-cant-run-bf-dead'}
+HB_CHARACTERS = {'bf': 'hellbent-bf', 'bf-hellbent': 'hellbent-bf', 'hellbentintro': 'hellbent-intro',
+                 'hellbemnt': 'hellbent-lordx', 'hellbenttrans': 'hellbent-trans'}
+
+
+def exe_event(sub):
+    """Los "Set Property" van a la etapa como "exeProp" (nombres del motor del mod que el nuestro no tiene)."""
+    if sub[0] == 'Set Property':
+        return ['exeProp', sub[1].strip(), sub[2]]
+    return sub
+
+
+def port_too_slow(mod):
+    names = TS_CHARACTERS
+    extra = {'gameOverChar': names['bfexe-dead'], 'gameOverSound': 'fnf_loss_sfx',
+             'gameOverLoop': 'you-cant-run/gameOver', 'gameOverEnd': 'you-cant-run/gameOverEnd'}
+    notes, _ = chart(mod, STORY + 'data/too-slow/too-slow.json', TS, names, 'tooslow', 'sonic_exe/NOTE_assets', extra, exe_event)
+    events = events_file(mod, STORY + 'data/too-slow/events.json', TS, names, exe_event)
+    for name in ('cameraSettings.json', 'lyrics.json'):
+        copy(mod, STORY + 'data/too-slow/' + name, 'data/too-slow/' + name)
+    stage_json(mod, STORY + 'stages/tooslow.json', 'tooslow', stageUI='normal')
+
+    character(mod, 'assets/shared/characters/bf.json', names['bf'], 'assets/shared/images/characters/bfUnofficial',
+              'you-cant-run/bf', names['bf'], 'assets/shared/images/icons/icon-bf')
+    character(mod, STORY + 'characters/sonic.exe.json', names['sonic.exe'], STORY + 'images/characters/luis',
+              'too-slow/xeno', names['sonic.exe'], STORY + 'images/icons/sonicexe')
+    character(mod, STORY + 'characters/im god.json', names['im god'], STORY + 'images/characters/anim',
+              'too-slow/god', names['sonic.exe'])
+    character(mod, STORY + 'characters/bfexe-dead.json', names['bfexe-dead'], STORY + 'images/gameovers/tooslow/gameluisover',
+              'you-cant-run/bf-dead', names['bf'])
+
+    for name in ('fondo', 'bg3', 'montains', 'bg2', 'bg1', 'b1 front', 'ojos_tails', 'eggman', 'dialogue', 'lyricgod',
+                 'screenstatic', 'simplejump', 'hitStatic', 'flashback/static-flashback', 'flashback/idk',
+                 'flashback/plants', 'flashback/ground', 'flashback/pico_ded'):
+        image(mod, STORY + 'images/slow/' + name, 'too-slow/stage/' + name.replace(' ', '_'))
+    image(mod, STORY + 'images/characters/jumcare', 'too-slow/jumpscare')
+    image(mod, STORY + 'images/noteSkins/static nouts', 'too-slow/static_notes')
+    image(mod, STORY + 'images/hud/hud_too-slow', 'too-slow/hud')
+    blood_splashes(mod)
+    start_screen(mod, 'too-slow', TS)
+    pause_minis(mod, TS, ['too-slow'])
+    for name in ('wavyDistortion', 'blackwhite'):
+        copy(mod, STORY + 'shaders/%s.frag' % name, 'shaders/too-slow-%s.frag' % name)
+    for name in ('staticBUZZ', 'hitStatic1', 'simplejumpsound', 'jumpscareSound'):
+        copy(mod, STORY + 'sounds/%s.ogg' % name, 'sounds/too-slow/%s.ogg' % name)
+    for name in ('gameOver', 'gameOverEnd'):
+        copy(mod, STORY + 'music/%s.ogg' % name, 'music/you-cant-run/%s.ogg' % name)
+    S.write(os.path.join(S.ROOT, 'assets', 'videos', TS, 'tooslow.mp4'), mod.read(STORY + 'videos/tooslow.mp4'))
+    S.port_audio(mod, 'STORY MODE', TS, ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    S.port_week_and_lists([('Too Slow', names['sonic.exe'], [36, 1, 116])], ['tooslow'], list(names.values()), 'fp_sonic_exe')
+    print('too-slow: %d notas, %d eventos (events.json)' % (notes, events))
+
+
+def flat_symbols(data):
+    """El JSON pide "bf/left" (ruta de biblioteca de Animate); en el atlas los simbolos se llaman solo "left"."""
+    for anim in data['animations']:
+        anim['name'] = anim['name'].split('/')[-1]
+
+
+def port_hellbent(mod):
+    names = HB_CHARACTERS
+    extra = {'gameOverLoop': 'hellbent/gameOver', 'gameOverEnd': 'hellbent/gameOverEnd'}
+    src = mod.json(LORDX + 'data/hellbent/hellbent.json')
+    src = src.get('song', src) if isinstance(src.get('song'), dict) else src
+    names = dict(names, **{src['player1']: 'hellbent-bf'})
+    notes, events = chart(mod, LORDX + 'data/hellbent/hellbent.json', HB, names, 'hellbent', 'sonic_exe/NOTE_assets', extra, exe_event)
+    copy(mod, LORDX + 'data/hellbent/cameraSettings.json', 'data/hellbent/cameraSettings.json')
+    stage_json(mod, LORDX + 'stages/hellbent.json', 'hellbent', stageUI='normal')
+
+    character(mod, LORDX + 'characters/bf-hellbent.json', 'hellbent-bf', LORDX + 'images/characters/bfhellbent',
+              'hellbent/bf', 'bf', edit=flat_symbols)
+    character(mod, LORDX + 'characters/hellbentintro.json', 'hellbent-intro', LORDX + 'images/characters/hellbentintro',
+              'hellbent/intro', 'hellbent-lordx', LORDX + 'images/icons/lord-x')
+    character(mod, LORDX + 'characters/hellbemnt.json', 'hellbent-lordx',
+              LORDX + 'images/' + mod.json(LORDX + 'characters/hellbemnt.json')['image'], 'hellbent/lordx', 'hellbent-lordx')
+    character(mod, LORDX + 'characters/hellbenttrans.json', 'hellbent-trans', LORDX + 'images/characters/lordxtransition',
+              'hellbent/trans', 'hellbent-lordx')
+
+    for name in ('GUARDIAN-N', 'BG-N1', 'plataformna', 'bgnew/murofuego 3', 'bgnew/hellbentnew', 'bgnew/banderas'):
+        image(mod, LORDX + 'images/hellbent/' + name, 'hellbent/stage/' + name.split('/')[-1].replace(' ', '_'))
+    image(mod, LORDX + 'images/characters/ojos', 'hellbent/stage/ojos')
+    image(mod, LORDX + 'images/daSTAT', 'hellbent/static')
+    image(mod, LORDX + 'images/hud/hud_lord_x', 'hellbent/hud')
+    blood_splashes(mod)
+    start_screen(mod, 'hellbent', HB)
+    pause_minis(mod, HB, ['hellbent', 'hellbent-2'])
+    for name in ('brightness', 'colorAdjust'):
+        copy(mod, LORDX + 'shaders/%s.frag' % name, 'shaders/hellbent-%s.frag' % name)
+    copy(mod, LORDX + 'sounds/staticSound.ogg', 'sounds/hellbent/staticSound.ogg')
+    for name in ('gameOver', 'gameOverEnd'):
+        copy(mod, LORDX + 'music/%s.ogg' % name, 'music/hellbent/%s.ogg' % name)
+    S.write(os.path.join(S.ROOT, 'assets', 'videos', HB, 'hellbg.mp4'), mod.read(LORDX + 'images/hellbent/hellbebt-1.mp4'))
+    S.port_audio(mod, 'LORD X', HB, ['Inst.ogg', 'Voices.ogg'])
+    S.port_week_and_lists([('Hellbent', 'hellbent-lordx', [146, 113, 253])], ['hellbent'], list(set(HB_CHARACTERS.values())),
+                          'fp_sonic_exe')
+    print('hellbent: %d notas, %d eventos' % (notes, events))
+
+
 SONGS = {YCR: port_you_cant_run, FOF: port_fight_or_flight, FAT: port_fatality, TT: port_triple_trouble,
-         GOD: port_godspeed, VM: port_vanilla_milk, CM: port_chocolate_milk}
+         GOD: port_godspeed, VM: port_vanilla_milk, CM: port_chocolate_milk, TS: port_too_slow, HB: port_hellbent}
 
 
 def main():

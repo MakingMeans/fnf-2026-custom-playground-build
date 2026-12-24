@@ -323,11 +323,7 @@ class PibbyV3Stage extends PibbyStage
 				if (!on && value1.toLowerCase() != 'b') return;
 				FlxTween.cancelTweensOf(whiteBg);
 				FlxTween.tween(whiteBg, {alpha: on ? 1 : 0}, Math.max(time, 0.0001));
-				for (char in [boyfriend, dad, gf, jake]) if (char != null)
-				{
-					FlxTween.cancelTweensOf(char, ['color']);
-					FlxTween.color(char, Math.max(time, 0.0001), char.color, on ? FlxColor.BLACK : FlxColor.WHITE);
-				}
+				for (char in [boyfriend, dad, gf, jake]) tweenColor(char, on ? FlxColor.BLACK : FlxColor.WHITE, time);
 				bulb.visible = dark.visible = light.visible = !on;
 				lights.visible = on;
 		}

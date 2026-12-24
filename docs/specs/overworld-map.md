@@ -17,6 +17,7 @@ mapas por salidas, tuberías y estrellas. Al superar un nivel se revelan los cam
 | `source/backend/OverworldMusic.hx` | La música del mapa: qué suena y cómo se funde al cambiar de mundo |
 | `source/backend/OverworldRegions.hx` | Las regiones: mundos que comparten mar y se ven juntos (`data/overworld_regions.json`) |
 | `source/shaders/IrisShader.hx`, `MosaicShader.hx` | Iris (tuberías, mundos) y mosaico (entrar a un nivel) |
+| `source/objects/MapFilters.hx`, `shaders/MapFilterShader.hx` | Los filtros de W1X, W2X y W3X (23/12/2026) |
 | `assets/shared/overworlds/*.json` | Los mundos (catálogo en `worlds.md`) |
 | `assets/shared/images/overworld/` | BF (`overworld_bf`), nodos, puntitos, decorados, tilesets, marco `overworld_overlay` |
 | `assets/shared/sounds/overworld/` | `move`, `unlock`, `wrong`, `back`, `pipe`, `smw_feather_get`, `quake` (el terremoto; hecho por `tools/build_quake_sound.py`) |
@@ -38,6 +39,13 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 | `door` | Paso cerrado con `key` (ya no se usa en ningún mundo) |
 
 ## Comportamiento
+
+**Filtros de mundo** (23/12/2026, maquetas `.claude/maquetas-filtros/`)
+- W1X, atardecer (cambio de paleta color a color; los nodos amarillos y rojos, igual). W2X, niebla escarlata (rampa de color más niebla tramada
+  que se mueve, con un claro alrededor de BF, que va por encima). W3X, color frío y nieve cayendo. W8, sin filtro.
+- Van según el mundo en el que está BF: al cruzar andando entran o salen en 1,1 s (la fuerza se conserva entre un mapa y otro); al llegar de
+  otra forma ya están puestos. Solo cubren la ventana del mapa, no el marco ni la cabecera. Con los shaders apagados no hay filtro, como el mosaico.
+  Con `-fullmap` se quitan. El mosaico de entrar a un nivel se aplica encima.
 
 **Movimiento y cámara**
 - Teclas propias del mapa (Opciones → Controles → OVERWORLD, 14/12/2026): andar, confirmar, cancelar, explorar e inventario (`ow_*`).
@@ -173,6 +181,10 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 `-overworld <mundo> [-from <mundo> | -warp-from <mundo>] [-shot [-shotat s] [-walk dir] [-warp] [-reveal <nodo>] [-fullmap [-region] [-from-row <fila>]] [-explore]]`,
 `-inventory [n]`, `-tutorial [hoja]`, `-check-worlds`, `run-world.bat`, `tests/test-world1.bat`. Capturas solo con copias `zz_` si hace falta progreso.
 Ver `docs/guides/testing.md`.
+
+`-shot` y `-snap` dibujan por software: con un filtro de mundo (W1X, W2X, W3X) la ventana del mapa sale negra, y con imágenes subidas a la gráfica
+pueden salir iconos con basura o cerrarse el juego. Para esas pantallas, capturar la ventana con PrintWindow. `-press` cuenta el tiempo dentro del juego
+(unos 5 s detrás del reloj desde que se abre).
 
 ## Historial
 

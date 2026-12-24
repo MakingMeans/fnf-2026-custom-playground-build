@@ -183,8 +183,8 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Miku",
-			"song": "miku",
+			"name": "Weathergirl",
+			"song": "weathergirl",
 			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
@@ -198,7 +198,14 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"note": "TEAL TWINTAILS",
+			"missions": [
+				{
+					"type": "accuracy",
+					"value": 90
+				}
+			]
 		},
 		{
 			"id": "w1-5",
@@ -272,9 +279,9 @@
 			"anim": "r1",
 			"animDone": "dead_r1",
 			"fps": 0,
-			"name": "Let There Be Light",
-			"song": "let-there-be-light",
-			"week": "fp_hit_single",
+			"name": "No Party",
+			"song": "no-party",
+			"week": "fp_mario_madness",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -296,15 +303,15 @@
 				},
 				{
 					"type": "dodge",
-					"value": 5
+					"id": "words",
+					"value": 0,
+					"text": "Trace every word at 80 or more"
 				},
 				{
-					"type": "dodge",
-					"id": "0",
-					"value": 0
+					"type": "misses",
+					"value": 15
 				}
-			],
-			"note": "PIPIPI CRIES"
+			]
 		},
 		{
 			"id": "w1-7",

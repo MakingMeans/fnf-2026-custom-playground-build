@@ -726,6 +726,18 @@ class PibbyStage extends BaseStage
 		FlxTween.tween(obj, {alpha: alpha}, Math.max(time, 0.0001));
 	}
 
+	/** Cambia el color de un personaje sin tocar su opacidad. FlxTween.color tambien pone la opacidad a 1: si el personaje se cambia por
+	 * otro en ese mismo momento, el retirado volvia a verse detras del nuevo (No Hero Remix, segundo 19: dos Finn y dos BF; 23/12/2026). */
+	function tweenColor(obj:FlxSprite, color:FlxColor, time:Float)
+	{
+		if (obj == null) return;
+		if (colorTweens == null) colorTweens = [];
+		if (colorTweens.exists(obj)) colorTweens.get(obj).cancel();
+		var from:FlxColor = obj.color;
+		colorTweens.set(obj, FlxTween.num(0, 1, Math.max(time, 0.0001), null, function(v:Float) obj.color = FlxColor.interpolate(from, color, v)));
+	}
+	var colorTweens:Map<FlxSprite, FlxTween>;
+
 	/** events.lua: sus eventos "Ansfoxy". */
 	function ansfoxy(value:String)
 	{

@@ -13,6 +13,7 @@ class CardHud extends FlxSpriteGroup
 	static inline final GAP:Float = 10;
 	static inline final FIRST_SHOW:Float = 4;
 	static inline final USE_SHOW:Float = 2.4;
+	static inline final TIP_SHOW:Float = 6;
 
 	/** Cuanto mas arriba van, si la cancion tiene algo en esa esquina (los corazones de SteamUnlocked). */
 	public var lift:Float = 0;
@@ -26,6 +27,10 @@ class CardHud extends FlxSpriteGroup
 	/** El que parpadea mientras dura su efecto (Starman, P-Switch) y lo que le queda. */
 	var flicker:FlxSprite = null;
 	var flickerTime:Float = 0;
+	/** El aviso de un efecto propio de la cancion y la carta a la que acompana (ver `tell`). */
+	var tip:FlxText = null;
+	var tipBack:FlxSprite = null; // fondo oscuro: en Prey, sobre el escenario, el texto solo no se leia
+	var tipCard:FlxSprite = null;
 
 	public function new()
 	{
@@ -95,6 +100,25 @@ class CardHud extends FlxSpriteGroup
 		if (spent) card.color = 0xFF666670;
 	}
 
+	/** Aviso al empezar de una carta que en esta cancion hace algo propio (la azul en Prey, 23/12/2026): los iconos salen TIP_SHOW s
+		con el texto a la derecha, y se va con ellos. Lo llama el escenario en createPost o, si hay intro, cuando sale su HUD. Sin la
+		carta, nada. */
+	public function tell(id:String, text:String)
+	{
+		var card:FlxSprite = cards.get(id);
+		if (card == null || tip != null) return;
+		var right:Float = 0;
+		for (spr in members) right = Math.max(right, spr.x + spr.width);
+		tip = new FlxText(right + GAP * 2, 0, 0, text, 22);
+		tip.setFormat(Paths.font('vcr.ttf'), 22, FlxColor.interpolate(Cards.info(id).color, FlxColor.WHITE, 0.45), LEFT);
+		tipBack = new FlxSprite(right + GAP).makeGraphic(Std.int(tip.width + GAP * 2), Std.int(tip.height + GAP), 0xD0101018);
+		tipCard = card;
+		add(tipBack);
+		add(tip);
+		time = Math.max(time, TIP_SHOW);
+		place();
+	}
+
 	function jump(spr:FlxSprite)
 	{
 		time = Math.max(time, USE_SHOW);
@@ -124,9 +148,21 @@ class CardHud extends FlxSpriteGroup
 		visible = slide > 0;
 		for (card in members)
 		{
+			if (card == tip || card == tipBack) continue;
 			var y:Float = FlxG.height - (card.height + GAP * 2 + lift) * FlxEase.quadOut(slide);
 			if (card == used && useTime < 0.6) y -= Math.abs(Math.sin(useTime / 0.3 * Math.PI)) * 26;
 			card.y = Math.round(y);
 		}
+		if (tip == null) return;
+		tip.y = Math.round(tipCard.y + (tipCard.height - tip.height) / 2);
+		tipBack.y = tip.y - GAP / 2;
+		if (time > 0 || slide > 0) return;
+		for (spr in [tipBack, tip]) // solo al empezar: luego la carta vuelve sola
+		{
+			remove(spr, true);
+			spr.destroy();
+		}
+		tip = null;
+		tipBack = null;
 	}
 }

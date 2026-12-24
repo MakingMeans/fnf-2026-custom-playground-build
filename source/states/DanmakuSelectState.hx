@@ -1,64 +1,83 @@
 package states;
 
 import backend.DanmakuData;
-import backend.DanmakuKeys;
 import flixel.FlxCamera;
 import flixel.addons.display.FlxBackdrop;
 import flixel.addons.transition.FlxTransitionableState;
-import flixel.text.FlxText.FlxTextAlign;
-import flixel.text.FlxText.FlxTextBorderStyle;
+import flixel.group.FlxSpriteGroup;
 import flixel.util.FlxAxes;
 import objects.UndertaleUI;
+import objects.danmaku.DmMenu;
 import objects.danmaku.DmPlayer;
 import objects.danmaku.DmSprite.DmTarget;
 
 /**
- * Elegir con quien se juega un danmaku (19/12/2026, decision del usuario): Reimu o Marisa, a izquierda y derecha, y su traje, arriba y
- * abajo. Cada ficha lleva sus datos y una ventana donde dispara de verdad (DmPlayer). Los trajes que no son el de siempre los vende
- * Gaster: sin comprar se ven en gris con un candado y no se puede empezar. Se acuerda de la ultima eleccion.
- * Sale al entrar en un castillo con danmaku pendiente (BACK vuelve a su menu previo) y desde Extras. Desde Extras se llega, y se vuelve,
- * sin fundido: el marco de alli se abre hasta salirse de la pantalla y las fichas entran por los lados (`open`). Suena como el menu principal.
+ * Elegir con quien se juega un danmaku. Desde el 23/12/2026, en dos pasos y al estilo de Touhou 11 (maqueta 02A, elegida por el usuario):
+ *  1. «Player Select»: Reimu o Marisa, a izquierda y derecha, con su retrato grande y sus datos.
+ *  2. «Outfit Select»: su traje, arriba y abajo. El retrato cambia de color con el, y en una ventana dispara de verdad (DmPlayer). Los que vende Gaster y
+ *     no se tienen salen en gris con un candado y dicen en que mundo se compran: no se puede empezar con ellos.
+ * Se acuerda de la ultima eleccion. BACK vuelve un paso atras. Sale al entrar en un castillo con danmaku pendiente (desde el primer paso, BACK vuelve a su
+ * menu previo) y desde EXTRAS, de donde se llega, y a donde se vuelve, sin fundido y sobre la misma tela. Suena como el menu principal.
  */
 class DanmakuSelectState extends MusicBeatState
 {
-	public static inline final CARD_W:Int = 576;
-	public static inline final CARD_H:Int = 500;
-	public static inline final CARD_Y:Int = 128;
-	static inline final GOLD:FlxColor = 0xFFFFD700;
-
 	public static final OUTFIT_NAMES:Map<String, String> = [
-		'reimu_default' => 'RED DRESS', 'reimu_blue' => 'BLUE DRESS', 'reimu_green' => 'GREEN DRESS',
-		'marisa_default' => 'BLACK DRESS', 'marisa_green' => 'GREEN DRESS', 'marisa_purple' => 'PURPLE DRESS'
+		'reimu_default' => 'RED DRESS', 'reimu_blue' => 'BLUE DRESS', 'reimu_green' => 'GREEN DRESS', 'reimu_black' => 'BLACK DRESS',
+		'marisa_default' => 'BLACK DRESS', 'marisa_blue' => 'BLUE DRESS', 'marisa_purple' => 'PURPLE DRESS', 'marisa_green' => 'GREEN DRESS',
+		'reimu_kourindou' => 'KOURINDOU OUTFIT', 'reimu_pc98' => 'PC-98 OUTFIT', 'marisa_kourindou' => 'KOURINDOU OUTFIT', 'marisa_pc98' => 'PC-98 OUTFIT'
 	];
+	static final SHOTS:Map<String, String> = ['reimu' => 'Homing Amulets', 'marisa' => 'Straight Lasers'];
+	static final BOMBS:Map<String, String> = ['reimu' => 'Fantasy Seal', 'marisa' => 'Master Spark'];
+	static final SPEEDS:Map<String, Int> = ['reimu' => 3, 'marisa' => 4]; // de 5
+	/** El retrato: su alto y donde empieza en cada paso. */
+	static inline final FIGURE_H:Float = 746;
+	static final FIGURE_X:Map<String, Array<Float>> = ['reimu' => [-10, -200], 'marisa' => [-20, -110]];
+	static inline final ROW_Y:Float = 172;
+	static inline final ROW_STEP:Float = 56;
+	static inline final SLIDE:Float = 0.35;
+	static inline final TURN:Float = 0.16; // media vuelta: se va un paso y entra el otro
 
 	#if debug
-	/** Main -dm-select <jugable>:<traje>: la pantalla ya con esa eleccion, para capturarla. */
+	/** Main -dm-select <jugable>[:<traje>]: la pantalla ya con esa eleccion (con traje, en el segundo paso), para capturarla. */
 	public static var debugPick:String = null;
 	#end
+	/** `<jugable>:<traje>`: al cambiar de dibujos (tecla de FOCUS) la pantalla se rehace en el mismo sitio. */
+	static var keep:String = null;
+	/** Viniendo de EXTRAS: entra deslizandose, sin fundido. */
+	public static var fromList:Bool = false;
 
 	public var levelId(default, null):String;
 	var fromMap:Bool;
 	var data:Dynamic;
-	var cards:Array<DmCard> = [];
-	var pick:Int = 0;
-	var goldFrame:FlxSprite;
-	var fightTexts:Array<FlxText> = [];
+	var who:String;
+	var outfit:String;
+	/** 0: la jugable; 1: su traje. */
+	var step:Int = 0;
 	var leaving:Bool = false;
 
-	/** Viniendo de Extras: por donde iba el fondo. */
-	public static var slideFrom:Null<Float> = null;
-	static inline final OPEN_TIME:Float = 0.55;
-	/** El hueco del marco de Extras (640x704): su centro y cuanto hay que agrandarlo para que se salga por los cuatro lados. */
-	static inline final HOLE_X:Float = 336;
-	static inline final HOLE_Y:Float = 360;
-	static inline final HOLE_SCALE:Float = 3;
-	var bg:FlxBackdrop;
-	var frame:FlxSprite;
-	var frameScale:Float = 1;
-	var topParts:Array<FlxSprite> = [];
-	var bottomParts:Array<FlxSprite> = [];
-	/** Cuanto les falta a los rotulos y a las fichas para estar en su sitio (1: fuera de la pantalla). */
-	var awayNow:Float = 0;
+	var camFigure:FlxCamera;
+	var camSide:FlxCamera;
+	var camTop:FlxCamera;
+	var figure:DmFigure;
+	var figureIn:Float = 1;
+	var figureAt:Float = 0;
+	/** Cuanto esta fuera lo de la derecha (0: en su sitio). */
+	var away:Float = 0;
+	var titles:Array<FlxSprite> = [];
+
+	// el primer paso
+	var playerPart:FlxSpriteGroup = new FlxSpriteGroup();
+	var plates:Map<String, FlxSpriteGroup> = [];
+	var tags:Map<String, Array<FlxSprite>> = [];
+	// el segundo
+	var outfitPart:FlxSpriteGroup = new FlxSpriteGroup();
+	var lists:Map<String, OutfitList> = [];
+	var stats:Map<String, FlxSpriteGroup> = [];
+	var soldPart:FlxSpriteGroup = new FlxSpriteGroup();
+	var soldText:FlxText;
+	var viewText:FlxText;
+	var legends:Array<DmLegend> = [];
+	var views:Map<String, ShotView> = [];
 
 	public function new(levelId:String, fromMap:Bool = false)
 	{
@@ -69,210 +88,303 @@ class DanmakuSelectState extends MusicBeatState
 
 	override function create()
 	{
-		var from:Null<Float> = slideFrom;
-		slideFrom = null;
-		if (from != null) FlxTransitionableState.skipNextTransOut = true;
+		var slideIn:Bool = fromList;
+		fromList = false;
+		if (slideIn) FlxTransitionableState.skipNextTransOut = true;
 		persistentUpdate = true;
 		if (Main.fpsVar != null) Main.fpsVar.visible = false;
 		data = DanmakuData.load(levelId);
 		MainMenuState.ensureMenuMusic(true);
 		super.create();
 
-		bg = new FlxBackdrop(Paths.image('danmaku/fields/$levelId'), FlxAxes.XY);
-		bg.antialiasing = false;
-		bg.scale.set(2, 2);
-		bg.updateHitbox();
-		bg.color = 0xFF999999;
-		bg.velocity.y = 16;
-		bg.x = 16; // donde lo tiene Extras
-		add(bg);
-		if (!fromMap)
-		{
-			frame = new FlxSprite().loadGraphic(Paths.image('danmaku/frames/$levelId'));
-			frame.antialiasing = false;
-			frameScale = FlxG.width / frame.frameWidth;
-			frame.visible = false;
-			add(frame);
-		}
-		var mark:Int = members.length;
-		text(0, 22, 1280, 'CHOOSE YOUR CHARACTER', 48, 0xFF58A8FF, CENTER).setBorderStyle(OUTLINE, FlxColor.WHITE, 2);
-		text(0, 78, 1280, DanmakuData.str(data, 'castle', '') + ' - ' + DanmakuData.str(data, 'place', ''), 32, 0xFFB4B4D2, CENTER);
+		var color:FlxColor = FlxColor.fromString(DanmakuData.str(data, 'color', '#808080'));
+		var cloth:DmCloth = new DmCloth();
+		cloth.tint(color, !slideIn);
+		add(cloth);
+		camFigure = layer();
+		camSide = layer();
+		camTop = layer();
 
-		topParts = cast members.slice(mark);
-
-		goldFrame = new FlxSprite(0, CARD_Y - 5).makeGraphic(CARD_W + 10, CARD_H + 10, GOLD);
-		add(goldFrame);
-		for (i => who in DanmakuData.CHARACTERS) cards.push(new DmCard(this, who, 40 + i * 624, i));
-
-		mark = members.length;
-		legend(72, '<>', 'Character');
-		legend(382, '^v', 'Outfit');
-		// las teclas (o botones) que de verdad aceptan y vuelven, con el dispositivo que se use (`DanmakuKeys`)
-		fightTexts = legend(650, DanmakuKeys.accept(), 'Fight');
-		backTexts = legend(946, DanmakuKeys.back(), 'Back');
-		legendPad = DanmakuKeys.pad();
-		bottomParts = cast members.slice(mark);
-
-		pick = DanmakuData.CHARACTERS.indexOf(DanmakuData.lastCharacter());
+		who = DanmakuData.lastCharacter();
+		outfit = DanmakuData.lastOutfit(who);
 		#if debug
 		if (debugPick != null)
 		{
 			var parts:Array<String> = debugPick.split(':');
-			pick = Std.int(Math.max(0, DanmakuData.CHARACTERS.indexOf(parts[0])));
-			if (parts.length > 1) cards[pick].wear(parts[1]);
+			if (DanmakuData.CHARACTERS.contains(parts[0])) who = parts[0];
+			outfit = DanmakuData.lastOutfit(who);
+			if (parts.length > 1 && DanmakuData.OUTFITS.get(who).contains(parts[1]))
+			{
+				outfit = parts[1];
+				step = 1;
+			}
 			debugPick = null;
 		}
 		#end
-		refresh();
-		if (from == null) return;
-		bg.y = from;
-		leaving = true;
-		slide(0);
-		FlxTween.num(0, 1, OPEN_TIME, {onComplete: function(_:FlxTween) leaving = false}, slide);
-	}
 
-	/** Entre la pantalla de Extras (0: solo el fondo y su marco) y esta (1): el marco se abre y las fichas entran por los lados. */
-	function slide(t:Float)
-	{
-		var zoom:Float = 1 + (HOLE_SCALE - 1) * FlxEase.quadIn(Math.min(1, t / 0.8));
-		frame.visible = zoom < HOLE_SCALE;
-		frame.scale.set(frameScale * zoom, frameScale * zoom);
-		frame.updateHitbox();
-		frame.setPosition(HOLE_X * (1 - zoom), HOLE_Y * (1 - zoom));
-		var light:Float = 1 - 0.4 * t;
-		bg.color = FlxColor.fromRGBFloat(light, light, light);
-		bg.velocity.y = 40 - 24 * t;
-
-		var away:Float = 1 - FlxEase.quadOut(Math.max(0, (t - 0.2) / 0.8));
-		for (o in topParts) o.y += (awayNow - away) * 130;
-		for (o in bottomParts) o.y -= (awayNow - away) * 90;
-		awayNow = away;
-		for (i => card in cards) card.slide((i * 2 - 1) * away * 660);
-		goldFrame.x = cards[pick].x + cards[pick].shift - 5;
-	}
-
-	public function text(x:Float, y:Float, w:Float, str:String, size:Int, color:FlxColor, ?align:FlxTextAlign, ?font:String):FlxText
-	{
-		var t:FlxText = new FlxText(x, y, w, str, size);
-		t.setFormat(Paths.font(font == null ? 'sburbits.ttf' : font), size, color, align == null ? FlxTextAlign.LEFT : align,
-			FlxTextBorderStyle.OUTLINE, 0xFF000000);
-		t.borderSize = size > 16 ? 2 : 1;
-		t.antialiasing = false;
-		add(t);
-		return t;
-	}
-
-	var backTexts:Array<FlxText>;
-	var legendPad:Bool = false;
-
-	/** Si cambia el dispositivo (teclado o mando), las dos leyendas de abajo dicen las teclas o botones del nuevo. */
-	function refreshKeys()
-	{
-		legendPad = DanmakuKeys.pad();
-		setKey(fightTexts, DanmakuKeys.accept());
-		setKey(backTexts, DanmakuKeys.back());
-	}
-
-	function setKey(texts:Array<FlxText>, key:String)
-	{
-		texts[0].text = key;
-		texts[1].x = texts[0].x + texts[0].width + 10;
-	}
-
-	/** Abajo: la tecla (o las flechas, dibujadas) y lo que hace. */
-	function legend(x:Float, key:String, what:String):Array<FlxText>
-	{
-		var list:Array<FlxText> = [];
-		var after:Float = x;
-		switch (key)
+		if (keep != null)
 		{
-			case '<>':
-				for (i in 0...2)
-				{
-					var a:FlxSprite = arrow(x + i * 18, 668, 2);
-					a.angle = i == 0 ? -90 : 90;
-				}
-				after += 46;
-			case '^v':
-				arrow(x, 666, 2);
-				arrow(x + 32, 668, 2).flipY = true;
-				after += 62;
-			default:
-				var t:FlxText = text(x, 662, 0, key, 16, GOLD, null, 'PressStart2P-Regular.ttf');
-				t.borderSize = 2;
-				list.push(t);
-				after += t.width + 10;
+			var kept:Array<String> = keep.split(':');
+			who = kept[0];
+			outfit = kept[1];
+			step = 1;
+			keep = null;
 		}
-		list.push(text(after, 652, 0, what, 32, FlxColor.WHITE));
-		return list;
+
+		figure = new DmFigure();
+		figure.setPosition(0, -10);
+		onCamera(figure, camFigure);
+		buildPlayers(color);
+		buildOutfits();
+		for (name in ['title_player', 'title_outfit'])
+		{
+			var t:FlxSprite = DmMenu.image(name, 0, 0);
+			titles.push(t);
+			onCamera(t, camTop);
+		}
+		var back:Array<String> = ['no', 'Back'];
+		legends = [new DmLegend(640, 708, 1200, true, [['lr', 'Heroine'], ['ok', 'Choose'], back]), new DmLegend(640, 706, 1200, true, fitKeys('Fight'))];
+		for (l in legends) onCamera(l, camTop);
+
+		figureAt = FIGURE_X.get(who)[step];
+		refresh();
+		figureIn = 1;
+		if (!slideIn) return;
+		leaving = true;
+		slide(1);
+		FlxTween.num(1, 0, SLIDE, {ease: FlxEase.quadOut, onComplete: function(_:FlxTween) leaving = false}, slide);
 	}
 
-	public function arrow(x:Float, y:Float, scale:Float):FlxSprite
+	function layer():FlxCamera
 	{
-		var a:FlxSprite = UndertaleUI.picture(x, y, 'items/chevron', scale);
-		a.color = GOLD;
-		add(a);
-		return a;
+		var cam:FlxCamera = new FlxCamera();
+		cam.bgColor = FlxColor.TRANSPARENT;
+		FlxG.cameras.add(cam, false);
+		return cam;
 	}
+
+	function onCamera(spr:FlxSprite, cam:FlxCamera)
+	{
+		spr.cameras = [cam];
+		add(spr);
+	}
+
+	function buildPlayers(color:FlxColor)
+	{
+		playerPart.add(DmMenu.image('shade_player', 622, 102, 2));
+		for (i => id in DanmakuData.CHARACTERS)
+		{
+			var plate:FlxSpriteGroup = new FlxSpriteGroup();
+			plate.add(DmMenu.image('plate_$id', 696, 182));
+			addStats(plate, id, 736, 480, 30, 42, 96);
+			plates.set(id, plate);
+			playerPart.add(plate);
+			var pair:Array<FlxSprite> = [for (on in ['on', 'off']) DmMenu.image('tag_${id}_$on', 0, 612)];
+			for (tag in pair)
+			{
+				tag.x = i == 0 ? 920 - tag.width : 930; // a los lados del centro de la ficha
+				playerPart.add(tag);
+			}
+			tags.set(id, pair);
+		}
+		var soft:FlxColor = FlxColor.interpolate(color, FlxColor.WHITE, 0.5);
+		playerPart.add(DmMenu.text(1250, 34, DanmakuData.str(data, 'castle', ''), 26, soft, RIGHT));
+		playerPart.add(DmMenu.text(1250, 68, DanmakuData.str(data, 'place', ''), 32, FlxColor.WHITE, RIGHT));
+		onCamera(playerPart, camSide);
+	}
+
+	/** Velocidad, disparo y bomba. */
+	function addStats(group:FlxSpriteGroup, id:String, x:Float, y:Float, size:Int, step:Float, lab:Float)
+	{
+		for (i => row in [['Speed', null], ['Shot', SHOTS.get(id)], ['Bomb', BOMBS.get(id)]])
+		{
+			group.add(DmMenu.text(x, y + i * step, row[0], size, DmMenu.LABEL));
+			if (row[1] != null) group.add(DmMenu.text(x + lab, y + i * step, row[1], size));
+			else DmMenu.stars(group, x + lab + 12, y - size * 0.33, SPEEDS.get(id));
+		}
+	}
+
+	function buildOutfits()
+	{
+		outfitPart.add(DmMenu.image('shade_outfit', 590, 64, 2));
+		// el marco de la ventana de los disparos (lo de dentro va con su camara, encima)
+		var edge:FlxSprite = new FlxSprite(ShotView.X - 2, ShotView.Y - 2).makeGraphic(ShotView.W * 2 + 4, ShotView.H * 2 + 4, 0xFFDCDCEB);
+		outfitPart.add(edge);
+		viewText = DmMenu.text(ShotView.X + ShotView.W, 460, 'Shot preview', 22, DmMenu.LABEL, CENTER);
+		outfitPart.add(viewText);
+		for (id in DanmakuData.CHARACTERS)
+		{
+			var list:OutfitList = new OutfitList(id, ROW_Y, ROW_STEP);
+			lists.set(id, list);
+			outfitPart.add(list);
+			var s:FlxSpriteGroup = new FlxSpriteGroup();
+			addStats(s, id, 690, 536, 28, 40, 90);
+			stats.set(id, s);
+			outfitPart.add(s);
+		}
+		soldText = DmMenu.text(690, 544, ' ', 32, DmMenu.GOLD);
+		soldPart.add(soldText);
+		soldPart.add(DmMenu.text(690, 582, 'Buy it in the shop to wear it', 26, DmMenu.LABEL));
+		outfitPart.add(soldPart);
+		onCamera(outfitPart, camSide);
+		for (id in DanmakuData.CHARACTERS) views.set(id, new ShotView(this, id, levelId));
+	}
+
+	function fitKeys(verb:String):Array<Array<String>>
+		return [['ud', 'Outfit'], ['ok', verb], ['focus', 'Sprites: ' + ClientPrefs.data.danmakuArt], ['no', 'Back']];
+
+	inline function owned():Bool
+		return DanmakuData.ownsOutfit(who, outfit);
 
 	function refresh()
 	{
-		for (i => card in cards) card.select(i == pick);
-		goldFrame.x = cards[pick].x - 5;
-		var open:Bool = cards[pick].owned();
-		for (i => t in fightTexts) t.color = !open ? 0xFF5A5A72 : (i == 0 ? GOLD : FlxColor.WHITE);
+		var open:Bool = owned();
+		playerPart.visible = step == 0;
+		outfitPart.visible = step == 1;
+		for (i in 0...2) titles[i].visible = legends[i].visible = i == step;
+		for (id in DanmakuData.CHARACTERS)
+		{
+			var mine:Bool = id == who;
+			plates.get(id).visible = step == 0 && mine;
+			tags.get(id)[0].visible = step == 0 && mine;
+			tags.get(id)[1].visible = step == 0 && !mine;
+			lists.get(id).visible = step == 1 && mine;
+			if (step == 1 && mine) lists.get(id).select(outfit);
+			stats.get(id).visible = step == 1 && mine && open;
+			views.get(id).show(step == 1 && mine, open);
+		}
+		soldPart.visible = step == 1 && !open;
+		if (step == 1)
+		{
+			viewText.text = open ? 'Shot preview' : 'Not yours yet';
+			DmMenu.put(viewText, ShotView.X + ShotView.W, 460, CENTER);
+			views.get(who).player.wear(outfit);
+			if (!open)
+			{
+				var world:Int = DanmakuData.outfitWorld(who, outfit);
+				soldText.text = 'Sold by Gaster' + (world > 0 ? ' in World $world' : '');
+			}
+			var verb:String = open ? 'Fight' : 'Locked';
+			if (legends[1].items[1][1] != verb) legends[1].items = fitKeys(verb);
+		}
+
+		// en el primer paso, con el ultimo traje que llevo
+		var shownFit:String = step == 0 ? DanmakuData.lastOutfit(who) : outfit;
+		var face:String = step == 0 ? 'confident' : (open ? 'happy' : 'neutral');
+		if (figure.show(DanmakuData.portrait(who, face, false, shownFit), FIGURE_H)) figureIn = 0;
+		figure.locked(step == 1 && !open);
+	}
+
+	/** 0: todo en su sitio; 1: la jugable fuera por la izquierda y lo demas por la derecha. */
+	function slide(t:Float)
+	{
+		away = t;
+		camFigure.x = -760 * t;
+		camSide.x = 700 * t;
+		camTop.y = -150 * t;
+		camTop.alpha = 1 - t;
+		for (v in views) v.shift(camSide.x);
+	}
+
+	/** De un paso al otro: lo de la derecha sale y entra lo del otro; el retrato se corre a su sitio. */
+	function turn(to:Int)
+	{
+		leaving = true;
+		var move:Float->Void = function(t:Float)
+		{
+			camSide.x = 700 * t;
+			for (v in views) v.shift(camSide.x);
+		};
+		FlxTween.num(0, 1, TURN, {ease: FlxEase.quadIn, onComplete: function(_:FlxTween)
+		{
+			step = to;
+			refresh();
+			FlxTween.num(1, 0, TURN, {ease: FlxEase.quadOut, onComplete: function(_:FlxTween) leaving = false}, move);
+		}}, move);
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
-		for (card in cards) card.update(elapsed);
+		figureIn = Math.min(1, figureIn + elapsed / 0.16);
+		figureAt += (FIGURE_X.get(who)[step] - figureAt) * Math.min(1, elapsed * 14);
+		figure.x = figureAt;
+		figure.alpha = Math.max(0.35 + 0.65 * figureIn, 0.01);
+		views.get(who).update(elapsed);
 		if (leaving) return;
-		if (DanmakuKeys.pad() != legendPad) refreshKeys();
 
-		if (controls.UI_LEFT_P || controls.UI_RIGHT_P)
+		if (step == 0 && (controls.UI_LEFT_P || controls.UI_RIGHT_P))
 		{
-			pick = FlxMath.wrap(pick + (controls.UI_LEFT_P ? -1 : 1), 0, cards.length - 1);
+			var list:Array<String> = DanmakuData.CHARACTERS;
+			who = list[FlxMath.wrap(list.indexOf(who) + (controls.UI_LEFT_P ? -1 : 1), 0, list.length - 1)];
+			outfit = DanmakuData.lastOutfit(who);
+			figureAt = FIGURE_X.get(who)[0] + (controls.UI_LEFT_P ? -60 : 60);
 			FlxG.sound.play(Paths.sound(ExtrasState.SFX_MOVE));
 			refresh();
 		}
-		else if (controls.UI_UP_P || controls.UI_DOWN_P)
+		else if (step == 1 && (controls.UI_UP_P || controls.UI_DOWN_P))
 		{
-			cards[pick].next(controls.UI_UP_P ? -1 : 1);
+			var list:Array<String> = DanmakuData.OUTFITS.get(who);
+			outfit = list[FlxMath.wrap(list.indexOf(outfit) + (controls.UI_UP_P ? -1 : 1), 0, list.length - 1)];
 			FlxG.sound.play(Paths.sound(ExtrasState.SFX_MOVE));
 			refresh();
+		}
+		else if (step == 1 && controls.justPressed('dm_focus'))
+		{
+			// los dibujos del combate: los de Touhou o los de antes (el mismo ajuste que «Danmaku Sprites»)
+			ClientPrefs.data.danmakuArt = DanmakuData.originalArt ? 'Touhou' : 'Original';
+			ClientPrefs.saveSettings();
+			FlxG.sound.play(Paths.sound(ExtrasState.SFX_OK));
+			leaving = true;
+			keep = '$who:$outfit';
+			FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
+			MusicBeatState.switchState(new DanmakuSelectState(levelId, fromMap));
+			return;
 		}
 
 		if (controls.BACK)
 		{
-			leaving = true;
 			FlxG.sound.play(Paths.sound(ExtrasState.SFX_BACK));
+			if (step == 1)
+			{
+				turn(0);
+				return;
+			}
+			leaving = true;
 			if (fromMap)
 			{
 				OverworldState.reopenMenu = OverworldState.curNodeId;
 				OverworldState.backFromShop();
 			}
-			else FlxTween.num(1, 0, OPEN_TIME, {onComplete: function(_:FlxTween)
+			else FlxTween.num(0, 1, SLIDE, {ease: FlxEase.quadIn, onComplete: function(_:FlxTween)
 			{
-				ExtrasState.slideFrom = bg.y;
+				ExtrasState.fromSelect = true;
 				FlxTransitionableState.skipNextTransIn = true;
 				MusicBeatState.switchState(new ExtrasState(levelId));
 			}}, slide);
 		}
 		else if (controls.ACCEPT)
 		{
-			var card:DmCard = cards[pick];
-			if (!card.owned())
+			if (step == 0)
+			{
+				FlxG.sound.play(Paths.sound(ExtrasState.SFX_OK));
+				turn(1);
+				return;
+			}
+			if (!owned())
 			{
 				FlxG.sound.play(Paths.sound(ExtrasState.SFX_LOCKED));
 				return;
 			}
 			leaving = true;
 			FlxG.sound.play(Paths.sound(ExtrasState.SFX_OK));
-			if (!DanmakuState.noSave) DanmakuData.saveChoice(card.who, card.outfit);
+			if (!DanmakuState.noSave) DanmakuData.saveChoice(who, outfit);
 			if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(0.5, 0);
-			FlxG.camera.fade(FlxColor.BLACK, 0.5, false, function() MusicBeatState.switchState(new DanmakuState(levelId, fromMap, card.who, card.outfit)));
-			for (c in cards) c.hide();
+			// el fundido va en la ultima camara, que tapa a las demas
+			FlxG.cameras.list[FlxG.cameras.list.length - 1].fade(FlxColor.BLACK, 0.5, false,
+				function() MusicBeatState.switchState(new DanmakuState(levelId, fromMap, who, outfit)));
+			for (cam in FlxG.cameras.list) if (cam != FlxG.camera) FlxTween.tween(cam, {alpha: 0}, 0.4);
+			FlxG.camera.fade(FlxColor.BLACK, 0.5);
 		}
 	}
 
@@ -283,203 +395,131 @@ class DanmakuSelectState extends MusicBeatState
 	}
 }
 
-/** Una ficha: retrato y datos arriba; abajo, el traje y como dispara. */
-private class DmCard
+/** Los trajes de una jugable, uno por fila: su dibujo de la partida y su nombre; el elegido, sobre una banda roja; los que no se tienen, apagados y con candado. */
+private class OutfitList extends FlxSpriteGroup
 {
-	static final TITLES:Map<String, String> = ['reimu' => 'Shrine Maiden of Paradise', 'marisa' => 'Ordinary Magician'];
-	static final SHOTS:Map<String, String> = ['reimu' => 'Homing Amulets', 'marisa' => 'Straight Lasers'];
-	static final BOMBS:Map<String, String> = ['reimu' => 'Fantasy Seal', 'marisa' => 'Master Spark'];
-	static final FACES:Map<String, String> = ['reimu' => 'neutral', 'marisa' => 'tuff'];
-	static final SPEEDS:Map<String, Int> = ['reimu' => 3, 'marisa' => 4]; // de 5
+	var who:String;
+	var band:FlxSprite;
+	var rowY:Float;
+	var stepY:Float;
+	var ons:Array<FlxSprite> = [];
+	var offs:Array<FlxSprite> = [];
 
-	public var who(default, null):String;
-	public var outfit(default, null):String;
-	public var x(default, null):Int;
-
-	var state:DanmakuSelectState;
-	var face:FlxSprite;
-	var dress:FlxSprite;
-	var lock:FlxSprite;
-	var nameText:FlxText;
-	var countText:FlxText;
-	var arrows:Array<FlxSprite> = [];
-	var shade:FlxSprite;
-	var cam:FlxCamera;
-	var player:DmPlayer;
-	var enemy:DmTarget;
-	var gray:shaders.ColorSwap = new shaders.ColorSwap();
-	var time:Float = 0;
-	/** Lo de la ficha que esta en la pantalla (lo de dentro de la ventana de los disparos va con su camara). */
-	var parts:Array<FlxSprite> = [];
-	public var shift(default, null):Float = 0;
-
-	/** La ventana de los disparos: 160x84 del campo, a x2. Cada ficha mira a su trozo del mismo campo. */
-	static inline final VIEW_W:Int = 160;
-	static inline final VIEW_H:Int = 84;
-	static inline final VIEW_PLAYER_Y:Float = 300; // el fondo acaba en 328
-
-	public function new(state:DanmakuSelectState, who:String, x:Int, index:Int)
+	public function new(who:String, rowY:Float, stepY:Float)
 	{
-		this.state = state;
+		super();
 		this.who = who;
-		this.x = x;
-		outfit = DanmakuData.lastOutfit(who);
-		var mark:Int = state.members.length;
-		var y:Int = DanmakuSelectState.CARD_Y;
-		var w:Int = DanmakuSelectState.CARD_W;
-		var h:Int = DanmakuSelectState.CARD_H;
-		var color:FlxColor = DmPlayer.STYLES.get(who).color;
-		rect(0, 0, w, h, FlxColor.WHITE);
-		rect(3, 3, w - 6, h - 6, 0xFF060A08);
-
-		rect(20, 20, 204, 204, 0xFFAAAAAA);
-		rect(23, 23, 198, 198, 0xFF0E0E14);
-		face = new FlxSprite(x + 23, y + 23);
-		state.add(face);
-		state.text(x + 244, y + 18, 330, DanmakuData.fullName(who), 32, color);
-		state.text(x + 244, y + 54, 330, TITLES.get(who), 16, 0xFFB4B4D2);
-		for (i => row in [['Speed', null], ['Shot', SHOTS.get(who)], ['Bomb', BOMBS.get(who)]])
+		this.rowY = rowY;
+		this.stepY = stepY;
+		band = DmMenu.image('row', 644, rowY - 58, 2);
+		add(band);
+		for (i => fit in DanmakuData.OUTFITS.get(who))
 		{
-			var ry:Int = 92 + i * 44;
-			state.text(x + 244, y + ry, 90, row[0], 32, 0xFF8C8CAA);
-			if (row[1] != null) state.text(x + 332, y + ry, 242, row[1], 32, FlxColor.WHITE);
-			else
-				for (q in 0...5)
-				{
-					// la velocidad en estrellas (las gemas de ToD), encendidas o apagadas
-					var star:FlxSprite = new FlxSprite(x + 336 + q * 32, y + ry + 4).loadGraphic(Paths.image('danmaku/gems/bomb'));
-					star.antialiasing = false;
-					star.scale.set(2, 2);
-					star.updateHitbox();
-					if (q >= SPEEDS.get(who)) star.color = 0xFF2C3430;
-					state.add(star);
-				}
+			var y:Float = rowY + i * stepY;
+			var open:Bool = DanmakuData.ownsOutfit(who, fit);
+			var dress:FlxSprite = new FlxSprite();
+			dress.frames = Paths.getSparrowAtlas(DanmakuData.art('sprites'));
+			dress.animation.addByPrefix('idle', '${who}_${fit}_', 10, true);
+			dress.animation.play('idle');
+			dress.antialiasing = !DanmakuData.originalArt;
+			var k:Float = DanmakuData.originalArt ? 0.5 : 0.75; // los de antes, a su pixel exacto
+			dress.scale.set(k, k);
+			dress.updateHitbox();
+			dress.setPosition(696 - dress.width / 2, y - 10 - dress.height / 2);
+			add(dress);
+			for (on in [true, false])
+			{
+				var name:FlxSprite = DmMenu.image('outfit_${who}_${fit}_' + (on ? 'on' : 'off'), 720, y - 48);
+				add(name);
+				(on ? ons : offs).push(name);
+				if (!open && !on) name.color = 0xFF9890A4;
+			}
+			if (open) continue;
+			var swap:shaders.ColorSwap = new shaders.ColorSwap();
+			swap.saturation = -1;
+			swap.brightness = -0.6;
+			dress.shader = swap.shader;
+			var lock:FlxSprite = UndertaleUI.picture(964, y - 30, 'items/lock', 2);
+			add(lock);
 		}
-		rect(20, 242, w - 40, 2, 0xFF3C4842);
+	}
 
-		// el traje, a x5
-		dress = new FlxSprite();
-		dress.frames = Paths.getSparrowAtlas('danmaku/sprites');
-		dress.antialiasing = false;
-		dress.shader = gray.shader;
-		state.add(dress);
-		lock = UndertaleUI.picture(x + 108, y + 350, 'items/lock', 4);
-		lock.color = 0xFFA8A8B4;
-		state.add(lock);
-		arrows = [state.arrow(x + 110, y + 260, 3), state.arrow(x + 110, y + 464, 3)];
-		arrows[1].flipY = true;
-		nameText = state.text(x + 234, y + 434, 320, '', 32, FlxColor.WHITE, CENTER);
-		countText = state.text(x + 234, y + 470, 320, '', 16, FlxColor.WHITE, CENTER);
+	public function select(outfit:String)
+	{
+		var at:Int = DanmakuData.OUTFITS.get(who).indexOf(outfit);
+		for (i in 0...ons.length)
+		{
+			ons[i].visible = i == at;
+			offs[i].visible = i != at;
+		}
+		band.y = y + rowY - 58 + at * stepY;
+	}
+}
 
-		// la ventana de los disparos
-		rect(231, 259, 326, 174, 0xFF6E7872);
-		cam = new FlxCamera(x + 234, y + 262, VIEW_W, VIEW_H, 2);
+/** La ventana donde la jugable dispara de verdad: un trozo de 110x146 del campo, a x2, con su propia camara. */
+private class ShotView
+{
+	public static inline final X:Int = 1022;
+	public static inline final Y:Int = 142;
+	public static inline final W:Int = 110;
+	public static inline final H:Int = 146;
+	static inline final PLAYER_Y:Float = 270;
+
+	public var player(default, null):DmPlayer;
+	var cam:FlxCamera;
+	var enemy:DmTarget;
+	var time:Float = 0;
+	var on:Bool = false;
+
+	public function new(state:DanmakuSelectState, who:String, levelId:String)
+	{
+		cam = new FlxCamera(X, Y, W, H, 2);
 		cam.bgColor = FlxColor.BLACK;
 		cam.pixelPerfectRender = true;
 		FlxG.cameras.add(cam, false);
-		var field:FlxSprite = new FlxSprite().loadGraphic(Paths.image('danmaku/fields/' + state.levelId));
+		var put:FlxSprite->Void = function(spr:FlxSprite)
+		{
+			spr.cameras = [cam];
+			state.add(spr);
+		};
+		var field:FlxBackdrop = new FlxBackdrop(Paths.image('danmaku/fields/$levelId'), FlxAxes.XY);
 		field.antialiasing = false;
-		onCamera(field);
-		player = new DmPlayer(Paths.getSparrowAtlas('danmaku/sprites'), who, outfit);
-		player.silent = true;
+		field.velocity.y = 20; // como en el minijuego
+		put(field);
+		player = new DmPlayer(Paths.getSparrowAtlas(DanmakuData.art('sprites')), who, 'default');
 		player.power = DmPlayer.MAX_POWER;
-		player.x = VIEW_W * (index + 0.5);
-		player.y = VIEW_PLAYER_Y;
-		cam.scroll.set(VIEW_W * index, VIEW_PLAYER_Y + 23 - VIEW_H);
+		player.x = W / 2;
+		player.y = PLAYER_Y;
+		cam.scroll.set(0, PLAYER_Y + 28 - H);
 		player.shots.cameras = [cam];
 		state.add(player.shots);
-		enemy = new DmTarget(Paths.getSparrowAtlas('danmaku/sprites'));
+		enemy = new DmTarget(Paths.getSparrowAtlas(DanmakuData.art('sprites')));
 		enemy.animation.addByPrefix('fly', 'fairy_blue_', 8, true);
 		enemy.animation.play('fly');
 		enemy.updateHitbox();
-		onCamera(enemy);
-		for (orb in player.options) onCamera(orb);
-		onCamera(player.body);
-
-		shade = rect(0, 0, w, h, FlxColor.BLACK);
-		shade.alpha = 0.62;
-		wear(outfit);
-		for (obj in state.members.slice(mark))
-		{
-			var spr:FlxSprite = Std.downcast(obj, FlxSprite);
-			if (spr != null && !spr.cameras.contains(cam)) parts.push(spr);
-		}
+		put(enemy);
+		for (orb in player.options) put(orb);
+		put(player.body);
+		cam.visible = false;
 	}
 
-	/** La ficha entera a `to` pixeles de su sitio. */
-	public function slide(to:Float)
+	public function show(on:Bool, open:Bool)
 	{
-		for (spr in parts) spr.x += to - shift;
-		cam.x += to - shift;
-		shift = to;
+		this.on = on;
+		cam.visible = on;
+		cam.color = open ? FlxColor.WHITE : 0xFF606060;
 	}
 
-	function onCamera(spr:FlxSprite)
-	{
-		spr.cameras = [cam];
-		state.add(spr);
-	}
-
-	function rect(rx:Float, ry:Float, w:Int, h:Int, color:FlxColor):FlxSprite
-	{
-		var spr:FlxSprite = new FlxSprite(x + rx, DanmakuSelectState.CARD_Y + ry).makeGraphic(w, h, color);
-		state.add(spr);
-		return spr;
-	}
-
-	public function owned():Bool
-		return DanmakuData.ownsOutfit(who, outfit);
-
-	public function next(by:Int)
-	{
-		var list:Array<String> = DanmakuData.OUTFITS.get(who);
-		wear(list[FlxMath.wrap(list.indexOf(outfit) + by, 0, list.length - 1)]);
-	}
-
-	public function wear(outfit:String)
-	{
-		var list:Array<String> = DanmakuData.OUTFITS.get(who);
-		if (!list.contains(outfit)) outfit = list[0];
-		this.outfit = outfit;
-		var open:Bool = owned();
-		var y:Int = DanmakuSelectState.CARD_Y;
-		face.loadGraphic(Paths.image('danmaku/portraits/${who}_${outfit}_' + FACES.get(who)));
-		face.antialiasing = false;
-		face.setGraphicSize(198, 198);
-		face.updateHitbox();
-		dress.animation.destroyAnimations();
-		dress.animation.addByPrefix('idle', '${who}_${outfit}_', Math.round(1 / DmPlayer.STYLES.get(who).frameTime), true);
-		dress.animation.play('idle');
-		dress.scale.set(5, 5);
-		dress.updateHitbox();
-		dress.setPosition(x + 44, y + 290);
-		gray.saturation = open ? 0 : -1;
-		gray.brightness = open ? 0 : -0.45;
-		lock.visible = !open;
-		nameText.text = DanmakuSelectState.OUTFIT_NAMES.get('${who}_$outfit');
-		nameText.color = open ? FlxColor.WHITE : 0xFF8A8A8A;
-		countText.text = open ? (list.indexOf(outfit) + 1) + ' / ' + list.length : 'Sold by Gaster';
-		countText.color = open ? 0xFF8C8CAA : 0xFFFFD700;
-		player.wear(outfit);
-	}
-
-	public function select(on:Bool)
-	{
-		shade.visible = !on;
-		cam.alpha = on ? 1 : 0.38;
-		for (a in arrows) a.visible = on;
-	}
-
-	/** Al empezar la partida la pantalla se funde a negro, y esta camara va por encima del fundido. */
-	public function hide()
-		FlxTween.tween(cam, {alpha: 0}, 0.4);
+	public function shift(x:Float)
+		cam.x = X + x;
 
 	public function update(elapsed:Float)
 	{
+		if (!on) return;
 		time += elapsed;
 		// el blanco se pasea: asi se ve que los amuletos lo persiguen y que los laseres hay que apuntarlos
-		enemy.cx = player.x + Math.sin(time * 0.9) * 56;
-		enemy.cy = player.y - 40;
+		enemy.cx = player.x + Math.sin(time * 0.9) * 38;
+		enemy.cy = player.y - 92;
 		enemy.place();
 		enemy.blink(elapsed);
 		player.place(elapsed);

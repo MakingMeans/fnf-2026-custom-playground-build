@@ -24,7 +24,7 @@ No escribe nada en la partida. Lee el mundo (`OverworldData.loadCached`), lo sup
 
 - Tres cuadros: arriba el mundo (número, nombre, estrellas conseguidas / todas, STAR POWER, CLEARED y SECRETS, y `< W0` / `W2 >` con los mundos
   vecinos ya visitados); en medio, los niveles (12 filas, se desplaza); abajo, lo que pide cada estrella del elegido, su premio y el récord del remix.
-- Columnas: nombre con su icono, estrellas (llenas o vacías), mejor puntuación, precisión, menos fallos y premio.
+- Columnas: nombre con su icono, estrellas (llenas o vacías), mejor puntuación, precisión, menos fallos y premio. Con cinco estrellas (Silly Billy, 23/12/2026) van más juntas, y abajo los huecos entre misiones se encogen para que quepan.
 - **Iconos** (corrección del usuario, 20/12/2026): los de la barra de vida del rival, los que usaba el Freeplay antes de las portadas
   (`HealthIcon`). Sin icono propio (las de Vocaloid, `face` o ninguno): el de Miku de Project Funkin' (`pf-miku`). Los interruptores, su dibujo del mapa.
 - **Interruptores** (corrección del usuario): una estrella, la de pulsarlo («Press the switch»), y PRESSED o `---`.
@@ -42,6 +42,7 @@ No escribe nada en la partida. Lee el mundo (`OverworldData.loadCached`), lo sup
   secretas del mundo al que lleva (`SECRETS`). **Solo consulta** (respuesta del usuario: ENTER no hace nada). La cabecera dice `WARPS abiertas/todas` en lugar de CLEARED y
   no enseña el contador de estrellas del mundo (no tiene). Con el P-Balloon, W0 sigue vacía: no se vuela a una tubería. El color de cada mundo lo elegí yo: el de su tema
   (verde, W1 y W6; dorada, W2, W8 y W13; hielo, W3, W9 y W11; oscura, W4, W7 y W10; morada, W5, W12 y W14).
+  Todas se dibujan a la misma escala, ×1,5 (23/12/2026; antes las verdes iban a ×1,875).
 - Arriba y abajo cambian de nivel; izquierda y derecha, de mundo (entre los visitados, en el orden W0, W1... W14, los X y Lost World; en los extremos
   suena «no se puede»). Volver, confirmar o la misma tecla cierran. Recuerda el último mundo y fila.
 

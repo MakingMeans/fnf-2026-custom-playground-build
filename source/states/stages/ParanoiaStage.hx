@@ -6,7 +6,9 @@ import openfl.filters.ShaderFilter;
 import shaders.AngelShader;
 import shaders.CamDupeShader;
 import shaders.MosaicShader;
+import states.stages.objects.ClosingDark;
 import states.stages.objects.LazyCharacters;
+import states.stages.objects.SpaceAttacks;
 import substates.GameOverCustom;
 import substates.GameOverSubstate;
 
@@ -26,6 +28,8 @@ import substates.GameOverSubstate;
  *  - Mr. Virtual cambia de personaje sin precargar (LazyCharacters): el diálogo es un atlas de 8000 px.
  *  - Botplay: el logo de Luigi de Virtual Boy parpadeando en vez del texto.
  *  - Game over: ParanoiaGameOver (abajo).
+ *  - De la casa (W4, 23/12/2026): cada fallo cierra la pantalla y el combo la abre (ClosingDark), y los koopas tiran caparazones que se
+ *    saltan con ESPACIO mientras estan en escena (SpaceAttacks), en los huecos en que el jugador no tiene notas.
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 @:access(states.PlayState)
@@ -41,6 +45,13 @@ class ParanoiaStage extends MarioStage
 	/** Pulsos que pasan el latido a cada 2 (CHANGE_ON) o lo devuelven a cada 4 (CHANGE_OFF). */
 	static final CHANGE_ON:Array<Int> = [16, 336, 372];
 	static final CHANGE_OFF:Array<Int> = [324, 340, 500];
+
+	/** Los pulsos en que llega cada caparazon (a 145 BPM, de 1:13 a 1:32). */
+	static final SHELLS:Array<Int> = [179, 183, 187, 190, 214, 218, 222];
+	static inline final BEAT:Float = 60000 / 145;
+	var shells:SpaceAttacks;
+	var shellSide:Int;
+	var dark:ClosingDark;
 
 	var mosaic:MosaicShader;
 	var dupe:CamDupeShader;
@@ -200,6 +211,19 @@ class ParanoiaStage extends MarioStage
 		super.createPost(); // HUD (styleHud), cámara en su sitio
 
 		lazyChars = LazyCharacters.create(play);
+		dark = new ClosingDark(play);
+		shellSide = 0;
+		shells = new SpaceAttacks(play, 'paranoia/shell', [for (beat in SHELLS) beat * BEAT], BEAT * 2);
+		shells.spin = 540;
+		shells.damage = 0.5;
+		// los koopas van con otro scroll: se pasa su sitio al de BF
+		shells.from = function()
+		{
+			var koopa:FlxSprite = shellSide++ % 2 == 0 ? turtle2 : turtle;
+			var gap:Float = 1 - koopa.scrollFactor.x;
+			return [koopa.getMidpoint().x + camGame.scroll.x * gap, koopa.getMidpoint().y + 110 + camGame.scroll.y * gap];
+		}
+		shells.to = function() return [boyfriend.getMidpoint().x, boyfriend.y + boyfriend.height - 40];
 
 		// el logo de botplay de Virtual Boy (luigiV), donde las flechas
 		luigiLogo = new FlxSprite().loadGraphic(Paths.image('paranoia/luigiV'));
@@ -254,6 +278,8 @@ class ParanoiaStage extends MarioStage
 	{
 		super.update(elapsed);
 		if (lazyChars != null) lazyChars.update();
+		if (dark != null) dark.update(elapsed);
+		if (shells != null) shells.update(elapsed);
 		if (luigiLogo != null)
 		{
 			luigiLogo.visible = play.cpuControlled;
@@ -269,6 +295,7 @@ class ParanoiaStage extends MarioStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
+		if (shells != null) shells.updatePost(elapsed);
 		play.botplayTxt.visible = false; // el mod no tenía el texto, solo el logo (PlayState lo vuelve a poner en su update)
 	}
 
@@ -298,6 +325,13 @@ class ParanoiaStage extends MarioStage
 	{
 		super.goodNoteHit(note);
 		fixRatings();
+		if (!note.isSustainNote) dark.hit();
+	}
+
+	override function noteMiss(note:Note)
+	{
+		super.noteMiss(note);
+		if (!note.isSustainNote) dark.miss();
 	}
 
 	/**

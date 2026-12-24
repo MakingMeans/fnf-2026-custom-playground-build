@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="banderas.png">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="bandera instancia 10000" x="0" y="209" width="98" height="203" frameX="0" frameY="0" frameWidth="98" frameHeight="207"/>
+	<SubTexture name="bandera instancia 10001" x="0" y="209" width="98" height="203" frameX="0" frameY="0" frameWidth="98" frameHeight="207"/>
+	<SubTexture name="bandera instancia 10002" x="0" y="209" width="98" height="203" frameX="0" frameY="0" frameWidth="98" frameHeight="207"/>
+	<SubTexture name="bandera instancia 10003" x="0" y="209" width="98" height="203" frameX="0" frameY="0" frameWidth="98" frameHeight="207"/>
+	<SubTexture name="bandera instancia 10004" x="0" y="0" width="98" height="207"/>
+	<SubTexture name="bandera instancia 10005" x="0" y="0" width="98" height="207"/>
+	<SubTexture name="bandera instancia 10006" x="0" y="0" width="98" height="207"/>
+	<SubTexture name="bandera instancia 10007" x="0" y="0" width="98" height="207"/>
+	<SubTexture name="bandera instancia 10008" x="100" y="0" width="98" height="207"/>
+	<SubTexture name="bandera instancia 10009" x="100" y="0" width="98" height="207"/>
+	<SubTexture name="bandera instancia 10010" x="100" y="0" width="98" height="207"/>
+	<SubTexture name="bandera instancia 10011" x="100" y="0" width="98" height="207"/>
+	<SubTexture name="bandera instancia 10012" x="100" y="209" width="98" height="200" frameX="0" frameY="0" frameWidth="98" frameHeight="207"/>
+	<SubTexture name="bandera instancia 10013" x="100" y="209" width="98" height="200" frameX="0" frameY="0" frameWidth="98" frameHeight="207"/>
+	<SubTexture name="bandera instancia 10014" x="100" y="209" width="98" height="200" frameX="0" frameY="0" frameWidth="98" frameHeight="207"/>
+	<SubTexture name="bandera instancia 10015" x="100" y="209" width="98" height="200" frameX="0" frameY="0" frameWidth="98" frameHeight="207"/>
+</TextureAtlas>

@@ -197,7 +197,7 @@ class PibbyNoHeroStage extends PibbyStage
 			{
 				case 'Glitch':
 					note.texture = 'pibby/GlitchNOTE_assets';
-					if (note.mustPress) note.ignoreNote = true;
+					if (note.mustPress) note.ignoreNote = note.badNote = true;
 				case 'GlitchAltSing':
 					note.texture = 'pibby/GlitchNOTE_assets';
 				case 'Sword':
@@ -388,13 +388,6 @@ class PibbyNoHeroStage extends PibbyStage
 		if (obj == null) return;
 		FlxTween.cancelTweensOf(obj, ['alpha']);
 		FlxTween.tween(obj, {alpha: alpha}, Math.max(time, 0.0001));
-	}
-
-	function tweenColor(obj:FlxSprite, color:FlxColor, time:Float)
-	{
-		if (obj == null) return;
-		FlxTween.cancelTweensOf(obj, ['color']);
-		FlxTween.color(obj, Math.max(time, 0.0001), obj.color, color);
 	}
 
 	/** Cinematics (UnderLap).lua: franjas del HUD que entran y bajan las flechas; el HUD se apaga mientras. */

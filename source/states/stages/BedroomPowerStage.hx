@@ -1,6 +1,8 @@
 package states.stages;
 
+import backend.Cards;
 import objects.Note;
+import states.stages.objects.Drowsiness;
 
 /**
  * Power Hour (FNF 2024 Copy-Paste; tools/ports/copy_paste_songs.py), el dormitorio. De sus scripts:
@@ -12,10 +14,17 @@ import objects.Note;
  *  - CameraArrow.lua: se asoma 15 px, y la camara va mas despacio cuando mira al rival.
  *  - Cam Boom Speed, el de esta parte del pack: si la camara ya esta muy cerca, golpea igual.
  * Sin el bote de las flechas de noteMoveOnPress.lua: en el mod, su duracion sale negativa y no se llega a ver.
+ *
+ * Nuestro (W9, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): **quedarse dormido** (Drowsiness): cada 18 s, mas o menos, la pantalla y el audio se apagan
+ * y se despierta machacando ESPACIO. Con la carta morada (o su bloque) el HUD, y con el las flechas, ni se ladea ni bota.
  */
 @:access(states.PlayState)
 class BedroomPowerStage extends CopyPasteStage
 {
+	/** Cuando entra cada sueno, en ms: al empezar un compas (180 pulsos por minuto) y nunca en lo mas cargado de notas. */
+	static final SLEEPY:Array<Float> = [14667, 33333, 50667, 68000, 86667, 108000, 128000, 146667, 164000];
+	var sleep:Drowsiness;
+
 	var stars:FlxSprite;
 	var veil:FlxSprite;
 	var frame:FlxSprite;
@@ -64,6 +73,36 @@ class BedroomPowerStage extends CopyPasteStage
 		frame.visible = play.healthBar.visible;
 		play.uiGroup.insert(play.uiGroup.members.indexOf(play.healthBar) + 1, frame);
 		frame.cameras = [camHUD];
+
+		sleep = new Drowsiness(play, SLEEPY);
+		play.itemRevive = sleep.revive;
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		if (sleep != null) sleep.update(elapsed);
+	}
+
+	override function openSubState(SubState:flixel.FlxSubState)
+	{
+		super.openSubState(SubState);
+		if (sleep != null && Std.isOfType(SubState, substates.GameOverSubstate)) sleep.release();
+	}
+
+	override function destroy()
+	{
+		if (sleep != null) sleep.release();
+		super.destroy();
+	}
+
+	/** Carta o bloque morado: el HUD entero (las flechas van dentro) se queda quieto. */
+	function stillHud():Bool
+	{
+		if (!Cards.on('purple') && !play.blockOn('purple')) return false;
+		FlxTween.cancelTweensOf(camHUD, ['angle', 'x', 'y']);
+		camHUD.angle = camHUD.x = camHUD.y = 0;
+		return true;
 	}
 
 	override function focused()
@@ -132,7 +171,7 @@ class BedroomPowerStage extends CopyPasteStage
 	{
 		if (!shaking) return;
 		side = curBeat % 2 == 0 ? 1 : -1;
-		for (cam in [camHUD, camGame])
+		for (cam in (stillHud() ? [camGame] : [camHUD, camGame]))
 		{
 			FlxTween.cancelTweensOf(cam, ['angle', 'x']);
 			cam.angle = side * force;
@@ -146,8 +185,11 @@ class BedroomPowerStage extends CopyPasteStage
 		if (!shaking || curStep % 2 != 0) return;
 		var up:Bool = curStep % 4 == 0;
 		var time:Float = Conductor.stepCrochet * 0.002;
-		FlxTween.cancelTweensOf(camHUD, ['y']);
-		FlxTween.tween(camHUD, {y: up ? -6 * force : 0}, time, {ease: up ? FlxEase.circOut : FlxEase.sineIn});
+		if (!stillHud())
+		{
+			FlxTween.cancelTweensOf(camHUD, ['y']);
+			FlxTween.tween(camHUD, {y: up ? -6 * force : 0}, time, {ease: up ? FlxEase.circOut : FlxEase.sineIn});
+		}
 		// la altura de la camara la llevan estos tweens, como en el mod: sube hasta el techo mientras dura
 		FlxTween.cancelTweensOf(camGame.scroll);
 		FlxTween.tween(camGame.scroll, {y: up ? 12 : 0}, time, {ease: FlxEase.sineIn});

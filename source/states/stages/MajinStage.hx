@@ -89,6 +89,24 @@ class MajinStage extends SonicStage
 	}
 
 	/**
+	 * Endless US (W7, 23/12/2026): Majin quita vida al cantar, mas desde que aprieta, sin bajar del 10 % (el mod: 0,009 fijo casi hasta 0).
+	 * La version JP (MazinStage) se queda como en su mod.
+	 */
+	static inline final US_TURN:Float = 13300;
+	static inline final US_FLOOR:Float = 0.2;
+
+	override function opponentNoteHit(note:objects.Note)
+	{
+		if (songName == 'endless-us')
+		{
+			healthDamage = 0;
+			var drain:Float = Conductor.songPosition < US_TURN ? 0.007 : 0.012;
+			if (!note.isSustainNote && (play.health - drain >= US_FLOOR || play.blockOn('blue'))) play.drainHealth(drain);
+		}
+		super.opponentNoteHit(note);
+	}
+
+	/**
 	 * Pone cada filtro solo mientras hace algo (el "pruned" del mod: alguno de sus valores no es el neutro);
 	 * color va siempre.
 	 */

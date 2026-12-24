@@ -1,5 +1,6 @@
 package states.stages.objects;
 
+import backend.NativeLoad;
 import flixel.graphics.FlxGraphic;
 import openfl.display.BitmapData;
 #if target.threaded
@@ -89,7 +90,7 @@ class BackgroundImageLoader
 				var bitmap:BitmapData = null;
 				try
 				{
-					bitmap = BitmapData.fromFile(job.file);
+					bitmap = NativeLoad.bitmap(job.file);
 					// lo que Paths.cacheBitmap haria antes de subirla a la grafica (pasada entera por los pixeles): aqui, fuera
 					// del hilo principal
 					if (premultiply && bitmap != null && bitmap.image != null) bitmap.image.premultiplied = true;

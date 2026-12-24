@@ -143,7 +143,21 @@ class SongTester extends FlxBasic
 		if (args.contains('-noshaders')) ClientPrefs.data.shaders = false;
 		// -downscroll: prueba con las flechas abajo (no se guarda: solo esta partida)
 		if (args.contains('-downscroll')) ClientPrefs.data.downScroll = true;
+		// -middlescroll, -lowquality, -noflash y -rate 1.5: lo mismo con esas opciones (23/12/2026, tampoco se guardan)
+		if (args.contains('-middlescroll')) ClientPrefs.data.middleScroll = true;
+		if (args.contains('-lowquality')) ClientPrefs.data.lowQuality = true;
+		if (args.contains('-noflash')) ClientPrefs.data.flashing = false;
+		var rateIndex:Int = args.indexOf('-rate');
+		if (rateIndex > -1 && rateIndex + 1 < args.length) ClientPrefs.data.gameplaySettings.set('songspeed', Std.parseFloat(args[rateIndex + 1]));
 
+		// -loadquit: se cierra nada mas acabar de cargar (para abrir y cargar muchas veces seguidas)
+		if (args.contains('-loadquit')) FlxG.signals.postStateSwitch.add(function() if (Std.isOfType(FlxG.state, PlayState)) Sys.exit(0));
+		var stressIndex:Int = args.indexOf('-loadstress');
+		if (stressIndex > -1)
+		{
+			backend.Difficulty.resetList();
+			loadStress(Std.parseInt(args[stressIndex + 1]), song.split(','));
+		}
 		var tester:SongTester = new SongTester(song);
 		tester.noHud = args.contains('-nohud');
 		tester.quitAfterShots = args.contains('-quitaftershots');
@@ -240,6 +254,35 @@ class SongTester extends FlxBasic
 		FlxG.signals.postUpdate.add(tester.onPostUpdate);
 		FlxG.signals.preDraw.add(tester.onPreDraw);
 		FlxG.signals.postDraw.add(tester.onPostDraw);
+	}
+
+	/** -loadstress <n>: carga n canciones seguidas sin jugarlas (lo que hace LoadingState con sus hilos) y lo apunta en
+	 * load_stress.txt. Si una no acaba en 30 s escribe PARADO y se queda abierto, para sacar un volcado (23/12/2026). */
+	@:access(states.LoadingState)
+	static function loadStress(count:Int, songs:Array<String>)
+	{
+		var from:Float = Sys.time();
+		for (i in 0...count)
+		{
+			var song:String = songs[i % songs.length];
+			Paths.clearStoredMemory();
+			Paths.clearUnusedMemory();
+			backend.Song.loadFromJson(backend.Highscore.formatSong(song, 0), song);
+			LoadingState.prepareToSong();
+			LoadingState._startPool(); // como getNextState
+			var start:Float = Sys.time();
+			while (!LoadingState.checkLoaded())
+			{
+				Sys.sleep(0.001);
+				if (Sys.time() - start < 30) continue;
+				File.saveContent('load_stress.txt', 'PARADO en la carga ${i + 1} ($song): ${LoadingState.loaded} de ${LoadingState.loadMax}');
+				while (true) Sys.sleep(1);
+			}
+			LoadingState._loaded();
+			File.saveContent('load_stress.txt', '${i + 1} cargas en ${Math.round(Sys.time() - from)} s');
+		}
+		File.saveContent('load_stress.txt', 'BIEN: $count cargas en ${Math.round(Sys.time() - from)} s');
+		Sys.exit(0);
 	}
 
 	/** -memreport: cuenta las texturas de filtros nuevas de cada camara (por camara y tamano) desde el ultimo informe. */
@@ -587,6 +630,7 @@ class SongTester extends FlxBasic
 		}
 
 		lastPos = Conductor.songPosition;
+		if (Sys.args().contains('-retired')) checkRetired(play);
 		if (play.attackHits >= 0 || play.spaceMisses >= 0) lastStars = [play.attackHits, play.spaceMisses, play.ratingPercent];
 		lastStats = play.songStats();
 		if (play.ratingsData != null) lastRatings = [for (r in play.ratingsData) '${r.name} ${r.hits}'].join(', ');
@@ -746,6 +790,31 @@ class SongTester extends FlxBasic
 	}
 
 	/** Game over abierto: capturas de ventana por tiempo real y, si se pidió, reintentar. */
+	/** -retired: avisa si un personaje ya cambiado por otro se sigue viendo mas de medio segundo de cancion (23/12/2026). Algunas canciones lo hacen
+	 * a proposito (varios que cantan a la vez): es una lista para mirar, no un fallo seguro. */
+	var retiredSince:Map<String, Float> = [];
+	function checkRetired(play:PlayState)
+	{
+		for (chars in [play.boyfriendMap, play.dadMap, play.gfMap])
+			for (name => char in chars)
+			{
+				var key:String = (chars == play.boyfriendMap ? 'bf ' : chars == play.dadMap ? 'dad ' : 'gf ') + name;
+				var seen:Bool = char != null && char != play.boyfriend && char != play.dad && char != play.gf && char.exists && char.visible && char.alpha > 0.05
+					&& char.isOnScreen(play.camGame);
+				if (!seen)
+				{
+					retiredSince.remove(key);
+					continue;
+				}
+				if (!retiredSince.exists(key)) retiredSince.set(key, lastPos);
+				else if (retiredSince.get(key) >= 0 && lastPos - retiredSince.get(key) > 500)
+				{
+					log.push('RETIRADO A LA VISTA: $key desde el segundo ${Math.round(retiredSince.get(key) / 100) / 10}');
+					retiredSince.set(key, -1);
+				}
+			}
+	}
+
 	function updateDeath(elapsed:Float)
 	{
 		deathTime += elapsed;
@@ -819,6 +888,7 @@ class SongTester extends FlxBasic
 		{
 			var s:backend.OverworldData.SongStats = lastStats;
 			log.push('Misiones: fallos ${s.misses}, sucias ${s.sloppy}, vida ${Math.round(s.health * 100)}%, corazones ${s.hearts}, objetos/cartas en uso ${s.gearUsed}, karma max ${Math.round(s.karma * 100)}%, golpes del alma ${s.hits}');
+			log.push('Misiones (2): combo ${s.combo}, notas malas ${s.bad}, vida minima ${Math.round(s.lowest * 100)}%, contador ${Math.round(s.gauge * 10) / 10}, marca ${s.own}, secreto ${s.secret}, salvado ${s.revived}, ESPACIO fallado ${s.space}');
 		}
 		if (lastStars != null)
 			log.push('Estrellas: golpes ${lastStars[0]}, notas de ESPACIO falladas ${lastStars[1]}, precision ${Math.round(lastStars[2] * 10000) / 100}%');

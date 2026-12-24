@@ -1,0 +1,44 @@
+{
+	"songs": [
+		[
+			"Cutie Mew Mew Magic",
+			"mew-pinktes",
+			[
+				252,
+				109,
+				207
+			]
+		],
+		[
+			"Mew 4 Mew",
+			"mew-pinktes",
+			[
+				252,
+				109,
+				207
+			]
+		],
+		[
+			"Mew 4 Mew (Meaner Mix)",
+			"mew-pinktes",
+			[
+				252,
+				109,
+				207
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Mew4Mew",
+	"weekBefore": "",
+	"weekName": "Mew4Mew",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

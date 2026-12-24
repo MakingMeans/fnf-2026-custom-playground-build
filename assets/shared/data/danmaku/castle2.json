@@ -1,15 +1,15 @@
 {
 	"castle": "Castle 2",
 	"place": "Smoldering Falls",
-	"subtitle": "Where the Light Goes Out",
-	"intro": "Something dark is floating over the lava",
-	"name": "Rumia",
-	"boss": "rumia",
-	"color": "#E8C030",
+	"subtitle": "Where Nothing Stays Secret",
+	"intro": "Someone over the lava already knows you are here",
+	"name": "Satori Komeiji",
+	"boss": "satori",
+	"color": "#FF6EC0",
 	"music": "danmaku/castle2_stage",
 	"musicBoss": "danmaku/castle2_boss",
 	"musicTitle": "A Soul as Scarlet as a Ground Cherry (Touhou 6: The Embodiment of Scarlet Devil)",
-	"bossTitle": "Apparitions Stalk the Night (Touhou 6: The Embodiment of Scarlet Devil)",
+	"bossTitle": "Satori Maiden ~ 3rd Eye (Touhou 11: Subterranean Animism)",
 	"bossAt": 52,
 	"waves": [
 		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S1_FAIRY_NORMAL"]},
@@ -35,30 +35,31 @@
 		{"at": 45.5, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 60, "patterns": ["S1_MOTH_ORB_NORMAL"]},
 		{"at": 47, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["S1_FAIRY_ORB_BURST"]}
 	],
-	"midboss": {"at": 27, "boss": "rumiadark", "name": "Rumia's Shadow", "color": "#9A5CFF", "phases": [
+	"midboss": {"at": 27, "boss": "rumia", "name": "Rumia", "color": "#E8C030", "phases": [
 		{"bar": 0, "hp": 260, "time": 25, "drift": 60, "every": 6, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["RUMIA_PINWHEEL_1", "RUMIA_PINWHEEL_2", "RUMIA_PINWHEEL_SUPER", "RUMIA_ORB_RINGS_1_H", "RUMIA_ORB_RINGS_2_H"]}
 	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "smile", "text": "Is that so~?"},
-			{"who": "player", "face": "neutral", "text": "I didn't say anything."},
-			{"who": "boss", "face": "happy", "text": "I know. I just like\nsaying it."},
-			{"who": "player", "face": "angry", "text": "Why is it pitch black\nnext to a volcano?"},
-			{"who": "boss", "face": "smile", "text": "Lava is too bright.\nI fixed it~"},
-			{"who": "player", "face": "smug", "text": "Great. Now I'll fix\nyou."},
-			{"who": "boss", "face": "neutral", "text": "Are you the kind of\nhuman I can eat?"}
+			{"who": "boss", "face": "neutral", "text": "\"Another youkai by a volcano. How tiring.\" That was you."},
+			{"who": "player", "face": "neutral", "text": "I didn't say it."},
+			{"who": "boss", "face": "confident", "text": "You didn't need to. You are also thinking about donations."},
+			{"who": "player", "face": "angry", "text": "Stay out of my head!"},
+			{"who": "boss", "face": "neutral", "text": "It is not very far in. Mostly tea and coins."},
+			{"who": "player", "face": "confident", "text": "Then you know what comes next."},
+			{"who": "boss", "face": "worried", "text": "Yes. It is very loud."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "smile", "text": "Is that so~?"},
-			{"who": "player", "face": "playful", "text": "Is what so?"},
-			{"who": "boss", "face": "happy", "text": "Everything. Everything\nis so~"},
-			{"who": "player", "face": "tuff", "text": "Deep. Can ya move? I\ncan't see the castle."},
-			{"who": "boss", "face": "neutral", "text": "Nope. I spread my arms\nlike this, see? I'm a\ncross now."},
-			{"who": "player", "face": "happy", "text": "A cross that's about to\nget blasted, ze!"}
+			{"who": "boss", "face": "neutral", "text": "\"I wonder if she has any good books.\""},
+			{"who": "player", "face": "confident", "text": "Hey, that was my line!"},
+			{"who": "boss", "face": "confident", "text": "It was your thought. The answer is no. They are diaries."},
+			{"who": "player", "face": "happy", "text": "Diaries are books, ze!"},
+			{"who": "boss", "face": "angry", "text": "Now you are picturing the lock."},
+			{"who": "player", "face": "determined", "text": "Can ya read what I'm thinkin' now?"},
+			{"who": "boss", "face": "worried", "text": "A very large laser. Oh dear."}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 390, "time": 30, "drift": 60, "every": 7, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["RUMIA_STARWHEEL", "RUMIA_STARWHEEL_CCW", "RUMIA_JELLYBEAN_SPIRAL_2", "RUMIA_ORB_RINGS_NH"]},
-		{"bar": 0, "name": "Dark Sign \"Demarcation\"", "hp": 390, "time": 35, "drift": 40, "every": 8, "drops": {"point": 4, "bomb": 1}, "patterns": ["RUMIA_WHEEL_CW_2", "RUMIA_WHEEL_CCW_2", "RUMIA_SHADOW_AIMED", "RUMIA_ORB_RINGS_PURPLE_1", "RUMIA_ORB_RINGS_PURPLE_2"]}
+		{"bar": 0, "hp": 390, "time": 30, "drift": 60, "every": 7, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["SA_RUMIA_STARWHEEL", "SA_RUMIA_STARWHEEL_CCW", "SA_RUMIA_JELLYBEAN_SPIRAL_2", "SA_RUMIA_ORB_RINGS_NH"]},
+		{"bar": 0, "name": "Mind Sign \"Everything You Almost Said\"", "hp": 390, "time": 35, "drift": 40, "every": 8, "drops": {"point": 4, "bomb": 1}, "patterns": ["SA_RUMIA_WHEEL_CW_2", "SA_RUMIA_WHEEL_CCW_2", "SA_RUMIA_SHADOW_AIMED", "SA_RUMIA_ORB_RINGS_PURPLE_1", "SA_RUMIA_ORB_RINGS_PURPLE_2"]}
 	]
 }

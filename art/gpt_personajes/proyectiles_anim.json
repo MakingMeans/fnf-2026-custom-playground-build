@@ -1,0 +1,1861 @@
+{
+ "nota": "Animaciones de los proyectiles. Cada pieza es una tira horizontal de fotogramas de w x h, el primero en (x, y) y los demas cada \"paso\" px. \"secuencia\" es el orden en que se pasan y \"seg\" lo que dura cada entrada. \"apunta\" dice hacia donde viaja la bala tal como esta dibujada.",
+ "tick": 0.08,
+ "personajes": {
+  "remilia": {
+   "hoja": "01_remilia/limpio/remilia_proyectiles_anim.png",
+   "ancho": 80,
+   "alto": 112,
+   "piezas": [
+    {
+     "id": "lanza",
+     "x": 2,
+     "y": 2,
+     "w": 16,
+     "h": 64,
+     "paso": 18,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.16,
+     "tecnica": "pulso de brillo",
+     "de_gpt": false,
+     "apunta": "arriba"
+    },
+    {
+     "id": "murcielago",
+     "x": 2,
+     "y": 68,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.16,
+     "tecnica": "fotogramas de GPT",
+     "de_gpt": true
+    },
+    {
+     "id": "bala_roja",
+     "x": 2,
+     "y": 86,
+     "w": 24,
+     "h": 24,
+     "paso": 26,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.16,
+     "tecnica": "pulso de brillo",
+     "de_gpt": false
+    }
+   ]
+  },
+  "reimu": {
+   "hoja": "02_reimu/limpio/reimu_proyectiles_anim.png",
+   "ancho": 834,
+   "alto": 212,
+   "piezas": [
+    {
+     "id": "ofuda",
+     "x": 2,
+     "y": 2,
+     "w": 14,
+     "h": 16,
+     "paso": 16,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "papel que ondea",
+     "de_gpt": false,
+     "apunta": "arriba"
+    },
+    {
+     "id": "buscador",
+     "x": 2,
+     "y": 20,
+     "w": 14,
+     "h": 16,
+     "paso": 16,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "papel que ondea",
+     "de_gpt": false,
+     "apunta": "arriba"
+    },
+    {
+     "id": "yin_yang",
+     "x": 2,
+     "y": 38,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "fotogramas de GPT (son giros exactos de 90)",
+     "de_gpt": true
+    },
+    {
+     "id": "sello_rojo",
+     "x": 2,
+     "y": 56,
+     "w": 50,
+     "h": 50,
+     "paso": 52,
+     "fotogramas": 16,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "seg": 0.08,
+     "tecnica": "giro en 16 pasos; el destello en cruz se queda derecho",
+     "de_gpt": false
+    },
+    {
+     "id": "sello_azul",
+     "x": 2,
+     "y": 108,
+     "w": 50,
+     "h": 50,
+     "paso": 52,
+     "fotogramas": 16,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "seg": 0.08,
+     "tecnica": "giro en 16 pasos; el destello en cruz se queda derecho",
+     "de_gpt": false
+    },
+    {
+     "id": "sello_verde",
+     "x": 2,
+     "y": 160,
+     "w": 50,
+     "h": 50,
+     "paso": 52,
+     "fotogramas": 16,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "seg": 0.08,
+     "tecnica": "giro en 16 pasos; el destello en cruz se queda derecho",
+     "de_gpt": false
+    }
+   ]
+  },
+  "marisa": {
+   "hoja": "03_marisa/limpio/marisa_proyectiles_anim.png",
+   "ancho": 194,
+   "alto": 223,
+   "piezas": [
+    {
+     "id": "estrella",
+     "x": 2,
+     "y": 2,
+     "w": 12,
+     "h": 15,
+     "paso": 14,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      2
+     ],
+     "seg": 0.16,
+     "tecnica": "chispas que se sueltan y brillo",
+     "de_gpt": false,
+     "apunta": "arriba"
+    },
+    {
+     "id": "laser",
+     "x": 2,
+     "y": 19,
+     "w": 8,
+     "h": 32,
+     "paso": 10,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.08,
+     "tecnica": "cuentas de luz que suben (se repite cada 8 filas)",
+     "de_gpt": false,
+     "apunta": "arriba"
+    },
+    {
+     "id": "orbe",
+     "x": 2,
+     "y": 53,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "fotogramas de GPT (son giros exactos de 90)",
+     "de_gpt": true
+    },
+    {
+     "id": "hakkero",
+     "x": 2,
+     "y": 71,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "giro de 90 en 90, sin perder un pixel",
+     "de_gpt": false
+    },
+    {
+     "id": "rayo_punta",
+     "x": 2,
+     "y": 89,
+     "w": 94,
+     "h": 48,
+     "paso": 96,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.16,
+     "tecnica": "destello: relampagos mas claros y nucleo mas ancho",
+     "de_gpt": false,
+     "apunta": "arriba"
+    },
+    {
+     "id": "rayo_tramo",
+     "x": 2,
+     "y": 139,
+     "w": 82,
+     "h": 32,
+     "paso": 84,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.16,
+     "tecnica": "destello: relampagos mas claros y nucleo mas ancho",
+     "de_gpt": false,
+     "apunta": "arriba"
+    },
+    {
+     "id": "rayo_base",
+     "x": 2,
+     "y": 173,
+     "w": 94,
+     "h": 48,
+     "paso": 96,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.16,
+     "tecnica": "destello: relampagos mas claros y nucleo mas ancho",
+     "de_gpt": false,
+     "apunta": "arriba"
+    }
+   ]
+  },
+  "sanae": {
+   "hoja": "04_sanae/limpio/sanae_proyectiles_anim.png",
+   "ancho": 74,
+   "alto": 74,
+   "piezas": [
+    {
+     "id": "estrella_verde",
+     "x": 2,
+     "y": 2,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "giro de 90 en 90: con cinco puntas se ve girar de 18 en 18 grados",
+     "de_gpt": false
+    },
+    {
+     "id": "estrella_azul",
+     "x": 2,
+     "y": 20,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "giro de 90 en 90: con cinco puntas se ve girar de 18 en 18 grados",
+     "de_gpt": false
+    },
+    {
+     "id": "rana",
+     "x": 2,
+     "y": 38,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.32,
+     "tecnica": "fotogramas de GPT",
+     "de_gpt": true
+    },
+    {
+     "id": "serpiente",
+     "x": 2,
+     "y": 56,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.24,
+     "tecnica": "fotogramas de GPT",
+     "de_gpt": true
+    }
+   ]
+  },
+  "cirno": {
+   "hoja": "05_cirno/limpio/cirno_proyectiles_anim.png",
+   "ancho": 114,
+   "alto": 74,
+   "piezas": [
+    {
+     "id": "carambano",
+     "x": 2,
+     "y": 2,
+     "w": 8,
+     "h": 24,
+     "paso": 10,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "cubito",
+     "x": 2,
+     "y": 28,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false
+    },
+    {
+     "id": "copo",
+     "x": 2,
+     "y": 46,
+     "w": 26,
+     "h": 26,
+     "paso": 28,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "giro de 22,5 en 22,5 grados (cuatro fotogramas: es simetrico)",
+     "de_gpt": false
+    }
+   ]
+  },
+  "suwako": {
+   "hoja": "06_suwako/limpio/suwako_proyectiles_anim.png",
+   "ancho": 138,
+   "alto": 54,
+   "piezas": [
+    {
+     "id": "rana",
+     "x": 2,
+     "y": 2,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.32,
+     "tecnica": "fotogramas de GPT",
+     "de_gpt": true
+    },
+    {
+     "id": "aro",
+     "x": 2,
+     "y": 20,
+     "w": 32,
+     "h": 32,
+     "paso": 34,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.24,
+     "tecnica": "giro de 90 en 90: el destello da la vuelta al aro",
+     "de_gpt": false
+    }
+   ]
+  },
+  "koishi": {
+   "hoja": "07_koishi/limpio/koishi_proyectiles_anim.png",
+   "ancho": 226,
+   "alto": 70,
+   "piezas": [
+    {
+     "id": "corazon_verde",
+     "x": 2,
+     "y": 2,
+     "w": 18,
+     "h": 18,
+     "paso": 20,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "seg": 0.16,
+     "tecnica": "latido",
+     "de_gpt": false
+    },
+    {
+     "id": "corazon_rosa",
+     "x": 2,
+     "y": 22,
+     "w": 18,
+     "h": 18,
+     "paso": 20,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "seg": 0.16,
+     "tecnica": "latido",
+     "de_gpt": false
+    },
+    {
+     "id": "rosa",
+     "x": 2,
+     "y": 42,
+     "w": 26,
+     "h": 26,
+     "paso": 28,
+     "fotogramas": 8,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "seg": 0.16,
+     "tecnica": "giro en 8 pasos",
+     "de_gpt": false
+    }
+   ]
+  },
+  "satori": {
+   "hoja": "08_satori/limpio/satori_proyectiles_anim.png",
+   "ancho": 80,
+   "alto": 48,
+   "piezas": [
+    {
+     "id": "tercer_ojo",
+     "x": 2,
+     "y": 2,
+     "w": 24,
+     "h": 24,
+     "paso": 26,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      1
+     ],
+     "seg": 0.08,
+     "tecnica": "parpadeo",
+     "de_gpt": false
+    },
+    {
+     "id": "corazon",
+     "x": 2,
+     "y": 28,
+     "w": 18,
+     "h": 18,
+     "paso": 20,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "seg": 0.16,
+     "tecnica": "latido",
+     "de_gpt": false
+    }
+   ]
+  },
+  "sakuya": {
+   "hoja": "09_sakuya/limpio/sakuya_proyectiles_anim.png",
+   "ancho": 186,
+   "alto": 132,
+   "piezas": [
+    {
+     "id": "cuchillo_plata",
+     "x": 2,
+     "y": 2,
+     "w": 8,
+     "h": 24,
+     "paso": 10,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "cuchillo_azul",
+     "x": 2,
+     "y": 28,
+     "w": 8,
+     "h": 24,
+     "paso": 10,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "cuchillo_rojo",
+     "x": 2,
+     "y": 54,
+     "w": 8,
+     "h": 24,
+     "paso": 10,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "cuchillo_verde",
+     "x": 2,
+     "y": 80,
+     "w": 8,
+     "h": 24,
+     "paso": 10,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "reloj",
+     "x": 2,
+     "y": 106,
+     "w": 21,
+     "h": 24,
+     "paso": 23,
+     "fotogramas": 8,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "seg": 0.24,
+     "tecnica": "la manecilla larga da la vuelta",
+     "de_gpt": false
+    }
+   ]
+  },
+  "flandre": {
+   "hoja": "10_flandre/limpio/flandre_proyectiles_anim.png",
+   "ancho": 114,
+   "alto": 254,
+   "piezas": [
+    {
+     "id": "cristal_rojo",
+     "x": 2,
+     "y": 2,
+     "w": 12,
+     "h": 20,
+     "paso": 14,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "cristal_naranja",
+     "x": 2,
+     "y": 24,
+     "w": 12,
+     "h": 20,
+     "paso": 14,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "cristal_amarillo",
+     "x": 2,
+     "y": 46,
+     "w": 12,
+     "h": 20,
+     "paso": 14,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "cristal_verde",
+     "x": 2,
+     "y": 68,
+     "w": 12,
+     "h": 20,
+     "paso": 14,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "cristal_cian",
+     "x": 2,
+     "y": 90,
+     "w": 12,
+     "h": 20,
+     "paso": 14,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "cristal_azul",
+     "x": 2,
+     "y": 112,
+     "w": 12,
+     "h": 20,
+     "paso": 14,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "cristal_violeta",
+     "x": 2,
+     "y": 134,
+     "w": 12,
+     "h": 20,
+     "paso": 14,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "espada",
+     "x": 2,
+     "y": 156,
+     "w": 26,
+     "h": 96,
+     "paso": 28,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "llama",
+     "de_gpt": false,
+     "apunta": "arriba"
+    }
+   ]
+  },
+  "mokou": {
+   "hoja": "11_mokou/limpio/mokou_proyectiles_anim.png",
+   "ancho": 82,
+   "alto": 72,
+   "piezas": [
+    {
+     "id": "fenix",
+     "x": 2,
+     "y": 2,
+     "w": 32,
+     "h": 32,
+     "paso": 34,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.24,
+     "tecnica": "fotogramas de GPT",
+     "de_gpt": true,
+     "apunta": "arriba"
+    },
+    {
+     "id": "fuego",
+     "x": 2,
+     "y": 36,
+     "w": 18,
+     "h": 16,
+     "paso": 20,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "llama",
+     "de_gpt": false
+    },
+    {
+     "id": "talisman",
+     "x": 2,
+     "y": 54,
+     "w": 14,
+     "h": 16,
+     "paso": 16,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "papel que ondea",
+     "de_gpt": false,
+     "apunta": "arriba"
+    }
+   ]
+  },
+  "youmu": {
+   "hoja": "12_youmu/limpio/youmu_proyectiles_anim.png",
+   "ancho": 452,
+   "alto": 50,
+   "piezas": [
+    {
+     "id": "tajo",
+     "x": 2,
+     "y": 2,
+     "w": 48,
+     "h": 16,
+     "paso": 50,
+     "fotogramas": 9,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "arriba"
+    },
+    {
+     "id": "petalo",
+     "x": 2,
+     "y": 20,
+     "w": 10,
+     "h": 10,
+     "paso": 12,
+     "fotogramas": 8,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "seg": 0.16,
+     "tecnica": "giro en 8 pasos",
+     "de_gpt": false
+    },
+    {
+     "id": "fantasma",
+     "x": 2,
+     "y": 32,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.24,
+     "tecnica": "fotogramas de GPT",
+     "de_gpt": true
+    }
+   ]
+  },
+  "utsuho": {
+   "hoja": "13_utsuho/limpio/utsuho_proyectiles_anim.png",
+   "ancho": 834,
+   "alto": 72,
+   "piezas": [
+    {
+     "id": "sol",
+     "x": 2,
+     "y": 2,
+     "w": 50,
+     "h": 50,
+     "paso": 52,
+     "fotogramas": 16,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "seg": 0.24,
+     "tecnica": "giro en 16 pasos",
+     "de_gpt": false
+    },
+    {
+     "id": "chispa",
+     "x": 2,
+     "y": 54,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.16,
+     "tecnica": "titila: en cruz y en aspa",
+     "de_gpt": false
+    }
+   ]
+  },
+  "rin": {
+   "hoja": "14_rin/limpio/rin_proyectiles_anim.png",
+   "ancho": 338,
+   "alto": 48,
+   "piezas": [
+    {
+     "id": "espiritu",
+     "x": 2,
+     "y": 2,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.24,
+     "tecnica": "fotogramas de GPT",
+     "de_gpt": true
+    },
+    {
+     "id": "rueda",
+     "x": 2,
+     "y": 20,
+     "w": 26,
+     "h": 26,
+     "paso": 28,
+     "fotogramas": 12,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "seg": 0.08,
+     "tecnica": "giro en 12 pasos",
+     "de_gpt": false
+    }
+   ]
+  },
+  "yuyuko": {
+   "hoja": "15_yuyuko/limpio/yuyuko_proyectiles_anim.png",
+   "ancho": 82,
+   "alto": 64,
+   "piezas": [
+    {
+     "id": "mariposa_rosa",
+     "x": 2,
+     "y": 2,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.16,
+     "tecnica": "fotogramas de GPT",
+     "de_gpt": true
+    },
+    {
+     "id": "mariposa_cian",
+     "x": 2,
+     "y": 20,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.16,
+     "tecnica": "fotogramas de GPT",
+     "de_gpt": true
+    },
+    {
+     "id": "hitodama",
+     "x": 2,
+     "y": 38,
+     "w": 18,
+     "h": 24,
+     "paso": 20,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.24,
+     "tecnica": "cola que ondea",
+     "de_gpt": false,
+     "apunta": "abajo"
+    }
+   ]
+  },
+  "kaguya": {
+   "hoja": "16_kaguya/limpio/kaguya_proyectiles_anim.png",
+   "ancho": 72,
+   "alto": 106,
+   "piezas": [
+    {
+     "id": "joya_roja",
+     "x": 2,
+     "y": 2,
+     "w": 12,
+     "h": 12,
+     "paso": 14,
+     "fotogramas": 5,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false
+    },
+    {
+     "id": "joya_azul",
+     "x": 2,
+     "y": 16,
+     "w": 12,
+     "h": 12,
+     "paso": 14,
+     "fotogramas": 5,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false
+    },
+    {
+     "id": "joya_verde",
+     "x": 2,
+     "y": 30,
+     "w": 12,
+     "h": 12,
+     "paso": 14,
+     "fotogramas": 5,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false
+    },
+    {
+     "id": "joya_amarilla",
+     "x": 2,
+     "y": 44,
+     "w": 12,
+     "h": 12,
+     "paso": 14,
+     "fotogramas": 5,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false
+    },
+    {
+     "id": "joya_blanca",
+     "x": 2,
+     "y": 58,
+     "w": 12,
+     "h": 12,
+     "paso": 14,
+     "fotogramas": 5,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false
+    },
+    {
+     "id": "bambu",
+     "x": 2,
+     "y": 72,
+     "w": 8,
+     "h": 32,
+     "paso": 10,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false
+    }
+   ]
+  },
+  "aya": {
+   "hoja": "17_aya/limpio/aya_proyectiles_anim.png",
+   "ancho": 162,
+   "alto": 48,
+   "piezas": [
+    {
+     "id": "pluma",
+     "x": 2,
+     "y": 2,
+     "w": 10,
+     "h": 24,
+     "paso": 12,
+     "fotogramas": 4,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seg": 0.16,
+     "tecnica": "pluma que se mece",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "hoja",
+     "x": 2,
+     "y": 28,
+     "w": 18,
+     "h": 18,
+     "paso": 20,
+     "fotogramas": 8,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "seg": 0.16,
+     "tecnica": "giro en 8 pasos",
+     "de_gpt": false
+    }
+   ]
+  },
+  "nitori": {
+   "hoja": "18_nitori/limpio/nitori_proyectiles_anim.png",
+   "ancho": 80,
+   "alto": 46,
+   "piezas": [
+    {
+     "id": "gota",
+     "x": 2,
+     "y": 2,
+     "w": 12,
+     "h": 16,
+     "paso": 14,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.24,
+     "tecnica": "bamboleo",
+     "de_gpt": false,
+     "apunta": "abajo"
+    },
+    {
+     "id": "burbuja",
+     "x": 2,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "paso": 26,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.24,
+     "tecnica": "bamboleo",
+     "de_gpt": false
+    }
+   ]
+  },
+  "alice": {
+   "hoja": "19_alice/limpio/alice_proyectiles_anim.png",
+   "ancho": 62,
+   "alto": 46,
+   "piezas": [
+    {
+     "id": "muneca",
+     "x": 2,
+     "y": 2,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 2,
+     "secuencia": [
+      0,
+      1
+     ],
+     "seg": 0.24,
+     "tecnica": "fotogramas de GPT",
+     "de_gpt": true
+    },
+    {
+     "id": "lanza",
+     "x": 2,
+     "y": 20,
+     "w": 8,
+     "h": 24,
+     "paso": 10,
+     "fotogramas": 6,
+     "secuencia": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seg": 0.08,
+     "tecnica": "destello que la recorre",
+     "de_gpt": false,
+     "apunta": "arriba"
+    }
+   ]
+  },
+  "meiling": {
+   "hoja": "20_meiling/limpio/meiling_proyectiles_anim.png",
+   "ancho": 162,
+   "alto": 148,
+   "piezas": [
+    {
+     "id": "chi_rojo",
+     "x": 2,
+     "y": 2,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.16,
+     "tecnica": "pulso de brillo",
+     "de_gpt": false
+    },
+    {
+     "id": "chi_naranja",
+     "x": 2,
+     "y": 20,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.16,
+     "tecnica": "pulso de brillo",
+     "de_gpt": false
+    },
+    {
+     "id": "chi_amarillo",
+     "x": 2,
+     "y": 38,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.16,
+     "tecnica": "pulso de brillo",
+     "de_gpt": false
+    },
+    {
+     "id": "chi_verde",
+     "x": 2,
+     "y": 56,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.16,
+     "tecnica": "pulso de brillo",
+     "de_gpt": false
+    },
+    {
+     "id": "chi_cian",
+     "x": 2,
+     "y": 74,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.16,
+     "tecnica": "pulso de brillo",
+     "de_gpt": false
+    },
+    {
+     "id": "chi_azul",
+     "x": 2,
+     "y": 92,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.16,
+     "tecnica": "pulso de brillo",
+     "de_gpt": false
+    },
+    {
+     "id": "chi_violeta",
+     "x": 2,
+     "y": 110,
+     "w": 16,
+     "h": 16,
+     "paso": 18,
+     "fotogramas": 3,
+     "secuencia": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "seg": 0.16,
+     "tecnica": "pulso de brillo",
+     "de_gpt": false
+    },
+    {
+     "id": "flor",
+     "x": 2,
+     "y": 128,
+     "w": 18,
+     "h": 18,
+     "paso": 20,
+     "fotogramas": 8,
+     "secuencia": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "seg": 0.16,
+     "tecnica": "giro en 8 pasos",
+     "de_gpt": false
+    }
+   ]
+  }
+ }
+}

@@ -181,6 +181,7 @@ class YouCantRunStage extends SonicStage
 		for (note in play.unspawnNotes)
 		{
 			if (note.noteType != 'Phantom Note') continue;
+			note.badNote = true;
 			note.texture = 'you-cant-run/phantom';
 			note.noteSplashData.disabled = true;
 			note.ignoreNote = true;

@@ -57,7 +57,7 @@
 		0,
 		-461
 	],
-	"flip_x": false,
+	"flip_x": true,
 	"no_antialiasing": false,
 	"healthbar_colors": [
 		238,

@@ -3,7 +3,7 @@
 Uso:  python tools/build_items.py
 
 Escribe en assets/shared/images/items/: `items` (un fotograma por objeto, con el nombre de su id en backend/Items.hx, y `note`, la nota con un codigo), `stars`
-(map_* para la cabecera del mapa y menu_* para los cuadros negros), `lock`, `arrow`, `chevron`, `secret_path` y `key` (la llave de Bad Day).
+(map_* para la cabecera del mapa y menu_* para los cuadros negros), `lock`, `arrow`, `secret_path` y `key` (la llave de Bad Day).
 
 Los objetos, al estilo de Super Mario World (maqueta 05d, aprobada el 20/12/2026): 16x16, contorno negro y la paleta de SMW (blanco y tres
 tonos por color). Las monedas, la estrella partida, las alas del Skip Ticket y el hongo del 1-Up (pasado a verde) salen de los recortes de las
@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMAGES = os.path.join(ROOT, 'assets', 'shared', 'images')
 OUT = os.path.join(IMAGES, 'items')
 SMW = os.path.join(ROOT, 'art', 'overworld_source', 'sprites', 'smw_objects')
+ART = os.path.join(ROOT, 'art', 'items')
 
 STAR = '''.....O.....
 ....OFO....
@@ -45,12 +46,6 @@ ARROW = '''......###......
 ....###.###....
 ..###.....###..
 ###.........###'''
-# la de la pantalla de elegir jugable del danmaku, a 45 grados
-CHEVRON = '''....#....
-...###...
-..##.##..
-.##...##.
-##.....##'''
 
 
 def draw(text, palette, size=None):
@@ -216,8 +211,10 @@ def items():
         'star_shard': esquirla(),
         'two_faced_coin': dos_caras(),
         **{key: centrar(smw(sprite)) for key, sprite in NUEVOS.items()},
-        # el cuchillo de carnicero (21/12/2026, W3): dibujo propio en pixel art 16x16, guardado en art/items/ (no sale de las hojas de SMW)
-        'butcher_knife': Image.open(os.path.join(ROOT, 'art', 'items', 'butcher_knife.png')).convert('RGBA'),
+        # los dibujos propios en pixel art 16x16 de art/items/ (no salen de las hojas de SMW): el cuchillo de carnicero (21/12/2026),
+        # los especiales de W4 en adelante y los cuatro key items (23/12/2026). El archivo se llama como el id; para cambiar un dibujo,
+        # se cambia su png (16x16) y se vuelve a ejecutar esto
+        **{f[:-4]: Image.open(os.path.join(ART, f)).convert('RGBA') for f in sorted(os.listdir(ART)) if f.endswith('.png')},
     }
 
 
@@ -249,7 +246,6 @@ def main():
     draw(LOCK, {'#': (255, 255, 255)}).save(os.path.join(OUT, 'lock.png'))
     smw('key').save(os.path.join(OUT, 'key.png'))  # la llave de Bad Day (stages/SuperBad), la de SMW
     draw(ARROW, {'#': (255, 255, 255)}).save(os.path.join(OUT, 'arrow.png'))
-    draw(CHEVRON, {'#': (255, 255, 255)}).save(os.path.join(OUT, 'chevron.png'))
     dots = Image.open(os.path.join(IMAGES, 'overworld', 'level_dot.png')).convert('RGBA')
     path = Image.new('RGBA', (20, 18))
     ImageDraw.Draw(path).ellipse((0, 0, 19, 17), (250, 226, 170, 255))

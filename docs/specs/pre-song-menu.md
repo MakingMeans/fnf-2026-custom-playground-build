@@ -30,6 +30,14 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
   encima de `value`; la barra va de 0 a 2). `dodge` habla de **rayos** («Take 5 lightning hits or less» / «Dodge every lightning bolt»): hoy
   solo lo usa Let There Be Light. **Cat Patella** (21/12/2026): `karma` (el mayor cociente karma / vida que queda, `PlayState.karmaPeak`, llega a `value` %; ver
   `songs.md`) y `nohit` (ni un fallo ni un golpe del alma). `SongStats.karma` vale -1 en las canciones sin karma.
+  **Nueve más el 23/12/2026** (W4 en adelante): `combo` (el mejor combo llega a `value`), `bad` (tocar `value` notas malas o menos, con la carta roja también; `PlayState.badHits`),
+  `steady` (la vida no baja nunca del `value` %; `lowestHealth`), `gauge` (el contador de la canción no pasa de `value`: miedo, calor...; el escenario lo da con
+  `PlayState.trackGauge(v)`), `own` (acabar con `value` o más de lo que cuente el escenario en `PlayState.ownScore`: anillos, seguidores, toques a la nariz), `secret`
+  (encontrar el secreto de la canción), `with` (ganar con la carta o el objeto `key` en uso), `holds` (soltar `value` notas largas o menos; `holdsLost`) y `ghost` (pulsar en
+  vacío `value` veces o menos; `ghostTaps`). Y una más ese día, por Zavodila: `revive` («Win after a 1-Up saves you»), ganar en la misma partida en que un 1-Up te ha salvado
+  (`PlayState.livesSpent`, que suma `itemSavesLife`); en el editor, `salvado`.
+- **Texto propio** (23/12/2026): `text`, opcional, cambia lo que se lee (en inglés): los huesos de Atrocity, los caparazones de Paranoia, las palmadas, los anillos...
+  Sin él, sale el texto general del tipo.
 - **Id de misión** (21/12/2026): un campo `id` opcional en la misión (`{"type":"dodge","id":"0","value":0}`) deja tener dos del mismo tipo en un
   nodo. Su clave de progreso es `mundo::nodo#star-<tipo>#<id>`; sin `id` sigue siendo `#star-<tipo>`, así que **las claves de las misiones que ya
   existían no cambian** (la partida las conserva). En el editor se escribe `tipo#id valor` (`esquivar#0 0`). `OverworldData.starName`/`starKey`
@@ -44,8 +52,8 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
   distintos y nunca se pierden.
 - **Orden de las filas** (`OverworldData.stars`): «Beat the danmaku», si el nodo la tiene, va la primera; luego la canción normal y las demás misiones. Es solo el orden en que se ven
   (también junto al nombre en el mapa y en la lista de niveles): **los caminos y todo lo que depende de «superar el nivel» siguen mirando la clave del nodo** (la canción), nunca la
-  estrella del danmaku. Con 4 filas ya cabía (`buildStars`, paso 46).
-- Con todas las estrellas, el nodo abre su camino secreto o da su objeto. Un nodo sin misiones sigue con la salida secreta de antes (`secretMode`).
+  estrella del danmaku. Con 4 filas ya cabía (`buildStars`, paso 46); con 5 (Silly Billy, 23/12/2026), paso 38.
+- Con todas las estrellas, el nodo abre su camino secreto o da su objeto o su key item (`keyItem`, `items.md`; 23/12/2026). Un nodo sin misiones sigue con la salida secreta de antes (`secretMode`).
 - La dificultad son cuadritos de un solo color según el nivel, de verde (1) a rojo (10).
 - **EXP** = segundos × multiplicador por dificultad (×0,5 con 1, ×1 con 5, ×1,5 con 10), por canción: el remix da la suya. Repetir da el 20 %, y entonces la de la primera vez
   sale tachada.
@@ -71,6 +79,8 @@ y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. Con `-check-worlds` se a
 
 | Fecha | Cambio |
 |---|---|
+| 23/12/2026 | Misión `revive` (Zavodila), y la llave escondida de Sorry Missclick (`world9_key`) |
+| 23/12/2026 | Nueve misiones nuevas (`combo`, `bad`, `steady`, `gauge`, `own`, `secret`, `with`, `holds`, `ghost`) y el texto propio de cada misión |
 | 19/12/2026 | Hecho: menú, estrellas, misiones, remixes y EXP con multiplicador |
 | 21/12/2026 | Las misiones valen también jugando el remix (lo pidió él) |
 | 19/12/2026 | Misión `dodge` y premio `note` (Let There Be Light); con tres mecánicas, la letra encoge para que quepan |

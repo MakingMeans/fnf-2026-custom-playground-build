@@ -540,6 +540,9 @@ class AvulsionStage extends DustinStage
 				sprite('dtOVER').alpha = 0.45;
 				eyeIntensity = 0.6;
 				setVal('dust', 1);
+			case 2104:
+				// Cat Ears: medio segundo antes (cinco pasos a 165 BPM) de que la vida empiece a bajar y haya que machacar ESPACIO
+				play.earsCue();
 			case 2084:
 				// song_events.hx: player.ghostTapping = true (pulsar sin nota ya no es fallo hasta el final)
 				ghostForced = true;
@@ -675,11 +678,13 @@ class AvulsionStage extends DustinStage
 		if (!play.paused && !play.endingSong) syncVoice();
 
 		if (!arrowSine) return;
-		// las flechas ondulan (lerp 0,6 por fotograma)
+		// las flechas ondulan (lerp 0,6 por fotograma); con la carta morada o el bloque morado, quietas (23/12/2026: solo la onda, lo de
+		// abajo, la mecanica del final, sigue igual)
+		var still:Bool = backend.Cards.on('purple') || play.blockOn('purple');
 		var lag:Float = Conductor.stepCrochet / 1000;
 		var k:Float = 1 - Math.pow(0.4, frames);
 		var count:Int = play.opponentStrums.length;
-		for (i => strum in allStrums())
+		for (i => strum in (still ? [] : allStrums()))
 		{
 			var base:Array<Float> = strumBase[i];
 			if (base == null) continue;
@@ -695,9 +700,10 @@ class AvulsionStage extends DustinStage
 			// W3 (21/12/2026), para que se pueda ganar con cualquier carta u objeto: la calavera no dobla el drenaje (su texto dice
 			// «los fallos»; con ella se moria hasta sin fallar) y la verde no parte la cura de ESPACIO (cobra «cada nota»)
 			play.health -= drainAmount * 0.96 * elapsed * play.healthLoss / backend.Items.skullDamage();
-			var gain:Float = GAIN * play.healthGain / (backend.Cards.on('green') ? backend.Cards.GREEN_HEAL : 1);
-			// el bot, y la carta o el bloque cafe (play.autoDodge: los ESPACIOS que se esquivan se pulsan solos), a 10 por segundo
-			if (play.cpuControlled || play.autoDodge())
+			var gain:Float = GAIN * play.healthGain / (backend.Cards.on('green') && !backend.Items.freeCards() ? backend.Cards.GREEN_HEAL : 1);
+			// el bot y la carta cafe (los ESPACIOS que se esquivan se pulsan solos), a 10 por segundo. Sin `play.autoDodge`: esto no es
+			// un ataque suelto, y preguntarlo en cada fotograma gastaba el Task Manager entero de golpe
+			if (play.cpuControlled || backend.Cards.on('brown'))
 			{
 				botMash += elapsed * BOT_PRESSES;
 				while (botMash >= 1)

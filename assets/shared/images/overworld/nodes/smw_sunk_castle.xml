@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="smw_sunk_castle.png">
+	<SubTexture name="idle0000" x="0" y="0" width="44" height="30" frameX="0" frameY="0" frameWidth="44" frameHeight="30"/>
+	<SubTexture name="idle0001" x="44" y="0" width="44" height="30" frameX="0" frameY="0" frameWidth="44" frameHeight="30"/>
+	<SubTexture name="idle0002" x="88" y="0" width="44" height="30" frameX="0" frameY="0" frameWidth="44" frameHeight="30"/>
+	<SubTexture name="idle0003" x="132" y="0" width="44" height="30" frameX="0" frameY="0" frameWidth="44" frameHeight="30"/>
+</TextureAtlas>

@@ -31,7 +31,8 @@ pendientes. Leer solo lo que pida la tarea.
 | Saber cómo se diseñó el W1 nuevo y qué decidió Claude por su cuenta al programarlo | `PLAN_W1.md`, `PLAN_W1_TRABAJO.md` y `DECISIONES_W1.md` |
 | W2 (canciones, misiones y premios), programado y por corregir; la auditoría de W1 y W2 | `PLAN_W2.md` |
 | W3 (canciones, misiones, premios y sinergias), programado y por corregir | `PLAN_W3.md` |
-| De W4 en adelante (canción de cada nodo, misiones, premios, objetos, bloques y danmakus): plan sin programar, con lo que tiene que decidir él | `PLAN_W4_EN_ADELANTE.md` |
+| De W4 en adelante (canción de cada nodo, mecánicas, misiones, premios, objetos, bloques y danmakus): W4 a W9 programados; W1X y W10 a W3X, definidos con él y sin programar | `PLAN_W4_EN_ADELANTE.md` |
+| La historia: Raymond, la primera sesión, el código de 32 caracteres, los finales y el TASK KILLER (sin programar) | `PLAN_RAYMOND.md` |
 | Portar o arreglar una canción | `specs/songs.md` → `SONG_PORTS.md` (sección de la canción) |
 | Saber qué mod hay en cada carpeta de `D:/fnf-mods`, su motor, sus canciones y si su código es público | `MODS_ORIGEN.md` |
 | Portar una canción de la cuarta tanda: orden, dificultad, memoria y decisiones | `PLAN_CUARTA_TANDA.md` |
@@ -65,6 +66,7 @@ docs/
   CANCIONES.md         lista de canciones hechas: secretos y mundo y nodo de cada una
   SONG_PORTS.md        detalle de cada canción portada
   MODS_ORIGEN.md       mods de origen: carpeta, motor, canciones y código publicado de cada uno
+  PLAN_RAYMOND.md      la historia: primera sesión, código, finales y TASK KILLER
   PLAN_ARTE_GPT.md     el arte del danmaku que dibuja GPT: qué pedirle de cada personaje y en qué orden
   PLAN_DANMAKUS.md     plan de los catorce danmakus (hecho solo el 1)
   PLAN_SIGUIENTE.md    lo que pidió el 20/12 para el siguiente plan, anotado sin programar

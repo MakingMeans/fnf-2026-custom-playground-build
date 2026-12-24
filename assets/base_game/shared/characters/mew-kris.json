@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-131,
+				-211
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				81,
+				4
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "Right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-227,
+				15
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-248,
+				27
+			]
+		}
+	],
+	"image": "characters/mew-mew/kris",
+	"scale": 0.9,
+	"sing_duration": 4.5,
+	"healthicon": "mew-kris",
+	"position": [
+		-230,
+		120
+	],
+	"camera_position": [
+		-80,
+		0
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		255,
+		0,
+		0
+	],
+	"vocals_file": ""
+}

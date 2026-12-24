@@ -241,11 +241,11 @@ class CrossedOutNightmareStage extends CrossedOutStage
 	override function doStep(s:Int)
 	{
 		if (NM_PEW.contains(s)) startCupheadShoot();
-		if (HADOKEN_STEPS.contains(s)) nmDodge('hadoken');
-		if (HADOKEN_NM_STEPS.contains(s)) nmDodge('hadokenNM');
-		if (ROUNDABOUT_STEPS.contains(s)) nmDodge('roundabout');
-		if (SANS_DODGE_STEPS.contains(s)) nmDodge('sans');
-		if (COLOR_DODGE_STEPS.contains(s)) nmDodge(FlxG.random.bool(50) ? 'orange' : 'blue');
+		dodgeAt(s, HADOKEN_STEPS, function(lead) nmDodge('hadoken', lead));
+		dodgeAt(s, HADOKEN_NM_STEPS, function(lead) nmDodge('hadokenNM', lead));
+		dodgeAt(s, ROUNDABOUT_STEPS, function(lead) nmDodge('roundabout', lead));
+		dodgeAt(s, SANS_DODGE_STEPS, function(lead) nmDodge('sans', lead));
+		dodgeAt(s, COLOR_DODGE_STEPS, function(lead) nmDodge(FlxG.random.bool(50) ? 'orange' : 'blue', lead));
 		if (BONE_STEPS.contains(s)) spawnBones();
 		if (JUMP_STEPS.contains(s)) bendyJump();
 		// Gaster Blasters: 1285-1335, 1413-1463 y 2112-2152, cada 10 pasos
@@ -879,8 +879,9 @@ class CrossedOutNightmareStage extends CrossedOutStage
 	/**
 	 * dodgeAttackEvent del fork: 'sans' (alarma de huesos), 'blue'/'orange' (la alarma pesadilla teñida: con azul no se
 	 * pulsa, con naranja si), 'hadoken', 'hadokenNM' (DeathBlast) y 'roundabout' (bumeran; a los 0,9 s vuelve: 'rb_back').
+	 * `lead`: segundos que sale antes el aviso (Cat Ears, ver dodgeAt); los huesos y las balas llegan cuando siempre.
 	 */
-	function nmDodge(type:String)
+	function nmDodge(type:String, lead:Float = 0)
 	{
 		if (dodgeEvent && type != 'rb_back') return;
 		dodgeEvent = true;
@@ -916,21 +917,23 @@ class CrossedOutNightmareStage extends CrossedOutStage
 				}
 			default:
 				dieTime = type == 'roundabout' ? 0.9 : 0.7;
+				if (lead > 0) play.earsCue();
 				var shooter:Character = dad;
 				if (type == 'roundabout' && cupheadWF != null && dad.curCharacter != 'co-cupheadNightmare') shooter = cupheadWF;
-				if (type == 'hadokenNM') FlxG.sound.play(Paths.sound(NM + 'cup/pre_shoot'), 0.45);
-				if (shooter != null && shooter.hasAnimation('attack2'))
+				later(lead, function()
 				{
+					if (type == 'hadokenNM') FlxG.sound.play(Paths.sound(NM + 'cup/pre_shoot'), 0.45);
+					if (shooter == null || !shooter.exists || !shooter.hasAnimation('attack2')) return;
 					shooter.playAnim('attack2', true);
 					shooter.specialAnim = true;
-				}
-				new FlxTimer().start(0.3, function(_) fireBullet(type, shooter));
+				});
+				new FlxTimer().start(0.3 + lead, function(_) fireBullet(type, shooter));
 		}
 		// la camara se va a BF mientras dura
 		play.isCameraOnForcedPos = true;
 		moveCamera(false);
 		baseFollow.set(camFollow.x, camFollow.y);
-		new FlxTimer().start(dieTime, function(_) nmEndDodge());
+		new FlxTimer().start(dieTime + lead, function(_) nmEndDodge());
 	}
 
 	function fireBullet(type:String, shooter:Character)
@@ -1000,7 +1003,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 			// quieto: solo un temblor (pulsar ya hizo dano en el acto)
 			if (!pressedSpace) camGame.shake(0.005);
 		}
-		else if (pressedSpace || play.cpuControlled)
+		else if (dodgesIt())
 		{
 			FlxG.sound.play(Paths.sound(NM + (bones ? 'sans/dodge' : 'cup/dodge')));
 			chromPulse(0.002, 0, 0.3);
@@ -1275,6 +1278,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		FlxTween.cancelTweensOf(this, ['chromVal']);
 		chromVal = 0.01;
 		FlxTween.tween(this, {chromVal: 0}, FlxG.random.float(0.05, 0.12));
+		if (backend.Cards.on('purple') || play.blockOn('purple')) return; // carta o bloque morado: las flechas no se mueven
 		// las flechas del jugador se sacuden y vuelven a su sitio en 0,4 s
 		var i:Int = 0;
 		for (strum in play.playerStrums)
@@ -1317,7 +1321,8 @@ class CrossedOutNightmareStage extends CrossedOutStage
 	}
 
 	// ------------------------------------------------------------------ Bendy pesadilla
-	/** bendyJumpAttack (5b4530): salta, al segundo avisa del lado con la flecha, a los 1,95 s cae ahi. */
+	/** bendyJumpAttack (5b4530): salta, al segundo avisa del lado con la flecha, a los 1,95 s cae ahi. Con las Cat Ears, la flecha sale al
+		medio segundo (todo lo demas, igual). */
 	function bendyJump()
 	{
 		if (!bendyActOn || nmBendyAlt == null) return;
@@ -1337,15 +1342,17 @@ class CrossedOutNightmareStage extends CrossedOutStage
 			mech.visible = true;
 			mech.animation.play('jump', true);
 		}
+		new FlxTimer().start(1.0 - play.warnAhead(), function(_)
+		{
+			var arrow:FlxSprite = right ? arrowRight : arrowLeft;
+			if (!bendyActOn || arrow == null) return;
+			arrow.alpha = 1;
+			arrow.animation.play('idle', true);
+			play.earsCue();
+		});
 		new FlxTimer().start(1.0, function(_)
 		{
 			if (!bendyActOn) return;
-			var arrow:FlxSprite = right ? arrowRight : arrowLeft;
-			if (arrow != null)
-			{
-				arrow.alpha = 1;
-				arrow.animation.play('idle', true);
-			}
 			new FlxTimer().start(0.6, function(_)
 			{
 				runHudAnim('idle');
@@ -1353,7 +1360,10 @@ class CrossedOutNightmareStage extends CrossedOutStage
 			});
 			new FlxTimer().start(0.95, function(_) bendyLand(right));
 			// el bot se aparta
-			if (play.cpuControlled && bfIsLeft != right) new FlxTimer().start(0.1, function(_) if (allowRunning) bfMechDodge());
+			if (play.cpuControlled && !CrossedOutStage.noDodge && bfIsLeft != right) new FlxTimer().start(0.1, function(_) if (allowRunning) bfMechDodge());
+			// carta o bloque cafe: si nadie lo ha hecho ya, tambien (correr tarda 0,5 s y Bendy cae a los 0,95)
+			if (!play.cpuControlled || CrossedOutStage.noDodge) new FlxTimer().start(0.25, function(_)
+				if (allowRunning && !inputSpacePressed && bendyActOn && bfIsLeft != right && play.autoDodge()) bfMechDodge());
 		});
 		new FlxTimer().start(2.0, function(_) if (bendyActOn) FlxG.sound.play(Paths.sound(NM + 'bendy/nmbendy_land'), 0.6));
 	}
@@ -1370,7 +1380,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		// si cae donde esta BF, muerte
 		new FlxTimer().start(0.1, function(_)
 		{
-			if (!bendyActOn || bfIsLeft == bendyOnRight || play.cpuControlled) return;
+			if (!bendyActOn || bfIsLeft == bendyOnRight || (play.cpuControlled && !CrossedOutStage.noDodge)) return;
 			if (healthTweenObj != null) healthTweenObj.cancel();
 			play.health -= 999;
 		});

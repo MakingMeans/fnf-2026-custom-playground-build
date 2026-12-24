@@ -25,7 +25,7 @@ class CardLife
 	/** Lo que se gana de verdad al ganar `count` (carta verde: la mitad, acumulando lo que sobra). */
 	public function gain(count:Int):Int
 	{
-		if (count <= 0 || !Cards.on('green')) return count;
+		if (count <= 0 || !Cards.on('green') || Items.freeCards()) return count;
 		gained += count * Cards.GREEN_HEAL;
 		var kept:Int = Math.floor(gained + 0.0001);
 		gained -= kept;
@@ -43,21 +43,31 @@ class CardLife
 			if (paid < count) used('orange');
 			count = paid;
 		}
-		if (count <= 0 || !Cards.on('yellow')) return count;
-		var roll:Float = FlxG.random.float(0, 100);
-		if (roll < Cards.YELLOW_FREE)
+		return count > 0 ? count * roll() : count;
+	}
+
+	/**
+	 * El dado de la carta amarilla (23/12/2026: vale para todo lo que una cancion cuente en pantalla, no solo la vida: miedo, calor,
+	 * seguidores...). Por cuanto se multiplica lo que empeora ese golpe: 0 (la mitad de las veces), 2 (una de cada veinte) o 1. Sin la
+	 * carta, siempre 1.
+	 */
+	public static function roll():Int
+	{
+		if (!Cards.on('yellow')) return 1;
+		var dice:Float = FlxG.random.float(0, 100);
+		if (dice < Cards.YELLOW_FREE)
 		{
 			used('yellow');
 			FlxG.sound.play(Paths.sound('danmaku/graze'), 0.5);
 			return 0;
 		}
-		if (roll < Cards.YELLOW_FREE + Cards.YELLOW_DOUBLE)
+		if (dice < Cards.YELLOW_FREE + Cards.YELLOW_DOUBLE && !Items.freeCards())
 		{
 			used('yellow');
 			FlxG.sound.play(Paths.sound('danmaku/boss_hit_low'), 0.5);
-			return count * 2;
+			return 2;
 		}
-		return count;
+		return 1;
 	}
 
 	/** Lo que quita de verdad un "veneno" que quitaria `count` (carta roja: nada). */

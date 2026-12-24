@@ -886,10 +886,17 @@ class DustinStage extends CodenameStage
 		if (!ClientPrefs.data.flashing && p[8] == true) c = FlxColor.fromRGBFloat(c.redFloat * 0.5, c.greenFloat * 0.5, c.blueFloat * 0.5);
 		spr.color = c;
 		var target:Float = CodenameStage.num(p[2], 1);
-		if (p[0] == false) spr.alpha = target;
+		var running:FlxTween = covererTweens.get('coverer');
+		if (p[0] == false)
+		{
+			// el tween que ya tenia que haber acabado se para: va unos milisegundos por detras de la cancion y, si termina
+			// despues de este valor, lo pisa (Perseverance se quedaba en negro 18 s, con el Blaster y su cartel de ESPACIO)
+			if (running != null && Conductor.songPosition >= covererEnd) running.cancel();
+			spr.alpha = target;
+		}
 		else
 		{
-			var running:FlxTween = covererTweens.get('coverer');
+			covererEnd = Conductor.songPosition + Conductor.stepCrochet * CodenameStage.num(p[3], 4);
 			if (running != null) running.cancel();
 			covererTweens.set('coverer', FlxTween.tween(spr, {alpha: target}, stepTime(p[3]), {ease: CodenameStage.easeOf(p[4], p[5])}));
 		}
@@ -898,6 +905,9 @@ class DustinStage extends CodenameStage
 
 	/** Camara en la que esta ahora el Screen Coverer ('camGame' o 'camHUD'). */
 	var covererCam:String = 'camHUD';
+
+	/** Milisegundo de la cancion en el que tiene que acabar el tween del Screen Coverer. */
+	var covererEnd:Float = 0;
 
 	/** Aviso a la cancion de un Screen Coverer (Cornered quita la nieve mientras tapa camGame). */
 	function onCoverer(camName:String, alpha:Float) {}
@@ -927,6 +937,10 @@ class DustinStage extends CodenameStage
 			function(v:Float) barsSize = v);
 	}
 
+	/** Carta o bloque verde: las canciones que lo digan no enseñan las barras negras que tapan la pantalla (Bonetravaganza, Kinemorto). */
+	function barsHidden():Bool
+		return false;
+
 	function updateScreenFx()
 	{
 		for (spr in coverers)
@@ -941,7 +955,7 @@ class DustinStage extends CodenameStage
 			var h:Float = Math.max(0, barsSize);
 			coverScreenRect(bars[0], barsCam, -150, -10, FlxG.width + 300, h);
 			coverScreenRect(bars[1], barsCam, -150, FlxG.height - h + 10, FlxG.width + 300, h);
-			for (bar in bars) bar.visible = h > 0.2;
+			for (bar in bars) bar.visible = h > 0.2 && !barsHidden();
 		}
 	}
 

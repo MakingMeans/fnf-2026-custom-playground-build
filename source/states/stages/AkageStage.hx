@@ -283,6 +283,8 @@ class AkageStage extends VSliceStage
 		var play:PlayState = PlayState.instance;
 		if (scaryActive)
 		{
+			// bloque naranja: mientras dura, aqui si se cura
+			if (play.blockOn('orange')) scaryCap = Math.max(scaryCap, Math.min(play.health, 2));
 			if (play.health > scaryCap) play.health = scaryCap;
 			if (play.health < 0.05) play.health = 0.05;
 		}
@@ -329,6 +331,8 @@ class AkageStage extends VSliceStage
 				iconMiku.visible = mikuBar.visible = on;
 			case 'Toggle TetoScary Icon':
 				scaryActive = on;
+				play.noHealing = on; // de 60 a 70 s la vida no sube: carta naranja, los fallos quitan la mitad
+				if (on && backend.Cards.on('orange') && play.cardHud != null) play.cardHud.use('orange');
 				scaryCap = on ? FlxMath.bound(play.health, 0.05, 2) : 2;
 				iconTetoScary.visible = on;
 				if (on) tetoBar.visible = true;

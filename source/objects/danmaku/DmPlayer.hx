@@ -1,5 +1,6 @@
 package objects.danmaku;
 
+import backend.DanmakuData;
 import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import objects.danmaku.DmSprite.DmTarget;
@@ -34,20 +35,20 @@ class DmPlayer
 	static inline final HOMING_DAMAGE:Float = 0.2;
 	static inline final LASER_SPEED:Float = 500;
 	static inline final LASER_DAMAGE:Float = 0.4;
-	static inline final HIT_SIZE:Float = 15; // los enemigos miden 32
+	/** Los dibujos de 48 de GPT: donde cae el punto de impacto dentro de la celda (el talle), desde su esquina. */
 	/** Giro de los yin-yang de Reimu: 1,8 rad/s en ToD (YingYangOrb.ts). */
 	static inline final SPIN_SPEED:Float = 103;
 
 	public static final STYLES:Map<String, DmStyle> = [
 		'reimu' => {
-			speed: 150, focusSpeed: 60, frameTime: 0.07, shot: 'shot_reimu', option: 'option_reimu', color: 0xFFFFD000,
-			spots: [[[0, -28]], [[-28, 0], [28, 0]], [[0, -30], [-26, 15], [26, 15]], [[-24, -20], [24, -20], [-24, 16], [24, 16]]],
-			focusSpots: [[[0, -20]], [[-16, -4], [16, -4]], [[0, -22], [-14, 10], [14, 10]], [[-16, -14], [16, -14], [-16, 8], [16, 8]]]
+			speed: 150, focusSpeed: 60, frameTime: 0.07, shot: 'reimu_ofuda', option: 'reimu_yin_yang_0', color: 0xFFFFD000,
+			spots: [[[0, -34]], [[-33, 0], [33, 0]], [[0, -36], [-31, 16], [31, 16]], [[-29, -22], [29, -22], [-29, 18], [29, 18]]],
+			focusSpots: [[[0, -28]], [[-21, -10], [21, -10]], [[0, -30], [-20, 10], [20, 10]], [[-21, -18], [21, -18], [-21, 10], [21, 10]]]
 		},
 		'marisa' => {
-			speed: 180, focusSpeed: 70, frameTime: 0.08, shot: 'shot_marisa', option: 'option_marisa', color: 0xFFFFE06E,
-			spots: [[[0, -28]], [[-28, 0], [28, 0]], [[-24, 0], [0, -28], [24, 0]], [[-30, 0], [-10, 0], [10, 0], [30, 0]]],
-			focusSpots: [[[0, -24]], [[0, -30], [0, -18]], [[0, -32], [0, -22], [0, -12]], [[0, -34], [0, -24], [0, -14], [0, -4]]]
+			speed: 180, focusSpeed: 70, frameTime: 0.08, shot: 'marisa_estrella', option: 'marisa_orbe', color: 0xFFFFE06E,
+			spots: [[[0, -34]], [[-33, 0], [33, 0]], [[-31, 4], [0, -34], [31, 4]], [[-34, 6], [-14, -32], [14, -32], [34, 6]]],
+			focusSpots: [[[0, -30]], [[0, -40], [0, -28]], [[0, -50], [0, -39], [0, -28]], [[0, -58], [0, -48], [0, -38], [0, -28]]]
 		}
 	];
 
@@ -55,13 +56,13 @@ class DmPlayer
 	public var style(default, null):DmStyle;
 	public var x:Float = 0;
 	public var y:Float = 0;
-	/** El punto de impacto, en un pixel entero: de ahi cuelga todo el dibujo. */
-	public var hitX(default, null):Int = 0;
-	public var hitY(default, null):Int = 0;
+	/** El punto de impacto, en un pixel de pantalla (medio del campo): de ahi cuelga todo el dibujo. */
+	public var hitX(default, null):Float = 0;
+	public var hitY(default, null):Float = 0;
 	public var power:Float = 1;
 	public var focused:Bool = false;
 	public var visible:Bool = true;
-	public var silent:Bool = false;
+	public var sfx:DmSound = null; // sin el, no suena (la muestra de la pantalla de elegir)
 
 	public var body(default, null):FlxSprite;
 	public var options(default, null):Array<DmSprite> = [];
@@ -75,6 +76,10 @@ class DmPlayer
 	var moved:Bool = false;
 	/** Grados que lleva girados el yin-yang de Reimu (todos a la vez, como en ToD). */
 	var spin:Float = 0;
+	static inline final RING_SPIN:Float = 60; // grados por segundo del engranaje de FOCUS
+	/** Con los dibujos de GPT se inclina al moverse de lado. */
+	var lastX:Float = 0;
+	var placed:Bool = false;
 
 	public function new(atlas:FlxAtlasFrames, who:String, outfit:String)
 	{
@@ -83,12 +88,14 @@ class DmPlayer
 		style = STYLES.get(who);
 		body = new FlxSprite();
 		body.frames = atlas;
-		body.antialiasing = false;
+		body.antialiasing = !DanmakuData.originalArt;
 		wear(outfit);
 		for (i in 0...4)
 		{
 			var orb:DmSprite = new DmSprite(atlas);
-			orb.frameTo(style.option);
+			// el yin-yang de Reimu gira entero (su primer dibujo); el orbe de Marisa trae sus cuatro
+			if (who == 'reimu') orb.frameTo(style.option);
+			else orb.wearSkin(style.option);
 			options.push(orb);
 		}
 		shots = new FlxTypedGroup<DmShot>();
@@ -97,16 +104,18 @@ class DmPlayer
 		ring.frameTo('focus_ring');
 		hitbox = new DmSprite(atlas);
 		hitbox.frameTo('hitbox');
-		// el dibujo de ToD (canvas de Player.ts, rasterizado ya a la escala de nuestro campo; 22/12/2026): sin escalar. La zona de choque
-		// (`HITBOX_RADIUS`) no depende de el
+		// el engranaje y el punto de Touhou 11 (23/12/2026). La zona de choque (`HITBOX_RADIUS`) no depende de ellos
 	}
 
 	public function wear(outfit:String)
 	{
 		body.animation.destroyAnimations();
-		body.animation.addByPrefix('idle', '${who}_${outfit}_', Math.round(1 / style.frameTime), true);
+		body.animation.addByPrefix('idle', '${who}_${outfit}_', 10, true);
+		body.animation.addByPrefix('lean', 'lean_${who}_${outfit}_', 10, true);
 		body.animation.play('idle');
-		body.updateHitbox();
+		body.scale.set(DmSprite.UNIT, DmSprite.UNIT);
+		body.offset.set(0, 0);
+		body.origin.set(body.frameWidth / 2, body.frameHeight / 2);
 	}
 
 	public function speed():Float
@@ -118,14 +127,29 @@ class DmPlayer
 	/** Coloca el dibujo, los orbes (que se deslizan a su sitio al entrar y salir de FOCUS) y el punto de impacto. */
 	public function place(dt:Float)
 	{
-		hitX = Math.round(x);
-		hitY = Math.round(y);
-		body.setPosition(hitX - 16, hitY - 16);
+		// a pixel de pantalla (medio del campo): con los dibujos suaves, ir de dos en dos se notaba a tirones
+		hitX = Math.round(x * 2) / 2;
+		hitY = Math.round(y * 2) / 2;
+		// la fila de abajo de la hoja mira a la izquierda; hacia la derecha, volteada
+		var side:Float = placed ? x - lastX : 0;
+		lastX = x;
+		placed = true;
+		var lean:Bool = Math.abs(side) > 0.2;
+		if (dt > 0 && body.animation.curAnim != null)
+		{
+			var want:String = lean ? 'lean' : 'idle';
+			if (body.animation.curAnim.name != want) body.animation.play(want);
+			if (lean) body.flipX = side > 0;
+			else body.flipX = false;
+		}
+		body.setPosition(hitX - body.frameWidth / 2, hitY - body.frameHeight / 2); // en los de Touhou, el punto de impacto es el centro del dibujo
 		body.visible = visible;
 		ring.visible = hitbox.visible = focused && visible;
-		// los dos dibujos llevan su centro en una esquina de pixel (tamano par): quedan exactos sobre el punto de impacto
-		ring.setPosition(hitX - ring.frameWidth / 2, hitY - ring.frameHeight / 2);
-		hitbox.setPosition(hitX - hitbox.frameWidth / 2, hitY - hitbox.frameHeight / 2);
+		ring.cx = hitbox.cx = hitX;
+		ring.cy = hitbox.cy = hitY;
+		if (!DanmakuData.originalArt) ring.angle = (ring.angle + RING_SPIN * dt) % 360; // las aspas de antes no giran
+		ring.place();
+		hitbox.place();
 
 		var count:Int = orbs();
 		var spots:Array<Array<Float>> = count > 0 ? (focused ? style.focusSpots : style.spots)[count - 1] : [];
@@ -151,7 +175,8 @@ class DmPlayer
 			}
 			orb.cx += (spots[i][0] - orb.cx) * slide;
 			orb.cy += (spots[i][1] - orb.cy) * slide;
-			orb.setPosition(Math.round(hitX + orb.cx - orb.frameWidth / 2), Math.round(hitY + orb.cy - orb.frameHeight / 2));
+			orb.tick(dt);
+			orb.setPosition(hitX + orb.cx - orb.frameWidth / 2, hitY + orb.cy - orb.frameHeight / 2);
 		}
 	}
 
@@ -168,6 +193,7 @@ class DmPlayer
 		{
 			if (s == null || !s.exists) continue;
 			s.age += dt;
+			s.tick(dt);
 			if (s.homing > 0)
 			{
 				if (s.age >= HOMING_LIFE)
@@ -195,7 +221,7 @@ class DmPlayer
 			}
 			for (t in targets)
 			{
-				if (!t.open || !t.exists || Math.abs(s.cx - t.cx) >= HIT_SIZE || Math.abs(s.cy - t.cy) >= HIT_SIZE) continue;
+				if (!t.open || !t.exists || Math.abs(s.cx - t.cx) >= t.half || Math.abs(s.cy - t.cy) >= t.half) continue;
 				s.kill();
 				hit(t, s.damage);
 				break;
@@ -220,26 +246,27 @@ class DmPlayer
 
 	function fire()
 	{
-		for (side in [-6, 6]) addShot(style.shot, x + side, y - 10, -Math.PI / 2, SHOT_SPEED, 1);
+		for (side in [-7, 7]) addShot(style.shot, x + side, y - 20, -Math.PI / 2, SHOT_SPEED, 1);
 		for (i in 0...orbs())
 		{
 			var orb:DmSprite = options[i];
-			if (who == 'marisa') addShot('laser', x + orb.cx, y + orb.cy, -Math.PI / 2, LASER_SPEED, LASER_DAMAGE);
+			if (who == 'marisa') addShot('marisa_laser', x + orb.cx, y + orb.cy, -Math.PI / 2, LASER_SPEED, LASER_DAMAGE);
 			else
 			{
 				// los de los lados salen abiertos; con FOCUS, casi rectos y persiguiendo mas
 				var side:Float = Math.abs(orb.cx) < 4 ? 0 : (orb.cx < 0 ? -1 : 1);
-				addShot('homing', x + orb.cx, y + orb.cy, -Math.PI / 2 + side * (focused ? 0.08 : 0.35), HOMING_SPEED, HOMING_DAMAGE).homing = focused ? 4.5 : 2.5;
+				addShot('reimu_buscador', x + orb.cx, y + orb.cy, -Math.PI / 2 + side * (focused ? 0.08 : 0.35), HOMING_SPEED, HOMING_DAMAGE).homing = focused ? 4.5 : 2.5;
 			}
 		}
 		soundToggle = !soundToggle;
-		if (soundToggle && !silent) FlxG.sound.play(Paths.sound('danmaku/shot'), 0.25);
+		if (soundToggle && sfx != null) sfx.play('shot', x);
 	}
 
 	function addShot(frame:String, x:Float, y:Float, dir:Float, speed:Float, damage:Float):DmShot
 	{
 		var s:DmShot = shots.recycle(DmShot, function() return new DmShot(atlas));
-		s.frameTo(frame);
+		s.wearSkin(frame);
+		s.alpha = 0.55; // son mas grandes que los de antes: bien transparentes para que no se confundan con las balas
 		s.cx = x;
 		s.cy = y;
 		s.dir = dir;

@@ -10,8 +10,8 @@ solo después de los personajes, los fondos; 5) un zip nuevo con todo para GPT. 
 
 ## Estado (22/12/2026): lo que ha llegado
 
-**Por ahora se usan solo los sprites de combate y los proyectiles** (decisión suya, 22/12/2026). Los retratos y el arte de spell card **los debe él**.
-Combate y proyectiles **ya están limpios y reducidos a 1x** (22/12) y **los proyectiles tienen ya su animación** (23/12, vista y aprobada por él); nada está metido en el juego.
+**Por ahora se usan solo los sprites de combate y los proyectiles** (decisión suya, 22/12/2026). Los retratos y el arte de spell card **llegaron el 23/12**, y no son de GPT: ver «Entrega del 23/12/2026».
+Combate y proyectiles **ya están limpios y reducidos a 1x** (22/12) y **los proyectiles tienen ya su animación** (23/12, vista y aprobada por él). **Metidos en el juego el 23/12**: Reimu y Marisa (con Kourindou y PC-98), Cirno, Meiling y las jefas de los castillos 1, 2, 4 y 5, con sus balas (`docs/specs/danmaku.md`, «Dibujos de GPT»). El resto de personajes, cuando sus castillos se enganchen.
 
 Sus originales, en `C:\Users\david\Downloads\spr` (no se tocan). Copias ordenadas en `.claude/prompt-gpt-personajes/resultados/`: una carpeta por
 personaje (`01_remilia` … `20_meiling`) con `combate/`, `proyectiles/` y `aparte/` (retratos y spells); `LEEME.md` dice de qué archivo sale cada
@@ -27,11 +27,16 @@ jugadoras 384x96). Láminas en `resultados/_laminas/` (`lamina-combate.png`, `la
 | Reimu, PC-98 | sí | | falta | falta |
 | Marisa, normal | sí | sí (valen para todos sus trajes) | sí (8 caras) | sí |
 | Marisa, PC-98 | sí | | falta | falta |
-| Marisa, Kourindou | falta | | falta | falta |
+| Marisa, Kourindou | sí (llegó el 23/12) | | falta | falta |
 | Guerra lunar (las dos) | falta | | falta | falta |
 | Sanae, Cirno | sí | sí | sí | sí |
 | Suwako | sí | sí | sí | falta |
 | Koishi, Satori, Sakuya, Flandre, Mokou, Youmu, Utsuho, Rin, Yuyuko, Kaguya, Aya, Nitori, Alice, Meiling | sí | sí | faltan | faltan |
+| Reimu negra y Marisa azul oscuro (trajes de color nuevos, 23/12) | sí (cambio de paleta) | | sí (13.5) | sí (13.5) |
+
+Las columnas de retratos y spell card de esta tabla son las de los dibujos de GPT, que ya no se usan: desde el 23/12 los retratos y el arte de
+carta salen de Touhou 12.3, Soku2 y 13.5, y **los trajes de Kourindou y PC-98 no tienen retrato propio** (usan los de por defecto). Ver «Entrega
+del 23/12/2026».
 
 **Técnica (combate y proyectiles).** Menos Remilia, todo está en bloques exactos, con magenta `#FF00FF` puro, sin suavizado ni halos, y se reduce sin
 perder un píxel:
@@ -167,6 +172,72 @@ flojos también, porque a GPT no le quedan tokens.
 - Dos píxeles sueltos: el color de la boca de Youmu en el pelo (al moverse) y una mancha morada en el gorro de Yuyuko (quieta).
 - Los huecos de 1-2 px que quedan dentro de algunos dibujos se dejan: son separaciones entre piezas (mechones, cordones, cristales).
 
+## Entrega del 23/12/2026: traje de Marisa, retratos, objetos y fondos
+
+**Metida en el juego el 23/12/2026** (`docs/specs/danmaku.md`, «Retratos y arte de carta»). Pendiente de su prueba a mano.
+
+Lo pidió el 23/12 y **lo implementa la sesión principal**. Todo queda preparado, con el nombre que usa el juego, en
+`.claude/prompt-gpt-personajes/entrega-2026-12-23/` (local), con láminas en `laminas/`. Sus originales están en `Downloads` y no se tocan.
+
+- **Marisa de Kourindou** (`marisa/marisa_kourindou_combate.png`, 384x96; también en `resultados/03_marisa/limpio/`). Llegó en bloques exactos de
+  6x6, sin boca y con los ojos ya en el estilo de las demás: solo se ha reducido, sin retocar nada. Usa los 14 colores de la Marisa normal, su
+  mismo pelo y su mismo balanceo; cambian el sombrero y el vestido. Está en `_laminas/todos-los-sprites.gif` y en `_laminas/marisa-kourindou.png`.
+- **Retratos de diálogo, con expresiones** (`expresiones/<id>/<cara>.png`; datos en `retratos.json`). La carpeta definitiva es
+  `Downloads\definitiva-portraits-and-spells` (llegó el mismo 23/12, después de una primera sin expresiones): **están los 20 personajes**, cada
+  uno con nueve caras, que en la entrega llevan nombre en inglés: `neutral`, `happy`, `confident`, `determined`, `angry`, `confused`, `worried`,
+  `surprised` y `defeated`. Once salen de **Touhou 12.3**, cinco de **Soku2**, el mod de fans (Flandre, Kaguya, Mokou, Rin y Satori; sus autores,
+  en `creditos-soku2.txt`), y **Reimu, Marisa, Koishi y Nitori de Touhou 13.5**. Los de 12.3 y Soku2 son lienzos de 512x512; los de 13.5 son más
+  grandes y van a 0,8 de la escala de los demás para que las cabezas casen. Los cuatro de 13.5 están **recolocados**: el dibujo es el suyo píxel a
+  píxel, pero cada cara va en un lienzo con el personaje centrado, así que todos los retratos se colocan igual (centro del lienzo y borde de
+  abajo). Traen además versiones para el lado derecho (`<cara>_r`) y poses de más (`_extra/`). El `determined` de Utsuho es un cuadro con fondo, no un recorte: en su lugar, `confident`. Siguen sin retrato Mystia, Rumia y
+  Daiyousei. Láminas: `laminas/expresiones-1.png` y `-2.png`.
+- **Ilustración grande y arte de carta** (`retratos/<id>.png` y `spells/<id>.png`): una ilustración (640x480) y un arte de carta (512x512) por
+  personaje; los de los cuatro de 13.5, con otros tamaños. Sus archivos se llaman `chirno`, `meirin` y `orin`; en la entrega van como
+  `cirno`, `meiling` y `rin`. En Aya, Mokou, Satori y Rin el arte de carta es el mismo dibujo de la ilustración. Todo esto sustituye a los
+  retratos de píxel de GPT de `aparte/`, que ya no se usan.
+- **Diálogo al estilo de Touhou** (decisión suya): estos retratos no caben en el recuadro de 66x66 de hoy. Los personajes salen **de pie sobre el
+  cuadro de diálogo y el texto queda debajo**. Mi maqueta (`laminas/dialogo-maqueta.png`), hecha ya con las expresiones y **aprobada por él el
+  23/12** («me parecen perfectas»): la jugadora a la
+  izquierda y la jefa a la derecha, volteada; quien habla, en claro y delante, y la otra, oscurecida; a 0,8 de su tamaño y con el corte de abajo
+  tapado por el cuadro. Las caras que usan hoy los diálogos y no existen con ese nombre: `smile`, `smug` y `playful` pasan a `confident`, `tuff`
+  a `determined` y `weak` a `defeated` (propuesta mía).
+- **Reimu y Marisa usan los retratos de Touhou 13.5** (lo eligió él el 23/12, después de ver las dos versiones en
+  `laminas/reimu-marisa-12.3-y-13.5-caras.png` y `-dialogo.png`): «Quiero que uses las de 13.5, pero acomodarlas como hiciste con las de koishi y
+  nitori». Van a la misma escala, 0,8. Son los únicos personajes repetidos entre 12.3 y 13.5. Su ilustración grande y su arte de carta pasan
+  también a los de 13.5.
+- **Retoques de color en esos retratos de 13.5** (los pidió él el 23/12; son los únicos dibujos de la entrega que se han tocado, y solo de
+  color: el trazo, la silueta y el lienzo son los mismos píxel a píxel):
+  - **Reimu lleva el pañuelo del cuello amarillo**, como en los de 12.3 (en 13.5 es azul), **en todas**: las nueve caras, sus `_r`, las poses de
+    `_extra/`, la ilustración y el arte de carta, y también en sus trajes de color.
+  - **Marisa lleva por defecto el traje y el sombrero casi negros** (en 13.5 son azul marino): «el color default debe ser más un negro que un
+    azul». Es un gris carbón con un punto de violeta que conserva los brillos del sombrero.
+  - **Los originales están guardados** por si se arrepiente: `alternativas/reimu-13.5-original/` y `alternativas/marisa-13.5-original/`
+    (expresiones, `retrato.png` y `spell-card.png`, tal como venían).
+- **Cuatro colores de traje por personaje** (decisión suya, 23/12): **Reimu rojo, azul, verde y negro; Marisa negro, azul oscuro, morado y
+  verde.** Dos son nuevos: la Reimu negra y la Marisa azul oscuro, que es el azul de sus retratos de 13.5.
+  - **Retratos de cada traje de color** (`trajes/<quien>_<traje>/`: `reimu_blue`, `reimu_green`, `reimu_black`, `marisa_blue`, `marisa_green` y
+    `marisa_purple`): las nueve caras con el mismo nombre, medidas y colocación que las de por defecto, sus `_r`, y `retrato.png` y
+    `spell-card.png`. Los de `marisa_blue` son el dibujo de 13.5 sin retocar. En Reimu solo cambia el rojo de la ropa: los amuletos de la mano,
+    los símbolos de la expresión («!?», la vena del enfado) y la cara siguen como estaban.
+  - **Sprites de combate de los dos nuevos** (`reimu/reimu_black_combate.png` y `marisa/marisa_blue_combate.png`, 384x96; también en
+    `resultados/…/limpio/`): la hoja normal con otra paleta, como los demás trajes de color. Las paletas, para `tools/danmaku_gpt.py`, en
+    `trajes_combate.json`. Los nombres que propongo en el juego: BLACK DRESS para Reimu y BLUE DRESS para Marisa.
+  - **Kourindou y PC-98 no tienen retrato propio** («deséchalas»): con esos trajes salen los retratos de por defecto. Lo intenté con los de 13.5
+    y no quedaba bien, porque son otra ropa, no otro color.
+  - Láminas: `laminas/trajes-reimu.png`, `trajes-marisa.png`, `trajes-combate.png` y `dialogo-trajes.png`. **Vio los colores y los aprobó el
+    23/12** («Sí me valen»): el amarillo, el negro de Marisa y el gris de la Reimu negra, que había elegido yo.
+  - **Cómo se consiguen los dos nuevos** (23/12): los vende Gaster, como los otros de color, **o, por ver, se desbloquean con canciones de
+    tema Touhou** («ya esa es la idea o ver si son desbloqueables con canciones temáticas de touhou»). Sin cerrar: mientras no lo decida, Gaster.
+- **`alternativas/`, solo para tenerlo guardado**: los originales de 13.5 de las dos (punto anterior), lo de Touhou 12.3 de Reimu y de Marisa (nueve caras, ilustración y arte de carta) y, como pidió
+  él, **dos recolores de esa Reimu de 12.3**: `reimu-12.3-negro` (lo rojo, en negro grisáceo) y `reimu-12.3-blanco` (en blanco grisáceo). **No son
+  retratos de ningún traje** («esto no es para hacer portraits de las skins») y no se usan en el juego. Solo cambia el rojo de la ropa; la cara,
+  el pañuelo amarillo y la marca de enfado se quedan como estaban. Lámina: `laminas/reimu-12.3-recolores.png`.
+- **Objetos y castillos** (`objetos/`, de `Downloads\items-castillos-smw`): los 35 objetos de 16x16 que se le pidieron a GPT, con su id del juego
+  y el contorno negro completo, y los cinco castillos en ruinas, ya montados en `ruins.png` (240x52, las mismas cinco celdas y las mismas cajas
+  que la hoja de hoy). Cinco dibujos más (`provisionales_no_implementar/`: diplopia, plan_c, r_key, steam_sale y twitter_old) no son de ningún
+  objeto del juego: **preguntarle para qué son**.
+- **Fondos**: sección 4.
+
 ## Reglas para todo lo que dibuje GPT
 
 - **Tamaño 48** (decisión suya): las jefas y las jugadoras caben en 48x48 píxeles. Remilia ya salió de ese tamaño (unos 48x46).
@@ -177,6 +248,8 @@ flojos también, porque a GPT no le quedan tokens.
 - Que lo baje en **PNG**, no en webp. La de Remilia llegó en webp comprimido y tiene los bordes sucios.
 - Las jugadoras se ven **de espaldas**, como ahora y como en Touhou; las jefas, de frente.
 - Los rasgos se sacan de la referencia, pero el dibujo es nuevo. Ni se calca ni se copia nada de los juegos de ZUN (regla del 21/12).
+  **Excepción del 23/12 (decisión suya):** los retratos y el arte de carta son los de Touhou 12.3, Soku2 y Touhou 13.5, y los fondos de los danmakus, texturas
+  de Touhou 6 a 16. Los sprites de combate, las balas y los patrones siguen siendo propios.
 
 ## 1. Remilia (castillo 14)
 
@@ -239,10 +312,36 @@ castillos 4, 7 y 12 (hoy jefas o jefas intermedias) y con Daiyousei en el 8, ya 
 
 Lo que le pido a GPT de cada una (rasgos, tamaños y balas), en `.claude/prompt-gpt-personajes/PROMPT_MAESTRO.md`: un solo prompt que se pega una vez; GPT va pieza a pieza por la cola, espera «ok» o correcciones y sigue solo (lo pidió el 21/12). El mismo contenido, prompt por prompt, en `PROMPT_POR_PASOS.md`.
 
-## 4. Fondos (después de los personajes)
+## 4. Fondos (elegidos el 23/12)
 
-Se planean cuando estén los personajes. Huecos que hay hoy: el campo de cada castillo (`danmaku/fields/castleN`, 14), el fondo de sus spell cards
-(`danmaku/spells/castleN`, 14) y el marco de la pantalla (`danmaku/frames/castleN`, 14).
+Dejó las texturas de Touhou 6 a 16 en `Downloads\fondos-touhou-danmaku` y me pidió elegir las de cada danmaku. Están hechas a medida en
+`entrega-2026-12-23/fondos/` (`castleN_field.png` y `castleN_spell.png`; `fondos.json` dice de qué textura sale cada una y
+`herramientas/fondos.py` las rehace). Lámina con jefa, jugadora y balas encima: `laminas/fondos.png`.
+
+- **Campo**: 320 px de ancho, se repite hacia abajo sin costura (las texturas con corte van en espejo, 320x640), con sus colores y oscurecido
+  hasta una luminancia media de 25 a 38 (los de hoy, de 26 a 35), con los brillos topados para que no tapen las balas.
+- **Carta**: cuadrada, de 256 a 512 px. El juego la estira, la oscurece y la hace girar en dos capas, así que son texturas o motivos redondos.
+- El campo va con el mundo y la carta con la jefa prevista en la sección 3. El marco (`frames/castleN`) se queda como está.
+
+| Nivel | Jefa | Campo | Carta |
+|---|---|---|---|
+| castle1 (W1) | Suwako | TH09 `world00`, hierba con flores | TH10 `cdbg07b`, las ranas, sobre morado oscuro |
+| castle2 (W2) | Satori | TH11 `stage03d`, suelo rojo agrietado | TH11 `cdbg04a` con el ojo de `cdbg04b` |
+| castle3 (W3) | Cirno | TH09 `world05`, cristal azul | TH14 `stg4bg2`, picos de hielo |
+| castle4 (W4) | Rin | TH11 `stage05a` y `stage05b`, fuego bajo una costra | TH11 `cdbg05a` con las ruedas de `cdbg05b` |
+| castle5 (W5) | Sakuya | TH12 `stage03a`, planchas de metal | TH06 `eff05`, el reloj |
+| castle6 (W6) | Youmu | TH15 `st01a`, copas de árboles | TH07 `eff05` |
+| castle7 (W7) | Alice | TH13 `world2`, hojas en penumbra | TH07 `eff03` |
+| castle8 (W8) | Nitori | TH15 `stage06a`, el mar | TH10 `cdbg03a` |
+| castle9 (W9) | Aya | TH10 `stg4bg`, la cascada | TH10 `cdbg04a` |
+| castle10 (W10) | Sanae | TH10 `stg3bg3` con los nenúfares de TH09 `world10` | TH10 `cdbg05a` |
+| castle11 (W11) | Yuyuko | TH16 `stage04a`, nubes de nieve (enfriadas) | TH07 `eff06b` |
+| castle12 (W12) | Kaguya | TH15 `stg3bg1`, estrellas | TH08 `eff06`, la luna |
+| castle13 (W13) | Utsuho | TH11 `stage05a_stage06` y `stage05b_stage06`, lava | TH11 `cdbg06b` con el sol de `cdbg06a` |
+| castle14 (W14) | Remilia | TH11 `stage03e`, planchas rojas | TH06 `eff06`, la luna roja |
+| W1X (propuesta) | Koishi | TH11 `stg7bg`, tablones | TH11 `cdbg07b`, rosas |
+| W2X (propuesta) | Mokou | TH10 `stg6bg2`, empedrado al rojo | TH08 `eff01b`, fuego |
+| W3X (propuesta) | Flandre | TH11 `stage04a`, damero rojo | TH06 `eff04`, vidriera |
 
 ## 5. Zip para GPT
 
@@ -257,3 +356,10 @@ hay hoy en el juego de Reimu, Marisa y Cirno, y los prompts (`PROMPT_MAESTRO.md`
 - Jugadoras inclinadas al moverse; un cuarto traje en la pantalla de elegir personaje.
 - El arte de spell card: al usar una bomba y cuando una jefa declara una spell card.
 - Las balas nuevas de cada jefa en el atlas del danmaku.
+- **De la entrega del 23/12** (lo implementa la sesión principal): el traje de Kourindou de Marisa; el diálogo con los retratos grandes de pie
+  sobre el cuadro; el arte de carta al declarar una spell card y al usar una bomba; los 35 objetos y los cinco castillos en ruinas; y los fondos
+  de campo y de carta de los 14 castillos.
+- **De los cuatro colores por personaje (23/12):** dos trajes nuevos en la lista (`black` de Reimu y `blue` de Marisa), con su paleta de combate
+  y su nombre en la pantalla de elegir; y que el diálogo, la ilustración y el arte de carta salgan con el traje que se lleva (`trajes/`). Los de
+  Kourindou y PC-98, con los de por defecto, que es lo que ya hace `playerPortrait` cuando falta el archivo. Los dos nuevos, a la venta en
+  Gaster como los otros de color, salvo que él decida desbloquearlos con canciones de tema Touhou.

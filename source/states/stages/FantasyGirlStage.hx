@@ -7,6 +7,8 @@ import objects.VideoSprite;
  * por el medio, cada una con su Miku y su fondo (stages/concert.lua):
  *  - The World Is Mine (78,3 s, "TWIM"), Rolling Girl (107,4 s, "RG") y Triple Baka (155,6 s, "TB"), con Teto y Neru.
  *  - Con el evento "camera", la camara cambia de zoom segun quien canta y se asoma mas hacia BF.
+ *  - Nuestro (W9, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): en los estribillos, **palmas con ESPACIO** (SpaceNotes, las de Execution Clap) donde
+ *    suena la caja (medida con .claude/lineas/mundos/palmas.py): una en cada compas y, en uno de cada dos, dos.
  *  - Intro en video la primera vez (en el mod, solo en modo historia; aqui como en los demas ports). Se salta con ESPACIO.
  */
 @:access(states.PlayState)
@@ -14,6 +16,13 @@ class FantasyGirlStage extends ConcertStage
 {
 	static inline final INTRO:String = 'project-funkin/intro';
 	static inline final ZOOM_TIME:Float = 0.5;
+
+	/** El compas (de cuatro tiempos de 600 ms), los estribillos en compases (desde, hasta) y donde cae la caja dentro de uno. */
+	static inline final BAR:Float = 2400;
+	static final CHORUS:Array<Array<Int>> = [[19, 28], [36, 42], [65, 73], [78, 82]];
+	static inline final CLAP:Float = 1950;
+	static inline final CLAP_EXTRA:Float = 750;
+	var claps:states.stages.objects.SpaceNotes;
 
 	var effect:FlxSprite;
 	var scream:FlxSprite;
@@ -105,6 +114,21 @@ class FantasyGirlStage extends ConcertStage
 		play.scoreTxt.size = 17;
 		play.scoreTxt.cameras = [camOther];
 		play.scoreTxt.x -= 380;
+
+		var times:Array<Float> = [];
+		for (part in CHORUS)
+			for (bar in part[0]...part[1])
+			{
+				if ((bar - part[0]) % 2 == 1) times.push(bar * BAR + CLAP_EXTRA);
+				times.push(bar * BAR + CLAP);
+			}
+		claps = new states.stages.objects.SpaceNotes(play, times, 'w9/clap', 'w9/clap');
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		if (claps != null) claps.update(elapsed);
 	}
 
 	function show(group:Array<FlxSprite>, on:Bool)
@@ -257,6 +281,7 @@ class FantasyGirlStage extends ConcertStage
 		#if VIDEOS_ALLOWED
 		intro = null;
 		#end
+		if (claps != null) claps.destroy();
 		super.destroy();
 	}
 }

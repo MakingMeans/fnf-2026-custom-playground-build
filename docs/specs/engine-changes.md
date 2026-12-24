@@ -20,13 +20,15 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `states/AchievementsMenuState.hx` | Reescrito: lista y carta (`title-and-menu.md`); los datos siguen siendo los de `backend/Achievements.hx` | `resetSelected()` |
 | `states/FreeplayState.hx` | Reescrito el 18/12/2026 al estilo de Hakurei II: carrusel de mods y tabla (`specs/freeplay.md`); lo cerrado sale como «? ? ?» | usa `OverworldData.lockedSongs()`, `CodesState.lockedCodeSongs()`, `data/freeplay.json` |
 | `states/StoryMenuState.hx` | `OverworldState.fromOverworld = false` al entrar | — |
-| `states/LoadingState.hx` | `loaded++` protegido con mutex | `loadedLock` (privado) |
+| `states/LoadingState.hx` | `loaded++` protegido con mutex; un solo grupo de hilos para toda la partida y todas las listas que comparten con el principal, bajo `mutex` (23/12/2026, ver "Trampas conocidas") | `loadedLock`, `mutex`, `threadPool` (privados) |
+| `backend/NativeLoad.hx` (nuevo, 23/12/2026) | Leer imágenes y sonidos desde un hilo sin que el juego se quede parado (ver "Trampas conocidas"); lo usan `LoadingState`, `BackgroundImageLoader` y `Paths` | `bitmap(file)`, `sound(file)`, `collect(compact)` |
 | `states/editors/MasterEditorMenu.hx` | Opción "Overworld Editor"; limpia `fromOverworld` | — |
 | `states/editors/ChartingState.hx` | Limpia `fromOverworld` en `create()` | — |
 | `backend/Difficulty.hx` | Solo `Hard`; `loadFromWeek()` ignora la semana | `defaultList = ['Hard']` |
 | `backend/Song.hx` | Si no existe el chart de la dificultad, cae al chart base | `static chartExists(path)` |
 | `backend/StageData.hx` | `vanillaSongStage()` siempre `'stage'` | — |
 | `backend/Achievements.hx` | Fuera `weekN_nomiss`, `weekend1_nomiss`, `roadkill_enthusiast` | — |
+| `states/PlayState.hx` (23/12/2026) | El bloqueo de teclas de la carta naranja también lo puede pedir un escenario (captcha de Machine Love); escenarios propios de Weathergirl, World is Mine y Machine Love elegidos por nombre en `vocaloid-video` | `forceKeyLock()`, `keysLocked()`, `pressKeyLock()` |
 | `backend/BaseStage.hx` | Nuevo gancho al final del update de PlayState | `updatePost(elapsed)` |
 | `backend/ClientPrefs.hx` | "GPU Caching" encendida por defecto (`cacheOnGPUDefaultOn`); acciones `dodge`, `attack` (18/12/2026), `dm_*`, `ow_*` y `note6k_*` (teclado y mando) | claves `dodge`, `attack` (Mayús / gatillo izquierdo), `dm_up/left/down/right/shoot/bomb/focus`, `ow_up/left/down/right/accept/back/explore/inventory`, `note6k_left/down/midleft/midright/up/right` |
 | `backend/InputFormatter.hx` | Nombre de la tecla o el botón que tiene puesto una acción | `static actionName(accion)` |
@@ -217,7 +219,8 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 - `Note.set_noteType`: un chart con `"splashSkin": ""` (los portados) dejaba la textura del splash vacía y cada nota
   acertada recargaba el splash tras buscar `images/.png` (cientos de `Bitmap not found` por canción); ahora vacío = null
   (el de siempre).
-- `LoadingState`: `loaded++` desde varios hilos perdía sumas y `loadAndSwitchState` esperaba para siempre (Cataclysm).
+- `LoadingState`: `loaded++` desde varios hilos perdía sumas y `loadAndSwitchState` esperaba para siempre (Cataclysm). Lo mismo con la cuenta de los personajes en
+  `prepareToSong` (`threadsCompleted`, 23/12/2026): 1 de unas 50 cargas se quedaba parada, con cualquier canción. Ahora va con candado y no empieza hasta que están todos apuntados.
 - PsychUI: un clic en una opción de un desplegable ya no marca la casilla ni pulsa el botón de debajo.
 
 ## Archivos nuevos
@@ -252,21 +255,40 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `states/stages/objects/` | `SonicHUD`, `SonicLyrics`, `SonicSplashes`, `DokiHUD`, `DustinHUD`, `GorefieldHUD`, `GorefieldTrail`, `HakureiHUD` | HUD, letras, splashes y rastros de los mods |
 | `states/stages/objects/` | `Prey*` (`Floors`, `HUD`, `Hazards`, `Lights`, `SkyParade`, `Splashes`), `DSWriting`, `ExtraSingers`, `BackgroundImageLoader`, `LazyCharacters` | Piezas de Prey, dibujo de No Party, cantantes extra (`extra-singers.json`), carga por fases en otro hilo (Cataclysm, Crossed Out, Choma), personajes a demanda (Bikini Horrors; `fromList` con una lista propia, Crossed Out) |
 | `substates/` | `GameOverCustom` | Base de los game over propios (ver arriba) |
-| `hxvlc/openfl/` | `Video` | Copia de la de hxvlc 2.0.1 con un arreglo (17/12/2026). Tapa a la de la librería porque `Project.xml` vuelve a poner `-cp source` al final (el `include.xml` de hxvlc añade su carpeta después de la nuestra y en Haxe gana la última). Ver "Trampas conocidas" |
+| `hxvlc/openfl/` | `Video` | Copia de la de hxvlc 2.0.1 que cambia cómo se enganchan al GC los hilos de VLC (17 y 23/12/2026). Tapa a la de la librería porque `Project.xml` vuelve a poner `-cp source` al final (el `include.xml` de hxvlc añade su carpeta después de la nuestra y en Haxe gana la última). Ver "Trampas conocidas" |
 | `substates/` | `MarioPauseSubState`, `SonicPauseSubState`, `WoCPauseSubState`, `GorefieldPauseSubState`, `DustinPauseSubState`, `HakureiPauseSubState` | Pausas propias, vía `PlayState.pauseMenuFactory` |
 
 Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (canciones portadas, códigos).
 
 ## Trampas conocidas
 
-- **hxvlc 2.0.1 cerraba el juego de vez en cuando al abrir un vídeo** (0xc0000005 en `Dynamic::operator()`, `Dynamic.h:304`): sus
-  callbacks, que corren en hilos de VLC, se registraban en el GC con `hx::SetTopOfStack((int *)99, true)` (el número 99 como
-  dirección) en vez de con la dirección de una variable local, como pide hxcpp (`docs/ThreadsAndStacks.md` de hxcpp). Así el GC
-  no miraba la pila de esos hilos y podía liberar un cierre de `MainLoop.runInMainThread` recién creado; el hilo principal lo
-  llamaba después. Pasaba sobre todo al cargar (3 de 63 cargas del pack Vocaloid el 17/12). Arreglado en
-  `source/hxvlc/openfl/Video.hx` (`int hxTop = 99; hx::SetTopOfStack(&hxTop, true)`), que gana a la de la librería por el
-  `<haxeflag name="-cp" value="source"/>` de `Project.xml`. Al actualizar hxvlc, mirar si la versión nueva lo trae arreglado y,
-  si es así, borrar la copia y esa línea; si no, rehacer la copia sobre la versión nueva.
+- **El juego se cerraba de vez en cuando con un vídeo** (0xc0000005 en `Dynamic::operator()`, `Dynamic.h:304`): el hilo principal llamaba a
+  un cierre de `MainLoop.runInMainThread` cuya memoria ya era de otro. Los callbacks de hxvlc corren en hilos de VLC, que se enganchan al GC y
+  se sueltan en cada aviso (unas 200 veces por segundo). Eran tres fallos, los tres arreglados en `source/hxvlc/openfl/Video.hx` (`VlcThreadScope`):
+  1. (17/12/2026) hxvlc pasaba el número 99 como cima de la pila y el GC no miraba la pila de esos hilos.
+  2. (23/12/2026) La cima era una variable local del callback: en release el compilador mete dentro el método de Haxe y sus datos pueden
+     quedar por encima. Ahora es la dirección de retorno.
+  3. (23/12/2026) **Carrera de hxcpp 4.3.2**: `hx::RegisterCurrentThread` saca un asignador usado del montón (`GetPooledAllocator`) y lo apunta en
+     la lista (`AddLocal`) con dos candados separados. Si el GC limpia entre los dos, ese asignador no se reinicia y reparte memoria que ya es de
+     otro. Pasaba en 1 de 68 cargas. Ahora se hace todo bajo `gThreadStateChangeLock`.
+  Demostrado con un programa aparte (`.claude/carrera-hxcpp/`, local): el enganche viejo revienta en milisegundos, el nuevo aguanta más de un
+  millón de avisos. Los hilos que crea Haxe (`Thread.create`) tienen la misma carrera al nacer: por eso hay que crear pocos y guardarlos (punto siguiente).
+  La copia gana a la de la librería por el `<haxeflag name="-cp" value="source"/>` de `Project.xml`. Al actualizar hxvlc o hxcpp, comprobar los
+  tres antes de quitarla; si no están arreglados, rehacer la copia sobre la versión nueva.
+- **La carga de una canción se quedaba parada alguna vez** (Godrays, una de unas 230 cargas, 23/12/2026). `LoadingState` tenía dos fallos de hilos:
+  1. **Listas compartidas sin candado**: `checkLoaded()` recorría y vaciaba `requestedBitmaps` mientras los hilos de carga escribían en él, y
+     `Paths.image`, `preloadSound` y `preloadCharacter` tocaban listas de los dos lados. En hxcpp un mapa que se vacía a la vez que se escribe se
+     rompe. Demostrado con un programa aparte (`.claude/carrera-hxcpp/Mapa.hx`, local): sin candado se cierra 3 de 3 veces en segundos; con
+     candado, 285.000 cargas sin fallos ni imágenes perdidas. El bloqueo exacto de Godrays no se volvió a dar dentro del juego.
+  2. **Tres grupos de hilos por carga** (`_startPool`) y solo se apagaba el último: unos 28 hilos parados más por cada canción, y cada hilo
+     nuevo pasa por la carrera de hxcpp de arriba. Ahora hay uno para toda la partida (`Pool.hx`: con grupos nuevos, un cierre en 12.000
+     cargas; con uno fijo, ninguno en 38.000).
+  Regla: lo que toque un hilo de carga y también el principal va con `mutex`, y no se crean grupos de hilos nuevos.
+- **Todos los hilos parados a la vez al cargar una canción** (23/12/2026; Kinemorto, 12 de 40 cargas antes y 0 de 40 después; seguramente también era lo de Godrays): **fallo de lime 8.1.2**. Sus funciones nativas
+  (`BitmapData.fromFile`, `Sound.fromFile`...) guardan los datos bajo un candado propio y, con él cogido, piden memoria a Haxe. Si en ese momento toca limpiar memoria, ese hilo se para con el candado puesto, los demás
+  lo esperan sin avisar al GC y el GC los espera a ellos. lime viene compilado y sin su código, así que se evita desde el nuestro: `backend/NativeLoad.hx` apaga el GC mientras haya un hilo dentro de lime y limpia en una
+  pausa, cada 256 MB leídos (Bonetravaganza, 1,25 GB de pico: como antes; y 50 cargas de Godrays, Bonetravaganza y Cataclysm, ninguna parada). Regla: **lo que un hilo que no sea el principal le pida a lime va por `NativeLoad`**, y en lugar de `System.gc()` o `Gc.run`, `NativeLoad.collect()`. Para volver a medirlo:
+  `python -B .claude/carga/bucle.py <canción> <veces>` (local; abre el juego muchas veces y, si se para, saca la pila de todos los hilos).
 - **Con "GPU Caching" (encendida por defecto desde el 16/12/2026) una imagen de `Paths.image` no tiene píxeles**: `pixels.getPixel32`,
   `copyPixels`/`frame.paint` desde ella, `updateFramePixels`, `createImageBar`, `replaceColor`, `clone()` o `loadGraphic(..., unique)`
   fallan o salen vacíos. Lo que vaya a leerla o copiarla tiene que cargarla con `allowGPU = false` (`Paths.image(clave, null, false)`)
@@ -283,6 +305,9 @@ Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (can
   (cuenta las texturas de filtros nuevas por cámara). Arreglos posibles: que la cámara siempre tenga algo dibujado, o
   quitarle los filtros (o esconderla) mientras esté vacía; ojo, el filtro VCR pinta líneas tenues aun sin contenido.
 
+- **`FlxTween.color(sprite, ...)` también cambia la opacidad** (la pone a la del color de destino, casi siempre 1). Sobre un personaje que un
+  «Change Character» acaba de retirar (opacidad 0,00001), lo vuelve a enseñar detrás del nuevo. Para personajes, cambiar solo el color
+  (`PibbyStage.tweenColor`). Se busca con `-retired` del probador (23/12/2026).
 - `new StrumNote(x, y, 4 o más, ...)` revienta (lee `ClientPrefs.data.arrowRGB[noteData]`, que solo tiene 4): crear las
   flechas de más con 0-3 y cambiarles el `ID` y las animaciones después (ver Controles, 6 teclas).
 

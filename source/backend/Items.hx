@@ -34,10 +34,30 @@ class Items
 	public static inline final OIL:String = 'tarnished_oil';
 	/** El de Paracetamol (W2, castillo; 21/12/2026). */
 	public static inline final PARACETAMOL:String = 'paracetamol';
-	/** El de Avulsion (W3, casa; 21/12/2026): los BAD y los SHIT cuentan como GOOD. */
-	public static inline final GOGGLES:String = 'safety_goggles';
+	/** Los BAD y los SHIT cuentan como GOOD (hasta el 23/12/2026, las Safety Goggles, que no daba ningun nivel). */
+	public static inline final CUPCAKE:String = 'tsundere_cupcake';
+	static inline final OLD_GOGGLES:String = 'safety_goggles';
 	/** El de Butcher Vanity (W3, casa; 21/12/2026): cada 10 fallos, la vida se rellena hasta la mitad. */
 	public static inline final KNIFE:String = 'butcher_knife';
+	// los especiales de W4 en adelante (23/12/2026; efectos en docs/specs/items.md). Cada uno sale de un nodo, una vez
+	public static inline final SANDWICH:String = 'ham_sandwich';
+	public static inline final BIBLE:String = 'bible';
+	public static inline final ROSARY:String = 'rosary';
+	public static inline final OLD_RING:String = 'old_ring';
+	public static inline final TASK_MANAGER:String = 'task_manager';
+	public static inline final LASAGNA:String = 'cold_lasagna';
+	public static inline final DARK_EMERALD:String = 'dark_emerald';
+	public static inline final BADGE:String = 'security_badge';
+	public static inline final POPCORN:String = 'stale_popcorn';
+	public static inline final GLOW_STICK:String = 'glow_stick';
+	public static inline final REAL_LIKE:String = 'real_like';
+	public static inline final SPAGHETTI:String = 'papyrus_spaghetti';
+	public static inline final CIRNO_9:String = 'cirno_9';
+	public static inline final MOON_DIAL:String = 'moon_dial';
+	public static inline final PET_ROCK:String = 'pet_rock';
+	public static inline final LEEK:String = 'leek';
+	public static inline final CATNIP:String = 'catnip';
+	public static inline final CAT_EARS:String = 'cat_ears';
 	// los genericos (20/12/2026, lista del usuario; nombres mios): los vende Gaster en todas las tiendas, una y otra vez
 	public static inline final GREEN_TEA:String = 'green_tea';
 	public static inline final HOT_TEA:String = 'hot_tea';
@@ -74,8 +94,26 @@ class Items
 		{id: CEREAL, name: "Sunky's Cereal", text: 'Soggy, but filling. Heals 2% of your\nhealth every second.', sell: 540, unique: true},
 		{id: OIL, name: 'Tarnished Oil', text: 'It stains everything. Singing heals\nyou 35% more.', sell: 390, unique: true},
 		{id: PARACETAMOL, name: 'Paracetamol', text: 'At 20% health or less, you heal\nup to 60%. Once.', sell: 516, unique: true},
-		{id: GOGGLES, name: 'Safety Goggles', text: 'From the lab. Your BAD and SHIT\nhits count as GOOD.', sell: 420, unique: true},
+		{id: CUPCAKE, name: 'Tsundere Cupcake', text: "It's not like it likes you. Your\nBAD and SHIT hits count as GOOD.", sell: 218, unique: true},
 		{id: KNIFE, name: "Butcher's Knife", text: 'Every 10 misses, your health\nfills back up to 50%.', sell: 326, unique: true},
+		{id: SANDWICH, name: 'Ham Sandwich', text: 'Below half of your health, it\nheals you 3% every second.', sell: 370, unique: true},
+		{id: BIBLE, name: 'Bible', text: 'The card you wear costs you\nnothing: only its good side.', sell: 348, unique: true},
+		{id: ROSARY, name: 'Rosary', text: "Your rival can't drain you below\n40% health. Misses still can.", sell: 308, unique: true},
+		{id: OLD_RING, name: 'Old Ring', text: 'Every 50 notes give you a ring (up\nto 3). A ring takes a miss for you.', sell: 350, unique: true},
+		{id: TASK_MANAGER, name: 'Task Manager', text: 'It ends the first 3 SPACE attacks\nbefore they reach you.', sell: 352, unique: true},
+		{id: LASAGNA, name: 'Cold Lasagna', text: 'Your health can go over 100%:\nup to 25% more, in orange.', sell: 328, unique: true},
+		{id: DARK_EMERALD, name: 'Dark Emerald', text: 'At a 100 combo: 10 seconds of double\nhealing and no damage. Once.', sell: 426, unique: true},
+		{id: BADGE, name: 'Security Badge', text: 'In the last 20 seconds of the\nsong, nothing hurts you.', sell: 442, unique: true},
+		{id: POPCORN, name: 'Stale Popcorn', text: 'Win with 90% health or more:\nyou get 50% more EXP.', sell: 446, unique: true},
+		{id: GLOW_STICK, name: 'Glow Stick', text: 'The higher your combo, the more notes\nheal: up to 50% more, at 200.', sell: 354, unique: true},
+		{id: REAL_LIKE, name: 'Real Like', text: 'The first hit that would take more\nthan 20% of your health takes none.', sell: 672, unique: true},
+		{id: SPAGHETTI, name: "Papyrus' Spaghetti", text: 'You eat while your rival sings:\n3% health every second.', sell: 386, unique: true},
+		{id: CIRNO_9, name: "Cirno's 9", text: 'The first 9 bad notes you hit\ndo nothing. She counted them.', sell: 188, unique: true},
+		{id: MOON_DIAL, name: 'Moon Dial', text: 'It slows the night down: your timing\ncan be 20% looser.', sell: 456, unique: true},
+		{id: PET_ROCK, name: 'Pet Rock', text: 'It does nothing. It looks at you\nwhile you sing.', sell: 1788, unique: true},
+		{id: LEEK, name: 'Leek', text: 'Long notes heal you twice\nas much.', sell: 616, unique: true},
+		{id: CATNIP, name: 'Catnip', text: 'It does nothing. A cat spins to\nthe beat of the song.', sell: 320, unique: true},
+		{id: CAT_EARS, name: 'Cat Ears', text: 'You hear SPACE attacks coming\nhalf a second sooner.', sell: 630, unique: true},
 		{id: GREEN_TEA, name: 'Green Tea', text: 'Singing heals you 10% more.', sell: 50},
 		{id: HOT_TEA, name: 'Hot Tea', text: 'Singing heals you 25% more.', sell: 100},
 		{id: PLASTER, name: 'Plaster', text: 'Misses hurt you 10% less.', sell: 50},
@@ -144,6 +182,31 @@ class Items
 	public static inline final KNIFE_MISSES:Int = 10;
 	public static inline final KNIFE_HEALTH:Float = 1.0;
 
+	/** Los especiales de W4 en adelante. La vida va de 0 a 2: un 1 % son 0,02. */
+	public static inline final SANDWICH_HEAL:Float = 0.06;
+	public static inline final ROSARY_FLOOR:Float = 0.8;
+	public static inline final RING_NOTES:Int = 50;
+	public static inline final MAX_RINGS:Int = 3;
+	public static inline final TASKS:Int = 3;
+	public static inline final LASAGNA_EXTRA:Float = 0.5;
+	public static inline final EMERALD_COMBO:Int = 100;
+	public static inline final EMERALD_SECONDS:Float = 10;
+	public static inline final BADGE_SECONDS:Float = 20;
+	public static inline final POPCORN_HEALTH:Float = 1.8;
+	public static inline final POPCORN_EXP:Float = 1.5;
+	public static inline final GLOW_GAIN:Float = 0.5;
+	public static inline final GLOW_COMBO:Int = 200;
+	public static inline final LIKE_HIT:Float = 0.4;
+	public static inline final SPAGHETTI_HEAL:Float = 0.06;
+	public static inline final CIRNO_NOTES:Int = 9;
+	public static inline final DIAL_WINDOW:Float = 1.2;
+	public static inline final LEEK_HEAL:Float = 2;
+	public static inline final EARS_SECONDS:Float = 0.5;
+
+	/** Bible: las cartas puestas no cobran nada, solo hacen su parte buena. */
+	public static inline function freeCards():Bool
+		return count(BIBLE) > 0;
+
 	/** Cuantos caben y cuantos pueden estar en uso a la vez. */
 	public static inline final SIZE:Int = 8;
 	public static inline final MAX_ON:Int = 3;
@@ -170,6 +233,7 @@ class Items
 		var on:Int = 0;
 		for (entry in (saved : Array<Dynamic>))
 		{
+			if (entry != null && entry.id == OLD_GOGGLES) entry.id = CUPCAKE; // el nombre de antes del 23/12/2026
 			if (entry == null || info(entry.id) == null || out.length >= SIZE) continue; // una partida rota no rompe el menu
 			var used:Bool = entry.on == true && on < MAX_ON;
 			if (used) on++;
@@ -218,10 +282,26 @@ class Items
 	{
 		var list:Array<BagItem> = bag();
 		if (index < 0 || index >= list.length || list[index].id != QUESTION_BLOCK) return null;
-		var id:String = FlxG.random.getObject(BLOCK_POOL);
+		var id:String = FlxG.random.getObject(blockPool());
 		list[index] = {id: id, on: false};
 		save(list);
 		return id;
+	}
+
+	/** Lo de BLOCK_POOL que ya se podria comprar con el star power que se tiene (23/12/2026: que el bloque no regale antes de tiempo). */
+	public static function blockPool():Array<String>
+	{
+		var need:Map<String, Int> = new Map<String, Int>();
+		try
+		{
+			var data:Dynamic = haxe.Json.parse(Paths.getTextFromFile('data/gaster_shop/items.json'));
+			for (item in (data.items : Array<Dynamic>))
+				if (item.stars != null) need.set(item.id, item.stars);
+		}
+		catch (e:Dynamic) trace('items.json: $e');
+		var power:Int = OverworldData.starPower();
+		var pool:Array<String> = [for (id in BLOCK_POOL) if (!need.exists(id) || need.get(id) <= power) id];
+		return pool.length > 0 ? pool : [GREEN_TEA];
 	}
 
 	/** Quita el primero que haya de ese objeto (el P-Balloon, al elegir adonde vuela). */
@@ -285,6 +365,44 @@ class Items
 	public static inline function freeSlots():Int
 		return SIZE - bag().length;
 
+	// ------------------------------------------------------------------ key items
+	/**
+	 * Los KEY ITEMS (23/12/2026, peticion del usuario): no ocupan sitio de la bolsa, no se ponen en uso, no se tiran ni se venden. Se
+	 * ven en su pagina del inventario y los da un nodo con `keyItem` al tener todas sus estrellas, una vez por partida
+	 * (`keyItems` de la partida). Su dibujo, como los demas: un fotograma de images/items/items con su id (art/items/<id>.png).
+	 * El quinto, el Spell Bookmark, no lo da ningun nodo: lo vende Gaster (data/gaster_shop/items.json) y **no cuenta** para el secreto de los cuatro.
+	 */
+	public static inline final BOOKMARK:String = 'spell_bookmark'; // en el game over del danmaku, reintentar desde la jefa (DanmakuState)
+	public static final KEY_ITEMS:Array<{id:String, name:String, text:String}> = [
+		{id: 'heart_locket', name: 'Heart Locket', text: "There's a tiny picture inside.\nThe uprising was for them."},
+		{id: 'garfields_plush', name: "Garfield's Plush", text: 'It smells like lasagna. It has\nnever forgiven a single Monday.'},
+		{id: 'yin_yang_orb', name: 'Yin-Yang Orb', text: "A shrine maiden's heirloom. She\nwill want it back. Probably."},
+		{id: 'love_letter', name: 'Love Letter', text: "Sealed with a kiss. You should\nnot open someone else's mail."},
+		{id: BOOKMARK, name: 'Spell Bookmark', text: "Fell to a castle's boss? It opens\nthe fight again on that very page."}
+	];
+
+	public static function keyInfo(id:String)
+		return Lambda.find(KEY_ITEMS, item -> item.id == id);
+
+	/** Los key items que se tienen. */
+	public static function keys():Array<String>
+	{
+		var saved:Dynamic = Reflect.field(FlxG.save.data, 'keyItems');
+		return saved != null && Std.isOfType(saved, Array) ? (saved : Array<String>) : [];
+	}
+
+	public static inline function hasKey(id:String):Bool
+		return keys().contains(id);
+
+	/** Da un key item. false si no existe o ya se tenia. */
+	public static function giveKey(id:String):Bool
+	{
+		if (keyInfo(id) == null || hasKey(id)) return false;
+		Reflect.setField(FlxG.save.data, 'keyItems', keys().concat([id]));
+		FlxG.save.flush();
+		return true;
+	}
+
 	// ------------------------------------------------------------------ en la cancion
 	/** Los que valen en la cancion que se esta jugando: se apuntan al empezarla. */
 	public static var active:Array<String> = [];
@@ -294,6 +412,8 @@ class Items
 	public static var switchXP:Int = 0;
 	public static var lateSicks:Int = 0;
 	public static var bestCombo:Int = 0;
+	/** La vida al acabar la cancion (la apunta PlayState al ganar): las palomitas dan mas EXP con el 90 % o mas. */
+	public static var endHealth:Float = 0;
 	/** Los Yoshi Egg que se acaban de abrir al ganar: el mapa lo dice al volver. */
 	public static var hatched:Int = 0;
 
@@ -303,6 +423,7 @@ class Items
 		active = fromMap ? inUse() : [];
 		livesUsed = 0;
 		switchXP = lateSicks = bestCombo = 0;
+		endHealth = 0;
 		#if debug
 		// -item <objeto,objeto>: como si estuvieran en uso en esta cancion (para probarlos con -song; no toca la partida)
 		var at:Int = Sys.args().indexOf('-item');
@@ -340,6 +461,7 @@ class Items
 	public static function expMultiplier():Float
 	{
 		var mult:Float = Math.pow(1 + LUCKY_PENNY_EXP, count(LUCKY_PENNY)) * Math.pow(1 + GOLD_COIN_EXP, count(GOLD_COIN)) * Math.pow(SKULL_EXP, count(SKULL));
+		if (endHealth >= POPCORN_HEALTH) mult *= Math.pow(POPCORN_EXP, count(POPCORN));
 		coinFlips = [for (i in 0...count(TWO_FACED_COIN)) FlxG.random.bool(50)];
 		for (heads in coinFlips) mult *= heads ? 2 : 0;
 		return mult;

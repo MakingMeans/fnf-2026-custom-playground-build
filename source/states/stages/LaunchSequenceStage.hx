@@ -1,5 +1,6 @@
 package states.stages;
 
+import backend.CardLife;
 import flixel.util.FlxDestroyUtil;
 import objects.PerspectiveSkewSprite;
 
@@ -8,6 +9,8 @@ import objects.PerspectiveSkewSprite;
  * delante de un muneco de BF (data/stages/BkGarageSolo.hxc y scripts/LaunchSequenceRScript.hxc).
  *  - BK es el jugador, en el sitio del rival; sin rival a la vista y con las flechas en el centro.
  *  - Paredes, suelo y techo, en perspectiva: lo de lejos va a 0,8 y lo de cerca a 1,2.
+ *  - De la casa (W5, 23/12/2026): BK se calienta. Un fallo sube el calor 12, un SHIT 8 y un BAD 4; un SICK lo baja 1. A 100 se quema y se
+ *    acaba. La carta amarilla decide si lo que sube no sube o sube el doble; cada bloque amarillo quita 25. Su pico es la mision 'gauge'.
  *  - Camara de FPS Plus: solo la mueven los eventos (camFocus, camZoom), con su curva, y se asoma 10 px hacia cada nota.
  */
 @:access(states.PlayState)
@@ -27,6 +30,19 @@ class LaunchSequenceStage extends BaseStage
 
 	var play(get, never):PlayState;
 	inline function get_play():PlayState return PlayState.instance;
+
+	static inline final HEAT_MISS:Float = 12;
+	static inline final HEAT_SHIT:Float = 8;
+	static inline final HEAT_BAD:Float = 4;
+	static inline final HEAT_BLOCK:Float = 25;
+	/** Desde aqui avisa: pita y BK se pone rojo. */
+	static inline final HEAT_WARN:Float = 70;
+	var heat:Float;
+	var heatShown:Float;
+	var heatFrame:FlxSprite;
+	var heatFill:FlxSprite;
+	var heatText:FlxText;
+	var heatBeep:Float;
 
 	var savedMiddleScroll:Null<Bool>;
 	var floor:PerspectiveSkewSprite;
@@ -95,7 +111,67 @@ class LaunchSequenceStage extends BaseStage
 
 		play.isCameraOnForcedPos = true;
 		applyCamera();
+		buildHeat();
 	}
+
+	// ------------------------------------------------------------------ calor (W5)
+	static inline final HEAT_X:Float = 1186;
+	static inline final HEAT_Y:Float = 196;
+	static inline final HEAT_TALL:Float = 268;
+
+	function buildHeat()
+	{
+		heat = heatShown = heatBeep = 0;
+		play.trackGauge(0);
+		play.blockCounter = function(n:Int) heat = Math.max(0, heat - HEAT_BLOCK * n);
+		play.itemRevive = function() heat = Math.min(heat, 50); // un 1-Up lo enfria: si no, volveria a quemarse
+		heatFill = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
+		heatFrame = new FlxSprite(HEAT_X, HEAT_Y).loadGraphic(Paths.image('w5/heat'));
+		heatText = new FlxText(HEAT_X - 24, HEAT_Y + heatFrame.height + 2, heatFrame.width + 48, '0', 24);
+		heatText.setFormat(Paths.font('vcr.ttf'), 24, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		heatText.borderSize = 2;
+		for (spr in [heatFill, heatFrame, heatText])
+		{
+			spr.cameras = [camHUD];
+			spr.antialiasing = ClientPrefs.data.antialiasing;
+			spr.visible = !ClientPrefs.data.hideHud;
+			insert(members.indexOf(play.uiGroup), spr);
+		}
+	}
+
+	function addHeat(amount:Float)
+	{
+		if (amount > 0) amount *= CardLife.roll();
+		heat = FlxMath.bound(heat + amount, 0, 100);
+		play.trackGauge(heat);
+		if (heat >= 100 && !play.isDead && !play.endingSong) play.health = 0;
+	}
+
+	function updateHeat(elapsed:Float)
+	{
+		heatShown += (heat - heatShown) * Math.min(1, elapsed * 8);
+		var k:Float = heatShown / 100;
+		heatFill.color = FlxColor.interpolate(0xFFFFC83D, 0xFFFF2A1C, k);
+		heatFill.scale.set(22, Math.max(1, HEAT_TALL * k));
+		heatFill.updateHitbox();
+		heatFill.setPosition(HEAT_X + 21, HEAT_Y + 22 + HEAT_TALL - heatFill.height);
+		heatText.text = Math.round(heat) + '%';
+		var red:Float = FlxMath.bound((heatShown - 40) / 60, 0, 1);
+		boyfriend.color = FlxColor.interpolate(FlxColor.WHITE, 0xFFFF5A48, red);
+		heatFrame.offset.x = heat >= HEAT_WARN ? FlxG.random.float(-2, 2) : 0;
+		heatBeep -= elapsed;
+		if (heat >= HEAT_WARN && heatBeep <= 0 && !play.endingSong && !play.isDead)
+		{
+			heatBeep = heat >= 88 ? 0.35 : 0.7;
+			FlxG.sound.play(Paths.sound('danmaku/timeout'), 0.5);
+		}
+	}
+
+	override function noteMiss(note:objects.Note)
+		if (!note.isSustainNote) addHeat(HEAT_MISS);
+
+	override function noteMissPress(direction:Int)
+		addHeat(HEAT_MISS);
 
 	// ------------------------------------------------------------------ escenario
 	function addSprite(name:String, x:Float, y:Float, scroll:Float):FlxSprite
@@ -142,6 +218,7 @@ class LaunchSequenceStage extends BaseStage
 			lean(0, 0);
 		}
 		applyCamera();
+		if (heatFill != null) updateHeat(elapsed);
 	}
 
 	/** La camara va donde dice la cuenta, sin el retraso de la de Psych. */
@@ -166,6 +243,12 @@ class LaunchSequenceStage extends BaseStage
 	override function goodNoteHit(note:objects.Note)
 	{
 		if (note.isSustainNote) return;
+		if (note.blockColor.length < 1) switch (note.rating)
+		{
+			case 'sick': addHeat(-1);
+			case 'bad': addHeat(HEAT_BAD);
+			case 'shit': addHeat(HEAT_SHIT);
+		}
 		leaning = true;
 		switch (note.noteData)
 		{

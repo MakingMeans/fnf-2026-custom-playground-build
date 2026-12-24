@@ -309,15 +309,21 @@ class PlayState extends MusicBeatState
 
 		// las cartas del inventario: las equipadas, si la cancion se ha abierto desde el mapa (docs/specs/cards.md)
 		Cards.startSong(states.OverworldState.fromOverworld);
-		// las cartas reformadas (20/12/2026): la verde hace que cada nota cure la mitad; lo demas, donde actua (buscar `Cards.on(`)
-		if (Cards.on('green')) healthGain *= Cards.GREEN_HEAL;
-		brownCap = Cards.on('brown');
-		purpleCard = Cards.on('purple');
-		orangeCard = Cards.on('orange');
 		// y los objetos en uso (docs/specs/items.md): el aceite y los tes hacen que cada nota cure mas; la tirita y la placa, que
 		// los fallos quiten menos
 		Items.startSong(states.OverworldState.fromOverworld);
+		gearStart = Cards.active.concat(Items.active); // un bloque morado mete su carta a media cancion: esa no cuenta
+		// las cartas reformadas (20/12/2026): la verde hace que cada nota cure la mitad; lo demas, donde actua (buscar `Cards.on(`).
+		// Con la Bible en uso, lo que cobran (la media cura, el tope, el reloj, el bloqueo...) no pasa
+		if (!Items.freeCards())
+		{
+			if (Cards.on('green')) healthGain *= Cards.GREEN_HEAL;
+			brownCap = Cards.on('brown');
+			purpleCard = Cards.on('purple');
+			orangeCard = Cards.on('orange');
+		}
 		healthGain *= Items.healMultiplier();
+		if (Items.count(Items.MOON_DIAL) > 0) for (rating in ratingsData) rating.hitWindow *= Items.DIAL_WINDOW; // ventanas mas anchas
 		healthLoss *= Items.damageMultiplier(); // tambien la calavera, que dobla
 		mushroomLeft = Items.MUSHROOM_SHIELD * Items.count(Items.SUPER_MUSHROOM);
 
@@ -431,6 +437,11 @@ class PlayState extends MusicBeatState
 			case 'hotland': new HeatwaveStage(); //Heatwave (Friday Night Dustin')
 			case 'ncd': new NCDStage(); //Found You (Vs Sonic.exe)
 			case 'prey': new PreyStage(); //Prey (Vs Sonic.exe)
+			case 'tooslow': new TooSlowStage(); //Too Slow (Vs Sonic.exe)
+			case 'hellbent': new HellbentStage(); //Hellbent (Vs Sonic.exe)
+			case 'mewCutie': new MewCutieStage(); //Cutie Mew Mew Magic (Mew4Mew)
+			case 'mewSchool': new Mew4MewStage(); //Mew 4 Mew (Mew4Mew)
+			case 'mewNight': new MewMeanerStage(); //Mew 4 Mew (Meaner Mix) (Mew4Mew)
 			case 'you-cant-run': new YouCantRunStage(); //You Can't Run (Vs Sonic.exe)
 			case 'starved': new FightOrFlightStage(); //Fight or Flight (Vs Sonic.exe)
 			case 'fatal': new FatalityStage(); //Fatality (Vs Sonic.exe)
@@ -463,6 +474,20 @@ class PlayState extends MusicBeatState
 				{
 					case 'butcher-vanity': new ButcherVanityStage(); //las flechas se van al centro (21/12/2026)
 					case 'birdbrain': new BirdBrainStage(); //distracciones: ojos, pajaros y flechas que bailan (22/12/2026)
+					case 'weathergirl': new WeathergirlStage(); //lluvia y viento (23/12/2026)
+					case 'world-is-mine': new WorldIsMineStage(); //notas con corona (23/12/2026)
+					case 'machine-love': new MachineLoveStage(); //captcha (23/12/2026)
+					case 'execution-clap': new ExecutionClapStage(); //palmas con ESPACIO (W4, 23/12/2026)
+					case 'teto-the-31st': new Teto31Stage(); //solo curan las largas (W4, 23/12/2026)
+					case 'rot-for-clout': new RotForCloutStage(); //seguidores y avisos del movil (W4, 23/12/2026)
+					case 'kyu-kurarin' | 'kyu-kurarin-sekai': new KyuKurarinStage(); //el latido (W5, 23/12/2026)
+					case 'split-dance': new SplitDanceStage(); //pantalla partida y espejo (W5, 23/12/2026)
+					case 'bake-no-hana' | 'bake-no-hana-sekai': new BakeNoHanaStage(); //petalos con ojos (W6, 23/12/2026)
+					case 'bad-apple' | 'bad-apple-sekai': new BadAppleStage(); //notas en silueta (W6, 23/12/2026)
+					case 'im-talking-to-you': new TalkingStage(); //si callas, la vida baja (W7, 23/12/2026)
+					case 'rolling-girl': new RollingGirlStage(); //estribillos sin cura y flechas que ruedan (W7, 23/12/2026)
+					case 'larping-the-rooms' | 'static' | 'looping-the-rooms' | 'konton-boogie' | 'konton-boogie-sekai': new TrapVideoStage(); //notas malas (W8 y W9, 23/12/2026)
+					case 'tetoris': new TetorisStage(); //el tablero que se llena (W9, 23/12/2026)
 					default: new VocaloidVideoStage();
 				}
 			case 'oeea': new OeeaStage(); //Vs OEEA Cat: video que tapa todo y eventos de flechas del mod
@@ -681,6 +706,12 @@ class PlayState extends MusicBeatState
 			cardHud = new objects.CardHud();
 			cardHud.cameras = [camOther];
 			add(cardHud);
+		}
+		if (objects.SpecialItems.needed())
+		{
+			special = new objects.SpecialItems(this);
+			special.cameras = [camHUD];
+			add(special);
 		}
 
 		startingSong = true;
@@ -1772,6 +1803,28 @@ class PlayState extends MusicBeatState
 	public var karmaOn:Bool = false;
 	/** El mayor cociente karma / vida que quedaba en la cancion (0 a 1), para la mision 'karma'. -1: la cancion no tiene karma. */
 	public var karmaPeak:Float = -1;
+
+	// ------------------------------------------------------------------ lo que miran las misiones nuevas (23/12/2026)
+	/** El mejor combo ('combo'), las notas malas tocadas ('bad'; con la carta roja tambien, con un bloque rojo no), las notas largas
+		soltadas antes de tiempo ('holds') y las teclas pulsadas sin nota ('ghost'). */
+	public var bestCombo:Int = 0;
+	public var badHits:Int = 0;
+	public var holdsLost:Int = 0;
+	public var ghostTaps:Int = 0;
+	/** Los 1-Up que le han salvado en esta partida ('revive': ganar despues de que uno te salve). */
+	public var livesSpent:Int = 0;
+	/** La vida mas baja de la cancion, de 0 a 2 ('steady'). */
+	public var lowestHealth:Float = 2;
+	/** Lo mas alto que ha llegado el contador de la cancion ('gauge': miedo, calor, ventanas...). Lo apunta su escenario. -1: no tiene. */
+	public var gaugePeak:Float = -1;
+	/** La marca propia de la cancion al acabar ('own': anillos, seguidores, toques a la nariz...). La lleva su escenario. -1: no tiene. */
+	public var ownScore:Float = -1;
+	/** Las cartas y los objetos con los que se empezo la cancion ('with' y 'nogear'). */
+	var gearStart:Array<String> = [];
+
+	/** El escenario apunta como va su contador (0 a 100, o lo que cuente). */
+	public function trackGauge(value:Float)
+		gaugePeak = Math.max(gaugePeak, value);
 	/** Cuanto karma da un fallo normal (el 8 % de la barra: un fallo de 0,1 de vida da 0,16). */
 	public static inline final KARMA_MISS:Float = 1.6;
 
@@ -1802,8 +1855,18 @@ class PlayState extends MusicBeatState
 			sloppy: songMisses + bads,
 			health: health / 2,
 			hearts: heartsLeft,
-			gearUsed: backend.Cards.active.length > 0 || backend.Items.active.length > 0,
-			karma: karmaPeak
+			gearUsed: gearStart.length > 0,
+			karma: karmaPeak,
+			combo: bestCombo,
+			bad: badHits,
+			lowest: lowestHealth / 2,
+			gauge: gaugePeak,
+			own: ownScore,
+			secret: states.OverworldState.songSecret,
+			gear: gearStart,
+			holds: holdsLost,
+			ghost: ghostTaps,
+			revived: livesSpent > 0
 		};
 	}
 
@@ -1815,6 +1878,9 @@ class PlayState extends MusicBeatState
 
 	/** Los trozos de nota larga tambien curan (`useModHealth`). */
 	var sustainsHeal:Bool = false;
+	/** Fallar la cabeza de una nota larga cuenta como un fallo normal. Psych, con las largas de Guitar Hero, no lo cuenta ni quita vida;
+		lo piden las canciones cuya mecanica son las largas (Teto the 31st, Split Dance, Found You: 23/12/2026). */
+	var longMissCounts:Bool = false;
 
 	/**
 	 * La vida por nota de Psych 0.4 a 0.7: 0.023 por acierto, 0.0475 por fallo, y cada trozo de nota larga tambien cura (en
@@ -1835,8 +1901,13 @@ class PlayState extends MusicBeatState
 	public function drainHealth(amount:Float)
 	{
 		if (Cards.on('blue')) return;
-		health += blockOn('blue') ? amount : -amount; // bloque azul: 10 s en los que el drenaje cura
+		// bloque azul: 10 s en los que el drenaje cura
+		health = blockOn('blue') ? health + amount : rosaryStops(health, health - amount);
 	}
+
+	/** Rosary: el rival no baja la vida del 40 % (los fallos si). Devuelve hasta donde baja de verdad. */
+	inline function rosaryStops(from:Float, to:Float):Float
+		return Items.count(Items.ROSARY) > 0 && itemHealRate > 0 ? Math.max(to, Math.min(from, Items.ROSARY_FLOOR)) : to;
 
 	/**
 	 * Un ataque que mata de un golpe va a dar a BF. Lo salvaba la carta cafe de antes (la primera vez de la cancion); desde el
@@ -1851,7 +1922,8 @@ class PlayState extends MusicBeatState
 	 */
 	public function cardDodges():Bool
 	{
-		if (!Cards.on('brown') || practiceMode || isDead || endingSong) return false;
+		if (practiceMode || isDead || endingSong) return false;
+		if (!Cards.on('brown')) return special != null && special.endTask(); // Task Manager: los tres primeros
 		if (cardHud != null) cardHud.use('brown');
 		return true;
 	}
@@ -1866,21 +1938,68 @@ class PlayState extends MusicBeatState
 	 */
 	function cardIgnoresBadNote(note:Note):Bool
 	{
-		if (!note.hitCausesMiss || !note.mustPress || note.noteType == Note.BLACK_NOTE) return false;
-		if (!Cards.on('red'))
-		{
-			if (redBlocks <= 0) return false;
-			redBlocks--; // bloque rojo: las cinco siguientes
-		}
+		if ((!note.hitCausesMiss && !note.badNote) || !note.mustPress || note.noteType == Note.BLACK_NOTE) return false;
+		if (!badNoteTouched(note)) return false;
 		note.wasGoodHit = true;
-		if (cardHud != null) cardHud.use('red');
 		if (!note.isSustainNote) invalidateNote(note);
 		return true;
 	}
 
+	/**
+	 * Se ha tocado una nota mala: la cuenta para la mision 'bad' y dice si algo la anula (la carta roja, un bloque rojo o Cirno's 9).
+	 * Con el bloque o con el 9 no cuenta. La llama cardIgnoresBadNote; un escenario que mira el las pulsaciones (Gorefield) la llama el.
+	 */
+	public function badNoteTouched(note:Note):Bool
+	{
+		if (note.isSustainNote) // los trozos de una larga hacen lo que hizo su cabeza
+			return Cards.on('red') || (note.parent != null && note.parent.extraData.get('badIgnored') == true);
+		if (!Cards.on('red'))
+		{
+			var stopped:Bool = redBlocks > 0;
+			if (stopped) redBlocks--; // bloque rojo: las cinco siguientes
+			else stopped = special != null && special.badNote();
+			if (stopped) note.extraData.set('badIgnored', true);
+			else badHits++;
+			return stopped;
+		}
+		badHits++;
+		if (cardHud != null) cardHud.use('red');
+		return true;
+	}
+
+	/** Los objetos especiales de W4 en adelante, si hay alguno en uso. */
+	public var special:objects.SpecialItems;
+	/** Cold Lasagna: cuanta vida cabe por encima de la barra (0 a 2). */
+	public var healthExtra:Float = 0;
+
+	/** Hasta donde llega la vida ahora mismo: el tope de la barra (y la reserva de la Cold Lasagna). Sin tope, infinito. */
+	public var maxHealth(get, never):Float;
+	inline function get_maxHealth():Float
+		return healthBar == null || healthBar.bounds == null || healthBar.bounds.max == null ? Math.POSITIVE_INFINITY
+			: healthBar.bounds.max + (itemHealRate > 0 ? healthExtra : 0);
+
+	/** Cat Ears: cuantos segundos antes salen los avisos de los ataques de ESPACIO. Lo miran los escenarios que tienen. */
+	public function warnAhead():Float
+		return Items.count(Items.CAT_EARS) > 0 ? Items.EARS_SECONDS : 0;
+
+	/** Cat Ears donde antes del ataque no suena nada (el aviso es la propia nota que baja): un aviso bajito y las orejas saltan a la
+		vista. Lo llaman los escenarios `warnAhead()` segundos antes; sin el objeto no hace nada (23/12/2026). */
+	public function earsCue()
+	{
+		if (warnAhead() <= 0) return;
+		#if debug
+		trace('CAT EARS: aviso a ${Math.round(Conductor.songPosition) / 1000}s');
+		#end
+		FlxG.sound.play(Paths.sound('qt/alert'), 0.45);
+		if (cardHud != null) cardHud.pingItem(Items.CAT_EARS);
+	}
+
+	/** La vida de esta cancion se ve como un contador (los corazones de SteamUnlocked): la carta amarilla tira su dado en cada fallo. */
+	public var rollMisses:Bool = false;
+
 	/** Carta azul: lo que cura cada nota baja un 10 % por cada cinco fallos; con 50, nada. */
 	inline function blueHeal():Float
-		return Cards.on('blue') ? Math.max(0, 1 - 0.1 * Math.floor(songMisses / 5)) : 1;
+		return Cards.on('blue') && !Items.freeCards() ? Math.max(0, 1 - 0.1 * Math.floor(songMisses / 5)) : 1;
 
 	/**
 	 * Carta naranja (20/12/2026): en las canciones donde no se puede curar (las marca su escenario con `noHealing`), los fallos
@@ -1997,6 +2116,23 @@ class PlayState extends MusicBeatState
 		testLog.push('LOCK ${Math.round(Conductor.songPosition / 100) / 10}s, siguiente nota ${next < 0 ? 'ninguna' : Std.string(Math.round(next / 100) / 10) + 's'}, pulsaciones $lockTotal');
 		#end
 	}
+
+	/** El mismo bloqueo pedido por un escenario (el captcha de Machine Love, 23/12/2026), lleve o no la carta naranja. */
+	public function forceKeyLock(presses:Int)
+	{
+		keyLock = Std.int(Math.max(keyLock, presses));
+		lockTotal = Std.int(Math.max(1, keyLock));
+		lockShake = 0;
+		lockBuildBoxes();
+		FlxG.sound.play(Paths.sound('cards/move'), 0.8);
+	}
+
+	public function keysLocked():Bool
+		return keyLock > 0;
+
+	/** Una pulsacion del bloqueo con otra tecla que ESPACIO. */
+	public function pressKeyLock()
+		if (keyLock > 0) keyLock--;
 
 	/** Los cuadritos del bloqueo (uno por pulsacion): se rehacen en cada bloqueo porque N cambia. */
 	function lockBuildBoxes()
@@ -2465,6 +2601,7 @@ class PlayState extends MusicBeatState
 	function itemsHealth(value:Float):Float
 	{
 		if (value >= health || itemHealRate <= 0 || gaveUp || !itemsWorking()) return value;
+		if (special != null && special.protects(health, value)) return health;
 		if (mushroomLeft > 0)
 		{
 			var taken:Float = Math.min(mushroomLeft, health - value);
@@ -2577,6 +2714,7 @@ class PlayState extends MusicBeatState
 	public function itemSavesLife():Bool
 	{
 		if (gaveUp || practiceMode || isDead || endingSong || !Items.spendLife()) return false;
+		livesSpent++;
 		health = 1;
 		if (itemRevive != null) itemRevive();
 		itemShield = ITEM_SHIELD;
@@ -2617,11 +2755,9 @@ class PlayState extends MusicBeatState
 	{
 		lockAte = false;
 		if (Items.active.length > 0) updateItems(elapsed);
-		if (Cards.active.length > 0)
-		{
-			if (purpleCard) updateHealthClock(elapsed);
-			if (orangeCard && playerStrums != null && playerStrums.length > 0) updateKeyLock(elapsed);
-		}
+		if (Cards.active.length > 0 && purpleCard) updateHealthClock(elapsed);
+		// el bloqueo de teclas: con la carta naranja o si un escenario lo ha pedido, lleve o no cartas (lockSprites: para esconderlo al acabar)
+		if ((orangeCard || keyLock > 0 || lockSprites.length > 0) && playerStrums != null && playerStrums.length > 0) updateKeyLock(elapsed);
 		if (blockNotes) updateBlocks(elapsed);
 		#if debug
 		if (testWinAt < 0) testWinAt = Sys.args().indexOf('-win') < 0 || !Sys.args().contains('-mute') ? Math.POSITIVE_INFINITY : Std.parseFloat(Sys.args()[Sys.args().indexOf('-win') + 1]);
@@ -2677,8 +2813,7 @@ class PlayState extends MusicBeatState
 				openCharacterEditor();
 		}
 
-		if (healthBar.bounds.max != null && health > healthBar.bounds.max)
-			health = healthBar.bounds.max;
+		if (health > maxHealth) health = maxHealth;
 
 		updateIconsScale(elapsed);
 		updateIconsPosition();
@@ -2880,6 +3015,7 @@ class PlayState extends MusicBeatState
 		if (Items.active.length > 0) value = itemsHealth(value); // Super Mushroom y Starman
 		if (value <= 0 && health - value > 2 && cardSavesLife()) return health;
 		if (brownCap && value > BROWN_CAP) value = BROWN_CAP; // carta cafe: nunca mas de media barra
+		if (value < lowestHealth && generatedMusic && !startingSong && !endingSong) lowestHealth = value; // mision 'steady'
 		if(!iconsAnimations || healthBar == null || !healthBar.enabled || healthBar.valueFunction == null)
 		{
 			health = value;
@@ -3518,7 +3654,10 @@ class PlayState extends MusicBeatState
 				canResync = false;
 				var xp:Int = 0;
 				if(!ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay'))
+				{
+					Items.endHealth = health; // Stale Popcorn
 					xp = states.OverworldState.completeCurrentNode(songMisses, ratingPercent, attackHits, spaceMisses, songStats()); // fallos y precision: salida secreta
+				}
 
 				changedDifficulty = false;
 				// pantalla de EXP ganada y luego al mapa
@@ -3649,8 +3788,8 @@ class PlayState extends MusicBeatState
 		var forcedRating:Dynamic = note.extraData.get('overrideRating');
 		#if debug if (forcedRating == null && rateBad) forcedRating = 'bad'; #end // -ratebad: todos los aciertos, BAD (pruebas)
 		if (forcedRating != null) for (r in ratingsData) if (r.name == forcedRating) daRating = r;
-		// Safety Goggles (W3, 21/12/2026): los BAD y los SHIT cuentan como GOOD
-		if (Items.count(Items.GOGGLES) > 0 && (daRating.name == 'bad' || daRating.name == 'shit'))
+		// Tsundere Cupcake (las Safety Goggles de antes): los BAD y los SHIT cuentan como GOOD
+		if (Items.count(Items.CUPCAKE) > 0 && (daRating.name == 'bad' || daRating.name == 'shit'))
 			for (r in ratingsData) if (r.name == 'good') daRating = r;
 
 		totalNotesHit += daRating.ratingMod;
@@ -3838,6 +3977,11 @@ class PlayState extends MusicBeatState
 		}
 		else
 		{
+			if (!startingSong)
+			{
+				ghostTaps++;
+				stagesFunc(function(stage:BaseStage) stage.ghostTap(key));
+			}
 			if (ClientPrefs.data.ghostTapping)
 				callOnScripts('onGhostTap', [key]);
 			else
@@ -3964,6 +4108,13 @@ class PlayState extends MusicBeatState
 
 	function noteMiss(daNote:Note):Void { //You didn't hit the key and let it go offscreen, also used by Hurt Notes
 		if (orangeCard && !daNote.isSustainNote) lockNoteDone(daNote);
+		// mision 'holds': una larga con su cabeza tocada que se suelta antes de tiempo (una vez por nota, tambien con la pluma)
+		if (daNote.isSustainNote && !daNote.missed && daNote.parent != null && daNote.parent.wasGoodHit && !daNote.hitCausesMiss
+			&& daNote.parent.extraData.get('dropped') != true)
+		{
+			daNote.parent.extraData.set('dropped', true);
+			holdsLost++;
+		}
 		// Cape Feather: soltar antes una nota larga (con su cabeza tocada) no es fallo, y el trozo cura como si se tuviera pulsada
 		if (daNote.isSustainNote && daNote.parent != null && daNote.parent.wasGoodHit && !daNote.hitCausesMiss
 			&& Items.count(Items.CAPE_FEATHER) > 0)
@@ -3993,8 +4144,41 @@ class PlayState extends MusicBeatState
 		callOnScripts('noteMissPress', [direction]);
 	}
 
+	/** Si el ultimo fallo se lo ha comido un objeto (Eraser, Old Ring): el escenario que cobre algo mas por el, que no lo cobre. */
+	public var missSpared(default, null):Bool = false;
+
+	/**
+	 * Un fallo que lleva el escenario y no es de una nota normal (las de ESPACIO: SpaceNotes, VampStage), con los mismos objetos que los
+	 * demas: P-Switch, Eraser, Note Block, Old Ring y Butcher's Knife. `damage`: la vida que quita, ya con healthLoss.
+	 */
+	public function stageMiss(damage:Float, score:Int = 10)
+	{
+		if (Items.active.length > 0) itemsFirstMiss();
+		if (!endingSong) songMisses++;
+		if (eraseMiss()) return;
+		if (Items.count(Items.NOTE_BLOCK) < 1) combo = 0;
+		if (special != null && damage > 0 && special.takeMiss()) damage = 0;
+		health -= damage;
+		songScore -= score;
+		itemsKnife();
+		totalPlayed++;
+		RecalculateRating(true);
+	}
+
+	/** Eraser: los primeros fallos no quitan vida, ni puntos, ni el combo, ni precision; si cuentan como fallos (misiones). */
+	function eraseMiss():Bool
+	{
+		if (erasedMisses >= Items.erasable() || instakillOnMiss) return false;
+		erasedMisses++;
+		if (erasedMisses == 1 && cardHud != null) cardHud.useItem(Items.ERASER);
+		itemsKnife();
+		RecalculateRating(true);
+		return true;
+	}
+
 	function noteMissCommon(direction:Int, note:Note = null)
 	{
+		missSpared = false;
 		// una flecha negra larga sin pulsar cuenta un solo fallo: el de su cabeza
 		if (note != null && note.noteType == Note.BLACK_NOTE && note.isSustainNote && note.parent != null && !note.parent.wasGoodHit) return;
 
@@ -4022,7 +4206,8 @@ class PlayState extends MusicBeatState
 				// i think it would be fair if damage multiplied based on how long the sustain is -[REDACTED]
 			}
 
-			if (note.missed && note.noteType != Note.BLACK_NOTE) // una flecha negra larga tambien quita vida
+			if (longMissCounts) subtract = note.missHealth;
+			else if (note.missed && note.noteType != Note.BLACK_NOTE) // una flecha negra larga tambien quita vida
 				return;
 		}
 		if (note != null && guitarHeroSustains && note.parent != null && note.isSustainNote) {
@@ -4045,10 +4230,12 @@ class PlayState extends MusicBeatState
 		if (note != null && Cards.on('red') && note.noteType != Note.BLACK_NOTE)
 		{
 			if (note.isSustainNote && !guitarHeroSustains) subtract = 0; // los trozos ya no quitan: lo hace la cabeza
-			else subtract = note.missHealth * 3;
+			else subtract = note.missHealth * (Items.freeCards() ? 1 : 3);
 		}
 		// carta naranja: donde no se puede curar, los fallos quitan la mitad
 		if (noHealing && Cards.on('orange')) subtract *= 0.5;
+		// carta amarilla: donde la vida es un contador en pantalla, un fallo no cuesta nada o cuesta el doble
+		if (rollMisses && subtract > 0) subtract *= backend.CardLife.roll();
 
 		if(instakillOnMiss)
 		{
@@ -4059,23 +4246,23 @@ class PlayState extends MusicBeatState
 
 		var lastCombo:Int = combo;
 		if (Items.active.length > 0) itemsFirstMiss(); // P-Switch
-		// Eraser: los primeros fallos no quitan vida, ni puntos, ni el combo, ni precision; si cuentan como fallos (misiones)
-		if (erasedMisses < Items.erasable() && !instakillOnMiss)
+		if(!endingSong) songMisses++;
+		if (eraseMiss())
 		{
-			erasedMisses++;
-			if (erasedMisses == 1 && cardHud != null) cardHud.useItem(Items.ERASER);
-			if(!endingSong) songMisses++;
-			itemsKnife();
-			RecalculateRating(true);
+			missSpared = true;
 			vocals.volume = 0;
 			return;
 		}
 		if (Items.count(Items.NOTE_BLOCK) < 1) combo = 0; // Note Block: el combo sigue
+		if (special != null && subtract > 0 && special.takeMiss()) // Old Ring: un anillo se come el fallo
+		{
+			subtract = 0;
+			missSpared = true;
+		}
 
 		if (karmaOn) addKarma(subtract * healthLoss * KARMA_MISS); // Cat Patella: el fallo no quita vida de golpe, la cobra el karma
 		else health -= subtract * healthLoss;
 		songScore -= 10;
-		if(!endingSong) songMisses++;
 		itemsKnife();
 		totalPlayed++;
 		RecalculateRating(true);
@@ -4143,6 +4330,7 @@ class PlayState extends MusicBeatState
 		strumPlayAnim(true, Std.int(Math.abs(note.noteData)), Conductor.stepCrochet * 1.25 / 1000 / playbackRate);
 		note.hitByOpponent = true;
 		
+		if (special != null) special.rivalNote(note);
 		stagesFunc(function(stage:BaseStage) stage.opponentNoteHit(note));
 		var result:Dynamic = callOnLuas('opponentNoteHit', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('opponentNoteHit', [note]);
@@ -4150,6 +4338,7 @@ class PlayState extends MusicBeatState
 		// carta azul: lo que haya quitado un script porque el rival canta, vuelve
 		if (health < healthBefore && Cards.on('blue')) health = healthBefore;
 		else if (health < healthBefore && blockOn('blue')) health = healthBefore + (healthBefore - health); // bloque azul: al reves
+		else if (health < healthBefore) health = rosaryStops(healthBefore, health);
 
 		if (!note.isSustainNote) invalidateNote(note);
 	}
@@ -4231,12 +4420,14 @@ class PlayState extends MusicBeatState
 			{
 				combo++;
 				if(combo > 9999) combo = 9999;
+				if (combo > bestCombo) bestCombo = combo;
 				popUpScore(note);
 			}
 			var gainHealth:Bool = true; // prevent health gain, *if* sustains are treated as a singular note
 			if (guitarHeroSustains && note.isSustainNote && !sustainsHeal) gainHealth = false;
-			if (gainHealth) health += note.hitHealth * healthGain * blueHeal() * flowerHeal(note);
+			if (gainHealth) health += note.hitHealth * healthGain * blueHeal() * flowerHeal(note) * (special != null ? special.healMultiplier(note) : 1);
 			if (!note.isSustainNote && Items.active.length > 0) itemsNoteHit(note);
+			if (!note.isSustainNote && special != null) special.noteHit(note);
 			if (noHealing && blockOn('orange') && !note.isSustainNote) health += 0.023; // bloque naranja: aqui si se cura
 
 		}

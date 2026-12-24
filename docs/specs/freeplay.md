@@ -66,7 +66,7 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 
 ## Invariantes (no romper)
 
-- Solo salen abiertas las canciones de niveles ya abiertos en el mapa y los remixes cuya normal ya se ha superado (`OverworldData.lockedSongs()`) y las de códigos
+- Solo salen abiertas las canciones de niveles ya superados, o abiertos en un mundo al que ya se ha llegado (un nodo que empieza abierto no basta: 23/12/2026), y los remixes cuya normal ya se ha superado (`OverworldData.lockedSongs()`) y las de códigos
   conseguidos (`CodesState.lockedCodeSongs()`); las demás cuentan en el total y se ven como «? ? ?» (decisión del 18/12).
 - Extras = los mods de una y dos canciones (decisión del 18/12; FNF 2024 Copy-Paste, con cinco, ya tiene su grupo); Markov va con Doki Doki Takeover. También están ahí, por decisión
   suya, Laughing Fit e Ievan Polkka BF Mix, las dos del pack Vocaloid en el concierto de Project Funkin.
@@ -96,3 +96,4 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 | 20/12/2026 | 40 portadas más con el rival del chart encajado sobre su captura muy desenfocada (`AUTO`) y las 17 del Vocaloid Pack de vídeo, un fotograma del vídeo centrado en la cara (`VIDEO`). Siguen con la captura: Atrocity, Termination, Test, Future Sound, Glitcher (las dos) y World of Chaos |
 | 20/12/2026 | Las 51 de retrato hechas con las capturas limpias (`-NoChars`): el escenario sin personajes y el rival grande. World of Chaos con `woc-monica` (la del chart sale de espaldas); Termination y Atrocity, recortadas de la captura. Test se queda con la de antes (su rival no existe en la build) |
 | 21/12/2026 | Eligió «el rival de la partida» para las siete que quedaban: Test (con el BF pixel rival, que se había borrado con el juego base y vuelve: `bf-pixel-opponent`, `bfPixel`, su icono), Atrocity (`ah`) y Termination (`singUP`) desde su atlas, Future Sound con Miku (su rival es invisible), World of Chaos entera (`zoom`) y las dos Glitcher más claras, enteras y con un halo celeste (`brillo`, `halo`, `luz`; la 2026 con otra pose) |
+| 23/12/2026 | Las canciones de los nodos que empiezan abiertos en su mundo ya no salen abiertas sin haber llegado a él |

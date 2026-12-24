@@ -29,6 +29,8 @@ typedef MissclickShard =
  *    desde el paso 1406 las ocho botan cada 4 pasos (con un giro y un paso al lado al azar) y en los 1766-1774 las del
  *    rival se van y las del jugador pasan al centro. Con la carta morada ni botan ni se mueven.
  *  - Sabotaje: un fogonazo rojo cada 16 pasos hasta el 2038.
+ * Nuestro (W9, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): mientras dura el sabotaje no se cura (NoHealZones), el bloque morado para los botes, y en los
+ * pasillos del video de la persecucion se cae una llave escondida (mision 'key').
  */
 @:access(states.PlayState)
 class SorryMissclickStage extends BikiniStage
@@ -42,6 +44,18 @@ class SorryMissclickStage extends BikiniStage
 	static inline final JUMP_SIDE:Float = 3;
 	/** Fin de la reunion: las flechas empiezan a botar y el sabotaje a parpadear. */
 	static inline final BOUNCE_STEP:Int = 1406;
+	/** Sin cura mientras la pantalla parpadea en rojo: del paso 1406 al 2038, en ms de cancion. */
+	static final NO_HEALING:Array<Array<Float>> = [[127203, 181686]];
+
+	/** La llave escondida: solo da su estrella. En los pasillos de "amongusviralscene" (desde el segundo 158,2): se le cae a uno de los dos en el suelo
+		de la izquierda y sigue ahi hasta que cambia el plano. */
+	public static inline final KEY_ID:String = 'world9_key';
+	static inline final KEY_FROM:Float = 171950;
+	static inline final KEY_TO:Float = 180350;
+	/** Los dos pasan por delante de la camara y la tapan. */
+	static inline final KEY_COVERED_FROM:Float = 175250;
+	static inline final KEY_COVERED_TO:Float = 176600;
+	static inline final KEY_SCALE:Float = 3;
 
 	/** Desplazamientos de las animaciones del XML (<anim x y>), por sprite. */
 	var animOffsets:Map<FlxSprite, Map<String, Array<Float>>>;
@@ -101,11 +115,17 @@ class SorryMissclickStage extends BikiniStage
 	var strumY:Float;
 	var stillArrows:Bool;
 
+	var zones:states.stages.objects.NoHealZones;
+	var key:FlxSprite;
+	var keyTaken:Bool;
+	var cursor:states.stages.objects.PadCursor;
+
 	override function create()
 	{
 		super.create();
 		animOffsets = new Map();
 		shards = [];
+		keyTaken = false;
 		useCup = sabotaging = ramActive = gogglesBelow = bouncing = false;
 		gogglesVel = 0;
 		lastGoggles = 0;
@@ -229,6 +249,46 @@ class SorryMissclickStage extends BikiniStage
 			if (note.noteType == 'InvisNote') note.visible = false;
 		}
 		moveStrums(0);
+		zones = new states.stages.objects.NoHealZones(play, NO_HEALING, 24, 300, play.healthBar.x + play.healthBar.width + 44,
+			play.healthBar.y + play.healthBar.height / 2);
+
+		key = new FlxSprite().loadGraphic(Paths.image('items/key'));
+		key.antialiasing = false;
+		key.scale.set(KEY_SCALE, KEY_SCALE);
+		key.updateHitbox();
+		key.scrollFactor.set();
+		key.cameras = [videoCam]; // encima de los videos y debajo de las flechas
+		key.visible = false;
+		add(key);
+		cursor = new states.stages.objects.PadCursor(play, camOther, 2);
+	}
+
+	/** La llave: cae dando un bote, brilla de vez en cuando y se coge con un clic (o con el stick y el boton de esquivar). */
+	function updateKey(elapsed:Float)
+	{
+		if (key == null || keyTaken) return;
+		var pos:Float = Conductor.songPosition;
+		var seen:Bool = pos >= KEY_FROM && pos < KEY_TO && !(pos >= KEY_COVERED_FROM && pos < KEY_COVERED_TO) && videoPlaying
+			&& !play.endingSong && !play.isDead;
+		key.visible = seen;
+		cursor.enabled = seen;
+		cursor.update(elapsed);
+		if (!seen) return;
+		var fall:Float = Math.min(1, (pos - KEY_FROM) / 550);
+		key.setPosition(300 - key.width / 2 + 170 * (1 - fall), 598 - key.height / 2 - Math.abs(Math.cos(fall * Math.PI * 1.5)) * 150 * (1 - fall));
+		key.angle = -35 - 300 * (1 - fall);
+		var beat:Float = (pos - KEY_FROM) % 1700;
+		var glow:Int = fall >= 1 && beat < 360 ? Std.int(150 * (1 - beat / 360)) : 0;
+		key.setColorTransform(1, 1, 1, 1, glow, glow, glow, 0);
+		#if debug if (cursor.testTarget == null) { cursor.testTarget = key; cursor.testCamera = videoCam; } #end
+		var taken:Bool = cursor.justPressed && cursor.overlaps(key, videoCam);
+		#if debug if (Sys.args().contains('-takekey') && fall >= 1) taken = true; #end // pruebas: se coge sola
+		if (!taken) return;
+		keyTaken = true;
+		cursor.enabled = false;
+		if (!states.OverworldState.songKeys.contains(KEY_ID)) states.OverworldState.songKeys.push(KEY_ID);
+		FlxG.sound.play(Paths.sound('gaster_shop/key_get'), 1);
+		FlxTween.tween(key, {alpha: 0, y: key.y - 90, angle: key.angle + 25}, 0.6, {ease: FlxEase.quadIn, onComplete: function(_) key.kill()});
 	}
 
 	// ------------------------------------------------------------------ notechart.hx
@@ -241,7 +301,7 @@ class SorryMissclickStage extends BikiniStage
 			{
 				if (i > 3) continue;
 				var baseX:Float = row == 0 ? left + i * NOTE_SPACING : opponentX[i];
-				if (!bouncing)
+				if (!bouncing || backend.Cards.on('purple')) // el bloque morado las deja quietas mientras dura
 				{
 					strum.setPosition(baseX, strumY);
 					strum.angle = 0;
@@ -285,6 +345,8 @@ class SorryMissclickStage extends BikiniStage
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		if (zones != null) zones.update(elapsed);
+		updateKey(elapsed);
 		if (ramActive) updateGoggles(elapsed);
 		if (purple.scale.x != 1) syncOffset(purple); // se da la vuelta poco a poco
 		var i:Int = shards.length;
@@ -806,6 +868,12 @@ class SorryMissclickStage extends BikiniStage
 				FlxTween.tween(purple, {y: groundY}, 0.25, {ease: FlxEase.quartIn, onComplete: function(_) purpleCrush()});
 			}});
 		});
+	}
+
+	override function destroy()
+	{
+		if (cursor != null) cursor.destroy();
+		super.destroy();
 	}
 
 	function purpleCrush()

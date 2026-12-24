@@ -79,7 +79,7 @@ class TouhouStage extends BaseStage
 					note.ignoreNote = false;
 				case 'Flandre Note':
 					setTexture(note, 'NOTE_flandre');
-					if (note.mustPress) note.ignoreNote = true;
+					if (note.mustPress) note.ignoreNote = note.badNote = true;
 			}
 		}
 

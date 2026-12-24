@@ -131,7 +131,8 @@ def port_char(cid):
         'healthicon': 'bf' if is_player else ICON,
         'position': [round(-W / 2 + goff[0] * scale), round(-H + goff[1] * scale)],
         'camera_position': [round(cam[0]), round(-H / 2 + cam[1])],
-        'flip_x': bool(data.get('flipX', False)) != is_player,
+        # igual que en V-Slice, tambien en el jugador: alli Stage.addCharacter lo gira (flipX = !flipX) y aqui lo hace Character
+        'flip_x': bool(data.get('flipX', False)),
         'no_antialiasing': bool(data.get('isPixel', False)),
         'healthbar_colors': GREEN if is_player else COLOR,
         'vocals_file': '',

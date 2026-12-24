@@ -1,0 +1,101 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-38,
+				-207
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				241,
+				-206
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "left"
+		},
+		{
+			"offsets": [
+				120,
+				-207
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "down"
+		},
+		{
+			"offsets": [
+				-33,
+				-199
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "rigth"
+		},
+		{
+			"offsets": [
+				-22,
+				-57
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "up"
+		},
+		{
+			"offsets": [
+				-74,
+				-187
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-alt",
+			"indices": [],
+			"name": "sigma"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-40,
+				-111
+			],
+			"anim": "as",
+			"fps": 24,
+			"name": "grito",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/too-slow/xeno",
+	"position": [
+		80,
+		30
+	],
+	"healthicon": "too-slow-xeno",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		89,
+		183
+	],
+	"camera_position": [
+		-220,
+		130
+	],
+	"sing_duration": 6.99999999999999,
+	"scale": 1.3
+}

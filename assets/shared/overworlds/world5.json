@@ -41,12 +41,12 @@
 			"y": 112,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "red",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "MARIO SING AND GAME RYTHM 9",
+			"song": "mario-sing-and-game-rythm-9",
+			"week": "fp_mario_madness",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -59,7 +59,15 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"item": "old_ring",
+			"missions": [
+				{
+					"type": "own",
+					"value": 8,
+					"text": "Finish with 8 rings"
+				}
+			]
 		},
 		{
 			"id": "tuberia",
@@ -94,9 +102,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Kyu-kurarin",
+			"song": "kyu-kurarin",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -109,7 +117,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"remix": "kyu-kurarin-sekai",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "accuracy",
+					"value": 92
+				}
+			]
 		},
 		{
 			"id": "w5-3",
@@ -120,9 +138,9 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 0,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Launch Sequence",
+			"song": "launch-sequence",
+			"week": "fp_evil_bk",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -135,34 +153,49 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "gauge",
+					"value": 50,
+					"text": "Keep the heat at 50% or less"
+				}
+			]
 		},
 		{
 			"id": "w5-4",
 			"x": 96,
 			"y": 97,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Fight or Flight",
+			"song": "fight-or-flight",
+			"week": "fp_sonic_exe",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
 			"unlocks": [
-				"palacio",
 				"w5-5"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"palacio"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "gauge",
+					"value": 25,
+					"text": "Keep the fear at 25% or less"
+				}
+			]
 		},
 		{
 			"id": "palacio",
@@ -197,9 +230,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Split Dance",
+			"song": "split-dance",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -212,7 +245,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"item": "task_manager",
+			"missions": [
+				{
+					"type": "combo",
+					"value": 150
+				},
+				{
+					"type": "misses",
+					"value": 67
+				}
+			]
 		},
 		{
 			"id": "w5-6",
@@ -223,9 +267,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Cornered",
+			"song": "cornered",
+			"week": "fp_dustin",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -238,7 +282,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "steady",
+					"value": 30
+				},
+				{
+					"type": "misses",
+					"value": 15
+				}
+			]
 		},
 		{
 			"id": "castillo",
@@ -249,9 +303,9 @@
 			"anim": "l5",
 			"animDone": "dead_l5",
 			"fps": 0,
-			"name": "Iron Fortress",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Found You",
+			"song": "found-you",
+			"week": "fp_sonic_exe",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -265,7 +319,20 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"danmaku": "castle5",
+			"missions": [
+				{
+					"type": "danmaku"
+				},
+				{
+					"type": "health",
+					"value": 50
+				},
+				{
+					"type": "nogear"
+				}
+			]
 		},
 		{
 			"id": "estrella",
@@ -325,9 +392,9 @@
 			"anim": "mid_red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Prey",
+			"song": "prey",
+			"week": "fp_sonic_exe",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -341,7 +408,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "own",
+					"value": 20,
+					"text": "Finish with 20 rings"
+				},
+				{
+					"type": "misses",
+					"value": 25
+				}
+			]
 		},
 		{
 			"id": "morada-ida",

@@ -312,6 +312,7 @@ class SteamUnlockedStage extends BikiniStage
 		}
 
 		play.health = 2; // hud.hx: empieza con la vida llena
+		play.rollMisses = true; // la vida son cinco corazones: la carta amarilla vale tambien en los fallos de nota
 		blackOverlay = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
 		blackOverlay.scale.set(FlxG.width, FlxG.height);
 		blackOverlay.updateHitbox();
@@ -762,7 +763,8 @@ class SteamUnlockedStage extends BikiniStage
 		// cartas (docs/specs/cards.md, "Vidas propias"): los ataques de la sala son lo que no hay que tocar (carta azul: nada),
 		// la roja quita su 5 % (healthLoss) y la cafe para el golpe que dejaria sin corazones
 		if (cardLife.poison(1) == 0) return;
-		var loss:Float = HURT_DAMAGE * play.healthLoss;
+		var loss:Float = HURT_DAMAGE * play.healthLoss * backend.CardLife.roll(); // carta amarilla: nada, normal o el doble
+		if (loss <= 0) return;
 		if (play.health - loss <= 0.0001 && cardLife.savesLife()) return;
 		play.health -= loss;
 	}

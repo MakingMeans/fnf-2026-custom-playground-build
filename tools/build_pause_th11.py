@@ -92,7 +92,8 @@ GO_LINES = {
     'go_retry': ('Redo from the Beginning', 'Give up and Retry'),
     'go_change': ('Choose Another Heroine', 'Change Character'),
 }
-GO_SUBS = {'go_extras_sub': 'Back to Extras', 'go_map_sub': 'Back to the Map'}
+# go_boss_sub: la de «Keep at it & Rechallenge» con el Spell Bookmark (reintentar desde la jefa, 23/12/2026)
+GO_SUBS = {'go_boss_sub': 'Retry from the Boss', 'go_extras_sub': 'Back to Extras', 'go_map_sub': 'Back to the Map'}
 DATA = os.path.join(ROOT, 'assets', 'shared', 'data', 'danmaku')
 
 

@@ -1,5 +1,6 @@
 package states.stages;
 
+import backend.Cards;
 import flixel.FlxBasic;
 import flixel.math.FlxRect;
 import flixel.text.FlxText;
@@ -10,6 +11,7 @@ import objects.Note;
 import objects.StrumNote;
 import openfl.filters.ShaderFilter;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
+import states.stages.objects.NoHealZones;
 import states.stages.objects.SyncedVideo;
 
 /**
@@ -30,6 +32,12 @@ import states.stages.objects.SyncedVideo;
  *  - Su barra de vida: marco, dos barras (BF de azul a blanco, Billy de rojo oscuro) y sus iconos (Billy con 5 caras,
  *    "icon switch"). El rival quita vida al cantar (la mitad de la de la nota, con 0,1 o mas) y "hurt" quita 0,05 con
  *    mas de 0,5 (los dos con play.drainHealth: la carta azul los quita).
+ * Nuestro (castillo de W7, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md):
+ *  - **El final no cura** (`NoHealZones`): al acabar SO_STAY_FINAL.mp4 vuelven la barra de vida y la puntuacion (el mod las quitaba en "pre" y no
+ *    volvian), la vida se llena y ya no hay forma de curarse; Billy solo la baja hasta el 40 %, lo demas son los fallos. Carta naranja.
+ *  - **La llave escondida** (mision `key` de su nodo, `world7_key`; no abre nada): sale del espejo cuando se rompe y se queda en la base de la
+ *    columna, entre los dos: ahi se ve en el plano de Billy y en el de BF. Se recoge con un clic, como la de Bad Day: antes del video o ya en el final.
+ *  - Con la carta morada, las flechas de BF no se van al centro.
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 @:access(states.PlayState)
@@ -43,6 +51,17 @@ class SillyBillyStage extends BaseStage
 	/** y de la barra de vida de su HUD (la de Psych 0.6: 0,89 de la pantalla + 4; arriba 0,11). */
 	static inline final HB_UP:Float = 644.8;
 	static inline final HB_DOWN:Float = 83.2;
+
+	/** Cuando empieza "vid" (ms): el final sin cura va desde que acaba su video. */
+	static inline final VID_AT:Float = 303035;
+	/** Lo que quita cada nota de Billy en el final, y hasta donde. */
+	static inline final LAST_DRAIN:Float = 0.01;
+	static inline final LAST_FLOOR:Float = 0.8;
+	/** La llave: la da su mision del mapa. Donde sale, donde cae (su centro, en el escenario) y lo que se amplia el dibujo de 16 x 16. */
+	public static inline final KEY_ID:String = 'world7_key';
+	static final KEY_FROM:Array<Float> = [1330, 760];
+	static final KEY_SPOT:Array<Float> = [1610, 1267];
+	static inline final KEY_SCALE:Float = 7;
 
 	var play(get, never):PlayState;
 	inline function get_play():PlayState return PlayState.instance;
@@ -83,9 +102,15 @@ class SillyBillyStage extends BaseStage
 	var iconP:FlxSprite;
 	var iconOpp:FlxSprite;
 
+	var lastPart:NoHealZones;
+	var key:FlxSprite;
+	var keyReady:Bool;
+	var keyTaken:Bool;
+	var cursor:states.stages.objects.PadCursor;
+
 	override function create()
 	{
-		openDone = stayDone = zoomLock = false;
+		openDone = stayDone = zoomLock = keyReady = keyTaken = false;
 		stayAt = -1;
 		camZoom = 0.725;
 		zoomAdd = 0;
@@ -199,6 +224,8 @@ class SillyBillyStage extends BaseStage
 		}
 
 		buildHealthBar(ClientPrefs.data.downScroll);
+		// el corazon tachado, a la derecha de la barra
+		lastPart = new NoHealZones(play, [[VID_AT + STAY_LENGTH, 1e9]], 60, 250, 795, bar.y + bar.height / 2);
 		camHUD.alpha = 0;
 		camGame.alpha = 0;
 	}
@@ -309,6 +336,55 @@ class SillyBillyStage extends BaseStage
 		camGame.zoom = 1.1;
 		if (swapTween != null) swapTween.cancel();
 		swapTween = FlxTween.num(0.5, 0, 2, {ease: FlxEase.quadOut}, function(v) swap[0] = v);
+		// el final sin cura: la vida vuelve a verse, y llena
+		for (obj in ([play.timeBar, play.scoreTxt, play.timeTxt, bar, actualBar, evilBar, iconP, iconOpp] : Array<FlxSprite>))
+			FlxTween.tween(obj, {alpha: 1}, 1, {ease: FlxEase.quadOut});
+		if (!play.isDead) play.health = 2;
+	}
+
+	/** La llave sale del espejo roto, da vueltas en el aire y cae en la base de la columna, detras de los personajes. */
+	function spawnKey()
+	{
+		if (key != null) return;
+		key = new FlxSprite().loadGraphic(Paths.image('items/key'));
+		key.antialiasing = false;
+		key.scale.set(KEY_SCALE, KEY_SCALE);
+		key.updateHitbox();
+		key.setPosition(KEY_FROM[0] - key.width / 2, KEY_FROM[1] - key.height / 2);
+		var at:Int = members.length;
+		for (group in [dadGroup, boyfriendGroup]) at = Std.int(Math.min(at, members.indexOf(group)));
+		insert(at, key);
+		var endY:Float = KEY_SPOT[1] - key.height / 2;
+		FlxTween.tween(key, {x: KEY_SPOT[0] - key.width / 2, angle: 720 - 35}, 1.1);
+		FlxTween.tween(key, {y: key.y - 150}, 0.35, {ease: FlxEase.quadOut, onComplete: function(_)
+			FlxTween.tween(key, {y: endY}, 0.75, {ease: FlxEase.quadIn, onComplete: function(_) keyReady = true})});
+	}
+
+	function updateKey()
+	{
+		if (!keyReady || keyTaken) return;
+		// solo con el escenario a la vista: ni con el negro ni con el video
+		var seen:Bool = blackScreen.alpha < 0.5 && (stayAt < 0 || stayDone) && !play.endingSong && !play.isDead;
+		if (cursor == null) cursor = new states.stages.objects.PadCursor(play, camOther, 2); // el raton o, con mando, el stick y el boton de esquivar
+		cursor.enabled = seen;
+		cursor.update(FlxG.elapsed);
+		#if debug cursor.testTarget = key; cursor.testCamera = camGame; #end
+		if (seen && Std.int(Conductor.songPosition / 1700) != Std.int((Conductor.songPosition - FlxG.elapsed * 1000) / 1700))
+			key.setColorTransform(1, 1, 1, 1, 150, 150, 150, 0); // un brillo de vez en cuando
+		else if (key.colorTransform.redOffset > 0)
+		{
+			var glow:Int = Std.int(Math.max(0, key.colorTransform.redOffset - FlxG.elapsed * 420));
+			key.setColorTransform(1, 1, 1, 1, glow, glow, glow, 0);
+		}
+		var taken:Bool = cursor.justPressed && cursor.overlaps(key, camGame);
+		#if debug if (Sys.args().contains('-takekey')) taken = true; #end // pruebas: se coge sola
+		if (!seen || !taken) return;
+		keyTaken = true;
+		cursor.enabled = false;
+		if (!states.OverworldState.songKeys.contains(KEY_ID)) states.OverworldState.songKeys.push(KEY_ID);
+		FlxG.sound.play(Paths.sound('gaster_shop/key_get'), 1);
+		FlxTween.tween(key.scale, {x: KEY_SCALE * 1.07, y: KEY_SCALE * 1.07}, 0.5, {ease: FlxEase.quadOut});
+		FlxTween.tween(key, {alpha: 0, y: key.y - 80, angle: key.angle + 25}, 0.6, {ease: FlxEase.quadIn, onComplete: function(_) key.kill()});
 	}
 
 	function tweenAlpha(player:Int, from:Float, to:Float, time:Float, ease:EaseFunction)
@@ -414,12 +490,17 @@ class SillyBillyStage extends BaseStage
 				FlxTween.num(255, 0, 1.75, {ease: FlxEase.quadOut}, function(v) mirror.setColorTransform(1, 1, 1, 1, Std.int(v), Std.int(v), Std.int(v), 0));
 				camGame.shake(0.01, 0.25);
 				FlxG.sound.play(Paths.sound('$IMG/mirror_break'));
+				spawnKey();
 		}
 	}
 
 	override function opponentNoteHit(note:Note)
 	{
-		if (play.health >= 0.1) play.drainHealth(note.hitHealth * 0.5);
+		if (lastPart != null && lastPart.inside)
+		{
+			if (!note.isSustainNote && (play.health - LAST_DRAIN >= LAST_FLOOR || play.blockOn('blue'))) play.drainHealth(LAST_DRAIN);
+		}
+		else if (play.health >= 0.1) play.drainHealth(note.hitHealth * 0.5);
 	}
 
 	override function beatHit()
@@ -451,13 +532,15 @@ class SillyBillyStage extends BaseStage
 		for (strum in play.playerStrums.members)
 		{
 			var d:Int = strum.noteData;
-			strum.x = 734 + 112 * d + ((102 + 112 * d) - (734 + 112 * d)) * swap[0];
+			strum.x = 734 + 112 * d + ((102 + 112 * d) - (734 + 112 * d)) * (Cards.on('purple') ? 0 : swap[0]);
 			strum.y = down ? FlxG.height - 150 : 50;
 			strum.alpha = 1 - alphaMod[0];
 		}
 
 		updateHealthBar();
 		updateCamera();
+		if (lastPart != null) lastPart.update(elapsed);
+		updateKey();
 	}
 
 	/** Su moveCameraSection, cada fotograma: el punto del personaje mas el "cameraOffset" de su animacion, y su zoom. */
@@ -667,6 +750,8 @@ class SillyBillyStage extends BaseStage
 
 	override function destroy()
 	{
+		if (cursor != null) cursor.destroy();
+		FlxG.mouse.visible = false;
 		if (openVid != null) openVid.destroy();
 		if (myWay != null) myWay.destroy();
 		if (clip != null) clip.put();

@@ -32,12 +32,12 @@ la vuelta por el Lost World. Una vez abierta, se sube y se baja como por cualqui
 
 ## Quién abre cada camino
 
-Hay 217 caminos dentro de los mundos. Cada uno es de una de estas cinco clases:
+Hay 218 caminos dentro de los mundos. Cada uno es de una de estas cinco clases:
 
 | Clase | Cuántos | Cómo se abre | Ejemplo |
 |---|---|---|---|
 | De un solo sentido | 145 | Al ganar el nivel de una punta se abre la otra | `w1-2` → `w1-3` |
-| De dos sentidos | 15 | Al ganar el nivel de cualquiera de las dos puntas (`unlockedBy: "*"`) | `w7-3` ↔ `w7-4` |
+| De dos sentidos | 16 | Al ganar el nivel de cualquiera de las dos puntas (`unlockedBy: "*"`) | `w7-3` ↔ `w7-4` |
 | A distancia | 12 | Lo abre un nivel que no está en ninguna de las puntas | La tubería gris, que abre el castillo |
 | De llegada | 39 | Se abre desde el otro mundo (14 son las tuberías de W0) | La bajada de la casa azul |
 | De entrada | 6 | Ya está abierto | Los cruces de W0 |
@@ -75,11 +75,12 @@ puente sin abrir: el mapa no enseña un camino que aún no se puede usar.
 ## Lo que se cumple siempre
 
 1. **Nunca se pierde nada**: ganar un nivel solo abre. Nada cierra un camino (salvo reiniciar un mundo con R).
-2. **Se llega a todo** desde la casa azul: los 240 nodos y los 145 niveles.
+2. **Se llega a todo** desde la casa azul: los 241 nodos y los 146 niveles.
 3. **Siempre hay vuelta**: en cualquier orden, se puede volver a todos los sitios por los que se ha pasado. No hay callejones sin
    salida.
 4. **Ninguna puerta lleva a un sitio cerrado**: donde se llega hay siempre un camino abierto. Una excepción, vista el 19/12/2026 y que ya estaba: si se entra a W6 por el río
-   y se gana su castillo sin pasar por `w6-2` ni `w6-3`, la tubería gris de W0 deja en la de W6 sin camino abierto. Se vuelve por ella, así que nadie se queda atrapado.
+   y se gana su castillo sin pasar por `w6-2` ni `w6-3`, la tubería gris de W0 deja en la de W6 sin camino abierto. Se vuelve por ella, así que nadie se queda atrapado. Otras dos desde que `w1-1`
+   y `w4-8` son secretos (19 y 23/12/2026): las tuberías de W0 a W1 y a W4 dan en ese trozo; sin el secreto solo se puede volver. Se quedan así (decisión del usuario, 23/12/2026).
 5. Cada tubería gris la abre un castillo de su mundo, y cada salida, el nivel que tiene al lado.
 
 Las cuatro primeras las comprueba `python tools/world_graph.py` (un minuto y medio): juega 300 partidas ganando los niveles en un
@@ -112,3 +113,4 @@ la isla de W1X, a la que no se llega hasta que se abre su estrella.
 |---|---|
 | 13/12/2026 | Primera versión, con los mundos ya numerados |
 | 19/12/2026 | `w1-1` y `w1-9` se abren con todas las estrellas de `w1-2` y `w1-8`; `world_graph.py` cuenta esas salidas secretas como un paso más |
+| 23/12/2026 | Los interruptores de W8 y W9 (`palacio`) se abren con todas las estrellas de `w8-1` y `w9-2`: siete salidas secretas. Lo demás, igual |

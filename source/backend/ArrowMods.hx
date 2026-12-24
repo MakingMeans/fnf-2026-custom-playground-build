@@ -15,7 +15,10 @@ import objects.StrumNote;
  *    `hopSize` = lo grande que es, 1 si vale 0). Se escribe como dos eventos: sube a 1 y baja a 0.
  *  - `spiralX` / `spiralY`: las notas dibujan una espiral al acercarse a la flecha (`SpiralModifier.hx` de Mew4Mew: el desvio crece con la
  *    distancia a la receptora, `d * valor * 0.1 * cos(d * (periodo + 1) * 0.01 + desfase)`); `spiralXPeriod`, `spiralXOffset`, `spiralYPeriod`...
+ *  - `split`: los dos carriles de la izquierda a un lado y los dos de la derecha al otro (1 = `SPLIT` px).  `mirror`: el orden de los carriles
+ *    al reves (0 a 1).
  *  - `spin`: la flecha (solo el dibujo de la receptora) gira esos grados.
+ *  - `circle`: la fila da vueltas en circulo (1 = `CIRCLE` px de radio); `circleTurn` = por donde va, en vueltas. Cada carril, 1/16 de vuelta detras.
  * Lo que mueve a las notas (la espiral y la onda del `drunk`) lo pide `Note.followStrumNote` por `ArrowMods.current`; el resto son
  * posiciones de las flechas, y las notas las siguen solas. La vista de la fila nunca se sale de la pantalla (`LIMIT`).
  *
@@ -33,6 +36,10 @@ class ArrowMods
 
 	/** Cuanto se pueden alejar de su sitio las flechas, en pixeles. */
 	static inline final LIMIT:Float = 330;
+	/** Lo que se aparta cada mitad con `split` a 1. */
+	static inline final SPLIT:Float = 230;
+	/** Radio del circulo con `circle` a 1. */
+	static inline final CIRCLE:Float = 46;
 
 	public var play:PlayState;
 	/** 0 a 1: se apaga con el bloque o la carta morada y vuelve despacio. */
@@ -173,12 +180,22 @@ class ArrowMods
 				var bx:Float = baseX[li][i];
 				var by:Float = baseY[li][i];
 				if (swap != 0 && baseX[1 - li] != null && i < baseX[1 - li].length) bx = FlxMath.lerp(bx, baseX[1 - li][i], swap);
-				var dx:Float = v('x') * mirror + (lane - 1.5) * v('spread') * Note.swagWidth * 0.5;
+				var slot:Float = FlxMath.lerp(lane, 3 - lane, v('mirror'));
+				if (v('mirror') != 0 && line.length == 4) bx = FlxMath.lerp(bx, baseX[li][3 - i], v('mirror'));
+				var dx:Float = v('x') * mirror + (slot - 1.5) * v('spread') * Note.swagWidth * 0.5;
+				dx += FlxMath.bound((slot - 1.5) * 2, -1, 1) * v('split') * SPLIT;
 				var dy:Float = v('y');
 				dx += v('drunk') * 52 * Math.sin(time * 2.2 + lane * 1.1);
 				dy += v('tipsy') * 34 * Math.cos(time * 1.9 + lane * 1.7);
 				dx += v('beat') * 30 * kick * side * (lane % 2 == 0 ? 1 : -1) * mirror;
 				dy += v('bounce') * 46 * kick * -down;
+				var circle:Float = v('circle');
+				if (circle != 0)
+				{
+					var turn:Float = (v('circleTurn') + lane / 16) * Math.PI * 2;
+					dx += circle * CIRCLE * Math.cos(turn);
+					dy += circle * (CIRCLE * Math.sin(turn) + 8 * down);
+				}
 				var tilt:Float = 0;
 				var hop:Float = v('hop');
 				if (hop != 0)

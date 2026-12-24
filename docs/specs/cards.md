@@ -9,21 +9,21 @@
 
 Los ocho interruptores del mapa no llevan a una canción: se entra a una sala con el botón enorme delante, se pulsa con el ratón
 y sale una **carta** de su color, para siempre. En el mapa, la tecla de **inventario** (I) abre un menú al estilo de Undertale
-donde se equipa una carta, o dos con la mejora que vende Gaster. Su efecto vale en las canciones que se abren desde el mapa.
+donde se equipa una carta, **siempre una** (el segundo hueco que vendía Gaster se quitó el 24/12/2026). Su efecto vale en las canciones que se abren desde el mapa.
 La primera vez que se entra al mapa sale un **tutorial** en el cuadro de bienvenida de Mario's Madness.
 
 ## Archivos
 
 | Archivo | Papel |
 |---|---|
-| `source/backend/Cards.hx` | Las ocho cartas (`ALL`), las que se tienen y se llevan (`give`, `has`, `equipped`, `toggle`, `slots`), las que valen en la canción (`startSong`, `on`) y la morada (`tweenTarget`) |
+| `source/backend/Cards.hx` | Las ocho cartas (`ALL`), las que se tienen y se llevan (`give`, `has`, `equipped`, `toggle`), la devolución del hueco viejo (`refundSlot`, al abrir el juego), las que valen en la canción (`startSong`, `on`) y la morada (`tweenTarget`) |
 | `source/backend/SongRewards.hx` | EXP de cada canción y sus momentos con secreto, de `assets/shared/data/overworld_songs.json` |
 | `source/substates/InventorySubState.hx` | El inventario |
 | `source/states/SwitchRoomState.hx` | La sala del interruptor |
 | `source/substates/OverworldTutorialSubState.hx` | El tutorial de la primera vez |
 | `source/objects/UndertaleUI.hx` | Cuadros, letras, cartas y corazón de los menús (los usa también la tienda de Gaster) |
 | `source/backend/CardLife.hx` | Las cartas en las canciones con vida propia en enteros (ver «Vidas propias») |
-| `source/objects/CardHud.hx` | Las cartas y los objetos en la canción: abajo a la izquierda los 4 primeros segundos de canción, y otra vez cuando uno actúa |
+| `source/objects/CardHud.hx` | Las cartas y los objetos en la canción: abajo a la izquierda los 4 primeros segundos de canción, y otra vez cuando uno actúa. `tell(carta, texto)`: al empezar, un aviso corto al lado de los iconos (6 s, en inglés y del color de la carta) para las cartas con efecto propio en esa canción |
 | `source/states/PlayState.hx` | Los efectos: `cardDodges`/`autoDodge` y el tope de media barra (café), `drainHealth` y `blueHeal` (azul), `cardIgnoresBadNote` y el triple en `noteMissCommon` (roja), `noHealing` y `keyLock` (naranja), `holdStrums`/`releaseStrums` y `updateHealthClock` (morada); los bloques (`addSongBlocks`, `hitBlock`, `updateBlocks`) |
 | `source/objects/Note.hx` | Las flechas negras (`Note.BLACK_NOTE`, tipo `Black Note`) y los bloques (`<Color> Block`, `makeBlock`) |
 | `assets/shared/data/song_blocks.json` | Los bloques de cada canción; lo escribe `tools/song_blocks.py` |
@@ -44,12 +44,12 @@ Desde el 20/12/2026 (diseño del usuario) cada carta anula un tipo de mecánica 
 
 | Carta | Índice | Mundo de su interruptor | Lo que anula | Lo que cobra |
 |---|---|---|---|---|
-| Amarilla | 8 | W1 | Donde la vida es un contador (`CardLife.lose`: Ursed, Prey, Somari...), cada golpe tiene un 50 % de no costar nada (suena `danmaku/graze`) | ...y un 5 % de costar el doble (`danmaku/boss_hit_low`) |
-| Verde | 9 | W2 | Lo que tapa la pantalla o las notas no sale (`play.distractionsHidden()`; hoy, el veneno de Bad Day) | Cada nota cura la mitad (`GREEN_HEAL`) |
-| Roja | 10 | W4 | Las notas malas (las que cuentan como fallo al tocarlas) no hacen nada, ni tocadas ni dejadas pasar | Los fallos de notas normales quitan el triple, por nota entera (una larga no cuenta cada trozo) |
+| Amarilla | 8 | W1 | Todos los contadores en pantalla (23/12/2026, decisión del usuario): los de vida (`CardLife.lose`: Ursed, Prey, Somari —también con cero anillos—...) y los que suben o bajan al fallar (`CardLife.roll()`: el miedo de Fight or Flight, el calor de Launch Sequence, los seguidores de Rot for Clout; en Prey, también los anillos que se pierden al fallar una nota, y en SteamUnlocked, los corazones: `PlayState.rollMisses`). Cada golpe tiene un 50 % de no costar nada (suena `danmaku/graze`) | ...y un 5 % de costar el doble (`danmaku/boss_hit_low`) |
+| Verde | 9 | W2 | Lo que tapa la pantalla o las notas no sale (`play.distractionsHidden()`): el veneno de Bad Day, el barro de Flintstone, los ojos y pájaros de Birdbrain, la lluvia de Weathergirl y, en W4, las flechas que borra Monika (Your Demise), las notas fantasma de Crucify, las notificaciones de Rot for Clout, las llamas de Gospel y la oscuridad de Paranoia; y (23/12/2026) la tinta y los recortes de Bendy en Crossed Out y su Nightmare (la tinta sigue contando), los huesos y las barras negras de Kinemorto, las barras negras de Bonetravaganza, los sustos de Miles de Likes y las flechas que se esconden en Ghost Train | Cada nota cura la mitad (`GREEN_HEAL`) |
+| Roja | 10 | W4 | Todas las notas malas (`Note.badNote`, 23/12/2026) no hacen nada, ni tocadas ni dejadas pasar: las que cuentan como fallo al tocarlas y las de cada mod (Markov, Flandre, Glitch, Phantom, azules y de hielo, trampa de Trick or Trouble). Tocarlas sí cuenta para la misión `bad`; con un bloque rojo, no | Los fallos de notas normales quitan el triple, por nota entera (una larga no cuenta cada trozo) |
 | Azul | J | W5 | El rival no quita vida al cantar (`drainHealth` y la vida que se le restaura en `opponentNoteHit`) | Cada 5 fallos, las notas curan un 10 % menos; con 50, nada |
-| Naranja | Q | W8 | Donde no se puede curar (el escenario pone `play.noHealing` o `cardLife.noHealing`: Godspeed, Ursed), los fallos quitan la mitad | Al acabar tu turno se bloquean tus teclas hasta pulsar ESPACIO N veces (se puede durante todo el turno del rival). N = `floor(segundos del hueco hasta tu siguiente nota × 3)`, entre 6 y 24 (`LOCK_MIN/MAX/PER_SEC`, calculado en `startKeyLock`; 21/12/2026, opción B del usuario); un candado sobre cada flecha tuya (`items/lock`, vibra al pulsar), un cuadrito por pulsación que desaparece al pulsar y el rótulo `SPACE xN`, del lado de las flechas contrario al reloj (debajo con el scroll arriba, encima con downscroll). Fuera la barra morada que pisaba el reloj. El turno se acaba con tu última nota antes de un hueco de 2 s o más (`LOCK_GAP`; 21/12/2026: antes era el `mustHitSection`, y en Let There Be Light, donde cantas en secciones del rival, el bloqueo caía con notas encima). Los bloques «!» se pueden tocar durante el bloqueo (21/12/2026: en Red Terror se comía los dos morados) |
-| Morada | K | W9 | Las flechas de arriba no se mueven: ni por scripts Lua o HScript ni por el escenario | Con un 20 % de vida o menos (`PlayState.CLOCK_HEALTH`, 0,4 de la barra de 0 a 2; antes el 10 %, subido el 21/12/2026) suena sin parar el aviso de tiempo de Touhou 11 (`danmaku/timeout`) |
+| Naranja | Q | W8 | Donde no se puede curar (el escenario pone `play.noHealing` o `cardLife.noHealing`: Godspeed, Ursed y, de 60 a 70 s, Akage), los fallos quitan la mitad. En Akage apenas se nota: los golpes del guion ("Hurt Player") dejan la vida al mínimo en dos segundos y ahí nada mata | Al acabar tu turno se bloquean tus teclas hasta pulsar ESPACIO N veces (se puede durante todo el turno del rival). N = `floor(segundos del hueco hasta tu siguiente nota × 3)`, entre 6 y 24 (`LOCK_MIN/MAX/PER_SEC`, calculado en `startKeyLock`; 21/12/2026, opción B del usuario); un candado sobre cada flecha tuya (`items/lock`, vibra al pulsar), un cuadrito por pulsación que desaparece al pulsar y el rótulo `SPACE xN`, del lado de las flechas contrario al reloj (debajo con el scroll arriba, encima con downscroll). Fuera la barra morada que pisaba el reloj. El turno se acaba con tu última nota antes de un hueco de 2 s o más (`LOCK_GAP`; 21/12/2026: antes era el `mustHitSection`, y en Let There Be Light, donde cantas en secciones del rival, el bloqueo caía con notas encima). Los bloques «!» se pueden tocar durante el bloqueo (21/12/2026: en Red Terror se comía los dos morados) |
+| Morada | K | W9 | Las flechas de arriba no se mueven: ni por scripts Lua o HScript ni por el escenario; si lo que se mueve es el HUD entero con las flechas dentro, tampoco (Ultra Field, Ghost Train, Power Hour y los disparos de la pesadilla de Crossed Out) | Con un 20 % de vida o menos (`PlayState.CLOCK_HEALTH`, 0,4 de la barra de 0 a 2; antes el 10 %, subido el 21/12/2026) suena sin parar el aviso de tiempo de Touhou 11 (`danmaku/timeout`) |
 | Café | A | W10 | Los ataques que se esquivan con ESPACIO se esquivan solos (`play.autoDodge()`) | La vida no pasa de la mitad de la barra. En Let There Be Light, los rayos que esquiva la carta cuentan como golpes para su estrella |
 | Negra | JOKER | Lost World | Se pueden pulsar las flechas negras. Sin ella, no; y cada una que se pasa quita un 5 % de la vida (una larga, también un 5 % en total) | — |
 
@@ -59,7 +59,7 @@ La café ya no salva del primer ataque mortal: `cardSavesLife` devuelve siempre 
 
 ## Datos
 
-- Partida: `cards` (ids de color), `cardsEquipped`, `gasterItems` (`{card_slot: true}`), `overworldTutorial`.
+- Partida: `cards` (ids de color), `cardsEquipped`, `gasterItems` (`card_slot`, el segundo hueco, ya no existe: `Cards.refundSlot` lo quita y devuelve sus 3.000 EXP), `overworldTutorial`.
 - `overworld_songs.json`: `defaultXP` (500), `repeatPercent` (20) y `songs.<canción>`: `secrets` (`[{time: ms, key: ""}]`;
   con `key`, el secreto es esa llave; sin ella, la salida secreta del nodo).
 - **EXP de una canción = sus segundos por el multiplicador de su dificultad** (19/12/2026; `pre-song-menu.md`). Repetirla da el
@@ -77,7 +77,7 @@ La café ya no salva del primer ataque mortal: `cardSavesLife` devuelve siempre 
   los de sus interruptores del mapa (`nodes/smw_switch`): los de la hoja, sin pulsar, eran rosa y lila.
 - Una partida de antes que ya tenía superado un interruptor puede volver a entrar y pulsarlo para llevarse la carta.
 - Pulsar un interruptor no da EXP (no hay canción).
-- **Inventario**: tres páginas, ITEMS (`items.md`), CARDS y HELP (los cuatro tutoriales, para leerlos otra vez; los que aún no han salido, `- - -`).
+- **Inventario**: cuatro páginas, ITEMS (`items.md`), CARDS, KEY ITEMS (`items.md`) y HELP (los cuatro tutoriales, para leerlos otra vez; los que aún no han salido, `- - -`).
   Arriba, junto a BF, el star power (`OverworldData.starPower`). Se abre parado en el mapa, con el mapa atenuado detrás y moviéndose (`persistentUpdate`). Confirmar pone o quita la carta; sin sitio,
   sale la que llevaba más tiempo puesta. Dentro de una canción no se puede cambiar.
 - **Teclas del mapa** (Opciones → Controles → OVERWORLD): andar, confirmar, cancelar, explorar e inventario (`ow_up`, `ow_left`,
@@ -105,11 +105,11 @@ Con las cartas reformadas (20/12/2026):
 Cada vez que una actúa sale en `CardHud`. Si la vida propia es `play.health` (Hakurei II: 2 de vida = 10 estrellas), la verde ya va en
 `healthGain` y la roja y la naranja en `noteMissCommon`. Ursed usa `CardLife` desde el 20/12/2026 (amarilla y naranja en `lostHP`).
 
-## Efectos propios de una canción (planeados, sin programar; con las cartas de antes del 20/12/2026, por revisar)
+## Efectos propios de una canción
 
-Algunas cartas no tienen nada sobre lo que actuar en una canción concreta. Ahí pueden tener un efecto propio, distinto del general.
-**Decisión del usuario (16/12/2026): se anotan aquí y no se programan todavía.** Antes hay que enseñarle al jugador qué hace cada carta en
-cada canción (por ejemplo, en el inventario o en `CardHud` al empezar la canción), porque si no, no tiene forma de saberlo.
+Algunas cartas no tienen nada sobre lo que actuar en una canción concreta. Ahí pueden tener un efecto propio, distinto del general. El
+jugador se entera por un aviso al empezar la canción (`play.cardHud.tell('blue', '...')`, en el `createPost` del escenario o, si la
+intro taparía el texto, cuando sale su HUD: en Prey, a los 20,5 s; en inglés, solo con esa carta puesta, 6 s, al lado de los iconos). Un efecto propio nuevo lo decide el usuario y siempre lleva ese aviso.
 
 Mecánicas de vida de una canción con las cartas generales (sin efecto propio): **Cornered**, fase de Undyne la Inmortal (16/12/2026): el hueso de
 la barra baja la vida 0,1/s hasta el 55 % por `healthLoss` (la roja la reduce; la azul no, no es el rival cantando) y los aciertos curan ×0,75
@@ -117,13 +117,15 @@ la barra baja la vida 0,1/s hasta el 55 % por `healthLoss` (la roja la reduce; l
 
 | Canción | Carta | Efecto propio | Estado |
 |---|---|---|---|
-| Prey | Azul | Un golpe de los peligros quita la mitad de los anillos, no todos | Decidido, sin programar |
+| Prey | Azul (carta o bloque) | Un golpe de los peligros quita la mitad de los anillos (hacia arriba), no todos. Con la amarilla, el dado se tira sobre esa mitad: nada, la mitad o (5 %) todos. Aviso: «BLUE CARD: hazards take half your rings, not all.» | Hecho el 23/12/2026 (`PreyStage.hurtSonic`) |
 
-| Canción | Verde | Roja | Azul | Café |
-|---|---|---|---|---|
-| Prey (anillos) | Al coger anillos | Al fallar (−1) y en un golpe (pierde todos) | — (no hay veneno ni rival que quite vida; efecto propio planeado, abajo) | Sin anillos, el fallo o golpe que mataría; después, 2 s de invulnerabilidad |
-| Hakurei II (estrellas) | `power_NOTE` (por `healthGain`) | Fallos y balas (por `healthLoss`) | Tocar una `danmaku_NOTE` no quita estrella | La que dejaría sin ninguna; después, 2 s de invulnerabilidad |
-| SteamUnlocked (corazones = `play.health`: 2 de vida = 5 corazones) | Notas (por `healthGain`) | Fallos (por `healthLoss`) y golpes de la batalla (`0,5 × healthLoss`) | Los golpes de la batalla (filas y columnas: lo que no hay que tocar) no quitan nada | El golpe de la batalla que dejaría sin corazones; los 0,5 s de invulnerabilidad de siempre |
+Qué hace cada carta en las tres canciones con vida propia (al día el 23/12/2026):
+
+| Canción | Amarilla | Verde | Roja | Azul | Café |
+|---|---|---|---|---|---|
+| Prey (anillos) | Fallos (−1: nada, 1 o 2) y golpes | Cuesta la mitad de los anillos que se cogen | — (no hay notas malas) | La mitad de los anillos en un golpe (arriba) | Salta sola los peligros (`PreyHazards.dangerAhead`) |
+| Hakurei II (estrellas) | Las estrellas que se pierden (`loseStar`) | Cuesta la mitad de `power_NOTE` | Tocar una `danmaku_NOTE` no quita estrella | — | — (ESPACIO es la bomba, no una esquiva) |
+| SteamUnlocked (corazones = `play.health`: 2 de vida = 5 corazones) | Los golpes de la batalla y los fallos (`rollMisses`) | Cuesta la mitad de lo que curan las notas | Los golpes de la batalla (filas y columnas) no quitan nada | — | — |
 
 ## Bloques «!» (20/12/2026)
 
@@ -137,7 +139,7 @@ usando la sala del interruptor y el contador de bloques del HUD). El tutorial «
 
 | Bloque | Efecto |
 |---|---|
-| Amarillo | +1 donde la vida es un contador (el escenario pone `play.blockCounter`; en Ursed, medio corazón), sin pasar del máximo |
+| Amarillo | Ayuda en el contador de la canción (el escenario pone `play.blockCounter`), sin pasar del máximo: medio corazón en Ursed, un anillo en Somari y Prey, −15 de miedo en Fight or Flight, −25 de calor en Launch Sequence, +500 seguidores en Rot for Clout |
 | Verde | 10 s sin los dibujos que distraen (`distractionsHidden`) |
 | Rojo | Las 5 notas malas siguientes no hacen nada (se suman: dos bloques, 10) |
 | Azul | 10 s en los que el drenaje del rival cura en vez de quitar |
@@ -151,18 +153,32 @@ usando la sala del interruptor y el contador de bloques del HUD). El tutorial «
 - Dónde van (`tools/song_blocks.py`, por paso de la canción; el script busca un carril sin notas a ±250 ms): **Ursed**, 4 amarillos (pasos 352,
   640, 928 y 1216); **Red Terror**, 2 morados al empezar las partes que más mueven las flechas (900 y 2052); **Let There Be Light**, 3 cafés antes
   de los rayos más difíciles (1448, 2200 y 2404); **Flintstone** (W2, 21/12/2026), 3 verdes un poco antes de cada barro (202,1 s, 224,2 s y 240,9 s; puestos a
-  mano en `data/song_blocks.json`); **Butcher Vanity** (W3, 21/12/2026), 3 morados (34 s, 84 s y 126 s, pasos 322, 795 y 1193 de `tools/song_blocks.py`). También se pueden poner en el editor de charts con los tipos `Yellow Block`... `Black Block`.
+  mano en `data/song_blocks.json`); **Butcher Vanity** (W3, 21/12/2026), 3 morados (34 s, 84 s y 126 s, pasos 322, 795 y 1193 de `tools/song_blocks.py`);
+  **Space Girl** (W3, 23/12/2026), 3 morados (38 s, 102 s y 135 s, pasos 608, 1632 y 2160). **W4 y W5** (23/12/2026, segundos puestos a mano en
+  `song_blocks.json`, siempre en un turno tuyo y con el carril libre a ±350 ms): Your Demise, 2 rojos (33 y 108); Rot for Clout, 2 amarillos (72 y 150);
+  Heatwave, 2 morados (178 y 215); Gospel, 2 azules (34 y 110); Paranoia, 1 verde (150); Somari, 5 amarillos (11, 44, 92, 142 y 172); Launch Sequence,
+  2 amarillos (40 y 78); Fight or Flight, 2 amarillos y 2 azules (62, 96, 142 y 186); Prey, 3 amarillos (81, 160 y 236).
+  **W6 y W7** (23/12/2026, igual): Beathoven, 2 rojos (51 y 88); Bad Apple y su Sekai, 2 verdes (55 y 139); Worship, 2 azules (22 y 83); Mondaylovania, 2 rojos (21 y 98); Last Course,
+  2 cafés (34 y 99); I'm Talking to You, 2 azules (32 y 86, justo antes de los descansos); Endless JP, 2 morados (98 y 164); Rolling Girl, 2 naranjas (102 y 163); Chaos, 2 cafés (17 y 122,
+  antes de cada láser); Midnight, 2 verdes (38 y 161); Silly Billy, 3 azules (60, 180 y 245).
+  **W8 y W9** (23/12/2026, igual): Barnacles, 2 naranjas (283 y 292); Larping the Rooms, 2 rojos (42 y 98); Powerscaling, 2 cafés (89 y 184); Static, 2 rojos (63 y 206); Rempalago, 2 azules
+  (165 y 240, ya con 6 teclas); Looping the Rooms, 2 rojos (40 y 88); Sorry Missclick, 3 morados (130, 139 y 147); Tetoris, 2 amarillos (48 y 96); Fatality, 2 amarillos (78 y 130); Zavodila,
+  2 azules (29 y 68); Fantasy Girl 01, 2 cafés (50 y 165); Konton Boogie, 2 rojos (43 y 104; en el Sekai, 38 y 82); Power Hour, 2 cafés (49 y 163, antes de un sueño); Terminated,
+  2 morados (96 y 220). También se pueden poner en el editor de charts con los tipos `Yellow Block`... `Black Block`.
 
 ## Invariantes (no romper)
 
 - Las cartas son permanentes (petición del usuario). El borrado con R dos veces ya no existe (21/12/2026).
 - Un escenario que quite vida porque el rival canta tiene que usar `play.drainHealth`, no `health -=`.
 - Un ataque nuevo que se esquive con ESPACIO tiene que preguntar a `play.autoDodge()` al llegar (carta y bloque café). Hoy lo hacen Let There Be
-  Light (`RayAttacks`, que separa carta y bloque), Termination, Perseverance, Trick or Trouble, Fleetway y Avulsion (21/12/2026: machaca solo el
-  ESPACIO del final, a 10 por segundo); **faltan** Broken Reality,
-  Crossed Out y su Nightmare, Hakurei II, Prey y Turmoil (se hará al repartir sus canciones por los mundos). En Violent y Vivacious (21/12/2026) la
+  Light (`RayAttacks`, que separa carta y bloque), Termination, Perseverance, Trick or Trouble, Fleetway, Avulsion (21/12/2026: machaca solo el
+  ESPACIO del final, a 10 por segundo), Machine Love (23/12/2026: marca sola el captcha), las de `SpaceAttacks` y `SpaceNotes` (los huesos de Atrocity, los
+  caparazones de Paranoia y las palmadas de Execution Clap) y, desde el 23/12/2026, Prey (salta solo), Crossed Out y su Nightmare (balas, hadoken, huesos naranjas
+  y la carrera de Bendy; nunca los azules, en los que hay que estarse quieto) y Broken Reality (no se esquiva nada: es el ataque de BF, y la café pulsa sola en
+  el centro). Last Course (`TurmoilSweep`) también. Hakurei II no lleva: su ESPACIO es la bomba. En Violent y Vivacious (21/12/2026) la
   café toca sola las notas de ESPACIO; con la carta cuentan como falladas para la estrella `space`, con el bloque no (`cardDodgedLast`).
-- Lo que tape la pantalla o las notas tiene que no salir con `play.distractionsHidden()` (hoy, Bad Day y el barro de Flintstone); lo mismo, al repartir las canciones.
+- Lo que tape la pantalla o las notas tiene que no salir con `play.distractionsHidden()` (hoy, Bad Day, el barro de Flintstone, los ojos y pájaros de Bird Brain
+  la lluvia de Weathergirl, los pétalos de Bake no Hana, las siluetas de Bad Apple y los apagones de Midnight); lo mismo, al repartir las canciones.
 - Una canción donde no se pueda curar tiene que poner `play.noHealing` (o `cardLife.noHealing`) para la naranja. Una canción con vida propia en enteros (anillos, estrellas, corazones) pasa por `CardLife`
   (abajo): desde el 16/12/2026 los anillos de Prey sí cuentan, por la revisión del usuario («cartas y vida en steamunlocked, prey, hakurei II»).
 - Un escenario que mueva las flechas por su cuenta tiene que no hacerlo con `Cards.on('purple')`, y mirarlo **cada fotograma** (no solo al
@@ -175,7 +191,7 @@ usando la sala del interruptor y el contador de bloques del HUD). El tutorial «
 
 - `-switch-room <color> [-switch-press <s>]`, `-overworld <copia zz_> -shot -inventory [n]` y `-tutorial [hoja]`,
   `-gaster-shop <t> -shop-menu` o `-shop-buy`. `-shot -press "ow_inventory@1.5,ow_right@2,ow_accept@2.3"` maneja el inventario con las
-  acciones del juego (no son teclas simuladas). Con `-cards all|a,b`, `-equip a,b`, `-slots 2`, `-xp <n>` se prepara la partida de la prueba.
+  acciones del juego (no son teclas simuladas). Con `-cards all|a,b`, `-equip a,b`, `-slots 2` (el hueco viejo, para probar la devolución), `-xp <n>` se prepara la partida de la prueba.
 - El recorrido completo (nivel del mapa → EXP → mapa): `-overworld <copia zz_> -mute -enter 2 -snap 1,2,...`.
 - En una canción: `-song <c> -test -card <carta> -lifelog` (la vida y los fallos de cada segundo). Los bloques, con `-cards all` (se tienen
   todos los interruptores): `run_songtest.ps1 -Song ursed -WinShots "35.9,36.5" -Extra "-start 32 -cards all"`; en Let There Be Light,
@@ -187,6 +203,10 @@ usando la sala del interruptor y el contador de bloques del HUD). El tutorial «
 
 | Fecha | Cambio |
 |---|---|
+| 24/12/2026 | Fuera el segundo hueco de carta (decisión del usuario): una siempre, un solo hueco en el inventario y devolución de los 3.000 EXP |
+| 23/12/2026 | W8 y W9: bloques en quince canciones y cartas conectadas a sus mecánicas (amarilla en Tetoris y Fatality, morada en Power Hour y Terminated) |
+| 23/12/2026 | Cartas que se podían llevar y no hacían nada: café en Prey, Broken Reality, Crossed Out y su Nightmare; morada en OEEA, Ghost Train, Ultra Field y Nightmare; verde en Crossed Out y su Nightmare, Kinemorto, Bonetravaganza, Miles de Likes y Ghost Train; naranja en Akage; amarilla en los fallos de SteamUnlocked. La azul en Prey, con aviso al empezar (`CardHud.tell`) |
+| 23/12/2026 | La amarilla vale en todos los contadores en pantalla, y sus bloques también; la roja, en todas las notas malas de los mods; la verde, en las distracciones nuevas de W4. La **Bible** (`items.md`) quita durante una canción lo que cobran todas las cartas puestas. Bloques en nueve canciones de W4 y W5 |
 | 22/12/2026 | **Naranja y morada intercambian lo que cobran** (lo pidió el usuario): la naranja bloquea las teclas al acabar tu turno y la morada hace sonar el reloj con un 20 % de vida o menos. Lo que anulan no cambia. En el código, el bloqueo se llama ahora `keyLock` y sus textos son naranjas; `-purplebot` pasa a `-lockbot` |
 | 21/12/2026 | Naranja: el tic de Touhou 11 suena desde el 20 % de vida (antes, el 10 %) |
 | 20/12/2026 | Cartas reformadas (diseño del usuario): cada una anula una mecánica y cobra algo. Dibujos nuevos de la amarilla (dado) y la roja (nota mala con cruz). Bloques «!» en Ursed, Red Terror y Let There Be Light |

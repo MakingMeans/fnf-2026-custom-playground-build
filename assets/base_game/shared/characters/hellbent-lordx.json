@@ -1,0 +1,94 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-9.7,
+				-6.1
+			],
+			"indices": [],
+			"fps": 26,
+			"anim": "idle",
+			"loop": false,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				-9.7,
+				-6.1
+			],
+			"indices": [
+				11,
+				12,
+				13
+			],
+			"fps": 26,
+			"anim": "idle-loop",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				-10.2,
+				-0.1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "left"
+		},
+		{
+			"offsets": [
+				-2.8,
+				-5.7
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "down"
+		},
+		{
+			"offsets": [
+				-9.9,
+				-5.9
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "up"
+		},
+		{
+			"offsets": [
+				-9.4,
+				-5.6
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "right"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/hellbent/lordx",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "hellbent-lordx",
+	"flip_x": false,
+	"healthbar_colors": [
+		60,
+		60,
+		88
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 10,
+	"scale": 1
+}

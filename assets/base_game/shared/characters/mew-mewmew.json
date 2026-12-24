@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"anim": "singDOWN",
+			"name": "mewmew down",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "mewmew left",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "mewmew right",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "mewmew up",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "hey",
+			"name": "Hey",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-187,
+				-202
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "mewmew idle",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		}
+	],
+	"image": "characters/mew-mew/mewmew",
+	"scale": 0.9,
+	"sing_duration": 4.5,
+	"healthicon": "mew-pinktes",
+	"position": [
+		-280,
+		-220
+	],
+	"camera_position": [
+		157,
+		47
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		255,
+		156,
+		207
+	],
+	"vocals_file": ""
+}

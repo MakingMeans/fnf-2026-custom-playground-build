@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="mewmew.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="mewmew down0000" x="584" y="1611" width="663" height="718" frameX="-225" frameY="-398" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew down0001" x="2434" y="0" width="647" height="730" frameX="-233" frameY="-386" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew idle0000" x="2434" y="1546" width="558" height="804" frameX="-259" frameY="-311" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew idle0001" x="1257" y="0" width="593" height="809" frameX="-247" frameY="-306" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew idle0002" x="482" y="2428" width="543" height="815" frameX="-294" frameY="-300" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew idle0003" x="2434" y="730" width="568" height="816" frameX="-257" frameY="-299" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew idle0004" x="668" y="0" width="589" height="817" frameX="-230" frameY="-298" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew idle0005" x="0" y="1611" width="584" height="817" frameX="-233" frameY="-298" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew idle0006" x="1850" y="0" width="584" height="817" frameX="-233" frameY="-298" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew left0000" x="1257" y="809" width="521" height="802" frameX="-204" frameY="-315" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew left0001" x="3561" y="2529" width="498" height="807" frameX="-219" frameY="-309" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew right0000" x="0" y="0" width="668" height="803" frameX="-307" frameY="-310" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew right0001" x="0" y="803" width="651" height="808" frameX="-307" frameY="-305" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew up0000" x="3081" y="0" width="480" height="938" frameX="-251" frameY="-181" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="mewmew up0001" x="0" y="2428" width="482" height="926" frameX="-248" frameY="-193" frameWidth="1042" frameHeight="1260"/>
+	<SubTexture name="Hey0000" x="3561" y="1682" width="482" height="847" frameX="-37" frameY="-40" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0001" x="3561" y="1682" width="482" height="847" frameX="-37" frameY="-40" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0002" x="3561" y="0" width="511" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0003" x="3561" y="0" width="511" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0004" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0005" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0006" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0007" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0008" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0009" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0010" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0011" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0012" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0013" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+	<SubTexture name="Hey0014" x="3561" y="841" width="507" height="841" frameX="-14" frameY="-46" frameWidth="567" frameHeight="909"/>
+</TextureAtlas>

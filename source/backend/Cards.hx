@@ -11,8 +11,8 @@ typedef CardInfo =
 
 /**
  * Las cartas de los interruptores (14/12/2026, peticion del usuario): pulsar el de cada color da su carta para siempre. En el
- * mapa se equipa una (dos con la mejora de Gaster) y su efecto vale en las canciones que se juegan desde el mapa; a media
- * cancion no se puede cambiar. Lo que hace cada una esta repartido por donde actua: buscar `Cards.on(`.
+ * mapa se equipa una, siempre una (el segundo hueco que vendia Gaster se quito el 24/12/2026, decision del usuario), y su efecto
+ * vale en las canciones que se juegan desde el mapa; a media cancion no se puede cambiar. Lo que hace cada una esta repartido por donde actua: buscar `Cards.on(`.
  * Desde el 20/12/2026 (diseno del usuario) cada una anula un tipo de mecanica y cobra algo a cambio. Ver docs/specs/cards.md.
  */
 class Cards
@@ -28,8 +28,9 @@ class Cards
 		{id: 'black', name: 'BLACK CARD', text: 'You can hit the glitched black\narrows.', color: 0xFFB0B0C8}
 	];
 
-	/** Lo que vende Gaster para llevar dos cartas (data/gaster_shop/items.json). */
-	public static inline final SLOT_ITEM:String = 'card_slot';
+	/** Lo que vendia Gaster para llevar dos cartas, y lo que costaba: solo para devolverlo (`refundSlot`). */
+	static inline final OLD_SLOT:String = 'card_slot';
+	static inline final OLD_SLOT_PRICE:Int = 3000;
 
 	/** Verde: lo que cura cada nota. Amarilla: en las vidas que se cuentan, cada golpe no cuesta nada o cuesta el doble. */
 	public static inline final GREEN_HEAL:Float = 0.5;
@@ -59,16 +60,21 @@ class Cards
 		return true;
 	}
 
-	/** Cuantas se pueden equipar a la vez. */
-	public static function slots():Int
-		return hasItem(SLOT_ITEM) ? 2 : 1;
-
+	/** La que se lleva puesta: una como mucho (lista, para quien la recorre). */
 	public static function equipped():Array<String>
-		return [for (id in list('cardsEquipped')) if (has(id)) id].slice(0, slots());
+		return [for (id in list('cardsEquipped')) if (has(id)) id].slice(0, 1);
+
+	/** Al abrir el juego: a quien compro el segundo hueco se le devuelve lo que costo y se queda con la primera carta que llevaba. */
+	public static function refundSlot()
+	{
+		if (!hasItem(OLD_SLOT)) return;
+		Reflect.deleteField(Reflect.field(FlxG.save.data, 'gasterItems'), OLD_SLOT);
+		Reflect.setField(FlxG.save.data, 'cardsEquipped', equipped());
+		OverworldData.addXP(OLD_SLOT_PRICE); // guarda la partida
+	}
 
 	/**
-	 * Equipa una carta que se tiene, o la quita si ya lo estaba. Sin sitio, sale la que llevaba mas tiempo puesta: devuelve
-	 * esa (null si no ha tenido que salir ninguna).
+	 * Equipa una carta que se tiene, o la quita si ya lo estaba. Si habia otra puesta, sale: devuelve esa (null si no habia).
 	 */
 	public static function toggle(id:String):String
 	{
@@ -77,7 +83,7 @@ class Cards
 		var out:String = null;
 		if (!now.remove(id))
 		{
-			if (now.length >= slots()) out = now.shift();
+			out = now.shift();
 			now.push(id);
 		}
 		Reflect.setField(FlxG.save.data, 'cardsEquipped', now);

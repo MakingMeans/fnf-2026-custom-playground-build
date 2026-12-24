@@ -340,7 +340,8 @@ class OverworldState extends MusicBeatState
 			var file:OverworldFile = OverworldData.loadCached(world);
 			if (file == null) continue;
 			for (node in file.nodes)
-				if (OverworldData.isCastle(node) && OverworldData.isCompleted(world, node.id)) Achievements.unlock('${world}_castle');
+				// el de la torre, el que lleva danmaku: W2 y W4 tienen otro castillo antes (23/12/2026)
+				if (OverworldData.isCastle(node) && node.danmaku != null && node.danmaku.length > 0 && OverworldData.isCompleted(world, node.id)) Achievements.unlock('${world}_castle');
 			var stars:Array<Int> = OverworldData.worldStars(world, file);
 			var secrets:Array<Int> = OverworldData.secretCount(world, file);
 			if (stars[1] > 0 && stars[0] >= stars[1] && secrets[0] >= secrets[1]) Achievements.unlock('${world}_complete');
@@ -620,6 +621,11 @@ class OverworldState extends MusicBeatState
 		camGame.x = VIEW_X;
 		camGame.y = VIEW_Y;
 		camGame.setSize(VIEW_W, VIEW_H);
+		// encima del mapa, con su misma vista: la nieve y BF sobre la niebla (MapFilters)
+		var camOver:FlxCamera = new FlxCamera(VIEW_X, VIEW_Y, VIEW_W, VIEW_H);
+		camOver.bgColor.alpha = 0;
+		camOver.pixelPerfectRender = true;
+		FlxG.cameras.add(camOver, false);
 		camFx = new FlxCamera(VIEW_X, VIEW_Y, VIEW_W, VIEW_H);
 		camFx.bgColor.alpha = 0;
 		FlxG.cameras.add(camFx, false);
@@ -640,6 +646,8 @@ class OverworldState extends MusicBeatState
 		buildMap();
 		buildHUD();
 		buildIris();
+		// los filtros de W1X, W2X y W3X (con los shaders apagados no hay, como el mosaico)
+		if (mosaic != null) add(mapFilters = new objects.MapFilters(curWorld, camGame, camOver, player, crossing != null));
 
 		// si BF esta entrando andando por una salida, se guarda al llegar al primer nodo
 		if (!walking) savePosition();
@@ -1296,6 +1304,7 @@ class OverworldState extends MusicBeatState
 		'overworld/nodes/smw_castle' => [26, 20 + STAND_ON_RAISE],
 		'overworld/nodes/smw_bowser_castle' => [32, 56],
 		'overworld/nodes/smw_bowser_castle_dark' => [32, 56],
+		'overworld/nodes/smw_sunk_castle' => [22, 15], // el de W2X, hundido: centrado, BF en la linea del agua (23/12/2026)
 	];
 
 	/**
@@ -1334,7 +1343,7 @@ class OverworldState extends MusicBeatState
 	{
 		if (image == null) return false;
 		var lower:String = image.toLowerCase();
-		if (lower.indexOf('bowser') > -1) return false;
+		if (lower.indexOf('bowser') > -1 || lower.indexOf('sunk') > -1) return false;
 		for (word in ['pipe', 'castle', 'house', 'switch'])
 			if (lower.indexOf(word) > -1) return true;
 		return false;
@@ -3329,6 +3338,8 @@ class OverworldState extends MusicBeatState
 
 	// ------------------------------------------------------------------ estrellas del nivel (19/12/2026, peticion del usuario)
 	static inline final STAR_STEP:Float = 36;
+	/** Lo que tienen entre el nombre y sus estrellas, desde donde empieza el nombre hasta el borde del papel. */
+	static inline final NAME_ROOM:Float = 505;
 	static inline final STAR_POP_TIME:Float = 0.4;
 	var starSprites:Array<FlxSprite> = [];
 	/** Las que se acaban de sacar: se llenan de una en una al volver al mapa, antes de abrirse los caminos. */
@@ -3411,6 +3422,15 @@ class OverworldState extends MusicBeatState
 		{
 			CodesState.findNote(node.note);
 			openSubState(new substates.ItemGetSubState(camHUD, node.note, true, true));
+			return true;
+		}
+		var key:String = returnToEditor ? null : OverworldData.waitingKeyItem(curWorld, node);
+		if (key != null)
+		{
+			// no ocupa sitio: se da aunque la bolsa este llena. Despues se vuelve a mirar el nodo, por si ademas da un objeto
+			Items.giveKey(key);
+			itemCheckedAt = null;
+			openSubState(new substates.ItemGetSubState(camHUD, key, true, false, substates.ItemGetSubState.KEY));
 			return true;
 		}
 		var item:String = returnToEditor ? null : OverworldData.waitingItem(curWorld, node);
@@ -3545,6 +3565,11 @@ class OverworldState extends MusicBeatState
 			if (fullMap && !fullMapReady && shotTimer > at - 0.4)
 			{
 				fullMapReady = true;
+				if (mapFilters != null)
+				{
+					mapFilters.kill(); // el mapa entero, sin filtro
+					camGame.filters = [];
+				}
 				for (cam in FlxG.cameras.list) if (cam != camGame) cam.visible = false;
 				player.visible = false;
 				if (Main.fpsVar != null) Main.fpsVar.visible = false;
@@ -4264,6 +4289,16 @@ class OverworldState extends MusicBeatState
 		var text:String = node.name != null && node.name.length > 0 ? node.name : node.id;
 		if (!OverworldData.isUnlocked(curWorld, worldFile, node)) text = '????';
 		nameTxt.text = text.toUpperCase();
+		// un nombre largo (o con muchas estrellas) no cabe en la cabecera: la letra, mas pequena, y siempre en una linea (23/12/2026)
+		nameTxt.wordWrap = false;
+		nameTxt.size = 24;
+		nameTxt.y = 70;
+		var stars:Int = OverworldData.isUnlocked(curWorld, worldFile, node) ? OverworldData.stars(node).length : 0;
+		if (nameTxt.textField.textWidth > 430 || nameTxt.textField.textWidth + 14 + stars * STAR_STEP > NAME_ROOM)
+		{
+			nameTxt.size = 16;
+			nameTxt.y = 75;
+		}
 		updateStars(node);
 	}
 
@@ -4795,6 +4830,7 @@ ${e.message}';
 	var camFx:FlxCamera;
 	var frame:FlxSprite;
 	var mosaic:MosaicShader;
+	var mapFilters:objects.MapFilters;
 
 	/**
 	 * El mosaico de entrar a un nivel. Sin filtro CRT (el de MM difuminaba el pixel art; el usuario lo quito el
@@ -4816,6 +4852,11 @@ ${e.message}';
 		if (mosaic != null)
 		{
 			camGame.filters = [new ShaderFilter(mosaic)];
+			if (mapFilters != null)
+			{
+				mapFilters.locked = true; // el mosaico va encima del filtro del mundo
+				if (mapFilters.mapFilter() != null) camGame.filters = [mapFilters.mapFilter(), camGame.filters[0]];
+			}
 			FlxTween.num(1, 20, 0.7, null, function(v:Float) mosaic.setStrength(v, v));
 		}
 		fade.visible = true;

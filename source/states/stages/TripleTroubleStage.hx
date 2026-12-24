@@ -285,6 +285,7 @@ class TripleTroubleStage extends SonicStage
 			switch (note.noteType)
 			{
 				case 'Phantom Note':
+					note.badNote = true; // carta roja
 					note.texture = 'you-cant-run/phantom';
 					note.noteSplashData.disabled = true;
 					note.ignoreNote = true;

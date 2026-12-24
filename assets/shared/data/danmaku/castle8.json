@@ -1,15 +1,15 @@
 {
 	"castle": "Castle 8",
 	"place": "Fairy Lagoon",
-	"subtitle": "Two Friends, One Lagoon",
-	"intro": "Two fairies are guarding the lagoon",
-	"name": "Cirno",
-	"boss": "cirno",
-	"color": "#40C8FF",
+	"subtitle": "Do Not Touch the Machines",
+	"intro": "The lagoon has a new engineer",
+	"name": "Nitori Kawashiro",
+	"boss": "nitori",
+	"color": "#3CC8F0",
 	"music": "danmaku/castle8_stage",
 	"musicBoss": "danmaku/castle8_boss",
 	"musicTitle": "Spring Lane ~ Colorful Path (Touhou 9: Phantasmagoria of Flower View)",
-	"bossTitle": "Adventure of the Lovestruck Tomboy (Touhou 9: Phantasmagoria of Flower View)",
+	"bossTitle": "Akutagawa Ryuunosuke's \"Kappa\" ~ Candid Friend (Touhou 10: Mountain of Faith)",
 	"power": 2,
 	"bossAt": 56,
 	"waves": [
@@ -30,26 +30,32 @@
 		{"at": 45, "enemy": "fairy_blue", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
 		{"at": 49, "enemy": "spirit_white", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S3_CIRCLE_PURPLE_BALL_B"]}
 	],
+	"midboss": {"at": 25, "boss": "daiyousei", "name": "Daiyousei", "color": "#70E070", "phases": [
+		{"bar": 0, "hp": 360, "time": 28, "drift": 50, "every": 6, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["DAIYOUSEI_GREEN_HELIX_1", "DAIYOUSEI_GREEN_HELIX_2", "DAIYOUSEI_YELLOW_HELIX_1", "DAIYOUSEI_JELLYBEAN_HELIX_H"]}
+	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "confident", "text": "Stop right there!\nThis is MY lagoon!"},
-			{"who": "player", "face": "neutral", "text": "Wasn't it a lake\nlast time?"},
-			{"who": "boss", "face": "smile", "text": "I upgraded it!\nBecause I'm the\nstrongest!"},
-			{"who": "player", "face": "smug", "text": "Your friend is the\none doing all the\nwork."},
-			{"who": "boss", "face": "angry", "text": "Dai-chan is my\nsidekick! Sidekicks\ndo the work!"}
+			{"who": "boss", "face": "surprised", "text": "Whoa! A human! In my test zone!"},
+			{"who": "player", "face": "neutral", "text": "This is a lagoon. There are fish. And a fairy who hit me."},
+			{"who": "boss", "face": "happy", "text": "She's my lifeguard! And the fish signed a waiver."},
+			{"who": "player", "face": "confused", "text": "What exactly are you testing?"},
+			{"who": "boss", "face": "confident", "text": "A water pump! It empties the lagoon in nine seconds."},
+			{"who": "player", "face": "surprised", "text": "Why would anyone want that?"},
+			{"who": "boss", "face": "determined", "text": "Science! Now hold still, you are the pressure gauge."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "confident", "text": "A witch! I'll\nfreeze ya solid!"},
-			{"who": "player", "face": "playful", "text": "Bet ya can't count\nto ten, ze."},
-			{"who": "boss", "face": "smile", "text": "1, 2, 9!"},
-			{"who": "player", "face": "happy", "text": "Close enough!"},
-			{"who": "boss", "face": "angry", "text": "Dai-chan, she's\nmaking fun of me!"}
+			{"who": "boss", "face": "happy", "text": "Marisa! Perfect timing, sworn friend of the kappa!"},
+			{"who": "player", "face": "happy", "text": "Nitori! Got any new toys lyin' around?"},
+			{"who": "boss", "face": "worried", "text": "Lying around, yes. For taking, no."},
+			{"who": "player", "face": "confident", "text": "I'd bring 'em back. Eventually."},
+			{"who": "boss", "face": "angry", "text": "The extending arm! The camouflage suit! My cucumber slicer!"},
+			{"who": "player", "face": "confused", "text": "...That last one wasn't me, ze."},
+			{"who": "boss", "face": "determined", "text": "Warranty claims are settled with water pressure!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 380, "time": 30, "drift": 50, "every": 6, "boss": "daiyousei", "who": "Daiyousei", "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["DAIYOUSEI_GREEN_HELIX_1", "DAIYOUSEI_GREEN_HELIX_2", "DAIYOUSEI_YELLOW_HELIX_1", "DAIYOUSEI_JELLYBEAN_HELIX_H"]},
-		{"bar": 1, "hp": 420, "time": 34, "drift": 40, "every": 2.2, "who": "Cirno", "drops": {"point": 3, "powermini": 4}, "patterns": ["CIRNO_GRAVITY_ICECUBES_H", "CIRNO_BLUE_CIRCLE_H", "CIRNO_SPECIAL_SPREAD_H"]},
-		{"bar": 1, "name": "Freeze Sign \"Perfect Freeze\"", "hp": 460, "time": 42, "drops": {"point": 3, "life": 1}, "patterns": ["CIRNO_SNOWFLAKE", "CIRNO_PERFECT_FREEZE_BLUE", "CIRNO_PERFECT_FREEZE_GREEN", "CIRNO_PERFECT_FREEZE_RED", "CIRNO_PERFECT_FREEZE_PURPLE", "CIRNO_PERFECT_FREEZE_YELLOW"]},
-		{"bar": 2, "name": "Fairy Sign \"Lagoon Duet\"", "hp": 520, "time": 50, "drift": 40, "every": 8, "partners": [{"boss": "daiyousei", "x": -70, "y": 8, "patterns": ["DAIYOUSEI_SUNFLOWER_BOUNCE_H", "DAIYOUSEI_CIRCLE_AIMED_1"]}], "drops": {"point": 4, "bomb": 1}, "patterns": ["CIRNO_AIMED_ICECUBES_H", "CIRNO_CIRCLE_CRISTALS_H"]}
+		{"bar": 0, "hp": 420, "time": 34, "drift": 45, "every": 7, "drops": {"point": 3, "powermini": 4}, "patterns": ["DM_NITORI_FOUNTAIN", "DM_NITORI_BUBBLES", "DM_NITORI_SQUIRT"]},
+		{"bar": 0, "name": "Water Sign \"Pressure Valve Field Test\"", "hp": 460, "time": 42, "drift": 40, "every": 9.6, "drops": {"point": 3, "life": 1}, "patterns": ["DM_NITORI_VALVE", "DM_NITORI_LEAK"]},
+		{"bar": 1, "name": "Kappa Sign \"Flood Insurance Not Included\"", "hp": 520, "time": 50, "at": [128, 50], "drops": {"point": 4, "bomb": 1}, "patterns": ["DM_NITORI_JETS", "DM_NITORI_FLOOD", "DM_NITORI_FLOATS"]}
 	]
 }

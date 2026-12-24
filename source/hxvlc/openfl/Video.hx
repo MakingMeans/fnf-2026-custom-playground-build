@@ -1,19 +1,19 @@
 package hxvlc.openfl;
 
 /*
- * COPIA de hxvlc 2.0.1 (hxvlc/openfl/Video.hx) con un solo cambio (17/12/2026). Tapa a la de la libreria porque
- * Project.xml vuelve a poner `-cp source` al final (el include.xml de hxvlc anade su carpeta despues de la nuestra y en
- * Haxe gana la ultima). Se puede borrar (con esa linea de Project.xml) si se actualiza hxvlc a una version arreglada.
+ * COPIA de hxvlc 2.0.1 (hxvlc/openfl/Video.hx) con un solo cambio: como se enganchan al GC de hxcpp los callbacks de VLC,
+ * que corren en hilos de VLC. Tapa a la de la libreria porque Project.xml vuelve a poner `-cp source` al final (el
+ * include.xml de hxvlc anade su carpeta despues de la nuestra y en Haxe gana la ultima).
  *
- * El cambio: los callbacks de VLC (que corren en hilos de VLC) se registraban en el GC de hxcpp con
- * `hx::SetTopOfStack((int *)99, true)`, el numero 99 como si fuera la direccion de la cima de la pila. hxcpp pide la
- * direccion de una variable local (docs/ThreadsAndStacks.md de hxcpp: `int t0 = 99; hx::SetTopOfStack(&t0, ...)`);
- * con 99 el GC nunca mira la pila de esos hilos, y lo que acaban de crear (los cierres de MainLoop.runInMainThread de
- * videoDisplay, videoFormatSetup y los eventos) se podia liberar si el GC pasaba justo entonces (el hilo espera el
- * mutex de MainLoop dentro de una zona libre de GC). Luego el hilo principal llamaba a ese cierre ya liberado y el
- * juego se cerraba (0xc0000005 en Dynamic::operator(), Dynamic.h:304), sobre todo al abrir el video, cuando el GC
- * trabaja mas: 3 de 63 cargas de canciones del pack Vocaloid la noche del 17/12. Ahora es `int hxTop = 99;
- * hx::SetTopOfStack(&hxTop, true)`, como dice hxcpp.
+ * El juego se cerraba de vez en cuando con un video (0xc0000005 en Dynamic::operator(), Dynamic.h:304): el hilo principal
+ * llamaba a un cierre de MainLoop.runInMainThread cuya memoria ya era de otro. Tres causas, y VlcThreadScope las quita:
+ *  - 17/12/2026: hxvlc pasaba el numero 99 como direccion de la cima de la pila y el GC no miraba la pila del hilo.
+ *  - 23/12/2026: la cima era una variable local del propio callback; en release el compilador mete dentro el metodo de Haxe
+ *    y sus datos pueden quedar por encima. Ahora es la direccion de retorno, que esta por encima de todo el marco.
+ *  - 23/12/2026: carrera de hxcpp 4.3.2. Al engancharse, hx::RegisterCurrentThread saca un asignador usado del monton y lo
+ *    apunta en la lista con dos candados separados; si el GC limpia entre los dos, nadie lo reinicia y sigue repartiendo
+ *    huecos que ya son de otros. VLC se engancha unas 200 veces por segundo. Se hace todo bajo el mismo candado (en Windows
+ *    es recursivo) y luego lo que haria SetTopOfStack. Prueba aparte: `docs/specs/engine-changes.md`, "Trampas conocidas".
  */
 
 import haxe.io.Bytes;
@@ -46,148 +46,145 @@ using StringTools;
 /**
  * This class is a video player that uses LibVLC for seamless integration with OpenFL display objects.
  */
+@:cppFileCode('#include <hx/Thread.h>
+#if defined(_MSC_VER)
+#include <intrin.h>
+#define VLC_STACK_TOP _AddressOfReturnAddress()
+#else
+#define VLC_STACK_TOP __builtin_frame_address(0)
+#endif
+
+extern HxMutex *gThreadStateChangeLock; // el de hxcpp (hx/gc/Immix.cpp)
+
+struct VlcThreadScope
+{
+	VlcThreadScope(void *top)
+	{
+		hx::StackContext *ctx = hx::tlsStackContext;
+
+		if (!ctx)
+		{
+			gThreadStateChangeLock->Lock();
+			hx::RegisterCurrentThread(top);
+			gThreadStateChangeLock->Unlock();
+
+			hx::SetTopOfStack((int *)top, true);
+
+			ctx = hx::tlsStackContext;
+			ctx->onThreadAttach();
+		}
+		else
+			hx::SetTopOfStack((int *)top, true);
+	}
+
+	~VlcThreadScope()
+	{
+		hx::SetTopOfStack((int *)0, true);
+	}
+};')
 @:cppNamespaceCode('static int media_open(void *opaque, void **datap, uint64_t *sizep)
 {
 	(*datap) = opaque;
 
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	int result = reinterpret_cast<Video_obj *>(opaque)->mediaOpen(sizep);
-
-	hx::SetTopOfStack((int *)0, true);
 
 	return result;
 }
 
 static ssize_t media_read(void *opaque, unsigned char *buf, size_t len)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	ssize_t bytesToRead = reinterpret_cast<Video_obj *>(opaque)->mediaRead(buf, len);
-
-	hx::SetTopOfStack((int *)0, true);
 
 	return bytesToRead;
 }
 
 static int media_seek(void *opaque, uint64_t offset)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	int success = reinterpret_cast<Video_obj *>(opaque)->mediaSeek(offset);
-
-	hx::SetTopOfStack((int *)0, true);
 
 	return success;
 }
 
 static void *video_lock(void *opaque, void **planes)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	void *picture = reinterpret_cast<Video_obj *>(opaque)->videoLock(planes);
-
-	hx::SetTopOfStack((int *)0, true);
 
 	return picture;
 }
 
 static void video_unlock(void *opaque, void *picture, void *const *planes)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	reinterpret_cast<Video_obj *>(opaque)->videoUnlock(planes);
-
-	hx::SetTopOfStack((int *)0, true);
 }
 
 static void video_display(void *opaque, void *picture)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	reinterpret_cast<Video_obj *>(opaque)->videoDisplay(picture);
-
-	hx::SetTopOfStack((int *)0, true);
 }
 
 static unsigned video_format_setup(void **opaque, char *chroma, unsigned *width, unsigned *height, unsigned *pitches, unsigned *lines)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	int pictureBuffers = reinterpret_cast<Video_obj *>(*opaque)->videoFormatSetup(chroma, width, height, pitches, lines);
-
-	hx::SetTopOfStack((int *)0, true);
 
 	return pictureBuffers;
 }
 
 static void audio_play(void *data, const void *samples, unsigned count, int64_t pts)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	reinterpret_cast<Video_obj *>(data)->audioPlay((unsigned char *)samples, count, pts);
-
-	hx::SetTopOfStack((int *)0, true);
 }
 
 static void audio_pause(void *data, int64_t pts)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	reinterpret_cast<Video_obj *>(data)->audioPause(pts);
-
-	hx::SetTopOfStack((int *)0, true);
 }
 
 static void audio_flush(void *data, int64_t pts)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	reinterpret_cast<Video_obj *>(data)->audioFlush(pts);
-
-	hx::SetTopOfStack((int *)0, true);
 }
 
 static int audio_setup(void **data, char *format, unsigned *rate, unsigned *channels)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	int result = reinterpret_cast<Video_obj *>(*data)->audioSetup(format, rate, channels);
-
-	hx::SetTopOfStack((int *)0, true);
 
 	return result;
 }
 
 static void audio_set_volume(void *data, float volume, bool mute)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	reinterpret_cast<Video_obj *>(data)->audioSetVolume(volume, mute);
-
-	hx::SetTopOfStack((int *)0, true);
 }
 
 static void event_manager_callbacks(const libvlc_event_t *p_event, void *p_data)
 {
-	int hxTop = 99;
-	hx::SetTopOfStack(&hxTop, true);
+	VlcThreadScope hxScope(VLC_STACK_TOP);
 
 	reinterpret_cast<Video_obj *>(p_data)->eventManagerCallbacks(p_event);
-
-	hx::SetTopOfStack((int *)0, true);
 }')
 class Video extends openfl.display.Bitmap
 {

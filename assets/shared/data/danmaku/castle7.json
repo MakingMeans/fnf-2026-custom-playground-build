@@ -1,15 +1,15 @@
 {
 	"castle": "Castle 7",
 	"place": "Forest of No Light",
-	"subtitle": "The Road Without Light",
-	"intro": "Even the moon gave up on this forest",
-	"name": "Rumia",
-	"boss": "rumia",
-	"color": "#9A5CFF",
+	"subtitle": "Strings in the Dark",
+	"intro": "Someone is pulling strings in the dark",
+	"name": "Alice Margatroid",
+	"boss": "alice",
+	"color": "#6CA8FF",
 	"music": "danmaku/castle7_stage",
 	"musicBoss": "danmaku/castle7_boss",
-	"musicTitle": "The Road of the Misfortune God ~ Dark Road (Touhou 10: Mountain of Faith)",
-	"bossTitle": "Apparitions Stalk the Night (Touhou 6: The Embodiment of Scarlet Devil)",
+	"musicTitle": "The Doll Maker of Bucuresti (Touhou 7: Perfect Cherry Blossom)",
+	"bossTitle": "Doll Judgment ~ The Girl who Played with People's Shapes (Touhou 7: Perfect Cherry Blossom)",
 	"power": 2,
 	"bossAt": 58,
 	"waves": [
@@ -31,27 +31,32 @@
 		{"at": 46, "enemy": "minispirit", "path": "straight", "x": [226, 30], "y": -16, "count": 10, "gap": 0.2, "patterns": ["S1_ACCEL_HARD"]},
 		{"at": 50, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 70, "patterns": ["S1_MOTH_ORB_HARD"]}
 	],
+	"midboss": {"at": 24.5, "boss": "rumiadark", "name": "Rumia's Shadow", "color": "#9A5CFF", "phases": [
+		{"bar": 0, "name": "Dark Sign \"Night Fog Miasma\"", "hp": 380, "time": 36, "drift": 75, "every": 6, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["RUMIA_ROSE_3", "RUMIA_SHADOW_CIRCLE_2", "RUMIA_VOLLEY_2"]}
+	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "smile", "text": "Is that so~?"},
-			{"who": "boss", "face": "happy", "text": "...Is that so~?"},
-			{"who": "player", "face": "neutral", "text": "Why are there two\nof you saying it?"},
-			{"who": "boss", "face": "smile", "text": "She's my shadow.\nShe repeats things."},
-			{"who": "player", "face": "smug", "text": "So you're both\nnight-blind idiots."},
-			{"who": "boss", "face": "angry", "text": "We're not blind!\nWe just can't see!"}
+			{"who": "boss", "face": "neutral", "text": "Watch the threads. You're standing on four of them."},
+			{"who": "player", "face": "confused", "text": "I can't see my own feet in here. What threads?"},
+			{"who": "boss", "face": "happy", "text": "Exactly. It's the best workshop in the woods."},
+			{"who": "player", "face": "neutral", "text": "And the shadow that jumped me on the way in?"},
+			{"who": "boss", "face": "confident", "text": "The neighborhood watch. She works for snacks."},
+			{"who": "player", "face": "angry", "text": "Then who do I charge for my sleeve?"},
+			{"who": "boss", "face": "determined", "text": "The dolls handle complaints. All of them."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "smile", "text": "Is that so~?"},
-			{"who": "player", "face": "playful", "text": "Hey, I heard that\none in the volcano!"},
-			{"who": "boss", "face": "neutral", "text": "That was a different\nme. Probably."},
-			{"who": "player", "face": "tuff", "text": "So there's more of\nya? Great..."},
-			{"who": "boss", "face": "happy", "text": "You'll be the main\ncourse for both~!"}
+			{"who": "boss", "face": "angry", "text": "Marisa. My grimoire. Now."},
+			{"who": "player", "face": "happy", "text": "I'm borrowin' it! Just 'til I die, ze."},
+			{"who": "boss", "face": "neutral", "text": "You said that about the other nine."},
+			{"who": "player", "face": "confident", "text": "An' I'm still alive, so we're good!"},
+			{"who": "boss", "face": "determined", "text": "That can be arranged. Shanghai, Hourai: places!"},
+			{"who": "player", "face": "surprised", "text": "H-hey, that one's got a lance!"},
+			{"who": "boss", "face": "happy", "text": "They all have lances. It's a theme."}
 		]
 	},
 	"phases": [
-		{"bar": 0, "name": "Dark Sign \"Night Fog Miasma\"", "hp": 400, "time": 40, "boss": "rumiadark", "who": "Rumia's Shadow", "drift": 75, "every": 6, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["RUMIA_ROSE_3", "RUMIA_SHADOW_CIRCLE_2", "RUMIA_VOLLEY_2"]},
-		{"bar": 1, "hp": 400, "time": 34, "drift": 40, "every": 7, "who": "Rumia", "drops": {"point": 3, "powermini": 4}, "patterns": ["RUMIA_SPECTRAL_COMET", "RUMIA_SHEDDING_ORB_H_CCW", "RUMIA_SHEDDING_ORB_SWEEP_H"]},
-		{"bar": 1, "name": "Night Sign \"Abyssal Veil\"", "hp": 480, "time": 45, "drift": 65, "every": 2.5, "veil": {"lanterns": 3, "ring": 17, "ringSpeed": 40, "balls": 3, "rise": 1.5}, "drops": {"point": 3, "life": 1}, "patterns": []},
-		{"bar": 2, "name": "Twin Sign \"Two Rumias, No Light\"", "hp": 520, "time": 50, "drift": 40, "every": 8, "partners": [{"boss": "rumiadark", "x": 70, "y": 10, "patterns": ["RUMIA_PINWHEEL_SUPER", "RUMIA_ORB_RINGS_1_H"]}], "drops": {"point": 4, "bomb": 1}, "patterns": ["RUMIA_WHEEL_CW_2", "RUMIA_ORB_RINGS_PURPLE_2"]}
+		{"bar": 0, "hp": 400, "time": 34, "drift": 45, "every": 8.1, "drops": {"point": 3, "powermini": 4}, "patterns": ["DM_ALICE_DOLLS", "DM_ALICE_DOLLS_AIM", "DM_ALICE_THREADS"]},
+		{"bar": 0, "name": "Puppet Sign \"Lantern Parade After Dark\"", "hp": 480, "time": 45, "drift": 65, "every": 4.8, "veil": {"lanterns": 3, "ring": 17, "ringSpeed": 40, "balls": 3, "rise": 2.4, "bossLight": 46}, "drops": {"point": 3, "life": 1}, "patterns": ["DM_ALICE_PARADE"]},
+		{"bar": 1, "name": "Grand Puppet \"Theater of Two Giants\"", "hp": 520, "time": 50, "drift": 30, "every": 6, "partners": [{"boss": "alicedoll", "x": -72, "y": 14, "patterns": ["DM_ALICE_GIANT_FAN", "DM_ALICE_GIANT_RING"]}, {"boss": "alicedoll", "x": 72, "y": 14, "mirror": true, "patterns": ["DM_ALICE_GIANT_FAN_LATE"]}], "cycle": [["DM_ALICE_THREADS", "DM_ALICE_DOLLS_AIM"], ["DM_ALICE_THREADS_REV", "DM_ALICE_DOLLS"]], "cycleTime": 5.4, "drops": {"point": 4, "bomb": 1}, "patterns": ["DM_ALICE_THREADS", "DM_ALICE_DOLLS_AIM", "DM_ALICE_THREADS_REV", "DM_ALICE_DOLLS"]}
 	]
 }

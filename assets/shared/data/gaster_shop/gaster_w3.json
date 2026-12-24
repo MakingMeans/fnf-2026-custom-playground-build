@@ -30,5 +30,159 @@
 			"text": "THE CRYSTAL CASTLE WAITS\nWHERE THE ICE ROAD ENDS.",
 			"face": "focus"
 		}
+	],
+	"talk": [
+		{
+			"name": "THIS PLACE",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "ICE ON TOP.\nCRYSTAL BELOW.",
+							"face": "talk"
+						},
+						{
+							"text": "THE BRIDGES ARE OLD.\nSOMETHING PATCHES THEM\nAT NIGHT.",
+							"face": "focus"
+						},
+						{
+							"text": "IT IS NOT ME.",
+							"face": "goofy"
+						}
+					]
+				},
+				{
+					"beaten": "world3::castillo-final",
+					"lines": [
+						{
+							"text": "THE CRYSTAL CASTLE\nIS QUIET NOW.",
+							"face": "surprised"
+						},
+						{
+							"text": "YOU SANG VERY LOUDLY\nDOWN THERE.",
+							"face": "talk"
+						},
+						{
+							"text": "THE ICE REMEMBERS IT.",
+							"face": "focus"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "THE CARDS",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "EIGHT SWITCHES.\nEIGHT CARDS.",
+							"face": "talk"
+						},
+						{
+							"text": "EVERY CARD GIVES.\nEVERY CARD TAKES.",
+							"face": "focus"
+						},
+						{
+							"text": "READ BOTH HALVES, KID.",
+							"face": "scary"
+						}
+					]
+				},
+				{
+					"cards": 3,
+					"lines": [
+						{
+							"text": "YOU CARRY SEVERAL\nCARDS ALREADY.",
+							"face": "surprised"
+						},
+						{
+							"text": "WEAR WHAT THE SONG\nASKS FOR.",
+							"face": "talk"
+						},
+						{
+							"text": "NOT WHAT LOOKS PRETTY.",
+							"face": "goofy"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "STAR POWER",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "EVERY STAR YOU EARN\nSTAYS WITH YOU.",
+							"face": "talk"
+						},
+						{
+							"text": "SOME OF MY SHELVES\nONLY OPEN FOR THEM.",
+							"face": "focus"
+						},
+						{
+							"text": "I DO NOT MAKE\nEXCEPTIONS.",
+							"face": "idle"
+						}
+					]
+				},
+				{
+					"stars": 45,
+					"lines": [
+						{
+							"text": "YOU SHINE MORE\nTHAN BEFORE.",
+							"face": "surprised"
+						},
+						{
+							"text": "I CAN HARDLY LOOK.",
+							"face": "goofy"
+						},
+						{
+							"text": "I WILL MANAGE.",
+							"face": "talk"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "YOU",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "ME? A MERCHANT.",
+							"face": "talk"
+						},
+						{
+							"text": "I WAS SOMETHING ELSE\nONCE.",
+							"face": "focus"
+						},
+						{
+							"text": "THE PAY WAS WORSE.",
+							"face": "goofy"
+						}
+					]
+				},
+				{
+					"stars": 60,
+					"lines": [
+						{
+							"text": "STILL ASKING\nABOUT ME?",
+							"face": "surprised"
+						},
+						{
+							"text": "I FELL A LONG WAY\nTO OPEN THIS SHOP.",
+							"face": "focus"
+						},
+						{
+							"text": "THE VIEW IS\nWORTH IT.",
+							"face": "talk"
+						}
+					]
+				}
+			]
+		}
 	]
 }

@@ -26,8 +26,23 @@ typedef GasterItem =
 	var name:String;
 	var price:Int;
 	var text:String;
-	@:optional var shop:String; // solo en esa tienda; sin el, en todas
+	@:optional var shop:Dynamic; // solo en esa tienda (un texto) o en esas (una lista); sin el, en todas
 	@:optional var stars:Int;   // el star power que hace falta para comprarlo (20/12/2026); sin el, nada
+}
+
+/** Un tema de TALK. De sus versiones se dice la ultima cuyo requisito se cumple (sin ninguno, siempre). */
+typedef GasterTopic =
+{
+	var name:String;
+	var variants:Array<GasterVariant>;
+}
+
+typedef GasterVariant =
+{
+	var lines:Array<GasterLine>;
+	@:optional var stars:Int;     // al menos este star power
+	@:optional var cards:Int;     // al menos estas cartas
+	@:optional var beaten:String; // ese nivel superado ("mundo::nodo")
 }
 
 /** Una fila de la lista: lo que pone, el precio, la ayuda de abajo, el dibujo del cuadro de la derecha y lo que hace. */
@@ -50,6 +65,10 @@ typedef GasterRow =
  * objetos genericos (20/12/2026); en cada una, un traje del danmaku (19/12/2026). Antes de comprar pregunta (empieza en NO) y lo que
  * pide mas star power del que se tiene sale como ? ? ? (20/12/2026). Tambien compra los objetos del inventario (SELL). Al salir,
  * Gaster se desvanece y se vuelve al mapa, al mismo nodo.
+ *
+ * Desde el 23/12/2026, tras el saludo sale un menu (BUY, SELL, TALK, LEAVE) y los objetos solo se ven al elegir BUY o SELL (BACK vuelve
+ * al menu). TALK abre los temas de esa tienda ("talk" de data/gaster_shop/<tienda>.json). Cada tienda vende lo suyo (`shop`) y muchos
+ * objetos piden star power (`stars`).
  */
 class GasterShopState extends MusicBeatState
 {
@@ -153,7 +172,11 @@ class GasterShopState extends MusicBeatState
 	/** La lista abierta (la de comprar o la de vender) y la primera fila que se ve: caben MAX_ROWS. */
 	var list:Array<GasterRow> = [];
 	var topRow:Int = 0;
-	var selling:Bool = false;
+	/** Que lista es: 'main' (BUY, SELL, TALK, LEAVE), 'buy', 'sell' o 'talk'. */
+	var screen:String = 'main';
+	var mainRow:Int = 0;
+	var talkRow:Int = 0;
+	var topics:Array<GasterTopic> = [];
 	/** La fila que espera el segundo ENTER para venderse; -1, ninguna. */
 	var asked:Int = -1;
 	var lastBuy:Int = 0;
@@ -172,6 +195,8 @@ class GasterShopState extends MusicBeatState
 	static inline final LIST_H:Int = 246;
 	/** Que pasa al acabar de decir las lineas que quedan: ensenar lo que vende o irse. */
 	var onLinesEnd:Void->Void;
+	/** Si aun esta saludando: ahi, volver atras es irse. En cualquier otra frase, saltarsela. */
+	var greeting:Bool = true;
 
 	/** Lo que vende esta tienda y todavia no se ha comprado, y la frase con la que acaba de hablar. */
 	function loadItems()
@@ -182,14 +207,98 @@ class GasterShopState extends MusicBeatState
 			itemLines = data.lines;
 			items = [
 				for (item in (data.items : Array<GasterItem>))
-					if (!Cards.hasItem(item.id) && (item.shop == null || item.shop == shopId)) item
+					if (!Cards.hasItem(item.id) && !Items.hasKey(item.id) && soldHere(item.shop)) item
 			];
 		}
 		catch (e:Dynamic) items = [];
 
 		var last:GasterLine = itemLine('offer');
 		if (last != null) lines.push(last);
-		onLinesEnd = openMenu;
+		onLinesEnd = openMain;
+	}
+
+	function soldHere(shop:Dynamic):Bool
+	{
+		if (shop == null) return true;
+		return Std.isOfType(shop, Array) ? (shop : Array<String>).contains(shopId) : shop == shopId;
+	}
+
+	// ------------------------------------------------------------------ el menu de la tienda
+	/** BUY, SELL, TALK y LEAVE: los objetos solo se ven al elegir (23/12/2026). */
+	function openMain()
+	{
+		screen = 'main';
+		row = mainRow;
+		showList([
+			{name: 'BUY', price: '', text: 'SEE WHAT HE SELLS.', picture: null, pick: function()
+			{
+				mainRow = row;
+				lastBuy = 0;
+				openMenu();
+			}},
+			{name: 'SELL', price: '', text: 'GASTER BUYS STRANGE THINGS.', picture: null, pick: function()
+			{
+				mainRow = row;
+				if (Items.bag().length < 1) speak('nothing', openMain);
+				else
+				{
+					row = 0;
+					openSell();
+				}
+			}},
+			{name: 'TALK', price: '', text: 'HE HAS TIME. TOO MUCH.', picture: null, pick: function()
+			{
+				mainRow = row;
+				talkRow = 0;
+				openTalk();
+			}},
+			{name: 'LEAVE', price: '', text: '', picture: null, pick: speak.bind('leave', leave)}
+		]);
+	}
+
+	function backToMain()
+	{
+		FlxG.sound.play(Paths.sound('overworld/back'), 0.7);
+		openMain();
+	}
+
+	function openTalk()
+	{
+		screen = 'talk';
+		row = talkRow;
+		var rows:Array<GasterRow> = [
+			for (topic in topics)
+				{name: topic.name, price: '', text: '', picture: null, pick: talk.bind(topic)}
+		];
+		rows.push({name: 'BACK', price: '', text: '', picture: null, pick: backToMain});
+		showList(rows);
+	}
+
+	/** Dice lo que toque de ese tema, segun el progreso, y vuelve a los temas. */
+	function talk(topic:GasterTopic)
+	{
+		talkRow = row;
+		var said:GasterVariant = null;
+		for (variant in topic.variants)
+			if (meets(variant)) said = variant;
+		if (said == null) return;
+		closeMenu();
+		lines = [for (line in said.lines) {text: line.text, face: line.face != null ? line.face : 'talk'}];
+		lineIndex = -1;
+		onLinesEnd = openTalk;
+		nextLine();
+	}
+
+	function meets(variant:GasterVariant):Bool
+	{
+		if (variant.stars != null && OverworldData.starPower() < variant.stars) return false;
+		if (variant.cards != null && Cards.owned().length < variant.cards) return false;
+		if (variant.beaten != null)
+		{
+			var bits:Array<String> = variant.beaten.split('::');
+			if (!OverworldData.isCompleted(bits[0], bits[1])) return false;
+		}
+		return true;
 	}
 
 	function itemLine(name:String):GasterLine
@@ -209,10 +318,10 @@ class GasterShopState extends MusicBeatState
 		nextLine();
 	}
 
-	/** En el cuadro de dialogo, lo que vende con su precio, SELL y LEAVE; el corazon rojo es el cursor, como en las tiendas de Undertale. */
+	/** En el cuadro de dialogo, lo que vende con su precio y BACK; el corazon rojo es el cursor, como en las tiendas de Undertale. */
 	function openMenu()
 	{
-		selling = false;
+		screen = 'buy';
 		row = lastBuy;
 		var power:Int = OverworldData.starPower();
 		var rows:Array<GasterRow> = [
@@ -223,24 +332,14 @@ class GasterShopState extends MusicBeatState
 					: {name: item.name, price: item.price + ' EXP', text: item.text, picture: item.id, pick: buy.bind(item)};
 			}
 		];
-		rows.push({name: 'SELL', price: '', text: 'GASTER BUYS STRANGE THINGS.', picture: null, pick: function()
-		{
-			lastBuy = row;
-			if (Items.bag().length < 1) speak('nothing', openMenu);
-			else
-			{
-				row = 0;
-				openSell();
-			}
-		}});
-		rows.push({name: 'LEAVE', price: '', text: '', picture: null, pick: speak.bind('leave', leave)});
+		rows.push({name: 'BACK', price: '', text: '', picture: null, pick: backToMain});
 		showList(rows);
 	}
 
 	/** Lo que se lleva en el inventario, hueco a hueco, con lo que paga por cada cosa. */
 	function openSell()
 	{
-		selling = true;
+		screen = 'sell';
 		var rows:Array<GasterRow> = [
 			for (i => have in Items.bag())
 			{
@@ -249,18 +348,13 @@ class GasterShopState extends MusicBeatState
 					text: have.on ? 'YOU ARE USING IT RIGHT NOW.' : info.unique ? 'THERE IS NO OTHER LIKE IT.' : 'HE SELLS THEM FOR MUCH MORE.', picture: have.id, pick: sell.bind(i)};
 			}
 		];
-		rows.push({name: 'BACK', price: '', text: '', picture: null, pick: backToBuy});
+		rows.push({name: 'BACK', price: '', text: '', picture: null, pick: backToMain});
 		showList(rows);
-	}
-
-	function backToBuy()
-	{
-		row = lastBuy;
-		openMenu();
 	}
 
 	function showList(list:Array<GasterRow>)
 	{
+		greeting = false;
 		var at:Int = row;
 		closeMenu();
 		this.list = list;
@@ -373,15 +467,16 @@ class GasterShopState extends MusicBeatState
 			mark.setFormat(Paths.font('8bit-jve.ttf'), 80, UndertaleUI.GRAY, CENTER);
 			preview = mark;
 		}
-		else if (Items.info(id) != null || id == Items.STAR_SHARD) preview = UndertaleUI.item(0, 0, id, 8);
+		else if (Items.info(id) != null || Items.keyInfo(id) != null || id == Items.STAR_SHARD) preview = UndertaleUI.item(0, 0, id, 8);
 		else if (id.startsWith('outfit_'))
 		{
 			preview = new FlxSprite();
-			preview.frames = Paths.getSparrowAtlas('danmaku/sprites');
+			preview.frames = Paths.getSparrowAtlas(backend.DanmakuData.art('sprites'));
 			preview.animation.addByPrefix('idle', id.substr(7) + '_', 8, true);
 			preview.animation.play('idle');
-			preview.antialiasing = false;
-			preview.scale.set(5, 5);
+			preview.antialiasing = !backend.DanmakuData.originalArt;
+			var k:Float = backend.DanmakuData.originalArt ? 2 : 2.4; // los dibujos de las jugadoras miden 53x80 y los de antes, 96x104
+			preview.scale.set(k, k);
 			preview.updateHitbox();
 		}
 		else preview = UndertaleUI.card(0, 0, 'slot', 3);
@@ -394,8 +489,8 @@ class GasterShopState extends MusicBeatState
 	{
 		if (controls.justPressed('ow_back'))
 		{
-			if (selling) backToBuy();
-			else speak('leave', leave);
+			if (screen == 'main') speak('leave', leave);
+			else backToMain();
 		}
 		else if (controls.justPressed('ow_up')) moveRow(-1);
 		else if (controls.justPressed('ow_down')) moveRow(1);
@@ -454,7 +549,8 @@ class GasterShopState extends MusicBeatState
 		}
 		else
 		{
-			Cards.giveItem(item.id);
+			// los key items van a su pagina del inventario
+			if (!Items.giveKey(item.id)) Cards.giveItem(item.id);
 			items.remove(item);
 		}
 		addExpBox();
@@ -671,7 +767,7 @@ class GasterShopState extends MusicBeatState
 		}
 		OverworldData.addXP(Items.info(Items.remove(index)).sell);
 		FlxG.sound.play(Paths.sound('cards/equip'));
-		speak('sold', Items.bag().length > 0 ? openSell : openMenu);
+		speak('sold', Items.bag().length > 0 ? openSell : openMain);
 	}
 
 	var expParts:Array<FlxSprite> = [];
@@ -737,6 +833,7 @@ class GasterShopState extends MusicBeatState
 		var seen:Bool = visited != null && Reflect.field(visited, shopId) == true;
 		var key:String = (seen && Reflect.hasField(data, 'return')) ? 'return' : 'first';
 		var list:Array<Dynamic> = Reflect.field(data, key);
+		topics = data.talk != null ? data.talk : [];
 		lines = [for (line in (list != null ? list : [])) {text: Std.string(line.text), face: line.face != null ? Std.string(line.face) : 'talk'}];
 		if (lines.length < 1) lines = [{text: '...', face: 'idle'}];
 
@@ -788,15 +885,25 @@ class GasterShopState extends MusicBeatState
 			leave();
 			return;
 		}
-		// -shop-menu [fila]: directa a lo que vende; -shop-sell [fila], a lo que compra; -shop-buy [fila]: ademas la elige a los 2 s (y,
+		// -shop-main [fila] y -shop-talk [fila]: el menu de la tienda y los temas; -shop-menu [fila]: directa a lo que vende; -shop-sell [fila], a lo que compra; -shop-buy [fila]: ademas la elige a los 2 s (y,
 		// si hay que confirmar, otra vez)
-		for (arg in ['-shop-sell', '-shop-menu', '-shop-buy'])
+		for (arg in ['-shop-main', '-shop-talk', '-shop-sell', '-shop-menu', '-shop-buy'])
 		{
 			var at:Int = Sys.args().indexOf(arg);
 			if (at < 0 || debugMenu) continue;
 			debugMenu = true;
 			row = at + 1 < Sys.args().length && Std.parseInt(Sys.args()[at + 1]) != null ? Std.parseInt(Sys.args()[at + 1]) : 0;
 			if (arg == '-shop-sell') openSell();
+			else if (arg == '-shop-main')
+			{
+				mainRow = row;
+				openMain();
+			}
+			else if (arg == '-shop-talk')
+			{
+				talkRow = row;
+				openTalk();
+			}
 			else
 			{
 				lastBuy = row;
@@ -805,7 +912,7 @@ class GasterShopState extends MusicBeatState
 		}
 		if (choosing && debugTime > 2 && !debugBought && Sys.args().contains('-shop-buy'))
 		{
-			debugBought = !selling || asked == row;
+			debugBought = screen != 'sell' || asked == row;
 			list[row].pick();
 		}
 		#end
@@ -846,7 +953,13 @@ class GasterShopState extends MusicBeatState
 
 		if (controls.justPressed('ow_back'))
 		{
-			leave();
+			if (greeting) leave();
+			else
+			{
+				shown = fullText.length;
+				text.text = echo.text = fullText;
+				onLinesEnd();
+			}
 			return;
 		}
 		if (controls.justPressed('ow_accept'))

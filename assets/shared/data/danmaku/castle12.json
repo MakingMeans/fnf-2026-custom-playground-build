@@ -1,15 +1,15 @@
 {
 	"castle": "Castle 12",
 	"place": "Starless Sky",
-	"subtitle": "Three Moons, No Stars",
-	"intro": "Somebody turned off the stars",
-	"name": "Rumia",
-	"boss": "rumia",
-	"color": "#B080FF",
+	"subtitle": "Five Impossible Gifts",
+	"intro": "A princess is expecting visitors",
+	"name": "Kaguya Houraisan",
+	"boss": "kaguya",
+	"color": "#F0A0C8",
 	"music": "danmaku/castle12_stage",
 	"musicBoss": "danmaku/castle12_boss",
 	"musicTitle": "Voyage 1969 (Touhou 8: Imperishable Night)",
-	"bossTitle": "Oriental Dark Flight (Touhou 9: Phantasmagoria of Flower View)",
+	"bossTitle": "Flight of the Bamboo Cutter ~ Lunatic Princess (Touhou 8: Imperishable Night)",
 	"power": 4,
 	"bossAt": 40,
 	"waves": [
@@ -25,29 +25,33 @@
 		{"at": 33, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.6, "patterns": ["S1_SPIRIT_CIRCLE_LUNA"]},
 		{"at": 35, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.6, "patterns": ["S1_SPIRIT_CIRCLE_LUNA"]}
 	],
+	"midboss": {"at": 22.3, "boss": "rumia", "name": "Rumia", "color": "#B080FF", "phases": [
+		{"bar": 0, "hp": 440, "time": 30, "drift": 60, "every": 7, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["RUMIA_STARWHEEL", "RUMIA_STARWHEEL_CCW", "RUMIA_JELLYBEAN_SPIRAL_3", "RUMIA_ORB_RINGS_L"]}
+	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "smile", "text": "Is that so~?"},
-			{"who": "boss", "face": "happy", "text": "Is that so~?"},
-			{"who": "boss", "face": "neutral", "text": "Is that so~?"},
-			{"who": "player", "face": "angry", "text": "THREE?!"},
-			{"who": "boss", "face": "happy", "text": "We're a trio now!\nWe have a manager!"},
-			{"who": "player", "face": "smug", "text": "Who's the manager?"},
-			{"who": "boss", "face": "weak", "text": "...We forgot."}
+			{"who": "boss", "face": "neutral", "text": "You are the first visitor in a very long night."},
+			{"who": "player", "face": "neutral", "text": "It's only nine o'clock."},
+			{"who": "boss", "face": "confident", "text": "It has been nine for quite a while."},
+			{"who": "player", "face": "angry", "text": "You stopped the clock? Again?"},
+			{"who": "boss", "face": "happy", "text": "I dislike goodbyes. Did you bring my five gifts?"},
+			{"who": "player", "face": "confused", "text": "I didn't bring one."},
+			{"who": "boss", "face": "confident", "text": "Neither did the princes. They were terribly embarrassed."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "smile", "text": "Is that so~?"},
-			{"who": "player", "face": "playful", "text": "Lemme guess. There's\nmore of ya?"},
-			{"who": "boss", "face": "happy", "text": "Three of us! One\nfor each meal of\nthe day~!"},
-			{"who": "player", "face": "tuff", "text": "I ain't breakfast,\nlunch OR dinner!"},
-			{"who": "boss", "face": "smile", "text": "Dessert, then~!"}
+			{"who": "boss", "face": "neutral", "text": "A suitor? How unusual. The hat is a bold choice."},
+			{"who": "player", "face": "surprised", "text": "S-suitor? I'm here for the jewels, ze!"},
+			{"who": "boss", "face": "happy", "text": "Direct. The others wrote poems first."},
+			{"who": "player", "face": "happy", "text": "I can rhyme! 'Moon'... 'soon'... hand 'em over."},
+			{"who": "boss", "face": "confused", "text": "That was dreadful."},
+			{"who": "player", "face": "confident", "text": "So? Do I win?"},
+			{"who": "boss", "face": "confident", "text": "You may keep any jewel you catch. With your face."}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 460, "time": 30, "drift": 60, "every": 7, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["RUMIA_STARWHEEL", "RUMIA_STARWHEEL_CCW", "RUMIA_JELLYBEAN_SPIRAL_3", "RUMIA_ORB_RINGS_L"]},
-		{"bar": 1, "hp": 460, "time": 34, "drift": 40, "every": 7, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["RUMIA_SPECTRAL_COMET", "RUMIA_SPECTRAL_COMET_CCW", "RUMIA_SHEDDING_ORB_L", "RUMIA_SHEDDING_ORB_SWEEP_L"]},
-		{"bar": 1, "name": "Dark Sign \"Boundary of Jet-Black\"", "hp": 500, "time": 42, "move": "ellipse", "afterDone": true, "boss": "rumialantern", "drops": {"point": 3, "bomb": 1}, "patterns": ["RUMIALANTERN_DARK_TENTACLES", "RUMIALANTERN_DARK_STARS_L", "RUMIALANTERN_DARK_STARS_INV_L", "RUMIALANTERN_RICE_CIRCLE_L"]},
-		{"bar": 2, "name": "Night Sign \"Abyssal Veil\"", "hp": 540, "time": 46, "drift": 65, "every": 2.5, "veil": {"lanterns": 3, "ring": 21, "ringSpeed": 40, "balls": 6, "rise": 1.2}, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": []},
-		{"bar": 3, "name": "Dark Sign \"Trinity of the New Moon\"", "hp": 640, "time": 60, "drift": 40, "every": 8, "partners": [{"boss": "rumiadark", "x": -80, "y": 0, "spin": 0.5, "patterns": ["RUMIA_ROSE_2"]}, {"boss": "rumialantern", "x": 80, "y": 0, "spin": 0.5, "patterns": ["RUMIALANTERN_RICE_CIRCLE_H"]}], "drops": {"point": 5}, "patterns": ["RUMIA_WHEEL_CW_2", "RUMIA_ORB_RINGS_PURPLE_2"]}
+		{"bar": 0, "hp": 460, "time": 34, "drift": 50, "every": 4.2, "cycle": [["DM_KAGUYA_RING_CW_ROJA", "DM_KAGUYA_RING_CW_AZUL", "DM_KAGUYA_RING_CW_VERDE", "DM_KAGUYA_RING_CW_AMARILLA", "DM_KAGUYA_RING_CW_BLANCA"], ["DM_KAGUYA_RING_CCW_ROJA", "DM_KAGUYA_RING_CCW_AZUL", "DM_KAGUYA_RING_CCW_VERDE", "DM_KAGUYA_RING_CCW_AMARILLA", "DM_KAGUYA_RING_CCW_BLANCA", "DM_KAGUYA_BAMBOO_AIM"]], "cycleTime": 4.2, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["DM_KAGUYA_RING_CW_ROJA", "DM_KAGUYA_RING_CW_AZUL", "DM_KAGUYA_RING_CW_VERDE", "DM_KAGUYA_RING_CW_AMARILLA", "DM_KAGUYA_RING_CW_BLANCA", "DM_KAGUYA_RING_CCW_ROJA", "DM_KAGUYA_RING_CCW_AZUL", "DM_KAGUYA_RING_CCW_VERDE", "DM_KAGUYA_RING_CCW_AMARILLA", "DM_KAGUYA_RING_CCW_BLANCA", "DM_KAGUYA_BAMBOO_AIM"]},
+		{"bar": 0, "name": "Impossible Gift \"Bamboo That Grows Downward\"", "hp": 500, "time": 42, "at": [128, 50], "drops": {"point": 3, "bomb": 1}, "patterns": ["DM_KAGUYA_GROVE_A", "DM_KAGUYA_GROVE_B", "DM_KAGUYA_MOONLIGHT", "DM_KAGUYA_GOLD"]},
+		{"bar": 1, "name": "Impossible Gift \"Five Presents, No Receipts\"", "hp": 540, "time": 46, "move": "stops", "stops": [[128, 56], [80, 56], [128, 56], [176, 56], [128, 56]], "every": 2.7, "moveTime": 0.6, "cycle": [["DM_KAGUYA_GIFT_RED"], ["DM_KAGUYA_GIFT_BLUE"], ["DM_KAGUYA_GIFT_GREEN"], ["DM_KAGUYA_GIFT_YELLOW"], ["DM_KAGUYA_GIFT_WHITE"]], "cycleTime": 2.7, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": ["DM_KAGUYA_GIFT_RED", "DM_KAGUYA_GIFT_BLUE", "DM_KAGUYA_GIFT_GREEN", "DM_KAGUYA_GIFT_YELLOW", "DM_KAGUYA_GIFT_WHITE"]},
+		{"bar": 2, "name": "Eternal Sign \"The Night That Forgot to End\"", "hp": 640, "time": 60, "at": [128, 72], "drops": {"point": 5}, "patterns": ["DM_KAGUYA_ORBIT_RED", "DM_KAGUYA_ORBIT_BLUE", "DM_KAGUYA_STILL", "DM_KAGUYA_BAMBOO_RING"]}
 	]
 }

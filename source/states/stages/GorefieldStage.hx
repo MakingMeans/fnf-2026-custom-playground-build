@@ -292,7 +292,7 @@ class GorefieldStage extends CodenameStage
 			boyfriend.playAnim(SING_DIRS[note.noteData % 4] + note.animSuffix, true);
 			boyfriend.holdTimer = 0;
 		}
-		specialDamage();
+		if (!play.badNoteTouched(note)) specialDamage(); // carta roja: no hace nada
 		play.invalidateNote(note);
 	}
 

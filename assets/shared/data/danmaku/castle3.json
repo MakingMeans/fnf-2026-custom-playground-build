@@ -33,19 +33,19 @@
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "confident", "text": "Halt! You stand before\nthe strongest!"},
-			{"who": "player", "face": "neutral", "text": "Where? I only see a\nfairy."},
-			{"who": "boss", "face": "angry", "text": "I froze this whole cave\nmyself! Count the\ncrystals! All nine!"},
-			{"who": "player", "face": "smug", "text": "There are way more\nthan nine."},
-			{"who": "boss", "face": "confident", "text": "Nine is the biggest\nnumber. Everyone knows\nthat."},
-			{"who": "player", "face": "neutral", "text": "...I'll make this\nquick."}
+			{"who": "boss", "face": "confident", "text": "Halt! You stand before the strongest!"},
+			{"who": "player", "face": "neutral", "text": "Where? I only see a fairy."},
+			{"who": "boss", "face": "angry", "text": "I froze this whole cave myself! Count the crystals! All nine!"},
+			{"who": "player", "face": "confident", "text": "There are way more than nine."},
+			{"who": "boss", "face": "confident", "text": "Nine is the biggest number. Everyone knows that."},
+			{"who": "player", "face": "neutral", "text": "...I'll make this quick."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "confident", "text": "A witch! Perfect. I\nneed a witness to my\nstrongness!"},
-			{"who": "player", "face": "playful", "text": "Sure. Do the frog thing\nagain."},
+			{"who": "boss", "face": "confident", "text": "A witch! Perfect. I need a witness to my strongness!"},
+			{"who": "player", "face": "confident", "text": "Sure. Do the frog thing again."},
 			{"who": "boss", "face": "angry", "text": "That was ONE time!"},
-			{"who": "player", "face": "happy", "text": "Alright, alright. Show\nme what ya got, baka."},
-			{"who": "boss", "face": "angry", "text": "Who are you calling\nbaka?! I'll freeze you\ninto a frog!"}
+			{"who": "player", "face": "happy", "text": "Alright, alright. Show me what ya got, baka."},
+			{"who": "boss", "face": "angry", "text": "Who are you calling baka?! I'll freeze you into a frog!"}
 		]
 	},
 	"phases": [

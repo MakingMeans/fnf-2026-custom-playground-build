@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="jumcare.png">
+	<!-- Created with Adobe Animate version 24.0.10.14 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="jum instancia 10000" x="2186" y="5153" width="1037" height="962" frameX="-100" frameY="-801" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10001" x="3627" y="4048" width="992" height="1103" frameX="-121" frameY="-309" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10002" x="2409" y="4167" width="1052" height="948" frameX="-91" frameY="-252" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10003" x="3225" y="5153" width="1012" height="1006" frameX="-116" frameY="-194" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10004" x="0" y="5172" width="1138" height="1032" frameX="-79" frameY="-260" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10005" x="2452" y="1278" width="1153" height="800" frameX="-53" frameY="-262" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10006" x="0" y="1105" width="1224" height="1006" frameX="0" frameY="-57" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10007" x="0" y="2113" width="1216" height="1189" frameX="-20" frameY="-33" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10008" x="3633" y="2121" width="1193" height="962" frameX="-34" frameY="-158" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10009" x="3614" y="0" width="1226" height="1059" frameX="-56" frameY="-2" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10010" x="0" y="0" width="1332" height="1103" frameX="-54" frameY="-21" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10011" x="2436" y="3141" width="1189" height="1024" frameX="-45" frameY="-88" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10012" x="0" y="3304" width="1178" height="932" frameX="-43" frameY="-131" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10013" x="1226" y="1105" width="1224" height="1006" frameX="0" frameY="-57" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10014" x="1218" y="2113" width="1216" height="1188" frameX="-20" frameY="-33" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10015" x="3633" y="3085" width="1193" height="961" frameX="-34" frameY="-158" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10016" x="3614" y="1061" width="1226" height="1058" frameX="-56" frameY="-2" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10017" x="1334" y="0" width="1332" height="1103" frameX="-54" frameY="-21" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10018" x="1218" y="3303" width="1189" height="1024" frameX="-45" frameY="-88" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10019" x="0" y="4238" width="1178" height="932" frameX="-43" frameY="-131" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10020" x="1180" y="4329" width="1014" height="815" frameX="-133" frameY="-354" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10021" x="2436" y="2121" width="1195" height="1018" frameX="-50" frameY="-405" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10022" x="1140" y="5172" width="1044" height="1118" frameX="-123" frameY="-606" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10023" x="2668" y="0" width="944" height="1276" frameX="-144" frameY="-870" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10024" x="7307" y="3904" width="0" height="0" frameX="1218" frameY="-328" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10025" x="7307" y="3904" width="0" height="0" frameX="1218" frameY="-328" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10026" x="7307" y="3904" width="0" height="0" frameX="1218" frameY="-328" frameWidth="1386" frameHeight="2153"/>
+	<SubTexture name="jum instancia 10027" x="7307" y="3904" width="0" height="0" frameX="1218" frameY="-328" frameWidth="1386" frameHeight="2153"/>
+</TextureAtlas>

@@ -9,6 +9,8 @@ import objects.UndertaleUI;
  * `note`, lo que ha dado es una nota con un codigo (`item`), que no ocupa sitio en el inventario. Con `from` = yoshi_egg, el 1-Up
  * ha salido de un Yoshi Egg al ganar.
  *
+ * Con `from` = KEY, lo que se ha cogido es un KEY ITEM (Items.KEY_ITEMS; 23/12/2026): no ocupa sitio en la bolsa.
+ *
  * Con la bolsa llena (`got` = false, un objeto de verdad y el nodo en `world` y `nodeId`; 21/12/2026, peticion del usuario) no solo avisa:
  * ensena una cuadricula con los ocho objetos de la bolsa y el premio, y se elige cual tirar para quedarse con el premio. Tirar pide
  * confirmacion (empieza en NO: lo tirado no vuelve). Elegir el premio o volver lo deja esperando en el nodo, como antes. Las
@@ -16,6 +18,7 @@ import objects.UndertaleUI;
  */
 class ItemGetSubState extends MusicBeatSubstate
 {
+	public static inline final KEY:String = 'key_item';
 	static inline final WIDTH:Int = 720;
 	static inline final HEIGHT:Int = 190;
 	// la cuadricula de la bolsa llena: cinco columnas, la fila de arriba termina con el premio
@@ -72,7 +75,12 @@ class ItemGetSubState extends MusicBeatSubstate
 		var info:ItemInfo = Items.info(item);
 		var title:String = '* You found a NOTE!';
 		var body:String = '  It says: $item\n  Maybe it\'s some kind of code...';
-		if (!note)
+		if (from == KEY)
+		{
+			title = '* You got the ${Items.keyInfo(item).name.toUpperCase()}!';
+			body = '  It\'s a KEY ITEM: it takes no room.\n  See it with [${InputFormatter.actionName("ow_inventory")}].';
+		}
+		else if (!note)
 		{
 			title = got ? '* You got ${info.name.toUpperCase()}!' : '* Your pockets are full!';
 			body = got

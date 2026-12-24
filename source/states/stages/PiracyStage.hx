@@ -28,7 +28,7 @@ import substates.GameOverSubstate;
  *    izquierda (el modchart del mod) y las del rival ocultas.
  *  - HUD: barra de vida de imagen ×2.71 con el rango raro del mod (-3.55 a 2), sin iconos ni tiempo, puntuación
  *    en BIOS 48 en mayúsculas, calificaciones a 0.3 sin números.
- *  - "Write DS": objects/DSWriting.hx. Daño = (100 − nota) / 30 ("criminal": / 20); con botplay no quita vida
+ *  - "Write DS": objects/DSWriting.hx (con el ratón o, con mando, con el stick izquierdo y LB). Daño = (100 − nota) / 30 ("criminal": / 20); con botplay no quita vida
  *    (salvo con -autodraw).
  *  - "Triggers No Party" (llegan como "Triggers Universal"): 0 foco sobre BF y zoom 1 → 1.2 en 6 s; 1 fundido a
  *    negro; 2 destello; 3/4 foco sobre la pantalla de dibujar; 5 cartel "Finish!"; 6 "criminal" parpadea.
@@ -69,6 +69,8 @@ class PiracyStage extends MarioStage
 
 	public var bandCam:FlxCamera;
 	public var writing:DSWriting;
+	/** La nota que pide la mision de W1 en cada palabra. */
+	static inline final WORD_GOAL:Float = 80;
 	public var downScroll:Bool;
 	/** -autodraw <0-100> (solo debug): las palabras se calcan solas con más o menos esa nota. -1 = no. */
 	public var autodraw:Float;
@@ -162,6 +164,7 @@ class PiracyStage extends MarioStage
 		add(figures);
 
 		writing = new DSWriting(camEst, downScroll);
+		play.attackHits = 0;
 		writing.autodraw = autodraw;
 		writing.onScore = onWordScored;
 		for (spr in writing.sprites) add(spr);
@@ -421,6 +424,7 @@ class PiracyStage extends MarioStage
 		var divisor:Float = result.word == 'criminal' ? 20 : 30;
 		var damage:Float = Math.max(0, (100 - result.score) / divisor);
 		var hurts:Bool = !play.cpuControlled || autodraw >= 0;
+		if (hurts && result.score < WORD_GOAL) play.attackHits++; // mision 'dodge' (W1, 23/12/2026): todas las palabras con 80 o mas
 		var before:Float = play.health;
 		if (hurts && damage > 0)
 			eventTweens.push(FlxTween.tween(play, {health: play.health - damage}, 0.4, {ease: FlxEase.circOut}));
@@ -431,7 +435,7 @@ class PiracyStage extends MarioStage
 			+ 'daño ${Math.round(damage * 1000) / 1000}' + (hurts ? ', vida ${Math.round(before * 1000) / 1000} -> ${Math.round((before - damage) * 1000) / 1000}' : ' (sin aplicar: botplay)')
 			+ (autodraw >= 0 ? ' [-autodraw $autodraw]' : '');
 		trace(line);
-		if (autodraw >= 0)
+		if (autodraw >= 0 || DSWriting.padTest)
 		{
 			try
 			{

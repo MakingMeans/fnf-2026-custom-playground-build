@@ -190,8 +190,13 @@ class MilesDeLikesStage extends BikiniStage
 		}});
 	}
 
+	/** Lo que se ve de un susto: con la carta o el bloque verde, nada (no tapan la pantalla). */
+	function scare():Float
+		return PlayState.instance.distractionsHidden() ? 0 : 1;
+
 	function jumpscare(show:Bool)
 	{
+		if (show && scare() <= 0) return;
 		bobscare.alpha = black.alpha = show ? 1 : 0;
 		if (show) bobscare.animation.play('Jumpscare', true);
 		else bobscare.animation.stop();
@@ -254,10 +259,11 @@ class MilesDeLikesStage extends BikiniStage
 			case 1280:
 				bobnie.alpha = 0;
 			case 1786:
-				piss.alpha = pissScare.alpha = 1;
+				piss.alpha = 1;
+				pissScare.alpha = scare();
 				camaraBg.alpha = monitor.alpha = 0;
 			case 1820 | 1920:
-				pissScare.alpha = 1;
+				pissScare.alpha = scare();
 			case 1792 | 1824 | 1936:
 				pissScare.alpha = 0;
 			case 2300:
@@ -270,7 +276,7 @@ class MilesDeLikesStage extends BikiniStage
 				gary.alpha = 1;
 				gary.x -= 450;
 				FlxTween.tween(gary, {x: gary.x + 450}, 10);
-			case 2492: garyScare.alpha = 1;
+			case 2492: garyScare.alpha = scare();
 			case 2496: garyScare.alpha = 0;
 			case 3136:
 				FlxTween.tween(boyfriend, {x: juanX}, 2, {ease: FlxEase.quadInOut});

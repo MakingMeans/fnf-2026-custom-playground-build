@@ -1,5 +1,6 @@
 package states.stages;
 
+import backend.Cards;
 import objects.Character;
 import objects.StrumNote;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
@@ -26,6 +27,7 @@ import states.stages.objects.GorefieldTrail;
  *  - Paso 1312: las flechas salen de la pantalla, llega la GF (canta su strumline oculta, data/mondaylovania/
  *    extra-singers.json), Sansfield se duerme; fundido a blanco desde el 1448.
  *  - Rotulo Mondaylovania al empezar (intro-title-card.json). end-cutscene.mp4 es solo del modo historia: no esta.
+ *  - Con la carta morada (23/12/2026) las flechas no suben ni cambian de lado y el HUD no se balancea; solo se van al final, cuando ya no hay notas.
  *  Fallos del mod que se mantienen tal cual se veian: el segundo "case 1172" no se ejecutaba nunca (la estela del rival
  *  late desde el 1184, no desde el 1172) y FlxEase.qaudInOut / qaudIn no existen (esos tweens son lineales).
  */
@@ -131,9 +133,11 @@ class MondaylovaniaStage extends GorefieldStage
 		super.update(elapsed);
 		totalTime += elapsed;
 		var k:Float = Math.min(1, 0.25 * 60 * elapsed);
-		camHUD.angle += ((coolSineY ? 3 * coolSineMulti * FlxMath.fastSin(totalTime * 2) : 0) - camHUD.angle) * k;
-		camHUD.y += ((coolSineY ? FlxMath.fastSin(totalTime * 1.6 + Math.PI * 2) * (9 * coolSineMulti) : 0) - camHUD.y) * k;
-		camHUD.x += ((coolSineX ? FlxMath.fastCos(totalTime * 2 + Math.PI * 2) * (12 * coolSineMulti) : 0) - camHUD.x) * k;
+		// carta morada: el balanceo del HUD tambien mueve las flechas
+		var still:Bool = Cards.on('purple');
+		camHUD.angle += ((coolSineY && !still ? 3 * coolSineMulti * FlxMath.fastSin(totalTime * 2) : 0) - camHUD.angle) * k;
+		camHUD.y += ((coolSineY && !still ? FlxMath.fastSin(totalTime * 1.6 + Math.PI * 2) * (9 * coolSineMulti) : 0) - camHUD.y) * k;
+		camHUD.x += ((coolSineX && !still ? FlxMath.fastCos(totalTime * 2 + Math.PI * 2) * (12 * coolSineMulti) : 0) - camHUD.x) * k;
 
 		boneColor.fpsLerpTo(altColor(dad, 0xFFF122A9), 1 / 10, elapsed);
 		bones.color = boneColor.color;
@@ -203,6 +207,7 @@ class MondaylovaniaStage extends GorefieldStage
 
 	function moveStrumsY(amount:Float, steps:Float)
 	{
+		if (Cards.on('purple')) return;
 		if (ClientPrefs.data.downScroll) amount = -amount; // Codename volteaba camHUD: en downscroll bajan
 		for (group in [play.playerStrums, play.opponentStrums])
 			for (strum in group.members)
@@ -298,7 +303,7 @@ class MondaylovaniaStage extends GorefieldStage
 				for (i => strum in play.playerStrums.members)
 				{
 					var target:StrumNote = play.opponentStrums.members[i];
-					if (target != null)
+					if (target != null && !Cards.on('purple'))
 						FlxTween.tween(strum, {x: target.x}, s * 14, {ease: FlxEase.circInOut, startDelay: (Conductor.stepCrochet / 2000) * i});
 				}
 			case 1200:

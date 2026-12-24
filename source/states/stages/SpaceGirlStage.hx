@@ -10,7 +10,7 @@ import states.stages.DroneFxStage.FxPart;
  * la subida (1344), dos partes fuertes (1512-1800 y 1832-2368), el momento en blanco y negro (2368-2408), una calma de salida y el final:
  *  - Camara: golpe de zoom cada 4 u 8 pasos, inclinacion, balanceo en orbita en las calmas, respiracion del zoom, cromatica y cortes de imagen en
  *    los compases fuertes y rayas de "velocidad de la luz" que salen del centro (en la camara entre el juego y el HUD) con mas fuerza cuanto mas fuerte suena.
- *  - Flechas (`buildMods`): onda y vaiven en el verso, espiral que gira en las dos partes fuertes y el final, cambio de sitio con Uzi en el dueto del 1536 y los
+ *  - Flechas (`buildMods`): onda y vaiven en el verso, espiral que gira en las dos partes fuertes, una ola suave al final, cambio de sitio con Uzi en el dueto del 1536 y los
  *    giros de las receptoras cada cuatro compases. En el blanco y negro, todo quieto y limpio. Con la carta morada, quietas.
  *
  * Ojo: nada de campos con valor inicial (create() se llama desde el constructor de BaseStage).
@@ -19,21 +19,23 @@ import states.stages.DroneFxStage.FxPart;
 class SpaceGirlStage extends DroneFxStage
 {
 	static final PARTS:Array<FxPart> = [
-		{from: 0, pulse: 16, punch: 0.02, tilt: 0.4, sway: 10, breath: 0.015, chrom: 0, cut: 0, vig: 0.05, streak: 0},
-		{from: 192, pulse: 8, punch: 0.025, tilt: 0.6, sway: 16, breath: 0.012, chrom: 0, cut: 0, vig: 0.1, streak: 0.3},
-		{from: 512, pulse: 8, punch: 0.03, tilt: 0.8, sway: 22, breath: 0.01, chrom: 0.1, cut: 64, vig: 0.15, streak: 0.5},
-		{from: 768, pulse: 32, punch: 0.012, tilt: 0.2, sway: 26, breath: 0.02, chrom: 0, cut: 0, vig: 0, streak: 0.12},
-		{from: 1344, pulse: 16, punch: 0.02, tilt: 0.5, sway: 18, breath: 0.012, chrom: 0, cut: 0, vig: 0.1, streak: 0.4},
-		{from: 1512, pulse: 4, punch: 0.035, tilt: 1.2, sway: 30, breath: 0.008, chrom: 0.2, cut: 16, vig: 0.25, streak: 1},
-		{from: 1800, pulse: 8, punch: 0.02, tilt: 0.3, sway: 14, breath: 0.01, chrom: 0.1, cut: 0, vig: 0.15, streak: 0.5},
-		{from: 1832, pulse: 4, punch: 0.04, tilt: 1.5, sway: 40, breath: 0.008, chrom: 0.3, cut: 8, vig: 0.3, streak: 1},
-		{from: 2368, pulse: 0, punch: 0, tilt: 0, sway: 0, breath: 0, chrom: 0, cut: 0, vig: 0, streak: 0},
-		{from: 2408, pulse: 32, punch: 0.012, tilt: 0.2, sway: 28, breath: 0.02, chrom: 0, cut: 0, vig: 0, streak: 0.2},
-		{from: 2896, pulse: 8, punch: 0.03, tilt: 0.8, sway: 34, breath: 0.01, chrom: 0.2, cut: 16, vig: 0.2, streak: 0.8},
-		{from: 3150, pulse: 0, punch: 0, tilt: 0, sway: 0, breath: 0.01, chrom: 0, cut: 0, vig: 0, streak: 0}
+		{from: 0, pulse: 16, punch: 0.02, tilt: 0.4, sway: 10, breath: 0.015, chrom: 0, cut: 0, vig: 0.05},
+		{from: 192, pulse: 8, punch: 0.025, tilt: 0.6, sway: 16, breath: 0.012, chrom: 0, cut: 0, vig: 0.1},
+		{from: 512, pulse: 8, punch: 0.03, tilt: 0.8, sway: 22, breath: 0.01, chrom: 0.1, cut: 64, vig: 0.15},
+		{from: 768, pulse: 32, punch: 0.012, tilt: 0.2, sway: 26, breath: 0.02, chrom: 0, cut: 0, vig: 0},
+		{from: 1344, pulse: 16, punch: 0.02, tilt: 0.5, sway: 18, breath: 0.012, chrom: 0, cut: 0, vig: 0.1},
+		{from: 1512, pulse: 4, punch: 0.035, tilt: 1.2, sway: 30, breath: 0.008, chrom: 0.2, cut: 16, vig: 0.25},
+		{from: 1800, pulse: 8, punch: 0.02, tilt: 0.3, sway: 14, breath: 0.01, chrom: 0.1, cut: 0, vig: 0.15},
+		{from: 1832, pulse: 4, punch: 0.04, tilt: 1.5, sway: 40, breath: 0.008, chrom: 0.3, cut: 8, vig: 0.3},
+		{from: 2368, pulse: 0, punch: 0, tilt: 0, sway: 0, breath: 0, chrom: 0, cut: 0, vig: 0},
+		{from: 2408, pulse: 32, punch: 0.012, tilt: 0.2, sway: 28, breath: 0.02, chrom: 0, cut: 0, vig: 0},
+		{from: 2896, pulse: 0, punch: 0, tilt: 0, sway: 16, breath: 0.012, chrom: 0, cut: 0, vig: 0.05},
+		{from: 3016, pulse: 0, punch: 0, tilt: 0, sway: 8, breath: 0.008, chrom: 0, cut: 0, vig: 0},
+		{from: 3136, pulse: 0, punch: 0, tilt: 0, sway: 0, breath: 0, chrom: 0, cut: 0, vig: 0}
 	];
-	/** Los pasos de los cortes del chart: la entrada del blanco y negro (2368), su final (2408), el destello del final (2920) y las barras (1800, 1824). */
-	static final HITS:Array<Int> = [1800, 1824, 2368, 2408, 2920];
+	/** Los pasos de los cortes del chart: la entrada del blanco y negro (2368), su final (2408) y las barras (1800, 1824). El destello del final
+		(2920) ya no lleva corte: el final es calmado (23/12/2026). */
+	static final HITS:Array<Int> = [1800, 1824, 2368, 2408];
 
 	override function create()
 	{
@@ -43,7 +45,14 @@ class SpaceGirlStage extends DroneFxStage
 		vignetteCold = 0xFF0A0A24;
 		vignetteHot = 0xFF6A5AFF;
 		scanColor = 0xFFB0C0FF;
-		streakColor = 0xFFC8D4FF;
+	}
+
+	/** El blanco y negro del mod (paso 2368) pone su filtro en camGame y camHUD: tambien en la capa de la viñeta y las barras. */
+	override function codenameEvent(name:String, params:Array<Dynamic>, strumTime:Float)
+	{
+		super.codenameEvent(name, params, strumTime);
+		if (name == 'blackwhite' && grayscale != null && cinematicCam != null)
+			setCameraShaders(cinematicCam, grayscaleOn ? [grayscale] : null);
 	}
 
 	// ------------------------------------------------------------------ las flechas
@@ -139,25 +148,11 @@ class SpaceGirlStage extends DroneFxStage
 		m.ease(2352, 2368, 'tipsy', 0, 'quartInOut');
 		// calma de salida (2408-2896)
 		m.ease(2420, 2452, 'drunk', 0.3, 'sineInOut');
-		m.ease(2880, 2896, 'drunk', 0, 'quartInOut');
-		// final (2896-3176): todo, hasta apagarse
-		m.set(2892, 'spiralXOffset', 0);
-		m.ease(2896, 2912, 'spiralX', 0.9, 'quartInOut');
-		m.ease(2896, 2912, 'drunk', 0.5, 'sineInOut');
-		m.ease(2896, 2900, 'spin', 360, 'cubeOut');
-		m.set(2901, 'spin', 0);
-		s = 2912;
-		k = 1;
-		while (s < 3136)
-		{
-			m.ease(s, s + 16, 'spiralXOffset', k * 1.2, 'sineInOut');
-			if ((s - 2912) % 32 == 0) m.pulse(s, 'bounce', 0.7, 8);
-			s += 16;
-			k++;
-		}
-		m.ease(3040, 3044, 'spin', 360, 'cubeOut');
-		m.set(3045, 'spin', 0);
-		m.ease(3136, 3170, 'spiralX', 0, 'quartInOut');
-		m.ease(3136, 3170, 'drunk', 0, 'quartInOut');
+		// final (2896 en adelante; la ultima nota cae en 3:02 y la musica baja a la mitad): una ola lenta y suave que se apaga con la musica,
+		// sin giros, saltos ni espiral (23/12/2026)
+		m.ease(2880, 2912, 'drunk', 0.4, 'sineInOut');
+		m.ease(2880, 2912, 'tipsy', 0.3, 'sineInOut');
+		m.ease(2944, 3136, 'drunk', 0, 'sineInOut');
+		m.ease(2944, 3136, 'tipsy', 0, 'sineInOut');
 	}
 }

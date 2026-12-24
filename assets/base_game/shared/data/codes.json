@@ -20,6 +20,27 @@
 			"action": "song",
 			"value": "human",
 			"play": true
+		},
+		{
+			"code": "BLUE SCREEN",
+			"note": true,
+			"action": "song",
+			"value": "glitcher",
+			"play": true
+		},
+		{
+			"code": "CHOMASTERED",
+			"note": true,
+			"action": "song",
+			"value": "choma",
+			"play": true
+		},
+		{
+			"code": "TEAL TWINTAILS",
+			"note": true,
+			"action": "song",
+			"value": "miku",
+			"play": true
 		}
 	]
 }

@@ -10,6 +10,7 @@ import openfl.display.BlendMode;
 import openfl.filters.ShaderFilter;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
 import shaders.RainShader;
+import states.stages.objects.BorderFlames;
 
 /**
  * Mid-Fight Masses: Repented (V-Slice, API 0.6.3, de st4rcannon y GENZU): Casanova, Parish, Worship, Zavodila y Gospel
@@ -26,6 +27,7 @@ import shaders.RainShader;
  *    tormenta queda la primera capa, como en el mod).
  *  - stages/churchDeath.hxc (Gospel): borde rojo en los tres personajes (DropShadowShader: 45 grados en BF y GF, 135
  *    y umbral 0,3 en el rival; color #FF4040 y AdjustColor -45 de brillo y 15 de saturacion).
+ *    De la casa (W4): llamas en los bordes que suben cuando baja la vida (BorderFlames; con la carta verde, no).
  *  - characters/ruv.hxc: la camara tiembla con cada nota de Ruv. characters/sarvente-demon.hxc: cada nota suya
  *    quita 0,018 de vida (si hay mas de 0,1) y flota arriba y abajo (y = -1000 + sin(t) * 100).
  */
@@ -53,6 +55,9 @@ class MFMStage extends VSliceStage
 	// ---- borde rojo (churchDeath)
 	var rimChars:Array<Character>;
 	var rimShaders:Array<ErrorHandledRuntimeShader>;
+
+	/** Gospel (W4, 23/12/2026): llamas en los bordes, mas altas cuanta menos vida. */
+	var flames:BorderFlames;
 
 	var pentagram:FlxSprite;
 	/** y del demonio al crearlo, antes de que su script lo mueva: en V-Slice su punto de camara no se mueve con el. */
@@ -204,6 +209,7 @@ class MFMStage extends VSliceStage
 			addRim(gf, 45, 0.1);
 			addRim(dad, 135, 0.3);
 		}
+		if (songName == 'gospel') flames = new BorderFlames(play);
 	}
 
 	/** El punto de camara de V-Slice (cameraFocusPoint) se calcula al colocar el personaje: el demonio flota y su camara no. */
@@ -259,6 +265,7 @@ class MFMStage extends VSliceStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
+		if (flames != null) flames.update(elapsed);
 		if (mists.length > 1)
 		{
 			mistTimer += elapsed;
@@ -353,10 +360,26 @@ class MFMStage extends VSliceStage
 			function(z:Float) currentZoom = z);
 	}
 
+	/** Worship (W6, 23/12/2026): lo que quita Sarvente por nota, desde cuando pega mas fuerte y hasta donde baja (nunca mata). */
+	static inline final WORSHIP_DRAIN:Float = 0.009;
+	static inline final WORSHIP_HARD:Float = 0.015;
+	static inline final WORSHIP_TURN:Float = 20500;
+	static inline final WORSHIP_FLOOR:Float = 0.2;
+	/** Zavodila (W9, 23/12/2026): lo mismo con Ruv; de su primer solo (tiene 100 notas antes de que BF lleve 30) en adelante pega mas fuerte. */
+	static inline final RUV_DRAIN:Float = 0.005;
+	static inline final RUV_HARD:Float = 0.016;
+	static inline final RUV_TURN:Float = 21900;
+
 	override function opponentNoteHit(note:Note)
 	{
 		super.opponentNoteHit(note);
 		if (note.isSustainNote || dad == null) return;
+		if (songName == 'worship' || songName == 'zavodila')
+		{
+			var ruv:Bool = songName == 'zavodila';
+			var drain:Float = Conductor.songPosition < (ruv ? RUV_TURN : WORSHIP_TURN) ? (ruv ? RUV_DRAIN : WORSHIP_DRAIN) : (ruv ? RUV_HARD : WORSHIP_HARD);
+			if (play.health - drain >= WORSHIP_FLOOR || play.blockOn('blue')) play.drainHealth(drain);
+		}
 		switch (dad.curCharacter)
 		{
 			case 'mfm-ruv':

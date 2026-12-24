@@ -26,5 +26,147 @@
 			"text": "THE FORTRESS WILL NOT\nWAIT FOREVER.",
 			"face": "focus"
 		}
+	],
+	"talk": [
+		{
+			"name": "THIS PLACE",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "STEEL. GEARS. NOISE.",
+							"face": "talk"
+						},
+						{
+							"text": "THE FORTRESS COUNTS\nEVERY STEP YOU TAKE.",
+							"face": "focus"
+						},
+						{
+							"text": "I WALK VERY LITTLE.",
+							"face": "goofy"
+						}
+					]
+				},
+				{
+					"beaten": "world5::castillo",
+					"lines": [
+						{
+							"text": "THE IRON FORTRESS\nHAS STOPPED COUNTING.",
+							"face": "surprised"
+						},
+						{
+							"text": "SOMEONE BROKE\nITS FAVORITE NUMBER.",
+							"face": "goofy"
+						},
+						{
+							"text": "WAS IT YOU?",
+							"face": "scary"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "THE CARDS",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "THE BLUE SWITCH\nIS IN THIS PLACE.",
+							"face": "talk"
+						},
+						{
+							"text": "A CARD IS A BARGAIN\nWITH A SONG.",
+							"face": "focus"
+						},
+						{
+							"text": "SONGS DRIVE\nHARD BARGAINS.",
+							"face": "scary"
+						}
+					]
+				},
+				{
+					"cards": 5,
+					"lines": [
+						{
+							"text": "MANY CARDS.\nONE POCKET.",
+							"face": "talk"
+						},
+						{
+							"text": "THE SONG TELLS YOU\nWHICH ONE.",
+							"face": "focus"
+						},
+						{
+							"text": "IF YOU LISTEN.",
+							"face": "scary"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "STAR POWER",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "STARS OPEN SHELVES.\nSTARS OPEN DOORS.",
+							"face": "talk"
+						},
+						{
+							"text": "GO BACK TO OLD SONGS.\nDO THEM BETTER.",
+							"face": "focus"
+						}
+					]
+				},
+				{
+					"stars": 70,
+					"lines": [
+						{
+							"text": "SO MANY STARS.",
+							"face": "surprised"
+						},
+						{
+							"text": "THE LAST ITEMS ARE\nWAITING FOR SOMEONE\nLIKE THAT.",
+							"face": "focus"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "YOU",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "I ONCE BUILT A\nMACHINE OF MY OWN.",
+							"face": "focus"
+						},
+						{
+							"text": "IT HAD FEWER GEARS.",
+							"face": "talk"
+						},
+						{
+							"text": "AND MORE CONSEQUENCES.",
+							"face": "scary"
+						}
+					]
+				},
+				{
+					"stars": 70,
+					"lines": [
+						{
+							"text": "YOU KEEP COMING BACK.",
+							"face": "talk"
+						},
+						{
+							"text": "MOST CUSTOMERS DO NOT\nFIND THE PIPES TWICE.",
+							"face": "surprised"
+						}
+					]
+				}
+			]
+		}
 	]
 }

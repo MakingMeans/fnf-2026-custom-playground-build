@@ -69,7 +69,7 @@ GROUPS = [
                           'mario-sing-and-game-rythm-9', 'abandoned', 'unbeatable')]),
     ('sonic_exe', 'Vs Sonic.exe', [
         (s, SONIC) for s in ('endless-jp', 'endless-us', 'found-you', 'prey', 'you-cant-run', 'chaos', 'fight-or-flight',
-                             'fatality', 'triple-trouble', 'godspeed', 'vanilla-milk', 'chocolate-milk')]),
+                             'fatality', 'triple-trouble', 'godspeed', 'vanilla-milk', 'chocolate-milk', 'too-slow', 'hellbent')]),
     ('dustin', "Friday Night Dustin'", [
         (s, DUSTIN) for s in ('thermal-shock', 'cornered', 'perseverance', 'broken-reality', 'bonetravaganza', 'kinemorto',
                               'avulsion', 'you-are', 'the-uprising', 'heatwave')]),
@@ -111,6 +111,7 @@ GROUPS = [
         (s, 'FNF 2024 Copy-Paste') for s in ('night-of-nights-(classic)', 'su-vecindad', 'blackened', 'power-hour', 'daisuki')]
         # Future Sound y Fantasy Girl 01 son de este mod: pasan aquí desde Extras (20/12/2026, decisión suya)
         + [('future-sound', MIKU), ('fantasy-girl-01', MIKU)]),
+    ('mew_mew', 'Mew4Mew', [(s, 'Mew4Mew') for s in ('cutie-mew-mew-magic', 'mew-4-mew', 'mew-4-mew-(meaner-mix)')]),
     ('extras', 'Extras', [
         ('akage-reimagined', 'Akage Reimagined'), ('oeea', 'Vs OEEA Cat'), ('ghost-train', 'Ghost Train'),
         ('hakurei-ii', 'Hakurei II'), ('termination', 'QT'), ('atrocity', 'Atrocity Fan Sprites'),
@@ -215,6 +216,8 @@ MECANICAS = {
     'unbeatable': [('No-miss section', 0.6), ('Health hits', 0.4)],
     'sorry-missclick': [('Bouncing arrows', 0.5)],
     'flintstone': [('Mud on screen', 0.5)],
+    'cutie-mew-mew-magic': [('Swapped sides', 0.2)],
+    'too-slow': [('Static notes', 0.0)],
 }
 
 # Las que ha decidido el usuario (W1, 19/12/2026): mandan sobre la cuenta.
@@ -228,6 +231,62 @@ DECIDIDAS.update({
     'glitcher-(monika-mix)': 3, 'glitcher-2026-ver': 5, 'weathergirl': 2, 'cat-patella': 4, 'mortal-dash': 6, 'machine-love': 2,
     'space-girl': 4, 'butcher-vanity': 4, 'birdbrain': 3,
 })
+
+# Lote de canciones del 23/12/2026 (bloque grande)
+DECIDIDAS.update({'cutie-mew-mew-magic': 6, 'mew-4-mew': 6, 'mew-4-mew-(meaner-mix)': 7, 'too-slow': 4, 'hellbent': 6})
+
+# Dificultades y mecánicas del bloque grande (23/12/2026): W4 y W5 (docs/PLAN_W4_EN_ADELANTE.md, sección 5), correcciones de W1 y W3 (sección 16)
+# y las portadas. La dificultad la decidió él; las etiquetas no suman a la cuenta (penalización 0).
+DECIDIDAS.update({
+    'paranoia': 5, 'prey': 5, 'fight-or-flight': 7, 'bite': 6, 'teto-the-31st': 4, 'split-dance': 7, 'execution-clap': 5, 'your-demise': 7,
+    'crucify-(yuri-mix)': 5, 'let-there-be-light': 7, 'atrocity': 5, 'launch-sequence': 6,
+    'rolling-girl': 6,  # W7
+})
+MECANICAS['paranoia'] = [('Closing darkness', 0.0), ('Jump shells: SPACE', 0.0), ('Mirrored screen', 0.5)]
+MECANICAS['glitcher-(monika-mix)'] = [('Swapping sides', 0.0), ('Pixel flips', 0.0)]
+MECANICAS['cutie-mew-mew-magic'] = [('Moving arrows', 0.0), ('Swapped sides', 0.2)]
+for _s, _tags in {
+    # el drenaje de VS VAMP lo pidió él (21/12/2026); estaba puesto a mano en el JSON y al regenerarlo se perdía
+    'vamp': ['Health drain'], 'violent': ['Health drain'], 'vivacious': ['Health drain'],
+    'atrocity': ['Dodge bones: SPACE'], 'your-demise': ['Vanishing arrows'], 'teto-the-31st': ['Only holds heal'],
+    'execution-clap': ['SPACE claps'], 'crucify-(yuri-mix)': ['Ghost notes', 'Empty presses hurt'],
+    'rot-for-clout': ['Pop-up notices', 'Followers counter'], 'bite': ['Power drain'], 'gospel': ['Burning screen'],
+    'kyu-kurarin': ['Beating arrows'], 'kyu-kurarin-sekai': ['Beating arrows'], 'launch-sequence': ['Overheating'],
+    'split-dance': ['Split arrows', 'Mirrored arrows', 'Heavy holds'], 'found-you': ['No healing'],
+    'weathergirl': ['Rain and wind'], 'world-is-mine': ['Crown notes'], 'machine-love': ['Captcha: SPACE'], 'birdbrain': ['Moving arrows'],
+    'space-girl': ['Moving arrows'], 'glitcher-2026-ver': ['Moving arrows'], 'cat-patella': ['Soul battle', 'Karma'], 'avulsion': ['Moving arrows'],
+    'mew-4-mew': ['Moving arrows', 'Invisible arrows'], 'mew-4-mew-(meaner-mix)': ['Moving arrows', 'Invisible arrows'],
+    'too-slow': ['Moving arrows'], 'hellbent': ['Forced botplay'],
+    # W6 y W7 (23/12/2026)
+    'bake-no-hana': ['Eyed petals'],
+    'bake-no-hana-sekai': ['Eyed petals'],
+    'beathoven-(natsuki-mix)': ['Burnt cupcakes'],
+    'bad-apple': ['Silhouette notes'],
+    'bad-apple-sekai': ['Silhouette notes'],
+    'worship': ['Health drain'],
+    'im-talking-to-you': ['Silence drains health'],
+    'endless-us': ['Health drain'],
+    'rolling-girl': ['No healing in choruses', 'Rolling arrows'],
+    'midnight': ['Blackouts', 'Moving arrows'],
+    'dismantle': ['Moving arrows'],
+    'silly-billy': ['No healing at the end'],
+    # W8 y W9 (23/12/2026)
+    'barnacles': ['No healing at the end'],
+    'larping-the-rooms': ['Fake doors'],
+    'powerscaling': ['Dodge punches'],
+    'rempalago': ['Dodge karate chops'],
+    'static': ['Dead-signal notes'],
+    'looping-the-rooms': ['Echo notes'],
+    'sorry-missclick': ['No-heal sabotage'],
+    'tetoris': ['Rising board'],
+    'zavodila': ['Health drain'],
+    'fantasy-girl-01': ['SPACE claps'],
+    'konton-boogie': ['Spiked notes'],
+    'konton-boogie-sekai': ['Spiked notes'],
+    'power-hour': ['Falling asleep'],
+    'terminated': ['No healing in fire'],
+}.items():
+    MECANICAS[_s] = MECANICAS.get(_s, []) + [(_t, 0.0) for _t in _tags]
 
 ETIQUETAS = ['Fácil', 'Normal', 'Difícil', 'Muy difícil', 'Extrema']
 

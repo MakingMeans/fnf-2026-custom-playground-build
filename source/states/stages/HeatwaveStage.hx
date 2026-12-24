@@ -190,6 +190,7 @@ class HeatwaveStage extends DustinStage
 		bulletCooldown = invisTimer = 0;
 		justPressedZ = cancelBlasters = ghostForced = false;
 		allowSoulDamage = true;
+		play.attackHits = 0;
 		soulMode = SOUL_RED;
 		soulBlink = nextDamagerID = 0;
 		idealBoxWidth = idealBoxHeight = 50;
@@ -1339,6 +1340,7 @@ class HeatwaveStage extends DustinStage
 		// cartas (docs/specs/cards.md): los golpes de la batalla son lo que no hay que tocar (azul: nada), la roja los reduce
 		// y la cafe para el que dejaria sin vida
 		if (cardLife.poison(1) == 0) return;
+		play.attackHits++; // mision 'dodge' (W4): los golpes de la batalla final
 		var loss:Float = damage * play.healthLoss;
 		if (play.health - loss <= 0.0001 && cardLife.savesLife()) return;
 		play.health -= loss;

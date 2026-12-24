@@ -158,6 +158,8 @@ class TerminationStage extends BaseStage
 			}
 		}
 
+		earlyAlerts();
+
 		// la sierra (camGame, delante de todo) y el aviso (camHUD, delante de las notas): salen con el primer ataque
 		saw = new FlxSprite();
 		saw.frames = Paths.getSparrowAtlas('$IMG/attack');
@@ -339,6 +341,27 @@ class TerminationStage extends BaseStage
 		}
 	}
 
+	/** Cat Ears: el primer aviso de cada sierra (cartel y sonido) sale medio segundo antes, sin pisar la anterior; el segundo, que marca
+		el pulso, se queda en su sitio. */
+	function earlyAlerts()
+	{
+		if (play.warnAhead() <= 0) return;
+		var fired:Float = -10000;
+		var warned:Bool = false;
+		for (event in play.eventNotes)
+			switch (event.event)
+			{
+				case 'KB_AttackFire' | 'KB_AttackFireDOUBLE':
+					fired = event.strumTime;
+					warned = false;
+				case 'KB_Alert' | 'KB_AlertDouble' | 'KB_AttackPrepare':
+					if (warned || (event.event == 'KB_AttackPrepare' && event.value1 == '0')) continue;
+					warned = true;
+					event.strumTime = Math.min(event.strumTime, Math.max(event.strumTime - play.warnAhead() * 1000, fired + 300));
+			}
+		play.eventNotes.sort(PlayState.sortByTime);
+	}
+
 	function streetState(state:Int)
 	{
 		var low:Bool = ClientPrefs.data.lowQuality;
@@ -417,7 +440,11 @@ class TerminationStage extends BaseStage
 		FlxG.camera.shake(0.001675, 0.6);
 		camHUD.shake(0.001675, 0.2);
 		if ((play.cpuControlled && (!noDodge || instaKill)) || (!dodging && play.autoDodge())) dodge(); // carta o bloque cafe
-		new FlxTimer().start(0.09, function(_) if (!dodging) sawHit(instaKill));
+		new FlxTimer().start(0.09, function(_)
+		{
+			if (!dodging && play.autoDodge()) dodge(); // quien esquivo un poco pronto puede haber vuelto ya
+			if (!dodging) sawHit(instaKill);
+		});
 	}
 
 	function sawHit(instaKill:Bool)

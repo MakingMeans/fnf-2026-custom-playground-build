@@ -1,5 +1,6 @@
 package states.stages;
 
+import backend.CardLife;
 import backend.Cards;
 import objects.HealthIcon;
 import objects.Note;
@@ -28,7 +29,10 @@ import substates.GameOverSubstate;
  *    no). Las flechas del rival fuera de la pantalla y las del jugador en medio (script.lua; con la carta morada, no se
  *    mueven).
  *  - StartScreen.lua (tipo slide) y su game over (FightOrFlightGameOver: video de la muerte y otro en bucle).
- * El video de intro del mod solo salia en el modo historia: aqui no.
+ * De la casa (W5, 23/12/2026): acertar baja el miedo 0,3 (en el mod, 0,1), la carta amarilla decide si un fallo no lo sube o lo sube el
+ * doble, cada bloque amarillo lo baja 15 y su punto mas alto es la mision 'gauge'.
+ * El video de intro del mod solo salia en el modo historia: aqui, la primera vez que se entra desde el mapa (`OverworldData.firstScene`) y
+ * se salta manteniendo ESPACIO.
  */
 @:access(states.PlayState)
 class FightOrFlightStage extends SonicStage
@@ -120,6 +124,23 @@ class FightOrFlightStage extends SonicStage
 
 		setStartCallback(function()
 		{
+			if (firstPlay && states.OverworldState.fromOverworld && backend.OverworldData.firstScene('fight-or-flight'))
+			{
+				var video = play.startVideo('fight-or-flight/intro');
+				if (video != null)
+				{
+					camGame.visible = camHUD.visible = false;
+					var onEnd:Void->Void = video.finishCallback;
+					video.finishCallback = video.onSkip = function()
+					{
+						camGame.visible = camHUD.visible = true;
+						camGame.snapToTarget();
+						SonicStartScreen.slide(play, 'fight-or-flight/StartScreen');
+						onEnd();
+					};
+					return;
+				}
+			}
 			if (firstPlay) SonicStartScreen.slide(play, 'fight-or-flight/StartScreen');
 			startCountdown();
 		});
@@ -140,6 +161,7 @@ class FightOrFlightStage extends SonicStage
 		}
 
 		starvedHUD = new FightOrFlightHUD(play);
+		play.blockCounter = function(n:Int) fear = Math.max(0, fear - 15 * n);
 		// mech.lua: la barra del miedo
 		fearBG = fearPart(new FlxSprite(1194, 213.5).loadGraphic(Paths.image('fight-or-flight/fearbarBG')));
 		fearFill = fearPart(new FlxSprite(1230, 233.5).makeGraphic(12, 254, FlxColor.RED));
@@ -201,6 +223,7 @@ class FightOrFlightStage extends SonicStage
 		super.updatePost(elapsed);
 		if (starvedHUD != null) starvedHUD.update(elapsed);
 		if (fearFill != null) updateFear();
+		play.trackGauge(FlxMath.bound(fear, 0, 100));
 		// mech.lua: el miedo quita vida mientras quede (si es negativo, la da)
 		if (play.health >= 0.1 && !play.isDead && play.startedCountdown)
 		{
@@ -263,7 +286,7 @@ class FightOrFlightStage extends SonicStage
 	override function goodNoteHit(note:Note)
 	{
 		super.goodNoteHit(note);
-		if (!note.isSustainNote) fear -= 0.1;
+		if (!note.isSustainNote) fear = Math.max(0, fear - 0.3); // sin bajar de 0: el miedo es un contador de 0 a 100
 	}
 
 	override function opponentNoteHit(note:Note)
@@ -275,12 +298,12 @@ class FightOrFlightStage extends SonicStage
 	override function noteMiss(note:Note)
 	{
 		super.noteMiss(note);
-		if (!note.isSustainNote) fear += 5;
+		if (!note.isSustainNote) fear += 5 * CardLife.roll();
 	}
 
 	override function noteMissPress(direction:Int)
 	{
-		fear += 5;
+		fear += 5 * CardLife.roll();
 	}
 
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)

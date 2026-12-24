@@ -217,7 +217,7 @@ class LevelListSubState extends MusicBeatSubstate
 	{
 		if (selected) put(UndertaleUI.heart(1)).setPosition(58, y + 9);
 		var image:String = PIPE_COLORS.exists(node.world) ? PIPE_COLORS.get(node.world) : 'smw_pipe';
-		var icon:FlxSprite = UndertaleUI.picture(0, 0, 'overworld/nodes/$image', image == 'smw_pipe' ? 1.875 : 1.5); // las dos, de unos 30 px de alto
+		var icon:FlxSprite = UndertaleUI.picture(0, 0, 'overworld/nodes/$image', 1.5); // todas a la misma escala (23/12/2026)
 		icon.setPosition(Math.round(104 - icon.width / 2), Math.round(y + 17 - icon.height / 2));
 		put(icon);
 
@@ -269,10 +269,12 @@ class LevelListSubState extends MusicBeatSubstate
 		text(COL_NAME, y, 410, name, selected ? UndertaleUI.YELLOW : FlxColor.WHITE);
 
 		var x:Float = COL_STARS;
-		for (star in OverworldData.stars(node))
+		var stars:Array<OverworldMission> = OverworldData.stars(node);
+		var step:Float = stars.length > 4 ? 26 : 34; // con cinco (Silly Billy), mas juntas: la ultima pisaba BEST
+		for (star in stars)
 		{
 			put(UndertaleUI.star(x, y + 5, OverworldData.hasStar(world, node, star) ? 'menu_full' : 'menu_empty', 2));
-			x += 34;
+			x += step;
 		}
 
 		if (card != null)
@@ -349,12 +351,22 @@ class LevelListSubState extends MusicBeatSubstate
 
 		var card:String = OverworldData.switchCard(node);
 		var x:Float = 70;
+		var icons:Array<FlxSprite> = [];
+		var lines:Array<FlxText> = [];
+		var room:Float = 1140; // lo que queda para los huecos entre estrella y estrella
 		for (star in OverworldData.stars(node))
 		{
 			var has:Bool = OverworldData.hasStar(world, node, star);
-			put(UndertaleUI.star(x, 640, has ? 'menu_full' : 'menu_empty', 2));
-			var line:FlxText = text(x + 30, 640, 520, card != null ? 'Press the switch' : PreSongSubState.describe(star), has ? FlxColor.WHITE : 0xFFCDCDD6, 16);
-			x += 30 + line.textField.textWidth + 34;
+			icons.push(put(UndertaleUI.star(x, 640, has ? 'menu_full' : 'menu_empty', 2)));
+			lines.push(text(x + 30, 640, 520, card != null ? 'Press the switch' : PreSongSubState.describe(star), has ? FlxColor.WHITE : 0xFFCDCDD6, 16));
+			room -= 30 + lines[lines.length - 1].textField.textWidth;
+		}
+		var gap:Float = lines.length > 1 ? Math.max(8, Math.min(34, room / (lines.length - 1))) : 0;
+		for (i => line in lines)
+		{
+			icons[i].x = x;
+			line.x = x + 30;
+			x += 30 + line.textField.textWidth + gap;
 		}
 
 		var prize:String = null;

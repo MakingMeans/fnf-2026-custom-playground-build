@@ -14,6 +14,9 @@ import states.stages.PreyStage;
  * fuego, hace dano (PreyStage.hurtSonic). Con botplay salta solo en el momento justo (los botJump del mod), y
  * ademas, si algo le va a dar sin estar saltando, salta (red de seguridad para las pruebas automaticas).
  * Las posiciones salen del suelo que habra debajo (PreyStage.floorSpot, con los perfiles de PreyFloors).
+ * Cartas y objetos (23/12/2026): la carta o el bloque cafe saltan solos cuando algo va a dar a Sonic (la misma red de seguridad que el
+ * bot), y con las Cat Ears el aviso «!» sale medio segundo antes: pinchos, pajaro y embestida llegan ese medio segundo mas tarde y el de
+ * la caja de la abeja suena antes de soltarla.
  */
 @:access(states.PlayState)
 class PreyHazards
@@ -39,6 +42,11 @@ class PreyHazards
 	var botJumps:Array<Float> = [];
 	var lane:Array<FlxSprite> = [];
 	var breakSound:Float = 0;
+	#if debug
+	static var noDodge:Bool = Sys.args().contains('-nododge');
+	#else
+	static inline final noDodge:Bool = false;
+	#end
 
 	public function new(stage:PreyStage, play:PlayState)
 	{
@@ -126,12 +134,13 @@ class PreyHazards
 
 	function botJump(delay:Float)
 	{
-		if (play.cpuControlled) botJumps.push(delay);
+		if (play.cpuControlled && !noDodge) botJumps.push(delay);
 	}
 
 	function hazardWindow(beats:Int):Bool
 	{
 		var beat:Int = stage.curBeat;
+		beats += Math.ceil(play.warnAhead() / this.beat()); // Cat Ears: el peligro llega ese rato mas tarde
 		return (beat >= 96 && beat + beats < 379) || (beat >= 448 && beat + beats < 823);
 	}
 
@@ -205,7 +214,7 @@ class PreyHazards
 		var speed:Float = stage.floorSpeed();
 		if (speed < 500) return false;
 		var count:Int = FlxG.random.int(3, 9);
-		var spot = findFloor(stage.sonicCenterX() + speed * beat() * 3, count * 48, true);
+		var spot = findFloor(stage.sonicCenterX() + speed * (beat() * 3 + play.warnAhead()), count * 48, true);
 		if (spot == null) return false;
 
 		var group:SpikeGroup = {spikes: [], detect: true};
@@ -231,7 +240,7 @@ class PreyHazards
 		badniks.push(new Badnik(Rush, spr));
 		showWarning();
 		sound('warning', 0.7);
-		botJump(beat() * 2);
+		botJump(beat() * 2 + play.warnAhead());
 	}
 
 	function spawnBee():Bool
@@ -292,9 +301,10 @@ class PreyHazards
 		front(finish(spr));
 		var b:Badnik = new Badnik(Bird, spr);
 		b.y0 = y0;
+		b.t = -play.warnAhead(); // Cat Ears: espera arriba, a la derecha, ese medio segundo
 		badniks.push(b);
 		showWarning();
-		botJump(beat() * 3 - 0.18);
+		botJump(beat() * 3 - 0.18 + play.warnAhead());
 	}
 
 	/** El "!" sobre el suelo: suena, cambia de dibujo al pulso y se va al siguiente. */
@@ -402,7 +412,9 @@ class PreyHazards
 		}
 
 		// red de seguridad antes de mirar los choques (p. ej. al aterrizar justo encima de unos pinchos)
-		if (play.cpuControlled && !stage.isJumping && dangerAhead()) stage.autoJump();
+		// (sin el bot, lo mismo hacen la carta y el bloque cafe)
+		if (!stage.isJumping && dangerAhead()
+			&& (play.cpuControlled && !noDodge || !stage.invulnerable && play.autoDodge())) stage.autoJump();
 
 		updateWarnings(elapsed);
 		updateSpikes(elapsed);
@@ -526,7 +538,7 @@ class PreyHazards
 		{
 			b.lane = Math.min(1, b.lane + elapsed / 0.15);
 			updateRushLane(b);
-			if (b.t >= beatTime * 2)
+			if (b.t >= beatTime * 2 + play.warnAhead())
 			{
 				b.launched = true;
 				spr.velocity.x = -(spr.x + 129 - stage.sonicCenterX()) / beatTime;
@@ -580,6 +592,11 @@ class PreyHazards
 			box.setPosition(x - 57 * PIXEL, y + (BOX_AT_Y[f] - 46) * PIXEL);
 			if (box.animation.curAnim != null && f < box.animation.curAnim.numFrames) box.animation.curAnim.curFrame = f;
 
+			if (!b.warned && b.t >= b.drop - play.warnAhead())
+			{
+				b.warned = true;
+				showWarning();
+			}
 			if (b.t >= b.drop)
 			{
 				b.state = Fall;
@@ -590,7 +607,6 @@ class PreyHazards
 				var fall:Float = Math.max(1, b.surf - (box.y + 77 * PIXEL));
 				box.acceleration.y = 2 * fall / (beatTime * beatTime);
 				sound('dropbox', 0.8);
-				showWarning();
 			}
 		}
 		else if (!b.beeGone)
@@ -649,7 +665,7 @@ class PreyHazards
 		var beatTime:Float = beat();
 		var spr:FlxSprite = b.spr;
 		b.t += elapsed;
-		var s:Float = b.t / (beatTime * 3);
+		var s:Float = Math.max(0, b.t) / (beatTime * 3);
 		var f:Int = spr.animation.curAnim != null ? spr.animation.curAnim.curFrame % 5 : 0;
 		var tx:Float = stage.sonicCenterX() - 47 * PIXEL;
 		if (s <= 1)
@@ -825,6 +841,7 @@ class Badnik
 	public var box:FlxSprite;
 	public var state:BeeState = Carry;
 	public var beeGone:Bool = false;
+	public var warned:Bool = false;
 	public var surf:Float = 0;
 	public var hoverX:Float = 0;
 	public var hoverY:Float = 0;

@@ -104,3 +104,8 @@ cp-vecindad
 cp-trialgrounds
 cp-bedroom
 cp-sakura
+tooslow
+hellbent
+mewCutie
+mewSchool
+mewNight

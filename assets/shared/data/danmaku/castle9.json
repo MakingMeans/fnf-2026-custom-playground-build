@@ -1,15 +1,15 @@
 {
 	"castle": "Castle 9",
 	"place": "Frozen Cascade",
-	"subtitle": "The Strongest Waterfall",
-	"intro": "The waterfall stopped. Someone froze it.",
-	"name": "Cirno",
-	"boss": "cirno",
-	"color": "#80E0FF",
+	"subtitle": "Tomorrow's Front Page",
+	"intro": "The waterfall froze. The press is here.",
+	"name": "Aya Shameimaru",
+	"boss": "aya",
+	"color": "#FF9A4C",
 	"music": "danmaku/castle9_stage",
 	"musicBoss": "danmaku/castle9_boss",
 	"musicTitle": "Fall of Fall ~ Autumnal Waterfall (Touhou 10: Mountain of Faith)",
-	"bossTitle": "Tomboyish Girl in Love (Touhou 6: The Embodiment of Scarlet Devil)",
+	"bossTitle": "Youkai Mountain ~ Mysterious Mountain (Touhou 10: Mountain of Faith)",
 	"power": 3,
 	"bossAt": 56,
 	"waves": [
@@ -30,28 +30,33 @@
 		{"at": 49, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
 		{"at": 49, "enemy": "fairy_red", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]}
 	],
+	"midboss": {"at": 24.3, "boss": "cirno", "name": "Cirno", "color": "#80E0FF", "phases": [
+		{"bar": 0, "hp": 400, "time": 30, "drift": 40, "every": 7, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["CIRNO_ICE_HELIX_L", "CIRNO_ICE_HELIX_CW_L"]}
+	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "confident", "text": "Ha! You came all\nthe way here to lose\nto me again?"},
-			{"who": "player", "face": "neutral", "text": "I've never lost to\nyou."},
-			{"who": "boss", "face": "smile", "text": "That's because I let\nyou win! Strategy!"},
-			{"who": "player", "face": "smug", "text": "What's 4 times 3?"},
-			{"who": "boss", "face": "neutral", "text": "..."},
-			{"who": "boss", "face": "angry", "text": "STRATEGY!"}
+			{"who": "boss", "face": "happy", "text": "Miss Reimu! A quote on the frozen waterfall, please!"},
+			{"who": "player", "face": "neutral", "text": "It was the ice fairy. I just met her."},
+			{"who": "boss", "face": "confident", "text": "\"Shrine Maiden Blames Child.\" Wonderful. Go on."},
+			{"who": "player", "face": "angry", "text": "Don't you dare print that."},
+			{"who": "boss", "face": "happy", "text": "\"Shrine Maiden Threatens Press.\" Even better!"},
+			{"who": "player", "face": "determined", "text": "Give me the camera, tengu."},
+			{"who": "boss", "face": "confident", "text": "You would have to catch me first. No one ever has."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "confident", "text": "I froze the whole\nwaterfall! Am I\namazing or what?"},
-			{"who": "player", "face": "playful", "text": "The fish look kinda\nsad, ze."},
-			{"who": "boss", "face": "smile", "text": "They're not sad,\nthey're FROZEN!"},
-			{"who": "player", "face": "tuff", "text": "That's worse!"},
-			{"who": "boss", "face": "confident", "text": "Not for me!"}
+			{"who": "boss", "face": "neutral", "text": "Ordinary magician spotted at an extraordinary waterfall."},
+			{"who": "player", "face": "happy", "text": "Get my good side, ze!"},
+			{"who": "boss", "face": "happy", "text": "Of course. Which one is it?"},
+			{"who": "player", "face": "confused", "text": "...The front?"},
+			{"who": "boss", "face": "confident", "text": "Now, the race. You claim to be the fastest in Gensokyo."},
+			{"who": "player", "face": "confident", "text": "'Cause I am!"},
+			{"who": "boss", "face": "determined", "text": "I need a photo of your face when you lose."}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 420, "time": 30, "drift": 40, "every": 7, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["CIRNO_ICE_HELIX_L", "CIRNO_ICE_HELIX_CW_L"]},
-		{"bar": 1, "hp": 440, "time": 34, "drift": 40, "every": 2.2, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["CIRNO_GRAVITY_ICECUBES_H", "CIRNO_BLUE_CIRCLE_H", "CIRNO_SPECIAL_SPREAD_H", "CIRNO_SIMPLE_CIRCLE_H"]},
-		{"bar": 1, "name": "Freeze Sign \"Perfect Freeze\"", "hp": 460, "time": 42, "drops": {"point": 3, "bomb": 1}, "patterns": ["CIRNO_SNOWFLAKE", "CIRNO_PERFECT_FREEZE_BLUE", "CIRNO_PERFECT_FREEZE_GREEN", "CIRNO_PERFECT_FREEZE_RED", "CIRNO_PERFECT_FREEZE_PURPLE", "CIRNO_PERFECT_FREEZE_YELLOW"]},
-		{"bar": 2, "hp": 440, "time": 34, "drift": 50, "every": 6, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["CIRNO_ARROWHEAD_CIRCLE_BLUE_HL", "CIRNO_ARROWHEAD_CIRCLE_CYAN_HL", "CIRNO_ORB_EXPLOSION_BLUE_H", "CIRNO_P5_SNOWFLAKE_RAIN_H"]},
-		{"bar": 2, "name": "Cold Sign \"Frozen Eternity\"", "hp": 560, "time": 50, "drops": {"point": 4}, "patterns": ["CIRNO_LASER_CIRCLE_H", "CIRNO_RAIN_ORB", "CIRNO_RICE_RAIN_H"]}
+		{"bar": 0, "hp": 440, "time": 34, "move": "stops", "stops": [[128, 60], [44, 48], [212, 84], [92, 40], [170, 92], [60, 80]], "every": 1.3, "moveTime": 0.4, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["DM_AYA_FAN", "DM_AYA_LEAVES"]},
+		{"bar": 0, "name": "Wind Sign \"Front Page Typhoon\"", "hp": 460, "time": 42, "at": [128, 70], "drops": {"point": 3, "bomb": 1}, "patterns": ["DM_AYA_TYPHOON_CW", "DM_AYA_TYPHOON_CCW", "DM_AYA_SCOOP"]},
+		{"bar": 1, "hp": 440, "time": 34, "move": "stops", "stops": [[128, 50], [52, 56], [128, 50], [204, 56]], "every": 3.4, "moveTime": 0.5, "cycle": [["DM_AYA_GUST_R", "DM_AYA_LEAVES"], ["DM_AYA_GUST_L", "DM_AYA_LEAVES"]], "cycleTime": 3.4, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["DM_AYA_GUST_R", "DM_AYA_LEAVES", "DM_AYA_GUST_L"]},
+		{"bar": 1, "name": "Tengu Sign \"Hold Still for the Photo\"", "hp": 560, "time": 50, "move": "stops", "stops": [[128, 56], [70, 56], [128, 56], [186, 56]], "every": 6.8, "moveTime": 0.4, "drops": {"point": 4}, "patterns": ["DM_AYA_SHUTTER", "DM_AYA_CAPTION"]}
 	]
 }

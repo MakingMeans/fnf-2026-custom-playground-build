@@ -1,15 +1,15 @@
 {
 	"castle": "Castle 6",
 	"place": "Night Sparrow's Woods",
-	"subtitle": "A Song in the Dark",
-	"intro": "Someone is singing between the trees",
-	"name": "Mystia Lorelei",
-	"boss": "mystia",
-	"color": "#FF70B0",
+	"subtitle": "Two Swords in the Dark",
+	"intro": "The song stops where the sword begins",
+	"name": "Youmu Konpaku",
+	"boss": "youmu",
+	"color": "#7CE0B0",
 	"music": "danmaku/castle6_stage",
 	"musicBoss": "danmaku/castle6_boss",
 	"musicTitle": "Song of the Night Sparrow ~ Night Bird (Touhou 8: Imperishable Night)",
-	"bossTitle": "Deaf to All but the Song (Touhou 8: Imperishable Night)",
+	"bossTitle": "Hiroari Shoots a Strange Bird ~ Till When? (Touhou 7: Perfect Cherry Blossom)",
 	"power": 2,
 	"bossAt": 56,
 	"waves": [
@@ -30,27 +30,32 @@
 		{"at": 49, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["S3_FAIRY_AIMED_GREEN_N"]},
 		{"at": 49, "enemy": "fairy_green", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["S3_FAIRY_AIMED_GREEN_N"]}
 	],
+	"midboss": {"at": 30, "boss": "mystia", "name": "Mystia Lorelei", "color": "#FF70B0", "phases": [
+		{"bar": 0, "hp": 360, "time": 30, "move": "sides", "drift": 85, "every": 3.5, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_RAIN_BALL_GREEN_L", "S3_MYSTIA_BOSS_RAIN_ORB_PURPLE_L", "S3_MYSTIA_BOSS_FEATHER_CIRCLE_L"]}
+	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "happy", "text": "Chin chin~!\nWelcome to my stand!"},
-			{"who": "player", "face": "neutral", "text": "Is that... grilled\nlamprey?"},
-			{"who": "boss", "text": "Fresh from the lake!\nOne order?"},
-			{"who": "player", "face": "smile", "text": "...I have no money."},
-			{"who": "boss", "face": "happy", "text": "Then you can pay\nwith your eyesight~!"},
-			{"who": "player", "face": "angry", "text": "That's not how\nmoney works!"}
+			{"who": "boss", "face": "determined", "text": "Halt. The songbird is off-limits after dark."},
+			{"who": "player", "face": "neutral", "text": "She attacked me first. With a lullaby."},
+			{"who": "boss", "face": "neutral", "text": "She was rehearsing. My mistress ordered dinner and a show."},
+			{"who": "player", "face": "confident", "text": "So you guard a snack stand now?"},
+			{"who": "boss", "face": "angry", "text": "I guard whatever Lady Yuyuko is hungry for!"},
+			{"who": "player", "face": "confused", "text": "That sounds like a full-time job."},
+			{"who": "boss", "face": "worried", "text": "...You have no idea. En garde!"}
 		],
 		"marisa": [
-			{"who": "boss", "face": "happy", "text": "Chin chin~!\nA customer!"},
-			{"who": "player", "face": "playful", "text": "Put it on my tab,\nze."},
-			{"who": "boss", "text": "You don't HAVE a\ntab!"},
-			{"who": "player", "face": "happy", "text": "Then open one!"},
-			{"who": "boss", "face": "happy", "text": "I'll open a\nconcert instead!"}
+			{"who": "boss", "face": "determined", "text": "Another trespasser. State your business."},
+			{"who": "player", "face": "happy", "text": "Mushrooms! Best ones grow in the dark, ze."},
+			{"who": "boss", "face": "surprised", "text": "In the d-dark? Alone? With all these ghosts around?"},
+			{"who": "player", "face": "confused", "text": "Aren't ya half ghost yerself?"},
+			{"who": "boss", "face": "worried", "text": "That half never listens to me either!"},
+			{"who": "player", "face": "confident", "text": "Then both of ya step aside."},
+			{"who": "boss", "face": "determined", "text": "There is little these two swords cannot step on!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 380, "time": 32, "move": "sides", "drift": 85, "every": 3.5, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_RAIN_BALL_GREEN_L", "S3_MYSTIA_BOSS_RAIN_ORB_PURPLE_L", "S3_MYSTIA_BOSS_FEATHER_CIRCLE_L"]},
-		{"bar": 0, "name": "Vocal Sign \"Hooting in the Night\"", "hp": 460, "time": 40, "drift": 60, "every": 3, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["S3_MYSTIA_BOSS_SPIRAL_MED_CW_H", "S3_MYSTIA_BOSS_SPIRAL_SMALL_CW_H", "S3_MYSTIA_BOSS_SPIRAL_MED_CCW_H", "S3_MYSTIA_BOSS_SPIRAL_SMALL_CCW_H"]},
-		{"bar": 1, "hp": 380, "time": 34, "cycle": [["S3_MYSTIA_BOSS_P3_FEATHER_E"], ["S3_MYSTIA_BOSS_P3_ORB_VOLLEY_E"]], "cycleTime": [2.6, 3.0], "move": "stops", "stops": [[38, 60], [218, 60]], "every": 0.65, "moveTime": 0.45, "drops": {"point": 4, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_P3_FEATHER_E", "S3_MYSTIA_BOSS_P3_ORB_VOLLEY_E"]},
-		{"bar": 1, "name": "Song Sign \"Nocturne of Falling Feathers\"", "hp": 520, "time": 45, "move": "sides", "drift": 85, "every": 3.2, "drops": {"point": 5, "bomb": 1}, "cycle": [["DM_MYSTIA_NOCTURNE_FEATHERS", "DM_MYSTIA_NOCTURNE_NOTES"], ["DM_MYSTIA_NOCTURNE_FEATHERS_REV", "DM_MYSTIA_NOCTURNE_ORBS"]], "cycleTime": 4.5, "patterns": ["DM_MYSTIA_NOCTURNE_FEATHERS", "DM_MYSTIA_NOCTURNE_FEATHERS_REV", "DM_MYSTIA_NOCTURNE_NOTES", "DM_MYSTIA_NOCTURNE_ORBS"]}
+		{"bar": 0, "hp": 380, "time": 34, "move": "stops", "stops": [[38, 60], [218, 60]], "every": 0.65, "moveTime": 0.45, "cycle": [["YM_S3_MYSTIA_BOSS_P3_FEATHER_E"], ["YM_S3_MYSTIA_BOSS_P3_ORB_VOLLEY_E"]], "cycleTime": [2.6, 3.0], "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["YM_S3_MYSTIA_BOSS_P3_FEATHER_E", "YM_S3_MYSTIA_BOSS_P3_ORB_VOLLEY_E"]},
+		{"bar": 0, "name": "Sword Sign \"Slash of the Empty Scabbard\"", "hp": 460, "time": 42, "move": "sides", "drift": 70, "every": 3.6, "cycle": [["DM_YOUMU_SLASH_AIM", "DM_YOUMU_PETALS", "DM_YOUMU_GHOSTS"], ["DM_YOUMU_SLASH_AIM", "DM_YOUMU_PETALS_REV", "DM_YOUMU_GHOSTS"]], "cycleTime": 5.5, "drops": {"point": 4, "bomb": 1}, "patterns": ["DM_YOUMU_SLASH_AIM", "DM_YOUMU_PETALS", "DM_YOUMU_GHOSTS", "DM_YOUMU_PETALS_REV"]},
+		{"bar": 1, "name": "Half-Ghost Sign \"Two Hearts, One Cut\"", "hp": 520, "time": 46, "move": "stops", "stops": [[128, 55], [70, 60], [128, 55], [186, 60]], "every": 3.9, "moveTime": 0.8, "partners": [{"boss": "ghosthalf", "frames": "youmu_fantasma_", "x": 46, "y": 0, "spin": 1.1, "patterns": ["DM_YOUMU_HALF_RING"]}], "cycle": [["DM_YOUMU_CROSS_L", "DM_YOUMU_PETALS"], ["DM_YOUMU_CROSS_R", "DM_YOUMU_PETALS_REV"], ["DM_YOUMU_SLASH_AIM", "DM_YOUMU_CROSS_L", "DM_YOUMU_CROSS_R"]], "cycleTime": [3.9, 3.9, 3.9], "drops": {"point": 5, "bomb": 1}, "patterns": ["DM_YOUMU_CROSS_L", "DM_YOUMU_PETALS", "DM_YOUMU_CROSS_R", "DM_YOUMU_PETALS_REV", "DM_YOUMU_SLASH_AIM"]}
 	]
 }

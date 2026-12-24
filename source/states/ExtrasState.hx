@@ -1,20 +1,19 @@
 package states;
 
 import backend.DanmakuData;
-import backend.DanmakuKeys;
-import flixel.addons.display.FlxBackdrop;
+import flixel.FlxCamera;
 import flixel.addons.transition.FlxTransitionableState;
-import flixel.text.FlxText.FlxTextAlign;
-import flixel.text.FlxText.FlxTextBorderStyle;
-import flixel.util.FlxAxes;
+import flixel.group.FlxSpriteGroup;
+import objects.danmaku.DmMenu;
 
 /**
- * Menu de Extras (boton EXTRAS del menu principal): los niveles danmaku de los castillos (DanmakuData.LIST), para jugarlos cuando se
- * quiera. Un nivel sale en la lista en cuanto se ha entrado en su castillo; los demas, como "???". Al elegirlo se pasa por la pantalla
- * de Reimu y Marisa (DanmakuSelectState). Mismo marco que el minijuego: a la izquierda el jefe sobre su fondo, a la derecha la lista.
- * A esa pantalla se pasa, y se vuelve, sin fundido (19/12, peticion del usuario): la lista y el jefe se van por los lados, se cambia de
- * pantalla con solo el fondo y el marco a la vista (iguales en las dos) y alli se abre el marco y entran las fichas.
- * Los sonidos son los del menu principal (Touhou 11).
+ * Menu de Extras (boton EXTRAS del menu principal): los niveles danmaku de los castillos (DanmakuData.LIST), para jugarlos cuando se quiera. Un nivel
+ * sale en cuanto se ha entrado en su castillo; los demas, como «? ? ?». Al elegirlo se pasa por la pantalla de Reimu y Marisa (DanmakuSelectState).
+ *
+ * Desde el 23/12/2026 es el «Stage Select» de Touhou 11 (maqueta 01A, elegida por el usuario): la tela de sus menus del color del castillo, una tarjeta
+ * blanca con flores por nivel (la elegida en color y mas grande, las demas en gris), una estrella por carta de hechizo (llena si se ha capturado), el
+ * cartel «Clear'd!» y, a la derecha, la jefa con su apodo y los records. Caben cinco; con mas, la lista se desplaza.
+ * A la pantalla de elegir jugable se pasa, y se vuelve, sin fundido: la lista se va por la izquierda y la jefa por la derecha, sobre la misma tela.
  */
 class ExtrasState extends MusicBeatState
 {
@@ -22,49 +21,43 @@ class ExtrasState extends MusicBeatState
 	public static var showAll:Bool = false;
 	/** Solo pruebas (`-extras-records` con -mute): records inventados para la captura. */
 	public static var demoRecords:Bool = false;
-	/** Solo pruebas (`-extras-14`): la lista de los catorce castillos (los 4 a 14 aun no estan en `DanmakuData.LIST`), para probar el desplazamiento. Los no vistos salen como «???». */
-	public static var testAllCastles:Bool = false;
+	/** Solo pruebas (`-extras-at <n>`): empieza en ese nivel. */
+	public static var debugAt:Int = -1;
 
-	/** Filas que caben a la vez en la lista: con mas niveles, se desplaza (22/12/2026, bloque 3). */
-	public static inline final VISIBLE:Int = 8;
-	static inline final ROW_STEP:Int = 60;
-	static inline final LIST_Y:Int = 134;
-
-	/** Los niveles de la lista: los de Extras (`DanmakuData.LIST`) o, con `-extras-14`, los catorce castillos. */
-	public static function levelList():Array<String>
-	{
-		#if debug
-		if (testAllCastles) return [for (i in 1...15) 'castle$i'];
-		#end
-		return DanmakuData.LIST;
-	}
-
-	/** Volviendo de elegir personaje: por donde iba el fondo. La lista entra deslizandose. */
-	public static var slideFrom:Null<Float> = null;
-	public static inline final SLIDE:Float = 0.35;
+	/** Tarjetas que caben a la vez. */
+	public static inline final VISIBLE:Int = 5;
+	static inline final SLIDE:Float = 0.35;
 	public static inline final SFX_MOVE:String = 'touhou/menu_select';
 	public static inline final SFX_OK:String = 'touhou/menu_ok';
 	public static inline final SFX_BACK:String = 'touhou/menu_cancel';
 	public static inline final SFX_LOCKED:String = 'touhou/menu_invalid';
 
+	/** Volviendo de elegir personaje: la lista entra deslizandose, sin fundido. */
+	public static var fromSelect:Bool = false;
+
+	/** El retrato de la jefa: su alto, su centro y donde empieza. */
+	static inline final BOSS_H:Float = 640;
+	static inline final BOSS_X:Float = 980;
+	static inline final BOSS_Y:Float = 90;
+
 	var selected:Int = 0;
-	/** La primera fila que se ve (de `levelList()`): la lista se desplaza de fila en fila. */
+	/** La primera tarjeta que se ve: la lista se desplaza de una en una. */
 	var top:Int = 0;
-	var rows:Array<FlxText> = [];
-	/** La banda azul de lo elegido (22/12/2026, con el aire de los menus de Touhou 11: lo elegido en una banda, lo demas apagado). */
-	var band:FlxSprite;
-	var subRows:Array<FlxText> = [];
-	var fieldBg:FlxBackdrop;
-	var preview:FlxSprite;
-	var nameText:FlxText;
-	var infoText:FlxText;
-	var musicText:FlxText;
-	/** Records del nivel elegido: cartas capturadas, intentos y mejor tiempo (22/12/2026). */
-	var recordText:FlxText;
-	var frame:FlxSprite;
-	var lastField:String = null;
 	var leaving:Bool = false;
-	/** «3 / 14» y las flechas de «hay mas» arriba y abajo (solo si no cabe todo). */
+
+	var cloth:DmCloth;
+	var camList:FlxCamera;
+	var camSide:FlxCamera;
+	var cards:Array<StageCard> = [];
+	var boss:DmFigure;
+	var bossIn:Float = 1;
+	var info:FlxSpriteGroup;
+	var nameplate:FlxSprite;
+	var hiText:FlxText;
+	var bestText:FlxText;
+	var cardsText:FlxText;
+	var triesText:FlxText;
+	var musicText:FlxText;
 	var counter:FlxText;
 	var moreUp:FlxSprite;
 	var moreDown:FlxSprite;
@@ -72,207 +65,157 @@ class ExtrasState extends MusicBeatState
 	public function new(?select:String)
 	{
 		super();
-		var i:Int = select == null ? -1 : levelList().indexOf(select);
+		var i:Int = select == null ? -1 : DanmakuData.LIST.indexOf(select);
 		if (i > -1) selected = i;
-		top = Std.int(Math.max(0, Math.min(selected - VISIBLE + 1, levelList().length - VISIBLE)));
-		if (selected < VISIBLE) top = 0;
+		#if debug
+		if (debugAt > -1) selected = Std.int(Math.min(debugAt, DanmakuData.LIST.length - 1));
+		#end
 	}
 
 	override function create()
 	{
-		var from:Null<Float> = slideFrom;
-		slideFrom = null;
-		if (from != null) FlxTransitionableState.skipNextTransOut = true;
+		var slideIn:Bool = fromSelect;
+		fromSelect = false;
+		if (slideIn) FlxTransitionableState.skipNextTransOut = true;
 		persistentUpdate = true;
 		MainMenuState.ensureMenuMusic(true);
 		if (demoRecords) DanmakuData.seedDemoRecords();
+		if (Main.fpsVar != null) Main.fpsVar.visible = false; // taparia el titulo (vuelve en destroy)
+		super.create(); // antes que las camaras: las reinicia
 
-		// el fondo del nivel elegido se repite en vertical; el marco va encima y solo deja verlo por el hueco del campo
-		fieldBg = new FlxBackdrop(null, FlxAxes.Y);
-		fieldBg.antialiasing = false;
-		fieldBg.velocity.y = 40; // a x2: 20 px/s del campo, como en el minijuego
-		add(fieldBg);
-		frame = new FlxSprite();
-		frame.antialiasing = false;
-		add(frame);
+		cloth = new DmCloth();
+		add(cloth);
+		camSide = layer();
+		camList = layer();
 
-		preview = new FlxSprite();
-		preview.frames = Paths.getSparrowAtlas('danmaku/sprites');
-		preview.antialiasing = false;
-		add(preview);
-		// letras de Touhou Tales of Danmaku, como el minijuego (DanmakuState)
-		nameText = text(16, 466, 640, '', 48, 0xFFFFD700, FlxTextAlign.CENTER);
-		infoText = text(56, 526, 560, '', 32, FlxColor.WHITE, FlxTextAlign.CENTER);
-		musicText = text(56, 574, 560, '', 16, 0xFFB4B4D2, FlxTextAlign.CENTER);
-		musicText.borderSize = 1;
-		recordText = text(56, 618, 560, '', 16, 0xFFB4DCFF, FlxTextAlign.CENTER);
-		recordText.borderSize = 1;
+		boss = new DmFigure();
+		boss.setPosition(BOSS_X, BOSS_Y);
+		onCamera(boss, camSide);
+		info = new FlxSpriteGroup();
+		info.add(DmMenu.image('shade_info', 654, 426, 2));
+		nameplate = new FlxSprite(704, 468);
+		nameplate.antialiasing = true;
+		info.add(nameplate);
+		for (r in ([['HiScore', 720, 598], ['Best Time', 720, 630], ['Spell Cards', 1016, 598], ['Tries', 1016, 630]] : Array<Array<Dynamic>>))
+			info.add(DmMenu.text(r[1], r[2], r[0], 26, DmMenu.LABEL));
+		hiText = value(844, 598);
+		bestText = value(844, 630);
+		cardsText = value(1146, 598);
+		triesText = value(1146, 630);
+		musicText = DmMenu.text(720, 660, ' ', 21);
+		info.add(musicText);
+		onCamera(info, camSide);
+		onCamera(new DmLegend(716, 706, 548, false, [['ud', 'Stage'], ['ok', 'Choose'], ['no', 'Back']]), camSide);
 
-		var title:FlxText = text(669, 26, 600, 'EXTRAS', 48, 0xFF58A8FF, FlxTextAlign.CENTER);
-		title.setBorderStyle(FlxTextBorderStyle.OUTLINE, FlxColor.WHITE, 2);
-		text(669, 82, 600, 'Castle danmaku', 32, 0xFFB4B4D2, FlxTextAlign.CENTER);
-		var count:Int = levelList().length;
-		// el contador de la lista («3 / 14»), a la derecha del subtitulo, solo si la lista se desplaza
-		counter = text(1052, 92, 200, '', 16, 0xFFB4B4D2, FlxTextAlign.RIGHT, 'PressStart2P-Regular.ttf');
-		counter.visible = count > VISIBLE;
-		// la banda de lo elegido: 64 de alto (antes 62) para que el contorno del texto de la 2.a linea no toque su borde inferior
-		band = new FlxSprite(680, LIST_Y - 6).makeGraphic(576, 64, 0xFF9CC4FF);
-		band.pixels.fillRect(new openfl.geom.Rectangle(2, 2, 572, 60), 0xE0102C70);
-		band.dirty = true;
-		add(band);
-		for (i in 0...Std.int(Math.min(count, VISIBLE)))
+		for (i => id in DanmakuData.LIST)
 		{
-			rows.push(text(694, LIST_Y + i * ROW_STEP, 560, '', 32, FlxColor.WHITE));
-			subRows.push(text(730, LIST_Y + 34 + i * ROW_STEP, 520, '', 16, 0xFF8C8CAA, null, 'PressStart2P-Regular.ttf'));
+			var data:Dynamic = DanmakuData.load(id);
+			var card:StageCard = new StageCard(id, i, data != null && (showAll || DanmakuData.isSeen(id)));
+			cards.push(card);
+			onCamera(card, camList);
 		}
-		// las flechas de «hay mas»: a la derecha, sin pisar el titulo ni la leyenda
-		moreUp = arrow(1238, 112, false);
-		moreDown = arrow(1238, 622, true);
-		// la leyenda de abajo, como en elegir jugable (tecla dorada y verbo blanco): las teclas o botones que de verdad aceptan y vuelven (`DanmakuKeys`), sobre una franja oscura
-		var strip:FlxSprite = new FlxSprite(680, 644).makeGraphic(576, 52, 0xFF060A10);
-		strip.alpha = 0.8;
-		add(strip);
-		for (i in 0...2)
-		{
-			legendKeys.push(text(694 + i * 300, 662, 0, '', 16, 0xFFFFD700, null, 'PressStart2P-Regular.ttf'));
-			legendKeys[i].borderSize = 2;
-			legendVerbs.push(text(694 + i * 300, 652, 0, i == 0 ? 'Play' : 'Back', 32, FlxColor.WHITE));
-		}
-		refreshKeys();
+		onCamera(DmMenu.image('title_stage', 0, 0), camList);
+		counter = DmMenu.text(600, 112, ' ', 26, DmMenu.LABEL, RIGHT);
+		onCamera(counter, camList);
+		moreUp = arrow(654, 146, false);
+		moreDown = arrow(654, 688, true);
 
-		refresh();
-		super.create();
-		if (from == null) return;
-		fieldBg.y = from;
+		refresh(true);
+		if (!slideIn) return;
 		leaving = true;
-		slide(false, function() leaving = false);
+		slide(1);
+		FlxTween.num(1, 0, SLIDE, {ease: FlxEase.quadOut, onComplete: function(_:FlxTween) leaving = false}, slide);
 	}
 
-	var legendKeys:Array<FlxText> = [];
-	var legendVerbs:Array<FlxText> = [];
-	var legendPad:Bool = false;
-
-	/** Las dos leyendas de abajo (aceptar y volver) con el dispositivo que se use ahora. */
-	function refreshKeys()
+	function layer():FlxCamera
 	{
-		legendPad = DanmakuKeys.pad();
-		legendKeys[0].text = DanmakuKeys.accept();
-		legendKeys[1].text = DanmakuKeys.back();
-		for (i in 0...2) legendVerbs[i].x = legendKeys[i].x + legendKeys[i].width + 10;
+		var cam:FlxCamera = new FlxCamera();
+		cam.bgColor = FlxColor.TRANSPARENT;
+		FlxG.cameras.add(cam, false);
+		return cam;
 	}
 
-	/** El triangulo de «hay mas» (14x8, blanco): hacia abajo o, si no, hacia arriba. */
-	function arrow(x:Float, y:Float, down:Bool):FlxSprite
+	function onCamera(spr:FlxSprite, cam:FlxCamera)
 	{
-		var a:FlxSprite = new FlxSprite(x, y).makeGraphic(14, 8, FlxColor.TRANSPARENT, true);
-		for (row in 0...4)
-			a.pixels.fillRect(new openfl.geom.Rectangle(down ? row * 2 : (3 - row) * 2, row * 2, down ? 14 - row * 4 : row * 4 + 2, 2), FlxColor.WHITE);
-		a.antialiasing = false;
-		add(a);
-		return a;
+		spr.cameras = [cam];
+		add(spr);
 	}
 
-	/** La lista sale por la derecha, los rotulos del nivel por abajo y el jefe por arriba (o entran, si `out` es false). */
-	function slide(out:Bool, done:Void->Void)
+	function value(x:Float, y:Float):FlxText
 	{
-		for (obj in members)
-		{
-			var spr:FlxSprite = Std.downcast(obj, FlxSprite);
-			if (spr == null || spr == frame || spr == fieldBg) continue;
-			var way:Dynamic = spr == preview ? {y: spr.y - 520} : (spr.x > 656 ? {x: spr.x + 640} : {y: spr.y + 270});
-			if (out) FlxTween.tween(spr, way, SLIDE, {ease: FlxEase.quadIn});
-			else FlxTween.tween(spr, way, SLIDE, {ease: FlxEase.quadIn, type: BACKWARD});
-		}
-		new FlxTimer().start(SLIDE, function(_:FlxTimer) done());
-	}
-
-	function text(x:Float, y:Float, w:Float, str:String, size:Int, color:FlxColor, ?align:FlxTextAlign, ?font:String):FlxText
-	{
-		var t:FlxText = new FlxText(x, y, w, str, size);
-		t.setFormat(Paths.font(font == null ? 'sburbits.ttf' : font), size, color, align == null ? FlxTextAlign.LEFT : align,
-			FlxTextBorderStyle.OUTLINE, 0xFF000000);
-		t.borderSize = 2;
-		t.antialiasing = false;
-		add(t);
+		var t:FlxText = DmMenu.text(x, y, '0', 24, FlxColor.WHITE, LEFT, DmMenu.DIGITS);
+		info.add(t);
 		return t;
 	}
 
-	inline function available(id:String):Bool
+	/** El triangulo de «hay mas» (18x10): hacia abajo o hacia arriba. */
+	function arrow(x:Float, y:Float, down:Bool):FlxSprite
 	{
-		return showAll || DanmakuData.isSeen(id);
+		var a:FlxSprite = new FlxSprite(x, y).makeGraphic(18, 10, FlxColor.TRANSPARENT, true, 'dm_more_$down');
+		for (row in 0...5)
+			a.pixels.fillRect(new openfl.geom.Rectangle(down ? row * 2 : (4 - row) * 2, row * 2, down ? 18 - row * 4 : row * 4 + 2, 2), 0xFFFFE060);
+		a.antialiasing = false;
+		onCamera(a, camList);
+		return a;
 	}
 
-	function refresh()
+	/** 0: todo en su sitio; 1: la lista fuera por la izquierda y la jefa por la derecha. */
+	function slide(away:Float)
 	{
-		var ids:Array<String> = levelList();
-		// la ventana de 8 filas sigue a lo elegido (se desplaza de fila en fila)
+		camList.x = -700 * away;
+		camSide.x = 700 * away;
+	}
+
+	function refresh(now:Bool = false)
+	{
+		var ids:Array<String> = DanmakuData.LIST;
 		if (selected < top) top = selected;
 		else if (selected > top + VISIBLE - 1) top = selected - VISIBLE + 1;
-		for (slot in 0...rows.length)
-		{
-			var i:Int = top + slot;
-			var id:String = ids[i];
-			var data:Dynamic = DanmakuData.load(id);
-			var castle:String = DanmakuData.str(data, 'castle', 'Castle ' + (i + 1));
-			var open:Bool = available(id) && data != null;
-			if (open)
-			{
-				rows[slot].text = castle.toUpperCase() + '  ' + DanmakuData.str(data, 'place', id);
-				var hi:Float = DanmakuData.hiScore(id);
-				subRows[slot].text = (DanmakuData.isCleared(id) ? 'CLEARED' : 'NOT CLEARED') + (hi > 0 ? '   HI ' + DanmakuData.commas(hi) : '');
-			}
-			else
-			{
-				rows[slot].text = castle.toUpperCase() + '  ???';
-				subRows[slot].text = 'Reach this castle to unlock it';
-			}
-			// colores de la guia de estilo: elegida en blanco; abiertas B4B4D2; cerradas 7A7A98; subtitulos 8C8CAA (B4B4D2 sobre la banda)
-			var sel:Bool = i == selected;
-			rows[slot].color = sel ? FlxColor.WHITE : (open ? 0xFFB4B4D2 : 0xFF7A7A98);
-			rows[slot].setBorderStyle(sel ? FlxTextBorderStyle.OUTLINE : FlxTextBorderStyle.NONE, 0xFF000000, 2);
-			subRows[slot].color = sel ? 0xFFB4B4D2 : (open ? 0xFF8C8CAA : 0xFF7A7A98);
-		}
-		band.y = LIST_Y - 6 + (selected - top) * ROW_STEP;
+		for (card in cards) card.aim(top, selected, now);
+		counter.visible = ids.length > VISIBLE;
 		counter.text = (selected + 1) + ' / ' + ids.length;
+		DmMenu.put(counter, 600, 112, RIGHT);
 		moreUp.visible = top > 0;
 		moreDown.visible = top + VISIBLE < ids.length;
 
 		var id:String = ids[selected];
 		var data:Dynamic = DanmakuData.load(id);
-		var open:Bool = available(id) && data != null;
-		if (id != lastField)
-		{
-			lastField = id;
-			frame.loadGraphic(Paths.image('danmaku/frames/$id'));
-			frame.setGraphicSize(FlxG.width, FlxG.height);
-			frame.updateHitbox();
-			fieldBg.loadGraphic(Paths.image('danmaku/fields/$id'));
-			fieldBg.scale.set(2, 2);
-			fieldBg.updateHitbox();
-			fieldBg.x = 16;
-		}
-		preview.animation.destroyAnimations();
-		preview.animation.addByPrefix('idle', 'boss_' + DanmakuData.str(data, 'boss', id) + '_', 8, true);
-		preview.animation.play('idle');
-		preview.scale.set(7, 7); // los jefes de ToD miden 32x32
-		preview.updateHitbox();
-		preview.setPosition(336 - preview.width / 2, 260 - preview.height / 2);
-		preview.color = open ? FlxColor.WHITE : FlxColor.BLACK;
-		nameText.text = open ? DanmakuData.str(data, 'name', id) : '???';
-		infoText.text = open ? DanmakuData.str(data, 'place', '') : '';
-		recordText.text = open ? 'CAPTURED ' + DanmakuData.cardsCaptured(id) + ' / ' + DanmakuData.cardNames(id).length + '    TRIES ' + DanmakuData.tries(id) + '    BEST ' + (DanmakuData.bestTime(id) > 0 ? DanmakuData.clockText(DanmakuData.bestTime(id)) : '--:--') : '';
-		musicText.text = open ? 'Music: ' + DanmakuData.str(data, 'bossTitle', DanmakuData.str(data, 'musicTitle', '')) : '';
+		var open:Bool = cards[selected].open;
+		var color:FlxColor = FlxColor.fromString(DanmakuData.str(data, 'color', '#808080'));
+		cloth.tint(color, now);
+
+		var who:String = DanmakuData.str(data, 'boss', '');
+		boss.show(DanmakuData.portrait(who, DanmakuData.str(DmMenu.castle(id), 'face', 'neutral')), BOSS_H);
+		// a quien no se ha visto, solo la silueta
+		boss.pic.color = open ? FlxColor.WHITE : FlxColor.BLACK;
+		bossIn = now ? 1 : 0;
+		info.visible = open;
+		if (!open) return;
+		nameplate.loadGraphic(Paths.image('danmaku/menu/boss_$id'));
+		var hi:Float = DanmakuData.hiScore(id);
+		hiText.text = DanmakuData.commas(hi);
+		var best:Float = DanmakuData.bestTime(id);
+		bestText.text = best > 0 ? DanmakuData.clockText(best) : '--:--';
+		cardsText.text = DanmakuData.cardsCaptured(id) + ' / ' + DanmakuData.cardNames(id).length;
+		triesText.text = '' + DanmakuData.tries(id);
+		// solo el titulo, sin el juego del que sale
+		musicText.text = '\u266A ' + DanmakuData.str(data, 'bossTitle', DanmakuData.str(data, 'musicTitle', '')).split(' (')[0];
+		musicText.color = FlxColor.interpolate(color, FlxColor.WHITE, 0.55);
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		// la jefa nueva entra un poco desde la derecha
+		bossIn = Math.min(1, bossIn + elapsed / 0.18);
+		var t:Float = FlxEase.quadOut(bossIn);
+		boss.x = BOSS_X - boss.wide / 2 + 60 * (1 - t);
+		boss.alpha = Math.max(t, 0.01); // con 0 justo, el grupo pierde la proporcion de su sombra
 		if (leaving) return;
-		if (DanmakuKeys.pad() != legendPad) refreshKeys();
 
 		if (controls.UI_UP_P || controls.UI_DOWN_P)
 		{
-			selected = FlxMath.wrap(selected + (controls.UI_UP_P ? -1 : 1), 0, levelList().length - 1);
+			selected = FlxMath.wrap(selected + (controls.UI_UP_P ? -1 : 1), 0, DanmakuData.LIST.length - 1);
 			FlxG.sound.play(Paths.sound(SFX_MOVE));
 			refresh();
 		}
@@ -284,20 +227,139 @@ class ExtrasState extends MusicBeatState
 		}
 		else if (controls.ACCEPT)
 		{
-			var id:String = levelList()[selected];
-			if (!available(id) || DanmakuData.load(id) == null)
+			var id:String = DanmakuData.LIST[selected];
+			if (!cards[selected].open)
 			{
 				FlxG.sound.play(Paths.sound(SFX_LOCKED));
 				return;
 			}
 			leaving = true;
 			FlxG.sound.play(Paths.sound(SFX_OK));
-			slide(true, function()
+			FlxTween.num(0, 1, SLIDE, {ease: FlxEase.quadIn, onComplete: function(_:FlxTween)
 			{
-				DanmakuSelectState.slideFrom = fieldBg.y;
+				DanmakuSelectState.fromList = true;
 				FlxTransitionableState.skipNextTransIn = true;
 				MusicBeatState.switchState(new DanmakuSelectState(id, false));
-			});
+			}}, slide);
 		}
+	}
+
+	override function destroy()
+	{
+		if (Main.fpsVar != null) Main.fpsVar.visible = ClientPrefs.data.showFPS;
+		super.destroy();
+	}
+}
+
+/** La tarjeta de un nivel: elegida (600x122, en color y con el borde amarillo) o no (540x96, en gris). Va sola a su sitio. */
+private class StageCard extends FlxSpriteGroup
+{
+	static inline final LIST_Y:Float = 138;
+	static inline final GAP:Float = 11;
+	static inline final ON_H:Float = 122;
+	static inline final OFF_H:Float = 96;
+	static inline final ON_X:Float = 44;
+	static inline final OFF_X:Float = 60;
+
+	public var open(default, null):Bool;
+	var on:Bool = false;
+	var index:Int;
+	var onPart:FlxSpriteGroup = new FlxSpriteGroup();
+	var offPart:FlxSpriteGroup = new FlxSpriteGroup();
+	var toX:Float = 0;
+	var toY:Float = 0;
+	var toAlpha:Float = 1;
+	var shown:Float = 1;
+
+	public function new(id:String, index:Int, open:Bool)
+	{
+		super();
+		this.index = index;
+		this.open = open;
+		build(offPart, id, false);
+		build(onPart, id, true);
+		add(offPart);
+		add(onPart);
+	}
+
+	function build(part:FlxSpriteGroup, id:String, on:Bool)
+	{
+		var w:Int = on ? 600 : 540;
+		var h:Int = on ? 122 : 96;
+		var shade:FlxSprite = new FlxSprite(6, 7).makeGraphic(1, 1, FlxColor.BLACK);
+		shade.setGraphicSize(w, h);
+		shade.updateHitbox();
+		shade.alpha = 0.55;
+		part.add(shade);
+		if (on)
+		{
+			var edge:FlxSprite = new FlxSprite(-3, -3).makeGraphic(1, 1, 0xFFFFEC78);
+			edge.setGraphicSize(w + 6, h + 6);
+			edge.updateHitbox();
+			part.add(edge);
+		}
+		var tag:String = on ? 'on' : 'off';
+		part.add(DmMenu.image(open ? 'card_${tag}_$id' : 'card_${tag}_locked' + id.substr(6), 0, 0));
+		if (!open) return;
+
+		// una estrella por carta de hechizo, llena si se ha capturado alguna vez: detras del nombre o, si no caben, detras del lema
+		var info:Dynamic = DmMenu.castle(id);
+		var total:Int = DanmakuData.cardNames(id).length;
+		var got:Int = DanmakuData.cardsCaptured(id);
+		var x:Float = 16 + DanmakuData.num(info, tag, 300) + 30;
+		var y:Float = on ? 38 : 30;
+		if (x + (total - 1) * 28 > w - 100)
+		{
+			x = 18 + DanmakuData.num(info, 'sub_$tag', 200) + 30;
+			y = h - (on ? 21 : 17);
+		}
+		for (i in 0...total)
+		{
+			var star:FlxSprite = DmMenu.image(i < got ? 'star_on' : 'star_off', 0, 0);
+			star.setPosition(x + i * 28 - star.width / 2, y - star.height / 2);
+			part.add(star);
+		}
+		if (DanmakuData.isCleared(id))
+		{
+			var sign:FlxSprite = DmMenu.image('cleard', 0, 0, on ? 1 : 0.77);
+			sign.setPosition(w - sign.width + (on ? 16 : 8), -16);
+			part.add(sign);
+		}
+	}
+
+	/** Donde le toca con la lista empezando en `top` y `selected` elegida. */
+	public function aim(top:Int, selected:Int, now:Bool)
+	{
+		on = index == selected;
+		toX = on ? ON_X : OFF_X;
+		toY = LIST_Y + (index - top) * (OFF_H + GAP) + (index > selected ? ON_H - OFF_H : 0);
+		toAlpha = index >= top && index < top + ExtrasState.VISIBLE ? 1 : 0;
+		if (now)
+		{
+			setPosition(toX, toY);
+			shown = toAlpha;
+		}
+		apply();
+	}
+
+	/** El grupo no llega nunca a 0 de alfa (perderia la proporcion de la sombra): lo que no se ve, se esconde. */
+	function apply()
+	{
+		alpha = Math.max(shown, 0.01);
+		onPart.visible = on && shown > 0;
+		offPart.visible = !on && shown > 0;
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		var t:Float = Math.min(1, elapsed * 16);
+		x += (toX - x) * t;
+		y += (toY - y) * t;
+		if (Math.abs(toY - y) < 0.4) y = toY;
+		if (Math.abs(toX - x) < 0.4) x = toX;
+		if (shown == toAlpha) return;
+		shown = FlxMath.bound(shown + (toAlpha > shown ? 1 : -1) * elapsed * 8, 0, 1);
+		apply();
 	}
 }

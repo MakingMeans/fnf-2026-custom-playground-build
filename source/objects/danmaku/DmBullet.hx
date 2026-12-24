@@ -1,5 +1,6 @@
 package objects.danmaku;
 
+import backend.DanmakuData;
 import objects.danmaku.DmSprite.DmTarget;
 
 /**
@@ -79,6 +80,8 @@ class DmBullet extends DmTarget
 	public var exploded:Bool = false;
 	/** > 0: choque en capsula (el laser ovalado): segmento de esta media longitud (ToD) a lo largo de `dir`. */
 	public var capsule:Float = 0;
+	/** El segmento de `capsule` va de traves a la marcha (el tajo de Youmu) y no a lo largo. */
+	public var across:Bool = false;
 	/** El color de la estela o del orbe (las que sueltan otras se lo pasan). */
 	public var tone:String = '';
 
@@ -88,10 +91,8 @@ class DmBullet extends DmTarget
 	var life:Float = 0; // > 0: se borra a los tantos segundos
 	var grow:Float = 0; // > 0: crece en tantos segundos
 	var shadow:Bool = false;
-	var anim:Array<String> = null; // fotogramas que se van turnando
-	var animRate:Float = 0;
-	var animTime:Float = 0;
-	var animIndex:Int = 0;
+	/** Grados que se suman al rumbo en las que apuntan: +90 si el dibujo mira hacia arriba, -90 si mira hacia abajo. */
+	var turnOff:Float = 90;
 
 	// cambios de velocidad (setupSpeedProfile de Bullet.ts)
 	var accelDir:Float = 0;
@@ -173,7 +174,7 @@ class DmBullet extends DmTarget
 		vy = Math.sin(dir) * speed * DmPlayer.K;
 		age = 0;
 		shot = emits = emitted = 0;
-		grazed = harmless = shadow = orbiting = exploded = spiralOn = flowerOn = fountainOn = false;
+		across = grazed = harmless = shadow = orbiting = exploded = spiralOn = flowerOn = fountainOn = false;
 		freeze = gravity = life = grow = capsule = emitEvery = emitTimer = waitLeft = fuse = 0;
 		emitLeft = -1;
 		star = null;
@@ -185,9 +186,11 @@ class DmBullet extends DmTarget
 		alpha = 1;
 		visible = true;
 		color = FlxColor.WHITE;
-		scale.set(1, 1);
+		size(1);
 		spin = 0;
-		anim = null;
+		turnOff = 90;
+		var cels:Array<String> = null;
+		var rate:Float = 0;
 		tone = pattern.color;
 		turning = TURNING.contains(kind);
 		bubble = kind.startsWith('bubble') ? 3 : 0;
@@ -264,22 +267,22 @@ class DmBullet extends DmTarget
 			case 'chi':
 				frame = 'chi_1';
 			case 'musicnote':
-				anim = ['musicnote_0', 'musicnote_1', 'musicnote_2', 'musicnote_3'];
-				animRate = 0.22;
-				frame = anim[0];
+				cels = ['musicnote_0', 'musicnote_1', 'musicnote_2', 'musicnote_3'];
+				rate = 0.22;
+				frame = cels[0];
 				zigTimer = 0;
 			case 'lantern':
-				anim = [for (i in 0...19) 'lantern_$i'];
-				animRate = 0.16;
-				frame = anim[0];
+				cels = [for (i in 0...19) 'lantern_$i'];
+				rate = 0.16;
+				frame = cels[0];
 			default:
 		}
-		animTime = 0;
-		animIndex = 0;
 		if (bubble > 0) setBubble(3);
+		else if (cels != null) animate(cels, rate);
 		else frameTo(frame);
+		if (pattern.skin != '') dressUp();
 		angle = spin != 0 ? FlxG.random.float(0, 360) : 0;
-		if (turning) angle = dir * 180 / Math.PI + 90;
+		if (turning) angle = dir * 180 / Math.PI + turnOff;
 
 		// la aceleracion: speedProfile o initSpeed y accelTime (las cuentas en pixeles de ToD, como los JSON)
 		segments = null;
@@ -291,6 +294,27 @@ class DmBullet extends DmTarget
 		morphShots = 0;
 		sizeUp();
 		place();
+	}
+
+	/** El dibujo de GPT del patron: la animacion lleva ya su giro, y apunta si la pieza tiene direccion. */
+	function dressUp()
+	{
+		var info:Dynamic = wearSkin(pattern.skin);
+		if (info == null) return;
+		spin = 0;
+		var face:Int = info.face;
+		turning = face != 0;
+		turnOff = face < 0 ? -90 : 90;
+		size(pattern.skinScale);
+		// las piezas alargadas (tajo, bambu y lanza de Remilia) chocan como un palo
+		var half:Float = DanmakuData.num(info, 'half', 0);
+		if (half > 0)
+		{
+			capsule = half * pattern.skinScale;
+			across = info.across == true;
+		}
+		// si el dibujo es mas pequeno que el circulo de choque de las grandes, el circulo encoge con el
+		if (radius > 4) radius = Math.min(radius, Math.max(4, DanmakuData.num(info, 'size', 16) * pattern.skinScale / 2 - 2));
 	}
 
 	function setupProfile(dir:Float, from:Float, segs:Array<Float>)
@@ -321,7 +345,7 @@ class DmBullet extends DmTarget
 	public function paint(color:String)
 	{
 		tone = color;
-		frameTo(kind + '_' + color);
+		if (pattern.skin == '') frameTo(kind + '_' + color);
 	}
 
 	/** El dibujo del chi de cada pared (chi1-chi6). */
@@ -362,6 +386,7 @@ class DmBullet extends DmTarget
 		frameTo('orb_yellow');
 		radius = 10;
 		spin = 2 * 180 / Math.PI;
+		if (pattern.skin != '') dressUp();
 		orbiting = true;
 		orbitX = x;
 		orbitY = y;
@@ -510,6 +535,7 @@ class DmBullet extends DmTarget
 			cx = orbitX + Math.cos(orbitAngle) * orbitRadius;
 			cy = orbitY + Math.sin(orbitAngle) * orbitRadius;
 			dir = orbitAngle + (orbitSpin >= 0 ? Math.PI / 2 : -Math.PI / 2);
+			if (turning) angle = dir * 180 / Math.PI + turnOff;
 			if (orbitRadius > orbitMax * DmPlayer.K) kill();
 		}
 		else if (spiralOn) flySpiral(dt);
@@ -573,7 +599,7 @@ class DmBullet extends DmTarget
 				}
 			}
 			if (gravity != 0 || bounceMargin >= 0 || fountainOn) dir = Math.atan2(vy, vx);
-			if (turning && (fountainOn || gravity != 0) && velocityNow() > 1) angle = dir * 180 / Math.PI + 90;
+			if (turning && (fountainOn || gravity != 0) && velocityNow() > 1) angle = dir * 180 / Math.PI + turnOff;
 		}
 		// lo que suelta cada tanto
 		if (emitEvery > 0 && !exploded && (emitLeft < 0 || emitted < emitLeft))
@@ -590,7 +616,7 @@ class DmBullet extends DmTarget
 			var t:Float = Math.min(1, age / TRAIL_LIFE);
 			radius = 10 * (1 - 0.8 * t);
 			var size:Float = 18 * (1 - t) + 0.5 * t;
-			scale.set(size / 19, size / 19);
+			scale.set(size / frameWidth, size / frameWidth);
 			alpha = 1 - 0.97 * t;
 		}
 		if (kind == 'burstshadow' && burstOut < 0 && (cx < -128 || cx > fieldW + 128 || cy < -128 || cy > 500)) burstOut = 0;
@@ -600,16 +626,7 @@ class DmBullet extends DmTarget
 			alpha = burstOut < 1 ? 1 : Math.max(0, 1 - (burstOut - 1) / 1.5);
 			if (burstOut >= 2.5) kill();
 		}
-		if (anim != null)
-		{
-			animTime += dt;
-			if (animTime >= animRate)
-			{
-				animTime -= animRate;
-				animIndex = (animIndex + 1) % anim.length;
-				animation.frameName = anim[animIndex];
-			}
-		}
+		tick(dt);
 		if (life > 0 && age >= life) kill();
 		if (spin != 0) angle += spin * dt;
 		if (noBounds > 0) noBounds -= dt;
@@ -661,7 +678,7 @@ class DmBullet extends DmTarget
 		vy = vy * (1 - g) + iy * g;
 		cx += vx * dt;
 		cy += vy * dt;
-		if (vx != 0 || vy != 0) angle = Math.atan2(vy, vx) * 180 / Math.PI + 90;
+		if (vx != 0 || vy != 0) angle = Math.atan2(vy, vx) * 180 / Math.PI + turnOff;
 	}
 
 	function flyFlower(dt:Float)
@@ -716,7 +733,7 @@ class DmBullet extends DmTarget
 		else if (grow > 0)
 		{
 			var k:Float = Math.max(0.01, Math.min(1, age / grow));
-			scale.set(k, k);
+			size(k);
 		}
 	}
 }

@@ -579,3 +579,14 @@ cp-goyle
 cp-bf-post
 cp-gf-post
 cp-gf
+too-slow-xeno
+too-slow-xeno-god
+hellbent-lordx
+hellbent-trans
+hellbent-bf
+hellbent-intro
+mew-kris
+mew-mewmew
+mew-maddie
+mew-pink
+mew-maddie-cutie

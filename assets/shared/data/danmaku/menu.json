@@ -1,0 +1,278 @@
+{
+ "castles": {
+  "castle1": {
+   "face": "happy",
+   "epithet": "The Highest of the Native Gods",
+   "on": 385,
+   "off": 303,
+   "sub_on": 153,
+   "sub_off": 129
+  },
+  "castle2": {
+   "face": "confident",
+   "epithet": "The Girl Even the Evil Spirits Fear",
+   "on": 319,
+   "off": 252,
+   "sub_on": 225,
+   "sub_off": 189
+  },
+  "castle3": {
+   "face": "confident",
+   "epithet": "Fairy of the Ice",
+   "on": 289,
+   "off": 228,
+   "sub_on": 130,
+   "sub_off": 110
+  },
+  "castle4": {
+   "face": "happy",
+   "epithet": "Hell's Traffic Accident",
+   "on": 291,
+   "off": 228,
+   "sub_on": 181,
+   "sub_off": 154
+  },
+  "castle5": {
+   "face": "neutral",
+   "epithet": "Perfect and Elegant Maid",
+   "on": 174,
+   "off": 137,
+   "sub_on": 183,
+   "sub_off": 156
+  },
+  "castle6": {
+   "face": "determined",
+   "epithet": "Half-Human Half-Phantom Gardener",
+   "on": 430,
+   "off": 340,
+   "sub_on": 189,
+   "sub_off": 162
+  },
+  "castle7": {
+   "face": "confident",
+   "epithet": "Seven-Colored Puppeteer",
+   "on": 327,
+   "off": 257,
+   "sub_on": 150,
+   "sub_off": 128
+  },
+  "castle8": {
+   "face": "happy",
+   "epithet": "Kappa of the Valley",
+   "on": 243,
+   "off": 191,
+   "sub_on": 220,
+   "sub_off": 189
+  },
+  "castle9": {
+   "face": "confident",
+   "epithet": "Traditional Reporter of Fantasy",
+   "on": 284,
+   "off": 223,
+   "sub_on": 184,
+   "sub_off": 157
+  },
+  "castle10": {
+   "face": "happy",
+   "epithet": "Deified Human of the Wind",
+   "on": 279,
+   "off": 220,
+   "sub_on": 199,
+   "sub_off": 163
+  },
+  "castle11": {
+   "face": "happy",
+   "epithet": "Ghost Girl of the Netherworld",
+   "on": 215,
+   "off": 170,
+   "sub_on": 154,
+   "sub_off": 131
+  },
+  "castle12": {
+   "face": "neutral",
+   "epithet": "Princess of Eternity and the Instant",
+   "on": 224,
+   "off": 177,
+   "sub_on": 166,
+   "sub_off": 140
+  },
+  "castle13": {
+   "face": "confident",
+   "epithet": "Scorching, Troublesome Divine Flame",
+   "on": 330,
+   "off": 259,
+   "sub_on": 217,
+   "sub_off": 184
+  },
+  "castle14": {
+   "face": "confident",
+   "epithet": "Eternally Young Scarlet Moon",
+   "on": 203,
+   "off": 159,
+   "sub_on": 197,
+   "sub_off": 167
+  }
+ },
+ "boxes": {
+  "suwako/happy": [
+   0,
+   0,
+   503,
+   501,
+   1,
+   0
+  ],
+  "satori/confident": [
+   48,
+   0,
+   444,
+   456,
+   0,
+   0
+  ],
+  "cirno/confident": [
+   0,
+   0,
+   472,
+   461,
+   0,
+   0
+  ],
+  "rin/happy": [
+   19,
+   0,
+   485,
+   510,
+   0,
+   0
+  ],
+  "sakuya/neutral": [
+   33,
+   0,
+   405,
+   484,
+   0,
+   0
+  ],
+  "youmu/determined": [
+   0,
+   0,
+   396,
+   507,
+   1,
+   0
+  ],
+  "alice/confident": [
+   32,
+   0,
+   372,
+   489,
+   0,
+   0
+  ],
+  "nitori/happy": [
+   91,
+   0,
+   651,
+   667,
+   0,
+   1
+  ],
+  "aya/confident": [
+   0,
+   0,
+   477,
+   490,
+   1,
+   0
+  ],
+  "sanae/happy": [
+   0,
+   0,
+   504,
+   512,
+   1,
+   0
+  ],
+  "yuyuko/happy": [
+   33,
+   0,
+   471,
+   512,
+   0,
+   0
+  ],
+  "kaguya/neutral": [
+   0,
+   0,
+   496,
+   488,
+   1,
+   0
+  ],
+  "utsuho/confident": [
+   0,
+   0,
+   504,
+   512,
+   1,
+   1
+  ],
+  "remilia/confident": [
+   0,
+   0,
+   434,
+   490,
+   1,
+   0
+  ],
+  "reimu/confident": [
+   448,
+   0,
+   788,
+   720,
+   0,
+   0
+  ],
+  "reimu/happy": [
+   124,
+   0,
+   638,
+   720,
+   0,
+   0
+  ],
+  "reimu/neutral": [
+   124,
+   0,
+   638,
+   720,
+   0,
+   0
+  ],
+  "marisa/confident": [
+   29,
+   0,
+   1031,
+   720,
+   0,
+   1
+  ],
+  "marisa/happy": [
+   29,
+   0,
+   1031,
+   720,
+   0,
+   1
+  ],
+  "marisa/neutral": [
+   172,
+   0,
+   918,
+   720,
+   0,
+   0
+  ]
+ }
+}

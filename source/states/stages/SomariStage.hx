@@ -76,6 +76,8 @@ class SomariStage extends MarioStage
 		itemLife = new backend.ItemLife(5);
 		play.itemHealRate = 0;
 		play.itemRevive = function() rings = 10;
+		play.blockCounter = function(n:Int) rings += n; // bloque amarillo: un anillo
+		play.ownScore = 0; // mision 'own' (W5): los anillos al acabar
 		GameOverSubstate.custom = new SomariGameOver(this);
 		// el mod no tiene música ni sonido de game over: los personajes caen y se reinicia solo
 		GameOverSubstate.deathSoundName = '';
@@ -270,6 +272,7 @@ class SomariStage extends MarioStage
 		play.scoreTxt.text = Std.string(Math.round(play.songScore)).lpad('0', 6);
 		play.scoreTxt.scale.set(1, 1);
 		ringText.text = Std.string(rings).lpad('0', 2);
+		play.ownScore = rings;
 	}
 
 	override function showSong(show:Bool)
@@ -368,7 +371,8 @@ class SomariStage extends MarioStage
 		var boyfriend = play.boyfriend;
 		if (rings == 0)
 		{
-			if (!play.practiceMode && !cardLife.savesLife()) play.health = 0;
+			// la carta amarilla tambien vale sin anillos (W5, 23/12/2026): la mitad de las veces ese golpe no mata
+			if (!play.practiceMode && CardLife.roll() > 0) play.health = 0;
 		}
 		else
 		{

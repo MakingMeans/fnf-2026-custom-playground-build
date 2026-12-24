@@ -379,12 +379,12 @@ class DemiseStage extends MarioStage
 		if (gcSoon)
 		{
 			gcSoon = false;
-			openfl.system.System.gc();
+			backend.NativeLoad.collect();
 		}
 		if (loading != null && BackgroundImageLoader.isLoaded(loading))
 		{
 			loading = null;
-			openfl.system.System.gc();
+			backend.NativeLoad.collect();
 		}
 		else if (loading != null && pos - loadingSince > LOAD_TIMEOUT_MS) loading = null;
 		if (loading == null && queue.length > 0)

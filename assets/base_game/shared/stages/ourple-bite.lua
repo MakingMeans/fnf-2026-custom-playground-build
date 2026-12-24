@@ -530,6 +530,7 @@ function onUpdate(elapsed)
 
 	if mouseOverlaps('noseboop') and mouseClicked("") then
 		playSound("ourple/bBoop", 1)
+		setProperty('ownScore', getProperty('ownScore') + 1) -- (casa) la mision de W4: tocarle la nariz a Freddy cinco veces
 	end
 
 	--left door allowed

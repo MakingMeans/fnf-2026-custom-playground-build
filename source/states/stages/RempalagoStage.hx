@@ -31,6 +31,9 @@ import states.stages.objects.ExtraSingers.ExtraSingerNote;
  * nota del rival (tambien las de los cantantes extra) tiembla la camara y quita vida sin bajar de 0,32 (drainHealth).
  *
  * Carta morada: las flechas del jugador ya estan en su sitio de 6 teclas y nada se desliza.
+ *
+ * Nuestro (W8, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): **golpes de karate** que se esquivan con ESPACIO (SpaceAttacks), solo antes de las 6 teclas
+ * (ahi las dos manos tienen de sobra). Los da el que este cantando, Shaggy o Mattpants.
  */
 @:access(states.PlayState)
 class RempalagoStage extends BikiniStage
@@ -55,6 +58,9 @@ class RempalagoStage extends BikiniStage
 	/** Orden en que se ven las 6 flechas (el de los rotulos de las teclas). */
 	static final ORDER_6K:Array<Int> = [0, 1, 4, 5, 2, 3];
 	static inline final HEALTH_FLOOR:Float = 0.32;
+	/** Pasos en que llega cada golpe de karate (.claude/lineas/mundos/golpes.py): el ultimo, seis segundos y medio antes de las 6 teclas. */
+	static final CHOPS:Array<Int> = [240, 456, 584, 712, 840, 1000, 1128, 1256, 1376, 1592, 1720];
+	var chops:states.stages.objects.SpaceAttacks;
 	static inline final FONT:String = 'bikini-krabbypatty.otf';
 
 	var sol:FlxSprite;
@@ -188,6 +194,22 @@ class RempalagoStage extends BikiniStage
 		for (spr in hud.hudElements()) spr.alpha = 0;
 		round2 = hudSprite('round2', 100, 250, 0.5);
 		jeepeta = hudSprite('jeepeta', 290, 41, 1);
+
+		var step:Float = Conductor.stepCrochet;
+		chops = new states.stages.objects.SpaceAttacks(play, 'w8/chop', [for (at in CHOPS) at * step], step * 8);
+		chops.damage = 0.4;
+		chops.jumpHeight = 170;
+		chops.arc = 60;
+		chops.from = function() return centerOf(activeEnemy == 2 ? gf : dad);
+		chops.to = function() return centerOf(boyfriend);
+	}
+
+	static function centerOf(char:Character):Array<Float>
+	{
+		var mid:FlxPoint = char.getMidpoint();
+		var out:Array<Float> = [mid.x, mid.y];
+		mid.put();
+		return out;
 	}
 
 	/** round2 y la jeepeta: sprites del XML con zoomfactor 0 que el mod pasa al HUD. */
@@ -258,7 +280,7 @@ class RempalagoStage extends BikiniStage
 	{
 		for (note in play.unspawnNotes)
 		{
-			if (!note.mustPress) continue;
+			if (!note.mustPress || note.blockColor.length > 0) continue; // los bloques «!» llevan su dibujo
 			var oldHeight:Int = note.frameHeight;
 			var end:Bool = note.isSustainNote && note.animation.curAnim != null && note.animation.curAnim.name.endsWith('end');
 			note.texture = SKIN;
@@ -316,6 +338,7 @@ class RempalagoStage extends BikiniStage
 			drainNext++;
 			drain();
 		}
+		if (chops != null) chops.update(elapsed);
 		noteCameras();
 	}
 
@@ -329,6 +352,7 @@ class RempalagoStage extends BikiniStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
+		if (chops != null) chops.updatePost(elapsed);
 		noteCameras();
 		if (iconMult < 1)
 		{
@@ -385,6 +409,7 @@ class RempalagoStage extends BikiniStage
 		if (!canShake) return;
 		camGame.shake(verySHAKE ? 0.0045 : 0.0015, 0.1);
 		var amount:Float = Math.min(verySHAKE ? 0.02 : 0.01, play.health - HEALTH_FLOOR);
+		if (play.blockOn('blue')) amount = verySHAKE ? 0.02 : 0.01; // con el bloque azul cura, tambien desde abajo del todo
 		if (amount > 0) play.drainHealth(amount);
 	}
 

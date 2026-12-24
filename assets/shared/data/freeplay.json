@@ -40,7 +40,9 @@
     "triple-trouble",
     "godspeed",
     "vanilla-milk",
-    "chocolate-milk"
+    "chocolate-milk",
+    "too-slow",
+    "hellbent"
    ]
   },
   {
@@ -263,6 +265,15 @@
    ]
   },
   {
+   "id": "mew_mew",
+   "name": "Mew4Mew",
+   "songs": [
+    "cutie-mew-mew-magic",
+    "mew-4-mew",
+    "mew-4-mew-(meaner-mix)"
+   ]
+  },
+  {
    "id": "extras",
    "name": "Extras",
    "songs": [
@@ -314,11 +325,12 @@
   },
   "paranoia": {
    "mod": "Mario's Madness V2",
-   "difficulty": 3,
+   "difficulty": 5,
    "length": 232,
    "mechanics": [
-    "Mirrored screen",
-    "Flashing lights"
+    "Closing darkness",
+    "Jump shells: SPACE",
+    "Mirrored screen"
    ]
   },
   "last-course": {
@@ -377,17 +389,21 @@
    "mod": "Vs Sonic.exe",
    "difficulty": 5,
    "length": 259,
-   "mechanics": []
+   "mechanics": [
+    "Health drain"
+   ]
   },
   "found-you": {
    "mod": "Vs Sonic.exe",
    "difficulty": 8,
    "length": 357,
-   "mechanics": []
+   "mechanics": [
+    "No healing"
+   ]
   },
   "prey": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 4,
+   "difficulty": 5,
    "length": 294,
    "mechanics": [
     "Jump with SPACE",
@@ -414,7 +430,7 @@
   },
   "fight-or-flight": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 3,
+   "difficulty": 7,
    "length": 218,
    "mechanics": [
     "Fear meter"
@@ -458,6 +474,23 @@
    "difficulty": 2,
    "length": 160,
    "mechanics": []
+  },
+  "too-slow": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 4,
+   "length": 217,
+   "mechanics": [
+    "Static notes",
+    "Moving arrows"
+   ]
+  },
+  "hellbent": {
+   "mod": "Vs Sonic.exe",
+   "difficulty": 6,
+   "length": 203,
+   "mechanics": [
+    "Forced botplay"
+   ]
   },
   "thermal-shock": {
    "mod": "Friday Night Dustin'",
@@ -522,7 +555,8 @@
    "length": 210,
    "mechanics": [
     "Misses x2",
-    "Health drain"
+    "Health drain",
+    "Moving arrows"
    ]
   },
   "you-are": {
@@ -579,7 +613,10 @@
    "mod": "Gorefield",
    "difficulty": 4,
    "length": 148,
-   "mechanics": []
+   "mechanics": [
+    "Soul battle",
+    "Karma"
+   ]
   },
   "lore": {
    "mod": "Vs Ourple Guy",
@@ -591,33 +628,43 @@
    "mod": "Vs Ourple Guy",
    "difficulty": 6,
    "length": 201,
-   "mechanics": []
+   "mechanics": [
+    "Blackouts",
+    "Moving arrows"
+   ]
   },
   "dismantle": {
    "mod": "Vs Ourple Guy",
    "difficulty": 5,
    "length": 197,
-   "mechanics": []
+   "mechanics": [
+    "Moving arrows"
+   ]
   },
   "terminated": {
    "mod": "Vs Ourple Guy",
    "difficulty": 3,
    "length": 257,
    "mechanics": [
-    "Swapping sides"
+    "Swapping sides",
+    "No healing in fire"
    ]
   },
   "bite": {
    "mod": "Vs Ourple Guy",
-   "difficulty": 5,
+   "difficulty": 6,
    "length": 265,
-   "mechanics": []
+   "mechanics": [
+    "Power drain"
+   ]
   },
   "powerscaling": {
    "mod": "Bikini Horrors",
    "difficulty": 6,
    "length": 222,
-   "mechanics": []
+   "mechanics": [
+    "Dodge punches"
+   ]
   },
   "paracetamol": {
    "mod": "Bikini Horrors",
@@ -631,7 +678,8 @@
    "length": 305,
    "mechanics": [
     "6 keys",
-    "Health drain"
+    "Health drain",
+    "Dodge karate chops"
    ]
   },
   "trick-or-trouble": {
@@ -657,7 +705,9 @@
    "mod": "Bikini Horrors",
    "difficulty": 3,
    "length": 308,
-   "mechanics": []
+   "mechanics": [
+    "No healing at the end"
+   ]
   },
   "miles-de-likes": {
    "mod": "Bikini Horrors",
@@ -676,7 +726,8 @@
    "difficulty": 3,
    "length": 193,
    "mechanics": [
-    "Bouncing arrows"
+    "Bouncing arrows",
+    "No-heal sabotage"
    ]
   },
   "flintstone": {
@@ -695,15 +746,19 @@
   },
   "teto-the-31st": {
    "mod": "Vocaloid Pack",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 139,
-   "mechanics": []
+   "mechanics": [
+    "Only holds heal"
+   ]
   },
   "looping-the-rooms": {
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 134,
-   "mechanics": []
+   "mechanics": [
+    "Echo notes"
+   ]
   },
   "young-girl-a": {
    "mod": "Vocaloid Pack",
@@ -721,7 +776,9 @@
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 216,
-   "mechanics": []
+   "mechanics": [
+    "Beating arrows"
+   ]
   },
   "retry-now": {
    "mod": "Vocaloid Pack",
@@ -739,13 +796,17 @@
    "mod": "Vocaloid Pack",
    "difficulty": 4,
    "length": 116,
-   "mechanics": []
+   "mechanics": [
+    "Eyed petals"
+   ]
   },
   "bad-apple": {
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 219,
-   "mechanics": []
+   "mechanics": [
+    "Silhouette notes"
+   ]
   },
   "popipo": {
    "mod": "Vocaloid Pack",
@@ -763,13 +824,17 @@
    "mod": "Vocaloid Pack",
    "difficulty": 2,
    "length": 261,
-   "mechanics": []
+   "mechanics": [
+    "Rain and wind"
+   ]
   },
   "static": {
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 244,
-   "mechanics": []
+   "mechanics": [
+    "Dead-signal notes"
+   ]
   },
   "spoken-for": {
    "mod": "Vocaloid Pack",
@@ -793,7 +858,9 @@
    "mod": "Vocaloid Pack",
    "difficulty": 7,
    "length": 143,
-   "mechanics": []
+   "mechanics": [
+    "Rising board"
+   ]
   },
   "hito-mania": {
    "mod": "Vocaloid Pack",
@@ -811,13 +878,17 @@
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 256,
-   "mechanics": []
+   "mechanics": [
+    "Moving arrows"
+   ]
   },
   "machine-love": {
    "mod": "Vocaloid Pack",
    "difficulty": 2,
    "length": 221,
-   "mechanics": []
+   "mechanics": [
+    "Captcha: SPACE"
+   ]
   },
   "so-sorry": {
    "mod": "Vocaloid Pack",
@@ -839,9 +910,13 @@
   },
   "split-dance": {
    "mod": "Vocaloid Pack",
-   "difficulty": 6,
+   "difficulty": 7,
    "length": 147,
-   "mechanics": []
+   "mechanics": [
+    "Split arrows",
+    "Mirrored arrows",
+    "Heavy holds"
+   ]
   },
   "rabbit-hole": {
    "mod": "Vocaloid Pack",
@@ -857,39 +932,53 @@
   },
   "rolling-girl": {
    "mod": "Vocaloid Pack",
-   "difficulty": 5,
+   "difficulty": 6,
    "length": 189,
-   "mechanics": []
+   "mechanics": [
+    "No healing in choruses",
+    "Rolling arrows"
+   ]
   },
   "world-is-mine": {
    "mod": "Vocaloid Pack",
    "difficulty": 2,
    "length": 258,
-   "mechanics": []
+   "mechanics": [
+    "Crown notes"
+   ]
   },
   "konton-boogie": {
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 155,
-   "mechanics": []
+   "mechanics": [
+    "Spiked notes"
+   ]
   },
   "im-talking-to-you": {
    "mod": "Vocaloid Pack",
    "difficulty": 4,
    "length": 138,
-   "mechanics": []
+   "mechanics": [
+    "Silence drains health"
+   ]
   },
   "rot-for-clout": {
    "mod": "Vocaloid Pack",
    "difficulty": 4,
    "length": 228,
-   "mechanics": []
+   "mechanics": [
+    "Pop-up notices",
+    "Followers counter"
+   ]
   },
   "execution-clap": {
    "mod": "Vocaloid Pack",
-   "difficulty": 4,
+   "difficulty": 5,
    "length": 194,
-   "mechanics": []
+   "mechanics": [
+    "SPACE claps"
+   ]
   },
   "override": {
    "mod": "Vocaloid Pack",
@@ -901,33 +990,43 @@
    "mod": "Vocaloid Pack",
    "difficulty": 4,
    "length": 150,
-   "mechanics": []
+   "mechanics": [
+    "Fake doors"
+   ]
   },
   "kyu-kurarin-sekai": {
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 217,
-   "mechanics": [],
+   "mechanics": [
+    "Beating arrows"
+   ],
    "unlocksWith": "kyu-kurarin"
   },
   "bake-no-hana-sekai": {
    "mod": "Vocaloid Pack",
    "difficulty": 4,
    "length": 119,
-   "mechanics": [],
+   "mechanics": [
+    "Eyed petals"
+   ],
    "unlocksWith": "bake-no-hana"
   },
   "bad-apple-sekai": {
    "mod": "Vocaloid Pack",
    "difficulty": 3,
    "length": 231,
-   "mechanics": []
+   "mechanics": [
+    "Silhouette notes"
+   ]
   },
   "konton-boogie-sekai": {
    "mod": "Vocaloid Pack",
    "difficulty": 4,
    "length": 123,
-   "mechanics": []
+   "mechanics": [
+    "Spiked notes"
+   ]
   },
   "override-sekai": {
    "mod": "Vocaloid Pack",
@@ -967,17 +1066,20 @@
   },
   "your-demise": {
    "mod": "Doki Doki Takeover Plus",
-   "difficulty": 4,
+   "difficulty": 7,
    "length": 162,
    "mechanics": [
-    "Deadly Markov notes"
+    "Deadly Markov notes",
+    "Vanishing arrows"
    ]
   },
   "beathoven-(natsuki-mix)": {
    "mod": "Doki Doki Takeover Plus",
    "difficulty": 5,
    "length": 109,
-   "mechanics": []
+   "mechanics": [
+    "Burnt cupcakes"
+   ]
   },
   "its-complicated-(sayori-mix)": {
    "mod": "Doki Doki Takeover Plus",
@@ -987,15 +1089,19 @@
   },
   "crucify-(yuri-mix)": {
    "mod": "Doki Doki Takeover Plus",
-   "difficulty": 4,
+   "difficulty": 5,
    "length": 174,
-   "mechanics": []
+   "mechanics": [
+    "Ghost notes",
+    "Empty presses hurt"
+   ]
   },
   "glitcher-(monika-mix)": {
    "mod": "Doki Doki Takeover Plus",
    "difficulty": 3,
    "length": 165,
    "mechanics": [
+    "Swapping sides",
     "Pixel flips"
    ]
   },
@@ -1066,20 +1172,25 @@
    "mod": "Mid-Fight Masses",
    "difficulty": 3,
    "length": 112,
-   "mechanics": []
+   "mechanics": [
+    "Health drain"
+   ]
   },
   "zavodila": {
    "mod": "Mid-Fight Masses",
    "difficulty": 3,
    "length": 135,
-   "mechanics": []
+   "mechanics": [
+    "Health drain"
+   ]
   },
   "gospel": {
    "mod": "Mid-Fight Masses",
    "difficulty": 6,
    "length": 140,
    "mechanics": [
-    "Health drain"
+    "Health drain",
+    "Burning screen"
    ]
   },
   "suffering-siblings": {
@@ -1145,7 +1256,7 @@
   },
   "let-there-be-light": {
    "mod": "Hit Single",
-   "difficulty": 6,
+   "difficulty": 7,
    "length": 307,
    "mechanics": [
     "Dodge with SPACE",
@@ -1159,7 +1270,8 @@
    "length": 375,
    "mechanics": [
     "Health drain",
-    "Mirrored arrows"
+    "Mirrored arrows",
+    "No healing at the end"
    ]
   },
   "lunadial": {
@@ -1257,7 +1369,9 @@
    "mod": "Funky Murder Night",
    "difficulty": 4,
    "length": 201,
-   "mechanics": []
+   "mechanics": [
+    "Moving arrows"
+   ]
   },
   "mortal-dash": {
    "mod": "Funky Murder Night",
@@ -1301,7 +1415,8 @@
    "difficulty": 3,
    "length": 179,
    "mechanics": [
-    "Tilting screen"
+    "Tilting screen",
+    "Falling asleep"
    ]
   },
   "daisuki": {
@@ -1323,7 +1438,36 @@
    "mod": "Hatsune Miku: Project Funkin",
    "difficulty": 4,
    "length": 202,
-   "mechanics": []
+   "mechanics": [
+    "SPACE claps"
+   ]
+  },
+  "cutie-mew-mew-magic": {
+   "mod": "Mew4Mew",
+   "difficulty": 6,
+   "length": 188,
+   "mechanics": [
+    "Moving arrows",
+    "Swapped sides"
+   ]
+  },
+  "mew-4-mew": {
+   "mod": "Mew4Mew",
+   "difficulty": 6,
+   "length": 125,
+   "mechanics": [
+    "Moving arrows",
+    "Invisible arrows"
+   ]
+  },
+  "mew-4-mew-(meaner-mix)": {
+   "mod": "Mew4Mew",
+   "difficulty": 7,
+   "length": 150,
+   "mechanics": [
+    "Moving arrows",
+    "Invisible arrows"
+   ]
   },
   "akage-reimagined": {
    "mod": "Akage Reimagined",
@@ -1374,9 +1518,11 @@
   },
   "atrocity": {
    "mod": "Atrocity Fan Sprites",
-   "difficulty": 4,
+   "difficulty": 5,
    "length": 154,
-   "mechanics": []
+   "mechanics": [
+    "Dodge bones: SPACE"
+   ]
   },
   "glitcher": {
    "mod": "VS Hex",
@@ -1388,7 +1534,9 @@
    "mod": "VS Hex",
    "difficulty": 5,
    "length": 165,
-   "mechanics": [],
+   "mechanics": [
+    "Moving arrows"
+   ],
    "unlocksWith": "glitcher"
   },
   "laughing-fit": {
@@ -1405,10 +1553,11 @@
   },
   "launch-sequence": {
    "mod": "Evil B01-K1LL3R",
-   "difficulty": 5,
+   "difficulty": 6,
    "length": 114,
    "mechanics": [
-    "Middlescroll"
+    "Middlescroll",
+    "Overheating"
    ]
   },
   "perfect-math": {

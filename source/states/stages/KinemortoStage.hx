@@ -212,6 +212,9 @@ class KinemortoStage extends DustinStage
 		return shader;
 	}
 
+	override function barsHidden():Bool
+		return play.distractionsHidden();
+
 	override function createPost()
 	{
 		super.createPost();
@@ -869,7 +872,8 @@ class KinemortoStage extends DustinStage
 		}
 
 		// los huesos se transparentan mientras las flechas ondulan (lerp 1/50 por fotograma)
-		if (bones.visible) bones.alpha = FlxMath.lerp(bones.alpha, doSineChart ? 0.75 : 1, Math.min(1, elapsed * 60 / 50));
+		// (con la carta o el bloque verde, los huesos que tapan las flechas no se ven)
+		if (bones.visible) bones.alpha = play.distractionsHidden() ? 0 : FlxMath.lerp(bones.alpha, doSineChart ? 0.75 : 1, Math.min(1, elapsed * 60 / 50));
 	}
 
 	override function updateCamera()

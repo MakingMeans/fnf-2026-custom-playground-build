@@ -20,6 +20,9 @@ class DmPattern
 	public var raw:Dynamic;
 	public var type:String;
 	public var bullet:String;
+	/** Otro dibujo (de data/danmaku/bullets.json) para la misma bala: el choque, el giro y el rebote siguen siendo los de `bullet`. */
+	public var skin:String;
+	public var skinScale:Float;
 	public var color:String;
 	public var count:Int;
 	public var streams:Int;
@@ -63,6 +66,8 @@ class DmPattern
 		type = DanmakuData.str(d, 'type', 'circle');
 		bullet = DanmakuData.str(d, 'bullet', 'ball');
 		color = DanmakuData.str(d, 'color', 'blue');
+		skin = DanmakuData.str(d, 'skin', '');
+		skinScale = DanmakuData.num(d, 'skinScale', 1);
 		var defCount:Int = isMorph ? 8 : switch (type)
 		{
 			case 'helix': 2;

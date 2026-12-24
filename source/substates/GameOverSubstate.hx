@@ -35,8 +35,13 @@ class GameOverSubstate extends MusicBeatSubstate
 		super();
 	}
 
+	/** Los personajes que llevan el dibujo del BF por defecto (los `vs-bf*` dicen su `vs-bf-dead` en el chart). */
+	static final DEFAULT_BF:Array<String> = ['bf', 'entity-bf'];
+
 	public static function resetVariables() {
 		characterName = 'bf-dead';
+		// el BF por defecto es el de Mario's Madness desde el 23/12/2026, con su game over (tools/ports/default_skins.py)
+		if (PlayState.SONG != null && DEFAULT_BF.contains(PlayState.SONG.player1)) characterName = 'bf-mm-dead';
 		deathSoundName = 'fnf_loss_sfx';
 		loopSoundName = 'gameOver';
 		endSoundName = 'gameOverEnd';

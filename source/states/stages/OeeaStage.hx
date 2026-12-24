@@ -387,13 +387,15 @@ class OeeaStage extends BaseStage
 		targetVelY = dir * 190 * speedMult * FlxG.random.float(Y_SPEED_MIN, Y_SPEED_MAX);
 	}
 
+	/** Con la carta o el bloque morado, las flechas se quedan donde estaban al empezar los rebotes. */
 	function moveStrums()
 	{
+		var still:Bool = backend.Cards.on('purple');
 		for (i in 0...8)
 			if (baseX[i] != null && baseY[i] != null)
 			{
-				game.strumLineNotes.members[i].x = baseX[i] + offX;
-				game.strumLineNotes.members[i].y = baseY[i] + offY;
+				game.strumLineNotes.members[i].x = baseX[i] + (still ? 0 : offX);
+				game.strumLineNotes.members[i].y = baseY[i] + (still ? 0 : offY);
 			}
 	}
 
@@ -494,7 +496,9 @@ class OeeaStage extends BaseStage
 		{
 			landTime += elapsed;
 			var t:Float = Math.min(landTime / LAND_DURATION, 1);
-			for (i in 0...8)
+			var still:Bool = backend.Cards.on('purple'); // no se van arriba ni al centro
+			if (still) moveStrums();
+			for (i in 0...(still ? 0 : 8))
 			{
 				var strum:StrumNote = game.strumLineNotes.members[i];
 				if (t < RISE_PHASE)

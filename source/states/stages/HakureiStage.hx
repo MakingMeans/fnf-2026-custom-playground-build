@@ -1267,7 +1267,12 @@ class HakureiStage extends CodenameStage
 	function loseStar(damage:Float)
 	{
 		if (invulnTimer > 0 || play.isDead || play.endingSong || play.health <= 0.0001) return; // ya sin estrellas: muere este fotograma
-		var loss:Float = damage * play.healthLoss;
+		var loss:Float = damage * play.healthLoss * backend.CardLife.roll(); // carta amarilla: nada, normal o el doble
+		if (loss <= 0)
+		{
+			invulnTimer = INVULN_TIME;
+			return;
+		}
 		if (play.health - loss <= 0.0001 && !play.practiceMode && cardLife.savesLife())
 		{
 			invulnTimer = INVULN_TIME;

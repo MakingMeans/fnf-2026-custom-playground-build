@@ -22,15 +22,16 @@ class ScreenFx
 	var clock:Float = 0;
 	var chromOn:Bool = false;
 	var glitchOn:Bool = false;
-	/** Los filtros que la camara ya tenia (no se pisan). */
-	var base:Array<Array<BitmapFilter>>;
+	/** Los dos filtros de esta clase en cada camara: al rehacer la lista solo se quitan y ponen estos; los que ponga el escenario (el
+		blanco y negro de Space Girl) se respetan, aunque los ponga despues de crear esto. */
+	var mine:Array<Array<BitmapFilter>>;
 	/** Nunca mas que esto de cromatica (con mucha se lee mal). */
 	public var maxChrom:Float = 0.8;
 
 	public function new(play:PlayState, cams:Array<FlxCamera>)
 	{
 		this.cams = cams;
-		base = [for (cam in cams) cam.filters == null ? [] : cam.filters.copy()];
+		mine = [for (cam in cams) []];
 		if (!ClientPrefs.data.shaders) return;
 		chrom = play.createRuntimeShader('endless-us-chromabber');
 		chrom.setFloat('amount', 0);
@@ -65,17 +66,26 @@ class ScreenFx
 			glitchShader.setFloat('iTime', clock);
 		}
 		else glitchAmount = 0;
-		if (cOn != chromOn || gOn != glitchOn)
+		var changed:Bool = cOn != chromOn || gOn != glitchOn;
+		chromOn = cOn;
+		glitchOn = gOn;
+		if (cOn)
+			for (i => cam in cams) // otro puede haber rehecho los filtros de la camara y quitado los nuestros
+				if (mine[i].length > 0 && (cam.filters == null || cam.filters.indexOf(mine[i][0]) < 0)) changed = true;
+		if (changed) rebuild();
+	}
+
+	/** Los filtros de la camara que no son nuestros y, detras, los nuestros que tocan. */
+	function rebuild()
+	{
+		for (i => cam in cams)
 		{
-			chromOn = cOn;
-			glitchOn = gOn;
-			for (i => cam in cams)
-			{
-				var list:Array<BitmapFilter> = base[i].copy();
-				if (chromOn) list.push(new ShaderFilter(chrom));
-				if (glitchOn) list.push(new ShaderFilter(glitchShader));
-				cam.filters = list.length > 0 ? list : null;
-			}
+			var list:Array<BitmapFilter> = cam.filters == null ? [] : cam.filters.filter(function(f:BitmapFilter) return mine[i].indexOf(f) < 0);
+			mine[i] = [];
+			if (chromOn) mine[i].push(new ShaderFilter(chrom));
+			if (glitchOn) mine[i].push(new ShaderFilter(glitchShader));
+			for (f in mine[i]) list.push(f);
+			cam.filters = list.length > 0 ? list : null;
 		}
 	}
 
@@ -84,6 +94,6 @@ class ScreenFx
 	{
 		chromOn = glitchOn = false;
 		chromAmount = glitchAmount = glitchTime = 0;
-		for (i => cam in cams) cam.filters = base[i].length > 0 ? base[i].copy() : null;
+		rebuild();
 	}
 }

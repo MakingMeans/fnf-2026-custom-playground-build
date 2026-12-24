@@ -50,7 +50,7 @@ class Paths
 		}
 
 		// run the garbage collector for good measure lmfao
-		System.gc();
+		NativeLoad.collect(); // no System.gc(): ver NativeLoad
 	}
 
 	// define the locally tracked assets
@@ -99,10 +99,7 @@ class Paths
 				if (sound == FlxG.sound.music._sound) localTrackedAssets.push(key);
 		clearStoredMemory();
 		clearUnusedMemory();
-		#if cpp
-		cpp.vm.Gc.run(true);
-		cpp.vm.Gc.compact();
-		#end
+		NativeLoad.collect(true);
 	}
 
 	/**
@@ -173,6 +170,17 @@ class Paths
 				}
 			}
 		}
+	}
+
+	/** Suelta ya una imagen suelta (la clave de `image`), sin esperar a cambiar de pantalla. Que nadie la este usando. */
+	public static function freeImage(key:String)
+	{
+		key = Language.getFileTranslation('images/$key') + '.png';
+		var graphic:FlxGraphic = currentTrackedAssets.get(key);
+		if (graphic == null) return;
+		destroyGraphic(graphic);
+		currentTrackedAssets.remove(key);
+		localTrackedAssets.remove(key);
 	}
 
 	inline static function destroyGraphic(graphic:FlxGraphic)

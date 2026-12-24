@@ -1,0 +1,46 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				118.8,
+				784.2
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "Símbolo 9"
+		},
+		{
+			"loop": true,
+			"offsets": [
+				116.8,
+				784.2
+			],
+			"anim": "god",
+			"fps": 24,
+			"name": "Símbolo 9",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/too-slow/god",
+	"position": [
+		10,
+		430
+	],
+	"healthicon": "too-slow-xeno",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		85,
+		142
+	],
+	"camera_position": [
+		120,
+		500
+	],
+	"sing_duration": 6.99999999999999,
+	"scale": 0.9
+}

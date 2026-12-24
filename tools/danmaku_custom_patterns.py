@@ -42,3 +42,8 @@ for _i, _c in enumerate(RAINBOW):
             'rotStep': round(0.09 * _sign, 4), 'cooldown': 0.9, 'delay': 0.3}
 PATTERNS['DM_MEILING_MANDALA_RAIN'] = {'type': 'rain', 'bullet': 'rice', 'color': 'orange', 'count': 4, 'speed': 85, 'rainXMin': 0,
                                        'rainXMax': 256, 'rainDriftMax': 20, 'cooldown': 0.7, 'delay': 0.5}
+
+# castillos 6 a 14 (23/12/2026): los de Youmu, Alice, Nitori, Aya, Sanae, Yuyuko, Kaguya, Utsuho y Remilia, en su propio archivo
+from danmaku_boss_patterns import PATTERNS as _BOSSES  # noqa: E402
+
+PATTERNS.update(_BOSSES)

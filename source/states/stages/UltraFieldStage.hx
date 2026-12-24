@@ -141,9 +141,12 @@ class UltraFieldStage extends GorefieldStage
 		super.update(elapsed);
 		totalTime += elapsed;
 		var k:Float = Math.min(1, 0.25 * 60 * elapsed);
-		camHUD.angle += ((coolSineY ? 3 * coolSineMulti * FlxMath.fastSin(totalTime * 2) : 0) - camHUD.angle) * k;
-		camHUD.y += ((coolSineY ? FlxMath.fastSin(totalTime * 1.6 + Math.PI * 2) * (9 * coolSineMulti) : 0) - camHUD.y) * k;
-		camHUD.x += ((coolSineX ? FlxMath.fastCos(totalTime * 2 + Math.PI * 2) * (12 * coolSineMulti) : 0) - camHUD.x) * k;
+		var play:PlayState = PlayState.instance;
+		// el HUD entero se mece, y con el las flechas: con la carta o el bloque morado, quieto
+		var sway:Float = backend.Cards.on('purple') || play.blockOn('purple') ? 0 : coolSineMulti;
+		camHUD.angle += ((coolSineY ? 3 * sway * FlxMath.fastSin(totalTime * 2) : 0) - camHUD.angle) * k;
+		camHUD.y += ((coolSineY ? FlxMath.fastSin(totalTime * 1.6 + Math.PI * 2) * (9 * sway) : 0) - camHUD.y) * k;
+		camHUD.x += ((coolSineX ? FlxMath.fastCos(totalTime * 2 + Math.PI * 2) * (12 * sway) : 0) - camHUD.x) * k;
 
 		// la viñeta se tine con la flecha del rival y aparece mientras canta (mas fuerte desde el paso 1152)
 		var anim:String = dad.getAnimationName();

@@ -29,6 +29,8 @@ class BarnaclesStage extends BikiniStage
 	static inline final END_STEP:Int = 3820;
 	static inline final FLAMES_STEP:Int = 3469;
 	static inline final FLAMES_INTENSITY:Float = 6;
+	/** Sin cura mientras arde (W8, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): del paso 3469 al final, en ms de cancion. */
+	static final NO_HEALING:Array<Array<Float>> = [[277777, 304503]];
 
 	var gacha:FlxSprite;
 	var bg1:FlxSprite;
@@ -40,6 +42,7 @@ class BarnaclesStage extends BikiniStage
 	var flamesOn:Bool;
 	var blackOverlay:FlxSprite;
 	var endStarted:Bool;
+	var zones:states.stages.objects.NoHealZones;
 
 	override function create()
 	{
@@ -85,11 +88,14 @@ class BarnaclesStage extends BikiniStage
 		play.add(blackOverlay);
 
 		setEndCallback(endCutscene);
+		zones = new states.stages.objects.NoHealZones(play, NO_HEALING, 24, 300, play.healthBar.x + play.healthBar.width + 44,
+			play.healthBar.y + play.healthBar.height / 2);
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		if (zones != null) zones.update(elapsed);
 		if (flames != null && flamesOn)
 		{
 			flamesTime += elapsed;

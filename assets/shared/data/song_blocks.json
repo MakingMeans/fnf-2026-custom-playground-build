@@ -83,5 +83,489 @@
 			"lane": 1,
 			"color": "purple"
 		}
+	],
+	"space-girl": [
+		{
+			"time": 38000.0,
+			"lane": 1,
+			"color": "purple"
+		},
+		{
+			"time": 102000.0,
+			"lane": 0,
+			"color": "purple"
+		},
+		{
+			"time": 135000.0,
+			"lane": 1,
+			"color": "purple"
+		}
+	],
+	"your-demise": [
+		{
+			"time": 33400.0,
+			"lane": 2,
+			"color": "red"
+		},
+		{
+			"time": 108400.0,
+			"lane": 0,
+			"color": "red"
+		}
+	],
+	"rot-for-clout": [
+		{
+			"time": 71900,
+			"lane": 0,
+			"color": "yellow"
+		},
+		{
+			"time": 150000,
+			"lane": 3,
+			"color": "yellow"
+		}
+	],
+	"heatwave": [
+		{
+			"time": 178000,
+			"lane": 3,
+			"color": "purple"
+		},
+		{
+			"time": 215100,
+			"lane": 0,
+			"color": "purple"
+		}
+	],
+	"gospel": [
+		{
+			"time": 34000,
+			"lane": 0,
+			"color": "blue"
+		},
+		{
+			"time": 109860,
+			"lane": 0,
+			"color": "blue"
+		}
+	],
+	"paranoia": [
+		{
+			"time": 150040,
+			"lane": 2,
+			"color": "green"
+		}
+	],
+	"mario-sing-and-game-rythm-9": [
+		{
+			"time": 11400.0,
+			"lane": 1,
+			"color": "yellow"
+		},
+		{
+			"time": 44000,
+			"lane": 1,
+			"color": "yellow"
+		},
+		{
+			"time": 92000,
+			"lane": 2,
+			"color": "yellow"
+		},
+		{
+			"time": 142000,
+			"lane": 2,
+			"color": "yellow"
+		},
+		{
+			"time": 171940,
+			"lane": 1,
+			"color": "yellow"
+		}
+	],
+	"launch-sequence": [
+		{
+			"time": 40000,
+			"lane": 2,
+			"color": "yellow"
+		},
+		{
+			"time": 78000,
+			"lane": 0,
+			"color": "yellow"
+		}
+	],
+	"fight-or-flight": [
+		{
+			"time": 62060,
+			"lane": 1,
+			"color": "yellow"
+		},
+		{
+			"time": 96000,
+			"lane": 3,
+			"color": "blue"
+		},
+		{
+			"time": 142000,
+			"lane": 0,
+			"color": "yellow"
+		},
+		{
+			"time": 186220,
+			"lane": 2,
+			"color": "blue"
+		}
+	],
+	"prey": [
+		{
+			"time": 80920,
+			"lane": 1,
+			"color": "yellow"
+		},
+		{
+			"time": 160000,
+			"lane": 0,
+			"color": "yellow"
+		},
+		{
+			"time": 236000,
+			"lane": 2,
+			"color": "yellow"
+		}
+	],
+	"beathoven-(natsuki-mix)": [
+		{
+			"time": 50535.7,
+			"lane": 2,
+			"color": "red"
+		},
+		{
+			"time": 87857.1,
+			"lane": 1,
+			"color": "red"
+		}
+	],
+	"bad-apple": [
+		{
+			"time": 55434.8,
+			"lane": 1,
+			"color": "green"
+		},
+		{
+			"time": 138949.3,
+			"lane": 1,
+			"color": "green"
+		}
+	],
+	"bad-apple-sekai": [
+		{
+			"time": 55905.8,
+			"lane": 1,
+			"color": "green"
+		},
+		{
+			"time": 139420.3,
+			"lane": 1,
+			"color": "green"
+		}
+	],
+	"worship": [
+		{
+			"time": 21982.8,
+			"lane": 2,
+			"color": "blue"
+		},
+		{
+			"time": 83017.2,
+			"lane": 0,
+			"color": "blue"
+		}
+	],
+	"mondaylovania": [
+		{
+			"time": 20806.5,
+			"lane": 3,
+			"color": "red"
+		},
+		{
+			"time": 98407.3,
+			"lane": 1,
+			"color": "red"
+		}
+	],
+	"last-course": [
+		{
+			"time": 34400,
+			"lane": 0,
+			"color": "brown"
+		},
+		{
+			"time": 99500,
+			"lane": 3,
+			"color": "brown"
+		}
+	],
+	"im-talking-to-you": [
+		{
+			"time": 31573,
+			"lane": 0,
+			"color": "blue"
+		},
+		{
+			"time": 85744.4,
+			"lane": 1,
+			"color": "blue"
+		}
+	],
+	"endless-jp": [
+		{
+			"time": 97800,
+			"lane": 3,
+			"color": "purple"
+		},
+		{
+			"time": 164250,
+			"lane": 0,
+			"color": "purple"
+		}
+	],
+	"rolling-girl": [
+		{
+			"time": 101962.5,
+			"lane": 0,
+			"color": "orange"
+		},
+		{
+			"time": 163050,
+			"lane": 2,
+			"color": "orange"
+		}
+	],
+	"chaos": [
+		{
+			"time": 17447.4,
+			"lane": 0,
+			"color": "brown"
+		},
+		{
+			"time": 121578.9,
+			"lane": 1,
+			"color": "brown"
+		}
+	],
+	"midnight": [
+		{
+			"time": 38409.1,
+			"lane": 3,
+			"color": "green"
+		},
+		{
+			"time": 160636.4,
+			"lane": 3,
+			"color": "green"
+		}
+	],
+	"silly-billy": [
+		{
+			"time": 60000,
+			"lane": 3,
+			"color": "blue"
+		},
+		{
+			"time": 180433.5,
+			"lane": 0,
+			"color": "blue"
+		},
+		{
+			"time": 244595.4,
+			"lane": 2,
+			"color": "blue"
+		}
+	],
+	"barnacles": [
+		{
+			"time": 282954.4,
+			"lane": 0,
+			"color": "orange"
+		},
+		{
+			"time": 292167.6,
+			"lane": 2,
+			"color": "orange"
+		}
+	],
+	"larping-the-rooms": [
+		{
+			"time": 42031.2,
+			"lane": 0,
+			"color": "red"
+		},
+		{
+			"time": 98191.3,
+			"lane": 2,
+			"color": "red"
+		}
+	],
+	"powerscaling": [
+		{
+			"time": 88621.6,
+			"lane": 0,
+			"color": "brown"
+		},
+		{
+			"time": 183810.8,
+			"lane": 2,
+			"color": "brown"
+		}
+	],
+	"rempalago": [
+		{
+			"time": 164918.9,
+			"lane": 1,
+			"color": "blue"
+		},
+		{
+			"time": 240000,
+			"lane": 2,
+			"color": "blue"
+		}
+	],
+	"static": [
+		{
+			"time": 63500,
+			"lane": 1,
+			"color": "red"
+		},
+		{
+			"time": 205907.9,
+			"lane": 2,
+			"color": "red"
+		}
+	],
+	"looping-the-rooms": [
+		{
+			"time": 40046.3,
+			"lane": 3,
+			"color": "red"
+		},
+		{
+			"time": 88117.3,
+			"lane": 2,
+			"color": "red"
+		}
+	],
+	"sorry-missclick": [
+		{
+			"time": 130047.8,
+			"lane": 0,
+			"color": "purple"
+		},
+		{
+			"time": 139358.1,
+			"lane": 1,
+			"color": "purple"
+		},
+		{
+			"time": 147073.6,
+			"lane": 2,
+			"color": "purple"
+		}
+	],
+	"tetoris": [
+		{
+			"time": 47970.6,
+			"lane": 3,
+			"color": "yellow"
+		},
+		{
+			"time": 95823.5,
+			"lane": 1,
+			"color": "yellow"
+		}
+	],
+	"fatality": [
+		{
+			"time": 78375,
+			"lane": 1,
+			"color": "yellow"
+		},
+		{
+			"time": 130187.5,
+			"lane": 0,
+			"color": "yellow"
+		}
+	],
+	"zavodila": [
+		{
+			"time": 28636.4,
+			"lane": 2,
+			"color": "blue"
+		},
+		{
+			"time": 68068.2,
+			"lane": 1,
+			"color": "blue"
+		}
+	],
+	"fantasy-girl-01": [
+		{
+			"time": 50100,
+			"lane": 1,
+			"color": "brown"
+		},
+		{
+			"time": 165075,
+			"lane": 3,
+			"color": "brown"
+		}
+	],
+	"konton-boogie": [
+		{
+			"time": 42723.7,
+			"lane": 2,
+			"color": "red"
+		},
+		{
+			"time": 104118.4,
+			"lane": 1,
+			"color": "red"
+		}
+	],
+	"konton-boogie-sekai": [
+		{
+			"time": 38013.2,
+			"lane": 2,
+			"color": "red"
+		},
+		{
+			"time": 81967.1,
+			"lane": 0,
+			"color": "red"
+		}
+	],
+	"power-hour": [
+		{
+			"time": 48916.7,
+			"lane": 0,
+			"color": "brown"
+		},
+		{
+			"time": 162791.7,
+			"lane": 3,
+			"color": "brown"
+		}
+	],
+	"terminated": [
+		{
+			"time": 96088.2,
+			"lane": 1,
+			"color": "purple"
+		},
+		{
+			"time": 220058.8,
+			"lane": 2,
+			"color": "purple"
+		}
 	]
 }

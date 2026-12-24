@@ -1,0 +1,101 @@
+{
+	"animations": [
+		{
+			"anim": "singRIGHT",
+			"name": "Right",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-19,
+				-59
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "Down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-3,
+				-56
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "Left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				77,
+				-37
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "Idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "Up Alt0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				14,
+				74
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "Up0",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				40,
+				94
+			]
+		},
+		{
+			"anim": "hey",
+			"name": "Hey",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				12,
+				-3
+			]
+		}
+	],
+	"image": "characters/mew-mew/maddie-cutie",
+	"scale": 0.8,
+	"sing_duration": 4.5,
+	"healthicon": "mew-maddie",
+	"position": [
+		-40,
+		110
+	],
+	"camera_position": [
+		59,
+		85
+	],
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		159,
+		0,
+		255
+	],
+	"vocals_file": ""
+}

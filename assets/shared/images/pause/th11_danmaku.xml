@@ -3,19 +3,19 @@
 	<SubTexture name="dp_oval0000" x="57" y="0" width="55" height="445"/>
 	<SubTexture name="oval_red0000" x="0" y="0" width="55" height="445"/>
 	<SubTexture name="dp_title0000" x="246" y="599" width="147" height="39"/>
-	<SubTexture name="dp_title_sub0000" x="315" y="742" width="97" height="18"/>
+	<SubTexture name="dp_title_sub0000" x="465" y="742" width="97" height="18"/>
 	<SubTexture name="dp_resume0000" x="57" y="680" width="264" height="30"/>
-	<SubTexture name="dp_resume_sub0000" x="414" y="742" width="125" height="18"/>
+	<SubTexture name="dp_resume_sub0000" x="564" y="742" width="125" height="18"/>
 	<SubTexture name="dp_restart0000" x="395" y="599" width="277" height="39"/>
 	<SubTexture name="dp_restart_sub0000" x="306" y="712" width="140" height="21"/>
 	<SubTexture name="dp_exit0000" x="674" y="599" width="256" height="39"/>
-	<SubTexture name="dp_exit_sub0000" x="541" y="742" width="99" height="18"/>
+	<SubTexture name="dp_exit_sub0000" x="691" y="742" width="99" height="18"/>
 	<SubTexture name="dp_change0000" x="323" y="680" width="268" height="30"/>
 	<SubTexture name="dp_change_sub0000" x="448" y="712" width="144" height="21"/>
-	<SubTexture name="dp_extras_sub0000" x="642" y="742" width="116" height="18"/>
+	<SubTexture name="dp_extras_sub0000" x="792" y="742" width="116" height="18"/>
 	<SubTexture name="dp_map_sub0000" x="594" y="712" width="127" height="21"/>
 	<SubTexture name="go_continue0000" x="314" y="641" width="245" height="36"/>
-	<SubTexture name="go_continue_sub0000" x="760" y="742" width="68" height="17"/>
+	<SubTexture name="go_continue_sub0000" x="910" y="742" width="68" height="17"/>
 	<SubTexture name="go_title0000" x="593" y="680" width="219" height="28"/>
 	<SubTexture name="go_replay0000" x="561" y="641" width="144" height="36"/>
 	<SubTexture name="go_replay_sub0000" x="723" y="712" width="94" height="20"/>
@@ -23,9 +23,10 @@
 	<SubTexture name="go_retry_sub0000" x="819" y="712" width="131" height="20"/>
 	<SubTexture name="go_change0000" x="57" y="712" width="247" height="28"/>
 	<SubTexture name="go_change_sub0000" x="57" y="742" width="136" height="20"/>
-	<SubTexture name="go_extras_sub0000" x="830" y="742" width="108" height="17"/>
-	<SubTexture name="go_map_sub0000" x="195" y="742" width="118" height="20"/>
-	<SubTexture name="go_header0000" x="940" y="742" width="84" height="17"/>
+	<SubTexture name="go_boss_sub0000" x="195" y="742" width="148" height="20"/>
+	<SubTexture name="go_extras_sub0000" x="57" y="764" width="108" height="17"/>
+	<SubTexture name="go_map_sub0000" x="345" y="742" width="118" height="20"/>
+	<SubTexture name="go_header0000" x="167" y="764" width="84" height="17"/>
 	<SubTexture name="go_severely0000" x="57" y="556" width="98" height="41"/>
 	<SubTexture name="go_wounded0000" x="862" y="641" width="125" height="32"/>
 	<SubTexture name="over_castle10000" x="348" y="447" width="339" height="52"/>

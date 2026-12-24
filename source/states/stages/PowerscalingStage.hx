@@ -16,10 +16,16 @@ import states.stages.DustinStage.DustinZoomSprite;
  * Las posiciones del script van en coordenadas de Codename: las de los personajes sin el x/y de su XML (cnX/setCnPos).
  * Las imagenes estan recortadas y reducidas por tools/ports/bikini_horrors.py (ver BikiniStage.setFitScale): para
  * repetir las capas del espacio se usa la altura de la imagen original.
+ *
+ * Nuestro (W8, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): Bob da **punetazos** que se esquivan con ESPACIO (SpaceAttacks), en compases con pocas notas
+ * del jugador y nunca con una vineta en pantalla.
  */
 class PowerscalingStage extends BikiniStage
 {
 	static inline final DIR:String = 'powerscaling/bob_cave/';
+	/** Pasos (185 pulsos por minuto) en que llega cada punetazo (.claude/lineas/mundos/golpes.py). */
+	static final PUNCHES:Array<Int> = [168, 440, 616, 776, 1000, 1128, 1240, 1448, 1592, 1816, 2232, 2328, 2504];
+	var punches:states.stages.objects.SpaceAttacks;
 
 	var cave:FlxSprite;
 	var emerald:FlxSprite;
@@ -188,6 +194,21 @@ class PowerscalingStage extends BikiniStage
 		blackOverlay.scrollFactor.set();
 		blackOverlay.cameras = [camHUD];
 		play.add(blackOverlay);
+
+		var step:Float = Conductor.stepCrochet;
+		punches = new states.stages.objects.SpaceAttacks(play, 'w8/punch', [for (at in PUNCHES) at * step], step * 8);
+		punches.damage = 0.4;
+		punches.jumpHeight = 230;
+		punches.from = function() return centerOf(dad);
+		punches.to = function() return centerOf(boyfriend);
+	}
+
+	static function centerOf(char:objects.Character):Array<Float>
+	{
+		var mid:FlxPoint = char.getMidpoint();
+		var out:Array<Float> = [mid.x, mid.y];
+		mid.put();
+		return out;
 	}
 
 	function panel(name:String, scale:Float, alpha:Float):FlxSprite
@@ -217,6 +238,11 @@ class PowerscalingStage extends BikiniStage
 			boyfriend.angle = Math.cos(t / 2) * dadSineAmount / (50 * 1.2);
 		}
 		else if (bfPinned) setCnPos(boyfriend, 0, 0);
+		if (punches != null)
+		{
+			if (bfFly || bfPinned) boyfriend.y += punches.lift; // se acaba de colocar: el salto va encima
+			punches.update(elapsed);
+		}
 
 		// el giro de la escena y, encima, el de PlayScripts (BikiniStage.updateCameraTilt)
 		camAngle = FlxMath.lerp(camAngle, targetAngle, BikiniStage.fpsRatio(0.05, elapsed));
@@ -228,6 +254,7 @@ class PowerscalingStage extends BikiniStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
+		if (punches != null) punches.updatePost(elapsed);
 		darkLights.angle = -camGame.angle;
 	}
 

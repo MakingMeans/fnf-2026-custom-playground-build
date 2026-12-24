@@ -132,6 +132,13 @@ class BrokenRealityStage extends DustinStage
 	var justPressedZ:Bool;
 	/** En este ataque se pulso la tecla a mano: el botplay no ataca solo. */
 	var manualAttack:Bool;
+	/** Cat Ears: cuando toca cada ataque (ms); la barra y su sonido salen medio segundo antes. */
+	var earsTimes:Array<Float>;
+	#if debug
+	static var noDodge:Bool = Sys.args().contains('-nododge');
+	#else
+	static inline final noDodge:Bool = false;
+	#end
 	var lastAttackFrame:Int;
 	var stealCamera:Bool;
 	var camOffX:Float;
@@ -204,6 +211,7 @@ class BrokenRealityStage extends DustinStage
 		bodyStartSet = false;
 		trails = [];
 		imageCine = 0;
+		earsTimes = [];
 		inAttack = choiceVisible = justPressedZ = manualAttack = stealCamera = attackLock = didDamage = false;
 		attackerSpeed = 1;
 		targetFlip = -1;
@@ -282,6 +290,8 @@ class BrokenRealityStage extends DustinStage
 	{
 		super.createPost();
 		autoTitleCard = false; // sale en el paso 176
+		for (event in play.eventNotes)
+			if (event.event == 'CNE HScript Call' && event.value1.indexOf('doAttack') >= 0) earsTimes.push(event.strumTime);
 		hud.titleFadesHealth = false; // doHealthbarFade = false
 		hud.setReverse(true);
 		hud.hurtColor = 0xFFFF0000;
@@ -909,7 +919,9 @@ class BrokenRealityStage extends DustinStage
 			}
 			targetX += attackerSpeed * elapsed;
 			// botplay: ataca solo cuando el cursor pasa por el centro (salvo que en este ataque se haya pulsado a mano)
-			if (play.cpuControlled && !manualAttack && judgement == 2) justPressedZ = true;
+			if (play.cpuControlled && !manualAttack && !noDodge && judgement == 2) justPressedZ = true;
+			// carta o bloque cafe: el ESPACIO del ataque se pulsa solo en el centro (si no se ha pulsado antes)
+			if (!justPressedZ && judgement == 2 && play.autoDodge()) justPressedZ = true;
 			if (justPressedZ && judgement != -1)
 			{
 				didDamage = true;
@@ -918,6 +930,9 @@ class BrokenRealityStage extends DustinStage
 				choiceState++;
 				sound('snd_laz', 1);
 				judgeHealth(judgement);
+				#if debug
+				trace('BROKEN REALITY: ataque a ${Math.round(Conductor.songPosition) / 1000}s, nota $judgement');
+				#end
 				targetText.text = switch (judgement)
 				{
 					case 2: 'PERFECT!';
@@ -1059,6 +1074,16 @@ class BrokenRealityStage extends DustinStage
 	function updateAttack(elapsed:Float)
 	{
 		if (play.paused) return;
+		while (earsTimes.length > 0 && Conductor.songPosition >= earsTimes[0] - play.warnAhead() * 1000)
+		{
+			var late:Bool = Conductor.songPosition >= earsTimes.shift();
+			if (late || inAttack || play.warnAhead() <= 0) continue;
+			targetText.text = 'PRESS SPACE!';
+			targetText.color = FlxColor.WHITE;
+			desiredScale = 1;
+			desiredY = 0;
+			sound('snd_b', 0.35);
+		}
 		if (Controls.instance.justPressed('dodge') && !justPressedZ)
 		{
 			justPressedZ = true;

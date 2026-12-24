@@ -95,6 +95,8 @@ class BaseStage extends FlxBasic
 	public function opponentNoteHit(note:Note) {}
 	public function noteMiss(note:Note) {}
 	public function noteMissPress(direction:Int) {}
+	/** Se ha pulsado una tecla sin ninguna nota que tocar (con ghost tapping o sin el). */
+	public function ghostTap(direction:Int) {}
 
 	// Things to replace FlxGroup stuff and inject sprites directly into the state
 	function add(object:FlxBasic) return FlxG.state.add(object);

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="pink.png">
+<SubTexture name="pink down0000" x="2979" y="837" width="496" height="817" frameX="-372" frameY="-149" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink down0001" x="2979" y="0" width="544" height="837" frameX="-351" frameY="-125" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink idle0000" x="1561" y="0" width="709" height="875" frameX="-296" frameY="-86" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink idle0001" x="0" y="916" width="709" height="875" frameX="-296" frameY="-86" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink idle0002" x="709" y="916" width="709" height="875" frameX="-296" frameY="-86" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink idle0003" x="1418" y="916" width="709" height="875" frameX="-296" frameY="-86" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink idle0004" x="2270" y="0" width="709" height="875" frameX="-296" frameY="-86" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink idle0005" x="2270" y="875" width="709" height="875" frameX="-296" frameY="-86" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink idle0006" x="1561" y="0" width="709" height="875" frameX="-296" frameY="-86" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink left0000" x="1318" y="1791" width="485" height="840" frameX="-278" frameY="-109" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink left0001" x="0" y="1791" width="514" height="856" frameX="-267" frameY="-95" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink right0000" x="1803" y="1791" width="834" height="838" frameX="-151" frameY="-121" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink right0001" x="514" y="1791" width="804" height="850" frameX="-189" frameY="-105" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink up0000" x="0" y="0" width="784" height="916" frameX="-273" frameY="-40" frameWidth="1600" frameHeight="1200" />
+<SubTexture name="pink up0001" x="784" y="0" width="777" height="887" frameX="-279" frameY="-68" frameWidth="1600" frameHeight="1200" />
+</TextureAtlas>

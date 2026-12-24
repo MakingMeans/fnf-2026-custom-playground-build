@@ -8,7 +8,8 @@ import substates.GameOverSubstate;
  * Last Course (Mario's Madness V2), escenario "turmoilsweep". Port de su PlayState.hx:
  *  - Sin cuenta atrás ni HUD al principio (aparece en el paso 128) y fundido desde negro.
  *  - "Turmoil Attack": tres avisos y, al tercer pulso, el lengüetazo. Se esquiva con la tecla de
- *    esquivar (ESPACIO por defecto; 0,4 s de protección y 1 s de espera). Si pilla, quita 1.2 de vida.
+ *    esquivar (ESPACIO por defecto; 0,4 s de protección y 1 s de espera). Si pilla, quita 1.2 de vida. Los golpes se cuentan en
+ *    `play.attackHits` (misión de W7: ninguno); la carta y el bloque café esquivan solos y las Cat Ears avisan medio segundo antes (23/12/2026).
  *  - Cada nota de Turmoil quita 0.015 de vida mientras quede al menos 0.4.
  *  - Game over: el BF goomba reaparece poco a poco antes de poder reintentar.
  */
@@ -20,6 +21,13 @@ class TurmoilSweep extends MarioStage
 	var blackBar:FlxSprite;
 	var isDodging:Bool;
 	var dodgeCooldown:Bool;
+	/** Cat Ears: cuando empieza cada ataque (ms). */
+	var earsTimes:Array<Float>;
+	#if debug
+	static var noDodge:Bool = Sys.args().contains('-nododge');
+	#else
+	static inline final noDodge:Bool = false;
+	#end
 
 	override function create()
 	{
@@ -28,6 +36,7 @@ class TurmoilSweep extends MarioStage
 		setCameraPoints([970, 550, 0.9, 30], [420, 500, 0.9, 30]);
 		songAuthor = 'FriedFrick ft. Sandi';
 		isDodging = dodgeCooldown = false;
+		earsTimes = [];
 		play.skipCountdown = true; // la canción empieza sin cuenta atrás
 		GameOverSubstate.custom = new TurmoilGameOver();
 
@@ -64,6 +73,9 @@ class TurmoilSweep extends MarioStage
 
 	override function createPost()
 	{
+		play.attackHits = 0; // esta cancion tiene ataques
+		for (event in play.eventNotes) if (event.event == 'Turmoil Attack') earsTimes.push(event.strumTime);
+
 		// Turmoil va delante de BF
 		remove(dadGroup, true);
 		insert(members.indexOf(boyfriendGroup) + 1, dadGroup);
@@ -93,6 +105,10 @@ class TurmoilSweep extends MarioStage
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+
+		// Cat Ears: un aviso de mas, antes de los tres
+		while (earsTimes.length > 0 && Conductor.songPosition >= earsTimes[0] - play.warnAhead() * 1000)
+			if (Conductor.songPosition < earsTimes.shift() && play.warnAhead() > 0) play.earsCue();
 
 		if (Controls.instance.justPressed('dodge') && !play.inCutscene && !play.endingSong && !isDodging && !dodgeCooldown
 			&& !play.cpuControlled && !play.startingSong)
@@ -171,12 +187,24 @@ class TurmoilSweep extends MarioStage
 			{
 				// el último ataque ("Char Attack", paso 1752) llega 0.4 s después de que acabe la música:
 				// con la canción ya terminada no quita vida (si no, BF podía morir camino del mapa)
-				if (!isDodging && !play.cpuControlled && !play.endingSong)
+				if (!isDodging && (!play.cpuControlled || noDodge) && !play.endingSong)
 				{
-					boyfriend.playAnim('singRIGHTmiss', true);
-					eventTweens.push(FlxTween.tween(play, {health: play.health - 1.2}, 0.2, {ease: FlxEase.quadOut}));
+					if (play.autoDodge()) // carta o bloque cafe
+					{
+						if (play.cardDodgedLast) play.attackHits++; // con la carta, para la estrella cuenta como golpe
+						boyfriend.playAnim('dodge', true);
+						boyfriend.specialAnim = true;
+						button.animation.play('press');
+						eventTimers.push(new FlxTimer().start(0.4, function(_) boyfriend.specialAnim = false));
+					}
+					else
+					{
+						play.attackHits++;
+						boyfriend.playAnim('singRIGHTmiss', true);
+						eventTweens.push(FlxTween.tween(play, {health: play.health - 1.2}, 0.2, {ease: FlxEase.quadOut}));
+					}
 				}
-				if (play.cpuControlled)
+				if (play.cpuControlled && !noDodge)
 				{
 					button.animation.play('press');
 					boyfriend.playAnim('dodge', true);

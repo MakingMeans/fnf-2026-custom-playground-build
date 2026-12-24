@@ -198,6 +198,15 @@ class CrossedOutStage extends BaseStage
 	var dodgeEvent:Bool = false;
 	var dodgeType:String = '';
 	var pressedSpace:Bool = false;
+	/** Pasos de las esquivas de esta cancion y las ya lanzadas (con las Cat Ears empiezan un poco antes de su paso). */
+	static final CUP_DODGES:Array<Int> = [843, 971];
+	static final SANS_DODGES:Array<Int> = [1041, 1191];
+	var dodgesDone:Array<Int> = [];
+	#if debug
+	static var noDodge:Bool = Sys.args().contains('-nododge');
+	#else
+	static inline final noDodge:Bool = false;
+	#end
 	var canPressSpace:Bool = false;
 
 	var bumpRate:Int = 8;
@@ -659,6 +668,8 @@ class CrossedOutStage extends BaseStage
 	{
 		if (PEW_STEPS.contains(s)) startCupheadShoot();
 		if (CUTOUT_STEPS.contains(s)) triggerJumpscare();
+		dodgeAt(s, CUP_DODGES, function(lead) startDodge('cuphead', lead));
+		dodgeAt(s, SANS_DODGES, function(lead) startDodge('sans', lead));
 		switch (s)
 		{
 			case 501:
@@ -667,8 +678,6 @@ class CrossedOutStage extends BaseStage
 			case 766:
 				changeChars(s);
 				cupMad();
-			case 843 | 971:
-				startDodge('cuphead');
 			case 1023:
 				setCams(false);
 				FlxG.sound.play(Paths.sound(SND + 'sans/countdown'), 0.75);
@@ -682,8 +691,6 @@ class CrossedOutStage extends BaseStage
 				// en la ruta normal atacar a Sans no hace nada (es lo que abre la genocida): solo la esquiva
 				dodgeIcon.alpha = 1;
 				placeSansMechs();
-			case 1041 | 1191:
-				startDodge('sans');
 			case 1265:
 				faceOpponent = true;
 				if (hall != null) FlxTween.tween(hall, {alpha: 0}, 0.75);
@@ -1122,6 +1129,7 @@ class CrossedOutStage extends BaseStage
 		FlxG.sound.play(Paths.sound(SND + 'bendy/cutout'), 0.45);
 		var i:Int = FlxG.random.int(0, 3);
 		cutout.setPosition(CUTOUT_POS[i][0], CUTOUT_POS[i][1]);
+		if (play.distractionsHidden()) return; // carta o bloque verde: suena, pero no tapa nada
 		cutout.alpha = 1;
 		cutout.animation.play('cut$i', true);
 	}
@@ -1453,8 +1461,34 @@ class CrossedOutStage extends BaseStage
 	}
 
 	// ------------------------------------------------------------------ esquivas
+	/**
+	 * Lanza las esquivas de `steps` al llegar su paso. Con las Cat Ears, medio segundo antes (o en cuanto acabe la anterior o el cambio de
+	 * acto, si caen en medio): `start` recibe los segundos que faltan hasta su sitio, y el golpe llega cuando siempre.
+	 */
+	function dodgeAt(s:Int, steps:Array<Int>, start:Float->Void)
+	{
+		var early:Int = Math.round(play.warnAhead() * 1000 / Conductor.stepCrochet);
+		for (at in steps)
+		{
+			if (at < s || at > s + early || dodgeEvent || dodgesDone.contains(at)) continue;
+			if (at > s && Lambda.exists(needSteps, act -> act >= s && act <= at)) continue;
+			dodgesDone.push(at);
+			start((at - s) * Conductor.stepCrochet / 1000);
+		}
+	}
+
+	/** Si el ataque se esquiva: se ha pulsado, lo hace el bot (con `-nododge`, no) o lo hacen la carta o el bloque cafe. */
+	function dodgesIt():Bool
+	{
+		var dodged:Bool = pressedSpace || (play.cpuControlled && !noDodge) || play.autoDodge();
+		#if debug
+		trace('ESQUIVA $dodgeType a ${Math.round(Conductor.songPosition) / 1000}s: ${dodged ? 'si' : 'NO'}');
+		#end
+		return dodged;
+	}
+
 	/** dodgeAttackEvent: el hadoken de Cuphead o los huesos de Sans; Espacio a tiempo (o bot) y se esquiva. */
-	function startDodge(type:String)
+	function startDodge(type:String, lead:Float = 0)
 	{
 		if (dodgeEvent) return;
 		if (type == 'cuphead' && !cupheadAssets) return;
@@ -1472,17 +1506,19 @@ class CrossedOutStage extends BaseStage
 				alarm.alpha = 1;
 				alarm.animation.play('play', true);
 			}
-			waitTime = Conductor.crochet / 500;
+			waitTime = Conductor.crochet / 500 + lead;
 		}
 		else
 		{
-			waitTime = 0.7;
-			if (dad.hasAnimation('attack2'))
+			waitTime = 0.7 + lead;
+			if (lead > 0) play.earsCue();
+			later(lead, function()
 			{
+				if (!dad.hasAnimation('attack2')) return;
 				dad.playAnim('attack2', true);
 				dad.specialAnim = true;
-			}
-			new FlxTimer().start(0.5, function(_)
+			});
+			new FlxTimer().start(0.5 + lead, function(_)
 			{
 				if (hadoken == null) return;
 				var mid:FlxPoint = dad.getMidpoint();
@@ -1503,6 +1539,13 @@ class CrossedOutStage extends BaseStage
 		new FlxTimer().start(waitTime, function(_) endDodge());
 	}
 
+	/** En `time` segundos; con 0, ya. */
+	function later(time:Float, action:Void->Void)
+	{
+		if (time > 0) new FlxTimer().start(time, function(_) action());
+		else action();
+	}
+
 	function endDodge()
 	{
 		var type:String = dodgeType;
@@ -1514,7 +1557,7 @@ class CrossedOutStage extends BaseStage
 			alarm.animation.finishCallback = function(_) alarm.alpha = 0.0001;
 			FlxG.sound.play(Paths.sound(SND + 'sans/sansattack'));
 		}
-		if (pressedSpace || play.cpuControlled)
+		if (dodgesIt())
 		{
 			FlxG.sound.play(Paths.sound(SND + (type == 'sans' ? 'sans/dodge' : 'cup/dodge')));
 			chromPulse(0.002, 0, 0.3);
@@ -1666,7 +1709,7 @@ class CrossedOutStage extends BaseStage
 		if (inkTween != null) inkTween.cancel();
 		if (inkObj != null)
 		{
-			inkObj.alpha = 1;
+			inkObj.alpha = play.distractionsHidden() ? 0 : 1; // carta o bloque verde: no se ve (la quinta mata igual)
 			if (inkProg < 4)
 			{
 				inkObj.loadGraphic(Paths.image(IMG + 'bendy/Damage0' + (inkProg + 1)));

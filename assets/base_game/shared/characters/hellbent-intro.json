@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				150,
+				45
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "left"
+		},
+		{
+			"offsets": [
+				79,
+				-6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "down"
+		},
+		{
+			"offsets": [
+				45,
+				56
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "up"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				57,
+				19
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "rigth",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				0,
+				0
+			],
+			"anim": "idle",
+			"fps": 26,
+			"name": "idle",
+			"indices": []
+		},
+		{
+			"offsets": [
+				0,
+				25
+			],
+			"loop": false,
+			"fps": 26,
+			"anim": "risa",
+			"indices": [],
+			"name": "risa"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/hellbent/intro",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "hellbent-lordx",
+	"flip_x": false,
+	"healthbar_colors": [
+		60,
+		60,
+		88
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 10,
+	"scale": 1
+}

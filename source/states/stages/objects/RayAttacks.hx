@@ -85,10 +85,10 @@ class RayAttacks
 			var double:Bool = i + 1 < SHOTS.length && SHOTS[i + 1] - shot == 4;
 			if (!second)
 			{
-				actions.push({step: shot - 8, fire: false, double: double, teach: i < TEACH});
-				actions.push({step: shot - 4, fire: false, double: double, teach: i < TEACH});
+				actions.push({step: shot - 8, fire: false, double: double, teach: i < TEACH, first: true});
+				actions.push({step: shot - 4, fire: false, double: double, teach: i < TEACH, first: false});
 			}
-			actions.push({step: shot, fire: true, double: false, teach: i < TEACH});
+			actions.push({step: shot, fire: true, double: false, teach: i < TEACH, first: false});
 		}
 
 		for (sound in ['qt/alert', 'qt/alertDouble', 'qt/dodge01', 'qt/sawbladeHit', 'crossedout/shared/laser']) Paths.sound(sound);
@@ -148,7 +148,9 @@ class RayAttacks
 	public function update(elapsed:Float)
 	{
 		var step:Float = play.curDecStep;
-		while (next < actions.length && step >= actions[next].step)
+		// Cat Ears: el primer aviso de cada rayo, medio segundo antes
+		var early:Float = play.warnAhead() * 1000 / Conductor.stepCrochet;
+		while (next < actions.length && step >= actions[next].step - (actions[next].first ? early : 0))
 		{
 			var action:RayAction = actions[next++];
 			if (step - action.step > 2 || play.endingSong || play.isDead) continue; // saltados (empezar a mitad de cancion)
@@ -212,6 +214,9 @@ class RayAttacks
 
 	function warn(action:RayAction)
 	{
+		#if debug
+		trace('RAYO: aviso a ${Math.round(Conductor.songPosition) / 1000}s (disparo en el paso ${action.first ? action.step + 8 : action.step + 4})');
+		#end
 		FlxG.sound.play(Paths.sound(action.double ? 'qt/alertDouble' : 'qt/alert'), 0.8);
 		alert.visible = true;
 		alert.animation.play(action.double ? 'alertDOUBLE' : 'alert', true);
@@ -235,13 +240,20 @@ class RayAttacks
 		play.camGame.shake(0.006, 0.18);
 		play.camHUD.shake(0.002, 0.18);
 		if (play.cpuControlled && !noDodge) dodge();
-		else if (!dodging && play.blockDodges()) dodge(); // bloque cafe: esquiva solo, y no cuenta como golpe
-		else if (!dodging && play.cardDodges())
-		{
-			dodge(); // carta cafe: esquiva sola, pero la estrella 'dodge' lo cuenta como golpe (decision del usuario, 20/12)
-			play.attackHits++;
-		}
-		new FlxTimer().start(HIT_DELAY / play.playbackRate, function(_) if (!dodging) hit(teach));
+		else saved();
+		// se pregunta otra vez al llegar: quien esquivo un poco pronto puede haber vuelto ya a su sitio
+		new FlxTimer().start(HIT_DELAY / play.playbackRate, function(_) if (!saved()) hit(teach));
+	}
+
+	/** Si no le da: esta esquivando, o lo esquivan solos el bloque (no cuenta como golpe) o la carta cafe (la estrella 'dodge' si lo
+		cuenta: decision del usuario, 20/12). */
+	function saved():Bool
+	{
+		if (dodging) return true;
+		if (play.isDead || play.endingSong || !play.autoDodge()) return false;
+		dodge();
+		if (play.cardDodgedLast) play.attackHits++;
+		return true;
 	}
 
 	function hit(teach:Bool)
@@ -295,6 +307,8 @@ class RayAttacks
 typedef RayAction =
 {
 	var step:Int;
+	/** El primer aviso del rayo: con las Cat Ears sale antes. */
+	var first:Bool;
 	var fire:Bool;
 	var double:Bool;
 	var teach:Bool;

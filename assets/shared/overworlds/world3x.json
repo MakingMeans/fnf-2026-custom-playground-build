@@ -44,9 +44,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "So Sorry",
+			"song": "so-sorry",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -70,9 +70,9 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 0,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Mew 4 Mew",
+			"song": "mew-4-mew",
+			"week": "fp_mew_mew",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -85,7 +85,8 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"remix": "mew-4-mew-(meaner-mix)"
 		},
 		{
 			"id": "castillo",
@@ -96,9 +97,9 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 0,
-			"name": "Homeward Castle",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "World of Chaos",
+			"song": "world-of-chaos",
+			"week": "world1",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -111,7 +112,8 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"keyItem": "love_letter"
 		},
 		{
 			"id": "x3-3",
@@ -122,9 +124,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Future Sound",
+			"song": "future-sound",
+			"week": "fp_project_funkin",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -418,9 +420,9 @@
 		"zones": [
 			{
 				"x": 16,
-				"y": 60,
+				"y": 7,
 				"w": 240,
-				"h": 84,
+				"h": 137,
 				"color": "B8B0E8"
 			}
 		]

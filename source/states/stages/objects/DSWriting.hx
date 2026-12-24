@@ -1,5 +1,7 @@
 package states.stages.objects;
 
+import backend.InputFormatter;
+import flixel.input.gamepad.FlxGamepadInputID;
 import flixel.util.FlxDestroyUtil;
 import haxe.ds.Vector;
 import haxe.io.Bytes;
@@ -38,6 +40,11 @@ typedef DSScore =
  *  - Al acabar cada palabra se ve la nota (p. ej. "87.4%  GREAT!").
  * Todos los números que deciden la dificultad están arriba, en "Ajustes".
  *
+ * Con mando (23/12/2026, decisión del usuario): el stick izquierdo mueve el lápiz y un botón pinta mientras se mantiene (el de
+ * Esquivar: LB o RB; si alguien ha puesto ahí una nota, el primer botón de atrás que quede libre: `drawButtons`). El lápiz sale a la
+ * izquierda de la palabra, no se sale de la hoja y debajo dice qué botón es. Sale si lo último que se ha usado es un mando, o en cuanto se
+ * mueve el stick o se pulsa el botón; el ratón vuelve a mandar al pulsarlo, y con él todo es igual que siempre.
+ *
  * La palabra se pinta con la fuente del mod (arial-rounded-mt-bold.ttf) y de esa misma imagen salen la guía y la
  * máscara con la que se puntúa: lo que se ve es exactamente lo que cuenta.
  */
@@ -70,6 +77,11 @@ class DSWriting
 	public static var RESULT_TIME:Float = 3;
 	/** -autodraw: parte del tiempo de calcar que tarda el trazado automático. */
 	public static var AUTODRAW_SPAN:Float = 0.75;
+	/** Mando: velocidad del lápiz con el stick a tope (px de la hoja por segundo). */
+	public static var PAD_SPEED:Float = 430;
+	/** Mando: zona muerta del stick, y curva (más de 1 = a medio stick va más despacio, para las curvas de las letras). */
+	public static var PAD_DEAD:Float = 0.2;
+	public static var PAD_CURVE:Float = 1.6;
 
 	public static inline var INK_COLOR:FlxColor = 0xFF0000FF; // azul del mod
 	/** Colores de la guía (tiñen una imagen blanca): gris (thetext del mod) y rosa ("criminal", thetextC). */
@@ -122,6 +134,22 @@ class DSWriting
 	var mousePoint:FlxPoint = FlxPoint.get();
 	var rowRect:Rectangle = new Rectangle();
 
+	/** Ahora escribe el mando: se ven su lápiz (en px de la hoja) y su ayuda, y el cursor del ratón no. */
+	var padMode:Bool = false;
+	var padX:Float = 0;
+	var padY:Float = 0;
+	var pencil:FlxSprite;
+	var padHint:FlxText;
+	#if debug
+	/** `-ds-pad [0-1]` (solo debug): el stick y el botón reciben valores inventados, como de alguien que repasa las letras con el
+		stick a esa inclinación (0,75). Pasa por lo mismo que un mando de verdad. */
+	public static var padTest(default, null):Bool = Sys.args().contains('-ds-pad');
+	var testLeft:Bytes;
+	var testX:Float = 0;
+	var testY:Float = 0;
+	var testTime:Float = 0;
+	#end
+
 	var autoStrokes:Array<Array<Float>> = [];
 	var autoDone:Int = 0;
 	var autoTime:Float = 0;
@@ -158,7 +186,18 @@ class DSWriting
 		resultText.borderSize = 3;
 		resultText.visible = false;
 
-		sprites = [paper, guide, canvas, timerText, resultText];
+		// (sin caché en la GPU: PiracyStage necesita esta misma imagen legible para el cursor del ratón)
+		pencil = new FlxSprite().loadGraphic(Paths.image('no-party/cursor', null, false));
+		pencil.scale.set(2, 2);
+		pencil.updateHitbox();
+		pencil.antialiasing = false;
+		pencil.visible = false;
+
+		padHint = new FlxText(PAPER_X, 0, w, '', 20);
+		padHint.setFormat(Paths.font('BIOSNormal.ttf'), 20, FlxColor.BLACK, CENTER);
+		padHint.visible = false;
+
+		sprites = [paper, guide, canvas, timerText, padHint, pencil, resultText];
 		for (spr in sprites)
 		{
 			spr.scrollFactor.set();
@@ -178,6 +217,7 @@ class DSWriting
 		if (tracing) finish(); // si aún quedaba una palabra, se puntúa ya
 		cancelAll();
 		word = text;
+		setPad(false);
 		alarm = (word == 'criminal');
 		resultText.visible = false;
 		guide.visible = canvas.visible = timerText.visible = false;
@@ -202,6 +242,7 @@ class DSWriting
 		guide.visible = canvas.visible = timerText.visible = true;
 		timerText.text = formatTime(timeLeft);
 		if (autodraw >= 0) planAutodraw();
+		else preparePad();
 	}
 
 	/** Disparador 6 de la canción: la guía de "criminal" parpadea entre rosa y gris. */
@@ -221,7 +262,7 @@ class DSWriting
 		if (!tracing) return;
 
 		if (autodraw >= 0) stepAutodraw(elapsed);
-		else readMouse();
+		else if (!readPad(elapsed)) readMouse();
 
 		timeLeft -= elapsed;
 		if (timeLeft <= 0) finish();
@@ -233,6 +274,8 @@ class DSWriting
 		guide.setPosition(paper.x, paper.y);
 		canvas.setPosition(paper.x, paper.y);
 		timerText.y = paper.y + 11;
+		padHint.y = paper.y + h - 36;
+		pencil.setPosition(paper.x + padX, paper.y + padY);
 	}
 
 	function readMouse()
@@ -252,12 +295,179 @@ class DSWriting
 		lastY = y;
 	}
 
+	// ===== Mando =====
+
+	/** Los botones que pintan: los de Esquivar que no sean también de una nota; si no queda ninguno, el primero de atrás que esté libre. */
+	static function drawButtons():Array<FlxGamepadInputID>
+	{
+		var notes:Array<FlxGamepadInputID> = [];
+		for (action in ['note_left', 'note_down', 'note_up', 'note_right'])
+			notes = notes.concat(ClientPrefs.gamepadBinds.get(action) ?? []);
+		var free:FlxGamepadInputID->Bool = button -> button != FlxGamepadInputID.NONE && !notes.contains(button);
+		var out:Array<FlxGamepadInputID> = (ClientPrefs.gamepadBinds.get('dodge') ?? []).filter(free);
+		if (out.length > 0) return out;
+		return [FlxGamepadInputID.LEFT_SHOULDER, FlxGamepadInputID.RIGHT_SHOULDER, FlxGamepadInputID.LEFT_TRIGGER, FlxGamepadInputID.RIGHT_TRIGGER]
+			.filter(free).slice(0, 1);
+	}
+
+	/** Al empezar a calcar: el lápiz del mando, al principio de la palabra; se ve ya si lo último que se ha usado es un mando. */
+	function preparePad()
+	{
+		padX = 0;
+		while (padX < w - 1 && !columnHasWord(Std.int(padX))) padX++;
+		padY = WORD_CENTER_Y;
+		var on:Bool = backend.DanmakuKeys.pad() && FlxG.gamepads.numActiveGamepads > 0;
+		#if debug
+		if (padTest || backend.DanmakuKeys.forcePad) on = true;
+		if (padTest)
+		{
+			testLeft = Bytes.alloc(w * h);
+			testLeft.blit(0, core, 0, core.length);
+			testX = testY = testTime = 0;
+		}
+		#end
+		setPad(on);
+		syncToPaper();
+	}
+
+	function columnHasWord(x:Int):Bool
+	{
+		for (y in 0...h) if (wordMask.get(y * w + x) == 1) return true;
+		return false;
+	}
+
+	function setPad(on:Bool)
+	{
+		if (on) // el nombre del botón, en cada palabra: puede haberse conectado otro mando
+		{
+			var names:Array<String> = [for (button in drawButtons()) InputFormatter.getGamepadName(button).toUpperCase()];
+			padHint.text = 'L STICK: MOVE   HOLD ' + (names.length > 0 ? names[0] : '---') + ': DRAW';
+		}
+		pencil.visible = padHint.visible = on;
+		if (on == padMode) return;
+		padMode = on;
+		stroking = false; // el trazo de uno no se une con el del otro
+		FlxG.mouse.visible = !on;
+	}
+
+	/** El stick y el botón de pintar. Devuelve false si ahora manda el ratón. */
+	function readPad(elapsed:Float):Bool
+	{
+		var x:Float = 0;
+		var y:Float = 0;
+		var draw:Bool = false;
+		var buttons:Array<FlxGamepadInputID> = null;
+		for (pad in FlxG.gamepads.getActiveGamepads())
+		{
+			if (pad == null) continue;
+			var px:Float = pad.getXAxis(FlxGamepadInputID.LEFT_ANALOG_STICK);
+			var py:Float = pad.getYAxis(FlxGamepadInputID.LEFT_ANALOG_STICK);
+			if (px * px + py * py > x * x + y * y)
+			{
+				x = px;
+				y = py;
+			}
+			if (buttons == null) buttons = drawButtons();
+			for (button in buttons) if (pad.checkStatus(button, flixel.input.FlxInput.FlxInputState.PRESSED)) draw = true;
+		}
+		#if debug
+		if (padTest)
+		{
+			draw = testStick(elapsed);
+			x = testX;
+			y = testY;
+		}
+		#end
+		var tilt:Float = Math.min(1, Math.sqrt(x * x + y * y));
+		var mouse:Bool = FlxG.mouse.pressed || (FlxG.mouse.justMoved && tilt <= PAD_DEAD && !draw);
+		#if debug
+		if (padTest) mouse = false;
+		#end
+		if (mouse)
+		{
+			if (padMode) setPad(false);
+			return false;
+		}
+		if (!padMode)
+		{
+			if (tilt <= PAD_DEAD && !draw) return false;
+			setPad(true);
+		}
+
+		var nx:Float = padX;
+		var ny:Float = padY;
+		if (tilt > PAD_DEAD)
+		{
+			var length:Float = Math.sqrt(x * x + y * y);
+			var step:Float = PAD_SPEED * Math.pow((tilt - PAD_DEAD) / (1 - PAD_DEAD), PAD_CURVE) * elapsed;
+			nx = FlxMath.bound(padX + x / length * step, 0, w - 1);
+			ny = FlxMath.bound(padY + y / length * step, 0, h - 1);
+		}
+		if (draw)
+		{
+			if (!stroking) stamp(padX, padY, true);
+			if (nx != padX || ny != padY) segment(padX, padY, nx, ny, true);
+		}
+		stroking = draw;
+		lastX = padX = nx;
+		lastY = padY = ny;
+		pencil.setPosition(paper.x + padX, paper.y + padY);
+		return true;
+	}
+
+	#if debug
+	/** El stick inventado de `-ds-pad`: va a lo más cercano del alma de las letras que quede sin tinta, con un pulso que se desvía y 60 ms de
+		retraso; pinta mientras va por dentro de la palabra. Deja el stick en testX, testY y devuelve si pinta. */
+	function testStick(elapsed:Float):Bool
+	{
+		var reach:Float = BRUSH_RADIUS + COVER_TOLERANCE - 1;
+		if (stroking)
+			for (y in Std.int(Math.max(0, padY - reach))...Std.int(Math.min(h, padY + reach + 1)))
+				for (x in Std.int(Math.max(0, padX - reach))...Std.int(Math.min(w, padX + reach + 1)))
+					if ((x - padX) * (x - padX) + (y - padY) * (y - padY) <= reach * reach) testLeft.set(y * w + x, 0);
+		var best:Float = Math.POSITIVE_INFINITY;
+		var tx:Int = -1;
+		var ty:Int = -1;
+		for (y in 0...h)
+			for (x in 0...w)
+			{
+				if (testLeft.get(y * w + x) != 1) continue;
+				var d:Float = (x - padX) * (x - padX) + (y - padY) * (y - padY);
+				if (d >= best) continue;
+				best = d;
+				tx = x;
+				ty = y;
+			}
+		testTime += elapsed;
+		var wantX:Float = 0;
+		var wantY:Float = 0;
+		var draw:Bool = false;
+		if (tx >= 0)
+		{
+			var args:Array<String> = Sys.args();
+			var tilt:Float = Std.parseFloat(args[args.indexOf('-ds-pad') + 1]);
+			if (Math.isNaN(tilt)) tilt = 0.75;
+			var dist:Float = Math.sqrt(best);
+			draw = dist < reach * 1.6 && wordMask.get(Std.int(padY) * w + Std.int(padX)) == 1;
+			if (!draw && dist > 60) tilt = 1;
+			var angle:Float = Math.atan2(ty - padY, tx - padX) + 0.25 * Math.sin(testTime * 5.3) + 0.12 * Math.sin(testTime * 13.7);
+			wantX = Math.cos(angle) * tilt;
+			wantY = Math.sin(angle) * tilt;
+		}
+		var k:Float = Math.min(1, elapsed / 0.06);
+		testX += (wantX - testX) * k;
+		testY += (wantY - testY) * k;
+		return draw;
+	}
+	#end
+
 	/** Se acabó el tiempo: nota, la hoja se va y el resultado se queda RESULT_TIME s. */
 	function finish()
 	{
 		tracing = false;
 		stroking = false;
 		var result:DSScore = computeScore();
+		setPad(false);
 		guide.visible = canvas.visible = timerText.visible = false;
 		clearInk();
 		showResult(result);

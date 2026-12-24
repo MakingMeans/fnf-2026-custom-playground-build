@@ -1,15 +1,15 @@
 {
 	"castle": "Castle 10",
 	"place": "Sunken Chorus",
-	"subtitle": "A Song Beneath the Water",
-	"intro": "The swamp is humming a song",
-	"name": "Mystia Lorelei",
-	"boss": "mystia",
-	"color": "#C070FF",
+	"subtitle": "Miracles Sold Separately",
+	"intro": "A shrine is recruiting in the swamp",
+	"name": "Sanae Kochiya",
+	"boss": "sanae",
+	"color": "#5CE08C",
 	"music": "danmaku/castle10_stage",
 	"musicBoss": "danmaku/castle10_boss",
 	"musicTitle": "Higan Retour ~ Riverside View (Touhou 9: Phantasmagoria of Flower View)",
-	"bossTitle": "Deaf to All but the Song ~ Flower Mix (Touhou 9: Phantasmagoria of Flower View)",
+	"bossTitle": "Faith is for the Transient People (Touhou 10: Mountain of Faith)",
 	"power": 3,
 	"bossAt": 56,
 	"waves": [
@@ -30,26 +30,32 @@
 		{"at": 48, "enemy": "nenuphar", "path": "nenuphar", "x": [60, 196], "y": -16, "count": 2, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
 		{"at": 50, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 16, "patterns": ["S3_CIRCLE_BALL_GREEN_H"]}
 	],
+	"midboss": {"at": 25.5, "boss": "mystia", "name": "Mystia Lorelei", "color": "#C070FF", "phases": [
+		{"bar": 0, "hp": 400, "time": 30, "move": "sides", "drift": 85, "every": 3.5, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_RAIN_BALL_GREEN_L", "S3_MYSTIA_BOSS_RAIN_ORB_PURPLE_L", "S3_MYSTIA_BOSS_FEATHER_CIRCLE_L"]}
+	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "happy", "text": "Chin chin~!\nYou again!"},
-			{"who": "player", "face": "neutral", "text": "You moved your stand\nto a swamp?"},
-			{"who": "boss", "text": "The acoustics are\namazing here! Listen!"},
-			{"who": "player", "face": "angry", "text": "I can't see anything\nwhen you sing!"},
-			{"who": "boss", "face": "happy", "text": "That's the encore~!"}
+			{"who": "boss", "face": "happy", "text": "Welcome! First visit to our swamp branch?"},
+			{"who": "player", "face": "confused", "text": "You opened a shrine in a swamp?"},
+			{"who": "boss", "face": "confident", "text": "Free frogs, free snakes, one miracle per household!"},
+			{"who": "player", "face": "neutral", "text": "I passed your choir. It tried to kill me."},
+			{"who": "boss", "face": "worried", "text": "Ah, Mystia is... still in training."},
+			{"who": "player", "face": "angry", "text": "This is about the donations, isn't it?"},
+			{"who": "boss", "face": "determined", "text": "It is about faith! ...And, yes, the donations."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "happy", "text": "Chin chin~! Paying\nthis time?"},
-			{"who": "player", "face": "playful", "text": "Nope! But I'll give\nya a review."},
-			{"who": "boss", "text": "A good one?"},
-			{"who": "player", "face": "happy", "text": "Five stars, would\nsteal again, ze!"},
-			{"who": "boss", "face": "happy", "text": "THAT'S NOT A REVIEW!"}
+			{"who": "boss", "face": "happy", "text": "Marisa! Would you like to hear about our lady and lord?"},
+			{"who": "player", "face": "neutral", "text": "Do they lend books?"},
+			{"who": "boss", "face": "confused", "text": "They... grant miracles?"},
+			{"who": "player", "face": "confident", "text": "Then make one o' those books appear, ze."},
+			{"who": "boss", "face": "angry", "text": "A miracle isn't a vending machine!"},
+			{"who": "player", "face": "happy", "text": "So it doesn't work. Got it."},
+			{"who": "boss", "face": "determined", "text": "Oh, it works. Look up. Those stars are mine!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 420, "time": 32, "move": "sides", "drift": 85, "every": 3.5, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_RAIN_BALL_GREEN_L", "S3_MYSTIA_BOSS_RAIN_ORB_PURPLE_L", "S3_MYSTIA_BOSS_FEATHER_CIRCLE_L"]},
-		{"bar": 0, "name": "Vocal Sign \"Hooting in the Night\"", "hp": 500, "time": 40, "drift": 60, "every": 3, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["S3_MYSTIA_BOSS_SPIRAL_MED_CW_L", "S3_MYSTIA_BOSS_SPIRAL_SMALL_CW_L", "S3_MYSTIA_BOSS_SPIRAL_MED_CCW_L", "S3_MYSTIA_BOSS_SPIRAL_SMALL_CCW_L"]},
-		{"bar": 1, "hp": 420, "time": 34, "cycle": [["S3_MYSTIA_BOSS_P3_FEATHER_H"], ["S3_MYSTIA_BOSS_P3_ORB_VOLLEY_H"]], "cycleTime": [2.6, 3.0], "move": "stops", "stops": [[38, 60], [218, 60]], "every": 0.65, "moveTime": 0.45, "drops": {"point": 3, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_P3_FEATHER_H", "S3_MYSTIA_BOSS_P3_ORB_VOLLEY_H"]},
-		{"bar": 1, "name": "Song Sign \"Mystia Lullaby\"", "hp": 560, "time": 50, "drops": {"point": 4, "life": 1}, "patterns": ["S3_MYSTIA_BOSS_P4_NOTE_H", "S3_MYSTIA_BOSS_P4_LASER_H", "S3_MYSTIA_BOSS_P4_ORB_SIDE_LEFT", "S3_MYSTIA_BOSS_P4_ORB_SIDE_RIGHT", "S3_MYSTIA_BOSS_P4_PURPLEFLOWER"]}
+		{"bar": 0, "hp": 420, "time": 34, "drift": 45, "every": 8, "drops": {"point": 3, "bomb": 1}, "patterns": ["DM_SANAE_ARMS_GREEN", "DM_SANAE_ARMS_BLUE", "DM_SANAE_FROGS"]},
+		{"bar": 0, "name": "Miracle Sign \"Five Stars Out of Five\"", "hp": 500, "time": 42, "at": [128, 72], "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["DM_SANAE_STAR_GREEN_0", "DM_SANAE_STAR_GREEN_1", "DM_SANAE_STAR_GREEN_2", "DM_SANAE_STAR_GREEN_3", "DM_SANAE_STAR_GREEN_4", "DM_SANAE_STAR_GREEN_5", "DM_SANAE_STAR_GREEN_6", "DM_SANAE_STAR_GREEN_7", "DM_SANAE_STAR_GREEN_8", "DM_SANAE_STAR_BLUE_0", "DM_SANAE_STAR_BLUE_1", "DM_SANAE_STAR_BLUE_2", "DM_SANAE_STAR_BLUE_3", "DM_SANAE_STAR_BLUE_4", "DM_SANAE_STAR_BLUE_5", "DM_SANAE_STAR_BLUE_6", "DM_SANAE_STAR_BLUE_7", "DM_SANAE_STAR_BLUE_8", "DM_SANAE_WISH"]},
+		{"bar": 1, "name": "Divine Sign \"Frog Weather, Snake Weather\"", "hp": 560, "time": 50, "move": "sides", "drift": 55, "every": 4.8, "cycle": [["DM_SANAE_FROGS", "DM_SANAE_SNAKES"], ["DM_SANAE_STAR_GREEN_0", "DM_SANAE_STAR_GREEN_1", "DM_SANAE_STAR_GREEN_2", "DM_SANAE_STAR_GREEN_3", "DM_SANAE_STAR_GREEN_4", "DM_SANAE_STAR_GREEN_5", "DM_SANAE_STAR_GREEN_6", "DM_SANAE_STAR_GREEN_7", "DM_SANAE_STAR_GREEN_8", "DM_SANAE_SNAKES"], ["DM_SANAE_FROGS", "DM_SANAE_STAR_BLUE_0", "DM_SANAE_STAR_BLUE_1", "DM_SANAE_STAR_BLUE_2", "DM_SANAE_STAR_BLUE_3", "DM_SANAE_STAR_BLUE_4", "DM_SANAE_STAR_BLUE_5", "DM_SANAE_STAR_BLUE_6", "DM_SANAE_STAR_BLUE_7", "DM_SANAE_STAR_BLUE_8"]], "cycleTime": [4.8, 4.8, 4.8], "drops": {"point": 4, "life": 1}, "patterns": ["DM_SANAE_FROGS", "DM_SANAE_SNAKES", "DM_SANAE_STAR_GREEN_0", "DM_SANAE_STAR_GREEN_1", "DM_SANAE_STAR_GREEN_2", "DM_SANAE_STAR_GREEN_3", "DM_SANAE_STAR_GREEN_4", "DM_SANAE_STAR_GREEN_5", "DM_SANAE_STAR_GREEN_6", "DM_SANAE_STAR_GREEN_7", "DM_SANAE_STAR_GREEN_8", "DM_SANAE_STAR_BLUE_0", "DM_SANAE_STAR_BLUE_1", "DM_SANAE_STAR_BLUE_2", "DM_SANAE_STAR_BLUE_3", "DM_SANAE_STAR_BLUE_4", "DM_SANAE_STAR_BLUE_5", "DM_SANAE_STAR_BLUE_6", "DM_SANAE_STAR_BLUE_7", "DM_SANAE_STAR_BLUE_8"]}
 	]
 }

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "singDOWN",
+			"name": "maddie down",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				2,
+				-1
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "maddie left",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1,
+				0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "maddie right",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1,
+				-1
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "maddie up",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-1,
+				-1
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "maddie idle",
+			"fps": 8,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		}
+	],
+	"image": "characters/mew-mew/maddie",
+	"scale": 0.8,
+	"sing_duration": 6.1,
+	"healthicon": "mew-maddie",
+	"position": [
+		-500,
+		0
+	],
+	"camera_position": [
+		-40,
+		-40
+	],
+	"flip_x": true,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		192,
+		175,
+		221
+	],
+	"vocals_file": ""
+}

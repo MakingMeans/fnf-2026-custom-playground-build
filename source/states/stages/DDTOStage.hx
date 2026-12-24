@@ -6,8 +6,11 @@ import shaders.DDTOBloomShader;
 import shaders.DDTOPixelShader;
 import shaders.DDTOColorMaskShader;
 import substates.GameOverSubstate;
+import states.stages.objects.ArrowEraser;
 import states.stages.objects.DDTOHUD;
+import states.stages.objects.GhostNotes;
 import objects.Note;
+import backend.ArrowMods;
 
 /**
  * Doki Doki Takeover Plus (motor propio derivado de Kade; su PlayState.hx en https://github.com/Team-TBD-Studio/Doki-Doki-Takeover).
@@ -32,6 +35,8 @@ import objects.Note;
  *    ventana es mas estrecha (lateHitMult 0,3, earlyHitMult 0,2), como Note.hx del mod.
  *  - HUD del mod (DDTOHUD): barra, puntuacion, iconos de tres caras, rotulo de la cancion y barra de tiempo.
  *  - Su pausa (DDTOPauseSubState): dibujo de la cancion, logo, musica disco y opciones en Riffic.
+ * De la casa (W4, 23/12/2026): en Your Demise, Monika borra una de tus flechas 8 s (ArrowEraser); en Crucify, una de cada tres notas se
+ * vuelve transparente a mitad de camino (GhostNotes) y pulsar sin nota quita vida (`ghostTap`).
  * Diferencias a proposito: sin dialogos (solo de historia), sin cuenta atras (el juego no la tiene), sin el huevo de
  * pascua de O+P (fondo viejo) ni los disfraces.
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
@@ -49,6 +54,14 @@ class DDTOStage extends BaseStage
 	var pixel:Bool;
 	var lastStep:Int;
 	var metaOutTimer:FlxTimer;
+	/** Las flechas de Glitcher (Monika Mix); null en las demas canciones de DDTO. */
+	var glitcherMods:ArrowMods;
+	/** Your Demise: [segundo, carril] de las flechas que borra Monika, cada una al empezar un turno del jugador. */
+	static final ERASED:Array<Array<Float>> = [[32.2, 1], [50.9, 3], [74.9, 0], [96.2, 2], [107.2, 1], [128.2, 3], [149.9, 0]];
+	var eraser:ArrowEraser;
+	/** Crucify: lo que quita pulsar sin nota (la barra entera es 2). */
+	static inline final EMPTY_PRESS:Float = 0.05;
+	var ghosts:GhostNotes;
 
 	// school
 	var bgGirls:FlxSprite;
@@ -421,6 +434,8 @@ class DDTOStage extends BaseStage
 			if (note.noteType == 'DDTO Markov') setupMarkov(note);
 		}
 
+		if (songId == 'beathoven-(natsuki-mix)') addCupcakes();
+
 		if (stageName == 'ddto-school-evil')
 		{
 			// la pantalla negra de Your Demise: encima del juego, debajo del HUD
@@ -432,6 +447,58 @@ class DDTOStage extends BaseStage
 			add(blackScreen);
 		}
 		updateCamera();
+		if (songId == 'glitcher-(monika-mix)') buildGlitcherMods();
+		if (songId == 'your-demise') eraser = new ArrowEraser(play, ERASED);
+		if (songId == 'crucify-(yuri-mix)') ghosts = new GhostNotes(play, 3, note -> note.badNote);
+	}
+
+	// ------------------------------------------------------------------ las flechas de Glitcher (Monika Mix)
+	/**
+	 * Modchart propio al estilo de Mew4Mew (23/12/2026, correccion suya; el mod no mueve las flechas), mas suave que el de Glitcher 2026: vaiven y
+	 * golpes de lado con el ritmo y, en los dos trozos de pixel (576-832 y 1088-1343), cambio de sitio con Monika y una espiral ligera. 175 BPM,
+	 * paso = 85,7 ms. Con la carta morada, quietas (`ArrowMods`). Se monta al final de createPost, con las notas pixel ya recargadas.
+	 */
+	function buildGlitcherMods()
+	{
+		var m:ArrowMods = glitcherMods = new ArrowMods(play);
+		m.start(true);
+		m.ease(128, 160, 'drunk', 0.22, 'sineInOut');
+		m.ease(128, 160, 'tipsy', 0.18, 'sineInOut');
+		var s:Int = 128;
+		while (s < 1744)
+		{
+			// en los trozos de pixel manda la espiral: sin golpes
+			if (!(s >= 560 && s < 848 || s >= 1072 && s < 1360)) m.pulse(s, 'beat', s % 32 == 0 ? 0.55 : 0.35, 6);
+			s += 16;
+		}
+		for (part in [[576, 832], [1088, 1343]])
+		{
+			var from:Int = part[0];
+			var to:Int = part[1];
+			m.ease(from - 8, from + 8, 'swap', 1, 'quartInOut');
+			m.set(from - 8, 'spiralXOffset', 0);
+			m.ease(from - 8, from + 8, 'spiralX', 0.45, 'quartInOut');
+			m.ease(from, to, 'spiralXOffset', (to - from) / 16 * 0.8, 'linear');
+			m.ease(to - 8, to + 8, 'spiralX', 0, 'quartInOut');
+			m.ease(to - 8, to + 8, 'swap', 0, 'quartInOut');
+		}
+		m.ease(1744, 1808, 'drunk', 0, 'sineInOut');
+		m.ease(1744, 1808, 'tipsy', 0, 'sineInOut');
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		if (glitcherMods != null) glitcherMods.update(elapsed);
+		if (eraser != null) eraser.update(elapsed);
+		if (ghosts != null) ghosts.update(elapsed);
+	}
+
+	override function ghostTap(direction:Int)
+	{
+		if (ghosts == null || play.cpuControlled || !ClientPrefs.data.ghostTapping) return; // sin ghost tapping ya lo cobra el juego
+		play.health -= EMPTY_PRESS * play.healthLoss;
+		FlxG.sound.play(Paths.soundRandom('missnote', 1, 3), 0.25);
 	}
 
 	function setupEpiphany()
@@ -468,6 +535,42 @@ class DDTOStage extends BaseStage
 		}
 	}
 
+	/**
+	 * Beathoven (Natsuki Mix) (W6, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): los **cupcakes quemados** de Natsuki, notas malas que caen entre las tuyas
+	 * en un carril libre (a mas de 230 ms de cualquier nota suya) y nunca en una rafaga: sacados del chart, en el pulso o el contratiempo. [ms, carril].
+	 * Tocar uno es un fallo que quita un 15 % de la vida; dejarlos pasar no es nada. Con la carta o el bloque rojo no hacen nada.
+	 */
+	static final CUPCAKES:Array<Array<Int>> = [[28214, 3], [30000, 1], [31786, 3], [34107, 0], [35893, 3], [37679, 2], [45893, 0], [47679, 3], [49464, 2],
+		[54464, 0], [56964, 1], [60179, 2], [62679, 3], [70179, 0], [73571, 3], [86786, 3], [88571, 2], [90357, 1], [92679, 0], [95179, 3], [96964, 0],
+		[98750, 3], [100893, 3], [102679, 0]];
+	static inline final CUPCAKE:String = 'Cupcake';
+
+	function addCupcakes()
+	{
+		Paths.sound('w6/burnt');
+		for (data in CUPCAKES)
+		{
+			var note:Note = new Note(data[0], data[1], null);
+			note.mustPress = true;
+			note.scrollFactor.set();
+			note.x += FlxG.width / 2;
+			note.noteType = CUPCAKE;
+			note.texture = 'w6/cupcake';
+			note.offsetX -= (note.width - Note.swagWidth) / 2; // un poco mas grande que una flecha: centrado en su carril
+			note.offsetY -= (note.height - Note.swagWidth) / 2;
+			note.hitCausesMiss = true; // carta roja: no hace nada
+			note.ignoreNote = true; // el bot no los toca y dejarlos pasar no es fallo
+			note.hitHealth = 0;
+			note.missHealth = 0.3;
+			note.lateHitMult = 0.5; // hay que darles bien para quemarse
+			note.earlyHitMult = 0.5;
+			note.copyAngle = false;
+			note.noteSplashData.disabled = true;
+			play.unspawnNotes.push(note);
+		}
+		play.unspawnNotes.sort(PlayState.sortByTime);
+	}
+
 	function setupMarkov(note:Note)
 	{
 		note.texture = 'ddto/NOTE_assets-markov'; // pixel: pixelUI/ddto/; normal: images/ddto/ (fotogramas "markov")
@@ -478,6 +581,7 @@ class DDTOStage extends BaseStage
 			note.noAnimation = true;
 			return;
 		}
+		note.badNote = true; // carta roja: no mata
 		note.ignoreNote = true; // el bot no la toca y dejarla pasar no es fallo
 		note.lateHitMult = 0.3;
 		note.earlyHitMult = 0.2;
@@ -488,6 +592,12 @@ class DDTOStage extends BaseStage
 	override function goodNoteHit(note:Note)
 	{
 		randomizeSplashes();
+		if (note.noteType == CUPCAKE)
+		{
+			FlxG.sound.play(Paths.sound('w6/burnt'), 0.7);
+			camHUD.shake(0.006, 0.18);
+			return;
+		}
 		if (note.noteType == 'DDTO Markov')
 		{
 			// Epiphany: el 5 % de las veces, el susto (GameOverSubstate.crashdeath del mod)
@@ -929,6 +1039,7 @@ class DDTOStage extends BaseStage
 	override function destroy()
 	{
 		if (metaOutTimer != null) metaOutTimer.cancel();
+		if (glitcherMods != null) glitcherMods.stop();
 		if (festival || epiphany) camGame.filters = null;
 		if (camGame2 != null) FlxG.cameras.remove(camGame2);
 		super.destroy();

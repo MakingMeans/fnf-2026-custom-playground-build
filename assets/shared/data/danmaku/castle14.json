@@ -1,15 +1,15 @@
 {
 	"castle": "Castle 14",
 	"place": "Dread Gate",
-	"subtitle": "Everyone at the Last Gate",
+	"subtitle": "The Hostess Arrives Last",
 	"intro": "Everyone is waiting at the last gate",
-	"name": "Hong Meiling",
-	"boss": "meiling",
-	"color": "#FF3070",
+	"name": "Remilia Scarlet",
+	"boss": "remilia",
+	"color": "#FF3060",
 	"music": "danmaku/castle14_stage",
 	"musicBoss": "danmaku/castle14_boss",
-	"musicTitle": "The Maid and the Pocket Watch of Blood (Touhou 6: The Embodiment of Scarlet Devil)",
-	"bossTitle": "U.N. Owen was Her? (Touhou 6: The Embodiment of Scarlet Devil)",
+	"musicTitle": "The Young Descendant of Tepes (Touhou 6: The Embodiment of Scarlet Devil)",
+	"bossTitle": "Septette for the Dead Princess (Touhou 6: The Embodiment of Scarlet Devil)",
 	"power": 4,
 	"bossAt": 38,
 	"waves": [
@@ -25,29 +25,32 @@
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "neutral", "text": "Halt! Behind this\ngate is the end of\nthe world!"},
-			{"who": "player", "face": "neutral", "text": "Behind you there's\njust... everyone."},
-			{"who": "boss", "face": "smile", "text": "Yes! Everyone you\nbeat is back! For\nrevenge!"},
-			{"who": "player", "face": "smug", "text": "Do they get paid?"},
-			{"who": "boss", "face": "worried", "text": "They get snacks."},
-			{"who": "player", "face": "angry", "text": "I don't even get\nsnacks!"}
+			{"who": "boss", "face": "confident", "text": "You came. Fate said Thursday, but I forgive you."},
+			{"who": "player", "face": "neutral", "text": "Are all these people here for you?"},
+			{"who": "boss", "face": "happy", "text": "Naturally. One does not hold a last gate alone."},
+			{"who": "player", "face": "confused", "text": "That's a fairy, a sparrow and your gatekeeper."},
+			{"who": "boss", "face": "angry", "text": "They were available on short notice!"},
+			{"who": "player", "face": "confident", "text": "I'll go through them, then."},
+			{"who": "boss", "face": "confident", "text": "Do. A hostess always makes her entrance last."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "neutral", "text": "This is the last\ngate! Everyone's\nhere to stop you!"},
-			{"who": "player", "face": "playful", "text": "Like a reunion,\nze!"},
-			{"who": "boss", "face": "angry", "text": "Like a BOSS RUSH!"},
-			{"who": "player", "face": "happy", "text": "Even better!"},
-			{"who": "boss", "face": "worried", "text": "...Why is she\nhappy about this?"}
+			{"who": "boss", "face": "neutral", "text": "Ah. The rat from my library."},
+			{"who": "player", "face": "happy", "text": "Yo, Remi! Throwin' a party?"},
+			{"who": "boss", "face": "confident", "text": "A farewell. Yours. I had invitations printed."},
+			{"who": "player", "face": "confused", "text": "Didn't get one, ze."},
+			{"who": "boss", "face": "happy", "text": "It must be inside one of the books you never returned."},
+			{"who": "player", "face": "worried", "text": "...That narrows it down to about three hundred."},
+			{"who": "boss", "face": "determined", "text": "Then we begin without it. Everyone, to your places!"}
 		]
 	},
 	"phases": [
 		{"bar": 0, "name": "Fairy Sign \"Daiyousei's Vernal Storm\"", "hp": 420, "time": 30, "boss": "daiyousei", "who": "Daiyousei", "drift": 40, "every": 7, "drops": {"point": 2, "powermini": 2}, "patterns": ["DAIYOUSEI_SUNFLOWER_BOUNCE_H", "DAIYOUSEI_CIRCLE_AIMED_2", "DAIYOUSEI_JELLYBEAN_HELIX_H"]},
 		{"bar": 1, "name": "Dark Sign \"Demarcation\"", "hp": 440, "time": 34, "boss": "rumia", "who": "Rumia", "drift": 40, "every": 8, "drops": {"point": 2, "bomb": 1}, "patterns": ["RUMIA_WHEEL_CW_2", "RUMIA_WHEEL_CCW_2", "RUMIA_SHADOW_AIMED", "RUMIA_ORB_RINGS_PURPLE_2"]},
-		{"bar": 2, "name": "Dark Sign \"Boundary of Jet-Black\"", "hp": 460, "time": 36, "boss": "rumialantern", "who": "Rumia", "move": "ellipse", "afterDone": true, "drops": {"point": 2, "powermini": 2}, "patterns": ["RUMIALANTERN_DARK_TENTACLES", "RUMIALANTERN_DARK_STARS_L", "RUMIALANTERN_DARK_STARS_INV_L", "RUMIALANTERN_RICE_CIRCLE_L"]},
-		{"bar": 3, "name": "Freeze Sign \"Perfect Freeze\"", "hp": 480, "time": 38, "boss": "cirno", "who": "Cirno", "drops": {"point": 2, "life": 1}, "patterns": ["CIRNO_SNOWFLAKE", "CIRNO_PERFECT_FREEZE_BLUE", "CIRNO_PERFECT_FREEZE_GREEN", "CIRNO_PERFECT_FREEZE_RED", "CIRNO_PERFECT_FREEZE_PURPLE", "CIRNO_PERFECT_FREEZE_YELLOW", "CIRNO_ICE_HELIX_L"]},
-		{"bar": 4, "name": "Song Sign \"Mystia Lullaby\"", "hp": 520, "time": 44, "boss": "mystia", "who": "Mystia Lorelei", "drops": {"point": 2, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_P4_NOTE_L", "S3_MYSTIA_BOSS_P4_LASER_L", "S3_MYSTIA_BOSS_P4_ORB_SIDE_LEFT", "S3_MYSTIA_BOSS_P4_ORB_SIDE_RIGHT", "S3_MYSTIA_BOSS_P4_PURPLEFLOWER"]},
-		{"bar": 5, "name": "Color Sign \"Seven-Colored Qi Wall\"", "hp": 560, "time": 45, "boss": "meiling", "who": "Hong Meiling", "at": [128, 40], "drops": {"point": 3, "bomb": 1}, "patterns": ["S3_MEILING_BOSS_P4_QI_WALL_L", "S3_MEILING_BOSS_P4_BALL_L"]},
-		{"bar": 6, "hp": 480, "time": 34, "boss": "meiling", "drift": 60, "every": 3.2, "cycle": [["S3_MEILING_BOSS_P5_RING_RED", "S3_MEILING_BOSS_P5_RING_PURPLE", "S3_MEILING_BOSS_P5_RING_BLUE", "S3_MEILING_BOSS_P5_RING_CYAN", "S3_MEILING_BOSS_P5_RING_GREEN", "S3_MEILING_BOSS_P5_RING_YELLOW", "S3_MEILING_BOSS_P5_RING_ORANGE", "S3_MEILING_BOSS_P5_BALL_L"], ["S3_MEILING_BOSS_P5_RING_REV_RED", "S3_MEILING_BOSS_P5_RING_REV_PURPLE", "S3_MEILING_BOSS_P5_RING_REV_BLUE", "S3_MEILING_BOSS_P5_RING_REV_CYAN", "S3_MEILING_BOSS_P5_RING_REV_GREEN", "S3_MEILING_BOSS_P5_RING_REV_YELLOW", "S3_MEILING_BOSS_P5_RING_REV_ORANGE", "S3_MEILING_BOSS_P5_BALL_L"]], "cycleTime": 1.0, "drops": {"point": 3, "life": 1}, "patterns": ["S3_MEILING_BOSS_P5_RING_RED", "S3_MEILING_BOSS_P5_RING_PURPLE", "S3_MEILING_BOSS_P5_RING_BLUE", "S3_MEILING_BOSS_P5_RING_CYAN", "S3_MEILING_BOSS_P5_RING_GREEN", "S3_MEILING_BOSS_P5_RING_YELLOW", "S3_MEILING_BOSS_P5_RING_ORANGE", "S3_MEILING_BOSS_P5_BALL_L", "S3_MEILING_BOSS_P5_RING_REV_RED", "S3_MEILING_BOSS_P5_RING_REV_PURPLE", "S3_MEILING_BOSS_P5_RING_REV_BLUE", "S3_MEILING_BOSS_P5_RING_REV_CYAN", "S3_MEILING_BOSS_P5_RING_REV_GREEN", "S3_MEILING_BOSS_P5_RING_REV_YELLOW", "S3_MEILING_BOSS_P5_RING_REV_ORANGE"]},
-		{"bar": 6, "name": "Gate Sign \"Five Elements Eight Trigrams Palm\"", "hp": 640, "time": 60, "boss": "meiling", "drops": {"point": 5}, "patterns": ["S3_MEILING_BOSS_P7_BUBBLES_HL", "S3_MEILING_BOSS_P7_HELIX_RICE_L", "S3_MEILING_BOSS_P7_HELIX_ROCK_L"]}
+		{"bar": 2, "name": "Freeze Sign \"Perfect Freeze\"", "hp": 480, "time": 38, "boss": "cirno", "who": "Cirno", "drops": {"point": 2, "life": 1}, "patterns": ["CIRNO_SNOWFLAKE", "CIRNO_PERFECT_FREEZE_BLUE", "CIRNO_PERFECT_FREEZE_GREEN", "CIRNO_PERFECT_FREEZE_RED", "CIRNO_PERFECT_FREEZE_PURPLE", "CIRNO_PERFECT_FREEZE_YELLOW", "CIRNO_ICE_HELIX_L"]},
+		{"bar": 3, "name": "Song Sign \"Mystia Lullaby\"", "hp": 520, "time": 44, "boss": "mystia", "who": "Mystia Lorelei", "drops": {"point": 2, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_P4_NOTE_L", "S3_MYSTIA_BOSS_P4_LASER_L", "S3_MYSTIA_BOSS_P4_ORB_SIDE_LEFT", "S3_MYSTIA_BOSS_P4_ORB_SIDE_RIGHT", "S3_MYSTIA_BOSS_P4_PURPLEFLOWER"]},
+		{"bar": 4, "name": "Color Sign \"Seven-Colored Qi Wall\"", "hp": 560, "time": 45, "boss": "meiling", "who": "Hong Meiling", "at": [128, 40], "drops": {"point": 3, "bomb": 1}, "patterns": ["S3_MEILING_BOSS_P4_QI_WALL_L", "S3_MEILING_BOSS_P4_BALL_L"]},
+		{"bar": 5, "hp": 480, "time": 34, "boss": "remilia", "who": "Remilia Scarlet", "drift": 60, "every": 5.1, "drops": {"point": 3, "life": 1}, "patterns": ["DM_REMILIA_BATS", "DM_REMILIA_BLOOD"]},
+		{"bar": 5, "name": "Blood Sign \"Guest List Written in Red\"", "hp": 520, "time": 42, "boss": "remilia", "drift": 40, "every": 10.8, "drops": {"point": 3, "powermini": 2, "bomb": 1}, "patterns": ["DM_REMILIA_GUESTS", "DM_REMILIA_FLOCK"]},
+		{"bar": 6, "name": "Scarlet Sign \"Curtain Call at the Last Gate\"", "hp": 640, "time": 60, "boss": "remilia", "at": [128, 60], "cycle": [["DM_REMILIA_LANCES", "DM_REMILIA_WALTZ_CW"], ["DM_REMILIA_CURTAIN", "DM_REMILIA_NEEDLES"], ["DM_REMILIA_LANCES", "DM_REMILIA_WALTZ_CCW"], ["DM_REMILIA_LASERS", "DM_REMILIA_BATS"]], "cycleTime": [5.7, 5.0, 5.7, 5.0], "drops": {"point": 5}, "patterns": ["DM_REMILIA_LANCES", "DM_REMILIA_WALTZ_CW", "DM_REMILIA_CURTAIN", "DM_REMILIA_NEEDLES", "DM_REMILIA_WALTZ_CCW", "DM_REMILIA_LASERS", "DM_REMILIA_BATS"]}
 	]
 }

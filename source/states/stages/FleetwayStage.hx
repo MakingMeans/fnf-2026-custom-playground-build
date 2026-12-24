@@ -85,6 +85,13 @@ class FleetwayStage extends SonicStage
 	var attackBeats:Int;
 	var firstAttack:Bool;
 	var dodgeHold:Float;
+	/** Cat Ears: cuando llega cada laser (ms). */
+	var earsTimes:Array<Float>;
+	#if debug
+	static var noDodge:Bool = Sys.args().contains('-nododge');
+	#else
+	static inline final noDodge:Bool = false;
+	#end
 	var dadFloat:Bool;
 	var bfFloat:Bool;
 	var dadHome:FlxPoint;
@@ -228,6 +235,7 @@ class FleetwayStage extends SonicStage
 	override function createPost()
 	{
 		super.createPost();
+		earsTimes = [for (event in play.eventNotes) if (event.event == 'chaosEvent' && event.value1 == 'eatthis') event.strumTime];
 
 		// capas de delante (despues de los personajes)
 		for (spr in bgTop) add(spr);
@@ -660,7 +668,7 @@ class FleetwayStage extends SonicStage
 		play.canPause = true;
 		spacebar.visible = false;
 
-		var dodged:Bool = dodgeHold > 0 || play.cpuControlled || play.autoDodge(); // carta o bloque cafe
+		var dodged:Bool = dodgeHold > 0 || (play.cpuControlled && !noDodge) || play.autoDodge(); // carta o bloque cafe
 		if (!dodged)
 		{
 			camGame.shake(0.01, 0.1);
@@ -690,11 +698,20 @@ class FleetwayStage extends SonicStage
 		if (emeralds.length > 0) updateEmeralds(elapsed);
 		if (muteOpponentVocals) play.opponentVocals.volume = 0;
 
+		// Cat Ears: la tecla sale medio segundo antes, y pulsarla entonces protege ese rato de mas
+		if (earsTimes != null)
+			while (earsTimes.length > 0 && Conductor.songPosition >= earsTimes[0] - play.warnAhead() * 1000)
+				if (Conductor.songPosition < earsTimes.shift() && play.warnAhead() > 0)
+				{
+					play.earsCue();
+					spacebar.visible = true;
+				}
+
 		// esquivar: la tecla da 1 s de proteccion (el mod la tenia fija en ESPACIO)
 		if (dodgeHold > 0) dodgeHold -= elapsed;
 		if (Controls.instance.justPressed('dodge') && !play.cpuControlled)
 		{
-			dodgeHold = 1;
+			dodgeHold = 1 + play.warnAhead();
 			spacebar.visible = false;
 		}
 		if (eatThis.visible && eatThis.animation.finished) eatThis.visible = false;

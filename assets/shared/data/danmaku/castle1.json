@@ -1,15 +1,15 @@
 {
 	"castle": "Castle 1",
 	"place": "Meadow of Harmony",
-	"subtitle": "The Fairy Road",
-	"intro": "The fairies have taken the castle road",
-	"name": "Daiyousei",
-	"boss": "daiyousei",
-	"color": "#40D25A",
+	"subtitle": "The Croaking Road",
+	"intro": "Something is croaking by the castle road",
+	"name": "Suwako Moriya",
+	"boss": "suwako",
+	"color": "#B8D838",
 	"music": "danmaku/castle1_stage",
 	"musicBoss": "danmaku/castle1_boss",
 	"musicTitle": "Paradise ~ Deep Mountain (Touhou 7: Perfect Cherry Blossom)",
-	"bossTitle": "Lunate Elf (Touhou 6: The Embodiment of Scarlet Devil)",
+	"bossTitle": "Native Faith (Touhou 10: Mountain of Faith)",
 	"bossAt": 51,
 	"waves": [
 		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
@@ -39,22 +39,24 @@
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "text": "Oh! A visitor! Nobody\never visits the meadow!"},
-			{"who": "player", "face": "neutral", "text": "I'm not visiting. I'm\nexterminating. It's\nbasically the same."},
-			{"who": "boss", "text": "That is NOT the same!"},
-			{"who": "player", "face": "smug", "text": "Shrine maiden logic.\nDonations are welcome,\nby the way."},
-			{"who": "boss", "text": "I'll donate you some\nbullets, then!"}
+			{"who": "boss", "face": "confident", "text": "Ribbit! Welcome to my meadow. I'm borrowing it for the season."},
+			{"who": "player", "face": "neutral", "text": "Gods don't \"borrow\" meadows."},
+			{"who": "boss", "face": "neutral", "text": "This one does. It has puddles. Do you know how rare that is?"},
+			{"who": "player", "face": "confident", "text": "Move, or I start charging rent."},
+			{"who": "boss", "face": "happy", "text": "A shrine maiden who wants money. Some things never change!"},
+			{"who": "player", "face": "angry", "text": "Some things are called donations!"}
 		],
 		"marisa": [
-			{"who": "boss", "text": "Halt! You smell like\nmushrooms and crime!"},
-			{"who": "player", "face": "playful", "text": "That's just my natural\nscent, ze."},
-			{"who": "boss", "text": "Did you steal the\nflowers too?!"},
-			{"who": "player", "face": "happy", "text": "Borrowed! I'll give\n'em back when I die."},
-			{"who": "boss", "text": "That's what everyone\nsays!"}
+			{"who": "boss", "face": "happy", "text": "Ooh, a witch! Witches like frogs, right?"},
+			{"who": "player", "face": "confident", "text": "In a cauldron, sure."},
+			{"who": "boss", "face": "angry", "text": "That is a VERY rude thing to tell a frog god!"},
+			{"who": "player", "face": "determined", "text": "Ya don't look like a frog. Ya look like a hat."},
+			{"who": "boss", "face": "confident", "text": "The hat is listening, you know."},
+			{"who": "player", "face": "happy", "text": "Then the hat can dodge too, ze!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 420, "time": 30, "drift": 95, "every": 8, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["DAIYOUSEI_GREEN_HELIX_1", "DAIYOUSEI_GREEN_HELIX_2", "DAIYOUSEI_YELLOW_HELIX_1", "DAIYOUSEI_YELLOW_HELIX_2", "DAIYOUSEI_SUNFLOWER_CIRCLE", "DAIYOUSEI_JELLYBEAN_HELIX_N"]},
-		{"bar": 0, "name": "Fairy Sign \"Daiyousei's Vernal Storm\"", "hp": 380, "time": 35, "drift": 40, "every": 8, "drops": {"point": 4}, "patterns": ["DAIYOUSEI_SUNFLOWER_BOUNCE_EN", "DAIYOUSEI_CIRCLE_ARROWHEAD", "DAIYOUSEI_CIRCLE_AIMED_1"]}
+		{"bar": 0, "hp": 420, "time": 30, "drift": 95, "every": 8, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["SW_DAIYOUSEI_GREEN_HELIX_1", "SW_DAIYOUSEI_GREEN_HELIX_2", "SW_DAIYOUSEI_YELLOW_HELIX_1", "SW_DAIYOUSEI_YELLOW_HELIX_2", "SW_DAIYOUSEI_SUNFLOWER_CIRCLE", "SW_DAIYOUSEI_JELLYBEAN_HELIX_N"]},
+		{"bar": 0, "name": "Earth Sign \"Puddle Jumping Season\"", "hp": 380, "time": 35, "drift": 40, "every": 8, "drops": {"point": 4}, "patterns": ["SW_DAIYOUSEI_SUNFLOWER_BOUNCE_EN", "SW_DAIYOUSEI_CIRCLE_ARROWHEAD", "SW_DAIYOUSEI_CIRCLE_AIMED_1"]}
 	]
 }

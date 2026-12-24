@@ -1,64 +1,86 @@
 {
 	"items": [
 		{
-			"id": "card_slot",
-			"name": "CARD SLOT",
-			"price": 3000,
-			"text": "EQUIP TWO CARDS AT ONCE."
-		},
-		{
 			"id": "one_up",
 			"name": "1-UP",
 			"price": 450,
-			"text": "LOSE, AND COME BACK. ONCE."
+			"text": "LOSE, AND COME BACK. ONCE.",
+			"shop": [
+				"gaster_w3",
+				"gaster_w6"
+			],
+			"stars": 30
 		},
 		{
 			"id": "green_tea",
 			"name": "GREEN TEA",
 			"price": 300,
-			"text": "NOTES HEAL 10% MORE."
+			"text": "NOTES HEAL 10% MORE.",
+			"shop": [
+				"gaster_w3",
+				"gaster_w6"
+			]
 		},
 		{
 			"id": "hot_tea",
 			"name": "HOT TEA",
 			"price": 600,
-			"text": "NOTES HEAL 25% MORE."
+			"text": "NOTES HEAL 25% MORE.",
+			"shop": [
+				"gaster_w5",
+				"gaster_w8"
+			],
+			"stars": 45
 		},
 		{
 			"id": "plaster",
 			"name": "PLASTER",
 			"price": 300,
-			"text": "MISSES HURT 10% LESS."
+			"text": "MISSES HURT 10% LESS.",
+			"shop": "gaster_w3"
 		},
 		{
 			"id": "iron_plate",
 			"name": "IRON PLATE",
 			"price": 600,
-			"text": "MISSES HURT 25% LESS."
+			"text": "MISSES HURT 25% LESS.",
+			"shop": [
+				"gaster_w3",
+				"gaster_w5"
+			],
+			"stars": 20
 		},
 		{
 			"id": "lucky_penny",
 			"name": "LUCKY PENNY",
 			"price": 250,
-			"text": "10% MORE EXP."
+			"text": "10% MORE EXP.",
+			"shop": "gaster_w3"
 		},
 		{
 			"id": "gold_coin",
 			"name": "GOLD COIN",
 			"price": 500,
-			"text": "25% MORE EXP."
+			"text": "25% MORE EXP.",
+			"shop": "gaster_w8"
 		},
 		{
 			"id": "pocket_watch",
 			"name": "POCKET WATCH",
 			"price": 100,
-			"text": "TICKS AT 20 SECONDS LEFT."
+			"text": "TICKS AT 20 SECONDS LEFT.",
+			"shop": "gaster_w5"
 		},
 		{
 			"id": "eraser",
 			"name": "ERASER",
 			"price": 400,
-			"text": "ERASES YOUR FIRST 10 MISSES."
+			"text": "ERASES YOUR FIRST 10 MISSES.",
+			"shop": [
+				"gaster_w5",
+				"gaster_w6"
+			],
+			"stars": 55
 		},
 		{
 			"id": "energy_drink",
@@ -70,7 +92,8 @@
 			"id": "two_faced_coin",
 			"name": "TWO-FACED COIN",
 			"price": 300,
-			"text": "DOUBLE EXP, OR NOTHING."
+			"text": "DOUBLE EXP, OR NOTHING.",
+			"shop": "gaster_w5"
 		},
 		{
 			"id": "super_mushroom",
@@ -82,31 +105,47 @@
 			"id": "fire_flower",
 			"name": "FIRE FLOWER",
 			"price": 350,
-			"text": "SICK! HEALS TWICE AS MUCH."
+			"text": "SICK! HEALS TWICE AS MUCH.",
+			"shop": [
+				"gaster_w5",
+				"gaster_w8"
+			],
+			"stars": 60
 		},
 		{
 			"id": "cape_feather",
 			"name": "CAPE FEATHER",
 			"price": 300,
-			"text": "LET GO OF LONG NOTES EARLY."
+			"text": "LET GO OF LONG NOTES EARLY.",
+			"shop": [
+				"gaster_w6",
+				"gaster_w8"
+			]
 		},
 		{
 			"id": "starman",
 			"name": "STARMAN",
 			"price": 500,
-			"text": "8 SECONDS SAFE AT LOW HEALTH."
+			"text": "8 SECONDS SAFE AT LOW HEALTH.",
+			"stars": 25
 		},
 		{
 			"id": "p_switch",
 			"name": "P-SWITCH",
 			"price": 250,
-			"text": "EXP FOR NOTES AFTER A MISS."
+			"text": "EXP FOR NOTES AFTER A MISS.",
+			"shop": "gaster_w3"
 		},
 		{
 			"id": "note_block",
 			"name": "NOTE BLOCK",
 			"price": 250,
-			"text": "MISSES DON'T BREAK THE COMBO."
+			"text": "MISSES DON'T BREAK THE COMBO.",
+			"shop": [
+				"gaster_w5",
+				"gaster_w8"
+			],
+			"stars": 50
 		},
 		{
 			"id": "yoshi_egg",
@@ -118,25 +157,32 @@
 			"id": "question_block",
 			"name": "? BLOCK",
 			"price": 200,
-			"text": "SOMETHING IS INSIDE."
+			"text": "SOMETHING IS INSIDE.",
+			"stars": 35
 		},
 		{
 			"id": "red_berry",
 			"name": "RED BERRY",
 			"price": 120,
-			"text": "10 NOTES IN A ROW HEAL YOU."
+			"text": "10 NOTES IN A ROW HEAL YOU.",
+			"shop": [
+				"gaster_w3",
+				"gaster_w6"
+			]
 		},
 		{
 			"id": "pink_berry",
 			"name": "PINK BERRY",
 			"price": 120,
-			"text": "EXP FOR YOUR BEST COMBO."
+			"text": "EXP FOR YOUR BEST COMBO.",
+			"shop": "gaster_w8"
 		},
 		{
 			"id": "green_berry",
 			"name": "GREEN BERRY",
 			"price": 150,
-			"text": "20 MORE EXP."
+			"text": "20 MORE EXP.",
+			"shop": "gaster_w6"
 		},
 		{
 			"id": "skull",
@@ -148,7 +194,9 @@
 			"id": "gray_p_switch",
 			"name": "GRAY P-SWITCH",
 			"price": 500,
-			"text": "EXP FOR SICK! AT THE END."
+			"text": "EXP FOR SICK! AT THE END.",
+			"shop": "gaster_w6",
+			"stars": 75
 		},
 		{
 			"id": "p_balloon",
@@ -160,13 +208,22 @@
 			"id": "skip_ticket",
 			"name": "SKIP TICKET",
 			"price": 1500,
-			"text": "OPENS THE ROAD OF A LEVEL."
+			"text": "OPENS THE ROAD OF A LEVEL.",
+			"stars": 70
 		},
 		{
 			"id": "star_shard",
 			"name": "STAR SHARD",
 			"price": 2000,
-			"text": "ONE MORE STAR POWER."
+			"text": "ONE MORE STAR POWER.",
+			"stars": 90
+		},
+		{
+			"id": "spell_bookmark",
+			"name": "SPELL BOOKMARK",
+			"price": 1200,
+			"text": "RETRY A CASTLE FROM ITS BOSS.",
+			"shop": "gaster_w3"
 		},
 		{
 			"id": "outfit_reimu_blue",
@@ -176,10 +233,24 @@
 			"shop": "gaster_w3"
 		},
 		{
+			"id": "outfit_marisa_blue",
+			"name": "BLUE MARISA",
+			"price": 750,
+			"text": "AN OUTFIT FOR THE MAGICIAN.",
+			"shop": "gaster_w3"
+		},
+		{
 			"id": "outfit_marisa_purple",
 			"name": "PURPLE MARISA",
 			"price": 750,
 			"text": "AN OUTFIT FOR THE MAGICIAN.",
+			"shop": "gaster_w5"
+		},
+		{
+			"id": "outfit_reimu_black",
+			"name": "BLACK REIMU",
+			"price": 750,
+			"text": "AN OUTFIT FOR THE SHRINE MAIDEN.",
 			"shop": "gaster_w5"
 		},
 		{

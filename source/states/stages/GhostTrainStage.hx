@@ -308,7 +308,9 @@ class GhostTrainStage extends BaseStage
 		for (i in 0...4)
 		{
 			var strum:StrumNote = ps.playerStrums.members[i];
-			if (strum != null) strum.alpha = FlxMath.bound(alphaValues[0] * alphaValues[i + 1], 0, 1); // las notas la copian
+			if (strum == null) continue;
+			// las notas la copian; con la carta o el bloque verde no se esconden
+			strum.alpha = ps.distractionsHidden() ? 1 : FlxMath.bound(alphaValues[0] * alphaValues[i + 1], 0, 1);
 		}
 	}
 
@@ -455,6 +457,8 @@ class GhostTrainStage extends BaseStage
 		var hudX:Float = values[0];
 		var hudY:Float = values[1] + kickValue(0, beat) + kickValue(1, beat);
 		var hudAngle:Float = values[2] + swayAngle(beat) + kickValue(2, beat);
+		// carta o bloque morado: el HUD (y las flechas con el) no se mueve ni gira; los golpes de zoom siguen
+		if (backend.Cards.on('purple')) hudX = hudY = hudAngle = 0;
 		camHUD.x += hudX - lastHudX;
 		camHUD.y += hudY - lastHudY;
 		camHUD.angle += hudAngle - lastHudAngle;
@@ -566,7 +570,7 @@ class GhostTrainStage extends BaseStage
 		for (strum in ps.playerStrums.members) dbgMinAlpha = Math.min(dbgMinAlpha, strum.alpha);
 		if (shakeEnabled) dbgShake = Math.max(dbgShake, shakeStrength);
 		#end
-		if (!shakeEnabled) return;
+		if (!shakeEnabled || backend.Cards.on('purple')) return; // carta o bloque morado: sin temblor
 		shakeAccumulator += elapsed;
 		if (shakeAccumulator >= SHAKE_INTERVAL)
 		{

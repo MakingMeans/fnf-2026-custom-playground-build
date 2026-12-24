@@ -57,6 +57,13 @@ class FatalityStage extends SonicStage
 	static inline final BORDER:Int = 6;
 	static inline final MAX_POPUPS:Int = 16;
 	static inline final DANGER_POPUPS:Int = 15;
+	/** Mision 'gauge' (W9, 23/12/2026): cuentan las ventanas que llevan abiertas este rato (s), no las que el mod abre de golpe y limpia el solo, y
+		solo hasta la avalancha del final (ms). Con mando, un cursor propio (PadCursor); con la carta amarilla, la mitad no llega a abrirse. */
+	static inline final COUNT_AFTER:Float = 0.6;
+	static inline final LAST_FLOOD:Float = 157500;
+	/** Las ventanas que cierra un bloque amarillo. */
+	static inline final BLOCK_CLOSES:Int = 3;
+	var cursor:states.stages.objects.PadCursor;
 	static inline final SQUARES:Int = 22;
 	static final DESKTOP_FOLDERS:Array<String> = ['Android Studio', 'Memes', 'Godot', 'Funkin Lullaby Reboot', 'videos', 'flowery',
 		'Mirror Modulation', 'Unofficial'];
@@ -519,6 +526,10 @@ class FatalityStage extends SonicStage
 		prevMouseVisible = FlxG.mouse.visible;
 		FlxG.mouse.load(Paths.image(POPUP + 'cursor', null, false).bitmap, 1.2);
 		FlxG.mouse.visible = true;
+		cursor = new states.stages.objects.PadCursor(play, popupCam, 1.2, Paths.image(POPUP + 'cursor'), false);
+		cursor.enabled = true;
+		play.gaugePeak = 0;
+		play.blockCounter = function(count:Int) for (i in 0...BLOCK_CLOSES * count) if (popups.length > 0) closePopup(popups[0]);
 
 		// lo que sale a mitad de cancion, ya cargado
 		SonicSplashes.precache('BloodSplashPixel', 'BloodSplashPixelHOLD');
@@ -567,7 +578,7 @@ class FatalityStage extends SonicStage
 	{
 		super.updatePost(elapsed);
 		layoutStrums();
-		FlxG.mouse.visible = true;
+		FlxG.mouse.visible = cursor == null || !cursor.on;
 
 		if (curStep >= 2242 && (!camHUD.exists || !camHUD.alive || !camGame.exists || !camGame.alive))
 			camGame.alive = camGame.exists = camHUD.alive = camHUD.exists = true;
@@ -600,6 +611,7 @@ class FatalityStage extends SonicStage
 		updateBorder();
 
 		updateHands(elapsed);
+		cursor.update(elapsed);
 		updateLifeBar();
 		updatePopups(elapsed);
 		updateCorruption(elapsed);
@@ -657,7 +669,7 @@ class FatalityStage extends SonicStage
 				}
 
 			case 'PopProgram':
-				spawnPopup(false);
+				for (i in 0...backend.CardLife.roll()) spawnPopup(false); // carta amarilla: ninguna, una o (casi nunca) dos
 
 			case 'Clear Fatal Popups':
 				clearPopups();
@@ -986,9 +998,9 @@ class FatalityStage extends SonicStage
 		if (!barBuilt || barClosed) return;
 		for (button in barButtons)
 		{
-			var over:Bool = FlxG.mouse.overlaps(button, barCam);
-			button.animation.play(over && FlxG.mouse.pressed ? 'down' : 'up', true);
-			if (over && FlxG.mouse.justReleased)
+			var over:Bool = cursor.overlaps(button, barCam);
+			button.animation.play(over && cursor.pressed ? 'down' : 'up', true);
+			if (over && cursor.justReleased)
 			{
 				barClosed = true;
 				for (spr in [lifeFrame, life, iconWin, iconLose].concat(barButtons)) spr.visible = false;
@@ -1204,6 +1216,7 @@ class FatalityStage extends SonicStage
 			popup.buttons.push(x);
 		}
 		popups.push(popup);
+		cursor.toFront();
 	}
 
 	function sizeWaitBar(popup:FatalPopup, progress:Float)
@@ -1241,9 +1254,12 @@ class FatalityStage extends SonicStage
 			}
 		}
 
+		var counted:Int = 0;
 		for (popup in popups.copy())
 		{
 			var win:FlxSprite = popup.window;
+			popup.age += elapsed;
+			if (popup.age >= COUNT_AFTER) counted++;
 			if (!popup.ready && win.animation.name == 'intro' && win.animation.finished)
 			{
 				// al acabar de abrirse, la hitbox es la imagen entera
@@ -1283,19 +1299,25 @@ class FatalityStage extends SonicStage
 			}
 		}
 
-		// con el raton: pulsar en una ventana y soltar la cierra
+		if (Conductor.songPosition < LAST_FLOOD) play.trackGauge(counted);
+
+		// con el raton (o el cursor del mando): pulsar en una ventana y soltar la cierra
+		#if debug
+		cursor.testTarget = popups.length > 0 ? popups[popups.length - 1].window : null;
+		cursor.testCamera = popupCam;
+		#end
 		var j:Int = popups.length;
 		while (--j >= 0)
 		{
 			var popup:FatalPopup = popups[j];
-			if (!popup.ready || !FlxG.mouse.overlaps(popup.window, popupCam)) continue;
+			if (!popup.ready || !cursor.overlaps(popup.window, popupCam)) continue;
 			if (popup.waiting()) break;
-			if (FlxG.mouse.justPressed) activePopup = popup;
+			if (cursor.justPressed) activePopup = popup;
 			for (b in popup.buttons)
-				if (b.animation.curAnim != null) b.animation.curAnim.curFrame = FlxG.mouse.pressed && FlxG.mouse.overlaps(b, popupCam) ? 1 : 0;
+				if (b.animation.curAnim != null) b.animation.curAnim.curFrame = cursor.pressed && cursor.overlaps(b, popupCam) ? 1 : 0;
 			break;
 		}
-		if (FlxG.mouse.justReleased && activePopup != null) closePopup(activePopup);
+		if (cursor.justReleased && activePopup != null) closePopup(activePopup);
 	}
 
 	// ---------------------------------------------------------------- corrupcion (popups.lua y PopProgram.hx)
@@ -1411,6 +1433,7 @@ class FatalityStage extends SonicStage
 
 	override function destroy()
 	{
+		if (cursor != null) cursor.destroy();
 		FlxG.mouse.unload();
 		FlxG.mouse.visible = prevMouseVisible;
 		FlxSprite.defaultAntialiasing = ClientPrefs.data.antialiasing;
@@ -1443,6 +1466,8 @@ class FatalPopup
 	/** Los que se ven pulsados con el raton encima. */
 	public var buttons:Array<FlxSprite> = [];
 	public var ready:Bool = false;
+	/** Segundos desde que salio (mision 'gauge'). */
+	public var age:Float = 0;
 	public var botDelay:Float = 0;
 	public var waitTime:Float = -1;
 	public var waitLength:Float = 0;

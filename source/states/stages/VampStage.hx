@@ -7,6 +7,7 @@ import flixel.util.FlxAxes;
 import openfl.display.BlendMode;
 import openfl.filters.ShaderFilter;
 import objects.Note;
+import states.stages.objects.SpaceNotes;
 import substates.GameOverCustom;
 import substates.GameOverSubstate;
 
@@ -57,6 +58,8 @@ class VampStage extends VSliceStage
 	var drainTween:FlxTween;
 	var scoreNote:Note;
 	var spaceMissTest:Bool;
+	/** Cat Ears: la ultima nota de ESPACIO que ya ha avisado. */
+	var earsAt:Int;
 
 	override function create()
 	{
@@ -75,6 +78,7 @@ class VampStage extends VSliceStage
 		bloodPhase = 0;
 		drain = 0;
 		spaceMissTest = Sys.args().contains('-spacemiss');
+		earsAt = -1;
 
 		if (!evil)
 		{
@@ -336,6 +340,12 @@ class VampStage extends VSliceStage
 		{
 			if (spaceDone[i]) continue;
 			var t:Float = spaceTimes[i];
+			// Cat Ears: el aviso es la propia nota que baja, asi que suena uno medio segundo antes (solo en la primera de cada tanda)
+			if (i > earsAt && pos >= t - play.warnAhead() * 1000)
+			{
+				earsAt = i;
+				if (pos < t && (i == 0 || t - spaceTimes[i - 1] > SpaceNotes.EARS_GAP)) play.earsCue();
+			}
 			var note = spaceSprites[i];
 			note.y = spaceCenter.y + (t - pos) * speed - note.height / 2;
 			if (note.y > FlxG.height + 50 || note.y < -note.height - 50)
@@ -454,11 +464,8 @@ class VampStage extends VSliceStage
 			if (drainTween != null) drainTween.cancel();
 			drainTween = FlxTween.num(50, 0, play.health > 1 ? 3.5 : 6, null, function(v:Float) drain = v);
 		}
-		play.combo = 0;
-		play.songMisses++;
+		play.stageMiss(0, 0);
 		if (play.spaceMisses >= 0) play.spaceMisses++;
-		play.totalPlayed++;
-		play.RecalculateRating(true);
 	}
 
 	/** Lo que chupa cada nota de Vamp (sin las largas): un poco menos de lo que cura una tuya (0,023). */

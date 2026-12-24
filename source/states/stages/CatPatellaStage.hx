@@ -250,7 +250,9 @@ class CatPatellaStage extends GorefieldStage
 
 	override function openSubState(SubState:flixel.FlxSubState)
 	{
-		if (soul != null) soul.onPause(true);
+		if (soul == null) return;
+		soul.onPause(true);
+		if (Std.isOfType(SubState, substates.GameOverSubstate)) soul.onDeath();
 	}
 
 	override function closeSubState()

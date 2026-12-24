@@ -156,7 +156,6 @@ DIALOGUES = {
 # danmaku, uno en cada una (19/12/2026). Las frases: "offer" al acabar de hablar, y las de comprar y vender.
 STOCK = {
     'items': [
-        {'id': 'card_slot', 'name': 'CARD SLOT', 'price': 3000, 'text': 'EQUIP TWO CARDS AT ONCE.'},
         {'id': 'one_up', 'name': '1-UP', 'price': 450, 'text': 'LOSE, AND COME BACK. ONCE.'},
         # los genericos (20/12/2026): en todas las tiendas, una y otra vez; el fragmento de estrella no va al inventario
         {'id': 'green_tea', 'name': 'GREEN TEA', 'price': 300, 'text': 'NOTES HEAL 10% MORE.'},
@@ -187,7 +186,9 @@ STOCK = {
         {'id': 'skip_ticket', 'name': 'SKIP TICKET', 'price': 1500, 'text': 'OPENS THE ROAD OF A LEVEL.'},
         {'id': 'star_shard', 'name': 'STAR SHARD', 'price': 2000, 'text': 'ONE MORE STAR POWER.'},
         {'id': 'outfit_reimu_blue', 'name': 'BLUE REIMU', 'price': 750, 'text': 'AN OUTFIT FOR THE SHRINE MAIDEN.', 'shop': 'gaster_w3'},
+        {'id': 'outfit_marisa_blue', 'name': 'BLUE MARISA', 'price': 750, 'text': 'AN OUTFIT FOR THE MAGICIAN.', 'shop': 'gaster_w3'},
         {'id': 'outfit_marisa_purple', 'name': 'PURPLE MARISA', 'price': 750, 'text': 'AN OUTFIT FOR THE MAGICIAN.', 'shop': 'gaster_w5'},
+        {'id': 'outfit_reimu_black', 'name': 'BLACK REIMU', 'price': 750, 'text': 'AN OUTFIT FOR THE SHRINE MAIDEN.', 'shop': 'gaster_w5'},
         {'id': 'outfit_marisa_green', 'name': 'GREEN MARISA', 'price': 750, 'text': 'AN OUTFIT FOR THE MAGICIAN.', 'shop': 'gaster_w6'},
         {'id': 'outfit_reimu_green', 'name': 'GREEN REIMU', 'price': 750, 'text': 'AN OUTFIT FOR THE SHRINE MAIDEN.', 'shop': 'gaster_w8'},
     ],
@@ -242,6 +243,10 @@ def copy_from_mod():
 def write_dialogues():
     for name, data in list(DIALOGUES.items()) + [('items', STOCK)]:
         out = os.path.join(SHARED, 'data', 'gaster_shop', name + '.json')
+        # lo que ya esta se ha retocado a mano (TALK, el reparto y el star power de items.json): no se pisa (23/12/2026)
+        if os.path.exists(out):
+            print('ya existe, no se toca:', out)
+            continue
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, 'w', encoding='utf-8', newline='\n') as f:
             f.write(json.dumps(data, indent='\t', ensure_ascii=False) + '\n')

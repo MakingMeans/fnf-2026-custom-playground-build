@@ -4,7 +4,56 @@ Lo que falta o está aparcado. **No empezar nada de aquí por iniciativa propia*
 Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Pendiente de la prueba del usuario
-- **Cartas naranja y morada, desventajas intercambiadas (22/12/2026)**: **falta compilar y probar con el bot** (el día del cambio no había RAM). Con el bot: `-card orange -lockbot` en Godspeed y Ursed (0 fallos: ningún bloqueo cae sobre notas) y en Violent; `-card purple` en una canción que mueve las flechas, con poca vida, y un bloque morado sin la carta (el reloj no tiene que sonar). A mano y **con sonido**: el bloqueo con la naranja puesta y el reloj con la morada.
+
+- **Una sola carta y sprites de ZUN (24/12/2026):** el inventario enseña un solo hueco, centrado; ponerse una carta quita la otra; el Card Slot ya no está en la tienda de W8 (si lo tenías, 3.000 EXP de vuelta). Reimu de pelo
+  negro y Marisa rubia en el danmaku, con cada traje.
+- **Bloque grande (23/12/2026)**: programado de noche y probado con el bot y capturas, siempre en silencio. Lo que elegí yo, en `PLAN_W4_EN_ADELANTE.md`, sección 14. **A mano y con sonido:**
+  - **W4 y W5 desde el mapa**: jugarlos en orden. Las estrellas nunca se han sacado a mano: si una sale imposible o regalada, se cambia su número en el nodo. Lo que más hay que mirar: los huesos de Atrocity y los
+    caparazones de Paranoia (si da tiempo a saltar), las palmadas de Execution Clap, si con una flecha borrada en Your Demise se sigue leyendo, los avisos del móvil en Rot for Clout, que solo curen las largas en Teto
+    the 31st, el miedo de Fight or Flight, el calor de Launch Sequence y que Found You, sin curarse, se pueda acabar.
+  - **La escena de entrada de Fight or Flight**: solo sale la primera vez, entrando desde el mapa.
+  - **BF y GF nuevos**: que te gusten en las canciones donde salen y el game over con su sonido.
+  - **Danmakus de W1 a W5 con los personajes de GPT**: si se leen bien (los cuchillos de Sakuya y las ranas de Suwako se ven más densos que las balas de antes, aunque el choque es el mismo), la inclinación al moverse, los
+    orbes con FOCUS, la música de cada jefa, los diálogos enteros y los trajes en la tienda.
+  - **Los objetos especiales y los key items**: ver la página KEY ITEMS del inventario y usar alguno en una canción (Bible con una carta puesta, Old Ring, Task Manager en Atrocity).
+  - **Mapas y filtros**: andar por W1X, W2X, W3X y el cruce con W8 en los dos sentidos (que la niebla y la nieve no molesten), entrar en un nivel desde un mundo con filtro, recorrer el castillo hundido y `x2-5` en W2X y `w8-5` en W8.
+  - **Tiendas de Gaster**: comprar, vender y los cuatro temas de TALK en las cuatro.
+  - **Las cinco portadas** (Cutie Mew Mew Magic, Mew 4 Mew, Meaner Mix, Too Slow y Hellbent): si se entienden las dos ventanas de Cutie en que tocas las flechas del rival, si los modcharts de las de Mew se pueden jugar,
+    BF a ratos medio fuera por la derecha en Mew 4 Mew (así en el mod), fallar una Static Note y saltar el vídeo en Too Slow, y que las flechas del rival dentro del escenario se lean en Hellbent. Falta también calidad baja.
+  - **Correcciones de W1 y W3**: Weathergirl (que la lluvia y el viento gusten y se pueda jugar), el captcha de Machine Love con ESPACIO de verdad y el bloqueo si lo dejas pasar, el cuadro de Cat Patella jugando las flechas (el bot no
+    esquiva), los saltos de Birdbrain con los silbidos y la fuerza del temblor, que la corona de World is Mine se lea y se note, que el cambio de sitio de Glitcher (Monika Mix) no maree y el final en calma de Space Girl.
+- **Retratos, arte de carta, fondos, trajes y dibujos de GPT (23/12/2026)**: probado con capturas en los castillos 1 a 7, sin tocar el teclado. **A mano:** los diálogos enteros con Reimu y con Marisa (qué cara lleva cada
+  línea lo elegí yo; se cambia en `face`, en `data/danmaku/castleN.json`), que los fondos no cansen, las bombas, los trajes nuevos en la tienda, y los
+  objetos y castillos en ruinas en su sitio.
+- **Danmaku: dibujos, diálogos y sonido como en Touhou (23/12/2026)**: hechos. **A mano:** probar los **dos juegos de dibujos** (Options → Visuals → «Danmaku Sprites», o SHIFT en Outfit Select) y decidir con cuál se
+  queda, castillo a castillo; que los diálogos se lean bien encima de los retratos; el sonido **con altavoces**: que las balas no tapen la música, que el golpe y el roce se oigan y si los lados se notan de más.
+- **Danmakus de los castillos 6 a 14, con su jefa de GPT (23/12/2026)**: en la torre de su mundo y en EXTRAS, probados con el bot. **A mano:** la dificultad de Yuyuko con viento, la última carta de Utsuho (entran chispas
+  también por abajo) y las tres fases de Remilia; la carta a oscuras de Alice, que las muñecas se vean a tiempo; el choque de los tajos, el bambú y las lanzas; la música y sus bucles; y ganar uno desde el mapa. Los nombres de
+  los ataques, los diálogos, la música y qué jefa vieja queda de intermedia los elegí yo. **Sin hacer:** los logros de sus castillos (sin golpes, sin bombas), que van con cada mundo cuando se diseñe.
+- **W6 y W7 enteros (23/12/2026)**: mecánicas, cartas, misiones, bloques «!», objetos y logros, probados con el bot y capturas; ninguna canción jugada entera. **A mano:** coger con el **clic** la llave de Silly Billy (sale al
+  romperse el espejo, en 4:58) y si da tiempo a verla; la dificultad de Rolling Girl (estribillos sin cura con las flechas rodando), I'm Talking to You (callarse baja la vida), Worship y Endless US (el rival quita vida) y los
+  nueve apagones de Midnight, que tapan también el HUD; que las siluetas de Bad Apple se lean y que los pétalos de Bake no Hana no molesten de más; el volumen de los sonidos nuevos (trueno, apagón, cupcake, avisos de cura).
+  Los números y los tramos los elegí yo (`docs/specs/songs.md`).
+- **Cartas que no hacían nada, Prey, Cat Ears, Akage y No Party (23/12/2026)**: hecho y probado con el bot. **A mano:** No Party con un **mando de verdad** (velocidad del stick, dibujar con LB o RB mientras se tocan notas, volver al
+  ratón); Prey con la azul, y con la azul y la amarilla; los avisos de las Cat Ears **con sonido**; Perseverance de 185 a 204 s, esquivando el Blaster (estaba en negro y ya se ve); la café en Crossed Out, la morada en Ghost
+  Train y la verde en Kinemorto. **Por decidir él:** la naranja en Akage casi no se nota (la vida la baja el guion, con carta o sin ella).
+- **W8 y W9 enteros (23/12/2026)**: mecánicas, cartas, misiones, bloques «!», objetos y logros, probados con el bot y capturas; enteras, solo Power Hour y Fatality. **A mano:** la dificultad de **Power Hour** (si da tiempo a
+  despertarse machacando ESPACIO sin perder notas, y si el audio que se apaga gusta); coger con el **clic** la llave de Sorry Missclick (en el suelo de los pasillos, de 2:52 a 3:00); los puñetazos de Powerscaling y los golpes
+  de Rempalago mientras se tocan notas; las 40 palmas de Fantasy Girl 01; que los ecos de Looping se distingan de una nota de verdad y las puertas, la estática y los pinchos se lean a tiempo; Tetoris (12 filas y 20 seguidas);
+  el final sin cura de Barnacles, el sabotaje de Sorry Missclick y el fuego de Terminated; Zavodila, el 40 % de vida y ganar con un 1-Up; y, con un **mando de verdad**, el cursor de Fatality y el de las dos llaves. Los números
+  los elegí yo (`PLAN_W4_EN_ADELANTE.md`, sección 14). **Visto de paso, sin tocar:** en Fantasy Girl 01 el texto de puntos se sale por la izquierda cuando se alarga; la llave de Bad Day y el ratón de Piracy y SuperBad siguen sin mando.
+  **Powerscaling**, vista entera con el bot el 24/12/2026: sin errores, las viñetas se van a su hora y las flechas se ven siempre (lo raro de antes era por empezar a mitad). Memoria: 700 MB en uso.
+- **Pantallas del danmaku como en Touhou 11 (23/12/2026)**: hechas. **A mano:** recorrer EXTRAS arriba y abajo (que la tela cambie de color sin saltos y la lista se desplace bien con los catorce castillos), elegir jugable y traje con teclado
+  y con mando (BACK vuelve un paso), entrar desde el castillo del mapa y volver a su menú previo, que el rótulo de fase dé tiempo a leerse (3,2 s) y que las alas del panel no distraigan. Los **kanji** de cada castillo y los
+  **apodos de las jefas** los puse yo: tablas `KANJI` y `BOSSES` de `tools/ports/th11_menus.py`.
+- **Reintentar desde la jefa, con el Spell Bookmark (23/12/2026)**: **a mano:** comprarlo a Gaster en W3, verlo en KEY ITEMS, perder contra una jefa y elegir «Keep at it & Rechallenge». Nombre, dibujo, precio (1200 EXP), tienda y
+  que ganar así dé la estrella pero no el mejor tiempo los elegí yo.
+- **HUD y cartas como en Touhou 11 (23/12/2026)**: probado con capturas, sin tocar el teclado. **A mano:** que el retrato de la carta, que ahora es opaco pero pequeño, no estorbe al esquivar en los primeros 2,5 s; que el nombre
+  de la carta se lea abajo mientras se declara; el tamaño de las cifras y de la leyenda de teclas; y los mensajes «Full PowerUp!», «Extend!!» y «Hiscore!» jugando de verdad.
+- **Auditoría del bloque grande (23/12/2026)**: lo corregido está en `CHANGELOG.md`, comprobado con el bot. **A mano:** la frase de Pink al morir (en silencio no se oye), ESC en la tienda mientras Gaster habla, y las notas de
+  ESPACIO de Execution Clap, Violent y Vivacious con Note Block o Eraser. Tu mejor tiempo del danmaku del castillo 2 se guardó con el reloj corto (sin la jefa intermedia): el próximo saldrá más largo y no lo batirá.
+  También en No Hero Remix: que te parezca bien sin los dos personajes del principio detrás (en el mod seguramente se quedan; si lo prefieres así, se vuelve atrás).
+- **Cartas naranja y morada, desventajas intercambiadas (22/12/2026)**: probadas con el bot el 23/12 (naranja con `-lockbot` en Godspeed, Ursed y Violent: 0 fallos). **A mano y con sonido**: el bloqueo con la naranja puesta y el reloj con la morada cuando queda un 20 % de vida; con un bloque morado sin la carta, el reloj no tiene que sonar.
 - **Danmaku, UX bloque 4 (22/12/2026), la estrella «Beat the danmaku»**: probado con capturas de ventana (`.claude/maquetas-ux-danmaku/decidido/capturas-bloque4/`) sobre copias `zz_` y la partida en memoria (`-dm-done`, `-dm-save`, `-presong`, `-levels`), sin teclado ni ratón ni mando: el menú previo con y sin la estrella, la migración, la lista de niveles y el recorrido danmaku → canción → mapa en W1; los caminos (`world_graph.py`) salen iguales con y sin la misión. **A mano:** (1) en el castillo de W1, W2 y W3, el menú previo trae **«Beat the danmaku» en la primera fila** (4 filas en W1, 3 en W2 y W3); (2) **juega el danmaku desde el mapa y gánalo**: la estrella se queda llena en el menú previo y, al volver de la canción, **se llena a la vista** junto al nombre del castillo con las demás; ganarlo **no** abre ningún camino (solo la canción lo hace); (3) **gana el danmaku desde EXTRAS** antes que en el mapa: al entrar desde el mapa te lo vuelve a pedir y es ahí donde da la estrella; (4) **tu partida de hoy**: si ya ganaste el danmaku de algún castillo desde el mapa, al abrir el juego debe aparecer su estrella llena (y el star power subir en 1 por castillo); (5) en el mapa, las **cuatro estrellas de Let There Be Light** se salen unos 40 px por la derecha de la ventana del mapa (dentro del marco, sin tapar nada): dime si te molesta; (6) que los logros y la tienda que piden star power cuenten la nueva. La R del mapa sigue sin existir. **Ojo:** la migración corre una sola vez, la primera vez que abres el juego tras compilar; si ya la corriste y quieres repetirla, borra `danmakuStarsMigrated` de la partida (no hay opción en el juego).
 - **Danmaku, UX bloque 3 (22/12/2026)**: probado con capturas de ventana (`.claude/maquetas-ux-danmaku/decidido/capturas-bloque3/`) y las opciones `-dm-menu clear`, `-extras-14`, `-extras-records`, `-dm-dim` y `-press`, sin teclado, ratón ni mando reales. **A mano:** (1) el **STAGE CLEAR**: que 13 s te parezcan bien (cámbialo en `CLEAR_SHOW`), que la barra y el parpadeo de «ENTER Continue» se vean, y que ENTER acelere; (2) **EXTRAS con la lista desplazable**: hoy solo hay 3 niveles, así que no hay scroll en el juego normal; para verlo con 14 hay que lanzar `play.bat -extras -extras-14` (con `-mute`, y `-extras-all` abre todos): comprobar que la elegida baja y sube sin saltos, el contador, las flechas, la banda y las comas del Hi; con mando, que la leyenda diga «A Play / B Back»; (3) la **paleta nueva**: Point (azul más claro) y Power (rojo algo más claro) en el panel, el rojo de la carta, los grises, EXTRAS y elegir jugable; (4) con mando, el rótulo **«Hold … to skip»** del diálogo (ahora en el campo, sobre el cuadro); (5) **Opciones → Visuals → «Danmaku Background Dim»** (0, 25 y 50 %; tarda en verse en juego: ponlo al 50 % y mira el castillo 1) y que se **guarda** al salir de Opciones. No se probó con un mando real ni el guardado del ajuste (las pruebas van siempre en memoria).
 - **Danmaku, UX bloque 2 (22/12/2026)**: HUD, ayudas y diálogo, probado con capturas de ventana y las opciones `-dm-lives`, `-dm-die`, `-dm-help-seen`, `-dm-from`, `-dm-god` y `-dm-pad`, sin teclado, ratón ni mando reales. **A mano:** (1) la **placa de la carta** sobre el castillo 1 (fondo claro): que se lea y no moleste a las balas; (2) las **muescas** y el aviso **SPELL CARD** en una carta que sigue a un ataque normal (castillo 1, ataque 2), y que con «Flashing Lights» apagado no haya destello; (3) **LAST LIFE** al perder la tercera vida: rótulo, marco rojo fijo (sin parpadeo) y que se quita al coger una vida; (4) tras morir, el **parpadeo** que se acelera el último medio segundo y el **aro** al acabar; (5) la **línea de ayuda** de la tarjeta de entrada la **primera vez** (¿se lee en 3,5 s?; con mando, los botones) y que ya no vuelva a salir; (6) la **pista del primer golpe** (una sola vez; sin FOCUS usado dice cómo verlo); (7) **mantener ESPACIO** en el diálogo de la jefa salta a la pelea (con mando, mantener LB o RB); tocar ESPACIO ya **no** pasa la línea (ENTER o Z sí), y la leyenda dice «Next line: ENTER / Z»; (8) con mando, que el rótulo de la esquina diga tu botón. Como las ayudas se guardan, para verlas otra vez hay que borrar `danmakuHelp` de la partida (no hay opción en el juego).
@@ -376,8 +425,6 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Mapa principal (cuando él lo diga)
 
-- **Enganchar los danmakus 4 a 14** al castillo de su mundo (están hechos desde el 21/12/2026 y se juegan con `-danmaku castleN`): el campo `danmaku` del nodo y su id en `DanmakuData.LIST`. La lista de EXTRAS ya se desplaza (bloque 3 de la auditoría de UX, 22/12/2026): solo falta añadirlos a `DanmakuData.LIST`.
-- «Reintentar desde la jefa» en el game over (lo proponía `PLAN_DANMAKUS.md` del 5 en adelante): sin hacer.
 - En W9 (antes WC) vio «un error» sin decir cuál (13/12/2026). Se arreglaron los tres que se encontraron: la lápida que tapaba la tubería, el camino
   que se cortaba antes de la estrella y la línea rota debajo del cuadro de hierba. Falta que confirme si era alguno.
 - Ideas para el mar, sin elegir (`art/world_sketches/1_IDEAS_MAR.png`): barco hundido (nivel bajo el agua), isla del
@@ -391,7 +438,6 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Siguiente plan (cuando él lo diga)
 
-- **Portar Too Slow y Hellbent** (VS Sonic.exe, `D:/fnf-mods/vs-sonic-exe`: `STORY MODE` y `LORD X`): las pidió el 23/12 para los nodos `x2-5` (W2X) y `castillo-isla` (W13); notas dentro del exe, como Prey.
 
 - **`docs/PLAN_SIGUIENTE.md`**: hecho el 20/12/2026 (arriba, en su prueba a mano). Queda: las cartas en las canciones de los demás mundos al
   repartirlas (los ataques con ESPACIO que faltan para la café, lo que tapa la pantalla para la verde, `noHealing` para la naranja: `cards.md`).
@@ -399,18 +445,16 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 ## Por decidir (él)
 
 - **Dificultad de las canciones de W2 y W3**: las pone él cuando pueda jugar los mundos (21/12/2026); con ellas se recalculan la EXP y los precios.
-- **Dónde va el star power**: qué nodos lo piden (`needStars`) y qué vende Gaster con él. Hoy, nada; lo define él más adelante (21/12/2026).
-- **BF en espejo en Akage**: le pasa lo mismo que a las de Sarvente (`tools/ports/akage.py` gira `flip_x` una vez de más para el jugador). Sin tocar: las de Glitcher ya están (21/12/2026, se lo vio él).
+- **Dónde va el star power**: qué nodos lo piden (`needStars`); hoy, ninguno. Lo que vende Gaster con él ya está (23/12/2026).
 
-- **De W4 en adelante**: plan completo en `docs/PLAN_W4_EN_ADELANTE.md` (22/12/2026), sin programar. **W4 y W5 están cerrados del todo** (orden, misiones, mecánicas, dificultad y objetos) y **la canción de cada nodo, en todos los mundos**.
-  Lo siguiente es el **bloque grande** (sección 13), cuando él lo diga: W4 y W5, los mapas de W8, W2X y W3X, los filtros, las correcciones del 23/12 (sección 16), portar cinco canciones, colocar las de todos los nodos, las notas nuevas y los personajes de GPT en los danmakus de W1 a W5.
-  Las misiones y mecánicas de W1X y de W6 en adelante se diseñan después con él. Quedan preguntas abiertas en la sección 2. Sustituye a la propuesta de abajo.
-- **Qué canción va en cada nodo** (antigua): propuesta rehecha el 19/12/2026 con las 155 de entonces (faltan las cuatro de FNF 2024 Copy-Paste, y PoPiPo ya se abre con un código) (`docs/PROPUESTA_MUNDOS.md`; láminas en
-  `.claude/propuesta-mundos/`, local), sin aplicar. Una canción por nodo (137) y las otras 18 versiones, en Freeplay al superar la
-  suya. Decide también: si esas versiones se venden en la tienda, que W14 pida los tres brazos de W2X, cartas verde y roja a ±10 % y
-  precios de las ranuras (5.000 y 12.000).
-  - Al aplicarla, antes: en `OverworldData.lockedSongs` una canción sin nodo sale siempre abierta y las de los 30 nodos con
-    `unlocked`, también (leído en el código, sin probar); programar `unlocksWith` (`freeplay.json`) y abrir al superar el nivel.
+- **De W10 a W3X, y W1X**: mecánicas, misiones y objetos **definidos con él** el 23 y 24/12/2026 (`docs/PLAN_W4_EN_ADELANTE.md`, sección 5), **sin programar**: no se empieza hasta que lo diga. Los bloques son míos.
+- **La primera sesión con Raymond, el código, los finales y el TASK KILLER** (`docs/PLAN_RAYMOND.md`): definidos, sin programar; primero, que apruebe las maquetas. Killbind, por portar.
+- **El secreto final de los cuatro key items** (Heart Locket, Yin-Yang Orb, Garfield's Plush y Love Letter): qué se abre al juntarlos. Por diseñar con él (23/12/2026).
+- **Textos de las notas TEAL TWINTAILS y CHOMASTERED**: son míos; los de las demás los puso él.
+- **Los trajes de color nuevos del danmaku** (Reimu negra y Marisa azul oscuro): por ahora los vende Gaster (lo dijo él), en W5 y W3 (las tiendas las elegí yo). Idea suya para más adelante: desbloquearlos con canciones de tema Touhou (23/12/2026).
+- **Cinco dibujos de objetos sin uso** (diplopia, plan_c, r_key, steam_sale y twitter_old) que venían con los 35: decir para qué son. En `entrega-2026-12-23/objetos/provisionales_no_implementar/`.
+- **Mystia, Rumia y Daiyousei** no tienen retrato grande: sale su cara de pixel de ToD. Buscarles uno o dejarlas así.
+- **«Let There Be Victory»**, el logro del castillo de W1, era un guiño a la canción que ahora está en W13: decidir si cambia de nombre.
 - **Cuarta tanda** (17/12/2026): eligió 102 canciones y están todas (la última, Crossed Out y Choma, el 18/12/2026 de día);
   mods en `docs/MODS_ORIGEN.md`, orden en `docs/PLAN_CUARTA_TANDA.md`. Falta: las escenas solo de historia (DDTO, Whitty,
   Mid-Fight Masses, Vamp, Touhou Funkin') para cuando cada canción vaya a un mundo, y saber de dónde sale Theorizing V2 (sin
@@ -422,15 +466,12 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Aparcado (cuando él lo diga)
 
-- Efectos propios de las cartas en cada canción (`specs/cards.md`): primero, una forma de que el jugador los vea; después, la azul en
-  Prey (un golpe quita la mitad de los anillos).
 - Logros por canción: precisión, menos de 10 fallos y uno especial (p. ej. 7 esmeraldas, esquivar todas las lenguas).
 - Hakurei II: balas con colisión de verdad.
 - Escenas solo de historia: final de Mondaylovania, Cataclysm (vídeo y créditos), Golden Land (`cutscene2.mp4`).
 - Condiciones de salida secreta dentro de la canción (hoy: fallos, precisión o la canción).
 - Dificultad por nodo (el campo `difficulty` existe pero no se usa).
 - Elegir el mundo inicial desde el editor.
-- Contenido: canciones de verdad para todos los mundos (hoy, niveles de prueba).
 
 ## Problemas conocidos
 

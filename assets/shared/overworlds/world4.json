@@ -44,36 +44,52 @@
 			"anim": "mid_red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Atrocity",
+			"song": "atrocity",
+			"week": "fp_skeletons",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
 			"unlocks": [
-				"w4-2",
-				"w4-8"
+				"w4-2"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"w4-8"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "combo",
+					"value": 200
+				},
+				{
+					"type": "dodge",
+					"value": 3,
+					"text": "Get hit by 3 bones or fewer"
+				},
+				{
+					"type": "with",
+					"key": "skull"
+				}
+			]
 		},
 		{
 			"id": "w4-2",
 			"x": 72,
 			"y": 104,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Teto the 31st",
+			"song": "teto-the-31st",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -86,7 +102,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "holds",
+					"value": 5
+				}
+			]
 		},
 		{
 			"id": "w4-3",
@@ -97,9 +119,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Execution Clap",
+			"song": "execution-clap",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -112,7 +134,14 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "space",
+					"value": 3,
+					"text": "Miss 3 claps or fewer"
+				}
+			]
 		},
 		{
 			"id": "w4-4",
@@ -123,9 +152,9 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 0,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Crucify (Yuri Mix)",
+			"song": "crucify-(yuri-mix)",
+			"week": "fp_ddto",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -138,7 +167,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"item": "bible",
+			"missions": [
+				{
+					"type": "ghost",
+					"value": 10
+				},
+				{
+					"type": "misses",
+					"value": 15
+				}
+			]
 		},
 		{
 			"id": "w4-5",
@@ -149,9 +189,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 5",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Rot for Clout",
+			"song": "rot-for-clout",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -164,7 +204,14 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "own",
+					"value": 10000,
+					"text": "Finish with 10,000 followers"
+				}
+			]
 		},
 		{
 			"id": "castillo",
@@ -175,9 +222,9 @@
 			"anim": "idle",
 			"animDone": "dead",
 			"fps": 0,
-			"name": "Ash Castle",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Bite",
+			"song": "bite",
+			"week": "fp_ourple",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -190,7 +237,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "steady",
+					"value": 30
+				},
+				{
+					"type": "own",
+					"value": 5,
+					"text": "Boop Freddy's nose 5 times"
+				}
+			]
 		},
 		{
 			"id": "w4-6",
@@ -201,9 +259,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Heatwave",
+			"song": "heatwave",
+			"week": "fp_dustin",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -216,20 +274,27 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 3,
+					"text": "Get hit 3 times or fewer in the final battle"
+				}
+			]
 		},
 		{
 			"id": "w4-7",
 			"x": 168,
 			"y": 40,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_house",
+			"anim": "idle",
 			"animDone": "",
-			"fps": 6,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"fps": 0,
+			"name": "Gospel",
+			"song": "gospel",
+			"week": "fp_mfm",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -242,7 +307,14 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"item": "rosary",
+			"missions": [
+				{
+					"type": "steady",
+					"value": 30
+				}
+			]
 		},
 		{
 			"id": "castillo-final",
@@ -253,9 +325,9 @@
 			"anim": "l4",
 			"animDone": "dead_l4",
 			"fps": 0,
-			"name": "Inferno Castle",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Paranoia",
+			"song": "paranoia",
+			"week": "fp_mario_madness",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -269,7 +341,22 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"danmaku": "castle4",
+			"missions": [
+				{
+					"type": "danmaku"
+				},
+				{
+					"type": "accuracy",
+					"value": 90
+				},
+				{
+					"type": "dodge",
+					"value": 2,
+					"text": "Get hit by 2 shells or fewer"
+				}
+			]
 		},
 		{
 			"id": "estrella",
@@ -304,9 +391,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 5",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Your Demise",
+			"song": "your-demise",
+			"week": "fp_ddto",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -319,7 +406,16 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "with",
+					"key": "red"
+				},
+				{
+					"type": "nogear"
+				}
+			]
 		},
 		{
 			"id": "palacio",

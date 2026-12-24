@@ -44,9 +44,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Last Course",
+			"song": "last-course",
+			"week": "world1",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -59,7 +59,18 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Dodge every tongue"
+				},
+				{
+					"type": "misses",
+					"value": 30
+				}
+			]
 		},
 		{
 			"id": "w7-2",
@@ -70,9 +81,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Dismantle",
+			"song": "dismantle",
+			"week": "fp_ourple",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -85,7 +96,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "with",
+					"key": "skull"
+				}
+			]
 		},
 		{
 			"id": "w7-3",
@@ -96,9 +113,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "I'm Talking to You",
+			"song": "im-talking-to-you",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -112,7 +129,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "steady",
+					"value": 30
+				}
+			]
 		},
 		{
 			"id": "w7-4",
@@ -123,9 +146,9 @@
 			"anim": "mid_red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Endless US",
+			"song": "endless-us",
+			"week": "world1",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -140,11 +163,21 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"remix": "endless-jp",
+			"missions": [
+				{
+					"type": "remix"
+				},
+				{
+					"type": "accuracy",
+					"value": 90
+				}
+			]
 		},
 		{
 			"id": "salida-norte",
-			"x": 102,
+			"x": 80,
 			"y": -28,
 			"type": "exit",
 			"image": "",
@@ -199,9 +232,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 5",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Rolling Girl",
+			"song": "rolling-girl",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -214,20 +247,26 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "steady",
+					"value": 30
+				}
+			]
 		},
 		{
 			"id": "w7-6",
 			"x": 64,
 			"y": 168,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_red",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Chaos",
+			"song": "chaos",
+			"week": "world1",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -241,7 +280,22 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "secret",
+					"text": "Collect the 7 emeralds"
+				},
+				{
+					"type": "misses",
+					"value": 30
+				},
+				{
+					"type": "accuracy",
+					"value": 90
+				}
+			],
+			"item": "dark_emerald"
 		},
 		{
 			"id": "tuberia-oscura",
@@ -276,9 +330,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 2",
-			"song": "tutorial2",
-			"week": "test_levels",
+			"name": "Midnight",
+			"song": "midnight",
+			"week": "fp_ourple",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -291,7 +345,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "combo",
+					"value": 200
+				},
+				{
+					"type": "nogear"
+				}
+			],
+			"item": "security_badge"
 		},
 		{
 			"id": "castillo",
@@ -302,9 +366,9 @@
 			"anim": "r7",
 			"animDone": "dead_r7",
 			"fps": 0,
-			"name": "Dark Forest Castle",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Silly Billy",
+			"song": "silly-billy",
+			"week": "fp_hit_single",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -318,7 +382,25 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "danmaku"
+				},
+				{
+					"type": "misses",
+					"value": 30
+				},
+				{
+					"type": "combo",
+					"value": 300
+				},
+				{
+					"type": "key",
+					"key": "world7_key"
+				}
+			],
+			"danmaku": "castle7"
 		},
 		{
 			"id": "estrella-w11",
@@ -1384,28 +1466,7 @@
 		{
 			"a": "w7-4",
 			"b": "salida-norte",
-			"points": [
-				[
-					80.0,
-					-18.0
-				],
-				[
-					80.6,
-					-22.4
-				],
-				[
-					82.5,
-					-25.5
-				],
-				[
-					85.6,
-					-27.4
-				],
-				[
-					90.0,
-					-28.0
-				]
-			],
+			"points": [],
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,

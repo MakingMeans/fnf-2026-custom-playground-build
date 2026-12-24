@@ -13,6 +13,7 @@ import flixel.FlxState;
 
 import flash.media.Sound;
 
+import backend.NativeLoad;
 import backend.Song;
 import backend.StageData;
 import objects.Character;
@@ -43,7 +44,9 @@ class LoadingState extends MusicBeatState
 
 	static var originalBitmapKeys:Map<String, String> = [];
 	static var requestedBitmaps:Map<String, BitmapData> = [];
-	static var mutex:Mutex;
+	/** Para todo lo que los hilos y el principal tocan a la vez: requestedBitmaps y las listas de Paths. checkLoaded las recorria y las
+	 * vaciaba sin candado cada milisegundo mientras los hilos escribian: 1 de unas 230 cargas se quedaba parada (Godrays, 23/12/2026). */
+	static final mutex:Mutex = new Mutex();
 	/** `loaded++` desde varios hilos a la vez perdia sumas: la cuenta no llegaba nunca a loadMax y, sin pantalla de carga,
 	 * loadAndSwitchState se quedaba esperando para siempre (el juego "no responde"; lo destapo Cataclysm, 18/11/2026). */
 	static final loadedLock:Mutex = new Mutex();
@@ -146,7 +149,13 @@ class LoadingState extends MusicBeatState
 		#end
 
 		#if PSYCH_WATERMARKS // PSYCH LOADING SCREEN
-		var bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
+		// los hilos ya estan cargando: Paths.image apunta en las mismas listas que ellos
+		mutex.acquire();
+		var bgPic:flixel.graphics.FlxGraphic = Paths.image('menuDesat');
+		var logoPic:flixel.graphics.FlxGraphic = Paths.image('loading_screen/icon');
+		mutex.release();
+
+		var bg = new FlxSprite().loadGraphic(bgPic);
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		bg.setGraphicSize(Std.int(FlxG.width));
 		bg.color = 0xFFD16FFF;
@@ -158,7 +167,7 @@ class LoadingState extends MusicBeatState
 		loadingText.borderSize = 2;
 		addBehindBar(loadingText);
 	
-		logo = new FlxSprite(0, 0).loadGraphic(Paths.image('loading_screen/icon'));
+		logo = new FlxSprite(0, 0).loadGraphic(logoPic);
 		logo.antialiasing = ClientPrefs.data.antialiasing;
 		logo.scale.set(0.75, 0.75);
 		logo.updateHitbox();
@@ -339,22 +348,19 @@ class LoadingState extends MusicBeatState
 		isIntrusive = false;
 
 		FlxTransitionableState.skipNextTransIn = true;
-		if (threadPool != null) threadPool.shutdown(); // kill all workers safely
-		threadPool = null;
-		mutex = null;
 	}
 
 	public static function checkLoaded():Bool
 	{
+		// antes de recogerlas: un hilo apunta su imagen y luego suma, asi que si ya estan todas sumadas, estan todas apuntadas
+		var done:Bool = loaded >= loadMax && initialThreadCompleted;
+		mutex.acquire();
 		for (key => bitmap in requestedBitmaps)
-		{
-			if (bitmap != null && Paths.cacheBitmap(originalBitmapKeys.get(key), bitmap) != null) {} //trace('finished preloading image $key');
-			else trace('failed to cache image $key');
-		}
+			if (bitmap == null || Paths.cacheBitmap(originalBitmapKeys.get(key), bitmap) == null) trace('failed to cache image $key');
 		requestedBitmaps.clear();
 		originalBitmapKeys.clear();
-		// trace('we checked if loaded');
-		return (loaded >= loadMax && initialThreadCompleted);
+		mutex.release();
+		return done;
 	}
 
 	public static function loadNextDirectory()
@@ -411,8 +417,11 @@ class LoadingState extends MusicBeatState
 
 	static var initialThreadCompleted:Bool = true;
 	static var dontPreloadDefaultVoices:Bool = false;
+	/** El mismo grupo de hilos toda la partida (23/12/2026). Antes se creaban tres por carga y solo se apagaba el ultimo: quedaban unos 28 hilos
+	 * parados por cancion, y crear y soltar tantos hilos es justo lo que hxcpp hace mal (docs/specs/engine-changes.md, "Trampas conocidas"). */
 	static function _startPool()
 	{
+		if (threadPool != null) return;
 		#if MULTITHREADED_LOADING
 		// Due to the Main thread and Discord thread, we decrease it by 2.
 		var threadCount:Int = Std.int(Math.max(1, getCPUThreadsCount() - #if DISCORD_ALLOWED 2 #else 1 #end));
@@ -446,10 +455,20 @@ class LoadingState extends MusicBeatState
 		initialThreadCompleted = false;
 		var threadsCompleted:Int = 0;
 		var threadsMax:Int = 0;
-		function completedThread()
+		// La cuenta se suma desde varios hilos a la vez: sin candado perdia una suma y la carga esperaba para siempre (Somari, 23/12/2026:
+		// 1 de unas 50 veces), o empezaba antes de que el segundo hilo estuviera apuntado
+		var countLock:Mutex = new Mutex();
+		var allQueued:Bool = false;
+		var started:Bool = false;
+		function completedThread(finished:Bool = true)
 		{
-			threadsCompleted++;
-			if(threadsCompleted == threadsMax)
+			countLock.acquire();
+			if (finished) threadsCompleted++;
+			else allQueued = true;
+			var start:Bool = !started && allQueued && threadsCompleted == threadsMax;
+			if (start) started = true;
+			countLock.release();
+			if(start)
 			{
 				clearInvalids();
 				startThreads();
@@ -593,12 +612,7 @@ class LoadingState extends MusicBeatState
 				});
 			}
 
-			if(threadsCompleted == threadsMax)
-			{
-				clearInvalids();
-				startThreads();
-				initialThreadCompleted = true;
-			}
+			completedThread(false); // ya estan todos apuntados
 			return true;
 		}, isIntrusive))
 		.onError((err:Dynamic) -> {
@@ -662,7 +676,6 @@ class LoadingState extends MusicBeatState
 
 	public static function startThreads()
 	{
-		mutex = new Mutex();
 		loadMax = imagesToPrepare.length + soundsToPrepare.length + musicToPrepare.length + songsToPrepare.length;
 		loaded = 0;
 
@@ -732,11 +745,10 @@ class LoadingState extends MusicBeatState
 
 			if(!isAnimateAtlas)
 			{
-				var split:Array<String> = img.split(',');
-				for (file in split)
-				{
-					imagesToPrepare.push(file.trim());
-				}
+				var split:Array<String> = [for (file in img.split(',')) file.trim()];
+				mutex.acquire(); // el rival y la GF se leen a la vez, cada uno en su hilo
+				for (file in split) imagesToPrepare.push(file);
+				mutex.release();
 			}
 			#if flxanimate
 			else
@@ -749,7 +761,9 @@ class LoadingState extends MusicBeatState
 					if(Paths.fileExists('images/$img/spritemap$st.png', IMAGE))
 					{
 						//trace('found Sprite PNG');
+						mutex.acquire();
 						imagesToPrepare.push('$img/spritemap$st');
+						mutex.release();
 						break;
 					}
 				}
@@ -758,7 +772,9 @@ class LoadingState extends MusicBeatState
 	
 			if (prefixVocals != null && character.vocals_file != null && character.vocals_file.length > 0)
 			{
+				mutex.acquire();
 				songsToPrepare.push(prefixVocals + "-" + character.vocals_file);
+				mutex.release();
 				if(char == PlayState.SONG.player1) dontPreloadDefaultVoices = true;
 			}
 		}
@@ -774,11 +790,14 @@ class LoadingState extends MusicBeatState
 		var file:String = Paths.getPath(Language.getFileTranslation(key) + '.${Paths.SOUND_EXT}', SOUND, path, modsAllowed);
 
 		//trace('precaching sound: $file');
-		if(!Paths.currentTrackedSounds.exists(file))
+		mutex.acquire();
+		var known:Bool = Paths.currentTrackedSounds.exists(file);
+		mutex.release();
+		if(!known)
 		{
 			if (#if sys FileSystem.exists(file) || #end OpenFlAssets.exists(file, SOUND))
 			{
-				var sound:Sound = #if sys Sound.fromFile(file) #else OpenFlAssets.getSound(file, false) #end;
+				var sound:Sound = #if sys NativeLoad.sound(file) #else OpenFlAssets.getSound(file, false) #end;
 				mutex.acquire();
 				Paths.currentTrackedSounds.set(file, sound);
 				mutex.release();
@@ -792,9 +811,10 @@ class LoadingState extends MusicBeatState
 		}
 		mutex.acquire();
 		Paths.localTrackedAssets.push(file);
+		var loadedSound:Sound = Paths.currentTrackedSounds.get(file);
 		mutex.release();
 
-		return Paths.currentTrackedSounds.get(file);
+		return loadedSound;
 	}
 
 	// thread safe sound loader
@@ -805,13 +825,16 @@ class LoadingState extends MusicBeatState
 			#if TRANSLATIONS_ALLOWED requestKey = Language.getFileTranslation(requestKey); #end
 			if(requestKey.lastIndexOf('.') < 0) requestKey += '.png';
 
-			if (!Paths.currentTrackedAssets.exists(requestKey))
+			mutex.acquire();
+			var known:flixel.graphics.FlxGraphic = Paths.currentTrackedAssets.get(requestKey);
+			mutex.release();
+			if (known == null)
 			{
 				var file:String = Paths.getPath(requestKey, IMAGE);
 				if (#if sys FileSystem.exists(file) || #end OpenFlAssets.exists(file, IMAGE))
 				{
 					#if sys
-					var bitmap:BitmapData = BitmapData.fromFile(file);
+					var bitmap:BitmapData = NativeLoad.bitmap(file); // no directamente: ver NativeLoad
 					#else
 					var bitmap:BitmapData = OpenFlAssets.getBitmapData(file, false);
 					#end
@@ -825,7 +848,7 @@ class LoadingState extends MusicBeatState
 				else trace('no such image $key exists');
 			}
 
-			return Paths.currentTrackedAssets.get(requestKey).bitmap;
+			return known != null ? known.bitmap : null;
 		}
 		catch(e:haxe.Exception)
 		{

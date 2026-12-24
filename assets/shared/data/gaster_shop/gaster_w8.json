@@ -26,5 +26,151 @@
 			"text": "THE BRIDGE PAST THE LAGOON\nENDS UNDER THE FALLS.",
 			"face": "focus"
 		}
+	],
+	"talk": [
+		{
+			"name": "THIS PLACE",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "SUN. SAND.\nPEOPLE PRETENDING\nTO BE SOMEONE ELSE.",
+							"face": "talk"
+						},
+						{
+							"text": "THEY ARE HAVING\nA WONDERFUL TIME.",
+							"face": "focus"
+						},
+						{
+							"text": "I DO NOT UNDERSTAND IT.",
+							"face": "goofy"
+						}
+					]
+				},
+				{
+					"beaten": "world8::castillo-final",
+					"lines": [
+						{
+							"text": "THE LAGOON CASTLE\nIS YOURS.",
+							"face": "surprised"
+						},
+						{
+							"text": "DO NOT LET IT\nGO TO YOUR HEAD.",
+							"face": "talk"
+						},
+						{
+							"text": "OR YOUR SWIMSUIT.",
+							"face": "goofy"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "THE CARDS",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "THE ORANGE SWITCH\nIS ON THIS COAST.",
+							"face": "talk"
+						},
+						{
+							"text": "ITS CARD MAKES THE\nSTAKES HIGHER.",
+							"face": "focus"
+						},
+						{
+							"text": "BRING A STEADY HAND.",
+							"face": "scary"
+						}
+					]
+				},
+				{
+					"cards": 6,
+					"lines": [
+						{
+							"text": "YOU HAVE MOST\nOF THEM NOW.",
+							"face": "surprised"
+						},
+						{
+							"text": "A GOOD HAND.",
+							"face": "talk"
+						},
+						{
+							"text": "DO NOT FOLD IT.",
+							"face": "goofy"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "STAR POWER",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "MY DEAREST ITEM HERE\nASKS NINETY STARS.",
+							"face": "focus"
+						},
+						{
+							"text": "A SHARD OF A STAR.\nSTARS FOR STARS.",
+							"face": "talk"
+						}
+					]
+				},
+				{
+					"stars": 90,
+					"lines": [
+						{
+							"text": "NINETY STARS.",
+							"face": "surprised"
+						},
+						{
+							"text": "I HAD NOT PLANNED\nFOR THIS.",
+							"face": "focus"
+						},
+						{
+							"text": "THE SHELF IS OPEN.",
+							"face": "talk"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "YOU",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "I DO NOT SWIM.",
+							"face": "talk"
+						},
+						{
+							"text": "I HAVE FALLEN INTO\nWORSE THINGS\nTHAN WATER.",
+							"face": "focus"
+						}
+					]
+				},
+				{
+					"stars": 100,
+					"lines": [
+						{
+							"text": "A LONG TIME AGO\nI LOOKED TOO DEEP.",
+							"face": "focus"
+						},
+						{
+							"text": "NOW I SELL BERRIES.",
+							"face": "goofy"
+						},
+						{
+							"text": "IT IS BETTER.",
+							"face": "talk"
+						}
+					]
+				}
+			]
+		}
 	]
 }

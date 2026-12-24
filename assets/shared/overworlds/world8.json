@@ -40,28 +40,38 @@
 			"x": 32,
 			"y": 80,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_red",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Barnacles",
+			"song": "barnacles",
+			"week": "fp_bikini_horrors",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
 			"unlocks": [
-				"w8-2",
-				"palacio",
-				"tienda"
+				"w8-2"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"palacio"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 20
+				},
+				{
+					"type": "health",
+					"value": 50
+				}
+			]
 		},
 		{
 			"id": "palacio",
@@ -120,9 +130,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 3",
-			"song": "tutorial3",
-			"week": "test_levels",
+			"name": "Larping the Rooms",
+			"song": "larping-the-rooms",
+			"week": "fp_vocaloid",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -135,7 +145,17 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't open a single fake door"
+				},
+				{
+					"type": "nogear"
+				}
+			]
 		},
 		{
 			"id": "w8-3",
@@ -146,15 +166,15 @@
 			"anim": "mid_red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 4",
-			"song": "tutorial4",
-			"week": "test_levels",
+			"name": "Powerscaling",
+			"song": "powerscaling",
+			"week": "fp_bikini_horrors",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
 			"unlocks": [
 				"castillo-final",
-				"salida-sur",
+				"w8-5",
 				"w8-2"
 			],
 			"needLevels": 0,
@@ -163,11 +183,22 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "with",
+					"key": "skull"
+				},
+				{
+					"type": "dodge",
+					"value": 3,
+					"text": "Take 3 punches or fewer"
+				}
+			]
 		},
 		{
 			"id": "salida-sur",
-			"x": 90,
+			"x": 68,
 			"y": 176,
 			"type": "exit",
 			"image": "",
@@ -198,9 +229,9 @@
 			"anim": "l8",
 			"animDone": "dead_l8",
 			"fps": 0,
-			"name": "Lagoon Castle",
-			"song": "tutorial5",
-			"week": "test_levels",
+			"name": "Rempalago",
+			"song": "rempalago",
+			"week": "fp_bikini_horrors",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -214,7 +245,22 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"danmaku": "castle8",
+			"missions": [
+				{
+					"type": "danmaku"
+				},
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Dodge every karate chop"
+				},
+				{
+					"type": "accuracy",
+					"value": 85
+				}
+			]
 		},
 		{
 			"id": "w8-4",
@@ -225,9 +271,9 @@
 			"anim": "mid_yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Tutorial 1",
-			"song": "tutorial1",
-			"week": "test_levels",
+			"name": "Pop-a-Corn",
+			"song": "pop-a-corn",
+			"week": "fp_bikini_horrors",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -240,7 +286,14 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "misses",
+					"value": 15
+				}
+			],
+			"item": "stale_popcorn"
 		},
 		{
 			"id": "puente-w9",
@@ -289,6 +342,45 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": ""
+		},
+		{
+			"id": "w8-5",
+			"x": 68,
+			"y": 136,
+			"type": "level",
+			"image": "overworld/level_dot",
+			"anim": "mid_yellow",
+			"animDone": "",
+			"fps": 6,
+			"name": "Static",
+			"song": "static",
+			"week": "fp_vocaloid",
+			"difficulty": "",
+			"world": "",
+			"unlocked": true,
+			"unlocks": [
+				"tienda",
+				"w8-3",
+				"salida-sur"
+			],
+			"needLevels": 0,
+			"secretUnlocks": [],
+			"secretMode": "fc",
+			"secretMisses": 0,
+			"secretAccuracy": 95,
+			"key": "",
+			"shop": "",
+			"missions": [
+				{
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single dead-signal note"
+				},
+				{
+					"type": "misses",
+					"value": 40
+				}
+			]
 		}
 	],
 	"sprites": [
@@ -725,18 +817,6 @@
 			"move": "walk"
 		},
 		{
-			"a": "w8-1",
-			"b": "tienda",
-			"points": [],
-			"dots": "overworld/dot",
-			"dotAnim": "idle",
-			"dotSpacing": 16,
-			"unlockedBy": "",
-			"secret": false,
-			"road": true,
-			"move": "walk"
-		},
-		{
 			"a": "tuberia",
 			"b": "w8-2",
 			"points": [],
@@ -818,34 +898,98 @@
 			"move": "walk"
 		},
 		{
+			"a": "w8-5",
+			"b": "tienda",
+			"points": [],
+			"dots": "overworld/dot",
+			"dotAnim": "idle",
+			"dotSpacing": 16,
+			"unlockedBy": "",
+			"secret": false,
+			"road": true,
+			"move": "walk"
+		},
+		{
 			"a": "salida-sur",
+			"b": "w8-5",
+			"points": [],
+			"dots": "overworld/dot",
+			"dotAnim": "idle",
+			"dotSpacing": 16,
+			"unlockedBy": "",
+			"secret": false,
+			"road": true,
+			"move": "swim"
+		},
+		{
+			"a": "w8-5",
 			"b": "w8-3",
 			"points": [
 				[
-					102.0,
-					176.0
+					89.0,
+					136.0
 				],
 				[
-					106.4,
-					175.4
+					91.2,
+					136.3
 				],
 				[
-					109.5,
-					173.5
+					92.8,
+					137.2
 				],
 				[
-					111.4,
-					170.4
+					93.7,
+					138.8
+				],
+				[
+					94.0,
+					141.0
+				],
+				[
+					94.0,
+					145.0
+				],
+				[
+					94.3,
+					147.2
+				],
+				[
+					95.2,
+					148.8
+				],
+				[
+					96.8,
+					149.7
+				],
+				[
+					99.0,
+					150.0
+				],
+				[
+					107.0,
+					150.0
+				],
+				[
+					109.2,
+					149.7
+				],
+				[
+					110.8,
+					148.8
+				],
+				[
+					111.7,
+					147.2
 				],
 				[
 					112.0,
-					166.0
+					145.0
 				]
 			],
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "",
+			"unlockedBy": "*",
 			"secret": false,
 			"road": true,
 			"move": "swim"

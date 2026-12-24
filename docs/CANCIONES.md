@@ -1,17 +1,19 @@
 # Registro de canciones
 
-Última revisión: 20/12/2026 (cuatro más de FNF 2024 Copy-Paste, y Red Terror y Let There Be Light con mecánicas nuevas)
+Última revisión: 23/12/2026 (bloque grande: cinco portadas, una canción en cada nodo del mapa y mecánicas nuevas en W4, W5, W1 y W3)
 
 Todas las canciones del juego (sin contar los tutoriales): en qué estado están, cuánto duran, lo
-difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **159** en el juego, y todas se juegan
-desde Freeplay, abiertas desde el principio menos las que ya están en el mapa (trece en W1, ocho en W2 y diez en W3, desde el 21/12/2026; las de Vocaloid, nunca en un nodo con secreto ni en un castillo) y tres que se abren con un código: PoPiPo, Spoken For y Human. No queda ninguna anotada: la cuarta tanda está entera.
+difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **164** en el juego: **156 en el mapa**, una en cada
+nodo y ninguna repetida (los remixes, en el nodo de su normal), y ocho sin nodo. Las del mapa se abren en Freeplay al llegar a su nodo. De las
+otras ocho, seis se abren con un código (PoPiPo, Spoken For, Human, Glitcher, Choma y Miku) y dos están siempre abiertas (Daisuki y You Are).
+Las de Vocaloid no van nunca en un nodo con secreto ni en un castillo. No queda ninguna anotada.
 
 ## Estados
 
 | Estado | Qué quiere decir | Cuántas |
 |---|---|---|
 | **Anotada, sin programar** | El usuario la quiere, pero aún no está en el código | 0 |
-| **Programada, sin revisar** | Está en el juego y probada con el bot, pero el usuario aún no la ha revisado | 125 |
+| **Programada, sin revisar** | Está en el juego y probada con el bot, pero el usuario aún no la ha revisado | 130 |
 | **Revisada, falta jugarla más** | El usuario la revisó y le dio el visto bueno, pero tiene que volver a jugarla | 18 |
 | **Completamente lista** | Revisada y jugada: no hay que tocarla | 16 |
 
@@ -19,10 +21,9 @@ Una canción nueva entra como *programada, sin revisar*. Solo el usuario la pasa
 
 ## Mundo y nodo
 
-**W1 ya tiene las suyas: trece canciones** en once nodos (19/12/2026, las eligió el usuario; tabla en `docs/specs/worlds.md`). Esas salen en Freeplay al llegar a su nodo, y los
-remixes al superar la normal. Los demás mundos, sin definir: sus niveles usan las canciones de prueba (`tutorial1` a `tutorial5`, de 3 segundos). La semana `world1` de Freeplay
-(YARARARA, Last Course, Bad Day, Chaos, Endless US y World of Chaos) es solo un grupo de Freeplay con un nombre viejo: no las
-pone en el mapa.
+Las eligió el usuario, mundo a mundo (`docs/PLAN_W4_EN_ADELANTE.md`; W1 a W5 con sus misiones, en `docs/specs/worlds.md`). De W6 a W3X, y W1X, los
+nodos solo llevan la canción: sus misiones, premios y mecánicas están por diseñar con él. La semana `world1` de Freeplay (YARARARA, Last Course,
+Bad Day, Chaos, Endless US y World of Chaos) es solo un grupo de Freeplay con un nombre viejo: no las pone en el mapa.
 
 ## Programadas, sin revisar
 
@@ -34,135 +35,140 @@ mirar a mano, en `BACKLOG.md`). Crossed Out y Choma, las dos últimas, entraron 
 y Crossed Out Nightmare, que pidió aparte, esa misma tarde. Barnacles (Bikini Horrors) entró el 18/12/2026 por la tarde (Atrocity Showdown se quitó ese día). Las quince últimas, la noche del
 18 al 19/12/2026: cuatro de Bikini Horrors, dos de Project Funkin, Launch Sequence, tres de Vs Sonic.exe, tres de Mario's Madness,
 Night of Nights (Classic) y Perfect Math. Las cuatro de FNF 2024 Copy-Paste, el 19/12/2026 por la noche.
-En total, 125.
+En total, 130. Las cinco últimas (23/12/2026): las tres de Mew4Mew y Too Slow y Hellbent (Vs Sonic.exe).
 
 | Canción | Archivos | Mod | Duración | Dificultad | Mecánicas | Mundo y nodo |
 |---|---|---|---|---|---|---|
-| Fatality | `fatality` | Vs Sonic.exe | 2:43 · corta | Muy difícil | Ventanas de error que se cierran con el ratón (15 abiertas = muerte); la ventana del juego se mueve por la pantalla | Ninguno |
-| Avulsion | `avulsion` | Friday Night Dustin' | 3:30 · media | Normal | Fallos ×2; en un tramo la vida baja sola y ESPACIO cura | W3 · `castillo-final` (nodo «Avulsion») |
-| Bonetravaganza | `bonetravaganza` | Friday Night Dustin' | 5:49 · larga | Muy difícil | Fallos ×2; tres vídeos que se saltan manteniendo ESPACIO; una tele con otra cámara dentro | Ninguno |
-| Kinemorto | `kinemorto` | Friday Night Dustin' | 3:13 · media | Muy difícil | Fallos ×2; notas STOLEN (cuentan como "bad"); huesos que tapan las flechas; flechas que rebotan y ondulan; notas de Sans que salen tarde y aceleran | Ninguno |
-| You Are | `you-are` | Friday Night Dustin' | 4:33 · media | Normal | Fallos ×2; dos vídeos que se saltan manteniendo ESPACIO; las flechas del rival no se ven | Ninguno |
-| The Uprising | `the-uprising` | Friday Night Dustin' | 4:39 · media | Fácil | Fallos ×2 | Ninguno |
-| Heatwave | `heatwave` | Friday Night Dustin' | 5:10 · larga | Normal | Fallos ×2; batalla de Undertale: mover el alma con las flechas dentro de la caja (al empezar, tutorial con el alma amarilla que dispara con Z; a los 229-254 s, muros de huesos, bombas de Mettaton y Gaster Blasters: −0,1 o −0,3 por golpe); flechas que ondulan desde los 199 s | Ninguno |
-| OEEA | `oeea` | Vs OEEA Cat | 1:47 · corta | Extrema | Ninguna (vídeo que tapa todo; las flechas se mueven y rebotan) | Ninguno |
-| Ghost Train | `ghost-train` | Ghost Train | 2:34 · corta | Muy difícil | Ninguna (vídeo que tapa todo; el HUD se balancea, salta y tiembla, y las flechas llegan a hacerse invisibles) | Ninguno |
-| Bad Apple | `bad-apple` | Pack Vocaloid V10 | 3:39 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Bad Apple Sekai | `bad-apple-sekai` | Pack Vocaloid V10 | 3:51 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Bake no Hana | `bake-no-hana` | Pack Vocaloid V10 | 1:56 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Bake no Hana Sekai | `bake-no-hana-sekai` | Pack Vocaloid V10 | 1:59 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Baumkuchen End Credits | `baumkuchen-end-credits` | Pack Vocaloid V10 | 2:26 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Birdbrain | `birdbrain` | Pack Vocaloid V10 | 4:16 · media | Normal | Distracciones propias (22/12/2026): ojos de Trick or Trouble, pájaros de SMW y flechas que bailan; la carta verde las quita; hueco de 176-220 s con las receptoras y la cámara en movimiento. Vídeo de fondo; sin personajes ni barra de vida, como en el mod | W3 · `w3-8` |
+| Fatality | `fatality` | Vs Sonic.exe | 2:43 · corta | Muy difícil | Ventanas de error que se cierran con el ratón (15 abiertas = muerte); la ventana del juego se mueve por la pantalla. Con mando, un cursor con el stick. Carta amarilla | W9 · `castillo` |
+| Avulsion | `avulsion` | Friday Night Dustin' | 3:30 · media | Normal | Fallos ×2; en un tramo la vida baja sola y ESPACIO cura; las flechas ondulan (quietas con la morada) | W3 · `castillo-final` |
+| Bonetravaganza | `bonetravaganza` | Friday Night Dustin' | 5:49 · larga | Muy difícil | Fallos ×2; tres vídeos que se saltan manteniendo ESPACIO; una tele con otra cámara dentro | W11 · `castillo-final` |
+| Kinemorto | `kinemorto` | Friday Night Dustin' | 3:13 · media | Muy difícil | Fallos ×2; notas STOLEN (cuentan como "bad"); huesos que tapan las flechas; flechas que rebotan y ondulan; notas de Sans que salen tarde y aceleran | W11 · `w11-3` |
+| You Are | `you-are` | Friday Night Dustin' | 4:33 · media | Normal | Fallos ×2; dos vídeos que se saltan manteniendo ESPACIO; las flechas del rival no se ven | Ninguno (solo en Freeplay, decisión del usuario, 23/12/2026) |
+| The Uprising | `the-uprising` | Friday Night Dustin' | 4:39 · media | Fácil | Fallos ×2 | W1X · `x1-4` |
+| Heatwave | `heatwave` | Friday Night Dustin' | 5:10 · larga | Normal | Fallos ×2; batalla de Undertale: mover el alma con las flechas dentro de la caja (al empezar, tutorial con el alma amarilla que dispara con Z; a los 229-254 s, muros de huesos, bombas de Mettaton y Gaster Blasters: −0,1 o −0,3 por golpe); flechas que ondulan desde los 199 s | W4 · `w4-6` |
+| OEEA | `oeea` | Vs OEEA Cat | 1:47 · corta | Extrema | Ninguna (vídeo que tapa todo; las flechas se mueven y rebotan) | WL · `wl-2` |
+| Ghost Train | `ghost-train` | Ghost Train | 2:34 · corta | Muy difícil | Ninguna (vídeo que tapa todo; el HUD se balancea, salta y tiembla, y las flechas llegan a hacerse invisibles) | WL · `wl-1` |
+| Bad Apple | `bad-apple` | Pack Vocaloid V10 | 3:39 · media | Normal | **Notas en silueta** en los estribillos: pierden el color, blancas o negras como el vídeo (nuestro; vídeo de fondo). Carta verde | W6 · `w6-4` |
+| Bad Apple Sekai | `bad-apple-sekai` | Pack Vocaloid V10 | 3:51 · media | Normal | **Notas en silueta** en los estribillos: pierden el color, blancas o negras como el vídeo (nuestro; vídeo de fondo). Carta verde | W6 · `w6-4` (remix) |
+| Bake no Hana | `bake-no-hana` | Pack Vocaloid V10 | 1:56 · corta | Normal | **Pétalos con ojos** que cruzan por encima de las notas, más en los estribillos (nuestro; vídeo de fondo). Carta verde | W6 · `w6-2` |
+| Bake no Hana Sekai | `bake-no-hana-sekai` | Pack Vocaloid V10 | 1:59 · corta | Normal | **Pétalos con ojos** que cruzan por encima de las notas, más en los estribillos (nuestro; vídeo de fondo). Carta verde | W6 · `w6-2` (remix) |
+| Baumkuchen End Credits | `baumkuchen-end-credits` | Pack Vocaloid V10 | 2:26 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W11 · `w11-2` |
+| Birdbrain | `birdbrain` | Pack Vocaloid V10 | 4:16 · media | Normal | Las flechas siguen la música (vaivén, paradas, temblor y silbido; quietas con la morada); ojos y pájaros por la pantalla (la verde los quita). Vídeo de fondo, sin personajes | W3 · `w3-8` |
 | Butcher Vanity | `butcher-vanity` | Pack Vocaloid V10 | 3:06 · media | Normal | Tus flechas se van moviendo hacia el centro de la pantalla con el tiempo (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W3 · `w3-7` (casa) |
-| Ego Renegade Boy | `ego-renegade-boy` | Pack Vocaloid V10 | 3:18 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Execution Clap | `execution-clap` | Pack Vocaloid V10 | 3:14 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Hito Mania | `hito-mania` | Pack Vocaloid V10 | 2:07 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| Ego Renegade Boy | `ego-renegade-boy` | Pack Vocaloid V10 | 3:18 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W2X · `x2-1` |
+| Execution Clap | `execution-clap` | Pack Vocaloid V10 | 3:14 · media | Normal | Palmadas: notas de ESPACIO en los estribillos | W4 · `w4-3` |
+| Hito Mania | `hito-mania` | Pack Vocaloid V10 | 2:07 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W10 · `w10-3` |
 | Human | `human` | Pack Vocaloid V10 | 4:28 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno; se abre con el código NOT A ROBOT (nota de Machine Love, W3) |
-| I'm Talking to You | `im-talking-to-you` | Pack Vocaloid V10 | 2:18 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Ievan Polkka | `ievan-polkka` | Pack Vocaloid V10 | 2:29 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Konton Boogie | `konton-boogie` | Pack Vocaloid V10 | 2:35 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Konton Boogie Sekai | `konton-boogie-sekai` | Pack Vocaloid V10 | 2:03 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Kyu-kurarin | `kyu-kurarin` | Pack Vocaloid V10 | 3:36 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Kyu-kurarin Sekai | `kyu-kurarin-sekai` | Pack Vocaloid V10 | 3:37 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Larping the Rooms | `larping-the-rooms` | Pack Vocaloid V10 | 2:30 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Looping the Rooms | `looping-the-rooms` | Pack Vocaloid V10 | 2:14 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Machine Love | `machine-love` | Pack Vocaloid V10 | 3:41 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W3 · `w3-5` |
-| Medicine | `medicine` | Pack Vocaloid V10 | 2:00 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Mesmerizer | `mesmerizer` | Pack Vocaloid V10 | 2:36 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Miku | `miku` | Pack Vocaloid V10 | 3:39 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W1 · `w1-4` |
-| Monitoring | `monitoring` | Pack Vocaloid V10 | 3:01 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Monitoring Best Friend Remix | `monitoring-best-friend-remix` | Pack Vocaloid V10 | 3:03 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Override | `override` | Pack Vocaloid V10 | 2:19 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Override Sekai | `override-sekai` | Pack Vocaloid V10 | 1:58 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| PoPiPo | `popipo` | Pack Vocaloid V10 | 1:45 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno; se abre con el código PIPIPI CRIES |
-| Rabbit Hole | `rabbit-hole` | Pack Vocaloid V10 | 2:42 · corta | Extrema | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Rabbit Hole Metal | `rabbit-hole-metal` | Pack Vocaloid V10 | 2:42 · corta | Extrema | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Retry Now | `retry-now` | Pack Vocaloid V10 | 2:03 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Rolling Girl | `rolling-girl` | Pack Vocaloid V10 | 3:09 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Rot for Clout | `rot-for-clout` | Pack Vocaloid V10 | 3:48 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| So Sorry | `so-sorry` | Pack Vocaloid V10 | 3:18 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Split Dance | `split-dance` | Pack Vocaloid V10 | 2:27 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
+| I'm Talking to You | `im-talking-to-you` | Pack Vocaloid V10 | 2:18 · corta | Normal | **Si callas, la vida baja** un 8 % por segundo y solo acertar la recupera; no mata (nuestro; vídeo de fondo). Carta azul | W7 · `w7-3` |
+| Ievan Polkka | `ievan-polkka` | Pack Vocaloid V10 | 2:29 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W2X · `x2-6` |
+| Konton Boogie | `konton-boogie` | Pack Vocaloid V10 | 2:35 · corta | Normal | **Notas con pinchos**: 37 notas malas (nuestro; vídeo de fondo). Carta roja | W9 · `w9-6` |
+| Konton Boogie Sekai | `konton-boogie-sekai` | Pack Vocaloid V10 | 2:03 · corta | Difícil | **Notas con pinchos**: 37 notas malas (nuestro; vídeo de fondo). Carta roja | W9 · `w9-6` (remix) |
+| Kyu-kurarin | `kyu-kurarin` | Pack Vocaloid V10 | 3:36 · media | Normal | Las flechas se juntan y se separan al pulso en los estribillos | W5 · `w5-2` |
+| Kyu-kurarin Sekai | `kyu-kurarin-sekai` | Pack Vocaloid V10 | 3:37 · media | Normal | Las flechas se juntan y se separan al pulso en los estribillos | W5 · `w5-2` (remix) |
+| Larping the Rooms | `larping-the-rooms` | Pack Vocaloid V10 | 2:30 · corta | Normal | **Puertas falsas**: 32 notas malas que quitan un 15 % (nuestro; vídeo de fondo). Carta roja | W8 · `w8-2` |
+| Looping the Rooms | `looping-the-rooms` | Pack Vocaloid V10 | 2:14 · corta | Normal | **Notas repetidas**: 33 notas dejan detrás un eco falso que no se toca (nuestro; vídeo de fondo). Carta roja | W9 · `w9-1` |
+| Machine Love | `machine-love` | Pack Vocaloid V10 | 3:41 · media | Normal | Captcha: cinco veces hay que pulsar ESPACIO en 4 s o se bloquean las flechas (café: se marca solo). Vídeo de fondo, sin personajes | W3 · `w3-5` |
+| Medicine | `medicine` | Pack Vocaloid V10 | 2:00 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W13 · `w13-3` (casa) |
+| Mesmerizer | `mesmerizer` | Pack Vocaloid V10 | 2:36 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W14 · `w14-7` |
+| Miku | `miku` | Pack Vocaloid V10 | 3:39 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno; se abre con el código TEAL TWINTAILS (nota de Weathergirl, W1) |
+| Monitoring | `monitoring` | Pack Vocaloid V10 | 3:01 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W12 · `w12-2` |
+| Monitoring Best Friend Remix | `monitoring-best-friend-remix` | Pack Vocaloid V10 | 3:03 · media | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W12 · `w12-2` (remix) |
+| Override | `override` | Pack Vocaloid V10 | 2:19 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W12 · `w12-1` |
+| Override Sekai | `override-sekai` | Pack Vocaloid V10 | 1:58 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W12 · `w12-1` (remix) |
+| PoPiPo | `popipo` | Pack Vocaloid V10 | 1:45 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno; se abre con el código PIPIPI CRIES (nota de Let There Be Light, W13) |
+| Rabbit Hole | `rabbit-hole` | Pack Vocaloid V10 | 2:42 · corta | Extrema | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | WL · `wl-4` |
+| Rabbit Hole Metal | `rabbit-hole-metal` | Pack Vocaloid V10 | 2:42 · corta | Extrema | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | WL · `wl-4` (remix) |
+| Retry Now | `retry-now` | Pack Vocaloid V10 | 2:03 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W1X · `x1-3` |
+| Rolling Girl | `rolling-girl` | Pack Vocaloid V10 | 3:09 · media | Difícil | **En los tres estribillos no se cura** (con aviso) y **las flechas ruedan** en círculo (nuestro; vídeo de fondo). Cartas naranja y morada | W7 · `w7-5` |
+| Rot for Clout | `rot-for-clout` | Pack Vocaloid V10 | 3:48 · media | Normal | Contador de seguidores y notificaciones que tapan parte de la pantalla | W4 · `w4-5` |
+| So Sorry | `so-sorry` | Pack Vocaloid V10 | 3:18 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W3X · `x3-1` |
+| Split Dance | `split-dance` | Pack Vocaloid V10 | 2:27 · corta | Difícil | Flechas partidas a los lados y en espejo, con aviso; soltar una larga quita el doble | W5 · `w5-5` |
 | Spoken For | `spoken-for` | Pack Vocaloid V10 | 4:14 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno; se abre con el código ALREADY TAKEN (nota de Your Reality, W2) |
-| Static | `static` | Pack Vocaloid V10 | 4:04 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Teto the 31st | `teto-the-31st` | Pack Vocaloid V10 | 2:19 · corta | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Tetoris | `tetoris` | Pack Vocaloid V10 | 2:23 · corta | Difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Toxic Gossip Train | `toxic-gossip-train` | Pack Vocaloid V10 | 2:52 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Weathergirl | `weathergirl` | Pack Vocaloid V10 | 4:21 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W3 · `w3-2` |
-| World Is Mine | `world-is-mine` | Pack Vocaloid V10 | 4:18 · media | Fácil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W1 · `w1-6` |
-| Young Girl A | `young-girl-a` | Pack Vocaloid V10 | 4:02 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | Ninguno |
-| Atrocity | `atrocity` | Atrocity Fan Sprites | 2:34 · corta | Normal | Ninguna (animaciones a mitad de canción: Jellybean leyendo, cambios de personaje, esqueletos de fondo que se transforman y HUD que entra a los 10 s) | Ninguno |
-| Space Girl | `space-girl` | Funky Murder Night | 3:21 · media | Fácil | Efectos de cámara y flechas con modchart (espiral, cambio de sitio con Uzi; quietas con la morada; 22/12/2026); barras de cine, blanco y negro | W3 · `w3-6` |
-| Mortal Dash | `mortal-dash` | Funky Murder Night | 4:38 · media | Fácil | Sin curación (la barra empieza llena y las notas no curan; 21/12/2026); las notas largas congelan al personaje; barras de cine; efectos de cámara y flechas con modchart (22/12/2026) | W3 · `w3-4` (rojo, tienda) |
+| Static | `static` | Pack Vocaloid V10 | 4:04 · media | Normal | **Notas sin señal**: 43 flechas de estática que no se tocan (nuestro; vídeo de fondo). Carta roja | W8 · `w8-5` |
+| Teto the 31st | `teto-the-31st` | Pack Vocaloid V10 | 2:19 · corta | Normal | Solo curan las notas largas | W4 · `w4-2` |
+| Tetoris | `tetoris` | Pack Vocaloid V10 | 2:23 · corta | Difícil | **El tablero se llena**: cada fallo mete una fila gris, 20 notas seguidas borran una y con 12 se pierde (nuestro; vídeo de fondo). Carta amarilla | W9 · `w9-3` |
+| Toxic Gossip Train | `toxic-gossip-train` | Pack Vocaloid V10 | 2:52 · corta | Muy difícil | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W14 · `w14-3` (casa) |
+| Weathergirl | `weathergirl` | Pack Vocaloid V10 | 4:21 · media | Fácil | Lluvia por delante y viento que empuja las flechas, más fuertes en los estribillos (verde: sin lluvia; morada: sin viento). Vídeo de fondo, sin personajes | W1 · `w1-4` |
+| World Is Mine | `world-is-mine` | Pack Vocaloid V10 | 4:18 · media | Fácil | Notas con corona: curan el triple y, falladas, quitan el doble. Vídeo de fondo, sin personajes | W1 · `w1-6` |
+| Young Girl A | `young-girl-a` | Pack Vocaloid V10 | 4:02 · media | Normal | Ninguna (vídeo de fondo; sin personajes ni barra de vida, como en el mod) | W11 · `w11-5` |
+| Atrocity | `atrocity` | Atrocity Fan Sprites | 2:34 · corta | Normal | Huesos que te lanzan los esqueletos y se esquivan con ESPACIO | W4 · `w4-1` |
+| Space Girl | `space-girl` | Funky Murder Night | 3:21 · media | Fácil | Flechas con modchart (espiral, cambio de sitio con Uzi; quietas con la morada) y final en calma; efectos de cámara, blanco y negro | W3 · `w3-6` |
+| Mortal Dash | `mortal-dash` | Funky Murder Night | 4:38 · media | Fácil | Sin curación (la barra empieza llena y las notas no curan; 21/12/2026); las notas largas congelan al personaje; barras de cine; efectos de cámara y flechas con modchart (22/12/2026) | W3 · `w3-4` |
 | Red Terror | `red-terror` | Funky Murder Night | 4:22 · media | Difícil | Doll quita vida al cantar (no baja del 15 %); flechas que se mueven y cambian de lado; tramos a oscuras | W1 · `castillo-islote` |
-| Lunadial | `lunadial` | Touhou Funkin' | 2:42 · corta | Extrema | Middlescroll; notas cuchillo (fallarlas quita 0,85) y reloj (fallarla baja la velocidad a 0,6) | Ninguno |
-| Flowering Night | `flowering-night` | Touhou Funkin' | 3:35 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85) y reloj (baja la velocidad); un tramo con los personajes en blanco y BF congelado | Ninguno |
-| Night of Nights | `night-of-nights` | Touhou Funkin' | 3:23 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85), reloj (baja la velocidad) y de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo); entra Flandre un rato | Ninguno |
-| Scarlet | `scarlet` | Touhou Funkin' | 2:00 · corta | Difícil | Middlescroll; notas de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo) | Ninguno |
-| Ursed | `ursed` | Hit Single | 2:45 · corta | Normal | Vida en corazones (6 medios): cada fallo quita medio corazón con 1 s de invulnerabilidad; sin corazones, muerte | W1 · `w1-7` |
-| Laughing Fit | `laughing-fit` | Pack Vocaloid V10 | 1:57 · corta | Normal | Ninguna (en el concierto de Project Funkin, con su Miku y su BF; midscroll y barra del pack) | Ninguno |
-| Ievan Polkka BF Mix | `ievan-polkka-bf-mix` | Pack Vocaloid V10 | 2:26 · corta | Fácil | Ninguna (canta solo BF; en el concierto de Project Funkin, con su Miku y su BF; midscroll y barra del pack) | Ninguno |
+| Lunadial | `lunadial` | Touhou Funkin' | 2:42 · corta | Extrema | Middlescroll; notas cuchillo (fallarlas quita 0,85) y reloj (fallarla baja la velocidad a 0,6) | W12 · `w12-4` |
+| Flowering Night | `flowering-night` | Touhou Funkin' | 3:35 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85) y reloj (baja la velocidad); un tramo con los personajes en blanco y BF congelado | W2X · `x2-2` |
+| Night of Nights | `night-of-nights` | Touhou Funkin' | 3:23 · media | Extrema | Middlescroll; notas cuchillo y rojas (fallarlas quita 0,85), reloj (baja la velocidad) y de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo); entra Flandre un rato | WL · `wl-3` |
+| Scarlet | `scarlet` | Touhou Funkin' | 2:00 · corta | Difícil | Middlescroll; notas de Flandre (no tocarlas: quitan 0,85 y cuentan como fallo) | W2X · `x2-4` |
+| Ursed | `ursed` | Hit Single | 2:45 · corta | Normal | Vida en corazones (6 medios): cada fallo quita medio corazón con 1 s de invulnerabilidad; sin corazones, muerte | W1 · `w1-7` (casa) |
+| Laughing Fit | `laughing-fit` | Pack Vocaloid V10 | 1:57 · corta | Normal | Ninguna (en el concierto de Project Funkin, con su Miku y su BF; midscroll y barra del pack) | W13 · `w13-4` |
+| Ievan Polkka BF Mix | `ievan-polkka-bf-mix` | Pack Vocaloid V10 | 2:26 · corta | Fácil | Ninguna (canta solo BF; en el concierto de Project Funkin, con su Miku y su BF; midscroll y barra del pack) | W2X · `x2-6` (remix) |
 | High School Conflict | `high-school-conflict` | Doki Doki Takeover Plus | 1:56 · corta | Fácil | Ninguna (colegio pixel de la semana 6 con Monika) | W1 · `w1-9` |
 | Your Reality | `your-reality` | Doki Doki Takeover Plus | 3:00 · media | Fácil | Ninguna (el jugador es Senpai; Monika canta) | W2 · `w2-2` |
 | Poems n' Thorns | `poems-n-thorns` | Doki Doki Takeover Plus | 2:18 · corta | Fácil | Ninguna (Monika y Senpai a dúo; las chicas del fondo, asustadas) | W1 · `w1-3` |
-| Your Demise | `your-demise` | Doki Doki Takeover Plus | 2:42 · corta | Normal | Notas markov (tocarlas mata; dejarlas pasar no es fallo); el colegio cambia tres veces y Monika pasa a su forma grande | Ninguno |
-| Beathoven (Natsuki Mix) | `beathoven-(natsuki-mix)` | Doki Doki Takeover Plus | 1:48 · corta | Fácil | Ninguna (festival de noche con las Dokis bailando al fondo) | Ninguno |
-| It's Complicated (Sayori Mix) | `its-complicated-(sayori-mix)` | Doki Doki Takeover Plus | 2:27 · corta | Fácil | Ninguna (festival) | Ninguno |
-| Crucify (Yuri Mix) | `crucify-(yuri-mix)` | Doki Doki Takeover Plus | 2:53 · corta | Normal | Ninguna (festival) | Ninguno |
-| Glitcher (Monika Mix) | `glitcher-(monika-mix)` | Doki Doki Takeover Plus | 2:44 · corta | Fácil | Ninguna (el festival pasa al colegio pixel y vuelve seis veces, con flechas pixel) | W3 · `w3-1` |
-| Epiphany | `epiphany` | Doki Doki Takeover Plus | 3:10 · media | Muy difícil | Notas markov (248; tocarlas mata y, una de cada veinte, el susto de Monika te saca al menú) | Ninguno |
-| Epiphany (Lyrics) | `epiphany-(lyrics)` | Doki Doki Takeover Plus | 3:10 · media | Difícil | Ninguna (la versión con letra; las markov son de Monika) | Ninguno |
-| Markov | `markov` | Doki Doki Takeover BAD ENDING | 3:50 · media | Normal | Ninguna (el armario, la sala del vacío y el poema; ojos de Markov y estática) | Ninguno |
-| Suffering Siblings | `suffering-siblings` | Pibby: Apocalypse | 5:19 · larga | Difícil | Espadas (fallar tres mata; cada cinco balas se perdona una) y el rival quita vida al cantar; flechas del rival que tiemblan, aberración cromática | Ninguno |
-| No Hero Remix | `no-hero-remix` | Pibby: Apocalypse | 2:08 · corta | Difícil | Espadas (fallar una mata) y notas Glitch (tocarlas quita mucha vida); el rival quita vida al cantar | Ninguno |
-| Suffering Siblings V3 | `suffering-siblings-v3` | Pibby: Apocalypse | 8:14 · muy larga | Extrema | Espadas (fallar tres mata; cada cinco balas se perdona una) y el rival quita vida al cantar; destellos, recuerdos y tramos a oscuras | Ninguno |
-| Paranoia | `paranoia` | Mario's Madness V2 | 3:52 · media | Normal | Ninguna; flechas pixel de Virtual Boy, pantalla repetida y en espejo 26 s (con luces intermitentes); game over con cuenta atrás que vuelve al menú | Ninguno |
-| Triple Trouble | `triple-trouble` | Vs Sonic.EXE | 8:28 · muy larga | Extrema | Phantom Note (no tocarla: quita vida de golpe y envenena 10 s), Static Note (fallarla, estática) y Ring Note (quinta flecha con ESPACIO: los anillos perdonan fallos); el rival quita vida al cantar; seis fases, flechas que cambian de lado con Knuckles y Eggman, sustos y estática | Ninguno |
-| Crossed Out | `crossed-out` | Indie Cross: Crossed Out | 5:43 · larga | Difícil | Ocho actos (Cuphead, Sans, Bendy y el final con los tres); balas de Cuphead, hadoken y huesos que se esquivan con ESPACIO, y la carta del parry dispara a Cuphead con Mayús; notas azules y Sin (no tocarlas: −0,8), naranjas (hay que darlas) e Ink (manchan; cinco seguidas matan); recortes de Bendy que asustan | Ninguno |
-| Crossed Out Nightmare | `crossed-out-nightmare` | Indie Cross: Crossed Out | 5:43 · larga | Extrema | La misma canción en versión pesadilla: láseres y Cuphead pesadilla (rayos, DeathBlast y un bumerán que vuelve: esquivar dos veces), huesos azules (no pulsar ESPACIO) y naranjas (pulsarlo), el alma de Undertale (se mueve con las flechas entre Gaster Blasters y huesos; en la guitarra las notas van solas) y Bendy pesadilla, que salta: con el icono RUN encendido, ESPACIO para correr al otro lado (si cae encima, muerte); las notas de la normal | Ninguno |
-| Choma | `choma` | Indie Cross: Crossed Out | 5:50 · larga | Normal | Ninguna (cuatro cajas con BF, Cuphead, Sans y Bendy; a los 4:54 pasan a pesadilla y a los 5:20 salen de las cajas; sin barra de vida, como en el mod) | Ninguno |
-| Lo-Fight | `lo-fight` | V.S. Whitty X-PANSION | 1:52 · corta | Fácil | Ninguna | W1 · `w1-2` |
-| Overhead | `overhead` | V.S. Whitty X-PANSION | 2:07 · corta | Normal | Ninguna (las flechas aparecen al empezar) | Ninguno |
-| Ballistic | `ballistic` | V.S. Whitty X-PANSION | 2:33 · corta | Muy difícil | Ninguna (bomba con mecha decorativa; la pantalla tiembla con cada nota de Whitty) | Ninguno |
+| Your Demise | `your-demise` | Doki Doki Takeover Plus | 2:42 · corta | Normal | Notas de Markov que matan; Monika borra una de tus flechas 8 s | W4 · `w4-8` |
+| Beathoven (Natsuki Mix) | `beathoven-(natsuki-mix)` | Doki Doki Takeover Plus | 1:48 · corta | Fácil | **Cupcakes quemados** (nuestro): 24 notas malas que quitan un 15 % (festival de noche con las Dokis bailando al fondo). Carta roja | W6 · `w6-3` |
+| It's Complicated (Sayori Mix) | `its-complicated-(sayori-mix)` | Doki Doki Takeover Plus | 2:27 · corta | Fácil | Ninguna (festival) | W11 · `castillo` |
+| Crucify (Yuri Mix) | `crucify-(yuri-mix)` | Doki Doki Takeover Plus | 2:53 · corta | Normal | Notas fantasma que se hacen transparentes; pulsar sin nota quita vida | W4 · `w4-4` (casa) |
+| Glitcher (Monika Mix) | `glitcher-(monika-mix)` | Doki Doki Takeover Plus | 2:44 · corta | Fácil | Flechas con vaivén; en los trozos de píxel, cambio de sitio con Monika y espiral suave (quietas con la morada) | W3 · `w3-1` |
+| Epiphany | `epiphany` | Doki Doki Takeover Plus | 3:10 · media | Muy difícil | Notas markov (248; tocarlas mata y, una de cada veinte, el susto de Monika te saca al menú) | W14 · `w14-8` (remix) |
+| Epiphany (Lyrics) | `epiphany-(lyrics)` | Doki Doki Takeover Plus | 3:10 · media | Difícil | Ninguna (la versión con letra; las markov son de Monika) | W14 · `w14-8` (casa) |
+| Markov | `markov` | Doki Doki Takeover BAD ENDING | 3:50 · media | Normal | Ninguna (el armario, la sala del vacío y el poema; ojos de Markov y estática) | W14 · `w14-5` |
+| Suffering Siblings | `suffering-siblings` | Pibby: Apocalypse | 5:19 · larga | Difícil | Espadas (fallar tres mata; cada cinco balas se perdona una) y el rival quita vida al cantar; flechas del rival que tiemblan, aberración cromática | W13 · `castillo` |
+| No Hero Remix | `no-hero-remix` | Pibby: Apocalypse | 2:08 · corta | Difícil | Espadas (fallar una mata) y notas Glitch (tocarlas quita mucha vida); el rival quita vida al cantar | W14 · `w14-2` |
+| Suffering Siblings V3 | `suffering-siblings-v3` | Pibby: Apocalypse | 8:14 · muy larga | Extrema | Espadas (fallar tres mata; cada cinco balas se perdona una) y el rival quita vida al cantar; destellos, recuerdos y tramos a oscuras | W13 · `castillo` (remix) |
+| Paranoia | `paranoia` | Mario's Madness V2 | 3:52 · media | Normal | Cada fallo cierra la pantalla y el combo la abre; caparazones que se saltan con ESPACIO; pantalla repetida y en espejo 26 s | W4 · `castillo-final` |
+| Triple Trouble | `triple-trouble` | Vs Sonic.EXE | 8:28 · muy larga | Extrema | Phantom Note (no tocarla: quita vida de golpe y envenena 10 s), Static Note (fallarla, estática) y Ring Note (quinta flecha con ESPACIO: los anillos perdonan fallos); el rival quita vida al cantar; seis fases, flechas que cambian de lado con Knuckles y Eggman, sustos y estática | W14 · `castillo-14` |
+| Crossed Out | `crossed-out` | Indie Cross: Crossed Out | 5:43 · larga | Difícil | Ocho actos (Cuphead, Sans, Bendy y el final con los tres); balas de Cuphead, hadoken y huesos que se esquivan con ESPACIO, y la carta del parry dispara a Cuphead con Mayús; notas azules y Sin (no tocarlas: −0,8), naranjas (hay que darlas) e Ink (manchan; cinco seguidas matan); recortes de Bendy que asustan | W2X · `x2-3` |
+| Crossed Out Nightmare | `crossed-out-nightmare` | Indie Cross: Crossed Out | 5:43 · larga | Extrema | La misma canción en versión pesadilla: láseres y Cuphead pesadilla (rayos, DeathBlast y un bumerán que vuelve: esquivar dos veces), huesos azules (no pulsar ESPACIO) y naranjas (pulsarlo), el alma de Undertale (se mueve con las flechas entre Gaster Blasters y huesos; en la guitarra las notas van solas) y Bendy pesadilla, que salta: con el icono RUN encendido, ESPACIO para correr al otro lado (si cae encima, muerte); las notas de la normal | W2X · `x2-3` (remix) |
+| Choma | `choma` | Indie Cross: Crossed Out | 5:50 · larga | Normal | Ninguna (cuatro cajas con BF, Cuphead, Sans y Bendy; a los 4:54 pasan a pesadilla y a los 5:20 salen de las cajas; sin barra de vida, como en el mod) | Ninguno; se abre con el código CHOMASTERED (nota de Scarlet, W2X) |
+| Lo-Fight | `lo-fight` | V.S. Whitty X-PANSION | 1:52 · corta | Fácil | Ninguna | W1 · `w1-2` (casa) |
+| Overhead | `overhead` | V.S. Whitty X-PANSION | 2:07 · corta | Normal | Ninguna (las flechas aparecen al empezar) | W1X · `x1-2` |
+| Ballistic | `ballistic` | V.S. Whitty X-PANSION | 2:33 · corta | Muy difícil | Ninguna (bomba con mecha decorativa; la pantalla tiembla con cada nota de Whitty) | W14 · `w14-6` |
 | Lo-Fight Erect | `lo-fight-erect` | V.S. Whitty X-PANSION | 3:14 · media | Normal | Ninguna | W1 · `w1-2` (remix) |
-| Overhead Erect | `overhead-erect` | V.S. Whitty X-PANSION | 3:10 · media | Muy difícil | Ninguna (las flechas aparecen al empezar; segunda cámara de media pantalla) | Ninguno |
+| Overhead Erect | `overhead-erect` | V.S. Whitty X-PANSION | 3:10 · media | Muy difícil | Ninguna (las flechas aparecen al empezar; segunda cámara de media pantalla) | W1X · `x1-2` (remix) |
 | Vamp | `vamp` | VS VAMP | 1:35 · corta | Fácil | Drenaje: cada nota de Vamp quita un poco de vida, hasta el 10 % (lo pidió él el 21/12/2026; el mod no lo tiene) | W2 · `w2-1` |
 | Violent | `violent` | VS VAMP | 1:35 · corta | Normal | Notas de espacio (ESPACIO) en medio de las flechas: fallar salpica sangre y tres seguidas quitan vida poco a poco; pulsar sin nota también resta; drenaje como Vamp | W2 · `w2-4` |
 | Vivacious | `vivacious` | VS VAMP | 2:12 · corta | Normal | Notas de espacio, como Violent (45); drenaje como Vamp | W2 · `w2-5` |
-| Glitcher | `glitcher` | Hex V3 | 2:45 · corta | Fácil | Ninguna (Hex y BF de cable en dos tramos, con destello rojo; game over de pantalla azul) | Ninguno (salió de W3 el 21/12/2026) |
+| Glitcher | `glitcher` | Hex V3 | 2:45 · corta | Fácil | Ninguna (Hex y BF de cable en dos tramos, con destello rojo; game over de pantalla azul) | Ninguno; se abre con el código BLUE SCREEN (nota de Fatality, W9) |
 | Glitcher 2026 Ver. | `glitcher-2026-ver` | Hex V3 | 2:44 · corta | Fácil | Efectos de cámara y flechas con modchart (espiral en los tramos de cable; 22/12/2026) | W3 · `w3-1` (remix) |
-| Casanova | `casanova` | Mid-Fight Masses | 2:01 · corta | Normal | Ninguna (estela de Selever; al empezar, la cámara se acerca a él) | Ninguno |
+| Casanova | `casanova` | Mid-Fight Masses | 2:01 · corta | Normal | Ninguna (estela de Selever; al empezar, la cámara se acerca a él) | W6 · `w6-1` |
 | Parish | `parish` | Mid-Fight Masses | 1:49 · corta | Fácil | Ninguna (pétalos de sakura) | W1 · `w1-1` |
-| Worship | `worship` | Mid-Fight Masses | 1:51 · corta | Normal | Ninguna (lluvia, niebla y pétalos) | Ninguno |
-| Zavodila | `zavodila` | Mid-Fight Masses | 2:15 · corta | Fácil | Ninguna (tormenta; la pantalla tiembla con cada nota de Ruv) | Ninguno |
-| Gospel | `gospel` | Mid-Fight Masses | 2:19 · corta | Difícil | Cada nota de Sarvente demonio quita vida (no baja de 0,1: no mata) | Ninguno |
-| Promenade | `promenade` | Entity | 2:26 · corta | Fácil | Niebla oscura que tapa a ratos tus flechas (con la carta o el bloque verde no sale) | W2 · `w2-3` |
-| Shotgun Shell | `shotgun-shell` | Entity | 2:10 · corta | Fácil | Ninguna | Ninguno |
-| Parasite | `parasite` | Entity | 2:06 · corta | Normal | Ninguna (vídeo de fondo en bucle y una roca que flota) | Ninguno |
+| Worship | `worship` | Mid-Fight Masses | 1:51 · corta | Normal | **Sarvente quita vida** al cantar sin bajar del 10 % (nuestro; lluvia, niebla y pétalos). Carta azul | W6 · `w6-5` |
+| Zavodila | `zavodila` | Mid-Fight Masses | 2:15 · corta | Fácil | **Ruv quita vida** al cantar sin bajar del 10 % (nuestro; tormenta, y la pantalla tiembla con cada nota suya). Carta azul | W9 · `w9-4` |
+| Gospel | `gospel` | Mid-Fight Masses | 2:19 · corta | Difícil | Cada nota de Sarvente quita vida; llamas en los bordes de la pantalla | W4 · `w4-7` (casa) |
+| Promenade | `promenade` | Entity | 2:26 · corta | Fácil | Niebla oscura que tapa a ratos tus flechas (con la carta o el bloque verde no sale) | W2 · `w2-3` (casa) |
+| Shotgun Shell | `shotgun-shell` | Entity | 2:10 · corta | Fácil | Ninguna | W13 · `w13-7` |
+| Parasite | `parasite` | Entity | 2:06 · corta | Normal | Ninguna (vídeo de fondo en bucle y una roca que flota) | W11 · `w11-1` |
 | Godrays | `godrays` | Entity | 2:10 · corta | Fácil | Niebla oscura que tapa a ratos tus flechas (con la carta o el bloque verde no sale) | W2 · `w2-6` |
-| Future Sound | `future-sound` | Hatsune Miku: Project Funkin | 3:25 · media | Normal | Ninguna (canta solo Miku; sin barra de vida; las flechas, a la izquierda) | Ninguno |
-| Fantasy Girl 01 | `fantasy-girl-01` | Hatsune Miku: Project Funkin | 3:22 · media | Normal | Ninguna (intro en vídeo que se salta manteniendo ESPACIO) | Ninguno |
-| Launch Sequence | `launch-sequence` | Evil B01-K1LL3R | 1:54 · corta | Difícil | Ninguna (flechas siempre en el centro; canta solo BK) | Ninguno |
-| Night of Nights (Classic) | `night-of-nights-(classic)` | FNF 2024 Copy-Paste | 3:10 · media | Difícil | Cada nota de Sakuya quita vida (no baja de 0,1: no mata); las flechas se mueven hacia dentro cuando se esconde el HUD. No es la de Touhou Funkin': otro chart y otra mezcla | Ninguno |
-| Su Vecindad | `su-vecindad` | FNF 2024 Copy-Paste | 2:48 · corta | Difícil | Los rivales quitan vida al cantar (no bajan de 0,4 de 2: no matan) | Ninguno |
-| Blackened | `blackened` | FNF 2024 Copy-Paste (de *FNF: Non-Stop Debate*) | 4:33 · media | Difícil | Ninguna (dos tramos en rojo, primeros planos y subtítulos) | Ninguno |
-| Power Hour | `power-hour` | FNF 2024 Copy-Paste | 2:59 · corta | Normal | La pantalla y el HUD se ladean en cada pulso | Ninguno |
-| Daisuki | `daisuki` | FNF 2024 Copy-Paste | 3:27 · media | Fácil | Se empieza casi sin vida y sin HUD hasta los 23 s | Ninguno |
-| Perfect Math | `perfect-math` | Cirno's Funky Rappin' | 2:06 · corta | Normal | 71 notas de hielo que no hay que tocar (cada una, −0,3 de vida y un fallo); en la segunda tormenta el HUD se ladea en cada pulso | Ninguno |
-| Akage Reimagined | `akage-reimagined` | AKAGE: Reimagined | 2:17 · corta | Muy difícil | "Hurt Player": 39 golpes de vida a tiempo fijo (hasta 0,25; no bajan de 0,05, no matan) y, de 60 a 70 s, la vida no puede subir (Teto que da miedo); 28 personajes que cambian, notas de Teto y de Miku | Ninguno |
-| Let There Be Light | `let-there-be-light` | Hit Single | 5:06 · larga | Difícil | 39 rayos que se esquivan con ESPACIO (el 35 % de la barra cada uno desde el 20/12; los dos primeros no matan). Lados cambiados (a mitad, una escena de vídeo de 50 s y las flechas del jugador vuelven encima de ella, en el centro; luego la fase 2 con middlescroll y sin barra de vida) | W1 · `castillo-final` |
-| Termination | `termination` | QT Psyched Up | 5:16 · larga | Extrema | Sierras de KB: se esquivan con ESPACIO; cada una quita 0,265, aturde y sube el suelo de la vida (la barra se acorta) y la cuarta (o la primera, a los 8 s) mata; flechas que hacen daño (0,3); KB quita vida al cantar; pinzas que mueven y giran las flechas y HUD que tiembla | Ninguno |
-| Silly Billy | `silly-billy` | Hit Single | 6:14 · larga | Normal | El rival quita vida al cantar (no baja de 0,1) y le pega 6 veces (−0,05 con más de 0,5); sus flechas, dentro del espejo y en perspectiva; vídeos al empezar y al final (encima del segundo se toca en el centro) y filtro azul al acabar | Ninguno |
-| Barnacles | `barnacles` | Bikini Horrors | 5:08 · larga | Fácil | Ninguna (vídeo de entrada de 24,5 s; al final, uno de 14 vídeos al azar, que se salta manteniendo ESPACIO) | Ninguno |
-| Miles de Likes | `miles-de-likes` | Bikini Horrors | 5:05 · larga | Difícil | Ninguna (sustos a pantalla completa; sin barra de vida a la vista, pero la vida cuenta igual) | Ninguno |
-| Pop-a-Corn | `pop-a-corn` | Bikini Horrors | 4:57 · media | Fácil | Ninguna (efecto de televisor y de glitch) | Ninguno |
-| Sorry Missclick | `sorry-missclick` | Bikini Horrors | 3:13 · media | Normal | Las flechas botan en la segunda mitad y las del jugador pasan al centro al final; tres vídeos en medio de la canción | Ninguno |
+| Future Sound | `future-sound` | Hatsune Miku: Project Funkin | 3:25 · media | Normal | Ninguna (canta solo Miku; sin barra de vida; las flechas, a la izquierda) | W3X · `x3-3` |
+| Fantasy Girl 01 | `fantasy-girl-01` | Hatsune Miku: Project Funkin | 3:22 · media | Normal | **Palmas con ESPACIO** en los estribillos (nuestro; intro en vídeo que se salta manteniendo ESPACIO). Carta café | W9 · `w9-5` |
+| Launch Sequence | `launch-sequence` | Evil B01-K1LL3R | 1:54 · corta | Difícil | Flechas en el centro; el calor sube con los fallos y a 100 pierdes | W5 · `w5-3` (casa) |
+| Night of Nights (Classic) | `night-of-nights-(classic)` | FNF 2024 Copy-Paste | 3:10 · media | Difícil | Cada nota de Sakuya quita vida (no baja de 0,1: no mata); las flechas se mueven hacia dentro cuando se esconde el HUD. No es la de Touhou Funkin': otro chart y otra mezcla | WL · `wl-3` (remix) |
+| Su Vecindad | `su-vecindad` | FNF 2024 Copy-Paste | 2:48 · corta | Difícil | Los rivales quitan vida al cantar (no bajan de 0,4 de 2: no matan) | W1X · `x1-1` |
+| Blackened | `blackened` | FNF 2024 Copy-Paste (de *FNF: Non-Stop Debate*) | 4:33 · media | Difícil | Ninguna (dos tramos en rojo, primeros planos y subtítulos) | W13 · `w13-6` |
+| Power Hour | `power-hour` | FNF 2024 Copy-Paste | 2:59 · corta | Normal | La pantalla y el HUD se ladean en cada pulso. **Quedarse dormido** (nuestro): nueve veces se apagan la pantalla y el audio y se despierta machacando ESPACIO; dormirse del todo es perder. Cartas morada y café | W9 · `w9-7` |
+| Daisuki | `daisuki` | FNF 2024 Copy-Paste | 3:27 · media | Fácil | Se empieza casi sin vida y sin HUD hasta los 23 s | Ninguno (solo en Freeplay, decisión del usuario, 23/12/2026) |
+| Perfect Math | `perfect-math` | Cirno's Funky Rappin' | 2:06 · corta | Normal | 71 notas de hielo que no hay que tocar (cada una, −0,3 de vida y un fallo); en la segunda tormenta el HUD se ladea en cada pulso | W11 · `w11-4` (casa) |
+| Akage Reimagined | `akage-reimagined` | AKAGE: Reimagined | 2:17 · corta | Muy difícil | "Hurt Player": 39 golpes de vida a tiempo fijo (hasta 0,25; no bajan de 0,05, no matan) y, de 60 a 70 s, la vida no puede subir (Teto que da miedo); 28 personajes que cambian, notas de Teto y de Miku | W14 · `w14-1` |
+| Let There Be Light | `let-there-be-light` | Hit Single | 5:06 · larga | Difícil | 39 rayos que se esquivan con ESPACIO (el 35 % de la barra cada uno desde el 20/12; los dos primeros no matan). Lados cambiados (a mitad, una escena de vídeo de 50 s y las flechas del jugador vuelven encima de ella, en el centro; luego la fase 2 con middlescroll y sin barra de vida) | W13 · `castillo-final` |
+| Termination | `termination` | QT Psyched Up | 5:16 · larga | Extrema | Sierras de KB: se esquivan con ESPACIO; cada una quita 0,265, aturde y sube el suelo de la vida (la barra se acorta) y la cuarta (o la primera, a los 8 s) mata; flechas que hacen daño (0,3); KB quita vida al cantar; pinzas que mueven y giran las flechas y HUD que tiembla | W14 · `castillo` |
+| Silly Billy | `silly-billy` | Hit Single | 6:14 · larga | Normal | El rival quita vida al cantar (no baja de 0,1) y le pega 6 veces (−0,05 con más de 0,5); sus flechas, dentro del espejo y en perspectiva; vídeos al empezar y al final (encima del segundo se toca en el centro) y filtro azul al acabar. **El final no cura** (nuestro, con aviso; vuelve la barra de vida, llena) y una **llave escondida** que sale del espejo roto. Cartas azul, morada y naranja | W7 · `castillo` |
+| Barnacles | `barnacles` | Bikini Horrors | 5:08 · larga | Fácil | **No se cura mientras arde**, del 4:38 al final (nuestro; vídeo de entrada de 24,5 s; al final, uno de 14 vídeos al azar, que se salta manteniendo ESPACIO). Carta naranja | W8 · `w8-1` |
+| Miles de Likes | `miles-de-likes` | Bikini Horrors | 5:05 · larga | Difícil | Ninguna (sustos a pantalla completa; sin barra de vida a la vista, pero la vida cuenta igual) | W10 · `castillo` |
+| Pop-a-Corn | `pop-a-corn` | Bikini Horrors | 4:57 · media | Fácil | Ninguna (efecto de televisor y de glitch) | W8 · `w8-4` |
+| Sorry Missclick | `sorry-missclick` | Bikini Horrors | 3:13 · media | Normal | Las flechas botan en la segunda mitad y las del jugador pasan al centro al final; tres vídeos en medio de la canción. **Sin cura durante el sabotaje** (nuestro) y una **llave escondida** en los pasillos del segundo vídeo. Cartas morada y naranja | W9 · `w9-2` |
 | Flintstone | `flintstone` | Bikini Horrors | 5:41 · larga | Fácil | Barro que tapa media pantalla tres veces (unos 9 s cada una); vídeo final que se salta manteniendo ESPACIO | W2 · `castillo-final` |
-| Godspeed | `godspeed` | Vs Sonic.exe | 6:04 · larga | Difícil | La vida no se cura: empieza llena y solo baja (unos 28 fallos de margen); el vídeo de en medio se salta manteniendo ESPACIO | Ninguno |
+| Godspeed | `godspeed` | Vs Sonic.exe | 6:04 · larga | Difícil | La vida no se cura: empieza llena y solo baja (unos 28 fallos de margen); el vídeo de en medio se salta manteniendo ESPACIO | W12 · `w12-5` |
 | Vanilla Milk | `vanilla-milk` | Vs Sonic.exe | 3:14 · media | Difícil | Ninguna (pantalla en 4:3) | W1 · `w1-5` (remix) |
 | Chocolate Milk | `chocolate-milk` | Vs Sonic.exe | 2:40 · corta | Fácil | Ninguna (pantalla en 4:3) | W1 · `w1-5` |
-| Mario Sing and Game Rythm 9 | `mario-sing-and-game-rythm-9` | Mario's Madness V2 | 3:20 · media | Difícil | Los anillos son la vida: un fallo quita la mitad (todos con 5 o menos) y sin anillos mata; pulsar en vacío también cuenta | Ninguno |
-| Abandoned | `abandoned` | Mario's Madness V2 | 3:39 · media | Difícil | Inundación cinco veces: el agua sube y quita vida; cada Water Note (la de la gota) la baja; vídeo de entrada que se salta manteniendo ESPACIO | Ninguno |
-| Unbeatable | `unbeatable` | Mario's Madness V2 | 10:36 · muy larga | Extrema | De 2:23 a 2:54 fallar una nota mata; golpes que quitan vida (el pato, los podoboos, la barra de fuego, nunca hasta matar) | Ninguno |
+| Mario Sing and Game Rythm 9 | `mario-sing-and-game-rythm-9` | Mario's Madness V2 | 3:20 · media | Difícil | Los anillos son la vida: un fallo quita la mitad (todos con 5 o menos) y sin anillos mata; pulsar en vacío también cuenta | W5 · `w5-1` |
+| Abandoned | `abandoned` | Mario's Madness V2 | 3:39 · media | Difícil | Inundación cinco veces: el agua sube y quita vida; cada Water Note (la de la gota) la baja; vídeo de entrada que se salta manteniendo ESPACIO | W10 · `w10-4` |
+| Unbeatable | `unbeatable` | Mario's Madness V2 | 10:36 · muy larga | Extrema | De 2:23 a 2:54 fallar una nota mata; golpes que quitan vida (el pato, los podoboos, la barra de fuego, nunca hasta matar) | W14 · `castillo-final` |
+| Cutie Mew Mew Magic | `cutie-mew-mew-magic` | Mew4Mew | 3:08 · media | Muy difícil | Flechas que giran y se cruzan (quietas con la carta morada); en dos tramos se tocan las flechas del rival (un «You» dice dónde) | W3 · `w3-2` |
+| Mew 4 Mew | `mew-4-mew` | Mew4Mew | 2:05 · corta | Muy difícil | Flechas que giran, se voltean y se hacen invisibles a ratos (quietas con la carta morada) | W3X · `x3-2` |
+| Mew 4 Mew (Meaner Mix) | `mew-4-mew-(meaner-mix)` | Mew4Mew | 2:30 · corta | Muy difícil | Flechas que giran, se voltean, aparecen de golpe y aceleran (quietas con la carta morada) | W3X · `x3-2` (remix) |
+| Too Slow | `too-slow` | Vs Sonic.exe | 3:37 · media | Normal | Static Note (al fallarla, estática y temblor); las flechas ondulan en un tramo; sustos; pantalla partida | W2X · `x2-5` |
+| Hellbent | `hellbent` | Vs Sonic.exe | 3:23 · media | Difícil | Las flechas del rival se van dentro del escenario; un tramo lo toca el juego | W13 · `castillo-isla` |
 
 ## Revisadas, falta jugarlas más (arreglos del 16/12/2026)
 
@@ -171,24 +177,24 @@ cartas, que ahora funcionan con sus anillos. Qué se cambió en cada una: `docs/
 
 | Canción | Archivos | Mod | Duración | Dificultad | Mecánicas | Mundo y nodo |
 |---|---|---|---|---|---|---|
-| Endless JP | `endless-jp` | Vs Sonic.exe | 3:23 · media | Muy difícil | Flechas que cambian de sentido y barren la pantalla | Ninguno |
-| Found You | `found-you` | Vs Sonic.exe | 5:57 · larga | Difícil | Ninguna (también se tocan las notas de Amy) | Ninguno |
-| Prey | `prey` | Vs Sonic.exe | 4:53 · media | Normal | Saltar con ESPACIO; los anillos son la vida y hay peligros en la pista | Ninguno |
-| You Can't Run | `you-cant-run` | Vs Sonic.exe | 2:41 · corta | Muy difícil | Phantom Note (no tocarla: quita 0,3 de golpe y vida 10 s); parte pixel | Ninguno |
-| Dictator | `dictator` | Mario's Madness V2 | 2:47 · corta | Muy difícil | Balas Bill: pulsar las dos notas (si se escapa una, muerte; la carta café salva una vez) | Ninguno |
-| Demise | `demise` | Mario's Madness V2 | 3:37 · media | Extrema | Ninguna (la más densa: 5,7 notas/s de media); vídeo de entrada saltable | Ninguno |
-| Ultra Field | `ultra-field` | Gorefield | 3:12 · media | Muy difícil | Notas Blue (no tocarlas) y Orange (tocarlas), con el doble de daño | Ninguno |
-| Cataclysm | `cataclysm` | Gorefield | 7:54 · muy larga | Difícil | Ninguna (cinco fases) | Ninguno |
-| Hakurei II | `hakurei-ii` | Hakurei | 8:01 · muy larga | Extrema | 7 estrellas de vida (cada fallo quita una, con 2 s de invulnerabilidad después), notas danmaku (no tocarlas) y de poder, bomba con ESPACIO | Ninguno |
-| Perseverance | `perseverance` | Friday Night Dustin' | 4:08 · media | Normal | Fallos ×2; esquivar el Gaster Blaster con ESPACIO; parte pixel | Ninguno |
-| Broken Reality | `broken-reality` | Friday Night Dustin' | 7:35 · muy larga | Extrema | Fallos ×2; ataques con ESPACIO que curan; el rival quita vida; flechas que cambian de sentido (49 veces) | Ninguno |
-| Cornered | `cornered` | Friday Night Dustin' | 5:07 · larga | Normal | Fallos ×2; notas de Undyne que llegan girando; en la fase final, un hueso baja la vida hasta el 55 % | Ninguno |
-| Terminated | `terminated` | Vs Ourple Guy | 4:16 · media | Normal | Las flechas cambian de lado mientras canta GF (no con la carta morada); game over falso de adorno | Ninguno |
-| Bite | `bite` | Vs Ourple Guy | 4:25 · media | Normal | Puertas y luces con el ratón, de adorno; la intro se salta con ESPACIO | Ninguno |
+| Endless JP | `endless-jp` | Vs Sonic.exe | 3:23 · media | Muy difícil | Flechas que cambian de sentido y barren la pantalla | W7 · `w7-4` (remix) |
+| Found You | `found-you` | Vs Sonic.exe | 5:57 · larga | Difícil | No se cura: +25 % a los 3:36 y a los 4:40; cada fallo quita el 5 % | W5 · `castillo` |
+| Prey | `prey` | Vs Sonic.exe | 4:53 · media | Normal | Saltar con ESPACIO; los anillos son la vida y hay peligros en la pista | W5 · `w5-7` |
+| You Can't Run | `you-cant-run` | Vs Sonic.exe | 2:41 · corta | Muy difícil | Phantom Note (no tocarla: quita 0,3 de golpe y vida 10 s); parte pixel | W14 · `w14-4` |
+| Dictator | `dictator` | Mario's Madness V2 | 2:47 · corta | Muy difícil | Balas Bill: pulsar las dos notas (si se escapa una, muerte; la carta café salva una vez) | W10 · `w10-5` |
+| Demise | `demise` | Mario's Madness V2 | 3:37 · media | Extrema | Ninguna (la más densa: 5,7 notas/s de media); vídeo de entrada saltable | W14 · `w14-9` |
+| Ultra Field | `ultra-field` | Gorefield | 3:12 · media | Muy difícil | Notas Blue (no tocarlas) y Orange (tocarlas), con el doble de daño | W12 · `w12-3` |
+| Cataclysm | `cataclysm` | Gorefield | 7:54 · muy larga | Difícil | Ninguna (cinco fases) | W2X · `castillo` |
+| Hakurei II | `hakurei-ii` | Hakurei | 8:01 · muy larga | Extrema | 7 estrellas de vida (cada fallo quita una, con 2 s de invulnerabilidad después), notas danmaku (no tocarlas) y de poder, bomba con ESPACIO | WL · `castillo` |
+| Perseverance | `perseverance` | Friday Night Dustin' | 4:08 · media | Normal | Fallos ×2; esquivar el Gaster Blaster con ESPACIO; parte pixel | W10 · `w10-2` |
+| Broken Reality | `broken-reality` | Friday Night Dustin' | 7:35 · muy larga | Extrema | Fallos ×2; ataques con ESPACIO que curan; el rival quita vida; flechas que cambian de sentido (49 veces) | W13 · `castillo-bowser` |
+| Cornered | `cornered` | Friday Night Dustin' | 5:07 · larga | Normal | Fallos ×2; notas de Undyne que llegan girando; en la fase final, un hueso baja la vida hasta el 55 % | W5 · `w5-6` |
+| Terminated | `terminated` | Vs Ourple Guy | 4:16 · media | Normal | Las flechas cambian de lado mientras canta GF (no con la carta morada); game over falso de adorno. **No se cura mientras arde** (nuestro). Cartas morada y naranja | W9 · `castillo-final` |
+| Bite | `bite` | Vs Ourple Guy | 4:25 · media | Normal | La vida baja sola un 1,5 % por segundo; puertas, luces y la nariz de Freddy con el ratón | W4 · `castillo` |
 | Paracetamol | `paracetamol` | Bikini Horrors | 4:55 · media | Fácil | Ninguna (la cámara tiembla al final) | W2 · `castillo` |
-| Rempalago | `rempalago` | Bikini Horrors | 5:05 · larga | Difícil | 6 teclas desde la mitad (S D F J K L); al final el rival quita vida al cantar | Ninguno (más adelante, jefe de W8: aún no ponerla) |
-| Trick or Trouble | `trick-or-trouble` | Bikini Horrors | 8:38 · muy larga | Extrema | Semáforo: esquivar con ESPACIO al ponerse verde (−1,4; aviso la primera vez); notas trampa Ghost y Horror (no tocarlas; aviso la primera vez) | Ninguno |
-| SteamUnlocked | `steamunlocked` | Bikini Horrors | 6:08 · larga | Normal | Batalla: mover a Isaac con las flechas y esquivar filas y columnas (−0,5 por golpe); 5 corazones de vida | Ninguno |
+| Rempalago | `rempalago` | Bikini Horrors | 5:05 · larga | Difícil | 6 teclas desde la mitad (S D F J K L); al final el rival quita vida al cantar. **Golpes de karate con ESPACIO** antes de las 6 teclas (nuestro): 11, con aviso. Cartas azul y café | W8 · `castillo-final` |
+| Trick or Trouble | `trick-or-trouble` | Bikini Horrors | 8:38 · muy larga | Extrema | Semáforo: esquivar con ESPACIO al ponerse verde (−1,4; aviso la primera vez); notas trampa Ghost y Horror (no tocarlas; aviso la primera vez) | W12 · `castillo` |
+| SteamUnlocked | `steamunlocked` | Bikini Horrors | 6:08 · larga | Normal | Batalla: mover a Isaac con las flechas y esquivar filas y columnas (−0,5 por golpe); 5 corazones de vida | W10 · `castillo-final` |
 
 ## Anotadas, sin programar
 
@@ -205,21 +211,21 @@ Las que marcó "listo" o "todo bien" sin pedir nada en su revisión del 16/12/20
 
 | Canción | Archivos | Mod | Duración | Dificultad | Mecánicas | Mundo y nodo |
 |---|---|---|---|---|---|---|
-| YARARARA | `yararara` | Teto (YARARARA) | 2:33 · corta | Difícil | Ninguna | Ninguno |
-| Last Course | `last-course` | Mario's Madness V2 | 2:56 · corta | Difícil | Esquivar las lenguas con ESPACIO (−1,2); el rival quita vida al cantar | Ninguno |
+| YARARARA | `yararara` | Teto (YARARARA) | 2:33 · corta | Difícil | Ninguna | W13 · `w13-1` |
+| Last Course | `last-course` | Mario's Madness V2 | 2:56 · corta | Difícil | Esquivar las lenguas con ESPACIO (−1,2); el rival quita vida al cantar. Cartas café y azul | W7 · `w7-1` |
 | Bad Day | `bad-day` | Mario's Madness V2 | 3:22 · media | Difícil | Notas de veneno (no tocarlas), caparazones, flechas hundidas. **Secreto: llave escondida** | W1 · `w1-8` |
-| Chaos | `chaos` | Vs Sonic.exe | 2:43 · corta | Muy difícil | Esquivar el láser con ESPACIO (si pilla, muerte). **Secreto: 7 esmeraldas** | Ninguno |
-| Endless US | `endless-us` | Vs Sonic.exe | 4:19 · media | Normal | Ninguna (giros suaves de las flechas) | Ninguno |
-| World of Chaos | `world-of-chaos` | ClubP Literature | 4:14 · media | Fácil | Ninguna | Ninguno |
-| Golden Land | `golden-land` | Mario's Madness V2 | 2:20 · corta | Normal | Ninguna (la barra de tiempo engaña) | Ninguno |
-| No Party | `no-party` | Mario's Madness V2 | 2:32 · corta | Difícil | Calcar palabras con el ratón (quita vida según la nota) | Ninguno |
-| Mondaylovania | `mondaylovania` | Gorefield | 3:07 · media | Difícil | Notas Blue y Orange; un tramo en botplay forzado | Ninguno |
-| Thermal Shock | `thermal-shock` | Friday Night Dustin' | 4:30 · media | Difícil | Fallos ×2 y aciertos que curan menos | Ninguno |
-| Lore | `lore` | Vs Ourple Guy | 3:33 · media | Difícil | Ninguna | Ninguno |
-| Midnight | `midnight` | Vs Ourple Guy | 3:20 · media | Difícil | Ninguna (ráfagas muy densas) | Ninguno |
-| Dismantle | `dismantle` | Vs Ourple Guy | 3:17 · media | Normal | Ninguna (vídeo de entrada de 32 s) | Ninguno |
-| Powerscaling | `powerscaling` | Bikini Horrors | 3:41 · media | Difícil | Ninguna | Ninguno |
-| Fight or Flight | `fight-or-flight` | Vs Sonic.exe | 3:38 · media | Normal | Barra de miedo: sube con las notas del rival y los fallos, y mientras hay miedo se pierde vida | Ninguno |
+| Chaos | `chaos` | Vs Sonic.exe | 2:43 · corta | Muy difícil | Esquivar el láser con ESPACIO (si pilla, muerte). **Secreto: 7 esmeraldas**. Carta café | W7 · `w7-6` |
+| Endless US | `endless-us` | Vs Sonic.exe | 4:19 · media | Normal | **Majin quita vida** al cantar sin bajar del 10 % (nuestro); giros suaves de las flechas. Cartas azul y morada | W7 · `w7-4` |
+| World of Chaos | `world-of-chaos` | ClubP Literature | 4:14 · media | Fácil | Ninguna | W3X · `castillo` |
+| Golden Land | `golden-land` | Mario's Madness V2 | 2:20 · corta | Normal | Ninguna (la barra de tiempo engaña) | W10 · `w10-1` |
+| No Party | `no-party` | Mario's Madness V2 | 2:32 · corta | Difícil | Calcar palabras con el ratón (quita vida según la nota) | W1 · `castillo-final` |
+| Mondaylovania | `mondaylovania` | Gorefield | 3:07 · media | Difícil | Notas Blue y Orange; un tramo en botplay forzado; las flechas suben, bailan y cambian de lado. Cartas roja y morada | W6 · `castillo` |
+| Thermal Shock | `thermal-shock` | Friday Night Dustin' | 4:30 · media | Difícil | Fallos ×2 y aciertos que curan menos | W13 · `w13-5` |
+| Lore | `lore` | Vs Ourple Guy | 3:33 · media | Difícil | Ninguna | W13 · `w13-2` |
+| Midnight | `midnight` | Vs Ourple Guy | 3:20 · media | Difícil | **Apagones** (nuestro): nueve veces se va la luz y solo se ve alrededor de tus flechas, hasta un relámpago; flechas que se mueven y ráfagas muy densas. Cartas verde y morada | W7 · `w7-7` |
+| Dismantle | `dismantle` | Vs Ourple Guy | 3:17 · media | Normal | Flechas que se mueven (vídeo de entrada de 32 s). Carta morada | W7 · `w7-2` |
+| Powerscaling | `powerscaling` | Bikini Horrors | 3:41 · media | Difícil | **Puñetazos con ESPACIO**: 13, con aviso (nuestro). Carta café | W8 · `w8-3` |
+| Fight or Flight | `fight-or-flight` | Vs Sonic.exe | 3:38 · media | Normal | El miedo quita vida: sube con los fallos y baja al acertar; vídeo de entrada la primera vez desde el mapa | W5 · `w5-4` |
 | Cat Patella | `cat-patella` | Gorefield | 2:28 · corta | Fácil | Karma morado en la barra (los fallos se cobran poco a poco; 8 seguidas lo borran) y, cuando BF no canta, el alma de Undertale esquivando huesos; cambia de escenario a mitad | W3 · `w3-3` |
 
 ## Repetidas, versiones y remixes (17/12/2026)
@@ -451,6 +457,11 @@ Salen de los archivos de cada canción, no de jugarlas a mano: si al jugarla te 
 | Weathergirl | 524 | 2,2 | 4,2 | 169 |
 | World Is Mine | 646 | 2,7 | 4,8 | 165 |
 | Young Girl A | 642 | 3,6 | 6,2 | 130 |
+| Cutie Mew Mew Magic | 663 | 3,8 | 11,6 | 180 |
+| Mew 4 Mew | 501 | 4,3 | 6,6 | 148 |
+| Mew 4 Mew (Meaner Mix) | 575 | 4,0 | 9,2 | 165 |
+| Too Slow | 575 | 3,4 | 11,2 | 138 |
+| Hellbent | 681 | 3,6 | 12,8 | 160 |
 
 Resumen: 3 fáciles (World of Chaos, Paracetamol, Cat Patella), 10 normales, 12 difíciles, 6 muy difíciles (Chaos, Endless JP,
 Ultra Field, You Can't Run, Fatality y Dictator) y 4 extremas (Hakurei II, Broken Reality, Trick or Trouble y Demise).
