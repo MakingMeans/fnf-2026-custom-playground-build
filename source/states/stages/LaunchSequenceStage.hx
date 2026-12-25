@@ -39,9 +39,7 @@ class LaunchSequenceStage extends BaseStage
 	static inline final HEAT_WARN:Float = 70;
 	var heat:Float;
 	var heatShown:Float;
-	var heatFrame:FlxSprite;
-	var heatFill:FlxSprite;
-	var heatText:FlxText;
+	var heatBar:states.stages.objects.RageBar;
 	var heatBeep:Float;
 
 	var savedMiddleScroll:Null<Bool>;
@@ -115,28 +113,13 @@ class LaunchSequenceStage extends BaseStage
 	}
 
 	// ------------------------------------------------------------------ calor (W5)
-	static inline final HEAT_X:Float = 1186;
-	static inline final HEAT_Y:Float = 196;
-	static inline final HEAT_TALL:Float = 268;
-
 	function buildHeat()
 	{
 		heat = heatShown = heatBeep = 0;
 		play.trackGauge(0);
 		play.blockCounter = function(n:Int) heat = Math.max(0, heat - HEAT_BLOCK * n);
 		play.itemRevive = function() heat = Math.min(heat, 50); // un 1-Up lo enfria: si no, volveria a quemarse
-		heatFill = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
-		heatFrame = new FlxSprite(HEAT_X, HEAT_Y).loadGraphic(Paths.image('w5/heat'));
-		heatText = new FlxText(HEAT_X - 24, HEAT_Y + heatFrame.height + 2, heatFrame.width + 48, '0', 24);
-		heatText.setFormat(Paths.font('vcr.ttf'), 24, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		heatText.borderSize = 2;
-		for (spr in [heatFill, heatFrame, heatText])
-		{
-			spr.cameras = [camHUD];
-			spr.antialiasing = ClientPrefs.data.antialiasing;
-			spr.visible = !ClientPrefs.data.hideHud;
-			insert(members.indexOf(play.uiGroup), spr);
-		}
+		heatBar = new states.stages.objects.RageBar(play, 'red', 'fire', false);
 	}
 
 	var windReserve:Float = -1;
@@ -159,15 +142,10 @@ class LaunchSequenceStage extends BaseStage
 	function updateHeat(elapsed:Float)
 	{
 		heatShown += (heat - heatShown) * Math.min(1, elapsed * 8);
-		var k:Float = heatShown / 100;
-		heatFill.color = FlxColor.interpolate(0xFFFFC83D, 0xFFFF2A1C, k);
-		heatFill.scale.set(22, Math.max(1, HEAT_TALL * k));
-		heatFill.updateHitbox();
-		heatFill.setPosition(HEAT_X + 21, HEAT_Y + 22 + HEAT_TALL - heatFill.height);
-		heatText.text = Math.round(heat) + '%';
+		var hot:Bool = heat >= HEAT_WARN && !play.endingSong && !play.isDead;
+		heatBar.paint(heatShown / 100, Math.round(heat) + '%', hot, hot, Math.max(0, windReserve) / 100);
 		var red:Float = FlxMath.bound((heatShown - 40) / 60, 0, 1);
 		boyfriend.color = FlxColor.interpolate(FlxColor.WHITE, 0xFFFF5A48, red);
-		heatFrame.offset.x = heat >= HEAT_WARN ? FlxG.random.float(-2, 2) : 0;
 		heatBeep -= elapsed;
 		if (heat >= HEAT_WARN && heatBeep <= 0 && !play.endingSong && !play.isDead)
 		{
@@ -227,7 +205,7 @@ class LaunchSequenceStage extends BaseStage
 			lean(0, 0);
 		}
 		applyCamera();
-		if (heatFill != null) updateHeat(elapsed);
+		if (heatBar != null) updateHeat(elapsed);
 	}
 
 	/** La camara va donde dice la cuenta, sin el retraso de la de Psych. */

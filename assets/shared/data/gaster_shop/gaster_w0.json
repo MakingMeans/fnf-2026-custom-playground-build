@@ -1,0 +1,101 @@
+{
+	"owner": "gaster",
+	"base": "gaster_w3",
+	"first": [
+		{
+			"text": "THIS IS WHERE EVERY PIPE\nBEGINS, KID.",
+			"face": "talk"
+		},
+		{
+			"text": "IT SEEMED FITTING.",
+			"face": "goofy"
+		}
+	],
+	"return": [
+		{
+			"text": "STILL HERE.\nSTILL OPEN.",
+			"face": "talk"
+		},
+		{
+			"text": "SHE DOES NOT LOOK\nBEHIND PIPES.",
+			"face": "focus"
+		}
+	],
+	"talk": [
+		{
+			"name": "THIS PLACE",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "THE ZERO.\nNOBODY COUNTS FROM HERE.",
+							"face": "talk"
+						},
+						{
+							"text": "I USED TO SORT THE PIPES\nFOR HER. SHE NEVER ASKED\nWHERE THEY MET.",
+							"face": "focus"
+						},
+						{
+							"text": "IRON BLUE WAS WARMER.\nAND IT WAS ICE.",
+							"face": "goofy"
+						}
+					]
+				}
+			]
+		}
+	],
+	"lines": {
+		"second_half": [
+			{
+				"text": "KID.",
+				"face": "surprised"
+			},
+			{
+				"text": "SHE HAS IRON BLUE NOW.\nI HAVE A DOOR AND A LAMP.",
+				"face": "talk"
+			},
+			{
+				"text": "SHE DID NOT READ THE PAGE.\nSHE THINKS WE WERE\nPLAYING.",
+				"face": "goofy"
+			},
+			{
+				"text": "SO WE FINISH IT. QUICKLY.\nNO TURNING THIS TIME.\nI WILL SAY IT.",
+				"face": "focus"
+			},
+			{
+				"text": "THE FIFTH WORD:\nLETTER {P5}.\nTHEN {S5} STEPS FORWARD.",
+				"face": "talk"
+			},
+			{
+				"text": "THE SIXTH:\nLETTER {P6}.\nTHEN {S6} STEPS.",
+				"face": "talk"
+			},
+			{
+				"text": "THE SEVENTH:\nLETTER {P7}.\nTHEN {S7} STEPS.",
+				"face": "talk"
+			}
+		],
+		"five_names": [
+			{
+				"text": "IT IS ON THE PAGE TOO.\nBOTH HALVES. AT LAST.",
+				"face": "focus"
+			},
+			{
+				"text": "WHEN THE EIGHT ARE IN\nPLACE, TYPE THE OTHER\nCODE. YOU KNOW WHERE.",
+				"face": "talk"
+			},
+			{
+				"text": "AND READ THE LIST\nBEFORE YOU USE IT.",
+				"face": "scary"
+			},
+			{
+				"text": "THERE ARE FIVE NAMES.\nHERS IS THE LAST ONE.\nMINE IS THE FIRST.",
+				"face": "focus"
+			},
+			{
+				"text": "I PUT IT THERE MYSELF.",
+				"face": "talk"
+			}
+		]
+	}
+}

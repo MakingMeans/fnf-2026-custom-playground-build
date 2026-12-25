@@ -31,6 +31,8 @@ typedef RewindSnap =
 	var itemCombo:Int;
 	var knife:Int;
 	var erased:Int;
+	/** Curse of the Indebted: la EXP que se debia. */
+	var debt:Int;
 	/** Lo que lleve el contador propio de la cancion (`PlayState.saveCounter`), o null. */
 	var counter:Dynamic;
 }
@@ -42,6 +44,9 @@ typedef RewindGear =
 	var play:Array<Dynamic>;
 	var special:Array<Dynamic>;
 	var spent:Array<String>;
+	/** Cuando caen el tajo y la vuelta de las flechas (s); el tajo que ya cayo, en el infinito. */
+	var slashAt:Float;
+	var turnAt:Float;
 }
 
 /**
@@ -53,6 +58,7 @@ typedef RewindGear =
  * apunta como va cada cuarto de segundo (`sample`). Este subestado es lo que se ve mientras tanto: la cinta rebobinando.
  */
 @:access(states.PlayState)
+@:access(objects.CurseEffects)
 class RewindSubState extends MusicBeatSubstate
 {
 	static inline final STEP:Float = 250;
@@ -67,18 +73,22 @@ class RewindSubState extends MusicBeatSubstate
 	static var used:Int = 0;
 	/** Lo gastado hasta morir: cada objeto se usa una vez por cancion y rebobinar no lo devuelve. */
 	static var gear:RewindGear = null;
+	/** Lo que llevaban las maldiciones, hasta que `CurseEffects` lo recoge (se crea despues de `restore`). */
+	public static var curse:{slashAt:Float, turnAt:Float, debt:Int} = null;
 	/** Se acaba de volver: al sonar la cancion, los segundos de gracia (`land`). */
 	static var landing:Bool = false;
-	static final PLAY_FIELDS:Array<String> = ['livesSpent', 'mushroomLeft', 'parasUsed', 'starsUsed', 'switchStarted', 'switchTime'];
+	static final PLAY_FIELDS:Array<String> = ['livesSpent', 'mushroomLeft', 'parasUsed', 'starsUsed', 'switchStarted', 'switchTime', 'knifeSaves'];
 	static final SPECIAL_FIELDS:Array<String> = ['rings', 'ringNotes', 'emeralds', 'likes', 'badNotes', 'tasks'];
 
 	/** Al crear una partida (antes que los escenarios): una cancion nueva empieza sin cinta. Dice si hay que grabar. */
 	public static function begin():Bool
 	{
 		tape = [];
+		curse = null;
 		landing = pending != null;
 		if (pending == null)
 		{
+			backend.Checkpoints.forget(); // empieza de cero
 			used = 0;
 			gear = null;
 		}
@@ -94,6 +104,7 @@ class RewindSubState extends MusicBeatSubstate
 		apply(play, snap);
 		play.itemShield = SHIELD;
 		if (gear == null) return;
+		curse = {slashAt: gear.slashAt, turnAt: gear.turnAt, debt: snap.debt};
 		Items.livesUsed = gear.lives;
 		for (i => field in PLAY_FIELDS) Reflect.setField(play, field, gear.play[i]);
 		if (play.special != null && gear.special != null) for (i => field in SPECIAL_FIELDS) Reflect.setField(play.special, field, gear.special[i]);
@@ -153,7 +164,20 @@ class RewindSubState extends MusicBeatSubstate
 			notesHit: play.totalNotesHit, ratings: [for (rating in play.ratingsData) rating.hits], bestCombo: play.bestCombo, badHits: play.badHits,
 			holdsLost: play.holdsLost, ghostTaps: play.ghostTaps, attackHits: play.attackHits, spaceMisses: play.spaceMisses, lowest: play.lowestHealth,
 			gauge: play.gaugePeak, switchXP: Items.switchXP, lateSicks: Items.lateSicks, itemCombo: Items.bestCombo, knife: play.knifeMisses,
-			erased: play.erasedMisses, counter: play.saveCounter != null ? play.saveCounter() : null
+			erased: play.erasedMisses, debt: play.curses != null ? play.curses.debt : 0, counter: play.saveCounter != null ? play.saveCounter() : null
+		};
+	}
+
+	/** Lo que ya se ha gastado en esta partida. */
+	public static function gearOf(play:PlayState):RewindGear
+	{
+		return {
+			lives: Items.livesUsed,
+			play: [for (field in PLAY_FIELDS) Reflect.field(play, field)],
+			special: play.special == null ? null : [for (field in SPECIAL_FIELDS) Reflect.field(play.special, field)],
+			spent: play.cardHud == null ? [] : play.cardHud.spentItems(),
+			slashAt: play.curses == null ? Math.POSITIVE_INFINITY : play.curses.slashAt,
+			turnAt: play.curses == null ? Math.POSITIVE_INFINITY : play.curses.turnAt
 		};
 	}
 
@@ -167,12 +191,8 @@ class RewindSubState extends MusicBeatSubstate
 		play.health = Math.max(play.health, 0.05); // que nadie mas lo mate en este fotograma
 		play.itemShield = 60;
 		if (play.cardHud != null) play.cardHud.useItem(Items.RETURN);
-		gear = {
-			lives: Items.livesUsed,
-			play: [for (field in PLAY_FIELDS) Reflect.field(play, field)],
-			special: play.special == null ? null : [for (field in SPECIAL_FIELDS) Reflect.field(play.special, field)],
-			spent: play.cardHud == null ? [] : play.cardHud.spentItems()
-		};
+		gear = gearOf(play);
+		if (play.curses != null) play.curses.debt = 0; // lo que se debia vuelve con la cinta: los fallos rebobinados no se cobran
 		play.persistentUpdate = false;
 		play.persistentDraw = true;
 		play.paused = true;

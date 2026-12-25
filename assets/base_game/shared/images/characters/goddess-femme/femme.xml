@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="femme.png">
+	<SubTexture name="femmeDOWN0000" x="919" y="2605" width="833" height="799" frameX="-1" frameY="-15" frameWidth="834" frameHeight="816"/>
+	<SubTexture name="femmeDOWN0001" x="919" y="2605" width="833" height="799" frameX="-1" frameY="-15" frameWidth="834" frameHeight="816"/>
+	<SubTexture name="femmeDOWN0002" x="2210" y="859" width="832" height="801" frameX="0" frameY="-15" frameWidth="834" frameHeight="816"/>
+	<SubTexture name="femmeDOWN0003" x="2210" y="859" width="832" height="801" frameX="0" frameY="-15" frameWidth="834" frameHeight="816"/>
+	<SubTexture name="femmeDOWN0004" x="2571" y="2605" width="815" height="786" frameX="-16" frameY="-2" frameWidth="834" frameHeight="816"/>
+	<SubTexture name="femmeDOWN0005" x="2571" y="2605" width="815" height="786" frameX="-16" frameY="-2" frameWidth="834" frameHeight="816"/>
+	<SubTexture name="femmeDOWN0006" x="1752" y="2605" width="819" height="791" frameX="-12" frameY="0" frameWidth="834" frameHeight="816"/>
+	<SubTexture name="femmeDOWN0007" x="1752" y="2605" width="819" height="791" frameX="-12" frameY="0" frameWidth="834" frameHeight="816"/>
+	<SubTexture name="femmeIDLE0000" x="4061" y="0" width="854" height="786" frameX="-1" frameY="-10" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0001" x="4061" y="0" width="854" height="786" frameX="-1" frameY="-10" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0002" x="0" y="3432" width="855" height="780" frameX="0" frameY="-10" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0003" x="0" y="3432" width="855" height="780" frameX="0" frameY="-10" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0004" x="4061" y="786" width="849" height="782" frameX="-6" frameY="-4" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0005" x="4061" y="786" width="849" height="782" frameX="-6" frameY="-4" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0006" x="4061" y="1568" width="849" height="782" frameX="-6" frameY="-2" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0007" x="4061" y="1568" width="849" height="782" frameX="-6" frameY="-2" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0008" x="4061" y="2350" width="849" height="780" frameX="-6" frameY="0" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0009" x="4061" y="2350" width="849" height="780" frameX="-6" frameY="0" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0010" x="855" y="3432" width="848" height="780" frameX="-6" frameY="0" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeIDLE0011" x="855" y="3432" width="848" height="780" frameX="-6" frameY="0" frameWidth="855" frameHeight="796"/>
+	<SubTexture name="femmeLEFT0000" x="2125" y="1746" width="942" height="842" frameX="-4" frameY="0" frameWidth="946" frameHeight="842"/>
+	<SubTexture name="femmeLEFT0001" x="2125" y="1746" width="942" height="842" frameX="-4" frameY="0" frameWidth="946" frameHeight="842"/>
+	<SubTexture name="femmeLEFT0002" x="3116" y="842" width="942" height="840" frameX="-4" frameY="-2" frameWidth="946" frameHeight="842"/>
+	<SubTexture name="femmeLEFT0003" x="3116" y="842" width="942" height="840" frameX="-4" frameY="-2" frameWidth="946" frameHeight="842"/>
+	<SubTexture name="femmeLEFT0004" x="3116" y="1682" width="924" height="832" frameX="-3" frameY="-5" frameWidth="946" frameHeight="842"/>
+	<SubTexture name="femmeLEFT0005" x="3116" y="1682" width="924" height="832" frameX="-3" frameY="-5" frameWidth="946" frameHeight="842"/>
+	<SubTexture name="femmeLEFT0006" x="0" y="2605" width="919" height="827" frameX="0" frameY="-6" frameWidth="946" frameHeight="842"/>
+	<SubTexture name="femmeLEFT0007" x="0" y="2605" width="919" height="827" frameX="0" frameY="-6" frameWidth="946" frameHeight="842"/>
+	<SubTexture name="femmeRIGHT0000" x="3116" y="0" width="945" height="842" frameX="0" frameY="-1" frameWidth="949" frameHeight="891"/>
+	<SubTexture name="femmeRIGHT0001" x="3116" y="0" width="945" height="842" frameX="0" frameY="-1" frameWidth="949" frameHeight="891"/>
+	<SubTexture name="femmeRIGHT0002" x="1176" y="1746" width="949" height="846" frameX="0" frameY="0" frameWidth="949" frameHeight="891"/>
+	<SubTexture name="femmeRIGHT0003" x="1176" y="1746" width="949" height="846" frameX="0" frameY="0" frameWidth="949" frameHeight="891"/>
+	<SubTexture name="femmeRIGHT0004" x="0" y="884" width="916" height="862" frameX="-13" frameY="-24" frameWidth="949" frameHeight="891"/>
+	<SubTexture name="femmeRIGHT0005" x="0" y="884" width="916" height="862" frameX="-13" frameY="-24" frameWidth="949" frameHeight="891"/>
+	<SubTexture name="femmeRIGHT0006" x="2210" y="0" width="906" height="859" frameX="-21" frameY="-32" frameWidth="949" frameHeight="891"/>
+	<SubTexture name="femmeRIGHT0007" x="2210" y="0" width="906" height="859" frameX="-21" frameY="-32" frameWidth="949" frameHeight="891"/>
+	<SubTexture name="femmeUP0000" x="0" y="0" width="1108" height="884" frameX="-52" frameY="0" frameWidth="1176" frameHeight="884"/>
+	<SubTexture name="femmeUP0001" x="0" y="0" width="1108" height="884" frameX="-52" frameY="0" frameWidth="1176" frameHeight="884"/>
+	<SubTexture name="femmeUP0002" x="1108" y="0" width="1102" height="882" frameX="-56" frameY="0" frameWidth="1176" frameHeight="884"/>
+	<SubTexture name="femmeUP0003" x="1108" y="0" width="1102" height="882" frameX="-56" frameY="0" frameWidth="1176" frameHeight="884"/>
+	<SubTexture name="femmeUP0004" x="916" y="884" width="1170" height="861" frameX="-4" frameY="-21" frameWidth="1176" frameHeight="884"/>
+	<SubTexture name="femmeUP0005" x="916" y="884" width="1170" height="861" frameX="-4" frameY="-21" frameWidth="1176" frameHeight="884"/>
+	<SubTexture name="femmeUP0006" x="0" y="1746" width="1176" height="859" frameX="0" frameY="-24" frameWidth="1176" frameHeight="884"/>
+	<SubTexture name="femmeUP0007" x="0" y="1746" width="1176" height="859" frameX="0" frameY="-24" frameWidth="1176" frameHeight="884"/>
+</TextureAtlas>

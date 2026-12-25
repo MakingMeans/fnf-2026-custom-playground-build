@@ -1,7 +1,7 @@
 # Raymond: la primera sesión, las visitas y el final
 
 > Estado: programado entero, pendiente de la prueba del usuario · Última revisión: 24/12/2026
-> Las láminas de los cuatro finales, sus frases y los créditos son **provisionales** (míos): los define él. El TASK KILLER está en `docs/specs/task-killer.md`; sus dos batallas, en `docs/specs/danmaku.md`; el reparto, en `docs/PLAN_RAYMOND.md`.
+> Las láminas de los cuatro finales, sus frases y los textos de los créditos son **provisionales** (míos): los define él. El TASK KILLER está en `docs/specs/task-killer.md`; sus dos batallas, en `docs/specs/danmaku.md`; el reparto, en `docs/PLAN_RAYMOND.md`.
 
 La Reimu negra vive en esta copia del juego. En una partida sin empezar sale ella en vez de la intro: pregunta el nombre, pide una key card falsa, apuesta una canción (TR-BK, que se puede
 ganar) y, al ganarla, un todo o nada con otra (Killbind, que no); después da un susto y le cambia el nombre y el icono al juego. Luego sale la intro de siempre y, de vez en cuando, una visita suya. Desde
@@ -16,11 +16,12 @@ entonces, al superar el castillo final de cada mundo hay una charla con ella, qu
 | `source/states/RaymondState.hx` | Las escenas de la primera sesión, las visitas y las charlas, menos las dos canciones |
 | `source/backend/RaymondFinale.hx` | El final: cuándo empieza cada parte, qué hace falta y por dónde va (`raymondFinale`) |
 | `source/states/RaymondFinaleState.hx` | Las escenas del final (hereda el escenario, el cuadro y la voz de `RaymondState`) |
-| `source/states/RaymondCreditsState.hx` | Los créditos; las líneas, en `assets/shared/data/raymond/credits.json` (`tools/build_raymond_credits.py`) |
+| `source/states/StaffRollState.hx` | Los créditos que salen al acabar un final, con su carta (`docs/specs/credits.md`). Los cortos de antes se ven desde CREDITS |
 | `source/states/stages/objects/RaymondDrain.hx` | You Are sin bastante star power: vacía la vida desde 4:00 |
 | `source/substates/ShutdownNoteSubState.hx` | La nota de Hellbent abierta, con su `COPY` |
 | `assets/shared/images/raymond/ending1..3.png`, `good.png` | Las láminas provisionales de los finales (`tools/build_raymond_endings.py`) |
-| `source/objects/RaymondDialogue.hx` | El cuadro de diálogo: letra a letra, con su pitido y tres tonos (normal, `laugh`, `creepy`). También sin cuadro, sobre negro |
+| `source/objects/RaymondDialogue.hx` | El cuadro de diálogo: letra a letra, con su pitido y tres tonos (normal, `laugh`, `creepy`). También sin cuadro, sobre negro. **La voz lenta (`creepy`), solo en la frase clave de una escena** (él, 25/12): como mucho una, y dos o tres solo tras Killbind y en la caída del puente |
+| `assets/shared/images/raymond/<cara>.png` | Sus dibujos: **los nueve de siempre** (`neutral`, `happy`, `angry`, `confident`, `confused`, `defeated`, `determined`, `surprised`, `worried`), que siguen siendo los que más salen, y dieciséis más. El usuario los eligió uno a uno el 24/12/2026: tal como llegaron de GPT, `crazed`, `shadow_eyes`, `shadow`, `shocked`, `fumo`, `furious` y `gasp`; con mis retoques, `smug`, `mocking`, `puzzled`, `grin`, `sinister`, `grab` e `innocent`; `stare` es `crazed` con las mismas pupilas movidas a donde marcó el usuario, para que mire al jugador (en lugar de la sonrisa maníaca, descartada; `herramientas/mira_al_jugador.py`); y `fedup` (hartazgo), con el ojo cerrado de la versión 5. Los escala y los pone `herramientas/al_juego.py`, en `.claude/raymond-gpt-24-12/` (local, con todas las versiones). **Los nuevos amplían, no sustituyen**: en una frase que ya tenía uno original, se queda el original |
 | `assets/shared/data/raymond/script.json` | Todo lo que dice. Cada frase: `[cara, texto, tono, acción]` (los dos últimos, opcionales) |
 | `art/raymond/shop.html`, `art/raymond/fumos/` | La página de la tienda (se edita aquí) y los fumos de Reimu que dio el usuario; `angry` es `classic` con cejas |
 | `assets/shared/data/raymond/shop.html` | La página ya montada (`tools/build_raymond.py pagina`), con los huecos `{{...}}` que rellena `Raymond.openShop` |
@@ -32,7 +33,7 @@ Los nueve dibujos son la Reimu de Touhou 12.3 en negro. Vienen cortados a regla 
 
 Huecos de las frases: `{PLAYER}` (el nombre escrito), `{PCNAME}`, `{TIME}`, `{RAM}`, `{TRIES}` (muertes en sus canciones), `{N}` (key cards falladas), `{DAYS}` (días sin abrir el juego), `{FOLDER}` (dónde está la carpeta), `{SCROLL}` (Upscroll o Downscroll), `{STARS}` (star power) y `{CASTLES}` (castillos finales superados).
 
-**Ninguna frase pasa sola**: todas esperan a ENTER (24/12/2026, petición del usuario). En el cuadro lo dice el triángulo; sobre negro, `[ENTER]` abajo a la derecha. En la risa larga, sigue riéndose hasta que se
+**Ninguna frase pasa sola**: todas esperan a ENTER (24/12/2026, petición del usuario). Lo dice el triángulo: en el cuadro, en su esquina; sobre negro, debajo del texto. Ninguna pantalla suya dice qué tecla es cada cosa (24/12/2026, él lo pidió): ni el nombre, ni la key card, ni las visitas, ni los créditos. En la risa larga, sigue riéndose hasta que se
 acaban sus frases.
 
 ## Voz y sonidos
@@ -57,7 +58,7 @@ con el pico en −5 dB): `squeak` al moverse o decir que no, `select` al elegir,
 | 9 | Acabada | La charla de un castillo, si quedó a medias; si no, la intro y, en una de cada cuatro veces o tras tres días sin abrirlo, una visita |
 
 - `Raymond.due()` lo decide en `TitleState`, una sola vez por arranque. El aviso de luces parpadeantes de Psych sale antes que ella en una instalación nueva.
-- «Reimu», «Raymond» y «Gaster» (y sus nombres enteros) cierran el juego en el acto. Se guarda solo cuál fue, para comentarlo al volver.
+- «Reimu», «Raymond» y «Gaster» (y sus nombres enteros; el de Gaster, también «Alabaster») cierran el juego en el acto. Se guarda solo cuál fue, para comentarlo al volver.
 - `partida-nueva.bat` borra también sus datos: una partida nueva empieza por ella. Los campos son los `raymond…` de `ProgressSetter.STORY_FIELDS`.
 
 ## La tarjeta, la página y la key card
@@ -67,10 +68,10 @@ sale con los datos buenos, así que meter la correcta significa que los ha escri
 
 - Cada partida tiene su tarjeta inventada, su sal y su código de 32 caracteres, todos al azar.
 - La key card son 16 caracteres que salen de esos datos con FNV-1a. El juego y la página hacen la misma cuenta por separado: no se hablan.
-- `your_card_info.txt` va a `Documentos/VERY_IMPORTANT_STUFF`; si Windows no deja, a esa carpeta junto al juego. Se vuelve a escribir cada vez que se abre la tienda, por si se ha borrado.
+- `your_card_info.alb` (de Alabaster: ella no lo puede leer; se abre con el Bloc de notas) va a `Documentos/VERY_IMPORTANT_STUFF`; si Windows no deja, a esa carpeta junto al juego. Se vuelve a escribir cada vez que se abre la tienda, por si se ha borrado.
 - La página es una web de 2003 que se puede recorrer: Home, Key Cards, Help (dónde está el archivo, qué hacer con la key card), galería de fumos, libro de visitas y About us. Lleva icono de pestaña, barra de ventana (minimizar,
   maximizar, cerrar con aviso), Back, adelante y Home; cada sección es un `#`, así que el botón de atrás del navegador también vale, y la key card sigue ahí al volver. Las imágenes son **fumos de Reimu, nunca Raymond** (decisión del usuario).
-- La página se escribe en la carpeta de datos del juego (`shop/offering_box.html`) y se abre en el navegador. Desde el susto lleva el botón de apagarla (sección Shut down, con el fumo enfadado) y queda una copia en su carpeta. El botón es un engaño: con el
+- Desde el 25/12/2026 su web se abre en **su propio programa** (`docs/specs/offering-box.md`); el navegador, solo si ese programa no puede abrirse. Desde el susto lleva el botón de apagarla (sección Shut down, con el fumo enfadado) y queda una copia en su carpeta. El botón es un engaño: con el
   código bueno solo manda a meterlo dentro del juego.
 
 **Reglas para que la broma no haga daño (no quitarlas):**
@@ -112,8 +113,11 @@ Su risa solo suena cuando su dibujo no está en pantalla, y el pitido de sus fra
 
 ## Las charlas de los castillos
 
+Desde la cuarta, cada charla deja una maldición, y la séptima es la del susto y la carta bajo llave: `curses.md`. **Lo de Raymond está programado, y el usuario lo va a revisar** (24/12/2026).
+
 Con la primera sesión acabada, al superar **por primera vez el castillo final de un mundo** (el del danmaku, W1 a W14) sale ella antes de volver al mapa (`RaymondCastles.beaten`, desde `OverworldState.completeCurrentNode`), comenta cómo va
-el jugador y deja un txt en `VERY_IMPORTANT_STUFF`. Los textos, en `script.json`: `castle_world<n>` (la charla) y `note_world<n>` (el nombre del txt y sus líneas).
+el jugador y deja un txt en `VERY_IMPORTANT_STUFF`. Los textos, en `script.json`: `castle_world<n>` (la charla) y `note_world<n>` (el nombre del txt y sus líneas). **`<n>` es la charla número n, no el mundo** (24/12/2026): cuenta cuántos castillos
+finales se llevan, se hagan en el orden que se hagan, y `{PLACE}` dice de cuál viene. Ninguna frase se repite de una charla a otra, y ella no da pistas: ni de los rezos, ni de los finales, ni de cuántas estrellas hacen falta.
 
 - El mundo queda apuntado (`raymondCastle`) hasta que acaba la charla: si se cierra el juego, sale al volver a abrirlo. Los ya hechos, en `raymondChats`.
 - Cada txt presume de algo del PC, y el de W14 lo junta todo: cosas en el escritorio (W1), GB libres (W2), pantalla (W3), horas encendido (W4), núcleos y RAM (W5), Descargas (W6), batería (W7), nombre (W8), Imágenes (W9), papelera (W10),
@@ -121,9 +125,38 @@ el jugador y deja un txt en `VERY_IMPORTANT_STUFF`. Los textos, en `script.json`
 - **Solo cantidades**: no se mira ni se guarda el nombre ni el contenido de ningún archivo suyo, y nada sale del PC. Si un dato no se puede saber (la batería de un sobremesa), esa línea no se escribe.
 - Una partida empezada antes de que existiera Raymond (fase 0) no tiene charlas.
 
+## La caída del puente de W12 (24/12/2026)
+
+La primera vez que se sale andando de Godspeed hacia la estrella de W2X (`w12-5`, `estrella-w2x`; por la enredadera, no): terremoto y los troncos se sueltan uno a uno, de la estrella hacia BF:
+cada uno tiembla, gira y cae a la vista (uno cada 0,5 s), hasta el que él pisa (`objects/BridgeFall`), y ella le habla al jugador mientras sigue cayendo (`states/RaymondFallState`, escena `fall` de `script.json`): dónde está, que es su territorio, cómo va y que BF es
+un recipiente. Se ríe sobre negro, sale el menú principal, y en el mapa BF está en `w12-1` con el puente entero. No se pierde nada. `raymondFall` en la partida: 0 sin pasar, 1 cayendo (si se
+cierra el juego, sigue ahí), 2 hecha. En una partida de antes de Raymond no sale. Pruebas: `-bridge-fall` y `-raymond fall`.
+
+## Su música (24/12/2026)
+
+Escena a escena, elegida por él: `docs/PLAN_SUPER.md`, 5.1. Las hace `tools/story_music.py` (`music/raymond/`), cada una con su bucle. Las que no tienen, en silencio a propósito.
+
+**Alex** (25/12, `docs/HISTORIA.md`): en una visita y en una charla nombra a quien la hizo, «the six seven guy», y en otra visita reconoce que ella y Gaster llevaban juntos el sitio. Nunca explica más ni da pistas.
+
 Que el star power sirve contra ella solo se insinúa: le molesta en varias charlas y visitas, y lo dice la tercera línea del tutorial «STAR POWER» (`specs/cards.md`).
 
 El logro oculto **Shady Download** (`raymond_met`) se da al llegar al menú principal con la primera sesión acabada.
+
+## La pantalla es suya (25/12/2026)
+
+- Desde que se presenta, el juego va a **pantalla completa** y ni Opciones ni Alt+Enter la quitan (`backend/ScreenGrip`): ella se niega con una frase. Alt+Tab, Alt+F4 y la tecla Windows no se tocan nunca.
+- Pasa sola a ventana cuando le hace falta: el evento de la ventana de W13, su programa abierto y las cartas del escritorio. Al acabar, vuelve.
+- `substates/RaymondInterrupt`: ella asoma por la derecha y habla encima de cualquier pantalla.
+- Lo que toca del PC en W5, W12 y W14, en `docs/specs/mischief.md`. Los personajes como archivos, en `docs/specs/character-files.md`.
+- Si se cierra el juego en medio de una de sus escenas, sigue donde iba y lo comenta, cada vez con otra frase: `docs/specs/player-acts.md`.
+- **Su plan** (suyo): con siete almas humanas manejaría los PC e Internet a su antojo y lo guardaría para las IAs. La del jugador es la séptima. Lo cuenta ella en su última visita de castillo.
+- **Sus amenazas** cuando se enfada (escena `threats`) son solo texto: no hace nada de lo que dice.
+
+## Las seis almas (25/12/2026)
+
+Al volver tras Killbind (escena `after`), ella enseña el alma del jugador, roja y latiendo, y encima las seis que ya tenía, una a una y con los colores de Undertale. Dice que la roja no «firma», que da
+igual porque las otras también aguantaron y acabaron diciendo que sí, y que quiere estudiarla. Acciones de `script.json`: `soul_red`, `soul_six` y `souls_off`. Los colores y las notas, en `backend/Souls`;
+lo que dejó cada una, en `codes.md`; quiénes eran, en `docs/HISTORIA.md`, sección 5b.
 
 ## El final (24/12/2026)
 
@@ -140,17 +173,37 @@ Unbeatable (W14), ganada desde el mapa -> el código
       menos de 350 de star power -> desde 4:00 la vida se vacía sola -> BAD ENDING 2 -> créditos
       350 o más -> se puede ganar, con intentos infinitos -> última conversación, solo texto
         sin TASK KILLER -> BAD ENDING 3 -> créditos
-        con TASK KILLER -> END TASK -> GOOD ENDING -> Daisuki -> créditos
+        con TASK KILLER -> END TASK -> se cierran las cinco IAs, la suya la última -> GOOD ENDING -> Daisuki -> créditos
 ```
+
+### Los cuatro finales, todos (25/12/2026)
+
+**Decisión suya: cada final malo se ve al menos una vez, aunque ya se tenga lo que pide el siguiente.** Quien llega con todo desde el principio no podría verlos sin empezar otra partida. Es una condición
+escondida: **no se dice en ningún sitio, ni en el juego ni en una pista.** Lo que se ve es que ella hace trampa, una sola vez en cada uno:
+
+| Final | Cuándo hace trampa | Qué hace | Vuelve por |
+|---|---|---|---|
+| 1 | 200 o más de star power, sin haberlo visto | Le apaga las estrellas un segundo: la batalla es la imposible (`ending1_cheat`) | `survive` |
+| 2 | los cuatro key items y 350 o más, sin haberlo visto | Dice que uno es falso; el jugador los suelta para mirarlos (`code_bluff`) | `code` |
+| 2 | lo mismo, pero ya estaba en You Are (salió con menos de 350 y volvió con más) | La vida se vacía igual (`drain_cheat`) | `song` |
+| 3 | TASK KILLER, sin haberlo visto | «ACCESS DENIED»: la tarea la están usando las otras cuatro (`talk_in_use`) | `talk` |
+
+- Lo decide `RaymondFinale.mustSee(n)`; la trampa se apunta con `cheat(n, escena)` en `raymondCheated`, y la pista de la lámina es otra (la cuarta línea de `ending<n>_card`).
+- **Como ya cumplía, no repite la canción** (lo puse yo): la escena espera en el nodo, con la opción RAYMOND del menú previo (`raymondParked`), y al volver tiene frases propias (`survive_back`, `code_back`,
+  `talk_back`). En los finales malos de siempre sigue habiendo que ganar otra vez la canción.
+- No se puede tener los cuatro key items sin haber pasado por el final 1: el Yin-Yang Orb está en el Lost World, que se abre al sobrevivir.
+- **END TASK borra a las cinco**: la lista de tareas las cierra una a una (Alabaster, Infemme, Tetoling, Spongephanes), y la de Raymond se queda en «ONE SONG LEFT» hasta Daisuki.
+
 
 - **Los cuatro key items** (`Items.SECRET_KEYS`): Heart Locket, Garfield's Plush, Yin-Yang Orb y Love Letter.
 - **Por dónde va** se guarda en `raymondFinale` (`survive`, `code`, `battle`, `song`, `talk`, `good`, `daisuki`). Si se cierra el juego en medio, sigue por ahí al abrirlo. Si se sale a propósito, con la pausa, de una batalla o de You Are
   (también desde su game over), no salta sola al abrirlo (`raymondParked`): el menú previo de ese nodo tiene una opción **RAYMOND** al lado de NORMAL y REMIX para volver a ella sin repetir la canción.
-- **Un final malo no quita nada**: se vuelve al mapa y, para reintentarlo, hay que ganar otra vez esa canción. Ella se burla de que vuelvas (`survive_again`, `code_again`). Cuántas veces se ha visto cada uno: `raymondBad1` a `raymondBad3`.
+- **Un final malo no quita nada**: se vuelve al mapa y, para reintentarlo, hay que ganar otra vez esa canción (salvo si salió con trampas, arriba). Ella se burla de que vuelvas (`survive_again`, `code_again`). Cuántas veces se ha visto cada uno: `raymondBad1` a `raymondBad3`.
 - **La estrella «Survive Raymond»** (misión `raymond`) no la da la canción: la da `RaymondFinale.survive()`. Con ella en un nodo, `unlocks` espera a esa estrella (`OverworldData.opensNormal`). Una vez conseguida, la batalla no vuelve a salir.
 - **El código**: se escribe, se pega con Ctrl+V o con `PASTE`. Si en el portapapeles no hay 32 letras y números, `PASTE` pone el de la nota: así con mando no hay que teclear nada. Los botones, con las flechas (escribiendo, WASD son letras).
 - **You Are y Daisuki** salen cerradas en Freeplay («? ? ?») en todas las partidas: You Are se abre al jugarla contra Raymond y Daisuki, con el final bueno. Daisuki con ella no se puede perder.
-- **Después del final bueno** (`raymondGood`) Raymond no vuelve: ni visitas, ni charlas de castillo, ni batallas. El título y el icono se quedan como están.
+- **Después del final bueno** (`raymondGood`), la partida queda como justo antes de él, como en los RPG antiguos (decisión del usuario, 25/12/2026): siguen Raymond (visitas, charlas de castillo, la caída de W12), las cuatro tiendas y las almas. Se queda lo que abre (Daisuki en Freeplay, los créditos y el logro) y lo ganado en Unbeatable: estrellas, EXP y récord (decisión suya).
+  El tramo final se puede repetir: el menú previo de Unbeatable lleva **RAYMOND** detrás de NORMAL y empieza por el código, como la primera vez. Ganar Unbeatable otra vez ya no lo lanza solo (`RaymondFinale.waiting`, `beaten`).
 - **Logros ocultos**: `raymond_bad1`, `raymond_bad2`, `raymond_bad3` y `raymond_good`. Durante You Are y Daisuki con ella no salta ningún otro, y la puntuación sí se guarda.
 - **Una partida de antes de que existiera Raymond** (fase 0) también tiene final: se presenta con `stranger` antes de la primera batalla.
 
@@ -158,7 +211,13 @@ Las frases, en `script.json`: `stranger`, `survive*`, `survived`, `code*`, `batt
 
 ## Pruebas (solo debug)
 
+**`raymond-escenas.bat`** abre cualquiera desde un menú, por orden de la historia y con sonido, sin tocar la partida: la primera sesión (`1` a `16`), las charlas de los castillos (`c1` a `c14`), las maldiciones (`m1` a `m9`, cómo cae cada una; `j1` a `j9`,
+una canción con ella; `inv`, `pre` y `rezar`, el inventario, el menú previo y la tienda), el final (`f1` a `f15`; `t1` a `t3`, sus trampas, y `v1` a `v3`, la vuelta) y las almas (`n1` a `n6`, sus notas, y `notas`, las seis en el inventario). `raymond-escenas.bat c7` la abre sin pasar por el menú. Necesita la compilación de debug (`run.bat`). Lo de abajo es lo que usa por dentro.
+
 `-raymond <escena>` abre esa escena: `start`, `closed`, `name`, `pc`, `shop`, `menu`, `card`, `laugh`, `bet`, `choice`, `leave` (con `-raymond-phase 5`, a Killbind), `won`, `scroll`, `castle` (con `-raymond-world world<n>`), `map` (lo mismo, como si se acabara de ganar ese castillo: charla y mapa), `end` (Killbind desde el segundo 94; con `-raymond-phase 4`, el final de TR-BK), `lost`, `scare`, `after` o `visit`. Las del final: `survive`, `survived`, `code`, `battle`, `song`, `talk`, `ending1`, `ending2`, `ending3`, `good` y `daisuki`; lo que cambian se elige con `-power <n>` (star power de más) y `-keys <id,id>` (`shutdown_note`, los cuatro del secreto, `task_killer`). Se le puede añadir:
+
+- `-raymond-good`: en el mapa (`-overworld`, con `-practice`), como tras el final bueno.
+- `-raymond-seen <123>`: los finales malos ya vistos (sin él, sale la trampa de ese final si se cumple lo demás). `-raymond-back`: se vuelve desde el nodo tras una trampa.
 
 - `-raymond-pc <nombre>`: el nombre del ordenador que ve ella. **Usarlo siempre en las capturas**, para que no salga el de verdad.
 - `-raymond-type <texto>`: lo escribe solo en el primer cuadro que salga; `KEY` es la key card buena (en la escena `code`, el código bueno, y pulsa SHUT DOWN).

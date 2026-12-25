@@ -7,7 +7,8 @@ import sys.FileSystem;
 
 /**
  * Las charlas con Raymond al superar el castillo final de cada mundo (24/12/2026, docs/specs/raymond.md): que castillo queda por comentar, lo
- * que dice (script.json, `castle_<mundo>`) y el txt que deja en su carpeta (`note_<mundo>`: el nombre del archivo y sus lineas).
+ * que dice (script.json, `castle_<n>`) y el txt que deja en su carpeta (`note_<n>`: el nombre del archivo y sus lineas). Van por **cuantos castillos se
+ * llevan** y no por cual se acaba de vencer (los mundos se hacen en desorden), y ninguna frase se repite (`Raymond.fresh`).
  *
  * Los txt presumen de lo que se ve del PC: **solo cantidades** (cuantas cosas hay en el escritorio, espacio libre, horas encendido...), nunca
  * nombres de archivos ni lo que tienen dentro. No se guardan ni salen del PC: solo se escriben en ese txt.
@@ -28,11 +29,18 @@ class RaymondCastles
 	/** Superado un nodo del mapa por primera vez. Solo cuenta el castillo final de un mundo (el del danmaku), con la primera sesion ya acabada. */
 	public static function beaten(world:String, node:backend.OverworldData.OverworldNodeFile)
 	{
-		if (Raymond.phase != Raymond.DONE || RaymondFinale.ended || !OverworldData.isCastle(node) || OverworldData.danmakuStar(node) == null) return;
-		if (talked().contains(world) || Raymond.lines('castle_$world').length < 1) return;
+		if (Raymond.phase != Raymond.DONE || !OverworldData.isCastle(node) || OverworldData.danmakuStar(node) == null) return;
+		if (talked().contains(world) || Raymond.lines('castle_${number()}').length < 1) return;
 		FlxG.save.data.raymondCastle = world;
 		FlxG.save.flush();
 		fromMap = true;
+	}
+
+	/** El nombre de ese mundo, sin su numero («W3 Iron Blue» -> «Iron Blue»). */
+	public static function place():String
+	{
+		var file:backend.OverworldData.OverworldFile = pending == null ? null : OverworldData.loadCached(pending);
+		return file == null || file.displayName == null ? 'that place' : ~/^W\w+ /.replace(file.displayName, '');
 	}
 
 	static function talked():Array<String>
@@ -57,11 +65,62 @@ class RaymondCastles
 		MusicBeatState.switchState(new states.RaymondState('castle'));
 	}
 
-	/** Lo que dice de ese mundo; si se cerro el juego antes de acabar, con una pega delante. */
+	/** Que encuentro es el que toca (el primero, 1): cuenta las charlas de castillos ya acabadas. */
+	public static function number():Int
+		return talked().length + 1;
+
+	/** Desde este encuentro, cada charla deja una maldicion (backend/Curses), si hay una tienda abierta donde quitarsela. */
+	static inline final FIRST_CURSE:Int = 4;
+	/** En este no hay regalito: se harta, da un susto y se queda con la carta mas usada (RaymondState.seventh). */
+	public static inline final SEVENTH:Int = 7;
+
+	/** La maldicion que cae al acabar la charla que toca; null si ninguna. */
+	public static var curse:String = null;
+
+	/**
+	 * Lo que dice en este encuentro; si se cerro el juego antes de acabar, con una pega delante. Si llega con alguna maldicion encima, lo primero es
+	 * reirse de eso; y desde el cuarto encuentro se despide con otra. La que ya ha caido en esta charla (se cerro el juego despues) no se repite.
+	 */
 	public static function lines():Array<RaymondLine>
+		return chat().concat(Mischief.castleLines(pending)); // tras la de W5, el escritorio
+
+	static function chat():Array<RaymondLine>
 	{
-		var world:Array<RaymondLine> = Raymond.lines('castle_$pending');
-		return fromMap ? world : Raymond.lines('castle_closed').concat(world);
+		casting = false;
+		var out:Array<RaymondLine> = fromMap ? [] : PlayerActs.closedLines('castle_closed');
+		var given:Bool = FlxG.save.data.raymondCursedAt == pending;
+		var mine:Array<String> = Curses.mine();
+		if (mine.length > 0 && !given)
+			out = out.concat(mine.length > 2 ? one('cursed_many') : one('cursed_' + FlxG.random.getObject(mine)));
+		out = out.concat(Raymond.lines('castle_${number()}'));
+		curse = null;
+		if (given || number() < FIRST_CURSE || number() == SEVENTH || !Curses.canPray()) return out;
+		curse = Curses.next(number() > SEVENTH);
+		if (curse == null) return mine.length < Curses.ALL.length - 1 ? out : out.concat(Raymond.lines('curse_full')); // le quedan, pero no hay quien las quite
+		var first:Bool = FlxG.save.data.raymondCursedAt == null;
+		var before:Array<RaymondLine> = first ? Raymond.lines('curse_first') : one('curse_again');
+		if (before.length > 0 && before[0].act == '') before[0].act = 'cast';
+		return out.concat(before).concat(one('curse_$curse'))
+			.concat(first ? Raymond.lines('curse_help') : one('curse_bye'));
+	}
+
+	/** Ya la esta anunciando: si se cierra el juego ahora, es para librarse (backend/PlayerActs). */
+	public static var casting:Bool = false;
+
+	/** Una frase de esa escena que no haya dicho todavia. */
+	static function one(name:String):Array<RaymondLine>
+	{
+		var line:RaymondLine = Raymond.fresh(name);
+		return line == null ? [] : [line];
+	}
+
+	/** Cae: queda apuntado en que charla, para que no caigan dos si se cierra el juego. */
+	public static function giveCurse(id:String)
+	{
+		casting = false;
+		Curses.give(id);
+		FlxG.save.data.raymondCursedAt = pending;
+		FlxG.save.flush();
 	}
 
 	/** Dicho todo: no se repite. */
@@ -75,10 +134,10 @@ class RaymondCastles
 		fromMap = false;
 	}
 
-	/** Escribe el txt de ese mundo. Una linea con algo que este PC no dice (la bateria de un sobremesa) se queda fuera. */
+	/** Escribe el txt de este encuentro. Una linea con algo que este PC no dice (la bateria de un sobremesa) se queda fuera. */
 	public static function leaveNote()
 	{
-		var note:Array<RaymondLine> = Raymond.lines('note_$pending');
+		var note:Array<RaymondLine> = Raymond.lines('note_${number()}');
 		if (note.length < 2) return;
 		var content:Array<String> = [];
 		for (line in note.slice(1))
@@ -87,6 +146,7 @@ class RaymondCastles
 			if (text != null) content.push(Raymond.fill(text));
 		}
 		Raymond.leave(note[0].text, content.join('\r\n') + '\r\n');
+		PlayerActs.letter(note[0].text);
 	}
 
 	// ------------------------------------------------------------------ lo que se ve del PC

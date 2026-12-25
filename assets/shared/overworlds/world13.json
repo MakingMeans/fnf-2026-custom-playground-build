@@ -77,7 +77,7 @@
 			"y": 88,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
 			"name": "Lore",
@@ -175,6 +175,10 @@
 				{
 					"type": "accuracy",
 					"value": 91
+				},
+				{
+					"type": "with",
+					"key": "purple"
 				}
 			]
 		},
@@ -183,8 +187,8 @@
 			"x": 136,
 			"y": 152,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
 			"name": "Thermal Shock",
@@ -259,7 +263,7 @@
 			"y": 152,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
 			"name": "Blackened",

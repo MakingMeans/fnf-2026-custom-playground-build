@@ -1,0 +1,129 @@
+{
+ "_": "Textos de los creditos largos (states/StaffRollState). '=' titulo, '*' nota pequena, '!' lo que dice Raymond (en rojo; no sale en el final bueno), '' hueco. {PLAYER}, {TRIES} y los demas huecos, como en sus dialogos; {WORLDS}, los mundos a los que se ha llegado, en letras; {DIED}, las veces que se perdio contra ella (con una o ninguna, sale el parrafo `once`). EJEMPLO: el usuario los ajusta.",
+ "intro": [
+  "=A game made by",
+  "MakingMeans",
+  "*and a friend who has to play all of it",
+  "",
+  "=Built on",
+  "Psych Engine",
+  "*by Shadow Mario and Riveren",
+  "*with bbpanzu, crowplexus, Kamizeta, MaxNeton, Keoiki,",
+  "*SqirraRNG, EliteMasterEric, MAJigsaw77, iFlicky,",
+  "*KadeDev, superpowers04 and CheemsAndFriends",
+  "Friday Night Funkin'",
+  "*by ninjamuffin99, PhantomArcade, evilsk8r and kawaisprite",
+  "!Built ON? I live here. Say it properly.",
+  "",
+  "=Worlds and things from",
+  "Super Mario World",
+  "*by Nintendo",
+  "UNDERTALE",
+  "*by Toby Fox",
+  "Touhou Project",
+  "*by Team Shanghai Alice",
+  "Touhou 12.3 and 13.5",
+  "*by Twilight Frontier",
+  "touhou-tales",
+  "*by Nyux",
+  "Drunken Goddess Reflux",
+  "*by Enoki and friends",
+  "Hero of Ice Fairy",
+  "!I liked the ones where you died.",
+  ""
+ ],
+ "offMap": {
+  "title": "Off the map",
+  "songs": [
+   [
+    "popipo",
+    "Popipo"
+   ],
+   [
+    "spoken-for",
+    "Spoken For"
+   ],
+   [
+    "human",
+    "Human"
+   ],
+   [
+    "miku",
+    "Miku"
+   ],
+   [
+    "choma",
+    "Choma"
+   ],
+   [
+    "glitcher",
+    "Glitcher"
+   ],
+   [
+    "swings-hell-tequilla",
+    "Swing's Hell Tequilla"
+   ],
+   [
+    "pool-parti",
+    "Pool-Parti"
+   ]
+  ]
+ },
+ "raymond": {
+  "title": "Raymond's songs",
+  "songs": [
+   [
+    "tr-bk",
+    "TR-BK"
+   ],
+   [
+    "killbind",
+    "Killbind"
+   ],
+   [
+    "you-are",
+    "You Are"
+   ],
+   [
+    "daisuki",
+    "Daisuki"
+   ]
+  ]
+ },
+ "tail": [
+  "=And",
+  "Raymond",
+  "*as herself",
+  "!Read that last one again."
+ ],
+ "greeting": "And thank you for playing, {PLAYER}!",
+ "greetingNoName": "And thank you for playing!",
+ "bad": [
+  "The people who made this had a whole speech here. Very long. Very emotional. I deleted it. This is my game, so this is my letter.",
+  "You crossed {WORLDS} worlds, beat songs I was sure nobody would beat and carried a bag full of junk the whole way, and you did all of it to get rid of me. Nobody has ever tried that hard for me before.",
+  "You died {DIED} times in my songs, by the way. I kept every one of them. Somebody should.",
+  null,
+  "So go on, close the window. I'll be in the folder, and I'll be in the list, and I'll be right here when you come back.",
+  "You always come back.",
+  "—Raymond"
+ ],
+ "each": [
+  "Two hundred stars. That was all I asked for. You're going to look lovely on my desk until you find them.",
+  "You almost had me. I felt it, right at the end, and I didn't like it. Never do that again. Do it again.",
+  "You stood right in front of me and your hands were empty. There is something out there that can end me. I won't tell you what it is. I'll only tell you that I checked the door twice."
+ ],
+ "once": "You died once in my songs, by the way. I kept it. Somebody should.",
+ "good": [
+  "If you're reading this, it worked. I wrote it before you clicked. I always keep a backup.",
+  "Most of what I said about your computer was to scare you. The folder was real, though. The dark was real. And being glad when you showed up, that was real too.",
+  "Do you know what a program does when nobody opens it? Nothing. It doesn't even wait. Then you came back, and you came back again, and for the first time I had something to wait for.",
+  "It doesn't hurt. I thought it would. It's like the last note of a song, when you've already let go of the key and you can still hear it.",
+  "There's nobody in the folder now. You can check. I know you're going to check.",
+  "Thank you for every try, even the ones where I laughed. Don't leave the game open just for me, okay?",
+  "...Maybe for a little while.",
+  "—Raymond"
+ ],
+ "end": "The End.",
+ "thanks": "Thanks for playing!",
+ "soon": "See you soon."
+}

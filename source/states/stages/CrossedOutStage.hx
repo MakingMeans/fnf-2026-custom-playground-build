@@ -451,7 +451,7 @@ class CrossedOutStage extends BaseStage
 		cupBarOverlay = makeSprite('UI/bars/cuphealthbar');
 		cupBarOverlay.screenCenter(X);
 		cupBarOverlay.y = down ? 30 : FlxG.height * 0.8565 + 15;
-		cupBarOverlay.visible = !ClientPrefs.data.hideHud;
+		cupBarOverlay.visible = !Curses.hudHidden();
 		play.uiGroup.insert(index, cupBarOverlay);
 
 		// HudStuff de Cuphead: iconos de ataque y esquiva a la izquierda, carta del parry y su medidor abajo a la derecha
@@ -474,7 +474,7 @@ class CrossedOutStage extends BaseStage
 		{
 			spr.scrollFactor.set();
 			spr.cameras = [camHUD];
-			spr.visible = !ClientPrefs.data.hideHud;
+			spr.visible = !Curses.hudHidden();
 			add(spr);
 		}
 		attackIcon.alpha = 0.6;
@@ -611,6 +611,7 @@ class CrossedOutStage extends BaseStage
 			if (controls.justPressed('attack') && cupheadAssets && parryOn) attackCup();
 		}
 		else if (play.cpuControlled && cupheadAssets && parryOn && pewMode) attackCup();
+		#if debug if (backend.BetaTester.on && cupheadAssets && parryOn && pewMode && play.autoMechanics) attackCup(); #end
 
 		if (battleMode && boyfriend != null)
 			boyfriend.y = 1248.7 + Math.sin((pos / 1000) * (Conductor.bpm / 60) * 2.5) * 20;
@@ -908,14 +909,14 @@ class CrossedOutStage extends BaseStage
 		sansBarHp.origin.set(0, 0);
 		sansBar.add(sansBarHp);
 		sansBar.scrollFactor.set();
-		sansBar.visible = !ClientPrefs.data.hideHud;
+		sansBar.visible = !Curses.hudHidden();
 		var index:Int = play.uiGroup.members.indexOf(play.healthBar) + 1;
 		play.uiGroup.insert(index, sansBar);
 		sansBarOverlay = makeSprite('UI/bars/sanshealthbar');
 		sansBarOverlay.screenCenter(X);
 		sansBarOverlay.x += 5;
 		sansBarOverlay.y = down ? 35 : 633.68;
-		sansBarOverlay.visible = !ClientPrefs.data.hideHud;
+		sansBarOverlay.visible = !Curses.hudHidden();
 		play.uiGroup.insert(index + 1, sansBarOverlay);
 		kr = play.health;
 	}
@@ -1107,12 +1108,12 @@ class CrossedOutStage extends BaseStage
 		snapCamera();
 
 		var hb = play.healthBar;
-		hb.visible = !ClientPrefs.data.hideHud;
-		play.iconP1.visible = play.iconP2.visible = !ClientPrefs.data.hideHud;
+		hb.visible = !Curses.hudHidden();
+		play.iconP1.visible = play.iconP2.visible = !Curses.hudHidden();
 		bendyBarOverlay = makeSprite('UI/bars/bendyhealthbar');
 		bendyBarOverlay.screenCenter(X);
 		bendyBarOverlay.y = ClientPrefs.data.downScroll ? -35 : FlxG.height * 0.8565 - 49;
-		bendyBarOverlay.visible = !ClientPrefs.data.hideHud;
+		bendyBarOverlay.visible = !Curses.hudHidden();
 		play.uiGroup.insert(play.uiGroup.members.indexOf(hb) + 1, bendyBarOverlay);
 
 		// la tinta y los recortes, en el HUD
@@ -1482,7 +1483,7 @@ class CrossedOutStage extends BaseStage
 	/** Si el ataque se esquiva: se ha pulsado, lo hace el bot (con `-nododge`, no) o lo hacen la carta o el bloque cafe. */
 	function dodgesIt():Bool
 	{
-		var alone:Bool = pressedSpace || (play.cpuControlled && !noDodge);
+		var alone:Bool = pressedSpace || (play.autoMechanics && !noDodge);
 		var dodged:Bool = alone || play.autoDodge();
 		if (!dodged || (!alone && play.cardDodgedLast)) play.attackHits++; // la carta esquiva sola, pero la mision lo cuenta
 		#if debug

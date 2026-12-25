@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "sp_idle instancia",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-299.86,
+				-303.14
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "sp_down instancia",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-239.86,
+				-568.14
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "sp_down_alt instancia",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-229.86,
+				-568.14
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "sp_left instancia",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				5.14,
+				-303.14
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "sp_left_alt instancia",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				60.14,
+				-283.14
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "sp_right instancia",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-369.86,
+				-328.14
+			]
+		},
+		{
+			"anim": "singRIGHT-alt",
+			"name": "sp_right_alt instancia",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-329.86,
+				-318.14
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "sp_up instancia",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-274.86,
+				-138.14
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "sp_up_alt instancia",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-269.86,
+				-68.14
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/spongephanes_end",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-pp-sp4",
+	"flip_x": false,
+	"healthbar_colors": [
+		241,
+		173,
+		223
+	],
+	"camera_position": [
+		816.0,
+		773.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.818182,
+	"vocals_file": ""
+}

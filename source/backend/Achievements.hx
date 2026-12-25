@@ -125,12 +125,15 @@ class Achievements {
 		createAchievement('star_power_120',			{name: "Every Star in the Sky", description: "Reach 120 star power."});
 		createAchievement('star_power_200',		{name: "Respect", description: "Reach 200 star power."});
 		createAchievement('star_power_350',		{name: "Brighter Than Her", description: "Reach 350 star power."});
-		createAchievement('star_power_408',		{name: "There Are No More Stars", description: "Reach 408 star power."});
+		createAchievement('star_power_420',		{name: "There Are No More Stars", description: "Reach 420 star power."});
 		// muertes en canciones (del mapa y de Freeplay; no las del danmaku): PlayState.countDeath
 		createAchievement('death_1',				{name: "First Blue Balls", description: "Die for the first time."});
 		createAchievement('death_10',				{name: "Getting Used to It", description: "Die 10 times.", maxScore: 10, maxDecimals: 0});
 		createAchievement('death_50',				{name: "Still Standing?", description: "Die 50 times.", maxScore: 50, maxDecimals: 0});
 		createAchievement('death_67',				{name: "Six Seven", description: "Die 67 times.", maxScore: 67, maxDecimals: 0});
+		// los videos del game over de las canciones de Vocaloid (24/12/2026): todos los que haya en la carpeta. substates/VocaloidGameOver
+		createAchievement('vocaloid_miku',			{name: "Number One Princess", description: "See every Miku game over.", maxScore: videos('miku_'), maxDecimals: 0});
+		createAchievement('vocaloid_teto',			{name: "Teto Territory", description: "See every Teto game over.", maxScore: videos('teto_'), maxDecimals: 0});
 		#if BASE_GAME_FILES
 		createAchievement('debugger',				{name: "Debugger", description: "Beat the \"Test\" Stage from the Chart Editor.", hidden: true});
 		#end
@@ -142,8 +145,11 @@ class Achievements {
 		_originalLength = _sortID + 1;
 	}
 
+	static function videos(who:String):Int
+		return Std.int(Math.max(1, substates.VocaloidGameOver.list(who).length));
+
 	/** Los escalones de star power con logro (`star_power_<n>`); los mira OverworldState.checkAchievements. */
-	public static final STAR_POWER_STEPS:Array<Int> = [1, 8, 30, 50, 67, 70, 120, 200, 350, 408];
+	public static final STAR_POWER_STEPS:Array<Int> = [1, 8, 30, 50, 67, 70, 120, 200, 350, 420];
 
 	public static var achievements:Map<String, Achievement> = new Map<String, Achievement>();
 	public static var variables:Map<String, Float> = [];
@@ -242,7 +248,7 @@ class Achievements {
 
 		// earrape prevention
 		var time:Int = openfl.Lib.getTimer();
-		if(Math.abs(time - _lastUnlock) >= 100) //If last unlocked happened in less than 100 ms (0.1s) ago, then don't play sound
+		if(!EventSave.settling && Math.abs(time - _lastUnlock) >= 100) //If last unlocked happened in less than 100 ms (0.1s) ago, then don't play sound
 		{
 			FlxG.sound.play(Paths.sound('confirmMenu'), 0.5);
 			_lastUnlock = time;
@@ -251,7 +257,7 @@ class Achievements {
 		Achievements.save();
 		FlxG.save.flush();
 
-		if(autoStartPopup) startPopup(name);
+		if(autoStartPopup && !EventSave.settling) startPopup(name);
 		return name;
 	}
 

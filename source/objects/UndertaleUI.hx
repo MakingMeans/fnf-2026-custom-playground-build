@@ -46,6 +46,13 @@ class UndertaleUI
 		txt.updateDefaultFormat();
 	}
 
+	/** Separacion entre renglones. */
+	public static function leading(txt:FlxText, space:Int)
+	{
+		txt._defaultFormat.leading = space;
+		txt.updateDefaultFormat();
+	}
+
 	/** Un sprite del atlas de cartas (tools/build_cards.py): una carta, 'back', 'locked', 'slot' o 'chain'. */
 	public static function card(x:Float, y:Float, name:String, scale:Float):FlxSprite
 	{
@@ -64,6 +71,20 @@ class UndertaleUI
 		if (spr.animation.getByName(name) == null) spr.animation.addByPrefix(name, name + '0', 1, false);
 		spr.animation.play(name);
 	}
+
+	/** El triangulito de «sigue» al final de un cuadro (el de los dialogos de Raymond). En los menus no se dice que tecla es cada cosa (24/12/2026). */
+	public static function arrow(x:Float, y:Float):FlxSprite
+	{
+		var spr:FlxSprite = new FlxSprite(x, y).makeGraphic(20, 12, FlxColor.TRANSPARENT, false, 'undertale_arrow');
+		for (i in 0...6) spr.pixels.fillRect(new openfl.geom.Rectangle(i * 2 - (i > 4 ? 1 : 0), i * 2, 20 - i * 4 + (i > 4 ? 2 : 0), 2), FlxColor.WHITE);
+		spr.dirty = true;
+		spr.scrollFactor.set();
+		return spr;
+	}
+
+	/** Su parpadeo. */
+	public static inline function blink(time:Float):Bool
+		return time % 0.8 < 0.5;
 
 	public static function heart(scale:Float):FlxSprite
 		return picture(0, 0, 'cards/heart', scale);

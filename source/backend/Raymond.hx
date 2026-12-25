@@ -44,9 +44,9 @@ class Raymond
 	static inline final FIRST_SONG:String = 'tr-bk';
 	static inline final FINAL_SONG:String = 'killbind';
 	public static inline final TITLE:String = 'FNF 2027 Raymonds Revenge';
-	static inline final FOLDER:String = 'VERY_IMPORTANT_STUFF';
-	static inline final CARD_FILE:String = 'your_card_info.txt';
-	static inline final SHOP_FILE:String = 'offering_box.html';
+	public static inline final FOLDER:String = 'VERY_IMPORTANT_STUFF';
+	/** Suyo no: lo dejo Alabaster (el usuario, 25/12/2026). Se lee con el bloc de notas. */
+	static inline final CARD_FILE:String = 'your_card_info.alb';
 	/** Las letras de la key card y del codigo: sin I, O, 0 ni 1. La pagina usa las mismas. */
 	static inline final ABC:String = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 	/** Nombres de cuenta que no son de nadie. */
@@ -121,7 +121,7 @@ class Raymond
 		return value;
 	}
 
-	static function counted(name:String):Int
+	public static function counted(name:String):Int
 	{
 		var value:Null<Int> = Reflect.field(FlxG.save.data, name);
 		return value == null ? 0 : value;
@@ -135,9 +135,10 @@ class Raymond
 		#if debug
 		if (debugScene != null) return true;
 		#end
+		if (EventSave.hasScene()) return true;
 		if (Main.isTestRun()) return false;
 		if (RaymondFinale.interrupted) return true; // se cerro el juego en medio de su final
-		if (RaymondFinale.ended) return false; // ya no esta
+		if (FlxG.save.data.raymondFall == states.RaymondFallState.FALLING) return true; // se cerro el juego mientras caia
 		return phase == NONE ? !hasStory() : phase < DONE || RaymondCastles.pending != null || visitDue();
 	}
 
@@ -147,7 +148,13 @@ class Raymond
 		#if debug
 		if (debugScene != null) return debugScene;
 		#end
-		if (RaymondFinale.interrupted) return RaymondFinale.step;
+		if (EventSave.hasScene()) return EventSave.takeScene();
+		if (RaymondFinale.interrupted)
+		{
+			PlayerActs.resuming = true;
+			return RaymondFinale.step;
+		}
+		if (FlxG.save.data.raymondFall == states.RaymondFallState.FALLING) return 'fall';
 		return switch (phase)
 		{
 			case NONE: 'start';
@@ -168,19 +175,18 @@ class Raymond
 	}
 
 	static function visitDue():Bool
-		return daysAway >= 3 || FlxG.random.bool(25);
+		return PlayerActs.visiting() || daysAway >= 3 || FlxG.random.bool(25);
 
-	/** Lo que dice en una visita: los dias sin abrir el juego, la hora o, casi siempre, una de las demas (nunca la de la vez anterior). */
+	/** Lo que dice en una visita: los dias sin abrir el juego, la hora o, casi siempre, una de las demas (sin repetir hasta decirlas todas). */
 	public static function visitLines():Array<RaymondLine>
 	{
+		var act:Array<RaymondLine> = PlayerActs.visitLines(); // se cerro el juego en medio de algo
+		if (act != null) return act;
 		if (daysAway >= 3) return lines('visit_days');
 		if (Date.now().getHours() < 5 && FlxG.random.bool(50)) return lines('visit_night');
-		var all:Array<RaymondLine> = lines('visits');
-		var last:Null<Int> = FlxG.save.data.raymondVisit;
-		var pick:Int = FlxG.random.int(0, all.length - 1, last == null ? [] : [last]);
-		FlxG.save.data.raymondVisit = pick;
+		var pick:RaymondLine = fresh('visits');
 		FlxG.save.flush();
-		return [all[pick]];
+		return [pick];
 	}
 
 	// ------------------------------------------------------------------ lo que dice
@@ -191,7 +197,12 @@ class Raymond
 	public static function lines(name:String):Array<RaymondLine>
 	{
 		if (script == null) script = haxe.Json.parse(Paths.getTextFromFile('data/raymond/script.json'));
-		var list:Array<Dynamic> = Reflect.field(script, name) ?? [];
+		return read(Reflect.field(script, name) ?? []);
+	}
+
+	/** Frases de un JSON: `[cara, texto, tono, accion]` (los dos ultimos, si hacen falta) o solo el texto. */
+	public static function read(list:Array<Dynamic>):Array<RaymondLine>
+	{
 		return [
 			for (entry in list)
 			{
@@ -199,6 +210,22 @@ class Raymond
 				{face: bits[0], text: bits[1], tone: bits.length > 2 ? bits[2] : '', act: bits.length > 3 ? bits[3] : ''};
 			}
 		];
+	}
+
+	/** Una frase al azar de esa escena que aun no haya dicho en esta partida; dichas todas, vuelve a empezar, nunca por la ultima. Null si no hay ninguna. */
+	public static function fresh(name:String, ?all:Array<RaymondLine>):RaymondLine
+	{
+		if (all == null) all = lines(name);
+		if (all.length < 1) return null;
+		var said:Dynamic = FlxG.save.data.raymondSaid ?? {};
+		var before:Array<Int> = Reflect.field(said, name);
+		var used:Array<Int> = before == null ? [] : before.filter(i -> i < all.length);
+		if (used.length >= all.length) used = all.length > 1 ? [used[used.length - 1]] : [];
+		var pick:Int = FlxG.random.int(0, all.length - 1, used);
+		used.push(pick);
+		Reflect.setField(said, name, used);
+		FlxG.save.data.raymondSaid = said;
+		return all[pick];
 	}
 
 	/** Lo que dice en el game over de sus canciones: las primeras en orden y, despues, al azar. */
@@ -223,7 +250,16 @@ class Raymond
 		'SCROLL' => () -> scroll,
 		'STARS' => () -> '${OverworldData.starPower()}',
 		'CASTLES' => () -> '${RaymondCastles.count()}',
-		'HAVE' => () -> '${4 - RaymondFinale.missingKeys().length}'
+		'PLACE' => RaymondCastles.place, // el mundo del castillo que se comenta
+		'CARD' => () -> Curses.lockedCard ?? Curses.favorite() ?? 'favorite', // el color de la carta que se queda
+		'CURSES' => () -> '${Curses.mine().length}',
+		'HAVE' => () -> '${4 - RaymondFinale.missingKeys().length}',
+		// backend/PlayerActs: lo que ha hecho el jugador por su cuenta
+		'SONG' => PlayerActs.song,
+		'WORDS' => () -> PlayerActs.words,
+		'MISSING' => () -> '${PlayerActs.missing}',
+		'CLOSED' => () -> '${counted('raymondClosed')}',
+		'DELETED' => () -> '${counted('deleted_raymond')}'
 	];
 
 	/** Rellena los huecos de una frase. */
@@ -307,7 +343,7 @@ class Raymond
 		{
 			case 'reimu' | 'reimuhakurei' | 'hakureireimu': 'reimu';
 			case 'raymond': 'raymond';
-			case 'gaster' | 'wdgaster': 'gaster';
+			case 'gaster' | 'wdgaster' | 'alabaster': 'gaster'; // Alabaster es su nombre de verdad (el usuario, 25/12/2026)
 			default: null;
 		}
 	}
@@ -391,20 +427,36 @@ class Raymond
 
 	/** La carpeta de datos del juego (la pagina va ahi) o, en las pruebas, una junto al exe. */
 	static function storage():String
-		return Main.isTestRun() ? 'raymond_test/' : Path.addTrailingSlash(lime.system.System.applicationStorageDirectory);
+		return sandbox() != null ? sandbox() + '/' : Path.addTrailingSlash(lime.system.System.applicationStorageDirectory);
 
-	/** Escribe en su carpeta: Documentos o, si falla, junto al juego. */
+	/** La carpeta que hace de PC en las pruebas y con la partida de los eventos; null: el de verdad. */
+	public static function sandbox():String
+		return Main.isTestRun() ? 'raymond_test' : EventSave.on ? EventSave.ROOT : null;
+
+	/** Donde esta su carpeta ahora mismo. */
+	public static function place():String
+	{
+		if (sandbox() != null) return '${sandbox()}/Documents/$FOLDER';
+		var docs:String = lime.system.System.documentsDirectory;
+		#if sys
+		if (docs == null || docs == '' || !inDocuments || !FileSystem.exists(Path.join([docs, FOLDER])) && FileSystem.exists(FOLDER)) return FOLDER;
+		#end
+		return Path.join([docs, FOLDER]);
+	}
+
+	/** Escribe en su carpeta: Documentos o, si falla, junto al juego. `name` puede llevar una carpeta delante. */
 	public static function leave(name:String, content:String)
 	{
 		#if sys
-		var places:Array<String> = Main.isTestRun() ? ['raymond_test/Documents'] : [lime.system.System.documentsDirectory, '.'];
+		var places:Array<String> = sandbox() != null ? ['${sandbox()}/Documents'] : [lime.system.System.documentsDirectory, '.'];
 		for (i => place in places)
 		{
 			if (place == null || place == '') continue;
 			try
 			{
 				var folder:String = Path.join([place, FOLDER]);
-				if (!FileSystem.exists(folder)) FileSystem.createDirectory(folder);
+				var inside:String = Path.directory(Path.join([folder, name]));
+				if (!FileSystem.exists(inside)) FileSystem.createDirectory(inside);
 				File.saveContent(Path.join([folder, name]), content);
 				inDocuments = i == 0;
 				return;
@@ -414,12 +466,23 @@ class Raymond
 		#end
 	}
 
-	/** El txt con los datos de la tarjeta falsa: un archivo protegido que ella ha encontrado y no puede leer. */
+	/** Quita de su carpeta un archivo que el juego dejo ahi. */
+	public static function drop(name:String)
+	{
+		#if sys
+		var file:String = Path.join([place(), name]);
+		try if (FileSystem.exists(file)) FileSystem.deleteFile(file) catch (e:Dynamic) {}
+		#end
+	}
+
+	/** El archivo con los datos de la tarjeta falsa: esta protegido, y ella, que lo ha encontrado, no puede leerlo. */
 	public static function leaveCard()
 	{
 		var number:String = card().number;
+		drop('your_card_info.txt'); // como se llamaba hasta el 25/12/2026
 		leave(CARD_FILE, [
-			'*** PROTECTED FILE ***',
+			'*** PROTECTED FILE ***   (sealed by A.)',
+			'If you can read this, you opened it with Notepad. Good. She cannot.',
 			'',
 			'Only the person sitting in front of this screen can read this.',
 			'Anything that lives INSIDE this computer just sees ################.',
@@ -435,34 +498,26 @@ class Raymond
 		].join('\r\n'));
 	}
 
-	/** Escribe «The Offering Box» y la abre en el navegador. Desde el susto lleva el boton de apagarla y queda una copia en su carpeta. */
+	/** Abre «The Offering Box», su programa (backend/OfferingBox). */
 	public static function openShop()
+		OfferingBox.open('shop');
+
+	/** La pagina de su tienda. Desde el susto lleva el boton de apagarla. */
+	public static function shopPage():String
 	{
-		#if sys
 		var later:Bool = phase >= SCARED;
 		var html:String = Paths.getTextFromFile('data/raymond/shop.html');
 		var values:Map<String, String> = [
 			'PHASE' => later ? 'shutdown' : 'shop',
 			'SALT' => card().salt,
+			'LOCKS' => TaskKiller.started() ? 'yes' : 'no',
 			'CHECK' => hash('check', cardText()),
 			'SHUTDOWN' => hash('off', code()),
 			'BUBBLE' => later ? 'Back for another one? The first one still works. I would know. &#9834;' : 'Welcome, welcome! Type slowly. I want to enjoy every digit. &#9834;',
 			'TICKER' => later ? '*** YOU CAN\'T DELETE ME *** YOU CAN\'T DELETE ME *** YOU CAN\'T DELETE ME ***' : '*** NEW!! 100% GENUINE KEY CARDS *** NO REFUNDS *** YOU ARE VISITOR #000001 ***'
 		];
 		for (key => value in values) html = html.replace('{{$key}}', value);
-
-		try
-		{
-			var folder:String = storage() + 'shop';
-			if (!FileSystem.exists(folder)) FileSystem.createDirectory(folder);
-			var path:String = FileSystem.absolutePath('$folder/$SHOP_FILE');
-			File.saveContent(path, html);
-			if (later) leave(SHOP_FILE, html);
-			if (Main.isTestRun()) return; // las pruebas solo la escriben
-			if (!Native.openFile(path)) FlxG.openURL('file:///' + path.replace('\\', '/'));
-		}
-		catch (e:Dynamic) trace('No se pudo abrir la tienda de Raymond');
-		#end
+		return html;
 	}
 
 	// ------------------------------------------------------------------ sus dos canciones
@@ -522,6 +577,7 @@ class Raymond
 		if (last != null) daysAway = Std.int((Date.now().getTime() - last) / 86400000);
 		FlxG.save.data.raymondLastBoot = Date.now().getTime();
 		FlxG.save.flush();
+		if (EventSave.on) return; // el icono del exe es el de la partida del jugador
 
 		#if (cpp && windows)
 		sys.thread.Thread.create(function()
@@ -608,9 +664,10 @@ class Raymond
 		#if (cpp && windows)
 		if (!Main.isTestRun() || SWAP_TEST)
 		{
+			PlayerActs.leaving(); // se cierra ella: que luego no parezca un apagon
 			FlxG.save.flush();
 			var exe:String = Sys.programPath();
-			if ((Native.hasIcon(exe, icon(true)) || swapIcon(exe, true)) && Native.launch(exe, Path.directory(exe), SWAP_TEST ? '-raymond after -raymond-pc Alex -raymond-swap -mute' : '')) Native.quit();
+			if ((EventSave.on || Native.hasIcon(exe, icon(true)) || swapIcon(exe, true)) && Native.launch(exe, Path.directory(exe), EventSave.on ? EventSave.again() : SWAP_TEST ? '-raymond after -raymond-pc Alex -raymond-swap -mute' : '')) Native.quit();
 		}
 		#end
 		dressWindow();

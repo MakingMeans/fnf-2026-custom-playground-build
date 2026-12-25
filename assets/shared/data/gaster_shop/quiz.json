@@ -1,0 +1,181 @@
+{
+	"questions": [
+		{
+			"ask": "What do you do at the\npeephole in Monitoring?",
+			"answers": [
+				"Hide",
+				"Wave back",
+				"Sing louder"
+			]
+		},
+		{
+			"ask": "What do you have to prove\nin Machine Love?",
+			"answers": [
+				"That you are human",
+				"That you are in love",
+				"That you are Miku"
+			]
+		},
+		{
+			"ask": "What heals you\nin Medicine?",
+			"answers": [
+				"The pills",
+				"The nurse",
+				"The chorus"
+			]
+		},
+		{
+			"ask": "What happens when you\nmiss in Tetoris?",
+			"answers": [
+				"A gray row comes up",
+				"A long piece falls",
+				"The music speeds up"
+			]
+		},
+		{
+			"ask": "Which notes heal you\nin Teto the 31st?",
+			"answers": [
+				"The long ones",
+				"The short ones",
+				"The red ones"
+			],
+			"say": "This one is about ME."
+		},
+		{
+			"ask": "What do you collect\nin Rot for Clout?",
+			"answers": [
+				"Followers",
+				"Coins",
+				"Sponsors"
+			]
+		},
+		{
+			"ask": "What falls on you\nin Weathergirl?",
+			"answers": [
+				"Rain",
+				"Snow",
+				"Frogs"
+			]
+		},
+		{
+			"ask": "What runs out\nin Hito Mania?",
+			"answers": [
+				"The battery",
+				"The paint",
+				"The people"
+			]
+		},
+		{
+			"ask": "When do you press SPACE\nin Execution Clap?",
+			"answers": [
+				"When they clap",
+				"When you miss",
+				"Every ten notes"
+			]
+		},
+		{
+			"ask": "What do the best notes wear\nin World Is Mine?",
+			"answers": [
+				"A crown",
+				"A ribbon",
+				"A cape"
+			]
+		},
+		{
+			"ask": "What do you catch if you fall\nbehind in Toxic Gossip Train?",
+			"answers": [
+				"Rumors",
+				"A cold",
+				"The next train"
+			]
+		},
+		{
+			"ask": "What gets in the way\nin Bake no Hana?",
+			"answers": [
+				"Petals with eyes",
+				"Smoke",
+				"My hair"
+			],
+			"say": "Look closely. They do."
+		},
+		{
+			"ask": "Where do your arrows go\nin Split Dance?",
+			"answers": [
+				"Two to each side",
+				"Up and down",
+				"Home"
+			]
+		},
+		{
+			"ask": "What crosses the screen\nin Birdbrain?",
+			"answers": [
+				"Birds",
+				"Brains",
+				"Buses"
+			],
+			"say": "Easy one. I hope."
+		},
+		{
+			"ask": "What shrinks when you miss\nin Ego Renegade Boy?",
+			"answers": [
+				"Your ego",
+				"Your arrows",
+				"Your friends"
+			]
+		},
+		{
+			"ask": "What turns into shadows\nin Bad Apple?",
+			"answers": [
+				"The notes",
+				"The apples",
+				"The health bar"
+			]
+		},
+		{
+			"ask": "Which one of these\nis not a real Teto?",
+			"answers": [
+				"All of them",
+				"The one with the bread",
+				"The one in the closet"
+			],
+			"joke": true,
+			"say": "Trick question. Or not!"
+		},
+		{
+			"ask": "What is the best food\nin the whole world?",
+			"answers": [
+				"French bread",
+				"Leeks",
+				"Cake"
+			],
+			"joke": true,
+			"say": "Your life depends on it."
+		}
+	],
+	"lines": {
+		"ask": [
+			"Ready? Of course not!",
+			"Think. But fast!",
+			"I know this one!",
+			"Everybody knows this."
+		],
+		"right": [
+			"CORRECT! You DO listen!",
+			"YES! Bread for you!",
+			"Right! Who told you?!",
+			"Correct! I am so proud!"
+		],
+		"wrong": [
+			"Nope! Not even close!",
+			"Guilty of not listening.",
+			"Wrong! Try with your ears!",
+			"No! And I had hopes!"
+		],
+		"won": [
+			"You earned the back room!"
+		],
+		"lost": [
+			"We do not speak of this."
+		]
+	}
+}

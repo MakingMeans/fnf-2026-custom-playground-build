@@ -159,6 +159,10 @@
 					"type": "gauge",
 					"value": 50,
 					"text": "Keep the heat at 50% or less"
+				},
+				{
+					"type": "with",
+					"key": "yellow"
 				}
 			]
 		},
@@ -455,7 +459,7 @@
 			"anim": "closed",
 			"animDone": "open",
 			"fps": 6,
-			"name": "Gaster's Shop",
+			"name": "Infemme's Bar",
 			"song": "",
 			"week": "",
 			"difficulty": "",

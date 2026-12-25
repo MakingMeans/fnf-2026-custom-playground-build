@@ -11,6 +11,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 - Los diez primeros están dentro de `#if debug`: en release se ignoran.
 - **Con `-mute`, `-shot`, `-check-worlds` o `-playtest` no se escribe nada en la partida** (14/12/2026): `TestSave.isolate()` trabaja sobre una copia en
   memoria, y `ClientPrefs.saveSettings` no reescribe `controls_v3.sol` (los controles). Lo que digan las tablas en "Partida" vale solo sin ninguno de ellos.
+- `-practice` hace lo mismo **con sonido** y jugando a mano (24/12/2026); en el mapa deja usar `-inventory`, `-presong` y `-press`, como `-shot`.
 - Todo arranque directo llama a `Main.initDirectLaunch()`: carga las opciones del usuario (`ClientPrefs.loadPrefs`),
   idioma, pantalla completa y aplica `-mute` (`ClientPrefs.loadPrefs`): sin sonido y sin pausarse aunque la ventana no esté delante.
 - Columna "Partida": si escribe en `funkin.sol` (la partida del usuario). "Normal" = lo que haría jugando a mano.
@@ -33,17 +34,19 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-mainmenu` | Menú principal directo (música del menú a volumen 0, `autoPause` off). | solo debug | No por sí mismo |
 | `-title` | La intro y la portada, como al abrir el juego. `-intro-at <s>`: empieza en ese segundo. `-intro-seen`: como si ya se hubiera visto (se puede saltar; solo con `-mute`). | solo debug | Apunta `introSeen` al acabar (no con `-mute`) |
 | `-achievements` | Los logros directamente. | solo debug | Solo si se borra uno (no con `-mute`) |
+| `-credits <1 a 4\|short\|menu>`, `-credits-at <s>` | Los créditos largos de ese final (4, el bueno), desde ese segundo; los cortos de Raymond; o el menú para elegirlos (`docs/specs/credits.md`). | solo debug lo del segundo | No |
 | `-options` | Las opciones directamente. | solo debug | Guarda las opciones, como al entrar a mano (no con `-mute`) |
 | `-title`/`-mainmenu`/`-achievements`/`-options`/`-freeplay`/`-danmaku`/`-gaster-shop`/`-overworld` (sin `-shot`) con `-press "accept@3,back@8"` | A esos segundos la acción llega a los controles (`Main.menuPresses`, `Controls.testPresses`; sin teclas simuladas). Vale de una pantalla a otra. | solo debug | — |
 | `-song golden-land -scene` (o `cataclysm`) | La escena de entrada que solo sale la primera vez desde el mapa (`objects/MapScene.hx`). | solo debug | No |
 | `-raymond <escena>` | Una escena de Raymond, con `-raymond-pc`, `-raymond-type`, `-raymond-phase`, `-raymond-world`, `-raymond-bot` y `-raymond-swap` (`docs/specs/raymond.md`, «Pruebas»). | solo debug | No (copia en memoria) |
 | `-codes -tk-route` | Recorre sin interfaz los dos códigos del TASK KILLER (`docs/specs/task-killer.md`); informe en `raymond_test/tk_report.txt`. Borra los archivos de `raymond_test/Documents/`. | solo debug, con `-mute` | No |
-| `-tk-seed <hex>`, `-tk-number <dddd>` | La semilla y el número del TASK KILLER. Con `-keys shutdown_note,glitched_item -codes -codes-try ARG_SYBER_<dddd>` (o `VERIFY_BUILD_…`) se prueban a mano; `-gaster-shop gaster_w5 -keys shutdown_note -xp 7000 -shop-buy 0` lo compra. | solo debug, con `-mute` | No |
+| `-tk-seed <hex>`, `-tk-number <dddd>` | La semilla y el número del TASK KILLER. Con `-keys shutdown_note,glitched_item -codes -codes-try ARG_SYBER_<dddd>` (o `VERIFY_BUILD_…`) se prueban a mano; `-gaster-shop gaster_w3 -keys shutdown_note -xp 7000 -shop-buy 1` lo compra. | solo debug, con `-mute` | No |
 | `-codes` | Pantalla de códigos de Gorefield (`CodesState`). | solo debug | Normal si se escribe un código a mano |
 | `-codes -codes-try <código>` | Escribe ese código solo. Sin `-mute`, en `dryRun`: no da EXP, llaves ni desbloquea canciones; con `-mute` lo hace todo sobre la copia. Con `-` abre la hoja. | solo debug | No |
 | `-freeplay` | Freeplay directo; escribe `freeplay_songs.txt` junto al exe (grupo, canción, id, abierta o no, dificultad, duración y mod). Con `-fp-group <grupo>`, `-fp-song <id>` o `-fp-search <texto>` (guion bajo = espacio), abre esa pantalla (`specs/freeplay.md`); con `-fp-lockdemo`, cierra parte de las canciones para ver «? ? ?»; con `-fp-listen`, pone a sonar la elegida (panel del MusicPlayer); con `-press "ui_right@6,accept@8"`, se mueve sin teclas simuladas. | solo debug | No |
 | `-gaster-shop <tienda>` | Tienda de Gaster con `remember = false` (no apunta la visita). | solo debug | No |
 | `-gaster-shop <t> -forget` | Además borra la marca "ya visitada" de esa tienda. | solo debug | **Sí** (borra `gasterShops.<t>`) |
+| `-gaster-shop <t>` con `-shop-main`, `-shop-menu`, `-shop-buy [fila]`, `-shop-sell`, `-shop-pray`, `-shop-talk`, `-shop-duel [fila]`, `-shop-leave` | La tienda, ya en esa parte. `-shop-need <n>`: star power que hay; `-xp <n>`: EXP; `-shop-visits <n>`: visitas hechas; `-shop-fell`: como si ya se hubiera caído del puente de W12; `-shop-won`: como si ya se hubiera ganado a su dueño; `-teto-songs <n>`: canciones de Vocaloid superadas. `-duel-test <s>` y `-duel-lose <s>`: aceptado el reto, la canción empieza en ese segundo, con el bot (cuenta como ganar) o sin tocar nada. | solo debug | No |
 
 | `-switch-room <color>` | La sala de ese interruptor (`yellow`, `green`, `red`, `blue`, `orange`, `purple`, `brown`, `black`). Con `-switch-press <s>`, se pulsa solo. | solo debug | Apunta la carta (no con `-mute`) |
 
@@ -56,6 +59,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-winshots 3,27` | En esos segundos escribe `song_winshot.txt`; `run_songtest.ps1` captura la ventana real (PrintWindow, con vídeos y shaders). | solo debug (`-test`) | `song_winshot.txt` |
 | `-nohud`, `-quitaftershots` | Sin el HUD (para las portadas del Freeplay); cerrar el juego en cuanto se recoge la última de `-winshots`, sin esperar al final. Con `-Extra "-nohud -quitaftershots"`. | solo debug (`-test`) | — |
 | `-wallshots 4,6.5` | Igual, pero en segundos de reloj desde el arranque (intros antes de la canción). | solo debug (`-test`) | idem |
+| `-deathvideo <nombre>`, `-deathseen` | El vídeo del game over de Vocaloid que sale (`teto_jockey`), y como si ya se hubieran visto los demás (salta su logro). | solo debug | — |
 | `-die <s>` | Vida a 0 en ese segundo de canción (negativo = durante la cuenta atrás). | solo debug (`-test`) | — |
 | `-deathshots 0.5,3` | Capturas de ventana en esos segundos desde que abre el game over. | solo debug (`-test`) | — |
 | `-deathconfirm <s>` | Pulsa "reintentar" a los `<s>` s del game over (si el game over lo permite; se rinde a los +15 s). | solo debug (`-test`) | — |
@@ -88,10 +92,22 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-reveal <nodo>` | Con `-overworld`: como si se acabara de superar ese nodo (solo en esa ejecución, `OverworldData.testCompleted`), para ver cómo se revelan sus caminos y se deshacen las rocas de W2 y W4 o los árboles de W7. Empieza a los 0,4 s y dura menos de 1 s: usar `-shotat 0.5`, `0.7`... | solo debug | No se guarda |
 | `-enter [n]` | Con `-overworld` y `-mute`: BF entra solo en su nodo cuando lleva 1,5 s parado, `n` veces (al volver de la canción, otra vez). Con `-snap`, para ver el recorrido completo con su EXP. | solo debug | No (con `-mute`) |
 | `-inventory [n]` | Con `-shot`: pulsa la acción del inventario a los 1,5 s, con el cursor en la casilla `n`. `help:<n>`: en la página HELP, fila `n`. | solo debug | — |
+| `-storm <s>` | En W14, un rayo de la tormenta parado en ese segundo suyo (0,03 y 0,2 son los dos destellos). | solo debug, con `-mute` | No |
+| `-cursed-wins <n>` | Con `-cursed`: esas maldiciones llevan ya n canciones ganadas (a la tercera se van). | solo debug, con `-mute` | No |
+| `-inventory curse:<n>`, `-cursed <id,id>`, `-no-slot` | La página CURSES del inventario, las maldiciones que se llevan y el hueco de carta sin comprar. | solo debug, con `-mute` | No |
+| `-curse <id,id>`, `-curseat <s>` | Maldiciones activas en la canción de la prueba, y a qué segundo caen el tajo y la vuelta de las flechas. | solo debug | No |
+| `-shop-pray [fila]` | La tienda de Gaster, directamente en PRAY y, con número, ese rezo. | solo debug, con `-mute` | No |
+| `-raymond-chats <n>`, `-cast <id>` | Con `-raymond castle -raymond-world world5` (sin el mundo, la charla se cierra sola): charlas ya hechas (la que toca es la siguiente) y la maldición que cae. | solo debug, con `-mute` | No |
 | `-levels` | Con `-overworld -shot`: abre la lista de niveles del mundo (`specs/level-list.md`). | solo debug | — |
+| `-map` | Con `-overworld -practice`: abre el mapa (`specs/world-map.md`). `-map-in <mundo> [nodo]`: dentro de ese mundo, con la ruta a ese nodo; con `-map-out`, en la carta. | solo debug | — |
+| `-event <id>` | Con `-overworld <mundo>`: BF echa a andar y salta ese evento (`w5` a `w11`, `lw`, `ray`; `specs/map-events.md`). | solo debug | — |
+| `-event-from <mundo>::<nodo>` | Con `-event`: BF empieza en ese nodo de otro mundo, para ver el evento llegando de verdad (`-event w1 -event-from world3x::x3-3 -press ow_up@4`). | solo debug | — |
+| `-events-seen <id,id>` | Como si esos eventos ya se hubieran visto, para ver lo que dejan. | solo debug | — |
 | `-nochars` | Con `-test` y `-winshots a,b`: tras la primera captura esconde al rival, a BF y a GF (el escenario limpio para las portadas) y apunta en `song_test.txt` dónde estaba el rival en pantalla (`DADBOX x y ancho alto`). Lo usa `freeplay_stage_shots.ps1 -NoChars`. | solo debug (`-test`) | — |
 | `-press "<acción>@<s>,..."` | Con `-overworld`: esas acciones (`ow_right`, `ow_accept`...) cuentan como recién pulsadas un fotograma entero, en el mapa, en lo que tenga abierto encima y en las pantallas a las que se pase. No son teclas simuladas. | solo debug | — |
 | `-node <id>` | Con `-overworld`: BF empieza en ese nodo (tiene que estar abierto). | solo debug | No |
+| `-soulnote <código>` | Con `-overworld` y `-shot` o `-practice`: a los 1,5 s, la nota de esa alma (`SoulNoteSubState`), como al ganarla |
+| `-raymond-seen <123>`, `-raymond-back` | Con `-raymond <escena>`: los finales malos ya vistos, y que se vuelve desde el nodo tras una de sus trampas (`docs/specs/raymond.md`) |
 | `-itemfull <objeto>` | Con `-overworld -shot` y la bolsa llena (`-items` con ocho): a los 1,5 s, el cuadro de un premio con la bolsa llena (`ItemGetSubState`, cuadrícula para elegir cuál tirar). El nodo es de mentira (`zz-itemfull`); con `-mute` no escribe. Se maneja con `-press`. | solo debug | No (con `-mute`) |
 | `-presong [remix\|back]` | Con `-overworld -shot`: abre el menú previo del nodo. | solo debug | — |
 | `-fresh`, `-stars a,b`, `-items a,b+`, `-gave a,b`, `-notes código,código`, `-record c=puntos:%:fallos`, `-bought a,b` | Preparan la partida en memoria: de cero; lo superado, tal cual se guarda (`world1::w1-2`, `world1::w1-2#star-remix`); objetos (con `+`, en uso); canciones que ya dieron su EXP; récords; lo comprado a Gaster. | solo debug, con `-mute` | No |
@@ -108,6 +124,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-fakeout` | Overhead Erect (Whitty): fuerza la muerte falsa del game over (en partida sale 1 de cada 4096 veces). | debug y release | — |
 | `-spacemiss` | Violent y Vivacious (VS VAMP), Execution Clap y Fantasy Girl 01 (`SpaceNotes`) y Power Hour (se queda dormido): el bot no toca las notas de espacio (se ven la sangre y la vida que baja) y lo pulsado con `-press "dodge@N"` cuenta. | debug y release |
 | `-nododge` | Let There Be Light: no se esquiva ningún rayo. Atrocity, Paranoia, Powerscaling y Rempalago (`SpaceAttacks`): tampoco los huesos, los caparazones ni los golpes. Prey, Broken Reality, Crossed Out y su Nightmare (23/12/2026): el bot no salta, no ataca ni esquiva (con `-card brown` se ve lo que hace la carta; en debug, cada golpe sale en el log). SteamUnlocked: con botplay, Isaac no se aparta en la batalla (para ver que los golpes quitan vida). Termination: el bot solo esquiva las sierras que matan (las demás le dan: barra más corta, aturdido). Last Course y Chaos (23/12/2026): ni la lengua ni el láser. | con `-song steamunlocked` o `-song termination` | — |
+| Almas, hojas de dibujo y 6 teclas (24/12/2026) | `-nododge`: el bot del alma se queda quieto y recibe los golpes. `-autodraw <0-100>`: hasta dónde calca las hojas. Al cerrarse, el log dice los golpes del bot (`ALMA`) y la nota (`DIBUJO`). | solo debug | — |
 | `-takekey` | Silly Billy y Sorry Missclick (23/12/2026): la llave escondida se coge sola cuando ya se ve (nada de ratón). | solo debug, con `-song` | — |
 | `-padclick` | Fatality, Silly Billy y Sorry Missclick (`PadCursor`, 23/12/2026): un stick inventado lleva el cursor del mando a lo que haya que coger o cerrar y hace clic encima (nada de mando ni ratón). | solo debug | — |
 | `-shop-need <n>` | Con `-gaster-shop`: lo de 1500 EXP o más pide ese star power (para ver lo cerrado; con `-fresh`, que no haya). | solo debug | — |
@@ -120,7 +137,21 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-select <nodo>` | Editor: deja ese nodo elegido (pestaña Nodo). | solo debug | No |
 | `-palette <atlas>` | Editor: carga esa paleta y entra en modo tiles. | solo debug | No |
 | `-shop-leave` | Con `-gaster-shop`: sale sola a los 3 s (capturar la salida). | solo debug | — |
+| `-shop-pose <nombre>` | Con `-gaster-shop gaster_w5`: Infemme, quieta en esa animación o esa cara (`docs/specs/shops.md`). Con `-shop-won`, las de después del duelo. | solo debug | — |
 | `-visited <mundo,mundo>` | Con `-overworld`: como si BF ya hubiera estado en esos mundos (solo en esa ejecución, `OverworldData.testVisited`), para que se abran las puertas que dependen del otro lado. | solo debug | No se guarda |
+| `-exploreto x,y` | Con `-overworld`: la vista de explorar, ya en ese punto del mapa principal (para los filtros de W1X, W2X y W3X). | solo debug | No |
+| `-tutorial <hoja> -tutorial-set <1 a 11>` | Con `-overworld`: esa hoja de ese aviso del mapa, sin pulsar nada. | solo debug | No |
+| `-black-notes`, `-soul-lost`, `-souls-heard all` | Las flechas negras aunque no se venga del mapa; el alma, como si se hubieran fallado de más; las almas que ya han contestado (`docs/specs/souls.md`). | solo debug | No |
+| `-tk-step 0\|1\|2` | Por dónde va el octavo candado: sin Gaster, tras echarlo Raymond o ya con la otra mitad (`docs/specs/task-killer.md`). Con `-overworld world0`, su tienda. | con `-mute` o `-practice` | No |
+| `-box` | Las pruebas abren de verdad `OfferingBox.exe`, sobre `raymond_test/` (`docs/specs/offering-box.md`). | con `-mute` o `-raymond` | No |
+| `-pranks`, `-steam off\|on\|<juego>`, `-notice` | Las travesuras, escritas en `raymond_test/` y sin tocar el PC; cómo está Steam, de mentira; el aviso del principio (`docs/specs/mischief.md`). | con `-mute` o `-practice` | No |
+| `-files`, `-file-chat "<quién>><casa>"\|raymond_deleted` | Los personajes como archivos, en `raymond_test/`; una de sus charlas (`docs/specs/character-files.md`). | con `-title` | No |
+| `-acts`, `-acts-check`, `-act <escena>`, `-left "<qué>"` | Las reacciones a lo que hace el jugador: activarlas en una prueba, comprobarlas todas solas (`acts_check.txt`, con `-acts -files`), una en el mapa, y dónde se cerró el juego la última vez (`docs/specs/player-acts.md`). | con `-mute` o `-practice` | No |
+| `-grip`, `-raymond-phase <n>` | La pantalla completa a la fuerza también en las pruebas; por dónde va la historia de Raymond, en cualquier pantalla. | con `-mute` o `-practice` | No |
+| `-bridge-fall`, `-raymond fall` | La caída del puente de W12, desde el mapa, y lo que viene después, en negro. | solo debug | No |
+| `-checkpoints` | Con `-song pool-parti`: los puntos de control del duelo, sin pasar por la tienda. | solo debug | No |
+| `-soundlog` | Con `-test`: cada medio segundo apunta en `sound_log.txt` lo que está sonando (para buscar un sonido que se queda pegado). | solo debug | — |
+| `-recsound <archivo>` | Apunta en cada fotograma lo que estaría sonando (archivo, por dónde va, volumen y velocidad), aunque vaya con `-mute`. Lo usa `tools/video/`. | solo debug | — |
 | `-check-worlds` | Escribe `check_worlds.txt` (la partida antes y después de pasarla a los números nuevos, sobre una copia; avisos de `checkWorld` y pendientes de todos los mundos) y se cierra. | solo debug | No (solo lee) |
 
 ## Solo depuración (pruebas viejas y trucos)
@@ -270,8 +301,11 @@ Raíz (los que abren el juego pasan por `play.bat`, que hace `start /D <carpeta 
 | `play.bat [args]` | Abre el exe ya compilado con esos argumentos. No compila. |
 | `play-song.bat <canción>` | `play.bat -song <canción>`. |
 | `run-world.bat [mundo]` | `play.bat -overworld [mundo]`. |
+| `raymond-escenas.bat [opción]` | Todas las escenas de Raymond y las maldiciones, desde un menú, con sonido y sin tocar la partida (usa `-raymond` y `-practice`). Solo debug. Ver `docs/specs/raymond.md`, «Pruebas». |
+| `eventos.bat [evento]` | Una partida aparte justo antes de cada evento de la historia, desde un menú; se juega y se guarda sin tocar la suya. `-evento <id>`, `-callado` para capturas y `-evento comprobar -callado` para revisarlos todos. Debug y release. Ver `docs/specs/event-saves.md`. |
 | `run-editor.bat [mundo]` | `play.bat -overworld-editor [mundo]`. |
 | `partida.bat [archivo]` | Edita la partida del overworld con `partida.txt` (o `partidas/<nombre>.txt`, o una ruta): `-setprogress`. Ver «Editar la partida». |
+| `dialogos.bat` | Abre en el navegador la página de los diálogos; su botón «Ver en el juego» abre esa escena en la debug sin tocar la partida. `--raiz <carpeta>` trabaja sobre una copia de `assets/`. Ver `tools.md`. |
 | `partida-guardar.bat [nombre]` / `partida-cargar.bat [nombre]` | Guarda una copia de la partida en `partidas/guardadas/` (fuera del repo) o pone una. Ver «Guardar y empezar de cero». |
 | `partida-nueva.bat` | El modo historia, de cero (`-newgame`), con copia antes. |
 | `sync-overworlds.bat` | Copia `export/*/windows/bin/assets/shared/overworlds/*.json` al repo. |
@@ -302,7 +336,7 @@ Ninguno pasa `-mute`.
   salvo que el usuario lo pida.
 - **La captura interna (`-shot`, `-shots`) cierra el juego pasados unos 5 s** en el mapa y en las canciones desde el 19/12/2026: falla `lime.ndll` al dibujar por software, no
   el juego. Capturar la ventana con PrintWindow (`-winshots`, `run_songtest.ps1 -WinShots`). En los menús sigue yendo bien (`-snap`).
-- Una instancia abierta ocupa el puerto de depuración 6972 y cuelga la siguiente (se queda en negro, con "Connected to vsc debugger"). Pasa con la
+- Una instancia abierta ocupa el puerto de depuración 6972 y cuelga la siguiente (se queda en negro, con "Connected to vsc debugger"; si va bien, el registro dice "Failed to connect"). Pasa también si él está jugando con la debug: mirar antes el puerto (`Get-NetTCPConnection -LocalPort 6972`). Pasa con la
   autoprueba del editor, que no cierra el juego, y con `-song` de una canción que no existe, que se queda en el menú.
 - En debug no hay `CRASH_HANDLER` (cierre mudo); en release los crashes dejan log en
   `export/release/windows/bin/crash/`. En los dos, Windows guarda un volcado en `%LOCALAPPDATA%\CrashDumps`:
@@ -314,3 +348,29 @@ Ninguno pasa `-mute`.
 - **Nunca abrir dos juegos de depuración a la vez**: el servidor de depuración de uno se conecta al del otro y se congelan los dos (23/12/2026).
 - Compilar: `export HAXELIB_PATH='<raiz>\.haxelib'` antes de `haxelib run lime build windows -debug|-release`
   (desde Bash); los `.bat` ya lo hacen.
+
+## Beta tester (`-beta`, solo debug, 25/12/2026)
+
+`source/backend/BetaTester.hx` se pasa el modo historia solo: canta con errores (más con notas rápidas, dobles, repetidas y 6 teclas), se despista con las mecánicas, usa cartas y objetos cuando pierde, compra,
+juega los danmakus y anota todo. Lleva **su propia partida** en un archivo; la del jugador no se toca. Siempre con `-mute`.
+
+| Argumento | Qué hace |
+|---|---|
+| `-overworld -beta <archivo>` | Su partida. Si no existe, empieza de cero (con la primera sesión de Raymond ya hecha). Al lado escribe `<archivo>.diario.txt` |
+| `-beta-skill <0 a 1>` | Lo bien que toca: 0.3, regular tirando a malo; **1, sin un solo fallo** |
+| `-beta-speed <n>` | Veces más rápido (hasta 4 va bien; el danmaku, a 2 como mucho) |
+| `-beta-minutes <n>` | Cierra al volver al mapa pasado ese rato. También cierra si aparece `<archivo>.para` |
+| `-beta-lab <lista>` | En vez de jugar, prueba combinaciones: `cancion\|inicio\|segundos\|cartas\|objetos\|maldiciones` por renglón (`-`, nada). Con `todo` en segundos, la canción entera y qué estrellas da. **Parones:** cada fotograma de más de 150 ms sale en su renglón con el segundo, lo que tardan las cuentas y el dibujo (lo que falte es la tarjeta gráfica) y lo que se leyó del disco; `SHADER@` es uno que se ha compilado con la canción en marcha. Para medirlos bien, `-beta-skill 1 -beta-speed 1` y nada más abierto |
+| `-beta-start "<mundos>;<interruptores>;<empezar_en>;<EXP>"` | Con una partida nueva: empieza más allá, con esos mundos hechos (los números de `partida.txt`), sus llaves y algo más de la mitad de sus misiones. Para repartir el juego entre varios a la vez. | solo debug | En su archivo |
+
+Códigos de salida: 0, fin de turno; 3, atascado; 4, no le queda nada; 5, da vueltas. Para tener varias debug abiertas a la vez hay que compilar con `-Dsin_depurador`: el depurador de hxcpp ocupa un puerto y la
+segunda se queda colgada.
+
+## Vídeos del juego (`tools/video/`, 25/12/2026)
+
+Graban la ventana con PrintWindow a 30 fotogramas por segundo, sin tocar teclado ni ratón y sin que el juego suene. El sonido se monta después con lo que
+apunta `-recsound`, y una franja debajo del juego lleva los rótulos. Los vídeos que lleva dentro el juego (mp4) salen sin sonido.
+
+- `python tools/video/hacer.py <guion.json> <carpeta de trabajo> <carpeta de salida> [vídeo ...] [--solo clip,clip] [--sin-grabar]`, con el ffmpeg en `FNF_FFMPEG`.
+- El guion: por cada vídeo, su título y sus clips (`id`, `args`, `desde`, `segundos` y `rotulos`). Los del 25/12, en `.claude/videos/guion.py` (local).
+- No grabar el evento `ray` en ventana con otra herramienta: mueve la ventana de verdad y se vería el escritorio. Aquí solo se graba el interior de la ventana.

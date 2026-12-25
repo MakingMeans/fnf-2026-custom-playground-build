@@ -82,7 +82,7 @@ class TetorisStage extends VocaloidVideoStage
 		add(flash);
 		for (name in ['w9/row', 'w9/clear', 'w9/topout']) Paths.sound(name);
 		refresh();
-		for (spr in all()) spr.visible = !ClientPrefs.data.hideHud;
+		for (spr in all()) spr.visible = !Curses.hudHidden();
 	}
 
 	function all():Array<FlxSprite>

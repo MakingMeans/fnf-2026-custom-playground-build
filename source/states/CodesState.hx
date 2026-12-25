@@ -29,6 +29,9 @@ typedef CodeEntry =
 	var repeat:Bool;
 	var warning:String;
 	var note:Bool;
+	var soul:String;
+	var text:String;
+	var says:String;
 }
 
 /**
@@ -80,6 +83,8 @@ typedef CodeEntry =
  *   warning  opcional: aviso antes de hacer lo suyo (OK sigue, ESC lo cancela).
  *   note     true = hay que encontrar antes su nota: la da un nivel del mapa con todas sus estrellas (`note` del nodo, con el
  *            codigo). Sin ella, el codigo no hace nada y sale NO_NOTE (19/12/2026, peticion del usuario).
+ *   soul     de quien es la nota (un id de backend/Souls) y `text`, lo que cuenta, en siete renglones de 41 letras (25/12/2026). `says`: lo que
+ *            contesta al jugar SOUL en su nodo, una frase por renglon.
  *
  * Partida: FlxG.save.data.gottenCodes (codigos conseguidos, en mayusculas), FlxG.save.data.codeNotes (los de las notas
  * encontradas) y FlxG.save.data.codeSongs (canciones desbloqueadas, con Paths.formatToSongPath). FreeplayState pregunta a
@@ -153,7 +158,10 @@ class CodesState extends MusicBeatState
 				play: Reflect.field(item, 'play') != false,
 				repeat: Reflect.field(item, 'repeat') == true,
 				warning: warning != null ? Std.string(warning) : null,
-				note: Reflect.field(item, 'note') == true
+				note: Reflect.field(item, 'note') == true,
+				soul: Reflect.field(item, 'soul'),
+				text: Reflect.field(item, 'text'),
+				says: Reflect.field(item, 'says')
 			};
 			if (entry.code.length < 1) continue;
 			#if debug
@@ -291,6 +299,7 @@ class CodesState extends MusicBeatState
 		#if DISCORD_ALLOWED
 		DiscordClient.changePresence('Typing Codes', null);
 		#end
+		if (Main.fpsVar != null) Main.fpsVar.visible = false; // taparia el titulo (vuelve en destroy)
 
 		for (entry in loadCodes()) codes.set(entry.code, entry);
 
@@ -1169,6 +1178,7 @@ class CodesState extends MusicBeatState
 
 	override function destroy()
 	{
+		if (Main.fpsVar != null) Main.fpsVar.visible = ClientPrefs.data.showFPS;
 		FlxG.stage.window.onKeyDown.remove(onWindowKeyDown);
 		FlxG.stage.window.onTextInput.remove(onWindowTextInput);
 		FlxG.stage.window.textInputEnabled = prevTextInput;

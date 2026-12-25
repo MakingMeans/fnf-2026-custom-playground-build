@@ -19,6 +19,12 @@ class InputFormatter {
 		return '---';
 	}
 
+	/** Un aviso escrito con SPACE, con la tecla que este puesta para esquivar (25/12/2026). */
+	public static function withDodge(text:String):String
+	{
+		return text.indexOf('SPACE') < 0 ? text : StringTools.replace(text, 'SPACE', objects.HoldToSkip.keyName());
+	}
+
 	public static function getKeyName(key:FlxKey):String {
 		switch (key) {
 			case BACKSPACE:

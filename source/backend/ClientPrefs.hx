@@ -31,6 +31,8 @@ import states.TitleState;
 	 */
 	public var cacheOnGPUDefaultOn:Bool = true;
 	public var framerate:Int = 60;
+	/** Solo para la casilla de Opciones: lo que manda es FlxG.fullscreen y backend/ScreenGrip. */
+	public var fullscreen:Bool = false;
 	public var camZooms:Bool = true;
 	public var hideHud:Bool = false;
 	public var noteOffset:Int = 0;
@@ -138,6 +140,7 @@ class ClientPrefs {
 		'ow_back'		=> [BACKSPACE, ESCAPE],
 		'ow_explore'	=> [C, TAB],
 		'ow_inventory'	=> [I, E],
+		'ow_map'		=> [M], // el mapa (25/12/2026). Sin NONE, como la de abajo
 		'ow_levels'		=> [L], // la lista de niveles del mundo (20/12/2026). Sin NONE: NONE cuenta como pulsada si no se pulsa nada
 
 		'volume_mute'	=> [ZERO],
@@ -187,7 +190,8 @@ class ClientPrefs {
 		'ow_back'		=> [B],
 		'ow_explore'	=> [Y, RIGHT_STICK_CLICK],
 		'ow_inventory'	=> [X, LEFT_STICK_CLICK],
-		'ow_levels'		=> [LEFT_TRIGGER]
+		'ow_levels'		=> [LEFT_TRIGGER],
+		'ow_map'		=> [RIGHT_TRIGGER]
 	];
 	public static var defaultKeys:Map<String, Array<FlxKey>> = null;
 	public static var defaultButtons:Map<String, Array<FlxGamepadInputID>> = null;
@@ -286,7 +290,7 @@ class ClientPrefs {
 
 		// -mute (pruebas automaticas mientras el usuario duerme): sin sonido, sin guardarlo en la partida. Tampoco se pausa por no
 		// tener la ventana delante: si no, la prueba se queda parada en la carga
-		if (Sys.args().contains('-mute'))
+		if (Sys.args().contains('-mute') || EventSave.quiet)
 		{
 			FlxG.sound.muted = true;
 			FlxG.autoPause = false;

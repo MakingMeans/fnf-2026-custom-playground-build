@@ -99,7 +99,7 @@ class Items
 		{id: OIL, name: 'Tarnished Oil', text: 'It stains everything. Singing heals\nyou 35% more.', sell: 390, unique: true},
 		{id: PARACETAMOL, name: 'Paracetamol', text: 'At 20% health or less, you heal\nup to 60%. Once.', sell: 516, unique: true},
 		{id: CUPCAKE, name: 'Tsundere Cupcake', text: "It's not like it likes you. Your\nBAD and SHIT hits count as GOOD.", sell: 218, unique: true},
-		{id: KNIFE, name: "Butcher's Knife", text: 'Every 10 misses, your health\nfills back up to 50%.', sell: 326, unique: true},
+		{id: KNIFE, name: "Butcher's Knife", text: 'Every 10 misses, your health\nrefills to 50%, up to 3 times.', sell: 326, unique: true},
 		{id: SANDWICH, name: 'Ham Sandwich', text: 'Below half of your health, it\nheals you 3% every second.', sell: 370, unique: true},
 		{id: BIBLE, name: 'Bible', text: 'The card you wear costs you\nnothing: only its good side.', sell: 348, unique: true},
 		{id: ROSARY, name: 'Rosary', text: "Your rival can't drain you below\n40% health. Misses still can.", sell: 308, unique: true},
@@ -149,6 +149,33 @@ class Items
 		{id: P_BALLOON, name: 'P-Balloon', text: 'On the map: fly to any open level.\nYou pick it from the level list.', sell: 50, onMap: true}
 	];
 
+	/**
+	 * Lo que hay que saber antes de ponerse uno (25/12/2026): que no va a servir con la carta que se lleva, o cuanto dolera cada fallo con
+	 * varios Skull. null: nada que avisar. No se prohibe.
+	 */
+	public static function warning(id:String):String
+	{
+		var worn:Array<String> = inUse();
+		var card:String = Cards.equipped()[0];
+		var free:Bool = worn.contains(BIBLE); // la carta no cobra nada
+		if (id == SKULL)
+		{
+			var skulls:Int = worn.filter(other -> other == SKULL).length + 1;
+			if (skulls < 2) return null;
+			var times:Int = Std.int(Math.pow(SKULL_DAMAGE, skulls)) * (card == 'red' && !free ? 3 : 1);
+			return 'Every miss will hurt $times times as much!';
+		}
+		return switch (id)
+		{
+			case ENERGY_DRINK | LASAGNA | POPCORN if (card == 'purple' && !free): 'Your Purple Card keeps your health below half.';
+			case PARACETAMOL if (card == 'purple' && !free): 'With your Purple Card it only heals to 50%.';
+			case TASK_MANAGER if (card == 'brown'): 'Your Brown Card already does this.';
+			case CIRNO_9 if (card == 'red'): 'Your Red Card already does this.';
+			case ROSARY if (card == 'blue'): 'Your Blue Card already does this.';
+			default: null;
+		}
+	}
+
 	/** Lo que puede salir de un ? Block: los genericos de Gaster de la lista del usuario (no la Star Shard). */
 	public static final BLOCK_POOL:Array<String> = [GREEN_TEA, HOT_TEA, PLASTER, IRON_PLATE, LUCKY_PENNY, GOLD_COIN, POCKET_WATCH, ERASER,
 		ENERGY_DRINK, SKIP_TICKET, TWO_FACED_COIN];
@@ -189,6 +216,8 @@ class Items
 	/** Butcher's Knife: cada cuantos fallos actua y hasta donde sube la vida (la mitad de la barra, que va de 0 a 2). */
 	public static inline final KNIFE_MISSES:Int = 10;
 	public static inline final KNIFE_HEALTH:Float = 1.0;
+	/** Lo mas que salva en una cancion (decision del usuario, 25/12/2026). */
+	public static inline final KNIFE_SAVES:Int = 3;
 
 	/** Los especiales de W4 en adelante. La vida va de 0 a 2: un 1 % son 0,02. */
 	public static inline final SANDWICH_HEAL:Float = 0.06;
@@ -404,7 +433,7 @@ class Items
 		{id: BOOKMARK, name: 'Spell Bookmark', text: "Fell to a castle's boss? It opens\nthe fight again on that very page."},
 		{id: NOTE_OF_CODE, name: 'Shutdown Note', text: 'A page torn out of hell. Thirty-two\ncharacters, and a scribble.'},
 		{id: GLITCHED, name: 'G#1tch3d 1t#m', text: 'It has no name and no price tag. The\nshopkeeper refused to look at it.'},
-		{id: TASK_KILLER, name: 'TASK KILLER', text: 'It ends what refuses to end. It only\nworks once, and only on one thing.'}
+		{id: TASK_KILLER, name: 'TASK KILLER', text: 'It ends what refuses to end. All\nfive of them. It only works once.'}
 	];
 
 	public static function keyInfo(id:String)
@@ -446,7 +475,7 @@ class Items
 	/** PlayState, al empezar (tambien al reintentar): los que estan en uso, solo si la cancion se ha abierto desde el mapa. */
 	public static function startSong(fromMap:Bool)
 	{
-		active = fromMap ? inUse() : [];
+		active = fromMap && !Curses.on('beggar') ? inUse() : []; // maldicion del mendigo: ni se usan ni se gastan
 		livesUsed = 0;
 		switchXP = lateSicks = bestCombo = 0;
 		endHealth = 0;
@@ -512,6 +541,7 @@ class Items
 	 */
 	public static function songWon()
 	{
+		if (Curses.on('beggar')) return;
 		var lives:Int = livesUsed;
 		var out:Array<BagItem> = [];
 		for (item in bag())

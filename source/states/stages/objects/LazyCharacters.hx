@@ -118,9 +118,18 @@ class LazyCharacters
 		return false;
 	}
 
+	/** Empezando a mitad: las imagenes de los cambios de esos segundos (ms), ya, antes de que suene la cancion. */
+	public function preload(from:Float, to:Float)
+	{
+		for (change in schedule) if (change.time >= from && change.time <= to) loader.ensure(imagesOf(change.name));
+	}
+
 	/** El evento: imagenes ya (con paron si no llegaron a tiempo), el "Change Character" de Psych y limpieza. */
 	public function change(target:String, name:String, strumTime:Float)
 	{
+		if (play.replaying) // empezando a mitad: si otro cambio lo quita antes de llegar, no hace falta ni cargarlo
+			for (later in schedule)
+				if (later.target == target && later.time > strumTime + 1 && later.time <= strumTime + play.replayAge) return;
 		loader.ensure(imagesOf(name));
 		play.triggerEvent('Change Character', target, name, strumTime);
 		release(strumTime);

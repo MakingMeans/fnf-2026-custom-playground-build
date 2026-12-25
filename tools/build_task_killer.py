@@ -23,7 +23,7 @@ def main():
                           (r'\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|cookie)\b', 'una llamada o un guardado')]:
         if re.search(pattern, html):
             wrong.append('hay ' + what)
-    for hole in ('{{SEED}}', '{{WORDS}}', '{{WARDEN}}'):
+    for hole in ('{{SEED}}', '{{WORDS}}', '{{WARDEN}}', '{{LAST}}'):
         if hole not in html:
             wrong.append('falta el hueco ' + hole)
     if wrong:

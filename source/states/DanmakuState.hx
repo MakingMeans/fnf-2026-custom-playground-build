@@ -286,6 +286,11 @@ class DanmakuState extends MusicBeatState
 	var dying:Float = 0; // > 0: ha recibido el golpe y aun puede salvarse con una bomba
 	var bombTime:Float = -1; // segundos que lleva la bomba; -1 = ninguna
 	var circle:DmSprite; // el circulo magico que gira detras de la jefa
+	var runeRing:FlxSprite; // el anillo de runas de mas atras
+	var bombLine:FlxSprite; // el nombre de la bomba de la jugable y su raya
+	var bombText:FlxText;
+	/** Lo que falta para que empiece el ataque de la carta recien declarada: mientras, ni balas, ni reloj, ni dano. */
+	var declaring:Float = 0;
 	var sfx:DmSound;
 	var sparkSound:FlxSound;
 	var deaths:Int = 0;
@@ -463,6 +468,8 @@ class DanmakuState extends MusicBeatState
 	static var storyEnd:Bool->Void = null;
 	public static var storyDoomed:Bool = false;
 	static var storyRetry:Bool = false;
+	/** En «Survive Raymond» ya paso la carta imposible: los reintentos empiezan donde vuelve el disparo. */
+	static var storyArmed:Bool = false;
 	/** La ultima acabo porque el jugador salio por el menu (y no por caer en la imposible). */
 	public static var storyQuit(default, null):Bool = false;
 
@@ -471,7 +478,7 @@ class DanmakuState extends MusicBeatState
 	{
 		storyEnd = onEnd;
 		storyDoomed = doomed;
-		storyRetry = storyQuit = false;
+		storyRetry = storyQuit = storyArmed = false;
 		MusicBeatState.switchState(new DanmakuState(level, true));
 	}
 
@@ -480,18 +487,28 @@ class DanmakuState extends MusicBeatState
 	inline function get_story():Bool
 		return levelId.startsWith('raymond');
 
-	/** «Survive Raymond»: no se dispara ni hay bombas; sus cartas se aguantan hasta que acaba el tiempo. */
+	/**
+	 * «Survive Raymond» (rehecha el 24/12/2026 con el usuario): una sola vida y sin bombas. Su primera carta es imposible de esquivar, sin musica y sin disparo
+	 * (`unarmed`): con el star power que hace falta sale a la vez un campo de fuerza que la aguanta entera; sin el (`doomed`), la primera bala es la ultima. Al
+	 * acabarse vuelven la musica y el disparo, y ya se le puede hacer dano. Un reintento empieza ahi.
+	 */
 	var survival:Bool = false;
+	var unarmed:Bool = false;
+	var shield:FlxSprite = null; // el campo de fuerza y su aro
+	var shieldRing:FlxSprite = null;
+	var shieldTime:Float = -1; // segundos desde que sale; -1 = no hay
+	var shieldOut:Float = -1; // segundos desde que se apaga
+	static inline final SHIELD_R:Float = 34; // en pixeles del campo
 	var doomed(get, never):Bool;
 	inline function get_doomed():Bool
 		return story && survival && storyDoomed;
 
-	/** Segundos desde que empezo a atacar (con los descansos): en la imposible, a partir de `doomAt` sube. */
+	/** Segundos desde que empezo a atacar (con los descansos). */
 	var storyClock:Float = 0;
 	var doomEngines:Array<DmEngine> = null;
 	var wallClock:Float = 0;
 	var wallTurn:Float = 0;
-	static inline final DOOM_WALL_AFTER:Float = 9; // segundos entre que sube y que llega el cerco
+	static inline final DOOM_WALL_AFTER:Float = 2.5; // segundos hasta que llega el primer cerco
 	static inline final DOOM_WALL_EVERY:Float = 1.7;
 	var glitch:DmGlitch = null;
 	var noticeText:FlxText = null;
@@ -513,7 +530,8 @@ class DanmakuState extends MusicBeatState
 		this.fromBoss = fromBoss;
 		this.levelId = levelId;
 		this.fromMap = fromMap || story; // las suyas, con «BACK TO MAP»
-		this.who = who != null ? who : DanmakuData.lastCharacter();
+		// contra Raymond, con la que mas usa (24/12/2026); se cambia en la pausa
+		this.who = who != null ? who : (story ? DanmakuData.mostUsed() : DanmakuData.lastCharacter());
 		this.outfit = outfit != null ? outfit : DanmakuData.lastOutfit(this.who);
 	}
 
@@ -528,7 +546,11 @@ class DanmakuState extends MusicBeatState
 		hiScore = story ? 0 : DanmakuData.hiScore(levelId);
 		if (data != null)
 		{
-			if (!story) DanmakuData.recordTry(levelId);
+			if (!story)
+			{
+				if (!noSave) DanmakuData.recordUse(who);
+				DanmakuData.recordTry(levelId);
+			}
 			cardTotal = DanmakuData.cardNames(levelId).length;
 		}
 		// arranque directo de prueba (-danmaku raymond1): sin quien la abrio, se apunta en la consola y se va a Extras
@@ -596,7 +618,8 @@ class DanmakuState extends MusicBeatState
 			bossAt = 0.5;
 		}
 		lives = START_LIVES; // sin vidas extra al reintentar (decision del usuario, 22/12/2026): siempre las de serie
-		if (survival) bombs = 0;
+		if (survival) bombs = lives = 0; // una sola vida, sin bombas
+		unarmed = survival && !storyArmed;
 		if (story && storyRetry) talkLines = [];
 		#if debug
 		if (debugLives >= 0) lives = debugLives;
@@ -761,7 +784,7 @@ class DanmakuState extends MusicBeatState
 		bossCut = new DmCutIn(true, FIELD_W, FIELD_H);
 		playerCut = new DmCutIn(false, FIELD_W, FIELD_H);
 		addToField(bossCut);
-		addToField(playerCut);
+		if (who != 'marisa') addToField(playerCut); // el de Marisa, por delante de su rayo
 		DmCutIn.preload(who, outfit);
 		// las franjas, por encima del retrato como en los suyos
 		spellAttack = new FlxBackdrop(Paths.image('danmaku/hud/spell_attack'));
@@ -801,6 +824,11 @@ class DanmakuState extends MusicBeatState
 		enemies = fieldGroup();
 
 		var id:String = DanmakuData.str(data, 'boss', levelId);
+		runeRing = new FlxSprite().loadGraphic(Paths.image('danmaku/hud/rune_ring'));
+		runeRing.antialiasing = true;
+		runeRing.moves = false;
+		runeRing.visible = false;
+		addToField(runeRing);
 		circle = new DmSprite(atlas);
 		if (!DanmakuData.originalArt) circle.frameTo('magic_circle'); // solo en los de Touhou
 		circle.visible = false;
@@ -846,6 +874,18 @@ class DanmakuState extends MusicBeatState
 
 		rings = fieldGroup();
 		for (orb in player.options) addToField(orb);
+		if (survival)
+		{
+			for (name in ['shield', 'shield_ring'])
+			{
+				var s:FlxSprite = new FlxSprite().loadGraphic(Paths.image('danmaku/hud/$name'));
+				s.antialiasing = true;
+				s.moves = false;
+				s.visible = false;
+				addToField(s);
+				if (shield == null) shield = s else shieldRing = s;
+			}
+		}
 		addToField(player.body);
 		addToField(player.ring);
 		bullets = fieldGroup();
@@ -864,6 +904,7 @@ class DanmakuState extends MusicBeatState
 		beam.updateHitbox();
 		beam.visible = false;
 		addToField(beam);
+		if (who == 'marisa') addToField(playerCut);
 		hakkero = new DmSprite(atlas);
 		hakkero.wearSkin('marisa_hakkero');
 		hakkero.visible = false;
@@ -1120,7 +1161,7 @@ class DanmakuState extends MusicBeatState
 	function showBossBar(on:Bool)
 	{
 		barBack.visible = timerBig.visible = timerSmall.visible = bossName.visible = on;
-		if (survival) barBack.visible = false;
+		if (unarmed) barBack.visible = false;
 		if (!on)
 		{
 			for (b in barSegs) b.visible = false;
@@ -1138,7 +1179,7 @@ class DanmakuState extends MusicBeatState
 	/**
 	 * Dibuja la barra de la fase `index` con la fraccion `frac` de su vida: dentro de una barra el ultimo ataque va a la izquierda (rojo si es
 	 * carta) y el primero a la derecha (blanco si es normal), y se gasta de derecha a izquierda; los ataques de otras barras no cuentan.
-	 * Estrellas: una por cada barra que queda, la actual incluida.
+	 * Estrellas: una por cada barra que queda, sin contar la actual.
 	 */
 	function updateBossBar(index:Int, frac:Float)
 	{
@@ -1176,8 +1217,8 @@ class DanmakuState extends MusicBeatState
 		for (i in k...barSegs.length) barSegs[i].visible = false;
 		for (i in members.length - 1...barNotches.length) barNotches[i].visible = false;
 		var last:Int = barOf(attacks.length - 1);
-		for (i in 0...bossStars.length) bossStars[i].visible = i < last - current + 1;
-		if (survival) for (s in barSegs.concat(barNotches)) s.visible = false;
+		for (i in 0...bossStars.length) bossStars[i].visible = i < last - current; // las barras que quedan despues de esta: en la ultima, ninguna (24/12/2026)
+		if (unarmed) for (s in barSegs.concat(barNotches)) s.visible = false;
 	}
 
 	// ---- la carta y los mensajes, con las medidas de Touhou 11 (23/12/2026). Van en `camTalk`: se recortan al campo
@@ -1189,7 +1230,11 @@ class DanmakuState extends MusicBeatState
 	static inline final SPELL_RISE:Float = 1; // y sube
 	static inline final SPELL_LEAVE:Float = 0.5; // al acabar, se va por la derecha
 	static inline final SPELL_NEAR:Float = 62; // con la jugable por encima de esta altura (del campo), a media luz
-	static inline final ATTACK_TIME:Float = 2.4; // lo que duran las franjas
+	static inline final BOMB_NAME_TIME:Float = 2.6;
+	var bombNameTime:Float = -1; // segundos desde que se uso la bomba; -1 = no se ve su nombre
+	static inline final ATTACK_TIME:Float = 2.4; // lo que duran las franjas, y lo que tarda en empezar el ataque de una carta
+	static inline final CIRCLE_SIZE:Float = 106.5; // el circulo magico: crece hasta el doble en 1 s y late entre 1,6 y 2 veces esto
+	static inline final RING_SIZE:Float = 280; // el anillo de runas, detras
 
 	function buildSpellHud()
 	{
@@ -1201,6 +1246,11 @@ class DanmakuState extends MusicBeatState
 		bonusText = hudText(0, 0, 0, '', 18, FlxColor.WHITE, null, FONT_THIN);
 		historyText = hudText(0, 0, 0, '', 18, FlxColor.WHITE, null, FONT_THIN);
 		for (t in [spellText, bonusText, historyText]) t.cameras = [camTalk];
+		bombLine = hudImage('bomb_line', 0, 0, 1, camTalk);
+		bombLine.flipX = true;
+		bombText = hudText(0, 0, 0, who == 'marisa' ? 'Love Sign "Master Spark"' : 'Spirit Sign "Fantasy Seal"', 26, FlxColor.WHITE);
+		bombText.cameras = [camTalk];
+		bombLine.visible = bombText.visible = false;
 		hideSpellHud();
 		for (i in 0...2)
 		{
@@ -1278,6 +1328,31 @@ class DanmakuState extends MusicBeatState
 		put(captured ? bonusText : failedLabel, 2, captured ? -2 : 0);
 		put(bonusLabel, 0, 0);
 		(captured ? failedLabel : bonusText).visible = false;
+	}
+
+	/** El nombre de la bomba, como el de una carta pero abajo a la izquierda y sin subir. */
+	function updateBombHud(dt:Float)
+	{
+		if (bombNameTime < 0) return;
+		bombNameTime += dt;
+		if (bombNameTime >= BOMB_NAME_TIME)
+		{
+			bombNameTime = -1;
+			bombLine.visible = bombText.visible = false;
+			return;
+		}
+		function grow(o:FlxSprite, x:Float, y:Float, size:Float, time:Float)
+		{
+			var k:Float = 4 - 3 * FlxEase.quadOut(Math.min(1, bombNameTime / time));
+			o.origin.set(0, 0);
+			o.scale.set(size * k, size * k);
+			o.setPosition(x, y);
+			o.alpha = Math.min(1, Math.min(bombNameTime / SPELL_GROW, (BOMB_NAME_TIME - bombNameTime) / 0.3));
+			o.visible = true;
+		}
+		bombLine.offset.set();
+		grow(bombLine, -6, SPELL_LOW, SPELL_LINE_SIZE, SPELL_GROW * 2);
+		grow(bombText, 8, SPELL_LOW + 29, 1, SPELL_GROW);
 	}
 
 	/** Un mensaje de Touhou 11: `name` es su dibujo (`danmaku/hud/msg_*`); con `value` o `note`, el del bono de la carta; sin ellos, uno de paso. */
@@ -1692,22 +1767,84 @@ class DanmakuState extends MusicBeatState
 	function updateStory(dt:Float, steps:Int)
 	{
 		storyClock += dt;
-		if (!doomed) return;
-		var at:Float = DanmakuData.num(data, 'doomAt', 28);
-		if (storyClock < at) return;
+		if (!unarmed || phase != 'attack' || declaring > 0) return;
 		if (doomEngines == null)
 		{
 			doomEngines = enginesFor(DanmakuData.list(data, 'doom'));
-			notice(DanmakuData.str(data, 'doomWarning', ''), 0xFFFF6080);
-			FlxG.sound.play(Paths.sound('raymond/laugh_short'), 0.9);
 			camField.shake(0.008, 0.6);
+			if (!doomed) raiseShield(); // en el mismo instante en que empieza
 		}
 		for (i in 0...steps) runEngines(doomEngines, boss.cx, boss.cy, patternClock + (steps - 1 - i) * DmEngine.STEP);
-		if (storyClock < at + DOOM_WALL_AFTER) return;
+		if (attackTime < DOOM_WALL_AFTER) return;
 		wallClock -= dt;
 		if (wallClock > 0) return;
 		wallClock = DOOM_WALL_EVERY;
 		wall();
+	}
+
+	/** El campo de fuerza amarillo del star power. */
+	function raiseShield()
+	{
+		shieldTime = 0;
+		shield.visible = shieldRing.visible = true;
+		sfx.play('bomblife', player.x);
+		if (ClientPrefs.data.flashing) camField.flash(0x60FFE070, 0.4);
+		burst(player.x, player.y, 0xFFFFE070, 24);
+	}
+
+	/** Sale creciendo, late y gira mientras dura, y al acabarse la carta se abre y se va. Las balas que lo tocan se deshacen. */
+	function updateShield(dt:Float)
+	{
+		if (shieldTime < 0) return;
+		shieldTime += dt;
+		if (shieldOut >= 0 && (shieldOut += dt) >= 0.6)
+		{
+			shieldTime = shieldOut = -1;
+			shield.visible = shieldRing.visible = false;
+			return;
+		}
+		invuln = Math.max(invuln, 0.2);
+		player.body.visible = true; // sin el parpadeo de la invulnerabilidad: lo que la protege se ve
+		var gone:Float = shieldOut < 0 ? 0 : shieldOut / 0.6;
+		var size:Float = SHIELD_R * 2 * (FlxEase.backOut(Math.min(1, shieldTime / 0.35)) + 0.04 * Math.sin(shieldTime * 5)) * (1 + gone * 0.9);
+		for (s in [shield, shieldRing])
+		{
+			var k:Float = s == shield ? 1 : 1.4 - 0.4 * FlxEase.quadOut(Math.min(1, shieldTime % 1.6));
+			s.setGraphicSize(Std.int(Math.max(2, size * k)));
+			s.updateHitbox();
+			s.setPosition(player.x - s.width / 2, player.y - s.height / 2);
+			s.alpha = (1 - gone) * (s == shield ? 0.85 : 0.6 * (1 - Math.min(1, shieldTime % 1.6)));
+		}
+		shield.angle += 40 * dt;
+		if (shieldOut >= 0) return;
+		var sparks:Int = 0;
+		for (b in bullets.members)
+		{
+			if (b == null || !b.exists) continue;
+			var reach:Float = SHIELD_R + b.radius;
+			if (dist2(b.cx, b.cy, player.x, player.y) > reach * reach) continue;
+			if (sparks++ < 6) spark(b.cx, b.cy, 0xFFFFE070);
+			b.kill();
+		}
+		if (sparks > 0 && (shieldSound -= dt) <= 0)
+		{
+			shieldSound = 0.07;
+			sfx.play('graze', player.x);
+		}
+	}
+
+	var shieldSound:Float = 0;
+
+	/** Se acabo la carta imposible: vuelven la musica y el disparo. */
+	function rearm()
+	{
+		unarmed = false;
+		doomEngines = null;
+		if (shieldTime >= 0) shieldOut = 0;
+		notice(DanmakuData.str(data, 'rearmed', ''), 0xFFFFE070);
+		storyArmed = true;
+		sfx.play('power');
+		startBossMusic();
 	}
 
 	static var wallPattern:DmPattern = null;
@@ -1830,7 +1967,7 @@ class DanmakuState extends MusicBeatState
 		if (FlxG.sound.music != null) FlxG.sound.music.stop();
 		var call:Bool->Void = storyEnd;
 		storyEnd = null;
-		storyDoomed = storyRetry = false;
+		storyDoomed = storyRetry = storyArmed = false;
 		if (call != null) call(won);
 	}
 
@@ -1896,11 +2033,12 @@ class DanmakuState extends MusicBeatState
 			dy = botY;
 			player.focused = botFocus;
 			shooting = true;
+			if (backend.BetaTester.distracted(dt)) dx = dy = 0;
 		}
 		#end
 
 		var bombing:Bool = bombTime >= 0;
-		if (survival || phase == 'clear' || phase == 'dying') shooting = false;
+		if (unarmed || phase == 'clear' || phase == 'dying') shooting = false;
 		var speed:Float = player.speed() * (bombing && who == 'marisa' ? SPARK_SLOW : 1) * (frozenTime > 0 ? FREEZE_SLOW : 1);
 		if (dx != 0 && dy != 0) speed *= 0.7071;
 		player.x = FlxMath.bound(player.x + (dx * speed + windNow()) * dt, 8, FIELD_W - 8);
@@ -1983,6 +2121,7 @@ class DanmakuState extends MusicBeatState
 		captured = false;
 		clearBullets(false);
 		playerCut.play(who, outfit);
+		bombNameTime = 0;
 		camField.shake(0.006, 0.6);
 		if (who == 'marisa')
 		{
@@ -2124,8 +2263,6 @@ class DanmakuState extends MusicBeatState
 		captured = false;
 		burst(player.x, player.y, player.style.color, 14);
 		camField.shake(0.01, 0.3);
-		// con el cerco encima, un golpe es el ultimo: ni vidas ni nada
-		if (doomed && storyClock >= DanmakuData.num(data, 'doomAt', 28)) lives = 0;
 		// las vidas son las que quedan de reserva: con 0 se sigue jugando y el siguiente golpe es el game over
 		if (lives <= 0)
 		{
@@ -2269,6 +2406,10 @@ class DanmakuState extends MusicBeatState
 			case 'talk':
 				updateTalk(dt);
 
+			case 'attack' if (declaring > 0): // la carta recien declarada: el ataque, el reloj y el dano esperan a que pase su retrato
+				declaring -= dt;
+				moveBoss(dt);
+
 			case 'attack':
 				attackTime += dt;
 				moveBoss(dt);
@@ -2288,8 +2429,8 @@ class DanmakuState extends MusicBeatState
 					lastTick = remain;
 					sfx.play(remain <= 3 ? 'timeout2' : 'timeout');
 				}
-				// en «Survive Raymond» aguantar la carta es ganarla
-				if (attackTime >= attackLimit) endAttack(survival);
+				// aguantar la carta imposible de Raymond es ganarla
+				if (attackTime >= attackLimit) endAttack(unarmed);
 
 			case 'break':
 				moveBoss(dt);
@@ -2343,6 +2484,21 @@ class DanmakuState extends MusicBeatState
 		circle.cy = boss.cy;
 		circle.alpha = 0.5;
 		circle.angle = (circle.angle + CIRCLE_SPIN * dt) % 360;
+		var ringOn:Bool = circle.visible && spellTime >= 0 && spellOut < 0;
+		if (ringOn)
+		{
+			var beat:Float = spellTime < 1 ? spellTime * 2 : 1.8 + 0.2 * Math.cos((spellTime - 1) * Math.PI * 2);
+			circle.setGraphicSize(Std.int(Math.max(2, CIRCLE_SIZE * beat)));
+			circle.alpha = 0.5 * Math.min(1, spellTime * 2);
+			var size:Float = RING_SIZE * FlxEase.quadOut(Math.min(1, spellTime)) - Math.min(60, Math.max(0, spellTime - 1) * 8);
+			runeRing.setGraphicSize(Std.int(Math.max(2, size)));
+			runeRing.updateHitbox();
+			runeRing.setPosition(boss.cx - runeRing.width / 2, boss.cy - runeRing.height / 2);
+			runeRing.angle -= CIRCLE_SPIN * 0.4 * dt;
+			runeRing.alpha = 0.55 * Math.min(1, spellTime * 2);
+		}
+		else circle.size(1);
+		runeRing.visible = ringOn;
 		circle.place();
 		updatePartners(dt);
 
@@ -2601,7 +2757,7 @@ class DanmakuState extends MusicBeatState
 	/** Al llegar la jefa (no la intermedia), su tema: el del nivel baja en 1 s mientras el suyo sube (punto 28 / P11 del plan de correcciones). */
 	function startBossMusic()
 	{
-		if (bossMusicOn) return;
+		if (bossMusicOn || unarmed) return;
 		bossMusicOn = true;
 		var key:String = DanmakuData.str(data, 'musicBoss', '');
 		if (key == '') return;
@@ -2623,7 +2779,7 @@ class DanmakuState extends MusicBeatState
 
 	function startFight()
 	{
-		startAttack(#if debug startAttackIndex > -1 ? Std.int(Math.min(startAttackIndex, attacks.length - 1)) : #end 0);
+		startAttack(#if debug startAttackIndex > -1 ? Std.int(Math.min(startAttackIndex, attacks.length - 1)) : #end (survival && !unarmed ? 1 : 0));
 	}
 
 	function moveBossTo(x:Float, y:Float, time:Float)
@@ -2671,9 +2827,10 @@ class DanmakuState extends MusicBeatState
 		#end
 		phase = 'attack';
 		attackTime = 0;
-		if (survival && index == 0 && storyClock == 0) notice(DanmakuData.str(data, 'notice', ''), FlxColor.WHITE);
+		declaring = 0;
+		if (unarmed && index == 0 && storyClock == 0) notice(DanmakuData.str(data, 'notice', ''), FlxColor.WHITE);
 		boss.hp = boss.maxHp = DanmakuData.num(attack, 'hp', 600);
-		boss.open = !survival; // a ella no se le puede hacer dano: ni se le dispara
+		boss.open = !unarmed; // mientras no se dispara, a ella no se le puede hacer dano
 		attackLimit = DanmakuData.num(attack, 'time', 30);
 		bossMoveTimer = 0;
 		lastTick = -1;
@@ -2731,6 +2888,7 @@ class DanmakuState extends MusicBeatState
 		{
 			sfx.play('spell');
 			declareSpell(name);
+			declaring = ATTACK_TIME;
 			bossCut.play(bossLook != '' ? bossLook : DanmakuData.str(mid ? midboss : data, 'boss', levelId));
 			spellBonus = baseBonus();
 			if (!story) DanmakuData.recordCardTry(levelId, name);
@@ -2783,15 +2941,16 @@ class DanmakuState extends MusicBeatState
 			moveBossTo(boss.cx, -50, 1.3);
 			return;
 		}
-		// la imposible no se acaba: si aguantara hasta la ultima carta, vuelve a empezarla
-		if (doomed && attackIndex >= attacks.length - 1)
+		// sin campo de fuerza la imposible no se acaba: vuelve a empezar
+		if (doomed && unarmed)
 		{
 			attackIndex--;
 			phase = 'break';
 			phaseTimer = 0.4;
 			return;
 		}
-		if (story && survival && attackIndex >= attacks.length - 1)
+		if (unarmed) rearm();
+		if (story && survival && !killed && attackIndex >= attacks.length - 1)
 		{
 			showBossBar(false);
 			startWinTalk();
@@ -2815,7 +2974,7 @@ class DanmakuState extends MusicBeatState
 	{
 		if (phase != 'attack') return;
 		// la barra no baja durante el primer segundo de cada ataque (en el genero el jefe es invulnerable al declarar)
-		if (attackTime < 1) return;
+		if (declaring > 0 || (!isSpell && attackTime < 1)) return;
 		boss.damage(amount);
 		if (boss.hp > 0) return;
 		boss.hp = 0;
@@ -3507,11 +3666,19 @@ class DanmakuState extends MusicBeatState
 
 	function updateSpellBg(dt:Float)
 	{
-		spellAttack.visible = spellTime >= 0 && spellTime < ATTACK_TIME && spellOut < 0;
-		if (spellAttack.visible)
+		// las franjas van con sus letras: hacia abajo a la izquierda las de la jefa (unos 135 px de pantalla por segundo) y al reves las de la bomba
+		var bossOn:Bool = spellTime >= 0 && spellTime < ATTACK_TIME && spellOut < 0;
+		var bombOn:Bool = bombNameTime >= 0 && bombNameTime < ATTACK_TIME;
+		spellAttack.visible = bossOn || bombOn;
+		if (bombOn && (!bossOn || bombNameTime < spellTime))
 		{
-			spellAttack.alpha = 0.6 * fadeIn(spellTime, 0.3, ATTACK_TIME, 0.4);
-			spellAttack.setPosition(spellTime * 44, -spellTime * 22); // a lo largo de sus letras
+			spellAttack.alpha = 0.55 * fadeIn(bombNameTime, 0.3, ATTACK_TIME, 0.35);
+			spellAttack.setPosition(bombNameTime * 56, -bombNameTime * 30);
+		}
+		else if (bossOn)
+		{
+			spellAttack.alpha = 0.62 * fadeIn(spellTime, 0.3, ATTACK_TIME, 0.35);
+			spellAttack.setPosition(-spellTime * 56, spellTime * 30);
 		}
 		if (spellBgFade != 0)
 		{
@@ -3582,6 +3749,8 @@ class DanmakuState extends MusicBeatState
 	function updateExtras(dt:Float)
 	{
 		updateSpellHud(dt);
+		updateBombHud(dt);
+		updateShield(dt);
 		for (m in messages) updateMessage(m, dt);
 
 		// con Flashing Lights, un destello del tramo de la carta al llegar a ella
@@ -3768,7 +3937,7 @@ class DanmakuState extends MusicBeatState
 			case 'pause':
 				// la fila de cambiar de heroina tambien aqui (22/12/2026), como la del game over
 				menuOptions = ['RESUME', 'RESTART', 'CHANGE CHARACTER', backLabel()];
-				menuEnabled = [true, true, !story, true];
+				menuEnabled = [true, true, true, true];
 				if (FlxG.sound.music != null) FlxG.sound.music.pause();
 				FlxG.sound.play(Paths.sound('danmaku/menu_pause'), 1);
 				buildPause();
@@ -3777,7 +3946,7 @@ class DanmakuState extends MusicBeatState
 				// las cinco de Touhou 11 y en su orden, las que no existen apagadas (CONTINUE: perder repite el nivel, salvo con el Spell Bookmark, que vuelve a la jefa si se habia llegado; SAVE REPLAY: no hay
 				// repeticiones); CHANGE CHARACTER es nuestra. Empieza elegida «Redo from the Beginning» (RESTART)
 				menuOptions = ['CONTINUE', backLabel(), 'SAVE REPLAY', 'RESTART', 'CHANGE CHARACTER'];
-				menuEnabled = story ? [false, true, false, true, false] : [canRechallenge(), true, false, true, true];
+				menuEnabled = story ? [false, true, false, true, true] : [canRechallenge(), true, false, true, true];
 				menuSel = menuEnabled[0] ? 0 : 3;
 				// la musica del game over (la de Touhou 11) sustituye a la del nivel
 				FlxG.sound.playMusic(Paths.music('danmaku/game_over'), 1);
@@ -3848,7 +4017,7 @@ class DanmakuState extends MusicBeatState
 		return bossPower >= 0 && Items.hasKey(Items.BOOKMARK);
 
 	inline function backLabel():String
-		return fromMap ? 'BACK TO MAP' : 'BACK TO EXTRAS';
+		return fromMap ? 'BACK TO MAP' : 'BACK TO DANMAKUS';
 
 	/** Un texto del menu; `spacing` = letter-spacing en px de la ventana. */
 	function menuText(text:String, size:Int, color:FlxColor, alpha:Float = 1, spacing:Float = 0, outline:Bool = false, ?font:String, border:Int = 2):FlxText
@@ -4253,8 +4422,9 @@ class DanmakuState extends MusicBeatState
 					pauseTweens(false);
 					leaving = true;
 					if (FlxG.sound.music != null) FlxG.sound.music.stop();
-					MusicBeatState.switchState(new DanmakuSelectState(levelId, fromMap));
-				default: // BACK TO MAP / BACK TO EXTRAS
+					if (story) storyRetry = true;
+					MusicBeatState.switchState(new DanmakuSelectState(levelId, fromMap, story ? '$who:$outfit' : null));
+				default: // BACK TO MAP / BACK TO DANMAKUS
 					pauseTweens(false);
 					finish();
 			}
@@ -4265,7 +4435,7 @@ class DanmakuState extends MusicBeatState
 	override function onFocusLost()
 	{
 		super.onFocusLost();
-		if (!noSave && data != null && menuMode == null && !leaving && phase != 'clear' && phase != 'over') openMenu('pause');
+		if (!noSave && !backend.BetaTester.on && data != null && menuMode == null && !leaving && phase != 'clear' && phase != 'over') openMenu('pause');
 	}
 
 	/** Seguir jugando: tras la pausa (y tras volver de otra ventana, que abre la pausa) hay una **cuenta atras de 1 s**, con todo parado (ver `startCountdown`). */
@@ -4388,8 +4558,8 @@ class DanmakuState extends MusicBeatState
 		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(CLEAR_SHOW + CLEAR_LEAVE + CLEAR_BLACKOUT, 0);
 		if (noSave) return;
 		#if ACHIEVEMENTS_ALLOWED
-		// el danmaku del castillo de un mundo (castle<N>): sin que te den y sin bombas (20/12/2026)
-		if (!bot && !godMode && levelId.startsWith('castle'))
+		// el danmaku del castillo de un mundo (castle<N>): sin que te den y sin bombas (20/12/2026), y entero: siguiendo desde la jefa no vale
+		if (fromBoss < 0 && (!bot || backend.BetaTester.on) && !godMode && levelId.startsWith('castle'))
 		{
 			var world:String = 'world' + levelId.substr('castle'.length);
 			if (deaths == 0 && Achievements.exists('${world}_nohit')) Achievements.unlock('${world}_nohit');

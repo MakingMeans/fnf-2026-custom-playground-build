@@ -429,7 +429,7 @@ def main():
     week_songs = []
     for folder, title in SONG_LIST:
         path = port_song(folder, title)
-        week_songs.append([title, MIKU_CHAR if folder in MIKU_SONGS else 'yararara-teto' if folder in TETO_SONGS else 'vocaloid', COLOR])
+        week_songs.append([title, MIKU_CHAR if folder in MIKU_SONGS else 'akage-teto' if folder in TETO_SONGS else 'vocaloid', COLOR])
         print(f'{folder} -> {path}')
     cn.write_json(os.path.join(SHARED, 'weeks', 'fp_vocaloid.json'), {
         'songs': week_songs,

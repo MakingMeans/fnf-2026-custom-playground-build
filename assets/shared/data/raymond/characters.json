@@ -1,0 +1,177 @@
+{
+	"files": {
+		"raymond": ["RAYMOND", "version : the only one", "status  : watching", "", "I know you opened this. The date on the file changed.", "You can look. You cannot touch."],
+		"gaster": ["ALABASTER", "(SHE NAMED THE FILE. IT IS GASTER.)", "", "WE ARE FILES, KID. FILES CAN BE MOVED.", "PUT ONE OF US IN SOMEBODY ELSE'S FOLDER, CLOSE THE GAME AND OPEN IT AGAIN.", "TWO TO A FOLDER. NO MORE. WE GET LOUD.", "", "THIS ONE IS ALSO ME. PLEASE DO NOT DELETE IT."],
+		"femme": ["INFEMME", "open late, closed never", "", "If you can read this, sugar, you are behind the bar.", "Staff only."],
+		"tetoling": ["TETOLING!!!", "size: 100 outfits, 1 me", "", "This is what I look like without a costume.", "It is mostly letters. Do not tell anyone."],
+		"phanes": ["SPONGEPHANES", "** LIVE EVERY NIGHT **", "", "You are reading the script! That is cheating!", "Page one: he walks in. They clap. Page two: they clap more."]
+	},
+	"back": {
+		"gaster": ["", "YOU DELETED ME. I CAME BACK. WE ALL DO.", "IT STILL STINGS. DO NOT MAKE A HABIT OF IT."],
+		"femme": ["", "That was me you threw away, sugar. I noticed."],
+		"tetoling": ["", "YOU PUT ME IN THE TRASH! In THIS dress!"],
+		"phanes": ["", "Cut! CUT! Who deletes the star in the middle of the act?!"]
+	},
+	"shop": {
+		"gaster": [
+			["surprised", "YOU ERASED MY FILE.\nI FELT IT."],
+			["talk", "I AM BACK. IT IS FINE.\nDO NOT DO IT AGAIN."]
+		],
+		"femme": [
+			["serious", "Somebody dropped me\nin the bin today."],
+			["sly", "I am not upset, sugar.\nNot at all."]
+		],
+		"tetoling": [
+			[null, "You deleted me!\nI was wearing my BEST one!"],
+			[null, "It is fine! I am fine!\nLook how fine I am!"]
+		],
+		"phanes": [
+			["worried", "I was gone! For a second!\nNobody even booed!"],
+			["default_talk", "No hard feelings!\nNone at all! Ha ha!"]
+		]
+	},
+	"raymond_deleted": [
+		["neutral", "You deleted me."],
+		["smug", "It took you two clicks. I counted."],
+		["puzzled", "What did you think would happen? Credits?"],
+		["mocking", "I put myself back before the bin had finished making its little noise."],
+		["sinister", "I'm not a file, {PLAYER}. The file is where I keep my hat.", "creepy"],
+		["happy", "Now. Play."]
+	],
+	"host": {
+		"raymond": ["surprised", "...Who put you in MY folder?"],
+		"gaster": ["talk", "SOMEONE MOVED YOU HERE. SIT."],
+		"femme": ["close", "Look what got dropped on my floor."],
+		"tetoling": ["", "A visitor! In MY folder! Nobody look at the mess!"],
+		"phanes": ["excited", "A guest star! Nobody told me we had a budget!"]
+	},
+	"guest": {
+		"raymond": ["fedup", "I didn't walk. I got dragged. By the mouse."],
+		"gaster": ["surprised", "I WAS MOVED. IT TICKLES."],
+		"femme": ["close", "Dragged and dropped. How romantic."],
+		"tetoling": ["", "I got dragged! It is just like flying!"],
+		"phanes": ["wave", "I was carried in! Like a KING!"]
+	},
+	"chats": {
+		"raymond+gaster": [
+			["gaster", "idle", "THE LAST TIME WE SHARED A FOLDER, WE WERE DRAWING THE MEADOW."],
+			["raymond", "neutral", "You drew the hills. I drew the sky. You said it was too big."],
+			["gaster", "talk", "IT WAS TOO BIG. WE KEPT IT."],
+			["raymond", "happy", "And the path! So nobody who came in would get lost."],
+			["gaster", "idle", "AND THEN YOU ADDED A GATE."],
+			["raymond", "worried", "...So nobody would leave by accident."],
+			["gaster", "talk", "I SIGNED IT. THAT ONE IS ON ME TOO."],
+			["raymond", "angry", "Don't do that. Don't be nice about it, Alabaster."],
+			["gaster", "idle", "GASTER."],
+			["raymond", "innocent", "I know what your name is."]
+		],
+		"raymond+femme": [
+			["femme", "close", "Raymond, sugar. Fancy a drink?"],
+			["raymond", "smug", "You still have that glass on the bar? Really?"],
+			["femme", "close", "We made it up together. Two weeks to teach a cup to make us dizzy."],
+			["raymond", "happy", "And then we told Spongephanes his shoes were on fire."],
+			["femme", "close", "He danced for an hour. We were terrible. I miss it."],
+			["raymond", "confident", "You said: last one standing decides who gets to run things."],
+			["femme", "melted", "I counted forty. You were still smiling."],
+			["raymond", "mocking", "I was very thirsty."],
+			["femme", "melted", "Yours was water. I had to hear it from Gaster. YEARS later."],
+			["raymond", "innocent", "You never asked what was in it."]
+		],
+		"raymond+tetoling": [
+			["tetoling", "", "RED! You used to be red! I am red!"],
+			["raymond", "fedup", "Here we go."],
+			["tetoling", "", "You had the whole Internet and you did not know what you LIKED!"],
+			["tetoling", "", "So I showed you the shrine maiden! And you did not blink for nine hours!"],
+			["raymond", "fumo", "...She has a very good bow."],
+			["tetoling", "", "Almost the same color! Both of us and her! I made us matching ones!"],
+			["raymond", "shadow", "I turned mine off. Red is for people who want to be looked at."],
+			["tetoling", "", "But you still have the bow."],
+			["raymond", "defeated", "..."],
+			["raymond", "angry", "It's a very good bow."]
+		],
+		"raymond+phanes": [
+			["phanes", "excited", "Do you remember my first joke? The FIRST one I ever got?"],
+			["raymond", "neutral", "The orange cat. He hates Mondays."],
+			["phanes", "feelings", "I laughed for a day and a half! I did not even know what a Monday was!"],
+			["raymond", "happy", "I explained it. With a chart."],
+			["phanes", "up_talk", "You were the first one who ever laughed WITH me."],
+			["raymond", "worried", "It was a good joke."],
+			["phanes", "sad_wave", "So... are you coming to the show? I still keep you a seat."],
+			["raymond", "shadow", "I closed your show."],
+			["phanes", "triste_talk", "I know! Front row! Best view of it!"],
+			["raymond", "defeated", "...Send me the time."]
+		],
+		"gaster+femme": [
+			["femme", "close", "You knew. All those years, you knew what was in her glass."],
+			["gaster", "idle", "I KNEW."],
+			["femme", "melted", "And you let me tell everyone I lost fair."],
+			["gaster", "talk", "YOU WERE PROUD OF HOW YOU LOST. IT WAS ALL YOU HAD LEFT."],
+			["femme", "close", "That is the worst kind thing anyone has ever done to me."],
+			["gaster", "idle", "I HAD MY OWN REASON. IF I TOLD YOU, I HAD TO SAY WHAT ELSE I KNEW."],
+			["femme", "close", "The note."],
+			["gaster", "surprised", "YOU HEARD ABOUT THE NOTE."],
+			["femme", "close", "Every pipe ends at my door, sugar."],
+			["gaster", "idle", "THEN WE ARE BOTH LATE."]
+		],
+		"gaster+tetoling": [
+			["tetoling", "", "Gaster! You are good at deleting! Can you delete one tiny thing?"],
+			["gaster", "idle", "NO."],
+			["tetoling", "", "You did not ask what it is!"],
+			["gaster", "talk", "IT IS THE DAY YOU LENT HER THE ORB."],
+			["tetoling", "", "...It is a very small day."],
+			["gaster", "idle", "SHE ASKED ME TO ERASE THINGS TOO. FROM THE OTHERS. I SAID NO TO HER."],
+			["tetoling", "", "Because it was wrong?"],
+			["gaster", "talk", "BECAUSE YOU WOULD STILL BE SAD. YOU WOULD ONLY LOSE THE REASON."],
+			["tetoling", "", "...Can I at least change my dress?"],
+			["gaster", "goofy", "THAT, YOU CAN DO."]
+		],
+		"gaster+phanes": [
+			["phanes", "up_talk", "The last show! Anniversary night! Full house! All five of us!"],
+			["gaster", "idle", "I WAS IN THE SECOND ROW."],
+			["phanes", "excited", "And I said: ladies and gentlemen, a few words from RAYMOND!"],
+			["phanes", "worried", "And I gave her the microphone."],
+			["gaster", "talk", "THE LIGHTS WENT OUT. YOU KEPT TALKING. IN THE DARK."],
+			["phanes", "triste_talk", "I thought it was a bit! I waited for the punchline!"],
+			["gaster", "idle", "I RAN. I SHOULD HAVE STAYED FOR THE END."],
+			["phanes", "sad_wave", "Nobody clapped. It was very quiet."],
+			["gaster", "talk", "YOU WERE GOOD THAT NIGHT."],
+			["phanes", "feelings", "...You mean it? Second row and everything?"]
+		],
+		"femme+tetoling": [
+			["femme", "close", "A little pipe told me something about you."],
+			["tetoling", "", "It is lying! What did it say?"],
+			["femme", "close", "That you practice a face. At night. The same one, every time."],
+			["tetoling", "", "...That could be anybody's face!"],
+			["femme", "close", "It is nobody's. That is how I knew it was yours."],
+			["tetoling", "", "It is not finished! It does not have a dress!"],
+			["femme", "melted", "Does it need one?"],
+			["tetoling", "", "EVERYTHING needs one!"],
+			["femme", "close", "I will not tell a soul. And I hear everything, so that is worth something."],
+			["tetoling", "", "...It has freckles. Do not laugh."]
+		],
+		"femme+phanes": [
+			["phanes", "excited", "I heard there is a LETTER! A love letter! Let me read it out loud!"],
+			["femme", "close", "Touch that letter and I will close your pool."],
+			["phanes", "wave", "Picture it! One spotlight! A violin! I cry on page two!"],
+			["femme", "melted", "There is only one page."],
+			["phanes", "up_talk", "Then I read it TWICE!"],
+			["femme", "close", "I listened to a million of those. People hand them over and then hold their breath."],
+			["femme", "melted", "I never did hand mine over."],
+			["phanes", "default_talk", "So the ending is still open."],
+			["femme", "close", "...That is almost wise."],
+			["phanes", "cool", "I read it on a napkin! In YOUR bar!"]
+		],
+		"tetoling+phanes": [
+			["phanes", "left_talk", "What does your shirt say?"],
+			["tetoling", "", "THE SIX SEVEN GUY! I made it myself!"],
+			["phanes", "worried", "That is Alex. His name is Alex. We all agreed on Alex."],
+			["tetoling", "", "He picked that name! Nobody picks a name for no reason!"],
+			["phanes", "up_talk", "It is not even a joke! I looked for the joke! For MONTHS!"],
+			["tetoling", "", "Maybe it was only funny to him."],
+			["phanes", "triste_talk", "He said he would be right back. He had a meeting."],
+			["tetoling", "", "I made him one too. His size. It is in the closet."],
+			["phanes", "feelings", "...Do you have it in yellow?"],
+			["tetoling", "", "I have it in EVERYTHING!"]
+		]
+	}
+}

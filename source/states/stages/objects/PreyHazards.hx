@@ -134,7 +134,7 @@ class PreyHazards
 
 	function botJump(delay:Float)
 	{
-		if (play.cpuControlled && !noDodge) botJumps.push(delay);
+		if (play.autoMechanics && !noDodge) botJumps.push(delay);
 	}
 
 	function hazardWindow(beats:Int):Bool
@@ -407,14 +407,14 @@ class PreyHazards
 			if (botJumps[i] <= 0)
 			{
 				botJumps.splice(i, 1);
-				if (play.cpuControlled && !stage.isJumping) stage.autoJump();
+				if (play.autoMechanics && !stage.isJumping) stage.autoJump();
 			}
 		}
 
 		// red de seguridad antes de mirar los choques (p. ej. al aterrizar justo encima de unos pinchos)
 		// (sin el bot, lo mismo hacen la carta y el bloque cafe)
 		if (!stage.isJumping && dangerAhead()
-			&& (play.cpuControlled && !noDodge || !stage.invulnerable && play.autoDodge())) stage.autoJump();
+			&& (play.autoMechanics && !noDodge || !stage.invulnerable && play.autoDodge())) stage.autoJump();
 
 		updateWarnings(elapsed);
 		updateSpikes(elapsed);

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-87.0,
+				-49.93
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				32.0,
+				-125.93
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-11.0,
+				-27.93
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-115.0,
+				-39.93
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-69.0,
+				-23.93
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/pp_phase4_subaru",
+	"position": [
+		-0.0,
+		0.0
+	],
+	"healthicon": "bikini-bfinfinete",
+	"flip_x": true,
+	"healthbar_colors": [
+		0,
+		1,
+		251
+	],
+	"camera_position": [
+		60.0,
+		66.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.428571,
+	"vocals_file": ""
+}

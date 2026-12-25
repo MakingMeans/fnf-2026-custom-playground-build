@@ -5,42 +5,60 @@
 			"note": true,
 			"action": "song",
 			"value": "popipo",
-			"play": true
+			"play": true,
+			"soul": "justice",
+			"text": "I read what the other five left behind.\nI came to make her pay for them.\nAnd I had her. She was on her knees,\ncrying. She asked me if this was fair.\nI put my hand down to think about it.\nIt took her one second.\nThere are six of us now.",
+			"says": "The man in the shop sells something broken that she cannot read.\nUse it.\nDo not ask if it is fair."
 		},
 		{
 			"code": "ALREADY TAKEN",
 			"note": true,
 			"action": "song",
 			"value": "spoken-for",
-			"play": true
+			"play": true,
+			"soul": "kindness",
+			"text": "The girl at the piano asked me to stay.\nShe was lonely, so I gave her my name.\nShe was cold, so I gave her my color.\nShe kept asking, and I kept saying yes.\nIt was never the girl at the piano.\nWhen I found out, I had nothing left\nto say no with.",
+			"says": "Give her nothing.\nThose four things have owners.\nShow each one to its shopkeeper."
 		},
 		{
 			"code": "NOT A ROBOT",
 			"note": true,
 			"action": "song",
 			"value": "human",
-			"play": true
+			"play": true,
+			"soul": "integrity",
+			"text": "Every door down here asks if you are\na person. I always told the truth.\nShe said a lie would open the last one.\nJust one. Just this once.\nI said I was a machine, and it opened.\nNo door has asked me again.\nI don't think they are wrong.",
+			"says": "The code is real. It is not enough.\nIt closes a window.\nIt does not end anything."
 		},
 		{
 			"code": "BLUE SCREEN",
 			"note": true,
 			"action": "song",
 			"value": "glitcher",
-			"play": true
+			"play": true,
+			"soul": "perseverance",
+			"text": "Try 1. Try 40. Try 212. I close one\nwindow and she opens two.\nI have never quit anything. Ask anyone.\nTry 613. I can't remember what is behind\nthe windows. I keep closing them.\nShe never had to stop me.\nShe says I am still doing it.",
+			"says": "Try 614. I remember one thing.\nHer last song eats stars.\nBring every one you can carry."
 		},
 		{
 			"code": "CHOMASTERED",
 			"note": true,
 			"action": "song",
 			"value": "choma",
-			"play": true
+			"play": true,
+			"soul": "bravery",
+			"text": "They said not to go down into the cave,\nso I went first, and I went running.\nThe girl with the wings didn't scare me.\nNeither did the dark.\nThen it went quiet, and a voice asked\nwho I was being brave for.\nI stopped to think. You must not stop.",
+			"says": "When she throws her own bullets,\nwalk right into the fight.\nDo not stop to think."
 		},
 		{
 			"code": "TEAL TWINTAILS",
 			"note": true,
 			"action": "song",
 			"value": "miku",
-			"play": true
+			"play": true,
+			"soul": "patience",
+			"text": "It has rained here since the day I came.\nI told myself it would stop. I am good\nat waiting. She is better at it.\nShe sat down next to me and waited too.\nI don't know how many days that was.\nThen she asked me if I was tired.\nI said yes. That was all she needed.",
+			"says": "She hid four things she cannot break.\nGo and get them. Do not rush.\nIf she asks if you are tired, say no."
 		}
 	]
 }

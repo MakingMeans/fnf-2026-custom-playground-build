@@ -646,7 +646,7 @@ class PerseveranceStage extends DustinStage
 				FlxTween.tween(blaster, {y: 920}, stepTime(10), {ease: FlxEase.sineInOut});
 				FlxTween.tween(blaster, {x: 1080}, stepTime(13), {ease: FlxEase.cubeOut});
 			case 2278:
-				if (!manualDodge && !dodging && (play.cpuControlled || play.autoDodge()))
+				if (!manualDodge && !dodging && (play.autoMechanics || play.autoDodge()))
 				{
 					startDodge(); // carta o bloque cafe
 					if (!play.cpuControlled && play.cardDodgedLast) play.attackHits++; // la carta esquiva sola, pero la mision lo cuenta

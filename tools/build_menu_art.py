@@ -27,11 +27,13 @@ MARGIN = 24  # alrededor del circulo: con la ondulacion (VisionShader), sin el s
 
 # vision -> (x, y, diametro): el centro y lo ancho del circulo que se ensena de su captura, <vision>.png
 VISIONS = {
-    'world1': (640, 330, 400), 'world12': (660, 360, 400), 'world4': (618, 380, 400), 'world9': (640, 346, 400), 'world8': (640, 346, 400),  # -overworld <mundo>
-    'song1': (500, 420, 560), 'song2': (490, 368, 380), 'song3': (320, 340, 380), 'song4': (800, 280, 400),  # hakurei-ii, thermal-shock, prey, yararara
+    # -overworld <mundo>: donde empieza, el cruce, la cueva de Bowser, la vuelta y la luna
+    'world1': (690, 340, 420), 'world1x': (640, 350, 400), 'world2x': (640, 350, 400), 'world3x': (640, 390, 400), 'world12': (700, 380, 440),
+    'song1': (330, 340, 560), 'song2': (370, 340, 480), 'song3': (390, 350, 560), 'song4': (520, 360, 520),  # godrays, heatwave, chaos, zavodila
     'codes': (200, 425, 440),
-    'extras1': (330, 262, 500), 'extras2': (330, 300, 490), 'extras3': (352, 524, 380),  # -danmaku castle1: la jefa, su carta (-dm-attack 1) y Fantasy Seal (-dm-bomb)
-    'achievements': (640, 216, 330), 'credits': (640, 380, 480), 'options': (385, 340, 500),
+    'extras1': (330, 380, 560), 'extras2': (400, 400, 500), 'extras3': (800, 320, 600),  # la carta de una jefa, la bomba de Reimu y Stage Select
+    'achievements': (640, 216, 330), 'options': (385, 340, 500),
+    'credits1': (760, 420, 560), 'credits2': (640, 474, 640), 'credits3': (440, 300, 480),  # los largos, los de Raymond y su carta
 }
 
 

@@ -401,6 +401,9 @@ def fix_terminated(lua):
                          lambda m: m.group(1) + m.group(2) + m.group(1) + SNAP.strip('\t'), lua)
     if count < 5:
         raise SystemExit('terminated.lua: esperaba 5 camFollowPos.y, hay %d' % count)
+    # a los del final se vuelve en pov3 y no estaban en la lista: se cargaban en plena cancion
+    lua = replace_once(lua, "\taddCharacterToList('retrogf', 'gf')\n",
+                       "\taddCharacterToList('retrogf', 'gf')\n\taddCharacterToList('bf_ourple', 'boyfriend')\n\taddCharacterToList('gf_ourple', 'gf')\n", 'terminated.lua')
     # el shader VHS no se usa en ningun sitio del mod (y su .frag no viene): sin el aviso de shader que falta
     lua = replace_once(lua, "\tinitLuaShader('VHS')\n", '', 'terminated.lua')
     # fallos del mod que solo dejaban avisos: al final funde "empty" (la tele vacia es "emptytv") y en "scary"
@@ -432,7 +435,7 @@ end
 
 def fix_bite(lua):
     # sin rotulo: Bite tiene su intro (portada, periodico, "12:00 AM")
-    lua = replace_once(lua, "function onCreate()\n", "function onCreate()\n\tsetProperty('songCard', false)\n", 'bite.lua')
+    lua = replace_once(lua, "function onCreate()\n", "function onCreate()\n\taddCharacterToList('mark', 'boyfriend')\n\tsetProperty('songCard', false)\n", 'bite.lua')  # a Mark se vuelve al final: sin esto se carga en plena cancion
     # sin cuenta atras en este juego: los sprites de la cuenta atras no existen
     lua = re.sub(r"\tsetProperty\('countdown(Go|Ready|Set|Onyourmarks)\.visible',false\)\n", '', lua)
     lua = replace_once(lua, "\tsetProperty('mutedIntroSounds',true)\n", '', 'bite.lua')

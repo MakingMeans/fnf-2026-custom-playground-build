@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"anim": "Spin",
+			"name": "darnelltransformation",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				89.5,
+				-36.43
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "darnellidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-75.5,
+				-72.43
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "darnelldown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-74.5,
+				-116.43
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "darnellleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-76.5,
+				-95.43
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "darnellright",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-75.5,
+				-51.43
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "darnelup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-75.5,
+				0.57
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/darnelljuan",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-pp-jj",
+	"flip_x": false,
+	"healthbar_colors": [
+		250,
+		30,
+		77
+	],
+	"camera_position": [
+		505.0,
+		241.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.428571,
+	"vocals_file": ""
+}

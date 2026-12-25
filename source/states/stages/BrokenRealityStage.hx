@@ -803,7 +803,7 @@ class BrokenRealityStage extends DustinStage
 		targetChoice.visible = false;
 		add(targetChoice);
 
-		targetText = new FlxText(0, 0, 0, 'PRESS SPACE!');
+		targetText = new FlxText(0, 0, 0, backend.InputFormatter.withDodge('PRESS SPACE!'));
 		targetText.setFormat(Paths.font('DTM-Mono.ttf'), 16, DustinStage.songColor, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		targetText.borderSize = 2;
 		targetText.textField.antiAliasType = openfl.text.AntiAliasType.ADVANCED;
@@ -828,7 +828,7 @@ class BrokenRealityStage extends DustinStage
 		targetChoice.animation.frameIndex = 0;
 		choiceState = -1;
 		targetChoice.alpha = 1;
-		targetText.text = 'PRESS SPACE!';
+		targetText.text = backend.InputFormatter.withDodge('PRESS SPACE!');
 		targetText.color = FlxColor.WHITE;
 		desiredScale = 1;
 		desiredY = 0;
@@ -921,7 +921,7 @@ class BrokenRealityStage extends DustinStage
 			}
 			targetX += attackerSpeed * elapsed;
 			// botplay: ataca solo cuando el cursor pasa por el centro (salvo que en este ataque se haya pulsado a mano)
-			if (play.cpuControlled && !manualAttack && !noDodge && judgement == 2) justPressedZ = true;
+			if (play.autoMechanics && !manualAttack && !noDodge && judgement == 2) justPressedZ = true;
 			// carta o bloque cafe: el ESPACIO del ataque se pulsa solo en el centro (si no se ha pulsado antes)
 			if (!justPressedZ && judgement == 2 && play.autoDodge())
 			{
@@ -1085,7 +1085,7 @@ class BrokenRealityStage extends DustinStage
 		{
 			var late:Bool = Conductor.songPosition >= earsTimes.shift();
 			if (late || inAttack || play.warnAhead() <= 0) continue;
-			targetText.text = 'PRESS SPACE!';
+			targetText.text = backend.InputFormatter.withDodge('PRESS SPACE!');
 			targetText.color = FlxColor.WHITE;
 			desiredScale = 1;
 			desiredY = 0;

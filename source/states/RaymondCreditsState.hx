@@ -8,7 +8,8 @@ import objects.RaymondDialogue;
 import objects.UndertaleUI;
 
 /**
- * Los creditos de los finales de Raymond (24/12/2026, provisionales: el usuario definira que se ve). Suben solos sobre negro, con la musica de la tienda
+ * Los creditos cortos de Raymond (24/12/2026; docs/specs/credits.md): desde la noche del 24/12, solo desde CREDITS; al acabar un final salen los largos
+ * (StaffRollState). Suben solos sobre negro, con la musica de la tienda
  * muy despacio en los finales malos y la de la portada en el bueno. ENTER, mantenido, los acelera; ESC, mantenido un momento, los salta. En los malos,
  * ella se cuela entre los nombres (`ella` en data/raymond/credits.json, que hace tools/build_raymond_credits.py); en el bueno ya no esta.
  */
@@ -18,17 +19,17 @@ class RaymondCreditsState extends MusicBeatState
 	static inline final SKIP:Float = 0.8;
 
 	var good:Bool;
+	var fromMenu:Bool;
 	var lines:FlxTypedGroup<FlxText>;
 	var last:FlxText;
-	var hint:FlxText;
 	var held:Float = 0;
-	var time:Float = 0;
 	var leaving:Bool = false;
 
-	public function new(good:Bool)
+	public function new(good:Bool, fromMenu:Bool = false)
 	{
 		super();
 		this.good = good;
+		this.fromMenu = fromMenu;
 	}
 
 	override function create()
@@ -59,8 +60,6 @@ class RaymondCreditsState extends MusicBeatState
 					last = null;
 					y = line(Raymond.fill(good ? 'Thank you for playing, {PLAYER}.' : 'Thank you for losing, {PLAYER}.'), y, 48, FlxColor.WHITE);
 			}
-		hint = UndertaleUI.text(0, 672, FlxG.width - 40, '[ENTER] Faster   [ESC] Skip', UndertaleUI.GRAY, RIGHT, 32);
-		add(hint);
 	}
 
 	/** Un renglon en el centro. Devuelve donde acaba. */
@@ -76,8 +75,6 @@ class RaymondCreditsState extends MusicBeatState
 	{
 		super.update(elapsed);
 		if (leaving) return;
-		time += elapsed;
-		hint.alpha = Math.max(0, Math.min(1, 6 - time));
 		// se queda la ultima frase en medio y, un poco despues, se va solo
 		var rest:Float = last.y - 330;
 		if (rest > 0) for (text in lines.members) text.y -= Math.min(rest, SPEED * (controls.pressed('accept') ? 7 : 1) * elapsed);
@@ -100,6 +97,10 @@ class RaymondCreditsState extends MusicBeatState
 	{
 		leaving = true;
 		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(1.2, 0);
-		FlxG.camera.fade(FlxColor.BLACK, 1.2, false, () -> RaymondFinale.leave());
+		FlxG.camera.fade(FlxColor.BLACK, 1.2, false, function()
+		{
+			if (fromMenu) MusicBeatState.switchState(new CreditsMenuState());
+			else RaymondFinale.leave();
+		});
 	}
 }

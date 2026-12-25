@@ -6,7 +6,8 @@ import backend.Items;
 /**
  * Un contador vertical junto a las flechas (24/12/2026, W10 en adelante): la bateria de Hito Mania, el ego, los rumores, la mecha de Ballistic,
  * el termometro, los aplausos. Es el calor de Launch Sequence hecho pieza suelta. Por dentro siempre cuenta lo mismo, **lo malo** (`level`, de 0 a
- * 100): a 100 se pierde. El dibujo puede llenarse con lo malo (`fills`, un termometro) o vaciarse (una bateria).
+ * 100): a 100 se pierde. El dibujo puede llenarse con lo malo (`fills`, un termometro) o vaciarse (una bateria). Lo pinta `RageBar`, la barra de rabia
+ * de Whitty.
  *  - `worsen` / `improve`: lo empeora o lo mejora. Lo que empeora pasa por el dado de la carta amarilla.
  *  - Cada bloque amarillo mejora `BLOCK`. Un 1-Up lo deja a la mitad.
  *  - Wind-up Key: empieza con un 25 % a favor (`reserve`), que se gasta antes que nada y sale en dorado.
@@ -16,10 +17,8 @@ import backend.Items;
 class SongMeter
 {
 	public static inline final BLOCK:Float = 25;
-	static inline final TUBE_X:Float = 31;
-	static inline final TUBE_Y:Float = 88;
-	static inline final TUBE_W:Float = 22;
-	static inline final TUBE_H:Float = 224;
+	/** Llena hasta aqui, el icono se enciende. */
+	static inline final LIT:Float = 0.72;
 
 	/** Lo malo, de 0 a 100. */
 	public var level(default, null):Float = 0;
@@ -32,25 +31,19 @@ class SongMeter
 
 	var play:PlayState;
 	var fills:Bool;
-	var good:FlxColor;
-	var bad:FlxColor;
+	var icon:String;
 	var reserve:Float = 0;
 	var shown:Float = 0;
-	var frame:FlxSprite;
-	var fill:FlxSprite;
-	var extra:FlxSprite;
-	var text:FlxText;
-	var homeX:Float;
+	var bar:RageBar;
 	var beep:Float = 0;
 	var flash:Float = 0;
 
-	/** `image`: el marco (84x320, con el tubo donde dicen las constantes). `left`: a la izquierda de la pantalla. `start`: lo malo al empezar. */
-	public function new(play:PlayState, image:String, left:Bool, fills:Bool, good:FlxColor, bad:FlxColor, start:Float = 0)
+	/** `color` e `icon`: los de `RageBar`. `left`: a la izquierda de la pantalla. `start`: lo malo al empezar. */
+	public function new(play:PlayState, color:String, icon:String, left:Bool, fills:Bool, start:Float = 0)
 	{
 		this.play = play;
 		this.fills = fills;
-		this.good = good;
-		this.bad = bad;
+		this.icon = icon;
 		level = shown = start;
 		reserve = Items.windReserve();
 		play.trackGauge(start);
@@ -59,22 +52,7 @@ class SongMeter
 		play.loadCounter = function(v:Dynamic) level = shown = v;
 		play.itemRevive = function() level = Math.min(level, 50);
 
-		homeX = left ? 26 : FlxG.width - 110;
-		var y:Float = 170;
-		fill = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
-		extra = new FlxSprite().makeGraphic(1, 1, 0xFFFFD24A);
-		frame = new FlxSprite(homeX, y).loadGraphic(Paths.image(image));
-		text = new FlxText(homeX - 20, y + frame.height + 2, frame.width + 40, '', 24);
-		text.setFormat(Paths.font('vcr.ttf'), 24, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		text.borderSize = 2;
-		for (spr in [fill, extra, frame, text])
-		{
-			spr.cameras = [play.camHUD];
-			spr.scrollFactor.set();
-			spr.antialiasing = ClientPrefs.data.antialiasing;
-			spr.visible = !ClientPrefs.data.hideHud;
-			play.add(spr);
-		}
+		bar = new RageBar(play, color, icon, left);
 		paint();
 	}
 
@@ -98,6 +76,7 @@ class SongMeter
 	{
 		var before:Float = level;
 		level = FlxMath.bound(level + amount, 0, 100);
+		if (level > 99.999) level = 100; // treinta veces 100/30 no llegan a 100 por el redondeo
 		play.trackGauge(level);
 		checkFull();
 		return level - before;
@@ -127,9 +106,8 @@ class SongMeter
 		checkFull();
 		shown += (level - shown) * Math.min(1, elapsed * 8);
 		flash = Math.max(0, flash - elapsed);
-		paint();
 		var danger:Bool = level >= warnAt && !play.endingSong && !play.isDead;
-		frame.x = homeX + (danger ? FlxG.random.float(-2, 2) : 0);
+		paint(danger);
 		beep -= elapsed;
 		if (danger && beep <= 0 && play.startedCountdown)
 		{
@@ -138,21 +116,11 @@ class SongMeter
 		}
 	}
 
-	function paint()
+	function paint(danger:Bool = false)
 	{
-		var k:Float = shown / 100;
-		var part:Float = fills ? k : 1 - k;
-		fill.color = flash > 0 && Std.int(flash * 20) % 2 == 0 ? FlxColor.WHITE : FlxColor.interpolate(good, bad, FlxMath.bound(k, 0, 1));
-		fill.scale.set(TUBE_W, Math.max(1, TUBE_H * part));
-		fill.updateHitbox();
-		fill.setPosition(frame.x + TUBE_X, frame.y + TUBE_Y + TUBE_H - fill.height);
-		extra.visible = reserve > 0 && frame.visible;
-		if (extra.visible)
-		{
-			extra.scale.set(5, TUBE_H * reserve / 100);
-			extra.updateHitbox();
-			extra.setPosition(frame.x + TUBE_X + TUBE_W + 10, frame.y + TUBE_Y + TUBE_H - extra.height);
-		}
-		text.text = label != null ? label() : Math.round(fills ? level : 100 - level) + '%';
+		var part:Float = fills ? shown / 100 : 1 - shown / 100;
+		// el corazon de Whitty se enciende al ir a explotar y la pila se apaga al quedarse sin carga; los demas, encendidos con la barra casi llena
+		var lit:Bool = icon == 'battery' ? !danger : part >= LIT;
+		bar.paint(part, label != null ? label() : Math.round(fills ? level : 100 - level) + '%', lit, danger, reserve / 100, flash > 0 && Std.int(flash * 20) % 2 == 0);
 	}
 }

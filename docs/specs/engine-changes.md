@@ -12,6 +12,7 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 
 | Archivo | Qué se cambió | Ganchos / flags públicos |
 |---|---|---|
+| `backend/Native.hx` | (25/12/2026) `launch`, `hasMutex`, `pid`, `allowFront` (el programa de Raymond) y `wallpaper`, `setWallpaper`, `steamRunning`, `steamGame`, `steamPath` (`mischief.md`). En `untyped __cpp__`, `{0}` es siempre un argumento: no escribir `= {0}` para vaciar un array | — |
 | `states/PlayState.hx` | Stages vanilla → stages portadas; sin cuenta atrás (rótulo SongCard); fin de canción → overworld; EXP; llaves; scripts de la carpeta del chart; efectos de las cartas (`cards.md`) y de los objetos (`items.md`) | `secretHint()`, `drainHealth()`, `cardSavesLife()`, `itemSavesLife()`, `updateItems()`, `songCard`, `pauseMenuFactory`, `storyDifficulty = 0`; usa `OverworldState.songSecret/songKeys/fromOverworld` |
 | `substates/GameOverSubstate.hx` | Game over propio por escenario, sonidos `''` = ninguno, BACK vuelve al mapa | `static custom:GameOverCustom`, `exitToMenu()`, `startDeathLoop()`, `isEnding` (lectura pública) |
 | `substates/PauseSubState.hx` | Rehecha al estilo de Touhou 11 con las opciones de Psych (`pause-menu.md`); "Options" y "Exit to menu" extraídos a estáticos; salir vuelve al mapa | `static openOptions()`, `static exitToMenu()`, `askConfirm()` |
@@ -54,6 +55,10 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 ## Detalle por área
 
 ### PlayState
+- **Notas largas ignoradas** (24/12/2026): `ignoredLong(note)` dice si es una larga que se dejó pasar entera. No es un fallo en ninguna canción, pero el escenario recibe `noteMiss` igual: el que cobre algo propio (anillos, cartuchos, el aturdido de
+  Termination) lo pregunta antes. `missSpared` dice si ese fallo no quitó vida. Fuera `longMissCounts`.
+- **Para las maldiciones y las secciones propias** (24/12/2026): `ownLife` (la vida es un contador), `lifeFloor` (por debajo se pierde), `phase` (hay un alma o una hoja en pantalla) y `rest(segundos)` (respiro sin perder vida).
+  El HUD se esconde con `Curses.hudHidden()`, no con la opción a secas.
 - **Stages**: el `switch (curStage)` solo conserva `'stage'` (`StageWeek1`) y añade las 18 stages portadas
   (`turmoilsweep`, `superbad`, `fleetw`, `majin`, `mazin`, `landstage`, `piracy`, `hakurei-ii`,
   `gorefield-ultrasansfield`, `gorefield-sans`, `gorefield-god`, `ncd`, `prey`, `core`, `waterfall`, `ruins_exit`,
@@ -66,7 +71,7 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
   (`removeCombo`, 19/12/2026): Psych solo los destruía, y el grupo, que se recorre en cada fotograma, crecía con cada nota (11.356
   al final de Unbeatable).
 - **`useModHealth()`** (19/12/2026): la vida por nota de Psych 0.4 a 0.7 (0,023 por acierto, 0,0475 por fallo, y cada trozo de nota
-  larga también cura). La llaman en `createPost` los escenarios que quitan vida solos (Abandoned, Unbeatable, las de FNF 2024 Copy-Paste).
+  larga también cura). **`sustainsHeal`** (25/12/2026) es solo lo último, y lo ponen las canciones cuyo rival quita vida por cada trozo de sus largas: las de Pibby, Silly Billy, Last Course, Hell Tequilla, Killbind y Teto the 31st. Sin eso, tocando perfecto se acababa casi sin vida. `useModHealth` lo llaman en `createPost` los escenarios que quitan vida solos (Abandoned, Unbeatable, las de FNF 2024 Copy-Paste).
 - **`storyDifficulty`** arranca en `0` (antes `1`): con `Difficulty.defaultList = ['Hard']`, 0 es Hard.
 - **Al crear**: tras `GameOverSubstate.resetVariables()` pone `OverworldState.songSecret = false` (la salida secreta
   que decide la canción la pone su escenario) y `OverworldState.songKeys = []`.
@@ -241,6 +246,8 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `backend/` | `Items`, `ItemLife` | Objetos del inventario, y lo que curan en las canciones con vida propia: `docs/specs/items.md` |
 | `substates/` | `PreSongSubState`, `ItemGetSubState` | Menú previo con las estrellas, y el cuadro de un objeto conseguido: `docs/specs/pre-song-menu.md`, `items.md` |
 | `objects/danmaku/` | `DmSprite`, `DmPattern`, `DmBullet`, `DmEnemy`, `DmPlayer` | El motor del danmaku: `docs/specs/danmaku.md` |
+| `backend/`, `objects/` | `Curses`, `CurseEffects` | Las maldiciones de Raymond: `docs/specs/curses.md` |
+| `states/stages/objects/` | `SoulAttack`, `SketchPages`, `SixKeys`, `Gloom` | Ataques del alma, hojas de dibujo, 6 teclas y penumbra: `docs/specs/song-sections.md` y `songs.md` |
 | `backend/` | `CardLife` | Las cartas en las canciones con vida propia en enteros (anillos, estrellas, corazones): `docs/specs/cards.md` |
 | `objects/` | `SongCard` | Rótulo de la canción en lugar de la cuenta atrás |
 | `objects/` | `PerspectiveSkewSprite` | Suelo, techo o pared en perspectiva, con un scroll en cada borde (de FPS Plus; Launch Sequence) |
@@ -249,7 +256,7 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `shaders/` | `RippleShader`, `TVStaticShader`, `VCRBorderShader` | Shaders de Mario's Madness (Bad Day, pausa, Golden Land) |
 | `states/` | `OverworldState`, `editors/OverworldEditorState`, `OverworldPlaytest` | Mapa, su editor y su prueba automática (debug) |
 | `states/` | `QuickSongState`, `SongTester` | `-song <c>` directo; prueba automática de canciones (debug) |
-| `states/` | `CodesState`, `GasterShopState`, `DanmakuSelectState`, `DanmakuState`, `ExtrasState` | Códigos de Gorefield, tienda de Gaster, danmaku (elegir jugable y jugarlo) y su menú |
+| `states/` | `CodesState`, `ShopState`, `TetoQuizState`, `RaymondFallState`, `DanmakuSelectState`, `DanmakuState`, `ExtrasState` | Códigos de Gorefield, las cuatro tiendas (`shops.md`), el quiz, la caída del puente (`raymond.md`), danmaku (elegir jugable y jugarlo) y su menú |
 | `states/stages/` | `MarioStage` → `TurmoilSweep`, `SuperBad`, `LandStage`, `PiracyStage` | Mario's Madness (base común + Last Course, Bad Day, Golden Land, No Party) |
 | `states/stages/` | `SonicStage` → `FleetwayStage`, `MajinStage` → `MazinStage`, `NCDStage`, `PreyStage` | Vs Sonic.exe (chaos, endless-us, endless-jp, Found You, Prey) |
 | `states/stages/` | `SonicStage` → `YouCantRunStage` (+ `YouCantRunPixelHUD`, `YouCantRunGameOver`), `FightOrFlightStage` (+ `FightOrFlightHUD`, `FightOrFlightGameOver`), `FatalityStage` (+ `FatalPopup`, `FatalHand`, `FatalityGameOver`); `objects/SonicStartScreen` | Vs Sonic.exe extras (You Can't Run, Fight or Flight, Fatality). Fatality cambia el orden de las cámaras (escritorio y manos debajo de `camGame`; borde, barras y ventanas encima de `camOther`) y encoge `camGame`/`camHUD` a 960x720 a 0,75 en el centro; enseña el ratón con su cursor y lo devuelve al salir |
@@ -258,19 +265,31 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `states/stages/` | `ProjectFunkinStage` → `FutureSoundStage`, `ConcertStage` → `FantasyGirlStage`, `VocaloidMikuStage`; `LaunchSequenceStage` | Hatsune Miku: Project Funkin (y las dos del pack Vocaloid con Miku) y Evil B01-K1LL3R |
 | `states/stages/` | `CrossedOutStage`, `ChomaStage` | Indie Cross: Crossed Out (lógica sacada del exe). Choma añade una cámara (`camChoma`, las cajas) entre `camGame` y `camHUD` |
 | `states/stages/` | `OurpleStage` | Vs Ourple Guy (5 escenarios `ourple-*`): HUD pixel del exe rehecho, flechas ×8 (`daPixelZoom`, vuelve a 6 al salir), eventos del exe (`tweenZoom`, `setNotePosition`, `PlayVideoSprite`, `dismantledShader`), `hudAssets`/`stars` para los Lua del mod, cámara del game over al centro del muerto |
-| `backend/` | `ArrowMods` | Mini `modManager` (22/12/2026): tabla de eventos `set` / `ease` / `pulse` por paso de canción (`x`, `y`, `spread`, `swap`, `drunk`, `tipsy`, `beat`, `bounce`, `spiralX/Y` + `Period`/`Offset`, `spin`, `hop`) que mueve las flechas y, vía `Note.followStrumNote`, las notas; `strength` 0 con la carta o el bloque morado. Lo usan Glitcher 2026, Mortal Dash, Space Girl y Bird Brain. Ver `songs.md` |
+| `backend/` | `ArrowMods` | Mini `modManager` (22/12/2026): tabla de eventos `set` / `ease` / `pulse` por paso de canción (`x`, `y`, `spread`, `swap`, `drunk`, `tipsy`, `beat`, `bounce`, `spiralX/Y` + `Period`/`Offset`, `spin`, `hop`) que mueve las flechas y, vía `Note.followStrumNote`, las notas; `strength` 0 con la carta o el bloque morado. Lo usan Glitcher 2026, Mortal Dash, Space Girl y Bird Brain. **24/12/2026**: por fila (el nombre acabado en `#0`, la tuya, o `#1`, la del rival), `sway`, `brake`, `boost`, `ripple`, `pull()` y `stretch()` (Swing's Hell Tequilla) y los movimientos de Unbeatable (`UnbeatableMods`). Ver `songs.md` |
 | `states/stages/objects/` | `ScreenFx`, `CamSway`, `PulseVignette`, `TotEye` | Cromática y cortes de imagen sobre cámaras; desplazamiento de `camFollow` y de zoom (por `defaultCamZoom`); viñeta de color que late; ojo de Trick or Trouble compartido con Bird Brain |
 | `states/stages/` | `Glitcher2026Stage` (sobre `HexStage`), `DroneFxStage` → `MortalDashStage`, `SpaceGirlStage` (sobre `FunkyMurderStage`), `BirdBrainStage` (sobre `VocaloidVideoStage`) | Efectos y modcharts del bloque 5 |
 | `states/stages/objects/` | `SonicHUD`, `SonicLyrics`, `SonicSplashes`, `DokiHUD`, `DustinHUD`, `GorefieldHUD`, `GorefieldTrail`, `HakureiHUD` | HUD, letras, splashes y rastros de los mods |
-| `states/stages/objects/` | `Prey*` (`Floors`, `HUD`, `Hazards`, `Lights`, `SkyParade`, `Splashes`), `DSWriting`, `ExtraSingers`, `BackgroundImageLoader`, `LazyCharacters` | Piezas de Prey, dibujo de No Party, cantantes extra (`extra-singers.json`), carga por fases en otro hilo (Cataclysm, Crossed Out, Choma), personajes a demanda (Bikini Horrors; `fromList` con una lista propia, Crossed Out) |
+| `states/stages/objects/` | `Prey*` (`Floors`, `HUD`, `Hazards`, `Lights`, `SkyParade`, `Splashes`), `DSWriting`, `ExtraSingers`, `BackgroundImageLoader`, `LazyCharacters` | Piezas de Prey, dibujo de No Party, cantantes extra (`extra-singers.json`), carga por fases en otro hilo (Cataclysm, Crossed Out, Choma), personajes a demanda (Bikini Horrors; `fromList` con una lista propia, Crossed Out; `preload(desde, hasta)`, para empezar a mitad de Pool-Parti) |
+| `backend/` | `Checkpoints` | Puntos de control (24/12/2026): al perder un duelo, volver al principio de la fase con lo que se llevaba. Usa lo de la jeringa (`RewindSubState.gearOf`, que guarda bloque, objetos y carta de quien juega) |
+| `objects/` | `EvenBackdrop` | Un `FlxBackdrop` que se repite sin costuras al escalarlo (24/12/2026; Unbeatable y Wet World): redondea el tamaño de la loseta al píxel |
+| `objects/` | `MapFilters` | Los filtros de W1X, W2X y W3X en una cámara propia por encima de BF, que suben y bajan con la vista (24/12/2026; `overworld-map.md`) |
+| `states/stages/objects/` | `RageBar`, `SongMeter`, `SongCounter` | La barra de rabia de Whitty (dibujo) y las dos cuentas que la usan o llevan unidades (24/12/2026) |
 | `substates/` | `GameOverCustom` | Base de los game over propios (ver arriba) |
-| `hxvlc/openfl/` | `Video` | Copia de la de hxvlc 2.0.1 que cambia cómo se enganchan al GC los hilos de VLC (17 y 23/12/2026). Tapa a la de la librería porque `Project.xml` vuelve a poner `-cp source` al final (el `include.xml` de hxvlc añade su carpeta después de la nuestra y en Haxe gana la última). Ver "Trampas conocidas" |
+| `substates/` | `VocaloidGameOver` | El de las canciones de Vocaloid con el game over por defecto: un vídeo en bucle (`docs/specs/songs.md`). Lo pone solo `GameOverSubstate.useVocaloidVideo()` si el escenario no trae otro |
+| `hxvlc/openfl/` | `Video` | Copia de la de hxvlc 2.0.1 que cambia cómo se enganchan al GC los hilos de VLC (17 y 23/12/2026) y para los vídeos en la zona libre del GC (25/12/2026). Tapa a la de la librería porque `Project.xml` vuelve a poner `-cp source` al final (el `include.xml` de hxvlc añade su carpeta después de la nuestra y en Haxe gana la última). Ver "Trampas conocidas" |
 | `substates/` | `MarioPauseSubState`, `SonicPauseSubState`, `WoCPauseSubState`, `GorefieldPauseSubState`, `DustinPauseSubState`, `HakureiPauseSubState` | Pausas propias, vía `PlayState.pauseMenuFactory` |
 
 Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (canciones portadas, códigos).
 
 ## Trampas conocidas
 
+- **Un .ogg cortado sin volver a codificar cierra el juego** (25/12/2026): lime reserva la memoria con lo que el archivo dice que dura y luego lee hasta el final; si salen más muestras, escribe fuera (0xc0000374, al momento o mucho después). Había siete: dos frases de la derrota de Found You (al morir ahí, 2 de cada 7 veces), una de Chaos,
+  los instrumentales de Chocolate Milk, Endless US y Fatality, y una música de Raymond. `python tools/check_sounds.py` los encuentra (`--fix` corrige lo que dicen que duran, sin tocar el sonido). **Pasarlo después de traer sonidos de un mod**, también si se vuelve a ejecutar un port de esas canciones.
+- **El personaje inicial no está en `boyfriendMap`, `dadMap` ni `gfMap`** (25/12/2026): si el código o un Lua vuelve a él con «Change Character», se carga entero en plena canción. Hay que precargarlo como a los demás, con `addCharacterToList`; los cambios que vienen en el chart ya lo hacen solos.
+- **OpenFL no compila un shader hasta que lo dibuja** (25/12/2026): el de algo que sale a mitad de la canción la dejaba congelada hasta un segundo. `shaders/ShaderWarmup.all` los compila al final de `PlayState.create`: mira los campos del escenario, todo lo que está añadido (se vea o no) y los filtros de las cámaras. Uno que se cree a mitad con código nuevo se escapa: hay que crearlo una vez en `create` (los compilados se guardan por su código). Para buscar parones: `-beta-lab` los apunta en su diario («parones 1078ms@108.5»).
+- **Una nota mala se quedaba con la pulsación de la buena de detrás** (25/12/2026): `sortHitNotes` manda al final las de `lowPriority`, pero `keyPressed` volvía a poner delante la que fuera antes. En Termination, 38 golpes imposibles de evitar. `PlayState.nearestGood` da la pulsación a la que esté más cerca; también en la prueba del editor de charts. El bot de siempre no lo ve: no pulsa teclas.
+- **El `ID` de una flecha (`StrumNote`) no dice su carril** (24/12/2026): el constructor lo pone antes de `super()` y `FlxBasic` lo pisa. El carril es su sitio en `playerStrums` u `opponentStrums`. Por eso las flechas pixeladas de Perseverance podían salir giradas.
+- **Un rival que en el mod se llama `gf...` y aquí no** pierde el trato de Psych: ir al sitio de la novia y esconderla (24/12/2026, Daisuki).
 - **El juego se cerraba de vez en cuando con un vídeo** (0xc0000005 en `Dynamic::operator()`, `Dynamic.h:304`): el hilo principal llamaba a
   un cierre de `MainLoop.runInMainThread` cuya memoria ya era de otro. Los callbacks de hxvlc corren en hilos de VLC, que se enganchan al GC y
   se sueltan en cada aviso (unas 200 veces por segundo). Eran tres fallos, los tres arreglados en `source/hxvlc/openfl/Video.hx` (`VlcThreadScope`):
@@ -282,8 +301,11 @@ Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (can
      otro. Pasaba en 1 de 68 cargas. Ahora se hace todo bajo `gThreadStateChangeLock`.
   Demostrado con un programa aparte (`.claude/carrera-hxcpp/`, local): el enganche viejo revienta en milisegundos, el nuevo aguanta más de un
   millón de avisos. Los hilos que crea Haxe (`Thread.create`) tienen la misma carrera al nacer: por eso hay que crear pocos y guardarlos (punto siguiente).
+- **El juego se quedaba colgado alguna vez al parar un vídeo** (You Are, 25/12/2026; se vio en una prueba, pero podía pasar en cualquier canción con vídeo): `stop`, `dispose` y `load` esperan a que
+  acaben los hilos de VLC. Si justo entonces otro hilo limpiaba la memoria (el que lee imágenes en segundo plano, con `NativeLoad`), se esperaban en círculo: la limpieza al hilo principal, este a VLC, y VLC a la limpieza. Ahora esas llamadas se hacen en la zona libre del GC (`hx::TryGCFreeZone`), en la misma copia de `Video.hx`.
+  VLC manda el aviso de «parado» desde el propio hilo que para el vídeo, y ese aviso lo saca de la zona: `VlcThreadScope` lo devuelve a ella al acabar. Para ver en qué está parado un juego que no responde: `python tools/crash_dump.py --colgado`.
   La copia gana a la de la librería por el `<haxeflag name="-cp" value="source"/>` de `Project.xml`. Al actualizar hxvlc o hxcpp, comprobar los
-  tres antes de quitarla; si no están arreglados, rehacer la copia sobre la versión nueva.
+  tres (y este) antes de quitarla; si no están arreglados, rehacer la copia sobre la versión nueva.
 - **La carga de una canción se quedaba parada alguna vez** (Godrays, una de unas 230 cargas, 23/12/2026). `LoadingState` tenía dos fallos de hilos:
   1. **Listas compartidas sin candado**: `checkLoaded()` recorría y vaciaba `requestedBitmaps` mientras los hilos de carga escribían en él, y
      `Paths.image`, `preloadSound` y `preloadCharacter` tocaban listas de los dos lados. En hxcpp un mapa que se vacía a la vez que se escribe se

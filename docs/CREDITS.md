@@ -62,6 +62,8 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 | Paracetamol | *Bikini Horrors* | ShashiCandy, ChezzarCat, Ug32t, Coquers | ShashiCandy | Arte de Alhambrito119, ChezzarCat, Nef_l3, Meiart, Kaarin_owo y Aika; código de Aika y ChezzarCat |
 | Rempalago | *Bikini Horrors* | Coquers | Meiart | Arte de Alhambrito119, EllisBros, Meiart, Cosmix_ y Nebros; código de Umbra; Shaggy Bob y Mattpants parodian a Shaggy (*Scooby-Doo*) y a Matt (*Wii Sports*) (*deducido*) |
 | Trick or Trouble | *Bikini Horrors* | Meiart, ChezzarCat | Meiart | Arte de ChezzarCat y Meiart; código de Meiart |
+| Pool-Parti | *Bikini Horrors* | ChezzarCat, Ug32t, Meiart, ShashiCandy, Coquers | ShashiCandy | Arte de ChezzarCat, Alhambrito119, Meiart, Nef_l3, TennaBob, JustFloid y Peter Morcilla; código de Aika, Meiart y ChezzarCat (`tcards.json`) |
+| Swing's Hell Tequilla | *Goddess Reflux Funkin* (demo; `goddess-femme`, Codename Engine) | DJNoiseKitty | Wakame | Dirección y arte de Enoki; código de LiruSapphire; voz de Okuto; música del menú de Buruaru (`credits.xml`). Femme es de *Drunken Goddess Reflux* |
 | SteamUnlocked | *Bikini Horrors* | ChezzarCat, Ug32t, ShashiCandy, Cencory | ShashiCandy, Ug32t | Arte de Peter Morcilla; código de Ug32t; Isaac, Meat Boy, el caballero del castillo y Galaga son de *The Binding of Isaac*, *Super Meat Boy*, *Castle Crashers* y *Galaga* (*deducido*) |
 | Barnacles | *Bikini Horrors* | ShashiCandy | Meiart | Arte de Alhambrito119, Meiart y Nef_l3; código de ChezzarCat, Aika y Meiart; Rainbow Dash y Sans parodian a *My Little Pony* (Hasbro) y a *Undertale* (Toby Fox), y los 14 vídeos del final son memes de internet sin autor conocido (*deducido*) |
 | Miles de Likes | *Bikini Horrors* | Cencory, MarMar | ChezzarCat | Arte de Moon y JustFloid; código de ChezzarCat; parodia de *Five Nights at Freddy's* (Scott Cawthon) y de la interfaz de YouTube |
@@ -90,7 +92,7 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 | TR-BK | *Evil B01-K1LL3R* (la misma carpeta y la misma licencia que Killbind) | Rozebud | no consta | Los de Killbind; los sonidos de la entrada, del mod |
 | Killbind | *Evil B01-K1LL3R* (la misma carpeta y la misma licencia: «no ai okay alright buddy»; el usuario decidió portarla sabiéndolo) | Speedz | no consta | Los de Launch Sequence; BF, los muñecos de Dad y Einhoff, el apagado de la tele y la X, del mod |
 | Night of Nights (Classic) | *FNF 2024 Copy-Paste* (build de Psych 0.7.2h con recreaciones de varios mods, pack «Miku», semana 4 «KeroKero Underground»; no dice de dónde sale cada una) | no consta (arreglo de *Night of Nights*, de beatMARIO, sobre *Flowering Night*, de ZUN: *deducido*) | no consta | Sakuya, el escenario, GF y el esqueleto del game over, del pack (sin autor); BF, el de *Hatsune Miku: Project Funkin*; evento Cinematics de RamenDominoes y contador de combo de SilverSpringing, rehechos; Sakuya Izayoi es de *Touhou Project* (ZUN / Team Shanghai Alice) |
-| Su Vecindad, Blackened, Power Hour, Daisuki | *FNF 2024 Copy-Paste* (la misma build, packs «Zmemes» y «Main»; no dice de dónde sale cada una ni quién las hizo) | no consta | no consta | Personajes, escenarios, rótulo y scripts, del pack (sin autor; los scripts, rehechos). Blackened es de *FNF: Non-Stop Debate* y *Danganronpa V3* (Spike Chunsoft) (*deducido*); Su Vecindad parodia *El Chavo del 8* (*deducido*) |
+| Su Vecindad, Blackened, Power Hour, Daisuki | *FNF 2024 Copy-Paste* (la misma build, packs «Zmemes» y «Main»; no dice de dónde sale cada una ni quién las hizo) | no consta | no consta | Personajes, escenarios, rótulo y scripts, del pack (sin autor; los scripts, rehechos). Blackened es de *FNF: Non-Stop Debate* y *Danganronpa V3* (Spike Chunsoft) (*deducido*); Power Hour es de *Twinsomnia (Boy 'n' Girl)*, según los vídeos de ese mod (24/12/2026); Su Vecindad parodia *El Chavo del 8* (*deducido*) |
 | Perfect Math | *Cirno's Funky Rappin'* (Psych 0.6.2; créditos dentro de su exe) | FriedFrick (sobre *Cirno's Perfect Math Class*, de IOSYS: *deducido*) | Ult | Sector (programación y animación), Egg Overlord (arte); Cirno es de *Touhou Project* (ZUN / Team Shanghai Alice) |
 | High School Conflict, Your Reality (Takeover Mix), Poems n' Thorns, Your Demise, Beathoven (Natsuki Mix), It's Complicated (Sayori Mix), Crucify (Yuri Mix), Glitcher (Monika Mix), Epiphany, Epiphany (Lyrics) | *Friday Night Funkin': Doki Doki Takeover Plus* (Team TBD; motor propio derivado de Kade Engine, código en GitHub con licencia Apache 2.0; autores de cada canción en su `meta.json`) | GGalactigal (HSC), Unstorm (Your Reality), Saruky (Poems n' Thorns), DPZ (Your Demise) | los del mod (Team TBD) | Monika, Senpai, el dúo y BF/GF pixel nuevos, el colegio maldito, sus flechas (también las markov), chispazos, HUD, pausa y logo, del mod. Escenario del colegio y chicas del fondo de la semana 6 de *Friday Night Funkin'*. *Doki Doki Literature Club* es de Team Salvato |
 | Markov | *Friday Night Funkin': Doki Doki Takeover BAD ENDING* (Team TBD; Psych Engine 0.5.1 modificado, código en GitHub con licencia Apache 2.0) | Matt$ ("Musician - STAGNANT and MARKOV" en su `CreditsState.hx`) | DiscWraith *(deducido: el único "Charting" de sus créditos)* | Yuri (armario, de cerca, loca y con sangre), la GF de Markov, BF triste y el de su game over, fondos (sala del vacío, boceto, papel, armario), ojos de Markov, viñeta, flechas, chispazos, calificaciones, estática (`StaticShader`) y música del game over, del mod. *Doki Doki Literature Club* es de Team Salvato |
@@ -420,7 +422,7 @@ Reimu Hakurei, Marisa Kirisame y Daiyousei son de *Touhou Project* (ZUN / Team S
 
 - **Mapa**: estética del `WarpState.hx` de *Mario's Madness* V2 (código de Dewott y el equipo de MM): marco
   `warpzone/overworld_overlay` y la fuente `smwWORLDS.TTF` (repo de MM; "Super Mario World" de
-  David Fens). El mosaico es nuestro (el de MM usaba
+  David Fens; a la copia del juego se le bajó el punto a la línea y se le puso el apóstrofo recto, 25/12/2026). El mosaico es nuestro (el de MM usaba
   openfl.MosaicShader). Super Mario World es de Nintendo.
 - **Tutorial de la primera vez** (14/12/2026): el cuadro de bienvenida del mapa de MM (`warpzone/bfintro`: su BF, con nuestra pradera
   detrás), su tecla ENTER (`warpzone/enter`) y los sonidos `message`, `owCuts/enter` y `accept`. El texto es nuestro.
@@ -449,3 +451,38 @@ Reimu Hakurei, Marisa Kirisame y Daiyousei son de *Touhou Project* (ZUN / Team S
 - **Página de la tienda**: fotos y memes de fumos de Reimu Hakurei que pasó el usuario (los peluches son de Gift y ANGELTYPE; los memes, de la comunidad); las cejas de la enfadada, añadidas.
 - **Voz y risa**: los sonidos que pasó el usuario.
 - **Game over por defecto**: calavera y música (`mario_gameovernew`, `mario_retry`) de *Mario's Madness* V2.
+
+## Correcciones del 24/12/2026
+
+- **Raymond**: los dibujos nuevos los hizo GPT con el diseño del usuario; el ojo cerrado del hartazgo, rehecho sobre el suyo.
+- **Secciones de alma**: lanzas, fuego, arañas, rosquillas, cruasanes, Gaster Blaster, las almas de colores y sus sonidos son de *Undertale* (Toby Fox), por
+  `Giaxeri/Determination-Battle-Simulator` (los originales, en `art/soul_source/`). El hielo y el huevo son nuestros, y los patrones también.
+- **Hojas de dibujo**: la idea es de *Vs FrickBears 3*; el papel, el lápiz, los dibujos y los sonidos son nuestros (`tools/build_sketches.py`).
+- **Maldiciones**: iconos de GPT sobre los nuestros (24/12/2026). La campana del aviso, de *Undertale*.
+- **Cuchillo del game over** (`knife_death`): mezcla del golpe de *Entity* (`notes/slash_hit`) y del cuchillo de REQUITAL, de *Vs Sonic.exe*.
+- **Vídeos del game over de Vocaloid**: los memes del pack de Teto (`qsych-teto-pack/mods/teto`): Miku en *GTA San Andreas* y «Teto word of the day». El de Teto lleva la firma `annaberuuuu` en la imagen; del de Miku, el pack no dice de quién es. La mascota de Miku que se cae, de *Hatsune Miku: Project Funkin'*, con World is Mine. De YouTube: [Hatsune Miku is FINALLY in Fortnite](https://www.youtube.com/watch?v=1m2sYeTDWzc) (ThatOneGuy'sAnimations), [Eres como Miku?](https://www.youtube.com/shorts/i4pAxJMfM9A) y [Tulio no quiere a Miku](https://www.youtube.com/shorts/iesaXOi93hU) (MikuMex20), [Teto da una valiosa lección](https://www.youtube.com/shorts/PiisVbtfszg) (Teto Explica, Juega, Come y Reacciona), [Teto jockey animation meme](https://www.youtube.com/watch?v=paxfXEDBE80) (Kasane_teto958), [S-S-Six Seven](https://www.youtube.com/shorts/tUaFczjtlLk) y [The bench is wet](https://www.youtube.com/shorts/6CH9RR3HZ6Q) (Sonnick; audio del segundo, @barnakull0401).
+
+## Tiendas, historia y mecánicas (24/12/2026)
+
+- **Tienda de Femme**: dibujos, sonidos y música de *Drunken Goddess Reflux* (Enoki y su equipo), de la copia del usuario, y de su mod *Goddess Reflux Funkin*. **Spongephanes**: *Bikini Horrors* (ChezzarCat); su música, `gnomes_garden`.
+- **Tienda de Tetoling**: las 100 Tetos con ropa distinta, de la hoja que pasó el usuario; su música, `rabbit-time`. El BF, el micrófono y las notas del quiz, del juego y de sus mods.
+- **Música de Raymond y sus batallas** (`tools/story_music.py`): *Touhou 6 a 11* (ZUN), *Hero of Ice Fairy* y mods que ya estaban (Whitty, Doki Doki Takeover, Hex, Dustin), uno por escena; la tabla, en `docs/specs/raymond.md`.
+- **Barra de los contadores** (`images/meters`): la barra de rabia de *V.S. Whitty X-PANSION* (Overhead Pico Mix), en cinco colores; los iconos de encima, nuestros, a su estilo.
+- **Letras de la tienda de Femme** (`tools/build_shops.py`): Noto Serif SC (Adobe y Google) y Barlow (The Barlow Project Authors), recortadas; las dos, SIL Open Font License 1.1.
+- **Créditos largos** (`tools/build_staff_roll.py`): la música (`creditsroll`), la letra (`sonic4.ttf`, que es Eurostile, de URW) y la idea de los fondos, de *Vs Sonic.EXE* (restauración del Unofficial Dev Team). Las capturas son de esta build.
+- **Mecánicas con dibujos de otros mods** (`tools/build_mechanics_art.py`):
+
+| Mecánica | Dibujo | De dónde |
+|---|---|---|
+| Bombas de Whitty | Bob-omb | *Mario's Madness* V2, `bombMario_NOTE_assets` |
+| Shotgun Shell: la mira y el cargador | Shoot Note · Bullet Ammo | *Gorefield* · *Mario's Madness* V2 |
+| Unbeatable: patos | Los del *Duck Hunt* | *Mario's Madness* V2, `mario/beatus` |
+| Paranoia: caparazón | El rojo, y su rebote | *Mario's Madness* V2, `modstuff/redshell` |
+| Override y Unbeatable: interferencias | Notas glitcheadas | *Pibby: Apocalypse* |
+| Static: sin señal | La nieve de tele | *Bikini Horrors*, `stages/remote/static` |
+| Markov: ojos · Power Hour: el ojo que se cierra | `MarkovEyes` · `eyeBlinking` | *Doki Doki Takeover BAD ENDING* · *Mid-Fight Masses* |
+| Demise: el monstruo | `godhand` | *Bikini Horrors* (Rumbeling) |
+| Larping the Rooms: puerta | El arco de You Are | *Friday Night Dustin'* |
+
+- `OfferingBox.exe` lleva dentro el cargador de **WebView2** de Microsoft (licencia tipo BSD, en el paquete `Microsoft.Web.WebView2` de nuget.org).
+- La lasaña de Cataclysm, la tarjeta del quiz de Mesmerizer y sus fichas son de GPT. Los demás (corazones, pastillas, nubes, pinchos, llave, risas...), nuestros.

@@ -121,6 +121,9 @@ class ChocolateMilkStage extends SunkyStage
 		play.addCharacterToList('chocolate-milk-sunky-classic', 1);
 		play.addCharacterToList('chocolate-milk-bf-classic', 0);
 		play.addCharacterToList('chocolate-milk-bf-special', 0);
+		// los del principio, a los que se vuelve: no estan en la lista
+		play.addCharacterToList('chocolate-milk-sunky', 1);
+		play.addCharacterToList('chocolate-milk-bf', 0);
 	}
 
 	/** Una imagen a pantalla completa de arriba del todo, centrada en la ventana y a oscuras. */

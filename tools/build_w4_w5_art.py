@@ -1,7 +1,7 @@
 """Dibujos y sonidos propios de las mecanicas de W4 y W5 (23/12/2026). Escribe:
   assets/shared/images/w4/  clap, clap-strum, clap-burst (palmas de Execution Clap), followers y notice (Rot for Clout), flames (Gospel)
   assets/shared/images/w5/  mirror (aviso de Split Dance), heat (termometro de Launch Sequence)
-  assets/shared/images/atrocity/bone.png, assets/shared/images/paranoia/shell.png (lo que tiran los rivales)
+  assets/shared/images/atrocity/bone.png y bone-e.png, assets/shared/images/paranoia/shell.png (lo que tiran los rivales)
   assets/shared/images/items/catnip_cat.png (el gato que gira del objeto Catnip)
   assets/shared/sounds/w4/  clap.ogg, notice.ogg
 Uso: python tools/build_w4_w5_art.py   (los sonidos, con el ffmpeg de Krita)
@@ -168,21 +168,26 @@ def heat():
     save(img, 'w5/heat.png', (64, 318))
 
 
-def bone():
+def bone(name, pale, shade, shine):
+    """Un femur como los de los esqueletos de Atrocity (skelliebros.png): cana recta, cabezas con aristas, sombra plana abajo y borde negro."""
     n, m = 190 * S, 84 * S
+    shape = [(38, 33), (30, 22), (18, 16), (7, 21), (6, 33), (13, 41), (5, 50), (9, 63), (22, 68), (34, 60), (42, 52),
+             (148, 50), (157, 60), (169, 67), (181, 61), (184, 49), (175, 41), (183, 31), (179, 19), (166, 16), (155, 23), (149, 33)]
+    dark = [(13, 41), (5, 50), (9, 63), (22, 68), (34, 60), (42, 52), (148, 50), (157, 60), (169, 67), (181, 61), (184, 49), (175, 41),
+            (166, 52), (152, 44), (40, 45), (26, 53)]
     img = Image.new('RGBA', (n, m), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    pale, shade = (226, 205, 200, 255), (176, 134, 136, 255)
-    knobs = [(36, 26), (32, 56), (154, 26), (158, 56)]
-    for grow, color in ((6, INK), (0, pale)):
-        capsule(d, (40 * S, 41 * S), (150 * S, 41 * S), (11 + grow) * S, color)
-        for x, y in knobs:
-            r = 16 + grow
-            d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=color)
-    capsule(d, (52 * S, 47 * S), (138 * S, 47 * S), 3.4 * S, shade)
-    for x, y in ((32, 62), (158, 62)):
-        d.arc([(x - 11) * S, (y - 14) * S, (x + 11) * S, (y + 6) * S], 20, 160, fill=shade, width=4 * S)
-    save(img, 'atrocity/bone.png', (190, 84))
+    pts = [(x * S, y * S) for x, y in shape]
+    d.polygon(pts, fill=(0, 0, 0, 255))
+    for a, b in zip(pts, pts[1:] + pts[:1]):
+        d.line([a, b], fill=(0, 0, 0, 255), width=9 * S)
+        d.ellipse([a[0] - 4.5 * S, a[1] - 4.5 * S, a[0] + 4.5 * S, a[1] + 4.5 * S], fill=(0, 0, 0, 255))
+    d.polygon(pts, fill=pale)
+    d.polygon([(x * S, y * S) for x, y in dark], fill=shade)
+    d.line([(52 * S, 38 * S), (112 * S, 37 * S)], fill=shine, width=3 * S)
+    d.line([(24 * S, 26 * S), (31 * S, 34 * S)], fill=(0, 0, 0, 255), width=3 * S)
+    d.line([(163 * S, 27 * S), (157 * S, 35 * S)], fill=(0, 0, 0, 255), width=3 * S)
+    save(img, 'atrocity/%s.png' % name, (190, 84))
 
 
 def shell():
@@ -272,9 +277,11 @@ if __name__ == '__main__':
     rot_for_clout()
     flames()
     split_dance()
-    heat()
-    bone()
+    bone('bone', (142, 82, 89, 255), (80, 48, 42, 255), (176, 176, 190, 255))
+    bone('bone-e', (204, 204, 204, 255), (146, 184, 204, 255), (232, 238, 244, 255))
     shell()
     cat()
     sounds()
     print('hecho')
+    import apply_remaster  # los objetos redibujados por GPT, encima de los de aqui
+    apply_remaster.main()

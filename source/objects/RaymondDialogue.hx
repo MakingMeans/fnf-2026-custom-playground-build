@@ -2,7 +2,6 @@ package objects;
 
 import flixel.group.FlxSpriteGroup;
 import flixel.text.FlxText;
-import openfl.geom.Rectangle;
 
 /**
  * Lo que dice Raymond, letra a letra y con su pitido (24/12/2026): en un cuadro de Undertale con su nombre en una pestana o, sin cuadro,
@@ -20,6 +19,11 @@ class RaymondDialogue extends FlxSpriteGroup
 	public var finished(default, null):Bool = true;
 	/** El triangulo de «sigue», al acabar la frase. */
 	public var arrow:Bool = true;
+
+	/** Mas aguda o mas grave que la de ella (las almas, cada una con la suya). */
+	public var pitch:Float = 1;
+	/** Otra voz: el sonido, desde que numero, hasta cual y el volumen (objects/FileActor.VOICES); null, la suya. */
+	public var samples:Array<Dynamic> = null;
 
 	var framed:Bool;
 	var tab:FlxSprite;
@@ -62,10 +66,8 @@ class RaymondDialogue extends FlxSpriteGroup
 		}
 		add(body = UndertaleUI.text(x + (framed ? 72 : 0), y + 24, width - (framed ? 108 : 0), '', FlxColor.WHITE, LEFT, SIZE));
 
-		arrowMark = new FlxSprite(x + width - 46, y + height - 36).makeGraphic(20, 12, FlxColor.TRANSPARENT, true);
-		for (i in 0...6) arrowMark.pixels.fillRect(new Rectangle(i * 2 - (i > 4 ? 1 : 0), i * 2, 20 - i * 4 + (i > 4 ? 2 : 0), 2), FlxColor.WHITE);
-		arrowMark.dirty = true;
-		add(arrowMark);
+		// sin cuadro, debajo y en el centro, como el texto
+		add(arrowMark = framed ? UndertaleUI.arrow(x + width - 46, y + height - 36) : UndertaleUI.arrow(x + width / 2 - 10, y + height + 24));
 
 		for (i in 0...3)
 		{
@@ -78,12 +80,20 @@ class RaymondDialogue extends FlxSpriteGroup
 	}
 
 	/** El nombre de la pestana ('???' hasta que se presenta). */
-	public function setName(name:String)
+	public function setName(name:String, color:FlxColor = NAME_COLOR)
 	{
 		tabText.text = name;
+		tabText.color = color;
 		var width:Int = Std.int(tabText.width) + 44;
 		tab.loadGraphic(UndertaleUI.box(0, 0, width, 52).graphic);
 		tab.setPosition(left, top - 46);
+	}
+
+	/** Sin decir quien es: ni pestana ni cara, solo su voz y todo del color de su nombre («La luz de casa»). */
+	public function hideName()
+	{
+		for (spr in [tab, tabText]) remove(spr, true).destroy(); // ocultarla no basta: al ensenar el grupo se ve todo
+		star.color = body.color = NAME_COLOR;
 	}
 
 	public function say(text:String, tone:String = '')
@@ -141,17 +151,22 @@ class RaymondDialogue extends FlxSpriteGroup
 	/** Segundos que pasan tras la letra `i`: mas al acabar una frase y algo mas en las comas. */
 	function delay(i:Int):Float
 	{
-		var letter:Float = tone == 'laugh' ? 0.032 : tone == 'creepy' ? 0.095 : 0.045;
-		var end:Bool = i + 1 >= full.length || full.charAt(i + 1) == ' ' || full.charAt(i + 1) == '\n';
+		return pause(full, i, tone == 'laugh' ? 0.032 : tone == 'creepy' ? 0.095 : 0.045);
+	}
+
+	/** Lo mismo con cualquier texto y a `letter` segundos por letra (lo usan tambien los cuadros de los eventos del mapa). */
+	public static function pause(text:String, i:Int, letter:Float):Float
+	{
+		var end:Bool = i + 1 >= text.length || text.charAt(i + 1) == ' ' || text.charAt(i + 1) == '\n';
 		if (!end) return letter;
-		return letter * ('.!?'.indexOf(full.charAt(i)) > -1 ? 8 : full.charAt(i) == ',' ? 4 : 1);
+		return letter * ('.!?'.indexOf(text.charAt(i)) > -1 ? 8 : text.charAt(i) == ',' ? 4 : 1);
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
 		blink += elapsed;
-		arrowMark.visible = arrow && finished && full != '' && blink % 0.8 < 0.5;
+		arrowMark.visible = arrow && finished && full != '' && UndertaleUI.blink(blink);
 		if (finished) return;
 
 		timer -= Math.min(elapsed, 0.1);
@@ -166,14 +181,19 @@ class RaymondDialogue extends FlxSpriteGroup
 		if (shown >= full.length) finished = true;
 	}
 
-	static inline function isLetter(code:Int):Bool
+	public static inline function isLetter(code:Int):Bool
 		return code >= 48 && code <= 57 || code >= 65 && code <= 90 || code >= 97 && code <= 122 || code >= 192;
 
 	/** Suena una letra si y otra no. */
 	function blip()
 	{
+		if (samples != null)
+		{
+			FlxG.sound.play(Paths.sound(samples[0] + FlxG.random.int(samples[1], samples[2])), samples[3]);
+			return;
+		}
 		var voice:FlxSound = voices[nextVoice++ % voices.length];
-		voice.pitch = tone == 'laugh' ? 1.12 : tone == 'creepy' ? 0.8 : 1;
+		voice.pitch = pitch * (tone == 'laugh' ? 1.12 : tone == 'creepy' ? 0.8 : 1);
 		voice.play(true);
 	}
 

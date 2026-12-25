@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="w8_props.png">
+	<SubTexture name="prop0" x="0" y="0" width="18" height="16"/>
+	<SubTexture name="back0" x="24" y="0" width="18" height="16"/>
+	<SubTexture name="hole0" x="48" y="0" width="18" height="16"/>
+	<SubTexture name="prop1" x="0" y="24" width="17" height="18"/>
+	<SubTexture name="back1" x="24" y="24" width="17" height="18"/>
+	<SubTexture name="hole1" x="48" y="24" width="17" height="18"/>
+	<SubTexture name="prop2" x="0" y="48" width="18" height="18"/>
+	<SubTexture name="back2" x="24" y="48" width="18" height="18"/>
+	<SubTexture name="hole2" x="48" y="48" width="18" height="18"/>
+	<SubTexture name="prop3" x="0" y="72" width="18" height="18"/>
+	<SubTexture name="back3" x="24" y="72" width="18" height="18"/>
+	<SubTexture name="hole3" x="48" y="72" width="18" height="18"/>
+	<SubTexture name="prop4" x="0" y="96" width="16" height="17"/>
+	<SubTexture name="back4" x="24" y="96" width="16" height="17"/>
+	<SubTexture name="hole4" x="48" y="96" width="16" height="17"/>
+</TextureAtlas>

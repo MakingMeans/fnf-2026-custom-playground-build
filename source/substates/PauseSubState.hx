@@ -410,6 +410,7 @@ class PauseSubState extends MusicBeatSubstate
 		PlayState.instance.canResync = false;
 		Mods.loadTopMod();
 		if (backend.RaymondFinale.playing != null) backend.RaymondFinale.leave(true); // espera en el nodo de Unbeatable
+		else if (backend.Shops.dueling != null) backend.Shops.duelOver(false);
 		else if(states.OverworldState.fromOverworld)
 			states.OverworldState.backToOverworld(); // el mapa pone su musica
 		else

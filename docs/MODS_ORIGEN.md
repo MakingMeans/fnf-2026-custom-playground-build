@@ -30,6 +30,7 @@ anteriores usan el nombre viejo. Los scripts de `tools/` piden cada mod con `mod
 | `field` | `gorefield` | Gorefield | Codename | Mod a la vista (`mods/gorefield`) | Sí: https://github.com/lunarcleint/gorefield |
 | `dustin` | `friday-night-dustin` | Friday Night Dustin' | Codename | Mod a la vista (`mods/dustin`) | No hace falta |
 | `sponge` | `bikini-horrors` | Bikini Horrors | Codename | Mod a la vista (`mods/bikini-horrors`) | No hace falta |
+| (nuevo, 24/12) | `goddess-femme` | Goddess Reflux Funkin (demo) | Codename | Mod a la vista (`mods/Drunkness`) | No hace falta |
 | `ourple` | `vs-ourple-guy` | Vs Ourple Guy | Psych 0.6 (`VsOurpleGuy.exe`) | En el exe y en sus Lua | No |
 | `teto1` | `qsych-teto-pack` | Pack del Qsych Engine (YARARARA y otros de Teto y Miku) | Qsych (Psych 1.0.4) | Mod a la vista | No hace falta |
 | `clubpe` | `clubp-literature` | ClubP Literature (World of Chaos) | Codename | Mod a la vista | No hace falta |

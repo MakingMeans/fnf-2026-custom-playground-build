@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "femmeIDLE",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-154.38,
+				-355.5
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "femmeDOWN",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-154.38,
+				-373.25
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "femmeLEFT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				244.12,
+				-318.74
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "femmeRIGHT",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-368.12,
+				-336.5
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "femmeUP",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				96.12,
+				-214.75
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/goddess-femme/femme",
+	"position": [
+		10.0,
+		-600.0
+	],
+	"healthicon": "femme",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		67,
+		123
+	],
+	"camera_position": [
+		563.5,
+		66.0
+	],
+	"sing_duration": 3.636,
+	"scale": 1.5,
+	"vocals_file": ""
+}

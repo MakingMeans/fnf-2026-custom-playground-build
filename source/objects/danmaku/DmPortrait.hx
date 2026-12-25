@@ -115,27 +115,26 @@ class DmTalker extends FlxSprite
 }
 
 /**
- * El arte de carta con las medidas y los tiempos de ZUN (23/12/2026, pedido del usuario; sacados de los guiones de animacion de Touhou 8 y 11, ver
- * `docs/specs/danmaku.md`). Va en `camField`, por encima del fondo y **por debajo** de las balas.
+ * El arte de carta con las medidas y los tiempos de Touhou 11 (24/12/2026, maquetas 1 y 2 aprobadas por el usuario; sacados de sus guiones de animacion,
+ * ver `docs/specs/danmaku.md`). Va en `camField`, por encima del fondo y **por debajo** de las balas.
  *
- * - **La jefa, al declarar una carta** (la misma en los Touhou 11, 14 y 16): entra en negro por arriba a la derecha y coge su color en medio segundo; cruza
- *   muy despacio el centro del campo y sale por abajo a la izquierda volviendo al negro. 2,5 s, sin transparencia y a velocidad fija.
- * - **La jugable, al usar una bomba** (la de Touhou 8; desde el 10 ya no sale nadie): a la izquierda, a media transparencia y subiendo poco a poco.
+ * - **La jefa, al declarar una carta**: entra en negro por arriba a la derecha y a 0,5 s esta en el centro y a color; casi quieta hasta los 2 s; a los 2,5 s se
+ *   ha ido por la izquierda, otra vez en negro. Sin transparencia.
+ * - **La jugable, al usar una bomba** (en Touhou 11 no sale nadie; aqui, el lenguaje de la jefa en espejo): de abajo a la izquierda a arriba a la derecha y
+ *   algo transparente. Marisa va por delante de su rayo.
  *
- * Los dibujos (tools/danmaku_portraits.py) ya vienen a su tamano de pantalla: ocupan un quinto del campo, como los suyos.
+ * Los dibujos (tools/danmaku_portraits.py) ya vienen a su tamano de pantalla: el 95 % del alto del campo.
  */
 class DmCutIn extends FlxSprite
 {
 	static inline final SIZE:Float = 0.5; // el campo va a x2: asi cada pixel del dibujo es uno de la pantalla
 	static inline final TIME:Float = 2.5;
 	static inline final IN:Float = 0.5;
-	/** El camino de la jefa: segundo y centro del dibujo, en tantos por uno del campo. */
-	static final PATH:Array<Array<Float>> = [[0, 1.54, 0.16], [IN, 0.54, 0.48], [TIME - IN, 0.46, 0.52], [TIME, -0.54, 0.88]];
-	static inline final BOMB_X:Float = 0.375;
-	static inline final BOMB_FROM:Float = 0.86;
-	static inline final BOMB_TO:Float = 0.38;
-	static inline final BOMB_ALPHA:Float = 0.5;
-	static inline final BOMB_FADE:Float = 1; // lo que tarda en irse
+	/** Los caminos: segundo, centro y borde de arriba del dibujo, en tantos por uno del campo. */
+	static final PATH:Array<Array<Float>> = [[0, 1.5, -0.186], [IN, 0.5, 0.028], [TIME - IN, 0.417, 0.064], [TIME, -0.583, 0.278]];
+	static final BOMB_PATH:Array<Array<Float>> = [[0, -0.5, 0.448], [IN, 0.47, 0.078], [TIME - IN, 0.55, 0.043], [TIME, 1.55, -0.172]];
+	static inline final BOMB_ALPHA:Float = 0.72;
+	static inline final BOMB_ALPHA_MARISA:Float = 0.85;
 
 	var isBoss:Bool;
 	var fieldW:Float;
@@ -180,6 +179,7 @@ class DmCutIn extends FlxSprite
 		scale.set(SIZE, SIZE);
 		updateHitbox();
 		time = 0;
+		if (!isBoss) alpha = who == 'marisa' ? BOMB_ALPHA_MARISA : BOMB_ALPHA;
 		place();
 		visible = true;
 	}
@@ -200,19 +200,12 @@ class DmCutIn extends FlxSprite
 
 	function place()
 	{
-		var cx:Float = BOMB_X;
-		var cy:Float = FlxMath.lerp(BOMB_FROM, BOMB_TO, time / TIME);
-		if (isBoss)
-		{
-			var i:Int = 0;
-			while (time > PATH[i + 1][0]) i++;
-			var k:Float = (time - PATH[i][0]) / (PATH[i + 1][0] - PATH[i][0]);
-			cx = FlxMath.lerp(PATH[i][1], PATH[i + 1][1], k);
-			cy = FlxMath.lerp(PATH[i][2], PATH[i + 1][2], k);
-			var lit:Float = Math.min(1, Math.min(time, TIME - time) / IN);
-			color = FlxColor.fromRGBFloat(lit, lit, lit);
-		}
-		else alpha = BOMB_ALPHA * Math.min(1, Math.min(time / IN, (TIME - time) / BOMB_FADE));
-		setPosition(cx * fieldW - width / 2, cy * fieldH - height / 2);
+		var path:Array<Array<Float>> = isBoss ? PATH : BOMB_PATH;
+		var i:Int = 0;
+		while (i < path.length - 2 && time > path[i + 1][0]) i++;
+		var k:Float = (time - path[i][0]) / (path[i + 1][0] - path[i][0]);
+		var lit:Float = FlxMath.bound(Math.min(time, TIME - time) / IN, 0, 1);
+		color = FlxColor.fromRGBFloat(lit, lit, lit);
+		setPosition(FlxMath.lerp(path[i][1], path[i + 1][1], k) * fieldW - width / 2, FlxMath.lerp(path[i][2], path[i + 1][2], k) * fieldH);
 	}
 }

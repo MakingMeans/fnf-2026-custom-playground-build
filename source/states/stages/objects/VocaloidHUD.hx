@@ -67,7 +67,7 @@ class VocaloidHUD
 		{
 			spr.antialiasing = ClientPrefs.data.antialiasing;
 			spr.alpha = ClientPrefs.data.healthBarAlpha;
-			spr.visible = !ClientPrefs.data.hideHud;
+			spr.visible = !Curses.hudHidden();
 			play.uiGroup.insert(index, spr);
 		}
 		update();

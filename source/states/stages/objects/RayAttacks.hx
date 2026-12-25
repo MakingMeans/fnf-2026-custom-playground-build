@@ -239,7 +239,7 @@ class RayAttacks
 		drawBeam();
 		play.camGame.shake(0.006, 0.18);
 		play.camHUD.shake(0.002, 0.18);
-		if (play.cpuControlled && !noDodge) dodge();
+		if (play.autoMechanics && !noDodge) dodge();
 		else saved();
 		// se pregunta otra vez al llegar: quien esquivo un poco pronto puede haber vuelto ya a su sitio
 		new FlxTimer().start(HIT_DELAY / play.playbackRate, function(_) if (!saved()) hit(teach));

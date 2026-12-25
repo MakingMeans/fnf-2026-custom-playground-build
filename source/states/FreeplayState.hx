@@ -74,6 +74,8 @@ class FreeplayState extends MusicBeatState
 	var unlockedSongs:Int = 0;
 	var codeLocked:Array<String> = [];
 	var raymondLocked:Array<String> = [];
+	/** Las dos canciones de los duelos de las tiendas: se abren al ganar a su dueno. */
+	var duelLocked:Array<String> = [];
 
 	private static var curSelected:Int = 0;
 	static var curGroup:Int = 0;
@@ -146,6 +148,7 @@ class FreeplayState extends MusicBeatState
 		// las canciones de Freeplay nunca son del overworld: si quedaba la marca de una cancion del
 		// mapa (p. ej. tras pasar por el editor de charts), no debe completar ningun nodo
 		OverworldState.fromOverworld = false;
+		backend.Shops.dueling = null;
 
 		// al volver de una cancion se suelta todo lo suyo (16/12/2026: antes seguia en memoria hasta la siguiente)
 		if (Paths.freeOnNextMenu) Paths.clearAllMemory();
@@ -238,6 +241,8 @@ class FreeplayState extends MusicBeatState
 		for (song in codeLocked) locked.set(song, true);
 		raymondLocked = backend.Raymond.lockedSongs(); // las dos de su apuesta, hasta jugarlas con ella
 		for (song in raymondLocked) locked.set(song, true);
+		duelLocked = backend.Shops.lockedSongs();
+		for (song in duelLocked) locked.set(song, true);
 
 		var byId:Map<String, SongMetadata> = new Map<String, SongMetadata>();
 		var order:Array<SongMetadata> = [];
@@ -1024,7 +1029,7 @@ class FreeplayState extends MusicBeatState
 
 		if (song.locked)
 		{
-			setText(detNote, codeLocked.contains(song.id) ? 'enter its code to unlock it' : raymondLocked.contains(song.id) ? 'only Raymond can unlock it' : 'unlock it on the map');
+			setText(detNote, codeLocked.contains(song.id) ? 'enter its code to unlock it' : raymondLocked.contains(song.id) ? 'only Raymond can unlock it' : duelLocked.contains(song.id) ? 'beat a shopkeeper to unlock it' : 'unlock it on the map');
 			detNote.y = y + 6;
 			detNote.visible = true;
 			return;
@@ -1075,7 +1080,7 @@ class FreeplayState extends MusicBeatState
 			{
 				var text:FlxText = chipTexts[c];
 				text.size = 13;
-				setText(text, Std.string(song.mechanics[c]));
+				setText(text, backend.InputFormatter.withDodge(Std.string(song.mechanics[c])));
 				while (text.width + 12 > 226 && text.size > 9) text.size--;
 				var w:Int = Std.int(text.width + 12);
 				var box:FlxSprite = chipBoxes[c];

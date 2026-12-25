@@ -58,7 +58,7 @@
 | Notificación de móvil | `S/w4/notice.png` | 500x104 | build_w4_w5_art.py | aviso que tapa la pantalla |
 | Llamas (Gospel) | `S/w4/flames.png` | 640x1200 · 8 de 640x150 | build_w4_w5_art.py | fuego del borde |
 | Aviso MIRROR! (Split Dance) | `S/w5/mirror.png` | 420x150 | build_w4_w5_art.py | rótulo de aviso |
-| Termómetro (Launch Sequence) | `S/w5/heat.png` | 64x318 | build_w4_w5_art.py | medidor HEAT |
+| Termómetro (Launch Sequence) | ya no existe | — | build_mechanics_art.py | medidor HEAT: desde el 25/12/2026 es la barra de Whitty (`SongMeter`) |
 | Hueso (Atrocity) | `S/atrocity/bone.png` | 190x84 | build_w4_w5_art.py | hueso que te lanzan |
 | Caparazón (Paranoia) | `S/paranoia/shell.png` | 194x140 | build_w4_w5_art.py | rojo y negro con glitch |
 | Pétalo (Bake no Hana) | `S/w6/petal.png` | 510x230 · 3 de 170x230 | build_w6_w7_art.py | pétalo con un ojo que se abre |

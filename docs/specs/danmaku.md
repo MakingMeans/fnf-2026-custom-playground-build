@@ -17,6 +17,9 @@ Desde el 23/12/2026, las jugadoras, las jefas de los catorce castillos, Meiling 
   danmaku no supera el nivel; los caminos siguen dependiendo de la canción. La estrella se llena a la vista al volver de la canción del castillo. Las partidas que ya lo habían ganado
   desde el mapa la reciben al abrir el juego (`OverworldData.migrateDanmakuStars`). Nada la borra (la R del mapa no existe).
 - Después se puede repetir siempre desde **EXTRAS**, en el menú principal, donde cada nivel sale al llegar a su castillo (antes, `???`).
+- En el menú principal, EXTRAS se llama **DANMAKUS** desde el 25/12/2026; aquí y en el código sigue siendo EXTRAS (`ExtrasState`).
+- **Reimu empieza bloqueada** (24/12/2026): el primer danmaku se juega con Marisa, y ella se abre al vencer el primer castillo; también en las partidas ya empezadas.
+- Los jefes, en su última carta, salen con cero estrellas.
 - Los catorce están en EXTRAS (`DanmakuData.LIST`) y en el mapa. Los cinco primeros:
 
 | Nivel | Lugar | Jefa | Castillo |
@@ -195,7 +198,9 @@ Los dibujos son de Touhou 12.3, 13.5 y Soku2 (decisión del usuario; `docs/PLAN_
   cara de pixel de ToD a x4; quien no tenga nada, su sprite de combate.
 - **Tono de piel** (`tools/danmaku_skin.py`, que usa `danmaku_portraits.py`): los cuatro de Touhou 13.5 eran más amarillos que los de 12.3 y van **a medio camino** (`AMOUNT` 0,5; decisión del usuario, 23/12/2026),
   en todas las caras, los trajes de color y el arte de carta.
-- **Arte de carta** (`DmCutIn`): cruza el campo cuando la jefa declara una carta y cuando la jugable tira una bomba, siempre **debajo de las balas**. Tamaño y camino, los de ZUN (ver «Aspecto de Touhou 11»).
+- **Retrato de carta** (`DmPortrait`, 24/12/2026; antes, un recorte: `DmCutIn`): al declarar una carta, la jefa entera al 95 % del alto del campo entra de arriba a la derecha y en negro, a 0,5 s está en el centro y a color, casi quieta hasta los 2 s, y se va
+  por la izquierda. Detrás, un anillo de runas (`hud/rune_ring.png`) y los rótulos «Spell Card Attack!!» hacia abajo a la izquierda. El ataque y su reloj esperan a que acabe. Las medidas son las de los guiones de Touhou 11.
+- **La bomba de la jugable**, lo mismo en espejo y algo transparente, con su nombre abajo a la izquierda (`Spirit Sign "Fantasy Seal"`, `Love Sign "Master Spark"`). Allí no lo lleva: es como en Touhou 7 y 8 (él aprobó la maqueta 02).
 - **Bordes y tamaño** (`melt` y `fit` en `tools/danmaku_portraits.py`): el arte de carta ya no va pegado a una esquina, así que cada lado cortado en seco se funde (16 % de su tamaño; abajo, 32 %) y todos
   se escalan para cubrir el **20 % del campo** (`SPELL_COVER`), sin pasar del 72 % de ancho. Los PNG salen a su tamaño de pantalla: en el campo van a 0,5.
 - **Con cada traje**: los de color tienen sus retratos, su ilustración y su arte (`portraits/<quien>_<traje>/`, `cutins/<quien>_<traje>.png`); Kourindou y PC-98 usan los de siempre
@@ -237,12 +242,12 @@ Elegidas por el usuario en las maquetas (01A tarjetas, 02A dos pasos, 03A alas, 
   las demás, en gris. Una **estrella por carta de hechizo**, llena si se ha capturado; el cartel **«Clear'd!»** si se ha ganado. A la derecha, la jefa, su apodo, HiScore, Best Time, Spell Cards, Tries y su música. Un castillo sin
   visitar sale como «? ? ? ? ?» y su jefa, en negro. Caben cinco (`VISIBLE`); con más, la lista se desplaza de una en una, con el contador «n / 14» y triángulos.
 - **Player Select y Outfit Select** (`DanmakuSelectState`): primero la jugable (izquierda y derecha), con su ficha, velocidad, disparo y bomba; luego su traje (arriba y abajo), con el retrato en ese color y una ventana donde dispara
-  de verdad. Un traje sin comprar sale gris, con candado y «Sold by Gaster in World N» (sale de `shop` en `gaster_shop/items.json`). BACK vuelve un paso; desde el primero, a EXTRAS o al menú previo del mapa.
+  de verdad. Un traje sin comprar sale gris, con candado y «Sold by <dueño> in World N» (sale de `shop` en `gaster_shop/items.json`). BACK vuelve un paso; desde el primero, a EXTRAS o al menú previo del mapa.
   Orden de los trajes: el de siempre, Kourindou, PC-98 y los de color.
 - **Panel**: `frames/castleN.png` mide ahora 1280×720 (se dibuja a la mitad en una cámara a ×2): las alas del marco de TH11 del color del castillo, su nombre en kanji y su nombre en las franjas del pie. Los textos no se han movido.
 - **Rótulo de fase** (`buildTitle`, `showTitle`): el lema en grande, una raya, «Castle N» y su sitio, y al pie del campo «BGM.» con la música y su juego. Entra desde la derecha y se va a los 3,2 s. Sustituye al rótulo del centro
   (la frase `intro` del JSON ya no sale).
-- **Reintentar desde la jefa**: con el **Spell Bookmark** (key item de Gaster, W3, 1200 EXP; `Items.BOOKMARK`) y habiendo llegado a ella, el game over enciende «Keep at it & Rechallenge» («Retry from the Boss») y empieza en esa
+- **Reintentar desde la jefa**: con el **Spell Bookmark** (key item de la tienda de W3, 1200 EXP; `Items.BOOKMARK`) y habiendo llegado a ella, el game over enciende «Keep at it & Rechallenge» («Retry from the Boss») y empieza en esa
   opción. Vuelve a la jefa sin oleadas ni diálogo, con el poder con el que se llegó, las vidas y bombas de serie y la puntuación a cero (`DanmakuState.fromBoss`). Ganar así cuenta como victoria y da la estrella del castillo,
   pero **no** apunta el mejor tiempo.
 
@@ -262,8 +267,8 @@ posición (el centro del orbe) se redondea a pixel entero junto con la de la jug
 Al girar sin suavizar, el borde de 12 px cambia de píxel entre fotogramas (es lo que ToD tiene con su canvas, solo que allí lo suaviza).
 
 Las dos bombas borran todas las balas al salir y la hacen invulnerable mientras duran. Los trajes solo cambian los dibujos. Los recolores son un cambio de paleta
-sobre el dibujo nuevo (`PLAYERS` en `tools/danmaku_gpt.py`; lo ya comprado sigue valiendo) y los vende Gaster
-(`docs/specs/gaster-shop.md`) y, sin comprar, se ven en gris y no se puede empezar con ellos.
+sobre el dibujo nuevo (`PLAYERS` en `tools/danmaku_gpt.py`; lo ya comprado sigue valiendo) y los venden las tiendas
+(`docs/specs/shops.md`) y, sin comprar, se ven en gris y no se puede empezar con ellos.
 
 ## Comportamiento
 
@@ -454,23 +459,26 @@ Lo que el usuario eligió en la auditoría y vio en las maquetas `decidido/d05`,
 
 ## Las dos batallas de Raymond (24/12/2026)
 
-Secretas: no salen en EXTRAS ni en la lista de castillos, no apuntan visto, intentos, récords ni cartas en la partida, no dan estrella ni logros. Las abre su
-historia con `DanmakuState.startStory(level, doomed, onEnd)`; `onEnd(ganada)` se llama al acabar y quien llama decide a qué pantalla se va. Jugable y traje, los
-últimos elegidos, sin pantalla de elegir. Son de la historia los niveles que empiezan por `raymond`.
+Secretas: no salen en DANMAKUS ni en la lista de castillos, no apuntan visto, intentos, récords ni cartas en la partida, no dan estrella ni logros. Las abre su
+historia con `DanmakuState.startStory(level, doomed, onEnd)`; `onEnd(ganada)` se llama al acabar y quien llama decide a qué pantalla se va. Se juega con **la que
+más se usa** en los danmakus (`DanmakuData.mostUsed`), sin pantalla de elegir, y se puede cambiar en la pausa (CHANGE CHARACTER). Son de la historia los niveles que
+empiezan por `raymond`. Reimu y Marisa no entienden nada y Raymond no les contesta: le habla al jugador.
 
 | | `raymond1`, «Survive Raymond» | `raymond2`, «Last Resort» |
 |---|---|---|
-| Disparo y bombas | No (aviso «Your shots don't come out.») | Sí |
-| Música | Ninguna: `music/danmaku/raymond_ambient.ogg`, un zumbido grave | Dream Battle (Touhou 8, `danmaku/raymond2_boss`) |
-| Ataques | 5 cartas de tiempo (16, 18, 18, 20, 20 s); ella no tiene vida | 6 fases, 4 cartas, sin oleadas, poder 4 |
-| Extras | `survival`, `doomAt`, `doom`, `doomLines` | `glitch`: `DmGlitch` (tiras, ceros y unos y ventanas de error bajo las balas) |
+| Vidas | **Una**, sin estrellas en el panel | Las de siempre |
+| Disparo y bombas | Sin disparo al empezar (aviso «Your shots don't come out.»); vuelve a mitad. Bombas, nunca | Sí |
+| Música | Un zumbido grave (`raymond_ambient`) y, cuando vuelve el disparo, Necrofantasia (`raymond1_boss`) | The Iron Fist, de Hero of Ice Fairy (`raymond2_boss`) |
+| Ataques | Balas imposibles de esquivar desde el principio, para todos; después, sus cartas, y ya tiene vida | 6 fases, 4 cartas, sin oleadas, poder 4 |
+| Extras | `survival`, `doom`, `doomLines`, `rearmed` | `glitch`: `DmGlitch` (tiras, ceros y unos y ventanas de error bajo las balas) |
 | Game over | RESTART o salir (`onEnd(false)`) | Igual; reintentos infinitos |
 
-- **Reintento** (RESTART): sin el diálogo. En sus menús no existen CONTINUE, SAVE REPLAY ni CHANGE CHARACTER.
+- **El campo de fuerza** (`raiseShield`, `updateShield`; `hud/shield.png` y `shield_ring.png`): con star power suficiente, en el mismo instante en que empieza lo imposible sale un campo
+  amarillo alrededor de la jugable, que deshace lo que lo toca. Dura esa carta. Al acabarse vuelven la música y el disparo («Your shots are back.») y ya se le puede hacer daño.
+- **Reintento** (RESTART): sin el diálogo. En sus menús no existen CONTINUE ni SAVE REPLAY.
 - **Ganada**: sin STAGE CLEAR; sus frases (`win`), fundido a negro y `onEnd(true)`.
-- **La imposible** (`doomed`, solo `raymond1`): igual hasta los 28 s; ahí se suman los patrones de `doom` y, 9 s después, corros cerrados alrededor de la jugable
-  cada 1,7 s (112 balas a 8 px: no cabe el punto de impacto). Desde los 28 s un golpe la acaba, queden las vidas que queden. Sin menú: negro, su risa, sus frases
-  (con su pista del star power; avanzan con ENTER, nunca solas) y `onEnd(false)`. Si en vez de caer se sale desde la pausa, `DanmakuState.storyQuit` es true y no cuenta como derrota: la batalla espera en su nodo. La última carta no termina nunca.
+- **La imposible** (`doomed`, solo `raymond1`): sin star power bastante no hay campo de fuerza, y el primer golpe la acaba. Sin menú: negro, su risa, sus frases (`doomLines`, sin
+  decir qué falta; avanzan con ENTER, nunca solas) y `onEnd(false)`. Si en vez de caer se sale desde la pausa, `DanmakuState.storyQuit` es true y no cuenta como derrota: la batalla espera en su nodo.
 - **Ella**: la Reimu rival de Touhou 8 recoloreada en negro, en los dos juegos de dibujos; retratos y arte de carta, de `images/raymond/`; balas propias
   (amuletos, agujas, orbes y yin-yang en negro, morado y rojo, `data/danmaku/bullets_raymond.json`). Los ataques son nuestros.
 - **Se genera** con `python -B tools/danmaku_raymond.py` (patrones `PATTERNS`, retratos, fondos, marcos, ambiente), después `tools/danmaku_touhou.py` (atlas) y
@@ -516,3 +524,4 @@ Metronome), quitados del juego por decisión del usuario junto con su música, s
 | 22/12/2026 | UX bloque 3 (STAGE CLEAR, EXTRAS, guía de estilo, ajustes): el STAGE CLEAR se va solo a los 13 s con barra fina y «ENTER Continue» parpadeando (tecla real); EXTRAS se desplaza (8 filas, contador, flechas, banda arreglada, Hi con comas); paleta de la guía (`PAL_*`) en el HUD, la tarjeta de entrada, EXTRAS, elegir jugable y el STAGE CLEAR; «Hold SPACE to skip» dentro del campo; ajuste «Danmaku Background Dim» 0 / 25 / 50 % |
 | 23/12/2026 | Castillos 6 a 14 con jefa de GPT (Youmu, Alice, Nitori, Aya, Sanae, Yuyuko, Kaguya, Utsuho y Remilia): ataques, diálogos y música nuevos, la jefa de antes de intermedia, piezas alargadas que chocan enteras, los catorce en EXTRAS y en la torre de su mundo con la estrella «Beat the danmaku» |
 | 23/12/2026 | Reimu y Marisa vuelven a ser las de Touhou 11 (Reimu de pelo negro, Marisa rubia) con sus trajes recoloreados; las de GPT, en «Original» |
+| 25/12/2026 | Los logros de castillo «sin golpes» (`_nohit`) y «sin bombas» (`_nobomb`) piden el danmaku entero: siguiendo desde la jefa (Spell Bookmark) no se dan |

@@ -10,6 +10,8 @@ function onCreate()
 	addCharacterToList('ourple-terminatedbf2', 'boyfriend')
 	addCharacterToList('ourple-retrobf', 'boyfriend')
 	addCharacterToList('ourple-retrogf', 'gf')
+	addCharacterToList('ourple-bf', 'boyfriend')
+	addCharacterToList('ourple-gf', 'gf')
 	setPropertyFromClass('substates.GameOverSubstate', 'characterName', 'ourple-bf')
 	
 	makeAnimatedLuaSprite('firebg', 'ourple/stage/terminated/firebg', 0, 0);

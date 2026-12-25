@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="phase3_4_5.png">
+	<SubTexture name="Símbolo 150000" x="0" y="0" width="240" height="136" frameX="-4" frameY="-4" frameWidth="248" frameHeight="140" pivotX="-988.05" pivotY="491"/>
+	<SubTexture name="Símbolo 150001" x="0" y="0" width="240" height="136" frameX="-4" frameY="-4" frameWidth="248" frameHeight="140"/>
+	<SubTexture name="Símbolo 150002" x="0" y="0" width="240" height="136" frameX="-4" frameY="-4" frameWidth="248" frameHeight="140"/>
+	<SubTexture name="Símbolo 150003" x="0" y="0" width="240" height="136" frameX="-4" frameY="-4" frameWidth="248" frameHeight="140"/>
+	<SubTexture name="Símbolo 150004" x="0" y="0" width="240" height="136" frameX="-4" frameY="-4" frameWidth="248" frameHeight="140"/>
+	<SubTexture name="Símbolo 150005" x="0" y="0" width="240" height="136" frameX="-4" frameY="-4" frameWidth="248" frameHeight="140"/>
+	<SubTexture name="Símbolo 150006" x="240" y="0" width="238" height="126" frameX="-10" frameY="-10" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150007" x="240" y="0" width="238" height="126" frameX="-10" frameY="-10" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150008" x="0" y="136" width="245" height="137" frameX="0" frameY="0" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150009" x="0" y="136" width="245" height="137" frameX="0" frameY="0" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150010" x="245" y="136" width="243" height="132" frameX="-1" frameY="-3" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150011" x="245" y="136" width="243" height="132" frameX="-1" frameY="-3" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150012" x="0" y="273" width="243" height="133" frameX="-2" frameY="-2" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150013" x="0" y="273" width="243" height="133" frameX="-2" frameY="-2" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150014" x="243" y="273" width="242" height="133" frameX="-2" frameY="-4" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150015" x="243" y="273" width="242" height="133" frameX="-2" frameY="-4" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150016" x="0" y="406" width="239" height="135" frameX="-3" frameY="-1" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150017" x="0" y="406" width="239" height="135" frameX="-3" frameY="-1" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150018" x="239" y="406" width="239" height="135" frameX="-3" frameY="-2" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150019" x="239" y="406" width="239" height="135" frameX="-3" frameY="-2" frameWidth="248" frameHeight="139"/>
+	<SubTexture name="Símbolo 150020" x="478" y="406" width="1" height="1" frameX="588" frameY="-292" frameWidth="248" frameHeight="293"/>
+	<SubTexture name="Símbolo 150021" x="478" y="406" width="1" height="1" frameX="588" frameY="-292" frameWidth="248" frameHeight="293"/>
+</TextureAtlas>

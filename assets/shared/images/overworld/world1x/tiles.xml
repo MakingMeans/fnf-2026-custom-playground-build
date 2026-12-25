@@ -349,4 +349,21 @@
 	<SubTexture name="t0346" x="80" y="168" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
 	<SubTexture name="t0347" x="88" y="168" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
 	<SubTexture name="t0348" x="96" y="168" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0349" x="104" y="168" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0350" x="112" y="168" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0351" x="120" y="168" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0352" x="0" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0353" x="8" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0354" x="16" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0355" x="24" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0356" x="32" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0357" x="40" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0358" x="48" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0359" x="56" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0360" x="64" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0361" x="72" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0362" x="80" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0363" x="88" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0364" x="96" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
+	<SubTexture name="t0365" x="104" y="176" width="8" height="8" frameX="0" frameY="0" frameWidth="8" frameHeight="8"/>
 </TextureAtlas>

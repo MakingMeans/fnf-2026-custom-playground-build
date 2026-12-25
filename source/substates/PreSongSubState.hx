@@ -35,6 +35,8 @@ class PreSongSubState extends MusicBeatSubstate
 	var hasRemix:Bool;
 	/** Su batalla espera (backend/RaymondFinale.waiting). */
 	public var raymond(default, null):Bool = false;
+	/** El alma a la que se puede llamar aqui (backend/Souls.at): SOUL va en el sitio del remix. */
+	public var soul(default, null):backend.Souls.SoulNote = null;
 	var remixOpen:Bool;
 	var remix:Bool = false;
 	var onBack:Bool = false;
@@ -66,7 +68,17 @@ class PreSongSubState extends MusicBeatSubstate
 		remixOpen = OverworldData.isCompleted(world, node.id);
 		// se salio a medias de la batalla de Raymond que va detras de esta cancion: en el sitio del remix, volver con ella
 		raymond = !viewOnly && !hasRemix && backend.RaymondFinale.waiting(node);
-		if (raymond) hasRemix = remix = remixOpen = true;
+		if (raymond)
+		{
+			hasRemix = remixOpen = true;
+			remix = backend.RaymondFinale.step != null; // algo a medias, delante; repetir el final ya visto, detras de NORMAL
+		}
+		soul = viewOnly || hasRemix ? null : backend.Souls.at(node);
+		if (soul != null)
+		{
+			hasRemix = true;
+			remixOpen = OverworldData.isCompleted(world, node.id) && Cards.equipped().contains('black');
+		}
 	}
 
 	override function create()
@@ -128,12 +140,19 @@ class PreSongSubState extends MusicBeatSubstate
 		for (i in 0...items.length)
 		{
 			var icon:FlxSprite = UndertaleUI.item(902 - i * 62, BAR_Y + 22, items[items.length - 1 - i], 3);
+			if (Curses.has('beggar')) icon.color = 0xFF50505C; // cosidos: en esta cancion no hacen nada
 			add(icon);
 		}
 		var cards:Array<String> = Cards.equipped();
 		for (i in 0...cards.length) add(UndertaleUI.card(1022 - i * 44, BAR_Y + 18, cards[cards.length - 1 - i], 1));
 
 		refresh();
+	}
+
+	/** Las maldiciones de Raymond que van a esta cancion, en su fila (25/12/2026: antes, abajo, pegadas a BACK). */
+	function buildCurses()
+	{
+		for (i => id in mine) page.add(objects.CurseEffects.icon(VALUE_X + i * 36, rowY(4) + 2, id, 2));
 	}
 
 	override function update(elapsed:Float)
@@ -195,7 +214,7 @@ class PreSongSubState extends MusicBeatSubstate
 	function refresh()
 	{
 		var locked:Bool = remix && !remixOpen;
-		playTxt.text = !hasRemix ? 'PLAY' : (remix ? (raymond ? 'RAYMOND' : 'REMIX') : 'NORMAL');
+		playTxt.text = !hasRemix ? 'PLAY' : (remix ? (raymond ? 'RAYMOND' : soul != null ? 'SOUL' : 'REMIX') : 'NORMAL');
 		playTxt.color = locked ? DIM : (onBack ? FlxColor.WHITE : UndertaleUI.YELLOW);
 		backTxt.color = onBack ? UndertaleUI.YELLOW : FlxColor.WHITE;
 		heart.x = onBack ? backX - 42 : 226;
@@ -204,10 +223,11 @@ class PreSongSubState extends MusicBeatSubstate
 
 		for (spr in page.members) if (spr != null) spr.destroy();
 		page.clear();
-		var song:String = remix && !raymond ? node.remix : node.song;
+		var song:String = remix && !raymond && soul == null ? node.remix : node.song;
 		buildCover(song, locked);
 		buildInfo(song, locked);
-		buildStars();
+		if (remix && soul != null) buildSoul(locked);
+		else buildStars();
 	}
 
 	function buildCover(song:String, locked:Bool)
@@ -229,6 +249,12 @@ class PreSongSubState extends MusicBeatSubstate
 		page.add(cover);
 	}
 
+	/** Las maldiciones que se llevan: con alguna hay una fila mas, y las filas van algo mas juntas. */
+	var mine:Array<String> = [];
+
+	inline function rowY(row:Int):Float
+		return mine.length > 0 ? 120 + row * 31 : 128 + row * ROW;
+
 	/** Lo mismo que ensena el Freeplay de la cancion, con la EXP. */
 	function buildInfo(song:String, locked:Bool)
 	{
@@ -239,10 +265,14 @@ class PreSongSubState extends MusicBeatSubstate
 		page.add(UndertaleUI.text(INFO_X, 52, 520, title.toUpperCase(), white, LEFT, 32, UndertaleUI.HUD_FONT));
 		if (info != null && info.mod != null) page.add(UndertaleUI.text(INFO_X, 86, 520, Std.string(info.mod), gray));
 
-		for (i => label in ['Length', 'Difficulty', 'EXP', 'Best', 'Mechanics']) page.add(UndertaleUI.text(INFO_X, 128 + i * ROW, 184, label, gray));
+		mine = viewOnly ? [] : Curses.mine();
+		var labels:Array<String> = ['Length', 'Difficulty', 'EXP', 'Best', 'Mechanics'];
+		if (mine.length > 0) labels.insert(4, 'Curses');
+		for (i => label in labels) page.add(UndertaleUI.text(INFO_X, rowY(i), 184, label, i == 4 && mine.length > 0 && !locked ? 0xFFC78CFF : gray));
+		buildCurses();
 		inline function value(row:Int, text:String, ?color:FlxColor):FlxText
 		{
-			var txt:FlxText = UndertaleUI.text(VALUE_X, 128 + row * ROW, 0, text, color == null ? white : color);
+			var txt:FlxText = UndertaleUI.text(VALUE_X, rowY(row), 0, text, color == null ? white : color);
 			page.add(txt);
 			return txt;
 		}
@@ -255,7 +285,7 @@ class PreSongSubState extends MusicBeatSubstate
 		var color:FlxColor = locked ? DIM : FlxColor.fromHSB((1 - (level - 1) / 9) * 122.4, 0.82, 0.95 - 0.08 * (level - 1) / 9);
 		for (i in 0...10)
 		{
-			var square:FlxSprite = new FlxSprite(INFO_X + 290 + i * 20, 128 + ROW + 10).makeGraphic(15, 17, i < level ? color : EMPTY);
+			var square:FlxSprite = new FlxSprite(INFO_X + 290 + i * 20, rowY(1) + 10).makeGraphic(15, 17, i < level ? color : EMPTY);
 			square.scrollFactor.set();
 			page.add(square);
 		}
@@ -264,7 +294,7 @@ class PreSongSubState extends MusicBeatSubstate
 		if (OverworldData.gaveXP(song))
 		{
 			var first:FlxText = value(2, '+' + SongRewards.firstXP(song), gray);
-			var line:FlxSprite = new FlxSprite(first.x - 2, 128 + 2 * ROW + 17).makeGraphic(Std.int(first.width) + 2, 3, gray);
+			var line:FlxSprite = new FlxSprite(first.x - 2, rowY(2) + 17).makeGraphic(Std.int(first.width) + 2, 3, gray);
 			line.scrollFactor.set();
 			page.add(line);
 			var now:FlxText = value(2, '+' + SongRewards.repeatXP(song));
@@ -276,7 +306,9 @@ class PreSongSubState extends MusicBeatSubstate
 		var score:Int = Highscore.songScores.exists(key) ? Highscore.songScores.get(key) : 0;
 		value(3, score > 0 ? FlxStringUtil.formatMoney(score, false) + ' (' + CoolUtil.floorDecimal(bestAccuracy(song), 2) + '%)' : 'No record yet');
 		var mechanics:Array<String> = info != null && info.mechanics != null ? info.mechanics : [];
-		var list:FlxText = value(4, mechanics.length > 0 ? mechanics.join('\n') : 'None');
+		mechanics = [for (text in mechanics) backend.InputFormatter.withDodge(text)];
+		if (soul != null && remix || !viewOnly && backend.BlackNotes.always(song)) mechanics.push('Black arrows: ' + backend.BlackNotes.count(song));
+		var list:FlxText = value(labels.length - 1, mechanics.length > 0 ? mechanics.join('\n') : 'None');
 		if (mechanics.length > 2)
 		{
 			// una por renglon; con tres, la letra encoge lo justo para ocupar lo que dos
@@ -292,6 +324,22 @@ class PreSongSubState extends MusicBeatSubstate
 	{
 		var key:String = Highscore.formatSong(song, 0);
 		return Highscore.songRating.exists(key) ? Highscore.songRating.get(key) * 100 : 0;
+	}
+
+	/** SOUL: con quien se habla y lo que pide. Ni estrellas ni premio. */
+	function buildSoul(locked:Bool)
+	{
+		var color:FlxColor = backend.Souls.color(soul.soul);
+		var name:String = soul.soul.charAt(0).toUpperCase() + soul.soul.substr(1);
+		var heard:Bool = backend.Souls.heard(soul.soul);
+		var icon:FlxSprite = backend.Souls.heart(color, 3);
+		icon.setPosition(226, 402);
+		if (locked) icon.alpha = 0.45;
+		page.add(icon);
+		page.add(UndertaleUI.text(296, 398, 760, 'Talk to the soul of $name', locked ? DIM : FlxColor.WHITE));
+		page.add(UndertaleUI.text(296, 446, 760, 'Miss ${backend.BlackNotes.LIMIT} black arrows or fewer', locked ? DIM : FlxColor.WHITE));
+		var low:String = locked ? 'You need the Black Card on.' : heard ? 'It has already answered you. Read its note again.' : 'It is still hers. But it can talk.';
+		page.add(UndertaleUI.text(296, 506, 760, low, locked ? 0xFFC78CFF : UndertaleUI.GRAY));
 	}
 
 	/** Las misiones, con su estrella de vineta, y lo que dan todas. Con una sola y sin premio, en el centro. */
@@ -333,7 +381,8 @@ class PreSongSubState extends MusicBeatSubstate
 		line.scrollFactor.set();
 		page.add(line);
 		var all:Bool = OverworldData.allStars(world, node);
-		page.add(UndertaleUI.text(812, 384, 260, 'ALL STARS', all ? UndertaleUI.YELLOW : UndertaleUI.GRAY, CENTER, 24, UndertaleUI.HUD_FONT));
+		if (paper) all = OverworldData.isCompleted(world, node.id); // la nota de un alma sale al superar la cancion
+		page.add(UndertaleUI.text(812, 384, 260, paper ? 'BEAT IT' : 'ALL STARS', all ? UndertaleUI.YELLOW : UndertaleUI.GRAY, CENTER, 24, UndertaleUI.HUD_FONT));
 		var icon:FlxSprite = path ? UndertaleUI.picture(0, 418, 'items/secret_path', 4) : UndertaleUI.item(0, 420, paper ? 'note' : item, 4);
 		icon.x = Math.round(942 - icon.width / 2);
 		page.add(icon);
@@ -374,7 +423,7 @@ class PreSongSubState extends MusicBeatSubstate
 			case 'key': 'Find the secret key';
 			// 'dodge' solo lo usa Let There Be Light (RayAttacks): sus ataques son rayos (21/12/2026)
 			case 'dodge': OverworldData.dodgeLimit(star) > 0 ? 'Take ${OverworldData.dodgeLimit(star)} lightning hits or less' : 'Dodge every lightning bolt';
-			case 'space': OverworldData.dodgeLimit(star) > 0 ? 'Miss ${OverworldData.dodgeLimit(star)} SPACE notes or less' : "Don't miss a single SPACE note";
+			case 'space': OverworldData.dodgeLimit(star) > 0 ? 'Miss ${OverworldData.dodgeLimit(star)} ${objects.HoldToSkip.keyName()} notes or less' : 'Don\'t miss a single ${objects.HoldToSkip.keyName()} note';
 			case 'fc': 'Get a full combo';
 			case 'hearts': star.value <= 0.5 ? 'Win with only half a heart left' : 'Win with ${trimNumber(star.value)} hearts or less';
 			case 'sloppy': 'Bads, Shits and misses: ${Std.int(star.value)} or less in total';
@@ -408,6 +457,9 @@ class PreSongSubState extends MusicBeatSubstate
 	{
 		if (star.type == 'remix' && remix && !remixOpen) return 'Beat the song normally first';
 		if (star.type == 'accuracy' && bestAccuracy(node.song) > 0) return 'Your best: ${CoolUtil.floorDecimal(bestAccuracy(node.song), 2)}%';
+		if (star.type == 'steady' && Curses.has('injured')) return "Curse of the Injured: the slash leaves you at 5%";
+		// su rival baja la vida al 20 % aunque no se falle ni una (25/12/2026)
+		if (star.type == 'steady' && node.song == 'gospel') return 'Needs the Blue Card or the Rosary';
 		if (star.type == 'misses' && Highscore.getMisses(node.song) > -1) return 'Your best: ${Highscore.getMisses(node.song)} misses';
 		return '';
 	}

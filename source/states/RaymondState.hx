@@ -2,6 +2,7 @@ package states;
 
 import backend.Raymond;
 import backend.RaymondCastles;
+import backend.Souls;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.text.FlxText;
 import flixel.util.FlxTimer;
@@ -32,6 +33,7 @@ private enum abstract RaymondMode(Int)
  *   'after'   ya abierto otra vez: su voz sobre negro; despues, la intro de siempre
  *   'visit'   de vez en cuando, antes de la intro
  *   'castle'  al superar el castillo final de un mundo: la charla de ese mundo y el txt que deja; despues, el mapa
+ *   'iron_blue'  corta a Gaster en el octavo candado: Iron Blue ya es suyo, y echa a BF a W0 (backend/TaskKiller)
  * Ninguna frase pasa sola: todas esperan a ENTER (el usuario, 24/12/2026). Los sonidos de los menus son los de Undertale.
  * No hay salida: solo se puede seguir. Lo que no se ve (partida, archivos, icono), en backend/Raymond. Spec: docs/specs/raymond.md.
  */
@@ -51,12 +53,23 @@ class RaymondState extends MusicBeatState
 	/** Donde tiene la cara cada dibujo (los png van a 1,18), para que no salte de sitio al cambiar. */
 	static final FACE_X:Map<String, Float> = [
 		'neutral' => 247, 'confident' => 247, 'happy' => 250, 'surprised' => 250, 'confused' => 250, 'worried' => 250, 'angry' => 246,
-		'determined' => 252, 'defeated' => 252
+		'determined' => 252, 'defeated' => 252,
+		// los de GPT, ademas de los nueve de siempre (24/12/2026; .claude/raymond-gpt-24-12/herramientas/al_juego.py da estos numeros)
+		'crazed' => 271, 'shadow_eyes' => 271, 'shadow' => 271, 'stare' => 271, 'shocked' => 271, 'fumo' => 271, 'smug' => 269, 'mocking' => 262,
+		'furious' => 283, 'sinister' => 267, 'grab' => 300, 'innocent' => 259, 'gasp' => 288, 'puzzled' => 232, 'grin' => 257, 'fedup' => 259
 	];
 	static inline final HER_SCALE:Float = 1.18;
 	static inline final HER_Y:Float = 8;
 	static inline final RED:FlxColor = 0xFFFF4848;
 	static inline final GREEN:FlxColor = 0xFF6EF082;
+
+	/** La musica de cada momento y su velocidad (la eligio el usuario, 24/12/2026; tools/story_music.py). En lo demas, el tema de la tienda de Gaster. */
+	static final MUSIC:Map<String, Float> = [
+		'keycard' => 0.85, 'bet' => 1, 'curse' => 1, 'castle_mid' => 0.8, 'castle_late' => 0.8, 'after' => 1, 'seventh' => 1, 'code' => 0.8, 'before_song' => 1, 'good_end' => 1, 'fall' => 1
+	];
+	/** Desde que encuentro suena cada una en las charlas de los castillos. */
+	static inline final MID_CHAT:Int = 5;
+	static inline final LATE_CHAT:Int = 10;
 
 	static inline final NAME_MAX:Int = 12;
 	static inline final KEY_MAX:Int = 16;
@@ -153,6 +166,7 @@ class RaymondState extends MusicBeatState
 			case 'won': lightsOn(won);
 			case 'closed': lightsOn(comeBack);
 			case 'castle': lightsOn(castle);
+			case 'iron_blue': lightsOn(ironBlue);
 			#if debug
 			case 'name': lightsOn(askName);
 			case 'pc': lightsOn(knowsPC);
@@ -216,7 +230,7 @@ class RaymondState extends MusicBeatState
 		}
 		var line:RaymondLine = queue.shift();
 		setFace(line.face);
-		speaker.arrow = speaker == dialogue && !(hold && queue.length < 1);
+		speaker.arrow = !(hold && queue.length < 1);
 		speaker.say(Raymond.fill(line.text), line.tone);
 		act(line.act);
 		mode = TALK;
@@ -239,14 +253,28 @@ class RaymondState extends MusicBeatState
 			case 'stake_soul': addStake('soul', '1x SOUL', 'almost forgot');
 			case 'double':
 				openStakes('DOUBLE OR NOTHING');
-				if (FlxG.sound.music != null) FlxG.sound.music.pitch = 0.75; // ya no es tan amable
+				theme('bet'); // ya no es tan amable
 			case 'stake_win': addStake('door', 'I LEAVE YOUR PC', 'forever. I promise.');
 			case 'stake_lose': addStake('soul', 'I KEEP IT ALL', 'card, RAM and soul');
 			case 'stakes_off': closeStakes();
 			case 'open_shop': Raymond.openShop();
+			case 'desktop': backend.Mischief.fillDesktop();
+			case 'close_box': // cierra ella la ventana de los candados
+				backend.OfferingBox.send('quit');
+				sound('impact');
+			case 'soul_red': showSoul();
+			case 'soul_six': showSix();
+			case 'souls_off': hideSouls();
 			case 'note': // la charla de un castillo: el txt que deja en su carpeta
 				RaymondCastles.leaveNote();
 				sound('bell');
+			case 'cast': RaymondCastles.casting = true;
+			case 'curse': showCurse(RaymondCastles.curse);
+			case 'curse_off': closeStakes();
+			case 'snatch': // el septimo encuentro: alarga la mano y se queda con la carta
+				sound('impact');
+				FlxTween.num(herX, 640, 0.15, value -> herX = value);
+				if (ClientPrefs.data.flashing) FlxG.camera.shake(0.012, 0.35);
 			default:
 		}
 	}
@@ -276,12 +304,14 @@ class RaymondState extends MusicBeatState
 		her.scale.set(size, size);
 		updateWords(elapsed);
 		updateChips(elapsed);
+		updateSouls();
 		for (i => part in heartParts)
 		{
 			part.velocity.y += 900 * elapsed;
 			part.angle += (i == 0 ? -170 : 170) * elapsed;
 		}
 
+		watchBox();
 		switch (mode)
 		{
 			case TALK: updateTalk(elapsed);
@@ -310,7 +340,7 @@ class RaymondState extends MusicBeatState
 	function lightsOn(then:Void->Void)
 	{
 		sound('noise');
-		playMusic(0.9);
+		openMusic();
 		FlxTween.tween(dark, {alpha: 0}, 1.4, {onComplete: function(_)
 		{
 			dark.visible = false;
@@ -326,10 +356,22 @@ class RaymondState extends MusicBeatState
 		}});
 	}
 
-	/** La musica de la tienda de Gaster, algo mas lenta. */
-	function playMusic(pitch:Float)
+	/** Con lo que se enciende la luz: en las charlas de los castillos, cada vez mas seria. */
+	function openMusic()
 	{
-		FlxG.sound.playMusic(Paths.music('gaster_shop'), 0);
+		if (scene == 'castle' && RaymondCastles.number() >= LATE_CHAT) theme('castle_late');
+		else if (scene == 'castle' && RaymondCastles.number() >= MID_CHAT) theme('castle_mid');
+		else playMusic(0.9);
+	}
+
+	/** Uno de los temas de MUSIC. */
+	function theme(name:String)
+		playMusic(MUSIC.get(name), 'raymond/$name');
+
+	/** La musica de la tienda de Gaster, algo mas lenta, u otra. */
+	function playMusic(pitch:Float, key:String = 'gaster_shop')
+	{
+		FlxG.sound.playMusic(Paths.music(key), 0);
 		FlxG.sound.music.pitch = pitch;
 		FlxG.sound.music.fadeIn(1.5, 0, 0.4);
 	}
@@ -355,14 +397,14 @@ class RaymondState extends MusicBeatState
 		stopMusic(0.1);
 		delay(4, function()
 		{
-			var keys:FlxText = addKeys();
 			play(Raymond.lines('start'), function()
 			{
-				keys.visible = false;
 				voice.empty();
 				Raymond.phase = Raymond.MET;
 				dialogue.setName('???');
-				delay(0.8, lightsOn.bind(say.bind('intro', askName)));
+				var before:Bool = backend.PlayerActs.metBefore(); // una partida nueva, y su carpeta sigue ahi
+				var hello:Array<RaymondLine> = before ? backend.PlayerActs.lines('intro_before').concat(Raymond.lines('intro').slice(5)) : Raymond.lines('intro');
+				delay(0.8, lightsOn.bind(play.bind(hello, askName)));
 			}, false, voice);
 		});
 	}
@@ -378,10 +420,11 @@ class RaymondState extends MusicBeatState
 			play(Raymond.lines('banned_$banned').concat(Raymond.lines('banned_again')), typeName, true);
 			return;
 		}
-		say('closed', switch (Raymond.phase)
+		play(backend.PlayerActs.closedLines('closed'), switch (Raymond.phase)
 		{
 			case Raymond.SHOP: function()
 				{
+					theme('keycard');
 					Raymond.leaveCard();
 					menu('menu');
 				}
@@ -409,7 +452,6 @@ class RaymondState extends MusicBeatState
 	{
 		Raymond.phase = Raymond.MET;
 		openField(BOX_X + 290, ROW_Y - 6, 470, 8, 'YOUR NAME', BOX_X + 72);
-		hint('[ENTER] Tell her');
 		mode = NAME;
 	}
 
@@ -430,6 +472,7 @@ class RaymondState extends MusicBeatState
 			// se cierra en el acto, sin guardar el nombre
 			FlxG.save.data.raymondBanned = banned;
 			FlxG.save.flush();
+			backend.PlayerActs.leaving();
 			if (!Main.isTestRun()) Sys.exit(0);
 			trace('RAYMOND: aqui se cierra el juego ($banned)');
 			closeField();
@@ -473,6 +516,7 @@ class RaymondState extends MusicBeatState
 	function needKeyCard()
 	{
 		Raymond.phase = Raymond.SHOP;
+		theme('keycard');
 		say('keycard', menu.bind('menu'));
 	}
 
@@ -523,7 +567,6 @@ class RaymondState extends MusicBeatState
 		add(cardBox = UndertaleUI.box(CARD_X, CARD_Y, CARD_W, 92));
 		openField(CARD_X + 200, CARD_Y + 20, 500, 3, 'KEY CARD', CARD_X + 28);
 		add(status = UndertaleUI.text(CARD_X, CARD_Y + 28, CARD_W - 28, '', RED, RIGHT));
-		hint('[ESC] Back');
 		rejected = false;
 		mode = CARD;
 	}
@@ -560,7 +603,6 @@ class RaymondState extends MusicBeatState
 		status.text = 'VALID';
 		status.color = fieldText.color = GREEN;
 		caret.visible = false;
-		if (hintText != null) hintText.visible = false;
 		mode = WAIT;
 		say('valid', nothing);
 	}
@@ -624,7 +666,7 @@ class RaymondState extends MusicBeatState
 
 	function bet()
 	{
-		playMusic(0.75);
+		theme('bet');
 		say('bet', choice.bind('accept', 'no_choice'));
 	}
 
@@ -811,11 +853,16 @@ class RaymondState extends MusicBeatState
 	/** Su risa: solo suena cuando no se la ve. El pitido de su voz sigue sonando con ella. */
 	function playLaugh(length:String, then:Void->Void)
 	{
-		laugh = FlxG.sound.play(Paths.sound('raymond/laugh_$length'), 1, false, null, true, function()
+		var ended:Bool = false;
+		function end()
 		{
+			if (ended) return;
+			ended = true;
 			laugh = null;
 			if (then != null) then();
-		});
+		}
+		laugh = FlxG.sound.play(Paths.sound('raymond/laugh_$length'), 1, false, null, true, end);
+		if (laugh == null || !laugh.playing) delay(1.5, end); // sin dispositivo de sonido no se acabaria nunca
 	}
 
 	// ------------------------------------------------------------------ 14 a 16: ha ganado ella
@@ -893,23 +940,58 @@ class RaymondState extends MusicBeatState
 		stopMusic(0.1);
 		delay(wait, function()
 		{
-			var keys:FlxText = addKeys();
+			theme('after');
 			play(Raymond.lines('after'), function()
 			{
-				keys.visible = false;
 				voice.empty();
+				stopMusic(1);
 				Raymond.phase = Raymond.DONE;
 				delay(1.2, toTitle);
 			}, false, voice);
 		});
 	}
 
-	/** En lo negro no hay triangulo: la tecla, abajo. */
-	function addKeys():FlxText
+	/** El alma del jugador, encima de las palabras: late, aunque ya sea de ella (el usuario, 25/12/2026). */
+	var souls:Array<FlxSprite> = [];
+
+	function showSoul()
 	{
-		var keys:FlxText = UndertaleUI.text(0, FlxG.height - 62, FlxG.width - 60, '[ENTER]', UndertaleUI.GRAY, RIGHT);
-		add(keys);
-		return keys;
+		addSoul(Souls.PLAYER_COLOR, FlxG.width / 2, 200, 4);
+		sound('bell');
+	}
+
+	/** Las seis que ya tenia, de una en una, en fila sobre la roja. */
+	function showSix()
+	{
+		for (i => soul in Souls.ALL)
+			delay(0.3 + i * 0.28, function()
+			{
+				if (souls.length < 1) return; // ya se ha pasado de aqui
+				addSoul(soul.color, FlxG.width / 2 + (i - 2.5) * 120, 104, 3);
+				sound('impact');
+			});
+	}
+
+	function addSoul(color:FlxColor, x:Float, y:Float, scale:Float)
+	{
+		var spr:FlxSprite = Souls.heart(color, scale);
+		spr.setPosition(Math.round(x - spr.width / 2), Math.round(y - spr.height / 2));
+		souls.push(spr);
+		insert(members.indexOf(voice), spr);
+	}
+
+	/** La roja late; las otras, quietas: ya no deciden nada. */
+	function updateSouls()
+	{
+		if (souls.length < 1) return;
+		var beat:Float = 4 * (1 + 0.12 * Math.max(0, Math.sin(time * 5)));
+		souls[0].scale.set(beat, beat);
+	}
+
+	function hideSouls()
+	{
+		for (spr in souls) FlxTween.tween(spr, {alpha: 0}, 0.5, {onComplete: _ -> remove(spr, true).destroy()});
+		souls = [];
 	}
 
 	/** La intro de siempre. */
@@ -935,8 +1017,7 @@ class RaymondState extends MusicBeatState
 		small.scale.set(2, 2);
 		small.updateHitbox();
 		var girls:FlxText = UndertaleUI.text(400, 640, 716, 'Girls are now playing...', 0xFFF0ECFF, RIGHT, 48);
-		var skip:FlxText = UndertaleUI.text(40, 656, 0, '[ENTER] Continue', UndertaleUI.GRAY);
-		var parts:Array<FlxSprite> = [floor, glow, small, girls, skip];
+		var parts:Array<FlxSprite> = [floor, glow, small, girls];
 		for (spr in parts) insert(members.indexOf(dark), spr);
 		FlxTween.tween(small, {y: 604}, 0.7, {ease: FlxEase.sineInOut, type: PINGPONG});
 
@@ -963,18 +1044,105 @@ class RaymondState extends MusicBeatState
 	/** Una charla corta sobre como va, y un txt en su carpeta. Si se cerro el juego a medias, sale al abrirlo y sigue la intro. */
 	function castle()
 	{
-		var fromMap:Bool = RaymondCastles.fromMap;
-		play(RaymondCastles.lines(), function()
+		var angry:Bool = RaymondCastles.number() == RaymondCastles.SEVENTH;
+		play(RaymondCastles.lines(), angry ? seventh : leaveCastle);
+	}
+
+	/** No sabe lo que hacian ni le importa: el sitio es suyo. */
+	function ironBlue()
+	{
+		say('iron_blue', function()
 		{
-			RaymondCastles.done();
-			dialogue.visible = false;
+			dialogue.visible = voice.visible = false;
 			her.visible = false;
-			sound('noise');
+			sound('impact');
 			dark.visible = true;
 			dark.alpha = 1;
-			stopMusic(0.6);
-			delay(0.8, fromMap ? OverworldState.backToOverworld : toTitle);
+			stopMusic(0.4);
+			delay(1.4, OverworldState.thrownOut);
 		});
+	}
+
+	/** Se apaga la luz y se vuelve al mapa (o sigue la intro, si salio al abrir el juego). */
+	function leaveCastle()
+	{
+		var fromMap:Bool = RaymondCastles.fromMap;
+		RaymondCastles.done();
+		backend.Mischief.deskDone();
+		dialogue.visible = voice.visible = false;
+		her.visible = false;
+		sound('noise');
+		dark.visible = true;
+		dark.alpha = 1;
+		stopMusic(0.6);
+		delay(0.8, fromMap ? OverworldState.backToOverworld : toTitle);
+	}
+
+	/** La maldicion que cae: su dibujo, su nombre y lo que hace, en el cuadro de las apuestas. */
+	function showCurse(id:String)
+	{
+		if (id == null) return;
+		RaymondCastles.giveCurse(id);
+		FlxTween.num(herX, 400, 0.5, {ease: FlxEase.quadInOut}, value -> herX = value);
+		theme('curse');
+		sound('power');
+		if (ClientPrefs.data.flashing)
+		{
+			FlxG.camera.flash(0xFF5A2090, 0.5);
+			FlxG.camera.shake(0.008, 0.4);
+		}
+		var info = Curses.info(id);
+		addStakePart(UndertaleUI.box(STAKES_X, STAKES_Y, 500, 380));
+		var icon:FlxSprite = objects.CurseEffects.icon(0, STAKES_Y + 40, id, 9);
+		icon.x = STAKES_X + (500 - icon.width) / 2;
+		addStakePart(icon);
+		addStakePart(UndertaleUI.text(STAKES_X, STAKES_Y + 208, 500, info.name, 0xFFC78CFF, CENTER, 48));
+		addStakePart(UndertaleUI.text(STAKES_X + 24, STAKES_Y + 276, 452, info.text, FlxColor.WHITE, CENTER, 32));
+	}
+
+	/**
+	 * El septimo encuentro (24/12/2026, pedido por el usuario): medio juego ganado y se le acaba la paciencia. Fuera la luz y la musica, se queda con la
+	 * carta que mas usa el jugador, un susto y, sobre negro, solo su voz.
+	 */
+	function seventh()
+	{
+		dialogue.empty();
+		stopMusic(0.1);
+		sound('noise');
+		light.visible = words.visible = false;
+		bg.color = 0xFF2A2433;
+		her.color = 0xFFB8AEC8;
+		setFace('shadow');
+		delay(1.4, () -> theme('seventh'));
+		delay(1.4, () -> play(Raymond.lines('seventh'), function()
+		{
+			stopMusic(0.05);
+			if (!Curses.has('robbed') && Curses.canLift('robbed') && Curses.favorite() != null) RaymondCastles.giveCurse('robbed');
+			var card:Bool = Curses.has('robbed'); // tambien si ya la tenia: se cerro el juego en mitad de esta misma escena
+			dialogue.visible = her.visible = false;
+			dark.visible = true;
+			dark.alpha = 1;
+			var face:FlxSprite = new FlxSprite().loadGraphic(Paths.image('raymond/scare'));
+			top.add(face);
+			FlxG.sound.play(Paths.sound('raymond/scare'), 1);
+			FlxTween.tween(face.scale, {x: 1.16, y: 1.16}, 0.8, {ease: FlxEase.quadOut});
+			if (ClientPrefs.data.flashing)
+			{
+				FlxG.camera.flash(FlxColor.WHITE, 0.12);
+				FlxG.camera.shake(0.018, 0.8);
+			}
+			delay(0.8, function()
+			{
+				top.clear();
+				delay(1.8, function()
+				{
+					play(Raymond.lines(card ? 'seventh_card' : 'seventh_none'), function()
+					{
+						leaveCastle();
+					}, false, voice);
+				});
+			});
+		}));
 	}
 
 	// ------------------------------------------------------------------ elegir
@@ -1034,7 +1202,6 @@ class RaymondState extends MusicBeatState
 	var fieldText:FlxText;
 	var caret:FlxSprite;
 	var underline:FlxSprite;
-	var hintText:FlxText;
 	var shake:Float = 0;
 	var fieldTime:Float = 0;
 	var waited:Int = 0;
@@ -1069,15 +1236,10 @@ class RaymondState extends MusicBeatState
 		#end
 	}
 
-	function hint(text:String)
-	{
-		add(hintText = UndertaleUI.text(BOX_X, ROW_Y + 14, BOX_W - 34, text, UndertaleUI.GRAY, RIGHT));
-	}
-
 	function closeField()
 	{
-		for (spr in [fieldLabel, fieldText, underline, caret, hintText]) if (spr != null) remove(spr, true).destroy();
-		fieldLabel = fieldText = hintText = null;
+		for (spr in [fieldLabel, fieldText, underline, caret]) if (spr != null) remove(spr, true).destroy();
+		fieldLabel = fieldText = null;
 		underline = caret = null;
 		ClientPrefs.toggleVolumeKeys(true);
 		mode = WAIT;
@@ -1189,6 +1351,22 @@ class RaymondState extends MusicBeatState
 
 	function onLost()
 		lostAt = Sys.time();
+
+	/** Su programa estaba abierto. */
+	var boxWasUp:Bool = false;
+
+	/** El jugador ha cerrado su programa mientras ella espera algo de el. */
+	function watchBox()
+	{
+		var up:Bool = backend.OfferingBox.up;
+		if (boxWasUp && !up) boxClosed();
+		boxWasUp = up;
+	}
+
+	function boxClosed()
+	{
+		if ((mode == OPTIONS || mode == CARD) && Raymond.phase == Raymond.SHOP && !rejected) remark(backend.PlayerActs.lines('box_closed_shop')[0]);
+	}
 
 	/** Al volver de otra ventana, esperando la key card: lo dice, pero no cada vez. */
 	function onGained()

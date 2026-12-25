@@ -152,7 +152,7 @@ class Drowsiness
 
 	function pressed(elapsed:Float):Bool
 	{
-		if (play.cpuControlled)
+		if (play.autoMechanics)
 		{
 			if (sleepTest) return false;
 			botPress += elapsed * 6;

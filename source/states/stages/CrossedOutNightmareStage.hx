@@ -591,12 +591,12 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		dad.setPosition(-340, 170);
 
 		var hb = play.healthBar;
-		hb.visible = !ClientPrefs.data.hideHud;
-		play.iconP1.visible = play.iconP2.visible = !ClientPrefs.data.hideHud;
+		hb.visible = !Curses.hudHidden();
+		play.iconP1.visible = play.iconP2.visible = !Curses.hudHidden();
 		bendyBarOverlay = makeSprite('UI/bars/bendyhealthbar');
 		bendyBarOverlay.screenCenter(X);
 		bendyBarOverlay.y = ClientPrefs.data.downScroll ? -35 : FlxG.height * 0.8565 - 49;
-		bendyBarOverlay.visible = !ClientPrefs.data.hideHud;
+		bendyBarOverlay.visible = !Curses.hudHidden();
 		play.uiGroup.insert(play.uiGroup.members.indexOf(hb) + 1, bendyBarOverlay);
 
 		inkObj = new FlxSprite();
@@ -681,7 +681,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		arrowLeft = makeArrow(dad.x, dad.y);
 
 		buildRunHud();
-		runHUD.visible = !ClientPrefs.data.hideHud;
+		runHUD.visible = !Curses.hudHidden();
 		dad.playAnim('fall', true);
 		dad.specialAnim = true;
 		FlxG.sound.play(Paths.sound(NM + 'bendy/nmbendy_land'), 0.6);
@@ -1360,7 +1360,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 			});
 			new FlxTimer().start(0.95, function(_) bendyLand(right));
 			// el bot se aparta
-			if (play.cpuControlled && !CrossedOutStage.noDodge && bfIsLeft != right) new FlxTimer().start(0.1, function(_) if (allowRunning) bfMechDodge());
+			if (play.autoMechanics && !CrossedOutStage.noDodge && bfIsLeft != right) new FlxTimer().start(0.1, function(_) if (allowRunning) bfMechDodge());
 			// carta o bloque cafe: si nadie lo ha hecho ya, tambien (correr tarda 0,5 s y Bendy cae a los 0,95)
 			if (!play.cpuControlled || CrossedOutStage.noDodge) new FlxTimer().start(0.25, function(_)
 				if (allowRunning && !inputSpacePressed && bendyActOn && bfIsLeft != right && play.autoDodge()) bfMechDodge());

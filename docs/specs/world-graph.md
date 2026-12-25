@@ -40,7 +40,7 @@ Hay 218 caminos dentro de los mundos. Cada uno es de una de estas cinco clases:
 | De dos sentidos | 16 | Al ganar el nivel de cualquiera de las dos puntas (`unlockedBy: "*"`) | `w7-3` ↔ `w7-4` |
 | A distancia | 12 | Lo abre un nivel que no está en ninguna de las puntas | La tubería gris, que abre el castillo |
 | De llegada | 39 | Se abre desde el otro mundo (14 son las tuberías de W0) | La bajada de la casa azul |
-| De entrada | 6 | Ya está abierto | Los cruces de W0 |
+| De entrada | 7 | Ya está abierto | Los cruces de W0 y su tienda provisional |
 
 Los de un solo sentido son la regla, no la excepción: dentro de un mundo no se notan, porque se llega siempre por el lado que
 abre. Se notan en las puertas que se ven cerradas desde dentro.
@@ -114,3 +114,4 @@ la isla de W1X, a la que no se llega hasta que se abre su estrella.
 | 13/12/2026 | Primera versión, con los mundos ya numerados |
 | 19/12/2026 | `w1-1` y `w1-9` se abren con todas las estrellas de `w1-2` y `w1-8`; `world_graph.py` cuenta esas salidas secretas como un paso más |
 | 23/12/2026 | Los interruptores de W8 y W9 (`palacio`) se abren con todas las estrellas de `w8-1` y `w9-2`: siete salidas secretas. Lo demás, igual |
+| 25/12/2026 | Nodo `tienda` de W0: no abre ni cierra ningún camino |

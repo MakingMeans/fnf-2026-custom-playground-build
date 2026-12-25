@@ -42,7 +42,7 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 
 			noteSkins.insert(0, ClientPrefs.defaultData.noteSkin); //Default skin always comes first
 			var option:Option = new Option('Note Skins:',
-				"Select your prefered Note skin.",
+				"Select your preferred Note skin.",
 				'noteSkin',
 				STRING,
 				noteSkins);
@@ -59,7 +59,7 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 
 			noteSplashes.insert(0, ClientPrefs.defaultData.splashSkin); //Default skin always comes first
 			var option:Option = new Option('Note Splashes:',
-				"Select your prefered Note Splash variation.",
+				"Select your preferred Note Splash variation.",
 				'splashSkin',
 				STRING,
 				noteSplashes);
@@ -125,7 +125,7 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 		addOption(option);
 
 		var option:Option = new Option('Score Text Grow on Hit',
-			"If unchecked, disables the Score text growing\neverytime you hit a note.",
+			"If unchecked, disables the Score text growing\nevery time you hit a note.",
 			'scoreZoom',
 			BOOL);
 		addOption(option);

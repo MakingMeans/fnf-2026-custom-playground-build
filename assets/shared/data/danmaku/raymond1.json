@@ -8,10 +8,10 @@
 	"epithet": "The Shrine Maiden in Black",
 	"color": "#A848F0",
 	"music": "",
-	"musicBoss": "",
+	"musicBoss": "danmaku/raymond1_boss",
 	"ambient": "danmaku/raymond_ambient",
 	"musicTitle": "",
-	"bossTitle": "",
+	"bossTitle": "Necrofantasia (Touhou 7: Perfect Cherry Blossom)",
 	"power": 4,
 	"bossAt": 2.5,
 	"survival": true,
@@ -19,51 +19,230 @@
 	"waves": [],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "confident", "text": "You broke my reality. Rude. I liked that one."},
-			{"who": "player", "face": "determined", "text": "Get out of my computer."},
-			{"who": "boss", "face": "happy", "text": "Your computer? I put a name on it. Mine."},
-			{"who": "player", "face": "angry", "text": "Then I'll throw you out myself."},
-			{"who": "boss", "face": "confident", "text": "With what? I turned your shots off. I checked twice."},
-			{"who": "boss", "face": "determined", "text": "So dance. Make it worth the RAM."}
+			{
+				"who": "player",
+				"face": "confused",
+				"text": "A shrine maiden? There's only one of those around here. Me."
+			},
+			{
+				"who": "boss",
+				"face": "confident",
+				"text": "You broke my reality, {PLAYER}. Rude. I liked that one."
+			},
+			{
+				"who": "player",
+				"face": "angry",
+				"text": "Hey! Why are you dressed like me? And why in BLACK?"
+			},
+			{
+				"who": "boss",
+				"face": "happy",
+				"text": "It took me a whole afternoon to build. You walked through it like it was a door."
+			},
+			{
+				"who": "player",
+				"face": "determined",
+				"text": "Fine. Don't answer. You smell like an incident anyway."
+			},
+			{
+				"who": "boss",
+				"face": "confident",
+				"text": "Ignore her, {PLAYER}. She was made to say that."
+			},
+			{
+				"who": "boss",
+				"face": "determined",
+				"text": "I turned your shots off. I checked twice. So dance."
+			}
 		],
 		"marisa": [
-			{"who": "boss", "face": "confident", "text": "You broke my reality. Rude. I liked that one."},
-			{"who": "player", "face": "happy", "text": "Looked better broken, ze."},
-			{"who": "boss", "face": "angry", "text": "I had just finished decorating it!"},
-			{"who": "player", "face": "confident", "text": "Say goodbye to the rest, then."},
-			{"who": "boss", "face": "happy", "text": "With what? I turned your shots off. I checked twice."},
-			{"who": "boss", "face": "determined", "text": "So dance. Make it worth the RAM."}
+			{
+				"who": "player",
+				"face": "surprised",
+				"text": "Reimu? Since when do you wear black? That's my thing, ze."
+			},
+			{
+				"who": "boss",
+				"face": "confident",
+				"text": "You broke my reality, {PLAYER}. Rude. I liked that one."
+			},
+			{
+				"who": "player",
+				"face": "confused",
+				"text": "Who's {PLAYER}? Did you hit your head?"
+			},
+			{
+				"who": "boss",
+				"face": "happy",
+				"text": "It took me a whole afternoon to build. You walked through it like it was a door."
+			},
+			{
+				"who": "player",
+				"face": "confident",
+				"text": "Hold on. You're not Reimu. She'd have asked me for money by now."
+			},
+			{
+				"who": "boss",
+				"face": "confident",
+				"text": "Ignore her, {PLAYER}. She was made to say that."
+			},
+			{
+				"who": "boss",
+				"face": "determined",
+				"text": "I turned your shots off. I checked twice. So dance."
+			}
 		]
 	},
 	"win": {
 		"reimu": [
-			{"who": "boss", "face": "surprised", "text": "...You're still here."},
-			{"who": "boss", "face": "angry", "text": "That was the part where you stop being here!"},
-			{"who": "player", "face": "confident", "text": "You ran out of cards."},
-			{"who": "boss", "face": "confused", "text": "I ran out of cards I LIKE. Different thing."},
-			{"who": "boss", "face": "confident", "text": "Keep your little win. I saved a copy."}
+			{
+				"who": "boss",
+				"face": "surprised",
+				"text": "...You're still here."
+			},
+			{
+				"who": "player",
+				"face": "confident",
+				"text": "So you can be hit after all. You're just another youkai."
+			},
+			{
+				"who": "boss",
+				"face": "angry",
+				"text": "That was the part where you stop being here, {PLAYER}!"
+			},
+			{
+				"who": "player",
+				"face": "confused",
+				"text": "Why do you keep looking past me?"
+			},
+			{
+				"who": "boss",
+				"face": "confident",
+				"text": "Keep your little win. I saved a copy."
+			}
 		],
 		"marisa": [
-			{"who": "boss", "face": "surprised", "text": "...You're still here."},
-			{"who": "boss", "face": "angry", "text": "That was the part where you stop being here!"},
-			{"who": "player", "face": "happy", "text": "Outta cards already?"},
-			{"who": "boss", "face": "confused", "text": "Out of cards I LIKE. Different thing."},
-			{"who": "boss", "face": "confident", "text": "Keep your little win. I saved a copy."}
+			{
+				"who": "boss",
+				"face": "surprised",
+				"text": "...You're still here."
+			},
+			{
+				"who": "player",
+				"face": "happy",
+				"text": "Whew! Do I get to keep the dress?"
+			},
+			{
+				"who": "boss",
+				"face": "angry",
+				"text": "That was the part where you stop being here, {PLAYER}!"
+			},
+			{
+				"who": "player",
+				"face": "confused",
+				"text": "...There's nobody behind me, ya know."
+			},
+			{
+				"who": "boss",
+				"face": "confident",
+				"text": "Keep your little win. I saved a copy."
+			}
 		]
 	},
-	"doomAt": 28,
-	"doomWarning": "Not enough stars, sweetie.",
-	"doom": ["DM_RAYMOND_DOOM_RING", "DM_RAYMOND_DOOM_AIM", "DM_RAYMOND_DOOM_RAIN", "DM_RAYMOND_DOOM_LASERS"],
+	"doom": [
+		"DM_RAYMOND_DOOM_RING",
+		"DM_RAYMOND_DOOM_AIM",
+		"DM_RAYMOND_DOOM_RAIN",
+		"DM_RAYMOND_DOOM_LASERS"
+	],
 	"doomLines": [
-		["happy", "Aww. So close. No, not really.", "laugh"],
-		["confident", "{STARS} stars of power. You brought THAT? To me?"],
-		["determined", "Go collect more stars. I'll wait. I live here now.", "creepy"]
+		[
+			"happy",
+			"Aww. So close. No, not really.",
+			"laugh"
+		],
+		[
+			"confident",
+			"One hit. That was all of it."
+		],
+		[
+			"determined",
+			"I'm not going anywhere, {PLAYER}. I live here now.",
+			"creepy"
+		]
 	],
 	"phases": [
-		{"bar": 0, "name": "Offering Sign \"Please Insert Key Card\"", "hp": 500, "time": 16, "drift": 40, "every": 4, "patterns": ["DM_RAYMOND_KEY_RING_A", "DM_RAYMOND_KEY_RING_B", "DM_RAYMOND_KEY_AIM"]},
-		{"bar": 1, "name": "Memory Sign \"I'm Using All of It\"", "hp": 500, "time": 18, "drift": 50, "every": 5, "patterns": ["DM_RAYMOND_RAM_ROWS_A", "DM_RAYMOND_RAM_ROWS_B", "DM_RAYMOND_RAM_CHIPS"]},
-		{"bar": 2, "name": "Gamble Sign \"Double or Nothing\"", "hp": 500, "time": 18, "at": [128, 76], "patterns": ["DM_RAYMOND_GAMBLE_L", "DM_RAYMOND_GAMBLE_R", "DM_RAYMOND_GAMBLE_DICE"]},
-		{"bar": 3, "name": "Redecoration Sign \"New Icon, Who Dis\"", "hp": 500, "time": 20, "drift": 60, "every": 5, "patterns": ["DM_RAYMOND_ICON_SEEDS", "DM_RAYMOND_ICON_POINTER", "DM_RAYMOND_ICON_DUST"]},
-		{"bar": 4, "name": "Black Dream \"I Live Here Now\"", "hp": 500, "time": 20, "at": [128, 68], "patterns": ["DM_RAYMOND_HOME_RING", "DM_RAYMOND_HOME_NEEDLES", "DM_RAYMOND_HOME_SIDE_L", "DM_RAYMOND_HOME_SIDE_R", "DM_RAYMOND_HOME_HELIX"]}
-	]
+		{
+			"bar": 0,
+			"name": "Offering Sign \"Please Insert Key Card\"",
+			"hp": 500,
+			"time": 20,
+			"drift": 40,
+			"every": 4,
+			"patterns": [
+				"DM_RAYMOND_KEY_RING_A",
+				"DM_RAYMOND_KEY_RING_B",
+				"DM_RAYMOND_KEY_AIM"
+			]
+		},
+		{
+			"bar": 1,
+			"name": "Memory Sign \"I'm Using All of It\"",
+			"hp": 460,
+			"time": 38,
+			"drift": 50,
+			"every": 5,
+			"patterns": [
+				"DM_RAYMOND_RAM_ROWS_A",
+				"DM_RAYMOND_RAM_ROWS_B",
+				"DM_RAYMOND_RAM_CHIPS"
+			]
+		},
+		{
+			"bar": 2,
+			"name": "Gamble Sign \"Double or Nothing\"",
+			"hp": 480,
+			"time": 40,
+			"at": [
+				128,
+				76
+			],
+			"patterns": [
+				"DM_RAYMOND_GAMBLE_L",
+				"DM_RAYMOND_GAMBLE_R",
+				"DM_RAYMOND_GAMBLE_DICE"
+			]
+		},
+		{
+			"bar": 3,
+			"name": "Redecoration Sign \"New Icon, Who Dis\"",
+			"hp": 480,
+			"time": 40,
+			"drift": 60,
+			"every": 5,
+			"patterns": [
+				"DM_RAYMOND_ICON_SEEDS",
+				"DM_RAYMOND_ICON_POINTER",
+				"DM_RAYMOND_ICON_DUST"
+			]
+		},
+		{
+			"bar": 4,
+			"name": "Black Dream \"I Live Here Now\"",
+			"hp": 540,
+			"time": 48,
+			"at": [
+				128,
+				68
+			],
+			"patterns": [
+				"DM_RAYMOND_HOME_RING",
+				"DM_RAYMOND_HOME_NEEDLES",
+				"DM_RAYMOND_HOME_SIDE_L",
+				"DM_RAYMOND_HOME_SIDE_R",
+				"DM_RAYMOND_HOME_HELIX"
+			]
+		}
+	],
+	"rearmed": "Your shots are back."
 }

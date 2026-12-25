@@ -77,10 +77,10 @@
 			"x": 176,
 			"y": 40,
 			"type": "level",
-			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"image": "overworld/nodes/smw_house",
+			"anim": "idle",
 			"animDone": "",
-			"fps": 6,
+			"fps": 0,
 			"name": "Dismantle",
 			"song": "dismantle",
 			"week": "fp_ourple",
@@ -134,6 +134,10 @@
 				{
 					"type": "steady",
 					"value": 30
+				},
+				{
+					"type": "with",
+					"key": "blue"
 				}
 			]
 		},
@@ -143,7 +147,7 @@
 			"y": 40,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_red",
+			"anim": "red",
 			"animDone": "",
 			"fps": 6,
 			"name": "Endless US",
@@ -252,6 +256,10 @@
 				{
 					"type": "steady",
 					"value": 30
+				},
+				{
+					"type": "with",
+					"key": "orange"
 				}
 			]
 		},

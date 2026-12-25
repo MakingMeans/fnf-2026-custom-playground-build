@@ -33,6 +33,8 @@ class LevelListSubState extends MusicBeatSubstate
 	static inline final COL_ACC:Float = 868;
 	static inline final COL_MISS:Float = 1012;
 	static inline final COL_REWARD:Float = 1150;
+	/** La letra pequena (25/12/2026: a 16 costaba leerla en su portatil). */
+	static inline final SMALL:Int = 24;
 	static final LOCKED:FlxColor = 0xFF5A5A64;
 	static final NONE:FlxColor = 0xFF6E6E78;
 	/** Un premio que aun no se tiene: oscurecido. */
@@ -76,14 +78,8 @@ class LevelListSubState extends MusicBeatSubstate
 		add(UndertaleUI.box(40, 20, 1200, 100));
 		add(UndertaleUI.box(40, 134, 1200, 474));
 		add(UndertaleUI.box(40, 620, 1200, 84));
-		if (onPick == null) add(UndertaleUI.text(1060, 664, 160, 'BACK', FlxColor.WHITE, RIGHT, 24, UndertaleUI.HUD_FONT));
-		else
-		{
-			var accept:String = backend.InputFormatter.actionName('ow_accept');
-			var back:String = backend.InputFormatter.actionName('ow_back');
-			// en la cabecera de la lista, a la izquierda de STARS: abajo a la derecha esta el record del remix
-			add(UndertaleUI.text(100, 150, 440, '[$accept] FLY HERE   [$back] BACK', UndertaleUI.YELLOW, LEFT, 16));
-		}
+		// con el P-Balloon, en la cabecera de la lista, a la izquierda de STARS
+		if (onPick != null) add(UndertaleUI.text(100, 150, 440, 'PICK A LEVEL TO FLY TO', UndertaleUI.YELLOW, LEFT, SMALL));
 
 		page = new FlxTypedGroup<FlxSprite>();
 		add(page);
@@ -168,36 +164,33 @@ class LevelListSubState extends MusicBeatSubstate
 			put(UndertaleUI.star(220, 40, 'map_full', 3));
 			text(260, 38, 160, '${count[0]}/${count[1]}', FlxColor.WHITE);
 		}
-		text(220, 82, 200, 'STAR POWER ${OverworldData.starPower()}', UndertaleUI.GRAY, 16);
+		text(220, 78, 240, 'STAR POWER ${OverworldData.starPower()}', UndertaleUI.GRAY, SMALL);
 		if (hub)
 		{
 			var open:Int = nodes.length;
 			var all:Int = [for (node in file.nodes) if (isPipe(node)) node].length;
-			text(800, 44, 230, 'WARPS $open/$all', FlxColor.WHITE, 16, RIGHT);
+			text(800, 40, 230, 'WARPS $open/$all', FlxColor.WHITE, SMALL, RIGHT);
 		}
 		else
 		{
 			var cleared:Array<Int> = OverworldData.levelCount(world, file);
 			var secrets:Array<Int> = OverworldData.secretCount(world, file);
-			if (cleared[1] > 0) text(800, 44, 230, 'CLEARED ${cleared[0]}/${cleared[1]}', FlxColor.WHITE, 16, RIGHT);
-			if (secrets[1] > 0) text(800, 70, 230, 'SECRETS ${secrets[0]}/${secrets[1]}', FlxColor.WHITE, 16, RIGHT);
+			if (cleared[1] > 0) text(800, 40, 230, 'CLEARED ${cleared[0]}/${cleared[1]}', FlxColor.WHITE, SMALL, RIGHT);
+			if (secrets[1] > 0) text(800, 70, 230, 'SECRETS ${secrets[0]}/${secrets[1]}', FlxColor.WHITE, SMALL, RIGHT);
 		}
 
 		var heads:Array<{name:String, x:Float}> = hub ? [{name: 'WARP', x: COL_NAME}, {name: 'STARS', x: COL_STARS}, {name: 'CLEARED', x: COL_BEST},
 			{name: 'SECRETS', x: COL_ACC}] : [{name: 'STARS', x: COL_STARS}, {name: 'BEST', x: COL_BEST}, {name: 'ACCURACY', x: COL_ACC},
 			{name: 'MISSES', x: COL_MISS}, {name: 'REWARD', x: COL_REWARD - 10}];
-		for (head in heads) text(head.x, 150, 200, head.name, UndertaleUI.GRAY, 16);
-		// ENTER mira el nivel (con el P-Balloon, la cabecera ya lleva su propio rotulo)
-		if (onPick == null && !hub && nodes.length > 0)
-			text(100, 150, 440, '[${backend.InputFormatter.actionName('ow_accept')}] VIEW LEVEL', UndertaleUI.GRAY, 16);
+		for (head in heads) text(head.x, 146, 200, head.name, UndertaleUI.GRAY, SMALL);
 
 		for (i in 0...Std.int(Math.min(ROWS, nodes.length - top)))
 			if (hub) pipeRow(nodes[top + i], LIST_Y + i * ROW_H, top + i == cur);
 			else row(nodes[top + i], LIST_Y + i * ROW_H, top + i == cur);
-		if (top > 0) text(1180, 150, 40, '^', UndertaleUI.GRAY, 16);
-		if (top + ROWS < nodes.length) text(1180, 586, 40, 'v', UndertaleUI.GRAY, 16);
+		if (top > 0) text(1196, 146, 30, '^', UndertaleUI.GRAY, SMALL);
+		if (top + ROWS < nodes.length) text(1196, 582, 30, 'v', UndertaleUI.GRAY, SMALL);
 
-		if (hub) text(70, 640, 900, nodes.length > 0 ? 'Only the warps you have opened are listed.' : 'No warp is open yet.', NONE, 16);
+		if (hub) text(70, 640, 900, nodes.length > 0 ? 'Only the warps you have opened are listed.' : 'No warp is open yet.', NONE, SMALL);
 		else details(nodes[cur]);
 	}
 
@@ -304,9 +297,12 @@ class LevelListSubState extends MusicBeatSubstate
 	function isHere(node:OverworldNodeFile):Bool
 		return world == states.OverworldState.curWorld && node.id == states.OverworldState.curNodeId;
 
-	/** Si la fila se ensena: abierto o ya superado. */
+	/** Hasta donde se puede llegar andando: los nodos que el JSON trae abiertos lo estan desde que se pisa su mundo, aunque no haya camino. */
+	var route:backend.MapRoute = new backend.MapRoute(states.OverworldState.curWorld, states.OverworldState.curNodeId);
+
+	/** Si la fila se ensena: superado, o abierto y con camino hasta alli. */
 	function isOpen(node:OverworldNodeFile):Bool
-		return OverworldData.isUnlocked(world, file, node) || OverworldData.isCompleted(world, node.id);
+		return OverworldData.isCompleted(world, node.id) || (OverworldData.isUnlocked(world, file, node) && route.reached(world, node));
 
 	/** [record, precision, fallos] de una cancion, o null si no se ha acabado nunca. */
 	static function record(song:String):Array<String>
@@ -345,7 +341,7 @@ class LevelListSubState extends MusicBeatSubstate
 		if (node == null) return;
 		if (!isOpen(node))
 		{
-			text(70, 640, 900, 'Not open yet.', NONE, 16);
+			text(70, 636, 900, 'Not open yet.', NONE, SMALL);
 			return;
 		}
 
@@ -358,9 +354,22 @@ class LevelListSubState extends MusicBeatSubstate
 		{
 			var has:Bool = OverworldData.hasStar(world, node, star);
 			icons.push(put(UndertaleUI.star(x, 640, has ? 'menu_full' : 'menu_empty', 2)));
-			lines.push(text(x + 30, 640, 520, card != null ? 'Press the switch' : PreSongSubState.describe(star), has ? FlxColor.WHITE : 0xFFCDCDD6, 16));
-			room -= 30 + lines[lines.length - 1].textField.textWidth;
+			lines.push(text(x + 30, 636, 900, card != null ? 'Press the switch' : PreSongSubState.describe(star), has ? FlxColor.WHITE : 0xFFCDCDD6, SMALL));
 		}
+		// a 24 si caben todas en el renglon; si no, a 16
+		function taken():Float
+		{
+			var sum:Float = 0;
+			for (line in lines) sum += 30 + line.textField.textWidth;
+			return sum;
+		}
+		if (taken() + 16 * (lines.length - 1) > room)
+			for (line in lines)
+			{
+				line.size = 16;
+				line.y = 640;
+			}
+		room -= taken();
 		var gap:Float = lines.length > 1 ? Math.max(8, Math.min(34, room / (lines.length - 1))) : 0;
 		for (i => line in lines)
 		{
@@ -383,13 +392,18 @@ class LevelListSubState extends MusicBeatSubstate
 				prize = (byStars ? 'All stars: ' : 'Secret exit: ') + what;
 			}
 		}
-		if (prize != null) text(70, 668, 700, prize, UndertaleUI.GRAY, 16);
+		if (prize != null) text(70, 666, 700, prize, UndertaleUI.GRAY, SMALL);
 
 		if (card == null && node.remix != null && node.remix.length > 0)
 		{
 			var best:Array<String> = record(node.remix);
 			var remixName:String = remixTitle(node.remix);
-			text(560, 668, 480, 'Remix: $remixName' + (best != null ? '   BEST ${best[0]}   ${best[1]}' : ''), FlxColor.WHITE, 16, RIGHT);
+			var line:FlxText = text(500, 666, 540, 'Remix: $remixName' + (best != null ? '   BEST ${best[0]}   ${best[1]}' : ''), FlxColor.WHITE, SMALL, RIGHT);
+			if (line.textField.numLines > 1)
+			{
+				line.size = 16;
+				line.y = 670;
+			}
 		}
 	}
 
@@ -453,7 +467,7 @@ class LevelListSubState extends MusicBeatSubstate
 		{
 			// P-Balloon: solo a un nodo abierto (donde BF puede estar) que no sea en el que ya esta
 			var node:OverworldNodeFile = nodes[cur];
-			if (node == null || !OverworldData.isUnlocked(world, file, node) || isHere(node))
+			if (node == null || !OverworldData.isUnlocked(world, file, node) || !isOpen(node) || isHere(node))
 			{
 				FlxG.sound.play(Paths.sound('overworld/wrong'));
 				return;

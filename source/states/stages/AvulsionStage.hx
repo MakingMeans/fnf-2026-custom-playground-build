@@ -286,7 +286,7 @@ class AvulsionStage extends DustinStage
 		papyrus.anim.pause();
 
 		// la voz de Papyrus (Voices_Papyrus del mod), aparte
-		papsVoice = FlxG.sound.load(Paths.voices(songName, 'Papyrus'));
+		if (!backend.Curses.on('deaf')) papsVoice = FlxG.sound.load(Paths.voices(songName, 'Papyrus'));
 
 		// posiciones de todas las flechas (normalStrumPoses)
 		strumBase = [for (strum in allStrums()) [strum.x, strum.y]];
@@ -704,7 +704,7 @@ class AvulsionStage extends DustinStage
 			var gain:Float = GAIN * play.healthGain / (backend.Cards.on('green') && !backend.Items.freeCards() ? backend.Cards.GREEN_HEAL : 1);
 			// el bot y la carta cafe (los ESPACIOS que se esquivan se pulsan solos), a 10 por segundo. Sin `play.autoDodge`: esto no es
 			// un ataque suelto, y preguntarlo en cada fotograma gastaba el Task Manager entero de golpe
-			if (play.cpuControlled || backend.Cards.on('brown'))
+			if (play.autoMechanics || backend.Cards.on('brown'))
 			{
 				botMash += elapsed * BOT_PRESSES;
 				while (botMash >= 1)

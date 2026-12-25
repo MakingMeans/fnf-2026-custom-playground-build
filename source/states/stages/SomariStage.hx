@@ -67,11 +67,12 @@ class SomariStage extends MarioStage
 		super.create();
 		downScroll = ClientPrefs.data.downScroll;
 		songAuthor = 'TaeSkull';
-		rings = 0;
+		rings = 1; // las ocho primeras notas llegan antes que el primer anillo (25/12/2026, decision del usuario)
 		hurt = false;
 		goodRating = false;
 		botplaySine = 0;
 		cardLife = new CardLife();
+		play.ownLife = true;
 		// objetos (docs/specs/items.md): un anillo cada 5 s, un 35 % mas por nota y, con el 1-Up, vuelve con 10
 		itemLife = new backend.ItemLife(5);
 		play.itemHealRate = 0;
@@ -342,7 +343,7 @@ class SomariStage extends MarioStage
 		spr.scale.set(4, 4);
 		spr.updateHitbox();
 		spr.antialiasing = false;
-		spr.visible = !ClientPrefs.data.hideHud;
+		spr.visible = !Curses.hudHidden();
 		spr.setPosition(878, 506);
 		add(spr);
 		FlxTween.tween(spr, {y: spr.y - 20}, 0.2);

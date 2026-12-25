@@ -91,13 +91,21 @@ class Main extends Sprite
 		Mods.loadTopMod();
 
 		FlxG.save.bind('funkin', CoolUtil.getSavePath());
+		if (!isTestRun()) backend.EventSave.open(); // -evento <id>: otra partida, preparada; la del jugador no se toca
 		if (isTestRun()) backend.TestSave.isolate(); // las pruebas no tocan la partida
+		#if debug if (backend.BetaTester.on) backend.TestSave.become(backend.BetaTester.open(FlxG.save.data)); #end // la del beta tester
 		// una partida de antes del 13/12/2026 lleva los numeros viejos de los mundos
 		if (!isTestRun() && backend.OverworldData.updateNumbering(FlxG.save.data)) FlxG.save.flush();
 		// los castillos con el danmaku ya ganado reciben su estrella «Beat the danmaku» (una vez; en las pruebas, sobre la copia en memoria)
 		backend.OverworldData.migrateDanmakuStars();
 		backend.Cards.refundSlot(); // el segundo hueco de carta ya no existe
+		if (isTestRun()) backend.Curses.fromArgs(); // -cursed, -no-slot
 		backend.Raymond.boot(); // el icono del .exe, segun por donde vaya su historia
+		backend.PlayerActs.boot(); // como se cerro la ultima vez
+		backend.ScreenGrip.boot(); // y la pantalla completa, que tambien es suya
+		backend.CharacterFiles.boot();
+		backend.OfferingBox.boot(); // su programa
+		#if debug if (isTestRun() && Sys.args().contains('-acts-check')) Sys.exit(backend.PlayerActsCheck.run()); #end
 		Highscore.load();
 
 		#if HSCRIPT_ALLOWED
@@ -281,9 +289,35 @@ class Main extends Sprite
 				initDirectLaunch();
 				menuPresses();
 				if (isTestRun() && launchArgs.contains('-raymond-phase')) FlxG.save.data.raymondPhase = Std.parseInt(given('-raymond-phase'));
+				if (isTestRun() && launchArgs.contains('-raymond-chats')) // cuantas charlas de castillos lleva ya (la que toca es la siguiente)
+					FlxG.save.data.raymondChats = [for (i in 0...Std.parseInt(given('-raymond-chats'))) 'zz_$i'];
 				if (isTestRun() && launchArgs.contains('-raymond-world')) FlxG.save.data.raymondCastle = given('-raymond-world'); // la escena castle
+				// -raymond-seen <123>: los finales malos ya vistos; -raymond-back: se vuelve desde el nodo tras una de sus trampas (backend/RaymondFinale)
+				if (isTestRun() && launchArgs.contains('-raymond-seen'))
+					for (ending in given('-raymond-seen').split('')) Reflect.setField(FlxG.save.data, 'raymondBad$ending', 1);
+				if (isTestRun() && launchArgs.contains('-raymond-back'))
+				{
+					FlxG.save.data.raymondCheated = 14;
+					@:privateAccess backend.RaymondFinale.returning = true;
+				}
 				if (isTestRun()) FlxG.save.data.introSeen = true;
 				return new states.TitleState();
+			};
+		}
+		else
+		// -credits <1-4|short|menu> [-credits-at <s>] [-press ...]: los creditos de ese final (4, el bueno), los cortos de Raymond o el menu para elegirlos
+		if (launchArgs.contains('-credits'))
+		{
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				menuPresses();
+				var which:String = launchArgs[launchArgs.indexOf('-credits') + 1];
+				var at:Int = launchArgs.indexOf('-credits-at');
+				#if debug if (at > -1) states.StaffRollState.debugAt = Std.parseFloat(launchArgs[at + 1]); #end
+				if (which == 'menu') return new states.CreditsMenuState();
+				if (which == 'short') return new states.RaymondCreditsState(false, true);
+				return new states.StaffRollState(Std.int(FlxMath.bound(Std.parseInt(which), 1, 4)) - 1, true);
 			};
 		}
 		else
@@ -352,7 +386,7 @@ class Main extends Sprite
 			};
 		}
 		else
-		// -gaster-shop <tienda>: abre esa tienda de Gaster directamente (para verla y capturarla)
+		// -gaster-shop <tienda>: abre esa tienda directamente (para verla y capturarla)
 		if (launchArgs.indexOf('-gaster-shop') > -1 && launchArgs.indexOf('-gaster-shop') + 1 < launchArgs.length)
 		{
 			var shopToOpen:String = launchArgs[launchArgs.indexOf('-gaster-shop') + 1];
@@ -362,8 +396,8 @@ class Main extends Sprite
 				FlxG.autoPause = false;
 				#if debug menuPresses(); #end
 				// -forget: borra la marca de "ya visitada" de esa tienda en la partida
-				if (launchArgs.contains('-forget')) states.GasterShopState.forgetVisit(shopToOpen);
-				return new states.GasterShopState(shopToOpen, false);
+				if (launchArgs.contains('-forget')) backend.Shops.forget(shopToOpen);
+				return new states.ShopState(shopToOpen, false);
 			};
 		}
 		else
@@ -507,6 +541,7 @@ class Main extends Sprite
 					// -shot: si la ventana arranca sin foco, flixel se pausaria y la captura no llegaria nunca
 					if (launchArgs.contains('-shot')) FlxG.autoPause = false;
 					#if debug
+					if (backend.BetaTester.on) backend.BetaTester.init();
 					// -press sin -shot: recorrer el mapa y lo que se abra desde el (tiendas, danmaku...) sin teclas simuladas
 					else if (launchArgs.contains('-press'))
 					{
@@ -518,7 +553,7 @@ class Main extends Sprite
 					// Como el juego normal (sin mundo o con el de por defecto): se sigue donde se dejo
 					// a BF. Pidiendo otro mundo concreto, o con -from, se empieza en ese mundo.
 					var normalStart:Bool = worldToPlay == null || worldToPlay == backend.OverworldData.DEFAULT_WORLD;
-					var restored:Bool = arriveFrom == null && warpFrom == null && normalStart && states.OverworldState.restorePosition();
+					var restored:Bool = arriveFrom == null && warpFrom == null && normalStart && !(launchArgs.contains('-node') && isTestRun()) && states.OverworldState.restorePosition();
 
 					#if debug
 					// -node <id>: BF empieza en ese nodo (tiene que estar abierto: ver -stars)
@@ -526,6 +561,7 @@ class Main extends Sprite
 					if (nodeArg > -1 && nodeArg + 1 < launchArgs.length) states.OverworldState.curNodeId = launchArgs[nodeArg + 1];
 					// -raymond-step <survive|code>: su batalla quedo a medias (menu previo); -raymond-survived: se vuelve de sobrevivirla
 					var stepArg:Int = launchArgs.indexOf('-raymond-step');
+					if (isTestRun() && launchArgs.contains('-raymond-good')) FlxG.save.data.raymondGood = true; // como tras el final bueno
 					if (isTestRun() && stepArg > -1 && stepArg + 1 < launchArgs.length) backend.RaymondFinale.step = launchArgs[stepArg + 1];
 					if (isTestRun() && launchArgs.contains('-raymond-survived'))
 					{
@@ -543,7 +579,16 @@ class Main extends Sprite
 		}
 		#end
 
+		var event:Void->flixel.FlxState = isTestRun() ? null : backend.EventSave.start();
+		if (event != null) firstState = function():flixel.FlxState
+		{
+			initDirectLaunch();
+			#if debug menuPresses(); #end
+			return event();
+		};
+
 		addChild(new FlxGame(game.width, game.height, firstState, game.framerate, game.framerate, game.skipSplash, game.startFullscreen));
+		#if debug backend.SoundLog.start(); #end // -recsound <archivo>
 
 		#if !mobile
 		fpsVar = new FPSCounter(10, 3, 0xFFFFFF);
@@ -607,10 +652,10 @@ class Main extends Sprite
 	 * -song, el editor...) se saltaban: sin esto se jugaba con las opciones por defecto (teclas,
 	 * downscroll, offset, shaders...) en vez de con las tuyas.
 	 */
-	/** Una prueba o una captura (siempre van con -mute): no cambia nada de la partida del jugador. */
+	/** Una prueba o una captura (van con -mute; con -practice, con sonido: raymond-escenas.bat): no cambia nada de la partida del jugador. */
 	public static function isTestRun():Bool
 	{
-		for (flag in ['-mute', '-shot', '-check-worlds', '-playtest', '-raymond']) if (Sys.args().contains(flag)) return true;
+		for (flag in ['-mute', '-practice', '-shot', '-check-worlds', '-playtest', '-raymond', '-beta']) if (Sys.args().contains(flag)) return true;
 		return false;
 	}
 

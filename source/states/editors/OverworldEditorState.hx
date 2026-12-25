@@ -187,6 +187,7 @@ class OverworldEditorState extends MusicBeatState implements PsychUIEventHandler
 	// ------------------------------------------------------------------ create
 	override function create()
 	{
+		substates.WorldMapSubState.forget(); // los mundos pintados del mapa, que aqui pueden cambiar
 		camGame = initPsychCamera();
 
 		camPalette = new FlxCamera(0, 96, PALETTE_WIDTH, FlxG.height - 156);

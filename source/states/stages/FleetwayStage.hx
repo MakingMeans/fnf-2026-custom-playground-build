@@ -669,7 +669,7 @@ class FleetwayStage extends SonicStage
 		play.canPause = true;
 		spacebar.visible = false;
 
-		var dodged:Bool = dodgeHold > 0 || (play.cpuControlled && !noDodge) || play.autoDodge(); // carta o bloque cafe
+		var dodged:Bool = dodgeHold > 0 || (play.autoMechanics && !noDodge) || play.autoDodge(); // carta o bloque cafe
 		if (!dodged)
 		{
 			camGame.shake(0.01, 0.1);

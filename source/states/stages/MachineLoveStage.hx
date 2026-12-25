@@ -128,7 +128,7 @@ class MachineLoveStage extends VocaloidVideoStage
 				var limit:Float = LIMIT + play.warnAhead();
 				bar.scale.x = (W - 24) * Math.max(0, 1 - time / limit);
 				bar.updateHitbox();
-				var bot:Bool = play.cpuControlled && time >= 1.2;
+				var bot:Bool = play.autoMechanics && time >= 1.2;
 				#if debug
 				if (noDodge) bot = false;
 				#end
@@ -143,8 +143,7 @@ class MachineLoveStage extends VocaloidVideoStage
 				#if debug
 				if (noDodge && play.cpuControlled && time >= 3) space = true;
 				#end
-				// con la tecla ESPACIO el bloqueo lo quita PlayState (updateKeyLock); con otra tecla de esquivar, desde aqui
-				if (space && !FlxG.keys.justPressed.SPACE) play.pressKeyLock();
+				// el bloqueo lo quita PlayState (updateKeyLock)
 				if (!play.keysLocked()) solve();
 			case DONE:
 				if (time >= 0.8)
@@ -164,7 +163,7 @@ class MachineLoveStage extends VocaloidVideoStage
 		bar.scale.x = W - 24;
 		bar.updateHitbox();
 		bar.color = 0xFF4A90E2;
-		hint.text = 'PRESS SPACE';
+		hint.text = backend.InputFormatter.withDodge('PRESS SPACE');
 		hint.color = 0xFF2858B8;
 		FlxG.sound.play(Paths.sound('cards/move'), 0.8);
 	}
@@ -175,7 +174,7 @@ class MachineLoveStage extends VocaloidVideoStage
 		time = 0;
 		play.attackHits++;
 		bar.visible = false;
-		hint.text = 'TOO SLOW! PRESS SPACE';
+		hint.text = backend.InputFormatter.withDodge('TOO SLOW! PRESS SPACE');
 		hint.color = 0xFFC03030;
 		play.forceKeyLock(1);
 		FlxG.sound.play(Paths.sound('danmaku/boss_hit_low'), 0.7);

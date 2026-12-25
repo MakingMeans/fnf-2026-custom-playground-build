@@ -514,6 +514,31 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": ""
+		},
+		{
+			"id": "tienda",
+			"x": -6,
+			"y": 75,
+			"type": "shop",
+			"image": "overworld/gb_void",
+			"anim": "closed",
+			"animDone": "open",
+			"fps": 6,
+			"name": "Gaster's Shop",
+			"song": "",
+			"week": "",
+			"difficulty": "",
+			"world": "",
+			"unlocked": true,
+			"unlocks": [],
+			"needLevels": 0,
+			"secretUnlocks": [],
+			"secretMode": "fc",
+			"secretMisses": 0,
+			"secretAccuracy": 95,
+			"key": "",
+			"shop": "gaster_w0",
+			"needs": "gaster_moved"
 		}
 	],
 	"sprites": [
@@ -1214,6 +1239,18 @@
 		{
 			"a": "cruce-6",
 			"b": "cruce-7",
+			"points": [],
+			"dots": "overworld/dot",
+			"dotAnim": "idle",
+			"dotSpacing": 16,
+			"unlockedBy": "",
+			"secret": false,
+			"road": true,
+			"move": "walk"
+		},
+		{
+			"a": "cruce-1",
+			"b": "tienda",
 			"points": [],
 			"dots": "overworld/dot",
 			"dotAnim": "idle",

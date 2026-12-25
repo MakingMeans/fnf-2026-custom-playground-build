@@ -335,6 +335,7 @@ def note():
     ImageDraw.Draw(burn).line(outline + [outline[0]], fill=0, width=34, joint='curve')
     paper = Image.composite(paper, Image.new('RGB', (w, h), (110, 62, 34)), burn.filter(ImageFilter.GaussianBlur(16))).convert('RGBA')
     paper.putalpha(mask)
+    paper.save(os.path.join(IMAGES, 'soul_paper.png'), optimize=True)  # la de las notas de las almas, sin lo escrito en rojo
     ink = Image.new('RGBA', (w, 150), (0, 0, 0, 0))
     hand = ImageFont.truetype('C:/Windows/Fonts/Inkfree.ttf', 36)
     pen, red = ImageDraw.Draw(ink), (170, 20, 26, 255)
@@ -353,3 +354,5 @@ if __name__ == '__main__':
     for step in sys.argv[1:] or STEPS:
         STEPS[step]()
         print('hecho', step)
+    import apply_remaster  # los objetos redibujados por GPT, encima de los de aqui
+    apply_remaster.main()

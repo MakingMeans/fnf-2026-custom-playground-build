@@ -196,7 +196,7 @@ class PowerscalingStage extends BikiniStage
 		play.add(blackOverlay);
 
 		var step:Float = Conductor.stepCrochet;
-		punches = new states.stages.objects.SpaceAttacks(play, 'w8/punch', [for (at in PUNCHES) at * step], step * 8);
+		punches = new states.stages.objects.SpaceAttacks(play, 'w8/punch', [for (at in PUNCHES) at * step], step * 8, 2, 'TO DODGE!', 'powerscaling');
 		punches.damage = 0.4;
 		punches.jumpHeight = 230;
 		punches.from = function() return centerOf(dad);

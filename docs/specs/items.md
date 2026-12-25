@@ -9,11 +9,11 @@ vez**, también iguales; las cartas van aparte (`cards.md`). Solo valen en las c
 
 | Objeto | Qué hace | De dónde sale | Se vende por |
 |---|---|---|---|
-| **1-Up** (`one_up`; el hongo de SMW en verde, desde el 20/12/2026) | Al ir a perder, sigue con media vida y 2 s sin poder perderla. Una vez | Tienda de Gaster, 450 EXP | 75 |
+| **1-Up** (`one_up`; el hongo de SMW en verde, desde el 20/12/2026) | Al ir a perder, sigue con media vida y 2 s sin poder perderla. Una vez | Tiendas de Gaster e Infemme, 450 EXP. Los dos primeros los regalan Poems n' Thorns y World Is Mine (W1, desde el 25/12/2026), para llegar con ayuda a Ursed y a Bad Day | 75 |
 | **Sunky's Cereal** (`sunky_cereal`) | Cura el 2 % de la vida cada segundo | Todas las estrellas de Chocolate Milk (W1). Único | 540 |
 | **Tarnished Oil** (`tarnished_oil`) | Cada nota cura un 35 % más | Todas las estrellas de Red Terror (W1). Único | 390 |
 | **Paracetamol** (`paracetamol`) | Una vez: cuando la vida baja al 20 % o menos, sube al 60 % (`itemsHealth`, antes que el Starman; solo donde la vida es la barra) | Todas las estrellas de Paracetamol (W2, castillo). Único | 516 (el doble de su EXP, 258; antes 442 con la dificultad 3) |
-| **Butcher's Knife** (`butcher_knife`; el cuchillo de pixel art 16x16 de `art/items/butcher_knife.png`, 21/12/2026) | Cada 10 fallos de la canción (los que borra la goma también cuentan), la vida se rellena hasta la mitad de la barra si estaba por debajo (`PlayState.itemsKnife`: `health = max(health, 1.0)`; suena el `extend` y el objeto salta en el HUD). Con dos puestos no se suman | Todas las estrellas de Butcher Vanity (W3, `w3-7`: ganarla y el combo completo). Único | 326 (el doble de su EXP, 163) |
+| **Butcher's Knife** (`butcher_knife`; el cuchillo de pixel art 16x16 de `art/items/butcher_knife.png`, 21/12/2026) | Cada 10 fallos de la canción (los que borra la goma también cuentan), la vida se rellena hasta la mitad de la barra si estaba por debajo (`PlayState.itemsKnife`: `health = max(health, 1.0)`; suena el `extend` y el objeto salta en el HUD). Tres veces por canción como mucho (`KNIFE_SAVES`, 25/12/2026, decisión del usuario); con dos puestos no se suman | Todas las estrellas de Butcher Vanity (W3, `w3-7`: ganarla y el combo completo). Único | 326 (el doble de su EXP, 163) |
 
 **Especiales de W4 en adelante** (23/12/2026, elegidos con el usuario; `docs/PLAN_W4_EN_ADELANTE.md`, sección 6). Los veintitrés, programados y colocados (los de W10 a W3X, el 24/12). Son únicos y se venden por el doble de la EXP de su nodo. Lo que hacen en la
 canción está en `source/objects/SpecialItems.hx`; la Return by Death Syringe, en `source/substates/RewindSubState.hx`.
@@ -35,9 +35,9 @@ canción está en `source/objects/SpecialItems.hx`; la Return by Death Syringe, 
 | **Papyrus' Spaghetti** (`papyrus_spaghetti`) | Mientras canta el rival, cura un 3 % por segundo | W11, Kinemorto | 386 |
 | **Cirno's 9** (`cirno_9`) | Las 9 primeras notas malas que toques no hacen nada | W11, Perfect Math | 188 |
 | **Moon Dial** (`moon_dial`) | Las ventanas de acierto son un 20 % más anchas | W12, Lunadial | 456 |
-| **Pet Rock** (`pet_rock`) | Nada: se queda en el HUD mirándote | W2X, Crossed Out | 1788 |
+| **Pet Rock** (`pet_rock`) | Nada: se queda en el HUD mirándote (a la izquierda, encima de los objetos) | W2X, Crossed Out | 1788 |
 | **Leek** (`leek`) | Las notas largas curan el doble | W2X, Ievan Polkka | 616 |
-| **Catnip** (`catnip`) | Nada: un gato da vueltas en el HUD al ritmo de la canción (`items/catnip_cat`) | WL, OEEA | 320 |
+| **Catnip** (`catnip`) | Nada: un gato da vueltas en el HUD al ritmo de la canción (`items/catnip_cat`), en el mismo sitio que la piedra | WL, OEEA | 320 |
 | **Wind-up Key** (`wind_up_key`) | El contador propio de la canción (batería, termómetro, rumores, mecha, ego, aplausos, calor, miedo, cartuchos o HP) empieza con un 25 % a favor (`Items.windReserve`): esa reserva se gasta antes. En Power Hour, el sueño tarda un 25 % más | W13, Lore | 470 |
 | **Ice Flower** (`ice_flower`) | Donde nada cura (`noHealing`, y el final de Akage), tus notas curan la mitad de lo normal | W13, Thermal Shock | 650 |
 | **Return by Death Syringe** (`return_by_death`) | Al ir a perder (después de los 1-Up), la canción **vuelve 15 s atrás**, con la vida, los puntos, los fallos y el combo de entonces y 2,5 s de protección. Una vez. Los objetos que ya se habían gastado siguen gastados y en gris | W14, Termination | 884 |
@@ -66,7 +66,7 @@ el verde del semáforo) se quedan en su sitio, porque son los que dicen cuándo 
 Los dibujos (`tools/build_items.py`, 20/12/2026): al estilo de Super Mario World (maqueta 05d), 16x16 con la paleta de SMW; las monedas, la Star Shard,
 las alas del Skip Ticket y el 1-Up salen de las hojas de SMW (`art/overworld_source/sprites/smw_objects/`).
 
-**Genéricos** (20/12/2026, lista del usuario): los vende Gaster y no son únicos.
+**Genéricos** (20/12/2026, lista del usuario): los venden las tiendas (`shops.md`) y no son únicos.
 
 | Objeto | Qué hace | Precio | Se vende por |
 |---|---|---|---|
@@ -79,9 +79,9 @@ las alas del Skip Ticket y el 1-Up salen de las hojas de SMW (`art/overworld_sou
 | **Two-Faced Coin** | Al ganar, cara: el doble de EXP (suena el `extend`); cruz: nada de EXP (suena `overworld/wrong`) | 300 | 50 |
 | **Skip Ticket** | Se usa **en el mapa**, parado en un nivel cerrado del todo: se abre el camino de delante como si se hubiera superado, y el nivel sigue sin superar (`#skip`). No vale en castillos ni interruptores | 1500 | 250 |
 
-La **Star Shard** (2000 EXP) también se compra a Gaster pero no va al inventario: da 1 de star power (`OverworldData.addStarShard`).
+La **Star Shard** (2000 EXP) también se compra en las tiendas pero no va al inventario: da 1 de star power (`OverworldData.addStarShard`).
 
-**De Super Mario World** (20/12/2026, maqueta 05e; los P-Switch, con la opción B y la EXP que pidió el usuario): los vende Gaster y no son únicos. Su
+**De Super Mario World** (20/12/2026, maqueta 05e; los P-Switch, con la opción B y la EXP que pidió el usuario): los venden las tiendas (`shops.md`) y no son únicos. Su
 dibujo es el sprite de SMW tal cual (`art/overworld_source/sprites/smw_objects/`).
 
 | Objeto | Qué hace | Precio | Se vende por |
@@ -99,7 +99,7 @@ dibujo es el sprite de SMW tal cual (`art/overworld_source/sprites/smw_objects/`
 | **Green Berry** | Al ganar, 20 EXP | 150 | 25 |
 | **Skull** | Los fallos quitan el doble y la EXP de la canción se dobla. Va por `healthLoss`, así que dobla también el daño de los escenarios, menos el drenaje del final de Avulsion (`Items.skullDamage()`: con ella no se podía ganar) | 300 | 50 |
 | **Gray P-Switch** | Al ganar, 5 EXP por cada SICK! de los últimos 30 s | 500 | 83 |
-| **P-Balloon** | Se usa **en el mapa**: se abre la lista de niveles (`level-list.md`) para elegir un nodo abierto de cualquier mundo ya visitado; BF sale volando (como por una estrella) y baja en él, sin entrar. Se gasta al elegir; volviendo atrás sin elegir, se queda | 300 | 50 |
+| **P-Balloon** | Se usa **en el mapa**: se abre la lista de niveles (`level-list.md`) para elegir un nodo abierto de cualquier mundo ya visitado **y con camino hasta él** (25/12/2026: los que el JSON trae abiertos dejaban saltarse media historia); BF sale volando (como por una estrella) y baja en él, sin entrar. Se gasta al elegir; volviendo atrás sin elegir, se queda | 300 | 50 |
 
 - La EXP fija (P-Switch, Gray P-Switch, bayas rosa y verde, `Items.bonusXP`) se suma aparte: las monedas, la calavera y la de dos caras no la tocan.
 - Los que curan o protegen la barra (Super Mushroom, Starman, Fire Flower, Red Berry) no hacen nada en las canciones con vida propia (`itemHealRate` = 0).
@@ -125,8 +125,8 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 - Partida: `items` (`[{id, on}]`, `on` = en uso; el Yoshi Egg lleva `wins`) e `itemsGiven` (`"mundo::nodo"` que ya dieron el suyo).
 - Nodo: campo `item`. Lo da con **todas** sus estrellas (`overworld-data.md`).
 
-**Un objeto nuevo**: su ficha en `Items.ALL`, su dibujo de 16x16 en `tools/build_items.py` y lo que haga en `PlayState`. Si lo vende Gaster, en `STOCK` de
-`tools/ports/gaster_shop.py`.
+**Un objeto nuevo**: su ficha en `Items.ALL`, su dibujo de 16x16 en `tools/build_items.py` y lo que haga en `PlayState`. Si se vende, en `assets/shared/data/gaster_shop/items.json`
+(`shop`: en qué tiendas).
 
 ## Comportamiento
 
@@ -161,7 +161,8 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 ## Key items (23/12/2026)
 
 En `Items.KEY_ITEMS`. Cuatro los dan canciones y son los del secreto (`Items.SECRET_KEYS`: sin ellos, Raymond se escapa al meter el código, `raymond.md`): `heart_locket` (The Uprising), `garfields_plush` (Cataclysm), `yin_yang_orb` (Hakurei II) y `love_letter` (World of Chaos).
-Otros tres son de la historia de Raymond: `shutdown_note` (Hellbent; ENTER la abre, con el código y su `COPY`), `glitched_item` (Gaster, W5) y `task_killer` (`task-killer.md`).
+El último renglón de KEY ITEMS son las **Soul Notes** (n/6), en cuanto se tiene una: las notas con código de las seis almas, para releerlas (`codes.md`). No son un key item.
+Otros tres son de la historia de Raymond: `shutdown_note` (Hellbent; ENTER la abre, con el código y su `COPY`), `glitched_item` (Gaster, W3) y `task_killer` (`task-killer.md`).
 El otro, `spell_bookmark`, lo **vende Gaster** en W3 (1200 EXP, una vez) y **no cuenta** para ese secreto: en el game over de un castillo deja volver a la jefa (`docs/specs/danmaku.md`).
 
 - No ocupan bolsa, no se ponen en uso, no se tiran ni se venden. Se guardan en `keyItems` (`Items.keys/hasKey/giveKey/keyInfo`), que cuenta como
@@ -191,6 +192,8 @@ El otro, `spell_bookmark`, lo **vende Gaster** en W3 (1200 EXP, una vez) y **no 
 
 | Fecha | Cambio |
 |---|---|
+| 25/12/2026 | Aviso en el inventario, sin prohibirlo, al ponerse algo que no va a servir (con la carta morada, café, roja o azul) o un segundo Skull (`Items.warning`); el Butcher's Knife, tres salvadas por canción; la piedra y el gato, a la izquierda |
+| 24/12/2026 | Dibujos nuevos de GPT (`tools/apply_remaster.py`, originales en `tools/remaster/`). Con la maldición «Beggar» no se usan ni se gastan (`Items.startSong`) |
 | 24/12/2026 | Colocados los de W10 a W3X; nuevos la Return by Death Syringe, la Wind-up Key, la Ice Flower y el Lemon; tres key items de Raymond; la página KEY ITEMS, como la de objetos |
 | 23/12/2026 | Colocados el Stale Popcorn (W8) y el Glow Stick (W9); Cat Ears en Powerscaling, Rempalago, Fantasy Girl 01 y Power Hour |
 | 23/12/2026 | Diecinueve objetos especiales de W4 en adelante (Tsundere Cupcake sustituye a las Safety Goggles); colocados Bible, Rosary, Old Ring y Task Manager |

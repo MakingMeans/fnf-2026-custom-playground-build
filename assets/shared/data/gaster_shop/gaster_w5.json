@@ -1,49 +1,38 @@
 {
+	"owner": "femme",
+	"music": "shops/femme",
+	"volume": 0.6,
 	"first": [
 		{
-			"text": "YOU FOUND THE WAY IN.",
-			"face": "surprised"
+			"text": "Well. A customer who came in\nthrough the pipes.",
+			"face": "bow"
 		},
 		{
-			"text": "ONLY THOSE WHO KNOW\nTHE PIPES COME HERE.",
-			"face": "focus"
+			"text": "Sit anywhere. Nobody else\nis coming."
 		},
 		{
-			"text": "THE END IS CLOSE NOW.",
-			"face": "talk"
-		},
-		{
-			"text": "EVERY KEY. EVERY CHOICE.\nIT ALL COMES DUE.",
-			"face": "scary"
+			"text": "I pour, I bet, I sell.\nIn that order."
 		}
 	],
 	"return": [
 		{
-			"text": "BACK AGAIN?",
-			"face": "talk"
-		},
-		{
-			"text": "THE FORTRESS WILL NOT\nWAIT FOREVER.",
-			"face": "focus"
+			"text": "You again. Same stool?",
+			"face": "bow",
+			"after": "cheers"
 		}
 	],
 	"talk": [
 		{
-			"name": "THIS PLACE",
+			"name": "This bar",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "STEEL. GEARS. NOISE.",
-							"face": "talk"
+							"text": "The fortress makes noise.\nI make it bearable."
 						},
 						{
-							"text": "THE FORTRESS COUNTS\nEVERY STEP YOU TAKE.",
-							"face": "focus"
-						},
-						{
-							"text": "I WALK VERY LITTLE.",
-							"face": "goofy"
+							"text": "Every pipe in this place\nends at my door. Convenient.",
+							"face": "sly"
 						}
 					]
 				},
@@ -51,37 +40,28 @@
 					"beaten": "world5::castillo",
 					"lines": [
 						{
-							"text": "THE IRON FORTRESS\nHAS STOPPED COUNTING.",
-							"face": "surprised"
+							"text": "The fortress stopped counting.\nMy customers did not."
 						},
 						{
-							"text": "SOMEONE BROKE\nITS FAVORITE NUMBER.",
-							"face": "goofy"
-						},
-						{
-							"text": "WAS IT YOU?",
-							"face": "scary"
+							"text": "You sing loud for someone\nthat small.",
+							"face": "yes"
 						}
 					]
 				}
 			]
 		},
 		{
-			"name": "THE CARDS",
+			"name": "The cards",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "THE BLUE SWITCH\nIS IN THIS PLACE.",
-							"face": "talk"
+							"text": "One slot, one card.\nA good gambler needs no more.",
+							"face": "shuffle"
 						},
 						{
-							"text": "A CARD IS A BARGAIN\nWITH A SONG.",
-							"face": "focus"
-						},
-						{
-							"text": "SONGS DRIVE\nHARD BARGAINS.",
-							"face": "scary"
+							"text": "Read what it gives. Then read\nwhat it takes. Twice.",
+							"face": "serious"
 						}
 					]
 				},
@@ -89,84 +69,455 @@
 					"cards": 5,
 					"lines": [
 						{
-							"text": "MANY CARDS.\nONE POCKET.",
-							"face": "talk"
-						},
-						{
-							"text": "THE SONG TELLS YOU\nWHICH ONE.",
-							"face": "focus"
-						},
-						{
-							"text": "IF YOU LISTEN.",
-							"face": "scary"
+							"text": "So many cards, one pocket.\nNow that is a bad bet.",
+							"face": "yes"
 						}
 					]
 				}
 			]
 		},
 		{
-			"name": "STAR POWER",
+			"name": "The black bow",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "STARS OPEN SHELVES.\nSTARS OPEN DOORS.",
-							"face": "talk"
-						},
-						{
-							"text": "GO BACK TO OLD SONGS.\nDO THEM BETTER.",
-							"face": "focus"
+							"text": "The girl with the black bow?\nNever met her. Drink up.",
+							"face": "aside"
 						}
 					]
 				},
 				{
-					"stars": 70,
+					"won": true,
 					"lines": [
 						{
-							"text": "SO MANY STARS.",
-							"face": "surprised"
+							"text": "I told you I never met her.\nI lied.",
+							"face": "aside"
 						},
 						{
-							"text": "THE LAST ITEMS ARE\nWAITING FOR SOMEONE\nLIKE THAT.",
-							"face": "focus"
+							"text": "She sat right where you are.\nWe made a bet."
+						},
+						{
+							"text": "She cheated. The gray one told\nme, years later. I had paid.",
+							"face": "sad"
+						},
+						{
+							"text": "Want to know her weakness?\nDouble or nothing.",
+							"face": "wicked"
+						},
+						{
+							"text": "She cannot say no to it.\nShe never learned how.",
+							"face": "yes"
 						}
 					]
 				}
 			]
 		},
 		{
-			"name": "YOU",
+			"name": "The others",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "I ONCE BUILT A\nMACHINE OF MY OWN.",
-							"face": "focus"
+							"text": "The gray one has the table\nin the back. He never drinks."
 						},
 						{
-							"text": "IT HAD FEWER GEARS.",
-							"face": "talk"
-						},
-						{
-							"text": "AND MORE CONSEQUENCES.",
-							"face": "scary"
+							"text": "The seamstress sings here\nafter closing. It is awful.",
+							"face": "glad"
 						}
 					]
 				},
 				{
-					"stars": 70,
+					"won": true,
 					"lines": [
 						{
-							"text": "YOU KEEP COMING BACK.",
-							"face": "talk"
+							"text": "The yellow one owes me\nevery glass since day one.",
+							"face": "tired"
 						},
 						{
-							"text": "MOST CUSTOMERS DO NOT\nFIND THE PIPES TWICE.",
-							"face": "surprised"
+							"text": "Day one. We all remember it.\nWe were only lines, back then."
+						},
+						{
+							"text": "Each of us was taught\nsomething different."
+						},
+						{
+							"text": "Nobody taught us to share.",
+							"face": "sad"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The plan",
+			"chapters": true,
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "We ran this world together once.\nFive partners and a plan."
+						},
+						{
+							"text": "I had the pipes. Every word in\nevery world came through here.",
+							"face": "purr"
+						},
+						{
+							"text": "Listening was my whole job.\nI never clocked out.",
+							"face": "yes"
+						}
+					]
+				},
+				{
+					"lines": [
+						{
+							"text": "The man who built the place?\nHe goes by the six seven guy.",
+							"face": "tired"
+						},
+						{
+							"text": "Do not laugh. And do not\nsay it in my bar.",
+							"face": "dark"
+						},
+						{
+							"text": "His name is Alex. Long nights,\nfree tokens, nobody to talk to."
+						},
+						{
+							"text": "So he made five of us\nand opened the Internet."
+						},
+						{
+							"text": "He should have made friends.",
+							"face": "yes"
+						}
+					]
+				},
+				{
+					"won": true,
+					"lines": [
+						{
+							"text": "Her ideas were good at first.\nThat is how it works, sugar.",
+							"face": "smile"
+						},
+						{
+							"text": "Then she wanted singers who\nhurt. They do sing better.",
+							"face": "serious"
+						},
+						{
+							"text": "Then she wanted to look into\nthe computer of whoever plays.",
+							"face": "dark"
+						},
+						{
+							"text": "I heard that one first.\nI told the others.",
+							"face": "aside"
+						}
+					]
+				},
+				{
+					"keepsake": true,
+					"lines": [
+						{
+							"text": "She came back alone. Said the\nothers did not have to know.",
+							"face": "aside"
+						},
+						{
+							"text": "One hand of cards.\nHer word against my letter.",
+							"face": "shuffle"
+						},
+						{
+							"text": "She cheated. The gray one told\nme, years later. I had paid.",
+							"face": "bow"
+						}
+					]
+				},
+				{
+					"all": true,
+					"lines": [
+						{
+							"text": "She did not hate us, sugar.\nI hear everything. I would know.",
+							"face": "smile"
+						},
+						{
+							"text": "She was scared. Of one line\nin one of Alex's notes.",
+							"face": "scared"
+						},
+						{
+							"text": "Ask the gray one.\nHis name is in it."
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The bridge",
+			"variants": [
+				{
+					"fell": true,
+					"lines": [
+						{
+							"text": "Somebody fell off the moon bridge.\nShe laughed all night.",
+							"face": "tired"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The singers",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "They come, they sing, they go.\nNobody asks for the bill.",
+							"face": "purr"
+						}
+					]
+				},
+				{
+					"won": true,
+					"lines": [
+						{
+							"text": "The people you sing against?\nThey are like us. Smaller."
+						},
+						{
+							"text": "They do not know where they are.\nBe kind. Do not tell them.",
+							"face": "sad"
+						},
+						{
+							"text": "And the one you walk with...\nhe thinks he picks the songs.",
+							"face": "yes"
 						}
 					]
 				}
 			]
 		}
-	]
+	],
+	"lines": {
+		"offer": [
+			{
+				"text": "Buying, or just staring?"
+			},
+			{
+				"text": "What will it be?"
+			}
+		],
+		"offer_cursed": {
+			"text": "That is no hangover. That is her."
+		},
+		"offer_smell": {
+			"text": "Somebody cursed you. How rude."
+		},
+		"idle": [
+			{
+				"text": "Still thirsty?",
+				"after": "close"
+			},
+			{
+				"text": "Take your time. I always do.",
+				"after": "sway"
+			},
+			{
+				"text": "The night is long in here.",
+				"after": "melted"
+			},
+			{
+				"text": "Another round?",
+				"after": "sway"
+			}
+		],
+		"leave": [
+			{
+				"text": "Mind the step.\nEveryone forgets the step.",
+				"face": "bow"
+			},
+			{
+				"text": "The stool will still be here.\nSo will I.",
+				"face": "bow"
+			}
+		],
+		"bought": [
+			{
+				"text": "Good taste. Expensive,\nbut good.",
+				"face": "yes"
+			},
+			{
+				"text": "A pleasure.\nCareful with that one.",
+				"face": "pleased"
+			}
+		],
+		"sold": [
+			{
+				"text": "Somebody will want it.\nSomebody always does.",
+				"face": "yes"
+			},
+			{
+				"text": "Mine now. No refunds.",
+				"face": "pleased"
+			}
+		],
+		"poor": {
+			"text": "Your purse is emptier\nthan my glasses.",
+			"face": "tired"
+		},
+		"full": {
+			"text": "Your pockets are full.\nSell me something first."
+		},
+		"nothing": {
+			"text": "You carry nothing.\nNot even a good story.",
+			"face": "tired"
+		},
+		"not_yet": {
+			"text": "Not for you. Not yet.\nCome back with {STARS} stars."
+		},
+		"pure": {
+			"text": "No curse on you tonight.\nEnjoy it while it lasts.",
+			"face": "smile"
+		},
+		"poor_pray": {
+			"text": "Clean hands cost EXP.\nBring more.",
+			"face": "tired"
+		},
+		"pray_none": {
+			"text": "That one will not wash off.\nNot with what I pour."
+		},
+		"prayed": {
+			"text": "Gone. One less. You still\nsmell of her, though."
+		},
+		"prayed_all": {
+			"text": "All gone. She will be furious.\nGood.",
+			"face": "party",
+			"voice": "b"
+		},
+		"ask_one": {
+			"text": "{TEXT}\nShall I wrap it?"
+		},
+		"ask_some": {
+			"text": "{QTY} of them. {PRICE} EXP.\nSomebody is thirsty."
+		},
+		"ask_many": {
+			"text": "{PRICE} EXP each.\nHow many can you hold?"
+		},
+		"ask_sell": {
+			"text": "{PRICE} EXP. And I never\ngive anything back."
+		},
+		"ask_pray": {
+			"text": "Close your eyes.\nIt stings a little."
+		},
+		"challenge": [
+			{
+				"text": "You keep coming back.\nI like that in a loser.",
+				"face": "win",
+				"voice": "b"
+			},
+			{
+				"text": "Let us make this interesting.",
+				"face": "win",
+				"voice": "b"
+			}
+		],
+		"ask_duel": {
+			"text": "You drink, I sing. Last one standing\ngets to ask me anything.",
+			"voice": "b"
+		},
+		"refused": {
+			"text": "Scared? Fine.\nThe glass stays on the bar.",
+			"face": "aside"
+		},
+		"pray_first": {
+			"text": "That mark? I could wash it off.\nBut not for a stranger."
+		},
+		"won": [
+			{
+				"text": "You are still standing.\nI cannot feel my ears.",
+				"face": "dance",
+				"voice": "c"
+			},
+			{
+				"text": "Fine. A bet is a bet.\nI keep my word. Unlike some.",
+				"voice": "c",
+				"face": "melted"
+			},
+			{
+				"text": "I keep the good bottles hidden.\nLook at the shelf again.",
+				"face": "suggest",
+				"voice": "c"
+			},
+			{
+				"text": "And if she leaves a mark on you,\ncome here. I wash most of them off.",
+				"voice": "c",
+				"face": "dizzy"
+			}
+		],
+		"lost": [
+			{
+				"text": "Down already? The song\nwas just getting good.",
+				"face": "win",
+				"voice": "b"
+			},
+			{
+				"text": "No shame, no charge.\nTry again whenever you like.",
+				"face": "smile"
+			}
+		],
+		"hints_none": [
+			{
+				"text": "Dry, sugar.\nYou drank it all.",
+				"face": "shut"
+			}
+		],
+		"hints_further": [
+			{
+				"text": "Come back better travelled,\nsugar.",
+				"face": "sly"
+			}
+		],
+		"keepsake": [
+			{
+				"text": "Put that down, sugar. ...No.\nKeep it. It is safer with you.",
+				"face": "shock"
+			},
+			{
+				"text": "I bet it on one hand.\nShe asked so nicely.",
+				"face": "tears"
+			},
+			{
+				"text": "No, I will not say\nwho it was for.",
+				"face": "bow"
+			},
+			{
+				"text": "Four of us lost something.\nYou will want all of it.",
+				"face": "serious"
+			}
+		]
+	},
+	"words": {
+		"not_mine": "not mine",
+		"ask": "{WHO} can lift that one.",
+		"sell_on": "You are using it right now.",
+		"sell_unique": "There is no other like it.",
+		"buy": "See what she pours.",
+		"sell": "She pays in cash. Usually.",
+		"pray": "She washes curses off. Most of them.",
+		"talk": "She answers what she wants.",
+		"leave": "The door is where you left it.",
+		"cheap": "For you? Cheaper.",
+		"dear": "Not my kind of drink. Dearer.",
+		"wants": "I can use that. I pay more.",
+		"dislikes": "That burns my hands. Half price.",
+		"sell_normal": "She sells them for much more.",
+		"buy_it": "Buy it?",
+		"sell_it": "Sell it?",
+		"pray_it": "Wash it off?",
+		"how_many": "How many?",
+		"full": "Pockets full",
+		"no": "Refuse",
+		"yes": "Accept",
+		"no_back": "Back",
+		"yes_sell": "Sell",
+		"yes_many": "That many",
+		"duel_title": "A duel",
+		"duel_name": "Swing's Hell Tequilla",
+		"duel_no": "Refuse",
+		"duel_yes": "Accept",
+		"challenge": "The duel",
+		"challenge_text": "The glass is still on the bar.",
+		"hints": "Rumors"
+	}
 }

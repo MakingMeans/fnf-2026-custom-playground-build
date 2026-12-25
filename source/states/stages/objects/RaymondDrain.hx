@@ -6,7 +6,7 @@ import objects.UndertaleUI;
 
 /**
  * You Are contra Raymond sin bastante star power (24/12/2026): en la ultima parte la vida baja sin parar, se acierte lo que se acierte, como en el final de
- * Killbind. No es una muerte normal: al vaciarse se va la luz y sale el BAD ENDING 2. Antes de ese tramo se muere y se reintenta como siempre.
+ * Killbind. Tambien con bastante, si el BAD ENDING 2 no se ha visto nunca (RaymondFinale.mustSee). No es una muerte normal: al vaciarse se va la luz y sale el BAD ENDING 2. Antes de ese tramo se muere y se reintenta como siempre.
  */
 @:access(states.PlayState)
 class RaymondDrain extends BaseStage
@@ -25,7 +25,7 @@ class RaymondDrain extends BaseStage
 	override function createPost()
 	{
 		play = PlayState.instance;
-		line = UndertaleUI.text(0, 440, FlxG.width, Raymond.fill(Raymond.lines('drain')[0].text), 0xFFFF6080, CENTER, 48);
+		line = UndertaleUI.text(0, 440, FlxG.width, Raymond.fill(Raymond.lines(RaymondFinale.canWin() ? 'drain_cheat' : 'drain')[0].text), 0xFFFF6080, CENTER, 48);
 		line.cameras = [camOther];
 		line.visible = false;
 		add(line);

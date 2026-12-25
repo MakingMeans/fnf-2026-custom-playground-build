@@ -71,7 +71,7 @@ class OurpleStage extends BaseStage
 	/** Bite: camara de Markiplier (el jugador), encima del HUD; copia la del juego (updatePost). */
 	var topCam:FlxCamera;
 	/** Bite: la parte de la energia (la vida entera) que se va cada segundo. */
-	static inline final BITE_POWER:Float = 0.015;
+	static inline final BITE_POWER:Float = 0.0021;
 	/** Terminated: tramos (ms, inicio y fin) en que canta GF; las flechas cambian de lado. null en las demas. */
 	var gfSpans:Array<Array<Float>>;
 	var gfSwapped:Bool;
@@ -138,6 +138,10 @@ class OurpleStage extends BaseStage
 			case 'bite':
 				boyfriendOnTop();
 				play.ownScore = 0; // la lleva ourple-bite.lua: los toques a la nariz de Freddy (mision de W4)
+				// 24/12/2026 (correccion suya): se empieza con todo, nada cura y la energia baja muy poco; sin fallar se acaba cerca del 50 %
+				play.noHealing = true;
+				play.health = 2;
+				for (note in play.unspawnNotes) note.hitHealth = 0;
 			case 'terminated':
 				findGfSpans();
 				zones = new states.stages.objects.NoHealZones(play, BURNING, 24, 300, pizzaR.x + pizzaR.width + 34,
@@ -278,7 +282,7 @@ class OurpleStage extends BaseStage
 		play.uiGroup.insert(hbAt + 1, pizzaL);
 		play.uiGroup.insert(hbAt + 2, pizzaR);
 		pizzaL.alpha = pizzaR.alpha = ClientPrefs.data.healthBarAlpha;
-		pizzaL.visible = pizzaR.visible = !ClientPrefs.data.hideHud;
+		pizzaL.visible = pizzaR.visible = !Curses.hudHidden();
 
 		// puntuación y estrellas
 		play.scoreTxt.setFormat(digital, 24, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -300,7 +304,7 @@ class OurpleStage extends BaseStage
 			starGroup.add(star);
 		}
 		starGroup.y = play.scoreTxt.y + (play.scoreTxt.height - stars[0].height) / 2;
-		starGroup.visible = !ClientPrefs.data.hideHud;
+		starGroup.visible = !Curses.hudHidden();
 		play.uiGroup.add(starGroup);
 		play.updateScoreText = ourpleScoreText;
 		ourpleScoreText();

@@ -160,7 +160,7 @@ class MarioStage extends BaseStage
 		healthFrame.antialiasing = ClientPrefs.data.antialiasing;
 		healthFrame.screenCenter(X);
 		healthFrame.y = bar.y - 5;
-		healthFrame.visible = !ClientPrefs.data.hideHud;
+		healthFrame.visible = !Curses.hudHidden();
 		healthFrame.alpha = ClientPrefs.data.healthBarAlpha;
 		play.uiGroup.insert(play.uiGroup.members.indexOf(bar) + 1, healthFrame);
 	}
@@ -365,7 +365,7 @@ class MarioStage extends BaseStage
 			subTitle.scrollFactor.set();
 			subTitle.borderSize = 1.25;
 			subTitle.cameras = [camOther];
-			subTitle.visible = !ClientPrefs.data.hideHud;
+			subTitle.visible = !Curses.hudHidden();
 			add(subTitle);
 		}
 		subTitle.text = text;

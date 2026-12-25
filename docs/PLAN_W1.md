@@ -1,7 +1,7 @@
 # Plan: estrellas, menú previo, objetos y el nuevo W1
 
 > Estado: **programado el 19/12/2026**. Esto es el diseño que aprobó el usuario; cómo funciona cada cosa, en `specs/items.md`, `specs/pre-song-menu.md`,
-> `specs/danmaku.md` y `specs/gaster-shop.md`, y lo que se decidió al programarlo, en `DECISIONES_W1.md`. Maquetas en `.claude/maquetas-w1/` (local;
+> `specs/danmaku.md` y `specs/shops.md`, y lo que se decidió al programarlo, en `DECISIONES_W1.md`. Maquetas en `.claude/maquetas-w1/` (local;
 > `menus.py` y `mapas.py` las dibujan sobre capturas reales; `danmaku_run.py`, `personajes.py` y `lamina_danmaku.py`, las del castillo). En qué orden se programa: `PLAN_W1_TRABAJO.md`. Se empieza por W1; los demás mundos, después, con las mismas reglas.
 
 ## Lo que pidió el usuario

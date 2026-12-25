@@ -40,15 +40,33 @@ class RaymondFinaleState extends RaymondState
 		if (scene != 'survive' && scene != 'survived') bg.alpha = light.alpha = 0; // desde Unbeatable ya no hay nada detras de ella
 		switch (scene)
 		{
-			case 'survive': lightsOn(survive);
+			case 'survive': lightsOn(resume(survive));
 			case 'survived': lightsOn(survived);
-			case 'code': lightsOn(code);
-			case 'battle': lightsOn(say.bind('battle_again', lastBattle));
-			case 'song': lightsOn(herSong);
+			case 'code': lightsOn(resume(code));
+			case 'battle': lightsOn(resume(say.bind('battle_again', lastBattle)));
+			case 'song': lightsOn(resume(herSong));
 			case 'talk': lastTalk();
 			case 'daisuki': playLast(RaymondFinale.LAST_SONG);
 			default: ending(scene);
 		}
+	}
+
+	/** Si se cerro el juego en medio de esa escena, antes de seguir lo comenta (backend/PlayerActs). */
+	function resume(scene0:Void->Void):Void->Void
+	{
+		var lines:Array<RaymondLine> = backend.PlayerActs.finaleLines(scene);
+		return lines.length < 1 ? scene0 : play.bind(lines, scene0);
+	}
+
+	override function boxClosed()
+	{
+		if (typing) remark(backend.PlayerActs.lines('box_closed_code')[0]);
+	}
+
+	override function openMusic()
+	{
+		if (scene == 'song' || scene == 'survived') theme('before_song');
+		else super.openMusic();
 	}
 
 	/** Todo a negro de golpe, sin ella. */
@@ -67,16 +85,22 @@ class RaymondFinaleState extends RaymondState
 	{
 		var strong:Bool = RaymondFinale.canSurvive();
 		var again:Bool = RaymondFinale.seen(1) > 0;
-		var first:Array<RaymondLine> = Raymond.lines(again ? 'survive_again' : 'survive');
+		var trick:Bool = strong && !again; // con bastante star power, la primera vez hace trampa: se lo apaga
+		var doomed:Bool = !strong || trick;
+		var first:Array<RaymondLine> = Raymond.lines(RaymondFinale.returning ? 'survive_back' : again ? 'survive_again' : 'survive');
 		if (!again && Raymond.phase < Raymond.DONE) first = Raymond.lines('stranger').concat(first); // una partida de antes de que existiera
-		play(first.concat(Raymond.lines(strong ? 'survive_strong' : 'survive_weak')), function()
+		play(first.concat(Raymond.lines(!strong ? 'survive_weak' : RaymondFinale.cheated(1) ? 'survive_cheated' : 'survive_strong')), function()
 		{
 			blackout();
 			sound('noise');
-			delay(0.9, () -> DanmakuState.startStory('raymond1', !strong, function(won:Bool)
+			delay(0.9, () -> DanmakuState.startStory('raymond1', doomed, function(won:Bool)
 			{
 				if (won) RaymondFinale.open('survived');
-				else if (!strong && !DanmakuState.storyQuit) RaymondFinale.open('ending1');
+				else if (doomed && !DanmakuState.storyQuit)
+				{
+					if (trick) RaymondFinale.cheat(1, 'survive');
+					RaymondFinale.open('ending1');
+				}
 				else RaymondFinale.leave(true); // ha salido: la batalla espera en su nodo
 			}));
 		});
@@ -111,7 +135,7 @@ class RaymondFinaleState extends RaymondState
 	function code()
 	{
 		var tries:Int = RaymondFinale.seen(2) + RaymondFinale.seen(3);
-		var intro:String = tries > 0 ? 'code_again' : 'code';
+		var intro:String = RaymondFinale.returning ? 'code_back' : tries > 0 && !RaymondFinale.ended ? 'code_again' : 'code'; // repetir el final ya visto: como si fuera la primera vez
 		if (!Items.hasKey(Items.NOTE_OF_CODE))
 		{
 			say(intro, say.bind('code_nothing', function()
@@ -128,6 +152,10 @@ class RaymondFinaleState extends RaymondState
 			{
 				openPanel();
 				dialogue.visible = tremble = true;
+				theme('code');
+				// su programa, por la pagina de apagarla (el usuario, 25/12/2026): el codigo se puede escribir en ella o aqui, y se ve en los dos sitios
+				backend.OfferingBox.open('shop#shutdown');
+				backend.OfferingBox.send('code_on');
 				say('code_ask', waitCode);
 			}}, value -> herY = value);
 		});
@@ -279,6 +307,17 @@ class RaymondFinaleState extends RaymondState
 		if (tremble) her.x += Math.sin(time * 47) * 2.4;
 		if (waitKey != null) updateKey();
 		if (!typing || cool > 0) return;
+		for (message in backend.OfferingBox.poll())
+		{
+			var code:String = ~/[^A-Z0-9]/g.replace(message.substr(message.indexOf(' ') + 1).toUpperCase(), '').substr(0, CODE_LENGTH);
+			if (message.startsWith('typing ')) setCode(code);
+			else if (message.startsWith('code '))
+			{
+				setCode(code);
+				submit();
+				return;
+			}
+		}
 		// escribiendo, las letras de moverse son letras: solo las flechas
 		var pad:Bool = controls.controllerMode;
 		if (FlxG.keys.justPressed.LEFT || pad && controls.UI_LEFT_P) mark(-1);
@@ -312,6 +351,7 @@ class RaymondFinaleState extends RaymondState
 			var lines:Array<RaymondLine> = Raymond.lines('code_wrong');
 			play([lines[wrong++ % lines.length]], function()
 			{
+				backend.OfferingBox.send('code_bad');
 				setCode('');
 				waitCode();
 			});
@@ -339,7 +379,13 @@ class RaymondFinaleState extends RaymondState
 		FlxTween.num(0, 99, 5.2, {ease: FlxEase.quadOut, onComplete: _ -> delay(1.4, function()
 		{
 			percent.visible = false;
-			if (RaymondFinale.missingKeys().length > 0) missing();
+			backend.OfferingBox.send('quit'); // se la cierra en la cara
+			if (RaymondFinale.missingKeys().length > 0) missing('code_missing');
+			else if (RaymondFinale.canWin() && RaymondFinale.mustSee(2)) // lo tiene todo: esta vez lo engana para que los suelte
+			{
+				RaymondFinale.cheat(2, 'code');
+				missing('code_bluff');
+			}
 			else held();
 		})}, function(v:Float)
 		{
@@ -385,7 +431,7 @@ class RaymondFinaleState extends RaymondState
 		});
 	}
 
-	function missing()
+	function missing(lines:String)
 	{
 		var icons:Array<FlxSprite> = showKeys();
 		her.alpha = 1;
@@ -393,7 +439,7 @@ class RaymondFinaleState extends RaymondState
 		reveal(icons, function()
 		{
 			playMusic(0.75);
-			say('code_missing', function()
+			say(lines, function()
 			{
 				blackout();
 				panel.visible = false;
@@ -445,6 +491,7 @@ class RaymondFinaleState extends RaymondState
 		if (!RaymondFinale.prepareSong(song))
 		{
 			trace('No se pudo cargar $song');
+			RaymondFinale.playing = song; // para que siga por donde toca
 			RaymondFinale.songOver(true); // sin la cancion no hay pelea: que no se quede aqui para siempre
 			return;
 		}
@@ -464,30 +511,33 @@ class RaymondFinaleState extends RaymondState
 	function lastTalk()
 	{
 		blackout();
+		if (RaymondFinale.returning && Items.hasKey(Items.TASK_KILLER)) // otra vez, tras el «en uso»: sin repetir la charla
+		{
+			delay(2.2, () -> play(Raymond.lines('talk_back'), function()
+			{
+				voice.empty();
+				killer();
+			}, false, voice));
+			return;
+		}
 		delay(2.2, function()
 		{
-			var keys:FlxText = addKeys();
-			play(Raymond.lines('talk'), function()
+			// si las seis almas han contestado (Souls.heardAll), se ha enterado: lo dice antes de las dos frases del codigo
+			var lines:Array<RaymondLine> = backend.PlayerActs.finaleLines('talk').concat(Raymond.lines('talk'));
+			if (backend.Souls.heardAll()) lines = lines.slice(0, -2).concat(Raymond.lines('talk_souls')).concat(lines.slice(-2));
+			play(lines, function()
 			{
-				keys.visible = false;
 				voice.empty();
 				askKey('SHUT DOWN', function()
 				{
 					sound('select');
 					delay(3.4, function()
 					{
-						keys.visible = true;
 						play(Raymond.lines('talk_nothing'), function()
 						{
-							keys.visible = false;
 							voice.empty();
-							if (!Items.hasKey(Items.TASK_KILLER))
-							{
-								playLaugh('medium', null);
-								delay(1.2, ending.bind('ending3'));
-								return;
-							}
-							killer(keys);
+							if (Items.hasKey(Items.TASK_KILLER)) killer();
+							else laughOff();
 						}, false, voice);
 					});
 				});
@@ -495,8 +545,16 @@ class RaymondFinaleState extends RaymondState
 		});
 	}
 
-	function killer(keys:FlxText)
+	function laughOff()
 	{
+		playLaugh('medium', null);
+		delay(1.2, ending.bind('ending3'));
+	}
+
+	/** El TASK KILLER borra a las cinco (el usuario, 25/12/2026). La primera vez, si no se ha visto el BAD ENDING 3, las otras cuatro lo tienen «en uso». */
+	function killer()
+	{
+		var refused:Bool = RaymondFinale.mustSee(3);
 		var icon:FlxSprite = UndertaleUI.item(0, 120, Items.TASK_KILLER, 7);
 		icon.x = Math.round((FlxG.width - icon.width) / 2);
 		delay(1, function()
@@ -505,21 +563,100 @@ class RaymondFinaleState extends RaymondState
 			sound('bell');
 			delay(1.3, function()
 			{
-				keys.visible = true;
-				play(Raymond.lines('talk_killer'), function()
+				play(Raymond.lines(refused ? 'talk_locked' : RaymondFinale.cheated(3) ? 'talk_killer_again' : 'talk_killer'), function()
 				{
-					keys.visible = false;
 					voice.empty();
 					askKey('END TASK', function()
 					{
-						sound('vaporized');
 						remove(icon, true).destroy();
-						FlxG.save.data.raymondGood = true; // lo primero, apuntarlo
-						RaymondFinale.step = 'good';
-						delay(3, ending.bind('good'));
+						if (refused) inUse();
+						else endTasks();
 					});
 				}, false, voice);
 			});
+		});
+	}
+
+	/** Los nombres de la lista, de arriba abajo: el de ella, el ultimo. */
+	static final TASKS:Array<String> = ['ALABASTER', 'INFEMME', 'TETOLING', 'SPONGEPHANES', 'RAYMOND'];
+	static inline final TASK_Y:Int = 196;
+	static inline final TASK_STEP:Int = 54;
+
+	/** La lista de tareas: un renglon por IA, con su estado a la derecha. */
+	function taskList(state:String, from:Int):Array<{name:FlxText, state:FlxText}>
+	{
+		var rows:Array<{name:FlxText, state:FlxText}> = [];
+		for (i in 0...from)
+		{
+			var y:Float = TASK_Y + i * TASK_STEP;
+			var row = {name: UndertaleUI.text(330, y, 0, TASKS[i], FlxColor.WHITE, LEFT, 48), state: UndertaleUI.text(650, y, 300, state, UndertaleUI.GRAY, RIGHT, 48)};
+			row.name.visible = row.state.visible = false;
+			add(row.name);
+			add(row.state);
+			rows.push(row);
+		}
+		return rows;
+	}
+
+	/** «En uso» por las otras cuatro: no se cierra. */
+	function inUse()
+	{
+		FlxG.sound.play(Paths.sound('dustin/undertale/snd_hurt1'), 0.8);
+		RaymondFinale.cheat(3, 'talk');
+		var title:FlxText = UndertaleUI.text(0, 96, FlxG.width, 'ACCESS DENIED', RaymondState.RED, CENTER, 64);
+		var why:FlxText = UndertaleUI.text(0, 472, FlxG.width, 'This task is being used by 4 other programs.', UndertaleUI.GRAY, CENTER, 32);
+		add(title);
+		var rows = taskList('IN USE', TASKS.length - 1);
+		for (i => row in rows)
+			delay(0.9 + i * 0.45, function()
+			{
+				row.name.visible = row.state.visible = true;
+				sound('impact');
+			});
+		delay(0.9 + rows.length * 0.45 + 0.3, () -> add(why));
+		delay(0.9 + rows.length * 0.45 + 3, function()
+		{
+			for (text in [title, why].concat([for (row in rows) row.name]).concat([for (row in rows) row.state])) remove(text, true).destroy();
+			play(Raymond.lines('talk_in_use'), function()
+			{
+				voice.empty();
+				laughOff();
+			}, false, voice);
+		});
+	}
+
+	/** Se cierran una a una. La de ella espera: antes, su ultima cancion. */
+	function endTasks()
+	{
+		FlxG.save.data.raymondGood = true; // lo primero, apuntarlo
+		RaymondFinale.step = 'good';
+		backend.OfferingBox.open('shop#shutdown'); // los cinco, tambien en su programa
+		backend.OfferingBox.send('tasks');
+		var rows = taskList('RUNNING', TASKS.length);
+		for (row in rows) row.name.visible = row.state.visible = true;
+		sound('select');
+		add(chipLayer = new FlxTypedGroup<FlxSprite>());
+		for (i in 0...rows.length - 1)
+			delay(1.4 + i * 1.5, function()
+			{
+				sound('vaporized');
+				rows[i].state.text = '';
+				dissolve(rows[i].name);
+			});
+		var last = rows[rows.length - 1];
+		var end:Float = 1.4 + (rows.length - 1) * 1.5 + 0.6;
+		delay(end, function()
+		{
+			last.state.text = 'ONE SONG LEFT';
+			last.state.color = UndertaleUI.YELLOW;
+			sound('bell');
+		});
+		delay(end + 2.6, function()
+		{
+			for (row in rows) remove(row.state, true).destroy();
+			remove(last.name, true).destroy();
+			backend.OfferingBox.send('quit');
+			ending('good');
 		});
 	}
 
@@ -553,26 +690,23 @@ class RaymondFinaleState extends RaymondState
 		var good:Bool = name == 'good';
 		var bad:Int = good ? 0 : Std.parseInt(name.substr(6));
 		blackout();
-		if (!good)
-		{
-			Raymond.count('raymondBad$bad');
-			RaymondFinale.step = null; // para volver a intentarlo hay que ganar otra vez esa cancion
-		}
+		tricked = !good && RaymondFinale.badEnding(bad);
 		#if ACHIEVEMENTS_ALLOWED Achievements.unlock(good ? 'raymond_good' : 'raymond_bad$bad'); #end
 		delay(1.4, function()
 		{
-			var keys:FlxText = addKeys();
-			var lines:Array<RaymondLine> = Raymond.lines(name == 'ending2' && RaymondFinale.missingKeys().length > 0 ? 'ending2_keys' : name);
+			var lines:Array<RaymondLine> = Raymond.lines(tricked ? '${name}_cheat' : name == 'ending2' && RaymondFinale.missingKeys().length > 0 ? 'ending2_keys' : name);
 			play(lines, function()
 			{
-				keys.visible = false;
 				voice.empty();
-				delay(0.8, picture.bind(name, good, keys));
+				delay(0.8, picture.bind(name, good));
 			}, false, voice);
 		});
 	}
 
-	function picture(name:String, good:Bool, keys:FlxText)
+	/** Este final ha salido porque ella ha hecho trampa. */
+	var tricked:Bool = false;
+
+	function picture(name:String, good:Bool)
 	{
 		var words:Array<RaymondLine> = Raymond.lines('${name}_card'); // titulo, nombre y pista
 		var art:FlxSprite = new FlxSprite().loadGraphic(Paths.image('raymond/$name'));
@@ -580,9 +714,19 @@ class RaymondFinaleState extends RaymondState
 		var texts:Array<FlxText> = [
 			UndertaleUI.text(0, 520, FlxG.width, words[0].text, good ? 0xFFFFE9A8 : RaymondState.RED, CENTER, 64),
 			UndertaleUI.text(0, 590, FlxG.width, words[1].text, FlxColor.WHITE, CENTER, 48),
-			UndertaleUI.text(0, 648, FlxG.width, Raymond.fill(words[2].text), UndertaleUI.GRAY, CENTER, 32)
+			UndertaleUI.text(0, 648, FlxG.width, Raymond.fill(words[tricked ? 3 : 2].text), UndertaleUI.GRAY, CENTER, 32)
 		];
-		if (!good) FlxG.sound.play(Paths.sound('raymond/scare'), 0.35);
+		if (good) theme('good_end');
+		else FlxG.sound.play(Paths.sound('raymond/scare'), 0.35);
+		if (good && backend.Souls.heardAll()) // las seis se sueltan aqui; al volver al mapa, todo esta como antes
+			for (i => soul in backend.Souls.ALL)
+			{
+				var free:FlxSprite = backend.Souls.heart(soul.color, 2.5);
+				free.setPosition(FlxG.width / 2 + (i - 2.5) * 170 - free.width / 2, FlxG.height + 20);
+				top.add(free);
+				FlxTween.tween(free, {y: -80}, 6, {startDelay: 3 + i * 0.5, ease: FlxEase.sineIn});
+				FlxTween.tween(free, {x: free.x + (i % 2 == 0 ? 26 : -26)}, 1.1, {startDelay: 3 + i * 0.5, ease: FlxEase.sineInOut, type: PINGPONG});
+			}
 		art.alpha = 0;
 		FlxTween.tween(art, {alpha: 1}, good ? 2.4 : 0.7);
 		for (i => text in texts)
@@ -601,6 +745,7 @@ class RaymondFinaleState extends RaymondState
 			{
 				sound('select');
 				for (spr in ([art].concat(cast texts) : Array<FlxSprite>)) FlxTween.tween(spr, {alpha: 0}, 0.9);
+				if (good) stopMusic(1.2);
 				delay(1.3, function()
 				{
 					FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
@@ -609,7 +754,7 @@ class RaymondFinaleState extends RaymondState
 						RaymondFinale.step = 'daisuki';
 						playLast(RaymondFinale.LAST_SONG);
 					}
-					else MusicBeatState.switchState(new RaymondCreditsState(false));
+					else MusicBeatState.switchState(new StaffRollState(Std.parseInt(name.substr(6)) - 1));
 				});
 			};
 			cool = 0;

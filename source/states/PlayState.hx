@@ -198,6 +198,9 @@ class PlayState extends MusicBeatState
 	public var guitarHeroSustains:Bool = false;
 	public var instakillOnMiss:Bool = false;
 	public var cpuControlled:Bool = false;
+	/** Las mecanicas (esquivas, alma, ESPACIO...) las hace el bot: con botplay, o el beta tester (backend/BetaTester) cuando esta atento. */
+	public var autoMechanics(get, never):Bool;
+	inline function get_autoMechanics():Bool return cpuControlled #if debug || backend.BetaTester.reacts() #end;
 	public var practiceMode:Bool = false;
 	public var pressMissDamage:Float = 0.05;
 
@@ -307,6 +310,8 @@ class PlayState extends MusicBeatState
 		cpuControlled = ClientPrefs.getGameplaySetting('botplay');
 		guitarHeroSustains = ClientPrefs.data.guitarHeroSustains;
 
+		// las maldiciones de Raymond (docs/specs/curses.md): antes que las cartas y los objetos, que miran las suyas
+		Curses.startSong(states.OverworldState.fromOverworld);
 		// las cartas del inventario: las equipadas, si la cancion se ha abierto desde el mapa (docs/specs/cards.md)
 		Cards.startSong(states.OverworldState.fromOverworld);
 		// y los objetos en uso (docs/specs/items.md): el aceite y los tes hacen que cada nota cure mas; la tirita y la placa, que
@@ -425,6 +430,8 @@ class PlayState extends MusicBeatState
 			case 'pf-concert2': new FutureSoundStage(); //Future Sound (Hatsune Miku: Project Funkin)
 			case 'bk-garage': new LaunchSequenceStage(); //Launch Sequence (Evil B01-K1LL3R)
 			case 'killbind-garage': new KillbindStage(); //Killbind (Evil B01-K1LL3R)
+			case 'bikini-pool-parti': new PoolPartiStage(); //Pool-Parti (Bikini Horrors, Codename Engine)
+			case 'pandemonium': new TequillaStage(); //Swing's Hell Tequilla (Goddess Reflux Funkin, Codename Engine)
 			case 'wiik4': new Wiik4Stage(); //Night of Nights (Classic) (FNF 2024 Copy-Paste)
 			case 'cp-vecindad': new VecindadStage(); //Su Vecindad (FNF 2024 Copy-Paste)
 			case 'cp-trialgrounds': new TrialgroundsStage(); //Blackened (FNF 2024 Copy-Paste)
@@ -659,7 +666,7 @@ class PlayState extends MusicBeatState
 		healthBar.screenCenter(X);
 		healthBar.leftToRight = false;
 		healthBar.scrollFactor.set();
-		healthBar.visible = !ClientPrefs.data.hideHud;
+		healthBar.visible = !Curses.hudHidden();
 		healthBar.alpha = ClientPrefs.data.healthBarAlpha;
 		reloadHealthBarColors();
 		uiGroup.add(healthBar);
@@ -675,13 +682,13 @@ class PlayState extends MusicBeatState
 
 		iconP1 = new HealthIcon(boyfriend.healthIcon, true);
 		iconP1.y = healthBar.y - 75;
-		iconP1.visible = !ClientPrefs.data.hideHud;
+		iconP1.visible = !Curses.hudHidden();
 		iconP1.alpha = ClientPrefs.data.healthBarAlpha;
 		uiGroup.add(iconP1);
 
 		iconP2 = new HealthIcon(dad.healthIcon, false);
 		iconP2.y = healthBar.y - 75;
-		iconP2.visible = !ClientPrefs.data.hideHud;
+		iconP2.visible = !Curses.hudHidden();
 		iconP2.alpha = ClientPrefs.data.healthBarAlpha;
 		uiGroup.add(iconP2);
 
@@ -689,7 +696,7 @@ class PlayState extends MusicBeatState
 		scoreTxt.setFormat(Paths.font("vcr.ttf"), 20, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		scoreTxt.scrollFactor.set();
 		scoreTxt.borderSize = 1.25;
-		scoreTxt.visible = !ClientPrefs.data.hideHud;
+		scoreTxt.visible = !Curses.hudHidden();
 		uiGroup.add(scoreTxt);
 
 		botplayTxt = new FlxText(400, healthBar.y - 90, FlxG.width - 800, Language.getPhrase("Botplay").toUpperCase(), 32);
@@ -710,6 +717,12 @@ class PlayState extends MusicBeatState
 			cardHud = new objects.CardHud();
 			cardHud.cameras = [camOther];
 			add(cardHud);
+		}
+		if (states.OverworldState.fromOverworld && states.OverworldState.playingSoul != null)
+		{
+			var soulHud:objects.SoulHud = new objects.SoulHud(states.OverworldState.playingSoul);
+			soulHud.cameras = [camOther];
+			add(soulHud);
 		}
 		if (objects.SpecialItems.needed())
 		{
@@ -784,13 +797,23 @@ class PlayState extends MusicBeatState
 		resetRPC();
 
 		stagesFunc(function(stage:BaseStage) stage.createPost());
+		#if debug if (backend.BetaTester.on) backend.BetaTester.newSong(this); #end
 		substates.RewindSubState.restore(this); // Return by Death: lo que se llevaba 15 s antes de morir
 		callOnScripts('onCreatePost');
 		addSongBlocks();
+		if (Curses.active.length > 0)
+		{
+			if (Curses.on('hasty')) for (note in unspawnNotes) note.multSpeed *= Curses.HASTE; // maldicion del apurado
+			curses = new objects.CurseEffects(this);
+			curses.cameras = [camOther];
+			add(curses);
+		}
 		
 		var splash:NoteSplash = new NoteSplash();
 		grpNoteSplashes.add(splash);
 		splash.alpha = 0.000001; //cant make it invisible or it won't allow precaching
+
+		shaders.ShaderWarmup.all(this, cast stages); // los que saldran a mitad de la cancion, compilados ya
 
 		super.create();
 		Paths.clearUnusedMemory();
@@ -1202,12 +1225,16 @@ class PlayState extends MusicBeatState
 		insert(members.indexOf(dadGroup), obj);
 	}
 
+	/** Empezando a mitad: fuera las notas de antes. De una larga ya empezada se va tambien lo que queda de cola: sin su cabeza, cada trozo era un fallo (25/12/2026). */
 	public function clearNotesBefore(time:Float)
 	{
+		inline function past(note:Note):Bool
+			return note.strumTime - 350 < time || (note.mustPress && note.isSustainNote && note.parent != null && note.parent.strumTime - 350 < time);
+
 		var i:Int = unspawnNotes.length - 1;
 		while (i >= 0) {
 			var daNote:Note = unspawnNotes[i];
-			if(daNote.strumTime - 350 < time)
+			if(past(daNote))
 			{
 				daNote.active = false;
 				daNote.visible = false;
@@ -1223,7 +1250,7 @@ class PlayState extends MusicBeatState
 		i = notes.length - 1;
 		while (i >= 0) {
 			var daNote:Note = notes.members[i];
-			if(daNote.strumTime - 350 < time)
+			if(past(daNote))
 			{
 				daNote.active = false;
 				daNote.visible = false;
@@ -1443,7 +1470,7 @@ class PlayState extends MusicBeatState
 		@:privateAccess
 		FlxG.sound.playMusic(inst._sound, 1, false);
 		#if FLX_PITCH FlxG.sound.music.pitch = playbackRate; #end
-		FlxG.sound.music.onComplete = finishSong.bind();
+		FlxG.sound.music.onComplete = songDone = finishSong.bind();
 		vocals.play();
 		opponentVocals.play();
 
@@ -1507,7 +1534,7 @@ class PlayState extends MusicBeatState
 		opponentVocals = new FlxSound();
 		try
 		{
-			if (songData.needsVoices)
+			if (songData.needsVoices && !Curses.on('deaf')) // maldicion del sordo: sin voces
 			{
 				var playerVocals = Paths.voices(songData.song, (boyfriend.vocalsFile == null || boyfriend.vocalsFile.length < 1) ? 'Player' : boyfriend.vocalsFile);
 				vocals.loadEmbedded(playerVocals != null ? playerVocals : Paths.voices(songData.song));
@@ -1548,6 +1575,9 @@ class PlayState extends MusicBeatState
 
 		var oldNote:Note = null;
 		var sectionsData:Array<SwagSection> = PlayState.SONG.notes;
+		// las flechas negras de W3X y de SOUL (backend/BlackNotes): una seccion mas, solo aqui; el chart no cambia
+		var black:Array<Dynamic> = backend.BlackNotes.forSong(Song.loadedSongName);
+		if (black.length > 0) sectionsData = sectionsData.concat([cast {sectionNotes: black, sectionBeats: 4, mustHitSection: true}]);
 		var ghostNotesCaught:Int = 0;
 		var daBpm:Float = Conductor.bpm;
 	
@@ -1986,9 +2016,12 @@ class PlayState extends MusicBeatState
 
 	/** Los trozos de nota larga tambien curan (`useModHealth`). */
 	var sustainsHeal:Bool = false;
-	/** Fallar la cabeza de una nota larga cuenta como un fallo normal. Psych, con las largas de Guitar Hero, no lo cuenta ni quita vida;
-		lo piden las canciones cuya mecanica son las largas (Teto the 31st, Split Dance, Found You: 23/12/2026). */
-	var longMissCounts:Bool = false;
+	/**
+	 * Una nota larga que se ha dejado pasar entera: en Psych, con las largas de Guitar Hero, no es un fallo ni quita vida (decision suya del
+	 * 24/12/2026: igual en todas las canciones). El escenario recibe `noteMiss` igual: el que cobre algo propio, que lo pregunte antes.
+	 */
+	public function ignoredLong(note:Note):Bool
+		return note != null && guitarHeroSustains && note.parent == null && note.tail.length > 0 && note.missed && note.noteType != Note.BLACK_NOTE;
 
 	/**
 	 * La vida por nota de Psych 0.4 a 0.7: 0.023 por acierto, 0.0475 por fallo, y cada trozo de nota larga tambien cura (en
@@ -2298,9 +2331,9 @@ class PlayState extends MusicBeatState
 			for (b in lockBoxes) b.visible = false;
 			return;
 		}
-		var press:Bool = FlxG.keys.justPressed.SPACE;
+		var press:Bool = FlxG.keys.justPressed.SPACE || controls.justPressed('dodge'); // la que dice el rotulo, o el boton del mando
 		#if debug
-		if (lockBot && cpuControlled && !paused && (lockBotTime += FlxG.elapsed) >= 0.12)
+		if ((lockBot && cpuControlled || backend.BetaTester.reacts()) && !paused && (lockBotTime += FlxG.elapsed) >= 0.12)
 		{
 			lockBotTime = 0;
 			press = true;
@@ -2357,7 +2390,7 @@ class PlayState extends MusicBeatState
 			b.updateHitbox();
 			b.setPosition(left + (width - rowW) / 2 + i * (size + gapPx), rowY);
 		}
-		lockLabel.text = 'SPACE x$keyLock';
+		lockLabel.text = '${objects.HoldToSkip.keyName()} x$keyLock';
 		lockLabel.fieldWidth = width;
 		lockLabel.setPosition(left, down ? rowY - lockLabel.height - 2 : rowY + size + 4);
 	}
@@ -2681,15 +2714,18 @@ class PlayState extends MusicBeatState
 
 	/** Butcher's Knife (21/12/2026): los fallos que lleva la cancion; cada Items.KNIFE_MISSES, la vida sube hasta la mitad de la barra. */
 	var knifeMisses:Int = 0;
+	/** Las veces que ha salvado ya (como mucho, Items.KNIFE_SAVES). */
+	var knifeSaves:Int = 0;
 
 	function itemsKnife()
 	{
-		if (Items.count(Items.KNIFE) < 1 || endingSong || isDead) return;
+		if (Items.count(Items.KNIFE) < 1 || knifeSaves >= Items.KNIFE_SAVES || endingSong || isDead) return;
 		if (++knifeMisses % Items.KNIFE_MISSES != 0 || health >= Items.KNIFE_HEALTH) return;
 		health = Math.max(health, Items.KNIFE_HEALTH);
 		FlxG.sound.play(Paths.sound('touhou/extend'), 0.6);
 		if (ClientPrefs.data.flashing) camOther.flash(0x60C83030, 0.3);
-		if (cardHud != null) cardHud.pingItem(Items.KNIFE);
+		if (++knifeSaves >= Items.KNIFE_SAVES && cardHud != null) cardHud.useItem(Items.KNIFE);
+		else if (cardHud != null) cardHud.pingItem(Items.KNIFE);
 	}
 
 	/** Super Mushroom: la vida que aun para (0 a 2) y su barra gris. Solo donde la vida es la barra (`itemHealRate` > 0). */
@@ -2790,7 +2826,7 @@ class PlayState extends MusicBeatState
 		if (starTime > 0)
 		{
 			starTime -= elapsed;
-			iconP1.color = starTime > 0 ? FlxColor.fromHSB((starTime * 720) % 360, 0.55, 1) : FlxColor.WHITE;
+			iconP1.color = starTime > 0 ? FlxColor.fromHSB((starTime * 720) % 360, 0.55, 1) : Curses.on('sick') ? objects.CurseEffects.SICK_COLOR : FlxColor.WHITE;
 		}
 		var cereals:Int = Items.count(Items.CEREAL);
 		if (cereals > 0 && itemHealRate > 0 && itemsWorking() && health < 2) health = Math.min(2, health + itemHealRate * cereals * elapsed);
@@ -2869,6 +2905,7 @@ class PlayState extends MusicBeatState
 	{
 		lockAte = false;
 		if (Items.active.length > 0) updateItems(elapsed);
+		else if (itemShield > 0) itemShield -= elapsed; // el respiro del tajo, sin objetos
 		if (tapeOn) substates.RewindSubState.sample(this);
 		if (orangeClock) updateHealthClock(elapsed);
 		// el bloqueo de teclas: con la carta cafe o si un escenario lo ha pedido, lleve o no cartas (lockSprites: para esconderlo al acabar)
@@ -3320,7 +3357,9 @@ class PlayState extends MusicBeatState
 			if(eventNotes[0].value2 != null)
 				value2 = eventNotes[0].value2;
 
+			#if debug var clock:Float = Sys.time(); #end
 			triggerEvent(eventNotes[0].event, value1, value2, leStrumTime);
+			#if debug if (backend.BetaTester.on) backend.BetaTester.took(eventNotes[0].event, Sys.time() - clock); #end
 			eventNotes.shift();
 		}
 	}
@@ -3640,8 +3679,12 @@ class PlayState extends MusicBeatState
 		}
 	}
 
+	/** Lo que hace la musica al acabarse. */
+	var songDone:Void->Void = null;
+
 	public function finishSong(?ignoreNoteOffset:Bool = false):Void
 	{
+		if (FlxG.state != this || FlxG.sound.music == null) return; // la musica de una cancion que ya se ha dejado: su aviso puede llegar tarde y cerraba el juego
 		updateTime = false;
 		FlxG.sound.music.volume = 0;
 
@@ -3725,8 +3768,9 @@ class PlayState extends MusicBeatState
 			if (!chartingMode)
 				for (key in states.OverworldState.songKeys) backend.OverworldData.giveKey(key);
 			states.OverworldState.songKeys = [];
+			if (!chartingMode && !ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay')) backend.CharacterFiles.songWon();
 
-			saveBest();
+			if (!states.OverworldState.fromOverworld || states.OverworldState.playingSoul == null) saveBest(); // SOUL no es la misma cancion: sin record
 			playbackRate = 1;
 
 			if (chartingMode)
@@ -3780,6 +3824,28 @@ class PlayState extends MusicBeatState
 					LoadingState.loadAndSwitchState(new PlayState(), false, false);
 				}
 			}
+			else if (backend.Shops.dueling != null)
+			{
+				// el duelo de una tienda (backend/Shops): su EXP, la primera vez entera, y de vuelta con su dueno
+				Mods.loadTopMod();
+				#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
+				canResync = false;
+				changedDifficulty = false;
+				var fair:Bool = !ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay');
+				#if debug if (Sys.args().contains('-duel-test')) fair = true; #end
+				var xp:Int = 0;
+				if (fair)
+				{
+					Items.endHealth = health; // Stale Popcorn: antes de preguntar cuanto se gana
+					var multiplier:Float = Items.expMultiplier();
+					if (Items.coinFlips.length > 0) FlxG.sound.play(Paths.sound(multiplier > 0 ? 'touhou/extend' : 'overworld/wrong')); // la moneda, como en el mapa
+					xp = backend.OverworldData.awardLevelXP(songName, multiplier, Items.bonusXP());
+					Items.songWon();
+				}
+				var curses = fair ? Curses.songWon() : [];
+				if (xp > 0 || curses.length > 0) showExpGain(xp, curses, backend.Shops.duelOver.bind(fair));
+				else backend.Shops.duelOver(fair);
+			}
 			else if (states.OverworldState.fromOverworld)
 			{
 				trace('WENT BACK TO THE OVERWORLD');
@@ -3788,16 +3854,18 @@ class PlayState extends MusicBeatState
 
 				canResync = false;
 				var xp:Int = 0;
+				var curses:Array<{id:String, wins:Int}> = [];
 				if(!ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay'))
 				{
 					Items.endHealth = health; // Stale Popcorn
 					xp = states.OverworldState.completeCurrentNode(songMisses, ratingPercent, attackHits, spaceMisses, songStats()); // fallos y precision: salida secreta
+					curses = Curses.songWon();
 				}
 
 				changedDifficulty = false;
 				// pantalla de EXP ganada y luego al mapa
-				if (xp > 0)
-					showExpGain(xp, backend.RaymondCastles.backToMap);
+				if (xp > 0 || curses.length > 0)
+					showExpGain(xp, curses, backend.RaymondCastles.backToMap);
 				else
 					backend.RaymondCastles.backToMap(); // el mapa pone su musica
 			}
@@ -3820,9 +3888,9 @@ class PlayState extends MusicBeatState
 	/**
 	 * Pantalla de EXP ganada de Friday Night Dustin' (su songs/misc_getrichquick.hx): todo se va a negro,
 	 * "+ N EXP" cuenta desde 0 en 0,7 s con su sonido de subir de nivel y a los 2,6 s se sigue (onDone).
-	 * Sale siempre que se supera un nivel del mapa (OverworldState.completeCurrentNode).
+	 * Sale siempre que se supera un nivel del mapa (OverworldState.completeCurrentNode). Debajo, como va cada maldicion (Curses.songWon).
 	 */
-	function showExpGain(amount:Int, onDone:Void->Void)
+	function showExpGain(amount:Int, curses:Array<{id:String, wins:Int}>, onDone:Void->Void)
 	{
 		for (camera in FlxG.cameras.list)
 		{
@@ -3843,6 +3911,9 @@ class PlayState extends MusicBeatState
 		expText.cameras = [expCam];
 		expText.screenCenter();
 		add(expText);
+		var lifted:Bool = showCurses(curses, expCam, amount > 0);
+		new FlxTimer().start(lifted ? 3.6 : 2.6, function(_) onDone()); // la camara negra se queda hasta cambiar de estado
+		if (amount < 1) return;
 		FlxTween.tween(expText, {alpha: 1}, 0.2);
 		FlxTween.num(0, amount, 0.7, {ease: FlxEase.sineOut}, function(value:Float)
 		{
@@ -3850,7 +3921,35 @@ class PlayState extends MusicBeatState
 			expText.screenCenter();
 		});
 		FlxG.sound.play(Paths.sound('gaster_shop/levelup'), 1);
-		new FlxTimer().start(2.6, function(_) onDone()); // la camara negra se queda hasta cambiar de estado
+	}
+
+	/** En la pantalla de la EXP: cada maldicion, con sus canciones ganadas, y la que se acaba de ir. Devuelve si se ha ido alguna. */
+	function showCurses(curses:Array<{id:String, wins:Int}>, camera:FlxCamera, below:Bool):Bool
+	{
+		var step:Float = Math.min(46, 270 / Math.max(1, curses.length));
+		var top:Float = below ? FlxG.height / 2 + 56 : (FlxG.height - step * curses.length) / 2;
+		var lifted:Bool = false;
+		for (i => curse in curses)
+		{
+			var gone:Bool = curse.wins >= Curses.WINS;
+			var name:FlxText = objects.UndertaleUI.text(0, 0, 0, Curses.info(curse.id).name + (gone ? ' is gone!' : ''), gone ? objects.UndertaleUI.YELLOW : FlxColor.WHITE, LEFT, 24);
+			var count:FlxText = objects.UndertaleUI.text(0, 0, 0, gone ? '' : '${curse.wins}/${Curses.WINS}', 0xFFC78CFF, LEFT, 24);
+			var icon:FlxSprite = objects.CurseEffects.icon(0, 0, curse.id, 2);
+			var wide:Float = icon.width + 14 + name.textField.textWidth + (gone ? 0 : 20 + count.textField.textWidth);
+			icon.setPosition(Math.round((FlxG.width - wide) / 2), Math.round(top + i * step));
+			name.setPosition(icon.x + icon.width + 14, icon.y + 2);
+			count.setPosition(name.x + name.textField.textWidth + 20, name.y);
+			for (spr in ([icon, name, count] : Array<FlxSprite>))
+			{
+				spr.cameras = [camera];
+				spr.alpha = 0;
+				add(spr);
+				FlxTween.tween(spr, {alpha: 1}, 0.3, {startDelay: 0.7});
+			}
+			if (gone) lifted = true;
+		}
+		if (lifted) new FlxTimer().start(0.8, function(_) FlxG.sound.play(Paths.sound('danmaku/spell'), 0.7));
+		return lifted;
 	}
 
 	public function KillNotes() {
@@ -3961,7 +4060,7 @@ class PlayState extends MusicBeatState
 		rating.acceleration.y = 550 * playbackRate * playbackRate;
 		rating.velocity.y -= FlxG.random.int(140, 175) * playbackRate;
 		rating.velocity.x -= FlxG.random.int(0, 10) * playbackRate;
-		rating.visible = (!ClientPrefs.data.hideHud && showRating);
+		rating.visible = (!Curses.hudHidden() && showRating);
 		rating.x += ClientPrefs.data.comboOffset[0];
 		rating.y -= ClientPrefs.data.comboOffset[1];
 		rating.antialiasing = antialias;
@@ -3971,7 +4070,7 @@ class PlayState extends MusicBeatState
 		comboSpr.x = placement;
 		comboSpr.acceleration.y = FlxG.random.int(200, 300) * playbackRate * playbackRate;
 		comboSpr.velocity.y -= FlxG.random.int(140, 160) * playbackRate;
-		comboSpr.visible = (!ClientPrefs.data.hideHud && showCombo);
+		comboSpr.visible = (!Curses.hudHidden() && showCombo);
 		comboSpr.x += ClientPrefs.data.comboOffset[0];
 		comboSpr.y -= ClientPrefs.data.comboOffset[1];
 		comboSpr.antialiasing = antialias;
@@ -4013,7 +4112,7 @@ class PlayState extends MusicBeatState
 			numScore.acceleration.y = FlxG.random.int(200, 300) * playbackRate * playbackRate;
 			numScore.velocity.y -= FlxG.random.int(140, 160) * playbackRate;
 			numScore.velocity.x = FlxG.random.float(-5, 5) * playbackRate;
-			numScore.visible = !ClientPrefs.data.hideHud;
+			numScore.visible = !Curses.hudHidden();
 			numScore.antialiasing = antialias;
 
 			//if (combo >= 10 || combo == 0)
@@ -4083,6 +4182,7 @@ class PlayState extends MusicBeatState
 		// more accurate hit time for the ratings?
 		var lastTime:Float = Conductor.songPosition;
 		if(Conductor.songPosition >= 0) Conductor.songPosition = FlxG.sound.music.time + Conductor.offset;
+		#if debug if (backend.BetaTester.hitTime != null) Conductor.songPosition = backend.BetaTester.hitTime; #end
 
 		// obtain notes that the player can hit
 		var plrInputNotes:Array<Note> = notes.members.filter(function(n:Note):Bool {
@@ -4108,7 +4208,7 @@ class PlayState extends MusicBeatState
 					}
 				}
 			}
-			goodNoteHit(funnyNote);
+			goodNoteHit(nearestGood(funnyNote, plrInputNotes));
 		}
 		else
 		{
@@ -4137,6 +4237,20 @@ class PlayState extends MusicBeatState
 			spr.resetAnim = 0;
 		}
 		callOnScripts('onKeyPress', [key]);
+	}
+
+	/**
+	 * Una mala que ya se ha dejado pasar (o un bloque «!») no se queda con la pulsacion de la buena que viene detras por el mismo carril: gana la que este mas
+	 * cerca. Psych le daba la pulsacion a la mala siempre que siguiera a tiro (25/12/2026: en Termination, 38 golpes imposibles de evitar tocando perfecto).
+	 */
+	public static function nearestGood(picked:Note, near:Array<Note>):Note
+	{
+		inline function bad(note:Note):Bool return note.lowPriority || note.hitCausesMiss;
+		inline function away(note:Note):Float return Math.abs(note.strumTime - Conductor.songPosition);
+
+		if (!bad(picked)) return picked;
+		for (note in near) if (note.alive && !bad(note) && away(note) < away(picked)) return note;
+		return picked;
 	}
 
 	public static function sortHitNotes(a:Note, b:Note):Int
@@ -4190,13 +4304,14 @@ class PlayState extends MusicBeatState
 	// Hold notes
 	private function keysCheck():Void
 	{
+		#if debug if (backend.BetaTester.on) backend.BetaTester.frame(this); #end
 		// HOLDING
 		var holdArray:Array<Bool> = [];
 		var pressArray:Array<Bool> = [];
 		var releaseArray:Array<Bool> = [];
 		for (key in keysArray)
 		{
-			holdArray.push(controls.pressed(key));
+			holdArray.push(controls.pressed(key) #if debug || backend.BetaTester.holding(holdArray.length) #end);
 			pressArray.push(controls.justPressed(key));
 			releaseArray.push(controls.justReleased(key));
 		}
@@ -4293,6 +4408,7 @@ class PlayState extends MusicBeatState
 		if (eraseMiss()) return;
 		if (Items.count(Items.NOTE_BLOCK) < 1) combo = 0;
 		if (special != null && damage > 0 && special.takeMiss()) damage = 0;
+		else if (curses != null && !endingSong) curses.missed();
 		health -= damage;
 		songScore -= score;
 		itemsKnife();
@@ -4341,8 +4457,7 @@ class PlayState extends MusicBeatState
 				// i think it would be fair if damage multiplied based on how long the sustain is -[REDACTED]
 			}
 
-			if (longMissCounts) subtract = note.missHealth;
-			else if (note.missed && note.noteType != Note.BLACK_NOTE) // una flecha negra larga tambien quita vida
+			if (note.missed && note.noteType != Note.BLACK_NOTE) // una flecha negra larga tambien quita vida
 				return;
 		}
 		if (note != null && guitarHeroSustains && note.parent != null && note.isSustainNote) {
@@ -4382,6 +4497,7 @@ class PlayState extends MusicBeatState
 		var lastCombo:Int = combo;
 		if (Items.active.length > 0) itemsFirstMiss(); // P-Switch
 		if(!endingSong) songMisses++;
+		if (note != null && note.noteType == Note.BLACK_NOTE) backend.BlackNotes.missed++; // de una larga, solo la cabeza llega aqui
 		if (eraseMiss())
 		{
 			missSpared = true;
@@ -4394,6 +4510,7 @@ class PlayState extends MusicBeatState
 			subtract = 0;
 			missSpared = true;
 		}
+		else if (curses != null && !endingSong) curses.missed(); // maldicion del endeudado: cada fallo, su EXP
 
 		if (karmaOn) addKarma(subtract * healthLoss * KARMA_MISS); // Cat Patella: el fallo no quita vida de golpe, la cobra el karma
 		else health -= subtract * healthLoss;
@@ -4614,7 +4731,37 @@ class PlayState extends MusicBeatState
 		grpNoteSplashes.add(splash);
 	}
 
+	/** Las maldiciones que hacen algo en la cancion; null si no hay ninguna activa. */
+	public var curses:objects.CurseEffects;
+	/** Lo del HUD que no cambia de lado con Curse of the Wicked: va por piezas y a un lado, y se desmontaria (RageBar). */
+	public var stays:Array<FlxBasic> = [];
+	/** Y lo que se mueve igual que las flechas aunque no sea de su grupo: las notas de ESPACIO. */
+	public var mirrored:Array<FlxBasic> = [];
+	/** La vida de esta cancion es un contador propio (anillos, corazones, estrellas): el veneno y el tajo no la tocan. */
+	public var ownLife:Bool = false;
+	/** Por debajo de esta vida se pierde (Termination la sube): el veneno y el tajo se quedan siempre por encima. */
+	public var lifeFloor:Float = 0;
+	/** Hay una fase que no es de notas (un alma en su cuadro, un dibujo): el tajo y la vuelta de las flechas esperan a que acabe. */
+	public var phase:Bool = false;
+
+	/** Un respiro: `seconds` sin poder perder vida (tras el tajo de la maldicion del herido). */
+	public function rest(seconds:Float)
+		itemShield = Math.max(itemShield, seconds);
+
+	override function draw()
+	{
+		if (curses == null || curses.turnShare <= 0)
+		{
+			super.draw();
+			return;
+		}
+		curses.turn(); // maldicion del malvado: las flechas, del otro lado (solo donde se dibujan)
+		super.draw();
+		curses.turnBack();
+	}
+
 	override function destroy() {
+		if (curses != null) curses.pay();
 		if (psychlua.CustomSubstate.instance != null)
 		{
 			closeSubState();
@@ -4656,7 +4803,11 @@ class PlayState extends MusicBeatState
 
 		FlxG.camera.setFilters([]);
 
-		#if FLX_PITCH FlxG.sound.music.pitch = 1; #end
+		if (FlxG.sound.music != null)
+		{
+			if (songDone != null && FlxG.sound.music.onComplete == songDone) FlxG.sound.music.onComplete = null;
+			#if FLX_PITCH FlxG.sound.music.pitch = 1; #end
+		}
 		FlxG.animationTimeScale = 1;
 
 		Note.globalRgbShaders = [];

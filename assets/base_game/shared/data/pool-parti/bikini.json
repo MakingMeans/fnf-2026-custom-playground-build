@@ -1,0 +1,675 @@
+{
+	"title": "Pool-Parti",
+	"windowTitle": "POOL PARTI",
+	"description": "After the events of GUATER-GAME, our hero, SPONGEWARRIOR, unlocked a new form thanks to the prophecy, EL SUPER-GUERRERO. With this new form, he will finally stop SPONGEPHANES, who has conquered all of BIKINI BOTTOM",
+	"stageZoom": 0.7,
+	"slots": {
+		"boyfriend": {
+			"alpha": 1
+		},
+		"girlfriend": {
+			"alpha": 1
+		},
+		"dad": {
+			"alpha": 1
+		}
+	},
+	"events": [
+		"VideoSprite",
+		"Bloom Effect",
+		"Change HUD Alpha",
+		"Cinematic Bars",
+		"BPM Change",
+		"Set Default Cam Zoom",
+		"Contrast Effect",
+		"Camera Movement",
+		"Camera Flash",
+		"Lyrics",
+		"CameraSpeed",
+		"Saturation Effect",
+		"Change Character",
+		"Screen Coverer",
+		"Add Camera Zoom",
+		"Play Animation",
+		"Alt Animation Toggle"
+	],
+	"videos": {
+		"phoskitos": "pool-parti/phoskitos",
+		"la-parranda": "pool-parti/la-parranda",
+		"salsa_tartara": "pool-parti/salsa_tartara",
+		"SPARTA": "pool-parti/SPARTA",
+		"AAAAAAAA": "pool-parti/AAAAAAAA",
+		"convenio": "pool-parti/convenio",
+		"conglomerado": "pool-parti/conglomerado",
+		"picha": "pool-parti/picha"
+	},
+	"gameOver": {
+		"chars": {},
+		"video": "pool-parti/credits"
+	},
+	"extraLines": {
+		"2": {
+			"gf": true
+		}
+	},
+	"holdNoteAnim": [
+		"pp-warrior2",
+		"pp-jj",
+		"pp-warrior3-chain"
+	],
+	"camOffsets": {
+		"pp-phanes1": [
+			0.0,
+			0.0
+		],
+		"pp-warrior1": [
+			-230.0,
+			-10.0
+		],
+		"pp-satanpants": [
+			-520.0,
+			-140.0
+		],
+		"pp-jellyfield": [
+			350.0,
+			-166.0
+		],
+		"pp-warrior2": [
+			90.0,
+			-230.0
+		],
+		"pp-jj": [
+			100.0,
+			100.0
+		],
+		"pp-warrior3": [
+			-180.0,
+			0.0
+		],
+		"pp-jj-bonk": [
+			100.0,
+			100.0
+		],
+		"pp-jj-darnell": [
+			100.0,
+			100.0
+		],
+		"pp-jj-diga": [
+			100.0,
+			100.0
+		],
+		"pp-jj-tag": [
+			100.0,
+			100.0
+		],
+		"pp-jj-tag2": [
+			0.0,
+			100.0
+		],
+		"pp-warrior3-chain": [
+			150.0,
+			200.0
+		],
+		"pp-plankton": [
+			0.0,
+			100.0
+		],
+		"pp-phanes4": [
+			0.0,
+			200.0
+		],
+		"pp-warrior4": [
+			-180.0,
+			-200.0
+		],
+		"pp-subaru": [
+			0.0,
+			0.0
+		],
+		"pp-squidwirdy": [
+			0.0,
+			0.0
+		],
+		"pp-krabitipatiti": [
+			0.0,
+			0.0
+		]
+	},
+	"poses": {},
+	"cnScales": {
+		"pp-phanes1": 0.65,
+		"pp-warrior1": 0.65,
+		"pp-satanpants": 1.0,
+		"pp-jellyfield": 1.0,
+		"pp-warrior2": 1.0,
+		"pp-jj": 1.0,
+		"pp-warrior3": 1.0,
+		"pp-jj-bonk": 1.0,
+		"pp-jj-darnell": 1.0,
+		"pp-jj-diga": 1.0,
+		"pp-jj-tag": 1.0,
+		"pp-jj-tag2": 1.0,
+		"pp-warrior3-chain": 1.0,
+		"pp-plankton": 1.0,
+		"pp-phanes4": 1.0,
+		"pp-warrior4": 1.0,
+		"pp-subaru": 1.0,
+		"pp-squidwirdy": 1.0,
+		"pp-krabitipatiti": 1.0
+	},
+	"textures": {
+		"pool-parti/stage/phase1_0": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				100,
+				0
+			],
+			"size": [
+				2557,
+				1665
+			]
+		},
+		"pool-parti/stage/phase1_1": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				882,
+				377
+			],
+			"size": [
+				2557,
+				1665
+			]
+		},
+		"pool-parti/stage/phase1_2": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				410,
+				364
+			],
+			"size": [
+				2557,
+				1665
+			]
+		},
+		"pool-parti/stage/phase1_4": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				211,
+				251
+			],
+			"size": [
+				2557,
+				1665
+			]
+		},
+		"pool-parti/stage/phase1_7": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				10,
+				909
+			],
+			"size": [
+				2557,
+				1665
+			]
+		},
+		"pool-parti/stage/cartel": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				1495,
+				1019
+			],
+			"size": [
+				2557,
+				1665
+			]
+		},
+		"pool-parti/stage/sp_mano": {
+			"f": [
+				0.585,
+				0.585
+			]
+		},
+		"pool-parti/stage/underguater_lover": {
+			"f": [
+				0.584475,
+				0.585551
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				219,
+				263
+			]
+		},
+		"pool-parti/stage/sp_plataforma": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				188,
+				101
+			],
+			"size": [
+				1280,
+				720
+			]
+		},
+		"pool-parti/stage/sw_plataforma": {
+			"f": [
+				0.719794,
+				0.719723
+			],
+			"crop": [
+				227,
+				47
+			],
+			"size": [
+				1280,
+				720
+			]
+		},
+		"pool-parti/stage/spongelord": {
+			"f": [
+				0.7,
+				0.7
+			]
+		},
+		"pool-parti/stage/barna_pl": {
+			"f": [
+				0.720379,
+				0.720721
+			],
+			"crop": [
+				423,
+				317
+			],
+			"size": [
+				1280,
+				720
+			]
+		},
+		"pool-parti/stage/satan_pl": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				865,
+				371
+			],
+			"size": [
+				1280,
+				720
+			]
+		},
+		"pool-parti/stage/field_pl": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				9,
+				378
+			],
+			"size": [
+				1280,
+				720
+			]
+		},
+		"pool-parti/stage/phase2_0": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				287,
+				0
+			],
+			"size": [
+				2060,
+				3332
+			]
+		},
+		"pool-parti/stage/phase2_1": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				426,
+				1062
+			],
+			"size": [
+				2060,
+				3332
+			]
+		},
+		"pool-parti/stage/phase2_2": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				0,
+				110
+			],
+			"size": [
+				2060,
+				3332
+			]
+		},
+		"pool-parti/stage/ketchup": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				197,
+				410
+			]
+		},
+		"pool-parti/stage/temu": {
+			"f": [
+				1.0,
+				1.0
+			],
+			"crop": [
+				11,
+				0
+			],
+			"size": [
+				191,
+				263
+			]
+		},
+		"pool-parti/stage/cielo": {
+			"f": [
+				0.490104,
+				0.489815
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3840,
+				2160
+			]
+		},
+		"pool-parti/stage/isla": {
+			"f": [
+				0.490104,
+				0.490229
+			],
+			"crop": [
+				0,
+				369
+			],
+			"size": [
+				3840,
+				2160
+			]
+		},
+		"pool-parti/stage/plataformas": {
+			"f": [
+				0.349984,
+				0.350384
+			],
+			"crop": [
+				307,
+				1341
+			],
+			"size": [
+				3840,
+				2160
+			]
+		},
+		"pool-parti/stage/luz": {
+			"f": [
+				0.490104,
+				0.489815
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3840,
+				2160
+			]
+		},
+		"pool-parti/stage/phase3_0": {
+			"f": [
+				0.45009,
+				0.45023
+			],
+			"crop": [
+				0,
+				46
+			],
+			"size": [
+				4999,
+				2600
+			]
+		},
+		"pool-parti/stage/phase3_1": {
+			"f": [
+				0.450113,
+				0.449799
+			],
+			"crop": [
+				318,
+				0
+			],
+			"size": [
+				4999,
+				2600
+			]
+		},
+		"pool-parti/stage/phase3_2": {
+			"f": [
+				0.449853,
+				0.449683
+			],
+			"crop": [
+				904,
+				1030
+			],
+			"size": [
+				4999,
+				2600
+			]
+		},
+		"pool-parti/stage/phase3_3": {
+			"f": [
+				0.494987,
+				0.494858
+			],
+			"crop": [
+				671,
+				676
+			],
+			"size": [
+				4999,
+				2600
+			]
+		},
+		"pool-parti/stage/phase3_4": {
+			"f": [
+				0.495057,
+				0.494647
+			],
+			"crop": [
+				338,
+				800
+			],
+			"size": [
+				4999,
+				2600
+			]
+		},
+		"pool-parti/stage/phase3_4_5": {
+			"f": [
+				0.595,
+				0.595
+			]
+		},
+		"pool-parti/stage/phase3_5": {
+			"f": [
+				0.495125,
+				0.494863
+			],
+			"crop": [
+				530,
+				1433
+			],
+			"size": [
+				4999,
+				2600
+			]
+		},
+		"pool-parti/stage/phase3_6": {
+			"f": [
+				0.630025,
+				0.629721
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				4776,
+				1218
+			]
+		},
+		"pool-parti/stage/phase3_7": {
+			"f": [
+				0.494947,
+				0.495356
+			],
+			"crop": [
+				350,
+				1954
+			],
+			"size": [
+				4999,
+				2600
+			]
+		},
+		"pool-parti/stage/moto": {
+			"f": [
+				0.7,
+				0.7
+			]
+		},
+		"pool-parti/stage/bgChains": {
+			"f": [
+				0.54995,
+				0.549911
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				3964,
+				2244
+			]
+		},
+		"pool-parti/stage/chains": {
+			"f": [
+				0.55,
+				0.55
+			]
+		},
+		"pool-parti/stage/shine": {
+			"f": [
+				0.449935,
+				0.449779
+			],
+			"crop": [
+				1,
+				0
+			],
+			"size": [
+				1541,
+				1583
+			]
+		},
+		"pool-parti/stage/josejuanlike": {
+			"f": [
+				0.52,
+				0.52
+			]
+		},
+		"pool-parti/stage/bgPacma": {
+			"f": [
+				0.42489,
+				0.424824
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				4307,
+				2554
+			]
+		},
+		"pool-parti/stage/swPacma": {
+			"f": [
+				0.568966,
+				0.570621
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				348,
+				531
+			]
+		},
+		"pool-parti/stage/platform": {
+			"f": [
+				0.699819,
+				0.7
+			],
+			"crop": [
+				0,
+				0
+			],
+			"size": [
+				1697,
+				940
+			]
+		}
+	},
+	"songLength": 528830
+}

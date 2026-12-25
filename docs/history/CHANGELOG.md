@@ -367,3 +367,111 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 24/12/2026 | | En So Sorry y Shotgun Shell, no tocar una larga entera cuenta también como fallo (ya gastaba un corazón o un cartucho) |
 | 24/12/2026 | | Batalla imposible de Raymond: sus frases esperan a ENTER, y salir desde la pausa ya no da el final malo: la batalla espera en su nodo (`DanmakuState.storyQuit`) |
 | 24/12/2026 | | La música del mapa se quedaba lenta tras hablar con Raymond en un castillo; corregido |
+| 24/12/2026 | | Maldiciones de Raymond: una en cada charla desde la cuarta, nueve distintas, se acumulan y se quitan con PRAY en la tienda (400 EXP). El séptimo encuentro: susto, pantallazo y la carta más usada bajo llave (`curses.md`) |
+| 24/12/2026 | | El único hueco de carta empieza cerrado y se compra en la primera tienda (600 EXP) |
+| 24/12/2026 | | Dieciséis dibujos nuevos de Raymond (GPT) y 43 objetos, cartas e iconos rehechos (`tools/apply_remaster.py`) |
+| 24/12/2026 | | Almas con cinco modos (roja, azul, verde, amarilla y morada) y ataques celestes y naranjas: seis canciones nuevas y otro modo en cuatro de las que ya la tenían (`song-sections.md`) |
+| 24/12/2026 | | Hojas de dibujo que se calcan con el ratón en Weathergirl, Teto the 31st, Bake no Hana, Ievan Polkka BF Mix y Terminated |
+| 24/12/2026 | | 6 teclas a mitad de canción en Scarlet, OEEA, Night of Nights, Rabbit Hole y Lunadial, sin tocar el chart (`tools/six_keys.py`) |
+| 24/12/2026 | | Ignorar una nota larga entera ya no es un fallo en ninguna canción, como en el engine; de paso, Triple Trouble y Termination dejan de devolver vida que no se había quitado |
+| 24/12/2026 | | Correcciones de W4: palmas de Execution Clap solo donde suenan; en Atrocity, Jellybean se echa atrás y el hueso es de sus esqueletos y vuela más rápido; penumbra en Crucify; textos de Rot for Clout en `notices.txt`; Bite empieza llena, sin cura y con un drenaje mínimo |
+| 24/12/2026 | | Atrocity y Powerscaling buscan su propia alerta y sus sonidos en su carpeta; mientras no estén, los de siempre |
+| 24/12/2026 | | Suffering Siblings y Akage, con la cámara, los sitios, la luz y el HUD del juego original y no los del port |
+| 24/12/2026 | | Daisuki: la GF que canta vuelve a su sitio (estaba fuera de cuadro y se veía otra que no cantaba), y las flechas negras del original. Las demás canciones de ports no oficiales, comparadas con vídeos del juego original: iguales, salvo las cinco de Mid-Fight Masses, que vienen de *Repented* |
+| 24/12/2026 | | Perseverance: las flechas pixeladas enseñan siempre su dirección (`strum.ID` no era su carril) |
+| 24/12/2026 | | Freeplay ordenado: canciones como en su mod, remixes juntos y colecciones por lo pronto que se llega a ellas (`tools/song_difficulty.py --orden`) |
+| 24/12/2026 | | Game over de Vocaloid con cinco vídeos de Miku y cinco de Teto, y un logro por verlos todos de cada una (`tools/ports/vocaloid_gameover.py`) |
+| 24/12/2026 | | Los menús al estilo de Undertale ya no dicen qué tecla es cada cosa: solo el triangulito (`UndertaleUI.arrow`). Inventario sin la vista de la carta y con las páginas más grandes |
+| 24/12/2026 | | Raymond: ojo cerrado del hartazgo, versión 5 (el párpado, igual de grueso que la pestaña del otro ojo) |
+| 24/12/2026 | | Raymond: los dibujos que eligió el usuario (siete de GPT tal cual, siete retocados, `stare` en lugar de la sonrisa maníaca) y los nueve originales, de vuelta en 53 frases suyas |
+| 24/12/2026 | | Lista de niveles: las doce canciones de Vocaloid de Teto llevan el icono de Akage |
+| 24/12/2026 | | Game over de Vocaloid: siete de los diez vídeos, cambiados por los de YouTube que eligió el usuario |
+| 24/12/2026 | | Maldiciones: los nueve iconos redibujados por GPT (`tools/remaster/maldiciones/`) |
+| 24/12/2026 | | El cuchillo de la calavera del game over por fin suena (`knife_death`); las canciones de Vocaloid mueren con un vídeo meme (`VocaloidGameOver`) |
+| 24/12/2026 | | `raymond-escenas.bat`: todas las escenas de Raymond y las maldiciones, desde un menú y sin tocar la partida |
+| 24/12/2026 | | **El súper plan** (`docs/PLAN_SUPER.md`), en marcha. Mapa: la copia de BF en la niebla de W2X ya anda con él, y los filtros de W1X, W2X y W3X suben y bajan según el mundo que se mira al explorar |
+| 24/12/2026 | | **Unbeatable**, comparada con Mario's Madness: el movimiento de flechas del mod, que no se había portado; el rival que canta y no los tres a la vez; el final con BF y GF; las cabezas de los lados separadas y los letreros de píxel del mod (también en Abandoned) |
+| 24/12/2026 | | Heatwave: el alma amarilla dispara con la tecla de esquivar (ESPACIO), y sus sonidos en bucle se paran al morir |
+| 24/12/2026 | | **Spell cards del danmaku como las de Touhou 11**: retrato entero al 95 % del campo con su recorrido, anillo de runas, «Spell Card Attack!!» en su sentido, y el ataque espera; la bomba de la jugable lleva retrato, nombre y texto de fondo. Los jefes acaban con 0 estrellas |
+| 24/12/2026 | | **Primera batalla contra Raymond** rehecha: una vida, balas imposibles y un campo de fuerza amarillo si hay star power; después vuelven la música y el disparo. Se juega con la jugable más usada y se cambia desde la pausa. Reimu, bloqueada hasta el primer castillo |
+| 24/12/2026 | | **Raymond**: charlas por cantidad de castillos y no por mundo, sin repetirse ni dar pistas; su música, escena a escena; Reimu, Marisa y las rivales, IAs que no saben que lo son |
+| 24/12/2026 | | **La caída del puente de W12**: al salir andando de Godspeed, terremoto, BF cae y Raymond habla con el jugador (`RaymondFallState`, `BridgeFall`) |
+| 24/12/2026 | | **Cuatro tiendas con dueño** (`docs/specs/shops.md`): Gaster, Femme, Tetoling y Spongephanes, cada una con su aspecto, su música, sus precios, sus charlas y sus maldiciones. Femme y Spongephanes retan a un duelo; Tetoling, a un quiz |
+| 24/12/2026 | | **Swing's Hell Tequilla** (Goddess Reflux Funkin) y **Pool-Parti** (Bikini Horrors), portadas para los duelos; en Freeplay, cerradas hasta ganarlas. Pool-Parti tiene puntos de control en su duelo (`Checkpoints`) |
+| 24/12/2026 | | Las **6 teclas a mitad de canción** pasan a canciones fáciles: entran Paracetamol, Casanova, Pop-a-Corn y Miku y salen Rabbit Hole, Night of Nights, OEEA y Lunadial. Los charts, sin tocar |
+| 24/12/2026 | | **La barra de rabia de Whitty** en los siete contadores en forma de barra (`RageBar`), cada uno con su color y un icono simple; en Ballistic se llena de rabia en vez de vaciarse |
+| 24/12/2026 | | **Dibujos de las mecánicas**: los de otros mods que eligió (bomba, disparo, patos, caparazón rojo, interferencias, estática, ojos, monstruo y arco) y, el resto, simplificados (`tools/build_mechanics_art.py`) |
+| 25/12/2026 | | **Créditos largos**, como los de Vs Sonic.exe Unofficial (`StaffRollState`): 3:20, 19 mundos, capturas, carta de Raymond y «The End.». Salen en los cuatro finales; lo cerrado, con «???» (`docs/specs/credits.md`) |
+| 25/12/2026 | | Menú principal: CREDITS escondido hasta ver un final, con un menú para elegir estilo; EXTRAS pasa a llamarse **Danmakus**; visiones nuevas. Fuera los créditos de Psych (`CreditsState`) |
+| 25/12/2026 | | **Tutoriales** más cortos y siete nuevos: Castles, Curses, Shops, Key Items, Level List, Remixes y World Map, en HELP |
+| 25/12/2026 | | TASK KILLER: el espectrograma lleva alturas, grano de fondo y un aviso si se mira por debajo del dibujo; la pantalla de códigos ya no lleva los FPS encima del título |
+| 25/12/2026 | | Arreglos de combinaciones (`docs/AUDITORIA_SINERGIAS.md`): al rebobinar con Return by Death, el tajo de Raymond no cae dos veces, las flechas se giran a su hora y los fallos rebobinados no cobran EXP; Curse of the Deaf calla también a Pico y a Papyrus; los reintentos no cuentan para «la carta más usada»; el icono conserva el verde del veneno tras el Starman |
+| 25/12/2026 | | Letras de las 6 teclas, a la misma altura; avisos de los bolsillos cosidos, sin mandar a «la tienda» (hay cuatro) |
+| 25/12/2026 | | Inventario, CURSES: ya no dice que Gaster quita cualquier maldición; nombra a quien la quita solo si se le conoce (`Shops.liftHint`) |
+| 25/12/2026 | | Gaster y Femme comentan la caída del puente de W12 después de que pase (tema «The bridge» en TALK, `fell` en el JSON) |
+| 25/12/2026 | | Pool-Parti lleva por fin su **vídeo de entrada** (faltaba); con Curse of the Wicked, las barras de los contadores ya no se desmontan al girarse las flechas; el cursor se esconde en el menú de créditos y los créditos cortos cuentan 168 canciones |
+| 25/12/2026 | | **El mapa** (M / gatillo derecho): carta con todos los mundos conocidos, nubes sobre lo que no se ha visto, rutas hasta cualquier nodo, lo que falta para abrir un camino y una banderita (`docs/specs/world-map.md`) |
+| 25/12/2026 | | **Pistas de los tenderos**: una fila en TALK que cuenta un camino secreto y lo marca en el mapa (diez pistas) |
+| 25/12/2026 | | **Nueve eventos del mapa**, una sola vez cada uno: W5 a W11, Lost World y W13 (`docs/specs/map-events.md`) |
+| 25/12/2026 | | Butcher's Knife: tres salvadas por canción. Curse of the Deaf: en las canciones sin voces aparte (36 del mapa), la música suena apagada |
+| 25/12/2026 | | Inventario: aviso al ponerse un objeto que no va a servir con esa carta, o un segundo Skull |
+| 25/12/2026 | | Menú previo: fila «Curses» y aviso en las misiones de «no bajar de X %» con Curse of the Injured |
+| 25/12/2026 | | Inventario: el corazón de HELP cae en su renglón también con las once ayudas; los avisos de objetos caben en uno |
+| 25/12/2026 | | W14: rayos y truenos cada pocos segundos, por detrás del castillo |
+| 25/12/2026 | | Una maldición también se va al ganar tres canciones con ella encima; valen las repetidas. Se ve en la pantalla de la EXP y en el inventario |
+| 25/12/2026 | | Curse of the Deaf: la música sin voces aparte suena apagada de verdad |
+| 25/12/2026 | | Curse of the Blind esconde también la carta, los objetos y la piedra; la piedra y el gato pasan a la izquierda, encima de los objetos |
+| 25/12/2026 | | Los avisos de esquivar dicen la tecla que se tenga puesta; letra más grande en la lista de niveles |
+| 25/12/2026 | | Nombres: Femme es **Infemme** y Gaster cuenta que se llama Alabaster (decisión del usuario). `docs/HISTORIA.md`, con la historia de las cinco IAs y la razón de los key items, sustituye a la propuesta; sus frases, sin programar |
+| 25/12/2026 | | La historia, en el juego: cada tendero reconoce su key item, tema THE PLAN por capítulos en las cuatro tiendas (con Alex, «the six seven guy») y tres frases de Raymond |
+| 25/12/2026 | | Décimo evento del mapa: «La luz de casa» (GF en W1, de vuelta de W3X) |
+| 25/12/2026 | | `tools/video/`: graba el juego en vídeo sin que suene y sin tocar teclado ni ratón, y le pone el sonido después (`-recsound`) |
+| 25/12/2026 | | W14: los truenos se oyen (sonidos de Mario's Madness, por encima de la música, que baja un momento) |
+| 25/12/2026 | | 6 teclas: las dos flechas del centro son → y ←, como en Rempalago, con sus colores; ninguna en diagonal |
+| 25/12/2026 | | La caída del puente de W12: los troncos se veían desaparecer; ahora tiemblan y caen uno a uno hasta que cae BF |
+| 25/12/2026 | | Infemme: ofrecer y asentir se ven una sola vez; la espera, la risa, la reverencia y las manos, en bucle |
+| 25/12/2026 | | Tutorial del mapa: cuatro hojas (qué es, controles, rutas y marcas) |
+| 25/12/2026 | | Hojas de dibujo: papel blanco y algo más exigentes, también en No Party |
+| 25/12/2026 | | Tetoling es la única a la que le gusta «the six seven guy» |
+| 25/12/2026 | | La letra del mapa y de los tutoriales tenía el punto a media altura: ya va en la línea |
+| 25/12/2026 | | `backend/BetaTester` (solo debug, `-beta`): se pasa el modo historia solo, jugando regular, con su propia partida en memoria |
+| 25/12/2026 | | Treinta y ocho fallos arreglados en la noche de pruebas (`docs/PRUEBAS_NOCHE_2026-12-25.md`): duelos, objetos, mando, Curse of the Wicked, almas, eventos y pistas del mapa |
+| 25/12/2026 | | Con mando se entregan las hojas de dibujo y se sueltan las flechas bloqueadas; los avisos dicen el botón |
+| 25/12/2026 | | La letra del mapa tiene apóstrofo («Gaster's Shop») |
+| 25/12/2026 | | El juego se podía cerrar («Null Object Reference») si la música de una canción ya dejada acababa mientras se cargaba la siguiente (`PlayState.finishSong`) |
+| 25/12/2026 | | Una nota mala que ya ha pasado no se queda con la pulsación de la buena que viene detrás (`PlayState.nearestGood`): en Termination había 38 golpes imposibles de evitar |
+| 25/12/2026 | | Empezar a mitad de una canción (rebobinar, puntos de control) dentro de una nota larga ya no cuenta sus trozos como fallos (`PlayState.clearNotesBefore`) |
+| 25/12/2026 | | Triple Trouble, Terminated, Bite, Chocolate Milk y las de Pibby: el personaje inicial, al que se vuelve, se carga antes de empezar y no a mitad |
+| 25/12/2026 | | Suffering Siblings, su V3, No Hero Remix, Silly Billy, Last Course y Hell Tequilla: cada trozo de nota larga cura (`sustainsHeal`), como en el motor del mod; sin eso, tocando perfecto se acababa casi sin vida |
+| 25/12/2026 | | Los shaders de una canción se compilan al cargarla (`shaders/ShaderWarmup`): antes, la primera vez que se veían, con parones de hasta un segundo a mitad (Fantasy Girl, Kinemorto) |
+| 25/12/2026 | | El mapa (M) guarda los mundos ya pintados: solo se rehacen si cambia el progreso |
+| 25/12/2026 | | Logros de castillo «sin golpes» y «sin bombas»: hace falta el danmaku entero, no vale seguir desde la jefa |
+| 25/12/2026 | | Poems n' Thorns y World Is Mine (W1) dan un **1-Up** cada una: Bad Day es la única salida de W1 (136 de las 146 canciones van detrás), Ursed va justo antes y hasta entonces no hay tienda. Con uno, el jugador de prueba pasa Bad Day 6 de 6 veces; sin él, ninguna |
+| 25/12/2026 | | El juego se cerraba al morir en Found You (2 de cada 7 veces) y alguna vez en Chaos: siete `.ogg` con más audio del que dicen. Corregidos sin tocar el sonido; `tools/check_sounds.py` los busca en todo el juego |
+| 25/12/2026 | | Infemme se queda en el último dibujo al ofrecer y asentir; catorce caras nuevas en sus frases y, ganado su duelo, otra espera, brindis y baile (`shops/femme/faces.png` y `won.png`) |
+| 25/12/2026 | | Truenos de W14 más fuertes, sin bajar la música |
+| 25/12/2026 | | Cinco canciones más suaves: el rival no baja la vida del 20 % en Gospel, No Hero Remix y Suffering Siblings (y V3), ni del 25 % en Endless US; Mario Sing empieza con un anillo. El menú previo de Gospel dice qué hace falta para su estrella |
+| 25/12/2026 | | Infemme: las seis animaciones y las cuatro caras que faltaban de su mod |
+| 25/12/2026 | | Doce misiones de carta: **420 estrellas**. El logro «There Are No More Stars» pide 420 (`star_power_420`) |
+| 25/12/2026 | | `tools/card_use.py`: en cuántas canciones sirve cada carta, bloques y estrellas por mundo (`docs/specs/cards.md`) |
+| 25/12/2026 | | Las seis almas de Raymond: salen al volver tras Killbind, y las seis notas con código del mapa cuentan cómo cedió cada una (`backend/Souls`, `SoulNoteSubState`). Se releen en KEY ITEMS |
+| 25/12/2026 | | El TASK KILLER cierra a las cinco IAs, no solo a Raymond; Gaster lo cuenta al venderlo |
+| 25/12/2026 | | Los tres finales malos se ven al menos una vez: con los requisitos del siguiente, Raymond hace trampa la primera vez (`RaymondFinale.mustSee`) |
+| 25/12/2026 | | Su repaso de W1 a W5: Avulsion 4, Cutie Mew Mew Magic 5, Found You 7 y Cornered 5; punto amarillo grande en `w1-6`, `w2-6`, `w3-8` y `w4-5` |
+| 25/12/2026 | | El juego ya no se queda colgado al parar un vídeo mientras VLC trabaja: se vio al probar You Are, pero podía pasar en cualquier canción con vídeo (`docs/specs/engine-changes.md`, «Trampas conocidas») |
+| 25/12/2026 | | Su repaso de W6 a W10: Mondaylovania 6, Chaos 5, Silly Billy 6, Terminated 4 y SteamUnlocked 6; punto amarillo grande en `w8-4`, `w9-7` y `w10-1`, rojo grande en `w7-4` y casa fantasma en `w7-2` |
+| 25/12/2026 | | Su repaso de W11 a Lost World: Perfect Math 5, It's Complicated 4, Shotgun Shell 4, Broken Reality 9 y Unbeatable 10; nodos nuevos en W11, W12, W13, W14, W2X y el Lost World; en W1X, casas color teja en `x1-1`, una punta de tierra hasta `x1-4`, que ya se anda desde la tubería de W4, y en `x1-4` la torre suelta del Lost World |
+| 25/12/2026 | | Tras el final bueno, la partida queda como justo antes de él: Raymond, las tiendas y las almas siguen, y el menú previo de Unbeatable lleva RAYMOND para repetir el tramo final. Lo desbloqueado se queda |
+| 25/12/2026 | | Carta JOKER: `SOUL` en los seis nodos de las almas y flechas negras en W3X, sin tocar ningún chart (`docs/specs/souls.md`) |
+| 25/12/2026 | | Pantalla completa a la fuerza desde que Raymond se presenta; ella puede asomar en cualquier pantalla (`ScreenGrip`, `RaymondInterrupt`) |
+| 25/12/2026 | | Las cinco IAs son archivos en `VERY_IMPORTANT_STUFF`: se visitan, se quejan y Raymond no se deja borrar (`docs/specs/character-files.md`) |
+| 25/12/2026 | | `OfferingBox.exe`: la web de Raymond, los ocho candados y el código final, en un programa propio (`docs/specs/offering-box.md`) |
+| 25/12/2026 | | El TASK KILLER necesita a Gaster: Raymond le quita la tienda de W3 y abre otra en W0 |
+| 25/12/2026 | | Raymond toca el PC en W5, W12 y W14, con aviso al principio y `UNDO_EVERYTHING.bat` (`docs/specs/mischief.md`) |
+| 25/12/2026 | | Historia: la apuesta de Infemme, Tetoling y Touhou, el plan de las siete almas y sus amenazas |
+| 25/12/2026 | | La voz lenta de Raymond, solo en la frase clave de cada escena: de 147 frases a 48 |
+| 25/12/2026 | | Reacciones a lo que el jugador hace por su cuenta: cerrar el juego a mitad de algo, y borrar, escribir o copiar los archivos (`docs/specs/player-acts.md`) |
+| 25/12/2026 | | Arreglado: si se cerraba el juego mientras un tendero se presentaba, esa presentación se perdía |
+| 25/12/2026 | | `eventos.bat`: una partida aparte justo antes de cada uno de los 62 eventos de la historia (`docs/specs/event-saves.md`) |
+| 25/12/2026 | | `dialogos.bat`: página para revisar, cambiar, añadir y quitar los diálogos de todos, con cuándo sale cada uno |
+| 25/12/2026 | | «La luz de casa»: habla Raymond en vez de GF, sin dibujo ni nombre |

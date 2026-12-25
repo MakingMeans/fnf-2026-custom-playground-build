@@ -144,8 +144,12 @@ class MFMStage extends VSliceStage
 			petal.frames = frames;
 			petal.antialiasing = ClientPrefs.data.antialiasing;
 			// el mod usa el prefijo (i + 1) % 6 + '0': con "00" no hay animacion y se queda el primer fotograma
-			petal.animation.addByPrefix('idle', ((i + 1) % 6) + '0', 24, true);
-			if (petal.animation.exists('idle')) petal.animation.play('idle', true);
+			// (sin pedirla: en la debug, el aviso abria la consola encima de la cancion)
+			if ((i + 1) % 6 > 0)
+			{
+				petal.animation.addByPrefix('idle', ((i + 1) % 6) + '0', 24, true);
+				petal.animation.play('idle', true);
+			}
 			petals.add(petal);
 		}
 		addZ(petals, 650);
@@ -369,6 +373,9 @@ class MFMStage extends VSliceStage
 	static inline final RUV_DRAIN:Float = 0.005;
 	static inline final RUV_HARD:Float = 0.016;
 	static inline final RUV_TURN:Float = 21900;
+	/** Gospel (25/12/2026, decision del usuario): el demonio quita 0,018 por nota, como en su mod, pero para en el 20 % (alli, en el 5 %). */
+	static inline final GOSPEL_DRAIN:Float = 0.018;
+	static inline final GOSPEL_FLOOR:Float = 0.4;
 
 	override function opponentNoteHit(note:Note)
 	{
@@ -385,7 +392,7 @@ class MFMStage extends VSliceStage
 			case 'mfm-ruv':
 				camGame.shake(0.01, 0.1);
 			case 'mfm-sarvente-demon':
-				if (play.health > 0.1) play.health -= 0.018;
+				if (play.health - GOSPEL_DRAIN >= GOSPEL_FLOOR || play.blockOn('blue')) play.drainHealth(GOSPEL_DRAIN);
 		}
 	}
 }

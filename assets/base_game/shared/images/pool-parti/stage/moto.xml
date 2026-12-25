@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="moto.png">
+	<SubTexture name="moto instancia 10000" x="3" y="3" width="551" height="329" frameX="-1" frameY="0" frameWidth="552" frameHeight="329"/>
+	<SubTexture name="moto instancia 10001" x="3" y="3" width="551" height="329" frameX="-1" frameY="0" frameWidth="552" frameHeight="329"/>
+	<SubTexture name="moto instancia 10002" x="556" y="3" width="553" height="327" frameX="0" frameY="-1" frameWidth="553" frameHeight="329"/>
+	<SubTexture name="moto instancia 10003" x="556" y="3" width="553" height="327" frameX="0" frameY="-1" frameWidth="553" frameHeight="329"/>
+	<SubTexture name="moto instancia 10004" x="3" y="335" width="551" height="329" frameX="-1" frameY="0" frameWidth="552" frameHeight="329"/>
+	<SubTexture name="moto instancia 10005" x="3" y="335" width="551" height="329" frameX="-1" frameY="0" frameWidth="552" frameHeight="329"/>
+	<SubTexture name="moto instancia 10006" x="556" y="335" width="553" height="327" frameX="0" frameY="-1" frameWidth="553" frameHeight="329"/>
+	<SubTexture name="moto instancia 10007" x="556" y="335" width="553" height="327" frameX="0" frameY="-1" frameWidth="553" frameHeight="329"/>
+	<SubTexture name="moto instancia 10008" x="3" y="666" width="551" height="329" frameX="-1" frameY="0" frameWidth="552" frameHeight="329"/>
+	<SubTexture name="moto instancia 10009" x="3" y="666" width="551" height="329" frameX="-1" frameY="0" frameWidth="552" frameHeight="329"/>
+	<SubTexture name="moto instancia 10010" x="556" y="666" width="553" height="328" frameX="0" frameY="-1" frameWidth="553" frameHeight="329"/>
+	<SubTexture name="moto instancia 10011" x="556" y="666" width="553" height="328" frameX="0" frameY="-1" frameWidth="553" frameHeight="329"/>
+</TextureAtlas>

@@ -35,6 +35,7 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
   `piece` (id de pieza: varios decorados que se mueven juntos en el editor), `opensWith` (id de un nodo: el decorado no está hasta que
   ese nodo se abre, y entonces sale del mar con un terremoto: `overworld-map.md`; con `depth: ground`, es suelo del mapa),
   `closesWith` (id de un nodo, o `mundo::nodo`: el decorado está hasta que ese nodo se abre). `checkWorld` avisa si ese nodo no existe.
+- `needs` de un nodo (`gaster_moved`): el nodo y sus caminos no existen hasta que pasa eso en la historia (`OverworldData.dropHidden`), y entonces la cámara fija crece hasta él.
 - Un tile pintado es un decorado con `anim` = nombre exacto del fotograma.
 - Campos nuevos siempre con valor por defecto (`applyDefaults`): los JSON viejos siguen valiendo.
 - El editor guarda en dos sitios: `export/<build>/windows/bin/assets/shared/overworlds/` y el repo.
@@ -82,7 +83,7 @@ los nombres nuevos el progreso, los mundos visitados, la EXP dada, la posición 
 
 - **Star power** (20/12/2026, idea del usuario): cada estrella de cualquier mundo da 1, y los interruptores dan una (la de pulsarlos), más las
   Star Shards (`starPower`, `worldStars`). Un nodo con `needStars` no se abre hasta tenerlo, aunque se haya superado lo de antes; Gaster lo usa
-  también para lo que vende (`gaster-shop.md`). Dónde se pone, lo decide el usuario: hoy ningún nodo lo lleva.
+  también para lo que vende (`shops.md`). Dónde se pone, lo decide el usuario: hoy ningún nodo lo lleva.
 - Un nivel con `#skip` abre lo que abriría superado (`opensNormal`), pero sigue sin superar: no cuenta para `needLevels`, el castillo ni el 100 %.
 - `isUnlocked(...)` → `openedInWorld` (+ `partnerOpen`, con `loadCached`: la pareja abierta **y su mundo
   ya visitado**, `isWorldVisited`; y, si es una salida, con un camino abierto hasta ella: `doorReached`), `isKeyed`, `needLevels`

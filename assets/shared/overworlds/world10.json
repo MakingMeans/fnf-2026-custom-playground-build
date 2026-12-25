@@ -41,7 +41,7 @@
 			"y": 40,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
 			"name": "Golden Land",

@@ -58,14 +58,14 @@ class DSWriting
 	/** Para la cobertura cuenta el "alma" de cada letra: sus píxeles a más de esto del borde (px). */
 	public static var CORE_DEPTH:Float = 3;
 	/** Un píxel del alma está cubierto si hay tinta a esta distancia o menos (px). */
-	public static var COVER_TOLERANCE:Float = 5;
-	/** La tinta a esta distancia o menos de la palabra no cuenta como fuera (px). Igual al radio del pincel:
-	 * repasar justo por el borde de las letras no resta. Es también el margen que dibuja la guía. */
-	public static var STRAY_TOLERANCE:Float = 5;
-	/** Exponente de la cobertura (menos de 1 = generoso con lo parcial: la mitad de la palabra da ~55). */
-	public static var COVERAGE_POWER:Float = 0.85;
-	/** Cuánto resta la tinta fuera: con 0.8, pintar fuera tanta superficie como mide la palabra quita el 80 %. */
-	public static var STRAY_PENALTY:Float = 0.8;
+	public static var COVER_TOLERANCE:Float = 4;
+	/** La tinta a esta distancia o menos de la palabra no cuenta como fuera (px). Casi el radio del pincel:
+	 * repasar por dentro del borde de las letras no resta. Es también el margen que dibuja la guía. */
+	public static var STRAY_TOLERANCE:Float = 4;
+	/** Exponente de la cobertura (menos de 1 = generoso con lo parcial). Hasta el 25/12/2026, 0.85, con 5 px de margen y 0.8 de resta: el usuario pidio algo mas de precision. */
+	public static var COVERAGE_POWER:Float = 1;
+	/** Cuánto resta la tinta fuera: con 1, pintar fuera tanta superficie como mide la palabra lo quita todo. */
+	public static var STRAY_PENALTY:Float = 1;
 	/** Tamaño de letra (el mod: 95) y ancho máximo de la palabra en la hoja (si no cabe, se encoge). */
 	public static var WORD_SIZE:Int = 95;
 	public static var WORD_MAX_WIDTH:Int = 423;
@@ -235,12 +235,14 @@ class DSWriting
 	function begin(time:Float)
 	{
 		tracing = true;
+		if (PlayState.instance != null) PlayState.instance.phase = true;
 		timeLeft = totalTime = time;
 		stroking = false;
 		syncToPaper();
 		guide.color = alarm ? GUIDE_RED : GUIDE_GRAY;
 		guide.visible = canvas.visible = timerText.visible = true;
 		timerText.text = formatTime(timeLeft);
+		#if debug if (backend.BetaTester.on) autodraw = backend.BetaTester.drawing(); #end
 		if (autodraw >= 0) planAutodraw();
 		else preparePad();
 	}
@@ -465,6 +467,7 @@ class DSWriting
 	function finish()
 	{
 		tracing = false;
+		if (PlayState.instance != null) PlayState.instance.phase = false;
 		stroking = false;
 		var result:DSScore = computeScore();
 		setPad(false);
@@ -819,6 +822,7 @@ class DSWriting
 		cancelAll();
 		onScore = null;
 		tracing = false;
+		if (PlayState.instance != null) PlayState.instance.phase = false;
 		mousePoint = FlxDestroyUtil.put(mousePoint);
 	}
 }

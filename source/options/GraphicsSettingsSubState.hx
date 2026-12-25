@@ -18,6 +18,16 @@ class GraphicsSettingsSubState extends BaseOptionsMenu
 		boyfriend.animation.finishCallback = function (name:String) boyfriend.dance();
 		boyfriend.visible = false;
 
+		// pantalla completa (25/12/2026): antes solo con Alt+Enter. Desde que Raymond esta, es suya y contesta ella (backend/ScreenGrip)
+		ClientPrefs.data.fullscreen = FlxG.fullscreen;
+		var owned:Bool = backend.ScreenGrip.owned();
+		var option:Option = new Option('Fullscreen',
+			owned ? 'Locked by Raymond.' : 'If checked, the game fills the whole screen.\nYou can also press Alt + Enter.',
+			'fullscreen',
+			BOOL);
+		option.onChange = onChangeFullscreen;
+		addOption(option);
+
 		//I'd suggest using "Low Quality" as an example for making your own option since it is the simplest here
 		var option:Option = new Option('Low Quality', //Name
 			'If checked, disables some background details,\ndecreases loading times and improves performance.', //Description
@@ -62,6 +72,17 @@ class GraphicsSettingsSubState extends BaseOptionsMenu
 
 		super();
 		insert(1, boyfriend);
+	}
+
+	function onChangeFullscreen()
+	{
+		if (backend.ScreenGrip.owned())
+		{
+			ClientPrefs.data.fullscreen = FlxG.fullscreen;
+			openSubState(new substates.RaymondInterrupt(backend.ScreenGrip.refusal()));
+			return;
+		}
+		FlxG.fullscreen = ClientPrefs.data.fullscreen;
 	}
 
 	function onChangeAntiAliasing()

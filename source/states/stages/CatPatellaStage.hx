@@ -172,6 +172,7 @@ class CatPatellaStage extends GorefieldStage
 		play.karmaPeak = 0;
 		hud.showKarma();
 		soul = new SoulPhase(play, camOther);
+		soul.patterns['red'] = ['wallR', 'cyanR', 'wallL', 'fallWall', 'orangeL', 'low', 'riseWall', 'cyanOrange', 'double'];
 
 		// postCreate de change_stage.hx: todo oculto, camara 0.6 mas cerca, flechas fuera de la pantalla
 		zoomDisabled = true;

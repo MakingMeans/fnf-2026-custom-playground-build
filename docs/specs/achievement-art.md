@@ -33,10 +33,10 @@ su grupo, un fondo tramado oscuro de ese color y, encima, **un dibujo que ya est
 | Mapa (los de cada mundo) | `(255, 204, 0)` amarillo | castillo, 100 % |
 | Danmaku | `(70, 150, 255)` azul | sin que te den, sin bombas |
 | Explorar | `(70, 200, 80)` verde | Warp Zone, primer interruptor, primer objeto, primer secreto |
-| Morir | `(232, 60, 60)` rojo | 1, 10, 50 y 67 muertes |
+| Morir | `(232, 60, 60)` rojo | 1, 10, 50 y 67 muertes; los vídeos de Miku y los de Teto (24/12/2026) |
 | Canciones | `(168, 96, 255)` violeta | los de Psych al jugar: viernes, menos del 30 %, 95 %, cantar 10 s, sin volver al reposo, dos teclas |
 | Ocultos | `(40, 196, 196)` turquesa | los dos ocultos de Psych (Debugger y Pessy) y los cinco de Raymond |
-| Star power | `(255, 110, 180)` rosa | 1, 8, 30, 50, 67, 70 y 120 de star power (21/12/2026); 200, 350 y 408 (24/12/2026) |
+| Star power | `(255, 110, 180)` rosa | 1, 8, 30, 50, 67, 70 y 120 de star power (21/12/2026); 200 y 350 (24/12/2026); 420 (25/12/2026; antes, 408) |
 
 **La chapa del mundo**: los logros de un mundo llevan arriba a la izquierda un rectángulo negro de 13x9 con el color del mundo dentro (de 1,1 a 11,7) y
 `W<n>` en blanco, sin borde (la W en 2,2 y el número en 8,2). Colores: W1 `(72, 186, 60)` verde, W2 `(226, 84, 34)` naranja, W3 `(88, 120, 210)` azul violáceo (de prueba, 21/12/2026), W4 `(196, 40, 48)` rojo y W5 `(128, 136, 152)` acero (de prueba, 23/12/2026); los demás, al diseñar
@@ -67,6 +67,7 @@ descripción van en el menú.
 | `ur_good` | canciones | la nota de pixel izquierda, pintada como en el juego (`flecha()`: la máscara RGB con `arrowRGBPixel`) | `95%` abajo |
 | `oversinging` | canciones | el bloque de nota de SMW (`note_block`) | `10` |
 | `hype` | canciones | la estrella de SMW (`starman_1`) | |
+| `vocaloid_miku`, `vocaloid_teto` | morir | el puerro (`items/items`, `leek`) y el pan (`smw_objects/baguette.png`, nuestro, de 16x16), 2 px más arriba | |
 | `two_keys` | canciones | dos notas de pixel, izquierda y derecha (`juntas()`) | |
 | `debugger` | ocultos | el bloque de mensaje de SMW (`message_block`) | |
 | `pessy_easter_egg` | ocultos | la baya rosa de SMW (`pink_berry`) | |

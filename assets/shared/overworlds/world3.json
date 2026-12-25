@@ -278,6 +278,10 @@
 				{
 					"type": "accuracy",
 					"value": 92
+				},
+				{
+					"type": "with",
+					"key": "brown"
 				}
 			],
 			"note": "NOT A ROBOT"
@@ -355,7 +359,7 @@
 			"y": 16,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
 			"name": "Birdbrain",
@@ -378,6 +382,10 @@
 				{
 					"type": "misses",
 					"value": 8
+				},
+				{
+					"type": "with",
+					"key": "green"
 				}
 			]
 		},

@@ -131,6 +131,30 @@ class SongTester extends FlxBasic
 
 	static inline final TIMEOUT:Float = 900; // s de reloj
 
+	/** -soundlog (24/12/2026): cada medio segundo de reloj apunta en sound_log.txt lo que esta sonando (nombre, volumen y si repite): para cazar
+		un bucle que se queda puesto al morir, en la pausa o al salir. */
+	var soundLog:Array<String> = Sys.args().contains('-soundlog') ? [] : null;
+	var soundLogNext:Float = 0;
+
+	@:access(flixel.sound.FlxSound)
+	function logSounds()
+	{
+		soundLogNext = wallTime + 0.5;
+		var on:Array<String> = [];
+		var all:Array<flixel.sound.FlxSound> = FlxG.sound.list.members.copy();
+		all.push(FlxG.sound.music);
+		for (sound in all)
+		{
+			if (sound == null || !sound.playing) continue;
+			var name:String = '?';
+			for (key => asset in Paths.currentTrackedSounds) if (asset == sound._sound) name = key.substr(key.lastIndexOf('/') + 1);
+			on.push('$name ' + Math.round(sound.volume * 100) + (sound.looped ? ' BUCLE' : ''));
+		}
+		var where:String = GameOverSubstate.instance != null && deathTime > 0 ? 'muerto ' + Math.round(deathTime * 10) / 10 : 'cancion ' + Math.round(Conductor.songPosition / 100) / 10;
+		soundLog.push('$where: ' + on.join(' | '));
+		File.saveContent('sound_log.txt', soundLog.join('\n'));
+	}
+
 	public static function start(song:String, args:Array<String>)
 	{
 		running = true;
@@ -500,6 +524,7 @@ class SongTester extends FlxBasic
 		if (FlxG.debugger.visible) FlxG.debugger.visible = false;
 
 		wallTime += elapsed;
+		if (soundLog != null && wallTime >= soundLogNext) logSounds();
 
 		if (noHud && Std.isOfType(FlxG.state, PlayState) && PlayState.instance != null && PlayState.instance.camHUD != null)
 		{
@@ -670,7 +695,7 @@ class SongTester extends FlxBasic
 		{
 			expAt = -1;
 			expTime = 0;
-			play.showExpGain(backend.SongRewards.firstXP(backend.Song.loadedSongName), function() {}); // solo la pantalla: no suma EXP
+			play.showExpGain(backend.SongRewards.firstXP(backend.Song.loadedSongName), [], function() {}); // solo la pantalla: no suma EXP
 			return;
 		}
 		if (pauseAt >= 0 && lastPos >= pauseAt && FlxG.state.subState == null)
@@ -843,7 +868,8 @@ class SongTester extends FlxBasic
 		var endAt:Float = confirmAt >= 0 ? (confirmed ? confirmAt + 4.5 : 1e9) : 0;
 		if (deathShots.length == 0 && !FileSystem.exists('song_winshot.txt') && deathTime >= endAt)
 		{
-			if (confirmed) log.push('Despues de reintentar: ahora en ${Type.getClassName(Type.getClass(FlxG.state))}');
+			if (confirmed) log.push('Despues de reintentar: ahora en ${Type.getClassName(Type.getClass(FlxG.state))}'
+				+ (PlayState.instance != null ? ', segundo ${Math.round(Conductor.songPosition / 100) / 10}, puntos ${PlayState.instance.songScore}, fallos ${PlayState.instance.songMisses}, vida ${Math.round(PlayState.instance.health * 100) / 100}' : ''));
 			finish();
 		}
 	}

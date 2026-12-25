@@ -275,7 +275,7 @@ def portraits():
         im = _side_fade(Image.open(os.path.join(src, face + '.png')).convert('RGBA'))
         im = im.resize((round(im.width * 560 / im.height), 560), Image.LANCZOS)
         im.save(os.path.join(OUT, 'portraits', 'raymond', face + '.png'), optimize=True)
-    # el arte de carta: el que tapa un quinto del campo, fundido por los lados y por abajo
+    # el arte de carta: del 95 % del alto del campo (como en danmaku_portraits.py), fundido por los lados y por abajo
     im = _side_fade(Image.open(os.path.join(src, 'determined.png')).convert('RGBA'), .16)
     im = im.crop(im.getbbox())
     a = np.asarray(im).astype(float)
@@ -283,8 +283,7 @@ def portraits():
     t = np.linspace(1, 0, n)
     a[-n:, :, 3] *= (t * t * (3 - 2 * t))[:, None]
     im = Image.fromarray(a.astype(np.uint8), 'RGBA')
-    seen = sum(v * c for v, c in enumerate(im.getchannel('A').histogram())) / 255
-    k = min(math.sqrt(0.20 * 640 * 704 / seen), 0.72 * 640 / im.width)
+    k = min(670 / im.height, 740 / im.width)
     im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(os.path.join(OUT, 'cutins', 'raymond.png'), optimize=True)
 
 

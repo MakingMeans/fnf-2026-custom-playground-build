@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"anim": "llevas",
+			"name": "tulallevas2",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-93.75,
+				-57.75
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/ti_la_llevas2",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-pp-jj",
+	"flip_x": false,
+	"healthbar_colors": [
+		250,
+		30,
+		77
+	],
+	"camera_position": [
+		619.0,
+		289.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.25,
+	"vocals_file": ""
+}

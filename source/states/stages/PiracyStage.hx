@@ -307,7 +307,7 @@ class PiracyStage extends MarioStage
 		{
 			bar.setGraphicSize(Std.int(bar.width * BAR_SCALE)); // sin updateHitbox, como el mod
 			bar.antialiasing = false;
-			bar.visible = !ClientPrefs.data.hideHud;
+			bar.visible = !Curses.hudHidden();
 			bar.alpha = ClientPrefs.data.healthBarAlpha;
 		}
 		barFill.clipRect = new FlxRect(0, 0, barFill.frameWidth, barFill.frameHeight);

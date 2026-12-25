@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-168.36,
+				-64.5
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-110.36,
+				-225.5
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-103.36,
+				-99.5
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-270.36,
+				-97.5
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-214.36,
+				57.5
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/pp_phase4_squidwirdy",
+	"position": [
+		-0.0,
+		0.0
+	],
+	"healthicon": "bikini-bfinfinete",
+	"flip_x": true,
+	"healthbar_colors": [
+		0,
+		1,
+		251
+	],
+	"camera_position": [
+		118.0,
+		115.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.428571,
+	"vocals_file": ""
+}

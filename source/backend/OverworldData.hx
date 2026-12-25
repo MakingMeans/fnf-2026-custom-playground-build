@@ -93,6 +93,7 @@ typedef OverworldNodeFile =
 	@:optional var needStars:Int; // ademas, cerrado hasta tener ese star power (20/12/2026); una vez abierto ya no se cierra
 	                              // (se apunta "mundo::nodo#stars"). De momento no lo lleva ningun nodo
 	@:optional var shop:String; // type 'shop': la tienda que abre (p. ej. 'gaster_w1': data/gaster_shop/gaster_w1.json)
+	@:optional var needs:String; // no existe (ni se ve) hasta que pase esto en la historia: 'gaster_moved', la tienda de W0 (backend/TaskKiller)
 	@:optional var pair:String; // 'warp' y 'exit': el id de su pareja en `world`, si entre los dos mundos hay mas de una
 	                            // puerta (W5 y W2X) o si la de alli es del otro tipo (una tuberia que alli es una salida).
 	                            // Sin el, la primera de alli del mismo tipo que vuelva aqui. Ver OverworldData.partnerOf
@@ -1006,9 +1007,9 @@ class OverworldData
 		return allStars(world, node) && !Items.hasKey(node.keyItem) ? node.keyItem : null;
 	}
 
-	/** Si un nivel tiene ganada su nota (todas las estrellas) y aun no la ha dado. */
+	/** Si un nivel tiene ganada su nota y aun no la ha dado. Basta con superar la cancion (25/12/2026, el usuario; antes pedia todas las estrellas). */
 	public static function waitingNote(world:String, node:OverworldNodeFile):Bool
-		return node != null && node.note != null && node.note.length > 0 && allStars(world, node) && !states.CodesState.notes().contains(node.note);
+		return node != null && node.note != null && node.note.length > 0 && isCompleted(world, node.id) && !states.CodesState.notes().contains(node.note);
 
 	/**
 	 * Las estrellas que se sacan al superar un nivel, sin contar las que ya se tenian: se apuntan y se devuelven (los `type`).
@@ -1172,6 +1173,18 @@ class OverworldData
 		return node != null ? {world: world, node: node} : null;
 	}
 
+	/** Si ya se puede jugar algun remix del mapa: el nivel que lo lleva, superado (para el tutorial de los remixes). */
+	public static function remixOpen():Bool
+	{
+		for (world in listWorlds())
+		{
+			if (world.startsWith('zz_') || !isWorldVisited(world)) continue;
+			var file:OverworldFile = loadCached(world);
+			if (file != null && Lambda.exists(file.nodes, node -> node.remix != null && node.remix.length > 0 && isCompleted(world, node.id))) return true;
+		}
+		return false;
+	}
+
 	/**
 	 * Canciones que Freeplay aun no ensena: las de los niveles de los mapas de la partida (los mundos
 	 * a los que se llega jugando desde el principio, segun simulateGame) mientras ninguno de sus nodos
@@ -1316,11 +1329,32 @@ class OverworldData
 		OverworldRegions.clearCache();
 	}
 
+	/** Lo que tiene que verse a la izquierda de un nodo que aparece con la historia. */
+	static inline final NEW_NODE_ROOM:Float = 42;
+
+	/** Quita los nodos que aun no existen en esta partida (`needs`) y sus caminos. El editor lee el archivo entero (load). */
+	static function dropHidden(file:OverworldFile):OverworldFile
+	{
+		if (file == null) return null;
+		var hidden:Array<String> = [for (node in file.nodes) if (node.needs == 'gaster_moved' && !TaskKiller.moved()) node.id];
+		for (node in file.nodes)
+			if (node.needs != null && !hidden.contains(node.id) && file.camera != null && file.camera.length > 3 && node.x - NEW_NODE_ROOM < file.camera[0])
+			{
+				// ya existe: lo que ensena la camara crece hasta el
+				var more:Float = file.camera[0] - (node.x - NEW_NODE_ROOM);
+				file.camera = [file.camera[0] - more, file.camera[1], file.camera[2] + more, file.camera[3]];
+			}
+		if (hidden.length < 1) return file;
+		file.nodes = file.nodes.filter(node -> !hidden.contains(node.id));
+		file.paths = file.paths.filter(pth -> !hidden.contains(pth.a) && !hidden.contains(pth.b));
+		return file;
+	}
+
 	/** Un mundo de disco, leido una sola vez hasta el siguiente clearWorldCache(). No modificarlo. */
 	public static function loadCached(name:String):OverworldFile
 	{
 		if (name == null) return null;
-		if (!worldCache.exists(name)) worldCache.set(name, load(name));
+		if (!worldCache.exists(name)) worldCache.set(name, dropHidden(load(name)));
 		return worldCache.get(name);
 	}
 

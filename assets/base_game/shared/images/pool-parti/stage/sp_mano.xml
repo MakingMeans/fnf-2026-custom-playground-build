@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sp_mano.png">
+	<SubTexture name="mano0000" x="2" y="2" width="147" height="229" frameX="0" frameY="-3" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0001" x="2" y="2" width="147" height="229" frameX="0" frameY="-3" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0002" x="2" y="2" width="147" height="229" frameX="0" frameY="-3" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0003" x="151" y="2" width="136" height="232" frameX="-10" frameY="-4" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0004" x="151" y="2" width="136" height="232" frameX="-10" frameY="-4" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0005" x="151" y="2" width="136" height="232" frameX="-10" frameY="-4" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0006" x="290" y="2" width="137" height="234" frameX="-17" frameY="-5" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0007" x="290" y="2" width="137" height="234" frameX="-17" frameY="-5" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0008" x="290" y="2" width="137" height="234" frameX="-17" frameY="-5" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0009" x="429" y="2" width="143" height="227" frameX="-25" frameY="-3" frameWidth="168" frameHeight="239"/>
+	<SubTexture name="mano0010" x="429" y="2" width="143" height="227" frameX="-25" frameY="-3" frameWidth="168" frameHeight="239"/>
+	<SubTexture name="mano0011" x="429" y="2" width="143" height="227" frameX="-25" frameY="-3" frameWidth="168" frameHeight="239"/>
+	<SubTexture name="mano0012" x="2" y="239" width="140" height="225" frameX="-16" frameY="-1" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0013" x="2" y="239" width="140" height="225" frameX="-16" frameY="-1" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0014" x="2" y="239" width="140" height="225" frameX="-16" frameY="-1" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0015" x="144" y="239" width="143" height="228" frameX="-5" frameY="0" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0016" x="144" y="239" width="143" height="228" frameX="-5" frameY="0" frameWidth="167" frameHeight="239"/>
+	<SubTexture name="mano0017" x="144" y="239" width="143" height="228" frameX="-5" frameY="0" frameWidth="167" frameHeight="239"/>
+</TextureAtlas>

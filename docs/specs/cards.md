@@ -9,7 +9,7 @@
 
 Los ocho interruptores del mapa no llevan a una canción: se entra a una sala con el botón enorme delante, se pulsa con el ratón
 y sale una **carta** de su color, para siempre. En el mapa, la tecla de **inventario** (I) abre un menú al estilo de Undertale
-donde se equipa una carta, **siempre una** (el segundo hueco que vendía Gaster se quitó el 24/12/2026). Su efecto vale en las canciones que se abren desde el mapa.
+donde se equipa una carta, **siempre una**, y hay que comprar antes su hueco en cualquier tienda (`card_pocket`, 600 EXP; `shops.md`). El segundo hueco que vendía se quitó el 24/12/2026. Su efecto vale en las canciones que se abren desde el mapa.
 La primera vez que se entra al mapa sale un **tutorial** en el cuadro de bienvenida de Mario's Madness.
 
 ## Archivos
@@ -21,7 +21,7 @@ La primera vez que se entra al mapa sale un **tutorial** en el cuadro de bienven
 | `source/substates/InventorySubState.hx` | El inventario |
 | `source/states/SwitchRoomState.hx` | La sala del interruptor |
 | `source/substates/OverworldTutorialSubState.hx` | El tutorial de la primera vez |
-| `source/objects/UndertaleUI.hx` | Cuadros, letras, cartas y corazón de los menús (los usa también la tienda de Gaster) |
+| `source/objects/UndertaleUI.hx` | Cuadros, letras, cartas y corazón de los menús (los usa también `GasterSkin`) |
 | `source/backend/CardLife.hx` | Las cartas en las canciones con vida propia en enteros (ver «Vidas propias») |
 | `source/objects/CardHud.hx` | Las cartas y los objetos en la canción: abajo a la izquierda los 4 primeros segundos de canción, y otra vez cuando uno actúa. `tell(carta, texto)`: al empezar, un aviso corto al lado de los iconos (6 s, en inglés y del color de la carta) para las cartas con efecto propio en esa canción |
 | `source/states/PlayState.hx` | Los efectos: `cardDodges`/`autoDodge` y el bloqueo de teclas `keyLock` (café), `drainHealth` y `blueHeal` (azul), `cardIgnoresBadNote` y el triple en `noteMissCommon` (roja), `noHealing` y `updateHealthClock` (naranja), `holdStrums`/`releaseStrums` y el tope de media barra `PURPLE_CAP` (morada); los bloques (`addSongBlocks`, `hitBlock`, `updateBlocks`) |
@@ -57,6 +57,27 @@ La carta amarilla ya no avisa de los secretos (se quitó el susurro: `secretHint
 La café ya no salva del primer ataque mortal: `cardSavesLife` devuelve siempre `false`.
 | Negra | JOKER | Lost World | Se pueden pulsar las flechas negras. Sin ella, no; y cada una que se pasa quita un 5 % de la vida (una larga, también un 5 % en total) |
 
+## Cuánto sirve cada una (25/12/2026)
+
+Contado con `python tools/card_use.py` (con `--todas`, canción a canción) sobre las 156 canciones del mapa: 138 normales y 18 remixes. «Sirve» es que anula algo de esa canción.
+«Quedan» son las normales en las que sirve y que aún no se han jugado al conseguirla, yendo por los mundos en orden.
+
+| Carta | Se consigue en | Canciones en las que sirve | Solo sirve ella | Quedan al conseguirla | Bloques |
+|---|---|---|---|---|---|
+| Amarilla | W1 | 19 (12 %) | 4 | 19 de 19 | 35 en 16 canciones |
+| Verde | W2 | 35 (22 %) | 11 | 27 de 31 | 21 en 12 |
+| Roja | W4 | 46 (29 %) | 16 | 36 de 41 | 52 en 28 |
+| Azul | W5 | 37 (24 %) | 12 | 24 de 33 | 32 en 18 |
+| Naranja | W8 | 18 (12 %) | 4 | 9 de 18 | 15 en 11 |
+| Morada | W9 | 53 (34 %) | 14 | 22 de 45 | 32 en 17 |
+| Café | W10 | 33 (21 %) | 9 | 14 de 29 | 33 en 18 |
+| Negra | Lost World | 0 | 0 | 0 | 0 |
+
+- **220 bloques en 100 canciones**; 56 no llevan ninguno (las de W3X, todas). En 12 no sirve ninguna carta.
+- Yendo por orden se pasan 15 de los 32 bloques morados y 12 de los 33 cafés antes de tener su carta (se ven a trazos).
+- Trece misiones piden una carta: doce desde el 25/12 (`worlds.md`, «Las 12 misiones de carta») y la de Your Demise.
+- La negra: con ella puesta se vuelve a hablar con las seis almas (`SOUL`) y se pueden pulsar las flechas negras de W3X (`souls.md`).
+
 ## Datos
 
 - Partida: `cards` (ids de color), `cardsEquipped`, `gasterItems` (`card_slot`, el segundo hueco, ya no existe: `Cards.refundSlot` lo quita y devuelve sus 3.000 EXP), `overworldTutorial`.
@@ -77,14 +98,17 @@ La café ya no salva del primer ataque mortal: `cardSavesLife` devuelve siempre 
   los de sus interruptores del mapa (`nodes/smw_switch`): los de la hoja, sin pulsar, eran rosa y lila.
 - Una partida de antes que ya tenía superado un interruptor puede volver a entrar y pulsarlo para llevarse la carta.
 - Pulsar un interruptor no da EXP (no hay canción).
-- **Inventario**: cuatro páginas, ITEMS (`items.md`), CARDS, KEY ITEMS (`items.md`) y HELP (los cuatro tutoriales, para leerlos otra vez; los que aún no han salido, `- - -`).
+- **Inventario**: cuatro páginas, ITEMS (`items.md`), CARDS, KEY ITEMS (`items.md`) y HELP (los once tutoriales, para leerlos otra vez; los que aún no han salido, `- - -`); con maldiciones, también CURSES (`curses.md`).
+  Los nombres de las páginas llenan su cuadro; la carta puesta ya no se ve ahí (24/12/2026, él lo pidió): la dice la **E** amarilla de su página.
   Arriba, junto a BF, el star power (`OverworldData.starPower`). Se abre parado en el mapa, con el mapa atenuado detrás y moviéndose (`persistentUpdate`). Confirmar pone o quita la carta; sin sitio,
   sale la que llevaba más tiempo puesta. Dentro de una canción no se puede cambiar.
 - **Teclas del mapa** (Opciones → Controles → OVERWORLD): andar, confirmar, cancelar, explorar e inventario (`ow_up`, `ow_left`,
   `ow_down`, `ow_right`, `ow_accept`, `ow_back`, `ow_explore`, `ow_inventory`). Las usan también el inventario, la sala, el tutorial y la tienda.
-- **Tutoriales** (20/12/2026, cuatro): *The Map* (la primera vez: bienvenida, teclas —con la lista de niveles—, mapa y explorar), *Songs and Stars*
+- **Tutoriales** (20/12/2026, cuatro; **diez** desde el 25/12/2026, con los textos más cortos): *The Map* (la primera vez: bienvenida, teclas —con la lista de niveles—, mapa y explorar), *Songs and Stars*
   (al tener star power; a quien ya conoce a Raymond, su última línea insinúa que sirve contra ella), *Cards and Blocks* (al tener una carta) e *Items* (al tener un objeto). Cada uno sale una vez (`overworldTutorial` el
   primero, `overworldTutorials` los demás) y se puede volver a leer en HELP. `OverworldTutorialSubState.due()` dice cuál toca.
+  Los siete nuevos, de una hoja: *Castles* (al pararse en el primer castillo con danmaku), *Curses* (con la primera maldición), *Shops* (tras entrar en la segunda tienda), *Key Items* (con el primero), *Level List* (al llegar al segundo
+  mundo), *Remixes* (al abrirse uno) y *World Map* (la visita siguiente a la de Level List). Dan pistas y no soluciones: no dicen quién quita una maldición, ni que hay duelos, ni dónde se escriben los códigos.
 - **Freeplay**: no hay cartas equipadas, objetos ni EXP. Las flechas negras se pueden pulsar si se tiene la carta negra.
 - **EXP**: la de la canción la primera vez que se supera y el 20 % las siguientes (`OverworldData.awardLevelXP`).
 
@@ -168,6 +192,9 @@ usando la sala del interruptor y el contador de bloques del HUD). El tutorial «
 
 ## Invariantes (no romper)
 
+- **Ningún menú al estilo de Undertale dice qué tecla es cada cosa** (24/12/2026, decisión del usuario): se da por sabido que ENTER o ESPACIO aceptan y ESC o RETROCESO vuelven. Como mucho, el
+  triangulito que parpadea al final del cuadro (`UndertaleUI.arrow` y `blink`), como en los diálogos de Raymond. Vale para el inventario, la sala de los interruptores, la caja de «you got», la lista de niveles, Raymond y los game over.
+  No cuenta lo que se enseña una vez (los tutoriales del mapa) ni los avisos de jugar (PRESS SPACE TO DODGE).
 - Las cartas son permanentes (petición del usuario). El borrado con R dos veces ya no existe (21/12/2026).
 - Un escenario que quite vida porque el rival canta tiene que usar `play.drainHealth`, no `health -=`.
 - Un ataque nuevo que se esquive con ESPACIO tiene que preguntar a `play.autoDodge()` al llegar (carta y bloque café). Hoy lo hacen Let There Be
@@ -203,7 +230,10 @@ usando la sala del interruptor y el contador de bloques del HUD). El tutorial «
 
 | Fecha | Cambio |
 |---|---|
+| 25/12/2026 | La JOKER ya sirve: SOUL y las flechas negras de W3X |
+| 24/12/2026 | Inventario: fuera la vista de la carta puesta y las pistas de teclas; las páginas, más grandes y separadas (peticiones del usuario) |
 | 24/12/2026 | **Lo que cobra cada una, corregido** (el usuario se equivocó de carta el 22/12: el cambio era entre morada y café): la **café** bloquea las teclas al acabar tu turno, la **morada** deja la vida por debajo de la mitad y la **naranja** hace sonar el reloj. Lo que anulan no cambia |
+| 24/12/2026 | El único hueco empieza cerrado y se compra en la primera tienda que se pise (`Cards.POCKET`, `slotOpen`); hasta entonces, las cartas se consiguen pero no se ponen. La maldición «Robbed» guarda la carta más usada bajo llave |
 | 24/12/2026 | Fuera el segundo hueco de carta (decisión del usuario): una siempre, un solo hueco en el inventario y devolución de los 3.000 EXP |
 | 23/12/2026 | W8 y W9: bloques en quince canciones y cartas conectadas a sus mecánicas (amarilla en Tetoris y Fatality, morada en Power Hour y Terminated) |
 | 23/12/2026 | Cartas que se podían llevar y no hacían nada: café en Prey, Broken Reality, Crossed Out y su Nightmare; morada en OEEA, Ghost Train, Ultra Field y Nightmare; verde en Crossed Out y su Nightmare, Kinemorto, Bonetravaganza, Miles de Likes y Ghost Train; naranja en Akage; amarilla en los fallos de SteamUnlocked. La azul en Prey, con aviso al empezar (`CardHud.tell`) |

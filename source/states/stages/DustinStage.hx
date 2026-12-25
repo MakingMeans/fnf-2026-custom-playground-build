@@ -351,7 +351,30 @@ class DustinStage extends CodenameStage
 		createCameras();
 		setupNotes();
 		setupStrums();
+		buildHud();
+		lyrics = new DustinLyrics(overlayCam);
 
+		setupShaders();
+		setupExtraLines();
+		preloadVideos();
+		GameOverSubstate.characterName = boyfriend.curCharacter; // sin personaje muerto: reusa a BF (no se ve)
+
+		// stage_cammovement postCreate: la camara empieza 100 px por encima de la strumline 0
+		var start:FlxPoint = targetPoint(cameraTarget);
+		if (start != null)
+		{
+			camFollow.setPosition(start.x, start.y - 100);
+			start.put();
+		}
+		camGame.snapToTarget();
+		for (key in ['bf', 'dad', 'gf']) prevChars.set(key, charOf(key));
+		codenameEventOrder();
+		FlxG.signals.preDraw.add(applyTilt);
+	}
+
+	/** El HUD del mod, su rotulo y su pausa (Swing's Hell Tequilla, que solo comparte los guiones de camara, pone los suyos). */
+	function buildHud()
+	{
 		var skins:Dynamic = config.skins != null ? config.skins : {};
 		var iconOffsets:Map<String, Array<Float>> = new Map();
 		var io:Dynamic = config.iconOffsets;
@@ -366,25 +389,7 @@ class DustinStage extends CodenameStage
 			config.subtitle != null ? Std.string(config.subtitle) : '* Someone made this song/pause(0.5)/\n  but you dont know who');
 		var length:Float = CodenameStage.num(config.timeLength, -1);
 		if (length > 0) hud.timeLengthOverride = length;
-		lyrics = new DustinLyrics(overlayCam);
-
-		setupShaders();
-		setupExtraLines();
-		preloadVideos();
 		play.pauseMenuFactory = function() return new DustinPauseSubState();
-		GameOverSubstate.characterName = boyfriend.curCharacter; // sin personaje muerto: reusa a BF (no se ve)
-
-		// stage_cammovement postCreate: la camara empieza 100 px por encima de la strumline 0
-		var start:FlxPoint = targetPoint(cameraTarget);
-		if (start != null)
-		{
-			camFollow.setPosition(start.x, start.y - 100);
-			start.put();
-		}
-		camGame.snapToTarget();
-		for (key in ['bf', 'dad', 'gf']) prevChars.set(key, charOf(key));
-		codenameEventOrder();
-		FlxG.signals.preDraw.add(applyTilt);
 	}
 
 	/**
@@ -1476,11 +1481,11 @@ class DustinStage extends CodenameStage
 	{
 		var key:String = 'dustin/notes/' + skin;
 		for (group in [play.playerStrums, play.opponentStrums])
-			for (strum in group.members)
+			for (lane => strum in group.members)
 			{
 				if (pixel)
 				{
-					pixelStrum(strum, key);
+					pixelStrum(strum, key, lane % 4);
 					continue;
 				}
 				var cx:Float = strum.x + strum.width / 2;
@@ -1538,13 +1543,12 @@ class DustinStage extends CodenameStage
 	static function isHoldPiece(note:Note):Bool
 		return note.isSustainNote && note.animation.curAnim != null && !note.animation.curAnim.name.endsWith('end');
 
-	/** Flecha a pixel art: 17x17 a x6 (estatica, pulsada y confirmada como las de Psych y Codename), con su centro. */
-	function pixelStrum(strum:StrumNote, key:String)
+	/** Flecha a pixel art (`d`, su carril: `strum.ID` no vale, lo pisa FlxBasic): 17x17 a x6 (estatica, pulsada y confirmada como las de Psych y Codename), con su centro. */
+	function pixelStrum(strum:StrumNote, key:String, d:Int)
 	{
 		var cx:Float = strum.x + strum.width / 2;
 		var cy:Float = strum.y + strum.height / 2;
 		var anim:String = strum.animation.curAnim != null ? strum.animation.curAnim.name : 'static';
-		var d:Int = strum.ID % 4; // ID = noteData (StrumNote.noteData es privado)
 		strum.loadGraphic(Paths.image(key), true, 17, 17);
 		strum.animation.add('static', [d]);
 		strum.animation.add('pressed', [4 + d, 8 + d], 12, false);
@@ -1752,6 +1756,8 @@ class DustinStage extends CodenameStage
 class DustinZoomSprite extends FlxSprite
 {
 	public var zoomFactor:Float = 1;
+	/** Inclinacion horizontal en grados (skew.x de Codename): la mesa del bar de Swing's Hell Tequilla. */
+	public var skewX:Float = 0;
 
 	override function drawComplex(camera:FlxCamera):Void
 	{
@@ -1762,6 +1768,13 @@ class DustinZoomSprite extends FlxSprite
 		{
 			updateTrig();
 			if (angle != 0) _matrix.rotateWithTrig(_cosAngle, _sinAngle);
+		}
+		if (skewX != 0)
+		{
+			var slant:Float = Math.tan(skewX * flixel.math.FlxAngle.TO_RAD);
+			_matrix.a += _matrix.b * slant;
+			_matrix.c += _matrix.d * slant;
+			_matrix.tx += _matrix.ty * slant;
 		}
 		getScreenPosition(_point, camera).subtractPoint(offset);
 		_point.add(origin.x, origin.y);

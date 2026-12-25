@@ -40,7 +40,7 @@ class HitoManiaExtra extends SongExtra
 		dark.cameras = [camOther];
 		dark.alpha = 0;
 		add(dark);
-		battery = new SongMeter(play, 'w10/battery', false, false, 0xFF5BE36A, 0xFFFF4A3C);
+		battery = new SongMeter(play, 'green', 'battery', false, false);
 		battery.onFull = function() FlxG.sound.play(Paths.sound('w10/shutdown'), 0.8);
 	}
 

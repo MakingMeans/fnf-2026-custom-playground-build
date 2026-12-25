@@ -11,7 +11,8 @@ typedef CardInfo =
 
 /**
  * Las cartas de los interruptores (14/12/2026, peticion del usuario): pulsar el de cada color da su carta para siempre. En el
- * mapa se equipa una, siempre una (el segundo hueco que vendia Gaster se quito el 24/12/2026, decision del usuario), y su efecto
+ * mapa se equipa una, siempre una (el segundo hueco que vendia Gaster se quito el 24/12/2026, decision del usuario), en un hueco que hay que
+ * comprar en cualquiera de sus tiendas (POCKET, tambien del 24/12), y su efecto
  * vale en las canciones que se juegan desde el mapa; a media cancion no se puede cambiar. Lo que hace cada una esta repartido por donde actua: buscar `Cards.on(`.
  * Desde el 20/12/2026 (diseno del usuario) cada una anula un tipo de mecanica y cobra algo a cambio. Ver docs/specs/cards.md.
  */
@@ -31,6 +32,9 @@ class Cards
 	/** Lo que vendia Gaster para llevar dos cartas, y lo que costaba: solo para devolverlo (`refundSlot`). */
 	static inline final OLD_SLOT:String = 'card_slot';
 	static inline final OLD_SLOT_PRICE:Int = 3000;
+
+	/** El hueco para llevar una carta: empieza cerrado y se compra una vez. Otro id que OLD_SLOT, que se devuelve al abrir el juego. */
+	public static inline final POCKET:String = 'card_pocket';
 
 	/** Verde: lo que cura cada nota. Amarilla: en las vidas que se cuentan, cada golpe no cuesta nada o cuesta el doble. */
 	public static inline final GREEN_HEAL:Float = 0.5;
@@ -60,13 +64,25 @@ class Cards
 		return true;
 	}
 
-	/** La que se lleva puesta: una como mucho (lista, para quien la recorre). */
-	public static function equipped():Array<String>
-		return [for (id in list('cardsEquipped')) if (has(id)) id].slice(0, 1);
+	/** Si ya se ha comprado el hueco. */
+	public static inline function slotOpen():Bool
+		return hasItem(POCKET);
 
-	/** Al abrir el juego: a quien compro el segundo hueco se le devuelve lo que costo y se queda con la primera carta que llevaba. */
+	/** La que se lleva puesta: una como mucho (lista, para quien la recorre). Sin el hueco, o si Raymond la tiene bajo llave (Curses), ninguna. */
+	public static function equipped():Array<String>
+	{
+		if (!slotOpen()) return [];
+		var locked:String = Curses.lockedCard;
+		return [for (id in list('cardsEquipped')) if (has(id) && id != locked) id].slice(0, 1);
+	}
+
+	/**
+	 * Al abrir el juego: a quien compro el segundo hueco se le devuelve lo que costo y se queda con la primera carta que llevaba. Quien ya llevaba
+	 * una carta de antes de que el hueco se comprara (24/12/2026) lo tiene abierto.
+	 */
 	public static function refundSlot()
 	{
+		if (!slotOpen() && list('cardsEquipped').length > 0) giveItem(POCKET);
 		if (!hasItem(OLD_SLOT)) return;
 		Reflect.deleteField(Reflect.field(FlxG.save.data, 'gasterItems'), OLD_SLOT);
 		Reflect.setField(FlxG.save.data, 'cardsEquipped', equipped());
@@ -78,7 +94,7 @@ class Cards
 	 */
 	public static function toggle(id:String):String
 	{
-		if (!has(id)) return null;
+		if (!has(id) || !slotOpen() || id == Curses.lockedCard) return null;
 		var now:Array<String> = equipped();
 		var out:String = null;
 		if (!now.remove(id))

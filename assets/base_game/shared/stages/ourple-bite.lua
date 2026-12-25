@@ -29,6 +29,7 @@ local doorclick = true
 --stage coded by jackie 
 --ui mouse controls and extras by data
 function onCreate()
+	addCharacterToList('ourple-mark', 'boyfriend')
 	setProperty('songCard', false)
 	--stage stuff
 	setPropertyFromClass('substates.GameOverSubstate', 'deathSoundName', '')

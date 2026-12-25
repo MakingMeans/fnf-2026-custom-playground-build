@@ -187,7 +187,7 @@ class CopyPasteStage extends BaseStage
 		comboTxt.scrollFactor.set();
 		comboTxt.screenCenter(X);
 		comboTxt.cameras = [camHUD];
-		comboTxt.visible = !ClientPrefs.data.hideHud;
+		comboTxt.visible = !Curses.hudHidden();
 		add(comboTxt);
 	}
 

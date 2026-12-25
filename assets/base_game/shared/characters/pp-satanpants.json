@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-189.86,
+				-112.07
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-194.86,
+				-113.07
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-203.86,
+				-111.07
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-201.86,
+				-106.07
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-184.86,
+				-109.07
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/satanpants",
+	"position": [
+		500.0,
+		150.0
+	],
+	"healthicon": "bikini-pp-satanpants",
+	"flip_x": false,
+	"healthbar_colors": [
+		235,
+		147,
+		51
+	],
+	"camera_position": [
+		762.5,
+		283.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.428571,
+	"vocals_file": ""
+}

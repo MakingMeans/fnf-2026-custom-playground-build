@@ -41,7 +41,7 @@ class RotForCloutStage extends VocaloidVideoStage
 		count.borderSize = 2;
 		count.cameras = [camHUD];
 		add(count);
-		panel.visible = count.visible = !ClientPrefs.data.hideHud;
+		panel.visible = count.visible = !Curses.hudHidden();
 		notices = new PhoneNotices(play);
 	}
 

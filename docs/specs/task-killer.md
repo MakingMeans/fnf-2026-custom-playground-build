@@ -3,7 +3,7 @@
 > Estado: hecho, pendiente de la prueba del usuario · Última revisión: 24/12/2026
 > Qué pidió: `docs/PLAN_RAYMOND.md`, sección 5.
 
-El key item que decide el final bueno. Gaster vende en W5 un objeto glitcheado; su descripción manda escribir un código, que deja en `VERY_IMPORTANT_STUFF` una página con ocho
+El key item que decide el final bueno. **Borra a las cinco IAs, no solo a Raymond** (decisión del usuario, 25/12/2026): lo dicen Gaster al venderlo, su descripción y ella. Gaster vende en W3 un objeto glitcheado; su descripción manda escribir un código, que deja en `VERY_IMPORTANT_STUFF` una página con ocho
 candados de criptografía y un `.env` que rellenar. Un segundo código comprueba las ocho palabras y da el **TASK KILLER**. No confundirlo con el objeto Task Manager.
 Quien deja los archivos no es Raymond ni ella sabe que existen (se intuye que es Gaster, sin decirlo).
 
@@ -15,7 +15,7 @@ Quien deja los archivos no es Raymond ni ella sabe que existen (se intuye que es
 | `art/raymond/arg.html` | La página de los candados (se edita aquí): web de 2003, imágenes y audio hechos en la propia página |
 | `assets/shared/data/raymond/arg.html` | La copia que lee el juego (`python -B tools/build_task_killer.py`, que además comprueba las reglas de seguridad). Huecos: `{{SEED}}`, `{{WORDS}}`, `{{WARDEN}}` |
 | `source/states/CodesState.hx` | Manda lo escrito a `TaskKiller.submit` antes que a `codes.json`; la palabra de la tele apagada |
-| `source/states/GasterShopState.hx`, `data/gaster_shop/items.json` | El objeto (`glitched_item`, 6767 EXP, `gaster_w5`), su nombre que parpadea y lo que dice Gaster (`bought_glitched`) |
+| `source/states/ShopState.hx`, `source/objects/shops/GasterSkin.hx`, `data/gaster_shop/items.json` | El objeto (`glitched_item`, 6767 EXP, `gaster_w3` desde que W5 es de Infemme), su nombre que parpadea y lo que dice Gaster (`bought_glitched`, seis cuadros seguidos desde el 25/12/2026: no lo ha vendido, acaba con los cinco, no entiende por qué ayuda en un plan suicida, ninguno tiene ya propósito y hay que pararla antes de que aprenda a hacer daño a ordenadores de verdad) |
 
 Partida: `taskKillerNumber` (los cuatro dígitos, fijos) y `taskKillerSeed` (ocho cifras hexadecimales, cambia al regenerar). Las dos en `ProgressSetter.STORY_FIELDS`. Los key items,
 `glitched_item` y `task_killer` (`keyItems`).
@@ -24,12 +24,23 @@ Partida: `taskKillerNumber` (los cuatro dígitos, fijos) y `taskKillerSeed` (och
 
 - El objeto solo sale en la tienda con la nota de Hellbent (`Items.NOTE_OF_CODE`) y sin el TASK KILLER. Se compra una vez.
 - Su descripción en el inventario: `ARG_SYBER_` y el número de la partida (`TaskKiller.describe`).
-- **`ARG_SYBER_XXXX`** (con el objeto): semilla nueva y se (re)escriben `eight_locks.html`, `build_ritual.txt`, `.env` (vacío) y `torn_page_1.txt` a `4`. Se puede repetir las veces que haga falta.
+- **`ARG_SYBER_XXXX`** (con el objeto): semilla nueva y se (re)escriben `offering_box/locks.html` (los candados, en el programa de Raymond), `build_ritual.txt`, `.env` (vacío) y `torn_page_1.txt` a `4`. Se puede repetir las veces que haga falta.
 - **`VERIFY_BUILD_XXXX`** (después del primero): el número es el de ARG leído al revés y, cada cifra, 9 menos ella. La pista, en `build_ritual.txt`.
 - Lee `.env`, `.env.txt`, `env`, `env.txt` y `.env.env`, y se queda con el que menos fallos tenga. Da igual BOM, UTF-16, CRLF, comillas, espacios, mayúsculas, `export` y comentarios.
 - Mal: «N of 8 values are wrong.» (no dice cuáles). Bien: «TASK KILLER added to key items»; el glitcheado desaparece de los key items.
 - Con el TASK KILLER, los dos códigos se comportan como códigos que no existen.
-- La pantalla no abre la página sola: la abre el jugador desde la carpeta.
+- Los candados se abren desde el programa: `OfferingBox.exe` en la carpeta, o el botón raro del pie de la web de Raymond.
+
+### Hace falta Gaster (decisión del usuario, 25/12/2026)
+
+`TaskKiller.step` (partida: `taskKillerStep`): 0 los candados, 1 Raymond lo ha echado, 2 ha dicho la otra mitad.
+
+1. El octavo candado trae media tabla: las filas V, VI y VII están rotas («READ BOTH HALVES»). Con las siete bien, el código dice que la octava viene en dos mitades y que se le pregunte a quien lo vendió.
+2. En su tienda de W3, con siete bien (`TaskKiller.ready`), en vez de vender ayuda: gira los anillos desde su lado mientras el jugador aguanta el suyo en el programa.
+3. A mitad suena un tajo y no está. Está Raymond (escena `iron_blue`): Iron Blue ya es suyo, no sabe qué hacían y echa al jugador a W0. La tienda de W3 queda desierta.
+4. En W0 se abre un agujero (nodo `tienda`, `needs: gaster_moved`) con la tienda provisional `gaster_w0`: dice las tres filas que faltan. La página se arregla sola.
+
+Sin el programa (o si un antivirus lo aparta), la escena de la tienda sigue sola a los pocos segundos.
 
 ## Los ocho candados
 
@@ -64,4 +75,6 @@ Siempre con `-mute` (partida en memoria, archivos en `raymond_test/Documents/` j
 
 | Fecha | Cambio |
 |---|---|
+| 25/12/2026 | Los candados, en el programa de Raymond; el octavo no se puede acabar sin Gaster, y Raymond le quita la tienda de W3 |
+| 25/12/2026 | Borra a las cinco IAs, y Gaster lo cuenta al venderlo |
 | 24/12/2026 | Programado entero |

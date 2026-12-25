@@ -1,0 +1,133 @@
+"""Copia al juego la musica de la historia: los momentos de Raymond, sus dos batallas, las tiendas y el quiz (24/12/2026).
+
+Uso:  python tools/story_music.py [clave ...]
+
+La eligio el usuario escena a escena (`docs/PLAN_SUPER.md`, seccion 5). Sale de carpetas suyas, de **solo lectura**: los sonidos de sus Touhou 6 a 11, la musica
+de Hero of Ice Fairy, la de Drunken Goddess Reflux y los mods de D:/fnf-mods. La pasa a OGG con el ffmpeg de Krita a un volumen medio parecido al de lo que ya
+sonaba en cada sitio, apunta su bucle en `music/loops.json` y la copia a las builds que existan. La velocidad de las lentas la pone el juego (`RaymondState.MUSIC`).
+"""
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mods_root import mod_dir  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MUSIC = os.path.join(ROOT, 'assets', 'shared', 'music')
+LOOPS = os.path.join(MUSIC, 'loops.json')
+DOWNLOADS = os.path.expanduser('~/Downloads')
+TOUHOU = os.path.join(DOWNLOADS, 'sonidos-touhou-06-a-11')
+ICE = os.path.join(DOWNLOADS, 'musica-hero-of-ice-fairy')
+FFMPEG = 'C:/Program Files/Krita (x64)/bin/ffmpeg.exe'
+TALK = -18.0  # como el tema de la tienda de Gaster
+FIGHT = -16.0  # como los demas danmakus
+MAX_PEAK = -0.5
+
+
+def th(game, track):
+    path = glob.glob(os.path.join(TOUHOU, 'TH%s-*' % game, 'musica', track + '-*.ogg'))[0]
+    folder = os.path.basename(os.path.dirname(os.path.dirname(path)))
+    with open(os.path.join(TOUHOU, 'bucles.json'), encoding='utf-8') as f:
+        return path, json.load(f)[folder][os.path.splitext(os.path.basename(path))[0]]['bucle_ms']
+
+
+def ice(name, loop=0):
+    return os.path.join(ICE, name + '.ogg'), loop
+
+
+def mod(name):
+    folder, rest = name.split('/', 1)
+    return os.path.join(mod_dir(folder), rest + '.ogg'), 0
+
+
+def tracks():
+    """clave -> (archivo o archivos seguidos, bucle en ms, volumen medio)"""
+    return {
+        'raymond/keycard': (*th('11', '08'), TALK),  # Heartfelt Fancy
+        'raymond/bet': (*mod('whitty-x-pansion/shared/music/whitty/talkingSmackTension'), TALK),
+        'raymond/curse': (*mod('doki-doki-takeover-plus/assets/shared/music/ghost'), TALK),
+        'raymond/castle_mid': (*th('09', '17'), TALK),  # Mound where the Flowers Reflect ~ Mound of Shigan
+        'raymond/castle_late': (*th('11', '14'), TALK),  # Last Remote
+        'raymond/after': (*ice('persecucion/persecucion-viento'), TALK - 4),
+        'raymond/seventh': (*mod('hex-v3/hex/gameplay/hex/story/music/glitcherSuspense'), TALK),
+        'raymond/code': (*th('06', '09'), TALK),  # Locked Girl
+        'raymond/before_song': (*ice('persecucion/persecucion-de-p1-a-p2-a'), TALK),
+        'raymond/good_end': (*ice('finales/finales-siesta-de-primavera'), TALK),
+        'raymond/fall': (*mod('vs-sonic-exe/assets/shared/music/minigame/thevalley/thevalley'), TALK),
+        'danmaku/raymond1_boss': (*th('07', '18'), FIGHT),  # Necrofantasia
+        'danmaku/raymond2_boss': (*ice('reimu/reimu-preludio', 80300), FIGHT),
+        'shops/femme': (os.path.join(DOWNLOADS, FEMME), 0, TALK),
+        'shops/tetoling': (*ice('rabbit-time/rabbit-time-bucle-a', 1230), TALK),
+        'shops/spongephanes': (*mod(PHANES), TALK),
+        'shops/quiz': ([ice('gran-altar-hakurei/gran-altar-hakurei-nuevo-juego-recreativo-bucle-' + p)[0] for p in 'ab'], None, TALK),
+    }
+
+
+FEMME = 'sonidos-drunken-goddess-reflux/musica/flac/bgm120.flac'
+PHANES = 'bikini-horrors/mods/bikini-horrors/music/gnomes_garden'
+
+
+def run(args):
+    return subprocess.run([FFMPEG, '-hide_banner'] + args, capture_output=True, text=True, encoding='utf-8', errors='replace').stderr
+
+
+def length(path):
+    h, m, s = re.search(r'Duration: (\d+):(\d+):([\d.]+)', run(['-i', path])).groups()
+    return int(h) * 3600 + int(m) * 60 + float(s)
+
+
+def make(item):
+    key, (src, loop, target) = item
+    files = src if isinstance(src, list) else [src]
+    if loop is None:  # la segunda parte es lo que se repite
+        loop = length(files[0]) * 1000
+    inputs = [a for f in files for a in ('-i', f)]
+    joined = '%sconcat=n=%d:v=0:a=1,' % (''.join('[%d:a]' % i for i in range(len(files))), len(files)) if len(files) > 1 else '[0:a]'
+    text = run(inputs + ['-filter_complex', joined + 'volumedetect', '-f', 'null', '-'])
+    mean = float(text.split('mean_volume:')[1].split('dB')[0])
+    peak = float(text.split('max_volume:')[1].split('dB')[0])
+    gain = min(target - mean, MAX_PEAK - peak)
+    out = os.path.join(MUSIC, *key.split('/')) + '.ogg'
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    err = run(['-loglevel', 'error', '-y'] + inputs + ['-filter_complex', joined + 'volume=%.2fdB,aresample=44100' % gain, '-ac', '2', '-c:a', 'vorbis', '-strict', '-2',
+               '-b:a', '160k', out])
+    if err.strip():
+        sys.exit(key + ': ' + err)
+    return key, round(loop, 1), out, '%-24s %6.1f s, bucle desde %6.2f s, %+.1f dB, %d KB' % (key, length(out), loop / 1000, gain, os.path.getsize(out) // 1024)
+
+
+def main(wanted):
+    todo = tracks()
+    if wanted:
+        todo = {k: v for k, v in todo.items() if k in wanted}
+    with ThreadPoolExecutor(6) as pool:
+        made = list(pool.map(make, todo.items()))
+    with open(LOOPS, encoding='utf-8') as f:
+        loops = json.load(f)
+    for key, loop, _out, line in made:
+        print(line)
+        loops.pop(key, None)
+        if loop > 0:
+            loops[key] = loop
+    with open(LOOPS, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(dict(sorted(loops.items())), f, indent='\t')
+        f.write('\n')
+    for build in ('debug', 'release'):
+        music = os.path.join(ROOT, 'export', build, 'windows', 'bin', 'assets', 'shared', 'music')
+        if not os.path.isdir(music):
+            continue
+        for key, _loop, out, _line in made:
+            dest = os.path.join(music, *key.split('/')) + '.ogg'
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            shutil.copyfile(out, dest)
+        shutil.copyfile(LOOPS, os.path.join(music, 'loops.json'))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

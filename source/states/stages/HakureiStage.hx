@@ -202,6 +202,7 @@ class HakureiStage extends CodenameStage
 		bombTimer = 0;
 		invulnTimer = 0;
 		cardLife = new backend.CardLife();
+		play.ownLife = true;
 		Paths.sound('danmaku/death');
 		reimuHold = flandreHold = 0;
 		flandreArrived = flandreWandering = fourOfAKind = false;

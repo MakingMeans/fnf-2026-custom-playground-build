@@ -52,7 +52,7 @@ class PreyHUD
 	public function new(play:PlayState)
 	{
 		this.play = play;
-		hide = ClientPrefs.data.hideHud;
+		hide = Curses.hudHidden();
 
 		// killMainHUD
 		if (play.healthBar != null) play.healthBar.kill();

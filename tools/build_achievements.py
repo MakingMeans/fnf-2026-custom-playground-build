@@ -233,7 +233,7 @@ def logros():
         mundos['world%d_nohit' % n] = logro('danmaku', atlas('danmaku/original/sprites', 'reimu_default_'), 100, mundo=n)
         mundos['world%d_nobomb' % n] = logro('danmaku', atlas('danmaku/original/sprites', 'item_bomb'), 80, mundo=n, tachado=True)
     # star power (21/12/2026): la estrella llena del menu previo y el numero; escalones = Achievements.STAR_POWER_STEPS
-    poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120, 200, 350, 408)}
+    poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120, 200, 350, 420)}
     return {**mundos, **poder, **logros_otros(bf)}
 
 
@@ -247,6 +247,9 @@ def logros_otros(bf):
         'death_10': logro('morir', bf, 100, numero='10'),
         'death_50': logro('morir', bf, 100, numero='50'),
         'death_67': logro('morir', bf, 100, numero='67'),
+        # los videos del game over de Vocaloid (24/12/2026): el puerro de Miku y el pan de Teto
+        'vocaloid_miku': logro('morir', atlas('items/items', 'leek'), 100, dy=-2),
+        'vocaloid_teto': logro('morir', smw('baguette'), 100, dy=-2),
         # los de Psych, a nuestro estilo (21/12/2026, el usuario: «que los logros con diseño vanilla se adapten a nuestro estilo»)
         'friday_night_play': logro('canciones', smw('disco_light_inactive'), 90),
         'ur_bad': logro('canciones', flecha(0, 0), 80, -10, abajo='30%'),

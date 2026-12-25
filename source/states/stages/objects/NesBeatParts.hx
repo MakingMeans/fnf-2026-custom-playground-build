@@ -144,7 +144,7 @@ class NesBeatSides
 
 	function head(cam:FlxCamera, flip:Bool):FlxBackdrop
 	{
-		var spr:FlxBackdrop = new FlxBackdrop(null, FlxAxes.Y);
+		var spr:FlxBackdrop = new objects.EvenBackdrop(null, FlxAxes.Y);
 		spr.frames = Paths.getSparrowAtlas('unbeatable/YouCannotBeatUS_Fellas_Assets');
 		spr.animation.addByPrefix('LOL', 'Rotat e', 24, true);
 		spr.animation.addByPrefix('gyromite', 'Bird Up', 24, false);

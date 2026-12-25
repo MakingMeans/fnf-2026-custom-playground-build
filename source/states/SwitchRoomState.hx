@@ -1,7 +1,6 @@
 package states;
 
 import backend.Cards;
-import backend.InputFormatter;
 import backend.OverworldData;
 import backend.OverworldMusic;
 import objects.UndertaleUI;
@@ -44,6 +43,7 @@ class SwitchRoomState extends MusicBeatState
 	var title:FlxText;
 	var body:FlxText;
 	var hint:FlxText;
+	var arrow:FlxSprite;
 	var fullBody:String = '';
 	var shown:Float = 0;
 
@@ -105,7 +105,8 @@ class SwitchRoomState extends MusicBeatState
 		title = UndertaleUI.text(232, BOX_Y + 20, 820);
 		body = UndertaleUI.text(232, BOX_Y + 54, 820);
 		hint = UndertaleUI.text(232, BOX_Y + 126, 820, '', UndertaleUI.GRAY);
-		for (txt in [title, body, hint]) box.push(txt);
+		arrow = UndertaleUI.arrow(1080 - 46, BOX_Y + 172 - 36);
+		for (spr in ([title, body, hint, arrow] : Array<FlxSprite>)) box.push(spr);
 		for (spr in box)
 		{
 			spr.visible = false;
@@ -117,7 +118,7 @@ class SwitchRoomState extends MusicBeatState
 		FlxG.camera.fade(FlxColor.BLACK, 0.5, true);
 
 		if (pressed)
-			say('* This switch is already pressed.', FlxColor.WHITE, 'It gave you the ${info.name}.', '  [${keyName('ow_back')}] Back to the map');
+			say('* This switch is already pressed.', FlxColor.WHITE, 'It gave you the ${info.name}.');
 	}
 
 	static function pixelScale(spr:FlxSprite)
@@ -127,11 +128,8 @@ class SwitchRoomState extends MusicBeatState
 		spr.updateHitbox();
 	}
 
-	static inline function keyName(action:String):String
-		return InputFormatter.actionName(action);
-
 	/** El cuadro de abajo; el texto (no el titulo) sale letra a letra. */
-	function say(head:String, color:FlxColor, text:String, keys:String)
+	function say(head:String, color:FlxColor, text:String, note:String = '')
 	{
 		for (spr in box) spr.visible = true;
 		title.text = head;
@@ -139,8 +137,21 @@ class SwitchRoomState extends MusicBeatState
 		fullBody = '  ' + text.split('\n').join('\n  ');
 		body.text = '';
 		shown = 0;
-		hint.text = keys;
+		hint.text = note;
 		hint.visible = false;
+	}
+
+	/** La descripcion viene partida para el cuadro del inventario; aqui caben 56 letras por linea, y con tres lineas pisaria la nota de abajo. */
+	static function wide(text:String):String
+	{
+		var lines:Array<String> = [''];
+		for (word in text.split('\n').join(' ').split(' '))
+		{
+			var last:String = lines[lines.length - 1];
+			if (last.length + word.length + 1 > 56) lines.push(word);
+			else lines[lines.length - 1] = last.length < 1 ? word : '$last $word';
+		}
+		return lines.join('\n');
 	}
 
 	inline function typing():Bool
@@ -156,6 +167,7 @@ class SwitchRoomState extends MusicBeatState
 			body.text = fullBody.substr(0, Std.int(Math.min(shown, fullBody.length)));
 		}
 		else if (fullBody.length > 0) hint.visible = true;
+		arrow.visible = fullBody.length > 0 && !typing() && UndertaleUI.blink(time);
 
 		// la carta flota mientras se lee
 		if (done && card.visible) card.y = CARD_Y + Math.round(Math.sin(time * 2.4) * 2) * CARD_SCALE / 2;
@@ -244,8 +256,8 @@ class SwitchRoomState extends MusicBeatState
 		time = 0;
 		done = true;
 		FlxG.sound.play(Paths.sound('cards/message'));
-		say(isNew ? '* You got the ${info.name}!' : '* You already had the ${info.name}.', info.color, info.text,
-			'  Equip it in the inventory: [${keyName('ow_inventory')}] on the map.');
+		say(isNew ? '* You got the ${info.name}!' : '* You already had the ${info.name}.', info.color, wide(info.text),
+			'  Equip it in the inventory.');
 	}
 
 	function leave()

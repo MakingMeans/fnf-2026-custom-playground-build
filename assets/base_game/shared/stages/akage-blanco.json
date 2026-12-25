@@ -5,12 +5,12 @@
 	"stageUI": "normal",
 	"hide_girlfriend": false,
 	"boyfriend": [
-		0,
+		260,
 		150
 	],
 	"opponent": [
-		0,
-		150
+		-205,
+		85
 	],
 	"girlfriend": [
 		0,

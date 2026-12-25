@@ -70,6 +70,8 @@ clases Haxe de escenario y se compila todo. Cada una tiene su script de importac
 | Pop-a-Corn | `fp_bikini_horrors` | `sponge` | `PopACornStage` (`bikini-circus`, base `BikiniStage`) | `bikini_horrors.py` |
 | Sorry Missclick | `fp_bikini_horrors` | `sponge` | `SorryMissclickStage` (`bikini-missclick`, base `BikiniStage`) | `bikini_horrors.py` |
 | Flintstone | `fp_bikini_horrors` | `sponge` | `FlintstoneStage` (`bikini-flintstone`, base `BikiniStage`) | `bikini_horrors.py` |
+| Pool-Parti | `fp_bikini_horrors` (cerrada hasta ganar a Spongephanes) | `sponge` | `PoolPartiStage` (`bikini-pool-parti`, base `BikiniStage`) | `bikini_horrors.py` (`--only=pool-parti --no-common`) |
+| Swing's Hell Tequilla | `fp_goddess_femme` (cerrada hasta ganar a Femme) | `goddess-femme` (Codename Engine) | `TequillaStage` (`pandemonium`, base `DustinStage`) | `goddess_femme.py` |
 | Vocaloid Pack (43 canciones de vídeo: Bad Apple, Mesmerizer, Rabbit Hole Metal, las Sekai...) | `fp_vocaloid` | `vocaloid-pack` (Psych 1.0.4) | `VocaloidVideoStage` (`vocaloid-video`; Butcher Vanity con `ButcherVanityStage` y Bird Brain con `BirdBrainStage`, elegidas por nombre en `PlayState`) | `vocaloid.py` |
 | OEEA | `fp_oeea` | `vs-oeea-cat` (Psych, `mods/My-Mod`) | `OeeaStage` | `oeea.py` |
 | Ghost Train | `fp_ghost_train` | `ghost-train` (V-Slice 0.8.6) | `GhostTrainStage` | `ghost_train.py` |
@@ -105,17 +107,19 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Esquivar con ESPACIO (acción `dodge`): lenguas de Last Course, láser de Chaos, bomba de Hakurei, Blaster de
   Perseverance, salto de Prey (con la carta azul un golpe quita la mitad de los anillos: `cards.md`); en Avulsion (191,7-202,4 s) cada pulsación sube la vida mientras baja sola.
 - **W4 y W5** (23/12/2026, elegidas con el usuario; `docs/PLAN_W4_EN_ADELANTE.md`). Las piezas, en `source/states/stages/objects/`:
-  - `SpaceAttacks`: algo que vuela hacia BF y se esquiva con ESPACIO, con aviso dos pulsos antes. **Atrocity**: 15 huesos, en los turnos del rival (`AtrocityStage.BONES`, en pulsos).
+  - `SpaceAttacks`: algo que vuela hacia BF y se esquiva con ESPACIO, con aviso dos pulsos antes. **Atrocity**: 15 huesos, en los turnos del rival (`AtrocityStage.BONES`, en pulsos). Desde el 24/12: `flight` (vuela más rápido sin mover el aviso ni el golpe), `lean`
+    (se esquiva echándose atrás, más pequeño, en vez de saltar) y avisos propios de cada canción si están en su carpeta: `images/<carpeta>/alert.png` y `sounds/<carpeta>/warn|dodge|hit.ogg`
+    (Atrocity en `atrocity`, Powerscaling en `powerscaling`). El hueso de Atrocity es el de sus esqueletos y cambia con ellos en el paso 1529.
     **Paranoia**: 7 caparazones entre 1:12 y 1:33 (`ParanoiaStage.SHELLS`). Cuentan en `attackHits`; prueba, `-nododge`.
-  - `SpaceNotes`: notas de ESPACIO sueltas. **Execution Clap** (`ExecutionClapStage`): palmadas en los cuatro estribillos, en el pulso 4 de cada compás y una más cada cuatro.
+  - `SpaceNotes`: notas de ESPACIO sueltas. **Execution Clap** (`ExecutionClapStage.CLAPS`): solo donde la canción da palmas (medidas en el audio) y nunca pegadas a una nota del jugador: entrada, antes de cada estribillo, segunda estrofa y final.
     Fallarla cuenta también como fallo y en `spaceMisses`; prueba, `-spacemiss <n>`.
   - `ArrowEraser`: **Your Demise**, Monika borra una flecha 8 s al empezar cada turno tuyo (`DDTOStage.ERASED`); las notas siguen llegando y se pueden tocar.
-  - `GhostNotes`: **Crucify**, una de cada tres notas (nunca las largas) se hace transparente a mitad de camino. Además, pulsar sin nota quita un 2,5 % de la barra (`DDTOStage.ghostTap`).
+  - `GhostNotes`: **Crucify**, una de cada tres notas (nunca las largas) se hace transparente a mitad de camino. Además, pulsar sin nota quita un 2,5 % de la barra (`DDTOStage.ghostTap`). Cuatro tramos en penumbra (`objects/Gloom`, `DDTOStage.GLOOM`), sin tapar las flechas.
   - `ClosingDark`: **Paranoia**, cada fallo cierra la oscuridad y el combo la abre. `PhoneNotices`: **Rot for Clout**, notificaciones que nunca tapan las flechas. `BorderFlames`:
     **Gospel**, llamas en los bordes, más altas con menos vida; por detrás de las notas y sin quitar nada.
-  - **Teto the 31st** (`Teto31Stage`): solo curan las largas (la cabeza, un 1 %; cada trozo, un 0,55 %), y no tocar una larga entera cuenta como fallo (`PlayState.longMissCounts`; Psych no lo cuenta). También en Killbind, Split Dance, Found You y las que llevan `SongCounter` (So Sorry, Shotgun Shell).
+  - **Teto the 31st** (`Teto31Stage`): solo curan las largas (la cabeza, un 1 %; cada trozo, un 0,55 %). Dejar pasar una larga entera **no es un fallo en ninguna canción**, como en el engine (decisión del usuario, 24/12/2026): `PlayState.ignoredLong(note)` lo dice a los escenarios que cobran algo propio.
   - **Rot for Clout** (`RotForCloutStage`): seguidores, de 10 a más por acierto según el combo, −250 por fallo. Con 10.000 al final hay estrella (salen con unos 7 fallos o menos).
-  - **Bite**: la energía (la vida) baja un 1,5 % de la barra por segundo (`OurpleStage.BITE_POWER`), y los toques a la nariz de Freddy cuentan en `ownScore`. Ninguna carta la para.
+  - **Bite**: se empieza con la vida llena, nada cura y baja un 0,21 % de la barra por segundo (`OurpleStage.BITE_POWER`): sin fallar se acaba cerca del 50 %. Los toques a la nariz de Freddy cuentan en `ownScore`.
   - **Kyu-kurarin** y su Sekai (`KyuKurarinStage`): en los estribillos las flechas se juntan y se separan con el pulso (`ArrowMods` `spread`).
   - **Launch Sequence**: calor de 0 a 100 (fallo +12, shit +8, bad +4, SICK −1); a 100 se pierde. Pita desde 70. El 1-Up lo deja en 50.
   - **TR-BK**: las notas del robot quitan vida sin matar; entrada saltable la primera vez.
@@ -131,7 +135,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   - **Beathoven** (`DDTOStage.CUPCAKES`): 24 cupcakes quemados (tipo `Cupcake`), notas malas en un carril libre a más de 230 ms de las tuyas y nunca en una ráfaga. Tocar uno es un fallo que
     quita un 15 %. Prueba, `-hit Cupcake`.
   - **Worship** (`MFMStage`): cada nota de Sarvente quita un 0,45 % de la barra y, desde los 20,5 s, un 0,75 %, sin bajar del 10 %. **Endless US** (`MajinStage`): 0,35 % y, desde los 13,3 s,
-    0,6 %, con el mismo suelo; Endless JP sigue como en su mod.
+    0,6 %, sin bajar del 25 % (él, 25/12/2026; antes, del 10 %); Endless JP sigue como en su mod.
   - **I'm Talking to You** (`TalkingStage`): a los 0,45 s sin acertar, la vida baja un 8 % por segundo hasta la siguiente. Se para en el 5 % y, en los dos descansos largos, en el 45 %.
   - **Rolling Girl** (`RollingGirlStage`): en los tres estribillos no se cura (`objects/NoHealZones`: aviso al empezar y al acabar, y un corazón tachado junto a la barra) y las flechas
     ruedan (`ArrowMods` `circle`, `circleTurn` y `spin`).
@@ -161,7 +165,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
     Prueba, `-spacemiss`.
 - **W10 a W3X, y W1X** (24/12/2026, elegidas con el usuario; mismas tablas del plan). Cada canción lleva su mecánica en un **`SongExtra`** (`source/states/stages/extras/`, una clase por canción en `W10Extras` a `WXExtras`), que convive con
   el escenario portado sin tocarlo: lo crea `SongExtras.make` justo después. Los momentos (notas malas, avisos, tramos) están medidos en el chart y en la música y viven en `data/song_extras.json`, que escribe `tools/song_extras.py`; el arte y
-  los sonidos, propios (`tools/build_w10_w3x_art.py`). Piezas nuevas en `objects/`: `SongMeter` (medidor vertical), `SongCounter` (vidas sueltas), `Covers` (cosas que tapan notas y nunca las flechas), `SpaceCues` (ESPACIO a tiempo) y
+  los sonidos, propios (`tools/build_w10_w3x_art.py`). Piezas nuevas en `objects/`: `SongMeter` (medidor vertical, **con la barra de rabia de Whitty** desde el 24/12: `RageBar`), `SongCounter` (vidas sueltas), `Covers` (cosas que tapan notas y nunca las flechas), `SpaceCues` (ESPACIO a tiempo) y
   `MashPhase` (ESPACIO varias veces). Que el rival quite vida nunca mata: cada una tiene su suelo.
   - **No se cura a ratos** (`NoHealZones`): Golden Land (4 tramos), Baumkuchen End Credits (en las partes grises, con lluvia; en las de color, los créditos suben por encima de las notas), The Uprising (al ponerse el sol), Retry Now (las
     escenas negras; en las de la Miku mágica se cura el doble) y Hellbent (3 tramos, y Lord X quita vida siempre).
@@ -302,7 +306,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Hex V3 (Glitcher y su 2026 Ver.): Hex y BF de cable en dos tramos (fondo de cable y destello rojo), borde de luz en BF
   y GF, HUD de Hex (franjas, barra, puntuación de Kade y tiempo) y game over de pantalla azul con "Retry" y "Quit".
 - Mid-Fight Masses: lluvia, niebla y pétalos en la iglesia (Worship, Zavodila; pétalos también en Parish), borde rojo
-  y Sarvente demonio que quita vida con cada nota (Gospel), la cámara que tiembla con Ruv (Zavodila) y la estela y el
+  y Sarvente demonio que quita vida con cada nota, sin bajarla del 20 % (Gospel; él, 25/12/2026: en el mod, del 5 %), la cámara que tiembla con Ruv (Zavodila) y la estela y el
   "EYP" del principio de Selever (Casanova).
 - Entity: Parasite lleva de fondo un vídeo en bucle y una roca que flota; Godrays, a AGOTI y Aldryx bailando detrás de la
   limusina. **Cubrir** (21/12/2026, W2; `EntityStage` + `objects/StrumFog`): en **Promenade** y **Godrays** una niebla oscura
@@ -337,7 +341,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Markov (Doki Doki Takeover BAD ENDING, `BadEndingStage`): cambios de fondo (armario, sala del vacío, poema), visibilidad
   de personajes y flechas, oscuridad, pantalla negra, viñeta, zoom, ojos de Markov y la estática del mod en los glitches.
 - Suffering Siblings (Pibby: Apocalypse, `PibbyStage`): Jake canta a dúo, espadas (tres fallos matan; cinco balas perdonan una),
-  el rival quita vida, flechas del rival con glitch, barra de iconos del mod, cuenta atrás propia, cámara que se ladea y se
+  el rival quita vida sin bajarla del 20 % (él, 25/12/2026; en el mod, del 2 %; vale también para su V3 y No Hero Remix: `PibbyStage.RIVAL_FLOOR`), flechas del rival con glitch, barra de iconos del mod, cuenta atrás propia, cámara que se ladea y se
   asoma, sombreadores de cámara (solo cuando se notan) y sus eventos "Pibby Ansfoxy" y "Pibby Cinema".
 - No Hero Remix (`PibbyNoHeroStage`, subclase de `PibbyStage`): escena del principio, fondo blanco con siluetas, franjas en
   el HUD que bajan las flechas y en su propia cámara, barra de vida animada tintada con el color de BF, espadas (fallar
@@ -348,7 +352,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Crossed Out (`CrossedOutStage`): ocho actos por pasos; balas, hadoken y huesos que se esquivan con `dodge` (ESPACIO), la carta del parry dispara a Cuphead con `attack` (Mayús), notas azules y Sin (no tocarlas), naranjas, Ink (manchan: cinco seguidas matan) y recortes de Bendy; HUD del mod por acto (barra de Sans con KR). Café: esquiva sola; verde: sin manchas ni recortes en pantalla (las manchas cuentan igual).
 - Crossed Out Nightmare (`CrossedOutNightmareStage`, subclase de `CrossedOutStage`): láseres, Cuphead pesadilla con DeathBlast y bumerán, huesos azules y naranjas (`dodge`), el alma de Undertale (se mueve con las flechas; Gaster Blasters y huesos; en la guitarra las notas las toca el bot) y Bendy pesadilla, que salta (`dodge` para correr al otro lado mientras el icono RUN está encendido).
 - Choma (`ChomaStage`): las cuatro cajas en su propia cámara (`camChoma`), quién canta según el tipo de nota, BF con guitarra y los cambios a pesadilla; sin barra de vida, como el mod.
-- Mario Sing and Game Rythm 9 (`SomariStage`): la vida son los anillos (notas Ring Note); un fallo quita la mitad, o todos con 5
+- Mario Sing and Game Rythm 9 (`SomariStage`): la vida son los anillos (notas Ring Note); se empieza con uno (él, 25/12/2026); un fallo quita la mitad, o todos con 5
   o menos, y sin anillos mata. Pantalla 4:3 de NES, sin barra de vida.
 - Abandoned (`WetWorldStage`): el agua sube en cinco tramos y quita vida; cada Water Note la baja.
 - Unbeatable (`NesBeatStage`): de 142,7 a 173,6 s fallar mata; los golpes de cada nivel quitan vida. Con Abandoned, usa la vida por
@@ -376,10 +380,35 @@ Los de *Mario's Madness* V2 (decisión del usuario), en las canciones que llevab
 - **BF**: `bf`, `vs-bf`, `vs-bf-vamp`, `vs-bf-whitty` y `entity-bf` usan `characters/bf-mm`. No tiene «Hey!»: es su otro «arriba». Las poses COOL son las `-alt` de Overhead Erect y el gesto de Violent.
 - **Game over**: `bf-mm-dead` (la calavera del cuchillo). Lo pone `GameOverSubstate.DEFAULT_BF` si el chart no pide otro y el jugador es `bf` o `entity-bf`; las canciones con su propio BF siguen con el suyo.
   Su música es la de ese mismo dibujo en el mod (24/12/2026): `mario_madness/mario_gameovernew` y, al reintentar, `mario_retry`, sin las voces de Mario; «RETRY?» late cada 3 s, como en el mod. La pone
-  `GameOverSubstate.useMarioSounds()` solo si la canción no trae la suya (Entity y Touhou Funkin' la traen). El golpe es `fnf_loss_sfx`, el mismo archivo en el mod y en Psych.
+  `GameOverSubstate.useMarioSounds()` solo si la canción no trae la suya (Entity y Touhou Funkin' la traen). El golpe es `fnf_loss_sfx`, el mismo archivo en el mod y en Psych, que no suena a cuchillo.
+  Por eso, cuando sale la calavera, se oye además `knife_death` desde el primer fotograma (el cuchillo ya entra clavándose) y el golpe baja al 45 % (24/12/2026). Lo hace `default_skins.py --knife` con sonidos de Entity y de Vs Sonic.exe.
 - **GF**: `gf-mm` y `vs-gf`, solo donde está de fondo (Casanova, Vamp, Violent y las cuatro de Touhou). No canta, así que en los tutoriales sigue la de siempre. El BF del coche (Vivacious, Gospel,
   Worship y Zavodila) y la GF de Whitty tampoco cambian.
 - Sus hojas, en memoria: 58, 47 y 42 MB, solo con lo que se usa.
+
+## Game over de Vocaloid (24/12/2026)
+
+Las canciones de Vocaloid que llevaban el game over por defecto mueren con un vídeo meme en bucle y con su propio sonido, sin el golpe, la música ni el «retry» de siempre (pedido por el usuario). `substates/VocaloidGameOver`.
+
+- Son las 43 del escenario `vocaloid-video`, Yararara, Laughing Fit, Ievan Polkka BF Mix, Fantasy Girl 01, Future Sound y Ghost Train. Akage no: tiene el suyo.
+- Los vídeos, en `assets/videos/vocaloid-gameover/`: `miku_*.mp4` para las suyas, `teto_*.mp4` para las que canta sobre todo Teto (`TETO`, la misma lista que su icono en el mapa) y `both_*.mp4` para todas. Sale uno al azar, sin repetir el anterior. **Cinco de cada una** (pedidos por el usuario).
+- **Dos logros**: Number One Princess (`vocaloid_miku`) y Teto Territory (`vocaloid_teto`), por ver todos los de cada una. Los vistos se guardan en `FlxG.save.data.vocaloidDeaths`; el total es el de archivos que haya en la carpeta al abrir el juego (un `both_` no cuenta para ninguno).
+- No dice qué tecla reintenta ni cuál sale: confirmar y volver, como en todo.
+- **Para añadir uno basta con dejarlo en esa carpeta** con uno de esos tres nombres (la carpeta se lee al morir). Con la carpeta vacía vuelve el game over normal.
+- Los monta `tools/ports/vocaloid_gameover.py` a 1280x720: tres con lo que ya había en el disco y siete de YouTube que pasó el usuario con su enlace (él los eligió; los bajados, en `.claude/memes-gameover/`, local). Los verticales y los cuadrados van enteros, con el mismo vídeo borroso a los lados.
+
+| Vídeo | Qué es |
+|---|---|
+| `miku_1` | Miku en *GTA San Andreas* (pack de Teto) |
+| `miku_5` | La mascota de Miku que se cae, con el primer verso de World is Mine y repetida a cámara lenta |
+| `miku_fortnite` | «Hatsune Miku is FINALLY in Fortnite» |
+| `miku_gatito` | «Eres como Miku?»: sus cambios de humor con un gatito |
+| `miku_tulio` | «Tulio no quiere a Miku» |
+| `teto_1` | «Teto word of the day» (pack de Teto) |
+| `teto_leccion` | «Teto da una valiosa lección...» |
+| `teto_jockey` | «Teto jockey animation meme» |
+| `teto_67` | «S-S-Six Seven...» |
+| `teto_banco` | «The bench is wet...» |
 
 ## Fuente de los mods
 
@@ -397,6 +426,14 @@ los scripts la sacan de `tools/mods_root.py`). Los mods nuevos los descarga él 
 5. Añadirla a `docs/SONG_PORTS.md`, a esta tabla y a `docs/CREDITS.md`.
 
 Trampas de los escenarios: `docs/specs/engine-changes.md` ("Trampas conocidas").
+
+## La base frente al juego original (24/12/2026)
+
+Las de ports no oficiales se comparan con un vídeo del original, solo la base (cámara, sitios, tamaños, luz y HUD), sin tocar charts ni mecánicas. Resultado por canción, en `PLAN_CORRECCIONES_24-12.md`, sección 9.
+
+- **Suffering Siblings** (`PibbyStage`): cámara más lejos y con los dos lados a la vista (`ZOOM_BF`, `ZOOM_DAD`), la sombra que tapaba el cono de la lámpara casi quitada (`LAMP_ON`), el HUD crece la mitad con cada pulso y BF ya no tapa a Pibby.
+- **Akage** (`AkageStage`): la cámara va a 500 px de cada lado y no a 625 (`CAMERA_REACH`), se corre 30 px hacia la nota que se canta, la barra sube 36 px (`BAR_UP`) y BF y Teto van más separados.
+- **Daisuki** (`SakuraStage`): la rival, en el sitio de GF, y GF, escondida. Psych lo hace solo si el rival se llama `gf...`, y aquí es `cp-gf-post`: **ojo al renombrar un rival así al portarlo**. Flechas negras (`DARK`) y notas en cuatro colores apagados (`COLORS`), como en *Blueball's Incident*.
 
 ## Pendientes
 

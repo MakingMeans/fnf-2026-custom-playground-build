@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-56.14,
+				-66.21
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-149.14,
+				-85.21
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				114.86,
+				-90.21
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-108.14,
+				-110.21
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-106.14,
+				41.79
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/ultrawarrior",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-pp-sw4",
+	"flip_x": true,
+	"healthbar_colors": [
+		233,
+		191,
+		247
+	],
+	"camera_position": [
+		-92.5,
+		-79.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.428571,
+	"vocals_file": ""
+}

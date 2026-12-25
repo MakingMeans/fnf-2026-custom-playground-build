@@ -1,6 +1,6 @@
 # Freeplay
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 24/12/2026
 > Maquetas: `.claude/maquetas-freeplay/` (local; las elegidas, `capturas/hk_1b.png` sin la lista de abajo y `hk_2a.png`)
 
 El Freeplay al estilo del mod Hakurei II (pedido el 18/12/2026). Primero se elige el mod de origen en un carrusel de
@@ -43,6 +43,14 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
   `SongRewards.firstXP`), `mechanics` (en inglés, lo ve el jugador) y `mod` (el mod de origen, el «from» del panel).
 - Sin `freeplay.json`, un grupo por semana (su `storyName`).
 - No escribe nada en la partida.
+
+## Orden (24/12/2026, pedido por el usuario)
+
+- **Dentro de una colección**, el orden de su mod de origen: su lista de semanas, su Freeplay o su menú de historia. Un remix va siempre pegado a la canción de la que sale.
+- **Las colecciones**, por lo lejos que está del primer nodo de W1 la primera de sus canciones que se encuentra: cuántos niveles hay que pasar para llegar (el grafo de `tools/world_graph.py`) y, a igualdad, los pasos andando.
+  Evil B01-K1LL3R va la primera, porque TR-BK se juega con Raymond antes que el mapa. Extras cierra siempre, y sus mods van por la misma regla.
+- El orden de cada colección está escrito en `GROUPS` de `tools/song_difficulty.py`; el de las colecciones se calcula solo. Tras mover canciones de nodo: `python tools/song_difficulty.py --orden` (solo cambia el orden, ni dificultades ni datos).
+- Hit Single va por carpetas, que su mod no trae una lista. Ievan Polkka BF Mix sigue en Extras, así que no está pegado a Ievan Polkka.
 
 ## Comportamiento
 
@@ -97,3 +105,4 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 | 20/12/2026 | Las 51 de retrato hechas con las capturas limpias (`-NoChars`): el escenario sin personajes y el rival grande. World of Chaos con `woc-monica` (la del chart sale de espaldas); Termination y Atrocity, recortadas de la captura. Test se queda con la de antes (su rival no existe en la build) |
 | 21/12/2026 | Eligió «el rival de la partida» para las siete que quedaban: Test (con el BF pixel rival, que se había borrado con el juego base y vuelve: `bf-pixel-opponent`, `bfPixel`, su icono), Atrocity (`ah`) y Termination (`singUP`) desde su atlas, Future Sound con Miku (su rival es invisible), World of Chaos entera (`zoom`) y las dos Glitcher más claras, enteras y con un halo celeste (`brillo`, `halo`, `luz`; la 2026 con otra pose) |
 | 23/12/2026 | Las canciones de los nodos que empiezan abiertos en su mundo ya no salen abiertas sin haber llegado a él |
+| 24/12/2026 | Canciones en el orden de su mod, remixes pegados y colecciones por lo pronto que se llega a su primera canción |

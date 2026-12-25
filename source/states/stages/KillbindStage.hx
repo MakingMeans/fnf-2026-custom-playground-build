@@ -150,7 +150,6 @@ class KillbindStage extends BaseStage
 		play.isCameraOnForcedPos = true;
 		play.camZoomingMult = 0; // los golpes de camara, los de aqui
 		play.sustainsHeal = true;
-		play.longMissCounts = true;
 		prepareNotes();
 		applyCamera();
 	}

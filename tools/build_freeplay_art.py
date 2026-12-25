@@ -234,6 +234,12 @@ def build_mod_covers(report):
     covers["bikini_horrors"] = (logo_cover((os.path.join(b, "menuBG.png"), (0.5, 0.5), 1.0), logo, dark=0.75, max_w=0.96, max_h=0.85),
                                 "logo titlescreen/terror_y_diversion.png + fondo menuBG")
 
+    # --- Goddess Reflux Funkin (Femme): su logo sobre las botellas de su bar
+    g = M("goddess-femme", "mods", "Drunkness", "images")
+    covers["goddess_femme"] = (logo_cover((os.path.join(g, "stages", "pandemonium", "bottlerack.png"), (0.5, 0.5), 1.0),
+                                          trim(load(os.path.join(g, "menus", "titlescreen", "drunknessLogo.png"))), dark=0.7, max_w=0.96, max_h=0.85),
+                               "logo titlescreen/drunknessLogo.png + stages/pandemonium/bottlerack")
+
     # --- Vocaloid: collage de los álbumes del pack + rótulo oficial "Vocaloid Pack"
     ar = M("vocaloid-pack", "images", "freeplay", "albumroll")
     tiles = [f for f in sorted(os.listdir(ar)) if f.endswith(".png") and not f.endswith("-text.png")]
@@ -431,7 +437,7 @@ def song_sources():
     for sid, f in {"paracetamol": "paracetamol", "rempalago": "rempalago", "trick-or-trouble": "trick-or-trouble",
                    "steamunlocked": "steamunlocked", "powerscaling": "powerscaling", "barnacles": "barnacles",
                    "miles-de-likes": "miles-de-likes", "pop-a-corn": "pop-a-corn", "sorry-missclick": "sorry-missclick",
-                   "flintstone": "flintstone"}.items():
+                   "flintstone": "flintstone", "pool-parti": "pool-parti"}.items():
         S[sid] = (os.path.join(bh, f + ".png"), (0.5, 0.5), 1.0, "Bikini Horrors covers/%s.png" % f)
 
     # Pack Vocaloid

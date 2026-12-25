@@ -1,0 +1,145 @@
+{
+	"animations": [
+		{
+			"anim": "erupto",
+			"name": "erupto",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				69.0,
+				30.0
+			]
+		},
+		{
+			"anim": "grrr",
+			"name": "grrr",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-41.0,
+				59.0
+			]
+		},
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-52.0,
+				-51.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-12.0,
+				-269.0
+			]
+		},
+		{
+			"anim": "singDOWN-alt",
+			"name": "ALTdown",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-12.0,
+				-252.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				135.0,
+				-45.0
+			]
+		},
+		{
+			"anim": "singLEFT-alt",
+			"name": "ALTleft",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				73.0,
+				-46.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				3.0,
+				-6.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				96.0,
+				92.0
+			]
+		},
+		{
+			"anim": "singUP-alt",
+			"name": "ALTup",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				62.0,
+				203.0
+			]
+		},
+		{
+			"anim": "uy",
+			"name": "uy",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-52.0,
+				-66.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/josejuanpoolparti",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-pp-jj",
+	"flip_x": false,
+	"healthbar_colors": [
+		250,
+		30,
+		77
+	],
+	"camera_position": [
+		510.0,
+		255.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.25,
+	"vocals_file": ""
+}

@@ -194,7 +194,7 @@ class FightOrFlightStage extends SonicStage
 	{
 		spr.cameras = [camHUD];
 		spr.antialiasing = ClientPrefs.data.antialiasing;
-		if (ClientPrefs.data.hideHud) spr.visible = false;
+		if (Curses.hudHidden()) spr.visible = false;
 		play.insert(play.members.indexOf(play.comboGroup), spr);
 		return spr;
 	}
@@ -581,7 +581,7 @@ class FightOrFlightHUD
 		for (part in ([playerFill, opponentFill, separator, frame, iconBF, iconOpp, scoreText] : Array<FlxSprite>))
 		{
 			part.cameras = [play.camHUD];
-			if (ClientPrefs.data.hideHud) part.visible = false;
+			if (Curses.hudHidden()) part.visible = false;
 			play.insert(play.members.indexOf(play.comboGroup), part);
 		}
 		frame.antialiasing = ClientPrefs.data.antialiasing;

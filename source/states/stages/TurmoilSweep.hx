@@ -73,6 +73,8 @@ class TurmoilSweep extends MarioStage
 
 	override function createPost()
 	{
+		// el rival quita vida por cada trozo de sus notas largas: las tuyas curan igual, como en el motor del mod
+		play.sustainsHeal = true;
 		play.attackHits = 0; // esta cancion tiene ataques
 		for (event in play.eventNotes) if (event.event == 'Turmoil Attack') earsTimes.push(event.strumTime);
 
@@ -187,7 +189,8 @@ class TurmoilSweep extends MarioStage
 			{
 				// el último ataque ("Char Attack", paso 1752) llega 0.4 s después de que acabe la música:
 				// con la canción ya terminada no quita vida (si no, BF podía morir camino del mapa)
-				if (!isDodging && (!play.cpuControlled || noDodge) && !play.endingSong)
+				var bot:Bool = play.autoMechanics && !noDodge;
+				if (!isDodging && !bot && !play.endingSong)
 				{
 					if (play.autoDodge()) // carta o bloque cafe
 					{
@@ -204,7 +207,7 @@ class TurmoilSweep extends MarioStage
 						eventTweens.push(FlxTween.tween(play, {health: play.health - 1.2}, 0.2, {ease: FlxEase.quadOut}));
 					}
 				}
-				if (play.cpuControlled && !noDodge)
+				if (bot)
 				{
 					button.animation.play('press');
 					boyfriend.playAnim('dodge', true);

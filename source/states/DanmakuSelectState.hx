@@ -79,9 +79,14 @@ class DanmakuSelectState extends MusicBeatState
 	var legends:Array<DmLegend> = [];
 	var views:Map<String, ShotView> = [];
 
-	public function new(levelId:String, fromMap:Bool = false)
+	/** `<jugable>:<traje>` con que se estaba jugando una batalla de Raymond: Back vuelve a ella en vez de al mapa. */
+	var backTo:String;
+	var lockPart:FlxSpriteGroup = new FlxSpriteGroup();
+
+	public function new(levelId:String, fromMap:Bool = false, ?backTo:String)
 	{
 		super();
+		this.backTo = backTo;
 		this.levelId = levelId;
 		this.fromMap = fromMap;
 	}
@@ -105,8 +110,8 @@ class DanmakuSelectState extends MusicBeatState
 		camSide = layer();
 		camTop = layer();
 
-		who = DanmakuData.lastCharacter();
-		outfit = DanmakuData.lastOutfit(who);
+		who = backTo != null ? backTo.split(':')[0] : DanmakuData.lastCharacter();
+		outfit = backTo != null ? backTo.split(':')[1] : DanmakuData.lastOutfit(who);
 		#if debug
 		if (debugPick != null)
 		{
@@ -187,6 +192,11 @@ class DanmakuSelectState extends MusicBeatState
 			}
 			tags.set(id, pair);
 		}
+		// Reimu, hasta vencer el primer castillo
+		lockPart.add(UndertaleUI.picture(738, 480, 'items/lock', 4));
+		lockPart.add(DmMenu.text(812, 486, 'Locked', 32, DmMenu.GOLD));
+		lockPart.add(DmMenu.text(812, 524, 'Beat your first castle', 26, FlxColor.WHITE));
+		playerPart.add(lockPart);
 		var soft:FlxColor = FlxColor.interpolate(color, FlxColor.WHITE, 0.5);
 		playerPart.add(DmMenu.text(1250, 34, DanmakuData.str(data, 'castle', ''), 26, soft, RIGHT));
 		playerPart.add(DmMenu.text(1250, 68, DanmakuData.str(data, 'place', ''), 32, FlxColor.WHITE, RIGHT));
@@ -246,6 +256,7 @@ class DanmakuSelectState extends MusicBeatState
 		{
 			var mine:Bool = id == who;
 			plates.get(id).visible = step == 0 && mine;
+			if (mine) setPlate(plates.get(id), DanmakuData.unlocked(id));
 			tags.get(id)[0].visible = step == 0 && mine;
 			tags.get(id)[1].visible = step == 0 && !mine;
 			lists.get(id).visible = step == 1 && mine;
@@ -253,6 +264,10 @@ class DanmakuSelectState extends MusicBeatState
 			stats.get(id).visible = step == 1 && mine && open;
 			views.get(id).show(step == 1 && mine, open);
 		}
+		var free:Bool = DanmakuData.unlocked(who);
+		lockPart.visible = step == 0 && !free;
+		var choose:String = free ? 'Choose' : 'Locked';
+		if (legends[0].items[1][1] != choose) legends[0].items = [['lr', 'Heroine'], ['ok', choose], ['no', 'Back']];
 		soldPart.visible = step == 1 && !open;
 		if (step == 1)
 		{
@@ -262,7 +277,8 @@ class DanmakuSelectState extends MusicBeatState
 			if (!open)
 			{
 				var world:Int = DanmakuData.outfitWorld(who, outfit);
-				soldText.text = 'Sold by Gaster' + (world > 0 ? ' in World $world' : '');
+				var where:String = world == 3 && backend.TaskKiller.moved() ? ' in the Warp Zone' : world > 0 ? ' in World $world' : ''; // Gaster se ha mudado
+				soldText.text = 'Sold by ' + backend.Shops.ownerOf('gaster_w$world').name + where;
 			}
 			var verb:String = open ? 'Fight' : 'Locked';
 			if (legends[1].items[1][1] != verb) legends[1].items = fitKeys(verb);
@@ -270,9 +286,19 @@ class DanmakuSelectState extends MusicBeatState
 
 		// en el primer paso, con el ultimo traje que llevo
 		var shownFit:String = step == 0 ? DanmakuData.lastOutfit(who) : outfit;
-		var face:String = step == 0 ? 'confident' : (open ? 'happy' : 'neutral');
+		var face:String = step == 0 ? (free ? 'confident' : 'neutral') : (open ? 'happy' : 'neutral');
 		if (figure.show(DanmakuData.portrait(who, face, false, shownFit), FIGURE_H)) figureIn = 0;
-		figure.locked(step == 1 && !open);
+		figure.locked(step == 0 ? !free : !open);
+	}
+
+	/** La ficha de una bloqueada: el nombre apagado y sin sus datos (van el candado y lo que falta). */
+	function setPlate(plate:FlxSpriteGroup, free:Bool)
+	{
+		for (i => part in plate.members)
+		{
+			if (i == 0) part.color = free ? FlxColor.WHITE : 0xFF808080;
+			else part.visible = plate.visible && free;
+		}
 	}
 
 	/** 0: todo en su sitio; 1: la jugable fuera por la izquierda y lo demas por la derecha. */
@@ -338,7 +364,7 @@ class DanmakuSelectState extends MusicBeatState
 			leaving = true;
 			keep = '$who:$outfit';
 			FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
-			MusicBeatState.switchState(new DanmakuSelectState(levelId, fromMap));
+			MusicBeatState.switchState(new DanmakuSelectState(levelId, fromMap, backTo));
 			return;
 		}
 
@@ -351,7 +377,13 @@ class DanmakuSelectState extends MusicBeatState
 				return;
 			}
 			leaving = true;
-			if (fromMap)
+			if (backTo != null)
+			{
+				var was:Array<String> = backTo.split(':');
+				if (FlxG.sound.music != null) FlxG.sound.music.stop();
+				MusicBeatState.switchState(new DanmakuState(levelId, fromMap, was[0], was[1]));
+			}
+			else if (fromMap)
 			{
 				OverworldState.reopenMenu = OverworldState.curNodeId;
 				OverworldState.backFromShop();
@@ -367,6 +399,11 @@ class DanmakuSelectState extends MusicBeatState
 		{
 			if (step == 0)
 			{
+				if (!DanmakuData.unlocked(who))
+				{
+					FlxG.sound.play(Paths.sound(ExtrasState.SFX_LOCKED));
+					return;
+				}
 				FlxG.sound.play(Paths.sound(ExtrasState.SFX_OK));
 				turn(1);
 				return;
@@ -378,7 +415,7 @@ class DanmakuSelectState extends MusicBeatState
 			}
 			leaving = true;
 			FlxG.sound.play(Paths.sound(ExtrasState.SFX_OK));
-			if (!DanmakuState.noSave) DanmakuData.saveChoice(who, outfit);
+			if (!DanmakuState.noSave && backTo == null) DanmakuData.saveChoice(who, outfit);
 			if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(0.5, 0);
 			// el fundido va en la ultima camara, que tapa a las demas
 			FlxG.cameras.list[FlxG.cameras.list.length - 1].fade(FlxColor.BLACK, 0.5, false,

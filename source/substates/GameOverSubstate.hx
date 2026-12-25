@@ -67,6 +67,14 @@ class GameOverSubstate extends MusicBeatSubstate
 	static inline final MARIO_LOOP:Float = 3;
 	var marioLoop:Float = -1;
 
+	/** Las canciones de Vocaloid con el game over por defecto: un video meme con su sonido, sin el golpe ni la musica (el usuario, 24/12/2026). */
+	function useVocaloidVideo()
+	{
+		if (custom != null || deathSoundName != 'fnf_loss_sfx' || loopSoundName != 'gameOver') return;
+		custom = VocaloidGameOver.find();
+		if (custom != null) deathSoundName = loopSoundName = endSoundName = '';
+	}
+
 	function useMarioSounds()
 	{
 		if (custom != null || boyfriend.imageFile != MARIO_DEAD || loopSoundName != 'gameOver' || endSoundName != 'gameOverEnd') return;
@@ -95,9 +103,13 @@ class GameOverSubstate extends MusicBeatSubstate
 		}
 		boyfriend.skipDance = true;
 		add(boyfriend);
+		useVocaloidVideo();
 		useMarioSounds();
 
-		if(deathSoundName.length > 0) FlxG.sound.play(Paths.sound(deathSoundName)); // '' = sin sonido (game over propio)
+		// la calavera entra con el cuchillo clavandose, en su primer fotograma: se oye el tajo, y el golpe de siempre queda por debajo
+		var knife:Bool = custom == null && boyfriend.imageFile == MARIO_DEAD && deathSoundName == 'fnf_loss_sfx';
+		if(knife) FlxG.sound.play(Paths.sound('knife_death'));
+		if(deathSoundName.length > 0) FlxG.sound.play(Paths.sound(deathSoundName), knife ? 0.45 : 1); // '' = sin sonido (game over propio)
 		FlxG.camera.scroll.set();
 		FlxG.camera.target = null;
 
@@ -238,20 +250,14 @@ class GameOverSubstate extends MusicBeatSubstate
 		var finale:Bool = backend.RaymondFinale.playing != null; // You Are, en su final: otras frases y otra cuenta
 		var tries:Int = finale ? PlayState.deathCounter : backend.Raymond.count('raymondTries');
 		var dialogue:objects.RaymondDialogue = new objects.RaymondDialogue(90, 500, 1100, 196);
-		var hint:FlxText = objects.UndertaleUI.text(90, 646, 1066, '[ENTER] Try again', objects.UndertaleUI.GRAY, RIGHT);
-		dialogue.arrow = false;
-		for (spr in ([dialogue, hint] : Array<FlxSprite>))
-		{
-			spr.visible = false;
-			spr.cameras = [PlayState.instance.camOther];
-			add(spr);
-		}
+		dialogue.visible = false;
+		dialogue.cameras = [PlayState.instance.camOther];
+		add(dialogue);
 		new FlxTimer().start(1.4, function(_)
 		{
 			if (isEnding) return;
 			if (tries % 4 == 2) FlxG.sound.play(Paths.sound('raymond/laugh_short'), 1);
 			dialogue.say(finale ? backend.RaymondFinale.gameOverLine() : backend.Raymond.gameOverLine(tries));
-			hint.visible = true;
 		});
 	}
 
@@ -272,6 +278,7 @@ class GameOverSubstate extends MusicBeatSubstate
 
 		Mods.loadTopMod();
 		if (backend.RaymondFinale.playing != null) backend.RaymondFinale.leave(true); // You Are espera en el nodo de Unbeatable
+		else if (backend.Shops.dueling != null) backend.Shops.duelOver(false); // a la tienda: se puede repetir cuando se quiera
 		else if (states.OverworldState.fromOverworld)
 		{
 			states.OverworldState.backToOverworld(); // el mapa pone su musica
@@ -324,6 +331,7 @@ class GameOverSubstate extends MusicBeatSubstate
 			{
 				FlxG.camera.fade(FlxColor.BLACK, custom != null ? custom.endFadeTime : marioLoop >= 0 ? 1.3 : 2, false, function()
 				{
+					backend.Checkpoints.retry(); // los duelos largos vuelven al principio de la parte
 					MusicBeatState.resetState();
 				});
 			});

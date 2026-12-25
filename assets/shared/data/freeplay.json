@@ -10,92 +10,51 @@
  ],
  "groups": [
   {
-   "id": "mario_madness",
-   "name": "Mario's Madness",
+   "id": "evil_bk",
+   "name": "Evil B01-K1LL3R",
    "songs": [
-    "golden-land",
-    "no-party",
-    "dictator",
-    "demise",
-    "paranoia",
-    "last-course",
-    "bad-day",
-    "mario-sing-and-game-rythm-9",
-    "abandoned",
-    "unbeatable"
+    "tr-bk",
+    "killbind",
+    "launch-sequence"
    ]
   },
   {
-   "id": "sonic_exe",
-   "name": "Vs Sonic.exe",
+   "id": "whitty",
+   "name": "V.S. Whitty",
    "songs": [
-    "endless-jp",
-    "endless-us",
-    "found-you",
-    "prey",
-    "you-cant-run",
-    "chaos",
-    "fight-or-flight",
-    "fatality",
-    "triple-trouble",
-    "godspeed",
-    "vanilla-milk",
-    "chocolate-milk",
-    "too-slow",
-    "hellbent"
+    "lo-fight",
+    "lo-fight-erect",
+    "overhead",
+    "overhead-erect",
+    "ballistic"
    ]
   },
   {
-   "id": "dustin",
-   "name": "Friday Night Dustin'",
+   "id": "ddto",
+   "name": "Doki Doki Takeover",
    "songs": [
-    "thermal-shock",
-    "cornered",
-    "perseverance",
-    "broken-reality",
-    "bonetravaganza",
-    "kinemorto",
-    "avulsion",
-    "you-are",
-    "the-uprising",
-    "heatwave"
+    "high-school-conflict",
+    "your-demise",
+    "your-reality",
+    "poems-n-thorns",
+    "crucify-(yuri-mix)",
+    "beathoven-(natsuki-mix)",
+    "its-complicated-(sayori-mix)",
+    "glitcher-(monika-mix)",
+    "epiphany",
+    "epiphany-(lyrics)",
+    "markov"
    ]
   },
   {
-   "id": "gorefield",
-   "name": "Gorefield",
+   "id": "mid_fight_masses",
+   "name": "Mid-Fight Masses",
    "songs": [
-    "ultra-field",
-    "mondaylovania",
-    "cataclysm",
-    "cat-patella"
-   ]
-  },
-  {
-   "id": "ourple_guy",
-   "name": "Vs Ourple Guy",
-   "songs": [
-    "lore",
-    "midnight",
-    "dismantle",
-    "terminated",
-    "bite"
-   ]
-  },
-  {
-   "id": "bikini_horrors",
-   "name": "Bikini Horrors",
-   "songs": [
-    "powerscaling",
-    "paracetamol",
-    "rempalago",
-    "trick-or-trouble",
-    "steamunlocked",
-    "barnacles",
-    "miles-de-likes",
-    "pop-a-corn",
-    "sorry-missclick",
-    "flintstone"
+    "parish",
+    "worship",
+    "zavodila",
+    "gospel",
+    "casanova"
    ]
   },
   {
@@ -108,12 +67,16 @@
     "young-girl-a",
     "baumkuchen-end-credits",
     "kyu-kurarin",
+    "kyu-kurarin-sekai",
     "retry-now",
     "butcher-vanity",
     "bake-no-hana",
+    "bake-no-hana-sekai",
     "bad-apple",
+    "bad-apple-sekai",
     "popipo",
     "monitoring",
+    "monitoring-best-friend-remix",
     "weathergirl",
     "static",
     "spoken-for",
@@ -129,80 +92,54 @@
     "toxic-gossip-train",
     "split-dance",
     "rabbit-hole",
+    "rabbit-hole-metal",
     "miku",
     "rolling-girl",
     "world-is-mine",
     "konton-boogie",
+    "konton-boogie-sekai",
     "im-talking-to-you",
     "rot-for-clout",
     "execution-clap",
     "override",
-    "larping-the-rooms",
-    "kyu-kurarin-sekai",
-    "bake-no-hana-sekai",
-    "bad-apple-sekai",
-    "konton-boogie-sekai",
     "override-sekai",
-    "monitoring-best-friend-remix",
-    "rabbit-hole-metal"
+    "larping-the-rooms"
    ]
   },
   {
-   "id": "ddto",
-   "name": "Doki Doki Takeover",
+   "id": "sonic_exe",
+   "name": "Vs Sonic.exe",
    "songs": [
-    "high-school-conflict",
-    "your-reality",
-    "poems-n-thorns",
-    "your-demise",
-    "beathoven-(natsuki-mix)",
-    "its-complicated-(sayori-mix)",
-    "crucify-(yuri-mix)",
-    "glitcher-(monika-mix)",
-    "epiphany",
-    "epiphany-(lyrics)",
-    "markov"
+    "too-slow",
+    "you-cant-run",
+    "triple-trouble",
+    "hellbent",
+    "endless-us",
+    "endless-jp",
+    "vanilla-milk",
+    "chocolate-milk",
+    "chaos",
+    "godspeed",
+    "fatality",
+    "prey",
+    "fight-or-flight",
+    "found-you"
    ]
   },
   {
-   "id": "whitty",
-   "name": "V.S. Whitty",
+   "id": "mario_madness",
+   "name": "Mario's Madness",
    "songs": [
-    "lo-fight",
-    "overhead",
-    "ballistic",
-    "lo-fight-erect",
-    "overhead-erect"
-   ]
-  },
-  {
-   "id": "mid_fight_masses",
-   "name": "Mid-Fight Masses",
-   "songs": [
-    "casanova",
-    "parish",
-    "worship",
-    "zavodila",
-    "gospel"
-   ]
-  },
-  {
-   "id": "pibby",
-   "name": "Pibby: Apocalypse",
-   "songs": [
-    "suffering-siblings",
-    "no-hero-remix",
-    "suffering-siblings-v3"
-   ]
-  },
-  {
-   "id": "entity",
-   "name": "Entity",
-   "songs": [
-    "promenade",
-    "shotgun-shell",
-    "parasite",
-    "godrays"
+    "mario-sing-and-game-rythm-9",
+    "last-course",
+    "bad-day",
+    "dictator",
+    "golden-land",
+    "no-party",
+    "paranoia",
+    "demise",
+    "abandoned",
+    "unbeatable"
    ]
   },
   {
@@ -212,6 +149,119 @@
     "ursed",
     "let-there-be-light",
     "silly-billy"
+   ]
+  },
+  {
+   "id": "vamp",
+   "name": "VS VAMP",
+   "songs": [
+    "vamp",
+    "violent",
+    "vivacious"
+   ]
+  },
+  {
+   "id": "entity",
+   "name": "Entity",
+   "songs": [
+    "shotgun-shell",
+    "parasite",
+    "godrays",
+    "promenade"
+   ]
+  },
+  {
+   "id": "funky_murder_night",
+   "name": "Funky Murder Night",
+   "songs": [
+    "space-girl",
+    "mortal-dash",
+    "red-terror"
+   ]
+  },
+  {
+   "id": "bikini_horrors",
+   "name": "Bikini Horrors",
+   "songs": [
+    "paracetamol",
+    "powerscaling",
+    "barnacles",
+    "steamunlocked",
+    "flintstone",
+    "sorry-missclick",
+    "pop-a-corn",
+    "miles-de-likes",
+    "rempalago",
+    "trick-or-trouble",
+    "pool-parti"
+   ]
+  },
+  {
+   "id": "gorefield",
+   "name": "Gorefield",
+   "songs": [
+    "cat-patella",
+    "mondaylovania",
+    "ultra-field",
+    "cataclysm"
+   ]
+  },
+  {
+   "id": "mew_mew",
+   "name": "Mew4Mew",
+   "songs": [
+    "mew-4-mew",
+    "mew-4-mew-(meaner-mix)",
+    "cutie-mew-mew-magic"
+   ]
+  },
+  {
+   "id": "ourple_guy",
+   "name": "Vs Ourple Guy",
+   "songs": [
+    "dismantle",
+    "midnight",
+    "terminated",
+    "lore",
+    "bite"
+   ]
+  },
+  {
+   "id": "dustin",
+   "name": "Friday Night Dustin'",
+   "songs": [
+    "perseverance",
+    "kinemorto",
+    "cornered",
+    "heatwave",
+    "avulsion",
+    "broken-reality",
+    "the-uprising",
+    "you-are",
+    "thermal-shock",
+    "bonetravaganza"
+   ]
+  },
+  {
+   "id": "copy_paste",
+   "name": "FNF 2024 Copy-Paste",
+   "songs": [
+    "power-hour",
+    "future-sound",
+    "fantasy-girl-01",
+    "night-of-nights-(classic)",
+    "su-vecindad",
+    "blackened",
+    "daisuki"
+   ]
+  },
+  {
+   "id": "pibby",
+   "name": "Pibby: Apocalypse",
+   "songs": [
+    "suffering-siblings",
+    "suffering-siblings-v3",
+    "no-hero-remix"
    ]
   },
   {
@@ -234,70 +284,28 @@
    ]
   },
   {
-   "id": "vamp",
-   "name": "VS VAMP",
+   "id": "goddess_femme",
+   "name": "Goddess Reflux Funkin",
    "songs": [
-    "vamp",
-    "violent",
-    "vivacious"
-   ]
-  },
-  {
-   "id": "funky_murder_night",
-   "name": "Funky Murder Night",
-   "songs": [
-    "space-girl",
-    "mortal-dash",
-    "red-terror"
-   ]
-  },
-  {
-   "id": "copy_paste",
-   "name": "FNF 2024 Copy-Paste",
-   "songs": [
-    "night-of-nights-(classic)",
-    "su-vecindad",
-    "blackened",
-    "power-hour",
-    "daisuki",
-    "future-sound",
-    "fantasy-girl-01"
-   ]
-  },
-  {
-   "id": "mew_mew",
-   "name": "Mew4Mew",
-   "songs": [
-    "cutie-mew-mew-magic",
-    "mew-4-mew",
-    "mew-4-mew-(meaner-mix)"
-   ]
-  },
-  {
-   "id": "evil_bk",
-   "name": "Evil B01-K1LL3R",
-   "songs": [
-    "launch-sequence",
-    "tr-bk",
-    "killbind"
+    "swings-hell-tequilla"
    ]
   },
   {
    "id": "extras",
    "name": "Extras",
    "songs": [
-    "akage-reimagined",
-    "oeea",
-    "ghost-train",
-    "hakurei-ii",
-    "termination",
-    "atrocity",
     "glitcher",
     "glitcher-2026-ver",
+    "yararara",
+    "atrocity",
+    "perfect-math",
     "laughing-fit",
     "ievan-polkka-bf-mix",
-    "perfect-math",
-    "yararara",
+    "ghost-train",
+    "oeea",
+    "akage-reimagined",
+    "hakurei-ii",
+    "termination",
     "world-of-chaos"
    ]
   }
@@ -382,7 +390,7 @@
   },
   "unbeatable": {
    "mod": "Mario's Madness V2",
-   "difficulty": 9,
+   "difficulty": 10,
    "length": 636,
    "mechanics": [
     "No-miss section",
@@ -408,7 +416,7 @@
   },
   "found-you": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 8,
+   "difficulty": 7,
    "length": 357,
    "mechanics": [
     "No healing"
@@ -434,7 +442,7 @@
   },
   "chaos": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 8,
+   "difficulty": 5,
    "length": 164,
    "mechanics": [
     "Dodge laser: SPACE",
@@ -520,12 +528,13 @@
   },
   "cornered": {
    "mod": "Friday Night Dustin'",
-   "difficulty": 4,
+   "difficulty": 5,
    "length": 308,
    "mechanics": [
     "Misses x2",
     "Spinning notes",
-    "Health drain"
+    "Health drain",
+    "Soul battle"
    ]
   },
   "perseverance": {
@@ -534,12 +543,13 @@
    "length": 249,
    "mechanics": [
     "Misses x2",
-    "Dodge with SPACE"
+    "Dodge with SPACE",
+    "Soul battle"
    ]
   },
   "broken-reality": {
    "mod": "Friday Night Dustin'",
-   "difficulty": 8,
+   "difficulty": 9,
    "length": 455,
    "mechanics": [
     "Misses x2",
@@ -563,12 +573,13 @@
    "mechanics": [
     "Misses x2",
     "Bouncing arrows",
-    "Stolen notes"
+    "Stolen notes",
+    "Soul battle"
    ]
   },
   "avulsion": {
    "mod": "Friday Night Dustin'",
-   "difficulty": 2,
+   "difficulty": 4,
    "length": 210,
    "mechanics": [
     "Misses x2",
@@ -615,11 +626,12 @@
   },
   "mondaylovania": {
    "mod": "Gorefield",
-   "difficulty": 4,
+   "difficulty": 6,
    "length": 188,
    "mechanics": [
     "Blue and Orange notes",
-    "Forced botplay"
+    "Forced botplay",
+    "Soul battle"
    ]
   },
   "cataclysm": {
@@ -669,11 +681,12 @@
   },
   "terminated": {
    "mod": "Vs Ourple Guy",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 257,
    "mechanics": [
     "Swapping sides",
-    "No healing in fire"
+    "No healing in fire",
+    "Tracing pages"
    ]
   },
   "bite": {
@@ -681,7 +694,8 @@
    "difficulty": 6,
    "length": 265,
    "mechanics": [
-    "Power drain"
+    "Power drain",
+    "No healing"
    ]
   },
   "powerscaling": {
@@ -696,7 +710,9 @@
    "mod": "Bikini Horrors",
    "difficulty": 4,
    "length": 295,
-   "mechanics": []
+   "mechanics": [
+    "6 keys halfway"
+   ]
   },
   "rempalago": {
    "mod": "Bikini Horrors",
@@ -720,7 +736,7 @@
   },
   "steamunlocked": {
    "mod": "Bikini Horrors",
-   "difficulty": 4,
+   "difficulty": 6,
    "length": 368,
    "mechanics": [
     "Bullet-hell battle",
@@ -745,7 +761,9 @@
    "mod": "Bikini Horrors",
    "difficulty": 3,
    "length": 297,
-   "mechanics": []
+   "mechanics": [
+    "6 keys halfway"
+   ]
   },
   "sorry-missclick": {
    "mod": "Bikini Horrors",
@@ -778,7 +796,8 @@
    "difficulty": 4,
    "length": 139,
    "mechanics": [
-    "Only holds heal"
+    "Only holds heal",
+    "Tracing pages"
    ]
   },
   "looping-the-rooms": {
@@ -833,7 +852,8 @@
    "difficulty": 4,
    "length": 116,
    "mechanics": [
-    "Eyed petals"
+    "Eyed petals",
+    "Tracing pages"
    ]
   },
   "bad-apple": {
@@ -863,7 +883,8 @@
    "difficulty": 2,
    "length": 261,
    "mechanics": [
-    "Rain and wind"
+    "Rain and wind",
+    "Tracing pages"
    ]
   },
   "static": {
@@ -923,7 +944,8 @@
    "difficulty": 3,
    "length": 256,
    "mechanics": [
-    "Moving arrows"
+    "Moving arrows",
+    "Soul battle"
    ]
   },
   "machine-love": {
@@ -983,7 +1005,9 @@
    "mod": "Vocaloid Pack",
    "difficulty": 1,
    "length": 219,
-   "mechanics": []
+   "mechanics": [
+    "6 keys halfway"
+   ]
   },
   "rolling-girl": {
    "mod": "Vocaloid Pack",
@@ -1149,7 +1173,7 @@
   },
   "its-complicated-(sayori-mix)": {
    "mod": "Doki Doki Takeover Plus",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 148,
    "mechanics": [
     "Rain clouds"
@@ -1238,7 +1262,9 @@
    "mod": "Mid-Fight Masses",
    "difficulty": 4,
    "length": 121,
-   "mechanics": []
+   "mechanics": [
+    "6 keys halfway"
+   ]
   },
   "parish": {
    "mod": "Mid-Fight Masses",
@@ -1308,7 +1334,7 @@
   },
   "shotgun-shell": {
    "mod": "Entity",
-   "difficulty": 2,
+   "difficulty": 4,
    "length": 131,
    "mechanics": [
     "6 shells",
@@ -1349,7 +1375,7 @@
   },
   "silly-billy": {
    "mod": "Hit Single",
-   "difficulty": 5,
+   "difficulty": 6,
    "length": 375,
    "mechanics": [
     "Health drain",
@@ -1393,7 +1419,8 @@
    "length": 121,
    "mechanics": [
     "Middlescroll",
-    "Don't hit Flandre"
+    "Don't hit Flandre",
+    "6 keys halfway"
    ]
   },
   "crossed-out": {
@@ -1533,7 +1560,7 @@
   },
   "cutie-mew-mew-magic": {
    "mod": "Mew4Mew",
-   "difficulty": 6,
+   "difficulty": 5,
    "length": 188,
    "mechanics": [
     "Moving arrows",
@@ -1668,12 +1695,13 @@
    "length": 147,
    "mechanics": [
     "SPACE leeks",
-    "Circling arrows"
+    "Circling arrows",
+    "Tracing pages"
    ]
   },
   "perfect-math": {
    "mod": "Cirno's Funky Rappin'",
-   "difficulty": 3,
+   "difficulty": 5,
    "length": 126,
    "mechanics": [
     "Don't hit the ice",
@@ -1694,7 +1722,28 @@
    "length": 255,
    "mechanics": [
     "Markov notes",
-    "Broken HUD"
+    "Broken HUD",
+    "Soul battle"
+   ]
+  },
+  "swings-hell-tequilla": {
+   "mod": "Goddess Reflux Funkin",
+   "difficulty": 7,
+   "length": 152,
+   "mechanics": [
+    "Health drain",
+    "Moving notes",
+    "Double miss damage"
+   ]
+  },
+  "pool-parti": {
+   "mod": "Bikini Horrors",
+   "difficulty": 6,
+   "length": 528,
+   "mechanics": [
+    "Four phases",
+    "Moving arrows",
+    "Videos"
    ]
   }
  }

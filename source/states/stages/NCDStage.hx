@@ -254,7 +254,6 @@ class NCDStage extends SonicStage
 		rests = 0;
 		play.noHealing = true;
 		healthDamage = 0; // el rival del mod quita vida con cada nota: sin cura, se acababa al 1 % jugando perfecto
-		play.longMissCounts = true;
 		play.health = 2;
 		for (note in unspawnNotes)
 		{
@@ -327,7 +326,7 @@ class NCDStage extends SonicStage
 		amyIcon = new HealthIcon(gf != null ? gf.healthIcon : 'found-you-amy', true);
 		amyIcon.cameras = [camHUD];
 		amyIcon.alpha = 0;
-		amyIcon.visible = !ClientPrefs.data.hideHud;
+		amyIcon.visible = !Curses.hudHidden();
 		insert(members.indexOf(hud.iconBF) + 1, amyIcon);
 		syncAmyIcon();
 	}

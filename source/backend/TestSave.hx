@@ -32,8 +32,17 @@ class TestSave
 			if (copy.overworldProgress == null) copy.overworldProgress = new Map<String, Bool>();
 			for (key in stars.split(',')) (copy.overworldProgress : Map<String, Bool>).set(key, true);
 		}
+		// -events-seen w8,w5: eventos del mapa ya vistos (para ver lo que dejan)
+		var seen:String = arg('-events-seen');
+		if (seen != null) copy.mapEvents = seen.split(',');
 		var notes:String = arg('-notes');
 		if (notes != null) copy.codeNotes = notes.split(',');
+		// -raymond-phase <n>: por donde va su historia (tambien fuera de sus escenas)
+		var phase:String = arg('-raymond-phase');
+		if (phase != null) copy.raymondPhase = Std.parseInt(phase);
+		// -souls-heard all | patience,kindness: almas que ya han contestado (backend/Souls)
+		var heard:String = arg('-souls-heard');
+		if (heard != null) copy.soulsHeard = heard == 'all' ? [for (soul in Souls.ALL) soul.id] : heard.split(',');
 		var gave:String = arg('-gave');
 		if (gave != null) copy.overworldXPGiven = [for (song in gave.split(',')) 'song::$song'];
 		var records:String = arg('-record');
@@ -78,6 +87,11 @@ class TestSave
 		if (xp != null) copy.overworldXP = Std.parseInt(xp);
 		#end
 	}
+
+	/** Otra partida entera en memoria (la del beta tester). */
+	@:access(flixel.util.FlxSave)
+	public static function become(data:Dynamic)
+		FlxG.save.data = data;
 
 	static function arg(name:String):String
 	{

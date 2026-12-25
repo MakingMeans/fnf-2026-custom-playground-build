@@ -17,7 +17,6 @@ class Teto31Stage extends VocaloidVideoStage
 	{
 		super.createPost();
 		play.sustainsHeal = true;
-		play.longMissCounts = true;
 		for (note in play.unspawnNotes)
 			note.hitHealth = note.isSustainNote ? PIECE : (note.tail.length > 0 ? HEAD : 0);
 	}

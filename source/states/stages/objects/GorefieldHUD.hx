@@ -122,9 +122,9 @@ class GorefieldHUD
 	{
 		if (karmaBar == null) return;
 		var amount:Float = Math.min(play.karma, play.health);
-		var show:Bool = amount > 0.0005 && !ClientPrefs.data.hideHud;
+		var show:Bool = amount > 0.0005 && !Curses.hudHidden();
 		karmaBar.visible = show;
-		karmaText.visible = !ClientPrefs.data.hideHud && karmaBar.alpha > 0;
+		karmaText.visible = !Curses.hudHidden() && karmaBar.alpha > 0;
 		var edge:Float = bar.x + bar.width * (1 - FlxMath.bound(play.health, 0, 2) / 2);
 		karmaBar.scale.set(Math.max(1, bar.width * amount / 2), bar.height);
 		karmaBar.setPosition(edge, bar.y);
@@ -136,7 +136,7 @@ class GorefieldHUD
 	{
 		spr.cameras = [play.camHUD];
 		spr.scrollFactor.set();
-		if (ClientPrefs.data.hideHud) spr.visible = false;
+		if (Curses.hudHidden()) spr.visible = false;
 		play.add(spr);
 	}
 
@@ -242,7 +242,7 @@ class GorefieldHUD
 	/** updateIcons() del mod. */
 	function updateIcons()
 	{
-		iconP1.visible = iconP2.visible = !disabled && !ClientPrefs.data.hideHud;
+		iconP1.visible = iconP2.visible = !disabled && !Curses.hudHidden();
 		if (disabled) return;
 		var at:Float = bar.x + bar.width * (1 - bar.percent / 100);
 		iconP1.x = at - 20 + p1Offset[0];

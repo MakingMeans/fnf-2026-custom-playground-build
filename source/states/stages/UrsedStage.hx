@@ -78,6 +78,7 @@ class UrsedStage extends BaseStage
 	override function createPost()
 	{
 		play.blockCounter = function(halves:Int) healHearts(halves); // bloque amarillo: medio corazon, sin pasar del maximo
+		play.ownLife = true;
 		cardLife.noHealing = true; // las notas no curan corazones: carta naranja, la mitad
 		// el game over reutiliza el BF de la partida (no carga otro)
 		GameOverSubstate.characterName = boyfriend.curCharacter;

@@ -224,6 +224,9 @@ class PibbyStage extends BaseStage
 		play.addCharacterToList('pibby-bf-intro', 0);
 		play.addCharacterToList('pibby-pibby-intro', 2);
 		play.addCharacterToList('pibby-pibby-angy', 2);
+		// los del principio, a los que se vuelve: no estan en la lista
+		play.addCharacterToList('pibby-bf', 0);
+		play.addCharacterToList('pibby-pibby', 2);
 	}
 
 	function addLabFront()
@@ -296,20 +299,31 @@ class PibbyStage extends BaseStage
 		gf.playAnim('3', true);
 	}
 
+	/**
+	 * La base, como en el juego original y no como en el port del que sale (24/12/2026, comparada con un video en los mismos segundos): `light` es la sombra que
+	 * tapa el cono de la lampara y el port la dejaba casi siempre puesta; la camara iba mucho mas cerca y mas alta, y BF tapaba a Pibby.
+	 */
+	static inline final LAMP_ON:Float = 0.08;
+	static inline final LAMP_BLINK:Float = 0.5;
+	static inline final ZOOM_BF:Float = 0.95;
+	static inline final ZOOM_DAD:Float = 0.86;
+	/** Lo que se suma al HUD y a la escena con cada nota doble (en el port, 0,06 y 0,01: el tiempo y la puntuacion se salian de la pantalla). */
+	static inline final DOUBLE_HUD:String = '0.012';
+
 	function lightOn()
 	{
 		if (!lightTween) return;
-		FlxTween.tween(bg2, {alpha: 1}, 0.3);
-		FlxTween.tween(bg3, {alpha: 0.3}, 0.3);
-		new FlxTimer().start(0.4, function(_) lightOff());
+		FlxTween.tween(bg2, {alpha: LAMP_ON}, 0.12);
+		FlxTween.tween(bg3, {alpha: 1}, 0.12);
+		new FlxTimer().start(FlxG.random.float(1.5, 4), function(_) lightOff());
 	}
 
 	function lightOff()
 	{
 		if (!lightTween) return;
-		FlxTween.tween(bg2, {alpha: 0.4}, 0.3);
-		FlxTween.tween(bg3, {alpha: 1}, 0.3);
-		new FlxTimer().start(0.4, function(_) lightOn());
+		FlxTween.tween(bg2, {alpha: LAMP_BLINK}, 0.06);
+		FlxTween.tween(bg3, {alpha: 0.3}, 0.06);
+		new FlxTimer().start(0.14, function(_) lightOn());
 	}
 
 	function setupHud()
@@ -362,6 +376,8 @@ class PibbyStage extends BaseStage
 
 	function setupNotes()
 	{
+		// en el motor del mod cada trozo de nota larga cura, y el rival quita vida por cada trozo de las suyas: sin esto, tocando perfecto se queda al 2 %
+		play.sustainsHeal = true;
 		for (note in unspawnNotes)
 		{
 			switch (note.noteType)
@@ -506,14 +522,18 @@ class PibbyStage extends BaseStage
 	}
 
 	// ------------------------------------------------------------------ notas
+	/** Hasta donde baja la vida el rival en las tres canciones (25/12/2026, decision del usuario): el 20 %; en el mod, el 2 %. */
+	static inline final RIVAL_FLOOR:Float = 0.4;
+
 	override function opponentNoteHit(note:Note)
 	{
 		var type:String = note.noteType;
 		// Icon Glitch.lua y la base: lo que quita cada nota del rival
-		if (play.health > 0.2 && type != 'GF Sing') play.health -= 0.015;
-		if (play.health > 0.3 && type == 'Both Char Sing') play.health -= 0.015;
-		if (dad.curCharacter == 'pibby-finn-hurting' && type == 'Glitch Note') play.health += 0.015;
-		if (play.health > 0.05) play.health -= 0.010;
+		var drain:Float = 0.010;
+		if (type != 'GF Sing') drain += 0.015;
+		if (type == 'Both Char Sing') drain += 0.015;
+		if (dad.curCharacter == 'pibby-finn-hurting' && type == 'Glitch Note') drain -= 0.015;
+		if (play.health - drain >= RIVAL_FLOOR || play.blockOn('blue')) play.drainHealth(drain);
 
 		// Jake.lua
 		if (type == 'Second Char Sing' || type == 'Second Char Glitch' || type == 'Both Char Sing')
@@ -548,9 +568,9 @@ class PibbyStage extends BaseStage
 		{
 			if (lastDadNote == note.strumTime)
 			{
-				play.triggerEvent('Add Camera Zoom', '0.01', '0.06', Conductor.songPosition);
+				play.triggerEvent('Add Camera Zoom', '0.01', DOUBLE_HUD, Conductor.songPosition);
 				camGame.shake(0.001, 0.1);
-				camHUD.shake(0.015, 0.1);
+				camHUD.shake(0.004, 0.1);
 			}
 			lastDadNote = note.strumTime;
 		}
@@ -591,7 +611,7 @@ class PibbyStage extends BaseStage
 		}
 		if (!note.isSustainNote)
 		{
-			if (lastBfNote == note.strumTime) play.triggerEvent('Add Camera Zoom', '0.01', '0.06', Conductor.songPosition);
+			if (lastBfNote == note.strumTime) play.triggerEvent('Add Camera Zoom', '0.01', DOUBLE_HUD, Conductor.songPosition);
 			lastBfNote = note.strumTime;
 			// scoreMove.lua: se ladea y vuelve en 0,2 s; color de quien canta
 			FlxTween.cancelTweensOf(play.scoreTxt, ['angle']);
@@ -886,7 +906,7 @@ class PibbyStage extends BaseStage
 	}
 
 	inline function addZoom(game:Float, hud:Float)
-		play.triggerEvent('Add Camera Zoom', '$game', '$hud', Conductor.songPosition);
+		play.triggerEvent('Add Camera Zoom', '$game', '${hud * 0.5}', Conductor.songPosition); // el HUD, la mitad que en el port
 
 	override function beatHit()
 	{
@@ -1089,7 +1109,7 @@ class PibbyStage extends BaseStage
 
 	/**
 	 * El zoom de reposo, en el orden en que corrian sus Lua cada fotograma: events.lua (focado 0,7; introfocada 0,8;
-	 * focada 0,6; cam: 0,9 con el rival y 1,1 con el jugador) y despues script.lua (mid: 0,65).
+	 * focada 0,6; cam: ZOOM_DAD con el rival y ZOOM_BF con el jugador) y despues script.lua (mid: 0,65).
 	 */
 	function updateZoom()
 	{
@@ -1100,13 +1120,13 @@ class PibbyStage extends BaseStage
 			if (foca2) zoomTween(0.8, 0.001);
 		}
 		if (focada) defaultCamZoom = 0.6;
-		if (cam) defaultCamZoom = mustHit() ? 1.1 : 0.9;
+		if (cam) defaultCamZoom = mustHit() ? ZOOM_BF : ZOOM_DAD;
 		if (mid) defaultCamZoom = 0.65;
 	}
 
 	/**
 	 * camMovement.lua: desde 0,4 s despues de empezar manda el siguiente punto de la camara: el centro de quien canta
-	 * (-100/-100 con BF y +150/-100 con Finn, mas su cameraPosition) y 30 px hacia su flecha. En una seccion de la GF
+	 * (mas lo de aqui abajo y su cameraPosition) y 30 px hacia su flecha. En una seccion de la GF
 	 * el Lua daba error y no movia nada. Antes (y si no), sus "Camera Follow Pos": mid (1950, 1200), introfocada y
 	 * prefight (1950, 1100), focada (1900, 1200), focus (2200, 1200) y follow.
 	 */
@@ -1158,13 +1178,13 @@ class PibbyStage extends BaseStage
 		var y:Float;
 		if (must)
 		{
-			x = boyfriend.x + boyfriend.width / 2 - 100 - boyfriend.cameraPosition[0];
-			y = boyfriend.y + boyfriend.height / 2 - 100 + boyfriend.cameraPosition[1];
+			x = boyfriend.x + boyfriend.width / 2 - 243 - boyfriend.cameraPosition[0];
+			y = boyfriend.y + boyfriend.height / 2 - 15 + boyfriend.cameraPosition[1];
 		}
 		else
 		{
-			x = dad.x + dad.width / 2 + 150 + dad.cameraPosition[0];
-			y = dad.y + dad.height / 2 - 100 + dad.cameraPosition[1];
+			x = dad.x + dad.width / 2 + 484 + dad.cameraPosition[0];
+			y = dad.y + dad.height / 2 - 29 + dad.cameraPosition[1];
 		}
 		play.isCameraOnForcedPos = true;
 		camFollow.setPosition(x + camOffX, y + camOffY);

@@ -25,9 +25,8 @@ OUT = os.path.join(ROOT, 'assets', 'shared', 'images', 'danmaku')
 DELIVERY = os.path.join(ROOT, '.claude', 'prompt-gpt-personajes', 'entrega-2026-12-23')
 CUT = 30  # pixeles seguidos en el borde para darlo por cortado
 FADE = 64
-FIELD = 640 * 704  # el campo del danmaku, en pixeles de pantalla
-SPELL_COVER = 0.20  # lo que tapa el arte de carta: con esto ocupa a lo ancho lo que los de Touhou 11 a 16 (43-66 % del campo; medido el 23/12/2026)
-SPELL_WIDEST = 0.72
+SPELL_TALL = 670  # el arte de carta: 95 % del alto del campo, como los de cuerpo entero de Touhou 11 (24/12/2026; antes cubria el 20 % del campo)
+SPELL_WIDEST = 740
 SPELL_FADE = 0.16  # del lado que venga cortado, parte del dibujo que se funde; abajo, el doble
 FACES = ('neutral', 'happy', 'confident', 'determined', 'angry', 'confused', 'worried', 'surprised', 'defeated')
 PLAYERS = ('reimu', 'marisa')  # siempre a la izquierda: sin las _r
@@ -90,9 +89,8 @@ def melt(img):
 
 
 def fit(img):
-    """Todas con la misma presencia: por lo que tapan y no por el alto, que unas son de medio cuerpo y otras de cuerpo entero."""
-    seen = sum(v * n for v, n in enumerate(img.getchannel('A').histogram())) / 255
-    k = min((FIELD * SPELL_COVER / seen) ** 0.5, 640 * SPELL_WIDEST / img.width)
+    """Todas igual de altas, casi todo el campo; las muy anchas se salen un poco por los lados."""
+    k = min(SPELL_TALL / img.height, SPELL_WIDEST / img.width)
     return img.convert('RGBa').resize((round(img.width * k), round(img.height * k)), Image.LANCZOS).convert('RGBA')
 
 
@@ -103,7 +101,7 @@ def save(img, *rel):
     return os.path.getsize(path)
 
 
-def main(delivery):
+def main(delivery, only_spells=False):
     total = count = 0
     # quien -> (carpeta de las caras, ilustracion grande, arte de carta)
     sets = {who: (os.path.join(delivery, 'expresiones', who), os.path.join(delivery, 'retratos', who + '.png'), os.path.join(delivery, 'spells', who + '.png'))
@@ -113,7 +111,7 @@ def main(delivery):
         sets[look] = (folder, os.path.join(folder, 'retrato.png'), os.path.join(folder, 'spell-card.png'))
     for who, (folder, big, spell) in sorted(sets.items()):
         base = who.split('_')[0]
-        for face in FACES:
+        for face in () if only_spells else FACES:
             for side in ('', '_r'):
                 path = os.path.join(folder, face + side + '.png')
                 if (who, face) in SKIP or not os.path.exists(path) or (side and base in PLAYERS):
@@ -127,4 +125,5 @@ def main(delivery):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else DELIVERY)
+    args = [a for a in sys.argv[1:] if a != '--spells']  # --spells: solo el arte de carta
+    main(args[0] if args else DELIVERY, '--spells' in sys.argv)

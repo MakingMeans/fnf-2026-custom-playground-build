@@ -89,11 +89,12 @@ class MajinStage extends SonicStage
 	}
 
 	/**
-	 * Endless US (W7, 23/12/2026): Majin quita vida al cantar, mas desde que aprieta, sin bajar del 10 % (el mod: 0,009 fijo casi hasta 0).
+	 * Endless US (W7, 23/12/2026): Majin quita vida al cantar, mas desde que aprieta, sin bajar del 25 % (el mod: 0,009 fijo casi hasta 0;
+	 * hasta el 25/12/2026 paraba en el 10 %, decision del usuario).
 	 * La version JP (MazinStage) se queda como en su mod.
 	 */
 	static inline final US_TURN:Float = 13300;
-	static inline final US_FLOOR:Float = 0.2;
+	static inline final US_FLOOR:Float = 0.5;
 
 	override function opponentNoteHit(note:objects.Note)
 	{

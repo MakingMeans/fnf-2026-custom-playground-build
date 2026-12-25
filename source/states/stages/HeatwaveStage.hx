@@ -24,7 +24,7 @@ import substates.GameOverSubstate;
  * shader (coresparks, firething y roaring_flame).
  *
  * La batalla de Undertale (siempre, como el mod con "mechanics"): tutorial de 0,5 a 13 s (el alma se mueve con las flechas
- * y la amarilla dispara con Z a una bomba) y ataque de 229 a 254 s (muros de huesos que ondulan, racimos de bombas que
+ * y la amarilla dispara a una bomba con la tecla de esquivar, ESPACIO, como las demas almas amarillas; en el mod, Z) y ataque de 229 a 254 s (muros de huesos que ondulan, racimos de bombas que
  * caen por la ola del muro izquierdo y Gaster Blasters). Va a 30 tics por segundo (el mod: entre 20 y 30 segun los FPS).
  * Golpes: bomba 0,1, explosion 0,1, rayo 0,3 y hueso 0,1, con 0,7 s de invulnerabilidad. Con el bot no quitan vida (no
  * mueve el alma). Cartas: la azul anula los golpes (lo que no hay que tocar), la roja los reduce y la cafe para el que
@@ -115,7 +115,7 @@ class HeatwaveStage extends DustinStage
 	// batalla
 	var battleOn:Bool;
 	var tickTime:Float;
-	var justPressedZ:Bool;
+	var justPressedShot:Bool;
 	var battleBox:HeatwaveBattleBox;
 	var idealBoxWidth:Float;
 	var idealBoxHeight:Float;
@@ -189,7 +189,7 @@ class HeatwaveStage extends DustinStage
 		battleOn = false;
 		tickTime = shakeIntensity = hudShakeX = hudShakeY = boneScrollTimer = boneAppearLeft = boneAppearRight = 0;
 		bulletCooldown = invisTimer = 0;
-		justPressedZ = cancelBlasters = ghostForced = false;
+		justPressedShot = cancelBlasters = ghostForced = false;
 		allowSoulDamage = true;
 		play.attackHits = 0;
 		soulMode = SOUL_RED;
@@ -1164,8 +1164,9 @@ class HeatwaveStage extends DustinStage
 				arrowKey.visible = true;
 			case 62:
 				lyrics.event(['Enable text history (On, Off)', '32', 0xFFFFFFFF, false]);
-				lyrics.event(['Set Color', 'PRESS Z', 0xFFFFFF00, false]);
-				lyrics.event(['Add Text', 'PRESS Z', 0xFFFFFF00, false]);
+				var press:String = 'PRESS ' + backend.InputFormatter.actionName('dodge').toUpperCase();
+				lyrics.event(['Set Color', press, 0xFFFFFF00, false]);
+				lyrics.event(['Add Text', press, 0xFFFFFF00, false]);
 			case 63:
 				arrowKey.visible = false;
 				setSoulMode(SOUL_YELLOW);
@@ -1234,7 +1235,7 @@ class HeatwaveStage extends DustinStage
 	function updateBattle(elapsed:Float)
 	{
 		if (!battleOn) return;
-		if (FlxG.keys.justPressed.Z) justPressedZ = true;
+		if (Controls.instance.justPressed('dodge')) justPressedShot = true;
 		// el indicador de las flechas sigue al alma hasta que se pulsa una
 		if (arrowKey.visible)
 		{
@@ -1251,7 +1252,7 @@ class HeatwaveStage extends DustinStage
 			tickTime -= TICK;
 			ticks++;
 			tick();
-			justPressedZ = false;
+			justPressedShot = false;
 		}
 		if (ticks == 4) tickTime = 0;
 	}
@@ -1496,7 +1497,7 @@ class HeatwaveStage extends DustinStage
 		cross.animation.finishCallback = function(_) killSprite(cross);
 		blast.animation.play('blast');
 		cross.animation.play('blast');
-		sndPreBomb.pause();
+		sndPreBomb.stop(); // en pausa lo revivia lo que reanude los sonidos
 		sndBomb.play(true);
 		shakeIntensity = 4;
 	}
@@ -1505,7 +1506,7 @@ class HeatwaveStage extends DustinStage
 	function updateBullets()
 	{
 		bulletCooldown -= TICK;
-		if (soulMode == SOUL_YELLOW && justPressedZ && bulletCooldown <= 0)
+		if (soulMode == SOUL_YELLOW && justPressedShot && bulletCooldown <= 0)
 		{
 			shoot();
 			bulletCooldown = BULLET_COOLDOWN;
@@ -1531,7 +1532,7 @@ class HeatwaveStage extends DustinStage
 					&& bullet.y < bomb.y + bomb.height)
 				{
 					bomb.ID = 0; // cuenta atras
-					sndPreBomb.play(true);
+					if (!play.isDead) sndPreBomb.play(true); // el golpe que mata abre el game over a mitad del tic: que no quede el aviso en bucle
 					break;
 				}
 			}
@@ -1686,7 +1687,7 @@ class HeatwaveStage extends DustinStage
 			cancelBlasters = true;
 			if (bombTimer != null) bombTimer.cancel();
 			if (blasterTimer != null) blasterTimer.cancel();
-			sndPreBomb.stop();
+			for (sound in [sndPreBomb, sndSegaPower, sndRainbowBeam]) sound.stop();
 		}
 		else
 		{

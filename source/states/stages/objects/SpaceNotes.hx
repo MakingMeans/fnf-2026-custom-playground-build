@@ -77,6 +77,7 @@ class SpaceNotes
 		spr.antialiasing = ClientPrefs.data.antialiasing;
 		spr.cameras = [play.camHUD];
 		play.add(spr);
+		play.mirrored.push(spr); // con Curse of the Wicked, en espejo con las flechas
 		return spr;
 	}
 
@@ -97,7 +98,7 @@ class SpaceNotes
 
 		var pos:Float = Conductor.songPosition;
 		var speed:Float = 0.45 * play.songSpeed * (ClientPrefs.data.downScroll ? -1 : 1);
-		var bot:Bool = play.cpuControlled && !missTest;
+		var bot:Bool = play.autoMechanics && !missTest;
 		var pressed:Bool = !bot && play.startedCountdown && Controls.instance.justPressed('dodge') && !play.lockAte;
 		var hit:Int = -1;
 		for (i in next...notes.length)

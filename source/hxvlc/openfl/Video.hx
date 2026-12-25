@@ -14,6 +14,12 @@ package hxvlc.openfl;
  *    apunta en la lista con dos candados separados; si el GC limpia entre los dos, nadie lo reinicia y sigue repartiendo
  *    huecos que ya son de otros. VLC se engancha unas 200 veces por segundo. Se hace todo bajo el mismo candado (en Windows
  *    es recursivo) y luego lo que haria SetTopOfStack. Prueba aparte: `docs/specs/engine-changes.md`, "Trampas conocidas".
+ *
+ * Y a veces se quedaba colgado al parar un video (25/12/2026): parar, soltar o cambiar el video espera a que acaben los hilos de
+ * VLC. Si en ese momento otro hilo (el que lee imagenes, o el propio VLC) limpiaba la memoria, los tres se esperaban en circulo: la
+ * limpieza al hilo principal, este a VLC, y VLC a la limpieza. Esas llamadas se hacen ahora en la zona libre del GC (TryGCFreeZone /
+ * TryExitGCFreeZone), que no hace esperar a la limpieza. VLC manda algun aviso desde el propio hilo que para el video:
+ * VlcThreadScope lo saca de la zona mientras dura el aviso y lo devuelve a ella al acabar.
  */
 
 import haxe.io.Bytes;
@@ -58,7 +64,9 @@ extern HxMutex *gThreadStateChangeLock; // el de hxcpp (hx/gc/Immix.cpp)
 
 struct VlcThreadScope
 {
-	VlcThreadScope(void *top)
+	bool wasFree;
+
+	VlcThreadScope(void *top) : wasFree(false)
 	{
 		hx::StackContext *ctx = hx::tlsStackContext;
 
@@ -74,12 +82,18 @@ struct VlcThreadScope
 			ctx->onThreadAttach();
 		}
 		else
+		{
+			wasFree = hx::TryExitGCFreeZone();
 			hx::SetTopOfStack((int *)top, true);
+		}
 	}
 
 	~VlcThreadScope()
 	{
 		hx::SetTopOfStack((int *)0, true);
+
+		if (wasFree)
+			hx::TryGCFreeZone();
 	}
 };')
 @:cppNamespaceCode('static int media_open(void *opaque, void **datap, uint64_t *sizep)
@@ -625,7 +639,9 @@ class Video extends openfl.display.Bitmap
 				}
 			}
 
+			untyped __cpp__('const bool hxFree = hx::TryGCFreeZone()');
 			LibVLC.media_player_set_media(mediaPlayer, mediaItem);
+			untyped __cpp__('if (hxFree) hx::TryExitGCFreeZone()');
 
 			LibVLC.media_release(mediaItem);
 
@@ -673,7 +689,9 @@ class Video extends openfl.display.Bitmap
 								}
 							}
 
+							untyped __cpp__('const bool hxFree = hx::TryGCFreeZone()');
 							LibVLC.media_player_set_media(mediaPlayer, mediaSubItem);
+							untyped __cpp__('if (hxFree) hx::TryExitGCFreeZone()');
 
 							LibVLC.media_release(mediaSubItem);
 
@@ -736,7 +754,11 @@ class Video extends openfl.display.Bitmap
 			final currentMediaItem:cpp.RawPointer<LibVLC_Media_T> = LibVLC.media_player_get_media(mediaPlayer);
 
 			if (currentMediaItem != null)
+			{
+				untyped __cpp__('const bool hxFree = hx::TryGCFreeZone()');
 				LibVLC.media_parse_stop(currentMediaItem);
+				untyped __cpp__('if (hxFree) hx::TryExitGCFreeZone()');
+			}
 		}
 	}
 
@@ -756,7 +778,11 @@ class Video extends openfl.display.Bitmap
 	public function stop():Void
 	{
 		if (mediaPlayer != null)
+		{
+			untyped __cpp__('const bool hxFree = hx::TryGCFreeZone()');
 			LibVLC.media_player_stop(mediaPlayer);
+			untyped __cpp__('if (hxFree) hx::TryExitGCFreeZone()');
+		}
 	}
 
 	/**
@@ -871,7 +897,9 @@ class Video extends openfl.display.Bitmap
 	{
 		if (mediaPlayer != null)
 		{
+			untyped __cpp__('const bool hxFree = hx::TryGCFreeZone()');
 			LibVLC.media_player_release(mediaPlayer);
+			untyped __cpp__('if (hxFree) hx::TryExitGCFreeZone()');
 			mediaPlayer = null;
 		}
 

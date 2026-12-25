@@ -1,0 +1,80 @@
+# El mapa y las pistas
+
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 25/12/2026
+> Diseño: `docs/PLAN_MAPA_Y_EVENTOS.md` §2 y §3; maquetas 20 a 24 en `.claude/mapa-hollow/` (local)
+
+En el overworld, M (mando: gatillo derecho) abre un mapa de todo lo que se conoce. Enseña lo andado y cómo llegar a cualquier sitio conocido; el resto
+de la tierra está bajo nubes. La lista de niveles (`level-list.md`) sigue siendo la de estrellas, récords y premios: el mapa no los repite.
+
+## Archivos
+
+| Archivo | Papel |
+|---|---|
+| `source/substates/WorldMapSubState.hx` | La pantalla: carta, mundo por dentro, cursor, columna de texto y banderita |
+| `source/backend/MapRoute.hx` | A qué nodos se llega, qué se conoce, la ruta más corta y lo que falta para abrirla |
+| `source/backend/MapHints.hx` | Las pistas de los tenderos: cuál toca, cuáles están dadas y sin cumplir |
+| `source/objects/map/WorldPicture.hx` | Pinta cada mundo en una imagen con las piezas de `OverworldState`, y dice dónde hay tierra y qué se ha visto |
+| `source/objects/map/MapFog.hx` | Las nubes |
+| `source/objects/map/MapMarks.hx` | Las marcas y las líneas a trazos, pintadas píxel a píxel |
+| `assets/shared/data/overworld_chart.json` | Dónde va cada recuadro y cada rótulo de la carta |
+| `assets/shared/data/overworld_hints.json` | Las diez pistas (`tools/build_map_hints.py`; ahí se cambian los textos) |
+| `source/states/ShopState.hx` | La fila de pistas de `TALK` |
+
+## Dos vistas
+
+- **Carta**: se abre aquí, con el cursor en el mundo de BF. Los ocho mundos del mapa principal, en su sitio; los otros once, en recuadros alrededor,
+  unidos por líneas de trazos de puerta a puerta. Con poco visto se acerca sola (×1,5, ×1, ×0,75 o ×0,5).
+- **Mundo por dentro** (confirmar sobre uno): al mayor aumento que quepa (×3 como mucho), con el cursor de nodo en nodo.
+
+Teclas (las que tenga puestas el jugador; el pie las dice): flechas, moverse; `ow_accept`, mirar de cerca o la ruta; `ow_back`, volver a la carta,
+quitar la ruta o cerrar; `ow_explore` (C), la banderita; `ow_levels` (L), la lista de ese mundo; `ow_map` (M), cerrar. BF no se mueve.
+
+## Qué se ve
+
+- **Nada** de un mundo que no se sabe que existe.
+- **Una nube con su forma y `???`** si solo se ha visto una puerta que lleva a él.
+- **Un mundo visitado**: 30 px alrededor de los caminos abiertos y los nodos alcanzados; el resto, bajo nubes. Los nodos sin alcanzar no se dibujan.
+- **Un mundo entero**: sin nubes, cuando se ha llegado a todos sus niveles y tiendas (palacios incluidos).
+
+No se guarda nada de esto: sale de los caminos abiertos, lo superado y `isWorldVisited`. «Alcanzado» es poder ir andando desde donde está BF, o desde el
+nodo en que empieza la partida.
+
+Marcas: torre (castillo), bolsa del color del tendero (tienda), `!` del color de su carta (interruptor), tubería o estrella (puerta), candado (camino
+cerrado), estrella pequeña (camino que pide todas las estrellas), chincheta (pista) y la cabeza de BF.
+
+## La ruta
+
+La más corta por lo abierto; si no la hay, la que menos caminos cerrados cruza. Amarilla lo abierto y roja lo cerrado; una puerta, en arco. La columna
+dice hasta tres pasos, uno por mundo, y las canciones que hay que ganar. Solo pasa por mundos visitados.
+
+## Las pistas
+
+Cada tienda tiene una fila en `TALK`: `SECRETS` (Gaster), `Rumors` (Infemme), `Gossip!` (Tetoling) y `Spoilers` (Spongephanes). Da gratis la siguiente que
+aplique: mundo visitado, secreto sin hacer y sin contar. Contarla pone su chincheta, que se quita sola al conseguirlo. Cuando ya las ha contado todas,
+repite las que faltan por hacer. En el mapa, el nodo dice de quién es la marca, su frase, qué abre y qué pide.
+
+## Invariantes (no romper)
+
+- El mapa **no dice nada** de Raymond, las llaves, la Shutdown Note ni lo que esconden los tenderos. Un cierre con llave dice solo `It is not open
+  yet`; la salida de W13 a Lost World, `The road behind the big castle is not open yet.` Una tienda sin alcanzar es `???`.
+- Usa las reglas de `OverworldData`; si cambian, el mapa cambia solo. No copiar condiciones aquí.
+- `ow_map` no puede llevar `NONE` en sus teclas por defecto (ver `level-list.md`).
+- Los mundos `zz_` no salen, y en ellos la tecla no hace nada.
+- Las imágenes de los mundos se pintan al abrirlo y se guardan (unos 6 MB) mientras no cambie nada del progreso (`progress`): volver a abrirlo no espera. El editor las olvida (`forget`).
+
+## Su tutorial
+
+Cuatro hojas (`OverworldTutorialSubState`, `atlas` a `atlas-marks`; 25/12): qué se ve y las nubes, todas las teclas, la ruta con sus dos colores y qué es cada marca. Si cambia una función del mapa, cambia ahí.
+
+## Datos
+
+`mapHints` (ids contados) y `mapFlag` (`{world, node}` o nada), en `ProgressSetter.STORY_FIELDS`.
+
+## Cómo se prueba
+
+`-overworld <mundo> -practice -map -mute` lo abre solo. Con `-map-in <mundo> [nodo]` se abre dentro de ese mundo, con la ruta a ese nodo, y con
+`-map-out` además, en la carta. `-fresh -stars <claves>` prepara cuánto se conoce. En la consola dice cuánto ha tardado en pintar.
+
+## Historial
+
+- 25/12/2026: hecho. Forma elegida por el usuario: la carta (A) con las nubes de la D sobre lo no visto.

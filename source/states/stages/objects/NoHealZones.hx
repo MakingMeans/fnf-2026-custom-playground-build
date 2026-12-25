@@ -62,7 +62,7 @@ class NoHealZones
 		heart.scrollFactor.set();
 		heart.cameras = [play.camHUD];
 		heart.alpha = 0;
-		heart.visible = !ClientPrefs.data.hideHud;
+		heart.visible = !Curses.hudHidden();
 		play.add(heart);
 	}
 

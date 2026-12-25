@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="dvd.png">
+	<SubTexture name="dvd instancia 10000" x="4" y="4" width="157" height="277"/>
+	<SubTexture name="dvd instancia 10001" x="4" y="4" width="157" height="277"/>
+	<SubTexture name="dvd instancia 10002" x="4" y="4" width="157" height="277"/>
+	<SubTexture name="dvd instancia 10003" x="4" y="4" width="157" height="277"/>
+	<SubTexture name="dvd instancia 10004" x="165" y="4" width="157" height="277"/>
+	<SubTexture name="dvd instancia 10005" x="165" y="4" width="157" height="277"/>
+	<SubTexture name="dvd instancia 10006" x="165" y="4" width="157" height="277"/>
+	<SubTexture name="dvd instancia 10007" x="165" y="4" width="157" height="277"/>
+</TextureAtlas>

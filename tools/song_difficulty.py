@@ -7,6 +7,7 @@ Es una PROPUESTA reproducible: no toca ningún mundo ni el código del juego. Es
 Uso:
     python tools/song_difficulty.py              # imprime la tabla y la fórmula
     python tools/song_difficulty.py --write      # además escribe assets/shared/data/freeplay.json
+    python tools/song_difficulty.py --orden      # en ese archivo, solo el orden de los grupos y de sus canciones
     python tools/song_difficulty.py --csv ruta   # además guarda la tabla en CSV
 
 Qué se mide (todo del chart `<canción>-hard.json`, formato Psych; el jugador son las notas con columna < 4, como en
@@ -63,42 +64,48 @@ DUSTIN = "Friday Night Dustin'"
 VOC = 'Vocaloid Pack'
 MIKU = 'Hatsune Miku: Project Funkin'
 DDTO = 'Doki Doki Takeover Plus'
+# Las canciones de cada grupo van en el orden de su mod (la lista de sus semanas o de su Freeplay), con los remixes pegados a la suya
+# (él, 24/12/2026). De dónde sale cada orden: docs/specs/freeplay.md, «Orden». El de los grupos no es el de aquí: lo pone `ordenar`.
 GROUPS = [
     ('mario_madness', "Mario's Madness", [
-        (s, MM) for s in ('golden-land', 'no-party', 'dictator', 'demise', 'paranoia', 'last-course', 'bad-day',
-                          'mario-sing-and-game-rythm-9', 'abandoned', 'unbeatable')]),
+        (s, MM) for s in (
+        'mario-sing-and-game-rythm-9', 'last-course', 'bad-day', 'dictator', 'golden-land', 'no-party', 'paranoia', 'demise',
+        'abandoned', 'unbeatable')]),
     ('sonic_exe', 'Vs Sonic.exe', [
-        (s, SONIC) for s in ('endless-jp', 'endless-us', 'found-you', 'prey', 'you-cant-run', 'chaos', 'fight-or-flight',
-                             'fatality', 'triple-trouble', 'godspeed', 'vanilla-milk', 'chocolate-milk', 'too-slow', 'hellbent')]),
+        (s, SONIC) for s in (
+        'too-slow', 'you-cant-run', 'triple-trouble', 'hellbent', 'endless-us', 'endless-jp', 'vanilla-milk', 'chocolate-milk',
+        'chaos', 'godspeed', 'fatality', 'prey', 'fight-or-flight', 'found-you')]),
     ('dustin', "Friday Night Dustin'", [
-        (s, DUSTIN) for s in ('thermal-shock', 'cornered', 'perseverance', 'broken-reality', 'bonetravaganza', 'kinemorto',
-                              'avulsion', 'you-are', 'the-uprising', 'heatwave')]),
+        (s, DUSTIN) for s in (
+        'perseverance', 'kinemorto', 'cornered', 'heatwave', 'avulsion', 'broken-reality', 'the-uprising', 'you-are',
+        'thermal-shock', 'bonetravaganza')]),
     ('gorefield', 'Gorefield', [
-        (s, 'Gorefield') for s in ('ultra-field', 'mondaylovania', 'cataclysm', 'cat-patella')]),
+        (s, 'Gorefield') for s in ('cat-patella', 'mondaylovania', 'ultra-field', 'cataclysm')]),
     ('ourple_guy', 'Vs Ourple Guy', [
-        (s, 'Vs Ourple Guy') for s in ('lore', 'midnight', 'dismantle', 'terminated', 'bite')]),
+        (s, 'Vs Ourple Guy') for s in ('dismantle', 'midnight', 'terminated', 'lore', 'bite')]),
     ('bikini_horrors', 'Bikini Horrors', [
-        (s, 'Bikini Horrors') for s in ('powerscaling', 'paracetamol', 'rempalago', 'trick-or-trouble', 'steamunlocked',
-                                        'barnacles', 'miles-de-likes', 'pop-a-corn', 'sorry-missclick', 'flintstone')]),
+        (s, 'Bikini Horrors') for s in (
+        'paracetamol', 'powerscaling', 'barnacles', 'steamunlocked', 'flintstone', 'sorry-missclick', 'pop-a-corn',
+        'miles-de-likes', 'rempalago', 'trick-or-trouble', 'pool-parti')]),
     ('vocaloid', 'Vocaloid Pack', [(s, VOC) for s in (
         'mesmerizer', 'teto-the-31st', 'looping-the-rooms', 'young-girl-a', 'baumkuchen-end-credits', 'kyu-kurarin',
-        'retry-now', 'butcher-vanity', 'bake-no-hana', 'bad-apple', 'popipo', 'monitoring', 'weathergirl', 'static',
-        'spoken-for', 'human', 'ego-renegade-boy', 'tetoris', 'hito-mania', 'medicine', 'birdbrain', 'machine-love',
-        'so-sorry', 'ievan-polkka', 'toxic-gossip-train', 'split-dance', 'rabbit-hole', 'miku', 'rolling-girl',
-        'world-is-mine', 'konton-boogie', 'im-talking-to-you', 'rot-for-clout', 'execution-clap',
-        'override', 'larping-the-rooms', 'kyu-kurarin-sekai', 'bake-no-hana-sekai', 'bad-apple-sekai',
-        'konton-boogie-sekai', 'override-sekai', 'monitoring-best-friend-remix', 'rabbit-hole-metal')]),
+        'kyu-kurarin-sekai', 'retry-now', 'butcher-vanity', 'bake-no-hana', 'bake-no-hana-sekai', 'bad-apple',
+        'bad-apple-sekai', 'popipo', 'monitoring', 'monitoring-best-friend-remix', 'weathergirl', 'static', 'spoken-for',
+        'human', 'ego-renegade-boy', 'tetoris', 'hito-mania', 'medicine', 'birdbrain', 'machine-love', 'so-sorry',
+        'ievan-polkka', 'toxic-gossip-train', 'split-dance', 'rabbit-hole', 'rabbit-hole-metal', 'miku', 'rolling-girl',
+        'world-is-mine', 'konton-boogie', 'konton-boogie-sekai', 'im-talking-to-you', 'rot-for-clout', 'execution-clap',
+        'override', 'override-sekai', 'larping-the-rooms')]),
     ('ddto', 'Doki Doki Takeover', [(s, DDTO) for s in (
-        'high-school-conflict', 'your-reality', 'poems-n-thorns', 'your-demise', 'beathoven-(natsuki-mix)',
-        "its-complicated-(sayori-mix)", 'crucify-(yuri-mix)', 'glitcher-(monika-mix)', 'epiphany',
-        'epiphany-(lyrics)')] + [('markov', 'Doki Doki Takeover: Bad Ending')]),
+        'high-school-conflict', 'your-demise', 'your-reality', 'poems-n-thorns', 'crucify-(yuri-mix)', 'beathoven-(natsuki-mix)',
+        "its-complicated-(sayori-mix)", 'glitcher-(monika-mix)', 'epiphany', 'epiphany-(lyrics)')]
+        + [('markov', 'Doki Doki Takeover: Bad Ending')]),
     ('whitty', 'V.S. Whitty', [
-        (s, 'V.S. Whitty X-PANSION') for s in ('lo-fight', 'overhead', 'ballistic', 'lo-fight-erect', 'overhead-erect')]),
+        (s, 'V.S. Whitty X-PANSION') for s in ('lo-fight', 'lo-fight-erect', 'overhead', 'overhead-erect', 'ballistic')]),
     ('mid_fight_masses', 'Mid-Fight Masses', [
-        (s, 'Mid-Fight Masses') for s in ('casanova', 'parish', 'worship', 'zavodila', 'gospel')]),
+        (s, 'Mid-Fight Masses') for s in ('parish', 'worship', 'zavodila', 'gospel', 'casanova')]),
     ('pibby', 'Pibby: Apocalypse', [
-        (s, 'Pibby: Apocalypse') for s in ('suffering-siblings', 'no-hero-remix', 'suffering-siblings-v3')]),
-    ('entity', 'Entity', [(s, 'Entity') for s in ('promenade', 'shotgun-shell', 'parasite', 'godrays')]),
+        (s, 'Pibby: Apocalypse') for s in ('suffering-siblings', 'suffering-siblings-v3', 'no-hero-remix')]),
+    ('entity', 'Entity', [(s, 'Entity') for s in ('shotgun-shell', 'parasite', 'godrays', 'promenade')]),
     ('hit_single', 'Hit Single', [(s, 'Hit Single') for s in ('ursed', 'let-there-be-light', 'silly-billy')]),
     ('touhou_funkin', "Touhou Funkin'", [
         (s, "Touhou Funkin'") for s in ('lunadial', 'flowering-night', 'night-of-nights', 'scarlet')]),
@@ -108,12 +115,14 @@ GROUPS = [
     ('funky_murder_night', 'Funky Murder Night', [
         (s, 'Funky Murder Night') for s in ('space-girl', 'mortal-dash', 'red-terror')]),
     ('copy_paste', 'FNF 2024 Copy-Paste', [
-        (s, 'FNF 2024 Copy-Paste') for s in ('night-of-nights-(classic)', 'su-vecindad', 'blackened', 'power-hour', 'daisuki')]
         # Future Sound y Fantasy Girl 01 son de este mod: pasan aquí desde Extras (20/12/2026, decisión suya)
-        + [('future-sound', MIKU), ('fantasy-girl-01', MIKU)]),
-    ('mew_mew', 'Mew4Mew', [(s, 'Mew4Mew') for s in ('cutie-mew-mew-magic', 'mew-4-mew', 'mew-4-mew-(meaner-mix)')]),
+        ('power-hour', 'FNF 2024 Copy-Paste'), ('future-sound', MIKU), ('fantasy-girl-01', MIKU)]
+        + [(s, 'FNF 2024 Copy-Paste') for s in ('night-of-nights-(classic)', 'su-vecindad', 'blackened', 'daisuki')]),
+    ('mew_mew', 'Mew4Mew', [(s, 'Mew4Mew') for s in ('mew-4-mew', 'mew-4-mew-(meaner-mix)', 'cutie-mew-mew-magic')]),
     # con TR-BK y Killbind (Raymond) ya son tres: sale de Extras (24/12/2026, decisión suya)
-    ('evil_bk', 'Evil B01-K1LL3R', [(s, 'Evil B01-K1LL3R') for s in ('launch-sequence', 'tr-bk', 'killbind')]),
+    # la del duelo de Femme (24/12/2026): un mod de una canción, pero con su portada
+    ('goddess_femme', 'Goddess Reflux Funkin', [('swings-hell-tequilla', 'Goddess Reflux Funkin')]),
+    ('evil_bk', 'Evil B01-K1LL3R', [(s, 'Evil B01-K1LL3R') for s in ('tr-bk', 'killbind', 'launch-sequence')]),
     ('extras', 'Extras', [
         ('akage-reimagined', 'Akage Reimagined'), ('oeea', 'Vs OEEA Cat'), ('ghost-train', 'Ghost Train'),
         ('hakurei-ii', 'Hakurei II'), ('termination', 'QT'), ('atrocity', 'Atrocity Fan Sprites'),
@@ -153,6 +162,8 @@ TRAMPA = {'Bad Poison', 'Phantom Note', 'Ring Note', 'Glitch', 'GlitchAltSing', 
 # («saltar el vídeo con ESPACIO», decorados, filtros...).
 # ---------------------------------------------------------------------------------------------------------------
 MECANICAS = {
+    'pool-parti': [('Four phases', 0.6), ('Moving arrows', 0.5), ('Videos', 0)],
+    'swings-hell-tequilla': [('Misses x2', 0.6), ('Health drain', 0.4), ('Moving arrows', 0.5)],
     'fatality': [('Mouse popups', 1.2), ('Moving window', 0.5)],
     'avulsion': [('Misses x2', 0.6), ('Health drain', 0.4)],
     'bonetravaganza': [('Misses x2', 0.6), ('Bones cover arrows', 0.5)],
@@ -243,6 +254,12 @@ DECIDIDAS.update({
     'crucify-(yuri-mix)': 5, 'let-there-be-light': 7, 'atrocity': 5, 'launch-sequence': 6,
     'rolling-girl': 6,  # W7
 })
+# Su repaso de W1 a W5 (25/12/2026): Mortal Dash se queda en 6
+DECIDIDAS.update({'avulsion': 4, 'cutie-mew-mew-magic': 5, 'found-you': 7, 'cornered': 5})
+# Y de W6 a W10, el mismo dia
+DECIDIDAS.update({'mondaylovania': 6, 'chaos': 5, 'silly-billy': 6, 'terminated': 4, 'steamunlocked': 6})
+# Y de W11 a Lost World
+DECIDIDAS.update({'perfect-math': 5, "its-complicated-(sayori-mix)": 4, 'shotgun-shell': 4, 'broken-reality': 9, 'unbeatable': 10})
 MECANICAS['paranoia'] = [('Closing darkness', 0.0), ('Jump shells: SPACE', 0.0), ('Mirrored screen', 0.5)]
 MECANICAS['glitcher-(monika-mix)'] = [('Swapping sides', 0.0), ('Pixel flips', 0.0)]
 MECANICAS['cutie-mew-mew-magic'] = [('Moving arrows', 0.0), ('Swapped sides', 0.2)]
@@ -290,6 +307,15 @@ for _s, _tags in {
     'terminated': ['No healing in fire'],
 }.items():
     MECANICAS[_s] = MECANICAS.get(_s, []) + [(_t, 0.0) for _t in _tags]
+# plan del 24/12/2026: almas, hojas de dibujo, 6 teclas a mitad y Bite sin cura
+for _tag, _list in {
+    'Soul battle': 'cornered kinemorto world-of-chaos birdbrain perseverance mondaylovania',
+    'Tracing pages': 'weathergirl teto-the-31st bake-no-hana ievan-polkka-bf-mix terminated',
+    '6 keys halfway': 'scarlet oeea night-of-nights rabbit-hole lunadial',
+    'No healing': 'bite',
+}.items():
+    for _s in _list.split():
+        MECANICAS[_s] = MECANICAS.get(_s, []) + [(_tag, 0.0)]
 
 ETIQUETAS = ['Fácil', 'Normal', 'Difícil', 'Muy difícil', 'Extrema']
 
@@ -473,9 +499,70 @@ def resumen(res):
         print('  %2d  %3d  %s' % (d, n, '#' * n))
 
 
+def llegada():
+    """Canción -> (niveles que hay que pasar antes de su nodo, pasos andando desde el primero de W1). Va por oleadas: en cada una se
+    supera todo lo que ya se alcanza, con las reglas de `world_graph.py`."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import world_graph as wg
+    game = wg.Game()
+    pasos, cola = {wg.START: 0}, [wg.START]
+    for aqui in cola:
+        for otro in [o for _, _, o in game.edges.get(aqui, [])] + ([game.doors[aqui]] if aqui in game.doors else []):
+            if otro not in pasos:
+                pasos[otro] = pasos[aqui] + 1
+                cola.append(otro)
+    hechos, vistos, ola, n = set(), {wg.START[0]}, {}, 0
+    while True:
+        alcanza = game.reach(wg.START, hechos, vistos)
+        ahora, mundos = game.to_do(alcanza, hechos), {k[0] for k in alcanza}
+        if ahora == hechos and mundos <= vistos:
+            break
+        ola.update({k: n for k in ahora - hechos})
+        hechos, vistos, n = hechos | ahora, vistos | mundos, n + 1
+    res = {}
+    for k, nodo in game.node.items():
+        for s in (nodo.get('song'), nodo.get('remix')):
+            if s and k in ola:
+                res[s] = min(res.get(s, (999, 999)), (ola[k], pasos[k]))
+    return res
+
+
+def ordenar():
+    """Los grupos por lo pronto que sale en el mapa su primera canción (él, 24/12/2026). Evil B01 abre la lista, porque TR-BK se juega
+    con Raymond antes de llegar al mapa, y Extras la cierra; dentro de Extras, lo mismo con cada mod."""
+    cuando = llegada()
+    primera = lambda songs: min(cuando.get(s, (999, 999)) for s, _ in songs)
+    grupos = []
+    for gid, gname, songs in GROUPS:
+        if gid == 'extras':
+            mods = {}
+            for s, mod in songs:
+                mods.setdefault(mod, []).append((s, mod))
+            songs = [x for grupo in sorted(mods.values(), key=primera) for x in grupo]
+        grupos.append((gid, gname, songs))
+    return sorted(grupos, key=lambda g: (g[0] != 'evil_bk', g[0] == 'extras', primera(g[2])))
+
+
+def grupos_json():
+    return [{'id': gid, 'name': gname, 'songs': [s for s, _ in songs]} for gid, gname, songs in ordenar()]
+
+
+def reordenar():
+    """Solo el orden: los datos de cada canción se quedan como están."""
+    with open(OUT, encoding='utf-8') as f:
+        data = json.load(f)
+    antes = sorted(s for g in data['groups'] for s in g['songs'])
+    data['groups'] = grupos_json()
+    assert antes == sorted(s for g in data['groups'] for s in g['songs']), 'el Freeplay no tiene las mismas canciones que GROUPS'
+    with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    for g in data['groups']:
+        print('%-24s %s' % (g['name'], ', '.join(g['songs'])))
+
+
 def escribir(res):
-    data = {'hidden': OCULTAS, 'groups': [{'id': gid, 'name': gname, 'songs': [s for s, _ in songs]} for gid, gname, songs in GROUPS],
-            'songs': {}}
+    data = {'hidden': OCULTAS, 'groups': grupos_json(), 'songs': {}}
     for gid, _, songs in GROUPS:
         for s, _ in songs:
             r = res[s]
@@ -490,6 +577,8 @@ def escribir(res):
 
 
 def main():
+    if '--orden' in sys.argv:
+        return reordenar()
     res = calcular()
     tabla(res)
     resumen(res)

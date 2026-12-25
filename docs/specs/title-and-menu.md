@@ -1,6 +1,6 @@
 # Intro, portada, menú principal y logros
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 20/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 25/12/2026
 
 Las pantallas propias del juego, todas al estilo de Hakurei II desde el 18/12/2026, como el Freeplay (su fondo, sus letras y sus colores): la **intro y
 la portada** siguen el guion de ocho fotogramas `INTRO_MENU_A.png`; el **menú principal** es la maqueta D sin cerezos, y los **logros**, la B (todo en
@@ -12,7 +12,7 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 | Archivo | Papel |
 |---|---|
 | `source/states/TitleState.hx` | Intro y portada |
-| `source/states/MainMenuState.hx` | Menú principal (`OPTIONS`: id, nombre, descripción y visiones de cada opción) |
+| `source/states/MainMenuState.hx` | Menú principal (`ALL`: id, nombre, descripción y visiones de cada opción; `OPTIONS`, las que se ven) |
 | `source/states/AchievementsMenuState.hx` | Logros: cuadrícula de iconos y ficha del elegido; `ResetAchievementSubstate` borra uno |
 | `source/objects/HakureiStyle.hx`, `source/objects/HakureiBackground.hx` | El estilo de Hakurei II, común con el Freeplay: colores, letras (Airnt y Eurostile), logo, barras, brillo y el fondo con su shader (`shaders/hakurei-menu.frag`) |
 | `source/backend/MenuBeat.hx` | El compás de `freakyMenu`: en qué golpe va la música y el latido del anillo |
@@ -62,7 +62,7 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
   en rosa, que gira despacio y late con la música; dentro, la visión, recortada en círculo para no tapar sus letras.
 - Arriba a la izquierda, «Friday Night Funkin'» y «♪ Playground 2026» en rosa. Debajo, la lista grande (Airnt 44): la elegida en rosa y 25 px a la
   derecha; las demás, blancas al 60 %. Debajo del anillo, la descripción de la opción; abajo a la derecha, la versión.
-- Opciones: Story Mode, Freeplay, Codes, Extras, Achievements, Credits y Options (Mods se quitó el 18/12/2026). Arriba y abajo, la rueda o el ratón las cambian.
+- Opciones: Story Mode, Freeplay, Codes, **Danmakus** (era Extras hasta el 25/12/2026; por dentro sigue siendo `extras`), Achievements, Credits y Options (Mods se quitó el 18/12/2026). **Credits no sale hasta ver un final** (`credits.md`). Arriba y abajo, la rueda o el ratón las cambian.
 - Las opciones con varias visiones se turnan solas cada 4,2 s; izquierda y derecha las pasan a mano.
 - **Llegada desde la portada** (`fromTitle`): el logo va del centro a su esquina (0,6 s) y las opciones entran detrás desde muy a la izquierda, una cada
   0,1 s, como en Hakurei II, mientras el anillo crece hasta su sitio. Desde los logros, todo por la izquierda y más corto. Detrás de un fundido, ya montado.
@@ -86,7 +86,7 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
   fuera Toaster Gamer), exploración (Welcome to the Warp Zone, Click!, Open the Box, Something's Off...), cada mundo con su castillo, todo al 100 % y
   su danmaku sin que te den y sin bombas (`world1_castle`, `_complete`, `_nohit`, `_nobomb`: Let There Be Victory, Pure Harmony, Untouched Wings,
   No Fireworks; W2 y W3 desde el 21/12/2026: Over the Edge, Not a Stone Unturned, Light on the Rocks, Bare Hands y Forged in Blue, Iron to the Core, Blue Steel, No Sparks Flew), de star power
-  (`star_power_1`, `_8`, `_30`, `_50`, `_67`, `_70` y `_120`: A Star Is Born, Star Collector, Constellation, Halfway to the Sky, Six Seven Stars, Seventy Shining, Every Star in the Sky; desde el 24/12/2026, `_200`, `_350` y `_408`: Respect, Brighter Than Her y There Are No More Stars) y Raymond (sus cuatro finales, ocultos: `raymond_bad1` a `_bad3` y `raymond_good`; y Shady Download, `raymond_met`, oculto: con su primera sesión acabada, al llegar al menú principal, 24/12/2026) y muertes (First Blue Balls, Getting Used to It con 10, Still Standing? con 50 y Six Seven con 67, con contador).
+  (`star_power_1`, `_8`, `_30`, `_50`, `_67`, `_70` y `_120`: A Star Is Born, Star Collector, Constellation, Halfway to the Sky, Six Seven Stars, Seventy Shining, Every Star in the Sky; desde el 24/12/2026, `_200`, `_350` y `_420` (`_408` hasta el 25/12): Respect, Brighter Than Her y There Are No More Stars) y Raymond (sus cuatro finales, ocultos: `raymond_bad1` a `_bad3` y `raymond_good`; y Shady Download, `raymond_met`, oculto: con su primera sesión acabada, al llegar al menú principal, 24/12/2026) y muertes (First Blue Balls, Getting Used to It con 10, Still Standing? con 50 y Six Seven con 67, con contador; y desde el 24/12/2026 los de los vídeos del game over de Vocaloid, Number One Princess y Teto Territory, `songs.md`).
 - Cuándo: los de exploración, los de star power (`OverworldData.starPower()` ≥ el escalón, `Achievements.STAR_POWER_STEPS`) y los de cada mundo, al entrar al mapa si la partida ya los cumple (`OverworldState.checkAchievements`; Open the Box,
   también al empezar una canción del mapa con objetos en uso o al usar el Skip Ticket); los del danmaku, al ganarlo (`DanmakuState.win`, el
   `castle<N>` de cada mundo, sin bot); las muertes, en cada game over de una canción sin botplay (`PlayState.countDeath`; no las del danmaku).
@@ -136,3 +136,4 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 | 19/12/2026 | Las tres visiones de EXTRAS, del danmaku nuevo (pantalla de elegir, oleadas y Daiyousei) |
 | 21/12/2026 | Logros en cuadrícula de diez por fila (dos a la vista, barra a la derecha; arriba y abajo cambian de fila) y los ocho de Psych redibujados a nuestro estilo |
 | 21/12/2026 | Logros de W2 y W3 y siete de star power (el de 120 no se alcanza con las 50 estrellas de hoy) |
+| 25/12/2026 | CREDITS, escondido hasta ver un final; EXTRAS pasa a DANMAKUS; las 18 visiones, rehechas con el juego de hoy (mundos, canciones que eligió, bombas y créditos) |

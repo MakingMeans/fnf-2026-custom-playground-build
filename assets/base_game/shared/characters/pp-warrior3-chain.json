@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "sw_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-6.0,
+				-13.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "sw_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-5.0,
+				-13.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "sw_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-36.0,
+				-4.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "sw_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-22.0,
+				37.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "sw_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-40.0,
+				38.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/sw_sprite",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-bfinfinete",
+	"flip_x": true,
+	"healthbar_colors": [
+		0,
+		1,
+		251
+	],
+	"camera_position": [
+		240.0,
+		248.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.0,
+	"vocals_file": ""
+}

@@ -168,7 +168,7 @@ class MewStage extends BaseStage
 	{
 		var down:Bool = ClientPrefs.data.downScroll;
 		var y:Float = down ? 70 : 590;
-		var hidden:Bool = ClientPrefs.data.hideHud;
+		var hidden:Bool = Curses.hudHidden();
 		barFrame = image('healthBar', 0, 0, 0.85);
 		barFrame.updateHitbox();
 		barFrame.screenCenter(X);

@@ -179,10 +179,8 @@ class ThermalShockExtra extends SongExtra
 		}
 		Paths.sound('w13/chill');
 		zones = healZones(SongExtras.zones('thermal-shock', 'noHeal'));
-		soul = new SoulPhase(play, camOther);
-		soul.damage = 0.3;
-		soul.windows = SongExtras.zones('thermal-shock', 'soul').map(z -> [z[0] / 1000, z[1] / 1000]);
-		meter = new SongMeter(play, 'w13/thermometer', false, true, 0xFF66D9FF, 0xFFFF3B1F);
+		soul = SoulPhase.forSong(play, camOther, 'thermal-shock');
+		meter = new SongMeter(play, 'red', 'shock', false, true);
 		meter.onFull = function() FlxG.sound.play(Paths.sound('w1x/boom'), 0.8);
 	}
 
@@ -273,10 +271,8 @@ class BlackenedExtra extends SongExtra
 			FlxG.sound.play(Paths.sound('w12/caught'), 0.8);
 			if (ClientPrefs.data.flashing) camGame.flash(0x99FF0020, 0.4, null, true);
 		};
-		soul = new SoulPhase(play, camOther);
-		soul.damage = 0.3;
+		soul = SoulPhase.forSong(play, camOther, 'blackened');
 		soulZones = SongExtras.zones('blackened', 'soul');
-		soul.windows = soulZones.map(z -> [z[0] / 1000, z[1] / 1000]);
 	}
 
 	function hud(spr:FlxSprite):FlxSprite
@@ -330,15 +326,15 @@ class ShotgunShellExtra extends SongExtra
 
 	override function createPost()
 	{
-		shells = new SongCounter(play, 'w13/shells', 6, 24, 200, 46, 2, 72);
+		shells = new SongCounter(play, 'w13/shells', 6, 14, 226, 96, 1, 132, 3);
 		shells.streak = 25;
 		shells.hideBar();
 		shells.onLose = function(_) FlxG.sound.play(Paths.sound('w13/pump'), 0.6);
 		shots = new SpaceAttacks(play, 'w13/shot', SongExtras.times('shotgun-shell', 'shots'), 620);
 		shots.damage = 0;
-		shots.arc = 10;
+		shots.aim = true;
 		shots.onWarn = function() FlxG.sound.play(Paths.sound('w13/pump'), 0.9);
-		shots.onThrow = function()
+		shots.onStrike = function()
 		{
 			FlxG.sound.play(Paths.sound('w13/shot'), 0.7);
 			camGame.shake(0.012, 0.2);
@@ -348,7 +344,7 @@ class ShotgunShellExtra extends SongExtra
 	}
 
 	override function goodNoteHit(note:Note) if (shells != null && SongExtra.counts(note)) shells.hit();
-	override function noteMiss(note:Note) if (shells != null) shells.lose();
+	override function noteMiss(note:Note) if (shells != null && !play.ignoredLong(note)) shells.lose();
 	override function noteMissPress(direction:Int) if (shells != null) shells.lose();
 
 	override function update(elapsed:Float)

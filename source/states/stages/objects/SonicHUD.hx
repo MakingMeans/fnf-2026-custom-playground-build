@@ -105,7 +105,7 @@ class SonicHUD
 		for (part in parts)
 		{
 			part.cameras = [play.camHUD];
-			if (ClientPrefs.data.hideHud) part.visible = false;
+			if (Curses.hudHidden()) part.visible = false;
 			play.insert(play.members.indexOf(play.comboGroup), part);
 		}
 		for (part in [bg, playerFill, opponentFill, separator, frame])

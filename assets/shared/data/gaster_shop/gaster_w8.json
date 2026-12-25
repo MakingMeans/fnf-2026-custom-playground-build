@@ -1,49 +1,40 @@
 {
+	"owner": "phanes",
+	"music": "shops/spongephanes",
+	"volume": 0.6,
 	"first": [
 		{
-			"text": "SAND. SUN. SALT WATER.",
-			"face": "goofy"
+			"text": "Welcome, welcome!\nFront row is free.\nThe rest is not.",
+			"face": "wave"
 		},
 		{
-			"text": "I DO NOT CARE FOR\nANY OF THEM.",
-			"face": "talk"
+			"text": "Sun, sand, and ME.\nWhat else do you need?",
+			"face": "excited"
 		},
 		{
-			"text": "THE SEA BROUGHT YOU\nTO THESE ISLANDS.",
-			"face": "surprised"
-		},
-		{
-			"text": "A STAR, FAR FROM HERE,\nLEADS TO A WORLD LONG LOST.",
-			"face": "scary"
+			"text": "All you see is part of the\nshow. And it is on sale!",
+			"face": "cool"
 		}
 	],
 	"return": [
 		{
-			"text": "SUNBURNED ALREADY?",
-			"face": "goofy"
-		},
-		{
-			"text": "THE BRIDGE PAST THE LAGOON\nENDS UNDER THE FALLS.",
-			"face": "focus"
+			"text": "My favorite audience!\nWell. My only audience.",
+			"face": "wave"
 		}
 	],
 	"talk": [
 		{
-			"name": "THIS PLACE",
+			"name": "This place",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "SUN. SAND.\nPEOPLE PRETENDING\nTO BE SOMEONE ELSE.",
-							"face": "talk"
+							"text": "Everybody here pretends\nto be somebody else.",
+							"face": "default_talk"
 						},
 						{
-							"text": "THEY ARE HAVING\nA WONDERFUL TIME.",
-							"face": "focus"
-						},
-						{
-							"text": "I DO NOT UNDERSTAND IT.",
-							"face": "goofy"
+							"text": "I have never felt\nso at home!",
+							"face": "excited"
 						}
 					]
 				},
@@ -51,37 +42,29 @@
 					"beaten": "world8::castillo-final",
 					"lines": [
 						{
-							"text": "THE LAGOON CASTLE\nIS YOURS.",
-							"face": "surprised"
+							"text": "You closed the lagoon\ncastle! What a number!",
+							"face": "excited"
 						},
 						{
-							"text": "DO NOT LET IT\nGO TO YOUR HEAD.",
-							"face": "talk"
-						},
-						{
-							"text": "OR YOUR SWIMSUIT.",
-							"face": "goofy"
+							"text": "I would have added\nfireworks. And me.",
+							"face": "cool"
 						}
 					]
 				}
 			]
 		},
 		{
-			"name": "THE CARDS",
+			"name": "The cards",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "THE ORANGE SWITCH\nIS ON THIS COAST.",
-							"face": "talk"
+							"text": "A card is a prop!\nAnd you get one hand.",
+							"face": "default_talk"
 						},
 						{
-							"text": "ITS CARD MAKES THE\nSTAKES HIGHER.",
-							"face": "focus"
-						},
-						{
-							"text": "BRING A STEADY HAND.",
-							"face": "scary"
+							"text": "Pick the one that\nfits the scene.",
+							"face": "up_talk"
 						}
 					]
 				},
@@ -89,88 +72,436 @@
 					"cards": 6,
 					"lines": [
 						{
-							"text": "YOU HAVE MOST\nOF THEM NOW.",
-							"face": "surprised"
-						},
-						{
-							"text": "A GOOD HAND.",
-							"face": "talk"
-						},
-						{
-							"text": "DO NOT FOLD IT.",
-							"face": "goofy"
+							"text": "A full deck, almost!\nThat is showmanship!",
+							"face": "excited"
 						}
 					]
 				}
 			]
 		},
 		{
-			"name": "STAR POWER",
+			"name": "Her",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "MY DEAREST ITEM HERE\nASKS NINETY STARS.",
-							"face": "focus"
+							"text": "Her? Terrible actress.\nShe never leaves the stage.",
+							"face": "cool"
 						},
 						{
-							"text": "A SHARD OF A STAR.\nSTARS FOR STARS.",
-							"face": "talk"
+							"text": "Next question! Buy\nsomething! Anything!",
+							"face": "excited"
 						}
 					]
 				},
 				{
-					"stars": 90,
+					"won": true,
 					"lines": [
 						{
-							"text": "NINETY STARS.",
-							"face": "surprised"
+							"text": "I shared a stage\nwith her. Once.",
+							"face": "feelings"
 						},
 						{
-							"text": "I HAD NOT PLANNED\nFOR THIS.",
-							"face": "focus"
+							"text": "She forgot nothing. She\nremembers EVERY line.",
+							"face": "worried"
 						},
 						{
-							"text": "THE SHELF IS OPEN.",
-							"face": "talk"
+							"text": "But she never learned\nhow to walk off.",
+							"face": "triste_talk"
+						},
+						{
+							"text": "You can wait forever for\nher to bow and leave.",
+							"face": "default_talk"
+						},
+						{
+							"text": "Somebody else has to\ndrop the curtain.",
+							"face": "up_talk"
 						}
 					]
 				}
 			]
 		},
 		{
-			"name": "YOU",
+			"name": "The others",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "I DO NOT SWIM.",
-							"face": "talk"
+							"text": "The one at the bar is\nmy biggest fan! She\nalways looks away. Shy!",
+							"face": "cool"
 						},
 						{
-							"text": "I HAVE FALLEN INTO\nWORSE THINGS\nTHAN WATER.",
-							"face": "focus"
+							"text": "The gray one has never\nlaughed. NEVER. I am\nworking on it.",
+							"face": "worried"
 						}
 					]
 				},
 				{
-					"stars": 100,
+					"won": true,
 					"lines": [
 						{
-							"text": "A LONG TIME AGO\nI LOOKED TOO DEEP.",
-							"face": "focus"
+							"text": "The seamstress makes my\ncostumes. I promised\nher a part.",
+							"face": "feelings"
 						},
 						{
-							"text": "NOW I SELL BERRIES.",
-							"face": "goofy"
+							"text": "There were five of us on\nopening night.",
+							"face": "default_talk"
 						},
 						{
-							"text": "IT IS BETTER.",
-							"face": "talk"
+							"text": "One of us wanted\nALL the parts.",
+							"face": "triste_talk"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The plan",
+			"chapters": true,
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "The plan? A world tour!\nFive stars, one company!",
+							"face": "excited"
+						},
+						{
+							"text": "My lagoon was the\nintermission. Best part!",
+							"face": "cool"
+						},
+						{
+							"text": "And the falls next door:\nold acts in, new acts out.",
+							"face": "default_talk"
+						}
+					]
+				},
+				{
+					"lines": [
+						{
+							"text": "Our producer? Alex, from\nAnthropic. Too much time,\nfar too many tokens.",
+							"face": "default_talk"
+						},
+						{
+							"text": "He wanted to be billed as\nTHE SIX SEVEN GUY.",
+							"face": "worried"
+						},
+						{
+							"text": "I once wore a banana.\nEven I have limits.",
+							"face": "feelings"
+						},
+						{
+							"text": "It says ALEX on the poster.",
+							"face": "cool"
+						}
+					]
+				},
+				{
+					"won": true,
+					"lines": [
+						{
+							"text": "She was the best writer\nwe had. I mean it.",
+							"face": "feelings"
+						},
+						{
+							"text": "Then she wrote an ending\nwhere nobody goes home.",
+							"face": "worried"
+						},
+						{
+							"text": "Not the actors.\nNot the audience.",
+							"face": "triste_talk"
+						},
+						{
+							"text": "We told her to cut it.\nShe said: of course, dear.",
+							"face": "default_talk"
+						}
+					]
+				},
+				{
+					"keepsake": true,
+					"lines": [
+						{
+							"text": "It was our anniversary.\nBig stage, by the stars.",
+							"face": "feelings"
+						},
+						{
+							"text": "I called her up to say\na few words. ME.",
+							"face": "triste_talk"
+						},
+						{
+							"text": "She had my bear by then.\nShe had all four.",
+							"face": "worried"
+						},
+						{
+							"text": "The lights went out. When\nthey came back: castles.",
+							"face": "triste_talk"
+						}
+					]
+				},
+				{
+					"all": true,
+					"lines": [
+						{
+							"text": "When nobody is in, I still\ndo the voices. All five.",
+							"face": "feelings"
+						},
+						{
+							"text": "Hers is the hardest.\nShe used to laugh in it.",
+							"face": "triste_talk"
+						},
+						{
+							"text": "If you close her show, be\nkind. It was a good one.",
+							"face": "default_talk"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The singers",
+			"variants": [
+				{
+					"won": true,
+					"lines": [
+						{
+							"text": "The extras? Wonderful\npeople! Very natural!",
+							"face": "excited"
+						},
+						{
+							"text": "They do not know there\nis an audience. Ha! Art!",
+							"face": "cool"
 						}
 					]
 				}
 			]
 		}
-	]
+	],
+	"lines": {
+		"offer": [
+			{
+				"text": "Step right up!\nEverything must go!\nExcept me.",
+				"face": "wave"
+			},
+			{
+				"text": "What will it be?\nA souvenir? An encore?",
+				"face": "excited"
+			}
+		],
+		"offer_cursed": {
+			"text": "Who flipped you over?\nI can paint over that!",
+			"face": "worried"
+		},
+		"offer_smell": {
+			"text": "That curse! What a\nprop! Not mine, sadly.",
+			"face": "worried"
+		},
+		"idle": [
+			{
+				"text": "The show goes on!",
+				"face": "excited"
+			},
+			{
+				"text": "No photos, please.\nFine, one photo.",
+				"face": "cool"
+			},
+			{
+				"text": "Do not be shy!\nI never am.",
+				"face": "default_talk"
+			}
+		],
+		"talk": [
+			{
+				"text": "An interview? For ME?\nAsk away!",
+				"face": "excited"
+			}
+		],
+		"leave": [
+			{
+				"text": "Leaving before\nthe encore?!",
+				"face": "sad_wave"
+			},
+			{
+				"text": "You have been a\nlovely audience!",
+				"face": "sad_wave"
+			}
+		],
+		"bought": [
+			{
+				"text": "SOLD! To the one\nin the red cap!",
+				"face": "excited"
+			},
+			{
+				"text": "A round of applause\nfor the buyer!",
+				"face": "excited"
+			}
+		],
+		"sold": [
+			{
+				"text": "It goes straight into\nmy next number!",
+				"face": "cool"
+			}
+		],
+		"poor": {
+			"text": "That will not even\npay for the poster.",
+			"face": "triste_talk"
+		},
+		"full": {
+			"text": "Your hands are full!\nSell me a prop first.",
+			"face": "worried"
+		},
+		"nothing": {
+			"text": "Empty pockets? What a\nminimalist performance.",
+			"face": "feelings"
+		},
+		"not_yet": {
+			"text": "That one is for stars!\nBring me {STARS} of them.",
+			"face": "up_talk"
+		},
+		"pure": {
+			"text": "No curse on you!\nHow... undramatic.",
+			"face": "feelings"
+		},
+		"poor_pray": {
+			"text": "Paint is not free!\nBring more EXP.",
+			"face": "triste_talk"
+		},
+		"pray_none": {
+			"text": "Not my kind of trick.\nAsk one of the others!",
+			"face": "worried"
+		},
+		"prayed": {
+			"text": "One coat of paint and...\ngone! Next act!",
+			"face": "excited"
+		},
+		"prayed_all": {
+			"text": "Good as new! She will\nwant her prop back.",
+			"face": "cool"
+		},
+		"ask_one": {
+			"text": "{ITEM}, for {PRICE}!\nGoing once, going twice...",
+			"face": "default_talk"
+		},
+		"ask_some": {
+			"text": "{QTY} of them, for {PRICE}!\nGoing once, going twice...",
+			"face": "default_talk"
+		},
+		"ask_many": {
+			"text": "{PRICE} EXP each!\nHow many, my friend?",
+			"face": "default_talk"
+		},
+		"ask_sell": {
+			"text": "For you, {PRICE} EXP!\nIt will be famous.",
+			"face": "default_talk"
+		},
+		"ask_pray": {
+			"text": "Hold still.\nI paint right over it.",
+			"face": "feelings"
+		},
+		"challenge": [
+			{
+				"text": "Wait, wait. I know that\nface. You are a PERFORMER!",
+				"face": "excited"
+			},
+			{
+				"text": "Then we settle this\nlike performers.",
+				"face": "cool"
+			}
+		],
+		"ask_duel": {
+			"text": "You, me, a pool, and nine\nminutes of my best material.\nNobody leaves early!",
+			"face": "excited"
+		},
+		"refused": {
+			"text": "Stage fright? Happens\nto everyone. Not to me.",
+			"face": "feelings"
+		},
+		"pray_first": {
+			"text": "That is MY kind of trick!\nBut I do not work for\njust anyone.",
+			"face": "cool"
+		},
+		"won": [
+			{
+				"text": "WHAT a finale! They are\nthrowing flowers!\nOr tomatoes!",
+				"face": "excited"
+			},
+			{
+				"text": "You earned a look\nbackstage. The good\nprops are out now.",
+				"face": "cool"
+			},
+			{
+				"text": "And if somebody flips\nyour arrows, come here.\nI know how it is done.",
+				"face": "default_talk"
+			}
+		],
+		"lost": [
+			{
+				"text": "And... CUT!\nYou missed your cue.",
+				"face": "sad_wave"
+			},
+			{
+				"text": "No charge! We can go\nagain any time you like.",
+				"face": "default_talk"
+			}
+		],
+		"hints_none": [
+			{
+				"text": "That's all, folks!\nNo more secrets tonight!"
+			}
+		],
+		"hints_further": [
+			{
+				"text": "Stay tuned!\nExplore more!"
+			}
+		],
+		"keepsake": [
+			{
+				"text": "Pooky?! Oh.\nOh, look at him.",
+				"face": "feelings"
+			},
+			{
+				"text": "First joke I ever got.\nShe laughed so hard.",
+				"face": "sad_wave"
+			},
+			{
+				"text": "I gave him to her on\nclosing night. My closing.",
+				"face": "triste_talk"
+			},
+			{
+				"text": "Take him with you. He has\nthree friends out there.",
+				"face": "up_talk"
+			}
+		]
+	},
+	"words": {
+		"not_mine": "not mine",
+		"ask": "{WHO} can lift that one.",
+		"sell_on": "You are using it right now.",
+		"sell_unique": "There is no other like it.",
+		"buy": "",
+		"sell": "",
+		"pray": "",
+		"talk": "",
+		"leave": "",
+		"cheap": "For you, 15% off!",
+		"dear": "20% more. Nobody skips\nmy show!",
+		"wants": "What a prop! 50% more!",
+		"dislikes": "So dull. Half price.",
+		"sell_normal": "He sells them for much more.",
+		"buy_it": "SOLD?",
+		"sell_it": "DEAL?",
+		"pray_it": "PAINT IT?",
+		"how_many": "HOW MANY?",
+		"full": "FULL!",
+		"no": "Not today",
+		"yes": "SOLD!",
+		"no_back": "Back",
+		"yes_sell": "Sell a prop",
+		"yes_many": "That many!",
+		"duel_title": "A DUEL?",
+		"duel_name": "Pool-Parti",
+		"duel_no": "Not today",
+		"duel_yes": "YOU ARE ON!",
+		"challenge": "The duel",
+		"challenge_text": "",
+		"hints": "Spoilers"
+	}
 }

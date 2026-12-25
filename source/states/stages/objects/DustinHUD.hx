@@ -183,7 +183,7 @@ class DustinHUD
 		lerpedHealth = lastHealth = play.health;
 		healthPercent = FlxMath.bound(play.health / 2 * 100, 0, 100);
 		refreshColors();
-		if (ClientPrefs.data.hideHud)
+		if (Curses.hudHidden())
 			for (spr in hudElements()) spr.visible = false;
 	}
 
@@ -399,7 +399,7 @@ class DustinHUD
 		var index:Int = play.members.indexOf(iconP1);
 		if (index >= 0) play.insert(index, bone);
 		else play.add(bone);
-		if (ClientPrefs.data.hideHud) bone.visible = false;
+		if (Curses.hudHidden()) bone.visible = false;
 		updateBone();
 	}
 
@@ -424,7 +424,7 @@ class DustinHUD
 		bone.x = fill.x + fill.width * position - 10 - bone.width / 2;
 		bone.y = (downscroll ? FlxG.height - (bgUpY - 20) - BONE_HEIGHT : bgUpY - 15) + offsetY;
 		bone.alpha = healthBG.alpha;
-		if (!ClientPrefs.data.hideHud) bone.visible = healthBG.visible;
+		if (!Curses.hudHidden()) bone.visible = healthBG.visible;
 		if (boneAlive && play.health > 2 * BONE_HEALTH_LIMIT)
 		{
 			var anim:FlxAnimation = bone.animation.curAnim;
@@ -600,7 +600,7 @@ class DustinHUD
 		var dir:Float = downscroll ? -1 : 1; // Codename lo calcula sin voltear y luego voltea
 		spr.x = strum.x + strum.width / 2 - spr.width / 2 + FlxG.random.float(4, 20) * FlxG.random.sign();
 		spr.y = strum.y + strum.height / 2 - spr.height / 2 + 80 * dir + FlxG.random.float(4, 10) * FlxG.random.sign();
-		spr.alpha = ClientPrefs.data.hideHud ? 0 : 1;
+		spr.alpha = Curses.hudHidden() ? 0 : 1;
 		var s:Float = FlxG.random.float(RATING_SCALE / 2, RATING_SCALE / 1.425);
 		spr.scale.set(s, s);
 		spr.angle = FlxG.random.float(0, 6) * FlxG.random.sign();

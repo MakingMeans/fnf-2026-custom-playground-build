@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="won.png">
+	<SubTexture name="cheers0001" x="0" y="0" width="586" height="596" frameX="-340" frameY="-52" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="cheers0004" x="588" y="0" width="587" height="596" frameX="-340" frameY="-52" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="cheers0007" x="1177" y="0" width="593" height="588" frameX="-340" frameY="-60" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="cheers0010" x="1772" y="0" width="588" height="584" frameX="-352" frameY="-64" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="cheers0012" x="2362" y="0" width="582" height="589" frameX="-356" frameY="-59" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="cheers0014" x="2946" y="0" width="580" height="592" frameX="-358" frameY="-56" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="cheers0017" x="0" y="598" width="574" height="594" frameX="-360" frameY="-54" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0001" x="576" y="598" width="511" height="582" frameX="-355" frameY="-86" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0004" x="1089" y="598" width="442" height="648" frameX="-395" frameY="-20" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0007" x="1533" y="598" width="572" height="648" frameX="-426" frameY="-20" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0009" x="2107" y="598" width="575" height="589" frameX="-405" frameY="-79" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0012" x="2684" y="598" width="610" height="528" frameX="-382" frameY="-140" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0014" x="3296" y="598" width="467" height="515" frameX="-423" frameY="-153" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0016" x="0" y="1248" width="561" height="638" frameX="-359" frameY="-30" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0018" x="563" y="1248" width="671" height="648" frameX="-340" frameY="-20" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0021" x="1236" y="1248" width="665" height="648" frameX="-321" frameY="-20" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0024" x="1903" y="1248" width="656" height="608" frameX="-269" frameY="-60" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="party0026" x="2561" y="1248" width="652" height="613" frameX="-286" frameY="-55" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="dance0001" x="3215" y="1248" width="599" height="487" frameX="-307" frameY="-163" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="dance0003" x="0" y="1898" width="514" height="584" frameX="-449" frameY="-66" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="dance0006" x="516" y="1898" width="616" height="620" frameX="-435" frameY="-30" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="dance0009" x="1134" y="1898" width="684" height="630" frameX="-434" frameY="-20" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="dance0012" x="1820" y="1898" width="599" height="487" frameX="-379" frameY="-163" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="dance0015" x="2421" y="1898" width="516" height="584" frameX="-320" frameY="-66" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="dance0018" x="2939" y="1898" width="615" height="620" frameX="-234" frameY="-30" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="dance0021" x="0" y="2530" width="684" height="630" frameX="-162" frameY="-20" frameWidth="1280" frameHeight="720"/>
+</TextureAtlas>

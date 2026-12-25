@@ -708,10 +708,13 @@ def sounds():
     sound('items/rewind.ogg', peak(x * np.clip(t / .08, 0, 1) * np.clip((1.5 - t) / .25, 0, 1), .45))
 
 
-ALL = (battery, ego, rumors, fuse, thermometer, applause, clouds, scribble, error, eye, key, pills, shells, trial, laugh, markov_eyes, chat, quiz, interference, duck, stomp, bomb,
+# battery, ego, rumors, fuse, thermometer y applause ya no se dibujan: los contadores son la barra de Whitty (tools/build_mechanics_art.py)
+ALL = (clouds, scribble, error, eye, key, pills, shells, trial, laugh, markov_eyes, chat, quiz, interference, duck, stomp, bomb,
        leek, lasagna, hearts, hands, broken_hud, sounds)
 if __name__ == '__main__':
     for f in ALL:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
             f()
     print('hecho')
+    import build_mechanics_art  # los dibujos que el usuario eligio de otros mods o simplificados, encima de los de aqui (24/12)
+    build_mechanics_art.main()

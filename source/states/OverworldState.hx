@@ -2,6 +2,7 @@ package states;
 
 import backend.Cards;
 import backend.Items;
+import backend.MapEvents;
 import backend.OverworldData;
 import backend.OverworldMusic;
 import backend.OverworldRegions;
@@ -15,13 +16,14 @@ import flixel.addons.display.FlxBackdrop;
 import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.graphics.frames.FlxFrame;
 import flixel.graphics.frames.FlxFrame.FlxFrameAngle;
-import flixel.group.FlxGroup.FlxTypedGroup;
+import flixel.group.FlxGroup;
 import flixel.text.FlxText.FlxTextAlign;
 import flixel.text.FlxText.FlxTextFormat;
 import flixel.text.FlxText.FlxTextFormatMarkerPair;
 import shaders.IrisShader;
 import shaders.MosaicShader;
 import objects.UndertaleUI;
+import objects.events.MapEvent;
 import openfl.filters.ShaderFilter;
 
 /**
@@ -96,7 +98,7 @@ class OverworldState extends MusicBeatState
 			for (node in file.nodes)
 			{
 				if (node.key != null && node.key.length > 0) OverworldData.takeKey(node.key);
-				if (node.type == 'shop' && node.shop != null && node.shop.length > 0) GasterShopState.forgetVisit(node.shop);
+				if (node.type == 'shop' && node.shop != null && node.shop.length > 0) backend.Shops.forget(node.shop);
 			}
 		}
 		sfx(SFX_BACK);
@@ -119,6 +121,7 @@ class OverworldState extends MusicBeatState
 	var exploreMin:Array<Float> = [0, 0];
 	var exploreMax:Array<Float> = [0, 0];
 	var shotExplored:Bool = false; // -shot -explore (solo debug)
+	var exploreGoal:Array<Float> = null;
 	static var shotAnims:Array<String> = []; // -shot -walk / -warp: animacion de BF en cada fotograma (solo debug; sigue de un mundo a otro)
 	static inline final EXPLORE_SPEED:Float = 140; // px del mapa por segundo
 	static inline final EXPLORE_ARROW_SCALE:Int = 3;
@@ -212,6 +215,8 @@ class OverworldState extends MusicBeatState
 
 	/** Se esta jugando el remix del nodo y no su cancion normal (lo elige el menu previo). */
 	public static var playingRemix:Bool = false;
+	/** Se esta jugando SOUL (backend/Souls): el alma a la que se llama, o null. Es la cancion del nodo con flechas negras. */
+	public static var playingSoul:String = null;
 
 	/** Las estrellas que se acaban de sacar (`type`), para llenarlas a la vista al volver al mapa. */
 	static var newStars:Array<String> = [];
@@ -229,6 +234,15 @@ class OverworldState extends MusicBeatState
 
 		var file:OverworldFile = OverworldData.loadCached(curWorld);
 		var node:OverworldNodeFile = OverworldData.findNode(file, lastLevelNode);
+		if (playingSoul != null) // ni estrellas ni caminos: la EXP de repetir, y al volver al mapa contesta el alma
+		{
+			backend.Souls.songWon(playingSoul);
+			var gain:Float = Items.expMultiplier();
+			if (Items.coinFlips.length > 0) FlxG.sound.play(Paths.sound(gain > 0 ? 'touhou/extend' : 'overworld/wrong'));
+			var extra:Int = Items.bonusXP();
+			Items.songWon();
+			return OverworldData.awardLevelXP(node.song, gain, extra);
+		}
 		var firstTime:Bool = !OverworldData.isCompleted(curWorld, lastLevelNode);
 		newStars = OverworldData.takeStars(curWorld, node, playingRemix, misses, accuracy, hits, space, stats);
 		if (danmakuStarName != null)
@@ -249,6 +263,7 @@ class OverworldState extends MusicBeatState
 		var secretNow:Bool = misses >= 0 && node != null && OverworldData.hasSecret(file, node)
 			&& !OverworldData.isSecretCompleted(curWorld, node.id)
 			&& (byStars ? OverworldData.allStars(curWorld, node) : OverworldData.secretAchieved(node, misses, accuracy, songSecret));
+		silentStar = false;
 		if (secretNow)
 		{
 			OverworldData.setCompleted(curWorld, node.id + OverworldData.SECRET);
@@ -258,7 +273,8 @@ class OverworldState extends MusicBeatState
 
 		// repetir un nivel ya superado no abre nada nuevo: solo se anima la primera vez (o la
 		// primera vez que se saca su salida secreta, y entonces solo lo que abre ella)
-		if (firstTime) pendingReveal = [curWorld, lastLevelNode];
+		// (ni ganar uno saltado con el Skip Ticket: su camino ya esta hecho)
+		if (firstTime && !OverworldData.isSkipped(curWorld, lastLevelNode)) pendingReveal = [curWorld, lastLevelNode];
 		else if (secretNow) pendingReveal = [curWorld, lastLevelNode + OverworldData.SECRET];
 
 		// EXP (la moneda de las tiendas de Gaster): entera la primera vez, aunque luego se reinicie el mundo con R; despues, una parte.
@@ -336,6 +352,7 @@ class OverworldState extends MusicBeatState
 	function checkAchievements()
 	{
 		#if ACHIEVEMENTS_ALLOWED
+		backend.EventSave.settle(true); // los de una partida de eventos recien hecha, sin avisos
 		var visited:Dynamic = FlxG.save.data.overworldVisited;
 		if (curWorld == 'world0' || (visited != null && Std.isOfType(visited, Array) && (visited : Array<String>).contains('world0')))
 			Achievements.unlock('warp_zone');
@@ -362,6 +379,7 @@ class OverworldState extends MusicBeatState
 		var power:Int = OverworldData.starPower();
 		for (step in Achievements.STAR_POWER_STEPS)
 			if (power >= step && Achievements.exists('star_power_$step')) Achievements.unlock('star_power_$step');
+		backend.EventSave.settle(false);
 		#end
 	}
 
@@ -382,7 +400,7 @@ class OverworldState extends MusicBeatState
 	{
 		if (!OverworldData.isCompleted(world, nodeId))
 		{
-			if (Main.isTestRun()) OverworldData.testCompleted.push('$world::$nodeId'); // las pruebas no tocan la partida
+			if (Main.isTestRun() && !backend.BetaTester.on) OverworldData.testCompleted.push('$world::$nodeId'); // las pruebas no tocan la partida
 			else OverworldData.setCompleted(world, nodeId);
 			pendingReveal = [world, nodeId];
 		}
@@ -420,6 +438,77 @@ class OverworldState extends MusicBeatState
 		fadeOpenNext = true; // Mario's Madness: el negro se aclara a saltos (antes, iris)
 		FlxTransitionableState.skipNextTransOut = true;
 		MusicBeatState.switchState(new OverworldState());
+	}
+
+	/** Raymond lo ha echado de Iron Blue: BF aparece en W0 y la tienda de Gaster se abre a su lado (backend/TaskKiller). */
+	static var gasterMoves:Bool = false;
+
+	public static function thrownOut()
+	{
+		curWorld = 'world0';
+		curNodeId = 'cruce-1';
+		worldStack = [];
+		gasterMoves = true;
+		backToOverworld();
+	}
+
+	/** Ya se ha mirado en este mapa si toca. */
+	var steamChecked:Bool = false;
+
+	/** La primera vez en W14, Raymond va a por Steam (backend/Mischief). true: acaba de interrumpir. */
+	function steamDue():Bool
+	{
+		if (steamChecked || curWorld != 'world14' || returnToEditor || poppingStars.length > 0) return false;
+		steamChecked = true;
+		if (!Main.isTestRun() && backend.Raymond.phase < backend.Raymond.DONE) return false;
+		var lines = backend.Mischief.steamLines();
+		if (lines == null) return false;
+		openSubState(new substates.RaymondInterrupt(lines, camHUD, backend.Mischief.steamDone));
+		return true;
+	}
+
+	var actTime:Float = 5;
+
+	/** Raymond se ha dado cuenta de algo que ha hecho el jugador fuera del juego (backend/PlayerActs). true: acaba de interrumpir. */
+	function actDue(elapsed:Float):Bool
+	{
+		if (returnToEditor || poppingStars.length > 0) return false;
+		actTime -= elapsed;
+		if (actTime > 0) return false;
+		actTime = 3;
+		var lines = backend.PlayerActs.notice();
+		if (lines == null) return false;
+		openSubState(new substates.RaymondInterrupt(lines, camHUD));
+		return true;
+	}
+
+	/** El agujero sale de la nada y BF va hacia el. */
+	function openGasterDoor()
+	{
+		gasterMoves = false;
+		var hole:FlxSprite = nodeSprites.get('tienda');
+		if (hole == null) return;
+		busy = true;
+		hole.visible = false;
+		new FlxTimer().start(2.2, function(_)
+		{
+			hole.visible = true;
+			FlxG.sound.play(Paths.sound('gaster_shop/vanish'), 0.6);
+			var open:Void->Void = function()
+			{
+				if (hole.animation.getByName('open') != null) hole.animation.play('open', true);
+				busy = false;
+				walkAfterPrize = pathBetween(curNodeId, 'tienda');
+			};
+			if (hole.animation.getByName('unlock') == null) hole.animation.addByPrefix('unlock', 'unlock', 12, false);
+			if (hole.animation.getByName('unlock') == null)
+			{
+				open();
+				return;
+			}
+			hole.animation.play('unlock', true);
+			new FlxTimer().start(hole.animation.getByName('unlock').numFrames / 12 + 0.3, _ -> open());
+		});
 	}
 
 	/** El siguiente mapa se abre con el iris desde BF en vez del fundido de Psych. */
@@ -504,6 +593,7 @@ class OverworldState extends MusicBeatState
 			for (spr in roadsGroup.members) if (!isUnderpass(spr)) raiseOver(spr);
 			for (spr in dotsGroup.members) raiseOver(spr);
 			put(player, feet);
+			for (i => spr in playerExtras) put(spr, feet + 0.01 * (i + 1));
 		}
 		haxe.ds.ArraySort.sort(items, function(a:FlxSprite, b:FlxSprite):Int
 		{
@@ -580,8 +670,13 @@ class OverworldState extends MusicBeatState
 	override function create()
 	{
 		fromOverworld = false;
+		backend.Shops.dueling = null;
 		// al volver de una cancion o del danmaku se suelta todo lo suyo (16/12/2026); al cruzar de mundo no, que el mapa se reutiliza
 		if (Paths.freeOnNextMenu) Paths.clearAllMemory();
+
+		#if debug
+		MapEvents.prepareTest(); // -event <id>: su mundo, todo abierto y BF en el nodo del que sale
+		#end
 
 		// la pila nunca puede contener el mapa actual (p. ej. una partida guardada con una pila
 		// corrupta de versiones anteriores): se recorta desde donde aparezca
@@ -649,7 +744,7 @@ class OverworldState extends MusicBeatState
 
 		persistentUpdate = true; // con el inventario abierto, el mapa sigue moviendose
 		FlxG.mouse.visible = false;
-		tutorialDue = returnToEditor ? 0 : (Main.isTestRun() ? testTutorial() : substates.OverworldTutorialSubState.due());
+		tutorialDue = returnToEditor ? 0 : (Main.isTestRun() && !backend.BetaTester.on ? testTutorial() : substates.OverworldTutorialSubState.due());
 		if (!returnToEditor) checkAchievements();
 
 		#if DISCORD_ALLOWED
@@ -661,9 +756,16 @@ class OverworldState extends MusicBeatState
 		buildIris();
 		// los filtros de W1X, W2X y W3X (con los shaders apagados no hay, como el mosaico)
 		if (mosaic != null) add(mapFilters = new objects.MapFilters(curWorld, camGame, camOver, player, crossing != null));
+		if (storm != null) add(storm);
 
 		// si BF esta entrando andando por una salida, se guarda al llegar al primer nodo
 		if (!walking) savePosition();
+		else if (!returnToEditor)
+		{
+			// los eventos del camino por el que se llega (La luz de casa). El de Raymond, no: ese, con el mapa ya abierto
+			walkFrom = curNodeId;
+			prepareEvent(walkQueue, true);
+		}
 
 		camGame.zoom = worldFile.zoom;
 		// dibujo ajustado al pixel: con la camara en una posicion fraccionaria, entre tile y tile
@@ -713,6 +815,7 @@ class OverworldState extends MusicBeatState
 		else if (entrance != null) entrance();
 
 		OverworldMusic.play(worldFile.music);
+		if (gasterMoves) openGasterDoor();
 
 		super.create();
 	}
@@ -849,6 +952,12 @@ class OverworldState extends MusicBeatState
 				bgHeight = last.y + last.height;
 			}
 		}
+		// el rayo, entre el cielo y el terreno; lo demas de la tormenta, en create
+		if (objects.map.MapStorm.over(curWorld))
+		{
+			storm = new objects.map.MapStorm(curWorld, () -> subState != null || mapEvent != null || busy || entering);
+			add(storm.bolt);
+		}
 
 		spritesBack = new FlxTypedGroup<FlxSprite>();
 		roadsGroup = new FlxTypedGroup<FlxSprite>();
@@ -865,9 +974,11 @@ class OverworldState extends MusicBeatState
 		// el suelo (tiles del terreno) debajo de todo; luego, ordenado por altura cada fotograma (sortDepth), lo
 		// que se tapa entre si: caminos, puntitos, nodos, los decorados "por altura" y BF. roadsGroup, dotsGroup y
 		// nodesGroup no se anaden: solo los guardan (y depthGroup los dibuja y actualiza una vez)
+		add(eventsUnder = new FlxGroup());
 		neighbourGroup = new FlxTypedGroup<FlxSprite>();
 		add(neighbourGroup); // los demas mundos de la region (buildNeighbours), debajo de todo lo de este
 		add(spritesBack);
+		add(eventsLow = new FlxGroup());
 		add(depthGroup);
 		add(marksGroup);
 
@@ -931,6 +1042,7 @@ class OverworldState extends MusicBeatState
 		player = new FlxSprite();
 		loadPlayerGraphic();
 		add(spritesFront);
+		add(eventsHigh = new FlxGroup());
 
 		// llegando por un warp: BF aparece encima de su pareja (ver starArrival / pipeArrival)
 		var warpDoor:OverworldNodeFile = warpArrival();
@@ -966,6 +1078,7 @@ class OverworldState extends MusicBeatState
 
 		updatePlayerPosition();
 		idleAnim();
+		placeEvents();
 		sortDepth();
 		// sale con su animacion al abrirse la pantalla (si no, se le veria de pie antes de tiempo)
 		if (warpEntrance != null && start != null && start.id == warpDoor.id) player.visible = false;
@@ -1435,6 +1548,7 @@ class OverworldState extends MusicBeatState
 
 	override function destroy()
 	{
+		if (mapEvent != null) mapEvent.abort();
 		if (terrain != null && !terrain.shared) terrain.destroy();
 		terrain = null;
 		super.destroy();
@@ -2200,6 +2314,137 @@ class OverworldState extends MusicBeatState
 		revealFocus = quakeFocus;
 		if (revealing) revealTimer = 0;
 		else endRevealFocus();
+	}
+
+	// ------------------------------------------------------------- la caida del puente de W12 (objects/BridgeFall, RaymondFallState)
+	static inline final FALL_WORLD:String = 'world12';
+	static inline final FALL_FROM:String = 'w12-5'; // Godspeed
+	static inline final FALL_TO:String = 'estrella-w2x';
+	static inline final FALL_BACK:String = 'w12-1'; // donde aparece BF despues
+	/** El primer tablon, cuantos hay y donde se para BF, en pixeles del mapa. */
+	static inline final FALL_PLANKS_X:Int = 112;
+	static inline final FALL_PLANKS:Int = 6;
+	static inline final FALL_STOP_X:Float = 124;
+
+	var bridgeFall:objects.BridgeFall = null;
+
+	// ------------------------------------------------------------- los eventos cortos (backend/MapEvents, objects/events, 25/12/2026)
+	/** Sus capas: bajo la tierra (se ve solo en el agua), sobre el suelo, por encima de todo el mapa y en la pantalla. */
+	/** Los truenos de W14; null en los demas. */
+	var storm:objects.map.MapStorm = null;
+	var eventsUnder:FlxGroup;
+	var eventsLow:FlxGroup;
+	var eventsHigh:FlxGroup;
+	var eventsHud:FlxGroup;
+	/** El que esta pasando, el que espera en el camino que lleva BF y los que han dejado algo. */
+	var mapEvent:MapEvent = null;
+	var eventAhead:MapEvent = null;
+	var eventsLeft:Array<MapEvent> = [];
+	/** Pixeles que lleva BF en este paseo, y lo deprisa que va (1, lo normal). */
+	var walked:Float = 0;
+	var walkHurry:Float = 1;
+	/** Lo que lleva BF encima (los taladros de W6): se dibuja justo despues de el. */
+	var playerExtras:Array<FlxSprite> = [];
+
+	/** Lo que dejaron los ya vistos, en este mundo y en los que se ven desde el. */
+	function placeEvents()
+	{
+		if (returnToEditor) return;
+		MapEvents.entered(curWorld);
+		var around:Array<{world:String, x:Float, y:Float}> = [{world: curWorld, x: 0, y: 0}];
+		for (entry in OverworldRegions.neighbours(curWorld)) around.push({world: entry.world, x: entry.x, y: entry.y});
+		for (spot in around)
+			for (event in MapEvents.leftIn(spot.world))
+			{
+				event.place(this, spot.x, spot.y);
+				event.remains();
+				eventsLeft.push(event);
+			}
+	}
+
+	/** BF echa a andar: si en ese camino toca uno, va avisado. */
+	function prepareEvent(line:Array<Array<Float>>, ?arriving:Bool = false)
+	{
+		walked = 0;
+		eventAhead = MapEvents.dueFor(curWorld, walkFrom, walkTarget);
+		if (arriving && eventAhead != null && eventAhead.id == 'ray') eventAhead = null;
+		if (eventAhead == null) return;
+		eventAhead.place(this);
+		eventAhead.walk([[playerX, playerY]].concat([for (point in line) point.copy()]));
+	}
+
+	function startEvent()
+	{
+		mapEvent = eventAhead;
+		eventAhead = null;
+		walking = false;
+		mapEvent.begin();
+	}
+
+	function stepEvent(elapsed:Float)
+	{
+		mapEvent.step(elapsed);
+		shakeX = mapEvent.shakeX;
+		shakeY = mapEvent.shakeY;
+		if (!mapEvent.over) return;
+		var done:MapEvent = mapEvent;
+		mapEvent = null;
+		shakeX = shakeY = 0;
+		MapEvents.add(done.id);
+		done.remains();
+		eventsLeft.push(done);
+		setHurry(done.hurry);
+		done.resume();
+	}
+
+	/** Cambia lo deprisa que anda BF, con sus pies a juego. */
+	function setHurry(value:Float)
+	{
+		if (walkHurry == value) return;
+		walkHurry = value;
+		for (name in player.animation.getNameList())
+		{
+			var anim = player.animation.getByName(name);
+			if (anim != null) anim.frameRate = value > 1 ? BF_FPS * 2 : BF_FPS;
+		}
+	}
+
+	/** La primera vez que BF anda de Godspeed a la estrella por el camino normal, si Raymond ya ha salido. */
+	function fallDue():Bool
+	{
+		if (curWorld != FALL_WORLD || walkFrom != FALL_FROM || walkTarget == null || walkTarget.id != FALL_TO || playerX < FALL_STOP_X) return false;
+		#if debug
+		if (Sys.args().contains('-bridge-fall')) return true;
+		#end
+		if (returnToEditor || backend.Raymond.phase == backend.Raymond.NONE) return false;
+		return FlxG.save.data.raymondFall == null || FlxG.save.data.raymondFall == 0;
+	}
+
+	function startFall()
+	{
+		var node:OverworldNodeFile = OverworldData.findNode(worldFile, FALL_FROM);
+		var road:Array<FlxSprite> = [for (spr in roadsGroup.members) if (Std.isOfType(spr, RoadPiece) && cast(spr, RoadPiece).road == walkPath) spr];
+		walking = false;
+		walkQueue = [];
+		walkTarget = null;
+		playAnim('walk_right');
+		player.animation.pause();
+		// apuntado antes de que empiece: si se cierra el juego, al abrirlo se sigue cayendo
+		curNodeId = FALL_BACK;
+		savePosition();
+		if (canSave())
+		{
+			FlxG.save.data.raymondFall = RaymondFallState.FALLING;
+			FlxG.save.flush();
+		}
+		backend.Mischief.changeWallpaper(); // mientras cae, cuelga un retrato suyo detras de todo
+		OverworldMusic.duck(0, 0.6);
+		bridgeFall = new objects.BridgeFall(FALL_PLANKS_X, node.y - BRIDGE_H_HALF, FALL_PLANKS, worldFile.roads.bridge, road, player, function()
+		{
+			FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
+			MusicBeatState.switchState(new RaymondFallState());
+		});
+		insert(members.indexOf(depthGroup), bridgeFall); // sobre la tierra y debajo de BF (roadsGroup no esta en la pantalla: sus caminos los dibuja depthGroup)
 	}
 
 	/** El temblor mueve solo el dibujo, en pixeles enteros del mapa: la camara sigue donde estaba. */
@@ -3347,6 +3592,7 @@ class OverworldState extends MusicBeatState
 
 		updateNameText();
 		startNewStars();
+		add(eventsHud = new FlxGroup());
 	}
 
 	// ------------------------------------------------------------------ estrellas del nivel (19/12/2026, peticion del usuario)
@@ -3428,13 +3674,22 @@ class OverworldState extends MusicBeatState
 			openSubState(new substates.ItemGetSubState(camHUD, Items.ONE_UP, true, false, Items.YOSHI_EGG));
 			return true;
 		}
+		if (backend.Souls.calling != null && !returnToEditor)
+		{
+			var note = Lambda.find(backend.Souls.found(), entry -> entry.soul == backend.Souls.calling);
+			openSubState(new substates.SoulTalkSubState(camHUD, backend.Souls.calling, note == null || !backend.BlackNotes.connected() ? null : note.says));
+			backend.Souls.calling = null;
+			return true;
+		}
 		if (itemCheckedAt == curNodeId) return false;
 		itemCheckedAt = curNodeId;
 		var node:OverworldNodeFile = getCurrentNode();
 		if (!returnToEditor && OverworldData.waitingNote(curWorld, node))
 		{
 			CodesState.findNote(node.note);
-			openSubState(new substates.ItemGetSubState(camHUD, node.note, true, true));
+			var soul = backend.Souls.note(node.note);
+			if (soul != null) openSubState(new substates.SoulNoteSubState(camHUD, [soul]));
+			else openSubState(new substates.ItemGetSubState(camHUD, node.note, true, true));
 			return true;
 		}
 		var key:String = returnToEditor ? null : OverworldData.waitingKeyItem(curWorld, node);
@@ -3450,9 +3705,10 @@ class OverworldState extends MusicBeatState
 		if (item == null) return false;
 		var got:Bool = Items.giveFromNode(curWorld, node.id, item);
 		if (!got && !wonStars) return false;
+		wonStars = false; // una vez: si se deja el premio, abrir el inventario no vuelve a preguntarlo
 		// bolsa llena: la cuadricula para elegir que tirar (o dejar el premio aqui); ella misma da el objeto si se cambia
 		openSubState(new substates.ItemGetSubState(camHUD, item, got, false, null, curWorld, node.id));
-		if (got && !Main.isTestRun()) tutorialDue = substates.OverworldTutorialSubState.due(); // el de los objetos, si es el primero
+		if (got && (!Main.isTestRun() || backend.BetaTester.on)) tutorialDue = substates.OverworldTutorialSubState.due(); // el de los objetos, si es el primero
 		return true;
 	}
 
@@ -3494,19 +3750,32 @@ class OverworldState extends MusicBeatState
 
 		if (subState != null) {} // el inventario o el tutorial, encima: el mapa sigue vivo pero no se toca
 		else if (exploring) updateExplore(elapsed);
+		else if (bridgeFall != null)
+		{
+			bridgeFall.step(elapsed);
+			shakeX = bridgeFall.shakeX;
+			shakeY = bridgeFall.shakeY;
+		}
+		else if (mapEvent != null) stepEvent(elapsed);
 		else if (quaking) updateQuake(elapsed);
 		else if (revealing) updateReveal(elapsed);
 		else if (walking) updateWalk(elapsed);
 		else if (!busy && !entering)
 		{
 			// el aviso, cuando ya se han llenado las estrellas nuevas
+			if (tutorialDue < 1) tutorialDue = castleTutorial();
 			if (tutorialDue > 0 && poppingStars.length < 1) openTutorial();
 			else if (walkAfterPrize != null && poppingStars.length < 1)
 			{
-				var pth:OverworldPathFile = walkAfterPrize;
-				walkAfterPrize = null;
-				walkAlong(pth, OverworldData.findNode(worldFile, curNodeId));
+				// puede quedar otro premio: el del huevo que se abre y el del nivel, en la misma victoria
+				if (!checkNodeItem())
+				{
+					var pth:OverworldPathFile = walkAfterPrize;
+					walkAfterPrize = null;
+					walkAlong(pth, OverworldData.findNode(worldFile, curNodeId));
+				}
 			}
+			else if (steamDue() || actDue(elapsed)) {}
 			else if (poppingStars.length < 1 && !checkNodeItem()) updateInput();
 		}
 
@@ -3521,6 +3790,7 @@ class OverworldState extends MusicBeatState
 				camFollow.setPosition(playerX + (quakeFocus[0] - playerX) * t, playerY + (quakeFocus[1] - playerY) * t);
 			}
 			else if (revealFocus != null) camFollow.setPosition(revealFocus[0], revealFocus[1]);
+			else if (mapEvent != null && mapEvent.focus != null) camFollow.setPosition(mapEvent.focus[0], mapEvent.focus[1]);
 			else camFollow.setPosition(playerX, playerY);
 		}
 
@@ -3530,6 +3800,7 @@ class OverworldState extends MusicBeatState
 		// de andar hasta volver a moverse (y entonces se recolocaba de golpe). Solo X: las salidas por tuberia y
 		// estrella mueven la Y a mano.
 		if (player != null && player.exists) player.x = Math.floor(playerX - bodyCenterX(player));
+		for (event in eventsLeft) event.idle(elapsed);
 		sortDepth();
 
 		#if debug
@@ -3567,7 +3838,9 @@ class OverworldState extends MusicBeatState
 			{
 				shotExplored = true;
 				setExploring(true);
-				exploreY -= 400;
+				var goal:Int = args.indexOf('-exploreto'); // -exploreto x,y (px del mapa de este mundo): va hasta ahi a la velocidad de la tecla
+				if (goal > -1) exploreGoal = [for (part in args[goal + 1].split(',')) Std.parseFloat(part)];
+				else exploreY -= 400;
 				clampExplore();
 			}
 			var atArg:Int = args.indexOf('-shotat');
@@ -3639,12 +3912,13 @@ class OverworldState extends MusicBeatState
 	function updateTestPresses(elapsed:Float)
 	{
 		var args:Array<String> = Sys.args();
-		if (!args.contains('-shot')) return;
+		if (!args.contains('-shot') && !args.contains('-practice')) return; // -practice: raymond-escenas.bat
 		if (testPresses == null)
 		{
 			testPresses = [];
 			if (args.contains('-inventory')) testPresses.push({time: 1.5, action: 'ow_inventory'});
 			if (args.contains('-levels')) testPresses.push({time: 1.5, action: 'ow_levels'});
+			if (args.contains('-map')) testPresses.push({time: 1.5, action: 'ow_map'});
 			if (args.contains('-presong')) testPresses.push({time: 1.5, action: 'ow_accept'});
 			var at:Int = args.indexOf('-press');
 			if (at > -1 && at + 1 < args.length)
@@ -3655,6 +3929,13 @@ class OverworldState extends MusicBeatState
 				}
 		}
 		testTime += elapsed;
+		// -soulnote <codigo>: a los 1,5 s, la nota de esa alma, como al ganarla
+		var soulAt:Int = args.indexOf('-soulnote');
+		if (soulAt > -1 && soulAt + 1 < args.length && !itemFullShown && testTime >= 1.5)
+		{
+			itemFullShown = true;
+			openSubState(new substates.SoulNoteSubState(camHUD, [backend.Souls.note(args[soulAt + 1])]));
+		}
 		// -itemfull <objeto>: a los 1,5 s, el cuadro de un premio con la bolsa llena (hay que llenarla con -items); el nodo es de mentira
 		var full:Int = args.indexOf('-itemfull');
 		if (full > -1 && full + 1 < args.length && !itemFullShown && testTime >= 1.5)
@@ -3664,6 +3945,19 @@ class OverworldState extends MusicBeatState
 		}
 		Controls.testPresses = [for (press in testPresses) if (testTime >= press.time) press.action];
 		testPresses = testPresses.filter(press -> testTime < press.time);
+	}
+
+	var eventWait:Float = 0;
+
+	/** -event <id>: BF echa a andar solo por el camino de ese evento cuando lleva un segundo en el mapa. */
+	function testEvent():Bool
+	{
+		var entry = MapEvents.testEntry();
+		if (entry == null || curWorld != entry.world) return false; // con `-event-from`, BF esta aun en el otro mundo
+		FlxG.autoPause = false;
+		eventWait += FlxG.elapsed;
+		if (eventWait > 1) walkAlong(pathBetween(entry.from, entry.to), OverworldData.findNode(worldFile, entry.from));
+		return true;
 	}
 
 	static var enterTimes:Int = -1; // -enter [n]: las veces que falta por entrar solo en el nodo donde esta BF
@@ -3688,7 +3982,7 @@ class OverworldState extends MusicBeatState
 	function updateInput()
 	{
 		#if debug
-		if (testEnter()) return;
+		if (testEnter() || testEvent() || backend.BetaTester.map(this)) return;
 		#end
 
 		// tras un revelado, cualquier tecla devuelve la camara a BF sin esperar
@@ -3718,6 +4012,12 @@ class OverworldState extends MusicBeatState
 		if (controls.justPressed('ow_levels'))
 		{
 			openSubState(new substates.LevelListSubState(camHUD, curWorld));
+			return;
+		}
+
+		if (controls.justPressed('ow_map') && substates.WorldMapSubState.has(curWorld))
+		{
+			openSubState(new substates.WorldMapSubState(camHUD, curWorld, curNodeId));
 			return;
 		}
 
@@ -3755,7 +4055,24 @@ class OverworldState extends MusicBeatState
 		openSubState(new substates.OverworldTutorialSubState(camHUD, set));
 	}
 
-	/** Pruebas: -tutorial [hoja] saca el del mapa, o el de -tutorial-set <1 a 4>. */
+	/** El de los castillos, al pararse en el primero que tenga danmaku. */
+	function castleTutorial():Int
+	{
+		if (castleTold || returnToEditor || Main.isTestRun() && !backend.BetaTester.on) return 0;
+		if (substates.OverworldTutorialSubState.seen(substates.OverworldTutorialSubState.CASTLES))
+		{
+			castleTold = true;
+			return 0;
+		}
+		var node:OverworldNodeFile = OverworldData.findNode(worldFile, curNodeId);
+		if (node == null || node.danmaku == null || node.danmaku.length < 1) return 0;
+		castleTold = true;
+		return substates.OverworldTutorialSubState.CASTLES;
+	}
+
+	var castleTold:Bool = false;
+
+	/** Pruebas: -tutorial [hoja] saca el del mapa, o el de -tutorial-set <1 a 11>. */
 	static function testTutorial():Int
 	{
 		if (!Sys.args().contains('-tutorial')) return 0;
@@ -4010,6 +4327,7 @@ class OverworldState extends MusicBeatState
 		walkRoad = bestPath.road;
 		walkPath = bestPath;
 		walking = true;
+		prepareEvent(bestLine);
 	}
 
 	/** Minimo parecido (producto escalar) entre la direccion pulsada y la salida del camino. */
@@ -4037,7 +4355,8 @@ class OverworldState extends MusicBeatState
 
 	function updateWalk(elapsed:Float)
 	{
-		var budget:Float = worldFile.walkSpeed * WALK_BOOST * elapsed;
+		var budget:Float = worldFile.walkSpeed * WALK_BOOST * walkHurry * elapsed;
+		walked += budget;
 
 		while (budget > 0 && walkQueue.length > 0)
 		{
@@ -4064,10 +4383,25 @@ class OverworldState extends MusicBeatState
 		}
 
 		updatePlayerPosition();
+		if (fallDue())
+		{
+			startFall();
+			return;
+		}
+		if (eventAhead != null)
+		{
+			eventAhead.approach(walked);
+			if (walked >= eventAhead.at)
+			{
+				startEvent();
+				return;
+			}
+		}
 
 		if (walkQueue.length < 1)
 		{
 			walking = false;
+			setHurry(1);
 			var arrived:OverworldNodeFile = walkTarget;
 			if (arrived != null) curNodeId = arrived.id;
 			walkTarget = null;
@@ -4160,6 +4494,7 @@ class OverworldState extends MusicBeatState
 		walkRoad = pth.road;
 		walkPath = pth;
 		walking = true;
+		prepareEvent(line);
 		return true;
 	}
 
@@ -4404,7 +4739,7 @@ class OverworldState extends MusicBeatState
 		{
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
-			MusicBeatState.switchState(new GasterShopState(shop));
+			MusicBeatState.switchState(new ShopState(shop));
 		});
 	}
 
@@ -4701,14 +5036,16 @@ class OverworldState extends MusicBeatState
 			}
 			// el danmaku de un castillo va antes de su cancion, solo hasta ganarlo
 			if (!remix && backend.DanmakuData.pendingFor(node, curWorld)) startDanmaku(node);
-			else startLevel(node, remix);
+			else startLevel(node, remix, remix && menu.soul != null ? menu.soul.soul : null);
 		});
 		openSubState(menu);
 	}
 
-	function startLevel(node:OverworldNodeFile, ?remix:Bool = false)
+	/** `soul`: jugar SOUL, con esa alma (la cancion es la normal). */
+	function startLevel(node:OverworldNodeFile, ?remix:Bool = false, ?soul:String)
 	{
-		var error:String = prepareSong(node, remix);
+		var error:String = prepareSong(node, remix && soul == null);
+		playingSoul = soul;
 		if (error != null)
 		{
 			sfx(SFX_WRONG);
@@ -4772,7 +5109,17 @@ ${e.message}';
 		lastLevelNode = node.id;
 		curNodeId = node.id;
 		playingRemix = remix;
+		playingSoul = null;
 		return null;
+	}
+
+	/** La cancion preparada es el duelo de una tienda (backend/Shops): valen la carta, los objetos y las maldiciones, pero no es de ningun nodo. */
+	public static function duelStarts()
+	{
+		fromOverworld = true;
+		lastLevelNode = null;
+		playingRemix = false;
+		playingSoul = null;
 	}
 
 	/** Cambia a la cancion preparada con `prepareSong`. */
@@ -4959,6 +5306,7 @@ ${e.message}';
 		// en un mundo que ya se ve entero no hay nada que explorar: la tecla no hace nada (13/12/2026, el usuario)
 		if (on && !canExplore()) return;
 		exploring = on;
+		if (!on && mapFilters != null) mapFilters.look = null;
 		if (on)
 		{
 			exploreX = camGame.scroll.x + camGame.width * 0.5;
@@ -5060,7 +5408,15 @@ ${e.message}';
 		if (controls.pressed('ow_right')) exploreX += step;
 		if (controls.pressed('ow_up')) exploreY -= step;
 		if (controls.pressed('ow_down')) exploreY += step;
+		#if debug
+		if (exploreGoal != null)
+		{
+			exploreX += FlxMath.bound(exploreGoal[0] - exploreX, -step, step);
+			exploreY += FlxMath.bound(exploreGoal[1] - exploreY, -step, step);
+		}
+		#end
 		clampExplore();
+		if (mapFilters != null) mapFilters.look = [exploreX, exploreY];
 		exploreTime += elapsed;
 		placeExploreArrows();
 	}

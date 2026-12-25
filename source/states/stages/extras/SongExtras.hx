@@ -90,6 +90,12 @@ class SongExtras
 			case 'so-sorry': new SoSorryExtra();
 			case 'world-of-chaos': new WorldOfChaosExtra();
 			case 'future-sound': new FutureSoundExtra();
+			// las que solo llevan una seccion de alma (24/12/2026): W3, W5, W6, W10 y W11
+			case 'birdbrain' | 'cornered' | 'mondaylovania' | 'perseverance' | 'kinemorto': new SoulExtra(song);
+			// y las que solo llevan una de dibujo: W1, W4, W6 y W9
+			case 'weathergirl' | 'teto-the-31st' | 'bake-no-hana' | 'terminated': new SketchExtra(song);
+			// y las que pasan a 6 teclas a mitad : W2X, W2, W6, W8 y la del codigo
+			case 'scarlet' | 'paracetamol' | 'casanova' | 'pop-a-corn' | 'miku': new SixKeysExtra(song);
 			default: null;
 		}
 	}

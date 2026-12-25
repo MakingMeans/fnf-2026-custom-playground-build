@@ -186,7 +186,7 @@
 			"y": 104,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
 			"name": "Rot for Clout",
@@ -210,6 +210,10 @@
 					"type": "own",
 					"value": 10000,
 					"text": "Finish with 10,000 followers"
+				},
+				{
+					"type": "with",
+					"key": "yellow"
 				}
 			]
 		},
@@ -280,6 +284,10 @@
 					"type": "dodge",
 					"value": 3,
 					"text": "Get hit 3 times or fewer in the final battle"
+				},
+				{
+					"type": "with",
+					"key": "red"
 				}
 			]
 		},

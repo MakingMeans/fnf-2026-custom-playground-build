@@ -441,3 +441,5 @@ if __name__ == '__main__':
     sleep()
     sounds()
     print('hecho')
+    import apply_remaster  # los objetos redibujados por GPT, encima de los de aqui
+    apply_remaster.main()

@@ -266,7 +266,7 @@ class UprisingStage extends DustinStage
 		baseTankmanY = tankmanGhost != null ? tankmanGhost.y : 0;
 
 		// la voz de Pico (Voices-pico del mod), aparte
-		picoVoice = FlxG.sound.load(Paths.voices(songName, 'Pico'));
+		if (!backend.Curses.on('deaf')) picoVoice = FlxG.sound.load(Paths.voices(songName, 'Pico'));
 
 		screenCoverer([false, 0xFF000000, 1, 4, 'linear', 'In', 'camHUD', 'front']);
 		// postCreate: oscuro al empezar, bloom mas cerrado; el del HUD, fuera hasta el paso 240

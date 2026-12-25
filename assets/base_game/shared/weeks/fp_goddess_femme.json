@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Swing's Hell Tequilla",
+			"femme",
+			[
+				255,
+				67,
+				123
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Goddess Reflux Funkin",
+	"weekBefore": "",
+	"weekName": "Goddess Reflux Funkin",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

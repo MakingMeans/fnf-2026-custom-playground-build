@@ -215,6 +215,7 @@ class ParanoiaStage extends MarioStage
 		shellSide = 0;
 		shells = new SpaceAttacks(play, 'paranoia/shell', [for (beat in SHELLS) beat * BEAT], BEAT * 2);
 		shells.spin = 540;
+		shells.bounces = true;
 		shells.damage = 0.5;
 		// los koopas van con otro scroll: se pasa su sitio al de BF
 		shells.from = function()

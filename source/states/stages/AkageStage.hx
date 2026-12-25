@@ -232,7 +232,7 @@ class AkageStage extends VSliceStage
 	{
 		var play:PlayState = PlayState.instance;
 		var baseX:Float = FlxG.width / 2 - BAR_W / 2;
-		barY = ClientPrefs.data.downScroll ? FlxG.height * 0.1 : FlxG.height * 0.9; // healthBarBG de V-Slice
+		barY = ClientPrefs.data.downScroll ? FlxG.height * 0.1 : FlxG.height * 0.9 - BAR_UP; // healthBarBG de V-Slice
 		barBG = barRect(0xFFEEDCDB, baseX + 6.5, barY + 8.5);
 		mikuBar = barRect(0xFF2CD6E2, baseX + 8.5, barY + 6.5);
 		mikuBar.visible = false;
@@ -348,11 +348,35 @@ class AkageStage extends VSliceStage
 	}
 
 	// ------------------------------------------------------------------ bucle
+	/**
+	 * La base, como en el juego original y no como en el port a V-Slice (24/12/2026, comparada con un video en los mismos segundos): la camara va a 500 px de cada
+	 * lado, no a 625, y se corre 30 px hacia la nota que se canta (`noteFollow`, que el port ya no hacia con 'other'); la barra, 36 px mas arriba. BF y Teto
+	 * estan mas separados: sus sitios, en stages/akage-blanco.json.
+	 */
+	static inline final CAMERA_REACH:Float = 0.8;
+	static inline final BAR_UP:Float = 36;
+	var noteFollow:Float = 0;
+
+	function followNotes()
+	{
+		var x:Float = 0, y:Float = 0;
+		for (char in [dad, boyfriend])
+		{
+			var anim:String = char == null ? '' : char.getAnimationName();
+			if (anim.startsWith('singLEFT')) x = -noteFollow;
+			else if (anim.startsWith('singRIGHT')) x = noteFollow;
+			else if (anim.startsWith('singUP')) y = -noteFollow;
+			else if (anim.startsWith('singDOWN')) y = noteFollow;
+		}
+		camGame.targetOffset.set(x, y);
+	}
+
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
 		var play:PlayState = PlayState.instance;
 		if (play.paused) return;
+		followNotes();
 		hidePsychHud();
 		updateBar(elapsed);
 
@@ -552,7 +576,8 @@ class AkageStage extends VSliceStage
 		{
 			case 'camBetter':
 				camGame.targetOffset.set(0, 0);
-				if (v.char == 'other') focusOn(-1, VSliceStage.num(v.xPos, 0), VSliceStage.num(v.yPos, 0), 'CLASSIC', null, 0);
+				noteFollow = v.noteFollow == true ? VSliceStage.num(v.noteOffset, 0) : 0;
+				if (v.char == 'other') focusOn(-1, VSliceStage.num(v.xPos, 0) * CAMERA_REACH, VSliceStage.num(v.yPos, 0), 'CLASSIC', null, 0);
 				else focusOn(v.char == 'dad' ? 1 : (v.char == 'gf' ? 2 : 0), VSliceStage.num(v.xPos, 0), VSliceStage.num(v.yPos, 0), 'CLASSIC', null, 0);
 			case 'Flash Camera':
 				var dur:Float = Std.parseFloat(v1);

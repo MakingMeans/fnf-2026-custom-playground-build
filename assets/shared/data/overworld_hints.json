@@ -1,0 +1,114 @@
+{
+	"hints": [
+		{
+			"id": "yellow",
+			"owner": "gaster",
+			"world": "world1",
+			"node": "w1-2",
+			"to": "palacio",
+			"lines": [
+				"THE BLUE HOUSE.\nYOU LEFT IT HALF DONE.",
+				"TAKE EVERY STAR.\nTHEN WALK WEST."
+			]
+		},
+		{
+			"id": "bad-day",
+			"owner": "gaster",
+			"world": "world1",
+			"node": "w1-8",
+			"to": "w1-9",
+			"lines": [
+				"THE WATER UP NORTH.\nBAD DAY. ALL OF IT.",
+				"A SWIM OPENS. EAST."
+			]
+		},
+		{
+			"id": "green",
+			"owner": "gaster",
+			"world": "world2",
+			"node": "w2-5",
+			"to": "palacio",
+			"lines": [
+				"GREEN. ON THE CLIFFS.\nRIGHT ABOVE VIVACIOUS.",
+				"IT WANTS EVERY STAR."
+			]
+		},
+		{
+			"id": "red",
+			"owner": "tetoling",
+			"world": "world4",
+			"node": "w4-1",
+			"to": "palacio",
+			"lines": [
+				"Red! MY color!\nIt's in the hot place.",
+				"Do EVERYTHING in the\nfirst song there!"
+			]
+		},
+		{
+			"id": "brown",
+			"owner": "tetoling",
+			"world": "world10",
+			"node": "w10-4",
+			"to": "palacio",
+			"lines": [
+				"Brown is SO in!\nThe swamp has one.",
+				"That left-behind song?\nDon't leave it half done!"
+			]
+		},
+		{
+			"id": "orange",
+			"owner": "phanes",
+			"world": "world8",
+			"node": "w8-1",
+			"to": "palacio",
+			"lines": [
+				"Ladies and gentlemen!\nAn ORANGE button!",
+				"Right on my island!\nAct one, every star!"
+			]
+		},
+		{
+			"id": "purple",
+			"owner": "phanes",
+			"world": "world9",
+			"node": "w9-2",
+			"to": "palacio",
+			"lines": [
+				"Behind the waterfall\nshow, the second act!",
+				"Miss nothing.\nNot one star, darling!"
+			]
+		},
+		{
+			"id": "blue",
+			"owner": "femme",
+			"world": "world5",
+			"node": "w5-4",
+			"to": "palacio",
+			"lines": [
+				"My own backyard, sugar.\nFight, or fly.",
+				"All of it. The blue one\nsits right below."
+			]
+		},
+		{
+			"id": "twin-exit",
+			"owner": "femme",
+			"world": "world12",
+			"node": "w12-5",
+			"to": "estrella-w1x",
+			"lines": [
+				"Up among the moons,\nthe fastest song.",
+				"Give it everything and\na second door shows up."
+			]
+		},
+		{
+			"id": "black",
+			"owner": "femme",
+			"world": "worldl",
+			"node": "castillo",
+			"to": "palacio",
+			"lines": [
+				"The lost place has a black\none. Win at the end of",
+				"the road. That's all."
+			]
+		}
+	]
+}

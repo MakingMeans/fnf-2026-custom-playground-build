@@ -1,6 +1,5 @@
 package substates;
 
-import backend.InputFormatter;
 import backend.Items;
 import objects.UndertaleUI;
 
@@ -58,6 +57,10 @@ class ItemGetSubState extends MusicBeatSubstate
 		this.nodeId = nodeId;
 	}
 
+	/** El «sigue» de la caja sencilla. */
+	var arrow:FlxSprite;
+	var blink:Float = 0;
+
 	override function create()
 	{
 		super.create();
@@ -78,13 +81,13 @@ class ItemGetSubState extends MusicBeatSubstate
 		if (from == KEY)
 		{
 			title = '* You got the ${Items.keyInfo(item).name.toUpperCase()}!';
-			body = '  It\'s a KEY ITEM: it takes no room.\n  See it with [${InputFormatter.actionName("ow_inventory")}].';
+			body = '  It\'s a KEY ITEM: it takes no room.\n  You will find it in the inventory.';
 		}
 		else if (!note)
 		{
 			title = got ? '* You got ${info.name.toUpperCase()}!' : '* Your pockets are full!';
 			body = got
-				? '  It\'s in your inventory.\n  Open it with [${InputFormatter.actionName("ow_inventory")}].'
+				? '  It\'s in your inventory.'
 				: '  ${info.name} will wait for\n  you here. Make some room.';
 		}
 		if (from == Items.YOSHI_EGG)
@@ -94,9 +97,8 @@ class ItemGetSubState extends MusicBeatSubstate
 		}
 		add(UndertaleUI.item(x + 34, y + 58, note ? 'note' : item, 5));
 		add(UndertaleUI.text(x + 144, y + 26, 560, title, UndertaleUI.YELLOW));
-		var accept:String = InputFormatter.actionName('ow_accept');
 		add(UndertaleUI.text(x + 144, y + 66, 560, body));
-		add(UndertaleUI.text(x + 144, y + 138, 540, '[$accept]', UndertaleUI.GRAY, RIGHT));
+		add(arrow = UndertaleUI.arrow(x + WIDTH - 46, y + HEIGHT - 36));
 		FlxG.sound.play(Paths.sound(got ? 'gaster_shop/levelup' : 'overworld/wrong'));
 	}
 
@@ -165,20 +167,17 @@ class ItemGetSubState extends MusicBeatSubstate
 			put(UndertaleUI.text(230, 590, 820, 'What you drop is gone for good. The prize can also wait for you at the node.', UndertaleUI.GRAY, LEFT, 16));
 			return;
 		}
-		var accept:String = InputFormatter.actionName('ow_accept');
-		var back:String = InputFormatter.actionName('ow_back');
 		if (cur == 8)
 		{
 			put(UndertaleUI.text(230, 454, 820, 'PRIZE: ${prize.name.toUpperCase()}', UndertaleUI.YELLOW));
-			put(UndertaleUI.text(230, 502, 820, prize.text, FlxColor.WHITE, LEFT, 16));
-			put(UndertaleUI.text(230, 578, 820, '[$accept] LEAVE IT HERE FOR LATER   [$back] LEAVE IT', UndertaleUI.GRAY, LEFT, 16));
+			put(UndertaleUI.text(230, 494, 820, prize.text));
+			put(UndertaleUI.text(230, 588, 820, 'Pick it to leave it here for later.', UndertaleUI.GRAY, LEFT, 16));
 		}
 		else
 		{
 			var mine:ItemInfo = Items.info(bag[cur].id);
 			put(UndertaleUI.text(230, 454, 820, mine.name.toUpperCase() + (bag[cur].on ? ' (IN USE)' : ''), UndertaleUI.YELLOW));
-			put(UndertaleUI.text(230, 502, 820, mine.text, FlxColor.WHITE, LEFT, 16));
-			put(UndertaleUI.text(230, 578, 820, '[$accept] DROP IT   [$back] LEAVE THE PRIZE', UndertaleUI.GRAY, LEFT, 16));
+			put(UndertaleUI.text(230, 494, 820, mine.text));
 		}
 	}
 
@@ -270,6 +269,8 @@ class ItemGetSubState extends MusicBeatSubstate
 			updateFull();
 			return;
 		}
+		blink += elapsed;
+		arrow.visible = UndertaleUI.blink(blink);
 		if (controls.justPressed('ow_accept') || controls.justPressed('ow_back')) close();
 	}
 }

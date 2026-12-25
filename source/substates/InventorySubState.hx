@@ -1,7 +1,6 @@
 package substates;
 
 import backend.Cards;
-import backend.InputFormatter;
 import backend.Items;
 import backend.OverworldData;
 import objects.UndertaleUI;
@@ -16,27 +15,32 @@ import objects.UndertaleUI;
  *  - KEY ITEMS (23/12/2026): los objetos clave que se tienen (Items.KEY_ITEMS): no ocupan bolsa, no se usan ni se tiran. Desde el 24/12/2026, la misma lista
  *    que ITEMS pero sin USE ni DROP (peticion del usuario). La nota con el codigo de Raymond se abre con confirmar (ShutdownNoteSubState).
  *  - HELP (20/12/2026): los avisos del mapa ya vistos (OverworldTutorialSubState), para leerlos otra vez.
+ *  - CURSES (24/12/2026): solo si se lleva alguna maldicion de Raymond (backend/Curses): cuales son y que hacen. Con la del mendigo los objetos no se
+ *    usan; con la del robado, la carta que ella tiene sale con un candado.
  * Arriba, junto a BF, el star power (OverworldData.starPower).
  */
 class InventorySubState extends MusicBeatSubstate
 {
 	static inline final COLS:Int = 4;
 	static inline final CARD_SCALE:Int = 3;
-	static inline final SLOT_SCALE:Int = 2;
 	static inline final BOX_X:Float = 200;
 	static inline final BOX_Y:Float = 52;
 	static inline final LIST_X:Float = 480;
 	static inline final TEXT_Y:Float = 474;
+	/** Lo que baja cada renglon de HELP. */
+	static inline final HELP_STEP:Float = 29;
 	static inline final EMPTY:FlxColor = 0xFF464650;
 
-	/** La ultima pagina (0 ITEMS, 1 CARDS, 2 KEY ITEMS, 3 HELP) y lo ultimo en lo que estaba el corazon en cada una. */
+	/** La ultima pagina (0 ITEMS, 1 CARDS, 2 KEY ITEMS, 3 HELP, 4 CURSES) y lo ultimo en lo que estaba el corazon en cada una. */
 	static var page:Int = 0;
 	static var curCard:Int = 0;
 	static var curItem:Int = 0;
 	static var curHelp:Int = 0;
 	static var curKey:Int = 0;
-	static inline final TAB_Y:Float = 254;
-	static inline final TAB_STEP:Float = 24;
+	static var curCurse:Int = 0;
+	/** Las paginas llenan su cuadro; con CURSES son cinco y van algo mas juntas. */
+	var tabY:Float = 268;
+	var tabStep:Float = 48;
 
 	var onCards(get, never):Bool;
 	inline function get_onCards():Bool
@@ -48,12 +52,31 @@ class InventorySubState extends MusicBeatSubstate
 	inline function get_onKeys():Bool
 		return page == 2;
 
+	var onCurses(get, never):Bool;
+	inline function get_onCurses():Bool
+		return page == 4;
+
+	/** Las que se llevan (al abrirlo: aqui no cambian), con su dibujo y su nombre. */
+	var curses:Array<String> = [];
+	var cursePage:FlxTypedGroup<FlxSprite>;
+	var curseNames:Array<FlxText> = [];
+	var bigCurse:FlxSprite;
+	/** Los candados: el del hueco de la carta sin comprar, el de la carta de la maldicion y el de los objetos con la del mendigo. */
+	var cardLock:FlxSprite;
+	var itemLock:FlxSprite;
+
 	var keyPage:FlxTypedGroup<FlxSprite>;
 	var keyIcons:Array<FlxSprite> = [];
 	var keyNames:Array<FlxText> = [];
 	var keyRead:FlxText;
 	/** Los que se tienen, en el orden de Items.KEY_ITEMS. */
 	var keyList:Array<String> = [];
+	/** Las notas de las almas (backend/Souls), juntas en el ultimo renglon: no son un key item, solo se releen aqui. */
+	static inline final SOULS:String = 'note'; // su dibujo en items/items
+	var souls:Array<backend.Souls.SoulNote> = [];
+
+	function keyInfo(id:String)
+		return id != SOULS ? Items.keyInfo(id) : {id: SOULS, name: 'Soul Notes (${souls.length}/${backend.Souls.ALL.length})', text: 'Someone was here before you. This\nis where each of them stopped.'};
 
 	var helpPage:FlxTypedGroup<FlxSprite>;
 	var helpNames:Array<FlxText> = [];
@@ -68,7 +91,6 @@ class InventorySubState extends MusicBeatSubstate
 
 	var tabs:Array<FlxText> = [];
 	var stats:FlxText;
-	var slot:FlxSprite;
 	var heart:FlxSprite;
 
 	var cardPage:FlxTypedGroup<FlxSprite>;
@@ -119,23 +141,30 @@ class InventorySubState extends MusicBeatSubstate
 		stats = UndertaleUI.text(BOX_X + 136, BOX_Y + 70, 124, '', FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
 		add(stats);
 
-		// debajo, las paginas y la carta que se lleva puesta
+		// debajo, las paginas (sin la carta puesta desde el 24/12/2026: la marca E de CARDS ya dice cual es)
 		add(UndertaleUI.box(BOX_X, 246, 264, 220));
-		for (i => name in ['ITEMS', 'CARDS', 'KEY ITEMS', 'HELP'])
+		curses = Curses.mine();
+		var pages:Array<String> = ['ITEMS', 'CARDS', 'KEY ITEMS', 'HELP'];
+		if (curses.length > 0)
 		{
-			var tab:FlxText = UndertaleUI.text(BOX_X + 62, TAB_Y + i * TAB_STEP, 190, name, FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
+			pages.push('CURSES');
+			tabY = 260;
+			tabStep = 40;
+		}
+		page = Std.int(Math.min(page, pages.length - 1));
+		for (i => name in pages)
+		{
+			var tab:FlxText = UndertaleUI.text(BOX_X + 62, tabY + i * tabStep, 196, name, FlxColor.WHITE, LEFT, 32, UndertaleUI.HUD_FONT);
 			tabs.push(tab);
 			add(tab);
 		}
-		slot = UndertaleUI.card(0, 350, 'slot', SLOT_SCALE);
-		slot.x = Math.round(BOX_X + (264 - slot.width) / 2);
-		add(slot);
 
 		add(UndertaleUI.box(LIST_X, BOX_Y, 600, 406));
 		buildCards();
 		buildItems();
 		buildKeys();
 		buildHelp();
+		buildCurses();
 
 		// abajo, el texto
 		add(UndertaleUI.box(BOX_X, TEXT_Y, 880, 206));
@@ -152,6 +181,10 @@ class InventorySubState extends MusicBeatSubstate
 		}
 		bigIcon = UndertaleUI.item(968, 520, Items.ONE_UP, 5);
 		add(bigIcon);
+		itemLock = UndertaleUI.picture(1024, 566, 'items/lock', 3);
+		add(itemLock);
+		bigCurse = objects.CurseEffects.icon(968, 520, 'blind', 5);
+		add(bigCurse);
 
 		heart = UndertaleUI.heart(2);
 		add(heart);
@@ -173,6 +206,13 @@ class InventorySubState extends MusicBeatSubstate
 		{
 			page = 2;
 			curKey = bits.length > 1 ? Std.parseInt(bits[1]) : 0;
+			focus = 'list';
+			return;
+		}
+		if (bits[0] == 'curse')
+		{
+			page = curses.length > 0 ? 4 : 0;
+			curCurse = bits.length > 1 ? Std.parseInt(bits[1]) : 0;
 			focus = 'list';
 			return;
 		}
@@ -215,7 +255,24 @@ class InventorySubState extends MusicBeatSubstate
 			cardPage.add(mark);
 			marks.push(mark);
 		}
+		cardLock = UndertaleUI.picture(0, 0, 'items/lock', 4);
+		cardPage.add(cardLock);
 		add(cardPage);
+	}
+
+	/** CURSES: las que se llevan, una por renglon. */
+	function buildCurses()
+	{
+		cursePage = new FlxTypedGroup<FlxSprite>();
+		for (i => id in curses)
+		{
+			var y:Float = 68 + i * 42;
+			cursePage.add(objects.CurseEffects.icon(548, y + 2, id, 2));
+			var name:FlxText = UndertaleUI.text(594, y, 440, Curses.info(id).name);
+			curseNames.push(name);
+			cursePage.add(name);
+		}
+		add(cursePage);
 	}
 
 	/** KEY ITEMS: la misma lista que ITEMS, ocho renglones con su dibujo y su nombre. Debajo, en vez de USE y DROP, READ si es la nota. */
@@ -240,19 +297,25 @@ class InventorySubState extends MusicBeatSubstate
 		add(keyPage);
 	}
 
-	/** HELP: los cuatro avisos del mapa; los que no se han visto, - - - */
+	/** HELP: los avisos del mapa; los que no se han visto, - - - */
 	function buildHelp()
 	{
 		helpPage = new FlxTypedGroup<FlxSprite>();
 		for (i in 0...OverworldTutorialSubState.NAMES.length)
 		{
-			var y:Float = 72 + i * 40;
+			var y:Float = 70 + i * HELP_STEP;
 			var icon:FlxSprite = switch (i)
 			{
 				case 0: UndertaleUI.picture(0, 0, 'items/secret_path', 1.6);
 				case 1: UndertaleUI.star(0, 0, 'map_full', 2.4);
 				case 2: UndertaleUI.card(0, 0, 'yellow', 0.55);
-				default: UndertaleUI.item(0, 0, Items.ONE_UP, 2);
+				case 4: states.OverworldState.buildSprite('overworld/nodes/smw_castle', 'plain', 0, false);
+				case 5: objects.CurseEffects.icon(0, 0, 'blind', 1);
+				case 6: UndertaleUI.item(0, 0, Items.LUCKY_PENNY, 1.6);
+				case 7: UndertaleUI.picture(0, 0, 'items/key', 1.6);
+				case 8: UndertaleUI.star(0, 0, 'map_empty', 2);
+				case 9: UndertaleUI.star(0, 0, 'menu_empty', 2);
+				default: UndertaleUI.item(0, 0, Items.ONE_UP, 1.6);
 			}
 			icon.setPosition(Math.round(564 - icon.width / 2), Math.round(y + 17 - icon.height / 2));
 			helpIcons.push(icon);
@@ -281,9 +344,14 @@ class InventorySubState extends MusicBeatSubstate
 		openSubState(new OverworldTutorialSubState(cam, curHelp + 1));
 	}
 
-	/** Los key items no se usan ni se tiran; la nota con el codigo se abre para leerla. */
+	/** Los key items no se usan ni se tiran; la nota con el codigo y las de las almas se abren para leerlas. */
 	function readKey()
 	{
+		if (keyList[curKey] == SOULS)
+		{
+			openSubState(new SoulNoteSubState(cam, souls));
+			return;
+		}
 		if (keyList[curKey] != Items.NOTE_OF_CODE)
 		{
 			wrong();
@@ -366,6 +434,12 @@ class InventorySubState extends MusicBeatSubstate
 					else if (vertical != 0) show(() -> curHelp = FlxMath.wrap(curHelp + vertical, 0, OverworldTutorialSubState.NAMES.length - 1));
 					else if (sideways < 0) show(() -> focus = 'tabs');
 				}
+				else if (onCurses)
+				{
+					if (accept) wrong(); // se quitan en la tienda
+					else if (vertical != 0) show(() -> curCurse = FlxMath.wrap(curCurse + vertical, 0, curses.length - 1));
+					else if (sideways < 0) show(() -> focus = 'tabs');
+				}
 				else if (onKeys)
 				{
 					if (accept) readKey();
@@ -416,7 +490,7 @@ class InventorySubState extends MusicBeatSubstate
 	function equip()
 	{
 		var info:CardInfo = Cards.ALL[curCard];
-		if (!Cards.has(info.id))
+		if (!Cards.has(info.id) || !Cards.slotOpen() || info.id == Curses.lockedCard)
 		{
 			wrong();
 			return;
@@ -433,7 +507,8 @@ class InventorySubState extends MusicBeatSubstate
 		notice = null;
 		var item:BagItem = Items.bag()[curItem];
 		var onMap:Bool = Items.info(item.id).onMap == true;
-		if (!dropping && onMap) notice = mapProblem(item.id); // el Skip Ticket, solo en un nivel que valga
+		if (!dropping && Curses.has('beggar')) notice = 'Raymond sewed your pockets shut.\nMaybe someone can unpick them.';
+		else if (!dropping && onMap) notice = mapProblem(item.id); // el Skip Ticket, solo en un nivel que valga
 		if (!dropping && (notice != null || (!onMap && (item.on || Items.inUse().length >= Items.MAX_ON))))
 		{
 			wrong();
@@ -505,6 +580,8 @@ class InventorySubState extends MusicBeatSubstate
 		curCard = Std.int(FlxMath.bound(curCard, 0, cards.length - 1));
 		if (page == 0 && bag.length < 1) focus = 'tabs';
 		keyList = [for (info in Items.KEY_ITEMS) if (Items.hasKey(info.id)) info.id];
+		souls = backend.Souls.found();
+		if (souls.length > 0) keyList.push(SOULS);
 		curKey = Std.int(FlxMath.bound(curKey, 0, Math.max(0, keyList.length - 1)));
 		if (onKeys && keyList.length < 1) focus = 'tabs';
 		starText.text = '${OverworldData.starPower()}';
@@ -515,15 +592,18 @@ class InventorySubState extends MusicBeatSubstate
 		itemPage.visible = page == 0;
 		helpPage.visible = onHelp;
 		keyPage.visible = onKeys;
+		cursePage.visible = bigCurse.visible = onCurses;
+		curCurse = Std.int(FlxMath.bound(curCurse, 0, Math.max(0, curses.length - 1)));
+		for (i => name in curseNames) name.color = focus == 'list' && i == curCurse ? UndertaleUI.YELLOW : FlxColor.WHITE;
 		for (i in 0...Items.SIZE)
 		{
 			var id:String = keyList[i];
 			keyIcons[i].visible = id != null;
-			keyNames[i].text = id != null ? Items.keyInfo(id).name : '- - -';
+			keyNames[i].text = id != null ? keyInfo(id).name : '- - -';
 			keyNames[i].color = id == null ? EMPTY : (onKeys && focus == 'list' && i == curKey ? UndertaleUI.YELLOW : FlxColor.WHITE);
 			if (id != null) UndertaleUI.setFrame(keyIcons[i], id);
 		}
-		keyRead.visible = onKeys && focus == 'list' && keyList[curKey] == Items.NOTE_OF_CODE;
+		keyRead.visible = onKeys && focus == 'list' && (keyList[curKey] == Items.NOTE_OF_CODE || keyList[curKey] == SOULS);
 		for (i => name in helpNames)
 		{
 			var seen:Bool = OverworldTutorialSubState.seen(i + 1);
@@ -541,7 +621,11 @@ class InventorySubState extends MusicBeatSubstate
 			marks[i].visible = equipped.contains(info.id);
 			marks[i].setPosition(cards[i].x - 8, cards[i].y + 4);
 		}
-		UndertaleUI.setCard(slot, equipped.length > 0 ? equipped[0] : 'slot');
+		// la carta que tiene Raymond, con candado (y los bolsillos cosidos, en su pagina)
+		var stolen:Int = Lambda.findIndex(Cards.ALL, info -> info.id == Curses.lockedCard);
+		cardLock.visible = stolen > -1;
+		if (stolen > -1) cardLock.setPosition(Math.round(cards[stolen].x + (cards[stolen].width - cardLock.width) / 2), Math.round(cards[stolen].y + (cards[stolen].height - cardLock.height) / 2));
+		for (i => card in cards) card.color = i == stolen ? 0xFF707080 : FlxColor.WHITE;
 
 		for (i in 0...Items.SIZE)
 		{
@@ -564,8 +648,9 @@ class InventorySubState extends MusicBeatSubstate
 	{
 		switch (focus)
 		{
-			case 'tabs': heart.setPosition(BOX_X + 22, TAB_Y + page * TAB_STEP);
-			case 'list' if (onHelp): heart.setPosition(504, 74 + curHelp * 40);
+			case 'tabs': heart.setPosition(BOX_X + 22, tabY + page * tabStep + 4);
+			case 'list' if (onCurses): heart.setPosition(504, 70 + curCurse * 42);
+			case 'list' if (onHelp): heart.setPosition(504, 74 + curHelp * HELP_STEP);
 			case 'list' if (onKeys): heart.setPosition(504, 74 + curKey * 40);
 			case 'list' if (onCards):
 				var card:FlxSprite = cards[curCard];
@@ -583,8 +668,20 @@ class InventorySubState extends MusicBeatSubstate
 		foot.color = UndertaleUI.GRAY;
 		for (answer in answers) answer.visible = focus == 'ask';
 		bigIcon.visible = (page == 0 && bag.length > 0) || (onKeys && keyList.length > 0);
-		var accept:String = InputFormatter.actionName('ow_accept');
-		var back:String = InputFormatter.actionName('ow_back');
+		itemLock.visible = page == 0 && bag.length > 0 && Curses.has('beggar');
+
+		if (onCurses)
+		{
+			var curse = Curses.info(curses[curCurse]);
+			objects.CurseEffects.setIcon(bigCurse, curse.id);
+			title.text = '* ' + curse.name.toUpperCase();
+			title.color = 0xFFC78CFF;
+			body.text = indent(curse.text) + (curse.id == 'robbed' && Curses.lockedCard != null ? '\n  She has the ${Cards.info(Curses.lockedCard).name}.' : '');
+			foot.text = '  ' + backend.Shops.liftHint(curse.id);
+			foot2.color = 0xFFC78CFF;
+			foot2.text = '  Or win ${Curses.WINS} songs with it on: ${Curses.wins(curse.id)}/${Curses.WINS}.';
+			return;
+		}
 
 		if (onKeys)
 		{
@@ -595,14 +692,11 @@ class InventorySubState extends MusicBeatSubstate
 				body.text = "  Things that matter end up here.\n  They take no room, and you can't lose them.";
 				return;
 			}
-			var key = Items.keyInfo(keyList[curKey]);
+			var key = keyInfo(keyList[curKey]);
 			UndertaleUI.setFrame(bigIcon, key.id);
 			title.text = '* ' + key.name.toUpperCase();
 			title.color = focus == 'list' ? UndertaleUI.YELLOW : FlxColor.WHITE;
 			body.text = indent(key.id == Items.GLITCHED ? backend.TaskKiller.describe() : key.text);
-			if (focus != 'list') return;
-			foot2.color = UndertaleUI.GRAY;
-			foot2.text = (key.id == Items.NOTE_OF_CODE ? '[$accept] Read it    ' : '') + '[$back] Back';
 			return;
 		}
 
@@ -613,8 +707,6 @@ class InventorySubState extends MusicBeatSubstate
 			title.color = seen ? UndertaleUI.YELLOW : UndertaleUI.GRAY;
 			body.color = seen ? FlxColor.WHITE : UndertaleUI.GRAY;
 			body.text = indent(seen ? OverworldTutorialSubState.ABOUT[curHelp] : "You haven't seen this one yet.");
-			if (focus == 'list') foot2.text = (seen ? '[$accept] Read it again    ' : '') + '[$back] Back';
-			foot2.color = UndertaleUI.GRAY;
 			return;
 		}
 
@@ -625,9 +717,9 @@ class InventorySubState extends MusicBeatSubstate
 			title.text = has ? '* ' + info.name : '* ???';
 			title.color = has ? info.color : UndertaleUI.GRAY;
 			body.text = has ? indent(info.text) : '  A switch is keeping it somewhere.';
-			if (focus == 'tabs') return;
-			foot2.color = UndertaleUI.GRAY;
-			foot2.text = (has ? '[$accept] ' + (Cards.equipped().contains(info.id) ? 'Take it off' : 'Equip it') + '    ' : '') + '[$back] Back';
+			if (focus == 'tabs' || !has || (info.id != Curses.lockedCard && Cards.slotOpen())) return;
+			foot2.color = info.id == Curses.lockedCard ? 0xFFC78CFF : UndertaleUI.YELLOW;
+			foot2.text = info.id == Curses.lockedCard ? '  Raymond has it. ' + backend.Shops.liftHint('robbed') : '  You need a CARD SLOT. Any shop sells them.';
 			return;
 		}
 
@@ -679,7 +771,14 @@ class InventorySubState extends MusicBeatSubstate
 			case 'ask':
 				title.text = '* Use $loud?';
 				body.color = UndertaleUI.GRAY;
+				var warning:String = Items.warning(item.id);
 				body.text = "  It will work in your songs until\n  you beat one. You can't take it back.";
+				if (warning != null)
+				{
+					// cabe en los mismos dos renglones: el aviso, y que no se puede quitar
+					body.color = UndertaleUI.YELLOW;
+					body.text = '  $warning\n  You can\'t take it back.';
+				}
 				paintAnswers();
 			case 'notice' if (notice != null):
 				title.text = "* You can't use it here.";
@@ -699,7 +798,12 @@ class InventorySubState extends MusicBeatSubstate
 				body.text = indent(info.text);
 				foot.text = '  ' + (info.unique == true ? 'One of a kind. ' : '') + 'Worth ${info.sell} EXP.';
 				foot2.color = UndertaleUI.YELLOW;
-				if (item.id == Items.YOSHI_EGG && item.on) foot2.text = '  In use. Songs beaten with it: ${Items.eggWins(item)}/${Items.EGG_WINS}.';
+				if (Curses.has('beggar'))
+				{
+					foot2.color = 0xFFC78CFF;
+					foot2.text = '  Sewn shut by Raymond. It needs unpicking.';
+				}
+				else if (item.id == Items.YOSHI_EGG && item.on) foot2.text = '  In use. Songs beaten with it: ${Items.eggWins(item)}/${Items.EGG_WINS}.';
 				else if (item.on) foot2.text = '  In use until you beat a song with it.';
 		}
 	}

@@ -412,6 +412,7 @@ class TripleTroubleStage extends SonicStage
 		play.addCharacterToList(KNUX, 1);
 		play.addCharacterToList(EGGMAN, 1);
 		play.addCharacterToList(BF_PERSPECTIVE, 0);
+		play.addCharacterToList(BF, 0); // el del principio no esta en la lista: al volver a el se cargaba en plena cancion (25/12/2026)
 		SonicStartScreen.precache('triple-trouble/StartScreen');
 
 	}
@@ -648,8 +649,8 @@ class TripleTroubleStage extends SonicStage
 	function updateRings(elapsed:Float)
 	{
 		if (ringStrum == null) return;
-		var bot:Bool = play.cpuControlled;
-		var pressed:Bool = !bot && FlxG.keys.justPressed.SPACE;
+		var bot:Bool = play.autoMechanics;
+		var pressed:Bool = !bot && (FlxG.keys.justPressed.SPACE || Controls.instance.justPressed('dodge'));
 		var i:Int = play.notes.length - 1;
 		while (i >= 0)
 		{
@@ -676,7 +677,7 @@ class TripleTroubleStage extends SonicStage
 				ringAnim('pressed');
 				ringHeld = true;
 			}
-			if (!FlxG.keys.pressed.SPACE && ringHeld)
+			if (!FlxG.keys.pressed.SPACE && !Controls.instance.pressed('dodge') && ringHeld)
 			{
 				ringAnim('static');
 				ringHeld = false;
@@ -860,8 +861,9 @@ class TripleTroubleStage extends SonicStage
 	override function noteMiss(note:Note)
 	{
 		super.noteMiss(note);
+		if (play.ignoredLong(note)) return; // no es un fallo: ni gasta anillo ni hay vida que devolver
 		// ringstrum.lua: con anillos el fallo no quita vida (devuelve lo que quito el motor del mod) y gasta un anillo
-		if (rings > 0) play.health += 0.1 * play.healthLoss;
+		if (rings > 0 && !play.missSpared) play.health += 0.1 * play.healthLoss;
 		if (note.isSustainNote) return;
 		setRings(rings - 1);
 		// Static Note.lua (despues): otro anillo, o sin anillos la estatica

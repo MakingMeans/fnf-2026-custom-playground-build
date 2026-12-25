@@ -9,6 +9,7 @@ import substates.GameOverSubstate;
 import states.stages.objects.ArrowEraser;
 import states.stages.objects.DDTOHUD;
 import states.stages.objects.GhostNotes;
+import states.stages.objects.Gloom;
 import objects.Note;
 import backend.ArrowMods;
 
@@ -36,7 +37,8 @@ import backend.ArrowMods;
  *  - HUD del mod (DDTOHUD): barra, puntuacion, iconos de tres caras, rotulo de la cancion y barra de tiempo.
  *  - Su pausa (DDTOPauseSubState): dibujo de la cancion, logo, musica disco y opciones en Riffic.
  * De la casa (W4, 23/12/2026): en Your Demise, Monika borra una de tus flechas 8 s (ArrowEraser); en Crucify, una de cada tres notas se
- * vuelve transparente a mitad de camino (GhostNotes) y pulsar sin nota quita vida (`ghostTap`).
+ * vuelve transparente a mitad de camino (GhostNotes) y pulsar sin nota quita vida (`ghostTap`). Desde el 24/12, Crucify tiene ademas cuatro
+ * tramos en penumbra (Gloom): se va la luz y desaparecen las chicas del fondo.
  * Diferencias a proposito: sin dialogos (solo de historia), sin cuenta atras (el juego no la tiene), sin el huevo de
  * pascua de O+P (fondo viejo) ni los disfraces.
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
@@ -62,6 +64,9 @@ class DDTOStage extends BaseStage
 	/** Crucify: lo que quita pulsar sin nota (la barra entera es 2). */
 	static inline final EMPTY_PRESS:Float = 0.05;
 	var ghosts:GhostNotes;
+	var gloom:Gloom;
+	/** Los tramos en penumbra de Crucify, en segundos: frases enteras (200 BPM, un compas son 1,2 s). */
+	static final GLOOM:Array<Array<Float>> = [[28.8, 38.4], [57.6, 67.2], [105.6, 115.2], [153.6, 163.2]];
 
 	// school
 	var bgGirls:FlxSprite;
@@ -450,7 +455,11 @@ class DDTOStage extends BaseStage
 		updateCamera();
 		if (songId == 'glitcher-(monika-mix)') buildGlitcherMods();
 		if (songId == 'your-demise') eraser = new ArrowEraser(play, ERASED);
-		if (songId == 'crucify-(yuri-mix)') ghosts = new GhostNotes(play, 3, note -> note.badNote);
+		if (songId == 'crucify-(yuri-mix)')
+		{
+			ghosts = new GhostNotes(play, 3, note -> note.badNote);
+			gloom = new Gloom(play, GLOOM, cam -> insertCamera(cam, camGame));
+		}
 	}
 
 	// ------------------------------------------------------------------ las flechas de Glitcher (Monika Mix)
@@ -493,6 +502,9 @@ class DDTOStage extends BaseStage
 		if (glitcherMods != null) glitcherMods.update(elapsed);
 		if (eraser != null) eraser.update(elapsed);
 		if (ghosts != null) ghosts.update(elapsed);
+		if (gloom == null) return;
+		gloom.update(elapsed);
+		bgDokis.alpha = 1 - gloom.level;
 	}
 
 	override function ghostTap(direction:Int)
@@ -1056,6 +1068,7 @@ class DDTOStage extends BaseStage
 	{
 		if (metaOutTimer != null) metaOutTimer.cancel();
 		if (glitcherMods != null) glitcherMods.stop();
+		if (gloom != null) gloom.destroy();
 		if (festival || epiphany) camGame.filters = null;
 		if (camGame2 != null) FlxG.cameras.remove(camGame2);
 		super.destroy();

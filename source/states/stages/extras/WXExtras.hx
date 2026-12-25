@@ -4,6 +4,7 @@ import backend.ArrowMods;
 import objects.Note;
 import states.stages.objects.Covers;
 import states.stages.objects.NoHealZones;
+import states.stages.objects.SketchPages;
 import states.stages.objects.SongCounter;
 import states.stages.objects.SongMeter;
 import states.stages.objects.SoulPhase;
@@ -62,10 +63,7 @@ class UprisingExtra extends SongExtra
 	override function createPost()
 	{
 		zones = healZones(SongExtras.zones('the-uprising', 'noHeal'));
-		soul = new SoulPhase(play, camOther);
-		soul.damage = 0.25;
-		soul.boneColor = 0xFFFFC27A;
-		soul.windows = SongExtras.zones('the-uprising', 'soul').map(z -> [z[0] / 1000, z[1] / 1000]);
+		soul = SoulPhase.forSong(play, camOther, 'the-uprising');
 	}
 
 	override function update(elapsed:Float)
@@ -112,7 +110,7 @@ class EgoExtra extends SongExtra
 		noise.alpha = 0;
 		add(noise);
 		Paths.sound('too-slow/staticBUZZ');
-		ego = new SongMeter(play, 'w2x/ego', true, false, 0xFFFF9B2E, 0xFF5A5A66);
+		ego = new SongMeter(play, 'orange', 'crown', true, false);
 		ego.label = function() return Math.round(100 - ego.level) + '%';
 	}
 
@@ -157,6 +155,7 @@ class IevanExtra extends SongExtra
 {
 	var leeks:SpaceNotes;
 	var mods:ArrowMods;
+	var pages:SketchPages; // solo en el remix de BF: dos hojas para calcar
 
 	override function createPost()
 	{
@@ -164,19 +163,26 @@ class IevanExtra extends SongExtra
 		mods = new ArrowMods(play);
 		mods.start(false);
 		SongExtras.circles(mods, SongExtras.zones(songName, 'choruses'), 4000, 0.9);
+		var sheets:Array<Dynamic> = SongExtras.list(songName, 'sketch');
+		if (sheets.length > 0) pages = new SketchPages(play, camOther, sheets);
 	}
+
+	override function openSubState(state:flixel.FlxSubState) if (pages != null) pages.onPause(true);
+	override function closeSubState() if (pages != null) pages.onPause(false);
 
 	override function update(elapsed:Float)
 	{
 		if (leeks == null) return;
 		mods.update(elapsed);
 		leeks.update(elapsed);
+		if (pages != null) pages.update(elapsed);
 	}
 
 	override function destroy()
 	{
 		if (mods != null) mods.stop();
 		if (leeks != null) leeks.destroy();
+		if (pages != null) pages.destroy();
 		super.destroy();
 	}
 }
@@ -219,9 +225,7 @@ class CataclysmExtra extends SongExtra
 				mods.ease(bpmStep(zone[1] - 1200), bpmStep(zone[1]), mod, 0, 'sineInOut');
 			}
 		}
-		soul = new SoulPhase(play, camOther);
-		soul.damage = 0.3;
-		soul.windows = SongExtras.zones('cataclysm', 'soul').map(z -> [z[0] / 1000, z[1] / 1000]);
+		soul = SoulPhase.forSong(play, camOther, 'cataclysm');
 	}
 
 	override function opponentNoteHit(note:Note)
@@ -278,8 +282,7 @@ class RabbitHoleExtra extends SongExtra
 	override function noteMiss(note:Note)
 		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('wl/break'), 0.8);
 
-	override function update(elapsed:Float)
-		if (mods != null) mods.update(elapsed);
+	override function update(elapsed:Float) if (mods != null) mods.update(elapsed);
 
 	override function destroy()
 	{
@@ -311,7 +314,7 @@ class SoSorryExtra extends SongExtra
 	override function noteMissPress(direction:Int) if (hp != null) hp.lose();
 	override function noteMiss(note:Note)
 	{
-		if (hp == null) return;
+		if (hp == null || play.ignoredLong(note)) return;
 		var heart:Bool = note.noteType == TYPE;
 		if (heart) FlxG.sound.play(Paths.sound('wl/break'), 0.9);
 		hp.lose(heart ? HEART : 1);
@@ -335,6 +338,7 @@ class WorldOfChaosExtra extends SongExtra
 	var next:Int = 0;
 	var broken:Float = 0;
 	var tick:Float = 0;
+	var soul:SoulPhase;
 	var clean:String = '';
 	var junk:String = '';
 	var barX:Float = 0;
@@ -347,6 +351,15 @@ class WorldOfChaosExtra extends SongExtra
 		for (i in 0...4) Paths.image('w3x/hud$i');
 		Paths.sound('w12/error');
 		barX = play.healthBar.x;
+		soul = SoulPhase.forSong(play, camOther, 'world-of-chaos');
+	}
+
+	override function openSubState(state:flixel.FlxSubState) if (soul != null) soul.onSubState(state);
+	override function closeSubState() if (soul != null) soul.onPause(false);
+	override function destroy()
+	{
+		if (soul != null) soul.destroy();
+		super.destroy();
 	}
 
 	override function noteMiss(note:Note)
@@ -356,9 +369,10 @@ class WorldOfChaosExtra extends SongExtra
 	{
 		if (covers == null || paused) return;
 		covers.update(elapsed);
+		soul.update(elapsed);
 		while (next < times.length && Conductor.songPosition >= times[next])
 		{
-			if (Conductor.songPosition < times[next] + 600 && !play.distractionsHidden())
+			if (Conductor.songPosition < times[next] + 600 && !play.distractionsHidden() && !soul.isOpen)
 			{
 				broken = 3.4;
 				FlxG.sound.play(Paths.sound('w12/error'), 0.5);
@@ -419,7 +433,7 @@ class FutureSoundExtra extends SongExtra
 	override function createPost()
 	{
 		claps = new SpaceNotes(play, SongExtras.times('future-sound', 'claps'), 'w3x/hands', 'w3x/clap');
-		applause = new SongMeter(play, 'w3x/applause', true, false, 0xFF5FE0D0, 0xFF7A6A92, 25);
+		applause = new SongMeter(play, 'teal', 'hands', true, false, 25);
 		applause.label = function() return Math.round(100 - applause.level) + '%';
 		claps.onHit = function() applause.improve(CLAP);
 		claps.onMiss = function() applause.worsen(CLAP);

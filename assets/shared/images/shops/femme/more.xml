@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="more.png">
+	<SubTexture name="shuffle0001" x="0" y="0" width="586" height="596" frameX="-342" frameY="-54" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="shuffle0002" x="588" y="0" width="586" height="596" frameX="-342" frameY="-54" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="shuffle0004" x="1176" y="0" width="586" height="596" frameX="-342" frameY="-54" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="shuffle0007" x="1764" y="0" width="586" height="596" frameX="-342" frameY="-54" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="shuffle0010" x="2352" y="0" width="586" height="596" frameX="-342" frameY="-54" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="shuffle0012" x="2940" y="0" width="586" height="596" frameX="-342" frameY="-54" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="shuffle0013" x="0" y="598" width="595" height="596" frameX="-342" frameY="-54" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="shuffle0015" x="597" y="598" width="594" height="596" frameX="-342" frameY="-54" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="pleased0001" x="1193" y="598" width="601" height="593" frameX="-370" frameY="-58" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="pleased0003" x="1796" y="598" width="612" height="572" frameX="-364" frameY="-79" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="pleased0005" x="2410" y="598" width="422" height="605" frameX="-460" frameY="-46" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="pleased0007" x="2834" y="598" width="629" height="609" frameX="-304" frameY="-42" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="pleased0010" x="3465" y="598" width="608" height="613" frameX="-366" frameY="-38" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="pleased0012" x="0" y="1213" width="610" height="611" frameX="-366" frameY="-40" frameWidth="1280" frameHeight="720"/>
+</TextureAtlas>

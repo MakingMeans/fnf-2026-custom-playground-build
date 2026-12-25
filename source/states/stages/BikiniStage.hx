@@ -412,6 +412,7 @@ class BikiniStage extends CodenameStage
 		applySlotAlpha();
 		prevChars = ['bf' => boyfriend, 'dad' => dad, 'gf' => gf];
 		lazyChars = LazyCharacters.create(play);
+		if (lazyChars != null && PlayState.startOnTime > 0) lazyChars.preload(PlayState.startOnTime - 600, PlayState.startOnTime + 8000);
 		setWindowTitle(config.windowTitle);
 		updateCamera();
 		camGame.snapToTarget();

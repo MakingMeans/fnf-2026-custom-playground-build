@@ -13,7 +13,7 @@ pendientes. Leer solo lo que pida la tarea.
 | Tocar el editor de mundos | `specs/overworld-editor.md` (+ manual `OVERWORLD.md` §1-3) |
 | Cambiar qué abre un camino o unir dos mundos; saber cómo funciona el grafo | `specs/world-graph.md` |
 | Crear o cambiar un mundo concreto | `specs/worlds.md` (+ `OVERWORLD.md`, sección de ese mundo) |
-| La tienda de Gaster, llaves o EXP | `specs/gaster-shop.md` |
+| Las cuatro tiendas, sus duelos, llaves o EXP | `specs/shops.md` |
 | Las cartas, sus bloques «!», el inventario, los interruptores o los tutoriales del mapa | `specs/cards.md` (la propuesta del usuario, en `PROPUESTA_CARTAS.md`) |
 | La lista de niveles del mundo (tecla L en el mapa) | `specs/level-list.md` |
 | El danmaku de los castillos o Extras | `specs/danmaku.md`; los trece que faltan, en `PLAN_DANMAKUS.md` |
@@ -22,7 +22,18 @@ pendientes. Leer solo lo que pida la tarea.
 | El menú previo a una canción, las estrellas de los niveles o cuánta EXP da cada una | `specs/pre-song-menu.md` |
 | La pantalla de códigos | `specs/codes.md` |
 | La intro, la portada, el menú principal o los logros | `specs/title-and-menu.md` |
+| Las seis almas, `SOUL` y las flechas negras | `specs/souls.md` |
+| Los archivos que son personajes en `VERY_IMPORTANT_STUFF` | `specs/character-files.md` |
+| Qué pasa si el jugador cierra el juego a mitad de algo o toca los archivos | `specs/player-acts.md` |
+| Abrir una partida justo antes de un evento, y la página para revisar los diálogos | `specs/event-saves.md` |
+| El programa de Raymond (`OfferingBox.exe`), su web y los candados | `specs/offering-box.md` |
+| Lo que Raymond toca del PC, el aviso del principio y `UNDO_EVERYTHING.bat` | `specs/mischief.md` |
+| El interruptor negro y el exe de Raymond: qué decidió él y qué propuse yo (programado el 25/12/2026) | `PLAN_INTERRUPTOR_NEGRO.md` |
 | Raymond: la primera sesión, la key card, el susto, el cambio de icono, sus visitas o las charlas de los castillos | `specs/raymond.md` (el reparto de su historia, en `PLAN_RAYMOND.md`) |
+| La historia de las cinco IAs, los key items y dónde se cuenta cada cosa | `HISTORIA.md` |
+| La noche de pruebas que ha pedido (sin empezar) | `PLAN_NOCHE.md` |
+| Las maldiciones de Raymond, los rezos de la tienda, su séptimo encuentro y el hueco de carta que se compra | `specs/curses.md` |
+| Las secciones propias dentro de una canción: almas, hojas de dibujo y 6 teclas | `specs/song-sections.md` |
 | El TASK KILLER: el objeto glitcheado de Gaster, sus dos códigos y los ocho candados | `specs/task-killer.md` |
 | El dibujo de un logro nuevo (pixel art, colores, chapa del mundo) | `specs/achievement-art.md` |
 | Flujo entre pantallas, opciones, música y bucles | `specs/menus-and-flow.md` |
@@ -33,8 +44,13 @@ pendientes. Leer solo lo que pida la tarea.
 | Saber cómo se diseñó el W1 nuevo y qué decidió Claude por su cuenta al programarlo | `PLAN_W1.md`, `PLAN_W1_TRABAJO.md` y `DECISIONES_W1.md` |
 | W2 (canciones, misiones y premios), programado y por corregir; la auditoría de W1 y W2 | `PLAN_W2.md` |
 | W3 (canciones, misiones, premios y sinergias), programado y por corregir | `PLAN_W3.md` |
+| El plan del 24/12: correcciones de W4, dibujos nuevos, maldiciones, almas, dibujo, 6 teclas y canciones que no se parecen a su original (programado el 24/12/2026) | `PLAN_CORRECCIONES_24-12.md` |
 | De W4 en adelante (canción de cada nodo, mecánicas, misiones, premios, objetos, bloques y danmakus): todos programados (24/12/2026) | `PLAN_W4_EN_ADELANTE.md` |
 | La historia: Raymond, la primera sesión, el código de 32 caracteres, los finales y el TASK KILLER (programada el 24/12/2026) | `PLAN_RAYMOND.md` |
+| **El super plan** (danmaku, Raymond, las cuatro tiendas, música, 6 teclas, créditos), programado la noche del 24 al 25/12 | `PLAN_SUPER.md` |
+| Combinaciones de cartas, objetos y maldiciones, y problemas de interfaz: decididos por él el 25/12 y programados | `AUDITORIA_SINERGIAS.md`, `AUDITORIA_UX.md` |
+| El mapa (tecla M), sus rutas, sus nubes o las pistas de los tenderos | `specs/world-map.md` |
+| Los eventos cortos del mapa (uno por mundo, una sola vez) | `specs/map-events.md` (diseño, en `PLAN_MAPA_Y_EVENTOS.md`) |
 | Portar o arreglar una canción | `specs/songs.md` → `SONG_PORTS.md` (sección de la canción) |
 | Saber qué mod hay en cada carpeta de `D:/fnf-mods`, su motor, sus canciones y si su código es público | `MODS_ORIGEN.md` |
 | Portar una canción de la cuarta tanda: orden, dificultad, memoria y decisiones | `PLAN_CUARTA_TANDA.md` |
@@ -53,11 +69,11 @@ docs/
   README.md            este índice
   specs/               una spec por funcionalidad (plantilla: specs/_TEMPLATE.md)
     overworld-map.md   overworld-data.md   overworld-editor.md   worlds.md   world-graph.md
-    gaster-shop.md     cards.md            danmaku.md            codes.md
+    shops.md     cards.md            danmaku.md            codes.md
     items.md           pre-song-menu.md    freeplay.md
-    raymond.md         task-killer.md
+    raymond.md         task-killer.md      curses.md             song-sections.md
     title-and-menu.md  menus-and-flow.md   songs.md              engine-changes.md
-    achievement-art.md
+    achievement-art.md credits.md
   guides/
     testing.md         arranques de depuración, scripts de prueba, reglas de las pruebas
     tools.md           scripts de tools/ (generadores de mapas, ports, música)
@@ -70,6 +86,10 @@ docs/
   SONG_PORTS.md        detalle de cada canción portada
   MODS_ORIGEN.md       mods de origen: carpeta, motor, canciones y código publicado de cada uno
   PLAN_RAYMOND.md      la historia: primera sesión, código, finales y TASK KILLER
+  PLAN_SUPER.md        el plan grande del 24/12, programado (avance en su sección 15)
+  PLAN_MAPA_Y_EVENTOS.md  mapa con pistas y eventos en el mapa; programado el 25/12
+  AUDITORIA_SINERGIAS.md  cartas, objetos y maldiciones combinados (25/12); decidida y programada
+  AUDITORIA_UX.md      problemas de interfaz de todo menos el danmaku (25/12); decidida y programada
   SPRITES_PARA_GPT.md  los dibujos hechos por código que siguen en el juego, para que GPT los rehaga
   PLAN_ARTE_GPT.md     el arte del danmaku que dibuja GPT: qué pedirle de cada personaje y en qué orden
   PLAN_DANMAKUS.md     plan de los catorce danmakus (hecho solo el 1)

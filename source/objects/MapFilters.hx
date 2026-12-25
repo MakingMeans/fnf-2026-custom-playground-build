@@ -17,7 +17,8 @@ typedef SnowFlake =
 
 /**
  * Los filtros del mapa (23/12/2026, aprobados en .claude/maquetas-filtros/): atardecer en W1X, niebla escarlata en W2X y nieve en W3X
- * (W8, sin filtro). Van segun el mundo en el que esta BF; al pasar andando de uno a otro entran o salen en ~1 s. Solo tocan la ventana
+ * (W8, sin filtro). Van segun el mundo en el que esta BF y, al explorar, segun el que se mira (24/12/2026, el usuario); al pasar de uno a otro
+ * entran o salen en ~1 s. Solo tocan la ventana
  * del mapa (camGame), nunca el marco ni la cabecera. Con los shaders apagados en las opciones no hay filtro, como el mosaico.
  * En `over` (una camara encima de la del mapa, con su misma vista) van los copos y, con la niebla, BF otra vez, apenas tenido.
  */
@@ -30,7 +31,11 @@ class MapFilters extends FlxBasic
 	static var strength:Array<Float> = [0, 0, 0];
 	static var clock:Float = 0;
 
-	var target:Array<Float>;
+	/** Al explorar: el centro de la ventana, en px del mapa. null: manda el mundo de BF. */
+	public var look:Array<Float> = null;
+	var world:String;
+	/** Los nodos de cada mundo de la region, vistos desde este: el que se mira es el del nodo mas cercano. */
+	var spots:Array<{world:String, x:Float, y:Float}> = [];
 	var game:FlxCamera;
 	var over:FlxCamera;
 	var player:FlxSprite;
@@ -51,11 +56,15 @@ class MapFilters extends FlxBasic
 		this.game = game;
 		this.over = over;
 		this.player = player;
-		var name:String = world.startsWith('zz_') ? world.substr(3) : world;
-		target = [name == 'world1x' ? 1 : 0, name == 'world2x' ? 1 : 0, name == 'world3x' ? 1 : 0];
-		if (!walked) strength = target.copy();
+		this.world = world;
+		if (!walked) strength = targetOf(world);
 		var region:OverworldRegion = OverworldRegions.of(world);
 		offset = region == null ? [0, 0] : OverworldRegions.offsetOf(region, world);
+		if (region != null)
+		{
+			addSpots(world, 0, 0);
+			for (entry in OverworldRegions.neighbours(world)) addSpots(entry.world, entry.x, entry.y);
+		}
 
 		shader = new MapFilterShader();
 		filter = new ShaderFilter(shader);
@@ -70,6 +79,33 @@ class MapFilters extends FlxBasic
 			for (i in 0...count) flakes.push({x: random.float(), y: random.float(), phase: random.float(), size: size});
 		}
 		apply();
+	}
+
+	static function targetOf(world:String):Array<Float>
+	{
+		var name:String = world.startsWith('zz_') ? world.substr(3) : world;
+		return [name == 'world1x' ? 1 : 0, name == 'world2x' ? 1 : 0, name == 'world3x' ? 1 : 0];
+	}
+
+	function addSpots(name:String, dx:Float, dy:Float)
+	{
+		var file:backend.OverworldData.OverworldFile = backend.OverworldData.loadCached(name);
+		if (file != null) for (node in file.nodes) spots.push({world: name, x: node.x + dx, y: node.y + dy});
+	}
+
+	function lookedWorld():String
+	{
+		if (look == null || spots.length < 1) return world;
+		var best:Float = Math.POSITIVE_INFINITY;
+		var found:String = world;
+		for (spot in spots)
+		{
+			var far:Float = (spot.x - look[0]) * (spot.x - look[0]) + (spot.y - look[1]) * (spot.y - look[1]);
+			if (far >= best) continue;
+			best = far;
+			found = spot.world;
+		}
+		return found;
 	}
 
 	/** Un copo: un punto, un cuadrado de 2 o un rombo de 4. */
@@ -101,6 +137,7 @@ class MapFilters extends FlxBasic
 	{
 		super.update(elapsed);
 		clock += elapsed;
+		var target:Array<Float> = targetOf(lookedWorld());
 		for (i in 0...3)
 		{
 			var step:Float = elapsed / FADE_TIME;
@@ -136,6 +173,7 @@ class MapFilters extends FlxBasic
 	function drawGhost(t:Float)
 	{
 		ghost.frames = player.frames;
+		ghost.clipRect = player.clipRect; // lo que el agua o una tuberia le tapan. Antes que el fotograma: en flixel, poner clipRect lo devuelve al 0
 		ghost.frame = player.frame;
 		ghost.antialiasing = player.antialiasing;
 		ghost.setPosition(player.x, player.y);
@@ -145,7 +183,6 @@ class MapFilters extends FlxBasic
 		ghost.scrollFactor.copyFrom(player.scrollFactor);
 		ghost.flipX = player.flipX;
 		ghost.flipY = player.flipY;
-		ghost.clipRect = player.clipRect; // lo que el agua o una tuberia le tapan
 		ghost.angle = player.angle;
 		ghost.alpha = player.alpha * t;
 		ghost.setColorTransform(0.88, 0.66, 0.66, ghost.alpha, 28, 4, 8);

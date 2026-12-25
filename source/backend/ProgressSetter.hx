@@ -76,26 +76,34 @@ class ProgressSetter
 	/** Lo que es del modo historia en la partida. Lo demas (records, logros, codigos, opciones, la intro) no se toca. */
 	static final STORY_FIELDS:Array<String> = [
 		'overworldProgress', 'overworldVisited', 'overworldPosition', 'overworldXP', 'overworldXPGiven', 'overworldKeys', 'overworldTutorial',
-		'cards', 'cardsEquipped', 'items', 'itemsGiven', 'keyItems', 'codeNotes', 'gasterItems', 'gasterShops', 'danmakuDone', 'danmakuCleared', 'danmakuSeen',
-		'danmakuHiScore', 'danmakuPlayer', 'overworldTutorials', 'starShards', 'scenesSeen', // estos dos, desde el 20/12/2026
+		'cards', 'cardsEquipped', 'items', 'itemsGiven', 'keyItems', 'codeNotes', 'soulsHeard', 'gasterItems', 'gasterShops', 'danmakuDone', 'danmakuCleared', 'danmakuSeen',
+		'danmakuHiScore', 'danmakuPlayer', 'danmakuUses', 'overworldTutorials', 'starShards', 'scenesSeen', // estos dos, desde el 20/12/2026
 		// la historia de Raymond (24/12/2026, backend/Raymond): una partida nueva empieza por ella
 		'raymondPhase', 'raymondName', 'raymondCard', 'raymondCode', 'raymondWrong', 'raymondTries', 'raymondBanned', 'raymondVisit', 'raymondLastBoot',
-		'raymondPerfect', 'raymondCastle', 'raymondChats', // las charlas de los castillos (backend/RaymondCastles)
-		'raymondFinale', 'raymondParked', 'raymondBad1', 'raymondBad2', 'raymondBad3', 'raymondGood', 'raymondYouAre', 'raymondTriesYouAre', // su final (backend/RaymondFinale)
-		'taskKillerNumber', 'taskKillerSeed' // los dos codigos del TASK KILLER (backend/TaskKiller)
+		'raymondPerfect', 'raymondCastle', 'raymondChats', 'raymondSaid', 'raymondFall', 'raymondCursedAt', // las charlas de los castillos (backend/RaymondCastles)
+		'raymondFinale', 'raymondParked', 'raymondBad1', 'raymondBad2', 'raymondBad3', 'raymondGood', 'raymondCheated', 'raymondYouAre', 'raymondTriesYouAre', // su final (backend/RaymondFinale)
+		'mapEvents', 'mapHints', 'mapFlag', // los eventos vistos, las pistas dadas y la banderita del mapa (25/12/2026)
+		'curses', 'curseWins', 'cursedCard', 'cardUses', 'shopWon', 'shopVisits', 'shopAsked', 'shopKeepsake', 'shopChapters', // las maldiciones y las cuatro tiendas (24/12/2026)
+		'characterFiles', 'fileHurt', 'fileGrudge', // los archivos de personaje (25/12/2026, backend/CharacterFiles)
+		// lo que hace el jugador por su cuenta (backend/PlayerActs)
+		'leftAt', 'leftShop', 'raymondClosed', 'leftSongs', 'leftVisits', 'raymondLetters', 'raymondCopies', 'raymondGifts', 'deskSeen', 'deskGone', 'pictureSeen',
+		'pictureGone', 'boxSeen', 'boxGone', 'steamShut', 'steamBack', 'fileInk', 'fileWritten', 'offeringBox',
+		'prankDesktop', 'prankWallpaper', 'prankSteam', // lo que toca del PC, una vez por partida (backend/Mischief)
+		'taskKillerNumber', 'taskKillerSeed', 'taskKillerStep' // los dos codigos del TASK KILLER (backend/TaskKiller)
 	];
 
 	/** Quita de `data` (la partida o una copia) lo del modo historia. Devuelve los campos que tenia. */
 	public static function wipeStory(data:Dynamic):Array<String>
 	{
 		var gone:Array<String> = [for (field in STORY_FIELDS) if (Reflect.field(data, field) != null) field];
+		for (field in Reflect.fields(data)) if (~/^(deleted|shop_left|shop_ran)_/.match(field)) gone.push(field); // uno por dueno
 		for (field in gone) Reflect.deleteField(data, field);
 		data.overworldNumbering = 2;
 		return gone;
 	}
 
 	/** Lo que se queda en una partida nueva ademas de las opciones (`ClientPrefs.data`): el volumen y el numero de version del mapa. */
-	static final NEW_GAME_KEEPS:Array<String> = ['volume', 'mute', 'fullscreen', 'overworldNumbering'];
+	static final NEW_GAME_KEEPS:Array<String> = ['volume', 'mute', 'fullscreen', 'overworldNumbering', 'pcNotice'];
 
 	/**
 	 * `-newgame` (partida-nueva.bat): todo de cero **menos las opciones** (21/12/2026, el usuario; antes se quedaban tambien los

@@ -8,7 +8,7 @@ import backend.Items;
  * nada donde la vida es propia (`play.itemHealRate` a 0), como los de antes.
  *  - Old Ring: los anillos guardados, en fila encima de la barra de vida.
  *  - Cold Lasagna: la reserva, en naranja, en la punta de la barra que se pierde primero.
- *  - Pet Rock y Catnip: no hacen nada; se quedan en la esquina de abajo a la derecha, mirando y dando vueltas.
+ *  - Pet Rock y Catnip: no hacen nada; se quedan a la izquierda, encima de la fila de carta y objetos, mirando y dando vueltas.
  */
 @:access(states.PlayState)
 class SpecialItems extends FlxTypedGroup<FlxSprite>
@@ -64,21 +64,20 @@ class SpecialItems extends FlxTypedGroup<FlxSprite>
 				ringIcons.push(icon);
 				add(icon);
 			}
-		var x:Float = FlxG.width - 16;
+		// uno encima del otro: a su derecha ya caen las flechas del rival con el scroll hacia abajo
+		var y:Float = FlxG.height - 92;
 		if (Items.count(Items.PET_ROCK) > 0)
 		{
 			rock = UndertaleUI.item(0, 0, Items.PET_ROCK, CORNER);
-			x -= rock.width;
-			rockY = FlxG.height - 14 - rock.height;
-			rock.setPosition(x, rockY);
+			rockY = y - rock.height;
+			rock.setPosition(20, rockY);
 			add(rock);
-			x -= 10;
+			y -= rock.height + 10;
 		}
 		if (Items.count(Items.CATNIP) > 0)
 		{
 			cat = UndertaleUI.picture(0, 0, 'items/catnip_cat', CORNER);
-			x -= cat.width;
-			cat.setPosition(x, FlxG.height - 14 - cat.height);
+			cat.setPosition(20, y - cat.height);
 			add(cat);
 		}
 	}

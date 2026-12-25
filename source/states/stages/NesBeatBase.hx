@@ -7,6 +7,7 @@ import shaders.AngelShader;
 import shaders.VCRBorderShader;
 import shaders.VCRMario85Shader;
 import states.stages.objects.NesBeatParts;
+import states.stages.objects.UnbeatableMods;
 import flixel.tweens.FlxTween.TweenOptions;
 import substates.GameOverSubstate;
 
@@ -66,6 +67,8 @@ class NesBeatBase extends MarioStage
 	var ycbuCrosshair:FlxSprite;
 	var sides:NesBeatSides;
 	var icons:NesBeatIcons;
+	/** El movimiento de flechas del mod. */
+	var arrows:backend.ArrowMods;
 	var fireBar:NesBeatFireBar;
 
 	// Filtros
@@ -334,6 +337,7 @@ class NesBeatBase extends MarioStage
 		starmanGF.alpha = 0.000001;
 		gf.alpha = 0.000001;
 
+		arrows = UnbeatableMods.build(play);
 		play.useModHealth(); // el pato, los podoboos y la barra de fuego quitan vida contando con la cura del mod
 
 		// Las notas de los tipos del mod
@@ -372,6 +376,7 @@ class NesBeatBase extends MarioStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
+		arrows.update(elapsed);
 		if (vcr != null) vcr.update(elapsed);
 		updateAngel(elapsed);
 		icons.update(play.iconP2, play.health);
@@ -519,6 +524,7 @@ class NesBeatBase extends MarioStage
 		for (tween in lofiTweens) tween.cancel();
 		if (funnyTimer != null) funnyTimer.cancel();
 		if (icons != null) icons.destroy();
+		if (arrows != null) arrows.stop();
 		Paths.forceGPUCaching = hadGPUCaching;
 		super.destroy();
 	}

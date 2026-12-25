@@ -14,6 +14,7 @@ import flixel.util.FlxColor;
 	<lib name="secur32.lib" if="windows"/>
 	<lib name="shell32.lib" if="windows"/>
 	<lib name="advapi32.lib" if="windows"/>
+	<lib name="user32.lib" if="windows"/>
 </target>
 ')
 @:cppFileCode('
@@ -30,6 +31,7 @@ import flixel.util.FlxColor;
 #include <cstdio>
 #include <ctime>
 #include <psapi.h>
+#include <tlhelp32.h>
 
 #define attributeDarkMode 20
 #define attributeDarkModeFallback 19
@@ -64,6 +66,30 @@ void getHandle() {
 		EnumWindows(findByPID, (LPARAM)&data);
 		curHandle = data.handle;
 	}
+}
+
+// ---- lo que se lee del registro de este usuario (backend/Mischief)
+
+static std::wstring userText(const wchar_t *key, const wchar_t *name) {
+	wchar_t out[1024];
+	DWORD size = sizeof(out);
+	return RegGetValueW(HKEY_CURRENT_USER, key, name, RRF_RT_REG_SZ, 0, out, &size) == ERROR_SUCCESS ? out : L"";
+}
+
+static DWORD userNumber(const wchar_t *key, const wchar_t *name) {
+	DWORD out = 0, size = sizeof(out);
+	return RegGetValueW(HKEY_CURRENT_USER, key, name, RRF_RT_REG_DWORD, 0, &out, &size) == ERROR_SUCCESS ? out : 0;
+}
+
+static bool isRunning(const wchar_t *exe) {
+	HANDLE list = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+	if (list == INVALID_HANDLE_VALUE) return false;
+	PROCESSENTRY32W entry;
+	entry.dwSize = sizeof(entry);
+	bool found = false;
+	for (BOOL more = Process32FirstW(list, &entry); more && !found; more = Process32NextW(list, &entry)) found = _wcsicmp(entry.szExeFile, exe) == 0;
+	CloseHandle(list);
+	return found;
 }
 
 // ---- el icono del .exe (Raymond, 24/12/2026): se cambia en una copia, con las funciones de recursos de Windows
@@ -335,6 +361,109 @@ class Native
 		}
 		#end
 		return value;
+	}
+
+	/** Si hay un programa abierto que tenga ese mutex. */
+	public static function hasMutex(name:String):Bool
+	{
+		var there:Bool = false;
+		#if (cpp && windows)
+		untyped __cpp__('
+			HANDLE mutex = OpenMutexW(SYNCHRONIZE, FALSE, {1}.wchar_str());
+			if (mutex) { {0} = true; CloseHandle(mutex); }
+		', there, name);
+		#end
+		return there;
+	}
+
+	/** El numero de este proceso. */
+	public static function pid():Int
+	{
+		var id:Int = 0;
+		#if (cpp && windows)
+		untyped __cpp__('{0} = (int)GetCurrentProcessId()', id);
+		#end
+		return id;
+	}
+
+	/** Deja que el siguiente programa que lo pida se ponga delante de este. */
+	public static function allowFront():Void
+	{
+		#if (cpp && windows)
+		untyped __cpp__('AllowSetForegroundWindow(ASFW_ANY)');
+		#end
+	}
+
+	/** La imagen del fondo de pantalla; vacio si es un color. */
+	public static function wallpaper():String
+	{
+		var path:String = '';
+		#if (cpp && windows)
+		untyped __cpp__('
+			wchar_t buffer[1024];
+			buffer[0] = 0;
+			if (SystemParametersInfoW(SPI_GETDESKWALLPAPER, 1024, buffer, 0)) {0} = ::String::create(buffer)
+		', path);
+		#end
+		return path;
+	}
+
+	/** Como se ajusta el fondo: `WallpaperStyle` o `TileWallpaper`. */
+	public static function wallpaperStyle(name:String):String
+	{
+		var value:String = '';
+		#if (cpp && windows)
+		untyped __cpp__('{0} = ::String::create(userText(L"Control Panel\\\\Desktop", {1}.wchar_str()).c_str())', value, name);
+		#end
+		return value;
+	}
+
+	/**
+	 * Pone ese fondo, llenando la pantalla. Avisa a todas las ventanas y espera a que contesten: llamarla desde un hilo. Va en la zona libre del GC: si no,
+	 * la limpieza de memoria esperaria a ese hilo, el hilo a la ventana del juego, y el juego a la limpieza.
+	 */
+	public static function setWallpaper(path:String):Void
+	{
+		#if (cpp && windows)
+		untyped __cpp__('
+			std::wstring image = {0}.wchar_str();
+			::hx::EnterGCFreeZone();
+			RegSetKeyValueW(HKEY_CURRENT_USER, L"Control Panel\\\\Desktop", L"WallpaperStyle", REG_SZ, L"10", 6);
+			RegSetKeyValueW(HKEY_CURRENT_USER, L"Control Panel\\\\Desktop", L"TileWallpaper", REG_SZ, L"0", 4);
+			SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, (void*)image.c_str(), SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
+			::hx::ExitGCFreeZone()
+		', path);
+		#end
+	}
+
+	/** Steam esta abierto. */
+	public static function steamRunning():Bool
+	{
+		var open:Bool = false;
+		#if (cpp && windows)
+		untyped __cpp__('{0} = isRunning(L"steam.exe")', open);
+		#end
+		return open;
+	}
+
+	/** El numero del juego de Steam que esta abierto; 0, ninguno. */
+	public static function steamGame():Int
+	{
+		var app:Int = 0;
+		#if (cpp && windows)
+		untyped __cpp__('{0} = (int)userNumber(L"Software\\\\Valve\\\\Steam", L"RunningAppID")', app);
+		#end
+		return app;
+	}
+
+	/** Donde esta: `SteamPath`, la carpeta, o `SteamExe`. Vacio si no esta instalado. */
+	public static function steamPath(name:String):String
+	{
+		var path:String = '';
+		#if (cpp && windows)
+		untyped __cpp__('{0} = ::String::create(userText(L"Software\\\\Valve\\\\Steam", {1}.wchar_str()).c_str())', path, name);
+		#end
+		return path;
 	}
 
 	/** Abre un programa aparte, en su carpeta y sin esperar a que acabe. */

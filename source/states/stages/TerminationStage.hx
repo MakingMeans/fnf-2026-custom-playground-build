@@ -440,7 +440,7 @@ class TerminationStage extends BaseStage
 		saw.offset.set(1600, 0);
 		FlxG.camera.shake(0.001675, 0.6);
 		camHUD.shake(0.001675, 0.2);
-		if (play.cpuControlled && (!noDodge || instaKill)) dodge();
+		if (play.autoMechanics && (!noDodge || instaKill)) dodge();
 		else saveMe(); // carta o bloque cafe
 		new FlxTimer().start(0.09, function(_)
 		{
@@ -473,6 +473,7 @@ class TerminationStage extends BaseStage
 		if (play.health >= floor + FLOOR_STEP)
 		{
 			floor += FLOOR_STEP;
+			play.lifeFloor = floor;
 			shrinkBar();
 		}
 		if (play.health < floor)
@@ -553,8 +554,9 @@ class TerminationStage extends BaseStage
 	override function noteMiss(note:Note)
 	{
 		var bf = play.boyfriend;
+		if (play.ignoredLong(note)) return; // no es un fallo: no hay vida que devolver
 		// aturdido, los fallos quitan el 19,5 % (Psych ya ha quitado lo entero)
-		if (bf.stunned) play.health += note.missHealth * play.healthLoss * (1 - STUN_MISS);
+		if (bf.stunned && !play.missSpared) play.health += note.missHealth * play.healthLoss * (1 - STUN_MISS);
 		if (note.noteType == 'Hurt Note')
 		{
 			cause = 'hurt';

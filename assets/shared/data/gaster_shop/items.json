@@ -1,11 +1,17 @@
 {
 	"items": [
 		{
+			"id": "card_pocket",
+			"name": "CARD SLOT",
+			"price": 600,
+			"text": "ROOM FOR ONE CARD. AT LAST."
+		},
+		{
 			"id": "glitched_item",
 			"name": "G#1TCH3D 1T#M",
 			"price": 6767,
 			"text": "D0N'T L3T H3R S3E Y0U BUY 1T.",
-			"shop": "gaster_w5"
+			"shop": "gaster_w3"
 		},
 		{
 			"id": "one_up",
@@ -14,9 +20,12 @@
 			"text": "LOSE, AND COME BACK. ONCE.",
 			"shop": [
 				"gaster_w3",
-				"gaster_w6"
+				"gaster_w5"
 			],
-			"stars": 30
+			"stars": 30,
+			"help": [
+				"femme"
+			]
 		},
 		{
 			"id": "green_tea",
@@ -25,7 +34,7 @@
 			"text": "NOTES HEAL 10% MORE.",
 			"shop": [
 				"gaster_w3",
-				"gaster_w6"
+				"gaster_w5"
 			]
 		},
 		{
@@ -37,7 +46,10 @@
 				"gaster_w5",
 				"gaster_w8"
 			],
-			"stars": 45
+			"stars": 45,
+			"help": [
+				"femme"
+			]
 		},
 		{
 			"id": "plaster",
@@ -53,7 +65,7 @@
 			"text": "MISSES HURT 25% LESS.",
 			"shop": [
 				"gaster_w3",
-				"gaster_w5"
+				"gaster_w8"
 			],
 			"stars": 20
 		},
@@ -62,7 +74,7 @@
 			"name": "LUCKY PENNY",
 			"price": 250,
 			"text": "10% MORE EXP.",
-			"shop": "gaster_w3"
+			"shop": "gaster_w5"
 		},
 		{
 			"id": "gold_coin",
@@ -76,7 +88,7 @@
 			"name": "POCKET WATCH",
 			"price": 100,
 			"text": "TICKS AT 20 SECONDS LEFT.",
-			"shop": "gaster_w5"
+			"shop": "gaster_w3"
 		},
 		{
 			"id": "eraser",
@@ -84,10 +96,13 @@
 			"price": 400,
 			"text": "ERASES YOUR FIRST 10 MISSES.",
 			"shop": [
-				"gaster_w5",
+				"gaster_w3",
 				"gaster_w6"
 			],
-			"stars": 55
+			"stars": 55,
+			"help": [
+				"tetoling"
+			]
 		},
 		{
 			"id": "energy_drink",
@@ -117,7 +132,10 @@
 				"gaster_w5",
 				"gaster_w8"
 			],
-			"stars": 60
+			"stars": 60,
+			"help": [
+				"phanes"
+			]
 		},
 		{
 			"id": "cape_feather",
@@ -149,7 +167,7 @@
 			"price": 250,
 			"text": "MISSES DON'T BREAK THE COMBO.",
 			"shop": [
-				"gaster_w5",
+				"gaster_w6",
 				"gaster_w8"
 			],
 			"stars": 50
@@ -182,7 +200,7 @@
 			"name": "PINK BERRY",
 			"price": 120,
 			"text": "EXP FOR YOUR BEST COMBO.",
-			"shop": "gaster_w8"
+			"shop": "gaster_w6"
 		},
 		{
 			"id": "green_berry",
@@ -202,8 +220,11 @@
 			"name": "GRAY P-SWITCH",
 			"price": 500,
 			"text": "EXP FOR SICK! AT THE END.",
-			"shop": "gaster_w6",
-			"stars": 75
+			"shop": "gaster_w8",
+			"stars": 75,
+			"help": [
+				"phanes"
+			]
 		},
 		{
 			"id": "p_balloon",
@@ -237,14 +258,20 @@
 			"name": "BLUE REIMU",
 			"price": 750,
 			"text": "AN OUTFIT FOR THE SHRINE MAIDEN.",
-			"shop": "gaster_w3"
+			"shop": "gaster_w6",
+			"help": [
+				"tetoling"
+			]
 		},
 		{
 			"id": "outfit_marisa_blue",
 			"name": "BLUE MARISA",
 			"price": 750,
 			"text": "AN OUTFIT FOR THE MAGICIAN.",
-			"shop": "gaster_w3"
+			"shop": "gaster_w6",
+			"help": [
+				"tetoling"
+			]
 		},
 		{
 			"id": "outfit_marisa_purple",
@@ -258,7 +285,7 @@
 			"name": "BLACK REIMU",
 			"price": 750,
 			"text": "AN OUTFIT FOR THE SHRINE MAIDEN.",
-			"shop": "gaster_w5"
+			"shop": "gaster_w3"
 		},
 		{
 			"id": "outfit_marisa_green",
@@ -274,39 +301,5 @@
 			"text": "AN OUTFIT FOR THE SHRINE MAIDEN.",
 			"shop": "gaster_w8"
 		}
-	],
-	"lines": {
-		"offer": {
-			"text": "MY SHELVES ARE NOT EMPTY.\nTAKE A LOOK.",
-			"face": "talk"
-		},
-		"poor": {
-			"text": "THAT IS NOT ENOUGH.\nGO AND SING SOME MORE.",
-			"face": "focus"
-		},
-		"full": {
-			"text": "YOUR POCKETS ARE\nFULL, KID.\nSELL OR DROP SOMETHING.",
-			"face": "focus"
-		},
-		"bought": {
-			"text": "A FINE CHOICE.\nUSE IT WELL.",
-			"face": "goofy"
-		},
-		"nothing": {
-			"text": "YOU CARRY NOTHING\nTHAT INTERESTS ME.",
-			"face": "focus"
-		},
-		"bought_glitched": {
-			"text": "I DID NOT SELL YOU\nANYTHING. NOTHING.\nDO NOT TELL HER.",
-			"face": "scary"
-		},
-		"sold": {
-			"text": "HOW CURIOUS.\nIT IS MINE NOW.",
-			"face": "surprised"
-		},
-		"leave": {
-			"text": "ANOTHER TIME, THEN.",
-			"face": "talk"
-		}
-	}
+	]
 }

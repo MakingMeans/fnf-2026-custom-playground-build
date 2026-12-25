@@ -267,6 +267,7 @@ class SteamUnlockedStage extends BikiniStage
 	override function createPost()
 	{
 		super.createPost();
+		play.ownLife = true;
 		play.attackHits = 0; // los golpes de la batalla (mision 'dodge')
 		// el rojo de Codename (<box> antes de <dad>): por detras de los personajes
 		redTint = stageBox(FlxColor.RED, FlxG.width, FlxG.height, 0, 0);
@@ -621,7 +622,7 @@ class SteamUnlockedStage extends BikiniStage
 			var up:Bool = c.pressed('note_up');
 			var down:Bool = c.pressed('note_down');
 			if (left || right || up || down) manualMove = true;
-			if (play.cpuControlled && !manualMove && !noDodge)
+			if (play.autoMechanics && !manualMove && !noDodge)
 			{
 				var steer:Array<Int> = botSteer();
 				moveX = steer[0];
@@ -809,7 +810,7 @@ class SteamUnlockedStage extends BikiniStage
 		play.add(visual);
 		attacks.push({isRow: isRow, position: position, visual: visual, glitch: null, timer: 0.75, warning: true, rect: null,
 			width: w, height: h});
-		if (play.cpuControlled && !manualMove) pickTarget();
+		if (play.autoMechanics && !manualMove) pickTarget();
 	}
 
 	function updateAttacks(elapsed:Float)

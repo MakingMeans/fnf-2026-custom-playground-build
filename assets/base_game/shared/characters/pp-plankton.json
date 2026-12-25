@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "plankton_idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-164.86,
+				-112.09
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "plankton_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-59.86,
+				-263.09
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "plankton_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				1181.14,
+				-110.09
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "plankton_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-208.86,
+				-132.09
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "plankton_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-70.86,
+				164.91
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/plankton",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-bfinfinete",
+	"flip_x": false,
+	"healthbar_colors": [
+		0,
+		1,
+		251
+	],
+	"camera_position": [
+		516.5,
+		248.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.818182,
+	"vocals_file": ""
+}

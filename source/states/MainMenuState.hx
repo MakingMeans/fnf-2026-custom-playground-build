@@ -29,16 +29,19 @@ class MainMenuState extends MusicBeatState
 	public static var psychEngineVersion:String = '1.0.4'; // This is also used for Discord RPC
 	public static var curSelected:Int = 0;
 
-	static final OPTIONS:Array<MenuOption> = [
-		{id: 'story_mode', name: 'Story Mode', about: 'Explore the map, world by world', visions: ['world1', 'world12', 'world4', 'world9', 'world8']},
+	static final ALL:Array<MenuOption> = [
+		{id: 'story_mode', name: 'Story Mode', about: 'Explore the map, world by world', visions: ['world1', 'world1x', 'world2x', 'world3x', 'world12']},
 		{id: 'freeplay', name: 'Freeplay', about: 'Play any song you have unlocked', visions: ['song1', 'song2', 'song3', 'song4']},
 		{id: 'codes', name: 'Codes', about: 'Type a code and see what happens', visions: ['codes']}, // pantalla de codigos (CodesState)
-		{id: 'extras', name: 'Extras', about: 'Danmaku stages and other minigames', visions: ['extras1', 'extras2', 'extras3']}, // minijuegos (ExtrasState)
+		{id: 'extras', name: 'Danmakus', about: 'Every castle battle you have seen', visions: ['extras1', 'extras2', 'extras3']}, // minijuegos (ExtrasState)
 		#if ACHIEVEMENTS_ALLOWED {id: 'achievements', name: 'Achievements', about: 'Everything you have earned so far', visions: ['achievements']}, #end
 		// sin Mods (18/12/2026): la pantalla de mods de Psych ya no sale en el menu
-		{id: 'credits', name: 'Credits', about: 'The people behind all this', visions: ['credits']},
+		// escondida hasta ver un final (24/12/2026); se elige entre los estilos que hay (CreditsMenuState)
+		{id: 'credits', name: 'Credits', about: 'The people behind all this', visions: ['credits1', 'credits2', 'credits3']},
 		{id: 'options', name: 'Options', about: 'Controls, graphics and gameplay', visions: ['options']}
 	];
+	/** Las que se ven ahora: CREDITS no sale, ni deja hueco, hasta ver uno de los finales. */
+	static var OPTIONS:Array<MenuOption> = ALL;
 	static inline var LIST_X:Float = 55;
 	static inline var LIST_Y:Float = 182;
 	static inline var STEP_Y:Float = 62;
@@ -114,6 +117,7 @@ class MainMenuState extends MusicBeatState
 		#end
 
 		persistentUpdate = persistentDraw = true;
+		OPTIONS = ALL.filter(option -> option.id != 'credits' || CreditsMenuState.unlocked());
 		curSelected = FlxMath.wrap(curSelected, 0, OPTIONS.length - 1);
 
 		add(new HakureiBackground(0.2, arrival != 0));
@@ -349,7 +353,7 @@ class MainMenuState extends MusicBeatState
 				seamless(new AchievementsMenuState());
 			#end
 			case 'credits':
-				MusicBeatState.switchState(new CreditsState());
+				MusicBeatState.switchState(new CreditsMenuState());
 			case 'options':
 				MusicBeatState.switchState(new OptionsState());
 				OptionsState.onPlayState = false;

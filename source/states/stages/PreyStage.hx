@@ -146,6 +146,7 @@ class PreyStage extends BaseStage
 		invulnTimer = airTime = holdTimer = 0;
 		rings = 10;
 		cardLife = new backend.CardLife();
+		play.ownLife = true;
 		// objetos (docs/specs/items.md): un anillo cada 5 s, un 35 % mas por nota y, con el 1-Up, vuelve con 10
 		itemLife = new backend.ItemLife(5);
 		play.itemHealRate = 0;
@@ -206,7 +207,7 @@ class PreyStage extends BaseStage
 				insert(0, bg);
 			}
 
-			lightning = new FlxBackdrop(null, FlxAxes.X);
+			lightning = new objects.EvenBackdrop(null, FlxAxes.X);
 			lightning.frames = Paths.getSparrowAtlas('prey/bg/sky15-lightning-anim');
 			lightning.animation.addByPrefix('idle', 'idle', 12, false);
 			lightning.animation.play('idle', true);
@@ -261,7 +262,7 @@ class PreyStage extends BaseStage
 
 		if (!lowQuality)
 		{
-			fg = new FlxBackdrop(null, FlxAxes.X, 800);
+			fg = new objects.EvenBackdrop(null, FlxAxes.X, 800);
 			fg.frames = Paths.getSparrowAtlas('prey/bg/fg-pilar-anim');
 			fg.animation.addByPrefix('idle', 'idle', 8, true);
 			fg.animation.play('idle', true);

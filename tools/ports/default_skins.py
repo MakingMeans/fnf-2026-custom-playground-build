@@ -7,11 +7,12 @@
   así que en los tutoriales sigue GF_assets. «cheer» es una vuelta entera de su baile.
 
 Reempaqueta las hojas (solo lo que se usa, sin aire: atlas_tools) y escribe los personajes. El mod es solo lectura.
-Uso: python -I -X utf8 tools/ports/default_skins.py
+Uso: python -I -X utf8 tools/ports/default_skins.py [--knife]   (--knife: solo el sonido del cuchillo)
 """
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -73,7 +74,25 @@ def without_marks(png, xml, folder):
     return out
 
 
+def knife():
+    """El cuchillo que se clava en el primer fotograma de la calavera. El mod no le pone sonido propio (solo el `fnf_loss_sfx` de FNF, que no parece un
+    cuchillo), y el usuario lo echaba en falta (24/12/2026): el golpe de espada de Entity y, encima, la hoja del cuchillo de REQUITAL (Vs Sonic.exe), sin
+    los 0,29 s de silencio con que empieza."""
+    ffmpeg = 'C:/Program Files/Krita (x64)/bin/ffmpeg.exe'
+    hit = os.path.join(mods_root.mod_dir('entity-demo'), 'assets', 'shared', 'sounds', 'notes', 'slash_hit.ogg')
+    blade = os.path.join(mods_root.mod_dir('sanic'), 'contents', 'REQUITAL', 'sounds', 'knife.ogg')
+    mix = ('[0:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=start=0.03,asetpts=PTS-STARTPTS,volume=0.9[a];'
+           '[1:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=start=0.29,asetpts=PTS-STARTPTS,volume=2.4[b];'
+           '[a][b]amix=inputs=2:duration=longest,volume=1.2,alimiter=limit=0.6:level=false[o]')
+    out = os.path.join(ROOT, 'assets', 'shared', 'sounds', 'knife_death.ogg')
+    subprocess.run([ffmpeg, '-y', '-loglevel', 'error', '-i', hit, '-i', blade, '-filter_complex', mix, '-map', '[o]', '-map_metadata', '-1',
+                    '-c:a', 'vorbis', '-strict', '-2', '-q:a', '6', out], check=True)
+    print('sonido', os.path.relpath(out, ROOT))
+
+
 def main():
+    if '--knife' in sys.argv:
+        return knife()
     temp = tempfile.TemporaryDirectory()
     for src, dst, keep in (('images/characters/MM_Boyfriend_Assets_CAUSAPE', 'bf-mm', BF_KEEP), ('shared/images/characters/BF_Gameover_Mario_Assets', 'bf-mm-dead', None),
                            ('shared/images/characters/Promotion_GF_Assets', 'gf-mm', [BEAT, 'gf sad'])):
@@ -93,6 +112,7 @@ def main():
     # su música, sin las voces de Mario (GameOverSubstate del mod, `bfexenewdeath`); el golpe es el mismo fnf_loss_sfx que ya trae el juego
     for name in ('mario_gameovernew', 'mario_retry'):
         shutil.copyfile(os.path.join(MOD, 'shared', 'music', name + '.ogg'), os.path.join(BASE, '..', 'music', 'mario_madness', name + '.ogg'))
+    knife()
     # las de origen Codename (vs-bf) cuentan desde los pies: -208 y -768 de más, como vs-bf-dead respecto a bf-dead
     change(os.path.join(BASE, 'vs-bf-dead.json'), 'bf-mm-dead', DEAD, ('deathLoop',), position=[-170 - 208, 70 - 768])
     gf = json.load(open(os.path.join(SHARED, 'gf.json'), encoding='utf-8'))

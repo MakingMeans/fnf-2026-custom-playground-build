@@ -3,8 +3,69 @@
 Lo que falta o está aparcado. **No empezar nada de aquí por iniciativa propia**: esperar a que el usuario lo pida.
 Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
+## Para el próximo plan grande
+
+- Nada apuntado: la noche de pruebas (`docs/PLAN_NOCHE.md`) se hizo el 25/12.
+
 ## Pendiente de la prueba del usuario
 
+- **Interruptor negro, programa de Raymond y travesuras (25/12/2026)**: probado en silencio y en carpetas de prueba; **nada de lo que toca el PC se ha probado de verdad**. Los textos son de ejemplo. **A mano:**
+  - **El aviso del principio** y si las travesuras hacen gracia o cansan. Después, ejecutar `UNDO_EVERYTHING.bat` y ver que vuelven el fondo y el escritorio.
+  - **Un antivirus** puede desconfiar de `OfferingBox.exe`: si lo aparta, el juego sigue con la página en el navegador.
+  - **`SOUL`** en las seis canciones y las flechas negras de W3X: si 5 fallos es lo justo.
+  - **El TASK KILLER entero**, con el programa abierto: los anillos, el tajo, Iron Blue y la tienda de W0.
+  - **Mover y borrar los archivos** de los personajes con el Explorador, con el juego abierto y cerrado.
+  - **La pantalla completa a la fuerza**: si molesta con dos pantallas.
+  - **Cerrar el juego a mitad** de una canción, una tienda, una escena de Raymond o su final, y **tocar sus archivos** (escribir dentro, copiarla, tirar la carpeta): si hace gracia y si no se hace pesado. En `raymond-escenas.bat`, `x1` a `x9` y `d1` a `d13`.
+  - **La voz lenta**: si queda bien donde la he dejado (48 frases).
+- **Cataclysm imposible sin la JOKER**: en pausa, falta que él diga cómo.
+
+- **Almas, notas y finales (25/12/2026)**: con `raymond-escenas.bat`, `14` (las seis almas), `n1` a `n6` y `notas` (sus notas), `t1` a `t3` (las trampas de los finales malos) y `v1` a `v3` (la vuelta). Tras el final bueno (`f15`), RAYMOND espera en el nodo de Unbeatable, detrás de NORMAL.
+  Los textos son de ejemplo.
+
+- **Título largo en el menú previo** (visto el 25/12, sin arreglar): «It's Complicated (Sayori Mix)» se parte en dos líneas y pisa el nombre del mod (`PreSongSubState.hx`, el título).
+- **La noche de pruebas** (25/12, `docs/PRUEBAS_NOCHE_2026-12-25.md`): lo arreglado y, al final, «Para decidir (él)»: diecisiete canciones duras o estrellas justas, con números y una propuesta para cada una. Ocho, ya decididas el 25/12 (cinco suavizadas, Cornered a 5, y Unbeatable y Mortal Dash como están); quedan nueve. **A mano:**
+  - **Los dos 1-Up de W1** (premio de Poems n' Thorns y de World Is Mine), nuevos: si le parecen bien como ayuda para Ursed y Bad Day.
+  - **Heatwave** («3 golpes o menos» en la batalla final), **The Uprising** (sin golpes al corazón), **Cat Patella** (el 70 % de veneno) y el alma de **Perseverance**: el probador no llega o lo hace peor que una persona.
+  - **Suffering Siblings, su V3, No Hero Remix, Silly Billy, Last Course y Hell Tequilla** son ahora más fáciles: las notas largas curan como en el mod.
+  - **Gospel, No Hero Remix, Suffering Siblings (y V3), Endless US y Mario Sing**, suavizadas el 25/12: si ahora están en su punto. Mario Sing sigue siendo de fallar muy poco.
+  - **Las 12 misiones de carta** (25/12): si alguna carta estorba demasiado en su canción (`docs/specs/worlds.md`).
+  - **Termination**: ya se puede pasar limpia (había 38 notas malas imposibles de evitar). Ver si la dificultad que le puso sigue valiendo.
+  - **Con mando**: entregar una hoja de dibujo, soltar las flechas bloqueadas y los anillos de Triple Trouble. Solo está comprobado en el código.
+  - **Hojas de dibujo**: si el papel más blanco y la precisión nueva son lo que quería.
+  - **La caída del puente de W12**, tronco a tronco, y la ventana en W13: con sonido.
+- **El súper plan** (`docs/PLAN_SUPER.md`): programado la noche del 24 al 25/12, probado con el bot, en silencio. **A mano y con sonido:**
+  - **Tiendas**: las voces de Femme, la música de cada una, los dos duelos (si se pueden ganar), el quiz de Tetoling y si se entiende que hay que rezar.
+  - **Danmaku**: la spell card con retrato, la bomba con nombre, la primera batalla contra Raymond (una vida y el campo de fuerza) y sus sonidos.
+  - **Raymond**: su música escena a escena, las charlas por cantidad de castillos y la caída del puente de W12.
+  - **Unbeatable** entera, y Heatwave si se muere con el alma amarilla: el sonido que se quedaba pegado no he podido reproducirlo.
+  - **6 teclas** en Paracetamol, Casanova, Pop-a-Corn y Miku.
+  - **Créditos** enteros (3:20) y los textos, que son de ejemplo: roll, cartas, preguntas del quiz y la caída.
+  - **Pool-Parti y Swing's Hell Tequilla**: dificultad (6 y 7, estimadas). De la segunda no hay vídeo público: comparada con el código de su mod.
+- **Repaso de la historia** (25/12, `docs/specs/event-saves.md`): `eventos.bat` abre una partida justo antes de cada evento y `dialogos.bat`, la página para cambiar los textos. **Al acabar él, leer `docs/REVISION_DIALOGOS.json`**: sus notas y las escenas que pide quitar.
+- **Mapa y eventos del overworld** (25/12): programados y probados con capturas, en silencio. **A mano y con sonido:**
+  - **El mapa** (tecla M; mando, gatillo derecho): si se entiende, si las rutas llevan por donde esperas y si las nubes tapan lo justo.
+  - **Las pistas** de los cuatro tenderos: los textos son de ejemplo (`tools/build_map_hints.py`).
+  - **Los diez eventos** (`docs/specs/map-events.md`): el ritmo, los sonidos (los hice yo) y si alguno molesta. El de Raymond mueve la ventana del juego.
+  - **Los truenos de W14**: si el ritmo (cada 9 a 16 s) y el volumen están bien. Ahora suenan más fuertes y la música no baja (25/12).
+  - **Infemme**: qué cara va con cada frase (las elegí yo) y cómo cambia al ganarle el duelo. Desde el 25/12 están todas las animaciones y caras de su mod (`docs/specs/shops.md`).
+  - **La luz de casa** (W1, al volver de W3X; `eventos.bat luz`): ahora habla Raymond, sin dibujo ni nombre. Si se la reconoce por la letra y la voz, y si las cinco frases (mías) gustan.
+- **Historia** (25/12, `docs/HISTORIA.md`): programada, con frases de ejemplo. **A mano y para él:**
+  - Entrar en cada tienda con el key item de su dueño: The Uprising (Gaster), World of Chaos (Infemme), Hakurei II (Tetoling) y Cataclysm (Spongephanes).
+  - El tema THE PLAN entero, en las cuatro. La nota de Alex (sección 4b), aprobada.
+- **Combinaciones e interfaz** (25/12): lo que él eligió de `docs/AUDITORIA_SINERGIAS.md` y `docs/AUDITORIA_UX.md`, programado. **A mano:** si el cuchillo con tres salvadas se queda corto y si Deaf con la música apagada se nota lo justo.
+
+- **Plan de correcciones del 24/12** (`docs/PLAN_CORRECCIONES_24-12.md`): programado y probado con el bot y capturas, en silencio. **A mano y con sonido:**
+  - **Raymond: está implementado y lo va a revisar él.** Los dibujos ya están elegidos (24/12/2026); quedan los textos de las maldiciones, lo que quita cada una, el precio de los rezos (400 EXP) y del hueco de carta (600) y el séptimo encuentro.
+  - **Maldiciones**: si «Injured» y «Wicked» caen en un buen momento, y si «Hasty» (un 15 % más rápido) se nota lo justo.
+  - **Almas** (`docs/specs/song-sections.md`): manejar las cinco, sobre todo la azul (salto) y la verde (escudo), y si los golpes quitan lo justo. En las seis canciones nuevas, si la caja tapa algo que importe.
+  - **Hojas de dibujo**: calcar con el ratón de verdad y si las notas en porcentaje son justas.
+  - **6 teclas**: si el cambio a mitad se entiende y si alguna ráfaga queda incómoda.
+  - **Correcciones**: las palmas de Execution Clap, Jellybean echándose atrás, la penumbra de Crucify y Bite sin cura.
+  - **Suffering Siblings, Akage y Daisuki**, cambiadas para parecerse a su original.
+- **Lo que espera algo suyo** (sección 11 del plan): alertas y sonidos de Atrocity y Powerscaling, textos de Rot for Clout y `lock` y `skip_ticket` rehechos.
+- **Freeplay, game over y escenas de Raymond (24/12/2026)**: probado en silencio. **Con sonido:** que el cuchillo de la calavera se oiga y no tape la música, el volumen de los diez vídeos de Vocaloid (ya elegidos por él; otro más se deja en `assets/videos/vocaloid-gameover/`), y si algún orden del Freeplay no es el que esperaba. Para revisar lo de Raymond, `raymond-escenas.bat`.
+- **Dibujos provisionales míos**: el hielo y el huevo de las almas, y las hojas y los dibujos que se calcan.
 - **W1X y W10 a W3X (24/12/2026)**: probado con capturas y con el bot, que ha jugado enteras las 168 canciones del juego sin que ninguna se cierre; en silencio, y ninguna jugada entera a mano. **A mano y con sonido:**
   - **Si se puede ganar** y si las misiones salen: lo que más dudas me deja son Hellbent (Lord X quita vida y tres tramos sin cura), Thermal Shock (el termómetro), Shotgun Shell (seis cartuchos), Toxic Gossip Train (30 rumores), Ballistic (la mecha),
     So Sorry (12 HP) y la mezcla final de Unbeatable. Los números se cambian arriba de cada clase, en `source/states/stages/extras/`.
@@ -15,8 +76,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **El final de Raymond (24/12/2026)**: probado por escenas. **A mano:** las dos batallas (dificultad y si se lee todo), el paso de Broken Reality a su batalla y al Lost World, meter el código con `PASTE` y tecleándolo, You Are entera con 350
   de star power, y los créditos. Para verlo sin jugar tanto: las escenas de `docs/specs/raymond.md`, «Pruebas».
   En las batallas: si la de aguantar resulta floja (el bot la pasa sin un golpe), si la imposible parece una pelea antes de subir (a los 28 s), la dificultad de «Last Resort», si sus ventanas de error molestan, y el sonido de las dos.
-- **Notas largas sin tocar (24/12/2026, decidido, sin programar)**: como en el engine, ignorar una larga entera no cuenta como fallo; hay que quitarlo de Teto the 31st, Killbind, Split Dance, Found You, So Sorry y Shotgun Shell.
-  Falta que diga si tampoco lo cobran las canciones con medidor propio. Todo, en `docs/PLAN_W4_EN_ADELANTE.md`, sección 17.
+- **Notas largas ignoradas (24/12/2026)**: ya no cuentan como fallo en ninguna canción. Las que tienen medidor propio lo siguen cobrando por ahora (él, 24/12): `docs/PLAN_W4_EN_ADELANTE.md`, sección 17.
 - **TASK KILLER (24/12/2026)**: los ocho candados con tu navegador y con sonido (el morse y el espectrograma no los he podido oír), y rellenar el `.env` con el Bloc de notas.
 - **Las 14 correcciones de Raymond (24/12/2026)**: a mano y con sonido, empezando una partida con `partida-nueva.bat`: volumen de su voz, los sonidos de Undertale, la página en su navegador, que el juego se vuelva a abrir solo tras el susto con
   `play.bat`, que en TR-BK y Killbind con ella no salte ningún logro pero el récord se vea luego en Freeplay, el tajo del final de TR-BK (y con full combo) y, en el mapa, la charla y el txt de los castillos finales. En Poems n' Thorns, si el drenaje se nota lo justo (`DDTOStage.DRAIN`).
@@ -24,7 +84,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
   voz y las risas, el ritmo de los textos, copiar la key card de la página y pegarla, el nombre del PC, TR-BK y Killbind con sus burlas en el game over, si TR-BK resulta difícil para ser lo primero que se juega, el volumen del susto, y que el juego se cierre y se abra solo con el
   icono y el título nuevos (si el antivirus se queja, decirlo). Windows puede tardar en enseñar el icono nuevo en un acceso directo.
 - **Pegas de tres cartas (24/12/2026):** café, bloqueo de teclas; morada, media barra; naranja, el reloj con poca vida.
-- **Una sola carta y sprites de ZUN (24/12/2026):** el inventario enseña un solo hueco, centrado; ponerse una carta quita la otra; el Card Slot ya no está en la tienda de W8 (si lo tenías, 3.000 EXP de vuelta). Reimu de pelo
+- **Una sola carta y sprites de ZUN (24/12/2026):** el inventario enseña un solo hueco, centrado; ponerse una carta quita la otra; el Card Slot ya no está en la tienda de W8 (si lo tenías, 3.000 EXP de vuelta; el único hueco que hay se compra por 600 EXP en cualquier tienda). Reimu de pelo
   negro y Marisa rubia en el danmaku, con cada traje.
 - **Bloque grande (23/12/2026)**: programado de noche y probado con el bot y capturas, siempre en silencio. Lo que elegí yo, en `PLAN_W4_EN_ADELANTE.md`, sección 14. **A mano y con sonido:**
   - **W4 y W5 desde el mapa**: jugarlos en orden. Las estrellas nunca se han sacado a mano: si una sale imposible o regalada, se cambia su número en el nodo. Lo que más hay que mirar: los huesos de Atrocity y los

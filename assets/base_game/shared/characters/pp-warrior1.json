@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-84.27,
+				-82.59
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-79.72,
+				-114.44
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "miss down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-71.27,
+				-122.24
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-25.12,
+				-85.19
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "miss left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				3.48,
+				-88.44
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-95.32,
+				-88.44
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "miss right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-131.07,
+				-93.64
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-84.27,
+				85.11
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "miss up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-81.02,
+				91.61
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/underguaterwarrior",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-pp-sw",
+	"flip_x": true,
+	"healthbar_colors": [
+		226,
+		115,
+		41
+	],
+	"camera_position": [
+		-127.0,
+		89.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.111111,
+	"vocals_file": ""
+}

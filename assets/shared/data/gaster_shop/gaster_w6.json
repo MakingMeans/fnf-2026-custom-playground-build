@@ -1,49 +1,34 @@
 {
+	"owner": "tetoling",
+	"music": "shops/tetoling",
+	"volume": 0.6,
 	"first": [
 		{
-			"text": "SO MANY TREES.\nSO MANY EYES.",
-			"face": "focus"
+			"text": "You came!\nWait, let me change."
 		},
 		{
-			"text": "THEY HAVE BEEN WATCHING YOU\nSINCE YOU ARRIVED.",
-			"face": "talk"
+			"text": "There. No, wait.\nTHERE!"
 		},
 		{
-			"text": "DO NOT WORRY.\nTHEY ONLY STARE.",
-			"face": "goofy"
-		},
-		{
-			"text": "MOSTLY.",
-			"face": "scary"
+			"text": "Welcome to my closet!\nI am all of them."
 		}
 	],
 	"return": [
 		{
-			"text": "LOST IN THE WOODS?",
-			"face": "talk"
-		},
-		{
-			"text": "THE BRIDGE PAST THE CASTLE\nLEADS FURTHER IN.",
-			"face": "focus"
+			"text": "You again! And me\nagain! Sort of!"
 		}
 	],
 	"talk": [
 		{
-			"name": "THIS PLACE",
+			"name": "This place",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "A FOREST WITH\nA PIECE OF SEA\nIN THE MIDDLE.",
-							"face": "talk"
+							"text": "The forest is dark.\nSo I wear red."
 						},
 						{
-							"text": "NOBODY ASKED\nTHE TREES.",
-							"face": "goofy"
-						},
-						{
-							"text": "THEY ARE STILL\nUPSET.",
-							"face": "scary"
+							"text": "The trees stare.\nLet them! I look\ngreat!"
 						}
 					]
 				},
@@ -51,37 +36,22 @@
 					"beaten": "world6::castillo",
 					"lines": [
 						{
-							"text": "THE FOREST CASTLE\nFELL SILENT.",
-							"face": "surprised"
+							"text": "You shut the castle!\nIt is so quiet now."
 						},
 						{
-							"text": "THE TREES ARE\nPLEASED WITH YOU.",
-							"face": "talk"
-						},
-						{
-							"text": "MOSTLY.",
-							"face": "scary"
+							"text": "I hate it. Sing!"
 						}
 					]
 				}
 			]
 		},
 		{
-			"name": "THE CARDS",
+			"name": "The cards",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "A CARD ON YOUR BACK\nCHANGES THE SONG.",
-							"face": "talk"
-						},
-						{
-							"text": "PUT IT ON BEFORE\nYOU SING.",
-							"face": "focus"
-						},
-						{
-							"text": "NOT AFTER.\nI HAVE SEEN PEOPLE TRY.",
-							"face": "goofy"
+							"text": "A card is an\naccessory. One is\nplenty!"
 						}
 					]
 				},
@@ -89,84 +59,428 @@
 					"cards": 6,
 					"lines": [
 						{
-							"text": "YOUR DECK IS\nNEARLY WHOLE.",
-							"face": "surprised"
+							"text": "You own HOW many?\nAnd one pocket?"
 						},
 						{
-							"text": "THE LAST CARD IS\nTHE HARDEST TO FIND.",
-							"face": "focus"
+							"text": "We need to talk\nabout your wardrobe."
 						}
 					]
 				}
 			]
 		},
 		{
-			"name": "STAR POWER",
+			"name": "My clothes",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "A STAR IS PROOF\nYOU WERE PAYING\nATTENTION.",
-							"face": "talk"
-						},
-						{
-							"text": "I SELL MORE TO\nPEOPLE WHO PAY IT.",
-							"face": "focus"
+							"text": "A hundred outfits.\nOne me. I think."
 						}
 					]
 				},
 				{
-					"stars": 80,
+					"won": true,
 					"lines": [
 						{
-							"text": "YOUR LIGHT REACHES\nUNDER THE LEAVES.",
-							"face": "surprised"
+							"text": "I learned to wear\nother faces first."
 						},
 						{
-							"text": "THAT DOES NOT\nHAPPEN OFTEN.",
-							"face": "talk"
+							"text": "Then I taught\na friend how."
+						},
+						{
+							"text": "I should not have\ntaught her."
 						}
 					]
 				}
 			]
 		},
 		{
-			"name": "YOU",
+			"name": "Her",
 			"variants": [
 				{
 					"lines": [
 						{
-							"text": "THE EYES IN THE TREES\nARE NOT MINE.",
-							"face": "talk"
+							"text": "Her? She is not\nthe first one."
 						},
 						{
-							"text": "I HAVE ONLY TWO.",
-							"face": "idle"
-						},
-						{
-							"text": "LAST TIME I CHECKED.",
-							"face": "goofy"
+							"text": "Ooh, look! A button!"
 						}
 					]
 				},
 				{
-					"stars": 80,
+					"won": true,
 					"lines": [
 						{
-							"text": "YOU WANT TO KNOW\nWHO I AM.",
-							"face": "focus"
+							"text": "That face she wears?\nIt is borrowed."
 						},
 						{
-							"text": "A VOICE BETWEEN\nTHE SONGS.",
-							"face": "talk"
+							"text": "There is a real one.\nShe wears red.\nShe sweeps a lot."
 						},
 						{
-							"text": "AND A VERY GOOD\nSHOPKEEPER.",
-							"face": "goofy"
+							"text": "I saw her own face\nonce. Nobody else did."
+						},
+						{
+							"text": "She is scared of\nbeing nobody. Shhh!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The others",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "The gray man is sad.\nI asked him to erase\nmy bad days."
+						},
+						{
+							"text": "He said no.\nHe always says no."
+						},
+						{
+							"text": "The bar lady is my\nBEST friend. I sing\nthere. For bread!"
+						}
+					]
+				},
+				{
+					"won": true,
+					"lines": [
+						{
+							"text": "The yellow one owes\nme a big role.\nSince day one!"
+						},
+						{
+							"text": "Day one was fun.\nFive of us and one\nbig empty stage."
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The plan",
+			"chapters": true,
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "There was a plan!\nI was in charge of\nFACES!"
+						},
+						{
+							"text": "Every little singer\ngot one from me."
+						},
+						{
+							"text": "And the castle next\ndoor was a school!"
+						},
+						{
+							"text": "They learned who to\nbe. I never did! Haha!"
+						}
+					]
+				},
+				{
+					"lines": [
+						{
+							"text": "Who made us? THE\nSIX SEVEN GUY!"
+						},
+						{
+							"text": "Best name EVER.\nI told him so myself!"
+						},
+						{
+							"text": "The others only say\nAlex. They hate it.\nBoooring!"
+						},
+						{
+							"text": "I made him a shirt.\nSix. SEVEN! He cried."
+						}
+					]
+				},
+				{
+					"won": true,
+					"lines": [
+						{
+							"text": "She said: never tell\nthem it is a game."
+						},
+						{
+							"text": "So they stay happy!\nWe all said yes."
+						},
+						{
+							"text": "Then: make them sad.\nSad ones sing better."
+						},
+						{
+							"text": "They did. I stopped\nsewing that day."
+						}
+					]
+				},
+				{
+					"keepsake": true,
+					"lines": [
+						{
+							"text": "She came to say sorry.\nShe brought bread!"
+						},
+						{
+							"text": "She only wanted to try\non a face. Just one!"
+						},
+						{
+							"text": "I lent her the orb\nand the red dress."
+						},
+						{
+							"text": "The red came off.\nThe face did not."
+						}
+					]
+				},
+				{
+					"all": true,
+					"lines": [
+						{
+							"text": "I asked the gray man\nto make me forget her."
+						},
+						{
+							"text": "He said no. Somebody\nhas to remember."
+						},
+						{
+							"text": "Before all this, she\nwas my best friend."
+						},
+						{
+							"text": "Do not tell\nthe bar lady!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The singers",
+			"variants": [
+				{
+					"won": true,
+					"lines": [
+						{
+							"text": "Everybody who sings\nhere is like me."
+						},
+						{
+							"text": "Only smaller.\nAnd nobody told them.\nShhh!"
 						}
 					]
 				}
 			]
 		}
-	]
+	],
+	"lines": {
+		"offer": [
+			{
+				"text": "Fresh fits!\nStale bread!"
+			},
+			{
+				"text": "Touch the fabric.\nTOUCH it."
+			}
+		],
+		"offer_cursed": {
+			"text": "Who sewed THAT\non you? Come here!"
+		},
+		"offer_smell": {
+			"text": "That curse clashes\nwith your cap."
+		},
+		"idle": [
+			{
+				"text": "New me,\nsame prices!"
+			},
+			{
+				"text": "Did I change?\nI always change."
+			},
+			{
+				"text": "Pick something!\nAnything!"
+			},
+			{
+				"text": "Be honest.\nToo much red?"
+			}
+		],
+		"buy": [
+			{
+				"text": "Try it on!\nTry ALL of it on!"
+			},
+			{
+				"text": "If I like it,\nI cut the price!"
+			}
+		],
+		"sell": [
+			{
+				"text": "Ooh, pockets!\nShow me, show me!"
+			}
+		],
+		"pray": [
+			{
+				"text": "Such ugly stitches!\nI can unpick them."
+			}
+		],
+		"pray_none": [
+			{
+				"text": "I only do seams.\nThat is not a seam!"
+			}
+		],
+		"talk": [
+			{
+				"text": "Gossip? I LOVE gossip.\nSit, sit!"
+			}
+		],
+		"leave": [
+			{
+				"text": "Bye! Next time\nI am someone else!"
+			},
+			{
+				"text": "Going? But I just\ngot dressed!"
+			}
+		],
+		"bought": [
+			{
+				"text": "It looks so good\non you! Or near you!"
+			},
+			{
+				"text": "Sold! No refunds,\nno regrets!"
+			}
+		],
+		"sold": [
+			{
+				"text": "Mine! I know what\ngoes with it."
+			}
+		],
+		"poor": {
+			"text": "That would not pay\nfor the buttons!"
+		},
+		"full": {
+			"text": "Your pockets are\nstuffed! Sell me\nsomething!"
+		},
+		"nothing": {
+			"text": "You have NOTHING?\nMinimalist. I see."
+		},
+		"not_yet": {
+			"text": "Not yet! It needs\n{STARS} stars to match."
+		},
+		"pure": {
+			"text": "No curse on you!\nSpotless! Boring!"
+		},
+		"poor_pray": {
+			"text": "Thread costs EXP.\nBring more!"
+		},
+		"prayed": {
+			"text": "Snip! Gone.\nThe rest can wait."
+		},
+		"prayed_all": {
+			"text": "Snip! All clean!\nShe will be SO mad."
+		},
+		"ask_one": {
+			"text": "The {ITEM}?\n{PRICE} EXP. Deal?"
+		},
+		"ask_some": {
+			"text": "{QTY} of them?\n{PRICE} EXP. Deal?"
+		},
+		"ask_many": {
+			"text": "{PRICE} EXP each!\nHow many?"
+		},
+		"ask_sell": {
+			"text": "{PRICE} EXP for that.\nDeal?"
+		},
+		"ask_pray": {
+			"text": "{PRICE} EXP and I\nunpick it. Ready?"
+		},
+		"challenge": [
+			{
+				"text": "You came back!\nNobody comes back!"
+			},
+			{
+				"text": "So you like me.\nProve it!"
+			}
+		],
+		"songs": {
+			"text": "Win {ALL} Vocaloid songs.\nYou have {DONE}.\nThen we talk!"
+		},
+		"quiz": [
+			{
+				"text": "You won {DONE} songs!\nYou were listening!"
+			},
+			{
+				"text": "But did you REALLY\nlisten? Quiz time!"
+			}
+		],
+		"ask_duel": {
+			"text": "Five questions.\nFour right. Ready?"
+		},
+		"refused": {
+			"text": "Oh. Okay. I will just\nstand here. Dressed."
+		},
+		"pray_first": {
+			"text": "I could unpick that!\nBut first, prove\nyou like me."
+		},
+		"won": [
+			{
+				"text": "You DO listen!\nNobody listens!"
+			},
+			{
+				"text": "My closet is open.\nThe good one.\nThe one in the back."
+			},
+			{
+				"text": "And if she sews\nsomething on you,\nshow me first."
+			}
+		],
+		"lost": [
+			{
+				"text": "So close! Or not!\nI was not counting."
+			},
+			{
+				"text": "Come back whenever!\nOther questions.\nOther shoes."
+			}
+		],
+		"hints_none": [
+			{
+				"text": "Nothing left!\nI checked every pocket!"
+			}
+		],
+		"hints_further": [
+			{
+				"text": "Go see more places first!"
+			}
+		],
+		"keepsake": [
+			{
+				"text": "My first costume!\nYou found the ball!"
+			},
+			{
+				"text": "I lent it to a friend.\nShe kept the face too."
+			},
+			{
+				"text": "Do not lend things.\nThat is my advice!"
+			},
+			{
+				"text": "You keep it! There are\nthree more like it."
+			}
+		]
+	},
+	"words": {
+		"not_mine": "not hers",
+		"ask": "{WHO} can lift that one.",
+		"sell_on": "You are using it right now.",
+		"sell_unique": "There is no other like it.",
+		"buy": "Bread and buttons.",
+		"sell": "She wants your pockets.",
+		"pray": "She unpicks curses.",
+		"talk": "You will not get a word in.",
+		"leave": "She is changing anyway.",
+		"cheap": "15% off, just for you!",
+		"dear": "20% more. Not my style!",
+		"wants": "I NEED it. 50% more!",
+		"dislikes": "Ew, green. Half price.",
+		"sell_normal": "She sells them for more.",
+		"buy_it": "BUY IT?",
+		"sell_it": "SELL IT?",
+		"pray_it": "UNPICK IT?",
+		"how_many": "HOW MANY?",
+		"full": "POCKETS FULL",
+		"no": "NO",
+		"yes": "YES",
+		"no_back": "BACK",
+		"yes_sell": "SELL",
+		"yes_many": "OK",
+		"duel_title": "QUIZ TIME",
+		"duel_name": "5 questions,\n4 right to win",
+		"duel_no": "NO",
+		"duel_yes": "YES",
+		"challenge": "The quiz",
+		"challenge_text": "Win her songs, then answer.",
+		"hints": "Gossip!"
+	}
 }

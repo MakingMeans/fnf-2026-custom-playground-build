@@ -17,6 +17,7 @@ mapas por salidas, tuberías y estrellas. Al superar un nivel se revelan los cam
 | `source/backend/OverworldMusic.hx` | La música del mapa: qué suena y cómo se funde al cambiar de mundo |
 | `source/backend/OverworldRegions.hx` | Las regiones: mundos que comparten mar y se ven juntos (`data/overworld_regions.json`) |
 | `source/shaders/IrisShader.hx`, `MosaicShader.hx` | Iris (tuberías, mundos) y mosaico (entrar a un nivel) |
+| `source/objects/map/MapStorm.hx`, `tools/build_storm.py` | Los truenos de W14 y sus cuatro sonidos (25/12/2026) |
 | `source/objects/MapFilters.hx`, `shaders/MapFilterShader.hx` | Los filtros de W1X, W2X y W3X (23/12/2026) |
 | `assets/shared/overworlds/*.json` | Los mundos (catálogo en `worlds.md`) |
 | `assets/shared/images/overworld/` | BF (`overworld_bf`), nodos, puntitos, decorados, tilesets, marco `overworld_overlay` |
@@ -35,10 +36,18 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 | `empty` | Paso o cruce, sin acción (ENTER no hace nada ni suena). Sin imagen = invisible |
 | `exit` | Al pisarlo: sin `world`, sale del submundo; con `world`, transición lateral a ese mundo (entra andando por la salida de vuelta, `arrivalPlan`) |
 | `warp` | ENTER: va al `warp` pareja del mundo `world` (`warpArrival`). Estrella (imagen con "star") o tubería |
-| `shop` | ENTER: tienda de Gaster `shop` (ver `gaster-shop.md`) |
+| `shop` | ENTER: la tienda `shop` (ver `shops.md`) |
 | `door` | Paso cerrado con `key` (ya no se usa en ningún mundo) |
 
 ## Comportamiento
+
+**Truenos de W14** (25/12/2026, los pidió él; `MapStorm`)
+
+- Cada 9 a 16 segundos (al azar) cae un rayo por el cielo, detrás del terreno y del castillo, el mapa se ilumina con dos destellos seguidos y el trueno suena un poco después. Uno de cada tres es lejano: solo un resplandor suave y el retumbo.
+- Los sonidos salen de los truenos de Mario's Madness (`smw_thunder1-3`) y de un golpe de Bad Day. Suenan fuertes, unos 8 dB por encima de la música de W14, y **la música no baja** (él, 25/12): el volumen va en el propio archivo (`LOUD` en `tools/build_storm.py`).
+- El rayo se dibuja nuevo cada vez, píxel a píxel, en uno de seis sitios del cielo (`SKIES`); no repite el anterior. Para otro mundo, añadir ahí sus sitios.
+- Con «Flashing Lights» apagado no hay destellos, solo un resplandor lento. No cae ninguno con una pantalla encima, durante un evento ni al entrar en un nivel. No depende de los shaders.
+- Prueba: `-storm <s>` deja un rayo parado en ese segundo suyo (0,03, primer destello; 0,2, el segundo; 0,32, apagándose).
 
 **Filtros de mundo** (23/12/2026, maquetas `.claude/maquetas-filtros/`)
 - W1X, atardecer (cambio de paleta color a color; los nodos amarillos y rojos, igual). W2X, niebla escarlata (rampa de color más niebla tramada
@@ -46,6 +55,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 - Van según el mundo en el que está BF: al cruzar andando entran o salen en 1,1 s (la fuerza se conserva entre un mapa y otro); al llegar de
   otra forma ya están puestos. Solo cubren la ventana del mapa, no el marco ni la cabecera. Con los shaders apagados no hay filtro, como el mosaico.
   Con `-fullmap` se quitan. El mosaico de entrar a un nivel se aplica encima.
+- **Al explorar, el filtro sigue a la vista** (24/12/2026, él): manda el mundo que se está mirando y no el de BF, con la misma transición suave al entrar y al salir (de W1 a W1X sube; de W1X a W1 se va).
 
 **Movimiento y cámara**
 - Teclas propias del mapa (Opciones → Controles → OVERWORLD, 14/12/2026): andar, confirmar, cancelar, explorar e inventario (`ow_*`).
@@ -66,6 +76,8 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   vista, con vaivén; la de un lado se esconde cuando la cámara ya no puede ir hacia allí (`buildExploreArrows`,
   `placeExploreArrows`). Solo se entra parado. Donde la cámara no tiene al menos 16 px por recorrer (los mundos de una
   pantalla fija) la tecla no hace nada, ni suena (13/12/2026, petición del usuario; `canExplore`).
+- **El mapa** (25/12/2026): con `ow_map` (M; mando, gatillo derecho) se abre el de todos los mundos, con rutas y pistas: `world-map.md`.
+- **Eventos** (25/12/2026): nueve escenas cortas que saltan una vez al andar por ciertos caminos: `map-events.md`.
 - **Música entre mundos** (13/12/2026, petición del usuario): la que suena se apaga en 0,9 s y la nueva entra en 1,2 s, sin
   corte (`OverworldMusic.play`). Al cruzar andando se funden a la vez; si la pantalla se cierra (tubería, estrella, salida
   con iris) la vieja se apaga mientras (`leaveFor`) y la nueva entra al llegar. Con la misma música en los dos, sigue.

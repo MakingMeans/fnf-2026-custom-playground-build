@@ -503,6 +503,7 @@ class FatalityStage extends SonicStage
 		camGame.pixelPerfectRender = camHUD.pixelPerfectRender = true;
 		play.addCharacterToList('fatality-bf-tiny', 0);
 		play.addCharacterToList('fatality-true-fatal', 1);
+		if (ClientPrefs.data.shaders) shaders.ShaderWarmup.one(play.createRuntimeShader('fatality-fatal')); // el del fondo del final, que se crea a mitad
 		layoutStrums();
 		for (note in play.unspawnNotes) if (!note.mustPress) note.texture = OPPONENT_SKIN;
 
@@ -1292,7 +1293,7 @@ class FatalityStage extends SonicStage
 				}
 			}
 			// el bot las cierra solo
-			if (play.cpuControlled && popup.ready && !popup.waiting())
+			if (play.autoMechanics && popup.ready && !popup.waiting())
 			{
 				popup.botDelay -= elapsed;
 				if (popup.botDelay <= 0) closePopup(popup);

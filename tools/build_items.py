@@ -255,3 +255,5 @@ def main():
 
 
 main()
+import apply_remaster  # los objetos redibujados por GPT, encima de los de aqui
+apply_remaster.main()

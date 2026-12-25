@@ -10,20 +10,8 @@ import flixel.group.FlxSpriteGroup;
 @:access(states.PlayState)
 class PhoneNotices
 {
-	static final TEXTS:Array<Array<String>> = [
-		['ClipClop', 'someone_you_blocked liked your video'],
-		['ClipClop', 'Your video is going viral!'],
-		['ClipClop', 'xx_rot_xx: do a backflip'],
-		['Bank', 'Your balance is -4.20'],
-		['ClipClop', 'user8814: fell off + ratio'],
-		['Mom', 'are you eating well?'],
-		['ClipClop', '1 new follower: a bot'],
-		['ClipClop', 'Post again in 5 minutes or lose your streak'],
-		['ClipClop', 'top comment: "who asked"'],
-		['Alarm', 'Go to sleep (snoozed 14 times)'],
-		['ClipClop', 'You have been mentioned in 99+ comments'],
-		['Mom', 'saw your video. call me']
-	];
+	/** Los textos: `Quien | mensaje`, uno por linea. Los edita el usuario (24/12/2026). */
+	static inline final FILE:String = 'rot-for-clout/notices';
 	static inline final STAY:Float = 2.6;
 	static inline final FIRST:Float = 26;
 
@@ -31,10 +19,16 @@ class PhoneNotices
 	var cards:Array<Notice> = [];
 	var times:Array<Float> = [];
 	var next:Int = 0;
+	var texts:Array<Array<String>> = [];
 
 	public function new(play:PlayState)
 	{
 		this.play = play;
+		for (line in CoolUtil.coolTextFile(Paths.txt(FILE)))
+		{
+			var cut:Int = line.indexOf('|');
+			if (cut > 0 && !line.startsWith('#')) texts.push([line.substr(0, cut).trim(), line.substr(cut + 1).trim()]);
+		}
 		Paths.sound('w4/notice');
 		var time:Float = FIRST;
 		var gap:Float = 11;
@@ -65,9 +59,9 @@ class PhoneNotices
 	{
 		var pos:Float = Conductor.songPosition / 1000;
 		var hidden:Bool = play.distractionsHidden();
-		while (next < times.length && pos >= times[next])
+		while (texts.length > 0 && next < times.length && pos >= times[next])
 		{
-			var text:Array<String> = TEXTS[next % TEXTS.length];
+			var text:Array<String> = texts[next % texts.length];
 			var card:Notice = cards[next % 2];
 			if (!hidden && pos - times[next] < 1 && !play.isDead && !play.endingSong)
 			{

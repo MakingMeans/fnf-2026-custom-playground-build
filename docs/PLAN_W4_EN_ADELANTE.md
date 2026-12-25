@@ -1343,7 +1343,7 @@ El dato que pidió (lámina: `laminas/cartas_w5.png`). Hoy hay 31 canciones en e
 - Mirando esto salieron dos fallos: en **Avulsion** las flechas ondulan aunque lleves la morada, y la amarilla **no hace nada** en Heatwave, SteamUnlocked ni Hakurei II, aunque este plan decía que sí
   (sección 9, ya corregida). El primero se arregla en el bloque; los otros, con su mundo.
 
-## 17. Notas largas sin tocar: como en el engine (24/12/2026, sin programar)
+## 17. Notas largas sin tocar: como en el engine (24/12/2026, hecho)
 
 **Decidido por él:** dejar pasar una nota larga entera no cuenta como fallo en ninguna canción, como hace Psych. Hay que quitarlo de las seis donde lo puse yo.
 Lo demás sigue igual: soltar una larga antes de tiempo es un fallo (−5 % y combo roto), y dejar pasar una nota normal, también.
@@ -1357,7 +1357,7 @@ Lo demás sigue igual: soltar una larga antes de tiempo es un fallo (−5 % y co
 | So Sorry | 426 de 684 | lo mismo en `SongCounter`, y que ignorarla no gaste un HP |
 | Shotgun Shell | 40 de 321 | lo mismo en `SongCounter`, y que ignorarla no gaste un cartucho |
 
-- Al acabar, `PlayState.longMissCounts` no lo usa nadie: se borra. Cambiar también `docs/specs/songs.md` (Teto the 31st).
-- **Por decidir él: las que tienen medidor propio.** En estas, ignorar una larga no es un fallo, pero el escenario sí lo cobra, porque recibe el aviso de `noteMiss` igual: Ursed (un corazón), Rot for Clout (seguidores), Paranoia (oscuridad),
+- Hecho el 24/12/2026: `PlayState.longMissCounts` ya no existe, y `ignoredLong(note)` se lo dice al escenario que cobre algo propio.
+- **Las que tienen medidor propio se quedan como están por ahora** (él, 24/12). En estas, ignorar una larga no es un fallo, pero el escenario sí lo cobra, porque recibe el aviso de `noteMiss` igual: Ursed (un corazón), Rot for Clout (seguidores), Paranoia (oscuridad),
   Launch Sequence (calor), Fight or Flight (miedo), Prey y Mario Sing (anillos), Hito Mania, Thermal Shock, Toxic Gossip Train, Ballistic, Ego Renegade Boy, Future Sound y Unbeatable (de 2:23 a 2:54 mata).
-- **Fallo a corregir en Triple Trouble:** con anillos, ignorar una larga gasta uno y además **cura** un 5 %, porque devuelve una vida que no se había quitado. En Termination pasa lo mismo si BF está aturdido.
+- **Fallo de Triple Trouble (corregido):** con anillos, ignorar una larga gasta uno y además **cura** un 5 %, porque devuelve una vida que no se había quitado. En Termination pasa lo mismo si BF está aturdido.

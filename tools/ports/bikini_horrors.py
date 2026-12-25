@@ -79,6 +79,10 @@ if '--screen-scale' in args:
 REGISTER = '--register' in args
 if REGISTER:
     args.remove('--register')
+#: Pool-Parti sale de una version posterior del mod (<MODS>/bikini-horrors): con --no-common no se tocan las piezas comunes de la otra.
+COMMON = '--no-common' not in args
+if not COMMON:
+    args.remove('--no-common')
 ONLY = None
 for a in list(args):
     if a.startswith('--only='):
@@ -753,6 +757,58 @@ def rempalago_chart(song, chart):
                   'strumline 3' % (moved, len(matt_in), len(shaggy_in)))
 
 
+#: Pool-Parti: (sprite, imagen en images/stages/pool-parti/, escala, zoom maximo mientras se ve, atlas). Cada parte se carga y se suelta en
+#: PoolPartiStage. El mod las abre todas a la vez: 1,9 GB.
+POOL_IMAGES = [
+    ('phase1_0', '0', 1.5, 0.9, False), ('phase1_1', '1', 1.5, 0.9, False), ('phase1_2', '2', 1.5, 0.9, False), ('phase1_4', '4', 1.5, 0.9, False),
+    ('phase1_5', '5', 1.5, 0.67, True), ('phase1_6', '6', 1.5, 0.67, True), ('phase1_7', '7', 1.5, 0.9, False), ('cartel', '8', 1.5, 0.67, False),
+    ('sp_mano', 'pp_phase1_mano', 0.65, 0.9, True), ('underguater_lover', 'underguater_lover', 0.65, 0.9, False),
+    ('sp_plataforma', 'sp_plataforma', 1.4, 0.7, False), ('sw_plataforma', 'sw_plataforma', 0.8, 0.9, False),
+    ('kenny', 'bobs/brothers', 1, 0.9, True), ('bobTriste', 'bobs/bobeltriste', 1, 0.9, True), ('spongebud', 'bobs/bud', 1, 0.9, True),
+    ('spongelord', 'bobs/spongelord', 1, 0.7, True), ('barna_pl', '2_BARNA', 0.8, 0.9, False), ('satan_pl', '2_SATAN', 1.4, 0.9, False),
+    ('field_pl', '2-FIELD', 1.4, 0.9, False),
+    ('phase2_0', '2_0', 2, 0.6, False), ('phase2_1', '2_1', 1.8, 0.6, False), ('phase2_2', '2_2', 1.4, 0.7, False),
+    ('barnacles', 'barnacles', 1, 0.9, True), ('usa', 'p2_bobs/usa', 1, 0.9, False), ('gnomo', 'p2_bobs/gnomo', 1, 0.9, False),
+    ('crisbobal', 'p2_bobs/crisbobalpoolparty', 1, 0.9, True), ('sanded', 'p2_bobs/sanded', 1, 0.9, False), ('doll', 'p2_bobs/doll', 1, 0.9, False),
+    ('dvd', 'p2_bobs/dvd', 1, 0.9, True), ('ketchup', 'p2_bobs/ketchup', 1, 0.9, False), ('temu', 'p2_bobs/temu', 1, 0.9, False),
+    ('mermaid', 'p2_bobs/mermaid', 1, 0.9, True),
+    ('cielo', 'floid/cielo', 0.7, 0.7, False), ('isla', 'floid/isla', 0.7, 0.7, False), ('plataformas', 'floid/plataformas', 0.5, 0.7, False),
+    ('luz', 'floid/luz', 0.7, 0.7, False),
+    # la carretera pasa a toda velocidad: con el zoom de casi siempre (0,5-0,6) sobra
+    ('phase3_0', 'p3_props/3_0', 0.9, 0.5, False), ('phase3_1', 'p3_props/3_1', 0.9, 0.5, False), ('phase3_2', 'p3_props/3_2', 0.9, 0.5, False),
+    ('phase3_3', 'p3_props/3_3', 0.9, 0.55, False), ('phase3_4', 'p3_props/3_4', 0.9, 0.55, False), ('phase3_4_5', 'p3_props/3_4-5', 0.85, 0.7, True),
+    ('phase3_5', 'p3_props/3_5', 0.9, 0.55, False), ('phase3_6', 'p3_props/3_6', 0.9, 0.7, False), ('phase3_7', 'p3_props/3_7', 0.9, 0.55, False),
+    ('moto', 'p3_props/pp_phase3_moto', 1, 0.7, True),
+    ('bgChains', 'p4_props/bg_chain', 1.1, 0.5, False), ('chains', 'p4_props/sw_chains', 1.1, 0.5, True), ('shine', 'p4_props/shine', 0.9, 0.5, False),
+    ('josejuanlike', 'p4_props/josejuanlike', 0.8, 0.65, True),
+    ('bgPacma', 'p4_props/pacma_fondo', 0.85, 0.5, False), ('swPacma', 'p4_props/pacma_sw', 0.95, 0.6, False), ('platform', 'p4_props/0', 1, 0.7, False),
+]
+
+
+def stage_pool_parti(song, textures):
+    """Pool-Parti, escenario "pool_parti" (data/stages/pool_parti.xml y .hx): los fondos de sus cuatro fases (POOL_IMAGES) y el agua del final."""
+    base = song['name'] + '/stage/'
+    with tempfile.TemporaryDirectory(prefix='pool_') as tmp:
+        for name, rel, scale, zoom, atlas in POOL_IMAGES:
+            png = src('images', 'stages', 'pool-parti', *(rel + '.png').split('/'))
+            if not atlas:
+                fit_loose(png, base + name, scale, zoom, textures)
+                continue
+            # sin el sitio vacio de debajo y de la derecha (los dos atlas de 8192x8192 usan la mitad)
+            text = open(png[:-4] + '.xml', encoding='utf-8-sig', errors='replace').read()
+            rects = [tuple(int(float(re.search(r'\b%s="([^"]*)"' % k, t).group(1))) for k in ('x', 'y', 'width', 'height'))
+                     for t in re.findall(r'<SubTexture[^>]*>', text)]
+            im = Image.open(png)
+            w, h = min(im.size[0], max(r[0] + r[2] for r in rects) + 2), min(im.size[1], max(r[1] + r[3] for r in rects) + 2)
+            cut = os.path.join(tmp, name)
+            im.crop((0, 0, w, h)).save(cut + '.png', compress_level=1)
+            with open(cut + '.xml', 'w', encoding='utf-8') as f:
+                f.write(re.sub(r'<\?xml[^>]*\?>', '<?xml version="1.0" encoding="utf-8"?>', text))
+            fit_atlas(cut + '.png', cut + '.xml', base + name, scale, zoom, textures)
+    shader('livinglavidaloca')
+    shader('fishEye')
+
+
 # ------------------------------------------------------------------ canciones
 #: personaje del mod -> (nombre aqui, hueco del escenario, va en el hueco del jugador de Psych, zoom maximo mientras se ve)
 SONGS = [
@@ -1079,6 +1135,44 @@ SONGS = [
         'gameover_video': 'credits',
         'card': {'subtitle': 'Patchy vs. the lost episode'},
     },
+    {
+        # El duelo de Spongephanes (24/12/2026; docs/specs/shops.md). Spongewarrior (1) contra Spongephanes, Jellyfield, Jose Juan y Plankton (0); 2 es
+        # Satanpants, en el hueco de la GF. Cuatro fases y 19 personajes: sin precarga (lazy_chars). Fondos, tramos y pasos, en PoolPartiStage.
+        'name': 'pool-parti', 'title': 'Pool-Parti', 'folder': 'pool-parti', 'stage': 'bikini-pool-parti',
+        'stage_xml': 'pool_parti', 'stage_func': stage_pool_parti, 'hide_gf': False, 'lazy_chars': True,
+        'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad', 2: 'gf'},
+        'player1': 'pp-warrior1', 'player2': 'pp-phanes1', 'gf': 'pp-satanpants',
+        'voices': {'Voices.ogg': 'Voices.ogg'},
+        'note_types': {t: 'Pool ' + t for t in ('subaruSings', 'squidwirdySings', 'krabitipatitiSings', 'SwAndSubaru', 'SwAndSquid', 'SwAndKrabity', 'EverybodySings')},
+        'icons': ['icon-pp-sp', 'icon-pp-sw', 'icon-pp-satanpants', 'icon-pp-jellyfish', 'icon-pp-jj', 'icon-pp-sp4', 'icon-pp-sw4', 'icon-bfinfinete'],
+        'characters': {
+            'spongephanse_phase1': ('pp-phanes1', 'dad', False, 0.9),
+            'sw_phase1': ('pp-warrior1', 'boyfriend', True, 0.9),
+            'satanpants': ('pp-satanpants', 'girlfriend', False, 0.7),
+            'jellyfield': ('pp-jellyfield', 'dad', False, 0.9),
+            'sw_phase2': ('pp-warrior2', 'boyfriend', True, 0.7),
+            'josejuanpoolparti': ('pp-jj', 'dad', False, 0.8),
+            'sw_phase3': ('pp-warrior3', 'boyfriend', True, 0.9),
+            'josejuanbonk': ('pp-jj-bonk', 'dad', False, 0.7),
+            'josejuandarnell': ('pp-jj-darnell', 'dad', False, 0.7),
+            'diga': ('pp-jj-diga', 'dad', False, 0.8),
+            'tulallevas': ('pp-jj-tag', 'dad', False, 0.8),
+            'tulallevas_anim': ('pp-jj-tag2', 'dad', False, 0.8),
+            'sw_phase3_chain': ('pp-warrior3-chain', 'boyfriend', True, 0.9),
+            'plankton': ('pp-plankton', 'dad', False, 0.55),
+            'spongephanse_phase4': ('pp-phanes4', 'dad', False, 0.55),
+            'ultrawarrior': ('pp-warrior4', 'boyfriend', True, 0.7),
+            'subaru_phase4': ('pp-subaru', 'boyfriend', True, 0.7),
+            'squidwirdy_phase4': ('pp-squidwirdy', 'boyfriend', True, 0.7),
+            'krabitipatiti_phase4': ('pp-krabitipatiti', 'boyfriend', True, 0.7),
+        },
+        'lyrics': {'JAJAJAJAJAJAJAJAJA': 'HAHAHAHAHAHAHAHAHA'},
+        'week_icon': 'bikini-pp-sp', 'week_color': [181, 40, 24],
+        'window_title': 'POOL PARTI',
+        'videos': ['phoskitos', 'la-parranda', 'salsa_tartara', 'SPARTA', 'AAAAAAAA', 'convenio', 'conglomerado', 'picha'], 'reencode_videos': True,
+        'gameover_video': 'credits', 'intro_video': 'pizza_tower',
+        'card': {'subtitle': 'Spongephanes vs. SpongeWarrior'},
+    },
 ]
 
 
@@ -1145,6 +1239,8 @@ def port_song(song):
         cn.copy_file(src('videos', song['gameover_video'] + '.mp4'), out)
         copied.append(out)
         game_over_video = '%s/%s' % (name, song['gameover_video'])
+    if song.get('intro_video'):  # songCutscenes de NewFreeplayState.hx: se ve antes de entrar en la cancion
+        reencode_if_big(src('videos', song['intro_video'] + '.mp4'), os.path.join(VIDEOS, name, 'intro.mp4'))
 
     # configuracion para BikiniStage (data/<cancion>/bikini.json)
     desc = cn.read_json(src('data', 'config', 'pauseDesc.json')).get(name.lower(), {}).get('description', 'No song.')
@@ -1215,7 +1311,8 @@ def main():
     if REGISTER:
         register(songs)
         return
-    port_common()
+    if COMMON:
+        port_common()
     for song in songs:
         stats = port_song(song)
         print('%s: %d notas (%s), %d eventos (%d descartados tras el final), BPM %s, %d secciones, cantantes extra %s' % (

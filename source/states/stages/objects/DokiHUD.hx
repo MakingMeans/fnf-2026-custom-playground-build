@@ -63,7 +63,7 @@ class DokiHUD
 		play.healthBar.visible = play.scoreTxt.visible = false;
 		play.timeBar.visible = play.timeTxt.visible = false;
 		play.updateIconsPosition = updateIcons;
-		if (ClientPrefs.data.hideHud)
+		if (Curses.hudHidden())
 			for (part in [frameBig, frame, dadFill, bfFill, scoreText, missesText, accuracyText]) part.alpha = 0;
 		update(0);
 	}

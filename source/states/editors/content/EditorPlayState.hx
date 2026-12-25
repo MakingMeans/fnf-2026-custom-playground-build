@@ -704,7 +704,7 @@ class EditorPlayState extends MusicBeatSubstate
 				}
 			}
 
-			goodNoteHit(funnyNote);
+			goodNoteHit(PlayState.nearestGood(funnyNote, plrInputNotes));
 		}
 
 		//more accurate hit time for the ratings? part 2 (Now that the calculations are done, go back to the time it was before for not causing a note stutter)

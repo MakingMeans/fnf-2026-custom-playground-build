@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "bf_idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-212.36,
+				-117.21
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "bf_down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-192.36,
+				-153.21
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "bf_left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-176.36,
+				-96.21
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "bf_right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-310.36,
+				-91.21
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "bf_up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-212.36,
+				-7.21
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/spongewarrior_phase2",
+	"position": [
+		-850.0,
+		10.0
+	],
+	"healthicon": "bikini-pp-sw",
+	"flip_x": true,
+	"healthbar_colors": [
+		226,
+		115,
+		41
+	],
+	"camera_position": [
+		-152.0,
+		70.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.428571,
+	"vocals_file": ""
+}

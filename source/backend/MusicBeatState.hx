@@ -74,7 +74,7 @@ class MusicBeatState extends FlxState
 			}
 		}
 
-		if(FlxG.save.data != null) FlxG.save.data.fullscreen = FlxG.fullscreen;
+		ScreenGrip.remember(); // antes, siempre: con la pantalla en manos de Raymond no se apunta (25/12/2026)
 		
 		stagesFunc(function(stage:BaseStage) {
 			stage.update(elapsed);

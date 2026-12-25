@@ -172,7 +172,8 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"item": "one_up"
 		},
 		{
 			"id": "w1-4",
@@ -204,6 +205,10 @@
 				{
 					"type": "accuracy",
 					"value": 90
+				},
+				{
+					"type": "with",
+					"key": "purple"
 				}
 			]
 		},
@@ -250,7 +255,7 @@
 			"y": 168,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
 			"name": "World Is Mine",
@@ -268,7 +273,8 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"item": "one_up"
 		},
 		{
 			"id": "castillo-final",

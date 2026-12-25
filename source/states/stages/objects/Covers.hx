@@ -43,7 +43,7 @@ class Covers
 		if (opt.frames != null && opt.frames > 1)
 		{
 			spr.loadGraphic(Paths.image(image), true, Std.int(spr.graphic.width / opt.frames), spr.graphic.height);
-			spr.animation.add('loop', [for (i in 0...opt.frames) i], 10, true);
+			spr.animation.add('loop', [for (i in 0...opt.frames) i], opt.fps != null ? opt.fps : 10, true);
 			spr.animation.play('loop');
 		}
 		var scale:Float = opt.scale != null ? opt.scale : 1;
@@ -119,6 +119,7 @@ typedef CoverOptions =
 	?spin:Float,
 	?flip:Bool,
 	?frames:Int,
+	?fps:Int,
 	?color:FlxColor
 }
 

@@ -10,7 +10,7 @@ Cómo se pasa de una pantalla a otra y qué música suena en cada una. La portad
 TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState (DEFAULT_WORLD o la posición guardada)
                               │                    ├─ nivel ──▶ PreSongSubState ──▶ (DanmakuSelectState ──▶ DanmakuState, la primera vez, si lo tiene) ──▶ PlayState ──▶ mapa
                               │                    ├─ interruptor ──▶ SwitchRoomState (la carta) ──▶ mapa
-                              │                    ├─ tienda ──▶ GasterShopState ──▶ mapa
+                              │                    ├─ tienda ──▶ ShopState (──▶ el duelo, en PlayState, o TetoQuizState ──▶ tienda) ──▶ mapa
                               │                    ├─ inventario y tutorial: encima del mapa (InventorySubState, OverworldTutorialSubState)
                               │                    └─ ESC ──▶ MainMenuState (menuFromMap: BACK/Story vuelven al mapa)
                               ├─ Freeplay ──▶ PlayState ──▶ Freeplay

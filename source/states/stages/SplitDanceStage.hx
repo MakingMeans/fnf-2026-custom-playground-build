@@ -28,7 +28,6 @@ class SplitDanceStage extends VocaloidVideoStage
 	override function createPost()
 	{
 		super.createPost();
-		play.longMissCounts = true;
 		lost = 0;
 		warnTime = 0;
 		warnings = [];

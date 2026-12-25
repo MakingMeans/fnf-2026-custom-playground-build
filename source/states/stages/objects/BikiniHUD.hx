@@ -83,7 +83,7 @@ class BikiniHUD
 		play.timeBar.visible = play.timeTxt.visible = false;
 		play.showRating = play.showComboNum = play.showCombo = false;
 		updateTexts();
-		if (ClientPrefs.data.hideHud)
+		if (Curses.hudHidden())
 			for (txt in [accuracyTxt, missesTxt, scoreTxt]) txt.visible = false;
 	}
 
@@ -156,7 +156,7 @@ class BikiniHUD
 	/** Al acertar una nota (no las largas): la calificacion y, desde 10 de combo, "combo" y sus cifras. */
 	public function popRating(note:Note)
 	{
-		if (!ratingsEnabled || note == null || note.isSustainNote || ClientPrefs.data.hideHud) return;
+		if (!ratingsEnabled || note == null || note.isSustainNote || Curses.hudHidden()) return;
 		var rating:String = note.rating;
 		if (rating == null || !['sick', 'good', 'bad', 'shit'].contains(rating)) rating = 'sick';
 		spawn(rating, comboX - 40, comboY - 60, RATING_SCALE);

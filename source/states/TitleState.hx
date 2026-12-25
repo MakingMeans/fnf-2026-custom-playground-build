@@ -101,12 +101,30 @@ class TitleState extends MusicBeatState
 			MusicBeatState.switchState(new FlashingState());
 			return;
 		}
+		// antes que nada: el juego toca el PC, y se acepta o se cierra (backend/Mischief)
+		if (!initialized && NoticeState.due())
+		{
+			FlxTransitionableState.skipNextTransIn = true;
+			FlxTransitionableState.skipNextTransOut = true;
+			MusicBeatState.switchState(new NoticeState());
+			return;
+		}
 		// la primera sesion con Raymond, o una visita suya: despues vuelve aqui (backend/Raymond)
 		if (!initialized && backend.Raymond.due())
 		{
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
 			MusicBeatState.switchState(backend.RaymondFinale.scene0(backend.Raymond.firstScene()));
+			return;
+		}
+
+		// alguien ha movido o borrado los archivos de los personajes (backend/CharacterFiles): charlan en vez de la intro
+		var moved:String = initialized ? null : backend.CharacterFiles.arrival();
+		if (moved != null)
+		{
+			FlxTransitionableState.skipNextTransIn = true;
+			FlxTransitionableState.skipNextTransOut = true;
+			MusicBeatState.switchState(new FileChatState(moved));
 			return;
 		}
 

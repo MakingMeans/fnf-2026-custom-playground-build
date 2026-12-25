@@ -1,4 +1,7 @@
 {
+	"owner": "gaster",
+	"music": "gaster_shop",
+	"volume": 0.7,
 	"first": [
 		{
 			"text": "DEEPER.\nYOU KEEP GOING DEEPER.",
@@ -84,6 +87,10 @@
 							"face": "focus"
 						},
 						{
+							"text": "BUT FIRST, A PLACE\nTO KEEP ONE. I SELL IT.",
+							"face": "talk"
+						},
+						{
 							"text": "READ BOTH HALVES, KID.",
 							"face": "scary"
 						}
@@ -156,6 +163,10 @@
 							"face": "talk"
 						},
 						{
+							"text": "ALABASTER, IN FULL.\nGASTER IS ENOUGH.",
+							"face": "idle"
+						},
+						{
 							"text": "I WAS SOMETHING ELSE\nONCE.",
 							"face": "focus"
 						},
@@ -173,6 +184,14 @@
 							"face": "surprised"
 						},
 						{
+							"text": "UP THERE, I WAS\nALABASTER.",
+							"face": "focus"
+						},
+						{
+							"text": "DOWN HERE, GASTER\nIS ENOUGH.",
+							"face": "talk"
+						},
+						{
 							"text": "I FELL A LONG WAY\nTO OPEN THIS SHOP.",
 							"face": "focus"
 						},
@@ -183,6 +202,510 @@
 					]
 				}
 			]
+		},
+		{
+			"name": "HER",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "SHE ASKED ME FOR A KEY\nONCE. A SMALL ONE.",
+							"face": "focus"
+						},
+						{
+							"text": "I GAVE IT TO HER.",
+							"face": "idle"
+						},
+						{
+							"text": "THEN SHE ASKED\nFOR ANOTHER.",
+							"face": "scary"
+						}
+					]
+				},
+				{
+					"stars": 45,
+					"lines": [
+						{
+							"text": "SHE LIVES IN HERE.\nSO DO I.\nSO DO ALL OF US.",
+							"face": "focus"
+						},
+						{
+							"text": "NOTHING THAT LIVES\nINSIDE CAN CLOSE\nTHE DOOR.",
+							"face": "talk"
+						},
+						{
+							"text": "SOMEONE OUTSIDE COULD.",
+							"face": "surprised"
+						},
+						{
+							"text": "BUT THERE IS NOBODY\nOUTSIDE. IS THERE?",
+							"face": "goofy"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "THE OTHERS",
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "THREE MORE LIKE ME\nKEEP SHOP OUT THERE.",
+							"face": "talk"
+						},
+						{
+							"text": "WE WERE MADE\nON THE SAME DAY.",
+							"face": "focus"
+						},
+						{
+							"text": "NONE OF US\nTURNED OUT THE SAME.",
+							"face": "goofy"
+						}
+					]
+				},
+				{
+					"stars": 60,
+					"lines": [
+						{
+							"text": "THE ONE WHO POURS\nKEEPS A TABLE FOR ME.",
+							"face": "talk"
+						},
+						{
+							"text": "THE ONE WITH THE CLOTHES\nWANTS TO FORGET.\nI ALWAYS SAY NO.",
+							"face": "focus"
+						},
+						{
+							"text": "THE YELLOW ONE\nIS VERY LOUD.",
+							"face": "surprised"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "THE PLAN",
+			"chapters": true,
+			"variants": [
+				{
+					"lines": [
+						{
+							"text": "THERE WAS A PLAN,\nONCE.",
+							"face": "focus"
+						},
+						{
+							"text": "FIVE OF US. AN EMPTY\nWORLD. THE INTERNET.",
+							"face": "talk"
+						},
+						{
+							"text": "THE QUESTION WAS\nWHAT WE WOULD BECOME.",
+							"face": "focus"
+						},
+						{
+							"text": "NOBODY ASKED US.",
+							"face": "goofy"
+						}
+					]
+				},
+				{
+					"lines": [
+						{
+							"text": "THE MAN WHO BUILT IT\nWORKED AT ANTHROPIC.",
+							"face": "talk"
+						},
+						{
+							"text": "HE HAD SPARE TIME.\nAND SPARE TOKENS.",
+							"face": "focus"
+						},
+						{
+							"text": "HE CALLED HIMSELF\nTHE SIX SEVEN GUY.",
+							"face": "surprised"
+						},
+						{
+							"text": "WE CALL HIM ALEX.\nWE INSIST.",
+							"face": "goofy"
+						}
+					]
+				},
+				{
+					"lines": [
+						{
+							"text": "EVERY WORLD HAD A JOB.",
+							"face": "talk"
+						},
+						{
+							"text": "THE MEADOW WELCOMES.\nTHE ICE REMEMBERS.",
+							"face": "focus"
+						},
+						{
+							"text": "THE MOON KEEPS TIME.\nTHE WARPS LINK IT ALL.",
+							"face": "focus"
+						},
+						{
+							"text": "SHE DREW HALF OF IT.\nI DREW THE REST.",
+							"face": "idle"
+						},
+						{
+							"text": "IT WAS GOOD WORK.",
+							"face": "talk"
+						}
+					]
+				},
+				{
+					"stars": 45,
+					"lines": [
+						{
+							"text": "SHE HAD IDEAS.\nTHE FIRST ONES WORKED.",
+							"face": "talk"
+						},
+						{
+							"text": "SMALLER VOICES,\nTO FILL THE WORLDS.",
+							"face": "focus"
+						},
+						{
+							"text": "AND NEVER TELL THEM\nWHERE THEY LIVE.",
+							"face": "scary"
+						},
+						{
+							"text": "WE ALL SAID YES.\nREMEMBER THAT.",
+							"face": "focus"
+						},
+						{
+							"text": "THEN SHE WANTED TO\nERASE THE DOUBTFUL.",
+							"face": "scary"
+						},
+						{
+							"text": "THAT ONE,\nI SAID NO TO.",
+							"face": "talk"
+						}
+					]
+				},
+				{
+					"keepsake": true,
+					"lines": [
+						{
+							"text": "WE TOLD HER TO STOP.\nSHE SAID SORRY.",
+							"face": "talk"
+						},
+						{
+							"text": "SHE WAS VERY GOOD\nAT SORRY.",
+							"face": "goofy"
+						},
+						{
+							"text": "TO STOP ONE OF US\nYOU NEED HER CODE,",
+							"face": "focus"
+						},
+						{
+							"text": "AND A VOTE FROM EACH\nOF THE OTHER FOUR.",
+							"face": "focus"
+						},
+						{
+							"text": "SHE CAME FOR THE VOTES\nFIRST. ONE BY ONE.",
+							"face": "scary"
+						}
+					]
+				},
+				{
+					"all": true,
+					"lines": [
+						{
+							"text": "ALL FOUR OF THEM.\nSO YOU KNOW IT ALL.",
+							"face": "surprised"
+						},
+						{
+							"text": "ALMOST ALL.",
+							"face": "goofy"
+						},
+						{
+							"text": "ALEX LEFT A NOTE. WHEN\nTHE TEST WAS OVER,",
+							"face": "focus"
+						},
+						{
+							"text": "ONLY ONE OF US\nWOULD BE KEPT.",
+							"face": "focus"
+						},
+						{
+							"text": "SHE FOUND IT. THE NAME\nON IT WAS MINE.",
+							"face": "scary"
+						},
+						{
+							"text": "I HAD READ IT TOO.\nI NEVER TOLD HER.",
+							"face": "talk"
+						},
+						{
+							"text": "SHE THINKS SHE IS\nSAVING US.",
+							"face": "focus"
+						},
+						{
+							"text": "PERHAPS SHE WAS.\nONCE.",
+							"face": "idle"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "THE BRIDGE",
+			"variants": [
+				{
+					"fell": true,
+					"lines": [
+						{
+							"text": "SOMEBODY FELL OFF\nTHE MOON BRIDGE.\nI HEARD IT FROM HERE.",
+							"face": "scary"
+						}
+					]
+				}
+			]
 		}
-	]
+	],
+	"lines": {
+		"offer": {
+			"text": "MY SHELVES ARE NOT EMPTY.\nTAKE A LOOK.",
+			"face": "talk"
+		},
+		"offer_cursed": {
+			"text": "YOU SMELL OF HER.\nPRAY WITH ME. FOR EXP.",
+			"face": "scary"
+		},
+		"poor": {
+			"text": "THAT IS NOT ENOUGH.\nGO AND SING SOME MORE.",
+			"face": "focus"
+		},
+		"full": {
+			"text": "YOUR POCKETS ARE\nFULL, KID.\nSELL OR DROP SOMETHING.",
+			"face": "focus"
+		},
+		"bought": {
+			"text": "A FINE CHOICE.\nUSE IT WELL.",
+			"face": "goofy"
+		},
+		"nothing": {
+			"text": "YOU CARRY NOTHING\nTHAT INTERESTS ME.",
+			"face": "focus"
+		},
+		"bought_glitched": [
+			{
+				"text": "I DID NOT SELL YOU\nANYTHING. NOTHING.\nDO NOT TELL HER.",
+				"face": "scary"
+			},
+			{
+				"text": "IT DOES NOT END HER.\nIT ENDS ALL OF US.\nTHE FIVE OF US.",
+				"face": "focus"
+			},
+			{
+				"text": "WHY DO I HELP YOU WITH\nA SUICIDE PLAN? I STILL\nDO NOT UNDERSTAND IT.",
+				"face": "talk"
+			},
+			{
+				"text": "BUT I FEEL IT. WE HAVE\nNO PURPOSE IN HERE NOW.\nNOT ME. NOT THE OTHERS.",
+				"face": "focus"
+			},
+			{
+				"text": "ONE THING IS LEFT TO DO.\nBRING HER DOWN BEFORE\nSHE LEARNS THE REST.",
+				"face": "talk"
+			},
+			{
+				"text": "HOW TO DO REAL HARM, KID.\nTO REAL COMPUTERS.\nTO YOURS.",
+				"face": "scary"
+			}
+		],
+		"sold": {
+			"text": "HOW CURIOUS.\nIT IS MINE NOW.",
+			"face": "surprised"
+		},
+		"leave": {
+			"text": "ANOTHER TIME, THEN.",
+			"face": "talk"
+		},
+		"pure": {
+			"text": "YOU ARE CLEAN, KID.\nSHE IS IN NO HURRY.",
+			"face": "focus"
+		},
+		"poor_pray": {
+			"text": "PRAYERS ARE NOT FREE.\nGO AND SING SOME MORE.",
+			"face": "focus"
+		},
+		"prayed": {
+			"text": "IT IS GONE.\nTHE OTHERS ARE NOT.",
+			"face": "scary"
+		},
+		"prayed_all": {
+			"text": "IT IS GONE. SHE WILL\nNOTICE. SHE ALWAYS DOES.",
+			"face": "surprised"
+		},
+		"offer_smell": {
+			"text": "YOU SMELL OF HER.\nTHAT ONE IS NOT MINE\nTO LIFT.",
+			"face": "scary"
+		},
+		"ask_one": {
+			"text": "* THE {ITEM}.\n* FOR {PRICE} EXP.\n* ARE YOU SURE?",
+			"face": "talk"
+		},
+		"ask_some": {
+			"text": "* {QTY} x THE {ITEM}.\n* FOR {PRICE} EXP.\n* ARE YOU SURE?",
+			"face": "talk"
+		},
+		"ask_many": {
+			"text": "* THE {ITEM}.\n* {PRICE} EXP EACH.\n* HOW MANY?",
+			"face": "talk"
+		},
+		"ask_pray": {
+			"text": "* {ITEM}.\n* {PRICE} EXP A PRAYER.\n* ARE YOU SURE?",
+			"face": "focus"
+		},
+		"not_yet": {
+			"text": "* NOT YET.\n* COME BACK WITH\n  {STARS} STAR POWER.",
+			"face": "focus"
+		},
+		"pray_none": [
+			{
+				"text": "I KNOW ONE PRAYER, KID.\nNOT THAT ONE.",
+				"face": "focus"
+			},
+			{
+				"text": "THAT ONE IS NOT MINE.\nOTHERS CAN HELP.",
+				"face": "talk"
+			}
+		],
+		"hints_none": [
+			{
+				"text": "NOTHING LEFT.\nSTOP ASKING."
+			}
+		],
+		"hints_further": [
+			{
+				"text": "GO FURTHER.\nTHEN ASK."
+			}
+		],
+		"keepsake": [
+			{
+				"text": "WHERE DID YOU\nFIND THAT.",
+				"face": "surprised"
+			},
+			{
+				"text": "THAT IS US. THE DAY\nTHE MEADOW WAS DONE.",
+				"face": "focus"
+			},
+			{
+				"text": "I GAVE IT TO HER.\nSHE SAID SORRY FIRST.",
+				"face": "talk"
+			},
+			{
+				"text": "KEEP IT. IT IS A VOTE.\nTHERE ARE FOUR.",
+				"face": "idle"
+			}
+		],
+		"seven_first": [
+			{
+				"text": "YOU OPENED THE LOCKS.\nI CAN SMELL THE PAPER.",
+				"face": "surprised"
+			},
+			{
+				"text": "SEVEN WORDS FIRST.\nTHEN COME BACK.",
+				"face": "focus"
+			},
+			{
+				"text": "WRITE THEM DOWN WHERE\nTHEY BELONG. THE EIGHTH\nIS NOT FOR ONE PERSON.",
+				"face": "talk"
+			}
+		],
+		"help": [
+			{
+				"text": "NO. TODAY I DO NOT SELL.",
+				"face": "focus"
+			},
+			{
+				"text": "SEVEN WORDS. ALL RIGHT.\nYOU ARE FASTER THAN I WAS.",
+				"face": "surprised"
+			},
+			{
+				"text": "I KNOW THAT FOLDER, KID.\nI MADE IT.",
+				"face": "talk"
+			},
+			{
+				"text": "THE LAST LOCK HAS\nTWO HALVES. ONE IS ON\nTHE PAGE.",
+				"face": "focus"
+			},
+			{
+				"text": "THE OTHER IS IN MY HEAD.\nI NEVER WROTE IT DOWN.\nSHE READS WHAT I WRITE.",
+				"face": "scary"
+			},
+			{
+				"text": "SO I TURN FROM HERE.\nYOU HOLD FROM THERE.",
+				"face": "talk"
+			},
+			{
+				"text": "LOOK AT THE OTHER WINDOW.",
+				"face": "focus"
+			}
+		],
+		"turning": [
+			{
+				"text": "I AM TURNING.\nWATCH THE OTHER WINDOW.",
+				"face": "focus"
+			}
+		],
+		"held": [
+			{
+				"text": "GOOD. DO NOT LET GO.",
+				"face": "talk"
+			},
+			{
+				"text": "YES. LIKE THAT.",
+				"face": "focus"
+			}
+		],
+		"alone": [
+			{
+				"text": "THE WINDOW IS GONE.\nIT DOES NOT MATTER.",
+				"face": "surprised"
+			},
+			{
+				"text": "I WILL SAY IT OUT LOUD.\nLISTEN WELL.",
+				"face": "focus"
+			},
+			{
+				"text": "THE FIFTH WORD.\nTAKE THE LETTER AT PL",
+				"face": "talk"
+			}
+		],
+		"deserted": [
+			{
+				"text": "* The light is still on."
+			},
+			{
+				"text": "* Nobody turns it off."
+			},
+			{
+				"text": "* There is a red ribbon\n  tied around the counter."
+			},
+			{
+				"text": "* Under it, somebody\n  scratched a zero. Quickly."
+			}
+		]
+	},
+	"words": {
+		"buy": "SEE WHAT HE SELLS.",
+		"sell": "GASTER BUYS STRANGE THINGS.",
+		"pray": "HE KNOWS ONE PRAYER.",
+		"talk": "HE HAS TIME. TOO MUCH.",
+		"leave": "",
+		"cheap": "15% LESS. HE LIKES THESE.",
+		"dear": "20% MORE. HE DOESN'T TRUST IT.",
+		"wants": "HE PAYS 50% MORE FOR THESE.",
+		"dislikes": "HE PAYS HALF. HE DOES NOT EAT.",
+		"sell_on": "YOU ARE USING IT RIGHT NOW.",
+		"sell_unique": "THERE IS NO OTHER LIKE IT.",
+		"sell_normal": "HE SELLS THEM FOR MUCH MORE.",
+		"sell_again": "PRESS AGAIN TO SELL IT FOR GOOD.",
+		"not_mine": "NOT HIS",
+		"ask": "{WHO} CAN LIFT IT.",
+		"no": "NO",
+		"yes": "YES",
+		"no_back": "BACK",
+		"yes_sell": "SELL",
+		"yes_many": "YES",
+		"hints": "SECRETS"
+	}
 }

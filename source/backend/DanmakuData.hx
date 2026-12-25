@@ -21,6 +21,7 @@ import haxe.Json;
  *   danmakuSeen     niveles a los que se ha entrado (salen en Extras; los demas, como "???").
  *   danmakuHiScore  record por nivel.
  *   danmakuPlayer   la ultima eleccion: {who: 'reimu', reimu: 'default', marisa: 'default'}.
+ *   danmakuUses     cuantas veces se ha jugado con cada una: {reimu: 3, marisa: 1}. Contra Raymond sale la que mas (24/12/2026).
  * Los trajes comprados a Gaster van con sus demas ventas (Cards.hasItem, `outfit_<jugable>_<traje>`).
  */
 class DanmakuData
@@ -125,7 +126,29 @@ class DanmakuData
 	public static function lastCharacter():String
 	{
 		var who:String = savedChoice('who');
-		return CHARACTERS.contains(who) ? who : CHARACTERS[0];
+		if (!CHARACTERS.contains(who)) who = CHARACTERS[0];
+		return unlocked(who) ? who : 'marisa';
+	}
+
+	/** Reimu no se puede elegir hasta vencer el primer castillo, tampoco en DANMAKUS ni en una partida empezada (decision del usuario, 24/12/2026). */
+	public static function unlocked(who:String):Bool
+		return who != 'reimu' || savedList('danmakuCleared').length > 0 || savedList('danmakuDone').length > 0;
+
+	public static function recordUse(who:String)
+	{
+		var uses:Dynamic = FlxG.save.data.danmakuUses;
+		if (uses == null) uses = {};
+		Reflect.setField(uses, who, num(uses, who, 0) + 1);
+		FlxG.save.data.danmakuUses = uses;
+	}
+
+	/** Con la que mas se ha jugado; si van iguales (o no hay cuentas, en una partida de antes), la ultima que eligio. */
+	public static function mostUsed():String
+	{
+		var uses:Dynamic = FlxG.save.data.danmakuUses;
+		var best:String = lastCharacter();
+		for (who in CHARACTERS) if (unlocked(who) && num(uses, who, 0) > num(uses, best, 0)) best = who;
+		return best;
 	}
 
 	public static function lastOutfit(who:String):String
@@ -461,7 +484,7 @@ class DanmakuData
 	/** Borra todo lo del minijuego de la partida (depuracion: Main -dm-forget). */
 	public static function resetSave()
 	{
-		for (field in ['danmakuDone', 'danmakuCleared', 'danmakuSeen', 'danmakuHiScore', 'danmakuPlayer', 'danmakuCards', 'danmakuStats', 'danmakuHelp'])
+		for (field in ['danmakuDone', 'danmakuCleared', 'danmakuSeen', 'danmakuHiScore', 'danmakuPlayer', 'danmakuUses', 'danmakuCards', 'danmakuStats', 'danmakuHelp'])
 			Reflect.deleteField(FlxG.save.data, field);
 		FlxG.save.flush();
 	}

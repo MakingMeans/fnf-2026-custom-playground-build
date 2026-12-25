@@ -1,0 +1,39 @@
+{
+	"title": "Swing's Hell Tequilla",
+	"color": "#FF437B",
+	"stageZoom": 0.4,
+	"lineZooms": {
+		"0": 0.25,
+		"1": 0.35,
+		"2": -1
+	},
+	"linePoints": {
+		"1": [
+			690,
+			106
+		]
+	},
+	"skins": {
+		"splash": "default"
+	},
+	"strumRatios": {
+		"0": 0.25,
+		"1": 0.75
+	},
+	"events": [
+		"Camera Bump Modulo",
+		"Camera Flash",
+		"Camera Modulo Change",
+		"Camera Movement",
+		"Change Stage Zoom",
+		"Cinematic Bars",
+		"Saturation Effect"
+	],
+	"textures": {
+		"goddess-femme/bottlerack": 0.58125,
+		"goddess-femme/light01": 0.581193,
+		"goddess-femme/light02": 0.581379,
+		"goddess-femme/shadow": 0.340104
+	},
+	"songLength": 151875
+}

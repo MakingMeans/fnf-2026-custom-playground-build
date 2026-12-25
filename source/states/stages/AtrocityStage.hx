@@ -19,7 +19,8 @@ import states.stages.objects.SpaceAttacks;
  * Los demas eventos (Play Animation, Change Character, Alt Idle Animation y Camera Follow Pos, de events.json, dentro de
  * nuestro chart) son los de Psych. Game over: el normal de Psych (el mod no trae scripts).
  * De la casa (W4, 23/12/2026): los esqueletos tiran huesos que se esquivan con ESPACIO (SpaceAttacks). Caen en los turnos del rival,
- * en los huecos en que el jugador no tiene notas.
+ * en los huecos en que el jugador no tiene notas. Desde el 24/12 (correcciones suyas): Jellybean no salta, se echa hacia atras; el hueso es
+ * uno de los de sus esqueletos y cambia con ellos, y vuela el doble de rapido (los avisos y el momento de pulsar, los mismos).
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 class AtrocityStage extends BaseStage
@@ -50,10 +51,14 @@ class AtrocityStage extends BaseStage
 
 	override function createPost()
 	{
-		bones = new SpaceAttacks(PlayState.instance, 'atrocity/bone', [for (beat in BONES) beat * BEAT], BEAT * 2);
-		bones.spin = 900;
-		bones.arc = 170;
-		bones.jumpHeight = 210;
+		bones = new SpaceAttacks(PlayState.instance, 'atrocity/bone', [for (beat in BONES) beat * BEAT], BEAT * 2, 2, 'TO DODGE!', 'atrocity');
+		bones.flight = BEAT;
+		bones.picture = function() return curStep < 1529 ? 'atrocity/bone' : 'atrocity/bone-e';
+		bones.spin = 1300;
+		bones.arc = 110;
+		bones.lean = 0.3;
+		bones.leanX = -40; // hacia el fondo, no hacia la derecha: con la camara en el rival se salia de la pantalla
+		bones.leanY = 55;
 		bones.from = function() return [dad.getMidpoint().x + 60, dad.getMidpoint().y - 60];
 		bones.to = function() return [boyfriend.getMidpoint().x, boyfriend.getMidpoint().y + 40];
 	}

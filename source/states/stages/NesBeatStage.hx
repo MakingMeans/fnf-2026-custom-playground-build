@@ -34,7 +34,7 @@ class NesBeatStage extends NesBeatBase
 		if (target == 1)
 		{
 			dad.alpha = 1;
-			dad.visible = true;
+			for (other in dadGroup.members) other.visible = other == dad; // un fundido a medias no puede encender al que ya no canta
 		}
 	}
 
@@ -145,7 +145,7 @@ class NesBeatStage extends NesBeatBase
 				fireBar.y = ClientPrefs.data.downScroll ? -400 : 750;
 				tw(fireBar, {y: ClientPrefs.data.downScroll ? -100 : 450}, 2 / (Conductor.bpm / 60), {ease: FlxEase.expoOut});
 			case 22:
-				tw(fireBar, {y: 750}, 2 / (Conductor.bpm / 60), {ease: FlxEase.backIn});
+				tw(fireBar, {y: ClientPrefs.data.downScroll ? -400 : 750}, 2 / (Conductor.bpm / 60), {ease: FlxEase.backIn});
 				eventTimers.push(new FlxTimer().start(2 / (Conductor.bpm / 60), function(_) fireBar.visible = false));
 			case 23:
 				level23(sub, time);
@@ -167,9 +167,8 @@ class NesBeatStage extends NesBeatBase
 				if (ClientPrefs.data.flashing) FlxG.camera.flash(FlxColor.WHITE, 2);
 				play.triggerEvent('Screen Shake', '2, 0.003', '2, 0.003', time);
 				cutbg.visible = cutskyline.visible = cutstatic.visible = funnylayer0.visible = gf.visible = false;
-				dadGroup.alpha = 0;
-				remove(boyfriendGroup);
-				remove(starmanGF);
+				dad.alpha = 0;
+				// el codigo publico quita aqui a BF y a su GF; en la version publicada (video) siguen cantando sobre negro hasta el final
 			case 26:
 				eventTweens.push(FlxTween.num(0, 1000000, 0.75, {ease: FlxEase.cubeOut}, function(v:Float) ycbuText('score;' + Math.floor(v), '1')));
 			case 27:
@@ -214,8 +213,20 @@ class NesBeatStage extends NesBeatBase
 	function blinkIcon()
 	{
 		var icon = play.iconP1;
+		var square:FlxSprite = null;
+		if (ClientPrefs.data.flashing)
+		{
+			square = new FlxSprite(icon.x, icon.y).makeGraphic(Std.int(icon.width), Std.int(icon.height), FlxColor.WHITE);
+			square.cameras = [camHUD];
+			add(square);
+		}
 		eventTimers.push(new FlxTimer().start(0.05, function(_)
 		{
+			if (square != null)
+			{
+				remove(square);
+				square.destroy();
+			}
 			icon.color = 0x000000;
 			eventTimers.push(new FlxTimer().start(0.05, function(_) icon.color = 0xFFFFFF));
 		}));
@@ -419,8 +430,9 @@ class NesBeatStage extends NesBeatBase
 			case 1:
 				changeChar(1, NesBeatBase.SYS_WB);
 				reinsert(dadGroup, otherBeatText, 1);
-				dadGroup.alpha = 0;
-				FlxTween.tween(dadGroup, {alpha: 1}, 0.75, {ease: FlxEase.cubeOut});
+				// solo el que canta: subir la opacidad del grupo encendia tambien a los otros rivales, que Psych guarda casi transparentes
+				dad.alpha = 0;
+				tw(dad, {alpha: 1}, 0.75, {ease: FlxEase.cubeOut});
 			case 2:
 				changeChar(1, NesBeatBase.SYS);
 				unbeatable(15, '', time);
@@ -465,8 +477,7 @@ class NesBeatStage extends NesBeatBase
 			ycbuLakitu.y -= 350;
 			ycbuGyromite.y = ycbuLakitu.y;
 			gf.visible = funnylayer0.visible = true;
-			var fading:Array<Dynamic> = [icons.sys, icons.hunter, icons.bowser, play.iconP1, play.iconP2, healthFrame];
-			for (obj in fading) tw(obj, {alpha: 0}, 0.5, {ease: FlxEase.quadInOut});
+			// el codigo publico apaga aqui la barra de vida y los iconos; en la version publicada (video) se quedan hasta el final
 		}
 		else
 			FlxTween.tween(ycbuWhite, {alpha: 0}, 0.25, {ease: FlxEase.quadOut});

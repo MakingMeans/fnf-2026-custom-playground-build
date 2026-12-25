@@ -59,7 +59,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "with",
+					"key": "blue"
+				}
+			]
 		},
 		{
 			"id": "w2-2",
@@ -118,7 +124,13 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"missions": [
+				{
+					"type": "with",
+					"key": "green"
+				}
+			]
 		},
 		{
 			"id": "castillo",
@@ -277,7 +289,7 @@
 			"y": 88,
 			"type": "level",
 			"image": "overworld/level_dot",
-			"anim": "mid_yellow",
+			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
 			"name": "Godrays",

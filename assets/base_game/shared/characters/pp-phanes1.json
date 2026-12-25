@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-201.07,
+				-352.55
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-201.07,
+				-352.55
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-201.07,
+				-352.55
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-201.07,
+				-352.55
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-201.07,
+				-352.55
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/pp_phase1_spongephanes",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-pp-sp",
+	"flip_x": false,
+	"healthbar_colors": [
+		181,
+		40,
+		24
+	],
+	"camera_position": [
+		634.5,
+		749.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.111111,
+	"vocals_file": ""
+}

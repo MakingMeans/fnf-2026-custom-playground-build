@@ -561,11 +561,11 @@ que apunte al mapa de fuera te lleva de vuelta a él (no te mete "otra vez dentr
   (si la imagen la tiene) justo cuando el camino que se revela llega al nodo. La simulación y los avisos
   dan por hecho que la llave se consigue.
 - **`shop`**: una tienda, con ENTER. Se le pone en **Tienda** cuál abre: lo que dice Gaster está
-  en `data/gaster_shop/<tienda>.json` (`first` la primera vez, `return` las siguientes). La tienda es
-  la de Gaster de Friday Night Dustin' (`states/GasterShopState.hx`); al salir se vuelve al mismo
+  en `data/gaster_shop/<tienda>.json` (`first` la primera vez, `return` las siguientes). La lleva quien diga su
+  `owner` (`states/ShopState.hx`; `specs/shops.md`); al salir se vuelve al mismo
   nodo. Aspecto por defecto: `overworld/gb_void` (abajo).
 
-**Las tiendas de Gaster del mapa** están en W3, W5, W6 y W8. No llevan llave:
+**Las tiendas del mapa** (Gaster, Femme, Tetoling y Spongephanes) están en W3, W5, W6 y W8. No llevan llave:
 las abre superar un nivel. Se ven como un nodo blanco hasta que se abre su camino y entonces aparece el vacío del nivel
 corrupto de Game Boy de Mario's Madness (`overworld/gb_void`: `warpzone/4/gbaura` + `gb_level`): `closed` = el nodo
 blanco; `unlock` = el vacío parpadea 1 s detrás del nodo y luego la estática se junta en un punto; `open` = el vacío con
@@ -581,7 +581,7 @@ Superar una canción **por primera vez** desde el mapa da su EXP: sus segundos p
 la pantalla de EXP ganada de Friday Night Dustin' (`PlayState.showExpGain`: todo a negro, "+ N EXP" contando con su sonido `levelup`, 2,6 s) y luego se vuelve al
 mapa. La EXP se guarda al momento en la partida (`FlxG.save.data.overworldXP`, `getXP`/`addXP`) y las canciones que ya la dieron, en
 `FlxG.save.data.overworldXPGiven` (`"song::<canción>"`): reiniciar un mundo con R no la vuelve a dar entera. La
-tienda de Gaster enseña la que se tiene (cuadro "EXP:" encima del de diálogo); qué vende y qué compra, en `docs/specs/gaster-shop.md`. Prueba de la pantalla sin sumar EXP:
+tienda de Gaster enseña la que se tiene (cuadro "EXP:" encima del de diálogo); qué vende y qué compra, en `docs/specs/shops.md`. Prueba de la pantalla sin sumar EXP:
 `run_songtest.ps1 -Song <canción> -Exp 20`.
 
 ### Regla: tuberías grises

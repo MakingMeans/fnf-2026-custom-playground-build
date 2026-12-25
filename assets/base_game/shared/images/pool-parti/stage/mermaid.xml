@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="mermaid.png">
+	<SubTexture name="mermaid instancia 10000" x="4" y="4" width="241" height="267"/>
+	<SubTexture name="mermaid instancia 10001" x="4" y="4" width="241" height="267"/>
+	<SubTexture name="mermaid instancia 10002" x="249" y="4" width="241" height="267"/>
+	<SubTexture name="mermaid instancia 10003" x="249" y="4" width="241" height="267"/>
+	<SubTexture name="mermaid instancia 10004" x="494" y="4" width="241" height="267"/>
+	<SubTexture name="mermaid instancia 10005" x="494" y="4" width="241" height="267"/>
+	<SubTexture name="mermaid instancia 10006" x="739" y="4" width="241" height="267"/>
+	<SubTexture name="mermaid instancia 10007" x="739" y="4" width="241" height="267"/>
+</TextureAtlas>

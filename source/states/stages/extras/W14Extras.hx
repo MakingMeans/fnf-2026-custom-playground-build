@@ -26,7 +26,7 @@ class GossipExtra extends SongExtra
 		for (i in 0...6) Paths.image('w14/chat$i');
 		Paths.sound('w14/message');
 		covers = new Covers(play);
-		meter = new SongMeter(play, 'w14/rumors', true, true, 0xFF4FB0FF, 0xFFFF2D46);
+		meter = new SongMeter(play, 'blue', 'train', true, true);
 		meter.label = function() return Math.round(meter.level * MAX / 100) + '/$MAX';
 		meter.onFull = function() FlxG.sound.play(Paths.sound('w14/derail'), 0.9);
 	}
@@ -101,7 +101,7 @@ class MarkovExtra extends SongExtra
 				{
 					var x:Float = covers.laneX() + [-150, 20, 160][i] + FlxG.random.float(-24, 24);
 					var y:Float = covers.laneY([230, 340, 450][(i + next) % 3]);
-					covers.spawn('w14/eye', x, y, x, y, 3.2 + i * 0.3, {pop: true, fade: 0.3, scale: 0.8, angle: FlxG.random.float(-14, 14)});
+					covers.spawn('w14/eye', x, y, x, y, 3.2 + i * 0.3, {pop: true, fade: 0.3, scale: 2.5, angle: FlxG.random.float(-8, 8), frames: 40, fps: 14});
 				}
 			next++;
 		}
@@ -166,8 +166,7 @@ class WhittyBombsExtra extends SongExtra
 			if (fuse != null) fuse.worsen(BOMB);
 		};
 		if (!ballistic) return;
-		fuse = new SongMeter(play, 'w14/fuse', false, false, 0xFFFFC23A, 0xFFFF3A1A);
-		fuse.label = function() return Math.round(100 - fuse.level) + '%';
+		fuse = new SongMeter(play, 'red', 'heart', true, true); // la rabia de Whitty, como en su mod; a la izquierda, que a la derecha va la mecha del mod
 		fuse.onFull = function() FlxG.sound.play(Paths.sound('w1x/boom'), 1);
 	}
 
@@ -335,7 +334,7 @@ class MesmerizerExtra extends SongExtra
 		for (i => round in asked)
 		{
 			if (current < i && pos >= round.time - AHEAD && pos < round.time) ask(i);
-			if (!round.answered && current == i && pos > round.time + 190 && playing()) answer(i, play.cpuControlled ? round.right : -1);
+			if (!round.answered && current == i && pos > round.time + 190 && playing()) answer(i, play.autoMechanics ? round.right : -1);
 		}
 		verdictTime = Math.max(0, verdictTime - elapsed);
 		verdict.visible = verdictTime > 0;
@@ -409,7 +408,7 @@ private typedef QuizRound =
 	var cut:Int;
 }
 
-/** Demise (W14): los pisotones de MX: avisan y se esquivan con ESPACIO; si no, quitan vida. */
+/** Demise (W14): el monstruo de Rumbeling (Bikini Horrors), que se le echa encima a BF: avisa y se esquiva con ESPACIO; si no, quita vida. */
 class DemiseExtra extends SongExtra
 {
 	var stomps:SpaceAttacks;
@@ -418,10 +417,12 @@ class DemiseExtra extends SongExtra
 	{
 		stomps = new SpaceAttacks(play, 'w14/stomp', SongExtras.times('demise', 'stomps'), 480);
 		stomps.damage = 0.5;
-		stomps.arc = 0;
-		// cae del cielo, recto encima de BF
-		stomps.from = function() return [boyfriend.x + boyfriend.width / 2, boyfriend.y - 900];
-		stomps.to = function() return [boyfriend.x + boyfriend.width / 2, boyfriend.y + boyfriend.height - 60];
+		stomps.size = 1.35;
+		stomps.frames = 2;
+		// viene corriendo desde la izquierda y salta sobre BF
+		stomps.arc = 240;
+		stomps.from = function() return [boyfriend.x - 1300, boyfriend.y + boyfriend.height - 90];
+		stomps.to = function() return [boyfriend.x + boyfriend.width / 2, boyfriend.y + boyfriend.height / 2];
 		stomps.onHit = function() ground(0.02);
 		stomps.onSave = function() ground(0.012);
 		Paths.sound('w14/stomp');
@@ -449,8 +450,6 @@ class UnbeatableExtra extends SongExtra
 	static inline final FLOOR:Float = 0.3;
 
 	var covers:Covers;
-	var mods:ArrowMods;
-	var modsOn:Bool = false;
 	var wait:Float = 0;
 
 	override function createPost()
@@ -459,7 +458,6 @@ class UnbeatableExtra extends SongExtra
 		covers = new Covers(play);
 		for (i in 0...3) Paths.image('w14/glitch$i');
 		Paths.sound('w12/error');
-		mods = new ArrowMods(play);
 	}
 
 	override function opponentNoteHit(note:Note)
@@ -475,19 +473,6 @@ class UnbeatableExtra extends SongExtra
 	{
 		if (covers == null || paused) return;
 		covers.update(elapsed);
-		if (inFinal() && !modsOn && playing())
-		{
-			modsOn = true;
-			mods.start(false);
-			mods.stepMs = Conductor.stepCrochet; // cambia de BPM por el camino
-			var now:Float = Conductor.songPosition / mods.stepMs;
-			var end:Float = FINAL[1] / mods.stepMs;
-			mods.ease(now, now + 32, 'drunk', 0.35, 'sineInOut');
-			mods.ease(now, now + 32, 'tipsy', 0.4, 'sineInOut');
-			mods.ease(end - 16, end, 'drunk', 0, 'sineInOut');
-			mods.ease(end - 16, end, 'tipsy', 0, 'sineInOut');
-		}
-		if (modsOn) mods.update(elapsed);
 		if (!inFinal() || !playing()) return;
 		wait -= elapsed;
 		if (wait > 0) return;
@@ -496,9 +481,4 @@ class UnbeatableExtra extends SongExtra
 		covers.spawn('w14/glitch' + FlxG.random.int(0, 2), covers.laneX() + FlxG.random.float(-40, 40), y, covers.laneX(), y + 20, 1.3, {fade: 0.06, scale: 1.05});
 	}
 
-	override function destroy()
-	{
-		if (modsOn) mods.stop();
-		super.destroy();
-	}
 }

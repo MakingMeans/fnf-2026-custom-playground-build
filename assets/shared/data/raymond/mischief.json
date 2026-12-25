@@ -1,0 +1,161 @@
+{
+	"mark": "-- R.   (part of FNF 2026 Playground. UNDO_EVERYTHING.bat takes this away.)",
+	"desktop": [
+		[
+			"hello_from_out_here.txt",
+			"It is bright out here.",
+			"Is this where you keep everything? In little squares?"
+		],
+		[
+			"i_can_reach_this.txt",
+			"See? I can reach this too.",
+			"I only wanted to see if I could."
+		],
+		[
+			"do_not_open_this_one.txt",
+			"You opened it.",
+			"You always open it."
+		],
+		[
+			"nice_wallpaper.txt",
+			"I like your wallpaper.",
+			"Do not get attached to it."
+		],
+		[
+			"counting.txt",
+			"One. Two. Three. Four.",
+			"I lost count of your icons. I am going to blame you."
+		],
+		[
+			"ribbon.txt",
+			"I left a ribbon behind your screen.",
+			"You will not find it. It is a very good ribbon."
+		],
+		[
+			"shopping_list.txt",
+			"- incense",
+			"- a bigger computer",
+			"- {PLAYER}"
+		],
+		[
+			"this_one_is_empty.txt",
+			"I lied."
+		],
+		[
+			"you_can_delete_these.txt",
+			"Go on. Delete them.",
+			"I have all afternoon and you only have ten fingers."
+		],
+		[
+			"turn_around.txt",
+			"Not you. The page.",
+			"There is nothing on the other side. I checked."
+		]
+	],
+	"desktop_lines": [
+		[
+			"smug",
+			"Oh, and I decorated your desktop. Go on. Look behind me.",
+			"",
+			"desktop"
+		],
+		[
+			"happy",
+			"Ten little letters. All from me. You can thank me later."
+		]
+	],
+	"desktop_done": [
+		[
+			"confident",
+			"I decorated your desktop while we were talking. Look at it later.",
+			"",
+			"desktop"
+		]
+	],
+	"wallpaper_lines": [
+		[
+			"smug",
+			"And I hung a picture of myself back there. Where your wallpaper was."
+		],
+		[
+			"happy",
+			"You'll see it when you stop looking at me. No rush."
+		]
+	],
+	"steam_closed": [
+		[
+			"neutral",
+			"One moment.",
+			"",
+			"steam"
+		],
+		[
+			"confident",
+			"There. I closed your Steam."
+		],
+		[
+			"fedup",
+			"All those games. All those little covers, staring at you."
+		],
+		[
+			"smug",
+			"You only need this one."
+		]
+	],
+	"steam_off": [
+		[
+			"confused",
+			"I came all the way out here to close your Steam."
+		],
+		[
+			"fedup",
+			"And it isn't even open. You ruined it."
+		],
+		[
+			"smug",
+			"Good. Keep it that way."
+		]
+	],
+	"steam_game": [
+		[
+			"confused",
+			"...What is THAT?"
+		],
+		[
+			"furious",
+			"{GAME}. You have {GAME} open. While you're with ME."
+		],
+		[
+			"mocking",
+			"{GAME}! Was the bargain bin empty? Did you lose a bet?"
+		],
+		[
+			"fedup",
+			"I was going to close your Steam. But I don't touch other people's garbage."
+		],
+		[
+			"sinister",
+			"Close it yourself. I'll know.",
+			"creepy"
+		]
+	],
+	"steam_game_unknown": [
+		[
+			"confused",
+			"...What is THAT?"
+		],
+		[
+			"furious",
+			"You have ANOTHER game open. While you're with ME."
+		],
+		[
+			"mocking",
+			"I can't even read its name. That's how little it matters."
+		],
+		[
+			"sinister",
+			"Close it yourself. I'll know.",
+			"creepy"
+		]
+	]
+}

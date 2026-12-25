@@ -23,6 +23,8 @@ python tools/ports/prey.py [carpeta sanic] [--debug-floors=<carpeta>]   (Prey; u
            tools/ports/texture_fit.py (reduce atlas solo hasta la resolución a la que se ven)
 ```
 
+Después, `python tools/check_sounds.py`: un .ogg mal cortado del mod cierra el juego al cargarlo (`docs/specs/engine-changes.md`, «Trampas conocidas»).
+
 Si el mod tenía la lógica de la canción en su código (no en scripts), se reescribe en Haxe como una
 clase de escenario en `source/states/stages/` registrada en el `switch (curStage)` de `PlayState`.
 
@@ -145,7 +147,7 @@ https://github.com/Dewott2501/Mario-Madness), así que aquí está reescrita en 
 | Archivo | Qué hace |
 |---|---|
 | `source/states/stages/MarioStage.hx` | Lo común del mod: cámara con puntos fijos por lado y su zoom (más un empujón hacia cada flecha), la cámara `camEst` entre el juego y el HUD, el HUD (fuente `mario2`, tiempo en rojo o verde con botplay, marco `healthBarNEW`, bote de iconos), el rótulo con título y autor, y los eventos `Triggers Universal`, `Show Song`, `Set Cam Zoom`, `Set Cam Pos`, `Camera Zoom Chain` y `Ocultar HUD`. |
-| `source/states/stages/TurmoilSweep.hx` | Last Course (escenario `turmoilsweep`). |
+| `source/states/stages/TurmoilSweep.hx` | Last Course (escenario `turmoilsweep`). Las notas largas curan por trozos (`sustainsHeal`, 25/12/2026), como las del rival quitan. |
 | `source/states/stages/SuperBad.hx` | Bad Day (escenario `superbad`). |
 | `source/shaders/RippleShader.hx` | La distorsión del veneno de Bad Day (copia del mod). |
 | `source/substates/GameOverCustom.hx` | Base para game over propios de un escenario (`GameOverSubstate.custom`). |
@@ -1909,6 +1911,7 @@ Nightmare Vision (en el exe, el paquete `modchart.modifiers`); la referencia par
   (Times New Roman); "break mirror" rompe el espejo con destello, temblor y sonido; "black" funde a negro.
 - **Barra de vida** (su `healthbar.hxs`): marco, la barra de BF (azul a blanco) y la de Billy (rojo oscuro), el icono de BF
   (otra cara con menos del 20 %) y el de Billy con 5 caras ("icon switch"); la puntuación debajo, a la izquierda.
+- **Las notas largas curan por trozos** (`PlayState.sustainsHeal`, 25/12/2026), como en su motor: el rival también quita por cada trozo.
 - **Vida**: el rival quita la mitad de la vida de la nota al cantar (con 0,1 o más: no mata) y "hurt" quita 0,05 con más
   de 0,5; los dos con `drainHealth` (la carta azul los quita).
 - Diferencias a propósito y supuestos:
@@ -2114,6 +2117,7 @@ seguimiento de cámara de `camMovement` pisa los "Camera Follow Pos" en cuanto e
 - **HUD**: su barra de iconos (tres caras según quién va ganando) con cuatro iconos (Finn, Jake, BF y Pibby, estos
   con su glitch al ir perdiendo), fuente Thunderman, puntuación que se ladea y cambia de color, su cuenta atrás con
   sonidos propios (este juego no tiene la de Psych; se hace en `countdownTick`).
+- **Las notas largas curan por trozos** (`PlayState.sustainsHeal`, 25/12/2026, en las tres canciones), como en el motor del mod: el rival también quita por cada trozo.
 - **Mecánicas**: el rival quita vida al cantar (0,015 por nota mientras quede más de 0,2; más en las de dúo),
   **espadas** ("Dodge Note": fallar una quita 0,25 y a la tercera mata; cada cinco balas "Attack Note" acertadas se
   perdona una), "Glitch Note" que mueve las flechas del rival y sacude las cámaras, flechas del rival que tiemblan con
@@ -2337,6 +2341,9 @@ código de todos los programadores del mod. Se usa `unbeatable.json` (el `-oldch
 - **Diferencias a propósito**: el evento 8 (el final falso con `YCBUEndingShader`) no está en el chart y no se porta;
   personajes precargados (sin carga durante la canción); sin cuenta atrás; la ventana no cambia de título; los
   fogonazos blancos solo con "Flashing lights" activado.
+- **24/12/2026, comparada con un vídeo de la original**: faltaba **todo el movimiento de flechas** del mod (`modchart/Modcharts.hx`), que ya está (`ArrowMods` por fila, `#0`/`#1`): las del rival se apagan y las tuyas van al
+  centro en los tramos sin fallos, ondulan, se cambian los papeles y al final quedan solo izquierda y arriba. Además: en el nivel 4 ya no salen los tres rivales a la vez, el final sigue cantando sobre negro, las cabezas de los lados van
+  separadas media pantalla y los letreros son los de píxel del mod (también en Abandoned). Se quitó el movimiento que le había puesto yo. Comprobada en scroll normal, abajo, al centro y con la carta morada.
 - **A mano**: el tramo de no fallar (142,7-173,6 s) y que las notas de BF y la GF y las de Bowser coincidan en el
   nivel 3; el sonido de los glitches; el game over con música (el bot siempre va en silencio).
 
@@ -2759,3 +2766,29 @@ de Raymond y **se puede ganar**. Se juega en la historia y, después de ganarla,
   la primera vez (ni en reintentos ni con `-start`); se salta manteniendo Esquivar (`HoldToSkip`).
 - Muerte y final, los normales (`bf-bk-dead` y el `endSong` de siempre). Sin el final obligado ni el apagado de Killbind.
 
+### Swing's Hell Tequilla (Goddess Reflux Funkin, Codename Engine, 24/12/2026)
+
+Las notas largas curan por trozos (`sustainsHeal`, 25/12/2026), como en Codename: el rival quita 0,015 por cada trozo de las suyas.
+
+`tools/ports/goddess_femme.py`; escenario `pandemonium`, **`TequillaStage`** sobre `DustinStage` (sus guiones de cámara, zoom y barras son los de Friday Night Dustin'). Es el duelo de Femme
+(`docs/specs/shops.md`); en Freeplay, grupo propio (`goddess_femme`), al ganarla. Pruebas: `-song swings-hell-tequilla`.
+- 2:32, 128 BPM, velocidad 2,8; 488 notas tuyas.
+- **Tres cámaras**: el bar, las flechas de ella (enormes, detrás de la barra) y el juego. La mesa se inclina y se estira con la cámara (`DustinZoomSprite.skewX`, nuevo).
+- **Flechas**: las de los dos se mecen y frenan al llegar; desde el paso 832 las de ella vuelan por el bar (`ArrowMods` con `sway`, `brake`, `boost`, `ripple`, `pull()` y `stretch()`, nuevos).
+- Luces que laten, fogonazo del ventanal cada 16, 8 o 4 pasos, pantalla de borracho y más distorsión en el final (paso 1104), polvo en el aire. Todo eso, solo con shaders.
+- **Vida**: cada nota de ella quita un 0,75 % sin bajar del 10 %; tus fallos quitan el doble. Barra y marcador, los del mod. BF no sale: la cámara mira a un punto.
+
+Diferencias a propósito: sin su cuenta atrás (ninguna canción la lleva); sin los rótulos de SICK, como el mod. **No hay vídeo público de la canción** con el que compararla: se ha comparado con su código, guion a guion.
+
+### Pool-Parti (Bikini Horrors, 24/12/2026)
+
+`python tools/ports/bikini_horrors.py <carpeta del mod> --only=pool-parti --no-common` (y lo mismo con `--register`); escenario `bikini-pool-parti`, **`PoolPartiStage`** sobre `BikiniStage`. Es el duelo de
+Spongephanes; en Freeplay, con los demás de Bikini Horrors, al ganarla. Pruebas: `-song pool-parti` y, con los puntos de control, `-checkpoints`.
+- 8:49, de 108 a 210 BPM, velocidad 3; 2.499 notas (1.435 tuyas), 422 eventos, 19 personajes (`pp-*`) y ocho vídeos, además del de entrada.
+- **Vídeo de entrada** (`videos/pool-parti/intro.mp4`, 32 s): el `pizza_tower.mp4` que el mod pone antes de la canción desde su Freeplay (`songCutscenes`). Sale la primera vez, en el
+  duelo y en Freeplay, y se salta manteniendo ESPACIO; no se repite al reintentar.
+- **Cuatro fases** (`PoolPartiStage.PHASES` y `STARTS`): la piscina; Jellyfield, con Satanpants, Barnacles y la isla flotante; la persecución en moto de José Juan; y las cadenas, Plankton y el final
+  con Spongephanes volando sobre un agua hecha con un shader, donde tus tres amigos cantan contigo (tipos de nota `Pool ...`).
+- **Memoria**: el mod abre 1,9 GB de fondos de golpe. Aquí se han reducido a lo que se ve (unos 370 MB entre todos), cada tramo se carga antes en otro hilo (`BackgroundImageLoader`) y se suelta al
+  pasar, y los personajes van por `LazyCharacters`. Se queda entre 300 y 400 MB en el contador del juego (1,15 GB el proceso).
+- **Puntos de control** (`backend/Checkpoints`): solo en el duelo. En Freeplay, la canción entera de una vez (decisión del usuario: con el vídeo de entrada y sin puntos).

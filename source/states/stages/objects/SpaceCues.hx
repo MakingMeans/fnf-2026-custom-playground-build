@@ -77,7 +77,7 @@ class SpaceCues
 		var all:Float = window + play.warnAhead();
 		left = Math.max(0, 1 - time / all);
 		if (help.visible) help.alpha = 0.7 + 0.3 * Math.sin(time * 14);
-		var pressed:Bool = play.cpuControlled ? (!noDodge && time > 0.35) : (Controls.instance.justPressed('dodge') && !play.lockAte);
+		var pressed:Bool = play.autoMechanics ? (!noDodge && time > 0.35) : (Controls.instance.justPressed('dodge') && !play.lockAte);
 		if (pressed) finish(true);
 		else if (time > 0.25 && play.autoDodge())
 		{

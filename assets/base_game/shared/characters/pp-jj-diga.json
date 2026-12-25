@@ -1,0 +1,46 @@
+{
+	"animations": [
+		{
+			"anim": "diga",
+			"name": "diga1",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-49.5,
+				-53.75
+			]
+		},
+		{
+			"anim": "diga2",
+			"name": "diga2",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-49.5,
+				-65.75
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/ehm_diga",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-pp-jj",
+	"flip_x": false,
+	"healthbar_colors": [
+		251,
+		67,
+		170
+	],
+	"camera_position": [
+		502.5,
+		268.5
+	],
+	"sing_duration": 5.545,
+	"scale": 1.25,
+	"vocals_file": ""
+}

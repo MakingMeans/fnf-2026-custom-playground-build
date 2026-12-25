@@ -82,6 +82,11 @@ y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. Con `-check-worlds` se a
 
 | Fecha | Cambio |
 |---|---|
+| 25/12/2026 | `SOUL`, detrás de NORMAL, en los seis nodos de las almas (`souls.md`) |
+| 25/12/2026 | Doce misiones `with` de carta: 420 estrellas en total (`worlds.md`) |
+| 25/12/2026 | Gospel: bajo «Never drop below 30% health», mientras falte, «Needs the Blue Card or the Rosary» (`note(star)`). Tocando perfecto, Sarvente la baja al 20 % |
+| 25/12/2026 | Las maldiciones, en su propia fila «Curses», debajo de Mechanics; bajo una misión de «no bajar de X %», un aviso si llevas Curse of the Injured; las misiones y mecánicas de ESPACIO dicen la tecla que se tenga puesta (`InputFormatter.withDodge`) |
+| 24/12/2026 | Abajo, las maldiciones de Raymond que van a la canción (hasta tres dibujos y cuántas más); con «Beggar», los objetos salen apagados |
 | 24/12/2026 | Misión `raymond` y la opción RAYMOND; misiones de W1X y W10 a W3X (408 estrellas en total) |
 | 23/12/2026 | Misión `revive` (Zavodila), y la llave escondida de Sorry Missclick (`world9_key`) |
 | 23/12/2026 | Nueve misiones nuevas (`combo`, `bad`, `steady`, `gauge`, `own`, `secret`, `with`, `holds`, `ghost`) y el texto propio de cada misión |

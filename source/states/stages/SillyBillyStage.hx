@@ -142,6 +142,8 @@ class SillyBillyStage extends BaseStage
 
 	override function createPost()
 	{
+		// el rival quita vida por cada trozo de sus notas largas: las tuyas curan igual, como en el motor del mod
+		play.sustainsHeal = true;
 		play.camZooming = true;
 		play.camZoomingMult = 0; // los botes van en beatHit, cada bopEvery pulsos
 		play.showRating = play.showCombo = false;

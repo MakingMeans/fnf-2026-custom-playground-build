@@ -234,6 +234,7 @@ class VampStage extends VSliceStage
 		spaceStrum.alpha = 0;
 		FlxTween.tween(spaceStrum, {y: spaceStrum.y + 10, alpha: 1}, 1, {ease: FlxEase.circOut, startDelay: 0.9});
 		add(spaceStrum);
+		game.mirrored.push(spaceStrum); // con Curse of the Wicked, en espejo con las flechas
 
 		var graphic = Paths.image('vamp/game/space-note/note');
 		for (t in spaceTimes)
@@ -248,6 +249,7 @@ class VampStage extends VSliceStage
 			spaceSprites.push(note);
 			spaceDone.push(false);
 			add(note);
+			game.mirrored.push(note);
 		}
 		for (i in 0...5)
 		{
@@ -262,6 +264,7 @@ class VampStage extends VSliceStage
 			splash.animation.finishCallback = function(_) splash.visible = false;
 			splashes.push(splash);
 			add(splash);
+			game.mirrored.push(splash);
 		}
 
 		// sangre en una camara propia encima del HUD (las salpicaduras en modo SCREEN)
@@ -332,7 +335,7 @@ class VampStage extends VSliceStage
 		var pos:Float = Conductor.songPosition;
 		var speed:Float = 0.45 * play.songSpeed * (ClientPrefs.data.downScroll ? -1 : 1);
 		// -spacemiss (pruebas): el bot no toca las notas de espacio y cuenta lo pulsado con -press
-		var bot:Bool = play.cpuControlled && !spaceMissTest;
+		var bot:Bool = play.autoMechanics && !spaceMissTest;
 		var pressed:Bool = !bot && play.startedCountdown && Controls.instance.justPressed('dodge') && !play.lockAte; // el bloqueo de la cafe se lo come
 		var released:Bool = !bot && Controls.instance.justReleased('dodge');
 		var hit:Int = -1;

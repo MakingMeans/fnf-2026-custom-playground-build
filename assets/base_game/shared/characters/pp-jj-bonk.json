@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "darnellidle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [
+				-82.14,
+				-102.0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "downbonk",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-131.14,
+				-171.0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "leftbonk",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				146.86,
+				-125.0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "rightbonk",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-282.14,
+				-161.0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "upbonk",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				-82.14,
+				16.0
+			]
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pool-parti/josejuanbonk",
+	"position": [
+		0.0,
+		0.0
+	],
+	"healthicon": "bikini-pp-jj",
+	"flip_x": false,
+	"healthbar_colors": [
+		250,
+		30,
+		77
+	],
+	"camera_position": [
+		527.5,
+		340.0
+	],
+	"sing_duration": 5.545,
+	"scale": 1.428571,
+	"vocals_file": ""
+}

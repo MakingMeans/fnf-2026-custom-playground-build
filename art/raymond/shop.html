@@ -115,6 +115,18 @@ footer{margin-top:12px;font-size:12px;text-align:center}
 .dialog.pic{width:560px}
 .dialog.pic img{max-height:62vh;object-fit:contain}
 @media (max-width:820px){.cols,.half{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.badge{display:none}h1{font-size:26px}.keycode{font-size:20px}nav .danger{margin-left:0}}
+/* en su programa (OfferingBox.exe): lo que va diciendo, y la lista de tareas */
+#her{display:none;position:fixed;right:14px;bottom:14px;z-index:40;width:330px;background:#ffffe1;border:2px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.35);padding:9px 12px;font-size:14px}
+#her.on{display:block}
+#her b{display:block;font-size:12px;color:#800000;margin-bottom:3px}
+.boxed .window>.title{display:none}
+#odd{display:none;background:none;border:0;color:#9a9a9a;font:12px Consolas,monospace;letter-spacing:.2em}
+.boxed #odd.on{display:inline}
+.tasks{width:100%;border-collapse:collapse;background:#fff;font:15px Consolas,"Courier New",monospace}
+.tasks td{border:1px solid #808080;padding:7px 10px}
+.tasks td+td{text-align:right;color:#606060}
+.tasks tr.gone td{color:#c0c0c0;text-decoration:line-through}
+.tasks tr.last td{background:#ffffcc;color:#800000;font-weight:bold}
 </style>
 </head>
 <body class="phase-{{PHASE}}">
@@ -247,7 +259,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
           </div>
           <div class="card stack">
             <h2>Help</h2>
-            <div><h3>Where is my card?</h3><p>Open your <b>Documents</b> folder, then <b>VERY_IMPORTANT_STUFF</b>, then <b>your_card_info.txt</b>. If there is no such folder there, look right next to the game. Pressing OPEN THE SHOP in the game brings it back if you deleted it.</p></div>
+            <div><h3>Where is my card?</h3><p>Open your <b>Documents</b> folder, then <b>VERY_IMPORTANT_STUFF</b>, then open <b>your_card_info.alb</b> with <b>Notepad</b>. If there is no such folder there, look right next to the game. Pressing OPEN THE SHOP in the game brings it back if you deleted it.</p></div>
             <div><h3>It says it's a PROTECTED FILE.</h3><p>Only for some of us. YOU can read it just fine. Now type it here. Out loud, if possible.</p></div>
             <div><h3>I typed it and it was rejected.</h3><p>Copy the three lines exactly: the number, the date and the CVV. The box won't take any other card, and it forgets whatever you typed.</p></div>
             <div><h3>I have my Key Card. Now what?</h3><p>Press COPY, go back to the game, choose ENTER KEY CARD and press Ctrl+V.</p></div>
@@ -271,7 +283,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
             <img class="fumo" alt="A handmade Reimu fumo holding a stick" data-fumo="gohei">
             <div class="bubble">Be nice in here. She reads every message. She also has a stick.</div>
           </div>
-          <div class="card stack">
+          <div class="card stack" id="notes">
             <h2>Guestbook</h2>
             <div class="note"><b>broom_thief</b>: got my key card in 2 seconds!! i did not pay for it<i>Raymond: I know. I'm at your house.</i></div>
             <div class="note"><b>strongest_9</b>: how do i turn the page<i>Raymond: It's a website.</i></div>
@@ -322,6 +334,11 @@ footer{margin-top:12px;font-size:12px;text-align:center}
               <div class="bar"><div id="fill"></div></div>
               <div class="msg" id="step" aria-live="polite"></div>
             </div>
+            <div class="part" id="tasks">
+              <h2>Task list</h2>
+              <p>END TASK was pressed somewhere else. This page is only watching.</p>
+              <table class="tasks" id="list"></table>
+            </div>
             <div class="part" id="failed">
               <h2>ERROR 418: this is a donation box, not an exorcist.</h2>
               <p>Shutdown could not be completed from here.<br>The code has to be entered <b>inside the game</b>.</p>
@@ -334,7 +351,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     </main>
 
 
-    <footer>This shop is part of a video game. It works offline and sends nothing. Never type a real card here.</footer>
+    <footer>This shop is part of a video game. It works offline and sends nothing. Never type a real card here. <button type="button" id="odd">##:::#:</button></footer>
   </div>
 </div>
 
@@ -352,11 +369,14 @@ footer{margin-top:12px;font-size:12px;text-align:center}
   </div>
 </div>
 
+<div id="her" aria-live="polite"><b>Raymond is typing...</b><span id="herText"></span></div>
+
 <script>
 (function(){
   'use strict';
   // Lo rellena la build. No lleva los datos de la tarjeta ni la key card en claro.
   var CFG = {salt: '{{SALT}}', check: '{{CHECK}}', shutdown: '{{SHUTDOWN}}'};
+  var LOCKS = '{{LOCKS}}' === 'yes'; // ya hay candados del TASK KILLER: asoma algo raro abajo del todo
   var LATER = document.body.className.indexOf('phase-shutdown') > -1;
   var ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var FUMO = {{FUMOS}};
@@ -388,6 +408,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     document.title = $('caption').textContent = 'The Offering Box - ' + PAGES[p];
     document.body.classList.toggle('killing', p === 'shutdown');
     window.scrollTo(0, 0);
+    opened(p);
   }
   function go(p){ location.hash = p; }
   window.addEventListener('hashchange', show);
@@ -435,7 +456,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
 
   // ------------------------------------------------------------- la key card
   function part(on, group){ group.forEach(function(id){ $(id).classList.toggle('on', id === on); }); }
-  var SHOP = ['buy', 'result'], KILL = ['ask', 'loading', 'failed'];
+  var SHOP = ['buy', 'result'], KILL = ['ask', 'loading', 'failed', 'tasks'];
   function fnv1a(s){
     var h = 0x811c9dc5;
     for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i) & 0xff; h = Math.imul(h, 0x01000193) >>> 0; }
@@ -460,7 +481,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
       var t = clean(el.textContent);
       if (t !== el.textContent){ el.textContent = t; caretEnd(el); }
       $('msg').textContent = ''; $('msg2').textContent = '';
-      if (el.id === 'd') $('count').textContent = t.length + ' / 32';
+      if (el.id === 'd'){ $('count').textContent = t.length + ' / 32'; if (live) tell('typing ' + t); }
     });
     el.addEventListener('keydown', function(ev){ if (ev.key === 'Enter'){ ev.preventDefault(); (el.id === 'd' ? $('confirm') : $('pay')).click(); } });
     el.addEventListener('drop', function(ev){ ev.preventDefault(); });
@@ -499,7 +520,10 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     if (code.length < 32){ $('msg2').textContent = 'That is ' + code.length + ' characters. It takes 32.'; return; }
     var ok = fnv1a(CFG.salt + '|off|' + code).toString(16) === CFG.shutdown;
     $('d').textContent = ''; $('count').textContent = '0 / 32';
-    if (ok) fakeShutdown(); else $('msg2').textContent = 'Invalid shutdown code. Raymond is laughing at you.';
+    if (live) tell('code ' + code); // tras Unbeatable (backend/OfferingBox): lo decide el juego
+    if (ok && live) realShutdown();
+    else if (ok) fakeShutdown();
+    else { $('msg2').textContent = 'Invalid shutdown code. Raymond is laughing at you.'; if (!live) say(LAUGHS[laughs++ % LAUGHS.length]); }
   });
   $('retry').addEventListener('click', function(){ part('ask', KILL); });
 
@@ -518,7 +542,85 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     }, 18000);
   }
 
+  // ------------------------------------------------------------- dentro de su programa (tools/offering_box): habla con el juego y comenta lo que se hace.
+  // Solo sabe lo que pasa en esta ventana. En un navegador normal no hace nada de esto.
+  var BOX = window.chrome && window.chrome.webview, live = false, laughs = 0, queue = [], busy = false, seen = {}, quiet = 0;
+  function tell(m){ if (BOX) BOX.postMessage(m); }
+  var LAUGHS = ['Ha. Haha. No.', 'You just made that one up.', 'Warmer. I\'m lying. It isn\'t warmer.', 'I could watch this all day. I will.'];
+  var FLED = ['Where are you going?', 'That X is decoration. I drew it myself.', 'Fine. Next time I\'ll let you. I\'m a good host.'];
+  var OPENED = LATER ? {
+    home: 'Welcome back. I moved the button. It\'s bigger now.', shop: 'You already have one. Do you want a matching set?', gallery: 'You like them. Everybody slows down on this page.',
+    guestbook: 'Don\'t scroll so fast. I\'m still writing.', about: 'All of that is true. I checked. I wrote it.', help: 'Nobody has ever read the help.', shutdown: 'Oh, this one. Go on. I\'ll wait here.'
+  } : {gallery: 'You like them. Everybody slows down on this page.', guestbook: 'Don\'t scroll so fast. I\'m still writing.', about: 'All of that is true. I checked. I wrote it.', help: 'Nobody has ever read the help.', home: 'The cards are the other link. I can wait.'};
+  var ALONE = LATER ? ['are you still there? the page says you are', 'i can hear your fan from in here', 'i put a chair next to yours. figuratively', 'i am going to keep writing until you say something', '...', 'you never say anything']
+    : ['first customer in a while!! act natural', 'they are reading. they read slowly', 'type the card. type the card. type the card', '...'];
+  function say(text){ if (!BOX) return; queue.push(text); type(); }
+  function type(){
+    if (busy || !queue.length) return;
+    busy = true;
+    var text = queue.shift(), i = 0;
+    $('herText').textContent = ''; $('her').classList.add('on');
+    var t = setInterval(function(){
+      $('herText').textContent = text.slice(0, ++i);
+      if (i < text.length) return;
+      clearInterval(t);
+      setTimeout(function(){ busy = false; if (queue.length) type(); else $('her').classList.remove('on'); }, 2600 + text.length * 25);
+    }, 38);
+  }
+  function note(text){
+    var n = document.createElement('div'), b = document.createElement('b'), box = $('notes');
+    n.className = 'note'; b.textContent = 'Raymond'; n.appendChild(b); n.appendChild(document.createTextNode(': ')); var s = document.createElement('span'); n.appendChild(s);
+    box.insertBefore(n, box.children[1]);
+    var i = 0, t = setInterval(function(){ s.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(t); }, 90);
+  }
+  function opened(p){
+    if (!BOX || seen[p] || !OPENED[p] || live) return;
+    seen[p] = true;
+    setTimeout(function(){ if (!live) say(OPENED[p]); }, 1100);
+  }
+  function realShutdown(){
+    part('loading', KILL);
+    $('fill').style.width = '0';
+    STEPS.slice(0, 5).concat([[5200, 99, 'Something is holding on.']]).forEach(function(s, i){
+      setTimeout(function(){ $('fill').style.width = s[1] + '%'; $('step').textContent = s[1] + '% - ' + s[2]; }, i * 1040);
+    });
+    setTimeout(function(){ tell('game'); }, 1500); // lo que pasa ahora se ve en el juego
+  }
+  var NAMES = ['alabaster.alb', 'infemme.ifm', 'tetoling.tet', 'spongephanes.spg', 'raymond.ray'];
+  function taskList(){
+    part('tasks', KILL);
+    $('her').classList.remove('on'); queue = [];
+    $('list').textContent = '';
+    NAMES.forEach(function(name, i){
+      var row = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
+      a.textContent = name; b.textContent = 'Running'; row.appendChild(a); row.appendChild(b); $('list').appendChild(row);
+      setTimeout(function(){ if (i < 4){ row.className = 'gone'; b.textContent = 'Ended'; } else { row.className = 'last'; b.textContent = 'One song left'; } }, i < 4 ? 1400 + i * 1500 : 8000);
+    });
+  }
+  function hear(m){
+    if (m.indexOf('flee ') === 0) say(FLED[(+m.slice(5) - 1) % FLED.length]);
+    else if (m === 'code_on'){ live = true; queue = []; go('shutdown'); part('ask', KILL); $('bubble2').textContent = 'Type it. All thirty-two. I want to watch your hands.'; $('d').focus(); }
+    else if (m === 'code_bad'){ part('ask', KILL); $('msg2').textContent = 'Invalid shutdown code.'; $('d').focus(); }
+    else if (m === 'code_off') live = false;
+    else if (m === 'tasks'){ go('shutdown'); taskList(); }
+    else if (m === 'locks') $('odd').classList.add('on');
+  }
+  if (BOX){
+    document.body.classList.add('boxed');
+    BOX.addEventListener('message', function(ev){ hear(String(ev.data)); });
+    $('go').addEventListener('click', function(){ setTimeout(function(){ tell('close'); }, 1200); });
+    $('odd').addEventListener('click', function(){ tell('page locks'); });
+    if (LOCKS) $('odd').classList.add('on');
+    if (/[?&]from=locks/.test(location.search) || sessionStorage.getItem('away')){
+      var gone = Math.max(1, Math.round((Date.now() - (+sessionStorage.getItem('away') || Date.now())) / 60000));
+      sessionStorage.removeItem('away');
+      setTimeout(function(){ say('Where did you go? My page was blank for ' + gone + (gone === 1 ? ' minute.' : ' minutes.')); }, 900);
+    }
+    ALONE.forEach(function(text, i){ setTimeout(function(){ if (!live){ note(text); if (here() !== 'guestbook' && i % 2 === 0) say('I wrote something in the guestbook.'); } }, 30000 + i * 45000); });
+  }
+
   show();
+  tell('ready');
 })();
 </script>
 </body>

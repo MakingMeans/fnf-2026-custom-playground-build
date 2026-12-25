@@ -53,6 +53,18 @@ summary{cursor:pointer;font-weight:bold}
 .wheel{font:bold 15px Consolas,"Courier New",monospace;background:#fff;border:2px inset #fff;padding:8px;overflow-x:auto;white-space:pre}
 input[type=range]{width:320px;max-width:100%}
 footer{margin-top:12px;font-size:12px;text-align:center}
+#other{display:none;margin-top:14px;background:#000;border:3px inset #fff;color:#fff;padding:14px 16px;position:relative;overflow:hidden}
+#other.on{display:block}
+#voice{font:bold 18px/1.5 Consolas,"Courier New",monospace;min-height:54px}
+.rings{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.ring{width:150px;border:2px solid #666;padding:8px;text-align:center;font:bold 26px Consolas,"Courier New",monospace;color:#888}
+.ring small{display:block;font:12px Verdana,Tahoma,sans-serif;color:#aaa}
+.ring.now{border-color:#ffbf00;color:#ffbf00}
+.ring.held{border-color:#00ff66;color:#00ff66}
+#hold:disabled{color:#808080;cursor:default}
+#cut{display:none;position:fixed;inset:0;z-index:50;pointer-events:none}
+#cut.on{display:block;background:linear-gradient(162deg,transparent 49.4%,#fff 49.5%,#ff2020 50%,#fff 50.5%,transparent 50.6%);animation:cut .5s steps(5) 3}
+@keyframes cut{0%{background-color:#ff0000}50%{background-color:transparent}100%{background-color:#000}}
 </style>
 </head>
 <body>
@@ -148,22 +160,30 @@ footer{margin-top:12px;font-size:12px;text-align:center}
       <section class="sheet card" id="p-l8">
         <h2>VIII. The last word</h2>
         <div class="say">You already own it. It is scattered across the other seven. It is not a word anybody would say, and that is why she cannot guess it.</div>
+        <p id="halves"><b>This is the first half. READ BOTH HALVES.</b> The other one is not on this page and not in this folder. It was never written down: somebody keeps it in his head, and he does not sell it.</p>
         <p>For each line: take the word of that lock, pick the letter at that place (the first letter is place 1), then walk that many steps forward in the alphabet (after Z comes A). The seven letters you get are read <b>in the order of the locks, I to VII</b>, not in the order of this list.</p>
         <div class="scroll"><table id="last"></table></div>
         <div class="mono" id="abc">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
         <p class="slot">The seven letters, together, go in TK_LASTWORD.</p>
+        <div id="other" aria-live="polite">
+          <div id="voice"></div>
+          <div class="rings" id="rings"></div>
+          <button type="button" id="hold" disabled>HOLD</button>
+        </div>
       </section>
     </main>
 
-    <footer>This page is part of a video game. It works offline, sends nothing anywhere and never asks for personal data.</footer>
+    <footer>This page is part of a video game. It works offline, sends nothing anywhere and never asks for personal data. <button type="button" id="back" style="display:none">Leave quietly</button></footer>
   </div>
 </div>
+<div id="cut"></div>
 
 <script>
 (function () {
 'use strict';
 var SEED = '{{SEED}}';
 var WORDS = {{WORDS}};
+var LAST = {{LAST}}; // [sitio, pasos] de cada palabra; 0: esa mitad la tiene Gaster
 var ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 function $(id) { return document.getElementById(id); }
 function el(tag, text, parent, cls) {
@@ -430,6 +450,8 @@ function wav(samples, rate) {
       for (var y = 0; y < H; y++) {
         var bin = Math.round((lo + SPAN * (1 - y / H)) / (RATE / N)), at = (y * W + x) * 4;
         var level = column < reached && bin < N / 2 ? Math.max(0, Math.min(1, (columns[column][bin] - 1.5) / 7)) : 0;
+        // un grano muy tenue donde no hay nada: sin el, la ventana vacia parecia rota (25/12/2026)
+        if (column < reached) level = Math.max(level, 0.05 + 0.09 * ((x * 7919 + y * 104729 + (x ^ y) * 31) % 97) / 97);
         image.data[at] = 255 * level * level;
         image.data[at + 1] = 255 * level;
         image.data[at + 2] = 40 + 120 * level * (1 - level);
@@ -437,6 +459,23 @@ function wav(samples, rate) {
       }
     }
     ctx.putImageData(image, 0, 0);
+    // las alturas, cada 500 Hz
+    ctx.font = '11px monospace';
+    ctx.textBaseline = 'middle';
+    for (var hz = Math.ceil((lo + 1) / 500) * 500; hz < lo + SPAN; hz += 500) {
+      var line = Math.round(H * (1 - (hz - lo) / SPAN)) + 0.5;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.fillRect(0, line, W, 1);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+      ctx.fillText(hz + ' Hz', 4, line - 8);
+    }
+    // cuando ya ha sonado entero y se mira por debajo del dibujo
+    if (reached >= columns.length && lo + SPAN < base) {
+      ctx.fillStyle = 'rgba(255, 220, 120, 0.9)';
+      ctx.textAlign = 'right';
+      ctx.fillText('there is more above', W - 8, 10);
+      ctx.textAlign = 'left';
+    }
     $('bandText').textContent = lo + ' Hz to ' + (lo + SPAN) + ' Hz';
   }
   function stop() {
@@ -464,14 +503,118 @@ function wav(samples, rate) {
 /* ---------------------------------------------------------------- VIII. de que letra de cada palabra sale la ultima */
 (function () {
   var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'], rows = [];
-  for (var i = 0; i < 7; i++) rows.push({ lock: ROMAN[i], place: rnd('p', i, word[i].length) + 1, steps: rnd('q', i, 9) + 1, order: rnd('order', i, 1000) });
+  for (var i = 0; i < 7; i++) rows.push({ i: i, lock: ROMAN[i], order: rnd('order', i, 1000) });
   rows.sort(function (a, b) { return a.order - b.order; });
-  var table = $('last'), head = el('tr', null, table);
-  ['Word of lock', 'Take the letter at place', 'Then walk forward'].forEach(function (name) { el('th', name, head); });
-  rows.forEach(function (row) {
-    var line = el('tr', null, table);
-    el('td', row.lock, line); el('td', String(row.place), line); el('td', '+' + row.steps, line);
+  function draw() {
+    var table = $('last'), whole = LAST.every(function (one) { return one; });
+    table.textContent = '';
+    var head = el('tr', null, table);
+    ['Word of lock', 'Take the letter at place', 'Then walk forward'].forEach(function (name) { el('th', name, head); });
+    rows.forEach(function (row) {
+      var line = el('tr', null, table), known = LAST[row.i];
+      el('td', row.lock, line); el('td', known ? String(known[0]) : '(torn off)', line); el('td', known ? '+' + known[1] : '(torn off)', line);
+    });
+    if (whole) $('halves').textContent = 'Both halves are here now. He held on long enough.';
+  }
+  draw();
+
+  /* Dentro de su programa (tools/offering_box) hay alguien al otro lado: Gaster, desde su tienda, gira las tres que faltan (backend/TaskKiller) */
+  var BOX = window.chrome && window.chrome.webview;
+  function tell(text) { if (BOX) BOX.postMessage(text); }
+  if (!BOX) return;
+  var spin = 0, speaking = 0, helping = false, caught = 0, cells = [];
+  function voice(text) {
+    clearInterval(speaking);
+    var i = 0;
+    $('voice').textContent = '';
+    speaking = setInterval(function () { $('voice').textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(speaking); }, 45);
+  }
+  function wait(seconds, then) { setTimeout(function () { if (helping) then(); }, seconds * 1000); }
+  function help() {
+    if (helping || LAST.every(function (one) { return one; })) return;
+    helping = true; caught = 0;
+    location.hash = 'l8';
+    $('other').className = 'on';
+    $('rings').textContent = '';
+    cells = [4, 5, 6].map(function (i) {
+      var ring = el('div', null, $('rings'), 'ring');
+      el('small', 'Lock ' + ROMAN[i], ring);
+      return { box: ring, text: el('span', '-- --', ring) };
+    });
+    $('other').scrollIntoView({ block: 'center' });
+    voice('SO THIS IS WHAT IT LOOKS LIKE FROM YOUR SIDE.');
+    wait(3.4, function () { voice('I TURN. YOU HOLD. PRESS IT WHEN I SAY.'); });
+    wait(7, turn);
+  }
+  function turn() {
+    var cell = cells[caught];
+    voice(['THE FIFTH. WAIT FOR IT.', 'THE SIXTH. IT FIGHTS BACK.', 'THE LAST ONE. DO NOT LOOK AWAY.'][caught]);
+    clearInterval(spin);
+    spin = setInterval(function () { cell.text.textContent = (1 + Math.floor(Math.random() * 9)) + ' +' + (1 + Math.floor(Math.random() * 9)); }, 60);
+    wait(2.6 + Math.random() * 1.4, function () { now(cell); });
+  }
+  function now(cell) {
+    clearInterval(spin);
+    cell.box.className = 'ring now';
+    cell.text.textContent = '\u2588 +\u2588';
+    voice('NOW.');
+    if (caught === 2) { wait(1.3, cut); }
+    $('hold').disabled = false;
+    $('hold').focus({ preventScroll: true });
+    var mine = caught, late = setTimeout(function () {
+      if (!helping || caught !== mine || mine === 2) return;
+      $('hold').disabled = true;
+      cell.box.className = 'ring';
+      voice('IT SLIPPED. AGAIN.');
+      wait(1.8, turn);
+    }, 2600);
+    $('hold').onclick = function () {
+      if (mine === 2) return;
+      clearTimeout(late);
+      $('hold').disabled = true;
+      cell.box.className = 'ring held';
+      caught++;
+      voice(caught === 1 ? 'GOOD. HOLD IT THERE.' : 'YOU ARE BETTER AT THIS THAN SHE EVER WAS.');
+      tell('held ' + caught);
+      wait(2.6, turn);
+    };
+  }
+  /* se corta: el tajo y el golpe suenan en el juego */
+  function cut() {
+    helping = false;
+    clearInterval(spin); clearInterval(speaking);
+    $('hold').disabled = true;
+    $('voice').textContent = 'KID. SHE IS';
+    $('cut').className = 'on';
+    tell('cut');
+    setTimeout(function () { tell('game'); }, 900); // lo que sigue se ve en el juego
+    setTimeout(function () {
+      $('cut').className = '';
+      cells.forEach(function (cell) { cell.box.className = 'ring'; cell.text.textContent = '-- --'; });
+      $('voice').textContent = '';
+    }, 1500);
+    setTimeout(function () { $('voice').textContent = '(There is nobody on the other side.)'; }, 4200);
+  }
+  /* desde la tienda de W0: «open 3 7 1 4 5 9», sitio y pasos de las tres */
+  function finish(numbers) {
+    helping = false;
+    for (var i = 0; i < 3; i++) LAST[4 + i] = [numbers[i * 2], numbers[i * 2 + 1]];
+    location.hash = 'l8';
+    $('other').className = 'on';
+    $('rings').textContent = '';
+    $('hold').style.display = 'none';
+    draw();
+    voice('THERE. BOTH HALVES. WRITE IT DOWN BEFORE SHE LEARNS TO READ.');
+  }
+  BOX.addEventListener('message', function (event) {
+    var text = String(event.data);
+    if (text === 'help') help();
+    else if (text === 'stop') { helping = false; clearInterval(spin); $('other').className = ''; }
+    else if (text.indexOf('open ') === 0) finish(text.slice(5).split(' ').map(Number));
   });
+  $('back').style.display = '';
+  $('back').onclick = function () { sessionStorage.setItem('away', String(Date.now())); tell('page shop#home'); };
+  window.addEventListener('load', function () { tell('ready'); });
 })();
 
 /* las hojas: cada una es un #, asi el boton de atras del navegador vale */

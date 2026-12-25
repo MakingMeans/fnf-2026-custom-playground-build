@@ -311,6 +311,7 @@ class Paths
 	{
 		if (bitmap == null)
 		{
+			#if debug if (BetaTester.on) BetaTester.loads.push(key); #end
 			var file:String = getPath(StringTools.replace(key, READABLE, ''), IMAGE, parentFolder, true);
 			#if MODS_ALLOWED
 			if (FileSystem.exists(file))
@@ -497,6 +498,7 @@ class Paths
 		//trace('precaching sound: $file');
 		if(!currentTrackedSounds.exists(file))
 		{
+			#if debug if (BetaTester.on) BetaTester.loads.push(key); #end
 			#if sys
 			if(FileSystem.exists(file))
 				currentTrackedSounds.set(file, Sound.fromFile(file));

@@ -731,7 +731,7 @@ class YouCantRunPixelHUD
 		spr.cameras = [play.camHUD];
 		spr.antialiasing = false;
 		spr.moves = false;
-		spr.visible = !ClientPrefs.data.hideHud;
+		spr.visible = !Curses.hudHidden();
 		spr.alpha = shown ? 1 : 0;
 		play.insert(play.members.indexOf(play.comboGroup), spr);
 		parts.push(spr);
@@ -815,7 +815,7 @@ class YouCantRunPixelHUD
 
 	public function beatHit(beat:Int)
 	{
-		if (play.songMisses < 1 || ClientPrefs.data.hideHud) return;
+		if (play.songMisses < 1 || Curses.hudHidden()) return;
 		missesLabel.visible = beat % 2 == 0;
 		missesAlt.visible = beat % 2 == 1;
 	}

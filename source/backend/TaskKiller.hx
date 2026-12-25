@@ -15,13 +15,15 @@ import sys.io.File;
  * candados. Con el `.env` relleno, `VERIFY_BUILD_XXXX` lo comprueba y da el TASK KILLER.
  *
  * Todo sale de la semilla de la partida (`taskKillerSeed`), que cambia cada vez que se vuelve a escribir el primer codigo. La pagina
- * (art/raymond/arg.html) hace las mismas cuentas por su lado: `rnd`, las respuestas y el ultimo candado tienen que seguir iguales.
+ * (art/raymond/arg.html) hace las mismas cuentas por su lado: `rnd` y las siete primeras respuestas tienen que seguir iguales.
+ *
+ * El octavo candado viene en dos mitades (25/12/2026): la pagina solo trae cuatro de sus siete filas, y las otras tres las sabe Gaster. Con las siete
+ * palabras bien puestas, ayuda desde su tienda de W3 (states/ShopState); Raymond lo corta, se queda con Iron Blue y el se muda a W0, donde acaba (`step`).
  */
 class TaskKiller
 {
 	public static inline final DONE_MESSAGE:String = 'TASK KILLER added to key items';
 	static inline final FOLDER:String = 'VERY_IMPORTANT_STUFF'; // la de backend/Raymond
-	static inline final PAGE_FILE:String = 'eight_locks.html';
 	static inline final COMMANDS_FILE:String = 'build_ritual.txt';
 	static inline final ENV_FILE:String = '.env';
 	/** Las ocho claves del `.env`, en el orden de los candados. */
@@ -37,6 +39,9 @@ class TaskKiller
 	].filter(word -> word.length >= 6);
 	/** La clave del Vigenere (candado IV): no esta en la carpeta, sino en la tele apagada de la pantalla de codigos. */
 	static final SCREEN_WORDS:Array<String> = ['STATIC', 'NOBODY', 'MUTINY', 'SHADOW', 'WITNESS', 'FAREWELL', 'PARLOR', 'WINTER', 'HARBOR', 'OBSCURE'];
+
+	/** Desde esta palabra, su fila del ultimo candado no sale en la pagina: la dice Gaster. */
+	static inline final HALF:Int = 4;
 
 	/** Las frases de las hojas sueltas, por su primera letra (A-Z). */
 	static final LINES:Array<Array<String>> = [
@@ -72,6 +77,96 @@ class TaskKiller
 
 	public static inline function done():Bool
 		return Items.hasKey(Items.TASK_KILLER);
+
+	// por donde va el octavo candado
+	public static inline final LOCKS:Int = 0; // Gaster aun no ha ayudado
+	public static inline final CUT:Int = 1; // Raymond los ha cortado: la tienda de W3 esta vacia y hay otra en W0
+	public static inline final TOLD:Int = 2; // en W0 ha dicho la otra mitad
+
+	public static var step(get, never):Int;
+
+	static function get_step():Int
+	{
+		#if debug
+		var forced:String = debugArg('-tk-step');
+		if (forced != null) return Std.parseInt(forced);
+		#end
+		return FlxG.save.data.taskKillerStep == null ? LOCKS : FlxG.save.data.taskKillerStep;
+	}
+
+	static function reach(value:Int)
+	{
+		FlxG.save.data.taskKillerStep = value;
+		FlxG.save.flush();
+		OverworldData.clearWorldCache(); // el nodo de su tienda de W0 (`needs`)
+	}
+
+	/** Gaster ya no esta en Iron Blue. */
+	public static inline function moved():Bool
+		return step >= CUT;
+
+	/** Los candados ya existen y aun no se ha acabado con ellos. */
+	public static function working():Bool
+		return Items.hasKey(Items.GLITCHED) && !done() && seed() != null;
+
+	/** Se ha escrito alguna vez el primer codigo. */
+	public static function started():Bool
+		return seed() != null;
+
+	/** Para saber si las paginas que hay escritas son las de ahora. */
+	public static function version():String
+		return seed() == null ? '-' : '${seed()}|${step >= TOLD}';
+
+	/** Las siete primeras, bien puestas en el `.env`: Gaster puede ayudar con la octava. */
+	public static function ready():Bool
+	{
+		if (!working() || step != LOCKS) return false;
+		var marks:Array<Bool> = checkValues();
+		return marks != null && !marks.slice(0, 7).contains(false);
+	}
+
+	/**
+	 * Para la partida de los eventos (backend/EventSave), como si ya se hubiera llegado hasta ahi: 'found', los candados sin tocar; 'seven', las siete primeras
+	 * puestas en el `.env` (Gaster ayuda y ella lo echa); 'cut', la tienda de W0 recien abierta; 'eight', las ocho puestas, falta el segundo codigo.
+	 */
+	public static function prepare(where:String)
+	{
+		#if sys
+		for (key in [Items.NOTE_OF_CODE, Items.GLITCHED]) Items.giveKey(key);
+		number();
+		FlxG.save.data.taskKillerStep = where == 'cut' ? CUT : where == 'eight' ? TOLD : LOCKS;
+		generate();
+		if (where == 'found') return;
+		var right:Array<String> = answers(seed());
+		if (where != 'eight') right[7] = '';
+		Raymond.leave(ENV_FILE, [for (i => key in KEYS) '$key=${right[i]}'].join('\r\n') + '\r\n');
+		#end
+	}
+
+	/** Raymond ha entrado en Iron Blue. */
+	public static function cut()
+		if (step < CUT) reach(CUT);
+
+	/** Lo que dice Gaster en W0: el sitio y los pasos de las tres filas que faltaban (`P5`, `S5`...). */
+	public static function otherHalf():Map<String, String>
+	{
+		var out:Map<String, String> = [];
+		for (i in HALF...7)
+		{
+			var row:Array<Int> = lastRow(seed(), i);
+			out.set('P${i + 1}', '${row[0]}');
+			out.set('S${i + 1}', '${row[1]}');
+		}
+		return out;
+	}
+
+	/** Ya la ha dicho: la pagina se escribe entera y, si esta abierta, se rellena delante del jugador. */
+	public static function tellHalf()
+	{
+		if (step < TOLD) reach(TOLD);
+		OfferingBox.write();
+		OfferingBox.send('open ' + [for (i in HALF...7) lastRow(seed(), i).join(' ')].join(' '));
+	}
 
 	/** Si Gaster lo ensena: el glitcheado, solo con la nota de Hellbent y sin el TASK KILLER. Lo demas, siempre. */
 	public static function forSale(id:String):Bool
@@ -145,16 +240,35 @@ class TaskKiller
 	{
 		var pool:Array<String> = WORDS.copy();
 		var list:Array<String> = [for (i in 0...7) pool.splice(rnd(seed, 'word', i, pool.length), 1)[0]];
-		// el ultimo: de cada una, la letra p, adelantada q en el abecedario
+		// el ultimo: de cada una, la letra de ese sitio, adelantada esos pasos en el abecedario
 		list.push([
 			for (i in 0...7)
 			{
-				var word:String = list[i];
-				var letter:Int = word.charCodeAt(rnd(seed, 'p', i, word.length)) - 'A'.code;
-				String.fromCharCode('A'.code + (letter + 1 + rnd(seed, 'q', i, 9)) % 26);
+				var row:Array<Int> = rowOf(seed, i, list[i].length);
+				String.fromCharCode('A'.code + (list[i].charCodeAt(row[0] - 1) - 'A'.code + row[1]) % 26);
 			}
 		].join(''));
 		return list;
+	}
+
+	/** Una fila del ultimo candado: el sitio de la letra (desde 1) y los pasos. Las de la otra mitad salen de algo que la pagina no lleva. */
+	static function rowOf(seed:String, i:Int, length:Int):Array<Int>
+	{
+		var salt:String = i < HALF ? seed : '$seed|${number()}|other half';
+		return [rnd(salt, 'p', i, length) + 1, rnd(salt, 'q', i, 9) + 1];
+	}
+
+	static function lastRow(seed:String, i:Int):Array<Int>
+		return rowOf(seed, i, answers(seed)[i].length);
+
+	/** La pagina de los ocho candados; null: aun no hay. */
+	public static function page():String
+	{
+		if (seed() == null) return null;
+		var rows:Array<Dynamic> = [for (i in 0...7) i < HALF || step >= TOLD ? (lastRow(seed(), i) : Dynamic) : 0];
+		// el cuarto candado ya va cifrado: la pagina no lleva la clave
+		return Paths.getTextFromFile('data/raymond/arg.html').replace('{{SEED}}', seed()).replace('{{WORDS}}', haxe.Json.stringify(WORDS))
+			.replace('{{WARDEN}}', wardenCipher(seed())).replace('{{LAST}}', haxe.Json.stringify(rows));
 	}
 
 	// ------------------------------------------------------------------ los dos codigos
@@ -176,26 +290,24 @@ class TaskKiller
 		if (fresh == null || fresh == old)
 			do fresh = [for (i in 0...8) StringTools.hex(FlxG.random.int(0, 15)).toLowerCase()].join('') while (fresh == old);
 
-		var page:String = Paths.getTextFromFile('data/raymond/arg.html');
-		// el cuarto candado ya va cifrado: la pagina no lleva la clave
-		page = page.replace('{{SEED}}', fresh).replace('{{WORDS}}', haxe.Json.stringify(WORDS)).replace('{{WARDEN}}', wardenCipher(fresh));
-
-		Raymond.leave(PAGE_FILE, page);
+		FlxG.save.data.taskKillerSeed = fresh;
+		FlxG.save.flush();
+		OfferingBox.write();
 		Raymond.leave(COMMANDS_FILE, commands());
 		Raymond.leave(ENV_FILE, blankEnv());
 		for (i => content in tornPages(fresh)) Raymond.leave('torn_page_${i + 1}.txt', content);
 
-		FlxG.save.data.taskKillerSeed = fresh;
-		FlxG.save.flush();
-		if (!written(PAGE_FILE)) return 'The folder could not be written.\nTry the code again.';
+		if (!written(COMMANDS_FILE)) return 'The folder could not be written.\nTry the code again.';
 		return (old == null ? 'Something was left for you in\n' : 'Written again, with new locks, in\n') + FOLDER + '.';
 	}
 
 	/** Comprueba el `.env` y, si las ocho estan bien, da el TASK KILLER. */
 	static function verify():String
 	{
-		var wrong:Int = wrongValues();
-		if (wrong < 0) return 'There is no .env in ${FOLDER}.\nType ARG_SYBER again to remake it.';
+		var marks:Array<Bool> = checkValues();
+		if (marks == null) return 'There is no .env in ${FOLDER}.\nType ARG_SYBER again to remake it.';
+		var wrong:Int = marks.filter(right -> !right).length;
+		if (wrong == 1 && !marks[7] && step < TOLD) return 'Seven are right. The eighth comes in two halves.\nAsk whoever sold it to you.';
 		if (wrong > 0) return '$wrong of ${KEYS.length} values ${wrong == 1 ? 'is' : 'are'} wrong.';
 
 		Items.giveKey(Items.TASK_KILLER);
@@ -205,11 +317,12 @@ class TaskKiller
 		return DONE_MESSAGE;
 	}
 
-	/** Cuantas respuestas estan mal en el mejor `.env` que haya; -1: no hay ninguno. */
-	static function wrongValues():Int
+	/** Cuales de las ocho estan bien en el mejor `.env` que haya; null: no hay ninguno. */
+	static function checkValues():Array<Bool>
 	{
 		var right:Array<String> = answers(seed());
-		var best:Int = -1;
+		var best:Array<Bool> = null;
+		var most:Int = -1;
 		#if sys
 		// el bloc de notas puede haberlo guardado con otro nombre
 		for (folder in folders())
@@ -220,9 +333,11 @@ class TaskKiller
 					var path:String = Path.join([folder, name]);
 					if (!FileSystem.exists(path) || FileSystem.isDirectory(path)) continue;
 					var values:Map<String, String> = parseEnv(readText(path));
-					var wrong:Int = 0;
-					for (i => key in KEYS) if (values.get(key) != right[i]) wrong++;
-					if (best < 0 || wrong < best) best = wrong;
+					var marks:Array<Bool> = [for (i => key in KEYS) values.get(key) == right[i]];
+					var good:Int = marks.filter(mark -> mark).length;
+					if (good <= most) continue;
+					most = good;
+					best = marks;
 				}
 				catch (e:Dynamic) trace('No se pudo leer un .env');
 			}
@@ -280,7 +395,7 @@ class TaskKiller
 	static function folders():Array<String>
 	{
 		#if sys
-		var places:Array<String> = Main.isTestRun() ? ['raymond_test/Documents'] : [lime.system.System.documentsDirectory, '.'];
+		var places:Array<String> = Raymond.sandbox() != null ? ['${Raymond.sandbox()}/Documents'] : [lime.system.System.documentsDirectory, '.'];
 		return [for (place in places) if (place != null && place != '') Path.join([place, FOLDER])];
 		#else
 		return [];
@@ -308,7 +423,8 @@ class TaskKiller
 			'#',
 			'# She lives in the build. She does not know this folder has a second voice.',
 			'# Eight words are missing. Put them in the file named .env, next to this one.',
-			'# The locks that hold the words are in ${PAGE_FILE}',
+			'# The locks that hold the words are inside ${OfferingBox.EXE}, at the very bottom',
+			'# of her page, where she never looks. Click what does not look like a word.',
 			'',
 			'nullshrine wake --build this --as quiet',
 			'nullshrine bind --seal [TK_SEAL] --handle [TK_HANDLE]',
@@ -332,7 +448,7 @@ class TaskKiller
 		return [
 			'# Eight blanks. One word each, right after the = sign.',
 			'# Keep the name of this file. If your editor adds .txt at the end, that still counts.',
-			'# Woken by ARG_SYBER_${number()}. The locks are in ${PAGE_FILE}',
+			'# Woken by ARG_SYBER_${number()}. The locks are inside ${OfferingBox.EXE}, at the very bottom.',
 			''
 		].concat([for (key in KEYS) '$key=']).concat(['']).join('\r\n');
 
@@ -379,6 +495,13 @@ class TaskKiller
 	}
 
 	#if debug
+	static function last(folder:String):String
+	{
+		var text:String = File.getContent(Path.join([folder, 'offering_box/locks.html']));
+		var at:Int = text.indexOf('var LAST = ');
+		return text.substring(at + 11, text.indexOf(';', at));
+	}
+
 	/**
 	 * -tk-route (con -codes -mute): recorre los dos codigos sin interfaz (huecos vacios, valores malos, .env roto, .env.txt, UTF-16,
 	 * regenerar, acertar y despues) y deja el informe en raymond_test/tk_report.txt. Solo en una prueba: borra los .env de raymond_test/.
@@ -396,6 +519,7 @@ class TaskKiller
 		}
 		FlxG.save.data.keyItems = [];
 		FlxG.save.data.taskKillerSeed = null;
+		FlxG.save.data.taskKillerStep = null;
 		check('sin nota no se vende', forSale(Items.GLITCHED), false);
 		Items.giveKey(Items.NOTE_OF_CODE);
 		check('con nota se vende', forSale(Items.GLITCHED), true);
@@ -406,9 +530,9 @@ class TaskKiller
 		check('cifras malas no valen', submit('ARG_SYBER_0'), null);
 
 		var folder:String = folders()[0];
-		if (FileSystem.exists(folder)) for (file in FileSystem.readDirectory(folder)) FileSystem.deleteFile(Path.join([folder, file]));
+		if (FileSystem.exists(folder)) for (file in FileSystem.readDirectory(folder)) if (!FileSystem.isDirectory(Path.join([folder, file]))) FileSystem.deleteFile(Path.join([folder, file]));
 		check('ARG genera', submit(arg).startsWith('Something was left'), true);
-		for (name in [PAGE_FILE, COMMANDS_FILE, ENV_FILE, 'torn_page_1.txt', 'torn_page_2.txt', 'torn_page_3.txt', 'torn_page_4.txt'])
+		for (name in ['offering_box/locks.html', 'offering_box/shop.html', OfferingBox.EXE, COMMANDS_FILE, ENV_FILE, 'torn_page_1.txt', 'torn_page_2.txt', 'torn_page_3.txt', 'torn_page_4.txt'])
 			check('existe $name', written(name), true);
 		var verifyCode:String = 'VERIFY_BUILD_' + verifyNumber();
 		report.push('semilla ${seed()}, numero ${number()}, $verifyCode, tele ${screenWord()}');
@@ -423,6 +547,21 @@ class TaskKiller
 		check('.env roto', submit(verifyCode), '8 of 8 values are wrong.');
 		FileSystem.deleteFile(env);
 		check('sin .env', submit(verifyCode).startsWith('There is no .env'), true);
+
+		// la otra mitad del octavo: sin ella, la pagina no la lleva; con ella, si
+		function table():String return last(folder);
+		File.saveContent(env, [for (i => key in KEYS) '$key=${i == 7 ? 'NOPE' : right[i]}'].join('\n'));
+		check('solo falla la octava', submit(verifyCode).startsWith('Seven are right'), true);
+		check('Gaster puede ayudar', ready(), true);
+		check('tres filas sin poner', table().split(',0').length - 1, 3);
+		cut();
+		check('la tienda se ha mudado', moved(), true);
+		check('ya no hace falta que ayude alli', ready(), false);
+		var half:Map<String, String> = otherHalf();
+		tellHalf();
+		check('la pagina, entera', table().split(',0').length - 1, 0);
+		check('y dice lo mismo que el', table().indexOf('[${half.get('P5')},${half.get('S5')}],[${half.get('P6')},${half.get('S6')}],[${half.get('P7')},${half.get('S7')}]]') > 0, true);
+		check('con las dos mitades, un fallo es un fallo', submit(verifyCode), '1 of 8 values is wrong.');
 
 		var seedBefore:String = seed();
 		File.saveContent(env, [for (i => key in KEYS) '$key=${right[i]}'].join('\r\n'));

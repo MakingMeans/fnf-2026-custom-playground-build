@@ -5,7 +5,7 @@ import backend.Items;
 
 /**
  * Una vida propia en unidades (24/12/2026): los 12 HP de So Sorry y los 6 cartuchos de Shotgun Shell. Cada fallo gasta una y las rachas la devuelven;
- * sin ninguna se pierde. La barra de vida de siempre se queda llena y no se ve.
+ * sin ninguna se pierde. Dejar pasar una larga entera no gasta nada, como en el resto del juego (`PlayState.ignoredLong`, lo mira quien llama). La barra de vida de siempre se queda llena y no se ve.
  *  - Lo que se pierde pasa por la carta amarilla (`CardLife.lose`), y lo que se gana, por la verde. Un bloque amarillo devuelve `blockGives`.
  *  - Wind-up Key: un 25 % de unidades de mas al empezar (doradas), que no se recuperan.
  *  - `PlayState.ownScore` lleva las que quedan (mision 'own').
@@ -28,33 +28,36 @@ class SongCounter
 	var shake:Float = 0;
 	var homes:Array<Array<Float>> = [];
 	var perRow:Int;
+	/** Unidades que lleva cada dibujo (el cargador de Shotgun Shell, tres balas). */
+	var perIcon:Int;
+	/** Los dibujos de las unidades de siempre; los de detras son los dorados. */
+	var normal:Int;
 
-	/** `image`: dos dibujos al lado, lleno y vacio, de `size` x `high` px. (x, y): la esquina. */
-	public function new(play:PlayState, image:String, max:Int, x:Float, y:Float, size:Int, perRow:Int, ?high:Int)
+	/** `image`: dos dibujos al lado, lleno y vacio, de `size` x `high` px (o, con `perIcon` unidades en cada uno, de lleno a vacio). (x, y): la esquina. */
+	public function new(play:PlayState, image:String, max:Int, x:Float, y:Float, size:Int, perRow:Int, ?high:Int, perIcon:Int = 1)
 	{
 		if (high == null) high = size;
 		this.play = play;
 		this.max = max;
 		this.perRow = perRow;
+		this.perIcon = perIcon;
 		if (Items.count(Items.WIND_KEY) > 0) extra = Math.ceil(max * Items.WIND_SHARE);
 		left = max + extra;
 		play.ownScore = left;
-		play.longMissCounts = true; // no tocar una larga entera gasta una: que tambien salga como fallo
+		play.ownLife = true;
 		play.blockCounter = function(n:Int) gain(n * blockGives, true);
 		play.saveCounter = function():Dynamic return left;
 		play.loadCounter = function(v:Dynamic) play.ownScore = left = v;
 		play.itemRevive = function() play.ownScore = left = Math.ceil(max / 2);
-		for (i in 0...left)
+		normal = Math.ceil(max / perIcon);
+		for (i in 0...normal + Math.ceil(extra / perIcon))
 		{
 			var icon:FlxSprite = new FlxSprite().loadGraphic(Paths.image(image), true, size, high);
-			icon.animation.add('on', [0], 0, false);
-			icon.animation.add('off', [1], 0, false);
-			icon.animation.play('on');
 			icon.antialiasing = ClientPrefs.data.antialiasing;
 			icon.cameras = [play.camHUD];
 			icon.scrollFactor.set();
-			icon.visible = !ClientPrefs.data.hideHud;
-			if (i >= max) icon.color = 0xFFFFD24A;
+			icon.visible = !Curses.hudHidden();
+			if (i >= normal) icon.color = 0xFFFFD24A;
 			homes.push([x + (i % perRow) * (size + 4), y + Std.int(i / perRow) * (high + 4)]);
 			icons.push(icon);
 			play.add(icon);
@@ -115,9 +118,10 @@ class SongCounter
 		shake = Math.max(0, shake - elapsed);
 		for (i => icon in icons)
 		{
-			icon.animation.play(i < left ? 'on' : 'off');
-			if (i >= max) icon.visible = i < left && !ClientPrefs.data.hideHud;
-			var low:Bool = left <= Math.max(1, Std.int(max / 4)) && i < left;
+			var full:Int = Std.int(FlxMath.bound(i < normal ? Math.min(left, max) - i * perIcon : left - max - (i - normal) * perIcon, 0, perIcon));
+			icon.animation.frameIndex = perIcon - full;
+			if (i >= normal) icon.visible = full > 0 && !Curses.hudHidden();
+			var low:Bool = left <= Math.max(1, Std.int(max / 4)) && full > 0;
 			icon.setPosition(homes[i][0] + (shake > 0 ? FlxG.random.float(-4, 4) : 0), homes[i][1] + (low ? Math.sin(Conductor.songPosition / 70 + i) * 3 : 0));
 		}
 	}

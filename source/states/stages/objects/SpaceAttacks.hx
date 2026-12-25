@@ -15,6 +15,11 @@ import objects.Character;
  *
  * 24/12/2026: con `returns`, ESPACIO no esquiva sino que **devuelve** lo que llega (las bombas de Whitty, W1X y W14): vuelve por donde vino y, al llegar,
  * `onReturn`. `onSave`: al librarse de uno.
+ *
+ * 24/12/2026 (correcciones suyas): `flight`, para que vuele mas deprisa sin mover ni los avisos ni el golpe; `lean`, para esquivar echandose
+ * atras (se aleja y se hace pequeno) en vez de saltar; y **avisos y sonidos propios de cada cancion** (`own`): se buscan en su carpeta y, si no
+ * estan, valen los de siempre. Para ponerlos basta con dejar los archivos: `images/<carpeta>/alert.png` (o con su `.xml`, animada) y
+ * `sounds/<carpeta>/warn.ogg`, `dodge.ogg` y `hit.ogg`.
  */
 @:access(states.PlayState)
 class SpaceAttacks
@@ -28,9 +33,27 @@ class SpaceAttacks
 	/** Lo que quita un golpe (la barra entera es 2). */
 	public var damage:Float = 0.4;
 	public var jumpHeight:Float = 190;
+	/** Lo que tarda en llegar, en ms: sale mas tarde que el segundo aviso y va mas rapido. Sin decirlo, sale con el. */
+	public var flight:Float = 0;
+	/** Esquivar echandose atras: lo que encoge (0,25 = se queda en el 75 %) y cuanto se aparta, en pixeles. Sin decirlo, salta. */
+	public var lean:Float = 0;
+	public var leanX:Float = 0;
+	public var leanY:Float = 0;
+	/** El dibujo, si cambia a mitad de cancion. */
+	public var picture:Void->String;
 	/** Lo que gira el dibujo por segundo, en grados, y cuanto se arquea su camino, en pixeles. */
 	public var spin:Float = 0;
 	public var arc:Float = 0;
+	/** Fotogramas del dibujo, uno al lado del otro. */
+	public var frames:Int = 1;
+	/** Cuanto se agranda el dibujo. */
+	public var size:Float = 1;
+	/** No vuela: sale sobre BF y se cierra hasta el golpe (la mira de Shotgun Shell). */
+	public var aim:Bool = false;
+	/** Al dar, rebota hacia arriba girando y se desvanece (el caparazon de Mario's Madness), en vez de desaparecer. */
+	public var bounces:Bool = false;
+	/** Justo en el golpe, de o no de. */
+	public var onStrike:Void->Void;
 	/** De donde sale y a donde llega (el centro del dibujo, en el mundo); sin decirlo, del rival a BF. */
 	public var from:Void->Array<Float>;
 	public var to:Void->Array<Float>;
@@ -54,6 +77,15 @@ class SpaceAttacks
 	var canDodge:Bool = true;
 	var jump:Float = -1;
 	var shiftY:Float = 0;
+	var shiftX:Float = 0;
+	/** Quien se esta echando atras y su tamano de siempre. */
+	var leaning:Character;
+	var leanScale:Array<Float>;
+	var warnSound:String = 'qt/alert';
+	var dodgeSound:String = 'qt/dodge01';
+	var hitSound:String = 'qt/sawbladeHit';
+	var ownAlert:Bool = false;
+	var alertTime:Float = 0;
 
 	/** Lo que el salto tiene levantado a BF ahora mismo: se lo suma a su sitio el escenario que lo coloca en absoluto en cada fotograma (Powerscaling). */
 	public var lift(get, never):Float;
@@ -62,7 +94,7 @@ class SpaceAttacks
 	static var noDodge:Bool = Sys.args().contains('-nododge');
 
 	/** `times`: los golpes, en ms de cancion. `lead`: cuantos ms antes sale (y suena el segundo aviso); el primero, al doble. */
-	public function new(play:PlayState, image:String, times:Array<Float>, lead:Float, teach:Int = 2, verb:String = 'TO DODGE!')
+	public function new(play:PlayState, image:String, times:Array<Float>, lead:Float, teach:Int = 2, verb:String = 'TO DODGE!', ?own:String)
 	{
 		this.play = play;
 		this.image = image;
@@ -70,12 +102,29 @@ class SpaceAttacks
 		for (i => time in times)
 			if (PlayState.startOnTime <= 0 || time > PlayState.startOnTime + 400) // empezando a mitad, los de antes no salen
 			shots.push({time: time, lead: lead, teach: i < teach, stage: 0, spr: null, x: 0, y: 0});
-		for (sound in ['qt/alert', 'qt/dodge01', 'qt/sawbladeHit']) Paths.sound(sound);
+		if (own != null)
+		{
+			inline function find(name:String, usual:String):String return there('sounds/$own/$name.${Paths.SOUND_EXT}', SOUND) ? '$own/$name' : usual;
+			warnSound = find('warn', warnSound);
+			dodgeSound = find('dodge', dodgeSound);
+			hitSound = find('hit', hitSound);
+			ownAlert = there('images/$own/alert.png', IMAGE);
+		}
+		for (sound in [warnSound, dodgeSound, hitSound]) Paths.sound(sound);
 		Paths.image(image);
 
 		alert = new FlxSprite();
-		alert.frames = Paths.getSparrowAtlas('qt/alert');
-		alert.animation.addByPrefix('alert', 'kb_attack_animation_alert-single', 24, false);
+		if (ownAlert && !there('images/$own/alert.xml', TEXT))
+		{
+			alert.loadGraphic(Paths.image('$own/alert'));
+			if (alert.height > 230) alert.setGraphicSize(0, 230);
+			alert.updateHitbox();
+		}
+		else
+		{
+			alert.frames = Paths.getSparrowAtlas(ownAlert ? '$own/alert' : 'qt/alert');
+			alert.animation.addByPrefix('alert', ownAlert ? '' : 'kb_attack_animation_alert-single', 24, false);
+		}
 		alert.antialiasing = ClientPrefs.data.antialiasing;
 		alert.cameras = [play.camOther]; // por encima de lo que tapa la pantalla (la oscuridad de Paranoia)
 		alert.visible = false;
@@ -119,8 +168,8 @@ class SpaceAttacks
 			{
 				shot.stage = 2;
 				warn(shot);
-				launch(shot);
 			}
+			if (shot.stage == 2 && shot.spr == null && pos >= shot.time - flightOf(shot)) launch(shot);
 			if (shot.stage == 2 && pos >= shot.time)
 			{
 				shot.stage = 3;
@@ -128,7 +177,9 @@ class SpaceAttacks
 			}
 			if (shot.spr != null) fly(shot, pos, elapsed);
 		}
-		if (alert.visible && alert.animation.finished) alert.visible = help.visible = false;
+		if (!alert.visible) return;
+		alertTime += elapsed;
+		if (alert.animation.curAnim != null ? alert.animation.finished : alertTime > 0.42) alert.visible = help.visible = false;
 	}
 
 	/** Despues de que el juego coloque a BF: lo levanta sobre su sitio. */
@@ -136,23 +187,50 @@ class SpaceAttacks
 	{
 		var bf:Character = play.boyfriend;
 		if (bf == null) return;
-		var y:Float = 0;
+		var up:Float = 0;
 		if (jump >= 0)
 		{
 			jump += elapsed * play.playbackRate;
 			if (jump >= JUMP_TIME) jump = -1;
-			else y = -jumpHeight * Math.pow(Math.sin(jump / JUMP_TIME * Math.PI), 0.7);
+			else up = Math.pow(Math.sin(jump / JUMP_TIME * Math.PI), 0.7);
 		}
+		var y:Float = lean > 0 ? -leanY * up : -jumpHeight * up;
 		bf.y += y - shiftY;
 		shiftY = y;
+		if (lean <= 0) return;
+		bf.x += leanX * up - shiftX;
+		shiftX = leanX * up;
+		if (leaning != null && (leaning != bf || up <= 0)) // ha acabado, o se ha cambiado de personaje a medias
+		{
+			if (leaning.exists) leaning.scale.set(leanScale[0], leanScale[1]);
+			leaning = null;
+		}
+		if (up <= 0) return;
+		if (leaning == null)
+		{
+			leaning = bf;
+			leanScale = [bf.scale.x, bf.scale.y];
+		}
+		bf.scale.set(leanScale[0] * (1 - lean * up), leanScale[1] * (1 - lean * up));
 	}
+
+	/** Mirando el disco, no la lista de la compilacion: asi vale con dejar el archivo en la carpeta del juego. */
+	static function there(key:String, type:openfl.utils.AssetType):Bool
+		return sys.FileSystem.exists(Paths.getPath(key, type));
+
+	inline function flightOf(shot:SpaceShot):Float
+		return flight > 0 ? Math.min(flight, shot.lead) : shot.lead;
 
 	function warn(shot:SpaceShot)
 	{
-		FlxG.sound.play(Paths.sound('qt/alert'), 0.7);
+		FlxG.sound.play(Paths.sound(warnSound), 0.7);
 		alert.visible = true;
-		alert.animation.play('alert', true);
-		alert.updateHitbox();
+		alertTime = 0;
+		if (alert.animation.exists('alert'))
+		{
+			alert.animation.play('alert', true);
+			alert.updateHitbox();
+		}
 		alert.screenCenter(X);
 		alert.y = 232;
 		help.visible = shot.teach;
@@ -165,8 +243,16 @@ class SpaceAttacks
 		var start:Array<Float> = from != null ? from() : middle(play.dad);
 		shot.x = start[0];
 		shot.y = start[1];
-		shot.spr = new FlxSprite().loadGraphic(Paths.image(image));
+		var picked:flixel.graphics.FlxGraphic = Paths.image(picture != null ? picture() : image);
+		shot.spr = new FlxSprite().loadGraphic(picked, frames > 1, Std.int(picked.width / frames), picked.height);
+		if (frames > 1)
+		{
+			shot.spr.animation.add('loop', [for (i in 0...frames) i], 12, true);
+			shot.spr.animation.play('loop');
+		}
 		shot.spr.antialiasing = ClientPrefs.data.antialiasing;
+		shot.spr.scale.set(size, size);
+		shot.spr.updateHitbox();
 		play.insert(play.members.indexOf(play.boyfriendGroup) + 1, shot.spr);
 		if (onThrow != null) onThrow();
 		fly(shot, Conductor.songPosition, 0);
@@ -175,9 +261,20 @@ class SpaceAttacks
 	/** Va de donde salio a BF; si no le da, sigue de largo. */
 	function fly(shot:SpaceShot, pos:Float, elapsed:Float)
 	{
-		var k:Float = (pos - (shot.time - shot.lead)) / shot.lead;
+		var time:Float = flightOf(shot);
+		var k:Float = (pos - (shot.time - time)) / time;
 		var end:Array<Float> = to != null ? to() : middle(play.boyfriend);
 		var spr:FlxSprite = shot.spr;
+		if (aim)
+		{
+			var close:Float = 0.9 + 1.7 * Math.pow(Math.max(0, 1 - k), 1.4);
+			spr.scale.set(close, close);
+			spr.alpha = k < 1 ? Math.min(1, 0.25 + k * 1.5) : Math.max(0, 1 - (k - 1) * 5);
+			spr.angle = 90 * Math.max(0, 1 - k);
+			spr.setPosition(end[0] - spr.width / 2, end[1] - spr.height / 2);
+			if (k > 1.2) finish(shot);
+			return;
+		}
 		spr.setPosition(shot.x + (end[0] - shot.x) * k - spr.width / 2, shot.y + (end[1] - shot.y) * k - Math.sin(Math.min(k, 1.6) * Math.PI) * arc - spr.height / 2);
 		spr.angle += spin * elapsed;
 		if (k > 1.9) finish(shot);
@@ -197,7 +294,8 @@ class SpaceAttacks
 
 	function strike(shot:SpaceShot)
 	{
-		if (play.cpuControlled && !noDodge) dodge();
+		if (onStrike != null) onStrike();
+		if (play.autoMechanics && !noDodge) dodge();
 		else saved();
 		// se pregunta otra vez al llegar: quien esquivo un poco pronto puede haber caido ya
 		new FlxTimer().start(HIT_DELAY / play.playbackRate, function(_)
@@ -243,8 +341,11 @@ class SpaceAttacks
 	function hit(shot:SpaceShot)
 	{
 		play.attackHits++;
-		finish(shot);
-		FlxG.sound.play(Paths.sound('qt/sawbladeHit'), 0.8);
+		if (bounces && shot.spr != null) bounce(shot.spr);
+		else finish(shot);
+		shot.stage = 4;
+		shot.spr = null;
+		FlxG.sound.play(Paths.sound(hitSound), 0.8);
 		play.camGame.shake(0.008, 0.2);
 		var bf:Character = play.boyfriend;
 		if (bf != null)
@@ -260,12 +361,25 @@ class SpaceAttacks
 		play.health = shot.teach ? Math.max(Math.min(play.health, 0.2), left) : left;
 	}
 
+	function bounce(spr:FlxSprite)
+	{
+		var rate:Float = play.playbackRate;
+		FlxTween.tween(spr, {y: spr.y - 150}, 0.16 / rate, {ease: FlxEase.quadOut});
+		FlxTween.tween(spr, {y: spr.y + 40}, 0.34 / rate, {ease: FlxEase.quadIn, startDelay: 0.16 / rate});
+		FlxTween.tween(spr, {angle: spr.angle + 540, x: spr.x - 90}, 0.5 / rate);
+		FlxTween.tween(spr, {alpha: 0}, 0.2 / rate, {startDelay: 0.3 / rate, onComplete: function(_)
+		{
+			play.remove(spr, true);
+			spr.destroy();
+		}});
+	}
+
 	function dodge()
 	{
 		dodging = true;
 		canDodge = false;
 		jump = 0;
-		FlxG.sound.play(Paths.sound('qt/dodge01'), 0.8);
+		FlxG.sound.play(Paths.sound(dodgeSound), 0.8);
 		new FlxTimer().start(DODGE_TIME, function(_)
 		{
 			dodging = false;

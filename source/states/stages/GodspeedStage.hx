@@ -175,7 +175,7 @@ class GodspeedStage extends SonicStage
 	/** makeFire: el fuego (atlas animado) que se repite, mas ancho que alto. */
 	function fire(velocity:Float, y:Float, scroll:Float, front:Bool, scaleX:Float = 1.5, scaleY:Float = 3):FlxBackdrop
 	{
-		var back:FlxBackdrop = new FlxBackdrop(null, FlxAxes.X, -5);
+		var back:FlxBackdrop = new objects.EvenBackdrop(null, FlxAxes.X, -5);
 		back.frames = Paths.getSparrowAtlas(IMAGES + 'stage/FIRE 2');
 		back.animation.addByPrefix('idle', 'fire', 24, true);
 		back.animation.play('idle');
@@ -259,7 +259,7 @@ class GodspeedStage extends SonicStage
 		{
 			spr.cameras = [camOther];
 			spr.antialiasing = ClientPrefs.data.antialiasing;
-			if (ClientPrefs.data.hideHud) spr.visible = false;
+			if (Curses.hudHidden()) spr.visible = false;
 			play.add(spr);
 		}
 
@@ -282,7 +282,7 @@ class GodspeedStage extends SonicStage
 	{
 		spr.cameras = [camHUD];
 		spr.antialiasing = ClientPrefs.data.antialiasing;
-		if (ClientPrefs.data.hideHud) spr.visible = false;
+		if (Curses.hudHidden()) spr.visible = false;
 		play.insert(play.members.indexOf(hud.iconBF), spr);
 		return spr;
 	}
@@ -419,7 +419,7 @@ class GodspeedStage extends SonicStage
 
 		// el bot de exeSpeak no se ve en la puntuacion (cpuAssist no es el botplay)
 		var hide:Bool = assist && !wasBot;
-		if (hide != scoreHidden && hud != null && !ClientPrefs.data.hideHud)
+		if (hide != scoreHidden && hud != null && !Curses.hudHidden())
 		{
 			scoreHidden = hide;
 			hud.scoreText.visible = !hide;

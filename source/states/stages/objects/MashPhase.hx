@@ -91,7 +91,7 @@ class MashPhase
 		time += elapsed * play.playbackRate;
 		var all:Float = seconds + play.warnAhead();
 		var pressed:Bool = false;
-		if (play.cpuControlled)
+		if (play.autoMechanics)
 		{
 			bot += elapsed * 5;
 			if (bot >= 1 && !noDodge)

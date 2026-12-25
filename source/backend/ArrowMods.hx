@@ -3,6 +3,8 @@ package backend;
 import objects.Note;
 import objects.StrumNote;
 
+using StringTools;
+
 /**
  * Modcharts de las flechas por pasos (22/12/2026, bloque 5 de PLAN_CORRECCIONES_W1_W3.md). Es nuestra version pequena del `modManager` de
  * Mew4Mew (docs/MODS_ORIGEN.md): una tabla de eventos `set` / `ease` (paso, modificador, valor) que el escenario escribe y esta clase
@@ -20,6 +22,16 @@ import objects.StrumNote;
  *  - `shake`: cada flecha tiembla por su cuenta (1 = 14 px; la risa de Laughing Fit, 24/12/2026).
  *  - `spin`: la flecha (solo el dibujo de la receptora) gira esos grados.
  *  - `circle`: la fila da vueltas en circulo (1 = `CIRCLE` px de radio); `circleTurn` = por donde va, en vueltas. Cada carril, 1/16 de vuelta detras.
+ * **Por fila** (24/12/2026, para portar el movimiento de Unbeatable tal cual): el nombre acaba en `#0` (la del jugador) o `#1` (la del rival), y las
+ * formulas son las de Mario's Madness (`source/modchart/modifiers`):
+ *  - `center`: la fila va al centro de la pantalla (0 a 1; su `opponentSwap` 0.5).  `flip`: abre o da la vuelta a la fila (-1 = el doble de abierta).
+ *  - `lane1X`, `lane2X`: mueve en horizontal solo ese carril, en px.  `wave`: su `tipsy`.  `kick`: su `beat` (con el tiron de las notas).
+ *  - `middleY`: a media altura.  `split`: los carriles 2 y 3 llegan del otro lado.  `grow`: flechas mas grandes (0.625 = su `mini` -0.625).
+ *  - `punch`: golpe de zoom desde el centro (su `transformZ`).
+ *  - `sway`, `brake`, `boost`, `ripple`: el `drunk`, `brake`, `boost` y `wave` de FunkinModchart (la libreria de los mods de Codename; Swing's Hell
+ *    Tequilla): la fila y sus notas se mecen, las notas frenan al llegar, salen disparadas o van a tirones. En la flecha valen 0.
+ *  - `alpha`, `alpha0`..`alpha3`: apaga la fila o un carril (1 = no se ve). `sudden`: sus notas aparecen ya cerca (a media pantalla). Esto se cumple
+ *    tambien con la carta o el bloque morado: lo que la cancion esconde sigue escondido.
  * Lo que mueve a las notas (la espiral y la onda del `drunk`) lo pide `Note.followStrumNote` por `ArrowMods.current`; el resto son
  * posiciones de las flechas, y las notas las siguen solas. La vista de la fila nunca se sale de la pantalla (`LIMIT`).
  *
@@ -61,6 +73,11 @@ class ArrowMods
 	/** Lo que el escenario ha corrido cada fila hacia un lado (`slide`). */
 	var shift:Array<Float> = [0, 0];
 	var wasOff:Bool = true;
+	/** Hay modificadores por fila (`nombre#0`): los pasos son los de la cancion, con sus cambios de BPM. */
+	var perLine:Bool = false;
+	/** Paso del primer `alpha`: antes no se toca la opacidad (las flechas aun estan entrando). */
+	var alphaFrom:Float = Math.POSITIVE_INFINITY;
+	var baseScale:Array<Array<Float>> = [];
 
 	public function new(play:PlayState)
 	{
@@ -85,6 +102,7 @@ class ArrowMods
 		lines = [play.playerStrums.members, mirrorOpponent ? play.opponentStrums.members : []];
 		baseX = [for (line in lines) [for (s in line) s == null ? 0.0 : s.x]];
 		baseY = [for (line in lines) [for (s in line) s == null ? 0.0 : s.y]];
+		baseScale = [for (line in lines) [for (s in line) s == null ? 1.0 : s.scale.x]];
 		started = true;
 	}
 
@@ -110,7 +128,11 @@ class ArrowMods
 	function list(mod:String):Array<ModEvent>
 	{
 		var l:Array<ModEvent> = events.get(mod);
-		if (l == null) events.set(mod, l = []);
+		if (l == null)
+		{
+			events.set(mod, l = []);
+			if (mod.indexOf('#') > -1) perLine = true;
+		}
 		return l;
 	}
 
@@ -147,6 +169,23 @@ class ArrowMods
 		ease(at, at + len, mod, 0, easeName);
 	}
 
+	/** Como `set`, para una fila (0 el jugador, 1 el rival) o las dos (-1). */
+	public function setLine(step:Float, mod:String, value:Float, who:Int = -1)
+	{
+		for (li in 0...2) if (who < 0 || who == li) set(step, '$mod#$li', value);
+		if (mod.startsWith('alpha')) alphaFrom = Math.min(alphaFrom, step);
+	}
+
+	/** Como `ease`, para una fila o las dos. */
+	public function easeLine(from:Float, to:Float, mod:String, value:Float, easeName:String, who:Int = -1)
+	{
+		for (li in 0...2) if (who < 0 || who == li) ease(from, to, '$mod#$li', value, easeName);
+		if (mod.startsWith('alpha')) alphaFrom = Math.min(alphaFrom, from);
+	}
+
+	inline function vl(mod:String, li:Int):Float
+		return v(li == 0 ? mod + '#0' : mod + '#1');
+
 	inline function v(mod:String):Float
 	{
 		var x:Null<Float> = vals.get(mod);
@@ -155,7 +194,7 @@ class ArrowMods
 
 	// ------------------------------------------------------------------ cada fotograma
 	function songStep():Float
-		return Conductor.songPosition / (stepMs > 0 ? stepMs : Conductor.stepCrochet);
+		return perLine ? Conductor.getStep(Conductor.songPosition) : Conductor.songPosition / (stepMs > 0 ? stepMs : Conductor.stepCrochet);
 
 	/** Lo que dura un paso de la tabla, en ms, si la cancion cambia de BPM (Cataclysm, Unbeatable): fijo, el de cuando se escribio. */
 	public var stepMs:Float = 0;
@@ -168,6 +207,7 @@ class ArrowMods
 	{
 		if (waiting && play.startedCountdown && play.playerStrums.length > 0) place();
 		if (!started || play.paused) return;
+		if (perLine) applyAlpha();
 		var off:Bool = blocked() || Conductor.songPosition < 0 || !play.startedCountdown;
 		if (off && Cards.on('purple'))
 		{
@@ -177,6 +217,7 @@ class ArrowMods
 		}
 		if (off)
 		{
+			if (perLine) for (line in lines) for (strum in line) if (strum != null) strum.downScroll = ClientPrefs.data.downScroll;
 			strength = 0; // el bloque morado: lo hace PlayState; al acabar volvemos subiendo
 			wasOff = true;
 			return;
@@ -247,8 +288,60 @@ class ArrowMods
 				strum.x = bx + shift[li] + dx * s;
 				strum.y = by + dy * s;
 				strum.angle = (v('spin') * (li == 0 ? 1 : -1) + tilt) * s;
+				if (perLine) applyLine(strum, li, i, step, time);
 			}
 		}
+	}
+
+	/** Los modificadores por fila, encima de lo demas. Sin tope: aqui las posiciones son las del mod. */
+	function applyLine(strum:StrumNote, li:Int, i:Int, step:Float, time:Float)
+	{
+		var s:Float = strength;
+		var lane:Int = i % 4;
+		var middle:Bool = ClientPrefs.data.middleScroll;
+		var other:Null<Float> = baseX[1 - li] == null ? null : baseX[1 - li][i];
+		var center:Float = middle ? baseX[0][i] : (baseX[li][i] + (other == null ? baseX[li][i] : other)) / 2;
+		var dx:Float = (center - baseX[li][i]) * vl('center', li);
+		dx += Note.swagWidth * 2 * (1.5 - lane) * vl('flip', li) + (lane == 1 || lane == 2 ? vl('lane${lane}X', li) : 0);
+		dx += vl('kick', li) * 40 * kickAmount(step / 4) + vl('sway', li) * 56 * Math.cos(time + lane * 0.2);
+		strum.x += dx * s;
+		strum.y += vl('wave', li) * Math.cos(time * 1.2 + lane * 1.8) * Note.swagWidth * 0.4 * s;
+		strum.y = FlxMath.lerp(strum.y, FlxG.height / 2 - 56, vl('middleY', li) * s);
+		strum.downScroll = ClientPrefs.data.downScroll != (lane > 1 && vl('split', li) > 0.5);
+		var zoom:Float = 1 / (1 - vl('punch', li) * s);
+		if (zoom != 1)
+		{
+			strum.x = (strum.x + strum.width / 2 - FlxG.width / 2) * zoom + FlxG.width / 2 - strum.width / 2;
+			strum.y = (strum.y + strum.height / 2 - FlxG.height / 2) * zoom + FlxG.height / 2 - strum.height / 2;
+		}
+		var size:Float = baseScale[li][i] * (1 + vl('grow', li) * s) * zoom;
+		strum.scale.set(size, size);
+	}
+
+	/** El golpe del `beat` del mod: sube en 0,3 de pulso, baja en 0,4, y cambia de lado en cada pulso. */
+	function kickAmount(beat:Float):Float
+	{
+		beat += 0.3;
+		var phase:Float = beat - Math.floor(beat);
+		if (phase >= 0.7) return 0;
+		var amount:Float = phase < 0.3 ? Math.pow(phase / 0.3, 2) : 1 - Math.pow((phase - 0.3) / 0.4, 2);
+		return Math.floor(beat) % 2 == 0 ? -amount : amount;
+	}
+
+	/** La opacidad de cada flecha (las notas la copian de la suya). Va aunque el movimiento este parado. */
+	function applyAlpha()
+	{
+		var step:Float = songStep();
+		if (Conductor.songPosition < 0 || step < alphaFrom) return;
+		for (mod in events.keys()) if (mod.startsWith('alpha') || mod.startsWith('center')) vals.set(mod, valueAt(mod, step));
+		for (li => line in lines)
+			for (i => strum in line)
+			{
+				if (strum == null) continue;
+				var base:Float = 1;
+				if (li == 1) base = !ClientPrefs.data.opponentStrums ? 0 : (ClientPrefs.data.middleScroll ? FlxMath.lerp(0.35, 1, vl('center', li)) : 1);
+				strum.alpha = base * (1 - vl('alpha', li)) * (1 - vl('alpha${i % 4}', li));
+			}
 	}
 
 	/**
@@ -278,9 +371,61 @@ class ArrowMods
 		}
 		var dr:Float = v('drunk');
 		if (dr != 0) wx += dr * 52 * (Math.sin(time * 2.2 + lane * 1.1 + d * 0.0085) - Math.sin(time * 2.2 + lane * 1.1));
+		if (perLine)
+		{
+			var li:Int = note.mustPress ? 0 : 1;
+			var kick:Float = vl('kick', li);
+			if (kick != 0) wx += mirror * kick * 40 * kickAmount(songStep() / 4) * (Math.sin(d / 30 + Math.PI / 2) - 1);
+			var sway:Float = vl('sway', li);
+			var brake:Float = vl('brake', li);
+			var boost:Float = vl('boost', li);
+			var ripple:Float = vl('ripple', li);
+			if (sway != 0 || brake != 0 || boost != 0 || ripple != 0)
+			{
+				var speed:Float = Math.max(0.1, play.songSpeed * note.multSpeed);
+				var away:Float = (ClientPrefs.data.downScroll ? -distance : distance) / speed; // lo que falta, sin la velocidad de la cancion
+				wx += mirror * sway * 56 * (Math.cos(time + lane * 0.2 + away / 72) - Math.cos(time + lane * 0.2));
+				var move:Float = pull(away, brake, boost, ripple);
+				wy += ClientPrefs.data.downScroll ? -move : move;
+				if (note.isSustainNote)
+				{
+					var grow:Float = (pull(away + 8, brake, boost, ripple) - pull(away - 8, brake, boost, ripple)) / 16;
+					if (brake != 0 || boost != 0 || ripple != 0) stretch(note, 1 + strength * grow / speed);
+					// cada trozo se inclina para enlazar con el siguiente: sin esto, la nota larga sale a escalones
+					var slope:Float = -strength * sway * 56 / 72 * Math.sin(time + lane * 0.2 + away / 72) / Math.max(0.2, speed + strength * grow);
+					note.angle = Math.atan(slope) * flixel.math.FlxAngle.TO_DEG * (ClientPrefs.data.downScroll ? 1 : -1);
+				}
+			}
+			// su `sudden` 2 con `stealth` 0,5: no se ven hasta media pantalla y aparecen en 30 px
+			var sudden:Float = vl('sudden', li);
+			if (sudden > 0 && !note.isSustainNote || sudden > 0 && !note.wasGoodHit) note.alpha *= 1 - sudden * FlxMath.bound((d - 360) / 30, 0, 1);
+		}
 		wx *= mirror * strength;
 		wy *= strength;
 	}
+
+	/** Lo que se acercan (menos de 0) o se alejan las notas que estan a `d` px, con las formulas de FunkinModchart. */
+	static function pull(d:Float, brake:Float, boost:Float, ripple:Float):Float
+	{
+		var out:Float = 0;
+		if (boost != 0) out += FlxMath.bound(0.75 * boost * (d * 1.5 / ((d + 600) / 720) - d), -400, 400);
+		if (brake != 0) out += FlxMath.bound(0.75 * brake * (d * d / 720 - d), -400, 400);
+		if (ripple != 0) out += ripple * 20 * Math.sin(d / 96);
+		return out;
+	}
+
+	/** Un trozo de nota larga, tan largo como el hueco que tiene ahora: si no, al frenar se amontonan y al correr quedan sueltos. */
+	function stretch(note:Note, by:Float)
+	{
+		if (note.animation.curAnim == null || note.animation.curAnim.name.endsWith('end')) return;
+		if (!note.extraData.exists(PIECE)) note.extraData.set(PIECE, note.scale.y);
+		var size:Float = note.extraData.get(PIECE) * FlxMath.bound(Math.abs(by), 0.12, 3);
+		if (Math.abs(size - note.scale.y) < 0.001) return;
+		note.scale.y = size;
+		note.updateHitbox();
+	}
+
+	static inline final PIECE:String = 'arrowModsPiece';
 }
 
 typedef ModEvent =

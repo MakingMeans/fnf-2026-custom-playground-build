@@ -110,3 +110,5 @@ mewCutie
 mewSchool
 mewNight
 killbind-garage
+pandemonium
+bikini-pool-parti
