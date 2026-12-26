@@ -271,7 +271,8 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   no), y notas trampa GhostNote/HorrorNote. La primera vez de cada cosa sale un aviso en inglés (revisión del 16/12/2026).
 - SteamUnlocked: batalla en la que Isaac se mueve con las acciones de nota y esquiva filas y columnas (−0,5 por golpe; las
   cartas valen en los corazones con `CardLife`).
-- Barnacles: sin mecánicas de juego; vídeo de entrada de 24,5 s y, en el paso 3820, uno de 14 vídeos al azar que acaba la
+- Barnacles: sin mecánicas de juego; vídeo de entrada de 24,5 s (se salta manteniendo ESPACIO, como los que abren Trick or Trouble, Pool-Parti, Silly
+  Billy y Dismantle; 26/12/2026) y, en el paso 3820, uno de 14 vídeos al azar que acaba la
   canción (se salta manteniendo ESPACIO, `BarnaclesStage.endCutscene`).
 - Miles de Likes y Pop-a-Corn: sin mecánicas (sustos a pantalla completa en la primera; sin barra de vida a la vista, pero la
   vida cuenta igual).

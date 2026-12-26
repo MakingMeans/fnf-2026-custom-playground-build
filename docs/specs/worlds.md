@@ -85,7 +85,7 @@ funciona: `overworld-map.md`, "Regiones".
   lleva agarres, aunque las de W1 son escaleras (`roads.stone`).
 - Ideas para el mar entre las islas, sin programar: `art/world_sketches/1_IDEAS_MAR.png`.
 
-Los demás (W3, W4, W9-W14 y el Lost World) son **una pantalla fija** de 222x166 px (campo `camera`). W5 (262 px) y W0 (294 px) son
+Los demás (W3, W4, W9-W14 y el Lost World) son **una pantalla fija** de 222x166 px (campo `camera`). W5 (262 px) y W0 (374 px) son
 igual de altos y algo más anchos, y la cámara sigue a BF.
 
 ## La isla de Bowser de W2X
@@ -111,7 +111,7 @@ La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 
 | Mundo | Tema | Orden de los niveles | Castillos | Especial |
 |---|---|---|---|---|
-| `world0` | Meseta roja con 14 tuberías grises y sus carteles, impares arriba y pares abajo | — | Tienda provisional de Gaster (`tienda`, a la izquierda), solo desde que Raymond le quita la de W3 | `tuberia-1`..`tuberia-14` |
+| `world0` | Meseta roja con 14 tuberías grises y sus carteles, impares arriba y pares abajo | — | Tienda provisional de Gaster (`tienda`, en una península a la izquierda que está siempre), solo desde que Raymond le quita la de W3; su agujero y su camino salen la primera vez que se vuelve a W0 | `tuberia-1`..`tuberia-14` |
 | `world1` | Pradera, con tres islotes en el mar | `w1-2` (la casa azul, donde empieza la partida) → `w1-3` → ... → `w1-6` → castillo final → puente → `w1-7` (casa, en el islote) → `w1-8` (en el agua) → W2. Con todas las estrellas: de `w1-2`, `w1-1`; de `w1-8`, `w1-9` (en el anillo de rocas) → castillo del islote → W6 | Let There Be Light, Red Terror | Yellow Switch (`palacio`), lo abre `w1-1`. De la casa se baja a W3X cuando se ha llegado desde allí |
 | `world2` | Volcán marrón con agua: una cascada baja del cráter al mar | `w2-1` → `w2-2` (en el puente) → `w2-3` → castillo → tubería gris, y `w2-4` (en el lago) → `w2-5` (rojo) → `w2-6` → castillo final → tubería verde | Falls Castle, Cliff Castle | Green Switch (`palacio`), justo encima de `w2-5`, que lo abre. Los caminos cerrados están tapados por rocas, menos en el agua |
 | `world3` | Subterráneo con cristales de hielo | `w3-1` → ... → `w3-8` (`w3-3` y `w3-4` rojos, `w3-4` de tierra roja, `w3-1` y `w3-6` de tierra amarilla, `w3-7` casa) → castillo | Avulsion (el nodo se llama como su canción) | Tienda `gaster_w3`, la abre `w3-4`. De `w3-3`, en el puente del río, se nada a la cueva que sale en W6 |
@@ -299,7 +299,7 @@ Igual: elegidas con el usuario, canción por canción.
 | `w12-3` | Ultra Field | «Don't break a single Blue or Orange note»; menos de 17 fallos | — |
 | `castillo` | Trick or Trouble | El danmaku (`castle12`); «Stop at every traffic light»; «Touch 3 trap notes or fewer» | — |
 | `w12-4` | Lunadial | «Don't miss a single knife»; más del 88 % | Moon Dial |
-| `w12-5` | Godspeed | Acabar con más del 50 % de vida; menos de 10 fallos | abre `estrella-w1x` |
+| `w12-5` | Godspeed | Acabar con más del 50 % de vida; menos de 20 fallos | abre `estrella-w1x` |
 
 **W13**
 
@@ -371,7 +371,7 @@ Igual: elegidas con el usuario, canción por canción.
 |---|---|---|---|
 | `x3-1` | So Sorry | «Finish with 8 HP or more»; «Don't touch a single broken heart» | — |
 | `x3-2` | Mew 4 Mew (remix: Mew 4 Mew (Meaner Mix)) | El remix; menos de 25 fallos | Cat Ears |
-| `castillo` | World of Chaos | Combo completo; «Don't touch a single Markov note» | Love Letter (key item) |
+| `castillo` | World of Chaos | Menos de 6 fallos (antes, combo completo: 26/12/2026); «Don't touch a single Markov note» | Love Letter (key item) |
 | `x3-3` | Future Sound | «Don't miss a single clap»; combo de 300 | — |
 
 ## Quién genera cada uno

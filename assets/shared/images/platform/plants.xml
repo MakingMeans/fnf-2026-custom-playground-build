@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="plants.png">
+	<SubTexture name="w1_small0000" x="0" y="0" width="48" height="16"/>
+	<SubTexture name="w1_mid0000" x="49" y="0" width="96" height="64"/>
+	<SubTexture name="w1_big0000" x="146" y="0" width="144" height="80"/>
+	<SubTexture name="w1_pair0000" x="291" y="0" width="192" height="80"/>
+	<SubTexture name="w10_small0000" x="0" y="81" width="48" height="16"/>
+	<SubTexture name="w10_mid0000" x="49" y="81" width="96" height="64"/>
+	<SubTexture name="w10_big0000" x="146" y="81" width="144" height="80"/>
+	<SubTexture name="w10_pair0000" x="291" y="81" width="192" height="80"/>
+	<SubTexture name="patch_w10000" x="0" y="162" width="48" height="16"/>
+	<SubTexture name="patch_w100000" x="49" y="162" width="48" height="16"/>
+	<SubTexture name="patch_w20000" x="98" y="162" width="48" height="16"/>
+	<SubTexture name="patch_chaos0000" x="147" y="162" width="48" height="16"/>
+</TextureAtlas>

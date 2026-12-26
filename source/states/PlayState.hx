@@ -1700,6 +1700,7 @@ class PlayState extends MusicBeatState
 				makeEvent(event, i);
 
 		unspawnNotes.sort(sortByTime);
+		backend.AltPhrases.mark(songData.song, unspawnNotes);
 		generatedMusic = true;
 	}
 
@@ -2020,8 +2021,11 @@ class PlayState extends MusicBeatState
 		health = blockOn('blue') ? health + amount : rosaryStops(health, health - amount);
 	}
 
+	/** Un trozo de la cancion en el que las notas no curan (Crossed Out, mientras dispara Cuphead); se pone junto con `noHealing`. */
+	public var healsOff:Bool = false;
+
 	/** Rosary: el rival no baja la vida del 40 % (los fallos si). Devuelve hasta donde baja de verdad. */
-	inline function rosaryStops(from:Float, to:Float):Float
+	public inline function rosaryStops(from:Float, to:Float):Float
 		return Items.count(Items.ROSARY) > 0 && itemHealRate > 0 ? Math.max(to, Math.min(from, Items.ROSARY_FLOOR)) : to;
 
 	/**
@@ -2122,6 +2126,8 @@ class PlayState extends MusicBeatState
 	 * quitan la mitad. A cambio, el reloj de abajo (`updateHealthClock`).
 	 */
 	public var noHealing:Bool = false;
+	/** Se cura, pero poco (Teto the 31st: solo las largas): la carta naranja vale igual, y nada mas cambia (el, 26/12/2026). */
+	public var scarceHealing:Bool = false;
 
 	/**
 	 * Lo que cobra la carta naranja (24/12/2026): con un 20 % de vida o menos suena sin parar el aviso de tiempo de Touhou 11.
@@ -2674,6 +2680,9 @@ class PlayState extends MusicBeatState
 	/** Segundos sin poder perder vida despues de que salve un 1-Up. */
 	static inline final ITEM_SHIELD:Float = 2;
 	var itemShield:Float = 0;
+	/** Ahora mismo nada quita vida (el respiro de un 1-Up, el Starman): un contador que ha llegado a su tope se mira otra vez cuando acabe. */
+	public inline function shielded():Bool
+		return itemShield > 0;
 	/** Se ha pulsado RESET: es rendirse, y el 1-Up no actua. */
 	var gaveUp:Bool = false;
 
@@ -2717,6 +2726,7 @@ class PlayState extends MusicBeatState
 	/** Los objetos de SMW que cambian la vida, antes de que cambie (set_health). Devuelve la vida que queda de verdad. */
 	function itemsHealth(value:Float):Float
 	{
+		if (itemsPaid) return value;
 		if (value >= health || itemHealRate <= 0 || gaveUp || replaying || !itemsWorking()) return value;
 		if (special != null && special.protects(health, value)) return health;
 		if (mushroomLeft > 0)
@@ -2731,7 +2741,7 @@ class PlayState extends MusicBeatState
 				if (cardHud != null) cardHud.useItem(Items.SUPER_MUSHROOM);
 			}
 		}
-		if (value < health && value > 0 && value <= Items.PARA_HEALTH && parasUsed < Items.count(Items.PARACETAMOL))
+		if (value < health && value > lifeFloor && value <= lifeFloor + Items.PARA_HEALTH && parasUsed < Items.count(Items.PARACETAMOL))
 		{
 			parasUsed++;
 			value = Math.max(value, Items.PARA_TO);
@@ -2739,15 +2749,88 @@ class PlayState extends MusicBeatState
 			if (ClientPrefs.data.flashing) camOther.flash(0x80F8F8F8, 0.4);
 			if (cardHud != null) cardHud.useItem(Items.PARACETAMOL);
 		}
-		if (value < health && value > 0 && value <= Items.STAR_HEALTH && starsUsed < Items.count(Items.STARMAN))
+		if (value < health && value > lifeFloor && value <= lifeFloor + Items.STAR_HEALTH && starsUsed < Items.count(Items.STARMAN))
 		{
 			starsUsed++;
 			starTime = Items.STAR_SECONDS;
 			itemShield = Math.max(itemShield, Items.STAR_SECONDS);
-			FlxG.sound.play(Paths.sound('danmaku/spell'));
+			FlxG.sound.play(Paths.sound('s3k/super'));
 			if (cardHud != null) cardHud.flickerItem(Items.STARMAN, Items.STAR_SECONDS);
 		}
 		return value;
+	}
+
+	/** Los objetos ya han dicho lo suyo de este golpe: el resto de la bajada no vuelve a preguntar. */
+	var itemsPaid:Bool = false;
+
+	/**
+	 * Un golpe que baja la vida poco a poco (26/12/2026). Con un tween hacia una vida fija, lo que paraba un objeto en un fotograma se lo llevaba el siguiente: el
+	 * Super Mushroom, el Real Like y el Paracetamol se gastaban para nada. Aqui los objetos contestan una vez, al golpe entero, y baja lo que quede. Null si no baja.
+	 */
+	public function smoothHealth(change:Float, time:Float, ?ease:Float->Float):FlxTween
+	{
+		if (change < 0)
+		{
+			if (itemShield > 0 && !gaveUp) return null;
+			var before:Float = health;
+			var to:Float = Items.active.length > 0 ? itemsHealth(before + change) : before + change;
+			if (to >= before)
+			{
+				if (to > before) health = to;
+				return null;
+			}
+			change = to - before;
+		}
+		var done:Float = 0;
+		return FlxTween.num(0, 1, time, {ease: ease}, function(v:Float)
+		{
+			var step:Float = change * (v - done);
+			done = v;
+			itemsPaid = true;
+			health += step;
+			itemsPaid = false;
+		});
+	}
+
+	/** Baja la vida hasta el tope de una cancion que no deja curar: no es un golpe, los objetos no lo paran. */
+	public function capHealth(to:Float)
+	{
+		if (health <= to) return;
+		itemsPaid = true;
+		health = to;
+		itemsPaid = false;
+	}
+
+	/** Se pierde ya, sin que lo pare nada: la cancion ya esta parada (Fatality). */
+	public function loseNow()
+	{
+		gaveUp = true;
+		health = 0;
+	}
+
+	/** Super Mushroom en una vida contada en unidades: si le queda para una de `amount` (0 a 2), la paga el. */
+	public function mushroomTakes(amount:Float):Bool
+	{
+		if (mushroomLeft < amount - 0.001) return false;
+		mushroomLeft -= amount;
+		if (mushroomLeft < amount - 0.001)
+		{
+			mushroomLeft = 0;
+			FlxG.sound.play(Paths.sound('danmaku/damage'), 0.7);
+			if (cardHud != null) cardHud.useItem(Items.SUPER_MUSHROOM);
+		}
+		return true;
+	}
+
+	/** Lo que multiplican los objetos lo que cura una nota (Fire Flower, Glow Stick, Leek, Dark Emerald). */
+	public function noteHeal(note:Note):Float
+		return flowerHeal(note) * (special != null ? special.healMultiplier(note) : 1);
+
+	/** Una nota que lleva el escenario (las de ESPACIO): cuenta para los objetos como las demas. `note.rating` ya esta puesto. */
+	public function stageNoteHit(note:Note)
+	{
+		if (Items.active.length > 0) itemsNoteHit(note);
+		if (special != null) special.noteHit(note);
 	}
 
 	/** Una nota (no un trozo de larga) bien tocada: lo que hacen con ella los objetos de SMW. `note.rating` ya esta puesto. */
@@ -4388,11 +4471,20 @@ class PlayState extends MusicBeatState
 	 */
 	public function stageMiss(damage:Float, score:Int = 10)
 	{
+		missSpared = false;
 		if (Items.active.length > 0) itemsFirstMiss();
 		if (!endingSong) songMisses++;
-		if (eraseMiss()) return;
+		if (eraseMiss())
+		{
+			missSpared = true;
+			return;
+		}
 		if (Items.count(Items.NOTE_BLOCK) < 1) combo = 0;
-		if (special != null && damage > 0 && special.takeMiss()) damage = 0;
+		if (special != null && damage > 0 && special.takeMiss())
+		{
+			damage = 0;
+			missSpared = true;
+		}
 		else if (curses != null && !endingSong) curses.missed();
 		health -= damage;
 		songScore -= score;
@@ -4400,6 +4492,10 @@ class PlayState extends MusicBeatState
 		totalPlayed++;
 		RecalculateRating(true);
 	}
+
+	/** Un golpe por dejar pasar una nota que no cuenta como fallo (las naranjas de Gorefield): lo borra una goma o se lo queda un anillo. */
+	public function spareMiss():Bool
+		return eraseMiss() || special != null && special.takeMiss();
 
 	/** Eraser: los primeros fallos no quitan vida, ni puntos, ni el combo, ni precision; si cuentan como fallos (misiones). */
 	function eraseMiss():Bool
@@ -4468,7 +4564,7 @@ class PlayState extends MusicBeatState
 			else subtract = note.missHealth * (Items.freeCards() ? 1 : 3);
 		}
 		// carta naranja: donde no se puede curar, los fallos quitan la mitad
-		if (noHealing && Cards.on('orange')) subtract *= 0.5;
+		if ((noHealing || scarceHealing) && Cards.on('orange')) subtract *= 0.5;
 		// carta amarilla: donde la vida es un contador en pantalla, un fallo no cuesta nada o cuesta el doble
 		if (rollMisses && subtract > 0) subtract *= backend.CardLife.roll();
 
@@ -4621,6 +4717,7 @@ class PlayState extends MusicBeatState
 
 				if(char != null)
 				{
+					if (note.altPhrase && note.animSuffix.length < 1 && char.hasAnimation(animToPlay + '-alt')) animToPlay += '-alt';
 					var canPlay:Bool = true;
 					if(note.isSustainNote)
 					{
@@ -4661,7 +4758,8 @@ class PlayState extends MusicBeatState
 			}
 			var gainHealth:Bool = true; // prevent health gain, *if* sustains are treated as a singular note
 			if (guitarHeroSustains && note.isSustainNote && !sustainsHeal) gainHealth = false;
-			if (gainHealth) health += note.hitHealth * healthGain * blueHeal() * flowerHeal(note) * (special != null ? special.healMultiplier(note) : 1);
+			// una nota trampa quita vida (hitHealth < 0): lo que cura mas no puede hacer que quite mas (Trick or Trouble)
+			if (gainHealth && !healsOff) health += note.hitHealth < 0 ? note.hitHealth : note.hitHealth * healthGain * blueHeal() * noteHeal(note);
 			if (!note.isSustainNote && Items.active.length > 0) itemsNoteHit(note);
 			if (!note.isSustainNote && special != null) special.noteHit(note);
 			if (noHealing && blockOn('orange') && !note.isSustainNote) health += 0.023; // bloque naranja: aqui si se cura

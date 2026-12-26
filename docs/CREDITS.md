@@ -346,8 +346,14 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 - La hoja de Yoshi (`art/overworld_source/smw_yoshi.png`) la dio el usuario el 20/12/2026; la recortó **Sonikku** ("No credit needed", dice la
   hoja, pero se cita). De ahí sale el huevo de Yoshi.
 - **Niveles de plataformas** (25/12/2026): los suelos, fondos, puertas y muelles salen de las hojas de SMW que dio el usuario (`art/platform_source/`), casi todas recortadas por **Barack Obama** (firma de las hojas). El BF pixel,
-  el fondo y la música Basement y los sonidos, de *Petrifying Plumbers* (`power-star-archives`). **Raymond en SMW es la Reimu de Hartflip0218** («Please give credit if used»), recoloreada. La música: *Hero of Ice Fairy*, *Vs Sonic.exe*,
+  el fondo y la música Basement y los sonidos de siempre (salto, muelle, puerta, caída...), de *Petrifying Plumbers* (`power-star-archives`). **Raymond en SMW es la Reimu de Hartflip0218** («Please give credit if used»), recoloreada, y **Marisa**, la de su misma hoja. La música: *Hero of Ice Fairy*, *Vs Sonic.exe*,
   *Friday Night Dustin'* y *Amazing!Oneshots*; la tabla, en `docs/specs/platforming.md`.
+- Las **monedas** de los niveles de plataformas (26/12/2026): el dibujo y sus destellos, de *Super Mario World* (Nintendo), de la hoja que dio el usuario; el sonido, el de *Mario's Madness V2*.
+- **Celeste** (26/12/2026; *Celeste*, de Maddy Makes Games / Extremely OK Games), de las carpetas de sonidos y sprites que dio el usuario: los **sonidos** de los niveles de plataformas que antes no existían (pasos y caídas
+  según el suelo, agacharse, chapoteo, vuelta, ambientes y los de cada pieza: cristales, burbujas, muelles de pared, bloques, casetes, nubes, tentáculos, pluma, llaves, puertas, interruptores, bloque con flecha y bloque con cara, la muerte, el aleteo de la puerta de Hakurei II y la voz de Marisa allí)
+  y los **dibujos** de esas piezas (`images/platform/celeste.png` y `celeste_tiles.png`; `tools/build_platform_celeste.py` dice qué es cada uno). También son de Celeste las ideas de esas mecánicas.
+- **Sonic the Hedgehog 3** (SEGA), dos sonidos elegidos por el usuario (26/12/2026) de su paquete, **extraídos por Mr Lange**: el del punto de control (`sounds/platform/check.ogg`, S3K_63) y el de la aparición de Raymond en
+  Hakurei II (`appear.ogg`, S3K_9C).
 - Como referencia de diseño (no está en el juego) se usó el mapa completo de SMW de Rick N. Bruns
   (vgmaps.com / snesmaps.com).
 
@@ -369,7 +375,11 @@ que documenta thtk). Todas son de ZUN:
 - *Dullahan Under the Willows* (Touhou 14, *Double Dealing Character*): W10.
 - *Illusionary White Traveler* (Touhou 16, *Hidden Star in Four Seasons*): W11.
 - *The Lake Reflects the Cleansed Moonlight* (Touhou 15, *Legacy of Lunatic Kingdom*): W12.
-- *Extend Ash ~ Person of Hourai* (Touhou 8, *Imperishable Night*): W13.
+- *Extend Ash ~ Person of Hourai* (Touhou 8, *Imperishable Night*): W13 cuando arde.
+- *Love-Colored Master Spark* (Touhou 8, *Imperishable Night*): la carrera contra Marisa, en Hakurei II.
+- *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (Touhou 11, *Subterranean Animism*): el incendio de Cataclysm.
+- Niveles de plataformas: *Spring Lane ~ Colorful Path* y *White Flag of Usa Shrine* (Touhou 9, *Phantasmagoria of Flower View*), *Walking the Streets of a Former Hell* y *Green-Eyed Jealousy* (Touhou 11).
+- *Aldea silenciosa* (幽寂村落, de *Hero of Ice Fairy*): W13 apagado. La eligió él el 26/12/2026.
 - *The Shining Needle Castle Sinking in the Air* (Touhou 14, *Double Dealing Character*): W14.
 - *Eastern Mystical Dream ~ Ancient Temple* (Touhou 7, *Perfect Cherry Blossom*): W1X.
 - *The Young Descendant of Tepes* (Touhou 6, *The Embodiment of Scarlet Devil*): W2X.
@@ -408,8 +418,8 @@ Reimu Hakurei, Marisa Kirisame y Daiyousei son de *Touhou Project* (ZUN / Team S
 - Los rótulos, mensajes, cifras y adornos del **HUD del danmaku** son de *Touhou 11 ~ Subterranean Animism* (ZUN / Team Shanghai Alice; «Bomb» y «Point», compuestos con sus letras). La letra de las frases es **Touhou Biolinum**, la del
   parche inglés de thpatch: Linux Biolinum (Philipp H. Poll, Libertine Open Fonts Project; SIL OFL / GPL con excepción de fuentes) con retoques.
 - La tela, las tarjetas, las alas del marco y el cartel «Clear'd!» de las **pantallas de elegir nivel, jugable y traje** del danmaku son también de *Touhou 11* (ZUN / Team Shanghai Alice), con el rotulado del parche en inglés de la comunidad.
-- Los **sprites de combate y las balas** del danmaku (23/12/2026) son de *Touhou 6* a *Touhou 11* (ZUN / Team Shanghai Alice): jefas, hadas, enemigos, proyectiles y objetos. Reimu y Marisa, y el juego entero de dibujos «Original», son dibujos nuevos hechos con GPT para este juego; se elige entre los dos con «Danmaku Sprites».
-- Los sprites de combate de los personajes, sus balas, los 35 objetos y los cinco castillos en ruinas de W1X los dibujó GPT para este juego.
+- Los **sprites de combate y las balas** del danmaku (23/12/2026) son de *Touhou 6* a *Touhou 11* (ZUN / Team Shanghai Alice): jefas, hadas, enemigos, proyectiles y objetos. Los dibujos de antes, hechos con GPT para este juego y de Tales of Danmaku, ya no están en él (26/12/2026).
+- Los 35 objetos y los cinco castillos en ruinas de W1X los dibujó GPT para este juego.
 - Fuente **Sburbits**: JewishDanny (2023), basada en *Courierstuck* de ducdat0507 (FontStruct); Open Font License.
 - Fuente **Press Start 2P**: CodeMan38 (The Press Start 2P Project Authors, 2012); SIL Open Font License 1.1.
 - Importado con `tools/ports/tales_of_danmaku.py` (los sprites, con `tools/build_danmaku.py`).
@@ -459,6 +469,7 @@ Reimu Hakurei, Marisa Kirisame y Daiyousei son de *Touhou Project* (ZUN / Team S
 ## Correcciones del 24/12/2026
 
 - **Raymond**: los dibujos nuevos los hizo GPT con el diseño del usuario; el ojo cerrado del hartazgo, rehecho sobre el suyo.
+- **Viñetas de los finales** (`images/raymond/vignettes/`): hechas por el usuario con Gemini (25 y 26/12/2026) a partir de sus bocetos; aquí solo se limpian y se le quita la cara a BF.
 - **Secciones de alma**: lanzas, fuego, arañas, rosquillas, cruasanes, Gaster Blaster, las almas de colores y sus sonidos son de *Undertale* (Toby Fox), por
   `Giaxeri/Determination-Battle-Simulator` (los originales, en `art/soul_source/`). El hielo y el huevo son nuestros, y los patrones también.
 - **Hojas de dibujo**: la idea es de *Vs FrickBears 3*; el papel, el lápiz, los dibujos y los sonidos son nuestros (`tools/build_sketches.py`).
@@ -472,7 +483,6 @@ Reimu Hakurei, Marisa Kirisame y Daiyousei son de *Touhou Project* (ZUN / Team S
 - **Tienda de Tetoling**: las 100 Tetos con ropa distinta, de la hoja que pasó el usuario; su música, `rabbit-time`. El BF, el micrófono y las notas del quiz, del juego y de sus mods.
 - **Música de Raymond y sus batallas** (`tools/story_music.py`): *Touhou 6 a 11* (ZUN), *Hero of Ice Fairy* y mods que ya estaban (Whitty, Doki Doki Takeover, Hex, Dustin), uno por escena; la tabla, en `docs/specs/raymond.md`.
 - **La caída del puente de W12**: el sonido `snd_closet_fall`, de *DELTARUNE* (Toby Fox), de la copia del usuario.
-- **El incendio de W13** (`tools/build_world13_cold.py`): los tres sonidos del fuego, de *Trollge* y del juego base de `ogmod`, y de *Mario's Madness* V2.
 - **Barra de los contadores** (`images/meters`): la barra de rabia de *V.S. Whitty X-PANSION* (Overhead Pico Mix), en cinco colores; los iconos de encima, nuestros, a su estilo.
 - **Letras de la tienda de Femme** (`tools/build_shops.py`): Noto Serif SC (Adobe y Google) y Barlow (The Barlow Project Authors), recortadas; las dos, SIL Open Font License 1.1.
 - **Créditos largos** (`tools/build_staff_roll.py`): la música (`creditsroll`), la letra (`sonic4.ttf`, que es Eurostile, de URW) y la idea de los fondos, de *Vs Sonic.EXE* (restauración del Unofficial Dev Team). Las capturas son de esta build.
@@ -492,3 +502,45 @@ Reimu Hakurei, Marisa Kirisame y Daiyousei son de *Touhou Project* (ZUN / Team S
 
 - `OfferingBox.exe` lleva dentro el cargador de **WebView2** de Microsoft (licencia tipo BSD, en el paquete `Microsoft.Web.WebView2` de nuget.org).
 - La lasaña de Cataclysm, la tarjeta del quiz de Mesmerizer y sus fichas son de GPT. Los demás (corazones, pastillas, nubes, pinchos, llave, risas...), nuestros.
+
+## Códigos de la tele (26/12/2026)
+
+Los vídeos e imágenes de los códigos libres, de las publicaciones de X que eligió el usuario. Son de sus autores (muchos, memes que a su vez usan dibujos
+de otros: *Touhou*, *Re:Zero*, *Frieren*, *Gumball*, FNF...).
+
+| Código | Cuenta | Publicación |
+|---|---|---|
+| HAPPY CRIMA | @Nefereeta | https://x.com/Nefereeta/status/2136350815183052917 |
+| CARRIED AWAY | @uno_muraisu | https://x.com/uno_muraisu/status/2136467239041966346 |
+| CRIMA AGAIN | @amai_no_eat | https://x.com/amai_no_eat/status/2136396034775593306 |
+| GARF GARF | @BejnyGregory | https://x.com/BejnyGregory/status/2135155528204456258 |
+| REIMUS SPURT | @TheDailyFUMO | https://x.com/TheDailyFUMO/status/2132625155759235307 |
+| JUSTICE | @wessadilla | https://x.com/wessadilla/status/2132137389397275030 |
+| PTSD TEIOSAN | @HanakoHakurei | https://x.com/HanakoHakurei/status/2131679473908973925 |
+| RESURRECTION F | @GabrielitoKun | https://x.com/GabrielitoKun/status/2131530673483579462 |
+| GOOD END | @MemesEsquizo | https://x.com/MemesEsquizo/status/2127955001796686031 |
+| FATHERSON | @TradCathKeng | https://x.com/TradCathKeng/status/2127262596311200109 |
+| KEYSKEYS | @Somekindofgator | https://x.com/Somekindofgator/status/2126745666387148992 |
+| TOKEN | @Sebascrz8 | https://x.com/Sebascrz8/status/2123426234529124592 |
+| FRIENDLY FISH | @Jacoboecraft | https://x.com/Jacoboecraft/status/2120302265642672293 |
+| REMILIA NOT EMILIA | @WhiteTulipan (en el propio vídeo: audio de @2huDrew, vídeo de @PhanthakanXD) | https://x.com/WhiteTulipan/status/2117190316747006090 |
+| TSUNDERE | @s1rb4t (en el propio vídeo: TikTok de @2d.stup0t) | https://x.com/s1rb4t/status/2114323830386876800 |
+| PLUSH ARMY | @nora26056 | https://x.com/nora26056/status/2110145163804754170 |
+| DISCARDED | @ModModFNF | https://x.com/ModModFNF/status/2109514479834968191 |
+| SUBA CIRNO BAKA 4000 | @deinlojr | https://x.com/deinlojr/status/2097673627281904041 |
+| BEST MOVIE | @Gabriel1830207 | https://x.com/Gabriel1830207/status/2094581248517632375 |
+| HELIOS | @xDaitakuHeliosx | https://x.com/xDaitakuHeliosx/status/2093592962555077023 |
+| FERNFERN | @FRIERENjp | https://x.com/FRIERENjp/status/2088792867066306924 |
+| THIS MOD? | @vivoplt | https://x.com/vivoplt/status/2087873664687738942 |
+| 3 FORMS | @CepixLCP | https://x.com/CepixLCP/status/2086265885732257800 |
+| NUMBER | @PythonPr | https://x.com/PythonPr/status/2083875457288814893 |
+| STEAM SALE | @SoloEnSteam | https://x.com/SoloEnSteam/status/2072121650720506039 |
+| POOR JAPAN | @SportsGenial | https://x.com/SportsGenial/status/2072148706367832113 |
+| DINGDONG | @Exo_0200 | https://x.com/Exo_0200/status/2126934269322838201 |
+| SPIDERS | *Gorefield* V2: el vídeo de su código | — |
+
+## Incendio de W13 (26/12/2026)
+
+- **Muro de fuego**: *Sonic the Hedgehog 3* (SEGA / Sonic Team), el de Angel Island; hoja recortada por **Paraemon**. La mandó el usuario.
+- **Sonidos del fuego** (prende, ruge, crepita y se va): *Sonic 3 & Knuckles* (SEGA), extraídos por **Mr Lange**. Los mandó el usuario.
+- **Otros sonidos de *Sonic 3 & Knuckles*** (SEGA; extraídos por **Mr Lange**): los doce de `sounds/s3k/`, el checkpoint y la aparición de Raymond en plataformas. Los mandó y los eligió el usuario.

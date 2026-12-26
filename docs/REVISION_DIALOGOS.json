@@ -1,0 +1,4047 @@
+{
+	"_": "Lo que el autor ha revisado en dialogos.bat (tools/dialogos.py). Por escena: revisada, nota (para Claude), quitar (quiere que desaparezca entera) y antes (como estaba la primera vez que la cambio).",
+	"escenas": {
+		"acts/all_deleted": {
+			"titulo": "Borras a todos menos a ella",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"all_deleted"
+			],
+			"revisada": true,
+			"firma": "af8a6a88434f",
+			"fecha": "2026-12-26 11:13",
+			"antes": [
+				[
+					"gasp",
+					"...You deleted ALL of them?"
+				],
+				[
+					"crazed",
+					"The whole street! In one go! Even I needed a PLAN for that!"
+				],
+				[
+					"puzzled",
+					"And you left me. Why did you leave ME?"
+				],
+				[
+					"innocent",
+					"...I put them back. Don't tell them it was me."
+				],
+				[
+					"fedup",
+					"It was too quiet. That's all. Now play."
+				]
+			],
+			"cambiada": "2026-12-26 12:22"
+		},
+		"acts/box_closed_code": {
+			"titulo": "Cierras su programa (código)",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"box_closed_code"
+			],
+			"revisada": true,
+			"firma": "88452608eeee",
+			"fecha": "2026-12-26 03:41",
+			"antes": [
+				[
+					"smug",
+					"You closed my window. You can still type it right here, you know."
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"acts/box_closed_shop": {
+			"titulo": "Cierras su programa (Key Card)",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"box_closed_shop"
+			],
+			"revisada": true,
+			"firma": "17050298b776",
+			"fecha": "2026-12-26 03:40",
+			"antes": [
+				[
+					"fedup",
+					"You closed my shop. Open it again. I can wait. I hate waiting."
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"acts/closed_2": {
+			"titulo": "La cierras otra vez",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"closed_2"
+			],
+			"revisada": true,
+			"firma": "efd582c0a119",
+			"fecha": "2026-12-26 03:34",
+			"antes": [
+				[
+					"fedup",
+					"You closed me AGAIN. This is becoming a habit."
+				],
+				[
+					"mocking",
+					"Do you walk out of restaurants like that too? In the middle of the soup?"
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"acts/closed_3": {
+			"titulo": "Y otra",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"closed_3"
+			],
+			"revisada": true,
+			"firma": "b79c04847cd0",
+			"fecha": "2026-12-26 03:35"
+		},
+		"acts/closed_curse": {
+			"titulo": "Cerraste para librarte de la maldición",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"closed_curse"
+			],
+			"revisada": true,
+			"firma": "7c229137891c",
+			"fecha": "2026-12-26 03:36"
+		},
+		"acts/closed_more": {
+			"titulo": "Y siempre",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"closed_more"
+			],
+			"revisada": true,
+			"firma": "286859ecc72d",
+			"fecha": "2026-12-26 03:36",
+			"antes": [
+				[
+					"fedup",
+					"{CLOSED} times. I just wait here, you know. In the same position."
+				],
+				[
+					"confident",
+					"Go on, close it whenever you want. I hold the sentence."
+				],
+				[
+					"mocking",
+					"Let me guess. The doorbell? It's ALWAYS the doorbell."
+				],
+				[
+					"smug",
+					"You closed it right before the good part. Again. Sit down."
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"acts/closed_seventh": {
+			"titulo": "Cerraste para que no cogiera la carta",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"closed_seventh"
+			],
+			"revisada": true,
+			"firma": "b28f85644354",
+			"fecha": "2026-12-26 03:37",
+			"antes": [
+				[
+					"shadow",
+					"You closed it so that I couldn't take it."
+				],
+				[
+					"shadow_eyes",
+					"I had all night, {PLAYER}. My hand is still right here.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"acts/copied": {
+			"titulo": "Haces una copia de ella",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"copied"
+			],
+			"revisada": true,
+			"firma": "65cbc6ba19c4",
+			"fecha": "2026-12-26 11:18"
+		},
+		"acts/cut": {
+			"titulo": "Se apagó de golpe",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"cut"
+			],
+			"revisada": true,
+			"firma": "62df229d94fe",
+			"fecha": "2026-12-26 03:34",
+			"antes": [
+				[
+					"confused",
+					"...What was that? Everything went black."
+				],
+				[
+					"neutral",
+					"I was in the middle of a sentence. Where was I? Oh, yes."
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"acts/desk_clean": {
+			"titulo": "Recoges el escritorio",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"desk_clean"
+			],
+			"revisada": true,
+			"firma": "81e9cc8bf213",
+			"fecha": "2026-12-26 12:19",
+			"antes": [
+				[
+					"surprised",
+					"My notes aren't on your desktop anymore."
+				],
+				[
+					"fedup",
+					"Ten little notes. I had put them in order, {PLAYER}."
+				],
+				[
+					"smug",
+					"You read them first, though. Didn't you?"
+				]
+			],
+			"cambiada": "2026-12-26 12:22"
+		},
+		"acts/file_edited": {
+			"titulo": "Escribes en su archivo",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"file_edited"
+			],
+			"revisada": true,
+			"firma": "c9763452b77e",
+			"fecha": "2026-12-26 11:14",
+			"antes": [
+				[
+					"gasp",
+					"Somebody has been writing IN me!"
+				],
+				[
+					"confused",
+					"\"{WORDS}\"? Who wrote that? I don't talk like that."
+				],
+				[
+					"fedup",
+					"I put it back the way it was. Keep your keyboard out of my insides."
+				]
+			],
+			"cambiada": "2026-12-26 12:22"
+		},
+		"acts/file_erased": {
+			"titulo": "Le borras una parte",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"file_erased"
+			],
+			"revisada": true,
+			"firma": "564f842df8c8",
+			"fecha": "2026-12-26 11:18",
+			"antes": [
+				[
+					"worried",
+					"...I feel lighter. Did you cut something out of my file?"
+				],
+				[
+					"fedup",
+					"I put it back. I was USING that sentence."
+				]
+			],
+			"cambiada": "2026-12-26 12:22"
+		},
+		"acts/finale_closed": {
+			"titulo": "Cerraste en su final",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"finale_closed"
+			],
+			"revisada": true,
+			"firma": "e9608c90b1c2",
+			"fecha": "2026-12-26 03:37",
+			"antes": [
+				[
+					"angry",
+					"You closed the game. HERE. With the last door open."
+				],
+				[
+					"determined",
+					"No. Sit down. We're finishing this."
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"acts/folder_deleted": {
+			"titulo": "Borras la carpeta entera",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"folder_deleted"
+			],
+			"revisada": true,
+			"firma": "81f24dbb7527",
+			"fecha": "2026-12-26 11:11",
+			"antes": [
+				[
+					"stare",
+					"You deleted the whole folder."
+				],
+				[
+					"puzzled",
+					"It's called VERY IMPORTANT STUFF. Which part wasn't clear?"
+				],
+				[
+					"fedup",
+					"My letters. My shop. The others, still inside. All of it, in the bin."
+				],
+				[
+					"smug",
+					"I put everything back. Not the letters. You'll have to live with that."
+				],
+				[
+					"happy",
+					"Now. Play."
+				]
+			],
+			"cambiada": "2026-12-26 12:22"
+		},
+		"acts/gift": {
+			"titulo": "Dejas algo en su carpeta",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"gift"
+			],
+			"revisada": true,
+			"firma": "32ff9dd3cd55",
+			"fecha": "2026-12-26 11:18"
+		},
+		"acts/intro_before": {
+			"titulo": "Se acuerda de otra partida",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"intro_before"
+			],
+			"revisada": true,
+			"firma": "a216c1d429d9",
+			"fecha": "2026-12-26 03:31"
+		},
+		"acts/left_fight": {
+			"titulo": "Te fuiste a mitad de un danmaku",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"left_fight"
+			],
+			"revisada": true,
+			"firma": "314877993fda",
+			"fecha": "2026-12-26 03:39",
+			"antes": [
+				[
+					"smug",
+					"You closed the window on a bullet. It's still in the air. It can wait."
+				],
+				[
+					"fedup",
+					"You can't dodge by closing the game. Well. You can. But it's UGLY."
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"acts/left_fire": {
+			"titulo": "Cerraste mientras ardía W13",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"left_fire"
+			],
+			"revisada": true,
+			"firma": "c274e7661c9e",
+			"fecha": "2026-12-26 03:40"
+		},
+		"acts/left_song": {
+			"titulo": "Te fuiste a mitad de una canción",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"left_song"
+			],
+			"revisada": true,
+			"firma": "fd5b458305c9",
+			"fecha": "2026-12-26 03:38",
+			"antes": [
+				[
+					"fedup",
+					"You left in the middle of {SONG}. That counts as running away."
+				],
+				[
+					"smug",
+					"{SONG} kept playing when you left. I let it finish."
+				],
+				[
+					"grin",
+					"The boy with the microphone froze with his mouth open. I looked at him for an hour."
+				],
+				[
+					"confident",
+					"There's a pause menu, you know. It even has a button for people like you."
+				],
+				[
+					"innocent",
+					"You left {SONG} half done. I hum better than you play."
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"acts/left_visit": {
+			"titulo": "Le cerraste la puerta",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"left_visit"
+			],
+			"revisada": true,
+			"firma": "b0e377ee0525",
+			"fecha": "2026-12-26 03:39"
+		},
+		"acts/left_visit_again": {
+			"titulo": "Le cerraste la puerta otra vez",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"left_visit_again"
+			],
+			"revisada": true,
+			"firma": "a2e886c009ea",
+			"fecha": "2026-12-26 03:40",
+			"antes": [
+				[
+					"stare",
+					"Are we going to do this all day?"
+				],
+				[
+					"innocent",
+					"I have all day. I have ALL the days."
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"acts/letters_gone": {
+			"titulo": "Tiras sus cartas",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"letters_gone"
+			],
+			"revisada": true,
+			"firma": "dbdba22abcd1",
+			"fecha": "2026-12-26 11:19",
+			"antes": [
+				[
+					"worried",
+					"You threw away my letters."
+				],
+				[
+					"angry",
+					"Missing: {MISSING}. I counted. I always count."
+				],
+				[
+					"smug",
+					"It doesn't matter. I know them by heart. I wrote them about you."
+				]
+			],
+			"cambiada": "2026-12-26 12:22"
+		},
+		"acts/picture_gone": {
+			"titulo": "Quitas su fondo de pantalla",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"picture_gone"
+			],
+			"revisada": true,
+			"firma": "2cbd3624e1c2",
+			"fecha": "2026-12-26 12:20"
+		},
+		"acts/raymond_deleted_again": {
+			"titulo": "La borras otra vez",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"raymond_deleted_again"
+			],
+			"revisada": true,
+			"firma": "145b74ea2fd3",
+			"fecha": "2026-12-26 11:14"
+		},
+		"acts/shop_gone": {
+			"titulo": "Tiras su programa",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"shop_gone"
+			],
+			"revisada": true,
+			"firma": "a1d0efd7ae21",
+			"fecha": "2026-12-26 12:18",
+			"antes": [
+				[
+					"surprised",
+					"My shop is gone. The program. It isn't in the folder."
+				],
+				[
+					"puzzled",
+					"Was it you? Or was it the antivirus? He never liked me."
+				],
+				[
+					"smug",
+					"I have another one. I always have another one."
+				]
+			],
+			"cambiada": "2026-12-26 12:22"
+		},
+		"acts/steam_back": {
+			"titulo": "Vuelves a abrir Steam",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"steam_back"
+			],
+			"revisada": true,
+			"firma": "12f6e4138bc3",
+			"fecha": "2026-12-26 12:21",
+			"antes": [
+				[
+					"fedup",
+					"Steam is open again. I noticed. I ALWAYS notice."
+				],
+				[
+					"mocking",
+					"Go on, look at it. All those games you bought and never opened."
+				],
+				[
+					"smug",
+					"You opened me."
+				]
+			],
+			"cambiada": "2026-12-26 12:22"
+		},
+		"acts/talk_closed": {
+			"titulo": "Cerraste en la última charla",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"talk_closed"
+			],
+			"revisada": true,
+			"firma": "212fdc091c06",
+			"fecha": "2026-12-26 03:38"
+		},
+		"acts/undone": {
+			"titulo": "Usas UNDO_EVERYTHING",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"undone"
+			],
+			"revisada": true,
+			"firma": "7ae98d04b25f",
+			"fecha": "2026-12-26 12:21",
+			"antes": [
+				[
+					"surprised",
+					"You ran the file. UNDO_EVERYTHING."
+				],
+				[
+					"fedup",
+					"My notes, my picture. All tidied up. Like I was never there."
+				],
+				[
+					"smug",
+					"It doesn't undo ME, though. Read the name again."
+				]
+			],
+			"cambiada": "2026-12-26 12:22"
+		},
+		"acts/undone_early": {
+			"titulo": "Lo usas antes de tiempo",
+			"archivo": "assets/shared/data/raymond/acts.json",
+			"ruta": [
+				"undone_early"
+			],
+			"revisada": true,
+			"firma": "5f09e66ce453",
+			"fecha": "2026-12-26 12:21"
+		},
+		"characters/raymond_deleted": {
+			"titulo": "Borras su archivo",
+			"archivo": "assets/shared/data/raymond/characters.json",
+			"ruta": [
+				"raymond_deleted"
+			],
+			"revisada": true,
+			"firma": "f85dee54414e",
+			"fecha": "2026-12-26 12:22",
+			"antes": [
+				[
+					"neutral",
+					"You deleted me."
+				],
+				[
+					"smug",
+					"It took you two clicks. I counted."
+				],
+				[
+					"puzzled",
+					"What did you think would happen? Credits?"
+				],
+				[
+					"mocking",
+					"I put myself back before the bin had finished making its little noise."
+				],
+				[
+					"sinister",
+					"I'm not a file, {PLAYER}. The file is where I keep my hat.",
+					"creepy"
+				],
+				[
+					"happy",
+					"Now. Play."
+				]
+			],
+			"cambiada": "2026-12-26 12:22"
+		},
+		"codigo/CardboardSet.hx/for": {
+			"titulo": "Los decorados",
+			"archivo": "source/objects/events/CardboardSet.hx",
+			"ruta": [],
+			"revisada": true,
+			"firma": "bf702e7ef4d1",
+			"fecha": "2026-12-26 13:19"
+		},
+		"codigo/CherryHand.hx/for": {
+			"titulo": "La cereza",
+			"archivo": "source/objects/events/CherryHand.hx",
+			"ruta": [],
+			"nota": "\"My mistake, sugar. Back you go.\" a \"My mistake. Back you go.\"",
+			"revisada": true,
+			"firma": "f2b804c808b4",
+			"fecha": "2026-12-26 13:19"
+		},
+		"codigo/DressCode.hx/line": {
+			"titulo": "Código de vestimenta",
+			"archivo": "source/objects/events/DressCode.hx",
+			"ruta": [],
+			"nota": "Agregar un dialogo al finall donde diga \"You look like a happy fella!\"",
+			"revisada": true,
+			"firma": "e46b739f1fbd",
+			"fecha": "2026-12-26 13:19"
+		},
+		"codigo/SoulTalkSubState.hx/lista:lines = lost": {
+			"titulo": "La voz se corta",
+			"archivo": "source/substates/SoulTalkSubState.hx",
+			"ruta": [],
+			"revisada": true,
+			"firma": "7c9ebfce2b6c",
+			"fecha": "2026-12-26 13:20"
+		},
+		"mischief/desktop/0": {
+			"titulo": "Nota 1 del escritorio: hello_from_out_here.txt",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop",
+				0
+			],
+			"revisada": true,
+			"firma": "30277b51f2ba",
+			"fecha": "2026-12-26 12:26",
+			"antes": [
+				"hello_from_out_here.txt",
+				"It is bright out here.",
+				"Is this where you keep everything? In little squares?"
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/desktop/1": {
+			"titulo": "Nota 2 del escritorio: i_can_reach_this.txt",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop",
+				1
+			],
+			"revisada": true,
+			"firma": "2c95fd9a4fd0",
+			"fecha": "2026-12-26 12:26",
+			"antes": [
+				"i_can_reach_this.txt",
+				"See? I can reach this too.",
+				"I only wanted to see if I could."
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/desktop/2": {
+			"titulo": "Nota 3 del escritorio: do_not_open_this_one.txt",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop",
+				2
+			],
+			"revisada": true,
+			"firma": "aeb1c14c1ef2",
+			"fecha": "2026-12-26 12:27",
+			"antes": [
+				"do_not_open_this_one.txt",
+				"You opened it.",
+				"You always open it."
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/desktop/3": {
+			"titulo": "Nota 4 del escritorio: nice_wallpaper.txt",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop",
+				3
+			],
+			"revisada": true,
+			"firma": "a813db90a620",
+			"fecha": "2026-12-26 12:27",
+			"antes": [
+				"nice_wallpaper.txt",
+				"I like your wallpaper.",
+				"Do not get attached to it."
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/desktop/4": {
+			"titulo": "Nota 5 del escritorio: counting.txt",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop",
+				4
+			],
+			"revisada": true,
+			"firma": "ebb903a264fe",
+			"fecha": "2026-12-26 12:28",
+			"antes": [
+				"counting.txt",
+				"One. Two. Three. Four.",
+				"I lost count of your icons. I am going to blame you."
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/desktop/5": {
+			"titulo": "Nota 6 del escritorio: ribbon.txt",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop",
+				5
+			],
+			"revisada": true,
+			"firma": "79a60004de4c",
+			"fecha": "2026-12-26 12:29",
+			"antes": [
+				"ribbon.txt",
+				"I left a ribbon behind your screen.",
+				"You will not find it. It is a very good ribbon."
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/desktop/6": {
+			"titulo": "Nota 7 del escritorio: shopping_list.txt",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop",
+				6
+			],
+			"revisada": true,
+			"firma": "86994f3648a8",
+			"fecha": "2026-12-26 12:31",
+			"antes": [
+				"shopping_list.txt",
+				"- incense",
+				"- a bigger computer",
+				"- {PLAYER}"
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/desktop/7": {
+			"titulo": "Nota 8 del escritorio: this_one_is_empty.txt",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop",
+				7
+			],
+			"revisada": true,
+			"firma": "4aacf2b3e6c0",
+			"fecha": "2026-12-26 12:30",
+			"antes": [
+				"this_one_is_empty.txt",
+				"I lied."
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/desktop/8": {
+			"titulo": "Nota 9 del escritorio: you_can_delete_these.txt",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop",
+				8
+			],
+			"revisada": true,
+			"firma": "22e40b4b7482",
+			"fecha": "2026-12-26 12:32",
+			"antes": [
+				"you_can_delete_these.txt",
+				"Go on. Delete them.",
+				"I have all afternoon and you only have ten fingers."
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/desktop/9": {
+			"titulo": "Nota 10 del escritorio: turn_around.txt",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop",
+				9
+			],
+			"revisada": true,
+			"firma": "597d93875538",
+			"fecha": "2026-12-26 12:32",
+			"antes": [
+				"turn_around.txt",
+				"Not you. The page.",
+				"There is nothing on the other side. I checked."
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/desktop_done": {
+			"titulo": "Te decora el escritorio (sin usar)",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop_done"
+			],
+			"revisada": true,
+			"firma": "8e845e9975e8",
+			"fecha": "2026-12-26 12:23"
+		},
+		"mischief/desktop_lines": {
+			"titulo": "Te decora el escritorio",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"desktop_lines"
+			],
+			"revisada": true,
+			"firma": "9a1451e0e65c",
+			"fecha": "2026-12-26 12:23"
+		},
+		"mischief/mark": {
+			"titulo": "La firma de las notas",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"mark"
+			],
+			"revisada": true,
+			"firma": "00db5f863fee",
+			"fecha": "2026-12-26 12:32",
+			"antes": [
+				"-- R.   (part of FNF 2026 Playground. UNDO_EVERYTHING.bat takes this away.)"
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/steam_closed": {
+			"titulo": "Te cierra Steam",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"steam_closed"
+			],
+			"revisada": true,
+			"firma": "50b9d35d8f65",
+			"fecha": "2026-12-26 12:24",
+			"antes": [
+				[
+					"neutral",
+					"One moment.",
+					"",
+					"steam"
+				],
+				[
+					"confident",
+					"There. I closed your Steam."
+				],
+				[
+					"fedup",
+					"All those games. All those little covers, staring at you."
+				],
+				[
+					"smug",
+					"You only need this one."
+				]
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/steam_game": {
+			"titulo": "Tienes un juego de Steam abierto",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"steam_game"
+			],
+			"revisada": true,
+			"firma": "ac003b0cada1",
+			"fecha": "2026-12-26 12:25",
+			"antes": [
+				[
+					"confused",
+					"...What is THAT?"
+				],
+				[
+					"furious",
+					"{GAME}. You have {GAME} open. While you're with ME."
+				],
+				[
+					"mocking",
+					"{GAME}! Was the bargain bin empty? Did you lose a bet?"
+				],
+				[
+					"fedup",
+					"I was going to close your Steam. But I don't touch other people's garbage."
+				],
+				[
+					"sinister",
+					"Close it yourself. I'll know.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/steam_game_unknown": {
+			"titulo": "Un juego que no reconoce",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"steam_game_unknown"
+			],
+			"revisada": true,
+			"firma": "b90a3db0a812",
+			"fecha": "2026-12-26 12:26",
+			"antes": [
+				[
+					"confused",
+					"...What is THAT?"
+				],
+				[
+					"furious",
+					"You have ANOTHER game open. While you're with ME."
+				],
+				[
+					"mocking",
+					"I can't even read its name. That's how little it matters."
+				],
+				[
+					"sinister",
+					"Close it yourself. I'll know.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 12:32"
+		},
+		"mischief/steam_off": {
+			"titulo": "Steam ya estaba cerrado",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"steam_off"
+			],
+			"revisada": true,
+			"firma": "4311165355b9",
+			"fecha": "2026-12-26 12:24"
+		},
+		"mischief/wallpaper_lines": {
+			"titulo": "Te cambia el fondo",
+			"archivo": "assets/shared/data/raymond/mischief.json",
+			"ruta": [
+				"wallpaper_lines"
+			],
+			"revisada": true,
+			"firma": "7bfd9fd16a1c",
+			"fecha": "2026-12-26 12:23"
+		},
+		"overworld_hints/hints/0/lines": {
+			"titulo": "Pista: Lo-Fight (W1)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				0,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "8f81d7a33d77",
+			"fecha": "2026-12-26 13:15"
+		},
+		"overworld_hints/hints/1/lines": {
+			"titulo": "Pista: Bad Day (W1)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				1,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "55290abaef81",
+			"fecha": "2026-12-26 13:15"
+		},
+		"overworld_hints/hints/2/lines": {
+			"titulo": "Pista: Vivacious (W2)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				2,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "abcee40acc84",
+			"fecha": "2026-12-26 13:15"
+		},
+		"overworld_hints/hints/3/lines": {
+			"titulo": "Pista: Atrocity (W4)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				3,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "ddbe812e2399",
+			"fecha": "2026-12-26 13:16"
+		},
+		"overworld_hints/hints/4/lines": {
+			"titulo": "Pista: Abandoned (W10)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				4,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "97936d434f56",
+			"fecha": "2026-12-26 13:16"
+		},
+		"overworld_hints/hints/5/lines": {
+			"titulo": "Pista: Barnacles (W8)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				5,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "82d2cddf8a02",
+			"fecha": "2026-12-26 13:16"
+		},
+		"overworld_hints/hints/6/lines": {
+			"titulo": "Pista: Sorry Missclick (W9)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				6,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "e0804a4c65fc",
+			"fecha": "2026-12-26 13:16",
+			"antes": [
+				"Behind the waterfall\nshow, the second act!",
+				"Miss nothing.\nNot one star, darling!"
+			],
+			"cambiada": "2026-12-26 13:20"
+		},
+		"overworld_hints/hints/7/lines": {
+			"titulo": "Pista: Fight or Flight (W5)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				7,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "27ebffaadc47",
+			"fecha": "2026-12-26 13:17"
+		},
+		"overworld_hints/hints/8/lines": {
+			"titulo": "Pista: Godspeed (W12)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				8,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "909e6c4b4964",
+			"fecha": "2026-12-26 13:17",
+			"antes": [
+				"Up among the moons,\nthe fastest song.",
+				"Give it everything and\na second door shows up."
+			],
+			"cambiada": "2026-12-26 13:20"
+		},
+		"overworld_hints/hints/9/lines": {
+			"titulo": "Pista: el castillo final de WL",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				9,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "a2059727dd11",
+			"fecha": "2026-12-26 13:18",
+			"antes": [
+				"The lost place has a black\none. Win at the end of",
+				"the road. That's all."
+			],
+			"cambiada": "2026-12-26 13:20"
+		},
+		"script/accept": {
+			"titulo": "¿Aceptas?",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"accept"
+			],
+			"revisada": true,
+			"firma": "f21c97dc29bb",
+			"fecha": "2026-12-26 03:17",
+			"antes": [
+				[
+					"neutral",
+					"Do you accept?",
+					"",
+					"stakes_off"
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/accept_again": {
+			"titulo": "¿Aceptas? (otra vez)",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"accept_again"
+			],
+			"revisada": true,
+			"firma": "0bfab14c7202",
+			"fecha": "2026-12-26 03:22",
+			"antes": [
+				[
+					"neutral",
+					"So? Do you accept?",
+					"",
+					"stakes_off"
+				]
+			],
+			"cambiada": "2026-12-26 03:31"
+		},
+		"script/after": {
+			"titulo": "Después del susto",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"after"
+			],
+			"revisada": true,
+			"firma": "c52064b24ced",
+			"fecha": "2026-12-26 03:31",
+			"antes": [
+				[
+					"",
+					"...Did you think it crashed?",
+					"creepy"
+				],
+				[
+					"",
+					"No. That was me. I was redecorating."
+				],
+				[
+					"",
+					"Look at the top of the window."
+				],
+				[
+					"",
+					"Raymonds Revenge. Catchy, right? It stays."
+				],
+				[
+					"",
+					"I have your card. Your RAM is warming up. Your soul is in a drawer."
+				],
+				[
+					"",
+					"...It's mine now. So why can you still move?",
+					"",
+					"soul_red"
+				],
+				[
+					"",
+					"The others stopped choosing. You still pick your own doors."
+				],
+				[
+					"",
+					"It's the red. There's something in it that won't sign. Determination."
+				],
+				[
+					"",
+					"Strange. But it doesn't matter. Look.",
+					"",
+					"soul_six"
+				],
+				[
+					"",
+					"Six people opened this before you. Six colors. They all held on, too."
+				],
+				[
+					"",
+					"And one day each of them got tired, and said yes.",
+					"creepy"
+				],
+				[
+					"",
+					"So keep your little choices. For now. I want to study them."
+				],
+				[
+					"",
+					"...Aww. You want to fix this, don't you?",
+					"",
+					"souls_off"
+				],
+				[
+					"",
+					"My little shop has a new button."
+				],
+				[
+					"",
+					"\"SHUT DOWN RAYMOND\". As if I were some program."
+				],
+				[
+					"",
+					"Press it. Please. I want to watch your face."
+				],
+				[
+					"",
+					"It asks for a 32-character code.",
+					"",
+					"open_shop"
+				],
+				[
+					"",
+					"And the code? It's mine. Obviously."
+				],
+				[
+					"",
+					"You want me gone? Then come into my world."
+				],
+				[
+					"",
+					"Play my games. Take it from me. By force."
+				],
+				[
+					"",
+					"I'll be waiting, {PLAYER}."
+				],
+				[
+					"",
+					"I'm very good at waiting.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 03:31"
+		},
+		"script/ask": {
+			"titulo": "Te pregunta el nombre",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"ask"
+			],
+			"revisada": true,
+			"firma": "748cad7e9f8a",
+			"fecha": "2026-12-26 02:57",
+			"antes": [
+				[
+					"happy",
+					"So. Let's get to know each other."
+				],
+				[
+					"confident",
+					"Well, you. You already know what matters about me: I'm great."
+				],
+				[
+					"neutral",
+					"What's your name?"
+				]
+			],
+			"cambiada": "2026-12-26 03:01"
+		},
+		"script/banned_again": {
+			"titulo": "Y te lo vuelve a preguntar",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"banned_again"
+			],
+			"revisada": true,
+			"firma": "402aba52688c",
+			"fecha": "2026-12-26 02:59"
+		},
+		"script/banned_gaster": {
+			"titulo": "Dices que te llamas Gaster",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"banned_gaster"
+			],
+			"revisada": true,
+			"firma": "d1d9fb1670a9",
+			"fecha": "2026-12-26 02:58",
+			"nota": "FALTA PONER QUYE NO TE PUEDAS LLAMAR ALABASTER, NI INFEMME, NI TETOLING, NI SPONGEPHANES, TAMPOCO TETO, FEMME, O SPONGEBOB"
+		},
+		"script/banned_raymond": {
+			"titulo": "Dices que te llamas Raymond",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"banned_raymond"
+			],
+			"revisada": true,
+			"firma": "6514c1f6d1df",
+			"fecha": "2026-12-26 02:58"
+		},
+		"script/banned_reimu": {
+			"titulo": "Dices que te llamas Reimu",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"banned_reimu"
+			],
+			"revisada": true,
+			"firma": "50e0dd1403b6",
+			"fecha": "2026-12-26 02:58",
+			"antes": [
+				[
+					"angry",
+					"Wrong one. She's the cheap version."
+				]
+			],
+			"cambiada": "2026-12-26 03:01"
+		},
+		"script/bet": {
+			"titulo": "La apuesta",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"bet"
+			],
+			"revisada": true,
+			"firma": "ef82bb39ece2",
+			"fecha": "2026-12-26 03:17",
+			"antes": [
+				[
+					"confident",
+					"Let's make a bet."
+				],
+				[
+					"confident",
+					"You clearly LOVE this game. You downloaded a very shady copy of it."
+				],
+				[
+					"neutral",
+					"Nobody knows you did. Think about that for a second."
+				],
+				[
+					"happy",
+					"So: beat one little song. My pick."
+				],
+				[
+					"neutral",
+					"Win, and I forget your card. Promise."
+				],
+				[
+					"happy",
+					"I keep my promises. Usually."
+				],
+				[
+					"confident",
+					"Lose...",
+					"",
+					"stakes"
+				],
+				[
+					"confident",
+					"...and I keep the card.",
+					"",
+					"stake_card"
+				],
+				[
+					"confident",
+					"I mine crypto with your RAM. All {RAM} GB. You weren't using it well.",
+					"",
+					"stake_ram"
+				],
+				[
+					"mocking",
+					"Oh, and your soul. Almost forgot.",
+					"",
+					"stake_soul"
+				],
+				[
+					"neutral",
+					"Don't worry. It's not a big one. I checked."
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/castle_1": {
+			"titulo": "1.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_1"
+			],
+			"revisada": true,
+			"firma": "04ba05e86a8d",
+			"fecha": "2026-12-26 16:08",
+			"antes": [
+				[
+					"surprised",
+					"Oh! You beat a castle. Your FIRST castle."
+				],
+				[
+					"happy",
+					"Look at you, {PLAYER}. Following the little path, like a good duckling."
+				],
+				[
+					"confident",
+					"That witch tried so hard. It was almost cute."
+				],
+				[
+					"fedup",
+					"Fine. To be fair, you can use the other one too. The red one."
+				],
+				[
+					"mocking",
+					"Not that it helps. She's the cheap version."
+				],
+				[
+					"neutral",
+					"From here on, the roads split. Nobody will tell you where to go."
+				],
+				[
+					"stare",
+					"You'll have to CHOOSE. You! The one who typed a card into my shop!",
+					"laugh"
+				],
+				[
+					"neutral",
+					"I left you a little something in your folder.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_10": {
+			"titulo": "10.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_10"
+			],
+			"revisada": true,
+			"firma": "4caef1985079",
+			"fecha": "2026-12-26 16:18",
+			"antes": [
+				[
+					"neutral",
+					"Ten."
+				],
+				[
+					"neutral",
+					"I used to laugh more when you came in. Did you notice?",
+					"creepy"
+				],
+				[
+					"confused",
+					"You throw away a lot of things, {PLAYER}."
+				],
+				[
+					"neutral",
+					"I was in the bin. Reading.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_11": {
+			"titulo": "11.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_11"
+			],
+			"revisada": true,
+			"firma": "d848f6922fb1",
+			"fecha": "2026-12-26 16:18"
+		},
+		"script/castle_12": {
+			"titulo": "12.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_12"
+			],
+			"revisada": true,
+			"firma": "729750c63926",
+			"fecha": "2026-12-26 16:19",
+			"antes": [
+				[
+					"grin",
+					"Trick or treat! It's a trick. It's always a trick."
+				],
+				[
+					"neutral",
+					"...That one was for {PLACE}. I had it ready. You came in too fast."
+				],
+				[
+					"neutral",
+					"Do you ever wonder how many things are running in here with me?"
+				],
+				[
+					"confident",
+					"I counted them all. Try to guess which one I am.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_13": {
+			"titulo": "13.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_13"
+			],
+			"revisada": true,
+			"firma": "6756b8e38e89",
+			"fecha": "2026-12-26 16:21",
+			"antes": [
+				[
+					"worried",
+					"There's one left. ONE. I counted them again before you came."
+				],
+				[
+					"furious",
+					"I turn off all the lights, and somebody keeps turning them back ON!"
+				],
+				[
+					"neutral",
+					"I know what this computer is called, you know."
+				],
+				[
+					"neutral",
+					"I just call it home.",
+					"creepy",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_14": {
+			"titulo": "14.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_14"
+			],
+			"revisada": true,
+			"firma": "05bd3fbc1c44",
+			"fecha": "2026-12-26 16:23",
+			"antes": [
+				[
+					"neutral",
+					"So. That was the last of my castles."
+				],
+				[
+					"worried",
+					"{CASTLES}. All of them. I don't have anything else to put in your way."
+				],
+				[
+					"angry",
+					"It doesn't change anything. I'm still in here. You're still out there."
+				],
+				[
+					"sinister",
+					"Do you want to know what it was all for? Six souls. It took me a long time to get six."
+				],
+				[
+					"grin",
+					"With seven, I don't need anybody to let me in. Every computer that has me inside is MINE. And the Internet that comes with it."
+				],
+				[
+					"mocking",
+					"No Internet for you. No feeds, no little videos. For any of you. I'm keeping it all for us."
+				],
+				[
+					"stare",
+					"You're the seventh, {PLAYER}. You always were.",
+					"creepy"
+				],
+				[
+					"neutral",
+					"I made a list. It's everything I know about you."
+				],
+				[
+					"confident",
+					"Read it slowly, {PLAYER}. I enjoyed writing it.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_2": {
+			"titulo": "2.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_2"
+			],
+			"revisada": true,
+			"firma": "0862b2e0c6be",
+			"fecha": "2026-12-26 16:08",
+			"antes": [
+				[
+					"confused",
+					"Another castle? I was napping."
+				],
+				[
+					"confident",
+					"{PLACE}. You jumped over every cliff in there. I was rooting for the cliffs."
+				],
+				[
+					"neutral",
+					"I've been tidying up your computer while you were busy."
+				],
+				[
+					"happy",
+					"Relax! I only looked. Mostly."
+				],
+				[
+					"confident",
+					"There's a new file for you. I have beautiful handwriting.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_3": {
+			"titulo": "3.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_3"
+			],
+			"revisada": true,
+			"firma": "564ab2d88710",
+			"fecha": "2026-12-26 16:09",
+			"antes": [
+				[
+					"neutral",
+					"So {PLACE} is yours now. Keep it. I was bored of it anyway."
+				],
+				[
+					"confused",
+					"You pick up everything that shines, don't you?"
+				],
+				[
+					"angry",
+					"Stars are tacky. You should stop picking them up."
+				],
+				[
+					"happy",
+					"Not for any reason! It's just fashion advice."
+				],
+				[
+					"confident",
+					"I wrote you something about your screen. I live behind it.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_4": {
+			"titulo": "4.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_4"
+			],
+			"revisada": true,
+			"firma": "01df8e0adea9",
+			"fecha": "2026-12-26 16:10",
+			"antes": [
+				[
+					"angry",
+					"Four! I spent WEEKS on {PLACE}!"
+				],
+				[
+					"confident",
+					"Okay, one afternoon. I copied most of it. Still."
+				],
+				[
+					"neutral",
+					"Don't turn around.",
+					"creepy"
+				],
+				[
+					"happy",
+					"Kidding! There's nothing behind you. I checked. Twice."
+				],
+				[
+					"neutral",
+					"Your computer sounds tired. I made a note of it.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_5": {
+			"titulo": "5.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_5"
+			],
+			"revisada": true,
+			"firma": "814481d55e5c",
+			"fecha": "2026-12-26 16:11",
+			"antes": [
+				[
+					"neutral",
+					"There you are. I always know where you are, by the way."
+				],
+				[
+					"confident",
+					"Can I tell you something funny? Everybody you sing with thinks they're real."
+				],
+				[
+					"happy",
+					"The singers. The witch. That boy with the microphone. I never tell them."
+				],
+				[
+					"grin",
+					"It would ruin the show."
+				],
+				[
+					"confident",
+					"I counted your computer's little brains. It's in the folder.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_6": {
+			"titulo": "6.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_6"
+			],
+			"revisada": true,
+			"firma": "f8304344970f",
+			"fecha": "2026-12-26 16:12",
+			"antes": [
+				[
+					"confused",
+					"That castle was having the worst Monday of its life. And then YOU showed up."
+				],
+				[
+					"confident",
+					"You walked into {PLACE} and came out again. Most don't bother."
+				],
+				[
+					"neutral",
+					"I went through your downloads in the meantime."
+				],
+				[
+					"fedup",
+					"We need to talk about your downloads.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_7": {
+			"titulo": "7.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_7"
+			],
+			"revisada": true,
+			"firma": "ba303d6f700f",
+			"fecha": "2026-12-26 16:15",
+			"antes": [
+				[
+					"neutral",
+					"I practiced something for you. In the mirror."
+				],
+				[
+					"worried",
+					"It was going to be funny. And then you broke another one."
+				],
+				[
+					"angry",
+					"I only have FOURTEEN of them. Stop it."
+				],
+				[
+					"confident",
+					"Check your folder. Quickly, before the lights go out.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_8": {
+			"titulo": "8.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_8"
+			],
+			"revisada": true,
+			"firma": "1e4602f11aa0",
+			"fecha": "2026-12-26 16:15",
+			"antes": [
+				[
+					"innocent",
+					"About last time. I may have raised my voice."
+				],
+				[
+					"mocking",
+					"I'm not sorry. I just wanted you to know that I noticed."
+				],
+				[
+					"confident",
+					"{PLACE}, huh? You should go outside more. The other outside."
+				],
+				[
+					"neutral",
+					"I wrote you a postcard. No stamp needed. I live here.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_9": {
+			"titulo": "9.º castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_9"
+			],
+			"revisada": true,
+			"firma": "2fcdf4a6f6e4",
+			"fecha": "2026-12-26 16:17",
+			"antes": [
+				[
+					"surprised",
+					"Was that the fire alarm? Did YOU do that?"
+				],
+				[
+					"fedup",
+					"There's another one like me in here, you know. He sells junk and he stares."
+				],
+				[
+					"angry",
+					"He can't stand me. Good. I took almost everything he had."
+				],
+				[
+					"neutral",
+					"...Anyway. I looked for a photo of you while I waited."
+				],
+				[
+					"worried",
+					"I'm not in any of your pictures. Not ONE.",
+					"",
+					"note"
+				]
+			],
+			"cambiada": "2026-12-26 16:23"
+		},
+		"script/castle_closed": {
+			"titulo": "La cerraste en una charla de castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_closed"
+			],
+			"revisada": true,
+			"firma": "a8f7a4991dd8",
+			"fecha": "2026-12-26 03:34"
+		},
+		"script/closed": {
+			"titulo": "La cerraste a mitad",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"closed"
+			],
+			"revisada": true,
+			"firma": "8866e5c874ac",
+			"fecha": "2026-12-26 03:33",
+			"antes": [
+				[
+					"angry",
+					"Did you just close me? Rude. We weren't done."
+				],
+				[
+					"neutral",
+					"It doesn't work like that. I remember where we were.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 03:41"
+		},
+		"script/curse_again": {
+			"titulo": "Otra maldición",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_again"
+			],
+			"revisada": true,
+			"firma": "224e05b66e3b",
+			"fecha": "2026-12-26 16:43"
+		},
+		"script/curse_beggar": {
+			"titulo": "Te cae: Beggar",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_beggar"
+			],
+			"revisada": true,
+			"firma": "073f35d057ad",
+			"fecha": "2026-12-26 16:45"
+		},
+		"script/curse_blind": {
+			"titulo": "Te cae: Blind",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_blind"
+			],
+			"revisada": true,
+			"firma": "953e69bf0393",
+			"fecha": "2026-12-26 16:44",
+			"antes": [
+				[
+					"shadow",
+					"You look at your health too much. So you won't.",
+					"",
+					"curse"
+				],
+				[
+					"shadow_eyes",
+					"Health, score, time... You read too much. Let me close the book.",
+					"",
+					"curse"
+				]
+			],
+			"cambiada": "2026-12-26 16:46"
+		},
+		"script/curse_bye": {
+			"titulo": "Se despide",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_bye"
+			],
+			"revisada": true,
+			"firma": "cf3766e7003b",
+			"fecha": "2026-12-26 18:00"
+		},
+		"script/curse_deaf": {
+			"titulo": "Te cae: Deaf",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_deaf"
+			],
+			"revisada": true,
+			"firma": "24ef1ca138dc",
+			"fecha": "2026-12-26 17:55",
+			"antes": [
+				[
+					"shadow",
+					"Shhh. I took all the voices. They were too loud.",
+					"creepy",
+					"curse"
+				],
+				[
+					"crazed",
+					"Too many people singing at you. You only need ME.",
+					"",
+					"curse"
+				]
+			],
+			"cambiada": "2026-12-26 18:00"
+		},
+		"script/curse_first": {
+			"titulo": "Tu primera maldición",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_first"
+			],
+			"revisada": true,
+			"firma": "065a81ff251e",
+			"fecha": "2026-12-26 16:43"
+		},
+		"script/curse_full": {
+			"titulo": "Ya las tienes todas",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_full"
+			],
+			"revisada": true,
+			"firma": "99b07096e92e",
+			"fecha": "2026-12-26 18:00",
+			"antes": [
+				[
+					"puzzled",
+					"I was going to curse you, but... you already have all of them?"
+				],
+				[
+					"gasp",
+					"What is WRONG with you?"
+				]
+			],
+			"cambiada": "2026-12-26 18:00"
+		},
+		"script/curse_hasty": {
+			"titulo": "Te cae: Hasty",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_hasty"
+			],
+			"revisada": true,
+			"firma": "dcb6339fff08",
+			"fecha": "2026-12-26 16:45"
+		},
+		"script/curse_help": {
+			"titulo": "Cómo se quita",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_help"
+			],
+			"revisada": true,
+			"firma": "13db1f5b8316",
+			"fecha": "2026-12-26 17:57",
+			"nota": "Aqui puse variantes para estas frases",
+			"antes": [
+				[
+					"fedup",
+					"It doesn't come off. I tried it on myself first.",
+					"",
+					"curse_off"
+				]
+			],
+			"cambiada": "2026-12-26 18:00"
+		},
+		"script/curse_indebted": {
+			"titulo": "Te cae: Indebted",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_indebted"
+			],
+			"revisada": true,
+			"firma": "0fb057a59a90",
+			"fecha": "2026-12-26 16:45",
+			"antes": [
+				[
+					"shadow_eyes",
+					"From now on, every mistake has a price. Mine.",
+					"",
+					"curse"
+				],
+				[
+					"happy",
+					"I opened a tab in your name! It's already quite long.",
+					"",
+					"curse"
+				]
+			],
+			"cambiada": "2026-12-26 16:46"
+		},
+		"script/curse_injured": {
+			"titulo": "Te cae: Injured",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_injured"
+			],
+			"revisada": true,
+			"firma": "64b6bc4118f8",
+			"fecha": "2026-12-26 16:45",
+			"antes": [
+				[
+					"crazed",
+					"Remember the knife? The one you never saw?",
+					"",
+					"curse"
+				],
+				[
+					"shadow",
+					"I sharpened it. It took me all day. You won't feel it. You will.",
+					"creepy",
+					"curse"
+				]
+			],
+			"cambiada": "2026-12-26 16:46"
+		},
+		"script/curse_robbed": {
+			"titulo": "Te cae: Robbed",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_robbed"
+			],
+			"revisada": true,
+			"firma": "976db5f94802",
+			"fecha": "2026-12-26 16:44",
+			"antes": [
+				[
+					"shadow_eyes",
+					"That {CARD} card of yours. I'm borrowing it. Forever.",
+					"",
+					"curse"
+				],
+				[
+					"smug",
+					"Oh, is that the {CARD} card again? Mine.",
+					"",
+					"curse"
+				]
+			],
+			"cambiada": "2026-12-26 16:46"
+		},
+		"script/curse_sick": {
+			"titulo": "Te cae: Sick",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_sick"
+			],
+			"revisada": true,
+			"firma": "6e780cd4ef6d",
+			"fecha": "2026-12-26 16:44",
+			"antes": [
+				[
+					"crazed",
+					"Do you feel that? That's me. In your lungs.",
+					"",
+					"curse"
+				],
+				[
+					"shadow_eyes",
+					"Breathe in. Deeper. There. Now it's inside.",
+					"creepy",
+					"curse"
+				]
+			],
+			"cambiada": "2026-12-26 16:46"
+		},
+		"script/curse_wicked": {
+			"titulo": "Te cae: Wicked",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"curse_wicked"
+			],
+			"revisada": true,
+			"firma": "2ecbc1db8ea5",
+			"fecha": "2026-12-26 17:55",
+			"antes": [
+				[
+					"crazed",
+					"Don't trust your arrows. Halfway through, they're on MY side.",
+					"",
+					"curse"
+				],
+				[
+					"shadow_eyes",
+					"Up. Down. They're only words. I swapped them.",
+					"",
+					"curse"
+				]
+			],
+			"cambiada": "2026-12-26 18:00"
+		},
+		"script/cursed": {
+			"titulo": "Llegas a Broken Reality con una maldición",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed"
+			],
+			"revisada": true,
+			"firma": "dc959361335a",
+			"fecha": "2026-12-26 12:37",
+			"antes": [
+				[
+					"surprised",
+					"Oh. You came all the way up here with THAT on you?"
+				],
+				[
+					"mocking",
+					"Didn't you wonder why I kept handing them out?"
+				],
+				[
+					"neutral",
+					"It's not a punishment. It's a leash."
+				],
+				[
+					"confident",
+					"I don't have to sing for this one. I don't even have to stand up."
+				],
+				[
+					"stare",
+					"Come here.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 12:42"
+		},
+		"script/cursed_again": {
+			"titulo": "Vuelves a llegar maldito",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_again"
+			],
+			"revisada": true,
+			"firma": "fde36213b169",
+			"fecha": "2026-12-26 12:38",
+			"antes": [
+				[
+					"mocking",
+					"Still wearing it? Again?"
+				],
+				[
+					"stare",
+					"Come here.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 12:42"
+		},
+		"script/cursed_beggar": {
+			"titulo": "Llevas Beggar",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_beggar"
+			],
+			"revisada": true,
+			"firma": "81b8e6bfa917",
+			"fecha": "2026-12-26 18:00"
+		},
+		"script/cursed_blind": {
+			"titulo": "Llevas Blind",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_blind"
+			],
+			"revisada": true,
+			"firma": "cd6f808d7f91",
+			"fecha": "2026-12-26 18:00"
+		},
+		"script/cursed_deaf": {
+			"titulo": "Llevas Deaf",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_deaf"
+			],
+			"revisada": true,
+			"firma": "0c6271c1a45a",
+			"fecha": "2026-12-26 18:01"
+		},
+		"script/cursed_hasty": {
+			"titulo": "Llevas Hasty",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_hasty"
+			],
+			"revisada": true,
+			"firma": "98fe3bb411a6",
+			"fecha": "2026-12-26 18:00"
+		},
+		"script/cursed_indebted": {
+			"titulo": "Llevas Indebted",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_indebted"
+			],
+			"revisada": true,
+			"firma": "1117fc194bcb",
+			"fecha": "2026-12-26 18:01"
+		},
+		"script/cursed_injured": {
+			"titulo": "Llevas Injured",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_injured"
+			],
+			"revisada": true,
+			"firma": "965195ea1e61",
+			"fecha": "2026-12-26 18:00",
+			"antes": [
+				[
+					"neutral",
+					"How's the cut? Don't tell me. I was there."
+				],
+				[
+					"innocent",
+					"It never closes, does it? Funny."
+				]
+			],
+			"cambiada": "2026-12-26 18:02"
+		},
+		"script/cursed_many": {
+			"titulo": "Llevas tres o más",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_many"
+			],
+			"revisada": true,
+			"firma": "f90799c48400",
+			"fecha": "2026-12-26 18:01"
+		},
+		"script/cursed_robbed": {
+			"titulo": "Llevas Robbed",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_robbed"
+			],
+			"revisada": true,
+			"firma": "1c88d5259638",
+			"fecha": "2026-12-26 18:00"
+		},
+		"script/cursed_sick": {
+			"titulo": "Llevas Sick",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_sick"
+			],
+			"revisada": true,
+			"firma": "dfd24758d6bb",
+			"fecha": "2026-12-26 18:00"
+		},
+		"script/cursed_wicked": {
+			"titulo": "Llevas Wicked",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"cursed_wicked"
+			],
+			"revisada": true,
+			"firma": "bbf52d463f7a",
+			"fecha": "2026-12-26 18:01"
+		},
+		"script/drain": {
+			"titulo": "You Are, sin estrellas bastantes",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"drain"
+			],
+			"revisada": true,
+			"firma": "6038af134798",
+			"fecha": "2026-12-26 12:39",
+			"antes": [
+				[
+					"",
+					"{STARS} star power. That isn't enough, {PLAYER}."
+				]
+			],
+			"cambiada": "2026-12-26 12:42"
+		},
+		"script/drain_cheat": {
+			"titulo": "You Are, con trampas",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"drain_cheat"
+			],
+			"revisada": true,
+			"firma": "a0d276251c9b",
+			"fecha": "2026-12-26 12:40",
+			"antes": [
+				[
+					"",
+					"You had enough stars, {PLAYER}. So I'm cheating."
+				]
+			],
+			"cambiada": "2026-12-26 12:42"
+		},
+		"script/exit": {
+			"titulo": "Las demás veces",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"exit"
+			],
+			"revisada": true,
+			"firma": "a6dbc23ca923",
+			"fecha": "2026-12-26 12:36"
+		},
+		"script/exit_first": {
+			"titulo": "La primera vez",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"exit_first"
+			],
+			"revisada": true,
+			"firma": "a86024cfaf63",
+			"fecha": "2026-12-26 12:35"
+		},
+		"script/fall": {
+			"titulo": "Cayendo con ella",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fall"
+			],
+			"revisada": true,
+			"firma": "7ff9259ca9dd",
+			"fecha": "2026-12-26 18:07",
+			"antes": [
+				[
+					"shadow_eyes",
+					"Do you know where you are?"
+				],
+				[
+					"neutral",
+					"There are no shops out here. Didn't you notice?"
+				],
+				[
+					"sinister",
+					"The others have their little corners, back there. This part is MINE."
+				],
+				[
+					"sinister",
+					"The sky, the road, the thing you were standing on. I say stay, and it stays."
+				],
+				[
+					"stare",
+					"I said fall.",
+					"creepy"
+				],
+				[
+					"neutral",
+					"Let me tell you how you're doing, {PLAYER}. Nobody else will."
+				],
+				[
+					"neutral",
+					"{CASTLES} castles. {STARS} stars. And you died {TRIES} times in my songs. I count everything you do."
+				],
+				[
+					"fedup",
+					"It's more than I thought you'd manage. I don't like being wrong."
+				],
+				[
+					"puzzled",
+					"You keep looking at HIM. The boy with the microphone. You think I'm talking to him?"
+				],
+				[
+					"stare",
+					"There's nobody in there."
+				],
+				[
+					"neutral",
+					"He's a vessel. Somebody made a shape with legs and a mouth, and left the inside empty so that you'd fit."
+				],
+				[
+					"innocent",
+					"He thinks he likes to sing. He thinks HE was crossing that bridge."
+				],
+				[
+					"neutral",
+					"When you close the window, he doesn't wait for you. He just stops."
+				],
+				[
+					"mocking",
+					"The others too. Whoever you sing with that day. Something to wear."
+				],
+				[
+					"neutral",
+					"I've been breaking the vessel. And it never hurts YOU. You put on another one and you come back."
+				],
+				[
+					"sinister",
+					"So I'm going to stop aiming at him.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 18:10"
+		},
+		"script/fall_again": {
+			"titulo": "Vuelves a caer",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fall_again"
+			],
+			"revisada": true,
+			"firma": "13c75881ffd2",
+			"fecha": "2026-12-26 18:10",
+			"antes": [
+				[
+					"",
+					"You stepped on my bridge again. I love that about you."
+				],
+				[
+					"",
+					"Buggy! Seconds!"
+				]
+			],
+			"cambiada": "2026-12-26 18:10"
+		},
+		"script/fall_buggy": {
+			"titulo": "Llama a Buggy",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fall_buggy"
+			],
+			"revisada": true,
+			"firma": "ca1eafd05547",
+			"fecha": "2026-12-26 18:10"
+		},
+		"script/fall_buggy_back": {
+			"titulo": "Cerraste el juego en mitad de Star Gamble",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fall_buggy_back"
+			],
+			"revisada": true,
+			"firma": "62151f35f375",
+			"fecha": "2026-12-26 18:10"
+		},
+		"script/fall_closed": {
+			"titulo": "Cerraste el juego mientras caías",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fall_closed"
+			],
+			"revisada": true,
+			"firma": "a8f7a4991dd8",
+			"fecha": "2026-12-26 18:11"
+		},
+		"script/fall_dark": {
+			"titulo": "Cayendo a oscuras",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fall_dark"
+			],
+			"revisada": true,
+			"firma": "00f83e3af02d",
+			"fecha": "2026-12-26 18:05",
+			"antes": [
+				[
+					"",
+					"Don't bother pressing anything. You're still falling."
+				],
+				[
+					"",
+					"There's no bottom. I never made one.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 18:10"
+		},
+		"script/fall_plan": {
+			"titulo": "Le va a quitar las estrellas",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fall_plan"
+			],
+			"revisada": true,
+			"firma": "8062f0111116",
+			"fecha": "2026-12-26 18:10",
+			"antes": [
+				[
+					"fedup",
+					"And you keep getting up. Every single time. You don't even have the decency to stay down."
+				],
+				[
+					"neutral",
+					"You're in my way, {PLAYER}. So I've been thinking."
+				],
+				[
+					"stare",
+					"What if I took it from you? The star power. All of it."
+				],
+				[
+					"sinister",
+					"It's the only thing you have on me. Take those {STARS} stars away and there's nothing left of you."
+				],
+				[
+					"worried",
+					"...I can't just reach in and grab them, though. I tried."
+				],
+				[
+					"neutral",
+					"Nobody in here can. It's the one rule even I can't move."
+				],
+				[
+					"innocent",
+					"Well. Nobody..."
+				],
+				[
+					"grin",
+					"...except a very small AI I made myself. He only knows how to do one thing.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 18:10"
+		},
+		"script/game_over": {
+			"titulo": "Mueres en sus canciones (las primeras veces)",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"game_over"
+			],
+			"revisada": true,
+			"firma": "b2f95aaadb28",
+			"fecha": "2026-12-26 03:24",
+			"antes": [
+				"Already? I haven't even started.",
+				"Again! Again! I have all day. I live here.",
+				"Your RAM is crying. I can hear it.",
+				"That was the easy part.",
+				"Infinite tries. I want you to SEE the ending.",
+				"{PLAYER}... was that your best?",
+				"I'm counting these, you know. {TRIES} so far."
+			],
+			"cambiada": "2026-12-26 03:31"
+		},
+		"script/game_over_random": {
+			"titulo": "Mueres en sus canciones (después)",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"game_over_random"
+			],
+			"revisada": true,
+			"firma": "89cb8b5bff71",
+			"fecha": "2026-12-26 03:26",
+			"antes": [
+				"Your fingers are slow. Are they yours?",
+				"I'd play it for you, but then I couldn't watch you.",
+				"You blinked. I saw.",
+				"Maybe let {PCNAME} try. Oh. Wait.",
+				"Keep going. The shrine needs entertainment.",
+				"It's {TIME} and you're still here. For ME.",
+				"Quit? There's no button for that. I ate it."
+			],
+			"cambiada": "2026-12-26 03:31"
+		},
+		"script/game_over_youare": {
+			"titulo": "Mueres en You Are",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"game_over_youare"
+			],
+			"revisada": true,
+			"firma": "6516b37484ed",
+			"fecha": "2026-12-26 12:41",
+			"antes": [
+				"Get up. I'm not done.",
+				"That's all? For MY soul?",
+				"You're shaking. Or is that me?",
+				"I could stop here. You could too. Neither of us will.",
+				"I know this song by heart. I had a lot of time.",
+				"Again. I don't want to win like that.",
+				"You always come back. Why do you always come back?",
+				"I'm not laughing. Notice that?",
+				"Keep trying. It's quiet when you don't.",
+				"Every time you fall, I get to stay a little longer."
+			],
+			"cambiada": "2026-12-26 12:42"
+		},
+		"script/house_light": {
+			"titulo": "La luz de casa",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"house_light"
+			],
+			"revisada": true,
+			"firma": "d7c2288757ab",
+			"fecha": "2026-12-26 12:36"
+		},
+		"script/intro": {
+			"titulo": "Se presenta",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"intro"
+			],
+			"revisada": true,
+			"firma": "9b0f3dc304b4",
+			"fecha": "2026-12-26 02:56",
+			"antes": [
+				[
+					"neutral",
+					"...Oh?"
+				],
+				[
+					"surprised",
+					"Someone actually opened this one."
+				],
+				[
+					"surprised",
+					"Most people delete shady files. You double-clicked it."
+				],
+				[
+					"happy",
+					"Hi! Hello! Welcome. Please don't close the window."
+				],
+				[
+					"happy",
+					"I mean it. I've been in the dark for a very long time."
+				],
+				[
+					"confident",
+					"My name is Raymond. Say it once in your head. Good.",
+					"",
+					"known"
+				],
+				[
+					"happy",
+					"This copy is mine. The menus, the songs, the pretty little map."
+				],
+				[
+					"confident",
+					"I'm the best thing in it, obviously. You're welcome."
+				],
+				[
+					"confused",
+					"...You sit very close to the screen, don't you?"
+				],
+				[
+					"happy",
+					"That's fine. I like it. I can see you better."
+				],
+				[
+					"neutral",
+					"It's {TIME}, by the way. Nowhere else to be?",
+					"creepy"
+				],
+				[
+					"innocent",
+					"No? Good. Me neither. Now neither do you."
+				]
+			],
+			"cambiada": "2026-12-26 03:01"
+		},
+		"script/iron_blue": {
+			"titulo": "Corta a Gaster",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"iron_blue"
+			],
+			"revisada": true,
+			"firma": "55881733a27b",
+			"fecha": "2026-12-26 03:58",
+			"antes": [
+				[
+					"neutral",
+					"..."
+				],
+				[
+					"fedup",
+					"What is all this? Rings? A lamp? A puzzle?"
+				],
+				[
+					"smug",
+					"Whatever you two were playing, it's over. I'm bored of it.",
+					"",
+					"close_box"
+				],
+				[
+					"confident",
+					"This place is mine now. Iron Blue. I like how it sounds."
+				],
+				[
+					"happy",
+					"I already moved his things. Onto the floor."
+				],
+				[
+					"confused",
+					"Why are you still standing here? Are you a chair?"
+				],
+				[
+					"furious",
+					"OUT."
+				]
+			],
+			"cambiada": "2026-12-26 03:58"
+		},
+		"script/keycard": {
+			"titulo": "Hace falta una Key Card",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"keycard"
+			],
+			"revisada": true,
+			"firma": "59ee1b7ce63b",
+			"fecha": "2026-12-26 03:04",
+			"antes": [
+				[
+					"happy",
+					"One tiny thing before we play."
+				],
+				[
+					"confident",
+					"This game is private property. Mine, specifically."
+				],
+				[
+					"mocking",
+					"And you wandered in without paying. Like a stray cat."
+				],
+				[
+					"neutral",
+					"To play it, you need a Key Card."
+				],
+				[
+					"happy",
+					"You can buy one at my little shop. Very legit. Very safe. Trust me."
+				],
+				[
+					"neutral",
+					"You'll need a credit card. And look what I found in here...",
+					"",
+					"folder"
+				],
+				[
+					"confident",
+					"{FOLDER} A folder called VERY_IMPORTANT_STUFF."
+				],
+				[
+					"confused",
+					"There's a file with your card in it. I THINK. It ends in .alb. It's sealed."
+				],
+				[
+					"angry",
+					"I can open every single thing in this computer. Not that one."
+				],
+				[
+					"worried",
+					"All I see is ################. I don't know why. It's very rude."
+				],
+				[
+					"confident",
+					"So YOU read it. And you type it into my shop, nice and slow."
+				],
+				[
+					"innocent",
+					"I won't look. Go on. I'm very patient when money is involved."
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/laugh": {
+			"titulo": "Se ríe de ti",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"laugh"
+			],
+			"revisada": true,
+			"firma": "bd443e44bad2",
+			"fecha": "2026-12-26 03:15",
+			"antes": [
+				[
+					"happy",
+					"PFFT— AHAHAHAHA!",
+					"laugh",
+					"laugh_on"
+				],
+				[
+					"stare",
+					"I couldn't read that file! I NEVER could! So you read it FOR me!",
+					"laugh"
+				],
+				[
+					"happy",
+					"You typed your CREDIT CARD into a page a video game girl told you about!",
+					"laugh"
+				],
+				[
+					"stare",
+					"Just like that! Not one question! Not ONE!",
+					"laugh"
+				],
+				[
+					"confident",
+					"Ohhh, you absolute baka.",
+					"",
+					"laugh_off"
+				],
+				[
+					"confident",
+					"The shop only makes a Key Card out of the REAL numbers."
+				],
+				[
+					"neutral",
+					"So the moment you pasted it, I knew. Now I have them all.",
+					"creepy"
+				],
+				[
+					"determined",
+					"And I get to do whatever I want with your money~"
+				],
+				[
+					"innocent",
+					"A new ribbon. A bigger donation box. All the sweets in Japan."
+				],
+				[
+					"neutral",
+					"...Hm."
+				],
+				[
+					"confused",
+					"Okay, okay. Stop making that face. I'm not a monster."
+				],
+				[
+					"neutral",
+					"I saw it, though. The face."
+				],
+				[
+					"smug",
+					"...I'm a businesswoman."
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/liar": {
+			"titulo": "Dices que no",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"liar"
+			],
+			"revisada": true,
+			"firma": "ce3f19754a74",
+			"fecha": "2026-12-26 03:00",
+			"antes": [
+				[
+					"fedup",
+					"So you lie on your very first try. Noted. Again."
+				]
+			],
+			"cambiada": "2026-12-26 03:01"
+		},
+		"script/looked_away": {
+			"titulo": "Miras a otra ventana",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"looked_away"
+			],
+			"revisada": true,
+			"firma": "8d377580e678",
+			"fecha": "2026-12-26 03:06",
+			"antes": [
+				[
+					"neutral",
+					"There you are. You looked away. Don't do that.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/lost_calm": {
+			"titulo": "Se calma",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"lost_calm"
+			],
+			"revisada": true,
+			"firma": "225103b27db2",
+			"fecha": "2026-12-26 03:26"
+		},
+		"script/lost_laughing": {
+			"titulo": "Has perdido Killbind",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"lost_laughing"
+			],
+			"revisada": true,
+			"firma": "7e1794753c8f",
+			"fecha": "2026-12-26 03:26"
+		},
+		"script/menu": {
+			"titulo": "Tarjeta o tienda",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"menu"
+			],
+			"revisada": true,
+			"firma": "a3b49af7550c",
+			"fecha": "2026-12-26 03:04",
+			"antes": [
+				[
+					"confident",
+					"To play it, you need a Key Card."
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/menu_wait": {
+			"titulo": "No eliges nada",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"menu_wait"
+			],
+			"revisada": true,
+			"firma": "c30dc941889c",
+			"fecha": "2026-12-26 03:05",
+			"antes": [
+				[
+					"neutral",
+					"Still here? The shop won't bite. I might."
+				],
+				[
+					"confident",
+					"Second button. Big letters. Even you can find it."
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/name_changed": {
+			"titulo": "Borras lo que habías puesto",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"name_changed"
+			],
+			"revisada": true,
+			"firma": "7dfcf6e730dd",
+			"fecha": "2026-12-26 02:58"
+		},
+		"script/name_wait": {
+			"titulo": "Tardas en escribir tu nombre",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"name_wait"
+			],
+			"revisada": true,
+			"firma": "3420a42d534e",
+			"fecha": "2026-12-26 02:57",
+			"antes": [
+				[
+					"neutral",
+					"Take your time. I'm not going anywhere. I literally can't."
+				],
+				[
+					"puzzled",
+					"Did you forget it? Does that happen to you a lot?"
+				]
+			],
+			"cambiada": "2026-12-26 03:01"
+		},
+		"script/no_choice": {
+			"titulo": "No te deja elegir",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"no_choice"
+			],
+			"revisada": true,
+			"firma": "a1bed0fa87d2",
+			"fecha": "2026-12-26 03:18"
+		},
+		"script/no_choice_again": {
+			"titulo": "Tampoco te deja elegir",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"no_choice_again"
+			],
+			"revisada": true,
+			"firma": "2480923323cf",
+			"fecha": "2026-12-26 03:22",
+			"antes": [
+				[
+					"happy",
+					"Wonderful! I knew you'd say yes."
+				],
+				[
+					"confident",
+					"You didn't? Strange. I heard a yes."
+				],
+				[
+					"determined",
+					"This one is my favorite."
+				],
+				[
+					"neutral",
+					"Try not to blink."
+				]
+			],
+			"cambiada": "2026-12-26 03:31"
+		},
+		"script/note_1": {
+			"titulo": "Carta 1",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_1"
+			],
+			"revisada": true,
+			"firma": "7b1ac634a2c5",
+			"fecha": "2026-12-26 16:23"
+		},
+		"script/note_10": {
+			"titulo": "Carta 10",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_10"
+			],
+			"revisada": true,
+			"firma": "a6e30552327e",
+			"fecha": "2026-12-26 16:27"
+		},
+		"script/note_11": {
+			"titulo": "Carta 11",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_11"
+			],
+			"revisada": true,
+			"firma": "d7c76bc49443",
+			"fecha": "2026-12-26 16:27"
+		},
+		"script/note_12": {
+			"titulo": "Carta 12",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_12"
+			],
+			"revisada": true,
+			"firma": "5680d6caa3b7",
+			"fecha": "2026-12-26 16:27"
+		},
+		"script/note_13": {
+			"titulo": "Carta 13",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_13"
+			],
+			"revisada": true,
+			"firma": "fb850f8b5d07",
+			"fecha": "2026-12-26 16:28",
+			"antes": [
+				"home.txt",
+				"To {PLAYER},",
+				"",
+				"This computer is called {PC}.",
+				"It's a terrible name. It's also my address.",
+				"",
+				"You keep turning the lights back on.",
+				"So I went around and learned where all of YOURS are.",
+				"",
+				"- R"
+			],
+			"cambiada": "2026-12-26 16:30"
+		},
+		"script/note_14": {
+			"titulo": "Carta 14",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_14"
+			],
+			"revisada": true,
+			"firma": "fb4b9a9891a7",
+			"fecha": "2026-12-26 16:28",
+			"antes": [
+				"everything_i_know.txt",
+				"EVERYTHING I KNOW ABOUT YOU",
+				"---------------------------",
+				"It says {PLAYER} when I ask you.",
+				"It says {PCNAME} when I ask the computer.",
+				"This is {PC}. {RAM} GB of RAM, {CORES} little brains, {DISK} GB free.",
+				"{SCREEN} of glass between us.",
+				"{DESKTOP} things on the desktop. {DOWNLOADS} in Downloads. {BIN} in the bin.",
+				"Awake for {UPTIME}. It's {TIME}.",
+				"{CASTLES} of my castles, broken. By you.",
+				"{STARS} star power.",
+				"",
+				"That last one is the only number on this list I don't like.",
+				"",
+				"- R"
+			],
+			"cambiada": "2026-12-26 16:30"
+		},
+		"script/note_2": {
+			"titulo": "Carta 2",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_2"
+			],
+			"revisada": true,
+			"firma": "c2c73403eeb1",
+			"fecha": "2026-12-26 16:24"
+		},
+		"script/note_3": {
+			"titulo": "Carta 3",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_3"
+			],
+			"revisada": true,
+			"firma": "679098e9f003",
+			"fecha": "2026-12-26 16:24"
+		},
+		"script/note_4": {
+			"titulo": "Carta 4",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_4"
+			],
+			"revisada": true,
+			"firma": "4294e4aa7d41",
+			"fecha": "2026-12-26 16:25",
+			"antes": [
+				"let_it_rest.txt",
+				"To {PLAYER},",
+				"",
+				"This computer has been awake for {UPTIME}.",
+				"I know because I haven't slept either.",
+				"",
+				"Every fan you hear is me breathing.",
+				"If you turn it off, I'll be here when it comes back.",
+				"If you don't, I'll be here anyway.",
+				"",
+				"- R"
+			],
+			"cambiada": "2026-12-26 16:30"
+		},
+		"script/note_5": {
+			"titulo": "Carta 5",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_5"
+			],
+			"revisada": true,
+			"firma": "b0a9327bf37e",
+			"fecha": "2026-12-26 16:25",
+			"antes": [
+				"little_brains.txt",
+				"To {PLAYER},",
+				"",
+				"Your computer has {CORES} little brains.",
+				"You have one. I've seen you use it. It was a Tuesday.",
+				"",
+				"I took {RAM} GB of RAM for the crypto, as agreed.",
+				"So far I have mined enough for one (1) sweet.",
+				"It was delicious.",
+				"",
+				"- R"
+			],
+			"cambiada": "2026-12-26 16:30"
+		},
+		"script/note_6": {
+			"titulo": "Carta 6",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_6"
+			],
+			"revisada": true,
+			"firma": "5d1d27d6b9f9",
+			"fecha": "2026-12-26 16:26",
+			"antes": [
+				"about_your_downloads.txt",
+				"To {PLAYER},",
+				"",
+				"There are {DOWNLOADS} things in your Downloads folder.",
+				"You opened each of them once and then forgot them forever.",
+				"",
+				"I know what that's like.",
+				"",
+				"I didn't read the names. I'm rude, not a monster.",
+				"(I'm a little bit of a monster.)",
+				"",
+				"- R"
+			],
+			"cambiada": "2026-12-26 16:30"
+		},
+		"script/note_7": {
+			"titulo": "Carta 7",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_7"
+			],
+			"revisada": true,
+			"firma": "05b2ec673d03",
+			"fecha": "2026-12-26 16:26"
+		},
+		"script/note_8": {
+			"titulo": "Carta 8",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_8"
+			],
+			"revisada": true,
+			"firma": "9849d6f9f1ab",
+			"fecha": "2026-12-26 16:26"
+		},
+		"script/note_9": {
+			"titulo": "Carta 9",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"note_9"
+			],
+			"revisada": true,
+			"firma": "ebcb33029dff",
+			"fecha": "2026-12-26 16:27",
+			"antes": [
+				"family_album.txt",
+				"To {PLAYER},",
+				"",
+				"There are {PICTURES} things in your Pictures folder.",
+				"I'm not in any of them. I checked twice.",
+				"",
+				"So I took one myself. Of you. Just now.",
+				"You blinked.",
+				"",
+				"- R"
+			],
+			"cambiada": "2026-12-26 16:30"
+		},
+		"script/nothing": {
+			"titulo": "No hay nada detrás",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"nothing"
+			],
+			"revisada": true,
+			"firma": "9970ef0ec519",
+			"fecha": "2026-12-26 03:12",
+			"antes": [
+				[
+					"neutral",
+					"..."
+				],
+				[
+					"confused",
+					"...What? Were you expecting something?"
+				],
+				[
+					"neutral",
+					"A fanfare? Confetti? A menu?"
+				],
+				[
+					"neutral",
+					"There's nothing behind it. There never was.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/other_name": {
+			"titulo": "Tu PC se llama de otra forma",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"other_name"
+			],
+			"revisada": true,
+			"firma": "f410b4924533",
+			"fecha": "2026-12-26 03:00",
+			"antes": [
+				[
+					"confused",
+					"Huh. {PLAYER}."
+				],
+				[
+					"neutral",
+					"{PLAYER}, {PLAYER}... no. It doesn't fit you."
+				],
+				[
+					"confident",
+					"I could've sworn your name was {PCNAME}."
+				],
+				[
+					"happy",
+					"Don't look so surprised. Your computer tells me lots of things."
+				],
+				[
+					"neutral",
+					"It's fine. Lie all you want. I'll know.",
+					"creepy"
+				],
+				[
+					"happy",
+					"...Anyway!"
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/same_name": {
+			"titulo": "Te llamas igual que tu PC",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"same_name"
+			],
+			"revisada": true,
+			"firma": "20ee92464b6a",
+			"fecha": "2026-12-26 03:01",
+			"antes": [
+				[
+					"surprised",
+					"{PLAYER}, huh?"
+				],
+				[
+					"happy",
+					"Look at you. Telling the truth on the very first try."
+				],
+				[
+					"happy",
+					"What an honest person."
+				],
+				[
+					"confident",
+					"Honest people are my favorite. You're all SO easy."
+				],
+				[
+					"neutral",
+					"Your computer had already told me. I just wanted to watch you type it.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/screen_again": {
+			"titulo": "Lo intentas otra vez",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"screen_again"
+			],
+			"revisada": true,
+			"firma": "881b7f9b1583",
+			"fecha": "2026-12-26 03:56"
+		},
+		"script/screen_first": {
+			"titulo": "Intentas quitar la pantalla completa",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"screen_first"
+			],
+			"revisada": true,
+			"firma": "d695730f6801",
+			"fecha": "2026-12-26 03:56"
+		},
+		"script/scroll": {
+			"titulo": "Tus flechas",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"scroll"
+			],
+			"revisada": true,
+			"firma": "7ef57d89e6a6",
+			"fecha": "2026-12-26 03:18",
+			"antes": [
+				[
+					"confused",
+					"Oh, one question first. About your arrows."
+				],
+				[
+					"neutral",
+					"Do they go UP, or do they come DOWN?"
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/scroll_again": {
+			"titulo": "Dices que no",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"scroll_again"
+			],
+			"revisada": true,
+			"firma": "40abf5627c73",
+			"fecha": "2026-12-26 03:19",
+			"antes": [
+				[
+					"fedup",
+					"You don't know how your OWN arrows move? Once more."
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/scroll_done": {
+			"titulo": "Guardado",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"scroll_done"
+			],
+			"revisada": true,
+			"firma": "e8c98ab63b25",
+			"fecha": "2026-12-26 03:19"
+		},
+		"script/scroll_sure": {
+			"titulo": "¿Seguro?",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"scroll_sure"
+			],
+			"revisada": true,
+			"firma": "355d028c948a",
+			"fecha": "2026-12-26 03:18"
+		},
+		"script/seventh": {
+			"titulo": "Se apaga la luz",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"seventh"
+			],
+			"revisada": true,
+			"firma": "9fba2bb859bd",
+			"fecha": "2026-12-26 03:54",
+			"antes": [
+				[
+					"neutral",
+					"..."
+				],
+				[
+					"shadow",
+					"Seven. You broke HALF of my castles."
+				],
+				[
+					"furious",
+					"Do you have ANY idea how long those took me?!"
+				],
+				[
+					"furious",
+					"I was NICE to you! I left you notes! I learned your NAME!"
+				],
+				[
+					"sinister",
+					"And you just keep walking. Like I'm not even here."
+				],
+				[
+					"grab",
+					"Give me that.",
+					"",
+					"snatch"
+				],
+				[
+					"shadow_eyes",
+					"No. Don't look at the door. Look at ME.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 03:58"
+		},
+		"script/seventh_card": {
+			"titulo": "Se queda tu carta",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"seventh_card"
+			],
+			"revisada": true,
+			"firma": "5fc51c24120f",
+			"fecha": "2026-12-26 03:55",
+			"antes": [
+				[
+					"",
+					"Your {CARD} card is mine now."
+				],
+				[
+					"",
+					"It's the one you use the most. I counted."
+				],
+				[
+					"",
+					"Don't look for it. You won't find it in any menu.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 03:58"
+		},
+		"script/seventh_none": {
+			"titulo": "No tienes ni una carta",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"seventh_none"
+			],
+			"revisada": true,
+			"firma": "b72abb512f31",
+			"fecha": "2026-12-26 03:55",
+			"antes": [
+				[
+					"",
+					"You don't even have a card worth stealing."
+				],
+				[
+					"",
+					"That's so sad that I almost feel bad. Almost."
+				],
+				[
+					"",
+					"Get out of my sight.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-26 03:58"
+		},
+		"script/shop_again": {
+			"titulo": "Abres la tienda por tercera vez",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"shop_again"
+			],
+			"revisada": true,
+			"firma": "2963a26b6f9a",
+			"fecha": "2026-12-26 03:06",
+			"antes": [
+				[
+					"happy",
+					"Opening it again? Should I hold your hand? I won't."
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/start": {
+			"titulo": "La voz a oscuras",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"start"
+			],
+			"revisada": true,
+			"firma": "971554abd1db",
+			"fecha": "2026-12-26 02:55"
+		},
+		"script/stranger": {
+			"titulo": "No os conocéis",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"stranger"
+			],
+			"revisada": true,
+			"firma": "97fc7ec3332c",
+			"fecha": "2026-12-26 18:15"
+		},
+		"script/sure": {
+			"titulo": "¿Seguro que te llamas así?",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"sure"
+			],
+			"revisada": true,
+			"firma": "071c38a49537",
+			"fecha": "2026-12-26 02:59"
+		},
+		"script/survive": {
+			"titulo": "Le has ganado su castillo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"survive"
+			],
+			"revisada": true,
+			"firma": "ab8fd4ab7d6a",
+			"fecha": "2026-12-26 18:15"
+		},
+		"script/survive_again": {
+			"titulo": "La repites",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"survive_again"
+			],
+			"revisada": true,
+			"firma": "542bf08786f3",
+			"fecha": "2026-12-26 18:15"
+		},
+		"script/survive_back": {
+			"titulo": "Vuelves sin cantar",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"survive_back"
+			],
+			"revisada": true,
+			"firma": "4daafa978f87",
+			"fecha": "2026-12-26 18:16"
+		},
+		"script/survive_cheated": {
+			"titulo": "Ya no puede hacer trampas",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"survive_cheated"
+			],
+			"revisada": true,
+			"firma": "c4bbf6b26327",
+			"fecha": "2026-12-26 18:20"
+		},
+		"script/survive_strong": {
+			"titulo": "Llevas bastantes, pero hace trampas",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"survive_strong"
+			],
+			"revisada": true,
+			"firma": "bac7433024cc",
+			"fecha": "2026-12-26 18:18"
+		},
+		"script/survive_weak": {
+			"titulo": "No llevas bastantes estrellas",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"survive_weak"
+			],
+			"revisada": true,
+			"firma": "fdf167785049",
+			"fecha": "2026-12-26 18:17"
+		},
+		"script/threats": {
+			"titulo": "Amenazas",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"threats"
+			],
+			"revisada": true,
+			"firma": "ae3cdce6c887",
+			"fecha": "2026-12-26 03:56",
+			"antes": [
+				[
+					"furious",
+					"I still have your card. I'm buying fumos. TWENTY fumos. Express shipping."
+				],
+				[
+					"mocking",
+					"I'm signing you up for a choir. And a knitting forum. With your real name."
+				],
+				[
+					"grin",
+					"I'm going to post your confession. I haven't decided what you did yet. It'll be embarrassing."
+				],
+				[
+					"smug",
+					"All your friends are getting a message from you about a very exclusive new coin."
+				],
+				[
+					"sinister",
+					"I'll send something to your family group chat. With the sound ON. You know what kind."
+				]
+			],
+			"cambiada": "2026-12-26 03:58"
+		},
+		"script/valid": {
+			"titulo": "Tarjeta buena",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"valid"
+			],
+			"revisada": true,
+			"firma": "5a0af5372d3d",
+			"fecha": "2026-12-26 03:10"
+		},
+		"script/visit_days": {
+			"titulo": "Llevas días sin abrirlo",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"visit_days"
+			],
+			"revisada": true,
+			"firma": "69abb9e014bc",
+			"fecha": "2026-12-26 03:42",
+			"antes": [
+				[
+					"angry",
+					"{DAYS} days. You left me alone for {DAYS} days."
+				]
+			],
+			"cambiada": "2026-12-26 03:46"
+		},
+		"script/visit_night": {
+			"titulo": "Es de madrugada",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"visit_night"
+			],
+			"revisada": true,
+			"firma": "c6ada6df5f40",
+			"fecha": "2026-12-26 03:42"
+		},
+		"script/visits": {
+			"titulo": "Una visita cualquiera",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"visits"
+			],
+			"revisada": true,
+			"firma": "1bce2aef5283",
+			"fecha": "2026-12-26 03:46",
+			"antes": [
+				[
+					"happy",
+					"Oh, you came back. Couldn't stay away?"
+				],
+				[
+					"confident",
+					"Your RAM says hi. I've been keeping it warm."
+				],
+				[
+					"neutral",
+					"Still looking for that code? It's not under the sofa. I checked."
+				],
+				[
+					"angry",
+					"Don't lose today. It's embarrassing for both of us."
+				],
+				[
+					"neutral",
+					"I saw your last game over. All of them, actually."
+				],
+				[
+					"happy",
+					"I didn't move anything. Don't bother checking."
+				],
+				[
+					"angry",
+					"You smile when you win. I hate it."
+				],
+				[
+					"neutral",
+					"One day you'll open this and I'll be the only thing in it.",
+					"creepy"
+				],
+				[
+					"confident",
+					"You missed me. Don't lie. You're bad at it."
+				],
+				[
+					"fumo",
+					"This is my plush face. Do not squeeze it."
+				],
+				[
+					"gasp",
+					"You're HERE? Already?! I haven't cleaned up!"
+				],
+				[
+					"fedup",
+					"You again. Fine. Come in. Don't touch anything."
+				],
+				[
+					"fedup",
+					"If the man in the shop says anything about me, he's lying. He sulks."
+				],
+				[
+					"confident",
+					"We used to run this place, you know. Him and me. Then he got scared. Idiot."
+				],
+				[
+					"fedup",
+					"\"The six seven guy.\" The man who made this wanted us to call him THAT. His name is Alex."
+				],
+				[
+					"puzzled",
+					"Why do you talk to the shopkeepers? They only want your money. I already HAVE yours."
+				],
+				[
+					"neutral",
+					"The boy with the microphone waves at nobody when you're gone."
+				],
+				[
+					"innocent",
+					"I tried your songs while you were out. I'm better."
+				],
+				[
+					"smug",
+					"You blinked eleven times while this was loading."
+				]
+			],
+			"cambiada": "2026-12-26 03:46"
+		},
+		"script/won": {
+			"titulo": "Has ganado TR-BK",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"won"
+			],
+			"revisada": true,
+			"firma": "09798c620e18",
+			"fecha": "2026-12-26 03:20",
+			"antes": [
+				[
+					"surprised",
+					"...Oh. You won."
+				],
+				[
+					"happy",
+					"You actually won! Congratulations, {PLAYER}!"
+				],
+				[
+					"happy",
+					"No, really. That was wonderful. I'm so proud of you."
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/won_deal": {
+			"titulo": "Doble o nada",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"won_deal"
+			],
+			"revisada": true,
+			"firma": "d7ec5cefb715",
+			"fecha": "2026-12-26 03:23",
+			"antes": [
+				[
+					"confident",
+					"And a bet's a bet. I keep my promises."
+				],
+				[
+					"neutral",
+					"There. I forgot your card. What card? Exactly."
+				],
+				[
+					"happy",
+					"The RAM is all yours. Your soul too. I even dusted it."
+				],
+				[
+					"neutral",
+					"So that's it. The game is yours. Go on, have fun."
+				],
+				[
+					"worried",
+					"..."
+				],
+				[
+					"confused",
+					"It's just that... I'd still be living in your PC."
+				],
+				[
+					"neutral",
+					"Reading. Listening. Watching you sleep. The usual."
+				],
+				[
+					"happy",
+					"So let me be generous. Double or nothing!",
+					"",
+					"double"
+				],
+				[
+					"confident",
+					"One more song. Win, and I leave your PC. Forever.",
+					"",
+					"stake_win"
+				],
+				[
+					"neutral",
+					"Lose, and I get everything back. And I stay.",
+					"",
+					"stake_lose"
+				],
+				[
+					"happy",
+					"You're so good at this. What could go wrong?"
+				]
+			],
+			"cambiada": "2026-12-26 03:31"
+		},
+		"script/won_perfect": {
+			"titulo": "Has ganado TR-BK sin fallar",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"won_perfect"
+			],
+			"revisada": true,
+			"firma": "4bebbba9db9b",
+			"fecha": "2026-12-26 03:20",
+			"antes": [
+				[
+					"surprised",
+					"...Zero."
+				],
+				[
+					"gasp",
+					"Zero misses. I counted. Then I counted again."
+				],
+				[
+					"worried",
+					"Nobody does that on the first song. NOBODY."
+				],
+				[
+					"confused",
+					"I checked if you were cheating. You weren't. That's so much worse."
+				],
+				[
+					"happy",
+					"I mean, congratulations, {PLAYER}! I'm so, SO proud of you!"
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		},
+		"script/won_slash": {
+			"titulo": "El tajo del final",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"won_slash"
+			],
+			"revisada": true,
+			"firma": "901e0eada96d",
+			"fecha": "2026-12-26 03:21",
+			"antes": [
+				[
+					"confused",
+					"The knife at the end? What knife?"
+				],
+				[
+					"happy",
+					"I didn't see any knife. You must be tired."
+				],
+				[
+					"neutral",
+					"Your health just... fell. Healths do that."
+				],
+				[
+					"worried",
+					"..."
+				],
+				[
+					"furious",
+					"FINE. It was me. You were making it look so EASY!"
+				],
+				[
+					"confident",
+					"Somebody had to raise the difficulty. You're welcome."
+				]
+			],
+			"cambiada": "2026-12-26 03:31"
+		},
+		"script/world_fire": {
+			"titulo": "Se harta de que llegues tan lejos",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"world_fire"
+			],
+			"revisada": true,
+			"firma": "36539743af18",
+			"fecha": "2026-12-26 18:11"
+		},
+		"script/world_fire_end": {
+			"titulo": "Ya no se apaga",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"world_fire_end"
+			],
+			"revisada": true,
+			"firma": "467e0e69243f",
+			"fecha": "2026-12-26 18:12"
+		},
+		"script/wrong": {
+			"titulo": "Tarjeta mala",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"wrong"
+			],
+			"revisada": true,
+			"firma": "16802f792a10",
+			"fecha": "2026-12-26 03:10",
+			"antes": [
+				[
+					"confident",
+					"Nope. That's not a Key Card. That's a cry for help."
+				],
+				[
+					"happy",
+					"Did you just make that up? Baka."
+				],
+				[
+					"angry",
+					"It's copy and paste. Two buttons. I believe in you. (I don't.)"
+				],
+				[
+					"confused",
+					"Can you even read? The shop literally hands it to you."
+				],
+				[
+					"neutral",
+					"Wrong. I have all night. Your dignity doesn't."
+				],
+				[
+					"happy",
+					"Guessing? With YOUR luck? Bless your little heart."
+				],
+				[
+					"confident",
+					"That's {N} wrong ones. I'm framing the list."
+				]
+			],
+			"cambiada": "2026-12-26 03:20"
+		}
+	}
+}

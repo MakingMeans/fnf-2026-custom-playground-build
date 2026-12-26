@@ -427,7 +427,10 @@ class PiracyStage extends MarioStage
 		if (hurts && result.score < WORD_GOAL) play.attackHits++; // mision 'dodge' (W1, 23/12/2026): todas las palabras con 80 o mas
 		var before:Float = play.health;
 		if (hurts && damage > 0)
-			eventTweens.push(FlxTween.tween(play, {health: play.health - damage}, 0.4, {ease: FlxEase.circOut}));
+		{
+			var hit:FlxTween = play.smoothHealth(-damage, 0.4, FlxEase.circOut);
+			if (hit != null) eventTweens.push(hit);
+		}
 
 		#if debug
 		var line:String = 'NO PARTY "${result.word}": nota ${result.score}% (cobertura ${Math.round(result.coverage * 1000) / 10}%, '

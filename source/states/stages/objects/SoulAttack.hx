@@ -77,12 +77,21 @@ class SoulAttack
 		}
 	}
 
+	/** Lo que le queda por asomar a un pincho escondido: el bot, que mira por delante, lo cuenta ya fuera. */
+	public var outX:Float = 0;
+	public var outY:Float = 0;
+
 	/** Dentro de `later` segundos (0, ahora), ese cuadrado del alma lo toca, moviendose o no. */
 	public function hits(left:Float, top:Float, size:Float, moving:Bool, later:Float, box:flixel.math.FlxRect):Bool
 	{
 		if (!solid || dead || age + later < from || age + later > until + (later > 0 ? 0.05 : 0)) return false; // (el bot mira de 0,05 en 0,05 s)
 		if (kind == CYAN && !moving || kind == ORANGE && moving) return false;
 		var x:Float = spr.x + realX * later, y:Float = spr.y + realY * later;
+		if (later > 0)
+		{
+			x += outX;
+			y += outY;
+		}
 		var l:Float = x + ix, r:Float = x + spr.width - ix, t:Float = y + iy, b:Float = y + spr.height - iy;
 		if (clips)
 		{

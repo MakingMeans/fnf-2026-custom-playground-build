@@ -21,9 +21,9 @@
 	"healthicon": "bikini-icon",
 	"flip_x": true,
 	"healthbar_colors": [
-		190,
-		225,
-		46
+		49,
+		176,
+		209
 	],
 	"camera_position": [
 		1150.0,

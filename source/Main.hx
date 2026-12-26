@@ -288,7 +288,7 @@ class Main extends Sprite
 			firstState = function():flixel.FlxState
 			{
 				initDirectLaunch();
-				menuPresses();
+				#if debug if (backend.BetaTester.on) backend.BetaTester.init(); else menuPresses(); #end
 				if (isTestRun() && launchArgs.contains('-raymond-phase')) FlxG.save.data.raymondPhase = Std.parseInt(given('-raymond-phase'));
 				if (isTestRun() && launchArgs.contains('-raymond-chats')) // cuantas charlas de castillos lleva ya (la que toca es la siguiente)
 					FlxG.save.data.raymondChats = [for (i in 0...Std.parseInt(given('-raymond-chats'))) 'zz_$i'];
@@ -316,6 +316,7 @@ class Main extends Sprite
 				var which:String = launchArgs[launchArgs.indexOf('-credits') + 1];
 				var at:Int = launchArgs.indexOf('-credits-at');
 				#if debug if (at > -1) states.StaffRollState.debugAt = Std.parseFloat(launchArgs[at + 1]); #end
+				if (isTestRun() && launchArgs.contains('-credits-seen')) FlxG.save.data.creditsSeen = true; // ya vistos: se pueden saltar
 				if (which == 'menu') return new states.CreditsMenuState();
 				if (which == 'short') return new states.RaymondCreditsState(false, true);
 				return new states.StaffRollState(Std.int(FlxMath.bound(Std.parseInt(which), 1, 4)) - 1, true);
@@ -372,6 +373,7 @@ class Main extends Sprite
 				initDirectLaunch();
 				FlxG.autoPause = false;
 				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
+				menuPresses(); // -press "ui_right@9,back@14": la tele sin teclas simuladas
 				return new states.CodesState();
 			};
 		}
@@ -405,7 +407,7 @@ class Main extends Sprite
 		}
 		else
 		#end
-		// -danmaku <nivel> [-dm-god] [-dm-bot] [-dm-attack <n>] [-dm-from <s>] [-dm-power <p>] [-dm-bomb <s>] [-dm-player <jugable>[:<traje>]] [-dm-select]
+		// -danmaku <nivel> [-dm-god] [-dm-bot] [-dm-attack <n>] [-dm-from <s>] [-dm-power <p>] [-dm-bomb <s>] [-dm-player <jugable>[:<traje>[:<disparo, 0 o 1>]]] [-dm-select]
 		// [-dm-menu <menu> <s>]: abre el danmaku de un castillo como desde Extras (sin tocar el mapa). -extras [-extras-all]: el menu de Extras.
 		if (launchArgs.contains('-danmaku') || launchArgs.contains('-extras'))
 		{
@@ -416,7 +418,6 @@ class Main extends Sprite
 			}
 			var level:String = after('-danmaku');
 			#if debug
-			var debugArt:String = null;
 			#end
 			var player:Array<String> = after('-dm-player') != null ? after('-dm-player').split(':') : [];
 			#if debug
@@ -428,6 +429,7 @@ class Main extends Sprite
 			if (after('-dm-power') != null) states.DanmakuState.startPower = Std.parseFloat(after('-dm-power'));
 			if (after('-dm-bomb') != null) states.DanmakuState.bombAt = Std.parseFloat(after('-dm-bomb'));
 			if (player.length > 0) states.DanmakuSelectState.debugPick = player.join(':');
+			if (player.length > 2) backend.DanmakuData.pickShot(player[0], Std.parseInt(player[2]));
 			// -dm-menu <pause|over|clear> <segundos>: abre ese menu (o la victoria) a esa altura, para capturarlo sin teclado
 			var menuIndex:Int = launchArgs.indexOf('-dm-menu');
 			if (menuIndex > -1 && menuIndex + 2 < launchArgs.length)
@@ -446,7 +448,6 @@ class Main extends Sprite
 			if (after('-dm-skip') != null) states.DanmakuState.debugSkip = Std.parseFloat(after('-dm-skip')); // salta el dialogo de la jefa a esos segundos de empezar
 			backend.DanmakuKeys.forcePad = launchArgs.contains('-dm-pad');
 			if (after('-dm-dim') != null) states.DanmakuState.debugDim = Std.parseFloat(after('-dm-dim')); // «Danmaku Background Dim» solo en esta ejecucion
-			if (after('-dm-art') != null) debugArt = after('-dm-art'); // Touhou u Original: «Danmaku Sprites» solo en esta ejecucion
 			states.ExtrasState.showAll = launchArgs.contains('-extras-all');
 			states.ExtrasState.demoRecords = launchArgs.contains('-extras-records');
 			if (after('-extras-at') != null) states.ExtrasState.debugAt = Std.parseInt(after('-extras-at')); // empieza en ese nivel (0 es el primero)
@@ -473,7 +474,6 @@ class Main extends Sprite
 				FlxG.autoPause = false;
 				#if debug
 				menuPresses();
-				if (debugArt != null) ClientPrefs.data.danmakuArt = debugArt;
 				if (backend.DanmakuKeys.forcePad && Controls.instance != null) Controls.instance.controllerMode = true; // -dm-pad: tambien la pieza de «Hold ... to skip» dice el boton
 				#end
 				if (forget) backend.DanmakuData.resetSave();
@@ -722,7 +722,7 @@ class Main extends Sprite
 	{
 		ClientPrefs.loadPrefs();
 		Language.reloadPhrases();
-		if (FlxG.save.data != null && FlxG.save.data.fullscreen) FlxG.fullscreen = FlxG.save.data.fullscreen;
+		if (FlxG.save.data != null && FlxG.save.data.fullscreen && !Sys.args().contains('-platform-edit')) FlxG.fullscreen = FlxG.save.data.fullscreen; // editando, al lado de la pagina
 		if (isTestRun()) FlxG.mouse.visible = false; // como al pasar por la portada: que el cursor no salga en las capturas
 	}
 

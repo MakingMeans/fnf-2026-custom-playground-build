@@ -65,9 +65,9 @@
 	"healthicon": "cirno",
 	"flip_x": false,
 	"healthbar_colors": [
-		0,
-		195,
-		215
+		46,
+		75,
+		199
 	],
 	"camera_position": [
 		-350,

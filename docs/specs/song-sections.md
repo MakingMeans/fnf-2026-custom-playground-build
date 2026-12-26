@@ -24,7 +24,7 @@ Tres cosas que cambian por un rato cómo se juega una canción. Las tres se colo
 | Modo | Cómo se juega | Canciones |
 |---|---|---|
 | Roja | Libre. Los ataques **celestes** no dan si no te mueves; los **naranjas**, si no te paras | Cat Patella, Thermal Shock, Cataclysm, Perseverance, Mondaylovania |
-| Azul | Con gravedad: se salta, más alto si se mantiene. El suelo puede cambiar de pared | The Uprising, Cataclysm, Kinemorto |
+| Azul | Con gravedad: se salta, más alto si se mantiene. El suelo puede cambiar de pared, y el corazón se gira de golpe con él (la punta al suelo). Mientras vuela hacia la pared no se maneja, y ahí no le dan | The Uprising, Cataclysm, Kinemorto |
 | Verde | Quieta, con un escudo hacia cuatro lados. Las lanzas amarillas cambian de lado al final | Cornered, Cataclysm |
 | Amarilla | Boca abajo; dispara con ESPACIO | Blackened (mentiras), Birdbrain (pájaros) |
 | Morada | Por tres hilos | World of Chaos |
@@ -53,13 +53,15 @@ Tres cosas que cambian por un rato cómo se juega una canción. Las tres se colo
 - `SixKeys.update` va después de quien mueva las flechas (ArrowMods).
 - Las notas de los carriles 4 y 5 no llevan chispazos: solo hay cuatro colores.
 - Mientras hay un alma o una hoja, `PlayState.phase` es verdadero.
+- La caja del alma (`camOther`) se crea al empezar la canción, así que al abrirse se vuelve a poner encima de todo (`SoulPhase.raise`): un vídeo cargado
+  después (el segundo de Cataclysm) la tapaba entera y la sección de 347 a 361 s era invisible (26/12/2026).
 
 ## Cómo se prueba
 
 Con el bot, el alma esquiva sola y en el registro sale `ALMA <modo>: patrones, golpes, del bot`; `-nododge` la deja quieta. El bot calca solo; `-autodraw <0-100>` elige con cuánto acierto, y sale
 `DIBUJO <hoja>: %`. Las 6 teclas las toca el bot de siempre.
 
-El bot del alma azul no es perfecto (en Cataclysm se lleva 2 de 3): solo prueba cuatro saltos. Que sus ataques se pueden esquivar siempre está comprobado con un cálculo (24/12/2026): la misma física, todos los movimientos posibles cada 0,05 s
+El bot del alma azul no es perfecto (solo prueba cuatro saltos), pero desde el 26/12/2026 ve los pinchos de la pared antes de que asomen y pasa The Uprising entera sin un golpe; en Cataclysm y Kinemorto, 0 o 1. Que sus ataques se pueden esquivar siempre está comprobado con un cálculo (24/12/2026): la misma física, todos los movimientos posibles cada 0,05 s
 y 35 secuencias al azar de saltos, puertas, dobles y golpes de pared; ninguna se queda sin salida. Los rayos de Kinemorto no entraban en ese cálculo: avisan 0,95 s antes y se sale de ellos andando 0,2 s, y el bot pasa Kinemorto entera sin un golpe.
 
 ## Historial
@@ -72,3 +74,4 @@ y 35 secuencias al azar de saltos, puertas, dobles y golpes de pared; ninguna se
 | 25/12/2026 | Hoja blanca y calco más exigente (también en No Party); las flechas centrales de las 6 teclas, → amarilla y ← azul, como en Rempalago |
 | 24/12/2026 | Cinco modos de alma en once canciones, hojas de dibujo en cinco y 6 teclas en otras cinco |
 | 25/12/2026 | El alma tiene sus teclas (SOUL, en Controles) y sus golpes quitan el doble |
+| 26/12/2026 | Lanzada contra una pared, el alma azul no recibe golpes hasta que llega: el jugador no la maneja y podía cruzar un hueso |

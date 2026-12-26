@@ -138,7 +138,8 @@
 			"keyItem": "love_letter",
 			"missions": [
 				{
-					"type": "fc"
+					"type": "misses",
+					"value": 6
 				},
 				{
 					"type": "bad",

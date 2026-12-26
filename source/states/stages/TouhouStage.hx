@@ -167,6 +167,7 @@ class TouhouStage extends BaseStage
 					if (play.cardHud != null) play.cardHud.use('red');
 					return;
 				}
+				if (play.missSpared) return; // Eraser: el cuchillo no quita vida
 				sound('shot');
 				play.health -= 0.85;
 			case 'Clock Note':
@@ -219,10 +220,10 @@ class TouhouStage extends BaseStage
 			case 'singRIGHT': x += FOCUS_OFFSET;
 			case 'singUP': y -= FOCUS_OFFSET;
 			case 'singDOWN': y += FOCUS_OFFSET;
-			case 'singLEFT-alt' if (dadTurn): x -= FOCUS_OFFSET;
-			case 'singRIGHT-alt' if (dadTurn): x += FOCUS_OFFSET;
-			case 'singUP-alt' if (dadTurn): y -= FOCUS_OFFSET;
-			case 'singDOWN-alt' if (dadTurn): y += FOCUS_OFFSET;
+			case 'singLEFT-alt': x -= FOCUS_OFFSET;
+			case 'singRIGHT-alt': x += FOCUS_OFFSET;
+			case 'singUP-alt': y -= FOCUS_OFFSET;
+			case 'singDOWN-alt': y += FOCUS_OFFSET;
 			case 'idle':
 			case 'idle-alt' if (dadTurn):
 			default: return; // otras animaciones (fallos, esquivar, "hey"...): la camara se queda donde estaba

@@ -268,7 +268,7 @@ class RaymondFinale
 		{
 			step = null;
 			FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
-			MusicBeatState.switchState(new states.StaffRollState(3));
+			MusicBeatState.switchState(new RaymondFinaleState('bow')); // se queda solo; despues, los creditos
 			return;
 		}
 		if (won) step = 'talk';

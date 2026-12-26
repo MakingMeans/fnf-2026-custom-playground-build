@@ -21,7 +21,7 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `states/AchievementsMenuState.hx` | Reescrito: lista y carta (`title-and-menu.md`); los datos siguen siendo los de `backend/Achievements.hx` | `resetSelected()` |
 | `states/FreeplayState.hx` | Reescrito el 18/12/2026 al estilo de Hakurei II: carrusel de mods y tabla (`specs/freeplay.md`); lo cerrado sale como «? ? ?» | usa `OverworldData.lockedSongs()`, `CodesState.lockedCodeSongs()`, `data/freeplay.json` |
 | `states/StoryMenuState.hx` | `OverworldState.fromOverworld = false` al entrar | — |
-| `states/LoadingState.hx` | `loaded++` protegido con mutex; un solo grupo de hilos para toda la partida y todas las listas que comparten con el principal, bajo `mutex` (23/12/2026, ver "Trampas conocidas") | `loadedLock`, `mutex`, `threadPool` (privados) |
+| `states/LoadingState.hx` | **Pantalla de carga propia** (26/12/2026, `title-and-menu.md`, «La pantalla de carga»). `loaded++` protegido con mutex; un solo grupo de hilos para toda la partida y todas las listas que comparten con el principal, bajo `mutex` (23/12/2026, ver "Trampas conocidas") | `loadedLock`, `mutex`, `threadPool` (privados) |
 | `backend/NativeLoad.hx` (nuevo, 23/12/2026) | Leer imágenes y sonidos desde un hilo sin que el juego se quede parado (ver "Trampas conocidas"); lo usan `LoadingState`, `BackgroundImageLoader` y `Paths` | `bitmap(file)`, `sound(file)`, `collect(compact)` |
 | `states/editors/MasterEditorMenu.hx` | Opción "Overworld Editor"; limpia `fromOverworld` | — |
 | `states/editors/ChartingState.hx` | Limpia `fromOverworld` en `create()` | — |
@@ -188,6 +188,9 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 - Lo usan: vídeos de entrada y final de You Can't Run, vídeo de entrada de Demise, vídeo de entrada de Broken Reality
   (suena con la canción ya empezada, como en el mod: el salto lleva canción y vídeo a 32,9 s). `CutsceneHandler` (cinemáticas de la
   semana 7 de Psych, que no se usan) sigue con su círculo de antes.
+- Desde el 26/12/2026 también los vídeos que abren **Trick or Trouble, Barnacles, Pool-Parti** (`BikiniStage.offerIntroSkip`, para cualquier `VideoSprite` del
+  segundo 0), **Silly Billy** (`SillyBillyStage.skipOpen`) y **Dismantle** (`OurpleStage.offerIntroSkip`): no llevaban el aviso. Todos llevan canción y vídeo
+  al final del vídeo (`setSongTime` + `clearNotesBefore`). Al empezar a mitad de canción no sale.
 
 ### Audio
 - `Main` llama a `backend.MusicLoops.init()`: las músicas con intro (Touhou) vuelven a su punto de bucle
@@ -277,14 +280,37 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `states/stages/objects/` | `RageBar`, `SongMeter`, `SongCounter` | La barra de rabia de Whitty (dibujo) y las dos cuentas que la usan o llevan unidades (24/12/2026) |
 | `substates/` | `GameOverCustom` | Base de los game over propios (ver arriba) |
 | `substates/` | `VocaloidGameOver` | El de las canciones de Vocaloid con el game over por defecto: un vídeo en bucle (`docs/specs/songs.md`). Lo pone solo `GameOverSubstate.useVocaloidVideo()` si el escenario no trae otro |
+| `hxvlc/flixel/` | `FlxVideoSprite` | Copia de la de hxvlc 2.0.1 que, al destruirse, se quita de las señales de foco de la ventana: si no, cada vídeo soltado se quedaba en memoria con su canción entera (26/12/2026). Ver "Trampas conocidas" |
 | `hxvlc/openfl/` | `Video` | Copia de la de hxvlc 2.0.1 que cambia cómo se enganchan al GC los hilos de VLC (17 y 23/12/2026) y para los vídeos en la zona libre del GC (25/12/2026). Tapa a la de la librería porque `Project.xml` vuelve a poner `-cp source` al final (el `include.xml` de hxvlc añade su carpeta después de la nuestra y en Haxe gana la última). Ver "Trampas conocidas" |
 | `flixel/graphics/tile/` | `FlxDrawQuadsItem` | Copia de la de flixel 5.6.1 (25/12/2026) que quita las **rayas de un píxel al borde de los dibujos de pixel art**: en una hoja de fotogramas pegados, con el dibujo a mitad de un píxel de la pantalla (a pantalla completa, un punto del mapa son 4,5), la tarjeta leía la última columna del fotograma de al lado. Sin suavizado, cada fotograma se lee 0,02 puntos más adentro y se agranda lo mismo, así que ocupa lo de siempre y no abre juntas entre baldosas. Comparar: `-quad-edges` (solo debug) lo deja como en flixel. Al actualizar flixel, rehacer la copia |
 | `substates/` | `MarioPauseSubState`, `SonicPauseSubState`, `WoCPauseSubState`, `GorefieldPauseSubState`, `DustinPauseSubState`, `HakureiPauseSubState` | Pausas propias, vía `PlayState.pauseMenuFactory` |
 
 Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (canciones portadas, códigos).
 
+## Sonidos de Sonic 3 (26/12/2026)
+
+Los eligió él de oído, entre los de antes y varias propuestas (`.claude/s3k/sonidos_sonic3.html`, local). Los hace `tools/build_s3k_sounds.py` en `sounds/s3k/`, cada uno al volumen del que
+sustituye. Los de antes siguen en su carpeta. Donde no salen aquí, no cambian: medidores en rojo, el agujero de Gaster y la Dark Emerald se quedan como estaban.
+
+| Sonido | Dónde suena | Antes |
+|---|---|---|
+| `recharge` (41), `shutdown` (85) | Hito Mania: la batería sube y se acaba | `w10/recharge`, `w10/shutdown` |
+| `bolt` (79) | Midnight: empieza un apagón | `w7/powercut` |
+| `ice` (80) | Thermal Shock: nota de hielo | `w13/chill` |
+| `boom` (4E), `bumper` (AA) | Bombas de Ballistic y de Overhead (te da o la devuelves) y medidor lleno de Thermal Shock y Ballistic | `w1x/boom`, `w1x/return` |
+| `quake` (CB largo) | W10: el temblor del pantano | `events/rumble` |
+| `collapse` (59) | W12: la primera tabla del puente; las demás, `overworld/plank` | `overworld/plank` |
+| `ghost` (92) | W7: los primeros ojos; los demás, `events/tick` | `events/tick` |
+| `super` (9F) | La estrella, en una canción | `danmaku/spell` |
+| `ring_loss` (B9) | Un anillo se lleva un fallo | `danmaku/damage` |
+| `register` (B0) | Vender a Gaster, Tetoling y Spongephanes; Infemme, sus monedas | `cards/equip` |
+
+Aparte: los del incendio (`tools/build_world13_fire.py`) y los dos de plataformas (checkpoint, 63; aparición de Raymond, 9C).
+
 ## Trampas conocidas
 
+- **La primera ventana del proceso no tiene por qué ser la del juego** (26/12/2026): `Native.getHandle` cogía un indicador de Windows y todo lo que mira la ventana contestaba de ella. Ahora prefiere la de clase `SDL_app`.
+- **`Paths.getSparrowAtlas` con un atlas que no está en el manifiesto cierra el juego** (26/12/2026): pasa a flixel la ruta y este la lee como si fuera el XML. Un atlas nuevo, probado solo con `aparte.sh` (que no rehace el manifiesto), se carga con `Paths.getAtlas`.
 - **Un .ogg cortado sin volver a codificar cierra el juego** (25/12/2026): lime reserva la memoria con lo que el archivo dice que dura y luego lee hasta el final; si salen más muestras, escribe fuera (0xc0000374, al momento o mucho después). Había siete: dos frases de la derrota de Found You (al morir ahí, 2 de cada 7 veces), una de Chaos,
   los instrumentales de Chocolate Milk, Endless US y Fatality, y una música de Raymond. `python tools/check_sounds.py` los encuentra (`--fix` corrige lo que dicen que duran, sin tocar el sonido). **Pasarlo después de traer sonidos de un mod**, también si se vuelve a ejecutar un port de esas canciones.
 - **`BitmapData.draw(FlxG.stage)` durante una canción puede cerrar el juego** (25/12/2026): redibuja la pantalla por software, y con shaders o dibujos que solo están en la gráfica lee memoria que no existe
@@ -308,6 +334,11 @@ Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (can
 - **El juego se quedaba colgado alguna vez al parar un vídeo** (You Are, 25/12/2026; se vio en una prueba, pero podía pasar en cualquier canción con vídeo): `stop`, `dispose` y `load` esperan a que
   acaben los hilos de VLC. Si justo entonces otro hilo limpiaba la memoria (el que lee imágenes en segundo plano, con `NativeLoad`), se esperaban en círculo: la limpieza al hilo principal, este a VLC, y VLC a la limpieza. Ahora esas llamadas se hacen en la zona libre del GC (`hx::TryGCFreeZone`), en la misma copia de `Video.hx`.
   VLC manda el aviso de «parado» desde el propio hilo que para el vídeo, y ese aviso lo saca de la zona: `VlcThreadScope` lo devuelve a ella al acabar. Para ver en qué está parado un juego que no responde: `python tools/crash_dump.py --colgado`.
+  Otro cierre, «Null Object Reference» (26/12/2026): los avisos de VLC pasan al hilo principal con retraso, y al saltar un vídeo que aún se abría, el del tamaño (`onFormatSetup`) llegaba con el sprite ya destruido.
+  Con el vídeo ya soltado, `Video.notify` no los da. Para provocarlo: `-beta-lab` con una canción que empiece con vídeo, y `-beta-cut` (los salta nada más abrirse).
+  Y una fuga (26/12/2026): `FlxVideoSprite.load` apunta el sprite a `FlxG.signals.focusGained` y `focusLost` y su `destroy` no lo quitaba. Cada vídeo soltado se quedaba en memoria para siempre, con todo lo
+  que cuelga de sus avisos (el escenario, `PlayState`, las notas). Con Broken Reality eran 23 MB por intento; ahora, nada (387 MB fijos en seis cargas seguidas). Arreglado en una segunda copia, `source/hxvlc/flixel/FlxVideoSprite.hx`.
+  Para medirlo: `-beta-lab` con la misma canción repetida; cada línea del diario trae la memoria viva («GC … MB en uso»).
   La copia gana a la de la librería por el `<haxeflag name="-cp" value="source"/>` de `Project.xml`. Al actualizar hxvlc o hxcpp, comprobar los
   tres (y este) antes de quitarla; si no están arreglados, rehacer la copia sobre la versión nueva.
 - **La carga de una canción se quedaba parada alguna vez** (Godrays, una de unas 230 cargas, 23/12/2026). `LoadingState` tenía dos fallos de hilos:

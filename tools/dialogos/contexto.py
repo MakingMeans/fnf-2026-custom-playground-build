@@ -26,7 +26,10 @@ RAYMOND = [
         s('banned_reimu', 'Dices que te llamas Reimu', 'El juego se cierra de golpe; esto lo dice al volver a abrirlo.', 'Al escribir «Reimu» (o su nombre entero) como nombre.'),
         s('banned_raymond', 'Dices que te llamas Raymond', 'El juego se cierra de golpe; esto lo dice al volver a abrirlo.', 'Al escribir «Raymond» como nombre.'),
         s('banned_gaster', 'Dices que te llamas Gaster', 'El juego se cierra de golpe; esto lo dice al volver a abrirlo.', 'Al escribir «Gaster» o «Alabaster» como nombre.'),
-        s('banned_again', 'Y te lo vuelve a preguntar', 'Detrás de cualquiera de las tres anteriores.', '', ultima='opciones'),
+        s('banned_femme', 'Dices que te llamas Infemme', 'El juego se cierra de golpe; esto lo dice al volver a abrirlo.', 'Al escribir «Infemme» o «Femme» como nombre.'),
+        s('banned_teto', 'Dices que te llamas Tetoling', 'El juego se cierra de golpe; esto lo dice al volver a abrirlo.', 'Al escribir «Tetoling», «Teto» o «Kasane Teto» como nombre.'),
+        s('banned_sponge', 'Dices que te llamas Spongephanes', 'El juego se cierra de golpe; esto lo dice al volver a abrirlo.', 'Al escribir «Spongephanes» o «SpongeBob» como nombre.'),
+        s('banned_again', 'Y te lo vuelve a preguntar', 'Detrás de cualquiera de las seis anteriores.', '', ultima='opciones'),
         s('sure', '¿Seguro que te llamas así?', 'Al confirmar el nombre. Con la última frase salen «Yes» y «No».', '', '-raymond start', ultima='opciones'),
         s('liar', 'Dices que no', 'Si se responde «No» a si es su nombre; vuelve a pedirlo.', '', ultima='opciones'),
         s('other_name', 'Tu PC se llama de otra forma', 'Después de confirmar el nombre.', 'Si el nombre escrito no es el de la cuenta de Windows (y esa cuenta tiene un nombre de persona, no «User»).', '-raymond pc'),
@@ -261,6 +264,21 @@ ACTOS_TIENDA = {
 CHARLA_OTRA_VEZ = ('Cerraste en mitad de una charla de archivos', 'Al volver a abrir el juego: si es quien recibe, lo dice antes de repetir la charla.', 'Si se cerró el juego en mitad de una charla entre dos archivos.')
 
 # ---------------------------------------------------------------------------------------------- mischief.json
+# la carrera del final de Hakurei II (data/raymond/marisa.json)
+MARISA = [
+    s('race_challenge', 'Marisa te reta', 'Después de Raymond, al llegar a la puerta: le salen alas, se va volando y cae Marisa del cielo. Al acabar empieza la carrera. Cada frase puede llevar una postura: idle, front, back, up, duck o point.',
+      'Una vez por visita al nivel: al caer o perder no se repite.', '-practice -platform hakurei -platform-race scene', caja='voz'),
+    s('race_lost', 'Marisa gana la carrera', 'Ya con la puerta aplastada. Una sola frase, que pasa sola al segundo y medio, y se vuelve a la salida.', 'Cada vez que ella llega antes. No repite hasta que las ha dicho todas.',
+      '-practice -platform hakurei -platform-race', 'azar', 'voz'),
+]
+
+# lo que hace Raymond en los castillos de plataformas (data/raymond/castles.json): de momento solo en los niveles de prueba
+CASTILLOS = [
+    s('engine', 'Enciende las trampas', 'The Uprising, cuando esté su nivel: colgada de la cuerda del motor, antes de tirar.', 'Una vez por partida.', '-practice -platform test_engine', caja='voz'),
+    s('fire', 'El incendio', 'Cataclysm, cuando esté su nivel: antes de tirar la antorcha.', 'Una vez por partida.', '-practice -platform test_fire', caja='voz'),
+    s('bridge', 'Corta el puente', 'World of Chaos, cuando esté su nivel: al otro lado del puente, antes de cortarlo.', 'Una vez por partida.', '-practice -platform test_bridge', caja='voz'),
+]
+
 TRAVESURAS = [
     s('desktop_lines', 'Te decora el escritorio', 'Al final de la charla del castillo de W5: deja diez notas en el escritorio.', 'Una vez por partida.', '-raymond castle -raymond-world world5 -raymond-chats 4 -pranks'),
     s('desktop_done', 'Te decora el escritorio (sin usar)', 'No sale: ningún archivo del código la pide.', 'Sin usar.'),
@@ -381,7 +399,7 @@ ACCIONES = {
     'double': 'saca el cartel del doble o nada', 'stake_win': 'añade lo que se gana', 'stake_lose': 'añade lo que se pierde', 'soul_red': 'enseña el alma del jugador', 'soul_six': 'enseña las seis almas',
     'souls_off': 'esconde las almas', 'open_shop': 'abre su web', 'note': 'deja la carta en su carpeta', 'close_box': 'cierra la ventana de los candados', 'curse': 'enseña la maldición que cae',
     'curse_off': 'quita la ficha de la maldición', 'snatch': 'alarga la mano y se queda con la carta', 'desktop': 'deja las notas en el escritorio', 'steam': 'cierra Steam', 'cast': 'desde aquí la maldición ya cae aunque se cierre el juego',
-    'idle': 'se queda de perfil, mirando a BF', 'front': 'mira hacia la pantalla', 'back': 'se pone de espaldas', 'up': 'mira hacia arriba',
+    'idle': 'se queda de perfil, mirando a BF', 'front': 'mira hacia la pantalla', 'back': 'se pone de espaldas', 'up': 'mira hacia arriba', 'point': 'señala (Marisa)', 'duck': 'se agacha',
 }
 
 # los huecos: que ponen y lo mas largo que pueden llegar a ser (para medir si cabe)

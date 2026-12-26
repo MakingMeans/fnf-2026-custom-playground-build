@@ -164,6 +164,7 @@ class BrokenRealityStage extends DustinStage
 	var desiredMultY:Float;
 	var strumShift:Float;
 	var strumTarget:Float;
+	var turned:Bool = false; // las flechas estan (o van) al otro lado
 	var negTween:FlxTween;
 	var shiftTween:FlxTween;
 	var shakeTween:FlxTween;
@@ -235,6 +236,7 @@ class BrokenRealityStage extends DustinStage
 		ghostNext = 0;
 		negMultY = desiredMultY = 1;
 		strumShift = strumTarget = 0;
+		turned = false;
 		shakeX = shakeY = shakePosX = shakePosY = shakeTick = 0;
 		hudY = 564;
 		hudOffY = 0;
@@ -1133,10 +1135,20 @@ class BrokenRealityStage extends DustinStage
 	}
 
 	// ------------------------------------------------------------------ flechas que cambian de sentido
+	/** Carta morada (o su bloque): las flechas no cambian de lado, y con ellas se queda el HUD (el, 26/12/2026: «la gracia de la morada es evitar eso»). */
+	function stays():Bool
+	{
+		if (!backend.Cards.on('purple')) return false;
+		if (play.cardHud != null) play.cardHud.use('purple');
+		return true;
+	}
+
 	function goDownScroll()
 	{
+		if (stays()) return;
 		pluOut();
 		desiredMultY = -1;
+		turned = true;
 		strumTarget = 1;
 		flashHud();
 		moveHud(564 + 300, -400, 50);
@@ -1145,6 +1157,8 @@ class BrokenRealityStage extends DustinStage
 
 	function goUpScroll()
 	{
+		if (!turned && backend.Cards.on('purple')) return; // con la morada no habian cambiado de lado
+		turned = false;
 		pluOut();
 		desiredMultY = 1;
 		strumTarget = 0;
@@ -1188,7 +1202,7 @@ class BrokenRealityStage extends DustinStage
 	function shakeNotes()
 	{
 		sound('snd_hurt1', 0.3);
-		if (backend.Cards.on('purple')) return; // carta morada: sin temblor de flechas (el cambio de sentido se queda)
+		if (backend.Cards.on('purple')) return; // carta morada: sin temblor de flechas
 		shakeTween = FlxTween.num(1, 0, stepTime(2), null, function(v:Float)
 		{
 			shakeX = FlxG.random.float(-15, 15) * v;

@@ -104,7 +104,8 @@ class ShutdownNoteSubState extends MusicBeatSubstate
 			if (cur == 1) close();
 			else
 			{
-				Clipboard.text = Raymond.code();
+				// las pruebas (-mute) no escriben en el portapapeles de verdad: tambien es el del escritorio oculto
+				if (!Main.isTestRun()) Clipboard.text = Raymond.code();
 				fit(0, 'Copied!');
 			}
 		}

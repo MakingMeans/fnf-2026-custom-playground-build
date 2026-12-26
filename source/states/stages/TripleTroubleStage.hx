@@ -389,6 +389,7 @@ class TripleTroubleStage extends SonicStage
 		ringText.antialiasing = ClientPrefs.data.antialiasing;
 		ringText.cameras = [camHUD];
 		add(ringText);
+		keepRings();
 		// el mod movia comboGroup (-502, 520): con su motor quedaba abajo a la izquierda, con el nuestro saldria de la pantalla
 
 		// shaders.lua
@@ -640,6 +641,13 @@ class TripleTroubleStage extends SonicStage
 		ringStrum.offset.set(22.5 + extra, 22.5 + extra);
 	}
 
+	/** Return by Death Syringe: vuelve con los anillos que tenia. */
+	function keepRings()
+	{
+		play.saveCounter = function():Dynamic return rings;
+		play.loadCounter = function(v:Dynamic) setRings(v);
+	}
+
 	function setRings(value:Int)
 	{
 		rings = Std.int(FlxMath.bound(value, 0, 99));
@@ -649,8 +657,10 @@ class TripleTroubleStage extends SonicStage
 	function updateRings(elapsed:Float)
 	{
 		if (ringStrum == null) return;
-		var bot:Bool = play.autoMechanics;
-		var pressed:Bool = !bot && (FlxG.keys.justPressed.SPACE || Controls.instance.justPressed('dodge'));
+		// carta cafe (26/12/2026): los anillos se cogen solos, como las palmadas; mientras las teclas esten bloqueadas por ella, no se cogen a mano
+		var brown:Bool = Cards.on('brown');
+		var bot:Bool = play.autoMechanics || brown;
+		var pressed:Bool = !bot && !play.lockAte && (FlxG.keys.justPressed.SPACE || Controls.instance.justPressed('dodge'));
 		var i:Int = play.notes.length - 1;
 		while (i >= 0)
 		{
@@ -664,6 +674,7 @@ class TripleTroubleStage extends SonicStage
 				ringHeld = true;
 				FlxG.sound.play(Paths.sound('triple-trouble/Ringer'), 0.5);
 				setRings(rings + 1);
+				if (brown && play.cardHud != null) play.cardHud.use('brown');
 				phantomTime = Math.max(phantomTime - 2, 0);
 				note.wasGoodHit = true;
 				note.active = note.visible = false;
@@ -861,19 +872,22 @@ class TripleTroubleStage extends SonicStage
 	override function noteMiss(note:Note)
 	{
 		super.noteMiss(note);
-		if (play.ignoredLong(note)) return; // no es un fallo: ni gasta anillo ni hay vida que devolver
+		if (play.ignoredLong(note) || play.missSpared) return; // no es un fallo (o se lo ha comido un objeto): ni gasta anillo ni hay vida que devolver
 		// ringstrum.lua: con anillos el fallo no quita vida (devuelve lo que quito el motor del mod) y gasta un anillo
-		if (rings > 0 && !play.missSpared) play.health += 0.1 * play.healthLoss;
+		if (rings > 0) play.health += 0.1 * play.healthLoss;
 		if (note.isSustainNote) return;
-		setRings(rings - 1);
+		var cost:Int = backend.CardLife.roll(); // carta amarilla: los anillos son un contador en pantalla
+		if (cost < 1) return;
+		setRings(rings - cost);
 		// Static Note.lua (despues): otro anillo, o sin anillos la estatica
 		if (note.noteType == 'Static Note')
 		{
 			if (rings > 0)
 			{
-				setRings(rings - 1);
+				setRings(rings - cost);
 				return;
 			}
+			if (play.distractionsHidden()) return; // carta verde
 			hitStatic.visible = true;
 			hitStaticTime = 0.35;
 			FlxG.sound.play(Paths.sound('triple-trouble/hitStatic1'), FlxG.random.float(0.4, 0.8));
@@ -966,12 +980,12 @@ class TripleTroubleStage extends SonicStage
 						glitch.setFloat('GLITCH', v);
 					});
 			case 'TripleTStatic':
-				if (!ClientPrefs.data.flashing) return;
+				if (!ClientPrefs.data.flashing || play.distractionsHidden()) return; // con la carta verde no sale lo que tapa las notas
 				staticOverlay.animation.play('static', true);
 				staticOverlay.animation.curAnim.frameRate = Math.floor(24 * (Conductor.bpm / PlayState.SONG.bpm));
 				staticOverlay.visible = true;
 			case 'Jumpscare':
-				if (!ClientPrefs.data.flashing) return;
+				if (!ClientPrefs.data.flashing || play.distractionsHidden()) return;
 				var target:String = value1.trim().length > 0 ? value1.trim() : 'Tails';
 				jumpscare.loadGraphic(Paths.image('triple-trouble/jump/$target'));
 				jumpscare.scale.set(1.25, 1.25);

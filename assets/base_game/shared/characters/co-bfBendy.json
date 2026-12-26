@@ -147,7 +147,7 @@
 	"image": "characters/crossedout/co-bfBendy",
 	"scale": 1.552795,
 	"sing_duration": 6,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		700.0,
 		710.0

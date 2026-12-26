@@ -101,6 +101,8 @@ class StaffRollState extends MusicBeatState
 	var synced:Bool = true;
 	var help:Float = 6;
 	var leaving:Bool = false;
+	/** La primera vez se ven enteros (el, 26/12/2026): ni salir, ni acelerar, ni frenar, y sin el aviso de las teclas. Cuentan como vistos en «The End.». */
+	var whole:Bool = FlxG.save.data.creditsSeen != true;
 
 	public function new(ending:Int, fromMenu:Bool = false)
 	{
@@ -389,7 +391,8 @@ class StaffRollState extends MusicBeatState
 		super.update(elapsed);
 		if (leaving) return;
 		var rate:Float = 1;
-		if (controls.pressed('ui_down') || controls.pressed('ui_right')) rate = FAST;
+		if (whole) {}
+		else if (controls.pressed('ui_down') || controls.pressed('ui_right')) rate = FAST;
 		else if (controls.pressed('ui_up') || controls.pressed('ui_left')) rate = SLOW;
 		if (rate != 1 && clock < END) synced = false;
 		speedText.text = clock >= END || rate == 1 ? '' : rate > 1 ? '>> x3' : '<< x0.4';
@@ -397,9 +400,16 @@ class StaffRollState extends MusicBeatState
 
 		if (synced && FlxG.sound.music != null && FlxG.sound.music.playing) clock = Math.max(clock, FlxG.sound.music.time / 1000);
 		else clock += elapsed * rate;
+		if (whole && clock >= END)
+		{
+			whole = false;
+			FlxG.save.data.creditsSeen = true;
+			FlxG.save.flush();
+		}
 		help -= elapsed;
 		place(elapsed);
 
+		if (whole) return;
 		if (controls.ACCEPT || controls.BACK)
 		{
 			// la primera pulsacion a mitad solo ensena como se sale: la de cerrar un cuadro de antes no se come la carta
@@ -482,7 +492,7 @@ class StaffRollState extends MusicBeatState
 		}
 
 		for (i => t in ends) t.alpha = ended < 0 ? 0 : FlxMath.bound(i == 0 ? ended / 0.6 : (ended - 1.1) / 0.6, 0, 1);
-		var tip:Float = ended >= 0 ? FlxMath.bound((ended - 1.1) / 0.6, 0, 1) : FlxMath.bound(Math.min(help, clock - 0.8), 0, 1);
+		var tip:Float = ended >= 0 ? FlxMath.bound((ended - 1.1) / 0.6, 0, 1) : whole ? 0 : FlxMath.bound(Math.min(help, clock - 0.8), 0, 1);
 		leaveText.alpha = tip;
 	}
 

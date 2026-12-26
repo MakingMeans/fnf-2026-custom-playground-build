@@ -31,6 +31,8 @@ echo.
 echo   MAPAS
 echo    8  Copiar al proyecto los mundos guardados en el editor
 echo    9  Copiar a lo compilado los dibujos nuevos del mapa
+echo   13  Editar los niveles de plataformas, o hacer uno nuevo
+echo   14  Jugar los niveles de plataformas
 echo.
 echo   SI ALGO FALLA
 echo   10  Comprobar e instalar lo que hace falta para compilar
@@ -50,6 +52,8 @@ if "%PICK%"=="8" call "%BAT%sync-overworlds.bat"
 if "%PICK%"=="9" call "%BAT%sync-overworld-art.bat"
 if "%PICK%"=="10" call "%BAT%check-dependencies.bat"
 if "%PICK%"=="11" call "%BAT%clean.bat"
+if "%PICK%"=="13" start "Niveles de plataformas" cmd /c ""%BAT%niveles.bat""
+if "%PICK%"=="14" call "%BAT%plataformas.bat"
 if "%PICK%"=="12" start "Correcciones de canciones" cmd /c ""%BAT%canciones.bat" jugar"
 color
 title Herramientas

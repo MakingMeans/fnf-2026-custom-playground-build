@@ -43,6 +43,7 @@ import flixel.util.FlxColor;
 struct HandleData {
 	DWORD pid = 0;
 	HWND handle = 0;
+	bool game = false;
 };
 
 BOOL CALLBACK findByPID(HWND handle, LPARAM lParam) {
@@ -54,17 +55,25 @@ BOOL CALLBACK findByPID(HWND handle, LPARAM lParam) {
 		return TRUE;
 	}
 
-	((HandleData*)lParam)->handle = handle;
-	return FALSE;
+	// la del juego es la de SDL: el proceso puede tener otras visibles (indicadores de Windows, superposiciones)
+	wchar_t cls[64];
+	cls[0] = 0;
+	GetClassNameW(handle, cls, 64);
+	bool game = wcscmp(cls, L"SDL_app") == 0;
+	((HandleData*)lParam)->game = game;
+	if (game || ((HandleData*)lParam)->handle == (HWND)0) ((HandleData*)lParam)->handle = handle;
+	return game ? FALSE : TRUE;
 }
 
 HWND curHandle = 0;
+bool curIsGame = false; // hasta dar con la del juego, se vuelve a buscar
 void getHandle() {
-	if (curHandle == (HWND)0) {
+	if (curHandle == (HWND)0 || !curIsGame) {
 		HandleData data;
 		data.pid = GetCurrentProcessId();
 		EnumWindows(findByPID, (LPARAM)&data);
 		curHandle = data.handle;
+		curIsGame = data.game;
 	}
 }
 
@@ -392,6 +401,19 @@ class Native
 		#if (cpp && windows)
 		untyped __cpp__('AllowSetForegroundWindow(ASFW_ANY)');
 		#end
+	}
+
+	/** Si la ventana del juego tiene su barra de titulo: a pantalla completa no la tiene (backend/ScreenGrip.inWindow). */
+	public static function hasCaption():Bool
+	{
+		var yes:Bool = true;
+		#if (cpp && windows)
+		untyped __cpp__('
+			getHandle();
+			if (curHandle != (HWND)0) {0} = (GetWindowLongPtrW(curHandle, GWL_STYLE) & WS_CAPTION) == WS_CAPTION
+		', yes);
+		#end
+		return yes;
 	}
 
 	/** La imagen del fondo de pantalla; vacio si es un color. */

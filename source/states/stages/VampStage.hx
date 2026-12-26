@@ -359,13 +359,14 @@ class VampStage extends VSliceStage
 			else note.visible = true;
 			if (bot && pos >= t)
 				hit = i;
-			else if (!bot && pos >= t && play.autoDodge())
+			else if (!bot && pos >= t && backend.Cards.on('brown') && play.autoDodge())
 			{
 				// carta o bloque cafe (21/12/2026): la nota de ESPACIO se toca sola. Con la carta, la estrella 'space' la
 				// cuenta como fallada (como los rayos de Let There Be Light); con el bloque, no
 				hit = i;
 				if (play.cardDodgedLast && play.spaceMisses >= 0) play.spaceMisses++;
 			}
+			else if (pos - t > HIT_WINDOW && pos - t < HIT_WINDOW + 1000 && !bot && play.autoDodge()) hit = i; // el bloque y el Task Manager, solo si ya se iba a fallar
 			else if (pos - t > HIT_WINDOW)
 			{
 				spaceDone[i] = true;
@@ -403,15 +404,17 @@ class VampStage extends VSliceStage
 		spaceSprites[i].visible = false;
 		play.combo++;
 		if (play.combo > 9999) play.combo = 9999;
-		scoreNote.strumTime = spaceTimes[i];
+		var late:Bool = Conductor.songPosition - spaceTimes[i] > HIT_WINDOW; // la ha salvado un bloque o el Task Manager
+		scoreNote.strumTime = late ? Conductor.songPosition : spaceTimes[i];
 		play.popUpScore(scoreNote);
+		play.stageNoteHit(scoreNote);
 		// vida de V-Slice (sobre 2): sick +3 %, good +1,5 %, bad 0, shit -2 %
 		switch (scoreNote.rating)
 		{
 			case 'sick':
-				play.health += 0.03;
+				play.health += 0.03 * play.healthGain * play.noteHeal(scoreNote);
 				spawnSplash();
-			case 'good': play.health += 0.015;
+			case 'good': play.health += 0.015 * play.healthGain * play.noteHeal(scoreNote);
 			case 'shit': play.health -= 0.02;
 			default:
 		}
@@ -440,10 +443,10 @@ class VampStage extends VSliceStage
 	function spaceMiss(ghost:Bool)
 	{
 		if (boyfriend != null) boyfriend.playAnim(play.singAnimations[FlxG.random.int(0, 3)] + 'miss', true);
-		play.health -= ghost ? 0.08 : 0.16;
-		if (!play.cpuControlled) play.songScore -= 20;
 		if (ghost)
 		{
+			play.health -= 0.08;
+			if (!play.cpuControlled) play.songScore -= 20;
 			FlxG.sound.play(Paths.soundRandom('missnote', 1, 3), FlxG.random.float(0.5, 0.6));
 			play.RecalculateRating(true);
 			return;
@@ -467,7 +470,7 @@ class VampStage extends VSliceStage
 			if (drainTween != null) drainTween.cancel();
 			drainTween = FlxTween.num(50, 0, play.health > 1 ? 3.5 : 6, null, function(v:Float) drain = v);
 		}
-		play.stageMiss(0, 0);
+		play.stageMiss(0.16 * play.healthLoss, play.cpuControlled ? 0 : 20); // con los objetos de cualquier fallo
 		if (play.spaceMisses >= 0) play.spaceMisses++;
 	}
 

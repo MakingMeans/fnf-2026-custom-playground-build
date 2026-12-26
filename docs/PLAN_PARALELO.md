@@ -18,17 +18,17 @@ La release no cambia mientras él juega. Las versiones nuevas salen por tandas: 
 
 | Sesión | Puntos suyos | Archivos que son solo suyos |
 |---|---|---|
-| `canciones` | Sección de alma invisible de Cataclysm (después de Sansfield, imposible) y su game over; intro de Trick or Trouble que no se salta; quitar el «Psych Engine 0.5.2h» de las de Touhou Funkin'; misión de Godspeed de 10 a 20 fallos; icono de BF de siempre → el de Mario's Madness; barras verde y roja → color de los iconos | `PlayState`, `source/states/stages/`, `HealthBar`, `HealthIcon`, personajes (`characters/*.json`), los charts, `song_extras.json` y la misión de `w12-5` en `world12.json` |
+| `canciones` | Sección de alma invisible de Cataclysm (después de Sansfield, imposible) y su game over; intro de Trick or Trouble que no se salta; quitar el «Psych Engine 0.5.2h» de las de Touhou Funkin'; misión de Godspeed de 10 a 20 fallos; icono de BF de siempre → el de Mario's Madness; barras verde y roja → color de los iconos. Añadido suyo del 26/12: el corazón del alma azul se gira con la gravedad | `PlayState`, `source/states/stages/`, `HealthBar`, `HealthIcon`, personajes (`characters/*.json`), los charts, `song_extras.json` y la misión de `w12-5` en `world12.json` |
 | `mapa` | Evento de Lost World que choca con la tubería y los nodos; tienda de Gaster en W0 sobre terreno, sin puente; al echarte Raymond, seguir en el nodo de W3; quitar siempre la pantalla completa antes de abrir el otro programa; incendio de W13 como el de Angel Island (Sonic 3) | `OverworldState`, `source/objects/events/`, `MapEvents`, `TaskKiller`, `OfferingBox`, `ScreenGrip`, `world0.json`, `worldl.json`, `overworld_events.json` |
-| `plataformas` | Cámara cómoda, sonidos, partículas, mecánicas nuevas con ideas de Celeste, y puertas que se abren pulsando arriba | `PlatformState`, `source/backend/platform/`, `platform/` (datos, imágenes, sonidos), `tools/platform_check/`, `tools/build_platform_*.py`, las teclas de PLATFORMING |
+| `plataformas` | Cámara cómoda, sonidos, partículas, mecánicas nuevas con ideas de Celeste, y puertas que se abren pulsando arriba. Suyo del 26/12: revisar los sprites y los vídeos en `.claude/plataformas/revision.html` (se rehace con `hoja.py`), donde también elige las mecánicas nuevas | `PlatformState`, `source/backend/platform/`, `platform/` (datos, imágenes, sonidos), `tools/platform_check/`, `tools/build_platform_*.py`, las teclas de PLATFORMING |
 | `menus` | Mismos sonidos de moverse, aceptar y volver en todos los menús y pausas; nota del código (sonidos y «Copied!» que se sale); los 33 códigos libres con su vídeo o imagen en la tele | `source/options/`, `source/substates/` (menos los game over), `CodesState`, `codes.json`, `assets/videos/` |
 
 ### Segunda tanda (al acabar una de las de arriba)
 
 | Sesión | Qué |
 |---|---|
-| `danmaku` | Segundo tipo de disparo de Reimu y de Marisa, cada uno con su spell card |
-| `finales` | Los finales, con lo que él elija en `.claude/finales-gemini/conceptos.html` |
+| `danmaku` | Segundo tipo de disparo de Reimu y de Marisa, cada uno con su spell card. **Hecho el 26/12** (`docs/specs/danmaku.md`) |
+| `finales` | Los finales, con lo que él elija en `.claude/finales-gemini/ideas.html` (once variantes; se guarda en `respuestas.json`, al lado, y se sirve con `python -I hacer_ideas.py --abrir 8791`). **Ya eligió (26/12)**; y dio el visto bueno a los bocetos: la lista, en `docs/specs/raymond.md`, «Los dibujos que vienen». Encargo para Gemini, hecho (`encargo.py`, `finales-gemini-2.zip`). Empieza cuando él pase los dibujos |
 | `auditoria` | Sus correcciones de canciones, según las vaya escribiendo |
 
 ## Reglas para no pisarse

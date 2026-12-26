@@ -259,9 +259,13 @@ class TerminationStage extends BaseStage
 
 	override function updatePost(elapsed:Float)
 	{
-		if (hudShake) camHUD.angle = Math.sin((Conductor.songPosition / Conductor.crochet) * Math.PI) * 5;
+		if (hudShake && !backend.Cards.on('purple')) camHUD.angle = Math.sin((Conductor.songPosition / Conductor.crochet) * Math.PI) * 5;
 		// por debajo del suelo se muere (el mod: health <= maxHealth)
-		if (floor > 0 && play.health <= floor && !play.practiceMode && !play.isDead) play.health = 0;
+		if (floor > 0 && play.health <= floor && !play.practiceMode && !play.isDead)
+		{
+			play.health = 0;
+			if (play.health > 0) play.health = Math.max(play.health, floor + 0.2); // lo ha parado un objeto: por encima del suelo, o moriria en el fotograma siguiente
+		}
 	}
 
 	override function stepHit()
@@ -322,7 +326,7 @@ class TerminationStage extends BaseStage
 				if (value1 == '1') attack(false);
 				else attack(true, 'attack-double', value2 == '1' || value2 == 'instakill');
 			case 'KB_Pincer':
-				if (!purple) pincerEvent(Std.parseInt(value1));
+				if (!purple && !backend.Cards.on('purple')) pincerEvent(Std.parseInt(value1));
 			case 'gfScared':
 				gfScared = value1.toLowerCase() == 'true';
 			case 'newLossMultiplier':

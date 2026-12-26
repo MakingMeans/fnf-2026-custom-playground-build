@@ -339,7 +339,7 @@ class WetWorldStage extends MarioStage
 		var frames:Float = 60 * elapsed;
 		if (flooding)
 		{
-			if (flood.y < 660)
+			if (flood.y < 660 && !backend.Cards.on('blue')) // carta azul: el agua tapa, pero no quita vida (el, 26/12/2026)
 				play.health -= (((((flood.y + 90) / 750) - 1) * -1) / 160) * frames * play.healthLoss;
 			if (flood.y >= -90) flood.y -= 1.5 * frames;
 		}

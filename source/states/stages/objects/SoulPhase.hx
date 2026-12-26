@@ -310,6 +310,7 @@ class SoulPhase
 		botHits = 0;
 		soul.setPosition(innerRect.x + (innerRect.width - SOUL_SIZE) / 2, innerRect.y + (innerRect.height - SOUL_SIZE) / 2);
 		soul.animation.play(mode);
+		turnSoul();
 		box.bWidth = box.bHeight = 50;
 		box.angle = 90;
 		for (i => line in strings)
@@ -373,6 +374,7 @@ class SoulPhase
 		bullets = [];
 		shield.visible = false;
 		for (line in strings) line.visible = false;
+		soul.angle = 0;
 		forceGhost(false);
 		#if debug
 		trace('ALMA $mode: patrones $patternIndex, golpes ${play.attackHits}, del bot $botHits');
@@ -408,6 +410,7 @@ class SoulPhase
 	public function onDeath()
 	{
 		dim = 0;
+		soul.angle = 0;
 		play.camHUD.bgColor = FlxColor.TRANSPARENT;
 	}
 
@@ -478,7 +481,15 @@ class SoulPhase
 				continue;
 			}
 			if (attack.clips) clip(attack.spr);
-			if (invis <= 0 && attack.hits(soul.x + edge, soul.y + edge, SOUL_HIT, moving, 0, innerRect)) hurt();
+			// lanzada contra una pared no se maneja: ahi no le dan (26/12/2026)
+			if (invis <= 0 && !thrown && attack.hits(soul.x + edge, soul.y + edge, SOUL_HIT, moving, 0, innerRect))
+			{
+				#if debug
+				if (backend.BetaTester.on) trace('GOLPE ${Math.round(t * 100) / 100} suelo $ground alma ${Math.round(soul.x - innerRect.x)},${Math.round(soul.y - innerRect.y)} lanzada $thrown sube ${Math.round(rise)} ataque '
+					+ '${Math.round(attack.spr.x - innerRect.x)},${Math.round(attack.spr.y - innerRect.y)} ${Math.round(attack.spr.width)}x${Math.round(attack.spr.height)} v ${Math.round(attack.vx)},${Math.round(attack.vy)} edad ${Math.round(attack.age * 100) / 100} de ${attack.from}');
+				#end
+				hurt();
+			}
 		}
 		// parpadeo mientras dura la invulnerabilidad
 		soul.alpha = invis > 0 ? (Std.int(invis * 16) % 2 == 0 ? 0.35 : 1) : 1;
@@ -491,6 +502,10 @@ class SoulPhase
 			|| (attack.vy < 0 && attack.spr.y + attack.spr.height < innerRect.y) || (attack.vy > 0 && attack.spr.y > innerRect.bottom));
 
 	// ------------------------------------------------------------------ alma azul
+
+	/** La punta del corazon mira al suelo que haya, como en Undertale (se gira de golpe al lanzarla; visto por el usuario, 26/12/2026). Gira por su
+		centro: la caja de golpe no cambia. Los suelos van en el sentido del reloj desde abajo, asi que son 90 grados cada uno. */
+	inline function turnSoul() soul.angle = mode == 'blue' ? ground * 90 : 0;
 
 	inline function sideways():Bool return ground == LEFT || ground == RIGHT;
 
@@ -566,6 +581,7 @@ class SoulPhase
 	function slam()
 	{
 		ground = [LEFT, RIGHT, UP, DOWN].filter(side -> side != ground)[random.int(0, 2)];
+		turnSoul();
 		thrown = true;
 		rise = -900;
 		FlxG.sound.play(Paths.sound('dustin/undertale/snd_noise'), 0.5);
@@ -593,6 +609,8 @@ class SoulPhase
 				var hid:Float = reach * (1 - FlxMath.bound(Math.min((a.age - 0.75) / 0.06, (1.36 - a.age) / 0.12), 0, 1));
 				a.spr.x = home.x + (side == LEFT ? -hid : side == RIGHT ? hid : 0);
 				a.spr.y = home.y + (side == UP ? -hid : side == DOWN ? hid : 0);
+				a.outX = home.x - a.spr.x;
+				a.outY = home.y - a.spr.y;
 			};
 		}
 	}
@@ -853,7 +871,7 @@ class SoulPhase
 					if (hold > 0 && h0 > 0.5) continue;
 					var u:Float = u0, h:Float = h0, up:Float = rise, left:Float = h0 > 0.5 ? keep : hold, at:Float = 0;
 					var x:Float = x0, y:Float = y0;
-					while (at < 1.15)
+					while (at < 1.4)
 					{
 						at += step;
 						var oldU:Float = u, oldH:Float = h;
@@ -868,7 +886,7 @@ class SoulPhase
 						x = p.x;
 						y = p.y;
 						p.put();
-						if (danger(x, y, Math.abs(u - oldU) + Math.abs(h - oldH) > 0.01, at)) break;
+						if (!(thrown && at < 0.2) && danger(x, y, Math.abs(u - oldU) + Math.abs(h - oldH) > 0.01, at)) break;
 					}
 					var middle:Float = Math.abs(u - length / 2) * 0.002;
 					var value:Float = at * 10 - middle - (run != 0 ? 0.02 : 0) - (hold > 0 ? 0.05 + hold * 0.1 : 0);

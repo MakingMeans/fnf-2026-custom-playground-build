@@ -77,6 +77,8 @@ class SomariStage extends MarioStage
 		itemLife = new backend.ItemLife(5);
 		play.itemHealRate = 0;
 		play.itemRevive = function() rings = 10;
+		play.saveCounter = function():Dynamic return rings;
+		play.loadCounter = function(v:Dynamic) rings = v;
 		play.blockCounter = function(n:Int) rings += n; // bloque amarillo: un anillo
 		play.ownScore = 0; // mision 'own' (W5): los anillos al acabar
 		GameOverSubstate.custom = new SomariGameOver(this);
@@ -357,12 +359,12 @@ class SomariStage extends MarioStage
 
 	override function noteMiss(note:Note)
 	{
-		hit(true);
+		if (!play.missSpared) hit(true);
 	}
 
 	override function noteMissPress(direction:Int)
 	{
-		hit(false);
+		if (!play.missSpared) hit(false);
 	}
 
 	/** Un fallo: sin anillos, muerte; con ellos, parpadea 3 s sin poder recibir otro. `half`: se pierde la mitad (el tecleo en vacío, todos). */
@@ -386,11 +388,12 @@ class SomariStage extends MarioStage
 		}
 		if (play.gf != null && play.gf.curCharacter == 'mario-sing-gf') play.gf.playAnim('sad' + FlxG.random.int(1, 4), true);
 		var lost:Int = half && rings > 5 ? rings - Std.int(rings / 2) : rings;
-		rings -= cardLife.lose(lost); // carta roja: se conserva el 5 % de lo perdido
+		rings -= Std.int(Math.min(rings, cardLife.lose(backend.Items.skullHits(lost))));
 		boyfriend.playAnim('hit', true);
 		boyfriend.specialAnim = true;
 		hurt = true;
-		eventTimers.push(new FlxTimer().start(HURT_SECONDS, function(_) hurt = false));
+		// Skull: los anillos ya se pierden todos, asi que lo que cuesta el doble es librarse: la mitad de tiempo sin poder recibir otro golpe (26/12/2026)
+		eventTimers.push(new FlxTimer().start(HURT_SECONDS / backend.Items.skullDamage(), function(_) hurt = false));
 	}
 
 	override function destroy()

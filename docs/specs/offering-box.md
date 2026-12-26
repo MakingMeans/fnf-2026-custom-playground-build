@@ -21,6 +21,7 @@ Para recompilarlo hace falta Visual Studio 2019 y el SDK `Microsoft.Web.WebView2
 - Del juego: `page <página>`, `front`, `quit` y, para la página, `code_on`, `code_bad`, `code_off`, `tasks`, `help`, `stop`, `open <seis números>`.
 - De la página: `typing <lo escrito>`, `code <código>`, `held <n>`, `cut`, `opened`, `closed`, `nowebview`.
 - El juego sabe si está abierto por un mutex. Mientras lo está va en **ventana** (`ScreenGrip.release('box')`) y no se para al perder el foco.
+- **El orden al abrirlo, siempre** (él, 26/12/2026; antes a veces se abría con el juego a pantalla completa): `OfferingBox.open` sale de la pantalla completa, `ScreenGrip.inWindow` comprueba que la ventana ya tiene su barra de título (dos fotogramas; como mucho 3 s) y entonces `launch` lo abre. Vale también para ponerlo delante si ya estaba. Si la pantalla no era aún de Raymond, al cerrarlo vuelve a como estaba. La ventana que se mira es la de SDL (`Native.getHandle`): antes era la primera del proceso, que podía ser un indicador de Windows, y entonces nunca tenía barra de título. Con `-grip`, las pruebas sin `-box` hacen todo eso y lo apuntan en el `.txt` de `-selfshots` sin abrir nada.
 
 ## Comportamiento
 
@@ -42,10 +43,12 @@ Para recompilarlo hace falta Visual Studio 2019 y el SDK `Microsoft.Web.WebView2
 ## Cómo se prueba
 
 Las pruebas del juego no lo abren salvo con `-box`. Solo, con mensajes y capturas: `.claude/lineas/caja.ps1` (local), sobre una carpeta temporal.
+El orden de la pantalla: `-raymond code -raymond-phase 9 -grip -mute` y `-press` para pasar los cuadros; en el `.txt` de las capturas tiene que salir «pantalla completa false, con barra de titulo true».
 
 ## Historial
 
 | Fecha | Cambio |
 |---|---|
+| 26/12/2026 | Se abre siempre fuera de la pantalla completa y con la ventana ya comprobada |
 | 25/12/2026 | Si se cierra su ventana mientras ella espera la tarjeta o el código, lo dice; y si falta el `.exe`, lo vuelve a poner al abrir la tienda y lo comenta en el mapa (`player-acts.md`) |
 | 25/12/2026 | Primera versión |

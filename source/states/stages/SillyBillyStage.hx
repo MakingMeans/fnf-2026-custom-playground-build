@@ -47,6 +47,8 @@ class SillyBillyStage extends BaseStage
 	static inline final IMG:String = 'hit-single/billy';
 	/** Duraciones (ms) de open.mp4 y SO_STAY_FINAL.mp4: si un video no llega a acabar, lo de su final pasa igual. */
 	static inline final OPEN_LENGTH:Float = 11133;
+	/** Saltando open.mp4: la cancion va aqui (la primera nota del rival es a los 11098 ms). */
+	static inline final OPEN_SKIP_TO:Float = 10700;
 	static inline final STAY_LENGTH:Float = 34109;
 	/** y de la barra de vida de su HUD (la de Psych 0.6: 0,89 de la pantalla + 4; arriba 0,11). */
 	static inline final HB_UP:Float = 644.8;
@@ -71,6 +73,8 @@ class SillyBillyStage extends BaseStage
 	var lyric:FlxAnimate;
 	var lyrics:FlxText;
 	var openVid:SyncedVideo;
+	/** Aviso para saltar open.mp4 (26/12/2026). */
+	var openSkip:objects.HoldToSkip;
 	var myWay:SyncedVideo;
 	var openDone:Bool;
 	var stayAt:Float;
@@ -300,12 +304,27 @@ class SillyBillyStage extends BaseStage
 	override function startSong()
 	{
 		openVid.start(0);
+		#if VIDEOS_ALLOWED
+		if (openVid.sprite == null || play.startedMid) return;
+		openSkip = new objects.HoldToSkip(skipOpen, play.camOther);
+		add(openSkip);
+		#end
+	}
+
+	/** open.mp4 (sin notas) se salta manteniendo Esquivar, como las demas entradas. */
+	function skipOpen()
+	{
+		if (openDone || Conductor.songPosition >= OPEN_SKIP_TO) return;
+		play.setSongTime(OPEN_SKIP_TO);
+		play.clearNotesBefore(OPEN_SKIP_TO);
+		openVid.resumeLater(); // en su update, el video se recoloca donde va la musica
 	}
 
 	/** El final de open.mp4: se ve el juego. */
 	function openEnd()
 	{
 		openDone = true;
+		if (openSkip != null) openSkip.finish();
 		#if VIDEOS_ALLOWED
 		if (openVid.sprite != null) openVid.sprite.visible = false;
 		#end

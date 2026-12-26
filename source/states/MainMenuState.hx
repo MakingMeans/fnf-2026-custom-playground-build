@@ -3,7 +3,6 @@ package states;
 import flixel.effects.FlxFlicker;
 import backend.MenuBeat;
 import flixel.text.FlxText;
-import lime.app.Application;
 import objects.HakureiBackground;
 import objects.HakureiStyle;
 import objects.Visions;
@@ -85,7 +84,6 @@ class MainMenuState extends MusicBeatState
 	var lit:Array<FlxText> = [];
 	var glow:Array<Float> = []; // 0 = blanca, 1 = rosa
 	var logo:Array<FlxText> = [];
-	var version:FlxText;
 
 	/** Como se llega: 0 sin mas (detras de un fundido), 1 desde la portada, 2 desde los logros. */
 	var arrival:Int = 0;
@@ -143,9 +141,6 @@ class MainMenuState extends MusicBeatState
 		add(about = HakureiStyle.text(RING_X - 340, 636, 680, '', 20, HakureiStyle.LIGHT));
 		about.alignment = CENTER;
 		HakureiStyle.setText(about, OPTIONS[curSelected].about);
-		add(version = HakureiStyle.plain(0, 0, 0, 'Psych Engine v$psychEngineVersion  \u00B7  Friday Night Funkin\' v${Application.current.meta.get('version')}', 13,
-			HakureiStyle.DIM));
-		version.setPosition(FlxG.width - 22 - version.width, FlxG.height - 14 - version.height);
 
 		visions.show(OPTIONS[curSelected].visions);
 		place(0);
@@ -281,7 +276,6 @@ class MainMenuState extends MusicBeatState
 		ring.alpha = RING_ALPHA * here * others * (0.85 + 0.15 * beat);
 		visions.presence = here * others;
 		about.alpha = here * others * Math.min(1, aboutAge / 0.35);
-		version.alpha = here * others;
 	}
 
 	/** ESC o la opcion EXIT: el menu sigue detras mientras pregunta. */

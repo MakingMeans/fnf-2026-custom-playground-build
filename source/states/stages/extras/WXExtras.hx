@@ -123,7 +123,7 @@ class EgoExtra extends SongExtra
 	function hurt()
 	{
 		run = 0;
-		if (ego != null) ego.worsen(MISS);
+		if (ego != null && !play.missSpared) ego.worsen(MISS);
 	}
 
 	override function update(elapsed:Float)
@@ -311,10 +311,10 @@ class SoSorryExtra extends SongExtra
 	}
 
 	override function goodNoteHit(note:Note) if (hp != null && SongExtra.counts(note)) hp.hit();
-	override function noteMissPress(direction:Int) if (hp != null) hp.lose();
+	override function noteMissPress(direction:Int) if (hp != null && !play.missSpared) hp.lose();
 	override function noteMiss(note:Note)
 	{
-		if (hp == null || play.ignoredLong(note)) return;
+		if (hp == null || play.ignoredLong(note) || play.missSpared) return;
 		var heart:Bool = note.noteType == TYPE;
 		if (heart) FlxG.sound.play(Paths.sound('wl/break'), 0.9);
 		hp.lose(heart ? HEART : 1);
@@ -448,7 +448,7 @@ class FutureSoundExtra extends SongExtra
 	function boo()
 	{
 		run = 0;
-		if (applause != null) applause.worsen(MISS);
+		if (applause != null && !play.missSpared) applause.worsen(MISS);
 	}
 
 	override function update(elapsed:Float)

@@ -151,9 +151,9 @@
 	"flip_x": false,
 	"no_antialiasing": false,
 	"healthbar_colors": [
-		255,
-		0,
-		0
+		118,
+		100,
+		134
 	],
 	"vocals_file": "",
 	"_editor_isPlayer": false

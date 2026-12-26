@@ -312,7 +312,7 @@ class GorefieldStage extends CodenameStage
 		for (note in missed)
 		{
 			var pieces:Array<Note> = note.tail.copy(); // la nota larga se va con ella (sin contar fallos)
-			specialDamage();
+			if (!play.spareMiss()) specialDamage();
 			play.invalidateNote(note);
 			for (piece in pieces)
 			{

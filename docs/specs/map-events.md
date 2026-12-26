@@ -24,13 +24,18 @@ Nueve escenas cortas que saltan una sola vez al andar por un camino normal, como
 | `w5` | `world5` `w5-7` → `tienda` | `CherryHand` | El mundo se emborracha y la mano de Infemme levanta a BF creyendo que es una cereza | Una moneda dando vueltas |
 | `w11` | `world11` `w11-4` → `w11-5` | `SnowSteps` | Unas huellas descalzas siguen a BF y lo adelantan | El rastro, hasta salir del mundo |
 | `w10` | `world10` `w10-3` → `w10-4` | `SwampTremor` | Un temblor pequeño y el agua burbujea un poco. Nada más | Nada |
-| `ray` | `world13` `w13-4` → `w13-5`, o el primer paseo por W13 (con ese camino ya hecho) o W14; también entre `estrella` y `castillo-isla` (Hellbent) | `WorldFire` | Raymond, sin dibujo ni nombre: el jugador va muy bien y ya se está hartando. Prende una hoguera y el fuego se come W13 | W13 ardiendo, para siempre |
+| `ray` | `world13` `w13-4` → `w13-5`, o el primer paseo por W13 (con ese camino ya hecho) o W14; también entre `estrella` y `castillo-isla` (Hellbent) | `WorldFire` | Raymond, sin dibujo ni nombre: el jugador va muy bien y ya se está hartando. Prende una hoguera y W13 arde como Angel Island en Sonic 3 | W13 ardiendo, para siempre |
+
+Además, **la mudanza de Gaster** (`GasterArrives`, id `w0-gaster`), que no va por un camino: salta una vez al quedarse BF parado en W0 cuando Gaster ya se ha mudado (`task-killer.md`). No está en la lista de `MapEvents`.
 
 - `ray` solo salta después de la caída del puente (`raymondFall` hecha) y antes del final bueno, **salvo entre la estrella de W9 y Hellbent** (él, 25/12/2026): ese camino se puede pisar sin pasar por abajo, y si W13 sigue dormido salta a la mitad aunque no se haya
   caído del puente. Salta el que llegue primero, una sola vez. El fuego sale de la hoguera más cercana a BF. Sustituye al evento en que ella agarraba la ventana (él, 25/12/2026) y guarda el mismo id: quien ya lo
   hubiera visto tiene W13 ardiendo.
+- **El incendio** (él, 26/12/2026: «como en Angel Island», y luego «quiero usar estos sprites», presentes mientras ella habla): prende la hoguera; la paleta cambia de golpe a naranja, el calor ondula línea a línea (`HeatShader`, se quita con «Shaders») y el **muro de fuego de Sonic 3** sube rugiendo y tapa la pantalla entera (marco incluido, `camHUD`). Ahí se queda, corriendo hacia arriba en bucle, mientras ella dice `world_fire_end`, con su cuadro por encima del fuego; al acabar su última frase se va por arriba, todavía ondulando, y W13 ya está ardiendo. **No quedan llamas sueltas**: arde lo de siempre (lava, hogueras y castillo). El muro son columnas de 16 px que se voltean y suben o bajan cada una por su lado, como dice la hoja, a píxeles enteros y a ×4 (`WorldFire.drawWall`).
+- **La música de W13** (él, 26/12/2026): dos. Apagado, `music/overworld/world13_cold` (mientras el archivo no esté, la de siempre); ardiendo, la del mundo (`overworld/world13`). Lo pregunta `WorldFire.music`, tanto al montar el mapa como al irse hacia otro mundo (`OverworldState`). **El incendio va sin música**: se apaga antes de la primera frase (solo su voz y los sonidos del fuego, también sin el retumbo del temblor) y al devolver el control entra la de ardiendo desde el principio y en fundido. Si se sale a medias, W13 sigue dormido y al volver suena la suya.
+- **Material del incendio** (lo mandó él, en `.claude/s3k/`, local): la hoja del muro y los sonidos de Sonic 3 & Knuckles. `tools/build_world13_fire.py` saca `images/overworld/events/firewall.png` y `sounds/events/fire_catch` (43, prende), `fire_wall` (CC_sus con C2_sus, el muro que sube), `fire_loop` (C2_sus en bucle), `fire_chase` (el mismo, 10 dB más alto: el que persigue en Cataclysm, `platforming.md`) y `fire_burst` (48, se va). Los números se eligieron por medidas; para cambiar uno basta con cambiar su archivo.
 - **W13 antes del fuego**: un volcán dormido, azulado, con las hogueras y el castillo de Bowser apagados. Es una lámina fría encima del suelo de siempre (`images/overworld/world13_cold/`, de
-  `tools/build_world13_cold.py`: repetirlo si se cambia el suelo de W13). El fuego la borra a trozos desde la hoguera del camino y se queda el W13 de siempre, con el crepitar de fondo. El mapa de la tecla M también enseña el que toque.
+  `tools/build_world13_cold.py`: repetirlo si se cambia el suelo de W13). Se quita de golpe mientras el muro la tapa y debajo está el W13 de siempre, con el crepitar de fondo. El mapa de la tecla M también enseña el que toque.
 - `w1` es «La luz de casa»: sale al llegar andando a W1 desde W3X (los eventos también se miran en el camino de llegada; el de Raymond, no). Habla **Raymond** (él, 25/12/2026; antes, GF): ni dibujo ni
   pestaña con su nombre, se la reconoce por el color de su letra (`RaymondDialogue.hideName`) y su voz. Ha vuelto al principio y, en cierto modo, todo se acaba: uno de los dos acabará con el otro. Las frases, `house_light` en `raymond/script.json`.
 
@@ -41,11 +46,12 @@ Nueve escenas cortas que saltan una sola vez al andar por un camino normal, como
 | `source/backend/MapEvents.hx` | La lista, qué evento toca en cada paseo, lo ya visto y lo que dejó |
 | `source/objects/events/MapEvent.hx` | La base: tiempos, bloqueo de BF, música, sonidos y `remains()` (lo que queda) |
 | `source/objects/events/EventSpeech.hx` | El cuadro de texto sobre el mapa |
-| `source/objects/events/*.hx` | Una clase por evento |
+| `source/objects/events/*.hx` | Una clase por evento (y `HeatShader`, el calor de W13) |
 | `source/shaders/SwayShader.hx` | El vaivén del mundo en el de Infemme |
 | `assets/shared/data/overworld_events.json` | Los árboles de W7, las estrellas de Lost World y los decorados de W8 |
 | `assets/shared/images/events/`, `sounds/events/` | El taladro, la moneda, los decorados recortados y los ruidos (hechos por mí) |
 | `tools/build_map_events.py` | Hace esos datos, dibujos y sonidos; se puede repetir |
+| `tools/build_world13_fire.py` | El muro de fuego (`images/overworld/events/firewall`) y los cuatro sonidos del fuego |
 | `source/states/OverworldState.hx` | Los dispara al empezar un paseo, junto a la caída del puente |
 
 ## Datos
@@ -60,6 +66,8 @@ Nueve escenas cortas que saltan una sola vez al andar por un camino normal, como
 
 ## Historial
 
+- 26/12/2026: el muro del incendio pasa a ser el de Sonic 3 y se queda mientras ella habla; fuera las llamas sueltas (él).
+- 26/12/2026: el de W13, con la paleta, el calor y el muro de llamas de Angel Island (él); el de `lw` mueve el letrero abajo a la izquierda, sin pisar la tubería, los nodos ni los caminos (`GoodLuckStars.SIGN_X`, `GOOD_Y`, `LUCK_Y`).
 - 25/12/2026: el de W10 pasa de la sombra que nadaba (`SwampShadow`) a un temblor y burbujas, y el de W13 salta también camino de Hellbent (los dos, del usuario).
 - 25/12/2026: fuera el de W9, `RisingFalls` (la cascada que subía), a petición del usuario.
 - 25/12/2026: el de W13 pasa de agarrar la ventana al incendio permanente (él: «no me termina de convencer»).

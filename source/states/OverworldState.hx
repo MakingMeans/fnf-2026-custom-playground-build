@@ -440,15 +440,15 @@ class OverworldState extends MusicBeatState
 		MusicBeatState.switchState(new OverworldState());
 	}
 
-	/** Raymond lo ha echado de Iron Blue: BF aparece en W0 y la tienda de Gaster se abre a su lado (backend/TaskKiller). */
-	static var gasterMoves:Bool = false;
-
+	/**
+	 * Raymond lo ha echado de Iron Blue: BF se queda donde estaba, en el nodo de la tienda, ya sin nadie (su agujero, cerrado). La mudanza se
+	 * ve la primera vez que vuelva a W0 (objects.events.GasterArrives).
+	 */
 	public static function thrownOut()
 	{
-		curWorld = 'world0';
-		curNodeId = 'cruce-1';
-		worldStack = [];
-		gasterMoves = true;
+		if (curWorld != 'world3') worldStack = [];
+		curWorld = 'world3';
+		curNodeId = objects.events.GasterArrives.NODE;
 		backToOverworld();
 	}
 
@@ -482,33 +482,15 @@ class OverworldState extends MusicBeatState
 		return true;
 	}
 
-	/** El agujero sale de la nada y BF va hacia el. */
-	function openGasterDoor()
+	/** BF parado en W0 y Gaster acaba de mudarse: se ve como llega, una vez (objects.events.GasterArrives). true: empieza. */
+	function gasterDue():Bool
 	{
-		gasterMoves = false;
-		var hole:FlxSprite = nodeSprites.get('tienda');
-		if (hole == null) return;
-		busy = true;
-		hole.visible = false;
-		new FlxTimer().start(2.2, function(_)
-		{
-			hole.visible = true;
-			FlxG.sound.play(Paths.sound('gaster_shop/vanish'), 0.6);
-			var open:Void->Void = function()
-			{
-				if (hole.animation.getByName('open') != null) hole.animation.play('open', true);
-				busy = false;
-				walkAfterPrize = pathBetween(curNodeId, 'tienda');
-			};
-			if (hole.animation.getByName('unlock') == null) hole.animation.addByPrefix('unlock', 'unlock', 12, false);
-			if (hole.animation.getByName('unlock') == null)
-			{
-				open();
-				return;
-			}
-			hole.animation.play('unlock', true);
-			new FlxTimer().start(hole.animation.getByName('unlock').numFrames / 12 + 0.3, _ -> open());
-		});
+		if (returnToEditor || poppingStars.length > 0 || !objects.events.GasterArrives.pending(curWorld)) return false;
+		mapEvent = new objects.events.GasterArrives();
+		mapEvent.id = objects.events.GasterArrives.ID;
+		mapEvent.place(this);
+		mapEvent.begin();
+		return true;
 	}
 
 	/** El siguiente mapa se abre con el iris desde BF en vez del fundido de Psych. */
@@ -814,10 +796,10 @@ class OverworldState extends MusicBeatState
 		}
 		else if (entrance != null) entrance();
 
-		OverworldMusic.play(worldFile.music);
-		if (gasterMoves) openGasterDoor();
+		OverworldMusic.play(objects.events.WorldFire.music(curWorld, worldFile.music));
 
 		super.create();
+		#if debug objects.platform.PlatformRecorder.start(() -> ''); #end // -platform-record <carpeta> <segundos>: video sin ventana, tambien del mapa
 	}
 
 	/**
@@ -1014,12 +996,17 @@ class OverworldState extends MusicBeatState
 				onArrival = opening;
 				completed = before || (now && !opening);
 			}
-			var anim:String = (completed && hasDoneAnim && !opening) ? node.animDone : node.anim;
+			// la tienda de Iron Blue, desde que Gaster se fue, se queda cerrada
+			var gone:Bool = backend.TaskKiller.left(node.shop);
+			if (gone) opening = false;
+			var anim:String = (completed && hasDoneAnim && !opening && !gone) ? node.animDone : node.anim;
 
 			var spr:FlxSprite = buildSprite(node.image, anim, node.fps);
 			placeNodeSprite(spr, node);
 			// un nodo sin sprite no se ve (una salida fuera de la pantalla, un cruce de caminos): solo su camino
 			if (node.image == null || node.image.length < 1) spr.visible = false;
+			// la de Gaster en W0 aparece en su escena
+			else if (node.id == objects.events.GasterArrives.NODE && objects.events.GasterArrives.pending(curWorld)) spr.visible = false;
 			// en medio de un puente: no se ve hasta que el puente llega a el
 			else if (onBridge(worldFile, node, terrain) && !keyedOpen(curWorld, worldFile, node, revealList))
 			{
@@ -1688,7 +1675,7 @@ class OverworldState extends MusicBeatState
 		var newPaths:Array<OverworldPathFile> = [];
 		for (pth in worldFile.paths)
 		{
-			if (!isPathOpen(pth)) continue;
+			if (!isPathOpen(pth) || objects.events.GasterArrives.hides(curWorld, pth)) continue;
 
 			if (revealNodes.length > 0 && !isPathOpen(pth, revealNodes)) newPaths.push(pth);
 			else buildPathDots(pth);
@@ -3787,7 +3774,7 @@ class OverworldState extends MusicBeatState
 					walkAlong(pth, OverworldData.findNode(worldFile, curNodeId));
 				}
 			}
-			else if (steamDue() || actDue(elapsed)) {}
+			else if (gasterDue() || steamDue() || actDue(elapsed)) {}
 			else if (poppingStars.length < 1 && !checkNodeItem()) updateInput();
 		}
 
@@ -4648,7 +4635,7 @@ class OverworldState extends MusicBeatState
 		}
 
 		// como el screenText de Mario's Madness: solo el nombre, en mayusculas; cambia de golpe al llegar al nodo
-		var text:String = node.name != null && node.name.length > 0 ? node.name : node.id;
+		var text:String = backend.MapRoute.nameOf(node);
 		if (!OverworldData.isUnlocked(curWorld, worldFile, node)) text = '????';
 		nameTxt.text = text.toUpperCase();
 		// un nombre largo (o con muchas estrellas) no cabe en la cabecera: la letra, mas pequena, y siempre en una linea (23/12/2026)
@@ -4842,7 +4829,7 @@ class OverworldState extends MusicBeatState
 	function leaveMusic(world:String, time:Float)
 	{
 		var file:OverworldFile = OverworldData.loadCached(world);
-		if (file != null) OverworldMusic.leaveFor(file.music, time);
+		if (file != null) OverworldMusic.leaveFor(objects.events.WorldFire.music(world, file.music), time);
 	}
 
 	// ------------------------------------------------------------- viajes: estrella y tuberia

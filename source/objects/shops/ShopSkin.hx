@@ -137,6 +137,7 @@ class ShopSkin extends FlxGroup
 			case 'move': FlxG.sound.play(Paths.sound('cards/move'), 0.7);
 			case 'back': FlxG.sound.play(Paths.sound('overworld/back'), 0.7);
 			case 'wrong': FlxG.sound.play(Paths.sound('overworld/wrong'));
+			case 'sell': FlxG.sound.play(Paths.sound('s3k/register'));
 			case 'pray': FlxG.sound.play(Paths.sound('danmaku/spell'), 0.7);
 			default: FlxG.sound.play(Paths.sound('cards/equip'));
 		}

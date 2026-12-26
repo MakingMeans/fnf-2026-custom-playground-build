@@ -20,21 +20,42 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
   - **La voz lenta**: si queda bien donde la he dejado (48 frases).
 - **Buggy, el incendio y las plataformas (25/12/2026, `docs/PLAN_BUGGY.md`)**: programado y probado en silencio, sin ventanas. Los textos son de ejemplo. **A mano y con sonido** (`eventos.bat`):
   - **Star Gamble** (`puente`, `buggy`): si Buggy roba lo justo, si las flechas marean y si se entiende GIVE UP?.
-  - **Los doce niveles** (`boton`, `negro`, `muro`, `cataclysm`, `hakurei`; sueltos, `herramientas.bat`, 3): si el salto se siente bien, si alguno es largo o difícil, y si su música va.
+  - **Los doce niveles, rehechos el 26/12** (`boton`, `negro`, `muro`, `cataclysm`, `hakurei`; sueltos, `herramientas.bat`, 3): cámara, puertas con arriba, salto en la pared, las mecánicas de Celeste, si los saltos quedan justos, los puntos de control y el volumen de pasos y ambiente. Si «el piso que no se toca dos veces» es el suelo de tentáculos.
+  - **Sus seis correcciones de las plataformas (26/12)**: la aparición de Raymond, las puertas, la bola de la pluma, el sonido del salto en la pared, y los pinchos, pilares y bloques con cara de W4, W10, The Uprising, Cataclysm y Hakurei II (`herramientas.bat`, 3): si son justos. Y **su editor**, `herramientas.bat`, 13.
+  - **Tras su primer nivel (26/12)**: la cámara centrada y lejos (se ve bastante suelo por debajo de BF: es lo que pide tenerlo en el centro), si las monedas guían o sobran, su sonido, y si las teclas encima de BF se entienden y no molestan.
+  - **Sus decisiones del 26/12**: Broken Reality con la morada, Abandoned con la azul, Bite (un tercio menos por fallo), Teto the 31st con la naranja, y Ursed, Somari y Prey con la Skull. Probadas con capturas; ninguna jugada entera.
+  - **Espera su respuesta**: si Paracetamol y Starman saltan también ante un golpe que mata de una vez, y si quiere la parada del tiempo de JoJo al fallar un reloj de Sakuya (maqueta, `.claude/maquetas-jojo/reloj_jojo.mp4`, local).
   - **El incendio de W13** (`incendio`), el final maldito (`maldito`), el de rendirse y EXIT (`salir`).
   - **La palmada de los anillos** (Execution Clap, Future Sound y Fantasy Girl 01), **las flechas de siempre** en las canciones de Miku, **el temblor de W10** (`eventos.bat temblor`) y **el incendio camino de Hellbent** (`eventos.bat isla`).
   - **Los anillos** de la tecla del medio y **los trajes** de las tiendas: si le gustan, se borran los dibujos de antes (`images/w4/clap*`, `w9/clap*`, `w3x/hands*`).
 - **Tiendas de uno en uno (25/12/2026)**: las 75 explicaciones de los objetos son de ejemplo; se cambian en `dialogos.bat`, cada una en su tienda («Al confirmar la compra»). Y si la opción elegida de Tetoling ya se distingue.
 - **Danmaku, mapa y alma (25/12/2026)**: los sonidos y la música nuevos, si cada batalla de Raymond se repite bien, si los golpes al alma castigan lo justo y si se entiende el río de Cat Patella y Worship.
-- **Pantallas de los finales**: puestas como la intro de Undertale (`f8` a `f11`, `f19` y `f20` de `raymond-escenas.bat`); falta su prueba y, si le gustan más, cambiar los dibujos por los que haga Gemini (`.claude/finales-gemini/`: los pasa él numerados y yo los ajusto a la paleta).
+- **Viñetas de los finales**: todas dentro del juego, también la 26 (`good_silent`, 26/12). Falta su prueba a mano.
+- **Raymond en los castillos de plataformas (26/12), programado en tres niveles de prueba** (`plataformas.bat`, 17, 18 y 19; `docs/specs/platforming.md`): el motor y las trampas (The Uprising), el incendio (Cataclysm) y el puente que se corta
+  (World of Chaos). **Falta ponerlos en sus niveles** cuando los tenga (editor, «Lo que hace Raymond»), y con Cataclysm, repetir `check.py`. A mano: la velocidad del fuego, los 3 s de cada escena y las tres frases (de ejemplo).
+- **La carrera contra Marisa (Hakurei II), hecha el 26/12**: probada sola y sin sonido. **A mano** (`plataformas.bat`, 14 y 15): si es justa (los descansos de ella, en `tools/platform_check/marisa.py`), si el tramo gusta, y las frases (son de ejemplo). Su voz, elegida: la de Badeline.
+- **Los fondos de las plataformas**: rehacerlos desde su hoja a tamaño real. Falta que él deje el archivo original en `art/platform_source/smw_backgrounds.png`: el que tengo (`smw_backgrounds_reduced.png`) es una copia a menos de la mitad.
+- **La tarde del 26/12 (arreglos de los testers, segundo disparo, cartas y objetos)**, a mano: el **derrape** de BF; **las agujas de Reimu y los misiles de Marisa** con sus cartas (*Evil-Sealing Circle*, *Stardust Reverie*), si pegan lo justo
+  (izquierda y derecha en Outfit Select); **la barra de las siete canciones de vídeo**, más arriba; la tercera muerte en Killbind; y las cartas y objetos donde antes no valían (Triple Trouble con la marrón, Fatality con la Super Mushroom,
+  Crossed Out con la naranja; la goma o el Old Ring con las naranjas de Gorefield que se escapan). Y **Buggy antes de Star Gamble**, con sonido: el vídeo la primera vez y, al repetirla, solo la risa.
+- **Sus decisiones pendientes, en una página** (26/12, `.claude/decisiones/decisiones.html`, local; se rehace con `hacer.py`): cartas y objetos, canciones muy duras, las 200 estrellas, créditos por final, tres frases de Raymond (`banned_femme`, `banned_teto`, `banned_sponge`),
+  su dibujo del salto y los dibujos del danmaku. Marca, copia y pega el texto; lo que no toque se queda como está. **No tocar nada de eso antes.**
+- **Créditos largos, la primera vez enteros** (26/12): si se hacen largos (3:20) al no poder saltarlos.
+- **Oír en su nivel las seis músicas nuevas de las plataformas** (W1, W4, W5, W8, W10 y el incendio de Cataclysm, 26/12): volumen y vuelta del bucle.
+- **A mano, del 26/12**: la pantalla de carga (en el PC dura muy poco), el derrape al aparecer Raymond, el fuego de Cataclysm (velocidad y volumen) y las otras poses de BF en las trece canciones (`docs/SONG_PORTS.md`).
+- **Pantallas de los finales**: con sus viñetas de Gemini desde el 26/12 (`f8` a `f11` y `f19` a `f22` de `raymond-escenas.bat`); falta su prueba, con sonido y el paso de Daisuki al lazo (`f12`).
+- **Nombres vetados** (nota suya en `dialogos.bat`, 26/12): ya no te puedes llamar como los otros tenderos; faltan sus tres frases (`banned_femme`, `banned_teto`, `banned_sponge`), cuando acabe de editar los diálogos.
+- **Canciones, 26/12**: Cataclysm entre 347 y 361 (la caja del alma va ahora sobre el vídeo: dejarla, moverla o quitarla), los sonidos al morir de Cataclysm, Unbeatable, Blackened y Power Hour, y los colores de barra puestos a ojo (Whitty, Vamp, Yararara, Mark, Cirno de Perfect Math, Sol y el BF de Entity).
+- **Códigos libres (26/12)**: ver KEYSKEYS, STEAM SALE y BEST MOVIE, por si no los quiere; y oír los vídeos, que nadie ha oído.
+- **Mapa (26/12)**: que Raymond te eche jugando y ver la mudanza al volver a W0; abrir su tienda a pantalla completa en su PC; y si quiere de vuelta el retumbo del temblor en el incendio de W13.
+- **Códigos en espera**: `docs/onHoldCodes.txt`. XMAS FINALE necesita que él baje el archivo; THINK MARK THINK y REMILIA?, otra imagen.
 
 - **Almas, notas y finales (25/12/2026)**: con `raymond-escenas.bat`, `14` (las seis almas), `n1` a `n6` y `notas` (sus notas), `t1` a `t3` (las trampas de los finales malos) y `v1` a `v3` (la vuelta). Tras el final bueno (`f15`), RAYMOND espera en el nodo de Unbeatable, detrás de NORMAL.
   Los textos son de ejemplo.
 
-- **Título largo en el menú previo** (visto el 25/12, sin arreglar): «It's Complicated (Sayori Mix)» se parte en dos líneas y pisa el nombre del mod (`PreSongSubState.hx`, el título).
 - **La noche de pruebas** (25/12, `docs/PRUEBAS_NOCHE_2026-12-25.md`): lo arreglado y, al final, «Para decidir (él)»: diecisiete canciones duras o estrellas justas, con números y una propuesta para cada una. Ocho, ya decididas el 25/12 (cinco suavizadas, Cornered a 5, y Unbeatable y Mortal Dash como están); quedan nueve. **A mano:**
   - **Los dos 1-Up de W1** (premio de Poems n' Thorns y de World Is Mine), nuevos: si le parecen bien como ayuda para Ursed y Bad Day.
-  - **Heatwave** («3 golpes o menos» en la batalla final), **The Uprising** (sin golpes al corazón), **Cat Patella** (el 70 % de veneno) y el alma de **Perseverance**: el probador no llega o lo hace peor que una persona.
+  - **Cat Patella** (el 70 % de veneno): el probador no lo comprueba. Heatwave («3 golpes o menos»: jugando bien, 1 o 2), The Uprising (sin golpes al corazón) y el alma de Perseverance, comprobadas el 26/12: se pueden cumplir.
   - **Suffering Siblings, su V3, No Hero Remix, Silly Billy, Last Course y Hell Tequilla** son ahora más fáciles: las notas largas curan como en el mod.
   - **Gospel, No Hero Remix, Suffering Siblings (y V3), Endless US y Mario Sing**, suavizadas el 25/12: si ahora están en su punto. Mario Sing sigue siendo de fallar muy poco.
   - **Las 12 misiones de carta** (25/12): si alguna carta estorba demasiado en su canción (`docs/specs/worlds.md`).
@@ -112,8 +133,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **Retratos, arte de carta, fondos, trajes y dibujos de GPT (23/12/2026)**: probado con capturas en los castillos 1 a 7, sin tocar el teclado. **A mano:** los diálogos enteros con Reimu y con Marisa (qué cara lleva cada
   línea lo elegí yo; se cambia en `face`, en `data/danmaku/castleN.json`), que los fondos no cansen, las bombas, los trajes nuevos en la tienda, y los
   objetos y castillos en ruinas en su sitio.
-- **Danmaku: dibujos, diálogos y sonido como en Touhou (23/12/2026)**: hechos. **A mano:** probar los **dos juegos de dibujos** (Options → Visuals → «Danmaku Sprites», o SHIFT en Outfit Select) y decidir con cuál se
-  queda, castillo a castillo; que los diálogos se lean bien encima de los retratos; el sonido **con altavoces**: que las balas no tapen la música, que el golpe y el roce se oigan y si los lados se notan de más.
+- **Danmaku: dibujos, diálogos y sonido como en Touhou (23/12/2026)**: hechos. **A mano:** que los diálogos se lean bien encima de los retratos; el sonido **con altavoces**: que las balas no tapen la música, que el golpe y el roce se oigan y si los lados se notan de más.
 - **Danmakus de los castillos 6 a 14, con su jefa de GPT (23/12/2026)**: en la torre de su mundo y en EXTRAS, probados con el bot. **A mano:** la dificultad de Yuyuko con viento, la última carta de Utsuho (entran chispas
   también por abajo) y las tres fases de Remilia; la carta a oscuras de Alice, que las muñecas se vean a tiempo; el choque de los tajos, el bambú y las lanzas; la música y sus bucles; y ganar uno desde el mapa. Los nombres de
   los ataques, los diálogos, la música y qué jefa vieja queda de intermedia los elegí yo. **Sin hacer:** los logros de sus castillos (sin golpes, sin bombas), que van con cada mundo cuando se diseñe.

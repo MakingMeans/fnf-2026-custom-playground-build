@@ -45,9 +45,12 @@ class NesBeatStage extends NesBeatBase
 		return tween;
 	}
 
-	/** Mientras dura, lo que curan las notas se pierde: por eso va con la velocidad de la canción (a 4x mataba jugando perfecto). */
+	/** Un golpe (o una bajada) hasta `value`. Los objetos contestan una vez (PlayState.smoothHealth). */
 	function healthTo(value:Float, time:Float = 0.1)
-		tw(play, {health: value}, time / play.playbackRate, {ease: FlxEase.quadOut});
+	{
+		var tween:FlxTween = play.smoothHealth(value - play.health, time / play.playbackRate, FlxEase.quadOut);
+		if (tween != null) eventTweens.push(tween);
+	}
 
 	/** "Triggers Unbeatable" del mod. `raw2` es value2 tal cual (el 18 y el 5.5 lo leen como texto). */
 	function unbeatable(trigger:Float, raw2:String, time:Float)
@@ -253,7 +256,7 @@ class NesBeatStage extends NesBeatBase
 		play.resyncVocals();
 
 		duckleafs.visible = ducktree.visible = true;
-		if (play.health > 1) tw(play, {health: 1}, 1, {ease: FlxEase.quadOut});
+		if (play.health > 1) healthTo(1, play.playbackRate);
 		tw(play.iconP2, {alpha: 1}, 1, {ease: FlxEase.quadInOut});
 		tw(duckbg, {alpha: 1}, 1, {ease: FlxEase.quadOut});
 		tw(duckfloor, {alpha: 1}, 2, {ease: FlxEase.quadOut});
@@ -393,7 +396,7 @@ class NesBeatStage extends NesBeatBase
 				bowbg.y += 1000;
 				bowplat.x += 800;
 				tw(bowbg2, {y: bowbg2.y + 200}, 0.5, {ease: FlxEase.quadOut});
-				if (play.health > 1) tw(play, {health: 1}, 1, {ease: FlxEase.quadOut});
+				if (play.health > 1) healthTo(1, play.playbackRate);
 			case 2:
 				tw(bowbg, {y: bowbg.y - 1000}, 0.5, {ease: FlxEase.quadOut});
 			case 3:
@@ -628,6 +631,7 @@ class NesBeatStage extends NesBeatBase
 	/** Bill Bala por la pantalla (disparador 31): de derecha a izquierda (0) o al revés (1), en la cámara del HUD. */
 	function bullet(sub:Int)
 	{
+		if (play.distractionsHidden()) return; // carta verde: pasan por delante de las notas
 		var bill:FlxSprite = new FlxSprite().loadGraphic(Paths.image('unbeatable/bullet'));
 		bill.scale.set(7, 7);
 		bill.cameras = [camHUD];

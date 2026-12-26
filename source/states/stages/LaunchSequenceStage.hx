@@ -87,7 +87,7 @@ class LaunchSequenceStage extends BaseStage
 	{
 		dad.visible = dad.active = false;
 		play.iconP2.visible = false;
-		play.healthBar.setColors(FlxColor.RED, 0xFF61202A); // el granate de su icono (24/12/2026)
+		play.healthBar.setColors(0xFF1C0A0D, 0xFF61202A); // granate de su icono; sin rival no hay otro color: el hueco, casi negro
 
 		boyfriend.scrollFactor.set(1.07, 1.07);
 		gf.scrollFactor.set(0.98, 0.98);
@@ -117,6 +117,12 @@ class LaunchSequenceStage extends BaseStage
 	{
 		heat = heatShown = heatBeep = 0;
 		play.trackGauge(0);
+		play.saveCounter = function():Dynamic return {heat: heat, reserve: windReserve};
+		play.loadCounter = function(v:Dynamic)
+		{
+			heat = heatShown = v.heat;
+			windReserve = v.reserve;
+		};
 		play.blockCounter = function(n:Int) heat = Math.max(0, heat - HEAT_BLOCK * n);
 		play.itemRevive = function() heat = Math.min(heat, 50); // un 1-Up lo enfria: si no, volveria a quemarse
 		heatBar = new states.stages.objects.RageBar(play, 'red', 'fire', false);
@@ -136,11 +142,20 @@ class LaunchSequenceStage extends BaseStage
 		}
 		heat = FlxMath.bound(heat + amount, 0, 100);
 		play.trackGauge(heat);
-		if (heat >= 100 && !play.isDead && !play.endingSong) play.health = 0;
+		burn();
+	}
+
+	/** A cien grados se pierde. Se mira tambien en cada fotograma, como SongMeter: si lo para el Starman, se pierde cuando acabe; si lo para otro objeto, baja a 80. */
+	function burn()
+	{
+		if (heat < 100 || play.isDead || play.endingSong || play.practiceMode) return;
+		play.health = 0;
+		if (play.health > 0 && !play.shielded()) heat = 80;
 	}
 
 	function updateHeat(elapsed:Float)
 	{
+		burn();
 		heatShown += (heat - heatShown) * Math.min(1, elapsed * 8);
 		var hot:Bool = heat >= HEAT_WARN && !play.endingSong && !play.isDead;
 		heatBar.paint(heatShown / 100, Math.round(heat) + '%', hot, hot, Math.max(0, windReserve) / 100);
@@ -155,10 +170,10 @@ class LaunchSequenceStage extends BaseStage
 	}
 
 	override function noteMiss(note:objects.Note)
-		if (!note.isSustainNote) addHeat(HEAT_MISS);
+		if (!note.isSustainNote && !play.missSpared) addHeat(HEAT_MISS);
 
 	override function noteMissPress(direction:Int)
-		addHeat(HEAT_MISS);
+		if (!play.missSpared) addHeat(HEAT_MISS);
 
 	// ------------------------------------------------------------------ escenario
 	function addSprite(name:String, x:Float, y:Float, scroll:Float):FlxSprite

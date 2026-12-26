@@ -65,9 +65,9 @@
 	"healthicon": "icon-yararara-teto",
 	"flip_x": false,
 	"healthbar_colors": [
-		255,
-		0,
-		0
+		206,
+		28,
+		62
 	],
 	"camera_position": [
 		-10,

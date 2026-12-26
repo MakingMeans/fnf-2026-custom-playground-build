@@ -376,14 +376,15 @@ class GodspeedStage extends SonicStage
 		if (play.startedCountdown && !play.isDead) play.health -= 0.0015 * elapsed;
 
 		// customHealthBar.lua
-		var cover:Float = 1.2 - play.health / 2;
+		var cover:Float = play.distractionsHidden() ? 0 : 1.2 - play.health / 2; // carta verde: tapan las notas
 		blackVG.alpha = cover;
 		tentacles.alpha = cover;
 
 		// god.lua
-		camHUD.angle = Math.sin(sine);
-		camHUD.x = Math.cos(sine / 2) * 10;
-		camHUD.y = Math.sin(sine) * 10;
+		var sway:Float = Cards.on('purple') ? 0 : 1; // carta morada: el HUD, quieto
+		camHUD.angle = Math.sin(sine) * sway;
+		camHUD.x = Math.cos(sine / 2) * 10 * sway;
+		camHUD.y = Math.sin(sine) * 10 * sway;
 		if (isEndingCine && dad.velocity.x < 0)
 		{
 			inCinematic = isEndingCine = false;

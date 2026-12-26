@@ -230,7 +230,7 @@ class PerfectMathStage extends BaseStage
 	// ------------------------------------------------------------------ camara
 	override function beatHit()
 	{
-		if (spinny)
+		if (spinny && !backend.Cards.on('purple')) // carta morada: el HUD no se ladea
 		{
 			if (spinTween != null) spinTween.cancel();
 			camHUD.angle = spinSide;

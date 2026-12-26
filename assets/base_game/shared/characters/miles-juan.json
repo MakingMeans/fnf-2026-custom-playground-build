@@ -175,9 +175,9 @@
 	"healthicon": "bikini-icon",
 	"flip_x": false,
 	"healthbar_colors": [
-		190,
-		225,
-		46
+		49,
+		176,
+		209
 	],
 	"camera_position": [
 		1149.5,

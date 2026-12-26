@@ -874,8 +874,16 @@ class CataclysmStage extends GorefieldStage
 			if (strum != null) FlxTween.tween(strum, {alpha: target}, time, {ease: ease, startDelay: delay});
 	}
 
+	/** Carta (o bloque) morada: se quedan en su sitio. Van y vuelven: si no fueron, no vuelven. */
+	var strumsAway:Bool = false;
+
 	function moveStrumsX(group:FlxTypedGroup<StrumNote>, amount:Float, time:Float)
 	{
+		if (group == play.playerStrums)
+		{
+			if (!strumsAway && backend.Cards.on('purple')) return;
+			strumsAway = !strumsAway;
+		}
 		if (backend.ArrowMods.slide(group == play.playerStrums, amount, time, FlxEase.quadInOut)) return; // con el baile de CataclysmExtra
 		for (strum in group.members)
 			if (strum != null) FlxTween.tween(strum, {x: strum.x + amount}, time, {ease: FlxEase.quadInOut});

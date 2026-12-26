@@ -22,7 +22,7 @@ class Blackouts
 		this.play = play;
 		this.spans = spans;
 		dark = new ClosingDark(play);
-		for (sound in ['w7/powercut', 'w7/thunder']) Paths.sound(sound);
+		for (sound in ['s3k/bolt', 'w7/thunder']) Paths.sound(sound);
 	}
 
 	public function update(elapsed:Float)
@@ -47,7 +47,7 @@ class Blackouts
 				{
 					stage = 2;
 					dark.force(1);
-					if (!play.distractionsHidden()) FlxG.sound.play(Paths.sound('w7/powercut'), 0.7);
+					if (!play.distractionsHidden()) FlxG.sound.play(Paths.sound('s3k/bolt'), 0.7);
 				}
 			}
 		}

@@ -41,13 +41,13 @@ class HitoManiaExtra extends SongExtra
 		dark.alpha = 0;
 		add(dark);
 		battery = new SongMeter(play, 'green', 'battery', false, false);
-		battery.onFull = function() FlxG.sound.play(Paths.sound('w10/shutdown'), 0.8);
+		battery.onFull = function() FlxG.sound.play(Paths.sound('s3k/shutdown'), 0.8);
 	}
 
 	override function goodNoteHit(note:Note)
 	{
 		if (!SongExtra.counts(note) || ++run % STREAK != 0) return;
-		if (battery.level > 0) FlxG.sound.play(Paths.sound('w10/recharge'), 0.35);
+		if (battery.level > 0) FlxG.sound.play(Paths.sound('s3k/recharge'), 0.35);
 		battery.improve(CHARGE);
 	}
 
@@ -57,7 +57,7 @@ class HitoManiaExtra extends SongExtra
 	function lost()
 	{
 		run = 0;
-		battery.worsen(MISS);
+		if (!play.missSpared) battery.worsen(MISS);
 	}
 
 	override function update(elapsed:Float)

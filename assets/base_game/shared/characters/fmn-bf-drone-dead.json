@@ -71,9 +71,9 @@
 	"healthicon": "fmn-bf-drone",
 	"flip_x": true,
 	"healthbar_colors": [
-		255,
-		0,
-		0
+		98,
+		198,
+		241
 	],
 	"camera_position": [
 		143.0,

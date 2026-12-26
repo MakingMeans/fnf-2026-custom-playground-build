@@ -105,6 +105,10 @@ class TaskKiller
 	public static inline function moved():Bool
 		return step >= CUT;
 
+	/** Su tienda de Iron Blue, desde que se fue: cerrada y sin nadie. */
+	public static inline function left(shop:String):Bool
+		return shop == 'gaster_w3' && moved();
+
 	/** Los candados ya existen y aun no se ha acabado con ellos. */
 	public static function working():Bool
 		return Items.hasKey(Items.GLITCHED) && !done() && seed() != null;

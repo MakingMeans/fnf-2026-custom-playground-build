@@ -797,9 +797,9 @@
 	"flip_x": false,
 	"no_antialiasing": false,
 	"healthbar_colors": [
-		255,
+		206,
 		0,
-		0
+		44
 	],
 	"vocals_file": "",
 	"_editor_isPlayer": false,

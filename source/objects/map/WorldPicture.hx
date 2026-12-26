@@ -69,6 +69,7 @@ class WorldPicture
 		bit(OverworldData.isWorldVisited(world));
 		bit(route.complete(world));
 		bit(WorldFire.asleep(world));
+		bit(backend.TaskKiller.moved()); // su tienda de Iron Blue, cerrada
 		for (node in file.nodes)
 		{
 			bit(route.reached(world, node));
@@ -149,6 +150,7 @@ class WorldPicture
 			var a:OverworldNodeFile = OverworldData.findNode(file, pth.a);
 			var b:OverworldNodeFile = OverworldData.findNode(file, pth.b);
 			if (a == null || b == null || !OverworldState.pathOpen(world, file, pth) || (!route.reached(world, a) && !route.reached(world, b))) continue;
+			if (objects.events.GasterArrives.hides(world, pth)) continue;
 			var exit:OverworldNodeFile = a.type == 'exit' ? a : (b.type == 'exit' ? b : null);
 			if (exit != null && OverworldRegions.same(world, exit.world) && !OverworldState.exitBackOpen(world, exit)) continue;
 			lines.push(OverworldState.sampleLine(OverworldState.buildLine(pth, a, b)));
@@ -176,7 +178,8 @@ class WorldPicture
 		{
 			if (node.image == null || node.image.length < 1 || !route.reached(world, node)) continue;
 			var done:Bool = node.animDone != null && node.animDone.length > 0
-				&& (OverworldState.showsWhenOpen(node) ? OverworldState.keyedOpen(world, file, node, null) : OverworldData.isCompleted(world, node.id));
+				&& (OverworldState.showsWhenOpen(node) ? OverworldState.keyedOpen(world, file, node, null) : OverworldData.isCompleted(world, node.id))
+				&& !backend.TaskKiller.left(node.shop);
 			var spr:FlxSprite = OverworldState.buildSprite(node.image, done ? node.animDone : node.anim, node.fps);
 			OverworldState.placeNodeSprite(spr, node);
 			if (cold && WorldFire.isCastle(world, node)) WorldFire.lightCastle(spr, node, false);

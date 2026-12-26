@@ -3,6 +3,7 @@ package substates;
 import backend.Cards;
 import backend.Highscore;
 import backend.Items;
+import backend.MapRoute;
 import backend.OverworldData;
 import backend.WeekData;
 import objects.HealthIcon;
@@ -257,7 +258,7 @@ class LevelListSubState extends MusicBeatSubstate
 		icon.setPosition(Math.round(104 - icon.width / 2), Math.round(y + 17 - icon.height / 2));
 		put(icon);
 
-		var name:String = node.name != null && node.name.length > 0 ? node.name : node.id;
+		var name:String = MapRoute.nameOf(node);
 		if (onPick != null && isHere(node)) name += ' (HERE)'; // P-Balloon: alli ya esta BF
 		text(COL_NAME, y, 410, name, selected ? UndertaleUI.YELLOW : FlxColor.WHITE);
 

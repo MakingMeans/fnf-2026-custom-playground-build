@@ -87,9 +87,9 @@
 	"healthicon": "dustin-bf",
 	"flip_x": false,
 	"healthbar_colors": [
-		161,
-		161,
-		161
+		14,
+		70,
+		147
 	],
 	"camera_position": [
 		-4620.0,

@@ -11,12 +11,10 @@ import states.TitleState;
 	public var downScroll:Bool = false;
 	public var middleScroll:Bool = false;
 	public var opponentStrums:Bool = true;
-	public var showFPS:Bool = true;
+	public var showFPS:Bool = false; // pisa los titulos de los menus: apagado de fabrica (el, 26/12/2026)
 	public var flashing:Bool = true;
 	/** Oscurece solo el fondo del campo del danmaku (0, 0,25 o 0,5): ayuda a ver las balas sobre fondos claros (22/12/2026, ajuste «Danmaku Background Dim»). */
 	public var danmakuDim:Float = 0;
-	/** Los dibujos del combate del danmaku: 'Touhou' (los de Touhou 6 a 11) u 'Original' (los de GPT y Tales of Danmaku). Ajuste «Danmaku Sprites»; tambien se cambia en la pantalla de elegir. */
-	public var danmakuArt:String = 'Touhou';
 	public var autoPause:Bool = true;
 	public var antialiasing:Bool = true;
 	public var noteSkin:String = 'Default';
@@ -30,6 +28,8 @@ import states.TitleState;
 	 * por el defecto de antes: se lee encendido hasta que el jugador guarde las opciones (16/12/2026).
 	 */
 	public var cacheOnGPUDefaultOn:Bool = true;
+	/** Una partida de antes del 26/12/2026 llevaba el contador de FPS encendido de fabrica: la primera vez se lee apagado. */
+	public var fpsDefaultOff:Bool = true;
 	public var framerate:Int = 60;
 	/** Solo para la casilla de Opciones: lo que manda es FlxG.fullscreen y backend/ScreenGrip. */
 	public var fullscreen:Bool = false;
@@ -153,6 +153,7 @@ class ClientPrefs {
 		// niveles de plataformas (PlatformState, 25/12/2026): dos manos con WASD, espacio y mayusculas, o con flechas, Z y X
 		'pf_left'		=> [A, LEFT],
 		'pf_right'		=> [D, RIGHT],
+		'pf_up'			=> [W, UP], // mirar arriba y entrar por las puertas (25/12/2026)
 		'pf_down'		=> [S, DOWN],
 		'pf_jump'		=> [SPACE, Z],
 		'pf_run'		=> [SHIFT, X],
@@ -213,6 +214,7 @@ class ClientPrefs {
 		'ow_map'		=> [RIGHT_TRIGGER],
 		'pf_left'		=> [DPAD_LEFT, LEFT_STICK_DIGITAL_LEFT],
 		'pf_right'		=> [DPAD_RIGHT, LEFT_STICK_DIGITAL_RIGHT],
+		'pf_up'			=> [DPAD_UP, LEFT_STICK_DIGITAL_UP],
 		'pf_down'		=> [DPAD_DOWN, LEFT_STICK_DIGITAL_DOWN],
 		'pf_jump'		=> [A],
 		'pf_run'		=> [X, RIGHT_TRIGGER]
@@ -272,6 +274,7 @@ class ClientPrefs {
 				Reflect.setField(data, key, Reflect.field(FlxG.save.data, key));
 		// una partida de antes del 16/12/2026 guardo GPU Caching apagado por el defecto de entonces: se lee encendido
 		if (!Reflect.hasField(FlxG.save.data, 'cacheOnGPUDefaultOn')) data.cacheOnGPU = true;
+		if (!Reflect.hasField(FlxG.save.data, 'fpsDefaultOff')) data.showFPS = false;
 		#if debug
 		if (Main.isTestRun() && Sys.args().contains('-nogpucache')) data.cacheOnGPU = false; // pruebas: medir con la opcion apagada
 		#end

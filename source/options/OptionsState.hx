@@ -4,6 +4,10 @@ import states.MainMenuState;
 import backend.StageData;
 import backend.MenuSfx;
 
+/**
+ * Las opciones se quedan con el estilo original de Psych Engine: decision del usuario (14/12/2026 y 26/12/2026). No rediseñarlas
+ * ni proponerlo; que no se parezcan a los demas menus es a proposito (docs/specs/title-and-menu.md, «OPTIONS no se rediseña»).
+ */
 class OptionsState extends MusicBeatState
 {
 	var options:Array<String> = [

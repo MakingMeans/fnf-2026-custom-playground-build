@@ -1,6 +1,6 @@
 # Créditos
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 25/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 26/12/2026
 
 Dos estilos de créditos y el menú para elegirlos. Los **largos** son los de *Vs Sonic.exe Unofficial* con nuestro texto y nuestras capturas; los
 **cortos** son los de Raymond, los primeros que hubo. Los de Psych Engine ya no están: sus autores salen en los largos.
@@ -30,7 +30,9 @@ Dos estilos de créditos y el menú para elegirlos. Los **largos** son los de *V
   Daisuki, solo en el final bueno.
 - El rojo de abajo late con los graves (con «Flashing Lights» apagado, no). En el final bueno se va apagando mientras se lee la carta, y Raymond no se cuela
   entre los nombres.
-- ENTER o ESC salen, pero la primera pulsación a mitad solo enseña «PRESS ENTER TO LEAVE»: la que cierra un cuadro de antes no se come los créditos.
+- **La primera vez se ven enteros** (él, 26/12/2026): ni ENTER ni ESC salen, ni las flechas aceleran o frenan, y no sale ningún aviso. Se apunta en la partida (`creditsSeen`) al llegar a «The End.»;
+  cerrar el juego antes no cuenta. Es una vez para toda la partida, no por final, y una partida nueva la recupera (`ProgressSetter.STORY_FIELDS`). Los cortos no lo llevan: solo se abren desde el menú.
+- Después, ENTER o ESC salen, pero la primera pulsación a mitad solo enseña «PRESS ENTER TO LEAVE»: la que cierra un cuadro de antes no se come los créditos.
   Abajo o derecha, mantenido, va a x3; arriba o izquierda, a x0,4. Desde entonces el rodillo ya no va con la música.
 - `{WORLDS}` es el número de mundos a los que se ha llegado, en letras, y `{DIED}`, las veces que se ha perdido contra ella. Los demás huecos, los de sus
   diálogos (`Raymond.fill`).
@@ -42,9 +44,10 @@ Dos estilos de créditos y el menú para elegirlos. Los **largos** son los de *V
 
 ## Pruebas
 
-`-credits <1 a 4|short|menu> [-credits-at <segundo>]`: los de ese final (4, el bueno), los cortos o el menú. Ver `docs/guides/testing.md`.
+`-credits <1 a 4|short|menu> [-credits-at <segundo>]`: los de ese final (4, el bueno), los cortos o el menú. Con `-mute` salen como la primera vez; con `-credits-seen`, como ya vistos. Ver `docs/guides/testing.md`.
 
 ## Historial
 
 - 24/12/2026: los cortos, con los finales de Raymond.
 - 25/12/2026: los largos, el menú para elegir, CREDITS escondido y fuera los de Psych.
+- 26/12/2026: la primera vez, enteros: sin saltarlos ni cambiarles la velocidad.

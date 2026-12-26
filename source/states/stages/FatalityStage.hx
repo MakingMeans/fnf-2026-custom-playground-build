@@ -1400,6 +1400,15 @@ class FatalityStage extends SonicStage
 			clearPopups();
 			return;
 		}
+		// un objeto que para un golpe (Real Like, Super Mushroom, Starman...) lo para aqui, antes de que se pare la cancion: despues se quedaba colgada (26/12/2026)
+		var before:Float = play.health;
+		play.health = 0;
+		if (play.health > 0)
+		{
+			clearPopups();
+			return;
+		}
+		play.health = before;
 		corruptionTriggered = true;
 		play.canResync = false;
 		if (FlxG.sound.music != null) FlxG.sound.music.pause();
@@ -1412,7 +1421,7 @@ class FatalityStage extends SonicStage
 			new FlxTimer().start(0.05, function(timer:FlxTimer)
 			{
 				spawnPopup(true);
-				if (timer.loopsLeft <= 0) new FlxTimer().start(1.5, function(_) { play.health = 0; });
+				if (timer.loopsLeft <= 0) new FlxTimer().start(1.5, function(_) play.loseNow());
 			}, 24);
 		});
 	}

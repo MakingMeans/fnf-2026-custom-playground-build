@@ -50,6 +50,7 @@ class UrsedStage extends BaseStage
 
 	override function create()
 	{
+		play.itemHealRate = 0; // ya aqui: la cuenta atras empieza antes de createPost y el Energy Drink se daba por usado
 		hearts = [];
 		curHealth = 5;
 		play.heartsLeft = 3; // sin golpes, los tres corazones (mision 'hearts' del mapa; showHearts lo actualiza)
@@ -102,6 +103,12 @@ class UrsedStage extends BaseStage
 		// objetos (docs/specs/items.md): medio corazon cada 28 s o cada 110 aciertos; el 1-Up vuelve con corazon y medio
 		itemLife = new backend.ItemLife(28, 110);
 		play.itemHealRate = 0;
+		play.saveCounter = function():Dynamic return curHealth;
+		play.loadCounter = function(v:Dynamic)
+		{
+			curHealth = v;
+			showHearts();
+		};
 		play.itemRevive = function()
 		{
 			curHealth = 2;
@@ -265,19 +272,19 @@ class UrsedStage extends BaseStage
 
 	override function noteMiss(note:Note)
 	{
-		if (!note.isSustainNote) lostHP();
+		if (!note.isSustainNote && !play.missSpared) lostHP();
 	}
 
 	override function noteMissPress(direction:Int)
 	{
-		lostHP();
+		if (!play.missSpared) lostHP();
 	}
 
 	function lostHP()
 	{
 		if (invincTime > 0 || dying) return;
 		// carta amarilla (20/12/2026): el golpe puede no costar nada (o costar el doble)
-		var lost:Int = cardLife.lose(1);
+		var lost:Int = cardLife.lose(backend.Items.skullHits(1)); // Skull: un corazon entero, y no medio
 		if (lost < 1)
 		{
 			invincTime = 1;

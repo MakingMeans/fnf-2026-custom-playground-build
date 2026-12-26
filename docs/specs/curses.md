@@ -41,6 +41,7 @@ pantallazo negro y la carta más usada bajo llave.
 - Encuentros: del 1 al 3, la charla de siempre; del 4 en adelante, una maldición al azar de las que no se llevan; el 7, siempre «Robbed». Después del 7, «Robbed» también puede volver a caer.
 - El encuentro se cuenta por castillos finales ya hablados, no por el número del mundo.
 - Si se llega con alguna maldición encima, Raymond lo comenta. Solo caen las que ya se puedan quitar, con la tienda de quien la quita abierta (`Curses.canPray`); si no hay ninguna, no deja nada.
+- **Nunca la misma dos veces seguidas** (26/12/2026; `curseLast` en la partida), salvo que sea la única que se pueda quitar.
 - PRAY: 400 EXP cada rezo, una a una y con pregunta. **Quién quita cada una** (decisión del usuario, 24/12/2026): Gaster, Blind; Infemme, Sick, Hasty, Injured, Indebted y Robbed; Tetoling, Beggar y Deaf; Spongephanes, Wicked. La opción no sale hasta la primera maldición. Todos menos Gaster piden ganarse su ayuda antes (duelo o quiz).
 - **Tres victorias** (decisión del usuario, 25/12/2026; `Curses.WINS`, `Curses.songWon`): al ganar una canción del mapa con maldiciones encima, cada una suma una, y a la tercera se va sola. Valen las repetidas, también las ya
   superadas, y los duelos de las tiendas. Cada maldición lleva su cuenta: la que cae después empieza de cero. Con botplay o práctica no cuenta, ni perder. Si vuelve a caer la misma, empieza otra vez.

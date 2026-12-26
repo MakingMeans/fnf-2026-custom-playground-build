@@ -103,7 +103,7 @@
 	"image": "characters/hex/hex-bf-old",
 	"scale": 1,
 	"sing_duration": 8.0,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		-206,
 		-412

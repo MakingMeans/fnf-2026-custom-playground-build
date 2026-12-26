@@ -65,9 +65,9 @@
 	"healthicon": "fmn-doll",
 	"flip_x": false,
 	"healthbar_colors": [
-		255,
-		0,
-		0
+		227,
+		6,
+		19
 	],
 	"camera_position": [
 		421.0,

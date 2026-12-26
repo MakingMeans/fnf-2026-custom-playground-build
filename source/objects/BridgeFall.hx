@@ -98,7 +98,7 @@ class BridgeFall extends FlxTypedGroup<FlxSprite>
 			}
 			if (before <= at)
 			{
-				FlxG.sound.play(Paths.sound('overworld/plank'), 0.8);
+				FlxG.sound.play(Paths.sound(i == planks.length - 1 ? 's3k/collapse' : 'overworld/plank'), 0.8); // la primera que se suelta, un derrumbe
 				remove(plank, true);
 				below.add(plank);
 			}

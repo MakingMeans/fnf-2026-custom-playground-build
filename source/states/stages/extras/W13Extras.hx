@@ -177,22 +177,22 @@ class ThermalShockExtra extends SongExtra
 			note.lateHitMult = note.earlyHitMult = 1;
 			note.hitHealth = 0.02;
 		}
-		Paths.sound('w13/chill');
+		Paths.sound('s3k/ice');
 		zones = healZones(SongExtras.zones('thermal-shock', 'noHeal'));
 		soul = SoulPhase.forSong(play, camOther, 'thermal-shock');
 		meter = new SongMeter(play, 'red', 'shock', false, true);
-		meter.onFull = function() FlxG.sound.play(Paths.sound('w1x/boom'), 0.8);
+		meter.onFull = function() FlxG.sound.play(Paths.sound('s3k/boom'), 0.8);
 	}
 
 	override function goodNoteHit(note:Note)
 	{
 		if (note.noteType != TYPE) return;
 		meter.improve(CHILL);
-		FlxG.sound.play(Paths.sound('w13/chill'), 0.7);
+		FlxG.sound.play(Paths.sound('s3k/ice'), 0.7);
 	}
 
-	override function noteMiss(note:Note) if (meter != null && note.noteType != TYPE) meter.worsen(MISS);
-	override function noteMissPress(direction:Int) if (meter != null) meter.worsen(MISS);
+	override function noteMiss(note:Note) if (meter != null && note.noteType != TYPE && !play.missSpared) meter.worsen(MISS);
+	override function noteMissPress(direction:Int) if (meter != null && !play.missSpared) meter.worsen(MISS);
 
 	override function update(elapsed:Float)
 	{
@@ -344,8 +344,8 @@ class ShotgunShellExtra extends SongExtra
 	}
 
 	override function goodNoteHit(note:Note) if (shells != null && SongExtra.counts(note)) shells.hit();
-	override function noteMiss(note:Note) if (shells != null && !play.ignoredLong(note)) shells.lose();
-	override function noteMissPress(direction:Int) if (shells != null) shells.lose();
+	override function noteMiss(note:Note) if (shells != null && !play.ignoredLong(note) && !play.missSpared) shells.lose();
+	override function noteMissPress(direction:Int) if (shells != null && !play.missSpared) shells.lose();
 
 	override function update(elapsed:Float)
 	{

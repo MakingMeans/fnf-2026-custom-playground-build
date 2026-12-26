@@ -103,7 +103,7 @@
 	"image": "characters/crossedout/co-chomaBFGuitar",
 	"scale": 1.0,
 	"sing_duration": 6,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		0.0,
 		0.0

@@ -66,8 +66,8 @@
 	"flip_x": false,
 	"healthbar_colors": [
 		255,
-		255,
-		255
+		245,
+		2
 	],
 	"camera_position": [
 		535.5,

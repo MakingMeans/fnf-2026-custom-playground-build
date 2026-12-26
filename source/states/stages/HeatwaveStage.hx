@@ -1280,6 +1280,7 @@ class HeatwaveStage extends DustinStage
 			if (c.pressed('soul_right')) soulX += SOUL_SPEED;
 			if (c.pressed('soul_up')) soulY -= SOUL_SPEED;
 			if (c.pressed('soul_down')) soulY += SOUL_SPEED;
+			#if debug if (allowSoulDamage && backend.BetaTester.reacts()) testSoul(); #end
 		}
 		clampSoul();
 		placeSoul();
@@ -1312,6 +1313,123 @@ class HeatwaveStage extends DustinStage
 		updateClusters();
 	}
 
+	#if debug
+	/** Pasos y casillas con los que mira el beta tester: cada paso son dos tics. */
+	static inline final LOOK:Int = 19;
+	var testLeast:Float = 0;
+
+	/**
+	 * El alma del beta tester (26/12/2026): mira 1,2 s por delante donde van a estar las bombas, las cruces, los rayos y los huesos, y va por donde se lleva menos
+	 * golpes. Si no hay hueco, se pone debajo de una bomba y le dispara mientras esta arriba. Es lo mejor que se puede jugar: lo que le de es inevitable, o casi.
+	 */
+	function testSoul()
+	{
+		var step:Float = SOUL_SPEED * 2;
+		var rects:Array<Array<Float>> = []; // desde, hasta (en tics), x, y, ancho y alto
+		// la ola de los huesos dentro de `t` tics, que es la que mueve tambien las bombas
+		inline function wave(drawY:Float, t:Float):Float
+		{
+			var time:Float = boneScrollTimer + t * TICK;
+			return Math.sin(drawY / 30 + time * 2) + Math.sin(drawY / 80 - time * 1.5) * 25;
+		}
+		for (cl in clusters) for (n => bomb in cl.bombs)
+		{
+			if (!bomb.exists) continue;
+			var fuse:Int = bomb.ID < 0 ? LOOK * 2 : Std.int(Math.max(0, 5 - bomb.ID));
+			var x:Float = 0, y:Float = 0;
+			for (t in 1...fuse + 1)
+			{
+				y = cl.y + 11 * t;
+				x = camBones.x + (boneWall == null ? 0 : FlxMath.lerp(-30, 60, boneAppearLeft) + wave(y - camBones.y * 2 - boneWall.height - (boneScrollTimer + t * TICK) * 40, t)) + n * (32 + cl.gap) + cl.xoff;
+				rects.push([t, t, x, y, bomb.width, bomb.height]);
+			}
+			if (bomb.ID < 0) continue;
+			rects.push([fuse, fuse + 9, x + bomb.frameWidth / 2 - 12, -FlxG.height, 24, FlxG.height * 3]);
+			rects.push([fuse, fuse + 9, -FlxG.width, y + bomb.frameHeight / 2 - 12, FlxG.width * 3, 24]);
+		}
+		for (d in damagers)
+			if (!Lambda.exists(blasters, bl -> bl.damager == d)) rects.push([0, 8, d.x, d.y, d.w, d.h]);
+		for (bl in blasters)
+		{
+			var thick:Float = Math.floor(35 * bl.sprite.scale.x / 4) * 3;
+			var left:Float = bl.phase < 7 ? 7 - Math.max(bl.phase, 0) : 0;
+			var over:Float = left + 5 + bl.stay + 8 - (bl.phase < 7 ? 0 : bl.bbsiner);
+			if (over > 0) rects.push([left, over, -FlxG.width, bl.idealY + bl.sprite.height / 2 - thick / 2 - 12, FlxG.width * 3, thick + 24]);
+		}
+		// casillas alrededor del alma; `ahead` es el menor numero de tics malos desde cada una hasta el final de lo que mira
+		var minX:Float = battleBox.x + battleBox.border;
+		var maxX:Float = battleBox.x + battleBox.bWidth - battleBox.border - 16;
+		var minY:Float = battleBox.y + battleBox.border;
+		var maxY:Float = battleBox.y + battleBox.bHeight - battleBox.border - 16;
+		var i0:Int = Math.ceil((minX - soulX) / step), i1:Int = Math.floor((maxX - soulX) / step);
+		var j0:Int = Math.ceil((minY - soulY) / step), j1:Int = Math.floor((maxY - soulY) / step);
+		var w:Int = i1 - i0 + 1, h:Int = j1 - j0 + 1;
+		if (w < 1 || h < 1) return;
+		var ahead:Array<Float> = [for (_ in 0...w * h) 0];
+		var t:Int = LOOK;
+		while (t >= 1)
+		{
+			var now:Array<Float> = [];
+			for (j in 0...h)
+				for (i in 0...w)
+				{
+					var x:Float = soulX + (i + i0) * step, y:Float = soulY + (j + j0) * step;
+					var bad:Float = 0;
+					for (r in rects)
+						if (t * 2 >= r[0] && t * 2 - 1 <= r[1] && x + 17 > r[2] && x - 1 < r[2] + r[4] && y + 17 > r[3] && y - 1 < r[3] + r[5]) bad = 1;
+					if (boneWall != null)
+					{
+						var row:Float = boneWall.height + 10;
+						var edge:Float = wave(-boneWall.height - (((boneScrollTimer + t * 2 * TICK) * 40) % row) + Math.ceil((y - camBones.y) / row) * row, t * 2);
+						var localX:Float = x - camBones.x;
+						if (FlxMath.lerp(-30, 60, boneAppearLeft) + edge > localX || battleBox.bWidth - FlxMath.lerp(-30, 60, boneAppearRight) + edge < localX + 16) bad = 1;
+					}
+					var best:Float = Math.POSITIVE_INFINITY;
+					for (dj in -1...2) for (di in -1...2)
+					{
+						var ni:Int = i + di, nj:Int = j + dj;
+						if (ni < 0 || nj < 0 || ni >= w || nj >= h) continue;
+						best = Math.min(best, ahead[nj * w + ni] + (di == 0 && dj == 0 ? 0 : 0.001));
+					}
+					now.push(bad + best);
+				}
+			ahead = now;
+			t--;
+		}
+		// la bomba de abajo que aun esta alta: si no hay hueco, a por ella
+		var prey:FlxSprite = null;
+		for (bomb in bombs)
+			if (bomb.exists && bomb.ID < 0 && bomb.y > -90 && bomb.y < soulY - 190
+				&& (prey == null || bomb.y > prey.y + 1 || (Math.abs(bomb.y - prey.y) <= 1 && Math.abs(bomb.x + 10 - soulX) < Math.abs(prey.x + 10 - soulX)))) prey = bomb;
+		var goX:Int = 0, goY:Int = 0;
+		var least:Float = Math.POSITIVE_INFINITY;
+		for (dj in -1...2) for (di in -1...2)
+		{
+			if (di < i0 || di > i1 || dj < j0 || dj > j1) continue;
+			var cost:Float = ahead[(dj - j0) * w + di - i0] + (di == 0 && dj == 0 ? 0 : 0.0005) + Math.abs(soulY + dj * step - (minY + maxY) / 2) * 0.00001;
+			if (cost < least)
+			{
+				least = cost;
+				goX = di;
+				goY = dj;
+			}
+		}
+		testLeast = least;
+		if (least >= 1 && prey != null)
+		{
+			var off:Float = prey.x + prey.width / 2 - (soulX + 8);
+			if (Math.abs(off) < prey.width / 2 + 4) justPressedShot = true;
+			else
+			{
+				var di:Int = off > 0 ? 1 : -1;
+				if (di >= i0 && di <= i1 && ahead[-j0 * w + di - i0] < least + 3) goX = di;
+			}
+		}
+		soulX += goX * SOUL_SPEED;
+		soulY += goY * SOUL_SPEED;
+	}
+	#end
+
 	// ------------------------------------------------------------------ golpes
 	inline function rectHit(x:Float, y:Float, w:Float, h:Float):Bool
 		return soulX + 16 > x && soulX < x + w && soulY + 16 > y && soulY < y + h;
@@ -1337,6 +1455,17 @@ class HeatwaveStage extends DustinStage
 	{
 		if (!allowSoulDamage) return;
 		invisTimer = INVIS_TIME + TICK;
+		#if debug
+		if (backend.BetaTester.reacts()) // al beta tester el golpe le cuenta para la mision, pero no le quita vida: la dificultad de aqui se mide aparte
+		{
+			play.attackHits++;
+			trace('GOLPE ${Math.round(Conductor.songPosition)} ${damage == BLASTER_DAMAGE ? 'rayo' : 'bomba, cruz o hueso'} alma ${Math.round(soulX - camBones.x)},${Math.round(soulY - battleBox.y)} huesos '
+				+ (boneWall == null ? '-' : '${Math.round(boneEdge(soulY, true))}-${Math.round(boneEdge(soulY, false))}') + ' malos $testLeast bombas '
+				+ [for (b in bombs) if (b.exists) '${Math.round(b.x - camBones.x)},${Math.round(b.y - battleBox.y)}${b.ID < 0 ? '' : '!'}'].join(' ') + ' zonas '
+				+ [for (d in damagers) '${Math.round(d.x - camBones.x)},${Math.round(d.y - battleBox.y)},${Math.round(d.w)},${Math.round(d.h)}'].join(' '));
+			return;
+		}
+		#end
 		sndHurt.play(true);
 		if (play.cpuControlled) return; // el bot no mueve el alma: sin dano en las pruebas
 		// cartas (docs/specs/cards.md): los golpes de la batalla son lo que no hay que tocar (azul: nada), la roja los reduce

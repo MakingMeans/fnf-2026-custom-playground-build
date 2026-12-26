@@ -515,7 +515,7 @@ class NesBeatBase extends MarioStage
 	/** Entre el 142,7 y el 173,6 s (disparadores 9 y 10) cualquier fallo mata. La carta cafe salva el primero. */
 	function missKills()
 	{
-		if (!nomiss || play.cpuControlled || play.cardSavesLife()) return;
+		if (!nomiss || play.cpuControlled || play.missSpared || play.cardSavesLife()) return; // Eraser: ese fallo no cuenta
 		play.health = 0;
 	}
 

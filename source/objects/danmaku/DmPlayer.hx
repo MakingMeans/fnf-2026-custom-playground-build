@@ -21,6 +21,7 @@ typedef DmStyle =
 /**
  * Reimu o Marisa, con los numeros de Touhou Tales of Danmaku (Player.ts y Constants.ts): sus dos disparos de frente y, por cada nivel de
  * poder, un orbe mas. Los orbes yin-yang de Reimu sueltan amuletos que persiguen y los hakkeros de Marisa, laseres rectos.
+ * Desde el 26/12/2026, un segundo disparo para cada una (`kind`, `arm`): las agujas rectas de Reimu y los misiles de Marisa, que arrancan despacio y estallan.
  * La usan el minijuego y la ventana de la pantalla de eleccion (DanmakuSelectState): cada uno anade los sprites donde toque.
  */
 class DmPlayer
@@ -35,6 +36,18 @@ class DmPlayer
 	static inline final HOMING_DAMAGE:Float = 0.2;
 	static inline final LASER_SPEED:Float = 500;
 	static inline final LASER_DAMAGE:Float = 0.4;
+	// el segundo disparo. Las agujas: mas dano que los amuletos que persiguen, pero hay que apuntarlas
+	static inline final NEEDLE_SPEED:Float = 560;
+	static inline final NEEDLE_DAMAGE:Float = 0.36;
+	// Los misiles: pocos, lentos al salir, y el estallido da tambien a lo que haya cerca
+	static inline final MISSILE_EVERY:Float = 0.4;
+	static inline final MISSILE_SPEED:Float = 60;
+	static inline final MISSILE_TOP:Float = 460;
+	static inline final MISSILE_ACCEL:Float = 640;
+	static inline final MISSILE_DAMAGE:Float = 1.4;
+	static inline final BLAST_DAMAGE:Float = 0.7;
+	static inline final BLAST_REACH:Float = 34;
+	static inline final SMOKE_EVERY:Float = 0.05;
 	/** Los dibujos de 48 de GPT: donde cae el punto de impacto dentro de la celda (el talle), desde su esquina. */
 	/** Giro de los yin-yang de Reimu: 1,8 rad/s en ToD (YingYangOrb.ts). */
 	static inline final SPIN_SPEED:Float = 103;
@@ -53,6 +66,8 @@ class DmPlayer
 	];
 
 	public var who(default, null):String;
+	/** Que disparo lleva: 0, el de siempre; 1, el segundo. */
+	public var kind(default, null):Int = 0;
 	public var style(default, null):DmStyle;
 	public var x:Float = 0;
 	public var y:Float = 0;
@@ -72,6 +87,7 @@ class DmPlayer
 
 	var atlas:FlxAtlasFrames;
 	var cooldown:Float = 0;
+	var missileTime:Float = 0;
 	var soundToggle:Bool = false;
 	var moved:Bool = false;
 	/** Grados que lleva girados el yin-yang de Reimu (todos a la vez, como en ToD). */
@@ -88,7 +104,7 @@ class DmPlayer
 		style = STYLES.get(who);
 		body = new FlxSprite();
 		body.frames = atlas;
-		body.antialiasing = !DanmakuData.originalArt;
+		body.antialiasing = true;
 		wear(outfit);
 		for (i in 0...4)
 		{
@@ -116,6 +132,20 @@ class DmPlayer
 		body.scale.set(DmSprite.UNIT, DmSprite.UNIT);
 		body.offset.set(0, 0);
 		body.origin.set(body.frameWidth / 2, body.frameHeight / 2);
+	}
+
+	/** Cambia de disparo: tambien el color de los orbes. */
+	public function arm(kind:Int)
+	{
+		this.kind = kind;
+		missileTime = 0;
+		for (orb in options)
+		{
+			if (who == 'reimu') orb.frameTo(kind == 1 ? 'reimu_yin_yang_b_0' : style.option);
+			else if (kind == 1) orb.animate([for (i in 0...4) 'marisa_orbe_b_$i'], DanmakuData.skin(style.option).rate);
+			else orb.wearSkin(style.option);
+		}
+		for (s in shots.members) if (s != null) s.kill();
 	}
 
 	public function speed():Float
@@ -147,7 +177,7 @@ class DmPlayer
 		ring.visible = hitbox.visible = focused && visible;
 		ring.cx = hitbox.cx = hitX;
 		ring.cy = hitbox.cy = hitY;
-		if (!DanmakuData.originalArt) ring.angle = (ring.angle + RING_SPIN * dt) % 360; // las aspas de antes no giran
+		ring.angle = (ring.angle + RING_SPIN * dt) % 360;
 		ring.place();
 		hitbox.place();
 
@@ -176,6 +206,7 @@ class DmPlayer
 			orb.cx += (spots[i][0] - orb.cx) * slide;
 			orb.cy += (spots[i][1] - orb.cy) * slide;
 			orb.tick(dt);
+			if (who == 'reimu') orb.angle = spin; // se habia perdido al llegar los dibujos de Touhou 11 (26/12/2026)
 			orb.setPosition(hitX + orb.cx - orb.frameWidth / 2, hitY + orb.cy - orb.frameHeight / 2);
 		}
 	}
@@ -184,6 +215,7 @@ class DmPlayer
 	public function step(dt:Float, shooting:Bool, targets:Array<DmTarget>, hit:(DmTarget, Float) -> Void)
 	{
 		cooldown -= dt;
+		missileTime -= dt;
 		if (shooting && cooldown <= 0)
 		{
 			cooldown = Math.max(cooldown + COOLDOWN, 0);
@@ -194,6 +226,22 @@ class DmPlayer
 			if (s == null || !s.exists) continue;
 			s.age += dt;
 			s.tick(dt);
+			if (s.life > 0) // humo y estallidos: solo se ven
+			{
+				if (s.age >= s.life) s.kill();
+				else s.alpha = 0.5 * (1 - s.age / s.life);
+				continue;
+			}
+			if (s.blast > 0)
+			{
+				s.speed = Math.min(MISSILE_TOP * K, s.speed + MISSILE_ACCEL * K * dt);
+				s.smoke -= dt;
+				if (s.smoke <= 0)
+				{
+					s.smoke = SMOKE_EVERY;
+					puff('marisa_humo', s.cx + FlxG.random.float(-2, 2), s.cy + 12, 0.3);
+				}
+			}
 			if (s.homing > 0)
 			{
 				if (s.age >= HOMING_LIFE)
@@ -223,6 +271,13 @@ class DmPlayer
 			{
 				if (!t.open || !t.exists || Math.abs(s.cx - t.cx) >= t.half || Math.abs(s.cy - t.cy) >= t.half) continue;
 				s.kill();
+				if (s.blast > 0)
+				{
+					puff('marisa_estallido', s.cx, s.cy, 0.24);
+					for (near in targets.copy())
+						if (near != t && near.open && near.exists && Math.abs(s.cx - near.cx) < near.half + s.blast && Math.abs(s.cy - near.cy) < near.half + s.blast)
+							hit(near, BLAST_DAMAGE);
+				}
 				hit(t, s.damage);
 				break;
 			}
@@ -247,10 +302,25 @@ class DmPlayer
 	function fire()
 	{
 		for (side in [-7, 7]) addShot(style.shot, x + side, y - 20, -Math.PI / 2, SHOT_SPEED, 1);
+		var launch:Bool = kind == 1 && who == 'marisa' && missileTime <= 0;
+		if (launch) missileTime = MISSILE_EVERY;
 		for (i in 0...orbs())
 		{
 			var orb:DmSprite = options[i];
-			if (who == 'marisa') addShot('marisa_laser', x + orb.cx, y + orb.cy, -Math.PI / 2, LASER_SPEED, LASER_DAMAGE);
+			if (kind == 1)
+			{
+				if (who == 'reimu')
+				{
+					addShot('reimu_aguja_0', x + orb.cx, y + orb.cy - 8, -Math.PI / 2, NEEDLE_SPEED, NEEDLE_DAMAGE);
+					continue;
+				}
+				if (!launch) continue;
+				var rocket:DmShot = addShot('marisa_misil_0', x + orb.cx, y + orb.cy, -Math.PI / 2, MISSILE_SPEED, MISSILE_DAMAGE);
+				rocket.animate(['marisa_misil_0', 'marisa_misil_1'], 0.06);
+				rocket.alpha = 0.85; // son pocos
+				rocket.blast = BLAST_REACH;
+			}
+			else if (who == 'marisa') addShot('marisa_laser', x + orb.cx, y + orb.cy, -Math.PI / 2, LASER_SPEED, LASER_DAMAGE);
 			else
 			{
 				// los de los lados salen abiertos; con FOCUS, casi rectos y persiguiendo mas
@@ -265,7 +335,7 @@ class DmPlayer
 	function addShot(frame:String, x:Float, y:Float, dir:Float, speed:Float, damage:Float):DmShot
 	{
 		var s:DmShot = shots.recycle(DmShot, function() return new DmShot(atlas));
-		s.wearSkin(frame);
+		if (s.wearSkin(frame) == null) s.frameTo(frame);
 		s.alpha = 0.55; // son mas grandes que los de antes: bien transparentes para que no se confundan con las balas
 		s.cx = x;
 		s.cy = y;
@@ -273,10 +343,18 @@ class DmPlayer
 		s.angle = dir * 180 / Math.PI + 90;
 		s.speed = speed * K;
 		s.damage = damage;
-		s.homing = 0;
+		s.homing = s.blast = s.smoke = s.life = 0;
 		s.age = 0;
 		s.place();
 		return s;
+	}
+
+	/** Un dibujo suelto de cuatro fotogramas que no hace nada: el humo de un misil o su estallido. */
+	function puff(name:String, x:Float, y:Float, life:Float)
+	{
+		var s:DmShot = addShot(name + '_0', x, y, -Math.PI / 2, 0, 0);
+		s.animate([for (i in 0...4) '${name}_$i'], life / 4);
+		s.life = life;
 	}
 }
 
@@ -287,4 +365,9 @@ class DmShot extends DmSprite
 	public var damage:Float = 1;
 	public var homing:Float = 0; // radianes por segundo que puede girar; 0 = va recto
 	public var age:Float = 0;
+	/** Un misil: hasta donde llega su estallido. */
+	public var blast:Float = 0;
+	public var smoke:Float = 0;
+	/** Mas de 0: es solo un dibujo, y dura esto. */
+	public var life:Float = 0;
 }

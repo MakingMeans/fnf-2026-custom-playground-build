@@ -156,6 +156,8 @@ class Note extends FlxSprite
 	public var inEditor:Bool = false;
 
 	public var animSuffix:String = '';
+	/** En una de las frases que BF canta con sus otras poses (backend/AltPhrases). */
+	public var altPhrase:Bool = false;
 	public var gfNote:Bool = false;
 	public var earlyHitMult:Float = 1;
 	public var lateHitMult:Float = 1;

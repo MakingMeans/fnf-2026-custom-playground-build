@@ -77,7 +77,8 @@ class ForestEyes extends MapEvent
 				if (!spr.visible && t >= i * each)
 				{
 					spr.visible = true;
-					sound('events/tick', 0.22, 0.7 + 0.5 * i / eyes.length);
+					if (i == 0) sound('s3k/ghost', 0.5);
+					else sound('events/tick', 0.22, 0.7 + 0.5 * i / eyes.length);
 				}
 				if (t > all + 0.7) spr.animation.play('wide');
 			}

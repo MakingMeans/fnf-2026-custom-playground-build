@@ -65,8 +65,8 @@
 	"healthicon": "bikini-pomni",
 	"flip_x": true,
 	"healthbar_colors": [
-		255,
-		255,
+		2,
+		124,
 		255
 	],
 	"camera_position": [

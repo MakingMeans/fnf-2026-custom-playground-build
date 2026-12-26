@@ -31,6 +31,8 @@ class RotForCloutStage extends VocaloidVideoStage
 		followers = shown = flashTime = 0;
 		play.ownScore = 0;
 		play.blockCounter = function(n:Int) addFollowers(n * BLOCK);
+		play.saveCounter = function():Dynamic return followers;
+		play.loadCounter = function(v:Dynamic) addFollowers(v - followers);
 
 		panel = new FlxSprite(24, ClientPrefs.data.downScroll ? 150 : 520).loadGraphic(Paths.image('w4/followers'));
 		panel.cameras = [camHUD];
@@ -67,11 +69,11 @@ class RotForCloutStage extends VocaloidVideoStage
 	override function noteMiss(note:Note)
 	{
 		super.noteMiss(note);
-		if (!note.isSustainNote) lose();
+		if (!note.isSustainNote && !play.missSpared) lose();
 	}
 
 	override function noteMissPress(direction:Int)
-		lose();
+		if (!play.missSpared) lose();
 
 	function lose()
 	{

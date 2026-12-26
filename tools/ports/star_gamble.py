@@ -18,6 +18,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/
@@ -360,6 +361,7 @@ def write_props():
 def write_rest():
     for name in ('starget', 'smw_jump', 'smw_spin_jump', 'smw_shell_ricochet', 'smw_message_block', 'smw_wrong', 'glitchstargamble'):
         cn.convert_audio(os.path.join(MOD, 'sounds', name + '.ogg'), dst('sounds', KEY, name + '.ogg'))
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'late_sounds.py'), '--cut', dst('sounds', KEY, 'smw_jump.ogg')], check=True)  # 234 ms de silencio
     cn.convert_audio(os.path.join(MOD, 'music', 'GambleGameOver.ogg'), dst('music', 'star-gamble-over.ogg'))
     cn.copy_file(os.path.join(MOD, 'fonts', 'GBNumbers.ttf'), os.path.join(ROOT, 'assets', 'fonts', 'star-gamble-numbers.ttf'))
     # la letra de su pantalla de ERROR: «GIVE UP?» (substates/StarGambleOver)

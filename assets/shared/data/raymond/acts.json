@@ -1,20 +1,20 @@
 {
 	"cut": [
 		["confused", "...What was that? Everything went black."],
-		["neutral", "I was in the middle of a sentence. Where was I? Oh, yes."]
+		["puzzled", "I was in the middle of a sentence. Where was I? Oh, yes."]
 	],
 	"closed_2": [
 		["fedup", "You closed me AGAIN. This is becoming a habit."],
-		["mocking", "Do you walk out of restaurants like that too? In the middle of the soup?"]
+		["fumo", "Let's just get over with this..."]
 	],
 	"closed_3": [
 		["smug", "{CLOSED} times now. I started a little list."],
 		["innocent", "The nice thing about windows is that you always open them again."]
 	],
 	"closed_more": [
-		["fedup", "{CLOSED} times. I just wait here, you know. In the same position."],
-		["confident", "Go on, close it whenever you want. I hold the sentence."],
-		["mocking", "Let me guess. The doorbell? It's ALWAYS the doorbell."],
+		["fedup", "{CLOSED} times. I just wait here, you know. In the same place."],
+		["confident", "Go on, close it whenever you want. If you keep closing the game you can't go any further."],
+		["mocking", "Let me guess. Tired? Alt+F4? Or just want to mess up with me?"],
 		["smug", "You closed it right before the good part. Again. Sit down."]
 	],
 	"closed_curse": [
@@ -23,11 +23,11 @@
 	],
 	"closed_seventh": [
 		["shadow", "You closed it so that I couldn't take it."],
-		["shadow_eyes", "I had all night, {PLAYER}. My hand is still right here.", "creepy"]
+		["sinister", "I have all night, {PLAYER}. My hand is still right here.", "creepy"]
 	],
 	"finale_closed": [
-		["angry", "You closed the game. HERE. With the last door open."],
-		["determined", "No. Sit down. We're finishing this."]
+		["angry", "You closed the game. HERE. In such a PEAK moment!"],
+		["fedup", "No. Sit down. We're finishing this."]
 	],
 	"talk_closed": [
 		["", "...You closed it."],
@@ -40,47 +40,51 @@
 		["happy", "But okay! Let's pretend! I love pretending. Ahem."]
 	],
 	"left_song": [
-		["fedup", "You left in the middle of {SONG}. That counts as running away."],
+		["fedup", "You left in the middle of {SONG}. I won by W."],
 		["smug", "{SONG} kept playing when you left. I let it finish."],
 		["grin", "The boy with the microphone froze with his mouth open. I looked at him for an hour."],
 		["confident", "There's a pause menu, you know. It even has a button for people like you."],
 		["innocent", "You left {SONG} half done. I hum better than you play."]
 	],
 	"left_fight": [
-		["smug", "You closed the window on a bullet. It's still in the air. It can wait."],
-		["fedup", "You can't dodge by closing the game. Well. You can. But it's UGLY."]
+		["smug", "You closed the window on a bullet. Not a good idea thou."],
+		["fedup", "You can't dodge by closing the game. Danmakus aren't like this..."]
 	],
 	"left_visit": [
 		["gasp", "You closed the door on me! I was VISITING!"],
 		["fedup", "Fine. I'll be quick this time. Hello. Goodbye."]
 	],
 	"left_visit_again": [
-		["stare", "Are we going to do this all day?"],
-		["innocent", "I have all day. I have ALL the days."]
+		["shocked", "Are we going to do this all day?"],
+		["angry", "I have all day. I have ALL the days."]
 	],
 	"left_fire": [
 		["furious", "I was in the MIDDLE of something! There was going to be FIRE!"],
 		["fedup", "Now I have to light it all over again."]
 	],
 	"box_closed_shop": [
-		["fedup", "You closed my shop. Open it again. I can wait. I hate waiting."]
+		["fedup", "You closed my shop. Open it again, like... it's important for the plot you know?"]
 	],
 	"box_closed_code": [
-		["smug", "You closed my window. You can still type it right here, you know."]
+		["shadow", "You closed my window."],
+		["worried", "Come on! Try to tag along and follow the plot."]
 	],
 	"folder_deleted": [
 		["stare", "You deleted the whole folder."],
-		["puzzled", "It's called VERY IMPORTANT STUFF. Which part wasn't clear?"],
-		["fedup", "My letters. My shop. The others, still inside. All of it, in the bin."],
+		["fumo", "It's called VERY IMPORTANT STUFF. Which part wasn't clear?"],
+		["fedup", "My letters. My shop. The others, still inside. All of it."],
 		["smug", "I put everything back. Not the letters. You'll have to live with that."],
 		["happy", "Now. Play."]
 	],
 	"all_deleted": [
 		["gasp", "...You deleted ALL of them?"],
-		["crazed", "The whole street! In one go! Even I needed a PLAN for that!"],
+		["crazed", "Fucking everyone! In one go! Even I needed a PLAN for that!"],
+		["worried", "I don't know what to say.... Thank you I guess?"],
 		["puzzled", "And you left me. Why did you leave ME?"],
 		["innocent", "...I put them back. Don't tell them it was me."],
-		["fedup", "It was too quiet. That's all. Now play."]
+		["innocent", "I need them for my future plans anyways."],
+		["fedup", "As annoying as they may be..."],
+		["furious", "That's all. Now play."]
 	],
 	"raymond_deleted_again": [
 		["fedup", "Again?"],
@@ -90,12 +94,12 @@
 	],
 	"file_edited": [
 		["gasp", "Somebody has been writing IN me!"],
-		["confused", "\"{WORDS}\"? Who wrote that? I don't talk like that."],
+		["angry", "\"{WORDS}\"? Who wrote that? I don't talk like that!"],
 		["fedup", "I put it back the way it was. Keep your keyboard out of my insides."]
 	],
 	"file_erased": [
 		["worried", "...I feel lighter. Did you cut something out of my file?"],
-		["fedup", "I put it back. I was USING that sentence."]
+		["fedup", "I put it back. I was USING that! I think..."]
 	],
 	"copied": [
 		["surprised", "There's another one of me in the folder."],
@@ -111,18 +115,20 @@
 	],
 	"letters_gone": [
 		["worried", "You threw away my letters."],
-		["angry", "Missing: {MISSING}. I counted. I always count."],
-		["smug", "It doesn't matter. I know them by heart. I wrote them about you."]
+		["angry", "There are like {MISSING} missing. I counted TWICE."],
+		["smug", "It doesn't matter. I know them by heart. I wrote them about you."],
+		["shadow_eyes", "You're a disgrace.", "creepy"]
 	],
 	"shop_gone": [
-		["surprised", "My shop is gone. The program. It isn't in the folder."],
-		["puzzled", "Was it you? Or was it the antivirus? He never liked me."],
-		["smug", "I have another one. I always have another one."]
+		["surprised", "My shop is gone. The program isn't in the folder."],
+		["puzzled", "Was it you? Or was it the antivirus? He never liked me anyways."],
+		["smug", "I have another one. SO no worries :D"]
 	],
 	"desk_clean": [
 		["surprised", "My notes aren't on your desktop anymore."],
 		["fedup", "Ten little notes. I had put them in order, {PLAYER}."],
-		["smug", "You read them first, though. Didn't you?"]
+		["smug", "You read them first, though. Didn't you?"],
+		["puzzled", "Or maybe you didn't? I don't know, I can't have my eyes on you all the time."]
 	],
 	"picture_gone": [
 		["gasp", "You took down my picture!"],
@@ -132,16 +138,16 @@
 	"undone": [
 		["surprised", "You ran the file. UNDO_EVERYTHING."],
 		["fedup", "My notes, my picture. All tidied up. Like I was never there."],
-		["smug", "It doesn't undo ME, though. Read the name again."]
+		["smug", "It doesn't undo ME, though. That file only exist for... safety purposes."]
 	],
 	"undone_early": [
 		["confused", "You ran UNDO_EVERYTHING. I hadn't done anything yet."],
 		["grin", "...Good idea, though. Keep it close."]
 	],
 	"steam_back": [
-		["fedup", "Steam is open again. I noticed. I ALWAYS notice."],
+		["fedup", "Steam is open again. Are you serious?"],
 		["mocking", "Go on, look at it. All those games you bought and never opened."],
-		["smug", "You opened me."]
+		["smug", "You opened me thou."]
 	],
 	"shop_left": {
 		"gaster": [["surprised", "YOU WERE HERE. THEN YOU\nWERE NOT. THE WINDOW\nCLOSED."], ["talk", "NEXT TIME, SAY GOODBYE.\nI COUNT THEM."]],

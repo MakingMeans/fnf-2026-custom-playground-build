@@ -654,7 +654,7 @@ class DDTOStage extends BaseStage
 			case 'shit': -0.1;
 			default: 0;
 		}
-		play.health += gain * (gain > 0 ? play.healthGain : play.healthLoss);
+		play.health += gain * (gain > 0 ? play.healthGain * play.noteHeal(note) : play.healthLoss);
 	}
 
 	/** noteMiss / noteMissPress del mod: totalNotesHit -= 1 y una jugada mas. */

@@ -20,6 +20,9 @@ package hxvlc.openfl;
  * limpieza al hilo principal, este a VLC, y VLC a la limpieza. Esas llamadas se hacen ahora en la zona libre del GC (TryGCFreeZone /
  * TryExitGCFreeZone), que no hace esperar a la limpieza. VLC manda algun aviso desde el propio hilo que para el video:
  * VlcThreadScope lo saca de la zona mientras dura el aviso y lo devuelve a ella al acabar.
+ *
+ * Y se cerraba con "Null Object Reference" al saltar un video que aun se estaba abriendo (26/12/2026): VLC avisa del tamano del video,
+ * y ese aviso llega al hilo principal cuando el sprite ya esta destruido. Los avisos de un video ya soltado no se dan.
  */
 
 import haxe.io.Bytes;
@@ -889,6 +892,14 @@ class Video extends openfl.display.Bitmap
 		return false;
 	}
 
+	/** Los avisos de VLC llegan al hilo principal un rato despues: si en medio se ha destruido el video, no se dan (26/12/2026). */
+	@:noCompletion
+	private function notify(event:Event<Void->Void>):Void
+	{
+		if (mediaPlayer != null)
+			event.dispatch();
+	}
+
 	/**
 	 * Frees the memory that is used to store the Video object.
 	 */
@@ -1404,6 +1415,9 @@ class Video extends openfl.display.Bitmap
 		{
 			MainLoop.runInMainThread(function():Void
 			{
+				if (mediaPlayer == null)
+					return; // ya destruido
+
 				textureMutex.acquire();
 
 				if (bitmapData != null)
@@ -1596,15 +1610,15 @@ class Video extends openfl.display.Bitmap
 		switch (p_event[0].type)
 		{
 			case event if (event == LibVLC_MediaPlayerOpening):
-				MainLoop.runInMainThread(onOpening.dispatch.bind());
+				MainLoop.runInMainThread(notify.bind(onOpening));
 			case event if (event == LibVLC_MediaPlayerPlaying):
-				MainLoop.runInMainThread(onPlaying.dispatch.bind());
+				MainLoop.runInMainThread(notify.bind(onPlaying));
 			case event if (event == LibVLC_MediaPlayerStopped):
-				MainLoop.runInMainThread(onStopped.dispatch.bind());
+				MainLoop.runInMainThread(notify.bind(onStopped));
 			case event if (event == LibVLC_MediaPlayerPaused):
-				MainLoop.runInMainThread(onPaused.dispatch.bind());
+				MainLoop.runInMainThread(notify.bind(onPaused));
 			case event if (event == LibVLC_MediaPlayerEndReached):
-				MainLoop.runInMainThread(onEndReached.dispatch.bind());
+				MainLoop.runInMainThread(notify.bind(onEndReached));
 			case event if (event == LibVLC_MediaPlayerEncounteredError):
 				final errmsg:String = LibVLC.errmsg();
 

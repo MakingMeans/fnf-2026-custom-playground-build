@@ -1,6 +1,7 @@
 package states.stages.objects;
 
 import backend.CardLife;
+import backend.ItemLife;
 import backend.Items;
 
 /**
@@ -23,6 +24,8 @@ class SongCounter
 	var play:PlayState;
 	var icons:Array<FlxSprite> = [];
 	var life:CardLife = new CardLife();
+	/** Sunky's Cereal y Tarnished Oil: a la larga, lo mismo que en Ursed (una unidad cada 240 s o 660 aciertos repartidos entre las que hay). */
+	var healing:ItemLife;
 	var extra:Int = 0;
 	var run:Int = 0;
 	var shake:Float = 0;
@@ -43,6 +46,7 @@ class SongCounter
 		this.perIcon = perIcon;
 		if (Items.count(Items.WIND_KEY) > 0) extra = Math.ceil(max * Items.WIND_SHARE);
 		left = max + extra;
+		healing = new ItemLife(240 / max, 660 / max);
 		play.ownScore = left;
 		play.ownLife = true;
 		play.blockCounter = function(n:Int) gain(n * blockGives, true);
@@ -77,6 +81,7 @@ class SongCounter
 	{
 		run = 0;
 		var paid:Int = life.lose(count);
+		while (paid > 0 && play.mushroomTakes(2 / max)) paid--; // Super Mushroom: un 25 % de las unidades
 		if (paid <= 0) return;
 		left = Std.int(Math.max(0, left - paid));
 		extra = Std.int(Math.max(0, Math.min(extra, left - max)));
@@ -106,6 +111,7 @@ class SongCounter
 	public function hit()
 	{
 		run++;
+		if (healing.hit(left >= max) > 0) gain(1, true);
 		if (streak < 1 || run % streak != 0) return;
 		gain();
 	}
@@ -113,8 +119,10 @@ class SongCounter
 	public function update(elapsed:Float)
 	{
 		if (play.paused) return;
+		play.healthLoss = 0; // los fallos no tocan la barra escondida: se comian alli el Super Mushroom
 		if (left > 0 && !play.isDead) play.health = 2; // la de siempre no cuenta: la vida son las unidades
 		else checkEmpty();
+		if (healing.update(elapsed, left >= max) > 0) gain(1, true);
 		shake = Math.max(0, shake - elapsed);
 		for (i => icon in icons)
 		{

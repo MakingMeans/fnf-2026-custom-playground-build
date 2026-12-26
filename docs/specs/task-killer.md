@@ -37,8 +37,8 @@ Partida: `taskKillerNumber` (los cuatro dígitos, fijos) y `taskKillerSeed` (och
 
 1. El octavo candado trae media tabla: las filas V, VI y VII están rotas («READ BOTH HALVES»). Con las siete bien, el código dice que la octava viene en dos mitades y que se le pregunte a quien lo vendió.
 2. En su tienda de W3, con siete bien (`TaskKiller.ready`), en vez de vender ayuda: gira los anillos desde su lado mientras el jugador aguanta el suyo en el programa.
-3. A mitad suena un tajo y no está. Está Raymond (escena `iron_blue`): Iron Blue ya es suyo, no sabe qué hacían y echa al jugador a W0. La tienda de W3 queda desierta.
-4. En W0 se abre un agujero (nodo `tienda`, `needs: gaster_moved`) con la tienda provisional `gaster_w0`: dice las tres filas que faltan. La página se arregla sola.
+3. A mitad suena un tajo y no está. Está Raymond (escena `iron_blue`): Iron Blue ya es suyo, no sabe qué hacían y echa al jugador. **BF se queda en el mismo nodo de W3** (él, 25/12/2026), con la tienda desierta: su agujero, cerrado, también en el mapa de la M (`TaskKiller.left`), y el nodo se llama **«Dead Shop»** (él, 26/12/2026; `MapRoute.nameOf`, que usan la cabecera, el mapa de la M y las rutas).
+4. Gaster se ha mudado a W0 (nodo `tienda`, `needs: gaster_moved`, tienda provisional `gaster_w0`): dice las tres filas que faltan y la página se arregla sola. **La mudanza se ve la primera vez que se vuelve a W0**, se venga por donde se venga (`objects/events/GasterArrives`): la cámara va a la península de la izquierda, se abre el agujero y crece su camino. Hasta entonces la península está vacía (la tierra está siempre: es parte de la isla), el agujero escondido y el mapa de la M no la marca. Pistas de que se ha ido: la tienda de W3 cerrada y, al entrar, desierta; Raymond dice que Iron Blue es suyo; EXTRAS dice «in the Warp Zone».
 
 Sin el programa (o si un antivirus lo aparta), la escena de la tienda sigue sola a los pocos segundos.
 
@@ -77,4 +77,5 @@ Siempre con `-mute` (partida en memoria, archivos en `raymond_test/Documents/` j
 |---|---|
 | 25/12/2026 | Los candados, en el programa de Raymond; el octavo no se puede acabar sin Gaster, y Raymond le quita la tienda de W3 |
 | 25/12/2026 | Borra a las cinco IAs, y Gaster lo cuenta al venderlo |
+| 26/12/2026 | Al echarte, BF sigue en el nodo de W3; la mudanza se ve al volver a W0, sobre una península nueva (antes: BF aparecía en W0 y la tienda salía sobre un puente) |
 | 24/12/2026 | Programado entero |

@@ -130,6 +130,9 @@ class BikiniStage extends CodenameStage
 	var videos:Map<String, FlxVideoSprite>;
 	var curVideo:FlxVideoSprite;
 	var videoPlaying:Bool;
+	/** El video que arranca con la cancion y su aviso para saltarlo (26/12/2026: no se podia). */
+	var introVideo:FlxVideoSprite;
+	var introSkip:objects.HoldToSkip;
 	#end
 
 	override function create()
@@ -1110,7 +1113,9 @@ class BikiniStage extends CodenameStage
 					lyrics.yOffset = CodenameStage.num(parts[1]);
 				}
 				else lyrics.event(p);
-			case 'VideoSprite': playVideo(Std.string(p[0]));
+			case 'VideoSprite':
+				playVideo(Std.string(p[0]));
+				if (strumTime < 500) offerIntroSkip();
 			case 'HScript Call':
 				scriptCall(Std.string(p[0]), p[1] == null ? '' : Std.string(p[1]));
 			default:
@@ -1189,10 +1194,32 @@ class BikiniStage extends CodenameStage
 		#end
 	}
 
+	/** El video de entrada (sin notas del jugador) se salta manteniendo Esquivar: la cancion va a su final, como en las demas. */
+	function offerIntroSkip()
+	{
+		#if VIDEOS_ALLOWED
+		if (curVideo == null || introSkip != null || play.replaying || play.startedMid) return;
+		introVideo = curVideo;
+		introSkip = new objects.HoldToSkip(skipIntroVideo, play.camOther);
+		add(introSkip);
+		#end
+	}
+
 	#if VIDEOS_ALLOWED
+	function skipIntroVideo()
+	{
+		if (curVideo != introVideo || introVideo == null || introVideo.bitmap == null) return;
+		var to:Float = haxe.Int64.toInt(introVideo.bitmap.length) - 100;
+		if (Conductor.songPosition >= to) return;
+		play.setSongTime(to);
+		play.clearNotesBefore(to);
+		introVideo.bitmap.time = Std.int(to);
+	}
+
 	function endVideo(video:FlxVideoSprite)
 	{
 		if (video == null || video.bitmap == null) return;
+		if (video == introVideo && introSkip != null) introSkip.finish();
 		video.stop();
 		video.visible = false;
 		if (video != curVideo) return;
@@ -1231,7 +1258,8 @@ class BikiniStage extends CodenameStage
 		for (p in lineSlots) p.put();
 		#if VIDEOS_ALLOWED
 		videos = null; // las destruye PlayState con los demas sprites
-		curVideo = null;
+		curVideo = introVideo = null;
+		introSkip = null;
 		#end
 		super.destroy();
 	}

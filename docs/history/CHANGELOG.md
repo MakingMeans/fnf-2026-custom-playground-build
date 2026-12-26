@@ -507,3 +507,56 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 25/12/2026 | | Crossed Out, Crossed Out Nightmare y Choma, comparadas con el mod segundo a segundo: las poses al cantar de 33 personajes tenían la x y la y cambiadas; también la cámara, la caja de Undertale, la niebla y el HUD del final, la lluvia de la pesadilla, el SICK y el combo del fork y su letra; en Choma, Sans mira a su lado y las versiones de pesadilla no se salen de su recuadro |
 | 25/12/2026 | | Hellbent, Triple Trouble y las demás de Sonic.exe con zoom por canción: la cámara, como en su motor; en la segunda mitad de Hellbent, además, el sol del fondo va en el centro y a su tamaño |
 | 25/12/2026 | | Página para sus correcciones de canciones (`canciones.bat`), por tandas, y reparto del trabajo en sesiones paralelas (`docs/PLAN_PARALELO.md`) |
+| 26/12/2026 | | Sonidos de menú, todos iguales (Touhou): opciones, pausas, game over, avisos y logros; las pausas de Doki Doki, Mario's Madness y Bikini Horrors, con los de su mod |
+| 26/12/2026 | | Nota del código de apagado: «Copied!» ya no se sale y suena como Undertale |
+| 26/12/2026 | | 28 códigos libres con vídeos e imágenes en la tele de la pantalla de códigos (`docs/specs/codes.md`); los que esperan, en `docs/onHoldCodes.txt` |
+| 26/12/2026 | | W3: cuando Gaster se ha mudado, su tienda se llama «Dead Shop» en la cabecera, en el mapa de la M y en las rutas |
+| 26/12/2026 | | W13: el incendio, con el muro de fuego y los sonidos de Sonic 3; se queda en pantalla mientras Raymond habla y al irse no deja llamas sueltas |
+| 26/12/2026 | | Doce sonidos de Sonic 3 elegidos por él: Hito Mania, Midnight, Thermal Shock, bombas de Whitty, eventos de W7, W10 y W12, estrella, anillo y vender (`docs/specs/engine-changes.md`) |
+| 26/12/2026 | | Finales de Raymond con sus viñetas de Gemini: una secuencia propia para cada una de las once variantes, viñetas mudas, el final bueno sin una palabra y otra después de Daisuki (`docs/specs/raymond.md`, «Cómo se ven los finales») |
+| 26/12/2026 | | Las viñetas de los finales, con sus imágenes originales limpias: BF con el pelo oscuro y sin ojos ni boca, y la del hospital con su encuadre. Se ven nítidas también a pantalla completa |
+| 26/12/2026 | | Raymond tampoco deja llamarse Infemme, Femme, Tetoling, Teto, Spongephanes ni SpongeBob |
+| 26/12/2026 | | Cataclysm: la sección del alma que tapaba el vídeo se ve; el sonido al morir es el del mod (también en Unbeatable, Blackened y Power Hour) |
+| 26/12/2026 | | Los vídeos de entrada de Trick or Trouble, Barnacles, Pool-Parti, Silly Billy y Dismantle se pueden saltar manteniendo ESPACIO |
+| 26/12/2026 | | Godspeed: la misión de fallos pide menos de 20 |
+| 26/12/2026 | | Icono de BF de Mario's Madness en 48 personajes, y barras de vida con el color de cada icono (63 personajes y Launch Sequence) |
+| 26/12/2026 | | Fuera el «Psych Engine 0.5.2h» de las canciones de Touhou Funkin' |
+| 26/12/2026 | | Alma azul: el corazón mira al suelo que haya, como en Undertale |
+| 26/12/2026 | | Lost World: las estrellas de GOOD LUCK ya no chocan con la tubería ni con los nodos |
+| 26/12/2026 | | W0: la tienda de Gaster está sobre tierra, sin puente; si Raymond te echa, te quedas en W3 y ves la mudanza al volver a W0 |
+| 26/12/2026 | | El programa de Raymond se abre siempre con el juego ya fuera de la pantalla completa |
+| 26/12/2026 | | W13: dos músicas, dormido y ardiendo; el evento va sin música |
+| 26/12/2026 | | Plataformas: cámara nueva, sin tirones y mirando hacia donde se va; a las puertas se entra pulsando arriba |
+| 26/12/2026 | | Plataformas: los doce niveles rehechos, cada uno con su mecánica (nubes, casetes, pluma, llaves, interruptores, viento, burbujas...) y puntos de control |
+| 26/12/2026 | | Plataformas: polvo, piezas que ceden, ambiente y sonidos de Celeste donde antes no sonaba nada; BF sin aplastarse, como en SMW |
+| 26/12/2026 | | Plataformas: suelo como en SMW (borde grueso, choca) y colinas que se cruzan por debajo |
+| 26/12/2026 | | Plataformas: Raymond aparece de golpe en Hakurei II; punto de control y aparición con sonidos de Sonic 3 |
+| 26/12/2026 | | Plataformas: salto en la pared, con pozos en W1, W4, The Uprising y Hakurei II |
+| 26/12/2026 | | Menú previo: los títulos largos caben en un renglón y ya no pisan el nombre del mod |
+| 26/12/2026 | | Menú previo: las misiones largas también, en un renglón (la tercera de Perfect Math se salía del cuadro) |
+| 26/12/2026 | | Vídeos: el juego ya no se cierra al saltar uno que aún se estaba abriendo (`source/hxvlc/openfl/Video.hx`) |
+| 26/12/2026 | | Vídeos: cada canción con vídeo dejaba su memoria cogida al salir (23 MB por intento en Broken Reality); ya no (`source/hxvlc/flixel/FlxVideoSprite.hx`) |
+| 26/12/2026 | | Bad Day: la llave escondida también se coge con mando, como las de Silly Billy y Sorry Missclick |
+| 26/12/2026 | | Alma azul (The Uprising, Cataclysm, Kinemorto): sin golpes mientras sale lanzada contra una pared, que no se maneja |
+| 26/12/2026 | | Plataformas, sus seis correcciones: Raymond aparece sin luces, puertas cortas con los cuadros de SMW, la pluma hace de BF la bola de Celeste, el salto en la pared suena distinto, y se muere también por pinchos, pilares con púas y aplastado (en W4, W10, The Uprising, Cataclysm y Hakurei II) |
+| 26/12/2026 | | **Editor de niveles de plataformas** para él: `tools/bat/niveles.bat` (`herramientas.bat`, 13), con prueba en el juego que se recarga al guardar |
+| 26/12/2026 | | Finales: seis viñetas rehechas por él con Gemini (camilla vista por BF, brazo, tumba, selfie y las dos del ajedrez) |
+| 26/12/2026 | | El salto de las plataformas y el de Star Gamble suenan al momento (traían 0,23 s de silencio); `tools/bat/plataformas.bat` para jugar los niveles |
+| 26/12/2026 | | Plataformas: la llave, su puerta y la compuerta suenan con lo que se ve (la llave vuela a la cerradura, salta el candado y la puerta revienta); antes el sonido seguía casi 2 s después |
+| 26/12/2026 | | **La carrera contra Marisa** al final de Hakurei II (`PlatformRace`): la puerta se va volando y hay que ganarle, con su música; la muerte por caída suena como las demás; música lista para el incendio de Cataclysm |
+| 26/12/2026 | | Arreglos de los testers: Killbind se da por perdida a la tercera muerte, World of Chaos pide menos de 6 fallos, un hueso de Crossed Out Nightmare más tarde, maldiciones sin repetir, la barra por encima de la letra en siete canciones de vídeo, sin versión en el menú y el contador de FPS apagado |
+| 26/12/2026 | | **Cartas y objetos revisados en las 156 canciones**: valen también donde la vida es del escenario (`shielded`, `noteHeal`, `smoothHealth`, `missSpared`), los anillos de Triple Trouble con la marrón y la cuenta de `card_use.py` corregida |
+| 26/12/2026 | | **Segundo disparo en el danmaku**: agujas de Reimu con *Evil-Sealing Circle* y misiles de Marisa con *Stardust Reverie*, a elegir en Outfit Select; los yin-yang vuelven a girar |
+| 26/12/2026 | | Plataformas: derrape de SMW, arbustos, islas y muros mejor apoyados, cuatro dibujos a los que les faltaba el pie, `check.py --repasar` y los tres sucesos de castillo (`PlatformEvent`) en niveles de prueba |
+| 26/12/2026 | | Star Gamble: antes de empezar aparece Buggy, con un trozo del vídeo del mod y su risa; al repetirla, solo la risa a oscuras |
+| 26/12/2026 | | **Pantalla de carga** nueva (opción C): la luna de Hakurei II, el nombre de la canción y una línea que se llena |
+| 26/12/2026 | | Plataformas: BF derrapa cuando aparece Raymond; el fuego de Cataclysm, un 45 % más rápido y con sonido propio (`fire_chase`) |
+| 26/12/2026 | | Música nueva en cinco niveles de plataformas (W1, W4, W5, W8 y W10) y en el incendio de Cataclysm |
+| 26/12/2026 | | Hakurei II: Marisa derrapa al frenar y Raymond corre hacia el precipicio; viñeta 26 (`good_silent`) en el final bueno con las seis almas |
+| 26/12/2026 | | El icono de BF de Mario's Madness, centrado en la barra de vida; y en trece canciones canta de vez en cuando una frase con sus otras poses (`AltPhrases`) |
+| 26/12/2026 | | Los créditos largos, enteros la primera vez: no se saltan, ni se aceleran, ni se frenan (`creditsSeen`) |
+| 26/12/2026 | | Plataformas: BF siempre en el centro, cámara tan lejos como en SMW y terreno más allá de los bordes; monedas que señalan el camino (también en su editor) y las teclas encima de BF cuando hacen falta |
+| 26/12/2026 | | Cartas: la azul para el agua de Abandoned, la morada deja quietas las flechas de Broken Reality y la naranja vale en Teto the 31st; Bite quita un tercio menos por fallo |
+| 26/12/2026 | | Objetos: Skull duele el doble en Ursed, Somari y Prey; el menú previo avisa de la Wind-up Key donde no hace nada |
+| 26/12/2026 | | Danmaku: solo los dibujos de Touhou; fuera el ajuste «Danmaku Sprites» (los de antes, en `art/danmaku_original/`) |
+| 26/12/2026 | | Raymond contesta si te llamas Infemme, Tetoling o Spongephanes. Una partida nueva olvida también las escenas de castillo y las teclas aprendidas de las plataformas |

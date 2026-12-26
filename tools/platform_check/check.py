@@ -2,9 +2,13 @@
 
     python tools/platform_check/check.py [nivel ...]
     (FNF_CHECK_JOBS=1 si el portatil va justo de memoria)
+    python tools/platform_check/check.py --repasar [nivel ...]     solo jugar las soluciones ya guardadas (unos segundos)
+    python tools/platform_check/check.py --recortar [nivel ...]    solo quitar las esperas a las soluciones ya guardadas
 
 - Cada nivel se puede pasar sin ningun interruptor, con un BF un 6 % peor que el de verdad, y tambien con todos los demas pulsados.
 - Cataclysm solo se puede con el negro: con los otros siete, no.
+- Los niveles con casetes (`tempo`), entrando en cuatro momentos distintos del compas.
+- Desde cada punto de control (`C`), tambien: se juega la solucion hasta tocarlo, se cae, y se busca desde ahi.
 Deja las soluciones en .claude/plataformas/ (para verlas en el juego: -platform <nivel> -platform-demo).
 """
 import json
@@ -20,11 +24,6 @@ LEVELS = os.path.join(ROOT, 'assets', 'shared', 'data', 'platform')
 DEMOS = os.path.join(ROOT, '.claude', 'plataformas')
 COLORS = ['yellow', 'green', 'red', 'blue', 'orange', 'purple', 'brown', 'black']
 LIMIT = 600000  # por tramo
-# la torre va de lado a lado: por donde se sube (columna y altura)
-ROUTES = {'w5': [[26, 8], [19, 11], [12, 13], [6, 16], [11.5, 25], [17, 25], [27, 27], [34, 30], [28, 33], [20, 35], [10.5, 37], [6.5, 40], [12, 43], [25.5, 44], [32, 46], [26.5, 49],
-                 [31.5, 52], [26.5, 55], [20.5, 61], [15, 62], [8, 65], [4.5, 68], [10, 70], [23, 72]]}
-
-
 def build(folder):
     source = os.path.join(folder, 'src', 'backend', 'platform')  # aparte: el import.hx de source/ trae flixel
     os.makedirs(source)
@@ -56,15 +55,17 @@ def peak(up):
 
 # lo que da de si cada cosa desde la que se puede salir: (velocidad hacia arriba, velocidad de lado, pasos de propina, pixeles de propina)
 JUMPS = {'ground': (1434, 576, 8, 0), 'spring': (1860, 576, 8, 0), 'crystal': (1290, 576, 0, 0), 'bubble': (1340, 1120, 0, 72), 'wall': (1180, 760, 0, 0),
-         'zip': (1946, 1120, 8, 0)}
+         'zip': (1946, 1120, 8, 0), 'cloud': (1760, 576, 8, 0)}
 
 
 def impossible(level, solid):
     """Demuestra que no se llega a la meta: hay un sitio del que ningun salto pasa. Desde todo lo que se pisa antes de el se mira, encadenando los cristales, las
-    burbujas y los muelles de pared, si hay alguna forma de pisar algo del otro lado, con el salto mas largo que existe y sin contar paredes ni techos."""
+    burbujas y los muelles de pared, si hay alguna forma de pisar algo del otro lado, con el salto mas largo que existe y sin contar paredes ni techos.
+    El salto en la pared no hace falta contarlo: sube 1180 y de lado va a la carrera (576), menos que un salto desde lo alto de esa misma pared, que es un sitio que ya esta."""
     rows, high = level['rows'], len(level['rows'])
     letters = {'yellow': 'y', 'green': 'g', 'red': 'r', 'blue': 'b', 'orange': 'o', 'purple': 'p', 'brown': 'n', 'black': 'k'}
-    firm = '#=^<>' + ''.join(letters[c] for c in solid)
+    firm = '#=^<>12' + ''.join(letters[c] for c in solid)  # los casetes, como si estuvieran siempre
+    if any(t['kind'] == 'feather' for t in level['things']): return []  # volando no se demuestra nada
     spots = []  # izquierda, derecha, arriba (la altura mas alta y la mas baja, en pixeles desde arriba), con que se sale, se pisa
     for y, row in enumerate(rows):
         for x, char in enumerate(row):
@@ -72,12 +73,15 @@ def impossible(level, solid):
                 spots.append((x * 16, x * 16 + 16, y * 16, y * 16, 'spring' if char == '^' else 'ground', True))
                 if char in '<>': spots.append((x * 16, x * 16 + 16, y * 16, y * 16, 'wall', False))
     for t in level['things']:
+        if t['kind'] in ('creep', 'key', 'touch', 'feather', 'skewer'): continue  # no anaden sitio que pisar
         xs, ys = sorted((t['x'], t['x'] + t.get('dx', 0))), sorted((t['y'], t['y'] + t.get('dy', 0)))
         if t['kind'] in ('crystal', 'bubble'):
             spots.append((t['x'] * 16, t['x'] * 16 + 16, t['y'] * 16, t['y'] * 16, t['kind'], False))
             continue
         low = high * 16 if t['kind'] in ('log', 'fall') else ys[1] * 16
-        spots.append((xs[0] * 16, (xs[1] + t['w']) * 16, ys[0] * 16, low, 'zip' if t['kind'] == 'zip' else 'ground', True))
+        top = ys[0] * 16
+        if t['kind'] == 'mover': top, low = top - 64, low + 64  # arriba y abajo se dirige
+        spots.append((xs[0] * 16, (xs[1] + t['w']) * 16, top, low, 'zip' if t['kind'] == 'zip' else 'cloud' if t['kind'] in ('cloud', 'puff') else 'ground', True))
     wind = level.get('winds', [])
     gust = 1 + max((abs(w['vx']) for w in wind), default=0) / 576
     walls = []
@@ -102,14 +106,53 @@ def impossible(level, solid):
     return walls
 
 
+def replay(names):
+    """Juega las soluciones guardadas, sin buscar nada: tras cambiar la fisica, dice en unos segundos si los niveles siguen igual."""
+    bad = 0
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        script = build(folder)
+        for name in names or sorted(f[:-5] for f in os.listdir(LEVELS) if f.endswith('.json')):
+            for demo, solid in ((name + '.json', ['black'] if name == 'cataclysm' else []), (name + '_todos.json', None), (name + '_carrera.json', [])):
+                path, demo = os.path.join(LEVELS, name + '.json'), os.path.join(DEMOS, demo)
+                if not os.path.isfile(demo): continue
+                with open(path, encoding='utf-8') as file: level = json.load(file)
+                if solid is None: solid = COLORS if name == 'cataclysm' else [c for c in COLORS if c != level.get('color')]
+                options = {'replay': demo, **({'race': 0} if '_carrera' in demo else {})}
+                with open(demo, encoding='utf-8') as file: skill = json.load(file).get('skill', 940)  # los niveles que cambia el autor se miran sin margen
+                result = subprocess.run(['node', script, path, ','.join(solid) or '-', '0', str(skill), '-', '-', json.dumps(options)], capture_output=True, text=True)
+                fine = result.returncode == 0 and json.loads(result.stdout)['ok']
+                bad += not fine
+                print('%-4s %-10s %-24s %s' % ('ok' if fine else 'MAL', name, os.path.basename(demo), result.stdout.strip() or result.stderr[-300:]), flush=True)
+    print('mal:', bad)
+    return bad
+
+
+def trim(names):
+    """Quita las esperas a las soluciones guardadas, sin volver a buscarlas."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        script = build(folder)
+        for name in names or sorted(f[:-5] for f in os.listdir(LEVELS) if f.endswith('.json')):
+            for demo, solid in ((name + '.json', ['black'] if name == 'cataclysm' else []), (name + '_todos.json', None)):
+                path, demo = os.path.join(LEVELS, name + '.json'), os.path.join(DEMOS, demo)
+                if not os.path.isfile(demo): continue
+                with open(path, encoding='utf-8') as file: level = json.load(file)
+                if solid is None: solid = COLORS if name == 'cataclysm' else [c for c in COLORS if c != level.get('color')]
+                args = ['node', script, path, ','.join(solid) or '-', '0', '940', '-', '-', json.dumps({'trim': demo})]
+                result = subprocess.run(args, capture_output=True, text=True)
+                print('%-10s %-22s %s' % (name, os.path.basename(demo), result.stdout.strip() or result.stderr[-300:]), flush=True)
+
+
 def main(names):
     os.makedirs(DEMOS, exist_ok=True)
     names = names or sorted(f[:-5] for f in os.listdir(LEVELS) if f.endswith('.json'))
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         script = build(folder)
-        jobs, bad = [], 0
+        jobs, bad, paths, after, routes, level_tempo = [], 0, {}, [], {}, {}
         for name in names:
-            with open(os.path.join(LEVELS, name + '.json'), encoding='utf-8') as file: level = json.load(file)
+            path = name if name.endswith('.json') else os.path.join(LEVELS, name + '.json')  # con un archivo, uno de pruebas de fuera
+            name = os.path.basename(path)[:-5]
+            with open(path, encoding='utf-8') as file: level = json.load(file)
+            paths[name], level_tempo[name] = os.path.abspath(path), level.get('tempo')
             others = [c for c in COLORS if c != level.get('color')]
             demo = os.path.join(DEMOS, name)
             if name == 'cataclysm':
@@ -120,21 +163,48 @@ def main(names):
                 bad += not walls
             else:
                 jobs += [(name, 'ninguno', [], 940, demo + '.json', True), (name, 'los demas', others, 940, demo + '_todos.json', True)]
+            mine, solved = ['black'] if name == 'cataclysm' else [], demo + '.json'
+            checks = sorted((x, y) for y, row in enumerate(level['rows']) for x, char in enumerate(row) if char == 'C')
+            route = None if level.get('edited') else level.get('route')  # por donde se pasa (tools/build_platform_levels.py); si lo ha cambiado el en su editor, ya no vale
+            if level.get('race'):  # la carrera de Hakurei II, aparte: desde su salida
+                jobs.append((name, 'la carrera', [], 940, demo + '_carrera.json', True, {'race': 0, 'fast': 300}, []))
+            if level.get('event'):  # con lo de Raymond ya hecho: el puente caido, las trampas encendidas o el fuego detras desde el principio
+                jobs.append((name, 'con el evento hecho', mine, 940, '-', True, {'event': 1}, []))
+            if level.get('tempo'):  # las otras tres cuartas partes de dos turnos
+                period = 28800 / level['tempo']
+                jobs += [(name, 'entrando en %d/4' % k, mine, 940, '-', True, {'phase': level.get('beat', 0) + round(k * period / 4)}) for k in (1, 2, 3)]
+            if route: routes[name] = route
+            # desde cada punto, la ruta empieza en el sitio que sigue al mas cercano a el
+            for i, (x, y) in enumerate(checks):
+                rest = None
+                if route:
+                    near = min(range(len(route)), key=lambda k: abs(route[k][0] - x) + abs(route[k][1] - (len(level['rows']) - y - 1)))
+                    rest = route[near + 1:]
+                after.append((name, 'desde el punto %d' % (i + 1), mine, 940, '-', True, {'from': solved, 'check': i}, rest))
 
         def run(job):
-            name, what, solid, skill, demo, wanted = job
-            args = ['node', '--max-old-space-size=1800', script, os.path.join(LEVELS, name + '.json'), ','.join(solid) or '-', str(LIMIT * (12 if name in ROUTES else 1)), str(skill)] + [demo] + ([json.dumps(ROUTES[name])] if name in ROUTES else [])
+            name, what, solid, skill, demo, wanted = job[:6]
+            options = job[6] if len(job) > 6 else {}
+            route = job[7] if len(job) > 7 else routes.get(name)
+            args = ['node', '--max-old-space-size=1800', script, paths[name], ','.join(solid) or '-', str(LIMIT * ((60 if level_tempo.get(name) else 12) if route else 1)), str(skill), demo,
+                    json.dumps(route) if route else '-', json.dumps(options)]
             result = subprocess.run(args, capture_output=True, text=True)
             return job, json.loads(result.stdout) if result.returncode == 0 else {'ok': None, 'error': result.stderr[-300:]}
 
         with ThreadPoolExecutor(int(os.environ.get('FNF_CHECK_JOBS', 3))) as pool:  # con el a la vez, en 1: cada uno se come hasta 1,8 GB
-            for (name, what, _, _, _, wanted), result in pool.map(run, jobs):
-                fine = result['ok'] == wanted and (wanted or result.get('done'))
-                bad += not fine
-                print('%-4s %-10s %-22s %s' % ('ok' if fine else 'MAL', name, what, result))
+            for round_ in (jobs, after):  # los de los puntos de control parten de las soluciones de la primera vuelta
+                for job, result in pool.map(run, round_):
+                    name, what, wanted = job[0], job[1], job[5]
+                    fine = result['ok'] == wanted and (wanted or result.get('done'))
+                    bad += not fine
+                    print('%-4s %-10s %-22s %s' % ('ok' if fine else 'MAL', name, what, result), flush=True)
     print('mal:', bad)
     return bad
 
 
 if __name__ == '__main__':
+    if '--recortar' in sys.argv:  # python check.py --recortar [nivel ...]
+        sys.exit(trim([a for a in sys.argv[1:] if a != '--recortar']))
+    if '--repasar' in sys.argv:  # python check.py --repasar [nivel ...]
+        sys.exit(1 if replay([a for a in sys.argv[1:] if a != '--repasar']) else 0)
     sys.exit(1 if main(sys.argv[1:]) else 0)

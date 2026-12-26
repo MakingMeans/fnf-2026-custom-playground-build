@@ -1373,7 +1373,14 @@ class CrossedOutStage extends BaseStage
 			dad.dance();
 		}
 		pewMode = true;
-		canHeal = false;
+		healing(false);
+	}
+
+	/** Sin curarse mientras Cuphead dispara (canheal): alli actuan la carta naranja, su bloque y la Ice Flower, como donde nunca se cura. */
+	function healing(on:Bool)
+	{
+		canHeal = on;
+		play.healsOff = play.noHealing = !on;
 	}
 
 	function shootOnce()
@@ -1435,7 +1442,7 @@ class CrossedOutStage extends BaseStage
 			if (frame == 12 && !hit)
 			{
 				hit = true;
-				if (play.health / 2 * 100 > minPercent) healthTween(-0.035);
+				if (play.health / 2 * 100 > minPercent) healthTween(play.rosaryStops(play.health, play.health - 0.035) - play.health);
 			}
 		};
 		bullet.animation.finishCallback = function(_) killBullet(bullet);
@@ -1479,7 +1486,7 @@ class CrossedOutStage extends BaseStage
 			else dad.dance();
 			FlxG.sound.play(Paths.sound(SND + 'cup/hurt'), 0.75);
 			pewMode = false;
-			canHeal = true;
+			healing(true);
 			pewHits = 0;
 			pewScale = 1;
 		});
@@ -1495,8 +1502,7 @@ class CrossedOutStage extends BaseStage
 	function healthTween(amount:Float)
 	{
 		if (healthTweenObj != null) healthTweenObj.cancel();
-		var start:Float = play.health;
-		healthTweenObj = FlxTween.num(start, start + amount, 0.1, {ease: FlxEase.cubeInOut}, function(v:Float) play.health = v);
+		healthTweenObj = play.smoothHealth(amount, 0.1, FlxEase.cubeInOut);
 	}
 
 	// ------------------------------------------------------------------ esquivas
@@ -1650,9 +1656,6 @@ class CrossedOutStage extends BaseStage
 	// ------------------------------------------------------------------ notas
 	override function goodNoteHit(note:Note)
 	{
-		// sin curarse mientras Cuphead dispara (canheal)
-		if (!canHeal && !note.hitCausesMiss && !(play.guitarHeroSustains && note.isSustainNote))
-			play.health -= note.hitHealth * play.healthGain;
 		switch (note.noteType)
 		{
 			case 'Parry':

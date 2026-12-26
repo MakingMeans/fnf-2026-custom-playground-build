@@ -185,6 +185,7 @@ class ChocolateMilkStage extends SunkyStage
 	/** Un render al azar (sin repetir hasta agotarlos) que cruza la pantalla. */
 	function sendRender()
 	{
+		if (play.distractionsHidden()) return; // carta verde: pasan por delante de las notas
 		if (availableRenders.length == 0) availableRenders = [for (i in 1...RENDERS.length + 1) i];
 		var render:Int = availableRenders.splice(FlxG.random.int(0, availableRenders.length - 1), 1)[0]; // 1-based, como en el mod
 		var spr:FlxSprite = renders[render - 1];

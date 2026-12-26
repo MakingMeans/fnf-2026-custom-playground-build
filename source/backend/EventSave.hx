@@ -211,6 +211,7 @@ class EventSave
 		if (spec.duel == 'tetoling') singVocaloid();
 		data.soulsHeard = spec.heard;
 		for (ending in (spec.bad ?? '').split('')) Reflect.setField(data, 'raymondBad$ending', 1);
+		data.creditsSeen = (spec.bad ?? '') != '' ? true : null; // salieron con ese final: ya se pueden saltar
 
 		if (spec.at != null) data.overworldPosition = {world: spec.at.split('::')[0], node: spec.at.split('::')[1], stack: []};
 		for (field in Reflect.fields(spec.set ?? {})) Reflect.setField(data, field, Reflect.field(spec.set, field));

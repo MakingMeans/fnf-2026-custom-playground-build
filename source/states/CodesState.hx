@@ -53,8 +53,10 @@ typedef CodeEntry =
  * Anadido aqui: ENTER del teclado tambien comprueba el codigo, ENTER/ESPACIO sin estar escribiendo empieza a escribir
  * (y escribir cualquier letra tambien), ESC deja de escribir, SUPR borra hacia delante, el texto largo se desplaza
  * dentro del cuadro (en el mod saltaba de linea) y los avisos salen en el cuadro TEXT_BOX del mod (el de su
- * "Post Game unlocked"). BACK (sin estar escribiendo) vuelve al menu principal. Sin la tele del mod (sus videos son
- * memes de youtubers): se queda de decorado, apagada.
+ * "Post Game unlocked"). BACK (sin estar escribiendo) vuelve al menu principal. Los videos de la tele del mod son memes
+ * de youtubers y no estan: la tele es de decorado y solo se enciende con los codigos de accion "tv" (26/12/2026, los
+ * suyos), que la agrandan en el centro con su video o sus imagenes dentro (ENTER, clic o ESC la apagan; con varias
+ * imagenes, ENTER y las flechas las pasan). Esos codigos no salen en la hoja: el decidira como se descubren.
  *
  * Lo que hace cada codigo es nuestro y lo dice data/codes.json (assets/base_game/shared/data/codes.json):
  *
@@ -75,8 +77,11 @@ typedef CodeEntry =
  *                       cada 0,7 s (el PENKARU del mod).
  *            "video"    el video `value` (ruta dentro de videos/, sin .mp4) a pantalla completa, con la musica callada
  *                       (CodesFunctions.meme del mod). ENTER o ESC lo cortan.
+ *            "tv"       `value` en la tele: un archivo o una lista, con extension: ".mp4" dentro de videos/, o una imagen
+ *                       (".png") dentro de images/. Vale siempre, se repite y no se apunta en la hoja.
  *            "message"  solo ensena `message`.
- *   value    numero (exp), id de llave (key), nombre de cancion (song), imagen o lista de imagenes (image) o video.
+ *   value    numero (exp), id de llave (key), nombre de cancion (song), imagen o lista de imagenes (image), video (video)
+ *            o los archivos de la tele (tv).
  *   message  opcional: texto del aviso (ingles: lo ve el jugador; \n = salto de linea). Sin el, uno por defecto.
  *   play     solo "song": false = solo desbloquearla (y ensenar el aviso).
  *   repeat   solo "exp" y "key": true = se puede volver a cobrar. Por defecto una vez por partida.
@@ -107,6 +112,12 @@ class CodesState extends MusicBeatState
 	/** Escala del panel (el mod lo deja a 551 px de alto) y su x cerrado / abierto. */
 	static inline final PANEL_HEIGHT:Float = 551;
 	static inline final PANEL_CLOSED_X:Float = -415;
+	/** El hueco de la pantalla dentro del fotograma de la tele (tv.png), y cuanto crece la tele al encenderse. */
+	static inline final SCREEN_X:Float = 42;
+	static inline final SCREEN_Y:Float = 83;
+	static inline final SCREEN_W:Float = 373;
+	static inline final SCREEN_H:Float = 287;
+	static inline final TV_BIG:Float = 1.7;
 	/** El cuadro de texto dentro del panel: hitbox de 295x45 en (24, 258); el texto empieza 12 px mas adentro. */
 	static inline final BOX_X:Float = 24;
 	static inline final BOX_Y:Float = 258;
@@ -479,6 +490,14 @@ class CodesState extends MusicBeatState
 	// ------------------------------------------------------------------ bucle
 	override function update(elapsed:Float)
 	{
+		#if debug
+		if (autoCode == '*')
+		{
+			autoAll = [for (entry in loadCodes()) if (entry.action == 'tv') entry.code];
+			autoCode = null;
+		}
+		if (autoAll != null) autoNext();
+		#end
 		if (autoCode != null)
 		{
 			autoTimer += elapsed;
@@ -512,6 +531,13 @@ class CodesState extends MusicBeatState
 		var cursor:MouseCursor = MouseCursor.ARROW;
 		if (leaving)
 		{
+			Mouse.cursor = cursor;
+			return;
+		}
+
+		if (tvFiles != null)
+		{
+			updateTv(elapsed);
 			Mouse.cursor = cursor;
 			return;
 		}
@@ -819,7 +845,8 @@ class CodesState extends MusicBeatState
 
 		var gotten:Array<String> = gottenCodes();
 		var list:Array<String> = notes().filter(code -> codes.exists(code));
-		for (code in gotten) if (codes.exists(code) && !codes.get(code).note) list.push(code); // los que ya no existen, fuera
+		// los que ya no existen, fuera; los de la tele tambien: no se ensenan en el juego
+		for (code in gotten) if (codes.exists(code) && !codes.get(code).note && codes.get(code).action != 'tv') list.push(code);
 		for (i in 0...list.length)
 		{
 			var color:FlxColor = (i % 3 == 0) ? 0xFF2B5325 : ((i % 3 == 2) ? 0xFF172556 : 0xFF3D2F23);
@@ -847,6 +874,29 @@ class CodesState extends MusicBeatState
 	public static var dryRun:Bool = false;
 	public static var autoCode:String = null;
 	var autoTimer:Float = 0;
+
+	#if debug
+	/** `-codes-try *`: todos los de la tele, escritos en el cuadro uno tras otro, desde el segundo AUTO_FIRST del juego y
+	 * cada AUTO_STEP (para saber en que segundo pedir cada captura a -selfshots). */
+	static inline final AUTO_FIRST:Int = 6;
+	static inline final AUTO_STEP:Int = 3;
+	var autoAll:Array<String>;
+	var autoIndex:Int = 0;
+
+	function autoNext()
+	{
+		if (autoIndex >= autoAll.length || openfl.Lib.getTimer() < (AUTO_FIRST + autoIndex * AUTO_STEP) * 1000) return;
+		if (tvFiles != null) dropTv();
+		codesText.text = '';
+		codesText.alpha = 1;
+		caretPos = 0;
+		focused = false;
+		canMove = true;
+		startTyping();
+		typeText(autoAll[autoIndex++]);
+		submit();
+	}
+	#end
 
 	/** El boton ENTER: anima y comprueba lo escrito. */
 	function submit()
@@ -986,6 +1036,13 @@ class CodesState extends MusicBeatState
 				var path:String = entry.value != null ? Std.string(entry.value) : '';
 				playVideo(path, entry.message);
 
+			case 'tv':
+				var files:Array<String> = [];
+				if (Std.isOfType(entry.value, Array)) files = [for (file in (entry.value : Array<Dynamic>)) Std.string(file)];
+				else if (entry.value != null) files = [Std.string(entry.value)];
+				if (files.length > 0) openTv(files);
+				else canMove = true;
+
 			default:
 				showMessage(entry.message != null ? entry.message : '...');
 		}
@@ -1088,6 +1145,228 @@ class CodesState extends MusicBeatState
 		#else
 		showMessage(message != null ? message : 'Videos are not supported here!');
 		#end
+	}
+
+	// ------------------------------------------------------------------ la tele (accion "tv")
+	/** Los archivos que ensena la tele; null = apagada, de decorado. */
+	var tvFiles:Array<String>;
+	var tvPage:Int = 0;
+	var tvTime:Float = 0;
+	/** 0 = donde esta el decorado, 1 = grande en el centro. */
+	var tvGrow:Float = 0;
+	var tvClosing:Bool = false;
+	var tvGrowTween:flixel.tweens.FlxTween;
+	var tvDim:FlxSprite;
+	var tvScreen:FlxSprite;
+	var tvMedia:FlxSprite;
+	var tvFront:FlxSprite;
+	var tvCount:FlxText;
+	#if VIDEOS_ALLOWED
+	var tvVideo:VideoSprite;
+	#end
+
+	/** La tele del decorado se hace grande en el centro, encima de todo, con los archivos dentro. */
+	function openTv(files:Array<String>)
+	{
+		canMove = false;
+		tvFiles = files;
+		tvPage = 0;
+		tvTime = 0;
+		tvClosing = false;
+		tvGrow = 0;
+
+		tvDim = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
+		tvDim.scale.set(FlxG.width, FlxG.height);
+		tvDim.updateHitbox();
+		tvScreen = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
+		// el segundo fotograma tiene la pantalla transparente: lo que va detras queda recortado por el marco
+		tvFront = new FlxSprite().loadGraphic(Paths.image('gorefield_codes/tv'), true, 450, 465);
+		tvFront.animation.add('on', [1], 0, false);
+		tvFront.animation.play('on');
+		tvFront.antialiasing = ClientPrefs.data.antialiasing;
+		tvCount = new FlxText(1025, 342, 240, '', 32);
+		tvCount.setFormat(Paths.font('gorefield-pixelart.ttf'), 32, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		tvCount.borderSize = 3;
+		for (spr in [tvDim, tvScreen, tvFront, (tvCount : FlxSprite)])
+		{
+			spr.cameras = [camText];
+			insert(members.indexOf(box), spr);
+		}
+
+		#if debug
+		for (file in files)
+		{
+			var found:Bool = #if VIDEOS_ALLOWED file.endsWith('.mp4') ? FileSystem.exists(Paths.video(file.substr(0, file.length - 4))) : #end
+				FileSystem.exists(Paths.getPath('images/$file', IMAGE)); // en el disco, como lo carga Paths.image
+			backend.SelfShots.note('tv ${codesText.text} $file ${found ? 'ok' : 'NO ESTA'}');
+		}
+		#end
+
+		tv.visible = false;
+		tvWord.visible = false;
+		tvGrowTween = FlxTween.num(0, 1, 0.35, {ease: FlxEase.cubeOut}, function(value:Float) tvGrow = value);
+		showTvPage();
+	}
+
+	/** El archivo de la pagina actual, detras del marco. */
+	function showTvPage()
+	{
+		dropTvMedia();
+		tvCount.text = tvFiles.length > 1 ? '${tvPage + 1} OF ${tvFiles.length}' : ''; // su letra no tiene <, > ni /
+
+		var file:String = tvFiles[tvPage];
+		var key:String = file.substr(0, file.lastIndexOf('.'));
+		if (file.endsWith('.mp4'))
+		{
+			#if VIDEOS_ALLOWED
+			var path:String = Paths.video(key);
+			if (!FileSystem.exists(path)) return;
+			if (FlxG.sound.music != null)
+			{
+				memeVolume = FlxG.sound.music.volume;
+				FlxG.sound.music.volume = 0;
+			}
+			var video:VideoSprite = new VideoSprite(path, true, false, false); // true: sin el fondo negro a pantalla completa
+			video.cameras = [camText];
+			video.videoSprite.visible = false;
+			video.videoSprite.bitmap.onFormatSetup.add(function()
+			{
+				if (tvVideo != video) return;
+				video.videoSprite.visible = true;
+				layoutTv();
+			});
+			video.finishCallback = function()
+			{
+				if (tvVideo != video) return;
+				tvVideo = null;
+				tvMedia = null;
+				if (FlxG.sound.music != null) FlxG.sound.music.volume = memeVolume; // dropTvMedia ya no ve el video
+				closeTv(false);
+			};
+			tvVideo = video;
+			tvMedia = video.videoSprite;
+			insert(members.indexOf(tvFront), video);
+			video.play();
+			#end
+		}
+		else
+		{
+			var graphic = Paths.image(key);
+			if (graphic == null) return;
+			tvMedia = new FlxSprite().loadGraphic(graphic);
+			tvMedia.antialiasing = ClientPrefs.data.antialiasing;
+			tvMedia.cameras = [camText];
+			insert(members.indexOf(tvFront), tvMedia);
+		}
+		layoutTv();
+	}
+
+	/** Marco, fondo negro y archivo, segun lo crecida que este la tele. El archivo, encajado sin deformar. */
+	function layoutTv()
+	{
+		if (tvFront == null) return;
+		var size:Float = 1 + (TV_BIG - 1) * tvGrow;
+		var bigX:Float = FlxG.width / 2 - (SCREEN_X + SCREEN_W / 2) * TV_BIG;
+		var bigY:Float = FlxG.height / 2 - (SCREEN_Y + SCREEN_H / 2) * TV_BIG;
+		tvFront.scale.set(size, size);
+		tvFront.updateHitbox();
+		tvFront.setPosition(tv.x + (bigX - tv.x) * tvGrow, tv.y + (bigY - tv.y) * tvGrow);
+
+		var x:Float = tvFront.x + SCREEN_X * size;
+		var y:Float = tvFront.y + SCREEN_Y * size;
+		var w:Float = SCREEN_W * size;
+		var h:Float = SCREEN_H * size;
+		tvScreen.scale.set(w + 6, h + 6);
+		tvScreen.updateHitbox();
+		tvScreen.setPosition(x - 3, y - 3);
+		if (tvMedia != null && tvMedia.frameWidth > 0 && tvMedia.frameHeight > 0)
+		{
+			var fit:Float = Math.min(w / tvMedia.frameWidth, h / tvMedia.frameHeight);
+			tvMedia.scale.set(fit, fit);
+			tvMedia.updateHitbox();
+			tvMedia.setPosition(x + (w - tvMedia.width) / 2, y + (h - tvMedia.height) / 2);
+		}
+		tvDim.alpha = 0.7 * tvGrow;
+		tvCount.alpha = tvGrow;
+	}
+
+	function updateTv(elapsed:Float)
+	{
+		tvTime += elapsed;
+		layoutTv();
+		if (tvClosing || tvTime < 0.3) return; // el ENTER que envio el codigo no cuenta
+
+		if (tvFiles.length > 1 && controls.UI_LEFT_P) turnTvPage(-1);
+		else if (tvFiles.length > 1 && controls.UI_RIGHT_P) turnTvPage(1);
+		else if (controls.BACK) closeTv(true);
+		else if (controls.ACCEPT || FlxG.mouse.justReleased)
+		{
+			if (tvPage < tvFiles.length - 1) turnTvPage(1);
+			else closeTv(true);
+		}
+	}
+
+	function turnTvPage(by:Int)
+	{
+		var page:Int = Std.int(FlxMath.bound(tvPage + by, 0, tvFiles.length - 1));
+		if (page == tvPage) return;
+		tvPage = page;
+		FlxG.sound.play(Paths.sound('gorefield_codes/show_paper'));
+		showTvPage();
+	}
+
+	/** Se apaga: la tele vuelve a su sitio. */
+	function closeTv(sound:Bool)
+	{
+		if (tvFiles == null || tvClosing) return;
+		tvClosing = true;
+		if (sound) FlxG.sound.play(Paths.sound('gorefield_codes/cancel'));
+		dropTvMedia();
+		if (tvGrowTween != null) tvGrowTween.cancel();
+		tvGrowTween = FlxTween.num(tvGrow, 0, 0.25, {ease: FlxEase.cubeIn, onComplete: function(_) dropTv()}, function(value:Float) tvGrow = value);
+	}
+
+	/** Quita el archivo que haya (el video, parado) y devuelve la musica. */
+	function dropTvMedia()
+	{
+		#if VIDEOS_ALLOWED
+		if (tvVideo != null)
+		{
+			var video:VideoSprite = tvVideo;
+			tvVideo = null; // su finishCallback ya no hace nada
+			tvMedia = null;
+			remove(video, true);
+			video.destroy();
+			if (FlxG.sound.music != null) FlxG.sound.music.volume = memeVolume;
+			return;
+		}
+		#end
+		if (tvMedia == null) return;
+		remove(tvMedia, true);
+		tvMedia.destroy();
+		tvMedia = null;
+	}
+
+	/** Fuera todo lo de la tele encendida, sin animacion. */
+	function dropTv()
+	{
+		if (tvFiles == null) return;
+		if (tvGrowTween != null) tvGrowTween.cancel();
+		tvGrowTween = null;
+		dropTvMedia();
+		for (spr in [tvDim, tvScreen, tvFront, (tvCount : FlxSprite)])
+		{
+			remove(spr, true);
+			spr.destroy();
+		}
+		tvDim = tvScreen = tvFront = null;
+		tvCount = null;
+		tvFiles = null;
+		tvClosing = false;
+		tv.visible = true;
+		tvWord.visible = true;
+		canMove = true;
+		#if debug backend.SelfShots.note('tv apagada, musica a ${FlxG.sound.music != null ? FlxG.sound.music.volume : -1}'); #end
 	}
 
 	/** CodesFunctions.selectSong del mod: la entrada de las canciones secretas (vineta, zoom y fundido) y a jugar. */

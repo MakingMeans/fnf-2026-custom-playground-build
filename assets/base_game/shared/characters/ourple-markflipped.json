@@ -175,9 +175,9 @@
 	"healthicon": "face",
 	"flip_x": false,
 	"healthbar_colors": [
-		255,
-		0,
-		0
+		214,
+		112,
+		78
 	],
 	"camera_position": [
 		0,

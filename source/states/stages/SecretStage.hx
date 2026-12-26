@@ -182,7 +182,7 @@ class SecretStage extends MarioStage
 	{
 		if (!isBullet(note) || note.strumTime == lastBulletMiss) return;
 		lastBulletMiss = note.strumTime;
-		bulletHit();
+		if (!play.missSpared) bulletHit(); // Eraser: la bala no hace nada
 	}
 
 	/**

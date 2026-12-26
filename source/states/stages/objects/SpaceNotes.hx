@@ -129,11 +129,12 @@ class SpaceNotes
 			note.visible = note.y < FlxG.height + 50 && note.y > -note.height - 50;
 			if (!note.visible && time > pos) break; // las siguientes, aun mas lejos
 			if (bot && pos >= time) hit = i;
-			else if (!bot && pos >= time && play.autoDodge())
+			else if (!bot && pos >= time && backend.Cards.on('brown') && play.autoDodge())
 			{
 				hit = i;
 				if (play.cardDodgedLast) play.spaceMisses++;
 			}
+			else if (!bot && pos - time > HIT_WINDOW && pos - time < HIT_WINDOW + 1000 && play.autoDodge()) hit = i; // el bloque y el Task Manager, solo si ya se iba a fallar
 			else if (pos - time > HIT_WINDOW)
 			{
 				done[i] = true;
@@ -187,12 +188,13 @@ class SpaceNotes
 		FlxG.sound.play(Paths.sound(hitSound), hitSound == RING ? 1 : 0.7);
 		play.combo++;
 		if (play.combo > play.bestCombo) play.bestCombo = play.combo;
-		scoreNote.strumTime = times[i];
+		scoreNote.strumTime = Conductor.songPosition - times[i] > HIT_WINDOW ? Conductor.songPosition : times[i];
 		play.popUpScore(scoreNote);
+		play.stageNoteHit(scoreNote);
 		switch (scoreNote.rating)
 		{
-			case 'sick': play.health += 0.03 * play.healthGain;
-			case 'good': play.health += 0.015 * play.healthGain;
+			case 'sick': play.health += 0.03 * play.healthGain * play.noteHeal(scoreNote);
+			case 'good': play.health += 0.015 * play.healthGain * play.noteHeal(scoreNote);
 			default:
 		}
 		if (onHit != null) onHit();
@@ -203,7 +205,7 @@ class SpaceNotes
 		play.stageMiss(MISS * play.healthLoss, 20);
 		play.spaceMisses++;
 		FlxG.sound.play(Paths.soundRandom('missnote', 1, 3), 0.4);
-		if (onMiss != null) onMiss();
+		if (onMiss != null && !play.missSpared) onMiss();
 	}
 
 	public function destroy()

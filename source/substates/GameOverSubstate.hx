@@ -245,11 +245,13 @@ class GameOverSubstate extends MusicBeatSubstate
 	}
 
 	/** Raymond se burla debajo, sin su dibujo; de vez en cuando se le oye la risa. No hay «volver»: solo reintentar. */
+	var taunts:objects.RaymondDialogue;
 	function raymondTaunts()
 	{
 		var finale:Bool = backend.RaymondFinale.playing != null; // You Are, en su final: otras frases y otra cuenta
 		var tries:Int = finale ? PlayState.deathCounter : backend.Raymond.count('raymondTries');
 		var dialogue:objects.RaymondDialogue = new objects.RaymondDialogue(90, 500, 1100, 196);
+		taunts = dialogue;
 		dialogue.visible = false;
 		dialogue.cameras = [PlayState.instance.camOther];
 		add(dialogue);
@@ -313,6 +315,19 @@ class GameOverSubstate extends MusicBeatSubstate
 		if (!isEnding)
 		{
 			isEnding = true;
+			if (backend.Raymond.lostForGood()) // la tercera muerte en Killbind: no se repite, y ella se rie
+			{
+				FlxG.sound.music.stop();
+				if (taunts != null) taunts.visible = false;
+				PlayState.deathCounter = 0;
+				PlayState.seenCutscene = false;
+				FlxG.camera.fade(FlxColor.BLACK, 0.6, false, function()
+				{
+					Mods.loadTopMod();
+					backend.Raymond.songOver(false);
+				});
+				return;
+			}
 			if(custom != null) custom.confirm();
 			if(boyfriend.hasAnimation('deathConfirm'))
 				boyfriend.playAnim('deathConfirm', true);

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="coin.png">
+	<SubTexture name="coin0000" x="0" y="0" width="16" height="16"/>
+	<SubTexture name="coin0001" x="16" y="0" width="16" height="16"/>
+	<SubTexture name="coin0002" x="32" y="0" width="16" height="16"/>
+	<SubTexture name="glint0000" x="48" y="0" width="8" height="8"/>
+	<SubTexture name="glint0001" x="56" y="0" width="8" height="8"/>
+	<SubTexture name="glint0002" x="64" y="0" width="8" height="8"/>
+	<SubTexture name="glint0003" x="72" y="0" width="8" height="8"/>
+	<SubTexture name="glint0004" x="80" y="0" width="8" height="8"/>
+</TextureAtlas>

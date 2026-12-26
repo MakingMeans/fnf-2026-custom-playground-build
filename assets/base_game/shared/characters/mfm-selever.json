@@ -82,9 +82,9 @@
 	"flip_x": false,
 	"no_antialiasing": false,
 	"healthbar_colors": [
-		255,
-		0,
-		0
+		148,
+		35,
+		79
 	],
 	"vocals_file": "",
 	"_editor_isPlayer": false

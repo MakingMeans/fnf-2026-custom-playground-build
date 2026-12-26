@@ -187,6 +187,7 @@ class PibbyStage extends BaseStage
 
 	override function createPost()
 	{
+		keepSwords();
 		preloadIntro();
 		addLabFront();
 		makeJake('pibby-jake', dad.x + 180, dad.y + 30);
@@ -624,9 +625,9 @@ class PibbyStage extends BaseStage
 	override function noteMiss(note:Note)
 	{
 		if (note.noteType == 'Duet') duet(note.noteData, true);
-		if (note.noteType == 'Dodge Note')
+		if (note.noteType == 'Dodge Note' && !play.missSpared)
 		{
-			missSword++;
+			missSword += backend.CardLife.roll(); // carta amarilla: es un contador en pantalla
 			onMissSword();
 		}
 	}
@@ -647,10 +648,21 @@ class PibbyStage extends BaseStage
 		gf.holdTimer = 0;
 	}
 
+	/** Return by Death Syringe: vuelve con las espadas que llevaba. */
+	function keepSwords()
+	{
+		play.saveCounter = function():Dynamic return missSword;
+		play.loadCounter = function(v:Dynamic)
+		{
+			missSword = v;
+			onMissSword();
+		};
+	}
+
 	/** mechanicFinnHard.lua: la barra de iconos dice cuantas espadas llevas; a la tercera, muerte. */
 	function onMissSword()
 	{
-		switch (missSword)
+		switch (Std.int(Math.min(missSword, 2)))
 		{
 			case 0: iconBar.animation.play('win', true);
 			case 1: iconBar.animation.play('normal', true);

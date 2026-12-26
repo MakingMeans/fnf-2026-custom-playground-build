@@ -161,6 +161,12 @@ class FightOrFlightStage extends SonicStage
 		}
 
 		starvedHUD = new FightOrFlightHUD(play);
+		play.saveCounter = function():Dynamic return {fear: fear, reserve: windReserve};
+		play.loadCounter = function(v:Dynamic)
+		{
+			fear = v.fear;
+			windReserve = v.reserve;
+		};
 		play.blockCounter = function(n:Int) fear = Math.max(0, fear - 15 * n);
 		// mech.lua: la barra del miedo
 		fearBG = fearPart(new FlxSprite(1194, 213.5).loadGraphic(Paths.image('fight-or-flight/fearbarBG')));
@@ -309,12 +315,12 @@ class FightOrFlightStage extends SonicStage
 	override function noteMiss(note:Note)
 	{
 		super.noteMiss(note);
-		if (!note.isSustainNote) scare(5 * CardLife.roll());
+		if (!note.isSustainNote && !play.missSpared) scare(5 * CardLife.roll());
 	}
 
 	override function noteMissPress(direction:Int)
 	{
-		scare(5 * CardLife.roll());
+		if (!play.missSpared) scare(5 * CardLife.roll());
 	}
 
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)

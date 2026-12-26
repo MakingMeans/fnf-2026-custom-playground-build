@@ -445,6 +445,8 @@ class PreyStage extends BaseStage
 		camHUD.pixelPerfectRender = true;
 		play.isCameraOnForcedPos = true;
 		play.ownScore = rings;
+		play.saveCounter = function():Dynamic return rings;
+		play.loadCounter = function(v:Dynamic) setRings(v);
 		play.blockCounter = function(n:Int) setRings(Std.int(Math.min(rings + n, MAX_RINGS))); // bloque amarillo: un anillo
 		play.pauseMenuFactory = function() return new substates.SonicPauseSubState(null);
 		if (play.cardHud != null && !ClientPrefs.data.downScroll) play.cardHud.lift = 140; // encima de SCORE, TIME y RINGS
@@ -711,7 +713,7 @@ class PreyStage extends BaseStage
 		invulnerable = true;
 		invulnTimer = INVULN_TIME;
 		var half:Bool = backend.Cards.on('blue') || play.blockOn('blue');
-		var lost:Int = Std.int(Math.min(rings, cardLife.lose(half ? Math.ceil(rings / 2) : rings)));
+		var lost:Int = Std.int(Math.min(rings, cardLife.lose(backend.Items.skullHits(half ? Math.ceil(rings / 2) : rings))));
 		if (half && play.cardHud != null) play.cardHud.use('blue');
 		#if debug
 		trace('PREY: golpe a ${Math.round(Conductor.songPosition) / 1000}s, anillos $rings -> ${rings - lost}');
@@ -731,13 +733,13 @@ class PreyStage extends BaseStage
 	/** Fallo de nota (o pulsacion sin nota sin ghost tapping): un anillo menos, o muerte sin anillos. */
 	function ringMiss()
 	{
-		if (invulnerable) return;
+		if (invulnerable || play.missSpared) return;
 		if (rings <= 0)
 		{
 			if (!cardSaves()) killSonic();
 			return;
 		}
-		var lost:Int = Std.int(Math.min(rings, cardLife.lose(1))); // carta amarilla: nada, uno o dos
+		var lost:Int = Std.int(Math.min(rings, cardLife.lose(backend.Items.skullHits(1)))); // carta amarilla: nada, uno o dos; Skull, el doble
 		if (lost < 1) return;
 		hazards.scatterRings(lost);
 		FlxG.sound.play(Paths.sound('prey/loseRings'), 0.15);

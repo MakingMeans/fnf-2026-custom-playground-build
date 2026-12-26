@@ -2,7 +2,7 @@
 
 - BF `MM_Boyfriend_Assets_CAUSAPE` (en el mod, `bfnew`) con su game over `BF_Gameover_Mario_Assets` (`bfexenewdeath`): en las canciones que llevan el
   BF de siempre (bf, vs-bf, vs-bf-vamp, vs-bf-whitty y entity-bf) y en los tutoriales. No tiene «Hey!»: es su otro «arriba» (COOLUP). Las poses
-  COOL son las «-alt» de Overhead Erect. Ni «attack» ni «pre-attack»: ninguna de esas canciones los usa.
+  COOL son las «-alt»: en Overhead Erect, las de su chart; en las demás, una frase de vez en cuando (backend/AltPhrases). Ni «attack» ni «pre-attack»: ninguna de esas canciones los usa.
 - GF `Promotion_GF_Assets` (`gf-promo`): en las canciones donde se ve la de siempre de fondo (Casanova, Vamp, Violent y las cuatro de Touhou). No canta,
   así que en los tutoriales sigue GF_assets. «cheer» es una vuelta entera de su baile.
 
@@ -101,10 +101,10 @@ def main():
             png = without_marks(png, os.path.join(MOD, src + '.xml'), temp.name)
         info = at.repack_sparrow(png, os.path.join(MOD, src + '.xml'), os.path.join(IMG, dst + '.png'), os.path.join(IMG, dst + '.xml'), keep=keep, compress_level=9)
         print(at.describe(dst, info))
-    change(os.path.join(SHARED, 'bf.json'), 'bf-mm', BF)
+    change(os.path.join(SHARED, 'bf.json'), 'bf-mm', BF + BF_ALT)
     for name in ('vs-bf', 'entity-bf'):
-        change(os.path.join(BASE, name + '.json'), 'bf-mm', BF)
-    change(os.path.join(BASE, 'vs-bf-vamp.json'), 'bf-mm', BF + [('fuckyouu', 'COOLUP', (-29, 150))])  # el gesto de Violent (0:45), que en la hoja de antes no estaba
+        change(os.path.join(BASE, name + '.json'), 'bf-mm', BF + BF_ALT)
+    change(os.path.join(BASE, 'vs-bf-vamp.json'), 'bf-mm', BF + BF_ALT + [('fuckyouu', 'COOLUP', (-29, 150))])  # el gesto de Violent (0:45), que en la hoja de antes no estaba
     change(os.path.join(BASE, 'vs-bf-whitty.json'), 'bf-mm', BF + BF_ALT)
     dead = {'no_antialiasing': False, 'image': 'characters/bf-mm-dead', 'position': [-170, 70], 'healthicon': 'bf', 'flip_x': True, 'healthbar_colors': [49, 176, 209], 'camera_position': [0, 0],
             'sing_duration': 4, 'scale': 1, 'animations': anims(DEAD, ('deathLoop',))}

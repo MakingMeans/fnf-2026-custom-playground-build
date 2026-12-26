@@ -72,8 +72,8 @@
 	"no_antialiasing": false,
 	"healthbar_colors": [
 		255,
-		0,
-		0
+		42,
+		109
 	],
 	"vocals_file": "",
 	"_editor_isPlayer": false

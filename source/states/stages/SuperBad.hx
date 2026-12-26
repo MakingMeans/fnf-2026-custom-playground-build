@@ -46,6 +46,7 @@ class SuperBad extends MarioStage
 	/** La llave mide 16 px: asi queda del tamano de la de antes (unos 55 px). */
 	static inline final KEY_SCALE:Float = 3.5;
 	var keyReady:Bool;
+	var cursor:states.stages.objects.PadCursor; // el raton o, con mando, el stick (26/12/2026)
 	var keyCollected:Bool;
 
 	override function create()
@@ -158,7 +159,7 @@ class SuperBad extends MarioStage
 	{
 		super.update(elapsed);
 		updateStomps();
-		updateKey();
+		updateKey(elapsed);
 
 		// el mod restaba por fotograma, a 60 FPS
 		var frames:Float = elapsed * 60;
@@ -253,7 +254,7 @@ class SuperBad extends MarioStage
 		while (stompsDone < 4 && play.curDecStep >= (downScroll ? 562 : 560) + 4 * stompsDone)
 		{
 			var strum = play.playerStrums.members[3 - stompsDone];
-			if (strum != null)
+			if (strum != null && !backend.Cards.on('purple')) // carta morada: las flechas, quietas
 				FlxTween.tween(strum, {y: strum.y + (downScroll ? -70 : 70)}, 2 * Conductor.stepCrochet / 1000, {ease: FlxEase.cubeOut});
 			stompsDone++;
 		}
@@ -530,20 +531,28 @@ class SuperBad extends MarioStage
 			FlxTween.tween(key, {y: endY}, 1.2 * beat, {ease: FlxEase.quadIn, onComplete: function(_)
 			{
 				keyReady = true;
-				FlxG.mouse.visible = true; // hay que hacerle clic
+				cursor = new states.stages.objects.PadCursor(PlayState.instance, camOther, 2);
+				cursor.enabled = true; // hay que hacerle clic
 			}});
 		}});
 	}
 
-	/** Clic encima de la llave: se recoge (un susurro de Gaster) y cuenta si se acaba la cancion. */
-	function updateKey()
+	/** Clic encima de la llave (o, con mando, el stick y el boton de esquivar): se recoge (un susurro de Gaster) y cuenta si se acaba la cancion. */
+	function updateKey(elapsed:Float)
 	{
 		if (!keyReady || keyCollected || key == null) return;
-		if (!FlxG.mouse.justPressed || !FlxG.mouse.overlaps(key, camGame)) return;
+		cursor.update(elapsed);
+		var taken:Bool = cursor.justPressed && cursor.overlaps(key, camGame);
+		#if debug
+		cursor.testTarget = key;
+		cursor.testCamera = camGame;
+		if (Sys.args().contains('-takekey')) taken = true; // pruebas: se coge sola
+		#end
+		if (!taken) return;
 
 		keyCollected = true;
 		keyReady = false;
-		FlxG.mouse.visible = false;
+		cursor.enabled = false;
 		if (!states.OverworldState.songKeys.contains(KEY_ID)) states.OverworldState.songKeys.push(KEY_ID);
 		// rafaga de susurros de Gaster sobre la cola de su desvanecerse (la monta tools/ports/gaster_shop.py)
 		FlxG.sound.play(Paths.sound('gaster_shop/key_get'), 1);
@@ -556,6 +565,7 @@ class SuperBad extends MarioStage
 
 	override function destroy()
 	{
+		if (cursor != null) cursor.destroy();
 		FlxG.mouse.visible = false;
 		super.destroy();
 	}
@@ -584,7 +594,8 @@ class SuperBad extends MarioStage
 			eventTweens.push(FlxTween.tween(shell, {x: shell.x + 360}, 0.5 * beat, {onComplete: function(_)
 			{
 				playAnimOn(boyfriend, 'hit');
-				eventTweens.push(FlxTween.tween(play, {health: play.health - (!play.cpuControlled ? 0.25 : 0.1)}, 0.2, {ease: FlxEase.quadOut}));
+				var hit:FlxTween = play.smoothHealth(!play.cpuControlled ? -0.25 : -0.1, 0.2, FlxEase.quadOut);
+				if (hit != null) eventTweens.push(hit);
 				FlxG.sound.play(Paths.sound('bad-day/smw_stomp'), 0.5);
 				eventTweens.push(FlxTween.tween(shell, {angle: 360}, 0.2, {type: LOOPING}));
 				eventTweens.push(FlxTween.tween(shell, {x: shell.x - 90}, 0.8));

@@ -6,13 +6,9 @@ borrando. **Si se cambia el suelo de W13 en el editor, hay que volver a pasar es
 """
 import json
 import os
-import sys
 import xml.etree.ElementTree as ET
 from PIL import Image
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mods_root import mod_dir  # noqa: E402  (solo lectura)
-import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED = os.path.join(ROOT, 'assets', 'shared')
@@ -79,31 +75,8 @@ def out(image):
     return image
 
 
-def flames():
-    """Las llamas sueltas del incendio: las de la hoguera sin los lenos, en tres tamanos (de una fila cada uno)."""
-    fire = Image.open(os.path.join(MAPS, 'world13', 'fire.png')).convert('RGBA')
-    sheet = Image.new('RGBA', (48, 16 + 22 + 30))
-    xml = ['<?xml version="1.0" encoding="utf-8"?>', '<TextureAtlas imagePath="flames.png">']
-    y = 0
-    for size, (name, k) in enumerate((('small', 1), ('mid', 1.45), ('big', 2))):
-        for frame, (fx, fy) in enumerate(((0, 0), (16, 0), (0, 16))):
-            cut = fire.crop((fx + 2, fy, fx + 14, fy + 12))
-            if size == 2: cut = cut.crop((0, 0, 12, 12))
-            cut = cut.resize((min(16, int(12 * (1 + (k - 1) * .3))), int(12 * k)), 0)
-            sheet.paste(cut, (frame * 16, y))
-            xml.append('\t<SubTexture name="%s%04d" x="%d" y="%d" width="16" height="%d"/>' % (name, frame, frame * 16, y, int(12 * k)))
-        y += (16, 22, 30)[size]
-    os.makedirs(os.path.join(MAPS, 'events'), exist_ok=True)
-    sheet.save(os.path.join(MAPS, 'events', 'flames.png'))
-    with open(os.path.join(MAPS, 'events', 'flames.xml'), 'w', encoding='utf-8', newline='\n') as file: file.write('\n'.join(xml + ['</TextureAtlas>', '']))
-
-
 if __name__ == '__main__':
     os.makedirs(COLD, exist_ok=True)
     ground()
     copy('nodes/smw_bowser_castle', 'smw_bowser_castle', lambda im: swap(im, dict(LAVA, **WINDOWS)))
-    flames()
-    for mod, source, name in (('ogmod', 'mods/Trollge/sounds/fire.ogg', 'fire_burst'), ('ogmod', 'mods/Main/sounds/burnSound.ogg', 'fire_catch'),
-                         ('mamami', 'assets/sounds/fire_portal.ogg', 'fire_loop')):
-        shutil.copyfile(os.path.join(mod_dir(mod), source), os.path.join(SHARED, 'sounds', 'events', name + '.ogg'))
     print('hecho')

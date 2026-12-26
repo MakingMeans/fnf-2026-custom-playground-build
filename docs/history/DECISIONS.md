@@ -225,7 +225,7 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Las canciones de W1 se abren en Freeplay al llegar a su nodo, y los remixes al superar la normal | 19/12/2026 |
 | Los fondos del danmaku, los de `touhou-tales` con el color del mundo, en tonos no claros | 19/12/2026 |
 | Códigos con botón en el menú principal; efectos nuestros en un JSON | 05/12/2026 |
-| Intro, menú principal y logros propios, no los de Psych. La pantalla de opciones se queda igual, con su propia música de Touhou | 14/12/2026 |
+| Intro, menú principal y logros propios, no los de Psych. **La pantalla de opciones se queda igual** (repetido el 26/12: no rediseñarla ni volver a proponerlo), con su propia música de Touhou | 14/12/2026 |
 | De las cuatro maquetas, la de Touhou, sin BF, GF, altavoces ni notas pixel | 14/12/2026 |
 | La intro, más larga; la primera vez no se puede saltar y después sí | 14/12/2026 |
 | La intro, sincronizada con la música. Textos: dos letreros de créditos (Funkin' Crew y ZUN) y dos de la leyenda de la luna (elegidos entre cuatro propuestas) | 14/12/2026 |
@@ -527,7 +527,55 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | **Los golpes al alma castigan más y tiene sus teclas** (él, 25/12). Mío: el doble (25 % de la barra) |  |
 | **El río de W3 a W6, con todas las estrellas de una orilla** (él, 25/12). Mío: basta con una de las dos; el mar de W7 a W8 y la tubería helada, como estaban |  |
 | **Los finales, como la intro de Undertale**: pocos colores y dibujos sencillos o siluetas, coherentes entre sí, y **las otras seis almas de fondo cuando ella captura la del jugador** (él, 25/12; dio el visto bueno al enfoque con la maqueta 06). Mío: sepia, el rojo solo para su alma, una viñeta por frase y el final bueno con otra paleta |  |
+| **Cada variante de cada final, con sus propias viñetas** (él, 26/12, en dos rondas con bocetos): la lista, en `specs/raymond.md`, «Cómo se ven los finales». Al entregarlas quitó dos: los cinco mirándote (3, con trampa) y apagar la pantalla (bueno). La lápida de BF no lleva el código, los otros cuatro se deshacen a lo lejos en vez de salir en una lista y en el final 4 se ve la mano de Raymond, no sus ojos. Las dos de Gemini que ya valían no se rehacen | Una o dos viñetas por final, algunas repetidas entre variantes |
+| **Los finales, con sus imágenes originales de Gemini, limpias; BF con el pelo oscuro en todas y sin ojos ni boca, y la piel como venga en cada imagen** (suyo, 26/12). La del hospital, con el encuadre de su captura | La cara siempre en sombra y los demás retoques (míos, rechazados el mismo día); piel clara en todas; piel oscura en todas; pelo claro |
+| **La tienda que Gaster deja en W3 se llama «Dead Shop»** (él, 26/12) | Seguía diciendo «Gaster's Shop» |
+| **Plataformas: vuelven los sonidos de antes** donde Celeste los había sustituido; los de Celeste que no quitaron a ninguno se quedan (él, 26/12) | Todos de Celeste |
+| **BF no se aplasta ni se estira** al saltar o moverse: como en SMW (él, 26/12) | Aplastar y estirar, como Madeline |
+| **Suelo de plataformas como en SMW** (él, 26/12, con dos imágenes): borde grueso por los lados, es sólido; línea fina, se cruza por debajo y se pisa por arriba | El sólido llevaba el dibujo del atravesable |
+| **El incendio de W13, con el muro de llamas de Sonic 3** (él, 26/12, con la hoja y los sonidos): se queda en pantalla mientras Raymond habla, con su cuadro encima, y al irse no deja llamas sueltas; la onda del calor se queda | El muro dibujado por mí y las llamas repartidas por el mapa |
+| **Raymond aparece de la nada en Hakurei II**, con el sonido S3K_9C de Sonic 3, **y sin ninguna animación** (él, 26/12, en dos veces) | Que llegue andando; un trazo de luz y parpadeos |
+| **Entrar por una puerta, corto**: BF de espaldas y el fundido de píxeles de SMW (él, 26/12) | Chispas, BF subiendo y apagándose |
+| **La pluma, con la bola de Madeline, la suya de verdad** (él, 26/12, en dos veces). Mío: que se pare al cogerla y que otra pluma alargue el vuelo, como en Celeste | BF dorado con su cuadro de salto; una bola dibujada por mí |
+| **En las plataformas también se muere por pinchos y aplastado**, con la muerte de Celeste si no la había en Power Star ni en la hoja de BF (él, 26/12; no la había). Míos: el pilar con púas de SMW, el bloque con cara de Celeste y en qué cinco niveles salen | Solo cayéndose |
+| **Un editor para que él haga y cambie los niveles** (él, 26/12). Mío: una página como las otras suyas, y que un nivel nuevo salga en el mapa ocupando el sitio de uno de los doce | Escribirlos yo en `build_platform_levels.py` |
+| **Los demás sonidos de Sonic 3, solo los que él elija** (él, 26/12: «me preguntas primero»): `.claude/s3k/sonidos_sonic3.html` (local) | Ponerlos por mi cuenta |
+| **Doce sonidos de Sonic 3 en el juego y el checkpoint** (él, 26/12, de oído). Medidores en rojo, el agujero de Gaster y la Dark Emerald, como estaban | Mi propuesta entera |
+| **W13 con dos músicas** (él, 26/12): la de siempre cuando arde; apagado, «Aldea silenciosa» (*Hero of Ice Fairy*); y el evento del incendio sin música | Una sola, bajita durante el evento |
+| **Las mecánicas de Celeste, en los doce niveles** (él, 26/12): bloques, burbujas, nubes, suelo que no se toca dos veces, viento, puertas, pluma y puzles, con checkpoints, y bloques de casete con su tictac en lugar de los que parpadeaban. Mío: el reparto por niveles y las salas, diseño propio | Programadas y sin repartir |
 | **Fuera las flechas de Hatsune Miku: Project Funkin**: las de siempre en todas las del pack Vocaloid (él, 25/12). La barra de vida se queda | Las M1KU, elegidas con maquetas el 17/12 |
 | **Las notas de anillo suenan a palmada fuerte**, no a anillo (él, 25/12, entre ocho sonidos) | Un toque de madera mío |
+| **El alma azul, lanzada contra una pared, no recibe golpes hasta que llega** (mío, 26/12, en la noche de pruebas): el jugador no la maneja y podía cruzar un hueso y perder «Never get hit in the heart» | Le daban también en el aire |
 | **El evento de W10, solo un temblor y burbujas** (él, 25/12) | Una sombra enorme bajo BF |
 | **El incendio de W13, también camino de Hellbent** si sigue apagado; el primero que salte, y no se repite (él, 25/12). Mío: ahí no hace falta haberse caído del puente de W12 |  |
+| **En los castillos de plataformas, Raymond no usa los botones «!»** (él, 26/12): motor con cuerda en The Uprising, antorcha en Cataclysm, con el fuego detrás hasta la meta, y un puente que se cae en World of Chaos, con las puntas del terreno del nivel y una subida debajo. Se hace cuando él acabe sus niveles | Los mismos botones de los interruptores, un fuego que se paraba en el control y un suelo que se abría |
+| **Hakurei II acaba en una carrera contra Marisa** (él, 26/12): la puerta se va volando, sin más controles, y si gana ella la puerta queda destruida y se repite solo | Se acababa al llegar a la puerta, tras la escena de Raymond |
+| **La carrera se hace ya, y el tramo lo diseño yo** (él, 26/12). Míos: las piezas del tramo, los cuatro descansos de Marisa, la barra con las dos cabezas y que en un empate gane BF | Esperar a que él tuviera sus niveles |
+| **La música cambia en la carrera y en el incendio de Cataclysm** (él, 26/12). Míos los temas: el de Marisa y el de Mokou, de Touhou 8 | La del nivel, seguida |
+| **Al caer al vacío, el sonido de muerte que ya teníamos** (el de Celeste), no la tubería de SMW (él, 26/12) | La tubería |
+| **Las puntas del puente de World of Chaos son el mismo terreno del resto del nivel** (él, 26/12, tras ver cinco bloques: ninguno) | El bloque marrón de castillo y las cinco de `.claude/pruebas/plat6/chaos_puntas.png` |
+| **Los fondos de las plataformas son los que él dio: como mucho, recolorearlos** (él, 26/12) | Los míos: ampliados y suavizados desde una copia reducida de su hoja |
+| **Arreglar lo que apuntaron los testers, del 1 al 8** (él, 26/12); las 200 estrellas y las canciones obligatorias muy duras se quedan. Míos: que sean tres muertes en Killbind y menos de 6 fallos en World of Chaos | Dejarlo como estaba |
+| **Segundo disparo de Reimu y Marisa, cada uno con su carta** (él, 26/12). Míos: agujas y misiles, sus números y que se elijan en Outfit Select | Un solo disparo |
+| **Los sucesos de Raymond, preparados en niveles de prueba** (él, 26/12), sin tocar los doce niveles | Esperar a sus niveles sin nada hecho |
+| **Derrape al cambiar de lado, como SMW** (él, 26/12) | Que BF se diera la vuelta sin más |
+| **La risa de Buggy antes de Star Gamble** (él, 26/12): con la escena de vídeo del mod, desde un punto que tenga sentido | Pasar del negro a la canción sin verlo |
+| **OPTIONS se queda con el estilo original de Psych Engine** (él, 26/12; ya lo había dicho el 14/12). Cerrado: no se vuelve a proponer | Las tres maquetas A, B y C al estilo de Hakurei II |
+| **Pantalla de carga: la opción C**, lo mínimo (luna, nombre de la canción y una línea) | 26/12/2026 |
+| Cuando aparece Raymond en los niveles de plataformas, **BF derrapa**; no se lleva las manos a la cabeza | 26/12/2026 |
+| El fuego que persigue en Cataclysm, más rápido y que se oiga | 26/12/2026 |
+| El BF de Mario's Madness canta de vez en cuando con sus otras poses, siempre que no rompa nada, y su icono va centrado en la barra | 26/12/2026 |
+| Música de los niveles de plataformas, elegida otra vez: W1 *Spring Lane*, W4 *Walking the Streets of a Former Hell*, W5 Remilia, W8 *White Flag of Usa Shrine*, W10 *Green-Eyed Jealousy* y el incendio de Cataclysm *Nuclear Fusion*; las demás se quedan | 26/12/2026 |
+| Marisa derrapa y Raymond corre con los cuadros de su propia hoja | 26/12/2026 |
+| Viñeta 26 (`good_silent`): seis corazones, como las seis almas, y no los siete del dibujo original | 26/12/2026 |
+| Los créditos, la primera vez que se ven, no se pueden saltar ni acelerar ni frenar; después, sí | 26/12/2026 |
+| **Plataformas: BF, siempre en el centro de la cámara. Innegociable.** Y la cámara, tan lejos como en SMW | 26/12/2026 |
+| Plataformas: monedas que solo señalan por dónde se va, sin premio | 26/12/2026 |
+| Danmaku: **solo los dibujos de Touhou**; fuera el ajuste «Danmaku Sprites». Los de antes se guardan en `art/`, no se borran | 26/12/2026 |
+| Carta azul en Abandoned: el agua no quita vida. Naranja en Teto the 31st: vale | 26/12/2026 |
+| Carta morada: **si las flechas cambian de sitio y eso complica la canción (Broken Reality), se quedan quietas**; si el movimiento es leve o solo pasan al centro, no se toca | 26/12/2026 |
+| Skull: también duele el doble en Ursed, Somari y Prey. Wind-up Key: el menú previo avisa donde no hace nada | 26/12/2026 |
+| Bite: cada fallo quita un tercio menos. Las cinco que un jugador normal pasa justas, los cinco caparazones de Bad Day y la estrella del agua de Abandoned (80 %), **como están** | 26/12/2026 |
+| Las diez canciones sin ninguna carta útil, así. Las 200 estrellas para sobrevivir a Raymond, también. Los créditos enteros, una vez para toda la partida | 26/12/2026 |
+| Lo que dice Raymond si te llamas Infemme, Tetoling o Spongephanes, escrito por él | 26/12/2026 |
+| Raymond, al saltar en las plataformas, con su dibujo de salto | 26/12/2026 |

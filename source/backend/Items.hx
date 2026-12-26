@@ -248,6 +248,13 @@ class Items
 	public static inline function windReserve():Float
 		return count(WIND_KEY) > 0 ? WIND_SHARE * 100 : 0;
 
+	/** Las canciones con un contador en el que la llave hace algo; en las demas, el menu previo avisa antes de gastarla (el, 26/12/2026). */
+	static final WIND_SONGS:Array<String> = ['hito-mania', 'thermal-shock', 'shotgun-shell', 'toxic-gossip-train', 'ballistic', 'overhead', 'overhead-erect', 'ego-renegade-boy', 'so-sorry',
+		'future-sound', 'fight-or-flight', 'launch-sequence', 'power-hour'];
+
+	public static function idle(id:String, song:String):Bool
+		return id == WIND_KEY && !WIND_SONGS.contains(Paths.formatToSongPath(song));
+
 	/** Bible: las cartas puestas no cobran nada, solo hacen su parte buena. */
 	public static inline function freeCards():Bool
 		return count(BIBLE) > 0;
@@ -497,6 +504,10 @@ class Items
 	/** Lo que dobla la calavera (1 sin ella; 2 con una). Va dentro de `damageMultiplier`; esta es para quitarla donde no toca. */
 	public static inline function skullDamage():Float
 		return Math.pow(SKULL_DAMAGE, count(SKULL));
+
+	/** Las canciones sin barra de vida cuentan golpes (corazones, anillos): con la calavera, cada uno cuesta el doble (el, 26/12/2026). */
+	public static inline function skullHits(count:Int):Int
+		return Std.int(count * skullDamage());
 
 	/** Cuanto quitan los fallos con los objetos en uso (1: lo normal). */
 	public static function damageMultiplier():Float

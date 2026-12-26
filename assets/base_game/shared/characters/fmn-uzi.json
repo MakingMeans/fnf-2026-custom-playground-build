@@ -65,9 +65,9 @@
 	"healthicon": "fmn-uzi",
 	"flip_x": false,
 	"healthbar_colors": [
-		255,
-		0,
-		0
+		203,
+		71,
+		226
 	],
 	"camera_position": [
 		363.0,

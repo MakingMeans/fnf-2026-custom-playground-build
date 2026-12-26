@@ -40,7 +40,7 @@ class GossipExtra extends SongExtra
 	function rumor()
 	{
 		run = 0;
-		if (meter != null) meter.worsen(100 / MAX);
+		if (meter != null && !play.missSpared) meter.worsen(100 / MAX);
 	}
 
 	override function update(elapsed:Float)
@@ -135,7 +135,7 @@ class WhittyBombsExtra extends SongExtra
 
 	override function createPost()
 	{
-		for (sound in ['w1x/return', 'w1x/boom']) Paths.sound(sound);
+		for (sound in ['s3k/bumper', 's3k/boom']) Paths.sound(sound);
 		if (!ballistic)
 		{
 			flickers = SongExtras.zones(songName, 'flickers');
@@ -152,22 +152,22 @@ class WhittyBombsExtra extends SongExtra
 		bombs.damage = ballistic ? 0.25 : 0.4;
 		bombs.arc = 190;
 		bombs.spin = 520;
-		bombs.onSave = function() FlxG.sound.play(Paths.sound('w1x/return'), 0.9);
+		bombs.onSave = function() FlxG.sound.play(Paths.sound('s3k/bumper'), 0.9);
 		bombs.onReturn = function()
 		{
-			FlxG.sound.play(Paths.sound('w1x/boom'), 0.45);
+			FlxG.sound.play(Paths.sound('s3k/boom'), 0.45);
 			camGame.shake(0.006, 0.15);
 			if (dad != null) FlxTween.color(dad, 0.4, 0xFF303030, FlxColor.WHITE);
 		};
 		bombs.onHit = function()
 		{
-			FlxG.sound.play(Paths.sound('w1x/boom'), 0.9);
+			FlxG.sound.play(Paths.sound('s3k/boom'), 0.9);
 			if (ClientPrefs.data.flashing) camGame.flash(0xCCFF8A20, 0.35, null, true);
 			if (fuse != null) fuse.worsen(BOMB);
 		};
 		if (!ballistic) return;
 		fuse = new SongMeter(play, 'red', 'heart', true, true); // la rabia de Whitty, como en su mod; a la izquierda, que a la derecha va la mecha del mod
-		fuse.onFull = function() FlxG.sound.play(Paths.sound('w1x/boom'), 1);
+		fuse.onFull = function() FlxG.sound.play(Paths.sound('s3k/boom'), 1);
 	}
 
 	override function goodNoteHit(note:Note)
@@ -179,7 +179,7 @@ class WhittyBombsExtra extends SongExtra
 	function shorter()
 	{
 		run = 0;
-		if (fuse != null) fuse.worsen(MISS);
+		if (fuse != null && !play.missSpared) fuse.worsen(MISS);
 	}
 
 	override function update(elapsed:Float)

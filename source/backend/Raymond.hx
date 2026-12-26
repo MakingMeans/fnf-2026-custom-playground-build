@@ -336,7 +336,7 @@ class Raymond
 		return false;
 	}
 
-	/** Los nombres que cierran el juego: 'reimu', 'raymond' o 'gaster'; null, cualquier otro. */
+	/** Los nombres que cierran el juego: 'reimu', 'raymond', 'gaster', 'femme', 'teto' o 'sponge' (el usuario, 26/12/2026: los de los cinco); null, cualquier otro. */
 	public static function banned(name:String):String
 	{
 		return switch (clean(name))
@@ -344,6 +344,9 @@ class Raymond
 			case 'reimu' | 'reimuhakurei' | 'hakureireimu': 'reimu';
 			case 'raymond': 'raymond';
 			case 'gaster' | 'wdgaster' | 'alabaster': 'gaster'; // Alabaster es su nombre de verdad (el usuario, 25/12/2026)
+			case 'femme' | 'infemme': 'femme';
+			case 'teto' | 'tetoling' | 'kasaneteto' | 'tetokasane': 'teto';
+			case 'spongebob' | 'spongephanes' | 'spongebobsquarepants': 'sponge';
 			default: null;
 		}
 	}
@@ -547,6 +550,13 @@ class Raymond
 		if (phase == NONE && hasStory()) return finale;
 		return finale.concat([for (song in [FIRST_SONG, FINAL_SONG]) if (phase < (song == FIRST_SONG ? WON : LOST)) song]);
 	}
+
+	/** Las muertes en Killbind que se aguantan antes de darla por perdida (el, 26/12/2026): antes de su final obligado (96,5 s) se podia repetir sin fin. */
+	public static inline final LAST_TRIES:Int = 3;
+
+	/** En el game over: ya no hay reintento, Killbind esta perdida y se vuelve con ella. */
+	public static function lostForGood():Bool
+		return playing && RaymondFinale.playing == null && phase == LAST_SONG && PlayState.deathCounter >= LAST_TRIES;
 
 	/** Se acabo la cancion: la primera, ganada (`perfect`: sin un solo fallo); Killbind, siempre perdida. Se vuelve con ella. */
 	public static function songOver(perfect:Bool)

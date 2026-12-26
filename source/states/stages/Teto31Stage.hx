@@ -17,6 +17,7 @@ class Teto31Stage extends VocaloidVideoStage
 	{
 		super.createPost();
 		play.sustainsHeal = true;
+		play.scarceHealing = true; // carta naranja: aqui casi no se cura, y los fallos quitan la mitad (el, 26/12/2026)
 		for (note in play.unspawnNotes)
 			note.hitHealth = note.isSustainNote ? PIECE : (note.tail.length > 0 ? HEAD : 0);
 	}

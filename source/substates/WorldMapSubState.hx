@@ -508,7 +508,10 @@ class WorldMapSubState extends MusicBeatSubstate
 			}
 			if (!route.reached(name, one)) continue;
 			var card:String = OverworldData.switchCard(one);
-			if (one.type == 'shop') MapMarks.put(canvas, 'shop', OWNERS.get(Shops.ownerOf(one.shop).id), 2, at[0], at[1]);
+			if (one.type == 'shop')
+			{
+				if (!backend.TaskKiller.left(one.shop)) MapMarks.put(canvas, 'shop', OWNERS.get(Shops.ownerOf(one.shop).id), 2, at[0], at[1]); // Gaster ya no esta en W3
+			}
 			else if (card != null) MapMarks.put(canvas, 'switch', Cards.info(card).color, 2, at[0], at[1] - 3);
 			else if (isCastle(one)) MapMarks.put(canvas, 'castle', 0xFFC4C6D6, 2, at[0], at[1] - 3);
 			else if ((one.type == 'warp' || one.type == 'exit') && one.image != null)

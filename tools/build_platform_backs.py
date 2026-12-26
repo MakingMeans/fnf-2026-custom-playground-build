@@ -1,7 +1,7 @@
 """Fondos de los niveles de plataformas (docs/specs/platforming.md): un cielo propio con estrellas y, delante, una pieza de las hojas de fondos de SMW que paso
-el usuario (25/12/2026). Salida: images/platform/backs/<tema>_sky.png (320x180, quieto) y <tema>.png (se repite hacia los lados, y en `both` tambien hacia arriba).
+el usuario (25/12/2026). Salida: images/platform/backs/<tema>_sky.png (428x240, quieto) y <tema>.png (se repite hacia los lados, y en `both` tambien hacia arriba).
 
-    python tools/build_platform_backs.py
+    python tools/build_platform_backs.py [--cielos]      (con --cielos, solo los cielos: las piezas no se tocan)
 
 De las hojas solo hay copias reducidas (a algo menos de la mitad): cada casilla se vuelve a poner a su tamano y a colores planos. Con las hojas originales en
 art/platform_source/ quedaria mejor: basta con cambiar `cell`. Al reducirlas se perdio una tira del borde (241 px de los 244 que tocaban) y al repetirse se
@@ -10,6 +10,7 @@ veia el corte: `join` la vuelve a dibujar uniendo cada contorno de un lado con e
 import math
 import os
 import random
+import sys
 from collections import Counter
 
 import numpy as np
@@ -18,7 +19,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEET = os.path.join(ROOT, 'art', 'platform_source', 'smw_backgrounds_reduced.png')
 OUT = os.path.join(ROOT, 'assets', 'shared', 'images', 'platform', 'backs')
-W, H = 320, 180
+W, H = 428, 240  # lo que se ve de una vez (PlatformCamera), y un pixel de sobra
 LEFT, TOPS = (4, 250, 496, 741), {'hills': 12, 'bushes': 223, 'peaks': 433, 'rocks': 643, 'mountains': 853, 'walls': 1064, 'forest': 1503, 'mist': 1751}
 BACK = np.array((2, 132, 132))
 
@@ -119,7 +120,7 @@ def tone(art, dark, light, keep=0.25):
     return art
 
 
-def sky(seed, top, bottom, glow, stars=70):
+def sky(seed, top, bottom, glow, stars=125):
     r = random.Random(seed)
     waves = [(r.uniform(.006, .03), r.uniform(.01, .05), r.uniform(0, 6.3), r.uniform(.4, 1)) for _ in range(6)]
     im = Image.new('RGB', (W, H))
@@ -169,12 +170,15 @@ if __name__ == '__main__':
         base.save(os.path.join(OUT, name + '_sky.png'))
         shot = base.convert('RGBA')
         if piece:
-            art = Image.fromarray(piece())
-            art.save(os.path.join(OUT, name + '.png'), optimize=True)
-            shot.alpha_composite(art.crop((100, 0, 420, min(180, art.height))), (0, 0 if name in BOTH else max(0, 180 - art.height)))
+            file = os.path.join(OUT, name + '.png')
+            if '--cielos' in sys.argv: art = Image.open(file).convert('RGBA')
+            else:
+                art = Image.fromarray(piece())
+                art.save(file, optimize=True)
+            shot.alpha_composite(art.crop((0, 0, W, min(H, art.height))), (0, 0 if name in BOTH else max(0, H - art.height)))
         shots.append(shot.convert('RGB'))
-    sheet = Image.new('RGB', (4 * 330, 3 * 190), (60, 60, 60))
-    for i, shot in enumerate(shots): sheet.paste(shot, ((i % 4) * 330, (i // 4) * 190))
+    sheet = Image.new('RGB', (4 * (W + 10), 3 * (H + 10)), (60, 60, 60))
+    for i, shot in enumerate(shots): sheet.paste(shot, ((i % 4) * (W + 10), (i // 4) * (H + 10)))
     os.makedirs(os.path.join(ROOT, '.claude', 'plataformas'), exist_ok=True)
-    sheet.resize((sheet.width * 3 // 2, sheet.height * 3 // 2), 0).save(os.path.join(ROOT, '.claude', 'plataformas', 'fondos.png'))
+    sheet.save(os.path.join(ROOT, '.claude', 'plataformas', 'fondos.png'))
     print('fondos:', len(shots))

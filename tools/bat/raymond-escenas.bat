@@ -6,6 +6,9 @@ REM Sin nada, sale el menu. Con una opcion la abre directamente: raymond-escenas
 setlocal EnableDelayedExpansion
 set "BIN=%~dp0..\..\export\debug\windows\bin"
 set "EXE=FNF2026Playground.exe"
+REM si la compilacion de pruebas es mas nueva, esa
+set "NEW=%~dp0..\..\export\pruebas\bin"
+if exist "%NEW%\%EXE%" xcopy "%NEW%\%EXE%" "%BIN%\" /D /L /Y 2>nul | findstr /i /c:"%EXE%" >nul && set "BIN=%NEW%"
 if not exist "%BIN%\%EXE%" (
   echo No esta la compilacion de debug: compilala antes con herramientas.bat.
   pause
@@ -59,6 +62,7 @@ echo   f13 La charla de la caida del puente      f14 La caida, en el mapa (andar
 echo   f15 Despues del final bueno: RAYMOND espera en el nodo de Unbeatable (arriba, para pasar de NORMAL a RAYMOND)
 echo   f16 Buggy: Star Gamble con 250 estrellas  f17 El incendio de W13 (BF anda solo)
 echo   f18 Broken Reality con una maldicion      f19 Final secreto de Buggy    f20 Final secreto maldito
+echo   f21 Final bueno, con las seis almas        f22 Lo de despues de Daisuki (el lazo)
 echo   t1 a t3  sus trampas: la primera vez, aunque lo tengas todo, sale ese final malo
 echo   v1 a v3  y la vuelta desde el nodo, cuando ya no puede
 echo.
@@ -143,6 +147,8 @@ if /i "%PICK%"=="f9" set "ARGS=-raymond ending2"
 if /i "%PICK%"=="f10" set "ARGS=-raymond ending3"
 if /i "%PICK%"=="f11" set "ARGS=-raymond good"
 if /i "%PICK%"=="f12" set "ARGS=-raymond daisuki"
+if /i "%PICK%"=="f21" set "ARGS=-raymond good -souls-heard all"
+if /i "%PICK%"=="f22" set "ARGS=-raymond bow"
 if /i "%PICK%"=="f13" set "ARGS=-raymond fall"
 if /i "%PICK%"=="f14" set "ARGS=-overworld world12 -node w12-5 -bridge-fall"
 if /i "%PICK%"=="f15" set "ARGS=-practice -overworld world14 -stars world14::castillo-14,world14::castillo-final -node castillo-final -raymond-good -raymond-seen 123 -keys %SECRET%,shutdown_note,task_killer -power 420"

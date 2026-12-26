@@ -9,7 +9,7 @@ de alguien (decisión del usuario; antes las cuatro eran de Gaster). Los nodos d
 | Mundo | Dueño y tienda | La abre | Música | Maldiciones que quita | Para ganarse su ayuda |
 |---|---|---|---|---|---|
 | W3 (`gaster_w3`) | **Gaster**, «Gaster's Shop» | `w3-4` | `gaster_shop` | Blind | Nada: coopera desde el principio |
-| W0 (`gaster_w0`) | **Gaster**, tienda provisional desde que Raymond le quita la de W3 (`task-killer.md`) | sola | `gaster_shop` | Blind | Hereda todo lo de W3 (`base` en su JSON); la de W3 queda desierta |
+| W0 (`gaster_w0`) | **Gaster**, tienda provisional desde que Raymond le quita la de W3 (`task-killer.md`) | sola | `gaster_shop` | Blind | Hereda todo lo de W3 (`base` en su JSON); la de W3 queda desierta y se llama «Dead Shop» |
 | W5 (`gaster_w5`) | **Infemme**, «Infemme's Bar» (la Femme de Goddess Reflux Funkin; id `femme`) | `w5-7` | `shops/femme` | Sick, Hasty, Injured, Indebted, Robbed | Ganarle **Swing's Hell Tequilla** |
 | W6 (`gaster_w6`) | **Tetoling**, «Tetoling's Closet» (99 trajes) | `w6-4` | `shops/tetoling` | Beggar, Deaf | 8 canciones de Vocaloid ganadas y su **quiz** |
 | W8 (`gaster_w8`) | **Spongephanes**, «Spongephanes' Stand» (Bikini Horrors) | `w8-5` | `shops/spongephanes` | Wicked | Ganarle **Pool-Parti** |
@@ -99,8 +99,8 @@ queda fuera. Los textos y el reparto, con `.claude/lineas/s8_tiendas.py` (local;
 ## Comportamiento
 
 - La llave de Bad Day (`world1_key`) no abre hoy ningún nodo: desde el 13/12/2026 W1 va con niveles de prueba y su palacio
-  amarillo se abre al superar `w1-1`. Vale para cualquier nodo que la pida en su campo `key`. Un nivel con llave no cambia de aspecto al abrirse, solo al superarlo (`showsWhenOpen`).
-- La llave sale en Bad Day (cae junto al jarrón; ratón visible; clic para cogerla, con sonido `key_get`). No vuelve a
+  amarillo se abre al superar `w1-1`. Vale para cualquier nodo que la pida en su campo `key`. Pero cogerla es una misión de Bad Day («Find the secret key»), y con todas las suyas se abre el camino secreto de W1. Un nivel con llave no cambia de aspecto al abrirse, solo al superarlo (`showsWhenOpen`).
+- La llave sale en Bad Day (cae junto al jarrón; ratón visible; clic para cogerla o, con mando, el stick y el botón de esquivar (`PadCursor`, 26/12/2026), con sonido `key_get`). No vuelve a
   salir si ya se tiene.
 - Al volver al mapa con una llave, el camino que abre crece hasta su nodo. Al abrirse una tienda, cuando la oleada llega,
   el vacío GB hace `unlock` (parpadea y la estática se junta en un punto) y queda `open`. Sin camino visible hasta ella, sigue blanca.

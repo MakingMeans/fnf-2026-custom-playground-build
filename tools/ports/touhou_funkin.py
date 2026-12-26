@@ -56,13 +56,13 @@ SCREEN_SCALE = 1.0
 # carpeta del mod -> (titulo en el juego, rival, camara del rival y de BF (xx, yy, xx2, yy2 de su script.lua),
 #                     los dos textos de abajo a la izquierda)
 SONGS = [
-    ('lunadial', 'Lunadial', 'sakuya', (600, 520, 920, 520), 'sakuya best girl', 'Luna Dial (Psych Engine 0.5.2h)'),
+    ('lunadial', 'Lunadial', 'sakuya', (600, 520, 920, 520), 'sakuya best girl', 'Luna Dial'),
     ('flowering', 'Flowering Night', 'sakuya', (780, 520, 1020, 520), 'Maids are pretty cool',
-     'Flowering (Psych Engine 0.5.2h)'),
+     'Flowering'),
     ('nightofnights', 'Night of Nights', 'sakuya', (600, 520, 920, 520), 'sub to beatMARIO now',
-     'Night of Nights (Psych Engine 0.5.2h)'),
+     'Night of Nights'),
     ('scarlet', 'Scarlet', 'flandre', (600, 520, 920, 520), "It's actually U.N. Owen was her?",
-     'Scarlet (Psych Engine 0.5.2h)'),
+     'Scarlet'),
 ]
 CHARS = {'sakuya': 'touhou-sakuya', 'flandre': 'touhou-flandre'}
 ICONS = {'scarlet': 'touhou-flandre'}

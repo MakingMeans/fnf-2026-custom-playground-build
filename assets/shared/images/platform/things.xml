@@ -31,8 +31,23 @@
 	<SubTexture name="spring0000" x="146" y="46" width="16" height="16"/>
 	<SubTexture name="spring0001" x="163" y="46" width="16" height="16"/>
 	<SubTexture name="spring0002" x="180" y="46" width="16" height="16"/>
-	<SubTexture name="door_uprising0000" x="197" y="46" width="32" height="48"/>
-	<SubTexture name="door_cataclysm0000" x="230" y="46" width="32" height="48"/>
-	<SubTexture name="door_hakurei0000" x="263" y="46" width="48" height="48"/>
-	<SubTexture name="door_chaos0000" x="312" y="46" width="16" height="31"/>
+	<SubTexture name="spike_A0000" x="197" y="46" width="16" height="16"/>
+	<SubTexture name="spike_V0000" x="214" y="46" width="16" height="16"/>
+	<SubTexture name="spike_R0000" x="231" y="46" width="16" height="16"/>
+	<SubTexture name="spike_L0000" x="248" y="46" width="16" height="16"/>
+	<SubTexture name="skewer_body0000" x="265" y="46" width="48" height="32"/>
+	<SubTexture name="skewer_down0000" x="314" y="46" width="48" height="16"/>
+	<SubTexture name="skewer_up0000" x="363" y="46" width="48" height="16"/>
+	<SubTexture name="door_uprising0000" x="412" y="46" width="32" height="48"/>
+	<SubTexture name="door_cataclysm0000" x="445" y="46" width="32" height="48"/>
+	<SubTexture name="door_hakurei0000" x="478" y="46" width="32" height="48"/>
+	<SubTexture name="door_chaos0000" x="0" y="95" width="16" height="31"/>
+	<SubTexture name="engine0000" x="17" y="95" width="16" height="80"/>
+	<SubTexture name="engine0001" x="34" y="95" width="16" height="80"/>
+	<SubTexture name="engine0002" x="51" y="95" width="16" height="80"/>
+	<SubTexture name="engine0003" x="68" y="95" width="16" height="80"/>
+	<SubTexture name="torch0000" x="85" y="95" width="16" height="16"/>
+	<SubTexture name="torch0001" x="102" y="95" width="16" height="16"/>
+	<SubTexture name="bridge0000" x="119" y="95" width="8" height="16"/>
+	<SubTexture name="knife0000" x="128" y="95" width="16" height="16"/>
 </TextureAtlas>

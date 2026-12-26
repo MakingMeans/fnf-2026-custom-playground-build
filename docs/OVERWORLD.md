@@ -902,7 +902,8 @@ Las eligió el usuario; salen de sus propios juegos (Touhou 6 a 16, en `Document
 | *Dullahan Under the Willows* (TH14, n.º 5) | `music/overworld/world10.ogg` | W10 |
 | *Illusionary White Traveler* (TH16, n.º 8) | `music/overworld/world11.ogg` | W11 |
 | *The Lake Reflects the Cleansed Moonlight* (TH15, n.º 4) | `music/overworld/world12.ogg` | W12 |
-| *Extend Ash ~ Person of Hourai* (TH08, n.º 17) | `music/overworld/world13.ogg` | W13 |
+| *Extend Ash ~ Person of Hourai* (TH08, n.º 17) | `music/overworld/world13.ogg` | W13 ardiendo |
+| *Aldea silenciosa* (*Hero of Ice Fairy*; `tools/story_music.py`) | `music/overworld/world13_cold.ogg` | W13 apagado |
 | *The Shining Needle Castle Sinking in the Air* (TH14, n.º 10) | `music/overworld/world14.ogg` | W14 |
 | *Eastern Mystical Dream ~ Ancient Temple* (TH07, n.º 10) | `music/overworld/world1x.ogg` | W1X |
 | *The Young Descendant of Tepes* (TH06, n.º 12) | `music/overworld/world2x.ogg` | W2X |

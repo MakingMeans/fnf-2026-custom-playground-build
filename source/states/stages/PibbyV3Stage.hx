@@ -117,6 +117,7 @@ class PibbyV3Stage extends PibbyStage
 
 	override function createPost()
 	{
+		keepSwords();
 		preloadIntro();
 		play.addCharacterToList('pibby-bf-scared', 0);
 

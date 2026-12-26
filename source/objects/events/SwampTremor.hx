@@ -84,7 +84,7 @@ class SwampTremor extends MapEvent
 		{
 			pose('swim_down');
 			OverworldMusic.duck(0.4, 0.3);
-			sound('events/rumble', 0.7);
+			sound('s3k/quake', 0.7);
 			for (i in 0...9) later(0.4 + i * 0.27, () -> sound('events/bubble', 0.28, 0.7 + (i * 7) % 10 / 14));
 		});
 		then(function()

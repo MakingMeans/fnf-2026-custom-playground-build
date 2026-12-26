@@ -1,35 +1,42 @@
 {
-	"mark": "-- R.   (part of FNF 2026 Playground. UNDO_EVERYTHING.bat takes this away.)",
+	"mark": "-- R.  ᗜˬᗜ",
 	"desktop": [
 		[
 			"hello_from_out_here.txt",
 			"It is bright out here.",
-			"Is this where you keep everything? In little squares?"
+			"Is this where you keep everything? In little squares? Lame."
 		],
 		[
 			"i_can_reach_this.txt",
 			"See? I can reach this too.",
-			"I only wanted to see if I could."
+			"I only wanted to see if I could. Your PC is not that bad."
 		],
 		[
 			"do_not_open_this_one.txt",
 			"You opened it.",
-			"You always open it."
+			"So here is your punishment. ",
+			"67676767676767"
 		],
 		[
 			"nice_wallpaper.txt",
 			"I like your wallpaper.",
-			"Do not get attached to it."
+			"Do not get attached to it, since I will try to change it."
 		],
 		[
 			"counting.txt",
-			"One. Two. Three. Four.",
-			"I lost count of your icons. I am going to blame you."
+			"So I was thinking, how do I make you quit?",
+			"Maybe if I make autistic jokes you'll leave."
 		],
 		[
-			"ribbon.txt",
-			"I left a ribbon behind your screen.",
-			"You will not find it. It is a very good ribbon."
+			"i_lost_count.txt",
+			"This is the 6th or 7th txt?",
+			"I just got distracted."
+		],
+		[
+			"i_member_now.txt",
+			"This is the 7th",
+			"So the last one was the 6th",
+			"And this is the 7th"
 		],
 		[
 			"shopping_list.txt",
@@ -38,18 +45,14 @@
 			"- {PLAYER}"
 		],
 		[
-			"this_one_is_empty.txt",
-			"I lied."
-		],
-		[
 			"you_can_delete_these.txt",
 			"Go on. Delete them.",
-			"I have all afternoon and you only have ten fingers."
+			"I have all afternoon and you probably don't!"
 		],
 		[
 			"turn_around.txt",
 			"Not you. The page.",
-			"There is nothing on the other side. I checked."
+			"There is nothing on the other side thou."
 		]
 	],
 	"desktop_lines": [
@@ -95,7 +98,7 @@
 		],
 		[
 			"fedup",
-			"All those games. All those little covers, staring at you."
+			"All those games. All those little covers."
 		],
 		[
 			"smug",
@@ -127,7 +130,11 @@
 		],
 		[
 			"mocking",
-			"{GAME}! Was the bargain bin empty? Did you lose a bet?"
+			"{GAME}! Did you lose a bet with other AI or what?"
+		],
+		[
+			"worried",
+			"Such a bad taste btw."
 		],
 		[
 			"fedup",
@@ -135,7 +142,7 @@
 		],
 		[
 			"sinister",
-			"Close it yourself. I'll know.",
+			"Close it yourself.",
 			"creepy"
 		]
 	],
@@ -154,7 +161,7 @@
 		],
 		[
 			"sinister",
-			"Close it yourself. I'll know.",
+			"Close it yourself.",
 			"creepy"
 		]
 	]

@@ -65,9 +65,9 @@
 	"healthicon": "bikini-crisbobicon2",
 	"flip_x": false,
 	"healthbar_colors": [
-		161,
-		161,
-		161
+		255,
+		207,
+		0
 	],
 	"camera_position": [
 		989.0,

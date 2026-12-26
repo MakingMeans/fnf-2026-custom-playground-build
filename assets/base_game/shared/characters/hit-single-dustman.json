@@ -85,9 +85,9 @@
 	"healthicon": "hit-single-dustmanlight",
 	"flip_x": false,
 	"healthbar_colors": [
-		0,
-		40,
-		255
+		56,
+		184,
+		248
 	],
 	"camera_position": [
 		-430,

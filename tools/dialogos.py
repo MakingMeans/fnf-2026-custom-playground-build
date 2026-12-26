@@ -276,6 +276,12 @@ class Escenas:
                 fija = c['clave'] in C.FIJAS
                 self.mete('raymond', momento, R + 'script.json', [c['clave']], 'raymond', c, quien='raymond', fija=fija,
                           aviso='Las tres primeras líneas de este rótulo son las que elegiste para los finales.' if c['clave'] in ('ending1_card', 'ending2_card') else '')
+            if momento.startswith('La entrada de Hakurei II'):
+                for c in C.MARISA:
+                    self.mete('raymond', momento, R + 'marisa.json', [c['clave']], 'raymond', c, quien='marisa')
+                self.faltan('marisa.json', list(self.json(R + 'marisa.json')), [c['clave'] for c in C.MARISA])
+                for c in C.CASTILLOS:
+                    self.mete('raymond', momento, R + 'castles.json', [c['clave']], 'raymond', c, quien='raymond')
             acto(momento)
             if momento == 'Cierras el juego a mitad':
                 acto('Tocas sus archivos')
@@ -464,6 +470,8 @@ class Escenas:
         codigos = self.json(CODES)['codes']
         orden = list(C.ALMAS)
         for i, c in sorted(enumerate(codigos), key=lambda x: orden.index(x[1]['soul']) if x[1].get('soul') in orden else 99):
+            if not c.get('note') and not c.get('soul'):
+                continue # codigos libres: solo encienden la tele, no hay texto que revisar
             if c.get('soul') not in orden or c['code'] not in donde:
                 self.fallos.append(f'codes.json: el código {c["code"]} no es de ningún alma, o su nota no está en el mapa')
                 continue

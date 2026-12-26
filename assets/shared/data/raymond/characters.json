@@ -32,10 +32,10 @@
 	},
 	"raymond_deleted": [
 		["neutral", "You deleted me."],
-		["smug", "It took you two clicks. I counted."],
+		["smug", "It took you two clicks? Cute."],
 		["puzzled", "What did you think would happen? Credits?"],
 		["mocking", "I put myself back before the bin had finished making its little noise."],
-		["sinister", "I'm not a file, {PLAYER}. The file is where I keep my hat.", "creepy"],
+		["sinister", "I'm not a file, {PLAYER}. The file is where I keep my \"stuff\".", "creepy"],
 		["happy", "Now. Play."]
 	],
 	"host": {

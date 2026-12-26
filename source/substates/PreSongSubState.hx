@@ -53,6 +53,9 @@ class PreSongSubState extends MusicBeatSubstate
 	var lock:FlxSprite;
 	var lockEdge:FlxSprite;
 	var backX:Float = BACK_X;
+	/** Los objetos puestos, de derecha a izquierda, y el aviso de los que en esta cancion no hacen nada (la Wind-up Key donde no hay contador). */
+	var icons:Array<FlxSprite> = [];
+	var idleTxt:FlxText;
 
 	/** `onPlay`: se ha elegido jugar; true con el remix. Cerrarlo es cosa de quien lo abre. Con `viewOnly`, `onPlay` no se usa. */
 	public function new(camera:FlxCamera, world:String, node:OverworldNodeFile, onPlay:Bool->Void, viewOnly:Bool = false)
@@ -142,10 +145,12 @@ class PreSongSubState extends MusicBeatSubstate
 			var icon:FlxSprite = UndertaleUI.item(902 - i * 62, BAR_Y + 22, items[items.length - 1 - i], 3);
 			if (Curses.has('beggar')) icon.color = 0xFF50505C; // cosidos: en esta cancion no hacen nada
 			add(icon);
+			icons.push(icon);
 		}
 		var cards:Array<String> = Cards.equipped();
 		for (i in 0...cards.length) add(UndertaleUI.card(1022 - i * 44, BAR_Y + 18, cards[cards.length - 1 - i], 1));
 
+		add(idleTxt = UndertaleUI.text(0, BAR_Y + 3, 220, 'No effect here', 0xFFFF9C5C, CENTER, 22));
 		refresh();
 	}
 
@@ -226,8 +231,25 @@ class PreSongSubState extends MusicBeatSubstate
 		var song:String = remix && !raymond && soul == null ? node.remix : node.song;
 		buildCover(song, locked);
 		buildInfo(song, locked);
+		markIdle(song);
 		if (remix && soul != null) buildSoul(locked);
 		else buildStars();
+	}
+
+	/** En gris, y con «No effect here» encima, lo que en `song` no hace nada: no se gasta por nada (el, 26/12/2026). */
+	function markIdle(song:String)
+	{
+		idleTxt.visible = false;
+		if (Curses.has('beggar')) return;
+		var items:Array<String> = Items.inUse();
+		for (i => icon in icons)
+		{
+			var idle:Bool = Items.idle(items[items.length - 1 - i], song);
+			icon.color = idle ? 0xFF70707C : FlxColor.WHITE;
+			if (!idle) continue;
+			idleTxt.visible = true;
+			idleTxt.x = icon.x + icon.width / 2 - 110;
+		}
 	}
 
 	function buildCover(song:String, locked:Bool)
@@ -262,7 +284,15 @@ class PreSongSubState extends MusicBeatSubstate
 		var gray:FlxColor = locked ? DIM : UndertaleUI.GRAY;
 		var info:Dynamic = SongRewards.songInfo(song);
 		var title:String = !remix && node.name != null && node.name.length > 0 ? node.name : SongRewards.songName(song);
-		page.add(UndertaleUI.text(INFO_X, 52, 520, title.toUpperCase(), white, LEFT, 32, UndertaleUI.HUD_FONT));
+		var head:FlxText = UndertaleUI.text(INFO_X, 52, 0, title.toUpperCase(), white, LEFT, 32, UndertaleUI.HUD_FONT);
+		if (head.width > 520) // en un solo renglon: partido, pisaba el nombre del mod
+		{
+			head.size = 24;
+			head.y += 5;
+			if (head.width > 520) head.scale.x = 520 / head.width;
+			head.origin.x = 0;
+		}
+		page.add(head);
 		if (info != null && info.mod != null) page.add(UndertaleUI.text(INFO_X, 86, 520, Std.string(info.mod), gray));
 
 		mine = viewOnly ? [] : Curses.mine();
@@ -370,7 +400,10 @@ class PreSongSubState extends MusicBeatSubstate
 		{
 			var done:Bool = OverworldData.hasStar(world, node, star);
 			page.add(UndertaleUI.star(230, y, done ? 'menu_full' : 'menu_empty', 3));
-			page.add(UndertaleUI.text(280, y + 1, prize ? 520 : 780, describe(star), done ? FlxColor.WHITE : WAITING));
+			var txt:FlxText = UndertaleUI.text(280, y + 1, 0, describe(star), done ? FlxColor.WHITE : WAITING);
+			while (txt.width > (prize ? 520 : 780) && txt.size > 16) txt.size -= 1; // en un renglon: partida, la ultima se salia del cuadro
+			txt.y += Math.round((32 - txt.size) / 2);
+			page.add(txt);
 			var extra:String = done ? '' : note(star);
 			if (extra.length > 0) page.add(UndertaleUI.text(280, y + 32, 520, extra, UndertaleUI.GRAY, LEFT, 16));
 			y += step;

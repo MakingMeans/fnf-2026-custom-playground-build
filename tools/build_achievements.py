@@ -44,6 +44,9 @@ def mezcla(a, b, t):
 
 
 # ---------------------------------------------------------------------------------------------- los dibujos del juego
+VIEJOS = '../../../art/danmaku_original/sprites'  # los dibujos del danmaku de antes: fuera del juego desde el 26/12/2026, pero estos logros son suyos
+
+
 def atlas(ruta, prefijo, n=0):
     """El fotograma n de un atlas de Sparrow de images/ cuyo nombre empieza por `prefijo`, recortado a lo que se ve."""
     png = Image.open(os.path.join(IMG, ruta + '.png')).convert('RGBA')
@@ -230,8 +233,8 @@ def logros():
         if n != '1x': mundos['world%s_castle' % n] = logro('mapa', atlas('overworld/nodes/smw_castle', ''), 100, mundo=n)
         mundos['world%s_complete' % n] = logro('mapa', atlas('items/stars', 'menu_full'), 80, -10, mundo=n, abajo='100%')
         if isinstance(n, str): continue  # los de X y el Lost World no tienen danmaku
-        mundos['world%d_nohit' % n] = logro('danmaku', atlas('danmaku/original/sprites', 'reimu_default_'), 100, mundo=n)
-        mundos['world%d_nobomb' % n] = logro('danmaku', atlas('danmaku/original/sprites', 'item_bomb'), 80, mundo=n, tachado=True)
+        mundos['world%d_nohit' % n] = logro('danmaku', atlas(VIEJOS, 'reimu_default_'), 100, mundo=n)
+        mundos['world%d_nobomb' % n] = logro('danmaku', atlas(VIEJOS, 'item_bomb'), 80, mundo=n, tachado=True)
     # star power (21/12/2026): la estrella llena del menu previo y el numero; escalones = Achievements.STAR_POWER_STEPS
     poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120, 200, 350, 420)}
     return {**mundos, **poder, **logros_otros(bf)}

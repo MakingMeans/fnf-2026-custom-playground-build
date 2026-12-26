@@ -1,6 +1,6 @@
 """Copia al juego la musica de la historia: los momentos de Raymond, sus dos batallas, las tiendas y el quiz (24/12/2026).
 
-Uso:  python tools/story_music.py [clave ...]
+Uso:  python tools/story_music.py [clave ...] [--sin-builds]      (--sin-builds: solo en assets, si esta jugando)
 
 La eligio el usuario escena a escena (`docs/PLAN_SUPER.md`, seccion 5). Sale de carpetas suyas, de **solo lectura**: los sonidos de sus Touhou 6 a 11, la musica
 de Hero of Ice Fairy, la de Drunken Goddess Reflux y los mods de D:/fnf-mods. La pasa a OGG con el ffmpeg de Krita a un volumen medio parecido al de lo que ya
@@ -60,10 +60,15 @@ def tracks():
         'raymond/before_song': (*ice('persecucion/persecucion-de-p1-a-p2-a'), TALK),
         'raymond/good_end': (*ice('finales/finales-siesta-de-primavera'), TALK),
         'raymond/fall': (*mod('vs-sonic-exe/assets/shared/music/minigame/thevalley/thevalley'), TALK),
+        # W13 antes del incendio (el, 26/12/2026). La parte -b de su juego es el final de esta: entera una vez y luego desde ahi; cada vuelta, 46,897 s (68 pulsos a 87)
+        'overworld/world13_cold': (*ice('aldea-silenciosa/aldea-silenciosa-a', 46888.8), TALK, 93.7931),
         'danmaku/raymond1_boss': (*th('07', '18'), FIGHT),  # Necrofantasia
         'danmaku/raymond2_boss': (*ice('reimu/reimu-preludio', 80300), FIGHT),
-        # los doce niveles de plataformas, elegidas por el el 25/12/2026
+        # los doce niveles de plataformas, elegidas por el el 25/12/2026 y, seis de ellas, otra vez el 26/12
         **{'platform/' + level: (*song, TALK) for level, song in PLATFORMS().items()},
+        # las que entran a mitad de nivel (26/12/2026): la carrera contra Marisa, su tema de siempre; y el incendio de Cataclysm, el de Utsuho (el 26/12; antes, el de Mokou)
+        'platform/hakurei_race': (*th('08', '10'), FIGHT),  # Love-Colored Master Spark
+        'platform/cataclysm_fire': (*th('11', '13'), FIGHT),  # Solar Sect of Mystic Wisdom ~ Nuclear Fusion
         'shops/femme': (os.path.join(DOWNLOADS, FEMME), 0, TALK),
         'shops/tetoling': (*ice('rabbit-time/rabbit-time-bucle-a', 1230), TALK),
         'shops/spongephanes': (*mod(PHANES), TALK),
@@ -72,15 +77,14 @@ def tracks():
 
 
 def PLATFORMS():
-    star = 'power-star-archives/assets/music/'
     return {
-        'w1': ice('sunny-milk-camino/sunny-milk-camino-exploracion-bucle'),
+        'w1': th('09', '02'),  # Spring Lane ~ Colorful Path
         'w2': ice('koishi-camino/koishi-camino'),
-        'w4': ice('fabrica-kappa/fabrica-kappa-bucle-a'),
-        'w5': mod(star + 'Basement'),
-        'w8': ice('suika/suika-bucle-a'),
+        'w4': th('11', '06'),  # Walking the Streets of a Former Hell
+        'w5': ice('remilia/remilia-bucle-a'),
+        'w8': th('09', '10'),  # White Flag of Usa Shrine
         'w9': ice('doremy/doremy-bucle-a'),
-        'w10': ice('bosque-de-la-magia/bosque-de-la-magia-bucle'),
+        'w10': th('11', '05'),  # Green-Eyed Jealousy
         'wl': mod('vs-sonic-exe/assets/exe/music/parallax'),
         'uprising': mod('friday-night-dustin/mods/dustin/music/gameovers/avulsion'),
         'cataclysm': ice('persecucion/persecucion-part2-bucle-a'),
@@ -103,7 +107,7 @@ def length(path):
 
 
 def make(item):
-    key, (src, loop, target) = item
+    key, (src, loop, target, *cut) = item  # `cut`: segundos, para quitar el silencio del final
     files = src if isinstance(src, list) else [src]
     if loop is None:  # la segunda parte es lo que se repite
         loop = length(files[0]) * 1000
@@ -115,7 +119,7 @@ def make(item):
     gain = min(target - mean, MAX_PEAK - peak)
     out = os.path.join(MUSIC, *key.split('/')) + '.ogg'
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    err = run(['-loglevel', 'error', '-y'] + inputs + ['-filter_complex', joined + 'volume=%.2fdB,aresample=44100' % gain, '-ac', '2', '-c:a', 'vorbis', '-strict', '-2',
+    err = run(['-loglevel', 'error', '-y'] + inputs + ['-filter_complex', joined + 'volume=%.2fdB,aresample=44100' % gain, '-ac', '2'] + (['-t', str(cut[0])] if cut else []) + ['-c:a', 'vorbis', '-strict', '-2',
                '-b:a', '160k', out])
     if err.strip():
         sys.exit(key + ': ' + err)
@@ -138,7 +142,7 @@ def main(wanted):
     with open(LOOPS, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(dict(sorted(loops.items())), f, indent='\t')
         f.write('\n')
-    for build in ('debug', 'release'):
+    for build in () if '--sin-builds' in sys.argv else ('debug', 'release'):
         music = os.path.join(ROOT, 'export', build, 'windows', 'bin', 'assets', 'shared', 'music')
         if not os.path.isdir(music):
             continue
@@ -150,4 +154,4 @@ def main(wanted):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    main([a for a in sys.argv[1:] if a != '--sin-builds'])

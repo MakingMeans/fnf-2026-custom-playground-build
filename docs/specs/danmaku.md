@@ -164,14 +164,13 @@ con el color del mundo y oscuro, como pidió el usuario), su música en `tools/p
 - Las **dos muñecas gigantes** de Alice (`boss_alicedoll_N`) son su bala al doble; la otra mitad de Youmu, su bala de espíritu, con `frames` en `partners`.
 - **Sin usar todavía**: las piezas que ningún patrón pide y Koishi, Mokou y Flandre.
 
-## Dos juegos de dibujos para el combate (23/12/2026)
+## Los dibujos del combate: solo los de Touhou (él, 26/12/2026)
 
-El usuario eligió pasar el combate a los sprites de Touhou 6 a 11 («B: todo de Touhou») **sin tirar los de GPT y Tales of Danmaku**: quiere probar los dos en el juego. Se cambia en Options → Visuals, **«Danmaku
-Sprites»** (`ClientPrefs.data.danmakuArt`, `Touhou` u `Original`; por defecto, Touhou), o con la tecla de FOCUS en «Outfit Select», que rehace la pantalla en el mismo traje. En pruebas, `-dm-art Original`.
+El 23/12 eligió pasar el combate a los sprites de Touhou 6 a 11 sin tirar los de GPT y Tales of Danmaku, con un ajuste para cambiarlos («Danmaku Sprites»). El 26/12 decidió: **solo los de Touhou**. El ajuste, la
+tecla en «Outfit Select» y `-dm-art` ya no existen. Los de antes están guardados fuera del juego, en `art/danmaku_original/` (y los de GPT, en `art/gpt_personajes/`): no borrarlos.
 
-- `DanmakuData.art(nombre)` da la imagen del juego elegido: `images/danmaku/` (Touhou) o `images/danmaku/original/`. En cada uno, `sprites.png/.xml`, `effects/`, `masterspark.png` y `wave.png`, con **los mismos
-  nombres**: ni los patrones, ni las vidas, ni los choques dependen de cuál esté puesto (`halfOf` da la caja de cada jefa por su nombre).
-- Las dos hojas van **al doble del campo** y `DmSprite.UNIT` (0,5) las pinta a un píxel de pantalla cada uno. Las de Touhou, suavizadas; las de antes, a píxel. Un píxel de Touhou son 0,8333 del campo (el suyo mide 384).
+- `DanmakuData.art(nombre)` da la imagen de combate: `images/danmaku/`, con `sprites.png/.xml`, `effects/`, `masterspark.png` y `wave.png`.
+- La hoja va **al doble del campo** y `DmSprite.UNIT` (0,5) las pinta a un píxel de pantalla cada uno. Las de Touhou, suavizadas; las de antes, a píxel. Un píxel de Touhou son 0,8333 del campo (el suyo mide 384).
 - Los hace `tools/danmaku_touhou.py`. Las hojas originales, en `art/touhou_combate/` (de la carpeta que preparó el usuario); la de pixel art, en `art/danmaku_pixel/` (la escribe `build_danmaku.py`). Lo que no
   tiene pareja en Touhou (piezas de Flandre, Koishi y Mokou, el hakkero, el farol, el reloj, las ranas y el aviso) sale del pixel art agrandado con Scale2x.
 - **Reimu y Marisa**, en el juego de Touhou, son **las de Touhou 11** (decisión del usuario, 23/12/2026 por la noche, después de probar las de GPT): Reimu de pelo negro y Marisa rubia (`hair`), con los trajes recoloreados
@@ -242,6 +241,7 @@ Elegidas por el usuario en las maquetas (01A tarjetas, 02A dos pasos, 03A alas, 
 - **Stage Select** (`ExtrasState`): la tela del menú de TH11 con el tono del castillo elegido (`DmCloth.tint`: el tono gira despacio de uno a otro). Una tarjeta por nivel: la elegida en color, más grande y con borde amarillo;
   las demás, en gris. Una **estrella por carta de hechizo**, llena si se ha capturado; el cartel **«Clear'd!»** si se ha ganado. A la derecha, la jefa, su apodo, HiScore, Best Time, Spell Cards, Tries y su música. Un castillo sin
   visitar sale como «? ? ? ? ?» y su jefa, en negro. Caben cinco (`VISIBLE`); con más, la lista se desplaza de una en una, con el contador «n / 14» y triángulos.
+- **El disparo se elige en Outfit Select**, con izquierda y derecha (`< Straight Needles >`), y la ventana de prueba lo enseña. Se guarda por jugable (`danmakuPlayer.<quien>Shot`, `DanmakuData.shotOf`/`pickShot`).
 - **Player Select y Outfit Select** (`DanmakuSelectState`): primero la jugable (izquierda y derecha), con su ficha, velocidad, disparo y bomba; luego su traje (arriba y abajo), con el retrato en ese color y una ventana donde dispara
   de verdad. Un traje sin comprar sale gris, con candado y «Sold by <dueño> in World N» (sale de `shop` en `gaster_shop/items.json`). BACK vuelve un paso; desde el primero, a EXTRAS o al menú previo del mapa.
   Orden de los trajes: el de siempre, Kourindou, PC-98 y los de color.
@@ -259,11 +259,13 @@ Elegidas por el usuario en las maquetas (01A tarjetas, 02A dos pasos, 03A alas, 
 | Velocidad (con FOCUS) | 150 (60) | 180 (70), en px de ToD por segundo |
 | Disparo de frente | Amuletos, 1 de daño | Estrellas, 1 de daño |
 | Orbes (uno por nivel de poder, hasta 4) | Yin-yang que **giran** (103°/s = 1,8 rad/s de ToD; ver abajo) con amuletos que persiguen, 0,2 | Hakkeros con láser recto, **0,4** (en ToD, 0,2: decisión apuntada) |
+| **Segundo disparo** (él, 26/12/2026) | **Straight Needles**: los yin-yang disparan agujas rectas (560 px/s, 0,36) en vez de amuletos que persiguen. Más daño, pero hay que ponerse debajo | **Magic Missiles**: un misil por hakkero cada 0,4 s, que acelera (de 60 a 460 px/s), pega 1,4 y al estallar 0,7 a lo que haya a 34 px |
+| **Su carta** | **Evil-Sealing Circle**: un círculo de 235 px alrededor suyo, 3,4 s, 55 de daño por segundo, que borra lo que entra | **Stardust Reverie**: cuatro brazos de estrellas durante 3,2 s, 60 por segundo por todo el campo; no la frena |
 | Bomba | **Fantasy Seal**: 12 sellos que giran 1,3 s y salen uno a uno hacia lo más cercano, 20 de daño, borran balas | **Master Spark**: 4 s de rayo, 50 de daño por segundo a todo lo que tenga delante; la frena al 30 % |
 | Trajes | Rojo, **Kourindou** y **PC-98** (gratis); azul (tienda de W3), verde (W8) y negro (W5) | Negro, **Kourindou** y **PC-98** (gratis); azul oscuro (W3), morado (W5) y verde (W6) |
 
 **Giro de los yin-yang** (22/12/2026, vuelve a petición del usuario; sustituye al «quietos» del mismo día): `DmPlayer.spin` suma `SPIN_SPEED` (103) × `dt` en
-`place` y se lo pone a `angle` de los cuatro a la vez; también en la vista previa de elegir jugable. Para que no tiemblen: el origen es el centro del dibujo y la
+`place` y se lo pone a `angle` de los cuatro a la vez; también en la vista previa de elegir jugable. Se perdió sin querer el 23/12, al meter los dibujos de Touhou 11, y volvió el 26/12/2026. Para que no tiemblen: el origen es el centro del dibujo y la
 posición (el centro del orbe) se redondea a pixel entero junto con la de la jugable, así el centro no se mueve y solo gira el dibujo. Los orbes de Marisa no giran (pasan sus cuatro fotogramas).
 Al girar sin suavizar, el borde de 12 px cambia de píxel entre fotogramas (es lo que ToD tiene con su canvas, solo que allí lo suaviza).
 

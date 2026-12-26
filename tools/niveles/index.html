@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niveles de plataformas</title>
+<style>
+:root {
+  color-scheme: dark;
+  --fondo: #15141b; --panel: #1d1c26; --alto: #272533; --linea: #373446; --texto: #eceaf3; --suave: #a9a5ba; --acento: #f2b84b; --tinta: #1b1407;
+  --mal: #ff8d8d; --bien: #7fd6a4; --foco: #ffd98a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font: 15px/1.45 system-ui, 'Segoe UI', sans-serif; background: var(--fondo); color: var(--texto); }
+body { margin: 0; height: 100vh; display: grid; grid-template: auto minmax(0, 1fr) / 252px minmax(0, 1fr) 292px; overflow: hidden; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+.boton { background: var(--alto); border: 1px solid var(--linea); border-radius: 7px; padding: 5px 11px; min-height: 34px; }
+.boton:hover:not(:disabled) { border-color: var(--suave); }
+.boton.fuerte { background: var(--acento); border-color: var(--acento); color: var(--tinta); font-weight: 600; }
+.suave { color: var(--suave); }
+header { grid-column: 1 / -1; background: var(--panel); border-bottom: 1px solid var(--linea); padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+header select { max-width: 330px; }
+header .hueco { flex: 1; }
+select, input[type=number], input[type=text] { background: var(--fondo); border: 1px solid var(--linea); border-radius: 7px; padding: 5px 8px; min-height: 34px; }
+#aviso { flex-basis: 100%; border-radius: 7px; padding: 7px 12px; background: #4a2323; color: #ffdcdc; }
+#aviso.bien { background: #1f3b2c; color: #cdf5dd; }
+aside { background: var(--panel); overflow-y: auto; padding: 10px 12px 40px; }
+#paleta { border-right: 1px solid var(--linea); }
+#panel { border-left: 1px solid var(--linea); }
+aside h2 { font-size: .86rem; color: var(--suave); font-weight: 600; margin: 14px 0 6px; }
+aside h2:first-child { margin-top: 0; }
+.cuadros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.cuadros button { background: #34313f; border: 1px solid var(--linea); border-radius: 7px; padding: 3px; height: 52px; display: grid; place-items: center; }
+.cuadros button:hover { border-color: var(--suave); }
+.cuadros button[aria-pressed=true], .modos button[aria-pressed=true] { border-color: var(--acento); background: #3a3020; }
+.cuadros canvas { image-rendering: pixelated; }
+.modos { display: grid; grid-template-columns: 1.5fr 1fr; gap: 5px; }
+.modos button { padding: 5px; }
+#que { min-height: 5.8em; margin: 10px 0 0; font-size: .92rem; }
+#que b { display: block; }
+#marco { position: relative; overflow: auto; background: #0c0b10; }
+#lienzo { position: sticky; left: 0; top: 0; display: block; image-rendering: pixelated; touch-action: none; }
+#suelo { position: absolute; left: 0; top: 0; pointer-events: none; }
+#pie { position: fixed; left: 264px; bottom: 12px; background: #1d1c26e6; border: 1px solid var(--linea); border-radius: 7px; padding: 4px 10px; font-size: .88rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+.campo { display: grid; grid-template-columns: 1fr 96px; gap: 8px; align-items: center; margin: 6px 0; }
+.campo.ancho { grid-template-columns: 1fr; gap: 2px; }
+.campo input, .campo select { width: 100%; min-width: 0; }
+.nota { font-size: .88rem; color: var(--suave); margin: 4px 0 8px; }
+.fila { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+dialog { background: var(--panel); color: var(--texto); border: 1px solid var(--linea); border-radius: 12px; padding: 20px; width: min(460px, 92vw); }
+dialog::backdrop { background: #000a; }
+dialog h2 { margin: 0 0 10px; font-size: 1.15rem; }
+dialog label { display: block; margin: 10px 0 3px; }
+dialog input, dialog select { width: 100%; }
+kbd { background: var(--alto); border: 1px solid var(--linea); border-radius: 4px; padding: 0 5px; font: inherit; font-size: .88em; }
+</style>
+</head>
+<body>
+<header>
+  <label class="suave" for="cual">Nivel</label>
+  <select id="cual"></select>
+  <button class="boton" id="nuevo">Nuevo</button>
+  <button class="boton" id="mas">Copias y mapa</button>
+  <span class="hueco"></span>
+  <button class="boton" id="deshacer" title="Ctrl + Z">Deshacer</button>
+  <button class="boton" id="rehacer" title="Ctrl + Y">Rehacer</button>
+  <label class="suave" for="zoom">Zoom</label>
+  <select id="zoom"><option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option><option value="4">×4</option></select>
+  <button class="boton" id="guardar" title="Ctrl + S">Guardar</button>
+  <button class="boton fuerte" id="probar">Probar desde el principio</button>
+  <button class="boton" id="desde" title="Pulsa y luego elige el sitio en el nivel">Probar desde aquí</button>
+  <div id="aviso" role="status" hidden></div>
+</header>
+<aside id="paleta" aria-label="Piezas">
+  <h2>Herramienta</h2>
+  <div class="modos">
+    <button class="boton" id="m-elegir" title="Tecla V">Elegir y mover</button>
+    <button class="boton" id="m-borrar" title="Tecla E">Borrar</button>
+  </div>
+  <div id="grupos"></div>
+  <p id="que"></p>
+</aside>
+<div id="marco" tabindex="0" aria-label="El nivel"><canvas id="lienzo"></canvas><div id="suelo"></div></div>
+<aside id="panel" aria-label="Detalles"></aside>
+<div id="pie" hidden></div>
+
+<dialog id="d-nuevo"><form method="dialog">
+  <h2>Nivel nuevo</h2>
+  <label for="n-nombre">Nombre (en inglés: lo ve el jugador)</label><input type="text" id="n-nombre" maxlength="60" required>
+  <label for="n-id">Nombre de archivo</label><input type="text" id="n-id" maxlength="24" pattern="[a-z][a-z0-9_]*" required>
+  <label for="n-de">Empezar con</label><select id="n-de"></select>
+  <div class="fila"><button class="boton fuerte" value="si">Crear</button><button class="boton" value="no" formnovalidate>Cancelar</button></div>
+</form></dialog>
+<dialog id="d-mas"><h2 id="mas-titulo"></h2>
+  <div id="mas-poner"><p class="nota">Tu nivel sale en el mapa cuando ocupa el sitio de uno de los doce. El que había se guarda como copia.</p>
+    <label for="p-sitio">Ponerlo en lugar de</label><select id="p-sitio"></select>
+    <div class="fila"><button class="boton" id="poner">Ponerlo ahí</button></div></div>
+  <label for="c-copia">Volver a una copia</label><select id="c-copia"></select>
+  <div class="fila"><button class="boton" id="volver">Volver a esa</button><button class="boton" id="borrar-nivel">Borrar este nivel</button></div>
+  <form method="dialog"><button class="boton">Cerrar</button></form>
+</dialog>
+
+<script>
+'use strict';
+const LLAVE = '{{LLAVE}}', T = 16, $ = id => document.getElementById(id);
+const COLOR = {y: 'yellow', g: 'green', r: 'red', b: 'blue', o: 'orange', p: 'purple', n: 'brown', k: 'black'};
+const NOMBRE = {yellow: 'amarillo', green: 'verde', red: 'rojo', blue: 'azul', orange: 'naranja', purple: 'morado', brown: 'marrón', black: 'negro'};
+// ------------------------------------------------------------------ lo que hay para poner
+const CASILLAS = [
+  ['#', 'Tierra', 'Suelo y paredes. Arrastra para pintar; con Mayús, un rectángulo entero.'],
+  ['=', 'Tabla', 'Se atraviesa saltando desde abajo. De 2 a 5 casillas seguidas.'],
+  ['A', 'Pinchos hacia arriba', 'Tocarlos mata. Van en la casilla de encima del suelo.'],
+  ['V', 'Pinchos que cuelgan', 'Tocarlos mata. Van debajo de un techo.'],
+  ['R', 'Pinchos a la derecha', 'Tocarlos mata. Para una pared que queda a su izquierda.'],
+  ['L', 'Pinchos a la izquierda', 'Tocarlos mata. Para una pared que queda a su derecha.'],
+  ['^', 'Muelle', 'Lanza hacia arriba.'],
+  ['>', 'Muelle de pared, a la derecha', 'Lanza hacia la derecha a quien toca su cara.'],
+  ['<', 'Muelle de pared, a la izquierda', 'Lanza hacia la izquierda.'],
+  ['1', 'Bloque de casete azul', 'Se turna con el rosa al compás de la música. El compás se pone en los datos del nivel.'],
+  ['2', 'Bloque de casete rosa', 'Está cuando el azul no está.'],
+  ['C', 'Punto de control', 'Si BF muere, vuelve aquí. En la casilla de encima del suelo.'],
+  ['$', 'Moneda', 'No da nada: dice por dónde se va. Queda bien en grupos: tres en arco sobre un salto, en fila por el suelo o en columna hacia arriba.'],
+  ['S', 'Donde empieza BF', 'Solo hay uno: al ponerlo se mueve.'],
+  ['*', 'La meta', 'La puerta o el botón, según los datos del nivel. Solo hay una.'],
+  ...Object.entries(COLOR).map(([k, c]) => [k, 'Bloque ' + NOMBRE[c], `Solo se pisa si el jugador ya ha pulsado el interruptor ${NOMBRE[c]}.`])];
+const PIEZAS = {
+  slide: ['Plataforma que va y viene', 'Arrastra su sombra para decir hasta dónde llega.', {w: 3, dx: 5, dy: 0, period: 260, phase: 0}],
+  crumble: ['Suelo que cede', 'Se cae al poco de pisarlo y vuelve a salir.', {w: 3}],
+  log: ['Tronco', 'Se hunde con el peso de BF.', {w: 3}],
+  bridge: ['Puente de tablas', 'Quieto, hasta que Raymond lo corta (se elige en los datos del nivel) y se cae tabla a tabla.', {w: 8}],
+  fall: ['Bloque que se cae', 'Tiembla al pisarlo y se cae entero. Si cae encima, aplasta.', {w: 3, h: 2}],
+  zip: ['Bloque que arranca', 'Al pisarlo sale de golpe hasta su sombra. Saltando en marcha se llega muy lejos.', {w: 3, dx: 8, dy: 0}],
+  mover: ['Bloque con flecha', 'Se monta, avanza solo hasta su sombra y se dirige con arriba y abajo.', {w: 3, dx: 10}],
+  cloud: ['Nube azul', 'Se hunde y sube: saltando cuando sube se llega muy alto.', {w: 2}],
+  puff: ['Nube rosa', 'Aguanta una sola vez.', {w: 2}],
+  crystal: ['Cristal', 'Da un salto más en el aire.', {w: 1}],
+  bubble: ['Burbuja', 'Mete a BF y lo dispara hacia donde se pulse.', {w: 1}],
+  feather: ['Pluma', 'BF vuela un rato hecho una bola.', {w: 1}],
+  creep: ['Suelo que solo se pisa una vez', 'Al dejarlo le salen tentáculos, y tocarlos mata. Va en la casilla del suelo, no encima.', {w: 3}],
+  key: ['Llave', 'Abre una puerta cerrada.', {w: 1}],
+  lock: ['Puerta cerrada', 'Se abre con una llave. Ocupa dos por dos.', {w: 2, h: 2}],
+  touch: ['Interruptor', 'Al tocar todos los de su grupo se abre la compuerta de ese grupo.', {w: 1, group: 1}],
+  gate: ['Compuerta', 'Se desliza hasta su sombra cuando se tocan los interruptores de su grupo.', {w: 2, h: 3, dx: 0, dy: -3, group: 1}],
+  skewer: ['Pilar con púas', 'Cae de golpe hasta su sombra y vuelve despacio. Tocarlo mata. Con la sombra por encima, sale del suelo.', {w: 3, h: 6, dy: 5, period: 190, phase: 0}],
+  press: ['Bloque con cara', 'Como el pilar, pero es sólido: solo mata si aplasta contra algo.', {w: 3, h: 3, dx: 0, dy: 4, period: 190, phase: 0}]
+};
+const LIMITES = {slide: [2, 5], crumble: [2, 5], log: [2, 5], bridge: [3, 60], fall: [1, 12, 1, 8], zip: [2, 6], mover: [2, 6], creep: [1, 40], gate: [1, 12, 1, 12], skewer: [3, 3, 2, 40], press: [2, 6, 2, 6]};
+
+// ------------------------------------------------------------------ estado
+let DATOS, nivel, ident = '', guardado = '', hechos = [], vueltos = [], copias = [];
+let pincel = null, modo = 'elegir', elegido = null, zona = null, pegado = null, raton = null, gesto = null, esperando = false, zoom = 2, sucio = true, terreno = null;
+const ARTE = {}, HOJAS = {};
+
+async function pide(donde, cuerpo) {
+  const r = await fetch(donde, cuerpo ? {method: 'POST', headers: {'X-Llave': LLAVE}, body: JSON.stringify(cuerpo)} : {});
+  const d = await r.json().catch(() => ({error: 'La ventana negra del editor está cerrada: vuelve a abrir niveles.bat.'}));
+  if (!r.ok) throw Error(d.error);
+  return d;
+}
+let quitaAviso;
+function avisa(texto, bien) {
+  clearTimeout(quitaAviso);
+  $('aviso').hidden = !texto;
+  $('aviso').className = bien ? 'bien' : '';
+  $('aviso').textContent = texto || '';
+  if (texto && bien) quitaAviso = setTimeout(() => $('aviso').hidden = true, 4000);
+}
+const intenta = hace => async (...a) => {
+  try { await hace(...a); }
+  catch (e) { avisa(e instanceof TypeError && /fetch/i.test(e.message) ? 'La ventana negra del editor está cerrada: vuelve a abrir niveles.bat.' : e.message); }
+};
+
+// ------------------------------------------------------------------ dibujos: los mismos trozos que el juego (PlatformState)
+function carga(nombre) {
+  return ARTE[nombre] ??= new Promise(si => { const i = new Image(); i.onload = () => { ARTE[nombre].img = i; si(i); }; i.onerror = () => si(null); i.src = `/arte/${nombre}.png`; });
+}
+const img = nombre => { const p = ARTE[nombre]; if (!p) { carga(nombre).then(() => { terreno = null; pinta(); }); return null; } return p.img; };
+async function cargaHoja(nombre) {
+  const [xml] = await Promise.all([fetch(`/arte/${nombre}.xml`).then(r => r.text()), carga(nombre)]);
+  HOJAS[nombre] = {};
+  for (const s of new DOMParser().parseFromString(xml, 'text/xml').querySelectorAll('SubTexture')) {
+    const n = k => +(s.getAttribute(k) || 0);
+    HOJAS[nombre][s.getAttribute('name')] = {x: n('x'), y: n('y'), w: n('width'), h: n('height'), fx: n('frameX'), fy: n('frameY'), fw: n('frameWidth') || n('width'), fh: n('frameHeight') || n('height')};
+  }
+}
+function pieza(g, hoja, nombre, x, y, voltea) {
+  const f = HOJAS[hoja]?.[nombre + '0000'], i = img(hoja);
+  if (!f || !i) return {w: 16, h: 16};
+  if (voltea) { g.save(); g.translate(x * 2 + f.fw, 0); g.scale(-1, 1); }
+  g.drawImage(i, f.x, f.y, f.w, f.h, x - f.fx, y - f.fy, f.w, f.h);
+  if (voltea) g.restore();
+  return {w: f.fw, h: f.fh};
+}
+const mide = (hoja, nombre) => HOJAS[hoja]?.[nombre + '0000'] || {fw: 16, fh: 16};
+function trozoTierra(g, arte, x, y, iz, de, ar, ab) {
+  for (let qy = 0; qy < 2; qy++) for (let qx = 0; qx < 2; qx++) {
+    const fx = 8 * (!iz && (qx == 0 || de) ? qx : !de && (qx == 1 || iz) ? 4 + qx : 2 + qx);
+    const fy = 8 * (!ar && (qy == 0 || ab) ? qy : !ab && (qy == 1 || ar) ? 4 + qy : 2 + qy);
+    g.drawImage(arte, fx, fy, 8, 8, x + qx * 8, y + qy * 8, 8, 8);
+  }
+}
+function trozoCeleste(g, cual, x, y, iz, de, ar, ab) {
+  const arte = img('platform/celeste_tiles');
+  if (arte) for (let qy = 0; qy < 2; qy++) for (let qx = 0; qx < 2; qx++)
+    g.drawImage(arte, cual * 24 + 8 * (qx == 0 ? (iz ? 1 : 0) : (de ? 1 : 2)), 8 * (qy == 0 ? (ar ? 1 : 0) : (ab ? 1 : 2)), 8, 8, x + qx * 8, y + qy * 8, 8, 8);
+}
+function bloque(g, cual, x, y, w, h) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) trozoCeleste(g, cual, x + i * T, y + j * T, i > 0, i < w - 1, j > 0, j < h - 1); }
+function lienzoDe(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+const TENIDOS = {};
+function casete(g, char, x, y, iz, de, ar, ab) {
+  const clave = char + +iz + +de + +ar + +ab;
+  if (!TENIDOS[clave]) {
+    if (!img('platform/celeste_tiles')) return;
+    const c = TENIDOS[clave] = lienzoDe(T, T), k = c.getContext('2d');
+    trozoCeleste(k, 0, 0, 0, iz, de, ar, ab);
+    k.globalCompositeOperation = 'multiply'; k.fillStyle = char == '1' ? '#49aaf0' : '#f049be'; k.fillRect(0, 0, T, T);
+  }
+  g.drawImage(TENIDOS[clave], x, y);
+}
+const en = (x, y) => nivel.rows[y]?.[x] ?? '';
+const llenos = () => $('p-llenos')?.value == 'todos' ? DATOS.colores : $('p-llenos')?.value == 'negro' ? ['black'] : [];
+function pintaTerreno() {
+  const alto = nivel.rows.length, ancho = nivel.rows[0].length, c = lienzoDe(ancho * T, alto * T), g = c.getContext('2d'), arte = img('platform/' + nivel.theme);
+  if (!arte) return null;
+  const tierra = (x, y) => y >= alto || y >= 0 && en(Math.max(0, Math.min(ancho - 1, x)), y) == '#';
+  for (const h of nivel.hills || []) pintaColina(g, arte, h, alto);
+  for (let y = 0; y < alto; y++) for (let x = 0; x < ancho; x++) {
+    const q = en(x, y), px = x * T, py = y * T;
+    if (q == '#') {
+      trozoTierra(g, arte, px, py, tierra(x - 1, y), tierra(x + 1, y), tierra(x, y - 1), tierra(x, y + 1));
+      for (let qy = 0; qy < 2; qy++) for (let qx = 0; qx < 2; qx++) {
+        const dx = qx * 2 - 1, dy = qy * 2 - 1;
+        if (tierra(x + dx, y) && tierra(x, y + dy) && !tierra(x + dx, y + dy)) g.drawImage(arte, 48 + qx * 8, qy * 8, 8, 8, px + qx * 8, py + qy * 8, 8, 8);
+      }
+    }
+    else if (q == '=') { if (en(x - 1, y) != '=') { let w = 1; while (en(x + w, y) == '=') w++; tabla(g, nivel.plank, w, px, py); } }
+    else if (q != '.') casilla(g, q, px, py, x, y);
+  }
+  return c;
+}
+function pintaColina(g, arte, h, alto) {
+  for (let f = 0; f < (alto - h.y) * 2; f++) for (let c = 0; c < h.w * 2; c++)
+    g.drawImage(arte, 64 + (c == 0 ? 0 : c == h.w * 2 - 1 ? 24 : 8 + (c - 1) % 2 * 8), f < 2 ? f * 8 : 16 + f % 2 * 8, 8, 8, h.x * T + c * 8, h.y * T + f * 8, 8, 8);
+}
+const tabla = (g, estilo, w, x, y) => pieza(g, 'platform/things', `${estilo}_${Math.max(2, Math.min(5, w))}`, x, y);
+function casilla(g, q, px, py, x = -9, y = -9) {
+  const vec = (dx, dy) => x < -5 ? false : en(x + dx, y + dy) == q;
+  if ('AVLR'.includes(q)) pieza(g, 'platform/things', 'spike_' + q, px, py);
+  else if (q == '^') pieza(g, 'platform/things', 'spring', px, py);
+  else if (q == '<' || q == '>') {
+    const arte = img('platform/' + nivel.theme);
+    if (arte) trozoTierra(g, arte, px, py, en(x - 1, y) == '#', en(x + 1, y) == '#', vec(0, -1), vec(0, 1));
+    pieza(g, 'platform/celeste', 'wallspring', px + (q == '>' ? T : -T), py, q == '<');
+  }
+  else if (q == '1' || q == '2') casete(g, q, px, py, vec(-1, 0), vec(1, 0), vec(0, -1), vec(0, 1));
+  else if (q == '$') pieza(g, 'platform/coin', 'coin', px, py);
+  else if (q == 'C') pieza(g, 'platform/celeste', 'flag', px - 11, py + T - 32);
+  else if (q == 'S') { const m = mide('platform/bf', 'MarioIdle'); pieza(g, 'platform/bf', 'MarioIdle', px + 5 - m.fw / 2, py + T - m.fh); }
+  else if (q == 'B') pieza(g, 'cards/switch', nivel.color || 'yellow', px, py - T);
+  else if (q == 'D') { const n = 'door_' + (HOJAS['platform/things']?.[`door_${ident}0000`] ? ident : 'uprising'), m = mide('platform/things', n); pieza(g, 'platform/things', n, px + 8 - m.fw / 2, py + T - m.fh); }
+  else if (COLOR[q]) pieza(g, 'cards/blocks', (llenos().includes(COLOR[q]) ? '' : 'empty_') + COLOR[q], px, py);
+}
+/** Una pieza en su sitio; `t` con x e y en casillas. */
+function dibuja(g, t) {
+  const x = t.x * T, y = t.y * T, c = 'platform/celeste', h = t.h || 1, ancho = t.w * T, alto = h * T;
+  const icono = (n, dx = 0) => { const m = mide(c, n); pieza(g, c, n, Math.round(x + (ancho - m.fw) / 2), Math.round(y + (alto - m.fh) / 2), dx < 0); };
+  switch (t.kind) {
+    case 'crumble': case 'log': return tabla(g, t.kind, t.w, x, y);
+    case 'bridge': for (let i = 0; i < t.w * 2; i++) pieza(g, 'platform/things', 'bridge', x + i * 8, y); return;
+    case 'slide': return tabla(g, nivel.plank, t.w, x, y);
+    case 'fall': {
+      const arte = img('platform/' + nivel.theme);
+      if (arte) for (let j = 0; j < h; j++) for (let i = 0; i < t.w; i++) trozoTierra(g, arte, x + i * T, y + j * T, i > 0, i < t.w - 1, j > 0, j < h - 1);
+      g.fillStyle = '#100808';
+      for (let k = 0; k < t.w; k++) for (let i = 0, cx = k * T + 4 + k * 7 % 6; i < Math.min(12, alto - 6); i++) { g.fillRect(x + cx, y + 3 + i, 1, 1); if (i % 3 == 2) cx += (i + k) % 2 ? -2 : 2; }
+      return;
+    }
+    case 'zip': return pieza(g, c, `zip${Math.max(2, Math.min(6, t.w))}_`, x, y);
+    case 'crystal': case 'key': return pieza(g, c, t.kind, x, y);
+    case 'bubble': case 'feather': return pieza(g, c, t.kind, x - 8, y - 8);
+    case 'cloud': case 'puff': return pieza(g, c, t.kind, x - 8, y - 5);
+    case 'lock': return pieza(g, c, 'lock', x - 32, y - 16);
+    case 'touch': pieza(g, c, 'touch_box', x - 2, y - 2); return icono('touch_icon');
+    case 'gate': bloque(g, 2, x, y, t.w, h); return icono('gate_icon');
+    case 'mover': bloque(g, 3, x, y, t.w, 1); return icono('arrow', t.dx);
+    case 'press': bloque(g, 4, x, y, t.w, h); return icono('face_rest');
+    case 'creep': {
+      g.fillStyle = '#6a1e48'; g.fillRect(x, y, ancho, 2); g.fillStyle = '#b03a68';
+      for (let i = 0; i < ancho; i++) if ((i * 7 + (i / 3 | 0) * 5) % 9 < 3) g.fillRect(x + i, y - 1, 1, 1);
+      g.globalAlpha *= .45; for (let k = 0; k < t.w; k++) pieza(g, c, 'creep', x + k * T, y - 12); g.globalAlpha /= .45;
+      return;
+    }
+    case 'skewer': {
+      const s = 'platform/things', sube = t.dy < 0;
+      g.save(); g.beginPath(); g.rect(x, y + (sube ? T : 0), 48, alto - T); g.clip();
+      for (let j = sube ? T : alto - T - 32; sube ? j < alto : j > -32; j += sube ? 32 : -32) pieza(g, s, 'skewer_body', x, y + j);
+      g.restore();
+      return pieza(g, s, sube ? 'skewer_up' : 'skewer_down', x, y + (sube ? 0 : alto - T));
+    }
+  }
+}
+
+// ------------------------------------------------------------------ la vista
+const marco = $('marco'), lienzo = $('lienzo'), G = lienzo.getContext('2d');
+function pinta() { if (!sucio) { sucio = true; requestAnimationFrame(cuadro); } }
+const llega = t => 'dx' in PIEZAS[t.kind][2] || 'dy' in PIEZAS[t.kind][2];
+const cajaDe = t => ({x: t.x, y: t.y, w: t.w, h: t.h || 1});
+function cuadro() {
+  sucio = false;
+  if (!nivel) return;
+  const W = marco.clientWidth, H = marco.clientHeight, alto = nivel.rows.length, ancho = nivel.rows[0].length;
+  if (lienzo.width != W || lienzo.height != H) { lienzo.width = W; lienzo.height = H; }
+  $('suelo').style.width = ancho * T * zoom + 'px'; $('suelo').style.height = alto * T * zoom + 'px';
+  terreno ??= pintaTerreno();
+  G.setTransform(1, 0, 0, 1, 0, 0);
+  G.imageSmoothingEnabled = false;
+  G.fillStyle = '#0c0b10'; G.fillRect(0, 0, W, H);
+  const cielo = img(`platform/backs/${nivel.back}_sky`); // quieto, como en el juego
+  if (cielo) { const k = Math.max(W / cielo.width, H / cielo.height); G.globalAlpha = .55; G.drawImage(cielo, 0, 0, cielo.width * k, cielo.height * k); G.globalAlpha = 1; }
+  G.setTransform(zoom, 0, 0, zoom, -Math.round(marco.scrollLeft), -Math.round(marco.scrollTop));
+  G.fillStyle = '#0c0b10'; G.fillRect(ancho * T, 0, 9999, alto * T + 9999); G.fillRect(0, alto * T, ancho * T, 9999);
+  G.save(); G.beginPath(); G.rect(0, 0, ancho * T, alto * T); G.clip();
+  const piezas = nivel.things;
+  for (const t of piezas) if (t.kind == 'skewer') dibuja(G, t);
+  if (terreno) G.drawImage(terreno, 0, 0);
+  const frente = nivel.front && img('platform/front_' + nivel.front);
+  for (const t of piezas) if (t.kind != 'skewer') dibuja(G, t);
+  if (frente) { G.globalAlpha = .8; for (let x = 0; x < ancho * T; x += frente.width) G.drawImage(frente, x, alto * T - frente.height); G.globalAlpha = 1; }
+  // el viento
+  for (const v of nivel.winds || []) {
+    G.fillStyle = '#a0d8ff22'; G.fillRect(v.x * T, v.y * T, v.w * T, v.h * T);
+    G.strokeStyle = '#a0d8ff88'; G.lineWidth = 1 / zoom; G.strokeRect(v.x * T, v.y * T, v.w * T, v.h * T);
+    const l = Math.hypot(v.vx, v.vy) || 1, ux = v.vx / l * 10, uy = v.vy / l * 10;
+    for (let y = v.y * T + 24; y < (v.y + v.h) * T; y += 48) for (let x = v.x * T + 24; x < (v.x + v.w) * T; x += 48) flecha(x - ux / 2, y - uy / 2, x + ux / 2, y + uy / 2, '#c8eaff');
+  }
+  // hasta donde llegan las que se mueven
+  for (const t of piezas) if (llega(t) && (t.dx || t.dy)) {
+    const f = {...t, x: t.x + (t.dx || 0), y: t.y + (t.dy || 0)}, h = (t.h || 1) * T / 2;
+    G.globalAlpha = t == elegido ? .6 : .3; dibuja(G, {...f, dx: t.dx, dy: t.dy}); G.globalAlpha = 1;
+    flecha((t.x + t.w / 2) * T, t.y * T + h, (f.x + t.w / 2) * T, f.y * T + h, t == elegido ? '#f2b84b' : '#ffffff66');
+  }
+  if (zoom > 1) {
+    G.lineWidth = 1 / zoom; G.strokeStyle = '#ffffff14'; G.beginPath();
+    for (let x = 0; x <= ancho; x++) { G.moveTo(x * T, 0); G.lineTo(x * T, alto * T); }
+    for (let y = 0; y <= alto; y++) { G.moveTo(0, y * T); G.lineTo(ancho * T, y * T); }
+    G.stroke();
+  }
+  for (const [c, x] of [['#ff9a5c', nivel.event?.at], ['#ff9a5c', nivel.scene], ['#ff6060', nivel.limit]]) if (x != null) { G.fillStyle = c; G.fillRect(x * T, 0, 1.5, alto * T); }
+  if (nivel.race) { G.strokeStyle = '#ffe07a'; G.lineWidth = 1.5; G.setLineDash([4, 3]); G.strokeRect(nivel.race.x * T - 8, (nivel.race.y - 2) * T, T + 16, 3 * T); G.setLineDash([]); }
+  G.restore();
+  const marca = (c, color) => { G.strokeStyle = color; G.lineWidth = 2 / zoom; G.strokeRect(c.x * T, c.y * T, c.w * T, c.h * T); };
+  if (elegido) {
+    const c = elegido.vx != null ? elegido : 'kind' in elegido ? cajaDe(elegido) : {...elegido, h: alto - elegido.y};
+    marca(c, '#f2b84b');
+    for (const a of asas()) { G.fillStyle = a.que == 'llega' ? '#8fb8ff' : '#f2b84b'; G.fillRect(a.x * T - 4 / zoom, a.y * T - 4 / zoom, 8 / zoom, 8 / zoom); }
+  }
+  if (zona) { G.fillStyle = '#8fb8ff22'; G.fillRect(zona.x * T, zona.y * T, zona.w * T, zona.h * T); marca(zona, '#8fb8ff'); }
+  if (gesto?.que == 'mueve-zona') marca({...zona, x: zona.x + gesto.dx, y: zona.y + gesto.dy}, '#f2b84b');
+  if (gesto?.que == 'cuadro') marca(entre(gesto.desde, raton), pincel && modo == 'pincel' ? '#f2b84b' : '#ff8d8d');
+  if (raton && !gesto) {
+    if (esperando) marca({x: raton.x, y: 0, w: 1, h: alto}, '#7fd6a4');
+    else if (modo == 'pincel' && pincel) {
+      G.globalAlpha = .65;
+      if (pincel.pieza == 'viento') marca({x: raton.x, y: raton.y, w: 3, h: 8}, '#c8eaff');
+      else if (pincel.pieza == 'colina') marca({x: raton.x, y: raton.y, w: 6, h: alto - raton.y}, '#c8eaff');
+      else if (pincel.pieza) dibuja(G, {kind: pincel.pieza, x: raton.x, y: raton.y, ...PIEZAS[pincel.pieza][2]});
+      else muestra(G, pincel.casilla, raton.x * T, raton.y * T);
+      G.globalAlpha = 1;
+      if (pincel.casilla) marca({x: raton.x, y: raton.y, w: 1, h: 1}, '#f2b84b');
+    }
+    else marca({x: raton.x, y: raton.y, w: 1, h: 1}, modo == 'borrar' ? '#ff8d8d' : '#ffffff66');
+    if ($('p-salto')?.checked) salto(raton);
+  }
+}
+function flecha(x1, y1, x2, y2, color) {
+  const a = Math.atan2(y2 - y1, x2 - x1); G.strokeStyle = color; G.lineWidth = 1.2; G.beginPath(); G.moveTo(x1, y1); G.lineTo(x2, y2);
+  for (const d of [2.6, -2.6]) { G.moveTo(x2, y2); G.lineTo(x2 + Math.cos(a + d) * 5, y2 + Math.sin(a + d) * 5); } G.stroke();
+}
+/** Hasta donde llega un salto desde el borde de esa casilla: corriendo (amarillo) y andando (blanco), a los dos lados. Los numeros, de PlatformWorld. */
+function salto(p) {
+  for (const [vx, vy, color] of [[576, 1434, '#f2b84b'], [320, 1370, '#ffffffaa']]) for (const lado of [1, -1]) {
+    let x = (p.x + (lado > 0 ? 1 : 0)) * T * 256, y = p.y * T * 256, v = -vy;
+    G.strokeStyle = color; G.lineWidth = 1; G.beginPath(); G.moveTo(x / 256, y / 256);
+    for (let i = 0; i < 120 && y < (p.y + 8) * T * 256; i++) { x += vx * lado; y += v; v = Math.min(1024, v + 48); G.lineTo(x / 256, y / 256); }
+    G.stroke();
+  }
+}
+function muestra(g, q, x, y) {
+  if (q == '*') q = nivel.goal == 'door' ? 'D' : 'B';
+  if (q == '#') { const a = img('platform/' + nivel.theme); if (a) trozoTierra(g, a, x, y, false, false, false, false); }
+  else if (q == '=') tabla(g, nivel.plank, 2, x, y);
+  else casilla(g, q, x, y);
+}
+
+// ------------------------------------------------------------------ cambios
+function foto() { return JSON.stringify(nivel); }
+function apunta(antes) {
+  if (antes == foto()) return;
+  hechos.push(antes); if (hechos.length > 200) hechos.shift();
+  vueltos = [];
+  cambia();
+}
+function cambia() { terreno = null; botones(); pinta(); }
+/** Hace un cambio y lo apunta para deshacer. */
+function haz(que) { const antes = foto(); que(); apunta(antes); }
+function deshaz(de, a) {
+  if (!de.length) return;
+  a.push(foto()); nivel = JSON.parse(de.pop()); elegido = zona = null; cambia(); panel();
+}
+function pon(x, y, q) {
+  if (y < 0 || y >= nivel.rows.length || x < 0 || x >= nivel.rows[0].length) return;
+  if (q == '*') q = nivel.goal == 'door' ? 'D' : 'B';
+  if ('SBD'.includes(q)) nivel.rows = nivel.rows.map(f => f.replaceAll(q, '.'));
+  const f = nivel.rows[y];
+  if (f[x] != q) { nivel.rows[y] = f.slice(0, x) + q + f.slice(x + 1); terreno = null; }
+}
+const entre = (a, b) => ({x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x) + 1, h: Math.abs(a.y - b.y) + 1});
+const dentro = (p, c) => p.fx >= c.x && p.fx < c.x + c.w && p.fy >= c.y && p.fy < c.y + c.h;
+function queHay(p) {
+  for (let i = nivel.things.length - 1; i >= 0; i--) if (dentro(p, cajaDe(nivel.things[i]))) return nivel.things[i];
+  if (en(p.x, p.y) != '.' && en(p.x, p.y) != '') return null; // la casilla va por delante
+  const colinas = nivel.hills || [];
+  for (let i = colinas.length - 1; i >= 0; i--) if (dentro(p, {...colinas[i], h: 1})) return colinas[i];
+  for (const v of nivel.winds || []) if (dentro(p, v)) return v;
+  return null;
+}
+function quita(t) {
+  nivel.things = nivel.things.filter(o => o != t);
+  if (nivel.hills) nivel.hills = nivel.hills.filter(o => o != t);
+  if (nivel.winds) nivel.winds = nivel.winds.filter(o => o != t);
+  if (elegido == t) elegido = null;
+}
+/** Los cuadritos de los que se tira: el tamano y hasta donde llega. */
+function asas() {
+  if (!elegido) return [];
+  const t = elegido, l = [];
+  if (t.vx != null) return [{que: 'tam', x: t.x + t.w, y: t.y + t.h}];
+  if (!('kind' in t)) return [{que: 'tam', x: t.x + t.w, y: t.y + 1}];
+  const m = LIMITES[t.kind], h = t.h || 1;
+  if (m && (m[1] > m[0] || m[3])) l.push({que: 'tam', x: t.x + t.w, y: t.y + h});
+  if (llega(t)) l.push({que: 'llega', x: t.x + (t.dx || 0) + t.w / 2, y: t.y + (t.dy || 0) + h / 2});
+  return l;
+}
+function sitio(e) {
+  const r = lienzo.getBoundingClientRect(), fx = (e.clientX - r.left + marco.scrollLeft) / zoom / T, fy = (e.clientY - r.top + marco.scrollTop) / zoom / T;
+  return {fx, fy, x: Math.floor(fx), y: Math.floor(fy)};
+}
+const limita = (v, a, b) => Math.max(a, Math.min(b, v));
+
+lienzo.addEventListener('contextmenu', e => e.preventDefault());
+lienzo.addEventListener('pointerdown', e => {
+  if (!nivel) return;
+  marco.focus({preventScroll: true});
+  const p = raton = sitio(e);
+  lienzo.setPointerCapture(e.pointerId);
+  if (e.button == 1 || e.altKey) { gesto = {que: 'mano', x: e.clientX, y: e.clientY, sx: marco.scrollLeft, sy: marco.scrollTop}; e.preventDefault(); return; }
+  if (esperando) { esperando = false; botones(); prueba(p.x); return; }
+  const antes = foto();
+  if (e.button == 2 || modo == 'borrar') {
+    if (e.shiftKey) { gesto = {que: 'cuadro', desde: p, antes, q: '.'}; return; }
+    const t = queHay(p);
+    if (t) { quita(t); terreno = null; gesto = {que: 'nada', antes}; panel(); }
+    else { gesto = {que: 'pinta', q: '.', antes, ult: p}; pon(p.x, p.y, '.'); }
+  }
+  else if (modo == 'pincel' && pincel.casilla) {
+    if (e.shiftKey && !'SC*'.includes(pincel.casilla)) gesto = {que: 'cuadro', desde: p, antes, q: pincel.casilla};
+    else { gesto = {que: 'pinta', q: pincel.casilla, antes, ult: p}; pon(p.x, p.y, pincel.casilla); }
+  }
+  else if (modo == 'pincel') {
+    const k = pincel.pieza;
+    if (k == 'viento') (nivel.winds ||= []).push(elegido = {x: p.x, y: p.y, w: 3, h: 8, vx: 0, vy: -110});
+    else if (k == 'colina') (nivel.hills ||= []).push(elegido = {x: p.x, y: p.y, w: 6});
+    else nivel.things.push(elegido = {kind: k, x: p.x, y: p.y, ...PIEZAS[k][2]});
+    terreno = null; zona = null;
+    elige('elegir');
+    gesto = {que: 'mueve', antes, fx: p.fx, fy: p.fy, x: elegido.x, y: elegido.y};
+  }
+  else {
+    const asa = asas().find(a => Math.abs(a.x - p.fx) * T * zoom < 9 && Math.abs(a.y - p.fy) * T * zoom < 9);
+    if (asa) gesto = {que: asa.que, antes, fx: p.fx, fy: p.fy, de: {...elegido}};
+    else if (zona && dentro(p, zona)) gesto = {que: 'mueve-zona', antes, x: p.x, y: p.y, dx: 0, dy: 0};
+    else {
+      elegido = queHay(p); zona = null;
+      gesto = elegido ? {que: 'mueve', antes, fx: p.fx, fy: p.fy, x: elegido.x, y: elegido.y} : {que: 'zona', desde: p};
+      panel();
+    }
+  }
+  pinta();
+});
+lienzo.addEventListener('pointermove', e => {
+  if (!nivel) return;
+  const p = raton = sitio(e), g = gesto;
+  $('pie').hidden = false;
+  $('pie').textContent = `columna ${p.x}, altura ${nivel.rows.length - 1 - p.y}`;
+  if (g) {
+    const dx = Math.round(p.fx - g.fx), dy = Math.round(p.fy - g.fy);
+    if (g.que == 'mano') { marco.scrollLeft = g.sx + g.x - e.clientX; marco.scrollTop = g.sy + g.y - e.clientY; }
+    else if (g.que == 'pinta') { // sin huecos aunque se vaya deprisa
+      const n = Math.max(Math.abs(p.x - g.ult.x), Math.abs(p.y - g.ult.y), 1);
+      for (let i = 1; i <= n; i++) pon(Math.round(g.ult.x + (p.x - g.ult.x) * i / n), Math.round(g.ult.y + (p.y - g.ult.y) * i / n), g.q);
+      g.ult = p;
+    }
+    else if (g.que == 'mueve') { elegido.x = g.x + dx; elegido.y = g.y + dy; if (!('kind' in elegido)) terreno = null; }
+    else if (g.que == 'tam') {
+      const m = 'kind' in elegido ? LIMITES[elegido.kind] : elegido.vx != null ? [1, 500, 1, 160] : [2, 120];
+      elegido.w = limita(g.de.w + dx, m[0], m[1]);
+      if (m[2]) elegido.h = limita((g.de.h || 1) + dy, m[2], m[3]);
+      if (!('kind' in elegido)) terreno = null;
+    }
+    else if (g.que == 'llega') { const c = PIEZAS[elegido.kind][2]; if ('dx' in c) elegido.dx = g.de.dx + dx; if ('dy' in c) elegido.dy = g.de.dy + dy; }
+    else if (g.que == 'zona') zona = entre(g.desde, p);
+    else if (g.que == 'mueve-zona') { g.dx = p.x - g.x; g.dy = p.y - g.y; }
+  }
+  pinta();
+});
+function suelta() {
+  const g = gesto; gesto = null;
+  if (!g) return;
+  if (g.que == 'cuadro') { const c = entre(g.desde, raton); for (let y = c.y; y < c.y + c.h; y++) for (let x = c.x; x < c.x + c.w; x++) pon(x, y, g.q); }
+  if (g.que == 'mueve-zona' && (g.dx || g.dy)) { const t = corta(zona); limpia(zona); zona = {...zona, x: zona.x + g.dx, y: zona.y + g.dy}; coloca(t, zona.x, zona.y); }
+  if (g.que == 'zona' && zona && zona.w * zona.h < 2) zona = null;
+  if (g.antes) apunta(g.antes);
+  if (g.que != 'pinta' && g.que != 'mano') panel();
+  pinta();
+}
+lienzo.addEventListener('pointerup', suelta);
+lienzo.addEventListener('pointercancel', suelta);
+lienzo.addEventListener('pointerleave', () => { if (!gesto) { raton = null; $('pie').hidden = true; pinta(); } });
+marco.addEventListener('scroll', pinta);
+marco.addEventListener('wheel', e => {
+  if (!e.ctrlKey) return;
+  e.preventDefault(); acerca(limita(zoom + (e.deltaY < 0 ? 1 : -1), 1, 4), e);
+}, {passive: false});
+new ResizeObserver(pinta).observe(marco);
+function acerca(z, e) {
+  const r = marco.getBoundingClientRect(), mx = e ? e.clientX - r.left : r.width / 2, my = e ? e.clientY - r.top : r.height / 2;
+  const x = (marco.scrollLeft + mx) / zoom, y = (marco.scrollTop + my) / zoom;
+  zoom = z; $('zoom').value = z;
+  $('suelo').style.width = nivel.rows[0].length * T * zoom + 'px'; $('suelo').style.height = nivel.rows.length * T * zoom + 'px';
+  marco.scrollLeft = x * z - mx; marco.scrollTop = y * z - my; pinta();
+}
+
+// ------------------------------------------------------------------ una zona entera
+const enZona = (t, z) => t.x + (t.w || 1) / 2 >= z.x && t.x + (t.w || 1) / 2 < z.x + z.w && t.y >= z.y && t.y < z.y + z.h;
+function corta(z) {
+  const rows = [];
+  for (let y = z.y; y < z.y + z.h; y++) { let f = ''; for (let x = z.x; x < z.x + z.w; x++) f += en(x, y) || '.'; rows.push(f); }
+  const pasa = l => (l || []).filter(t => enZona(t, z)).map(t => ({...t, x: t.x - z.x, y: t.y - z.y}));
+  return {rows, things: pasa(nivel.things), hills: pasa(nivel.hills), winds: pasa(nivel.winds), w: z.w, h: z.h};
+}
+function limpia(z) {
+  for (let y = z.y; y < z.y + z.h; y++) for (let x = z.x; x < z.x + z.w; x++) pon(x, y, '.');
+  for (const k of ['things', 'hills', 'winds']) if (nivel[k]) nivel[k] = nivel[k].filter(t => !enZona(t, z));
+}
+function coloca(t, x0, y0, copia) {
+  t.rows.forEach((f, y) => [...f].forEach((q, x) => { if (q != '.' && !(copia && 'SBD'.includes(q))) pon(x0 + x, y0 + y, q); }));
+  for (const k of ['things', 'hills', 'winds']) if (t[k].length) (nivel[k] ||= []).push(...t[k].map(o => ({...o, x: o.x + x0, y: o.y + y0})));
+}
+/** Abre (n > 0) o quita (n < 0) columnas: todo lo que hay a partir de `x` se corre. */
+function columnas(x, n) {
+  const ancho = nivel.rows[0].length;
+  if (n < 0) n = -Math.min(-n, ancho - x, ancho - 20);
+  if (n > 0) n = Math.min(n, 500 - ancho);
+  if (!n) return;
+  nivel.rows = nivel.rows.map(f => n > 0 ? f.slice(0, x) + (f[x] == '#' && f[x - 1] == '#' ? '#' : '.').repeat(n) + f.slice(x) : f.slice(0, x) + f.slice(x - n));
+  for (const k of ['things', 'hills', 'winds']) if (nivel[k]) {
+    if (n < 0) nivel[k] = nivel[k].filter(t => t.x < x || t.x >= x - n);
+    for (const t of nivel[k]) if (t.x >= x) t.x += n;
+  }
+  for (const k of ['scene', 'limit']) if (nivel[k] >= x) nivel[k] = Math.max(x, nivel[k] + n);
+  if (nivel.race && nivel.race.x >= x) nivel.race.x = Math.max(x, nivel.race.x + n);
+  if (nivel.event && nivel.event.at >= x) nivel.event.at = Math.max(x, nivel.event.at + n);
+  if (nivel.tip) nivel.tip = nivel.tip.map(v => v >= x ? Math.max(x, v + n) : v);
+}
+function filas(n) { // arriba: lo que hay no se mueve respecto al suelo
+  const ancho = nivel.rows[0].length;
+  if (n > 0) nivel.rows = [...Array(n).fill('.'.repeat(ancho)), ...nivel.rows]; else nivel.rows = nivel.rows.slice(-n);
+  for (const k of ['things', 'hills', 'winds']) for (const t of nivel[k] || []) t.y += n;
+  if (nivel.race) nivel.race.y += n;
+}
+
+// ------------------------------------------------------------------ el panel de la derecha
+function campo(texto, v, pone, mas = {}) {
+  const d = document.createElement('div'), l = document.createElement('label'), i = document.createElement(mas.opciones ? 'select' : 'input');
+  d.className = 'campo' + (mas.ancho ? ' ancho' : ''); i.id = l.htmlFor = 'c' + Math.random().toString(36).slice(2); l.textContent = texto;
+  if (mas.opciones) for (const [k, n] of mas.opciones) i.add(new Option(n, k, false, k == v));
+  else { i.type = mas.texto ? 'text' : 'number'; if (!mas.texto) { i.step = mas.paso || 1; if (mas.min != null) i.min = mas.min; if (mas.max != null) i.max = mas.max; } i.value = v; }
+  i.onchange = () => {
+    let n = mas.opciones || mas.texto ? i.value : +i.value;
+    if (typeof n == 'number') { if (!Number.isFinite(n)) n = v; n = limita(n, mas.min ?? -9999, mas.max ?? 9999); i.value = n; }
+    haz(() => pone(n)); if (mas.opciones) panel();
+  };
+  d.append(l, i); return d;
+}
+const nota = t => { const p = document.createElement('p'); p.className = 'nota'; p.textContent = t; return p; };
+const titulo = t => { const h = document.createElement('h2'); h.textContent = t; return h; };
+function fila(...bs) { const d = document.createElement('div'); d.className = 'fila'; for (const [t, hace] of bs) { const b = document.createElement('button'); b.className = 'boton'; b.textContent = t; b.onclick = hace; d.append(b); } return d; }
+const segundos = (t, texto, k, min) => campo(texto, +(t[k] / 60).toFixed(2), v => t[k] = Math.round(v * 60), {paso: .1, min, max: 60});
+let ajustes = {llenos: 'ninguno', salto: false};
+function panel() {
+  const P = $('panel'), t = elegido; P.replaceChildren();
+  if (!nivel) return;
+  if (zona) {
+    P.append(titulo('Zona elegida'), nota(`${zona.w} por ${zona.h} casillas. Arrástrala para moverla con todo lo que tiene dentro.`),
+      fila(['Copiar', copiaZona], ['Vaciar', () => { haz(() => limpia(zona)); zona = null; panel(); }]),
+      titulo('Columnas'), nota('Corre todo lo que hay a la derecha, para alargar o acortar el nivel por ahí.'),
+      fila([`Abrir ${zona.w} a la izquierda`, () => { haz(() => columnas(zona.x, zona.w)); panel(); }], [`Quitar estas ${zona.w}`, () => { haz(() => columnas(zona.x, -zona.w)); zona = null; panel(); }]));
+  }
+  else if (t && t.kind) {
+    const c = PIEZAS[t.kind][2], m = LIMITES[t.kind];
+    P.append(titulo(PIEZAS[t.kind][0]), nota(PIEZAS[t.kind][1]));
+    if (m && m[1] > m[0]) P.append(campo('Ancho', t.w, v => t.w = v, {min: m[0], max: m[1]}));
+    if (m && m[3]) P.append(campo(t.kind == 'skewer' ? 'Largo' : 'Alto', t.h, v => t.h = v, {min: m[2], max: m[3]}));
+    if ('dx' in c) P.append(campo('Va a la derecha', t.dx, v => t.dx = v, {min: -120, max: 120}));
+    if ('dy' in c) P.append(campo('Va hacia abajo', t.dy, v => t.dy = v, {min: -120, max: 120}));
+    if ('dx' in c || 'dy' in c) P.append(nota('En casillas; en negativo, al revés. O arrastra el cuadrito azul.'));
+    if ('period' in c) {
+      const golpe = t.kind == 'skewer' || t.kind == 'press';
+      P.append(segundos(t, golpe ? 'Golpea cada (s)' : 'Va y vuelve en (s)', 'period', golpe ? 2.3 : .5), segundos(t, 'Se adelanta (s)', 'phase', 0), nota('Con distinto adelanto, dos piezas iguales van a turnos.'));
+    }
+    if ('group' in c) P.append(campo('Grupo', t.group, v => t.group = v, {min: 1, max: 20}), nota('La compuerta se abre al tocar todos los interruptores de su mismo grupo.'));
+    P.append(fila(['Duplicar', duplica], ['Quitar', () => { haz(() => quita(t)); panel(); }]));
+  }
+  else if (t) {
+    const viento = t.vx != null;
+    P.append(titulo(viento ? 'Corriente de aire' : 'Colina'), nota(viento ? 'Empuja a BF mientras está dentro.' : 'Se cruza andando y se puede pisar por arriba. Baja hasta el fondo.'), campo('Ancho', t.w, v => t.w = v, {min: viento ? 1 : 2, max: 120}));
+    if (viento) {
+      P.append(campo('Alto', t.h, v => t.h = v, {min: 1, max: 160}), campo('Hacia la derecha', t.vx, v => t.vx = v, {paso: 10, min: -600, max: 600}), campo('Hacia abajo', t.vy, v => t.vy = v, {paso: 10, min: -600, max: 600}),
+        nota('De −100 a −120 hacia abajo sube a BF. De lado, 100 es suave y 170 fuerte. En negativo, a la izquierda.'),
+        campo('Sopla', t.period ? 'a' : 's', v => { if (v == 'a') { t.period = 200; t.on = 110; } else { delete t.period; delete t.on; } }, {opciones: [['s', 'siempre'], ['a', 'a rachas']]}));
+      if (t.period) P.append(segundos(t, 'Cada (s)', 'period', .5), segundos(t, 'Sopla (s)', 'on', .1));
+    }
+    P.append(fila(['Duplicar', duplica], ['Quitar', () => { haz(() => quita(t)); panel(); }]));
+  }
+  else {
+    const n = nivel, temas = DATOS.temas.map(k => [k, k.toUpperCase().replace('WL', 'LOST WORLD')]), ancho = n.rows[0].length, alto = n.rows.length;
+    P.append(titulo('El nivel'), campo('Nombre (en inglés)', n.name, v => n.name = v, {texto: true, ancho: true}),
+      campo('Suelo', n.theme, v => { n.theme = v; pastillas(); }, {opciones: temas}), campo('Fondo', n.back, v => n.back = v, {opciones: temas}),
+      campo('Tablas', n.plank, v => { n.plank = v; pastillas(); }, {opciones: [['wood', 'madera'], ['grey', 'piedra'], ['mush', 'seta']]}),
+      campo('Abajo del todo', n.front, v => n.front = v, {opciones: [['', 'nada'], ['water', 'agua'], ['lava', 'lava'], ['swamp', 'pantano'], ['clouds', 'nubes']]}));
+    if (!DATOS.sitios[ident]) {
+      P.append(campo('Meta', n.goal, v => { n.goal = v; if (v == 'switch') n.color ||= 'yellow'; else delete n.color; n.rows = n.rows.map(f => f.replaceAll(v == 'door' ? 'B' : 'D', v == 'door' ? 'D' : 'B')); pastillas(); }, {opciones: [['door', 'puerta'], ['switch', 'interruptor']]}));
+      if (n.goal == 'switch') P.append(campo('Color', n.color, v => { n.color = v; pastillas(); }, {opciones: DATOS.colores.map(c => [c, NOMBRE[c]])}));
+    }
+    P.append(titulo('Tamaño'), campo('Columnas', ancho, v => { const d = v - ancho; n.rows = n.rows.map(f => d > 0 ? f + (f.endsWith('#') ? '#' : '.').repeat(d) : f.slice(0, v)); }, {min: 20, max: 500}),
+      campo('Alto', alto, v => filas(v - alto), {min: 11, max: 120}), nota('Las columnas se añaden al final y el alto, por arriba. Para abrir hueco en medio, elige una zona.'));
+    if (n.tempo != null || /[12]/.test(n.rows.join(''))) P.append(titulo('Casetes'), campo('Pulsos por minuto', n.tempo ?? 120, v => n.tempo = v, {min: 30, max: 300}), campo('Desfase (1/60 s)', n.beat ?? 0, v => n.beat = v, {min: 0, max: 5000}), nota('Se turnan cada cuatro pulsos. En los niveles del juego ya van con su música.'));
+    if (n.scene != null) P.append(titulo('Raymond'), campo('Aparece en la columna', n.scene, v => n.scene = v, {min: 0, max: ancho}), campo('No se pasa de la', n.limit ?? ancho, v => n.limit = v, {min: 0, max: ancho}));
+    P.append(titulo('Lo que hace Raymond'), campo('Qué hace', n.event?.kind ?? 'nada', v => { if (v == 'nada') delete n.event; else n.event = {kind: v, at: n.event?.at ?? 12, ...(v == 'fire' ? {speed: 420} : {})}; },
+      {opciones: [['nada', 'nada'], ['bridge', 'corta el puente'], ['fire', 'el incendio'], ['engine', 'enciende las trampas']]}));
+    if (n.event) P.append(campo('Salta en la columna', n.event.at, v => n.event.at = v, {min: 0, max: ancho}), ...(n.event.kind == 'fire' ? [campo('Lo que corre el fuego', n.event.speed ?? 420, v => n.event.speed = v, {min: 100, max: 500}),
+      nota('420 obliga a correr casi siempre: BF andando va a 320 y corriendo a 576; desde 500, casi no hay quien lo pase. Si BF se aleja mucho, el fuego aprieta. Nunca se apaga: al morir, sale otra vez por detrás.')] : [nota(n.event.kind == 'bridge' ? 'Tiene que caer encima del puente. BF no muere: hace falta suelo debajo y una forma de volver a subir.'
+      : 'De esa columna en adelante, los pinchos están escondidos y los pilares y los bloques con cara, quietos, hasta que ella tira de la cuerda. Hacen falta siete casillas libres por encima.')]));
+    if (n.race) {
+      P.append(titulo('Carrera contra Marisa'), campo('La puerta que se va: columna', n.race.x, v => n.race.x = v, {min: 0, max: ancho}), campo('y fila', n.race.y, v => n.race.y = v, {min: 0, max: alto}),
+        nota('Ahí empieza la carrera, y acaba en la puerta de verdad. Detrás de esa columna, solo piezas que van con el reloj o que no se gastan: ella no comparte contigo ni tranvías ni bloques que se caen. Si cambias ese tramo, guarda y búscale otra vez el camino: tarda cerca de un minuto.'),
+        fila(['Buscarle el camino a Marisa', intenta(async () => { avisa('Marisa está buscando por dónde ir…'); const d = await pide('/hacer', {que: 'marisa', id: ident}); avisa(d.dice.join(' · '), true); })]));
+    }
+    if (n.tip) P.append(titulo('Pista del salto en la pared'), campo('Desde la columna', n.tip[0], v => n.tip = [v, n.tip[1]], {min: 0, max: ancho}), campo('Hasta la', n.tip[1], v => n.tip = [n.tip[0], v], {min: 0, max: ancho}));
+  }
+  P.append(titulo('Al probar'));
+  const l = campo('Bloques de color', ajustes.llenos, () => {}, {opciones: [['ninguno', 'vacíos'], ['todos', 'llenos'], ['negro', 'solo el negro']]}), s = l.querySelector('select');
+  s.id = 'p-llenos'; l.querySelector('label').htmlFor = s.id; s.onchange = () => { ajustes.llenos = s.value; terreno = null; pinta(); };
+  const d = document.createElement('label'); d.innerHTML = '<input type="checkbox" id="p-salto"> Ver hasta dónde salta BF desde el ratón';
+  P.append(l, d); $('p-salto').checked = ajustes.salto; $('p-salto').onchange = e => { ajustes.salto = e.target.checked; pinta(); };
+  P.append(nota('Amarillo, corriendo; blanco, andando. En la pared se puede rebotar.'), titulo('Teclas'));
+  const k = document.createElement('p'); k.className = 'nota';
+  k.innerHTML = '<kbd>Clic derecho</kbd> borra · <kbd>Mayús</kbd> pinta un rectángulo · <kbd>Alt</kbd> o la rueda pulsada mueve la vista · <kbd>Ctrl</kbd> + rueda, zoom · <kbd>Ctrl C</kbd> <kbd>Ctrl V</kbd> copia y pega · <kbd>Supr</kbd> quita · flechas, mueven de una en una · <kbd>Esc</kbd> suelta';
+  P.append(k);
+}
+
+// ------------------------------------------------------------------ la paleta
+function pastillas() {
+  const G0 = $('grupos'); G0.replaceChildren();
+  const grupo = (nombre, lista) => {
+    const h = titulo(nombre), d = document.createElement('div'); d.className = 'cuadros';
+    for (const [clave, texto, ayuda, dibujo, w, h2] of lista) {
+      const b = document.createElement('button'), z = Math.min(2, 46 / w, 44 / h2), c = lienzoDe(w, h2), g = c.getContext('2d');
+      dibujo(g); c.style.width = w * z + 'px'; c.style.height = h2 * z + 'px';
+      b.title = texto; b.setAttribute('aria-label', texto); b.append(c); b.dataset.k = clave;
+      b.onclick = () => { pincel = clave.length > 1 ? {pieza: clave} : {casilla: clave}; elegido = zona = null; elige('pincel'); panel(); $('que').innerHTML = '<b></b><span class="suave"></span>'; $('que').firstChild.textContent = texto; $('que').lastChild.textContent = ayuda; };
+      d.append(b);
+    }
+    G0.append(h, d);
+  };
+  const cas = l => l.map(k => { const [c, t, a] = CASILLAS.find(q => q[0] == k); const w = c == '=' ? 32 : 'CD*<>'.includes(c) ? 36 : 16, h = '*CS'.includes(c) ? 36 : 16;
+    return [c, t, a, g => muestra(g, c, c == 'C' ? 12 : c == '*' ? (nivel.goal == 'door' ? 10 : 2) : c == '<' ? 18 : c == 'S' ? 3 : 0, h - 16), w, h]; });
+  const pie = l => l.map(k => { const [t, a, v] = PIEZAS[k], w = Math.max(v.w * 16, ['bubble', 'feather', 'cloud', 'puff'].includes(k) ? v.w * 16 + 16 : 20), h = k == 'skewer' ? 56 : Math.max((v.h || 1) * 16, 24);
+    return [k, t, a, g => { const p = {kind: k, ...v, h: k == 'skewer' ? 3 : v.h}; g.translate(Math.round((w - v.w * 16) / 2), Math.round((h - (p.h || 1) * 16) / 2)); dibuja(g, {...p, x: 0, y: 0}); }, w, h]; });
+  const colinas = ['w1', 'w2', 'w10', 'chaos'].includes(nivel.theme); // los demas suelos no tienen su dibujo
+  grupo('Suelo', [...cas(['#', '=']), ...(!colinas ? [] : [['colina', 'Colina', 'Se atraviesa andando y se pisa por arriba. Baja hasta el fondo.', g => { const a = img('platform/' + nivel.theme); if (a) pintaColina(g, a, {x: 0, y: 0, w: 2}, 2); }, 32, 32]]), ...pie(['creep', 'crumble', 'fall', 'slide', 'log', 'bridge'])]);
+  grupo('Para moverse', [...cas(['^', '>', '<']), ...pie(['zip', 'mover', 'cloud', 'puff', 'crystal', 'bubble', 'feather']),
+    ['viento', 'Corriente de aire', 'Empuja a BF hacia donde se diga. Tira de su esquina para agrandarla.', g => { g.strokeStyle = '#c8eaff'; g.lineWidth = 2; for (const x of [6, 16, 26]) { g.beginPath(); g.moveTo(x, 28); g.lineTo(x, 5); g.moveTo(x - 4, 10); g.lineTo(x, 4); g.lineTo(x + 4, 10); g.stroke(); } }, 32, 32]]);
+  grupo('Lo que mata', [...cas(['A', 'V', 'R', 'L']), ...pie(['skewer', 'press'])]);
+  grupo('Llaves, compuertas y casetes', [...pie(['key', 'lock', 'touch', 'gate']), ...cas(['1', '2'])]);
+  grupo('Salida, control y meta', cas(['S', 'C', '*']));
+  grupo('Para señalar el camino', cas(['$']));
+  grupo('Bloques de los interruptores', cas(Object.keys(COLOR)));
+  marcaPaleta();
+}
+function marcaPaleta() {
+  for (const b of $('grupos').querySelectorAll('button')) b.setAttribute('aria-pressed', modo == 'pincel' && b.dataset.k == (pincel?.pieza || pincel?.casilla));
+  $('m-elegir').setAttribute('aria-pressed', modo == 'elegir'); $('m-borrar').setAttribute('aria-pressed', modo == 'borrar');
+  lienzo.style.cursor = modo == 'elegir' ? 'default' : 'crosshair';
+}
+function elige(m) {
+  modo = m; marcaPaleta();
+  if (m != 'pincel') $('que').textContent = m == 'elegir' ? 'Pulsa una pieza para cambiarla o arrástrala. En lo vacío, arrastra para elegir una zona.' : 'Pulsa o arrastra para borrar. Con Mayús, un rectángulo.';
+  pinta();
+}
+
+// ------------------------------------------------------------------ abrir, guardar, probar
+function botones() {
+  const cambiado = nivel && foto() != guardado;
+  $('deshacer').disabled = !hechos.length; $('rehacer').disabled = !vueltos.length;
+  $('guardar').textContent = cambiado ? 'Guardar' : 'Guardado'; $('guardar').disabled = !cambiado;
+  $('desde').textContent = esperando ? 'Elige el sitio…' : 'Probar desde aquí';
+  document.title = (cambiado ? '• ' : '') + (nivel ? nivel.name + ' — ' : '') + 'Niveles de plataformas';
+}
+function lista() {
+  const s = $('cual'); s.replaceChildren();
+  const g = [document.createElement('optgroup'), document.createElement('optgroup')]; g[0].label = 'Los del mapa'; g[1].label = 'Tuyos';
+  for (const n of DATOS.niveles) g[n.sitio ? 0 : 1].append(new Option(n.sitio ? `${n.sitio}${n.editado ? ' (cambiado)' : ''}` : n.nombre, n.id, false, n.id == ident));
+  s.append(g[0]); if (g[1].children.length) s.append(g[1]);
+}
+async function abre(id) {
+  const d = await pide('/nivel?id=' + id);
+  nivel = d.nivel; nivel.things ||= []; delete nivel.route; delete nivel.edited; copias = d.copias; ident = id; guardado = foto(); hechos = []; vueltos = []; elegido = zona = null; terreno = null;
+  if (id == 'cataclysm') ajustes.llenos = 'negro'; else if (ajustes.llenos == 'negro') ajustes.llenos = 'ninguno';
+  await Promise.all([carga('platform/' + nivel.theme), carga(`platform/backs/${nivel.back}_sky`), nivel.front && carga('platform/front_' + nivel.front)]);
+  history.replaceState(null, '', '#' + id);
+  lista(); pastillas(); panel(); botones(); elige('elegir');
+  const y = nivel.rows.findIndex(f => f.includes('S'));
+  sucio = false; cuadro(); marco.scrollLeft = 0; marco.scrollTop = Math.max(0, (y + 4) * T * zoom - marco.clientHeight * .75); pinta();
+}
+async function guarda() {
+  const s = foto();
+  if (s == guardado) return;
+  const d = await pide('/hacer', {que: 'guardar', id: ident, nivel});
+  guardado = s; DATOS.niveles = d.niveles; lista(); botones();
+  avisa('Guardado. Si el juego está abierto con «Probar», ya lo ha recargado.', true);
+}
+async function prueba(columna) {
+  await guarda();
+  await pide('/hacer', {que: 'probar', id: ident, llenos: llenos(), columna: columna ?? null});
+  avisa('Abriendo el juego en una ventana aparte. Tu partida no se toca, y cada vez que guardes aquí se recarga solo.', true);
+}
+prueba = intenta(prueba);
+const deja = () => foto() == guardado || confirm('Hay cambios sin guardar en este nivel. ¿Los pierdes?');
+$('cual').onchange = intenta(async () => { if (deja()) await abre($('cual').value); else $('cual').value = ident; });
+$('guardar').onclick = intenta(guarda);
+$('probar').onclick = () => prueba();
+$('desde').onclick = () => { esperando = !esperando; botones(); pinta(); };
+$('deshacer').onclick = () => deshaz(hechos, vueltos);
+$('rehacer').onclick = () => deshaz(vueltos, hechos);
+$('zoom').onchange = () => acerca(+$('zoom').value);
+$('m-elegir').onclick = () => elige('elegir');
+$('m-borrar').onclick = () => { elegido = zona = null; elige('borrar'); panel(); };
+$('nuevo').onclick = () => {
+  if (!deja()) return;
+  $('n-nombre').value = $('n-id').value = '';
+  $('n-de').replaceChildren(new Option('Un suelo vacío', ''), ...DATOS.niveles.map(n => new Option('Una copia de ' + (n.sitio || n.nombre), n.id)));
+  $('d-nuevo').returnValue = ''; $('d-nuevo').showModal();
+};
+$('n-nombre').oninput = () => $('n-id').value = $('n-nombre').value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^[^a-z]+|_+$/g, '').slice(0, 24);
+$('d-nuevo').onclose = intenta(async () => {
+  if ($('d-nuevo').returnValue != 'si') return;
+  const id = $('n-id').value;
+  const d = await pide('/hacer', {que: 'nuevo', id, nombre: $('n-nombre').value, de: $('n-de').value || null});
+  DATOS.niveles = d.niveles; await abre(id); avisa('Creado. Está en «Tuyos».', true);
+});
+$('mas').onclick = intenta(async () => {
+  copias = (await pide('/nivel?id=' + ident)).copias;
+  const mio = !DATOS.sitios[ident];
+  $('mas-titulo').textContent = nivel.name; $('mas-poner').hidden = $('borrar-nivel').hidden = !mio;
+  $('p-sitio').replaceChildren(...Object.entries(DATOS.sitios).filter(([, s]) => (s.color == null) == (nivel.goal == 'door')).map(([k, s]) => new Option(s.nombre, k)));
+  $('c-copia').replaceChildren(...copias.map(c => new Option(c == 'original.json' ? 'Como era al principio' : c.replace('.json', '').replace('_', ', ').replace(/, (\d\d)-(\d\d)-(\d\d)/, ', $1:$2:$3').replace('_borrado', ''), c)));
+  if (!copias.length) $('c-copia').add(new Option('Todavía no hay copias', ''));
+  $('volver').disabled = !copias.length; $('d-mas').showModal();
+});
+$('poner').onclick = intenta(async () => {
+  const s = $('p-sitio').value;
+  $('d-mas').close(); await guarda();
+  DATOS.niveles = (await pide('/hacer', {que: 'poner', id: ident, sitio: s})).niveles; lista();
+  avisa(`Puesto en ${DATOS.sitios[s].nombre}. El que había está en sus copias.`, true);
+});
+$('volver').onclick = intenta(async () => { const c = $('c-copia').value; $('d-mas').close(); await pide('/hacer', {que: 'volver', id: ident, copia: c}); await abre(ident); avisa('Vuelto a esa copia. Lo que había también está guardado.', true); });
+$('borrar-nivel').onclick = intenta(async () => {
+  if (!confirm(`¿Borrar «${nivel.name}»? Queda una copia en partidas\\copias_niveles.`)) return;
+  $('d-mas').close(); DATOS.niveles = (await pide('/hacer', {que: 'borrar', id: ident})).niveles; await abre(DATOS.niveles[0].id);
+});
+function copiaZona() { if (zona) { pegado = corta(zona); avisa('Copiado. Pégalo con Ctrl + V donde esté el ratón.', true); } else if (elegido) { pegado = {una: {...elegido}}; } }
+function pega() {
+  if (!pegado || !raton) return;
+  haz(() => {
+    if (pegado.una) { const t = {...pegado.una, x: raton.x, y: raton.y}; (nivel[t.kind ? 'things' : t.vx != null ? 'winds' : 'hills'] ||= []).push(t); elegido = t; }
+    else { coloca(pegado, raton.x, raton.y, true); elegido = null; zona = {x: raton.x, y: raton.y, w: pegado.w, h: pegado.h}; }
+  });
+  elige('elegir'); panel();
+}
+function duplica() { const t = {...elegido, x: elegido.x + elegido.w + 1}; haz(() => nivel[t.kind ? 'things' : t.vx != null ? 'winds' : 'hills'].push(t)); elegido = t; panel(); pinta(); }
+addEventListener('keydown', e => {
+  if (!nivel || document.querySelector('dialog[open]') || /^(INPUT|SELECT)$/.test(e.target.tagName) && !(e.ctrlKey && e.key.toLowerCase() == 's')) return;
+  const k = e.key.toLowerCase();
+  if (e.ctrlKey || e.metaKey) {
+    const hace = {s: intenta(guarda), z: () => e.shiftKey ? deshaz(vueltos, hechos) : deshaz(hechos, vueltos), y: () => deshaz(vueltos, hechos), c: copiaZona, v: pega, d: () => elegido && duplica()}[k];
+    if (hace) { e.preventDefault(); hace(); }
+    return;
+  }
+  const paso = {arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1]}[k];
+  if (paso && elegido) { e.preventDefault(); haz(() => { elegido.x += paso[0]; elegido.y += paso[1]; }); }
+  else if (k == 'delete' || k == 'backspace') { if (elegido) haz(() => quita(elegido)); else if (zona) { haz(() => limpia(zona)); zona = null; } panel(); }
+  else if (k == 'escape') { esperando = false; elegido = zona = null; elige('elegir'); panel(); botones(); }
+  else if (k == 'v') elige('elegir');
+  else if (k == 'e') $('m-borrar').click();
+  pinta();
+});
+addEventListener('beforeunload', e => { if (nivel && foto() != guardado) e.preventDefault(); });
+
+intenta(async () => {
+  DATOS = await pide('/datos');
+  await Promise.all(['platform/things', 'platform/celeste', 'platform/bf', 'platform/coin', 'cards/blocks', 'cards/switch'].map(cargaHoja).concat(carga('platform/celeste_tiles')));
+  const quiere = location.hash.slice(1);
+  await abre(DATOS.niveles.some(n => n.id == quiere) ? quiere : DATOS.niveles[0].id);
+})();
+</script>
+</body>
+</html>

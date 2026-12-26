@@ -136,7 +136,7 @@
 	"image": "characters/crossedout/co-bfNMC",
 	"scale": 1.25,
 	"sing_duration": 6,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		816.0,
 		933.0

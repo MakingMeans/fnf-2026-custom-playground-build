@@ -10,13 +10,17 @@ import openfl.utils.Assets as OpenFlAssets;
 import flixel.graphics.FlxGraphic;
 import flixel.system.FlxAssets;
 import flixel.FlxState;
+import flixel.util.FlxGradient;
 
 import flash.media.Sound;
 
 import backend.NativeLoad;
 import backend.Song;
+import backend.SongRewards;
 import backend.StageData;
 import objects.Character;
+import objects.HakureiBackground;
+import objects.HakureiStyle;
 
 import sys.thread.Thread;
 import sys.thread.Mutex;
@@ -75,12 +79,14 @@ class LoadingState extends MusicBeatState
 	var stateChangeDelay:Float = 0;
 
 	#if PSYCH_WATERMARKS
-	var logo:FlxSprite;
+	/** Lo minimo sobre el fondo de los menus (elegida por el, 26/12/2026: la C): el nombre, el tanto por ciento, la barra y el anillo girando. */
+	var ring:FlxSprite;
+	var ringX:Float;
+	var barGlow:FlxSprite;
 	var pessy:FlxSprite;
 	var loadingText:FlxText;
 
-	var timePassed:Float;
-	var shakeFl:Float;
+	var shakeFl:Float = 0;
 	var shakeMult:Float = 0;
 	
 	var isSpinning:Bool = false;
@@ -99,17 +105,17 @@ class LoadingState extends MusicBeatState
 		barGroup = new FlxSpriteGroup();
 		add(barGroup);
 
-		var barBack:FlxSprite = new FlxSprite(0, 660).makeGraphic(1, 1, FlxColor.BLACK);
-		barBack.scale.set(FlxG.width - 300, 25);
+		var barBack:FlxSprite = new FlxSprite(0, 682).makeGraphic(1, 1, HakureiStyle.LINE);
+		barBack.scale.set(FlxG.width, 4);
 		barBack.updateHitbox();
-		barBack.screenCenter(X);
+		barBack.alpha = 0.55;
 		barGroup.add(barBack);
 
-		bar = new FlxSprite(barBack.x + 5, barBack.y + 5).makeGraphic(1, 1, FlxColor.WHITE);
-		bar.scale.set(0, 15);
+		bar = new FlxSprite(0, 682).makeGraphic(1, 1, HakureiStyle.PINK);
+		bar.scale.set(0, 4);
 		bar.updateHitbox();
 		barGroup.add(bar);
-		barWidth = Std.int(barBack.width - 10);
+		barWidth = FlxG.width;
 
 		#if HSCRIPT_ALLOWED
 		if(Mods.currentModDirectory != null && Mods.currentModDirectory.trim().length > 0)
@@ -151,30 +157,37 @@ class LoadingState extends MusicBeatState
 		#if PSYCH_WATERMARKS // PSYCH LOADING SCREEN
 		// los hilos ya estan cargando: Paths.image apunta en las mismas listas que ellos
 		mutex.acquire();
-		var bgPic:flixel.graphics.FlxGraphic = Paths.image('menuDesat');
-		var logoPic:flixel.graphics.FlxGraphic = Paths.image('loading_screen/icon');
+		var ringPic:FlxGraphic = Paths.image('nightmenu/ring_small');
 		mutex.release();
 
-		var bg = new FlxSprite().loadGraphic(bgPic);
-		bg.antialiasing = ClientPrefs.data.antialiasing;
-		bg.setGraphicSize(Std.int(FlxG.width));
-		bg.color = 0xFFD16FFF;
-		bg.updateHitbox();
-		addBehindBar(bg);
-	
-		loadingText = new FlxText(520, 600, 400, Language.getPhrase('now_loading', 'Now Loading', ['...']), 32);
-		loadingText.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, LEFT, OUTLINE_FAST, FlxColor.BLACK);
-		loadingText.borderSize = 2;
+		addBehindBar(new HakureiBackground(0.2, true));
+
+		barGlow = FlxGradient.createGradientFlxSprite(1, 28, [0x00FF21B3, 0x70FF21B3, 0x00FF21B3]);
+		barGlow.y = 670;
+		barGlow.scale.x = 0;
+		addBehindBar(barGlow);
+
+		loadingText = HakureiStyle.text(0, 0, 0, 'NOW LOADING... 0%', 20, HakureiStyle.LIGHT);
+		loadingText.y = 668 - loadingText.height;
 		addBehindBar(loadingText);
-	
-		logo = new FlxSprite(0, 0).loadGraphic(logoPic);
-		logo.antialiasing = ClientPrefs.data.antialiasing;
-		logo.scale.set(0.75, 0.75);
-		logo.updateHitbox();
-		logo.screenCenter();
-		logo.x -= 50;
-		logo.y -= 40;
-		addBehindBar(logo);
+
+		if (Std.isOfType(target, PlayState) && PlayState.SONG != null)
+		{
+			var title:FlxText = HakureiStyle.text(45, 0, 0, SongRewards.songName(PlayState.SONG.song).toUpperCase(), 34, FlxColor.WHITE);
+			while (title.width > 860 && title.size > 16) title.size--; // los largos, sin llegar al tanto por ciento
+			title.y = 672 - title.height;
+			addBehindBar(title);
+		}
+
+		ring = new FlxSprite().loadGraphic(ringPic);
+		ring.antialiasing = ClientPrefs.data.antialiasing;
+		ring.color = 0xFFFFD4F2;
+		ring.alpha = 0.8;
+		ring.setGraphicSize(140);
+		ring.updateHitbox();
+		ring.setPosition(ringX = 1100, 40);
+		addBehindBar(ring);
+		showPercent();
 
 		#else // BASE GAME LOADING SCREEN
 		var bg = new FlxSprite().makeGraphic(1, 1, 0xFFCAFF4D);
@@ -221,7 +234,7 @@ class LoadingState extends MusicBeatState
 				}
 				else stateChangeDelay = Math.max(0, stateChangeDelay - elapsed);
 			}
-			intendedPercent = loaded / loadMax;
+			intendedPercent = loadMax > 0 ? Math.min(1, loaded / loadMax) : 1;
 		}
 
 		if (curPercent != intendedPercent)
@@ -231,6 +244,7 @@ class LoadingState extends MusicBeatState
 
 			bar.scale.x = barWidth * curPercent;
 			bar.updateHitbox();
+			#if PSYCH_WATERMARKS showPercent(); #end
 		}
 		
 		#if HSCRIPT_ALLOWED
@@ -242,35 +256,24 @@ class LoadingState extends MusicBeatState
 		#end
 
 		#if PSYCH_WATERMARKS // PSYCH LOADING SCREEN
-		timePassed += elapsed;
 		shakeFl += elapsed * 3000;
-		var dots:String = '';
-		switch(Math.floor(timePassed % 1 * 3))
-		{
-			case 0:
-				dots = '.';
-			case 1:
-				dots = '..';
-			case 2:
-				dots = '...';
-		}
-		loadingText.text = Language.getPhrase('now_loading', 'Now Loading{1}', [dots]);
+		ring.angle += elapsed * 24;
 
 		if(!spawnedPessy)
 		{
 			if(!transitioning && controls.ACCEPT)
 			{
 				shakeMult = 1;
-				FlxG.sound.play(Paths.sound('cancelMenu'));
+				backend.MenuSfx.back();
 				pressedTimes++;
 			}
 			shakeMult = Math.max(0, shakeMult - elapsed * 5);
-			logo.offset.x = Math.sin(shakeFl * Math.PI / 180) * shakeMult * 100;
+			ring.x = ringX + Math.sin(shakeFl * Math.PI / 180) * shakeMult * 40;
 
 			if(pressedTimes >= 5)
 			{
 				FlxG.camera.fade(0xAAFFFFFF, 0.5, true);
-				logo.visible = false;
+				ring.visible = false;
 				spawnedPessy = true;
 				stateChangeDelay = 5;
 				FlxG.sound.play(Paths.sound('secret'));
@@ -280,7 +283,7 @@ class LoadingState extends MusicBeatState
 				pessy.animation.addByPrefix('run', 'run', 24, true);
 				pessy.animation.addByPrefix('spin', 'spin', 24, true);
 				pessy.antialiasing = ClientPrefs.data.antialiasing;
-				pessy.flipX = (logo.offset.x > 0);
+				pessy.flipX = (ring.x > ringX);
 				pessy.visible = false;
 
 				new FlxTimer().start(0.01, function(tmr:FlxTimer) {
@@ -312,6 +315,17 @@ class LoadingState extends MusicBeatState
 		}
 		#end
 	}
+
+	#if PSYCH_WATERMARKS
+	function showPercent()
+	{
+		if (loadingText == null) return; // con la pantalla de carga de un mod
+		barGlow.scale.x = bar.scale.x;
+		barGlow.updateHitbox();
+		HakureiStyle.setText(loadingText, 'NOW LOADING... ${Math.round(curPercent * 100)}%');
+		loadingText.x = FlxG.width - 45 - loadingText.width;
+	}
+	#end
 
 	#if HSCRIPT_ALLOWED
 	override function destroy()

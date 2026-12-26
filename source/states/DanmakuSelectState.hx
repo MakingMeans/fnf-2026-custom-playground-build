@@ -14,7 +14,7 @@ import objects.danmaku.DmSprite.DmTarget;
 /**
  * Elegir con quien se juega un danmaku. Desde el 23/12/2026, en dos pasos y al estilo de Touhou 11 (maqueta 02A, elegida por el usuario):
  *  1. «Player Select»: Reimu o Marisa, a izquierda y derecha, con su retrato grande y sus datos.
- *  2. «Outfit Select»: su traje, arriba y abajo. El retrato cambia de color con el, y en una ventana dispara de verdad (DmPlayer). Los que vende Gaster y
+ *  2. «Outfit Select»: su traje, arriba y abajo, y su disparo (con su spell card), a izquierda y derecha. El retrato cambia de color con el, y en una ventana dispara de verdad (DmPlayer). Los que vende Gaster y
  *     no se tienen salen en gris con un candado y dicen en que mundo se compran: no se puede empezar con ellos.
  * Se acuerda de la ultima eleccion. BACK vuelve un paso atras. Sale al entrar en un castillo con danmaku pendiente (desde el primer paso, BACK vuelve a su
  * menu previo) y desde EXTRAS, de donde se llega, y a donde se vuelve, sin fundido y sobre la misma tela. Suena como el menu principal.
@@ -26,8 +26,8 @@ class DanmakuSelectState extends MusicBeatState
 		'marisa_default' => 'BLACK DRESS', 'marisa_blue' => 'BLUE DRESS', 'marisa_purple' => 'PURPLE DRESS', 'marisa_green' => 'GREEN DRESS',
 		'reimu_kourindou' => 'KOURINDOU OUTFIT', 'reimu_pc98' => 'PC-98 OUTFIT', 'marisa_kourindou' => 'KOURINDOU OUTFIT', 'marisa_pc98' => 'PC-98 OUTFIT'
 	];
-	static final SHOTS:Map<String, String> = ['reimu' => 'Homing Amulets', 'marisa' => 'Straight Lasers'];
-	static final BOMBS:Map<String, String> = ['reimu' => 'Fantasy Seal', 'marisa' => 'Master Spark'];
+	/** Los dos disparos de cada una (26/12/2026). El segundo se elige con izquierda y derecha en el paso del traje. */
+	static final SHOTS:Map<String, Array<String>> = ['reimu' => ['Homing Amulets', 'Straight Needles'], 'marisa' => ['Straight Lasers', 'Magic Missiles']];
 	static final SPEEDS:Map<String, Int> = ['reimu' => 3, 'marisa' => 4]; // de 5
 	/** El retrato: su alto y donde empieza en cada paso. */
 	static inline final FIGURE_H:Float = 746;
@@ -51,6 +51,10 @@ class DanmakuSelectState extends MusicBeatState
 	var data:Dynamic;
 	var who:String;
 	var outfit:String;
+	/** El disparo de la que se esta mirando: 0 o 1. No queda apuntado hasta empezar. */
+	var shot:Int = 0;
+	/** Las filas de disparo y bomba, para cambiarles el texto. */
+	var kinds:Array<{id:String, shot:FlxText, bomb:FlxText, right:FlxText}> = [];
 	/** 0: la jugable; 1: su traje. */
 	var step:Int = 0;
 	var leaving:Bool = false;
@@ -123,6 +127,7 @@ class DanmakuSelectState extends MusicBeatState
 				outfit = parts[1];
 				step = 1;
 			}
+			if (parts.length > 2) DanmakuData.pickShot(who, Std.parseInt(parts[2]));
 			debugPick = null;
 		}
 		#end
@@ -133,8 +138,10 @@ class DanmakuSelectState extends MusicBeatState
 			who = kept[0];
 			outfit = kept[1];
 			step = 1;
+			shot = Std.parseInt(kept[2]);
 			keep = null;
 		}
+		else shot = DanmakuData.shotOf(who);
 
 		figure = new DmFigure();
 		figure.setPosition(0, -10);
@@ -204,13 +211,33 @@ class DanmakuSelectState extends MusicBeatState
 	}
 
 	/** Velocidad, disparo y bomba. */
-	function addStats(group:FlxSpriteGroup, id:String, x:Float, y:Float, size:Int, step:Float, lab:Float)
+	function addStats(group:FlxSpriteGroup, id:String, x:Float, y:Float, size:Int, step:Float, lab:Float, pick:Bool = false)
 	{
-		for (i => row in [['Speed', null], ['Shot', SHOTS.get(id)], ['Bomb', BOMBS.get(id)]])
+		for (i => name in ['Speed', 'Shot', 'Bomb']) group.add(DmMenu.text(x, y + i * step, name, size, DmMenu.LABEL));
+		DmMenu.stars(group, x + lab + 12, y - size * 0.33, SPEEDS.get(id));
+		var shot:FlxText = DmMenu.text(x + lab + (pick ? 22 : 0), y + step, ' ', size);
+		var bomb:FlxText = DmMenu.text(x + lab, y + 2 * step, ' ', size);
+		var right:FlxText = null;
+		if (pick) // donde se elige, entre dos flechas
 		{
-			group.add(DmMenu.text(x, y + i * step, row[0], size, DmMenu.LABEL));
-			if (row[1] != null) group.add(DmMenu.text(x + lab, y + i * step, row[1], size));
-			else DmMenu.stars(group, x + lab + 12, y - size * 0.33, SPEEDS.get(id));
+			group.add(DmMenu.text(x + lab, y + step, '<', size, DmMenu.GOLD));
+			right = DmMenu.text(x + lab, y + step, '>', size, DmMenu.GOLD);
+			group.add(right);
+		}
+		group.add(shot);
+		group.add(bomb);
+		kinds.push({id: id, shot: shot, bomb: bomb, right: right});
+	}
+
+	/** Los nombres del disparo elegido y de su spell card. */
+	function writeKinds()
+	{
+		for (row in kinds)
+		{
+			var kind:Int = row.id == who ? shot : DanmakuData.shotOf(row.id);
+			row.shot.text = SHOTS.get(row.id)[kind];
+			row.bomb.text = DanmakuData.BOMBS.get(row.id)[kind][1];
+			if (row.right != null) row.right.x = row.shot.x + row.shot.width + 6;
 		}
 	}
 
@@ -228,7 +255,7 @@ class DanmakuSelectState extends MusicBeatState
 			lists.set(id, list);
 			outfitPart.add(list);
 			var s:FlxSpriteGroup = new FlxSpriteGroup();
-			addStats(s, id, 690, 536, 28, 40, 90);
+			addStats(s, id, 690, 536, 28, 40, 90, true);
 			stats.set(id, s);
 			outfitPart.add(s);
 		}
@@ -241,7 +268,7 @@ class DanmakuSelectState extends MusicBeatState
 	}
 
 	function fitKeys(verb:String):Array<Array<String>>
-		return [['ud', 'Outfit'], ['ok', verb], ['focus', 'Sprites: ' + ClientPrefs.data.danmakuArt], ['no', 'Back']];
+		return [['ud', 'Outfit'], ['lr', 'Shot'], ['ok', verb], ['no', 'Back']];
 
 	inline function owned():Bool
 		return DanmakuData.ownsOutfit(who, outfit);
@@ -249,6 +276,7 @@ class DanmakuSelectState extends MusicBeatState
 	function refresh()
 	{
 		var open:Bool = owned();
+		writeKinds();
 		playerPart.visible = step == 0;
 		outfitPart.visible = step == 1;
 		for (i in 0...2) titles[i].visible = legends[i].visible = i == step;
@@ -274,6 +302,7 @@ class DanmakuSelectState extends MusicBeatState
 			viewText.text = open ? 'Shot preview' : 'Not yours yet';
 			DmMenu.put(viewText, ShotView.X + ShotView.W, 460, CENTER);
 			views.get(who).player.wear(outfit);
+			if (views.get(who).player.kind != shot) views.get(who).player.arm(shot);
 			if (!open)
 			{
 				var world:Int = DanmakuData.outfitWorld(who, outfit);
@@ -281,7 +310,7 @@ class DanmakuSelectState extends MusicBeatState
 				soldText.text = 'Sold by ' + backend.Shops.ownerOf('gaster_w$world').name + where;
 			}
 			var verb:String = open ? 'Fight' : 'Locked';
-			if (legends[1].items[1][1] != verb) legends[1].items = fitKeys(verb);
+			if (legends[1].items[2][1] != verb) legends[1].items = fitKeys(verb);
 		}
 
 		// en el primer paso, con el ultimo traje que llevo
@@ -344,6 +373,7 @@ class DanmakuSelectState extends MusicBeatState
 			var list:Array<String> = DanmakuData.CHARACTERS;
 			who = list[FlxMath.wrap(list.indexOf(who) + (controls.UI_LEFT_P ? -1 : 1), 0, list.length - 1)];
 			outfit = DanmakuData.lastOutfit(who);
+			shot = DanmakuData.shotOf(who);
 			figureAt = FIGURE_X.get(who)[0] + (controls.UI_LEFT_P ? -60 : 60);
 			FlxG.sound.play(Paths.sound(ExtrasState.SFX_MOVE));
 			refresh();
@@ -355,17 +385,11 @@ class DanmakuSelectState extends MusicBeatState
 			FlxG.sound.play(Paths.sound(ExtrasState.SFX_MOVE));
 			refresh();
 		}
-		else if (step == 1 && controls.justPressed('dm_focus'))
+		else if (step == 1 && owned() && (controls.UI_LEFT_P || controls.UI_RIGHT_P))
 		{
-			// los dibujos del combate: los de Touhou o los de antes (el mismo ajuste que «Danmaku Sprites»)
-			ClientPrefs.data.danmakuArt = DanmakuData.originalArt ? 'Touhou' : 'Original';
-			ClientPrefs.saveSettings();
-			FlxG.sound.play(Paths.sound(ExtrasState.SFX_OK));
-			leaving = true;
-			keep = '$who:$outfit';
-			FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
-			MusicBeatState.switchState(new DanmakuSelectState(levelId, fromMap, backTo));
-			return;
+			shot = 1 - shot;
+			FlxG.sound.play(Paths.sound(ExtrasState.SFX_MOVE));
+			refresh();
 		}
 
 		if (controls.BACK)
@@ -415,6 +439,7 @@ class DanmakuSelectState extends MusicBeatState
 			}
 			leaving = true;
 			FlxG.sound.play(Paths.sound(ExtrasState.SFX_OK));
+			DanmakuData.pickShot(who, shot);
 			if (!DanmakuState.noSave && backTo == null) DanmakuData.saveChoice(who, outfit);
 			if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(0.5, 0);
 			// el fundido va en la ultima camara, que tapa a las demas
@@ -458,8 +483,8 @@ private class OutfitList extends FlxSpriteGroup
 			dress.frames = Paths.getSparrowAtlas(DanmakuData.art('sprites'));
 			dress.animation.addByPrefix('idle', '${who}_${fit}_', 10, true);
 			dress.animation.play('idle');
-			dress.antialiasing = !DanmakuData.originalArt;
-			var k:Float = DanmakuData.originalArt ? 0.5 : 0.75; // los de antes, a su pixel exacto
+			dress.antialiasing = true;
+			var k:Float = 0.75;
 			dress.scale.set(k, k);
 			dress.updateHitbox();
 			dress.setPosition(696 - dress.width / 2, y - 10 - dress.height / 2);

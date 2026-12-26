@@ -329,7 +329,7 @@
 	"image": "characters/vamp/bf-combust",
 	"scale": 1,
 	"sing_duration": 4,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		-208,
 		-418
@@ -341,9 +341,9 @@
 	"flip_x": true,
 	"no_antialiasing": false,
 	"healthbar_colors": [
-		102,
-		255,
-		51
+		49,
+		176,
+		209
 	],
 	"vocals_file": "",
 	"_editor_isPlayer": true

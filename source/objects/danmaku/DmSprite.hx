@@ -22,7 +22,7 @@ class DmSprite extends FlxSprite
 	{
 		super();
 		this.frames = frames;
-		antialiasing = !DanmakuData.originalArt;
+		antialiasing = true;
 		moves = false;
 		size(1);
 	}

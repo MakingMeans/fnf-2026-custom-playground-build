@@ -47,9 +47,9 @@ Desde el 20/12/2026 (diseño del usuario) cada carta anula un tipo de mecánica 
 | Amarilla | 8 | W1 | Todos los contadores en pantalla (23/12/2026, decisión del usuario): los de vida (`CardLife.lose`: Ursed, Prey, Somari —también con cero anillos—...) y los que suben o bajan al fallar (`CardLife.roll()`: el miedo de Fight or Flight, el calor de Launch Sequence, los seguidores de Rot for Clout; en Prey, también los anillos que se pierden al fallar una nota, y en SteamUnlocked, los corazones: `PlayState.rollMisses`). Cada golpe tiene un 50 % de no costar nada (suena `danmaku/graze`) | ...y un 5 % de costar el doble (`danmaku/boss_hit_low`) |
 | Verde | 9 | W2 | Lo que tapa la pantalla o las notas no sale (`play.distractionsHidden()`): el veneno de Bad Day, el barro de Flintstone, los ojos y pájaros de Birdbrain, la lluvia de Weathergirl y, en W4, las flechas que borra Monika (Your Demise), las notas fantasma de Crucify, las notificaciones de Rot for Clout, las llamas de Gospel y la oscuridad de Paranoia; y (23/12/2026) la tinta y los recortes de Bendy en Crossed Out y su Nightmare (la tinta sigue contando), los huesos y las barras negras de Kinemorto, las barras negras de Bonetravaganza, los sustos de Miles de Likes y las flechas que se esconden en Ghost Train | Cada nota cura la mitad (`GREEN_HEAL`) |
 | Roja | 10 | W4 | Todas las notas malas (`Note.badNote`, 23/12/2026) no hacen nada, ni tocadas ni dejadas pasar: las que cuentan como fallo al tocarlas y las de cada mod (Markov, Flandre, Glitch, Phantom, azules y de hielo, trampa de Trick or Trouble). Tocarlas sí cuenta para la misión `bad`; con un bloque rojo, no | Los fallos de notas normales quitan el triple, por nota entera (una larga no cuenta cada trozo) |
-| Azul | J | W5 | El rival no quita vida al cantar (`drainHealth` y la vida que se le restaura en `opponentNoteHit`) | Cada 5 fallos, las notas curan un 10 % menos; con 50, nada |
-| Naranja | Q | W8 | Donde no se puede curar (el escenario pone `play.noHealing` o `cardLife.noHealing`: Godspeed, Ursed y, de 60 a 70 s, Akage), los fallos quitan la mitad. En Akage apenas se nota: los golpes del guion ("Hurt Player") dejan la vida al mínimo en dos segundos y ahí nada mata | Con un 20 % de vida o menos (`PlayState.CLOCK_HEALTH`, 0,4 de la barra de 0 a 2; antes el 10 %, subido el 21/12/2026) suena sin parar el aviso de tiempo de Touhou 11 (`danmaku/timeout`) |
-| Morada | K | W9 | Las flechas de arriba no se mueven: ni por scripts Lua o HScript ni por el escenario; si lo que se mueve es el HUD entero con las flechas dentro, tampoco (Ultra Field, Ghost Train, Power Hour y los disparos de la pesadilla de Crossed Out) | La vida no pasa de la mitad de la barra (`PURPLE_CAP`) |
+| Azul | J | W5 | El rival no quita vida al cantar (`drainHealth` y la vida que se le restaura en `opponentNoteHit`). En Abandoned, el agua tapa pero no quita vida (él, 26/12/2026) | Cada 5 fallos, las notas curan un 10 % menos; con 50, nada |
+| Naranja | Q | W8 | Donde no se puede curar (el escenario pone `play.noHealing` o `cardLife.noHealing`: Godspeed, Ursed y, de 60 a 70 s, Akage), los fallos quitan la mitad. También en Teto the 31st, donde solo curan las largas (`play.scarceHealing`; él, 26/12/2026). En Akage apenas se nota: los golpes del guion ("Hurt Player") dejan la vida al mínimo en dos segundos y ahí nada mata | Con un 20 % de vida o menos (`PlayState.CLOCK_HEALTH`, 0,4 de la barra de 0 a 2; antes el 10 %, subido el 21/12/2026) suena sin parar el aviso de tiempo de Touhou 11 (`danmaku/timeout`) |
+| Morada | K | W9 | Las flechas de arriba no se mueven: ni por scripts Lua o HScript ni por el escenario; si lo que se mueve es el HUD entero con las flechas dentro, tampoco (Ultra Field, Ghost Train, Power Hour y los disparos de la pesadilla de Crossed Out). En **Broken Reality** no cambian de lado (él, 26/12/2026: «la gracia de la morada es evitar eso»). **Un movimiento leve, o pasar una vez al centro, no se anula** (suyo): Bonetravaganza y No Hero Remix siguen igual | La vida no pasa de la mitad de la barra (`PURPLE_CAP`) |
 | Café | A | W10 | Los ataques que se esquivan con ESPACIO se esquivan solos (`play.autoDodge()`) | Al acabar tu turno se bloquean tus teclas hasta pulsar ESPACIO N veces (se puede durante todo el turno del rival). N = `floor(segundos del hueco hasta tu siguiente nota × 3)`, entre 6 y 24 (`LOCK_MIN/MAX/PER_SEC`, calculado en `startKeyLock`; 21/12/2026, opción B del usuario); un candado sobre cada flecha tuya (`items/lock`, vibra al pulsar), un cuadrito por pulsación que desaparece al pulsar y el rótulo `SPACE xN`, del lado de las flechas contrario al reloj (debajo con el scroll arriba, encima con downscroll). Fuera la barra morada que pisaba el reloj. El turno se acaba con tu última nota antes de un hueco de 2 s o más (`LOCK_GAP`; 21/12/2026: antes era el `mustHitSection`, y en Let There Be Light, donde cantas en secciones del rival, el bloqueo caía con notas encima). Los bloques «!» se pueden tocar durante el bloqueo (21/12/2026: en Red Terror se comía los dos morados). En Let There Be Light, los rayos que esquiva la carta cuentan como golpes para su estrella |
 | Negra | JOKER | Lost World | Se pueden pulsar las flechas negras. Sin ella, no; y cada una que se pasa quita un 5 % de la vida (una larga, también un 5 % en total) | — |
 
@@ -57,26 +57,30 @@ La carta amarilla ya no avisa de los secretos (se quitó el susurro: `secretHint
 La café ya no salva del primer ataque mortal: `cardSavesLife` devuelve siempre `false`.
 | Negra | JOKER | Lost World | Se pueden pulsar las flechas negras. Sin ella, no; y cada una que se pasa quita un 5 % de la vida (una larga, también un 5 % en total) |
 
-## Cuánto sirve cada una (25/12/2026)
+## Cuánto sirve cada una (26/12/2026)
 
 Contado con `python tools/card_use.py` (con `--todas`, canción a canción) sobre las 156 canciones del mapa: 138 normales y 18 remixes. «Sirve» es que anula algo de esa canción.
 «Quedan» son las normales en las que sirve y que aún no se han jugado al conseguirla, yendo por los mundos en orden.
 
 | Carta | Se consigue en | Canciones en las que sirve | Solo sirve ella | Quedan al conseguirla | Bloques |
 |---|---|---|---|---|---|
-| Amarilla | W1 | 19 (12 %) | 4 | 19 de 19 | 35 en 16 canciones |
-| Verde | W2 | 35 (22 %) | 11 | 27 de 31 | 21 en 12 |
-| Roja | W4 | 46 (29 %) | 16 | 36 de 41 | 52 en 28 |
-| Azul | W5 | 37 (24 %) | 12 | 24 de 33 | 32 en 18 |
-| Naranja | W8 | 18 (12 %) | 4 | 9 de 18 | 15 en 11 |
-| Morada | W9 | 53 (34 %) | 14 | 22 de 45 | 32 en 17 |
-| Café | W10 | 33 (21 %) | 9 | 14 de 29 | 33 en 18 |
+| Amarilla | W1 | 22 (14 %) | 4 | 21 de 21 | 35 en 16 canciones |
+| Verde | W2 | 38 (24 %) | 11 | 29 de 34 | 21 en 12 |
+| Roja | W4 | 38 (24 %) | 14 | 31 de 33 | 52 en 28 |
+| Azul | W5 | 37 (24 %) | 9 | 24 de 33 | 32 en 18 |
+| Naranja | W8 | 20 (13 %) | 4 | 10 de 19 | 15 en 11 |
+| Morada | W9 | 60 (38 %) | 18 | 25 de 52 | 32 en 17 |
+| Café | W10 | 34 (22 %) | 10 | 15 de 30 | 33 en 18 |
 | Negra | Lost World | 0 | 0 | 0 | 0 |
 
-- **220 bloques en 100 canciones**; 56 no llevan ninguno (las de W3X, todas). En 12 no sirve ninguna carta.
+- **220 bloques en 100 canciones**; 56 no llevan ninguno (las de W3X, todas). En 10 no sirve ninguna carta: Lo-Fight (y su Erect), Parish, World Is Mine, No Party, High School Conflict, Your Reality, Teto the 31st, Dismantle y Epiphany (Lyrics).
 - Yendo por orden se pasan 15 de los 32 bloques morados y 12 de los 33 cafés antes de tener su carta (se ven a trazos).
 - Trece misiones piden una carta: doce desde el 25/12 (`worlds.md`, «Las 12 misiones de carta») y la de Your Demise.
 - La negra: con ella puesta se vuelve a hablar con las seis almas (`SOUL`) y se pueden pulsar las flechas negras de W3X (`souls.md`).
+
+**Revisión del 26/12/2026**: leída cada canción contra lo que dice cada carta. Lo que no valía donde tenía que valer y ahora sí: la marrón pulsa también los anillos de Triple Trouble (y su bloque, en las notas de ESPACIO, solo se gasta si hacía falta);
+la verde quita la estática y los sustos de ese mismo nivel; la naranja, los ataques de Crossed Out mientras dispara Cuphead; y la verde y la morada, varios cambios de vista que se les escapaban. La cuenta de la roja baja porque
+había canciones apuntadas de más. Lo que tiene que decidir él: `docs/PRUEBAS_NOCHE_2026-12-26.md`.
 
 ## Datos
 

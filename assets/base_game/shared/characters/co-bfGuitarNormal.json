@@ -103,7 +103,7 @@
 	"image": "characters/crossedout/co-bfGuitarNormal",
 	"scale": 1.666667,
 	"sing_duration": 6,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		155.1,
 		1026.5

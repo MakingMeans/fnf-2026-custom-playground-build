@@ -103,7 +103,7 @@
 	"image": "characters/crossedout/co-bfwhoareyou",
 	"scale": 1.481172,
 	"sing_duration": 6,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		700.0,
 		710.0

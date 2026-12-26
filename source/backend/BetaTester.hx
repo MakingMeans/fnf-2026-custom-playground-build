@@ -2,6 +2,8 @@ package backend;
 
 import backend.OverworldData;
 
+private typedef Walk = {order:Array<String>, came:Map<String, {before:String, step:backend.MapRoute.RouteStep}>}
+
 /**
  * El beta tester (25/12/2026, docs/PLAN_NOCHE.md): se pasa el modo historia solo, sobre una partida en memoria, jugando como alguien «medianamente bueno
  * tirando para malo». Solo en debug:
@@ -17,6 +19,11 @@ import backend.OverworldData;
  *  - Las notas: un retraso al azar, y mas fallos cuanto mas seguidas van, en los acordes, en la misma flecha repetida y al final de una cancion larga.
  *  - Las mecanicas: usan la ayuda del bot de siempre solo mientras esta atento (`reacts`).
  *  - El mapa: va al nivel abierto mas cercano; si se atasca, prueba con objetos y cartas, sigue por otro lado y acaba apuntandolo.
+ *
+ * Dos estrategias (26/12/2026, docs/guides/testing.md): con `-beta-route <lista>` va derecho al final por esos niveles (`mundo/nodo` por renglon, y `#secret` si
+ * hacen falta todas sus estrellas), sin mirar nada mas; con `-beta-all`, lo explora todo, lleva lo que pide cada mision, resuelve los candados del TASK KILLER,
+ * escribe los codigos de las notas y busca el final bueno. `-beta-demos <carpeta>`: juega los niveles de plataformas con esas soluciones. `-beta-film`:
+ * backend/BetaFilm.
  */
 class BetaTester
 {
@@ -29,13 +36,20 @@ class BetaTester
 	static final SPEED:Float = number('-beta-speed', 4);
 	static final MINUTES:Float = number('-beta-minutes', 40);
 	/** Tras tantas muertes seguidas en una cancion la deja y prueba otra cosa. */
-	static inline final GIVE_UP:Int = 4;
+	static final GIVE_UP:Int = Std.int(number('-beta-giveup', 4));
 	/** Notas que se pueden dejar pasar pero son buenas: las esmeraldas de Chaos, el hielo de Thermal Shock y las estrellas de Star Gamble. */
 	static final WORTH:Array<String> = ['emerald', 'Ice Arrow', 'SG Star'];
 	/** Y tras tantas en total se le da por superada, para poder seguir: es lo que hay que mirar. */
-	static inline final HOPELESS:Int = 9;
+	static final CUT:Bool = Sys.args().contains('-beta-cut');
+	static final HOPELESS:Int = Std.int(number('-beta-hopeless', 9));
 	/** Cuantas veces repite un nivel para sacarle las estrellas que le faltan. */
 	static inline final STAR_TRIES:Int = 2;
+	/** Derecho al final: los niveles por los que va y, de ellos, los que tiene que dejar con todas las estrellas. */
+	static var route:Array<String> = null;
+	/** Lo explora todo. */
+	static final ALL:Bool = Sys.args().contains('-beta-all');
+	/** Con estas ya puede con ella: no busca mas. */
+	static inline final ENOUGH:Int = 362;
 
 	static function arg(name:String):String
 	{
@@ -78,10 +92,14 @@ class BetaTester
 	{
 		var path:String = arg('-beta');
 		started = Sys.time();
+		Raymond.debugPC = 'Sam'; // lo que ve ella del PC, inventado: esto se graba
+		if (arg('-beta-route') != null) route = [for (line in sys.io.File.getContent(arg('-beta-route')).split('\n')) if (line.trim().length > 0) line.trim()];
 		if (sys.FileSystem.exists(path))
 		{
 			note('--- sigue');
-			return haxe.Unserializer.run(sys.io.File.getContent(path));
+			var before:Dynamic = haxe.Unserializer.run(sys.io.File.getContent(path));
+			if (arg('-beta-undo') != null) undo(before, arg('-beta-undo').split(';'));
+			return before;
 		}
 		// lo que ha hecho el jugador de verdad, para comparar
 		var marks:Map<String, Float> = copy.songRating;
@@ -97,6 +115,34 @@ class BetaTester
 		note('--- partida nueva, habilidad $SKILL');
 		fresh = true;
 		return copy;
+	}
+
+	/** `-beta-undo "world2x/castillo;~cataclysm;world14/*;>world2x/x2-4"`: como si no hubiera ganado esos nodos (`*`, el mundo entero, ni pisado); con `~`, un nivel de plataformas, y con `>`, donde esta BF. Una vez. */
+	static function undo(copy:Dynamic, what:Array<String>)
+	{
+		var once:String = '${arg('-beta')}.deshecho.txt';
+		if (sys.FileSystem.exists(once)) return;
+		sys.io.File.saveContent(once, what.join(';'));
+		var progress:Map<String, Bool> = copy.overworldProgress;
+		for (entry in what)
+		{
+			if (entry.startsWith('~'))
+			{
+				(copy.platformsDone : Array<String>).remove(entry.substr(1));
+				continue;
+			}
+			var world:String = entry.replace('>', '').split('/')[0];
+			var id:String = entry.split('/')[1];
+			if (entry.startsWith('>'))
+			{
+				copy.overworldPosition = {world: world, node: id, stack: []};
+				continue;
+			}
+			for (key in [for (key in progress.keys()) key])
+				if (key.startsWith('$world::') && (id == '*' || key == '$world::$id' || key.startsWith('$world::$id#'))) progress.remove(key);
+			if (id == '*' && copy.overworldVisited != null) (copy.overworldVisited : Array<String>).remove(world);
+		}
+		note('--- deshecho: ' + what.join(' '));
 	}
 
 	static var fresh:Bool = false;
@@ -157,7 +203,10 @@ class BetaTester
 
 	public static function init()
 	{
+		// la consola de flixel se abre con cada aviso (una animacion que falta) y tapa el juego
+		flixel.system.debug.log.LogStyle.WARNING.openConsole = flixel.system.debug.log.LogStyle.ERROR.openConsole = false;
 		FlxG.autoPause = false;
+		BetaFilm.start();
 		FlxG.signals.preUpdate.add(tick);
 		FlxG.signals.postUpdate.add(hurry);
 		// de que va un parón: lo que tardan las cuentas, el dibujo y lo demas (la tarjeta, la musica), y lo que se ha cargado entonces
@@ -177,7 +226,7 @@ class BetaTester
 	/** Todo va mas deprisa, y el sonido con ello. */
 	static function hurry()
 	{
-		var speed:Float = Std.isOfType(FlxG.state, states.DanmakuState) ? Math.min(SPEED, 2) : SPEED;
+		var speed:Float = BetaFilm.rolling ? 1 : Std.isOfType(FlxG.state, states.DanmakuState) ? Math.min(SPEED, 2) : SPEED;
 		FlxG.timeScale = speed;
 		FlxG.autoPause = false;
 		#if FLX_PITCH
@@ -255,7 +304,7 @@ class BetaTester
 	static function endTrial(why:String)
 	{
 		var play:PlayState = PlayState.instance;
-		note('LAB ${trial.join('|')} -> $why a los ${Math.round(playedTo / 1000)} s, ${Math.round(mark * 10) / 10}%, $fails fallos, vida ${Math.round(life * 100)}% (minimo ${Math.round(lowest * 100)}%), golpes ${play == null ? -1 : play.attackHits}, '
+		note('LAB ${trial.join('|')} -> $why a los ${Math.round(playedTo / 1000)} s, ${Math.round(mark * 10) / 10}%, $fails fallos, vida ${Math.round(life * 100)}% (minimo ${Math.round(lowest * 100)}%), golpes ${play == null ? -1 : play.attackHits}, ${states.SongTester.memoryReport()}, '
 			+ 'activas ${Cards.active.join('+')} ${Items.active.join('+')} ${Curses.active.join('+')}, ${fails > 0 && fails < 12 ? 'fallos en ' + failsAt.join(' ') + ', ' : ''}${stops.length > 0 && stops.length < 15 ? 'parones ' + stops.join(' ') + ', ' : stops.length > 0 ? stops.length + ' parones, ' : ''}quedan ${[for (item in Items.bag()) item.id + (item.on ? '+' : '')].join(',')}');
 		trial = null;
 		cool = 0.5;
@@ -318,10 +367,12 @@ class BetaTester
 			cool = 0.6;
 			if (name == 'ErrorState') note('ERROR en pantalla: ${songLast}');
 			if (deathScreen(name)) died();
+			changed(name);
 		}
+		if (BetaFilm.on) direct(name, top);
 		cool -= FlxG.elapsed;
 		var stuck:Float = Sys.time() - since;
-		if (stuck > (name == 'DanmakuState' ? 900 : name == 'PlayState' ? 420 : 150))
+		if (stuck > (name == 'DanmakuState' || name.startsWith('Raymond') ? 900 : name == 'PlayState' || name == 'StaffRollState' ? 420 : BetaFilm.on ? 240 : 150))
 		{
 			note('ATASCADO en $name ($songLast), segundo ${Math.round(Conductor.songPosition / 1000)}');
 			if (songLast != null) remember('deaths', songLast, HOPELESS);
@@ -333,9 +384,13 @@ class BetaTester
 			case 'OverworldState', 'LoadingState': // el mapa pregunta el mismo (`map`)
 			case 'PlayState': scene(cast top);
 			case 'PreSongSubState': preSong(cast top);
-			case 'PlatformState':
-				(cast top : states.PlatformState).skip(); // saltar bien no es lo suyo: que se puede pasar lo prueba tools/platform_check
-				press('ow_accept', 1);
+			case 'PlatformState': platform(cast top);
+			case 'RaymondState', 'RaymondFinaleState', 'RaymondFallState': raymond(cast top);
+			case 'CodesState': codes(cast top);
+			case 'FreeplayState': // al acabar la cancion que abre un codigo: a por el siguiente, o al mapa (con ACEPTAR repetia siempre la primera de la lista)
+				cool = 3;
+				MusicBeatState.switchState(typing.length > 0 ? new states.CodesState() : new states.OverworldState());
+			case 'StaffRollState': if (!BetaFilm.rolling) press('accept', 1.5);
 			case 'SoulNoteSubState': press('ow_accept', 1.5);
 			case 'ItemGetSubState': press(stuck > 12 ? 'ow_back' : 'ow_accept', 0.8);
 			case 'ShopState': shop(cast top);
@@ -344,6 +399,7 @@ class BetaTester
 				else press('ow_accept', 0.7);
 			case 'DanmakuState': danmaku(cast top);
 			case 'MainMenuState', 'TitleState', 'FlashingState': press('accept', 1);
+			case 'OverworldTutorialSubState' | 'RaymondInterrupt' | 'FileChatState' if (BetaFilm.rolling): press(name == 'OverworldTutorialSubState' ? 'ow_accept' : 'accept', 2.6);
 			default:
 				if (deathScreen(name)) lost();
 				else
@@ -357,19 +413,37 @@ class BetaTester
 	/** El menu de antes de la cancion: si lo que falta es el remix, el remix. */
 	static function preSong(menu:substates.PreSongSubState)
 	{
+		@:privateAccess var second = Lambda.find(OverworldData.stars(menu.node), star -> star.type == 'remix'); // con SOUL no hay ninguna
 		@:privateAccess
-		if (menu.hasRemix && menu.remixOpen && !menu.raymond && !menu.remix && !OverworldData.hasStar(menu.world, menu.node, Lambda.find(OverworldData.stars(menu.node), star -> star.type == 'remix')))
+		if (second != null && menu.hasRemix && menu.remixOpen && !menu.raymond && !menu.remix && !OverworldData.hasStar(menu.world, menu.node, second))
 		{
 			press('ow_down', 0.6);
 			return;
 		}
+		@:privateAccess
+		if (menu.soul != null && soulLeft(menu.world, menu.node) && menu.remixOpen)
+		{
+			if (!menu.remix) return press('ow_down', 0.6);
+			note('  va a por el alma ${menu.soul.soul} (SOUL)');
+			remember('soul', menu.soul.soul, remembered('soul', menu.soul.soul) + 1);
+		}
 		press('ow_accept', 2);
+	}
+
+	/** Le falta hablar con el alma de ese nodo: SOUL, con la carta negra puesta. */
+	static function soulLeft(world:String, node:OverworldNodeFile):Bool
+	{
+		var soul = ALL && Cards.slotOpen() ? Souls.at(node) : null;
+		return soul != null && !Souls.heard(soul.soul) && OverworldData.isCompleted(world, node.id) && remembered('soul', soul.soul) < 4;
 	}
 
 	/** Una escena antes de la cancion: ENTER y mantener ESPACIO. */
 	@:access(states.PlayState)
 	static function scene(play:PlayState)
 	{
+		#if VIDEOS_ALLOWED
+		if (CUT && play.videoCutscene != null) return play.videoCutscene.skip(); // cortar un video antes de que acabe de abrirse
+		#end
 		if (play.startedCountdown && !play.inCutscene) return;
 		if (songLast == 'ursed' && Conductor.songPosition > 0) return; // su derrota tarda medio segundo en salir: pulsar ahi la aceptaba al abrirse
 		press('accept', 0);
@@ -576,7 +650,8 @@ class BetaTester
 		remember('deaths', songLast, remembered('deaths', songLast) + 1);
 		remember('tries', songLast, remembered('tries', songLast) + 1);
 		remember('row', songLast, remembered('row', songLast) + 1);
-		note('  muere en $songLast a los $deadAt de ${Math.round(songLength())} s, ${Math.round(mark * 10) / 10}%, $fails fallos (van ${remembered('deaths', songLast)})');
+		if (remembered('deaths', songLast) < 2 && ('' + songLast) != 'null') BetaFilm.take('muerte', '${place()} · muere (${Math.round(mark)} %, $fails fallos)', 3.5);
+		note('  muere en $songLast a los $deadAt de ${Math.round(songLength())} s, ${Math.round(mark * 10) / 10}%, $fails fallos (van ${remembered('deaths', songLast)}), ${states.SongTester.memoryReport()}');
 	}
 
 	static function songLength():Float
@@ -584,7 +659,8 @@ class BetaTester
 
 	static function lost()
 	{
-		var tired:Bool = remembered('row', songLast) >= GIVE_UP;
+		// en las canciones de Raymond no hay BACK: se repiten hasta que salgan
+		var tired:Bool = remembered('row', songLast) >= GIVE_UP && (!Raymond.playing || RaymondFinale.canLeave());
 		trace('BETA lost ${songLast}: seguidas ${remembered('row', songLast)}, ${tired ? 'vuelve al mapa' : 'reintenta'}');
 		var gamble:substates.StarGambleOver = Std.downcast(FlxG.state.subState, substates.StarGambleOver);
 		if (gamble != null && StarGamble.story && tired) // ahi no hay BACK: se rinde
@@ -620,6 +696,7 @@ class BetaTester
 	{
 		states.DanmakuState.bot = true;
 		songLast = 'danmaku ' + state.levelId;
+		filmDanmaku(state);
 		if (state.phase == 'over')
 		{
 			if (!danmakuTold)
@@ -658,6 +735,17 @@ class BetaTester
 	{
 		if (state.view == null || state.leaving) return;
 		var screen:String = state.view.screen;
+		if (BetaFilm.rolling && (screen == 'talk' || state.typing())) // que se pueda leer
+		{
+			if (state.typing())
+			{
+				cool = 0.15;
+				readFrom = Sys.time();
+				return;
+			}
+			if (Sys.time() - readFrom < 1.3) return;
+		}
+		BetaFilm.photo('tienda-${state.owner.id}-$screen', 0.7);
 		if (++shopSteps > 160)
 		{
 			press('ow_back', 0.7);
@@ -681,7 +769,16 @@ class BetaTester
 				else press('ow_back', 0.9);
 			case 'buy':
 				var money:Int = OverworldData.getXP();
-				var can:Array<Int> = [for (i => row in state.view.rows) if (row.stars == null && Std.parseInt(row.price.split(' ')[0].split(',').join('')) <= money * 0.7) i];
+				var list:Array<String> = wishes();
+				var want:Int = Lambda.findIndex(state.view.rows, row -> row.stars == null && row.picture != null && list.contains(row.picture) && Std.parseInt(row.price.split(' ')[0].split(',').join('')) <= money);
+				if (want > -1 && wishesLeft-- > 0)
+				{
+					state.moveTo(want);
+					note('  tienda: necesita ${state.view.rows[want].picture} (${state.view.rows[want].price}), tiene $money');
+					press('ow_accept', 0.9);
+					return;
+				}
+				var can:Array<Int> = saving() ? [] : [for (i => row in state.view.rows) if (row.stars == null && Std.parseInt(row.price.split(' ')[0].split(',').join('')) <= money * 0.7) i];
 				if (buysLeft-- > 0 && can.length > 0)
 				{
 					state.moveTo(can[FlxG.random.int(0, can.length - 1)]);
@@ -710,9 +807,44 @@ class BetaTester
 	static var buysLeft:Int = 0;
 	static var prayed:Bool = false;
 
+	/** Lo que quiere comprar antes que nada: el hueco de carta, el objeto glitcheado y lo que pide la mision que le falta. */
+	static function wishes():Array<String>
+	{
+		var list:Array<String> = [];
+		if (!Cards.slotOpen()) list.push(Cards.POCKET);
+		if (route != null && Items.freeSlots() > 0)
+			for (id in ['one_up', 'super_mushroom', 'energy_drink']) if (!hasItem(id)) list.push(id); // el que va derecho compra vidas
+		if (!ALL) return list;
+		if (Items.hasKey(Items.NOTE_OF_CODE) && !Items.hasKey(Items.GLITCHED) && !TaskKiller.done()) list.push(Items.GLITCHED);
+		if (Items.freeSlots() > 1)
+			for (id in ['skull', 'gold_coin'])
+				if (!hasItem(id) && needed(id)) list.push(id);
+		return list;
+	}
+
+	static inline function hasItem(id:String):Bool
+		return Lambda.exists(Items.bag(), item -> item.id == id);
+
+	/** Alguna mision de «llevando» que le falta pide ese objeto. */
+	static function needed(id:String):Bool
+	{
+		for (world in OverworldData.listWorlds())
+			for (node in OverworldData.loadCached(world).nodes)
+				if (OverworldData.isCompleted(world, node.id) && Lambda.exists(OverworldData.stars(node), star -> star.type == 'with' && star.key == id && !OverworldData.hasStar(world, node, star))) return true;
+		return false;
+	}
+
+	/** El objeto glitcheado cuesta 6767: con la nota en la mano, no gasta en otra cosa. */
+	static function saving():Bool
+		return ALL && Items.hasKey(Items.NOTE_OF_CODE) && !Items.hasKey(Items.GLITCHED) && !TaskKiller.done();
+
+	static var wishesLeft:Int = 0;
+	static var readFrom:Float = 0;
+
 	static function enterShop()
 	{
 		shopSteps = 0;
+		wishesLeft = 3;
 		topicsLeft = 3;
 		buysLeft = 2;
 		prayed = false;
@@ -749,9 +881,21 @@ class BetaTester
 			return true;
 		}
 
+		if (ALL && RaymondFinale.ended) quit('FINAL BUENO visto: ${done()}', 4);
+		if (ALL && quest(state)) return true;
+		if (route != null && RaymondFinale.seen(2) + RaymondFinale.seen(3) > 0 || OverworldData.isCompleted('world14', 'castillo-final') && route != null && RaymondFinale.step == null)
+			quit('ha llegado al final: ${done()}', 4);
+
 		var goal:Array<backend.MapRoute.RouteStep> = null;
 		var stage:Int = -1;
-		while (goal == null && ++stage < 4) goal = search(world, here, stage);
+		var walk = explore('$world/$here');
+		lacking = poor();
+		while (goal == null && ++stage < 4) goal = search(walk, stage);
+		if (lacking && remembered('filmed', 'pobre') < 1)
+		{
+			remember('filmed', 'pobre', 1);
+			note('le faltan estrellas para Raymond (${OverworldData.starPower()} de ${RaymondFinale.SURVIVE_STARS}): vuelve a por mas');
+		}
 		if (goal == null)
 		{
 			quit('no le queda nada que hacer: ${done()}', 4);
@@ -821,7 +965,10 @@ class BetaTester
 				return true;
 			}
 			if (beaten) remember('stars', level, remembered('stars', level) + 1);
-			gear(node, deaths);
+			if (!outfit(world, node)) gear(node, deaths);
+			remember('visits', level, remembered('visits', level) + 1);
+			if (remembered('visits', level) == 1) BetaFilm.take('mapa', '${where0(world)} · ${node.name}', 3.2);
+			filmFrom = -1;
 			states.OverworldState.reopenMenu = null;
 		}
 		state.enterNode();
@@ -829,10 +976,76 @@ class BetaTester
 		return true;
 	}
 
+	/** Lo que pide la mision que falta (una carta, un objeto o ir sin nada). true: ya va vestido para ella. */
+	static function outfit(world:String, node:OverworldNodeFile):Bool
+	{
+		if (!ALL) return false;
+		var missing:Array<OverworldMission> = [for (star in OverworldData.stars(node)) if (!OverworldData.hasStar(world, node, star)) star];
+		for (id in Cards.equipped().copy()) Cards.toggle(id);
+		for (item in Items.bag()) item.on = false;
+		if (soulLeft(world, node))
+		{
+			Cards.toggle('black');
+			return true;
+		}
+		for (star in missing)
+		{
+			if (star.type != 'with') continue;
+			if (Cards.info(star.key) != null)
+			{
+				if (!Cards.has(star.key) || !Cards.slotOpen()) continue;
+				Cards.toggle(star.key);
+				note('  lleva la carta ${star.key} por la mision');
+				return true;
+			}
+			var bag = Items.bag();
+			for (i in 0...bag.length)
+				if (bag[i].id == star.key && Items.use(i))
+				{
+					note('  lleva ${star.key} por la mision');
+					return true;
+				}
+		}
+		if (world == 'world3x' && Cards.has('black') && Cards.slotOpen()) // sin ella no se pueden pulsar las flechas negras: ni full combo ni Love Letter
+		{
+			Cards.toggle('black');
+			note('  lleva la carta black por las flechas negras');
+			return true;
+		}
+		if (node.song == 'gospel' && Cards.has('blue') && Cards.slotOpen()) Cards.toggle('blue');
+		return true;
+	}
+
+	/** Si volviendo a jugarla puede sacar algo de lo que le falta. */
+	static function doable(world:String, node:OverworldNodeFile):Bool
+	{
+		for (star in OverworldData.stars(node))
+		{
+			if (OverworldData.hasStar(world, node, star)) continue;
+			switch (star.type)
+			{
+				case 'with':
+					if (Cards.info(star.key) != null ? Cards.has(star.key) && Cards.slotOpen() : hasItem(star.key)) return true;
+				case 'revive' | 'hearts' if (ACE): // para esas hay que hacerlo mal
+				case 'raymond':
+				default:
+					if (remembered('stars', '$world/${node.id}') < STAR_TRIES) return true;
+			}
+		}
+		return false;
+	}
+
 	/** Con dos muertes gasta un objeto; con una, prueba otra carta. */
 	static function gear(node:OverworldNodeFile, deaths:Int)
 	{
 		var cards:Array<String> = Cards.owned();
+		if (route != null && deaths == 0 && cards.length > 0 && Cards.slotOpen() && Cards.equipped().length < 1)
+		{
+			// el que va derecho se pone siempre la que mas ayuda de las que tiene
+			var best:String = Lambda.find(['brown', 'blue', 'yellow', 'orange', 'purple'], id -> cards.contains(id));
+			if (best != null) Cards.toggle(best);
+			if (best != null) note('  se pone la carta $best');
+		}
 		if (deaths > 0 && cards.length > 0 && Cards.slotOpen())
 		{
 			for (id in Cards.equipped().copy()) Cards.toggle(id);
@@ -857,41 +1070,455 @@ class BetaTester
 		return '${songsDone().length} niveles, ${OverworldData.starPower()} estrellas, EXP ${OverworldData.getXP()}, logros ${Achievements.achievementsUnlocked.length}, '
 			+ 'objetos ${[for (item in Items.bag()) item.id].join('+')}, llaves ${Items.keys().join('+')}, cartas ${Cards.owned().join('+')}, maldiciones ${Curses.mine().join('+')}';
 
+	// ------------------------------------------------------------------ los candados del TASK KILLER y los codigos
+	static var typing:Array<String> = [];
+	static var letter:Int = 0;
+
+	/** Lo que se hace fuera del mapa: la pantalla de codigos y, fuera del juego, los ocho candados (backend/TaskKiller). true: se ha ido a ello. */
+	@:access(backend.TaskKiller)
+	static function quest(state:states.OverworldState):Bool
+	{
+		if (Items.hasKey(Items.GLITCHED) && !TaskKiller.done())
+		{
+			if (!TaskKiller.started()) return typeCodes(['ARG_SYBER_' + TaskKiller.number()]);
+			if (remembered('quest', 'locks') < 1)
+			{
+				remember('quest', 'locks', 1);
+				BetaFilm.card('FUERA DEL JUEGO', 'El código deja una carpeta en Documentos con una página de ocho candados: cifrados, morse, un espectrograma...\nEl tester resuelve los siete primeros y apunta las palabras en un archivo. El octavo viene partido en dos.');
+				solve(7);
+			}
+			if (TaskKiller.step >= TaskKiller.TOLD)
+			{
+				if (remembered('quest', 'locks') < 2)
+				{
+					remember('quest', 'locks', 2);
+					BetaFilm.card('FUERA DEL JUEGO', 'Con la mitad que ha contado Gaster, el octavo candado se abre. Ya están las ocho palabras.');
+					solve(8);
+				}
+				if (remembered('quest', 'verify') < 3)
+				{
+					remember('quest', 'verify', remembered('quest', 'verify') + 1);
+					return typeCodes(['VERIFY_BUILD_' + TaskKiller.verifyNumber()]);
+				}
+			}
+		}
+		// las seis notas: cada codigo es de una de las seis almas
+		var notes:Array<String> = states.CodesState.notes();
+		if (notes.length >= 6 && !Souls.heardAll() && remembered('quest', 'souls') < 1)
+		{
+			remember('quest', 'souls', remembered('quest', 'souls') + 1);
+			return typeCodes(notes.copy());
+		}
+		return false;
+	}
+
+	/** Las palabras de los candados, en el `.env` de su carpeta (en una prueba, raymond_test). */
+	@:access(backend.TaskKiller)
+	static function solve(count:Int)
+	{
+		var right:Array<String> = TaskKiller.answers(TaskKiller.seed());
+		Raymond.leave(TaskKiller.ENV_FILE, [for (i => key in TaskKiller.KEYS) '$key=${i < count ? right[i] : ''}'].join('\r\n') + '\r\n');
+		note('resuelve $count candados: ${right.slice(0, count).join(' ')}');
+	}
+
+	static function typeCodes(list:Array<String>):Bool
+	{
+		typing = list;
+		letter = 0;
+		note('va a la pantalla de codigos: ${list.join(', ')}');
+		MusicBeatState.switchState(new states.CodesState());
+		cool = 3;
+		return true;
+	}
+
+	@:access(states.CodesState)
+	static function codes(state:states.CodesState)
+	{
+		if (typing.length < 1)
+		{
+			press('back', 1.6);
+			return;
+		}
+		if (!state.canMove) // ha contestado algo
+		{
+			press('accept', 1.6);
+			return;
+		}
+		if (state.tvFiles != null)
+		{
+			press('back', 1.2);
+			return;
+		}
+		var code:String = typing[0];
+		if (letter == 0)
+		{
+			state.codesText.text = '';
+			state.codesText.alpha = 1;
+			state.caretPos = 0;
+			state.focused = false;
+			state.startTyping();
+		}
+		if (letter < code.length)
+		{
+			state.typeText(code.charAt(letter++));
+			cool = 0.07;
+			return;
+		}
+		typing.shift();
+		letter = 0;
+		note('  escribe $code');
+		state.submit();
+		cool = 2.6;
+	}
+
+	// ------------------------------------------------------------------ Raymond
+	static var keyFor:Dynamic = null;
+	static var keyAt:Float = 0;
+	static var optionTimes:Int = 0;
+	static var closedOnce:Bool = false;
+
+	/** Lee, elige y escribe como un jugador; grabando, sin prisa. */
+	@:access(states.RaymondState)
+	@:access(states.RaymondFinaleState)
+	static function raymond(state:states.RaymondState)
+	{
+		var calm:Bool = BetaFilm.rolling;
+		var finale:states.RaymondFinaleState = Std.downcast(state, states.RaymondFinaleState);
+		if (Raymond.phase == Raymond.SCARED && !closedOnce) // en las pruebas no se cierra: sigue sobre negro
+		{
+			closedOnce = true;
+			BetaFilm.card('FUERA DEL JUEGO', 'Un susto a pantalla completa, y el juego se cierra y se vuelve a abrir solo,\nya con su nombre y su icono cambiados.');
+		}
+		if (finale != null && finale.typing) // el codigo de 32
+		{
+			var code:String = Raymond.code();
+			if (finale.typed.length < code.length)
+			{
+				finale.addLetters(code.charAt(finale.typed.length));
+				cool = 0.09;
+			}
+			else
+			{
+				finale.submit();
+				cool = 1.5;
+			}
+			return;
+		}
+		if (finale != null && finale.waitKey != null) // un boton, una vineta sin texto o el rotulo del final
+		{
+			if (keyFor != finale.waitKey)
+			{
+				keyFor = finale.waitKey;
+				keyAt = Sys.time();
+			}
+			if (Sys.time() - keyAt > (calm ? 4.2 : 0.4)) press('accept', 0.5);
+			return;
+		}
+		switch (Std.string(state.mode))
+		{
+			case RAYMOND_NAME: typeInto(state, 'Sam');
+			case RAYMOND_CARD: typeInto(state, Raymond.debugKeyCard());
+			case RAYMOND_OPTIONS:
+				var first:String = state.options.length > 0 ? state.options[0].text : '';
+				if (first == 'ENTER KEY CARD' && state.shopOpened < 1) // antes, a por la key card
+				{
+					if (state.row == 0) return press('ui_right', 0.8);
+					BetaFilm.card('FUERA DEL JUEGO', 'Se abre su programa, The Offering Box, con una tienda inventada donde se compra la key card.\nLa tarjeta también es inventada: empieza por 0000 y no sale nada del PC.');
+				}
+				else if (first == 'ENTER KEY CARD' && state.row != 0) return press('ui_left', 0.8);
+				press('accept', 1);
+			case RAYMOND_TALK:
+				if (state.speaker == null) return press('accept', 0.6);
+				if (!state.speaker.finished)
+				{
+					readFrom = Sys.time();
+					if (!calm) press('accept', 0.12);
+				}
+				else if (!calm || Sys.time() - readFrom > 1.5) press('accept', 0.15);
+			default: cool = 0.1;
+		}
+	}
+
+	// el modo de RaymondState es privado de su archivo: por su numero
+	static inline final RAYMOND_TALK:String = '1';
+	static inline final RAYMOND_OPTIONS:String = '3';
+	static inline final RAYMOND_NAME:String = '2';
+	static inline final RAYMOND_CARD:String = '4';
+
+	@:access(states.RaymondState)
+	static function typeInto(state:states.RaymondState, text:String)
+	{
+		if (state.cool > 0) return;
+		var now:String = state.value.split('-').join('');
+		var all:String = text.split('-').join('');
+		if (now.length < all.length)
+		{
+			state.type(all.charAt(now.length));
+			cool = 0.13;
+		}
+		else press('accept', 1.2);
+	}
+
+	// ------------------------------------------------------------------ los niveles de plataformas
+	static var platformAt:Float = 0;
+	static var platformFor:states.PlatformState = null;
+
+	/** La solucion grabada de ese nivel (`-beta-demos <carpeta>`); con mas de tres cartas, la que pasa por los bloques puestos. null si no hay. */
+	public static function solution(level:String):{hold:Int, acts:Array<Int>}
+	{
+		var folder:String = arg('-beta-demos');
+		if (folder == null) return null;
+		var files:Array<String> = ['$folder/$level.json'];
+		if (Cards.owned().length > 3) files.unshift('$folder/${level}_todos.json');
+		for (file in files)
+			if (sys.FileSystem.exists(file)) return haxe.Json.parse(sys.io.File.getContent(file));
+		return null;
+	}
+
+	/** Con la solucion de tools/platform_check, si la hay; si no llega, se salta (que se puede pasar lo prueba esa herramienta). */
+	@:access(states.PlatformState)
+	static function platform(state:states.PlatformState)
+	{
+		if (platformFor != state)
+		{
+			platformFor = state;
+			platformAt = Sys.time();
+			songLast = null;
+			note('nivel de plataformas ${state.level}${state.demo == null ? ', sin solucion: se lo salta' : ''}');
+			cool = 0.5;
+			return;
+		}
+		if (state.finished || state.leaving)
+		{
+			press('ow_accept', 1.2);
+			return;
+		}
+		var spent:Bool = state.demo != null && state.demoAt > (state.demo.acts.length + 30) * state.demo.hold;
+		if (state.demo == null || spent || Sys.time() - platformAt > 110)
+		{
+			if (!state.locked && state.demo != null)
+			{
+				note('  la solucion de ${state.level} no llega: se lo salta');
+				state.demo = null;
+			}
+			state.skip();
+			press('ow_accept', 1);
+			return;
+		}
+		cool = 0.3;
+	}
+
+	// ------------------------------------------------------------------ la camara (backend/BetaFilm)
+	static var filmFrom:Float = -1;
+	static var filmFor:Float = 0;
+	static var bossSeen:String = '';
+
+	static function where0(world:String):String
+		return 'W' + world.substr(5).toUpperCase();
+
+	/** El sitio y la cancion, para los rotulos. */
+	static function place():String
+	{
+		if (level == null) return songLast == null ? '' : songLast.split('-').join(' ');
+		if (songLast == 'you-are' || songLast == 'daisuki') return songLast == 'daisuki' ? 'W14 · Daisuki' : 'W14 · You Are'; // las del final, en el nodo de Unbeatable
+		var node = OverworldData.findNode(OverworldData.loadCached(level.split('/')[0]), level.split('/')[1]);
+		return '${where0(level.split('/')[0])} · ${node == null ? level : node.name}';
+	}
+
+	/** Ha cambiado de pantalla. */
+	static function changed(name:String)
+	{
+		if (!BetaFilm.on) return;
+		var world:String = states.OverworldState.curWorld;
+		BetaFilm.photo(switch (name)
+		{
+			case 'OverworldState': 'mapa-$world';
+			case 'PlayState': 'cancion-$songLast';
+			case 'PreSongSubState' | 'LoadingState' | 'ShopState': '$name-$world';
+			default: name;
+		}, name == 'PlayState' ? 20 : name == 'LoadingState' ? 0.3 : 1.4);
+		switch (name)
+		{
+			case 'LoadingState': BetaFilm.cut();
+			case 'CustomFadeTransition': if (['mapa', 'final', 'cancion', 'muerte'].contains(BetaFilm.what)) BetaFilm.soon(0.35);
+			case 'PlatformState': BetaFilm.take('plataformas', '${where0(world)} · Nivel de plataformas', 6, 90);
+			case 'ShopState': if (remembered('shops', '$world/${states.OverworldState.curNodeId}') < 2 || ALL && TaskKiller.working()) BetaFilm.take('tienda', '${where0(world)} · Tienda', 8, 75);
+			case 'StaffRollState': BetaFilm.take('creditos', 'Créditos', 14, 14);
+			case 'CodesState': BetaFilm.take('codigos', 'Pantalla de códigos', 10, 90);
+			case 'ItemGetSubState': if (!BetaFilm.rolling) BetaFilm.take('premio', '${where0(world)} · Premio', 3);
+			case 'TetoQuizState': BetaFilm.take('tienda', 'El examen de Tetoling', 20, 40);
+			case 'TitleState' | 'MainMenuState': BetaFilm.take('menu', 'Menú principal', 5, 12);
+			default:
+		}
+	}
+
+	/** En cada fotograma: lo que merece seguir grabandose. */
+	@:access(states.OverworldState)
+	static function direct(name:String, top:flixel.FlxState)
+	{
+		var world:String = states.OverworldState.curWorld;
+		switch (name)
+		{
+			case 'RaymondState' | 'RaymondFinaleState' | 'RaymondFallState': BetaFilm.take('raymond', Curses.mine().length > 0 ? 'Raymond · maldiciones: ${[for (id in Curses.mine()) Curses.info(id).name].join(', ')}' : 'Raymond', 3, 240);
+			case 'RaymondInterrupt' | 'FileChatState' | 'StarGambleErrorState': BetaFilm.take('raymond', 'Raymond', 2, 90);
+			case 'PlatformState' | 'CodesState' | 'ShopState': if (BetaFilm.rolling) BetaFilm.take(name, null, 2, 90);
+			case 'OverworldState':
+				var map:states.OverworldState = cast top;
+				if (map.mapEvent != null) BetaFilm.take('evento', '${where0(world)} · Evento del mapa', 1.5, 60);
+				else if (remembered('filmed', 'mundo $world') < 1) // el primer paseo por cada mundo
+				{
+					remember('filmed', 'mundo $world', 1);
+					BetaFilm.take('mapa', OverworldData.loadCached(world).displayName, 6.5);
+				}
+			case 'PlayState': filmSong(cast top);
+			default:
+		}
+	}
+
+	/** De cada cancion, unos segundos de su parte con mas notas; mas en los castillos y en las de la historia. */
+	@:access(states.PlayState)
+	static function filmSong(play:PlayState)
+	{
+		var now:Float = Conductor.songPosition;
+		if (play.startingSong) return;
+		if (play.endingSong)
+		{
+			if (filmFrom > -2) BetaFilm.take('final', '${place()} · ${Math.round(mark * 10) / 10} %, $fails fallos', 4.5);
+			filmFrom = -3;
+			return;
+		}
+		if (filmFrom == -1)
+		{
+			filmFrom = -2;
+			var key:String = songLast + (play.cpuControlled ? '' : '');
+			if (remembered('filmed', key) > 0) return;
+			var node = level == null ? null : OverworldData.findNode(OverworldData.loadCached(level.split('/')[0]), level.split('/')[1]);
+			filmFor = RaymondFinale.playing != null || Raymond.playing ? 45 : ['broken-reality', 'unbeatable', 'star-gamble', 'cataclysm', 'hellbent'].contains(songLast) ? 32 : node != null && OverworldData.isCastle(node) ? 18 : ALL ? 7 : 9;
+			var best:Float = -1, most:Float = -1;
+			var length:Float = songLength() * 1000;
+			var at:Float = Math.max(now + 4000, 12000);
+			while (at < length * 0.82 - filmFor * 1000)
+			{
+				var thick:Float = 0;
+				for (i in 0...5) thick += pace(at + filmFor * 200 * i);
+				if (thick > most)
+				{
+					most = thick;
+					best = at;
+				}
+				at += 3000;
+			}
+			filmFrom = best;
+		}
+		if (filmFrom > 0 && now >= filmFrom && now < filmFrom + filmFor * 1000)
+		{
+			remember('filmed', songLast, 1);
+			filmFrom = -2;
+			var gearNow:Array<String> = Cards.active.concat(Items.active).concat(Curses.active);
+			BetaFilm.take('cancion', place() + (gearNow.length > 0 ? ' · lleva ${gearNow.join(', ')}' : ''), filmFor);
+		}
+	}
+
+	@:access(states.DanmakuState)
+	static function filmDanmaku(state:states.DanmakuState)
+	{
+		if (!BetaFilm.on) return;
+		var key:String = state.levelId + '/' + (state.phase == 'over' ? 'over' : state.phase == 'clear' ? 'clear' : state.attackIndex > 0 ? 'jefa' : 'nivel');
+		if (key == bossSeen) return;
+		bossSeen = key;
+		if (remembered('filmed', key) > 0) return;
+		remember('filmed', key, 1);
+		var tale:Bool = state.levelId.startsWith('raymond');
+		BetaFilm.take('danmaku', '${tale ? 'Raymond' : where0(states.OverworldState.curWorld)} · Danmaku${state.phase == 'over' ? ' · pierde' : state.phase == 'clear' ? ' · superado' : ''}', key.endsWith('jefa') ? (tale ? 40 : 16) : key.endsWith('nivel') ? 7 : 5, 45);
+	}
+
 	/** El sitio mas cercano que le sirva. `stage`: 0, lo que le falta por superar o ver; 1, lo que dejo por dificil; 2, estrellas que abren o dan algo; 3, las demas. */
 	@:access(backend.MapRoute)
-	static function search(world:String, from:String, stage:Int):Array<backend.MapRoute.RouteStep>
+	static function search(walk:Walk, stage:Int):Array<backend.MapRoute.RouteStep>
 	{
-		var start:String = '$world/$from';
-		var came:Map<String, {before:String, step:backend.MapRoute.RouteStep}> = [];
-		var queue:Array<String> = [start];
-		var seen:Map<String, Bool> = [start => true];
-		while (queue.length > 0)
+		for (at in walk.order)
 		{
-			var at:String = queue.shift();
 			var w:String = at.split('/')[0];
-			var id:String = at.split('/')[1];
-			var node:OverworldNodeFile = OverworldData.findNode(OverworldData.loadCached(w), id);
-			if (node != null && wants(w, node, stage))
+			var node:OverworldNodeFile = OverworldData.findNode(OverworldData.loadCached(w), at.split('/')[1]);
+			if (node == null || !wants(w, node, stage)) continue;
+			var route:Array<backend.MapRoute.RouteStep> = [];
+			while (walk.came.exists(at))
 			{
-				var route:Array<backend.MapRoute.RouteStep> = [];
-				while (at != start)
-				{
-					route.unshift(came.get(at).step);
-					at = came.get(at).before;
-				}
-				return route;
+				route.unshift(walk.came.get(at).step);
+				at = walk.came.get(at).before;
 			}
-			for (step in backend.MapRoute.stepsFrom(w, id))
+			return route;
+		}
+		return null;
+	}
+
+	/** Todo a lo que se llega desde ahi, de lo mas cerca a lo mas lejos. Una vez para las cuatro etapas: recorrer los mundos son segundos y cientos de MB. */
+	@:access(backend.MapRoute)
+	static function explore(start:String):Walk
+	{
+		var walk:Walk = {order: [start], came: []};
+		var seen:Map<String, Bool> = [start => true];
+		var next:Int = 0;
+		while (next < walk.order.length)
+		{
+			var at:String = walk.order[next++];
+			var w:String = at.split('/')[0];
+			for (step in backend.MapRoute.stepsFrom(w, at.split('/')[1]))
 			{
 				var to:String = (step.next != null ? step.next : w) + '/' + step.to;
 				if (step.lock != null || seen.exists(to)) continue;
 				seen.set(to, true);
-				came.set(to, {before: at, step: step});
-				queue.push(to);
+				walk.came.set(to, {before: at, step: step});
+				walk.order.push(to);
 			}
 		}
+		return walk;
+	}
+
+	/** Los nodos de la historia (Broken Reality y Unbeatable), y la ruta del que va derecho. null: como siempre. */
+	static function story(world:String, node:OverworldNodeFile, stage:Int):Null<Bool>
+	{
+		var key:String = '$world/${node.id}';
+		var song:String = Paths.formatToSongPath(node.song);
+		var beaten:Bool = OverworldData.isCompleted(world, node.id);
+		var cursed:Bool = Curses.mine().length > 0;
+		if (song == 'broken-reality')
+		{
+			// con una maldicion no se canta: el que explora se la quita antes; el que va derecho entra igual, una vez
+			if (cursed && (ALL || RaymondFinale.seen(5) > 0)) return false;
+			if (stage == 0 && RaymondFinale.waiting(node)) return remembered('visits', key) < 14;
+			if (stage == 0 && beaten && !RaymondFinale.hasSurvived())
+			{
+				if (!RaymondFinale.canSurvive() && RaymondFinale.seen(1) > 0) return false; // visto el final malo, a por estrellas (`poor`)
+				if (remembered('deaths', song) >= HOPELESS) // se le dio por superada: la batalla le espera igual
+				{
+					RaymondFinale.step = 'survive';
+					FlxG.save.data.raymondParked = true;
+				}
+				return remembered('visits', key) < 14;
+			}
+		}
+		else if (song == 'unbeatable')
+		{
+			if (stage == 0 && RaymondFinale.waiting(node) && !RaymondFinale.ended) return remembered('visits', key) < 16;
+			// para el final bueno, primero todo lo que ella no quiere que lleve
+			if (ALL && !(RaymondFinale.canWin() && RaymondFinale.missingKeys().length < 1 && Items.hasKey(Items.NOTE_OF_CODE))) return stage == 3 && !beaten;
+			if (ALL && stage == 0 && !RaymondFinale.ended) return remembered('visits', key) < 16;
+		}
+		if (cursed && stage == 1 && beaten) return true; // tres victorias y se va
+		if (route == null || lacking) return null;
+		if (stage > 1) return false;
+		if (beaten) return route.contains(key + '#secret') && !OverworldData.allStars(world, node) && remembered('stars', key) < 8;
+		if (!route.contains(key)) return false;
 		return null;
 	}
+
+	/** El que va derecho ha perdido contra Raymond por falta de estrellas: hasta tener las que pide, juega como el que explora. */
+	/** `poor`, contado una vez por decision: contar las estrellas son 10 ms, y se pregunta por cada nodo. */
+	static var lacking:Bool = false;
+
+	static function poor():Bool
+		return route != null && RaymondFinale.seen(1) > 0 && !RaymondFinale.hasSurvived() && !RaymondFinale.canSurvive();
 
 	static function wants(world:String, node:OverworldNodeFile, stage:Int):Bool
 	{
@@ -899,8 +1526,12 @@ class BetaTester
 		switch (node.type)
 		{
 			case 'level':
-				if (OverworldData.switchCard(node) != null) return !OverworldData.isCompleted(world, node.id) && stage == 0;
+				if (OverworldData.switchCard(node) != null) return !OverworldData.isCompleted(world, node.id) && stage == 0 && (route == null || lacking || route.contains(key));
 				if (node.song == null || node.song.length < 1) return false;
+				// sus plataformas no se pasan sin el interruptor negro
+				if (backend.platform.PlatformLevels.pending(world, node.id) == 'cataclysm' && !Cards.has('black')) return false;
+				var told:Null<Bool> = story(world, node, stage);
+				if (told != null) return told;
 				if (!OverworldData.isCompleted(world, node.id))
 				{
 					var row:Int = remembered('row', Paths.formatToSongPath(node.song));
@@ -909,6 +1540,15 @@ class BetaTester
 					remember('row', Paths.formatToSongPath(node.song), 0); // vuelve a intentarlo
 					return true;
 				}
+				if (soulLeft(world, node)) return stage == 1;
+				// con las estrellas del final bueno, primero los key items que ella no quiere que lleve
+				if (ALL && stage == 1 && RaymondFinale.canWin() && Items.SECRET_KEYS.contains(node.keyItem) && !Items.hasKey(node.keyItem) && remembered('stars', key) < 5) return true;
+				if (ALL)
+				{
+					if (stage < 2 || remembered('stars', key) >= 5 || OverworldData.allStars(world, node) || !doable(world, node)) return false;
+					var gives:Bool = OverworldData.hasSecret(OverworldData.loadCached(world), node) || node.keyItem != null || node.note != null;
+					return gives || OverworldData.starPower() < ENOUGH;
+				}
 				if (stage < 2 || remembered('stars', key) >= STAR_TRIES || OverworldData.allStars(world, node)) return false;
 				var prize:Bool = OverworldData.hasSecret(OverworldData.loadCached(world), node) || node.keyItem != null || node.item != null || node.note != null;
 				return prize || stage == 3;
@@ -916,7 +1556,15 @@ class BetaTester
 				if (stage != 0) return false;
 				var last:Int = remembered('shopAt', key);
 				var now:Int = songsDone().length;
+				if (ALL)
+				{
+					if (key == 'world0/tienda') return TaskKiller.step == TaskKiller.CUT || remembered('shops', key) < 1 && TaskKiller.moved();
+					if (key == 'world3/tienda' && (TaskKiller.ready() || saving() && OverworldData.getXP() >= 6767)) return true;
+					if (TaskKiller.left(node.shop)) return false;
+					if (now > last && Lambda.exists(wishes(), id -> id != Items.GLITCHED && OverworldData.getXP() >= 700)) return true;
+				}
 				if (remembered('shops', key) < 1) return true;
+				if (Curses.mine().length > 0 && Curses.canPray() && OverworldData.getXP() >= 400 && now > last && ALL) return true;
 				if (now - last < 4) return false;
 				return now - last > 18 || Curses.mine().length > 0 && Curses.canPray();
 			case 'exit', 'warp', 'world':

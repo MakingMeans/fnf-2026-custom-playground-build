@@ -65,7 +65,7 @@ class FlashingState extends MusicBeatState
 			if(!back) {
 				ClientPrefs.data.flashing = !isYes;
 				ClientPrefs.saveSettings();
-				FlxG.sound.play(Paths.sound('confirmMenu'));
+				backend.MenuSfx.ok();
 				final button = texts.members[isYes ? 1 : 2];
 				FlxFlicker.flicker(button, 1, 0.1, false, true, function(flk:FlxFlicker) {
 					new FlxTimer().start(0.5, function (tmr:FlxTimer) {
@@ -75,7 +75,7 @@ class FlashingState extends MusicBeatState
 					});
 				});
 			} else {
-				FlxG.sound.play(Paths.sound('cancelMenu'));
+				backend.MenuSfx.back();
 				FlxTween.tween(texts, {alpha: 0}, 1, {
 					onComplete: (_) -> MusicBeatState.switchState(new TitleState())
 				});

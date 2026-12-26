@@ -142,6 +142,50 @@
 			"anim": "dodge",
 			"indices": [],
 			"name": "DODGE"
+		},
+		{
+			"offsets": [
+				47,
+				34
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-alt",
+			"indices": [],
+			"name": "COOLLEFT"
+		},
+		{
+			"offsets": [
+				-20,
+				-32
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-alt",
+			"indices": [],
+			"name": "COOLDOWN"
+		},
+		{
+			"offsets": [
+				-29,
+				150
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-alt",
+			"indices": [],
+			"name": "COOLUP"
+		},
+		{
+			"offsets": [
+				-10,
+				20
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-alt",
+			"indices": [],
+			"name": "COOLRIGHT"
 		}
 	],
 	"no_antialiasing": false,
@@ -153,9 +197,9 @@
 	"healthicon": "entity-bf",
 	"flip_x": true,
 	"healthbar_colors": [
-		49,
-		176,
-		209
+		0,
+		130,
+		200
 	],
 	"camera_position": [
 		0,

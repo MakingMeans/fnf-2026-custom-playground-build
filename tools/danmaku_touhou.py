@@ -21,10 +21,10 @@ FOLDER = os.path.expanduser('~/Downloads/sprites-batalla-th06-th11')
 K = 2 * 320 / 384  # de pixeles de Touhou a pixeles de la hoja
 SHEETS = {
     'th06': 'stg1enm2_rumia stg2enm_daiyousei+hadas stg3enm_meiling+hadas stg6enm2_remilia etama3_balas',
-    'th07': 'etama2_balas stg3enm_hadas+koakuma+patchouli+alice stg4enm_hadas+lunasa+merlin+lyrica+lily-white+prismriver-notas',
+    'th07': 'etama2_balas stg3enm_hadas+koakuma+patchouli+alice stg4enm_hadas+lunasa+merlin+lyrica+lily-white+prismriver-notas player00_reimu',
     'th08': 'stg9enm_sk_sakuya stg9enm_ym_youmu stg9enm_al_alice stg9enm_yy_yuyuko stg7enm2_kaguya stg9enm_rm_remilia stg2enm_mystia etama2_balas etama6_balas enemy_enemigos',
     'th09': 'pl05_bs_cirno',
-    'th10': 'stg7enm_suwako stg3enm_nitori stg4enm_aya stg5enm_sanae etama2_balas etama6_balas etama_balas enemy_enemigos',
+    'th10': 'stg7enm_suwako stg3enm_nitori stg4enm_aya stg5enm_sanae etama2_balas etama6_balas etama_balas enemy_enemigos pl00_reimu',
     'th11': 'stg4enm_orin-gato+satori stg5enm_orin stg6enm_utsuho etama_balas etama2_balas etama6_balas etama8_balas enemy_enemigos enemy2_enemigos pl00_reimu pl01_marisa',
 }
 cache = {}
@@ -248,6 +248,24 @@ def build(old):
     F['focus_ring'] = up(cut(I, 0, 16, 64)); F['hitbox'] = fit(small(32, 'red'), 10, 10)
     F['shadow'] = shadow(); F['magic_circle'] = up(cut(I, 128, 80, 128), 1.15)
     F.update(danmaku_raymond.frames())  # las balas y el sprite de Raymond (24/12/2026)
+    F.update(second_shot())
+    return F
+
+
+def second_shot():
+    """El segundo disparo de cada una y su spell card (26/12/2026): las agujas de Reimu y el sello de Evil-Sealing Circle, los misiles de Marisa con su
+    humo y su estallido, y las estrellas de Stardust Reverie. Salen iguales en los dos juegos de dibujos: en los de antes no hay nada parecido."""
+    F = {}
+    def strip(name, frames):
+        for i, im in enumerate(frames): F[f'{name}_{i}'] = im
+    needle = cut('th10/pl00_reimu', 66, 176, 60, 8); strip('reimu_aguja', [up(needle.rotate(90, expand=True), .8)])
+    strip('reimu_yin_yang_b', [turn(up(cut('th11/pl00_reimu', 96, 144)), i * 90) for i in range(4)])
+    strip('reimu_circulo', [cut('th07/player00_reimu', 130, 129, 126, 127)])
+    rocket = lambda x: up(cut('th11/pl01_marisa', x, 192, 32, 16).rotate(90, expand=True), .9); strip('marisa_misil', [rocket(x) for x in (128, 160)])
+    strip('marisa_humo', [up(turn(cut('th11/pl01_marisa', 192, 192), i * 90), .9) for i in range(4)])
+    strip('marisa_estallido', [up(cut('th11/pl01_marisa', 128 + i * 32, 224, 32), 1.2) for i in range(4)])
+    strip('marisa_orbe_b', [turn(up(cut('th11/pl01_marisa', 160, 144)), i * 22.5) for i in range(4)])
+    for i, c in enumerate(('yellow', 'red', 'blue', 'green', 'purple', 'cyan')): F[f'marisa_reverie_{i}'] = up(big(0, c), 1.25)
     return F
 
 
@@ -322,15 +340,18 @@ def effects():
 
 # ------------------------------------------------------------------------------------------- los de antes
 def original():
-    """El otro juego de dibujos (images/danmaku/original/): los de GPT y Tales of Danmaku, tal cual y al doble (cada pixel, 2x2), con los nombres de siempre. El
-    usuario quiere probar los dos (23/12/2026): se cambia con el ajuste «Danmaku Sprites» o en la pantalla de elegir."""
-    to = os.path.join(OUT, 'original'); os.makedirs(os.path.join(to, 'effects'), exist_ok=True); cells = {}
+    """Los dibujos de antes (los de GPT y Tales of Danmaku), tal cual y al doble (cada pixel, 2x2), con los nombres de siempre. Hasta el 26/12/2026 iban en el juego, con un
+    ajuste para cambiarlos; el usuario se quedo solo con los de Touhou, y estos se guardan en art/danmaku_original/."""
+    to = os.path.join(ROOT, 'art', 'danmaku_original'); os.makedirs(os.path.join(to, 'effects'), exist_ok=True); cells = {}
     double = lambda im: im.resize((im.width * 2, im.height * 2), Image.NEAREST)
     for n, im in read_pixel().items():
         if re.match(r'(lean_)?(reimu|marisa)_(default|kourindou|pc98|blue|green|black|purple)_\d', n):  # su punto de impacto es el (24, 26) de 48x48: con cuatro filas mas, el centro
             pad = Image.new('RGBA', (im.width, im.height + 4)); pad.paste(im, (0, 0)); im = pad
         cells[n] = double(im)
     cells.update(danmaku_raymond.frames())  # Raymond sale igual en los dos juegos de dibujos
+    cells.update({n: im for n, im in second_shot().items() if '_b_' not in n})  # el segundo disparo, tambien; los orbes son los suyos
+    for n in list(cells):  # con los de antes, los mismos orbes en los dos disparos
+        if re.match(r'(reimu_yin_yang|marisa_orbe)_\d$', n): cells[n[:-1] + 'b_' + n[-1]] = cells[n]
     sheet, place = pack(cells); sheet.save(os.path.join(to, 'sprites.png'), optimize=True); write_xml(os.path.join(to, 'sprites.xml'), place)
     for f in glob.glob(os.path.join(PIXEL, 'effects', '*.png')): double(Image.open(f).convert('RGBA')).save(os.path.join(to, 'effects', os.path.basename(f)), optimize=True)
     double(Image.open(os.path.join(PIXEL, 'masterspark.png')).convert('RGBA')).save(os.path.join(to, 'masterspark.png'), optimize=True)
@@ -372,7 +393,7 @@ def pack(F, width=2048):
 def main():
     old = read_pixel(); new = build(old); left = []; touhou = {re.sub(r'_\d+$', '', k) for k in new if re.search(r'_\d+$', k)}
     for n in list(new):
-        if n not in old and not re.match(r'(boss|bossmove)_|mandragora|fairycannon|youmu_petalo|raymond_', n): print('nombre que no existia:', n)
+        if n not in old and not re.match(r'(boss|bossmove)_|mandragora|fairycannon|youmu_petalo|raymond_|reimu_(aguja|circulo|yin_yang_b)|marisa_(misil|humo|estallido|orbe_b|reverie)', n): print('nombre que no existia:', n)
     for n, im in old.items():
         if n in new: continue
         base = re.sub(r'_?\d+$', '', n)

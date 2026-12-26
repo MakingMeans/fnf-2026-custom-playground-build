@@ -32,9 +32,9 @@
 	"healthicon": "bikini-perlita",
 	"flip_x": false,
 	"healthbar_colors": [
-		255,
+		150,
 		0,
-		0
+		40
 	],
 	"camera_position": [
 		433.5,

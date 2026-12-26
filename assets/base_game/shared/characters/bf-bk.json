@@ -742,7 +742,7 @@
 	"image": "characters/evil-bk/bf",
 	"scale": 1,
 	"sing_duration": 4,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		-312,
 		-550

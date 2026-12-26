@@ -66,6 +66,7 @@ class Curses
 			FlxG.save.data.cursedCard = card;
 		}
 		setWins(id, 0);
+		FlxG.save.data.curseLast = id;
 		FlxG.save.data.curses = mine().concat([id]);
 		FlxG.save.flush();
 	}
@@ -167,7 +168,7 @@ class Curses
 	/**
 	 * La que toca. La primera es siempre la del ciego, que es la que quita Gaster. Despues, una al azar de las que no se llevan y ya se pueden quitar: solo las de
 	 * los duenos con la tienda abierta (Shops.healers), para que nadie se quede atrapado. null si no queda ninguna. La de la carta se guarda para el septimo
-	 * encuentro (RaymondCastles); despues, tambien puede caer.
+	 * encuentro (RaymondCastles); despues, tambien puede caer. La ultima que cayo no repite si puede caer otra.
 	 */
 	public static function next(withCard:Bool):String
 	{
@@ -178,6 +179,9 @@ class Curses
 		#end
 		if (!everCursed()) return ALL[0].id;
 		var left:Array<String> = [for (curse in ALL) if (!has(curse.id) && canLift(curse.id) && (curse.id != 'robbed' || (withCard && favorite() != null))) curse.id];
+		// no la misma dos veces seguidas (el, 26/12/2026), si hay otra que pueda caer
+		var other:Array<String> = left.filter(id -> id != FlxG.save.data.curseLast);
+		if (other.length > 0) left = other;
 		return left.length < 1 ? null : FlxG.random.getObject(left);
 	}
 

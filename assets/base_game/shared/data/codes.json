@@ -59,6 +59,152 @@
 			"soul": "patience",
 			"text": "It has rained here since the day I came.\nI told myself it would stop. I am good\nat waiting. She is better at it.\nShe sat down next to me and waited too.\nI don't know how many days that was.\nThen she asked me if I was tired.\nI said yes. That was all she needed.",
 			"says": "She hid four things she cannot break.\nGo and get them. Do not rush.\nIf she asks if you are tired, say no."
+		},
+		{
+			"code": "HAPPY CRIMA",
+			"action": "tv",
+			"value": "codes_tv/happy_crima.png"
+		},
+		{
+			"code": "CARRIED AWAY",
+			"action": "tv",
+			"value": [
+				"codes_tv/carried_away_1.png",
+				"codes_tv/carried_away_2.png",
+				"codes_tv/carried_away_3.png",
+				"codes_tv/carried_away_4.png",
+				"codes_tv/carried_away_5.png"
+			]
+		},
+		{
+			"code": "CRIMA AGAIN",
+			"action": "tv",
+			"value": "codes_tv/crima_again.png"
+		},
+		{
+			"code": "GARF GARF",
+			"action": "tv",
+			"value": "codes_tv/garf_garf.png"
+		},
+		{
+			"code": "REIMUS SPURT",
+			"action": "tv",
+			"value": "codes_tv/reimus_spurt.png"
+		},
+		{
+			"code": "JUSTICE",
+			"action": "tv",
+			"value": "codes_tv/justice.png"
+		},
+		{
+			"code": "PTSD TEIOSAN",
+			"action": "tv",
+			"value": "codes_tv/ptsd_teiosan.png"
+		},
+		{
+			"code": "RESURRECTION F",
+			"action": "tv",
+			"value": "codes_tv/resurrection_f.png"
+		},
+		{
+			"code": "GOOD END",
+			"action": "tv",
+			"value": "codes_tv/good_end.png"
+		},
+		{
+			"code": "FATHERSON",
+			"action": "tv",
+			"value": "codes_tv/fatherson.png"
+		},
+		{
+			"code": "KEYSKEYS",
+			"action": "tv",
+			"value": "codes_tv/keyskeys.mp4"
+		},
+		{
+			"code": "TOKEN",
+			"action": "tv",
+			"value": "codes_tv/token.png"
+		},
+		{
+			"code": "FRIENDLY FISH",
+			"action": "tv",
+			"value": "codes_tv/friendly_fish.png"
+		},
+		{
+			"code": "REMILIA NOT EMILIA",
+			"action": "tv",
+			"value": "codes_tv/remilia_not_emilia.mp4"
+		},
+		{
+			"code": "TSUNDERE",
+			"action": "tv",
+			"value": "codes_tv/tsundere.mp4"
+		},
+		{
+			"code": "PLUSH ARMY",
+			"action": "tv",
+			"value": "codes_tv/plush_army.mp4"
+		},
+		{
+			"code": "DISCARDED",
+			"action": "tv",
+			"value": "codes_tv/discarded.mp4"
+		},
+		{
+			"code": "SUBA CIRNO BAKA 4000",
+			"action": "tv",
+			"value": "codes_tv/suba_cirno_baka_4000.png"
+		},
+		{
+			"code": "BEST MOVIE",
+			"action": "tv",
+			"value": "codes_tv/best_movie.png"
+		},
+		{
+			"code": "HELIOS",
+			"action": "tv",
+			"value": "codes_tv/helios.mp4"
+		},
+		{
+			"code": "FERNFERN",
+			"action": "tv",
+			"value": "codes_tv/fernfern.png"
+		},
+		{
+			"code": "THIS MOD?",
+			"action": "tv",
+			"value": "codes_tv/this_mod_q.mp4"
+		},
+		{
+			"code": "3 FORMS",
+			"action": "tv",
+			"value": "codes_tv/3_forms.png"
+		},
+		{
+			"code": "NUMBER",
+			"action": "tv",
+			"value": "codes_tv/number.png"
+		},
+		{
+			"code": "STEAM SALE",
+			"action": "tv",
+			"value": "codes_tv/steam_sale.png"
+		},
+		{
+			"code": "POOR JAPAN",
+			"action": "tv",
+			"value": "codes_tv/poor_japan.mp4"
+		},
+		{
+			"code": "DINGDONG",
+			"action": "tv",
+			"value": "codes_tv/dingdong.mp4"
+		},
+		{
+			"code": "SPIDERS",
+			"action": "tv",
+			"value": "gorefield_codes/spiders.mp4"
 		}
 	]
 }

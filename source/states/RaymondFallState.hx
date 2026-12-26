@@ -13,7 +13,7 @@ import objects.RaymondDialogue;
  * Desde el 25/12/2026 no lo deja ir (pedido por el usuario; docs/specs/star-gamble.md): le quiere quitar el star power, que es lo unico que tiene contra ella, y como
  * ella no puede, todo se queda a oscuras y llama a Buggy, la IA pequena que ha hecho para eso. Empieza Star Gamble (backend/StarGamble), con las estrellas del jugador
  * a la vista. Si gana, un error de Windows recarga el juego, se pierden los star shards y se vuelve al menu principal (StarGambleErrorState); en el mapa, BF esta en el
- * primer nodo de W12 (lo apunta OverworldState al caer). Si pierde, final secreto (`ending4`) y vuelta al nodo de Godspeed, antes del puente. `raymondFall`: 1, cayendo;
+ * primer nodo de W12 (lo apunta OverworldState al caer). Antes de la cancion aparece Buggy: la primera vez, un trozo de video del mod; las demas, su risa a oscuras. Si pierde, final secreto (`ending4`) y vuelta al nodo de Godspeed, antes del puente. `raymondFall`: 1, cayendo;
  * 3, con Buggy; 2, hecha. Si se cierra el juego a medias, al abrirlo sigue por ahi.
  */
 class RaymondFallState extends RaymondState
@@ -88,6 +88,11 @@ class RaymondFallState extends RaymondState
 			delay(0.5, gamble);
 			return;
 		}
+		if (Sys.args().contains('-fall-again')) // con -raymond fall: como si ya se hubiera oido la charla (la risa de Buggy a oscuras)
+		{
+			delay(0.5, callBuggy.bind('fall_again'));
+			return;
+		}
 		#end
 		if (FlxG.save.data.raymondFall == GAMBLE) // se cerro o se salio en medio de Star Gamble
 		{
@@ -152,9 +157,33 @@ class RaymondFallState extends RaymondState
 			play(Raymond.lines(name), function()
 			{
 				under.visible = false;
-				delay(0.7, gamble);
+				delay(0.7, name == 'fall_buggy' ? buggyComes : buggyLaughs);
 			}, false, under);
 		});
+	}
+
+	/** Buggy, la primera vez: «You haven't seen ANYTHING yet!», su risa y la tele que se apaga (tools/ports/star_gamble_intro.py). Se salta manteniendo ESPACIO. */
+	function buggyComes()
+	{
+		#if VIDEOS_ALLOWED
+		var path:String = Paths.video('star-gamble/intro');
+		if (sys.FileSystem.exists(path))
+		{
+			var video:objects.VideoSprite = new objects.VideoSprite(path, false, true, false);
+			video.finishCallback = video.onSkip = delay.bind(0.4, gamble);
+			add(video);
+			video.play();
+			return;
+		}
+		#end
+		buggyLaughs();
+	}
+
+	/** Las demas veces, sin hacer esperar: solo su risa, con todo en negro. */
+	function buggyLaughs()
+	{
+		FlxG.sound.play(Paths.sound('star-gamble/laugh'), 0.9);
+		delay(3.7, gamble);
 	}
 
 	static function gamble()

@@ -21,12 +21,32 @@ class SoundLog
 	{
 		var at:Int = Sys.args().indexOf('-recsound');
 		if (at < 0 || at + 1 >= Sys.args().length || out != null) return;
-		out = File.write(Sys.args()[at + 1], false);
-		FlxG.signals.postUpdate.add(write);
+		open(Sys.args()[at + 1]);
+	}
+
+	static var listening:Bool = false;
+
+	/** Empieza a apuntar en ese archivo (backend/BetaFilm, una por toma). */
+	public static function open(path:String)
+	{
+		close();
+		files = [];
+		count = 0;
+		objects = [];
+		out = File.write(path, false);
+		if (!listening) FlxG.signals.postUpdate.add(write);
+		listening = true;
+	}
+
+	public static function close()
+	{
+		if (out != null) out.close();
+		out = null;
 	}
 
 	static function write()
 	{
+		if (out == null) return;
 		var now:Float = Sys.time() * 1000;
 		if (FlxG.sound.music != null) sample(FlxG.sound.music, now);
 		for (sound in FlxG.sound.list) if (sound != null && sound != FlxG.sound.music) sample(sound, now);

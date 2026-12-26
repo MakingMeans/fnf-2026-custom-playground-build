@@ -366,7 +366,7 @@ class SketchPages
 		if (!play.cpuControlled || auto >= 0)
 		{
 			if (change < 0) play.health = Math.min(play.health, Math.max(MERCY, play.health + change * play.healthLoss));
-			else if (change > 0 && !play.noHealing) play.health = Math.min(2, play.health + change * play.healthGain);
+			else if (change > 0 && !play.noHealing) play.health = Math.min(play.maxHealth, play.health + change * play.healthGain);
 		}
 		#if debug
 		trace('DIBUJO ${pages[current][2]}: $got% entregada $handed, vida $change');

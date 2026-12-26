@@ -136,7 +136,7 @@
 	"image": "characters/crossedout/co-bfRain",
 	"scale": 1.490313,
 	"sing_duration": 6,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		904.0,
 		411.0

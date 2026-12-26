@@ -69,7 +69,11 @@ class MapRoute
 
 	/** BF puede llegar a ese nodo. */
 	public function reached(world:String, node:OverworldNodeFile):Bool
-		return found.exists(key(world, node.id));
+		return found.exists(key(world, node.id)) && !unseen(world, node);
+
+	/** La tienda de Gaster en W0 antes de ver la mudanza (objects.events.GasterArrives): el mapa no la cuenta. */
+	static inline function unseen(world:String, node:OverworldNodeFile):Bool
+		return node.id == objects.events.GasterArrives.NODE && objects.events.GasterArrives.pending(world);
 
 	/** Recorrido entero: alcanzados todos sus niveles y tiendas. */
 	public function complete(world:String):Bool
@@ -78,7 +82,7 @@ class MapRoute
 	/** El jugador sabe que existe: ha llegado, se ve desde un sitio al que ha llegado, o se lo ha contado un tendero. */
 	public function known(world:String, node:OverworldNodeFile):Bool
 	{
-		if (!OverworldData.isWorldVisited(world)) return false;
+		if (!OverworldData.isWorldVisited(world) || unseen(world, node)) return false;
 		if (reached(world, node)) return true;
 		var file:OverworldFile = OverworldData.loadCached(world);
 		for (pth in file.paths)
@@ -208,6 +212,7 @@ class MapRoute
 	public static function nameOf(node:OverworldNodeFile):String
 	{
 		if (node == null) return '???';
+		if (TaskKiller.left(node.shop)) return 'Dead Shop'; // la de Gaster en Iron Blue, cuando ya no esta (el usuario, 26/12/2026)
 		if (node.name != null && node.name.length > 0) return node.name;
 		return node.song != null && node.song.length > 0 ? SongRewards.songName(node.song) : 'this level';
 	}

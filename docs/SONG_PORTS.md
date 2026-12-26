@@ -111,6 +111,30 @@ yararara no tiene pausa propia (su mod no traía ninguna). Capturas: `run_songte
   - `-Pause 30`: abre el menu de pausa en el segundo 30, captura la ventana y acaba.
   - Las capturas de ventana salen vacías si la ventana del juego está minimizada.
 
+## Iconos y colores de la barra de vida (26/12/2026, pedido por el usuario)
+
+- **Icono de BF**: los jugables que llevaban el icono de siempre usan el de BF de Mario's Madness (`images/icons/icon-bf-mm.png`, `healthicon` «bf-mm»; 48
+  personajes). El «bf» de siempre no se ha tocado. Se quedan con «bf» los de **Akage** (su barra dibuja un icono animado propio) y los de **Fatality** (su
+  barra tiene el suyo). `bf-pixel` se queda en las canciones pixel. Pibby y Sonic.exe traen un BF propio para todo su mod (`icon-bf`), que nunca se importó.
+- **Sin colores de serie**: ningún personaje se queda con el rojo, el verde (102,255,51) o el gris de Psych salvo que su icono sea de ese color (Fatality,
+  Paranoia, Papyrus, Kris). Cada barra lleva el color dominante de su icono; a mano donde quedaba mal (Whitty, más claro que su azul marino; Vamp, el
+  blanco de su pelo; Yararara, el carmesí; Mark, sin icono propio, su piel) y donde los dos lados salían iguales (Paracetamol, Pop-a-Corn, Miles de Likes,
+  Let There Be Light; en Perfect Math, Cirno con el azul de su vestido; en Godrays, Sol en claro y el BF de Entity en azul más oscuro). En Launch Sequence,
+  sin rival a la vista, su lado va casi negro.
+- **El dibujo de `icon-bf-mm.png`, 15 px más abajo que en el mod** (él, 26/12/2026): su centro cae a la altura de la barra, como en los demás iconos (el de los otros 214 está de media en el píxel 73 de 150; el suyo, en el 59).
+- Las barras que son dibujo del mod no se tocan. **Volver a ejecutar un port devuelve los colores e iconos de antes**: habría que repetir esto.
+
+## Las otras poses de BF (26/12/2026, pedido por el usuario)
+
+El BF de Mario's Madness trae otras cuatro poses para cantar (COOLLEFT, COOLDOWN, COOLUP y COOLRIGHT). **De vez en cuando canta una frase entera con ellas**: `backend/AltPhrases.hx`, y `data/alt_phrases.json` dice en
+qué canciones y cada cuántas frases (de tres en tres; en Lo-Fight y su Erect, de cuatro en cuatro).
+
+- **Trece canciones**: Flowering Night, Lunadial, Night of Nights, Scarlet, Parasite, Shotgun Shell, Ballistic, Casanova, Lo-Fight, Lo-Fight Erect, Overhead, Vamp y Violent. **Overhead Erect** ya las llevaba en su chart y no cambia.
+- Una frase acaba en un silencio de 6 pasos, o a los 64. **Salen siempre en el mismo sitio** (del chart, no del azar).
+- **Solo cambia el dibujo**: ni notas, ni puntos, ni fallos (no hay poses «alt» de fallo: falla como siempre). Si una nota ya pide otra pose, manda la suya; si el personaje no tiene esas poses, canta como siempre.
+- La cámara de las canciones de Touhou miraba el nombre de la pose: ahora también conoce estas (`TouhouStage.updateCamera`).
+- Fuera: Swing's Hell Tequilla (lleva a ese BF, pero no se le ve), los tutoriales y los personajes que solo llevan su icono, porque su hoja es otra.
+
 ## yararara (mundo 1, primer nivel)
 
 Origen: `teto1/mods/YARARARA` (motor Qsych, basado en Psych 1.0.4). El chart y los scripts ya eran
@@ -1809,7 +1833,8 @@ Nights y Scarlet. Escenario `touhou-mansion` (la `mansion` del mod), **`TouhouSt
 - **Su `script.lua`**:
   - middlescroll forzado solo durante la canción: se pone en `create()` y se devuelve en `destroy()`, sin guardarse nunca;
   - cámara fija en un punto por personaje que se asoma 20 px hacia la flecha que canta;
-  - los dos textos de abajo a la izquierda (arriba con downscroll): la frase de cada canción y "<nombre> (Psych Engine 0.5.2h)";
+  - los dos textos de abajo a la izquierda (arriba con downscroll): la frase de cada canción y "<nombre>" (el mod añadía
+    "(Psych Engine 0.5.2h)"; quitado el 26/12/2026: ninguna canción enseña el nombre de un motor);
   - el sonido `death` a 0,7 al morir (no en modo práctica).
 - **UI**: sus calificaciones (`touhou-funkinUI/`: "Phantasmal!" etc.); números y combo, los del juego. Su `gameOver.ogg`
   y su `tea-time.ogg` (pausa), que en el mod pisaban la música del juego, aquí solo en estas canciones.
@@ -2533,7 +2558,7 @@ sus pasos). Semana `fp_crossed_out`, color gris oscuro, icono de Cuphead pesadil
   - Sans: alarma de huesos (512 con Cuphead, 1031-1255) y, en el pasillo pesadilla y la cascada, **huesos azules o naranjas
     al azar** (azul: no pulsar, pulsar quita 1 de vida; naranja: pulsar).
   - **El alma** en la batalla: roja (se mueve con las flechas; Gaster Blasters cada 10 pasos en 1285-1335 y 1413-1463) y
-    azul (gravedad y salto con arriba; huesos desde el suelo en 1673-1710 y 2060-2100). Un golpe quita 1 de vida y da 1,5 s
+    azul (gravedad y salto con arriba; huesos desde el suelo en 1673-1713 y 2060-2100; el tercero, tres pasos más tarde que en el mod desde el 26/12/2026: allí caía encima de quien saltaba el segundo). Un golpe quita 1 de vida y da 1,5 s
     sin daño. En la guitarra (2044-2174) la canción pone el bot para las notas y el jugador mueve el alma (roja desde el
     2110, con Gaster Blasters). Mientras hay alma, las flechas no se tocan (en el chart no hay notas de BF ahí).
   - **Bendy pesadilla** salta (2631, 2760, 2883 y 3015), avisa con una flecha del lado donde caerá y cae a los 1,95 s:
@@ -2831,7 +2856,7 @@ Es la canción de Buggy, la mascota de Raymond, en la caída del puente de W12 (
 - **Atlas**: los personajes del mod son de Adobe Animate; `tools/ports/animate_bake.py` los dibuja en atlas normales, ya al tamaño al que se ven (`hallwayanimated` era de 7304x5817), y `data/star-gamble/layout.json` dice dónde va cada uno. Todo junto, sin cargar por tramos: 625 MB en uso.
 - **Shaders**: el tubo (`star-gamble-crt`) en juego y HUD toda la canción, y el contorno de colores desde el paso 1600 (con los destellos quitados, no sale). En las flechas, al 35 %: entero se comía sus colores.
 
-Diferencias a propósito con el mod: el contador, el goteo y el robo; un chorro más (2048); la mano quita vida pero no mata sola; sin su `poststargamble.mp4` (lo de después es de la historia). Comparada con su código, no con un vídeo del original.
+Diferencias a propósito con el mod: el contador, el goteo y el robo; un chorro más (2048); la mano quita vida pero no mata sola; su `poststargamble.mp4` no sale al acabar (lo de después es de la historia): el trozo de la risa va antes de la canción. Comparada con su código, no con un vídeo del original.
 
 ### Pool-Parti (Bikini Horrors, 24/12/2026)
 

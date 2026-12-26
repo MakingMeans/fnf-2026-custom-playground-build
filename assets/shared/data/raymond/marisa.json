@@ -1,0 +1,42 @@
+{
+	"race_challenge": [
+		[
+			"",
+			"Whoa! Did that door just grow wings?",
+			"",
+			"point"
+		],
+		[
+			"",
+			"Tough luck. I saw it first, so I'm borrowing it.",
+			"",
+			"front"
+		],
+		[
+			"",
+			"You want in there too? Then beat me to it.",
+			"",
+			"idle"
+		],
+		[
+			"",
+			"First one through the door wins. No flags, no second place.",
+			"",
+			"idle"
+		],
+		[
+			"",
+			"Ready? Try to keep up!",
+			"",
+			"point"
+		]
+	],
+	"race_lost": [
+		"Oops. That was the only door.",
+		"Too slow! I even stopped to wait for you.",
+		"I'd say sorry, but I won.",
+		"Don't cry. I'll borrow another door.",
+		"Good race! Well, mine was.",
+		"Were you looking at the scenery?"
+	]
+}

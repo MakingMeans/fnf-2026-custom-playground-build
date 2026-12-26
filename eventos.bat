@@ -6,6 +6,8 @@ set "ROOT=%~dp0"
 set "EXE=FNF2026Playground.exe"
 set "BIN=%ROOT%export\debug\windows\bin"
 if not exist "%BIN%\%EXE%" set "BIN=%ROOT%export\release\windows\bin"
+set "NEW=%ROOT%export\pruebas\bin"
+if exist "%NEW%\%EXE%" xcopy "%NEW%\%EXE%" "%BIN%\" /D /L /Y 2>nul | findstr /i /c:"%EXE%" >nul && set "BIN=%NEW%"
 if not exist "%BIN%\%EXE%" (
   echo No hay ningun juego compilado. Compilalo antes con herramientas.bat.
   pause

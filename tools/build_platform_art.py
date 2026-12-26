@@ -1,9 +1,11 @@
 """Las piezas de los niveles de plataformas (docs/specs/platforming.md), de las hojas de SMW que paso el usuario (25/12/2026): images/platform/things (tablas, muelle,
-puertas y lo del fondo de los precipicios), bf (el BF de Power Star) y raymond (la Reimu de Hartflip0218, con los colores de Raymond).
+puertas y lo del fondo de los precipicios), bf (el BF de Power Star), raymond (la Reimu de Hartflip0218, con los colores de Raymond) y marisa (la suya); y sus sonidos de siempre. Lo de
+Celeste, tools/build_platform_celeste.py.
 
     python tools/build_platform_art.py      (los suelos, build_platform_tiles.py; los fondos, build_platform_backs.py)
 """
 import os
+import re
 import shutil
 import sys
 
@@ -75,10 +77,22 @@ def things():
             im.paste(strip.crop((32, 0, 48, strip.height)), ((wide - 1) * 16, 0))
             frames.append(('%s_%d' % (name, wide), im))
     for k, x in enumerate((216, 240, 264)): frames.append(('spring%04d' % k, moving.crop((x, 384, x + 16, 400))))
+    # los pinchos de los castillos, con el nombre de su casilla, y el pilar con puas: el cuerpo y sus dos puntas
+    for name, x in (('A', 208), ('V', 232), ('R', 256), ('L', 280)): frames.append(('spike_' + name, castle.crop((x, 24, x + 16, 40))))
+    skewer = sheet(os.path.join(SRC, 'smw_pillar_skewer.png'))
+    frames.append(('skewer_body', skewer.crop((160, 16, 208, 48))))
+    frames.append(('skewer_down', skewer.crop((160, 56, 208, 72))))
+    frames.append(('skewer_up', skewer.crop((160, 80, 208, 96))))
     frames.append(('door_uprising', castle.crop((248, 88, 280, 136))))
     frames.append(('door_cataclysm', castle.crop((312, 88, 344, 136))))
-    frames.append(('door_hakurei', moving.crop((8, 688, 56, 736))))
+    frames.append(('door_hakurei', moving.crop((24, 688, 56, 736))))  # desde x = 8 sobraban 16 pixeles vacios y la puerta salia corrida
     frames.append(('door_chaos', Image.open(os.path.join(mod_dir('power-star-archives'), 'assets', 'images', 'hub', 'Door.png')).convert('RGBA')))
+    # las piezas de Raymond en los castillos (26/12/2026): el motor con su cuerda, la antorcha de la sala de Ludwig, una tabla del puente y el cuchillo de la tienda
+    raw = sheet(os.path.join(OLD, 'smw_animated_sprite_objects.png'), [(0, 160, 0), (255, 0, 255), (248, 0, 248)])
+    for k in range(4): frames.append(('engine%04d' % k, raw.crop((216 + k * 24, 512, 232 + k * 24, 592))))
+    for k in range(2): frames.append(('torch%04d' % k, raw.crop((368 + k * 24, 24, 384 + k * 24, 40))))
+    frames.append(('bridge', objects.crop((8, 576, 16, 592))))
+    frames.append(('knife', Image.open(os.path.join(ROOT, 'art', 'items', 'butcher_knife.png')).convert('RGBA')))
     return pack(frames, 'things')
 
 
@@ -92,7 +106,8 @@ def raymond():
             (208, 136, 96): (212, 150, 130), (128, 96, 40): (70, 58, 92), (88, 64, 24): (40, 32, 56), (240, 200, 80): (248, 208, 72)}
     keys = np.array(list(inks))
     spots = {'idle': (8, 138, 24, 167), 'walk0000': (8, 138, 24, 167), 'walk0001': (32, 138, 48, 167), 'walk0002': (56, 138, 72, 167), 'up': (80, 138, 96, 167),
-             'front': (296, 138, 313, 167), 'back': (320, 138, 337, 167), 'jump': (271, 137, 289, 167), 'fall': (152, 137, 169, 167), 'duck': (104, 151, 121, 167)}
+             'front': (296, 138, 313, 167), 'back': (320, 138, 337, 167), 'jump': (128, 137, 144, 167), 'fall': (152, 137, 169, 168), 'duck': (104, 151, 121, 167),
+             **{'run%04d' % k: (171 + 24 * k, 138, 192 + 24 * k, 167) for k in range(3)}}  # corriendo, con el brazo atras (el, 26/12/2026)
     frames = []
     for name, (x0, y0, x1, y1) in spots.items():
         part = src[y0:y1, x0:x1]
@@ -107,6 +122,59 @@ def raymond():
         wide, high = 20, 30
         frames.append((name, im, -((wide - im.width) // 2), -(high - im.height), wide, high))
     return pack(frames, 'raymond', 128)
+
+
+def marisa():
+    """Marisa, de la misma hoja y del mismo autor (26/12/2026, la carrera de Hakurei II), con sus colores. Sus posturas van cada 24 pixeles. Y lo demas de la carrera: las
+    alas de SMW para la puerta (abierta y plegada, la izquierda) y las dos cabezas del marcador."""
+    src = np.array(Image.open(os.path.join(SRC, 'smw_reimu_marisa.png')).convert('RGB')).astype(int)
+    inks = np.array([(0, 96, 184), (0, 0, 0), (248, 248, 248), (160, 168, 200), (48, 48, 64), (248, 192, 160), (208, 136, 96), (248, 216, 120), (208, 152, 56), (136, 88, 40), (88, 64, 24)])
+    def girl(x0, y0, x1, y1):
+        part = src[y0:y1, x0:x1]
+        near = np.abs(part[:, :, None] - inks[None, None]).sum(3).argmin(2)
+        out = np.zeros(part.shape[:2] + (4,), np.uint8)
+        out[near > 0] = np.concatenate([inks[near[near > 0]], np.full(((near > 0).sum(), 1), 255)], 1)
+        for y, x in np.argwhere(near > 0):  # las motas sueltas de la compresion
+            if (near[max(0, y - 1):y + 2, max(0, x - 1):x + 2] > 0).sum() < 3: out[y, x] = 0
+        return Image.fromarray(out)
+    poses = {'idle': 0, 'walk0000': 0, 'walk0001': 1, 'walk0002': 2, 'up': 3, 'duck': 4, 'jump': 5, 'fall': 6, 'run0000': 7, 'run0001': 8, 'run0002': 9, 'leap': 10, 'skid': 11, 'front': 12, 'back': 13}
+    low = ('jump', 'fall')  # la punta del pie llega una fila mas abajo (26/12/2026: salia cortada)
+    frames = [(name, girl(419 + 24 * k, 134, 443 + 24 * k, 168 if name in low else 167), -1, 0 if name in low else -1, 26, 34) for name, k in poses.items()]
+    frames.append(('point', girl(636, 201, 662, 231), 0, -4, 26, 34))
+    for k, n in enumerate((1, 3)): frames.append(('wing%04d' % k, Image.open(os.path.join(OLD, 'sprites', 'smw_objects', 'wing_%d.png' % n)).convert('RGBA')))
+    for name, im, tall in (('head_marisa', frames[0][1], 15), ('head_bf', bf_idle(), 13)):
+        im = im.crop(im.getbbox())
+        im = im.crop((0, 0, im.width, tall))
+        frames.append((name, im.crop(im.getbbox())))
+    return pack(frames, 'marisa', 128)
+
+
+GREENS = [(0, 0, 0), (0, 200, 0), (0, 128, 0), (0, 248, 0), (232, 240, 248), (184, 168, 96)]
+# los arbustos de su hoja, con los colores del suelo de cada mundo (como cambia SMW de paleta): contorno, claro, oscuro, vivo, brillo y mota
+PLANTS = {'w1': GREENS, 'w10': [(16, 20, 8), (74, 98, 44), (44, 62, 26), (104, 128, 60), (184, 168, 96), (136, 120, 56)]}
+PATCHES = {'w1': (224, 160), 'w10': (768, 160), 'w2': (224, 520), 'chaos': (768, 520)}
+
+
+def plants():
+    """Lo que crece en el suelo (26/12/2026), de su hoja de suelos de SMW: los arbustos, detras de la tierra, y los trozos de hierba que van dentro de ella."""
+    art = sheet(os.path.join(SRC, 'smw_ground.png'), [(53, 171, 253)])
+    frames = []
+    for theme, inks in PLANTS.items():
+        for name, box in (('small', (16, 800, 64, 816)), ('mid', (72, 752, 168, 816)), ('big', (176, 736, 320, 816)), ('pair', (328, 736, 520, 816))):
+            im = np.array(art.crop(box))
+            out = im.copy()
+            for a, b in zip(GREENS, inks): out[(im[..., :3] == a).all(2) & (im[..., 3] > 0)] = b + (255,)
+            frames.append(('%s_%s' % (theme, name), Image.fromarray(out)))
+    for theme, (x, y) in PATCHES.items(): frames.append(('patch_' + theme, art.crop((x, y, x + 48, y + 16))))
+    return pack(frames, 'plants')
+
+
+def bf_idle():
+    folder = os.path.join(mod_dir('power-star-archives'), 'assets', 'images', 'characters')
+    with open(os.path.join(folder, 'bfsmwpixel.xml'), encoding='utf-8') as f:
+        spot = re.search(r'name="MarioIdle0000"\s+x="(\d+)"\s+y="(\d+)"\s+width="(\d+)"\s+height="(\d+)"', f.read())
+    x, y, w, h = (int(v) for v in spot.groups())
+    return Image.open(os.path.join(folder, 'bfsmwpixel.png')).convert('RGBA').crop((x, y, x + w, y + h))
 
 
 def fronts():
@@ -124,16 +192,23 @@ def fronts():
     strip('lava', 26, (216, 48, 8), (255, 208, 96), (255, 128, 24))
     strip('water', 26, (40, 96, 200), (208, 236, 255), (96, 160, 240), 176)
     strip('swamp', 24, (52, 70, 24), (150, 176, 72), (82, 104, 36), 225)
-    puffs = np.array(Image.open(os.path.join(SRC, 'smw_clouds.png')).convert('RGBA').crop((8, 72, 72, 88)))
-    paper = np.array(Image.open(os.path.join(SRC, 'smw_clouds.png')).convert('RGB').getpixel((0, 0)))
-    puffs[np.abs(puffs[..., :3].astype(int) - paper).sum(2) < 20] = 0
-    sea = np.zeros((30, 64, 4), np.uint8)
-    sea[12:] = (224, 236, 255, 255)
-    sea[:16][puffs[..., 3] > 0] = puffs[puffs[..., 3] > 0]
+    clouds()
+
+
+def clouds():
+    """El mar de nubes, de 128: la cuesta que sube de la hoja y, detras, la que baja (con una sola se veia un escalon en cada repeticion). Sin los papeles de la
+    hoja (el de fuera y el magenta, como en sheet); el cuerpo, del blanco de la hoja, solo rellena por debajo."""
+    path = os.path.join(SRC, 'smw_clouds.png')
+    art = sheet(path, [Image.open(path).convert('RGB').getpixel((0, 0))])
+    puffs = np.concatenate([np.array(art.crop((x, 72, x + 64, 96))) for x in (8, 80)], axis=1)
+    sea = np.zeros((30, 128, 4), np.uint8)
+    sea[16:] = (232, 240, 248, 255)  # el blanco de la hoja: con otro tono se veia el borde
+    solid = puffs[..., 3] > 0
+    sea[:24][solid] = puffs[solid]
     Image.fromarray(sea).save(os.path.join(OUT, 'front_clouds.png'), optimize=True)
 
 
-SOUNDS = {'jump': 'smw_jump', 'spring': 'smw_spring', 'bump': 'smw_kick', 'door': 'smw_door', 'fall': 'smw_pipe', 'crack': 'smw_thud'}
+SOUNDS = {'jump': 'smw_jump', 'spring': 'smw_spring', 'bump': 'smw_kick', 'door': 'smw_door', 'crack': 'smw_thud'}
 
 
 if __name__ == '__main__':
@@ -142,8 +217,12 @@ if __name__ == '__main__':
     to = os.path.join(ROOT, 'assets', 'shared', 'sounds', 'platform')
     os.makedirs(to, exist_ok=True)
     for name, source in SOUNDS.items(): shutil.copy(os.path.join(mod_dir('power-star-archives'), 'assets', 'sounds', source + '.ogg'), os.path.join(to, name + '.ogg'))
+    from late_sounds import cut
+    cut(os.path.join(to, 'jump.ogg'))  # el del mod empieza con 234 ms de silencio
     shutil.copy(os.path.join(ROOT, 'assets', 'shared', 'sounds', 'events', 'snow_step.ogg'), os.path.join(to, 'step.ogg'))
     a, c = things(), raymond()
+    marisa()
+    plants()
     folder = os.path.join(mod_dir('power-star-archives'), 'assets', 'images', 'characters')
     for end in ('png', 'xml'): shutil.copy(os.path.join(folder, 'bfsmwpixel.' + end), os.path.join(OUT, 'bf.' + end))
     b = Image.open(os.path.join(OUT, 'bf.png')).convert('RGBA')

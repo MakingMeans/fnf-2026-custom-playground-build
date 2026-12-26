@@ -103,7 +103,7 @@
 	"image": "characters/crossedout/co-bfbattle",
 	"scale": 1.666667,
 	"sing_duration": 6,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		158.3,
 		1248.7

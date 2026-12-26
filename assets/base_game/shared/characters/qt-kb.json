@@ -87,9 +87,9 @@
 	"healthicon": "qt-kb",
 	"flip_x": false,
 	"healthbar_colors": [
-		255,
-		0,
-		0
+		128,
+		128,
+		128
 	],
 	"camera_position": [
 		-180,

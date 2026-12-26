@@ -20,7 +20,7 @@ import haxe.Json;
  *   danmakuCleared  niveles ganados alguna vez.
  *   danmakuSeen     niveles a los que se ha entrado (salen en Extras; los demas, como "???").
  *   danmakuHiScore  record por nivel.
- *   danmakuPlayer   la ultima eleccion: {who: 'reimu', reimu: 'default', marisa: 'default'}.
+ *   danmakuPlayer   la ultima eleccion: {who: 'reimu', reimu: 'default', marisa: 'default', reimuShot: 0, marisaShot: 1}.
  *   danmakuUses     cuantas veces se ha jugado con cada una: {reimu: 3, marisa: 1}. Contra Raymond sale la que mas (24/12/2026).
  * Los trajes comprados a Gaster van con sus demas ventas (Cards.hasItem, `outfit_<jugable>_<traje>`).
  */
@@ -91,14 +91,11 @@ class DanmakuData
 	public static function portraitScale(who:String):Float
 		return BIG_PORTRAITS.contains(who) ? 0.8 : 1;
 
-	/** Los dibujos del combate son los de antes (los de GPT y Tales of Danmaku) y no los de Touhou 6 a 11: ajuste «Danmaku Sprites» (23/12/2026, el usuario quiere probar los dos). */
-	public static var originalArt(get, never):Bool;
-	static function get_originalArt():Bool
-		return ClientPrefs.data.danmakuArt == 'Original';
 
-	/** La imagen de combate `name` (`sprites`, `masterspark`, `wave`, `effects/...`) del juego de dibujos elegido. Los dos estan al doble del campo, con los mismos nombres (tools/danmaku_touhou.py). */
-	public static function art(name:String):String
-		return (originalArt ? 'danmaku/original/' : 'danmaku/') + name;
+	/** La imagen de combate `name` (`sprites`, `masterspark`, `wave`, `effects/...`): los dibujos de Touhou 6 a 11, al doble del campo (tools/danmaku_touhou.py). Los de GPT se
+		quitaron del juego el 26/12/2026 (el usuario: solo los de Touhou); estan guardados en art/danmaku_original/. */
+	public static inline function art(name:String):String
+		return 'danmaku/' + name;
 
 	static var skins:Dynamic = null;
 
@@ -129,6 +126,33 @@ class DanmakuData
 		if (!CHARACTERS.contains(who)) who = CHARACTERS[0];
 		return unlocked(who) ? who : 'marisa';
 	}
+
+	/** La spell card de cada disparo: su signo y su nombre. */
+	public static final BOMBS:Map<String, Array<Array<String>>> = [
+		'reimu' => [['Spirit Sign', 'Fantasy Seal'], ['Dream Sign', 'Evil-Sealing Circle']],
+		'marisa' => [['Love Sign', 'Master Spark'], ['Magic Sign', 'Stardust Reverie']]
+	];
+
+	public static function bombName(who:String, kind:Int):String
+	{
+		var name:Array<String> = BOMBS.get(who)[kind];
+		return '${name[0]} "${name[1]}"';
+	}
+
+	/** El disparo elegido en esta sesion (`pickShot`); si no, el de la partida. */
+	static var shots:Map<String, Int> = [];
+
+	/** El disparo de cada una (26/12/2026): 0, el de siempre (amuletos que persiguen, laseres); 1, el segundo (agujas, misiles). Cada uno con su spell card. */
+	public static function shotOf(who:String):Int
+	{
+		if (shots.exists(who)) return shots.get(who);
+		var saved:Dynamic = FlxG.save.data.danmakuPlayer;
+		var kind:Null<Int> = saved == null ? null : Reflect.field(saved, who + 'Shot');
+		return kind == 1 ? 1 : 0;
+	}
+
+	public static function pickShot(who:String, kind:Int)
+		shots.set(who, kind == 1 ? 1 : 0);
 
 	/** Reimu no se puede elegir hasta vencer el primer castillo, tampoco en DANMAKUS ni en una partida empezada (decision del usuario, 24/12/2026). */
 	public static function unlocked(who:String):Bool
@@ -163,6 +187,7 @@ class DanmakuData
 		if (saved == null) saved = {};
 		Reflect.setField(saved, 'who', who);
 		Reflect.setField(saved, who, outfit);
+		Reflect.setField(saved, who + 'Shot', shotOf(who));
 		FlxG.save.data.danmakuPlayer = saved;
 		FlxG.save.flush();
 	}

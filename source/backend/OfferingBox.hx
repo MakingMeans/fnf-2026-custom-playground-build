@@ -11,7 +11,8 @@ import sys.io.File;
  * El programa de Raymond (el usuario, 25/12/2026; docs/specs/offering-box.md): su tienda y los ocho candados del TASK KILLER, en un exe de verdad que se deja
  * en `VERY_IMPORTANT_STUFF`. Se escribe en C++ (tools/offering_box) y habla con el juego por dos archivos de `offering_box/`: `in.txt` (del juego a la
  * pagina) y `out.txt` (al reves), un mensaje por linea. Nada sale del PC. Mientras esta abierto, el juego va en ventana (tambien en mitad de una cancion) y no
- * se para sin foco; al cerrar el juego se cierra con el (el usuario, 25/12/2026): lo mira el programa, y ademas se le avisa.
+ * se para sin foco. El orden, siempre (25/12/2026): primero fuera de la pantalla completa, se comprueba que la ventana ya lo esta y entonces se abre.
+ * Al cerrar el juego se cierra con el (el usuario, 25/12/2026): lo mira el programa, y ademas se le avisa.
  * Si no puede abrirse (sin WebView2, o porque un antivirus lo aparta), la misma pagina se abre en el navegador y todo se puede seguir desde el juego.
  */
 class OfferingBox
@@ -21,6 +22,13 @@ class OfferingBox
 	static inline final MUTEX:String = 'FNF2026_OfferingBox'; // el de tools/offering_box/OfferingBox.cpp
 	/** Lo que tarda en saberse si se ha abierto. */
 	static inline final START_TIME:Float = 4;
+	/** Lo mas que se espera a que la ventana salga de pantalla completa (si Windows no contestara, no se queda sin abrir). */
+	static inline final WAIT_LIMIT:Float = 3;
+
+	/** Lo que queda por hacer en cuanto el juego este en ventana: abrirlo, o ponerlo delante. */
+	static var waiting:Void->Void = null;
+	static var waitedSince:Float = 0;
+	static var framesInWindow:Int = 0;
 
 	static var launchedAt:Float = -100;
 	static var clock:Float = 0;
@@ -54,19 +62,37 @@ class OfferingBox
 
 	static function watch()
 	{
+		if (waiting != null) openWhenInWindow();
 		clock += FlxG.elapsed;
 		if (clock < 0.4) return;
 		clock = 0;
 		var there:Bool = allowed() && alive();
 		if (there) FlxG.autoPause = false; // si no, al mirar el programa el juego se quedaria parado
+		// en ventana mientras se abre y mientras esta abierto (tambien si lo abre el jugador con doble clic)
+		if (there || waiting != null) ScreenGrip.release('box');
+		else ScreenGrip.take('box');
 		if (there == up) return;
 		up = there;
-		if (up) ScreenGrip.release('box');
-		else
-		{
-			ScreenGrip.take('box');
-			if (!Std.isOfType(FlxG.state, RaymondState)) FlxG.autoPause = ClientPrefs.data.autoPause && !Main.isTestRun();
-		}
+		if (!up && !Std.isOfType(FlxG.state, RaymondState)) FlxG.autoPause = ClientPrefs.data.autoPause && !Main.isTestRun();
+	}
+
+	/** Con el juego ya en ventana dos fotogramas seguidos, lo que esperaba a eso. */
+	static function openWhenInWindow()
+	{
+		framesInWindow = ScreenGrip.inWindow() ? framesInWindow + 1 : 0;
+		if (framesInWindow < 2 && now() - waitedSince < WAIT_LIMIT) return;
+		var run:Void->Void = waiting;
+		waiting = null;
+		run();
+	}
+
+	/** Sale de la pantalla completa y deja eso para cuando la ventana ya lo este. */
+	static function afterWindow(run:Void->Void)
+	{
+		ScreenGrip.release('box');
+		waiting = run;
+		waitedSince = now();
+		framesInWindow = 0;
 	}
 
 	/** Esta abierto (o abriendose). */
@@ -105,34 +131,67 @@ class OfferingBox
 		#end
 	}
 
-	/** Lo abre en esa pagina («shop», «shop#shutdown», «locks#l8»...) o, si ya esta, lo lleva a ella. false: ha tenido que ser en el navegador (o es una prueba). */
+	/**
+	 * Lo abre en esa pagina («shop», «shop#shutdown», «locks#l8»...) o, si ya esta, lo lleva a ella. Se abre en cuanto el juego esta en ventana (`launch`); si no
+	 * puede, la pagina va al navegador. false: es una prueba y no se hace nada.
+	 */
 	public static function open(page:String):Bool
 	{
 		#if sys
 		write();
-		if (!allowed()) return false;
-		Native.allowFront();
+		// las pruebas sin -box no lo abren, pero con -grip hacen todo lo de la pantalla (y lo apuntan)
+		if (!allowed() && !Sys.args().contains('-grip')) return false;
 		if (Native.hasMutex(MUTEX))
 		{
 			send('page $page');
-			send('front');
+			afterWindow(function()
+			{
+				Native.allowFront();
+				send('front');
+			});
 			return true;
 		}
 		try
 		{
-			for (name in ['in.txt', 'out.txt']) File.saveContent(path(name), '');
+			if (waiting == null) for (name in ['in.txt', 'out.txt']) File.saveContent(path(name), '');
 			readAt = 0;
+		}
+		catch (e:Dynamic) trace('No se pudo preparar $EXE');
+		launchedAt = now(); // ya cuenta como abriendose: lo que se le mande a partir de aqui le espera
+		afterWindow(launch.bind(page));
+		return true;
+		#else
+		return false;
+		#end
+	}
+
+	/** El juego ya esta en ventana: ahora si. */
+	static function launch(page:String)
+	{
+		#if sys
+		#if debug
+		SelfShots.note('caja: se abre «$page», pantalla completa ${FlxG.fullscreen}, con barra de titulo ${Native.hasCaption()}, a los ${Std.int((now() - waitedSince) * 1000)} ms');
+		#end
+		if (!allowed()) // una prueba de la pantalla (-grip): hasta aqui
+		{
+			launchedAt = -100;
+			return;
+		}
+		try
+		{
+			FlxG.autoPause = false; // el programa se pone delante: que el juego no se pare
+			Native.allowFront();
 			var folder:String = FileSystem.absolutePath(Raymond.place()).replace('/', '\\');
 			if (FileSystem.exists('$folder\\$EXE') && Native.launch('$folder\\$EXE', folder, '"$folder" ${Native.pid()} $page'))
 			{
 				launchedAt = now();
-				return true;
+				return;
 			}
 			Native.openFile('$folder\\$INSIDE\\${page.split('#')[0]}.html');
 		}
 		catch (e:Dynamic) trace('No se pudo abrir $EXE');
+		launchedAt = -100;
 		#end
-		return false;
 	}
 
 	/** Un mensaje para la pagina: espera a que este lista. */

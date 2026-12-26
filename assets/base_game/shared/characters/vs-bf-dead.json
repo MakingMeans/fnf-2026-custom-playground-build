@@ -40,12 +40,12 @@
 		-378,
 		-698
 	],
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"flip_x": true,
 	"healthbar_colors": [
-		102,
-		255,
-		51
+		49,
+		176,
+		209
 	],
 	"camera_position": [
 		0,

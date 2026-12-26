@@ -182,6 +182,7 @@ class HakureiStage extends CodenameStage
 
 	override function create()
 	{
+		play.itemHealRate = 0; // ya aqui: la cuenta atras empieza antes de createPost y el Energy Drink se daba por usado
 		super.create();
 		playerLine = 0; // strumline 0 = Reimu (jugadora), 1 = Flandre (rival); la 2 (GF) esta vacia
 		opponentLine = 1;
@@ -1248,7 +1249,7 @@ class HakureiStage extends CodenameStage
 		}
 		if (play.guitarHeroSustains && !note.isSustainNote && note.tail.length > 0)
 		{
-			play.combo = 0;
+			if (backend.Items.count(backend.Items.NOTE_BLOCK) < 1) play.combo = 0;
 			play.songScore -= 10;
 			if (!play.endingSong) play.songMisses++;
 			play.totalPlayed++;
@@ -1265,7 +1266,7 @@ class HakureiStage extends CodenameStage
 
 	function missDamage()
 	{
-		if (bombTimer <= 0) loseStar(MISS_DAMAGE);
+		if (bombTimer <= 0 && !play.missSpared) loseStar(MISS_DAMAGE);
 	}
 
 	/**
@@ -1413,7 +1414,7 @@ class HakureiGameOver extends GameOverCustom
 			FlxTween.tween(item, {alpha: selected ? 1.0 : 0.45}, 0.18, {ease: FlxEase.quadOut});
 			FlxTween.tween(item.scale, {x: selected ? 1.12 : 1.0, y: selected ? 1.12 : 1.0}, 0.18, {ease: selected ? FlxEase.backOut : FlxEase.quadOut});
 		}
-		if (!silent) FlxG.sound.play(Paths.sound('scrollMenu'));
+		if (!silent) backend.MenuSfx.move();
 	}
 
 	override function leave()

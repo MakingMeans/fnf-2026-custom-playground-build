@@ -3,19 +3,26 @@ package objects.events;
 import backend.MapEvents;
 import backend.OverworldData;
 import backend.OverworldMusic;
+import openfl.display.BitmapData;
 import openfl.display.BlendMode;
+import openfl.filters.BitmapFilter;
+import openfl.filters.ShaderFilter;
+import openfl.geom.Point;
 import openfl.geom.Rectangle;
 import states.OverworldState;
 
 /**
  * W13, de Laughing Fit a la siguiente (el usuario, 25/12/2026; sustituye al evento en que ella agarraba la ventana): habla Raymond, sin dibujo ni nombre. Va muy
- * bien, pero ya se esta hartando de que llegue tan lejos. Prende la hoguera de al lado y, desde ella, el fuego se come el mundo entero. Es para siempre.
+ * bien, pero ya se esta hartando de que llegue tan lejos. Prende la hoguera de al lado y el mundo arde como Angel Island en Sonic 3 (el, 25/12/2026): la paleta
+ * cambia de golpe, el calor ondula y el muro de fuego de Sonic 3 sube rugiendo y tapa la pantalla entera. Se queda ahi, corriendo en bucle, mientras ella dice lo
+ * ultimo con su cuadro por encima (el, 26/12/2026); al acabar se va por arriba y W13 ya esta ardiendo. Es para siempre.
  *
  * Tambien salta entre la estrella de W9 y Hellbent (el, 25/12/2026), que se puede pisar sin pasar por abajo y antes de la caida del puente: el que llegue primero, y ya no
  * se repite. El fuego sale de la hoguera mas cercana a BF.
  *
  * Antes, W13 es un volcan dormido: `dress` pone encima del suelo la lamina fria (overworld/world13_cold/ground, tools/build_world13_cold.py), apaga las hogueras y el
- * castillo y lo tine todo de azul. El fuego va borrando esa lamina a trozos y debajo esta el W13 de siempre, que se queda con el crepitar de fondo.
+ * castillo y lo tine todo de azul. Mientras el muro lo tapa, se quita la lamina y debajo esta el W13 de siempre, que se queda con el crepitar de fondo.
+ * El muro y los sonidos, `tools/build_world13_fire.py`.
  * Lo que dice, `world_fire` y `world_fire_end` en data/raymond/script.json.
  */
 @:access(states.OverworldState)
@@ -30,15 +37,35 @@ class WorldFire extends MapEvent
 	/** El otro camino en el que salta: de la estrella a Hellbent, en los dos sentidos. */
 	static final ISLE:Array<String> = ['estrella', 'castillo-isla'];
 
-	/** La hoguera de la que sale todo: la mas cercana a donde se para BF (en el camino de abajo, la de al lado). */
+	/** La hoguera que prende primero: la mas cercana a donde se para BF (en el camino de abajo, la de al lado). */
 	var fromX:Float = 152;
 	var fromY:Float = 136;
-	/** Lo que tarda en llegar a la otra punta, y lo lejos que esta. */
-	static inline final SPREAD:Float = 3.4;
-	var far:Float = 215;
-	static inline final CELL:Int = 4;
-	static inline final FLAMES:Int = 80;
+	var hearth:FlxSprite;
 	static inline final AMBIENCE:Float = 0.22;
+	/** La musica de W13 dormido (music/loops.json lleva su bucle). Ardiendo suena la del archivo del mundo. */
+	static inline final COLD_MUSIC:String = 'overworld/world13_cold';
+	/** La paleta del fuego: cambia de golpe, antes de que llegue el muro. */
+	static inline final PALETTE:FlxColor = 0xFFFF9458;
+	/** El muro: en subir hasta taparlo todo, lo que tarda ella en hablar y en irse por arriba. */
+	static inline final RISE:Float = 0.8;
+	static inline final HOLD:Float = 0.6;
+	static inline final LEAVE:Float = 1;
+
+	// Se dibuja en pixeles de Mega Drive, sin suavizar y a x4: 320 x 180 llenan la pantalla. Va por columnas, que se voltean y suben o bajan cada una por
+	// su lado (como dice la hoja del original), y la textura de en medio se repite hasta que se pida el final.
+	static inline final SCALE:Int = 4;
+	static inline final VIEW_H:Int = 180;
+	static inline final COL:Int = 16;
+	static inline final COLS:Int = 20;
+	/** La hoja que sale de tools/build_world13_fire.py: borde de arriba (EDGE), bloque que se repite (TILE) y borde de abajo (EDGE); a la derecha, en espejo. */
+	static inline final TILE:Int = 128;
+	static inline final EDGE:Int = 64;
+	/** Lo que puede subir o bajar una columna respecto a otra, y cada cuanto cambian. */
+	static inline final LIFT:Int = 24;
+	static inline final CHURN:Float = 0.08;
+	/** Donde empieza el muro cuando ya lo tapa todo, y lo que corre hacia arriba mientras se queda. */
+	static inline final COVER:Float = -96;
+	static inline final RUN:Float = 150;
 
 	// ------------------------------------------------------------------ dormido
 	static var ground:FlxSprite;
@@ -49,11 +76,15 @@ class WorldFire extends MapEvent
 	public static function asleep(world:String):Bool
 		return world == WORLD && !MapEvents.seen(ID);
 
+	/** La musica que le toca ahora a un mundo: la suya (`own`), o la del volcan dormido en W13 antes del fuego, si el archivo ya esta. */
+	public static function music(world:String, own:String):String
+		return asleep(world) && sys.FileSystem.exists(Paths.getPath('music/$COLD_MUSIC.${Paths.SOUND_EXT}', SOUND)) ? COLD_MUSIC : own;
+
 	/** Lo que tapa el suelo de siempre. */
 	public static function coldGround():FlxSprite
 	{
 		var spr:FlxSprite = new FlxSprite();
-		spr.loadGraphic(Paths.image('overworld/world13_cold/ground', null, false), false, 0, 0, true); // suya: el fuego la borra
+		spr.loadGraphic(Paths.image('overworld/world13_cold/ground', null, false));
 		spr.antialiasing = false;
 		return spr;
 	}
@@ -88,25 +119,33 @@ class WorldFire extends MapEvent
 	}
 
 	// ------------------------------------------------------------------ el incendio
-	var flames:Array<FlxSprite> = [];
-	/** Cuando llega el fuego a cada una; -1, aun no. */
-	var flameAt:Array<Float> = [];
-	/** Los trozos de la lamina que quedan, del mas cercano al mas lejano. */
-	var cells:Array<{x:Int, y:Int, far:Float}> = [];
-	var castleLit:Bool = false;
 	var glow:FlxSprite;
+	var wall:FlxSprite;
+	var tiles:BitmapData;
+	var flips:Array<Bool> = [];
+	var lifts:Array<Int> = [];
+	/** La fila de pantalla en la que empieza el muro, y lo que mide (0: aun no tiene final). */
+	var rows:Float = VIEW_H;
+	var tail:Int = 0;
+	var run:Float = 0;
+	var churn:Float = 0;
+	/** El crepitar entra poco a poco mientras el muro tapa. */
+	var swelling:Bool = false;
+	var heat:HeatShader;
+	var heatPower:Float = 0;
+	/** Los filtros que tenia la camara del mapa antes del calor. */
+	var filtersBefore:Array<BitmapFilter>;
 	var talk:RaymondDialogue;
 	var ambience:FlxSound;
-	var reach:Float = 0;
 	var tremble:Int = 0;
+	var from:Float = 0;
+	static final cut:Rectangle = new Rectangle();
+	static final spot:Point = new Point();
 
 	override function stopAt():Float return length * 0.52;
 
 	public static function onIsle(from:String, to:String):Bool
 		return from != to && ISLE.contains(from) && ISLE.contains(to);
-
-	function away(x:Float, y:Float):Float
-		return Math.sqrt((x - fromX) * (x - fromX) + (y - fromY) * (y - fromY));
 
 	function pickFire()
 	{
@@ -116,70 +155,105 @@ class WorldFire extends MapEvent
 			var gap:Float = MapEvent.distance([fire.x + 8, fire.y + 8], [hx, hy]);
 			if (gap >= best) continue;
 			best = gap;
+			hearth = fire;
 			fromX = fire.x + 8;
 			fromY = fire.y + 8;
 		}
-		far = 8 + Math.max(Math.max(away(0, 0), away(ground.width, 0)), Math.max(away(0, ground.height), away(ground.width, ground.height)));
 	}
 
 	/** Hacia donde esta esa hoguera. */
 	function toFire():String
 		return Math.abs(fromX - hx) > Math.abs(fromY - hy) ? (fromX < hx ? 'walk_left' : 'walk_right') : (fromY < hy ? 'walk_up' : 'walk_down');
 
-	/** El fuego ha llegado a `radius`: lo de debajo, a la vista. */
-	function burn(radius:Float)
-	{
-		reach = radius;
-		var pixels = ground.pixels;
-		var changed:Bool = false;
-		while (cells.length > 0 && cells[0].far <= radius)
-		{
-			var cell = cells.shift();
-			pixels.fillRect(new Rectangle(cell.x, cell.y, CELL, CELL), 0);
-			changed = true;
-		}
-		if (changed) ground.dirty = true;
-		for (fire in fires) if (!fire.visible && away(fire.x + 8, fire.y + 8) <= radius) fire.visible = true;
-		if (castleLit) return;
-		var node:OverworldNodeFile = OverworldData.findNode(map.worldFile, CASTLE);
-		if (away(node.x, node.y) > radius) return;
-		castleLit = true;
-		lightCastle(map.nodeSprites.get(CASTLE), node, true);
-	}
-
-	/** Lo que se va a quemar y las llamas, apuntado antes de empezar. */
+	/** El resplandor y el muro, listos antes de empezar. */
 	function prepare()
 	{
-		for (y in 0...Math.ceil(ground.height / CELL))
-			for (x in 0...Math.ceil(ground.width / CELL)) // el borde, irregular
-				cells.push({x: x * CELL, y: y * CELL, far: away((x + 0.5) * CELL, (y + 0.5) * CELL) + FlxG.random.float(-7, 7)});
-		haxe.ds.ArraySort.sort(cells, (a, b) -> a.far < b.far ? -1 : a.far > b.far ? 1 : 0);
-		for (i in 0...FLAMES) flames.push(flame());
-		flames.sort((a, b) -> a.y + a.height < b.y + b.height ? -1 : 1);
-		for (spr in flames)
-		{
-			flameAt.push(-1);
-			map.eventsHigh.add(spr);
-		}
 		map.eventsHigh.add(glow = cover(0xFFFF6010));
 		glow.blend = BlendMode.ADD;
+		glow.alpha = 0;
+
+		tiles = Paths.image('overworld/events/firewall', null, false).bitmap;
+		for (i in 0...COLS)
+		{
+			flips.push(FlxG.random.bool());
+			lifts.push(FlxG.random.int(0, Std.int(LIFT / 8)) * 8);
+		}
+		wall = new FlxSprite().makeGraphic(COLS * COL, VIEW_H, FlxColor.TRANSPARENT, true);
+		wall.antialiasing = false;
+		wall.scale.set(SCALE, SCALE);
+		wall.updateHitbox();
+		wall.scrollFactor.set();
+		wall.cameras = [map.camHUD]; // cruza la pantalla entera, marco incluido
+		wall.visible = false;
+		map.eventsHud.insert(map.eventsHud.members.indexOf(talk), wall); // su cuadro, por encima del fuego
 	}
 
-	function flame():FlxSprite
+	function drawWall()
 	{
-		var spr:FlxSprite = new FlxSprite();
-		spr.frames = Paths.getSparrowAtlas('overworld/events/flames', null, false);
-		spr.animation.addByPrefix('burn', FlxG.random.getObject(['small', 'mid', 'mid', 'big', 'big']), 9);
-		spr.animation.play('burn', true, false, -1);
-		spr.antialiasing = false;
-		spr.updateHitbox();
-		spr.visible = false;
-		spr.setPosition(FlxG.random.int(0, 210), FlxG.random.int(8, 164) - spr.height);
-		spr.origin.set(8, spr.height);
-		return spr;
+		var canvas:BitmapData = wall.pixels;
+		canvas.fillRect(canvas.rect, FlxColor.TRANSPARENT);
+		for (i in 0...COLS)
+		{
+			var sx:Int = (i * COL) % TILE; // con parentesis: en Haxe % ata mas que *
+			if (flips[i]) sx = TILE * 2 - COL - sx;
+			var top:Int = Math.floor(rows) + lifts[i];
+			strip(canvas, i * COL, top, sx, 0, EDGE);
+			// el bloque de en medio, desde donde asoma, hasta llenar la pantalla o hasta el borde de abajo
+			var at:Int = Std.int(Math.max(EDGE, -top));
+			var stop:Int = tail > 0 ? tail - EDGE : at + VIEW_H + TILE;
+			while (at < stop && top + at < VIEW_H)
+			{
+				var high:Int = Std.int(Math.min(TILE - at % TILE, stop - at));
+				strip(canvas, i * COL, top + at, sx, EDGE + at % TILE, high);
+				at += high;
+			}
+			if (tail > 0) strip(canvas, i * COL, top + tail - EDGE, sx, EDGE + TILE, EDGE);
+		}
+		wall.dirty = true;
 	}
 
-	/** Las llamas crecen de golpe al llegar el fuego, arden y se consumen. */
+	/** Un trozo de columna de la hoja (`sx`, `sy`, `high` de alto) en (`x`, `y`) del muro. */
+	function strip(canvas:BitmapData, x:Int, y:Int, sx:Int, sy:Int, high:Int)
+	{
+		if (y >= VIEW_H || y + high <= 0) return;
+		cut.setTo(sx, sy, COL, high);
+		spot.setTo(x, y);
+		canvas.copyPixels(tiles, cut, spot);
+	}
+
+	/** Cada pico, por su lado. */
+	function stir()
+		for (i in 0...COLS)
+		{
+			if (FlxG.random.bool(40)) flips[i] = !flips[i];
+			if (FlxG.random.bool(40)) lifts[i] = Std.int(FlxMath.bound(lifts[i] + (FlxG.random.bool() ? 8 : -8), 0, LIFT));
+		}
+
+	/** El mundo de siempre, encendido: pasa de golpe mientras el muro lo tapa. */
+	function burnAll()
+	{
+		ground.visible = false;
+		for (fire in fires) fire.visible = true;
+		lightCastle(map.nodeSprites.get(CASTLE), OverworldData.findNode(map.worldFile, CASTLE), true);
+		tint.color = FlxColor.WHITE;
+	}
+
+	/** El calor empieza a ondular (si el jugador no ha quitado los shaders). */
+	function startHeat()
+	{
+		if (heat != null || !ClientPrefs.data.shaders) return;
+		heat = new HeatShader();
+		filtersBefore = map.camGame.filters;
+		map.camGame.filters = (filtersBefore == null ? [] : filtersBefore.copy()).concat([new ShaderFilter(heat)]);
+	}
+
+	function stopHeat()
+	{
+		if (heat == null) return;
+		map.camGame.filters = filtersBefore;
+		heat = null;
+	}
+
 	override function always(elapsed:Float)
 	{
 		if (Std.int(time * 20) != Std.int((time - elapsed) * 20))
@@ -187,16 +261,18 @@ class WorldFire extends MapEvent
 			shakeX = FlxG.random.int(-tremble, tremble);
 			shakeY = FlxG.random.int(-tremble, tremble);
 		}
-		for (i => spr in flames)
+		if (heat != null) heat.set(time, heatPower);
+		if (swelling) ambience.volume = Math.min(0.8, ambience.volume + elapsed * 0.6);
+		if (wall == null || !wall.visible) return;
+		rows -= run * elapsed;
+		if (tail == 0 && rows < COVER - TILE) rows += TILE; // el mismo dibujo: no se va el numero por las nubes
+		churn += elapsed;
+		if (churn >= CHURN)
 		{
-			if (flameAt[i] < 0 && reach > 20 && away(spr.x + 8, spr.y + spr.height) <= reach) flameAt[i] = time;
-			if (flameAt[i] < 0) continue;
-			var life:Float = 1.7 + i % 7 * 0.22;
-			var k:Float = time - flameAt[i];
-			spr.visible = k < life;
-			var size:Float = k < 0.18 ? k / 0.18 : k > life - 0.5 ? (life - k) / 0.5 : 1;
-			spr.scale.set(0.6 + 0.4 * size, Math.max(0.12, size));
+			churn = 0;
+			stir();
 		}
+		drawWall();
 	}
 
 	override public function begin()
@@ -214,7 +290,13 @@ class WorldFire extends MapEvent
 		during(1.1, t -> zoomTo(MapEvent.ease(t / 1.1)), function()
 		{
 			pose(beside ? 'walk_left' : 'walk_down');
-			OverworldMusic.duck(0.12, 0.8);
+			OverworldMusic.duck(0, 0.9);
+		});
+		// sin musica hasta que se acabe (el, 26/12): solo su voz y el fuego
+		then(function()
+		{
+			if (FlxG.sound.music != null) FlxG.sound.music.stop();
+			OverworldMusic.forget();
 		});
 		say('world_fire');
 		// la hoguera de al lado prende sola
@@ -223,43 +305,73 @@ class WorldFire extends MapEvent
 			prepare();
 			sound('events/fire_catch', 0.8);
 			pose(toFire());
-			burn(12);
+			if (hearth != null) hearth.visible = true;
 		});
-		during(0.7, t -> zoomTo(1 - MapEvent.ease(t / 0.7)), function()
+		during(0.7, t -> zoomTo(1 - MapEvent.ease(t / 0.7)), () -> tremble = 1);
+		// de golpe, la paleta; el calor ondula
+		during(0.5, function(t:Float)
 		{
-			tremble = 1;
-			sound('events/rumble', 0.9);
-		});
-		// y, detras, el mundo entero
-		during(SPREAD, function(t:Float)
-		{
-			var k:Float = t / SPREAD;
-			burn(12 + (far - 12) * k * k * (1.6 - 0.6 * k));
-			if (k > 0.75) tremble = 1;
-			tint.color = FlxColor.interpolate(TINT, FlxColor.WHITE, MapEvent.ease(k * 1.2));
-			glow.alpha = 0.34 * Math.sin(Math.PI * Math.min(1, k)) + 0.08;
+			heatPower = 1 + t * 2;
+			glow.alpha = 0.3 * t;
 		}, function()
 		{
-			tremble = 2;
 			focus = [111, 83];
-			sound('events/fire_burst', 1);
-			later(0.9, () -> sound('events/fire_burst', 0.8, 0.8));
-			later(1.9, () -> sound('events/fire_burst', 0.7, 1.15));
-			startAmbience(0.8);
-			if (ClientPrefs.data.flashing) FlxG.camera.flash(0x66FFA040, 0.4);
+			tint.color = PALETTE;
+			startHeat();
+			if (ClientPrefs.data.flashing) FlxG.camera.flash(0x66FFA040, 0.3);
 		});
-		during(1.6, function(t:Float)
+		// el muro sube rugiendo, y llega arriba ya al paso al que se queda...
+		var lift:Float = 2 * (VIEW_H - COVER) / RISE - RUN;
+		during(RISE, t -> rows = VIEW_H - (lift * t + (RUN - lift) * t * t / (2 * RISE)), function()
 		{
-			if (t > 0.5) tremble = 0;
-			glow.alpha = 0.08 * (1 - t / 1.6);
-		}, () -> burn(999));
+			tremble = 2;
+			rows = VIEW_H;
+			wall.visible = true;
+			sound('events/fire_wall', 1);
+		});
+		// ...lo tapa todo, y por detras el mundo ya es otro...
+		during(HOLD, null, function()
+		{
+			rows = COVER;
+			run = RUN;
+			tremble = 1;
+			burnAll();
+			startAmbience(0);
+			swelling = true;
+		});
+		// ...y se queda ahi lo que ella tarde en decirlo (y el jugador en leerlo)
 		say('world_fire_end');
-		during(0.8, t -> ambience.volume = FlxMath.lerp(0.8, AMBIENCE, t / 0.8), () -> OverworldMusic.duck(1, 1));
+		// al acabar, se va por arriba: el borde de abajo entra desde fuera de la pantalla
+		var pull:Float = 0;
+		during(LEAVE, t -> rows = from - (RUN * t + pull * t * t / 2), function()
+		{
+			swelling = false;
+			ambience.volume = 0.8;
+			run = 0;
+			from = rows;
+			tail = Math.ceil((VIEW_H - rows + EDGE + LIFT) / TILE) * TILE;
+			pull = 2 * (from + tail + LIFT - RUN * LEAVE) / (LEAVE * LEAVE);
+			tremble = 1;
+			sound('events/fire_burst', 0.9);
+		});
+		during(1.4, function(t:Float)
+		{
+			heatPower = FlxMath.lerp(3, 1, t / 1.4);
+			glow.alpha = 0.3 * (1 - t / 1.4);
+			if (t > 0.5) tremble = 0;
+		}, () -> wall.visible = false);
+		during(0.9, function(t:Float)
+		{
+			ambience.volume = FlxMath.lerp(0.8, AMBIENCE, t / 0.9);
+			heatPower = 1 - t / 0.9;
+		});
 		then(function()
 		{
 			zoomTo(0);
 			focus = null;
-			for (spr in flames.concat([glow, ground, tint])) spr.visible = false;
+			stopHeat();
+			for (spr in [glow, ground, tint]) spr.visible = false;
+			OverworldMusic.play(map.worldFile.music); // la de W13 ardiendo, desde el principio y en fundido
 		});
 	}
 
@@ -283,7 +395,10 @@ class WorldFire extends MapEvent
 	}
 
 	override public function abort()
+	{
 		zoomTo(0);
+		stopHeat();
+	}
 
 	/** El fuego se queda sonando. */
 	override public function remains()

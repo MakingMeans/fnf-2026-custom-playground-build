@@ -74,7 +74,7 @@ class DmTalker extends FlxSprite
 		{
 			frames = Paths.getSparrowAtlas(DanmakuData.art('sprites'));
 			animation.frameName = 'boss_${who}_0';
-			antialiasing = !DanmakuData.originalArt;
+			antialiasing = true;
 			size = PIXEL_SIZE * DmSprite.UNIT;
 			flipX = false;
 		}

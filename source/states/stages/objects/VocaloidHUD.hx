@@ -54,6 +54,8 @@ class VocaloidHUD
 		var path:String = 'data/${Paths.formatToSongPath(PlayState.SONG.song)}/vocaloid.json';
 		if (Paths.fileExists(path, TEXT)) colors = haxe.Json.parse(Paths.getTextFromFile(path));
 
+		// los siete videos con la letra justo ahi (el, 26/12/2026): la barra y la puntuacion, `lift` pixeles mas arriba. Con downscroll ya estan arriba
+		if (colors.lift != null && !ClientPrefs.data.downScroll) play.healthBar.y -= colors.lift;
 		barBorder = new FlxSprite().loadGraphic(Paths.image('vocaloid/healthbarBorder'));
 		barBorder.screenCenter(X);
 		barBorder.y = Math.round(play.healthBar.y + play.healthBar.height / 2 - barBorder.height / 2);

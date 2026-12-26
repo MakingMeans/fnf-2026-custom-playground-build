@@ -283,7 +283,7 @@ class PibbyNoHeroStage extends PibbyStage
 	{
 		super.noteMiss(note);
 		// Sword.lua (dificultad normal o dificil): fallar la espada mata
-		if (note.noteType == 'Sword')
+		if (note.noteType == 'Sword' && !play.missSpared) // Eraser: esa no mata
 		{
 			play.health -= 3;
 			FlxG.sound.play(Paths.sound('pibby/slice'), 1);

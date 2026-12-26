@@ -65,9 +65,9 @@
 	"healthicon": "entity-sol",
 	"flip_x": false,
 	"healthbar_colors": [
-		76,
-		209,
-		226
+		150,
+		240,
+		240
 	],
 	"camera_position": [
 		200,

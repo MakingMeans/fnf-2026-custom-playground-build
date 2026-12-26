@@ -92,6 +92,8 @@ class OurpleStage extends BaseStage
 	#if VIDEOS_ALLOWED
 	var videos:Map<String, FlxVideoSprite>;
 	var videoPlaying:FlxVideoSprite;
+	/** Aviso para saltar el video que abre Dismantle (26/12/2026). */
+	var introSkip:objects.HoldToSkip;
 	#end
 
 	override function create()
@@ -140,6 +142,7 @@ class OurpleStage extends BaseStage
 				play.ownScore = 0; // la lleva ourple-bite.lua: los toques a la nariz de Freddy (mision de W4)
 				// 24/12/2026 (correccion suya): se empieza con todo, nada cura y la energia baja muy poco; sin fallar se acaba cerca del 50 %
 				play.noHealing = true;
+				play.healthLoss *= MISS; // y cada fallo, un tercio menos (el, 26/12/2026: un jugador normal no la pasaba nunca)
 				play.health = 2;
 				for (note in play.unspawnNotes) note.hitHealth = 0;
 			case 'terminated':
@@ -149,6 +152,9 @@ class OurpleStage extends BaseStage
 			case 'midnight': blackouts = new states.stages.objects.Blackouts(play, BLACKOUTS);
 		}
 	}
+
+	/** Bite: lo que quita un fallo, de lo normal. */
+	static inline final MISS:Float = 2 / 3;
 
 	/**
 	 * Bite (revision del usuario, 16/12/2026): Markiplier por encima de las flechas y sin taparse con el negro de las 6 AM.
@@ -533,6 +539,7 @@ class OurpleStage extends BaseStage
 			FlxG.signals.postUpdate.addOnce(function()
 			{
 				if (videoPlaying == v) videoPlaying = null;
+				if (introSkip != null) introSkip.finish();
 				videos.remove(name);
 				remove(v, true);
 				v.destroy();
@@ -549,6 +556,25 @@ class OurpleStage extends BaseStage
 		v.play();
 	}
 	#end
+
+	/** El video que abre la cancion (sin notas) se salta manteniendo Esquivar: la cancion va a su final, como en las demas. */
+	function offerIntroSkip()
+	{
+		#if VIDEOS_ALLOWED
+		var v:FlxVideoSprite = videoPlaying;
+		if (v == null || introSkip != null || play.replaying || play.startedMid) return;
+		introSkip = new objects.HoldToSkip(function()
+		{
+			if (videoPlaying != v || v.bitmap == null) return;
+			var to:Float = haxe.Int64.toInt(v.bitmap.length) - 100;
+			if (Conductor.songPosition >= to) return;
+			play.setSongTime(to);
+			play.clearNotesBefore(to);
+			v.bitmap.time = Std.int(to);
+		}, play.camOther);
+		add(introSkip);
+		#end
+	}
 
 	function playVideoSprite(name:String)
 	{
@@ -634,6 +660,7 @@ class OurpleStage extends BaseStage
 				setNotePosition(value1);
 			case 'PlayVideoSprite':
 				playVideoSprite(value1.trim());
+				if (strumTime < 500) offerIntroSkip();
 			case 'dismantledShader':
 				toggleDismantled();
 			case 'ourpleSnapCamera':

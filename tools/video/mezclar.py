@@ -15,10 +15,17 @@ RATE = 44100
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BIN = os.path.join(ROOT, 'export', 'debug', 'windows', 'bin')
 BAR = 88
+PIECE = RATE * 20
 
 
-def load(path, cache={}):
+CACHE = {}
+
+
+def load(path):
+    cache = CACHE
     if path not in cache:
+        if sum(len(one) for one in cache.values()) > RATE * 600:
+            cache.clear()  # de una toma a otra cambian: no se guardan mas de diez minutos de sonido
         full = path if os.path.isabs(path) else os.path.join(BIN, path)
         raw = subprocess.run([FF, '-v', 'error', '-i', full, '-f', 'f32le', '-ac', '2', '-ar', str(RATE), '-'], capture_output=True).stdout
         cache[path] = np.frombuffer(raw, np.float32).reshape(-1, 2)
@@ -64,15 +71,19 @@ def mix(log, begin, seconds):
         a, b = max(0, int(first * RATE / 1000)), min(len(out), int(last * RATE / 1000))
         if b <= a:
             continue
-        when = np.arange(a, b) / RATE * 1000
-        at = (when - offset) * pitch * RATE / 1000
-        keep = (at >= 0) & (at < len(sound) - 1)
-        low = np.clip(at.astype(int), 0, len(sound) - 2)
-        part = (at - low)[:, None]
-        wave = sound[low] * (1 - part) + sound[low + 1] * part
-        volume = np.interp(when, t, [r[3] for r in rows]) * keep
-        edge = np.minimum(1, (np.arange(b - a)[::-1] + 1) / 220) if last < offset + length / pitch - 1 else 1
-        out[a:b] += wave * (volume * edge)[:, None]
+        times, levels = t, [r[3] for r in rows]
+        cut = last < offset + length / pitch - 1
+        for start in range(a, b, PIECE):  # a trozos: una cancion entera de golpe pasaba de 1 GB
+            stop = min(b, start + PIECE)
+            when = np.arange(start, stop) / RATE * 1000
+            at = (when - offset) * pitch * RATE / 1000
+            keep = (at >= 0) & (at < len(sound) - 1)
+            low = np.clip(at.astype(int), 0, len(sound) - 2)
+            part = (at - low)[:, None]
+            wave = sound[low] * (1 - part) + sound[low + 1] * part
+            volume = np.interp(when, times, levels) * keep
+            edge = np.minimum(1, (b - np.arange(start, stop)) / 220) if cut else 1
+            out[start:stop] += wave * (volume * edge)[:, None]
     out = out[:int(seconds * RATE)] * 0.85
     top = np.abs(out).max() if len(out) else 0
     return (np.tanh(out) if top > 1 else out).astype(np.float32)
@@ -120,4 +131,5 @@ def main():
     print(target, round(seconds, 1), 's', round(os.path.getsize(target) / 1e6, 1), 'MB')
 
 
-main()
+if __name__ == '__main__':
+    main()

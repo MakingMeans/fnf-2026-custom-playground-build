@@ -204,7 +204,8 @@ class TurmoilSweep extends MarioStage
 					{
 						play.attackHits++;
 						boyfriend.playAnim('singRIGHTmiss', true);
-						eventTweens.push(FlxTween.tween(play, {health: play.health - 1.2}, 0.2, {ease: FlxEase.quadOut}));
+						var hit:FlxTween = play.smoothHealth(-1.2, 0.2, FlxEase.quadOut);
+						if (hit != null) eventTweens.push(hit);
 					}
 				}
 				if (bot)

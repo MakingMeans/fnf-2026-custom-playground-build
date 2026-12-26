@@ -1,6 +1,9 @@
 """Baldosas de los niveles de plataformas (docs/specs/platforming.md), sacadas de los tilesets de SMW que paso el usuario
-(art/platform_source/, 25/12/2026). Cada tema sale como un cuadro de 48x48 (seis por seis trozos de 8 px: esquinas, bordes y
-relleno, abierto por ningun lado), asi que el juego solo tiene que mirar que vecinos tiene cada bloque.
+(art/platform_source/, 25/12/2026). Cada tema sale como una imagen de 96x48:
+  - 0..47: el suelo SOLIDO, un cuadro de 48x48 (seis por seis trozos de 8 px: esquinas, bordes y relleno), con borde grueso por los cuatro lados;
+  - 48..63: sus cuatro esquinas interiores (donde un escalon se une a otro), en trozos de 8;
+  - 64..95: la colina ATRAVESABLE de los temas de tierra (32x32: borde solo arriba y una linea fina a los lados). Los demas temas la dejan vacia.
+Regla (26/12/2026): borde grueso, choca; linea fina, se cruza.
 
     python tools/build_platform_tiles.py
 """
@@ -31,12 +34,27 @@ def closed(top, mid):
     ImageDraw.Draw(im).line((0, 47, 47, 47), fill=(0, 0, 0, 255)); return im
 
 def ground(col, row):
-    x, y = 72 + col * 272, 24 + row * 360
-    def band(dy): 
-        b = Image.new('RGBA', (48, 16))
-        for i, c in enumerate((0, 1, 2, 1, 2, 3)): b.paste(cut('smw_ground', x + c * 8, y + dy, 8, 16), (i * 8, 0))
-        return b
-    return closed(band(0), band(16))
+    """El suelo solido de los temas de tierra: la pieza de 48 de ancho con sus dos lados, y la de abajo (con las esquinas redondeadas)."""
+    x, y = col * 272, row * 360
+    im = Image.new('RGBA', (48, 48))
+    im.paste(cut('smw_ground', x + 16, y + 24, 48, 32), (0, 0))
+    im.paste(cut('smw_ground', x + 224, y + 184, 48, 16), (0, 32))
+    return im
+
+def hill(col, row): return cut('smw_ground', 72 + col * 272, 24 + row * 360, 32, 32)
+
+def corners(solid):
+    """Las esquinas interiores, a inglete con los bordes del propio cuadro: arriba izquierda, arriba derecha, abajo izquierda y abajo derecha."""
+    top, bottom = solid.crop((16, 0, 24, 8)).load(), solid.crop((16, 40, 24, 48)).load()
+    left, right = solid.crop((0, 16, 8, 24)).load(), solid.crop((40, 16, 48, 24)).load()
+    out = Image.new('RGBA', (16, 16)); px = out.load()
+    for dy in range(8):
+        for dx in range(8):
+            px[dx, dy] = top[dx, dy] if dy >= dx else left[dx, dy]
+            px[8 + dx, dy] = top[dx, dy] if dy >= 7 - dx else right[dx, dy]
+            px[dx, 8 + dy] = bottom[dx, dy] if 7 - dy >= dx else left[dx, dy]
+            px[8 + dx, 8 + dy] = bottom[dx, dy] if 7 - dy >= 7 - dx else right[dx, dy]
+    return out
 
 def underground(col, row): return cut('smw_underground', 8 + col * 272, 24 + row * 304, 48, 48)
 def castle(col, row): return cut('smw_castle', 8 + col * 120, 200 + row * 416, 48, 48)
@@ -52,7 +70,7 @@ def stripes(table=None):
 def ghost():
     top = cut('smw_ghost_house', 128, 80, 48, 16); mid = Image.new('RGBA', (48, 16)); brick = cut('smw_ghost_house', 224, 80, 32, 16)
     mid.paste(brick, (0, 0)); mid.paste(brick.crop((1, 0, 17, 16)), (32, 0))
-    im = closed(top, mid); d = ImageDraw.Draw(im); d.line((0, 0, 0, 47), fill=(0, 0, 0, 255)); d.line((47, 0, 47, 47), fill=(0, 0, 0, 255)); return im
+    im = closed(top, mid); d = ImageDraw.Draw(im); d.rectangle((0, 0, 1, 47), fill=(0, 0, 0, 255)); d.rectangle((46, 0, 47, 47), fill=(0, 0, 0, 255)); return im
 
 def clouds():
     im = Image.new('RGBA', (48, 48), (232, 240, 248, 255))
@@ -75,9 +93,14 @@ THEMES = {
     'w8': lambda: underground(0, 2), 'w9': lambda: underground(0, 1), 'w10': lambda: ground(2, 0), 'wl': lambda: stripes(BLACK),
     'uprising': lambda: castle(0, 0), 'cataclysm': lambda: underground(2, 1), 'chaos': lambda: ground(2, 1), 'hakurei': ghost,
 }
+HILLS = {'w1': (0, 0), 'w2': (0, 1), 'w10': (2, 0), 'chaos': (2, 1)}
 BLACK = {'E8F0F8': 'B8B8C8', '8080C8': '3C3C4C', '6868B0': '2C2C3A', '484888': '1C1C28'}
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for name, make in THEMES.items(): make().save(os.path.join(OUT, name + '.png'))
+    for name, make in THEMES.items():
+        solid = make()
+        out = Image.new('RGBA', (96, 48)); out.paste(solid, (0, 0)); out.paste(corners(solid), (48, 0))
+        if name in HILLS: out.paste(hill(*HILLS[name]), (64, 0))
+        out.save(os.path.join(OUT, name + '.png'))
     print('temas:', len(THEMES))

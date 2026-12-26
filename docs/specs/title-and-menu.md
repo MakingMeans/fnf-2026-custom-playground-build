@@ -1,6 +1,6 @@
 # Intro, portada, menú principal y logros
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 25/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 26/12/2026
 
 Las pantallas propias del juego, todas al estilo de Hakurei II desde el 18/12/2026, como el Freeplay (su fondo, sus letras y sus colores): la **intro y
 la portada** siguen el guion de ocho fotogramas `INTRO_MENU_A.png`; el **menú principal** es la maqueta D sin cerezos, y los **logros**, la B (todo en
@@ -21,6 +21,24 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 | `assets/shared/images/nightmenu/` | El anillo (`ring.png`), los cuatro kanjis y `visions/` |
 | `assets/fonts/Airnt.otf`, `EurostileTBla.ttf` | Las letras: Airnt (sin ligaduras y con signos añadidos, `tools/build_menu_font.py`), y Eurostile para las descripciones de los logros |
 | `assets/shared/sounds/touhou/menu_*.ogg` | Sonidos de mover, aceptar y volver: los del menú de Touhou 11 (18/12/2026, `tools/ports/touhou_menu_sfx.py`) |
+| `source/backend/MenuSfx.hx` | El único sitio desde el que suenan en los menús de Psych y en las pausas normales (abajo, «Sonidos de los menús») |
+
+## OPTIONS no se rediseña
+
+**Decisión del usuario (14/12/2026, repetida el 26/12/2026): la pantalla de opciones (`source/options/`) se queda con el estilo original de Psych Engine**: su fondo, sus letras y sus submenús. No es algo que falte por hacer.
+
+- No pasarla al estilo de Hakurei II, ni proponerlo, ni hacer maquetas. Que desentone con los demás menús es a propósito.
+- Lo que sí lleva nuestro, y se queda: la música de Touhou (`OptionsState.ensureMusic`), los sonidos (`MenuSfx`) y las opciones añadidas. Una opción nueva se hace con las clases de Psych (`Option`, `BaseOptionsMenu`), con el mismo aspecto que las demás.
+- Descartadas el 26/12: las maquetas A, B y C de OPTIONS (`.claude/maquetas-opciones/`, local).
+
+## La pantalla de carga
+
+**Opción C, «lo mínimo», elegida por él (26/12/2026)** entre tres maquetas. `states/LoadingState.hx`:
+
+- La luna y las estrellas de Hakurei II (`HakureiBackground`), a oscuras, y el anillo girando despacio arriba a la derecha (`nightmenu/ring_small`: `ring.png` reducido a 210 px).
+- Abajo, el nombre de la canción (solo si se va a una canción), «NOW LOADING... N%» y una línea fina de lado a lado que se llena.
+- El easter egg de Pessy sigue: ACEPTAR cinco veces. Un mod que traiga su propia pantalla de carga en HScript la sigue usando.
+- Suele durar menos de 1,5 s, así que en muchas canciones casi no se ve.
 
 ## Datos
 
@@ -61,7 +79,7 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 - Fondo de Hakurei II (`HakureiBackground`) con un velo negro al 20 %. Sin cerezos (decisión del usuario) ni sus pétalos: solo el anillo de la luna,
   en rosa, que gira despacio y late con la música; dentro, la visión, recortada en círculo para no tapar sus letras.
 - Arriba a la izquierda, «Friday Night Funkin'» y «♪ Playground 2026» en rosa. Debajo, la lista grande (Airnt 44): la elegida en rosa y 25 px a la
-  derecha; las demás, blancas al 60 %. Debajo del anillo, la descripción de la opción; abajo a la derecha, la versión.
+  derecha; las demás, blancas al 60 %. Debajo del anillo, la descripción de la opción. La versión de Psych ya no sale ahí (26/12/2026); el motor está en los créditos.
 - Opciones: Story Mode, Freeplay, Codes, **Danmakus** (era Extras hasta el 25/12/2026; por dentro sigue siendo `extras`), Achievements, Credits, Options y **Exit** (25/12/2026; Mods se quitó el 18/12/2026). **Credits no sale hasta ver un final** (`credits.md`). Arriba y abajo, la rueda o el ratón las cambian.
 - Las opciones con varias visiones se turnan solas cada 4,2 s; izquierda y derecha las pasan a mano.
 - **Llegada desde la portada** (`fromTitle`): el logo va del centro a su esquina (0,6 s) y las opciones entran detrás desde muy a la izquierda, una cada
@@ -94,6 +112,27 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 - **Dibujos** (`tools/build_achievements.py`): pixel art de 30x30 a x5, con marco y fondo tramado del color de su grupo y un dibujo del juego encima
   (la versión 2, elegida el 20/12/2026). Desde el 21/12/2026, también los ocho de Psych. Las reglas para hacer los que falten, en
   `specs/achievement-art.md`.
+
+### Sonidos de los menús
+
+El estándar (26/12/2026, él) son los de Touhou 11: moverse, aceptar, volver y error. En código, `backend/MenuSfx` (`move`, `ok`, `back`, `wrong`);
+ningún menú nuevo usa `scrollMenu`, `confirmMenu` ni `cancelMenu`. Se quedan con lo suyo los que imitan a Undertale, el mapa y las pausas de un mod.
+
+| Menú | Moverse | Aceptar | Volver |
+|---|---|---|---|
+| Menú principal, Freeplay, DANMAKUS, logros, créditos, «¿seguro que quieres salir?» | `touhou/menu_select` | `touhou/menu_ok` | `touhou/menu_cancel` (cerrado o error: `menu_invalid`) |
+| Opciones y todas sus pantallas (notas, controles, retraso, gráficos, visuales, jugabilidad, idioma), modificadores, borrar récord, aviso de versión nueva | `touhou/menu_select` | `touhou/menu_ok` | `touhou/menu_cancel` (pegar un color mal: `menu_invalid`) |
+| Pausa de las canciones (la normal y la de Hakurei II; al abrir, la normal suena `touhou/pause`) | `touhou/menu_select` | `touhou/menu_ok` | `touhou/menu_cancel` (también «Resume») |
+| Pausa de Doki Doki | `ddto/pause_scroll` | `ddto/pause_confirm` | (no tiene) |
+| Pausa de Mario's Madness | `mario_madness/pause_scroll` | `mario_madness/restart` al reiniciar | (no tiene) |
+| Pausa de Bikini Horrors | `bikini/pause_scroll` | `bikini/pause_confirm` | `bikini/pause_cancel` |
+| Pausas de Gorefield, Sonic.exe, World of Chaos y Dustin | las de su mod | las de su mod | las de su mod |
+| Game over de Star Gamble y de Hakurei II, aviso de destellos | `touhou/menu_select` | `touhou/menu_ok` | `touhou/menu_cancel` |
+| Aviso de logro | | `touhou/extend` | |
+| Nota del código de apagado (estilo Undertale) | `raymond/snd_squeak` | `raymond/snd_select` | `raymond/snd_squeak` |
+| Pantalla de códigos | las de Gorefield (`gorefield_codes/`) | | |
+| Mapa: menú previo, inventario, lista de niveles, mapa, objetos, notas, tutoriales | `cards/move` | `cards/equip` | `overworld/back` (error: `overworld/wrong`) |
+| Cajas de Raymond y tiendas | las de Undertale y las de cada tienda | | |
 
 ### Común
 
@@ -137,4 +176,5 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 | 19/12/2026 | Las tres visiones de EXTRAS, del danmaku nuevo (pantalla de elegir, oleadas y Daiyousei) |
 | 21/12/2026 | Logros en cuadrícula de diez por fila (dos a la vista, barra a la derecha; arriba y abajo cambian de fila) y los ocho de Psych redibujados a nuestro estilo |
 | 21/12/2026 | Logros de W2 y W3 y siete de star power (el de 120 no se alcanza con las 50 estrellas de hoy) |
+| 26/12/2026 | Los sonidos de menú de Psych que quedaban (opciones, modificadores, pausas...) pasan a los de Touhou (`MenuSfx`) |
 | 25/12/2026 | CREDITS, escondido hasta ver un final; EXTRAS pasa a DANMAKUS; las 18 visiones, rehechas con el juego de hoy (mundos, canciones que eligió, bombas y créditos) |

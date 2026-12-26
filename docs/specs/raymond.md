@@ -18,7 +18,7 @@ entonces, al superar el castillo final de cada mundo hay una charla con ella, qu
 | `source/states/RaymondFinaleState.hx` | Las escenas del final (hereda el escenario, el cuadro y la voz de `RaymondState`) |
 | `source/states/StaffRollState.hx` | Los créditos que salen al acabar un final, con su carta (`docs/specs/credits.md`). Los cortos de antes se ven desde CREDITS |
 | `source/states/stages/objects/RaymondDrain.hx` | You Are sin bastante star power: vacía la vida desde 4:00 |
-| `source/substates/ShutdownNoteSubState.hx` | La nota de Hellbent abierta, con su `COPY` |
+| `source/substates/ShutdownNoteSubState.hx` | La nota de Hellbent abierta, con su `COPY` (estilo Undertale, sonidos incluidos) |
 | `assets/shared/images/raymond/endings/` | Las 18 viñetas de los finales, de 200x108, que salen a x3 (`tools/build_raymond_endings.py`) |
 | `source/objects/RaymondDialogue.hx` | El cuadro de diálogo: letra a letra, con su pitido y tres tonos (normal, `laugh`, `creepy`). También sin cuadro, sobre negro. **La voz lenta (`creepy`), solo en la frase clave de una escena** (él, 25/12): como mucho una, y dos o tres solo tras Killbind y en la caída del puente |
 | `assets/shared/images/raymond/<cara>.png` | Sus dibujos: **los nueve de siempre** (`neutral`, `happy`, `angry`, `confident`, `confused`, `defeated`, `determined`, `surprised`, `worried`), que siguen siendo los que más salen, y dieciséis más. El usuario los eligió uno a uno el 24/12/2026: tal como llegaron de GPT, `crazed`, `shadow_eyes`, `shadow`, `shocked`, `fumo`, `furious` y `gasp`; con mis retoques, `smug`, `mocking`, `puzzled`, `grin`, `sinister`, `grab` e `innocent`; `stare` es `crazed` con las mismas pupilas movidas a donde marcó el usuario, para que mire al jugador (en lugar de la sonrisa maníaca, descartada; `herramientas/mira_al_jugador.py`); y `fedup` (hartazgo), con el ojo cerrado de la versión 5. Los escala y los pone `herramientas/al_juego.py`, en `.claude/raymond-gpt-24-12/` (local, con todas las versiones). **Los nuevos amplían, no sustituyen**: en una frase que ya tenía uno original, se queda el original |
@@ -145,7 +145,7 @@ El logro oculto **Shady Download** (`raymond_met`) se da al llegar al menú prin
 ## La pantalla es suya (25/12/2026)
 
 - Desde que se presenta, el juego va a **pantalla completa** y ni Opciones ni Alt+Enter la quitan (`backend/ScreenGrip`): ella se niega con una frase. Alt+Tab, Alt+F4 y la tecla Windows no se tocan nunca.
-- Pasa sola a ventana cuando le hace falta: el evento de la ventana de W13, su programa abierto y las cartas del escritorio. Al acabar, vuelve.
+- Pasa sola a ventana cuando le hace falta: su programa (sale de la pantalla completa **antes** de abrirlo, `offering-box.md`) y las cartas del escritorio. Al acabar, vuelve.
 - `substates/RaymondInterrupt`: ella asoma por la derecha y habla encima de cualquier pantalla.
 - Lo que toca del PC en W5, W12 y W14, en `docs/specs/mischief.md`. Los personajes como archivos, en `docs/specs/character-files.md`.
 - Si se cierra el juego en medio de una de sus escenas, sigue donde iba y lo comenta, cada vez con otra frase: `docs/specs/player-acts.md`.
@@ -196,17 +196,37 @@ escondida: **no se dice en ningún sitio, ni en el juego ni en una pista.** Lo q
 - **END TASK borra a las cinco**: la lista de tareas las cierra una a una (Alabaster, Infemme, Tetoling, Spongephanes), y la de Raymond se queda en «ONE SONG LEFT» hasta Daisuki.
 
 
-### Cómo se ven los finales (25/12/2026)
+### Cómo se ven los finales (25 y 26/12/2026)
 
-**Decisión suya: como la intro de Undertale**, con una paleta limitada y dibujos sencillos o siluetas; y donde ella se queda con el alma, **las otras seis de fondo**. Los dibujos son nuestros, no copias.
+**Decisión suya: como la intro de Undertale**, con una paleta limitada y dibujos sencillos o siluetas; y donde ella se queda con el alma, **las otras seis de fondo**. Desde el 26/12, los dibujos son **los que hizo él con
+Gemini** (24 viñetas nuevas y las dos suyas que ya valían: la campana, `ending1_b`, y la correa, `ending5_b`), en `images/raymond/vignettes/`. La última, `good_silent` (los dos mirándose, en pantalla partida), la mandó él el 26/12 por la tarde; traía siete corazones y se quedó en **seis, uno por alma** (decisión suya). Las 18 de antes (`tools/build_raymond_endings.py`) siguen en `images/raymond/endings/`, sin usar.
 
-- Fondo negro, la viñeta arriba (600x324 en x 340, y 72) y lo que dice Raymond debajo, a la izquierda (`RaymondDialogue.corner`). **Cada frase cambia la viñeta** con un fundido; con la última se queda, y debajo sale el rótulo.
-- Qué viñeta va con cada frase: `RaymondFinaleState.PICTURES`. Si se añaden frases, se queda la última viñeta.
-- Las seis: contratos en la pared y campanas en el estante (1), alrededor de la mano (4), colgadas de su torii y con correa (5). En 2 y 3 no se lleva el alma.
-- Reglas del dibujo, para que parezcan todas de la misma mano: una sola Raymond (`her`, siempre la misma silueta, con los ojos y la sonrisa encendidos), un solo BF (`boy`), ocho colores en sepia y **el rojo, solo para el alma del jugador**.
-  El final bueno usa la misma técnica con la paleta de amanecer (`alba`). Hay otras dos paletas hechas, `violeta` y `gris`: se cambian en `PALS` y volviendo a pasar el script.
-- Si Gemini las redibuja, se cambian los PNG de `images/raymond/endings/` con el mismo nombre y tamaño (el encargo, sin mis dibujos para no condicionarlo, en `.claude/finales-gemini/`, local).
-- Para probar las versiones con trampa: `-raymond ending1 -raymond-trick` (1 a 3).
+- Fondo negro, la viñeta arriba (encajada en 768x432, en x 256, y 24) y lo que dice Raymond debajo, a la izquierda (`RaymondDialogue.corner`). **Cada frase cambia la viñeta** con un fundido; con la última se queda, y debajo sale el rótulo.
+  Si dos seguidas pasan en el mismo sitio (`SAME_PLACE`), una se funde con la otra sin pasar por negro.
+- Qué viñetas van con cada frase: `RaymondFinaleState.PICTURES`, **una lista por frase**: habla con la última de la lista y las de antes pasan solas, sin texto (2,6 s, o ENTER). `LATER`, las mudas que van tras la última frase.
+  Si se añaden frases, se queda la última viñeta; si se quita una, hay que quitar su lista.
+
+| Final | Viñetas, en orden |
+|---|---|
+| 1 | sentada con las siete almas, campana |
+| 1, con trampa | BF en la camilla y ella con su alma y su tarjeta; se compra un refresco con la tarjeta |
+| 2, faltan estrellas | la pose; lo levanta del cuello de la camisa (sin texto); le quita el alma |
+| 2, sin los cuatro objetos | BF vivo ante su propia lápida; ella se hace la selfie; y las dos últimas de la anterior, sin texto |
+| 2, con trampa | jaque mate con los cuatro objetos; vuelca el tablero |
+| 3 | mascota de escritorio; ella en su templo a oscuras |
+| 3, con trampa | los cinco en el escritorio; ella apoya la mano en el cristal |
+| 4 | Buggy se bebe el cielo; la última estrella; solo la mano de ella, sin ojos |
+| 5 | el regalo; la correa |
+| Bueno | sin una palabra: los otros cuatro se deshacen a lo lejos, sentados al sol, y le pasa el micro con el rótulo. Daisuki. Se queda solo con el lazo (`bow`) y los créditos |
+| Bueno, con las seis almas | igual, pero entre la primera y la segunda BF la reta y ella no contesta, solo mira al cielo; las seis almas suben sobre «sentados» |
+
+- **Quitadas por él** (26/12): los cinco mirándote (3, con trampa) y la de apagar la pantalla (bueno).
+- **Son sus originales, solo limpias** (suyo, 26/12): `limpiar.py` lleva cada una a su rejilla de verdad y a sus propios colores, sin el ruido del jpg, y `poner.py` las prepara. Lo único cambiado es lo que él dijo:
+  - **BF, con el pelo oscuro en todas y sin cara**: fuera los ojos de la 02 y la 05, la boca de la 09 y la 10, y los ojos y la boca de la 26. La piel se queda **como venía en cada una**, clara u oscura (`bf.py`).
+  - **La del hospital (02), con el encuadre de su captura**: más estrecha que las demás y centrada.
+  - Los primeros retoques míos (`retoques.py`: paletas comunes, la cara siempre en sombra, pantalones, fondos, iconos) no le gustaron. No volver a retocar una imagen suya sin que lo pida.
+- Los `.png` miden un múltiplo entero de su dibujo (1344 a 1536 de ancho) y el juego los encaja en el hueco con `RaymondFinaleState.fit`.
+- Para probar las versiones con trampa: `-raymond ending1 -raymond-trick` (1 a 3); el bueno con las almas, `-raymond good -souls-heard all`; lo de después de Daisuki, `-raymond bow`.
 
 - **Los cuatro key items** (`Items.SECRET_KEYS`): Heart Locket, Garfield's Plush, Yin-Yang Orb y Love Letter.
 - **Por dónde va** se guarda en `raymondFinale` (`survive`, `code`, `battle`, `song`, `talk`, `good`, `daisuki`). Si se cierra el juego en medio, sigue por ahí al abrirlo. Si se sale a propósito, con la pausa, de una batalla o de You Are

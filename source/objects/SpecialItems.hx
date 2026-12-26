@@ -122,7 +122,7 @@ class SpecialItems extends FlxTypedGroup<FlxSprite>
 	{
 		if (rings < 1 || !onBar()) return false;
 		rings--;
-		FlxG.sound.play(Paths.sound('danmaku/damage'), 0.5);
+		FlxG.sound.play(Paths.sound('s3k/ring_loss'), 0.5);
 		if (play.cardHud != null) play.cardHud.pingItem(Items.OLD_RING);
 		return true;
 	}

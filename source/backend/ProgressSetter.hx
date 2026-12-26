@@ -81,10 +81,10 @@ class ProgressSetter
 		// la historia de Raymond (24/12/2026, backend/Raymond): una partida nueva empieza por ella
 		'raymondPhase', 'raymondName', 'raymondCard', 'raymondCode', 'raymondWrong', 'raymondTries', 'raymondBanned', 'raymondVisit', 'raymondLastBoot',
 		'raymondPerfect', 'raymondCastle', 'raymondChats', 'raymondSaid', 'raymondFall', 'raymondCursedAt', 'starGambleSeen', 'raymondExits', // las charlas de los castillos (backend/RaymondCastles)
-		'raymondFinale', 'raymondParked', 'raymondBad1', 'raymondBad2', 'raymondBad3', 'raymondBad4', 'raymondBad5', 'raymondGood', 'raymondCheated', 'raymondYouAre', 'raymondTriesYouAre', // su final (backend/RaymondFinale)
-		'platformsDone', // los niveles de plataformas de los castillos (25/12/2026, backend/platform/PlatformLevels)
+		'raymondFinale', 'raymondParked', 'raymondBad1', 'raymondBad2', 'raymondBad3', 'raymondBad4', 'raymondBad5', 'raymondGood', 'raymondCheated', 'raymondYouAre', 'raymondTriesYouAre', 'creditsSeen', // su final (backend/RaymondFinale)
+		'platformsDone', 'platformEvents', 'platformKeys', // los niveles de plataformas de los castillos, lo que hace Raymond en ellos y las teclas ya explicadas
 		'mapEvents', 'mapHints', 'mapFlag', // los eventos vistos, las pistas dadas y la banderita del mapa (25/12/2026)
-		'curses', 'curseWins', 'cursedCard', 'cardUses', 'shopWon', 'shopVisits', 'shopAsked', 'shopKeepsake', 'shopChapters', // las maldiciones y las cuatro tiendas (24/12/2026)
+		'curses', 'curseWins', 'curseLast', 'cursedCard', 'cardUses', 'shopWon', 'shopVisits', 'shopAsked', 'shopKeepsake', 'shopChapters', // las maldiciones y las cuatro tiendas (24/12/2026)
 		'characterFiles', 'fileHurt', 'fileGrudge', // los archivos de personaje (25/12/2026, backend/CharacterFiles)
 		// lo que hace el jugador por su cuenta (backend/PlayerActs)
 		'leftAt', 'leftShop', 'raymondClosed', 'leftSongs', 'leftVisits', 'raymondLetters', 'raymondCopies', 'raymondGifts', 'deskSeen', 'deskGone', 'pictureSeen',

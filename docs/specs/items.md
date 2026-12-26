@@ -63,6 +63,11 @@ el verde del semáforo) se quedan en su sitio, porque son los que dicen cuándo 
 | Power Hour | Un aviso suave medio segundo antes de cada sueño |
 | Violent, Vivacious, Execution Clap, Fantasy Girl 01, Avulsion | Ahí el aviso es la propia nota (o el machaqueo): suena un aviso suave (`qt/alert`, `PlayState.earsCue()`) medio segundo antes de la primera de cada tanda (hueco de más de 1,1 s) |
 
+**Donde la vida es del escenario** (revisión del 26/12/2026, canción a canción): lo que quita o da vida pasa por las mismas puertas que la barra normal (`PlayState.shielded`, `noteHeal`, `smoothHealth`, `stageMiss`, `loseNow`), así que los
+objetos que protegen o curan valen también en So Sorry, Shotgun Shell, Last Course, Crossed Out, DDTO, Vamp y demás; las notas de ESPACIO cuentan para ellos; la goma y el anillo cubren las naranjas de Gorefield que se escapan, aunque no cuenten como fallo (`spareMiss`); y la Syringe devuelve los contadores propios (anillos, vidas, corazones) además de la
+barra. Excepciones: las bombas de Hakurei, Tetoris y el tope de Termination. La Wind-up Key no hace nada en Tetoris, Abandoned, Rot for Clout, Fatality, Ursed, Somari, Prey, SteamUnlocked ni Hakurei II. En esas, y en todas las que no tienen contador, el
+menú previo la pone en gris con **«No effect here»** encima (él, 26/12/2026; `Items.idle`, y al dar un contador a otra canción, apuntarla en `WIND_SONGS`).
+
 Los dibujos (`tools/build_items.py`, 20/12/2026): al estilo de Super Mario World (maqueta 05d), 16x16 con la paleta de SMW; las monedas, la Star Shard,
 las alas del Skip Ticket y el 1-Up salen de las hojas de SMW (`art/overworld_source/sprites/smw_objects/`).
 
@@ -74,7 +79,7 @@ las alas del Skip Ticket y el 1-Up salen de las hojas de SMW (`art/overworld_sou
 | **Plaster** / **Iron Plate** | Lo que quita un fallo baja un 10 % / 25 % | 300 / 600 | 50 / 100 |
 | **Lucky Penny** / **Gold Coin** | Un 10 % / 25 % más de EXP al ganar | 250 / 500 | 41 / 83 |
 | **Pocket Watch** | En los últimos 20 s de la canción suena un tic cada segundo, bajito (`danmaku/timeout` al 40 %) | 100 | 16 |
-| **Eraser** | Los 10 primeros fallos no quitan vida, puntos ni combo (sí cuentan como fallos). Vale también para pulsar sin nota y para las notas de ESPACIO (`PlayState.stageMiss`); no para el resto del daño propio de un escenario | 400 | 66 |
+| **Eraser** | Los 10 primeros fallos no quitan vida, puntos ni combo (sí cuentan como fallos). Vale también para pulsar sin nota y para las notas de ESPACIO (`PlayState.stageMiss`) y, desde el 26/12/2026, para los fallos que cuenta un escenario por su cuenta (`missSpared`: Fatality, Dictator, Suffering Siblings, Ursed, Somari, Prey...); no para los ataques que se esquivan | 400 | 66 |
 | **Energy Drink** | Empieza la canción con la vida llena (donde la vida es propia, no hace nada) | 350 | 58 |
 | **Two-Faced Coin** | Al ganar, cara: el doble de EXP (suena el `extend`); cruz: nada de EXP (suena `overworld/wrong`) | 300 | 50 |
 | **Skip Ticket** | Se usa **en el mapa**, parado en un nivel cerrado del todo: se abre el camino de delante como si se hubiera superado, y el nivel sigue sin superar (`#skip`). No vale en castillos ni interruptores | 1500 | 250 |
@@ -97,7 +102,7 @@ dibujo es el sprite de SMW tal cual (`art/overworld_source/sprites/smw_objects/`
 | **Red Berry** | Cada 10 notas seguidas curan un 3 % | 120 | 20 |
 | **Pink Berry** | Al ganar, 1 EXP por cada 20 notas del mejor combo | 120 | 20 |
 | **Green Berry** | Al ganar, 20 EXP | 150 | 25 |
-| **Skull** | Los fallos quitan el doble y la EXP de la canción se dobla. Va por `healthLoss`, así que dobla también el daño de los escenarios, menos el drenaje del final de Avulsion (`Items.skullDamage()`: con ella no se podía ganar) | 300 | 50 |
+| **Skull** | Los fallos quitan el doble y la EXP de la canción se dobla. Va por `healthLoss`, así que dobla también el daño de los escenarios, menos el drenaje del final de Avulsion (`Items.skullDamage()`: con ella no se podía ganar). También en las que cuentan golpes (él, 26/12/2026, `Items.skullHits`): en **Ursed**, un corazón entero por fallo; en **Prey**, el doble de anillos; en **Somari** los anillos ya se pierden todos, así que se queda en la mitad el tiempo sin poder recibir otro golpe | 300 | 50 |
 | **Gray P-Switch** | Al ganar, 5 EXP por cada SICK! de los últimos 30 s | 500 | 83 |
 | **P-Balloon** | Se usa **en el mapa**: se abre la lista de niveles (`level-list.md`) para elegir un nodo abierto de cualquier mundo ya visitado **y con camino hasta él** (25/12/2026: los que el JSON trae abiertos dejaban saltarse media historia); BF sale volando (como por una estrella) y baja en él, sin entrar. Se gasta al elegir; volviendo atrás sin elegir, se queda | 300 | 50 |
 

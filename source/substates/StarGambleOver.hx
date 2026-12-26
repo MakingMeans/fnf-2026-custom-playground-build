@@ -174,7 +174,7 @@ class StarGambleOver extends MusicBeatSubstate
 			if (controls.UI_LEFT_P || controls.UI_RIGHT_P || controls.UI_UP_P || controls.UI_DOWN_P)
 			{
 				choose(!givingUp);
-				FlxG.sound.play(Paths.sound('scrollMenu'));
+				backend.MenuSfx.move();
 			}
 			if (controls.ACCEPT && shown > 0.3)
 			{

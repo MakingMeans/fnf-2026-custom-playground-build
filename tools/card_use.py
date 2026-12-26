@@ -18,22 +18,22 @@ ORDER = ['world%s' % n for n in list(range(1, 15)) + ['1x', '2x', '3x', 'l']]
 # por orden: W1X es el cruce que lleva a W4, y W2X el que lleva a W14
 RANK = ['world%s' % n for n in (0, 1, 2, 3, '1x', 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, '2x', 14, 'l', '3x')]
 USE = dict(line.split('=') for line in '''
-lo-fight=|lo-fight-erect=|parish=|poems-n-thorns=z|weathergirl=vm|chocolate-milk=z|vanilla-milk=z|world-is-mine=|no-party=|ursed=an|bad-day=vr|high-school-conflict=|red-terror=zm
-vamp=z|your-reality=|promenade=v|paracetamol=|violent=zc|vivacious=zc|godrays=v|flintstone=v
-glitcher-(monika-mix)=m|glitcher-2026-ver=m|cutie-mew-mew-magic=m|cat-patella=rm|mortal-dash=nm|machine-love=c|space-girl=m|butcher-vanity=m|birdbrain=vrm|avulsion=mc
+lo-fight=|lo-fight-erect=|parish=|poems-n-thorns=z|weathergirl=vm|chocolate-milk=zv|vanilla-milk=z|world-is-mine=|no-party=|ursed=an|bad-day=vrm|high-school-conflict=|red-terror=zm
+vamp=z|your-reality=|promenade=v|paracetamol=m|violent=zc|vivacious=zc|godrays=v|flintstone=v
+glitcher-(monika-mix)=m|glitcher-2026-ver=m|cutie-mew-mew-magic=m|cat-patella=m|mortal-dash=nm|machine-love=c|space-girl=m|butcher-vanity=m|birdbrain=vm|avulsion=mc
 atrocity=c|teto-the-31st=|execution-clap=c|crucify-(yuri-mix)=v|rot-for-clout=av|bite=n|heatwave=rm|gospel=zv|paranoia=vc|your-demise=rv
-mario-sing-and-game-rythm-9=a|kyu-kurarin=m|kyu-kurarin-sekai=m|launch-sequence=a|fight-or-flight=azm|split-dance=m|cornered=rm|found-you=n|prey=azc
-casanova=|bake-no-hana=v|bake-no-hana-sekai=v|beathoven-(natsuki-mix)=r|bad-apple=v|bad-apple-sekai=v|worship=z|mondaylovania=rm
-last-course=zc|dismantle=m|im-talking-to-you=z|endless-us=zm|endless-jp=zm|rolling-girl=nm|chaos=zc|midnight=vm|silly-billy=znm
-barnacles=n|larping-the-rooms=r|powerscaling=c|rempalago=zc|pop-a-corn=|static=r
+mario-sing-and-game-rythm-9=a|kyu-kurarin=m|kyu-kurarin-sekai=m|launch-sequence=a|fight-or-flight=azm|split-dance=m|cornered=m|found-you=n|prey=azc
+casanova=m|bake-no-hana=v|bake-no-hana-sekai=v|beathoven-(natsuki-mix)=r|bad-apple=v|bad-apple-sekai=v|worship=z|mondaylovania=rm
+last-course=zc|dismantle=|im-talking-to-you=z|endless-us=zm|endless-jp=zm|rolling-girl=nm|chaos=zc|midnight=vm|silly-billy=znm
+barnacles=n|larping-the-rooms=r|powerscaling=c|rempalago=zcm|pop-a-corn=m|static=r
 looping-the-rooms=r|sorry-missclick=nm|tetoris=a|fatality=azm|zavodila=z|fantasy-girl-01=c|konton-boogie=r|konton-boogie-sekai=r|power-hour=mc|terminated=nm
-golden-land=zn|perseverance=rmc|miles-de-likes=v|hito-mania=av|abandoned=a|dictator=r|steamunlocked=ar
-parasite=z|baumkuchen-end-credits=vn|kinemorto=vrm|its-complicated-(sayori-mix)=v|perfect-math=r|young-girl-a=r|bonetravaganza=v
-override=r|override-sekai=r|monitoring=c|monitoring-best-friend-remix=c|ultra-field=rm|trick-or-trouble=rc|lunadial=r|godspeed=n
-yararara=z|lore=c|medicine=rn|laughing-fit=m|thermal-shock=arn|suffering-siblings=z|suffering-siblings-v3=z|blackened=rc|shotgun-shell=ac|let-there-be-light=mc|hellbent=znm|broken-reality=zmc
-akage-reimagined=zn|no-hero-remix=rz|toxic-gossip-train=av|you-cant-run=rzm|markov=vr|termination=rzmc|ballistic=ac|mesmerizer=m|epiphany-(lyrics)=|epiphany=r|demise=c|triple-trouble=rzm|unbeatable=vrzm
-su-vecindad=z|overhead=vc|overhead-erect=vc|retry-now=vn|the-uprising=rn
-ego-renegade-boy=av|flowering-night=r|crossed-out=vrc|crossed-out-nightmare=vrmc|scarlet=r|too-slow=vzm|ievan-polkka=mc|ievan-polkka-bf-mix=mc|cataclysm=vrzm
+golden-land=zn|perseverance=mc|miles-de-likes=v|hito-mania=av|abandoned=a|dictator=r|steamunlocked=ar
+parasite=z|baumkuchen-end-credits=vn|kinemorto=vm|its-complicated-(sayori-mix)=v|perfect-math=rm|young-girl-a=r|bonetravaganza=v
+override=r|override-sekai=r|monitoring=c|monitoring-best-friend-remix=c|ultra-field=rm|trick-or-trouble=rc|lunadial=r|godspeed=nmv
+yararara=z|lore=c|medicine=rn|laughing-fit=m|thermal-shock=an|suffering-siblings=za|suffering-siblings-v3=za|blackened=c|shotgun-shell=ac|let-there-be-light=mc|hellbent=znm|broken-reality=zmc
+akage-reimagined=zn|no-hero-remix=rz|toxic-gossip-train=av|you-cant-run=rzm|markov=vr|termination=rzmc|ballistic=ac|mesmerizer=m|epiphany-(lyrics)=|epiphany=r|demise=c|triple-trouble=rzmavc|unbeatable=vrzm
+su-vecindad=z|overhead=vc|overhead-erect=vc|retry-now=vn|the-uprising=n
+ego-renegade-boy=av|flowering-night=r|crossed-out=vrcn|crossed-out-nightmare=vrmcn|scarlet=rm|too-slow=vzm|ievan-polkka=mc|ievan-polkka-bf-mix=mc|cataclysm=vrzm
 so-sorry=ar|mew-4-mew=m|mew-4-mew-(meaner-mix)=m|world-of-chaos=vrm|future-sound=ac
 ghost-train=vm|oeea=m|night-of-nights=r|night-of-nights-(classic)=zm|rabbit-hole=rm|rabbit-hole-metal=rm|hakurei-ii=ar
 '''.replace('\n', '|').strip('|').split('|'))

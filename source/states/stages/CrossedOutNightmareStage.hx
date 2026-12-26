@@ -55,7 +55,8 @@ class CrossedOutNightmareStage extends CrossedOutStage
 	static final ROUNDABOUT_STEPS:Array<Int> = [802, 913, 1936];
 	static final SANS_DODGE_STEPS:Array<Int> = [512, 1031, 1073, 1121, 1175, 1255];
 	static final COLOR_DODGE_STEPS:Array<Int> = [1541, 1567, 1632, 1864, 1890, 1918, 2003];
-	static final BONE_STEPS:Array<Int> = [1673, 1693, 1710, 2060, 2080, 2100];
+	/** El tercero, en el mod, en el 1710: 1,57 s despues del segundo, menos de lo que dura un salto (1,72). Retrasado 0,28 s, como los otros (el, 26/12/2026). */
+	static final BONE_STEPS:Array<Int> = [1673, 1693, 1713, 2060, 2080, 2100];
 	static final JUMP_STEPS:Array<Int> = [2631, 2760, 2883, 3015];
 
 	static final BENDY_ALT_IMAGES:Array<String> = [
@@ -1143,6 +1144,16 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		var up:Bool = !bot && c.pressed('soul_up');
 		var down:Bool = !bot && c.pressed('soul_down');
 		var box:FlxRect = soulBox;
+		#if debug
+		if (backend.BetaTester.on)
+		{
+			var go:Array<Int> = backend.BetaTester.reacts() ? testSoul() : [0, 0];
+			left = go[0] < 0;
+			right = go[0] > 0;
+			up = go[1] < 0;
+			down = go[1] > 0;
+		}
+		#end
 		if (soulMode == 1)
 		{
 			// roja: cuatro direcciones a 650 px/s; lo que se salga de la caja no se mueve
@@ -1226,9 +1237,85 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		return lx + rx > x0 && lx - rx < x1 && ly + ry > y0 && ly - ry < y1;
 	}
 
+	#if debug
+	/** Cuando salen los huesos del suelo (segundos de cancion); el beta tester ve la alarma y los cuenta. */
+	var testBones:Array<Float> = [];
+
+	/**
+	 * El alma del beta tester (26/12/2026). Roja: espera quieta y se aparta en el ultimo momento, para que el rayo siguiente no le apunte ya arrinconada (los rayos vienen
+	 * casi en horizontal: solo sube y baja). Azul: salta 0,62 s antes de los huesos: suben de golpe
+	 * (hay que saltar al menos 0,3 s antes, y la alarma sale 0,74 s antes).
+	 */
+	function testSoul():Array<Int>
+	{
+		var speed:Float = play.playbackRate;
+		var floor:Float = soulBox.bottom - soul.height;
+		if (soulMode == 2)
+		{
+			var now:Float = Conductor.songPosition / 1000;
+			return [0, Lambda.exists(testBones, at -> at - now > 0 && at - now < 0.62 * speed) && soul.y >= floor - 0.5 ? -1 : 0];
+		}
+		// de donde a donde no puede estar el alma cada 0,02 s
+		var danger:Array<Array<Float>> = [for (_ in 0...85) []];
+		for (b in blasterLayer.members)
+		{
+			if (b == null || !b.alive || b.animation.curAnim == null) continue;
+			var a:Float = b.angle * Math.PI / 180;
+			var dx:Float = soul.x + soul.width / 2 - (b.x - b.offset.x + b.origin.x);
+			var middle:Float = b.y - b.offset.y + b.origin.y - soul.height / 2 + dx * Math.tan(a);
+			for (i in 0...85)
+			{
+				var frame:Float = b.animation.curAnim.curFrame + (@:privateAccess b.animation.curAnim._frameTimer + i * 0.02 * speed) * 27;
+				for (slip in [-0.3, 0.3])
+				{
+					var at:Int = Std.int(frame + slip);
+					if (at < 28 || at >= b.animation.curAnim.numFrames) continue;
+					var next = b.frames.frames[b.animation.curAnim.frames[at]];
+					var radius:Float = soul.width * 0.3 + 4;
+					danger[i].push(middle + (Math.max(next.offset.y, BEAM_TOP) - b.origin.y) * b.scale.y - radius);
+					danger[i].push(middle + (Math.min(next.offset.y + next.frame.height, BEAM_BOTTOM) - b.origin.y) * b.scale.y + radius);
+				}
+			}
+		}
+		// golpes si espera `wait` pasos, se mueve `len` y se queda
+		function hits(wait:Int, len:Int, dir:Int):Int
+		{
+			var y:Float = soul.y;
+			var n:Int = 0;
+			for (i in 0...85)
+			{
+				if (i > wait && i <= wait + len) y = FlxMath.bound(y + dir * 13, soulBox.y, floor);
+				var k:Int = 0;
+				while (k < danger[i].length)
+				{
+					if (y > danger[i][k] && y < danger[i][k + 1]) n++;
+					k += 2;
+				}
+			}
+			return n;
+		}
+		var best:Int = hits(0, 0, 0);
+		var go:Int = 0;
+		var wait:Int = 64;
+		while (best > 0 && wait >= 0)
+		{
+			for (len in 1...36) for (dir in [-1, 1])
+			{
+				var n:Int = hits(wait, len, dir);
+				if (n >= best) continue;
+				best = n;
+				go = wait <= 4 ? dir : 0; // con un par de fotogramas de adelanto
+			}
+			wait -= 2;
+		}
+		return [0, go];
+	}
+	#end
+
 	/** getHurt: 1 de vida y 1,5 s sin dano (el alma parpadea). */
 	function soulHit()
 	{
+		#if debug if (backend.BetaTester.on) trace('GOLPE ${Math.round(Conductor.songPosition / 100) / 10} alma ${soulMode == 2 ? 'azul' : 'roja'} en ${Math.round(soul.x - soulBox.x)},${Math.round(soul.y - soulBox.y)}, rayos ${blasterLayer.countLiving()}, huesos ${boneLayer.countLiving()}'); #end
 		soulSafe = 1.5;
 		healthTween(-1.0);
 		FlxG.sound.play(Paths.sound(NM + 'sans/hurt'));
@@ -1300,6 +1387,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		bone.updateHitbox();
 		bone.scale.y -= 0.2;
 		boneLayer.add(bone);
+		#if debug testBones = [for (at in testBones) if (at > Conductor.songPosition / 1000 - 1) at].concat([(Conductor.songPosition + Conductor.crochet * 2) / 1000]); #end
 		new FlxTimer().start(Conductor.crochet / 500, function(_)
 		{
 			if (!bone.exists || !bone.alive) return;

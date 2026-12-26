@@ -18,6 +18,7 @@ class PlatformLevels
 
 	/** En las pruebas no se toca la partida. */
 	static var testDone:Array<String> = [];
+	static var testSeen:Array<String> = [];
 
 	public static function ofSwitch(card:String):String
 		return SWITCHES.get(card);
@@ -54,8 +55,43 @@ class PlatformLevels
 		FlxG.save.flush();
 	}
 
+	/** Lo que hace Raymond en ese nivel ya se ha visto: se queda hecho (objects/platform/PlatformEvent). */
+	public static function seen(level:String):Bool
+	{
+		var list:Array<String> = FlxG.save.data.platformEvents;
+		return testSeen.contains(level) || (list != null && list.contains(level) && !Main.isTestRun());
+	}
+
+	public static function see(level:String)
+	{
+		if (seen(level)) return;
+		if (Main.isTestRun() || level.startsWith('test_')) // los de prueba, cada vez que se abren
+		{
+			testSeen.push(level);
+			return;
+		}
+		var list:Array<String> = FlxG.save.data.platformEvents;
+		if (list == null) list = [];
+		list.push(level);
+		FlxG.save.data.platformEvents = list;
+		FlxG.save.flush();
+	}
+
+	/** Ya ha entrado por alguna puerta: la tecla no se explica mas. */
+	public static function doorKnown():Bool
+	{
+		for (castle in CASTLES) if (done(castle.level)) return true;
+		return false;
+	}
+
 	public static function load(level:String):PlatformFile
+	{
+		#if debug
+		var at:Int = Sys.args().indexOf('-platform-file'); // -platform-file <ruta>: un nivel de pruebas, de fuera de assets
+		if (at > -1 && at + 1 < Sys.args().length) return cast haxe.Json.parse(sys.io.File.getContent(Sys.args()[at + 1]));
+		#end
 		return cast haxe.Json.parse(Paths.getTextFromFile('data/platform/$level.json'));
+	}
 
 	/** Los interruptores pulsados: sus bloques son de verdad. Con la prueba `-platform-solid <colores|all>`, los que diga. */
 	public static function solid():Array<String>

@@ -114,7 +114,7 @@
 	"image": "characters/crossedout/co-bfPov",
 	"scale": 1.333333,
 	"sing_duration": 6,
-	"healthicon": "bf",
+	"healthicon": "bf-mm",
 	"position": [
 		380.0,
 		592.0
