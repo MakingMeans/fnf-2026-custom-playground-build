@@ -14,15 +14,15 @@ Los mundos se diseñan con el **Editor de Mundos** incluido en la build y se gua
 | Quiero... | Doble clic en |
 |---|---|
 | Abrir el juego ya compilado | **`play.bat`** |
-| Abrir directamente el editor de mundos | **`run-editor.bat`** |
-| Abrir directamente un mapa para jugarlo | **`run-world.bat`** |
-| Recompilar y abrir | `run.bat` |
+| Abrir directamente el editor de mundos | **`herramientas.bat`**, opción 4 |
+| Abrir directamente un mapa para jugarlo | **`herramientas.bat`**, opción 4 |
+| Recompilar y abrir | `herramientas.bat`, opción 1 |
 
 Los dos `run-*` aceptan el nombre del mundo. Desde una consola en la raíz del repo:
 
 ```
-run-editor.bat world2           abre el editor con ese mundo cargado
-run-world.bat world2            entra a jugar ese mapa directamente
+play.bat -overworld-editor world2   abre el editor con ese mundo cargado
+play.bat -overworld world2          entra a jugar ese mapa directamente
 ```
 
 Para probar una transición sin recorrer el mapa, llama al ejecutable con `-from`: entra en el
@@ -37,7 +37,7 @@ También puedes llegar al editor desde dentro del juego: en el mapa pulsa **BACK
 principal → **7** → *Overworld Editor*.
 
 Los `.bat` usan la build de `export\debug\`; si no existe, la de `export\release\`. Si no hay
-ninguna, ejecuta `run.bat` una vez para compilar.
+ninguna, compílalo con `herramientas.bat`.
 
 El mundo que abre **Story Mode** (y con el que arranca el editor si no le pasas otro) es el que
 dice `OverworldData.DEFAULT_WORLD`; ahora mismo es **`world1`**. Recién abierto el juego, BF sale del
@@ -260,8 +260,8 @@ Elige uno de los que ya hay (`overworld/test_world/bg1`, `overworld/selector/wor
 
 1. Guarda tu `mimapa.png` en `assets/shared/images/overworld/`.
    Si es un spritesheet animado, deja al lado su `mimapa.xml` de Sparrow.
-2. Ejecuta **`sync-overworld-art.bat`** para copiarlo a la build ya compilada. Así aparece en los
-   desplegables del editor sin tener que recompilar. (Si prefieres recompilar, `run.bat` también lo copia.)
+2. Ejecuta **`herramientas.bat`**, opción 9, para copiarlo a la build ya compilada. Así aparece en los
+   desplegables del editor sin tener que recompilar. (Si prefieres recompilar, compilar también lo copia.)
 
 El fondo se dibuja en 0,0 sin escalar: lo que manda el tamaño del mapa es el png. Un fondo tipo SNES
 son 256x224 px; con zoom 3 llena bien la pantalla. Con **Repetir el fondo (mosaico)** el mapa mide lo
@@ -678,7 +678,7 @@ El botón **Guardar** escribe en dos sitios a la vez:
   está corriendo.
 - `assets/shared/overworlds/<mundo>.json` — la copia del repo, la que se commitea.
 
-Si por lo que sea solo escribe una, ejecuta `sync-overworlds.bat` en la raíz del repo para copiar
+Si por lo que sea solo escribe una, usa `herramientas.bat`, opción 8, para copiar
 de la build al repo. También existe **Guardar como...** para elegir la ruta a mano.
 
 ## 5. Formato del JSON
@@ -995,8 +995,8 @@ jugable y muestra su resultado.
 
 **Dónde está BF también se guarda** (clave `overworldPosition`: mundo, nodo y la pila de
 submundos): al abrir el juego otra vez, sigue en el mismo sitio, aunque sea dentro de un castillo.
-Se recupera al entrar desde el título y con `run-world.bat` (el mundo por
-defecto). Si abres a propósito otro mundo (`run-world.bat world2`) o usas `-from`, se
+Se recupera al entrar desde el título y con `play.bat -overworld` (el mundo por
+defecto). Si abres a propósito otro mundo (`play.bat -overworld world2`) o usas `-from`, se
 empieza en ese mundo como siempre. Probando desde el editor (CTRL+T) no se guarda. La debug y la
 release comparten partida.
 

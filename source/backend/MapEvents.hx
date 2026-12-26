@@ -31,11 +31,9 @@ class MapEvents
 		{id: 'lw', world: 'worldl', from: 'wl-4', to: 'castillo', make: () -> new GoodLuckStars()},
 		{id: 'w6', world: 'world6', from: 'w6-4', to: 'tienda', make: () -> new DressCode()},
 		{id: 'w5', world: 'world5', from: 'w5-7', to: 'tienda', make: () -> new CherryHand()},
-		{id: 'w9', world: 'world9', from: 'w9-2', to: 'w9-3', make: () -> new RisingFalls()},
 		{id: 'w11', world: 'world11', from: 'w11-4', to: 'w11-5', make: () -> new SnowSteps()},
-		{id: 'w10', world: 'world10', from: 'w10-3', to: 'w10-4', make: () -> new SwampShadow()},
-		{id: 'ray', world: 'world13', from: 'w13-4', to: 'w13-5', make: () -> new WindowGrab()},
-		{id: 'ray', world: 'world14', make: () -> new WindowGrab()}
+		{id: 'w10', world: 'world10', from: 'w10-3', to: 'w10-4', make: () -> new SwampTremor()},
+		{id: WorldFire.ID, world: 'world13', from: 'w13-4', to: 'w13-5', make: () -> new WorldFire()}
 	];
 
 	static function list():Array<String>
@@ -47,6 +45,15 @@ class MapEvents
 
 	public static function has(id:String):Bool
 		return FlxG.save.data.mapEvents != null && list().contains(id);
+
+	/** Como `has`, pero al probar ese evento (`-event`) todavia no se ha visto, y `-events-seen` lo da por visto. */
+	public static function seen(id:String):Bool
+	{
+		#if debug
+		if (testEntry() != null && testEntry().id == id) return false;
+		#end
+		return has(id);
+	}
 
 	public static function add(id:String)
 	{
@@ -91,10 +98,11 @@ class MapEvents
 		for (entry in ALL)
 		{
 			if (entry.world != world || (Main.isTestRun() && !BetaTester.on ? testEntry() != entry : has(entry.id))) continue;
-			if (entry.id == 'ray' && (!Main.isTestRun() || BetaTester.on) && !raymondDue()) continue;
-			// el de Raymond, en W13: en su camino, o en cualquiera si BF ya lo habia pasado
-			var here:Bool = entry.from == null || (entry.from == from && entry.to == to.id)
-				|| (entry.id == 'ray' && OverworldData.isCompleted(world, entry.to));
+			// el incendio de W13: en su camino (o en cualquiera si BF ya lo habia pasado) tras la caida del puente, y siempre entre la estrella de W9 y Hellbent
+			var isle:Bool = entry.id == WorldFire.ID && WorldFire.onIsle(from, to.id);
+			if (entry.id == WorldFire.ID && !isle && (!Main.isTestRun() || BetaTester.on) && !raymondDue()) continue;
+			var here:Bool = isle || entry.from == null || (entry.from == from && entry.to == to.id)
+				|| (entry.id == WorldFire.ID && OverworldData.isCompleted(world, entry.to));
 			if (!here) continue;
 			var event:MapEvent = entry.make();
 			event.id = entry.id;
@@ -130,6 +138,7 @@ class MapEvents
 		prepared = true;
 		OverworldState.curWorld = entry.world;
 		OverworldState.curNodeId = entry.from;
+		if (Sys.args().contains('-event-isle')) OverworldState.curNodeId = 'estrella'; // el incendio de W13, por el camino de Hellbent
 		// `-event-from <mundo>::<nodo>`: llegando de otro mundo por su salida (La luz de casa)
 		var at:Int = Sys.args().indexOf('-event-from');
 		if (at >= 0)

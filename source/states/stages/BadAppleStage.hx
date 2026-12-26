@@ -6,7 +6,7 @@ import objects.Note;
  * Bad Apple!!, el video y la version de Project Sekai (pack Vocaloid V10, W6; 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): **notas en silueta**. En los
  * estribillos y en la mitad de los puentes, las notas pierden el color y se quedan en una sombra con borde, como los dibujos del video:
  * blancas donde el video va sobre negro y negras donde va sobre blanco. Hay que leerlas por la forma y el carril. Con la carta o el bloque
- * verde llevan su color. Dibujo: images/w6/silhouette-white y -black (tools/build_w6_w7_art.py, de las flechas M1KU).
+ * verde llevan su color. Dibujo: images/w6/silhouette-white y -black (tools/build_w6_w7_art.py, de las flechas de siempre).
  */
 @:access(states.PlayState)
 class BadAppleStage extends VocaloidVideoStage
@@ -51,7 +51,9 @@ class BadAppleStage extends VocaloidVideoStage
 		{
 			if (note == null || !note.alive || !note.extraData.exists('silhouette')) continue;
 			var skin:String = hidden ? '' : note.extraData.get('silhouette');
-			if (note.texture != skin) note.texture = skin;
+			if (note.texture == skin) continue;
+			note.texture = skin;
+			note.rgbShader.enabled = hidden; // la silueta va sin color; al volver, el de su carril
 		}
 	}
 }

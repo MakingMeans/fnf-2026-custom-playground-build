@@ -28,8 +28,7 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
   `UrsedStage`: 0,5 = medio corazón, 3 = los tres; «Win with only half a heart left»), `sloppy` (bad + shit + fallos ≤ `value`),
   `danmaku` (**«Beat the danmaku»**, 22/12/2026: la estrella de un castillo con `danmaku`; la da `DanmakuState.win` al ganarlo **desde el mapa**, no `takeStars`; ver `danmaku.md`; va en la **primera fila**, encima de «Beat the song normally»), `nogear` (ningún objeto ni carta en uso: `Items.active`/`Cards.active` vacíos al acabar) y `health` (vida al acabar, de 0 a 100 %, por
   encima de `value`; la barra va de 0 a 2). `dodge` habla de **rayos** («Take 5 lightning hits or less» / «Dodge every lightning bolt»): hoy
-  solo lo usa Let There Be Light. **Cat Patella** (21/12/2026): `karma` (el mayor cociente karma / vida que queda, `PlayState.karmaPeak`, llega a `value` %; ver
-  `songs.md`) y `nohit` (ni un fallo ni un golpe del alma). `SongStats.karma` vale -1 en las canciones sin karma.
+  solo lo usa Let There Be Light. **Cat Patella** (21/12/2026): `nohit` (ni un fallo ni un golpe del alma).
   **Nueve más el 23/12/2026** (W4 en adelante): `combo` (el mejor combo llega a `value`), `bad` (tocar `value` notas malas o menos, con la carta roja también; `PlayState.badHits`),
   `steady` (la vida no baja nunca del `value` %; `lowestHealth`), `gauge` (el contador de la canción no pasa de `value`: miedo, calor...; el escenario lo da con
   `PlayState.trackGauge(v)`), `own` (acabar con `value` o más de lo que cuente el escenario en `PlayState.ownScore`: anillos, seguidores, toques a la nariz), `secret`
@@ -55,6 +54,7 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
   (también junto al nombre en el mapa y en la lista de niveles): **los caminos y todo lo que depende de «superar el nivel» siguen mirando la clave del nodo** (la canción), nunca la
   estrella del danmaku. Con 4 filas ya cabía (`buildStars`, paso 46); con 5 (Silly Billy, 23/12/2026), paso 38.
 - Con todas las estrellas, el nodo abre su camino secreto o da su objeto o su key item (`keyItem`, `items.md`; 23/12/2026). Un nodo sin misiones sigue con la salida secreta de antes (`secretMode`).
+- **Si ese camino ya está abierto desde la otra orilla** (el río de W3 a W6; `OverworldData.secretOpenAlready`), el menú dice «Road already open!», la lista de niveles, «(already open)», y el mapa lo explica. Sus estrellas siguen contando para el star power (él, 25/12/2026).
 - La dificultad son cuadritos de un solo color según el nivel, de verde (1) a rojo (10).
 - **EXP** = segundos × multiplicador por dificultad (×0,5 con 1, ×1 con 5, ×1,5 con 10), por canción: el remix da la suya. Repetir da el 20 %, y entonces la de la primera vez
   sale tachada.
@@ -95,6 +95,7 @@ y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. Con `-check-worlds` se a
 | 19/12/2026 | Misión `dodge` y premio `note` (Let There Be Light); con tres mecánicas, la letra encoge para que quepan |
 | 21/12/2026 | Misión `space` (Violent y Vivacious, W2) y el texto de `misses` 1 |
 | 21/12/2026 | Misiones `fc`, `hearts`, `sloppy`, `nogear` y `health`, id de misión (`tipo#id`) y textos de rayos para `dodge` (bloque 2 de `PLAN_CORRECCIONES_W1_W3.md`) |
+| 25/12/2026 | Fuera la misión `karma` y la mecánica entera; Cat Patella tiene en su lugar «Let the soul get hit 2 times or less» (`dodge`, con `text`) |
 | 21/12/2026 | Misiones `karma` (que el karma cubra `value` % de la vida que queda; `PlayState.karmaPeak`, solo Cat Patella: «Let karma poison 70% of your remaining health») y `nohit` (ni un fallo ni un golpe del alma: `misses == 0` y `attackHits <= 0`; «Don't miss a note or get hit by the soul's attacks») |
 | 22/12/2026 | Misión `danmaku` («Beat the danmaku») en los castillos de W1, W2 y W3: primera fila, +1 de star power, no abre caminos |
 | 21/12/2026 | Modo «solo mirar» (`viewOnly`) para la lista de niveles: sin PLAY, solo BACK |

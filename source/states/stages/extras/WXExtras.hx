@@ -432,7 +432,7 @@ class FutureSoundExtra extends SongExtra
 
 	override function createPost()
 	{
-		claps = new SpaceNotes(play, SongExtras.times('future-sound', 'claps'), 'w3x/hands', 'w3x/clap');
+		claps = new SpaceNotes(play, SongExtras.times('future-sound', 'claps'));
 		applause = new SongMeter(play, 'teal', 'hands', true, false, 25);
 		applause.label = function() return Math.round(100 - applause.level) + '%';
 		claps.onHit = function() applause.improve(CLAP);

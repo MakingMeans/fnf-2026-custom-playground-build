@@ -223,8 +223,8 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 			case 'map':
 				var rows:Array<Array<String>> = [
 					['overworld/level_dot', 'yellow', 'Yellow levels have\none exit.'],
-					['overworld/level_dot', 'red', 'Red levels have two.\nOne is a secret road!'],
-					['overworld/nodes/smw_switch', 'yellow', 'Press the big switches.\nEach one gives you a card.'],
+					['overworld/level_dot', 'red', 'Red levels have two.\nSome hide a secret road!'],
+					['overworld/nodes/smw_switch', 'yellow', 'Jump your way to the big\nswitches. Each gives a card.'],
 					['overworld/nodes/smw_castle', 'plain', 'A castle waits at the\nend of every world.']
 				];
 				for (i => row in rows)

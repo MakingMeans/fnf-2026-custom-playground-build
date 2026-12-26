@@ -33,7 +33,7 @@ Los diálogos de `gaster_w1`, `gaster_w2` y `gaster_w4` siguen en su carpeta, si
   - Las dos canciones salen en el **Freeplay** con candado («beat a shopkeeper to unlock it») hasta ganarlas; allí Pool-Parti no tiene puntos de
     control. Su **vídeo de intro** sale antes de la canción en los dos sitios, la primera vez. Cómo se portaron: `songs.md` y `docs/SONG_PORTS.md`.
 - **Las relaciones entre ellos y con Raymond** (IAs mayores y menores) salen en sus temas de TALK: `docs/PLAN_SUPER.md`, sección 4.
-- **Partida**: `shopWon`, `shopVisits`, `shopAsked` y `shopKeepsake`, por dueño, y `shopChapters` (en `STORY_FIELDS`: `partida-nueva.bat` los borra). La primera visita a Gaster cuenta la de antes (`gasterShops`).
+- **Partida**: `shopWon`, `shopVisits`, `shopAsked` y `shopKeepsake`, por dueño, y `shopChapters` (en `STORY_FIELDS`: `partida-limpia.bat` los borra). La primera visita a Gaster cuenta la de antes (`gasterShops`).
 
 ## Cómo se ve cada una (`source/objects/shops/`)
 
@@ -43,7 +43,7 @@ Los diálogos de `gaster_w1`, `gaster_w2` y `gaster_w4` siguen en su carpeta, si
 |---|---|
 | `GasterSkin` | La de siempre, en cuadros de Undertale. El detalle de lo elegido alterna cada 2,6 s la descripción y lo que opina del precio |
 | `FemmeSkin` | El bar de su mod: ella en grande, listas con brocha rosa, manos para aceptar o negar y un marco para rezar. En bucle van la espera, la risa, la reverencia, las manos de rezar, barajar, balancearse, derretirse y acercarse; ofrecer, asentir, brindar y quedarse satisfecha se ven una vez y **se quedan en el último dibujo** hasta la siguiente cara (él, 25/12). Su voz al hablar |
-| `TetolingSkin` | El puesto con toldo y un cartel de precios. **Cambia de traje una vez por cuadro de diálogo**, al azar y sin repetir el anterior |
+| `TetolingSkin` | El puesto con toldo y un cartel de precios. La barra de pan elegida lleva cerco crema y rojo, es más grande y sube; las demás, apagadas (también en el quiz). **Cambia de traje una vez por cuadro de diálogo**, al azar y sin repetir el anterior |
 | `PhanesSkin` | Su caballete con la lista y el cuadro del fondo con lo elegido, manchas de pintura |
 
 **Caras de Infemme** (25/12/2026). Van en `face` de cada frase de `gaster_w5.json`; `after` es la que usa cuando ya le has ganado su duelo (sin ella, `face`).
@@ -60,6 +60,8 @@ Los diálogos de `gaster_w1`, `gaster_w2` y `gaster_w4` siguen en su carpeta, si
 | `cheers`, `party`, `dance` | Brindis tranquilo, brindis a lo grande y baile. Solo tras ganarle: van en `won.png`, que no se carga antes. Saluda con `cheers`, celebra con `party` que te has quedado sin maldiciones y baila nada más perder |
 
 Prueba: `-gaster-shop gaster_w5 -shop-pose <nombre>` la deja en esa (con `-shop-won`, las de después).
+
+- **Trajes de Reimu y Marisa**: en las tiendas se ven siempre con nuestro pixel art (`danmaku/sprites`), aunque en el combate salgan los de Touhou (él, 25/12/2026; `ShopSkin.pictureOf`).
 
 Los dibujos, letras y sonidos salen de sus mods con `tools/build_shops.py [femme|tetoling|tetos|phanes|quiz|letras|sonidos]` (se puede repetir). El traje 9_8 de Tetoling
 queda fuera. Los textos y el reparto, con `.claude/lineas/s8_tiendas.py` (local; reescribe los JSON a partir de los de antes).
@@ -109,9 +111,9 @@ queda fuera. Los textos y el reparto, con `.claude/lineas/s8_tiendas.py` (local;
   elige con las teclas del mapa (`ow_*`). Sin EXP suficiente o sin sitio en el inventario, Gaster lo dice y no pasa nada. Si se puede, **pregunta**
   (20/12/2026, petición del usuario): «THE X. / FOR N EXP. / ARE YOU SURE?», con YES y NO al acabar de escribirlo y el corazón en NO; izquierda y
   derecha cambian, YES compra (resta la EXP), NO o BACK vuelven al menú (`askBuy`, `pay`).
-- **Cantidad** (21/12/2026, respuesta del usuario): lo que se puede repetir (los objetos del inventario y la Star Shard) pregunta antes **cuántos**, con una fila `< N >` que se
-  cambia con las cuatro flechas (a la derecha, `FREE SPACE` y `TOTAL: N EXP`). Máximo = `min(huecos libres de la bolsa, EXP / precio, 8)` (`maxQuantity`; la Star Shard no
-  usa la bolsa). Con máximo 1, o con lo que se compra una vez, salta directa a YES/NO. ENTER lleva a «N x THE X. FOR T EXP. ARE YOU SURE?» y BACK sale al menú.
+- **De uno en uno y con explicación** (25/12/2026, petición del usuario; antes se elegía cuántos): al elegir algo se pregunta directamente YES/NO por una unidad, y el dueño cuenta **qué hace** a su
+  manera. Las frases, en `items` del JSON de cada tienda (`"<id>": {"text": …}`), una por cada cosa que vende esa tienda (75 entre las cuatro); el nombre y el precio van al lado. `python tools/dialogos.py --comprobar`
+  avisa si falta alguna, y se cambian en `dialogos.bat`. En SELL, la ayuda dice también qué hace cada objeto.
 - **Bolsa llena** (21/12/2026): con la EXP justa pero sin huecos, Gaster se niega («YOUR POCKETS ARE FULL, KID. SELL OR DROP SOMETHING.», `items.json: full`) y ofrece
   `SELL` (lleva a la lista de vender) o `BACK` (`askFull`). Sin EXP sigue diciendo «THAT IS NOT ENOUGH».
 - **Star power** (20/12/2026): a la izquierda de la EXP, una estrella con el star power de la partida. Lo que pide más del que se tiene (`stars` en su
@@ -155,6 +157,7 @@ ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin s
 
 | Fecha | Cambio |
 |---|---|
+| 25/12/2026 | Se compra de uno en uno, sin elegir cantidad, y cada dueño explica el objeto al confirmar (`items` en su JSON). En la de Tetoling, lo elegido lleva cerco rojo, es más grande y sube; lo demás, apagado |
 | 25/12/2026 | La primera visita se apunta al acabar la presentación: si se cierra el juego antes, el tendero se presenta otra vez. Al volver de cerrar el juego dentro, o de huir de su duelo, lo dice (`player-acts.md`) |
 | 25/12/2026 | Tienda provisional de Gaster en W0, la de W3 desierta y el rencor si se borra un archivo |
 | 25/12/2026 | Infemme: las seis animaciones que faltaban de su mod (`shuffle`, `pleased`, `purr`, `sway`, `melted`, `close`) y las cuatro caras sin usar. En el menú de la tienda, la pose de la frase se queda mientras se mueve el cursor |

@@ -7,6 +7,7 @@ import backend.OverworldTerrain;
 import flixel.graphics.frames.FlxFrame.FlxFrameAngle;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import haxe.io.Bytes;
+import objects.events.WorldFire;
 import openfl.display.BitmapData;
 import openfl.geom.Matrix;
 import openfl.geom.Point;
@@ -57,6 +58,27 @@ class WorldPicture
 		for (line in lines)
 			for (i in 0...line.length) if (i % 4 == 0 || i == line.length - 1) look(line[i][0], line[i][1]);
 		for (node in file.nodes) if (route.reached(world, node)) look(node.x, node.y);
+	}
+
+	/** Lo que decide como se pinta (caminos, nodos, decorados que salen o se van): mientras no cambie, vale el dibujo de antes. */
+	public static function signature(world:String, route:MapRoute):String
+	{
+		var file:OverworldFile = OverworldData.loadCached(world);
+		var out:StringBuf = new StringBuf();
+		inline function bit(value:Bool) out.add(value ? '1' : '0');
+		bit(OverworldData.isWorldVisited(world));
+		bit(route.complete(world));
+		bit(WorldFire.asleep(world));
+		for (node in file.nodes)
+		{
+			bit(route.reached(world, node));
+			bit(OverworldData.isCompleted(world, node.id));
+			bit(OverworldData.isUnlocked(world, file, node));
+			if (node.type == 'exit') bit(OverworldState.exitBackOpen(world, node));
+		}
+		for (pth in file.paths) bit(OverworldState.pathOpen(world, file, pth));
+		for (spr in file.sprites) if (spr.closesWith != null && spr.closesWith.length > 0) bit(OverworldState.decorGone(world, spr));
+		return out.toString();
 	}
 
 	/** Lo que ocupa: la pantalla fija del mundo o, si no, hasta el ultimo nodo o decorado. */
@@ -120,6 +142,7 @@ class WorldPicture
 		var keys:Map<FlxSprite, Float> = new Map<FlxSprite, Float>();
 		var land:OverworldTerrain = OverworldState.buildLand(world, file, ground, front, items, keys);
 		var lines:Array<Array<Array<Float>>> = [];
+		var cold:Bool = WorldFire.asleep(world);
 
 		for (pth in file.paths)
 		{
@@ -156,6 +179,7 @@ class WorldPicture
 				&& (OverworldState.showsWhenOpen(node) ? OverworldState.keyedOpen(world, file, node, null) : OverworldData.isCompleted(world, node.id));
 			var spr:FlxSprite = OverworldState.buildSprite(node.image, done ? node.animDone : node.anim, node.fps);
 			OverworldState.placeNodeSprite(spr, node);
+			if (cold && WorldFire.isCastle(world, node)) WorldFire.lightCastle(spr, node, false);
 			items.push(spr);
 			keys.set(spr, OverworldData.isOverlayNodeImage(node.image) ? OverworldState.OVERLAY_KEY : spr.y + spr.height + OverworldState.NODE_BIAS);
 			for (rock in rocks) if (rock.node == node) rock.nodeKey = keys.get(spr);
@@ -167,6 +191,11 @@ class WorldPicture
 			keys.set(spr, OverworldState.rockKey(rock, spr));
 		}
 		if (!land.shared) land.destroy();
+		if (cold) // W13, antes del incendio
+		{
+			ground.add(WorldFire.coldGround());
+			items = items.filter(spr -> !WorldFire.isFire(spr));
+		}
 
 		haxe.ds.ArraySort.sort(items, (a, b) -> keys.get(a) < keys.get(b) ? -1 : (keys.get(a) > keys.get(b) ? 1 : 0));
 		for (list in [ground.members, items, front.members])

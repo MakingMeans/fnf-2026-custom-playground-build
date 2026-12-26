@@ -239,7 +239,7 @@ class FreeplayState extends MusicBeatState
 		var locked:Map<String, Bool> = backend.OverworldData.lockedSongs();
 		codeLocked = CodesState.lockedCodeSongs(); // canciones de codigos aun sin desbloquear
 		for (song in codeLocked) locked.set(song, true);
-		raymondLocked = backend.Raymond.lockedSongs(); // las dos de su apuesta, hasta jugarlas con ella
+		raymondLocked = backend.Raymond.lockedSongs().concat(backend.StarGamble.lockedSongs()); // las dos de su apuesta, hasta jugarlas con ella, y la de Buggy
 		for (song in raymondLocked) locked.set(song, true);
 		duelLocked = backend.Shops.lockedSongs();
 		for (song in duelLocked) locked.set(song, true);

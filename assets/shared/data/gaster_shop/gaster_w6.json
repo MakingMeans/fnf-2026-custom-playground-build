@@ -363,15 +363,6 @@
 		"prayed_all": {
 			"text": "Snip! All clean!\nShe will be SO mad."
 		},
-		"ask_one": {
-			"text": "The {ITEM}?\n{PRICE} EXP. Deal?"
-		},
-		"ask_some": {
-			"text": "{QTY} of them?\n{PRICE} EXP. Deal?"
-		},
-		"ask_many": {
-			"text": "{PRICE} EXP each!\nHow many?"
-		},
 		"ask_sell": {
 			"text": "{PRICE} EXP for that.\nDeal?"
 		},
@@ -450,6 +441,65 @@
 			}
 		]
 	},
+	"items": {
+		"card_pocket": {
+			"text": "I sew a pocket on you!\nIt holds ONE card! Wear\nit in your songs!"
+		},
+		"eraser": {
+			"text": "Your first 10 misses?\nErased! No damage!\nYour combo stays!"
+		},
+		"energy_drink": {
+			"text": "Fizzy! You start\nthe song with\nFULL health!"
+		},
+		"super_mushroom": {
+			"text": "It is a hat! It takes\nthe first 25% of health\nyou would lose!"
+		},
+		"cape_feather": {
+			"text": "Let go of long notes\nearly! Not a miss!\nIt still heals!"
+		},
+		"starman": {
+			"text": "Sparkles! At 15% health\nnothing hurts you for\n8 seconds! Once!"
+		},
+		"note_block": {
+			"text": "Miss a note? So what!\nYour combo does\nNOT break!"
+		},
+		"yoshi_egg": {
+			"text": "Win 3 songs with it on\nand a 1-Up hatches!\nIt matches your shoes!"
+		},
+		"question_block": {
+			"text": "A surprise! Open it on\nthe map! I shook it.\nI know NOTHING!"
+		},
+		"red_berry": {
+			"text": "Red! My color!\nEvery 10 notes in a\nrow heal you 3%!"
+		},
+		"pink_berry": {
+			"text": "When you win, 1 EXP for\nevery 20 notes of your\nbest combo!"
+		},
+		"green_berry": {
+			"text": "Ew, green! Fine.\nWhen you win:\n20 more EXP!"
+		},
+		"skull": {
+			"text": "So edgy! Misses hurt\nyou double, but you\nget DOUBLE EXP!"
+		},
+		"p_balloon": {
+			"text": "On the map, you FLY\nto any open level!\nHold your cap!"
+		},
+		"skip_ticket": {
+			"text": "It opens the road of a\nlevel! No EXP, no stars.\nI never tell!"
+		},
+		"star_shard": {
+			"text": "A REAL star! A bit of it.\nOne more star power!\nGoes with everything!"
+		},
+		"outfit_reimu_blue": {
+			"text": "Blue Reimu, for the\ncastles! It does nothing\nbut look PERFECT!"
+		},
+		"outfit_marisa_blue": {
+			"text": "Blue Marisa, for the\ncastles! Only looks!\nLooks are EVERYTHING!"
+		},
+		"outfit_marisa_green": {
+			"text": "I made it GREEN. Why?!\nMarisa wears it in the\ncastles. Only looks!"
+		}
+	},
 	"words": {
 		"not_mine": "not hers",
 		"ask": "{WHO} can lift that one.",
@@ -464,17 +514,14 @@
 		"dear": "20% more. Not my style!",
 		"wants": "I NEED it. 50% more!",
 		"dislikes": "Ew, green. Half price.",
-		"sell_normal": "She sells them for more.",
 		"buy_it": "BUY IT?",
 		"sell_it": "SELL IT?",
 		"pray_it": "UNPICK IT?",
-		"how_many": "HOW MANY?",
 		"full": "POCKETS FULL",
 		"no": "NO",
 		"yes": "YES",
 		"no_back": "BACK",
 		"yes_sell": "SELL",
-		"yes_many": "OK",
 		"duel_title": "QUIZ TIME",
 		"duel_name": "5 questions,\n4 right to win",
 		"duel_no": "NO",

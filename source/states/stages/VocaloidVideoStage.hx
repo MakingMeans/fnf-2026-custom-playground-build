@@ -19,7 +19,7 @@ import states.stages.objects.VocaloidHUD;
  * y la pausa quedaba bloqueada); al acabar el video se queda en su ultimo fotograma en vez de volver a
  * empezar (el mod lo ponia en bucle: algunos duran unas decimas menos que la musica).
  *
- * HUD propio del pack (decision suya del 17/12/2026): VocaloidHUD (midscroll, flechas M1KU y su barra sin iconos).
+ * HUD propio del pack (decision suya del 17/12/2026): VocaloidHUD (midscroll y su barra sin iconos).
  */
 class VocaloidVideoStage extends BaseStage
 {

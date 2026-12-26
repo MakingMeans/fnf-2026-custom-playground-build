@@ -17,7 +17,7 @@ Pedidas el 18/12/2026: Future Sound (escenario concert2) y Fantasy Girl 01 (esce
 Lo que hacen stages/concert.lua y concert2.lua lo hacen FantasyGirlStage y FutureSoundStage (base ProjectFunkinStage).
 El concierto, su Miku y su BF los usan tambien Laughing Fit e Ievan Polkka BF Mix (tools/ports/vocaloid.py, que va despues).
 
-Las flechas (M1KU) y los chispazos del mod ya estaban en images/vocaloid/, las mismas imagenes (tools/ports/vocaloid.py).
+Flechas y chispazos, los de siempre del juego (el usuario, 25/12/2026), no los M1KU del mod.
 
 Cambios respecto al mod:
   - Texturas: recorte sin perdida (atlas_tools) y reducidas a lo que se ven (texture_fit).
@@ -171,9 +171,9 @@ def write_song(folder, title, path, stage, player, opponent, dead, voices):
     chart['player1'], chart['player2'], chart['gfVersion'] = player, opponent, 'vocaloid-blank'
     chart['gameOverChar'] = dead
     chart['needsVoices'] = voices
-    chart['arrowSkin'] = 'vocaloid/NOTE_assets-M1KU'
-    chart['splashSkin'] = 'vocaloid/noteSplashes'
-    chart['disableNoteRGB'] = True  # ya traen su color
+    chart['arrowSkin'] = ''  # las de siempre (el usuario, 25/12/2026)
+    chart['splashSkin'] = ''
+    chart['disableNoteRGB'] = False
     events = cn.read_json(src('data', folder, 'events.json'))['song']['events']
     for _, group in events:
         for event in group:

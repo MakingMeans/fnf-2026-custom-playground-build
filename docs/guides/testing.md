@@ -6,7 +6,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 ## Cómo se leen los argumentos
 
 - `Main.hx` lee `Sys.args()` y elige **un solo** arranque directo, en este orden (el primero que encaje gana):
-  `-check-worlds` > `-playtest` > `-mainmenu` > `-title` > `-achievements` > `-options` > `-switch-room` > `-codes` > `-freeplay` > `-gaster-shop` > `-danmaku`/`-extras`
+  `-check-worlds` > `-playtest` > `-mainmenu` > `-title` > `-achievements` > `-options` > `-platform` > `-codes` > `-freeplay` > `-gaster-shop` > `-danmaku`/`-extras`
   > `-overworld-editor` > `-song` > `-overworld`. Sin ninguno: `TitleState` (arranque normal).
 - Los diez primeros están dentro de `#if debug`: en release se ignoran.
 - **Con `-mute`, `-shot`, `-check-worlds` o `-playtest` no se escribe nada en la partida** (14/12/2026): `TestSave.isolate()` trabaja sobre una copia en
@@ -25,7 +25,8 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-overworld [mundo]` | Abre ese mapa. Sin mundo o con `DEFAULT_WORLD` (y sin `-from`/`-warp-from`) sigue donde estaba BF (`restorePosition`). | debug y release | **Sí**: posición y progreso, como el juego |
 | `-overworld <m> -from <mundo>` | Entra como si BF llegara de `<mundo>` por una salida `exit` (transiciones laterales). | debug y release | Sí (posición al llegar) |
 | `-overworld <m> -warp-from <mundo>` | Entra como si llegara por un warp (iris abriéndose, como en el juego). | debug y release | Sí |
-| `-setprogress <archivo>` | Pone la partida del overworld como diga ese archivo de texto (`partida.txt`) y cierra el juego sin abrir nada; escribe `partida_resultado.txt` junto al exe. Con `-overworld` no cierra: sigue al mapa con esa partida. Con `-mute` trabaja sobre la copia en memoria (así se prueba). Detalle: «Editar la partida (`partida.bat`)». | debug y release (con `-overworld`, solo debug) | **Sí** (la real, salvo con `-mute`) |
+| `-setprogress <archivo>` | Pone la partida del overworld como diga ese archivo de texto (`partidas/partida.txt`) y cierra el juego sin abrir nada; escribe `partida_resultado.txt` junto al exe. Con `-overworld` no cierra: sigue al mapa con esa partida. Con `-mute` trabaja sobre la copia en memoria (así se prueba). Detalle: «Editar la partida (`partida.bat`)». | debug y release (con `-overworld`, solo debug) | **Sí** (la real, salvo con `-mute`) |
+| `-newgame`, `-fullgame` | La partida de cero, o con todo hecho (`ProgressSetter`), y cierra el juego. La copia de antes la guarda el `.bat`. Con `-mute`, en memoria. | debug y release | **Sí** |
 | `-overworld-editor [mundo]` | Abre el editor de overworld (con ese mundo). | debug y release | Guarda JSON de mundos al guardar; puede tocar progreso de nodos renombrados/borrados |
 | `-danmaku castle1` | El danmaku de un castillo como desde Extras, sin elegir jugable (por defecto, el último elegido). Niveles: los de `assets/shared/data/danmaku/` (`castle1` a `castle14`). | debug y release | **No** (`DanmakuState.noSave`) |
 | `-danmaku <n> -dm-map <mundo> <nodo>` | Como si se entrara desde ese castillo: al ganar, su canción (`fromOverworld = false`, no cuenta para el mapa). | debug y release | No |
@@ -47,8 +48,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-gaster-shop <tienda>` | Tienda de Gaster con `remember = false` (no apunta la visita). | solo debug | No |
 | `-gaster-shop <t> -forget` | Además borra la marca "ya visitada" de esa tienda. | solo debug | **Sí** (borra `gasterShops.<t>`) |
 | `-gaster-shop <t>` con `-shop-main`, `-shop-menu`, `-shop-buy [fila]`, `-shop-sell`, `-shop-pray`, `-shop-talk`, `-shop-duel [fila]`, `-shop-leave` | La tienda, ya en esa parte. `-shop-need <n>`: star power que hay; `-xp <n>`: EXP; `-shop-visits <n>`: visitas hechas; `-shop-fell`: como si ya se hubiera caído del puente de W12; `-shop-won`: como si ya se hubiera ganado a su dueño; `-teto-songs <n>`: canciones de Vocaloid superadas. `-duel-test <s>` y `-duel-lose <s>`: aceptado el reto, la canción empieza en ese segundo, con el bot (cuenta como ganar) o sin tocar nada. | solo debug | No |
-
-| `-switch-room <color>` | La sala de ese interruptor (`yellow`, `green`, `red`, `blue`, `orange`, `purple`, `brown`, `black`). Con `-switch-press <s>`, se pulsa solo. | solo debug | Apunta la carta (no con `-mute`) |
+| `-platform <nivel>` | Un nivel de plataformas (`w1`, `w2`, `w4`, `w5`, `w8`, `w9`, `w10`, `wl`, `uprising`, `cataclysm`, `chaos`, `hakurei`). `-platform-solid <colores\|all>`: qué bloques están puestos; `-platform-at <columna>`: desde ahí; `-platform-tour`: nueve paradas de segundo y medio, de punta a punta (para capturas); `-platform-win <s>`: se pasa solo en ese segundo; `-platform-demo <json>`: se juega solo con una solución de `tools/platform_check/check.py` (`docs/specs/platforming.md`); con bloques puestos, la `<nivel>_todos.json`), y `-platform-speed <n>`, n veces más rápido. Las caídas y si se ha pasado, en el txt de las capturas. | solo debug | Apunta la carta o el nivel (no con `-mute` ni `-practice`) |
 
 ## Capturas y pruebas automáticas
 
@@ -100,13 +100,14 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-raymond-chats <n>`, `-cast <id>` | Con `-raymond castle -raymond-world world5` (sin el mundo, la charla se cierra sola): charlas ya hechas (la que toca es la siguiente) y la maldición que cae. | solo debug, con `-mute` | No |
 | `-levels` | Con `-overworld -shot`: abre la lista de niveles del mundo (`specs/level-list.md`). | solo debug | — |
 | `-map` | Con `-overworld -practice`: abre el mapa (`specs/world-map.md`). `-map-in <mundo> [nodo]`: dentro de ese mundo, con la ruta a ese nodo; con `-map-out`, en la carta. | solo debug | — |
-| `-event <id>` | Con `-overworld <mundo>`: BF echa a andar y salta ese evento (`w5` a `w11`, `lw`, `ray`; `specs/map-events.md`). | solo debug | — |
+| `-event <id>` | Con `-overworld <mundo>`: BF echa a andar y salta ese evento (`w1`, `w5`, `w6`, `w7`, `w8`, `w10`, `w11`, `lw`, `ray`; `specs/map-events.md`). | solo debug | — |
 | `-event-from <mundo>::<nodo>` | Con `-event`: BF empieza en ese nodo de otro mundo, para ver el evento llegando de verdad (`-event w1 -event-from world3x::x3-3 -press ow_up@4`). | solo debug | — |
 | `-events-seen <id,id>` | Como si esos eventos ya se hubieran visto, para ver lo que dejan. | solo debug | — |
 | `-nochars` | Con `-test` y `-winshots a,b`: tras la primera captura esconde al rival, a BF y a GF (el escenario limpio para las portadas) y apunta en `song_test.txt` dónde estaba el rival en pantalla (`DADBOX x y ancho alto`). Lo usa `freeplay_stage_shots.ps1 -NoChars`. | solo debug (`-test`) | — |
 | `-press "<acción>@<s>,..."` | Con `-overworld`: esas acciones (`ow_right`, `ow_accept`...) cuentan como recién pulsadas un fotograma entero, en el mapa, en lo que tenga abierto encima y en las pantallas a las que se pase. No son teclas simuladas. | solo debug | — |
 | `-node <id>` | Con `-overworld`: BF empieza en ese nodo (tiene que estar abierto). | solo debug | No |
 | `-soulnote <código>` | Con `-overworld` y `-shot` o `-practice`: a los 1,5 s, la nota de esa alma (`SoulNoteSubState`), como al ganarla |
+| `-raymond-trick` | Con `-raymond ending1` a `ending3`: el final, como si ella hubiera hecho trampa (sus frases, sus viñetas y su pista) |
 | `-raymond-seen <123>`, `-raymond-back` | Con `-raymond <escena>`: los finales malos ya vistos, y que se vuelve desde el nodo tras una de sus trampas (`docs/specs/raymond.md`) |
 | `-itemfull <objeto>` | Con `-overworld -shot` y la bolsa llena (`-items` con ocho): a los 1,5 s, el cuadro de un premio con la bolsa llena (`ItemGetSubState`, cuadrícula para elegir cuál tirar). El nodo es de mentira (`zz-itemfull`); con `-mute` no escribe. Se maneja con `-press`. | solo debug | No (con `-mute`) |
 | `-presong [remix\|back]` | Con `-overworld -shot`: abre el menú previo del nodo. | solo debug | — |
@@ -149,6 +150,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-acts`, `-acts-check`, `-act <escena>`, `-left "<qué>"` | Las reacciones a lo que hace el jugador: activarlas en una prueba, comprobarlas todas solas (`acts_check.txt`, con `-acts -files`), una en el mapa, y dónde se cerró el juego la última vez (`docs/specs/player-acts.md`). | con `-mute` o `-practice` | No |
 | `-grip`, `-raymond-phase <n>` | La pantalla completa a la fuerza también en las pruebas; por dónde va la historia de Raymond, en cualquier pantalla. | con `-mute` o `-practice` | No |
 | `-bridge-fall`, `-raymond fall` | La caída del puente de W12, desde el mapa, y lo que viene después, en negro. | solo debug | No |
+| `-star-gamble <estrellas>` | Star Gamble como en la historia de W12 (`backend/StarGamble`), con esas estrellas. `-sg-bot`: la juega el bot; `-sg-ignore`: el bot no salta ni ataca; `-sg-stars <n>`: con `-song star-gamble`, con cuántas se empieza. Las estrellas salen por consola cada 100 pasos (`ESTRELLAS`), y también con cuántas empieza y si se rinde. Con `-press "ui_right@60,accept@61"` se contesta a «GIVE UP?». Con `-beta` la juega un jugador de prueba: dice que NO tres veces y a la cuarta se rinde. | solo con `-mute`; lo demás, solo debug | No |
 | `-checkpoints` | Con `-song pool-parti`: los puntos de control del duelo, sin pasar por la tienda. | solo debug | No |
 | `-soundlog` | Con `-test`: cada medio segundo apunta en `sound_log.txt` lo que está sonando (para buscar un sonido que se queda pegado). | solo debug | — |
 | `-recsound <archivo>` | Apunta en cada fotograma lo que estaría sonando (archivo, por dónde va, volumen y velocidad), aunque vaya con `-mute`. Lo usa `tools/video/`. | solo debug | — |
@@ -247,7 +249,7 @@ Es una prueba vieja del grafo: ver reglas.
 
 ## Editar la partida (`partida.bat`)
 
-Para probar sin jugar el mapa entero (18/12/2026). Se edita `partida.txt` (en la raíz), se cierra el juego y se ejecuta `partida.bat`. **Lo que no
+Para probar sin jugar el mapa entero (18/12/2026). Se edita `partidas/partida.txt`, se cierra el juego y se ejecuta `partida.bat`. **Lo que no
 aparece en las listas queda cerrado. No hace copia de seguridad: toca la partida real** (`funkin.sol`, la misma en debug y en release).
 
 ```
@@ -280,7 +282,7 @@ la release solo sirve si se ha recompilado desde este cambio. El juego abre una 
 
 - `partida-guardar.bat minombre` guarda la partida de ahora y `partida-cargar.bat minombre` la vuelve a poner (antes guarda la que hubiera en `antes_de_cargar`). Copian
   `funkin.sol` entero, con récords y todo.
-- `partida-nueva.bat` deja el juego de cero: mapa, estrellas, EXP, cartas, objetos, llaves, Gaster, tutorial y danmaku (`ProgressSetter.STORY_FIELDS`) y, desde el
+- `partida-limpia.bat` deja el juego de cero: mapa, estrellas, EXP, cartas, objetos, llaves, Gaster, tutorial y danmaku (`ProgressSetter.STORY_FIELDS`) y, desde el
   21/12/2026, también récords, logros, códigos y la intro vista. **Solo se quedan las opciones** (`ClientPrefs.data`, el volumen; las teclas van en otro archivo).
   Antes guarda una copia en `antes_de_empezar`.
 - Los tres se niegan con el juego abierto. Para probarlos sin tocar la partida: `FNF_SAVE_DIR`, `FNF_COPIES_DIR`, `FNF_YES=1`, `FNF_NO_PAUSE=1` y `FNF_GAME_ARGS=-mute`.
@@ -290,24 +292,28 @@ la release solo sirve si se ha recompilado desde este cambio. El juego abre una 
 
 ## Lanzadores `.bat`
 
-Raíz (los que abren el juego pasan por `play.bat`, que hace `start /D <carpeta del exe>`; usa debug y, si no hay, release):
+En la raíz solo quedan los que él usa (25/12/2026); lo demás está en `tools/bat/` y se abre desde el menú de `herramientas.bat`. Los que abren el juego lo hacen
+desde la carpeta del exe, con la debug y, si no hay, con la release.
 
-| Archivo | Qué hace |
+| Raíz | Qué hace |
+|---|---|
+| `play.bat [args]` | Abre el juego ya compilado, con esos argumentos (`play.bat -song cornered`, `-overworld world5`, `-overworld-editor world5`). No compila. |
+| `partida-limpia.bat` | Su partida, de cero (`-newgame`). Pregunta y guarda antes una copia. |
+| `partida-100.bat` | Su partida, con todo hecho (`-fullgame`). Pregunta y guarda antes una copia. |
+| `eventos.bat [evento]` | Una partida aparte justo antes de cada evento de la historia, desde un menú; se juega y se guarda sin tocar la suya. `-evento <id>`, `-callado` para capturas y `-evento comprobar -callado` para revisarlos todos. Ver `docs/specs/event-saves.md`. |
+| `dialogos.bat` | Abre en el navegador la página de los diálogos; su botón «Ver en el juego» abre esa escena en la debug sin tocar la partida. `--raiz <carpeta>` trabaja sobre una copia de `assets/`. Ver `tools.md`. |
+| `herramientas.bat` | El menú con lo de abajo. |
+
+| `tools/bat/` | Qué hace |
 |---|---|
 | `check-dependencies.bat` | Verifica/instala Git, Haxe, VS C++ (winget) y rellena `.haxelib/`. |
 | `run.bat [args lime]` | `lime test windows -debug` (compila y abre). |
 | `build-release.bat [args lime]` | `lime build windows -release` → `export/release/windows/bin/`. |
 | `clean.bat` | Borra `export/` (pide confirmación). |
-| `play.bat [args]` | Abre el exe ya compilado con esos argumentos. No compila. |
-| `play-song.bat <canción>` | `play.bat -song <canción>`. |
-| `run-world.bat [mundo]` | `play.bat -overworld [mundo]`. |
 | `raymond-escenas.bat [opción]` | Todas las escenas de Raymond y las maldiciones, desde un menú, con sonido y sin tocar la partida (usa `-raymond` y `-practice`). Solo debug. Ver `docs/specs/raymond.md`, «Pruebas». |
-| `eventos.bat [evento]` | Una partida aparte justo antes de cada evento de la historia, desde un menú; se juega y se guarda sin tocar la suya. `-evento <id>`, `-callado` para capturas y `-evento comprobar -callado` para revisarlos todos. Debug y release. Ver `docs/specs/event-saves.md`. |
-| `run-editor.bat [mundo]` | `play.bat -overworld-editor [mundo]`. |
-| `partida.bat [archivo]` | Edita la partida del overworld con `partida.txt` (o `partidas/<nombre>.txt`, o una ruta): `-setprogress`. Ver «Editar la partida». |
-| `dialogos.bat` | Abre en el navegador la página de los diálogos; su botón «Ver en el juego» abre esa escena en la debug sin tocar la partida. `--raiz <carpeta>` trabaja sobre una copia de `assets/`. Ver `tools.md`. |
+| `partida.bat [archivo]` | Edita la partida del overworld con `partidas/partida.txt` (o `partidas/<nombre>.txt`, o una ruta): `-setprogress`. Ver «Editar la partida». |
 | `partida-guardar.bat [nombre]` / `partida-cargar.bat [nombre]` | Guarda una copia de la partida en `partidas/guardadas/` (fuera del repo) o pone una. Ver «Guardar y empezar de cero». |
-| `partida-nueva.bat` | El modo historia, de cero (`-newgame`), con copia antes. |
+| `partida-poner.bat limpia\|completa` | Lo que hacen `partida-limpia.bat` y `partida-100.bat`. |
 | `sync-overworlds.bat` | Copia `export/*/windows/bin/assets/shared/overworlds/*.json` al repo. |
 | `sync-overworld-art.bat` | Copia `assets/shared/images/overworld/` a las dos builds (arte nuevo sin recompilar). |
 
@@ -318,8 +324,8 @@ Raíz (los que abren el juego pasan por `play.bat`, que hace `start /D <carpeta 
 | `test-world1.bat` / `edit-world1.bat` | Mapa / editor con `world1` |
 | `test-danmaku.bat [nivel]` | `-danmaku <nivel>` (por defecto `castle1`; sin tocar la partida) |
 | `test-extras.bat` | `-extras` |
-| `test-yararara.bat`, `test-bad-day.bat`, `test-last-course.bat`, `test-chaos.bat`, `test-endless-us.bat`, `test-world-of-chaos.bat` | Canciones del mundo 1 (`play-song.bat`) |
-| `test-endless-jp.bat`, `test-golden-land.bat`, `test-hakurei-ii.bat`, `test-ultra-field.bat`, `test-mondaylovania.bat`, `test-thermal-shock.bat`, `test-cornered.bat`, `test-found-you.bat`, `test-perseverance.bat`, `test-broken-reality.bat`, `test-cataclysm.bat`, `test-no-party.bat`, `test-prey.bat` | Canciones de Freeplay (`play-song.bat`) |
+| `test-yararara.bat`, `test-bad-day.bat`, `test-last-course.bat`, `test-chaos.bat`, `test-endless-us.bat`, `test-world-of-chaos.bat` | Canciones del mundo 1 (`play.bat -song`) |
+| `test-endless-jp.bat`, `test-golden-land.bat`, `test-hakurei-ii.bat`, `test-ultra-field.bat`, `test-mondaylovania.bat`, `test-thermal-shock.bat`, `test-cornered.bat`, `test-found-you.bat`, `test-perseverance.bat`, `test-broken-reality.bat`, `test-cataclysm.bat`, `test-no-party.bat`, `test-prey.bat` | Canciones de Freeplay (`play.bat -song`) |
 
 Ninguno pasa `-mute`.
 
@@ -348,6 +354,28 @@ Ninguno pasa `-mute`.
 - **Nunca abrir dos juegos de depuración a la vez**: el servidor de depuración de uno se conecta al del otro y se congelan los dos (23/12/2026).
 - Compilar: `export HAXELIB_PATH='<raiz>\.haxelib'` antes de `haxelib run lime build windows -debug|-release`
   (desde Bash); los `.bat` ya lo hacen.
+
+## Pruebas sin ventanas (25/12/2026)
+
+En su pantalla no sale nada: el juego se abre en un escritorio de Windows aparte (`fnf_pruebas`) y **se hace las fotos él mismo** (`backend/SelfShots`, `-selfshots <carpeta/nombre> -selfshots-at <s,s,s>`, solo debug), con un txt de lo que va apuntando.
+`-selfshots-song` cuenta los segundos de la canción (no los del reloj), para comparar con un vídeo del mod, y `-at <s>`, con `-song`, la empieza en ese segundo.
+Los eventos de antes se hacen todos de golpe, así que hay que entrar en el acto anterior al que se mira: entrando justo antes salen personajes, fundidos y avisos de la depuradora que en una partida no están.
+`-selfshots-size 1920x1080` abre la ventana de ese tamaño, como a pantalla completa: hay fallos de dibujo que a 1280x720 no salen. Los scripts están en `.claude/lineas/` (local):
+
+| Script | Qué hace |
+|---|---|
+| `aparte.sh` | Compila la debug sin tocar `export/debug` (él puede estar jugando). El exe queda en `export/pruebas/bin`, que comparte los assets con ella. Mirar que acabe en «salida 0» |
+| `ocultas.sh "nombre\|argumentos\|segundos" ...` | Abre ese exe en el escritorio aparte, de dos en dos, y deja las capturas |
+| `carriles.sh ... -- ...` | Lo mismo en dos carriles: una prueba larga no frena a las cortas. Se niega si el exe es más viejo que el código |
+| `plataformas_fotos.sh [niveles]` | Los niveles de plataformas, de punta a punta |
+| `hoja3.py <salida.png> <columnas> <nombre>...` | Junta las capturas en una lámina |
+
+`-controls-at <n>`, con `-options`: los controles, desde esa fila.
+
+También con las partidas de los eventos (`-evento <id> -callado`), de una en una. **Las capturas de `-shot` no valen para juzgar los dibujos:** pinta la pantalla sin la tarjeta gráfica y las estrellas de la lista de niveles
+salen como ruido azul; con `ocultas.sh` se ven como en el juego. `-acts-check` va solo con `-acts -files` (sin ellos avisa de que no puede borrar un archivo).
+
+**Al quitar un recurso que el exe viejo todavía pide**, esperar a compilar para borrarlo de `export/`: si él tiene el juego abierto, se queda sin ese sonido y con el aviso en pantalla.
 
 ## Beta tester (`-beta`, solo debug, 25/12/2026)
 

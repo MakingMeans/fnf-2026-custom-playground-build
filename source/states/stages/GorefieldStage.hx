@@ -855,11 +855,6 @@ class GorefieldGameOver extends GameOverCustom
 	static var config:Map<String, Dynamic>;
 
 	public var musicBpm:Float = 100;
-	/**
-	 * Sonido de muerte (sounds/) en vez del de gameover.json, si no es null ('' = ninguno). Cataclysm: el mod solo ponia
-	 * el de Godfield con su primer BF (stage_gameovers.hx no conocia los demas).
-	 */
-	public var soundOverride:String = null;
 	var zoom:Float = 1;
 	var lossDone:Bool = false;
 	var started:Bool = false;
@@ -900,7 +895,6 @@ class GorefieldGameOver extends GameOverCustom
 			}
 			if (data.sound != null) sound = data.sound;
 		}
-		if (soundOverride != null) sound = soundOverride;
 		if (sound != null && sound.length > 0)
 			FlxG.sound.play(Paths.sound(sound), 1, false, null, true, function() lossDone = true);
 		else lossDone = true;

@@ -26,7 +26,7 @@ class ExecutionClapStage extends VocaloidVideoStage
 	override function createPost()
 	{
 		super.createPost();
-		claps = new SpaceNotes(play, [for (bar in CLAPS) for (half in bar.slice(1)) (bar[0] * 4 + half / 2) * BEAT + OFFSET], 'w4/clap', 'w4/clap');
+		claps = new SpaceNotes(play, [for (bar in CLAPS) for (half in bar.slice(1)) (bar[0] * 4 + half / 2) * BEAT + OFFSET]);
 	}
 
 	override function update(elapsed:Float)

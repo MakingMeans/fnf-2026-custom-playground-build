@@ -219,11 +219,12 @@
 			"unlocked": true,
 			"unlocks": [
 				"castillo",
-				"cueva-rio",
 				"w6-3"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"cueva-rio"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,

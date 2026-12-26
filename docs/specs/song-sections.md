@@ -29,9 +29,9 @@ Tres cosas que cambian por un rato cómo se juega una canción. Las tres se colo
 | Amarilla | Boca abajo; dispara con ESPACIO | Blackened (mentiras), Birdbrain (pájaros) |
 | Morada | Por tres hilos | World of Chaos |
 
-- Se mueve con las teclas de las notas. Encima de la caja se explica cada modo la primera vez que sale.
-- Un golpe quita un 12,5 % de la barra (15 % en Thermal Shock, Blackened y Cataclysm), cuenta en `attackHits` y deja 0,7 s sin daño. **Ninguna carta ayuda.** En Cat Patella da karma, y la roja lo anula.
-- Heatwave lleva la suya, la del mod.
+- **Teclas propias** (él, 25/12/2026): Options > Controls, **SOUL** (`soul_up/left/down/right`, flechas o WASD, y `soul_shoot`, ESPACIO o Z). Valen también para el alma de Heatwave y Crossed Out Nightmare y para Isaac en SteamUnlocked. Encima de la caja se explica cada modo la primera vez que sale, con las teclas que haya puestas.
+- Un golpe quita **un 25 % de la barra** (30 % en Thermal Shock, Blackened y Cataclysm; 20 % en Cat Patella), cuenta en `attackHits` y deja 0,7 s sin daño. Era la mitad hasta el 25/12/2026: él pidió que castigara más. **Ninguna carta ayuda**, tampoco en Cat Patella.
+- Heatwave lleva la suya, la del mod, con golpes más fuertes desde el 25/12/2026: 15 % (antes 5 %) y los Gaster Blasters, 25 % (antes 15 %); ahí las cartas sí valen. En Crossed Out Nightmare un golpe ya quitaba el 50 % y en SteamUnlocked el 25 %: siguen igual.
 
 ## Hojas de dibujo
 
@@ -71,3 +71,4 @@ y 35 secuencias al azar de saltos, puertas, dobles y golpes de pared; ninguna se
 | 24/12/2026 | Las 6 teclas pasan a canciones más fáciles: entran Paracetamol, Casanova, Pop-a-Corn y Miku |
 | 25/12/2026 | Hoja blanca y calco más exigente (también en No Party); las flechas centrales de las 6 teclas, → amarilla y ← azul, como en Rempalago |
 | 24/12/2026 | Cinco modos de alma en once canciones, hojas de dibujo en cinco y 6 teclas en otras cinco |
+| 25/12/2026 | El alma tiene sus teclas (SOUL, en Controles) y sus golpes quitan el doble |

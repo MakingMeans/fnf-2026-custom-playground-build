@@ -1,10 +1,10 @@
 # Registro de canciones
 
-Última revisión: 24/12/2026 (los dos duelos de las tiendas, Swing's Hell Tequilla y Pool-Parti, y las 6 teclas en cuatro canciones nuevas)
+Última revisión: 25/12/2026 (Star Gamble, la de Buggy en la caída del puente de W12); 24/12 (los dos duelos de las tiendas, Swing's Hell Tequilla y Pool-Parti, y las 6 teclas en cuatro canciones nuevas)
 
 Todas las canciones del juego (sin contar los tutoriales): en qué estado están, cuánto duran, lo
-difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **168** en el juego: **156 en el mapa**, una en cada
-nodo y ninguna repetida (los remixes, en el nodo de su normal), ocho sin nodo, las dos de Raymond y las dos de los duelos de las tiendas (`docs/specs/shops.md`). Las del mapa se abren en Freeplay al llegar a su nodo. De las
+difíciles que son, qué mecánicas tienen y en qué mundo y nodo del mapa van. Hoy hay **169** en el juego: **156 en el mapa**, una en cada
+nodo y ninguna repetida (los remixes, en el nodo de su normal), ocho sin nodo, las dos de Raymond, las dos de los duelos de las tiendas (`docs/specs/shops.md`) y la de Buggy (Star Gamble, de la historia de W12). Las del mapa se abren en Freeplay al llegar a su nodo. De las
 otras ocho, seis se abren con un código (PoPiPo, Spoken For, Human, Glitcher, Choma y Miku) y dos están siempre abiertas (Daisuki y You Are).
 Las de Vocaloid no van nunca en un nodo con secreto ni en un castillo. No queda ninguna anotada.
 
@@ -13,7 +13,7 @@ Las de Vocaloid no van nunca en un nodo con secreto ni en un castillo. No queda 
 | Estado | Qué quiere decir | Cuántas |
 |---|---|---|
 | **Anotada, sin programar** | El usuario la quiere, pero aún no está en el código | 0 |
-| **Programada, sin revisar** | Está en el juego y probada con el bot, pero el usuario aún no la ha revisado | 134 |
+| **Programada, sin revisar** | Está en el juego y probada con el bot, pero el usuario aún no la ha revisado | 135 |
 | **Revisada, falta jugarla más** | El usuario la revisó y le dio el visto bueno, pero tiene que volver a jugarla | 18 |
 | **Completamente lista** | Revisada y jugada: no hay que tocarla | 16 |
 
@@ -35,7 +35,7 @@ mirar a mano, en `BACKLOG.md`). Crossed Out y Choma, las dos últimas, entraron 
 y Crossed Out Nightmare, que pidió aparte, esa misma tarde. Barnacles (Bikini Horrors) entró el 18/12/2026 por la tarde (Atrocity Showdown se quitó ese día). Las quince últimas, la noche del
 18 al 19/12/2026: cuatro de Bikini Horrors, dos de Project Funkin, Launch Sequence, tres de Vs Sonic.exe, tres de Mario's Madness,
 Night of Nights (Classic) y Perfect Math. Las cuatro de FNF 2024 Copy-Paste, el 19/12/2026 por la noche.
-En total, 134. Las nueve últimas: las tres de Mew4Mew, Too Slow y Hellbent (Vs Sonic.exe) (23/12/2026), TR-BK y Killbind, de la historia de Raymond, y Swing's Hell Tequilla y Pool-Parti, de los duelos de las tiendas (24/12/2026).
+En total, 135. La última, Star Gamble (25/12/2026). Antes, nueve: las tres de Mew4Mew, Too Slow y Hellbent (Vs Sonic.exe) (23/12/2026), TR-BK y Killbind, de la historia de Raymond, y Swing's Hell Tequilla y Pool-Parti, de los duelos de las tiendas (24/12/2026).
 
 | Canción | Archivos | Mod | Duración | Dificultad | Mecánicas | Mundo y nodo |
 |---|---|---|---|---|---|---|
@@ -173,6 +173,7 @@ En total, 134. Las nueve últimas: las tres de Mew4Mew, Too Slow y Hellbent (Vs 
 | Killbind | `killbind` | Evil B01-K1LL3R | 1:43 · corta | Normal | Las notas del robot quitan vida (no matan); al final salen X que no se pueden pulsar y se pierde siempre | Ninguno: el todo o nada de Raymond; después, en Freeplay |
 | Swing's Hell Tequilla | `swings-hell-tequilla` | Goddess Reflux Funkin | 2:32 · corta | Difícil | Las notas de Femme quitan vida, cada fallo quita el doble y las flechas se balancean, se estiran y se deshacen con la borrachera (todo del mod) | Ninguno: el duelo de Femme (tienda de W5); después, en Freeplay |
 | Pool-Parti | `pool-parti` | Bikini Horrors | 8:49 · larga | Difícil | Cuatro fases con personajes y flechas distintos, vídeos entre medias y flechas que se mueven (del mod). En el duelo, puntos de control al empezar cada fase | Ninguno: el duelo de Spongephanes (tienda de W8); después, en Freeplay |
+| Star Gamble | `star-gamble` | Petrifying Plumbers | 4:07 · media | Muy difícil | **Contador de estrellas**: Buggy las roba toda la canción y se pierde con la vida o con las estrellas a cero (nuestro). Con ESPACIO se saltan cuatro manos (fase 1) y se le ataca cuando aspira (fase 3); a oscuras se tocan sus notas; ocho notas de estrella devuelven un poco; las flechas se mueven, más cuando roba | Ninguno: contra Buggy, en la caída del puente de W12; después, en Freeplay |
 
 ## Revisadas, falta jugarlas más (arreglos del 16/12/2026)
 
@@ -230,7 +231,7 @@ Las que marcó "listo" o "todo bien" sin pedir nada en su revisión del 16/12/20
 | Dismantle | `dismantle` | Vs Ourple Guy | 3:17 · media | Normal | Flechas que se mueven (vídeo de entrada de 32 s). Carta morada | W7 · `w7-2` (casa) |
 | Powerscaling | `powerscaling` | Bikini Horrors | 3:41 · media | Difícil | **Puñetazos con ESPACIO**: 13, con aviso (nuestro). Carta café | W8 · `w8-3` |
 | Fight or Flight | `fight-or-flight` | Vs Sonic.exe | 3:38 · media | Normal | El miedo quita vida: sube con los fallos y baja al acertar; vídeo de entrada la primera vez desde el mapa | W5 · `w5-4` |
-| Cat Patella | `cat-patella` | Gorefield | 2:28 · corta | Fácil | Karma morado en la barra (los fallos se cobran poco a poco; 8 seguidas lo borran) y, cuando BF no canta, el alma de Undertale esquivando huesos; cambia de escenario a mitad | W3 · `w3-3` |
+| Cat Patella | `cat-patella` | Gorefield | 2:28 · corta | Fácil | Cuando BF no canta, el alma de Undertale esquivando huesos; cambia de escenario a mitad | W3 · `w3-3` |
 
 ## Repetidas, versiones y remixes (17/12/2026)
 
@@ -394,6 +395,7 @@ Salen de los archivos de cada canción, no de jugarlas a mano: si al jugarla te 
 | Launch Sequence | 452 | 4,3 | 6,0 | 114 |
 | TR-BK | 286 | 2,4 | 7,2 | 133 |
 | Killbind | 349 | 3,7 | 9,0 | 138 |
+| Star Gamble | 735 | 3,1 | 9,8 | 145 |
 | Swing's Hell Tequilla | 488 | 3,8 | 7,4 | 150 |
 | Pool-Parti | 1.435 | 2,9 | 7,8 | 145-190 |
 | Night of Nights (Classic) | 664 | 4,0 | 7,4 | 260 |

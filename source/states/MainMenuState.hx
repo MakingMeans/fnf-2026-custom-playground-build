@@ -38,7 +38,8 @@ class MainMenuState extends MusicBeatState
 		// sin Mods (18/12/2026): la pantalla de mods de Psych ya no sale en el menu
 		// escondida hasta ver un final (24/12/2026); se elige entre los estilos que hay (CreditsMenuState)
 		{id: 'credits', name: 'Credits', about: 'The people behind all this', visions: ['credits1', 'credits2', 'credits3']},
-		{id: 'options', name: 'Options', about: 'Controls, graphics and gameplay', visions: ['options']}
+		{id: 'options', name: 'Options', about: 'Controls, graphics and gameplay', visions: ['options']},
+		{id: 'exit', name: 'Exit', about: 'Close the game', visions: ['exit1']} // pregunta antes (ExitSubState); con ESC, lo mismo (el usuario, 25/12/2026)
 	];
 	/** Las que se ven ahora: CREDITS no sale, ni deja hueco, hasta ver uno de los finales. */
 	static var OPTIONS:Array<MenuOption> = ALL;
@@ -89,8 +90,7 @@ class MainMenuState extends MusicBeatState
 	/** Como se llega: 0 sin mas (detras de un fundido), 1 desde la portada, 2 desde los logros. */
 	var arrival:Int = 0;
 	var clock:Float = 0;
-	var leaving:Float = -1; // segundos desde que se sale sin fundido (a los logros o a la portada)
-	var toTitle:Bool = false; // y es a la portada
+	var leaving:Float = -1; // segundos desde que se sale sin fundido (a los logros)
 	var chosen:Int = -1;
 	var chosenTime:Float = 0;
 	var selectedSomethin:Bool = false;
@@ -118,6 +118,7 @@ class MainMenuState extends MusicBeatState
 
 		persistentUpdate = persistentDraw = true;
 		OPTIONS = ALL.filter(option -> option.id != 'credits' || CreditsMenuState.unlocked());
+		OPTIONS[OPTIONS.length - 1].visions = [backend.Raymond.phase >= backend.Raymond.DONE ? 'exit2' : 'exit1']; // ella ya espera ahi
 		curSelected = FlxMath.wrap(curSelected, 0, OPTIONS.length - 1);
 
 		add(new HakureiBackground(0.2, arrival != 0));
@@ -183,7 +184,7 @@ class MainMenuState extends MusicBeatState
 			if (controls.UI_RIGHT_P) visions.turn(1);
 
 			var clicked:Bool = updateMouse(elapsed);
-			if (controls.BACK) goBack();
+			if (controls.BACK) askExit();
 			else if (controls.ACCEPT || clicked) accept();
 			#if desktop
 			else if (controls.justPressed('debug_1'))
@@ -241,8 +242,7 @@ class MainMenuState extends MusicBeatState
 
 	/**
 	 * Coloca todo. Llegada desde la portada: el logo va de su sitio alli a la esquina y las opciones entran detras desde muy a la izquierda,
-	 * una cada 0,1 s (como en Hakurei II), mientras crece el anillo; desde los logros, todo por la izquierda y mas corto. Al volver a la
-	 * portada, el logo deshace el camino; a los logros, se va con lo demas.
+	 * una cada 0,1 s (como en Hakurei II), mientras crece el anillo; desde los logros, todo por la izquierda y mas corto.
 	 */
 	function place(elapsed:Float)
 	{
@@ -252,13 +252,13 @@ class MainMenuState extends MusicBeatState
 		var others:Float = chosen < 0 ? 1 : Math.max(0, 1 - chosenTime / 0.4);
 
 		// 0 = el logo en su esquina; 1 = donde lo tiene la portada
-		var far:Float = toTitle ? FlxEase.cubeInOut(Math.min(1, leaving / 0.5)) : title ? 1 - FlxEase.cubeInOut(part(t, 0, 0.6)) : 0;
+		var far:Float = title ? 1 - FlxEase.cubeInOut(part(t, 0, 0.6)) : 0;
 		var aside:Float = title ? 0 : -300 * (1 - FlxEase.expoOut(part(t, 0, 0.4)));
-		if (!toTitle) aside -= 300 * out;
+		aside -= 300 * out;
 		for (i => text in logo)
 		{
 			text.setPosition(FlxMath.lerp(LOGO_X, TitleState.LOGO_X, far) + aside, FlxMath.lerp(LOGO_Y, TitleState.LOGO_Y, far) + i * HakureiStyle.LOGO_STEP);
-			text.alpha = (title ? 1 : part(t, 0, 0.13)) * others * (toTitle ? 1 : 1 - out);
+			text.alpha = (title ? 1 : part(t, 0, 0.13)) * others * (1 - out);
 		}
 
 		for (i in 0...OPTIONS.length)
@@ -284,14 +284,12 @@ class MainMenuState extends MusicBeatState
 		version.alpha = here * others;
 	}
 
-	function goBack()
+	/** ESC o la opcion EXIT: el menu sigue detras mientras pregunta. */
+	function askExit()
 	{
 		selectedSomethin = true;
-		FlxG.mouse.visible = false;
-		FlxG.sound.play(Paths.sound('touhou/menu_cancel'));
-		leaving = 0;
-		toTitle = true;
-		new FlxTimer().start(0.52, function(_) seamless(new TitleState()));
+		FlxG.sound.play(Paths.sound('touhou/menu_select'));
+		openSubState(new substates.ExitSubState(() -> selectedSomethin = false));
 	}
 
 	/** Cambio de pantalla sin fundido: la siguiente tiene el mismo fondo. */
@@ -304,6 +302,11 @@ class MainMenuState extends MusicBeatState
 
 	function accept()
 	{
+		if (OPTIONS[curSelected].id == 'exit')
+		{
+			askExit();
+			return;
+		}
 		selectedSomethin = true;
 		FlxG.mouse.visible = false;
 		FlxG.sound.play(Paths.sound('touhou/menu_ok'));

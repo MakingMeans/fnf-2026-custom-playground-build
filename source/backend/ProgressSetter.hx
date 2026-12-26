@@ -80,8 +80,9 @@ class ProgressSetter
 		'danmakuHiScore', 'danmakuPlayer', 'danmakuUses', 'overworldTutorials', 'starShards', 'scenesSeen', // estos dos, desde el 20/12/2026
 		// la historia de Raymond (24/12/2026, backend/Raymond): una partida nueva empieza por ella
 		'raymondPhase', 'raymondName', 'raymondCard', 'raymondCode', 'raymondWrong', 'raymondTries', 'raymondBanned', 'raymondVisit', 'raymondLastBoot',
-		'raymondPerfect', 'raymondCastle', 'raymondChats', 'raymondSaid', 'raymondFall', 'raymondCursedAt', // las charlas de los castillos (backend/RaymondCastles)
-		'raymondFinale', 'raymondParked', 'raymondBad1', 'raymondBad2', 'raymondBad3', 'raymondGood', 'raymondCheated', 'raymondYouAre', 'raymondTriesYouAre', // su final (backend/RaymondFinale)
+		'raymondPerfect', 'raymondCastle', 'raymondChats', 'raymondSaid', 'raymondFall', 'raymondCursedAt', 'starGambleSeen', 'raymondExits', // las charlas de los castillos (backend/RaymondCastles)
+		'raymondFinale', 'raymondParked', 'raymondBad1', 'raymondBad2', 'raymondBad3', 'raymondBad4', 'raymondBad5', 'raymondGood', 'raymondCheated', 'raymondYouAre', 'raymondTriesYouAre', // su final (backend/RaymondFinale)
+		'platformsDone', // los niveles de plataformas de los castillos (25/12/2026, backend/platform/PlatformLevels)
 		'mapEvents', 'mapHints', 'mapFlag', // los eventos vistos, las pistas dadas y la banderita del mapa (25/12/2026)
 		'curses', 'curseWins', 'cursedCard', 'cardUses', 'shopWon', 'shopVisits', 'shopAsked', 'shopKeepsake', 'shopChapters', // las maldiciones y las cuatro tiendas (24/12/2026)
 		'characterFiles', 'fileHurt', 'fileGrudge', // los archivos de personaje (25/12/2026, backend/CharacterFiles)
@@ -106,7 +107,7 @@ class ProgressSetter
 	static final NEW_GAME_KEEPS:Array<String> = ['volume', 'mute', 'fullscreen', 'overworldNumbering', 'pcNotice'];
 
 	/**
-	 * `-newgame` (partida-nueva.bat): todo de cero **menos las opciones** (21/12/2026, el usuario; antes se quedaban tambien los
+	 * `-newgame` (partida-limpia.bat): todo de cero **menos las opciones** (21/12/2026, el usuario; antes se quedaban tambien los
 	 * records, los logros, los codigos y la intro vista). Las teclas van en otro archivo y no se tocan. La copia de antes la hace el
 	 * .bat. Escribe RESULT_FILE.
 	 */
@@ -127,6 +128,39 @@ class ProgressSetter
 		kept.sort(Reflect.compare);
 		report.push('');
 		report.push('Se quedan (las opciones): ${kept.join(', ')}');
+		if (Main.isTestRun()) report.push('(prueba con -mute: la partida real NO se ha escrito)');
+		File.saveContent(RESULT_FILE, report.join('\n') + '\n');
+		return true;
+	}
+
+	/**
+	 * `-fullgame` (partida-100.bat, el usuario, 25/12/2026): todo hecho, como tras el final bueno. Es la partida del evento f10 (data/save_events.json: mundos,
+	 * estrellas, cartas, key items, almas, tiendas y duelos) mas lo que se consigue fuera del mapa: los finales malos, los codigos, las canciones escondidas, los
+	 * niveles de plataformas y los logros. Los records de las canciones, sin tocar. La copia de antes la hace el .bat. Escribe RESULT_FILE.
+	 */
+	@:access(backend.EventSave)
+	public static function fullGame():Bool
+	{
+		var data:Dynamic = FlxG.save.data;
+		EventSave.fill('f10');
+		data.overworldXP = 99999;
+		data.soulsHeard = [for (soul in Souls.ALL) soul.id];
+		for (i in 1...6) Reflect.setField(data, 'raymondBad$i', 1);
+		data.starGambleSeen = true;
+		data.platformsDone = backend.platform.PlatformLevels.castles();
+		for (entry in states.CodesState.loadCodes())
+		{
+			var code:String = states.CodesState.normalize(Std.string(entry.code));
+			if (!states.CodesState.gottenCodes().contains(code)) data.gottenCodes = states.CodesState.gottenCodes().concat([code]);
+			if (entry.action == 'song' && entry.value != null) states.CodesState.unlockCodeSong(Std.string(entry.value));
+		}
+		Achievements.load();
+		data.achievementsUnlocked = Achievements.achievementsUnlocked = [for (name in Achievements.achievements.keys()) name];
+		Reflect.deleteField(data, 'overworldPosition'); // en W1
+		FlxG.save.flush();
+		var report:Array<String> = ['Partida al 100 %:', '  star power ${OverworldData.starPower()}', '  cartas ${(data.cards : Array<String>).length}, key items ${(data.keyItems : Array<String>).length}, almas ${Souls.found().length}',
+			'  codigos ${states.CodesState.gottenCodes().length}, logros ${(data.achievementsUnlocked : Array<String>).length}',
+			'  canciones aun cerradas en Freeplay: ${Raymond.lockedSongs().concat(Shops.lockedSongs()).concat(StarGamble.lockedSongs()).concat(states.CodesState.lockedCodeSongs())}'];
 		if (Main.isTestRun()) report.push('(prueba con -mute: la partida real NO se ha escrito)');
 		File.saveContent(RESULT_FILE, report.join('\n') + '\n');
 		return true;

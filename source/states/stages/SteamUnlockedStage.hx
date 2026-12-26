@@ -617,10 +617,10 @@ class SteamUnlockedStage extends BikiniStage
 		if (!singing && !play.paused)
 		{
 			var c:Controls = Controls.instance;
-			var left:Bool = c.pressed('note_left');
-			var right:Bool = c.pressed('note_right');
-			var up:Bool = c.pressed('note_up');
-			var down:Bool = c.pressed('note_down');
+			var left:Bool = c.pressed('soul_left');
+			var right:Bool = c.pressed('soul_right');
+			var up:Bool = c.pressed('soul_up');
+			var down:Bool = c.pressed('soul_down');
 			if (left || right || up || down) manualMove = true;
 			if (play.autoMechanics && !manualMove && !noDodge)
 			{

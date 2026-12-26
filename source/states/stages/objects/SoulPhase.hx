@@ -1,6 +1,5 @@
 package states.stages.objects;
 
-import backend.CardLife;
 import flixel.math.FlxRandom;
 import flixel.math.FlxRect;
 import openfl.geom.Point;
@@ -10,8 +9,7 @@ import openfl.geom.Rectangle;
 import states.stages.HeatwaveStage.HeatwaveBattleBox;
 
 /**
- * La fase del alma de Undertale de Cat Patella (21/12/2026, respuesta del usuario P4: «karma y alma, esquivar cuando no canta BF,
- * como en Heatwave»). Heatwave (HeatwaveStage) lleva su batalla dentro de un escenario de 1.900 lineas con camaras propias; esto es
+ * La fase del alma de Undertale de Cat Patella (21/12/2026, respuesta del usuario P4: esquivar cuando no canta BF, como en Heatwave). Heatwave (HeatwaveStage) lleva su batalla dentro de un escenario de 1.900 lineas con camaras propias; esto es
  * una version corta y sin camaras nuevas: una caja de Undertale en el centro de la pantalla (camOther, que no se apaga con el HUD),
  * el alma roja que se mueve con las cuatro flechas y huesos que cruzan la caja con un hueco por donde pasar.
  *
@@ -24,19 +22,19 @@ import states.stages.HeatwaveStage.HeatwaveBattleBox;
  *    (la parte del escenario de Sans). Con la caja puesta, las flechas valen para mover el alma, no para cantar: se fuerza el
  *    ghost tapping (como Heatwave) y se restaura al acabar o al salir del juego.
  *  - Los ataques: un patron cada dos pulsos o mas (`every`), siempre telegrafiados (se ven entrar antes de tocar el alma).
- *  - Un golpe (alma dentro del hueso, con una zona de choque de 8x8) da karma (`play.addKarma`), no quita vida de golpe, y deja
- *    0,7 s de invulnerabilidad con el alma parpadeando. Cuenta en `play.attackHits` (mision 'nohit'). La carta roja los anula
- *    (`CardLife.poison`, como en Heatwave). Con el bot el alma no se mueve, y los golpes suenan pero no dan nada.
+ *  - Un golpe (alma dentro del hueso, con una zona de choque de 12x12) quita `damage` de vida y deja 0,7 s de invulnerabilidad con el alma
+ *    parpadeando. Cuenta en `play.attackHits` (misiones 'nohit' y 'dodge'). **Ninguna carta ayuda** (decision del usuario, 24/12/2026).
+ *    Desde el 25/12/2026 (suyo) quita el doble: un cuarto de la barra, 20 % en Cat Patella y 30 % en las tres mas duras.
+ *  - Se mueve con sus propias teclas (`soul_*`, 25/12/2026, suyo): Options > Controls, SOUL.
  * El escenario llama a `update(elapsed)` cada fotograma.
  *
- * 24/12/2026: la usan tambien The Uprising, Thermal Shock, Blackened y Cataclysm. Con `damage` puesto, un golpe quita esa vida de una vez (sin karma) y
- * **ninguna carta ayuda** (decision del usuario): ni la roja. Los golpes van igual a `attackHits` (mision 'dodge').
+ * 24/12/2026: la usan tambien The Uprising, Thermal Shock, Blackened y Cataclysm.
  *
  * 24/12/2026 (PLAN_CORRECCIONES_24-12, seccion 6): cinco modos, como en Undertale, cada cancion con los suyos (`forSong`):
  *  - 'red', libre. Ademas de los blancos, ataques celestes (no moverse) y naranjas (no pararse): `SoulAttack.kind`.
  *  - 'blue', con gravedad: se salta con la direccion contraria al suelo (mas alto si se mantiene), y el suelo puede cambiar de pared ('slam').
  *  - 'green', quieta en una caja pequena: un escudo hacia uno de los cuatro lados para las lanzas; las amarillas cambian de lado al final.
- *  - 'yellow', boca abajo y libre: dispara hacia arriba con la tecla de esquivar (ESPACIO).
+ *  - 'yellow', boca abajo y libre: dispara hacia arriba con `soul_shoot` (ESPACIO).
  *  - 'purple', por tres hilos: arriba y abajo cambian de hilo.
  * Los dibujos y sonidos, de Undertale (tools/build_soul_art.py); los patrones, nuestros. Con el bot, el alma esquiva sola mirando un segundo adelante
  * (`think`), que es como se comprueba que todo se puede esquivar; con -nododge se queda quieta.
@@ -55,8 +53,6 @@ class SoulPhase
 	static inline final SOUL_HIT:Int = 12;
 	static inline final SOUL_SPEED:Float = 210;
 	static inline final INVIS:Float = 0.7;
-	/** El karma que da un golpe (un fallo normal, 0,16). */
-	static inline final HIT_KARMA:Float = 0.12;
 	static inline final BONES:String = 'gorefield/stages/patella/soul/';
 	/** Los huesos se dibujan al doble: 10 px de dibujo, 20 en pantalla (la caña, 12). */
 	static inline final BONE_SCALE:Int = 2;
@@ -83,10 +79,10 @@ class SoulPhase
 	static inline final RELOAD:Float = 0.22;
 	/** Lo que se explica encima de la caja la primera vez que sale cada modo. */
 	static final HELP:Map<String, String> = [
-		'red' => 'MOVE THE SOUL WITH YOUR NOTE KEYS!',
+		'red' => 'MOVE THE SOUL WITH {move}!',
 		'blue' => 'JUMP AWAY FROM THE FLOOR! HOLD TO JUMP HIGHER!',
-		'green' => 'BLOCK THE ARROWS WITH YOUR NOTE KEYS!\n~YELLOW ONES SWITCH SIDES!~',
-		'yellow' => 'MOVE WITH YOUR NOTE KEYS\nAND SHOOT WITH SPACE!',
+		'green' => 'BLOCK THE ARROWS WITH {move}!\n~YELLOW ONES SWITCH SIDES!~',
+		'yellow' => 'MOVE WITH {move}\nAND SHOOT WITH {shoot}!',
 		'purple' => 'UP AND DOWN TO CHANGE STRINGS!'
 	];
 	static inline final RULES:String = '@BLUE: DO NOT MOVE!@   #ORANGE: KEEP MOVING!#';
@@ -98,8 +94,8 @@ class SoulPhase
 	/** Los huecos [inicio, fin] en segundos de cancion (se buscan en el primer fotograma, cuando ya estan los bloques «!»). */
 	public var windows:Array<Array<Float>>;
 
-	/** Mas de 0: lo que quita un golpe (la barra entera es 2), en vez de dar karma. */
-	public var damage:Float = 0;
+	/** Lo que quita un golpe (la barra entera es 2). */
+	public var damage:Float = 0.5;
 	/** Si sus golpes cuentan para la mision de no dejarse dar. */
 	public var counts:Bool = true;
 	/** Como de rapido van los ataques. */
@@ -122,7 +118,6 @@ class SoulPhase
 
 	var play:PlayState;
 	var cam:FlxCamera;
-	var cards:CardLife;
 	var box:HeatwaveBattleBox;
 	/** El angulo y el tamano a los que va la caja (entra de 50x50 girada 90 grados y sale igual). */
 	var boxAlpha:Float = 0;
@@ -177,7 +172,6 @@ class SoulPhase
 	{
 		this.play = play;
 		this.cam = cam;
-		cards = new CardLife();
 		random = new FlxRandom(640);
 		oldGhost = ClientPrefs.data.ghostTapping;
 
@@ -207,7 +201,7 @@ class SoulPhase
 			spr.visible = false;
 			play.add(spr);
 		}
-		help = new FlxText(0, box.y, FlxG.width, 'MOVE THE SOUL WITH YOUR NOTE KEYS!', 30);
+		help = new FlxText(0, box.y, FlxG.width, '', 30);
 		help.setFormat(Paths.font('vcr.ttf'), 30, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		help.borderSize = 3;
 		help.scrollFactor.set();
@@ -290,8 +284,13 @@ class SoulPhase
 		}
 	}
 
+	/** Con las teclas (o los botones del mando) que tenga puestas para el alma. */
+	static function helpText(mode:String):String
+		return HELP[mode].replace('{move}', backend.DanmakuKeys.move('soul')).replace('{shoot}', backend.InputFormatter.actionName('soul_shoot').toUpperCase());
+
 	function open(start:Float)
 	{
+		raise();
 		// se entra a mitad (la jeringa de Return by Death o un punto de control): los ataques, desde ahora, no todos los atrasados de golpe
 		var now:Float = Conductor.songPosition / 1000;
 		if (now - start > 0.5) start = now;
@@ -330,7 +329,7 @@ class SoulPhase
 		help.visible = help2.visible = first;
 		if (first)
 		{
-			help.applyMarkup(backend.InputFormatter.withDodge(HELP[mode]), [new FlxTextFormatMarkerPair(new FlxTextFormat(0xFFFFE34A), '~')]);
+			help.applyMarkup(helpText(mode), [new FlxTextFormatMarkerPair(new FlxTextFormat(0xFFFFE34A), '~')]);
 			// en la verde las lanzas llegan de los cuatro lados: el texto, a la izquierda y por encima de la que viene de ahi
 			help.fieldWidth = mode == 'green' ? 470 : FlxG.width;
 			help.x = mode == 'green' ? 60 : 0;
@@ -339,6 +338,18 @@ class SoulPhase
 		}
 		forceGhost(true);
 		FlxG.sound.play(Paths.sound('dustin/soul_transformation'), 0.4);
+	}
+
+	/** La caja, el alma y sus textos, por encima de todo lo que se haya puesto despues de crearlos: la segunda cinematica de Cataclysm es un
+		video a pantalla completa en esta camara, que se carga a mitad de cancion y dejaba la seccion entera sin verse (25/12/2026). El negro de
+		`shade` queda entre el video y la caja. */
+	function raise()
+	{
+		for (spr in [shade, (box : FlxSprite)].concat(strings).concat([soul, shield, help, help2]))
+		{
+			play.remove(spr, true);
+			play.add(spr);
+		}
 	}
 
 	/** Ese modo lleva ataques celestes o naranjas en esta cancion. */
@@ -420,8 +431,8 @@ class SoulPhase
 		var bot:Bool = play.autoMechanics;
 		if (bot) hurtTest ? {botX = botY = 0; botHold = 0;} : think(elapsed);
 		var c:Controls = Controls.instance;
-		var dx:Int = bot ? botX : (c.pressed('note_right') ? 1 : 0) - (c.pressed('note_left') ? 1 : 0);
-		var dy:Int = bot ? botY : (c.pressed('note_down') ? 1 : 0) - (c.pressed('note_up') ? 1 : 0);
+		var dx:Int = bot ? botX : (c.pressed('soul_right') ? 1 : 0) - (c.pressed('soul_left') ? 1 : 0);
+		var dy:Int = bot ? botY : (c.pressed('soul_down') ? 1 : 0) - (c.pressed('soul_up') ? 1 : 0);
 		switch (mode)
 		{
 			case 'blue': moveBlue(elapsed, dx, dy, bot);
@@ -433,7 +444,7 @@ class SoulPhase
 				soul.y = FlxMath.bound(soul.y + dy * k * SOUL_SPEED * SY * elapsed, innerRect.y, innerRect.bottom - SOUL_SIZE);
 		}
 		moving = Math.abs(soul.x - oldX) + Math.abs(soul.y - oldY) > 0.01;
-		if (mode == 'yellow') shoot(elapsed, bot || c.pressed('dodge'));
+		if (mode == 'yellow') shoot(elapsed, bot || c.pressed('soul_shoot'));
 
 		// los patrones, y ninguno en el ultimo segundo y medio
 		if (mode == 'green') while (nextSpear - 1.2 <= t && nextSpear < w[1] - 0.5)
@@ -595,7 +606,7 @@ class SoulPhase
 			var next:SoulAttack = nextArrow();
 			if (next != null && !hurtTest) facing = next.turns ? (next.side + 2) % 4 : next.side;
 		}
-		else for (i => key in ['note_down', 'note_left', 'note_up', 'note_right'])
+		else for (i => key in ['soul_down', 'soul_left', 'soul_up', 'soul_right'])
 			if (c.justPressed(key)) facing = i;
 		var x:Float = FlxG.width / 2, y:Float = FlxG.height / 2;
 		shield.setGraphicSize(facing == LEFT || facing == RIGHT ? 6 : 64, facing == LEFT || facing == RIGHT ? 64 : 6);
@@ -794,7 +805,7 @@ class SoulPhase
 	function movePurple(elapsed:Float, dx:Int, c:Controls, bot:Bool)
 	{
 		if (bot) string = Std.int(FlxMath.bound(string + botY, 0, 2));
-		else string = Std.int(FlxMath.bound(string + (c.justPressed('note_down') ? 1 : 0) - (c.justPressed('note_up') ? 1 : 0), 0, 2));
+		else string = Std.int(FlxMath.bound(string + (c.justPressed('soul_down') ? 1 : 0) - (c.justPressed('soul_up') ? 1 : 0), 0, 2));
 		soul.x = FlxMath.bound(soul.x + dx * SOUL_SPEED * SX * elapsed, innerRect.x, innerRect.right - SOUL_SIZE);
 		var to:Float = stringY(string);
 		var most:Float = 900 * elapsed;
@@ -951,15 +962,8 @@ class SoulPhase
 			botHits++;
 			return;
 		}
-		if (damage > 0) // sin cartas que valgan
-		{
-			if (counts) play.attackHits++;
-			play.health -= damage * play.healthLoss;
-			return;
-		}
-		if (cards.poison(1) == 0) return; // carta roja: lo que no hay que tocar no hace nada
-		play.attackHits++;
-		play.addKarma(HIT_KARMA * play.healthLoss);
+		if (counts) play.attackHits++;
+		play.health -= damage * play.healthLoss; // sin cartas que valgan
 	}
 
 	// ------------------------------------------------------------------ los patrones
@@ -1287,7 +1291,6 @@ class SoulPhase
 	public static function forSong(play:PlayState, cam:FlxCamera, song:String):SoulPhase
 	{
 		var soul:SoulPhase = new SoulPhase(play, cam);
-		soul.damage = 0.25;
 		soul.windows = states.stages.extras.SongExtras.zones(song, 'soul').map(z -> [z[0] / 1000, z[1] / 1000]);
 		switch (song)
 		{
@@ -1295,14 +1298,14 @@ class SoulPhase
 				soul.modes = ['blue'];
 				soul.patterns['blue'] = ['hop', 'slam', 'gate', 'slam', 'twin'];
 			case 'thermal-shock':
-				soul.damage = 0.3;
+				soul.damage = 0.6;
 				soul.patterns['red'] = ['iceRow', 'fireRow', 'rain', 'iceFire', 'ring', 'fireRow', 'iceRow', 'rain'];
 			case 'blackened':
-				soul.damage = 0.3;
+				soul.damage = 0.6;
 				soul.modes = ['yellow'];
 				soul.lies = ['IT WAS YOU', 'I SAW NOTHING', 'NO WITNESSES', 'I WAS ASLEEP', 'I NEVER LIE', 'NOT MY NOTE'];
 			case 'cataclysm':
-				soul.damage = 0.3;
+				soul.damage = 0.6;
 				soul.modes = ['red', 'blue', 'green', 'red'];
 				soul.patterns['blue'] = ['hop', 'gate', 'slam', 'twin'];
 			case 'cornered': soul.modes = ['green'];

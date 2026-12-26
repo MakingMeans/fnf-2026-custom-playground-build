@@ -11,6 +11,9 @@ import backend.WeekData;
  */
 class QuickSongState extends MusicBeatState
 {
+	/** `-star-gamble <estrellas>`: Star Gamble como en la historia de W12, con esas estrellas (menos de 0: no). */
+	public static var gambleStars:Int = -1;
+
 	var song:String;
 
 	public function new(song:String)
@@ -22,6 +25,14 @@ class QuickSongState extends MusicBeatState
 	override function create()
 	{
 		super.create();
+
+		if (gambleStars >= 0)
+		{
+			FlxTransitionableState.skipNextTransIn = true;
+			backend.StarGamble.begin(gambleStars);
+			gambleStars = -1;
+			return;
+		}
 
 		if (!prepare(song))
 		{

@@ -62,14 +62,15 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
   en rosa, que gira despacio y late con la música; dentro, la visión, recortada en círculo para no tapar sus letras.
 - Arriba a la izquierda, «Friday Night Funkin'» y «♪ Playground 2026» en rosa. Debajo, la lista grande (Airnt 44): la elegida en rosa y 25 px a la
   derecha; las demás, blancas al 60 %. Debajo del anillo, la descripción de la opción; abajo a la derecha, la versión.
-- Opciones: Story Mode, Freeplay, Codes, **Danmakus** (era Extras hasta el 25/12/2026; por dentro sigue siendo `extras`), Achievements, Credits y Options (Mods se quitó el 18/12/2026). **Credits no sale hasta ver un final** (`credits.md`). Arriba y abajo, la rueda o el ratón las cambian.
+- Opciones: Story Mode, Freeplay, Codes, **Danmakus** (era Extras hasta el 25/12/2026; por dentro sigue siendo `extras`), Achievements, Credits, Options y **Exit** (25/12/2026; Mods se quitó el 18/12/2026). **Credits no sale hasta ver un final** (`credits.md`). Arriba y abajo, la rueda o el ratón las cambian.
 - Las opciones con varias visiones se turnan solas cada 4,2 s; izquierda y derecha las pasan a mano.
 - **Llegada desde la portada** (`fromTitle`): el logo va del centro a su esquina (0,6 s) y las opciones entran detrás desde muy a la izquierda, una cada
   0,1 s, como en Hakurei II, mientras el anillo crece hasta su sitio. Desde los logros, todo por la izquierda y más corto. Detrás de un fundido, ya montado.
 - Al elegir, la opción parpadea y todo lo demás se desvanece, también el anillo y la visión, que no cambia de tamaño (decisión del usuario, 18/12/2026);
   se entra con el fundido de siempre. A los logros,
-  el menú se aparta a la izquierda y se pasa sin fundido. ESC vuelve a la portada también sin fundido: el logo deshace
-  el camino mientras se va lo demás (0,5 s), y allí aparecen los kanjis y «Press Enter».
+  el menú se aparta a la izquierda y se pasa sin fundido.
+- **Exit, y también ESC** (él, 25/12/2026: ESC ya no repite la intro): `ExitSubState` pregunta «¿seguro?» en un cuadro de Undertale. Con «sí», y si la primera sesión de Raymond ya ha pasado, ella dice, sin
+  dibujo, que lo estará esperando (`exit_first` la primera vez y `exit` después, en `raymond/script.json`), y el juego se cierra.
 
 ### Logros
 

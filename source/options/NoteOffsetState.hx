@@ -1,6 +1,7 @@
 package options;
 
 import backend.StageData;
+import backend.MenuSfx;
 import objects.Character;
 import objects.Bar;
 import flixel.addons.display.shapes.FlxShapeCircle;
@@ -401,6 +402,7 @@ class NoteOffsetState extends MusicBeatState
 
 		if(controls.BACK)
 		{
+			MenuSfx.back();
 			if(zoomTween != null) zoomTween.cancel();
 			if(beatTween != null) beatTween.cancel();
 

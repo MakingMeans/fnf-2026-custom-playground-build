@@ -700,7 +700,6 @@ def sounds():
     t = time(.5); sound('w2x/splat.ogg', peak(band(len(t), 420, .7) * np.exp(-t * 14) + .5 * band(len(t), 1500, .6) * np.exp(-t * 30), .8))
     t = time(.5); sound('wl/break.ogg', peak(band(len(t), 4200, .5) * sum(np.where(t > d, np.exp(-np.maximum(0, t - d) * 40), 0) for d in (0, .05, .09, .17)) + .4 * sweep(500 * np.exp(-t * 6) + 90) * np.exp(-t * 9), .6))
     t = time(.3); hit = sum(np.where(t > d, np.exp(-np.maximum(0, t - d) * k), 0) * g for d, k, g in ((0, 170, .7), (.010, 170, .8), (.019, 42, 1)))
-    sound('w3x/clap.ogg', peak(band(len(t), 1500, .55) * hit, .85))
 
     # Return by Death: la cinta que rebobina (chirridos que suben y bajan muy deprisa, con soplido)
     t = time(1.5)

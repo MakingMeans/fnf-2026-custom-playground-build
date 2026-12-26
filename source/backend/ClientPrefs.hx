@@ -122,6 +122,13 @@ class ClientPrefs {
 		'dodge'			=> [SPACE], // esquivar (Last Course, chaos...)
 		'attack'		=> [SHIFT], // atacar (Crossed Out de Indie Cross)
 
+		// el alma de las secciones de Undertale (SoulPhase, HeatwaveStage; 25/12/2026): antes iba con las notas y ESPACIO
+		'soul_up'		=> [UP, W],
+		'soul_left'		=> [LEFT, A],
+		'soul_down'		=> [DOWN, S],
+		'soul_right'	=> [RIGHT, D],
+		'soul_shoot'	=> [SPACE, Z],
+
 		// minijuego danmaku de los castillos (DanmakuState)
 		'dm_up'			=> [UP, W],
 		'dm_left'		=> [LEFT, A],
@@ -142,6 +149,13 @@ class ClientPrefs {
 		'ow_inventory'	=> [I, E],
 		'ow_map'		=> [M], // el mapa (25/12/2026). Sin NONE, como la de abajo
 		'ow_levels'		=> [L], // la lista de niveles del mundo (20/12/2026). Sin NONE: NONE cuenta como pulsada si no se pulsa nada
+
+		// niveles de plataformas (PlatformState, 25/12/2026): dos manos con WASD, espacio y mayusculas, o con flechas, Z y X
+		'pf_left'		=> [A, LEFT],
+		'pf_right'		=> [D, RIGHT],
+		'pf_down'		=> [S, DOWN],
+		'pf_jump'		=> [SPACE, Z],
+		'pf_run'		=> [SHIFT, X],
 
 		'volume_mute'	=> [ZERO],
 		'volume_up'		=> [NUMPADPLUS, PLUS],
@@ -175,6 +189,11 @@ class ClientPrefs {
 		'dodge'			=> [LEFT_SHOULDER, RIGHT_SHOULDER],
 		'attack'		=> [LEFT_TRIGGER],
 
+		'soul_up'		=> [DPAD_UP, LEFT_STICK_DIGITAL_UP],
+		'soul_left'		=> [DPAD_LEFT, LEFT_STICK_DIGITAL_LEFT],
+		'soul_down'		=> [DPAD_DOWN, LEFT_STICK_DIGITAL_DOWN],
+		'soul_right'	=> [DPAD_RIGHT, LEFT_STICK_DIGITAL_RIGHT],
+		'soul_shoot'	=> [A, RIGHT_SHOULDER],
 		'dm_up'			=> [DPAD_UP, LEFT_STICK_DIGITAL_UP],
 		'dm_left'		=> [DPAD_LEFT, LEFT_STICK_DIGITAL_LEFT],
 		'dm_down'		=> [DPAD_DOWN, LEFT_STICK_DIGITAL_DOWN],
@@ -191,7 +210,12 @@ class ClientPrefs {
 		'ow_explore'	=> [Y, RIGHT_STICK_CLICK],
 		'ow_inventory'	=> [X, LEFT_STICK_CLICK],
 		'ow_levels'		=> [LEFT_TRIGGER],
-		'ow_map'		=> [RIGHT_TRIGGER]
+		'ow_map'		=> [RIGHT_TRIGGER],
+		'pf_left'		=> [DPAD_LEFT, LEFT_STICK_DIGITAL_LEFT],
+		'pf_right'		=> [DPAD_RIGHT, LEFT_STICK_DIGITAL_RIGHT],
+		'pf_down'		=> [DPAD_DOWN, LEFT_STICK_DIGITAL_DOWN],
+		'pf_jump'		=> [A],
+		'pf_run'		=> [X, RIGHT_TRIGGER]
 	];
 	public static var defaultKeys:Map<String, Array<FlxKey>> = null;
 	public static var defaultButtons:Map<String, Array<FlxGamepadInputID>> = null;
@@ -339,7 +363,8 @@ class ClientPrefs {
 	{
 		if(!customDefaultValue) defaultValue = defaultData.gameplaySettings.get(name);
 		#if debug if (Raymond.playing && Raymond.BOT && name == 'botplay') return true; #end
-		if (Raymond.playing) return defaultValue; // su cancion se juega tal cual, sin botplay ni modificadores
+		#if debug if (StarGamble.story && StarGamble.BOT && name == 'botplay') return true; #end
+		if (Raymond.playing || StarGamble.story) return defaultValue; // su cancion se juega tal cual, sin botplay ni modificadores
 		return /*PlayState.isStoryMode ? defaultValue : */ (data.gameplaySettings.exists(name) ? data.gameplaySettings.get(name) : defaultValue);
 	}
 

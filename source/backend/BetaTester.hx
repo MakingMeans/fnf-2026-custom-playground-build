@@ -30,8 +30,8 @@ class BetaTester
 	static final MINUTES:Float = number('-beta-minutes', 40);
 	/** Tras tantas muertes seguidas en una cancion la deja y prueba otra cosa. */
 	static inline final GIVE_UP:Int = 4;
-	/** Notas que se pueden dejar pasar pero son buenas: las esmeraldas de Chaos y el hielo de Thermal Shock. */
-	static final WORTH:Array<String> = ['emerald', 'Ice Arrow'];
+	/** Notas que se pueden dejar pasar pero son buenas: las esmeraldas de Chaos, el hielo de Thermal Shock y las estrellas de Star Gamble. */
+	static final WORTH:Array<String> = ['emerald', 'Ice Arrow', 'SG Star'];
 	/** Y tras tantas en total se le da por superada, para poder seguir: es lo que hay que mirar. */
 	static inline final HOPELESS:Int = 9;
 	/** Cuantas veces repite un nivel para sacarle las estrellas que le faltan. */
@@ -206,6 +206,10 @@ class BetaTester
 		return null;
 	}
 
+	/** El game over de siempre, o la pantalla de fallo de Star Gamble. */
+	static function deathScreen(name:String):Bool
+		return name.indexOf('GameOver') > -1 || name == 'StarGambleOver';
+
 	static function nextTrial()
 	{
 		if (lab.length < 1) quit('laboratorio acabado', 4);
@@ -225,15 +229,18 @@ class BetaTester
 		for (id in some(trial[5])) Curses.give(id);
 		PlayState.startOnTime = 0;
 		trialNode = find(trial[0]);
-		if (trialNode == null)
+		if (trialNode != null)
 		{
-			note('LAB ${trial[0]}: no esta en el mapa');
+			states.OverworldState.curWorld = trialNode.world;
+			var error:String = states.OverworldState.prepareSong(trialNode.node);
+			if (error != null) note('LAB error $error');
+		}
+		else if (!states.QuickSongState.prepare(trial[0])) // las que no tienen nodo, como en Freeplay
+		{
+			note('LAB ${trial[0]}: no existe');
 			nextTrial();
 			return;
 		}
-		states.OverworldState.curWorld = trialNode.world;
-		var error:String = states.OverworldState.prepareSong(trialNode.node);
-		if (error != null) note('LAB error $error');
 		PlayState.startOnTime = Std.parseFloat(trial[1]) * 1000;
 		LoadingState.prepareToSong();
 		flixel.addons.transition.FlxTransitionableState.skipNextTransIn = true;
@@ -265,12 +272,13 @@ class BetaTester
 		}
 		var whole:Bool = trial[2] == 'todo'; // la cancion entera, y que estrellas da
 		if (Sys.time() - trialAt > (whole ? 420 : 150)) endTrial('ATASCADO en $name');
-		else if (name.indexOf('GameOver') > -1) endTrial('MUERE');
+		else if (deathScreen(name)) endTrial('MUERE');
 		else if (name == 'ErrorState') endTrial('ERROR');
 		else if (name == 'PlayState')
 		{
 			var play:PlayState = cast FlxG.state;
 			if (whole && !play.endingSong) scene(play);
+			else if (whole && trialNode == null) endTrial('acaba');
 			else if (whole)
 			{
 				var stats = play.songStats();
@@ -309,7 +317,7 @@ class BetaTester
 			since = Sys.time();
 			cool = 0.6;
 			if (name == 'ErrorState') note('ERROR en pantalla: ${songLast}');
-			if (name.indexOf('GameOver') > -1) died();
+			if (deathScreen(name)) died();
 		}
 		cool -= FlxG.elapsed;
 		var stuck:Float = Sys.time() - since;
@@ -325,9 +333,8 @@ class BetaTester
 			case 'OverworldState', 'LoadingState': // el mapa pregunta el mismo (`map`)
 			case 'PlayState': scene(cast top);
 			case 'PreSongSubState': preSong(cast top);
-			case 'SwitchRoomState':
-				var room:states.SwitchRoomState = cast top;
-				@:privateAccess if (!room.pressed) room.press();
+			case 'PlatformState':
+				(cast top : states.PlatformState).skip(); // saltar bien no es lo suyo: que se puede pasar lo prueba tools/platform_check
 				press('ow_accept', 1);
 			case 'SoulNoteSubState': press('ow_accept', 1.5);
 			case 'ItemGetSubState': press(stuck > 12 ? 'ow_back' : 'ow_accept', 0.8);
@@ -338,7 +345,7 @@ class BetaTester
 			case 'DanmakuState': danmaku(cast top);
 			case 'MainMenuState', 'TitleState', 'FlashingState': press('accept', 1);
 			default:
-				if (name.indexOf('GameOver') > -1) lost();
+				if (deathScreen(name)) lost();
 				else
 				{
 					press('accept', 0.9);
@@ -579,6 +586,14 @@ class BetaTester
 	{
 		var tired:Bool = remembered('row', songLast) >= GIVE_UP;
 		trace('BETA lost ${songLast}: seguidas ${remembered('row', songLast)}, ${tired ? 'vuelve al mapa' : 'reintenta'}');
+		var gamble:substates.StarGambleOver = Std.downcast(FlxG.state.subState, substates.StarGambleOver);
+		if (gamble != null && StarGamble.story && tired) // ahi no hay BACK: se rinde
+		{
+			if (!gamble.givingUp) return press('ui_right', 0.5);
+			remember('row', songLast, 0);
+			note('  se rinde en Star Gamble');
+			return press('accept', 2.5);
+		}
 		press(tired ? 'back' : 'accept', 2.5);
 	}
 
@@ -686,7 +701,7 @@ class BetaTester
 			case 'talk': press('ow_accept', 0.5);
 			default: // una pregunta
 				if (state.typing()) press('ow_accept', 0.4);
-				else if (state.view.choice == 0 && state.view.qty == null) press('ow_right', 0.4);
+				else if (state.view.choice == 0) press('ow_right', 0.4);
 				else press('ow_accept', 0.8);
 		}
 	}

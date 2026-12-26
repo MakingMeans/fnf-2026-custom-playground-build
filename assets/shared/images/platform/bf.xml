@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bfsmwpixel.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="MarioVictory0000" x="0" y="0" width="25" height="25" frameX="2" frameY="1" frameWidth="21" frameHeight="22"/>
+	<SubTexture name="MarioRight0000" x="40" y="50" width="20" height="24" frameX="2" frameY="2" frameWidth="16" frameHeight="22"/>
+	<SubTexture name="MarioRight0001" x="20" y="50" width="20" height="25" frameX="2" frameY="1" frameWidth="16" frameHeight="22"/>
+	<SubTexture name="MarioLeft0000" x="60" y="50" width="20" height="24" frameX="2" frameY="2" frameWidth="16" frameHeight="22"/>
+	<SubTexture name="MarioLeft0001" x="86" y="0" width="19" height="25" frameX="1" frameY="1" frameWidth="16" frameHeight="22"/>
+	<SubTexture name="MarioJumpRight0000" x="41" y="25" width="20" height="25" frameX="2" frameY="1" frameWidth="16" frameHeight="22"/>
+	<SubTexture name="MarioJumpRight0001" x="105" y="0" width="20" height="23" frameX="2" frameY="-1" frameWidth="16" frameHeight="22"/>
+	<SubTexture name="MarioIdle0000" x="20" y="50" width="20" height="25" frameX="2" frameY="1" frameWidth="16" frameHeight="22"/>
+	<SubTexture name="MarioFront0000" x="105" y="23" width="18" height="25" frameX="2" frameY="1" frameWidth="16" frameHeight="22"/>
+	<SubTexture name="MarioDuck0000" x="105" y="73" width="19" height="18" frameX="1" frameY="-6" frameWidth="16" frameHeight="22"/>
+	<SubTexture name="MarioBack0000" x="105" y="48" width="18" height="25" frameX="2" frameY="1" frameWidth="16" frameHeight="22"/>
+	<SubTexture name="MarioHiiya0000" x="67" y="0" width="19" height="27" frameX="2" frameY="7" frameWidth="15" frameHeight="25"/>
+	<SubTexture name="MarioHold0000" x="0" y="50" width="20" height="25" frameX="2" frameY="1" frameWidth="16" frameHeight="21"/>
+	<SubTexture name="MarioOh0000" x="0" y="75" width="22" height="21" frameX="0" frameY="-3" frameWidth="18" frameHeight="17"/>
+	<SubTexture name="MarioThrow0000" x="21" y="25" width="20" height="25" frameX="2" frameY="1" frameWidth="16" frameHeight="21"/>
+	<SubTexture name="MarioJumpRunRight0000" x="46" y="0" width="21" height="25" frameX="2" frameY="2" frameWidth="17" frameHeight="21"/>
+	<SubTexture name="MarioRunRight0000" x="25" y="0" width="21" height="25" frameX="2" frameY="2" frameWidth="17" frameHeight="21"/>
+	<SubTexture name="MarioRunRight0001" x="0" y="25" width="21" height="25" frameX="2" frameY="1" frameWidth="17" frameHeight="21"/>
+</TextureAtlas>

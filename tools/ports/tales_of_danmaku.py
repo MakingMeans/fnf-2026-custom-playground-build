@@ -12,8 +12,6 @@ Escribe (y lo copia a las builds que existan):
   assets/shared/images/danmaku/spell_vignette.png   vineta radial de las cartas (0 -> 0,4 de negro)
   assets/fonts/sburbits.ttf, PressStart2P-Regular.ttf
   assets/shared/images/danmaku/effects/bosscharge, bosshurt, destruction.png    efectos del jefe
-  assets/shared/sounds/danmaku/menu_pause, menu_move, menu_select, gameover, boss_charge.ogg   sonidos (menus, carga)
-                                                    (con el ffmpeg de Krita)
 
 Lo demas (jugables, enemigos, balas, retratos y los fondos de cada nivel, con el color de su mundo) lo hace
 tools/build_danmaku.py. Necesita Pillow y numpy.
@@ -35,8 +33,6 @@ BUILDS = [os.path.join(ROOT, 'export', b, 'windows', 'bin', 'assets') for b in (
 FIELD_W, FIELD_H = 320, 352
 FRAME_DIM = 0.42   # el bosque rojo del marco, oscurecido
 FFMPEG = 'C:/Program Files/Krita (x64)/bin/ffmpeg.exe'
-SFX = {'pause': 'menu_pause', 'highlight': 'menu_move', 'select': 'menu_select', 'gameover': 'gameover',
-       'charge': 'boss_charge'}  # suyo -> nuestro
 PF = (8, 4, 328, 356)  # campo dentro de la pantalla de 640x360 (x0, y0, x1, y1), como DanmakuState
 
 
@@ -83,14 +79,6 @@ def main():
         shutil.copyfile(os.path.join(SRC, 'fonts', font), dst)
         written.append(dst)
 
-    sounds = os.path.join(ROOT, 'assets', 'shared', 'sounds', 'danmaku')
-    os.makedirs(sounds, exist_ok=True)
-    for src, dst in SFX.items():
-        path = os.path.join(sounds, dst + '.ogg')
-        # el vorbis nativo de este ffmpeg solo hace estereo
-        subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', os.path.join(SRC, 'sfx', src + '.wav'), '-ac', '2',
-                        '-c:a', 'vorbis', '-strict', '-2', '-b:a', '96k', path], check=True)
-        written.append(path)
     copy_to_builds(written)
 
 

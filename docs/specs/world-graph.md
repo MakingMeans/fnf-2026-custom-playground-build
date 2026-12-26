@@ -53,7 +53,8 @@ abrir. Están en W3, W6, W7, W8, W11 y W1X, entre la entrada normal y el nivel r
 Son 42: las 14 tuberías grises de W0 y otras 28. De esas 28:
 
 - **3 se abren desde los dos lados**, porque tienen un nivel en cada orilla: W3 ↔ W6 (el río), W7 ↔ W8 (a nado) y W11 ↔ W1X (la
-  tubería helada).
+  tubería helada). **El río pide todas las estrellas de una de sus dos orillas** (Cat Patella o Worship; él, 25/12/2026): basta con una, y queda abierto en los dos sentidos. Los otros dos
+  siguen abriéndose al ganar: la tubería helada ya da un objeto con sus estrellas, y el del mar está sin decidir.
 - **25 se abren desde un solo lado.** Da igual que sean una tubería, una estrella o una salida a pie: la abre un nivel de su mundo, y
   la puerta del otro se abre sola a la vez. En 17 no se nota, porque al otro lado no se llega de otra forma. En estas **8 se puede
   estar al otro lado con la puerta aún cerrada**:
@@ -115,3 +116,4 @@ la isla de W1X, a la que no se llega hasta que se abre su estrella.
 | 19/12/2026 | `w1-1` y `w1-9` se abren con todas las estrellas de `w1-2` y `w1-8`; `world_graph.py` cuenta esas salidas secretas como un paso más |
 | 23/12/2026 | Los interruptores de W8 y W9 (`palacio`) se abren con todas las estrellas de `w8-1` y `w9-2`: siete salidas secretas. Lo demás, igual |
 | 25/12/2026 | Nodo `tienda` de W0: no abre ni cierra ningún camino |
+| 25/12/2026 | El río de W3 a W6 pasa a ser secreto por las dos orillas: once salidas secretas. Comprobado con `world_graph.py`: se llega a todo y siempre hay vuelta. Probado también, en copias, con el mar y la tubería helada: tampoco encierran a nadie |

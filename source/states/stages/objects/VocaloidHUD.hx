@@ -6,7 +6,7 @@ import flixel.math.FlxRect;
  * HUD propio del pack Vocaloid V10 (decision suya del 17/12/2026, docs/history/DECISIONS.md; en el mod no habia barra).
  * Lo usan VocaloidVideoStage (las 43 de video) y VocaloidMikuStage (Laughing Fit e Ievan Polkka BF Mix):
  *  - Midscroll siempre: tus flechas al centro aunque la opcion este apagada, y las del rival ocultas, con sus notas.
- *  - Flechas y chispazos M1KU de Hatsune Miku: Project Funkin (van en el chart: arrowSkin, splashSkin).
+ *  - Flechas y chispazos, los de siempre del juego (el usuario, 25/12/2026; hasta entonces, los de Hatsune Miku: Project Funkin).
  *  - La puntuacion, los fallos y la nota se ven, justo debajo de la barra (desde el 21/12/2026; antes se ocultaban como en el Lua del mod).
  *  - Barra de vida de ese mod, sin iconos: borde images/vocaloid/healthbarBorder (adornos en blanco y negro) y el
  *    relleno healthbarWhite dos veces, tenido con los colores de data/<cancion>/vocaloid.json (rival a la izquierda,

@@ -7,7 +7,7 @@ set "EXE=FNF2026Playground.exe"
 set "BIN=%ROOT%export\debug\windows\bin"
 if not exist "%BIN%\%EXE%" set "BIN=%ROOT%export\release\windows\bin"
 if not exist "%BIN%\%EXE%" (
-  echo No hay ningun juego compilado. Usa run.bat una vez.
+  echo No hay ningun juego compilado. Compilalo antes con herramientas.bat.
   pause
   exit /b 1
 )
@@ -28,10 +28,11 @@ echo   1  EL PRINCIPIO
 echo   2  CHARLAS DE CASTILLO ^(justo despues de ganarlo^)
 echo   3  TIENDAS, KEY ITEMS Y DUELOS
 echo   4  EVENTOS DEL MAPA
-echo   5  LAS SEIS ALMAS
-echo   6  EL TASK KILLER
-echo   7  EL FINAL
-echo   8  ARCHIVOS Y CIERRES
+echo   5  PLATAFORMAS
+echo   6  LAS SEIS ALMAS
+echo   7  EL TASK KILLER
+echo   8  EL FINAL
+echo   9  ARCHIVOS Y CIERRES
 echo.
 echo  R  seguir la partida de eventos como la dejaste, o ver que pasa al volver a abrir el juego
 echo  C  abrir la carpeta donde Raymond deja sus cosas en estas partidas
@@ -45,7 +46,7 @@ echo.
 set "PICK="
 set /p "PICK= Que grupo? (o el nombre de un evento; ENTER para salir) "
 if "%PICK%"=="" exit /b 0
-for /l %%n in (1,1,8) do if "%PICK%"=="%%n" goto group%%n
+for /l %%n in (1,1,9) do if "%PICK%"=="%%n" goto group%%n
 goto open
 
 :group1
@@ -105,16 +106,28 @@ echo   mano      La mano de Infemme (W5)
 echo   taladros  Los taladros de Tetoling (W6)
 echo   ojos      Los ojos del bosque (W7)
 echo   carton    El decorado de carton (W8)
-echo   cascadas  Las cataratas al reves (W9)
-echo   sombra    La sombra del pantano (W10)
+echo   temblor   El temblor del pantano (W10)
 echo   pasos     Los pasos en la nieve (W11)
 echo   puente    La caida del puente (W12)
-echo   ventana   Raymond agarra la ventana (W13)
+echo   buggy     Buggy: Star Gamble
+echo   incendio  El incendio (W13)
+echo   isla      El incendio, camino de Hellbent (W13)
 echo   steam     Raymond cierra Steam (W14)
 echo   suerte    Las estrellas de la suerte (Lost World)
 goto choose
 
 :group5
+cls
+echo  PLATAFORMAS
+echo.
+echo   boton     El interruptor amarillo (W1)
+echo   negro     El interruptor negro (Lost World)
+echo   muro      Cataclysm sin el negro (W2X)
+echo   cataclysm Cataclysm con el negro (W2X)
+echo   hakurei   Hakurei II, con Raymond al final (Lost World)
+goto choose
+
+:group6
 cls
 echo  LAS SEIS ALMAS
 echo.
@@ -123,7 +136,7 @@ echo   soul      Hablar con un alma (SOUL)
 echo   sexta     La ultima de las seis
 goto choose
 
-:group6
+:group7
 cls
 echo  EL TASK KILLER
 echo.
@@ -134,11 +147,12 @@ echo   k4        Gaster abre en W0
 echo   k5        El segundo codigo
 goto choose
 
-:group7
+:group8
 cls
 echo  EL FINAL
 echo.
 echo   f1        Antes de Broken Reality
+echo   maldito   Llegar maldito a Broken Reality: secreto
 echo   f2        Sobrevivir a Raymond: final malo 1
 echo   f3        Sobrevivir a Raymond, de verdad
 echo   f4        Antes de Unbeatable
@@ -150,11 +164,12 @@ echo   f9        La ultima charla: final bueno
 echo   f10       Despues del final bueno
 goto choose
 
-:group8
+:group9
 cls
 echo  ARCHIVOS Y CIERRES
 echo.
 echo   archivos  Tocar los archivos de los personajes
+echo   salir     Salir del juego
 echo   visita    Raymond viene a quejarse
 goto choose
 
@@ -225,13 +240,19 @@ if /i "%PICK%"=="mano" set "DO=Baja hacia la tienda."
 if /i "%PICK%"=="taladros" set "DO=Baja hacia la tienda."
 if /i "%PICK%"=="ojos" set "DO=Ve a la derecha, hacia Midnight."
 if /i "%PICK%"=="carton" set "DO=Baja hacia Powerscaling."
-if /i "%PICK%"=="cascadas" set "DO=Ve a la derecha, hacia Tetoris."
-if /i "%PICK%"=="sombra" set "DO=Baja hacia Abandoned."
+if /i "%PICK%"=="temblor" set "DO=Baja hacia Abandoned."
 if /i "%PICK%"=="pasos" set "DO=Ve a la izquierda, hacia Young Girl A."
-if /i "%PICK%"=="puente" set "DO=Ve a la derecha, por el puente. En esta cambia tu fondo de pantalla."
-if /i "%PICK%"=="ventana" set "DO=Ve a la izquierda, hacia Thermal Shock."
+if /i "%PICK%"=="puente" set "DO=Ve a la derecha, por el puente. En esta cambia tu fondo de pantalla. Despues, Buggy y Star Gamble."
+if /i "%PICK%"=="buggy" set "DO=Nada: es la partida que se cerro a mitad de esa cancion."
+if /i "%PICK%"=="incendio" set "DO=Ve a la izquierda, hacia Thermal Shock. Se queda ardiendo para siempre."
+if /i "%PICK%"=="isla" set "DO=Ve a la derecha, hacia Hellbent. Es el mismo: si ya ha saltado, no se repite."
 if /i "%PICK%"=="steam" set "DO=Nada: sale al llegar."
 if /i "%PICK%"=="suerte" set "DO=Sube, hacia el castillo."
+if /i "%PICK%"=="boton" set "DO=ENTER en el interruptor."
+if /i "%PICK%"=="negro" set "DO=ENTER en el interruptor. Con los otros siete colores ya puestos."
+if /i "%PICK%"=="muro" set "DO=ENTER en el castillo: no se puede pasar. ESC para salir."
+if /i "%PICK%"=="cataclysm" set "DO=ENTER en el castillo. Pasado una vez, ya no vuelve a salir."
+if /i "%PICK%"=="hakurei" set "DO=ENTER en el castillo."
 if /i "%PICK%"=="nota" set "DO=Nada: te da la nota de Weathergirl."
 if /i "%PICK%"=="soul" set "DO=ENTER en Weathergirl y elige SOUL. Si la ganas, contesta."
 if /i "%PICK%"=="sexta" set "DO=ENTER en Weathergirl y elige SOUL. Si la ganas, contestan todas."
@@ -241,6 +262,7 @@ if /i "%PICK%"=="k3" set "DO=ENTER en la tienda: los siete primeros ya estan pue
 if /i "%PICK%"=="k4" set "DO=ENTER en su tienda nueva."
 if /i "%PICK%"=="k5" set "DO=build_ritual.txt, en la carpeta (opcion C), explica el codigo. Se escribe en CODES, en el menu principal."
 if /i "%PICK%"=="f1" set "DO=ENTER en el castillo. Al ganarla, ella."
+if /i "%PICK%"=="maldito" set "DO=ENTER en el castillo: ni te deja cantar."
 if /i "%PICK%"=="f2" set "DO=La primera vez ella hace trampa."
 if /i "%PICK%"=="f3" set "DO=Aguanta hasta el final. Abre el Lost World."
 if /i "%PICK%"=="f4" set "DO=ENTER en el castillo. Al ganarla, el codigo."
@@ -251,6 +273,7 @@ if /i "%PICK%"=="f8" set "DO=Hablale."
 if /i "%PICK%"=="f9" set "DO=Hablale. Despues, Daisuki y los creditos."
 if /i "%PICK%"=="f10" set "DO=Todo sigue como antes; RAYMOND espera en Unbeatable."
 if /i "%PICK%"=="archivos" set "DO=Cierra, opcion C, mueve o borra uno, y opcion R."
+if /i "%PICK%"=="salir" set "DO=En el menu principal, baja hasta EXIT y di que si."
 if /i "%PICK%"=="visita" set "DO=Nada: cerraste a mitad de Weathergirl."
 if not defined DO (
   echo Ese no esta: "%PICK%".

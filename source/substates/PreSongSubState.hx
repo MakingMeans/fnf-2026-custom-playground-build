@@ -386,7 +386,8 @@ class PreSongSubState extends MusicBeatSubstate
 		var icon:FlxSprite = path ? UndertaleUI.picture(0, 418, 'items/secret_path', 4) : UndertaleUI.item(0, 420, paper ? 'note' : item, 4);
 		icon.x = Math.round(942 - icon.width / 2);
 		page.add(icon);
-		var text:String = path ? 'Opens a\nsecret path' : paper ? 'A strange\nnote'
+		var open:Bool = path && !all && OverworldData.secretOpenAlready(world, node); // el rio de W3 a W6: ya lo abrio la otra orilla
+		var text:String = open ? 'Road already\nopen!' : path ? 'Opens a\nsecret path' : paper ? 'A strange\nnote'
 			: twoLines(key != null ? Items.keyInfo(key).name : Items.info(item).name);
 		if (key == null && OverworldData.waitingItem(world, node) != null) text = 'Make room\nfor it!';
 		// dos renglones, mas juntos que los de un FlxText
@@ -429,7 +430,6 @@ class PreSongSubState extends MusicBeatSubstate
 			case 'sloppy': 'Bads, Shits and misses: ${Std.int(star.value)} or less in total';
 			case 'nogear': 'Win without items or cards';
 			case 'health': 'Finish with more than ${trimNumber(star.value)}% health';
-			case 'karma': 'Let karma poison ${trimNumber(star.value)}% of your remaining health';
 			case 'nohit': "Don't miss a note or get hit by the soul's attacks";
 			case 'danmaku': 'Beat the danmaku';
 			case 'raymond': 'Survive Raymond';

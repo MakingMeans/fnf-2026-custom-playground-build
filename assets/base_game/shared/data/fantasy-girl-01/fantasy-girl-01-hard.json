@@ -7238,9 +7238,9 @@
 		],
 		"player2": "pf-miku",
 		"player3": null,
-		"disableNoteRGB": true,
+		"disableNoteRGB": false,
 		"song": "Fantasy Girl 01",
-		"arrowSkin": "vocaloid/NOTE_assets-M1KU",
+		"arrowSkin": "",
 		"validScore": true,
 		"speed": 3.1,
 		"gfVersion": "vocaloid-blank",
@@ -7482,6 +7482,6 @@
 		"needsVoices": true,
 		"sections": 0,
 		"bpm": 200,
-		"splashSkin": "vocaloid/noteSplashes"
+		"splashSkin": ""
 	}
 }

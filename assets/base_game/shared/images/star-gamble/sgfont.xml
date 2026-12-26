@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sgfont.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="90000" x="36" y="19" width="12" height="19" frameX="2" frameY="2" frameWidth="8" frameHeight="15"/>
+	<SubTexture name="80000" x="12" y="0" width="12" height="19" frameX="2" frameY="2" frameWidth="8" frameHeight="15"/>
+	<SubTexture name="70000" x="12" y="19" width="12" height="19" frameX="2" frameY="2" frameWidth="8" frameHeight="15"/>
+	<SubTexture name="60000" x="0" y="19" width="12" height="19" frameX="2" frameY="2" frameWidth="8" frameHeight="15"/>
+	<SubTexture name="50000" x="24" y="19" width="12" height="19" frameX="2" frameY="2" frameWidth="8" frameHeight="15"/>
+	<SubTexture name="40000" x="0" y="0" width="12" height="19" frameX="2" frameY="2" frameWidth="8" frameHeight="15"/>
+	<SubTexture name="30000" x="48" y="0" width="12" height="19" frameX="2" frameY="2" frameWidth="8" frameHeight="15"/>
+	<SubTexture name="20000" x="36" y="0" width="12" height="19" frameX="2" frameY="2" frameWidth="8" frameHeight="15"/>
+	<SubTexture name="10000" x="48" y="19" width="11" height="19" frameX="2" frameY="2" frameWidth="8" frameHeight="15"/>
+	<SubTexture name="00000" x="24" y="0" width="12" height="19" frameX="2" frameY="2" frameWidth="8" frameHeight="15"/>
+	<SubTexture name="nil0000" x="0" y="0" width="1" height="1" frameX="1" frameY="1" frameWidth="1" frameHeight="1"/>
+</TextureAtlas>

@@ -24,7 +24,8 @@ El juego nunca impide cerrar ni castiga por hacerlo: alguien se da cuenta y lo d
 | En su tramo final | «Aquí no. Siéntate» | `finale_closed`, `talk_closed` |
 | En una canción o un danmaku | Viene de visita a decirlo: la primera vez siempre, después una de cada tres | `left_song`, `left_fight` |
 | Durante una visita suya | Vuelve a hacerla | `left_visit`, `left_visit_again` |
-| Con la ventana en sus manos (evento `ray`) | Se queja, y el evento se repite | `left_grab` |
+| Durante el incendio de W13 (evento `ray`) | Se queja, y el evento se repite | `left_fire` |
+| Durante la caída del puente, o en Star Gamble | Sigue cayendo, o Star Gamble empieza otra vez | `fall_closed`, `fall_buggy_back` (en `script.json`) |
 | Dentro de una tienda, o en mitad de su duelo o del quiz | Lo dice el tendero, una vez cada cosa | `shop_left`, `shop_ran` |
 | Mientras un tendero se presenta | Se presenta otra vez desde el principio (antes se perdía) | — |
 | En una charla entre archivos | Se repite desde el principio, y quien recibe lo dice | `chat_again` |

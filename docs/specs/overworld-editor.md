@@ -4,7 +4,7 @@
 > Manual completo con teclas y tutorial: `docs/OVERWORLD.md`, secciones 1-4
 
 Editor visual de mundos (`source/states/editors/OverworldEditorState.hx`). El editor y sus avisos van **en
-español** (lo del jugador, en inglés). Se abre desde el menú de editores o con `run-editor.bat [mundo]`
+español** (lo del jugador, en inglés). Se abre desde el menú de editores o con `play.bat -overworld-editor [mundo]`
 (`-overworld-editor`).
 
 ## Modos y capas

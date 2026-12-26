@@ -44,6 +44,7 @@ class TrialgroundsStage extends CopyPasteStage
 	override function create()
 	{
 		super.create();
+		substates.GameOverSubstate.deathSoundName = 'copy-paste/horn'; // el bocinazo de su script.lua al morir
 		lean = 12.5;
 		replaySteps = true;
 		panic = playerIsGF = false;

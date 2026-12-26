@@ -19,7 +19,7 @@ La primera vez que se entra al mapa sale un **tutorial** en el cuadro de bienven
 | `source/backend/Cards.hx` | Las ocho cartas (`ALL`), las que se tienen y se llevan (`give`, `has`, `equipped`, `toggle`), la devolución del hueco viejo (`refundSlot`, al abrir el juego), las que valen en la canción (`startSong`, `on`) y la morada (`tweenTarget`) |
 | `source/backend/SongRewards.hx` | EXP de cada canción y sus momentos con secreto, de `assets/shared/data/overworld_songs.json` |
 | `source/substates/InventorySubState.hx` | El inventario |
-| `source/states/SwitchRoomState.hx` | La sala del interruptor |
+| `source/states/PlatformState.hx` | El nivel de plataformas donde está el botón (`platforming.md`; hasta el 25/12/2026, una sala con el botón delante) |
 | `source/substates/OverworldTutorialSubState.hx` | El tutorial de la primera vez |
 | `source/objects/UndertaleUI.hx` | Cuadros, letras, cartas y corazón de los menús (los usa también `GasterSkin`) |
 | `source/backend/CardLife.hx` | Las cartas en las canciones con vida propia en enteros (ver «Vidas propias») |
@@ -159,7 +159,7 @@ Qué hace cada carta en las tres canciones con vida propia (al día el 23/12/202
 `tools/build_block_arrows.py`; frames `<color>_<left|down|up|right>`, del tamaño de una nota normal (`Note.makeBlock`). Con el interruptor de su
 color pulsado (su carta en la partida, `Cards.has`) se puede tocar y hace su efecto; si no, sale **solo el borde a trazos** (`empty_<color>_<dir>`: trazos de 2 y
 hueco de 1, simétricos desde la punta, sin relleno ni «!»), ni se toca ni cuenta. Antes era el bloque del Switch Palace sin flecha (`cards/blocks`, que siguen
-usando la sala del interruptor y el contador de bloques del HUD). El tutorial «BLOCKS» enseña las pixel. **Dejarlo pasar nunca es un fallo** (`ignoreNote`), no da puntos ni combo ni cura, y el bot también los toca.
+usando el interruptor y el contador de bloques del HUD). El tutorial «BLOCKS» enseña las pixel. **Dejarlo pasar nunca es un fallo** (`ignoreNote`), no da puntos ni combo ni cura, y el bot también los toca.
 
 | Bloque | Efecto |
 |---|---|
@@ -216,7 +216,7 @@ usando la sala del interruptor y el contador de bloques del HUD). El tutorial «
 
 ## Cómo se prueba
 
-- `-switch-room <color> [-switch-press <s>]`, `-overworld <copia zz_> -shot -inventory [n]` y `-tutorial [hoja]`,
+- `-platform w1 [-platform-win <s>]` (el interruptor), `-overworld <copia zz_> -shot -inventory [n]` y `-tutorial [hoja]`,
   `-gaster-shop <t> -shop-menu` o `-shop-buy`. `-shot -press "ow_inventory@1.5,ow_right@2,ow_accept@2.3"` maneja el inventario con las
   acciones del juego (no son teclas simuladas). Con `-cards all|a,b`, `-equip a,b`, `-slots 2` (el hueco viejo, para probar la devolución), `-xp <n>` se prepara la partida de la prueba.
 - El recorrido completo (nivel del mapa → EXP → mapa): `-overworld <copia zz_> -mute -enter 2 -snap 1,2,...`.

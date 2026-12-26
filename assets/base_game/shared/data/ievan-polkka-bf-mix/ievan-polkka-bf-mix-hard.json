@@ -2498,7 +2498,7 @@
 	"song": "Ievan Polkka BF Mix",
 	"offset": 0,
 	"gameOverChar": "pf-bf",
-	"arrowSkin": "vocaloid/NOTE_assets-M1KU",
-	"splashSkin": "vocaloid/noteSplashes",
-	"disableNoteRGB": true
+	"arrowSkin": "",
+	"splashSkin": "",
+	"disableNoteRGB": false
 }

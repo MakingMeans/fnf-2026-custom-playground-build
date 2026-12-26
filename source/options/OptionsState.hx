@@ -2,6 +2,7 @@ package options;
 
 import states.MainMenuState;
 import backend.StageData;
+import backend.MenuSfx;
 
 class OptionsState extends MusicBeatState
 {
@@ -111,7 +112,7 @@ class OptionsState extends MusicBeatState
 
 		if (controls.BACK)
 		{
-			FlxG.sound.play(Paths.sound('cancelMenu'));
+			MenuSfx.back();
 			if(onPlayState)
 			{
 				StageData.loadDirectory(PlayState.SONG);
@@ -121,7 +122,11 @@ class OptionsState extends MusicBeatState
 			}
 			else MusicBeatState.switchState(new MainMenuState());
 		}
-		else if (controls.ACCEPT) openSelectedSubstate(options[curSelected]);
+		else if (controls.ACCEPT)
+		{
+			MenuSfx.ok();
+			openSelectedSubstate(options[curSelected]);
+		}
 	}
 	
 	function changeSelection(change:Int = 0)
@@ -141,7 +146,7 @@ class OptionsState extends MusicBeatState
 				selectorRight.y = item.y;
 			}
 		}
-		FlxG.sound.play(Paths.sound('scrollMenu'));
+		MenuSfx.move();
 	}
 
 	override function destroy()

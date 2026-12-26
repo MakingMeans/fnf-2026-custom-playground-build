@@ -646,7 +646,7 @@ class SongTester extends FlxBasic
 		}
 		if (!started) return;
 
-		if (Std.isOfType(FlxG.state.subState, GameOverSubstate))
+		if (Std.isOfType(FlxG.state.subState, GameOverSubstate) || Std.isOfType(FlxG.state.subState, substates.StarGambleOver))
 		{
 			log.push('GAME OVER en el segundo ${Math.round(lastPos / 100) / 10}');
 			if (deathShots.length > 0 || confirmAt >= 0) deathTime = 0;
@@ -849,6 +849,13 @@ class SongTester extends FlxBasic
 			File.saveContent('song_winshot.txt', '$song-death-$seconds');
 		}
 
+		var gamble:substates.StarGambleOver = Std.downcast(FlxG.state.subState, substates.StarGambleOver);
+		if (!confirmed && confirmAt >= 0 && deathTime >= confirmAt && gamble != null) // la pantalla de fallo de Star Gamble
+		{
+			confirmed = true;
+			log.push('Reintentar pulsado a los ${Math.round(deathTime * 10) / 10} s del game over');
+			gamble.leave(false);
+		}
 		var sub:GameOverSubstate = GameOverSubstate.instance;
 		if (!confirmed && confirmAt >= 0 && deathTime >= confirmAt && sub != null)
 		{
@@ -913,7 +920,7 @@ class SongTester extends FlxBasic
 		if (lastStats != null) // lo que leen las misiones del mapa (21/12/2026)
 		{
 			var s:backend.OverworldData.SongStats = lastStats;
-			log.push('Misiones: fallos ${s.misses}, sucias ${s.sloppy}, vida ${Math.round(s.health * 100)}%, corazones ${s.hearts}, objetos/cartas en uso ${s.gearUsed}, karma max ${Math.round(s.karma * 100)}%, golpes del alma ${s.hits}');
+			log.push('Misiones: fallos ${s.misses}, sucias ${s.sloppy}, vida ${Math.round(s.health * 100)}%, corazones ${s.hearts}, objetos/cartas en uso ${s.gearUsed}, golpes del alma ${s.hits}');
 			log.push('Misiones (2): combo ${s.combo}, notas malas ${s.bad}, vida minima ${Math.round(s.lowest * 100)}%, contador ${Math.round(s.gauge * 10) / 10}, marca ${s.own}, secreto ${s.secret}, salvado ${s.revived}, ESPACIO fallado ${s.space}');
 		}
 		if (lastStars != null)

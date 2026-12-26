@@ -240,6 +240,11 @@ def build_mod_covers(report):
                                           trim(load(os.path.join(g, "menus", "titlescreen", "drunknessLogo.png"))), dark=0.7, max_w=0.96, max_h=0.85),
                                "logo titlescreen/drunknessLogo.png + stages/pandemonium/bottlerack")
 
+    # --- Petrifying Plumbers (Buggy): su logo sobre el pasillo de Star Gamble
+    covers["power_star"] = (paste_logo(vignette(darken(star_gamble_hall(), 0.6), 0.3), trim(load(M("power-star-archives", "assets", "images", "mainmenu", "pplogo.png"))),
+                                       0.92, 0.8, 0.5),
+                            "logo mainmenu/pplogo.png sobre el pasillo de la cancion")
+
     # --- Vocaloid: collage de los álbumes del pack + rótulo oficial "Vocaloid Pack"
     ar = M("vocaloid-pack", "images", "freeplay", "albumroll")
     tiles = [f for f in sorted(os.listdir(ar)) if f.endswith(".png") and not f.endswith("-text.png")]
@@ -504,6 +509,23 @@ def song_sources():
     return S
 
 
+def star_gamble_hall():
+    """El pasillo de Star Gamble (el primer fotograma del atlas ya portado), cuadrado."""
+    return cover_crop(first_frame(os.path.join(REPO, "assets", "base_game", "shared", "images", "star-gamble", "hallway.png")), MOD_SIZE, (0.42, 0.5), 1.25)
+
+
+def star_gamble_cover():
+    """La portada de Star Gamble: los dibujos de su pausa (Buggy y BF corriendo) sobre el pasillo."""
+    folder = M("power-star-archives", "assets", "images", "pause", "hallway")
+    im = vignette(star_gamble_hall(), 0.3)
+    S = im.width
+    for name, height, x, y in (("hallway3.png", 0.74, 0.02, 0.03), ("hallway2.png", 0.5, 0.42, 0.48)):
+        cut = trim(load(os.path.join(folder, name)))
+        cut = cut.resize((round(cut.width * S * height / cut.height), round(S * height)), Image.LANCZOS)
+        im.alpha_composite(cut, (round(S * x), round(S * y)))
+    return im
+
+
 def build_song_covers(report):
     out = {}
     for sid, (path, focus, zoom, note) in sorted(song_sources().items()):
@@ -572,6 +594,7 @@ def main():
     songs = build_song_covers(report)
     for sid, key in EXTRA_SONG_COVERS.items():
         songs[sid] = (extras[key][0], "la de su mod en Extras (%s)" % key)
+    songs["star-gamble"] = (star_gamble_cover(), "Power Star pause/hallway/hallway3 y 2, sobre su pasillo")
     for sid, (im, note) in songs.items():
         save_png(im, os.path.join(OUT_SONGS, sid + ".png"), SONG_SIZE)
 

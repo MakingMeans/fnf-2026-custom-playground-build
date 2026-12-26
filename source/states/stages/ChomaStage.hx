@@ -3,6 +3,7 @@ package states.stages;
 import flixel.FlxBasic;
 import objects.Character;
 import objects.Note;
+import states.stages.extras.IndieHud;
 import states.stages.objects.BackgroundImageLoader;
 
 /**
@@ -14,7 +15,7 @@ import states.stages.objects.BackgroundImageLoader;
  *    su personaje; los textos ("Crossed Out", "Chomastered", "Guitar Solo") entran y salen por pasos.
  *  - Canta quien dice el tipo de nota: sin tipo Cuphead, nmSSing Sans, nmBSing Bendy, chomaDuet Cuphead y Sans; las
  *    del jugador, BF (y su version con guitarra, del paso 2048 al 2304).
- *  - Paso 3062: los tres en version pesadilla (NM) y fondos NM; paso 3328: los NM nuevos, que se salen de las cajas.
+ *  - Paso 3062: los tres en version pesadilla (NM) y fondos NM; paso 3328: los NM nuevos, mas grandes.
  *  - Los BF y rival de Psych (los del chart) estan escondidos, como en el fork: los de las cajas son del escenario.
  *  - Los personajes de cada fase se cargan en otro hilo (BackgroundImageLoader) antes de hacer falta y los que ya no
  *    salen se sueltan.
@@ -40,7 +41,7 @@ class ChomaStage extends BaseStage
 	var nextPlan:Int = 0;
 
 	var camChoma:FlxCamera;
-	/** Todo lo de camChoma, en el orden del fork (los personajes que cambian van al final, encima de todo). */
+	/** Todo lo de camChoma, en el orden del fork (los personajes que cambian se quedan en la capa del que habia). */
 	var layer:FlxTypedGroup<FlxBasic>;
 
 	var sansBGNM:FlxSprite;
@@ -148,7 +149,9 @@ class ChomaStage extends BaseStage
 		play.camZooming = true;
 	}
 
-	/** La barra de vida no se ve en Choma (el fork la esconde); los iconos y la puntuacion, donde en Crossed Out. */
+	var indieHud:IndieHud;
+
+	/** Ni la barra de vida ni sus iconos se ven en Choma (los del dibujo son los de la imagen iconShit); la puntuacion, donde en Crossed Out. */
 	function buildHud()
 	{
 		var down:Bool = ClientPrefs.data.downScroll;
@@ -158,10 +161,10 @@ class ChomaStage extends BaseStage
 		hb.setPosition(330, down ? 45 : 648);
 		hb.regenerateClips();
 		hb.visible = false;
-		play.iconP1.y = hb.y - 75;
-		play.iconP2.y = hb.y - 75;
+		play.iconP1.visible = play.iconP2.visible = false;
 		play.scoreTxt.y = hb.y + 44;
 		play.timeBar.setColors(0xffab164a, 0xff808080);
+		indieHud = new IndieHud(play);
 	}
 
 	/** Imagen de 1280x720 del fork, centrada en camChoma. */
@@ -184,15 +187,18 @@ class ChomaStage extends BaseStage
 		return char;
 	}
 
-	/** Cambia un personaje por otro como el fork (remove + add: el nuevo queda encima de todo lo de camChoma). */
+	/** Cambia un personaje por otro en su misma capa: el add del fork cae en el hueco que deja su remove, asi que el marco lo recorta. */
 	function swapChar(old:Character, name:String, x:Float, y:Float):Character
 	{
+		var at:Int = layer.members.indexOf(old);
 		if (old != null)
 		{
 			layer.remove(old, true);
 			old.destroy();
 		}
-		return makeChar(name, x, y);
+		var char:Character = makeChar(name, x, y, false, at < 0);
+		if (at >= 0) layer.insert(at, char);
+		return char;
 	}
 
 	static inline function charImage(name:String):String
@@ -370,7 +376,7 @@ class ChomaStage extends BaseStage
 		loader.free([charImage('co-chomaSans'), charImage('co-chomaBendy'), IMG + 'iconShit']);
 	}
 
-	/** Paso 3328: destello blanco y los NM nuevos, mas grandes (se salen de las cajas). */
+	/** Paso 3328: destello blanco y los NM nuevos, mas grandes (el marco los recorta). */
 	function nightmareNew()
 	{
 		loader.ensure(NM_NEW_CHARS.map(charImage));
@@ -406,6 +412,7 @@ class ChomaStage extends BaseStage
 	{
 		sing(bf, note);
 		sing(bfG, note);
+		indieHud.hit(note);
 	}
 
 	override function noteMiss(note:Note)

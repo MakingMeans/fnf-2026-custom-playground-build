@@ -138,7 +138,7 @@ class Raymond
 		if (EventSave.hasScene()) return true;
 		if (Main.isTestRun()) return false;
 		if (RaymondFinale.interrupted) return true; // se cerro el juego en medio de su final
-		if (FlxG.save.data.raymondFall == states.RaymondFallState.FALLING) return true; // se cerro el juego mientras caia
+		if (states.RaymondFallState.unfinished) return true; // se cerro el juego mientras caia o en medio de Star Gamble
 		return phase == NONE ? !hasStory() : phase < DONE || RaymondCastles.pending != null || visitDue();
 	}
 
@@ -154,7 +154,7 @@ class Raymond
 			PlayerActs.resuming = true;
 			return RaymondFinale.step;
 		}
-		if (FlxG.save.data.raymondFall == states.RaymondFallState.FALLING) return 'fall';
+		if (states.RaymondFallState.unfinished) return 'fall';
 		return switch (phase)
 		{
 			case NONE: 'start';

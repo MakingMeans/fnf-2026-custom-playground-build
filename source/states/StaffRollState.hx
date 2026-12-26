@@ -74,7 +74,7 @@ class StaffRollState extends MusicBeatState
 	public static var debugAt:Float = 0;
 	#end
 
-	/** 0 a 2, un final malo; 3, el bueno. */
+	/** 0 a 2, un final malo; 3, el bueno; 4 y 5, los malos secretos. */
 	var ending:Int;
 	var good:Bool;
 	var fromMenu:Bool;
@@ -171,7 +171,7 @@ class StaffRollState extends MusicBeatState
 	function findLocked()
 	{
 		locked = [for (song => _ in OverworldData.lockedSongs()) song => true];
-		for (list in [CodesState.lockedCodeSongs(), Raymond.lockedSongs(), backend.Shops.lockedSongs()])
+		for (list in [CodesState.lockedCodeSongs(), Raymond.lockedSongs(), backend.Shops.lockedSongs(), backend.StarGamble.lockedSongs()])
 			for (song in list) locked.set(song, true);
 	}
 
@@ -322,7 +322,7 @@ class StaffRollState extends MusicBeatState
 		for (part in parts)
 		{
 			if (part != null && part.indexOf('{DIED}') > -1 && Raymond.counted('raymondTries') < 2) part = text.once;
-			part = fill(part == null ? each[Std.int(FlxMath.bound(ending, 0, 2))] : part);
+			part = fill(part == null ? each[Std.int(Math.max(0, ending > 3 ? ending - 1 : ending))] : part);
 			var sign:Bool = part.charAt(0) == '\u2014';
 			var line:String = '';
 			for (word in part.split(' '))

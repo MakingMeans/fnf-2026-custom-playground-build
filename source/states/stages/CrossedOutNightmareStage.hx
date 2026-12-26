@@ -91,6 +91,8 @@ class CrossedOutNightmareStage extends CrossedOutStage
 	/** 0 sin alma, 1 roja (cuatro direcciones), 2 azul (gravedad y salto). */
 	var soulMode:Int = 0;
 	var soulBox:FlxRect = FlxRect.get();
+	/** Desde el pasillo pesadilla (1537). */
+	var nmHall:Bool = false;
 	var soulSafe:Float = 0;
 	var blasterLayer:FlxTypedGroup<FlxSprite>;
 	var boneLayer:FlxTypedGroup<FlxSprite>;
@@ -115,6 +117,8 @@ class CrossedOutNightmareStage extends CrossedOutStage
 	var bendyOnRight:Bool = false;
 	var inputSpacePressed:Bool = false;
 	var bfFocus:Bool = false;
+	/** El final: la camara de los dos turnos sale del punto fijo de BF. */
+	var finalFocus:Bool = false;
 
 	// final
 	var nmSFinal:Character;
@@ -279,12 +283,12 @@ class CrossedOutNightmareStage extends CrossedOutStage
 			case 1024:
 				sansActNM();
 			case 1025:
-				snapCamera();
+				snapCamera(true);
 				setCams(true);
 				FlxG.sound.play(Paths.sound(NM + 'sans/countdown'), 0.75);
 				dodgeIcon.alpha = 1;
 			case 1269:
-				dad.playAnim('snap', true);
+				if (dad.hasAnimation('snap')) dad.playAnim('snap', true);
 				dad.specialAnim = true;
 			case 1273:
 				if (ClientPrefs.data.flashing) camGame.flash(FlxColor.WHITE, 0.1);
@@ -300,7 +304,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 				if (hall != null) hall.visible = false;
 			case 1281:
 				FlxG.sound.play(Paths.sound(NM + 'sans/countdown'), 0.75);
-				snapCamera();
+				snapCamera(true);
 				setCams(true);
 			case 1283 | 1411:
 				startSoul(false);
@@ -316,9 +320,10 @@ class CrossedOutNightmareStage extends CrossedOutStage
 			case 1665:
 				camGame.visible = true;
 				FlxG.sound.play(Paths.sound(NM + 'sans/countdown'), 0.75);
-				snapCamera();
+				snapCamera(false);
 			case 1666:
 				startSoul(true);
+				snapCamera(false);
 			case 1786:
 				waterfallNMAct();
 			case 1918 | 1950:
@@ -356,7 +361,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 			case 2305:
 				bendyAltAct();
 			case 2306:
-				snapCamera();
+				snapCamera(true);
 			case 2510:
 				if (ClientPrefs.data.flashing) camGame.flash(FlxColor.WHITE, 0.15);
 				playVideo('bendyScream');
@@ -410,7 +415,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		changeChars(766);
 		boyfriend.setPosition(816, 933);
 		dad.setPosition(-60, 627);
-		snapCamera();
+		snapCamera(true);
 	}
 
 	/** 1024: el pasillo de Sans como en la normal, sin lo de Cuphead pesadilla. */
@@ -445,6 +450,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 			hall.x -= 300;
 			loader.free(img(['sans/hall']));
 		}
+		nmHall = true;
 		dodgeIcon.alpha = 1;
 		defaultCamZoom = 0.9;
 		nightmareChrom = nightmareShake = true;
@@ -508,7 +514,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		cupheadWF.setPosition(-510, 458);
 		if (alarmBone != null) alarmBone.setPosition(boyfriend.x - 130, boyfriend.y - 45);
 		play.opponentCameraOffset[0] = -200;
-		snapCamera();
+		snapCamera(false);
 	}
 
 	/** 2046: la guitarra en la caja de la batalla (el bot toca; el jugador mueve el alma). */
@@ -527,6 +533,9 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		roundabout = null;
 		loader.free(img(['finale/BGs/BG2', 'cup/bull/Roundabout']).concat(lazyChars.imagesOf('co-cupheadNightmare')));
 		dad.alpha = 0;
+		// la lluvia era de la cascada: ni la guitarra, ni Bendy, ni el final la tienen
+		for (rain in cupRain) destroySprite(rain);
+		cupRain = [];
 		changeChars(2046);
 		boyfriend.setPosition(155.1, 436.5);
 		play.boyfriendCameraOffset[1] += 650;
@@ -555,6 +564,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		blasterLayer = boneLayer = null;
 		for (spr in [battle, soul, alarm, alarmBone, bfDodge]) destroySprite(spr);
 		battle = soul = alarm = alarmBone = bfDodge = null;
+		boyfriend.alpha = 1; // si se corta esquivando, nadie mas lo devuelve
 		destroySansBar();
 		loader.free(img(BATTLE_NM_IMAGES.concat(['sans/nmMechs/nmBone', 'sans/nmMechs/BoneAttacksNM', 'sans/Mechs/BoneAttacks',
 			'sans/Mechs/DodgeAnims', 'UI/bars/sanshealthbar'])));
@@ -682,7 +692,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 
 		buildRunHud();
 		runHUD.visible = !Curses.hudHidden();
-		dad.playAnim('fall', true);
+		if (dad.hasAnimation('fall')) dad.playAnim('fall', true);
 		dad.specialAnim = true;
 		FlxG.sound.play(Paths.sound(NM + 'bendy/nmbendy_land'), 0.6);
 		play.boyfriendCameraOffset[0] -= 300;
@@ -690,10 +700,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		bfIsLeft = false;
 		bendyOnRight = false;
 		inputSpacePressed = false;
-		moveCamera(false);
-		baseFollow.set(camFollow.x, camFollow.y);
-		camGame.zoom = defaultCamZoom;
-		camGame.snapToTarget();
+		snapCamera(false);
 	}
 
 	function makeArrow(x:Float, y:Float):FlxSprite
@@ -772,7 +779,8 @@ class CrossedOutNightmareStage extends CrossedOutStage
 			bendyBarOverlay = null;
 		}
 		loader.free(img(BENDY_NM_IMAGES.concat(BENDY_ALT_IMAGES.slice(3))));
-		play.iconP1.visible = play.iconP2.visible = false;
+		hideHealthBar();
+		startFog();
 
 		// fondo (x2,5; los colores giran) detras del rival
 		var bgnm:FlxSprite = finalBG('finale/BGs/BGNM');
@@ -781,20 +789,12 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		bgLayer.add(bgnm);
 		bgLayer.add(colors);
 
-		// la camara del rival: la del Bendy pesadilla escondido en (1358, 492), como en el fork
-		dad.setPosition(1358, 492);
-		var mid:FlxPoint = dad.getMidpoint();
-		var camX:Float = mid.x + 150 + dad.cameraPosition[0];
-		var camY:Float = mid.y - 100 + dad.cameraPosition[1];
-		mid.put();
+		finalFocus = true;
 		changeChars(3075);
 		boyfriend.setPosition(398, 1017);
 		dad.setPosition(1358, 492);
 		dad.alpha = 1;
 		dad.visible = true;
-		mid = dad.getMidpoint();
-		dad.cameraPosition = [camX - mid.x - 150, camY - mid.y + 100];
-		mid.put();
 		play.healthBar.setColors(0xff212121, 0xffffc90a);
 
 		// Cuphead gigante (el rival), Sans y Bendy gigantes, luces y suelo: en ese orden, delante del fondo y detras de BF
@@ -929,10 +929,6 @@ class CrossedOutNightmareStage extends CrossedOutStage
 				});
 				new FlxTimer().start(0.3 + lead, function(_) fireBullet(type, shooter));
 		}
-		// la camara se va a BF mientras dura
-		play.isCameraOnForcedPos = true;
-		moveCamera(false);
-		baseFollow.set(camFollow.x, camFollow.y);
 		new FlxTimer().start(dieTime + lead, function(_) nmEndDodge());
 	}
 
@@ -1007,7 +1003,8 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		{
 			FlxG.sound.play(Paths.sound(NM + (bones ? 'sans/dodge' : 'cup/dodge')));
 			chromPulse(0.002, 0, 0.3);
-			if (bones && bfDodge != null)
+			// el BF naranja que esquiva es el del pasillo normal; en los pesadilla, su propia animacion (si la tiene)
+			if (bones && bfDodge != null && !nmHall)
 			{
 				bfDodge.setPosition(boyfriend.x, boyfriend.y);
 				bfDodge.alpha = 1;
@@ -1051,15 +1048,12 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		{
 			dodgeEvent = false;
 			canPause = true;
-			play.isCameraOnForcedPos = soulMode > 0;
 			if (!bones && bullet != null)
 			{
 				bullet.alpha = 0.0001;
 				bulletOn = false;
 				bullet = null;
 			}
-			if (!faceOpponent && !bfFocus) moveCameraSection();
-			baseFollow.set(camFollow.x, camFollow.y);
 		});
 	}
 
@@ -1103,12 +1097,9 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		strumBase = [];
 		// las flechas no se tocan mientras se mueve el alma (sin fallos por pulsar)
 		boyfriend.stunned = true;
-		// utmode de Indie Cross: la camara del rival se pone a la altura de la de BF (la caja del alma se ve entera)
+		// utmode de Indie Cross: con el alma, la camara es la de BF en todos los turnos (la caja se ve entera)
 		play.isCameraOnForcedPos = true;
-		var mid:FlxPoint = boyfriend.getMidpoint();
-		camFollow.y = mid.y - 100 + boyfriend.cameraPosition[1] + play.boyfriendCameraOffset[1];
-		mid.put();
-		baseFollow.set(camFollow.x, camFollow.y);
+		aimSection();
 	}
 
 	function setSoulBlue(blue:Bool)
@@ -1147,10 +1138,10 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		if (soulSafe > 0) soulSafe -= elapsed;
 		var bot:Bool = playerIsBot();
 		var c:Controls = Controls.instance;
-		var left:Bool = !bot && c.pressed('note_left');
-		var right:Bool = !bot && c.pressed('note_right');
-		var up:Bool = !bot && c.pressed('note_up');
-		var down:Bool = !bot && c.pressed('note_down');
+		var left:Bool = !bot && c.pressed('soul_left');
+		var right:Bool = !bot && c.pressed('soul_right');
+		var up:Bool = !bot && c.pressed('soul_up');
+		var down:Bool = !bot && c.pressed('soul_down');
 		var box:FlxRect = soulBox;
 		if (soulMode == 1)
 		{
@@ -1466,7 +1457,7 @@ class CrossedOutNightmareStage extends CrossedOutStage
 			camGame.shake(0.015, 0.1);
 			camHUD.shake(0.005, 0.1);
 		}
-		if (!focusOnBF()) nudgeCamera(note.noteData);
+		if (!focusOnBF() && !dodgeEvent) nudgeCamera(note.noteData);
 	}
 
 	override function focusOnBF():Bool
@@ -1475,16 +1466,37 @@ class CrossedOutNightmareStage extends CrossedOutStage
 		return super.focusOnBF();
 	}
 
-	override function sectionHit()
+	override function aimSection()
 	{
-		if (bfFocus)
+		if (!bfFocus)
 		{
-			if (camMove != null) camMove.cancel();
-			moveCamera(false);
-			baseFollow.set(camFollow.x, camFollow.y);
+			super.aimSection();
 			return;
 		}
-		super.sectionHit();
+		aimCamera(false);
+		baseFollow.set(camFollow.x, camFollow.y);
+	}
+
+	/** En el final, los dos turnos miran al mismo punto: el del rival, 100 px mas arriba; el de BF, 150 mas abajo. */
+	override function aimCamera(isDad:Bool)
+	{
+		super.aimCamera(isDad);
+		if (!finalFocus) return;
+		var point:Array<Float> = bfCamera();
+		if (point != null) camFollow.setPosition(point[0], point[1] + (isDad ? -100 : 150));
+	}
+
+	/** La guitarra, en la batalla pesadilla, lleva la formula de siempre (el punto fijo es el de la normal). */
+	override function bfCamera():Array<Float>
+	{
+		if (boyfriend != null && boyfriend.curCharacter == 'co-bfGuitarNormal') return null;
+		return super.bfCamera();
+	}
+
+	/** Con el alma fuera, la camara no se mueve con las notas. */
+	override function nudgeCamera(data:Int)
+	{
+		if (soulMode == 0) super.nudgeCamera(data);
 	}
 
 	override function beatHit()

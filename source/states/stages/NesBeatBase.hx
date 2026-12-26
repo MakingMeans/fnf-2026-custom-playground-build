@@ -100,6 +100,7 @@ class NesBeatBase extends MarioStage
 		setCameraPoints([620, 450, 0.9, 30], [620, 450, 0.9, 30]);
 		songAuthor = 'RedTV53\n ft. theWAHbox and scrumbo_';
 		play.skipCountdown = true; // noCount del mod: sin sonidos ni dibujos de cuenta atrás
+		GameOverSubstate.deathSoundName = 'unbeatable/UBdeath'; // el del mod para este escenario (su GameOverSubstate), no el normal
 		GameOverSubstate.endSoundName = 'unbeatable/gameOverEndUB';
 		GameOverSubstate.loopSoundName = 'unbeatable/gameOverUB';
 		nomiss = false;

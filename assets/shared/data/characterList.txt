@@ -612,3 +612,9 @@ pp-warrior4
 pp-subaru
 pp-squidwirdy
 pp-krabitipatiti
+sg-buggy-run
+sg-buggy
+sg-bf
+sg-bf-hide
+sg-buggy-dark
+sg-buggy-dark-flip

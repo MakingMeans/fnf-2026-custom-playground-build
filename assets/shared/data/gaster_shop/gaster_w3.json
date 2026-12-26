@@ -538,18 +538,6 @@
 			"text": "YOU SMELL OF HER.\nTHAT ONE IS NOT MINE\nTO LIFT.",
 			"face": "scary"
 		},
-		"ask_one": {
-			"text": "* THE {ITEM}.\n* FOR {PRICE} EXP.\n* ARE YOU SURE?",
-			"face": "talk"
-		},
-		"ask_some": {
-			"text": "* {QTY} x THE {ITEM}.\n* FOR {PRICE} EXP.\n* ARE YOU SURE?",
-			"face": "talk"
-		},
-		"ask_many": {
-			"text": "* THE {ITEM}.\n* {PRICE} EXP EACH.\n* HOW MANY?",
-			"face": "talk"
-		},
 		"ask_pray": {
 			"text": "* {ITEM}.\n* {PRICE} EXP A PRAYER.\n* ARE YOU SURE?",
 			"face": "focus"
@@ -685,6 +673,92 @@
 			}
 		]
 	},
+	"items": {
+		"card_pocket": {
+			"text": "SEW IT INTO YOUR COAT.\nIT HOLDS ONE CARD.\nYOU WEAR IT IN SONGS.",
+			"face": "talk"
+		},
+		"glitched_item": {
+			"text": "IT IS NOT FOR SALE.\nI WILL NOT SAY WHAT IT\nDOES. NOT IN HERE.",
+			"face": "talk"
+		},
+		"one_up": {
+			"text": "WHEN YOU WOULD LOSE,\nYOU COME BACK WITH HALF\nYOUR HEALTH. ONCE.",
+			"face": "talk"
+		},
+		"green_tea": {
+			"text": "BITTER. SINGING HEALS\nYOU 10% MORE.\nI DRINK IT ALONE.",
+			"face": "talk"
+		},
+		"plaster": {
+			"text": "FOR SMALL WOUNDS.\nMISSES HURT YOU\n10% LESS.",
+			"face": "talk"
+		},
+		"iron_plate": {
+			"text": "UNDER THE SHIRT.\nMISSES HURT YOU\n25% LESS.",
+			"face": "talk"
+		},
+		"pocket_watch": {
+			"text": "IT TICKS WHEN A SONG\nHAS 20 SECONDS LEFT.\nI LIKE TO KNOW.",
+			"face": "talk"
+		},
+		"eraser": {
+			"text": "YOUR FIRST 10 MISSES\nNEVER HAPPENED. HEALTH\nAND COMBO STAY.",
+			"face": "talk"
+		},
+		"energy_drink": {
+			"text": "DRINK, THEN SING.\nYOU START THE SONG\nWITH FULL HEALTH.",
+			"face": "talk"
+		},
+		"super_mushroom": {
+			"text": "A SHIELD. IT TAKES THE\nFIRST 25% OF HEALTH\nYOU WOULD LOSE.",
+			"face": "talk"
+		},
+		"starman": {
+			"text": "AT 15% HEALTH, NOTHING\nHURTS YOU. 8 SECONDS.\nONLY ONCE.",
+			"face": "talk"
+		},
+		"p_switch": {
+			"text": "AFTER YOUR FIRST MISS,\nEVERY NOTE IS 3 EXP.\nFOR 10 SECONDS.",
+			"face": "talk"
+		},
+		"yoshi_egg": {
+			"text": "KEEP IT WARM. WIN 3\nSONGS WITH IT IN USE.\nA 1-UP COMES OUT.",
+			"face": "talk"
+		},
+		"question_block": {
+			"text": "I DO NOT KNOW WHAT IS\nINSIDE. OPEN IT ON THE\nMAP. THEN TELL ME.",
+			"face": "talk"
+		},
+		"red_berry": {
+			"text": "EVERY 10 NOTES IN A\nROW HEAL YOU 3%.\nMIND THE SEED.",
+			"face": "talk"
+		},
+		"skull": {
+			"text": "MISSES HURT TWICE.\nEXP COMES TWICE.\nA FAIR EXPERIMENT.",
+			"face": "talk"
+		},
+		"p_balloon": {
+			"text": "ON THE MAP, IT TAKES\nYOU TO ANY OPEN LEVEL.\nHOLD ON TIGHT.",
+			"face": "talk"
+		},
+		"skip_ticket": {
+			"text": "IT OPENS THE ROAD OF\nA LEVEL. NO EXP. NO\nSTARS. I SAW NOTHING.",
+			"face": "talk"
+		},
+		"star_shard": {
+			"text": "A PIECE OF A STAR.\nONE MORE STAR POWER.\nHIDE IT FROM HER.",
+			"face": "talk"
+		},
+		"spell_bookmark": {
+			"text": "WHEN A CASTLE BEATS\nYOU, YOU RETRY FROM\nITS BOSS.",
+			"face": "talk"
+		},
+		"outfit_reimu_black": {
+			"text": "BLACK, FOR REIMU. ONLY\nCLOTH. AND YES, I KNOW\nWHO IT LOOKS LIKE.",
+			"face": "talk"
+		}
+	},
 	"words": {
 		"buy": "SEE WHAT HE SELLS.",
 		"sell": "GASTER BUYS STRANGE THINGS.",
@@ -697,7 +771,6 @@
 		"dislikes": "HE PAYS HALF. HE DOES NOT EAT.",
 		"sell_on": "YOU ARE USING IT RIGHT NOW.",
 		"sell_unique": "THERE IS NO OTHER LIKE IT.",
-		"sell_normal": "HE SELLS THEM FOR MUCH MORE.",
 		"sell_again": "PRESS AGAIN TO SELL IT FOR GOOD.",
 		"not_mine": "NOT HIS",
 		"ask": "{WHO} CAN LIFT IT.",
@@ -705,7 +778,6 @@
 		"yes": "YES",
 		"no_back": "BACK",
 		"yes_sell": "SELL",
-		"yes_many": "YES",
 		"hints": "SECRETS"
 	}
 }

@@ -59,16 +59,18 @@ class ExtrasState extends MusicBeatState
 	var triesText:FlxText;
 	var musicText:FlxText;
 	var counter:FlxText;
+	/** Los niveles que se ven: los catorce castillos y, ya ganadas, las dos batallas de Raymond. */
+	var ids:Array<String> = DanmakuData.menuList(showAll);
 	var moreUp:FlxSprite;
 	var moreDown:FlxSprite;
 
 	public function new(?select:String)
 	{
 		super();
-		var i:Int = select == null ? -1 : DanmakuData.LIST.indexOf(select);
+		var i:Int = select == null ? -1 : ids.indexOf(select);
 		if (i > -1) selected = i;
 		#if debug
-		if (debugAt > -1) selected = Std.int(Math.min(debugAt, DanmakuData.LIST.length - 1));
+		if (debugAt > -1) selected = Std.int(Math.min(debugAt, ids.length - 1));
 		#end
 	}
 
@@ -107,10 +109,10 @@ class ExtrasState extends MusicBeatState
 		onCamera(info, camSide);
 		onCamera(new DmLegend(716, 706, 548, false, [['ud', 'Stage'], ['ok', 'Choose'], ['no', 'Back']]), camSide);
 
-		for (i => id in DanmakuData.LIST)
+		for (i => id in ids)
 		{
 			var data:Dynamic = DanmakuData.load(id);
-			var card:StageCard = new StageCard(id, i, data != null && (showAll || DanmakuData.isSeen(id)));
+			var card:StageCard = new StageCard(id, i, data != null && (showAll || id.startsWith('raymond') || DanmakuData.isSeen(id)));
 			cards.push(card);
 			onCamera(card, camList);
 		}
@@ -168,7 +170,6 @@ class ExtrasState extends MusicBeatState
 
 	function refresh(now:Bool = false)
 	{
-		var ids:Array<String> = DanmakuData.LIST;
 		if (selected < top) top = selected;
 		else if (selected > top + VISIBLE - 1) top = selected - VISIBLE + 1;
 		for (card in cards) card.aim(top, selected, now);
@@ -215,7 +216,7 @@ class ExtrasState extends MusicBeatState
 
 		if (controls.UI_UP_P || controls.UI_DOWN_P)
 		{
-			selected = FlxMath.wrap(selected + (controls.UI_UP_P ? -1 : 1), 0, DanmakuData.LIST.length - 1);
+			selected = FlxMath.wrap(selected + (controls.UI_UP_P ? -1 : 1), 0, ids.length - 1);
 			FlxG.sound.play(Paths.sound(SFX_MOVE));
 			refresh();
 		}
@@ -227,7 +228,8 @@ class ExtrasState extends MusicBeatState
 		}
 		else if (controls.ACCEPT)
 		{
-			var id:String = DanmakuData.LIST[selected];
+			var id:String = ids[selected];
+			DanmakuState.storyDoomed = false; // aqui no hace falta star power
 			if (!cards[selected].open)
 			{
 				FlxG.sound.play(Paths.sound(SFX_LOCKED));

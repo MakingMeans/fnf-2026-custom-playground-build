@@ -22,6 +22,10 @@ import states.RaymondState;
  * funcionaban los rpgs antiguos»): ella, las otras cuatro y las almas siguen donde estaban, y el tramo final espera en el nodo de Unbeatable para quien quiera
  * repetirlo. Lo que se abre al verlo (`ended`: Daisuki en Freeplay, los creditos, el logro) se queda.
  *
+ * **Dos finales malos secretos** (el usuario, 25/12/2026), que no entran en esa cuenta ni tocan `step`: el 4, perder contra Buggy tras la caida del puente de W12
+ * (states/RaymondFallState), y el 5, llegar a Broken Reality con una maldicion encima (`cursedAt`): ella le toma el alma sin cantar, y no se puede entrar en ese
+ * nodo hasta quitarsela.
+ *
  * Tras un final malo no se pierde nada: se vuelve al mapa y hay que ganar otra vez esa cancion. `step` se guarda: si se cierra el juego en medio,
  * sigue por ahi al abrirlo, y si se sale de una batalla, el menu previo de ese nodo deja volver a ella.
  */
@@ -66,7 +70,7 @@ class RaymondFinale
 	static function get_ended():Bool
 		return FlxG.save.data != null && FlxG.save.data.raymondGood == true;
 
-	/** Cuantas veces se ha visto ese final malo (1 a 3). */
+	/** Cuantas veces se ha visto ese final malo (1 a 3, y los secretos: 4 y 5). */
 	public static function seen(ending:Int):Int
 	{
 		var value:Null<Int> = Reflect.field(FlxG.save.data, 'raymondBad$ending');
@@ -100,11 +104,16 @@ class RaymondFinale
 	public static function cheated(ending:Int):Bool
 		return cheats() & (1 << ending) != 0;
 
+	/** Con una maldicion encima, el nodo de Broken Reality es suyo. */
+	public static function cursedAt(node:OverworldNodeFile):Bool
+		return node.song != null && Paths.formatToSongPath(node.song) == FIRST_FIGHT && Curses.mine().length > 0 && !states.OverworldState.returnToEditor;
+
 	/** Se ve un final malo: se cuenta. Si fue con trampas (devuelve si lo fue), su escena espera en el nodo; si no, hay que ganar otra vez esa cancion. */
 	public static function badEnding(ending:Int):Bool
 	{
-		var trick:Bool = comeBack != null;
 		Raymond.count('raymondBad$ending');
+		if (ending > 3) return false; // los secretos no tocan por donde va lo demas
+		var trick:Bool = comeBack != null;
 		step = comeBack;
 		if (trick) FlxG.save.data.raymondParked = true;
 		comeBack = null;
@@ -143,6 +152,15 @@ class RaymondFinale
 
 	static function survived(world:String, node:OverworldNodeFile):Bool
 		return OverworldData.hasStar(world, node, OverworldData.raymondStar(node));
+
+	/** Ya se le ha sobrevivido alguna vez, en el mapa de verdad. */
+	public static function hasSurvived():Bool
+		return Lambda.exists(OverworldData.listWorlds(), function(world:String)
+		{
+			var file = world.startsWith('zz_') ? null : OverworldData.loadCached(world);
+			return file != null && Lambda.exists(file.nodes, node -> node.song != null && Paths.formatToSongPath(node.song) == FIRST_FIGHT
+				&& OverworldData.raymondStar(node) != null && survived(world, node));
+		});
 
 	/** Ha sobrevivido: la mision de su nodo, este donde este. */
 	public static function survive()
@@ -183,8 +201,7 @@ class RaymondFinale
 	{
 		if (scene == 'fall')
 		{
-			var again:Bool = FlxG.save.data.raymondFall == states.RaymondFallState.FALLING;
-			return new states.RaymondFallState(again);
+			return new states.RaymondFallState(states.RaymondFallState.unfinished);
 		}
 		return RaymondFinaleState.SCENES.contains(scene) ? new RaymondFinaleState(scene) : new RaymondState(scene);
 	}

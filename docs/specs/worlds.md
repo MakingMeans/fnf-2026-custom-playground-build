@@ -99,7 +99,7 @@ Al superar el castillo hay un terremoto de unos 12 s: tiembla el mapa, salen las
 La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 
 - **Pasos con un nivel en cada orilla**: el río de W3 a W6 (`w3-3` y `w6-5`), el mar de W7 a W8 (`w7-4` y `w8-5`) y la tubería helada
-  de W11 a W1X (`w11-3` y `x1-4`) los abre el primero de los dos que se supere. Por eso los caminos de alrededor llevan
+  de W11 a W1X (`w11-3` y `x1-4`) los abre el primero de los dos que se supere; el río, desde el 25/12/2026, el primero que tenga **todas sus estrellas**. Por eso los caminos de alrededor llevan
   `unlockedBy: "*"` (`either()` en el generador): se abren al superar cualquiera de sus puntas.
 - **Las puertas de llegada** (las salidas `salida-sur`, `entrada`, `ciudad`, `hueco`..., y las tuberías y estrellas por las que se llega)
   no las abre ningún nivel de su mundo: se abren cuando se abre la del otro (`overworld-data.md`, "Reglas de apertura").
@@ -219,7 +219,7 @@ Igual que W4 y W5: elegidas con el usuario, canción por canción.
 | `w6-2` | Bake no Hana (remix: Bake no Hana Sekai) | El remix; sin cartas ni objetos | — |
 | `w6-3` | Beathoven (Natsuki Mix) | Ni un cupcake quemado; menos de 12 fallos | Tsundere Cupcake |
 | `w6-4` | Bad Apple (remix: Bad Apple Sekai) | El remix; combo de 350 | — (superarla abre la tienda) |
-| `w6-5` | Worship | No bajar nunca del 30 % de vida; combo completo | — |
+| `w6-5` | Worship | No bajar nunca del 30 % de vida; combo completo | El río a W3, si no lo ha abierto ya Cat Patella |
 | `castillo` | Mondaylovania | El danmaku (`castle6`); ni una nota azul; menos de 18 fallos | Cold Lasagna |
 
 **W7 · Lament of Innocence**, 26 estrellas:

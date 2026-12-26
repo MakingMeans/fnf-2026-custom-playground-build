@@ -53,28 +53,27 @@ embestida de Meiling (360 de vida, 32 s) pasa a ser la jefa intermedia a los 27 
 ## Música (22/12/2026, punto 28 y P11)
 
 Cada castillo lleva **dos pistas**, como los Touhou: la del nivel suena mientras dura el nivel y, en cuanto **entra la jefa** (no la intermedia), la suya
-la sustituye con **1 s de fundido** (`DanmakuState.startBossMusic`: la vieja baja mientras la nueva sube). Las elegí yo siguiendo a Touhou: la pista
-de la fase donde sale esa jefa y su tema (el usuario las revisa después). Claves `danmaku/castleN_stage` y `danmaku/castleN_boss` en `assets/shared/music/`
-y `loops.json`, sacadas de las copias del usuario con `tools/ports/touhou_music.py` (`TRACKS`). En el JSON: `music` (nivel), `musicBoss`, `musicTitle` y
-`bossTitle` (el panel de la derecha cambia de título; EXTRAS enseña el de la jefa). La pista única de antes (`danmaku/castleN`, mezcla de las dos) ya no
-existe. Game over: `danmaku/game_over` (ver «Pantallas»).
+la sustituye con **1 s de fundido** (`DanmakuState.startBossMusic`: la vieja baja mientras la nueva sube). **Regla del usuario (25/12/2026): las dos pistas son siempre las de la fase
+de Touhou donde sale esa jefa**, la del nivel y la suya, según los comentarios de música de cada juego (`musiccmt.txt`). Claves `danmaku/castleN_stage` y `danmaku/castleN_boss` en
+`assets/shared/music/` y `loops.json`, sacadas de las copias del usuario con `tools/ports/touhou_music.py` (`TRACKS`). En el JSON: `music` (nivel), `musicBoss`, `musicTitle` y `bossTitle`
+(el panel de la derecha cambia de título; EXTRAS enseña el de la jefa). Las de Raymond, en su sección. Game over: `danmaku/game_over` (ver «Pantallas»).
 
-| Castillo | Jefa | Música del nivel | Música de la jefa |
-|---|---|---|---|
-| `castle1` | Suwako | *Paradise ~ Deep Mountain* (TH07) | *Native Faith* (TH10) |
-| `castle2` | Satori | *A Soul as Scarlet as a Ground Cherry* (TH06) | *Satori Maiden ~ 3rd Eye* (TH11) |
-| `castle3` | Cirno | *Lunate Elf* (TH06) | *Tomboyish Girl in Love* (TH06) |
-| `castle4` | Rin | *Lullaby of Deserted Hell* (TH11) | *Corpse Voyage ~ Be of good cheer!* (TH11) |
-| `castle5` | Sakuya | *Shanghai Teahouse ~ Chinese Tea* (TH06) | *The Maid and the Pocket Watch of Blood* (TH06) |
-| `castle6` | Youmu | *Song of the Night Sparrow ~ Night Bird* (TH08) | *Hiroari Shoots a Strange Bird ~ Till When?* (TH07) |
-| `castle7` | Alice | *The Doll Maker of Bucuresti* (TH07) | *Doll Judgment ~ The Girl who Played with People's Shapes* (TH07) |
-| `castle8` | Nitori | *Spring Lane ~ Colorful Path* (TH09) | *Akutagawa Ryuunosuke's "Kappa" ~ Candid Friend* (TH10) |
-| `castle9` | Aya | *Fall of Fall ~ Autumnal Waterfall* (TH10) | *Youkai Mountain ~ Mysterious Mountain* (TH10) |
-| `castle10` | Sanae | *Higan Retour ~ Riverside View* (TH09) | *Faith is for the Transient People* (TH10) |
-| `castle11` | Yuyuko | *Ghostly Dream ~ Snow or Cherry Petal* (TH07) | *Bloom Nobly, Ink-Black Cherry Blossom ~ Border of Life* (TH07) |
-| `castle12` | Kaguya | *Voyage 1969* (TH08) | *Flight of the Bamboo Cutter ~ Lunatic Princess* (TH08) |
-| `castle13` | Utsuho | *Walking the Streets of a Former Hell* (TH11) | *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (TH11) |
-| `castle14` | Remilia | *The Young Descendant of Tepes* (TH06, la de W2X) | *Septette for the Dead Princess* (TH06) |
+| Castillo | Jefa | Fase | Música del nivel | Música de la jefa |
+|---|---|---|---|---|
+| `castle1` | Suwako | TH10, Extra | *Tomorrow Will Be Special, Yesterday Was Not* | *Native Faith* |
+| `castle2` | Satori | TH11, 4 | *Heartfelt Fancy* | *Satori Maiden ~ 3rd Eye* |
+| `castle3` | Cirno | TH06, 2 | *Lunate Elf* | *Tomboyish Girl in Love* |
+| `castle4` | Rin | TH11, 5 | *Lullaby of Deserted Hell* | *Corpse Voyage ~ Be of good cheer!* |
+| `castle5` | Sakuya | TH06, 5 | *The Maid and the Pocket Watch of Blood* | *Lunar Clock ~ Luna Dial* |
+| `castle6` | Youmu | TH07, 5 | *Eastern Ghostly Dream ~ Ancient Temple* | *Hiroari Shoots a Strange Bird ~ Till When?* |
+| `castle7` | Alice | TH07, 3 | *The Doll Maker of Bucuresti* | *Doll Judgment ~ The Girl who Played with People's Shapes* |
+| `castle8` | Nitori | TH10, 3 | *The Gensokyo the Gods Loved* | *Akutagawa Ryuunosuke's "Kappa" ~ Candid Friend* |
+| `castle9` | Aya | TH10, 4 | *Fall of Fall ~ Autumnal Waterfall* | *Youkai Mountain ~ Mysterious Mountain* |
+| `castle10` | Sanae | TH10, 5 | *The Primal Scene of Japan the Girl Saw* | *Faith is for the Transient People* |
+| `castle11` | Yuyuko | TH07, 6 | *Ultimate Truth* | *Bloom Nobly, Ink-Black Cherry Blossom ~ Border of Life* |
+| `castle12` | Kaguya | TH08, 6 | *Voyage 1969* | *Flight of the Bamboo Cutter ~ Lunatic Princess* |
+| `castle13` | Utsuho | TH11, 6 | *Hellfire Mantle* | *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* |
+| `castle14` | Remilia | TH06, 6 | *The Young Descendant of Tepes* (también en W2X) | *Septette for the Dead Princess* |
 
 ## Archivos
 
@@ -107,7 +106,7 @@ existe. Game over: `danmaku/game_over` (ver «Pantallas»).
 | `tools/build_pause_th11.py` | Genera `pause/th11` (canciones) y `pause/th11_danmaku` (pausa y game over del danmaku) |
 | `tools/ports/th11_hud.py` | Las letras y las piezas del HUD, sacadas del Touhou 11 del usuario (ver «Aspecto de Touhou 11») |
 | `tools/ports/th11_menus.py` | `images/danmaku/menu/`, los marcos con alas de `frames/` y `data/danmaku/menu.json` (ver «Pantallas de Touhou 11»). Volver a ejecutarlo al cambiar el nombre, el lema, el color, la jefa o la cara de un castillo |
-| `tools/ports/tales_of_danmaku.py` | Marco de antes, viñeta, gemas, fuentes y sonidos de los menús (también de ToD) |
+| `tools/ports/tales_of_danmaku.py` | Marco de antes, viñeta, gemas, y fuentes (también de ToD) |
 
 ## Un nivel (JSON)
 
@@ -184,6 +183,8 @@ Sprites»** (`ClientPrefs.data.danmakuArt`, `Touhou` u `Original`; por defecto, 
 Análisis en `docs/ANALISIS_AUDIO_DANMAKU.md`. Lo lleva `source/objects/danmaku/DmSound.hx`: cada efecto tiene **un solo canal** (si se repite, se corta y empieza), suena **una vez por fotograma** aunque lo pidan
 cincuenta balas, con **su volumen** (`GAIN`, sacado de la tabla de ZUN respecto a la música) y **del lado del campo** donde pasa (`PLACED`, `MAX_PAN` 0,3; esos se pasan a mono al cargarlos). La música va a 1.
 Las balas tienen tres sonidos (`bullet`, la jefa; `bullet_small`, las hadas; `bullet_ring`, 16 o más a la vez): los dos nuevos los saca `tools/ports/touhou_bullet_sounds.py` de Touhou 11.
+**Todos son de Touhou 11 desde el 25/12/2026** (lo pidió él): los que faltaban (cargar, láser, cañón, Master Spark, sellos, vidas, menús...) los copia `tools/ports/touhou_sounds.py` de su carpeta
+`sonidos-touhou-06-a-11`, con el volumen que les pone ZUN.
 
 ## Retratos y arte de carta (23/12/2026)
 
@@ -459,7 +460,10 @@ Lo que el usuario eligió en la auditoría y vio en las maquetas `decidido/d05`,
 
 ## Las dos batallas de Raymond (24/12/2026)
 
-Secretas: no salen en DANMAKUS ni en la lista de castillos, no apuntan visto, intentos, récords ni cartas en la partida, no dan estrella ni logros. Las abre su
+En la historia no apuntan intentos, récords ni cartas, y no dan estrella ni logros: solo que se han ganado. **Una vez ganadas se repiten desde DANMAKUS** (él, 25/12/2026), al final de la
+lista (`DanmakuData.menuList`); antes no se enseñan, ni como «? ? ?». Repetidas (`DanmakuState.replay`) son como un castillo: eligen jugable, llevan récords, cartas y tiempo, acaban con STAGE
+CLEAR y vuelven al menú; no hace falta star power. En las partidas de antes salen si ya se tiene la misión de Broken Reality (la primera) o You Are (la segunda). Sus tarjetas, de
+`tools/ports/th11_menus.py cards data` (`EXTRA`). Las abre su
 historia con `DanmakuState.startStory(level, doomed, onEnd)`; `onEnd(ganada)` se llama al acabar y quien llama decide a qué pantalla se va. Se juega con **la que
 más se usa** en los danmakus (`DanmakuData.mostUsed`), sin pantalla de elegir, y se puede cambiar en la pausa (CHANGE CHARACTER). Son de la historia los niveles que
 empiezan por `raymond`. Reimu y Marisa no entienden nada y Raymond no les contesta: le habla al jugador.
@@ -483,7 +487,7 @@ empiezan por `raymond`. Reimu y Marisa no entienden nada y Raymond no les contes
   (amuletos, agujas, orbes y yin-yang en negro, morado y rojo, `data/danmaku/bullets_raymond.json`). Los ataques son nuestros.
 - **Se genera** con `python -B tools/danmaku_raymond.py` (patrones `PATTERNS`, retratos, fondos, marcos, ambiente), después `tools/danmaku_touhou.py` (atlas) y
   `build_patterns()` de `tools/build_danmaku.py`. Niveles a mano: `data/danmaku/raymond1.json` y `raymond2.json` (los huecos `{STARS}`... de sus frases son los de `Raymond.fill`).
-- **Pruebas**: `-danmaku raymond1` (`-dm-doomed`) y `-danmaku raymond2`; sin historia detrás, `onEnd` se escribe en la consola y se va a EXTRAS.
+- **Pruebas**: `-danmaku raymond1` (`-dm-doomed`) y `-danmaku raymond2`; sin historia detrás son como desde el menú.
 
 ## Antes (hasta el 19/12/2026)
 
@@ -525,3 +529,4 @@ Metronome), quitados del juego por decisión del usuario junto con su música, s
 | 23/12/2026 | Castillos 6 a 14 con jefa de GPT (Youmu, Alice, Nitori, Aya, Sanae, Yuyuko, Kaguya, Utsuho y Remilia): ataques, diálogos y música nuevos, la jefa de antes de intermedia, piezas alargadas que chocan enteras, los catorce en EXTRAS y en la torre de su mundo con la estrella «Beat the danmaku» |
 | 23/12/2026 | Reimu y Marisa vuelven a ser las de Touhou 11 (Reimu de pelo negro, Marisa rubia) con sus trajes recoloreados; las de GPT, en «Original» |
 | 25/12/2026 | Los logros de castillo «sin golpes» (`_nohit`) y «sin bombas» (`_nobomb`) piden el danmaku entero: siguiendo desde la jefa (Spell Bookmark) no se dan |
+| 25/12/2026 | La música de cada castillo, la de la fase de su jefa; todos los sonidos, de Touhou 11; las dos batallas de Raymond, repetibles desde DANMAKUS |

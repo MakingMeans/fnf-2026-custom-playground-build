@@ -28,6 +28,10 @@ class GoodLuckStars extends MapEvent
 	];
 	static inline final SHEET:String = 'overworld/worldl/stars';
 	static inline final CELL:Int = 8;
+	/** Donde empieza el letrero: GOOD arriba y LUCK debajo, en el hueco de abajo a la izquierda, sin pisar la tuberia, los nodos ni los caminos (25/12/2026). */
+	static inline final SIGN_X:Int = 26;
+	static inline final GOOD_Y:Int = 78;
+	static inline final LUCK_Y:Int = 122;
 
 	var sign:FlxSprite;
 	var stars:Array<LuckyStar> = [];
@@ -71,7 +75,7 @@ class GoodLuckStars extends MapEvent
 					var cell:Array<Int> = cells[count % cells.length];
 					var spr:FlxSprite = count % 4 == 3 ? star(0, 1) : star(0, 0);
 					var from:Array<Float> = [sign.x + cell[0] * CELL, sign.y + cell[1] * CELL];
-					var to:Array<Float> = [66 + n % 4 * 32 + x * CELL, (n < 4 ? 82 : 126) + y * CELL];
+					var to:Array<Float> = [SIGN_X + n % 4 * 32 + x * CELL, (n < 4 ? GOOD_Y : LUCK_Y) + y * CELL];
 					stars.push({sprite: spr, from: from, to: to, delay: n * 0.34 + inLetter * 0.02, lift: 10 + count % 5 * 3});
 					spr.setPosition(done ? to[0] : from[0], done ? to[1] : from[1]);
 					map.eventsLow.add(spr);

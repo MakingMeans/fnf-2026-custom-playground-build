@@ -24,6 +24,7 @@ Para recompilarlo hace falta Visual Studio 2019 y el SDK `Microsoft.Web.WebView2
 
 ## Comportamiento
 
+- **Al cerrar el juego se cierra también** (él, 25/12/2026).
 - La ventana se escapa las **tres** primeras veces que se pulsa la X con el ratón. Alt+F4, la barra de tareas y el menú de la ventana la cierran siempre.
 - Ella comenta cada página que se abre y escribe sola en el libro de visitas.
 - Tras Unbeatable, el código de la Shutdown Note se escribe en el cuadro del juego **o** en su web; lo de su web va saliendo también en el juego. Antes de eso, su web se ríe.

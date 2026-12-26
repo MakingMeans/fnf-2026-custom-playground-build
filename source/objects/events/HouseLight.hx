@@ -70,7 +70,7 @@ class HouseLight extends MapEvent
 		map.eventsHigh.add(new MapEvent.Again(map.player));
 		bright.visible = glow.visible = false;
 
-		var talk:RaymondDialogue = new RaymondDialogue(240, 508, 800, 176);
+		var talk:RaymondDialogue = new RaymondDialogue(160, 500, 960, 196);
 		talk.hideName();
 		talk.visible = false;
 		talk.cameras = [map.camHUD];

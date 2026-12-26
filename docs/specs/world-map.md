@@ -60,7 +60,9 @@ repite las que faltan por hacer. En el mapa, el nodo dice de quién es la marca,
 - Usa las reglas de `OverworldData`; si cambian, el mapa cambia solo. No copiar condiciones aquí.
 - `ow_map` no puede llevar `NONE` en sus teclas por defecto (ver `level-list.md`).
 - Los mundos `zz_` no salen, y en ellos la tecla no hace nada.
-- Las imágenes de los mundos se pintan al abrirlo y se guardan (unos 6 MB) mientras no cambie nada del progreso (`progress`): volver a abrirlo no espera. El editor las olvida (`forget`).
+- **Abre al momento** (25/12/2026; antes se quedaba parado): sale la ventana con «Drawing the map...» y una barra, y los mundos se pintan de uno en uno, sin parar el juego; mientras, solo se puede cerrar.
+  Los mundos pintados se guardan (unos 6 MB) y solo se repintan los que han cambiado (`WorldPicture.signature`: caminos, nodos y decorados de ese mundo). Medido en la debug: la ventana, 33 ms;
+  los 19 mundos la primera vez, 1,8 s; al volver sin cambios, nada. El editor los olvida (`forget`).
 
 ## Su tutorial
 
@@ -78,3 +80,4 @@ Cuatro hojas (`OverworldTutorialSubState`, `atlas` a `atlas-marks`; 25/12): qué
 ## Historial
 
 - 25/12/2026: hecho. Forma elegida por el usuario: la carta (A) con las nubes de la D sobre lo no visto.
+- 25/12/2026: abre al momento, con aviso mientras dibuja, y solo repinta lo que ha cambiado.

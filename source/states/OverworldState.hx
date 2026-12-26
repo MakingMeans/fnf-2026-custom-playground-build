@@ -393,7 +393,7 @@ class OverworldState extends MusicBeatState
 	}
 
 	/**
-	 * Se ha pulsado el interruptor de un nodo (SwitchRoomState): cuenta como superarlo, asi que abre sus caminos, y da su carta.
+	 * Se ha pulsado el interruptor de un nodo (PlatformState): cuenta como superarlo, asi que abre sus caminos, y da su carta.
 	 * Devuelve si la carta es nueva. No da EXP: no es una cancion.
 	 */
 	public static function pressSwitch(world:String, nodeId:String, card:String):Bool
@@ -407,8 +407,8 @@ class OverworldState extends MusicBeatState
 		return Cards.give(card);
 	}
 
-	/** Vuelve al mapa desde la sala de un interruptor: el negro se aclara a saltos y salen los caminos que abre. */
-	public static function backFromSwitch()
+	/** Vuelve al mapa desde un nivel de plataformas: el negro se aclara a saltos y salen los caminos que abre su interruptor. */
+	public static function backFromPlatform()
 		switchToMap(true);
 
 	/** Al volver al mapa se avisa de que se acaba de sacar una salida secreta. */
@@ -2360,6 +2360,7 @@ class OverworldState extends MusicBeatState
 				event.remains();
 				eventsLeft.push(event);
 			}
+		if (objects.events.WorldFire.asleep(curWorld)) objects.events.WorldFire.dress(this); // W13, antes de arder
 	}
 
 	/** BF echa a andar: si en ese camino toca uno, va avisado. */
@@ -2367,7 +2368,7 @@ class OverworldState extends MusicBeatState
 	{
 		walked = 0;
 		eventAhead = MapEvents.dueFor(curWorld, walkFrom, walkTarget);
-		if (arriving && eventAhead != null && eventAhead.id == 'ray') eventAhead = null;
+		if (arriving && eventAhead != null && eventAhead.id == objects.events.WorldFire.ID) eventAhead = null;
 		if (eventAhead == null) return;
 		eventAhead.place(this);
 		eventAhead.walk([[playerX, playerY]].concat([for (point in line) point.copy()]));
@@ -2439,12 +2440,23 @@ class OverworldState extends MusicBeatState
 		}
 		backend.Mischief.changeWallpaper(); // mientras cae, cuelga un retrato suyo detras de todo
 		OverworldMusic.duck(0, 0.6);
-		bridgeFall = new objects.BridgeFall(FALL_PLANKS_X, node.y - BRIDGE_H_HALF, FALL_PLANKS, worldFile.roads.bridge, road, player, function()
+		bridgeFall = new objects.BridgeFall(FALL_PLANKS_X, node.y - BRIDGE_H_HALF, FALL_PLANKS, worldFile.roads.bridge, road, player, eventsUnder, function()
 		{
 			FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
 			MusicBeatState.switchState(new RaymondFallState());
 		});
 		insert(members.indexOf(depthGroup), bridgeFall); // sobre la tierra y debajo de BF (roadsGroup no esta en la pantalla: sus caminos los dibuja depthGroup)
+	}
+
+	/** Tras perder contra Buggy o salir de su cancion: BF, en el nodo de Godspeed, antes del puente. */
+	public static function putBeforeFall()
+	{
+		var stack:Array<Array<String>> = worldStack;
+		curWorld = FALL_WORLD;
+		curNodeId = FALL_FROM;
+		if (Main.isTestRun()) return;
+		var saved:Dynamic = FlxG.save.data.overworldPosition;
+		FlxG.save.data.overworldPosition = {world: FALL_WORLD, node: FALL_FROM, stack: saved != null && saved.stack != null ? saved.stack : [for (entry in stack) entry.copy()]};
 	}
 
 	/** El temblor mueve solo el dibujo, en pixeles enteros del mapa: la camara sigue donde estaba. */
@@ -3912,7 +3924,7 @@ class OverworldState extends MusicBeatState
 	function updateTestPresses(elapsed:Float)
 	{
 		var args:Array<String> = Sys.args();
-		if (!args.contains('-shot') && !args.contains('-practice')) return; // -practice: raymond-escenas.bat
+		if (!args.contains('-shot') && !args.contains('-practice')) return; // -practice: tools/bat/raymond-escenas.bat
 		if (testPresses == null)
 		{
 			testPresses = [];
@@ -3956,7 +3968,9 @@ class OverworldState extends MusicBeatState
 		if (entry == null || curWorld != entry.world) return false; // con `-event-from`, BF esta aun en el otro mundo
 		FlxG.autoPause = false;
 		eventWait += FlxG.elapsed;
-		if (eventWait > 1) walkAlong(pathBetween(entry.from, entry.to), OverworldData.findNode(worldFile, entry.from));
+		var isle:Bool = Sys.args().contains('-event-isle'); // el incendio de W13, de la estrella a Hellbent
+		var from:String = isle ? 'estrella' : entry.from;
+		if (eventWait > 1) walkAlong(pathBetween(from, isle ? 'castillo-isla' : entry.to), OverworldData.findNode(worldFile, from));
 		return true;
 	}
 
@@ -4692,10 +4706,15 @@ class OverworldState extends MusicBeatState
 				});
 
 			case 'level':
+				if (backend.RaymondFinale.cursedAt(node)) // con una maldicion encima no se llega a cantar Broken Reality
+				{
+					meetCursed(node);
+					return;
+				}
 				var card:String = OverworldData.switchCard(node);
 				if (card != null)
 				{
-					enterSwitch(node, card); // un interruptor no lleva cancion: se pulsa su boton
+					enterPlatform(node, backend.platform.PlatformLevels.ofSwitch(card), card); // un interruptor no lleva cancion: se pulsa su boton
 					return;
 				}
 				if (node.song == null || node.song.length < 1)
@@ -4704,7 +4723,9 @@ class OverworldState extends MusicBeatState
 					showError('This level has no song assigned');
 					return;
 				}
-				openPreSong(node);
+				var gate:String = backend.platform.PlatformLevels.pending(curWorld, node.id);
+				if (gate != null) enterPlatform(node, gate); // los castillos de los key items: primero, su nivel de plataformas
+				else openPreSong(node);
 
 			case 'warp':
 				warpTo(node);
@@ -4719,6 +4740,21 @@ class OverworldState extends MusicBeatState
 			default:
 				// un cruce o un punto de paso: ENTER no hace nada, ni suena
 		}
+	}
+
+	/** Broken Reality con una maldicion encima: Raymond le toma el alma sin cantar (backend/RaymondFinale). */
+	function meetCursed(node:OverworldNodeFile)
+	{
+		busy = true;
+		playAnim(enterAnim());
+		savePosition();
+		lastLevelNode = node.id;
+		if (FlxG.sound.music != null && FlxG.sound.music.playing) FlxG.sound.music.fadeOut(0.7, 0);
+		mosaicClose(function()
+		{
+			backend.RaymondFinale.fromMap = true;
+			backend.RaymondFinale.open('cursed');
+		});
 	}
 
 	/** Tienda (con ENTER): se cierra el iris y se abre la tienda; al salir se vuelve aqui. */
@@ -4744,7 +4780,8 @@ class OverworldState extends MusicBeatState
 	}
 
 	/** El palacio de un interruptor (con ENTER): la sala con el boton, que se pulsa con el raton (14/12/2026, peticion del usuario). */
-	function enterSwitch(node:OverworldNodeFile, card:String)
+	/** A un nivel de plataformas (PlatformState): el de un interruptor, que da su carta, o el de la entrada de un castillo. */
+	function enterPlatform(node:OverworldNodeFile, level:String, ?card:String)
 	{
 		busy = true;
 		playAnim(enterAnim());
@@ -4754,7 +4791,7 @@ class OverworldState extends MusicBeatState
 		{
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
-			MusicBeatState.switchState(new SwitchRoomState(curWorld, node.id, card));
+			MusicBeatState.switchState(new PlatformState(level, curWorld, node.id, card));
 		});
 	}
 

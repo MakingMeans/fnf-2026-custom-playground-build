@@ -39,7 +39,7 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
 - Un tile pintado es un decorado con `anim` = nombre exacto del fotograma.
 - Campos nuevos siempre con valor por defecto (`applyDefaults`): los JSON viejos siguen valiendo.
 - El editor guarda en dos sitios: `export/<build>/windows/bin/assets/shared/overworlds/` y el repo.
-  `sync-overworlds.bat` copia de la build al repo.
+  `tools/bat/sync-overworlds.bat` copia de la build al repo.
 
 ## Regiones (`assets/shared/data/overworld_regions.json`)
 

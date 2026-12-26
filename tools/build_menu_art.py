@@ -8,6 +8,7 @@ dibujados). Las visiones son capturas del propio juego a 1280x720 (en SHOTS, loc
 se usa), recortadas en un circulo de 400 px que cabe justo dentro del anillo del menu. Lo que cambia se copia a las builds que existan.
 """
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -34,6 +35,7 @@ VISIONS = {
     'extras1': (330, 380, 560), 'extras2': (400, 400, 500), 'extras3': (800, 320, 600),  # la carta de una jefa, la bomba de Reimu y Stage Select
     'achievements': (640, 216, 330), 'options': (385, 340, 500),
     'credits1': (760, 420, 560), 'credits2': (640, 474, 640), 'credits3': (440, 300, 480),  # los largos, los de Raymond y su carta
+    'exit1': (640, 360, 560), 'exit2': (640, 360, 560),  # no son capturas: las pinta way_out
 }
 
 
@@ -77,6 +79,30 @@ def vision(path, circle):
     return out
 
 
+def way_out(hers):
+    """La salida: una puerta abierta en un vacio de estrellas y, cuando Raymond ya se ha presentado (`hers`), ella en medio."""
+    rnd = random.Random(12)
+    im = Image.new('RGB', (1280, 720), (5, 3, 12))
+    draw = ImageDraw.Draw(im)
+    for _ in range(260):
+        x, y, r, light = rnd.randrange(1280), rnd.randrange(720), rnd.choice((1, 1, 1, 2)), rnd.randrange(60, 210)
+        draw.rectangle((x, y, x + r, y + r), fill=(light, light, min(255, light + 30)))
+    glow = Image.new('RGB', im.size)
+    lit = ImageDraw.Draw(glow)
+    lit.rectangle((556, 176, 724, 520), fill=(255, 206, 150))
+    lit.polygon(((556, 520), (724, 520), (860, 640), (420, 640)), fill=(110, 78, 60))
+    im = ImageChops.screen(ImageChops.screen(im, glow.filter(ImageFilter.GaussianBlur(46))), glow.filter(ImageFilter.GaussianBlur(3)))
+    draw = ImageDraw.Draw(im)
+    draw.rectangle((546, 166, 734, 176), fill=(58, 40, 52))
+    for x in (546, 724): draw.rectangle((x, 166, x + 10, 520), fill=(58, 40, 52))
+    draw.polygon(((734, 166), (806, 126), (806, 566), (734, 520)), fill=(40, 26, 38), outline=(70, 48, 60))
+    draw.ellipse((745, 338, 755, 350), fill=(214, 176, 96))
+    if hers:
+        her = Image.open(os.path.join(ROOT, 'assets', 'shared', 'images', 'raymond', 'shadow.png')).convert('RGBA').resize((340, 340), Image.LANCZOS)
+        im.paste(her, (470, 206), her)
+    return im
+
+
 def save(im, name):
     path = os.path.join(OUT, name + '.png')
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -93,6 +119,7 @@ def save(im, name):
 def main(args):
     if args and args[0] == '--visions':
         for name in args[1:] or VISIONS:
+            if name.startswith('exit'): way_out(name == 'exit2').save(os.path.join(SHOTS, name + '.png'))
             save(vision(os.path.join(SHOTS, name + '.png'), VISIONS[name]), 'visions/' + name)
         return
     for name, size in layers().items():

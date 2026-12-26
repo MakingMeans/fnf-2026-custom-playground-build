@@ -58,9 +58,9 @@
 		["stare", "Are we going to do this all day?"],
 		["innocent", "I have all day. I have ALL the days."]
 	],
-	"left_grab": [
-		["furious", "I was HOLDING that window! You closed it in my HANDS!"],
-		["worried", "...I think I broke a nail. I don't even have nails."]
+	"left_fire": [
+		["furious", "I was in the MIDDLE of something! There was going to be FIRE!"],
+		["fedup", "Now I have to light it all over again."]
 	],
 	"box_closed_shop": [
 		["fedup", "You closed my shop. Open it again. I can wait. I hate waiting."]

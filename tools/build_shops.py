@@ -155,6 +155,12 @@ def baguette(w, h, on):
     return im.resize((w, h), Image.LANCZOS)
 
 
+def chosen(w, h):
+    """La barra elegida: recien hecha y con un cerco crema y rojo de 14 px (`TetolingSkin.RING`), para que se distinga de las demas (25/12/2026)."""
+    ring = smooth((w + 28, h + 28), 3, lambda d, q: (d.rounded_rectangle((0, 0, (w + 28) * q - 1, (h + 28) * q - 1), (h // 2 + 14) * q, fill=RED), d.rounded_rectangle((6 * q, 6 * q, (w + 22) * q - 1, (h + 22) * q - 1), (h // 2 + 8) * q, fill=CREAM)))
+    put(ring, baguette(w + 6, h + 6, True), 11, 11); return ring
+
+
 def bubble(x, y, w, h, tail):
     """El globo de Tetoling, en su sitio de la pantalla: (cx, cy) de donde sale el pico y (tx, ty) a donde apunta."""
     def draw(d, q):
@@ -179,7 +185,7 @@ def tetoling():
     front = sc(op(P + 'front.png'), k); wall = front.crop((0, 690, front.width, 698)).resize((front.width, 60)); full = blank((front.width, 760)); full.paste(front.crop((0, 0, front.width, 698)), (0, 0)); full.paste(wall, (0, 698))
     f = blank(); put(f, full, dx, dy); save(f, 'tetoling/front.png')
     globe = bubble(890, 168, 340, 122, (904, 252, 812, 300)); box = globe.getbbox(); save(globe.crop(box), 'tetoling/bubble.png'); print('  globo en', box)
-    save(baguette(152, 54, False), 'tetoling/button.png'); save(baguette(152, 54, True), 'tetoling/button_on.png'); save(pill(268, 54, 27, 6), 'tetoling/exp.png')
+    save(baguette(152, 54, False), 'tetoling/button.png'); save(chosen(152, 54), 'tetoling/button_on.png'); save(pill(268, 54, 27, 6), 'tetoling/exp.png')
     save(smooth((294, 40), 3, lambda d, q: d.rounded_rectangle((0, 0, 294 * q - 1, 40 * q - 1), 12 * q, fill=RED)), 'tetoling/row.png')
     save(smooth((170, 170), 3, lambda d, q: (d.ellipse((0, 0, 170 * q - 1, 170 * q - 1), fill=RED), d.ellipse((6 * q, 6 * q, 164 * q - 1, 164 * q - 1), fill=CREAM))), 'tetoling/plate.png')
 
@@ -214,7 +220,7 @@ def quiz():
         for i in range(20):
             for y in (11, 207): x = 26 + i * (680 - 48) / 19; d.ellipse(((x - 5) * q, (y - 5) * q, (x + 5) * q, (y + 5) * q), fill=(255, 250, 220, 255) if i % 2 else (240, 90, 60, 255))
     save(smooth((684, 218), 2, board), 'tetoling/quiz_board.png')
-    save(baguette(630, 76, False), 'tetoling/answer.png'); save(baguette(630, 76, True), 'tetoling/answer_on.png'); globe = bubble(40, 88, 490, 80, (270, 168, 282, 204)); box = globe.getbbox(); save(globe.crop(box), 'tetoling/quiz_bubble.png'); print('  globo en', box)
+    save(baguette(630, 76, False), 'tetoling/answer.png'); save(chosen(630, 76), 'tetoling/answer_on.png'); globe = bubble(40, 88, 490, 80, (270, 168, 282, 204)); box = globe.getbbox(); save(globe.crop(box), 'tetoling/quiz_bubble.png'); print('  globo en', box)
     save(pill(200, 206, 22, 6), 'tetoling/prize.png')
     for n, c in (('empty', (90, 30, 40, 255)), ('right', (120, 210, 90, 255))): save(smooth((32, 32), 4, lambda d, q: (d.ellipse((0, 0, 32 * q - 1, 32 * q - 1), fill=INK), d.ellipse((3 * q, 3 * q, 29 * q, 29 * q), fill=c))), f'tetoling/dot_{n}.png')
 

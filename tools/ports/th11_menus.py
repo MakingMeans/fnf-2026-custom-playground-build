@@ -47,7 +47,9 @@ def rgb(c):
     if isinstance(c, str): c = c.lstrip('#'); return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
     return tuple(c[:3])
 def mix(a, b, t): a, b = rgb(a), rgb(b); return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
-def castle(i): return json.load(open(DATA + f'castle{i}.json', encoding='utf-8'))
+EXTRA = ('raymond1', 'raymond2')  # sus dos batallas, al final del menu DANMAKUS (25/12/2026): sin marco (llevan el suyo) y con el lema de su JSON
+def castle(i): return json.load(open(DATA + (f'castle{i}' if isinstance(i, int) else i) + '.json', encoding='utf-8'))
+def boss(d): return BOSSES.get(d['boss'], (d.get('epithet', ''), 'confident' if d['boss'] == 'raymond' else 'neutral'))
 def hue(c): return Image.new('RGB', (1, 1), rgb(c)).convert('HSV').getpixel((0, 0))[0] * 360 / 255
 def sat(c): a = rgb(c); return (max(a) - min(a)) / max(a)
 
@@ -121,17 +123,18 @@ def leafcard(w, h, tint, on, word):
     ImageDraw.Draw(lay).text((w - 18, h * .52), word, font=font('bio', round(h * .86)), fill=255, anchor='rm')
     g = Image.new('RGBA', (w, h), (mix(tint, '#303030', .1) if on else (60, 60, 60)) + (0,)); g.putalpha(lay.point(lambda v: int(v * (.42 if on else .3)))); im.alpha_composite(g); return im
 def cards():
-    for i in range(1, N + 1):
-        d = castle(i)
+    for i in [*range(1, N + 1), *EXTRA]:
+        d = castle(i); id = f'castle{i}' if isinstance(i, int) else i
         for on, w, h in ((True, 600, 122), (False, 540, 96)):
             tag = 'on' if on else 'off'
             k = leafcard(w, h, d['color'], on, d['castle']); s = 58 if on else 46
-            T(k, (16, 6 if on else 2), d['place'], 'brush', s, fill='#000000'); T(k, (18, h - 34 if on else h - 28), d['subtitle'], 'bio', 25 if on else 21, fill='#101010'); save(k, f'card_{tag}_castle{i}', colors=128)
+            T(k, (16, 6 if on else 2), d['place'], 'brush', s, fill='#000000'); T(k, (18, h - 34 if on else h - 28), d['subtitle'], 'bio', 25 if on else 21, fill='#101010'); save(k, f'card_{tag}_{id}', colors=128)
+            if id in EXTRA: continue
             k = leafcard(w, h, '#707070', False, d['castle']); T(k, (16, 6 if on else 2), '? ? ? ? ?', 'brush', s, fill='#000000')
             T(k, (18, h - 34 if on else h - 28), 'Reach this castle on the map first', 'bio', 25 if on else 21, fill='#101010'); save(k, f'card_{tag}_locked{i}', colors=64)
         # la jefa: apodo y nombre
-        im = new(640, 110); e = BOSSES.get(d['boss'], ('', 'neutral'))[0]
-        T(im, (12, 6), e, 'goth', fit(e, 'goth', 26, 520), fill=mix(d['color'], '#ffffff', .25), st=2); T(im, (22, 34), d['name'], 'goth', fit(d['name'], 'goth', 52, 510), st=3, glow='#000000', gr=8); save(trim(im, 2), f'boss_castle{i}')
+        im = new(640, 110); e = boss(d)[0]
+        T(im, (12, 6), e, 'goth', fit(e, 'goth', 26, 520), fill=mix(d['color'], '#ffffff', .25), st=2); T(im, (22, 34), d['name'], 'goth', fit(d['name'], 'goth', 52, 510), st=3, glow='#000000', gr=8); save(trim(im, 2), f'boss_{id}')
 def players():
     for who, (title, name, color, leaf) in PLAYERS.items():
         # la ficha: las ramas de Touhou 11 detras y, encima, titulo y nombre
@@ -189,10 +192,10 @@ def data():
         a = Image.open(f).convert('RGBA').getchannel('A'); b = a.point(lambda v: 255 if v > 8 else 0).getbbox(); k = np.asarray(a.crop(b)) > 200
         # y si el dibujo viene cortado en seco por la izquierda o por arriba: el juego funde ese lado (`DmFigure`)
         out['boxes'][f'{folder}/{face}'] = [b[0], b[1], b[2] - b[0], b[3] - b[1], int(k[:, 1].sum() > 40), int(k[1].sum() > 60)]; return True
-    for i in range(1, N + 1):
-        d = castle(i); face = BOSSES.get(d['boss'], ('', 'neutral'))[1]
+    for i in [*range(1, N + 1), *EXTRA]:
+        d = castle(i); face = boss(d)[1]
         if not box(d['boss'], face): face = 'neutral'; box(d['boss'], face)
-        out['castles'][f'castle{i}'] = {'face': face, 'epithet': BOSSES.get(d['boss'], ('', ''))[0], 'on': round(tw(d['place'], 'brush', 58)), 'off': round(tw(d['place'], 'brush', 46)), 'sub_on': round(tw(d['subtitle'], 'bio', 25)), 'sub_off': round(tw(d['subtitle'], 'bio', 21))}
+        out['castles'][f'castle{i}' if isinstance(i, int) else i] = {'face': face, 'epithet': boss(d)[0], 'on': round(tw(d['place'], 'brush', 58)), 'off': round(tw(d['place'], 'brush', 46)), 'sub_on': round(tw(d['subtitle'], 'bio', 25)), 'sub_off': round(tw(d['subtitle'], 'bio', 21))}
     for who in FITS:
         for f in ('confident', 'happy', 'neutral'): box(who, f)
     with open(DATA + 'menu.json', 'w', encoding='utf-8', newline='\n') as f: json.dump(out, f, ensure_ascii=False, indent=1); f.write('\n')

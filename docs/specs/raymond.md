@@ -1,7 +1,7 @@
 # Raymond: la primera sesión, las visitas y el final
 
 > Estado: programado entero, pendiente de la prueba del usuario · Última revisión: 24/12/2026
-> Las láminas de los cuatro finales, sus frases y los textos de los créditos son **provisionales** (míos): los define él. El TASK KILLER está en `docs/specs/task-killer.md`; sus dos batallas, en `docs/specs/danmaku.md`; el reparto, en `docs/PLAN_RAYMOND.md`.
+> Las viñetas de los finales tienen su visto bueno en el enfoque (25/12); sus frases y los textos de los créditos son **provisionales** (míos): los define él. El TASK KILLER está en `docs/specs/task-killer.md`; sus dos batallas, en `docs/specs/danmaku.md`; el reparto, en `docs/PLAN_RAYMOND.md`.
 
 La Reimu negra vive en esta copia del juego. En una partida sin empezar sale ella en vez de la intro: pregunta el nombre, pide una key card falsa, apuesta una canción (TR-BK, que se puede
 ganar) y, al ganarla, un todo o nada con otra (Killbind, que no); después da un susto y le cambia el nombre y el icono al juego. Luego sale la intro de siempre y, de vez en cuando, una visita suya. Desde
@@ -19,7 +19,7 @@ entonces, al superar el castillo final de cada mundo hay una charla con ella, qu
 | `source/states/StaffRollState.hx` | Los créditos que salen al acabar un final, con su carta (`docs/specs/credits.md`). Los cortos de antes se ven desde CREDITS |
 | `source/states/stages/objects/RaymondDrain.hx` | You Are sin bastante star power: vacía la vida desde 4:00 |
 | `source/substates/ShutdownNoteSubState.hx` | La nota de Hellbent abierta, con su `COPY` |
-| `assets/shared/images/raymond/ending1..3.png`, `good.png` | Las láminas provisionales de los finales (`tools/build_raymond_endings.py`) |
+| `assets/shared/images/raymond/endings/` | Las 18 viñetas de los finales, de 200x108, que salen a x3 (`tools/build_raymond_endings.py`) |
 | `source/objects/RaymondDialogue.hx` | El cuadro de diálogo: letra a letra, con su pitido y tres tonos (normal, `laugh`, `creepy`). También sin cuadro, sobre negro. **La voz lenta (`creepy`), solo en la frase clave de una escena** (él, 25/12): como mucho una, y dos o tres solo tras Killbind y en la caída del puente |
 | `assets/shared/images/raymond/<cara>.png` | Sus dibujos: **los nueve de siempre** (`neutral`, `happy`, `angry`, `confident`, `confused`, `defeated`, `determined`, `surprised`, `worried`), que siguen siendo los que más salen, y dieciséis más. El usuario los eligió uno a uno el 24/12/2026: tal como llegaron de GPT, `crazed`, `shadow_eyes`, `shadow`, `shocked`, `fumo`, `furious` y `gasp`; con mis retoques, `smug`, `mocking`, `puzzled`, `grin`, `sinister`, `grab` e `innocent`; `stare` es `crazed` con las mismas pupilas movidas a donde marcó el usuario, para que mire al jugador (en lugar de la sonrisa maníaca, descartada; `herramientas/mira_al_jugador.py`); y `fedup` (hartazgo), con el ojo cerrado de la versión 5. Los escala y los pone `herramientas/al_juego.py`, en `.claude/raymond-gpt-24-12/` (local, con todas las versiones). **Los nuevos amplían, no sustituyen**: en una frase que ya tenía uno original, se queda el original |
 | `assets/shared/data/raymond/script.json` | Todo lo que dice. Cada frase: `[cara, texto, tono, acción]` (los dos últimos, opcionales) |
@@ -59,7 +59,7 @@ con el pico en −5 dB): `squeak` al moverse o decir que no, `select` al elegir,
 
 - `Raymond.due()` lo decide en `TitleState`, una sola vez por arranque. El aviso de luces parpadeantes de Psych sale antes que ella en una instalación nueva.
 - «Reimu», «Raymond» y «Gaster» (y sus nombres enteros; el de Gaster, también «Alabaster») cierran el juego en el acto. Se guarda solo cuál fue, para comentarlo al volver.
-- `partida-nueva.bat` borra también sus datos: una partida nueva empieza por ella. Los campos son los `raymond…` de `ProgressSetter.STORY_FIELDS`.
+- `partida-limpia.bat` borra también sus datos: una partida nueva empieza por ella. Los campos son los `raymond…` de `ProgressSetter.STORY_FIELDS`.
 
 ## La tarjeta, la página y la key card
 
@@ -129,8 +129,8 @@ finales se llevan, se hagan en el orden que se hagan, y `{PLACE}` dice de cuál 
 
 La primera vez que se sale andando de Godspeed hacia la estrella de W2X (`w12-5`, `estrella-w2x`; por la enredadera, no): terremoto y los troncos se sueltan uno a uno, de la estrella hacia BF:
 cada uno tiembla, gira y cae a la vista (uno cada 0,5 s), hasta el que él pisa (`objects/BridgeFall`), y ella le habla al jugador mientras sigue cayendo (`states/RaymondFallState`, escena `fall` de `script.json`): dónde está, que es su territorio, cómo va y que BF es
-un recipiente. Se ríe sobre negro, sale el menú principal, y en el mapa BF está en `w12-1` con el puente entero. No se pierde nada. `raymondFall` en la partida: 0 sin pasar, 1 cayendo (si se
-cierra el juego, sigue ahí), 2 hecha. En una partida de antes de Raymond no sale. Pruebas: `-bridge-fall` y `-raymond fall`.
+un recipiente. **Desde el 25/12/2026 no lo deja ir**: llama a Buggy y empieza Star Gamble (`star-gamble.md`); al ganar, un error de Windows, el menú principal, y en el mapa BF está en `w12-1` con el puente entero.
+`raymondFall` en la partida: 0 sin pasar, 1 cayendo (si se cierra el juego, sigue ahí), 3 en Star Gamble, 2 hecha. En una partida de antes de Raymond no sale. Pruebas: `-bridge-fall` y `-raymond fall`.
 
 ## Su música (24/12/2026)
 
@@ -188,12 +188,25 @@ escondida: **no se dice en ningún sitio, ni en el juego ni en una pista.** Lo q
 | 2 | lo mismo, pero ya estaba en You Are (salió con menos de 350 y volvió con más) | La vida se vacía igual (`drain_cheat`) | `song` |
 | 3 | TASK KILLER, sin haberlo visto | «ACCESS DENIED»: la tarea la están usando las otras cuatro (`talk_in_use`) | `talk` |
 
-- Lo decide `RaymondFinale.mustSee(n)`; la trampa se apunta con `cheat(n, escena)` en `raymondCheated`, y la pista de la lámina es otra (la cuarta línea de `ending<n>_card`).
+- Lo decide `RaymondFinale.mustSee(n)`; la trampa se apunta con `cheat(n, escena)` en `raymondCheated`, y la pista del rótulo es otra (la cuarta línea de `ending<n>_card`).
 - **Como ya cumplía, no repite la canción** (lo puse yo): la escena espera en el nodo, con la opción RAYMOND del menú previo (`raymondParked`), y al volver tiene frases propias (`survive_back`, `code_back`,
   `talk_back`). En los finales malos de siempre sigue habiendo que ganar otra vez la canción.
 - No se puede tener los cuatro key items sin haber pasado por el final 1: el Yin-Yang Orb está en el Lost World, que se abre al sobrevivir.
+- **Dos finales malos secretos** (él, 25/12/2026), que no cuentan para lo anterior: `ending4`, rendirse en Star Gamble (`star-gamble.md`), y `ending5`, llegar a Broken Reality con una maldición (`curses.md`).
 - **END TASK borra a las cinco**: la lista de tareas las cierra una a una (Alabaster, Infemme, Tetoling, Spongephanes), y la de Raymond se queda en «ONE SONG LEFT» hasta Daisuki.
 
+
+### Cómo se ven los finales (25/12/2026)
+
+**Decisión suya: como la intro de Undertale**, con una paleta limitada y dibujos sencillos o siluetas; y donde ella se queda con el alma, **las otras seis de fondo**. Los dibujos son nuestros, no copias.
+
+- Fondo negro, la viñeta arriba (600x324 en x 340, y 72) y lo que dice Raymond debajo, a la izquierda (`RaymondDialogue.corner`). **Cada frase cambia la viñeta** con un fundido; con la última se queda, y debajo sale el rótulo.
+- Qué viñeta va con cada frase: `RaymondFinaleState.PICTURES`. Si se añaden frases, se queda la última viñeta.
+- Las seis: contratos en la pared y campanas en el estante (1), alrededor de la mano (4), colgadas de su torii y con correa (5). En 2 y 3 no se lleva el alma.
+- Reglas del dibujo, para que parezcan todas de la misma mano: una sola Raymond (`her`, siempre la misma silueta, con los ojos y la sonrisa encendidos), un solo BF (`boy`), ocho colores en sepia y **el rojo, solo para el alma del jugador**.
+  El final bueno usa la misma técnica con la paleta de amanecer (`alba`). Hay otras dos paletas hechas, `violeta` y `gris`: se cambian en `PALS` y volviendo a pasar el script.
+- Si Gemini las redibuja, se cambian los PNG de `images/raymond/endings/` con el mismo nombre y tamaño (el encargo, sin mis dibujos para no condicionarlo, en `.claude/finales-gemini/`, local).
+- Para probar las versiones con trampa: `-raymond ending1 -raymond-trick` (1 a 3).
 
 - **Los cuatro key items** (`Items.SECRET_KEYS`): Heart Locket, Garfield's Plush, Yin-Yang Orb y Love Letter.
 - **Por dónde va** se guarda en `raymondFinale` (`survive`, `code`, `battle`, `song`, `talk`, `good`, `daisuki`). Si se cierra el juego en medio, sigue por ahí al abrirlo. Si se sale a propósito, con la pausa, de una batalla o de You Are
@@ -207,11 +220,11 @@ escondida: **no se dice en ningún sitio, ni en el juego ni en una pista.** Lo q
 - **Logros ocultos**: `raymond_bad1`, `raymond_bad2`, `raymond_bad3` y `raymond_good`. Durante You Are y Daisuki con ella no salta ningún otro, y la puntuación sí se guarda.
 - **Una partida de antes de que existiera Raymond** (fase 0) también tiene final: se presenta con `stranger` antes de la primera batalla.
 
-Las frases, en `script.json`: `stranger`, `survive*`, `survived`, `code*`, `battle_again`, `song`, `drain`, `game_over_youare`, `talk*`, `ending1` a `ending3`, `good` y las `*_card` (título, nombre y pista de cada lámina).
+Las frases, en `script.json`: `stranger`, `survive*`, `survived`, `code*`, `battle_again`, `song`, `drain`, `game_over_youare`, `talk*`, `ending1` a `ending5` (y sus `_cheat` y `_keys`) y las `*_card` (título, nombre y pista de cada final).
 
 ## Pruebas (solo debug)
 
-**`raymond-escenas.bat`** abre cualquiera desde un menú, por orden de la historia y con sonido, sin tocar la partida: la primera sesión (`1` a `16`), las charlas de los castillos (`c1` a `c14`), las maldiciones (`m1` a `m9`, cómo cae cada una; `j1` a `j9`,
+**`tools/bat/raymond-escenas.bat`** (opción 3 de `herramientas.bat`) abre cualquiera desde un menú, por orden de la historia y con sonido, sin tocar la partida: la primera sesión (`1` a `16`), las charlas de los castillos (`c1` a `c14`), las maldiciones (`m1` a `m9`, cómo cae cada una; `j1` a `j9`,
 una canción con ella; `inv`, `pre` y `rezar`, el inventario, el menú previo y la tienda), el final (`f1` a `f15`; `t1` a `t3`, sus trampas, y `v1` a `v3`, la vuelta) y las almas (`n1` a `n6`, sus notas, y `notas`, las seis en el inventario). `raymond-escenas.bat c7` la abre sin pasar por el menú. Necesita la compilación de debug (`run.bat`). Lo de abajo es lo que usa por dentro.
 
 `-raymond <escena>` abre esa escena: `start`, `closed`, `name`, `pc`, `shop`, `menu`, `card`, `laugh`, `bet`, `choice`, `leave` (con `-raymond-phase 5`, a Killbind), `won`, `scroll`, `castle` (con `-raymond-world world<n>`), `map` (lo mismo, como si se acabara de ganar ese castillo: charla y mapa), `end` (Killbind desde el segundo 94; con `-raymond-phase 4`, el final de TR-BK), `lost`, `scare`, `after` o `visit`. Las del final: `survive`, `survived`, `code`, `battle`, `song`, `talk`, `ending1`, `ending2`, `ending3`, `good` y `daisuki`; lo que cambian se elige con `-power <n>` (star power de más) y `-keys <id,id>` (`shutdown_note`, los cuatro del secreto, `task_killer`). Se le puede añadir:

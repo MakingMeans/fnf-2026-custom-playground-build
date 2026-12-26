@@ -385,7 +385,7 @@ class LevelListSubState extends MusicBeatSubstate
 			var what:String = null;
 			if (node.item != null && Items.info(node.item) != null) what = Items.info(node.item).name;
 			else if (node.note != null && node.note.length > 0) what = 'a note with a code';
-			else if (OverworldData.hasSecret(file, node)) what = 'a secret path';
+			else if (OverworldData.hasSecret(file, node)) what = OverworldData.secretOpenAlready(world, node) ? 'a secret path (already open)' : 'a secret path';
 			if (what != null)
 			{
 				var byStars:Bool = node.missions != null && node.missions.length > 0;

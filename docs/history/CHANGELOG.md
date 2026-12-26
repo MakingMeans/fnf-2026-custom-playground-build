@@ -475,3 +475,35 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 25/12/2026 | | `eventos.bat`: una partida aparte justo antes de cada uno de los 62 eventos de la historia (`docs/specs/event-saves.md`) |
 | 25/12/2026 | | `dialogos.bat`: página para revisar, cambiar, añadir y quitar los diálogos de todos, con cuándo sale cada uno |
 | 25/12/2026 | | «La luz de casa»: habla Raymond en vez de GF, sin dibujo ni nombre |
+| 25/12/2026 | | W12: la caída del puente sigue con Raymond y su IA Buggy, que juega Star Gamble con las estrellas del jugador (`docs/specs/star-gamble.md`). BF cae recto y suena la caída de DELTARUNE |
+| 25/12/2026 | | W13 arde para siempre desde el evento `ray`, que ya no mueve la ventana; antes de él es un volcán dormido (`docs/specs/map-events.md`) |
+| 25/12/2026 | | Doce niveles de plataformas: los ocho interruptores y la entrada de los cuatro castillos con key item (`docs/specs/platforming.md`). Cataclysm no se puede pasar sin el interruptor negro |
+| 25/12/2026 | | Dos finales secretos: perder contra Buggy y rendirse, y llegar a Broken Reality con una maldición |
+| 25/12/2026 | | Menú principal: EXIT (y ESC) preguntan y cierran el juego; ESC ya no repite la intro |
+| 25/12/2026 | | `OfferingBox.exe` se cierra con el juego, y con él abierto el juego va en ventana |
+| 25/12/2026 | | Las notas de la tecla del medio son los anillos de Triple Trouble, menos los puerros de Ievan Polkka |
+| 25/12/2026 | | Los trajes de Reimu y Marisa, en las tiendas, con nuestro pixel art |
+| 25/12/2026 | | Los `.bat`: en la raíz solo seis; los demás, en `tools/bat/` y en el menú de `herramientas.bat`. Nuevo, `partida-100.bat` (`-fullgame`) |
+| 25/12/2026 | | Pruebas sin ventanas: en un escritorio de Windows aparte, y el juego se hace las fotos (`backend/SelfShots`) |
+| 25/12/2026 | | Danmaku: todos los sonidos, de Touhou 11, y la música de cada castillo, la de la fase de su jefa |
+| 25/12/2026 | | Las dos batallas de Raymond se repiten desde DANMAKUS, al final, una vez ganadas |
+| 25/12/2026 | | El mapa (M) abre al momento, con aviso mientras dibuja, y solo repinta los mundos que han cambiado |
+| 25/12/2026 | | Fuera el karma y su misión (solo los tenía Cat Patella); en su lugar, dejarse dar dos veces o menos: siguen siendo 420 estrellas |
+| 25/12/2026 | | Alma de Undertale: teclas propias (SOUL, en Controles) y golpes que quitan el doble |
+| 25/12/2026 | | El río de W3 a W6 se abre con todas las estrellas de Cat Patella o de Worship, y los menús dicen si ya está abierto |
+| 25/12/2026 | | Tiendas: se compra de uno en uno y cada dueño explica a su manera qué hace el objeto al confirmar; en la de Tetoling, la opción elegida se distingue de verdad (`docs/specs/shops.md`) |
+| 25/12/2026 | | Fuera el evento de W9 (la cascada que subía); quedan nueve |
+| 25/12/2026 | | Worship: Sarvente ya no se queda congelada, sin cantar, desde el segundo 40 |
+| 25/12/2026 | | Hakurei II (plataformas): la escena de Raymond se quedaba parada con las barras puestas; ya llega, habla, se va y salta |
+| 25/12/2026 | | El juego se cerraba siempre al ganar Star Gamble en la historia, al coger el último fotograma para el error de Windows |
+| 25/12/2026 | | Danmaku: fuera los catorce sonidos de *Tales of Danmaku* que ya no usaba nadie |
+| 25/12/2026 | | Los finales, como la intro de Undertale: 18 viñetas en sepia, una por frase, con las otras seis almas de fondo cuando ella se queda la del jugador |
+| 25/12/2026 | | Plataformas: BF ya no se resbala del botón al pisarlo con carrerilla, y el menú tiene su sonido al elegir y sitio para sus letras |
+| 25/12/2026 | | Fuera las rayas negras de un píxel al borde de los dibujos del mapa a pantalla completa (`FlxDrawQuadsItem` propio) |
+| 25/12/2026 | | Las 47 canciones con flechas de Miku: Project Funkin pasan a las de siempre, con sus chispazos; las siluetas de Bad Apple, la nota sin señal y el eco, redibujados con ellas |
+| 25/12/2026 | | Las notas de anillo tienen su propio sonido, una palmada fuerte |
+| 25/12/2026 | | Evento de W10: un temblor pequeño y agua que burbujea, en vez de la sombra |
+| 25/12/2026 | | El incendio de W13 salta también entre la estrella y Hellbent, una sola vez por los dos lados |
+| 25/12/2026 | | Crossed Out, Crossed Out Nightmare y Choma, comparadas con el mod segundo a segundo: las poses al cantar de 33 personajes tenían la x y la y cambiadas; también la cámara, la caja de Undertale, la niebla y el HUD del final, la lluvia de la pesadilla, el SICK y el combo del fork y su letra; en Choma, Sans mira a su lado y las versiones de pesadilla no se salen de su recuadro |
+| 25/12/2026 | | Hellbent, Triple Trouble y las demás de Sonic.exe con zoom por canción: la cámara, como en su motor; en la segunda mitad de Hellbent, además, el sol del fondo va en el centro y a su tamaño |
+| 25/12/2026 | | Página para sus correcciones de canciones (`canciones.bat`), por tandas, y reparto del trabajo en sesiones paralelas (`docs/PLAN_PARALELO.md`) |

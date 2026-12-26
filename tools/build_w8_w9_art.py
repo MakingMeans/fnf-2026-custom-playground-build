@@ -1,7 +1,7 @@
 """Dibujos y sonidos propios de las mecanicas de W8 y W9 (23/12/2026). Escribe:
-  assets/shared/images/w8/  door (puerta falsa entreabierta, atlas; Larping the Rooms), nosignal (flechas M1KU de estatica, atlas; Static), punch (el
+  assets/shared/images/w8/  door (puerta falsa entreabierta, atlas; Larping the Rooms), nosignal (flechas de estatica, atlas; Static), punch (el
                             punetazo de Powerscaling) y chop (el golpe de karate de Rempalago)
-  assets/shared/images/w9/  echo (flechas M1KU descoloridas, atlas; Looping the Rooms), spike (bola con pinchos, atlas; Konton Boogie), board, board-danger
+  assets/shared/images/w9/  echo (flechas descoloridas, atlas; Looping the Rooms), spike (bola con pinchos, atlas; Konton Boogie), board, board-danger
                             y row (el tablero de Tetoris y sus filas grises), cursor (el del mando, PadCursor), clap, clap-strum y clap-burst (Fantasy Girl 01),
                             sleep (la oscuridad por los bordes) y eye (el ojo que se cierra, cinco fotogramas; Power Hour)
   assets/shared/sounds/w8/  door, nosignal    assets/shared/sounds/w9/  echo, spike, row, clear, topout, clap, yawn, wake
@@ -16,7 +16,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from build_w4_w5_art import INK, IMG, ROOT, S, capsule, hand, save, sound
 
-SKIN = os.path.join(ROOT, 'assets', 'base_game', 'shared', 'images', 'vocaloid', 'NOTE_assets-M1KU')
+SKIN = os.path.join(ROOT, 'assets', 'shared', 'images', 'noteSkins', 'NOTE_assets')
 COLORS = ('purple', 'blue', 'green', 'red')
 HOLD = 4  # cada dibujo dura cuatro fotogramas de los 24 por segundo
 
@@ -61,7 +61,7 @@ def outline(img, ring=(255, 255, 255), size=9, glow=None):
 
 
 def arrows():
-    """Las cuatro flechas de M1KU: {color: alfa}."""
+    """Las cuatro flechas de siempre: {color: alfa}."""
     src = Image.open(SKIN + '.png').convert('RGBA')
     text = open(SKIN + '.xml', encoding='utf-8').read()
     out = {}
@@ -107,7 +107,7 @@ def door():
 
 
 def shaped(name, paint, ring, glow, frames=4):
-    """Las flechas de M1KU rellenas con `paint(w, h, cuadro, color)`, con borde y resplandor."""
+    """Las flechas de siempre rellenas con `paint(w, h, cuadro, color)`, con borde y resplandor."""
     pad = 12
     parts, tiles = [], []
     x = 0

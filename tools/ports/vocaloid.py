@@ -20,9 +20,8 @@ son imagenes de relleno de 1x1. Aqui lo hace la clase VocaloidVideoStage (escena
   assets/base_game/shared/images/vocaloid/                     HUD propio del pack (ver abajo)
 
 HUD propio del pack (decision suya del 17/12/2026, elegido con maquetas; lo monta VocaloidVideoStage):
-  - Flechas y chispazos M1KU de Hatsune Miku: Project Funkin (pack de Teto, <MODS>/qsych-teto-pack/mods/
-    HatsuneMiku-ProjectFunkin): NOTE_assets-M1KU y noteSplashes, con su color (disableNoteRGB); los chispazos,
-    centrados en la flecha con noteSplashes.txt.
+  - Flechas y chispazos, los de siempre (el usuario, 25/12/2026). Antes, los M1KU de Hatsune Miku: Project Funkin (pack de Teto, <MODS>/qsych-teto-pack/mods/
+    HatsuneMiku-ProjectFunkin), de donde sigue saliendo la barra.
   - Barra de vida de ese mismo mod (hud/healthbarBorder + healthbarWhite), sin iconos; los adornos de color
     de los extremos del borde pasan a blanco y negro (recolor_border). El relleno, con dos colores por
     cancion (HUD_COLORS: sacados de 8 fotogramas de cada video y aprobados por el tal cual).
@@ -81,8 +80,8 @@ X264_FFMPEG = os.environ.get('X264_FFMPEG',
                              'C:/Users/david/Documents/Playlist/mp3Converter/ffmpeg-8.0-essentials_build/bin/ffmpeg.exe')
 MIKU = mod_dir('teto1') + '/mods/HatsuneMiku-ProjectFunkin'  # de donde sale el HUD (solo lectura)
 HUD_IMAGES = os.path.join(SHARED, 'images', 'vocaloid')
-ARROW_SKIN = 'vocaloid/NOTE_assets-M1KU'
-SPLASH_SKIN = 'vocaloid/noteSplashes'
+ARROW_SKIN = ''  # las de siempre del juego (el usuario, 25/12/2026); hasta entonces, las M1KU de Project Funkin
+SPLASH_SKIN = ''
 
 # las dos sin video, con la Miku, el BF y el concierto de Project Funkin (project_funkin.py)
 # las que canta sobre todo Kasane Teto (docs/VIDEOS_VOCALOID_HQ.md): en la lista de niveles (tecla L) llevan su icono de YARARARA (24/12/2026).
@@ -327,17 +326,8 @@ def recolor_border(src, dst):
 
 
 def write_hud():
-    """Flechas, chispazos y barra de vida de Hatsune Miku: Project Funkin (ver el comentario de arriba)."""
+    """Barra de vida de Hatsune Miku: Project Funkin (ver el comentario de arriba)."""
     images = os.path.join(MIKU, 'images')
-    cn.copy_file(os.path.join(images, 'noteSkins', 'NOTE_assets-M1KU.png'), os.path.join(HUD_IMAGES, 'NOTE_assets-M1KU.png'))
-    cn.copy_xml(os.path.join(images, 'noteSkins', 'NOTE_assets-M1KU.xml'), os.path.join(HUD_IMAGES, 'NOTE_assets-M1KU.xml'))
-    cn.copy_file(os.path.join(images, 'noteSplashes.png'), os.path.join(HUD_IMAGES, 'noteSplashes.png'))
-    cn.copy_xml(os.path.join(images, 'noteSplashes.xml'), os.path.join(HUD_IMAGES, 'noteSplashes.xml'))
-    # Psych coloca los chispazos sin configuracion pensando en fotogramas de ~300 px; los de Miku son de 168x200 y
-    # salian arriba a la izquierda de la flecha (medido en captura: 90 y 80 px). Ajuste en el formato .txt de 0.7
-    # que el motor sigue leyendo (prefijo, fps minimo y maximo, desplazamiento x y).
-    with open(os.path.join(HUD_IMAGES, 'noteSplashes.txt'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('note splash\n22 26\n-88 -80\n')
     cn.copy_file(os.path.join(images, 'hud', 'healthbarWhite.png'), os.path.join(HUD_IMAGES, 'healthbarWhite.png'))
     changed = recolor_border(os.path.join(images, 'hud', 'healthbarBorder.png'), os.path.join(HUD_IMAGES, 'healthbarBorder.png'))
     print(f'HUD: borde de la barra con {changed} pixeles de los adornos en blanco y negro')
@@ -400,7 +390,7 @@ def port_song(folder, title):
     chart['needsVoices'] = False
     chart['arrowSkin'] = ARROW_SKIN
     chart['splashSkin'] = SPLASH_SKIN
-    chart['disableNoteRGB'] = True  # las M1KU ya traen su color
+    chart['disableNoteRGB'] = False
     cn.write_json(os.path.join(SHARED, 'data', path, f'{path}-hard.json'), chart)
     rival, player = HUD_COLORS[path]
     cn.write_json(os.path.join(SHARED, 'data', path, 'vocaloid.json'), {'rival': rival, 'player': player})

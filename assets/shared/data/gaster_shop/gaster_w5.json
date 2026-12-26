@@ -385,15 +385,6 @@
 			"face": "party",
 			"voice": "b"
 		},
-		"ask_one": {
-			"text": "{TEXT}\nShall I wrap it?"
-		},
-		"ask_some": {
-			"text": "{QTY} of them. {PRICE} EXP.\nSomebody is thirsty."
-		},
-		"ask_many": {
-			"text": "{PRICE} EXP each.\nHow many can you hold?"
-		},
 		"ask_sell": {
 			"text": "{PRICE} EXP. And I never\ngive anything back."
 		},
@@ -487,6 +478,59 @@
 			}
 		]
 	},
+	"items": {
+		"card_pocket": {
+			"text": "A little pocket, just for one card.\nYou wear it in songs, sugar."
+		},
+		"one_up": {
+			"text": "You fall, you get up with half your\nhealth. Once. Then you stay down."
+		},
+		"green_tea": {
+			"text": "Yes, tea. In a bar. Singing heals\nyou 10% more. Go on, laugh."
+		},
+		"hot_tea": {
+			"text": "Careful, it burns.\nSinging heals you 25% more."
+		},
+		"lucky_penny": {
+			"text": "Somebody left it as a tip.\n10% more EXP from the song."
+		},
+		"energy_drink": {
+			"text": "Not my best bottle. You start\nthe song with full health."
+		},
+		"two_faced_coin": {
+			"text": "Win, and it flips: double EXP,\nor nothing. I love this one."
+		},
+		"super_mushroom": {
+			"text": "Chew slowly. It takes the first\n25% of health you would lose."
+		},
+		"fire_flower": {
+			"text": "It warms the throat. Your SICK!\nhits heal you twice as much."
+		},
+		"starman": {
+			"text": "At 15% health, nothing touches\nyou for 8 seconds. Once."
+		},
+		"yoshi_egg": {
+			"text": "Win 3 songs with it in use and\na 1-Up hatches. Not in my bar."
+		},
+		"question_block": {
+			"text": "I never looked inside. Open it\non the map, and do not blame me."
+		},
+		"skull": {
+			"text": "Misses hurt twice as much, for\ndouble EXP. My kind of evening."
+		},
+		"p_balloon": {
+			"text": "On the map, it flies you to any\nopen level. Cheaper than a cab."
+		},
+		"skip_ticket": {
+			"text": "It opens the road of a level.\nNo EXP, no stars, no shame."
+		},
+		"star_shard": {
+			"text": "One more star power, sugar.\nDo not ask whose it was."
+		},
+		"outfit_marisa_purple": {
+			"text": "Purple, for Marisa, in the castles.\nShe is not stronger. Just prettier."
+		}
+	},
 	"words": {
 		"not_mine": "not mine",
 		"ask": "{WHO} can lift that one.",
@@ -501,17 +545,14 @@
 		"dear": "Not my kind of drink. Dearer.",
 		"wants": "I can use that. I pay more.",
 		"dislikes": "That burns my hands. Half price.",
-		"sell_normal": "She sells them for much more.",
 		"buy_it": "Buy it?",
 		"sell_it": "Sell it?",
 		"pray_it": "Wash it off?",
-		"how_many": "How many?",
 		"full": "Pockets full",
 		"no": "Refuse",
 		"yes": "Accept",
 		"no_back": "Back",
 		"yes_sell": "Sell",
-		"yes_many": "That many",
 		"duel_title": "A duel",
 		"duel_name": "Swing's Hell Tequilla",
 		"duel_no": "Refuse",

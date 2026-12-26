@@ -3,7 +3,7 @@
   assets/shared/images/w5/  mirror (aviso de Split Dance), heat (termometro de Launch Sequence)
   assets/shared/images/atrocity/bone.png y bone-e.png, assets/shared/images/paranoia/shell.png (lo que tiran los rivales)
   assets/shared/images/items/catnip_cat.png (el gato que gira del objeto Catnip)
-  assets/shared/sounds/w4/  clap.ogg, notice.ogg
+  assets/shared/sounds/w4/  notice.ogg (la palmada de Execution Clap es ring_note: build_ring_note_sound.py)
 Uso: python tools/build_w4_w5_art.py   (los sonidos, con el ffmpeg de Krita)
 """
 import math
@@ -266,7 +266,6 @@ def sounds():
     noise = np.fft.irfft(spec * np.exp(-((np.log(f + 1) - math.log(1500)) / 0.55) ** 2), len(t))
     noise /= np.abs(noise).max()
     hit = sum(np.where(t > d, np.exp(-np.maximum(0, t - d) * k), 0) * g for d, k, g in ((0, 160, .7), (.011, 160, .8), (.021, 38, 1)))
-    sound('w4/clap.ogg', noise * hit * 0.9)
     t = np.arange(int(rate * 0.4)) / rate
     ding = sum(np.sin(math.tau * fr * np.maximum(0, t - d)) * np.where(t > d, np.exp(-np.maximum(0, t - d) * 13), 0) for fr, d in ((1174, 0), (1760, .09)))
     sound('w4/notice.ogg', ding * 0.35)

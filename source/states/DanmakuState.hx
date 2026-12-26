@@ -297,6 +297,7 @@ class DanmakuState extends MusicBeatState
 	var bombsUsed:Int = 0;
 	static inline final BULLET_RING:Int = 16; // balas de una vez para que suene a corro
 	var bulletSoundTimer:Float = 0;
+	var turnSound:Float = 0;
 	var bulletCount:Int = 0;
 	var bubbleCount:Int = 0;
 	var grazeSoundTimer:Float = 0;
@@ -482,10 +483,15 @@ class DanmakuState extends MusicBeatState
 		MusicBeatState.switchState(new DanmakuState(level, true));
 	}
 
-	/** Es una de las suyas: no apunta nada en la partida, ni da logros ni estrella. */
+	/** Es una de las suyas: en la historia solo apunta que se ha ganado; no da logros ni estrella. */
 	var story(get, never):Bool;
 	inline function get_story():Bool
 		return levelId.startsWith('raymond');
+
+	/** Repetida desde el menu DANMAKUS (25/12/2026): con sus records, como un castillo, y vuelve alli. */
+	var replay(get, never):Bool;
+	inline function get_replay():Bool
+		return story && !fromMap;
 
 	/**
 	 * «Survive Raymond» (rehecha el 24/12/2026 con el usuario): una sola vida y sin bombas. Su primera carta es imposible de esquivar, sin musica y sin disparo
@@ -529,7 +535,7 @@ class DanmakuState extends MusicBeatState
 		super();
 		this.fromBoss = fromBoss;
 		this.levelId = levelId;
-		this.fromMap = fromMap || story; // las suyas, con «BACK TO MAP»
+		this.fromMap = fromMap; // las suyas en la historia tambien, con «BACK TO MAP» (`startStory`)
 		// contra Raymond, con la que mas usa (24/12/2026); se cambia en la pausa
 		this.who = who != null ? who : (story ? DanmakuData.mostUsed() : DanmakuData.lastCharacter());
 		this.outfit = outfit != null ? outfit : DanmakuData.lastOutfit(this.who);
@@ -542,25 +548,25 @@ class DanmakuState extends MusicBeatState
 		if (Main.fpsVar != null) Main.fpsVar.visible = false;
 		data = DanmakuData.load(levelId);
 		survival = data != null && DanmakuData.flag(data, 'survival', false);
-		if (data != null && !noSave && !story) DanmakuData.markSeen(levelId);
-		hiScore = story ? 0 : DanmakuData.hiScore(levelId);
+		if (data != null && !noSave && (!story || replay)) DanmakuData.markSeen(levelId);
+		hiScore = story && !replay ? 0 : DanmakuData.hiScore(levelId);
 		if (data != null)
 		{
-			if (!story)
+			if (!story || replay)
 			{
 				if (!noSave) DanmakuData.recordUse(who);
 				DanmakuData.recordTry(levelId);
 			}
 			cardTotal = DanmakuData.cardNames(levelId).length;
 		}
-		// arranque directo de prueba (-danmaku raymond1): sin quien la abrio, se apunta en la consola y se va a Extras
-		if (story && storyEnd == null)
+		// desde el menu DANMAKUS, o de prueba (-danmaku raymond1): no la abrio la historia, y se vuelve al menu
+		if (replay)
 		{
 			var from:String = levelId;
 			storyEnd = function(won:Bool)
 			{
 				trace('Raymond: $from onEnd($won)');
-				MusicBeatState.switchState(new ExtrasState());
+				MusicBeatState.switchState(new ExtrasState(from));
 			};
 		}
 
@@ -1568,7 +1574,7 @@ class DanmakuState extends MusicBeatState
 		if (now != before)
 		{
 			talkText.text = full.substr(0, now);
-			if (now % 2 == 0) sfx.play('letter');
+			if (now % 2 == 0) sfx.play('talk');
 		}
 		var done:Bool = now >= full.length;
 		talkWait = done ? talkWait + dt : 0;
@@ -1717,6 +1723,7 @@ class DanmakuState extends MusicBeatState
 		}
 		frozenTime -= dt;
 		bulletSoundTimer -= dt;
+		turnSound -= dt;
 		grazeSoundTimer -= dt;
 		damageSoundTimer -= dt;
 
@@ -1787,7 +1794,7 @@ class DanmakuState extends MusicBeatState
 	{
 		shieldTime = 0;
 		shield.visible = shieldRing.visible = true;
-		sfx.play('bomblife', player.x);
+		sfx.play('shield');
 		if (ClientPrefs.data.flashing) camField.flash(0x60FFE070, 0.4);
 		burst(player.x, player.y, 0xFFFFE070, 24);
 	}
@@ -1965,6 +1972,7 @@ class DanmakuState extends MusicBeatState
 		FlxTimer.globalManager.active = true;
 		FlxTween.globalManager.active = true;
 		if (FlxG.sound.music != null) FlxG.sound.music.stop();
+		if (won && !noSave) DanmakuData.markCleared(levelId); // y ya sale en el menu DANMAKUS
 		var call:Bool->Void = storyEnd;
 		storyEnd = null;
 		storyDoomed = storyRetry = storyArmed = false;
@@ -2126,8 +2134,8 @@ class DanmakuState extends MusicBeatState
 		if (who == 'marisa')
 		{
 			invuln = Math.max(invuln, SPARK_TIME + 0.6);
-			sfx.play('masterspark');
-			sparkSound = sfx.get('masterspark');
+			sfx.play('spark');
+			sparkSound = sfx.get('spark');
 			return;
 		}
 		invuln = Math.max(invuln, SEAL_ORBIT + SEALS * SEAL_EVERY + 1);
@@ -2196,7 +2204,7 @@ class DanmakuState extends MusicBeatState
 				if (!s.flying)
 				{
 					s.flying = true;
-					sfx.play('seal', s.cx);
+					sfx.play('seal_go', s.cx);
 				}
 				var t:DmTarget = DmPlayer.nearest(targets(), s.cx, s.cy);
 				var dx:Float = t != null ? t.cx - s.cx : 0;
@@ -2461,7 +2469,7 @@ class DanmakuState extends MusicBeatState
 					burst(boss.cx, boss.cy, FlxColor.WHITE, 30);
 					boom(boss.cx, boss.cy);
 					phase = 'clear';
-					new FlxTimer().start(1.6, function(_) if (story) startWinTalk() else win());
+					new FlxTimer().start(1.6, function(_) if (story && !replay) startWinTalk() else win());
 				}
 		}
 
@@ -2880,7 +2888,7 @@ class DanmakuState extends MusicBeatState
 			barFlashTime = 0;
 		// como en ToD: el jefe se carga al empezar y al declarar cada carta
 		playFx(chargeFx);
-		sfx.play('boss_charge');
+		sfx.play('charge');
 		captured = bombTime < 0;
 		showBossBar(true);
 		updateBossBar(index, 1);
@@ -2891,9 +2899,9 @@ class DanmakuState extends MusicBeatState
 			declaring = ATTACK_TIME;
 			bossCut.play(bossLook != '' ? bossLook : DanmakuData.str(mid ? midboss : data, 'boss', levelId));
 			spellBonus = baseBonus();
-			if (!story) DanmakuData.recordCardTry(levelId, name);
+			if (!story || replay) DanmakuData.recordCardTry(levelId, name);
 			var history:Array<Int> = DanmakuData.cardHistory(levelId, name);
-			historyText.text = story ? '-/-' : history[0] + '/' + history[1];
+			historyText.text = story && !replay ? '-/-' : history[0] + '/' + history[1];
 		}
 	}
 
@@ -2906,7 +2914,7 @@ class DanmakuState extends MusicBeatState
 		if (last || DanmakuData.list(next, 'partners').length == 0) hidePartners();
 		clearBullets(true);
 		playFx(hurtFx);
-		if (killed) sfx.play('kill', boss.cx, 1.41); // 3 dB mas que un enemigo, como en su tabla
+		if (killed) sfx.play('break', boss.cx);
 		// lo que dice `drops` de la fase; si se acaba el tiempo, solo el poder. Todo va solo hacia ella
 		var drops:Dynamic = Reflect.field(attack, 'drops');
 		for (kind => name in ITEM_NAMES)
@@ -2918,7 +2926,7 @@ class DanmakuState extends MusicBeatState
 			{
 				score += spellBonus;
 				runCaptured++;
-				if (!story) DanmakuData.recordCardCapture(levelId, DanmakuData.str(attack, 'name', ''));
+				if (!story || replay) DanmakuData.recordCardCapture(levelId, DanmakuData.str(attack, 'name', ''));
 				sfx.play('capture');
 				showMessage('get_bonus', formatScore(spellBonus), 'Clear Time  ' + seconds(attackTime), true);
 			}
@@ -2991,7 +2999,7 @@ class DanmakuState extends MusicBeatState
 			e.blink(dt);
 			if (e.walk(dt))
 			{
-				sfx.play('mandragora', e.cx);
+				sfx.play('sprout', e.cx);
 				var ring:DmRing = rings.recycle(DmRing, function() return new DmRing());
 				ring.start(e.cx, e.cy);
 			}
@@ -3168,7 +3176,7 @@ class DanmakuState extends MusicBeatState
 		});
 		fx.animation.play('play', true);
 		fx.setPosition(Math.round(b.cx - 40), Math.round(b.cy - 40));
-		sfx.play('cannonball', b.cx);
+		sfx.play('cannon_shot', b.cx);
 		b.kill();
 	}
 
@@ -3196,7 +3204,7 @@ class DanmakuState extends MusicBeatState
 				l.oy = boss.cy;
 			}
 			if (l.step(dt, player.hitX, player.hitY))
-				sfx.play(l.lullaby ? 'mystiasweep' : 'laser', l.ox);
+				sfx.play(l.lullaby ? 'beam_sweep' : 'beam', l.ox);
 			if (!l.exists) continue;
 			if (l.feathers > 0)
 			{
@@ -3359,6 +3367,11 @@ class DanmakuState extends MusicBeatState
 				if (!b.exists) continue;
 				if (b.emits > 0 || b.exploded) emitters.push(b);
 				var n:Int = b.morphStep(dt);
+				if (n > 0 && turnSound <= 0)
+				{
+					turnSound = 0.12;
+					sfx.play('turn', b.cx);
+				}
 				if (n > 0 || (b.morphDone() && b.pattern.morphDeactivate))
 				{
 					morphing.push(b);
@@ -3534,10 +3547,10 @@ class DanmakuState extends MusicBeatState
 			case ITEM_LIFE:
 				lives = Std.int(Math.min(MAX_LIVES, lives + 1));
 				showMessage('extend');
-				sfx.play('bomblife');
+				sfx.play('life');
 			case ITEM_BOMB:
 				bombs = Std.int(Math.min(MAX_LIVES, bombs + 1));
-				sfx.play('bomblife');
+				sfx.play('bomb_item');
 			case ITEM_POWER, ITEM_BIG_POWER:
 				var big:Bool = it.kind == ITEM_BIG_POWER;
 				var before:Int = Std.int(player.power);
@@ -3939,7 +3952,7 @@ class DanmakuState extends MusicBeatState
 				menuOptions = ['RESUME', 'RESTART', 'CHANGE CHARACTER', backLabel()];
 				menuEnabled = [true, true, true, true];
 				if (FlxG.sound.music != null) FlxG.sound.music.pause();
-				FlxG.sound.play(Paths.sound('danmaku/menu_pause'), 1);
+				FlxG.sound.play(Paths.sound('touhou/pause'), 0.9);
 				buildPause();
 			case 'over':
 				// no se puede saltar: hay que ganarlo (decision del usuario, 19/12/2026)
@@ -4382,7 +4395,7 @@ class DanmakuState extends MusicBeatState
 			if (menuLock <= 0) dropLockBar();
 			if (menuMode == 'pause' && (controls.BACK || controls.justPressed('pause')) && !controls.ACCEPT)
 			{
-				FlxG.sound.play(Paths.sound('danmaku/menu_select'), 0.8);
+				FlxG.sound.play(Paths.sound(ExtrasState.SFX_BACK), 0.8);
 				closeMenu(resume);
 			}
 			return;
@@ -4391,17 +4404,17 @@ class DanmakuState extends MusicBeatState
 		{
 			var dir:Int = controls.UI_UP_P ? -1 : 1;
 			do menuSel = FlxMath.wrap(menuSel + dir, 0, menuOptions.length - 1) while (!menuEnabled[menuSel]);
-			FlxG.sound.play(Paths.sound('danmaku/menu_move'), 0.7);
+			FlxG.sound.play(Paths.sound(ExtrasState.SFX_MOVE), 0.8);
 			refreshMenu();
 		}
 		if (menuMode == 'pause' && (controls.BACK || controls.justPressed('pause')) && !controls.ACCEPT)
 		{
-			FlxG.sound.play(Paths.sound('danmaku/menu_select'), 0.8);
+			FlxG.sound.play(Paths.sound(ExtrasState.SFX_BACK), 0.8);
 			closeMenu(resume);
 			return;
 		}
 		if (!controls.ACCEPT) return;
-		FlxG.sound.play(Paths.sound('danmaku/menu_select'), 0.8);
+		FlxG.sound.play(Paths.sound(ExtrasState.SFX_OK), 0.8);
 		var choice:String = menuOptions[menuSel];
 		closeMenu(function()
 		{

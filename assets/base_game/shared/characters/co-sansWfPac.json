@@ -7,8 +7,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				1.0,
-				0.0
+				0.0,
+				1.0
 			]
 		},
 		{
@@ -18,8 +18,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				29.0,
-				50.0
+				50.0,
+				29.0
 			]
 		},
 		{
@@ -29,8 +29,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				0.0,
-				-2.0
+				-2.0,
+				0.0
 			]
 		},
 		{
@@ -40,8 +40,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-12.0,
-				4.0
+				4.0,
+				-12.0
 			]
 		},
 		{
@@ -51,8 +51,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				2.0,
-				62.0
+				62.0,
+				2.0
 			]
 		},
 		{
@@ -62,8 +62,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				29.0,
-				50.0
+				50.0,
+				29.0
 			]
 		},
 		{
@@ -73,8 +73,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				0.0,
-				-2.0
+				-2.0,
+				0.0
 			]
 		},
 		{
@@ -84,8 +84,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-12.0,
-				4.0
+				4.0,
+				-12.0
 			]
 		},
 		{
@@ -95,8 +95,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				2.0,
-				62.0
+				62.0,
+				2.0
 			]
 		}
 	],

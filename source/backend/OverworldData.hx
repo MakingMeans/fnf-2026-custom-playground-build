@@ -10,7 +10,6 @@ typedef OverworldMission =
 	// 'space' (fallar `value` notas de ESPACIO o menos, PlayState.spaceMisses; sin `value`, ninguna. VS VAMP, 21/12/2026)
 	// 'fc' (combo completo: ningun fallo) | 'hearts' (acabar con `value` corazones o menos, PlayState.heartsLeft; Ursed: 0,5 = medio) |
 	// 'sloppy' (bad + shit + fallos: `value` o menos) | 'nogear' (sin objetos ni cartas en uso) | 'health' (acabar con mas de `value` % de vida) |
-	// 'karma' (que el karma cubra `value` % de la vida que queda en algun momento, PlayState.karmaPeak; Cat Patella) |
 	// 'nohit' (ni un fallo ni un golpe del alma; Cat Patella)
 	// Del 23/12/2026: 'combo' (llegar a un combo de `value`) | 'bad' (tocar `value` notas malas o menos, PlayState.badHits) |
 	// 'steady' (no bajar nunca del `value` % de vida) | 'gauge' (que el contador de la cancion no pase de `value`, PlayState.gaugePeak) |
@@ -41,7 +40,6 @@ typedef SongStats =
 	var health:Float;        // vida al acabar, 0-1 (la barra va de 0 a 2)
 	var hearts:Float;        // corazones que quedan (-1: la cancion no los tiene)
 	var gearUsed:Bool;       // habia algun objeto o carta en uso
-	var karma:Float;         // el mayor cociente karma / vida que quedaba en la cancion, 0-1 (-1: la cancion no tiene karma)
 	var combo:Int;           // el mejor combo
 	var bad:Int;             // notas malas tocadas
 	var lowest:Float;        // la vida mas baja, 0-1
@@ -726,10 +724,25 @@ class OverworldData
 		return Lambda.exists(file.paths, p -> p.secret && p.unlockedBy == node.id);
 	}
 
+	/**
+	 * Lo que abre su salida secreta ya esta abierto sin ella: se ha abierto desde la otra orilla (el rio de W3 a W6, 25/12/2026). Lo dicen el menu previo, la
+	 * lista de niveles y el mapa; sus estrellas siguen contando para el star power.
+	 */
+	public static function secretOpenAlready(world:String, node:OverworldNodeFile):Bool
+	{
+		if (node == null || node.secretUnlocks == null || node.secretUnlocks.length < 1 || isSecretCompleted(world, node.id)) return false;
+		var file:OverworldFile = loadCached(world);
+		return Lambda.foreach(node.secretUnlocks, function(id:String)
+		{
+			var to:OverworldNodeFile = findNode(file, id);
+			return to != null && isUnlocked(world, file, to);
+		});
+	}
+
 	// ------------------------------------------------------------------ estrellas (19/12/2026, peticion del usuario)
 	/** Sufijo de la clave de progreso de cada estrella que no es la primera ("mundo::nodo#star-remix"). */
 	public static inline final STAR:String = '#star-';
-	public static final MISSION_TYPES:Array<String> = ['remix', 'accuracy', 'misses', 'key', 'dodge', 'space', 'fc', 'hearts', 'sloppy', 'nogear', 'health', 'karma', 'nohit', 'danmaku',
+	public static final MISSION_TYPES:Array<String> = ['remix', 'accuracy', 'misses', 'key', 'dodge', 'space', 'fc', 'hearts', 'sloppy', 'nogear', 'health', 'nohit', 'danmaku',
 		'combo', 'bad', 'steady', 'gauge', 'own', 'secret', 'with', 'holds', 'ghost', 'revive', 'raymond'];
 
 	/** Si una mision lleva id (dos del mismo tipo en un nodo). */
@@ -840,7 +853,6 @@ class OverworldData
 		'sloppy' => 'sucias',
 		'nogear' => 'sinobjetos',
 		'health' => 'vida',
-		'karma' => 'karma',
 		'nohit' => 'sinhits',
 		'danmaku' => 'danmaku',
 		'combo' => 'racha',
@@ -1039,7 +1051,6 @@ class OverworldData
 				case 'sloppy': stats != null && stats.sloppy >= 0 && stats.sloppy <= star.value;
 				case 'nogear': stats != null && !stats.gearUsed && misses >= 0;
 				case 'health': stats != null && stats.health * 100 > star.value;
-				case 'karma': stats != null && stats.karma >= 0 && stats.karma * 100 + 0.001 >= star.value;
 				case 'nohit': misses == 0 && hits <= 0; // ni un fallo ni un golpe del alma (hits -1: la cancion no tiene)
 				case 'combo': stats != null && stats.combo >= star.value;
 				case 'bad': stats != null && stats.bad <= star.value;
@@ -1492,7 +1503,7 @@ class OverworldData
 	/**
 	 * El mundo desde el que se entra a `name` por un nodo 'world': [mundo, id del nodo].
 	 * Sirve para saber a donde lleva una salida cuando no hay pila (p. ej. si el submundo
-	 * se abrio directamente con run-world.bat). null si nadie lleva a el.
+	 * se abrio directamente con play.bat -overworld). null si nadie lleva a el.
 	 */
 	public static function findParentWorld(name:String):Array<String>
 	{
@@ -2492,8 +2503,6 @@ class OverworldData
 						warn(node.id, '"${node.id}": pide menos de ${star.value} fallos, que no se puede.');
 					if ((star.type == 'hearts' || star.type == 'sloppy') && (star.value == null || star.value < 0))
 						warn(node.id, '"${node.id}": la mision "${star.type}" necesita un numero (0 o mas).');
-					if (star.type == 'karma' && (star.value == null || star.value < 1 || star.value > 100))
-						warn(node.id, '"${node.id}": el karma tiene que ser de 1 a 100 (% de la vida que queda).');
 					if (star.type == 'health' && (star.value == null || star.value < 0 || star.value >= 100))
 						warn(node.id, '"${node.id}": la vida tiene que ser de 0 a 99 (hay que pasar de ella).');
 				}

@@ -255,6 +255,20 @@ class DanmakuData
 
 	public static function isDone(id:String):Bool return savedList('danmakuDone').contains(id);
 	public static function isCleared(id:String):Bool return savedList('danmakuCleared').contains(id);
+	/** Las dos batallas de Raymond, al final del menu DANMAKUS (el usuario, 25/12/2026): solo salen ya ganadas en la historia, que son un secreto. */
+	public static final RAYMOND:Array<String> = ['raymond1', 'raymond2'];
+
+	/** Los niveles que se ven en el menu DANMAKUS. */
+	public static function menuList(all:Bool = false):Array<String>
+		return LIST.concat(RAYMOND.filter(id -> all || raymondBeaten(id)));
+
+	static function raymondBeaten(id:String):Bool
+	{
+		if (isCleared(id)) return true;
+		// partidas de antes del 25/12/2026, cuando no se apuntaban: la primera da la mision de Broken Reality; la segunda lleva a You Are
+		return id == 'raymond1' ? RaymondFinale.hasSurvived() : FlxG.save.data.raymondYouAre == true || FlxG.save.data.raymondGood == true;
+	}
+
 	public static function isSeen(id:String):Bool return savedList('danmakuSeen').contains(id);
 
 	public static function markDone(id:String) addTo('danmakuDone', id);

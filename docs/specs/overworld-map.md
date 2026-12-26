@@ -191,7 +191,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 ## Cómo se prueba
 
 `-overworld <mundo> [-from <mundo> | -warp-from <mundo>] [-shot [-shotat s] [-walk dir] [-warp] [-reveal <nodo>] [-fullmap [-region] [-from-row <fila>]] [-explore]]`,
-`-inventory [n]`, `-tutorial [hoja]`, `-check-worlds`, `run-world.bat`, `tests/test-world1.bat`. Capturas solo con copias `zz_` si hace falta progreso.
+`-inventory [n]`, `-tutorial [hoja]`, `-check-worlds`, `play.bat -overworld <mundo>`, `tests/test-world1.bat`. Capturas solo con copias `zz_` si hace falta progreso.
 Ver `docs/guides/testing.md`.
 
 `-shot` y `-snap` dibujan por software: con un filtro de mundo (W1X, W2X, W3X) la ventana del mapa sale negra, y con imágenes subidas a la gráfica

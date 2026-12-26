@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="attack.png">
+	<SubTexture name="buggy_0000" x="3637" y="0" width="514" height="444" frameX="-211" frameY="-136" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0001" x="3637" y="0" width="514" height="444" frameX="-211" frameY="-136" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0002" x="1271" y="544" width="537" height="426" frameX="-139" frameY="-156" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0003" x="0" y="544" width="584" height="439" frameX="0" frameY="-148" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0004" x="0" y="544" width="584" height="439" frameX="0" frameY="-148" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0005" x="1810" y="544" width="520" height="418" frameX="-47" frameY="-55" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0006" x="2290" y="0" width="520" height="470" frameX="-66" frameY="-7" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0007" x="438" y="0" width="456" height="507" frameX="-250" frameY="0" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0008" x="0" y="0" width="436" height="542" frameX="-269" frameY="-22" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0009" x="0" y="0" width="436" height="542" frameX="-269" frameY="-22" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0010" x="896" y="0" width="463" height="489" frameX="-254" frameY="-71" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0011" x="896" y="0" width="463" height="489" frameX="-254" frameY="-71" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0012" x="1825" y="0" width="463" height="488" frameX="-250" frameY="-66" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0013" x="1825" y="0" width="463" height="488" frameX="-250" frameY="-66" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0014" x="1361" y="0" width="462" height="489" frameX="-252" frameY="-64" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0015" x="1361" y="0" width="462" height="489" frameX="-252" frameY="-64" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0016" x="1361" y="0" width="462" height="489" frameX="-252" frameY="-64" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0017" x="1361" y="0" width="462" height="489" frameX="-252" frameY="-64" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0018" x="1361" y="0" width="462" height="489" frameX="-252" frameY="-64" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="buggy_0019" x="1361" y="0" width="462" height="489" frameX="-252" frameY="-64" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0000" x="3329" y="985" width="243" height="257" frameX="-1123" frameY="-353" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0001" x="3329" y="985" width="243" height="257" frameX="-1123" frameY="-353" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0002" x="2840" y="985" width="241" height="264" frameX="-1121" frameY="-346" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0003" x="2840" y="985" width="241" height="264" frameX="-1121" frameY="-346" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0004" x="404" y="985" width="1216" height="296" frameX="-163" frameY="-315" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0005" x="1622" y="985" width="1216" height="296" frameX="-163" frameY="-315" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0006" x="3016" y="544" width="1070" height="356" frameX="-296" frameY="-255" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0007" x="3016" y="544" width="1070" height="356" frameX="-296" frameY="-255" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0008" x="2812" y="0" width="823" height="456" frameX="-542" frameY="-155" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0009" x="2812" y="0" width="823" height="456" frameX="-542" frameY="-155" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0010" x="2812" y="0" width="823" height="456" frameX="-542" frameY="-155" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0011" x="586" y="544" width="683" height="426" frameX="-682" frameY="-185" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0012" x="586" y="544" width="683" height="426" frameX="-682" frameY="-185" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0013" x="2332" y="544" width="682" height="408" frameX="-685" frameY="-203" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0014" x="0" y="985" width="402" height="298" frameX="-965" frameY="-313" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0015" x="3083" y="985" width="244" height="262" frameX="-1124" frameY="-348" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0016" x="3083" y="985" width="244" height="262" frameX="-1124" frameY="-348" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0017" x="3574" y="985" width="243" height="257" frameX="-1123" frameY="-353" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0018" x="3574" y="985" width="243" height="257" frameX="-1123" frameY="-353" frameWidth="1380" frameHeight="612"/>
+	<SubTexture name="bf_0019" x="3819" y="985" width="243" height="257" frameX="-1123" frameY="-353" frameWidth="1380" frameHeight="612"/>
+</TextureAtlas>

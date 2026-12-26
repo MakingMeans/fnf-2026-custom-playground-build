@@ -142,15 +142,16 @@ class HellbentStage extends SonicStage
 	function addVideo()
 	{
 		#if VIDEOS_ALLOWED
-		// mas grande que en el mod (escala 3 en -3500, -1600), con el mismo centro: alli se veia el borde
-		video = new FlxVideoSprite(-4460, -2140);
+		// el script dice (-3500, -1600), pero la clase de video del mod lo dibuja con el centro en (340, 560): medido en un video del
+		// original con las plataformas de regla (25/12/2026). Asi el sol queda en medio y no se ve ningun borde.
+		video = new FlxVideoSprite(-2540, -1060);
 		video.volumeAdjust = 0;
 		video.antialiasing = ClientPrefs.data.antialiasing;
 		video.alpha = 0.0001;
 		video.bitmap.onFormatSetup.add(function()
 		{
 			if (video == null || video.bitmap.bitmapData == null) return;
-			video.scale.set(4, 4);
+			video.scale.set(3, 3);
 			video.updateHitbox();
 		});
 		add(video);
@@ -415,7 +416,7 @@ class HellbentStage extends SonicStage
 				if (ClientPrefs.data.flashing) camGame.flash(FlxColor.WHITE, 1, null, true);
 				camGame.filters = [];
 				camHUD.filters = [];
-				play.defaultCamZoom = camGame.zoom = 0.25;
+				play.defaultCamZoom = camGame.zoom = ogZoom = 0.25;
 				for (spr in night) spr.visible = false;
 				for (spr in white) spr.visible = true;
 				// los muros de fuego, mas arriba y mas juntos, entre la capa de delante y las demas
@@ -503,6 +504,26 @@ class HellbentStage extends SonicStage
 		dad.setPosition(-700, 960);
 		boyfriend.setPosition(650, 1100);
 		if (worldStrums) backToHUD();
+		hellCamera();
+	}
+
+	/**
+	 * La camara del infierno. No esta en ningun script del mod: la cambia el motor dentro de su exe (GameplayCamera.onEvent,
+	 * "hellbentEvents" con "changeBG"). El sitio de BF lo pone justo despues el chart ("Set customCamera Position").
+	 */
+	function hellCamera()
+	{
+		bfCam.set(-80, 1100);
+		dadCam.set(-80, 1100);
+		middleCam.y = 1000;
+		ogZoom = 0.75;
+		restZoom();
+		if (offsetTween != null) offsetTween.cancel();
+		camGame.targetOffset.set();
+		camFollow.setPosition(bfCam.x + 350, bfCam.y);
+		camGame.zoom = 0.75;
+		camGame.snapToTarget();
+		camGame.targetOffset.set(350, 80);
 	}
 
 	/** El rival deja el mundo: sus flechas vuelven al HUD, pequenas, palidas y fuera de la pantalla. */

@@ -373,7 +373,7 @@ class FemmeSkin extends ShopSkin
 		art(page, 'panel_ask', 370, 474);
 		label(page, 640, 502, view.title, THIN, 24, GRAY, 'm');
 		brush(384, 518, 512, 54);
-		label(page, 640, 545, view.qty != null ? '<  ${view.qty}  >' : view.name, SERIF, 30, FlxColor.WHITE, 'm', null, 0, 490);
+		label(page, 640, 545, view.name, SERIF, 30, FlxColor.WHITE, 'm', null, 0, 490);
 		speech = paragraph(page, 380, 588, 520, '', THIN, 27, PINK, 2, true);
 		for (i => word in view.options) hand(i, word, i == 1 ? view.price : null, view.choice == i);
 		if (view.picture != null)

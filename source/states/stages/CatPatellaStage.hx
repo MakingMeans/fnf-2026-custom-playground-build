@@ -29,11 +29,9 @@ import substates.GameOverSubstate;
  *  - Barras de cine ("Cineamatic Bars" [tween?, tamano, pasos, ease, tipo, color]) en camHUD por debajo de todo, sin
  *    zoom; sin color en el chart, negras (como en el mod).
  *  - Game over: siempre bf-black (gameOverChar de bf-sb), con la musica de Sansfield.
- *  - Karma (21/12/2026, como Undertale; docs/specs/songs.md): un fallo no quita vida de golpe, suma karma (`play.addKarma`, el 8 % de
- *    la barra) que se ve morado en el borde de la barra (GorefieldHUD.showKarma) y se cobra a un 1 % de la barra por segundo; acertar
- *    8 notas seguidas lo borra. La mision 'karma' mira el mayor cociente karma / vida que queda (`play.karmaPeak`).
  *  - La fase del alma (objects/SoulPhase): en los huecos sin notas del jugador pasado el paso 640, una caja de Undertale con huesos que
- *    se esquivan con las flechas; cada golpe da karma. Cuenta como golpe para la mision 'nohit'.
+ *    se esquivan con las flechas; cada golpe quita un quinto de la barra y cuenta para las misiones 'dodge' y 'nohit'.
+ *    El karma (los fallos se cobraban poco a poco) y su mision se quitaron el 25/12/2026: lo pidio el usuario.
  *  No se porta (solo historia o fuera de la cancion): cutscene.mp4, la pantalla de carga y el easter egg de los cuadros.
  */
 @:access(states.PlayState)
@@ -72,10 +70,6 @@ class CatPatellaStage extends GorefieldStage
 	var jonDead:Bool;
 	var strumBaseY:Map<StrumNote, Float>;
 
-	/** Karma: lo que se cobra por segundo (el 1 % de la barra), las notas seguidas que lo borran y las que lleva el jugador. */
-	static inline final KARMA_DRAIN:Float = 0.02;
-	static inline final KARMA_CURE:Int = 8;
-	var streak:Int;
 	var soul:SoulPhase;
 
 	override function create()
@@ -91,7 +85,6 @@ class CatPatellaStage extends GorefieldStage
 		saturationOn = false;
 		shakeAmount = 1;
 		stageChanged = jonDead = false;
-		streak = 0;
 		barSize = 0;
 		strumBaseY = new Map();
 
@@ -167,11 +160,9 @@ class CatPatellaStage extends GorefieldStage
 
 		saturationShader = makeShader('gorefield-saturation', ['sat' => 1.0]);
 
-		// karma y fase del alma (21/12/2026)
-		play.karmaOn = true;
-		play.karmaPeak = 0;
-		hud.showKarma();
+		// fase del alma (21/12/2026; el karma que llevaba se quito el 25/12)
 		soul = new SoulPhase(play, camOther);
+		soul.damage = 0.4; // la de una cancion facil
 		soul.patterns['red'] = ['wallR', 'cyanR', 'wallL', 'fallWall', 'orangeL', 'low', 'riseWall', 'cyanOrange', 'double'];
 
 		// postCreate de change_stage.hx: todo oculto, camara 0.6 mas cerca, flechas fuera de la pantalla
@@ -217,37 +208,8 @@ class CatPatellaStage extends GorefieldStage
 			}
 		}
 		updateBars();
-		updateKarma(elapsed);
 		if (soul != null) soul.update(elapsed);
 	}
-
-	/** El karma se cobra poco a poco; nunca pasa de la vida que queda, y se apunta su pico para la mision. */
-	function updateKarma(elapsed:Float)
-	{
-		if (play.karma <= 0 || play.paused || play.endingSong || play.isDead || !play.startedCountdown || Conductor.songPosition < 0) return;
-		var due:Float = Math.min(play.karma, KARMA_DRAIN * elapsed);
-		play.karma -= due;
-		play.health -= due;
-		if (play.karma > play.health) play.karma = Math.max(0, play.health);
-		play.trackKarma();
-	}
-
-	override function goodNoteHit(note:Note)
-	{
-		super.goodNoteHit(note);
-		if (note.isSustainNote) return;
-		if (++streak >= KARMA_CURE && play.karma > 0)
-		{
-			play.karma = 0; // 8 seguidas: el karma se va
-			FlxG.sound.play(Paths.sound('danmaku/graze'), 0.5);
-		}
-	}
-
-	override function noteMiss(note:Note)
-		streak = 0;
-
-	override function noteMissPress(direction:Int)
-		streak = 0;
 
 	override function openSubState(SubState:flixel.FlxSubState)
 	{

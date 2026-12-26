@@ -9,7 +9,7 @@ Cómo se pasa de una pantalla a otra y qué música suena en cada una. La portad
 ```
 TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState (DEFAULT_WORLD o la posición guardada)
                               │                    ├─ nivel ──▶ PreSongSubState ──▶ (DanmakuSelectState ──▶ DanmakuState, la primera vez, si lo tiene) ──▶ PlayState ──▶ mapa
-                              │                    ├─ interruptor ──▶ SwitchRoomState (la carta) ──▶ mapa
+                              │                    ├─ interruptor, o castillo de un key item la primera vez ──▶ PlatformState ──▶ mapa (y el menú de ese castillo)
                               │                    ├─ tienda ──▶ ShopState (──▶ el duelo, en PlayState, o TetoQuizState ──▶ tienda) ──▶ mapa
                               │                    ├─ inventario y tutorial: encima del mapa (InventorySubState, OverworldTutorialSubState)
                               │                    └─ ESC ──▶ MainMenuState (menuFromMap: BACK/Story vuelven al mapa)
@@ -21,7 +21,7 @@ TitleState ──▶ MainMenuState ─┬─ Story Mode ──▶ OverworldState
 ```
 
 - Sin `world1.json` Story Mode abriría el `StoryMenuState` de Psych.
-- BACK del menú principal va siempre al título (salvo `menuFromMap`).
+- ESC en el menú principal hace lo mismo que la opción EXIT; ya no repite la intro (salvo `menuFromMap`, que vuelve al mapa). EXIT pregunta y cierra el juego: `title-and-menu.md`.
 - La primera vez que se entra al mapa sale el tutorial (`overworldTutorial`; `cards.md`).
 - Recién abierto el juego, BF sale del nodo guardado (`overworldPosition`) o del inicial.
 - Desde una canción del mapa: fin, pausa (Exit) y game over vuelven al mapa (`backToOverworld`), no a Freeplay.

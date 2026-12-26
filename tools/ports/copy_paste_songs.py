@@ -186,6 +186,7 @@ def main():
     cn.copy_file(src('Zmemes', 'fonts', 'goodbyeDespair.ttf'), os.path.join(FONTS, 'copypaste-despair.ttf'))
     cn.copy_file(src('Main', 'fonts', 'Andy.ttf'), os.path.join(FONTS, 'copypaste-andy.ttf'))
     cn.copy_file(src('Zmemes', 'sounds', 'horn.ogg'), dst('sounds', KEY, 'horn.ogg'))
+    cn.copy_file(src('Main', 'sounds', 'fnf_loss_sfx.ogg'), dst('sounds', KEY, 'loss-power-hour.ogg'))  # el de Power Hour al morir
     cp.write_week()
 
 

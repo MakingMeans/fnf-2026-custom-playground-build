@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Star Gamble",
+			"sg-buggy",
+			[
+				210,
+				154,
+				0
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Petrifying Plumbers",
+	"weekBefore": "",
+	"weekName": "Petrifying Plumbers",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

@@ -58,14 +58,6 @@ class MapRoute
 		}
 	}
 
-	/** Todo lo alcanzado, en un texto: si no cambia, el mapa se pinta igual. */
-	public function signature():String
-	{
-		var all:Array<String> = [for (at in found.keys()) at];
-		all.sort((a, b) -> a < b ? -1 : a > b ? 1 : 0);
-		return all.join(' ');
-	}
-
 	static inline function key(world:String, node:String):String
 		return '$world/$node';
 

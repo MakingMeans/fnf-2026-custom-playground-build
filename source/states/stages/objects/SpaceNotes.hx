@@ -5,7 +5,10 @@ import objects.Note;
 
 /**
  * Notas de ESPACIO en medio de tus cuatro flechas (23/12/2026, W4): las palmas de Execution Clap. Es la mecanica de VS Vamp (VampStage),
- * sin su sangre y con dibujos propios (images/w4/clap*.png). Tu fila se abre 52 px a cada lado para dejarle sitio al receptor.
+ * sin su sangre. Tu fila se abre 52 px a cada lado para dejarle sitio al receptor. Desde el 25/12/2026 son los anillos de Triple Trouble (el los prefiere a las manos
+ * que dibuje yo, images/w4/clap*.png, w9/clap*.png y w3x/hands*.png), solo el dibujo: ni cuentan anillos ni perdonan fallos. Suenan todos a `RING`, una
+ * palmada fuerte que eligio el entre ocho (25/12: «un sonido, que no sea el del ring»; tools/build_ring_note_sound.py).
+ *    Los puerros de Ievan Polkka no son palmas: siguen con su dibujo (`picture`).
  *  - `PlayState.spaceMisses` lleva las falladas (mision 'space'); una fallada cuenta ademas como fallo.
  *  - Pulsar ESPACIO sin nota quita un poco de vida.
  *  - Carta o bloque cafe: se tocan solas. Con la carta, la mision las cuenta como falladas; con el bloque, no.
@@ -17,6 +20,7 @@ class SpaceNotes
 	static inline final HIT_WINDOW:Float = 160;
 	static inline final MISS:Float = 0.12;
 	static inline final GHOST:Float = 0.05;
+	static inline final RING:String = 'ring_note';
 	/** Cat Ears: suena un aviso medio segundo antes de una nota si la anterior queda a mas de esto (ms): el primero de cada tanda. */
 	public static inline final EARS_GAP:Float = 1100;
 
@@ -31,34 +35,45 @@ class SpaceNotes
 	var next:Int = 0;
 	var earsAt:Int = -1;
 	var strum:FlxSprite;
-	var burst:FlxSprite;
 	var center:FlxPoint;
 	var scoreNote:Note;
 	var press:Float = 0;
-	var burstTime:Float = 1;
 	var missTest:Bool = Sys.args().contains('-spacemiss');
 
 	/** Ya se ha abierto el hueco entre las cuatro flechas. */
 	var opened:Bool;
 
 	/** Se crea en createPost. Con un video de entrada (Fantasy Girl 01) las flechas todavia no existen: el hueco se abre en cuanto salen. `times`, en ms de cancion y en orden. */
-	public function new(play:PlayState, times:Array<Float>, image:String, sound:String)
+	public function new(play:PlayState, times:Array<Float>, ?sound:String, ?picture:String)
 	{
+		if (sound == null) sound = RING;
+		this.picture = picture;
 		this.play = play;
 		this.times = times;
 		hitSound = sound;
 		Paths.sound(sound);
 		play.spaceMisses = 0; // esta cancion tiene notas de ESPACIO
 		center = FlxPoint.get();
-		strum = make(image + '-strum');
+		strum = make('-strum');
+		if (picture == null)
+		{
+			strum.animation.addByPrefix('static', 'arrowRING', 24, false);
+			strum.animation.addByPrefix('pressed', 'note circle', 24, false);
+			strum.animation.addByPrefix('confirm', 'ring confirm', 18, false);
+		}
+		show('static');
 		strum.visible = false;
-		burst = make(image + '-burst');
-		burst.visible = false;
 		opened = false;
 		follow();
 		for (time in times)
 		{
-			var note:FlxSprite = make(image);
+			var note:FlxSprite = make('');
+			if (picture == null)
+			{
+				note.animation.addByPrefix('ring', 'blue0', 24, false);
+				note.animation.play('ring');
+				note.updateHitbox();
+			}
 			note.visible = false;
 			note.x = center.x - note.width / 2;
 			notes.push(note);
@@ -70,10 +85,17 @@ class SpaceNotes
 	}
 
 	var hitSound:String;
+	var picture:String;
 
-	function make(image:String):FlxSprite
+	function make(part:String):FlxSprite
 	{
-		var spr:FlxSprite = new FlxSprite().loadGraphic(Paths.image(image));
+		var spr:FlxSprite = new FlxSprite();
+		if (picture != null) spr.loadGraphic(Paths.image(picture + part));
+		else
+		{
+			spr.frames = Paths.getSparrowAtlas('triple-trouble/ring');
+			spr.scale.set(0.7, 0.7);
+		}
 		spr.antialiasing = ClientPrefs.data.antialiasing;
 		spr.cameras = [play.camHUD];
 		play.add(spr);
@@ -85,16 +107,7 @@ class SpaceNotes
 	{
 		if (play.paused || play.endingSong || play.isDead) return;
 		follow();
-		press = Math.max(0, press - elapsed * 6);
-		strum.scale.set(1 - press * 0.14, 1 - press * 0.14);
-		if (burst.visible)
-		{
-			burstTime += elapsed * 4;
-			var size:Float = 1 + burstTime * 0.45;
-			burst.scale.set(size, size);
-			burst.alpha = 1 - burstTime;
-			if (burstTime >= 1) burst.visible = false;
-		}
+		if (press > 0 && (press -= elapsed) <= 0) show('static');
 
 		var pos:Float = Conductor.songPosition;
 		var speed:Float = 0.45 * play.songSpeed * (ClientPrefs.data.downScroll ? -1 : 1);
@@ -136,7 +149,7 @@ class SpaceNotes
 		if (hit >= 0) strike(hit);
 		else if (pressed)
 		{
-			press = 1;
+			show('pressed');
 			play.health -= GHOST * play.healthLoss;
 			FlxG.sound.play(Paths.soundRandom('missnote', 1, 3), 0.3);
 		}
@@ -154,17 +167,24 @@ class SpaceNotes
 		}
 		center.set((strums[0].x + strums[3].x + strums[3].width) / 2, strums[0].y + strums[0].height / 2);
 		strum.setPosition(center.x - strum.width / 2, center.y - strum.height / 2);
-		burst.setPosition(center.x - burst.width / 2, center.y - burst.height / 2);
+	}
+
+	/** El receptor, como las flechas: quieto, pulsado o acertado. Cada postura va centrada en el hueco. */
+	function show(name:String)
+	{
+		press = name == 'static' ? 0 : 0.18;
+		if (picture == null) strum.animation.play(name, true);
+		else strum.scale.set(name == 'static' ? 1 : name == 'confirm' ? 1.18 : 0.88, name == 'static' ? 1 : name == 'confirm' ? 1.18 : 0.88);
+		strum.updateHitbox();
+		strum.setPosition(center.x - strum.width / 2, center.y - strum.height / 2);
 	}
 
 	function strike(i:Int)
 	{
 		done[i] = true;
 		notes[i].visible = false;
-		press = 1;
-		burst.visible = true;
-		burstTime = 0;
-		FlxG.sound.play(Paths.sound(hitSound), 0.7);
+		show('confirm');
+		FlxG.sound.play(Paths.sound(hitSound), hitSound == RING ? 1 : 0.7);
 		play.combo++;
 		if (play.combo > play.bestCombo) play.bestCombo = play.combo;
 		scoreNote.strumTime = times[i];

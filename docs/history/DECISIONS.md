@@ -28,6 +28,8 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Página de decisiones de sinergias: el Butcher's Knife salva tres veces por canción como mucho; al ponerse varios Skull se avisa del daño; con Curse of the Injured, las misiones de «no bajar de X %» solo se avisan en el menú previo; Curse of the Deaf, donde no hay voz aparte, apaga la música como tras una pared. **Se quedan como están**: los tres Gray P-Switch a la vez, la carta azul contra el veneno, el veneno gastando objetos y el Note Block con las misiones de combo | 25/12/2026 |
 | Página de decisiones de pantallas: avisar al ponerse un objeto que no va a servir (sin prohibirlo); la piedra y el gato, a la izquierda, encima de los objetos; fila «Curses» en el menú previo; Curse of the Blind esconde también carta, objetos y piedra; letra más grande en la lista de niveles; los avisos dicen la tecla que se tenga puesta. **Se quedan como están**: las misiones imposibles con lo que llevas (que lo descubra el jugador), los rótulos de los cinco primeros segundos y la pantalla de Opciones | 25/12/2026 |
 | W14 lleva un trueno cada varios segundos | 25/12/2026 |
+| Tiendas: se compra **de uno en uno**, sin elegir cantidad, y al confirmar el dueño explica qué hace el objeto, cada uno a su manera (cambia lo del 21/12) | 25/12/2026 |
+| Fuera el evento de la cascada de W9 | 25/12/2026 |
 | Una maldición también se quita ganando tres canciones con ella encima; pueden ser repetidas | 25/12/2026 |
 | Mapa del overworld: la carta con cada mundo en su sitio («Me gusta el A»), con nubes sobre lo no visto. Aprobados las pistas de los tenderos, la banderita y los nueve eventos; en el de Femme solo salen su mano y su cuadro de texto | 25/12/2026 |
 | Primero se toman sus decisiones (maquetas y preguntas) y lo que puedo hacer solo, después, cuando se ha ido y con su visto bueno | 18/12/2026 |
@@ -509,3 +511,23 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | **Sin pedir permiso cada vez** (él, 25/12): un aviso al principio (aceptar o cerrar el juego) que dice dónde está el `.bat` que lo deshace todo | Antes proponía yo un permiso |
 | **Borrar el archivo de un tendero** (él, 25/12): sus precios suben un 25 % hasta superar una canción. Gaster solo avisa y Raymond no se deja | |
 | **Pantalla completa siempre** (él, 25/12), y Raymond lo bloquea en Opciones | |
+| **Star Gamble** (él, 25/12): sin nodo, parte del puente de W12; el contador empieza en el star power del jugador y Buggy lo roba con más ganas; se pierde con la vida o las estrellas a cero; sin cartas. Al ganar, se recupera todo menos lo de los Star Shards |  |
+| **Al perder en Star Gamble se pregunta si se rinde** (él, 25/12): solo entonces sale el final secreto; si no, se reintenta cuantas veces se quiera | Antes, perder llevaba directo al final |
+| **W13 arde para siempre** (él, 25/12), en vez de que Raymond agarre la ventana: «no me termina de convencer» |  |
+| **Final secreto al llegar maldito a Broken Reality** (él, 25/12): ni deja cantar. Se vuelve al mapa con la maldición |  |
+| **Plataformas en los ocho interruptores y en los cuatro castillos con key item** (él, 25/12): una sola vez, sin castigo al caer y con salida cuando se quiera | Antes, una sala con el botón delante |
+| **Cataclysm, imposible sin el interruptor negro, por sus plataformas** (él, 25/12). Su chart no se toca | Estaba en pausa |
+| **La música de las plataformas** (él, 25/12): la tabla, en `docs/specs/platforming.md` |  |
+| **Las teclas del medio, con los anillos de Triple Trouble** (él, 25/12), sin su efecto. Mío: los puerros de Ievan Polkka se quedan |  |
+| **Los `.bat` que necesita** (él, 25/12): partida limpia, partida al 100 %, eventos y diálogos. Lo demás, junto en un menú |  |
+| **Las pruebas, sin ventanas en su pantalla** (él, 25/12) |  |
+| **La música de cada danmaku, la de la fase de Touhou de su jefa** (él, 25/12), y todos los efectos, de su carpeta de sonidos |  |
+| **Las batallas de Raymond, repetibles desde DANMAKUS** (él, 25/12). Mío: no se enseñan hasta ganarlas, que son un secreto |  |
+| **Fuera el karma** y su misión (él, 25/12). Mío: la cambia «Let the soul get hit 2 times or less», para no bajar de 420 estrellas |  |
+| **Los golpes al alma castigan más y tiene sus teclas** (él, 25/12). Mío: el doble (25 % de la barra) |  |
+| **El río de W3 a W6, con todas las estrellas de una orilla** (él, 25/12). Mío: basta con una de las dos; el mar de W7 a W8 y la tubería helada, como estaban |  |
+| **Los finales, como la intro de Undertale**: pocos colores y dibujos sencillos o siluetas, coherentes entre sí, y **las otras seis almas de fondo cuando ella captura la del jugador** (él, 25/12; dio el visto bueno al enfoque con la maqueta 06). Mío: sepia, el rojo solo para su alma, una viñeta por frase y el final bueno con otra paleta |  |
+| **Fuera las flechas de Hatsune Miku: Project Funkin**: las de siempre en todas las del pack Vocaloid (él, 25/12). La barra de vida se queda | Las M1KU, elegidas con maquetas el 17/12 |
+| **Las notas de anillo suenan a palmada fuerte**, no a anillo (él, 25/12, entre ocho sonidos) | Un toque de madera mío |
+| **El evento de W10, solo un temblor y burbujas** (él, 25/12) | Una sombra enorme bajo BF |
+| **El incendio de W13, también camino de Hellbent** si sigue apagado; el primero que salte, y no se repite (él, 25/12). Mío: ahí no hace falta haberse caído del puente de W12 |  |

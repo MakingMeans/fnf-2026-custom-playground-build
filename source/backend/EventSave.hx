@@ -140,9 +140,16 @@ class EventSave
 		FileSystem.deleteDirectory(folder);
 	}
 
+	/** Esa partida, encima de la que haya abierta (ProgressSetter.fullGame): sin su carpeta ni su informe. */
+	static function fill(event:String)
+	{
+		spec = Lambda.find((haxe.Json.parse(Paths.getTextFromFile('data/save_events.json')).events : Array<EventSpec>), one -> one.id == event);
+		prepare(false);
+	}
+
 	@:access(backend.ProgressSetter)
 	@:access(backend.Shops)
-	static function prepare()
+	static function prepare(files:Bool = true)
 	{
 		var data:Dynamic = FlxG.save.data;
 		ProgressSetter.wipeStory(data);
@@ -208,6 +215,7 @@ class EventSave
 		if (spec.at != null) data.overworldPosition = {world: spec.at.split('::')[0], node: spec.at.split('::')[1], stack: []};
 		for (field in Reflect.fields(spec.set ?? {})) Reflect.setField(data, field, Reflect.field(spec.set, field));
 		if (spec.lock != null) TaskKiller.prepare(spec.lock);
+		if (!files) return;
 		Mischief.writeUndo(); // desde ya, como al aceptar el aviso
 		report();
 	}

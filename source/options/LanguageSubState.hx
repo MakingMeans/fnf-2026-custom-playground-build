@@ -1,6 +1,7 @@
 package options;
 
 import openfl.utils.Assets;
+import backend.MenuSfx;
 
 class LanguageSubState extends MusicBeatSubstate
 {
@@ -116,12 +117,12 @@ class LanguageSubState extends MusicBeatSubstate
 				MusicBeatState.resetState();
 			}
 			else close();
-			FlxG.sound.play(Paths.sound('cancelMenu'));
+			MenuSfx.back();
 		}
 
 		if(controls.ACCEPT)
 		{
-			FlxG.sound.play(Paths.sound('confirmMenu'), 0.6);
+			MenuSfx.ok();
 			ClientPrefs.data.language = languages[curSelected];
 			//trace(ClientPrefs.data.language);
 			ClientPrefs.saveSettings();
@@ -139,7 +140,7 @@ class LanguageSubState extends MusicBeatSubstate
 			lang.alpha = 0.6;
 			if(num == curSelected) lang.alpha = 1;
 		}
-		FlxG.sound.play(Paths.sound('scrollMenu'), 0.6);
+		MenuSfx.move();
 	}
 	#end
 }

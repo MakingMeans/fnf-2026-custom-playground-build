@@ -45,6 +45,8 @@ class Achievements {
 		createAchievement('raymond_bad1',			{name: "Desk Ornament", description: "See the first bad ending.", hidden: true});
 		createAchievement('raymond_bad2',			{name: "Still Running", description: "See the second bad ending.", hidden: true});
 		createAchievement('raymond_bad3',			{name: "Access Denied", description: "See the third bad ending.", hidden: true});
+		createAchievement('raymond_bad4',			{name: "Last Drop", description: "Lose everything to Buggy.", hidden: true});
+		createAchievement('raymond_bad5',			{name: "On a Short Leash", description: "Bring a curse to the wrong door.", hidden: true});
 		createAchievement('raymond_good',			{name: "End Task", description: "See the good ending.", hidden: true});
 		// exploracion (los da OverworldState.checkAchievements al entrar al mapa, si la partida ya los cumple)
 		createAchievement('warp_zone',				{name: "Welcome to the Warp Zone", description: "Visit the Warp Zone."});

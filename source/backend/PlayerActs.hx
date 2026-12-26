@@ -138,7 +138,7 @@ class PlayerActs
 		if (Std.isOfType(state, OverworldState))
 		{
 			var map:OverworldState = cast state;
-			if (map.mapEvent != null && map.mapEvent.id == 'ray') return 'grab';
+			if (map.mapEvent != null && map.mapEvent.id == objects.events.WorldFire.ID) return 'fire';
 		}
 		return null;
 	}
@@ -174,13 +174,13 @@ class PlayerActs
 
 	static var calling:Null<Bool> = null;
 
-	/** Se cerro en medio de una cancion, un danmaku, una visita suya o con la ventana en sus manos: viene a decirlo. Las canciones, la primera vez y a veces. */
+	/** Se cerro en medio de una cancion, un danmaku, una visita suya o el incendio de W13: viene a decirlo. Las canciones, la primera vez y a veces. */
 	public static function visiting():Bool
 	{
 		if (calling == null)
 			calling = switch (kind())
 			{
-				case 'visit' | 'grab': true;
+				case 'visit' | 'fire': true;
 				case 'song' | 'fight': Raymond.counted('leftSongs') < 1 || FlxG.random.bool(35);
 				default: false;
 			}
@@ -198,7 +198,7 @@ class PlayerActs
 		return switch (kind())
 		{
 			case 'visit': lines(Raymond.count('leftVisits') < 2 ? 'left_visit' : 'left_visit_again');
-			case 'grab': lines('left_grab');
+			case 'fire': lines('left_fire');
 			default:
 				Raymond.count('leftSongs');
 				[Raymond.fresh('left_${kind()}', lines('left_${kind()}'))];

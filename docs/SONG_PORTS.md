@@ -803,8 +803,11 @@ van por encima del HUD.
   Cataclysm", canal Jloor): la cinemática (346-371 s), la caída, la cruz, la mano y el destello (407-412 s) y los ángeles
   (449-456 s: dormidos al esperar, ojos negros al cantar) van igual y a su tiempo. Ojo al probar: con `-start` a mitad
   de canción los shaders de la fase 5 salen quemados (no pasan los pasos que los ajustan); hay que jugarla desde el principio.
-- Fallo del mod que se mantiene: el sonido de Godfield solo suena con el primer BF
-  (`CataclysmStage.GODFIELD_SOUND_FIRST_BF_ONLY`). `cutscene.mp4` y los créditos (solo historia) están en Pendientes.
+- Game over (25/12/2026, suyo: «usa al principio uno de vanilla»): el sonido de Godfield (`sounds/gorefield/gameover_god`, el mismo
+  archivo del mod) suena al morir en **todas** las fases. Antes, de la segunda en adelante sonaba `fnf_loss_sfx`: `stage_gameovers.hx` solo
+  nombra al primer BF, pero `lossSFX` es de `PlayState` y se queda puesto el resto de la canción.
+- Sección de alma invisible (25/12/2026): la del hueco de 347 a 361 s (verde) quedaba debajo del vídeo `cinematic-2`, que está en `camOther`
+  y se carga a mitad de canción. `SoulPhase.open` sube ahora la caja por encima de lo que haya (vale para cualquier canción).
 - Probada entera en botplay sin errores (peor segundo 60 FPS), pausa y game over con reintentar. 16/12/2026, con la
   caché en GPU: 144 FPS (peor segundo 127), pico 1.099 MB en uso y 1.663 MB privados.
 
@@ -1249,6 +1252,7 @@ YARARARA (ya está, del pack de Teto). Laughing Fit e Ievan Polkka (BF Mix), sin
   que el game over funcione; el del game over es `vocaloid-dead`, abajo); icono transparente del mod (`icon-vocaloid`).
 - **Game over** (revisión del 18/12 por la tarde): `vocaloid-dead`, el mismo atlas vacío con la muerte de 21 fotogramas
   del `BOYFRIEND_DEAD.xml` del pack (0,875 s; con los 58 de antes la música entraba 1,5 s tarde).
+- **Desde el 25/12/2026, flechas y chispazos de siempre en todas** (él): lo de M1KU de aquí abajo es historia.
 - **HUD propio** (no está en el mod; decisión suya del 17/12/2026, elegido con maquetas): midscroll siempre (tus flechas
   al centro aunque la opción esté apagada; las del rival y su única nota, ocultas), flechas y chispazos **M1KU** y barra
   de vida sin iconos de *Hatsune Miku: Project Funkin* (pack de Teto, `qsych-teto-pack/mods/HatsuneMiku-ProjectFunkin`),
@@ -1680,8 +1684,10 @@ las Pico Mix, ni los escenarios Erect).
     El mismo arreglo, en `vslice.py` para todos (de los otros ports solo cambia Whitty, 10 px).
   - Gospel: la cámara no sube y baja con el demonio que flota (en V-Slice el punto se calcula al colocarlo); dudoso.
   - La estela de Selever: su retraso está en fotogramas de 60 FPS; a 144 FPS se escala para que dure lo mismo.
-  - Sin tocar, dudosos: si las poses del demonio deberían quedarse a la misma altura (su script pisa la y en cada
-    fotograma) y si Sarvente se queda cansada en Worship hasta su siguiente nota.
+  - Sin tocar, dudoso: si las poses del demonio deberían quedarse a la misma altura (su script pisa la y en cada
+    fotograma).
+  - Worship (25/12/2026, lo vio el usuario): Sarvente se quedaba en «tired» desde el segundo 40 hasta el final, porque es un bucle y con `force` las notas esperaban
+    a que acabara. Ahora la corta su siguiente nota (42,4 s). `VSliceStage.playAnimation`; ninguna otra canción tiene un bucle forzado.
   - Probado tras la revisión (bot y capturas, 18/12 por la tarde): Parish (543 MB), Gospel (662; los saltos de cámara
     de 1:06-1:07 son cortes del mod, ya estaban) y Casanova (876): pies en el suelo, GF en los altavoces, la estela.
 - **BF dado la vuelta** (19/12/2026, lo vio el usuario): en las cinco, BF salía en espejo. En V-Slice el `flipX` del JSON ya cuenta con que el escenario gira al jugador,
@@ -2344,6 +2350,8 @@ código de todos los programadores del mod. Se usa `unbeatable.json` (el `-oldch
 - **24/12/2026, comparada con un vídeo de la original**: faltaba **todo el movimiento de flechas** del mod (`modchart/Modcharts.hx`), que ya está (`ArrowMods` por fila, `#0`/`#1`): las del rival se apagan y las tuyas van al
   centro en los tramos sin fallos, ondulan, se cambian los papeles y al final quedan solo izquierda y arriba. Además: en el nivel 4 ya no salen los tres rivales a la vez, el final sigue cantando sobre negro, las cabezas de los lados van
   separadas media pantalla y los letreros son los de píxel del mod (también en Abandoned). Se quitó el movimiento que le había puesto yo. Comprobada en scroll normal, abajo, al centro y con la carta morada.
+- **Sonido al morir** (25/12/2026): el `UBdeath` del mod (`unbeatable/UBdeath`; su `GameOverSubstate` lo pone para este escenario). Antes sonaba el normal. En ese mismo trozo del
+  código público la música del bucle y del final son `UBgameover` y `UBconfirm`, no `gameOverUB` y `gameOverEndUB`: sin cambiar.
 - **A mano**: el tramo de no fallar (142,7-173,6 s) y que las notas de BF y la GF y las de Bowser coincidan en el
   nivel 3; el sonido de los glitches; el game over con música (el bot siempre va en silencio).
 
@@ -2483,12 +2491,21 @@ descifrados (animaciones, offsets, zoom, flipX) van en `tools/ports/crossed_out/
   (`BackgroundImageLoader`) y se sueltan al acabar.
 - **Mecánicas**: disparos de Cuphead (se paran con la carta del parry y la tecla de ataque), balas verdes, hadoken y huesos
   que se esquivan con Espacio, notas azules (no tocar) y naranjas (tocar), tinta de Bendy (cinco seguidas matan), recortes
-  de Bendy de susto, flechas oscuras y los portales del final, que se encienden con quien canta.
+  de Bendy de susto y los portales del final, que se encienden con quien canta.
 - **HUD**: barras con su marco por acto (la de Sans con KR), iconos de ataque y esquiva, la carta de Cuphead y su medidor;
-  las flechas y chispazos del mod (sin RGB). Vídeos `doubleDown` (con el subtítulo "I Double Down!") y `finaleOne`.
+  las flechas y chispazos del mod (sin RGB). Vídeos `doubleDown` (con el subtítulo "I Double Down!"), `finaleOne` y `finalScream`.
+  El SICK, el «NNN x COMBO» y la letra Bronx del marcador y del tiempo, en las tres canciones: `states/stages/extras/IndieHud.hx`.
+- **Comparada con el mod (25/12/2026)**, con su exe y un vídeo del original, segundo a segundo. Lo que se arregló:
+  - **Las poses al cantar** de 33 personajes de las tres canciones tenían la x y la y cambiadas entre sí: `addOffset(anim, x, y)` se leyó
+    del revés en diciembre (`chardefs.json`, corregido; los que leen sus poses de un XML del mod estaban bien). Se nota sobre todo en Choma.
+  - La **cámara**: puntos fijos de BF por personaje (`BF_CAMERA`), `nightmareFocus` en el final, y las esquivas ya no la mueven.
+  - La caja de Undertale y la de la guitarra van en (-600, -200); el icono de esquiva, más arriba; los de ataque y esquiva, los dos a la vista
+    en los actos de Sans y desde Bendy hasta el final, como en el fork (atacar a Sans aquí no hace nada).
+  - El **final**: sin barra de vida ni iconos, con la niebla gris (`states/stages/extras/FogShader.hx`) y el vídeo del grito.
+  - Fuera las **flechas oscuras** del 2816: en el fork solo salen en la ruta genocida.
 - Supuestos: el orden de colores de la guitarra; cómo se revelan los círculos del final; el medidor de la carta sale vacío;
-  el KR, simplificado; sin la fuente Bronx; el game over es el de Psych (los del fork no); el alma y los huesos de la batalla
-  no están; los eventos azul y naranja del final no; la cámara `nightmareFocus` tampoco; la banda de Bendy no se va al rugir.
+  el KR, simplificado; el game over es el de Psych (los del fork no); el alma y los huesos de la batalla
+  no están; los eventos azul y naranja del final no; la banda de Bendy no se va al rugir.
 - Tras el arreglo de las claves del cargador (18/12 por la tarde): entera, pico 1.091-1.192 MB en uso; un segundo a 36 FPS
   a las 2:56 (sube las texturas del acto de la cascada); los saltos de cámara, los de los cortes de acto.
 - Pruebas (18/12): entera con el bot 144 FPS (peor segundo 64-67 en un cambio de acto), 8 saltos de cámara, todos en los
@@ -2528,7 +2545,10 @@ sus pasos). Semana `fp_crossed_out`, color gris oscuro, icono de Cuphead pesadil
 - Supuestos: dónde va la alarma de huesos del 512 (en BF); la caja del alma, la del fork (`battleBoundaries`); el choque
   del alma con los rayos y los huesos, por rectángulos (el fork usa una caja del sprite que no se pudo descifrar entera); el
   Bendy pesadilla escondido del final (el fork lo deja como rival invisible) aquí es Cuphead gigante, con la cámara donde
-  la ponía el escondido; un rival sin "-alt" (el Sans de la batalla pesadilla) canta las "Alt Animation" con las normales.
+  la ponía el escondido; quien no tiene poses "-alt" (los pesadilla) canta con las normales (`plainAlts`).
+- **Comparada con el mod (25/12/2026)**: además de lo de la normal, la lluvia se va con la cascada (se quedaba en la guitarra, en Bendy y en el
+  final), Sans pesadilla ya canta en 2:25-2:28 (se quedaba quieto, buscando poses "-alt"), el BF naranja que esquiva sale solo en el pasillo
+  normal, y el final va sin barra y con niebla.
 - Pruebas (18/12 por la tarde, bot, debug): entera dos veces, 144 FPS de media (peor segundo 38-50 al cambiar al acto de
   la cascada, 2:45), saltos de cámara solo en los cortes de acto; pico 1.067-1.338 MB en uso, sin errores. Capturas: los
   Gaster Blasters y el alma con la caja entera (2:01-2:03), el alma azul y la alarma de huesos (2:36-2:38), la guitarra
@@ -2545,16 +2565,18 @@ sus pasos). Semana `fp_crossed_out`, color gris oscuro, icono de Cuphead pesadil
 - **Pasos**: el texto "Crossed Out" troceado (257-1020), "Chomastered" y otro "Crossed Out" (1274-2300), "Guitar Solo"
   (2080-2300); entra Sans (1024), Cuphead se queda a la vista (1792), solo de guitarra con las otras cajas en penumbra
   (2048-2285), entra Bendy (2304), las palabras del final entran (2560); en el **3062** los tres pasan a pesadilla (fondos
-  NM, iconos NM) y en el **3328** salen los NM nuevos, más grandes, por encima de las cajas, con un destello blanco (respeta
+  NM, iconos NM) y en el **3328** salen los NM nuevos, más grandes, con un destello blanco (respeta
   la opción de destellos); en el 3580 las cajas de los tres se apagan y en el 3590 la pantalla destella a negro. Desde el
   3583 no se puede pausar.
-- **HUD**: la barra de vida no se ve (el fork la esconde); los iconos y la puntuación, donde en Crossed Out. Flechas
+- **HUD**: ni la barra de vida ni sus iconos se ven (el fork los esconde); la puntuación, donde en Crossed Out. Flechas
   `NOTE_assetsCHOMA` del mod.
+- **Comparada con el mod (25/12/2026)**: las poses de BF, Cuphead, Sans y Bendy (ver Crossed Out), los iconos fuera, el SICK y el combo del fork,
+  Sans mirando al lado bueno (el fork lo crea con un quinto dato, «girado»; en `chardefs.json` ya va aplicado) y los pesadilla **recortados por
+  su caja** (el `add` del fork cae en el hueco que deja su `remove`; aquí iban encima del marco).
 - **Memoria**: BF con guitarra y los NM se cargan en otro hilo ~12-16 s antes de salir y los que ya no salen se sueltan
   (el Cuphead normal no: lo sigue usando el rival escondido del chart).
 - Fiel al fork aunque parezca raro: en el paso 1792 el velo de Cuphead se mueve en x hasta "su y + 1000" (se va por la
-  derecha); los personajes que cambian quedan encima de todo lo de la cámara de las cajas (el fork los quita y los vuelve a
-  añadir al final).
+  derecha).
 - Supuestos: en el 2304 el BF con guitarra se esconde (el fork solo enseña el normal); sin el aura (`doTheAura`) ni la
   viñeta (`vigShit`), que el modo de cajas no parece usar.
 
@@ -2583,7 +2605,7 @@ Miles de Likes, Pop-a-Corn, Sorry Missclick y Flintstone, en la sección de Biki
 - **Future Sound** (3:25, 570 notas, 180 BPM): Miku de espaldas ante el público; canta solo el jugador, sin barra de vida ni iconos
   y con las flechas a la izquierda (con middlescroll o la carta morada, en el centro). Tres pantallas con Miku entran en el HUD por
   los lados (19,5 s; de 86 a 100 s; de 128 a 150 s). No trae voces aparte.
-- Flechas y chispazos M1KU: los mismos que ya usaba el pack Vocaloid (`images/vocaloid/`, idénticos).
+- Flechas y chispazos: desde el 25/12/2026, los de siempre (antes, los M1KU del mod, los mismos del pack Vocaloid).
 
 Diferencias a propósito: el game over de Future Sound usa `pf-miku-fs` (la que canta, que sí tiene animaciones de "Retry");
 el Lua pide `M1KU_TB`, que no las tiene y se quedaba quieta. En Fantasy Girl, `Voices.ogg` (la que carga su motor); las voces
@@ -2688,6 +2710,8 @@ está en **`CopyPasteStage`**, que ahora también usa `Wiik4Stage`. La vida por 
 - **Daisuki** (3:27, `cp-sakura`, **`SakuraStage`**): el bosque de cerezos. Empieza en negro, sin HUD hasta los 23 s y **casi sin vida** (0,01 de 2), como en el mod, así
   que los primeros fallos matan. Al final, la carta de los dos en cinco pantallas.
 - Personajes reempaquetados sin pérdida (`cp-*`). El del game over de Blackened solo traía la entrada: el bucle y el final son la misma imagen.
+- **Sonido al morir** (25/12/2026): Blackened suena con el bocinazo de su `script.lua` (`copy-paste/horn`, que se copiaba y nadie ponía) y Power Hour con el
+  `fnf_loss_sfx` que `mods/Main` pone en lugar del normal (`copy-paste/loss-power-hour`). Su música de game over también es otra en el mod (`Main/music/gameOver` y `gameOverEnd`) y no está puesta.
 
 Pruebas (bot, `-mute`, 20/12): las cuatro enteras, sin errores, a 144 FPS (peor segundo 133, en Blackened). Pico en uso: Su Vecindad
 619 MB, Blackened 505 MB, Power Hour 775 MB, Daisuki 582 MB. Night of Nights (Classic), que comparte el escenario de base, repetida entera:
@@ -2729,7 +2753,9 @@ Cinco canciones más, solo en Freeplay: **Cutie Mew Mew Magic** (`cutie-mew-mew-
 Clases `TooSlowStage` (`tooslow`) y `HellbentStage` (`hellbent`), las dos sobre `SonicStage`.
 
 - Too Slow: flashback, vídeo de entrada (se salta), sustos, pantalla partida y **Static Note** (al fallarla, estática y temblor).
-- El vídeo del infierno va algo más grande que en el mod (escala 4 en vez de 3, mismo centro): con sus medidas se veía el borde.
+- **Comparada con un vídeo del mod (25/12/2026)**: la cámara de la segunda mitad la pone el motor dentro de su exe (`hellCamera`), y sin eventos el
+  zoom vuelve al del plano (`SonicStage.restZoom`, para todas las de Sonic.exe). El sol del vídeo del infierno salía arriba a la izquierda y un
+  tercio más grande: ahora, a escala 3 y con el centro en (340, 560), que es donde lo dibuja el mod aunque su script diga (-3500, -1600).
 - Hellbent: tres escenas, vídeo de fondo en bucle, plataformas que flotan, flechas del rival dentro del escenario (no con la carta
   morada ni en calidad baja) y un tramo en que el juego toca solo.
 
@@ -2779,6 +2805,33 @@ Las notas largas curan por trozos (`sustainsHeal`, 25/12/2026), como en Codename
 - **Vida**: cada nota de ella quita un 0,75 % sin bajar del 10 %; tus fallos quitan el doble. Barra y marcador, los del mod. BF no sale: la cámara mira a un punto.
 
 Diferencias a propósito: sin su cuenta atrás (ninguna canción la lleva); sin los rótulos de SICK, como el mod. **No hay vídeo público de la canción** con el que compararla: se ha comparado con su código, guion a guion.
+
+### Star Gamble (Petrifying Plumbers, 25/12/2026)
+
+`python tools/ports/star_gamble.py` (`power-star-archives`, NightmareVision; sin su vídeo `poststargamble.mp4`); escenario `star-gamble`, **`StarGambleStage`**; pantalla de fallo, `substates/StarGambleOver`; la puerta con la historia, **`backend/StarGamble`**.
+Es la canción de Buggy, la mascota de Raymond, en la caída del puente de W12 (`docs/PLAN_BUGGY.md`); en Freeplay, cerrada con «? ? ?» hasta empezarla allí (`starGambleSeen`), como las de Raymond. Pruebas: `-song star-gamble`, `-star-gamble <estrellas>` (`docs/guides/testing.md`).
+- 4:07, 145 BPM, velocidad 2,6; 735 notas tuyas: 515 normales, 209 de Buggy (`SG Buggy`, pasos 832-1248), 8 de estrella y 3 sin animación.
+- **Tres fases, las del mod** (`data/stages/hallway.hx`, con sus pasos): el pasillo, BF corriendo en cinco piezas (`runner`: el tronco y las piernas van por separado) y la mano que hay que saltar; a oscuras, escondido, con tus flechas en
+  el centro; y la arena, donde se le ataca. Avisos, manos, cámaras, zooms y sombras, los suyos. Las flechas del rival aparecen una a una en el paso 112.
+- **Las estrellas (nuestro)**: el contador (`sgfont`) está desde el principio. Son una **parte** de las que se llevaban, así que cuesta igual con 20 que con 400. En Freeplay, 100, como en el mod. Se pierde con la vida o con las estrellas a cero.
+
+| Qué | Estrellas (de las del principio) |
+|---|---|
+| Goteo de toda la canción (`DRIP`) | −18 % en la fase 1, −10 % en la 2 y −22 % en la 3 |
+| La mano, si no se salta (pasos 288, 564, 660 y 772; se cierra a 1,08 s) | −18 %, y 0,8 de vida (de 2) |
+| Mientras aspira (`SUCKS`: 1600-1728, 1856-1931, 2048-2100 y 2176-2249) | −0,29 % por paso (−2,8 % por segundo) |
+| Un fallo · un fallo con las notas de Buggy | −0,5 % · −0,8 % |
+| Cada nota de estrella (dejarla pasar no es un fallo) | +2,5 %, sin pasar del 100 % |
+
+- **ESPACIO** (acción `dodge`): en la fase 1, salta (0,62 s en el aire, espera 2,5 s); en la 3, ataca (espera 10 s): le corta el chorro a los 0,4 s y vuelve a los 5 s si el tramo sigue. El rótulo «PRESS SPACEBAR!!» sale la primera vez de cada cosa.
+- **Flechas** (`ArrowMods`): las dos entradas del mod (la fila en el centro hasta el paso 110 y de 830 a 1248) y, nuestro, se mecen corriendo y tiemblan con cada mano; a oscuras se balancean y las notas salen tarde; en la arena dan patadas y ondulan, y **mientras
+  aspira se van hacia él, se balancean y las notas llegan en espiral**, hasta que se le da.
+- La vida: cada nota de Buggy quita 0,01 (de 2) hasta 0,30, como su `healthdrain.hx`; las colas largas no (en este motor tampoco curan).
+- **Medido** con jugadores de prueba (`-beta-lab`, con las 100 de Freeplay): el bot acaba con el 37 %; uno bueno (18 a 22 fallos), con el 20 a 26 %; uno normal (28 a 35), con el 15 % o la pierde en el último chorro si lo ha cogido una mano; uno flojo muere en la fase 1.
+- **Atlas**: los personajes del mod son de Adobe Animate; `tools/ports/animate_bake.py` los dibuja en atlas normales, ya al tamaño al que se ven (`hallwayanimated` era de 7304x5817), y `data/star-gamble/layout.json` dice dónde va cada uno. Todo junto, sin cargar por tramos: 625 MB en uso.
+- **Shaders**: el tubo (`star-gamble-crt`) en juego y HUD toda la canción, y el contorno de colores desde el paso 1600 (con los destellos quitados, no sale). En las flechas, al 35 %: entero se comía sus colores.
+
+Diferencias a propósito con el mod: el contador, el goteo y el robo; un chorro más (2048); la mano quita vida pero no mata sola; sin su `poststargamble.mp4` (lo de después es de la historia). Comparada con su código, no con un vídeo del original.
 
 ### Pool-Parti (Bikini Horrors, 24/12/2026)
 

@@ -111,6 +111,22 @@
    "off": 159,
    "sub_on": 197,
    "sub_off": 167
+  },
+  "raymond1": {
+   "face": "confident",
+   "epithet": "The Shrine Maiden in Black",
+   "on": 326,
+   "off": 257,
+   "sub_on": 215,
+   "sub_off": 187
+  },
+  "raymond2": {
+   "face": "confident",
+   "epithet": "The Shrine Maiden in Black",
+   "on": 203,
+   "off": 158,
+   "sub_on": 147,
+   "sub_off": 125
   }
  },
  "boxes": {
@@ -224,6 +240,14 @@
    434,
    490,
    1,
+   0
+  ],
+  "raymond/confident": [
+   5,
+   14,
+   455,
+   543,
+   0,
    0
   ],
   "reimu/confident": [

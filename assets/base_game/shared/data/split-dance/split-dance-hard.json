@@ -4023,7 +4023,7 @@
 	"song": "Split Dance",
 	"offset": 0,
 	"gameOverChar": "vocaloid-dead",
-	"arrowSkin": "vocaloid/NOTE_assets-M1KU",
-	"splashSkin": "vocaloid/noteSplashes",
-	"disableNoteRGB": true
+	"arrowSkin": "",
+	"splashSkin": "",
+	"disableNoteRGB": false
 }

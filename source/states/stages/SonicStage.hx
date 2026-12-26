@@ -17,6 +17,8 @@ import states.stages.objects.SonicSplashes.SonicSplashStyle;
  *    (OffsetsBF/OffsetsDAD/OffsetsGF; los cambia "Set Character Offset").
  *  - "Tween Camera Zoom" (contents/custom_events): con "zoom, true" hace un tween del zoom y el zoom
  *    por defecto lo sigue; sin "true", cambia el zoom por defecto.
+ *  - El zoom sin eventos: MiddleZoom con el plano centrado y OGZoom sin el. "cameracenter", al encender y al apagar,
+ *    vuelve a ese zoom (GameplayCamera.update de su exe, leido el 25/12/2026).
  *  - "Tweening Camera": tween del desplazamiento de la camara (camGame.targetOffset).
  *  - HealthStuff.lua: cada nota (no sostenida) del rival quita vida mientras quede el doble de ese
  *    dano; "Change Health Damage" lo cambia (por defecto 0.007).
@@ -56,6 +58,10 @@ class SonicStage extends BaseStage
 	var gfCam:FlxPoint;
 	var middleCam:FlxPoint;
 	var middleZoom:Float;
+	/** El zoom de la cancion fuera del plano centrado (OGZoom). */
+	var ogZoom:Float;
+	/** El zoom que toca al acabar un "Tween Camera Zoom", si algo lo ha cambiado a mitad; NaN = donde acabe. */
+	var zoomAfterTween:Float;
 	var cameraCenter:Bool;
 	var offsetBF:Float;
 	var offsetDad:Float;
@@ -75,7 +81,8 @@ class SonicStage extends BaseStage
 		dadCam = FlxPoint.get();
 		gfCam = FlxPoint.get();
 		middleCam = FlxPoint.get();
-		middleZoom = defaultCamZoom;
+		middleZoom = ogZoom = defaultCamZoom;
+		zoomAfterTween = Math.NaN;
 		cameraCenter = false;
 		offsetBF = offsetDad = offsetGF = 25;
 		tweenCamZoom = false;
@@ -108,7 +115,7 @@ class SonicStage extends BaseStage
 		offsetBF = num('OffsetsBF', 25);
 		offsetDad = num('OffsetsDAD', 25);
 		offsetGF = num('OffsetsGF', 25);
-		if (Reflect.field(json, 'OverrideZoom') == true) play.defaultCamZoom = num('OGZoom', defaultCamZoom);
+		play.defaultCamZoom = ogZoom = num('OGZoom', defaultCamZoom);
 		camGame.angle = num('Angle', 0);
 		hasCameraSettings = true;
 	}
@@ -230,7 +237,7 @@ class SonicStage extends BaseStage
 
 			case 'cameracenter':
 				cameraCenter = value1.trim() == 'true';
-				if (cameraCenter) play.defaultCamZoom = middleZoom;
+				restZoom();
 
 			case 'Set Character Offset':
 				var value:Float = Std.parseFloat(value2.split(',')[0]);
@@ -257,6 +264,14 @@ class SonicStage extends BaseStage
 		}
 	}
 
+	/** El zoom vuelve al del plano (centrado o no); si hay un tween en marcha, cuando acabe. */
+	function restZoom()
+	{
+		var zoom:Float = cameraCenter ? middleZoom : ogZoom;
+		if (tweenCamZoom) zoomAfterTween = zoom;
+		else play.defaultCamZoom = zoom;
+	}
+
 	/** "Tween Camera Zoom": v1 = "zoom" o "zoom, true" (con tween); v2 = "segundos, ease". */
 	function tweenCameraZoom(value1:String, value2:String)
 	{
@@ -265,6 +280,7 @@ class SonicStage extends BaseStage
 		if (Math.isNaN(zoom)) return; // el chart de chaos tiene alguno con el texto de una letra: el mod no hacia nada
 		if (zoomTween != null) zoomTween.cancel();
 		zoomTween = null;
+		zoomAfterTween = Math.NaN;
 		if (parts.length > 1 && parts[1].trim().length > 0)
 		{
 			var opts:Array<String> = value2.split(',');
@@ -275,7 +291,7 @@ class SonicStage extends BaseStage
 				ease: LuaUtils.getTweenEaseByString(opts.length > 1 ? opts[1] : ''),
 				onComplete: function(_)
 				{
-					play.defaultCamZoom = camGame.zoom;
+					play.defaultCamZoom = Math.isNaN(zoomAfterTween) ? camGame.zoom : zoomAfterTween;
 					tweenCamZoom = false;
 					zoomTween = null;
 				}

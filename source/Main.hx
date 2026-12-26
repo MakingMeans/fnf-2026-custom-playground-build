@@ -105,6 +105,7 @@ class Main extends Sprite
 		backend.ScreenGrip.boot(); // y la pantalla completa, que tambien es suya
 		backend.CharacterFiles.boot();
 		backend.OfferingBox.boot(); // su programa
+		#if debug if (isTestRun() || Sys.args().contains('-callado')) backend.SelfShots.start(); #end
 		#if debug if (isTestRun() && Sys.args().contains('-acts-check')) Sys.exit(backend.PlayerActsCheck.run()); #end
 		Highscore.load();
 
@@ -185,13 +186,13 @@ class Main extends Sprite
 				return null;
 			};
 		}
-		// -newgame: el modo historia, de cero (partida-nueva.bat, que antes guarda una copia) y cierra el juego. Con -mute, en memoria.
-		if (launchArgs.contains('-newgame'))
+		// -newgame: de cero (partida-limpia.bat); -fullgame: todo hecho (partida-100.bat). El .bat guarda antes una copia. Cierra el juego. Con -mute, en memoria.
+		if (launchArgs.contains('-newgame') || launchArgs.contains('-fullgame'))
 		{
 			firstState = function():flixel.FlxState
 			{
 				initDirectLaunch();
-				Sys.exit(backend.ProgressSetter.newGame() ? 0 : 1);
+				Sys.exit((launchArgs.contains('-fullgame') ? backend.ProgressSetter.fullGame() : backend.ProgressSetter.newGame()) ? 0 : 1);
 				return null;
 			};
 		}
@@ -344,14 +345,16 @@ class Main extends Sprite
 			};
 		}
 		else
-		// -switch-room <color> [-switch-press <s>]: la sala del interruptor de ese color (y lo pulsa solo a los s segundos)
-		if (launchArgs.indexOf('-switch-room') > -1 && launchArgs.indexOf('-switch-room') + 1 < launchArgs.length)
+		// -platform <nivel> [-platform-solid <colores|all>] [-platform-at <columna>] [-platform-win <s>] [-platform-demo <solucion.json>]
+		if (launchArgs.indexOf('-platform') > -1 && launchArgs.indexOf('-platform') + 1 < launchArgs.length)
 		{
 			firstState = function():flixel.FlxState
 			{
 				initDirectLaunch();
 				FlxG.autoPause = false;
-				return new states.SwitchRoomState('zz_switch', 'palacio', launchArgs[launchArgs.indexOf('-switch-room') + 1]);
+				menuPresses(); // -press "ow_accept@20": la charla y el menu, sin teclas simuladas
+				var level:String = launchArgs[launchArgs.indexOf('-platform') + 1];
+				return backend.SelfShots.watch(() -> new states.PlatformState(level, 'zz_platform', 'nodo', backend.platform.PlatformLevels.load(level).color));
 			};
 		}
 		else
@@ -493,6 +496,19 @@ class Main extends Sprite
 				return new states.editors.OverworldEditorState(worldToOpen);
 			};
 		}
+		else if (launchArgs.indexOf('-star-gamble') > -1 && isTestRun())
+		{
+			// -star-gamble <estrellas>: la de Buggy como en la historia (backend/StarGamble), con -mute. -sg-bot: la juega el bot; -sg-ignore: sin saltar ni atacar
+			var stars:Null<Int> = Std.parseInt(launchArgs[launchArgs.indexOf('-star-gamble') + 1]);
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				FlxG.autoPause = false;
+				#if debug if (backend.BetaTester.on) backend.BetaTester.init(); else menuPresses(); #end
+				states.QuickSongState.gambleStars = stars == null ? backend.StarGamble.FREE_STARS : stars;
+				return new states.QuickSongState(backend.StarGamble.SONG);
+			};
+		}
 		else if (launchArgs.indexOf('-song') > -1 && launchArgs.indexOf('-song') + 1 < launchArgs.length)
 		{
 			// Arranque directo a una cancion: FNF2026Playground.exe -song <cancion>
@@ -505,6 +521,9 @@ class Main extends Sprite
 				if (launchArgs.contains('-botplay')) ClientPrefs.data.gameplaySettings.set('botplay', true);
 				#if debug
 				if (launchArgs.contains('-test')) states.SongTester.start(songToPlay, launchArgs);
+				// -at <s>: empieza en ese segundo de la cancion (comparar un acto con el del mod)
+				var atArg:Int = launchArgs.indexOf('-at');
+				if (atArg > -1) states.PlayState.startOnTime = Std.parseFloat(launchArgs[atArg + 1]) * 1000;
 				#end
 				return new states.QuickSongState(songToPlay);
 			};
@@ -652,7 +671,7 @@ class Main extends Sprite
 	 * -song, el editor...) se saltaban: sin esto se jugaba con las opciones por defecto (teclas,
 	 * downscroll, offset, shaders...) en vez de con las tuyas.
 	 */
-	/** Una prueba o una captura (van con -mute; con -practice, con sonido: raymond-escenas.bat): no cambia nada de la partida del jugador. */
+	/** Una prueba o una captura (van con -mute; con -practice, con sonido: tools/bat/raymond-escenas.bat): no cambia nada de la partida del jugador. */
 	public static function isTestRun():Bool
 	{
 		for (flag in ['-mute', '-practice', '-shot', '-check-worlds', '-playtest', '-raymond', '-beta']) if (Sys.args().contains(flag)) return true;

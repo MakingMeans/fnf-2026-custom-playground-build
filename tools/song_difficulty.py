@@ -123,6 +123,8 @@ GROUPS = [
     # la del duelo de Femme (24/12/2026): un mod de una canción, pero con su portada
     ('goddess_femme', 'Goddess Reflux Funkin', [('swings-hell-tequilla', 'Goddess Reflux Funkin')]),
     ('evil_bk', 'Evil B01-K1LL3R', [(s, 'Evil B01-K1LL3R') for s in ('tr-bk', 'killbind', 'launch-sequence')]),
+    # la de Buggy (25/12/2026): un mod de una canción, pero con su portada
+    ('power_star', 'Petrifying Plumbers', [('star-gamble', 'Petrifying Plumbers')]),
     ('extras', 'Extras', [
         ('akage-reimagined', 'Akage Reimagined'), ('oeea', 'Vs OEEA Cat'), ('ghost-train', 'Ghost Train'),
         ('hakurei-ii', 'Hakurei II'), ('termination', 'QT'), ('atrocity', 'Atrocity Fan Sprites'),
@@ -162,6 +164,7 @@ TRAMPA = {'Bad Poison', 'Phantom Note', 'Ring Note', 'Glitch', 'GlitchAltSing', 
 # («saltar el vídeo con ESPACIO», decorados, filtros...).
 # ---------------------------------------------------------------------------------------------------------------
 MECANICAS = {
+    'star-gamble': [('Dodge with SPACE', 1), ('Star power drain', 1.2), ('Moving arrows', 0.5)],
     'pool-parti': [('Four phases', 0.6), ('Moving arrows', 0.5), ('Videos', 0)],
     'swings-hell-tequilla': [('Misses x2', 0.6), ('Health drain', 0.4), ('Moving arrows', 0.5)],
     'fatality': [('Mouse popups', 1.2), ('Moving window', 0.5)],
@@ -272,7 +275,7 @@ for _s, _tags in {
     'kyu-kurarin': ['Beating arrows'], 'kyu-kurarin-sekai': ['Beating arrows'], 'launch-sequence': ['Overheating'],
     'split-dance': ['Split arrows', 'Mirrored arrows', 'Heavy holds'], 'found-you': ['No healing'],
     'weathergirl': ['Rain and wind'], 'world-is-mine': ['Crown notes'], 'machine-love': ['Captcha: SPACE'], 'birdbrain': ['Moving arrows'],
-    'space-girl': ['Moving arrows'], 'glitcher-2026-ver': ['Moving arrows'], 'cat-patella': ['Soul battle', 'Karma'], 'avulsion': ['Moving arrows'],
+    'space-girl': ['Moving arrows'], 'glitcher-2026-ver': ['Moving arrows'], 'cat-patella': ['Soul battle'], 'avulsion': ['Moving arrows'],
     'mew-4-mew': ['Moving arrows', 'Invisible arrows'], 'mew-4-mew-(meaner-mix)': ['Moving arrows', 'Invisible arrows'],
     'too-slow': ['Moving arrows'], 'hellbent': ['Forced botplay'],
     'poems-n-thorns': ['Health drain'],  # lo pidió él (24/12/2026)

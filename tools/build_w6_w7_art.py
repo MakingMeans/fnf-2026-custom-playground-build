@@ -1,6 +1,6 @@
 """Dibujos y sonidos propios de las mecanicas de W6 y W7 (23/12/2026). Escribe:
   assets/shared/images/w6/  petal (petalo con ojo, tres fotogramas: cerrado, a medias y abierto; Bake no Hana), cupcake (la nota quemada de
-                            Beathoven, atlas con xml) y silhouette-white / silhouette-black (las flechas M1KU en silueta; Bad Apple)
+                            Beathoven, atlas con xml) y silhouette-white / silhouette-black (las flechas de siempre en silueta; Bad Apple)
   assets/shared/images/w7/  no-heal y heal (corazon tachado y entero: Rolling Girl y Silly Billy)
   assets/shared/sounds/w6/  burnt.ogg    assets/shared/sounds/w7/  thunder.ogg, powercut.ogg, noheal.ogg, heal.ogg
 Uso: python -B tools/build_w6_w7_art.py   (los sonidos, con el ffmpeg de Krita)
@@ -14,7 +14,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from build_w4_w5_art import INK, IMG, ROOT, S, capsule, save, sound
 
-SKIN = os.path.join(ROOT, 'assets', 'base_game', 'shared', 'images', 'vocaloid', 'NOTE_assets-M1KU')
+SKIN = os.path.join(ROOT, 'assets', 'shared', 'images', 'noteSkins', 'NOTE_assets')
 
 
 # ---------------------------------------------------------------- petalo con ojo
@@ -138,7 +138,7 @@ def cupcake():
         f.write('\n'.join(xml) + '\n')
 
 
-# ---------------------------------------------------------------- siluetas de las flechas M1KU
+# ---------------------------------------------------------------- siluetas de las flechas
 def silhouettes():
     src = Image.open(SKIN + '.png').convert('RGBA')
     text = open(SKIN + '.xml', encoding='utf-8').read()

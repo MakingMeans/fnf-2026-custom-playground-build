@@ -4,12 +4,13 @@ import flixel.FlxBasic;
 import flixel.system.FlxAssets.FlxShader;
 import objects.Character;
 import objects.Note;
-import objects.StrumNote;
 #if VIDEOS_ALLOWED
 import objects.VideoSprite;
 #end
 import openfl.filters.ShaderFilter;
 import states.stages.objects.BackgroundImageLoader;
+import states.stages.extras.FogShader;
+import states.stages.extras.IndieHud;
 import states.stages.objects.LazyCharacters;
 
 /**
@@ -21,13 +22,12 @@ import states.stages.objects.LazyCharacters;
  *  - Personajes a demanda (LazyCharacters con una lista propia) y fondos a demanda (BackgroundImageLoader): cada acto se
  *    carga en otro hilo ~12 s antes y se suelta al acabar.
  *  - Mecanicas: disparos de Cuphead (se paran con la carta del parry y Shift), balas verdes, hadoken y huesos que se
- *    esquivan con Espacio, notas azules/naranjas, tinta de Bendy, recortes, flechas oscuras y los portales del final.
+ *    esquivan con Espacio, notas azules/naranjas, tinta de Bendy, recortes y los portales del final.
  *  - HUD del fork: barras con su marco por acto (la de Sans con KR), iconos de ataque y esquiva, carta de Cuphead.
  * Fuera (ver la spec): la ruta genocida (atacar a Sans), los carniceros de Bendy y el resto de variantes del mod.
  */
 @:access(states.PlayState)
 @:access(objects.Character)
-@:access(objects.StrumNote)
 class CrossedOutStage extends BaseStage
 {
 	static inline final IMG:String = 'crossedout/';
@@ -65,7 +65,6 @@ class CrossedOutStage extends BaseStage
 		'bendy/Damage03', 'bendy/Damage04'
 	];
 	static final CUTOUT_IMAGES:Array<String> = ['bendy/Cutouts/BendyCutouts'];
-	static final DARK_IMAGES:Array<String> = ['UI/noteData/notes/DARKNOTE_assets'];
 	static final FINALE_IMAGES:Array<String> = [
 		'finale/BGs/BG', 'hidden/portals/portalRed', 'hidden/portals/portalYellow', 'hidden/portals/portalPink',
 		'hidden/portals/portalBlue', 'images/menus/title/SansCircle', 'images/menus/title/CupCircle',
@@ -118,6 +117,10 @@ class CrossedOutStage extends BaseStage
 	var chromBright:CrossedOutShader;
 	var chromFilter:ShaderFilter;
 	var filtersOn:Bool = false;
+	/** La niebla gris del final (solo delante de camGame). */
+	var fog:FogShader;
+	var fogFilter:ShaderFilter;
+	var indieHud:IndieHud;
 	public var chromVal:Float = 0;
 	var defaultBrightVal:Float = 0;
 	var brightSpeed:Float = 0;
@@ -166,6 +169,19 @@ class CrossedOutStage extends BaseStage
 	var kr:Float = 2;
 	var battleMode:Bool = false;
 	var faceOpponent:Bool = false;
+	/** nightmareFocus: en el final la camara no deja a BF y solo cambia el zoom segun de quien sea el turno. */
+	var nightmareFocus:Bool = false;
+	/**
+	 * Punto fijo al que mira la camara en el turno de BF (getBFCamPos del mod, leido del exe). Los que no estan
+	 * (la batalla de Undertale) usan la formula de siempre.
+	 */
+	static final BF_CAMERA:Map<String, Array<Float>> = [
+		'co-bfNormal' => [859.5, 461], 'co-bfRain' => [859.5, 461],
+		'co-bfSans' => [571.8, 425.1], 'co-bfSans2' => [571.8, 425.1], 'co-bfNMS' => [571.8, 425.1],
+		'co-bfWF' => [611.8, 425.1], 'co-bfDuo' => [358.5, 745], 'co-bfGuitarNormal' => [348.1, 1240],
+		'co-bfBendy' => [586.5, 839.5], 'co-bfwhoareyou' => [586.5, 839.5], 'co-bfBendyNM' => [505, 567.5],
+		'co-bfNMC' => [761, 984.5], 'co-bfPov' => [608, 567], 'co-BfPovNM' => [608, 567]
+	];
 	var cupheadWF:Character;
 	var guitarOverlay:FlxSprite;
 	var guitarOverlayOn:Bool = false;
@@ -183,8 +199,6 @@ class CrossedOutStage extends BaseStage
 	var inkTimer:FlxTimer;
 	var inkTween:FlxTween;
 	var cutout:FlxSprite;
-	var altStrums:Array<StrumNote> = [];
-	var altStrumGroup:FlxTypedGroup<StrumNote>;
 
 	// Final
 	var finaleBG:Array<FlxSprite> = [];
@@ -265,7 +279,6 @@ class CrossedOutStage extends BaseStage
 			{step: 1650, keys: WF_IMAGES},
 			{step: 1910, keys: GUITAR_IMAGES},
 			{step: 2170, keys: BENDY_IMAGES.concat(CUTOUT_IMAGES)},
-			{step: 2700, keys: DARK_IMAGES},
 			{step: 2960, keys: FINALE_IMAGES}
 		];
 	}
@@ -458,7 +471,7 @@ class CrossedOutStage extends BaseStage
 		attackIcon = makeHudIcon('attack');
 		attackIcon.setPosition(6, 235);
 		dodgeIcon = makeHudIcon('dodge');
-		dodgeIcon.setPosition(6, 235 + attackIcon.height + 145);
+		dodgeIcon.setPosition(6, attackIcon.height + 145);
 		cardMeter = makeSprite('cup/cardempty');
 		cardMeter.setPosition(BAR_X + 670, hb.y + 15);
 		card = new FlxSprite();
@@ -479,6 +492,7 @@ class CrossedOutStage extends BaseStage
 		}
 		attackIcon.alpha = 0.6;
 		dodgeIcon.alpha = 0.6;
+		indieHud = new IndieHud(play);
 	}
 
 	/** HudIcon de Indie Cross (setZoom 0.5, alpha 0.6, offsets por animacion x0.5). */
@@ -619,9 +633,9 @@ class CrossedOutStage extends BaseStage
 			nmSans.y = Math.sin((pos / 1000) * (Conductor.bpm / 60) * 2.5) * 20 - 95;
 
 		updateSansBar(elapsed);
-		syncAltStrums();
+		if (fog != null) fog.advance(elapsed);
 		updateFilters(pos);
-		if (faceOpponent && dad != null) moveCamera(true);
+		if (faceOpponent && dad != null) aimCamera(true);
 	}
 
 	function quiet(pos:Float):Bool
@@ -653,8 +667,31 @@ class CrossedOutStage extends BaseStage
 		if (want != filtersOn)
 		{
 			filtersOn = want;
-			for (cam in [camGame, camHUD, camOverlay]) cam.filters = want ? [chromFilter] : null;
+			applyFilters();
 		}
+	}
+
+	function applyFilters()
+	{
+		for (cam in [camGame, camHUD, camOverlay]) cam.filters = filtersOn ? [chromFilter] : null;
+		if (fogFilter != null) camGame.filters = filtersOn ? [chromFilter, fogFilter] : [fogFilter];
+	}
+
+	/** 3075: el fork le pone a camGame la cromatica, el brillo y la niebla, en ese orden. */
+	function startFog()
+	{
+		if (chromBright == null || fog != null) return;
+		fog = new FogShader();
+		fogFilter = new ShaderFilter(fog);
+		applyFilters();
+	}
+
+	/** En el final no hay barra de vida, ni su marco, ni iconos: solo el marcador y el tiempo. */
+	function hideHealthBar()
+	{
+		play.healthBar.visible = false;
+		play.iconP1.visible = play.iconP2.visible = false;
+		if (bendyBarOverlay != null) bendyBarOverlay.visible = false;
 	}
 
 	// ------------------------------------------------------------------ pasos
@@ -688,21 +725,21 @@ class CrossedOutStage extends BaseStage
 			case 1024:
 				sansAct();
 			case 1025:
-				snapCamera();
+				snapCamera(true);
 				setCams(true);
 				FlxG.sound.play(Paths.sound(SND + 'sans/countdown'), 0.75);
-				// en la ruta normal atacar a Sans no hace nada (es lo que abre la genocida): solo la esquiva
-				dodgeIcon.alpha = 1;
+				// los dos, como en el fork (atacar a Sans abre alli la genocida; aqui no hace nada)
+				setIcons(1);
 				placeSansMechs();
 			case 1265:
 				faceOpponent = true;
 				if (hall != null) FlxTween.tween(hall, {alpha: 0}, 0.75);
 			case 1269:
-				dad.playAnim('snap', true);
+				if (dad.hasAnimation('snap')) dad.playAnim('snap', true);
 				dad.specialAnim = true;
 			case 1273:
 				if (ClientPrefs.data.flashing) camGame.flash(FlxColor.WHITE, 0.1);
-				tweenZoom(defaultCamZoom + 0.1, 0.1);
+				tweenZoom(defaultCamZoom + 0.2, 0.1);
 				setIcons(0);
 			case 1277 | 1534:
 				camGame.visible = false;
@@ -712,7 +749,7 @@ class CrossedOutStage extends BaseStage
 				battleAct();
 			case 1281:
 				FlxG.sound.play(Paths.sound(SND + 'sans/countdown'), 0.75);
-				snapCamera();
+				snapCamera(true);
 				setCams(true);
 			case 1527:
 				tweenZoom(defaultCamZoom + 0.1, 0.1);
@@ -721,7 +758,7 @@ class CrossedOutStage extends BaseStage
 			case 1537:
 				setCams(true);
 				FlxG.sound.play(Paths.sound(SND + 'sans/countdown'), 0.75);
-				dodgeIcon.alpha = 1;
+				setIcons(1);
 			case 1786:
 				waterfallAct();
 			case 2044:
@@ -734,8 +771,7 @@ class CrossedOutStage extends BaseStage
 				guitarOverlayOn = true;
 			case 2306:
 				bendyAct();
-			case 2816:
-				darkStrums();
+				setIcons(1);
 			case 3050:
 				// el ultimo recorte ya paso: fuera antes del final
 				freeCutouts();
@@ -771,6 +807,16 @@ class CrossedOutStage extends BaseStage
 					poofFx.animation.play('play', true);
 				}
 				FlxG.sound.play(Paths.sound(SND + 'cup/poof'), 0.8);
+			case 3587:
+				// el grito del final: tapa la escena (camGame fuera) y tiembla
+				nightmareChrom = false;
+				camGame.visible = false;
+				playVideo('finalScream');
+				if (ClientPrefs.data.flashing)
+				{
+					camAura.shake(0.01, 1);
+					camHUD.shake(0.01, 1);
+				}
 			case 3604:
 				FlxTween.tween(camHUD, {alpha: 0}, 0.5);
 		}
@@ -784,10 +830,15 @@ class CrossedOutStage extends BaseStage
 		camOverlay.visible = visible;
 	}
 
-	function snapCamera()
+	/** La camara, de golpe a su sitio: el del rival, el de BF o (sin decirlo) el del turno. */
+	function snapCamera(?isDad:Null<Bool>)
 	{
-		moveCameraSection();
-		baseFollow.set(camFollow.x, camFollow.y);
+		if (isDad == null) aimSection();
+		else
+		{
+			aimCamera(isDad);
+			baseFollow.set(camFollow.x, camFollow.y);
+		}
 		camGame.zoom = defaultCamZoom;
 		camGame.snapToTarget();
 	}
@@ -802,7 +853,23 @@ class CrossedOutStage extends BaseStage
 	function changeChars(step:Int)
 	{
 		for (c in charChanges())
-			if ((c[0] : Int) == step) lazyChars.change(c[1], c[2], Conductor.songPosition);
+			if ((c[0] : Int) == step)
+			{
+				lazyChars.change(c[1], c[2], Conductor.songPosition);
+				plainAlts(step, c[1]);
+			}
+	}
+
+	/** Las notas "alt" de quien no tiene esas poses (los pesadilla) las canta con las suyas, como en el fork: sin esto se queda quieto. */
+	function plainAlts(step:Int, who:String)
+	{
+		var char:Character = who == 'dad' ? dad : boyfriend;
+		if (char == null || char.hasAnimation('singUP-alt')) return;
+		var until:Float = Math.POSITIVE_INFINITY;
+		for (c in charChanges())
+			if (c[1] == who && (c[0] : Int) > step) until = Math.min(until, (c[0] : Int) * stepMs);
+		for (note in play.notes.members.concat(play.unspawnNotes))
+			if (note != null && note.animSuffix == '-alt' && note.mustPress == (who != 'dad') && note.strumTime < until) note.animSuffix = '';
 	}
 
 	/** Uno de los personajes de mas (Cuphead de la cascada, Sans y Bendy pesadilla), detras de BF. */
@@ -945,6 +1012,10 @@ class CrossedOutStage extends BaseStage
 		sansBarOverlay = null;
 	}
 
+	/** La caja de Undertale y la de la guitarra, en el fork (0x5b7f00). */
+	static inline final BATTLE_X:Float = -600;
+	static inline final BATTLE_Y:Float = -200;
+
 	function battleAct()
 	{
 		defaultCamZoom = 0.35;
@@ -953,6 +1024,7 @@ class CrossedOutStage extends BaseStage
 		loader.ensure(img(BATTLE_IMAGES));
 		battleMode = true;
 		battle = makeSprite('sans/battleUI/battle');
+		battle.setPosition(BATTLE_X, BATTLE_Y);
 		battle.setGraphicSize(Std.int(battle.width * 2));
 		battle.updateHitbox();
 		bgLayer.add(battle);
@@ -967,7 +1039,7 @@ class CrossedOutStage extends BaseStage
 		battle = null;
 		loader.free(img(BATTLE_IMAGES));
 		changeChars(1535);
-		snapCamera();
+		snapCamera(true);
 	}
 
 	function waterfallAct()
@@ -986,11 +1058,12 @@ class CrossedOutStage extends BaseStage
 		bgLayer.add(waterfall);
 		cupheadWF = makeExtra('co-cupheadWF');
 		changeChars(1786);
-		snapCamera();
+		snapCamera(true);
 		// ya no hay huesos
 		destroySprite(alarm);
 		destroySprite(bfDodge);
 		alarm = bfDodge = null;
+		boyfriend.alpha = 1; // si se corta esquivando, nadie mas lo devuelve
 		loader.free(img(['sans/hall', 'sans/Mechs/BoneAttacks', 'sans/Mechs/DodgeAnims']));
 	}
 
@@ -1010,6 +1083,7 @@ class CrossedOutStage extends BaseStage
 		destroySansBar();
 		loader.free(img(['sans/Waterfall', 'UI/bars/sanshealthbar']).concat(lazyChars.imagesOf('co-cupheadWF')));
 		battle = makeSprite('sans/battleUI/GUITAR');
+		battle.setPosition(BATTLE_X, BATTLE_Y);
 		battle.setGraphicSize(Std.int(battle.width * 2));
 		battle.updateHitbox();
 		bgLayer.add(battle);
@@ -1105,7 +1179,7 @@ class CrossedOutStage extends BaseStage
 		dad.alpha = 1;
 		boyfriend.setPosition(700, 710);
 		dad.setPosition(-340, 170);
-		snapCamera();
+		snapCamera(true);
 
 		var hb = play.healthBar;
 		hb.visible = !Curses.hudHidden();
@@ -1172,47 +1246,6 @@ class CrossedOutStage extends BaseStage
 			cutout = null;
 		}
 		loader.free(img(CUTOUT_IMAGES));
-	}
-
-	/** updateStrums (2816): flechas oscuras encima de todas, de 0 a 1 en 0,5 s. */
-	function darkStrums()
-	{
-		loader.ensure(img(DARK_IMAGES));
-		altStrumGroup = new FlxTypedGroup<StrumNote>();
-		var index:Int = play.noteGroup.members.indexOf(play.strumLineNotes);
-		play.noteGroup.insert(index + 1, altStrumGroup);
-		for (strum in play.strumLineNotes)
-		{
-			var alt:StrumNote = new StrumNote(strum.x, strum.y, strum.noteData, strum.player);
-			alt.texture = NOTES + 'DARKNOTE_assets';
-			alt.alpha = 0;
-			alt.downScroll = strum.downScroll;
-			altStrumGroup.add(alt);
-			altStrums.push(alt);
-			FlxTween.tween(alt, {alpha: 1}, 0.5);
-		}
-	}
-
-	/** Las oscuras hacen lo mismo que las de debajo (pulsar, acertar). */
-	function syncAltStrums()
-	{
-		if (altStrums.length == 0) return;
-		var i:Int = 0;
-		for (strum in play.strumLineNotes)
-		{
-			var alt:StrumNote = altStrums[i++];
-			if (alt == null) break;
-			alt.x = strum.x;
-			alt.y = strum.y;
-			alt.angle = strum.angle;
-			alt.visible = strum.visible;
-			var name:String = strum.animation.curAnim != null ? strum.animation.curAnim.name : 'static';
-			if (alt.animation.curAnim == null || alt.animation.curAnim.name != name) alt.playAnim(name, true);
-			if (strum.animation.curAnim != null && alt.animation.curAnim != null
-				&& alt.animation.curAnim.curFrame != strum.animation.curAnim.curFrame
-				&& strum.animation.curAnim.curFrame < alt.animation.curAnim.numFrames)
-				alt.animation.curAnim.curFrame = strum.animation.curAnim.curFrame;
-		}
 	}
 
 	function finaleAct()
@@ -1307,7 +1340,10 @@ class CrossedOutStage extends BaseStage
 		nmSans.alpha = 0.0001;
 		changeChars(3075);
 		dad.visible = false;
-		snapCamera();
+		nightmareFocus = true;
+		hideHealthBar();
+		startFog();
+		snapCamera(false);
 	}
 
 	function killBullet(spr:FlxSprite)
@@ -1536,11 +1572,6 @@ class CrossedOutStage extends BaseStage
 				FlxG.sound.play(Paths.sound(SND + 'cup/shoot'));
 			});
 		}
-		// la camara se va a BF mientras dura
-		play.isCameraOnForcedPos = true;
-		moveCamera(false);
-		baseFollow.set(camFollow.x, camFollow.y);
-
 		new FlxTimer().start(waitTime, function(_) endDodge());
 	}
 
@@ -1608,14 +1639,11 @@ class CrossedOutStage extends BaseStage
 		{
 			dodgeEvent = false;
 			canPause = true;
-			play.isCameraOnForcedPos = false;
 			if (hadoken != null)
 			{
 				hadoken.alpha = 0.0001;
 				hadokenHsp = 0;
 			}
-			if (!faceOpponent) moveCameraSection();
-			baseFollow.set(camFollow.x, camFollow.y);
 		});
 	}
 
@@ -1642,6 +1670,7 @@ class CrossedOutStage extends BaseStage
 			case 'Ink':
 				if (!note.isSustainNote) updateInkProg(1);
 		}
+		indieHud.hit(note);
 		if (focusOnBF()) nudgeCamera(note.noteData);
 	}
 
@@ -1675,7 +1704,7 @@ class CrossedOutStage extends BaseStage
 			camGame.shake(0.015, 0.1);
 			camHUD.shake(0.005, 0.1);
 		}
-		if (!focusOnBF()) nudgeCamera(note.noteData);
+		if (!focusOnBF() && !dodgeEvent) nudgeCamera(note.noteData);
 	}
 
 	override function noteMissPress(direction:Int)
@@ -1733,10 +1762,38 @@ class CrossedOutStage extends BaseStage
 	}
 
 	// ------------------------------------------------------------------ camara
+	/** moveCamera del mod: la del rival es la de siempre; la de BF, un punto fijo por personaje (BF_CAMERA). */
+	function aimCamera(isDad:Bool)
+	{
+		moveCamera(isDad);
+		if (isDad) return;
+		var point:Array<Float> = bfCamera();
+		if (point != null) camFollow.setPosition(point[0], point[1]);
+	}
+
+	function bfCamera():Array<Float>
+		return boyfriend == null ? null : BF_CAMERA.get(boyfriend.curCharacter);
+
+	/** moveCameraSection del mod. */
+	function aimSection()
+	{
+		var section = PlayState.SONG.notes[curSection];
+		var opponentTurn:Bool = section != null && !section.mustHitSection;
+		if (faceOpponent) aimCamera(true);
+		else if (play.isCameraOnForcedPos) aimCamera(false);
+		else if (nightmareFocus)
+		{
+			defaultCamZoom = opponentTurn ? 0.5 : 0.56;
+			aimCamera(false);
+		}
+		else aimCamera(opponentTurn);
+		baseFollow.set(camFollow.x, camFollow.y);
+	}
+
 	function focusOnBF():Bool
 	{
 		if (faceOpponent) return false;
-		if (play.isCameraOnForcedPos) return true;
+		if (play.isCameraOnForcedPos || nightmareFocus) return true;
 		var section = PlayState.SONG.notes[curSection];
 		return section != null && section.mustHitSection;
 	}
@@ -1761,13 +1818,14 @@ class CrossedOutStage extends BaseStage
 	override function sectionHit()
 	{
 		if (camMove != null) camMove.cancel();
-		if (faceOpponent) moveCamera(true);
-		else if (!play.isCameraOnForcedPos) moveCameraSection();
-		baseFollow.set(camFollow.x, camFollow.y);
+		aimSection();
 	}
 
 	override function beatHit()
 	{
+		// el mod vuelve a apuntar en cada pulso: el empujon hacia la flecha dura eso
+		if (camMove != null) camMove.cancel();
+		aimSection();
 		if (bumpRate > 0 && curBeat % bumpRate == 0 && ClientPrefs.data.camZooms && camGame.zoom < 1.35)
 		{
 			camGame.zoom += 0.015 * bumpForce;

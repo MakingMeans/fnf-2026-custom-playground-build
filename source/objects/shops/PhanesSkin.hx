@@ -230,8 +230,7 @@ class PhanesSkin extends ShopSkin
 		{
 			framed(view.picture, PAINT[1]);
 			label(page, MIDDLE, 180, view.name, FONT, 44, INK, 'm', null, 0, 350);
-			if (view.qty != null) label(page, MIDDLE, 244, '<  ${view.qty}  >', FONT, 60, PURPLE, 'm');
-			if (view.price != null) label(page, MIDDLE, view.qty != null ? 298 : 250, view.price + ' EXP', FONT, 44, RED, 'm');
+			if (view.price != null) label(page, MIDDLE, 250, view.price + ' EXP', FONT, 44, RED, 'm');
 		}
 		// la de si, arriba; la de no, abajo
 		for (i in 0...2)

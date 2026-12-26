@@ -5,6 +5,7 @@ import backend.Highscore;
 
 import flixel.FlxSubState;
 import objects.HealthIcon;
+import backend.MenuSfx;
 
 class ResetScoreSubState extends MusicBeatSubstate
 {
@@ -86,12 +87,12 @@ class ResetScoreSubState extends MusicBeatSubstate
 		if(week == -1) icon.alpha += elapsed * 2.5;
 
 		if(controls.UI_LEFT_P || controls.UI_RIGHT_P) {
-			FlxG.sound.play(Paths.sound('scrollMenu'), 1);
+			MenuSfx.move();
 			onYes = !onYes;
 			updateOptions();
 		}
 		if(controls.BACK) {
-			FlxG.sound.play(Paths.sound('cancelMenu'), 1);
+			MenuSfx.back();
 			close();
 		} else if(controls.ACCEPT) {
 			if(onYes) {
@@ -101,7 +102,7 @@ class ResetScoreSubState extends MusicBeatSubstate
 					Highscore.resetWeek(WeekData.weeksList[week], difficulty);
 				}
 			}
-			FlxG.sound.play(Paths.sound('cancelMenu'), 1);
+			if(onYes) MenuSfx.ok() else MenuSfx.back();
 			close();
 		}
 		super.update(elapsed);

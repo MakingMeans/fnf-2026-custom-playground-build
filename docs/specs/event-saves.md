@@ -7,7 +7,7 @@ diálogos de todos los personajes, saber en qué contexto lo dicen y ver si lo e
 
 ## `eventos.bat`: una partida justo antes de cada evento
 
-Un menú con 62 eventos (el principio, los catorce castillos, tiendas, duelos, eventos del mapa, almas, TASK KILLER, finales y archivos). Cada uno prepara una partida y dice qué hay que hacer. También suelto:
+Un menú con 69 eventos (el principio, los catorce castillos, tiendas, duelos, eventos del mapa, almas, TASK KILLER, finales y archivos). Cada uno prepara una partida y dice qué hay que hacer. También suelto:
 `eventos.bat puente`. Funciona con la debug y con la release.
 
 - **No es una prueba** (`Main.isTestRun` es false): suena, se juega con las teclas y se guarda. Pero en **otro archivo**, `funkin_eventos.sol`, con las opciones y los récords copiados del suyo. `funkin.sol` no se escribe:

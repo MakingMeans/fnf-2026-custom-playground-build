@@ -97,6 +97,7 @@ class WorldMapSubState extends MusicBeatSubstate
 	override function create()
 	{
 		super.create();
+		#if debug clockAt = haxe.Timer.stamp(); #end
 		chart = readChart();
 		route = new MapRoute(hereWorld, hereNode);
 		for (name in OverworldData.listWorlds()) if (has(name) && OverworldData.isWorldVisited(name)) visited.push(name);
@@ -105,20 +106,15 @@ class WorldMapSubState extends MusicBeatSubstate
 			for (door in OverworldData.loadCached(name).nodes)
 				if ((door.type == 'warp' || door.type == 'exit') && door.world != null && route.reached(name, door) && door.world != OverworldData.HUB_WORLD
 					&& !visited.contains(door.world) && !heard.contains(door.world) && has(door.world)) heard.push(door.world);
-		#if debug var before:Float = haxe.Timer.stamp(); #end
-		// los mundos pintados se guardan mientras no cambie nada del progreso: volver a abrir el mapa no espera (en la debug, casi un segundo)
-		var state:String = progress();
-		if (kept != state)
-		{
-			kept = state;
-			painted.clear();
-		}
+		// los mundos pintados se guardan, y solo se vuelven a pintar los que han cambiado (25/12/2026: antes, todos en cuanto se ganaba algo)
 		for (name in visited.concat(heard))
 		{
-			if (!painted.exists(name)) painted.set(name, new WorldPicture(name, route));
-			pictures.set(name, painted.get(name));
+			var state:String = WorldPicture.signature(name, route);
+			var old = painted.get(name);
+			if (old != null && old.state == state) pictures.set(name, old.picture);
+			else waiting.push({name: name, state: state});
 		}
-		#if debug trace('Mapa: ${visited.length} mundos vistos y ${heard.length} de oidas, pintados en ${Math.round((haxe.Timer.stamp() - before) * 1000)} ms'); #end
+		clock('pistas y firmas');
 		head = bfHead();
 
 		var dark:FlxSprite = new FlxSprite().makeGraphic(1, 1, 0xFF06070E);
@@ -144,7 +140,61 @@ class WorldMapSubState extends MusicBeatSubstate
 		add(labels);
 		words = new FlxTypedGroup<FlxSprite>();
 		add(words);
+		FlxG.sound.play(Paths.sound('cards/equip'));
+		clock('ventana');
+		if (waiting.length < 1)
+		{
+			ready();
+			return;
+		}
+		// primero sale el mapa vacio con su aviso y luego se van pintando los mundos, sin parar el juego
+		waiting.sort((a, b) -> (a.name == hereWorld ? 0 : 1) - (b.name == hereWorld ? 0 : 1));
+		total = waiting.length;
+		add(notice = UndertaleUI.text(X, Y + H / 2 - 20, W, 'Drawing the map...', FlxColor.WHITE, CENTER, 32));
+		add(noticeBar = new FlxSprite(X + W / 2 - 160, Y + H / 2 + 34).makeGraphic(1, 1, UndertaleUI.YELLOW));
+		noticeBar.origin.set();
+		noticeBar.scale.set(1, 8);
+		noticeBar.scrollFactor.set();
+	}
 
+	/** Los mundos que faltan por pintar, cuantos eran y el aviso mientras tanto. */
+	var waiting:Array<{name:String, state:String}> = [];
+	var total:Int = 0;
+	var notice:FlxText = null;
+	var noticeBar:FlxSprite = null;
+
+	/** Pinta mundos hasta gastar la parte del fotograma que se puede gastar. */
+	function paintSome()
+	{
+		var before:Float = haxe.Timer.stamp();
+		while (waiting.length > 0 && haxe.Timer.stamp() - before < 0.01)
+		{
+			var next = waiting.shift();
+			var picture:WorldPicture = new WorldPicture(next.name, route);
+			painted.set(next.name, {state: next.state, picture: picture});
+			pictures.set(next.name, picture);
+			clock('  ' + next.name);
+		}
+		noticeBar.scale.x = 320 * (total - waiting.length) / total;
+		if (waiting.length > 0) return;
+		notice.visible = noticeBar.visible = false;
+		ready();
+	}
+
+	#if debug static var clockAt:Float = 0; #end
+	/** Pruebas: lo que ha tardado cada cosa, al registro de `-selfshots`. */
+	static inline function clock(what:String)
+	{
+		#if debug
+		var now:Float = haxe.Timer.stamp();
+		backend.SelfShots.note('mapa: $what, ${Math.round((now - clockAt) * 1000)} ms');
+		clockAt = now;
+		#end
+	}
+
+	/** Ya estan todos pintados. */
+	function ready()
+	{
 		#if debug
 		// -map-in <mundo> [nodo]: ese mundo por dentro, con la ruta a ese nodo. Para las capturas
 		var args:Array<String> = Sys.args();
@@ -163,27 +213,14 @@ class WorldMapSubState extends MusicBeatSubstate
 		}
 		#end
 		look();
-		FlxG.sound.play(Paths.sound('cards/equip'));
+		clock('dibujar la carta');
 	}
 
-	static final painted:Map<String, WorldPicture> = [];
-	static var kept:String = null;
-
-	/** Lo que decide como se pintan: lo superado, los sitios a los que se llega y lo que ha pasado en el mapa. */
-	function progress():String
-	{
-		var done:Array<String> = [for (key => value in OverworldData.getProgress()) if (value) key];
-		done.sort((a, b) -> a < b ? -1 : a > b ? 1 : 0);
-		var data:Dynamic = FlxG.save.data;
-		return [route.signature(), done.join(' '), visited.join(' '), Std.string(data.mapEvents), Std.string(data.raymondFall)].join('|');
-	}
+	static final painted:Map<String, {state:String, picture:WorldPicture}> = [];
 
 	/** El editor: los mundos pueden cambiar. */
 	public static function forget()
-	{
 		painted.clear();
-		kept = null;
-	}
 
 	function layer(?solid:Bool = false):FlxSprite
 	{
@@ -739,7 +776,7 @@ class WorldMapSubState extends MusicBeatSubstate
 			write(done ? (card ? 'PRESSED' : (OverworldData.isSkipped(world, node.id) ? 'SKIPPED' : 'BEATEN')) : 'OPEN', 32, 8, done ? 0xFF78E68C : PALE);
 			var marked:Bool = Lambda.exists(MapHints.pins(), hint -> hint.world == world && hint.node == node.id);
 			if (!card && !marked && OverworldData.hasSecret(OverworldData.loadCached(world), node) && !OverworldData.isSecretCompleted(world, node.id))
-				write('All its stars open a secret road.', 24, 12);
+				write(OverworldData.secretOpenAlready(world, node) ? 'Its secret road is open: you came from the other side.' : 'All its stars open a secret road.', 24, 12);
 		}
 		for (hint in MapHints.pins())
 		{
@@ -883,6 +920,12 @@ class WorldMapSubState extends MusicBeatSubstate
 		if (opening)
 		{
 			opening = false;
+			return;
+		}
+		if (waiting.length > 0)
+		{
+			if (controls.justPressed('ow_map') || controls.justPressed('ow_back')) leave();
+			else paintSome();
 			return;
 		}
 		if (controls.justPressed('ow_map')) leave();

@@ -21,11 +21,15 @@ import objects.UndertaleUI;
  *   'talk'      la ultima conversacion: solo texto
  *   'ending1', 'ending2', 'ending3', 'good'   los cuatro finales: sus frases, su lamina y los creditos
  *   'daisuki'   la ultima cancion, tras el final bueno
- * Las laminas de los finales (images/raymond/ending_*) y los creditos son provisionales: los define el usuario mas adelante.
+ *   'cursed'    llegar a Broken Reality con una maldicion: le toma el alma. La primera vez, 'ending5'; despues, vuelta al mapa
+ *   'ending4', 'ending5'   los dos finales malos secretos (perder contra Buggy, y el de la maldicion)
+ * **Los finales son como la intro de Undertale** (el usuario, 25/12/2026): una vineta de pocos colores por frase (PICTURES, tools/build_raymond_endings.py), lo que
+ * ella dice debajo y, con la ultima, el rotulo del final.
  */
 class RaymondFinaleState extends RaymondState
 {
-	public static final SCENES:Array<String> = ['survive', 'survived', 'code', 'battle', 'song', 'talk', 'ending1', 'ending2', 'ending3', 'good', 'daisuki'];
+	public static final SCENES:Array<String> = ['survive', 'survived', 'code', 'battle', 'song', 'talk', 'ending1', 'ending2', 'ending3', 'good', 'daisuki',
+		'cursed', 'ending4', 'ending5'];
 
 	static inline final CODE_LENGTH:Int = 32;
 	static inline final PANEL_X:Int = 222;
@@ -37,11 +41,12 @@ class RaymondFinaleState extends RaymondState
 
 	override function start()
 	{
-		if (scene != 'survive' && scene != 'survived') bg.alpha = light.alpha = 0; // desde Unbeatable ya no hay nada detras de ella
+		if (scene != 'survive' && scene != 'survived' && scene != 'cursed') bg.alpha = light.alpha = 0; // desde Unbeatable ya no hay nada detras de ella
 		switch (scene)
 		{
 			case 'survive': lightsOn(resume(survive));
 			case 'survived': lightsOn(survived);
+			case 'cursed': lightsOn(cursed);
 			case 'code': lightsOn(resume(code));
 			case 'battle': lightsOn(resume(say.bind('battle_again', lastBattle)));
 			case 'song': lightsOn(resume(herSong));
@@ -115,6 +120,33 @@ class RaymondFinaleState extends RaymondState
 			blackout();
 			sound('noise');
 			delay(1, () -> RaymondFinale.leave());
+		});
+	}
+
+	/** Con una maldicion encima no hay cancion: su alma sale sola y va a las manos de ella. */
+	function cursed()
+	{
+		var again:Bool = RaymondFinale.seen(5) > 0;
+		say(again ? 'cursed_again' : 'cursed', function()
+		{
+			dialogue.visible = false;
+			stopMusic(0.5);
+			var soul:FlxSprite = UndertaleUI.heart(4);
+			soul.setPosition(640 - soul.width / 2, 610);
+			soul.alpha = 0;
+			top.add(soul);
+			sound('bell');
+			FlxTween.tween(soul, {alpha: 1}, 0.4);
+			FlxTween.tween(soul, {y: 300 - soul.height / 2}, 2.2, {startDelay: 0.7, ease: FlxEase.quadInOut, onStart: _ -> sound('power')});
+			FlxTween.tween(soul.scale, {x: soul.scale.x * 0.45, y: soul.scale.y * 0.45}, 2.2, {startDelay: 0.7, ease: FlxEase.quadInOut});
+			delay(3.1, function()
+			{
+				sound('impact');
+				top.remove(soul, true).destroy();
+				blackout();
+				if (again) delay(1.2, () -> playLaugh('short', () -> delay(0.8, () -> RaymondFinale.afterCredits())));
+				else ending('ending5');
+			});
 		});
 	}
 
@@ -684,37 +716,101 @@ class RaymondFinaleState extends RaymondState
 
 	// ------------------------------------------------------------------ los finales
 
-	/** Sus frases a oscuras (en los malos), la lamina con su nombre y, con ENTER, los creditos (en el bueno, antes, Daisuki). */
+	/** Que vineta acompana a cada frase de cada final (images/raymond/endings). Si hay mas frases que vinetas, se queda la ultima. */
+	static final PICTURES:Map<String, Array<String>> = [
+		'ending1' => ['ending1_a', 'ending1_b'], 'ending1_cheat' => ['ending1_off', 'ending1_b'],
+		'ending2' => ['ending2_a', 'ending2_b'], 'ending2_cheat' => ['ending2_items', 'ending2_a'], 'ending2_keys' => ['ending2_code', 'ending2_changed'],
+		'ending3' => ['ending3_a', 'ending3_b'], 'ending3_cheat' => ['ending3_five', 'ending3_all'],
+		'ending4' => ['ending4_a', 'ending4_b', 'ending4_c'], 'ending5' => ['ending5_a', 'ending5_b'], 'good' => ['good']
+	];
+	static inline final PICTURE_X:Int = 340;
+	static inline final PICTURE_Y:Int = 72;
+
+	/** Las vinetas del final que se esta contando; null fuera de los finales. */
+	var pictures:Array<String> = null;
+	var turned:Int = 0;
+	var art:FlxSprite;
+	var artName:String = '';
+	var caption:RaymondDialogue;
+
+	/** En los finales, con cada frase cambia la vineta: se apaga la de antes, sale la nueva y entonces habla. */
+	override function next()
+	{
+		if (pictures == null || queue.length < 1)
+		{
+			super.next();
+			return;
+		}
+		mode = WAIT;
+		caption.empty();
+		turnTo(pictures[Std.int(Math.min(turned++, pictures.length - 1))], 0.5, speak);
+	}
+
+	function speak()
+		super.next();
+
+	function turnTo(name:String, time:Float, then:Void->Void)
+	{
+		if (name == artName)
+		{
+			then();
+			return;
+		}
+		var first:Bool = artName == '';
+		artName = name;
+		var show:Void->Void = function()
+		{
+			art.loadGraphic(Paths.image('raymond/endings/$name'));
+			art.antialiasing = false;
+			art.scale.set(3, 3);
+			art.updateHitbox();
+			art.setPosition(PICTURE_X, PICTURE_Y);
+			art.alpha = 0;
+			FlxTween.tween(art, {alpha: 1}, time, {onComplete: _ -> then()});
+		};
+		if (first) show();
+		else FlxTween.tween(art, {alpha: 0}, 0.4, {onComplete: _ -> show()});
+	}
+
+	/** Sus frases con sus vinetas (en los malos), el rotulo con su nombre y, con ENTER, los creditos (en el bueno, antes, Daisuki). */
 	function ending(name:String)
 	{
 		var good:Bool = name == 'good';
 		var bad:Int = good ? 0 : Std.parseInt(name.substr(6));
 		blackout();
+		short = bad > 3 && RaymondFinale.seen(bad) > 0;
 		tricked = !good && RaymondFinale.badEnding(bad);
+		#if debug if (!good && bad < 4 && Sys.args().contains('-raymond-trick')) tricked = true; #end
 		#if ACHIEVEMENTS_ALLOWED Achievements.unlock(good ? 'raymond_good' : 'raymond_bad$bad'); #end
 		delay(1.4, function()
 		{
-			var lines:Array<RaymondLine> = Raymond.lines(tricked ? '${name}_cheat' : name == 'ending2' && RaymondFinale.missingKeys().length > 0 ? 'ending2_keys' : name);
-			play(lines, function()
+			var words:String = tricked ? '${name}_cheat' : name == 'ending2' && RaymondFinale.missingKeys().length > 0 ? 'ending2_keys' : name;
+			pictures = PICTURES.get(words);
+			top.add(art = new FlxSprite());
+			art.alpha = 0;
+			add(caption = new RaymondDialogue(PICTURE_X, PICTURE_Y + 374, 620, 208, false));
+			caption.corner = true;
+			play(Raymond.lines(words), function()
 			{
-				voice.empty();
-				delay(0.8, picture.bind(name, good));
-			}, false, voice);
+				caption.empty();
+				delay(0.6, picture.bind(name, good));
+			}, false, caption);
 		});
 	}
 
 	/** Este final ha salido porque ella ha hecho trampa. */
 	var tricked:Bool = false;
+	/** Los creditos de los secretos salen la primera vez; despues, del rotulo al mapa. */
+	var short:Bool = false;
 
 	function picture(name:String, good:Bool)
 	{
 		var words:Array<RaymondLine> = Raymond.lines('${name}_card'); // titulo, nombre y pista
-		var art:FlxSprite = new FlxSprite().loadGraphic(Paths.image('raymond/$name'));
-		top.add(art);
+		if (good) turnTo('good', 2.4, function() {}); // no dice nada antes
 		var texts:Array<FlxText> = [
-			UndertaleUI.text(0, 520, FlxG.width, words[0].text, good ? 0xFFFFE9A8 : RaymondState.RED, CENTER, 64),
-			UndertaleUI.text(0, 590, FlxG.width, words[1].text, FlxColor.WHITE, CENTER, 48),
-			UndertaleUI.text(0, 648, FlxG.width, Raymond.fill(words[tricked ? 3 : 2].text), UndertaleUI.GRAY, CENTER, 32)
+			UndertaleUI.text(0, 446, FlxG.width, words[0].text, good ? 0xFFFFE9A8 : RaymondState.RED, CENTER, 64),
+			UndertaleUI.text(0, 520, FlxG.width, words[1].text, FlxColor.WHITE, CENTER, 48),
+			UndertaleUI.text(0, 588, FlxG.width, Raymond.fill(words[tricked ? 3 : 2].text), UndertaleUI.GRAY, CENTER, 32)
 		];
 		if (good) theme('good_end');
 		else FlxG.sound.play(Paths.sound('raymond/scare'), 0.35);
@@ -727,19 +823,17 @@ class RaymondFinaleState extends RaymondState
 				FlxTween.tween(free, {y: -80}, 6, {startDelay: 3 + i * 0.5, ease: FlxEase.sineIn});
 				FlxTween.tween(free, {x: free.x + (i % 2 == 0 ? 26 : -26)}, 1.1, {startDelay: 3 + i * 0.5, ease: FlxEase.sineInOut, type: PINGPONG});
 			}
-		art.alpha = 0;
-		FlxTween.tween(art, {alpha: 1}, good ? 2.4 : 0.7);
 		for (i => text in texts)
 		{
 			top.add(text);
 			text.visible = false;
-			delay((good ? 2.4 : 1) + i * 0.7, function()
+			delay((good ? 2.4 : 0.2) + i * 0.7, function()
 			{
 				text.visible = true;
 				sound(good ? 'bell' : 'impact');
 			});
 		}
-		delay((good ? 2.4 : 1) + 2.8, function()
+		delay((good ? 2.4 : 0.2) + 2.8, function()
 		{
 			waitKey = function()
 			{
@@ -754,7 +848,8 @@ class RaymondFinaleState extends RaymondState
 						RaymondFinale.step = 'daisuki';
 						playLast(RaymondFinale.LAST_SONG);
 					}
-					else MusicBeatState.switchState(new StaffRollState(Std.parseInt(name.substr(6)) - 1));
+					else if (short) RaymondFinale.afterCredits();
+					else MusicBeatState.switchState(new StaffRollState(Std.parseInt(name.substr(6)) - (name > 'ending3' ? 0 : 1)));
 				});
 			};
 			cool = 0;

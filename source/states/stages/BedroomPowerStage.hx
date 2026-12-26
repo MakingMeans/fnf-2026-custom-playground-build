@@ -38,6 +38,8 @@ class BedroomPowerStage extends CopyPasteStage
 	override function create()
 	{
 		super.create();
+		// su fnf_loss_sfx no es el del juego: el mod lo pisa en su carpeta (mods/Main/sounds)
+		substates.GameOverSubstate.deathSoundName = 'copy-paste/loss-power-hour';
 		lean = 15;
 		replaySteps = true;
 		boomEvery = 4;

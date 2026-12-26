@@ -4,6 +4,7 @@ import objects.AttachedText;
 import objects.CheckboxThingie;
 
 import options.Option.OptionType;
+import backend.MenuSfx;
 
 class GameplayChangersSubstate extends MusicBeatSubstate
 {
@@ -154,7 +155,7 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 		{
 			close();
 			ClientPrefs.saveSettings();
-			FlxG.sound.play(Paths.sound('cancelMenu'));
+			MenuSfx.back();
 		}
 
 		if(nextAccept <= 0)
@@ -164,7 +165,7 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 			{
 				if(controls.ACCEPT)
 				{
-					FlxG.sound.play(Paths.sound('scrollMenu'));
+					MenuSfx.ok();
 					curOption.setValue((curOption.getValue() == true) ? false : true);
 					curOption.change();
 					reloadCheckboxes();
@@ -241,7 +242,7 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 							}
 							updateTextFrom(curOption);
 							curOption.change();
-							FlxG.sound.play(Paths.sound('scrollMenu'));
+							MenuSfx.move();
 						}
 						else if(curOption.type != STRING)
 						{
@@ -295,7 +296,7 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 					}
 					leOption.change();
 				}
-				FlxG.sound.play(Paths.sound('cancelMenu'));
+				MenuSfx.back();
 				reloadCheckboxes();
 			}
 		}
@@ -317,7 +318,7 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 	function clearHold()
 	{
 		if(holdTime > 0.5)
-			FlxG.sound.play(Paths.sound('scrollMenu'));
+			MenuSfx.move();
 
 		holdTime = 0;
 	}
@@ -338,7 +339,7 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 			if(text.ID == curSelected)
 				text.alpha = 1;
 		}
-		FlxG.sound.play(Paths.sound('scrollMenu'));
+		MenuSfx.move();
 	}
 
 	function reloadCheckboxes() {

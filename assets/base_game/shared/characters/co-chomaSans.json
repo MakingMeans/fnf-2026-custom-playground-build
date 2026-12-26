@@ -18,8 +18,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				39.0,
-				-39.0
+				-39.0,
+				39.0
 			]
 		},
 		{
@@ -29,8 +29,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				2.0,
-				6.0
+				6.0,
+				2.0
 			]
 		},
 		{
@@ -40,8 +40,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				3.0,
-				72.0
+				72.0,
+				3.0
 			]
 		},
 		{
@@ -51,8 +51,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-11.0,
-				-21.0
+				-21.0,
+				-11.0
 			]
 		}
 	],
@@ -68,7 +68,7 @@
 		-565.0,
 		-180.0
 	],
-	"flip_x": true,
+	"flip_x": false,
 	"no_antialiasing": false,
 	"healthbar_colors": [
 		49,

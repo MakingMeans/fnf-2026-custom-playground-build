@@ -376,18 +376,6 @@
 			"text": "Good as new! She will\nwant her prop back.",
 			"face": "cool"
 		},
-		"ask_one": {
-			"text": "{ITEM}, for {PRICE}!\nGoing once, going twice...",
-			"face": "default_talk"
-		},
-		"ask_some": {
-			"text": "{QTY} of them, for {PRICE}!\nGoing once, going twice...",
-			"face": "default_talk"
-		},
-		"ask_many": {
-			"text": "{PRICE} EXP each!\nHow many, my friend?",
-			"face": "default_talk"
-		},
 		"ask_sell": {
 			"text": "For you, {PRICE} EXP!\nIt will be famous.",
 			"face": "default_talk"
@@ -471,6 +459,62 @@
 			}
 		]
 	},
+	"items": {
+		"card_pocket": {
+			"text": "A magician's pocket!\nIt hides ONE card.\nWear it in your songs!"
+		},
+		"hot_tea": {
+			"text": "For the voice! Singing\nheals you 25% more.\nAll the greats drink it!"
+		},
+		"iron_plate": {
+			"text": "For the tomatoes!\nMisses hurt you\n25% less."
+		},
+		"gold_coin": {
+			"text": "The box office!\n25% more EXP from\nthe song!"
+		},
+		"energy_drink": {
+			"text": "One sip, and you walk\non stage with FULL\nhealth!"
+		},
+		"super_mushroom": {
+			"text": "My stunt double! It takes\nthe first 25% of health\nyou would lose!"
+		},
+		"fire_flower": {
+			"text": "Special effects! Your\nSICK! hits heal you\ntwice as much!"
+		},
+		"cape_feather": {
+			"text": "Let go of a long note\nearly! Not a miss, and\nit still heals. TA-DA!"
+		},
+		"starman": {
+			"text": "The spotlight! At 15%\nhealth, nothing hurts you\nfor 8 seconds. Once!"
+		},
+		"note_block": {
+			"text": "The show goes on!\nMisses do not break\nyour combo!"
+		},
+		"yoshi_egg": {
+			"text": "The opening act! Win 3\nsongs with it in use\nand out comes a 1-Up!"
+		},
+		"question_block": {
+			"text": "What is in the box?!\nOpen it on the map!\nEven I do not know!"
+		},
+		"skull": {
+			"text": "The dangerous number!\nMisses hurt double.\nThe EXP is double too!"
+		},
+		"gray_p_switch": {
+			"text": "The big finish! Win, and\nget 5 EXP for every SICK!\nof the last 30 seconds!"
+		},
+		"p_balloon": {
+			"text": "My flying number! On the\nmap, it takes you to\nany open level!"
+		},
+		"skip_ticket": {
+			"text": "Skip a scene! The road of\na level opens. No EXP,\nno stars. No spoilers!"
+		},
+		"star_shard": {
+			"text": "A piece of a REAL star!\nOne more star power.\nI am the rest of it."
+		},
+		"outfit_reimu_green": {
+			"text": "Wardrobe! Reimu in green,\nfor the castles. New\nlooks, same aim!"
+		}
+	},
 	"words": {
 		"not_mine": "not mine",
 		"ask": "{WHO} can lift that one.",
@@ -485,17 +529,14 @@
 		"dear": "20% more. Nobody skips\nmy show!",
 		"wants": "What a prop! 50% more!",
 		"dislikes": "So dull. Half price.",
-		"sell_normal": "He sells them for much more.",
 		"buy_it": "SOLD?",
 		"sell_it": "DEAL?",
 		"pray_it": "PAINT IT?",
-		"how_many": "HOW MANY?",
 		"full": "FULL!",
 		"no": "Not today",
 		"yes": "SOLD!",
 		"no_back": "Back",
 		"yes_sell": "Sell a prop",
-		"yes_many": "That many!",
 		"duel_title": "A DUEL?",
 		"duel_name": "Pool-Parti",
 		"duel_no": "Not today",

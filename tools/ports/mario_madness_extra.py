@@ -202,6 +202,7 @@ SONG_DATA = {
             'images/modstuff/static.xml': 'images/unbeatable/static_low.xml',
             'shared/images/invisibleMario_NOTE_assets.png': 'images/unbeatable/invisibleMario_NOTE_assets.png',
             'shared/images/invisibleMario_NOTE_assets.xml': 'images/unbeatable/invisibleMario_NOTE_assets.xml',
+            'shared/sounds/UBdeath.ogg': 'sounds/unbeatable/UBdeath.ogg',
             'shared/music/gameOverUB.ogg': 'music/unbeatable/gameOverUB.ogg',
             'shared/music/gameOverEndUB.ogg': 'music/unbeatable/gameOverEndUB.ogg',
         }),

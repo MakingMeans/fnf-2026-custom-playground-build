@@ -1,7 +1,6 @@
 package backend;
 
 import haxe.io.Path;
-import states.PlayState;
 import states.RaymondState;
 #if sys
 import sys.FileSystem;
@@ -11,7 +10,8 @@ import sys.io.File;
 /**
  * El programa de Raymond (el usuario, 25/12/2026; docs/specs/offering-box.md): su tienda y los ocho candados del TASK KILLER, en un exe de verdad que se deja
  * en `VERY_IMPORTANT_STUFF`. Se escribe en C++ (tools/offering_box) y habla con el juego por dos archivos de `offering_box/`: `in.txt` (del juego a la
- * pagina) y `out.txt` (al reves), un mensaje por linea. Nada sale del PC. Mientras esta abierto, el juego va en ventana y no se para sin foco.
+ * pagina) y `out.txt` (al reves), un mensaje por linea. Nada sale del PC. Mientras esta abierto, el juego va en ventana (tambien en mitad de una cancion) y no
+ * se para sin foco; al cerrar el juego se cierra con el (el usuario, 25/12/2026): lo mira el programa, y ademas se le avisa.
  * Si no puede abrirse (sin WebView2, o porque un antivirus lo aparta), la misma pagina se abre en el navegador y todo se puede seguir desde el juego.
  */
 class OfferingBox
@@ -47,6 +47,9 @@ class OfferingBox
 		if (!Main.isTestRun() && (FileSystem.exists(path('shop.html')) || TaskKiller.started()) && FlxG.save.data.offeringBox != stamp()) write();
 		#end
 		FlxG.signals.preUpdate.add(watch);
+		// abierto con doble clic no sabe de que juego es: se le dice
+		FlxG.stage.window.onClose.add(function() if (up) send('quit'));
+		lime.app.Application.current.onExit.add(function(_) if (up) send('quit'));
 	}
 
 	static function watch()
@@ -56,7 +59,7 @@ class OfferingBox
 		clock = 0;
 		var there:Bool = allowed() && alive();
 		if (there) FlxG.autoPause = false; // si no, al mirar el programa el juego se quedaria parado
-		if (there == up || (there && Std.isOfType(FlxG.state, PlayState))) return;
+		if (there == up) return;
 		up = there;
 		if (up) ScreenGrip.release('box');
 		else

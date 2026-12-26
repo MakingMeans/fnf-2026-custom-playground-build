@@ -1,11 +1,13 @@
 package substates;
 
+import backend.MenuSfx;
+
 /**
  * Menu de pausa de Hakurei II (data/scripts/pause.hx del mod): fondo negro al 65 %, tres opciones centradas en
  * Airnt.otf (Resume, Restart Song, Exit to Menu); la elegida en amarillo y algo mas grande, las demas
  * transparentes. Arriba/abajo, aceptar y atras (= seguir). Sin musica, como el mod.
  * Reiniciar y salir hacen lo mismo que la pausa de Psych (salir vuelve al mapa o a Freeplay).
- * Se pone con `PlayState.pauseMenuFactory` (HakureiStage).
+ * Se pone con `PlayState.pauseMenuFactory` (HakureiStage). Los sonidos, los de siempre (backend/MenuSfx, 25/12/2026).
  */
 class HakureiPauseSubState extends MusicBeatSubstate
 {
@@ -55,11 +57,14 @@ class HakureiPauseSubState extends MusicBeatSubstate
 
 		if (controls.BACK)
 		{
+			MenuSfx.back();
 			close();
 			return;
 		}
 		if (!controls.ACCEPT) return;
 
+		if (ITEMS[curSelected] == 'Resume') MenuSfx.back();
+		else MenuSfx.ok();
 		switch (ITEMS[curSelected])
 		{
 			case 'Resume':
@@ -85,7 +90,7 @@ class HakureiPauseSubState extends MusicBeatSubstate
 			FlxTween.tween(item, {alpha: selected ? 1.0 : 0.45}, 0.18, {ease: FlxEase.quadOut});
 			FlxTween.tween(item.scale, {x: selected ? 1.15 : 1.0, y: selected ? 1.15 : 1.0}, 0.18, {ease: selected ? FlxEase.backOut : FlxEase.quadOut});
 		}
-		if (!silent) FlxG.sound.play(Paths.sound('scrollMenu'));
+		if (!silent) MenuSfx.move();
 	}
 
 	override function destroy()

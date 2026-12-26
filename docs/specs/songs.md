@@ -1,6 +1,6 @@
 # Catálogo de canciones portadas
 
-> Estado: las 164 jugables en Freeplay; 16 completamente listas, 18 arregladas que falta jugar y 130 sin revisar (`docs/CANCIONES.md`) · Última revisión: 23/12/2026
+> Estado: las 169 jugables en Freeplay; 16 completamente listas, 18 arregladas que falta jugar y 135 sin revisar (`docs/CANCIONES.md`) · Última revisión: 25/12/2026
 > Registro (estado de revisión, duración, dificultad, mecánicas, secretos y mundo; hoy ninguna en el mapa): `docs/CANCIONES.md`
 > Detalle por canción (decisiones, trampas, pruebas): `docs/SONG_PORTS.md` · Créditos: `docs/CREDITS.md`
 
@@ -71,6 +71,7 @@ clases Haxe de escenario y se compila todo. Cada una tiene su script de importac
 | Sorry Missclick | `fp_bikini_horrors` | `sponge` | `SorryMissclickStage` (`bikini-missclick`, base `BikiniStage`) | `bikini_horrors.py` |
 | Flintstone | `fp_bikini_horrors` | `sponge` | `FlintstoneStage` (`bikini-flintstone`, base `BikiniStage`) | `bikini_horrors.py` |
 | Pool-Parti | `fp_bikini_horrors` (cerrada hasta ganar a Spongephanes) | `sponge` | `PoolPartiStage` (`bikini-pool-parti`, base `BikiniStage`) | `bikini_horrors.py` (`--only=pool-parti --no-common`) |
+| Star Gamble | `fp_power_star` (cerrada hasta jugarla en la historia) | `power-star-archives` (Petrifying Plumbers, NightmareVision) | `StarGambleStage` (`star-gamble`) | `star_gamble.py` |
 | Swing's Hell Tequilla | `fp_goddess_femme` (cerrada hasta ganar a Femme) | `goddess-femme` (Codename Engine) | `TequillaStage` (`pandemonium`, base `DustinStage`) | `goddess_femme.py` |
 | Vocaloid Pack (43 canciones de vídeo: Bad Apple, Mesmerizer, Rabbit Hole Metal, las Sekai...) | `fp_vocaloid` | `vocaloid-pack` (Psych 1.0.4) | `VocaloidVideoStage` (`vocaloid-video`; Butcher Vanity con `ButcherVanityStage` y Bird Brain con `BirdBrainStage`, elegidas por nombre en `PlayState`) | `vocaloid.py` |
 | OEEA | `fp_oeea` | `vs-oeea-cat` (Psych, `mods/My-Mod`) | `OeeaStage` | `oeea.py` |
@@ -111,7 +112,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
     (se esquiva echándose atrás, más pequeño, en vez de saltar) y avisos propios de cada canción si están en su carpeta: `images/<carpeta>/alert.png` y `sounds/<carpeta>/warn|dodge|hit.ogg`
     (Atrocity en `atrocity`, Powerscaling en `powerscaling`). El hueso de Atrocity es el de sus esqueletos y cambia con ellos en el paso 1529.
     **Paranoia**: 7 caparazones entre 1:12 y 1:33 (`ParanoiaStage.SHELLS`). Cuentan en `attackHits`; prueba, `-nododge`.
-  - `SpaceNotes`: notas de ESPACIO sueltas. **Execution Clap** (`ExecutionClapStage.CLAPS`): solo donde la canción da palmas (medidas en el audio) y nunca pegadas a una nota del jugador: entrada, antes de cada estribillo, segunda estrofa y final.
+  - `SpaceNotes`: notas de ESPACIO sueltas. **Execution Clap** (`ExecutionClapStage.CLAPS`): solo donde la canción da palmas (medidas en el audio) y nunca pegadas a una nota del jugador: entrada, antes de cada estribillo, segunda estrofa y final. Desde el 25/12/2026 (él) se ven como los **anillos de Triple Trouble**, sin su efecto, en Execution Clap, Fantasy Girl 01 y Future Sound; los puerros de Ievan Polkka siguen siendo puerros. Los tres suenan a `sounds/ring_note.ogg`, una palmada fuerte hecha por código, que él eligió entre ocho (25/12; `tools/build_ring_note_sound.py`), y no el del anillo. Los dibujos de palmas de antes se guardan hasta que él lo apruebe.
     Fallarla cuenta también como fallo y en `spaceMisses`; prueba, `-spacemiss <n>`.
   - `ArrowEraser`: **Your Demise**, Monika borra una flecha 8 s al empezar cada turno tuyo (`DDTOStage.ERASED`); las notas siguen llegando y se pueden tocar.
   - `GhostNotes`: **Crucify**, una de cada tres notas (nunca las largas) se hace transparente a mitad de camino. Además, pulsar sin nota quita un 2,5 % de la barra (`DDTOStage.ghostTap`). Cuatro tramos en penumbra (`objects/Gloom`, `DDTOStage.GLOOM`), sin tapar las flechas.
@@ -131,7 +132,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - **W6 y W7** (23/12/2026, elegidas con el usuario; mismas tablas del plan). Los momentos salen del chart y de la música, y el arte y los sonidos son propios (`tools/build_w6_w7_art.py`):
   - **Bake no Hana** y su Sekai (`BakeNoHanaStage`, `objects/EyePetals`): pétalos con ojos que cruzan por encima de las notas, siempre los mismos; uno cada 2,3 s en las estrofas y cada
     1,15 s en los estribillos. Nunca tapan tus flechas ni la puntuación. La de Sekai se cuadra con su primera nota.
-  - **Bad Apple** y su Sekai (`BadAppleStage`): en los estribillos y parte de los puentes las notas pasan a silueta (`w6/silhouette-white` y `-black`, de las flechas M1KU, con borde del color contrario).
+  - **Bad Apple** y su Sekai (`BadAppleStage`): en los estribillos y parte de los puentes las notas pasan a silueta (`w6/silhouette-white` y `-black`, de las flechas de siempre, con borde del color contrario; el bloque verde les devuelve el color de su carril).
   - **Beathoven** (`DDTOStage.CUPCAKES`): 24 cupcakes quemados (tipo `Cupcake`), notas malas en un carril libre a más de 230 ms de las tuyas y nunca en una ráfaga. Tocar uno es un fallo que
     quita un 15 %. Prueba, `-hit Cupcake`.
   - **Worship** (`MFMStage`): cada nota de Sarvente quita un 0,45 % de la barra y, desde los 20,5 s, un 0,75 %, sin bajar del 10 %. **Endless US** (`MajinStage`): 0,35 % y, desde los 13,3 s,
@@ -163,6 +164,10 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   - **Power Hour** (`BedroomPowerStage.SLEEPY`, `objects/Drowsiness`): nueve veces entra el sueño. La pantalla y el audio se apagan en 7 a 9 s y se despierta machacando ESPACIO; dormirse del
     todo es perder. El audio baja con un grupo de sonido propio que se suelta al acabar, morir o salir. La carta café (o su bloque) despierta sola. Con la morada, el HUD ni se ladea ni sube y baja (solo late con el pulso).
     Prueba, `-spacemiss`.
+- **Star Gamble** (`StarGambleStage`, 25/12/2026): **un contador de estrellas que Buggy roba toda la canción**. Se pierde con la vida o con las estrellas a cero. Cuenta en partes de las del principio, así que da igual llevar 20 que 400: goteo de fondo, cuatro
+  manos que se saltan con ESPACIO, cuatro chorros que se cortan atacando con ESPACIO, y cada fallo; ocho notas de estrella devuelven un 2,5 %. Los números, en `docs/SONG_PORTS.md`. **En la historia** (`backend/StarGamble`): `begin(estrellas)` la empieza con las del jugador, sin cartas,
+  objetos, maldiciones, botplay ni modificadores, y no apunta récord ni logros. **Se reintenta sin límite, siempre con todas las estrellas** (pedido por el usuario, 25/12/2026): desde la pausa, o al perder, donde la pantalla de ERROR (`StarGambleOver`) pregunta «GIVE UP?», empezando
+  en NO; BACK no hace nada. YES es rendirse. Al ganar o rendirse llama a `onEnd(ganada)`, y al salir desde la pausa, a `onQuit`: lo que pase después no es cosa suya. Al ganar se queda en pantalla el último fotograma.
 - **W10 a W3X, y W1X** (24/12/2026, elegidas con el usuario; mismas tablas del plan). Cada canción lleva su mecánica en un **`SongExtra`** (`source/states/stages/extras/`, una clase por canción en `W10Extras` a `WXExtras`), que convive con
   el escenario portado sin tocarlo: lo crea `SongExtras.make` justo después. Los momentos (notas malas, avisos, tramos) están medidos en el chart y en la música y viven en `data/song_extras.json`, que escribe `tools/song_extras.py`; el arte y
   los sonidos, propios (`tools/build_w10_w3x_art.py`). Piezas nuevas en `objects/`: `SongMeter` (medidor vertical, **con la barra de rabia de Whitty** desde el 24/12: `RageBar`), `SongCounter` (vidas sueltas), `Covers` (cosas que tapan notas y nunca las flechas), `SpaceCues` (ESPACIO a tiempo) y
@@ -190,19 +195,15 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Heatwave: batalla de Undertale (mover el alma con las flechas; el alma amarilla dispara con Z): tutorial al empezar y
   ataque a los 229-254 s con muros de huesos, bombas y Gaster Blasters. Ghost tapping forzado mientras está la caja; con el
   bot no quita vida; cartas: azul anula, roja reduce, café salva.
-- Cat Patella (`CatPatellaStage`, 21/12/2026): **karma** de Undertale. Un fallo no quita vida de golpe: suma karma
-  (`PlayState.addKarma`, el 8 % de la barra: 1,6 × lo que quitaría) que se ve **morado** en el borde de la vida del jugador
-  (`GorefieldHUD.showKarma`, con el rótulo «KR») y se cobra a 1 % de la barra por segundo; **8 notas seguidas** lo borran
-  entero (`graze`). El karma nunca pasa de la vida que queda. La misión `karma` pide que alguna vez cubra el 70 % **de la
-  vida que queda** (`PlayState.karmaPeak`, el mayor cociente karma / vida; respuesta P5). **Fase del alma** (`objects/SoulPhase`): en los
+- Cat Patella (`CatPatellaStage`, 21/12/2026): **fase del alma** (`objects/SoulPhase`, `song-sections.md`). El karma que tenía, y su misión, se quitaron el 25/12/2026 (él). En los
   huecos de más de 6,5 s sin notas del jugador pasado el segundo 80 (la parte de Sans: unos 21 s hacia el 83 s y 7 s hacia el
   112 s) sale una caja de Undertale en el centro (en `camOther`, que no se apaga con el HUD) con el alma roja, que se mueve con
   las cuatro flechas entre huesos que cruzan con un hueco (un patrón cada dos pulsos, seis formas, el último
   segundo y medio sin ninguno). **Desde el 23/12/2026**: caja de 460×320 con borde 8 y alma de 24 px (como Heatwave), el juego de detrás se oscurece a la mitad
   (`camHUD.bgColor`), la caja entra creciendo y girando y sale igual (`HeatwaveBattleBox`), y los huesos son los de Undertale
   (`gorefield/stages/patella/soul/`, `spr_s_bonewall_tall_0` y `_wide_0` de Giaxeri/Determination-Battle-Simulator; se dibujan al doble y la caña se repite a la
-  medida). Velocidades (alma 210 px/s y huesos) y huecos (82 px) crecen lo que creció la caja: ×1,345 a lo ancho y ×1,6 a lo alto. Un golpe (zona de 12x12) da 0,12 de karma, deja 0,7 s de invulnerabilidad y cuenta en
-  `attackHits` (misión `nohit`: ni un fallo ni un golpe). La carta roja los anula (`CardLife.poison`); con el bot el alma no se
+  medida). Velocidades (alma 210 px/s y huesos) y huecos (82 px) crecen lo que creció la caja: ×1,345 a lo ancho y ×1,6 a lo alto. Un golpe (zona de 12x12) quita un 20 % de la barra, deja 0,7 s de invulnerabilidad y cuenta en
+  `attackHits` (misiones `nohit`, ni un fallo ni un golpe, y `dodge`, dos golpes o menos). Ninguna carta ayuda; con el bot el alma no se
   mueve y los golpes no dan nada. Se fuerza el ghost tapping mientras la caja está (como Heatwave) y se restaura al acabar,
   al pausar y al salir.
 - Mortal Dash (`FunkyMurderStage`, `fmn.json` → `noHeal`, 21/12/2026): sin curación. La barra empieza llena y las notas (ni las
@@ -286,7 +287,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Fatality: ventanas de error que se cierran con el ratón (15 abiertas 2 s = muerte) y la ventana del juego que se mueve.
 - Godspeed: la vida empieza llena y no se cura; baja con los fallos (x0,7) y un poco sola. En las frases en rojo juega el bot un momento.
 - Vanilla Milk y Chocolate Milk: sin mecánicas; se juegan en 4:3 (`SunkyStage`).
-- HUD del pack Vocaloid (las 43): midscroll siempre, flechas y chispazos M1KU y barra de vida sin iconos de Hatsune Miku:
+- HUD del pack Vocaloid (las 43): midscroll siempre, flechas y chispazos de siempre (él, 25/12/2026; antes, los M1KU) y barra de vida sin iconos de Hatsune Miku:
   Project Funkin, con dos colores propios en cada canción (`data/<canción>/vocaloid.json`). **La puntuación, los fallos y la nota se ven en
   todas** (21/12/2026, lo pidió él; antes se ocultaban como en el Lua del mod): `VocaloidHUD` pone `scoreTxt` justo debajo del borde de la barra.
 - Vídeos a la par de la música (`objects/SyncedVideo.hx`): las 43 de Vocaloid (detrás de todo, con el zoom de la cámara),

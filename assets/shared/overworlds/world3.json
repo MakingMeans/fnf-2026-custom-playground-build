@@ -140,11 +140,12 @@
 			"unlocked": true,
 			"unlocks": [
 				"w3-4",
-				"rio",
 				"w3-2"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"rio"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
@@ -156,11 +157,13 @@
 					"value": 10
 				},
 				{
-					"type": "karma",
-					"value": 70
+					"type": "dodge",
+					"value": 2,
+					"text": "Let the soul get hit 2 times or less"
 				},
 				{
-					"type": "nohit"
+					"type": "nohit",
+					"text": "No misses, and no hits on the soul"
 				}
 			]
 		},

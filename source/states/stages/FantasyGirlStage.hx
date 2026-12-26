@@ -122,7 +122,7 @@ class FantasyGirlStage extends ConcertStage
 				if ((bar - part[0]) % 2 == 1) times.push(bar * BAR + CLAP_EXTRA);
 				times.push(bar * BAR + CLAP);
 			}
-		claps = new states.stages.objects.SpaceNotes(play, times, 'w9/clap', 'w9/clap');
+		claps = new states.stages.objects.SpaceNotes(play, times);
 	}
 
 	override function update(elapsed:Float)

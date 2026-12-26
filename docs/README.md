@@ -27,6 +27,8 @@ pendientes. Leer solo lo que pida la tarea.
 | Qué pasa si el jugador cierra el juego a mitad de algo o toca los archivos | `specs/player-acts.md` |
 | Abrir una partida justo antes de un evento, y la página para revisar los diálogos | `specs/event-saves.md` |
 | El programa de Raymond (`OfferingBox.exe`), su web y los candados | `specs/offering-box.md` |
+| Los niveles de plataformas de los interruptores y de cuatro castillos | `specs/platforming.md` |
+| Star Gamble: Buggy, la caída del puente y su final secreto | `specs/star-gamble.md` |
 | Lo que Raymond toca del PC, el aviso del principio y `UNDO_EVERYTHING.bat` | `specs/mischief.md` |
 | El interruptor negro y el exe de Raymond: qué decidió él y qué propuse yo (programado el 25/12/2026) | `PLAN_INTERRUPTOR_NEGRO.md` |
 | Raymond: la primera sesión, la key card, el susto, el cambio de icono, sus visitas o las charlas de los castillos | `specs/raymond.md` (el reparto de su historia, en `PLAN_RAYMOND.md`) |
@@ -93,6 +95,7 @@ docs/
   SPRITES_PARA_GPT.md  los dibujos hechos por código que siguen en el juego, para que GPT los rehaga
   PLAN_ARTE_GPT.md     el arte del danmaku que dibuja GPT: qué pedirle de cada personaje y en qué orden
   PLAN_DANMAKUS.md     plan de los catorce danmakus (hecho solo el 1)
+  PLAN_PARALELO.md     el reparto de ahora: qué sesión hace qué, de quién es cada archivo y las reglas
   PLAN_SIGUIENTE.md    lo que pidió el 20/12 para el siguiente plan, anotado sin programar
   PROPUESTA_CARTAS.md  las cartas reformadas y las flechas de bloque (diseño suyo), sin programar
   PLAN_CUARTA_TANDA.md orden de la cuarta tanda (102), por fases, con dificultad y memoria

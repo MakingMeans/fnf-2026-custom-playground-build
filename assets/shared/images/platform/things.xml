@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="things.png">
+	<SubTexture name="wood_20000" x="0" y="0" width="32" height="11"/>
+	<SubTexture name="wood_30000" x="33" y="0" width="48" height="11"/>
+	<SubTexture name="wood_40000" x="82" y="0" width="64" height="11"/>
+	<SubTexture name="wood_50000" x="147" y="0" width="80" height="11"/>
+	<SubTexture name="grey_20000" x="228" y="0" width="32" height="11"/>
+	<SubTexture name="grey_30000" x="261" y="0" width="48" height="11"/>
+	<SubTexture name="grey_40000" x="310" y="0" width="64" height="11"/>
+	<SubTexture name="grey_50000" x="375" y="0" width="80" height="11"/>
+	<SubTexture name="mush_20000" x="456" y="0" width="32" height="16"/>
+	<SubTexture name="mush_30000" x="0" y="17" width="48" height="16"/>
+	<SubTexture name="mush_40000" x="49" y="17" width="64" height="16"/>
+	<SubTexture name="mush_50000" x="114" y="17" width="80" height="16"/>
+	<SubTexture name="log_20000" x="195" y="17" width="32" height="16"/>
+	<SubTexture name="log_30000" x="228" y="17" width="48" height="16"/>
+	<SubTexture name="log_40000" x="277" y="17" width="64" height="16"/>
+	<SubTexture name="log_50000" x="342" y="17" width="80" height="16"/>
+	<SubTexture name="crumble_20000" x="423" y="17" width="32" height="11"/>
+	<SubTexture name="crumble_30000" x="456" y="17" width="48" height="11"/>
+	<SubTexture name="crumble_40000" x="0" y="34" width="64" height="11"/>
+	<SubTexture name="crumble_50000" x="65" y="34" width="80" height="11"/>
+	<SubTexture name="blinka_20000" x="146" y="34" width="32" height="11"/>
+	<SubTexture name="blinka_30000" x="179" y="34" width="48" height="11"/>
+	<SubTexture name="blinka_40000" x="228" y="34" width="64" height="11"/>
+	<SubTexture name="blinka_50000" x="293" y="34" width="80" height="11"/>
+	<SubTexture name="blinkb_20000" x="374" y="34" width="32" height="11"/>
+	<SubTexture name="blinkb_30000" x="407" y="34" width="48" height="11"/>
+	<SubTexture name="blinkb_40000" x="0" y="46" width="64" height="11"/>
+	<SubTexture name="blinkb_50000" x="65" y="46" width="80" height="11"/>
+	<SubTexture name="spring0000" x="146" y="46" width="16" height="16"/>
+	<SubTexture name="spring0001" x="163" y="46" width="16" height="16"/>
+	<SubTexture name="spring0002" x="180" y="46" width="16" height="16"/>
+	<SubTexture name="door_uprising0000" x="197" y="46" width="32" height="48"/>
+	<SubTexture name="door_cataclysm0000" x="230" y="46" width="32" height="48"/>
+	<SubTexture name="door_hakurei0000" x="263" y="46" width="48" height="48"/>
+	<SubTexture name="door_chaos0000" x="312" y="46" width="16" height="31"/>
+</TextureAtlas>

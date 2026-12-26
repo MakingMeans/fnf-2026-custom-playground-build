@@ -147,13 +147,16 @@ class BikiniPauseSubState extends MusicBeatSubstate
 
 		if (controls.UI_UP_P) changeSelection(-1);
 		if (controls.UI_DOWN_P) changeSelection(1);
+		if (controls.UI_UP_P || controls.UI_DOWN_P) sfx('scroll');
 		if (controls.BACK)
 		{
+			sfx('cancel');
 			close();
 			return;
 		}
 		if (!controls.ACCEPT) return;
 
+		sfx('confirm');
 		switch (OPTIONS[curSelected])
 		{
 			case 'Resume':
@@ -171,6 +174,10 @@ class BikiniPauseSubState extends MusicBeatSubstate
 				PauseSubState.exitToMenu();
 		}
 	}
+
+	/** Los sonidos de menu de su mod (`sounds/menu/` de Bikini Horrors). */
+	function sfx(name:String)
+		FlxG.sound.play(Paths.sound('bikini/pause_$name'), 0.7);
 
 	/** Los controles de Psych, encima de la pausa (como "Change Controls" de Codename). */
 	function openControls()

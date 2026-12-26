@@ -20,6 +20,9 @@ class RaymondDialogue extends FlxSpriteGroup
 	/** El triangulo de «sigue», al acabar la frase. */
 	public var arrow:Bool = true;
 
+	/** Sin cuadro: el texto, pegado a la izquierda y arriba de su zona (bajo las vinetas de los finales); si no, en el centro. */
+	public var corner:Bool = false;
+
 	/** Mas aguda o mas grave que la de ella (las almas, cada una con la suya). */
 	public var pitch:Float = 1;
 	/** Otra voz: el sonido, desde que numero, hasta cual y el volumen (objects/FileActor.VOICES); null, la suya. */
@@ -131,7 +134,8 @@ class RaymondDialogue extends FlxSpriteGroup
 		if (!framed) body.x = left;
 		body.text = text;
 		var lines:Array<String> = [for (i in 0...body.textField.numLines) StringTools.rtrim(body.textField.getLineText(i))];
-		if (!framed)
+		if (corner) body.y = top;
+		else if (!framed)
 		{
 			// centrado, pero quieto: las letras salen de izquierda a derecha
 			body.x = left + (body.fieldWidth - body.textField.textWidth) / 2;

@@ -9,6 +9,7 @@ import flixel.input.keyboard.FlxKey;
 import flixel.input.gamepad.FlxGamepad;
 import flixel.input.gamepad.FlxGamepadInputID;
 import flixel.input.gamepad.FlxGamepadManager;
+import backend.MenuSfx;
 
 class ControlsSubState extends MusicBeatSubstate
 {
@@ -45,6 +46,13 @@ class ControlsSubState extends MusicBeatSubstate
 		[true, 'Dodge', 'dodge', 'Dodge'],
 		[true, 'Attack', 'attack', 'Attack'],
 		[true],
+		[true, 'SOUL'],
+		[true, 'Up', 'soul_up', 'Soul Up'],
+		[true, 'Left', 'soul_left', 'Soul Left'],
+		[true, 'Down', 'soul_down', 'Soul Down'],
+		[true, 'Right', 'soul_right', 'Soul Right'],
+		[true, 'Shoot', 'soul_shoot', 'Soul Shoot'],
+		[true],
 		[true, 'DANMAKU'],
 		[true, 'Up', 'dm_up', 'Danmaku Up'],
 		[true, 'Left', 'dm_left', 'Danmaku Left'],
@@ -65,6 +73,13 @@ class ControlsSubState extends MusicBeatSubstate
 		[true, 'Inventory', 'ow_inventory', 'Map Inventory'],
 		[true, 'Level List', 'ow_levels', 'Map Level List'],
 		[true, 'World Map', 'ow_map', 'World Map'],
+		[true],
+		[true, 'PLATFORMING'],
+		[true, 'Left', 'pf_left', 'Platform Left'],
+		[true, 'Right', 'pf_right', 'Platform Right'],
+		[true, 'Duck', 'pf_down', 'Platform Duck'],
+		[true, 'Jump', 'pf_jump', 'Platform Jump'],
+		[true, 'Run', 'pf_run', 'Platform Run'],
 		[false],
 		[false, 'VOLUME'],
 		[false, 'Mute', 'volume_mute', 'Volume Mute'],
@@ -142,6 +157,9 @@ class ControlsSubState extends MusicBeatSubstate
 		add(text);
 
 		createTexts();
+		#if debug // -controls-at <n>: empieza en esa fila, para las capturas
+		if (Sys.args().contains('-controls-at')) updateText(Std.parseInt(Sys.args()[Sys.args().indexOf('-controls-at') + 1]));
+		#end
 	}
 
 	var lastID:Int = 0;
@@ -314,6 +332,7 @@ class ControlsSubState extends MusicBeatSubstate
 		{
 			if(FlxG.keys.justPressed.ESCAPE || FlxG.gamepads.anyJustPressed(B))
 			{
+				MenuSfx.back();
 				close();
 				return;
 			}
@@ -347,7 +366,7 @@ class ControlsSubState extends MusicBeatSubstate
 					binding = true;
 					holdingEsc = 0;
 					ClientPrefs.toggleVolumeKeys(false);
-					FlxG.sound.play(Paths.sound('scrollMenu'));
+					MenuSfx.ok();
 				}
 				else
 				{
@@ -358,7 +377,7 @@ class ControlsSubState extends MusicBeatSubstate
 					createTexts();
 					curSelected = lastSel;
 					updateText();
-					FlxG.sound.play(Paths.sound('cancelMenu'));
+					MenuSfx.back();
 				}
 			}
 		}
@@ -371,7 +390,7 @@ class ControlsSubState extends MusicBeatSubstate
 				holdingEsc += elapsed;
 				if(holdingEsc > 0.5)
 				{
-					FlxG.sound.play(Paths.sound('cancelMenu'));
+					MenuSfx.back();
 					closeBinding();
 				}
 			}
@@ -386,7 +405,7 @@ class ControlsSubState extends MusicBeatSubstate
 						ClientPrefs.gamepadBinds.get(curOption[2])[altNum] = NONE;
 					ClientPrefs.clearInvalidKeys(curOption[2]);
 					updateBind(Math.floor(curSelected * 2) + altNum, onKeyboardMode ? InputFormatter.getKeyName(NONE) : InputFormatter.getGamepadName(NONE));
-					FlxG.sound.play(Paths.sound('cancelMenu'));
+					MenuSfx.back();
 					closeBinding();
 				}
 			}
@@ -480,7 +499,7 @@ class ControlsSubState extends MusicBeatSubstate
 						}
 						updateBind(Math.floor(curSelected * 2) + n, key);
 					}
-					FlxG.sound.play(Paths.sound('confirmMenu'));
+					MenuSfx.ok();
 					closeBinding();
 				}
 			}
@@ -528,7 +547,7 @@ class ControlsSubState extends MusicBeatSubstate
 		});
 
 		updateAlt();
-		FlxG.sound.play(Paths.sound('scrollMenu'));
+		MenuSfx.move();
 	}
 
 	function swapMode()
@@ -548,7 +567,7 @@ class ControlsSubState extends MusicBeatSubstate
 		if(doSwap)
 		{
 			curAlt = !curAlt;
-			FlxG.sound.play(Paths.sound('scrollMenu'));
+			MenuSfx.move();
 		}
 		selectSpr.sprTracker = grpBlacks.members[Math.floor(curSelected * 2) + (curAlt ? 1 : 0)];
 		selectSpr.visible = (selectSpr.sprTracker != null);

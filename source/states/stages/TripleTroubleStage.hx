@@ -1016,9 +1016,27 @@ class TripleTroubleStage extends SonicStage
 		gameOver.line = line;
 	}
 
+	/**
+	 * Adonde mira la camara en cada escena (con Knuckles y en el segundo Xeno, BF esta a la izquierda). No esta en los
+	 * scripts del mod: lo cambia su exe (GameplayCamera.onEvent, "tripletroublebgchange"), que ademas suelta el zoom.
+	 */
+	function sceneCamera(bg:String)
+	{
+		switch (bg)
+		{
+			case 'egg': bfCam.set(1200, 850); dadCam.set(700, 850);
+			case 'knux': bfCam.set(650, 850); dadCam.set(1150, 850);
+			case 'xeno2': bfCam.set(650, 1000); dadCam.set(1200, 850);
+			case 'xeno', 'xeno3': bfCam.set(1250, 1000); dadCam.set(850, 850);
+			default: return;
+		}
+		restZoom();
+	}
+
 	function changeBG(bg:String)
 	{
 		curBG = bg;
+		sceneCamera(bg);
 		switch (bg)
 		{
 			case 'xeno':

@@ -360,6 +360,15 @@ class Escenas:
                     # las preguntas de Infemme salen en otro cuadro, mas estrecho
                     caja = 'femme_ask' if dueno == 'femme' and k.startswith('ask_') or dueno == 'femme' and k == 'full' else 'gaster_ask' if dueno == 'gaster' and k.startswith('ask_') else dueno
                     self.mete(dueno, m + parte, archivo, ['lines', k], 'tienda', C.s(k, titulo, cuando, si, especial or (juego + ' ' + ver if ver else ''), modo, caja), quien=dueno)
+            # lo que hace cada objeto, contado por quien lo vende, al confirmar la compra
+            vende = [i for i in self.json(T + 'items.json')['items'] if tienda != 'gaster_w0' and (i.get('shop') is None or tienda in (i['shop'] if isinstance(i['shop'], list) else [i['shop']]))]
+            explica = datos.get('items', {})
+            self.fallos += [f'{tienda}.json: no explica «{i["id"]}» (en `items`)' for i in vende if i['id'] not in explica]
+            for fila, i in enumerate(vende):
+                if i['id'] in explica:
+                    si = 'Cuando ya se ha ganado su ayuda.' if dueno in i.get('help', []) else f'Con {i["stars"]} de star power.' if i.get('stars') else ''
+                    self.mete(dueno, m + 'Comprar: qué hace cada cosa', archivo, ['items', i['id']], 'tienda',
+                              C.s('', i['name'].title() if i['id'] != 'glitched_item' else 'El objeto glitcheado', 'Al confirmar la compra: cuenta qué hace, a su manera. El nombre y el precio ya salen al lado.', si, juego + ' -shop-menu', 'azar', {'femme': 'femme_ask', 'gaster': 'gaster_ask'}.get(dueno, dueno)), quien=dueno)
             if dueno != 'gaster' or tienda == 'gaster_w3':
                 for k, (titulo, cuando, si) in C.ACTOS_TIENDA.items():
                     ver = {('shop_left', 'femme'): '-left shop:femme', ('shop_ran', 'phanes'): '-left duel:phanes'}.get((k, dueno), '')
@@ -876,7 +885,7 @@ def jugar(p):
     if RAIZ != REPO:
         return {'orden': args}
     if not os.path.exists(exe):
-        raise Error('No está la compilación de debug: ejecuta antes run.bat.')
+        raise Error('No está la compilación de debug: compilala antes con herramientas.bat.')
     if JUEGO is not None and JUEGO.poll() is None:
         raise Error('Ya hay un juego abierto desde aquí. Ciérralo antes.')
     JUEGO = subprocess.Popen([exe] + args, cwd=os.path.dirname(exe), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -966,7 +975,7 @@ class Servidor(BaseHTTPRequestHandler):
 def comprobar():
     todas = Escenas()
     fallos = list(todas.fallos)
-    bat = open(os.path.join(REPO, 'raymond-escenas.bat'), encoding='utf-8').read()
+    bat = open(os.path.join(REPO, 'tools', 'bat', 'raymond-escenas.bat'), encoding='utf-8').read()
     guia = open(os.path.join(REPO, 'docs/guides/testing.md'), encoding='utf-8').read() + open(os.path.join(REPO, 'docs/specs/shops.md'), encoding='utf-8').read() + open(os.path.join(REPO, 'docs/specs/map-events.md'), encoding='utf-8').read() + bat
     huecos, acciones = set(), set()
     for e in todas.lista:

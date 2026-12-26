@@ -1,6 +1,5 @@
 package objects.shops;
 
-import backend.DanmakuData;
 import backend.Items;
 import backend.Shops.ShopOwner;
 import flixel.group.FlxGroup;
@@ -35,7 +34,7 @@ typedef ShopRow =
 /** Lo que hay que dibujar en cada momento. */
 typedef ShopView =
 {
-	var screen:String;               // 'talk' (hablando), 'main', 'buy', 'sell', 'pray', 'topics' (listas); 'ask', 'many', 'full' y 'duel' (preguntas)
+	var screen:String;               // 'talk' (hablando), 'main', 'buy', 'sell', 'pray', 'topics' (listas); 'ask', 'full' y 'duel' (preguntas)
 	@:optional var rows:Array<ShopRow>;
 	@:optional var row:Int;
 	@:optional var top:Int;
@@ -46,8 +45,6 @@ typedef ShopView =
 	@:optional var choice:Int;
 	@:optional var price:String;
 	@:optional var facts:Array<Array<String>>;
-	@:optional var qty:Int;
-	@:optional var free:Int;         // huecos libres; -1 si no va a la bolsa
 }
 
 /**
@@ -123,7 +120,7 @@ class ShopSkin extends FlxGroup
 		clearPage();
 	}
 
-	/** El cursor se ha movido, o ha cambiado la cantidad. */
+	/** El cursor se ha movido. */
 	public function refresh()
 		open(view);
 
@@ -239,11 +236,11 @@ class ShopSkin extends FlxGroup
 		if (Items.info(id) != null || Items.keyInfo(id) != null || id == Items.STAR_SHARD) return UndertaleUI.item(0, 0, id, pixel);
 		if (!id.startsWith('outfit_')) return UndertaleUI.card(0, 0, 'slot', Math.max(1, Math.floor(size / 48)));
 		var spr:FlxSprite = new FlxSprite();
-		spr.frames = Paths.getSparrowAtlas(DanmakuData.art('sprites'));
+		spr.frames = Paths.getSparrowAtlas('danmaku/sprites'); // en las tiendas, siempre el pixel art propio, aunque en el combate sean los de Touhou (el, 25/12/2026)
 		spr.animation.addByPrefix('idle', id.substr(7) + '_', 8, true);
 		spr.animation.play('idle');
-		spr.antialiasing = !DanmakuData.originalArt;
-		var k:Float = size * 1.25 / spr.frameHeight; // las jugadoras miden 53x80 y las de GPT, 96x104
+		spr.antialiasing = true;
+		var k:Float = size * 1.25 / spr.frameHeight;
 		spr.scale.set(k, k);
 		spr.updateHitbox();
 		return spr;

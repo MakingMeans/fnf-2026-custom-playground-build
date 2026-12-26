@@ -37,6 +37,7 @@ pantallazo negro y la carta más usada bajo llave.
 | Curse of the Wicked | A mitad de la canción (35 a 65 %), las flechas pasan de arriba abajo o al revés, con aviso y en un hueco |
 | Curse of the Deaf | No se oyen las voces. En las canciones que no las llevan aparte (36 del mapa), la música suena como tras una pared (`CurseEffects.muffle`) |
 
+- **Llegar a Broken Reality con una maldición** (él, 25/12/2026): Raymond ni deja cantar, toma el alma (escena `cursed`). La primera vez, el final secreto `ending5` con sus viñetas y los créditos; después, solo la escena. Se vuelve al mapa, con la maldición puesta.
 - Encuentros: del 1 al 3, la charla de siempre; del 4 en adelante, una maldición al azar de las que no se llevan; el 7, siempre «Robbed». Después del 7, «Robbed» también puede volver a caer.
 - El encuentro se cuenta por castillos finales ya hablados, no por el número del mundo.
 - Si se llega con alguna maldición encima, Raymond lo comenta. Solo caen las que ya se puedan quitar, con la tienda de quien la quita abierta (`Curses.canPray`); si no hay ninguna, no deja nada.
@@ -66,7 +67,7 @@ pantallazo negro y la carta más usada bajo llave.
 
 `-curse <id,id>` y `-curseat <segundo>` en una canción; `-cursed <id,id>` (y `-cursed-wins <n>`, con n ya ganadas), `-no-slot` y `-inventory curse:<n>` en los menús; `-shop-pray [fila]` en la tienda; `-raymond castle` con
 `-raymond-chats <n>` (charlas ya hechas) y `-cast <id>` (la que cae). Todo sobre la partida en memoria de las pruebas (`-mute`).
-A mano y con sonido, `raymond-escenas.bat`: `m1` a `m9`, `j1` a `j9`, `inv`, `pre` y `rezar`.
+A mano y con sonido, `tools/bat/raymond-escenas.bat`: `m1` a `m9`, `j1` a `j9`, `inv`, `pre` y `rezar`.
 
 ## Historial
 

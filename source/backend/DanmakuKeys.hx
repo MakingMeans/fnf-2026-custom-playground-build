@@ -61,10 +61,10 @@ class DanmakuKeys
 		return all.length > 0 ? all[0] : '---';
 	}
 
-	/** Las cuatro direcciones por juego de teclas (o de botones): `ARROWS`, `WASD`, `D-PAD`, `L STICK` o las cuatro sueltas. */
-	public static function move():String
+	/** Las cuatro direcciones por juego de teclas (o de botones): `ARROWS`, `WASD`, `D-PAD`, `L STICK` o las cuatro sueltas. `who`: 'dm' o 'soul'. */
+	public static function move(who:String = 'dm'):String
 	{
-		var dirs:Array<String> = ['dm_up', 'dm_left', 'dm_down', 'dm_right'];
+		var dirs:Array<String> = [for (way in ['up', 'left', 'down', 'right']) '${who}_$way'];
 		var sets:Array<String> = [];
 		for (slot in 0...2)
 		{

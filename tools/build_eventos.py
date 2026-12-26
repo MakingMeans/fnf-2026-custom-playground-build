@@ -71,14 +71,22 @@ event('mano', 'La mano de Infemme (W5)', 'Baja hacia la tienda.', worlds=upto(5)
 event('taladros', 'Los taladros de Tetoling (W6)', 'Baja hacia la tienda.', worlds=upto(6), at='world6::w6-4', event='w6')
 event('ojos', 'Los ojos del bosque (W7)', 'Ve a la derecha, hacia Midnight.', worlds=upto(7), at='world7::w7-6', event='w7')
 event('carton', 'El decorado de carton (W8)', 'Baja hacia Powerscaling.', worlds=upto(8) + ['world1x'], at='world8::w8-2', event='w8')
-event('cascadas', 'Las cataratas al reves (W9)', 'Ve a la derecha, hacia Tetoris.', worlds=MID, at='world9::w9-2', event='w9')
-event('sombra', 'La sombra del pantano (W10)', 'Baja hacia Abandoned.', worlds=upto(10) + ['world1x'], at='world10::w10-3', event='w10')
+event('temblor', 'El temblor del pantano (W10)', 'Baja hacia Abandoned.', worlds=upto(10) + ['world1x'], at='world10::w10-3', event='w10')
 event('pasos', 'Los pasos en la nieve (W11)', 'Ve a la izquierda, hacia Young Girl A.', worlds=upto(11) + ['world1x'], at='world11::w11-4', event='w11')
-event('puente', 'La caida del puente (W12)', 'Ve a la derecha, por el puente. En esta cambia tu fondo de pantalla.', worlds=upto(12) + ['world1x', 'world2x'], at='world12::w12-5',
+event('puente', 'La caida del puente (W12)', 'Ve a la derecha, por el puente. En esta cambia tu fondo de pantalla. Despues, Buggy y Star Gamble.', worlds=upto(12) + ['world1x', 'world2x'], at='world12::w12-5',
       set={'raymondFall': None, 'prankWallpaper': None})
-event('ventana', 'Raymond agarra la ventana (W13)', 'Ve a la izquierda, hacia Thermal Shock.', worlds=upto(13) + ['world1x', 'world2x'], at='world13::w13-4', event='ray')
+event('buggy', 'Buggy: Star Gamble', 'Nada: es la partida que se cerro a mitad de esa cancion.', boot='title', worlds=upto(12) + ['world1x', 'world2x'], at='world12::w12-5', set={'raymondFall': 3})
+event('incendio', 'El incendio (W13)', 'Ve a la izquierda, hacia Thermal Shock. Se queda ardiendo para siempre.', worlds=upto(13) + ['world1x', 'world2x'], at='world13::w13-4', event='ray')
+event('isla', 'El incendio, camino de Hellbent (W13)', 'Ve a la derecha, hacia Hellbent. Es el mismo: si ya ha saltado, no se repite.', worlds=upto(9) + ['world1x'], at='world13::estrella', event='ray')
 event('steam', 'Raymond cierra Steam (W14)', 'Nada: sale al llegar.', worlds=ALL, at='world14::w14-1', set={'prankSteam': None})
 event('suerte', 'Las estrellas de la suerte (Lost World)', 'Sube, hacia el castillo.', worlds=ALL, at='worldl::wl-4', event='lw')
+
+group('PLATAFORMAS')
+event('boton', 'El interruptor amarillo (W1)', 'ENTER en el interruptor.', worlds=['world1'], but=['world1::palacio'], at='world1::palacio')
+event('negro', 'El interruptor negro (Lost World)', 'ENTER en el interruptor. Con los otros siete colores ya puestos.', worlds=ALL, but=['worldl::palacio'], at='worldl::palacio')
+event('muro', 'Cataclysm sin el negro (W2X)', 'ENTER en el castillo: no se puede pasar. ESC para salir.', worlds=ALL, but=['worldl::palacio', 'world2x::castillo'], at='world2x::castillo')
+event('cataclysm', 'Cataclysm con el negro (W2X)', 'ENTER en el castillo. Pasado una vez, ya no vuelve a salir.', worlds=ALL, but=['world2x::castillo'], at='world2x::castillo')
+event('hakurei', 'Hakurei II, con Raymond al final (Lost World)', 'ENTER en el castillo.', worlds=ALL, but=['worldl::castillo'], at='worldl::castillo')
 
 group('LAS SEIS ALMAS')
 event('nota', 'La nota de un alma', 'Nada: te da la nota de Weathergirl.', worlds=upto(9) + ['world1x'], at='world1::w1-4', noNotes=['TEAL TWINTAILS'])
@@ -96,6 +104,8 @@ event('k5', 'El segundo codigo', 'build_ritual.txt, en la carpeta (opcion C), ex
 group('EL FINAL')
 LATE = [w for w in ALL if w != 'worldl']
 event('f1', 'Antes de Broken Reality', 'ENTER en el castillo. Al ganarla, ella.', worlds=LATE, but=['world13::castillo-bowser', 'world14::castillo-final'], at='world13::castillo-bowser', noKeys=NO_KILLER)
+event('maldito', 'Llegar maldito a Broken Reality: secreto', 'ENTER en el castillo: ni te deja cantar.', worlds=LATE, but=['world13::castillo-bowser', 'world14::castillo-final'],
+      at='world13::castillo-bowser', noKeys=NO_KILLER, set={'curses': ['sick']})
 event('f2', 'Sobrevivir a Raymond: final malo 1', 'La primera vez ella hace trampa.', boot='finale:survive', worlds=LATE, but=['world13::castillo-bowser', 'world14::castillo-final'],
       at='world13::castillo-bowser', noKeys=NO_KILLER)
 event('f3', 'Sobrevivir a Raymond, de verdad', 'Aguanta hasta el final. Abre el Lost World.', boot='finale:survive', worlds=LATE, but=['world13::castillo-bowser', 'world14::castillo-final'],
@@ -114,6 +124,7 @@ event('f10', 'Despues del final bueno', 'Todo sigue como antes; RAYMOND espera e
 
 group('ARCHIVOS Y CIERRES')
 event('archivos', 'Tocar los archivos de los personajes', 'Cierra, opcion C, mueve o borra uno, y opcion R.', worlds=MID, at='world9::w9-1')
+event('salir', 'Salir del juego', 'En el menu principal, baja hasta EXIT y di que si.', boot='title', worlds=MID, at='world9::w9-1')
 event('visita', 'Raymond viene a quejarse', 'Nada: cerraste a mitad de Weathergirl.', boot='title', worlds=MID, at='world9::w9-1', set={'leftAt': 'song|Weathergirl', 'openNow': False})
 
 
@@ -158,7 +169,7 @@ set "EXE=FNF2026Playground.exe"
 set "BIN=%ROOT%export\debug\windows\bin"
 if not exist "%BIN%\%EXE%" set "BIN=%ROOT%export\release\windows\bin"
 if not exist "%BIN%\%EXE%" (
-  echo No hay ningun juego compilado. Usa run.bat una vez.
+  echo No hay ningun juego compilado. Compilalo antes con herramientas.bat.
   pause
   exit /b 1
 )

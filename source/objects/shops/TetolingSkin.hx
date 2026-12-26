@@ -19,6 +19,11 @@ class TetolingSkin extends ShopSkin
 	public static final CREAM:FlxColor = 0xFFFFF6E8;
 	static final DARK_RED:FlxColor = 0xFF781428;
 	static final DULL:FlxColor = 0xFF685854;
+	/** El pan sin elegir y su letra. */
+	public static final OFF:FlxColor = 0xFF8A7468;
+	public static final OFF_TEXT:FlxColor = 0xFFCDB8A6;
+	/** Lo que sobresale el cerco de lo elegido. */
+	public static inline final RING:Int = 14;
 	/** El cartel de la pared: izquierda, arriba, derecha, abajo. */
 	static inline final LEFT:Int = 100;
 	static inline final TOP:Int = 111;
@@ -137,15 +142,15 @@ class TetolingSkin extends ShopSkin
 		label(page, 257, 470, view.screen == 'main' ? view.rows[view.row].text : '', FONT, 21, INK, 'm', null, 0, 290);
 	}
 
-	/** Las barras de pan de abajo. */
+	/** Las barras de pan de abajo: la elegida, recien hecha, mas grande y con su cerco rojo; las demas, apagadas (el usuario, 25/12/2026). */
 	function buttons(names:Array<String>, on:Int)
 	{
 		var x:Float = 452 + (5 - names.length) * 81;
 		for (i => name in names)
 		{
-			var up:Int = i == on ? 6 : 0;
-			art(page, i == on ? 'button_on' : 'button', x, 596 - up);
-			label(page, x + 76, 623 - up, name, FONT, 27, FlxColor.WHITE, 'm', 0xFF5C1818, 3, 128);
+			if (i == on) art(page, 'button_on', x - RING, 584 - RING);
+			else art(page, 'button', x, 600).color = OFF;
+			label(page, x + 76, i == on ? 611 : 627, name, FONT, i == on ? 31 : 23, i == on ? FlxColor.WHITE : OFF_TEXT, 'm', i == on ? RED : 0xFF2C1410, i == on ? 4 : 2, i == on ? 140 : 124);
 			x += 162;
 		}
 	}
@@ -204,13 +209,8 @@ class TetolingSkin extends ShopSkin
 	{
 		label(page, 257, TOP + 34, view.title, FONT, 30, CREAM, 'm', DARK_RED, 3, 300);
 		label(page, 257, TOP + 104, view.name, FONT, 30, INK, 'm', null, 0, 290);
-		if (view.qty != null)
-		{
-			label(page, 257, TOP + 180, '<  ${view.qty}  >', FONT, 48, RED, 'm');
-			if (view.free != null && view.free >= 0) label(page, 257, TOP + 280, 'free space: ${view.free}', FONT, 22, INK, 'm');
-		}
-		if (view.price != null) label(page, 257, TOP + (view.qty != null ? 240 : 170), view.price + ' EXP', FONT, 34, 0xFF961032, 'm');
-		plate(view.picture, null);
+		if (view.price != null) label(page, 257, TOP + 170, view.price + ' EXP', FONT, 34, 0xFF961032, 'm');
+		plate(view.picture, view.facts);
 		buttons(view.options, view.choice);
 	}
 

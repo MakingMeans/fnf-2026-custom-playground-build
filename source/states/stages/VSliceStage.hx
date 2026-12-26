@@ -21,7 +21,7 @@ import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
  *    y fuerza). El zoom es el de V-Slice: base x golpe, y el golpe vuelve a 1 solo (no por el lerp de Psych).
  *    El punto de camara de un personaje: su posicion en el escenario + camera_position de su JSON (el centro y los
  *    cameraOffsets de V-Slice, ver vslice.convert_character) + camera_boyfriend/opponent/girlfriend del escenario.
- *  - "PlayAnimation" (personaje o prop; con force, las notas no la cortan hasta que acaba) y "ScrollSpeed" (las dos
+ *  - "PlayAnimation" (personaje o prop; con force, las notas no la cortan hasta que acaba, salvo si es un bucle) y "ScrollSpeed" (las dos
  *    filas o una, relativo a la velocidad del chart o absoluto, con tween).
  *  - "SetTargetBopSpeed" (cada cuantos pulsos baila un personaje o un prop) y tipos de nota que cambian la animacion
  *    (`kindSuffixes`: 'xplode' -> singUP-xplode; `kindAnims`: 'hey' -> hey). Las animaciones "-hold" de V-Slice 0.8
@@ -534,7 +534,8 @@ class VSliceStage extends BaseStage
 			if (force)
 			{
 				char.specialAnim = true;
-				if (!lockedChars.contains(char)) lockedChars.push(char);
+				// un bucle no acaba nunca: lo corta la siguiente nota (Worship, 'tired'; hasta el 25/12/2026 Sarvente se quedaba asi hasta el final)
+				if (!animLooped(char, anim) && !lockedChars.contains(char)) lockedChars.push(char);
 			}
 			// sin "force" la termina igual (no la corta el baile del pulso; una nota si), salvo si es un bucle
 			else char.specialAnim = !animLooped(char, anim);

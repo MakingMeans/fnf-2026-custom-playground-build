@@ -3,7 +3,7 @@
 > Estado: hecho, pendiente de la prueba del usuario · Última revisión: 25/12/2026
 > Diseño: `docs/PLAN_MAPA_Y_EVENTOS.md` §1, con sus vídeos y láminas en `.claude/mapa-hollow/` (local)
 
-Diez escenas cortas que saltan una sola vez al andar por un camino normal, como la caída del puente de W12 (`shops.md` y `raymond.md`).
+Nueve escenas cortas que saltan una sola vez al andar por un camino normal, como la caída del puente de W12 (`shops.md` y `raymond.md`).
 
 ## Reglas (invariantes)
 
@@ -12,7 +12,7 @@ Diez escenas cortas que saltan una sola vez al andar por un camino normal, como 
 - Nunca dos en el mismo paseo. No saltan al explorar con C, al probar desde el editor ni en las pruebas automáticas.
 - Infemme sale solo con su mano y su cuadro de texto, sin sus dibujos (decisión del usuario: desentonan con el pixel art).
 
-## Los diez
+## Los nueve
 
 | id | Mundo y camino | Clase | Qué pasa | Qué deja |
 |---|---|---|---|---|
@@ -22,13 +22,15 @@ Diez escenas cortas que saltan una sola vez al andar por un camino normal, como 
 | `lw` | `worldl` `wl-4` → `castillo` | `GoodLuckStars` | Las estrellas de LOST WORLD escriben GOOD LUCK | El letrero, hasta ganar a Hakurei II |
 | `w6` | `world6` `w6-4` → `tienda` | `DressCode` | Tetoling pone taladros a los árboles, al castillo y a BF | Los de BF, hasta salir de W6 (`w6-wig`); los de un árbol, siempre |
 | `w5` | `world5` `w5-7` → `tienda` | `CherryHand` | El mundo se emborracha y la mano de Infemme levanta a BF creyendo que es una cereza | Una moneda dando vueltas |
-| `w9` | `world9` `w9-2` → `w9-3` | `RisingFalls` | El río se para, sube hecho gotas y cae de golpe | Una gota que sube de vez en cuando |
 | `w11` | `world11` `w11-4` → `w11-5` | `SnowSteps` | Unas huellas descalzas siguen a BF y lo adelantan | El rastro, hasta salir del mundo |
-| `w10` | `world10` `w10-3` → `w10-4` | `SwampShadow` | Una sombra enorme nada bajo BF y asoman dos ojos | Burbujas sueltas |
-| `ray` | `world13` `w13-4` → `w13-5`, o el primer paseo por W13 (con ese camino ya hecho) o W14 | `WindowGrab` | Raymond agarra la ventana del juego, la sacude, la pone del revés y la devuelve 8 px corrida | Nada |
+| `w10` | `world10` `w10-3` → `w10-4` | `SwampTremor` | Un temblor pequeño y el agua burbujea un poco. Nada más | Nada |
+| `ray` | `world13` `w13-4` → `w13-5`, o el primer paseo por W13 (con ese camino ya hecho) o W14; también entre `estrella` y `castillo-isla` (Hellbent) | `WorldFire` | Raymond, sin dibujo ni nombre: el jugador va muy bien y ya se está hartando. Prende una hoguera y el fuego se come W13 | W13 ardiendo, para siempre |
 
-- `ray` solo salta después de la caída del puente (`raymondFall` hecha) y antes del final bueno. En ventana se mueve la de verdad y vuelve a su
-  sitio; a pantalla completa se dibuja dentro del juego.
+- `ray` solo salta después de la caída del puente (`raymondFall` hecha) y antes del final bueno, **salvo entre la estrella de W9 y Hellbent** (él, 25/12/2026): ese camino se puede pisar sin pasar por abajo, y si W13 sigue dormido salta a la mitad aunque no se haya
+  caído del puente. Salta el que llegue primero, una sola vez. El fuego sale de la hoguera más cercana a BF. Sustituye al evento en que ella agarraba la ventana (él, 25/12/2026) y guarda el mismo id: quien ya lo
+  hubiera visto tiene W13 ardiendo.
+- **W13 antes del fuego**: un volcán dormido, azulado, con las hogueras y el castillo de Bowser apagados. Es una lámina fría encima del suelo de siempre (`images/overworld/world13_cold/`, de
+  `tools/build_world13_cold.py`: repetirlo si se cambia el suelo de W13). El fuego la borra a trozos desde la hoguera del camino y se queda el W13 de siempre, con el crepitar de fondo. El mapa de la tecla M también enseña el que toque.
 - `w1` es «La luz de casa»: sale al llegar andando a W1 desde W3X (los eventos también se miran en el camino de llegada; el de Raymond, no). Habla **Raymond** (él, 25/12/2026; antes, GF): ni dibujo ni
   pestaña con su nombre, se la reconoce por el color de su letra (`RaymondDialogue.hideName`) y su voz. Ha vuelto al principio y, en cierto modo, todo se acaba: uno de los dos acabará con el otro. Las frases, `house_light` en `raymond/script.json`.
 
@@ -54,8 +56,11 @@ Diez escenas cortas que saltan una sola vez al andar por un camino normal, como 
 
 - `-overworld <mundo> -event <id> -mute`: BF echa a andar solo por ese camino y salta el evento, aunque ya se haya visto.
 - `-events-seen <id,id>`: como si ya se hubieran visto, para ver lo que dejan.
-- Con `ray` en ventana se mueve la ventana de verdad: usar `-raymond-pc Sam`. Con `-ray-drawn`, la versión de pantalla completa sin salir de la ventana.
+- W13 ya ardiendo: `-events-seen ray`. El incendio por el lado de Hellbent: `-overworld world13 -event ray -event-isle -mute`.
 
 ## Historial
 
+- 25/12/2026: el de W10 pasa de la sombra que nadaba (`SwampShadow`) a un temblor y burbujas, y el de W13 salta también camino de Hellbent (los dos, del usuario).
+- 25/12/2026: fuera el de W9, `RisingFalls` (la cascada que subía), a petición del usuario.
+- 25/12/2026: el de W13 pasa de agarrar la ventana al incendio permanente (él: «no me termina de convencer»).
 - 25/12/2026: hechos los nueve y, después, «La luz de casa» (lo pidió el usuario al cerrar la historia).

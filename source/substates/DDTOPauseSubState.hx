@@ -153,7 +153,7 @@ class DDTOPauseSubState extends MusicBeatSubstate
 
 	function changeSelection(change:Int)
 	{
-		FlxG.sound.play(Paths.sound('scrollMenu'), 0.7);
+		FlxG.sound.play(Paths.sound('ddto/pause_scroll'), 0.7); // los de su mod
 		curSelected = FlxMath.wrap(curSelected + change, 0, items.length - 1);
 		for (i => item in items)
 			item.setBorderStyle(OUTLINE, i == curSelected ? SELECTED_COLOR : ITEM_COLOR, 2);
@@ -162,7 +162,7 @@ class DDTOPauseSubState extends MusicBeatSubstate
 	/** closeMenu del mod: todo sale en 0,6 s y luego se cierra. */
 	function closeMenu()
 	{
-		FlxG.sound.play(Paths.sound('confirmMenu'));
+		FlxG.sound.play(Paths.sound('ddto/pause_confirm'));
 		canPress = false;
 		cancelTweens();
 		for (item in items) FlxTween.tween(item, {x: -350}, 0.5, {ease: FlxEase.quartInOut});

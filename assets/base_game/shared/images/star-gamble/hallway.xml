@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="hallway.png">
+	<SubTexture name="background_0000" x="0" y="0" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0001" x="815" y="0" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0002" x="1630" y="0" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0003" x="2445" y="0" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0004" x="3260" y="0" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0005" x="4075" y="0" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0006" x="4890" y="0" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0007" x="5705" y="0" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0008" x="0" y="553" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0009" x="815" y="553" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0010" x="1630" y="553" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0011" x="2445" y="553" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0012" x="3260" y="553" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0013" x="4075" y="553" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0014" x="4890" y="553" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0015" x="5705" y="553" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0016" x="0" y="1106" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0017" x="815" y="1106" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0018" x="1630" y="1106" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0019" x="2445" y="1106" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0020" x="3260" y="1106" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0021" x="4075" y="1106" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0022" x="4890" y="1106" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0023" x="5705" y="1106" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0024" x="0" y="1659" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0025" x="815" y="1659" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0026" x="1630" y="1659" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0027" x="2445" y="1659" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0028" x="3260" y="1659" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0029" x="4075" y="1659" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0030" x="4890" y="1659" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+	<SubTexture name="background_0031" x="5705" y="1659" width="813" height="551" frameX="0" frameY="0" frameWidth="813" frameHeight="551"/>
+</TextureAtlas>

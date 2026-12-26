@@ -430,6 +430,7 @@ class PlayState extends MusicBeatState
 			case 'pf-concert2': new FutureSoundStage(); //Future Sound (Hatsune Miku: Project Funkin)
 			case 'bk-garage': new LaunchSequenceStage(); //Launch Sequence (Evil B01-K1LL3R)
 			case 'killbind-garage': new KillbindStage(); //Killbind (Evil B01-K1LL3R)
+			case 'star-gamble': new StarGambleStage(); //Star Gamble (Petrifying Plumbers), la de Buggy
 			case 'bikini-pool-parti': new PoolPartiStage(); //Pool-Parti (Bikini Horrors, Codename Engine)
 			case 'pandemonium': new TequillaStage(); //Swing's Hell Tequilla (Goddess Reflux Funkin, Codename Engine)
 			case 'wiik4': new Wiik4Stage(); //Night of Nights (Classic) (FNF 2024 Copy-Paste)
@@ -1918,7 +1919,7 @@ class PlayState extends MusicBeatState
 	function countDeath()
 	{
 		#if ACHIEVEMENTS_ALLOWED
-		if (cpuControlled || chartingMode || backend.Raymond.playing) return; // con Raymond no se cuentan (el usuario, 24/12/2026)
+		if (cpuControlled || chartingMode || backend.Raymond.playing || backend.StarGamble.story) return; // con Raymond no se cuentan (el usuario, 24/12/2026)
 		Achievements.unlock('death_1');
 		for (name in ['death_10', 'death_50', 'death_67']) Achievements.addScore(name);
 		#end
@@ -1933,14 +1934,6 @@ class PlayState extends MusicBeatState
 	public var spaceMisses:Int = -1;
 	/** Corazones que le quedan a BF (Ursed, de 0,5 a 3; lo lleva UrsedStage), para la mision 'hearts'. -1: la cancion no tiene. */
 	public var heartsLeft:Float = -1;
-
-	// ------------------------------------------------------------------ karma (Cat Patella, 21/12/2026)
-	/** Karma en la barra de vida (0 a 2, como la vida): lo que los fallos y los golpes del alma ya han quitado pero aun no han cobrado. Lo
-		cobra el escenario poco a poco (CatPatellaStage). Solo donde `karmaOn`: fuera de ahi un fallo quita su vida de golpe. */
-	public var karma:Float = 0;
-	public var karmaOn:Bool = false;
-	/** El mayor cociente karma / vida que quedaba en la cancion (0 a 1), para la mision 'karma'. -1: la cancion no tiene karma. */
-	public var karmaPeak:Float = -1;
 
 	// ------------------------------------------------------------------ lo que miran las misiones nuevas (23/12/2026)
 	/** El mejor combo ('combo'), las notas malas tocadas ('bad'; con la carta roja tambien, con un bloque rojo no), las notas largas
@@ -1963,24 +1956,6 @@ class PlayState extends MusicBeatState
 	/** El escenario apunta como va su contador (0 a 100, o lo que cuente). */
 	public function trackGauge(value:Float)
 		gaugePeak = Math.max(gaugePeak, value);
-	/** Cuanto karma da un fallo normal (el 8 % de la barra: un fallo de 0,1 de vida da 0,16). */
-	public static inline final KARMA_MISS:Float = 1.6;
-
-	/** Suma karma (ya multiplicado por lo que quita cada fallo). Con un 1-Up o la estrella puestos no hace nada. */
-	public function addKarma(amount:Float)
-	{
-		if (amount <= 0 || itemShield > 0) return;
-		karma = Math.min(karma + amount, Math.max(0, health));
-		trackKarma();
-	}
-
-	/** Apunta el pico de karma / vida para la mision. */
-	public function trackKarma()
-	{
-		if (!karmaOn || health <= 0.0001) return;
-		karmaPeak = Math.max(karmaPeak, Math.min(1, karma / health));
-	}
-
 	/** Lo que se sabe de la partida acabada para las misiones del mapa (OverworldData.takeStars, 21/12/2026). */
 	public function songStats():backend.OverworldData.SongStats
 	{
@@ -1994,7 +1969,6 @@ class PlayState extends MusicBeatState
 			health: health / 2,
 			hearts: heartsLeft,
 			gearUsed: gearStart.length > 0,
-			karma: karmaPeak,
 			combo: bestCombo,
 			bad: badHits,
 			lowest: lowestHealth / 2,
@@ -2957,7 +2931,7 @@ class PlayState extends MusicBeatState
 			}
 		}
 
-		if(!endingSong && !inCutscene && allowDebugKeys && !backend.Raymond.playing)
+		if(!endingSong && !inCutscene && allowDebugKeys && !backend.Raymond.playing && !backend.StarGamble.story)
 		{
 			if (controls.justPressed('debug_1'))
 				openChartEditor();
@@ -3282,6 +3256,7 @@ class PlayState extends MusicBeatState
 		{
 			if (skipHealthCheck && itemShield > 0) return false;
 			if (itemSavesLife()) return false;
+			if (backend.StarGamble.stage != null) return backend.StarGamble.stage.fail(); // su propia pantalla de fallo
 			var ret:Dynamic = callOnScripts('onGameOver', null, true);
 			if(ret != LuaUtils.Function_Stop)
 			{
@@ -3760,6 +3735,16 @@ class PlayState extends MusicBeatState
 			transitioning = true;
 			Mods.loadTopMod();
 			backend.Raymond.songOver(songMisses < 1);
+			return true;
+		}
+		// la de Buggy en la historia: ni record ni logros, y se queda el ultimo fotograma para lo que venga encima (backend/StarGamble)
+		if (backend.StarGamble.story && !transitioning)
+		{
+			canResync = false;
+			transitioning = true;
+			if (backend.StarGamble.stage != null) backend.StarGamble.stage.frozen = true;
+			Mods.loadTopMod();
+			backend.StarGamble.songOver(true);
 			return true;
 		}
 		if(ret != LuaUtils.Function_Stop && !transitioning)
@@ -4512,8 +4497,7 @@ class PlayState extends MusicBeatState
 		}
 		else if (curses != null && !endingSong) curses.missed(); // maldicion del endeudado: cada fallo, su EXP
 
-		if (karmaOn) addKarma(subtract * healthLoss * KARMA_MISS); // Cat Patella: el fallo no quita vida de golpe, la cobra el karma
-		else health -= subtract * healthLoss;
+		health -= subtract * healthLoss;
 		songScore -= 10;
 		itemsKnife();
 		totalPlayed++;
@@ -5151,7 +5135,7 @@ class PlayState extends MusicBeatState
 	#if ACHIEVEMENTS_ALLOWED
 	private function checkForAchievement(achievesToCheck:Array<String> = null)
 	{
-		if(chartingMode || backend.Raymond.playing) return; // con Raymond, la primera vez, ni se cuentan ni salen (el usuario, 24/12/2026)
+		if(chartingMode || backend.Raymond.playing || backend.StarGamble.story) return; // con Raymond, la primera vez, ni se cuentan ni salen (el usuario, 24/12/2026)
 
 		var usedPractice:Bool = (ClientPrefs.getGameplaySetting('practice') || ClientPrefs.getGameplaySetting('botplay'));
 		if(cpuControlled) return;

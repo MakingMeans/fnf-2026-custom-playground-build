@@ -10,21 +10,22 @@ import openfl.media.Sound;
 /**
  * Los efectos del danmaku con las reglas de Touhou 11 (decision del usuario, 23/12/2026; `docs/ANALISIS_AUDIO_DANMAKU.md`): un canal por efecto, que vuelve a
  * empezar si se repite (nunca se suma consigo mismo), una vez por fotograma aunque lo pidan cincuenta balas, y repartido entre los altavoces segun donde pasa.
- * Los volumenes salen de la tabla de `th11.exe`, 5 dB mas bajos (nuestra musica va 5 dB por debajo de la suya).
+ * Los volumenes salen de la tabla de `th11.exe`, 5 dB mas bajos (nuestra musica va 5 dB por debajo de la suya; los que van repartidos suenan 3 dB menos en el centro).
+ * Desde el 25/12/2026 **todos** son de Touhou 11 (pedido por el usuario): los que quedaban de Tales of Danmaku, cambiados con `tools/ports/touhou_sounds.py`.
  */
 class DmSound extends FlxBasic
 {
 	/** Volumen de cada efecto con la musica a 1. Los que no estan aqui no son del combate (los de los menus). */
 	static final GAIN:Map<String, Float> = [
 		'shot' => 0.14, 'bullet' => 0.09, 'bullet_ring' => 0.063, 'bullet_small' => 0.05, 'graze' => 0.23, 'item' => 0.16, 'kill' => 0.14, 'damage' => 0.29,
-		'boss_hit_low' => 0.45, 'death' => 0.23, 'boss_die' => 0.27, 'laser' => 0.32, 'mystiasweep' => 0.57, 'cannonball' => 0.5, 'mandragora' => 0.25, 'seal' => 0.48,
-		'power' => 0.32, 'bomb' => 0.4, 'masterspark' => 0.82, 'spell' => 0.25, 'boss_charge' => 1, 'capture' => 0.61, 'bomblife' => 1, 'timeout' => 0.45,
-		'timeout2' => 0.57, 'letter' => 0.35
+		'boss_hit_low' => 0.45, 'death' => 0.23, 'boss_die' => 0.27, 'beam' => 0.18, 'beam_sweep' => 0.16, 'cannon_shot' => 0.14, 'sprout' => 0.22, 'seal_go' => 0.4,
+		'turn' => 0.16, 'break' => 0.45, 'power' => 0.32, 'bomb' => 0.4, 'spark' => 0.63, 'spell' => 0.25, 'charge' => 0.56, 'capture' => 0.61, 'life' => 0.71,
+		'bomb_item' => 0.6, 'shield' => 0.36, 'timeout' => 0.45, 'timeout2' => 0.57, 'talk' => 0.08
 	];
 
 	/** Los que suenan en un sitio del campo: van en mono, que es lo unico que OpenAL sabe repartir entre los altavoces. */
-	static final PLACED:Array<String> = ['shot', 'bullet', 'bullet_ring', 'bullet_small', 'graze', 'item', 'kill', 'damage', 'boss_hit_low', 'death', 'boss_die', 'laser', 'mystiasweep',
-		'cannonball', 'mandragora', 'seal'];
+	static final PLACED:Array<String> = ['shot', 'bullet', 'bullet_ring', 'bullet_small', 'graze', 'item', 'kill', 'damage', 'boss_hit_low', 'death', 'boss_die', 'beam', 'beam_sweep',
+		'cannon_shot', 'sprout', 'seal_go', 'turn', 'break'];
 
 	/** En el borde del campo, unos 9 dB menos en el altavoz del otro lado. */
 	static inline final MAX_PAN:Float = 0.3;

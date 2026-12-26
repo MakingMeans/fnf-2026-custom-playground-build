@@ -182,7 +182,7 @@ class MarioPauseSubState extends MusicBeatSubstate
 	function changeSelection(change:Int)
 	{
 		curSelected = FlxMath.wrap(curSelected + change, 0, items.length - 1);
-		FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+		FlxG.sound.play(Paths.sound('mario_madness/pause_scroll'), 0.4); // el de su mod
 		for (i => button in buttons)
 		{
 			var on:Bool = i == curSelected;

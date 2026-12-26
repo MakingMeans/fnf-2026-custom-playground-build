@@ -4,7 +4,6 @@ import flixel.FlxSubState;
 import objects.Character;
 import objects.StrumNote;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
-import states.stages.GorefieldStage.GorefieldGameOver;
 import states.stages.objects.BackgroundImageLoader;
 import states.stages.objects.GorefieldTrail;
 import substates.GameOverSubstate;
@@ -66,8 +65,8 @@ typedef GodSprite =
  * tocaba a jippi (no la tiene), asi que no se veia; el conversor quita ese evento y aqui la hace godfield-alto al entrar
  * (`TRANSFORMS`; revision del usuario, 16/12/2026).
  * Fallos del mod que se mantienen como se veian:
- *  - El sonido de muerte de Godfield solo con el primer BF (stage_gameovers.hx solo conocia god-nermal); con los demas,
- *    el de Psych por defecto (`GODFIELD_SOUND_FIRST_BF_ONLY`). El personaje del game over es siempre godnermaldeath.
+ *  - El personaje del game over es siempre godnermaldeath, y su sonido, el de Godfield en todas las fases: stage_gameovers.hx solo
+ *    nombra al primer BF, pero `lossSFX` es de PlayState y se queda puesto (hasta el 25/12/2026 sonaba el de Psych desde la segunda fase).
  * No se portan: el cuadro del easter egg (paintings.hx), el pixelado que el mod tenia comentado, cutscene.mp4 y los
  * creditos del final (solo modo historia).
  */
@@ -80,17 +79,12 @@ class CataclysmStage extends GorefieldStage
 	static inline final ICONS:String = 'gorefield/icons/';
 	static inline final HIDDEN:Float = 0.0000001; // alpha de los sprites de fases futuras en el XML
 	static inline final DEATH_CHAR:String = 'cataclysm-death';
-	static inline final FIRST_BF:String = 'cataclysm-nermal';
-	static inline final DEFAULT_DEATH_SOUND:String = 'fnf_loss_sfx'; // gameOverSFX de Codename
 	/** Pasos 4369-5136: BF pegado a la mano de ultragodfield. */
 	static inline final GLUE_STEP:Int = 4369;
 	/** nermal-messiah-trans (solo tiene "transition"): sus notas no cantan (en Codename las animaciones que faltan no hacen nada). */
 	static inline final TRANS_START:Float = 407513;
 	static inline final TRANS_END:Float = 410974;
 	static inline final INTRO_TIMEOUT:Float = 5;
-
-	/** Sonido de muerte de Godfield solo con god-nermal, como el mod (false = con todos los BF de la cancion). */
-	public static var GODFIELD_SOUND_FIRST_BF_ONLY:Bool = true;
 
 	/** Imagenes de la fase 1 (las precarga LoadingState: "preload" del JSON del escenario). */
 	static final PHASE1_IMAGES:Array<String> = [IMAGES + 'BG_GOD', IMAGES + 'ANGEL_BG', IMAGES + 'ALO', IMAGES + 'black_vignette'];
@@ -788,9 +782,6 @@ class CataclysmStage extends GorefieldStage
 	{
 		if (hud != null) hud.reloadIcons();
 		GameOverSubstate.characterName = DEATH_CHAR;
-		var custom:GorefieldGameOver = Std.downcast(GameOverSubstate.custom, GorefieldGameOver);
-		if (custom != null)
-			custom.soundOverride = (GODFIELD_SOUND_FIRST_BF_ONLY && boyfriend != null && boyfriend.curCharacter != FIRST_BF) ? DEFAULT_DEATH_SOUND : null;
 	}
 
 	// ------------------------------------------------------------------ eventos

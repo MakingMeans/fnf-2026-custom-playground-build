@@ -449,6 +449,11 @@ def write_hud():
         image('UI', key)
     for color in ('green', 'blue', 'purple', 'red'):
         image('UI', 'guitarOverlays/' + color)
+    # el SICK y el combo del fork (states/stages/extras/IndieHud.hx)
+    for key in ('sick', 'good', 'bad', 'shit'):
+        image('UI', 'ratings/' + key)
+    for key in ['comboSpr'] + ['num%d' % i for i in range(10)]:
+        image('UI', 'combos/' + key)
     write_icons()
 
 
@@ -562,7 +567,7 @@ def write_sounds():
         print(lib, name, cn.convert_audio(path, out))
 
 
-VIDEO_NAMES = ['doubleDown', 'finaleOne', 'doubleDownMad', 'bendyScream']
+VIDEO_NAMES = ['doubleDown', 'finaleOne', 'doubleDownMad', 'bendyScream', 'finalScream']
 
 
 def write_videos():

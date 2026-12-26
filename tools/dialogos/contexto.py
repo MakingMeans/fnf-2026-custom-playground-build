@@ -117,7 +117,24 @@ RAYMOND = [
     ('La caída del puente', [
         s('fall_closed', 'Cerraste el juego mientras caías', 'Al volver a abrirlo, antes de «Cayendo a oscuras».', '', '', caja='caida'),
         s('fall_dark', 'Cayendo a oscuras', 'Al romperse el puente de W12. Solo se ve a BF cayendo entre estrellas.', 'Pasa una sola vez.', '-raymond fall', caja='caida'),
-        s('fall', 'Cayendo con ella', 'A continuación, ya con ella a la vista. Al acabar se ríe y se vuelve al menú principal.', '', '-raymond fall'),
+        s('fall', 'Cayendo con ella', 'A continuación, ya con ella a la vista.', '', '-raymond fall'),
+        s('fall_plan', 'Le va a quitar las estrellas', 'A continuación: se queja de que el jugador le estorba y cuenta su idea. {STARS} son las que lleva.', '', '-raymond fall'),
+        s('fall_buggy', 'Llama a Buggy', 'Con la pantalla a oscuras, solo su voz. Al acabar empieza Star Gamble.', '', '-raymond fall', caja='caida'),
+        s('fall_again', 'Vuelves a caer', 'En vez de todo lo anterior: solo su voz, y otra vez Star Gamble.', 'Si ya se jugó Star Gamble y se salió o se perdió.', '', caja='caida'),
+        s('fall_buggy_back', 'Cerraste el juego en mitad de Star Gamble', 'Al volver a abrirlo. Después, Star Gamble desde el principio.', '', '', caja='caida'),
+    ]),
+    ('El incendio de W13', [
+        s('world_fire', 'Se harta de que llegues tan lejos', 'En W13, al ir hacia Thermal Shock o de la estrella a Hellbent (lo que pase primero), con el volcán apagado: habla ella, sin dibujo ni nombre: solo el color de su letra y su voz. Al acabar empieza el fuego.',
+          'Una sola vez, después de la caída del puente.', '-practice -overworld world13 -event ray', caja='casa'),
+        s('world_fire_end', 'Ya no se apaga', 'Con el mundo entero ardiendo. Se queda así para siempre.', '', '-practice -overworld world13 -event ray', caja='casa'),
+    ]),
+    ('La entrada de Hakurei II (Lost World)', [
+        s('platform_hakurei', 'Llega andando', 'Al final del nivel de plataformas del castillo, en el camino largo antes de la puerta: barras negras y sale ella, dibujada como en SMW. Después se va por donde vino y salta al vacío.',
+          'Cada vez que se llega a ese sitio antes de cruzar la puerta. Cada frase puede llevar una postura: idle, front, back o up.', '-practice -platform hakurei -platform-at 160'),
+    ]),
+    ('Sales del juego (EXIT, en el menú)', [
+        s('exit_first', 'La primera vez', 'Al elegir EXIT en el menú principal y decir que sí. Solo su voz; después se cierra el juego.', 'Con la primera sesión terminada.', '', caja='visita'),
+        s('exit', 'Las demás veces', 'Lo mismo. Una sola frase, sin repetir hasta que las ha dicho todas.', 'Con la primera sesión terminada.', '', 'azar', 'visita'),
     ]),
     ('La luz de casa (W1)', [
         s('house_light', 'La luz de casa', 'En W1, al volver andando desde W3X: atardece, se enciende la ventana de la casa y habla ella, sin dibujo ni nombre: solo el color de su letra y su voz.',
@@ -133,6 +150,11 @@ RAYMOND = [
           'Con 200 o más, la primera vez. Es la condición escondida: cada final malo hay que verlo al menos una vez.', '-raymond survive -raymond-phase 9 -power 200'),
         s('survive_cheated', 'Ya no puede hacer trampas', 'Detrás de cualquiera de las tres. Este danmaku ya se puede ganar.', 'Con 200 o más y con el BAD ENDING 1 ya visto.', '-raymond survive -raymond-phase 9 -power 200 -raymond-seen 1'),
         s('survived', 'Has sobrevivido', 'Al ganar ese danmaku.', '', '-raymond survived'),
+    ]),
+    ('Final secreto: llegas maldito', [
+        s('cursed', 'Llegas a Broken Reality con una maldición', 'Al entrar en el nodo del castillo de W13: no deja ni cantar. Lleva al SECRET BAD ENDING 5 y se vuelve al mapa, aún con la maldición.', 'Con cualquier maldición encima, la primera vez.',
+          '-practice -overworld world13 -node castillo-bowser -cursed sick'),
+        s('cursed_again', 'Vuelves a llegar maldito', 'En vez de la anterior.', 'Desde la segunda vez.'),
     ]),
     ('Final: Unbeatable y el código', [
         s('code', 'Has ganado la última canción', 'Al ganar Unbeatable.', 'La primera vez.', f'-raymond code -raymond-type KEY -power 400 -keys shutdown_note,{FINAL} -raymond-seen 12'),
@@ -167,22 +189,26 @@ RAYMOND = [
         s('talk_back', 'Vuelves con el TASK KILLER', 'Al volver desde el nodo de Unbeatable, sin repetir la charla.', 'Con el TASK KILLER.', f'-raymond talk -power 400 -keys {FINAL},task_killer -raymond-seen 123 -raymond-back'),
     ]),
     ('Los finales', [
-        s('ending1', 'BAD ENDING 1, sobre negro', 'Al perder el danmaku de Broken Reality, antes de la lámina.', 'Sin estrellas bastantes.', '-raymond ending1'),
+        s('ending1', 'BAD ENDING 1, sus frases', 'Al perder el danmaku de Broken Reality, con una viñeta por frase, antes del rótulo.', 'Sin estrellas bastantes.', '-raymond ending1'),
         s('ending1_cheat', 'BAD ENDING 1, con trampas', 'En vez de la anterior.', 'Si había estrellas bastantes y le hizo trampas.'),
-        s('ending1_card', 'BAD ENDING 1, el rótulo', 'Bajo la lámina: título, nombre del final, pista y la pista que sale si hizo trampas. Son siempre cuatro líneas.', '', '-raymond ending1', caja='rotulo'),
-        s('ending2', 'BAD ENDING 2, sobre negro', 'Al perder You Are, antes de la lámina.', 'Sin estrellas bastantes.', '-raymond ending2'),
+        s('ending1_card', 'BAD ENDING 1, el rótulo', 'Bajo la última viñeta: título, nombre del final, pista y la pista que sale si hizo trampas. Son siempre cuatro líneas.', '', '-raymond ending1', caja='rotulo'),
+        s('ending2', 'BAD ENDING 2, sus frases', 'Al perder You Are, con una viñeta por frase, antes del rótulo.', 'Sin estrellas bastantes.', '-raymond ending2'),
         s('ending2_cheat', 'BAD ENDING 2, con trampas', 'En vez de la anterior.', 'Si lo tenía todo y le hizo trampas.'),
         s('ending2_keys', 'BAD ENDING 2, por los objetos', 'En vez de la anterior.', 'Si se llega desde el código y faltaba alguno de los cuatro objetos.'),
-        s('ending2_card', 'BAD ENDING 2, el rótulo', 'Bajo la lámina: título, nombre del final, pista y la pista que sale si hizo trampas. Son siempre cuatro líneas.', '', '-raymond ending2', caja='rotulo'),
-        s('ending3', 'BAD ENDING 3, sobre negro', 'Tras la última charla, antes de la lámina.', 'Sin el TASK KILLER.', '-raymond ending3'),
+        s('ending2_card', 'BAD ENDING 2, el rótulo', 'Bajo la última viñeta: título, nombre del final, pista y la pista que sale si hizo trampas. Son siempre cuatro líneas.', '', '-raymond ending2', caja='rotulo'),
+        s('ending3', 'BAD ENDING 3, sus frases', 'Tras la última charla, con una viñeta por frase, antes del rótulo.', 'Sin el TASK KILLER.', '-raymond ending3'),
         s('ending3_cheat', 'BAD ENDING 3, con trampas', 'En vez de la anterior.', 'Si llevaba el TASK KILLER y le hizo trampas («en uso»).'),
-        s('ending3_card', 'BAD ENDING 3, el rótulo', 'Bajo la lámina: título, nombre del final, pista y la pista que sale si hizo trampas. Son siempre cuatro líneas.', '', '-raymond ending3', caja='rotulo'),
-        s('good_card', 'GOOD ENDING, el rótulo', 'Bajo la lámina del final bueno: título, nombre y frase. Son siempre tres líneas.', '', '-raymond good', caja='rotulo'),
+        s('ending3_card', 'BAD ENDING 3, el rótulo', 'Bajo la última viñeta: título, nombre del final, pista y la pista que sale si hizo trampas. Son siempre cuatro líneas.', '', '-raymond ending3', caja='rotulo'),
+        s('ending4', 'SECRET BAD ENDING, Buggy', 'Al perder Star Gamble y decir que sí a GIVE UP?, con una viñeta por frase, antes del rótulo. Después BF vuelve a estar antes del puente.', 'Rendirse en Star Gamble.', '-raymond ending4'),
+        s('ending4_card', 'SECRET BAD ENDING, Buggy, el rótulo', 'Bajo la última viñeta: título, nombre del final y pista. Son siempre tres líneas.', '', '-raymond ending4', caja='rotulo'),
+        s('ending5', 'SECRET BAD ENDING, la maldición', 'Después de «Llegas a Broken Reality con una maldición», con una viñeta por frase, antes del rótulo.', '', '-raymond ending5'),
+        s('ending5_card', 'SECRET BAD ENDING, la maldición, el rótulo', 'Bajo la última viñeta: título, nombre del final y pista. Son siempre tres líneas.', '', '-raymond ending5', caja='rotulo'),
+        s('good_card', 'GOOD ENDING, el rótulo', 'Bajo la viñeta del final bueno: título, nombre y frase. Son siempre tres líneas.', '', '-raymond good', caja='rotulo'),
     ]),
 ]
 
 # secciones de script.json con un numero fijo de lineas: no se pueden anadir ni borrar
-FIJAS = {'ending1_card', 'ending2_card', 'ending3_card', 'good_card'}
+FIJAS = {'ending1_card', 'ending2_card', 'ending3_card', 'ending4_card', 'ending5_card', 'good_card'}
 
 # ---------------------------------------------------------------------------------------------- acts.json
 ACTOS = [
@@ -200,7 +226,7 @@ ACTOS = [
         s('left_fight', 'Te fuiste a mitad de un danmaku', 'Viene de visita al abrir el juego.', 'Si se cerró el juego en un danmaku: la primera vez siempre y después una de cada tres.', '-raymond visit -raymond-phase 9 -left fight', 'azar', 'visita'),
         s('left_visit', 'Le cerraste la puerta', 'Vuelve a visitar al abrir el juego.', 'Si se cerró durante una visita suya, la primera vez.', '', caja='visita'),
         s('left_visit_again', 'Le cerraste la puerta otra vez', 'Vuelve a visitar al abrir el juego.', 'Desde la segunda vez.', '', caja='visita'),
-        s('left_grab', 'Cerraste la ventana que tenía en las manos', 'Viene de visita al abrir el juego. El evento se repetirá.', 'Si se cerró durante el evento del mapa en que agarra la ventana.', '', caja='visita'),
+        s('left_fire', 'Cerraste mientras ardía W13', 'Viene de visita al abrir el juego. El evento se repetirá.', 'Si se cerró durante el incendio de W13.', '', caja='visita'),
         s('box_closed_shop', 'Cierras su programa (Key Card)', 'En el momento, mientras espera la Key Card.', '', '', 'primera', 'opciones'),
         s('box_closed_code', 'Cierras su programa (código)', 'En el momento, mientras espera el código que la apaga.', '', '', 'primera'),
     ]),
@@ -255,17 +281,14 @@ TIENDA = {
     'idle': ('Menú principal', 'Vuelves al menú', 'Al volver al menú principal desde otra lista.', '', 'azar'),
     'leave': ('Menú principal', 'Se despide', 'Al elegir LEAVE.', '', 'azar'),
     'buy': ('Comprar', 'Mientras miras lo que vende', 'Al abrir BUY.', '', 'azar'),
-    'nothing': ('Comprar', 'No le queda nada', 'Al abrir BUY.', 'Si ya se ha comprado todo.', 'azar'),
+    'nothing': ('Vender', 'No llevas nada', 'Al abrir SELL.', 'Con la bolsa vacía.', 'azar'),
     'not_yet': ('Comprar', 'Te falta star power', 'Al elegir algo que pide más star power del que se tiene.', '', 'azar'),
     'poor': ('Comprar', 'No te llega la EXP', 'Al elegir algo sin EXP bastante.', '', 'azar'),
     'full': ('Comprar', 'Bolsa llena', 'Al comprar sin sitio en la bolsa. Ofrece vender algo.', '', 'azar'),
-    'ask_many': ('Comprar', '¿Cuántos?', 'Al elegir algo que se puede comprar varias veces.', '', 'azar'),
-    'ask_one': ('Comprar', '¿Seguro? (uno)', 'Antes de pagar una sola cosa.', '', 'azar'),
-    'ask_some': ('Comprar', '¿Seguro? (varios)', 'Antes de pagar varias iguales.', '', 'azar'),
     'bought': ('Comprar', 'Has comprado algo', 'Al pagar.', '', 'azar'),
     'bought_glitched': ('Comprar', 'Has comprado el objeto glitcheado', 'Al pagar el objeto glitcheado: cuenta para qué sirve el TASK KILLER.', '', 'seguidas'),
     'sell': ('Vender', 'Mientras miras qué vender', 'Al abrir SELL.', '', 'azar'),
-    'pure': ('Vender', 'No llevas nada', 'Al abrir SELL.', 'Con la bolsa vacía.', 'azar'),
+    'pure': ('Rezar', 'No llevas ninguna maldición', 'Al abrir PRAY.', 'Si ya ha caído alguna alguna vez, pero ahora no se lleva ninguna.', 'azar'),
     'ask_sell': ('Vender', '¿Seguro que lo vendes?', 'Antes de vender algo.', '', 'azar'),
     'sold': ('Vender', 'Has vendido algo', 'Al vender.', '', 'azar'),
     'pray': ('Rezar', 'Mientras eliges qué quitar', 'Al abrir PRAY.', 'Si se lleva alguna maldición de las que quita.', 'azar'),
@@ -302,10 +325,10 @@ TIENDAS = {'gaster_w3': ('gaster', 'W3', True), 'gaster_w0': ('gaster', 'W0', Tr
 ROTULOS = {  # `words` de cada tienda: donde sale
     'buy': 'Bajo BUY, en el menú', 'sell': 'Bajo SELL, en el menú', 'pray': 'Bajo PRAY, en el menú', 'talk': 'Bajo TALK, en el menú', 'leave': 'Bajo LEAVE, en el menú',
     'cheap': 'Al comprar algo que le gusta (más barato)', 'dear': 'Al comprar algo que no le gusta (más caro)', 'wants': 'Al vender algo que quiere', 'dislikes': 'Al vender algo que no quiere',
-    'sell_on': 'Al vender algo que se lleva puesto', 'sell_unique': 'Al vender algo que no se repite', 'sell_normal': 'Al vender lo demás', 'sell_again': 'Al vender, para confirmar',
+    'sell_on': 'Al vender algo que se lleva puesto', 'sell_unique': 'Al vender algo que no se repite', 'sell_again': 'Al vender, para confirmar',
     'not_mine': 'En PRAY, junto a una maldición que no quita', 'ask': 'En PRAY, a quién hay que ir por esa maldición', 'no': 'La opción «no»', 'yes': 'La opción «sí»', 'no_back': 'La opción de volver',
-    'yes_sell': 'Con la bolsa llena, ir a vender', 'yes_many': 'Al elegir cuántos, confirmar', 'hints': 'El tema de las pistas, en TALK', 'buy_it': 'Título de «¿lo compras?»', 'sell_it': 'Título de «¿lo vendes?»',
-    'pray_it': 'Título de «¿rezas?»', 'how_many': 'Título de «¿cuántos?»', 'full': 'Título de «bolsa llena»', 'duel_title': 'Título del reto', 'duel_name': 'Nombre del reto', 'duel_no': 'Rechazar el reto',
+    'yes_sell': 'Con la bolsa llena, ir a vender', 'hints': 'El tema de las pistas, en TALK', 'buy_it': 'Título de «¿lo compras?»', 'sell_it': 'Título de «¿lo vendes?»',
+    'pray_it': 'Título de «¿rezas?»', 'full': 'Título de «bolsa llena»', 'duel_title': 'Título del reto', 'duel_name': 'Nombre del reto', 'duel_no': 'Rechazar el reto',
     'duel_yes': 'Aceptar el reto', 'challenge': 'El tema del reto, en TALK', 'challenge_text': 'Bajo el tema del reto, en TALK',
 }
 QUIZ = {'ask': ('Hace una pregunta', 'Con cada pregunta que no lleva comentario propio.', 'azar'), 'right': ('Aciertas', 'Al acertar una pregunta.', 'azar'), 'wrong': ('Fallas', 'Al fallar una pregunta.', 'azar'),
@@ -336,7 +359,6 @@ CODIGO = [
     ('mapa', 'Eventos del mapa', 'La cereza', 'femme', 'En W5, al ir de Prey al bar: el mundo se tambalea y la mano de Infemme levanta a BF creyendo que es una cereza.', 'Una sola vez.', 'objects/events/CherryHand.hx', 'for', '-practice -overworld world5 -event w5'),
     ('mapa', 'Eventos del mapa', 'Código de vestimenta', 'tetoling', 'En W6, al ir de Bad Apple a la tienda: Tetoling pone taladros a los árboles, al castillo y a BF.', 'Una sola vez.', 'objects/events/DressCode.hx', 'line', '-practice -overworld world6 -event w6'),
     ('mapa', 'Eventos del mapa', 'Los decorados', 'phanes', 'En W8, al pasar de Larping the Rooms: las palmeras caen como cartón, Spongephanes grita y todo se levanta.', 'Una sola vez.', 'objects/events/CardboardSet.hx', 'for', '-practice -overworld world8 -event w8'),
-    ('mapa', 'Eventos del mapa', 'Agarra la ventana', 'raymond', 'En W13 o en el primer paseo por W14: Raymond coge la ventana del juego, la sacude y la pone del revés.', 'Una sola vez, después de la caída del puente y antes del final bueno.', 'objects/events/WindowGrab.hx', 'say', '-practice -overworld world13 -event ray -ray-drawn'),
     ('almas', 'Lo que contestan', 'La voz se corta', 'alma', 'Al volver al mapa después de ganar una canción en SOUL.', 'Si se fallaron más de 5 flechas negras.', 'substates/SoulTalkSubState.hx', 'lista:lines = lost', ''),
     ('resto', 'Avisos', 'BEFORE YOU START', 'nadie', 'Antes que nada, la primera vez que se abre el juego: aceptar o cerrar.', 'Una sola vez.', 'states/NoticeState.hx', 'lista:TEXT', '-practice -title -notice'),
     ('resto', 'Tutoriales del mapa', 'Los once tutoriales', 'nadie', 'En el mapa, cada uno la primera vez que hace falta (el mapa, estrellas, cartas, objetos, castillos, maldiciones, tiendas, key items, lista de niveles, remixes y mapa del mundo). Se releen en HELP.', '', 'substates/OverworldTutorialSubState.hx', 'casos', '-practice -overworld world1 -tutorial 1'),
@@ -350,7 +372,7 @@ PAGINAS = [
 
 # campos que no son dialogos, para que la comprobacion no los eche en falta
 IGNORAR = {'staff_roll.json': {'_', 'offMap', 'raymond'}, 'mischief.json': {'mark', 'desktop'}, 'acts.json': {'chat_again'}, 'characters.json': {'files', 'back', 'shop', 'raymond_deleted', 'host', 'guest', 'chats'},
-           'tienda': {'owner', 'base', 'music', 'volume', 'first', 'return', 'talk', 'lines', 'words'}}
+           'tienda': {'owner', 'base', 'music', 'volume', 'first', 'return', 'talk', 'lines', 'words', 'items'}}
 
 # lo que hace cada accion que puede llevar una frase
 ACCIONES = {
@@ -359,6 +381,7 @@ ACCIONES = {
     'double': 'saca el cartel del doble o nada', 'stake_win': 'añade lo que se gana', 'stake_lose': 'añade lo que se pierde', 'soul_red': 'enseña el alma del jugador', 'soul_six': 'enseña las seis almas',
     'souls_off': 'esconde las almas', 'open_shop': 'abre su web', 'note': 'deja la carta en su carpeta', 'close_box': 'cierra la ventana de los candados', 'curse': 'enseña la maldición que cae',
     'curse_off': 'quita la ficha de la maldición', 'snatch': 'alarga la mano y se queda con la carta', 'desktop': 'deja las notas en el escritorio', 'steam': 'cierra Steam', 'cast': 'desde aquí la maldición ya cae aunque se cierre el juego',
+    'idle': 'se queda de perfil, mirando a BF', 'front': 'mira hacia la pantalla', 'back': 'se pone de espaldas', 'up': 'mira hacia arriba',
 }
 
 # los huecos: que ponen y lo mas largo que pueden llegar a ser (para medir si cabe)

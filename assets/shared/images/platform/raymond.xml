@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="raymond.png">
+	<SubTexture name="idle0000" x="0" y="0" width="16" height="29" frameX="-2" frameY="-1" frameWidth="20" frameHeight="30"/>
+	<SubTexture name="walk0000" x="17" y="0" width="16" height="29" frameX="-2" frameY="-1" frameWidth="20" frameHeight="30"/>
+	<SubTexture name="walk0001" x="34" y="0" width="16" height="29" frameX="-2" frameY="-1" frameWidth="20" frameHeight="30"/>
+	<SubTexture name="walk0002" x="51" y="0" width="16" height="29" frameX="-2" frameY="-1" frameWidth="20" frameHeight="30"/>
+	<SubTexture name="up0000" x="68" y="0" width="16" height="29" frameX="-2" frameY="-1" frameWidth="20" frameHeight="30"/>
+	<SubTexture name="front0000" x="85" y="0" width="17" height="29" frameX="-1" frameY="-1" frameWidth="20" frameHeight="30"/>
+	<SubTexture name="back0000" x="103" y="0" width="17" height="29" frameX="-1" frameY="-1" frameWidth="20" frameHeight="30"/>
+	<SubTexture name="jump0000" x="0" y="30" width="18" height="30" frameX="-1" frameY="0" frameWidth="20" frameHeight="30"/>
+	<SubTexture name="fall0000" x="19" y="30" width="17" height="30" frameX="-1" frameY="0" frameWidth="20" frameHeight="30"/>
+	<SubTexture name="duck0000" x="37" y="30" width="17" height="16" frameX="-1" frameY="-14" frameWidth="20" frameHeight="30"/>
+</TextureAtlas>

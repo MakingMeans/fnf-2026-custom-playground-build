@@ -42,10 +42,10 @@ class HeatwaveStage extends DustinStage
 	static inline final TICK:Float = 1 / 30;
 	static inline final SOUL_SPEED:Float = 5.89;
 	static inline final INVIS_TIME:Float = 2 / 3;
-	static inline final BOMB_DAMAGE:Float = 0.1;
-	static inline final BOMB_BLAST_DAMAGE:Float = 0.1;
-	static inline final BLASTER_DAMAGE:Float = 0.3;
-	static inline final BONE_WALL_DAMAGE:Float = 0.1;
+	static inline final BOMB_DAMAGE:Float = 0.3; // los golpes, mas fuertes que en el mod (0,1, y el Blaster 0,3) desde el 25/12/2026: lo pidio el usuario
+	static inline final BOMB_BLAST_DAMAGE:Float = 0.3;
+	static inline final BLASTER_DAMAGE:Float = 0.5;
+	static inline final BONE_WALL_DAMAGE:Float = 0.3;
 	static inline final BONE_FORGIVENESS:Float = 2;
 	static inline final BULLET_SPEED:Float = 17;
 	static inline final BULLET_COOLDOWN:Float = 1 / 3;
@@ -1164,7 +1164,7 @@ class HeatwaveStage extends DustinStage
 				arrowKey.visible = true;
 			case 62:
 				lyrics.event(['Enable text history (On, Off)', '32', 0xFFFFFFFF, false]);
-				var press:String = 'PRESS ' + backend.InputFormatter.actionName('dodge').toUpperCase();
+				var press:String = 'PRESS ' + backend.InputFormatter.actionName('soul_shoot').toUpperCase();
 				lyrics.event(['Set Color', press, 0xFFFFFF00, false]);
 				lyrics.event(['Add Text', press, 0xFFFFFF00, false]);
 			case 63:
@@ -1235,12 +1235,12 @@ class HeatwaveStage extends DustinStage
 	function updateBattle(elapsed:Float)
 	{
 		if (!battleOn) return;
-		if (Controls.instance.justPressed('dodge')) justPressedShot = true;
+		if (Controls.instance.justPressed('soul_shoot')) justPressedShot = true;
 		// el indicador de las flechas sigue al alma hasta que se pulsa una
 		if (arrowKey.visible)
 		{
 			var c:Controls = Controls.instance;
-			if (c.justPressed('note_left') || c.justPressed('note_right') || c.justPressed('note_up') || c.justPressed('note_down'))
+			if (c.justPressed('soul_left') || c.justPressed('soul_right') || c.justPressed('soul_up') || c.justPressed('soul_down'))
 				arrowKey.visible = false;
 			arrowKey.x = soulX - 15;
 			arrowKey.y = soulY - 8;
@@ -1276,10 +1276,10 @@ class HeatwaveStage extends DustinStage
 		var c:Controls = Controls.instance;
 		if (!play.paused)
 		{
-			if (c.pressed('note_left')) soulX -= SOUL_SPEED;
-			if (c.pressed('note_right')) soulX += SOUL_SPEED;
-			if (c.pressed('note_up')) soulY -= SOUL_SPEED;
-			if (c.pressed('note_down')) soulY += SOUL_SPEED;
+			if (c.pressed('soul_left')) soulX -= SOUL_SPEED;
+			if (c.pressed('soul_right')) soulX += SOUL_SPEED;
+			if (c.pressed('soul_up')) soulY -= SOUL_SPEED;
+			if (c.pressed('soul_down')) soulY += SOUL_SPEED;
 		}
 		clampSoul();
 		placeSoul();

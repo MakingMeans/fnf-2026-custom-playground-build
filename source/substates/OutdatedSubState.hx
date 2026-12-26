@@ -2,6 +2,7 @@ package substates;
 
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
+import backend.MenuSfx;
 
 import states.MainMenuState;
 import states.TitleState;
@@ -55,7 +56,8 @@ class OutdatedSubState extends MusicBeatSubstate
 			}
 			if(leftState)
 			{
-				FlxG.sound.play(Paths.sound('cancelMenu'));
+				if (controls.ACCEPT) MenuSfx.ok();
+				else MenuSfx.back();
 				FlxTween.tween(bg, { alpha: 0.0 }, 0.9, { ease: FlxEase.sineOut });
 				FlxTween.tween(warnText, {alpha: 0}, 1, {
 					ease: FlxEase.sineOut,

@@ -39,10 +39,14 @@ Todos escriben en `assets/shared/...`. "Copia a builds" = copia lo generado a `e
 | `song_blocks.py` | Los bloques «!» de cada canción (`specs/cards.md`, «Bloques»): de paso de la canción a milisegundos, con un carril sin notas cerca | los charts (`data/<canción>/`) | `data/song_blocks.json` | — | — | sí | Los bloques, en `BLOCKS` del script. |
 | `vocaloid_combo_side.py` | No genera nada: mide a qué lado de las flechas deja más sitio cada vídeo del Vocaloid Pack para el SICK!! y escribe la lista | `videos/vocaloid/*.mp4` (16 fotogramas, ffmpeg de Krita) | (consola: `COMBO_RIGHT` para `VocaloidVideoStage`) | — | numpy, Pillow | no | |
 | `build_achievements.py` | Los dibujos de los logros nuevos, trazados como los de Psych (`specs/title-and-menu.md`) | por código; la fuente `ddto-riffic` | `images/achievements/` | `--out DIR` | Pillow | sí | Los de un mundo: su color en `WORLD`. |
-| `build_w6_w7_art.py`, `build_w8_w9_art.py` | Los dibujos y sonidos propios de las mecánicas de W6 a W9 (`specs/songs.md`) | por código; las flechas, de la skin M1KU | `images/w6` a `w9`, `sounds/w6` a `w9` | — | Pillow, numpy, ffmpeg de Krita | sí | |
+| `build_w6_w7_art.py`, `build_w8_w9_art.py` | Los dibujos y sonidos propios de las mecánicas de W6 a W9 (`specs/songs.md`) | por código; las flechas, de las de siempre | `images/w6` a `w9`, `sounds/w6` a `w9` | — | Pillow, numpy, ffmpeg de Krita | sí | |
+| `build_ring_note_sound.py` | El sonido de las notas de anillo (`specs/songs.md`) | por código | `sounds/ring_note.ogg` | — | numpy, ffmpeg de Krita | sí | |
 | `build_exe_icon.py` | El icono del ejecutable (夜, la opción A de la maqueta 08) | por código | `art/icons/icon16/32/64/OG.png` | — | Pillow | sí (hay que recompilar) | Los de antes, guardados fuera del repo. |
 | `build_cards.py` | Cartas, botones y salas de los interruptores, cuadro del tutorial y flechas negras (`specs/cards.md`) | `art/overworld_source/smw_switch_palace.png` (botón, bloques y sala), `QE/mamami/assets/`, `QE/dustin/mods/dustin/` (BF y ENTER del cuadro, corazón y sonidos) | `images/cards/`, `images/overworld/tutorial/`, `images/noteSkins/BLACK_NOTE_assets.*`, `sounds/cards/` | `--preview` (lámina en `%TEMP%`) | Pillow | sí | Las cartas están dibujadas en el script; `ROOM_MARGIN` y las medidas de la sala, también en `SwitchRoomState`. |
 | `build_items.py` | Los objetos del inventario, la nota con un código, las estrellas y las piezas del menú previo (`specs/items.md`) | por código; el nodo de `secret_path`, de `images/overworld/level_dot` | `images/items/` | — | Pillow | sí |
+| `build_platform_levels.py`, `build_platform_tiles.py`, `build_platform_backs.py`, `build_platform_art.py` | Los niveles de plataformas, su suelo, sus fondos y sus piezas y sonidos (`specs/platforming.md`) | `art/platform_source/`; el BF pixel y los sonidos, de `power-star-archives` | `data/platform/`, `images/platform/`, `sounds/platform/` | — | Pillow | sí | Tras tocar un nivel, `python tools/platform_check/check.py` |
+| `build_world13_cold.py` | W13 antes del incendio: suelo frío, hogueras y castillo apagados, y los sonidos del fuego (`specs/map-events.md`) | `world13.json` y sus dibujos; `ogmod` y `mamami` | `images/overworld/world13_cold/`, `sounds/events/fire_*` | — | Pillow, ffmpeg de Krita | sí | Repetirlo si se cambia el suelo de W13 |
+| `build_raymond_endings.py` | Las 18 viñetas de los finales de Raymond (`specs/raymond.md`) | dibujos de Raymond, de BF, de Buggy y de los objetos | `images/raymond/endings/` | `<hoja.png>`: solo la lámina con todas | Pillow | sí | |
 | `build_quake_sound.py` | El ruido del terremoto de W2X, sintetizado | — | `sounds/overworld/quake.ogg` | — | numpy, ffmpeg de Krita | sí | Sus tiempos son los de `QUAKE_*` de `OverworldState`: si cambian, cambiar los dos. |
 | `world_preview.py` | Vista previa de un mundo tal como se ve en el juego (todo abierto, sin llaves, escala x3) | el juego compilado en debug | `art/world_previews/<mundo>.png`, `region_<región>.png` (x2) | `<mundo> [...]`, `--region main`, `--all` | Pillow | no (usa copias `zz_<mundo>.json` en la build y las borra) | Tras regenerar un mundo no hace falta recompilar si sus atlas ya existían en la build. |
 | `build_star_world.py` | **Obsoleto, no ejecutar** (star_world se borró el 07/12/2026): mundo de las estrellas (`star_world`, Star Road de MM) | `QE/mamami/assets/images/warpzone/3`, `.../music/warpzone/3.ogg` | `overworlds/star_world.json`, `images/overworld/star_world/` (tiles, props), `backgrounds/star_sky`, `music/overworld/star_world.ogg` (solo si falta) | `[preview.png]`, `--dry-run`, `--force` | Pillow, numpy | sí | Música real = Touhou (`touhou_music.py`). |
@@ -159,23 +163,15 @@ Todos: primer argumento opcional = carpeta del mod (por defecto la indicada); es
 | `run_releaseshots.ps1` | Abre la **release** en una canción (botplay, `-mute`) y captura la ventana cada N segundos: para ver en el contador si un tramo que el probador (debug) da por lento también lo es en la release. Ver `docs/guides/testing.md`. |
 | `run_playtest.ps1` | Prueba jugable automática del overworld (`-playtest`, mundos `zz_demo*`). Ver `docs/guides/testing.md`. No ejecutarla sin permiso del usuario. |
 
-## Lanzadores .bat (raíz)
+## Lanzadores .bat
 
-Ejecutarlos con ruta absoluta desde cmd/PowerShell (desde Git Bash fallan los nombres relativos).
+La lista, en `testing.md`, «Lanzadores `.bat`»: en la raíz, los seis que él usa; el resto, en `tools/bat/`, desde `herramientas.bat`. Ejecutarlos con ruta absoluta
+desde cmd/PowerShell (desde Git Bash fallan los nombres relativos). Uno nuevo va a `tools/bat/` y al menú, con la raíz del repo en `%~dp0..\..`.
 
 | Archivo | Qué hace |
 |---|---|
-| `check-dependencies.bat` | Comprueba/instala Git, Haxe y VS C++ y crea/rellena `.haxelib/` con versiones exactas. |
-| `run.bat` | Compila en debug y abre el juego (`lime test windows -debug`, con `HAXELIB_PATH` local). |
-| `build-release.bat` | Compila release (`export/release/windows/bin/`). |
-| `clean.bat` | Borra `export/` (pide confirmación). |
-| `play.bat [args]` | Abre el exe ya compilado (debug, si no release) con `start /D` en su carpeta. No compila. |
-| `play-song.bat <canción>` | `play.bat -song <canción>`: directo a una canción; al acabar, Freeplay. |
-| `run-world.bat [mundo]` | `play.bat -overworld [mundo]`: directo a un mapa. |
-| `run-editor.bat [mundo]` | `play.bat -overworld-editor [mundo]`: directo al editor del overworld. |
+| `tools/bat/canciones.bat` (en `herramientas.bat`, 12) | Página para sus correcciones de canciones (`tools/auditoria.py`): por mundos, con minuto, tipo y tandas. Guarda al momento en `docs/AUDITORIA_CANCIONES.json`; con `jugar`, abre además la release. Para Claude: `python tools/auditoria.py --pendientes` (lo que queda) y `--arreglada <id> "qué se ha hecho"` (él la confirma o dice que sigue mal) |
 | `dialogos.bat` | Página para revisar los diálogos de todos (`tools/dialogos.py`): cuándo sale cada uno, y cambiarlo, borrarlo, añadir o dejar una nota. Guarda en los JSON y en las builds, con copia en `partidas/copias_dialogos/`; lo revisado y sus notas, en `docs/REVISION_DIALOGOS.json`. Al añadir una sección de diálogo, poner su contexto en `tools/dialogos/contexto.py`: `dialogos.bat --comprobar` falla si falta. |
 | `build_eventos.py` | La lista de `eventos.bat`: escribe el menú y `assets/shared/data/save_events.json` (también en las builds). Ver `specs/event-saves.md`. |
-| `sync-overworlds.bat` | Copia los mundos de `export/*/.../overworlds/` al repo (respaldo del doble guardado del editor). |
-| `sync-overworld-art.bat` | Copia `assets/shared/images/overworld/` a las builds (probar arte sin recompilar). |
 
-`tests/*.bat` son atajos de doble clic sobre estos lanzadores (`test-<canción>.bat`, `test-world1.bat`, `edit-world1.bat`, `test-danmaku.bat`, `test-extras.bat`...).
+`tests/*.bat` son atajos de doble clic sobre `play.bat` (`test-<canción>.bat`, `test-world1.bat`, `edit-world1.bat`, `test-danmaku.bat`, `test-extras.bat`...).

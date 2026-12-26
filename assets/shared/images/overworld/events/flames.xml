@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="flames.png">
+	<SubTexture name="small0000" x="0" y="0" width="16" height="12"/>
+	<SubTexture name="small0001" x="16" y="0" width="16" height="12"/>
+	<SubTexture name="small0002" x="32" y="0" width="16" height="12"/>
+	<SubTexture name="mid0000" x="0" y="16" width="16" height="17"/>
+	<SubTexture name="mid0001" x="16" y="16" width="16" height="17"/>
+	<SubTexture name="mid0002" x="32" y="16" width="16" height="17"/>
+	<SubTexture name="big0000" x="0" y="38" width="16" height="24"/>
+	<SubTexture name="big0001" x="16" y="38" width="16" height="24"/>
+	<SubTexture name="big0002" x="32" y="38" width="16" height="24"/>
+</TextureAtlas>

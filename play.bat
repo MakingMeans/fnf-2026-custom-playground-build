@@ -1,5 +1,5 @@
 @echo off
-REM Opens the already compiled game. Does NOT rebuild (use run.bat for that).
+REM Opens the already compiled game. Does NOT rebuild (herramientas.bat does).
 
 setlocal
 set "ROOT=%~dp0"
@@ -20,6 +20,6 @@ if exist "%RELEASE%" (
 )
 
 echo No compiled build found.
-echo Run run.bat once to compile the game.
+echo Compile it first from herramientas.bat.
 pause
 exit /b 1

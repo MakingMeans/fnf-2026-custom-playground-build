@@ -81,11 +81,7 @@ ENEMIES = {
 }
 # con su aura de frio pintada alrededor (radio de ToD; drawFreezeAura.ts): IceButterfly.ts y GiantSnowflakeBullet.ts
 AURAS = {'icebutterfly': 64, 'giantsnowflake': 48}
-SOUNDS = {'player/seal': 'seal', 'player/masterspark': 'masterspark', 'player/bomblife': 'bomblife', 'enemies/mandragora': 'mandragora',
-          'ui/letter': 'letter',
-          # 21/12/2026, castillos 4-14: laseres, canon de Meiling, barrido de Mystia y pared de chi
-          'enemies/laser': 'laser', 'enemies/cannon': 'cannon', 'enemies/cannonball': 'cannonball', 'enemies/mystiasweep': 'mystiasweep',
-          'enemies/wall': 'wall'}
+SOUNDS = {'ui/letter': 'letter'}  # los demas, desde el 25/12/2026, son de Touhou 11 (tools/ports/touhou_sounds.py)
 
 frames = {}  # nombre -> imagen RGBA
 written = []

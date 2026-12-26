@@ -62,10 +62,30 @@ def tracks():
         'raymond/fall': (*mod('vs-sonic-exe/assets/shared/music/minigame/thevalley/thevalley'), TALK),
         'danmaku/raymond1_boss': (*th('07', '18'), FIGHT),  # Necrofantasia
         'danmaku/raymond2_boss': (*ice('reimu/reimu-preludio', 80300), FIGHT),
+        # los doce niveles de plataformas, elegidas por el el 25/12/2026
+        **{'platform/' + level: (*song, TALK) for level, song in PLATFORMS().items()},
         'shops/femme': (os.path.join(DOWNLOADS, FEMME), 0, TALK),
         'shops/tetoling': (*ice('rabbit-time/rabbit-time-bucle-a', 1230), TALK),
         'shops/spongephanes': (*mod(PHANES), TALK),
         'shops/quiz': ([ice('gran-altar-hakurei/gran-altar-hakurei-nuevo-juego-recreativo-bucle-' + p)[0] for p in 'ab'], None, TALK),
+    }
+
+
+def PLATFORMS():
+    star = 'power-star-archives/assets/music/'
+    return {
+        'w1': ice('sunny-milk-camino/sunny-milk-camino-exploracion-bucle'),
+        'w2': ice('koishi-camino/koishi-camino'),
+        'w4': ice('fabrica-kappa/fabrica-kappa-bucle-a'),
+        'w5': mod(star + 'Basement'),
+        'w8': ice('suika/suika-bucle-a'),
+        'w9': ice('doremy/doremy-bucle-a'),
+        'w10': ice('bosque-de-la-magia/bosque-de-la-magia-bucle'),
+        'wl': mod('vs-sonic-exe/assets/exe/music/parallax'),
+        'uprising': mod('friday-night-dustin/mods/dustin/music/gameovers/avulsion'),
+        'cataclysm': ice('persecucion/persecucion-part2-bucle-a'),
+        'chaos': mod('vs-sonic-exe/contents/DEVOID/music/deathSongs/hollow'),
+        'hakurei': mod('hakurei-ii/music/petal_drift'),
     }
 
 

@@ -58,6 +58,8 @@ class RaymondState extends MusicBeatState
 		'crazed' => 271, 'shadow_eyes' => 271, 'shadow' => 271, 'stare' => 271, 'shocked' => 271, 'fumo' => 271, 'smug' => 269, 'mocking' => 262,
 		'furious' => 283, 'sinister' => 267, 'grab' => 300, 'innocent' => 259, 'gasp' => 288, 'puzzled' => 232, 'grin' => 257, 'fedup' => 259
 	];
+	/** Los que acaban antes que los demas: se les ve el corte por encima del cuadro. Un poco mas grandes y mas abajo (el usuario, 25/12/2026): [escala, y]. */
+	static final LOW:Map<String, Array<Float>> = ['innocent' => [1.14, 44], 'grin' => [1.14, 38]];
 	static inline final HER_SCALE:Float = 1.18;
 	static inline final HER_Y:Float = 8;
 	static inline final RED:FlxColor = 0xFFFF4848;
@@ -284,9 +286,16 @@ class RaymondState extends MusicBeatState
 		if (face == null || face == '') return;
 		her.loadGraphic(Paths.image('raymond/$face'));
 		faceX = FACE_X.get(face) * HER_SCALE;
+		var low:Array<Float> = LOW.get(face);
+		faceSize = low != null && scene != 'visit' ? low[0] : 1;
+		faceY = low != null && scene != 'visit' ? low[1] : 0;
 	}
 
 	var faceX:Float = 0;
+	var faceY:Float = 0;
+	var faceSize:Float = 1;
+	/** Lo que crece al reirse. */
+	var swell:Float = 1;
 
 	// ------------------------------------------------------------------ lo que se mueve
 
@@ -298,10 +307,10 @@ class RaymondState extends MusicBeatState
 
 		// respira; riendose, rebota
 		var bounce:Float = laughing ? Math.abs(Math.sin(time * 11)) * 16 : Math.sin(time * 1.6) * 2;
-		her.setPosition(herX - faceX, herY - bounce);
-		var size:Float = FlxMath.lerp(her.scale.x, laughing ? 1.12 : 1, Math.min(1, elapsed * 9));
+		her.setPosition(herX - faceX, herY + faceY - bounce);
+		swell = FlxMath.lerp(swell, laughing ? 1.12 : 1, Math.min(1, elapsed * 9));
 		her.origin.set(faceX, 0);
-		her.scale.set(size, size);
+		her.scale.set(swell * faceSize, swell * faceSize);
 		updateWords(elapsed);
 		updateChips(elapsed);
 		updateSouls();

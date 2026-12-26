@@ -985,8 +985,7 @@
 		["neutral", "When you close the window, he doesn't wait for you. He just stops."],
 		["mocking", "The others too. Whoever you sing with that day. Something to wear."],
 		["neutral", "I've been breaking the vessel. And it never hurts YOU. You put on another one and you come back."],
-		["sinister", "So I'm going to stop aiming at him.", "creepy"],
-		["grin", "Go on, climb back up. I fixed the bridge. I want to see if you'll step on it again."]
+		["sinister", "So I'm going to stop aiming at him.", "creepy"]
 	],
 	"fall_closed": [
 		["angry", "As I was saying, before you CLOSED me in the middle of it:"]
@@ -1012,6 +1011,91 @@
 		["", "And yet, in a way, everything is about to end."],
 		["", "One of us is going to be the end of the other.", "creepy"],
 		["", "I can hardly wait to find out which."]
+	],
+	"exit_first": [
+		["", "Going already, {PLAYER}?"],
+		["", "Fine. Everything stays exactly where you left it. I'll make sure."],
+		["", "I'll be waiting for you.", "creepy"]
+	],
+	"exit": [
+		["", "Run along. I'll be waiting."],
+		["", "Close it. I'll still be here when it opens."],
+		["", "I'll be waiting for you, {PLAYER}. I'm good at it."],
+		["", "Take your time. I have all of it."],
+		["", "You always come back. I'll keep your seat warm."]
+	],
+	"world_fire": [
+		["", "You're doing very well, {PLAYER}. I mean it."],
+		["", "Nobody gets this far. I never even had to decide what comes after this."],
+		["", "And I'm getting so tired of it."],
+		["", "Every time I look, you're one step closer to my door."],
+		["", "This valley was asleep, you know. I liked it that way."],
+		["", "Let's see how far you walk when it's burning.", "creepy"]
+	],
+	"world_fire_end": [
+		["", "There. It doesn't go out. I never learned how to do that part."],
+		["", "Mind your feet."]
+	],
+	"fall_plan": [
+		["fedup", "And you keep getting up. Every single time. You don't even have the decency to stay down."],
+		["neutral", "You're in my way, {PLAYER}. So I've been thinking."],
+		["stare", "What if I took it from you? The star power. All of it."],
+		["sinister", "It's the only thing you have on me. Take those {STARS} stars away and there's nothing left of you."],
+		["worried", "...I can't just reach in and grab them, though. I tried."],
+		["neutral", "Nobody in here can. It's the one rule even I can't move."],
+		["innocent", "Well. Nobody..."],
+		["grin", "...except a very small AI I made myself. He only knows how to do one thing.", "creepy"]
+	],
+	"fall_buggy": [
+		["", "Buggy! Come here, boy!"],
+		["", "See that one, falling? He's all yours."],
+		["", "Be quick about it. And suck him dry. Down to the last drop of star power.", "creepy"]
+	],
+	"fall_again": [
+		["", "You stepped on my bridge again. I love that about you."],
+		["", "Buggy! Seconds!"]
+	],
+	"fall_buggy_back": [
+		["", "You can't close your way out of this one, {PLAYER}."],
+		["", "Buggy! He's back! Finish your dinner!"]
+	],
+	"platform_hakurei": [
+		["", "You've turned into a real nuisance, {PLAYER}."],
+		["", "I lied to you. I robbed you. I cursed you. I broke things that weren't even mine.", "", "front"],
+		["", "I did everything I could think of so you'd never stand right here.", "", "idle"],
+		["", "And even so..."],
+		["", "...you're still standing.", "creepy"],
+		["", "...Whatever. Go on, the door's right behind me.", "", "up"]
+	],
+	"cursed": [
+		["surprised", "Oh. You came all the way up here with THAT on you?"],
+		["mocking", "Didn't you wonder why I kept handing them out?"],
+		["neutral", "It's not a punishment. It's a leash."],
+		["confident", "I don't have to sing for this one. I don't even have to stand up."],
+		["stare", "Come here.", "creepy"]
+	],
+	"cursed_again": [
+		["mocking", "Still wearing it? Again?"],
+		["stare", "Come here.", "creepy"]
+	],
+	"ending4": [
+		["", "Good boy, Buggy. Not a drop left."],
+		["", "Look at you, {PLAYER}. No stars. No light. Nothing in the way."],
+		["", "I'll take the soul too, then. You won't be needing it.", "creepy"]
+	],
+	"ending4_card": [
+		"SECRET BAD ENDING",
+		"Not a Drop Left",
+		"Buggy drank all {STARS} of your star power. He would like more."
+	],
+	"ending5": [
+		["", "No song. No fight. You just walked in and handed it over."],
+		["", "That's the nicest thing anyone has ever done for me.", "creepy"]
+	],
+	"ending5_card": [
+		"SECRET BAD ENDING",
+		"On a Short Leash",
+		"You can't sing up here with a curse on you. Come back clean."
 	],
 	"screen_first": [
 		["puzzled", "...A window? You want a WINDOW?"],

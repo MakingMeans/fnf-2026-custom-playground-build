@@ -263,6 +263,8 @@ def logros_otros(bf):
         'raymond_bad1': logro('oculto', atlas_corazon(), 100, abajo='1'),
         'raymond_bad2': logro('oculto', imagen('raymond/stake_ram.png'), 60, -14, abajo='99%'),
         'raymond_bad3': logro('oculto', imagen('raymond/stake_door.png'), 90, tachado=True),
+        'raymond_bad4': logro('oculto', atlas('items/stars', 'menu_empty'), 80, -10, abajo='0'),
+        'raymond_bad5': logro('oculto', recorte(imagen('raymond/curses.png').crop((0, 0, 16, 16))), 100),
         'raymond_good': logro('oculto', atlas('items/items', 'task_killer'), 100),
         'debugger': logro('oculto', smw('message_block'), 90),
         'pessy_easter_egg': logro('oculto', smw('pink_berry'), 90),

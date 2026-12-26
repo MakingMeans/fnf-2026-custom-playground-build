@@ -256,17 +256,17 @@ class GasterSkin extends ShopSkin
 		page.add(spr);
 	}
 
-	/** Las preguntas: YES y NO (la de si, a la izquierda), o cuantos. */
+	/** Las preguntas: YES y NO (la de si, a la izquierda), y el precio al otro lado. */
 	function question()
 	{
 		show(view.picture);
 		var y:Float = LIST_Y + LIST_H - 62;
-		if (view.qty != null)
+		if (view.price != null) menuText(560, y, 640, view.price + ' EXP', UndertaleUI.GRAY, true);
+		if (view.screen == 'ask' && view.name != null)
 		{
-			menuText(560, y, 250, '< ${view.qty} >', UndertaleUI.YELLOW);
-			var side:String = (view.free != null && view.free >= 0 ? 'FREE SPACE: ${view.free}\n' : '') + 'TOTAL: ${view.price} EXP';
-			menuText(800, y - 12, 400, side, UndertaleUI.GRAY, false, 24);
-			return;
+			// el nombre, debajo del dibujo
+			var name:FlxText = menuText(BOX_X + BOX_W + 14, LIST_Y + LIST_H - 40, 0, view.name, FlxColor.WHITE, false, 24);
+			name.x = Math.floor(BOX_X + BOX_W + 14 + (BOX_H - name.width) / 2);
 		}
 		for (i in 0...2)
 		{

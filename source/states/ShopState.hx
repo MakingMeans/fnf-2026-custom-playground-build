@@ -59,8 +59,6 @@ typedef ShopVariant =
  */
 class ShopState extends MusicBeatState
 {
-	/** Cuantos se pueden comprar de una vez, como mucho (21/12/2026). */
-	static inline final MAX_QTY:Int = 8;
 	/** Cada cuanto cambia la ayuda entre lo que hace el objeto y lo que se dice de su precio, donde no caben las dos. */
 	static inline final HINT_TIME:Float = 2.6;
 
@@ -528,6 +526,13 @@ class ShopState extends MusicBeatState
 		if (view.rows.length > 1) mutter('buy');
 	}
 
+	/** Lo que hace, en una linea, como en BUY. */
+	function effect(id:String):String
+	{
+		var item:ShopItem = Lambda.find((shared.items : Array<ShopItem>), one -> one.id == id);
+		return item != null ? written(item.text) : '';
+	}
+
 	/** Lo que se lleva en el inventario, hueco a hueco, con lo que paga por cada cosa. */
 	function openSell()
 	{
@@ -544,7 +549,7 @@ class ShopState extends MusicBeatState
 				var mood:Int = pays > info.sell ? -1 : pays < info.sell ? 1 : 0;
 				{
 					name: owner.id == 'gaster' ? info.name.toUpperCase() : info.name, price: coins(pays),
-					text: word(have.on ? 'sell_on' : info.unique ? 'sell_unique' : 'sell_normal'), picture: have.id, pick: sell.bind(i), mood: mood,
+					text: have.on ? word('sell_on') : info.unique ? word('sell_unique') : effect(have.id), picture: have.id, pick: sell.bind(i), mood: mood,
 					was: mood == 0 ? null : '${info.sell}', remark: mood == 0 ? '' : word(mood < 0 ? 'wants' : 'dislikes'), facts: facts('PAYS', pays, have.id)
 				};
 			}
@@ -684,21 +689,7 @@ class ShopState extends MusicBeatState
 			skin.sfx('wrong');
 			ask({screen: 'full', title: word('full'), name: nameOf(item), picture: item.id, options: [word('no_back'), word('yes_sell')]}, phrase('full'), openBuy, openSell);
 		}
-		else if (maxQuantity(item) > 1) howMany(item);
-		else confirmBuy(item, 1);
-	}
-
-	/**
-	 * Cuantos caben: lo que se puede repetir (los objetos de la bolsa y la Star Shard) tiene un tope de MAX_QTY, lo que da la EXP y, los de la
-	 * bolsa, los huecos libres. Lo que se compra una vez es siempre 1.
-	 */
-	function maxQuantity(item:ShopItem):Int
-	{
-		var bagItem:Bool = Items.info(item.id) != null;
-		if (!bagItem && item.id != Items.STAR_SHARD) return 1;
-		var most:Int = Std.int(Math.min(MAX_QTY, Std.int(OverworldData.getXP() / Math.max(1, cost(item)))));
-		if (bagItem) most = Std.int(Math.min(most, Items.freeSlots()));
-		return Std.int(Math.max(1, most));
+		else confirmBuy(item);
 	}
 
 	/** Una pregunta con dos respuestas: empieza en la de no. */
@@ -710,41 +701,28 @@ class ShopState extends MusicBeatState
 		start(line != null ? line : {text: ''});
 	}
 
-	function filled(item:String, price:Int, qty:Int = 1, text:String = ''):Map<String, String>
-		return ['ITEM' => item, 'PRICE' => '$price', 'QTY' => '$qty', 'TEXT' => text];
+	function filled(item:String, price:Int):Map<String, String>
+		return ['ITEM' => item, 'PRICE' => '$price'];
 
-	var most:Int = 1;
-
-	/** "< N >": se cambia con las cuatro flechas. */
-	function howMany(item:ShopItem)
+	/** Lo que hace el objeto, contado por el dueno a su manera (`items` de su JSON; el usuario, 25/12/2026). Sin ello, la ayuda de la lista. */
+	function explain(item:ShopItem):ShopLine
 	{
-		var name:String = nameOf(item);
-		most = maxQuantity(item);
+		var said:ShopLine = data.items != null ? Reflect.field(data.items, item.id) : null;
+		return said != null ? said : {text: written(item.text)};
+	}
+
+	/** De uno en uno (el usuario, 25/12/2026; antes se elegia cuantos). */
+	function confirmBuy(item:ShopItem)
 		ask({
-			screen: 'many', title: word('how_many'), name: name, picture: item.id, options: [word('no_back'), word('yes_many')], price: '${cost(item)}', qty: 1,
-			free: Items.info(item.id) != null ? Items.freeSlots() : -1
-		}, phrase('ask_many', filled(name, cost(item))), openBuy, () -> confirmBuy(item, view.qty));
-		view.choice = 1;
-		skin.refresh();
-		eachPrice = cost(item);
-	}
+			screen: 'ask', title: word('buy_it'), name: nameOf(item), picture: item.id, options: [word('no'), word('yes')], price: '${cost(item)}', facts: facts('PRICE', cost(item), item.id).slice(1)
+		}, explain(item), openBuy, () -> pay(item));
 
-	var eachPrice:Int = 0;
-
-	function confirmBuy(item:ShopItem, qty:Int)
+	/** Al inventario, a la partida (lo que se compra una vez) o, el fragmento de estrella, al star power. */
+	function pay(item:ShopItem)
 	{
-		var name:String = nameOf(item);
-		var price:Int = cost(item) * qty;
-		ask({screen: 'ask', title: word('buy_it'), name: qty > 1 ? '$qty x $name' : name, picture: item.id, options: [word('no'), word('yes')], price: '$price'},
-			phrase(qty > 1 ? 'ask_some' : 'ask_one', filled(name, price, qty, written(item.text))), openBuy, () -> pay(item, qty));
-	}
-
-	/** Al inventario, a la partida (lo que se compra una vez) o, el fragmento de estrella, al star power. `qty` unidades. */
-	function pay(item:ShopItem, qty:Int)
-	{
-		OverworldData.addXP(-cost(item) * qty);
-		if (item.id == Items.STAR_SHARD) for (i in 0...qty) OverworldData.addStarShard();
-		else if (Items.info(item.id) != null) for (i in 0...qty) Items.give(item.id);
+		OverworldData.addXP(-cost(item));
+		if (item.id == Items.STAR_SHARD) OverworldData.addStarShard();
+		else if (Items.info(item.id) != null) Items.give(item.id);
 		else if (!Items.giveKey(item.id)) Cards.giveItem(item.id); // los key items van a su pagina del inventario
 		skin.wallet();
 		skin.sfx('buy');
@@ -995,19 +973,13 @@ class ShopState extends MusicBeatState
 			finishTyping();
 			return;
 		}
-		var less:Bool = controls.justPressed('ow_left') || controls.justPressed('ow_down');
-		var more:Bool = controls.justPressed('ow_right') || controls.justPressed('ow_up');
+		var moved:Bool = controls.justPressed('ow_left') || controls.justPressed('ow_down') || controls.justPressed('ow_right') || controls.justPressed('ow_up');
 		if (controls.justPressed('ow_back')) answer(0);
 		else if (controls.justPressed('ow_accept')) answer(view.choice);
-		else if (less || more)
+		else if (moved)
 		{
 			skin.sfx('move');
-			if (view.qty != null)
-			{
-				view.qty = Std.int(FlxMath.bound(view.qty + (more ? 1 : -1), 1, most));
-				view.price = '${eachPrice * view.qty}';
-			}
-			else view.choice = 1 - view.choice;
+			view.choice = 1 - view.choice;
 			skin.refresh();
 			skin.type(full.substr(0, shown));
 		}
@@ -1016,7 +988,6 @@ class ShopState extends MusicBeatState
 	function answer(choice:Int)
 	{
 		if (choice == 0) skin.sfx('back');
-		else if (view.qty != null) skin.sfx('pick');
 		answers[choice]();
 	}
 

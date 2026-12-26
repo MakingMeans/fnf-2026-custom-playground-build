@@ -92,7 +92,7 @@ class MapEvent
 	/** En que pixel del camino se para BF. */
 	function stopAt():Float return length * 0.5;
 
-	static inline function distance(a:Array<Float>, b:Array<Float>):Float
+	public static inline function distance(a:Array<Float>, b:Array<Float>):Float
 		return Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1]));
 
 	function pointAt(far:Float):Array<Float>

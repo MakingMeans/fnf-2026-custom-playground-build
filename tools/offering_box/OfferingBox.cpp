@@ -77,6 +77,9 @@ static void goTo(const wstring &page) {
     if (web) web->Navigate((HOST + name + L".html?n=" + std::to_wstring(GetTickCount64()) + part).c_str());
 }
 
+/** El juego que lo abrio: si se cierra, esto se cierra con el (el usuario, 25/12/2026). */
+static HANDLE gameProcess = 0;
+
 static BOOL CALLBACK findGame(HWND w, LPARAM out) {
     DWORD pid = 0;
     GetWindowThreadProcessId(w, &pid);
@@ -172,7 +175,10 @@ static LRESULT CALLBACK proc(HWND w, UINT message, WPARAM wp, LPARAM lp) {
         if (wp == HTCLOSE && fled < FLEES && ready) { flee(); return 0; }
         break;
     case WM_TIMER:
-        if (wp == POLL) poll();
+        if (wp == POLL) {
+            if (gameProcess && WaitForSingleObject(gameProcess, 0) == WAIT_OBJECT_0) { DestroyWindow(w); return 0; }
+            poll();
+        }
         else {
             double t = min(1.0, (GetTickCount64() - runStart) / 260.0), k = 1 - (1 - t) * (1 - t) * (1 - t);
             SetWindowPos(w, 0, from.left + (int)((to.left - from.left) * k), from.top + (int)((to.top - from.top) * k), 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
@@ -319,6 +325,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR, int) {
 
     folder = wstring(count > 1 ? args[1] : self) + L"\\offering_box";
     if (count > 2) game = _wtoi(args[2]);
+    if (game) gameProcess = OpenProcess(SYNCHRONIZE, FALSE, game);
     if (count > 3) firstPage = args[3];
     if (count < 2) readAt = sizeOf(folder + L"\\in.txt"); // con doble clic, lo ya dicho no cuenta
 

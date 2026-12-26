@@ -291,6 +291,13 @@
    ]
   },
   {
+   "id": "power_star",
+   "name": "Petrifying Plumbers",
+   "songs": [
+    "star-gamble"
+   ]
+  },
+  {
    "id": "extras",
    "name": "Extras",
    "songs": [
@@ -650,8 +657,7 @@
    "difficulty": 4,
    "length": 148,
    "mechanics": [
-    "Soul battle",
-    "Karma"
+    "Soul battle"
    ]
   },
   "lore": {
@@ -1744,6 +1750,16 @@
     "Four phases",
     "Moving arrows",
     "Videos"
+   ]
+  },
+  "star-gamble": {
+   "mod": "Petrifying Plumbers",
+   "difficulty": 7,
+   "length": 247,
+   "mechanics": [
+    "Dodge with SPACE",
+    "Star power drain",
+    "Moving arrows"
    ]
   }
  }

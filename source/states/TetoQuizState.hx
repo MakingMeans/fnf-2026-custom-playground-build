@@ -193,10 +193,11 @@ class TetoQuizState extends MusicBeatState
 			var on:Bool = i == choice;
 			var x:Float = 590 - (on ? 22 : 0);
 			var y:Float = 362 + i * 86;
-			var bread:FlxSprite = art(page, on ? 'answer_on' : 'answer', x, y);
+			var bread:FlxSprite = on ? art(page, 'answer_on', x - TetolingSkin.RING, y - TetolingSkin.RING) : art(page, 'answer', x, y);
+			if (!on) bread.color = TetolingSkin.OFF;
 			if (step == 'told') bread.color = order[i] == 0 ? 0xFFAAFF96 : on ? 0xFFFF8C82 : 0xFF8C8C8C;
 			label(x + 48, y + 37, 'ABC'.charAt(i), 36, GOLD, 4, BROWN);
-			label(x + 330, y + 37, question.answers[order[i]], 30, FlxColor.WHITE, 4, BROWN, 480);
+			label(x + 330, y + 37, question.answers[order[i]], 30, on || step == 'told' ? FlxColor.WHITE : TetolingSkin.OFF_TEXT, 4, on ? TetolingSkin.RED : BROWN, 480);
 		}
 	}
 
