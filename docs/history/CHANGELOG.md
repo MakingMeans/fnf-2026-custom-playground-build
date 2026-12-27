@@ -584,7 +584,7 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 27/12/2026 | | **Raymond**: el cuadro de texto le tapa siempre el corte de abajo, con cualquier cara y en cualquier pantalla (se veía al quitar la pantalla completa en Opciones), y al irse se va primero ella y después el cuadro (`objects/RaymondFace`, `docs/specs/raymond.md`) |
 | 27/12/2026 | | Carta café: candados nuevos, con el dibujo del usuario en buena resolución (también en Machine Love) |
 | 27/12/2026 | | **Plataformas**: marcador de *Petrifying Plumbers* (BF, vidas infinitas, monedas y puntos), el pilar con púas se ve entero desde donde sale y pincha por todo su largo, la flecha del bloque que se dirige sigue lo que se pulsa (parpadeaba) y la cola de la pluma se recoge sin pulsar nada (`docs/specs/platforming.md`) |
-| 27/12/2026 | | **Teclas de prueba** en las canciones, también en la release (provisionales): CTRL + R, game over; CTRL + T, bot; CTRL + Y, más rápido (`backend/TestKeys`) |
+| 27/12/2026 | | **Teclas de prueba** en las canciones, también en la release (provisionales): CTRL + R, game over; CTRL + T, bot (cuenta en el mapa: nodo, estrellas y EXP; sin récord); CTRL + Y, más rápido (`backend/TestKeys`) |
 | 27/12/2026 | | Fuera el Practice Mode de la pausa de las diez canciones de Doki Doki: desde el mapa se ganaba el nodo, con estrellas y EXP, sin poder morir |
 | 27/12/2026 | | **Cartas en Freeplay** (tecla C): una de las conseguidas, aparte de la del mapa (`FreeplayCardsSubState`, `Cards.freeplayCard`) |
 | 27/12/2026 | | **Plataformas**: agachado y saltando se baja por las que se suben desde abajo, y la tabla de los controles con las teclas del jugador, pieza nueva del editor (`PlatformBoard`) |

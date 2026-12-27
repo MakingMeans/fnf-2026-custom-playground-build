@@ -3764,15 +3764,15 @@ class PlayState extends MusicBeatState
 
 
 	public var transitioning = false;
-	/** Si ganar cuenta: sin practice, sin bot y sin el bot de las teclas de prueba. */
+	/** Si ganar cuenta: sin el practice ni el bot de Freeplay. El de las teclas de prueba si cuenta (el usuario, 27/12/2026). */
 	inline function counts():Bool
-		return !ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay') && !backend.TestKeys.used;
+		return !ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay');
 
 	/** Guarda la puntuacion y los fallos de esta vez, si son mejores que los de antes. */
 	function saveBest()
 	{
 		#if !switch
-		if (backend.TestKeys.used) return;
+		if (backend.TestKeys.used) return; // sus records de verdad no se pisan con los del bot
 		Highscore.saveScore(Song.loadedSongName, songScore, storyDifficulty, Math.isNaN(ratingPercent) ? 0 : ratingPercent);
 		if (!practiceMode && !cpuControlled) Highscore.saveMisses(Song.loadedSongName, songMisses, storyDifficulty);
 		#end
@@ -4078,7 +4078,7 @@ class PlayState extends MusicBeatState
 		if(daRating.noteSplash && !note.noteSplashData.disabled)
 			spawnNoteSplashOnNote(note);
 
-		if(!cpuControlled) {
+		if(!cpuControlled || backend.TestKeys.used) {
 			songScore += score;
 			if(!note.ratingDisabled)
 			{
@@ -5210,7 +5210,7 @@ class PlayState extends MusicBeatState
 	{
 		if(chartingMode || backend.Raymond.playing || backend.StarGamble.story) return; // con Raymond, la primera vez, ni se cuentan ni salen (el usuario, 24/12/2026)
 
-		var usedPractice:Bool = !counts();
+		var usedPractice:Bool = !counts() || backend.TestKeys.used;
 		if(cpuControlled) return;
 
 		for (name in achievesToCheck) {

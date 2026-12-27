@@ -6,7 +6,8 @@ import states.PlayState;
  * PROVISIONAL (el usuario, 27/12/2026): tres teclas para que pruebe las canciones, tambien en la release. Al acabar el juego se quitan: este archivo y donde
  * PlayState nombra `TestKeys`.
  *  - Ctrl+R: game over al momento, aunque algo salve la vida o no se pueda morir.
- *  - Ctrl+T: el bot, encendido o apagado. La cancion en la que se enciende no cuenta (ni nodo, ni estrellas, ni record), como con el de Freeplay.
+ *  - Ctrl+T: el bot, encendido o apagado. La cancion cuenta como jugada por el (nodo, estrellas, EXP), para avanzar por el mapa; no guarda record ni da los
+ *    logros de tocar bien, que no se podrian recuperar.
  *  - Ctrl+Y: mas rapido: x1,5, x2, x3 y otra vez normal.
  * Lo que hay puesto se lee abajo a la derecha.
  */
@@ -15,7 +16,7 @@ class TestKeys
 {
 	static final SPEEDS:Array<Float> = [1, 1.5, 2, 3];
 
-	/** En esta cancion ha jugado el bot a ratos: no cuenta. */
+	/** En esta cancion ha tocado el bot, aunque sea un rato: lo que acierta suma, pero no hay record. */
 	public static var used(default, null):Bool = false;
 	/** El game over de Ctrl+R, que no se para ante nada. */
 	public static var killing(default, null):Bool = false;
@@ -80,7 +81,6 @@ class TestKeys
 		var parts:Array<String> = [];
 		if (play.playbackRate != 1) parts.push('x${play.playbackRate}');
 		if (play.cpuControlled) parts.push('BOT');
-		if (used) parts.push("(won't count)");
 		label.text = parts.join(' ');
 	}
 }

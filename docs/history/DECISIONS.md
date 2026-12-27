@@ -612,7 +612,7 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Raymond: el cuadro de texto tapa siempre el corte de sus dibujos; y, como ley general, cuando se desvanece se va primero su dibujo y luego el cuadro | 27/12/2026 |
 | Los candados de la carta café, con su dibujo. Su documento de Word de la release no se sube al repo | 27/12/2026 |
 | Plataformas: el marcador de *Petrifying Plumbers*, sin GF ni corazones; vidas infinitas, y a las cien monedas no pasa nada. Los pilares con púas, siempre enteros desde su origen | 27/12/2026 |
-| Teclas de prueba para él, también en la release: CTRL + R (game over), CTRL + T (bot) y CTRL + Y (más rápido). Se quitan al final | 27/12/2026 |
+| Teclas de prueba para él, también en la release: CTRL + R (game over), CTRL + T (bot) y CTRL + Y (más rápido). **Con el bot, la canción cuenta en el mapa.** Se quitan al final | 27/12/2026 |
 | Fuera el Practice Mode de la pausa de Doki Doki: para practicar sin morir está el de Freeplay | 27/12/2026 |
 | En Freeplay se puede llevar una carta de las ya conseguidas. Los bloques «!» siguen sin salir allí, y eso no cambia | 27/12/2026 |
 | Plataformas: agachado y saltando se baja, solo por las que se suben desde abajo; y la tabla de controles de *Power Star Archives*, con las teclas del jugador | 27/12/2026 |

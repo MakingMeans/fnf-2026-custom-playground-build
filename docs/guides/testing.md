@@ -10,7 +10,7 @@ Las pidió el usuario el 27/12/2026 para probar él, **también en la release**.
 | Tecla | Qué hace |
 |---|---|
 | CTRL + R | Game over al momento, aunque un objeto o una carta salve la vida |
-| CTRL + T | El bot, encendido o apagado. La canción en la que se enciende **no cuenta**: ni nodo, ni estrellas, ni récord |
+| CTRL + T | El bot, encendido o apagado. **Cuenta en el mapa** como si la hubiera tocado él: nodo, estrellas y EXP (él, 27/12/2026). No guarda récord ni da los logros de tocar bien, para no pisar los suyos |
 | CTRL + Y | Más rápido: x1,5, x2, x3 y otra vez normal |
 
 Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11`, como si se pulsaran en esos segundos de la canción.
