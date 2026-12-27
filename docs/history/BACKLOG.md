@@ -3,12 +3,20 @@
 Lo que falta o está aparcado. **No empezar nada de aquí por iniciativa propia**: esperar a que el usuario lo pida.
 Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
+## Antes de dar el juego por acabado
+
+- **Quitar las teclas de prueba** (CTRL + R, T e Y): `source/backend/TestKeys.hx` y donde PlayState lo nombra. Son solo para que él pruebe (27/12/2026).
+
 ## Para el próximo plan grande
 
 - Nada apuntado: la noche de pruebas (`docs/PLAN_NOCHE.md`) se hizo el 25/12.
 
 ## Pendiente de la prueba del usuario
 
+- **Lo de la noche del 26 al 27/12/2026**, visto en capturas. **A mano:** bajar por las plataformas agachado y saltando, la tabla de los controles (la pone él desde su editor), las cartas en Freeplay (C) y las tres teclas de prueba.
+- **Lo corregido de sus pruebas de la release (26/12/2026)**. **A mano:**
+  - **`OfferingBox.exe`**: que se cierre al meter la key card y antes de la intro, que no se deje cerrar mientras ella la espera y que, abierto a mano sin motivo, dé el error (su texto es de ejemplo).
+  - **Las hojas de dibujo**: el «DRAW!», repasar lo rojo con el ratón (y con mando), si el lápiz es bastante gordo, si le da tiempo y si la nota le parece justa.
 - **Interruptor negro, programa de Raymond y travesuras (25/12/2026)**: probado en silencio y en carpetas de prueba; **nada de lo que toca el PC se ha probado de verdad**. Los textos son de ejemplo. **A mano:**
   - **El aviso del principio** y si las travesuras hacen gracia o cansan. Después, ejecutar `UNDO_EVERYTHING.bat` y ver que vuelven el fondo y el escritorio.
   - **Un antivirus** puede desconfiar de `OfferingBox.exe`: si lo aparta, el juego sigue con la página en el navegador.
@@ -23,8 +31,14 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
   - **Los doce niveles, rehechos el 26/12** (`boton`, `negro`, `muro`, `cataclysm`, `hakurei`; sueltos, `herramientas.bat`, 3): cámara, puertas con arriba, salto en la pared, las mecánicas de Celeste, si los saltos quedan justos, los puntos de control y el volumen de pasos y ambiente. Si «el piso que no se toca dos veces» es el suelo de tentáculos.
   - **Sus seis correcciones de las plataformas (26/12)**: la aparición de Raymond, las puertas, la bola de la pluma, el sonido del salto en la pared, y los pinchos, pilares y bloques con cara de W4, W10, The Uprising, Cataclysm y Hakurei II (`herramientas.bat`, 3): si son justos. Y **su editor**, `herramientas.bat`, 13.
   - **Tras su primer nivel (26/12)**: la cámara centrada y lejos (se ve bastante suelo por debajo de BF: es lo que pide tenerlo en el centro), si las monedas guían o sobran, su sonido, y si las teclas encima de BF se entienden y no molestan.
+  - **El impulso de Celeste (26/12)** en el final de su W2: si el momento de saltar sale solo o cuesta, y si el vuelo largo hasta el bloque de la derecha queda a su gusto (`LIFT_SIDE` y `LIFT_UP`). Y el tictac, que solo suene al llegar.
+  - **Su W4 (26/12)**: el tronco, bajar por la corriente con abajo y la pluma, que va al doble (World of Chaos y Hakurei II, que ya la usaban). Si se le va de las manos, `FLY_SPEED` y `FLY_ACCEL`.
+  - **Los bordes de los niveles (26/12)**: que cerrados por arriba y por los lados se vean bien en todos, sobre todo en los de cielo abierto (W8, W9 y World of Chaos).
+  - **Las burbujas en ocho direcciones (26/12)**, en W8: si da tiempo a apuntar en diagonal (`BUBBLE_HOLD`).
+  - **Overhead Erect en nightmare (26/12)**: jugarla y confirmar su 9 «por ahora» (él). Lo-Fight Erect, jugada y lista.
   - **Sus decisiones del 26/12**: Broken Reality con la morada, Abandoned con la azul, Bite (un tercio menos por fallo), Teto the 31st con la naranja, y Ursed, Somari y Prey con la Skull. Probadas con capturas; ninguna jugada entera.
-  - **Espera su respuesta**: si Paracetamol y Starman saltan también ante un golpe que mata de una vez, y si quiere la parada del tiempo de JoJo al fallar un reloj de Sakuya (maqueta, `.claude/maquetas-jojo/reloj_jojo.mp4`, local).
+  - **La ofrenda contra las maldiciones (26/12)**: con sonido, si se entiende sola y si el 15 % de fallo es lo justo.
+  - **El tiempo parado de Sakuya (26/12)** en Lunadial, Flowering Night, Night of Nights y la Classic: jugando sin bot, si cuatro cuchillos por reloj fallado es demasiado (`SakuyaNotes.KNIVES`; en la Classic quitan 0,4 en vez de 0,85), y si el reloj de Trick or Trouble se distingue bien.
   - **El incendio de W13** (`incendio`), el final maldito (`maldito`), el de rendirse y EXIT (`salir`).
   - **La palmada de los anillos** (Execution Clap, Future Sound y Fantasy Girl 01), **las flechas de siempre** en las canciones de Miku, **el temblor de W10** (`eventos.bat temblor`) y **el incendio camino de Hellbent** (`eventos.bat isla`).
   - **Los anillos** de la tecla del medio y **los trajes** de las tiendas: si le gustan, se borran los dibujos de antes (`images/w4/clap*`, `w9/clap*`, `w3x/hands*`).
@@ -34,7 +48,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **Raymond en los castillos de plataformas (26/12), programado en tres niveles de prueba** (`plataformas.bat`, 17, 18 y 19; `docs/specs/platforming.md`): el motor y las trampas (The Uprising), el incendio (Cataclysm) y el puente que se corta
   (World of Chaos). **Falta ponerlos en sus niveles** cuando los tenga (editor, «Lo que hace Raymond»), y con Cataclysm, repetir `check.py`. A mano: la velocidad del fuego, los 3 s de cada escena y las tres frases (de ejemplo).
 - **La carrera contra Marisa (Hakurei II), hecha el 26/12**: probada sola y sin sonido. **A mano** (`plataformas.bat`, 14 y 15): si es justa (los descansos de ella, en `tools/platform_check/marisa.py`), si el tramo gusta, y las frases (son de ejemplo). Su voz, elegida: la de Badeline.
-- **Los fondos de las plataformas**: rehacerlos desde su hoja a tamaño real. Falta que él deje el archivo original en `art/platform_source/smw_backgrounds.png`: el que tengo (`smw_backgrounds_reduced.png`) es una copia a menos de la mitad.
+- **Plataformas, a mano (26/12 por la noche)**: cómo se siente la carrera, el resbalón y la caída; el ancho de las barras negras (`PlatformCamera.BAR`), el marcador y los fondos nuevos.
 - **La tarde del 26/12 (arreglos de los testers, segundo disparo, cartas y objetos)**, a mano: el **derrape** de BF; **las agujas de Reimu y los misiles de Marisa** con sus cartas (*Evil-Sealing Circle*, *Stardust Reverie*), si pegan lo justo
   (izquierda y derecha en Outfit Select); **la barra de las siete canciones de vídeo**, más arriba; la tercera muerte en Killbind; y las cartas y objetos donde antes no valían (Triple Trouble con la marrón, Fatality con la Super Mushroom,
   Crossed Out con la naranja; la goma o el Old Ring con las naranjas de Gorefield que se escapan). Y **Buggy antes de Star Gamble**, con sonido: el vídeo la primera vez y, al repetirla, solo la risa.
@@ -44,7 +58,6 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **Oír en su nivel las seis músicas nuevas de las plataformas** (W1, W4, W5, W8, W10 y el incendio de Cataclysm, 26/12): volumen y vuelta del bucle.
 - **A mano, del 26/12**: la pantalla de carga (en el PC dura muy poco), el derrape al aparecer Raymond, el fuego de Cataclysm (velocidad y volumen) y las otras poses de BF en las trece canciones (`docs/SONG_PORTS.md`).
 - **Pantallas de los finales**: con sus viñetas de Gemini desde el 26/12 (`f8` a `f11` y `f19` a `f22` de `raymond-escenas.bat`); falta su prueba, con sonido y el paso de Daisuki al lazo (`f12`).
-- **Nombres vetados** (nota suya en `dialogos.bat`, 26/12): ya no te puedes llamar como los otros tenderos; faltan sus tres frases (`banned_femme`, `banned_teto`, `banned_sponge`), cuando acabe de editar los diálogos.
 - **Canciones, 26/12**: Cataclysm entre 347 y 361 (la caja del alma va ahora sobre el vídeo: dejarla, moverla o quitarla), los sonidos al morir de Cataclysm, Unbeatable, Blackened y Power Hour, y los colores de barra puestos a ojo (Whitty, Vamp, Yararara, Mark, Cirno de Perfect Math, Sol y el BF de Entity).
 - **Códigos libres (26/12)**: ver KEYSKEYS, STEAM SALE y BEST MOVIE, por si no los quiere; y oír los vídeos, que nadie ha oído.
 - **Mapa (26/12)**: que Raymond te eche jugando y ver la mudanza al volver a W0; abrir su tienda a pantalla completa en su PC; y si quiere de vuelta el retumbo del temblor en el incendio de W13.
@@ -53,7 +66,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **Almas, notas y finales (25/12/2026)**: con `raymond-escenas.bat`, `14` (las seis almas), `n1` a `n6` y `notas` (sus notas), `t1` a `t3` (las trampas de los finales malos) y `v1` a `v3` (la vuelta). Tras el final bueno (`f15`), RAYMOND espera en el nodo de Unbeatable, detrás de NORMAL.
   Los textos son de ejemplo.
 
-- **La noche de pruebas** (25/12, `docs/PRUEBAS_NOCHE_2026-12-25.md`): lo arreglado y, al final, «Para decidir (él)»: diecisiete canciones duras o estrellas justas, con números y una propuesta para cada una. Ocho, ya decididas el 25/12 (cinco suavizadas, Cornered a 5, y Unbeatable y Mortal Dash como están); quedan nueve. **A mano:**
+- **La noche de pruebas** (25/12, `docs/PRUEBAS_NOCHE_2026-12-25.md`): cerrada. Las canciones obligatorias muy duras se quedan como están (él, 26/12).
   - **Los dos 1-Up de W1** (premio de Poems n' Thorns y de World Is Mine), nuevos: si le parecen bien como ayuda para Ursed y Bad Day.
   - **Cat Patella** (el 70 % de veneno): el probador no lo comprueba. Heatwave («3 golpes o menos»: jugando bien, 1 o 2), The Uprising (sin golpes al corazón) y el alma de Perseverance, comprobadas el 26/12: se pueden cumplir.
   - **Suffering Siblings, su V3, No Hero Remix, Silly Billy, Last Course y Hell Tequilla** son ahora más fáciles: las notas largas curan como en el mod.
@@ -216,8 +229,6 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **Correcciones del W1** (19 y 20/12/2026): probadas con el bot y con capturas, en silencio. Mirar a mano:
   - **Let There Be Light**: si los 39 rayos se esquivan bien (aviso a dos pulsos y a uno, 0,22 s a salvo), si caen donde tocan con la música y si cuesta demasiado
     la misión. Los momentos, en `SHOTS` de `RayAttacks.hx`.
-  - **Red Terror**: si las flechas molestan mucho o poco (`PARTS` de `RedTerrorStage.hx`) y si tanta oscuridad deja leerlas. En el menú previo sigue con 3 de
-    dificultad, la que puso él antes de estos cambios.
   - Ganar la nota de verdad, ver el código en la hoja, escribirlo y que cargue PoPiPo; y escribirlo antes, sin la nota.
   - El danmaku **con sonido**: que los disparos y los golpes sigan oyéndose en Daiyousei.
   - EXTRAS: la transición a elegir personaje, y volver con ESC.
@@ -554,13 +565,14 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Por decidir (él)
 
+- **De sus pruebas de la release** (26/12/2026, `REVISION RELEASE DEF.docx`):
+  - Qué vio en el danmaku de W1.
 - **Dificultad de las canciones de W2 y W3**: las pone él cuando pueda jugar los mundos (21/12/2026); con ellas se recalculan la EXP y los precios.
 - **Dónde va el star power**: qué nodos lo piden (`needStars`); hoy, ninguno. Lo que vende Gaster con él ya está (23/12/2026).
 
 - **Los finales de Raymond** (24/12/2026): qué se ve en cada uno, sus frases y los créditos. Las viñetas ya tienen su visto bueno en el enfoque; los textos son míos y provisionales (`script.json`, `tools/build_raymond_credits.py`).
 - **Las preguntas del Quiz Time** de Mesmerizer: las de ahora son mías (`MesmerizerExtra.QUESTIONS`).
-- **Unbeatable**: si, además del código, tiene que pedir 200 de star power para entrar (hoy, no).
-- **Textos de las notas TEAL TWINTAILS y CHOMASTERED**: son míos; los de las demás los puso él.
+- **Las notas de las seis almas**, reescritas el 26/12 como pidió (personas con prisa, no poemas): revisarlas en `dialogos.bat`.
 - **Los trajes de color nuevos del danmaku** (Reimu negra y Marisa azul oscuro): por ahora los vende Gaster (lo dijo él), en W5 y W3 (las tiendas las elegí yo). Idea suya para más adelante: desbloquearlos con canciones de tema Touhou (23/12/2026).
 - **Cinco dibujos de objetos sin uso** (diplopia, plan_c, r_key, steam_sale y twitter_old) que venían con los 35: decir para qué son. En `entrega-2026-12-23/objetos/provisionales_no_implementar/`.
 - **Mystia, Rumia y Daiyousei** no tienen retrato grande: sale su cara de pixel de ToD. Buscarles uno o dejarlas así.

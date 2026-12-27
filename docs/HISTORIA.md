@@ -164,6 +164,7 @@ más lejos que la anterior.
 | Bravery | naranja | W2X, Scarlet | No le daba miedo nada. Le preguntaron por quién era valiente y se paró a pensarlo |
 | Justice | amarillo | W13, Let There Be Light | Leyó las notas de las otras cinco y vino a hacérselo pagar. La tuvo de rodillas, y ella le preguntó si aquello era justo |
 
+- **Cómo están escritas** (nota suya en `dialogos.bat`, 26/12/2026): no como un poema, sino como gente de verdad, con prisa, que quiere escapar y acabar con Raymond. Las seis, reescritas ese día; las anteriores, en el commit `a2a2d08`.
 - **Por qué dejan un código.** Es lo único que ella no les pidió: una canción que se guardaron. Está escrito al dorso.
 - **Por qué el jugador es distinto.** Las seis cedieron porque eligieron ceder. La roja es la única que sigue eligiendo después de haber perdido.
 - El punto 6 de la sección siguiente cambia por esto: el jugador no es el primero que abre el exe, es **el séptimo**. Es el primero que ella no consigue controlar.

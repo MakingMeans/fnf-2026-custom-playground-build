@@ -76,11 +76,10 @@ class RaymondFinaleState extends RaymondState
 		else super.openMusic();
 	}
 
-	/** Todo a negro de golpe, sin ella. */
+	/** Todo a negro de golpe, sin ella; su cuadro, un momento despues. */
 	function blackout()
 	{
-		dialogue.visible = false;
-		her.visible = false;
+		vanish();
 		dark.visible = true;
 		dark.alpha = 1;
 		stopMusic(0.4);
@@ -189,6 +188,7 @@ class RaymondFinaleState extends RaymondState
 				theme('code');
 				// su programa, por la pagina de apagarla (el usuario, 25/12/2026): el codigo se puede escribir en ella o aqui, y se ve en los dos sitios
 				backend.OfferingBox.open('shop#shutdown');
+				backend.OfferingBox.hold(); // mientras espera el codigo, no se cierra
 				backend.OfferingBox.send('code_on');
 				say('code_ask', waitCode);
 			}}, value -> herY = value);
@@ -413,7 +413,7 @@ class RaymondFinaleState extends RaymondState
 		FlxTween.num(0, 99, 5.2, {ease: FlxEase.quadOut, onComplete: _ -> delay(1.4, function()
 		{
 			percent.visible = false;
-			backend.OfferingBox.send('quit'); // se la cierra en la cara
+			backend.OfferingBox.close(); // se la cierra en la cara
 			if (RaymondFinale.missingKeys().length > 0) missing('code_missing');
 			else if (RaymondFinale.canWin() && RaymondFinale.mustSee(2)) // lo tiene todo: esta vez lo engana para que los suelte
 			{
@@ -665,6 +665,7 @@ class RaymondFinaleState extends RaymondState
 		FlxG.save.data.raymondGood = true; // lo primero, apuntarlo
 		RaymondFinale.step = 'good';
 		backend.OfferingBox.open('shop#shutdown'); // los cinco, tambien en su programa
+		backend.OfferingBox.hold();
 		backend.OfferingBox.send('tasks');
 		var rows = taskList('RUNNING', TASKS.length);
 		for (row in rows) row.name.visible = row.state.visible = true;
@@ -689,7 +690,7 @@ class RaymondFinaleState extends RaymondState
 		{
 			for (row in rows) remove(row.state, true).destroy();
 			remove(last.name, true).destroy();
-			backend.OfferingBox.send('quit');
+			backend.OfferingBox.close();
 			ending('good');
 		});
 	}

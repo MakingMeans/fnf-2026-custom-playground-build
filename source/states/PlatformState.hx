@@ -16,6 +16,7 @@ import flixel.text.FlxText;
 import objects.RaymondDialogue;
 import objects.UndertaleUI;
 import objects.platform.PlatformCoins;
+import objects.platform.PlatformHud;
 import objects.platform.PlatformDecor;
 import objects.platform.PlatformFx;
 import objects.platform.PlatformEvent;
@@ -40,6 +41,7 @@ import shaders.MosaicShader;
 class PlatformState extends MusicBeatState
 {
 	static inline final ZOOM:Int = PlatformCamera.ZOOM;
+	static inline final BAR:Int = PlatformCamera.BAR;
 	static inline final VIEW_W:Float = PlatformCamera.VIEW_W;
 	static inline final VIEW_H:Float = PlatformCamera.VIEW_H;
 	/** Las casillas que se pintan mas alla de cada borde, repitiendo la ultima: con BF en el centro, al empezar y al acabar se ven. */
@@ -90,6 +92,8 @@ class PlatformState extends MusicBeatState
 	var time:Float = 0;
 
 	var cam:FlxCamera;
+	/** El marcador: las vidas y las monedas. */
+	var score:PlatformHud;
 	var hud:FlxCamera;
 	var lens:PlatformCamera;
 	var lastCamX:Float = 0;
@@ -127,8 +131,12 @@ class PlatformState extends MusicBeatState
 	var knockY:Float = 0;
 	/** La bola: lo que lleva siendolo, donde esta cada circulo, y sus dibujos (el borde, el color y el nucleo). */
 	var sparkle:Float = 0;
+	/** Lo que le queda de estela tras salir lanzado de un bloque en marcha. */
+	var rush:Float = 0;
 	var halo:FlxSprite;
 	var tail:Array<Array<Float>> = [];
+	/** De 0 a 1: lo recogida que va la cola, sin pulsar ninguna direccion. */
+	var loose:Float = 0;
 	var ballEdge:Array<FlxSprite> = [];
 	var ballFill:Array<FlxSprite> = [];
 	var ballCore:FlxSprite;
@@ -212,7 +220,7 @@ class PlatformState extends MusicBeatState
 	override function create()
 	{
 		persistentUpdate = true;
-		cam = new FlxCamera(0, 0, FlxG.width, FlxG.height, ZOOM);
+		cam = new FlxCamera(BAR, 0, FlxG.width - BAR * 2, FlxG.height, ZOOM);
 		cam.bgColor = FlxColor.BLACK;
 		cam.pixelPerfectRender = false;
 		hud = new FlxCamera(0, 0, FlxG.width, FlxG.height);
@@ -224,17 +232,20 @@ class PlatformState extends MusicBeatState
 
 		world = new PlatformWorld(PlatformLevels.load(level), PlatformLevels.solid());
 		var again:Bool = info != null && OverworldData.isCompleted(mapWorld, nodeId) && Cards.has(info.id);
+		#if debug again = again || info != null && Sys.args().contains('-platform-again'); #end
 		if (again)
 		{
 			world.pressed = true;
-			world.standByButton();
 			if (!world.solid.contains(info.id)) world.solid.push(info.id);
+			world.standByButton();
+			facing = world.state.x / 256 < world.buttonAt()[0] * TILE;
 		}
 		lens = new PlatformCamera();
 		sounds = new PlatformSounds(world.file.theme, world.file.plank);
 
 		makeBack();
 		makeSkewers();
+		makeBoards();
 		if (world.file.event != null) event = new PlatformEvent(this);
 		add(PlatformDecor.bushes(world, world.file.theme));
 		add(new FlxSprite(-OUT_X * TILE, -OUT_Y * TILE).loadGraphic(paint()));
@@ -250,7 +261,7 @@ class PlatformState extends MusicBeatState
 		event?.build();
 		add(bf = sprite('platform/bf', [
 			['idle', 'MarioIdle', 1], ['walk', 'MarioRight', 12], ['run', 'MarioRunRight', 16], ['jump', 'MarioJumpRight0000', 1], ['fall', 'MarioJumpRight0001', 1],
-			['leap', 'MarioJumpRunRight', 1], ['duck', 'MarioDuck', 1], ['front', 'MarioFront', 1], ['back', 'MarioBack', 1], ['win', 'MarioVictory', 1], ['oh', 'MarioOh', 1], ['skid', 'MarioThrow', 1]]));
+			['leap', 'MarioJumpRunRight', 1], ['duck', 'MarioDuck', 1], ['front', 'MarioFront', 1], ['back', 'MarioBack', 1], ['win', 'MarioVictory', 1], ['oh', 'MarioJumpRight0001', 1], ['skid', 'MarioThrow', 1]]));
 		makeBall();
 		makeCreepers();
 		add(carried = sprite('platform/celeste', [['idle', 'key0', 10]]));
@@ -344,9 +355,8 @@ class PlatformState extends MusicBeatState
 	{
 		var out:BitmapData = new BitmapData((world.columns + OUT_X * 2) * TILE, (world.lines + OUT_Y * 2) * TILE, true, 0);
 		var art:BitmapData = theme();
-		var cliffs:Array<Int> = [PlatformDecor.cliff(world, 0), PlatformDecor.cliff(world, world.columns - 1)];
 		inline function earth(x:Int, y:Int):Bool
-			return PlatformDecor.earth(world, x, y, cliffs);
+			return PlatformDecor.earth(world, x, y);
 		if (world.file.hills != null)
 			for (hill in world.file.hills)
 			{
@@ -405,12 +415,22 @@ class PlatformState extends MusicBeatState
 		return new Rectangle(at.x, at.y, at.width, at.height);
 	}
 
-	/** Los pilares con puas: el cuerpo repetido hasta su largo y la punta hacia donde van. */
+	/** Las tablas de los controles: detras de todo, como el fondo. */
+	function makeBoards()
+		for (i => thing in world.file.things)
+			if (thing.kind == 'board')
+			{
+				var spr:FlxSprite = new objects.platform.PlatformBoard();
+				behind.set(i, spr);
+				add(spr);
+			}
+
+	/** Los pilares con puas: el cuerpo repetido hasta su largo, mas lo que recorren, y la punta hacia donde van. */
 	function makeSkewers()
 		for (i => thing in world.file.things)
 		{
 			if (thing.kind != 'skewer') continue;
-			var high:Int = Std.int(Math.max(2, thing.h ?? 2)) * TILE;
+			var high:Int = Std.int(Math.max(2, thing.h ?? 2) + Math.abs(thing.dy ?? 0)) * TILE;
 			var up:Bool = (thing.dy ?? 0) < 0;
 			var out:BitmapData = new BitmapData(48, high, true, 0);
 			var body:Rectangle = pieceAt('skewer_body'), tip:Rectangle = pieceAt(up ? 'skewer_up' : 'skewer_down');
@@ -756,7 +776,7 @@ class PlatformState extends MusicBeatState
 					spr.visible = false;
 					extras.set(i, [for (k in 0...thing.w * 2) sprite('platform/things', [['still', 'bridge', 1]])]);
 					for (board in extras.get(i)) add(board);
-				case 'skewer': // ya esta puesto, detras del suelo
+				case 'skewer', 'board': // ya esta puesto, detras del suelo
 					spr = behind.get(i);
 				default:
 					spr = plank(switch (thing.kind)
@@ -821,7 +841,16 @@ class PlatformState extends MusicBeatState
 
 	function makeHud()
 	{
-		hint = UndertaleUI.text(0, 34, FlxG.width, '', FlxColor.WHITE, CENTER, 32);
+		for (x in [0, FlxG.width - BAR])
+		{
+			var band:FlxSprite = new FlxSprite(x).makeGraphic(BAR, FlxG.height, FlxColor.BLACK);
+			band.cameras = [hud];
+			add(band);
+		}
+		score = new PlatformHud(BAR);
+		score.cameras = [hud];
+		add(score);
+		hint = UndertaleUI.text(BAR + 24, 96, FlxG.width - (BAR + 24) * 2, '', FlxColor.WHITE, CENTER, 32);
 		hint.setBorderStyle(OUTLINE, FlxColor.BLACK, 3);
 		hint.cameras = [hud];
 		hint.alpha = 0;
@@ -923,7 +952,9 @@ class PlatformState extends MusicBeatState
 		if (s.bubble > -1) return 'aim';
 		if (s.fly > 0) return 'fly';
 		if (steering()) return 'steer';
+		if (s.air > 0 && world.windAt(s)[1] < 0) return 'wind';
 		if (door != null && world.atDoor() && !PlatformLevels.doorKnown()) return 'door';
+		if (ducking && world.loose(s)) return 'drop';
 		var tip:Array<Int> = world.file.tip;
 		return tip != null && s.x / 256 >= tip[0] * TILE && s.x / 256 < tip[1] * TILE ? 'wall' : null;
 	}
@@ -938,12 +969,14 @@ class PlatformState extends MusicBeatState
 		if (run && Math.abs(s.vx) > 460) prompts.did('run');
 		if (steering() && up != down) prompts.did('steer');
 		if (s.fly > 0 && (left || right || up || down)) prompts.did('fly');
+		else if (down && s.air > 0 && world.windAt(s)[1] < 0) prompts.did('wind');
 		for (what in world.heard)
 			switch (what)
 			{
 				case 'jump': prompts.did('jump');
 				case 'kickleft', 'kickright': prompts.did('wall');
 				case 'boost', 'boostpink': prompts.did('aim');
+				case 'drop': prompts.did('drop');
 				default:
 			}
 	}
@@ -1000,6 +1033,18 @@ class PlatformState extends MusicBeatState
 		else if (off < -2 && world.turnOf(clock - 1) == world.turnOf(clock)) world.state.clock--;
 	}
 
+	/** Algun bloque de casete esta a la vista o a punto de entrar: solo entonces se oyen (el usuario, 26/12/2026: sonaban desde el principio aunque estuvieran al final). */
+	function nearCassette():Bool
+	{
+		for (y in Std.int(Math.max(0, viewY / TILE - 1))...Std.int(Math.min(world.lines, (viewY + VIEW_H) / TILE + 2)))
+			for (x in Std.int(Math.max(0, viewX / TILE - 3))...Std.int(Math.min(world.columns, (viewX + VIEW_W) / TILE + 4)))
+			{
+				var char:String = world.at(x, y);
+				if (char == '1' || char == '2') return true;
+			}
+		return false;
+	}
+
 	/** El tictac de antes del cambio: en los dos ultimos pulsos del turno. */
 	function ticktock()
 	{
@@ -1007,7 +1052,7 @@ class PlatformState extends MusicBeatState
 		var beat:Int = Std.int(world.state.clock * world.file.tempo / 3600);
 		if (beat == beatSeen) return;
 		beatSeen = beat;
-		if (beat % PlatformWorld.BEATS >= PlatformWorld.BEATS - 2) PlatformSounds.play('tick', 0.4);
+		if (beat % PlatformWorld.BEATS >= PlatformWorld.BEATS - 2 && nearCassette()) PlatformSounds.play('tick', 0.4);
 	}
 
 	/** Al entrar y al reaparecer: la camara, en su sitio de golpe. */
@@ -1067,6 +1112,7 @@ class PlatformState extends MusicBeatState
 		var before:Array<Int> = s.memory.copy();
 		world.step(left && !ducking, right && !ducking, jump, run, enter, up, down);
 		coins.touch();
+		score.count(coins.count);
 		practise(left, right, jump, run, up || enter, down);
 		cause = null;
 		for (what in world.heard)
@@ -1185,6 +1231,14 @@ class PlatformState extends MusicBeatState
 				if (s.ride > -1) fx.debris(placed[s.ride][0], placed[s.ride][1] + 2, world.file.things[s.ride].w * TILE, DUSTS.get(sounds.ground), 10);
 			case 'zip':
 				PlatformSounds.play('zip_go', 0.6);
+			case 'launched': // saltar con el impulso de un bloque en marcha: el salto de siempre, y encima el de Celeste para esto
+				PlatformSounds.play('launched', 0.75);
+				fx.burst(x, y - 10, 0xFFD8F0FF, 12, 90);
+				shake(0.003, 0.1);
+				rush = 0.55;
+			case 'thud':
+				PlatformSounds.play('fall_hit', 0.6);
+				shake(0.004, 0.12);
 			case 'bump':
 				PlatformSounds.play('bump', 0.4);
 				var head:Float = s.y / 256;
@@ -1205,7 +1259,7 @@ class PlatformState extends MusicBeatState
 				if (s.vx != 0) facing = s.vx > 0;
 				fx.burst(x, y - 10, 0xFF70F0D0, 14, 80);
 			case 'switch':
-				if (!world.racing) PlatformSounds.play('cassette', 0.55);
+				if (!world.racing && nearCassette()) PlatformSounds.play('cassette', 0.55);
 			case 'boost' | 'boostpink':
 				PlatformSounds.play(what == 'boost' ? 'boost' : 'boost_pink', 0.7);
 				fx.dust(x, y, 8, what == 'boost' ? 0xFFD8F0FF : 0xFFFFC8E8, 40);
@@ -1253,6 +1307,7 @@ class PlatformState extends MusicBeatState
 				PlatformSounds.play('creep_grab', 0.7);
 			case 'check':
 				PlatformSounds.play('check', 0.6);
+				coins.save();
 				if (flags[s.check] != null) flags[s.check].animation.play('wave');
 				for (color in [0xFFFF6070, 0xFFFFE060, 0xFF60D0FF]) fx.burst(x, y - 22, color, 7, 60);
 			default:
@@ -1288,11 +1343,11 @@ class PlatformState extends MusicBeatState
 					var a:Float = PlatformWorld.zipped(was), b:Float = PlatformWorld.zipped(now);
 					if (a < 1 && b >= 1)
 					{
-						if (seen) PlatformSounds.play('zip_hit', 0.6);
+						if (seen && world.leads(i)) PlatformSounds.play('zip_hit', 0.6); // varios pegados son un solo bloque: un solo golpe
 						shake(0.004, 0.12);
 						sinks[i] = 1;
 					}
-					else if (a >= 1 && b < 1 && seen) PlatformSounds.play('zip_back', 0.4);
+					else if (a >= 1 && b < 1 && seen && world.leads(i)) PlatformSounds.play('zip_back', 0.4);
 				case 'crystal':
 					if (now == 0 && seen)
 					{
@@ -1504,11 +1559,12 @@ class PlatformState extends MusicBeatState
 		world.restart();
 		facing = true;
 		pose = cause = null;
-		knockX = knockY = 0;
+		knockX = knockY = rush = 0;
 		paintWhite(false);
 		ducking = false;
 		recentre();
 		coins.back();
+		score.count(coins.count);
 		race?.reset();
 		event?.reset();
 		if (world.racing) startLap();
@@ -1561,10 +1617,11 @@ class PlatformState extends MusicBeatState
 		var y:Float = FlxMath.lerp(lastY, s.y, k) / 256 + FlxMath.lerp(lastGlideY, glideY, k) + PlatformWorld.HEIGHT;
 		if (pose == null)
 		{
-			var fast:Bool = Math.abs(s.vx) > 460;
+			var fast:Bool = Math.abs(s.vx) > 640; // los brazos abiertos, como en SMW, solo a toda carrera
 			var name:String = s.fly > 0 ? 'leap' : sliding ? 'fall' : s.air > 0 ? (fast ? 'leap' : s.vy < 0 ? 'jump' : 'fall') : ducking ? 'duck' : braking > 0 ? 'skid'
 				: Math.abs(s.vx) > 20 ? (fast ? 'run' : 'walk') : 'idle';
 			if (bf.animation.name != name) bf.animation.play(name);
+			if (name == 'walk') bf.animation.curAnim.frameRate = 6 + Math.abs(s.vx) / 40; // las piernas, segun lo que corre
 		}
 		else bf.animation.play(pose);
 		bf.flipX = sliding ? s.wall > 0 : !facing; // en la pared mira hacia fuera, con la mano apoyada en ella
@@ -1573,6 +1630,15 @@ class PlatformState extends MusicBeatState
 		feetNow = y;
 		bf.setPosition(drawX - fine(bf.frameWidth / 2) + fine(knockX), drawY - bf.frameHeight + fine(knockY));
 		bf.color = s.extra ? 0xFFB8FFC8 : FlxColor.WHITE; // con un salto en el aire guardado
+		if (rush > 0 && menu == null)
+		{
+			rush = s.air == 0 ? 0 : rush - FlxG.elapsed;
+			if ((sparkle += FlxG.elapsed) > 0.02)
+			{
+				sparkle = 0;
+				fx.trail(x, y - 10, -s.vx / 256 * 60, -s.vy / 256 * 60, FlxG.random.bool(40) ? 0xFFFFFFFF : 0xFFB8E0FF);
+			}
+		}
 		carried.visible = !locked && world.keysHeld(s) > 0;
 		if (carried.visible)
 		{
@@ -1632,7 +1698,11 @@ class PlatformState extends MusicBeatState
 		ballCore.color = tint;
 		ballEdge[LOCKS.length].setPosition(headX - 1, headY - 1);
 
-		// cada circulo va hacia un poco mas abajo del anterior, los de la punta mas despacio, y ninguno se queda a mas de tres pixeles
+		// cada circulo va hacia un poco mas abajo del anterior, los de la punta mas despacio, y ninguno se queda a mas de tres pixeles. Sin pulsar nada, la cola se
+		// recoge y cuelga, corta, detras de el: estirada parecia que iba a algun sitio (el usuario, 27/12/2026)
+		var aiming:Bool = false;
+		for (name in ['pf_left', 'pf_right', 'pf_up', 'pf_down']) if (pushed.contains(name)) aiming = true;
+		if (menu == null) loose = FlxMath.lerp(aiming ? 0 : 1, loose, Math.exp(-FlxG.elapsed * 10));
 		tail[0] = [x, y];
 		for (k in 1...tail.length)
 		{
@@ -1648,8 +1718,8 @@ class PlatformState extends MusicBeatState
 		for (k in 0...LOCKS.length)
 		{
 			// en pixeles enteros desde la cabeza: la misma rejilla que la bola
-			var atX:Float = headX + Math.round(tail[k][0] - x + (ballCore.frameWidth - LOCKS[k]) / 2);
-			var atY:Float = headY + Math.round(tail[k][1] - y + (ballCore.frameHeight - LOCKS[k]) / 2);
+			var atX:Float = headX + Math.round(FlxMath.lerp(tail[k][0] - x, (facing ? -0.7 : 0.7) * k, loose) + (ballCore.frameWidth - LOCKS[k]) / 2);
+			var atY:Float = headY + Math.round(FlxMath.lerp(tail[k][1] - y, 1.6 * k, loose) + (ballCore.frameHeight - LOCKS[k]) / 2);
 			ballFill[k].color = tint;
 			ballFill[k].setPosition(atX, atY);
 			ballEdge[k].setPosition(atX - 1, atY - 1);
@@ -1683,7 +1753,7 @@ class PlatformState extends MusicBeatState
 		var s:PlatformState0 = world.state;
 		var thing:PlatformThing = world.file.things[i];
 		var now:Array<Float> = placed[i], was:Array<Float> = placedBefore[i];
-		var jumped:Bool = Math.abs(now[0] - was[0]) + Math.abs(now[1] - was[1]) > 8; // ha vuelto a su sitio: sin pasearse por medio
+		var jumped:Bool = thing.kind != 'zip' && Math.abs(now[0] - was[0]) + Math.abs(now[1] - was[1]) > 8; // ha vuelto a su sitio: sin pasearse por medio (un zip va asi de rapido)
 		var x:Float = jumped ? now[0] : FlxMath.lerp(was[0], now[0], k), y:Float = jumped ? now[1] : FlxMath.lerp(was[1], now[1], k);
 		y += sinks[i] * 2;
 		var used:Int = s.memory[i];
@@ -1827,6 +1897,18 @@ class PlatformState extends MusicBeatState
 			case 'skewer' | 'press':
 				var t:Int = world.trapClock(thing, s, s.frame);
 				if (t > 0 && t < PlatformWorld.STAMP_WARN) x += t % 4 < 2 ? -1 : 1;
+				if (thing.kind == 'skewer') // siempre entero desde donde sale: se ve lo que hay entre ahi y la punta (el usuario, 27/12/2026)
+				{
+					var gone:Float = Math.abs(y - thing.y * TILE);
+					var seen:FlxRect = spr.clipRect ?? FlxRect.get();
+					seen.set(0, 0, spr.frameWidth, Math.min(spr.frameHeight, Math.max(2, thing.h ?? 2) * TILE + gone));
+					if ((thing.dy ?? 0) >= 0)
+					{
+						y = thing.y * TILE + seen.height - spr.frameHeight;
+						seen.y = spr.frameHeight - seen.height;
+					}
+					spr.clipRect = seen;
+				}
 				if (thing.kind == 'press')
 				{
 					var icon:FlxSprite = extras.get(i)[0];
@@ -1846,7 +1928,9 @@ class PlatformState extends MusicBeatState
 				icon.visible = spr.visible;
 				icon.alpha = spr.alpha;
 				icon.color = s.ride == i ? 0xFF90FFD0 : FlxColor.WHITE;
-				var tilt:Float = y - was[1] > 0.2 ? 30 : y - was[1] < -0.2 ? -30 : 0;
+				// lo que pulsa el jugador y nada mas: mirando lo que se movia, parpadeaba (el usuario, 27/12/2026)
+				var up:Bool = pushed.contains('pf_up'), down:Bool = pushed.contains('pf_down');
+				var tilt:Float = s.ride != i || up == down ? 0 : down ? 30 : -30;
 				icon.angle = thing.dx < 0 ? -tilt : tilt;
 				icon.setPosition(fine(x + thing.w * TILE / 2 - 5), fine(y + 3));
 			default:
@@ -1884,7 +1968,7 @@ class PlatformState extends MusicBeatState
 		viewY = y;
 		cam.scroll.set(x - cam.viewMarginX, y - cam.viewMarginY);
 
-		backdrop[0].setPosition(cam.viewMarginX, cam.viewMarginY);
+		backdrop[0].setPosition(cam.viewMarginX - Std.int((backdrop[0].width - VIEW_W) / 2), cam.viewMarginY);
 		for (i in 1...backdrop.length)
 		{
 			var piece:FlxSprite = backdrop[i];
@@ -1917,7 +2001,7 @@ class PlatformState extends MusicBeatState
 		var isNew:Bool = OverworldState.pressSwitch(mapWorld, nodeId, info.id);
 		FlxG.sound.play(Paths.sound('bad-day/smw_thud'));
 		shake(0.012, 0.35);
-		if (ClientPrefs.data.flashing) hud.flash(info.color, 0.5);
+		if (ClientPrefs.data.flashing) cam.flash(info.color, 0.5); // sin tenir las barras
 		fx.burst(button.x + 16, button.y + 16, info.color, 22, 110);
 		sounds.fade(0.4, 0.6);
 
@@ -2081,10 +2165,10 @@ class PlatformState extends MusicBeatState
 		menu.add(UndertaleUI.box(380, MENU_Y, 520, 248));
 		for (i => name in ROWS) menu.add(UndertaleUI.text(484, MENU_Y + 36 + i * 60, 0, name, FlxColor.WHITE, LEFT, 48));
 		// y las teclas, todas: en el nivel solo salen la primera vez que hacen falta
-		menu.add(UndertaleUI.box(290, MENU_Y + 272, 700, 176));
+		menu.add(UndertaleUI.box(230, MENU_Y + 272, 820, 176));
 		var list:FlxSpriteGroup = new FlxSpriteGroup();
 		list.scrollFactor.set();
-		for (i => prompt in PlatformPrompts.LIST) PlatformPrompts.line(list, [], prompt, 326 + i % 3 * 226, MENU_Y + 306 + Std.int(i / 3) * 62, 32);
+		for (i => prompt in PlatformPrompts.LIST) PlatformPrompts.line(list, [], prompt, 266 + i % 3 * 220, MENU_Y + 306 + Std.int(i / 3) * 62, 32);
 		menu.add(list);
 		menu.add(heart = UndertaleUI.heart(2));
 		menu.cameras = [hud];
@@ -2181,11 +2265,20 @@ class PlatformState extends MusicBeatState
 			FlxTween.cancelTweensOf(bars[i]);
 			FlxTween.tween(bars[i], {y: i == 0 ? 0 : FlxG.height - BARS}, 0.8, {ease: FlxEase.quadOut});
 		}
+		showScore(0);
 	}
 
 	function barsOut()
 	{
 		for (i => bar in bars) FlxTween.tween(bar, {y: i == 0 ? -BARS : FlxG.height}, 0.6, {ease: FlxEase.quadIn});
+		showScore(1);
+	}
+
+	/** En las escenas, el marcador se quita. */
+	function showScore(alpha:Float)
+	{
+		FlxTween.cancelTweensOf(score);
+		FlxTween.tween(score, {alpha: alpha}, 0.4);
 	}
 
 	/** De golpe: donde no habia nadie, esta ella, con el sonido. Sin luces ni parpadeos (el, 26/12/2026). */
@@ -2193,8 +2286,13 @@ class PlatformState extends MusicBeatState
 	{
 		PlatformSounds.play('appear', 0.8);
 		her.visible = true;
+		pose = 'oh';
 		var wait:Float = 0;
-		act(dt -> (wait += dt) > 1.2, () -> speak(Raymond.lines('platform_hakurei'), goAway));
+		act(function(dt:Float)
+		{
+			if ((wait += dt) > 0.7) pose = null;
+			return wait > 1.2;
+		}, () -> speak(Raymond.lines('platform_hakurei'), goAway));
 	}
 
 	/** Lo que hace ella en este fotograma y, si ya ha acabado, lo siguiente. */
@@ -2206,7 +2304,7 @@ class PlatformState extends MusicBeatState
 	}
 
 	/** Lo mas lejos de la mitad de la vista que se deja a quien hay que ver en una escena. */
-	public static inline final ASIDE:Float = 150;
+	public static inline final ASIDE:Float = 116;
 
 	function focusNow():Float
 		return viewX + VIEW_W / 2;
@@ -2329,7 +2427,11 @@ class PlatformState extends MusicBeatState
 	public function skip()
 	{
 		if (locked || leaving || menu != null) return;
-		if (info != null) world.standByButton();
+		if (info != null)
+		{
+			world.standByButton();
+			world.state.y -= TILE * 256; // `press` lo hunde lo que mide el boton
+		}
 		recentreBF();
 		win();
 	}

@@ -34,7 +34,7 @@ su grupo, un fondo tramado oscuro de ese color y, encima, **un dibujo que ya est
 | Danmaku | `(70, 150, 255)` azul | sin que te den, sin bombas |
 | Explorar | `(70, 200, 80)` verde | Warp Zone, primer interruptor, primer objeto, primer secreto |
 | Morir | `(232, 60, 60)` rojo | 1, 10, 50 y 67 muertes; los vídeos de Miku y los de Teto (24/12/2026) |
-| Canciones | `(168, 96, 255)` violeta | los de Psych al jugar: viernes, menos del 30 %, 95 %, cantar 10 s, sin volver al reposo, dos teclas |
+| Canciones | `(168, 96, 255)` violeta | los de Psych al jugar: viernes, menos del 30 %, 99 %, cantar 10 s, sin volver al reposo, dos teclas |
 | Ocultos | `(40, 196, 196)` turquesa | los dos ocultos de Psych (Debugger y Pessy) y los cinco de Raymond |
 | Star power | `(255, 110, 180)` rosa | 1, 8, 30, 50, 67, 70 y 120 de star power (21/12/2026); 200 y 350 (24/12/2026); 420 (25/12/2026; antes, 408) |
 
@@ -64,7 +64,7 @@ descripción van en el menú.
 | `death_1`, `_10`, `_50`, `_67` | morir | BF del mapa azulado con la aureola de su muerte | el número |
 | `friday_night_play` | canciones | la bola de discoteca de SMW (`disco_light_inactive`) | |
 | `ur_bad` | canciones | la flecha de pixel gris de la línea de notas (`pixelUI/noteSkins/NOTE_assets`, fila 0) | `30%` abajo |
-| `ur_good` | canciones | la nota de pixel izquierda, pintada como en el juego (`flecha()`: la máscara RGB con `arrowRGBPixel`) | `95%` abajo |
+| `ur_good` | canciones | la nota de pixel izquierda, pintada como en el juego (`flecha()`: la máscara RGB con `arrowRGBPixel`) | `99%` abajo |
 | `oversinging` | canciones | el bloque de nota de SMW (`note_block`) | `10` |
 | `hype` | canciones | la estrella de SMW (`starman_1`) | |
 | `vocaloid_miku`, `vocaloid_teto` | morir | el puerro (`items/items`, `leek`) y el pan (`smw_objects/baguette.png`, nuestro, de 16x16), 2 px más arriba | |

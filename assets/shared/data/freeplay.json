@@ -328,7 +328,7 @@
   },
   "no-party": {
    "mod": "Mario's Madness V2",
-   "difficulty": 4,
+   "difficulty": 5,
    "length": 153,
    "mechanics": [
     "Mouse tracing"
@@ -371,7 +371,7 @@
   },
   "bad-day": {
    "mod": "Mario's Madness V2",
-   "difficulty": 5,
+   "difficulty": 6,
    "length": 202,
    "mechanics": [
     "Poison notes",
@@ -493,13 +493,13 @@
   },
   "vanilla-milk": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 4,
+   "difficulty": 5,
    "length": 194,
    "mechanics": []
   },
   "chocolate-milk": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 2,
+   "difficulty": 3,
    "length": 160,
    "mechanics": []
   },
@@ -1142,7 +1142,7 @@
   },
   "high-school-conflict": {
    "mod": "Doki Doki Takeover Plus",
-   "difficulty": 2,
+   "difficulty": 3,
    "length": 116,
    "mechanics": []
   },
@@ -1252,13 +1252,13 @@
   },
   "lo-fight-erect": {
    "mod": "V.S. Whitty X-PANSION",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 194,
    "mechanics": []
   },
   "overhead-erect": {
    "mod": "V.S. Whitty X-PANSION",
-   "difficulty": 8,
+   "difficulty": 9,
    "length": 191,
    "mechanics": [
     "Return bombs"
@@ -1396,7 +1396,7 @@
    "mechanics": [
     "Middlescroll",
     "Knife notes",
-    "Clock slows speed"
+    "Clocks stop time"
    ]
   },
   "flowering-night": {
@@ -1406,7 +1406,7 @@
    "mechanics": [
     "Middlescroll",
     "Knife notes",
-    "Clock slows speed"
+    "Clocks stop time"
    ]
   },
   "night-of-nights": {
@@ -1416,6 +1416,7 @@
    "mechanics": [
     "Middlescroll",
     "Knife notes",
+    "Clocks stop time",
     "Don't hit Flandre"
    ]
   },
@@ -1497,7 +1498,7 @@
   },
   "red-terror": {
    "mod": "Funky Murder Night",
-   "difficulty": 4,
+   "difficulty": 5,
    "length": 262,
    "mechanics": [
     "Health drain",
@@ -1509,7 +1510,8 @@
    "difficulty": 5,
    "length": 191,
    "mechanics": [
-    "Health drain"
+    "Health drain",
+    "Clocks stop time"
    ]
   },
   "su-vecindad": {

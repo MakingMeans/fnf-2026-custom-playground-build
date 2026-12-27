@@ -26,12 +26,14 @@ class PlatformPrompts extends FlxSpriteGroup
 		'aim' => {keys: ['pf_left', 'pf_up', 'pf_down', 'pf_right'], text: 'Choose a way out'},
 		'fly' => {keys: ['pf_left', 'pf_up', 'pf_down', 'pf_right'], text: 'Fly'},
 		'steer' => {keys: ['pf_up', 'pf_down'], text: 'Steer'},
-		'door' => {keys: ['pf_up'], text: 'Go in'}
+		'wind' => {keys: ['pf_down'], text: 'Go down'},
+		'door' => {keys: ['pf_up'], text: 'Go in'},
+		'drop' => {keys: ['pf_down', 'pf_jump'], text: 'Drop down'}
 	];
 	/** En la pausa, todas. */
-	public static final LIST:Array<PlatformPrompt> = [ALL['move'], {keys: ['pf_jump'], text: 'Jump'}, {keys: ['pf_run'], text: 'Run'}, {keys: ['pf_down'], text: 'Duck'}, {keys: ['pf_up'], text: 'Go in'}];
+	public static final LIST:Array<PlatformPrompt> = [ALL['move'], {keys: ['pf_jump'], text: 'Jump'}, {keys: ['pf_run'], text: 'Run'}, {keys: ['pf_down'], text: 'Duck'}, {keys: ['pf_up'], text: 'Go in'}, ALL['drop']];
 	/** Lo que hay que hacer, en pasos de un sesentavo, para darlo por aprendido. */
-	static final ENOUGH:Map<String, Int> = ['move' => 25, 'run' => 30, 'fly' => 90, 'steer' => 25];
+	static final ENOUGH:Map<String, Int> = ['move' => 25, 'run' => 30, 'fly' => 90, 'steer' => 25, 'wind' => 15];
 	/** Encima de la cabeza de BF, que esta siempre en el centro. */
 	static inline final MIDDLE:Float = 640;
 	static inline final TOP:Float = 238;

@@ -10,7 +10,8 @@ typedef CurseInfo =
 
 /**
  * Las maldiciones de Raymond (24/12/2026, pedidas por el usuario; docs/specs/curses.md). Desde el cuarto encuentro, cada charla deja una y se acumulan hasta que se
- * paga un rezo en la tienda de quien la sabe quitar (PRAY; el reparto, en Shops.OWNERS) o se ganan tres canciones con ella encima (WINS). Valen en las canciones que se juegan desde el mapa: ni en Freeplay, ni en los danmakus, ni en las canciones de
+ * paga un rezo en la tienda de quien la sabe quitar (PRAY; el reparto, en Shops.OWNERS) o se ofrece un objeto corriente en el inventario, que falla a veces
+ * (`offer`; el usuario, 26/12/2026: antes se iban solas al ganar tres canciones). Valen en las canciones que se juegan desde el mapa: ni en Freeplay, ni en los danmakus, ni en las canciones de
  * la historia de Raymond. Lo que hace cada una:
  *  - `blind`: sin HUD (`hudHidden`).  `robbed`: la carta mas usada, bajo llave (`lockedCard`).  `beggar`: los objetos no se usan ni hacen nada.
  *  - `hasty`: las notas bajan mas rapido (PlayState).  `deaf`: sin voces (PlayState) o, donde van dentro de la musica, la musica apagada (CurseEffects).
@@ -32,8 +33,8 @@ class Curses
 
 	/** Lo que cuesta quitarse una. */
 	public static inline final PRAYER:Int = 400;
-	/** Las canciones que hay que ganar con ella encima para que se vaya sola. Valen repetidas (el usuario, 25/12/2026). */
-	public static inline final WINS:Int = 3;
+	/** Las ofrendas que fallan, en %: el objeto se pierde y la maldicion se queda (el usuario, 26/12/2026). */
+	public static inline final OFFER_FAIL:Int = 15;
 	/** `hasty`: cuanto mas rapido.  `sick`: barra por segundo y donde se para.  `indebted`: EXP por fallo. */
 	public static inline final HASTE:Float = 1.15;
 	public static inline final POISON:Float = 0.008;
@@ -65,50 +66,42 @@ class Curses
 			if (card == null) return;
 			FlxG.save.data.cursedCard = card;
 		}
-		setWins(id, 0);
 		FlxG.save.data.curseLast = id;
 		FlxG.save.data.curses = mine().concat([id]);
 		FlxG.save.flush();
 	}
 
-	/** Las que lleva ganadas con esa encima. */
-	public static function wins(id:String):Int
+	/** Ganada una cancion del mapa o un duelo: la carta mas usada cuenta al ganar (ni los reintentos ni lo que rebobina la jeringa suman otra vez). */
+	public static function songWon()
 	{
-		var count:Null<Int> = FlxG.save.data.curseWins == null ? null : Reflect.field(FlxG.save.data.curseWins, id);
-		return count == null ? 0 : count;
-	}
-
-	static function setWins(id:String, count:Int)
-	{
-		if (FlxG.save.data.curseWins == null) FlxG.save.data.curseWins = {};
-		Reflect.setField(FlxG.save.data.curseWins, id, count);
-	}
-
-	/**
-	 * Ganada una cancion del mapa o un duelo: cuenta para cada maldicion que ha valido en ella, y a la tercera esa se va. Devuelve como queda cada una
-	 * (con WINS, la que se acaba de ir).
-	 */
-	public static function songWon():Array<{id:String, wins:Int}>
-	{
-		// la carta mas usada: cuenta al ganar (ni los reintentos ni lo que rebobina la jeringa suman otra vez)
 		if (Cards.equipped().length > 0 && Cards.on(Cards.equipped()[0])) countCard(Cards.equipped()[0]);
-		var news:Array<{id:String, wins:Int}> = [];
-		for (id in active)
-		{
-			if (!has(id)) continue;
-			var count:Int = wins(id) + 1;
-			setWins(id, count);
-			if (count >= WINS) lift(id);
-			news.push({id: id, wins: count});
-		}
-		if (news.length > 0) FlxG.save.flush();
-		return news;
 	}
 
-	/** Rezada o ganada: fuera. */
+	/** Los huecos de la bolsa que se pueden ofrecer: los objetos corrientes. Los que solo salen una vez, no. */
+	public static function offerings():Array<Int>
+	{
+		var bag = Items.bag();
+		return [for (i in 0...bag.length) if (Items.info(bag[i].id).unique != true) i];
+	}
+
+	/** Ofrece el objeto de ese hueco por esa maldicion: el objeto se pierde siempre. Devuelve si se ha ido la maldicion. */
+	public static function offer(id:String, slot:Int):Bool
+	{
+		if (!has(id) || !offerings().contains(slot)) return false;
+		Items.remove(slot);
+		var works:Bool = FlxG.random.int(1, 100) > OFFER_FAIL;
+		#if debug
+		// -offer yes|no: como sale (para las capturas)
+		var at:Int = Sys.args().indexOf('-offer');
+		if (at > -1) works = Sys.args()[at + 1] != 'no';
+		#end
+		if (works) lift(id);
+		return works;
+	}
+
+	/** Rezada u ofrecida: fuera. */
 	public static function lift(id:String)
 	{
-		setWins(id, 0);
 		FlxG.save.data.curses = mine().filter(curse -> curse != id);
 		if (id == 'robbed') FlxG.save.data.cursedCard = null;
 		FlxG.save.flush();
@@ -155,9 +148,6 @@ class Curses
 		if (at < 0 || at + 1 >= args.length) return;
 		FlxG.save.data.curses = [];
 		for (id in args[at + 1].split(',')) give(id);
-		// -cursed-wins <n>: esas, con n canciones ya ganadas
-		var won:Int = args.indexOf('-cursed-wins');
-		if (won > -1 && won + 1 < args.length) for (id in mine()) setWins(id, Std.parseInt(args[won + 1]));
 	}
 
 	// ------------------------------------------------------------------ cual toca

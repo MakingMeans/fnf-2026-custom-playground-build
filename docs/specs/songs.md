@@ -1,6 +1,6 @@
 # Catálogo de canciones portadas
 
-> Estado: las 169 jugables en Freeplay; 16 completamente listas, 18 arregladas que falta jugar y 135 sin revisar (`docs/CANCIONES.md`) · Última revisión: 25/12/2026
+> Estado: las 169 jugables en Freeplay; 27 completamente listas, 18 arregladas que falta jugar y 124 sin revisar (`docs/CANCIONES.md`) · Última revisión: 25/12/2026
 > Registro (estado de revisión, duración, dificultad, mecánicas, secretos y mundo; hoy ninguna en el mapa): `docs/CANCIONES.md`
 > Detalle por canción (decisiones, trampas, pruebas): `docs/SONG_PORTS.md` · Créditos: `docs/CREDITS.md`
 
@@ -359,7 +359,8 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Abandoned (`WetWorldStage`): el agua sube en cinco tramos y quita vida; cada Water Note la baja.
 - Unbeatable (`NesBeatStage`): de 142,7 a 173,6 s fallar mata; los golpes de cada nivel quitan vida. Con Abandoned, usa la vida por
   nota del mod (`PlayState.useModHealth`).
-- Night of Nights (Classic) (`Wiik4Stage`): cada nota de Sakuya quita vida, también con la vida por nota del mod; siluetas negras sobre
+- Las cuatro de Sakuya (Lunadial, Flowering Night, Night of Nights y la Classic; `objects/SakuyaNotes.hx`): fallar un reloj para el tiempo y convierte las cuatro siguientes flechas normales en cuchillos (`docs/SONG_PORTS.md`, Touhou Funkin').
+- Night of Nights (Classic) (`Wiik4Stage`): diez relojes; cada nota de Sakuya quita vida, también con la vida por nota del mod; siluetas negras sobre
   blanco (`badapplelol`), barras de cine que esconden el HUD y meten las flechas hacia dentro (`Cinematics`) y combo en texto.
 - Red Terror (`RedTerrorStage`, nuestro): oscuridad por partes, cámara que se asoma y se inclina, Doll quita vida al cantar y flechas que se mueven y cambian de lado.
 - Su Vecindad: los rivales quitan vida al cantar. Power Hour: la pantalla se ladea en cada pulso. Daisuki: se empieza casi sin vida y sin HUD.

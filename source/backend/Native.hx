@@ -32,6 +32,7 @@ import flixel.util.FlxColor;
 #include <ctime>
 #include <psapi.h>
 #include <tlhelp32.h>
+#include <map>
 
 #define attributeDarkMode 20
 #define attributeDarkModeFallback 19
@@ -196,6 +197,20 @@ static bool patchIcon(const wchar_t *exe, const wchar_t *ico) {
 	for (size_t g = 0; g < groups.size() && ok; g++)
 		ok = UpdateResourceW(h, (LPCWSTR)RT_GROUP_ICON, groupName(groups[g]), groups[g].lang, &group[0], (DWORD)group.size()) != 0;
 	return EndUpdateResourceW(h, ok ? FALSE : TRUE) && ok;
+}
+
+// ---- mutex con nombre que el juego tiene mientras quiere que otro programa lo vea (backend/OfferingBox). Si el juego se cae, Windows los suelta
+static std::map<std::wstring, HANDLE> named;
+static void holdNamed(const wchar_t *name, bool on) {
+	auto it = named.find(name);
+	if (on && it == named.end()) {
+		HANDLE mutex = CreateMutexW(0, FALSE, name);
+		if (mutex) named[name] = mutex;
+	}
+	else if (!on && it != named.end()) {
+		CloseHandle(it->second);
+		named.erase(it);
+	}
 }
 ')
 #end
@@ -383,6 +398,14 @@ class Native
 		', there, name);
 		#end
 		return there;
+	}
+
+	/** Pone (o quita) un mutex con ese nombre: otro programa puede mirar si esta. */
+	public static function holdMutex(name:String, on:Bool):Void
+	{
+		#if (cpp && windows)
+		untyped __cpp__('holdNamed({0}.wchar_str(), {1})', name, on);
+		#end
 	}
 
 	/** El numero de este proceso. */

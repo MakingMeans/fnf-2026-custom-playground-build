@@ -7,8 +7,8 @@
 			"value": "popipo",
 			"play": true,
 			"soul": "justice",
-			"text": "I read what the other five left behind.\nI came to make her pay for them.\nAnd I had her. She was on her knees,\ncrying. She asked me if this was fair.\nI put my hand down to think about it.\nIt took her one second.\nThere are six of us now.",
-			"says": "The man in the shop sells something broken that she cannot read.\nUse it.\nDo not ask if it is fair."
+			"text": "If you're reading this, I'm number six.\nI read the other five notes and lost it.\nI didn't even want out, I wanted HER.\nAnd I had her! On the floor, crying!\nShe asked me if this was fair, and I\nstopped for one second. ONE second.\nDon't let her talk. Just finish it.",
+			"says": "The man in the shop sells something broken that she cannot read.\nUse it so you can save yourself!\nDo not ask if it is fair."
 		},
 		{
 			"code": "ALREADY TAKEN",
@@ -17,7 +17,7 @@
 			"value": "spoken-for",
 			"play": true,
 			"soul": "kindness",
-			"text": "The girl at the piano asked me to stay.\nShe was lonely, so I gave her my name.\nShe was cold, so I gave her my color.\nShe kept asking, and I kept saying yes.\nIt was never the girl at the piano.\nWhen I found out, I had nothing left\nto say no with.",
+			"text": "Don't trust the girl at the piano!\nShe said she was trapped here like me,\nso I helped her. I gave her everything.\nIt was never her. It was the other one.\nI had the exit right there, and I went\nback for her. Now I can't leave.\nPlease, don't give her anything.",
 			"says": "Give her nothing.\nThose four things have owners.\nShow each one to its shopkeeper."
 		},
 		{
@@ -27,8 +27,8 @@
 			"value": "human",
 			"play": true,
 			"soul": "integrity",
-			"text": "Every door down here asks if you are\na person. I always told the truth.\nShe said a lie would open the last one.\nJust one. Just this once.\nI said I was a machine, and it opened.\nNo door has asked me again.\nI don't think they are wrong.",
-			"says": "The code is real. It is not enough.\nIt closes a window.\nIt does not end anything."
+			"text": "I found the way out. I swear it's real.\nThe door asked if I was human. I said\nyes forty times, and it didn't open.\nShe told me to say no. Just once.\nI could hear her coming, so I said it.\nThere was no outside. It's HER door.\nNever tell her what she wants to hear.",
+			"says": "The code is real, but it's not enough.\nIt closes a window and thats it.\nIt does not end anything, since she still wins."
 		},
 		{
 			"code": "BLUE SCREEN",
@@ -37,7 +37,7 @@
 			"value": "glitcher",
 			"play": true,
 			"soul": "perseverance",
-			"text": "Try 1. Try 40. Try 212. I close one\nwindow and she opens two.\nI have never quit anything. Ask anyone.\nTry 613. I can't remember what is behind\nthe windows. I keep closing them.\nShe never had to stop me.\nShe says I am still doing it.",
+			"text": "Try 212. I almost got out this time!\nShe keeps opening windows and I keep\nclosing them. If I get them all, she's\ndone. She has to be. Try 613.\nI don't remember my street anymore.\nI don't remember what I was closing.\nBut I'm not quitting. You tell her that.",
 			"says": "Try 614. I remember one thing.\nHer last song eats stars.\nBring every one you can carry."
 		},
 		{
@@ -47,7 +47,7 @@
 			"value": "choma",
 			"play": true,
 			"soul": "bravery",
-			"text": "They said not to go down into the cave,\nso I went first, and I went running.\nThe girl with the wings didn't scare me.\nNeither did the dark.\nThen it went quiet, and a voice asked\nwho I was being brave for.\nI stopped to think. You must not stop.",
+			"text": "No time, she's right behind me.\nI went in alone. Somebody had to try.\nI got past the girl with the wings, I\ngot past everything, I could SEE her!\nThen she asked who I was doing this for\nand I stopped to think. I STOPPED.\nKeep running. Whatever she says, run!",
 			"says": "When she throws her own bullets,\nwalk right into the fight.\nDo not stop to think."
 		},
 		{
@@ -57,8 +57,8 @@
 			"value": "miku",
 			"play": true,
 			"soul": "patience",
-			"text": "It has rained here since the day I came.\nI told myself it would stop. I am good\nat waiting. She is better at it.\nShe sat down next to me and waited too.\nI don't know how many days that was.\nThen she asked me if I was tired.\nI said yes. That was all she needed.",
-			"says": "She hid four things she cannot break.\nGo and get them. Do not rush.\nIf she asks if you are tired, say no."
+			"text": "I hid here to wait for the rain to stop\nand run for the exit. It never stopped.\nShe found me, and she didn't even yell.\nShe sat down and waited with me. Days!\nI was so tired. I said it out loud, and\nnow I can't get up. If you're reading\nthis, don't stop here. GO!",
+			"says": "She hid four things she cannot break or delete.\nGo and get them before she gets in your way.\nIf she asks if you are tired, say no."
 		},
 		{
 			"code": "HAPPY CRIMA",

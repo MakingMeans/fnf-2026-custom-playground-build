@@ -1,9 +1,13 @@
-"""Los dibujos de las secciones de calcar (24/12/2026): los trazos de cada uno, la hoja y el lapiz. Todo dibujado aqui, nuestro.
+"""Los dibujos de las secciones de calcar (24/12/2026): la imagen de cada uno en la hoja, sus trazos y la hoja.
 
-    python tools/build_sketches.py [vista.png]
+    python tools/build_sketches.py [--arte] [vista.png]
 
-Sale `assets/shared/data/sketches.json` (cada dibujo, una lista de trazos [x, y, x, y...] en px de la hoja, un punto cada 4 px) y
-`assets/shared/images/sketch/` (paper, pencil). Con un argumento, ademas una lamina con todos para verlos.
+Los dibujos son de su Gemini (26/12/2026) y estan en art/raymond/sketch/, sin tocar: lo que ya viene hecho, en negro; lo que hay que dibujar, en
+color. De cada uno sale `assets/shared/images/sketch/<nombre>.png` (se ve tal cual: lo hecho en tinta y lo que falta en rojo claro, para dibujar
+encima) y, en `assets/shared/data/sketches.json`, `done` y `todo`: listas de trazos [x, y, x, y...] en px de la hoja, para puntuar y para el bot.
+Una imagen con varios dibujos sueltos se parte en `PARTS`, sin tocar la suya.
+Uno nuevo: dejar su .jpg o .png en esa carpeta, ejecutar esto y ponerlo en `song_extras.json` (y en `tools/song_extras.py`).
+Con `--arte`, ademas la hoja y los sonidos. Con un .png, una lamina con todos para verlos.
 """
 import json
 import math
@@ -24,31 +28,6 @@ RATE = 44100
 FFMPEG = 'C:/Program Files/Krita (x64)/bin/ffmpeg.exe'
 
 
-def arc(cx, cy, rx, ry, a, b, tilt=0):
-    """Un trozo de elipse, de `a` a `b` grados (0, a la derecha; 90, abajo)."""
-    n = max(8, int(abs(b - a) / 4))
-    out = []
-    for i in range(n + 1):
-        t = math.radians(a + (b - a) * i / n)
-        x, y = rx * math.cos(t), ry * math.sin(t)
-        c, s = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
-        out.append((cx + x * c - y * s, cy + x * s + y * c))
-    return out
-
-
-def curve(*p):
-    """Una curva que pasa por todos los puntos (Catmull-Rom)."""
-    p = [p[0]] + list(p) + [p[-1]]
-    out = []
-    for i in range(1, len(p) - 2):
-        a, b, c, d = p[i - 1:i + 3]
-        for k in range(12):
-            t = k / 12
-            out.append(tuple(.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t
-                                   + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in (0, 1)))
-    return out + [p[-2]]
-
-
 def even(points):
     """Los mismos trazos con un punto cada STEP px."""
     out, left = [points[0]], STEP
@@ -64,69 +43,107 @@ def even(points):
     return out
 
 
-def teru():
-    """Un muneco de tela para que no llueva."""
-    return [arc(235, 185, 78, 74, 118, 422),
-            curve((192, 246), (160, 330), (112, 418), (150, 440), (182, 412), (212, 446), (242, 414), (272, 446), (302, 412), (330, 440), (358, 416), (312, 330), (278, 246)),
-            curve((186, 250), (235, 266), (284, 250)),
-            [(235, 111), (235, 66)],
-            arc(207, 184, 7, 11, 0, 360), arc(263, 184, 7, 11, 0, 360), curve((214, 214), (235, 226), (256, 214))]
+# de su Gemini: lineas sobre blanco. Todo lo que tenga color es lo que falta (a veces usa azul, verde o amarillo ademas del rojo)
+SOURCE = os.path.join(ROOT, 'art', 'raymond', 'sketch')
+AREA = (14, 66, 456, 544)  # donde cae el dibujo en la hoja
+DONE = (58, 54, 66)
+TODO = (240, 112, 112)
+SKIP = ('fumo_angry',)  # no es un dibujo de calcar: es el fumo enfadado de la tienda
 
 
-def sun():
-    out = [arc(235, 280, 88, 88, -90, 270)]
-    for i in range(10):
-        a = math.radians(i * 36 - 90)
-        tip = (235 + 168 * math.cos(a), 280 + 168 * math.sin(a))
-        out.append([(235 + 108 * math.cos(a - .17), 280 + 108 * math.sin(a - .17)), tip, (235 + 108 * math.cos(a + .17), 280 + 108 * math.sin(a + .17))])
-    return out + [arc(205, 262, 11, 13, 180, 360), arc(265, 262, 11, 13, 180, 360), curve((196, 298), (235, 326), (274, 298))]
+# imagenes suyas con varios dibujos: cada trozo (x0, y0, x1, y1 en px de su imagen) es una hoja
+PARTS = {'icons': {'icon_vbuck': (0, 0, 512, 540), 'icon_reimu': (512, 0, 1024, 540), 'icon_troll': (0, 540, 512, 1024),
+                   'icon_lol': (512, 540, 752, 1024), 'icon_valorant': (752, 540, 1024, 1024)}}
 
 
-def baguette():
-    out = [curve((104, 404), (92, 378), (110, 350), (210, 236), (318, 140), (352, 132), (374, 152), (370, 182), (276, 296), (160, 410), (130, 420), (104, 404))]
-    for x, y in ((150, 340), (202, 286), (256, 234), (308, 186)):
-        out.append(curve((x - 10, y - 4), (x + 16, y + 2), (x + 34, y + 24)))
-    return out + [curve((398, 236), (408, 214), (398, 196)), curve((428, 252), (442, 218), (428, 188))]
+def sheet(path, part=None):
+    """La imagen del dibujo (o su trozo) puesta en la hoja (un png del tamano de la hoja) y sus trazos, ya en px de la hoja."""
+    image = Image.open(path).convert('RGB')
+    rgb = np.asarray(image.crop(part) if part else image).astype(int)
+    high, low = rgb.max(2), rgb.min(2)
+    color = (high - low > 70) & (high > 110)
+    black = ~color & (high < 165) & (high - low <= 70)
+    ys, xs = np.nonzero(color | black)
+    pad = max(rgb.shape) // 100
+    box = (max(0, xs.min() - pad), max(0, ys.min() - pad), min(rgb.shape[1], xs.max() + pad), min(rgb.shape[0], ys.max() + pad))
+    ax, ay, bx, by = AREA
+    k = min((bx - ax) / (box[2] - box[0]), (by - ay) / (box[3] - box[1]))
+    w, h = round((box[2] - box[0]) * k), round((box[3] - box[1]) * k)
+    ox, oy = ax + (bx - ax - w) // 2, ay + (by - ay - h) // 2
+
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    lines = {}
+    for name, mask, ink in (('todo', color, TODO), ('done', black, DONE)):
+        full = Image.fromarray((mask * 255).astype(np.uint8)).crop(box)
+        if k < .7:
+            full = full.filter(ImageFilter.MaxFilter(3))  # al encoger, las lineas finas se perdian
+        small = np.asarray(full.resize((w, h), Image.BOX if k < 1 else Image.BICUBIC)).astype(float) / 255
+        one = Image.new('RGBA', (w, h), ink + (0,))
+        one.putalpha(Image.fromarray((np.clip(small * 1.9, 0, 1) * 255).astype(np.uint8)))
+        placed = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        placed.paste(one, (ox, oy))
+        layer.alpha_composite(placed)
+        lines[name] = [[(ox + x + .5, oy + y + .5) for x, y in s] for s in strokes(thin(small > .22))]
+    return layer, lines['done'], ordered(lines['todo'])
 
 
-def flower():
-    out = [arc(235, 210, 34, 34, -90, 270)]
-    for i in range(5):
-        a = -90 + i * 72
-        r = math.radians(a)
-        out.append(arc(235 + 80 * math.cos(r), 210 + 80 * math.sin(r), 46, 38, 150, -150 + 360 - 360 - 0, a) if False else
-                   arc(235 + 78 * math.cos(r), 210 + 78 * math.sin(r), 45, 38, 158, -158, a))
-    return out + [curve((235, 324), (242, 390), (232, 470)), curve((238, 420), (290, 372), (334, 380), (300, 424), (238, 432))]
+def thin(mask):
+    """El esqueleto de las lineas, de un px de ancho (Zhang y Suen)."""
+    a = np.pad(mask, 1).astype(np.uint8)
+    while True:
+        changed = False
+        for step in (0, 1):
+            p = [np.roll(np.roll(a, dy, 0), dx, 1) for dy, dx in ((1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1))]
+            around = sum(p)
+            turns = sum((p[i] == 0) & (p[(i + 1) % 8] == 1) for i in range(8))
+            n, e, s, w = p[0], p[2], p[4], p[6]
+            sides = ((n & e & s) | (e & s & w)) if step == 0 else ((n & e & w) | (n & s & w))
+            out = (a == 1) & (around >= 2) & (around <= 6) & (turns == 1) & (sides == 0)
+            if out.any():
+                a[out] = 0
+                changed = True
+        if not changed:
+            return a[1:-1, 1:-1]
 
 
-def leek():
-    return [[(214, 420), (222, 230)], [(262, 420), (256, 230)],
-            curve((214, 420), (206, 448), (238, 462), (270, 448), (262, 420)),
-            curve((220, 462), (212, 478), (216, 492)), curve((238, 464), (238, 482), (234, 498)), curve((256, 462), (264, 478), (262, 492)),
-            curve((222, 230), (196, 170), (142, 118), (112, 112), (156, 168), (206, 246)),
-            curve((228, 226), (222, 150), (238, 82), (254, 150), (250, 226)),
-            curve((256, 230), (284, 172), (334, 126), (364, 122), (318, 180), (270, 250)),
-            curve((214, 382), (238, 390), (263, 382))]
+def strokes(skeleton):
+    """Los trazos del esqueleto: se sigue cada linea desde una punta, recto mientras se pueda."""
+    left = {(x, y) for y, x in zip(*np.nonzero(skeleton))}
+    near = lambda p: [(p[0] + dx, p[1] + dy) for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (-1, 1), (-1, -1), (1, -1))
+                      if (p[0] + dx, p[1] + dy) in left]
+    tips = sorted(p for p in left if len(near(p)) == 1)
+    out = []
+    while left:
+        while tips and tips[-1] not in left:
+            tips.pop()
+        at = tips.pop() if tips else min(left, key=lambda p: (p[1], p[0]))
+        left.discard(at)
+        line, way = [at], (0, 0)
+        while True:
+            options = near(at)
+            if not options:
+                break
+            nxt = max(options, key=lambda q: (q[0] - at[0]) * way[0] + (q[1] - at[1]) * way[1])
+            way = (nxt[0] - at[0], nxt[1] - at[1])
+            left.discard(nxt)
+            line.append(nxt)
+            at = nxt
+        if len(line) >= 6:
+            out.append(even(line))
+    return out
 
 
-def music():
-    """Dos corcheas unidas, con cara."""
-    return [arc(156, 398, 56, 44, 0, 360, -16), arc(318, 360, 56, 44, 0, 360, -16),
-            [(208, 384), (208, 176), (370, 138), (370, 346)], [(208, 214), (370, 176)],
-            arc(138, 392, 5, 8, 0, 360), arc(174, 384, 5, 8, 0, 360), curve((142, 412), (160, 418), (174, 404)),
-            arc(300, 354, 5, 8, 0, 360), arc(336, 346, 5, 8, 0, 360), curve((304, 374), (322, 380), (336, 366))]
-
-
-def bear():
-    """Un oso de cuerda: un ojo de cristal, la mandibula atornillada y su llave."""
-    return [arc(235, 290, 118, 106, -118, 242), arc(140, 196, 42, 42, 118, 342), arc(330, 196, 42, 42, 198, 422),
-            [(235, 184), (235, 146)], arc(213, 126, 21, 19, 20, 350), arc(257, 126, 21, 19, 190, 520),
-            arc(188, 268, 9, 12, 0, 360), arc(284, 266, 27, 27, 0, 360), arc(284, 266, 10, 10, 0, 360),
-            arc(235, 306, 17, 11, 0, 360), [(235, 317), (235, 336)], [(168, 336), (302, 336)],
-            arc(156, 340, 7, 7, 0, 360), arc(314, 340, 7, 7, 0, 360)]
-
-
-DRAWINGS = {'teru': teru, 'sun': sun, 'baguette': baguette, 'flower': flower, 'leek': leek, 'music': music, 'bear': bear}
+def ordered(lines):
+    """De un trazo al que empiece mas cerca, para que el bot no salte por toda la hoja."""
+    rest, at, out = list(lines), (0, 0), []
+    while rest:
+        best = min(range(len(rest)), key=lambda i: min(math.dist(at, rest[i][0]), math.dist(at, rest[i][-1])))
+        line = rest.pop(best)
+        if math.dist(at, line[-1]) < math.dist(at, line[0]):
+            line = line[::-1]
+        out.append(line)
+        at = line[-1]
+    return out
 
 
 def paper():
@@ -145,29 +162,6 @@ def paper():
     for x in range(40, W - 30, 39):  # agujeros de la espiral
         d.ellipse([x, 14, x + 13, 27], fill=(0, 0, 0, 0), outline=(150, 140, 130, 255), width=2)
     out.save(os.path.join(IMAGES, 'paper.png'), optimize=True)
-
-
-def pencil():
-    """La punta, abajo a la izquierda (0, 63)."""
-    k = 4
-    big = Image.new('RGBA', (64 * k, 64 * k))
-    d = ImageDraw.Draw(big)
-
-    def quad(a, b, half, color):
-        # a y b, distancia a la punta a lo largo de la diagonal
-        n = 2 ** -.5
-        pts = [(a * n - half * n, 63 - a * n - half * n), (a * n + half * n, 63 - a * n + half * n), (b * n + half * n, 63 - b * n + half * n),
-               (b * n - half * n, 63 - b * n - half * n)]
-        d.polygon([(x * k, y * k) for x, y in pts], fill=color)
-    quad(18, 84, 8.5, (52, 40, 44, 255))
-    d.polygon([(0, 63 * k), ((18 - 8.5) * .7071 * k, (63 - (18 + 8.5) * .7071) * k), ((18 + 8.5) * .7071 * k, (63 - (18 - 8.5) * .7071) * k)], fill=(52, 40, 44, 255))
-    quad(19, 66, 6.2, (246, 183, 60, 255))
-    quad(19, 66, 2, (255, 214, 120, 255))
-    quad(66, 72, 6.2, (190, 196, 206, 255))
-    quad(72, 82, 6.2, (240, 130, 140, 255))
-    d.polygon([(2.2 * k, 60.8 * k), ((19 - 6.2) * .7071 * k, (63 - (19 + 6.2) * .7071) * k), ((19 + 6.2) * .7071 * k, (63 - (19 - 6.2) * .7071) * k)], fill=(240, 212, 170, 255))
-    d.polygon([(1 * k, 62 * k), (3.4 * k, 55.6 * k), (7.4 * k, 59.6 * k)], fill=(52, 40, 44, 255))
-    big.resize((64, 64), Image.LANCZOS).save(os.path.join(IMAGES, 'pencil.png'), optimize=True)
 
 
 def sound(name, data):
@@ -206,31 +200,36 @@ def sounds():
 
 
 def main():
+    """Los dibujos y sus imagenes en la hoja; con --arte, ademas la hoja y los sonidos; con un .png, una lamina con todos."""
     os.makedirs(IMAGES, exist_ok=True)
-    paper()
-    pencil()
-    sounds()
-    data = {}
-    for name, make in DRAWINGS.items():
-        strokes = [even(s) for s in make()]
-        data[name] = [[round(v, 1) for p in s for v in p] for s in strokes]
-        print(name, len(strokes), 'trazos,', sum(len(s) for s in strokes) * STEP, 'px')
+    if '--arte' in sys.argv:
+        paper()
+        sounds()
+    data, layers = {}, {}
+    flat = lambda lines: [[round(v, 1) for p in s for v in p] for s in lines]
+    for file in sorted(os.listdir(SOURCE)):
+        name, kind = os.path.splitext(file)
+        if name in SKIP or kind.lower() not in ('.jpg', '.png'):
+            continue
+        for key, part in PARTS.get(name, {name: None}).items():
+            layers[key], done, todo = sheet(os.path.join(SOURCE, file), part)
+            layers[key].save(os.path.join(IMAGES, key + '.png'), optimize=True)
+            data[key] = {'image': 'sketch/' + key, 'art': True, 'done': flat(done), 'todo': flat(todo)}
+            print(key, 'hecho', sum(len(s) // 2 for s in data[key]['done']) * STEP, 'px; por hacer', sum(len(s) // 2 for s in data[key]['todo']) * STEP, 'px')
     with open(os.path.join(ROOT, 'assets', 'shared', 'data', 'sketches.json'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('{\n' + ',\n'.join('\t%s: %s' % (json.dumps(k), json.dumps(v, separators=(',', ':'))) for k, v in data.items()) + '\n}\n')
-    if len(sys.argv) > 1:
-        sheet = Image.new('RGB', (W * 4, H * 2), (60, 60, 80))
-        page = Image.open(os.path.join(IMAGES, 'paper.png'))
-        tip = Image.open(os.path.join(IMAGES, 'pencil.png'))
-        for i, (name, strokes) in enumerate(data.items()):
+    out = [a for a in sys.argv[1:] if a.endswith('.png')]
+    if out:
+        page = Image.open(os.path.join(IMAGES, 'paper.png')).convert('RGBA')
+        columns = 5
+        board = Image.new('RGB', (W * columns, H * ((len(data) + columns - 1) // columns)), (60, 60, 80))
+        for i, name in enumerate(data):
             p = page.copy()
+            p.alpha_composite(layers[name])
             d = ImageDraw.Draw(p)
-            for s in strokes:
-                for j in range(0, len(s), 2):
-                    if (j // 2) % 3 < 2:
-                        d.ellipse([s[j] - 2, s[j + 1] - 2, s[j] + 2, s[j + 1] + 2], fill=(110, 120, 150, 255))
-            sheet.paste(p, (i % 4 * W, i // 4 * H), p)
-        sheet.paste(tip.resize((256, 256)), (3 * W + 100, H + 150), tip.resize((256, 256)))
-        sheet.resize((W * 2, H)).save(sys.argv[1])
+            d.text((24, 40), name, fill=(60, 60, 70, 255))
+            board.paste(p, (i % columns * W, i // columns * H), p)
+        board.save(out[0])
 
 
 if __name__ == '__main__':

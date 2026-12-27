@@ -271,6 +271,7 @@ class Character extends FlxSprite
 
 	override function update(elapsed:Float)
 	{
+		if (frozen) return;
 		if(isAnimateAtlas) atlas.update(elapsed);
 
 		if(debugMode || (!isAnimateAtlas && animation.curAnim == null) || (isAnimateAtlas && (atlas.anim.curInstance == null || atlas.anim.curSymbol == null)))
@@ -408,8 +409,12 @@ class Character extends FlxSprite
 		}
 	}
 
+	/** El tiempo parado de Sakuya (SakuyaNotes): se queda como estaba, ni canta ni baila. */
+	public var frozen:Bool = false;
+
 	public function playAnim(AnimName:String, Force:Bool = false, Reversed:Bool = false, Frame:Int = 0):Void
 	{
+		if (frozen) return;
 		specialAnim = false;
 		#if flxanimate
 		if (animAtlas != null && hasAnimation(AnimName))

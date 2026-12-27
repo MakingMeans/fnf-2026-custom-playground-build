@@ -122,8 +122,8 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
   W12): un nivel en medio de un puente sin abrir no se ve hasta que el puente llega a él (`onBridge`, `showBridgeNodes`: `w12-5`,
   `w2-2`, `w4-6` y `x1-2`), y las enredaderas de `roads.vine` crecen con su camino (`addVineSlice`).
 - Primera victoria de un nivel → `pendingReveal`: los caminos nuevos crecen puntito a puntito en oleadas desde nodos
-  ya abiertos (`prepareReveal`), con `unlock` + humo cada 2 trozos. La cámara va a mirarlos si se salen de la vista
-  (`revealFocus`). Al acabar, BF anda solo al nodo recién abierto (`pickAutoWalk`: la salida normal antes que la
+  ya abiertos (`prepareReveal`), con `unlock` + humo cada 2 trozos. **La cámara se queda con BF**, también con un
+  secreto o dos caminos a la vez (él, 21/12 y 26/12/2026); solo se va en un evento: el terremoto, los eventos del mapa y el puente. Al acabar, BF anda solo al nodo recién abierto (`pickAutoWalk`: la salida normal antes que la
   secreta, nunca a un `exit`).
 - Salida secreta: con `missions`, tener todas las estrellas del nodo. Sin ellas, `secretMode` `fc` (≤ `secretMisses` fallos), `accuracy` (≥ `secretAccuracy` %) o `song` (la decide
   la canción con `OverworldState.songSecret`; chaos con las 7 esmeraldas).

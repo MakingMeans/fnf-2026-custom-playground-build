@@ -17,7 +17,7 @@ import objects.UndertaleUI;
  * Y desde el 25/12/2026, seis mas de una hoja (los de antes, mas cortos): 5 CASTLES, al pararse en el primer castillo con danmaku; 6 CURSES, con la primera
  * maldicion; 7 SHOPS, tras entrar en la segunda tienda; 8 KEY ITEMS, con el primero; 9 LEVEL LIST, al llegar al segundo mundo; 10 REMIXES, al abrirse uno;
  * 11 WORLD MAP, la visita siguiente a la de LEVEL LIST (cuatro hojas: el usuario lo quiso bien explicado).
- * Dan pistas, no soluciones: ni quien quita una maldicion, ni los duelos, ni donde se escriben los codigos.
+ * El de CURSES explica la ofrenda entera (el usuario, 26/12/2026). El resto dan pistas, no soluciones: ni quien quita una maldicion, ni los duelos, ni donde se escriben los codigos.
  * Una partida de antes ve los que le falten la primera vez que se cumple lo suyo (`due`).
  */
 class OverworldTutorialSubState extends MusicBeatSubstate
@@ -37,7 +37,7 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 		'What the switches give you\nand how blocks work.',
 		'How to use the things\nyou carry.',
 		'What waits inside before\nthe song.',
-		'Something follows you\naround.',
+		'Something follows you around.\nAn offering can make it go.',
 		'Every owner has their\nown taste.',
 		'The things you can\'t use.',
 		'Everything you have left\nbehind.',
@@ -117,6 +117,7 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 			var list:Dynamic = FlxG.save.data.overworldTutorials;
 			var seenList:Array<Int> = list != null && Std.isOfType(list, Array) ? (list : Array<Int>) : [];
 			if (!seenList.contains(set)) seenList.push(set);
+			if (set == 6) FlxG.save.data.offeringTold = true;
 			FlxG.save.data.overworldTutorials = seenList;
 		}
 		FlxG.save.flush();
@@ -129,7 +130,8 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 		if (!seen(2) && OverworldData.starPower() - OverworldData.starShards() > 0) return 2;
 		if (!seen(3) && Cards.owned().length > 0) return 3;
 		if (!seen(4) && Items.bag().length > 0) return 4;
-		if (!seen(6) && backend.Curses.mine().length > 0) return 6;
+		// tambien a quien ya lo vio antes de que hubiera ofrendas (26/12/2026)
+		if ((!seen(6) || FlxG.save.data.offeringTold != true) && backend.Curses.mine().length > 0) return 6;
 		if (!seen(7) && backend.Shops.met() > 1) return 7;
 		if (!seen(8) && Items.keys().length > 0) return 8;
 		if (!seen(9) && Lambda.count(OverworldData.listWorlds(), world -> !world.startsWith('zz_') && OverworldData.isWorldVisited(world)) > 2) return 9;
@@ -262,13 +264,17 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 				white.setColorTransform(0, 0, 0, 1, 255, 255, 255, 0); // blanca, con su forma
 				// quien ya conoce a Raymond ve, sin decirlo del todo, que el star power sirve contra ella (el usuario, 24/12/2026)
 				var known:Bool = backend.Raymond.phase == backend.Raymond.DONE;
-				var small:FlxSprite = new FlxSprite().loadGraphic(Paths.image('raymond/girls'), true, 48, 48);
+				var small:FlxSprite = new FlxSprite(); // su sprite de SMW, mirando de frente (el usuario, 26/12/2026)
+				small.frames = Paths.getSparrowAtlas('platform/raymond');
+				small.animation.addByPrefix('front', 'front', 1);
+				small.animation.play('front');
+				small.updateHitbox();
 				small.antialiasing = false;
 				addRows([
 					[UndertaleUI.star(0, 0, 'map_full', 4), 'Every star is\nSTAR POWER.'],
 					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), 'Some roads and some\ngoods need it.'],
 					known ? [small, 'She says it’s just a\nnumber. So why does she\nkeep counting yours?'] : [white, 'See it in your\ninventory.']
-				], 124, [4, 3, known ? 1 : 4]);
+				], 124, [4, 3, known ? 3 : 4]);
 
 			case 'cards':
 				addRows([
@@ -302,10 +308,10 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 
 			case 'curses':
 				addRows([
-					[objects.CurseEffects.icon(0, 0, backend.Curses.mine().length > 0 ? backend.Curses.mine()[0] : 'blind', 2), 'Something followed\nyou out.'],
-					[UndertaleUI.heart(2), 'It will bother you in\nevery song. Win three\nwith it on and it goes.'],
+					[objects.CurseEffects.icon(0, 0, backend.Curses.mine().length > 0 ? backend.Curses.mine()[0] : 'blind', 2), 'Something followed you\nout. It will bother you\nin every song.'],
+					[UndertaleUI.item(0, 0, Items.GREEN_TEA, 4), 'OFFER it an item in your\ninventory and it goes.\n${backend.Curses.OFFER_FAIL} in 100 offerings fail.' /* esta letra no tiene % */],
 					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), 'Or find someone who\nknows a prayer.']
-				], 124, [0, 0, 3]);
+				], 124, [0, 4, 3]);
 
 			case 'shops':
 				addRows([

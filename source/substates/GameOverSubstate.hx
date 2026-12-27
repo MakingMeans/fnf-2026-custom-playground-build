@@ -24,6 +24,8 @@ class GameOverSubstate extends MusicBeatSubstate
 	public static var deathDelay:Float = 0;
 	/** Game over propio del escenario (ver GameOverCustom); null = el normal. */
 	public static var custom:GameOverCustom = null;
+	/** Con BF en el centro desde el primer momento, derecho y con este zoom, muera donde muera (Funky Murder Night; el usuario, 27/12/2026). 0 = la camara de siempre. */
+	public static var centeredZoom:Float = 0;
 
 	public static var instance:GameOverSubstate;
 	public function new(?playStateBoyfriend:Character = null)
@@ -47,6 +49,7 @@ class GameOverSubstate extends MusicBeatSubstate
 		endSoundName = 'gameOverEnd';
 		deathDelay = 0;
 		custom = null;
+		centeredZoom = 0;
 
 		var _song = PlayState.SONG;
 		if(_song != null)
@@ -117,9 +120,11 @@ class GameOverSubstate extends MusicBeatSubstate
 
 		camFollow = new FlxObject(0, 0, 1, 1);
 		camFollow.setPosition(boyfriend.getGraphicMidpoint().x + boyfriend.cameraPosition[0], boyfriend.getGraphicMidpoint().y + boyfriend.cameraPosition[1]);
+		if (centeredZoom > 0) center();
 		if (backend.Raymond.playing) camFollow.y += 110; // que su cuadro no tape a BF
 		FlxG.camera.focusOn(new FlxPoint(FlxG.camera.scroll.x + (FlxG.camera.width / 2), FlxG.camera.scroll.y + (FlxG.camera.height / 2)));
 		FlxG.camera.follow(camFollow, LOCKON, 0.01);
+		if (centeredZoom > 0) FlxG.camera.snapToTarget();
 		add(camFollow);
 		
 		PlayState.instance.setOnScripts('inGameOver', true);
@@ -177,6 +182,20 @@ class GameOverSubstate extends MusicBeatSubstate
 		if (backend.Raymond.playing) raymondTaunts();
 
 		super.create();
+	}
+
+	/** Pone el punto de la camara en mitad del dibujo que se queda en pantalla ('deathLoop'), y la camara sin el giro ni el zoom que llevara la cancion. */
+	function center()
+	{
+		var first:String = boyfriend.getAnimationName();
+		if (boyfriend.hasAnimation('deathLoop')) boyfriend.playAnim('deathLoop', true);
+		var drawn:flixel.math.FlxRect = boyfriend.getScreenBounds(null, FlxG.camera);
+		camFollow.setPosition(FlxG.camera.scroll.x + drawn.x + drawn.width / 2, FlxG.camera.scroll.y + drawn.y + drawn.height / 2);
+		drawn.put();
+		if (boyfriend.hasAnimation(first)) boyfriend.playAnim(first, true);
+		FlxG.camera.angle = 0;
+		FlxG.camera.targetOffset.set();
+		FlxG.camera.zoom = centeredZoom;
 	}
 
 	override function update(elapsed:Float)

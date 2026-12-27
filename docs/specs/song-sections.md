@@ -1,6 +1,6 @@
 # Secciones especiales de una canción: almas, hojas de dibujo y 6 teclas
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 24/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 26/12/2026
 > De dónde sale: `PLAN_CORRECCIONES_24-12.md`, secciones 6, 7 y 8
 
 Tres cosas que cambian por un rato cómo se juega una canción. Las tres se colocan en huecos sin notas del jugador (las 6 teclas empiezan en uno y siguen hasta el final).
@@ -11,11 +11,11 @@ Tres cosas que cambian por un rato cómo se juega una canción. Las tres se colo
 |---|---|
 | `source/states/stages/objects/SoulPhase.hx` | La caja y el alma: modos, patrones, bot. Lo de cada canción, en `forSong` |
 | `source/states/stages/objects/SoulAttack.hx` | Un ataque: dibujo, velocidad, zona que hace daño y regla de color |
-| `source/states/stages/objects/SketchPages.hx` | La hoja que se calca |
+| `source/states/stages/objects/SketchPages.hx` | La hoja que se completa |
 | `source/states/stages/objects/SixKeys.hx` | El paso a 6 teclas |
 | `source/states/stages/extras/` | `SoulExtra`, `SketchExtra` y `SixKeysExtra`, que los crean (`SongExtras.make`) |
 | `assets/shared/data/song_extras.json` | Los segundos de cada alma y de cada hoja (`soul`, `sketch`), de `tools/song_extras.py` |
-| `assets/shared/data/sketches.json` | Los trazos de los dibujos, de `tools/build_sketches.py` |
+| `assets/shared/data/sketches.json` | Los dibujos: `image`, lo que se ve en la hoja; `done` y `todo`, sus trazos, para puntuar y para el bot. De `tools/build_sketches.py`, que los saca de `art/raymond/sketch/` (los de su Gemini) a `images/sketch/` |
 | `assets/shared/data/six_keys.json` | Cuándo cambia cada canción y qué notas pasan a los carriles nuevos, de `tools/six_keys.py` |
 | `tools/build_soul_art.py` | Dibujos y sonidos de las almas |
 
@@ -35,8 +35,12 @@ Tres cosas que cambian por un rato cómo se juega una canción. Las tres se colo
 
 ## Hojas de dibujo
 
-- Cae una hoja con un dibujo en línea de puntos. Se calca con el ratón (o con la tableta), el botón derecho empieza de nuevo y ESPACIO la entrega (con mando, el botón de aceptar; el aviso dice el que toque). Una hoja sin ningún trazo no se puede entregar; si se acaba el tiempo, cuenta como 0.
-- La nota sale en porcentaje con un comentario. Menos del 60 % quita algo de vida, sin matar; más del 85 % cura. No cambia ninguna misión. El trazo cuenta si pasa a menos de 9 px de la línea, y a más de 13,5 px es tinta fuera (`COVER`, `STRAY`, `PASS`; más exigente desde el 25/12, lo pidió él). El papel es blanco.
+- **Antes de cada hoja, «DRAW!» en grande** (él, 26/12/2026), con el sonido de «Go», y debajo «TRACE THE RED LINES» (que se calca lo rojo; también es el título de la hoja): entra 0,45 s antes del hueco (siempre hay al menos eso sin notas) y la hoja cae 0,5 s después de su hora.
+- **Los dibujos son suyos, hechos con su Gemini** (26/12/2026): 24 hojas (siete fumos, doce imágenes de los códigos y cinco iconos), sus imágenes sin tocar en `art/raymond/sketch/`; la de los iconos (`icons.jpg`) la parte en cinco `build_sketches.py` (`PARTS`). La hoja los enseña tal cual, lo hecho en negro y lo que en su imagen va de color, en rojo, **para repasarlo encima con un lápiz gordo**: no hace falta ir fino. Cada hueco tiene tres o cuatro y sale uno al azar, sin repetir en la canción: Weathergirl 1 (`carried_away_1`, `carried_away_2`, el de pie o `good_end`), Weathergirl 2 (el clásico, `fatherson`, `fernfern` o `happy_crima`), Teto the 31st (el kart, `carried_away_3` o la troll face), Ievan BF Mix 1 (la entrevista, `best_movie` o Valorant), Ievan 2 (el carné, `3_forms` o la cabeza de fumo), Bake no Hana (el gohei, `carried_away_4` o el V-Buck) y Terminated (la oficina, `crima_again`, LoL o `carried_away_5`). Las que más hay que dibujar van en los huecos largos. Se cambia en `song_extras.py` y `song_extras.json`.
+- **El cursor es el ratón de Windows** (él, 26/12/2026: nada de lápiz). Con mando o con el bot, que no tienen ratón que seguir, la flecha roja de No Party.
+- **Castigo y premio** (la barra entera es 2; él, 26/12/2026): una hoja en blanco quita el **55 %** de la barra, así que **dos sin dibujar matan** (y una sola, si se llega con menos del 55 %); 30 %, −27,5 %; 59 %, casi nada; de 60 a 85 %, nada (**se aprueba con 60**); de 85 a 100 %, cura hasta un 17,5 %. No cuenta como fallo y no toca las misiones; los objetos que salvan la vida valen.
+- Cae una hoja con un calco **a medio hacer** (él, 26/12/2026: como el minijuego de «Blank» en *Frickbear's 3*): una parte ya está en tinta y **se completa lo que falta**, que va en rojo. Se hace con el ratón (o con la tableta) y el botón derecho empieza de nuevo. **Al acabarse el tiempo se entrega sola con lo que lleve** (él, 26/12/2026); ESPACIO la entrega antes (con mando, el botón de aceptar; el aviso dice el que toque), pero no si está en blanco.
+- La nota sale en porcentaje con un comentario y **cuenta solo lo que había que completar**; repasar lo ya hecho ni suma ni resta. Menos del 60 % quita vida y puede matar; más del 85 % cura. No cambia ninguna misión. El trazo cuenta si pasa a menos de 12 px de la línea, y a más de 20 px de cualquier línea es tinta fuera (`COVER`, `STRAY`, `PASS`; más margen desde el 26/12, con el lápiz gordo). Además, **si menos de tres cuartas partes de la tinta van por lo que falta, la nota baja al cuadrado** (él, 26/12/2026: garabatear la hoja entera sin mirar daba 60 % o más en casi todas; `AIM`, y `BESIDE`: repasar lo negro a menos de 6 px no cuenta). Calcar temblando o sin levantar el ratón puntúa igual que antes. El papel es blanco.
 - Weathergirl (dos hojas), Teto the 31st, Bake no Hana, Ievan Polkka BF Mix (dos) y Terminated. En Ievan, los puerros que caían en esos segundos se quitaron.
 
 ## 6 teclas
@@ -68,6 +72,10 @@ y 35 secuencias al azar de saltos, puertas, dobles y golpes de pared; ninguna se
 
 | Fecha | Cambio |
 |---|---|
+| 26/12/2026 | «DRAW!» en grande antes de cada hoja |
+| 26/12/2026 | Los dibujos son los de su Gemini (fumos y códigos), se repasan encima con un lápiz gordo y hay varios por hueco (antes: calcos míos en puntos) |
+| 26/12/2026 | Los dibujos son calcos de las imágenes de fumo, con la imagen debajo, y el cursor es el ratón (antes: fumos dibujados a mano y un lápiz) |
+| 26/12/2026 | La hoja llega a medio hacer y se completa; los dibujos pasan a ser fumos (antes: se calcaba entero un muñeco, un sol, una baguette, una flor, un puerro, unas notas y un oso) |
 | 25/12/2026 | Con mando: la hoja se entrega con aceptar y las 6 teclas enseñan sus botones. Con Curse of the Wicked, las letras van en espejo con las flechas. Al volver a mitad de un alma (jeringa o punto de control) se empieza desde ese segundo. En Perseverance, un roce no quita la estrella |
 | 25/12/2026 | Las dos flechas del centro ya no van en diagonal: son las de Rempalago |
 | 24/12/2026 | Las 6 teclas pasan a canciones más fáciles: entran Paracetamol, Casanova, Pop-a-Corn y Miku |

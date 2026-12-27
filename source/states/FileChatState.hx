@@ -108,10 +108,12 @@ class FileChatState extends MusicBeatState
 	function finish()
 	{
 		over = true;
-		talk.visible = false;
 		CharacterFiles.everyoneHome();
-		FlxG.sound.music.fadeOut(0.7);
-		FlxG.camera.fade(FlxColor.BLACK, 0.8, false, function()
+		FlxG.sound.music.fadeOut(1.2);
+		talk.arrow = false;
+		for (actor in actors) FlxTween.tween(actor, {alpha: 0}, 0.3); // primero ellos y luego el cuadro
+		new FlxTimer().start(0.5, _ -> talk.visible = false);
+		new FlxTimer().start(0.6, _ -> FlxG.camera.fade(FlxColor.BLACK, 0.8, false, function()
 		{
 			FlxG.sound.music.stop();
 			FlxG.sound.music = null; // la del menu empieza de cero, a su velocidad
@@ -119,6 +121,6 @@ class FileChatState extends MusicBeatState
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
 			MusicBeatState.switchState(new TitleState());
-		});
+		}));
 	}
 }

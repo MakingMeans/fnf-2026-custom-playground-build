@@ -68,6 +68,7 @@ class FunkyMurderStage extends CodenameStage
 		opponentLine = 0;
 		cameraTarget = 0;
 		stageZoom = CodenameStage.num(config.stageZoom, 1.05);
+		substates.GameOverSubstate.centeredZoom = 0.7;
 		bopEvery = 'MEASURE';
 		bopInterval = 1;
 		holdFreeze = config.holdFreeze == true;

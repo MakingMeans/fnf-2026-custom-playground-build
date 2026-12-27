@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LEVELS = os.path.join(ROOT, 'assets', 'shared', 'data', 'platform')
 DEMOS = os.path.join(ROOT, '.claude', 'plataformas')
 OUT = os.path.join(DEMOS, 'camara')
-VIEW_W, VIEW_H, CHEST, SLACK = 1280 / 3, 240, 12, 9  # PlatformCamera
+VIEW_W, VIEW_H, CHEST, SLACK = 960 / 3, 240, 12, 9  # PlatformCamera
 
 
 def build(folder):

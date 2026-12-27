@@ -3,82 +3,31 @@ el usuario (25/12/2026). Salida: images/platform/backs/<tema>_sky.png (428x240, 
 
     python tools/build_platform_backs.py [--cielos]      (con --cielos, solo los cielos: las piezas no se tocan)
 
-De las hojas solo hay copias reducidas (a algo menos de la mitad): cada casilla se vuelve a poner a su tamano y a colores planos. Con las hojas originales en
-art/platform_source/ quedaria mejor: basta con cambiar `cell`. Al reducirlas se perdio una tira del borde (241 px de los 244 que tocaban) y al repetirse se
-veia el corte: `join` la vuelve a dibujar uniendo cada contorno de un lado con el del otro, y en los muros se recorta por donde casan los dibujos (`WALLS`).
+La hoja es la original, a su tamano (smw_backgrounds.png, 2070x4188, que trajo el usuario el 26/12/2026): cada casilla mide 512x432 y se repite sola, sin cortes.
+Hasta entonces habia una copia reducida a menos de la mitad (smw_backgrounds_reduced.png), reescalada y recoloreada: por eso se veian borrosos.
 """
 import math
 import os
 import random
 import sys
-from collections import Counter
 
 import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHEET = os.path.join(ROOT, 'art', 'platform_source', 'smw_backgrounds_reduced.png')
+SHEET = os.path.join(ROOT, 'art', 'platform_source', 'smw_backgrounds.png')
 OUT = os.path.join(ROOT, 'assets', 'shared', 'images', 'platform', 'backs')
 W, H = 428, 240  # lo que se ve de una vez (PlatformCamera), y un pixel de sobra
-LEFT, TOPS = (4, 250, 496, 741), {'hills': 12, 'bushes': 223, 'peaks': 433, 'rocks': 643, 'mountains': 853, 'walls': 1064, 'forest': 1503, 'mist': 1751}
-BACK = np.array((2, 132, 132))
+LEFT, TOPS = (8, 522, 1036, 1550), {'hills': 28, 'bushes': 468, 'peaks': 908, 'rocks': 1348, 'mountains': 1788, 'walls': 2228}
+BACK = (0, 132, 132)  # el papel de cada casilla
 
 
-WALLS = {('walls', 0): (9, 231), ('walls', 2): (9, 229), ('walls', 3): (0, 238)}
-
-
-def cell(row, col, inks=9):
-    """Una casilla a su tamano (512 de ancho los paisajes), con colores planos y sin el papel."""
-    x, y = LEFT[col] + 2, TOPS[row] + 2
-    start, wide = WALLS.get((row, col), (0, 241))
-    src = Image.open(SHEET).convert('RGB').crop((x + start, y, x + start + wide, y + 203))
-    seen = Counter(tuple(int(v) & 0xF8 for v in p) for p in np.asarray(src).reshape(-1, 3))
-    inksets = []
-    for color, _ in seen.most_common(60):
-        if all(sum(abs(a - b) for a, b in zip(color, other)) > 40 for other in inksets): inksets.append(color)
-        if len(inksets) == inks: break
-    palette = np.array([BACK] + [c for c in inksets if np.abs(np.array(c) - BACK).sum() > 40])
-    walls = row == 'walls'
-    big = np.asarray(src.resize((round(wide * 512 / 241) if walls else 505, 432), Image.BICUBIC)).astype(int)
-    near = np.abs(big[:, :, None, :] - palette[None, None]).sum(3).argmin(2)
-    out = np.zeros(big.shape[:2] + (4,), np.uint8)
-    out[..., :3] = palette[near]
-    out[..., 3] = (near > 0) * 255
-    out = drop_specks(out)
-    return out if walls else join(out)
-
-
-def join(art, gap=7, reach=26):
-    """Los `gap` px que faltan entre el borde derecho y el izquierdo: cada altura de un lado se empareja con la suya del otro y se pasa de una a otra en recta."""
-    right, left = art[:, -1].astype(int), art[:, 0].astype(int)
-    h = len(right)
-    cost = np.full((h, 2 * reach + 1), 1e9)
-    for d in range(-reach, reach + 1):
-        rows = np.arange(max(0, -d), min(h, h - d))
-        cost[rows, d + reach] = (np.abs(right[rows] - left[rows + d]).sum(1) > 24) * 10 + abs(d) * .02
-    best, step = cost.copy(), np.zeros(cost.shape, int)  # el desplazamiento cambia poco de una fila a otra
-    for y in range(1, h):
-        for k in range(2 * reach + 1):
-            around = [(best[y - 1, j] + abs(j - k) * 1.5, j) for j in range(max(0, k - 3), min(2 * reach + 1, k + 4))]
-            value, step[y, k] = min(around)
-            best[y, k] += value
-    k = int(best[-1].argmin())
-    shift = np.zeros(h, int)
-    for y in range(h - 1, -1, -1):
-        shift[y] = k - reach
-        k = step[y, k]
-    strip = np.zeros((h, gap, 4), np.uint8)
-    rows = np.arange(h)
-    for i in range(gap):
-        t = (i + 1) / (gap + 1)
-        at = np.clip(np.round(rows + shift * t).astype(int), 0, h - 1)
-        column = np.full(h, -1)
-        column[at] = rows
-        for y in range(h):  # los huecos, con la fila de al lado
-            if column[y] < 0: column[y] = column[y - 1] if y and column[y - 1] >= 0 else y
-        other = np.clip(column + shift[column], 0, h - 1)
-        strip[:, i] = np.where((t < .5), right[column].T, left[other].T).T
-    return np.concatenate([art, strip], 1)
+def cell(row, col):
+    """Una casilla tal cual esta en la hoja, sin el papel ni las nubecillas."""
+    x, y = LEFT[col], TOPS[row]
+    rgb = np.asarray(Image.open(SHEET).convert('RGB').crop((x, y, x + 512, y + 432)))
+    out = np.dstack([rgb, np.where((rgb == BACK).all(2), 0, 255).astype(np.uint8)])
+    return out if row == 'walls' else drop_specks(out)
 
 
 def drop_specks(art, least=1300):
@@ -150,15 +99,15 @@ BACKS = {
     'w1': (sky, (1, (2, 6, 22), (20, 44, 76), (32, 70, 116)), lambda: tone(cut(cell('hills', 0), 285), (4, 26, 34), (34, 92, 78))),
     'w2': (sky, (2, (10, 4, 8), (52, 24, 26), (110, 48, 34)), lambda: tone(cut(cell('rocks', 1), 220), (14, 8, 14), (88, 56, 58))),
     'w4': (sky, (3, (8, 0, 0), (84, 16, 4), (150, 34, 6)), lambda: tone(cut(cell('peaks', 2), 200), (18, 2, 4), (120, 34, 22))),
-    'w5': (sky, (4, (2, 4, 14), (10, 20, 52), (20, 40, 90)), lambda: tone(cell('walls', 0)[0:416], (6, 12, 34), (42, 66, 112))),
+    'w5': (sky, (4, (2, 4, 14), (10, 20, 52), (20, 40, 90)), lambda: tone(cell('walls', 0), (6, 12, 34), (42, 66, 112))),
     'w8': (sky, (5, (22, 6, 40), (170, 74, 44), (226, 120, 60)), lambda: tone(cut(cell('mountains', 1), 90), (48, 16, 40), (176, 92, 70))),
     'w9': (sky, (6, (8, 4, 28), (48, 32, 112), (96, 66, 190)), lambda: tone(cut(cell('mountains', 2), 130), (28, 18, 74), (126, 104, 214))),
     'w10': (sky, (7, (3, 7, 5), (24, 34, 16), (46, 66, 26)), lambda: tone(cut(cell('bushes', 2), 20), (4, 8, 4), (52, 66, 28))),
     'wl': (sky, (8, (0, 0, 0), (2, 2, 6), (10, 10, 22)), None),
-    'uprising': (sky, (9, (18, 6, 20), (84, 36, 26), (150, 74, 34)), lambda: tone(cell('walls', 2)[0:416], (12, 8, 12), (92, 74, 44))),
+    'uprising': (sky, (9, (18, 6, 20), (84, 36, 26), (150, 74, 34)), lambda: tone(cell('walls', 2), (12, 8, 12), (92, 74, 44))),
     'cataclysm': (sky, (10, (8, 0, 4), (72, 8, 14), (140, 18, 24)), lambda: tone(cut(cell('rocks', 2), 220), (6, 0, 2), (92, 32, 20))),
     'chaos': (sky, (11, (6, 12, 40), (74, 106, 170), (124, 156, 232)), lambda: tone(cut(cell('mountains', 3), 130), (58, 74, 136), (150, 168, 222))),
-    'hakurei': (sky, (12, (4, 2, 14), (34, 14, 44), (70, 26, 72)), lambda: tone(cell('walls', 3)[0:416], (8, 5, 12), (72, 50, 62))),
+    'hakurei': (sky, (12, (4, 2, 14), (34, 14, 44), (70, 26, 72)), lambda: tone(cell('walls', 3), (8, 5, 12), (72, 50, 62))),
 }
 BOTH = ('w5', 'uprising', 'hakurei')
 

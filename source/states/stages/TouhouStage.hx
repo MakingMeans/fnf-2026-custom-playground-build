@@ -3,6 +3,7 @@ package states.stages;
 import flixel.text.FlxText;
 import objects.Note;
 import openfl.display.BlendMode;
+import states.stages.objects.SakuyaNotes;
 import substates.GameOverSubstate;
 import substates.PauseSubState;
 
@@ -13,9 +14,8 @@ import substates.PauseSubState;
  *  - Middlescroll: su script.lua lo activaba en las opciones y lo devolvia al salir. Aqui se pone solo mientras
  *    existe la cancion (create/destroy) y nunca se guarda: al salir, al reintentar o al abrir las opciones desde la
  *    pausa, PlayState se destruye antes y las opciones vuelven a lo que tenia el jugador.
- *  - Notas del mod (custom_notetypes): Knife (si se falla, -0,85 de vida y BF dolido; si se acierta, +0,16, +100 y BF
- *    esquiva), Red (igual, sin animacion de BF), Clock (si se falla, la velocidad baja a 0,6 en 2 s; si se acierta,
- *    vuelve a 1) y Flandre (no tocarla: si se toca, un fallo, -700, -0,85 y BF dolido). Con sus texturas y sonidos.
+ *  - Notas del mod (custom_notetypes): Knife, Red y Clock, y la parada del tiempo, en objects/SakuyaNotes (las comparte con
+ *    la Classic). Aqui, la de Flandre (no tocarla: si se toca, un fallo, -700, -0,85 y BF dolido). Con sus texturas y sonidos.
  *  - Evento Invert: personajes en modo ADD y BF congelado (idle "-frozen", que no existe) hasta el siguiente. El
  *    destello del mod es 'fffff' (5 cifras): Psych 0.5 lo leia como 0x0FFFFFFF, casi transparente; se deja igual.
  *  - Camara: siempre en un punto fijo por personaje, que se asoma 20 px hacia la flecha que canta (script.lua).
@@ -40,6 +40,7 @@ class TouhouStage extends BaseStage
 	var focus:Array<Float>;
 	var message:String;
 	var engine:String;
+	var sakuya:SakuyaNotes;
 
 	override function create()
 	{
@@ -61,40 +62,25 @@ class TouhouStage extends BaseStage
 
 		GameOverSubstate.loopSoundName = '$KEY/gameOver';
 		PauseSubState.songName = '$KEY/tea-time';
-		for (snd in ['death', 'graze', 'knife', 'shot', 'timestop']) Paths.sound('$KEY/$snd');
+		for (snd in ['death', 'shot']) Paths.sound('$KEY/$snd');
 	}
 
 	override function createPost()
 	{
+		// solo se mueve ella: los que bailan tambien se quedan quietos con el tiempo parado
+		sakuya = new SakuyaNotes([for (name in ['patchybop', 'koabop', 'meilingbop', 'cirnobop']) play.variables.get(name)]);
 		for (note in play.unspawnNotes)
-			if (note.mustPress && (note.noteType == 'Knife Note' || note.noteType == 'Red Note')) play.attackHits = 0; // los cuchillos fallados (mision 'dodge')
-		for (note in play.unspawnNotes)
-		{
-			switch (note.noteType)
+			if (note.noteType == 'Flandre Note')
 			{
-				case 'Knife Note' | 'Red Note':
-					setTexture(note, 'NOTE_knife');
-					note.ignoreNote = false;
-					if (note.noteType == 'Red Note') note.noAnimation = true;
-				case 'Clock Note':
-					setTexture(note, 'NOTE_clock');
-					note.ignoreNote = false;
-				case 'Flandre Note':
-					setTexture(note, 'NOTE_flandre');
-					if (note.mustPress) note.ignoreNote = note.badNote = true;
+				note.texture = '$KEY/NOTE_flandre';
+				note.rgbShader.enabled = false; // la del mod ya trae su color (Psych 0.5 no tenia RGB)
+				if (note.mustPress) note.ignoreNote = note.badNote = true;
 			}
-		}
 
 		// makeLuaText de su script.lua: ancho 500, Psych 0.5 (vcr 16, borde negro de 2), alineado a la izquierda
 		var down:Bool = ClientPrefs.data.downScroll;
 		addText(message, down ? 50 : 680);
 		addText(engine, down ? 30 : 660);
-	}
-
-	function setTexture(note:Note, image:String)
-	{
-		note.texture = '$KEY/$image';
-		note.rgbShader.enabled = false; // las del mod ya traen su color (Psych 0.5 no tenia RGB)
 	}
 
 	function addText(text:String, y:Float)
@@ -112,76 +98,24 @@ class TouhouStage extends BaseStage
 	function sound(name:String, volume:Float = 1)
 		FlxG.sound.play(Paths.sound('$KEY/$name'), volume);
 
-	function changeScore(score:Int, misses:Int = 0)
-	{
-		play.songScore += score;
-		play.songMisses += misses;
-		play.RecalculateRating();
-	}
-
 	override function goodNoteHit(note:Note)
 	{
-		switch (note.noteType)
+		if (note.noteType != 'Flandre Note')
 		{
-			case 'Knife Note':
-				sound('graze', 0.8);
-				boyfriend.playAnim('dodge', false);
-				play.health += 0.16;
-				changeScore(100);
-			case 'Red Note':
-				sound('graze');
-				play.health += 0.16;
-				changeScore(100);
-			case 'Clock Note':
-				sound('graze');
-				play.triggerEvent('Change Scroll Speed', '1', '1', Conductor.songPosition);
-				play.health += 0.16;
-				changeScore(100);
-			case 'Flandre Note':
-				changeScore(-700, 1);
-				camGame.flash(0xFFF20000, 0.6, null, true);
-				camGame.shake(0.01, 0.3);
-				sound('shot');
-				boyfriend.playAnim('hurt', true);
-				play.health -= 0.85;
+			sakuya.hit(note);
+			return;
 		}
+		play.songScore -= 700;
+		play.songMisses++;
+		play.RecalculateRating();
+		camGame.flash(0xFFF20000, 0.6, null, true);
+		camGame.shake(0.01, 0.3);
+		sound('shot');
+		boyfriend.playAnim('hurt', true);
+		play.health -= 0.85;
 	}
 
-	override function noteMiss(note:Note)
-	{
-		switch (note.noteType)
-		{
-			case 'Knife Note' | 'Red Note':
-				sound('knife');
-				boyfriend.playAnim('hurt', true);
-				// carta roja o un bloque rojo (una de sus cinco): es un fallo normal (24/12/2026). La mision de no fallar ninguno, con la carta
-				// lo cuenta igual; con el bloque, no
-				if (!backend.Cards.on('red') && play.redBlocks > 0)
-				{
-					play.redBlocks--;
-					return;
-				}
-				play.attackHits++;
-				if (backend.Cards.on('red'))
-				{
-					if (play.cardHud != null) play.cardHud.use('red');
-					return;
-				}
-				if (play.missSpared) return; // Eraser: el cuchillo no quita vida
-				sound('shot');
-				play.health -= 0.85;
-			case 'Clock Note':
-				if (backend.Cards.on('red')) // con la roja, los relojes no frenan
-				{
-					if (play.cardHud != null) play.cardHud.use('red');
-					return;
-				}
-				sound('timestop');
-				camGame.flash(FlxColor.WHITE, 2, null, true);
-				camGame.shake(0.01, 0.3);
-				play.triggerEvent('Change Scroll Speed', '0.6', '2', Conductor.songPosition);
-		}
-	}
+	override function noteMiss(note:Note) sakuya.miss(note);
 
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)
 	{
@@ -202,6 +136,7 @@ class TouhouStage extends BaseStage
 			deathPlayed = true;
 			sound('death', 0.7);
 		}
+		sakuya.update();
 		updateCamera();
 	}
 
@@ -236,6 +171,7 @@ class TouhouStage extends BaseStage
 	{
 		if (savedMiddleScroll != null) ClientPrefs.data.middleScroll = savedMiddleScroll;
 		savedMiddleScroll = null;
+		if (sakuya != null) sakuya.destroy();
 		super.destroy();
 	}
 }

@@ -124,12 +124,21 @@ yararara no tiene pausa propia (su mod no traía ninguna). Capturas: `run_songte
 - **El dibujo de `icon-bf-mm.png`, 15 px más abajo que en el mod** (él, 26/12/2026): su centro cae a la altura de la barra, como en los demás iconos (el de los otros 214 está de media en el píxel 73 de 150; el suyo, en el 59).
 - Las barras que son dibujo del mod no se tocan. **Volver a ejecutar un port devuelve los colores e iconos de antes**: habría que repetir esto.
 
+## De qué dificultad es cada chart (comprobado el 26/12/2026)
+
+La regla suya: de cada mod, **el chart de hard**. Comparados todos con el original, nota por nota: ninguno es easy ni normal. Los que solo traen uno llevan ese, y los de Vocaloid traen las tres dificultades iguales.
+- **Lo-Fight Erect y Overhead Erect** van en «nightmare» desde el 26/12/2026 (él); antes iban en «erect», la más baja de las dos que trae el mod. Pasan de 652 a 698 notas del jugador y de 964 a 1.092, y la velocidad, de 2,4 a 2,6 y de 2,9 a 3,2.
+  Los eventos y la cámara son los mismos, y las nueve bombas de Overhead Erect siguen cayendo donde no hay notas.
+- **Casanova** tiene además una «alt», y **Ballistic** un «hard-stairs» (las mismas notas en escalera, solo si es favorita): son variantes, no dificultades.
+- Lo-Fight, Overhead y Ballistic son idénticos al hard de X-PANSION en notas, notas largas, velocidad y audio. X-PANSION es un remake y sus charts son más suaves: él mismo le pone un 3 a Lo-Fight.
+
 ## Las otras poses de BF (26/12/2026, pedido por el usuario)
 
 El BF de Mario's Madness trae otras cuatro poses para cantar (COOLLEFT, COOLDOWN, COOLUP y COOLRIGHT). **De vez en cuando canta una frase entera con ellas**: `backend/AltPhrases.hx`, y `data/alt_phrases.json` dice en
 qué canciones y cada cuántas frases (de tres en tres; en Lo-Fight y su Erect, de cuatro en cuatro).
 
 - **Trece canciones**: Flowering Night, Lunadial, Night of Nights, Scarlet, Parasite, Shotgun Shell, Ballistic, Casanova, Lo-Fight, Lo-Fight Erect, Overhead, Vamp y Violent. **Overhead Erect** ya las llevaba en su chart y no cambia.
+- **Al coger un chart nuevo, ponerlas también si el BF las tiene** (él, 26/12/2026): basta con la línea de `alt_phrases.json`, que las frases salen del chart.
 - Una frase acaba en un silencio de 6 pasos, o a los 64. **Salen siempre en el mismo sitio** (del chart, no del azar).
 - **Solo cambia el dibujo**: ni notas, ni puntos, ni fallos (no hay poses «alt» de fallo: falla como siempre). Si una nota ya pide otra pose, manda la suya; si el personaje no tiene esas poses, canta como siempre.
 - La cámara de las canciones de Touhou miraba el nombre de la pose: ahora también conoce estas (`TouhouStage.updateCamera`).
@@ -1489,12 +1498,14 @@ del mod. Escenarios `fmn-murder-drones` (Space Girl), `fmn-vground` (Mortal Dash
   - Entera con el bot: 599 MB en uso, sin errores.
 - **Notas largas** (20/12/2026, lo vio el usuario en las tres): el cuerpo salía 8 px a la izquierda de su flecha, porque el motor lo centraba con el ancho de la cola.
   Arreglado en `Note.hx` para todas las pieles; también descuadraba la de Ourple Guy (10 px).
+- **Game over centrado** (27/12/2026, lo vio el usuario en Red Terror; en las tres): la cámara salía de la esquina de la pantalla y tardaba en llegar, a un punto que ni siquiera era BF, y
+  se quedaba con el giro y el zoom que llevara la canción al morir. `FunkyMurderStage` pone `GameOverSubstate.centeredZoom` (0,7): en mitad de su dibujo, derecho y siempre igual.
 
 ### Lo-Fight, Overhead, Ballistic, Lo-Fight Erect y Overhead Erect (V.S. Whitty: X-PANSION, V-Slice 0.8, noche del 18/12/2026)
 
 `python tools/ports/whitty.py [clave...]`. Semana `fp_whitty` ("V.S. Whitty"). Escenarios `whitty-alley` (Lo-Fight y
 Overhead), `whitty-alley-ballistic` y `whitty-alley-erect` (las dos Erect), **`WhittyStage`** sobre **`VSliceStage`**.
-De las Erect se porta la dificultad "erect" (las de V-Slice se llaman "Lo-Fight (Erect)"; aquí sin paréntesis, que
+De las Erect se porta la dificultad "nightmare" (desde el 26/12/2026; antes, "erect"; las de V-Slice se llaman "Lo-Fight (Erect)"; aquí sin paréntesis, que
 Psych los deja en la carpeta).
 - **Conversor de V-Slice** (`tools/ports/vslice.py`, nuevo; lo usarán VS VAMP y Mid-Fight Masses). Desde el 18/12 por
   la tarde, la caja del personaje sale de su primer baile (`start_frame_size`) y la cámara suma sus offsets globales: en
@@ -1825,7 +1836,15 @@ Nights y Scarlet. Escenario `touhou-mansion` (la `mansion` del mod), **`TouhouSt
 - **Notas del mod** (con sus texturas, sin el color RGB de Psych 1.0 porque ya vienen pintadas):
   - **Knife**: fallarla quita 0,85 y BF se duele; acertarla da +0,16 y 100 puntos, y BF esquiva.
   - **Red**: igual pero sin animación de BF (las canta él).
-  - **Clock**: fallarla para el tiempo (destello, temblor y velocidad ×0,6 en 2 s); acertarla la devuelve a ×1 en 1 s.
+  - **Clock**: fallarla para el tiempo (en el mod: destello, temblor y velocidad ×0,6 en 2 s); acertarla la devuelve a ×1 en 1 s.
+  - **El tiempo parado, desde el 26/12/2026** (nuestro, sobre una maqueta que eligió el usuario; `objects/SakuyaNotes.hx` y `shaders/TimeStopShader.hx`, iguales en las cuatro canciones de Sakuya). Al fallar un reloj:
+    - De ella sale una esfera con los colores del revés (0,55 s), vuelve (0,35 s), todo queda gris (1,2 s) y el color regresa desde ella (0,4 s). Solo en `camGame`: las flechas siguen moviéndose, a color.
+    - BF, GF y los que bailan se quedan quietos (`Character.frozen`) y la música suena apagada. Solo se mueve Sakuya.
+    - **Coloca cuatro cuchillos** alrededor de BF: son las cuatro siguientes flechas normales y sueltas, desde 2,2 s después, con 0,17 s o más entre dos. Se ven ya como cuchillos al bajar y cada uno sale hacia BF al llegar su nota.
+      Quitan lo mismo que los del chart y cuentan para «Don't miss a single knife».
+    - Las flechas siguen a ×0,6 hasta que se le da a otro reloj, como en el mod. Darle a uno con el tiempo parado lo echa a andar.
+    - Con la carta roja, los relojes no hacen nada. Sin destellos en Opciones, pasa al gris sin invertir los colores; sin shaders, el escenario solo se oscurece.
+  - **El dibujo del reloj**: desde el 26/12/2026, el de Trick or Trouble (Bikini Horrors), que eligió el usuario (`tools/clock_note.py`; el azul del mod, en su carpeta).
   - **Flandre**: no tocarla. Si se toca, cuenta un fallo, quita 700 puntos y 0,85 de vida, y destello rojo.
 - **Evento Invert** (Flowering Night y Night of Nights): los tres personajes en modo ADD y BF congelado (su idle pasa a
   `idle-frozen`, que no existe) hasta el siguiente. El destello del mod es `fffff` (5 cifras), que Psych 0.5 leía como
@@ -2479,7 +2498,7 @@ MeDicenKay, más una lista de bromas).
 **Chocolate Milk** (2:40, escenario `sunkeh`, **`ChocolateMilkStage`**, base `SunkyStage`; 665 notas, 286 del jugador; música del mod: Squeak).
 - Discoteca con GF encima del altavoz y la bola que baja al `bolita`; segundos fondos y sus iconos (a escala inversa del zoom),
   el suelo, la **transición de leche** (`tras`, en `camHUD`) con `transIn` (84,3 s) y `transOut` (86,3 s) que llevan al fondo
-  amarillo con puntos, el vaso y el cuenco; Sunky baila en `camOther` (`sunkympeg`, 21,7 s), pantalla negra con Bob Esponja
+  amarillo con puntos, el vaso y el cuenco; el cartel `sonido` en `camOther` (`sunkympeg`, 21,7 s), pantalla negra con Bob Esponja
   (`blackscreen` a 129,3 s y `bobrisa`), `back` (vuelta con `Change Character` a `chocolate-milk-sunky`, BF y GF otra vez),
   foco `spotlight` y `lightspot`, `endsongg`.
 - **Renders**: 22 renders de Sunky que cruzan la pantalla cada sección `% 8 == 1` mientras `canRendersAppear` (el 35 % rectos,
@@ -2489,6 +2508,8 @@ MeDicenKay, más una lista de bromas).
   la transición y el fondo amarillo, Bob Esponja, los renders y el foco. Muerte y reintento a 30 s bien (pico 954 MB), con abajo
   (desde 10 s, barra arriba, flechas abajo) bien. Sin probar a mano.
 - **No replicado**: el efecto interno del motor del mod al cerrar la separación de flechas del rival (`closeOpponentStrumGap`).
+
+Con la carta verde (o su bloque «!») no salen los renders que cruzan ni, desde el 26/12/2026, lo que el mod pone por encima de las flechas: el cartel `sonido`, el negro de `blackscreen` y la imagen de `bobrisa`.
 
 ### Crossed Out y Choma (Indie Cross: Crossed Out, fork del motor de Indie Cross, 18/12/2026)
 
@@ -2685,6 +2706,9 @@ Nights de Touhou Funkin' (otra mezcla, otro chart): por eso «(Classic)», que s
 - **BF** es el de Project Funkin (el mismo archivo), con los offsets de aquel: el pack lo movía con los del BF normal y al cantar
   abajo se hundía 40 px. GF y el esqueleto del game over, los del pack.
 - Otra diferencia a propósito: al acabar las siluetas, la barra de vida recupera sus dos colores (en el mod se quedaba blanca entera).
+
+- **Relojes de Sakuya** (26/12/2026, pedidos por el usuario; en el mod no los hay): diez de sus flechas sueltas son ahora `Clock Note` (las elige `copy_paste.put_clocks`: a 12 s o más, fuera de las siluetas negras; mismo número de
+  notas), con la parada del tiempo de las otras tres (más arriba, en Touhou Funkin'). Aquí un cuchillo quita 0,4 y acertarlo da 0,08, porque la vida ya anda baja por lo que quita ella. Las rocas también se paran.
 
 Pruebas (bot, `-mute`): entera, 144 FPS, menos de 440 MB en uso, sin errores. 13 capturas: el rótulo, las siluetas, las barras de cine,
 el HUD que vuelve al final y el combo. Game over (el esqueleto, centrado) y flechas abajo, bien.

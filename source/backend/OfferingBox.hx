@@ -13,6 +13,8 @@ import sys.io.File;
  * pagina) y `out.txt` (al reves), un mensaje por linea. Nada sale del PC. Mientras esta abierto, el juego va en ventana (tambien en mitad de una cancion) y no
  * se para sin foco. El orden, siempre (25/12/2026): primero fuera de la pantalla completa, se comprueba que la ventana ya lo esta y entonces se abre.
  * Al cerrar el juego se cierra con el (el usuario, 25/12/2026): lo mira el programa, y ademas se le avisa.
+ * Solo existe mientras hace falta (el usuario, 26/12/2026): el juego pone dos mutex. Con WANTED el programa puede abrirse y seguir abierto; sin el, abrirlo a
+ * mano da un error y el que estuviera abierto se cierra solo. Con HELD (algo se esta esperando de el) no se deja cerrar. Al cerrarse el juego se van los dos.
  * Si no puede abrirse (sin WebView2, o porque un antivirus lo aparta), la misma pagina se abre en el navegador y todo se puede seguir desde el juego.
  */
 class OfferingBox
@@ -20,6 +22,8 @@ class OfferingBox
 	public static inline final EXE:String = 'OfferingBox.exe';
 	static inline final INSIDE:String = 'offering_box';
 	static inline final MUTEX:String = 'FNF2026_OfferingBox'; // el de tools/offering_box/OfferingBox.cpp
+	static inline final WANTED:String = 'FNF2026_OfferingBox_Wanted'; // los dos, tambien en OfferingBox.cpp
+	static inline final HELD:String = 'FNF2026_OfferingBox_Held';
 	/** Lo que tarda en saberse si se ha abierto. */
 	static inline final START_TIME:Float = 4;
 	/** Lo mas que se espera a que la ventana salga de pantalla completa (si Windows no contestara, no se queda sin abrir). */
@@ -36,6 +40,9 @@ class OfferingBox
 	static var readAt:Int = 0;
 	/** Su ventana esta abierta (se mira dos veces por segundo). */
 	public static var up(default, null):Bool = false;
+	/** La pantalla de ahora lo ha abierto, y la que se ha quedado esperando algo de el: se olvida al salir de ella. */
+	static var asked:Bool = false;
+	static var waitedOn:Bool = false;
 
 	/** Las pruebas solo lo abren con -box. */
 	static inline function allowed():Bool
@@ -43,6 +50,40 @@ class OfferingBox
 
 	static inline function now():Float
 		return haxe.Timer.stamp();
+
+	/**
+	 * Hace falta: lo ha abierto esta pantalla, Raymond esta pidiendo la key card, o el TASK KILLER esta a medias (sus notas mandan abrirlo a mano
+	 * para llegar a los candados).
+	 */
+	static function wanted():Bool
+		return asked || waitedOn || Raymond.phase == Raymond.SHOP || TaskKiller.started() && !TaskKiller.done();
+
+	/** Algo se esta esperando de el: el codigo, el anillo de Gaster o la key card. */
+	static function held():Bool
+		return waitedOn || Raymond.phase == Raymond.SHOP && Std.isOfType(FlxG.state, RaymondState);
+
+	static function signal()
+	{
+		if (!allowed()) return; // una prueba sin -box no toca el que pueda tener abierto el jugador
+		Native.holdMutex(WANTED, wanted());
+		Native.holdMutex(HELD, held());
+	}
+
+	/** La pantalla se queda esperando algo de el (o deja de esperar): mientras, no se deja cerrar. */
+	public static function hold(on:Bool = true)
+	{
+		waitedOn = on;
+		signal();
+	}
+
+	/** Ya no hace falta: se cierra. */
+	public static function close()
+	{
+		asked = waitedOn = false;
+		waiting = null;
+		send('quit');
+		signal();
+	}
 
 	static inline function path(name:String):String
 		return Path.join([Raymond.place(), INSIDE, name]);
@@ -55,6 +96,13 @@ class OfferingBox
 		if (!Main.isTestRun() && (FileSystem.exists(path('shop.html')) || TaskKiller.started()) && FlxG.save.data.offeringBox != stamp()) write();
 		#end
 		FlxG.signals.preUpdate.add(watch);
+		// lo abierto en una pantalla no pasa a la siguiente (la intro, despues de la primera sesion): el programa se cierra solo
+		FlxG.signals.preStateSwitch.add(function()
+		{
+			asked = waitedOn = false;
+			waiting = null;
+			signal();
+		});
 		// abierto con doble clic no sabe de que juego es: se le dice
 		FlxG.stage.window.onClose.add(function() if (up) send('quit'));
 		lime.app.Application.current.onExit.add(function(_) if (up) send('quit'));
@@ -66,6 +114,7 @@ class OfferingBox
 		clock += FlxG.elapsed;
 		if (clock < 0.4) return;
 		clock = 0;
+		signal();
 		var there:Bool = allowed() && alive();
 		if (there) FlxG.autoPause = false; // si no, al mirar el programa el juego se quedaria parado
 		// en ventana mientras se abre y mientras esta abierto (tambien si lo abre el jugador con doble clic)
@@ -73,6 +122,9 @@ class OfferingBox
 		else ScreenGrip.take('box');
 		if (there == up) return;
 		up = there;
+		#if debug
+		SelfShots.note('caja: ${up ? 'abierta' : 'cerrada'}, se necesita ${wanted()}, no se deja cerrar ${held()}');
+		#end
 		if (!up && !Std.isOfType(FlxG.state, RaymondState)) FlxG.autoPause = ClientPrefs.data.autoPause && !Main.isTestRun();
 	}
 
@@ -111,7 +163,7 @@ class OfferingBox
 
 	/** Con que version de la historia se escribieron las paginas. */
 	static function stamp():String
-		return '1|${Raymond.phase >= Raymond.SCARED}|${TaskKiller.version()}';
+		return '2|${Raymond.phase >= Raymond.SCARED}|${TaskKiller.version()}'; // el primer numero sube al cambiar el programa
 
 	/** Deja el programa y sus dos paginas en su carpeta. */
 	public static function write()
@@ -141,6 +193,8 @@ class OfferingBox
 		write();
 		// las pruebas sin -box no lo abren, pero con -grip hacen todo lo de la pantalla (y lo apuntan)
 		if (!allowed() && !Sys.args().contains('-grip')) return false;
+		asked = true;
+		signal();
 		if (Native.hasMutex(MUTEX))
 		{
 			send('page $page');
@@ -172,7 +226,7 @@ class OfferingBox
 		#if debug
 		SelfShots.note('caja: se abre «$page», pantalla completa ${FlxG.fullscreen}, con barra de titulo ${Native.hasCaption()}, a los ${Std.int((now() - waitedSince) * 1000)} ms');
 		#end
-		if (!allowed()) // una prueba de la pantalla (-grip): hasta aqui
+		if (!allowed() || !wanted()) // una prueba de la pantalla (-grip): hasta aqui. O ya se ha salido de donde hacia falta
 		{
 			launchedAt = -100;
 			return;

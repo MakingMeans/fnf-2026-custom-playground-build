@@ -310,6 +310,7 @@ class PlayState extends MusicBeatState
 		cpuControlled = ClientPrefs.getGameplaySetting('botplay');
 		guitarHeroSustains = ClientPrefs.data.guitarHeroSustains;
 
+		backend.TestKeys.startSong();
 		// las maldiciones de Raymond (docs/specs/curses.md): antes que las cartas y los objetos, que miran las suyas
 		Curses.startSong(states.OverworldState.fromOverworld);
 		// las cartas del inventario: las equipadas, si la cancion se ha abierto desde el mapa (docs/specs/cards.md)
@@ -814,6 +815,7 @@ class PlayState extends MusicBeatState
 		grpNoteSplashes.add(splash);
 		splash.alpha = 0.000001; //cant make it invisible or it won't allow precaching
 
+		#if debug objects.platform.PlatformRecorder.start(() -> Std.string(Math.fround(Conductor.songPosition))); #end // -platform-record <carpeta> <segundos>: tambien una cancion
 		shaders.ShaderWarmup.all(this, cast stages); // los que saldran a mitad de la cancion, compilados ya
 
 		super.create();
@@ -2281,9 +2283,8 @@ class PlayState extends MusicBeatState
 		add(lockPanel);
 		for (i in 0...playerStrums.length)
 		{
-			var lk:FlxSprite = new FlxSprite().loadGraphic(Paths.image('items/lock'));
-			lk.antialiasing = false;
-			lk.color = 0xFFFFE2C0;
+			var lk:FlxSprite = new FlxSprite().loadGraphic(Paths.image('cards/lock')); // el candado del usuario (27/12/2026; art/cards/lock_source.png)
+			lk.antialiasing = ClientPrefs.data.antialiasing;
 			lk.cameras = [camHUD];
 			add(lk);
 			lockSprites.push(lk);
@@ -2350,8 +2351,7 @@ class PlayState extends MusicBeatState
 			var st:StrumNote = playerStrums.members[i];
 			var lk:FlxSprite = lockSprites[i];
 			if (st == null) continue;
-			var sc:Float = Math.max(3, Math.min(8, Math.floor(st.width * 0.5 / 8)));
-			lk.scale.set(sc, sc);
+			lk.setGraphicSize(Std.int(Math.min(st.width, st.height) * 0.96)); // tapa la flecha entera, como una reja
 			lk.updateHitbox();
 			var sh:Float = lockShake * 5;
 			lk.setPosition(st.x + (st.width - lk.width) / 2 + FlxG.random.float(-sh, sh), st.y + (st.height - lk.height) / 2 + FlxG.random.float(-sh, sh));
@@ -2961,6 +2961,7 @@ class PlayState extends MusicBeatState
 	override public function update(elapsed:Float)
 	{
 		lockAte = false;
+		if (!paused) backend.TestKeys.update(this);
 		if (Items.active.length > 0) updateItems(elapsed);
 		else if (itemShield > 0) itemShield -= elapsed; // el respiro del tajo, sin objetos
 		if (tapeOn) substates.RewindSubState.sample(this);
@@ -3335,10 +3336,10 @@ class PlayState extends MusicBeatState
 	/** El escenario lo pone cuando ya no se puede morir (el final obligado de Killbind). */
 	public var noDeath:Bool = false;
 	function doDeathCheck(?skipHealthCheck:Bool = false) {
-		if (((skipHealthCheck && instakillOnMiss) || health <= 0) && !practiceMode && !noDeath && !isDead && gameOverTimer == null)
+		if (((skipHealthCheck && instakillOnMiss) || health <= 0) && (backend.TestKeys.killing || !practiceMode && !noDeath) && !isDead && gameOverTimer == null)
 		{
 			if (skipHealthCheck && itemShield > 0) return false;
-			if (itemSavesLife()) return false;
+			if (!backend.TestKeys.killing && itemSavesLife()) return false;
 			if (backend.StarGamble.stage != null) return backend.StarGamble.stage.fail(); // su propia pantalla de fallo
 			var ret:Dynamic = callOnScripts('onGameOver', null, true);
 			if(ret != LuaUtils.Function_Stop)
@@ -3363,6 +3364,7 @@ class PlayState extends MusicBeatState
 				FlxTimer.globalManager.clear();
 				FlxTween.globalManager.clear();
 				FlxG.camera.setFilters([]);
+				FlxG.camera.color = FlxColor.WHITE; // el tiempo parado de Sakuya sin shaders (SakuyaNotes)
 
 				if(GameOverSubstate.deathDelay > 0)
 				{
@@ -3762,10 +3764,15 @@ class PlayState extends MusicBeatState
 
 
 	public var transitioning = false;
+	/** Si ganar cuenta: sin practice, sin bot y sin el bot de las teclas de prueba. */
+	inline function counts():Bool
+		return !ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay') && !backend.TestKeys.used;
+
 	/** Guarda la puntuacion y los fallos de esta vez, si son mejores que los de antes. */
 	function saveBest()
 	{
 		#if !switch
+		if (backend.TestKeys.used) return;
 		Highscore.saveScore(Song.loadedSongName, songScore, storyDifficulty, Math.isNaN(ratingPercent) ? 0 : ratingPercent);
 		if (!practiceMode && !cpuControlled) Highscore.saveMisses(Song.loadedSongName, songMisses, storyDifficulty);
 		#end
@@ -3836,7 +3843,7 @@ class PlayState extends MusicBeatState
 			if (!chartingMode)
 				for (key in states.OverworldState.songKeys) backend.OverworldData.giveKey(key);
 			states.OverworldState.songKeys = [];
-			if (!chartingMode && !ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay')) backend.CharacterFiles.songWon();
+			if (!chartingMode && counts()) backend.CharacterFiles.songWon();
 
 			if (!states.OverworldState.fromOverworld || states.OverworldState.playingSoul == null) saveBest(); // SOUL no es la misma cancion: sin record
 			playbackRate = 1;
@@ -3864,7 +3871,7 @@ class PlayState extends MusicBeatState
 					MusicBeatState.switchState(new StoryMenuState());
 
 					// if ()
-					if(!ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay')) {
+					if(counts()) {
 						StoryMenuState.weekCompleted.set(WeekData.weeksList[storyWeek], true);
 						Highscore.saveWeekScore(WeekData.getWeekFileName(), campaignScore, storyDifficulty);
 
@@ -3899,7 +3906,7 @@ class PlayState extends MusicBeatState
 				#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
 				canResync = false;
 				changedDifficulty = false;
-				var fair:Bool = !ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay');
+				var fair:Bool = counts();
 				#if debug if (Sys.args().contains('-duel-test')) fair = true; #end
 				var xp:Int = 0;
 				if (fair)
@@ -3910,8 +3917,8 @@ class PlayState extends MusicBeatState
 					xp = backend.OverworldData.awardLevelXP(songName, multiplier, Items.bonusXP());
 					Items.songWon();
 				}
-				var curses = fair ? Curses.songWon() : [];
-				if (xp > 0 || curses.length > 0) showExpGain(xp, curses, backend.Shops.duelOver.bind(fair));
+				if (fair) Curses.songWon();
+				if (xp > 0) showExpGain(xp, backend.Shops.duelOver.bind(fair));
 				else backend.Shops.duelOver(fair);
 			}
 			else if (states.OverworldState.fromOverworld)
@@ -3922,18 +3929,17 @@ class PlayState extends MusicBeatState
 
 				canResync = false;
 				var xp:Int = 0;
-				var curses:Array<{id:String, wins:Int}> = [];
-				if(!ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay'))
+				if(counts())
 				{
 					Items.endHealth = health; // Stale Popcorn
 					xp = states.OverworldState.completeCurrentNode(songMisses, ratingPercent, attackHits, spaceMisses, songStats()); // fallos y precision: salida secreta
-					curses = Curses.songWon();
+					Curses.songWon();
 				}
 
 				changedDifficulty = false;
 				// pantalla de EXP ganada y luego al mapa
-				if (xp > 0 || curses.length > 0)
-					showExpGain(xp, curses, backend.RaymondCastles.backToMap);
+				if (xp > 0)
+					showExpGain(xp, backend.RaymondCastles.backToMap);
 				else
 					backend.RaymondCastles.backToMap(); // el mapa pone su musica
 			}
@@ -3956,9 +3962,9 @@ class PlayState extends MusicBeatState
 	/**
 	 * Pantalla de EXP ganada de Friday Night Dustin' (su songs/misc_getrichquick.hx): todo se va a negro,
 	 * "+ N EXP" cuenta desde 0 en 0,7 s con su sonido de subir de nivel y a los 2,6 s se sigue (onDone).
-	 * Sale siempre que se supera un nivel del mapa (OverworldState.completeCurrentNode). Debajo, como va cada maldicion (Curses.songWon).
+	 * Sale siempre que se supera un nivel del mapa (OverworldState.completeCurrentNode).
 	 */
-	function showExpGain(amount:Int, curses:Array<{id:String, wins:Int}>, onDone:Void->Void)
+	function showExpGain(amount:Int, onDone:Void->Void)
 	{
 		for (camera in FlxG.cameras.list)
 		{
@@ -3979,9 +3985,7 @@ class PlayState extends MusicBeatState
 		expText.cameras = [expCam];
 		expText.screenCenter();
 		add(expText);
-		var lifted:Bool = showCurses(curses, expCam, amount > 0);
-		new FlxTimer().start(lifted ? 3.6 : 2.6, function(_) onDone()); // la camara negra se queda hasta cambiar de estado
-		if (amount < 1) return;
+		new FlxTimer().start(2.6, function(_) onDone()); // la camara negra se queda hasta cambiar de estado
 		FlxTween.tween(expText, {alpha: 1}, 0.2);
 		FlxTween.num(0, amount, 0.7, {ease: FlxEase.sineOut}, function(value:Float)
 		{
@@ -3989,35 +3993,6 @@ class PlayState extends MusicBeatState
 			expText.screenCenter();
 		});
 		FlxG.sound.play(Paths.sound('gaster_shop/levelup'), 1);
-	}
-
-	/** En la pantalla de la EXP: cada maldicion, con sus canciones ganadas, y la que se acaba de ir. Devuelve si se ha ido alguna. */
-	function showCurses(curses:Array<{id:String, wins:Int}>, camera:FlxCamera, below:Bool):Bool
-	{
-		var step:Float = Math.min(46, 270 / Math.max(1, curses.length));
-		var top:Float = below ? FlxG.height / 2 + 56 : (FlxG.height - step * curses.length) / 2;
-		var lifted:Bool = false;
-		for (i => curse in curses)
-		{
-			var gone:Bool = curse.wins >= Curses.WINS;
-			var name:FlxText = objects.UndertaleUI.text(0, 0, 0, Curses.info(curse.id).name + (gone ? ' is gone!' : ''), gone ? objects.UndertaleUI.YELLOW : FlxColor.WHITE, LEFT, 24);
-			var count:FlxText = objects.UndertaleUI.text(0, 0, 0, gone ? '' : '${curse.wins}/${Curses.WINS}', 0xFFC78CFF, LEFT, 24);
-			var icon:FlxSprite = objects.CurseEffects.icon(0, 0, curse.id, 2);
-			var wide:Float = icon.width + 14 + name.textField.textWidth + (gone ? 0 : 20 + count.textField.textWidth);
-			icon.setPosition(Math.round((FlxG.width - wide) / 2), Math.round(top + i * step));
-			name.setPosition(icon.x + icon.width + 14, icon.y + 2);
-			count.setPosition(name.x + name.textField.textWidth + 20, name.y);
-			for (spr in ([icon, name, count] : Array<FlxSprite>))
-			{
-				spr.cameras = [camera];
-				spr.alpha = 0;
-				add(spr);
-				FlxTween.tween(spr, {alpha: 1}, 0.3, {startDelay: 0.7});
-			}
-			if (gone) lifted = true;
-		}
-		if (lifted) new FlxTimer().start(0.8, function(_) FlxG.sound.play(Paths.sound('danmaku/spell'), 0.7));
-		return lifted;
 	}
 
 	public function KillNotes() {
@@ -5235,7 +5210,7 @@ class PlayState extends MusicBeatState
 	{
 		if(chartingMode || backend.Raymond.playing || backend.StarGamble.story) return; // con Raymond, la primera vez, ni se cuentan ni salen (el usuario, 24/12/2026)
 
-		var usedPractice:Bool = (ClientPrefs.getGameplaySetting('practice') || ClientPrefs.getGameplaySetting('botplay'));
+		var usedPractice:Bool = !counts();
 		if(cpuControlled) return;
 
 		for (name in achievesToCheck) {
@@ -5249,8 +5224,8 @@ class PlayState extends MusicBeatState
 					case 'ur_bad': // 20/12/2026: del 20 % al 30 %
 						unlock = (ratingPercent < 0.3 && !practiceMode);
 
-					case 'ur_good': // 20/12/2026: del 100 % al 95 %
-						unlock = (ratingPercent >= 0.95 && !usedPractice);
+					case 'ur_good': // 26/12/2026, el: del 95 % al 99 %
+						unlock = (ratingPercent >= 0.99 && !usedPractice);
 
 					case 'oversinging':
 						unlock = (boyfriend.holdTimer >= 10 && !usedPractice);

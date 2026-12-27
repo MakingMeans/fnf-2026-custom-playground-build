@@ -2,19 +2,35 @@
 	"engine": [
 		[
 			"",
-			"This old thing runs every trap in the castle. Let me wake it up for you."
+			"This level seems kinda easy you know?"
+		],
+		[
+			"",
+			"Luckily for you, this old thing runs every trap in the castle. Let me turn it on for you."
 		]
 	],
 	"fire": [
 		[
 			"",
-			"You keep getting back up. Let's see how fast you can run."
+			"You keep getting back up, getting ahead of yourself?"
+		],
+		[
+			"",
+			"Let's see how fast you can really run."
 		]
 	],
 	"bridge": [
 		[
 			"",
 			"Nice bridge. It would be a shame if someone cut it."
+		],
+		[
+			"",
+			"..."
+		],
+		[
+			"",
+			"Yeah, obviously I will!"
 		]
 	]
 }

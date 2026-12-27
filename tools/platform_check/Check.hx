@@ -9,6 +9,7 @@ typedef Spot = {state:PlatformState, parent:Spot, act:Int, cost:Int, done:Int};
  *  - race: la carrera de Hakurei II, desde su salida, y `race` casillas mas adelante. after: {file, column, rest}: antes juega esa solucion hasta pisar tierra en esa
  *    columna y se queda quieto `rest` turnos (los descansos de Marisa: tools/platform_check/marisa.py). Lo que se guarda es todo seguido.
  *  - fast: a por el menor tiempo, siguiendo a tantos a la vez.
+ *  - start: [columna, altura], con la ruta: un tramo suelto. Empieza de pie ahi y vale con llegar al ultimo sitio. got: los interruptores que ya tiene (sus numeros de pieza).
  *  - from y check: juega primero esa solucion hasta tocar ese punto de control, cae, y busca desde ahi.
  */
 class Check
@@ -35,7 +36,10 @@ class Check
 		{
 			if (s.fly > PlatformWorld.FLY + 7) return [0]; // volviendose bola: da igual lo que se pulse
 			if (s.fly > 0) return [8, 9, 10, 11, 12, 13, 14, 15];
+			if (s.bubble > -1) return [4, 5, 1, 7, 8, 9, 11, 12, 13, 15]; // esperar, salir ya, o apuntar a las ocho direcciones
 			if (s.ride > -1 && file.things[s.ride].kind == 'mover') return [0, 1, 2, 3, 4, 5, 6, 7, 16, 17];
+			if (s.air > 0 && world.windAt(s)[1] < 0) return [0, 1, 2, 3, 4, 5, 6, 7, 11, 12, 13]; // en una corriente que sube, abajo baja
+			if (world.loose(s)) return [0, 1, 2, 3, 4, 5, 6, 7, 18]; // bajar por la plataforma
 			return [0, 1, 2, 3, 4, 5, 6, 7];
 		}
 		var kicked:Bool = false; // en ese turno lo ha despedido un muelle
@@ -72,6 +76,12 @@ class Check
 		if (options.race != null) world.startRace(options.race);
 		if (options.event != null) world.arm(); // lo de Raymond ya ha pasado: como despues de caerse, o al volver otro dia
 		if (options.phase != null) world.state.clock = options.phase;
+		if (options.start != null)
+		{
+			world.state.x = Std.int((options.start[0] : Float) * 4096);
+			world.state.y = Std.int((world.lines - (options.start[1] : Float) - 1.25) * 4096);
+			if (options.got != null) for (i in (options.got : Array<Int>)) world.state.memory[i] = 1;
+		}
 		var before:Array<Int> = [];
 		if (options.after != null)
 		{
@@ -327,7 +337,7 @@ class Check
 						var s = play(spot.state, i);
 						if (s.dead) continue;
 						var next:Spot = {state: s, parent: spot, act: i, cost: 0, done: passed(s, spot.done)};
-						if (s.won) won = next;
+						if (s.won || options.start != null && next.done >= route.length) won = next;
 						var things:String = '';
 						for (k => errand in errands) things += s.memory[errand.index] > 0 ? '1' : '0';
 						var key:String = '${s.x >> 10},${s.y >> 10},${Std.int(s.vx / 96)},${Std.int(s.vy / 200)},${s.air > 6 ? 7 : s.air > 0 ? 1 : 0},${s.held ? 1 : 0},${next.done},$things${more(file, s)}';
@@ -476,6 +486,8 @@ class Check
 		for (i => thing in file.things)
 			if (s.memory[i] > 0 && (thing.kind == 'creep' || thing.kind == 'cloud' || thing.kind == 'puff'))
 				out += ',k$i:${thing.kind == 'creep' ? s.memory[i] : s.memory[i] >> 3}';
+		if (s.lifted > 0) out += ',i${s.lifted >> 2}';
+		if (s.meter > 27) out += ',m${Std.int(s.meter / 28)}';
 		if (s.event > 0) out += ',e${s.event > PlatformWorld.CALM + 40 ? 99 : s.event >> 2}' + (file.event.kind == 'fire' ? ':${(s.x - s.fire) >> 11}' : '');
 		if (file.tempo != null) out += ',c${Std.int(s.clock * file.tempo % (PlatformWorld.TURN_UNITS * 2) / (file.tempo * 12))}';
 		return out;

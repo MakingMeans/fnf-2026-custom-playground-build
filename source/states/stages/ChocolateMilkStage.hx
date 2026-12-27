@@ -237,8 +237,9 @@ class ChocolateMilkStage extends SunkyStage
 		var crochet:Float = Conductor.crochet;
 		switch (value1.trim())
 		{
+			// carta verde: el cartel, el negro y la risa van en la camara de arriba y tapaban las flechas
 			case 'sunkympeg':
-				if (sunkdance != null) tweenTo('sunkdance', sunkdance, {alpha: 1}, 1);
+				if (sunkdance != null && !play.distractionsHidden()) tweenTo('sunkdance', sunkdance, {alpha: 1}, 1);
 
 			case 'bolita':
 				cancelTween('sunkdance');
@@ -263,10 +264,10 @@ class ChocolateMilkStage extends SunkyStage
 				for (spr in [bg, floor, speakerL, speakerR, disco]) spr.alpha = 0;
 
 			case 'blackscreen':
-				blackscr.alpha = 1;
+				if (!play.distractionsHidden()) blackscr.alpha = 1;
 
 			case 'bobrisa':
-				tweenTo('sunkage', sunkage, {alpha: 1}, crochet / (1000 / 3.9));
+				if (!play.distractionsHidden()) tweenTo('sunkage', sunkage, {alpha: 1}, crochet / (1000 / 3.9));
 
 			case 'back':
 				for (spr in secondbg.concat(icons).concat([floot])) spr.alpha = 0;

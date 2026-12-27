@@ -100,6 +100,12 @@ typedef PlatformState =
 	var dash:Int;
 	/** Pasos sin mandar de lado (un muelle de pared lo acaba de lanzar). */
 	var lock:Int;
+	/** El impulso del bloque en marcha que pisa o acaba de pisar (lo ultimo que se movio, por paso) y los pasos que le quedan para saltar con el. */
+	var liftX:Int;
+	var liftY:Int;
+	var lifted:Int;
+	/** Lo que lleva corriendo seguido (METER, a tope). */
+	var meter:Int;
 	/** El reloj de los casetes: no vuelve a cero al caer, para no perder el compas. */
 	var clock:Int;
 	/** Pasos de vuelo que quedan (la pluma). */
@@ -141,30 +147,48 @@ class PlatformWorld
 
 	static inline final WALK:Int = 320;
 	static inline final RUN:Int = 576;
-	static inline final ACCEL:Int = 26;
-	static inline final TURN:Int = 60;
-	static inline final STOP:Int = 28;
+	/** La carrera de verdad de Super Mario World: solo tras un rato corriendo por el suelo (`METER`, su P-meter: con la tecla puesta sube de dos en dos y si no, baja). */
+	static inline final SPRINT:Int = 768;
+	public static inline final METER:Int = 112;
+	static inline final METER_UP:Int = 2;
+	/** Lo que gana, lo que frena al darse la vuelta (andando y con la tecla de correr) y lo que resbala al soltar: en SMW, 1,5, 2,5, 5 y 1 dieciseisavos por paso. */
+	static inline final ACCEL:Int = 24;
+	static inline final TURN:Int = 40;
+	static inline final TURN_RUN:Int = 80;
+	static inline final STOP:Int = 16;
 	static inline final JUMP:Int = 1290;
 	static inline final FLOAT:Int = 48;
 	static inline final FALL:Int = 96;
 	static inline final FASTEST:Int = 1024;
+	/** Y en una caida larga sigue ganando velocidad, despacio (el, 26/12/2026: «la caida es incremental»): en SMW se queda en la de arriba. */
+	static inline final HEAVY:Int = 12;
+	static inline final PLUNGE:Int = 1408;
 	static inline final SPRING:Int = 1860;
+	/** Desde que velocidad suena un cabezazo. */
+	static inline final KNOCKS:Int = 180;
 	/** Lo que se perdona: saltar un poco tarde o un poco antes de tocar el suelo. */
 	static inline final LATE:Int = 6;
 	static inline final EARLY:Int = 7;
 	/** crumble: lo que aguanta y lo que tarda en volver. */
 	public static inline final HOLD:Int = 34;
 	public static inline final BACK:Int = 170;
-	/** fall: lo que tiembla antes de caerse, lo que acelera cayendo y cuando vuelve. */
-	public static inline final SHAKE:Int = 26;
-	static inline final DROP:Int = 30;
+	/** fall, con los tiempos de Celeste (26/12/2026): lo que tiembla con BF encima, y si se baja antes; lo que acelera cayendo y cuando vuelve. */
+	public static inline final SHAKE:Int = 36;
+	static inline final SHAKE_ALONE:Int = 12;
+	static inline final DROP:Int = 53;
 	static inline final GONE:Int = 80;
-	public static inline final FALL_BACK:Int = 210;
-	/** zip: lo que tiembla, lo que tarda en ir, lo que se queda y lo que tarda en volver. */
-	public static inline final ZIP_WAIT:Int = 16;
-	public static inline final ZIP_GO:Int = 28;
+	public static inline final FALL_BACK:Int = 220;
+	/** zip, con los tiempos de Celeste (26/12/2026): lo que tiembla, lo que tarda en ir, lo que se queda, lo que tarda en volver y lo que descansa antes de otra. */
+	public static inline final ZIP_WAIT:Int = 6;
+	public static inline final ZIP_GO:Int = 30;
 	public static inline final ZIP_STAY:Int = 30;
-	static inline final ZIP_RETURN:Int = 110;
+	static inline final ZIP_RETURN:Int = 120;
+	static inline final ZIP_REST:Int = 30;
+	/** El impulso, como en Celeste (26/12/2026): saltando de un bloque en marcha se suma su velocidad, y vale hasta LIFT_KEEP pasos despues de pararse. Los topes son los
+		de alli en proporcion a lo que corre y salta BF: con todo, casi el triple de lejos y de alto que un salto normal. */
+	static inline final LIFT_KEEP:Int = 10;
+	static inline final LIFT_SIDE:Int = 1000;
+	static inline final LIFT_UP:Int = 880;
 	/** crystal y bubble: lo que tardan en volver.  bubble: lo que se esta dentro, lo que dura el disparo y lo rapido que sale. */
 	public static inline final CRYSTAL_BACK:Int = 150;
 	public static inline final BUBBLE_BACK:Int = 100;
@@ -172,6 +196,8 @@ class PlatformWorld
 	static inline final DASH:Int = 15;
 	static inline final DASH_SIDE:Int = 1120;
 	static inline final DASH_UP:Int = 1340;
+	/** En diagonal, lo mismo repartido entre los dos lados, como en Celeste (por mil). */
+	static inline final DASH_SLANT:Int = 707;
 	/** Muelle de pared: lo que empuja de lado y hacia arriba, y lo que se tarda en volver a mandar. */
 	static inline final WALL_SIDE:Int = 760;
 	static inline final WALL_UP:Int = 1180;
@@ -183,7 +209,7 @@ class PlatformWorld
 	static inline final KICK_LOCK:Int = 11;
 	static inline final KICK_LATE:Int = 6;
 	static inline final GRIP:Int = 256;
-	/** Lo mas que sube una corriente. */
+	/** Lo mas que sube una corriente, y lo mas que se baja por ella pulsando abajo. */
 	static inline final LIFT:Int = 620;
 	/** Casetes: pulsos que dura cada turno, y las unidades de un turno (60 pasos * 60 s por los pulsos). */
 	public static inline final BEATS:Int = 4;
@@ -197,15 +223,16 @@ class PlatformWorld
 	/** puff: lo que aguanta y cuando vuelve. */
 	public static inline final PUFF_HOLD:Int = 30;
 	public static inline final PUFF_BACK:Int = 180;
-	/** feather: lo que se vuela, desde cuando avisa, lo rapido y cuando vuelve la pluma. */
+	/** feather: lo que se vuela, desde cuando avisa, lo rapido y cuando vuelve la pluma. Lo rapido, lo de Celeste en proporcion a lo que corre BF (26/12/2026): vuela a
+		una vez y media lo que corre y sale a casi el triple. */
 	public static inline final FLY:Int = 170;
 	public static inline final FLY_WARN:Int = 50;
 	/** Antes de volar, como en Celeste: se para en el aire mientras se vuelve bola, y sale hacia donde se este pulsando (o arriba). */
 	public static inline final MORPH:Int = 22;
 	static inline final FLY_BRAKE:Int = 70;
-	static inline final FLY_LAUNCH:Int = 720;
-	static inline final FLY_SPEED:Int = 440;
-	static inline final FLY_ACCEL:Int = 34;
+	static inline final FLY_LAUNCH:Int = 1600;
+	static inline final FLY_SPEED:Int = 896;
+	static inline final FLY_ACCEL:Int = 107;
 	public static inline final FEATHER_BACK:Int = 200;
 	/** lock y gate: lo que tardan en abrirse. */
 	public static inline final LOCK_OPEN:Int = 40;
@@ -250,7 +277,7 @@ class PlatformWorld
 		[false, false, false, false, false, false], [false, false, true, false, false, false], [true, false, false, false, false, false], [true, false, true, true, false, false],
 		[false, false, false, false, true, false], [false, true, false, false, true, false], [false, true, false, false, false, false], [false, true, false, false, false, true],
 		[false, false, false, false, false, true], [true, false, false, false, false, true], [true, false, false, false, false, false], [true, false, false, false, true, false],
-		[false, false, false, false, true, false], [false, false, false, false, false, true]];
+		[false, false, false, false, true, false], [false, false, false, false, false, true], [false, false, true, false, false, true]];
 
 	static final COLORS:Map<String, String> = ['y' => 'yellow', 'g' => 'green', 'r' => 'red', 'b' => 'blue', 'o' => 'orange', 'p' => 'purple', 'n' => 'brown', 'k' => 'black'];
 
@@ -264,6 +291,7 @@ class PlatformWorld
 	public var state:PlatformState;
 
 	/** Solo del ultimo paso: lo que ha pasado ('jump', 'air', 'land', 'spring', 'wall', 'crumble', 'fall', 'zip', 'bump', 'crystal', 'bubble', 'launch', 'slide',
+		'launched' (saltar con el impulso de un bloque en marcha), 'thud' (un bloque que se cayo y da con el suelo),
 		'kickleft', 'kickright' (saltar en la pared de ese lado)). Al morir, de que: 'spiked', 'crushed', 'grabbed' (los tentaculos) o 'burnt' (el fuego); si no, se ha caido. */
 	public var heard:Array<String> = [];
 
@@ -272,12 +300,18 @@ class PlatformWorld
 
 	var button:Array<Int> = null;
 	var door:Array<Int> = null;
-	/** Las piezas que paran por todos lados (fall sin haberse caido, lock sin abrir, gate y press), y donde estaban las que se mueven antes de este paso. */
+	/** Las piezas que paran por todos lados (fall sin haberse caido, lock sin abrir, gate, press y zip), y donde estaban las que se mueven antes de este paso. */
 	var heavy:Array<Int> = [];
 	var heavyAt:Array<Array<Int>> = [];
+	/** A que altura estaba cada pieza de las que se mueven antes de este paso (las quietas, siempre en la suya). */
+	var tall:Array<Int> = [];
+	var moving:Array<Int> = [];
 	/** Hay pinchos, y los pilares con puas: si no los hay, no se mira nada. */
 	var spiky:Bool = false;
 	var skewers:Array<Int> = [];
+	/** Por pieza: los `zip` pegados con el mismo recorrido son un solo bloque (el primero manda) y arrancan juntos. Y lo que cae un `fall` hasta dar con suelo (-1, no hay). */
+	var packs:Array<Int> = [];
+	var falls:Array<Int> = [];
 	/** Por casilla: ahi hay el borde de arriba de una colina. */
 	var tops:Array<Bool> = [];
 	/** Los puntos de control, de izquierda a derecha y de arriba abajo, y como estaba todo al tocar el ultimo. */
@@ -312,10 +346,58 @@ class PlatformWorld
 				for (x in hill.x...hill.x + hill.w)
 					if (x >= 0 && x < columns && hill.y >= 0 && hill.y < lines) tops[hill.y * columns + x] = true;
 		for (i => thing in file.things)
-			if (thing.kind == 'fall' || thing.kind == 'lock' || thing.kind == 'gate' || thing.kind == 'press') heavy.push(i);
+		{
+			if (thing.kind == 'fall' || thing.kind == 'lock' || thing.kind == 'gate' || thing.kind == 'press' || thing.kind == 'zip') heavy.push(i);
 			else if (thing.kind == 'skewer') skewers.push(i);
+			tall.push(Math.round(thing.y * TILE) * ONE);
+			if (['slide', 'log', 'cloud', 'puff', 'mover', 'fall', 'gate', 'press', 'zip'].indexOf(thing.kind) > -1) moving.push(i);
+			packs.push(i);
+			falls.push(thing.kind == 'fall' ? under(thing) : -1);
+		}
+		pack();
 		restart();
 	}
+
+	/** Los `zip` que se tocan y van al mismo sitio, juntos. */
+	function pack()
+	{
+		var again:Bool = true;
+		while (again)
+		{
+			again = false;
+			for (i => one in file.things)
+				for (k in 0...i)
+				{
+					var two:PlatformThing = file.things[k];
+					if (one.kind != 'zip' || two.kind != 'zip' || packs[i] == packs[k] || one.dx != two.dx || one.dy != two.dy) continue;
+					var beside:Bool = one.y == two.y && (one.x == two.x + two.w || two.x == one.x + one.w);
+					var above:Bool = Math.abs(one.y - two.y) == 1 && one.x < two.x + two.w && two.x < one.x + one.w;
+					if (!beside && !above) continue;
+					packs[i] = packs[k] = min(packs[i], packs[k]);
+					again = true;
+				}
+		}
+	}
+
+	/** El primero de su bloque: para que lo que suena, suene una vez. */
+	public inline function leads(index:Int):Bool return packs[index] == index;
+
+	/** Lo que puede caer un bloque hasta el suelo, en 1/256 de pixel, o -1 si debajo no hay nada. */
+	function under(thing:PlatformThing):Int
+	{
+		var low:Int = Math.ceil(thing.y) + (thing.h ?? 1);
+		for (y in low...lines)
+			for (x in Math.floor(thing.x)...Math.ceil(thing.x + thing.w))
+			{
+				var char:String = at(x, y);
+				if (char == '#' || char == '^' || char == '<' || char == '>' || COLORS.exists(char) && solid.contains(COLORS.get(char))) return Std.int((y - thing.y - (thing.h ?? 1)) * TILE) * ONE;
+			}
+		return -1;
+	}
+
+	/** Un bloque que se cayo y ha dado con el suelo: se queda ahi, entero. */
+	public function landed(index:Int, memory:Array<Int>):Bool
+		return falls[index] >= 0 && memory[index] >= SHAKE && dropped(memory[index]) >= falls[index];
 
 	/** Al principio, o al ultimo punto de control: lo que se habia cogido o abierto hasta ahi se queda; lo demas, como nuevo. El reloj de los casetes sigue. */
 	public function restart()
@@ -356,7 +438,7 @@ class PlatformWorld
 			}
 		state = {
 			x: (x * TILE + 3) * ONE, y: ((y + 1) * TILE - HEIGHT) * ONE, vx: 0, vy: 0, frame: 0, air: 0, asked: 99, held: false, ride: -1,
-			memory: [for (thing in file.things) 0], extra: false, bubble: -1, inside: 0, dash: 0, lock: 0, clock: clock, fly: 0, check: -1,
+			memory: [for (thing in file.things) 0], extra: false, bubble: -1, inside: 0, dash: 0, lock: 0, liftX: 0, liftY: 0, lifted: 0, meter: 0, clock: clock, fly: 0, check: -1,
 			aux: [for (thing in file.things) 0], ghost: [], wall: 0, off: 0, last: 0, event: 0, fire: NOWHERE, since: 0, dead: false, won: false
 		};
 	}
@@ -381,7 +463,7 @@ class PlatformWorld
 		saved = copy(s);
 		saved.x = (spot[0] * TILE + 3) * ONE;
 		saved.y = ((spot[1] + 1) * TILE - HEIGHT) * ONE;
-		saved.vx = saved.vy = saved.air = saved.dash = saved.lock = saved.fly = saved.inside = 0;
+		saved.vx = saved.vy = saved.air = saved.dash = saved.lock = saved.fly = saved.inside = saved.liftX = saved.liftY = saved.lifted = saved.meter = 0;
 		saved.bubble = saved.ride = -1;
 		saved.asked = 99;
 		saved.extra = saved.dead = saved.won = false;
@@ -391,15 +473,23 @@ class PlatformWorld
 
 	public static function copy(from:PlatformState):PlatformState
 		return {x: from.x, y: from.y, vx: from.vx, vy: from.vy, frame: from.frame, air: from.air, asked: from.asked, held: from.held, ride: from.ride,
-			memory: from.memory.copy(), extra: from.extra, bubble: from.bubble, inside: from.inside, dash: from.dash, lock: from.lock, clock: from.clock,
+			memory: from.memory.copy(), extra: from.extra, bubble: from.bubble, inside: from.inside, dash: from.dash, lock: from.lock, liftX: from.liftX, liftY: from.liftY, lifted: from.lifted, meter: from.meter, clock: from.clock,
 			fly: from.fly, check: from.check, aux: from.aux.copy(), ghost: from.ghost.copy(), wall: from.wall, off: from.off, last: from.last, event: from.event, fire: from.fire, since: from.since, dead: from.dead,
 			won: from.won};
 
-	/** Junto al boton, para quien vuelve a uno ya pulsado. */
+	/** Lo mas cerca del boton que haya sitio y suelo, para quien vuelve a uno ya pulsado (en su W4, al lado hay un muro). Sus candados, ya abiertos. */
 	public function standByButton()
 	{
-		state.x = (button[0] * TILE - 24) * ONE;
+		for (i => thing in file.things) if (thing.kind == 'lock') state.memory[i] = LOCK_OPEN;
 		state.y = ((button[1] + 1) * TILE - HEIGHT) * ONE;
+		for (far in 0...20)
+			for (way in [-1, 1])
+			{
+				state.x = (button[0] * TILE + (way < 0 ? -24 - far * 8 : TILE * 2 + 14 + far * 8)) * ONE;
+				if (state.x >= 0 && !hits(state.x, state.y) && hits(state.x, state.y + ONE)) return;
+			}
+		state.x = (button[0] * TILE + TILE) * ONE - (WIDTH * ONE >> 1); // sin sitio a los lados, encima
+		state.y -= TILE * ONE;
 	}
 
 	public inline function buttonAt():Array<Int> return button;
@@ -425,12 +515,12 @@ class PlatformWorld
 	public inline function hillTop(x:Int, y:Int):Bool
 		return x >= 0 && x < columns && y >= 0 && y < lines && tops[y * columns + x];
 
-	/** Esa casilla para por todos lados. Fuera por la izquierda y pasado el limite, una pared; por encima del nivel, sigue la tierra que llegue hasta arriba del todo. */
+	/** Esa casilla para por todos lados. Fuera del nivel, a los lados y por arriba, es tierra (el usuario, 26/12/2026); por abajo se cae. */
 	function blocks(x:Int, y:Int):Bool
 	{
 		if (x < 0 || x >= columns || beyond(x)) return true;
 		if (y >= lines) return false;
-		if (y < 0) return file.rows[0].charAt(x) == '#';
+		if (y < 0) return true;
 		var char:String = file.rows[y].charAt(x);
 		if (char == '#' || char == '^' || char == '<' || char == '>') return true;
 		if (char == '1' || char == '2') return cassetteOn(char, state.clock) && state.ghost.indexOf(y * columns + x) < 0;
@@ -439,9 +529,9 @@ class PlatformWorld
 		return color != null && solid.contains(color);
 	}
 
-	/** La pared en la que se puede saltar: suelo y bloques quietos que paran. Ni las colinas, ni las piezas que se mueven, ni los bordes del nivel. */
+	/** La pared en la que se puede saltar: suelo y bloques quietos que paran, y la tierra de los bordes del nivel. Ni las colinas, ni las piezas que se mueven. */
 	function grippable(x:Int, y:Int):Bool
-		return x >= 0 && x < columns && y >= 0 && y < lines && !beyond(x) && blocks(x, y);
+		return y < lines && !beyond(x) && blocks(x, y);
 
 	inline function beyond(x:Int):Bool
 		return file.limit != null && x >= file.limit && !racing;
@@ -513,7 +603,8 @@ class PlatformWorld
 			case 'log':
 				y += memory[index] / 4;
 			case 'fall':
-				y += dropped(memory[index]) / ONE;
+				var down:Int = dropped(memory[index]);
+				y += (falls[index] < 0 ? down : min(down, falls[index])) / ONE;
 			case 'zip':
 				var k:Float = zipped(memory[index]);
 				x += thing.dx * TILE * k;
@@ -566,9 +657,10 @@ class PlatformWorld
 	{
 		var t:Int = since - ZIP_WAIT;
 		if (t <= 0) return 0;
-		if (t < ZIP_GO) return (t * t) / (ZIP_GO * ZIP_GO); // arranca despacio y llega a toda velocidad
+		if (t < ZIP_GO) return 1 - Math.cos(t / ZIP_GO * Math.PI / 2); // arranca despacio y llega a toda velocidad
 		if (t < ZIP_GO + ZIP_STAY) return 1;
-		return max(0, ZIP_RETURN - (t - ZIP_GO - ZIP_STAY)) / ZIP_RETURN;
+		t -= ZIP_GO + ZIP_STAY;
+		return t >= ZIP_RETURN ? 0 : Math.cos(t / ZIP_RETURN * Math.PI / 2);
 	}
 
 	/** Por que paso va un pilar o una prensa, contado desde que empieza a temblar; negativo, los que le faltan. */
@@ -621,25 +713,38 @@ class PlatformWorld
 		return switch (thing.kind)
 		{
 			case 'crumble': memory[index] < HOLD;
-			case 'fall': memory[index] < SHAKE + GONE;
+			case 'fall': memory[index] < SHAKE + GONE || landed(index, memory);
 			case 'puff': memory[index] < PUFF_HOLD;
 			case 'mover': memory[index] < BROKEN;
 			case 'lock': memory[index] < LOCK_OPEN;
 			case 'bridge': planksLeft(thing, memory[index]) > 0;
-			case 'crystal' | 'bubble' | 'creep' | 'feather' | 'key' | 'touch' | 'skewer': false;
+			case 'crystal' | 'bubble' | 'creep' | 'feather' | 'key' | 'touch' | 'skewer' | 'board': false;
 			default: true;
 		}
 	}
+
+	/** Las piezas que se atraviesan saltando desde abajo: agachado y saltando, se baja por ellas. El bloque con flecha no, que con abajo se dirige; el puente de Raymond, tampoco. */
+	static final LOOSE:Array<String> = ['slide', 'crumble', 'log', 'cloud', 'puff'];
+	/** Lo que cae por paso al soltarse de una. */
+	static inline final LET_GO:Int = 384;
+	/** La pieza de la que se esta soltando en este paso, o -1. */
+	var letGo:Int = -1;
+
+	/** BF esta encima de algo que tambien se sube desde abajo, sin nada macizo bajo los pies (el usuario, 27/12/2026). */
+	public function loose(s:PlatformState):Bool
+		return s.air == 0 && s.fly == 0 && s.bubble < 0 && (s.ride < 0 || LOOSE.indexOf(file.things[s.ride].kind) > -1) && !hits(s.x, s.y + 2 * ONE);
 
 	// ------------------------------------------------------------------ un fotograma
 	public function step(left:Bool, right:Bool, jump:Bool, run:Bool, enter:Bool = false, up:Bool = false, down:Bool = false)
 	{
 		heard = [];
+		letGo = -1;
 		var s:PlatformState = state;
 		if (s.dead || s.won) return;
 		if (file.event != null && happen(s)) left = right = jump = run = enter = up = down = false;
 		var pressedJump:Bool = jump && !s.held;
 		heavyAt = [for (i in heavy) placeOf(i, s.frame, s.memory)];
+		for (i in moving) tall[i] = placeOf(i, s.frame, s.memory)[1];
 		if (s.ghost.length > 0)
 		{
 			var still:Array<Int> = inside(s, '1').concat(inside(s, '2'));
@@ -649,6 +754,7 @@ class PlatformWorld
 		if (s.fly > 0)
 		{
 			soar(s, left, right, up, down, jump);
+			if (!s.dead) flag(s); // volando tambien se encienden las banderas
 			return;
 		}
 
@@ -657,12 +763,15 @@ class PlatformWorld
 		{
 			tick(s);
 			prick(s);
+			s.lifted = 0;
 			s.held = jump;
 			s.asked = 99;
-			if (++s.inside >= BUBBLE_HOLD || (pressedJump && s.inside >= 4)) launch(s, (right ? 1 : 0) - (left ? 1 : 0));
+			if (++s.inside >= BUBBLE_HOLD || (pressedJump && s.inside >= 4)) launch(s, (right ? 1 : 0) - (left ? 1 : 0), (down ? 1 : 0) - (up ? 1 : 0));
 			return;
 		}
 
+		if (s.lifted > 0) s.lifted--;
+		var carried:Int = 0; // lo que ha bajado la pieza que pisa
 		// la pieza que pisa lo lleva
 		if (s.ride > -1)
 		{
@@ -674,9 +783,17 @@ class PlatformWorld
 			if (standable(s.ride, s.frame, s.memory))
 			{
 				var now:Array<Int> = placeOf(s.ride, s.frame, s.memory);
-				moveX(s, now[0] - was[0]);
+				// primero la altura: si no, un bloque que sube de lado le quedaria metido en los pies y no lo llevaria
 				var up:Int = now[1] - HEIGHT * ONE;
 				if (up >= s.y || !hits(s.x, up)) s.y = up;
+				carried = max(0, now[1] - was[1]);
+				moveX(s, now[0] - was[0]);
+				if (gives(file.things[s.ride].kind) && (now[0] != was[0] || now[1] != was[1]))
+				{
+					s.liftX = now[0] - was[0];
+					s.liftY = now[1] - was[1];
+					s.lifted = LIFT_KEEP;
+				}
 			}
 			else
 			{
@@ -689,16 +806,19 @@ class PlatformWorld
 		if (s.dead) return;
 
 		// de lado
-		var top:Int = Std.int((run ? RUN : WALK) * skill / 1000);
 		var wish:Int = (right ? 1 : 0) - (left ? 1 : 0);
+		var pace:Int = Std.int(RUN * skill / 1000);
+		if (s.air == 0) s.meter = run && wish != 0 && s.vx * wish >= pace ? min(METER, s.meter + METER_UP) : max(0, s.meter - 1);
+		else if (s.meter < METER || !run || s.vx * wish < pace) s.meter = max(0, s.meter - 1); // saltando a tope no la pierde
+		var top:Int = Std.int((!run ? WALK : s.meter >= METER ? SPRINT : RUN) * skill / 1000);
 		if (s.lock > 0) s.lock--;
 		else if (s.dash == 0)
 		{
 			if (wish != 0)
 			{
-				if (s.vx * wish < 0) s.vx += wish * TURN;
+				if (s.vx * wish < 0) s.vx += wish * (run ? TURN_RUN : TURN);
 				else if (s.vx * wish < top) s.vx = wish * min(top, s.vx * wish + ACCEL);
-				else if (s.air == 0) s.vx = wish * max(top, s.vx * wish - ACCEL);
+				else if (s.air == 0) s.vx = wish * max(top, s.vx * wish - STOP);
 			}
 			else if (s.air == 0) s.vx = s.vx > 0 ? max(0, s.vx - STOP) : min(0, s.vx + STOP);
 		}
@@ -716,10 +836,21 @@ class PlatformWorld
 		// saltar
 		s.asked = pressedJump ? 0 : s.asked + 1;
 		s.held = jump;
-		if (s.asked <= EARLY && s.air <= LATE)
+		if (s.asked <= EARLY && down && loose(s))
 		{
-			s.vy = -Std.int((JUMP + abs(s.vx) / 4) * skill / 1000);
-			boosted(s);
+			// agachado y saltando: se baja por ella
+			s.y += ONE;
+			s.vy = LET_GO + carried;
+			s.air = LATE + 1;
+			s.asked = 99;
+			letGo = s.ride;
+			s.ride = -1;
+			heard.push('drop');
+		}
+		else if (s.asked <= EARLY && s.air <= LATE)
+		{
+			s.vy = -Std.int((JUMP + min(SPRINT, abs(s.vx)) / 4) * skill / 1000); // cuanto mas corre, mas alto; aterrizar lanzado, no
+			boosted(s, wish, top);
 			springboard(s);
 			s.air = LATE + 1;
 			s.asked = 99;
@@ -749,7 +880,7 @@ class PlatformWorld
 			heard.push('air');
 		}
 		else if (s.dash > 0) s.dash--;
-		else if (s.air > 0) s.vy = min(FASTEST, s.vy + (jump ? FLOAT : FALL));
+		else if (s.air > 0) s.vy = s.vy < FASTEST ? min(FASTEST, s.vy + (jump ? FLOAT : FALL)) : max(s.vy, min(PLUNGE, s.vy + HEAVY));
 		// empujando contra ella se resbala despacio
 		if (s.air > 0 && s.wall != 0 && s.off == 0 && wish == s.wall && s.vy > GRIP)
 		{
@@ -760,7 +891,12 @@ class PlatformWorld
 		var push:Array<Int> = windAt(s);
 		if (push[1] < 0)
 		{
-			if (s.air > 0) s.vy = max(s.vy + push[1], min(s.vy, -LIFT));
+			// con abajo no lo sube: cae como siempre, pero el aire lo frena
+			if (down)
+			{
+				if (s.vy > LIFT) s.vy = max(LIFT, s.vy + push[1]);
+			}
+			else if (s.air > 0) s.vy = max(s.vy + push[1], min(s.vy, -LIFT));
 			else if (push[1] < -FALL)
 			{
 				s.air = 1;
@@ -848,6 +984,7 @@ class PlatformWorld
 		tick(s);
 		squeeze(s);
 		if (s.dead) return;
+		s.lifted = 0;
 		s.held = jump;
 		s.asked = 99;
 		var dx:Int = (right ? 1 : 0) - (left ? 1 : 0), dy:Int = (down ? 1 : 0) - (up ? 1 : 0);
@@ -976,7 +1113,9 @@ class PlatformWorld
 			var thing:PlatformThing = file.things[i];
 			var place:Array<Int> = placeOf(i, s.frame, s.memory);
 			var left:Int = Std.int(place[0] / ONE), up:Int = Std.int(place[1] / ONE), low:Int = up + (thing.h ?? 1) * TILE;
-			// el cuerpo, y la punta: hacia donde va
+			// el cuerpo, entero desde donde sale, y la punta: hacia donde va
+			if ((thing.dy ?? 0) < 0) low = max(low, Std.int((thing.y + (thing.h ?? 1)) * TILE));
+			else up = min(up, Std.int(thing.y * TILE));
 			if ((thing.dy ?? 0) < 0)
 			{
 				if (inside(left + 6, up + TILE, left + 42, low) || inside(left + 15, up + 4, left + 33, up + TILE)) s.dead = true;
@@ -1025,30 +1164,51 @@ class PlatformWorld
 			}
 	}
 
-	/** La burbuja lo suelta: de lado segun lo que se pulse, o hacia arriba. */
-	function launch(s:PlatformState, way:Int)
+	/** La burbuja lo suelta hacia donde se este pulsando, en las ocho direcciones de Celeste (el usuario, 26/12/2026); sin pulsar nada, hacia arriba. */
+	function launch(s:PlatformState, way:Int, high:Int)
 	{
 		s.memory[s.bubble] = 2;
 		s.bubble = -1;
+		free(s);
 		s.wall = s.last = 0;
 		s.inside = 0;
 		s.dash = DASH;
 		s.air = LATE + 1;
-		s.vx = way * Std.int(DASH_SIDE * skill / 1000);
-		s.vy = way == 0 ? -Std.int(DASH_UP * skill / 1000) : -Std.int(DASH_UP / 5);
+		if (way == 0 && high == 0) high = -1;
+		var share:Int = way != 0 && high != 0 ? DASH_SLANT : 1000;
+		s.vx = way * Std.int(DASH_SIDE * skill / 1000 * share / 1000);
+		s.vy = high == 0 ? -Std.int(DASH_UP / 5) : high * Std.int(DASH_UP * skill / 1000 * share / 1000); // de lado, un pelin hacia arriba
 		heard.push('launch');
 	}
 
-	/** Al saltar de un bloque que va lanzado, sale con su velocidad (lo de Celeste). */
-	function boosted(s:PlatformState)
+	/** Una burbuja pegada al suelo, al techo o a una pared deja a BF, que es mas alto que ella, un poco metido dentro: se le saca lo justo, o el disparo se cortaria. */
+	function free(s:PlatformState)
 	{
-		if (s.ride < 0 || file.things[s.ride].kind != 'zip') return;
-		var t:Int = s.memory[s.ride] - ZIP_WAIT;
-		if (t <= 0 || t >= ZIP_GO) return;
-		var thing:PlatformThing = file.things[s.ride];
-		var fast:Float = (2 * t + 1) / (ZIP_GO * ZIP_GO) * TILE * ONE; // lo que avanza en este paso, por casilla de recorrido
-		s.vx = max(-DASH_SIDE, min(DASH_SIDE, s.vx + Std.int(thing.dx * fast)));
-		s.vy -= max(0, min(512, -Std.int(thing.dy * fast)));
+		if (!hits(s.x, s.y)) return;
+		for (far in 1...(HEIGHT >> 1) + 1)
+			for (way in [[0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]])
+				if (!hits(s.x + way[0] * far * ONE, s.y + way[1] * far * ONE))
+				{
+					s.x += way[0] * far * ONE;
+					s.y += way[1] * far * ONE;
+					return;
+				}
+	}
+
+	/** Las piezas de Celeste que, en marcha, dan su velocidad al saltar. Las de Mario (slide) no; las nubes y las burbujas tienen la suya. */
+	static inline function gives(kind:String):Bool
+		return kind == 'zip' || kind == 'mover' || kind == 'press' || kind == 'gate';
+
+	/** Al saltar de un bloque en marcha, o que se acaba de parar, sale con su velocidad (lo de Celeste). */
+	function boosted(s:PlatformState, wish:Int, top:Int)
+	{
+		if (s.lifted < 1) return;
+		s.lifted = 0;
+		// Madeline llega a su velocidad en cinco pasos y BF en veintidos, y en un bloque de tres casillas no le da tiempo: hacia donde va el bloque, sale ya corriendo
+		if (wish != 0 && s.liftX * wish > 0) s.vx = wish * max(top, s.vx * wish);
+		s.vx += Std.int(max(-LIFT_SIDE, min(LIFT_SIDE, s.liftX)) * skill / 1000);
+		s.vy += Std.int(max(-LIFT_UP, min(0, s.liftY)) * skill / 1000);
+		if (abs(s.liftX) >= RUN || s.liftY <= -RUN) heard.push('launched');
 	}
 
 	/** Lo que empuja el aire donde esta BF. */
@@ -1216,12 +1376,18 @@ class PlatformWorld
 			else if (thing.kind == 'log') s.memory[i] = s.ride == i ? s.memory[i] + 3 : max(0, s.memory[i] - 2);
 			else if (thing.kind == 'fall' || thing.kind == 'zip')
 			{
-				var whole:Int = thing.kind == 'fall' ? FALL_BACK : ZIP_WAIT + ZIP_GO + ZIP_STAY + ZIP_RETURN;
-				if (s.memory[i] > 0 && ++s.memory[i] > whole) s.memory[i] = 0;
-				if (s.memory[i] == 0 && s.ride == i)
+				var whole:Int = thing.kind == 'fall' ? FALL_BACK : ZIP_WAIT + ZIP_GO + ZIP_STAY + ZIP_RETURN + ZIP_REST;
+				var rests:Bool = thing.kind == 'fall' && landed(i, s.memory); // en el suelo, se queda
+				if (s.memory[i] > 0 && !rests && ++s.memory[i] > whole) s.memory[i] = 0;
+				if (thing.kind == 'fall')
+				{
+					if (s.ride != i && s.memory[i] >= SHAKE_ALONE && s.memory[i] < SHAKE) s.memory[i] = SHAKE;
+					if (!rests && landed(i, s.memory)) heard.push('thud');
+				}
+				if (s.memory[i] == 0 && s.ride > -1 && packs[s.ride] == packs[i])
 				{
 					s.memory[i] = 1;
-					heard.push(thing.kind);
+					if (s.ride == i) heard.push(thing.kind);
 				}
 			}
 			else if (thing.kind == 'crystal' || (thing.kind == 'bubble' && s.bubble != i))
@@ -1308,7 +1474,7 @@ class PlatformWorld
 		for (i in heavy)
 		{
 			var thing:PlatformThing = file.things[i];
-			if (thing.kind == 'fall' && state.memory[i] >= SHAKE) continue; // cayendose, solo se pisa
+			if (thing.kind == 'fall' && state.memory[i] >= SHAKE && !landed(i, state.memory)) continue; // cayendose, solo se pisa
 			if (thing.kind == 'lock' && state.memory[i] >= LOCK_OPEN) continue;
 			var at:Array<Int> = placeOf(i, state.frame, state.memory);
 			var left:Int = at[0], up:Int = at[1];
@@ -1349,8 +1515,8 @@ class PlatformWorld
 						return;
 					}
 				s.y = (cell(to) + 1) * TILE * ONE;
+				if (s.vy < -KNOCKS) heard.push('bump'); // una corriente que lo deja pegado al techo no suena a cada paso
 				s.vy = 0;
-				heard.push('bump');
 			}
 			else s.y = to;
 			return;
@@ -1376,11 +1542,12 @@ class PlatformWorld
 		}
 		for (i => thing in file.things)
 		{
-			if (!standable(i, s.frame, s.memory)) continue;
+			if (i == letGo || !standable(i, s.frame, s.memory)) continue;
 			var place:Array<Int> = placeOf(i, s.frame, s.memory);
 			if (s.x + WIDTH * ONE <= place[0] || s.x >= place[0] + (thing.kind == 'bridge' ? planksLeft(thing, s.memory[i]) : thing.w) * TILE * ONE) continue;
-			// las que suben lo recogen: se mira tambien donde estaban
-			var before:Int = s.frame > 0 ? placeOf(i, s.frame - 1, s.memory)[1] : place[1];
+			// las que suben lo recogen: se mira tambien donde estaban (de verdad, antes de este paso: un tronco subiendo se le escapaba por un pixel). Si ha vuelto de golpe
+			// a su sitio, no
+			var before:Int = abs(tall[i] - place[1]) > TILE * ONE ? place[1] : tall[i];
 			if (feet > max(place[1], before) || feet + drop < place[1] || place[1] >= floor) continue;
 			floor = place[1];
 			found = i;

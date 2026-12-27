@@ -692,7 +692,7 @@ La música va aparte: `15_musica_raymond.html`, `16_musica_hero_of_ice.html` (5.
 | 9. Créditos, menú principal y visiones | **Hecho y probado** (`docs/specs/credits.md`); las 18 visiones, generadas con `tools/build_menu_art.py --visions` |
 | 10. Objeto glitcheado y tutoriales | **Hecho y probado**: las dieciséis hojas, capturadas; caben todas |
 | 11. Evaluar sinergias y UX | **Hecho**: `docs/AUDITORIA_SINERGIAS.md` y `docs/AUDITORIA_UX.md`. Los fallos, arreglados; lo demás, decidido por él el 25/12 y programado |
-| 11c. Una maldición se va al ganar tres canciones con ella (pedido el 25/12) | **Hecho y probado** con capturas: `docs/specs/curses.md` |
+| 11c. Una maldición se va al ganar tres canciones con ella (pedido el 25/12) | Hecho el 25/12 y **quitado el 26/12**: ahora, con una ofrenda (`docs/specs/curses.md`) |
 | 11d. Truenos en W14 (pedido el 25/12) | **Hecho y probado** con capturas (`docs/specs/overworld-map.md`) |
 | 11b. Mapa, pistas y eventos (añadido el 25/12) | Programados y probados con capturas (el aspecto del mapa, aprobado por él): `docs/specs/world-map.md` y `docs/specs/map-events.md` |
 | 12. Pruebas finales, release y commit | **Hechas**: release del 25/12 (01:55), abierta en portada, mapa, W14 y Swing's Hell Tequilla. El commit lo hace él |

@@ -101,7 +101,7 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 - Izquierda y derecha, uno a uno (de una fila pasa a la siguiente); arriba, abajo y la rueda, de fila en fila en la misma columna (desde la última,
   a la primera; si la fila es corta, al último). El ratón elige el que tiene debajo. Salen los no ocultos y los ocultos ya conseguidos, por orden.
 - RESET pregunta y borra el elegido.
-- **La lista** (20/12/2026, `Achievements.init`, por grupos): canciones (Perfectionist ahora pide un **95 %**, What a Funkin' Disaster! **menos del 30 %**;
+- **La lista** (20/12/2026, `Achievements.init`, por grupos): canciones (Perfectionist pide un **99 %** desde el 26/12/2026, What a Funkin' Disaster! **menos del 30 %**;
   fuera Toaster Gamer), exploración (Welcome to the Warp Zone, Click!, Open the Box, Something's Off...), cada mundo con su castillo, todo al 100 % y
   su danmaku sin que te den y sin bombas (`world1_castle`, `_complete`, `_nohit`, `_nobomb`: Let There Be Victory, Pure Harmony, Untouched Wings,
   No Fireworks; W2 y W3 desde el 21/12/2026: Over the Edge, Not a Stone Unturned, Light on the Rocks, Bare Hands y Forged in Blue, Iron to the Core, Blue Steel, No Sparks Flew), de star power

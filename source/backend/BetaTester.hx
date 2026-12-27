@@ -274,7 +274,6 @@ class BetaTester
 		save.cardsEquipped = some(trial[3]);
 		save.items = [for (id in some(trial[4])) {id: id, on: true}];
 		save.curses = [];
-		save.curseWins = null;
 		for (id in some(trial[5])) Curses.give(id);
 		PlayState.startOnTime = 0;
 		trialNode = find(trial[0]);
@@ -1505,7 +1504,6 @@ class BetaTester
 			if (ALL && !(RaymondFinale.canWin() && RaymondFinale.missingKeys().length < 1 && Items.hasKey(Items.NOTE_OF_CODE))) return stage == 3 && !beaten;
 			if (ALL && stage == 0 && !RaymondFinale.ended) return remembered('visits', key) < 16;
 		}
-		if (cursed && stage == 1 && beaten) return true; // tres victorias y se va
 		if (route == null || lacking) return null;
 		if (stage > 1) return false;
 		if (beaten) return route.contains(key + '#secret') && !OverworldData.allStars(world, node) && remembered('stars', key) < 8;

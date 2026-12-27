@@ -15,7 +15,8 @@ import objects.UndertaleUI;
  *  - KEY ITEMS (23/12/2026): los objetos clave que se tienen (Items.KEY_ITEMS): no ocupan bolsa, no se usan ni se tiran. Desde el 24/12/2026, la misma lista
  *    que ITEMS pero sin USE ni DROP (peticion del usuario). La nota con el codigo de Raymond se abre con confirmar (ShutdownNoteSubState).
  *  - HELP (20/12/2026): los avisos del mapa ya vistos (OverworldTutorialSubState), para leerlos otra vez.
- *  - CURSES (24/12/2026): solo si se lleva alguna maldicion de Raymond (backend/Curses): cuales son y que hacen. Con la del mendigo los objetos no se
+ *  - CURSES (24/12/2026): solo si se lleva alguna maldicion de Raymond (backend/Curses): cuales son y que hacen. Desde el 26/12/2026, OFFER AN ITEM: se
+ *    ofrece un objeto corriente y la maldicion se va, menos el 15 % de las veces. Con la del mendigo los objetos no se
  *    usan; con la del robado, la carta que ella tiene sale con un candado.
  * Arriba, junto a BF, el star power (OverworldData.starPower).
  */
@@ -84,7 +85,25 @@ class InventorySubState extends MusicBeatSubstate
 	var helpRead:FlxText;
 	var starText:FlxText;
 
-	/** Donde esta el corazon: 'tabs', 'list' (objetos o cartas), 'action' (USE o DROP), 'ask' (YES o NO) o 'notice' (un aviso). */
+	/** Lo que se ve en la ofrenda: la lista de objetos corrientes, y para que maldicion es. */
+	var offerPage:FlxTypedGroup<FlxSprite>;
+	var offerIcons:Array<FlxSprite> = [];
+	var offerNames:Array<FlxText> = [];
+	var offerCurse:FlxSprite;
+	var offerFor:FlxText;
+	var offerAction:FlxText;
+	var curOffer:Int = 0;
+	var offered:String = null; // lo que se acaba de ofrecer
+	var lifted:Bool = false;
+	/** De donde se ve la lista de objetos en vez de la de maldiciones. */
+	var offering(get, never):Bool;
+	inline function get_offering():Bool
+		return onCurses && focus.startsWith('offer');
+
+	/**
+	 * Donde esta el corazon: 'tabs', 'list' (objetos o cartas), 'action' (USE o DROP), 'ask' (YES o NO) o 'notice' (un aviso). La ofrenda: 'offer' (que objeto),
+	 * 'offer_ask' (YES o NO), 'offer_wait' (el momento de espera, sin teclas), 'offer_done' (como ha salido) y 'none' (no hay nada que ofrecer).
+	 */
 	var focus:String = 'tabs';
 	var dropping:Bool = false;
 	var saidNo:Bool = false;
@@ -165,6 +184,7 @@ class InventorySubState extends MusicBeatSubstate
 		buildKeys();
 		buildHelp();
 		buildCurses();
+		buildOffer();
 
 		// abajo, el texto
 		add(UndertaleUI.box(BOX_X, TEXT_Y, 880, 206));
@@ -213,7 +233,11 @@ class InventorySubState extends MusicBeatSubstate
 		{
 			page = curses.length > 0 ? 4 : 0;
 			curCurse = bits.length > 1 ? Std.parseInt(bits[1]) : 0;
-			focus = 'list';
+			// curse:<n>:offer|ask|do|after: la lista de la ofrenda, la pregunta, ya ofrecido (como sale, con -offer yes|no) o lo que queda despues de leerlo
+			focus = bits.length < 3 || page == 0 ? 'list' : Curses.offerings().length < 1 ? 'none' : bits[2] == 'offer' ? 'offer' : 'offer_ask';
+			saidNo = true;
+			if (bits[2] == 'do' || bits[2] == 'after') new FlxTimer().start(1, function(_) makeOffer());
+			if (bits[2] == 'after') new FlxTimer().start(3.2, function(_) show(afterOffer));
 			return;
 		}
 		if (bits[0] == 'help')
@@ -263,16 +287,122 @@ class InventorySubState extends MusicBeatSubstate
 	/** CURSES: las que se llevan, una por renglon. */
 	function buildCurses()
 	{
-		cursePage = new FlxTypedGroup<FlxSprite>();
+		if (cursePage == null)
+		{
+			cursePage = new FlxTypedGroup<FlxSprite>();
+			add(cursePage);
+		}
+		for (spr in cursePage.members) if (spr != null) spr.destroy();
+		cursePage.clear();
+		curseNames = [];
 		for (i => id in curses)
 		{
-			var y:Float = 68 + i * 42;
+			var y:Float = 68 + i * curseStep();
 			cursePage.add(objects.CurseEffects.icon(548, y + 2, id, 2));
 			var name:FlxText = UndertaleUI.text(594, y, 440, Curses.info(id).name);
 			curseNames.push(name);
 			cursePage.add(name);
 		}
-		add(cursePage);
+		var line:FlxSprite = new FlxSprite(500, 400).makeGraphic(561, 3, EMPTY);
+		line.scrollFactor.set();
+		cursePage.add(line);
+		offerAction = UndertaleUI.text(594, 410, 400, 'OFFER AN ITEM', FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
+		cursePage.add(offerAction);
+	}
+
+	/** Lo que baja cada renglon: las nueve caben encima de la raya. */
+	inline function curseStep():Int
+		return curses.length > 7 ? 36 : 42;
+
+	/** La lista de la ofrenda, en el sitio de la de maldiciones: solo los objetos corrientes, y abajo para cual es. */
+	function buildOffer()
+	{
+		offerPage = new FlxTypedGroup<FlxSprite>();
+		for (i in 0...Items.SIZE)
+		{
+			var y:Float = 72 + i * 40;
+			var icon:FlxSprite = UndertaleUI.item(548, y + 2, Items.ONE_UP, 2);
+			offerIcons.push(icon);
+			offerPage.add(icon);
+			var name:FlxText = UndertaleUI.text(594, y, 440);
+			offerNames.push(name);
+			offerPage.add(name);
+		}
+		var line:FlxSprite = new FlxSprite(500, 400).makeGraphic(561, 3, EMPTY);
+		line.scrollFactor.set();
+		offerPage.add(line);
+		offerCurse = objects.CurseEffects.icon(548, 407, 'blind', 2);
+		offerPage.add(offerCurse);
+		offerFor = UndertaleUI.text(594, 410, 460, '', 0xFFC78CFF, LEFT, 24, UndertaleUI.HUD_FONT);
+		offerPage.add(offerFor);
+		add(offerPage);
+	}
+
+	// ------------------------------------------------------------------ la ofrenda (el usuario, 26/12/2026)
+	/** El objeto elegido de la lista de ofrendas. */
+	inline function offerItem():BagItem
+		return Items.bag()[Curses.offerings()[curOffer]];
+
+	function openOffer()
+	{
+		if (Curses.offerings().length < 1)
+		{
+			wrong();
+			focus = 'none';
+			refresh();
+			return;
+		}
+		show(() -> { focus = 'offer'; curOffer = 0; });
+	}
+
+	/** El objeto se va y, tras un momento, se sabe si ha servido. Ya esta decidido y guardado: cerrar el juego no da otra oportunidad. */
+	function makeOffer()
+	{
+		offered = offerItem().id;
+		lifted = Curses.offer(curses[curCurse], Curses.offerings()[curOffer]);
+		focus = 'offer_wait';
+		refresh();
+		FlxG.sound.play(Paths.sound('raymond/snd_bell'), 0.8);
+		var home:Float = bigIcon.y;
+		offerTween = FlxTween.tween(bigIcon, {y: home - 46, alpha: 0}, 1.1, {ease: FlxEase.quadIn, startDelay: 0.25, onComplete: function(_)
+		{
+			bigIcon.y = home;
+			bigIcon.alpha = 1;
+			focus = 'offer_done';
+			FlxG.sound.play(Paths.sound(lifted ? 'danmaku/spell' : 'overworld/wrong'), lifted ? 0.7 : 1);
+			refresh();
+		}});
+	}
+
+	var offerTween:FlxTween;
+
+	override function destroy()
+	{
+		if (offerTween != null) offerTween.cancel(); // cerrado en la espera: ya estaba guardado
+		super.destroy();
+	}
+
+	/** Despues de leer como ha salido: si quedan maldiciones, su lista; si no, la pagina desaparece. Si ha fallado, a elegir otro objeto. */
+	function afterOffer()
+	{
+		if (!lifted)
+		{
+			curOffer = 0;
+			focus = Curses.offerings().length > 0 ? 'offer' : 'list';
+			return;
+		}
+		curses = Curses.mine();
+		focus = 'list';
+		if (curses.length > 0)
+		{
+			buildCurses();
+			return;
+		}
+		var tab:FlxText = tabs.pop();
+		remove(tab, true);
+		tab.destroy();
+		page = 0;
+		focus = 'tabs';
 	}
 
 	/** KEY ITEMS: la misma lista que ITEMS, ocho renglones con su dibujo y su nombre. Debajo, en vez de USE y DROP, READ si es la nota. */
@@ -436,7 +566,7 @@ class InventorySubState extends MusicBeatSubstate
 				}
 				else if (onCurses)
 				{
-					if (accept) wrong(); // se quitan en la tienda
+					if (accept) openOffer();
 					else if (vertical != 0) show(() -> curCurse = FlxMath.wrap(curCurse + vertical, 0, curses.length - 1));
 					else if (sideways < 0) show(() -> focus = 'tabs');
 				}
@@ -471,7 +601,24 @@ class InventorySubState extends MusicBeatSubstate
 					else confirm();
 				}
 
-			case 'notice' | 'opened':
+			case 'offer':
+				if (back) show(() -> focus = 'list');
+				else if (accept) show(() -> { focus = 'offer_ask'; saidNo = true; });
+				else if (vertical != 0) show(() -> curOffer = FlxMath.wrap(curOffer + vertical, 0, Curses.offerings().length - 1));
+
+			case 'offer_ask':
+				if (back) show(() -> focus = 'offer');
+				else if (sideways != 0) show(() -> saidNo = !saidNo);
+				else if (accept)
+				{
+					if (saidNo) show(() -> focus = 'offer');
+					else makeOffer();
+				}
+
+			case 'offer_done':
+				if (accept || back) show(afterOffer);
+
+			case 'notice' | 'opened' | 'none':
 				if (accept || back) show(() -> focus = 'list');
 		}
 	}
@@ -592,7 +739,11 @@ class InventorySubState extends MusicBeatSubstate
 		itemPage.visible = page == 0;
 		helpPage.visible = onHelp;
 		keyPage.visible = onKeys;
-		cursePage.visible = bigCurse.visible = onCurses;
+		cursePage.visible = onCurses && !offering;
+		bigCurse.visible = onCurses && (!offering || (focus == 'offer_done' && !lifted));
+		offerPage.visible = offering;
+		if (offering) refreshOffer(bag);
+		offerAction.color = focus == 'list' ? FlxColor.WHITE : UndertaleUI.GRAY;
 		curCurse = Std.int(FlxMath.bound(curCurse, 0, Math.max(0, curses.length - 1)));
 		for (i => name in curseNames) name.color = focus == 'list' && i == curCurse ? UndertaleUI.YELLOW : FlxColor.WHITE;
 		for (i in 0...Items.SIZE)
@@ -644,19 +795,36 @@ class InventorySubState extends MusicBeatSubstate
 		describe(bag);
 	}
 
+	function refreshOffer(bag:Array<BagItem>)
+	{
+		var list:Array<Int> = Curses.offerings();
+		for (i in 0...Items.SIZE)
+		{
+			var item:BagItem = i < list.length ? bag[list[i]] : null;
+			offerIcons[i].visible = item != null;
+			offerNames[i].text = item != null ? Items.info(item.id).name : '- - -';
+			offerNames[i].color = item == null ? EMPTY : (i == curOffer && focus.startsWith('offer') && focus != 'offer_wait' && focus != 'offer_done' ? UndertaleUI.YELLOW : FlxColor.WHITE);
+			if (item != null) UndertaleUI.setFrame(offerIcons[i], item.id);
+		}
+		objects.CurseEffects.setIcon(offerCurse, curses[curCurse]);
+		offerFor.text = 'FOR THE ' + Curses.info(curses[curCurse]).name.toUpperCase();
+	}
+
 	function placeHeart()
 	{
+		heart.visible = focus != 'offer_wait' && focus != 'offer_done' && focus != 'none';
 		switch (focus)
 		{
 			case 'tabs': heart.setPosition(BOX_X + 22, tabY + page * tabStep + 4);
-			case 'list' if (onCurses): heart.setPosition(504, 70 + curCurse * 42);
+			case 'list' if (onCurses): heart.setPosition(504, 70 + curCurse * curseStep());
 			case 'list' if (onHelp): heart.setPosition(504, 74 + curHelp * HELP_STEP);
 			case 'list' if (onKeys): heart.setPosition(504, 74 + curKey * 40);
 			case 'list' if (onCards):
 				var card:FlxSprite = cards[curCard];
 				heart.setPosition(card.x - heart.width / 2, card.y + card.height - heart.height - 10);
 			case 'action': heart.setPosition(actions[dropping ? 1 : 0].x - 42, 409);
-			case 'ask': heart.setPosition(answers[saidNo ? 1 : 0].x - 42, TEXT_Y + 148);
+			case 'offer': heart.setPosition(504, 74 + curOffer * 40);
+			case 'ask' | 'offer_ask': heart.setPosition(answers[saidNo ? 1 : 0].x - 42, TEXT_Y + 148);
 			default: heart.setPosition(504, 74 + curItem * 40);
 		}
 	}
@@ -666,20 +834,32 @@ class InventorySubState extends MusicBeatSubstate
 		for (txt in [title, body, foot, foot2]) txt.text = '';
 		title.color = body.color = FlxColor.WHITE;
 		foot.color = UndertaleUI.GRAY;
-		for (answer in answers) answer.visible = focus == 'ask';
-		bigIcon.visible = (page == 0 && bag.length > 0) || (onKeys && keyList.length > 0);
+		for (answer in answers) answer.visible = focus == 'ask' || focus == 'offer_ask';
+		bigIcon.visible = (page == 0 && bag.length > 0) || (onKeys && keyList.length > 0) || (offering && focus != 'offer_done');
 		itemLock.visible = page == 0 && bag.length > 0 && Curses.has('beggar');
 
 		if (onCurses)
 		{
 			var curse = Curses.info(curses[curCurse]);
 			objects.CurseEffects.setIcon(bigCurse, curse.id);
+			if (offering)
+			{
+				describeOffer(curse.name);
+				return;
+			}
+			if (focus == 'none')
+			{
+				title.text = '* You have nothing to offer.';
+				body.color = UndertaleUI.GRAY;
+				body.text = "  One-of-a-kind items don't count.\n  Shops sell the common ones.";
+				return;
+			}
 			title.text = '* ' + curse.name.toUpperCase();
 			title.color = 0xFFC78CFF;
 			body.text = indent(curse.text) + (curse.id == 'robbed' && Curses.lockedCard != null ? '\n  She has the ${Cards.info(Curses.lockedCard).name}.' : '');
 			foot.text = '  ' + backend.Shops.liftHint(curse.id);
 			foot2.color = 0xFFC78CFF;
-			foot2.text = '  Or win ${Curses.WINS} songs with it on: ${Curses.wins(curse.id)}/${Curses.WINS}.';
+			foot2.text = '  Or OFFER it an item: ${100 - Curses.OFFER_FAIL}% of them work.';
 			return;
 		}
 
@@ -805,6 +985,41 @@ class InventorySubState extends MusicBeatSubstate
 				}
 				else if (item.id == Items.YOSHI_EGG && item.on) foot2.text = '  In use. Songs beaten with it: ${Items.eggWins(item)}/${Items.EGG_WINS}.';
 				else if (item.on) foot2.text = '  In use until you beat a song with it.';
+		}
+	}
+
+	function describeOffer(curse:String)
+	{
+		var id:String = focus == 'offer_wait' || focus == 'offer_done' ? offered : offerItem().id;
+		var loud:String = Items.info(id).name.toUpperCase();
+		UndertaleUI.setFrame(bigIcon, id);
+		switch (focus)
+		{
+			case 'offer_ask':
+				title.text = '* Offer your $loud?';
+				body.text = '  ${100 - Curses.OFFER_FAIL}%: the curse is lifted.\n  ${Curses.OFFER_FAIL}%: it fails, and your item is gone too.';
+				paintAnswers();
+			case 'offer_wait':
+				title.text = '* You offer your $loud...';
+			case 'offer_done' if (lifted):
+				title.text = '* The $curse is gone!';
+				title.color = UndertaleUI.YELLOW;
+				body.text = '  Your offering was accepted.';
+			case 'offer_done':
+				title.text = '* The offering failed.';
+				body.text = '  Your $loud is gone, and the\n  curse is still here.';
+				foot2.color = UndertaleUI.YELLOW;
+				foot2.text = Curses.offerings().length > 0 ? '  You can offer another one.' : '  You have nothing else to offer.';
+			default:
+				title.text = '* $loud';
+				title.color = UndertaleUI.YELLOW;
+				body.text = '  Give it up to lift the curse.\n  You lose it even if the offering fails.';
+				foot.text = '  ${Curses.OFFER_FAIL}% of offerings fail. You can try again.';
+				if (offerItem().on)
+				{
+					foot2.color = UndertaleUI.YELLOW;
+					foot2.text = "  You're using it right now.";
+				}
 		}
 	}
 

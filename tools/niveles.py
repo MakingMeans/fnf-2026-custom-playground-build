@@ -37,7 +37,7 @@ PIEZAS = {'slide': ((2, 5), None, ('dx', 'dy', 'period', 'phase')), 'crumble': (
           'zip': ((2, 6), None, ('dx', 'dy')), 'crystal': ((1, 1), None, ()), 'bubble': ((1, 1), None, ()), 'cloud': ((2, 2), None, ()), 'puff': ((2, 2), None, ()),
           'creep': ((1, 40), None, ()), 'feather': ((1, 1), None, ()), 'key': ((1, 1), None, ()), 'lock': ((2, 2), (2, 2), ()), 'touch': ((1, 1), None, ('group',)),
           'gate': ((1, 12), (1, 12), ('dx', 'dy', 'group')), 'mover': ((2, 6), None, ('dx',)), 'bridge': ((3, 60), None, ()), 'skewer': ((3, 3), (2, 40), ('dy', 'period', 'phase')),
-          'press': ((2, 6), (2, 6), ('dx', 'dy', 'period', 'phase'))}
+          'press': ((2, 6), (2, 6), ('dx', 'dy', 'period', 'phase')), 'board': ((15, 15), (6, 6), ())}
 ORDEN = ['name', 'theme', 'back', 'plank', 'front', 'goal', 'color', 'edited', 'tempo', 'beat', 'hills', 'tip', 'route', 'scene', 'limit', 'race', 'event', 'rows', 'things', 'winds']
 
 

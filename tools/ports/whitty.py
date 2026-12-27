@@ -4,7 +4,7 @@ Uso:  python tools/ports/whitty.py [canciones...]     (sin nombres, todas; carpe
 
 Canciones (decision suya del 17/12/2026: todas con BF, nada de Pico):
   - Lo-Fight y Overhead ('hard'), en `whittyAlley`.
-  - Lo-Fight Erect y Overhead Erect (variacion 'erect', dificultad 'erect'), en `whittyAlleyErect`.
+  - Lo-Fight Erect y Overhead Erect (variacion 'erect', dificultad 'nightmare' desde el 26/12/2026; antes 'erect'), en `whittyAlleyErect`.
   - Ballistic ('hard'), en `whittyAlleyBallistic`.
 Con el conversor comun (tools/ports/vslice.py): charts con sus eventos de V-Slice, Whitty y la GF de pie del mod
 (atlas de Animate; Whitty con sus animaciones de otros atlas solo donde se usan) y nuestro BF ('vs-bf') en lugar del
@@ -38,10 +38,10 @@ SONGS = {
     'overhead': {'title': 'Overhead', 'song': 'overhead', 'stage': 'whitty-alley', 'opponent': 'whitty'},
     'ballistic': {'title': 'Ballistic', 'song': 'ballistic', 'stage': 'whitty-alley-ballistic',
                   'opponent': 'whitty-ballistic'},
-    'lo-fight-erect': {'title': 'Lo-Fight Erect', 'song': 'lo-fight', 'variation': 'erect', 'difficulty': 'erect',
+    'lo-fight-erect': {'title': 'Lo-Fight Erect', 'song': 'lo-fight', 'variation': 'erect', 'difficulty': 'nightmare',
                        'stage': 'whitty-alley-erect', 'opponent': 'whitty'},
     # V-Slice: bf-whitty y gf-standing-sparrow (la misma GF en Sparrow, por el filtro de color); aqui, la de Animate
-    'overhead-erect': {'title': 'Overhead Erect', 'song': 'overhead', 'variation': 'erect', 'difficulty': 'erect',
+    'overhead-erect': {'title': 'Overhead Erect', 'song': 'overhead', 'variation': 'erect', 'difficulty': 'nightmare',
                        'stage': 'whitty-alley-erect', 'opponent': 'whitty-angry', 'player': 'vs-bf-whitty'},
 }
 # bf-whitty: nuestro BF con las cuatro poses "alt" de characters/bfWhittyAlts (Animate). Su sitio, medido alineando

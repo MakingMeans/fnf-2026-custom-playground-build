@@ -695,7 +695,7 @@ class SongTester extends FlxBasic
 		{
 			expAt = -1;
 			expTime = 0;
-			play.showExpGain(backend.SongRewards.firstXP(backend.Song.loadedSongName), [], function() {}); // solo la pantalla: no suma EXP
+			play.showExpGain(backend.SongRewards.firstXP(backend.Song.loadedSongName), function() {}); // solo la pantalla: no suma EXP
 			return;
 		}
 		if (pauseAt >= 0 && lastPos >= pauseAt && FlxG.state.subState == null)

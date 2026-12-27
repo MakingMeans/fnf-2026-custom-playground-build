@@ -60,7 +60,7 @@ Partida: `leftAt` (qué había al cerrar), `openNow` (si sigue a `true` al abrir
 
 ## Invariantes (no romper)
 
-- **Nunca se bloquea el cierre** (ni Alt+F4) ni se quita nada por cerrar.
+- **Nunca se bloquea el cierre del juego** (ni Alt+F4) ni se quita nada por cerrar. La única ventana que no se deja cerrar es la del programa de Raymond, y solo mientras se le espera (él, 26/12/2026; `offering-box.md`): `box_closed_shop` y `box_closed_code` solo salen ya si se mata con el Administrador de tareas.
 - De lo que el jugador deje en la carpeta solo se cuenta cuántos archivos hay: no se abren, no se nombran y no se borran. Lo que escriba en el archivo de ella sale en pantalla; ni se guarda ni se envía.
 - Una queja por algo que falta solo sale si ese algo llegó a verse puesto.
 - La condición escondida de los finales no se menciona.

@@ -17,7 +17,10 @@ class PlatformCamera
 {
 	/** Cuantos pixeles de la pantalla es uno de SMW. Entero: con decimales, los pixeles salen desiguales. */
 	public static inline final ZOOM:Int = 3;
-	public static inline final VIEW_W:Float = 1280 / ZOOM;
+	/** Las barras negras de los lados (el, 26/12/2026): la ventana queda en 4:3, como en las teles de Super Mario World. Las del mapa son mas anchas; con esas, en un salto
+		largo no se veria donde se cae. */
+	public static inline final BAR:Int = 160;
+	public static inline final VIEW_W:Float = (1280 - BAR * 2) / ZOOM;
 	public static inline final VIEW_H:Float = 720 / ZOOM;
 	/** De los pies al centro de BF. */
 	public static inline final CHEST:Float = 12;

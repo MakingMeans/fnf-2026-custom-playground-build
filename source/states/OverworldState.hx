@@ -2473,21 +2473,6 @@ class OverworldState extends MusicBeatState
 			FlxTween.tween(dot.scale, {x: 1, y: 1}, 0.2, {ease: FlxEase.backOut});
 		}
 		if (revealPuffs++ % 2 == 0) puff(dot.x + dot.width * 0.5, dot.y + dot.height * 0.5);
-
-		// un puntito que no se veria con la camara sobre BF: la camara va a el (y despues vuelve).
-		// Se mide desde BF y no desde la camara, para que dos caminos de la misma oleada no se la
-		// disputen; y uno fuera de lo que la camara puede ensenar (camino de una salida) no cuenta.
-		var x:Float = dot.x + dot.width * 0.5;
-		var y:Float = dot.y + dot.height * 0.5;
-		var halfW:Float = camGame.width / camGame.zoom * 0.5 - 24;
-		var halfH:Float = camGame.height / camGame.zoom * 0.5 - 24;
-		var area:Array<Float> = mapArea;
-		var showable:Bool = x >= area[0] && x <= area[0] + area[2] && y >= area[1] && y <= area[1] + area[3];
-		if (showable && (Math.abs(x - playerX) > halfW || Math.abs(y - playerY) > halfH))
-		{
-			revealFocus = [x, y];
-			revealFollowed = true;
-		}
 	}
 
 	/** Una nubecita de humo que se deshace (overworld/smoke_overworld, del mapa de Mario's Madness). */
@@ -2710,11 +2695,9 @@ class OverworldState extends MusicBeatState
 	}
 	#end
 
-	/** Punto que mira la camara mientras se revela un camino que se sale de la pantalla. */
+	/** Adonde mira la camara mientras se abre un camino. Solo tras un terremoto, que ya la llevo alli: al abrirse un camino normal, secreto o doble se queda con BF
+		(el usuario, 21/12 y 26/12/2026). */
 	var revealFocus:Array<Float> = null;
-
-	/** La camara ha ido a mirar algun camino revelado fuera de pantalla (lo comprueba la prueba automatica). */
-	var revealFollowed:Bool = false;
 
 	function finishReveal()
 	{

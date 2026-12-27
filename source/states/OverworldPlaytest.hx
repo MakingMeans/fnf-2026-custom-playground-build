@@ -606,7 +606,7 @@ class OverworldPlaytest extends FlxBasic
 		shot('10_reglas');
 
 		// --- R1 admite 2 fallos: con 3 no hay secreta; con 2, si. Su camino baja fuera de la
-		// pantalla y la camara lo sigue
+		// pantalla y la camara se queda con BF
 		beatWith(3, 0.9);
 		expectSecret(RULES_WORLD, 'R1', false);
 		beatWith(2, 0.9);
@@ -614,9 +614,9 @@ class OverworldPlaytest extends FlxBasic
 		expectSecret(RULES_WORLD, 'R1', true);
 		expectUnlocked('S', true);
 		expectPath('R1', 'S', true);
-		add('la camara siguio al camino revelado', function()
+		add('la camara se quedo con BF', function()
 		{
-			check(map().revealFollowed, 'la camara fue a mirar el camino que se revelaba fuera de pantalla');
+			check(map().revealFocus == null, 'la camara no va a mirar el camino que se revela fuera de pantalla');
 			check(map().iris != null && !map().iris.visible, 'el iris se ha abierto del todo');
 			return true;
 		});

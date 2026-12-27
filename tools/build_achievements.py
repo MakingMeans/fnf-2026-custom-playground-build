@@ -256,7 +256,7 @@ def logros_otros(bf):
         # los de Psych, a nuestro estilo (21/12/2026, el usuario: «que los logros con diseño vanilla se adapten a nuestro estilo»)
         'friday_night_play': logro('canciones', smw('disco_light_inactive'), 90),
         'ur_bad': logro('canciones', flecha(0, 0), 80, -10, abajo='30%'),
-        'ur_good': logro('canciones', flecha(0), 80, -10, abajo='95%'),
+        'ur_good': logro('canciones', flecha(0), 80, -10, abajo='99%'),
         'oversinging': logro('canciones', smw('note_block'), 90, numero='10'),
         'hype': logro('canciones', smw('starman_1'), 90),
         'two_keys': logro('canciones', juntas(flecha(0), flecha(3)), 60),

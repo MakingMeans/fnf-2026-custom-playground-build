@@ -45,7 +45,7 @@ Desde el 20/12/2026 (diseño del usuario) cada carta anula un tipo de mecánica 
 | Carta | Índice | Mundo de su interruptor | Lo que anula | Lo que cobra |
 |---|---|---|---|---|
 | Amarilla | 8 | W1 | Todos los contadores en pantalla (23/12/2026, decisión del usuario): los de vida (`CardLife.lose`: Ursed, Prey, Somari —también con cero anillos—...) y los que suben o bajan al fallar (`CardLife.roll()`: el miedo de Fight or Flight, el calor de Launch Sequence, los seguidores de Rot for Clout; en Prey, también los anillos que se pierden al fallar una nota, y en SteamUnlocked, los corazones: `PlayState.rollMisses`). Cada golpe tiene un 50 % de no costar nada (suena `danmaku/graze`) | ...y un 5 % de costar el doble (`danmaku/boss_hit_low`) |
-| Verde | 9 | W2 | Lo que tapa la pantalla o las notas no sale (`play.distractionsHidden()`): el veneno de Bad Day, el barro de Flintstone, los ojos y pájaros de Birdbrain, la lluvia de Weathergirl y, en W4, las flechas que borra Monika (Your Demise), las notas fantasma de Crucify, las notificaciones de Rot for Clout, las llamas de Gospel y la oscuridad de Paranoia; y (23/12/2026) la tinta y los recortes de Bendy en Crossed Out y su Nightmare (la tinta sigue contando), los huesos y las barras negras de Kinemorto, las barras negras de Bonetravaganza, los sustos de Miles de Likes y las flechas que se esconden en Ghost Train | Cada nota cura la mitad (`GREEN_HEAL`) |
+| Verde | 9 | W2 | Lo que tapa la pantalla o las notas no sale (`play.distractionsHidden()`): el veneno de Bad Day, el barro de Flintstone, los ojos y pájaros de Birdbrain, la lluvia de Weathergirl y, en W4, las flechas que borra Monika (Your Demise), las notas fantasma de Crucify, las notificaciones de Rot for Clout, las llamas de Gospel y la oscuridad de Paranoia; y (23/12/2026) la tinta y los recortes de Bendy en Crossed Out y su Nightmare (la tinta sigue contando), los huesos y las barras negras de Kinemorto, las barras negras de Bonetravaganza, los sustos de Miles de Likes y las flechas que se esconden en Ghost Train; y (26/12/2026) en Chocolate Milk, además de los renders que cruzan, el cartel del altavoz del principio y la pantalla en negro con la risa | Cada nota cura la mitad (`GREEN_HEAL`) |
 | Roja | 10 | W4 | Todas las notas malas (`Note.badNote`, 23/12/2026) no hacen nada, ni tocadas ni dejadas pasar: las que cuentan como fallo al tocarlas y las de cada mod (Markov, Flandre, Glitch, Phantom, azules y de hielo, trampa de Trick or Trouble). Tocarlas sí cuenta para la misión `bad`; con un bloque rojo, no | Los fallos de notas normales quitan el triple, por nota entera (una larga no cuenta cada trozo) |
 | Azul | J | W5 | El rival no quita vida al cantar (`drainHealth` y la vida que se le restaura en `opponentNoteHit`). En Abandoned, el agua tapa pero no quita vida (él, 26/12/2026) | Cada 5 fallos, las notas curan un 10 % menos; con 50, nada |
 | Naranja | Q | W8 | Donde no se puede curar (el escenario pone `play.noHealing` o `cardLife.noHealing`: Godspeed, Ursed y, de 60 a 70 s, Akage), los fallos quitan la mitad. También en Teto the 31st, donde solo curan las largas (`play.scarceHealing`; él, 26/12/2026). En Akage apenas se nota: los golpes del guion ("Hurt Player") dejan la vida al mínimo en dos segundos y ahí nada mata | Con un 20 % de vida o menos (`PlayState.CLOCK_HEALTH`, 0,4 de la barra de 0 a 2; antes el 10 %, subido el 21/12/2026) suena sin parar el aviso de tiempo de Touhou 11 (`danmaku/timeout`) |
@@ -64,16 +64,16 @@ Contado con `python tools/card_use.py` (con `--todas`, canción a canción) sobr
 
 | Carta | Se consigue en | Canciones en las que sirve | Solo sirve ella | Quedan al conseguirla | Bloques |
 |---|---|---|---|---|---|
-| Amarilla | W1 | 22 (14 %) | 4 | 21 de 21 | 35 en 16 canciones |
+| Amarilla | W1 | 22 (14 %) | 3 | 21 de 21 | 35 en 16 canciones |
 | Verde | W2 | 38 (24 %) | 11 | 29 de 34 | 21 en 12 |
-| Roja | W4 | 38 (24 %) | 14 | 31 de 33 | 52 en 28 |
-| Azul | W5 | 37 (24 %) | 9 | 24 de 33 | 32 en 18 |
-| Naranja | W8 | 20 (13 %) | 4 | 10 de 19 | 15 en 11 |
+| Roja | W4 | 39 (25 %) | 14 | 31 de 33 | 52 en 28 |
+| Azul | W5 | 38 (24 %) | 9 | 25 de 34 | 32 en 18 |
+| Naranja | W8 | 21 (13 %) | 5 | 10 de 20 | 15 en 11 |
 | Morada | W9 | 60 (38 %) | 18 | 25 de 52 | 32 en 17 |
 | Café | W10 | 34 (22 %) | 10 | 15 de 30 | 33 en 18 |
 | Negra | Lost World | 0 | 0 | 0 | 0 |
 
-- **220 bloques en 100 canciones**; 56 no llevan ninguno (las de W3X, todas). En 10 no sirve ninguna carta: Lo-Fight (y su Erect), Parish, World Is Mine, No Party, High School Conflict, Your Reality, Teto the 31st, Dismantle y Epiphany (Lyrics).
+- **220 bloques en 100 canciones**; 56 no llevan ninguno (las de W3X, todas). En 9 no sirve ninguna carta: Lo-Fight (y su Erect), Parish, World Is Mine, No Party, High School Conflict, Your Reality, Dismantle y Epiphany (Lyrics).
 - Yendo por orden se pasan 15 de los 32 bloques morados y 12 de los 33 cafés antes de tener su carta (se ven a trazos).
 - Trece misiones piden una carta: doce desde el 25/12 (`worlds.md`, «Las 12 misiones de carta») y la de Your Demise.
 - La negra: con ella puesta se vuelve a hablar con las seis almas (`SOUL`) y se pueden pulsar las flechas negras de W3X (`souls.md`).
@@ -111,9 +111,11 @@ había canciones apuntadas de más. Lo que tiene que decidir él: `docs/PRUEBAS_
 - **Tutoriales** (20/12/2026, cuatro; **diez** desde el 25/12/2026, con los textos más cortos): *The Map* (la primera vez: bienvenida, teclas —con la lista de niveles—, mapa y explorar), *Songs and Stars*
   (al tener star power; a quien ya conoce a Raymond, su última línea insinúa que sirve contra ella), *Cards and Blocks* (al tener una carta) e *Items* (al tener un objeto). Cada uno sale una vez (`overworldTutorial` el
   primero, `overworldTutorials` los demás) y se puede volver a leer en HELP. `OverworldTutorialSubState.due()` dice cuál toca.
-  Los siete nuevos, de una hoja: *Castles* (al pararse en el primer castillo con danmaku), *Curses* (con la primera maldición), *Shops* (tras entrar en la segunda tienda), *Key Items* (con el primero), *Level List* (al llegar al segundo
-  mundo), *Remixes* (al abrirse uno) y *World Map* (la visita siguiente a la de Level List). Dan pistas y no soluciones: no dicen quién quita una maldición, ni que hay duelos, ni dónde se escriben los códigos.
-- **Freeplay**: no hay cartas equipadas, objetos ni EXP. Las flechas negras se pueden pulsar si se tiene la carta negra.
+  Los siete nuevos, de una hoja: *Castles* (al pararse en el primer castillo con danmaku), *Curses* (con la primera maldición), *Shops* (tras entrar en la segunda tienda), *Key Items* (con el primero), *Level List* (con tres mapas pisados, contando W0), *Remixes* (al abrirse uno) y *World Map* (la visita siguiente a la de Level List). Dan pistas y no soluciones: no dicen quién quita una maldición, ni que hay duelos, ni dónde se escriben los códigos.
+  Se miran al entrar en el mapa y sale **uno por visita**, por orden: si se cumplen dos a la vez, el segundo espera a la siguiente. Solo el de Castles sale parado en el nodo, y el de Items, al coger el objeto. Una partida nueva los olvida todos.
+- **Freeplay** (él, 27/12/2026): con **C**, en la lista de canciones, se pone o se quita una carta (`FreeplayCardsSubState`). Solo las que ya se tienen, una como mucho, y **aparte de la del mapa** (`Cards.freeplayCard`): no hace falta el hueco, y una
+  no toca la otra. La que se lleva sale arriba, en medio. La negra no se equipa: allí las flechas negras se pueden pulsar con solo tenerla. **Los bloques «!» siguen sin salir en Freeplay**, y no hay objetos ni EXP. Ni Codes, ni los duelos, ni las canciones de
+  Raymond llevan carta. El récord cuenta igual, como en el mapa.
 - **EXP**: la de la canción la primera vez que se supera y el 20 % las siguientes (`OverworldData.awardLevelXP`).
 
 ## Vidas propias (16/12/2026)
@@ -234,6 +236,7 @@ usando el interruptor y el contador de bloques del HUD). El tutorial «BLOCKS» 
 
 | Fecha | Cambio |
 |---|---|
+| 27/12/2026 | Café: los candados son el dibujo del usuario (`images/cards/lock.png`, de `art/cards/lock_source.png`), del tamaño de la flecha |
 | 25/12/2026 | La JOKER ya sirve: SOUL y las flechas negras de W3X |
 | 24/12/2026 | Inventario: fuera la vista de la carta puesta y las pistas de teclas; las páginas, más grandes y separadas (peticiones del usuario) |
 | 24/12/2026 | **Lo que cobra cada una, corregido** (el usuario se equivocó de carta el 22/12: el cambio era entre morada y café): la **café** bloquea las teclas al acabar tu turno, la **morada** deja la vida por debajo de la mitad y la **naranja** hace sonar el reloj. Lo que anulan no cambia |

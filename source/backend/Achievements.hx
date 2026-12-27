@@ -35,7 +35,7 @@ class Achievements {
 		// por grupos (20/12/2026): canciones, exploracion, cada mundo (con su danmaku) y muertes. Ver docs/specs/title-and-menu.md
 		createAchievement('friday_night_play',		{name: "Freaky on a Friday Night", description: "Play on a Friday... Night.", hidden: true});
 		createAchievement('ur_bad',					{name: "What a Funkin' Disaster!", description: "Complete a Song with a rating lower than 30%."});
-		createAchievement('ur_good',				{name: "Perfectionist", description: "Complete a Song with a rating of 95% or more."});
+		createAchievement('ur_good',				{name: "Perfectionist", description: "Complete a Song with a rating of 99% or more."});
 		createAchievement('oversinging', 			{name: "Oversinging Much...?", description: "Sing for 10 seconds without going back to Idle."});
 		createAchievement('hype',					{name: "Hyperactive", description: "Finish a Song without going back to Idle."});
 		createAchievement('two_keys',				{name: "Just the Two of Us", description: "Finish a Song pressing only two keys."});

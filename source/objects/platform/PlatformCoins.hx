@@ -5,7 +5,7 @@ import flixel.group.FlxGroup.FlxTypedGroup;
 
 /**
  * Las monedas de los niveles de plataformas (casilla `$`): no cuentan ni dan nada, dicen por donde se va (el, 26/12/2026). La moneda de Super Mario World girando y, al
- * cogerla, sus destellos y su sonido (tools/build_platform_coins.py). Vuelven todas cuando BF vuelve a un punto de control. PlatformWorld no sabe que existen: no
+ * cogerla, sus destellos y su sonido (tools/build_platform_coins.py). Al caerse vuelven las cogidas desde el ultimo punto de control. PlatformWorld no sabe que existen: no
  * cambian como se juega un nivel ni sus soluciones.
  */
 class PlatformCoins extends FlxTypedGroup<FlxSprite>
@@ -21,7 +21,11 @@ class PlatformCoins extends FlxTypedGroup<FlxSprite>
 	static inline final BEAT:Float = 4 / 60;
 
 	final world:PlatformWorld;
+	/** Las que se llevan, para el marcador. */
+	public var count(default, null):Int = 0;
 	var coins:Array<FlxSprite> = [];
+	/** Las cogidas desde el ultimo punto de control. */
+	var taken:Array<FlxSprite> = [];
 	var glints:Array<{spr:FlxSprite, time:Float}> = [];
 	var time:Float = 0;
 
@@ -54,6 +58,8 @@ class PlatformCoins extends FlxTypedGroup<FlxSprite>
 		{
 			if (!coin.visible || x + PlatformWorld.WIDTH <= coin.x + 3 || x >= coin.x + 13 || y + PlatformWorld.HEIGHT <= coin.y || y >= coin.y + 16) continue;
 			coin.visible = false;
+			taken.push(coin);
+			count++;
 			PlatformSounds.play('coin', 0.4);
 			for (i => spot in SPOTS) shine(coin.x + spot[0], coin.y + spot[1], -i * GAP);
 		}
@@ -69,9 +75,17 @@ class PlatformCoins extends FlxTypedGroup<FlxSprite>
 		one.time = time;
 	}
 
-	/** BF vuelve a un punto de control: otra vez todas. */
+	/** En un punto de control: las que lleva ya no se pierden. */
+	public function save()
+		taken = [];
+
+	/** BF vuelve a un punto de control: otra vez las que cogio desde el, y el marcador, como estaba ahi. */
 	public function back()
-		for (coin in coins) coin.visible = true;
+	{
+		for (coin in taken) coin.visible = true;
+		count -= taken.length;
+		taken = [];
+	}
 
 	public function animate(elapsed:Float)
 	{

@@ -30,7 +30,7 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | W14 lleva un trueno cada varios segundos | 25/12/2026 |
 | Tiendas: se compra **de uno en uno**, sin elegir cantidad, y al confirmar el dueño explica qué hace el objeto, cada uno a su manera (cambia lo del 21/12) | 25/12/2026 |
 | Fuera el evento de la cascada de W9 | 25/12/2026 |
-| Una maldición también se quita ganando tres canciones con ella encima; pueden ser repetidas | 25/12/2026 |
+| ~~Una maldición también se quita ganando tres canciones con ella encima; pueden ser repetidas~~ (cambiado por él el 26/12/2026: ofreciendo un objeto) | 25/12/2026 |
 | Mapa del overworld: la carta con cada mundo en su sitio («Me gusta el A»), con nubes sobre lo no visto. Aprobados las pistas de los tenderos, la banderita y los nueve eventos; en el de Femme solo salen su mano y su cuadro de texto | 25/12/2026 |
 | Primero se toman sus decisiones (maquetas y preguntas) y lo que puedo hacer solo, después, cuando se ha ido y con su visto bueno | 18/12/2026 |
 
@@ -562,7 +562,7 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | **La risa de Buggy antes de Star Gamble** (él, 26/12): con la escena de vídeo del mod, desde un punto que tenga sentido | Pasar del negro a la canción sin verlo |
 | **OPTIONS se queda con el estilo original de Psych Engine** (él, 26/12; ya lo había dicho el 14/12). Cerrado: no se vuelve a proponer | Las tres maquetas A, B y C al estilo de Hakurei II |
 | **Pantalla de carga: la opción C**, lo mínimo (luna, nombre de la canción y una línea) | 26/12/2026 |
-| Cuando aparece Raymond en los niveles de plataformas, **BF derrapa**; no se lleva las manos a la cabeza | 26/12/2026 |
+| Cuando aparece Raymond en los niveles de plataformas, **BF derrapa**; no se lleva las manos a la cabeza (y al verla, el susto de más abajo) | 26/12/2026 |
 | El fuego que persigue en Cataclysm, más rápido y que se oiga | 26/12/2026 |
 | El BF de Mario's Madness canta de vez en cuando con sus otras poses, siempre que no rompa nada, y su icono va centrado en la barra | 26/12/2026 |
 | Música de los niveles de plataformas, elegida otra vez: W1 *Spring Lane*, W4 *Walking the Streets of a Former Hell*, W5 Remilia, W8 *White Flag of Usa Shrine*, W10 *Green-Eyed Jealousy* y el incendio de Cataclysm *Nuclear Fusion*; las demás se quedan | 26/12/2026 |
@@ -579,3 +579,40 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Las diez canciones sin ninguna carta útil, así. Las 200 estrellas para sobrevivir a Raymond, también. Los créditos enteros, una vez para toda la partida | 26/12/2026 |
 | Lo que dice Raymond si te llamas Infemme, Tetoling o Spongephanes, escrito por él | 26/12/2026 |
 | Raymond, al saltar en las plataformas, con su dibujo de salto | 26/12/2026 |
+| **Maldiciones: ya no se van ganando canciones.** Solo con los rezos de las tiendas o **ofreciendo un objeto corriente, que falla el 15 % de las veces** (se pierde igual y se repite hasta que se quite). Tiene que quedarle claro al jugador | 26/12/2026 |
+| **La parada del tiempo de JoJo al fallar un reloj**, en todas las canciones de Sakuya, también en Night of Nights (Classic). Lo que hace al juego (cuatro cuchillos más y las flechas lentas) lo propuse yo: por confirmar | 26/12/2026 |
+| La nota del reloj de Sakuya lleva el reloj de Trick or Trouble (Bikini Horrors); lo eligió entre ese y uno simple mío | 26/12/2026 |
+| Las notas de las seis almas tienen que sonar a personas reales, con urgencia por escapar y ganas de derrotar a Raymond, no a poemas | 26/12/2026 |
+| **Las piezas de Celeste de las plataformas, con las físicas de Celeste**: sobre todo el impulso al saltar de un bloque en marcha. Los casetes solo se oyen cuando se ven. Y las burbujas, en ocho direcciones | 26/12/2026 |
+| **En las corrientes de aire se baja pulsando abajo, y la pluma va más rápida** (la proporción de Celeste) | 26/12/2026 |
+| **Los límites de cada nivel de plataformas, cubiertos con el bloque de su terreno** (a los lados y por arriba; por abajo se sigue cayendo) | 26/12/2026 |
+| **Plataformas: velocidad, inercia, salto y caída incrementales, como en los juegos de Mario**; barras negras a los lados y, arriba, su nombre con vidas infinitas | 26/12/2026 |
+| Plataformas: BF, al asustarse (Raymond, Marisa) o recibir un golpe, con el cuadro de caer; nunca con las manos en la cabeza | 26/12/2026 |
+| **La cámara del mapa, siempre con BF, salvo en un evento** (terremoto, eventos del mapa, puente). Ya lo había dicho el 21/12 y seguía yendo a mirar los caminos que se salían de la vista | 26/12/2026 |
+| Logro Perfectionist: 99 % de precisión (antes 95 %) | 26/12/2026 |
+| **Lo-Fight Erect y Overhead Erect, en la dificultad «nightmare»** del mod. Por defecto, de cada mod se coge el hard. Su dificultad en el juego, 4 y 9 por ahora | 26/12/2026 |
+| **Sus pruebas de la release se apuntan en `REVISION RELEASE DEF.docx`** (en la raíz): se lee lo primero, se corrige en una sesión aparte y se subraya en el documento lo que ya esté corregido y en la release | 26/12/2026 |
+| **Si se cambia el chart de una canción**, intentar que BF cante a ratos con sus otras poses (`AltPhrases`) | 26/12/2026 |
+| Paracetamol y Starman se quedan como están: si un golpe mata de una vez, no saltan (para eso está el 1-Up). A la Moon Dial no se le añade nada | 26/12/2026 |
+| **`OfferingBox.exe`**: se cierra solo con la key card buena y al empezar la intro; el juego lo maneja para que solo exista cuando se necesita; mientras se necesita no se deja cerrar (sí si se cierra el juego); abrirlo sin necesitarlo, a ser posible con un error | 26/12/2026 |
+| Antes de cada dibujo, «DRAW» en grande | 26/12/2026 |
+| **Dibujos: a medio hacer y se completan los trazos que faltan**, como en *Frickbear's 3*. Cuáles son los define él; de fumo le parecen muy bien, y fuera los genéricos | 26/12/2026 |
+| Los dibujos se calcan de imágenes (dibujando encima de ellas), y el cursor no es un lápiz: el ratón normal o, como mínimo, el de No Party | 26/12/2026 |
+| Los calcos (lo hecho y lo que falta) los hace Gemini, exactos, sobre las imágenes de los códigos y las de fumo. El fumo enfadado es el original solo con cejas, también por Gemini | 26/12/2026 |
+| Los dibujos no hace falta que sean superprecisos: se repasa encima de ellos con un lápiz más grueso | 26/12/2026 |
+| Sus últimas imágenes de calcos entran todas, y la de los iconos se parte en cinco hojas | 26/12/2026 |
+| La nota del dibujo no puede dejar pasar que se raye toda la hoja sin mirar | 26/12/2026 |
+| Dibujo: que se diga que se calcan las líneas de color; sin dibujar dos hojas se muere (55 % de la barra por hoja en blanco); no dar a ESPACIO no anula nada: se entrega sola al acabar el tiempo | 26/12/2026 |
+| Dibujo: lo que hay que repasar sale siempre en rojo, venga del color que venga en sus imágenes | 27/12/2026 |
+| Ursed, lista. Bad Day, lista, pero con un punto más de dificultad: 6 | 26/12/2026 |
+| Lo-Fight, Poems n' Thorns, Parish, Weathergirl, Chocolate Milk, Vanilla Milk y World Is Mine, las que marcó LISTO en su documento de la release, completamente listas; y Lo-Fight Erect, que confirmó aparte tras jugarla en nightmare | 26/12/2026 |
+| El tutorial STAR POWER, cuando ya se conoce a Raymond, la enseña con su sprite de SMW | 26/12/2026 |
+| Chocolate Milk, dificultad 3; Vanilla Milk, 5. World Is Mine no da un 1-Up: da el Red Mushroom (Super Mushroom) | 26/12/2026 |
+| Red Terror y No Party, dificultad 5; High School Conflict, 3. El game over de las canciones de Murder Drones, centrado. Con eso, **todo W1 queda listo** | 27/12/2026 |
+| Raymond: el cuadro de texto tapa siempre el corte de sus dibujos; y, como ley general, cuando se desvanece se va primero su dibujo y luego el cuadro | 27/12/2026 |
+| Los candados de la carta café, con su dibujo. Su documento de Word de la release no se sube al repo | 27/12/2026 |
+| Plataformas: el marcador de *Petrifying Plumbers*, sin GF ni corazones; vidas infinitas, y a las cien monedas no pasa nada. Los pilares con púas, siempre enteros desde su origen | 27/12/2026 |
+| Teclas de prueba para él, también en la release: CTRL + R (game over), CTRL + T (bot) y CTRL + Y (más rápido). Se quitan al final | 27/12/2026 |
+| Fuera el Practice Mode de la pausa de Doki Doki: para practicar sin morir está el de Freeplay | 27/12/2026 |
+| En Freeplay se puede llevar una carta de las ya conseguidas. Los bloques «!» siguen sin salir allí, y eso no cambia | 27/12/2026 |
+| Plataformas: agachado y saltando se baja, solo por las que se suben desde abajo; y la tabla de controles de *Power Star Archives*, con las teclas del jugador | 27/12/2026 |

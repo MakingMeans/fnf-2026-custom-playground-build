@@ -229,6 +229,7 @@ class ShopState extends MusicBeatState
 	{
 		turning = 0;
 		OfferingBox.open('locks#l8');
+		OfferingBox.hold();
 		OfferingBox.send('help');
 		start(phrase('turning'));
 	}
@@ -258,6 +259,7 @@ class ShopState extends MusicBeatState
 	{
 		turning = -1;
 		leaving = true;
+		OfferingBox.hold(false);
 		finishTyping();
 		TaskKiller.cut();
 		if (FlxG.sound.music != null) FlxG.sound.music.stop();

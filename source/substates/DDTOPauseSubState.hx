@@ -5,17 +5,17 @@ package substates;
  *  - Fondo negro que sube al 60 % en 0,4 s; musica "disco" del mod que sube hasta 0,5.
  *  - El dibujo de la cancion (images/ddto/pause/<pause de su meta.json>) entra por la derecha (1,2 s, quartInOut).
  *  - A la izquierda, el panel del logo (Credits_LeftSide) y el logo de DDLC botando, que entran con rebote.
- *  - Arriba a la derecha (Aller 32, borde 1,25): el nombre de la cancion, "Blue balled: N" ("Pastad" si juega Senpai)
- *    y "Practice Mode" si esta puesto, apareciendo uno tras otro.
+ *  - Arriba a la derecha (Aller 32, borde 1,25): el nombre de la cancion, "Blue balled: N" ("Pastad" si juega Senpai), apareciendo
+ *    uno tras otro.
  *  - Opciones en Riffic 27, blancas con borde rosa (FF7CFF; la elegida, FFCFFF), entrando desde la izquierda con
- *    rebote: Resume, Restart Song, Practice Mode y Exit to Menu (las de Freeplay del mod).
+ *    rebote: Resume, Restart Song y Exit to Menu. Sin su Practice Mode (27/12/2026, el usuario): desde el mapa se ganaba el nodo sin poder morir.
  *  - Al seguir: sonido de confirmar y todo sale en 0,6 s antes de cerrar.
  * Fuera: los textos del desfase por cancion y la velocidad con CONTROL (el juego no tiene desfase por cancion).
  * Se pone con `PlayState.pauseMenuFactory`.
  */
 class DDTOPauseSubState extends MusicBeatSubstate
 {
-	static final ITEMS:Array<String> = ['Resume', 'Restart Song', 'Practice Mode', 'Exit to Menu'];
+	static final ITEMS:Array<String> = ['Resume', 'Restart Song', 'Exit to Menu'];
 	static inline final ITEM_COLOR:FlxColor = 0xFFFF7CFF;
 	static inline final SELECTED_COLOR:FlxColor = 0xFFFFCFFF;
 
@@ -28,7 +28,6 @@ class DDTOPauseSubState extends MusicBeatSubstate
 	var logo:FlxSprite;
 	var logoBl:FlxSprite;
 	var labels:Array<FlxText> = [];
-	var practiceText:FlxText;
 	var items:Array<FlxText> = [];
 	var curSelected:Int = 0;
 	var canPress:Bool = true;
@@ -67,8 +66,8 @@ class DDTOPauseSubState extends MusicBeatSubstate
 		var font:String = Paths.font('ddto-aller.ttf');
 		var player:String = PlayState.SONG.player1;
 		var deaths:String = (player.contains('senpai') ? 'Pastad' : 'Blue balled') + ': ' + PlayState.deathCounter;
-		var delays:Array<Float> = [0.3, 0.7, 0.9];
-		for (k => content in [songName, deaths, 'Practice Mode'])
+		var delays:Array<Float> = [0.3, 0.7];
+		for (k => content in [songName, deaths])
 		{
 			var label:FlxText = new FlxText(20, 15 + 32 * k, 0, content, 32);
 			label.setFormat(font, 32, FlxColor.WHITE, RIGHT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -81,8 +80,6 @@ class DDTOPauseSubState extends MusicBeatSubstate
 			var targetY:Float = k == 0 ? 20 : label.y + 5;
 			FlxTween.tween(label, {alpha: 1, y: targetY}, 0.4, {ease: FlxEase.quartInOut, startDelay: delays[k]});
 		}
-		practiceText = labels[2];
-		practiceText.visible = PlayState.instance.practiceMode;
 
 		logo = new FlxSprite(-260, 0).loadGraphic(Paths.image('ddto/pause/Credits_LeftSide'));
 		addToPause(logo);
@@ -141,10 +138,6 @@ class DDTOPauseSubState extends MusicBeatSubstate
 			case 'Restart Song':
 				canPress = false;
 				PauseSubState.restartSong();
-			case 'Practice Mode':
-				PlayState.instance.practiceMode = !PlayState.instance.practiceMode;
-				PlayState.changedDifficulty = true;
-				practiceText.visible = PlayState.instance.practiceMode;
 			case 'Exit to Menu':
 				canPress = false;
 				PauseSubState.exitToMenu();

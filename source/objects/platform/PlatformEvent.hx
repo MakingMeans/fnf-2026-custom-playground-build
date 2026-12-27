@@ -143,7 +143,7 @@ class PlatformEvent
 		if (s.event > 0 && s.event <= PlatformWorld.CALM) state.brake();
 		if (s.event == 1) startle();
 		else if (s.event == PlatformWorld.CALM && !frozen) play();
-		if (kind == 'bridge' && s.event > PlatformWorld.CALM && s.event < PlatformWorld.OVER && s.ride < 0 && state.pose == 'skid') state.pose = null;
+		if (kind == 'bridge' && s.event > PlatformWorld.CALM && s.event < PlatformWorld.OVER && s.ride < 0 && state.pose == 'oh') state.pose = null;
 		if (kind == 'engine' && !risen && s.event > PlatformWorld.CALM && s.event < PlatformWorld.OVER)
 		{
 			risen = true;
@@ -169,7 +169,7 @@ class PlatformEvent
 		if (!PlatformLevels.seen(state.level))
 		{
 			state.barsIn();
-			state.pose = 'skid'; // frena derrapando, y asi se queda mientras ella habla (el, 26/12/2026)
+			state.pose = 'skid'; // frena derrapando; al aparecer ella, el susto (el, 26/12/2026)
 		}
 		OverworldMusic.duck(kind == 'fire' ? 0 : 0.35, 0.6);
 	}
@@ -236,7 +236,7 @@ class PlatformEvent
 			state.her.visible = true;
 			state.her.flipX = true;
 			state.her.animation.play(look);
-			state.pose = 'skid';
+			state.pose = 'oh'; // el susto
 			var wait:Float = 0;
 			state.act(dt -> (wait += dt) > 0.5, () -> state.speak(Raymond.read(Reflect.field(haxe.Json.parse(Paths.getTextFromFile('data/raymond/castles.json')), lines) ?? []), then));
 		});
@@ -336,7 +336,7 @@ class PlatformEvent
 			prop.visible = false;
 			state.her.animation.play('front');
 			goBack(false);
-			state.pose = 'skid'; // hasta que se quede sin suelo
+			state.pose = 'oh'; // hasta que se quede sin suelo
 			goes = 1.6;
 		});
 	}

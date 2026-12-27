@@ -14,28 +14,28 @@
 		],
 		[
 			"",
-			"You want in there too? Then beat me to it.",
+			"You want in there too? Dang, the door only works once!",
 			"",
 			"idle"
 		],
 		[
 			"",
-			"First one through the door wins. No flags, no second place.",
+			"Then beat me to it! First one through the door wins.",
 			"",
 			"idle"
 		],
 		[
 			"",
-			"Ready? Try to keep up!",
+			"Ready? Try to keep up kiddo!",
 			"",
 			"point"
 		]
 	],
 	"race_lost": [
-		"Oops. That was the only door.",
-		"Too slow! I even stopped to wait for you.",
-		"I'd say sorry, but I won.",
-		"Don't cry. I'll borrow another door.",
+		"Oops. I won GG EZ.",
+		"You're too slow! I even stopped to wait for you.",
+		"I'd say sorry, but I nah.",
+		"Don't cry. Maybe you'll get another chance!",
 		"Good race! Well, mine was.",
 		"Were you looking at the scenery?"
 	]

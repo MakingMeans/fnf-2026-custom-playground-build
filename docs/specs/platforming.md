@@ -69,9 +69,9 @@ interruptores «!»: ella hace algo y desde ahí el nivel cambia.
 | Cataclysm | `fire` | Tira una antorcha de SMW y detrás de BF nace el fuego de W13 (`overworld/events/firewall`), que lo persigue **hasta la meta y no se apaga**. Al morir se vuelve al punto de control con el fuego otra vez detrás. Música propia: `platform/cataclysm_fire` |
 | World of Chaos | `bridge` | BF cruza un puente de tablas (cosa `bridge`, `w`); ella lo corta por la otra punta con el cuchillo de carnicero (el sprite del objeto) y se cae tabla a tabla hacia él. **No mata**: debajo tiene que haber otro trozo del nivel por el que volver a subir. BF no manda desde que pisa la columna hasta que cae: si no, saltaba a tierra firme y se libraba. Si pasa la columna saltando, cae a plomo en el puente |
 
-- En el JSON: `event: {kind, at, speed}`; `at` es la columna en la que empieza y `speed`, la del fuego (**420** = 1,64 píxeles por paso desde el 26/12/2026, él: «más rápido»; antes, 290. BF andando va a 1,25 y corriendo a 2,25: andando lo alcanza). Hasta 500 el nivel de prueba se pasa; a 580 ya no.
+- En el JSON: `event: {kind, at, speed}`; `at` es la columna en la que empieza y `speed`, la del fuego (**420** = 1,64 píxeles por paso desde el 26/12/2026, él: «más rápido»; antes, 290. BF andando va a 1,25, corriendo a 2,25 y a toda carrera a 3: andando lo alcanza). Hasta 500 el nivel de prueba se pasa; a 580 ya no.
 - **El fuego se oye mientras persigue** (él, 26/12/2026): `events/fire_chase`, el mismo bucle de Sonic 3 que el del mapa, pero 10 dB más alto, porque la música lo tapaba. Más fuerte cuanto más cerca; con la pausa, baja.
-- **Cuando aparece Raymond, BF derrapa** (él, 26/12/2026; antes se llevaba las manos a la cabeza): `PlatformState.brake()`, con el polvo del derrape hasta pararse. También en Hakurei II, donde ella, al irse, anda unos pasos y **corre hacia el precipicio** con sus cuadros de correr (`run`, él, 26/12/2026). La hoja de BF no trae un derrape propio: es `MarioThrow`, el mismo que al girar corriendo. Las manos a la cabeza (`MarioOh`) quedan para Marisa y para los golpes.
+- **Cuando aparece Raymond, BF derrapa** (él, 26/12/2026; antes se llevaba las manos a la cabeza): `PlatformState.brake()`, con el polvo del derrape hasta pararse. También en Hakurei II, donde ella, al irse, anda unos pasos y **corre hacia el precipicio** con sus cuadros de correr (`run`, él, 26/12/2026). La hoja de BF no trae un derrape propio: es `MarioThrow`, el mismo que al girar corriendo. **El susto** (él, 26/12/2026): cuando ella aparece, cuando cae Marisa del cielo y en los golpes, BF se queda en el cuadro de caer (`MarioJumpRight0001`), que eligió él. Las manos a la cabeza (`MarioOh`) ya no se usan.
 - **La escena, una vez por partida** (`platformEvents`; en las pruebas, solo en memoria): unos 3 s y una frase (`raymond/castles.json`, de ejemplo; se cambian en `dialogos.bat`). **La trampa se queda puesta** en las visitas siguientes.
 - Al morir después de la escena no se repite: `PlatformWorld.again` guarda que ya pasó.
 - Las puntas del puente son el terreno del nivel (él), no un bloque aparte.
@@ -84,17 +84,22 @@ interruptores «!»: ella hace algo y desde ahí el nivel cambia.
 **BF va siempre en el centro. Es innegociable** (suyo): ni adelantos, ni zonas muertas, ni pararse en los bordes del nivel.
 
 - **De lado**, clavado. **De arriba abajo**, con un pelo de retraso (`FOLLOW`) para que el salto no arranque de golpe, y nunca a más de 9 píxeles de juego (`SLACK`).
-- **Tan lejos como en Super Mario World**: un píxel de juego son tres de pantalla (`ZOOM`), y se ven 26,7 × 15 casillas (en SMW, 16 × 14 en una pantalla más estrecha). Antes, 20 × 11.
-- **Lo que hay más allá del nivel** se dibuja: 15 casillas a cada lado y 12 por arriba y por abajo. A los lados, un precipicio cierra el paso, para que se vea la pared en la que BF se para (`PlatformDecor.cliff`).
+- **Tan lejos como en Super Mario World**: un píxel de juego son tres de pantalla (`ZOOM`), y se ven 20 × 15 casillas (en SMW, 16 × 14).
+- **Los límites del nivel, cubiertos con su terreno** (él, 26/12): todo lo que queda fuera por los lados y por arriba es tierra del tema del nivel, y se comporta como tal: BF choca, y en las paredes de los lados puede saltar (`PlatformDecor.earth`, `PlatformWorld.blocks`). Se dibujan 15 casillas a cada lado y 12 por arriba. **Por abajo no**: sigue la última fila, que los huecos son para caerse. En el editor se ven tres casillas de ese borde, que no se editan.
 - **Con piezas que se mueven**, sigue su posición sin redondear, y a BF se le dibuja con la misma cuenta que a la vista: no tiembla.
-- Solo se aparta de BF en una **escena**, con él quieto, si Raymond queda a más de 150 píxeles.
+- Solo se aparta de BF en una **escena**, con él quieto, si Raymond queda a más de 116 píxeles.
 - **Los temblores mueven la vista, no la pantalla** (`PlatformState.shake`).
+
+**Barras negras a los lados** (él, 26/12/2026): la ventana es de 4:3 (960 × 720) y se ven 20 × 15 casillas, de lado casi como en SMW (16). Cada barra mide 160 píxeles (`PlatformCamera.BAR`); las del mapa, 256: con esas, en un salto a toda carrera no se vería dónde se cae.
+
+**Marcador** (él, 26 y 27/12/2026; `PlatformHud`): el de *Petrifying Plumbers*. A la izquierda, `BF` y debajo `x ∞`, porque las vidas no se acaban; a la derecha, la moneda, las que se llevan y sus puntos (diez cada una).
+Sin GF ni los corazones. A las cien monedas no pasa nada. En las escenas se esconde. El mod no trae esos dibujos sueltos, solo grabados en sus vídeos: `tools/build_platform_hud.py` los tiene recuperados píxel a píxel.
 
 Se comprueba con `python tools/platform_check/camera.py`: en los quince niveles, 0 píxeles de lado y 9 como mucho de arriba abajo.
 
 ## Las monedas (él, 26/12/2026)
 
-**No dan nada: dicen por dónde se va.** Son las de SMW, con su giro, sus cuatro destellos al cogerlas y su sonido. Al morir vuelven todas.
+**No dan nada: dicen por dónde se va.** Son las de SMW, con su giro, sus cuatro destellos al cogerlas y su sonido. Las cuenta el marcador; al morir vuelven las cogidas desde el último punto de control, y la cuenta, a como estaba ahí.
 
 - En la rejilla, `$`. Para `PlatformWorld` es aire: no cambian por dónde se pasa. Las dibuja `PlatformCoins`.
 - Van **en grupos**, porque una suelta no dice nada: tres en arco sobre un salto, tres en fila por el suelo, en columna hacia arriba, y el rastro entero en un vuelo. Al menos ocho casillas entre un grupo y otro.
@@ -103,20 +108,46 @@ Se comprueba con `python tools/platform_check/camera.py`: en los quince niveles,
 
 ## Cómo se explican las teclas (él, 26/12/2026)
 
-**Cada tecla sale encima de BF cuando hace falta, y no antes**: moverse, saltar, correr, el salto en la pared (en la zona `tip` del nivel), apuntar en la burbuja, volar, el bloque con flecha y la puerta. Es la tecla de verdad (la que
+**Cada tecla sale encima de BF cuando hace falta, y no antes**: moverse, saltar, correr, el salto en la pared (en la zona `tip` del nivel), apuntar en la burbuja, volar, bajar por una corriente, el bloque con flecha y la puerta. Es la tecla de verdad (la que
 tenga puesta, con teclado o mando), dibujada como una tecla que **se hunde y se pone amarilla al pulsarla** (`KeyCap`). Al hacerlo, se va y no vuelve en toda la partida (`platformKeys`; con una partida nueva, otra vez).
+
+**La tabla de los controles** (él, 27/12/2026; pieza `board` del editor, en «Para señalar el camino»): la del vestíbulo de *Power Star Archives*, con las teclas que tenga puestas el jugador. En blanco, la primera de cada
+acción; en oscuro, la segunda; con mando, los botones (cambia sola al cogerlo). Ocupa 15 por 6 casillas, se ve detrás de todo y no se toca. `PlatformBoard` (en debug, `-dm-pad` finge el mando); sus dibujos, de `tools/build_platform_board.py`. En qué niveles va lo decide él.
 
 La lista entera está en la pausa. `PlatformPrompts`; en pruebas, con `-platform-demo` no salen si no se añade `-platform-keys`.
 
 ## Cómo se mueve BF
+
+**Como Mario en Super Mario World: todo es incremental** (él, 26/12/2026). Nada pasa de cero a tope ni se para en seco:
+
+| | Aquí (1/256 de píxel por paso) | En SMW (1/16) |
+|---|---|---|
+| Andar / correr | 320 / 576 | 20 / 36 |
+| **A toda carrera** (`SPRINT`) | 768 | 48 |
+| Coger velocidad (`ACCEL`) | 24 por paso | 1,5 |
+| Soltar la tecla: **resbala** (`STOP`) | 16 por paso | 1 |
+| Darse la vuelta (`TURN`, `TURN_RUN`) | 40 andando, 80 con la tecla de correr | 2,5 y 5 |
+| Gravedad con SALTAR puesto / soltado | 48 / 96 | 3 / 6 |
+| Caída | hasta 1024; en las largas sigue subiendo despacio hasta 1408 (`HEAVY`, `PLUNGE`) | hasta 64 |
+
+- **La carrera** se gana corriendo seguido por el suelo poco más de un segundo (`meter`, el «P-meter» de SMW, de 0 a 112): son unas once casillas. Saltando con todo puesto no se pierde; al soltar correr, chocar o darse la vuelta, baja.
+  BF abre los brazos solo entonces, y las piernas van según lo que corre.
+- **Cuanto más corre, más alto salta**: 4,8 casillas andando, 5,4 corriendo y 5,7 a toda carrera. De largo, 7,7, 8,8 y 12,1.
+- De dónde salen: las velocidades, el P-meter y la salida desde parado, de la página de SMW de [TASVideos](https://tasvideos.org/GameResources/SNES/SuperMarioWorld), y la idea de andar, correr y carrera, igual en [Super Mario Bros. 3](https://tasvideos.org/GameResources/NES/SuperMarioBros3).
+  Lo que resbala, lo que frena al girar y la gravedad son de memoria: no encontré una página que los dé. Que una caída larga siga acelerando es mío, porque lo pidió incremental y en SMW se queda en 64.
+
 
 `PlatformWorld` va a 60 pasos por segundo y en enteros (1/256 de píxel): el mismo botón en el mismo paso da siempre lo mismo, y por eso se puede comprobar solo. Aguanta el salto unos pasos después del borde
 (`LATE`) y lo recuerda si se pulsa un poco antes de tocar el suelo (`EARLY`). Se dibuja **como en SMW**: solo los cuadros de su hoja, sin aplastarse ni estirarse (él, 26/12/2026).
 
 **Salto en la pared** (él, 26/12/2026). En el aire, empujando contra una pared, BF **resbala** (cae despacio, `GRIP`), y con SALTAR **sale hacia el otro lado y arriba** (`KICK_SIDE`, `KICK_UP`; unos pasos sin poder volver,
 `KICK_LOCK`), con margen de unos fotogramas tras soltar la pared (`KICK_LATE`). No se repite sobre la misma pared del mismo lado sin tocar el suelo, patear una del otro o salir de un muelle, una burbuja o una pluma: con una sola
-pared se sube una casilla más de lo que se salta; con dos enfrentadas, todo lo que haga falta. Agarran el suelo sólido, los bloques de color puestos y el casete del turno; las colinas, lo que se mueve y los bordes del nivel no.
+pared se sube una casilla más de lo que se salta; con dos enfrentadas, todo lo que haga falta. Agarran el suelo sólido, los bloques de color puestos y el casete del turno; también la tierra de los bordes del nivel; las colinas y lo que se mueve, no.
 Lo más alto que da no supera un salto desde el suelo de arriba, así que Cataclysm sigue sin pasarse sin el interruptor negro.
+
+**Bajar por una plataforma** (él, 27/12/2026). Agachado y saltando a la vez, BF se suelta y cae por ella. **Solo por las que también se suben desde abajo**: las tablas, las colinas, las que van y vienen, el suelo que cede, los troncos y las
+nubes. En el suelo macizo, agachado y saltando sigue saltando; el bloque con flecha no, porque abajo lo dirige, ni el puente que corta Raymond. Si un pie está sobre algo macizo, tampoco. `PlatformWorld.loose`; el comprobador lo usa al buscar.
+La primera vez que se agacha en una sale el aviso «Drop down».
 
 Dónde está en los niveles: **W1**, un pozo con suelo (ahí sale la pista, `tip` en el JSON; no se puede morir); **W4**, una chimenea sobre la lava; **The Uprising**, un hueco sobre el vacío en vez del ascensor de la vuelta;
 **Hakurei II**, en el repaso, antes del camino final. En los demás no hace falta, aunque se puede.
@@ -142,35 +173,46 @@ De siempre: suelo, tablas, bloques de color, muelles, plataformas que van y vien
 | Pieza | En el JSON | Qué hace |
 |---|---|---|
 | Cristal | cosa `crystal` | Da un salto más en el aire (BF se ve verdoso). Vuelve a los 2,5 s |
-| Burbuja | cosa `bubble` | Mete a BF dentro y lo dispara hacia donde se pulse (o arriba); con SALTAR, antes |
+| Burbuja | cosa `bubble` | Mete a BF dentro y lo dispara hacia donde se pulse, **en ocho direcciones** (sin pulsar nada, arriba); con SALTAR, antes. En su editor, al elegirla se ven las ocho salidas |
 | Muelle de pared | casilla `<` o `>` (hacia dónde empuja) | Se toca corriendo: sale despedido hacia el otro lado y un poco arriba |
-| Bloque que cae | cosa `fall` (`w`, `h`) | Al pisarlo tiembla medio segundo y cae; vuelve a los 3,5 s |
-| Bloque que arranca | cosa `zip` (`dx`, `dy`) | Al pisarlo sale disparado por su raíl y vuelve despacio. Saltar mientras va lanza más lejos |
-| Corrientes de aire | `winds` (`x`,`y`,`w`,`h`,`vx`,`vy`, con `period` y `on` si van a ratos) | Empujan de lado o suben |
-| Bloques de casete | casillas `1` y `2`; `tempo` y `beat` del nivel | Los dos colores se turnan cada cuatro pulsos de la música, con tictac antes. El que no está se ve hueco, con un borde de su color |
+| Bloque que cae | cosa `fall` (`w`, `h`) | Al pisarlo tiembla 0,6 s (0,2 si BF se baja antes) y cae; vuelve a los 3,5 s. Si debajo hay suelo, se queda ahí, entero |
+| Bloque que arranca | cosa `zip` (`dx`, `dy`) | Al pisarlo sale disparado por su raíl y vuelve despacio. Macizo por todos lados. Saltar mientras va, o justo al llegar, **lanza con su velocidad** (abajo). Varios pegados con el mismo recorrido son un solo bloque |
+| Corrientes de aire | `winds` (`x`,`y`,`w`,`h`,`vx`,`vy`, con `period` y `on` si van a ratos) | Empujan de lado o suben. En una que sube, **pulsando abajo se baja** (él, 26/12/2026): BF cae como siempre, pero el aire no le deja pasar de cierta velocidad. La primera vez sale la tecla |
+| Bloques de casete | casillas `1` y `2`; `tempo` y `beat` del nivel | Los dos colores se turnan cada cuatro pulsos de la música, con tictac antes, que **solo se oye con uno a la vista** (él, 26/12/2026). El que no está se ve hueco, con un borde de su color |
 | Nube azul | cosa `cloud` | Se hunde y sube; saltando justo al subir se llega mucho más alto |
 | Nube rosa | cosa `puff` | Lo mismo, pero una vez: se deshace y vuelve a los 3 s |
 | Suelo que no se toca dos veces | cosa `creep` (`w`) | Al dejarlo le salen tentáculos; tocarlo otra vez es caer |
-| Pluma | cosa `feather` | BF se para un tercio de segundo en el aire volviéndose dorado y sale disparado hacia donde se pulse (o arriba). Vuela casi 3 s, en ocho direcciones, **hecho la bola de Madeline**; parpadea y suena antes de acabarse. Otra pluma volando da más tiempo, sin pararse |
+| Pluma | cosa `feather` | BF se para un tercio de segundo en el aire volviéndose dorado y sale disparado hacia donde se pulse (o arriba). Vuela casi 3 s, en ocho direcciones y **a una vez y media lo que corre**, la proporción de Celeste (él, 26/12/2026; antes, más despacio que corriendo), **hecho la bola de Madeline**; parpadea y suena antes de acabarse. Otra pluma volando da más tiempo, sin pararse |
 | Llave y puerta | cosas `key` y `lock` | La llave sigue a BF; la puerta cerrada se abre al tocarla con ella |
 | Interruptores y compuerta | cosas `touch` y `gate` (`group`, `dx`, `dy`) | Al tocar todos los de un grupo, su compuerta se desliza |
-| Bloque con flecha | cosa `mover` (`dx`) | Al montarlo avanza; arriba y abajo lo dirigen. Contra algo se rompe y vuelve |
+| Bloque con flecha | cosa `mover` (`dx`) | Al montarlo avanza; arriba y abajo lo dirigen, y la flecha apunta a lo que se pulsa. Contra algo se rompe y vuelve |
 | Puente de tablas | cosa `bridge` (`w`) | Se pisa como el suelo, por arriba. Con el suceso `bridge` se cae tabla a tabla |
 | Pinchos | casillas `A` (arriba), `V` (cuelgan), `L` y `R` | Tocarlos mata. Los de los castillos de SMW |
-| Pilar con púas | cosa `skewer` (`w` 3, `h`, `dy`, `period`, `phase`) | Tiembla, cae de golpe `dy` casillas y vuelve despacio (con `dy` negativo, sale del suelo). Tocarlo mata. Va por detrás del suelo |
+| Pilar con púas | cosa `skewer` (`w` 3, `h`, `dy`, `period`, `phase`) | Tiembla, cae de golpe `dy` casillas y vuelve despacio (con `dy` negativo, sale del suelo). Tocarlo mata. Va por detrás del suelo, y entre su sitio y la punta siempre se ve entero, y pincha (él, 27/12/2026) |
 | Bloque con cara | cosa `press` (`w`, `h`, `dx`, `dy`, `period`, `phase`) | Lo mismo, de Celeste, pero sólido: se puede pisar y tocar, y solo mata si aplasta |
 
 `tools/build_platform_levels.py` las pone por su nombre (`crystal`, `bubble`, `falling`, `zip`, `wall`, `wind`, `cas`, `cloud`, `puff`, `creep`, `feather`, `key`, `lock`, `touch`, `gate`, `mover`, `check`, `spikes`, `skewer`, `press`).
 
+**El impulso, como en Celeste** (él, 26/12/2026: «las mismas físicas»). Al saltar de un bloque en marcha (`zip`, `mover`, `press`, `gate`), BF sale con la velocidad del bloque sumada a la suya; vale hasta 10 pasos
+(0,16 s) después de pararse (`LIFT_KEEP`), que es cuando más corre, así que el momento es **justo al llegar**. Los topes (`LIFT_SIDE`, `LIFT_UP`) son los de allí en proporción a lo que corre y salta BF: con todo, casi el
+triple de lejos y de alto. Los tiempos del `zip` son los suyos: tiembla 0,1 s, va en 0,5, para 0,5, vuelve en 2 y descansa 0,5. Dos cosas a la medida de BF:
+- Hacia donde va el bloque, sale ya a toda carrera: Madeline alcanza su velocidad en 5 pasos y él en 22, y en tres casillas no le da tiempo.
+- En el aire no va frenando, como ella; por eso el tope de lado es más bajo, para llegar igual de lejos.
+
+Suena el salto asistido de Celeste (`launched`), con una estela. En su editor, al elegir un `zip` se ve hasta dónde se vuela. Las plataformas de Mario (`slide`) no dan impulso; las nubes y las burbujas tienen el suyo.
+
 **Los casetes van con la música**: el reloj de los casetes no se reinicia al caer y se va ajustando al compás del tema (`PlatformState.keepTempo`). `check.py` los prueba entrando en cuatro momentos distintos del turno.
 
-La fruta de Celeste **no está en el juego** (él, 26/12/2026). El impulso y lo que lo necesita, tampoco.
+La fruta de Celeste **no está en el juego** (él, 26/12/2026). El *dash* y lo que lo necesita, tampoco.
 
 ## Cómo se ve y cómo suena (26/12/2026)
 
+- **Los fondos son los de su hoja, a su tamaño** (26/12/2026; `art/platform_source/smw_backgrounds.png`, 2070 × 4188): cada uno es una casilla entera, de 512 × 432, que se repite sola. Solo se recolorean para la noche. Antes salían de una copia a menos de la mitad y se veían borrosos.
+- **Un cabezazo suena una vez**: si una corriente lo deja pegado al techo, no vuelve a sonar (`KNOCKS`; él, 26/12/2026: «sonidos infinitos»).
+
 - **BF** deja polvo del color del suelo al andar, saltar, caer y patinar.
 - **Derrape, como en SMW** (él, 26/12/2026; `PlatformState.braking`): al pulsar hacia el otro lado yendo deprisa, BF clava los pies mirando hacia donde quiere ir (el cuadro `MarioThrow` de su hoja), con polvo, hasta que frena. Es solo
-  el dibujo: el movimiento ya frenaba así y no ha cambiado.
+  el dibujo: lo que frena, en «Cómo se mueve BF».
 - **Arbustos y matas** (`plants.png`): los de la hoja de SMW, detrás de BF, en los temas de tierra. No se tocan y no caen encima de nada que sí.
 - **Las piezas reaccionan**: las tablas y las plataformas se hunden un pelo, los muelles se encogen, los bloques de color dan un bote al darles con la cabeza.
 - **Ambiente** (`PlatformDecor`, `PlatformFx.breathe`): hierba que se mece y se aparta al pasar (W1, W2 y W10), cadenas colgando (castillos, W4, W5, Hakurei) y partículas por tema.
@@ -178,6 +220,7 @@ La fruta de Celeste **no está en el juego** (él, 26/12/2026). El impulso y lo 
   sonidos de muerte de Celeste: ni su hoja tiene un cuadro de muerte ni Power Star un sonido de morir (lo pidió así él, 26/12/2026). Caerse suena igual que un golpe (ver «Sonidos»).
 - **La pluma** (`PlatformState.drawBall`): BF se encoge con sus propios cuadros mientras se tiñe de dorado (16 pasos), es una bola blanca (6) y vuela como bola dorada. La bola, el círculo del pelo, cómo se encogen los siete
   trozos (de 8 a 3 píxeles), que cuelguen un poco y que no se separen más de tres píxeles son de Celeste; el parpadeo final, con el azul del pelo de BF, como allí con el rojo del de ella.
+  **Sin pulsar ninguna dirección**, la cola se recoge y cuelga, corta, detrás de él; estirada parecía que iba a algún sitio (él, 27/12/2026). Él sigue avanzando con lo que llevaba, como en Celeste.
 - **El salto en la pared se distingue**: el salto de siempre más agudo, la patada de Celeste a tope y lo que suena esa pared (26/12/2026; antes era el mismo salto y no se notaba).
 - **Sonidos** (`PlatformSounds`). Regla suya (26/12/2026): **donde ya sonaba algo, sigue sonando lo de antes** (salto, muelle, suelo que se rompe, cabezazo, caída, puerta, botón, bloques que se llenan, pasos y salto de
   Raymond). **Excepción, también suya: al caer al vacío ya no suena la tubería de SMW, sino la misma muerte de Celeste que con un golpe** (`death`). Son de Celeste lo que antes no sonaba: pasos y caídas de BF según el suelo, agacharse y levantarse, chapoteo, vuelta, las piezas nuevas y **un ambiente por nivel en bucle bajo la música**. La música solo cambia en la
@@ -252,8 +295,18 @@ Partida: `platformsDone` (los cuatro de los castillos; los de los interruptores 
 - `python tools/platform_check/video.py [nivel ...]`: un vídeo por nivel, jugado solo, sin ventanas (`.claude/pruebas/plataformas_videos/`). El juego graba sus fotogramas con `-platform-record <carpeta> <segundos>`
   (`objects/platform/PlatformRecorder`, solo debug).
 
+- **Un nivel suyo, sin ruta**, que el buscador no acaba: por tramos, con las opciones `start` y `got` de `Check.hx` (empieza de pie en un sitio, con esos interruptores ya tocados, y vale con llegar al último de la ruta).
+
 ## Historial
 
+- 27/12/2026 (él): se baja por las plataformas agachado y saltando, y la tabla de los controles, con las teclas del jugador.
+- 26/12/2026 (él): las físicas de Mario (carrera, resbalón y caída que crece), barras negras a los lados, marcador con vidas infinitas, los fondos desde su hoja original y otra pose para el susto. Al volver a un interruptor ya pulsado, BF sale donde haya sitio y con las puertas abiertas
+  (`standByButton`): en su W4 aparecía dentro del muro. Todas las soluciones, buscadas otra vez, sus W1, W2 y W4 incluidos, sin cambiar ningún nivel; Cataclysm sigue sin pasarse sin el negro. Marisa, con los descansos más cortos (35,5 s), porque BF sin fallar tarda ahora 27,3 (antes, 38,9 y 30,9).
+- 26/12/2026 (él, al final de su W4): los límites de todos los niveles, cubiertos con su terreno. Antes, fuera del nivel solo se dibujaba un precipicio donde había suelo: al final de W4 se veía el cielo, con sus pinchos colgados de una pared invisible, y por arriba se podía salir.
+- 26/12/2026 (él, haciendo W4): el tronco ya no se atraviesa al volver a caer en él, se baja por las corrientes pulsando abajo y la pluma va al doble de rápido. El tronco fallaba en 1 de cada 17 saltos: subía un píxel justo cuando BF llegaba y se le quedaba por encima
+  de los pies; ahora se mira dónde estaba cada pieza antes del paso (`PlatformWorld.tall`). Su W4 se pasa entero, sin cambiarle nada; antes, el hueco de la corriente (columnas 199 a 201) no se podía bajar.
+- 26/12/2026 (él): las burbujas disparan en las ocho direcciones de Celeste. Antes, solo a los lados y arriba, aunque el aviso ya enseñaba también la flecha de abajo. Y una burbuja pegada al suelo, al techo o a una pared ya no corta el disparo (`PlatformWorld.free`).
+- 26/12/2026 (él, tras hacer W2): el impulso de Celeste en los bloques en marcha, el `zip` macizo y con sus tiempos, y el tictac de los casetes solo cuando se ven. Su W2 se pasa entero, sin cambiarle nada (comprobado por tramos).
 - 26/12/2026 (él, tras hacer su primer nivel): BF siempre en el centro, la cámara tan lejos como en SMW, monedas que señalan el camino, las teclas encima de BF cuando hacen falta, y el dibujo de Raymond al saltar, el del salto (era el de derrapar).
   Su W1 se puede pasar entero (lo encontró `check.py`, sin margen): lo más justo es el salto de la compuerta a la colina de la llave, que pide llegar corriendo a tope y volver a saltar al pisar.
 - 26/12/2026 (él): Marisa derrapa y Raymond corre hacia el precipicio, con los cuadros de su hoja que faltaban por usar (`tools/build_platform_art.py`).

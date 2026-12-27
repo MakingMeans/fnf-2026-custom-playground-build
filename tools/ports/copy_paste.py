@@ -134,6 +134,30 @@ def write_stage():
     cn.copy_file(mod_path('..', 'Main', 'fonts', 'CupheadICFont.ttf'), os.path.join(ROOT, 'assets', 'fonts', 'copypaste-cuphead.ttf'))
 
 
+def put_clocks(song):
+    """Los relojes de Sakuya (el usuario, 26/12/2026; en el mod no los hay): una flecha suelta de cada tramo pasa a ser 'Clock Note', con al menos 12 s
+    entre dos, fuera de las siluetas negras y con flechas sueltas detras para los cuchillos (SakuyaNotes). Devuelve sus segundos."""
+    mine = sorted((note for section in song['notes'] for note in section['sectionNotes']
+                   if (note[1] < 4) == bool(section['mustHitSection'])), key=lambda note: note[0])
+    dark, since = [], None
+    for time, parts in song['events']:
+        for part in parts:
+            if part[0] == 'badapplelol':
+                if part[1] == 'a': since = time
+                elif since is not None: dark.append((since - 2500, time)); since = None
+    single = [note for i, note in enumerate(mine) if note[2] <= 0
+              and all(abs(other[0] - note[0]) > 5 for other in mine[max(0, i - 1):i + 2] if other is not note)]
+    clocks = []
+    for note in single:
+        if note[0] < 8000: continue  # de entrada, no
+        if clocks and note[0] - clocks[-1][0] < 12000 or any(a <= note[0] <= b for a, b in dark): continue
+        if len([one for one in single if note[0] + 2200 <= one[0] <= note[0] + 6000]) < 8: continue
+        if not any(note[0] - 2000 <= one[0] < note[0] - 300 for one in mine): continue  # nunca la primera flecha de un tramo
+        clocks.append(note)
+    for note in clocks: note[3:] = ['Clock Note']
+    return [round(note[0] / 1000, 1) for note in clocks]
+
+
 def write_song():
     folder = mod_path('data', 'night-of-nights')
     chart = cn.read_json(os.path.join(folder, 'night-of-nights-hard.json'))
@@ -142,6 +166,7 @@ def write_song():
     assert twin.get('song', twin)['events'] == song['events'], 'events.json ya no es igual que los del chart'
     song.update(song=TITLE, stage=STAGE, player1='bf-copypaste', player2='sakuya-classic', gfVersion='gf-copypaste',
                 needsVoices=False, gameOverChar='bf-copypaste-dead')
+    print('relojes:', put_clocks(song))
     cn.write_json(dst('data', SONG, SONG + '-hard.json'), chart)
     cn.convert_audio(mod_path('songs', 'night-of-nights', 'Inst.ogg'), os.path.join(SONGS, SONG, 'Inst.ogg'))
     write_week()

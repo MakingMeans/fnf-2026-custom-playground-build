@@ -176,9 +176,9 @@ MECANICAS = {
     'heatwave': [('Misses x2', 0.6), ('Undertale battle', 0.8), ('Wavy arrows', 0.3)],
     'oeea': [('Video covers screen', 0.8), ('Bouncing arrows', 0.8)],
     'ghost-train': [('Video covers screen', 0.6), ('Invisible arrows', 0.8)],
-    'lunadial': [('Middlescroll', 0.3), ('Knife notes', 0.5), ('Clock slows speed', 0.3)],
-    'flowering-night': [('Middlescroll', 0.3), ('Knife notes', 0.5), ('Clock slows speed', 0.3)],
-    'night-of-nights': [('Middlescroll', 0.3), ('Knife notes', 0.5), ("Don't hit Flandre", 0.5)],
+    'lunadial': [('Middlescroll', 0.3), ('Knife notes', 0.5), ('Clocks stop time', 0.3)],
+    'flowering-night': [('Middlescroll', 0.3), ('Knife notes', 0.5), ('Clocks stop time', 0.3)],
+    'night-of-nights': [('Middlescroll', 0.3), ('Knife notes', 0.5), ('Clocks stop time', 0.3), ("Don't hit Flandre", 0.5)],
     'scarlet': [('Middlescroll', 0.3), ("Don't hit Flandre", 0.5)],
     'ursed': [('Heart health', 0.4)],
     'your-demise': [('Deadly Markov notes', 0.8)],
@@ -220,7 +220,7 @@ MECANICAS = {
     'mondaylovania': [('Blue and Orange notes', 0.6), ('Forced botplay', 0.0)],
     'glitcher-(monika-mix)': [('Pixel flips', 0.0)],
     'launch-sequence': [('Middlescroll', 0.0)],
-    'night-of-nights-(classic)': [('Health drain', 0.3)],
+    'night-of-nights-(classic)': [('Health drain', 0.3), ('Clocks stop time', 0.3)],
     'su-vecindad': [('Health drain', 0.2)],
     'daisuki': [('Starts almost dead', 0.3), ('Hidden HUD', 0.0)],
     'power-hour': [('Tilting screen', 0.3)],
@@ -263,6 +263,14 @@ DECIDIDAS.update({'avulsion': 4, 'cutie-mew-mew-magic': 5, 'found-you': 7, 'corn
 DECIDIDAS.update({'mondaylovania': 6, 'chaos': 5, 'silly-billy': 6, 'terminated': 4, 'steamunlocked': 6})
 # Y de W11 a Lost World
 DECIDIDAS.update({'perfect-math': 5, "its-complicated-(sayori-mix)": 4, 'shotgun-shell': 4, 'broken-reality': 9, 'unbeatable': 10})
+# Las dos Erect de Whitty, al pasar al chart nightmare (26/12/2026, por ahora)
+DECIDIDAS.update({'lo-fight-erect': 4, 'overhead-erect': 9})
+# De sus pruebas de la release (26/12/2026, REVISION RELEASE DEF)
+DECIDIDAS.update({'chocolate-milk': 3, 'vanilla-milk': 5})
+# (26/12/2026) suya, al darla por lista
+DECIDIDAS.update({'bad-day': 6})
+# (27/12/2026) suyas, al cerrar W1
+DECIDIDAS.update({'red-terror': 5, 'no-party': 5, 'high-school-conflict': 3})
 MECANICAS['paranoia'] = [('Closing darkness', 0.0), ('Jump shells: SPACE', 0.0), ('Mirrored screen', 0.5)]
 MECANICAS['glitcher-(monika-mix)'] = [('Swapping sides', 0.0), ('Pixel flips', 0.0)]
 MECANICAS['cutie-mew-mew-magic'] = [('Moving arrows', 0.0), ('Swapped sides', 0.2)]

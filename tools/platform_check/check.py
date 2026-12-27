@@ -54,14 +54,17 @@ def peak(up):
 
 
 # lo que da de si cada cosa desde la que se puede salir: (velocidad hacia arriba, velocidad de lado, pasos de propina, pixeles de propina)
-JUMPS = {'ground': (1434, 576, 8, 0), 'spring': (1860, 576, 8, 0), 'crystal': (1290, 576, 0, 0), 'bubble': (1340, 1120, 0, 72), 'wall': (1180, 760, 0, 0),
-         'zip': (1946, 1120, 8, 0), 'cloud': (1760, 576, 8, 0)}
+# de lado, a toda carrera (SPRINT, 768): lo mas que corre BF
+JUMPS = {'ground': (1482, 768, 8, 0), 'spring': (1860, 768, 8, 0), 'crystal': (1290, 768, 0, 0), 'bubble': (1340, 1120, 0, 72), 'wall': (1180, 768, 0, 0),
+         'zip': (2362, 1768, 16, 0), 'cloud': (1760, 768, 8, 0), 'fast': (1482, 1768, 8, 0)}
+# las que dan impulso al saltar en marcha (PlatformWorld.gives); 'fast' es volver a saltar nada mas caer, que la velocidad se conserva
+LIFTS = ('zip', 'mover', 'press', 'gate')
 
 
 def impossible(level, solid):
     """Demuestra que no se llega a la meta: hay un sitio del que ningun salto pasa. Desde todo lo que se pisa antes de el se mira, encadenando los cristales, las
     burbujas y los muelles de pared, si hay alguna forma de pisar algo del otro lado, con el salto mas largo que existe y sin contar paredes ni techos.
-    El salto en la pared no hace falta contarlo: sube 1180 y de lado va a la carrera (576), menos que un salto desde lo alto de esa misma pared, que es un sitio que ya esta."""
+    El salto en la pared no hace falta contarlo: sube 1180 y de lado va a toda carrera (768), menos que un salto desde lo alto de esa misma pared, que es un sitio que ya esta."""
     rows, high = level['rows'], len(level['rows'])
     letters = {'yellow': 'y', 'green': 'g', 'red': 'r', 'blue': 'b', 'orange': 'o', 'purple': 'p', 'brown': 'n', 'black': 'k'}
     firm = '#=^<>12' + ''.join(letters[c] for c in solid)  # los casetes, como si estuvieran siempre
@@ -73,7 +76,7 @@ def impossible(level, solid):
                 spots.append((x * 16, x * 16 + 16, y * 16, y * 16, 'spring' if char == '^' else 'ground', True))
                 if char in '<>': spots.append((x * 16, x * 16 + 16, y * 16, y * 16, 'wall', False))
     for t in level['things']:
-        if t['kind'] in ('creep', 'key', 'touch', 'feather', 'skewer'): continue  # no anaden sitio que pisar
+        if t['kind'] in ('creep', 'key', 'touch', 'feather', 'skewer', 'board'): continue  # no anaden sitio que pisar
         xs, ys = sorted((t['x'], t['x'] + t.get('dx', 0))), sorted((t['y'], t['y'] + t.get('dy', 0)))
         if t['kind'] in ('crystal', 'bubble'):
             spots.append((t['x'] * 16, t['x'] * 16 + 16, t['y'] * 16, t['y'] * 16, t['kind'], False))
@@ -81,7 +84,7 @@ def impossible(level, solid):
         low = high * 16 if t['kind'] in ('log', 'fall') else ys[1] * 16
         top = ys[0] * 16
         if t['kind'] == 'mover': top, low = top - 64, low + 64  # arriba y abajo se dirige
-        spots.append((xs[0] * 16, (xs[1] + t['w']) * 16, top, low, 'zip' if t['kind'] == 'zip' else 'cloud' if t['kind'] in ('cloud', 'puff') else 'ground', True))
+        spots.append((xs[0] * 16, (xs[1] + t['w']) * 16, top, low, 'zip' if t['kind'] in LIFTS else 'cloud' if t['kind'] in ('cloud', 'puff') else 'ground', True))
     wind = level.get('winds', [])
     gust = 1 + max((abs(w['vx']) for w in wind), default=0) / 576
     walls = []
@@ -98,6 +101,12 @@ def impossible(level, solid):
         while queue and not over:
             a = queue.pop()
             if any(reach(a, b) for b in after): over = True
+            if a[4] in ('zip', 'bubble', 'fast'):
+                for b in before:
+                    fast = b[:4] + ('fast', True)
+                    if fast not in seen and reach(a, b):
+                        seen.add(fast)
+                        queue.append(fast)
             for piece in pieces:
                 if piece not in seen and (reach(a, piece) or -(piece[3] - a[2]) < peak(JUMPS[a[4]][0]) and abs(piece[0] - a[1]) < 24):
                     seen.add(piece)

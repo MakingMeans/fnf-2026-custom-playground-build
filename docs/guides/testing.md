@@ -3,6 +3,18 @@
 Argumentos de línea de comandos del juego, scripts de prueba automática y lanzadores `.bat`.
 Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo sacado del código.
 
+## Teclas de prueba en las canciones (provisionales)
+
+Las pidió el usuario el 27/12/2026 para probar él, **también en la release**. `backend/TestKeys`; al acabar el juego se quitan (ese archivo y donde PlayState lo nombra).
+
+| Tecla | Qué hace |
+|---|---|
+| CTRL + R | Game over al momento, aunque un objeto o una carta salve la vida |
+| CTRL + T | El bot, encendido o apagado. La canción en la que se enciende **no cuenta**: ni nodo, ni estrellas, ni récord |
+| CTRL + Y | Más rápido: x1,5, x2, x3 y otra vez normal |
+
+Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11`, como si se pulsaran en esos segundos de la canción.
+
 ## Cómo se leen los argumentos
 
 - `Main.hx` lee `Sys.args()` y elige **un solo** arranque directo, en este orden (el primero que encaje gana):
@@ -48,7 +60,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-gaster-shop <tienda>` | Tienda de Gaster con `remember = false` (no apunta la visita). | solo debug | No |
 | `-gaster-shop <t> -forget` | Además borra la marca "ya visitada" de esa tienda. | solo debug | **Sí** (borra `gasterShops.<t>`) |
 | `-gaster-shop <t>` con `-shop-main`, `-shop-menu`, `-shop-buy [fila]`, `-shop-sell`, `-shop-pray`, `-shop-talk`, `-shop-duel [fila]`, `-shop-leave` | La tienda, ya en esa parte. `-shop-need <n>`: star power que hay; `-xp <n>`: EXP; `-shop-visits <n>`: visitas hechas; `-shop-fell`: como si ya se hubiera caído del puente de W12; `-shop-won`: como si ya se hubiera ganado a su dueño; `-teto-songs <n>`: canciones de Vocaloid superadas. `-duel-test <s>` y `-duel-lose <s>`: aceptado el reto, la canción empieza en ese segundo, con el bot (cuenta como ganar) o sin tocar nada. | solo debug | No |
-| `-platform <nivel>` | Un nivel de plataformas (`w1`, `w2`, `w4`, `w5`, `w8`, `w9`, `w10`, `wl`, `uprising`, `cataclysm`, `chaos`, `hakurei`). `-platform-solid <colores\|all>`: qué bloques están puestos; `-platform-at <columna>`: desde ahí; `-platform-tour`: nueve paradas de segundo y medio, de punta a punta (para capturas); `-platform-win <s>`: se pasa solo en ese segundo; `-platform-demo <json>`: se juega solo con una solución de `tools/platform_check/check.py` (`docs/specs/platforming.md`); con bloques puestos, la `<nivel>_todos.json`), y `-platform-speed <n>`, n veces más rápido. `-platform-file <json> -platform-edit`: lo que abre su editor (`niveles.bat`); se recarga al cambiar el archivo y F5 lo empieza otra vez. Las caídas y si se ha pasado, en el txt de las capturas. `-platform-pause <s>`: la pausa. `-platform-keys`: con `-platform-demo`, también las teclas de ayuda sobre BF. | solo debug | Apunta la carta o el nivel (no con `-mute` ni `-practice`) |
+| `-platform <nivel>` | Un nivel de plataformas (`w1`, `w2`, `w4`, `w5`, `w8`, `w9`, `w10`, `wl`, `uprising`, `cataclysm`, `chaos`, `hakurei`). `-platform-solid <colores\|all>`: qué bloques están puestos; `-platform-at <columna>`: desde ahí; `-platform-again`: como al volver a un interruptor ya pulsado; `-platform-tour`: nueve paradas de segundo y medio, de punta a punta (para capturas); `-platform-win <s>`: se pasa solo en ese segundo; `-platform-demo <json>`: se juega solo con una solución de `tools/platform_check/check.py` (`docs/specs/platforming.md`); con bloques puestos, la `<nivel>_todos.json`), y `-platform-speed <n>`, n veces más rápido. `-platform-file <json> -platform-edit`: lo que abre su editor (`niveles.bat`); se recarga al cambiar el archivo y F5 lo empieza otra vez. Las caídas y si se ha pasado, en el txt de las capturas. `-platform-pause <s>`: la pausa. `-platform-keys`: con `-platform-demo`, también las teclas de ayuda sobre BF. | solo debug | Apunta la carta o el nivel (no con `-mute` ni `-practice`) |
 | `-platform hakurei -platform-race [scene]` | Directo a la carrera contra Marisa; con `scene`, desde la puerta con alas. Con `-platform-demo`, la juega con la solución `<nombre>_carrera.json` de al lado |
 
 ## Capturas y pruebas automáticas
@@ -94,7 +106,9 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-enter [n]` | Con `-overworld` y `-mute`: BF entra solo en su nodo cuando lleva 1,5 s parado, `n` veces (al volver de la canción, otra vez). Con `-snap`, para ver el recorrido completo con su EXP. | solo debug | No (con `-mute`) |
 | `-inventory [n]` | Con `-shot`: pulsa la acción del inventario a los 1,5 s, con el cursor en la casilla `n`. `help:<n>`: en la página HELP, fila `n`. | solo debug | — |
 | `-storm <s>` | En W14, un rayo de la tormenta parado en ese segundo suyo (0,03 y 0,2 son los dos destellos). | solo debug, con `-mute` | No |
-| `-cursed-wins <n>` | Con `-cursed`: esas maldiciones llevan ya n canciones ganadas (a la tercera se van). | solo debug, con `-mute` | No |
+| `-inventory curse:<n>:offer\|ask\|do\|after`, `-offer <yes\|no>` | La ofrenda contra esa maldición: la lista, la pregunta, cómo sale (lo decide `-offer`) y lo que queda después. Con `-cursed` y `-items`. | solo debug, con `-mute` | No |
+| `-miss-clocks` | En las cuatro canciones de Sakuya, con `-botplay`: el bot falla los relojes, y solo los relojes, para ver el tiempo parado. | solo debug | No |
+| `-miss-knives` | Con el anterior: falla también los dos primeros cuchillos de cada reloj, para ver lo que quitan. | solo debug | No |
 | `-inventory curse:<n>`, `-cursed <id,id>`, `-no-slot` | La página CURSES del inventario, las maldiciones que se llevan y el hueco de carta sin comprar. | solo debug, con `-mute` | No |
 | `-curse <id,id>`, `-curseat <s>` | Maldiciones activas en la canción de la prueba, y a qué segundo caen el tajo y la vuelta de las flechas. | solo debug | No |
 | `-shop-pray [fila]` | La tienda de Gaster, directamente en PRAY y, con número, ese rezo. | solo debug, con `-mute` | No |
@@ -126,7 +140,7 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 | `-fakeout` | Overhead Erect (Whitty): fuerza la muerte falsa del game over (en partida sale 1 de cada 4096 veces). | debug y release | — |
 | `-spacemiss` | Violent y Vivacious (VS VAMP), Execution Clap y Fantasy Girl 01 (`SpaceNotes`) y Power Hour (se queda dormido): el bot no toca las notas de espacio (se ven la sangre y la vida que baja) y lo pulsado con `-press "dodge@N"` cuenta. | debug y release |
 | `-nododge` | Let There Be Light: no se esquiva ningún rayo. Atrocity, Paranoia, Powerscaling y Rempalago (`SpaceAttacks`): tampoco los huesos, los caparazones ni los golpes. Prey, Broken Reality, Crossed Out y su Nightmare (23/12/2026): el bot no salta, no ataca ni esquiva (con `-card brown` se ve lo que hace la carta; en debug, cada golpe sale en el log). SteamUnlocked: con botplay, Isaac no se aparta en la batalla (para ver que los golpes quitan vida). Termination: el bot solo esquiva las sierras que matan (las demás le dan: barra más corta, aturdido). Last Course y Chaos (23/12/2026): ni la lengua ni el láser. | con `-song steamunlocked` o `-song termination` | — |
-| Almas, hojas de dibujo y 6 teclas (24/12/2026) | `-nododge`: el bot del alma se queda quieto y recibe los golpes. `-autodraw <0-100>`: hasta dónde calca las hojas. Al cerrarse, el log dice los golpes del bot (`ALMA`) y la nota (`DIBUJO`). | solo debug | — |
+| Almas, hojas de dibujo y 6 teclas (24/12/2026) | `-nododge`: el bot del alma se queda quieto y recibe los golpes. `-autodraw <0-100>`: hasta dónde calca las hojas; `-scribble`, con `-autodraw`, garabatea toda la hoja en vez de calcar (debe suspender); `-sketch <nombre>`, el dibujo que sale en las que lo tengan. Al cerrarse, el log dice los golpes del bot (`ALMA`) y la nota (`DIBUJO`). | solo debug | — |
 | `-takekey` | Silly Billy y Sorry Missclick (23/12/2026): la llave escondida se coge sola cuando ya se ve (nada de ratón). | solo debug, con `-song` | — |
 | `-padclick` | Fatality, Silly Billy y Sorry Missclick (`PadCursor`, 23/12/2026): un stick inventado lleva el cursor del mando a lo que haya que coger o cerrar y hace clic encima (nada de mando ni ratón). | solo debug | — |
 | `-shop-need <n>` | Con `-gaster-shop`: lo de 1500 EXP o más pide ese star power (para ver lo cerrado; con `-fresh`, que no haya). | solo debug | — |
@@ -411,4 +425,4 @@ apunta `-recsound`, y una franja debajo del juego lleva los rótulos. Los vídeo
 - No grabar el evento `ray` en ventana con otra herramienta: mueve la ventana de verdad y se vería el escritorio. Aquí solo se graba el interior de la ventana.
 - **Una partida entera (26/12/2026)**: lo que graba `-beta-film` se monta con `python tools/video/partida.py trozos <carpeta> <trozos> "<título>" [--borrar]` (cada toma, a su mp4; se puede
   repetir mientras juega) y `python tools/video/partida.py unir <trozos> <salida.mp4> [toma-toma ...]`. Los rangos van en el orden en que se piden. Lo que pasa fuera del juego, con un cartel.
-- **Sin ventana (26/12/2026)**: `-platform-record <carpeta> <segundos>` graba desde dentro los niveles de plataformas y también el mapa (`-overworld <mundo> -event <id> -recsound <archivo> ...`), a unos 28 fotogramas por segundo. Ejemplo, con dos versiones de un evento en un solo vídeo: `.claude/videos/incendio.py` (local). Es lo que hay que usar: ninguna ventana en su pantalla.
+- **Sin ventana (26/12/2026)**: `-platform-record <carpeta> <segundos>` graba desde dentro los niveles de plataformas, las canciones (en `horas.txt`, junto a cada fotograma, el ms de la canción) y también el mapa (`-overworld <mundo> -event <id> -recsound <archivo> ...`), a unos 28 fotogramas por segundo. Ejemplo, con dos versiones de un evento en un solo vídeo: `.claude/videos/incendio.py` (local). Es lo que hay que usar: ninguna ventana en su pantalla.

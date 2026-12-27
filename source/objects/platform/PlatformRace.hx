@@ -28,7 +28,9 @@ class PlatformRace
 	static inline final AHEAD:Int = 3;
 	/** El marcador: por donde va, lo que mide y lo que se agrandan las cabezas. */
 	static inline final BAR_Y:Int = 40;
-	static inline final BAR_W:Int = 560;
+	static inline final BAR_W:Int = 500;
+	/** A la derecha del marcador. */
+	static inline final BAR_X:Float = 470;
 	static inline final HEAD:Int = 3;
 
 	/** Ya se ha visto la escena (empezada o acabada). */
@@ -101,7 +103,7 @@ class PlatformRace
 	/** El marcador va en la camara de los menus, debajo del velo: se crea cuando ya esta el resto. */
 	public function makeBar()
 	{
-		var left:Float = (FlxG.width - BAR_W) / 2;
+		var left:Float = BAR_X;
 		bar.push(new FlxSprite(left - 4, BAR_Y - 4).makeGraphic(BAR_W + 8, 14, FlxColor.BLACK));
 		bar.push(new FlxSprite(left, BAR_Y).makeGraphic(BAR_W, 6, FlxColor.WHITE));
 		for (name in ['head_marisa', 'head_bf'])
@@ -398,7 +400,7 @@ class PlatformRace
 		her.flipX = skid != 0 ? skid < 0 : !facing;
 		place(FlxMath.lerp(lastX, s.x, k) / 256 + PlatformWorld.WIDTH / 2, FlxMath.lerp(lastY, s.y, k) / 256 + PlatformWorld.HEIGHT);
 
-		var from:Float = spotX(), far:Float = goalX() - from, left:Float = (FlxG.width - BAR_W) / 2;
+		var from:Float = spotX(), far:Float = goalX() - from, left:Float = BAR_X;
 		for (i => at in [x(), middle()])
 		{
 			var share:Float = FlxMath.bound((at - from) / far, 0, 1);

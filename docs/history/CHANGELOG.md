@@ -560,3 +560,31 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 26/12/2026 | | Objetos: Skull duele el doble en Ursed, Somari y Prey; el menú previo avisa de la Wind-up Key donde no hace nada |
 | 26/12/2026 | | Danmaku: solo los dibujos de Touhou; fuera el ajuste «Danmaku Sprites» (los de antes, en `art/danmaku_original/`) |
 | 26/12/2026 | | Raymond contesta si te llamas Infemme, Tetoling o Spongephanes. Una partida nueva olvida también las escenas de castillo y las teclas aprendidas de las plataformas |
+| 26/12/2026 | | **Maldiciones**: se quitan ofreciendo un objeto corriente desde el inventario (falla el 15 %) o rezando; ya no al ganar tres canciones |
+| 26/12/2026 | | **Tiempo parado de Sakuya** al fallar un reloj, en sus cuatro canciones: colores del revés, todo quieto y cuatro cuchillos más. Night of Nights (Classic) tiene ahora diez relojes, y la nota del reloj es la de Trick or Trouble |
+| 26/12/2026 | | **Plataformas: el impulso de Celeste** al saltar de un bloque en marcha (también justo al llegar), los bloques que arrancan y los que caen con sus tiempos, y el tictac de los casetes solo cuando se ven. Su editor enseña hasta dónde se vuela |
+| 26/12/2026 | | **Plataformas, tras su W4**: el tronco ya no se atraviesa al caer en él, abajo baja por las corrientes de aire y la pluma vuela al doble de rápido (`docs/specs/platforming.md`) |
+| 26/12/2026 | | **Los límites de los niveles de plataformas, cubiertos con su terreno**, a los lados y por arriba, también en su editor (`docs/specs/platforming.md`) |
+| 26/12/2026 | | **Plataformas: BF se mueve como Mario en SMW** (coge carrera, resbala al parar, la caída crece), barras negras a los lados, marcador `BOYFRIEND x ∞`, fondos nítidos desde su hoja original, otra pose para el susto, sin ruido repetido del viento contra el techo, al volver a W4 BF ya no sale dentro del muro, y las banderas se encienden también volando con la pluma (`docs/specs/platforming.md`) |
+| 26/12/2026 | | **Mapa: la cámara se queda con BF al abrirse un camino**, también con un secreto o dos a la vez; solo se va en un evento (`docs/specs/overworld-map.md`). Y el logro Perfectionist pide un 99 % (antes 95 %) |
+| 26/12/2026 | | **Lo-Fight Erect y Overhead Erect**, con el chart «nightmare» del mod y dificultad 4 y 9. Los demás charts, comprobados: todos son el hard |
+| 26/12/2026 | | **Burbujas en ocho direcciones**, como en Celeste; su editor enseña las ocho salidas |
+| 26/12/2026 | | Las notas de las seis almas, reescritas para que suenen a personas que intentan escapar |
+| 26/12/2026 | | **Programa de Raymond**: se cierra solo con la key card buena y antes de la intro, solo se puede abrir cuando hace falta (si no, error) y, mientras se le espera, no se deja cerrar |
+| 26/12/2026 | | De sus pruebas de la release: «DRAW!» en grande antes de cada hoja de dibujo, Chocolate Milk dificultad 3 y Vanilla Milk 5, World Is Mine da un Super Mushroom y una frase del susto corregida |
+| 26/12/2026 | | **Hojas de dibujo**: llegan a medio hacer y se completa lo que falta (como en *Frickbear's 3*), con fumos en vez de los dibujos genéricos |
+| 26/12/2026 | | **Hojas de dibujo**: se calcan las imágenes de fumo, con la imagen clara debajo, y el cursor es el ratón de Windows (con mando, la flecha de No Party) en vez del lápiz |
+| 26/12/2026 | | Las hojas usan los quince dibujos de su Gemini (fumos y códigos): se repasa lo rojo con un lápiz gordo y cada hueco sale con uno al azar de dos o tres. El fumo enfadado de la web de la tienda, nuevo; el tutorial STAR POWER enseña a Raymond con su sprite de SMW |
+| 26/12/2026 | | Nueve hojas más con sus últimas imágenes (cuatro de códigos y cinco iconos): son 24, y cada hueco sale con una al azar de tres o cuatro |
+| 26/12/2026 | | Garabatear toda la hoja ya no puntúa en las secciones de dibujo: la tinta tiene que ir por lo rojo |
+| 26/12/2026 | | Dibujo: el aviso dice «TRACE THE RED LINES», una hoja en blanco quita el 55 % de la barra y puede matar, y al acabarse el tiempo se entrega sola con lo dibujado |
+| 26/12/2026 | | Bad Day, dificultad 6 (antes 5). Pasan a «completamente lista» Ursed, Lo-Fight, Poems n' Thorns, Parish, Weathergirl, Chocolate Milk, Vanilla Milk, World Is Mine y, tras jugarla en nightmare, Lo-Fight Erect (`docs/CANCIONES.md`) |
+| 26/12/2026 | | **Carta verde en Chocolate Milk**: quita también el cartel del altavoz (0:22) y la pantalla en negro con la risa (2:09 a 2:12), que tapaban las flechas |
+| 27/12/2026 | | Space Girl, Mortal Dash y Red Terror: el game over sale **centrado en BF** desde el primer momento, derecho y con el mismo zoom, muera donde muera (`GameOverSubstate.centeredZoom`). Red Terror y No Party, dificultad 5 (antes 4); High School Conflict, 3 (antes 2). **W1, listo**: High School Conflict y Red Terror pasan a «completamente lista» |
+| 27/12/2026 | | **Raymond**: el cuadro de texto le tapa siempre el corte de abajo, con cualquier cara y en cualquier pantalla (se veía al quitar la pantalla completa en Opciones), y al irse se va primero ella y después el cuadro (`objects/RaymondFace`, `docs/specs/raymond.md`) |
+| 27/12/2026 | | Carta café: candados nuevos, con el dibujo del usuario en buena resolución (también en Machine Love) |
+| 27/12/2026 | | **Plataformas**: marcador de *Petrifying Plumbers* (BF, vidas infinitas, monedas y puntos), el pilar con púas se ve entero desde donde sale y pincha por todo su largo, la flecha del bloque que se dirige sigue lo que se pulsa (parpadeaba) y la cola de la pluma se recoge sin pulsar nada (`docs/specs/platforming.md`) |
+| 27/12/2026 | | **Teclas de prueba** en las canciones, también en la release (provisionales): CTRL + R, game over; CTRL + T, bot; CTRL + Y, más rápido (`backend/TestKeys`) |
+| 27/12/2026 | | Fuera el Practice Mode de la pausa de las diez canciones de Doki Doki: desde el mapa se ganaba el nodo, con estrellas y EXP, sin poder morir |
+| 27/12/2026 | | **Cartas en Freeplay** (tecla C): una de las conseguidas, aparte de la del mapa (`FreeplayCardsSubState`, `Cards.freeplayCard`) |
+| 27/12/2026 | | **Plataformas**: agachado y saltando se baja por las que se suben desde abajo, y la tabla de los controles con las teclas del jugador, pieza nueva del editor (`PlatformBoard`) |

@@ -9,6 +9,7 @@ import flixel.util.FlxTimer;
 import lime.ui.KeyCode;
 import lime.ui.KeyModifier;
 import objects.RaymondDialogue;
+import objects.RaymondFace;
 import objects.UndertaleUI;
 import openfl.display.BitmapData;
 import openfl.display.BlendMode;
@@ -50,18 +51,8 @@ class RaymondState extends MusicBeatState
 	static inline final CARD_Y:Int = 344;
 	static inline final CARD_W:Int = 900;
 
-	/** Donde tiene la cara cada dibujo (los png van a 1,18), para que no salte de sitio al cambiar. */
-	static final FACE_X:Map<String, Float> = [
-		'neutral' => 247, 'confident' => 247, 'happy' => 250, 'surprised' => 250, 'confused' => 250, 'worried' => 250, 'angry' => 246,
-		'determined' => 252, 'defeated' => 252,
-		// los de GPT, ademas de los nueve de siempre (24/12/2026; .claude/raymond-gpt-24-12/herramientas/al_juego.py da estos numeros)
-		'crazed' => 271, 'shadow_eyes' => 271, 'shadow' => 271, 'stare' => 271, 'shocked' => 271, 'fumo' => 271, 'smug' => 269, 'mocking' => 262,
-		'furious' => 283, 'sinister' => 267, 'grab' => 300, 'innocent' => 259, 'gasp' => 288, 'puzzled' => 232, 'grin' => 257, 'fedup' => 259
-	];
-	/** Los que acaban antes que los demas: se les ve el corte por encima del cuadro. Un poco mas grandes y mas abajo (el usuario, 25/12/2026): [escala, y]. */
-	static final LOW:Map<String, Array<Float>> = ['innocent' => [1.14, 44], 'grin' => [1.14, 38]];
-	static inline final HER_SCALE:Float = 1.18;
 	static inline final HER_Y:Float = 8;
+	static inline final VISIT_Y:Float = -4;
 	static inline final RED:FlxColor = 0xFFFF4848;
 	static inline final GREEN:FlxColor = 0xFF6EF082;
 
@@ -128,7 +119,7 @@ class RaymondState extends MusicBeatState
 		add(words = new FlxTypedGroup<FlxText>());
 		add(her = new FlxSprite());
 		her.antialiasing = ClientPrefs.data.antialiasing;
-		for (face in FACE_X.keys()) Paths.image('raymond/$face'); // todas cargadas: que no se pare al cambiar de cara
+		for (face in RaymondFace.FACE_X.keys()) Paths.image('raymond/$face'); // todas cargadas: que no se pare al cambiar de cara
 		setFace('neutral');
 		her.visible = false;
 
@@ -262,7 +253,7 @@ class RaymondState extends MusicBeatState
 			case 'open_shop': Raymond.openShop();
 			case 'desktop': backend.Mischief.fillDesktop();
 			case 'close_box': // cierra ella la ventana de los candados
-				backend.OfferingBox.send('quit');
+				backend.OfferingBox.close();
 				sound('impact');
 			case 'soul_red': showSoul();
 			case 'soul_six': showSix();
@@ -285,10 +276,11 @@ class RaymondState extends MusicBeatState
 	{
 		if (face == null || face == '') return;
 		her.loadGraphic(Paths.image('raymond/$face'));
-		faceX = FACE_X.get(face) * HER_SCALE;
-		var low:Array<Float> = LOW.get(face);
-		faceSize = low != null && scene != 'visit' ? low[0] : 1;
-		faceY = low != null && scene != 'visit' ? low[1] : 0;
+		faceX = RaymondFace.faceX(face);
+		var low:Array<Float> = scene == 'visit' ? null : RaymondFace.LOW.get(face);
+		faceSize = low != null ? low[0] : 1;
+		faceY = low != null ? low[1] : 0;
+		faceY += RaymondFace.drop(face, (scene == 'visit' ? VISIT_Y : HER_Y) + faceY, faceSize, boxFrame()[0]); // el cuadro le tapa el corte
 	}
 
 	var faceX:Float = 0;
@@ -390,6 +382,20 @@ class RaymondState extends MusicBeatState
 		var music:FlxSound = FlxG.sound.music;
 		if (music != null && music.playing) music.fadeOut(fade, 0, _ -> music.stop());
 	}
+
+	/** Siempre que se va: primero ella y, un momento despues, su cuadro (el usuario, 27/12/2026). */
+	function vanish(?then:Void->Void)
+	{
+		her.visible = false;
+		dialogue.arrow = false;
+		delay(BOX_STAYS, function()
+		{
+			dialogue.visible = voice.visible = false;
+			dialogue.arrow = true;
+			if (then != null) then();
+		});
+	}
+	static inline final BOX_STAYS:Float = 0.35;
 
 	inline function delay(seconds:Float, then:Void->Void)
 		new FlxTimer().start(seconds, _ -> then());
@@ -608,6 +614,7 @@ class RaymondState extends MusicBeatState
 			return;
 		}
 		Raymond.phase = Raymond.BET;
+		backend.OfferingBox.close(); // la key card buena: su programa ya no hace falta (el usuario, 26/12/2026)
 		sound('power');
 		status.text = 'VALID';
 		status.color = fieldText.color = GREEN;
@@ -825,10 +832,9 @@ class RaymondState extends MusicBeatState
 	{
 		var last:Bool = Raymond.phase == Raymond.WON || Raymond.phase == Raymond.LAST_SONG;
 		Raymond.phase = last ? Raymond.LAST_SONG : Raymond.SONG;
-		dialogue.visible = false;
-		her.visible = false;
+		vanish();
 		stopMusic(0.5);
-		delay(0.9, function()
+		delay(0.9 + BOX_STAYS, function()
 		{
 			sound('noise');
 			dark.visible = true;
@@ -1031,7 +1037,7 @@ class RaymondState extends MusicBeatState
 		FlxTween.tween(small, {y: 604}, 0.7, {ease: FlxEase.sineInOut, type: PINGPONG});
 
 		herX = 520;
-		herY = -4;
+		herY = VISIT_Y;
 		her.visible = true;
 		var lines:Array<RaymondLine> = Raymond.visitLines();
 		setFace(lines[0].face);
@@ -1040,9 +1046,12 @@ class RaymondState extends MusicBeatState
 			dialogue.visible = true;
 			play(lines, function()
 			{
-				dialogue.visible = false;
-				dark.visible = true;
-				FlxTween.tween(dark, {alpha: 1}, 0.7, {onComplete: _ -> toTitle()});
+				dialogue.arrow = false;
+				FlxTween.tween(her, {alpha: 0}, 0.35, {onComplete: _ -> vanish(function()
+				{
+					dark.visible = true;
+					FlxTween.tween(dark, {alpha: 1}, 0.7, {onComplete: _ -> toTitle()});
+				})});
 			});
 		}});
 		playMusic(0.9);
@@ -1062,8 +1071,7 @@ class RaymondState extends MusicBeatState
 	{
 		say('iron_blue', function()
 		{
-			dialogue.visible = voice.visible = false;
-			her.visible = false;
+			vanish();
 			sound('impact');
 			dark.visible = true;
 			dark.alpha = 1;
@@ -1078,13 +1086,12 @@ class RaymondState extends MusicBeatState
 		var fromMap:Bool = RaymondCastles.fromMap;
 		RaymondCastles.done();
 		backend.Mischief.deskDone();
-		dialogue.visible = voice.visible = false;
-		her.visible = false;
+		vanish();
 		sound('noise');
 		dark.visible = true;
 		dark.alpha = 1;
 		stopMusic(0.6);
-		delay(0.8, fromMap ? OverworldState.backToOverworld : toTitle);
+		delay(0.8 + BOX_STAYS, fromMap ? OverworldState.backToOverworld : toTitle);
 	}
 
 	/** La maldicion que cae: su dibujo, su nombre y lo que hace, en el cuadro de las apuestas. */
@@ -1102,11 +1109,13 @@ class RaymondState extends MusicBeatState
 		}
 		var info = Curses.info(id);
 		addStakePart(UndertaleUI.box(STAKES_X, STAKES_Y, 500, 380));
-		var icon:FlxSprite = objects.CurseEffects.icon(0, STAKES_Y + 40, id, 9);
+		// como se quita, a la vista desde que cae (el usuario, 26/12/2026)
+		addStakePart(UndertaleUI.text(STAKES_X + 20, STAKES_Y + 332, 460, 'Offer it an item to lift it.', UndertaleUI.GRAY, CENTER, 24, UndertaleUI.HUD_FONT));
+		var icon:FlxSprite = objects.CurseEffects.icon(0, STAKES_Y + 30, id, 9);
 		icon.x = STAKES_X + (500 - icon.width) / 2;
 		addStakePart(icon);
-		addStakePart(UndertaleUI.text(STAKES_X, STAKES_Y + 208, 500, info.name, 0xFFC78CFF, CENTER, 48));
-		addStakePart(UndertaleUI.text(STAKES_X + 24, STAKES_Y + 276, 452, info.text, FlxColor.WHITE, CENTER, 32));
+		addStakePart(UndertaleUI.text(STAKES_X, STAKES_Y + 188, 500, info.name, 0xFFC78CFF, CENTER, 48));
+		addStakePart(UndertaleUI.text(STAKES_X + 24, STAKES_Y + 250, 452, info.text, FlxColor.WHITE, CENTER, 32));
 	}
 
 	/**

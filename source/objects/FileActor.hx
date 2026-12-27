@@ -54,6 +54,7 @@ class FileActor extends FlxSprite
 				setGraphicSize(0, 440);
 				updateHitbox();
 				setPosition(at - width / 2, floor - height);
+				y += RaymondFace.drop(name == '' ? 'neutral' : name, y, scale.y, floor + 10); // el corte, detras del borde de abajo
 			case 'tetoling':
 				TetolingSkin.wear(this, TetolingSkin.another(), at, floor, 400);
 			default:

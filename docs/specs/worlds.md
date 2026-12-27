@@ -152,7 +152,7 @@ Lo eligió el usuario (`docs/PLAN_W1.md`). 27 estrellas con la del interruptor (
 | `w1-3` | Poems n' Thorns | — | Un 1-Up (25/12/2026), para llegar con ayuda a Ursed |
 | `w1-4` | Weathergirl (hasta el 23/12/2026, Miku) | Más del 90 % de precisión; con la carta morada | La nota TEAL TWINTAILS, que abre Miku (`codes.md`) |
 | `w1-5` | Chocolate Milk | Superar el remix, Vanilla Milk; más del 95 % de precisión (jugando cualquiera de las dos) | Sunky's Cereal |
-| `w1-6` | World Is Mine | — | Otro 1-Up (25/12/2026: Bad Day es la única salida de W1 y antes no hay tienda) |
+| `w1-6` | World Is Mine | — | Un Super Mushroom, el rojo (él, 26/12/2026; del 25 al 26/12, otro 1-Up) |
 | `castillo-final` | No Party (hasta el 23/12/2026, Let There Be Light, que va en W13) | El danmaku; todas las palabras con 80 o más (`dodge` con id `words`); menos de 15 fallos | — |
 | `w1-7` | Ursed | Ganar con solo medio corazón (`hearts` 0,5) | — |
 | `w1-8` | Bad Day | Encontrar la llave secreta; más del 80 % de precisión | Camino secreto a `w1-9`, y de ahí a W6 |

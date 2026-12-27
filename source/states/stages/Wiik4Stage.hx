@@ -2,6 +2,7 @@ package states.stages;
 
 import flixel.text.FlxText;
 import objects.Note;
+import states.stages.objects.SakuyaNotes;
 
 /**
  * Night of Nights (Classic) (FNF 2024 Copy-Paste, Psych 0.7.2h; tools/ports/copy_paste.py), escenario "wiik4": Sakuya sobre
@@ -10,6 +11,8 @@ import objects.Note;
  *    de 0,1 y otros 0,003 si queda mas de 0,4).
  *  - INTRO.lua: el rotulo "A classic - Night Of Nights" entra por la derecha al empezar la musica y se va a los 5 s.
  *  - Evento badapplelol (fondo blanco y todos en negro).
+ *  - Los relojes de Sakuya (26/12/2026, pedidos por el usuario; en el mod no los hay): diez de las flechas del chart, y la parada del
+ *    tiempo de las otras tres (objects/SakuyaNotes). Aqui el cuchillo quita menos, que la vida ya anda baja por lo que quita ella.
  *  - El texto del combo y los eventos Set Cam Zoom y Cinematics son los de CopyPasteStage.
  * Cambio respecto al mod: al volver de badapplelol, la barra de vida recupera sus dos colores (en el mod se quedaba blanca
  * entera hasta el final, porque tenia de blanco las dos mitades).
@@ -19,6 +22,7 @@ import objects.Note;
 class Wiik4Stage extends CopyPasteStage
 {
 	static inline final KEY:String = 'copy-paste';
+	static inline final KNIFE_HURT:Float = 0.4;
 
 	var rocks:Array<FlxSprite>;
 	var rocksY:Array<Float>;
@@ -26,18 +30,23 @@ class Wiik4Stage extends CopyPasteStage
 	var banner:FlxSprite;
 	var bannerText:FlxText;
 	var tints:Array<FlxTween>;
+	var sakuya:SakuyaNotes;
+	/** Lo que llevan las rocas de retraso por el tiempo parado, en ms. */
+	var lost:Float;
 
 	override function create()
 	{
 		super.create();
 		tints = [];
 		play.songCard = false; // el rotulo es el del mod
+		lost = 0;
 		useCinematics();
 	}
 
 	override function createPost()
 	{
 		super.createPost();
+		sakuya = new SakuyaNotes([], KNIFE_HURT, 0.08);
 		rocks = [for (name in ['rightrock', 'leftrock']) play.variables.get(name)];
 		// en el JSON van recortadas: lo que suman a la y del mod (600)
 		rocksY = [for (rock in rocks) rock.y - 600];
@@ -82,12 +91,33 @@ class Wiik4Stage extends CopyPasteStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
-		if (!play.paused) moveRocks();
+		sakuya.update();
+		if (play.paused) return;
+		if (sakuya.stopped) lost += elapsed * 1000;
+		else moveRocks();
+	}
+
+	override function goodNoteHit(note:Note)
+	{
+		super.goodNoteHit(note);
+		sakuya.hit(note);
+	}
+
+	override function noteMiss(note:Note)
+	{
+		super.noteMiss(note);
+		sakuya.miss(note);
+	}
+
+	override function destroy()
+	{
+		if (sakuya != null) sakuya.destroy();
+		super.destroy();
 	}
 
 	function moveRocks()
 	{
-		var beat:Float = Conductor.songPosition / 5000 * (Conductor.bpm / 60);
+		var beat:Float = (Conductor.songPosition - lost) / 5000 * (Conductor.bpm / 60);
 		for (i => rock in rocks) rock.y = rocksY[i] + 200 + 100 * Math.sin(beat * Math.PI);
 	}
 

@@ -124,19 +124,18 @@ class RaymondFallState extends RaymondState
 		FlxTween.tween(her, {alpha: 1}, 0.9);
 		FlxTween.num(RaymondState.HER_Y + 34, RaymondState.HER_Y, 0.9, {ease: FlxEase.quadOut}, value -> herY = value);
 		dialogue.visible = true;
-		play(Raymond.lines('fall').concat(backend.Mischief.wallpaperLines()).concat(Raymond.lines('fall_plan')), vanish);
+		play(Raymond.lines('fall').concat(backend.Mischief.wallpaperLines()).concat(Raymond.lines('fall_plan')), lightsOut);
 	}
 
-	/** Se apaga todo. */
-	function vanish()
+	/** Se apaga todo: ella y, despues, su cuadro. */
+	function lightsOut()
 	{
-		dialogue.visible = false;
+		dialogue.arrow = false;
 		stopMusic(0.7);
 		FlxTween.tween(her, {alpha: 0}, 0.8);
 		FlxTween.num(1, 0, 0.8, {onComplete: function(_)
 		{
-			her.visible = false;
-			delay(1.1, callBuggy.bind('fall_buggy'));
+			vanish(() -> delay(0.8, callBuggy.bind('fall_buggy')));
 		}}, value -> starAlpha = value);
 	}
 

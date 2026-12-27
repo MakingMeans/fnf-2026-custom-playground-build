@@ -108,6 +108,7 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 
 ### Game over y pausa
 - `GameOverSubstate.custom:GameOverCustom` (null = normal). Lo pone el escenario; `resetVariables()` lo vuelve a null.
+- `GameOverSubstate.centeredZoom:Float` (0 = la cámara de siempre): BF centrado desde el primer momento, sin giro y con ese zoom. Lo pone el escenario (Funky Murder Night).
   GameOverSubstate llama a `custom.create()` (tras crear personaje y música), `update()`, `canConfirm()` (ACCEPT),
   `confirm()`, `leave()` (BACK) y usa `autoLoop` (false = la clase propia lanza `sub.startDeathLoop()`),
   `endFadeDelay` / `endFadeTime` (por defecto 0,7 / 2 s).

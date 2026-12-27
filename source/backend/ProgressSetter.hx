@@ -84,7 +84,7 @@ class ProgressSetter
 		'raymondFinale', 'raymondParked', 'raymondBad1', 'raymondBad2', 'raymondBad3', 'raymondBad4', 'raymondBad5', 'raymondGood', 'raymondCheated', 'raymondYouAre', 'raymondTriesYouAre', 'creditsSeen', // su final (backend/RaymondFinale)
 		'platformsDone', 'platformEvents', 'platformKeys', // los niveles de plataformas de los castillos, lo que hace Raymond en ellos y las teclas ya explicadas
 		'mapEvents', 'mapHints', 'mapFlag', // los eventos vistos, las pistas dadas y la banderita del mapa (25/12/2026)
-		'curses', 'curseWins', 'curseLast', 'cursedCard', 'cardUses', 'shopWon', 'shopVisits', 'shopAsked', 'shopKeepsake', 'shopChapters', // las maldiciones y las cuatro tiendas (24/12/2026)
+		'curses', 'curseWins', 'curseLast', 'offeringTold', 'cursedCard', 'cardUses', 'shopWon', 'shopVisits', 'shopAsked', 'shopKeepsake', 'shopChapters', // las maldiciones y las cuatro tiendas (24/12/2026)
 		'characterFiles', 'fileHurt', 'fileGrudge', // los archivos de personaje (25/12/2026, backend/CharacterFiles)
 		// lo que hace el jugador por su cuenta (backend/PlayerActs)
 		'leftAt', 'leftShop', 'raymondClosed', 'leftSongs', 'leftVisits', 'raymondLetters', 'raymondCopies', 'raymondGifts', 'deskSeen', 'deskGone', 'pictureSeen',

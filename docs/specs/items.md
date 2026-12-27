@@ -9,7 +9,7 @@ vez**, también iguales; las cartas van aparte (`cards.md`). Solo valen en las c
 
 | Objeto | Qué hace | De dónde sale | Se vende por |
 |---|---|---|---|
-| **1-Up** (`one_up`; el hongo de SMW en verde, desde el 20/12/2026) | Al ir a perder, sigue con media vida y 2 s sin poder perderla. Una vez | Tiendas de Gaster e Infemme, 450 EXP. Los dos primeros los regalan Poems n' Thorns y World Is Mine (W1, desde el 25/12/2026), para llegar con ayuda a Ursed y a Bad Day | 75 |
+| **1-Up** (`one_up`; el hongo de SMW en verde, desde el 20/12/2026) | Al ir a perder, sigue con media vida y 2 s sin poder perderla. Una vez | Tiendas de Gaster e Infemme, 450 EXP. El primero lo regala Poems n' Thorns (W1, desde el 25/12/2026), para llegar con ayuda a Ursed; World Is Mine da un Super Mushroom (él, 26/12/2026) | 75 |
 | **Sunky's Cereal** (`sunky_cereal`) | Cura el 2 % de la vida cada segundo | Todas las estrellas de Chocolate Milk (W1). Único | 540 |
 | **Tarnished Oil** (`tarnished_oil`) | Cada nota cura un 35 % más | Todas las estrellas de Red Terror (W1). Único | 390 |
 | **Paracetamol** (`paracetamol`) | Una vez: cuando la vida baja al 20 % o menos, sube al 60 % (`itemsHealth`, antes que el Starman; solo donde la vida es la barra) | Todas las estrellas de Paracetamol (W2, castillo). Único | 516 (el doble de su EXP, 258; antes 442 con la dificultad 3) |
@@ -108,6 +108,7 @@ dibujo es el sprite de SMW tal cual (`art/overworld_source/sprites/smw_objects/`
 
 - La EXP fija (P-Switch, Gray P-Switch, bayas rosa y verde, `Items.bonusXP`) se suma aparte: las monedas, la calavera y la de dos caras no la tocan.
 - Los que curan o protegen la barra (Super Mushroom, Starman, Fire Flower, Red Berry) no hacen nada en las canciones con vida propia (`itemHealRate` = 0).
+- **Cualquier objeto corriente sirve de ofrenda** contra una maldición (26/12/2026; `Curses.offer`, `curses.md`): se pierde, y falla el 15 % de las veces. Los que se consiguen una sola vez (`unique`) no se ofrecen.
 - La **llave** de Bad Day (`stages/SuperBad`) es la de SMW (`images/items/key.png`) y la **nota** con un código, el bloque de mensaje de SMW.
 Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se gaste, se tire, se venda o se reinicie el mundo.
 

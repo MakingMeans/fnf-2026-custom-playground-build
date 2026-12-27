@@ -129,24 +129,25 @@ const CASILLAS = [
   ...Object.entries(COLOR).map(([k, c]) => [k, 'Bloque ' + NOMBRE[c], `Solo se pisa si el jugador ya ha pulsado el interruptor ${NOMBRE[c]}.`])];
 const PIEZAS = {
   slide: ['Plataforma que va y viene', 'Arrastra su sombra para decir hasta dónde llega.', {w: 3, dx: 5, dy: 0, period: 260, phase: 0}],
-  crumble: ['Suelo que cede', 'Se cae al poco de pisarlo y vuelve a salir.', {w: 3}],
+  crumble: ['Suelo que cede', 'Se cae al poco de pisarlo y vuelve a salir. Agachado y saltando se baja por él, como por todo lo que se sube desde abajo.', {w: 3}],
   log: ['Tronco', 'Se hunde con el peso de BF.', {w: 3}],
   bridge: ['Puente de tablas', 'Quieto, hasta que Raymond lo corta (se elige en los datos del nivel) y se cae tabla a tabla.', {w: 8}],
-  fall: ['Bloque que se cae', 'Tiembla al pisarlo y se cae entero. Si cae encima, aplasta.', {w: 3, h: 2}],
-  zip: ['Bloque que arranca', 'Al pisarlo sale de golpe hasta su sombra. Saltando en marcha se llega muy lejos.', {w: 3, dx: 8, dy: 0}],
+  fall: ['Bloque que se cae', 'Tiembla al pisarlo (0,6 s; si te bajas antes, 0,2) y se cae entero hasta dar con suelo. Si cae encima, aplasta.', {w: 3, h: 2}],
+  zip: ['Bloque que arranca', 'Al pisarlo sale de golpe hasta su sombra. Saltando cuando va lanzado, o justo al llegar, sales con su velocidad: elígelo y verás hasta dónde (la línea amarilla). Es macizo, y varios pegados con el mismo recorrido van como uno solo.', {w: 3, dx: 8, dy: 0}],
   mover: ['Bloque con flecha', 'Se monta, avanza solo hasta su sombra y se dirige con arriba y abajo.', {w: 3, dx: 10}],
   cloud: ['Nube azul', 'Se hunde y sube: saltando cuando sube se llega muy alto.', {w: 2}],
   puff: ['Nube rosa', 'Aguanta una sola vez.', {w: 2}],
   crystal: ['Cristal', 'Da un salto más en el aire.', {w: 1}],
-  bubble: ['Burbuja', 'Mete a BF y lo dispara hacia donde se pulse.', {w: 1}],
-  feather: ['Pluma', 'BF vuela un rato hecho una bola.', {w: 1}],
+  bubble: ['Burbuja', 'Mete a BF y lo dispara hacia donde se pulse, en ocho direcciones (sin pulsar nada, hacia arriba). Elígela y verás hasta dónde llega en cada una.', {w: 1}],
+  feather: ['Pluma', 'BF vuela casi 3 segundos hecho una bola, a una vez y media lo que corre.', {w: 1}],
   creep: ['Suelo que solo se pisa una vez', 'Al dejarlo le salen tentáculos, y tocarlos mata. Va en la casilla del suelo, no encima.', {w: 3}],
   key: ['Llave', 'Abre una puerta cerrada.', {w: 1}],
   lock: ['Puerta cerrada', 'Se abre con una llave. Ocupa dos por dos.', {w: 2, h: 2}],
   touch: ['Interruptor', 'Al tocar todos los de su grupo se abre la compuerta de ese grupo.', {w: 1, group: 1}],
   gate: ['Compuerta', 'Se desliza hasta su sombra cuando se tocan los interruptores de su grupo.', {w: 2, h: 3, dx: 0, dy: -3, group: 1}],
   skewer: ['Pilar con púas', 'Cae de golpe hasta su sombra y vuelve despacio. Tocarlo mata. Con la sombra por encima, sale del suelo.', {w: 3, h: 6, dy: 5, period: 190, phase: 0}],
-  press: ['Bloque con cara', 'Como el pilar, pero es sólido: solo mata si aplasta contra algo.', {w: 3, h: 3, dx: 0, dy: 4, period: 190, phase: 0}]
+  press: ['Bloque con cara', 'Como el pilar, pero es sólido: solo mata si aplasta contra algo.', {w: 3, h: 3, dx: 0, dy: 4, period: 190, phase: 0}],
+  board: ['Tabla de los controles', 'Enseña las teclas que tenga puestas el jugador, o los botones de su mando. Se ve detrás de todo y no se toca: ponla donde no la tape el suelo.', {w: 15, h: 6}]
 };
 const LIMITES = {slide: [2, 5], crumble: [2, 5], log: [2, 5], bridge: [3, 60], fall: [1, 12, 1, 8], zip: [2, 6], mover: [2, 6], creep: [1, 40], gate: [1, 12, 1, 12], skewer: [3, 3, 2, 40], press: [2, 6, 2, 6]};
 
@@ -223,13 +224,15 @@ function casete(g, char, x, y, iz, de, ar, ab) {
 }
 const en = (x, y) => nivel.rows[y]?.[x] ?? '';
 const llenos = () => $('p-llenos')?.value == 'todos' ? DATOS.colores : $('p-llenos')?.value == 'negro' ? ['black'] : [];
+const BORDE = 3; // las casillas de tierra que se ven alrededor: son el limite, no se editan
 function pintaTerreno() {
-  const alto = nivel.rows.length, ancho = nivel.rows[0].length, c = lienzoDe(ancho * T, alto * T), g = c.getContext('2d'), arte = img('platform/' + nivel.theme);
+  const alto = nivel.rows.length, ancho = nivel.rows[0].length, c = lienzoDe((ancho + BORDE * 2) * T, (alto + BORDE) * T), g = c.getContext('2d'), arte = img('platform/' + nivel.theme);
   if (!arte) return null;
-  const tierra = (x, y) => y >= alto || y >= 0 && en(Math.max(0, Math.min(ancho - 1, x)), y) == '#';
+  const tierra = (x, y) => x < 0 || x >= ancho || y < 0 || en(x, Math.min(alto - 1, y)) == '#'; // fuera del nivel, tierra, como en el juego (por abajo no)
+  g.translate(BORDE * T, BORDE * T);
   for (const h of nivel.hills || []) pintaColina(g, arte, h, alto);
-  for (let y = 0; y < alto; y++) for (let x = 0; x < ancho; x++) {
-    const q = en(x, y), px = x * T, py = y * T;
+  for (let y = -BORDE; y < alto; y++) for (let x = -BORDE; x < ancho + BORDE; x++) {
+    const q = x < 0 || x >= ancho || y < 0 ? '#' : en(x, y), px = x * T, py = y * T;
     if (q == '#') {
       trozoTierra(g, arte, px, py, tierra(x - 1, y), tierra(x + 1, y), tierra(x, y - 1), tierra(x, y + 1));
       for (let qy = 0; qy < 2; qy++) for (let qx = 0; qx < 2; qx++) {
@@ -281,6 +284,7 @@ function dibuja(g, t) {
     }
     case 'zip': return pieza(g, c, `zip${Math.max(2, Math.min(6, t.w))}_`, x, y);
     case 'crystal': case 'key': return pieza(g, c, t.kind, x, y);
+    case 'board': { const a = img('platform/board'); if (a) g.drawImage(a, x, y + 8); return; }
     case 'bubble': case 'feather': return pieza(g, c, t.kind, x - 8, y - 8);
     case 'cloud': case 'puff': return pieza(g, c, t.kind, x - 8, y - 5);
     case 'lock': return pieza(g, c, 'lock', x - 32, y - 16);
@@ -314,19 +318,19 @@ function cuadro() {
   if (!nivel) return;
   const W = marco.clientWidth, H = marco.clientHeight, alto = nivel.rows.length, ancho = nivel.rows[0].length;
   if (lienzo.width != W || lienzo.height != H) { lienzo.width = W; lienzo.height = H; }
-  $('suelo').style.width = ancho * T * zoom + 'px'; $('suelo').style.height = alto * T * zoom + 'px';
+  $('suelo').style.width = (ancho + BORDE * 2) * T * zoom + 'px'; $('suelo').style.height = (alto + BORDE) * T * zoom + 'px';
   terreno ??= pintaTerreno();
   G.setTransform(1, 0, 0, 1, 0, 0);
   G.imageSmoothingEnabled = false;
   G.fillStyle = '#0c0b10'; G.fillRect(0, 0, W, H);
   const cielo = img(`platform/backs/${nivel.back}_sky`); // quieto, como en el juego
   if (cielo) { const k = Math.max(W / cielo.width, H / cielo.height); G.globalAlpha = .55; G.drawImage(cielo, 0, 0, cielo.width * k, cielo.height * k); G.globalAlpha = 1; }
-  G.setTransform(zoom, 0, 0, zoom, -Math.round(marco.scrollLeft), -Math.round(marco.scrollTop));
-  G.fillStyle = '#0c0b10'; G.fillRect(ancho * T, 0, 9999, alto * T + 9999); G.fillRect(0, alto * T, ancho * T, 9999);
-  G.save(); G.beginPath(); G.rect(0, 0, ancho * T, alto * T); G.clip();
+  G.setTransform(zoom, 0, 0, zoom, BORDE * T * zoom - Math.round(marco.scrollLeft), BORDE * T * zoom - Math.round(marco.scrollTop));
+  G.fillStyle = '#0c0b10'; G.fillRect((ancho + BORDE) * T, -BORDE * T, 9999, alto * T + 9999); G.fillRect(-BORDE * T, alto * T, (ancho + BORDE * 2) * T, 9999);
+  G.save(); G.beginPath(); G.rect(-BORDE * T, -BORDE * T, (ancho + BORDE * 2) * T, (alto + BORDE) * T); G.clip();
   const piezas = nivel.things;
   for (const t of piezas) if (t.kind == 'skewer') dibuja(G, t);
-  if (terreno) G.drawImage(terreno, 0, 0);
+  if (terreno) G.drawImage(terreno, -BORDE * T, -BORDE * T);
   const frente = nivel.front && img('platform/front_' + nivel.front);
   for (const t of piezas) if (t.kind != 'skewer') dibuja(G, t);
   if (frente) { G.globalAlpha = .8; for (let x = 0; x < ancho * T; x += frente.width) G.drawImage(frente, x, alto * T - frente.height); G.globalAlpha = 1; }
@@ -356,6 +360,8 @@ function cuadro() {
   if (elegido) {
     const c = elegido.vx != null ? elegido : 'kind' in elegido ? cajaDe(elegido) : {...elegido, h: alto - elegido.y};
     marca(c, '#f2b84b');
+    if (elegido.kind == 'zip') vuelo(elegido);
+    if (elegido.kind == 'bubble') disparos(elegido);
     for (const a of asas()) { G.fillStyle = a.que == 'llega' ? '#8fb8ff' : '#f2b84b'; G.fillRect(a.x * T - 4 / zoom, a.y * T - 4 / zoom, 8 / zoom, 8 / zoom); }
   }
   if (zona) { G.fillStyle = '#8fb8ff22'; G.fillRect(zona.x * T, zona.y * T, zona.w * T, zona.h * T); marca(zona, '#8fb8ff'); }
@@ -380,13 +386,35 @@ function flecha(x1, y1, x2, y2, color) {
   const a = Math.atan2(y2 - y1, x2 - x1); G.strokeStyle = color; G.lineWidth = 1.2; G.beginPath(); G.moveTo(x1, y1); G.lineTo(x2, y2);
   for (const d of [2.6, -2.6]) { G.moveTo(x2, y2); G.lineTo(x2 + Math.cos(a + d) * 5, y2 + Math.sin(a + d) * 5); } G.stroke();
 }
-/** Hasta donde llega un salto desde el borde de esa casilla: corriendo (amarillo) y andando (blanco), a los dos lados. Los numeros, de PlatformWorld. */
+/** Hasta donde llega un salto desde el borde de esa casilla: a toda carrera (naranja), corriendo (amarillo) y andando (blanco), a los dos lados. Los numeros, de PlatformWorld. */
+const cae = v => v < 1024 ? Math.min(1024, v + 48) : Math.min(1408, v + 12); // lo que gana en cada paso, sin soltar el salto
 function salto(p) {
-  for (const [vx, vy, color] of [[576, 1434, '#f2b84b'], [320, 1370, '#ffffffaa']]) for (const lado of [1, -1]) {
+  for (const [vx, vy, color] of [[768, 1482, '#ff8a4c'], [576, 1434, '#f2b84b'], [320, 1370, '#ffffffaa']]) for (const lado of [1, -1]) {
     let x = (p.x + (lado > 0 ? 1 : 0)) * T * 256, y = p.y * T * 256, v = -vy;
     G.strokeStyle = color; G.lineWidth = 1; G.beginPath(); G.moveTo(x / 256, y / 256);
-    for (let i = 0; i < 120 && y < (p.y + 8) * T * 256; i++) { x += vx * lado; y += v; v = Math.min(1024, v + 48); G.lineTo(x / 256, y / 256); }
+    for (let i = 0; i < 120 && y < (p.y + 8) * T * 256; i++) { x += vx * lado; y += v; v = cae(v); G.lineTo(x / 256, y / 256); }
     G.stroke();
+  }
+}
+/** Hasta donde se vuela saltando de un bloque que arranca justo al llegar, corriendo hacia donde va y sin soltar el salto. Los numeros, de PlatformWorld (LIFT_SIDE, LIFT_UP, ZIP_GO). */
+function vuelo(t) {
+  const fin = d => (d || 0) * T * 256 * Math.PI / 2 / 30, lados = t.dx ? [Math.sign(t.dx)] : [1, -1];
+  for (const lado of lados) {
+    const vx = lado * 576 + limita(fin(t.dx), -1000, 1000); let v = -1434 + limita(fin(t.dy), -880, 0);
+    let x = (t.x + (t.dx || 0) + t.w / 2) * T * 256, y = (t.y + (t.dy || 0)) * T * 256;
+    G.strokeStyle = '#f2b84b'; G.lineWidth = 1; G.setLineDash([4, 3]); G.beginPath(); G.moveTo(x / 256, y / 256);
+    for (let i = 0; i < 260 && y < nivel.rows.length * T * 256; i++) { x += vx; y += v; v = cae(v); G.lineTo(x / 256, y / 256); }
+    G.stroke(); G.setLineDash([]);
+  }
+}
+/** Por donde va BF al salir de una burbuja, en las ocho direcciones, sin tocar nada mas. Los numeros, de PlatformWorld (DASH, DASH_SIDE, DASH_UP, DASH_SLANT). */
+function disparos(t) {
+  for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) {
+    if (!a && !b) continue;
+    const parte = a && b ? .707 : 1, vx = a * 1120 * parte; let v = b ? b * 1340 * parte : -268, x = (t.x + .5) * T * 256, y = (t.y + .5) * T * 256;
+    G.strokeStyle = '#f2b84b'; G.lineWidth = 1; G.setLineDash([4, 3]); G.beginPath(); G.moveTo(x / 256, y / 256);
+    for (let i = 0; i < 75 && y < nivel.rows.length * T * 256; i++) { x += vx; y += v; if (i >= 14) v = cae(v); G.lineTo(x / 256, y / 256); }
+    G.stroke(); G.setLineDash([]);
   }
 }
 function muestra(g, q, x, y) {
@@ -446,10 +474,12 @@ function asas() {
   return l;
 }
 function sitio(e) {
-  const r = lienzo.getBoundingClientRect(), fx = (e.clientX - r.left + marco.scrollLeft) / zoom / T, fy = (e.clientY - r.top + marco.scrollTop) / zoom / T;
+  const r = lienzo.getBoundingClientRect(), fx = (e.clientX - r.left + marco.scrollLeft) / zoom / T - BORDE, fy = (e.clientY - r.top + marco.scrollTop) / zoom / T - BORDE;
   return {fx, fy, x: Math.floor(fx), y: Math.floor(fy)};
 }
 const limita = (v, a, b) => Math.max(a, Math.min(b, v));
+const alBorde = p => ({x: limita(p.x, 0, nivel.rows[0].length - 1), y: limita(p.y, 0, nivel.rows.length - 1)});
+const fuera = p => p.x < 0 || p.y < 0 || p.x >= nivel.rows[0].length || p.y >= nivel.rows.length;
 
 lienzo.addEventListener('contextmenu', e => e.preventDefault());
 lienzo.addEventListener('pointerdown', e => {
@@ -458,7 +488,8 @@ lienzo.addEventListener('pointerdown', e => {
   const p = raton = sitio(e);
   lienzo.setPointerCapture(e.pointerId);
   if (e.button == 1 || e.altKey) { gesto = {que: 'mano', x: e.clientX, y: e.clientY, sx: marco.scrollLeft, sy: marco.scrollTop}; e.preventDefault(); return; }
-  if (esperando) { esperando = false; botones(); prueba(p.x); return; }
+  if (esperando) { esperando = false; botones(); prueba(alBorde(p).x); return; }
+  if (fuera(p) && modo == 'pincel' && pincel.pieza) return; // el borde no se edita
   const antes = foto();
   if (e.button == 2 || modo == 'borrar') {
     if (e.shiftKey) { gesto = {que: 'cuadro', desde: p, antes, q: '.'}; return; }
@@ -495,7 +526,7 @@ lienzo.addEventListener('pointermove', e => {
   if (!nivel) return;
   const p = raton = sitio(e), g = gesto;
   $('pie').hidden = false;
-  $('pie').textContent = `columna ${p.x}, altura ${nivel.rows.length - 1 - p.y}`;
+  $('pie').textContent = fuera(p) ? 'el borde del nivel: es tierra y no se edita' : `columna ${p.x}, altura ${nivel.rows.length - 1 - p.y}`;
   if (g) {
     const dx = Math.round(p.fx - g.fx), dy = Math.round(p.fy - g.fy);
     if (g.que == 'mano') { marco.scrollLeft = g.sx + g.x - e.clientX; marco.scrollTop = g.sy + g.y - e.clientY; }
@@ -512,7 +543,7 @@ lienzo.addEventListener('pointermove', e => {
       if (!('kind' in elegido)) terreno = null;
     }
     else if (g.que == 'llega') { const c = PIEZAS[elegido.kind][2]; if ('dx' in c) elegido.dx = g.de.dx + dx; if ('dy' in c) elegido.dy = g.de.dy + dy; }
-    else if (g.que == 'zona') zona = entre(g.desde, p);
+    else if (g.que == 'zona') zona = entre(alBorde(g.desde), alBorde(p));
     else if (g.que == 'mueve-zona') { g.dx = p.x - g.x; g.dy = p.y - g.y; }
   }
   pinta();
@@ -540,7 +571,7 @@ function acerca(z, e) {
   const r = marco.getBoundingClientRect(), mx = e ? e.clientX - r.left : r.width / 2, my = e ? e.clientY - r.top : r.height / 2;
   const x = (marco.scrollLeft + mx) / zoom, y = (marco.scrollTop + my) / zoom;
   zoom = z; $('zoom').value = z;
-  $('suelo').style.width = nivel.rows[0].length * T * zoom + 'px'; $('suelo').style.height = nivel.rows.length * T * zoom + 'px';
+  $('suelo').style.width = (nivel.rows[0].length + BORDE * 2) * T * zoom + 'px'; $('suelo').style.height = (nivel.rows.length + BORDE) * T * zoom + 'px';
   marco.scrollLeft = x * z - mx; marco.scrollTop = y * z - my; pinta();
 }
 
@@ -627,7 +658,7 @@ function panel() {
   }
   else if (t) {
     const viento = t.vx != null;
-    P.append(titulo(viento ? 'Corriente de aire' : 'Colina'), nota(viento ? 'Empuja a BF mientras está dentro.' : 'Se cruza andando y se puede pisar por arriba. Baja hasta el fondo.'), campo('Ancho', t.w, v => t.w = v, {min: viento ? 1 : 2, max: 120}));
+    P.append(titulo(viento ? 'Corriente de aire' : 'Colina'), nota(viento ? 'Empuja a BF mientras está dentro. Si lo sube, pulsando abajo se baja por ella.' : 'Se cruza andando y se puede pisar por arriba. Baja hasta el fondo.'), campo('Ancho', t.w, v => t.w = v, {min: viento ? 1 : 2, max: 120}));
     if (viento) {
       P.append(campo('Alto', t.h, v => t.h = v, {min: 1, max: 160}), campo('Hacia la derecha', t.vx, v => t.vx = v, {paso: 10, min: -600, max: 600}), campo('Hacia abajo', t.vy, v => t.vy = v, {paso: 10, min: -600, max: 600}),
         nota('De −100 a −120 hacia abajo sube a BF. De lado, 100 es suave y 170 fuerte. En negativo, a la izquierda.'),
@@ -653,7 +684,7 @@ function panel() {
     P.append(titulo('Lo que hace Raymond'), campo('Qué hace', n.event?.kind ?? 'nada', v => { if (v == 'nada') delete n.event; else n.event = {kind: v, at: n.event?.at ?? 12, ...(v == 'fire' ? {speed: 420} : {})}; },
       {opciones: [['nada', 'nada'], ['bridge', 'corta el puente'], ['fire', 'el incendio'], ['engine', 'enciende las trampas']]}));
     if (n.event) P.append(campo('Salta en la columna', n.event.at, v => n.event.at = v, {min: 0, max: ancho}), ...(n.event.kind == 'fire' ? [campo('Lo que corre el fuego', n.event.speed ?? 420, v => n.event.speed = v, {min: 100, max: 500}),
-      nota('420 obliga a correr casi siempre: BF andando va a 320 y corriendo a 576; desde 500, casi no hay quien lo pase. Si BF se aleja mucho, el fuego aprieta. Nunca se apaga: al morir, sale otra vez por detrás.')] : [nota(n.event.kind == 'bridge' ? 'Tiene que caer encima del puente. BF no muere: hace falta suelo debajo y una forma de volver a subir.'
+      nota('420 obliga a correr casi siempre: BF andando va a 320, corriendo a 576 y a toda carrera a 768; desde 500, casi no hay quien lo pase. Si BF se aleja mucho, el fuego aprieta. Nunca se apaga: al morir, sale otra vez por detrás.')] : [nota(n.event.kind == 'bridge' ? 'Tiene que caer encima del puente. BF no muere: hace falta suelo debajo y una forma de volver a subir.'
       : 'De esa columna en adelante, los pinchos están escondidos y los pilares y los bloques con cara, quietos, hasta que ella tira de la cuerda. Hacen falta siete casillas libres por encima.')]));
     if (n.race) {
       P.append(titulo('Carrera contra Marisa'), campo('La puerta que se va: columna', n.race.x, v => n.race.x = v, {min: 0, max: ancho}), campo('y fila', n.race.y, v => n.race.y = v, {min: 0, max: alto}),
@@ -667,7 +698,7 @@ function panel() {
   s.id = 'p-llenos'; l.querySelector('label').htmlFor = s.id; s.onchange = () => { ajustes.llenos = s.value; terreno = null; pinta(); };
   const d = document.createElement('label'); d.innerHTML = '<input type="checkbox" id="p-salto"> Ver hasta dónde salta BF desde el ratón';
   P.append(l, d); $('p-salto').checked = ajustes.salto; $('p-salto').onchange = e => { ajustes.salto = e.target.checked; pinta(); };
-  P.append(nota('Amarillo, corriendo; blanco, andando. En la pared se puede rebotar.'), titulo('Teclas'));
+  P.append(nota('Naranja, a toda carrera (tras correr un segundo y pico sin parar); amarillo, corriendo; blanco, andando. En la pared se puede rebotar.'), titulo('Teclas'));
   const k = document.createElement('p'); k.className = 'nota';
   k.innerHTML = '<kbd>Clic derecho</kbd> borra · <kbd>Mayús</kbd> pinta un rectángulo · <kbd>Alt</kbd> o la rueda pulsada mueve la vista · <kbd>Ctrl</kbd> + rueda, zoom · <kbd>Ctrl C</kbd> <kbd>Ctrl V</kbd> copia y pega · <kbd>Supr</kbd> quita · flechas, mueven de una en una · <kbd>Esc</kbd> suelta';
   P.append(k);
@@ -698,7 +729,7 @@ function pastillas() {
   grupo('Lo que mata', [...cas(['A', 'V', 'R', 'L']), ...pie(['skewer', 'press'])]);
   grupo('Llaves, compuertas y casetes', [...pie(['key', 'lock', 'touch', 'gate']), ...cas(['1', '2'])]);
   grupo('Salida, control y meta', cas(['S', 'C', '*']));
-  grupo('Para señalar el camino', cas(['$']));
+  grupo('Para señalar el camino', [...cas(['$']), ...pie(['board'])]);
   grupo('Bloques de los interruptores', cas(Object.keys(COLOR)));
   marcaPaleta();
 }
@@ -735,7 +766,7 @@ async function abre(id) {
   history.replaceState(null, '', '#' + id);
   lista(); pastillas(); panel(); botones(); elige('elegir');
   const y = nivel.rows.findIndex(f => f.includes('S'));
-  sucio = false; cuadro(); marco.scrollLeft = 0; marco.scrollTop = Math.max(0, (y + 4) * T * zoom - marco.clientHeight * .75); pinta();
+  sucio = false; cuadro(); marco.scrollLeft = 0; marco.scrollTop = Math.max(0, (y + 4 + BORDE) * T * zoom - marco.clientHeight * .75); pinta();
 }
 async function guarda() {
   const s = foto();
@@ -823,7 +854,7 @@ addEventListener('beforeunload', e => { if (nivel && foto() != guardado) e.preve
 
 intenta(async () => {
   DATOS = await pide('/datos');
-  await Promise.all(['platform/things', 'platform/celeste', 'platform/bf', 'platform/coin', 'cards/blocks', 'cards/switch'].map(cargaHoja).concat(carga('platform/celeste_tiles')));
+  await Promise.all(['platform/things', 'platform/celeste', 'platform/bf', 'platform/coin', 'cards/blocks', 'cards/switch'].map(cargaHoja).concat(carga('platform/celeste_tiles'), carga('platform/board')));
   const quiere = location.hash.slice(1);
   await abre(DATOS.niveles.some(n => n.id == quiere) ? quiere : DATOS.niveles[0].id);
 })();

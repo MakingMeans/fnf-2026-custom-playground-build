@@ -48,7 +48,7 @@ def record(level, work, demo=None, extra=''):
     demo = demo or os.path.join(DEMOS, level + '.json')
     with open(demo, encoding='utf-8') as file: data = json.load(file)
     # grabando, el juego va mas despacio que de verdad (lo que se ve se rehace por pasos, abajo): margen de sobra, que al pasar el nivel se cierra solo
-    most = int(len(data['acts']) * data['hold'] / 30) + (90 if level == 'hakurei' else 30)
+    most = int(len(data['acts']) * data['hold'] / 10) + (90 if level == 'hakurei' else 30)  # hay niveles que grabando van a 11 pasos por segundo
     args = '-platform %s -platform-solid %s -platform-demo %s -platform-record %s %d -recsound %s -raymond-pc Sam %s' % (
         level, 'black' if level == 'cataclysm' else '-', slashes(demo), slashes(frames), most, slashes(log), extra)
     done = subprocess.run([shutil.which('bash'), '.claude/lineas/carriles.sh', 'plataformas_v_%s|%s|%d' % (level, args, most + 40)], cwd=ROOT,
@@ -58,11 +58,16 @@ def record(level, work, demo=None, extra=''):
 
 def clock(times, steps):
     """La hora de cada fotograma contada en pasos del juego (60 por segundo): grabando va a unos 45, y por el reloj el video saldria a camara lenta.
-    Con el juego parado (carteles, menus) o al reaparecer cuenta el reloj."""
-    game = [0.0]
+    Con el juego parado (carteles, menus) o al reaparecer cuenta el reloj; un fotograma suelto sin paso es que guardarlo ha tardado, y no cuenta."""
+    game, start = [0.0], 0  # start: el ultimo fotograma en el que avanzo
+    still = [False] * len(times)
+    for i in range(1, len(times) + 1):
+        if i < len(times) and steps[i] == steps[start]: continue
+        if times[i - 1] - times[start] > 300: still[start + 1:i] = [True] * (i - 1 - start)
+        start = i
     for i in range(1, len(times)):
         moved = steps[i] - steps[i - 1]
-        game.append(game[-1] + (moved * 1000 / 60 if moved > 0 else times[i] - times[i - 1]))
+        game.append(game[-1] + (moved * 1000 / 60 if moved > 0 else times[i] - times[i - 1] if moved < 0 or still[i] else 0))
     return [times[0] + g for g in game]
 
 

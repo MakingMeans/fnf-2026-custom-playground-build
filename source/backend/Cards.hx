@@ -13,7 +13,7 @@ typedef CardInfo =
  * Las cartas de los interruptores (14/12/2026, peticion del usuario): pulsar el de cada color da su carta para siempre. En el
  * mapa se equipa una, siempre una (el segundo hueco que vendia Gaster se quito el 24/12/2026, decision del usuario), en un hueco que hay que
  * comprar en cualquiera de sus tiendas (POCKET, tambien del 24/12), y su efecto
- * vale en las canciones que se juegan desde el mapa; a media cancion no se puede cambiar. Lo que hace cada una esta repartido por donde actua: buscar `Cards.on(`.
+ * vale en las canciones que se juegan desde el mapa; a media cancion no se puede cambiar. En Freeplay se lleva otra, aparte (`freeplayCard`, tecla C). Lo que hace cada una esta repartido por donde actua: buscar `Cards.on(`.
  * Desde el 20/12/2026 (diseno del usuario) cada una anula un tipo de mecanica y cobra algo a cambio. Ver docs/specs/cards.md.
  */
 class Cards
@@ -139,16 +139,40 @@ class Cards
 	public static inline function on(id:String):Bool
 		return active.contains(id);
 
-	/** PlayState, al empezar: las equipadas, solo si la cancion se ha abierto desde el mapa. */
+	/** Si la cancion se ha elegido en Freeplay (lo pone FreeplayState): ni Codes, ni los duelos, ni las de Raymond llevan carta. */
+	public static var fromFreeplay:Bool = false;
+
+	/** La que se lleva en Freeplay (el usuario, 27/12/2026), o null. Va aparte de la del mapa: no hace falta el hueco, y poner o quitar una no toca la otra. */
+	public static function freeplayCard():String
+	{
+		var id:String = Reflect.field(FlxG.save.data, 'freeplayCard');
+		return id != null && canFreeplay(id) ? id : null;
+	}
+
+	/** Las que se pueden llevar en Freeplay: las que se tienen, menos la negra, que alli vale sin equiparla. */
+	public static inline function canFreeplay(id:String):Bool
+		return id != 'black' && has(id);
+
+	/** La pone, o la quita si ya lo estaba. false si no se puede. */
+	public static function toggleFreeplay(id:String):Bool
+	{
+		if (!canFreeplay(id)) return false;
+		Reflect.setField(FlxG.save.data, 'freeplayCard', freeplayCard() == id ? null : id);
+		FlxG.save.flush();
+		return true;
+	}
+
+	/** PlayState, al empezar: las equipadas si la cancion se ha abierto desde el mapa, o la de Freeplay. */
 	public static function startSong(fromMap:Bool)
 	{
-		active = fromMap ? equipped() : [];
+		var loose:String = fromFreeplay && !fromMap ? freeplayCard() : null;
+		active = fromMap ? equipped() : loose != null ? [loose] : [];
 		#if debug
 		// -card <carta,carta>: como si se llevaran en esta cancion (para probarlas con -song; no toca la partida)
 		var at:Int = Sys.args().indexOf('-card');
 		if (at > -1 && at + 1 < Sys.args().length) active = Sys.args()[at + 1].split(',');
 		#end
-		// en Freeplay no hay cartas equipadas: ahi las flechas negras se pueden pulsar si se tiene la carta
+		// en Freeplay las flechas negras se pueden pulsar con solo tener la carta
 		blackNotes = on('black') || (!fromMap && has('black'));
 	}
 

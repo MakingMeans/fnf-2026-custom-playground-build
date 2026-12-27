@@ -64,7 +64,8 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
   Todo tiene su sitio fijo: el nombre y el mod van centrados en huecos de dos líneas (si no caben, encoge la letra:
   `HakureiStyle.fitBox`), así que la portada y lo de debajo no se mueven de una canción a otra.
 - Una canción cerrada: «? ? ?», portada «?» y «unlock it on the map» (o «enter its code to unlock it» si es de código, o «only Raymond can unlock it» en TR-BK, Killbind y, desde el 24/12/2026, You Are y Daisuki: `Raymond.lockedSongs()`).
-- Teclas: flechas, ENTER jugar, ESPACIO escuchar, CTRL modificadores, RESET borrar récord (vacío por defecto), ESC volver.
+- Teclas: flechas, ENTER jugar, ESPACIO escuchar, CTRL modificadores, C cartas (si se tiene alguna; `cards.md`), RESET borrar récord (vacío por defecto), ESC volver.
+- La carta que se lleva sale en la barra de arriba, pegada a «songs unlocked»; si el título de la colección es largo, solo su dibujo.
 - F abre el buscador (en las dos pantallas): lo que se escribe filtra por nombre de canción o de mod entre las abiertas
   de todos los mods; con el buscador abierto, las letras escriben (y las teclas de volumen no suenan); flechas, ENTER y ESC.
 - Al volver de una canción se vuelve a la misma lista (mod o búsqueda) con esa canción elegida.
@@ -89,13 +90,14 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 - Capturas: `-snap 2,4` (internas); con `-press "ui_right@2,accept@3"` se mueve sin teclas simuladas.
   Las internas no pintan el fondo (shader): para verlo, capturar la ventana (PrintWindow). `-fp-lockdemo` (solo debug) cierra
   los grupos impares y una de cada tres canciones de los demás, para ver «? ? ?» sin tocar la partida. `-fp-listen` (con `-fp-group`) pone
-  a sonar la canción elegida a los 1,5 s, para ver el panel del MusicPlayer.
+  a sonar la canción elegida a los 1,5 s, para ver el panel del MusicPlayer. `-fp-card <color>` empieza con esa carta puesta y `-fp-cards` (con `-fp-group`) abre la pantalla de las cartas.
 - La partida de las pruebas es una copia aislada (`-mute`): ahí casi todo sale cerrado salvo lo que no está en el mapa.
 
 ## Historial
 
 | Fecha | Cambio |
 |---|---|
+| 27/12/2026 | Tecla C: llevar una carta en Freeplay |
 | 18/12/2026 | Freeplay nuevo al estilo de Hakurei II: carrusel de mods, tabla de canciones, buscador, portadas oficiales |
 | 19/12/2026 | Las trece canciones de W1 se abren al llegar a su nodo, y los remixes al superar la normal; dificultad de las trece, la que decidió el usuario |
 | 18/12/2026 | Corregido tras su revisión: letras repetidas, ficha con sitios fijos, 76 portadas que no llenaban el cuadro y las mecánicas en la misma letra |

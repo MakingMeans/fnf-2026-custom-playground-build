@@ -7,6 +7,11 @@
 // `OfferingBox.exe undo` (lo llama UNDO_EVERYTHING.bat) vuelve a poner el fondo de pantalla que habia antes del de Raymond, y nada mas (backend/Mischief).
 //
 // Uso: OfferingBox.exe [carpeta] [pid del juego] [pagina]. Con doble clic: la carpeta es la suya. Se compila con tools/offering_box/build.bat.
+//
+// Solo existe mientras el juego lo necesita (el usuario, 26/12/2026): el juego tiene el mutex WANTED mientras puede estar abierto y HELD mientras espera
+// algo de el. Sin WANTED no se abre (a mano, con un error) y, abierto, se cierra. Con HELD no se deja cerrar: ni la X, ni Alt+F4, ni el boton de la pagina.
+// El Administrador de tareas y apagar el PC siguen igual, y al cerrarse o caerse el juego Windows suelta los dos.
+// Con /DPRUEBA (pruebas en un escritorio oculto): sin abrir el navegador si falla WebView2 y sin el sonido del error.
 #include <windows.h>
 #include <windowsx.h>
 #include <shellapi.h>
@@ -25,8 +30,9 @@ using std::wstring;
 using std::string;
 
 static const wchar_t *CLASS_NAME = L"OfferingBoxWindow", *MUTEX_NAME = L"FNF2026_OfferingBox", *HOST = L"https://offering-box.example/";
+static const wchar_t *WANTED = L"FNF2026_OfferingBox_Wanted", *HELD = L"FNF2026_OfferingBox_Held"; // los pone el juego (backend/OfferingBox)
 static const int FLEES = 3;           // veces que la ventana se escapa de la X
-static const UINT_PTR POLL = 1, RUN = 2;
+static const UINT_PTR POLL = 1, RUN = 2, WATCH = 3;
 
 static HWND window;
 static ComPtr<ICoreWebView2Controller> controller;
@@ -45,6 +51,14 @@ static wstring wide(const string &text) {
     wstring out(n, 0);
     MultiByteToWideChar(CP_UTF8, 0, text.data(), (int)text.size(), &out[0], n);
     return out;
+}
+
+/** Hay alguien con ese mutex. */
+static bool there(const wchar_t *name) {
+    HANDLE mutex = OpenMutexW(SYNCHRONIZE, FALSE, name);
+    if (!mutex) return false;
+    CloseHandle(mutex);
+    return true;
 }
 
 // ------------------------------------------------------------------ los mensajes
@@ -95,6 +109,17 @@ static void showGame() {
     if (found) SetForegroundWindow(found);
 }
 
+/** Se necesita: no se cierra. Tiembla, para que se vea que ha oido. */
+static void refuse() {
+    if (IsZoomed(window) || IsIconic(window)) return;
+    RECT r;
+    GetWindowRect(window, &r);
+    for (int step : {-16, 14, -11, 8, -5, 3, 0}) {
+        SetWindowPos(window, 0, r.left + step, r.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        Sleep(28);
+    }
+}
+
 static void toPage(const wstring &line) {
     if (line == L"quit") { showGame(); DestroyWindow(window); return; }
     if (line == L"front") { if (IsIconic(window)) ShowWindow(window, SW_RESTORE); SetForegroundWindow(window); return; }
@@ -112,7 +137,7 @@ static void fromPage(const wstring &line) {
     }
     else if (line == L"game") showGame();
     else if (line.compare(0, 5, L"page ") == 0) goTo(line.substr(5));
-    else if (line == L"close") { tellGame(L"closed"); DestroyWindow(window); }
+    else if (line == L"close") { if (there(HELD)) refuse(); else { tellGame(L"closed"); DestroyWindow(window); } }
     else tellGame(line);
 }
 
@@ -175,8 +200,12 @@ static LRESULT CALLBACK proc(HWND w, UINT message, WPARAM wp, LPARAM lp) {
         if (wp == HTCLOSE && fled < FLEES && ready) { flee(); return 0; }
         break;
     case WM_TIMER:
+        if (wp == WATCH) { // el juego se ha cerrado o ya no lo necesita (aunque la pagina no haya llegado a cargar)
+            if (gameProcess && WaitForSingleObject(gameProcess, 0) == WAIT_OBJECT_0) DestroyWindow(w);
+            else if (!there(WANTED)) { showGame(); DestroyWindow(w); }
+            return 0;
+        }
         if (wp == POLL) {
-            if (gameProcess && WaitForSingleObject(gameProcess, 0) == WAIT_OBJECT_0) { DestroyWindow(w); return 0; }
             poll();
         }
         else {
@@ -199,7 +228,11 @@ static LRESULT CALLBACK proc(HWND w, UINT message, WPARAM wp, LPARAM lp) {
         return 0;
     }
     case WM_GETMINMAXINFO: ((MINMAXINFO *)lp)->ptMinTrackSize = {520, 420}; return 0;
-    case WM_CLOSE: tellGame(L"closed"); DestroyWindow(w); return 0;
+    case WM_CLOSE:
+        if (there(HELD)) { refuse(); return 0; }
+        tellGame(L"closed");
+        DestroyWindow(w);
+        return 0;
     case WM_DESTROY:
         if (controller) controller->Close();
         PostQuitMessage(0);
@@ -211,7 +244,9 @@ static LRESULT CALLBACK proc(HWND w, UINT message, WPARAM wp, LPARAM lp) {
 /** Sin WebView2: la tienda en el navegador, como antes, y el juego sigue sin mensajes. */
 static void giveUp() {
     tellGame(L"nowebview");
+#ifndef PRUEBA
     ShellExecuteW(0, L"open", (folder + L"\\" + firstPage.substr(0, firstPage.find(L'#')) + L".html").c_str(), 0, 0, SW_SHOWNORMAL);
+#endif
     DestroyWindow(window);
 }
 
@@ -313,6 +348,17 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR, int) {
         return undo(count > 2 && !wcscmp(args[2], L"check"));
     }
 
+    // solo si el juego lo necesita. Abierto a mano cuando no, un error; si lo lanzo el juego y ya no hace falta, nada
+    if (!there(WANTED)) {
+#ifdef PRUEBA
+        const UINT icon = 0;
+#else
+        const UINT icon = MB_ICONERROR;
+#endif
+        if (count < 2) MessageBoxW(0, L"Nobody is asking for an offering right now.\nThis box only opens when the game needs it.", L"OfferingBox.exe", MB_OK | icon);
+        return 0;
+    }
+
     HANDLE mutex = CreateMutexW(0, TRUE, MUTEX_NAME);
     if (GetLastError() == ERROR_ALREADY_EXISTS) { // ya esta abierto: se pone delante
         HWND other = FindWindowW(CLASS_NAME, 0);
@@ -350,6 +396,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR, int) {
     ShowWindow(window, SW_SHOWNORMAL);
     SetForegroundWindow(window);
     tellGame(L"opened");
+    SetTimer(window, WATCH, 150, 0);
 
     wchar_t temp[MAX_PATH];
     GetTempPathW(MAX_PATH, temp);

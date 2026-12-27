@@ -68,6 +68,7 @@ sale con los datos buenos, así que meter la correcta significa que los ha escri
 
 - Cada partida tiene su tarjeta inventada, su sal y su código de 32 caracteres, todos al azar.
 - La key card son 16 caracteres que salen de esos datos con FNV-1a. El juego y la página hacen la misma cuenta por separado: no se hablan.
+- Al meter la buena, su programa se cierra solo (él, 26/12/2026; `offering-box.md`).
 - `your_card_info.alb` (de Alabaster: ella no lo puede leer; se abre con el Bloc de notas) va a `Documentos/VERY_IMPORTANT_STUFF`; si Windows no deja, a esa carpeta junto al juego. Se vuelve a escribir cada vez que se abre la tienda, por si se ha borrado.
 - La página es una web de 2003 que se puede recorrer: Home, Key Cards, Help (dónde está el archivo, qué hacer con la key card), galería de fumos, libro de visitas y About us. Lleva icono de pestaña, barra de ventana (minimizar,
   maximizar, cerrar con aviso), Back, adelante y Home; cada sección es un `#`, así que el botón de atrás del navegador también vale, y la key card sigue ahí al volver. Las imágenes son **fumos de Reimu, nunca Raymond** (decisión del usuario).
@@ -85,7 +86,7 @@ sale con los datos buenos, así que meter la correcta significa que los ha escri
 
 La apuesta habla de una sola canción. Al ganar **TR-BK**, Raymond felicita al jugador, hace como que cumple (la tarjeta, la RAM y el alma) y propone un **todo o nada** a cambio de dejar el ordenador. Las dos veces, YES
 y NO se deshacen antes de poder elegir, con el tajo del cuchillo de Undertale sobre el alma (`raymond/slash.png`, los `spr_strike` del repositorio que pasó él, `Giaxeri/Determination-Battle-Simulator`; suena `dustin/undertale/snd_laz`). Al partirse el alma suena
-el golpe de Undertale (`dustin/undertale/snd_hurt1`) y, con las letras, el de desvanecerse (`raymond/snd_vaporized`, del mismo repositorio). Después desaparece sin animación, se apaga la luz, se oye su risa (la corta la primera vez y la media la segunda) y empieza la canción.
+el golpe de Undertale (`dustin/undertale/snd_hurt1`) y, con las letras, el de desvanecerse (`raymond/snd_vaporized`, del mismo repositorio). Después desaparece sin animación (ella y luego su cuadro), se apaga la luz, se oye su risa (la corta la primera vez y la media la segunda) y empieza la canción.
 
 `Raymond.playing` está puesto mientras se juegan. Con él:
 
@@ -138,15 +139,23 @@ Escena a escena, elegida por él: `docs/PLAN_SUPER.md`, 5.1. Las hace `tools/sto
 
 **Alex** (25/12, `docs/HISTORIA.md`): en una visita y en una charla nombra a quien la hizo, «the six seven guy», y en otra visita reconoce que ella y Gaster llevaban juntos el sitio. Nunca explica más ni da pistas.
 
-Que el star power sirve contra ella solo se insinúa: le molesta en varias charlas y visitas, y lo dice la tercera línea del tutorial «STAR POWER» (`specs/cards.md`).
+Que el star power sirve contra ella solo se insinúa: le molesta en varias charlas y visitas, y lo dice la tercera línea del tutorial «STAR POWER», con su sprite de SMW al lado (`specs/cards.md`).
 
 El logro oculto **Shady Download** (`raymond_met`) se da al llegar al menú principal con la primera sesión acabada.
+
+## Cómo sale y cómo se va (27/12/2026, reglas del usuario)
+
+- **El cuadro de texto le tapa siempre el corte de abajo**: sus dibujos se desvanecen por abajo, cada uno a una altura. `objects/RaymondFace` sabe hasta qué fila está entero cada uno (`SOLID`; los demás, 516) y
+  la baja lo justo (`drop`) para que eso quede detrás del cuadro, esté donde esté. Lo usan sus escenas, `RaymondInterrupt` y las charlas de los archivos. Un dibujo nuevo que acabe antes, a esa lista.
+  `python tools/raymond_faces.py` lo comprueba con todos, también que ninguno se salga del cuadro por los lados.
+- **Cuando se va, primero ella y después el cuadro** (`RaymondState.vanish`, 0,35 s): al irse a la canción, tras una charla de castillo o una visita, en los finales, en la caída del puente, al interrumpir en
+  otra pantalla y en las charlas de los archivos. Solo se corta todo a la vez en el susto del séptimo encuentro, que lo tapa entero.
 
 ## La pantalla es suya (25/12/2026)
 
 - Desde que se presenta, el juego va a **pantalla completa** y ni Opciones ni Alt+Enter la quitan (`backend/ScreenGrip`): ella se niega con una frase. Alt+Tab, Alt+F4 y la tecla Windows no se tocan nunca.
 - Pasa sola a ventana cuando le hace falta: su programa (sale de la pantalla completa **antes** de abrirlo, `offering-box.md`) y las cartas del escritorio. Al acabar, vuelve.
-- `substates/RaymondInterrupt`: ella asoma por la derecha y habla encima de cualquier pantalla.
+- `substates/RaymondInterrupt`: ella asoma por la derecha y habla encima de cualquier pantalla, del mismo tamaño que en sus escenas.
 - Lo que toca del PC en W5, W12 y W14, en `docs/specs/mischief.md`. Los personajes como archivos, en `docs/specs/character-files.md`.
 - Si se cierra el juego en medio de una de sus escenas, sigue donde iba y lo comenta, cada vez con otra frase: `docs/specs/player-acts.md`.
 - **Su plan** (suyo): con siete almas humanas manejaría los PC e Internet a su antojo y lo guardaría para las IAs. La del jugador es la séptima. Lo cuenta ella en su última visita de castillo.

@@ -105,26 +105,10 @@ class PlatformDecor extends FlxTypedGroup<FlxSprite>
 		return spots;
 	}
 
-	/** Lo que sube, sobre el suelo del borde, el acantilado que lo cierra: mas de lo que se salta. */
-	static inline final CLIFF:Int = 7;
-
-	/** Donde empieza el acantilado de ese borde (la columna `x`, la primera o la ultima), o -1 si alli no hay suelo. Mas alla no se pasa: que se vea por que. */
-	public static function cliff(world:PlatformWorld, x:Int):Int
-	{
-		var y:Int = world.lines - 1;
-		if (world.at(x, y) != '#') return -1;
-		while (y > 0 && world.at(x, y - 1) == '#') y--;
-		return y - CLIFF;
-	}
-
-	/** Si hay tierra, tambien fuera del nivel, que con BF en el centro se ve: arriba y abajo sigue la ultima fila y a los lados, un acantilado (`cliffs`: donde empiezan). */
-	public static function earth(world:PlatformWorld, x:Int, y:Int, cliffs:Array<Int>):Bool
-	{
-		var row:Int = y < 0 ? 0 : y >= world.lines ? world.lines - 1 : y;
-		if (x >= 0 && x < world.columns) return world.at(x, row) == '#';
-		var top:Int = cliffs[x < 0 ? 0 : 1];
-		return top != -1 && y >= top || world.at(x < 0 ? 0 : world.columns - 1, row) == '#';
-	}
+	/** Si hay tierra, tambien fuera del nivel, que con BF en el centro se ve: a los lados y por arriba, siempre (el usuario, 26/12/2026: los limites, cubiertos con el
+		terreno del nivel); por abajo sigue la ultima fila, que los huecos son para caerse. */
+	public static function earth(world:PlatformWorld, x:Int, y:Int):Bool
+		return x < 0 || x >= world.columns || y < 0 || world.at(x, y >= world.lines ? world.lines - 1 : y) == '#';
 
 	/** Un numero de la casilla, siempre el mismo. */
 	static inline function hash(x:Int, y:Int):Int

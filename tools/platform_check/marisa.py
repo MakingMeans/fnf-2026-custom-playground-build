@@ -17,7 +17,7 @@ from check import DEMOS, LEVELS, ROOT, build
 LEVEL = 'hakurei'
 OUT = os.path.join(LEVELS, 'race', LEVEL + '.json')
 # donde se para a esperar (columnas desde la salida) y cuantos turnos de una decima de segundo: mas largos, mas facil
-RESTS = [(56, 18), (95, 28), (126, 28), (172, 32)]
+RESTS = [(56, 10), (95, 16), (126, 14), (172, 14)]
 
 
 def search(script, level, target, options):

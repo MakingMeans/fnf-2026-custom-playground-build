@@ -37,6 +37,7 @@ ONES = {
     'bubble_back': 'juego/04-acantilado/game_04_greenbooster_reappear',
     'zip_go': 'juego/01-ciudad-abandonada/game_01_zipmover_a_touch_01', 'zip_hit': 'juego/01-ciudad-abandonada/game_01_zipmover_b_impact_01',
     'zip_back': 'juego/01-ciudad-abandonada/game_01_zipmover_c_return_01',
+    'launched': 'personajes/madeline/char_mad_jump_assisted',  # saltar con el impulso de un bloque en marcha
     # casetes (el tictac y el cambio), nubes, pluma, llaves e interruptores, bloque con flecha y suelo de tentaculos
     'tick': 'juego/general/game_gen_cassetteblock_switch_1', 'cassette': 'juego/general/game_gen_cassetteblock_switch_2',
     'boost': 'juego/04-acantilado/game_04_cloud_blue_boost', 'boost_pink': 'juego/04-acantilado/game_04_cloud_pink_boost',
