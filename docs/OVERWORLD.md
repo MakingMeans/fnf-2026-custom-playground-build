@@ -909,6 +909,7 @@ Las eligió el usuario; salen de sus propios juegos (Touhou 6 a 16, en `Document
 | *The Young Descendant of Tepes* (TH06, n.º 12) | `music/overworld/world2x.ogg` | W2X |
 | *Returning Home from the Sky ~ Sky Dream* (TH12, n.º 17) | `music/overworld/world3x.ogg` | W3X |
 | *UFO Romance in the Night Sky* (TH12, n.º 14) | `music/overworld/worldl.ogg` | Lost World |
+| *Eternal Night Vignette ~ Eastern Night* (TH08, n.º 1, la del menú principal) | `music/overworld/worlds.ogg` | Star Road (la eligió él, 27/12/2026) |
 | *Awakening of the Earth Spirits* (TH11, n.º 1) | `music/freakyMenu.ogg` | Título y menús (sustituye a la de FNF) |
 | *Flower Viewing Mound ~ Higan Retour* (TH09, n.º 1) | `music/codes.ogg` | Pantalla de códigos |
 | *The Sky Where Cherry Blossoms Flutter Down* (TH16, n.º 1) | `music/options.ogg` | Opciones |

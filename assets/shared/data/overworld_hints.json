@@ -110,6 +110,94 @@
 				"the road. That's all.",
 				"However SHE surely protects it well."
 			]
+		},
+		{
+			"id": "river",
+			"owner": "gaster",
+			"world": "world3",
+			"node": "w3-3",
+			"to": "rio",
+			"lines": [
+				"THE CAT BY THE RIVER.\nTHE WATER GOES FAR.",
+				"EVERY STAR.\nTHEN SWIM."
+			]
+		},
+		{
+			"id": "orange-pipe",
+			"owner": "gaster",
+			"world": "world4",
+			"node": "w4-4",
+			"to": "tuberia-w1x-b",
+			"lines": [
+				"THE ROCKS BY THE LAVA.\nTHEY HIDE A PIPE.",
+				"CRUCIFY. EVERY STAR.\nTHEN WALK WEST."
+			]
+		},
+		{
+			"id": "star-overhead",
+			"owner": "tetoling",
+			"world": "world1x",
+			"node": "x1-2",
+			"to": "estrella-ws",
+			"lines": [
+				"There's a vine under that\nbridge! By the city!",
+				"Get every star up there!\nThen climb DOWN!"
+			]
+		},
+		{
+			"id": "hole",
+			"owner": "tetoling",
+			"world": "world1x",
+			"node": "x1-3",
+			"to": "hueco",
+			"lines": [
+				"Someone I know sings on\nthat island. BIG hole!",
+				"Do it all, no mistakes!\nThen jump in!"
+			]
+		},
+		{
+			"id": "star-maid",
+			"owner": "phanes",
+			"world": "world2x",
+			"node": "x2-2",
+			"to": "estrella-ws-b",
+			"lines": [
+				"The maid's garden hides a\nSTAR, folks!",
+				"Every star she has! Then\nkeep an eye on the sea!"
+			]
+		},
+		{
+			"id": "star-scarlet",
+			"owner": "phanes",
+			"world": "world2x",
+			"node": "x2-4",
+			"to": "estrella-ws",
+			"lines": [
+				"And for my next trick:\nANOTHER star! In red!",
+				"Same deal. The whole\nsong, and out it pops!"
+			]
+		},
+		{
+			"id": "ice-pipe",
+			"owner": "femme",
+			"world": "world1x",
+			"node": "x1-4",
+			"to": "tuberia-w11",
+			"lines": [
+				"A long climb, sugar.\nAnd a cold pipe after it.",
+				"Take it all up there.\nBring a coat."
+			]
+		},
+		{
+			"id": "star-peak",
+			"owner": "femme",
+			"world": "worlds",
+			"node": "ws-5",
+			"to": "estrella-w13",
+			"lines": [
+				"That road made of stars?\nIt has a peak, honey.",
+				"Leave nothing on the red\none. Then climb."
+			]
 		}
 	]
 }

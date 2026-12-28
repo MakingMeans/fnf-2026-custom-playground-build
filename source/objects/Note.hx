@@ -645,8 +645,19 @@ class Note extends FlxSprite
 		}
 	}
 
+	/** De una nota larga que el baile de la cancion tiende a su manera (MewMods): cuanto ha pasado ya de su flecha, de 0 a 1. -1 = recta, como siempre. */
+	public var laidPast:Float = -1;
+
 	public function clipToStrumNote(myStrum:StrumNote)
 	{
+		if (laidPast >= 0)
+		{
+			// girada o del reves: se recorta por lo que lleva cantado, no por la altura (en el dibujo, su principio esta siempre arriba)
+			if ((!mustPress && ignoreNote) || (!wasGoodHit && (!prevNote.wasGoodHit || canBeHit))) return;
+			var past:Float = Math.min(laidPast, 1) * frameHeight;
+			clipRect = new FlxRect(0, past, frameWidth, frameHeight - past);
+			return;
+		}
 		var center:Float = myStrum.y + offsetY + Note.swagWidth / 2;
 		if((mustPress || !ignoreNote) && (wasGoodHit || (prevNote.wasGoodHit && !canBeHit)))
 		{

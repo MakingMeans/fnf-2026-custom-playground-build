@@ -29,6 +29,7 @@ echo    6  Volver a una copia guardada
 echo    7  Partida a medida: los mundos e interruptores que diga partidas\partida.txt
 echo.
 echo   MAPAS
+echo   15  Ver como esta organizado el mapa y el Star Road, y apuntar cambios
 echo    8  Copiar al proyecto los mundos guardados en el editor
 echo    9  Copiar a lo compilado los dibujos nuevos del mapa
 echo   13  Editar los niveles de plataformas, o hacer uno nuevo
@@ -54,6 +55,7 @@ if "%PICK%"=="10" call "%BAT%check-dependencies.bat"
 if "%PICK%"=="11" call "%BAT%clean.bat"
 if "%PICK%"=="13" start "Niveles de plataformas" cmd /c ""%BAT%niveles.bat""
 if "%PICK%"=="14" call "%BAT%plataformas.bat"
+if "%PICK%"=="15" call "%BAT%mapa.bat"
 if "%PICK%"=="12" start "Correcciones de canciones" cmd /c ""%BAT%canciones.bat" jugar"
 color
 title Herramientas

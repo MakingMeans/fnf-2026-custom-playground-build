@@ -25,7 +25,7 @@ EXE = os.path.join(BIN, 'FNF2026Playground.exe')
 WORLDS = os.path.join(BIN, 'assets', 'shared', 'overworlds')
 REGIONS = os.path.join(ROOT, 'assets', 'shared', 'data', 'overworld_regions.json')
 OUT = os.path.join(ROOT, 'art', 'world_previews')
-GAME_WORLDS = ['world%d' % i for i in range(15)] + ['world1x', 'world2x', 'world3x', 'worldl']
+GAME_WORLDS = ['world%d' % i for i in range(15)] + ['world1x', 'world2x', 'world3x', 'worldl', 'worlds']
 
 
 def copy_worlds(names):

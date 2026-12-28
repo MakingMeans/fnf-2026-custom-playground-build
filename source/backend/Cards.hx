@@ -18,16 +18,23 @@ typedef CardInfo =
  */
 class Cards
 {
-	public static final ALL:Array<CardInfo> = [
-		{id: 'yellow', name: 'YELLOW CARD', text: 'When your health is a counter, a hit\nhas a 50% chance to cost nothing\nand a 5% chance to cost double.', color: 0xFFFFE14A},
-		{id: 'green', name: 'GREEN CARD', text: 'Nothing covers the screen or the\nnotes. Notes heal half as much.', color: 0xFF6CF060},
-		{id: 'red', name: 'RED CARD', text: 'Bad notes do nothing, hit or missed.\nOther misses hurt three times as much.', color: 0xFFFF7878},
-		{id: 'blue', name: 'BLUE CARD', text: 'Health drain cannot hurt you. Miss\ntoo much and notes heal less, then\nnot at all.', color: 0xFF78B0FF},
-		{id: 'orange', name: 'ORANGE CARD', text: 'Where you cannot heal, misses hurt\nhalf as much. Below 20% health,\na clock keeps ticking.', color: 0xFFFFA84A},
-		{id: 'purple', name: 'PURPLE CARD', text: 'The arrows stay still. Your health\nstays below half.', color: 0xFFC78CFF},
-		{id: 'brown', name: 'BROWN CARD', text: 'Attacks you dodge with SPACE are\ndodged for you. After your turn,\nmash SPACE to free your keys.', color: 0xFFD8A878},
-		{id: 'black', name: 'BLACK CARD', text: 'You can hit the glitched black\narrows.', color: 0xFFB0B0C8}
+	static final TABLE:Array<{id:String, color:FlxColor}> = [
+		{id: 'yellow', color: 0xFFFFE14A},
+		{id: 'green', color: 0xFF6CF060},
+		{id: 'red', color: 0xFFFF7878},
+		{id: 'blue', color: 0xFF78B0FF},
+		{id: 'orange', color: 0xFFFFA84A},
+		{id: 'purple', color: 0xFFC78CFF},
+		{id: 'brown', color: 0xFFD8A878},
+		{id: 'black', color: 0xFFB0B0C8}
 	];
+
+	/** Todas, en su orden. El nombre y lo que hacen, en data/descriptions.json (Descriptions). */
+	public static var ALL(get, never):Array<CardInfo>;
+	static var all:Array<CardInfo> = null;
+
+	static function get_ALL():Array<CardInfo>
+		return all ??= [for (card in TABLE) {id: card.id, name: Descriptions.name('cards', card.id), text: Descriptions.text('cards', card.id), color: card.color}];
 
 	/** Lo que vendia Gaster para llevar dos cartas, y lo que costaba: solo para devolverlo (`refundSlot`). */
 	static inline final OLD_SLOT:String = 'card_slot';

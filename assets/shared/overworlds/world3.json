@@ -162,8 +162,8 @@
 					"text": "Let the soul get hit 2 times or less"
 				},
 				{
-					"type": "nohit",
-					"text": "No misses, and no hits on the soul"
+					"type": "fc",
+					"text": "Don't miss a single note"
 				}
 			]
 		},
@@ -286,8 +286,7 @@
 					"type": "with",
 					"key": "brown"
 				}
-			],
-			"note": "NOT A ROBOT"
+			]
 		},
 		{
 			"id": "w3-6",
@@ -317,7 +316,7 @@
 			"missions": [
 				{
 					"type": "misses",
-					"value": 5
+					"value": 13
 				},
 				{
 					"type": "nogear"

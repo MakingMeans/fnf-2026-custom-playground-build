@@ -16,13 +16,13 @@ DATA = os.path.join(ROOT, 'assets', 'shared', 'data')
 #: cancion: (cuantas, si sale siempre). World of Chaos lleva pocas: pide combo completo.
 SONGS = {
     'so-sorry': (24, True), 'mew-4-mew': (20, True), 'mew-4-mew-(meaner-mix)': (24, True), 'world-of-chaos': (10, True), 'future-sound': (24, True),
-    'weathergirl': (32, False), 'your-reality': (28, False), 'machine-love': (36, False), 'fatality': (36, False), 'scarlet': (18, False),
+    'found-you': (22, False), 'your-demise': (22, False), 'tetoris': (36, False), 'fatality': (36, False), 'scarlet': (18, False),
     'let-there-be-light': (40, False),
 }
 FREE = 260     # ms sin ninguna nota para ir en un hueco
 CHORD = 170    # ms sin otras notas para ir de acorde
 PLAIN = ('', 'No Animation')  # tipos que se tocan como una nota normal
-TIGHT = {'scarlet': (260, 90, 185)}  # sin huecos: las mismas tres medidas, a corchea (187 ms)
+TIGHT = {'scarlet': (260, 90, 185), 'your-demise': (230, 110, 230)}  # sin huecos: las mismas tres medidas, mas justas (en Scarlet, a corchea: 187 ms)
 LANE = 330     # ms sin notas en su propio carril
 
 

@@ -15,7 +15,7 @@ class PlatformDecor extends FlxTypedGroup<FlxSprite>
 	static final GRASS:Map<String, Array<Int>> = ['w1' => [0xFF00901C, 0xFF38D838], 'w10' => [0xFF54642C, 0xFF9CA848], 'w2' => [0xFF7C5C38, 0xFFC8A870]];
 	/** Tema -> colores de la cadena. */
 	static final CHAINS:Map<String, Array<Int>> = ['uprising' => [0xFF202830, 0xFF8894A0], 'cataclysm' => [0xFF181410, 0xFF706050], 'w5' => [0xFF101828, 0xFF6878A0],
-		'w4' => [0xFF201010, 0xFF806050], 'hakurei' => [0xFF201418, 0xFF98705C]];
+		'w4' => [0xFF201010, 0xFF806050], 'hakurei' => [0xFF201418, 0xFF98705C], 'wl' => [0xFF101014, 0xFF787C90]];
 
 	var tufts:Array<{spr:FlxSprite, x:Float, y:Float, push:Float}> = [];
 	var chains:Array<{links:Array<FlxSprite>, x:Float, y:Float}> = [];

@@ -200,15 +200,15 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"note": "TEAL TWINTAILS",
 			"missions": [
 				{
 					"type": "accuracy",
 					"value": 90
 				},
 				{
-					"type": "with",
-					"key": "purple"
+					"type": "own",
+					"value": 60,
+					"text": "Score 60% or more on both drawings"
 				}
 			]
 		},
@@ -1171,8 +1171,8 @@
 		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 204, "y": 62, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 64, "y": 72, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 96, "y": 72, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
-		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 244, "y": 112, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
-		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 262, "y": 132, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 242, "y": 120, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 242, "y": 150, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world1/coast", "anim": "idle", "fps": 0, "x": 88, "y": 256, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground", "closesWith": "world3x::x3-3"},
 		{"image": "overworld/world1/hills", "anim": "hill_tall", "fps": 0, "x": 136, "y": 112, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world1/hills", "anim": "hill_tall", "fps": 0, "x": 192, "y": 112, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},

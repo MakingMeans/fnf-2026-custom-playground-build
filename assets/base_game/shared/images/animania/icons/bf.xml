@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bf">
+	<!-- Created with Adobe Animate version 24.0.0.305 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="basic0000" x="610" y="312" width="196" height="135"/>
+	<SubTexture name="basic-to-lose0000" x="610" y="312" width="196" height="135"/>
+	<SubTexture name="basic-to-lose0001" x="610" y="312" width="196" height="135"/>
+	<SubTexture name="basic-to-lose0002" x="841" y="213" width="148" height="202" frameX="0" frameY="0" frameWidth="202" frameHeight="148" rotated="true"/>
+	<SubTexture name="basic-to-lose0003" x="841" y="213" width="148" height="202" frameX="0" frameY="0" frameWidth="202" frameHeight="148" rotated="true"/>
+	<SubTexture name="basic-to-lose0004" x="1" y="312" width="202" height="148"/>
+	<SubTexture name="basic-to-lose0005" x="204" y="312" width="202" height="148"/>
+	<SubTexture name="basic-to-lose0006" x="204" y="312" width="202" height="148"/>
+	<SubTexture name="basic-to-lose0007" x="407" y="312" width="202" height="148"/>
+	<SubTexture name="basic-to-lose0008" x="407" y="312" width="202" height="148"/>
+	<SubTexture name="basic-to-win0000" x="610" y="312" width="196" height="135"/>
+	<SubTexture name="basic-to-win0001" x="610" y="312" width="196" height="135"/>
+	<SubTexture name="basic-to-win0002" x="1" y="164" width="209" height="147"/>
+	<SubTexture name="basic-to-win0003" x="1" y="164" width="209" height="147"/>
+	<SubTexture name="basic-to-win0004" x="211" y="164" width="209" height="147"/>
+	<SubTexture name="basic-to-win0005" x="421" y="164" width="209" height="147"/>
+	<SubTexture name="basic-to-win0006" x="421" y="164" width="209" height="147"/>
+	<SubTexture name="basic-to-win0007" x="631" y="164" width="209" height="147"/>
+	<SubTexture name="basic-to-win0008" x="631" y="164" width="209" height="147"/>
+	<SubTexture name="lose0000" x="407" y="312" width="202" height="148"/>
+	<SubTexture name="lose-to-basic0000" x="407" y="312" width="202" height="148" frameX="-1" frameY="0" frameWidth="202" frameHeight="148" rotated="false"/>
+	<SubTexture name="lose-to-basic0001" x="407" y="312" width="202" height="148" frameX="-1" frameY="0" frameWidth="202" frameHeight="148" rotated="false"/>
+	<SubTexture name="lose-to-basic0002" x="204" y="312" width="202" height="148"/>
+	<SubTexture name="lose-to-basic0003" x="204" y="312" width="202" height="148"/>
+	<SubTexture name="lose-to-basic0004" x="1" y="312" width="202" height="148" frameX="-1" frameY="0" frameWidth="202" frameHeight="148" rotated="false"/>
+	<SubTexture name="lose-to-basic0005" x="841" y="213" width="148" height="202" frameX="-1" frameY="0" frameWidth="202" frameHeight="148" rotated="true"/>
+	<SubTexture name="lose-to-basic0006" x="841" y="213" width="148" height="202" frameX="-1" frameY="0" frameWidth="202" frameHeight="148" rotated="true"/>
+	<SubTexture name="lose-to-basic0007" x="610" y="312" width="196" height="135" frameX="-1" frameY="0" frameWidth="196" frameHeight="135" rotated="false"/>
+	<SubTexture name="lose-to-basic0008" x="610" y="312" width="196" height="135" frameX="-1" frameY="0" frameWidth="196" frameHeight="135" rotated="false"/>
+	<SubTexture name="lose-to-predeath0000" x="407" y="312" width="202" height="148"/>
+	<SubTexture name="lose-to-predeath0001" x="407" y="312" width="202" height="148"/>
+	<SubTexture name="lose-to-predeath0002" x="1" y="1" width="211" height="162"/>
+	<SubTexture name="lose-to-predeath0003" x="1" y="1" width="211" height="162"/>
+	<SubTexture name="lose-to-predeath0004" x="213" y="1" width="211" height="162"/>
+	<SubTexture name="lose-to-predeath0005" x="425" y="1" width="211" height="162"/>
+	<SubTexture name="lose-to-predeath0006" x="425" y="1" width="211" height="162"/>
+	<SubTexture name="lose-to-predeath0007" x="637" y="1" width="211" height="162"/>
+	<SubTexture name="lose-to-predeath0008" x="637" y="1" width="211" height="162"/>
+	<SubTexture name="predeath0000" x="637" y="1" width="211" height="162"/>
+	<SubTexture name="predeath-to-lose0000" x="637" y="1" width="211" height="162" frameX="0" frameY="-6" frameWidth="211" frameHeight="162" rotated="false"/>
+	<SubTexture name="predeath-to-lose0001" x="637" y="1" width="211" height="162" frameX="0" frameY="-6" frameWidth="211" frameHeight="162" rotated="false"/>
+	<SubTexture name="predeath-to-lose0002" x="425" y="1" width="211" height="162" frameX="0" frameY="-6" frameWidth="211" frameHeight="162" rotated="false"/>
+	<SubTexture name="predeath-to-lose0003" x="425" y="1" width="211" height="162" frameX="0" frameY="-6" frameWidth="211" frameHeight="162" rotated="false"/>
+	<SubTexture name="predeath-to-lose0004" x="213" y="1" width="211" height="162"/>
+	<SubTexture name="predeath-to-lose0005" x="849" y="1" width="156" height="211" frameX="0" frameY="-6" frameWidth="211" frameHeight="162" rotated="true"/>
+	<SubTexture name="predeath-to-lose0006" x="849" y="1" width="156" height="211" frameX="0" frameY="-6" frameWidth="211" frameHeight="162" rotated="true"/>
+	<SubTexture name="predeath-to-lose0007" x="407" y="312" width="202" height="148" frameX="0" frameY="-6" frameWidth="202" frameHeight="148" rotated="false"/>
+	<SubTexture name="predeath-to-lose0008" x="407" y="312" width="202" height="148" frameX="0" frameY="-6" frameWidth="202" frameHeight="148" rotated="false"/>
+	<SubTexture name="win0000" x="631" y="164" width="209" height="147"/>
+	<SubTexture name="win-to-basic0000" x="631" y="164" width="209" height="147"/>
+	<SubTexture name="win-to-basic0001" x="631" y="164" width="209" height="147"/>
+	<SubTexture name="win-to-basic0002" x="421" y="164" width="209" height="147"/>
+	<SubTexture name="win-to-basic0003" x="421" y="164" width="209" height="147"/>
+	<SubTexture name="win-to-basic0004" x="211" y="164" width="209" height="147"/>
+	<SubTexture name="win-to-basic0005" x="1" y="164" width="209" height="147"/>
+	<SubTexture name="win-to-basic0006" x="1" y="164" width="209" height="147"/>
+	<SubTexture name="win-to-basic0007" x="610" y="312" width="196" height="135"/>
+	<SubTexture name="win-to-basic0008" x="610" y="312" width="196" height="135"/>
+</TextureAtlas>

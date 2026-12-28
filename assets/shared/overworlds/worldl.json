@@ -209,6 +209,9 @@
 			"keyItem": "yin_yang_orb",
 			"missions": [
 				{
+					"type": "platform"
+				},
+				{
 					"type": "own",
 					"value": 4,
 					"text": "Finish with 4 life stars or more"

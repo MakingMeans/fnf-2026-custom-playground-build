@@ -24,6 +24,7 @@ import objects.RaymondDialogue;
 import objects.danmaku.DmMenu;
 import objects.danmaku.DmBullet;
 import objects.danmaku.DmEnemy;
+import objects.danmaku.DmFx;
 import objects.danmaku.DmGlitch;
 import objects.danmaku.DmLaser;
 import objects.danmaku.DmPattern;
@@ -33,6 +34,7 @@ import objects.danmaku.DmPortrait;
 import objects.danmaku.DmSound;
 import objects.danmaku.DmSprite;
 import objects.danmaku.DmSprite.DmTarget;
+import objects.danmaku.DmTricks;
 import openfl.display.BlendMode;
 
 typedef DmLine =
@@ -94,7 +96,10 @@ class DanmakuState extends MusicBeatState
 	static inline final MAX_BULLETS:Int = 1500;
 
 	static inline final GRAZE_RADIUS:Float = 14;
-	static inline final HITBOX_RADIUS:Float = 1; // ToD: PLAYER.HITBOX_RADIUS (choca si la distancia <= 1 + radio de la bala)
+	/** Lo cerca de los bordes que puede llegar, como en Touhou: 8 pixeles suyos a los lados, 32 arriba y 16 abajo. */
+	static inline final EDGE_X:Float = 8 * DmPlayer.TH;
+	static inline final EDGE_TOP:Float = 32 * DmPlayer.TH;
+	static inline final EDGE_BOTTOM:Float = 16 * DmPlayer.TH;
 	static inline final DEATHBOMB_TIME:Float = 0.15; // margen tras el golpe para salvarse con una bomba (deathbomb)
 	static inline final COLLECT_LINE:Float = 90; // por encima de esta altura los objetos van solos hacia ella
 	static inline final MAX_POWER:Float = DmPlayer.MAX_POWER;
@@ -119,33 +124,40 @@ class DanmakuState extends MusicBeatState
 	static inline final RING_GROW:Float = 0.7;
 	static inline final RING_TIME:Float = 0.8;
 	static inline final WARNING_TIME:Float = 1.5;
-	// Fantasy Seal (Reimu): los sellos crecen, giran alrededor de ella y salen de uno en uno a por lo que haya mas cerca
-	static inline final SEALS:Int = 12;
-	static inline final SEAL_ORBIT:Float = 1.3;
-	static inline final SEAL_EVERY:Float = 0.22;
-	static inline final SEAL_RADIUS:Float = 37.5;
-	static inline final SEAL_SPEED:Float = 420;
-	static inline final SEAL_DAMAGE:Float = 20;
-	static inline final SEAL_REACH:Float = 24; // borra las balas a esa distancia
+	// Las bombas, como en Touhou 6 a 8 y con sus dibujos (27/12/2026, pedido del usuario). El dano total es el que ya tenian.
+	// Fantasy Seal (Reimu): ocho orbes de colores que salen de ella en espiral y se lanzan de uno en uno a por lo que haya mas cerca; estallan al llegar
+	static inline final SEALS:Int = 8;
+	static inline final SEAL_BORN:Float = 0.07;
+	static inline final SEAL_ORBIT:Float = 1.1;
+	static inline final SEAL_EVERY:Float = 0.25;
+	static inline final SEAL_RADIUS:Float = 58;
+	static inline final SEAL_SPEED:Float = 620;
+	static inline final SEAL_DAMAGE:Float = 30;
+	static inline final SEAL_REACH:Float = 32; // borra las balas a esa distancia
+	static inline final SEAL_BLAST:Float = 75; // y al estallar, a esta
+	static final SEAL_COLORS:Array<FlxColor> = [0xFFFF4848, 0xFFFF9838, 0xFFFFE848, 0xFF58F060, 0xFF48E8F8, 0xFF5888FF, 0xFFB068FF, 0xFFFF70C8];
 	// Master Spark (Marisa): 4 s de rayo que la frena
 	static inline final SPARK_TIME:Float = 4;
 	static inline final SPARK_HALF:Float = 72.5;
 	static inline final SPARK_DPS:Float = 50;
 	static inline final SPARK_SLOW:Float = 0.3;
-	// Evil-Sealing Circle (Reimu, segundo disparo): el sello se queda donde se usa, crece y dentro no queda una bala
+	// Evil-Sealing Circle (Reimu, segundo disparo): de donde se usa salen cuatro muros de luz hacia los bordes, tres veces; por donde pasan no queda una bala
 	static inline final CIRCLE_TIME:Float = 3.4;
-	static inline final CIRCLE_GROW:Float = 0.8;
-	static inline final CIRCLE_REACH:Float = 235;
+	static inline final CIRCLE_WAVES:Int = 3;
+	static inline final CIRCLE_EVERY:Float = 0.85;
+	static inline final CIRCLE_CROSS:Float = 1.25; // lo que tarda un muro en irse
+	static inline final CIRCLE_REACH:Float = 340;
 	static inline final CIRCLE_DPS:Float = 55;
 	/** Medio lado del dibujo del sello en el campo, a tamano 1. */
 	static inline final CIRCLE_HALF:Float = 31.5;
-	// Stardust Reverie (Marisa, segundo disparo): estrellas de colores en espiral que barren lo que tocan. No la frena, y sigue disparando
-	static inline final REVERIE_TIME:Float = 3.2;
-	static inline final REVERIE_EVERY:Float = 0.09;
-	static inline final REVERIE_ARMS:Int = 4;
-	static inline final REVERIE_DPS:Float = 60;
-	static inline final REVERIE_REACH:Float = 18;
-	/** El rayo: cada fotograma de masterspark.png (tools/danmaku_gpt.py) y a cuanto se amplia (3 pixeles de pantalla por cada uno). */
+	// Stardust Reverie (Marisa, segundo disparo): tres rondas de ocho estrellas enormes que se abren girando y barren lo que tocan. No la frena, y sigue disparando
+	static inline final REVERIE_WAVES:Int = 3;
+	static inline final REVERIE_EVERY:Float = 0.8;
+	static inline final REVERIE_STARS:Int = 8;
+	static inline final REVERIE_DPS:Float = 80;
+	static inline final REVERIE_REACH:Float = 34;
+	static inline final REVERIE_SAFE:Float = 4; // sin que la puedan tocar
+	/** El rayo: cada fotograma de masterspark.png (el de Touhou 6, tools/danmaku_touhou.py) y a cuanto se amplia (3 pixeles de pantalla por cada uno). */
 	static inline final SPARK_W:Int = 188;
 	static inline final SPARK_H:Int = 576;
 	static inline final SPARK_SCALE:Float = 0.75;
@@ -220,10 +232,22 @@ class DanmakuState extends MusicBeatState
 	var rings:FlxTypedGroup<DmRing>;
 	var seals:FlxTypedGroup<DmSeal>;
 	var booms:FlxTypedGroup<FlxSprite>;
-	var warnings:FlxTypedGroup<DmSprite>;
+	var warnings:FlxTypedGroup<FlxSprite>;
 	var beam:FlxSprite;
-	var hakkero:DmSprite;
-	/** Las cuatro capas de Evil-Sealing Circle y las estrellas de Stardust Reverie. */
+	/** Las otras dos copias del rayo, abiertas en abanico, como en Touhou 6. */
+	var beamSides:Array<FlxSprite> = [];
+	var beamPulse:Float = 0;
+	/** Humos de balas y hojas; y, aparte, los aros. */
+	var bits:FlxTypedGroup<DmFx>;
+	var waves:FlxTypedGroup<DmFx>;
+	var dyingFx:Float = 0;
+	#if debug
+	/** `-dm-kill <s>`: a esos segundos se rompe el ataque en curso (para las capturas de su muerte y de las transiciones). */
+	var killAt:Float = -1;
+	#end
+	/** Las dos capas del sello de Evil-Sealing Circle, sus muros y las estrellas de Stardust Reverie. */
+	var walls:Array<FlxSprite> = [];
+	var starWave:Int = 0;
 	var circles:Array<DmSprite> = [];
 	var circleX:Float = 0;
 	var circleY:Float = 0;
@@ -245,6 +269,8 @@ class DanmakuState extends MusicBeatState
 	/** Los jefes que acompanan en la fase (castillos 7, 8, 11, 12 y 14). */
 	var partnerSprites:Array<DmTarget> = [];
 	var partners:Array<DmPartner> = [];
+	/** Lo que cada jefa le hace al juego: el tiempo parado de Sakuya, la camara lenta de Youmu... (DmTricks). */
+	var tricks:DmTricks;
 	/** El jefe de cada fase si cambia (`boss` de la fase: el desfile del castillo 14); '' = el del nivel. */
 	var bossLook:String = '';
 	/**
@@ -400,6 +426,8 @@ class DanmakuState extends MusicBeatState
 	static inline final TALK_PLAYER_Y:Float = 236; // mientras hablan sube hasta aqui, por encima del cuadro
 	var talkLines:Array<DmLine> = [];
 	var talkIndex:Int = -1;
+	/** Las frases de la jefa que han salido en la charla: con la segunda entran su rotulo y su tema. */
+	var bossLines:Int = 0;
 	var talkFull:String = ''; // la linea de ahora con sus saltos
 	var talkShown:Float = 0;
 	var talkWait:Float = 0;
@@ -629,6 +657,7 @@ class DanmakuState extends MusicBeatState
 		}
 
 		buildField();
+		tricks = new DmTricks(this);
 		buildHUD();
 		buildTalk();
 		loadWaves();
@@ -664,6 +693,10 @@ class DanmakuState extends MusicBeatState
 			bossAt = 0.5;
 			talkIndex = Std.int(Math.min(debugTalk, talkLines.length - 1)) - 1;
 		}
+		#if debug
+		var killArg:Int = Sys.args().indexOf('-dm-kill');
+		if (killArg > -1) killAt = Std.parseFloat(Sys.args()[killArg + 1]);
+		#end
 		if (startAttackIndex > -1)
 		{
 			spawns = [];
@@ -849,7 +882,8 @@ class DanmakuState extends MusicBeatState
 		player.sfx = sfx;
 		player.x = FIELD_W / 2;
 		player.y = FIELD_H - 50;
-		player.shots.cameras = [camField];
+		player.beams.cameras = player.shots.cameras = [camField];
+		add(player.beams);
 		add(player.shots);
 		enemies = fieldGroup();
 
@@ -891,7 +925,7 @@ class DanmakuState extends MusicBeatState
 		boss.cy = -40;
 		boss.open = boss.visible = false;
 		addToField(boss);
-		for (i in 0...3)
+		for (i in 0...4)
 		{
 			var t:DmTarget = new DmTarget(atlas);
 			t.frameTo('spark');
@@ -927,7 +961,7 @@ class DanmakuState extends MusicBeatState
 		dark.antialiasing = true;
 		dark.visible = false;
 		addToField(dark);
-		for (i in 0...4)
+		for (i in 0...2)
 		{
 			var c:DmSprite = new DmSprite(atlas);
 			c.frameTo('reimu_circulo_0');
@@ -935,19 +969,37 @@ class DanmakuState extends MusicBeatState
 			circles.push(c);
 			addToField(c);
 		}
+		for (i in 0...8) // dos rondas de muros a la vez
+		{
+			var wall:FlxSprite = new FlxSprite().loadGraphic(Paths.image(DanmakuData.art('effects/sealwall')));
+			wall.antialiasing = true;
+			wall.moves = false;
+			wall.blend = ADD;
+			wall.color = 0xFFFF6078;
+			wall.visible = false;
+			walls.push(wall);
+			addToField(wall);
+		}
 		seals = fieldGroup();
 		stars = fieldGroup();
-		beam = new FlxSprite().loadGraphic(Paths.image(DanmakuData.art('masterspark')), true, SPARK_W, SPARK_H);
-		beam.antialiasing = true;
-		beam.scale.set(SPARK_SCALE, SPARK_SCALE);
-		beam.updateHitbox();
-		beam.visible = false;
-		addToField(beam);
+		for (i in 0...3)
+		{
+			var ray:FlxSprite = new FlxSprite().loadGraphic(Paths.image(DanmakuData.art('masterspark')), true, SPARK_W, SPARK_H);
+			ray.antialiasing = true;
+			ray.moves = false;
+			ray.origin.set(SPARK_W / 2, SPARK_H); // gira y crece desde la jugable
+			ray.visible = false;
+			if (i < 2)
+			{
+				ray.blend = ADD;
+				beamSides.push(ray);
+			}
+			else beam = ray; // el de en medio, por encima
+			addToField(ray);
+		}
 		if (who == 'marisa') addToField(playerCut);
-		hakkero = new DmSprite(atlas);
-		hakkero.wearSkin('marisa_hakkero');
-		hakkero.visible = false;
-		addToField(hakkero);
+		waves = fieldGroup(true);
+		bits = fieldGroup(true);
 		booms = fieldGroup(true);
 		fires = fieldGroup(true);
 		effects = fieldGroup(true);
@@ -1583,8 +1635,14 @@ class DanmakuState extends MusicBeatState
 		talkShown = talkWait = 0;
 		talkText.text = '';
 		talkText.color = FlxColor.interpolate(FlxColor.WHITE, line.boss ? bossColor() : player.style.color, 0.18);
-		labelOn = line.boss && (labelOn || !labelSeen);
-		if (labelOn) labelSeen = true;
+		if (line.boss) bossLines++;
+		// su rotulo y su tema, a la vez y con su segunda frase (fase 4 de Touhou 11); las de Raymond y la charla de ganar, con la primera
+		if (line.boss && !labelSeen && (bossLines > 1 || winTalk || story))
+		{
+			labelOn = labelSeen = true;
+			if (!winTalk && !story) startBossMusic();
+		}
+		else labelOn = labelOn && line.boss;
 		var speaker:DmTalker = line.boss ? talkBoss : talkPlayer;
 		speaker.look(line.face);
 		talkPlayer.talking = !line.boss;
@@ -1749,6 +1807,14 @@ class DanmakuState extends MusicBeatState
 		}
 		#end
 		var dt:Float = Math.min(elapsed, 1 / 30); // a tirones no se atraviesan balas
+		var flow:Float = tricks.flow(dt);
+		if (flow <= 0) // Sakuya ha parado el tiempo: solo se mueve ella
+		{
+			tricks.hold(dt);
+			updateHUD();
+			return;
+		}
+		dt *= flow;
 		if (phase != 'talk')
 		{
 			stageTime += dt;
@@ -1771,6 +1837,7 @@ class DanmakuState extends MusicBeatState
 
 		updatePlayer(dt);
 		updateStage(dt, steps);
+		tricks.update(dt);
 		updateEnemies(dt, steps);
 		updateBomb(dt);
 		updateTalkers(dt);
@@ -2033,7 +2100,7 @@ class DanmakuState extends MusicBeatState
 		{
 			dying -= dt;
 			if (phase == 'clear' || phase == 'dying') dying = 0; // el jefe ha caido mientras tanto: se salva
-			else if ((controls.justPressed('dm_bomb') #if debug && !bot || bot #end) && bombs > 0)
+			else if ((controls.justPressed('dm_bomb') #if debug && !bot || bot #end) && bombs > 0 && !tricks.lastSpell)
 			{
 				dying = 0;
 				useBomb();
@@ -2083,8 +2150,9 @@ class DanmakuState extends MusicBeatState
 		var sparking:Bool = bombing && who == 'marisa' && !second;
 		var speed:Float = player.speed() * (sparking ? SPARK_SLOW : 1) * (frozenTime > 0 ? FREEZE_SLOW : 1);
 		if (dx != 0 && dy != 0) speed *= 0.7071;
-		player.x = FlxMath.bound(player.x + (dx * speed + windNow()) * dt, 8, FIELD_W - 8);
-		player.y = FlxMath.bound(player.y + dy * speed * dt, 16, FIELD_H - 12);
+		player.steer = dx;
+		player.x = FlxMath.bound(player.x + (dx * speed + windNow() + tricks.pullOf(0)) * dt, EDGE_X, FIELD_W - EDGE_X);
+		player.y = FlxMath.bound(player.y + (dy * speed + tricks.pullOf(1)) * dt, EDGE_TOP, FIELD_H - EDGE_BOTTOM);
 
 		if (invuln > 0)
 		{
@@ -2097,7 +2165,7 @@ class DanmakuState extends MusicBeatState
 			}
 		}
 		if (player.focused) usedFocus = true;
-		if (controls.justPressed('dm_bomb') #if debug && !bot #end && bombs > 0 && !bombing && phase != 'clear' && phase != 'dying') useBomb();
+		if (controls.justPressed('dm_bomb') #if debug && !bot #end && bombs > 0 && !tricks.lastSpell && !bombing && phase != 'clear' && phase != 'dying') useBomb();
 
 		// parpadea al volver a salir, no durante la bomba
 		// y en el ultimo medio segundo parpadea el doble de rapido: se acaba (22/12/2026, ux-14)
@@ -2139,7 +2207,8 @@ class DanmakuState extends MusicBeatState
 			return;
 		}
 		score += 10;
-		if (t == boss || partnerSprites.contains(t))
+		if (tricks.hurt(t, amount)) hitSound('damage', t.cx);
+		else if (t == boss || partnerSprites.contains(t))
 		{
 			damageBoss(amount);
 			hitSound(boss.hp < boss.maxHp * 0.2 ? 'boss_hit_low' : 'damage', boss.cx);
@@ -2164,15 +2233,16 @@ class DanmakuState extends MusicBeatState
 		clearBullets(false);
 		playerCut.play(who, outfit);
 		bombNameTime = 0;
-		camField.shake(0.006, 0.6);
+		camField.shake(0.006, SPARK_TIME); // tiembla mientras dura el rayo
 		if (second)
 		{
-			invuln = Math.max(invuln, (who == 'marisa' ? REVERIE_TIME : CIRCLE_TIME) + 0.8);
+			invuln = Math.max(invuln, who == 'marisa' ? REVERIE_SAFE : CIRCLE_TIME + 0.8);
 			sfx.play('bomb');
 			circleX = player.x;
 			circleY = player.y;
 			starTimer = 0;
-			starTurn = FlxG.random.float(0, Math.PI * 2);
+			starTurn = -Math.PI / 2;
+			starWave = 0;
 			return;
 		}
 		if (who == 'marisa')
@@ -2182,13 +2252,17 @@ class DanmakuState extends MusicBeatState
 			sparkSound = sfx.get('spark');
 			return;
 		}
-		invuln = Math.max(invuln, SEAL_ORBIT + SEALS * SEAL_EVERY + 1);
+		invuln = Math.max(invuln, SEAL_ORBIT + SEALS * SEAL_EVERY + 1.2);
 		sfx.play('bomb');
 		for (i in 0...SEALS)
 		{
 			var s:DmSeal = seals.recycle(DmSeal, function() return new DmSeal(atlas));
-			s.wearSkin('reimu_sello_' + ['rojo', 'azul', 'verde'][i % 3]);
-			s.turn = i / SEALS * Math.PI * 2;
+			s.frameTo('reimu_orbe_0');
+			s.blend = ADD;
+			s.color = SEAL_COLORS[i % SEAL_COLORS.length];
+			s.age = -i * SEAL_BORN;
+			s.speed = 0;
+			s.turn = i / SEALS * Math.PI * 2 - Math.PI / 2;
 			s.launchAt = SEAL_ORBIT + i * SEAL_EVERY;
 			s.flying = false;
 		}
@@ -2204,7 +2278,7 @@ class DanmakuState extends MusicBeatState
 		else updateSeals(dt);
 	}
 
-	/** Evil-Sealing Circle: una capa grande que gira despacio, otra pequena al reves y dos ondas que salen del centro. */
+	/** Evil-Sealing Circle: los muros (izquierda, derecha, arriba y abajo) y, donde se uso, el sello girando. */
 	function updateCircle(dt:Float)
 	{
 		if (bombTime >= CIRCLE_TIME || phase == 'clear' || phase == 'over')
@@ -2212,28 +2286,50 @@ class DanmakuState extends MusicBeatState
 			stopBomb();
 			return;
 		}
-		var reach:Float = CIRCLE_REACH * FlxEase.quadOut(Math.min(1, bombTime / CIRCLE_GROW));
+		var reach:Float = CIRCLE_REACH * Math.min(1, bombTime / CIRCLE_CROSS);
+		for (wall in walls) wall.visible = false;
+		for (wave in 0...CIRCLE_WAVES)
+		{
+			var age:Float = bombTime - wave * CIRCLE_EVERY;
+			if (age < 0 || age >= CIRCLE_CROSS) continue;
+			if (age < dt) sfx.play('seal_go', circleX);
+			var far:Float = CIRCLE_REACH * age / CIRCLE_CROSS;
+			for (i in 0...4)
+			{
+				var wall:FlxSprite = walls[(wave % 2) * 4 + i];
+				var dirX:Int = i == 0 ? -1 : i == 1 ? 1 : 0;
+				var dirY:Int = i == 2 ? -1 : i == 3 ? 1 : 0;
+				// el canto que brilla va delante y la estela, detras: nace pegado a ella y se estira
+				var long:Float = Math.max(4, Math.min(far, 90));
+				wall.visible = true;
+				wall.angle = i == 0 ? 0 : i == 1 ? 180 : i == 2 ? 90 : -90;
+				wall.scale.set(long / wall.frameWidth, 0.5);
+				wall.alpha = 0.85 * Math.min(1, (CIRCLE_CROSS - age) / 0.35);
+				var midX:Float = dirX == 0 ? FIELD_W / 2 : circleX + dirX * (far - long / 2);
+				var midY:Float = dirY == 0 ? FIELD_H / 2 : circleY + dirY * (far - long / 2);
+				wall.setPosition(midX - wall.frameWidth / 2, midY - wall.frameHeight / 2);
+			}
+		}
 		var shown:Float = Math.min(1, (CIRCLE_TIME - bombTime) / 0.4);
 		for (i => c in circles)
 		{
-			var wave:Float = (bombTime * 0.9 + i * 0.5) % 1;
-			var half:Float = i == 0 ? reach * 0.8 : i == 1 ? Math.min(reach, 58) : reach * (0.25 + 0.85 * wave);
+			var half:Float = Math.min(reach, i == 0 ? 92 : 56);
 			c.visible = true;
 			c.cx = circleX;
 			c.cy = circleY;
 			c.size(Math.max(0.02, half / CIRCLE_HALF));
-			c.angle = i == 1 ? -bombTime * 95 : bombTime * 38 + i * 45;
-			c.alpha = shown * (i == 0 ? 0.26 : i == 1 ? 0.6 : 0.3 * (1 - wave));
+			c.angle = i == 1 ? -bombTime * 95 : bombTime * 60;
+			c.alpha = shown * (i == 0 ? 0.3 : 0.6);
 			c.place();
 		}
-		if (Std.int(bombTime / 0.55) != Std.int((bombTime - dt) / 0.55)) sfx.play('seal_go', circleX);
+		// lo que ya han barrido los muros: una cruz que acaba siendo el campo entero
 		for (t in targets().copy())
-			if (t.exists && t.open && dist2(t.cx, t.cy, circleX, circleY) < (reach + t.half) * (reach + t.half)) hitTarget(t, CIRCLE_DPS * dt);
+			if (t.exists && t.open && (Math.abs(t.cx - circleX) < reach + t.half || Math.abs(t.cy - circleY) < reach + t.half)) hitTarget(t, CIRCLE_DPS * dt);
 		for (b in bullets.members)
-			if (b != null && b.exists && b.bubble == 0 && dist2(b.cx, b.cy, circleX, circleY) < reach * reach) b.kill();
+			if (b != null && b.exists && b.bubble == 0 && (Math.abs(b.cx - circleX) < reach || Math.abs(b.cy - circleY) < reach)) b.kill();
 	}
 
-	/** Stardust Reverie: cuatro brazos de estrellas que salen de Marisa girando. Se acaba cuando se va la ultima. */
+	/** Stardust Reverie: rondas de estrellas que salen de Marisa y se abren girando, cada ronda al reves que la anterior. Se acaba cuando se va la ultima. */
 	function updateReverie(dt:Float)
 	{
 		if (phase == 'clear' || phase == 'over')
@@ -2242,22 +2338,25 @@ class DanmakuState extends MusicBeatState
 			return;
 		}
 		starTimer -= dt;
-		while (bombTime < REVERIE_TIME && starTimer <= 0)
+		while (starWave < REVERIE_WAVES && starTimer <= 0)
 		{
 			starTimer += REVERIE_EVERY;
-			starTurn += 0.31;
-			for (i in 0...REVERIE_ARMS)
+			for (i in 0...REVERIE_STARS)
 			{
 				var s:DmSeal = stars.recycle(DmSeal, function() return new DmSeal(atlas));
-				s.frameTo('marisa_reverie_' + FlxG.random.int(0, 5));
-				s.turn = starTurn + i / REVERIE_ARMS * Math.PI * 2;
-				s.launchAt = 130; // aqui, lo rapida que va
+				s.frameTo('marisa_gran_estrella_0');
+				s.color = SEAL_COLORS[(i + starWave * 3) % SEAL_COLORS.length];
+				s.turn = starTurn + (i + starWave * 0.5) / REVERIE_STARS * Math.PI * 2;
+				s.spin = starWave % 2 == 0 ? 1 : -1;
+				s.speed = 45;
+				s.age = 0;
 				s.cx = player.x;
 				s.cy = player.y - 6;
-				s.angle = FlxG.random.float(0, 72);
-				s.alpha = 0.8;
+				s.angle = i * 45;
+				s.alpha = 0.62;
 			}
-			if (Std.int(starTurn / 0.31) % 5 == 0) sfx.play('seal_go', player.x);
+			starWave++;
+			sfx.play('seal_go', player.x);
 		}
 		var left:Int = 0;
 		var list:Array<DmTarget> = targets().copy();
@@ -2265,24 +2364,25 @@ class DanmakuState extends MusicBeatState
 		{
 			if (s == null || !s.exists) continue;
 			left++;
-			s.launchAt = Math.min(290, s.launchAt + 150 * dt);
-			s.turn += 0.55 * dt;
-			s.cx += Math.cos(s.turn) * s.launchAt * dt;
-			s.cy += Math.sin(s.turn) * s.launchAt * dt;
-			s.angle += 200 * dt;
-			if (s.cx < -24 || s.cx > FIELD_W + 24 || s.cy < -24 || s.cy > FIELD_H + 24)
+			s.age += dt;
+			s.speed = Math.min(300, s.speed + 150 * dt);
+			s.turn += 0.5 * s.spin * dt;
+			s.cx += Math.cos(s.turn) * s.speed * dt;
+			s.cy += Math.sin(s.turn) * s.speed * dt;
+			s.angle += 170 * s.spin * dt;
+			if (s.cx < -55 || s.cx > FIELD_W + 55 || s.cy < -55 || s.cy > FIELD_H + 55)
 			{
 				s.kill();
 				continue;
 			}
-			s.size(Math.min(1, 0.35 + dist2(s.cx, s.cy, player.x, player.y) / 2500));
+			s.size(0.15 + 0.85 * FlxEase.quadOut(Math.min(1, s.age / 0.6)));
 			s.place();
 			for (t in list)
 				if (t.exists && t.open && Math.abs(t.cx - s.cx) < t.half + REVERIE_REACH && Math.abs(t.cy - s.cy) < t.half + REVERIE_REACH) hitTarget(t, REVERIE_DPS * dt);
 			for (b in bullets.members)
-				if (b != null && b.exists && b.bubble == 0 && dist2(b.cx, b.cy, s.cx, s.cy) < SEAL_REACH * SEAL_REACH) b.kill();
+				if (b != null && b.exists && b.bubble == 0 && dist2(b.cx, b.cy, s.cx, s.cy) < 46 * 46) b.kill();
 		}
-		if (left == 0 && bombTime >= REVERIE_TIME) stopBomb();
+		if (left == 0 && starWave >= REVERIE_WAVES) stopBomb();
 	}
 
 	/** Master Spark: todo lo que tenga delante recibe dano y las balas que toca desaparecen. */
@@ -2293,60 +2393,84 @@ class DanmakuState extends MusicBeatState
 			stopBomb();
 			return;
 		}
-		beam.visible = true;
-		beam.alpha = FlxMath.bound(Math.min(bombTime / 0.2, (SPARK_TIME - bombTime) / 0.3), 0, 1)
-			* (ClientPrefs.data.flashing ? 0.85 + 0.15 * Math.sin(bombTime * 24) : 0.9);
-		beam.animation.frameIndex = Std.int(bombTime / 0.16) % 2;
-		beam.setPosition(player.hitX - beam.width / 2, player.hitY - 12 - beam.height);
-		hakkero.visible = true;
-		hakkero.tick(dt);
-		hakkero.cx = player.hitX;
-		hakkero.cy = player.hitY - 22;
-		hakkero.place();
+		// como en Touhou 6: se abre desde un hilo, tres rayos en abanico que se mecen, ondas que suben de ella y la pantalla temblando
+		var open:Float = FlxMath.bound(Math.min(bombTime / 0.35, (SPARK_TIME - bombTime) / 0.4), 0, 1);
+		var glow:Float = ClientPrefs.data.flashing ? 0.88 + 0.12 * Math.sin(bombTime * 30) : 0.92;
+		var rays:Array<FlxSprite> = [beamSides[0], beamSides[1], beam];
+		for (i in 0...rays.length)
+		{
+			var ray:FlxSprite = rays[i];
+			ray.visible = true;
+			ray.animation.frameIndex = (Std.int(bombTime / 0.05) + i) % 4;
+			ray.angle = i == 2 ? 0 : (i == 0 ? -1 : 1) * (7 + 3 * Math.sin(bombTime * 7 + i * 2));
+			ray.alpha = glow * open * (i == 2 ? 0.92 : 0.3);
+			ray.scale.set(SPARK_SCALE * (i == 2 ? 1 : 0.7) * (0.15 + 0.85 * open), SPARK_SCALE);
+			ray.setPosition(player.hitX - SPARK_W / 2, player.hitY - 2 - SPARK_H);
+		}
+		beamPulse -= dt;
+		if (beamPulse <= 0 && open >= 1)
+		{
+			beamPulse = 0.14;
+			ring(player.hitX, player.hitY - 14, 20, 120, 0.4, 0xFFFFF0C0, 0.35, 0, -260);
+		}
 		for (t in targets().copy())
 			if (t.exists && t.open && Math.abs(t.cx - player.x) < SPARK_HALF && t.cy < player.y) hitTarget(t, SPARK_DPS * dt);
 		for (b in bullets.members)
 			if (b != null && b.exists && Math.abs(b.cx - player.x) < SPARK_HALF + b.radius && b.cy < player.y + 20) b.kill();
 	}
 
-	/** Fantasy Seal: los sellos barren las balas que tocan y, al llegar a su blanco, estallan. */
+	/** Fantasy Seal: los orbes salen de ella en espiral, barren las balas que tocan y, de uno en uno, buscan un blanco cada vez mas deprisa y estallan. */
 	function updateSeals(dt:Float)
 	{
 		var left:Int = 0;
-		var grown:Float = Math.max(0.05, Math.min(1, bombTime / 0.35));
 		for (s in seals.members)
 		{
 			if (s == null || !s.exists) continue;
 			left++;
-			s.tick(dt);
-			s.size(grown);
+			s.age += dt;
+			var grown:Float = FlxMath.bound(s.age / 0.4, 0.02, 1);
+			s.visible = s.age > 0;
+			s.alpha = 0.9 * grown;
+			s.size(grown * (1 + 0.06 * Math.sin(bombTime * 22 + s.launchAt * 9)));
 			if (bombTime < s.launchAt)
 			{
-				s.turn += 2.6 * dt;
-				s.cx = player.x + Math.cos(s.turn) * SEAL_RADIUS * grown;
-				s.cy = player.y + Math.sin(s.turn) * SEAL_RADIUS * grown;
+				var out:Float = SEAL_RADIUS * FlxEase.sineOut(FlxMath.bound(s.age / SEAL_ORBIT, 0, 1));
+				s.turn += (5.4 - 2.2 * grown) * dt;
+				s.cx = player.x + Math.cos(s.turn) * out;
+				s.cy = player.y + Math.sin(s.turn) * out;
 			}
 			else
 			{
 				if (!s.flying)
 				{
 					s.flying = true;
+					s.speed = 170;
+					s.turn += Math.PI / 2; // sigue por donde iba girando
+					s.age = 1;
 					sfx.play('seal_go', s.cx);
 				}
 				var t:DmTarget = DmPlayer.nearest(targets(), s.cx, s.cy);
 				var dx:Float = t != null ? t.cx - s.cx : 0;
 				var dy:Float = t != null ? t.cy - s.cy : -100;
 				var d:Float = Math.sqrt(dx * dx + dy * dy) + 0.01;
-				if (t != null && d < 12)
+				if (t != null && d < 20)
 				{
 					s.kill();
-					boom(s.cx + FlxG.random.float(-14, 14), s.cy + FlxG.random.float(-14, 14));
+					burstSeal(s);
 					score += 20000;
 					hitTarget(t, SEAL_DAMAGE);
 					continue;
 				}
-				s.cx += dx / d * Math.min(d, SEAL_SPEED * dt);
-				s.cy += dy / d * Math.min(d, SEAL_SPEED * dt);
+				// gira hacia el, cada vez mas cerrado, y acelera
+				var diff:Float = Math.atan2(dy, dx) - s.turn;
+				while (diff > Math.PI) diff -= Math.PI * 2;
+				while (diff < -Math.PI) diff += Math.PI * 2;
+				var turn:Float = (7 + (s.age - 1) * 26) * dt;
+				s.turn += FlxMath.bound(diff, -turn, turn);
+				s.speed = Math.min(SEAL_SPEED, s.speed + 950 * dt);
+				var step:Float = t != null ? Math.min(d, s.speed * dt) : s.speed * dt;
+				s.cx += Math.cos(s.turn) * step;
+				s.cy += Math.sin(s.turn) * step;
 				if (s.cy < -40)
 				{
 					s.kill();
@@ -2360,20 +2484,34 @@ class DanmakuState extends MusicBeatState
 		if (left == 0 || phase == 'over') stopBomb();
 	}
 
+	/** Un orbe de Fantasy Seal al llegar: destello y aro de su color, y se lleva las balas de alrededor. */
+	function burstSeal(s:DmSeal)
+	{
+		boom(s.cx, s.cy);
+		ring(s.cx, s.cy, 20, SEAL_BLAST * 2, 0.4, s.color, 0.8);
+		ring(s.cx, s.cy, 8, SEAL_BLAST * 1.3, 0.3, 0xFFFFFFFF, 0.5);
+		for (b in bullets.members)
+			if (b != null && b.exists && b.bubble == 0 && dist2(b.cx, b.cy, s.cx, s.cy) < SEAL_BLAST * SEAL_BLAST) b.kill();
+	}
+
 	function stopBomb()
 	{
 		bombTime = -1;
 		beam.visible = false;
-		hakkero.visible = false;
+		for (ray in beamSides) ray.visible = false;
 		invuln = Math.max(invuln, 0.5);
 		if (sparkSound != null && sparkSound.playing) sparkSound.fadeOut(0.3, 0);
 		sparkSound = null;
 		for (s in seals.members) if (s != null && s.exists) s.kill();
 		for (s in stars.members) if (s != null && s.exists) s.kill();
 		for (c in circles) c.visible = false;
+		for (wall in walls) wall.visible = false;
 	}
 
 	/** Golpe: suena ya (como en el genero) y empieza el margen del deathbomb; si no bombardea, die(). 06/12/2026. */
+	/** El golpe que acaba un Last Spell. */
+	var lastHit:Bool = false;
+
 	function hitPlayer()
 	{
 		if (!story && !hintShown && dying <= 0 && phase != 'over') showHitHint();
@@ -2387,6 +2525,19 @@ class DanmakuState extends MusicBeatState
 		}
 		#end
 		if (dying > 0 || phase == 'over') return;
+		// en un Last Spell no se pierde vida: un golpe la acaba
+		if (tricks.lastSpell && phase == 'attack')
+		{
+			captured = false;
+			invuln = 2;
+			sfx.play('death', player.x);
+			burst(player.x, player.y, player.style.color, 14);
+			camField.shake(0.01, 0.3);
+			lastHit = true;
+			endAttack(false);
+			lastHit = false;
+			return;
+		}
 		dying = DEATHBOMB_TIME;
 		sfx.play('death', player.x);
 	}
@@ -2554,7 +2705,7 @@ class DanmakuState extends MusicBeatState
 				updateCycle(dt);
 				for (i in 0...steps) runEngines(engines, boss.cx, boss.cy, patternClock + (steps - 1 - i) * DmEngine.STEP);
 				for (pt in partners)
-					for (i in 0...steps) runEngines(pt.engines, pt.sprite.cx, pt.sprite.cy, patternClock + (steps - 1 - i) * DmEngine.STEP);
+					if (!tricks.resting(pt)) for (i in 0...steps) runEngines(pt.engines, pt.sprite.cx, pt.sprite.cy, patternClock + (steps - 1 - i) * DmEngine.STEP);
 				if (isSpell)
 				{
 					var left:Float = Math.max(0, 1 - attackTime / attackLimit);
@@ -2566,8 +2717,8 @@ class DanmakuState extends MusicBeatState
 					lastTick = remain;
 					sfx.play(remain <= 3 ? 'timeout2' : 'timeout');
 				}
-				// aguantar la carta imposible de Raymond es ganarla
-				if (attackTime >= attackLimit) endAttack(unarmed);
+				// aguantar la carta imposible de Raymond es ganarla, y la ultima de Yuyuko
+				if (attackTime >= attackLimit) endAttack(unarmed || tricks.surviving);
 
 			case 'break':
 				moveBoss(dt);
@@ -2589,13 +2740,27 @@ class DanmakuState extends MusicBeatState
 				}
 
 			case 'dying':
+				// Touhou 11: a la deriva, soltando hojas y aros; luego el estallido, con su sonido, el fogonazo y la pantalla temblando
+				moveBoss(dt);
 				phaseTimer -= dt;
-				boss.visible = Std.int(phaseTimer * 20) % 2 == 0;
-				if (FlxG.random.bool(30)) burst(boss.cx + FlxG.random.float(-20, 20), boss.cy + FlxG.random.float(-20, 20), bossColor(), 2);
+				dyingFx -= dt;
+				leaves(boss.cx, boss.cy, FlxG.random.bool(40) ? 1 : 0, 60, 150, 0.7);
+				if (dyingFx <= 0)
+				{
+					dyingFx = 0.32;
+					ring(boss.cx, boss.cy, 8, 120, 0.4, bossColor(), 0.75);
+					sfx.play('kill', boss.cx);
+				}
 				if (phaseTimer <= 0)
 				{
 					boss.visible = false;
-					burst(boss.cx, boss.cy, FlxColor.WHITE, 30);
+					sfx.play('boss_die', boss.cx);
+					if (ClientPrefs.data.flashing) camField.flash(0xB0FFFFFF, 0.45);
+					camField.shake(0.022, 0.6);
+					ring(boss.cx, boss.cy, 20, 620, 0.8, FlxColor.WHITE, 0.85);
+					ring(boss.cx, boss.cy, 20, 440, 0.8, bossColor(), 0.9, 0.12);
+					ring(boss.cx, boss.cy, 20, 300, 0.7, FlxColor.WHITE, 0.7, 0.26);
+					leaves(boss.cx, boss.cy, 56, 60, 300, 1.4);
 					boom(boss.cx, boss.cy);
 					phase = 'clear';
 					new FlxTimer().start(1.6, function(_) if (story && !replay) startWinTalk() else win());
@@ -2639,6 +2804,14 @@ class DanmakuState extends MusicBeatState
 		circle.place();
 		updatePartners(dt);
 
+		#if debug
+		if (killAt >= 0 && stageTime >= killAt && phase == 'attack' && declaring <= 0)
+		{
+			killAt = -1;
+			endAttack(true);
+		}
+		#end
+
 		for (w in warnings.members)
 		{
 			if (w == null || !w.exists) continue;
@@ -2648,19 +2821,19 @@ class DanmakuState extends MusicBeatState
 		}
 	}
 
-	/** Aviso al pie del campo: por ahi va a subir un enemigo. */
+	/** Aviso al pie del campo: por ahi va a subir un enemigo. Es la marca «Enemy» de Touhou, la que senala a la jefa (27/12/2026). */
 	function warn(s:DmSpawn)
 	{
-		var w:DmSprite = warnings.recycle(DmSprite, function()
+		var w:FlxSprite = warnings.recycle(FlxSprite, function()
 		{
-			var spr:DmSprite = new DmSprite(atlas);
-			spr.frameTo('warning');
+			var spr:FlxSprite = new FlxSprite().loadGraphic(Paths.image('danmaku/hud/enemy'));
+			spr.antialiasing = true;
+			spr.scale.set(DmSprite.UNIT, DmSprite.UNIT);
+			spr.updateHitbox();
 			return spr;
 		});
-		w.cx = s.x * K;
-		w.cy = FIELD_H - 18;
+		w.setPosition(Math.round(FlxMath.bound(s.x * K - w.width / 2, 0, FIELD_W - w.width)), FIELD_H - w.height - 2);
 		w.health = s.at - stageTime;
-		w.place();
 	}
 
 	function enemiesLeft():Int
@@ -2721,7 +2894,22 @@ class DanmakuState extends MusicBeatState
 					bossMoveTimer = 0;
 					var centered:Bool = Math.abs(bossToX - FIELD_W / 2) < 5;
 					moveBossTo(FIELD_W / 2 + (centered ? FlxG.random.sign() * drift : 0), BOSS_Y, 1.2);
-					if (cycleSets.length == 0) for (e in engines) e.reset();
+					// `keep`: se mueve en el descanso de sus rafagas (`every`, lo que dura la vuelta; `moveAt`, cuando la primera) sin empezarlas otra vez
+					if (cycleSets.length == 0 && Reflect.field(attack, 'keep') != true) for (e in engines) e.reset();
+				}
+			case 'warp': // los saltos de Daiyousei: desaparece y sale en otro sitio
+				bossMoveTimer += dt;
+				if (bossMoveTimer >= every)
+				{
+					bossMoveTimer = 0;
+					var x:Float = FlxG.random.float(FIELD_W * 0.18, FIELD_W * 0.82);
+					if (Math.abs(x - boss.cx) < 60) x = x > FIELD_W / 2 ? x - 90 : x + 90;
+					burst(boss.cx, boss.cy, bossColor(), 14);
+					ring(boss.cx, boss.cy, 70, 6, 0.3, FlxColor.WHITE, 0.7);
+					boss.cx = bossLastX = bossToX = x;
+					boss.cy = FlxG.random.float(BOSS_Y * 0.7, BOSS_Y * 1.35);
+					ring(boss.cx, boss.cy, 6, 90, 0.35, bossColor(), 0.8);
+					sfx.play('sprout', boss.cx);
 				}
 			case 'sides':
 				bossMoveTimer += dt;
@@ -2835,6 +3023,7 @@ class DanmakuState extends MusicBeatState
 				turn: 0,
 				engines: [for (name in DanmakuData.list(p, 'patterns')) if (DanmakuData.pattern(name) != null) new DmEngine(DanmakuData.pattern(name))]
 			});
+			tricks.enlist(partners[partners.length - 1], p);
 		}
 	}
 
@@ -2879,7 +3068,6 @@ class DanmakuState extends MusicBeatState
 		else
 		{
 			bossPower = player.power;
-			startBossMusic();
 		}
 		for (e in enemies.members) if (e != null && e.exists) killEnemy(e, false);
 		clearBullets(true);
@@ -2891,7 +3079,10 @@ class DanmakuState extends MusicBeatState
 		phaseTimer = 1.8;
 	}
 
-	/** Al llegar la jefa (no la intermedia), su tema: el del nivel baja en 1 s mientras el suyo sube (punto 28 / P11 del plan de correcciones). */
+	/**
+	 * El tema de la jefa (no la intermedia): el del nivel baja en 1 s mientras el suyo sube. Entra a mitad de la charla, con su segunda frase (el usuario,
+	 * 27/12/2026), con su rotulo, como en la fase 4 de Touhou 11. Sin charla, o si se salta, al empezar el combate.
+	 */
 	function startBossMusic()
 	{
 		if (bossMusicOn || unarmed) return;
@@ -2916,6 +3107,7 @@ class DanmakuState extends MusicBeatState
 
 	function startFight()
 	{
+		if (!mid) startBossMusic();
 		startAttack(#if debug startAttackIndex > -1 ? Std.int(Math.min(startAttackIndex, attacks.length - 1)) : #end (survival && !unarmed ? 1 : 0));
 	}
 
@@ -2967,11 +3159,12 @@ class DanmakuState extends MusicBeatState
 		declaring = 0;
 		if (unarmed && index == 0 && storyClock == 0) notice(DanmakuData.str(data, 'notice', ''), FlxColor.WHITE);
 		boss.hp = boss.maxHp = DanmakuData.num(attack, 'hp', 600);
-		boss.open = !unarmed; // mientras no se dispara, a ella no se le puede hacer dano
+		tricks.start(attack);
+		boss.open = !unarmed && !tricks.surviving; // mientras no se dispara, o si solo queda aguantar, a ella no se le puede hacer dano
 		attackLimit = DanmakuData.num(attack, 'time', 30);
-		bossMoveTimer = 0;
+		bossMoveTimer = Reflect.hasField(attack, 'moveAt') ? DanmakuData.num(attack, 'every', 8) - DanmakuData.num(attack, 'moveAt', 0) : 0;
 		lastTick = -1;
-		engines = enginesFor(DanmakuData.list(attack, 'patterns'));
+		engines = enginesFor(tricks.patternsOf(attack));
 		cycleSets = DanmakuData.list(attack, 'cycle');
 		cycleIndex = 0;
 		cycleTimer = 0;
@@ -3037,6 +3230,7 @@ class DanmakuState extends MusicBeatState
 	function endAttack(killed:Bool)
 	{
 		boss.open = false;
+		tricks.end();
 		veil = null;
 		var last:Bool = attackIndex >= attacks.length - 1;
 		var next:Dynamic = last ? null : attacks[attackIndex + 1];
@@ -3044,6 +3238,11 @@ class DanmakuState extends MusicBeatState
 		clearBullets(true);
 		playFx(hurtFx);
 		if (killed) sfx.play('break', boss.cx);
+		// el ataque se rompe como en Touhou 11: un aro que se abre y un punado de hojas
+		ring(boss.cx, boss.cy, 16, 330, 0.5, FlxColor.WHITE, killed ? 0.7 : 0.4);
+		ring(boss.cx, boss.cy, 10, 200, 0.45, bossColor(), 0.8, 0.06);
+		leaves(boss.cx, boss.cy, killed ? 18 : 8, 70, 190, 0.8);
+		if (killed) camField.shake(0.006, 0.25);
 		// lo que dice `drops` de la fase; si se acaba el tiempo, solo el poder. Todo va solo hacia ella
 		var drops:Dynamic = Reflect.field(attack, 'drops');
 		for (kind => name in ITEM_NAMES)
@@ -3060,7 +3259,7 @@ class DanmakuState extends MusicBeatState
 				showMessage('get_bonus', formatScore(spellBonus), 'Clear Time  ' + seconds(attackTime), true);
 			}
 			else
-				showMessage('bonus_failed', '', killed ? 'You were hit or used a bomb' : 'Time over  ' + seconds(attackTime));
+				showMessage('bonus_failed', '', killed ? 'You were hit or used a bomb' : lastHit ? 'You were hit' : 'Time over  ' + seconds(attackTime));
 		}
 		for (it in items.members) if (it != null && it.exists) it.attract = true;
 		if (isSpell)
@@ -3097,9 +3296,11 @@ class DanmakuState extends MusicBeatState
 		{
 			phase = 'dying';
 			phaseTimer = 1.6;
+			dyingFx = 0;
 			showBossBar(false);
-			sfx.play('boss_die', boss.cx);
-			camField.shake(0.012, 1.6);
+			camField.shake(0.005, 1.6);
+			// herida, se va un poco a la deriva antes de estallar
+			moveBossTo(FlxMath.bound(boss.cx + FlxG.random.sign() * FlxG.random.float(20, 45), 40, FIELD_W - 40), Math.max(40, boss.cy + FlxG.random.float(10, 35)), 1.6);
 			return;
 		}
 		phase = 'break';
@@ -3189,10 +3390,11 @@ class DanmakuState extends MusicBeatState
 	function spawnBullet(p:DmPattern, x:Float, y:Float, angle:Float, speed:Float, late:Float = 0):DmBullet
 	{
 		// los laseres no son balas: la velocidad del circulo de laseres es su retraso
-		if (p.type == 'laser-circle' || p.type == 'lullaby-laser')
+		if (p.type == 'laser-circle' || p.type == 'lullaby-laser' || p.bullet == 'laser')
 		{
 			var l:DmLaser = lasers.recycle(DmLaser, function() return new DmLaser());
 			if (p.type == 'laser-circle') l.startCircle(p, x, y, angle, speed, FIELD_W, FIELD_H);
+			else if (p.bullet == 'laser') l.startCircle(p, x, y, angle, 0, FIELD_W, FIELD_H);
 			else l.startLullaby(p, x, y, FIELD_W, FIELD_H);
 			return null;
 		}
@@ -3341,7 +3543,7 @@ class DanmakuState extends MusicBeatState
 				for (k in 0...l.feathers)
 					spawnBullet(DmPattern.make(FEATHER), l.ox, l.oy, l.dir + (FlxG.random.float() - 0.5) * p.n('featherSpread', 0.35), p.n('featherSpeed', 130));
 			}
-			if (l.harmful && vulnerable() && l.distanceTo(player.hitX, player.hitY) <= HITBOX_RADIUS + 1.5) hitPlayer();
+			if (l.harmful && vulnerable() && l.distanceTo(player.hitX, player.hitY) <= player.style.hit + 1.5) hitPlayer();
 		}
 	}
 
@@ -3397,7 +3599,7 @@ class DanmakuState extends MusicBeatState
 			}
 		lights.push(player.x);
 		lights.push(player.y);
-		lights.push(PLAYER_LIGHT * K);
+		lights.push(DanmakuData.num(veil, 'light', PLAYER_LIGHT) * K); // con la ceguera de Mystia se ve algo mas alrededor
 		// el farol de Rumia (castillo 4): la luz la lleva el jefe
 		var bossLight:Float = DanmakuData.num(veil, 'bossLight', 0);
 		if (bossLight > 0)
@@ -3479,10 +3681,14 @@ class DanmakuState extends MusicBeatState
 	var morphing:Array<DmBullet> = [];
 	var morphCounts:Array<Int> = [];
 	var emitters:Array<DmBullet> = [];
+	var releasing:Array<DmBullet> = [];
 
 	function updateBullets(dt:Float)
 	{
 		bulletCount = bubbleCount = 0;
+		DmBullet.targetX = player.x;
+		DmBullet.targetY = player.y;
+		releasing.resize(0);
 		morphing.resize(0);
 		morphCounts.resize(0);
 		emitters.resize(0);
@@ -3495,6 +3701,7 @@ class DanmakuState extends MusicBeatState
 				b.fly(dt, FIELD_W);
 				if (!b.exists) continue;
 				if (b.emits > 0 || b.exploded) emitters.push(b);
+				if (b.release != null || b.ending) releasing.push(b);
 				var n:Int = b.morphStep(dt);
 				if (n > 0 && turnSound <= 0)
 				{
@@ -3518,7 +3725,7 @@ class DanmakuState extends MusicBeatState
 
 				if (!vulnerable()) continue;
 				// como en ToD: el punto de impacto (radio 1) contra el circulo de choque de la bala
-				var hitR:Float = HITBOX_RADIUS + b.radius;
+				var hitR:Float = player.style.hit + b.radius;
 				if (d2 <= hitR * hitR)
 				{
 					b.kill();
@@ -3550,6 +3757,22 @@ class DanmakuState extends MusicBeatState
 			if (b.morphDone() && b.pattern.morphDeactivate) b.kill();
 		}
 		for (b in emitters) if (b.exists) emitFrom(b);
+		// lo que sueltan a mitad de camino las de `shot` (DmMove.emit): sale con el rumbo y la mano de la bala
+		for (b in releasing)
+		{
+			if (!b.exists) continue;
+			if (b.release != null && b.release.shotData != null)
+			{
+				DmEngine.shotFrom(b.release, b.cx, b.cy, player.x, player.y, 0, b.hand, b.dir, spawn);
+				if (turnSound <= 0)
+				{
+					turnSound = 0.12;
+					sfx.play('turn', b.cx);
+				}
+			}
+			b.release = null;
+			if (b.ending) b.kill();
+		}
 	}
 
 	/** El grito de las mandragoras: la onda crece hasta RING_RADIUS y golpea al pasar (ShockwaveBullet.ts). */
@@ -3568,7 +3791,7 @@ class DanmakuState extends MusicBeatState
 			var radius:Float = (1 - (1 - grown) * (1 - grown)) * RING_RADIUS;
 			r.grow(radius / RING_RADIUS, 1 - r.time / RING_TIME * 0.7);
 			var d:Float = Math.sqrt(dist2(r.cx, r.cy, player.hitX, player.hitY));
-			if (vulnerable() && d + HITBOX_RADIUS >= radius - 6 && d - HITBOX_RADIUS <= radius) hitPlayer();
+			if (vulnerable() && d + player.style.hit >= radius - 6 && d - player.style.hit <= radius) hitPlayer();
 		}
 	}
 
@@ -3579,12 +3802,17 @@ class DanmakuState extends MusicBeatState
 		for (b in bullets.members)
 		{
 			if (b == null || !b.exists) continue;
+			// cada bala se deshace en un humo y, una de cada cuatro (como antes), en una estrella que va hacia ella
 			if (toItems && n++ % 4 == 0)
 			{
 				var it:DmItem = spawnItem(b.cx, b.cy, ITEM_POINT, 0);
-				if (it != null) it.attract = true;
+				if (it != null)
+				{
+					it.frameTo('item_cancel');
+					it.attract = true;
+				}
 			}
-			else if (FlxG.random.bool(20)) spark(b.cx, b.cy, FlxColor.WHITE);
+			if (bits.countLiving() < 260) bit('puff', b.cx, b.cy).launch(b.cx, b.cy, 0, 0, 0.3, 0.15, 0.55, 0.75);
 			b.kill();
 		}
 		for (v in veils.members) if (v != null && v.exists) v.kill();
@@ -3735,6 +3963,46 @@ class DanmakuState extends MusicBeatState
 		FlxTween.cancelTweensOf(s);
 		FlxTween.tween(s, {alpha: 0}, 0.35, {onComplete: function(_) s.kill()});
 		return s;
+	}
+
+	/** Un dibujo de la hoja (`puff`, `leaf_0`...) listo para lanzar. */
+	function bit(frame:String, x:Float, y:Float):DmFx
+	{
+		var f:DmFx = bits.recycle(DmFx, function()
+		{
+			var spr:DmFx = new DmFx();
+			spr.frames = atlas;
+			return spr;
+		});
+		f.animation.frameName = frame;
+		return f;
+	}
+
+	/** Hojas de arce que salen de (x, y) en todas direcciones y se van frenando. */
+	function leaves(x:Float, y:Float, count:Int, minSpeed:Float, maxSpeed:Float, life:Float)
+	{
+		for (i in 0...count)
+		{
+			var a:Float = FlxG.random.float(0, Math.PI * 2);
+			var sp:Float = FlxG.random.float(minSpeed, maxSpeed);
+			var size:Float = FlxG.random.float(0.5, 1) * DmSprite.UNIT * 1.3;
+			bit('leaf_' + FlxG.random.int(0, 1), x, y).launch(x, y, Math.cos(a) * sp, Math.sin(a) * sp, life * FlxG.random.float(0.7, 1), size, size * 0.6, 1,
+				FlxG.random.float(-400, 400), 1.6);
+		}
+	}
+
+	/** Un aro que se abre de `from` a `to` pixeles del campo de diametro. */
+	function ring(x:Float, y:Float, from:Float, to:Float, life:Float, color:FlxColor, alpha:Float, wait:Float = 0, vy:Float = 0)
+	{
+		var f:DmFx = waves.recycle(DmFx, function()
+		{
+			var spr:DmFx = new DmFx();
+			spr.loadGraphic(Paths.image(DanmakuData.art('effects/ring')));
+			spr.blend = ADD;
+			return spr;
+		});
+		f.color = color;
+		f.launch(x, y, 0, vy, life, from / f.frameWidth, to / f.frameWidth, alpha, 0, 0, wait);
 	}
 
 	function burst(x:Float, y:Float, color:FlxColor, count:Int)
@@ -4715,7 +4983,7 @@ class DanmakuState extends MusicBeatState
 			// «Beat the danmaku»: la estrella de star power del castillo, solo desde el mapa (22/12/2026); EXTRAS no la da
 			var file:OverworldFile = OverworldData.loadCached(OverworldState.curWorld);
 			var node:OverworldNodeFile = file == null ? null : OverworldData.findNode(file, OverworldState.curNodeId);
-			if (node != null && node.danmaku == levelId) OverworldState.danmakuStarName = OverworldData.takeDanmakuStar(OverworldState.curWorld, node);
+			if (node != null && node.danmaku == levelId) OverworldState.gateStar = OverworldData.takeDanmakuStar(OverworldState.curWorld, node);
 		}
 		DanmakuData.setHiScore(levelId, score);
 	}
@@ -4932,6 +5200,7 @@ class DanmakuState extends MusicBeatState
 		FlxTween.globalManager.active = true;
 		Paths.freeOnNextMenu = true; // el mapa o los extras sueltan lo del danmaku (16/12/2026)
 		if (Main.fpsVar != null) Main.fpsVar.visible = ClientPrefs.data.showFPS;
+		if (tricks != null) tricks.destroy();
 		super.destroy();
 	}
 }
@@ -4952,6 +5221,9 @@ class DmSeal extends DmSprite
 {
 	public var turn:Float = 0;
 	public var launchAt:Float = 0;
+	public var speed:Float = 0;
+	public var age:Float = 0;
+	public var spin:Int = 1;
 	public var flying:Bool = false;
 }
 

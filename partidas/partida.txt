@@ -10,6 +10,7 @@
 #           caminos que abre estan abiertos. Los demas, sin nada superado.
 #             1-14  = W1 ... W14
 #             15    = W1X     16 = W2X     17 = W3X     18 = Lost World
+#             19    = Star Road
 #           Se puede escribir "1, 2, 5" o rangos "1-6", o "todos" / "ninguno".
 #           Las tuberias del mundo principal (W0, Warp Zone) no tienen lista:
 #           se abren solas con los mundos que hayas puesto (W1 a W14).
@@ -24,7 +25,7 @@
 #           Un interruptor es un nivel, y esta lista MANDA sobre la de mundos:
 #           si pones un mundo pero no su interruptor, ese nivel queda sin pulsar.
 #
-#  empezar_en = (opcional) donde aparece BF: 0 = W0, 1-18 = ese mundo (en su
+#  empezar_en = (opcional) donde aparece BF: 0 = W0, 1-19 = ese mundo (en su
 #           nodo inicial, si esta abierto). Vacio = al principio del juego (W1).
 #
 #  Lo que no se toca: EXP, llaves, tienda de Gaster, tutorial, records,

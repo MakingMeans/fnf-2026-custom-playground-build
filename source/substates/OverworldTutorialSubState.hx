@@ -31,19 +31,7 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 	/** El de los castillos no espera a volver al mapa: sale al pararse en uno. */
 	public static inline final CASTLES:Int = 5;
 	/** Lo que dice HELP de cada uno. */
-	public static final ABOUT:Array<String> = [
-		'The controls and the roads\nof the map.',
-		'The song menu, missions, stars\nand star power.',
-		'What the switches give you\nand how blocks work.',
-		'How to use the things\nyou carry.',
-		'What waits inside before\nthe song.',
-		'Something follows you around.\nAn offering can make it go.',
-		'Every owner has their\nown taste.',
-		'The things you can\'t use.',
-		'Everything you have left\nbehind.',
-		'The other version of\na song.',
-		'Every place you know and\nhow to get there.'
-	];
+	public static function about(set:Int):String return backend.GameLines.at('help', set);
 	/** Las hojas de cada uno (1 a 11) y su titulo (blanco y amarillo). */
 	static final SETS:Array<Array<String>> = [
 		[],
@@ -197,37 +185,38 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 
 		var name:String = pages[index];
 		addTitle(TITLES.get(name)[0], TITLES.get(name)[1]);
+		var l:Array<String> = backend.GameLines.list('tutorial_' + name.replace('-', '_'), ['KEY' => keyName('ow_accept')]);
 		switch (name)
 		{
 			case 'welcome':
 				var picture:FlxSprite = pixelSprite(box.x + 9 * SCALE, homeY + 30 * SCALE).loadGraphic(Paths.image('overworld/tutorial/meadow'));
 				fit(picture);
 				addItem(picture);
-				addText(0, 350, 'A brand new world!\nEvery road ahead is closed.\nBeat a song and the next\none opens. Good luck!');
+				addText(0, 350, l[0]);
 
 			case 'controls':
 				var rows:Array<Array<String>> = [
-					['Walk', [for (action in ['ow_up', 'ow_left', 'ow_down', 'ow_right']) keyName(action)].join(' ')],
-					['Enter a level', keyName('ow_accept')],
-					['Go to the menu', keyName('ow_back')],
-					['Explore the map', keyName('ow_explore')],
-					['Open the inventory', keyName('ow_inventory')],
-					['See the level list', keyName('ow_levels')],
-					['See the world map', keyName('ow_map')]
+					[l[0], [for (action in ['ow_up', 'ow_left', 'ow_down', 'ow_right']) keyName(action)].join(' ')],
+					[l[1], keyName('ow_accept')],
+					[l[2], keyName('ow_back')],
+					[l[3], keyName('ow_explore')],
+					[l[4], keyName('ow_inventory')],
+					[l[5], keyName('ow_levels')],
+					[l[6], keyName('ow_map')]
 				];
 				for (i => row in rows)
 				{
 					addText(0, 104 + i * 47, row[0]);
 					addText(0, 102 + i * 47, row[1], 'mario2.ttf', TITLE_COLOR, RIGHT);
 				}
-				addText(0, 440, 'Read these pages again in\nyour inventory under HELP.');
+				addText(0, 440, l[7]);
 
 			case 'map':
 				var rows:Array<Array<String>> = [
-					['overworld/level_dot', 'yellow', 'Yellow levels have\none exit.'],
-					['overworld/level_dot', 'red', 'Red levels have two.\nSome hide a secret road!'],
-					['overworld/nodes/smw_switch', 'yellow', 'Jump your way to the big\nswitches. Each gives a card.'],
-					['overworld/nodes/smw_castle', 'plain', 'A castle waits at the\nend of every world.']
+					['overworld/level_dot', 'yellow', l[0]],
+					['overworld/level_dot', 'red', l[1]],
+					['overworld/nodes/smw_switch', 'yellow', l[2]],
+					['overworld/nodes/smw_castle', 'plain', l[3]]
 				];
 				for (i => row in rows)
 				{
@@ -241,22 +230,22 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 				}
 
 			case 'explore':
-				addKeyLine(106, keyName('ow_explore'), 'to look around');
-				addText(0, 133, 'the map.');
-				addKeyLine(212, keyName('ow_inventory'), 'to open');
-				addText(0, 239, 'your inventory.');
-				addText(0, 332, 'Songs give you EXP.\nSomeone will want it...');
+				addKeyLine(106, keyName('ow_explore'), l[0]);
+				addText(0, 133, l[1]);
+				addKeyLine(212, keyName('ow_inventory'), l[2]);
+				addText(0, 239, l[3]);
+				addText(0, 332, l[4]);
 
 			// los tres de 20/12/2026 (maqueta 04-tutoriales)
 			case 'before':
-				addText(0, 106, 'Press ${keyName('ow_accept')} on a level to\nsee how long and how hard\nit is.');
-				addText(0, 254, 'Read its MECHANICS! Many\nsongs have tricks.', 'smwWORLDS.ttf', TITLE_COLOR);
+				addText(0, 106, l[0]);
+				addText(0, 254, l[1], 'smwWORLDS.ttf', TITLE_COLOR);
 
 			case 'stars':
 				addRows([
-					[UndertaleUI.star(0, 0, 'map_full', 4), 'Beating a song gives\nyou a star.'],
-					[UndertaleUI.star(0, 0, 'menu_empty', 4), 'The rest are missions.'],
-					[UndertaleUI.picture(0, 0, 'items/secret_path', 3), 'Get them all for a\nsecret road or an item.']
+					[UndertaleUI.star(0, 0, 'map_full', 4), l[0]],
+					[UndertaleUI.star(0, 0, 'menu_empty', 4), l[1]],
+					[UndertaleUI.picture(0, 0, 'items/secret_path', 3), l[2]]
 				], 120);
 
 			case 'power':
@@ -271,118 +260,118 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 				small.updateHitbox();
 				small.antialiasing = false;
 				addRows([
-					[UndertaleUI.star(0, 0, 'map_full', 4), 'Every star is\nSTAR POWER.'],
-					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), 'Some roads and some\ngoods need it.'],
-					known ? [small, 'She says it’s just a\nnumber. So why does she\nkeep counting yours?'] : [white, 'See it in your\ninventory.']
+					[UndertaleUI.star(0, 0, 'map_full', 4), l[0]],
+					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), l[1]],
+					known ? [small, l[2]] : [white, l[3]]
 				], 124, [4, 3, known ? 3 : 4]);
 
 			case 'cards':
 				addRows([
-					[UndertaleUI.card(0, 0, 'yellow', 2), 'Big switches give you\ncards. Buy the CARD SLOT\nin a shop to use one.'],
-					[UndertaleUI.card(0, 0, 'red', 2), 'A card cancels one\nmechanic...'],
-					[UndertaleUI.card(0, 0, 'brown', 2), '...but it has a price!']
+					[UndertaleUI.card(0, 0, 'yellow', 2), l[0]],
+					[UndertaleUI.card(0, 0, 'red', 2), l[1]],
+					[UndertaleUI.card(0, 0, 'brown', 2), l[2]]
 				], 130);
 
 			case 'blocks':
 				addRows([
-					[block('yellow_left'), 'Switches also fill the\nblocks of their color.'],
-					[block('purple_down'), 'Hit one in a song for\na short help.'],
-					[block('empty_green_up'), 'Dotted ones need\ntheir switch.'],
-					[block('black_right'), 'Missing one is never\na miss.']
+					[block('yellow_left'), l[0]],
+					[block('purple_down'), l[1]],
+					[block('empty_green_up'), l[2]],
+					[block('black_right'), l[3]]
 				], 110);
 
 			case 'items':
 				addRows([
-					[UndertaleUI.item(0, 0, Items.ONE_UP, 4), 'USE items before a\nsong. Up to three\nat once.'],
-					[UndertaleUI.item(0, 0, Items.GREEN_TEA, 4), 'They work until\nyou win.'],
-					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), 'You can carry eight.\nShops buy and sell them.']
+					[UndertaleUI.item(0, 0, Items.ONE_UP, 4), l[0]],
+					[UndertaleUI.item(0, 0, Items.GREEN_TEA, 4), l[1]],
+					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), l[2]]
 				], 124, [4, 4, 3]);
 
 			// los seis del 25/12/2026
 			case 'castles':
 				addRows([
-					[states.OverworldState.buildSprite('overworld/nodes/smw_castle', 'plain', 8), 'Someone guards every\ncastle. Get past her\nbefore the song.'],
-					[UndertaleUI.star(0, 0, 'map_full', 4), 'Beating her is the first\nstar. It counts as\nSTAR POWER...'],
-					[UndertaleUI.picture(0, 0, 'items/secret_path', 3), '...but only the song\nopens the road.']
+					[states.OverworldState.buildSprite('overworld/nodes/smw_castle', 'plain', 8), l[0]],
+					[UndertaleUI.star(0, 0, 'map_full', 4), l[1]],
+					[UndertaleUI.picture(0, 0, 'items/secret_path', 3), l[2]]
 				], 130, [3, 0, 0]);
 
 			case 'curses':
 				addRows([
-					[objects.CurseEffects.icon(0, 0, backend.Curses.mine().length > 0 ? backend.Curses.mine()[0] : 'blind', 2), 'Something followed you\nout. It will bother you\nin every song.'],
-					[UndertaleUI.item(0, 0, Items.GREEN_TEA, 4), 'OFFER it an item in your\ninventory and it goes.\n${backend.Curses.OFFER_FAIL} in 100 offerings fail.' /* esta letra no tiene % */],
-					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), 'Or find someone who\nknows a prayer.']
+					[objects.CurseEffects.icon(0, 0, backend.Curses.mine().length > 0 ? backend.Curses.mine()[0] : 'blind', 2), l[0]],
+					[UndertaleUI.item(0, 0, Items.GREEN_TEA, 4), l[1]],
+					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), l[2]]
 				], 124, [0, 4, 3]);
 
 			case 'shops':
 				addRows([
-					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), 'Every owner has a\ntaste. And a price.'],
-					[UndertaleUI.item(0, 0, Items.GREEN_TEA, 4), 'What one pays little\nfor another may love.'],
-					[UndertaleUI.item(0, 0, Items.ONE_UP, 4), 'Talk to them. They\nhear things.']
+					[states.OverworldState.buildSprite('overworld/gaster_door', 'idle', 0, false), l[0]],
+					[UndertaleUI.item(0, 0, Items.GREEN_TEA, 4), l[1]],
+					[UndertaleUI.item(0, 0, Items.ONE_UP, 4), l[2]]
 				], 124, [3, 4, 4]);
 
 			case 'keys':
 				addRows([
-					[UndertaleUI.picture(0, 0, 'items/key', 3), 'Key items don’t fill\nyour bag and can’t\nbe sold.'],
-					[UndertaleUI.item(0, 0, Items.NOTE_OF_CODE, 3), 'Read them in your\ninventory.'],
-					[UndertaleUI.picture(0, 0, 'items/lock', 3), 'Some words want to\nbe typed.']
+					[UndertaleUI.picture(0, 0, 'items/key', 3), l[0]],
+					[UndertaleUI.item(0, 0, Items.NOTE_OF_CODE, 3), l[1]],
+					[UndertaleUI.picture(0, 0, 'items/lock', 3), l[2]]
 				], 124);
 
 			case 'levels':
-				addKeyLine(106, keyName('ow_levels'), 'to see');
-				addText(0, 133, 'the level list.');
+				addKeyLine(106, keyName('ow_levels'), l[0]);
+				addText(0, 133, l[1]);
 				addRows([
-					[UndertaleUI.star(0, 0, 'map_empty', 4), 'It shows the stars you\nare missing...'],
-					[UndertaleUI.picture(0, 0, 'items/secret_path', 3), '...in every world you\nhave been to.']
+					[UndertaleUI.star(0, 0, 'map_empty', 4), l[2]],
+					[UndertaleUI.picture(0, 0, 'items/secret_path', 3), l[3]]
 				], 110, null, 108);
 
 			case 'remixes':
 				addRows([
-					[states.OverworldState.buildSprite('overworld/level_dot', 'yellow', 8), 'This song has a remix!\nIt waits inside the\nsame level.'],
-					[UndertaleUI.star(0, 0, 'map_full', 4), 'It gives you a star\nof its own.']
+					[states.OverworldState.buildSprite('overworld/level_dot', 'yellow', 8), l[0]],
+					[UndertaleUI.star(0, 0, 'map_full', 4), l[1]]
 				], 130, [3, 0]);
 
 			case 'atlas':
-				addKeyLine(106, keyName('ow_map'), 'to see');
-				addText(0, 133, 'every place you know.');
+				addKeyLine(106, keyName('ow_map'), l[0]);
+				addText(0, 133, l[1]);
 				addRows([
-					[new FlxSprite().loadGraphic(objects.map.MapFog.cloud()), 'Clouds hide the land\nyou have not walked.'],
-					[dashes(0xFF9CC8FF), 'Dotted lines join the\ndoors between worlds.']
+					[new FlxSprite().loadGraphic(objects.map.MapFog.cloud()), l[2]],
+					[dashes(0xFF9CC8FF), l[3]]
 				], 110, [2, 0], 108);
 
 			// explicado entero (el usuario, 25/12/2026): todas sus teclas, la ruta y lo que es cada marca
 			case 'atlas-keys':
 				var rows:Array<Array<String>> = [
-					['Pick a world', [for (action in ['ow_up', 'ow_left', 'ow_down', 'ow_right']) keyName(action)].join(' ')],
-					['Go inside it', keyName('ow_accept')],
-					['Back to all worlds', keyName('ow_back')],
-					['See its stars', keyName('ow_levels')],
-					['Leave a flag', keyName('ow_explore')],
-					['Close the map', keyName('ow_map')]
+					[l[0], [for (action in ['ow_up', 'ow_left', 'ow_down', 'ow_right']) keyName(action)].join(' ')],
+					[l[1], keyName('ow_accept')],
+					[l[2], keyName('ow_back')],
+					[l[3], keyName('ow_levels')],
+					[l[4], keyName('ow_explore')],
+					[l[5], keyName('ow_map')]
 				];
 				for (i => row in rows)
 				{
 					addText(0, 110 + i * 50, row[0]);
 					addText(0, 108 + i * 50, row[1], 'mario2.ttf', TITLE_COLOR, RIGHT);
 				}
-				addText(0, 425, 'Inside a world you move\nfrom level to level.');
+				addText(0, 425, l[6]);
 
 			case 'atlas-route':
-				addText(0, 104, 'Pick a level inside a');
-				addKeyLine(131, keyName('ow_accept'), 'there.', 'world and press');
+				addText(0, 104, l[0]);
+				addKeyLine(131, keyName('ow_accept'), l[1], l[2]);
 				addRows([
-					[dashes(0xFFFFD83C), 'Yellow is the way you\ncan already walk.'],
-					[dashes(0xFFFF5048), 'Red is still closed. The\nside tells you which\nsongs open it.']
+					[dashes(0xFFFFD83C), l[3]],
+					[dashes(0xFFFF5048), l[4]]
 				], 116, null, 96);
-				addText(0, 425, 'Press it again to hide\nthe way.');
+				addText(0, 425, l[5]);
 
 			case 'atlas-marks':
 				var marks:Array<Array<Dynamic>> = [
-					['castle', 0xFFC4C6D6, 'A castle'],
-					['shop', 0xFFFF9CC8, 'A shop'],
-					['lock', 0xFFC8C8D2, 'A closed road'],
-					['star', 0xFFFFD83C, 'It needs every star'],
-					['pin', 0xFF8CE05A, 'A rumor from a shop.\nTalk to the owners!'],
-					['flag', 0xFFFF5A3C, 'Your flag. You have one.\nPut it where you like.']
+					['castle', 0xFFC4C6D6, l[0]],
+					['shop', 0xFFFF9CC8, l[1]],
+					['lock', 0xFFC8C8D2, l[2]],
+					['star', 0xFFFFD83C, l[3]],
+					['pin', 0xFF8CE05A, l[4]],
+					['flag', 0xFFFF5A3C, l[5]]
 				];
 				var y:Float = 128;
 				for (i => row in marks)

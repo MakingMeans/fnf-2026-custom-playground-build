@@ -6,7 +6,7 @@ Sale de material local que no va al repo (`.claude/`): los retratos de la Reimu 
 risa que dio el usuario (`.claude/maquetas-raymond/sonidos/`). La pagina, de art/raymond/. Escribe en assets/shared/:
   images/raymond/<cara>.png     las nueve caras, a su tamano (1,18) y con las mangas cortadas a regla rematadas
   images/raymond/scare.png      «El fallo», la cara del susto
-  images/raymond/girls.png      ella pequena, de espaldas, para «Girls are now playing...» (4 fotogramas de 48x48)
+  images/raymond/orb.png        el yin-yang de Reimu de Touhou 11, para «Girls are now playing...» (de images/danmaku/sprites; antes, ella de espaldas)
   (images/raymond/slash.png no sale de aqui: los seis spr_strike de Undertale en fila, de Giaxeri/Determination-Battle-Simulator)
   images/raymond/stake_*.png    los dibujos de los carteles de las dos apuestas
   images/raymond/icon_*.png     el icono de la ventana, antes y despues
@@ -24,6 +24,7 @@ import re
 import struct
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
@@ -132,10 +133,10 @@ def drawings():
             fade.paste(round(255 * (im.height - 1 - y) / (im.height - 516)), (0, y, im.width, y + 1))
         im.putalpha(ImageChops.multiply(im.getchannel('A'), fade))
         im.save(os.path.join(IMAGES, name + '.png'), optimize=True)
-    sheet = Image.open(os.path.join(GPT, 'reimu', 'reimu_black_combate.png')).convert('RGBA')
-    small = sheet.crop((0, 0, 48 * 4, 48))
-    small.putdata([SMALL.get(p, p) for p in small.getdata()])
-    small.save(os.path.join(IMAGES, 'girls.png'), optimize=True)
+    danmaku = os.path.join(os.path.dirname(IMAGES), 'danmaku', 'sprites')
+    orb = [s for s in ET.parse(danmaku + '.xml').getroot() if s.get('name') == 'reimu_yin_yang_0'][0]
+    x, y, w, h = (int(orb.get(k)) for k in ('x', 'y', 'width', 'height'))
+    Image.open(danmaku + '.png').convert('RGBA').crop((x, y, x + w, y + h)).save(os.path.join(IMAGES, 'orb.png'), optimize=True)
     glow = Image.new('RGBA', (190, 170), (150, 90, 220, 0))
     shine = Image.new('L', glow.size, 0)
     ImageDraw.Draw(shine).ellipse((40, 38, 150, 132), fill=150)

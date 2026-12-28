@@ -1,0 +1,57 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0.8,
+				-32.7
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "deathLoop",
+			"indices": [],
+			"name": "loop"
+		},
+		{
+			"offsets": [
+				0.8,
+				-32.7
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "firstDeath",
+			"indices": [],
+			"name": "loop"
+		},
+		{
+			"offsets": [
+				0.8,
+				-32.6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "deathConfirm",
+			"indices": [],
+			"name": "confirm"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/gotta-go/dead",
+	"position": [
+		-330,
+		-30
+	],
+	"healthicon": "you-cant-run-bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		58,
+		205,
+		241
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 1.12
+}

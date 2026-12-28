@@ -142,7 +142,9 @@ class LazyCharacters
 		for (char in current) if (char != null && !known.contains(char)) known.push(char);
 		var needed:Map<String, Bool> = new Map();
 		for (change in schedule)
-			if (change.time > now && change.time <= now + KEEP_MS) needed.set(change.name, true);
+			// Tambien los de este mismo instante: si BF y el rival cambian a la vez, al cambiar BF el nuevo rival aun no esta puesto y se
+			// soltaba para volver a leerlo en el acto (Crossed Out Nightmare, paso 1786: 1,3 s parado; 28/12/2026).
+			if (change.time > now - 500 && change.time <= now + KEEP_MS) needed.set(change.name, true);
 		var keep:Map<String, Bool> = new Map();
 		for (char in current)
 			if (char != null) for (key in imagesOf(char.curCharacter)) keep.set(key, true);

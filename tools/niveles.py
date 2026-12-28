@@ -38,7 +38,8 @@ PIEZAS = {'slide': ((2, 5), None, ('dx', 'dy', 'period', 'phase')), 'crumble': (
           'creep': ((1, 40), None, ()), 'feather': ((1, 1), None, ()), 'key': ((1, 1), None, ()), 'lock': ((2, 2), (2, 2), ()), 'touch': ((1, 1), None, ('group',)),
           'gate': ((1, 12), (1, 12), ('dx', 'dy', 'group')), 'mover': ((2, 6), None, ('dx',)), 'bridge': ((3, 60), None, ()), 'skewer': ((3, 3), (2, 40), ('dy', 'period', 'phase')),
           'press': ((2, 6), (2, 6), ('dx', 'dy', 'period', 'phase')), 'board': ((15, 15), (6, 6), ())}
-ORDEN = ['name', 'theme', 'back', 'plank', 'front', 'goal', 'color', 'edited', 'tempo', 'beat', 'hills', 'tip', 'route', 'scene', 'limit', 'race', 'event', 'rows', 'things', 'winds']
+ORDEN = ['name', 'theme', 'back', 'plank', 'front', 'goal', 'color', 'edited', 'tempo', 'beat', 'hills', 'tip', 'route', 'scene', 'limit', 'race', 'event', 'boss', 'slips', 'rows', 'things', 'winds']
+ANCHO = 800  # lo mas ancho que puede ser un nivel, en casillas
 
 
 class Error(Exception):
@@ -110,8 +111,8 @@ def revisar(n):
     if not isinstance(n, dict) or not isinstance(n.get('rows'), list) or not n['rows']:
         raise Error('El nivel está vacío.')
     filas, ancho = n['rows'], len(n['rows'][0])
-    if not 11 <= len(filas) <= 120 or not 20 <= ancho <= 500 or len(filas) * ancho > 40000:
-        raise Error('Mide de 20 a 500 casillas de ancho y de 11 a 120 de alto.')
+    if not 11 <= len(filas) <= 120 or not 20 <= ancho <= ANCHO or len(filas) * ancho > 40000:
+        raise Error(f'Mide de 20 a {ANCHO} casillas de ancho y de 11 a 120 de alto.')
     if any(not isinstance(f, str) or len(f) != ancho or set(f) - LETRAS for f in filas):
         raise Error('Hay casillas que no conozco.')
     todo = ''.join(filas)
@@ -135,14 +136,14 @@ def revisar(n):
         if t.get('kind') not in PIEZAS:
             raise Error('Hay una pieza que no conozco.')
         anchos, altos, campos = PIEZAS[t['kind']]
-        una = {'kind': t['kind'], 'x': entero(t.get('x'), 'x', -40, 540), 'y': entero(t.get('y'), 'y', -60, 160), 'w': entero(t.get('w'), 'ancho', *anchos)}
+        una = {'kind': t['kind'], 'x': entero(t.get('x'), 'x', -40, ANCHO), 'y': entero(t.get('y'), 'y', -60, 160), 'w': entero(t.get('w'), 'ancho', *anchos)}
         if altos:
             una['h'] = entero(t.get('h', 1), 'alto', *altos)
         for c in campos:
             una[c] = entero(t.get(c, 0), c, *{'dx': (-120, 120), 'dy': (-120, 120), 'period': (30, 3600), 'phase': (0, 3600), 'group': (1, 20)}[c])
         limpio['things'].append(una)
-    for clave, campos in (('hills', {'x': (-40, 540), 'y': (0, 160), 'w': (2, 120)}),
-                          ('winds', {'x': (-40, 540), 'y': (-60, 160), 'w': (1, 500), 'h': (1, 160), 'vx': (-600, 600), 'vy': (-600, 600)})):
+    for clave, campos in (('hills', {'x': (-40, ANCHO), 'y': (0, 160), 'w': (2, 120)}),
+                          ('winds', {'x': (-40, ANCHO), 'y': (-60, 160), 'w': (1, 500), 'h': (1, 160), 'vx': (-600, 600), 'vy': (-600, 600)})):
         lista = []
         for c in n.get(clave) or []:
             una = {k: entero(c.get(k), k, *v) for k, v in campos.items()}
@@ -157,19 +158,38 @@ def revisar(n):
         limpio['beat'] = entero(n.get('beat') or 0, 'desfase', 0, 5000)
     for c in ('scene', 'limit'):
         if n.get(c) is not None:
-            limpio[c] = entero(n[c], c, 0, 540)
-    if n.get('race') is not None:  # la puerta que se va volando en Hakurei II: detras empieza la carrera contra Marisa
-        limpio['race'] = {'x': entero(n['race'].get('x'), 'la puerta que se va', 0, 540), 'y': entero(n['race'].get('y'), 'la puerta que se va', 0, 160)}
+            limpio[c] = entero(n[c], c, 0, ANCHO)
+    if n.get('boss') is not None:  # la pelea contra MariSAD delante del interruptor: entre que columnas; la fila, la del boton
+        if n.get('goal') != 'switch':
+            raise Error('La pelea contra MariSAD va delante de un interruptor.')
+        fila = next((y for y, f in enumerate(filas) if 'B' in f), None)
+        if fila is None:
+            raise Error('Para la pelea hace falta el botón.')
+        x, w, boton = entero(n['boss'].get('x'), 'donde empieza la pelea', 2, ANCHO), entero(n['boss'].get('w'), 'lo que mide la pelea', 12, 30), filas[fila].index('B')
+        aparte = not x <= boton < x + w  # la pelea en su sala, con el boton fuera
+        if not aparte and not x + 7 <= boton <= x + w - 3:
+            raise Error('En la pelea, el botón va fuera de la sala o en su mitad derecha: a siete casillas o más de la pared izquierda y a tres o más de la derecha.')
+        limpio['boss'] = {'x': x, 'y': fila, 'w': w}
+        for c in range(x - 1, x + w + 1):
+            if c >= ancho or filas[fila + 1][c] != '#':
+                raise Error('El sitio de la pelea tiene que ser suelo llano, a la altura del botón.')
+            puerta = aparte and c in (x - 1, x + w)  # en una sala, por los lados basta con el hueco de la puerta
+            if any(filas[y][c] == '#' for y in range(max(0, fila - (2 if puerta else 9)), fila + 1)):
+                raise Error('En el sitio de la pelea hacen falta diez casillas de alto sin tierra.')
+    if n.get('race') is not None:  # hakurei: la puerta que se va volando. Con `event` (The Uprising), la salida. Detras, la carrera contra MariSAD
+        limpio['race'] = {'x': entero(n['race'].get('x'), 'la puerta que se va', 0, ANCHO), 'y': entero(n['race'].get('y'), 'la puerta que se va', 0, 160)}
     if n.get('event') is not None:  # lo que hace Raymond al llegar a esa columna: cortar el puente, el incendio o encender las trampas
         if n['event'].get('kind') not in ('bridge', 'fire', 'engine'):
             raise Error('No conozco eso que hace Raymond.')
         if n['event']['kind'] == 'bridge' and not any(t['kind'] == 'bridge' for t in limpio['things']):
             raise Error('Para que Raymond corte el puente hace falta un puente de tablas.')
-        limpio['event'] = {'kind': n['event']['kind'], 'at': entero(n['event'].get('at'), 'donde salta lo de Raymond', 0, 540)}
+        limpio['event'] = {'kind': n['event']['kind'], 'at': entero(n['event'].get('at'), 'donde salta lo de Raymond', 0, ANCHO)}
         if n['event']['kind'] == 'fire':
             limpio['event']['speed'] = entero(n['event'].get('speed') or 420, 'lo que corre el fuego', 100, 500)
+    if n.get('slips'):  # donde MariSAD puede tropezar (marisa.py): columna y altura
+        limpio['slips'] = [[entero(a, 'tropiezo', 0, ANCHO), entero(b, 'tropiezo', 0, 160)] for a, b in n['slips']]
     if isinstance(n.get('tip'), list) and len(n['tip']) == 2:
-        limpio['tip'] = [entero(v, 'pista', 0, 540) for v in n['tip']]
+        limpio['tip'] = [entero(v, 'pista', 0, ANCHO) for v in n['tip']]
     return limpio
 
 
@@ -282,10 +302,10 @@ def hacer(p):
         # ella corre con una solucion grabada: si cambia el tramo, hay que buscarle otra
         if not leer(ident).get('race'):
             raise Error('Este nivel no tiene carrera.')
-        hecho = subprocess.run([sys.executable, os.path.join(AQUI, 'platform_check', 'marisa.py')], cwd=RAIZ, capture_output=True, text=True, encoding='utf-8', errors='replace',
+        hecho = subprocess.run([sys.executable, os.path.join(AQUI, 'platform_check', 'marisa.py'), ident], cwd=RAIZ, capture_output=True, text=True, encoding='utf-8', errors='replace',
                                env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
         if hecho.returncode:
-            raise Error('Marisa no encuentra cómo llegar a la meta: ese tramo no se puede pasar tal y como está.' if 'No llega' in hecho.stderr else 'No se ha podido buscar: ' + hecho.stderr.strip()[-200:])
+            raise Error('MariSAD no encuentra cómo llegar a la meta: ese tramo no se puede pasar tal y como está.' if 'No llega' in hecho.stderr else 'No se ha podido buscar: ' + hecho.stderr.strip()[-200:])
         for b in builds():
             os.makedirs(os.path.join(b, *DATOS, 'race'), exist_ok=True)
             shutil.copyfile(os.path.join(RAIZ, *DATOS, 'race', ident + '.json'), os.path.join(b, *DATOS, 'race', ident + '.json'))
@@ -300,7 +320,7 @@ def hacer(p):
         llenos = [c for c in p.get('llenos', []) if c in COLORES]
         orden = [juego, '-practice', '-platform', ident, '-platform-file', donde, '-platform-edit', '-platform-solid', ','.join(llenos) or '-', '-raymond-pc', 'Sam']
         if p.get('columna') is not None:
-            orden += ['-platform-at', str(entero(p['columna'], 'columna', 0, 540))]
+            orden += ['-platform-at', str(entero(p['columna'], 'columna', 0, ANCHO))]
         global JUEGO
         if JUEGO is not None and JUEGO.poll() is None:  # el que abrio esta pagina, y ningun otro
             JUEGO.terminate()

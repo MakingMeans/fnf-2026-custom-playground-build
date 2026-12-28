@@ -79,11 +79,7 @@ class SpaceCues
 		if (help.visible) help.alpha = 0.7 + 0.3 * Math.sin(time * 14);
 		var pressed:Bool = play.autoMechanics ? (!noDodge && time > 0.35) : (Controls.instance.justPressed('dodge') && !play.lockAte);
 		if (pressed) finish(true);
-		else if (time > 0.25 && play.autoDodge())
-		{
-			if (play.cardDodgedLast) count();
-			finish(true);
-		}
+		else if (time > 0.25 && play.autoDodge()) finish(true);
 		else if (time >= all) finish(false);
 	}
 

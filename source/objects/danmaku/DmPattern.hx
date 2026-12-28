@@ -14,6 +14,9 @@ import backend.DanmakuData;
  * de los castillos 4-14: la estela (orbit y spread con `lasertrail`), star-shed-orbit y sweep-shed-orbit (orbes que sueltan estrellas),
  * orbiting-spiral, lullaby-laser y laser-circle (los laseres, que crea DanmakuState), cannonball, rice-thread-spray (fuente de arroz de
  * colores), qi-wall (pared de chi con huecos) y edge-swarm (bolas que entran por los bordes).
+ * 27/12/2026: `shot`, el disparo al estilo de los Touhou de verdad (DmVolley): `ways` caminos x `layers` capas, cada capa a su velocidad y
+ * torcida `twist`, en espejo, por grupos con descanso y desde uno o varios sitios; y `moves` (DmMove), lo que hace cada bala despues:
+ * frenar, curvar, caer, girar, apuntar otra vez o soltar otras. Los disenos, en tools/danmaku_shots.py; como se escriben, docs/specs/danmaku.md.
  */
 class DmPattern
 {
@@ -59,6 +62,13 @@ class DmPattern
 	public var interval:Float;
 	public var rotStep:Float;
 	public var sweepAngle:Float;
+
+	/** Solo en `shot`. Con `bullet: 'laser'`, cada camino es un laser (`warnDuration`, `activeDuration`) en vez de una bala. */
+	public var shotData:DmVolley;
+	/** Las veces que rebota en los lados y arriba. */
+	public var bounces:Int;
+	/** Lo que hace la bala despues de salir, por orden; al acabar sigue recta. */
+	public var moves:Array<DmMove> = null;
 
 	public function new(d:Dynamic, isMorph:Bool = false)
 	{
@@ -121,7 +131,29 @@ class DmPattern
 		interval = DanmakuData.num(d, 'interval', 0.07);
 		var other:Dynamic = Reflect.field(d, 'morphConfig');
 		if (other != null) morph = new DmPattern(other, true);
+		if (type == 'shot') shotData = new DmVolley(d);
+		bounces = Std.int(DanmakuData.num(d, 'bounces', 0));
+		var list:Array<Dynamic> = DanmakuData.list(d, 'moves');
+		if (list.length > 0) moves = [for (m in list) new DmMove(m)];
 	}
+
+	/** El mismo patron con otro color u otro dibujo (las capas y el espejo de `shot`), guardado para no repetirlo. */
+	public function dyed(color:String, skin:String):DmPattern
+	{
+		if (color == this.color && skin == this.skin) return this;
+		var key:String = '$color/$skin';
+		if (dyes == null) dyes = new Map();
+		if (!dyes.exists(key))
+		{
+			var d:Dynamic = Reflect.copy(raw);
+			d.color = color;
+			d.skin = skin;
+			dyes.set(key, new DmPattern(d));
+		}
+		return dyes.get(key);
+	}
+
+	var dyes:Map<String, DmPattern> = null;
 
 	/** Un numero de los que solo usan algunos tipos. */
 	public inline function n(field:String, def:Float):Float
@@ -141,6 +173,157 @@ class DmPattern
 	}
 }
 
+/** Los numeros de un `shot`. Los angulos, desde el centro (hacia ella si `aim`; si no, hacia abajo); el espejo los pone del otro lado. */
+class DmVolley
+{
+	public var ways:Int;
+	public var layers:Int;
+	/** Velocidad de la ultima capa (la primera, `speed`) y lo que se tuerce cada capa. */
+	public var speedEnd:Float;
+	public var twist:Float;
+	public var aim:Bool;
+	/** > 0: abanico de esta anchura; 0: anillo entero. */
+	public var arc:Float;
+	/** Anillo corrido medio hueco: con `aim`, deja a quien juega entre dos balas. */
+	public var half:Bool;
+	/** '' (sin espejo), 'both' (las dos manos a la vez), 'shots' (una cada disparo) o 'groups' (una cada grupo). */
+	public var mirror:String;
+	/** Con `aim` y `group`: apunta en el primer disparo del grupo y los demas van al mismo sitio (los muros que persiguen sin girar a mitad). */
+	public var lock:Bool;
+	/** La figura del corro: `poly` lados (3, un triangulo), `petals` puntas de hondura `depth`, o `heart`; cada bala va mas o menos rapida y el corro crece con esa forma. */
+	public var poly:Int;
+	public var petals:Int;
+	public var depth:Float;
+	public var heart:Bool;
+	/** Lo que se tuerce el rumbo respecto a hacia fuera (con `radius`: corros que salen de lado). */
+	public var skew:Float;
+	/** Lo lejos que nacen del centro (pixeles de ToD). */
+	public var radius:Float;
+	public var jitter:Float;
+	public var speedJitter:Float;
+	/** Cada disparo nace corrido al azar hasta estos pixeles (la lluvia: un origen arriba con `scatterX` de medio campo). */
+	public var scatterX:Float;
+	public var scatterY:Float;
+	/** Disparos seguidos (uno cada `cooldown`) y lo que descansa luego; 0: sin grupos. */
+	public var group:Int;
+	public var rest:Float;
+	/** Lo que gira de un grupo al siguiente y lo que cambia la velocidad en cada disparo del grupo. */
+	public var groupStep:Float;
+	public var speedStep:Float;
+	/** Desde donde: `x` e `y` respecto a quien dispara (del campo, con `abs`; de quien juega, con `near`) y `hand` -1 si va en espejo. Vacio: desde quien dispara. */
+	public var origins:Array<Dynamic>;
+	/** Colores y dibujos por capa, y los de la mano izquierda. */
+	public var colors:Array<String>;
+	public var mirrorColors:Array<String>;
+	public var mirrorSkin:String;
+	public var skins:Array<String>;
+
+	public function new(d:Dynamic)
+	{
+		ways = Std.int(Math.max(1, DanmakuData.num(d, 'ways', 8)));
+		layers = Std.int(Math.max(1, DanmakuData.num(d, 'layers', 1)));
+		speedEnd = DanmakuData.num(d, 'speedEnd', DanmakuData.num(d, 'speed', 80));
+		twist = DanmakuData.num(d, 'twist', 0);
+		aim = Reflect.field(d, 'aim') == true;
+		arc = DanmakuData.num(d, 'arc', 0);
+		half = Reflect.field(d, 'half') == true;
+		mirror = DanmakuData.str(d, 'mirror', '');
+		lock = Reflect.field(d, 'lock') == true;
+		poly = Std.int(DanmakuData.num(d, 'poly', 0));
+		petals = Std.int(DanmakuData.num(d, 'petals', 0));
+		depth = DanmakuData.num(d, 'depth', 0.3);
+		heart = Reflect.field(d, 'heart') == true;
+		skew = DanmakuData.num(d, 'skew', 0);
+		radius = DanmakuData.num(d, 'radius', 0);
+		jitter = DanmakuData.num(d, 'jitter', 0);
+		speedJitter = DanmakuData.num(d, 'speedJitter', 0);
+		scatterX = DanmakuData.num(d, 'scatterX', 0);
+		scatterY = DanmakuData.num(d, 'scatterY', 0);
+		group = Std.int(DanmakuData.num(d, 'group', 0));
+		rest = DanmakuData.num(d, 'rest', 1);
+		groupStep = DanmakuData.num(d, 'groupStep', 0);
+		speedStep = DanmakuData.num(d, 'speedStep', 0);
+		origins = DanmakuData.list(d, 'origins');
+		colors = [for (c in DanmakuData.list(d, 'colors')) Std.string(c)];
+		mirrorColors = [for (c in DanmakuData.list(d, 'mirrorColors')) Std.string(c)];
+		mirrorSkin = DanmakuData.str(d, 'mirrorSkin', '');
+		skins = [for (c in DanmakuData.list(d, 'skins')) Std.string(c)];
+	}
+
+	/** Cuanto corre la bala que sale a `a` radianes de la punta de la figura (1: lo suyo). */
+	public function shape(a:Float):Float
+	{
+		if (heart)
+		{
+			// la punta abajo (a = 0) y la hendidura detras; sin llegar a pararse
+			var s:Float = -Math.cos(a);
+			var r:Float = s * Math.sqrt(Math.abs(Math.sin(a))) / (s + 1.4) - 2 * s + 2;
+			return 0.3 + 0.7 * r / 4;
+		}
+		if (poly > 2)
+		{
+			var side:Float = Math.PI * 2 / poly;
+			var t:Float = a % side;
+			if (t < 0) t += side;
+			return Math.cos(side / 2) / Math.cos(t - side / 2);
+		}
+		return petals > 0 ? 1 - depth * (0.5 - 0.5 * Math.cos(petals * a)) : 1;
+	}
+}
+
+/**
+ * Un tramo de lo que hace una bala despues de salir (DmBullet.flyMoves). Al empezar: apunta (`aim`), mira a `head` o gira `turn`, se pone
+ * a `set` y suelta `emit`; mientras dura `time`: pasa a `to`, curva `curve` radianes por segundo o cae hacia `pull` a `force`.
+ */
+class DmMove
+{
+	public var time:Float;
+	/** NaN: no cambia. Con `mul` y `setMul`, en veces su velocidad de salida (asi vale para todas las capas). */
+	public var to:Float;
+	public var mul:Float;
+	public var set:Float;
+	public var setMul:Float;
+	public var curve:Float;
+	public var turn:Float;
+	public var head:Float;
+	public var aim:Bool;
+	public var jitter:Float;
+	public var pull:Float;
+	public var force:Float;
+	public var max:Float;
+	public var emit:DmPattern = null;
+	/** Segundos que se le quitan a `time` por cada disparo de su grupo: las de toda la rafaga hacen esto a la vez. */
+	public var sync:Float;
+	/** Cambia de color o de dibujo al empezar. */
+	public var color:String;
+	public var skin:String;
+	/** Desaparece al llegar aqui (despues de soltar lo suyo). */
+	public var end:Bool;
+
+	public function new(d:Dynamic)
+	{
+		time = DanmakuData.num(d, 'time', 0);
+		to = DanmakuData.num(d, 'to', Math.NaN);
+		mul = DanmakuData.num(d, 'mul', Math.NaN);
+		set = DanmakuData.num(d, 'set', Math.NaN);
+		setMul = DanmakuData.num(d, 'setMul', Math.NaN);
+		curve = DanmakuData.num(d, 'curve', 0);
+		turn = DanmakuData.num(d, 'turn', 0);
+		head = DanmakuData.num(d, 'head', Math.NaN);
+		aim = Reflect.field(d, 'aim') == true;
+		jitter = DanmakuData.num(d, 'jitter', 0);
+		pull = DanmakuData.num(d, 'pull', Math.PI / 2);
+		force = DanmakuData.num(d, 'force', 0);
+		max = DanmakuData.num(d, 'max', 0);
+		end = Reflect.field(d, 'end') == true;
+		sync = DanmakuData.num(d, 'sync', 0);
+		color = DanmakuData.str(d, 'color', '');
+		skin = DanmakuData.str(d, 'skin', '');
+		var other:Dynamic = Reflect.field(d, 'emit');
+		if (other != null) emit = new DmPattern(other);
+	}
+}
+
 /** Un patron en marcha en un enemigo o un jefe. Va a 60 pasos por segundo, los de ToD, vaya el juego a los FPS que vaya. */
 class DmEngine
 {
@@ -151,6 +334,9 @@ class DmEngine
 	var shots:Int;
 	var burstLeft:Int;
 	var burstTimer:Float;
+	// a quien apunta el disparo de ahora (los `shot` salen de varios sitios: cada uno saca su angulo)
+	var tx:Float = 0;
+	var ty:Float = 0;
 
 	public function new(pattern:DmPattern)
 	{
@@ -164,6 +350,7 @@ class DmEngine
 
 	public function reset()
 	{
+		// la primera espera es siempre `delay` (con grupos, `shots` es 0 y manda `cooldown`)
 		timer = pattern.cooldown - pattern.delay;
 		shots = 0;
 		burstLeft = 0;
@@ -202,11 +389,71 @@ class DmEngine
 			return false;
 		}
 		timer += STEP;
-		if (timer < p.cooldown || (p.maxShots > 0 && shots >= p.maxShots)) return false;
+		var wait:Float = p.shotData != null && p.shotData.group > 0 && shots > 0 && shots % p.shotData.group == 0 ? p.shotData.rest : p.cooldown;
+		if (timer + 1e-4 < wait || (p.maxShots > 0 && shots >= p.maxShots)) return false;
 		timer = 0;
+		if (p.shotData == null || !p.shotData.lock || p.shotData.group <= 0 || shots % p.shotData.group == 0)
+		{
+			tx = px;
+			ty = py;
+		}
 		fire(p, x, y, aim, shots, spawn);
 		shots++;
 		return true;
+	}
+
+	/** Un `shot` entero desde (x, y): `hand` es la mano de quien lo suelta (1 o -1) y `along`, su rumbo si el tiro sale con el (NaN: no). */
+	public static function shotFrom(p:DmPattern, x:Float, y:Float, px:Float, py:Float, shot:Int, hand:Float, along:Float,
+			spawn:(DmPattern, Float, Float, Float, Float) -> DmBullet)
+	{
+		var s:DmVolley = p.shotData;
+		var turn:Int = s.group > 0 ? Std.int(shot / s.group) : 0;
+		var k:Int = s.group > 0 ? shot % s.group : shot;
+		var places:Int = Std.int(Math.max(1, s.origins.length));
+		for (o in 0...places)
+		{
+			var from:Dynamic = s.origins.length > 0 ? s.origins[o] : null;
+			var ox:Float = x;
+			var oy:Float = y;
+			var side:Float = hand;
+			if (from != null)
+			{
+				var fixed:Bool = Reflect.field(from, 'abs') == true;
+				var near:Bool = Reflect.field(from, 'near') == true; // alrededor de quien juega (los cuchillos de Sakuya con el tiempo parado)
+				ox = (fixed ? 0 : near ? px : x) + DanmakuData.num(from, 'x', 0) * DmPlayer.K;
+				oy = (fixed ? 0 : near ? py : y) + DanmakuData.num(from, 'y', 0) * DmPlayer.K;
+				side *= DanmakuData.num(from, 'hand', 1);
+			}
+			if (s.scatterX > 0) ox += (FlxG.random.float() * 2 - 1) * s.scatterX * DmPlayer.K;
+			if (s.scatterY > 0) oy += (FlxG.random.float() * 2 - 1) * s.scatterY * DmPlayer.K;
+			for (m in 0...(s.mirror == 'both' ? 2 : 1))
+			{
+				var h:Float = side;
+				if (m == 1 || (s.mirror == 'shots' && shot % 2 == 1) || (s.mirror == 'groups' && turn % 2 == 1)) h = -h;
+				var center:Float = s.aim ? Math.atan2(py - oy, px - ox) : (Math.isNaN(along) ? Math.PI / 2 : along);
+				var base:Float = center + h * (p.startAngle + k * p.rotStep + turn * s.groupStep);
+				for (l in 0...s.layers)
+				{
+					var v:Float = p.speed + (s.layers > 1 ? (s.speedEnd - p.speed) * l / (s.layers - 1) : 0) + k * s.speedStep;
+					var a0:Float = base + h * s.twist * l;
+					var dyes:Array<String> = h < 0 && s.mirrorColors.length > 0 ? s.mirrorColors : s.colors;
+					var q:DmPattern = p.dyed(dyes.length > 0 ? dyes[l % dyes.length] : p.color, h < 0 && s.mirrorSkin != '' ? s.mirrorSkin : (s.skins.length > 0 ? s.skins[l % s.skins.length] : p.skin));
+					for (w in 0...s.ways)
+					{
+						var a:Float = s.arc > 0 ? fan(a0, s.arc, w, s.ways) : a0 + (w + (s.half ? 0.5 : 0)) / s.ways * Math.PI * 2;
+						if (s.jitter > 0) a += (FlxG.random.float() * 2 - 1) * s.jitter;
+						var v1:Float = v * s.shape(a - a0);
+						if (s.speedJitter > 0) v1 += (FlxG.random.float() * 2 - 1) * s.speedJitter;
+						DmBullet.nextHand = h;
+						DmBullet.nextOrder = k;
+						var b:DmBullet = spawn(q, ox + Math.cos(a) * s.radius * DmPlayer.K, oy + Math.sin(a) * s.radius * DmPlayer.K, a + h * s.skew, v1);
+						DmBullet.nextHand = 1;
+						DmBullet.nextOrder = 0;
+						if (b != null) b.shot = shot;
+					}
+				}
+			}
+		}
 	}
 
 	/** PatternEngine.fire, tipo a tipo. */
@@ -215,6 +462,8 @@ class DmEngine
 		var base:Float = p.startAngle + shot * p.step;
 		switch (p.type)
 		{
+			case 'shot':
+				shotFrom(p, x, y, tx, ty, shot, 1, Math.NaN, spawn);
 			case 'circle', 'helix':
 				var n:Int = p.count;
 				for (i in 0...n)

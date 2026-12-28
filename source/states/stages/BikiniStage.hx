@@ -46,7 +46,7 @@ import hxvlc.flixel.FlxVideoSprite;
  *    el personaje "gameOverChar" del jugador y la musica y sonidos del mod; con customGameOver en meta.json, un video a
  *    pantalla completa que al acabar reintenta (BikiniVideoGameOver).
  *  - songs/<cancion>/scripts/events.hx: el titulo de la ventana ("windowTitle"); al salir de la cancion vuelve el del juego.
- * Sin cuenta atras: sale el rotulo de la cancion (data/<cancion>/songcard.json).
+ * Sin cuenta atras: al entrar sale la tarjeta de episodio del mod (objects/EpisodeIntro) y, al empezar, el rotulo de siempre (SongCard).
  *
  * Ojo: nada de campos con valor inicial (create() se llama desde el constructor de BaseStage). Las subclases llaman a
  * super.create() / super.createPost().
@@ -135,9 +135,13 @@ class BikiniStage extends CodenameStage
 	var introSkip:objects.HoldToSkip;
 	#end
 
+	/** Si sale la tarjeta de episodio del mod antes de empezar. */
+	var episode:Bool = false;
+
 	override function create()
 	{
 		super.create();
+		episode = states.stages.objects.EpisodeIntro.wanted(play, Paths.formatToSongPath(PlayState.SONG.song)); // antes de la cuenta atras, que marca `seenCutscene`
 		// las imagenes de estas canciones, solo en la grafica (sin la copia en memoria): ver Paths.forceGPUCaching
 		Paths.forceGPUCaching = true;
 		config = loadConfig(songName);
@@ -419,6 +423,7 @@ class BikiniStage extends CodenameStage
 		setWindowTitle(config.windowTitle);
 		updateCamera();
 		camGame.snapToTarget();
+		if (episode) states.stages.objects.EpisodeIntro.hold(play, Paths.formatToSongPath(PlayState.SONG.song));
 	}
 
 	/** Camaras propias de la cancion que van justo encima de camGame (Powerscaling: las vinetas). */

@@ -144,6 +144,9 @@ class WorldFire extends MapEvent
 
 	override function stopAt():Float return length * 0.52;
 
+	/** Va de la estrella a Hellbent: BF ha entrado por el Star Road y ella cree que hace trampa (el usuario, 28/12/2026). */
+	public var isle:Bool = false;
+
 	public static function onIsle(from:String, to:String):Bool
 		return from != to && ISLE.contains(from) && ISLE.contains(to);
 
@@ -298,7 +301,7 @@ class WorldFire extends MapEvent
 			if (FlxG.sound.music != null) FlxG.sound.music.stop();
 			OverworldMusic.forget();
 		});
-		say('world_fire');
+		say(isle ? 'world_fire_isle' : 'world_fire');
 		// la hoguera de al lado prende sola
 		during(1.1, null, function()
 		{

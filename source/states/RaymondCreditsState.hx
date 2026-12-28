@@ -58,7 +58,7 @@ class RaymondCreditsState extends MusicBeatState
 				default:
 					y += 330;
 					last = null;
-					y = line(Raymond.fill(good ? 'Thank you for playing, {PLAYER}.' : 'Thank you for losing, {PLAYER}.'), y, 48, FlxColor.WHITE);
+					y = line(Raymond.fill(backend.GameLines.at('credits_thanks', good ? 0 : 1)), y, 48, FlxColor.WHITE);
 			}
 	}
 

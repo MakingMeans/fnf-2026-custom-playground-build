@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="gottagolyrics.png">
+	<!-- Created with FNF Spritesheet and XML Maker -->
+	<SubTexture name="gottagolyrics0000" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0001" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0002" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0003" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0004" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0005" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0006" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0007" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0008" x="285" y="418" width="40" height="18" frameX="-170" frameY="-171" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0009" x="285" y="418" width="40" height="18" frameX="-170" frameY="-171" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0010" x="285" y="418" width="40" height="18" frameX="-170" frameY="-171" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0011" x="285" y="418" width="40" height="18" frameX="-170" frameY="-171" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0012" x="1871" y="884" width="27" height="112" frameX="-170" frameY="-171" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0013" x="1871" y="884" width="27" height="112" frameX="-170" frameY="-171" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0014" x="1871" y="884" width="27" height="112" frameX="-170" frameY="-171" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0015" x="1871" y="884" width="27" height="112" frameX="-170" frameY="-171" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0016" x="545" y="1304" width="179" height="39" frameX="-170" frameY="-168" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0017" x="726" y="1304" width="178" height="39" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0018" x="726" y="1304" width="178" height="39" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0019" x="726" y="1304" width="178" height="39" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0020" x="726" y="1304" width="178" height="39" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0021" x="1022" y="1260" width="178" height="59" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0022" x="1022" y="1260" width="178" height="59" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0023" x="1022" y="1260" width="178" height="59" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0024" x="1643" y="1248" width="178" height="68" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0025" x="1643" y="1248" width="178" height="68" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0026" x="1643" y="1248" width="178" height="68" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0027" x="1643" y="1248" width="178" height="68" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0028" x="1817" y="656" width="83" height="178" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0029" x="1817" y="656" width="83" height="178" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0030" x="1817" y="656" width="83" height="178" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0031" x="1817" y="656" width="83" height="178" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0032" x="1817" y="233" width="83" height="230" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0033" x="1763" y="0" width="83" height="231" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0034" x="1763" y="0" width="83" height="231" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0035" x="1763" y="0" width="83" height="231" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0036" x="1763" y="0" width="83" height="231" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0037" x="1763" y="0" width="83" height="231" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0038" x="1763" y="0" width="83" height="231" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0039" x="1763" y="0" width="83" height="231" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0040" x="1763" y="0" width="83" height="231" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0041" x="1763" y="0" width="83" height="231" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0042" x="1763" y="0" width="83" height="231" frameX="-170" frameY="-167" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0043" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0044" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0045" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0046" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0047" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0048" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0049" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0050" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0051" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0052" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0053" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0054" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0055" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0056" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0057" x="92" y="418" width="88" height="23" frameX="-639" frameY="-160" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0058" x="0" y="418" width="90" height="24" frameX="-638" frameY="-161" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0059" x="1121" y="1322" width="212" height="28" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0060" x="906" y="1321" width="213" height="28" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0061" x="906" y="1321" width="213" height="28" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0062" x="906" y="1321" width="213" height="28" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0063" x="906" y="1321" width="213" height="28" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0064" x="1428" y="1248" width="213" height="75" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0065" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0066" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0067" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0068" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0069" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0070" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0071" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0072" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0073" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0074" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0075" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0076" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0077" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0078" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0079" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0080" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0081" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0082" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0083" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0084" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0085" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0086" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0087" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0088" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0089" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0090" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0091" x="1213" y="1195" width="213" height="76" frameX="-638" frameY="-157" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0092" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0093" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0094" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0095" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0096" x="182" y="418" width="49" height="21" frameX="-191" frameY="-84" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0097" x="233" y="418" width="50" height="20" frameX="-191" frameY="-83" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0098" x="233" y="418" width="50" height="20" frameX="-191" frameY="-83" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0099" x="233" y="418" width="50" height="20" frameX="-191" frameY="-83" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0100" x="233" y="418" width="50" height="20" frameX="-191" frameY="-83" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0101" x="233" y="418" width="50" height="20" frameX="-191" frameY="-83" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0102" x="233" y="418" width="50" height="20" frameX="-191" frameY="-83" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0103" x="233" y="418" width="50" height="20" frameX="-191" frameY="-83" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0104" x="233" y="418" width="50" height="20" frameX="-191" frameY="-83" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0105" x="1758" y="344" width="42" height="73" frameX="-191" frameY="-62" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0106" x="1428" y="1195" width="74" height="40" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0107" x="1428" y="1195" width="74" height="40" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0108" x="1782" y="836" width="111" height="46" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0109" x="1782" y="836" width="111" height="46" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0110" x="1782" y="836" width="111" height="46" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0111" x="1782" y="836" width="111" height="46" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0112" x="1841" y="1164" width="46" height="170" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0113" x="1202" y="1273" width="173" height="47" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0114" x="1841" y="1164" width="46" height="170" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0115" x="1841" y="1164" width="46" height="170" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0116" x="1557" y="1164" width="170" height="82" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0117" x="1719" y="1079" width="170" height="83" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0118" x="1719" y="1079" width="170" height="83" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0119" x="1213" y="1110" width="170" height="83" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0120" x="1385" y="1110" width="170" height="83" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0121" x="1385" y="1110" width="170" height="83" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0122" x="1385" y="1110" width="170" height="83" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0123" x="1385" y="1110" width="170" height="83" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0124" x="1817" y="465" width="83" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0125" x="1817" y="465" width="83" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0126" x="1817" y="465" width="83" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0127" x="1817" y="465" width="83" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0128" x="1817" y="465" width="83" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0129" x="1022" y="1110" width="189" height="148" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0130" x="1719" y="888" width="150" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0131" x="1719" y="888" width="150" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0132" x="1719" y="888" width="150" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0133" x="1719" y="888" width="150" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0134" x="1719" y="888" width="150" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0135" x="1719" y="888" width="150" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0136" x="1719" y="888" width="150" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0137" x="1719" y="888" width="150" height="189" frameX="-191" frameY="-64" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0138" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0139" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0140" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0141" x="1891" y="1058" width="7" height="194" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0142" x="1891" y="1058" width="7" height="194" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0143" x="1891" y="1058" width="7" height="194" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0144" x="1643" y="1318" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0145" x="1643" y="1318" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0146" x="1643" y="1318" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0147" x="1643" y="1318" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0148" x="1405" y="1325" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0149" x="1405" y="1325" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0150" x="1405" y="1325" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0151" x="1405" y="1325" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0152" x="1405" y="1325" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0153" x="1601" y="1327" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0154" x="1601" y="1327" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0155" x="1601" y="1327" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0156" x="0" y="1332" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0157" x="0" y="1332" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0158" x="0" y="1332" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0159" x="0" y="1332" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0160" x="196" y="1332" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0161" x="196" y="1332" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0162" x="196" y="1332" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0163" x="196" y="1332" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0164" x="196" y="1332" width="194" height="7" frameX="-210" frameY="-294" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0165" x="0" y="223" width="474" height="193" frameX="-209" frameY="-108" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0166" x="545" y="1110" width="475" height="192" frameX="-209" frameY="-109" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0167" x="545" y="1110" width="475" height="192" frameX="-209" frameY="-109" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0168" x="0" y="0" width="543" height="221" frameX="-209" frameY="-80" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0169" x="0" y="1110" width="543" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0170" x="0" y="1110" width="543" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0171" x="0" y="1110" width="543" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0172" x="1209" y="666" width="571" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0173" x="0" y="888" width="571" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0174" x="0" y="888" width="571" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0175" x="0" y="888" width="571" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0176" x="0" y="888" width="571" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0177" x="573" y="888" width="571" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0178" x="1146" y="888" width="571" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0179" x="1146" y="888" width="571" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0180" x="1152" y="222" width="604" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0181" x="0" y="444" width="604" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0182" x="1155" y="0" width="606" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0183" x="545" y="0" width="608" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0184" x="0" y="444" width="604" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0185" x="1212" y="444" width="603" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0186" x="605" y="666" width="602" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0187" x="606" y="444" width="604" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0188" x="0" y="666" width="603" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0189" x="606" y="444" width="604" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0190" x="545" y="222" width="605" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0191" x="0" y="444" width="604" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0192" x="0" y="444" width="604" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0193" x="0" y="444" width="604" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0194" x="0" y="444" width="604" height="220" frameX="-209" frameY="-81" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0195" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0196" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0197" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0198" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0199" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0200" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0201" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0202" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0203" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0204" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0205" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0206" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0207" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0208" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0209" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0210" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0211" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0212" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0213" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0214" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0215" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0216" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0217" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0218" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0219" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0220" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0221" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0222" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0223" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0224" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0225" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0226" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0227" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0228" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0229" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0230" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0231" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0232" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0233" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0234" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0235" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0236" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0237" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0238" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0239" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0240" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0241" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0242" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0243" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0244" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0245" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0246" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0247" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0248" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0249" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0250" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0251" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0252" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0253" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0254" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0255" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0256" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0257" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0258" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0259" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0260" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0261" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0262" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0263" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0264" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0265" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0266" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0267" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0268" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0269" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0270" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0271" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0272" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0273" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0274" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0275" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0276" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0277" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0278" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0279" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0280" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0281" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0282" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0283" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0284" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0285" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0286" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0287" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0288" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0289" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0290" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0291" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0292" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0293" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0294" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0295" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0296" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0297" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0298" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0299" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0300" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0301" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0302" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0303" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0304" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0305" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0306" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0307" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0308" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0309" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0310" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0311" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0312" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0313" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0314" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0315" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0316" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0317" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0318" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0319" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0320" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0321" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0322" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0323" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0324" x="1377" y="1273" width="26" height="54" frameX="-419" frameY="-303" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0325" x="1671" y="1110" width="27" height="51" frameX="-421" frameY="-302" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0326" x="1871" y="998" width="27" height="58" frameX="-421" frameY="-302" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0327" x="1671" y="1110" width="27" height="51" frameX="-421" frameY="-302" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0328" x="1671" y="1110" width="27" height="51" frameX="-421" frameY="-302" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0329" x="1671" y="1110" width="27" height="51" frameX="-421" frameY="-302" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0330" x="1671" y="1110" width="27" height="51" frameX="-421" frameY="-302" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0331" x="1758" y="233" width="57" height="109" frameX="-421" frameY="-277" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0332" x="1848" y="0" width="55" height="113" frameX="-418" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0333" x="1848" y="115" width="55" height="110" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0334" x="1848" y="115" width="55" height="110" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0335" x="1848" y="115" width="55" height="110" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0336" x="1848" y="115" width="55" height="110" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0337" x="476" y="331" width="55" height="110" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0338" x="1848" y="115" width="55" height="110" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0339" x="1729" y="1164" width="110" height="55" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0340" x="1848" y="115" width="55" height="110" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0341" x="1848" y="115" width="55" height="110" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0342" x="1848" y="115" width="55" height="110" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0343" x="1848" y="115" width="55" height="110" frameX="-421" frameY="-278" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0344" x="476" y="223" width="61" height="106" frameX="-424" frameY="-274" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0345" x="1557" y="1110" width="112" height="52" frameX="-421" frameY="-280" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0346" x="1782" y="666" width="30" height="137" frameX="-408" frameY="-294" frameWidth="982" frameHeight="478" rotated="true" />
+	<SubTexture name="gottagolyrics0347" x="327" y="418" width="137" height="8" frameX="-408" frameY="-308" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0348" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0349" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0350" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0351" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0352" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0353" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0354" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0355" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0356" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0357" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0358" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0359" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0360" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+	<SubTexture name="gottagolyrics0361" x="1758" y="222" width="1" height="1" frameX="0" frameY="0" frameWidth="982" frameHeight="478"/>
+</TextureAtlas>

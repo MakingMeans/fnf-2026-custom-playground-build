@@ -98,6 +98,7 @@ class Main extends Sprite
 		if (!isTestRun() && backend.OverworldData.updateNumbering(FlxG.save.data)) FlxG.save.flush();
 		// los castillos con el danmaku ya ganado reciben su estrella «Beat the danmaku» (una vez; en las pruebas, sobre la copia en memoria)
 		backend.OverworldData.migrateDanmakuStars();
+		backend.OverworldData.migrateStars(); // y las del 27/12/2026
 		backend.Cards.refundSlot(); // el segundo hueco de carta ya no existe
 		if (isTestRun()) backend.Curses.fromArgs(); // -cursed, -no-slot
 		backend.Raymond.boot(); // el icono del .exe, segun por donde vaya su historia
@@ -323,13 +324,14 @@ class Main extends Sprite
 			};
 		}
 		else
-		// -achievements [-press ...]: los logros
+		// -achievements [-all] [-press ...]: los logros; con -all, todos conseguidos (en la copia de las pruebas)
 		if (launchArgs.contains('-achievements'))
 		{
 			firstState = function():flixel.FlxState
 			{
 				initDirectLaunch();
 				menuPresses();
+				if (isTestRun() && launchArgs.contains('-all')) Achievements.achievementsUnlocked = [for (name in Achievements.achievements.keys()) name];
 				return new states.AchievementsMenuState();
 			};
 		}
@@ -343,6 +345,19 @@ class Main extends Sprite
 				menuPresses();
 				FlxG.autoPause = false;
 				return new options.OptionsState();
+			};
+		}
+		else
+		// -platform-list [-platform-list-all]: PLATFORMING, los niveles ya pasados (o todos)
+		if (launchArgs.contains('-platform-list'))
+		{
+			states.PlatformListState.showAll = launchArgs.contains('-platform-list-all');
+			firstState = function():flixel.FlxState
+			{
+				initDirectLaunch();
+				menuPresses();
+				FlxG.autoPause = false;
+				return backend.SelfShots.watch(() -> new states.PlatformListState());
 			};
 		}
 		else
@@ -608,6 +623,7 @@ class Main extends Sprite
 
 		addChild(new FlxGame(game.width, game.height, firstState, game.framerate, game.framerate, game.skipSplash, game.startFullscreen));
 		#if debug backend.SoundLog.start(); #end // -recsound <archivo>
+		#if debug objects.platform.PlatformRecorder.film(); #end // -film <carpeta> <desde> <segundos>
 
 		#if !mobile
 		fpsVar = new FPSCounter(10, 3, 0xFFFFFF);

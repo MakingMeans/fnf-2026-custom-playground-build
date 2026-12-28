@@ -23,7 +23,7 @@ Dos estilos de créditos y el menú para elegirlos. Los **largos** son los de *V
 - Salen al acabar **cualquiera de los cuatro finales** (el bueno, después de Daisuki) y desde CREDITS, con los del último final visto.
 - Duran su canción entera, 3:20, y van a su reloj: a 0:02 empieza a subir el rodillo; a 2:33 la música se calma y se posa la **carta de Raymond**; a 3:10
   se apaga y sale «The End.» con «Thanks for playing!». En los finales malos, debajo, «See you soon.» en su rojo.
-- El rodillo: nuestro logo, «STAFF ROLL», quién lo hace, sobre qué está hecho y los mundos **en orden de viaje** (1 a 13, W1X, W2X, Lost World, W3X y, el
+- El rodillo: nuestro logo, «STAFF ROLL», quién lo hace, sobre qué está hecho y los mundos **en orden de viaje** (1 a 13, W1X, W2X, Star Road, Lost World, W3X y, el
   último, W14), cada uno con sus canciones y su mod. Después, «Off the map» y «Raymond's songs». Mundos y canciones salen de los mapas y de
   `freeplay.json`: si cambian, cambian solos.
 - **Lo que no se ha desbloqueado sale con «???»** en el nombre y en el mod: lo mismo que está cerrado en Freeplay. Su captura sale igual. Las de You Are y

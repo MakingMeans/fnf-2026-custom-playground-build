@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="cracks.png">
+	<SubTexture name="crack10000" x="0" y="0" width="36" height="110" frameX="-10" frameY="-672" frameWidth="278" frameHeight="880"/>
+	<SubTexture name="crack20000" x="38" y="0" width="90" height="508" frameX="-188" frameY="-73" frameWidth="278" frameHeight="880"/>
+	<SubTexture name="crack30000" x="130" y="0" width="44" height="100" frameX="0" frameY="-494" frameWidth="278" frameHeight="880"/>
+	<SubTexture name="crack40000" x="176" y="0" width="40" height="124" frameX="-231" frameY="-97" frameWidth="278" frameHeight="880"/>
+	<SubTexture name="crack50000" x="218" y="0" width="77" height="130" frameX="-194" frameY="-712" frameWidth="278" frameHeight="880"/>
+	<SubTexture name="crack60000" x="297" y="0" width="121" height="73" frameX="-67" frameY="-807" frameWidth="278" frameHeight="880"/>
+	<SubTexture name="crack70000" x="420" y="0" width="197" height="340" frameX="0" frameY="0" frameWidth="278" frameHeight="880"/>
+</TextureAtlas>

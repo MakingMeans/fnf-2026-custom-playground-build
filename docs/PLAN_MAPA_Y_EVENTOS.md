@@ -67,9 +67,9 @@ Frases del 2: `CUT! CUT!! Who leaned on the scenery?!` · `...It was YOU. Marvel
 | 9 | Ahora te agarra a ti (Raymond) | `world13`: `w13-4` → `w13-5`, o el primer paseo por W13 o W14 | El juego se hace ventana y ella la agarra, la sacude y la pone del revés; la devuelve 8 píxeles corrida y dice `Almost.` | Nada | Nada: sus caras y sonidos | [19](../.claude/mapa-hollow/19_evento_raymond_ventana.png) |
 
 - **4**: `EXCUSE ME. You walked into MY forest wearing THAT?` · `Don't move. Don't breathe... TADA!` ·
-  `Dress code, bestie. Trees included.`
+  `Dress code, bestie. Trees included.` · `You look like a happy fella!` (nota suya)
 - **5**: `Mmh... there's a cherry in my world.` · `*hic* ...Wait. Cherries don't have legs.` ·
-  `My mistake, sugar. Back you go.`
+  `My mistake. Back you go.` (nota suya)
 - **9**: `There you are.` · `Not him. YOU. On your side of the glass.` · `...Relax. I put it back.` · `Almost.`
   Solo después de la caída del puente (`raymondFall` hecha, de `PLAN_SUPER.md`) y antes del final bueno. Con el juego en
   ventana se mueve la de verdad y vuelve a su sitio; a pantalla completa se dibuja como en el vídeo.

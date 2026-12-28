@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				108,
+				-38
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "up",
+			"indices": []
+		},
+		{
+			"offsets": [
+				108,
+				-227
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "Símbolo 100"
+		},
+		{
+			"offsets": [
+				111,
+				-225
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "Símbolo 122"
+		},
+		{
+			"offsets": [
+				116,
+				-224
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "Símbolo 101"
+		},
+		{
+			"loop": true,
+			"offsets": [
+				110,
+				-219
+			],
+			"anim": "idle",
+			"fps": 12,
+			"name": "Símbolo 42",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				998,
+				-226
+			],
+			"anim": "hey",
+			"fps": 24,
+			"name": "atack",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/fate/lordx2",
+	"position": [
+		-90,
+		-70
+	],
+	"healthicon": "fate-lordx2",
+	"flip_x": false,
+	"healthbar_colors": [
+		86,
+		90,
+		103
+	],
+	"camera_position": [
+		-30,
+		260
+	],
+	"sing_duration": 8,
+	"scale": 1.1
+}

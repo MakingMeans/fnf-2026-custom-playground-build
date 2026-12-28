@@ -17,7 +17,7 @@ import states.stages.objects.SpaceAttacks;
  *
  * custom_events/defaultCamZoom: cambia el zoom por defecto de la camara (valor 1).
  * Los demas eventos (Play Animation, Change Character, Alt Idle Animation y Camera Follow Pos, de events.json, dentro de
- * nuestro chart) son los de Psych. Game over: el normal de Psych (el mod no trae scripts).
+ * nuestro chart) son los de Psych. Game over: el de Cat Patella, como Mew4Mew Cutie (el usuario, 27/12/2026; el mod no trae ninguno).
  * De la casa (W4, 23/12/2026): los esqueletos tiran huesos que se esquivan con ESPACIO (SpaceAttacks). Caen en los turnos del rival,
  * en los huecos en que el jugador no tiene notas. Desde el 24/12 (correcciones suyas): Jellybean no salta, se echa hacia atras; el hueso es
  * uno de los de sus esqueletos y cambia con ellos, y vuela el doble de rapido (los avisos y el momento de pulsar, los mismos).
@@ -51,7 +51,10 @@ class AtrocityStage extends BaseStage
 
 	override function createPost()
 	{
-		bones = new SpaceAttacks(PlayState.instance, 'atrocity/bone', [for (beat in BONES) beat * BEAT], BEAT * 2, 2, 'TO DODGE!', 'atrocity');
+		GorefieldStage.sansfieldGameOver();
+		// con la senal y el sonido de Last Course, como Overhead (el, 27/12/2026): tres avisos, uno por pulso, y el golpe en el cuarto
+		bones = new SpaceAttacks(PlayState.instance, 'atrocity/bone', [for (beat in BONES) beat * BEAT], BEAT, 2, 'TO DODGE!', 'last-course');
+		bones.warns = 3;
 		bones.flight = BEAT;
 		bones.picture = function() return curStep < 1529 ? 'atrocity/bone' : 'atrocity/bone-e';
 		bones.spin = 1300;

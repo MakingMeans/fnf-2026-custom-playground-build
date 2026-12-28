@@ -1,0 +1,621 @@
+{
+	"directory": "",
+	"defaultZoom": 0.4,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": true,
+	"boyfriend": [
+		350,
+		225
+	],
+	"opponent": [
+		-1000,
+		275
+	],
+	"girlfriend": [
+		0,
+		0
+	],
+	"camera_boyfriend": [
+		0,
+		0
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"camera_speed": 1,
+	"vslice": {
+		"props": [
+			{
+				"name": "bg",
+				"x": -2500,
+				"y": -2000,
+				"zIndex": 0,
+				"scroll": [
+					0.75,
+					0.75
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"factor": 0.75,
+				"image": "animania/mall/backwall"
+			},
+			{
+				"name": "far-rail",
+				"x": -2600,
+				"y": -1895,
+				"zIndex": 40,
+				"scroll": [
+					0.775,
+					0.775
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "2nd rail0",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"factor": 0.75,
+				"image": "animania/mall/rails"
+			},
+			{
+				"name": "far-rail",
+				"x": -825,
+				"y": -355,
+				"zIndex": 51,
+				"scroll": [
+					0.785,
+					0.785
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "1st rail",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"factor": 0.75,
+				"image": "animania/mall/rails"
+			},
+			{
+				"name": "rightRail",
+				"x": -40,
+				"y": -1305,
+				"zIndex": 60,
+				"scroll": [
+					0.8,
+					0.8
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "rail0",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"factor": 0.75,
+				"image": "animania/mall/rails"
+			},
+			{
+				"name": "leftRail",
+				"x": -2735,
+				"y": -1305,
+				"zIndex": 61,
+				"scroll": [
+					0.8,
+					0.8
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "rail0",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": true
+					}
+				],
+				"startAnim": "idle",
+				"factor": 0.75,
+				"image": "animania/mall/rails"
+			},
+			{
+				"name": "blend2",
+				"x": -2150,
+				"y": -1575,
+				"zIndex": 81,
+				"scroll": [
+					0.825,
+					0.825
+				],
+				"alpha": 0.6,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "normal",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					4.0,
+					4.0
+				],
+				"factor": 0.25,
+				"image": "animania/mall/fog1"
+			},
+			{
+				"name": "hangRUNMO",
+				"x": -1450,
+				"y": -1425,
+				"zIndex": 100,
+				"scroll": [
+					0.845,
+					0.845
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "dummy",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"factor": 0.75,
+				"image": "animania/mall/dead_guys"
+			},
+			{
+				"name": "hangCRUSHERS",
+				"x": -970,
+				"y": -1445,
+				"zIndex": 101,
+				"scroll": [
+					0.845,
+					0.845
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "castle",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"factor": 0.75,
+				"image": "animania/mall/dead_guys"
+			},
+			{
+				"name": "hangZONA",
+				"x": 125,
+				"y": -1415,
+				"zIndex": 102,
+				"scroll": [
+					0.845,
+					0.845
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "zona",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"factor": 0.75,
+				"image": "animania/mall/dead_guys"
+			},
+			{
+				"name": "hangMUFFIN",
+				"x": 575,
+				"y": -1415,
+				"zIndex": 103,
+				"scroll": [
+					0.845,
+					0.845
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "muffin",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"factor": 0.75,
+				"image": "animania/mall/dead_guys"
+			},
+			{
+				"name": "hangDUDE",
+				"x": 925,
+				"y": -1425,
+				"zIndex": 104,
+				"scroll": [
+					0.845,
+					0.845
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"anims": [
+					{
+						"name": "idle",
+						"prefix": "dude",
+						"fps": 24,
+						"loop": true,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "idle",
+				"factor": 0.75,
+				"image": "animania/mall/dead_guys"
+			},
+			{
+				"name": "candy",
+				"x": -15,
+				"y": -610,
+				"zIndex": 110,
+				"scroll": [
+					0.875,
+					0.875
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"factor": 0.75,
+				"image": "animania/mall/candy"
+			},
+			{
+				"name": "tree",
+				"x": -800,
+				"y": -1500,
+				"zIndex": 115,
+				"scroll": [
+					0.9,
+					0.9
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"factor": 0.75,
+				"image": "animania/mall/tree"
+			},
+			{
+				"name": "snowfgrad",
+				"x": -2750,
+				"y": -580,
+				"zIndex": 120,
+				"scroll": [
+					0.95,
+					0.95
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					4.0,
+					4.0
+				],
+				"factor": 0.25,
+				"image": "animania/mall/fg-snow-grad"
+			},
+			{
+				"name": "snowfg",
+				"x": -2750,
+				"y": -250,
+				"zIndex": 125,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"factor": 0.75,
+				"image": "animania/mall/snowground"
+			},
+			{
+				"name": "snowman",
+				"x": 350,
+				"y": -450,
+				"zIndex": 400,
+				"scroll": [
+					1.2,
+					1.2
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "animania/mall/snowman"
+			},
+			{
+				"name": "gust",
+				"x": -2850,
+				"y": -1950,
+				"zIndex": 425,
+				"scroll": [
+					1.05,
+					1.05
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					1.3333333333333333,
+					1.3333333333333333
+				],
+				"factor": 0.75,
+				"image": "animania/mall/ceiling guts"
+			},
+			{
+				"name": "darkLight",
+				"x": -2350,
+				"y": -1600,
+				"zIndex": 425,
+				"scroll": [
+					0.8,
+					0.8
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "multiply",
+				"danceEvery": 1,
+				"antialias": true,
+				"scale": [
+					8.6,
+					8.6
+				],
+				"factor": 0.25,
+				"image": "animania/mall/darklight"
+			}
+		],
+		"overlays": [
+			{
+				"name": "horrorlight",
+				"image": "animania/mall/horrorlight",
+				"x": -2750,
+				"y": -1780,
+				"w": 4958,
+				"h": 2310,
+				"scroll": [
+					1,
+					1
+				],
+				"alpha": 1,
+				"mode": 0,
+				"zIndex": 425
+			}
+		],
+		"zIndex": {
+			"bf": 250,
+			"dad": 300,
+			"gf": -200
+		},
+		"scroll": {},
+		"camera": {
+			"bf": [
+				-100,
+				-400
+			],
+			"dad": [
+				-550,
+				-650
+			]
+		},
+		"ratingsOffset": [
+			-630,
+			-525
+		]
+	}
+}

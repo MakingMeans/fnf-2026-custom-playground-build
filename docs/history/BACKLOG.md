@@ -5,13 +5,71 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Antes de dar el juego por acabado
 
-- **Quitar las teclas de prueba** (CTRL + R, T e Y): `source/backend/TestKeys.hx` y donde PlayState lo nombra. Son solo para que él pruebe (27/12/2026).
+- **Quitar las teclas de prueba** (CTRL + R, T, Y, U e I): `source/backend/TestKeys.hx` y donde lo nombran PlayState, OverworldState y OverworldData. Son solo para que él pruebe (27/12/2026).
 
-## Para el próximo plan grande
+## Lo que va a dar él
 
-- Nada apuntado: la noche de pruebas (`docs/PLAN_NOCHE.md`) se hizo el 25/12.
+- **La bola de fuego de SMW** (27/12/2026), si quiere cambiar la de la flor de MariSAD: hoy es la bola naranja de los fuegos artificiales. Va en `marisad` de `tools/build_platform_art.py`.
 
 ## Pendiente de la prueba del usuario
+
+- **Las llaves de las carreras contra MariSAD** (28/12/2026): si se entiende que hay que cogerla, si la espera ante la puerta (0,7 s) no corta la carrera, y si está bien que la puerta que abre ella te quede abierta. Y **el trueno de W14**, siempre el de Super Mario World.
+- **Cornered** (28/12/2026): si las flechas amarillas de Undyne avisan ya con tiempo (0,5 s antes de tocarlas; en el mod, 0,34 s).
+- **La noche del 28/12/2026** (`docs/PLAN_NOCHE_2026-12-28.md`), vista en capturas. **A mano y con sonido:**
+  - **Yourself**: que las grietas del espejo se vean sin estorbar y que siete fallos sean los justos para romperlo. **Happy Ending**: si las notas doradas se distinguen bien.
+  - **Las ocho misiones nuevas del Star Road** (nodos 1 a 4): los números los propuse yo.
+  - **Fate - Gotta Go**: el secreto antes y después de llegar a la segunda, y lo que dice Raymond al cerrar a mitad, al perder y al volver a ganar.
+  - **Raymond al irse**: si ella y el cuadro van ahora bien de tiempo (0,25 s y 0,1 s después; `RaymondState`).
+  - **Ofrendas** con un objeto único: que quede claro que no vuelve.
+  - **Fondos de los danmakus**: los once nuevos (EXTRAS). Se rehacen de uno en uno con `tools/danmaku_fields.py`.
+  - **OPTIONS → Language**, con Raymond ya conocida.
+  - **Sus textos** nuevos, de ejemplo, en `dialogos.bat`: «Lo que dice de cada castillo», «Entre Fate y Gotta Go», la segunda versión de «El incendio de W13», los idiomas, las ocho pistas y las dos notas de almas.
+- **Castillos y Black Switch nuevos (28/12/2026)**, probados por el buscador y, a trozos o enteros, por los jugadores de prueba (`docs/PRUEBAS_NOCHE_2026-12-28.md`). **A mano** (`plataformas.bat` 9 a 12, 8 y 21):
+  - Si las salas se sienten vivas y se corre a gusto, y si la dificultad sube bien de una a otra.
+  - Las carreras (20, 14 y 15): si MariSAD tropieza de forma creíble y se le puede ganar sin ir perfecto (los sitios, `slips` en `build_platform_levels.py`; cuántos y cuánto aturde, en `marisa.py`).
+  - La pelea (21): la sala de 16 columnas y el interruptor en sus manos; que al vencerla se abra y se pise el botón. Desde el 28/12 son **diez pisotones** con tres corazones: si se hace larga o dura, subir los corazones o bajar a ocho (`PlatformBoss.HEARTS` y `LIFE`).
+  - El puente (23 en `plataformas.bat`): el pisotón, si la puerta se ve bien al frente y si la torre tiene la dificultad que quería. **La frase de Raymond sigue diciendo que lo va a cortar** («Corta el puente», en `dialogos.bat`): es texto suyo, sin tocar.
+  - El incendio (22): si la huida es lo bastante larga y no hay que esperar en ningún sitio.
+  - Lo que él vio el 28/12 (colinas invisibles en los castillos; la pelea sin diálogo y con paredes invisibles al llegar corriendo), arreglado y **sin ver en el juego**.
+  - Cerrar y abrir `niveles.bat` para que coja los topes nuevos.
+  - **Su W10**: morir en el primer punto de control y volver a coger carrera en la loma, que es corta, para llegar al segundo círculo. Es lo único suyo que no se ha probado (28/12/2026); se pasa entero sin morir.
+- **Plataformas, lo que pidió el 27/12 por la noche** (`docs/specs/platforming.md`). A mano, con el mando o el teclado:
+  - Si el **borde verde** del salto extra se ve bien en todos los fondos, o lo prefiere azul (`PlatformRim.hx`, los dos colores de arriba).
+  - La **carrera guardada**: darse la vuelta a toda carrera y saltar en la pared. Dura medio segundo (`KEEP`) y vuelve a 64 por paso (`REGAIN`), los dos en `PlatformWorld.hx`: si se siente corto o resbaladizo, se cambia ahí.
+  - El **bloque con flecha** (W10, W4...): si los 6 píxeles de margen (`SNUG`) son los justos. Ahora, empujado contra un suelo o un techo, se desliza en vez de romperse: mirar que ningún sitio de sus niveles se vuelva demasiado fácil.
+  - La carrera contra **MariSAD**, regrabada con las físicas nuevas (`plataformas.bat` 20 y 14): si sigue igual de ganable.
+- **Happy Ending** (27/12/2026; Star Road 3, y Freeplay, Extras): jugarla; solo probada con el bot. Su portada es la del mod, con un cartel en chino («feliz primer aniversario»): decir si se cambia.
+- **Dad Battle y Winter Horrorland** (27/12/2026; Star Road 2 y 4, y Freeplay): jugarlas a mano, solo están probadas con el bot. En *Dad Battle*, si
+  las notas del padre quitan demasiada vida y si las flechas que se balancean se leen bien. En *Winter*, la entrada (ESPACIO para saltarla), la tecla
+  de esquivar en la cuenta, la media barra y el game over. Dificultades: 8 y 5 (decididas por él, 28/12).
+
+- **Repasar el Star Road y cómo queda todo el mapa (27/12/2026)**: `tools/bat/mapa.bat` (o `herramientas.bat`, 15) abre la página con todo dibujado, cuándo se abre cada cosa y un hueco para notas, que se copian y se pegan en el chat. Para andarlo en el juego sin tocar su partida, `eventos.bat`.
+- **Lo que apuntó de W4, corregido el 27/12/2026** (sus palabras, en su Word):
+  - **Atrocity**: morir una vez (game over de Cat Patella) y reintentar.
+  - **Rot for Clout**: cambiar los avisos en `dialogos.bat`, «Avisos del móvil».
+  - **Heatwave**: si va bien jugando desde que sale Mettaton (medido sin tope a 1080p, la batalla pasó de 113 a 156 FPS), y la pantalla a oscuras. Que tarde en subir es del mod. El alma sí recibe golpes sin el bot.
+  - **Gospel**: que no queden líneas alrededor de las llamas.
+  - **Paranoia**: el caparazón de tubería a tubería, la señal roja y si da tiempo a esquivar.
+- **Las seis hojas de dibujo nuevas y sus sonidos (27/12/2026)**: Weathergirl, Teto the 31st, Ievan BF Mix y Terminated. A mano y con sonido: el de dibujar, que suena solo mientras se traza.
+- **MariSAD (27/12/2026)**: `plataformas.bat` 20 (se presenta en The Uprising), 14 (Hakurei II) y 21 (la pelea del Black Switch), o `eventos.bat`, `uprising` y `negro`. **A mano y con sonido:**
+  - Si la pelea es fácil o difícil para él, y si se entiende cada aviso. Lo que dura cada cosa está arriba del todo en `PlatformBoss.hx`.
+  - Las dos carreras: en The Uprising le saca unos seis segundos a quien no falle.
+  - Lo que dicen ella y Raymond, en `dialogos.bat` (son de ejemplo).
+- **Sus pruebas de W1 a W3 y W1X (27/12/2026, `docs/PLAN_RELEASE_W1_W1X.md`)**, vistas en capturas. **A mano y con sonido:**
+  - **Bikini Horrors**: la presentación, saltarla y que la canción entre bien después. **Glitcher 2026**, la luz de BF. **Cutie**, las flechas largas y el game over. **Su Vecindad**, el game over.
+  - **Overhead y su Erect**: si el aviso da tiempo, si −65 % es justo y si la cámara ayuda o marea (`SpaceAttacks.peek`).
+  - **Danmaku**: la transición de ida y de vuelta, la muerte de la jefa, el brillo del Master Spark, la fluidez en esos dos momentos (no medida) y si con las velocidades de Touhou 11 sigue costando lo mismo.
+  - **Sonidos del mapa**: misión cumplida y tienda abierta. Y la despedida de Raymond, en silencio.
+
+- **Los catorce danmakus, rehechos al estilo Touhou (27/12/2026)**: vistos en capturas y con el bot. **A mano:** si cada castillo cuesta lo justo (todos en Normal), si alguna carta aburre o agobia, y si los diálogos y los nombres de carta le gustan
+  (se cambian en `assets/shared/data/danmaku/castleN.json`).
+- **Star Road (27/12/2026)**: visto en capturas. **A mano:** entrar por las cinco puntas (W2X dos, W1X, W12 y W9), que cada una abra solo su camino, ganar los cinco nodos, el paso de Fate a Gotta Go con Raymond (y que perder en Gotta Go repita solo esa) y subir a la montaña con todas las estrellas del nodo 5; que las estrellas de W2X, W1X y W12 salgan con todas las de su canción; y la música.
+- **Tubería naranja de W4 a W1X (27/12/2026)**: ganar todas las estrellas de Crucify, ir a la izquierda entre las rocas y salir en la isla roja de W1X; de ahí, a nado a W8. Y la liana de Overhead al islote de la estrella.
+- **Yourself, Fate y Gotta Go (27/12/2026)**: con el bot y comparadas con vídeos del mod. **A mano y con sonido:** en Fate, si el NOW da tiempo; en Gotta Go, el cuelgue de la mitad (imagen y música a la vez) y las notas falsas; en Yourself, las flechas que cambian de lado en los focos; y los tres game over. Dificultades, propuestas: 2, 3 y 5.
+- **Disparos y bombas de Reimu y Marisa (27/12/2026)**: vistos en capturas y con el bot. **A mano:** si se sienten como en Touhou, si con FOCUS se nota la diferencia y si las estrellas y los orbes tapan demasiado.
+- **Movimiento y daño de las dos, y mecánicas de las jefas (27/12/2026)**: vistos en capturas y con el bot. **A mano:** si el tiempo parado de Sakuya, la cámara lenta de Youmu y la helada de Cirno dejan reaccionar; si la carta de aguantar de Yuyuko (castillo 11) dura lo justo;
+  si el tirón de Utsuho se nota sin agobiar, las cuatro versiones de la última de Satori (una por jugable y disparo), si las pasadas de Aya (castillo 9, carta nueva) avisan a tiempo, y si el Last Spell de Kaguya (sin bombas, un golpe la acaba sin quitar vida) se entiende.
+- **Sonido de estrella y alarma de Atrocity (27/12/2026)**: con sonido, si el de *Super Mario 64* queda bien de volumen y cuando se llenan varias estrellas seguidas.
 
 - **Lo de la noche del 26 al 27/12/2026**, visto en capturas. **A mano:** bajar por las plataformas agachado y saltando, la tabla de los controles (la pone él desde su editor), las cartas en Freeplay (C) y las tres teclas de prueba.
 - **Lo corregido de sus pruebas de la release (26/12/2026)**. **A mano:**
@@ -105,7 +163,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
   - **6 teclas**: si el cambio a mitad se entiende y si alguna ráfaga queda incómoda.
   - **Correcciones**: las palmas de Execution Clap, Jellybean echándose atrás, la penumbra de Crucify y Bite sin cura.
   - **Suffering Siblings, Akage y Daisuki**, cambiadas para parecerse a su original.
-- **Lo que espera algo suyo** (sección 11 del plan): alertas y sonidos de Atrocity y Powerscaling, textos de Rot for Clout y `lock` y `skip_ticket` rehechos.
+- **Lo que espera algo suyo** (sección 11 del plan): alertas y sonidos de Powerscaling (Atrocity ya lleva los de Last Course, 27/12/2026), textos de Rot for Clout y `lock` y `skip_ticket` rehechos.
 - **Freeplay, game over y escenas de Raymond (24/12/2026)**: probado en silencio. **Con sonido:** que el cuchillo de la calavera se oiga y no tape la música, el volumen de los diez vídeos de Vocaloid (ya elegidos por él; otro más se deja en `assets/videos/vocaloid-gameover/`), y si algún orden del Freeplay no es el que esperaba. Para revisar lo de Raymond, `raymond-escenas.bat`.
 - **Dibujos provisionales míos**: el hielo y el huevo de las almas, y las hojas y los dibujos que se calcan.
 - **W1X y W10 a W3X (24/12/2026)**: probado con capturas y con el bot, que ha jugado enteras las 168 canciones del juego sin que ninguna se cierre; en silencio, y ninguna jugada entera a mano. **A mano y con sonido:**
@@ -566,8 +624,9 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 ## Por decidir (él)
 
 - **De sus pruebas de la release** (26/12/2026, `REVISION RELEASE DEF.docx`):
-  - Qué vio en el danmaku de W1.
-- **Dificultad de las canciones de W2 y W3**: las pone él cuando pueda jugar los mundos (21/12/2026); con ellas se recalculan la EXP y los precios.
+  - El danmaku de W1: era el diseño de los patrones, y vale para todos (él, 27/12). Hecha la muestra en `castle1` (`docs/specs/danmaku.md`, «Los disparos al estilo Touhou»); hechos los catorce el 27/12.
+- **SteamUnlocked** tiene además una escena propia en el mod (`cinematicaintrosirope`), sin traer.
+- **Danmaku, sin comprobar con el original**: amuletos que persiguen, misiles, bombas y tamaño de la hitbox (son de Touhou 6, con los datos dentro del exe).
 - **Dónde va el star power**: qué nodos lo piden (`needStars`); hoy, ninguno. Lo que vende Gaster con él ya está (23/12/2026).
 
 - **Los finales de Raymond** (24/12/2026): qué se ve en cada uno, sus frases y los créditos. Las viñetas ya tienen su visto bueno en el enfoque; los textos son míos y provisionales (`script.json`, `tools/build_raymond_credits.py`).

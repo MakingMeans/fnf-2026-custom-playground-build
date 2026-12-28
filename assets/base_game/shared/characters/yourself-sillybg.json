@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				0,
+				0
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "idlee",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				17,
+				2
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "izquierda",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				1,
+				-9
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "abajo",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-1,
+				-5
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "derecha instancia 1",
+			"indices": []
+		},
+		{
+			"offsets": [
+				-5,
+				26
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Símbolo 438"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/yourself/sillybg",
+	"position": [
+		685,
+		420
+	],
+	"healthicon": "yourself-minilook",
+	"flip_x": false,
+	"healthbar_colors": [
+		81,
+		121,
+		161
+	],
+	"camera_position": [
+		-610,
+		-10
+	],
+	"sing_duration": 5.99999999999999,
+	"scale": 0.4
+}

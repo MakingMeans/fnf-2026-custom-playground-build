@@ -11,7 +11,7 @@ import objects.Note;
  *    Los puerros de Ievan Polkka no son palmas: siguen con su dibujo (`picture`).
  *  - `PlayState.spaceMisses` lleva las falladas (mision 'space'); una fallada cuenta ademas como fallo.
  *  - Pulsar ESPACIO sin nota quita un poco de vida.
- *  - Carta o bloque cafe: se tocan solas. Con la carta, la mision las cuenta como falladas; con el bloque, no.
+ *  - Carta o bloque cafe: se tocan solas. Para la mision, tocadas.
  */
 @:access(states.PlayState)
 class SpaceNotes
@@ -53,6 +53,7 @@ class SpaceNotes
 		hitSound = sound;
 		Paths.sound(sound);
 		play.spaceMisses = 0; // esta cancion tiene notas de ESPACIO
+		if (times.length > 0) play.sawMechanic('5k');
 		center = FlxPoint.get();
 		strum = make('-strum');
 		if (picture == null)
@@ -129,11 +130,7 @@ class SpaceNotes
 			note.visible = note.y < FlxG.height + 50 && note.y > -note.height - 50;
 			if (!note.visible && time > pos) break; // las siguientes, aun mas lejos
 			if (bot && pos >= time) hit = i;
-			else if (!bot && pos >= time && backend.Cards.on('brown') && play.autoDodge())
-			{
-				hit = i;
-				if (play.cardDodgedLast) play.spaceMisses++;
-			}
+			else if (!bot && pos >= time && backend.Cards.on('brown') && play.autoDodge()) hit = i;
 			else if (!bot && pos - time > HIT_WINDOW && pos - time < HIT_WINDOW + 1000 && play.autoDodge()) hit = i; // el bloque y el Task Manager, solo si ya se iba a fallar
 			else if (pos - time > HIT_WINDOW)
 			{

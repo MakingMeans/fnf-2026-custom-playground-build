@@ -175,7 +175,8 @@ class Mod:
         img = Image.open(io.BytesIO(self.read(asset_id_noext + '.webp'))).convert('RGBA')
         key = asset_id_noext.split('contents/', 1)[-1]
         trim = self.trims.get(key)
-        if trim:
+        # si la imagen ya no mide lo que dice su recorte (los dos anillos de Gotta Go), el mod la dibuja tal cual: medido contra un video
+        if trim and abs(img.width - trim[4]) < 2 and abs(img.height - trim[5]) < 2:
             x, y, width, height = (int(v) for v in trim[:4])  # algunos recortes vienen con decimales (3.0)
             full = Image.new('RGBA', (width, height), (0, 0, 0, 0))
             full.paste(img, (x, y))
@@ -186,6 +187,25 @@ class Mod:
 
 
 # ---------------------------------------------------------------- atlas de Animate: offsets de flixel-animate
+# Animate guarda el atlas con claves cortas ("optimizado") o largas (el grito y el "exes!" de Fate): aqui se leen siempre las cortas
+SHORT_KEYS = {'ANIMATION': 'AN', 'metadata': 'MD', 'SYMBOL_DICTIONARY': 'SD', 'Symbols': 'S', 'name': 'N', 'StageInstance': 'STI',
+              'SYMBOL_Instance': 'SI', 'SYMBOL_name': 'SN', 'TIMELINE': 'TL', 'LAYERS': 'L', 'Layer_name': 'LN', 'Layer_type': 'LT',
+              'Clipped_by': 'Clpb', 'Frames': 'FR', 'framerate': 'FRT', 'index': 'I', 'duration': 'DU', 'elements': 'E', 'color':
+              'C', 'filters': 'F', 'ATLAS_SPRITE_instance': 'ASI', 'Instance_Name': 'IN', 'symbolType': 'ST', 'firstFrame': 'FF',
+              'loop': 'LP', 'transformationPoint': 'TRP', 'Matrix3D': 'M3D', 'blurX': 'BLX', 'blurY': 'BLY'}
+
+
+def read_animation(path):
+    def short(node):
+        if isinstance(node, dict):
+            return {SHORT_KEYS.get(key, key): short(value) for key, value in node.items()}
+        return [short(value) for value in node] if isinstance(node, list) else node
+
+    with open(path, encoding='utf-8-sig') as f:
+        data = json.load(f)
+    return short(data) if 'ANIMATION' in data else data
+
+
 class AnimateBounds:
     """Recuadro de cada simbolo de un atlas de Animate, calculado como flixel-animate.
 
@@ -198,7 +218,7 @@ class AnimateBounds:
     """
 
     def __init__(self, folder):
-        anim = json.load(open(os.path.join(folder, 'Animation.json'), encoding='utf-8-sig'))
+        anim = read_animation(os.path.join(folder, 'Animation.json'))
         sheet = json.load(open(os.path.join(folder, 'spritemap1.json'), encoding='utf-8-sig'))
         self.sprites = {}
         for entry in sheet['ATLAS']['SPRITES']:
@@ -266,10 +286,10 @@ class AnimateBounds:
             kind = f.get('_type') or f.get('N') or ''
             bx = math.ceil(f.get('BLX', f.get('blurX', 0)) or 0)
             by = math.ceil(f.get('BLY', f.get('blurY', 0)) or 0)
-            if kind in ('BLF', 'blurFilter') or (kind in ('GF', 'glowFilter') and not f.get('IN')):
+            if kind in ('BLF', 'blurFilter', 'BlurFilter') or (kind in ('GF', 'glowFilter', 'GlowFilter') and not f.get('IN')):
                 left, right, top, bottom = left + bx, right + bx, top + by, bottom + by
-            elif kind in ('DSF', 'dropShadowFilter'):
-                dist, ang = f.get('D', 4), f.get('AL', 45)
+            elif kind in ('DSF', 'dropShadowFilter', 'DropShadowFilter'):
+                dist, ang = f.get('D', f.get('distance', 4)), f.get('AL', f.get('angle', 45))
                 ox, oy = int(dist * math.cos(math.radians(ang))), int(dist * math.sin(math.radians(ang)))
                 left += math.ceil(max(-ox, 0) + bx)
                 right += math.ceil(max(ox, 0) + bx)
@@ -463,8 +483,7 @@ def fix_indices_out_of_range(data, atlas_rel):
     asi que se colaba otro golpe del rebote justo antes de cada pulso (el usuario, 18/11/2026: "rebota doble vez por
     tempo"). Se quitan los indices de mas y las animaciones que se quedan sin ninguno."""
     path = os.path.join(SHARED, 'images', *atlas_rel.split('/'), 'Animation.json')
-    with open(path, encoding='utf-8-sig') as f:
-        anim = json.load(f)
+    anim = read_animation(path)
     lengths = {}
     for sym in anim.get('SD', {}).get('S', []):
         lengths[sym['SN']] = max([fr['I'] + fr['DU'] for layer in sym['TL']['L'] for fr in layer.get('FR', [])] or [1])

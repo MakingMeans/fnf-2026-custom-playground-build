@@ -71,6 +71,8 @@ class SketchPages
 	var shouted:Int = -1;
 
 	var current:Int = -1;
+	/** La nota de cada hoja ya entregada (si la Syringe la repite, la nueva). */
+	var scores:Map<Int, Float> = new Map();
 	var done:Int = 0;
 	var open:Bool = false;
 	/** Los puntos de lo que falta (lo que puntua) y los de lo ya hecho (pintar encima no cuenta como fuera). */
@@ -97,6 +99,9 @@ class SketchPages
 	var rect:Rectangle = new Rectangle();
 	var tweens:Array<FlxTween> = [];
 	var paused:Bool = false;
+	/** Suena mientras se dibuja (los sonidos son los de «Blank», de Frickbear's 3; el usuario, 27/12/2026). */
+	var scratch:FlxSound;
+	static inline final SCRATCH:Float = 0.6;
 
 	public function new(play:PlayState, cam:FlxCamera, pages:Array<Dynamic>)
 	{
@@ -149,7 +154,9 @@ class SketchPages
 			spr.antialiasing = ClientPrefs.data.antialiasing && spr != arrow;
 			play.add(spr);
 		}
-		for (sound in ['sketch/page', 'sketch/good', 'sketch/bad', 'introGo']) Paths.sound(sound);
+		for (sound in ['sketch/page', 'sketch/good', 'sketch/great', 'sketch/bad', 'introGo']) Paths.sound(sound);
+		scratch = new FlxSound().loadEmbedded(Paths.sound('sketch/draw'), true);
+		FlxG.sound.list.add(scratch);
 	}
 
 	function text(size:Int, color:FlxColor, line:Int, border:Bool = false):FlxText
@@ -201,6 +208,7 @@ class SketchPages
 		}
 		// con mando, esquivar es pintar y se entrega con aceptar. En blanco no se entrega: suele ser un ESPACIO sin querer
 		var hand:Bool = !bot && cells.keys().hasNext() && Controls.instance.justPressed(padMode ? 'accept' : 'dodge');
+		scribbling(elapsed);
 		if (hand || left <= 0 || (bot && autoAt >= autoTotal * (auto >= 0 ? auto / 100 : 1))) submit(); // al acabarse el tiempo, con lo que lleve
 	}
 
@@ -228,6 +236,7 @@ class SketchPages
 	{
 		current = i;
 		done = i + 1;
+		play.sawMechanic('drawing');
 		play.phase = true;
 		points = [];
 		cells = new Map();
@@ -411,6 +420,21 @@ class SketchPages
 		drawing = down;
 	}
 
+	/** El roce del lapiz: suena mientras se pinta y se apaga en un momento al levantarlo. */
+	function scribbling(elapsed:Float)
+	{
+		if (drawing)
+		{
+			if (!scratch.playing) scratch.play(true);
+			scratch.volume = SCRATCH;
+		}
+		else if (scratch.playing)
+		{
+			scratch.volume -= elapsed * 8;
+			if (scratch.volume <= 0) scratch.stop();
+		}
+	}
+
 	/** El bot sigue los trazos con algo de pulso y acaba con un cuarto del tiempo de sobra. */
 	function trace_(elapsed:Float)
 	{
@@ -491,6 +515,7 @@ class SketchPages
 	{
 		if (!open) return;
 		open = false;
+		scratch.stop();
 		play.phase = false;
 		var blank:Bool = !cells.keys().hasNext();
 		var got:Float = Math.round(score() * 100) / 100;
@@ -500,8 +525,11 @@ class SketchPages
 			if (change < 0) play.health += change * play.healthLoss; // puede matar
 			else if (change > 0 && !play.noHealing) play.health = Math.min(play.maxHealth, play.health + change * play.healthGain);
 		}
+		scores[current] = got;
+		play.ownScore = got;
+		for (score in scores) play.ownScore = Math.min(play.ownScore, score); // la peor de las hojas (mision 'own': Weathergirl)
 		#if debug
-		trace('DIBUJO ${pages[current][2]}: $got%, vida $change');
+		trace('DIBUJO ${pages[current][2]}: $got%, vida $change, la peor ${play.ownScore}');
 		#end
 		#if debug if (backend.BetaTester.on) auto = -1; #end
 		result.text = '$got%';
@@ -513,7 +541,7 @@ class SketchPages
 		result.visible = remark.visible = true;
 		result.alpha = remark.alpha = 1;
 		result.scale.set(1.5, 1.5);
-		FlxG.sound.play(Paths.sound(got < PASS ? 'sketch/bad' : 'sketch/good'), 0.7);
+		FlxG.sound.play(Paths.sound(got < PASS ? 'sketch/bad' : got > 85 ? 'sketch/great' : 'sketch/good'), 0.7);
 		arrow.visible = false;
 		hideMouse();
 		for (spr in [title, hint, clock]) spr.visible = false;
@@ -531,6 +559,7 @@ class SketchPages
 	{
 		paused = on;
 		drawing = false;
+		scratch.stop();
 		if (!open) return;
 		if (on) hideMouse();
 		else showMouse();
@@ -540,6 +569,7 @@ class SketchPages
 	{
 		if (open) hideMouse();
 		for (tween in tweens) tween.cancel();
+		scratch.stop();
 		mouse.put();
 		play = null;
 	}

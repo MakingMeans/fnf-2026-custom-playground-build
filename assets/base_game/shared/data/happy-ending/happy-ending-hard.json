@@ -1,0 +1,4668 @@
+{
+	"player1": "bf",
+	"player2": "one-teto",
+	"events": [],
+	"notes": [
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					1800,
+					6,
+					0
+				],
+				[
+					1900,
+					6,
+					0
+				],
+				[
+					2000,
+					5,
+					0
+				],
+				[
+					2200,
+					6,
+					0
+				],
+				[
+					2400,
+					4,
+					0
+				],
+				[
+					2800,
+					5,
+					0
+				],
+				[
+					3000,
+					6,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					3400,
+					6,
+					0
+				],
+				[
+					3500,
+					6,
+					0
+				],
+				[
+					3600,
+					5,
+					0
+				],
+				[
+					3800,
+					6,
+					0
+				],
+				[
+					4000,
+					4,
+					0
+				],
+				[
+					4200,
+					7,
+					0
+				],
+				[
+					4400,
+					5,
+					0
+				],
+				[
+					4600,
+					6,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					5000,
+					5,
+					0
+				],
+				[
+					5100,
+					5,
+					0
+				],
+				[
+					5200,
+					6,
+					0
+				],
+				[
+					5400,
+					5,
+					0
+				],
+				[
+					5600,
+					7,
+					0
+				],
+				[
+					6000,
+					6,
+					0
+				],
+				[
+					6200,
+					5,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					6600,
+					6,
+					0
+				],
+				[
+					6700,
+					6,
+					0
+				],
+				[
+					6800,
+					5,
+					0
+				],
+				[
+					7000,
+					6,
+					0
+				],
+				[
+					7200,
+					4,
+					0
+				],
+				[
+					7400,
+					5,
+					0
+				],
+				[
+					7500,
+					6,
+					300
+				],
+				[
+					7800,
+					7,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					8000,
+					5,
+					0
+				],
+				[
+					8200,
+					1,
+					0
+				],
+				[
+					8300,
+					1,
+					0
+				],
+				[
+					8400,
+					5,
+					0
+				],
+				[
+					8400,
+					2,
+					0
+				],
+				[
+					8600,
+					0,
+					0
+				],
+				[
+					8800,
+					2,
+					0
+				],
+				[
+					9000,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					9200,
+					1,
+					0
+				],
+				[
+					9200,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					9400,
+					2,
+					0
+				],
+				[
+					9400,
+					5,
+					0,
+					"MIKU"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					9600,
+					6,
+					0
+				],
+				[
+					9800,
+					1,
+					0
+				],
+				[
+					9900,
+					1,
+					0
+				],
+				[
+					10000,
+					6,
+					0
+				],
+				[
+					10000,
+					2,
+					0
+				],
+				[
+					10200,
+					0,
+					0
+				],
+				[
+					10200,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					10300,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					10400,
+					2,
+					0
+				],
+				[
+					10400,
+					4,
+					0,
+					"MIKU"
+				],
+				[
+					10600,
+					1,
+					0
+				],
+				[
+					10600,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					10800,
+					3,
+					0
+				],
+				[
+					10800,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					11000,
+					2,
+					0
+				],
+				[
+					11000,
+					5,
+					0,
+					"MIKU"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					11200,
+					5,
+					0
+				],
+				[
+					11400,
+					1,
+					0
+				],
+				[
+					11500,
+					1,
+					0
+				],
+				[
+					11600,
+					5,
+					0
+				],
+				[
+					11600,
+					2,
+					0
+				],
+				[
+					11800,
+					1,
+					0
+				],
+				[
+					12000,
+					5,
+					400,
+					"MIKU"
+				],
+				[
+					12000,
+					3,
+					0
+				],
+				[
+					12400,
+					6,
+					400,
+					"MIKU"
+				],
+				[
+					12400,
+					0,
+					0
+				],
+				[
+					12600,
+					2,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					12800,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					12800,
+					1,
+					0
+				],
+				[
+					13000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					13000,
+					3,
+					0
+				],
+				[
+					13200,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					13200,
+					0,
+					0
+				],
+				[
+					13400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					13400,
+					2,
+					0
+				],
+				[
+					13600,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					13600,
+					3,
+					0
+				],
+				[
+					13800,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					13800,
+					1,
+					0
+				],
+				[
+					14000,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					14000,
+					2,
+					0
+				],
+				[
+					14200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					14200,
+					0,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					14400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					14600,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					14700,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					14800,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					15000,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					15100,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					15200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					15400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					15500,
+					4,
+					300,
+					"Duo Character Sing"
+				],
+				[
+					15800,
+					6,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					16000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					16200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					16300,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					16400,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					16600,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					16700,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					16800,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					17000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					17100,
+					4,
+					300,
+					"Duo Character Sing"
+				],
+				[
+					17400,
+					6,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					17600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					17800,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					17900,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					18000,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					18200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					18300,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					18400,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					18600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					18700,
+					4,
+					300,
+					"Duo Character Sing"
+				],
+				[
+					19000,
+					6,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					19200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					19400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					19500,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					19600,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					19800,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					19900,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					20000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					20200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					20300,
+					7,
+					300,
+					"Duo Character Sing"
+				],
+				[
+					20600,
+					5,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					20800,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					21000,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					21100,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					21200,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					21400,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					21500,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					21600,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					21800,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					21900,
+					0,
+					300,
+					"GFBF Character Sing"
+				],
+				[
+					22200,
+					2,
+					0,
+					"GFBF Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					22400,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					22600,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					22700,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					22800,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					23000,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					23100,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					23200,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					23400,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					23500,
+					0,
+					300,
+					"GFBF Character Sing"
+				],
+				[
+					23800,
+					2,
+					200,
+					"GFBF Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					24000,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					24200,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					24300,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					24400,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					24600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					24700,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					24800,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					25000,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					25100,
+					0,
+					300,
+					"GFBF Character Sing"
+				],
+				[
+					25400,
+					2,
+					0,
+					"GFBF Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					27600,
+					6,
+					300,
+					"MIKU"
+				],
+				[
+					28000,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					28200,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					28400,
+					6,
+					300,
+					"MIKU"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					28800,
+					4,
+					0,
+					"MIKU"
+				],
+				[
+					29000,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					29400,
+					6,
+					0,
+					"MIKU"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					30800,
+					4,
+					400,
+					"MIKU"
+				],
+				[
+					31200,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					31400,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					31600,
+					6,
+					300,
+					"MIKU"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					32000,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					32200,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					32600,
+					4,
+					300,
+					"MIKU"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					34000,
+					2,
+					400
+				],
+				[
+					34400,
+					3,
+					0
+				],
+				[
+					34600,
+					0,
+					0
+				],
+				[
+					34800,
+					2,
+					400
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					35200,
+					1,
+					0
+				],
+				[
+					35400,
+					3,
+					0
+				],
+				[
+					35800,
+					2,
+					0
+				],
+				[
+					36400,
+					4,
+					400
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					36800,
+					6,
+					0
+				],
+				[
+					37200,
+					1,
+					400
+				],
+				[
+					37600,
+					2,
+					0
+				],
+				[
+					37800,
+					2,
+					0
+				],
+				[
+					38000,
+					0,
+					400
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					38400,
+					2,
+					0
+				],
+				[
+					38600,
+					1,
+					0
+				],
+				[
+					39000,
+					3,
+					0
+				],
+				[
+					39400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					39600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					39800,
+					6,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					40000,
+					4,
+					0,
+					"MIKU"
+				],
+				[
+					40200,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					40400,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					40600,
+					4,
+					0,
+					"MIKU"
+				],
+				[
+					40800,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					41000,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					41400,
+					6,
+					0,
+					"MIKU"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					41600,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					41800,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					42000,
+					4,
+					0,
+					"MIKU"
+				],
+				[
+					42200,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					43000,
+					5,
+					0,
+					"MIKU"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					43200,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					43400,
+					4,
+					0,
+					"MIKU"
+				],
+				[
+					43600,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					43800,
+					7,
+					0,
+					"MIKU"
+				],
+				[
+					44000,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					44200,
+					4,
+					0,
+					"MIKU"
+				],
+				[
+					44600,
+					5,
+					0,
+					"MIKU"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					44800,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					45000,
+					5,
+					0,
+					"MIKU"
+				],
+				[
+					45200,
+					6,
+					0,
+					"MIKU"
+				],
+				[
+					45400,
+					4,
+					0,
+					"MIKU"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": false
+		},
+		{
+			"sectionNotes": [
+				[
+					46400,
+					2,
+					0
+				],
+				[
+					46600,
+					3,
+					0
+				],
+				[
+					46800,
+					0,
+					0
+				],
+				[
+					47000,
+					2,
+					0
+				],
+				[
+					47200,
+					1,
+					0
+				],
+				[
+					47400,
+					2,
+					0
+				],
+				[
+					47800,
+					1,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					48000,
+					2,
+					0
+				],
+				[
+					48200,
+					0,
+					0
+				],
+				[
+					48400,
+					3,
+					0
+				],
+				[
+					48600,
+					2,
+					0
+				],
+				[
+					49400,
+					1,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					49600,
+					2,
+					0
+				],
+				[
+					49800,
+					1,
+					0
+				],
+				[
+					50000,
+					2,
+					0
+				],
+				[
+					50200,
+					0,
+					0
+				],
+				[
+					50400,
+					1,
+					0
+				],
+				[
+					50600,
+					3,
+					0
+				],
+				[
+					51000,
+					2,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					51200,
+					0,
+					0
+				],
+				[
+					51400,
+					1,
+					0
+				],
+				[
+					51600,
+					3,
+					400
+				],
+				[
+					52000,
+					2,
+					400
+				],
+				[
+					52400,
+					1,
+					400
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					52800,
+					5,
+					0
+				],
+				[
+					52800,
+					2,
+					400
+				],
+				[
+					53000,
+					5,
+					0
+				],
+				[
+					53200,
+					6,
+					0
+				],
+				[
+					53400,
+					4,
+					400
+				],
+				[
+					53800,
+					6,
+					0
+				],
+				[
+					54000,
+					6,
+					0
+				],
+				[
+					54200,
+					4,
+					0
+				],
+				[
+					54300,
+					5,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					54400,
+					1,
+					400
+				],
+				[
+					54500,
+					5,
+					0
+				],
+				[
+					54700,
+					6,
+					300
+				],
+				[
+					55000,
+					4,
+					300
+				],
+				[
+					55400,
+					6,
+					0
+				],
+				[
+					55600,
+					6,
+					0
+				],
+				[
+					55800,
+					5,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": true,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					56000,
+					2,
+					400,
+					"GF Sing"
+				],
+				[
+					56200,
+					1,
+					0
+				],
+				[
+					56400,
+					1,
+					0
+				],
+				[
+					56600,
+					2,
+					0
+				],
+				[
+					57000,
+					1,
+					0
+				],
+				[
+					57200,
+					1,
+					0
+				],
+				[
+					57400,
+					2,
+					0
+				],
+				[
+					57500,
+					0,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					57600,
+					3,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					58000,
+					0,
+					0
+				],
+				[
+					58200,
+					1,
+					0
+				],
+				[
+					58400,
+					3,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					58800,
+					1,
+					0
+				],
+				[
+					59000,
+					0,
+					0
+				],
+				[
+					59100,
+					3,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					59200,
+					0,
+					0
+				],
+				[
+					59200,
+					2,
+					400,
+					"GF Sing"
+				],
+				[
+					59400,
+					1,
+					0
+				],
+				[
+					59600,
+					3,
+					0
+				],
+				[
+					59800,
+					1,
+					0
+				],
+				[
+					59900,
+					2,
+					0
+				],
+				[
+					60200,
+					0,
+					0
+				],
+				[
+					60300,
+					3,
+					0
+				],
+				[
+					60400,
+					0,
+					0
+				],
+				[
+					60600,
+					2,
+					0
+				],
+				[
+					60700,
+					0,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					60800,
+					2,
+					0
+				],
+				[
+					60800,
+					3,
+					400,
+					"GF Sing"
+				],
+				[
+					61000,
+					1,
+					0
+				],
+				[
+					61200,
+					2,
+					0
+				],
+				[
+					61400,
+					0,
+					0
+				],
+				[
+					61500,
+					2,
+					0
+				],
+				[
+					61800,
+					1,
+					0
+				],
+				[
+					61900,
+					1,
+					0
+				],
+				[
+					62000,
+					2,
+					0
+				],
+				[
+					62200,
+					3,
+					0
+				],
+				[
+					62300,
+					0,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					62400,
+					3,
+					0
+				],
+				[
+					62400,
+					2,
+					400,
+					"GF Sing"
+				],
+				[
+					62600,
+					0,
+					0
+				],
+				[
+					62800,
+					1,
+					0
+				],
+				[
+					63000,
+					2,
+					0
+				],
+				[
+					63100,
+					0,
+					0
+				],
+				[
+					63400,
+					1,
+					0
+				],
+				[
+					63500,
+					0,
+					0
+				],
+				[
+					63600,
+					2,
+					0
+				],
+				[
+					63700,
+					3,
+					0
+				],
+				[
+					63800,
+					0,
+					0
+				],
+				[
+					63900,
+					2,
+					0
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					64000,
+					0,
+					800,
+					"GFBF Character Sing"
+				],
+				[
+					64800,
+					2,
+					800,
+					"GFBF Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					65600,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					65600,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					66000,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					66000,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					66400,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					66400,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					66600,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					66600,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					66800,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					66800,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					67000,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					67000,
+					3,
+					0,
+					"GFBF Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					67200,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					67600,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					67600,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					68000,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					68000,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					68200,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					68400,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					68400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					68600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					68600,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					68800,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					68800,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					69200,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					69200,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					69600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					69600,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					69800,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					69800,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					70000,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					70000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					70200,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					70200,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					70400,
+					3,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					70400,
+					7,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					70800,
+					1,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					70800,
+					5,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					71200,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					71200,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					71400,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					71400,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					71600,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					71600,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					71800,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					71800,
+					4,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					72000,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					72000,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					72400,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					72400,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					72800,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					72800,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					73000,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					73000,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					73200,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					73200,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					73400,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					73400,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					73600,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					73600,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					74000,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					74000,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					74400,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					74400,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					74600,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					74600,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					74800,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					74800,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					75000,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					75000,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					75200,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					75200,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					75600,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					75600,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					76000,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					76000,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					76200,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					76200,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					76400,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					76400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					76600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					76600,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					76800,
+					3,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					76800,
+					7,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					77200,
+					1,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					77200,
+					5,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					77600,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					77600,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					77800,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					77800,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					78000,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					78000,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					78200,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					78200,
+					4,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					78400,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					78400,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					78800,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					78800,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					79200,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					79200,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					79400,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					79400,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					79500,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					79500,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					79600,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					79600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					79700,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					79700,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					79800,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					79800,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					79900,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					79900,
+					4,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					80200,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					80200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					80300,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					80300,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					80600,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					80600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					80700,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					80700,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					80800,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					80800,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					80900,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					80900,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					81000,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					81000,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					81100,
+					1,
+					300,
+					"GFBF Character Sing"
+				],
+				[
+					81100,
+					5,
+					300,
+					"Duo Character Sing"
+				],
+				[
+					81400,
+					2,
+					200,
+					"GFBF Character Sing"
+				],
+				[
+					81400,
+					6,
+					200,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					81600,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					81600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					81800,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					81800,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					82200,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					82200,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					82400,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					82400,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					82800,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					82800,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					83000,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					83000,
+					4,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					83200,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					83200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					83400,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					83400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					83800,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					83800,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					84000,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					84000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					84400,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					84400,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					84600,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					84600,
+					4,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					84800,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					84800,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					85200,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					85200,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					85600,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					85600,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					85800,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					85800,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					85900,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					85900,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					86000,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					86000,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					86100,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					86100,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					86200,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					86200,
+					5,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					86600,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					86600,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					86700,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					86700,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					87000,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					87000,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					87100,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					87100,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					87200,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					87200,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					87300,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					87300,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					87400,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					87400,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					87500,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					87500,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					87800,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					87800,
+					4,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					88000,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					88000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					88400,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					88400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					88600,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					88600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					88800,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					88800,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					89200,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					89200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					89400,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					89400,
+					6,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					89600,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					89600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					89800,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					89800,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					90000,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					90000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					90200,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					90200,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					90400,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					90400,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					90600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					90600,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					90800,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					90800,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					91000,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					91000,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					91200,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					91200,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					91600,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					91600,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					92000,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					92000,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					92200,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					92200,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					92400,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					92400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					92600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					92600,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					92800,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					92800,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					93200,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					93200,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					93600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					93600,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					93800,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					93800,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					94000,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					94000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					94200,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					94200,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					94400,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					94400,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					94800,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					94800,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					95200,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					95200,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					95400,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					95400,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					95600,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					95600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					95800,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					95800,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					96000,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					96000,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					96400,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					96400,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					96800,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					96800,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					97000,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					97000,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					97200,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					97200,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					97400,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					97400,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					97600,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					97600,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					98000,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					98000,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					98400,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					98400,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					98600,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					98600,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					98800,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					98800,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					99000,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					99000,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					99200,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					99200,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					99600,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					99600,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					100000,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					100000,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					100200,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					100200,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					100400,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					100400,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					100600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					100600,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					100800,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					100800,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					101200,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					101200,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					101600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					101600,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					101800,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					101800,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					102000,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					102000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					102200,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					102200,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					102400,
+					0,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					102400,
+					4,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					102800,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					102800,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					103200,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					103200,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					103400,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					103400,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					103600,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					103600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					103800,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					103800,
+					7,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					104000,
+					1,
+					600,
+					"GFBF Character Sing"
+				],
+				[
+					104000,
+					5,
+					600,
+					"Duo Character Sing"
+				],
+				[
+					104600,
+					2,
+					600,
+					"GFBF Character Sing"
+				],
+				[
+					104600,
+					6,
+					600,
+					"Duo Character Sing"
+				],
+				[
+					105200,
+					0,
+					600,
+					"GFBF Character Sing"
+				],
+				[
+					105200,
+					4,
+					600,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					106400,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					106400,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					106600,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					106600,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					106800,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					106800,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					107000,
+					1,
+					350,
+					"GFBF Character Sing"
+				],
+				[
+					107000,
+					5,
+					350,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					107400,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					107400,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					107600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					107600,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					107700,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					107700,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					107800,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					107800,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					107900,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					107900,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					108000,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					108000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					108200,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					108200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					108400,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					108400,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					108500,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					108500,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					108600,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					108600,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					108700,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					108700,
+					6,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					109000,
+					1,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					109000,
+					5,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					109200,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					109200,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					109400,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					109400,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					109600,
+					3,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					109600,
+					7,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					109800,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					109800,
+					6,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					110000,
+					0,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					110000,
+					4,
+					0,
+					"Duo Character Sing"
+				],
+				[
+					110200,
+					2,
+					0,
+					"GFBF Character Sing"
+				],
+				[
+					110200,
+					6,
+					0,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					110400,
+					1,
+					1000,
+					"GFBF Character Sing"
+				],
+				[
+					110400,
+					5,
+					1000,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [
+				[
+					112800,
+					2,
+					400,
+					"GFBF Character Sing"
+				],
+				[
+					112800,
+					6,
+					400,
+					"Duo Character Sing"
+				],
+				[
+					113200,
+					1,
+					750,
+					"GFBF Character Sing"
+				],
+				[
+					113200,
+					5,
+					750,
+					"Duo Character Sing"
+				]
+			],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"sectionNotes": [],
+			"sectionBeats": 4,
+			"gfSection": false,
+			"altAnim": false,
+			"bpm": 150,
+			"changeBPM": false,
+			"mustHitSection": true
+		}
+	],
+	"gfVersion": "gf-allstars",
+	"offset": 0,
+	"song": "Happy Ending",
+	"stage": "happy-ending",
+	"needsVoices": true,
+	"format": "psych_v1",
+	"speed": 3.1,
+	"bpm": 150
+}

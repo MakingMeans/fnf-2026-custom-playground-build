@@ -33,7 +33,7 @@ CARDS = {
     '4': 'crucify-(yuri-mix) n:heatwave paranoia', '5': 'n:cornered n:found-you n:prey', '6': 'n:casanova mondaylovania',
     '7': 'last-course n:chaos n:silly-billy', '8': 'n:barnacles n:powerscaling', '9': 'n:tetoris n:zavodila n:terminated', '10': 'golden-land dictator',
     '11': 'parasite n:bonetravaganza', '12': 'ultra-field lunadial', '13': 'yararara shotgun-shell n:broken-reality', '1x': 'n:su-vecindad n:the-uprising',
-    '2x': 'crossed-out scarlet', 'l': 'n:ghost-train n:hakurei-ii', '3x': 'n:mew-4-mew future-sound',
+    '2x': 'crossed-out scarlet', 's': 'n:fate n:yourself', 'l': 'n:ghost-train n:hakurei-ii', '3x': 'n:mew-4-mew future-sound',
     '14': 'n:you-cant-run termination demise n:triple-trouble unbeatable', 'raymond': 'n:tr-bk n:you-are n:daisuki',
 }
 

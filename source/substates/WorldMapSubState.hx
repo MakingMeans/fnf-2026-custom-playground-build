@@ -44,7 +44,7 @@ class WorldMapSubState extends MusicBeatSubstate
 	static final PAPER:FlxColor = 0xFF0E1222;
 	static final OWNERS:Map<String, FlxColor> = ['gaster' => 0xFFECECEC, 'femme' => 0xFFFF4696, 'tetoling' => 0xFFE84848, 'phanes' => 0xFFFFCC28];
 	static final PIPES:Map<String, FlxColor> = ['pipegray' => 0xFFBEBEC8, 'smw_pipe_gold' => 0xFFF0C828, 'smw_pipe_ice' => 0xFF78C8FF,
-		'smw_pipe_purple' => 0xFFAA5ADC, 'smw_pipe_dark' => 0xFF1E8C50];
+		'smw_pipe_purple' => 0xFFAA5ADC, 'smw_pipe_orange' => 0xFFF08C28, 'smw_pipe_dark' => 0xFF1E8C50];
 	static final PIPE:FlxColor = 0xFF3CDC50;
 	static final STAR:FlxColor = 0xFFFFE028;
 
@@ -489,7 +489,7 @@ class WorldMapSubState extends MusicBeatSubstate
 	}
 
 	static function short(name:String):String
-		return name == 'worldl' ? 'LW' : 'W' + name.substr(5).toUpperCase();
+		return name == 'worldl' ? 'LW' : (name == 'worlds' ? 'SR' : 'W' + name.substr(5).toUpperCase());
 
 	/** Castillos, tiendas, interruptores, puertas y caminos cerrados de un mundo. */
 	function places(canvas:BitmapData, name:String)
@@ -701,10 +701,14 @@ class WorldMapSubState extends MusicBeatSubstate
 
 	/** "World 7 · Lament of Innocence"; "???" si solo se sabe que existe. */
 	function fullName(name:String):String
-		return visited.contains(name) ? '${MapRoute.worldName(name)} · ${ownName(name)}' : '???';
+		return visited.contains(name) ? MapRoute.worldName(name) + (ownName(name) == '' ? '' : ' · ${ownName(name)}') : '???';
 
+	/** El nombre del mundo sin su numero; vacio en el Star Road, que solo tiene el nombre. */
 	static function ownName(name:String):String
-		return ~/^W(\d+X?|L)\s+/.replace(OverworldData.loadCached(name).displayName, '');
+	{
+		var own:String = ~/^W(\d+X?|L|S)\s+/.replace(OverworldData.loadCached(name).displayName, '');
+		return own == MapRoute.worldName(name) ? '' : own;
+	}
 
 	/** Un nombre de nodo que no cuenta de mas: las puertas dicen adonde van solo si ya se ha estado, y las tiendas, si se ha llegado. */
 	function titleOf(name:String, of:OverworldNodeFile):String
@@ -736,7 +740,7 @@ class WorldMapSubState extends MusicBeatSubstate
 			return;
 		}
 		write(MapRoute.worldName(world), 32, 2, UndertaleUI.YELLOW);
-		write(ownName(world), 24, 12, UndertaleUI.GRAY);
+		if (ownName(world) != '') write(ownName(world), 24, 12, UndertaleUI.GRAY);
 		rule(12);
 		if (world == hereWorld) write('YOU ARE HERE', 32, 10, PALE);
 		var file:OverworldFile = OverworldData.loadCached(world);
@@ -746,6 +750,13 @@ class WorldMapSubState extends MusicBeatSubstate
 		if (castles > 0) write('CASTLES  $castles', 24, 4);
 		if (doors > 0) write('DOORS  $doors', 24, 4);
 		if (shut > 0) write('CLOSED  $shut', 24, 4, RED);
+		var level:Float = OverworldData.worldDifficulty(file); // la media de sus canciones, como en la lista de niveles
+		if (level > 0)
+		{
+			write('DIFFICULTY ${LevelListSubState.oneDecimal(level)}', 24, 6);
+			for (square in UndertaleUI.difficultyBar(986, writeY + 2, level, null, 25, 19, 14)) words.add(square);
+			writeY += 24;
+		}
 		writeY += 8;
 		rule(12);
 		if (route.complete(world)) write('You have been everywhere in here.', 24, 14);

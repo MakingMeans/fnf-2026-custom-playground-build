@@ -82,7 +82,7 @@ class CardboardSet extends MapEvent
 			OverworldMusic.duck(0, 0.1);
 			for (i in 0...props.length) later(i * EACH + 0.32, () -> sound('w8/door', 0.8, 0.8 + 0.09 * i));
 		});
-		for (text in ['CUT! CUT!! Who leaned on the scenery?!', '...It was YOU. Marvelous. Very natural.', 'Places, everyone!']) line(speech, text);
+		for (text in backend.GameLines.list('event_cardboard')) line(speech, text);
 		during(0.35, function(t:Float)
 		{
 			for (i in 0...props.length)

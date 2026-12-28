@@ -34,6 +34,9 @@ pendientes. Leer solo lo que pida la tarea.
 | Raymond: la primera sesión, la key card, el susto, el cambio de icono, sus visitas o las charlas de los castillos | `specs/raymond.md` (el reparto de su historia, en `PLAN_RAYMOND.md`) |
 | La historia de las cinco IAs, los key items y dónde se cuenta cada cosa | `HISTORIA.md` |
 | La noche de pruebas que ha pedido (sin empezar) | `PLAN_NOCHE.md` |
+| El Star Road: el mundo con forma de estrella que dibujó él, por qué está así y qué falta (27/12/2026) | `PLAN_STAR_WORLD.md` |
+| Lo que apuntó el 28/12/2026 para hacerlo de una vez, de noche (Star Road, Flowering Night, W5, Overhead, W13...) | `PLAN_NOCHE_2026-12-28.md` |
+| MariSAD: las dos carreras y el jefe del Black Switch (27/12/2026) | `specs/platforming.md`; la idea y de dónde sale, en `PLAN_MARISAD.md` |
 | Las maldiciones de Raymond, los rezos de la tienda, su séptimo encuentro y el hueco de carta que se compra | `specs/curses.md` |
 | Las secciones propias dentro de una canción: almas, hojas de dibujo y 6 teclas | `specs/song-sections.md` |
 | El TASK KILLER: el objeto glitcheado de Gaster, sus dos códigos y los ocho candados | `specs/task-killer.md` |

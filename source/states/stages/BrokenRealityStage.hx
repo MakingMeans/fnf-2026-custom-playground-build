@@ -925,11 +925,7 @@ class BrokenRealityStage extends DustinStage
 			// botplay: ataca solo cuando el cursor pasa por el centro (salvo que en este ataque se haya pulsado a mano)
 			if (play.autoMechanics && !manualAttack && !noDodge && judgement == 2) justPressedZ = true;
 			// carta o bloque cafe: el ESPACIO del ataque se pulsa solo en el centro (si no se ha pulsado antes)
-			if (!justPressedZ && judgement == 2 && play.autoDodge())
-			{
-				justPressedZ = true;
-				if (play.cardDodgedLast) play.attackHits++; // con la carta, la mision lo cuenta como fallado
-			}
+			if (!justPressedZ && judgement == 2 && play.autoDodge()) justPressedZ = true;
 			if (justPressedZ && judgement != -1)
 			{
 				didDamage = true;

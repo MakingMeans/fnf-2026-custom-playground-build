@@ -132,11 +132,8 @@ class RaymondFallState extends RaymondState
 	{
 		dialogue.arrow = false;
 		stopMusic(0.7);
-		FlxTween.tween(her, {alpha: 0}, 0.8);
-		FlxTween.num(1, 0, 0.8, {onComplete: function(_)
-		{
-			vanish(() -> delay(0.8, callBuggy.bind('fall_buggy')));
-		}}, value -> starAlpha = value);
+		FlxTween.num(1, 0, 0.8, null, value -> starAlpha = value);
+		vanish(() -> delay(0.8, callBuggy.bind('fall_buggy')), 0.8);
 	}
 
 	/** A oscuras, solo su voz: que Buggy acabe rapido. */

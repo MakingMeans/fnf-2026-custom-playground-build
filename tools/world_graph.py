@@ -13,7 +13,7 @@ import random
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORLDS = ['world%d' % i for i in range(15)] + ['world1x', 'world2x', 'world3x', 'worldl']
+WORLDS = ['world%d' % i for i in range(15)] + ['world1x', 'world2x', 'world3x', 'worldl', 'worlds']
 START = ('world1', 'w1-2')
 SECRET = '#secret'
 
@@ -69,6 +69,9 @@ class Game:
 
     # ------------------------------------------------------------ que esta abierto con lo superado `done` y lo visitado `seen`
     def opened_here(self, key, done):
+        need = self.node[key].get('needLevels') or 0  # la montana del Star Road: cuantos niveles de su mundo hay que haber superado
+        if need and sum(1 for w, i in done if w == key[0] and not i.endswith(SECRET)) >= need:
+            return True
         return self.node[key]['unlocked'] or any(o in done for o in self.openers.get(key, []))
 
     def open_node(self, key, done, seen):

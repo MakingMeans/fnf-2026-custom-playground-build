@@ -12,54 +12,59 @@
 	"bossTitle": "Satori Maiden ~ 3rd Eye (Touhou 11: Subterranean Animism)",
 	"bossAt": 52,
 	"waves": [
-		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S1_FAIRY_NORMAL"]},
-		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S1_FAIRY_NORMAL"]},
-		{"at": 7.5, "enemy": "moth", "path": "rise", "x": [64], "y": 300, "hp": 60, "patterns": ["S1_MOTH_ORB_NORMAL", "S1_MOTH_SIDE_LEFT_1_N"]},
-		{"at": 8.5, "enemy": "moth", "path": "rise", "x": [192], "y": 300, "hp": 60, "patterns": ["S1_MOTH_ORB_NORMAL", "S1_MOTH_SIDE_RIGHT_1_N"]},
-		{"at": 11, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 9, "patterns": ["S1_SPREAD_RICE"]},
-		{"at": 13, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 9, "patterns": ["S1_SPREAD_RICE"]},
-		{"at": 15.5, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["S1_STREAM_BLUE_NORMAL"]},
-		{"at": 16.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
-		{"at": 19, "enemy": "fairy_blue", "path": "straight", "x": [40, 216], "y": -16, "count": 4, "gap": 0.4, "hp": 12, "patterns": ["S1_SPREAD_BALL_RED_EN"]},
-		{"at": 21.5, "enemy": "bubblefairy", "path": "descend", "x": [128], "y": -16, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
-		{"at": 23, "enemy": "fairy_red", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S1_FAIRY_NORMAL"]},
-		{"at": 28, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["S1_FAIRY_HARD"]},
-		{"at": 30, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["S1_FAIRY_HARD"]},
-		{"at": 32.5, "enemy": "moth", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["S1_MOTH_ORB_NORMAL", "S1_MOTH_SIDE_LEFT_2_N", "S1_MOTH_SIDE_RIGHT_2_N"]},
-		{"at": 34, "enemy": "fairy_green", "path": "turn-left", "x": [196], "y": -16, "hp": 9, "patterns": ["S1_SPREAD_RICE"]},
-		{"at": 35, "enemy": "mandragora", "path": "mandragora", "x": [40, 216], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
-		{"at": 37, "enemy": "fairy_blue", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["S1_STREAM_BLUE_NORMAL"]},
-		{"at": 39.5, "enemy": "bubblefairy", "path": "descend", "x": [60, 196], "y": -16, "count": 2, "gap": 0.6, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
-		{"at": 42, "enemy": "fairy_red", "path": "turn-left", "x": [216, 156], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S1_SPREAD_BALL_RED_EN"]},
-		{"at": 42, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 100], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S1_SPREAD_BALL_RED_EN"]},
-		{"at": 45.5, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 60, "patterns": ["S1_MOTH_ORB_NORMAL"]},
-		{"at": 47, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["S1_FAIRY_ORB_BURST"]}
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["SH2_FAN"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["SH2_FAN"]},
+		{"at": 7.5, "enemy": "moth", "path": "rise", "x": [64], "y": 300, "hp": 60, "patterns": ["SH2_WHEEL"]},
+		{"at": 8.5, "enemy": "moth", "path": "rise", "x": [192], "y": 300, "hp": 60, "patterns": ["SH2_WHEEL"]},
+		{"at": 11, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 9, "patterns": ["SH2_RING"]},
+		{"at": 13, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 9, "patterns": ["SH2_RING"]},
+		{"at": 15.5, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["SH2_PAIR"]},
+		{"at": 16.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH2_BLOOM"]},
+		{"at": 19, "enemy": "fairy_blue", "path": "straight", "x": [40, 216], "y": -16, "count": 4, "gap": 0.4, "hp": 12, "patterns": ["SH2_PAIR"]},
+		{"at": 21.5, "enemy": "bubblefairy", "path": "descend", "x": [128], "y": -16, "hp": 26, "patterns": ["SH2_SPLASH"]},
+		{"at": 23, "enemy": "fairy_red", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH2_ARCH"]},
+		{"at": 28, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["SH2_ARCH"]},
+		{"at": 30, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["SH2_FAN"]},
+		{"at": 32.5, "enemy": "moth", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["SH2_WHEEL"]},
+		{"at": 34, "enemy": "fairy_green", "path": "turn-left", "x": [196], "y": -16, "hp": 9, "patterns": ["SH2_FAN"]},
+		{"at": 35, "enemy": "mandragora", "path": "mandragora", "x": [40, 216], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH2_BLOOM"]},
+		{"at": 37, "enemy": "fairy_blue", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["SH2_RING"]},
+		{"at": 39.5, "enemy": "bubblefairy", "path": "descend", "x": [60, 196], "y": -16, "count": 2, "gap": 0.6, "hp": 26, "patterns": ["SH2_SPLASH"]},
+		{"at": 42, "enemy": "fairy_red", "path": "turn-left", "x": [216, 156], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH2_RING"]},
+		{"at": 42, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 100], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH2_PAIR"]},
+		{"at": 45.5, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 60, "patterns": ["SH2_WHEEL"]},
+		{"at": 47, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["SH2_PAIR"]}
 	],
 	"midboss": {"at": 27, "boss": "rumia", "name": "Rumia", "color": "#E8C030", "phases": [
-		{"bar": 0, "hp": 260, "time": 25, "drift": 60, "every": 6, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["RUMIA_PINWHEEL_1", "RUMIA_PINWHEEL_2", "RUMIA_PINWHEEL_SUPER", "RUMIA_ORB_RINGS_1_H", "RUMIA_ORB_RINGS_2_H"]}
+		{"bar": 0, "name": "Dark Sign \"Dusk on Demand\"", "hp": 260, "time": 25, "drift": 60, "every": 3.0, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH2_RUMIA_DUSK", "SH2_RUMIA_MOONS"]}
 	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "neutral", "text": "\"Another youkai by a volcano. How tiring.\" That was you."},
-			{"who": "player", "face": "neutral", "text": "I didn't say it."},
-			{"who": "boss", "face": "confident", "text": "You didn't need to. You are also thinking about donations."},
-			{"who": "player", "face": "angry", "text": "Stay out of my head!"},
-			{"who": "boss", "face": "neutral", "text": "It is not very far in. Mostly tea and coins."},
-			{"who": "player", "face": "confident", "text": "Then you know what comes next."},
-			{"who": "boss", "face": "worried", "text": "Yes. It is very loud."}
+			{"who": "boss", "face": "neutral", "text": "That is the ninth time you have thought \"too hot\" today."},
+			{"who": "player", "face": "neutral", "text": "It's a lava waterfall. Anyone would."},
+			{"who": "boss", "face": "confident", "text": "And the second time you have thought \"how much for the lava\"."},
+			{"who": "player", "face": "angry", "text": "...People pay for hot springs, don't they?"},
+			{"who": "boss", "face": "happy", "text": "You already have a slogan. It is not bad."},
+			{"who": "player", "face": "surprised", "text": "Don't read the slogan!"},
+			{"who": "boss", "face": "neutral", "text": "The one on the road was easier. She only thinks of lunch."},
+			{"who": "player", "face": "determined", "text": "Then read this one. It's short."},
+			{"who": "boss", "face": "worried", "text": "\"Exterminate.\" Yes. I hear that one often."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "neutral", "text": "\"I wonder if she has any good books.\""},
-			{"who": "player", "face": "confident", "text": "Hey, that was my line!"},
-			{"who": "boss", "face": "confident", "text": "It was your thought. The answer is no. They are diaries."},
-			{"who": "player", "face": "happy", "text": "Diaries are books, ze!"},
-			{"who": "boss", "face": "angry", "text": "Now you are picturing the lock."},
-			{"who": "player", "face": "determined", "text": "Can ya read what I'm thinkin' now?"},
-			{"who": "boss", "face": "worried", "text": "A very large laser. Oh dear."}
+			{"who": "boss", "face": "neutral", "text": "Before you ask: no, you may not borrow it."},
+			{"who": "player", "face": "confused", "text": "I didn't even say anythin' yet!"},
+			{"who": "boss", "face": "confident", "text": "The clock, the rug, the cat, and my left slipper."},
+			{"who": "player", "face": "happy", "text": "Just the one slipper. I ain't a monster, ze."},
+			{"who": "boss", "face": "confused", "text": "Why is the slipper the one you want most?"},
+			{"who": "player", "face": "confident", "text": "Ya tell me. You're the mind reader."},
+			{"who": "boss", "face": "worried", "text": "...I looked. I wish I had not."},
+			{"who": "player", "face": "determined", "text": "Then shut all three eyes, 'cause here I come!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 390, "time": 30, "drift": 60, "every": 7, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["SA_RUMIA_STARWHEEL", "SA_RUMIA_STARWHEEL_CCW", "SA_RUMIA_JELLYBEAN_SPIRAL_2", "SA_RUMIA_ORB_RINGS_NH"]},
-		{"bar": 0, "name": "Mind Sign \"Everything You Almost Said\"", "hp": 390, "time": 35, "drift": 40, "every": 8, "drops": {"point": 4, "bomb": 1}, "patterns": ["SA_RUMIA_WHEEL_CW_2", "SA_RUMIA_WHEEL_CCW_2", "SA_RUMIA_SHADOW_AIMED", "SA_RUMIA_ORB_RINGS_PURPLE_1", "SA_RUMIA_ORB_RINGS_PURPLE_2"]}
+		{"bar": 0, "hp": 320, "time": 30, "drift": 50, "every": 2.8, "moveAt": 1.7, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH2_GAZE", "SH2_HEARTBEAT"]},
+		{"bar": 0, "name": "Mind Sign \"Draft Folder of the Heart\"", "hp": 330, "time": 34, "drift": 40, "every": 5.84, "moveAt": 2.9, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH2_THOUGHT_READ", "SH2_THOUGHT_GUESS", "SH2_MURMUR"]},
+		{"bar": 1, "hp": 330, "time": 30, "drift": 44, "every": 4.48, "moveAt": 1.4, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH2_BIG_HEARTS", "SH2_SWIRL", "SH2_PANG"]},
+		{"bar": 1, "name": "Third Eye \"You Were About to Go Left\"", "hp": 400, "time": 40, "drift": 36, "every": 6.8, "moveAt": 3.0, "recall": {"reimu0": {"who": "Aya Shameimaru", "patterns": ["SH2_MEMORY_WIND", "SH2_MEMORY_LEAVES"]}, "reimu1": {"who": "Sanae Kochiya", "patterns": ["SH2_MEMORY_STARS", "SH2_MEMORY_WISH"]}, "marisa0": {"who": "Alice Margatroid", "patterns": ["SH2_MEMORY_DOLLS", "SH2_MEMORY_THREADS"]}, "marisa1": {"who": "Nitori Kawashiro", "patterns": ["SH2_MEMORY_BUBBLES", "SH2_MEMORY_RAIN"]}}, "keep": true, "drops": {"point": 6, "bomb": 1}, "patterns": ["SH2_EYES", "SH2_STARE"]}
 	]
 }

@@ -41,6 +41,19 @@ class QuickSongState extends MusicBeatState
 			return;
 		}
 
+		#if debug
+		// -level <mundo::nodo>: la cancion, como si se entrara a ese nodo del mapa (estrellas, la que va detras y la vuelta al mapa)
+		var at:Int = Sys.args().indexOf('-level');
+		if (at > -1)
+		{
+			var where:Array<String> = Sys.args()[at + 1].split('::');
+			OverworldState.curWorld = where[0];
+			var node = backend.OverworldData.findNode(backend.OverworldData.loadCached(where[0]), where[1]);
+			var error:String = node == null ? 'no existe' : OverworldState.prepareSong(node);
+			if (error != null) trace('-level ${Sys.args()[at + 1]}: $error');
+		}
+		#end
+
 		FlxTransitionableState.skipNextTransIn = true;
 		LoadingState.loadAndSwitchState(new PlayState());
 	}

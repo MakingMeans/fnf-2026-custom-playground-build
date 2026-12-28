@@ -13,44 +13,48 @@
 	"power": 4,
 	"bossAt": 38,
 	"waves": [
-		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["S1_FAIRY_LUNA"]},
-		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["S1_FAIRY_LUNA"]},
-		{"at": 8, "enemy": "spirit_purple", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["S3_SPIRIT_FAN_L"]},
-		{"at": 12, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["S3_FAIRYCANNON_FIRE_L"]},
-		{"at": 15, "enemy": "icebutterfly", "path": "butterfly", "x": [128], "y": 310, "hp": 150, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_SECONDCIRCLE_NH", "S2_ICEBUTTERFLY_SNOWFLAKE_HL", "S2_ICEBUTTERFLY_GRAYBURST_NH"]},
-		{"at": 24, "enemy": "spinning_red", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.3, "stop": [0, 70], "patterns": ["S2_SPINNING_JELLY_CIRCLE_L"]},
-		{"at": 28, "enemy": "mandragora", "path": "mandragora", "x": [50, 128, 206], "y": -10, "count": 3, "gap": 0, "hp": 40, "patterns": ["S3_MANDRAGORA_L"]},
-		{"at": 31, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["S3_FAIRY_AIMED_GREEN_L"]},
-		{"at": 33, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["S3_FAIRY_AIMED_GREEN_L"]}
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["SH14_FAN"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["SH14_FAN"]},
+		{"at": 8, "enemy": "spirit_purple", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["SH14_COIL"]},
+		{"at": 12, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["SH14_CANNON"]},
+		{"at": 15, "enemy": "icebutterfly", "path": "butterfly", "x": [128], "y": 310, "hp": 150, "patterns": ["SH14_WINGS"]},
+		{"at": 24, "enemy": "spinning_red", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.3, "stop": [0, 70], "patterns": ["SH14_SPIN"]},
+		{"at": 28, "enemy": "mandragora", "path": "mandragora", "x": [50, 128, 206], "y": -10, "count": 3, "gap": 0, "hp": 40, "patterns": ["SH14_BLOOM"]},
+		{"at": 31, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH14_RING"]},
+		{"at": 33, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH14_RING"]}
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "confident", "text": "You came. Fate said Thursday, but I forgive you."},
-			{"who": "player", "face": "neutral", "text": "Are all these people here for you?"},
-			{"who": "boss", "face": "happy", "text": "Naturally. One does not hold a last gate alone."},
-			{"who": "player", "face": "confused", "text": "That's a fairy, a sparrow and your gatekeeper."},
-			{"who": "boss", "face": "angry", "text": "They were available on short notice!"},
-			{"who": "player", "face": "confident", "text": "I'll go through them, then."},
-			{"who": "boss", "face": "confident", "text": "Do. A hostess always makes her entrance last."}
+			{"who": "boss", "face": "confident", "text": "Take your place. The evening cannot end without a loser."},
+			{"who": "player", "face": "neutral", "text": "I didn't come for a party."},
+			{"who": "boss", "face": "happy", "text": "Nobody does. They come for the cake and stay for me."},
+			{"who": "player", "face": "confused", "text": "The sparrow is singing, and that one is melting."},
+			{"who": "boss", "face": "angry", "text": "That is Cirno, and she is the centerpiece!"},
+			{"who": "player", "face": "happy", "text": "You put this together this afternoon, didn't you."},
+			{"who": "boss", "face": "worried", "text": "...Sakuya was busy. Do not mention the napkins to her."},
+			{"who": "player", "face": "determined", "text": "Fine. One dance, and then you open that gate."},
+			{"who": "boss", "face": "determined", "text": "One dance each. You will start with my guests."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "neutral", "text": "Ah. The rat from my library."},
-			{"who": "player", "face": "happy", "text": "Yo, Remi! Throwin' a party?"},
-			{"who": "boss", "face": "confident", "text": "A farewell. Yours. I had invitations printed."},
-			{"who": "player", "face": "confused", "text": "Didn't get one, ze."},
-			{"who": "boss", "face": "happy", "text": "It must be inside one of the books you never returned."},
-			{"who": "player", "face": "worried", "text": "...That narrows it down to about three hundred."},
-			{"who": "boss", "face": "determined", "text": "Then we begin without it. Everyone, to your places!"}
+			{"who": "boss", "face": "neutral", "text": "How did you get in? The door is guarded."},
+			{"who": "player", "face": "happy", "text": "Meiling waved. With her eyes closed, ze."},
+			{"who": "boss", "face": "angry", "text": "She was asleep!"},
+			{"who": "player", "face": "confident", "text": "Very polite sleeper."},
+			{"who": "boss", "face": "confident", "text": "No matter. I foresaw a thief in black, at the last hour."},
+			{"who": "player", "face": "confused", "text": "Did ya foresee who wins?"},
+			{"who": "boss", "face": "neutral", "text": "Fate was rude about it, so I stopped asking."},
+			{"who": "player", "face": "happy", "text": "Ha! Then it's even odds!"},
+			{"who": "boss", "face": "determined", "text": "My odds have wings. Everyone, play something scarlet!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "name": "Fairy Sign \"Daiyousei's Vernal Storm\"", "hp": 420, "time": 30, "boss": "daiyousei", "who": "Daiyousei", "drift": 40, "every": 7, "drops": {"point": 2, "powermini": 2}, "patterns": ["DAIYOUSEI_SUNFLOWER_BOUNCE_H", "DAIYOUSEI_CIRCLE_AIMED_2", "DAIYOUSEI_JELLYBEAN_HELIX_H"]},
-		{"bar": 1, "name": "Dark Sign \"Demarcation\"", "hp": 440, "time": 34, "boss": "rumia", "who": "Rumia", "drift": 40, "every": 8, "drops": {"point": 2, "bomb": 1}, "patterns": ["RUMIA_WHEEL_CW_2", "RUMIA_WHEEL_CCW_2", "RUMIA_SHADOW_AIMED", "RUMIA_ORB_RINGS_PURPLE_2"]},
-		{"bar": 2, "name": "Freeze Sign \"Perfect Freeze\"", "hp": 480, "time": 38, "boss": "cirno", "who": "Cirno", "drops": {"point": 2, "life": 1}, "patterns": ["CIRNO_SNOWFLAKE", "CIRNO_PERFECT_FREEZE_BLUE", "CIRNO_PERFECT_FREEZE_GREEN", "CIRNO_PERFECT_FREEZE_RED", "CIRNO_PERFECT_FREEZE_PURPLE", "CIRNO_PERFECT_FREEZE_YELLOW", "CIRNO_ICE_HELIX_L"]},
-		{"bar": 3, "name": "Song Sign \"Mystia Lullaby\"", "hp": 520, "time": 44, "boss": "mystia", "who": "Mystia Lorelei", "drops": {"point": 2, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_P4_NOTE_L", "S3_MYSTIA_BOSS_P4_LASER_L", "S3_MYSTIA_BOSS_P4_ORB_SIDE_LEFT", "S3_MYSTIA_BOSS_P4_ORB_SIDE_RIGHT", "S3_MYSTIA_BOSS_P4_PURPLEFLOWER"]},
-		{"bar": 4, "name": "Color Sign \"Seven-Colored Qi Wall\"", "hp": 560, "time": 45, "boss": "meiling", "who": "Hong Meiling", "at": [128, 40], "drops": {"point": 3, "bomb": 1}, "patterns": ["S3_MEILING_BOSS_P4_QI_WALL_L", "S3_MEILING_BOSS_P4_BALL_L"]},
-		{"bar": 5, "hp": 480, "time": 34, "boss": "remilia", "who": "Remilia Scarlet", "drift": 60, "every": 5.1, "drops": {"point": 3, "life": 1}, "patterns": ["DM_REMILIA_BATS", "DM_REMILIA_BLOOD"]},
-		{"bar": 5, "name": "Blood Sign \"Guest List Written in Red\"", "hp": 520, "time": 42, "boss": "remilia", "drift": 40, "every": 10.8, "drops": {"point": 3, "powermini": 2, "bomb": 1}, "patterns": ["DM_REMILIA_GUESTS", "DM_REMILIA_FLOCK"]},
-		{"bar": 6, "name": "Scarlet Sign \"Curtain Call at the Last Gate\"", "hp": 640, "time": 60, "boss": "remilia", "at": [128, 60], "cycle": [["DM_REMILIA_LANCES", "DM_REMILIA_WALTZ_CW"], ["DM_REMILIA_CURTAIN", "DM_REMILIA_NEEDLES"], ["DM_REMILIA_LANCES", "DM_REMILIA_WALTZ_CCW"], ["DM_REMILIA_LASERS", "DM_REMILIA_BATS"]], "cycleTime": [5.7, 5.0, 5.7, 5.0], "drops": {"point": 5}, "patterns": ["DM_REMILIA_LANCES", "DM_REMILIA_WALTZ_CW", "DM_REMILIA_CURTAIN", "DM_REMILIA_NEEDLES", "DM_REMILIA_WALTZ_CCW", "DM_REMILIA_LASERS", "DM_REMILIA_BATS"]}
+		{"bar": 0, "name": "Fairy Sign \"First on the Guest List\"", "hp": 390, "time": 30, "move": "warp", "every": 2.59, "boss": "daiyousei", "who": "Daiyousei", "drops": {"point": 2, "powermini": 2}, "patterns": ["SH14_SPRIGS", "SH14_CURTSY"]},
+		{"bar": 1, "name": "Dark Sign \"Arriving With the Lights Off\"", "hp": 400, "time": 32, "drift": 44, "every": 2.52, "moveAt": 1.6, "veil": {"lanterns": 0, "rise": 0, "light": 62, "bossLight": 58, "grow": 170}, "boss": "rumia", "who": "Rumia", "keep": true, "drops": {"point": 2, "bomb": 1}, "patterns": ["SH14_CRESCENT", "SH14_DARK_ORBS"]},
+		{"bar": 2, "name": "Freeze Sign \"Fashionably Cold\"", "hp": 430, "time": 36, "drift": 50, "every": 4.1, "moveAt": 2.9, "frost": {"every": 4.1, "at": 1.75, "time": 0.9, "to": 60}, "boss": "cirno", "who": "Cirno", "keep": true, "drops": {"point": 2, "life": 1}, "patterns": ["SH14_SNOWGLOBE", "SH14_SNOWGLOBE_2", "SH14_COLD_SHOULDER"]},
+		{"bar": 3, "name": "Song Sign \"House Band at Midnight\"", "hp": 450, "time": 38, "drift": 56, "every": 3.72, "moveAt": 1.4, "veil": {"lanterns": 0, "rise": 0, "light": 74, "grow": 150}, "boss": "mystia", "who": "Mystia Lorelei", "keep": true, "drops": {"point": 2, "bomb": 1}, "patterns": ["SH14_BASSLINE", "SH14_CHORUS"]},
+		{"bar": 4, "name": "Color Sign \"The Gatekeeper's Night Off\"", "hp": 470, "time": 40, "drift": 40, "every": 3.9, "moveAt": 1.9, "boss": "meiling", "who": "Hong Meiling", "keep": true, "drops": {"point": 3, "bomb": 1}, "patterns": ["SH14_WALL", "SH14_PALM"]},
+		{"bar": 5, "hp": 430, "time": 34, "drift": 56, "every": 2.62, "moveAt": 1.8, "boss": "remilia", "who": "Remilia Scarlet", "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH14_BATS", "SH14_DROPS", "SH14_RUBIES"]},
+		{"bar": 5, "name": "Blood Sign \"A Toast to Whoever Is Left\"", "hp": 480, "time": 42, "drift": 44, "every": 5.2, "moveAt": 2.3, "boss": "remilia", "keep": true, "drops": {"point": 3, "powermini": 2, "bomb": 1}, "patterns": ["SH14_GLASSES", "SH14_TOAST"]},
+		{"bar": 6, "name": "Scarlet Sign \"The Hostess Bows Last\"", "hp": 600, "time": 60, "at": [128, 60], "cycle": [["SH14_CURTAIN", "SH14_LANCES"], ["SH14_ENCORE", "SH14_FOOTLIGHTS"], ["SH14_CURTAIN", "SH14_BOUQUET"]], "cycleTime": [6.0, 6.0, 6.0], "boss": "remilia", "drops": {"point": 6}, "patterns": ["SH14_CURTAIN", "SH14_LANCES", "SH14_FOOTLIGHTS", "SH14_ENCORE", "SH14_BOUQUET"]}
 	]
 }

@@ -89,6 +89,9 @@ class InventorySubState extends MusicBeatSubstate
 	var offerPage:FlxTypedGroup<FlxSprite>;
 	var offerIcons:Array<FlxSprite> = [];
 	var offerNames:Array<FlxText> = [];
+	/** La marca de los objetos unicos en la lista de la ofrenda. */
+	var offerMarks:Array<FlxText> = [];
+	static final UNIQUE:FlxColor = 0xFF6FD8FF;
 	var offerCurse:FlxSprite;
 	var offerFor:FlxText;
 	var offerAction:FlxText;
@@ -314,7 +317,7 @@ class InventorySubState extends MusicBeatSubstate
 	inline function curseStep():Int
 		return curses.length > 7 ? 36 : 42;
 
-	/** La lista de la ofrenda, en el sitio de la de maldiciones: solo los objetos corrientes, y abajo para cual es. */
+	/** La lista de la ofrenda, en el sitio de la de maldiciones: lo que hay en la bolsa, con los objetos unicos marcados, y abajo para cual es. */
 	function buildOffer()
 	{
 		offerPage = new FlxTypedGroup<FlxSprite>();
@@ -327,6 +330,9 @@ class InventorySubState extends MusicBeatSubstate
 			var name:FlxText = UndertaleUI.text(594, y, 440);
 			offerNames.push(name);
 			offerPage.add(name);
+			var mark:FlxText = UndertaleUI.text(840, y + 4, 192, 'ONE OF A KIND', UNIQUE, RIGHT, 24);
+			offerMarks.push(mark);
+			offerPage.add(mark);
 		}
 		var line:FlxSprite = new FlxSprite(500, 400).makeGraphic(561, 3, EMPTY);
 		line.scrollFactor.set();
@@ -804,6 +810,7 @@ class InventorySubState extends MusicBeatSubstate
 			offerIcons[i].visible = item != null;
 			offerNames[i].text = item != null ? Items.info(item.id).name : '- - -';
 			offerNames[i].color = item == null ? EMPTY : (i == curOffer && focus.startsWith('offer') && focus != 'offer_wait' && focus != 'offer_done' ? UndertaleUI.YELLOW : FlxColor.WHITE);
+			offerMarks[i].visible = item != null && Items.info(item.id).unique == true;
 			if (item != null) UndertaleUI.setFrame(offerIcons[i], item.id);
 		}
 		objects.CurseEffects.setIcon(offerCurse, curses[curCurse]);
@@ -834,6 +841,7 @@ class InventorySubState extends MusicBeatSubstate
 		for (txt in [title, body, foot, foot2]) txt.text = '';
 		title.color = body.color = FlxColor.WHITE;
 		foot.color = UndertaleUI.GRAY;
+		foot.y = TEXT_Y + 126;
 		for (answer in answers) answer.visible = focus == 'ask' || focus == 'offer_ask';
 		bigIcon.visible = (page == 0 && bag.length > 0) || (onKeys && keyList.length > 0) || (offering && focus != 'offer_done');
 		itemLock.visible = page == 0 && bag.length > 0 && Curses.has('beggar');
@@ -849,17 +857,17 @@ class InventorySubState extends MusicBeatSubstate
 			}
 			if (focus == 'none')
 			{
-				title.text = '* You have nothing to offer.';
+				title.text = '* ' + backend.GameLines.at('offer_none', 0);
 				body.color = UndertaleUI.GRAY;
-				body.text = "  One-of-a-kind items don't count.\n  Shops sell the common ones.";
+				body.text = backend.GameLines.boxed('offer_none', 1);
 				return;
 			}
 			title.text = '* ' + curse.name.toUpperCase();
 			title.color = 0xFFC78CFF;
-			body.text = indent(curse.text) + (curse.id == 'robbed' && Curses.lockedCard != null ? '\n  She has the ${Cards.info(Curses.lockedCard).name}.' : '');
+			body.text = indent(curse.text) + (curse.id == 'robbed' && Curses.lockedCard != null ? '\n' + backend.GameLines.boxed('curse_foot', 0, ['CARD' => Cards.info(Curses.lockedCard).name]) : '');
 			foot.text = '  ' + backend.Shops.liftHint(curse.id);
 			foot2.color = 0xFFC78CFF;
-			foot2.text = '  Or OFFER it an item: ${100 - Curses.OFFER_FAIL}% of them work.';
+			foot2.text = backend.GameLines.boxed('curse_foot', 1, ['WORKS' => '${100 - Curses.OFFER_FAIL}']);
 			return;
 		}
 
@@ -867,9 +875,9 @@ class InventorySubState extends MusicBeatSubstate
 		{
 			if (keyList.length < 1)
 			{
-				title.text = '* No key items yet.';
+				title.text = '* ' + backend.GameLines.at('no_keys', 0);
 				body.color = UndertaleUI.GRAY;
-				body.text = "  Things that matter end up here.\n  They take no room, and you can't lose them.";
+				body.text = backend.GameLines.boxed('no_keys', 1);
 				return;
 			}
 			var key = keyInfo(keyList[curKey]);
@@ -886,7 +894,7 @@ class InventorySubState extends MusicBeatSubstate
 			title.text = seen ? '* ' + OverworldTutorialSubState.NAMES[curHelp].toUpperCase() : '* - - -';
 			title.color = seen ? UndertaleUI.YELLOW : UndertaleUI.GRAY;
 			body.color = seen ? FlxColor.WHITE : UndertaleUI.GRAY;
-			body.text = indent(seen ? OverworldTutorialSubState.ABOUT[curHelp] : "You haven't seen this one yet.");
+			body.text = indent(seen ? OverworldTutorialSubState.about(curHelp) : backend.GameLines.at('help_unseen'));
 			return;
 		}
 
@@ -896,18 +904,18 @@ class InventorySubState extends MusicBeatSubstate
 			var has:Bool = Cards.has(info.id);
 			title.text = has ? '* ' + info.name : '* ???';
 			title.color = has ? info.color : UndertaleUI.GRAY;
-			body.text = has ? indent(info.text) : '  A switch is keeping it somewhere.';
+			body.text = has ? indent(info.text) : backend.GameLines.boxed('card_foot', 0);
 			if (focus == 'tabs' || !has || (info.id != Curses.lockedCard && Cards.slotOpen())) return;
 			foot2.color = info.id == Curses.lockedCard ? 0xFFC78CFF : UndertaleUI.YELLOW;
-			foot2.text = info.id == Curses.lockedCard ? '  Raymond has it. ' + backend.Shops.liftHint('robbed') : '  You need a CARD SLOT. Any shop sells them.';
+			foot2.text = info.id == Curses.lockedCard ? backend.GameLines.boxed('card_foot', 1) + ' ' + backend.Shops.liftHint('robbed') : backend.GameLines.boxed('card_foot', 2);
 			return;
 		}
 
 		if (bag.length < 1)
 		{
-			title.text = '* Your pockets are empty.';
+			title.text = '* ' + backend.GameLines.at('bag_empty', 0);
 			body.color = UndertaleUI.GRAY;
-			body.text = '  Some songs give you something\n  when you get all of their stars.';
+			body.text = backend.GameLines.boxed('bag_empty', 1);
 			return;
 		}
 		var item:BagItem = bag[curItem];
@@ -918,73 +926,73 @@ class InventorySubState extends MusicBeatSubstate
 		switch (focus)
 		{
 			case 'ask' if (dropping):
-				title.text = '* Drop $loud?' + (item.on ? " You're using it." : '');
+				title.text = '* ' + backend.GameLines.at('ask_drop', 0, ['LOUD' => loud]) + (item.on ? ' ' + backend.GameLines.at('ask_drop', 1) : '');
 				body.color = UndertaleUI.GRAY;
-				var lines:Array<String> = item.on ? ['You will lose its effect too.'] : [];
-				lines.push(info.unique == true ? "It's one of a kind: it won't come back." : 'You will have to buy another one.');
+				var lines:Array<String> = item.on ? [backend.GameLines.at('ask_drop', 2)] : [];
+				lines.push(backend.GameLines.at('ask_drop', info.unique == true ? 3 : 4));
 				body.text = indent(lines.join('\n'));
 				paintAnswers();
 			case 'ask' if (item.id == Items.QUESTION_BLOCK):
-				title.text = '* Open the $loud?';
+				title.text = '* ' + backend.GameLines.at('ask_open', 0, ['LOUD' => loud]);
 				body.color = UndertaleUI.GRAY;
-				body.text = "  Something is inside.\n  You can't put it back.";
+				body.text = backend.GameLines.boxed('ask_open', 1);
 				paintAnswers();
 			case 'ask' if (item.id == Items.P_BALLOON):
-				title.text = '* Use the $loud?';
+				title.text = '* ' + backend.GameLines.at('ask_balloon', 0, ['LOUD' => loud]);
 				body.color = UndertaleUI.GRAY;
-				body.text = '  Pick a level in the list\n  and you fly there.';
+				body.text = backend.GameLines.boxed('ask_balloon', 1);
 				paintAnswers();
 			case 'ask' if (info.onMap == true):
-				title.text = '* Use $loud here?';
+				title.text = '* ' + backend.GameLines.at('ask_here', 0, ['LOUD' => loud]);
 				body.color = UndertaleUI.GRAY;
-				body.text = "  The road ahead of this level opens.\n  It stays unbeaten.";
+				body.text = backend.GameLines.boxed('ask_here', 1);
 				paintAnswers();
 			case 'ask' if (item.id == Items.YOSHI_EGG):
-				title.text = '* Use $loud?';
+				title.text = '* ' + backend.GameLines.at('ask_egg', 0, ['LOUD' => loud]);
 				body.color = UndertaleUI.GRAY;
-				body.text = "  It hatches after you beat 3 songs\n  with it. You can't take it back.";
+				body.text = backend.GameLines.boxed('ask_egg', 1);
 				paintAnswers();
 			case 'opened':
-				title.text = '* There was a ${loud} inside!';
+				title.text = '* ' + backend.GameLines.at('ask_open', 2, ['LOUD' => loud]);
 				title.color = UndertaleUI.YELLOW;
 				body.text = indent(info.text);
 			case 'ask':
-				title.text = '* Use $loud?';
+				title.text = '* ' + backend.GameLines.at('ask_use', 0, ['LOUD' => loud]);
 				body.color = UndertaleUI.GRAY;
 				var warning:String = Items.warning(item.id);
-				body.text = "  It will work in your songs until\n  you beat one. You can't take it back.";
+				body.text = backend.GameLines.boxed('ask_use', 1);
 				if (warning != null)
 				{
 					// cabe en los mismos dos renglones: el aviso, y que no se puede quitar
 					body.color = UndertaleUI.YELLOW;
-					body.text = '  $warning\n  You can\'t take it back.';
+					body.text = '  $warning\n' + backend.GameLines.boxed('ask_use', 2);
 				}
 				paintAnswers();
 			case 'notice' if (notice != null):
-				title.text = "* You can't use it here.";
+				title.text = '* ' + backend.GameLines.at('no_use', 0);
 				body.color = UndertaleUI.GRAY;
 				body.text = indent(notice);
 			case 'notice' if (item.on):
-				title.text = "* You're already using it.";
+				title.text = '* ' + backend.GameLines.at('no_use', 1);
 				body.color = UndertaleUI.GRAY;
-				body.text = '  It will be gone once you beat\n  a song with it.';
+				body.text = backend.GameLines.boxed('no_use', 2);
 			case 'notice':
-				title.text = "* You can't use more than 3 items at once.";
+				title.text = '* ' + backend.GameLines.at('no_use', 3);
 				body.color = UndertaleUI.GRAY;
-				body.text = "  Beat a song with them,\n  or drop one you're using.";
+				body.text = backend.GameLines.boxed('no_use', 4);
 			default:
 				title.text = '* ' + loud;
 				title.color = item.on ? UndertaleUI.YELLOW : FlxColor.WHITE;
 				body.text = indent(info.text);
-				foot.text = '  ' + (info.unique == true ? 'One of a kind. ' : '') + 'Worth ${info.sell} EXP.';
+				foot.text = '  ' + (info.unique == true ? backend.GameLines.at('item_foot', 0) + ' ' : '') + backend.GameLines.at('item_foot', 1, ['PRICE' => '${info.sell}']);
 				foot2.color = UndertaleUI.YELLOW;
 				if (Curses.has('beggar'))
 				{
 					foot2.color = 0xFFC78CFF;
-					foot2.text = '  Sewn shut by Raymond. It needs unpicking.';
+					foot2.text = backend.GameLines.boxed('item_foot', 2);
 				}
-				else if (item.id == Items.YOSHI_EGG && item.on) foot2.text = '  In use. Songs beaten with it: ${Items.eggWins(item)}/${Items.EGG_WINS}.';
-				else if (item.on) foot2.text = '  In use until you beat a song with it.';
+				else if (item.id == Items.YOSHI_EGG && item.on) foot2.text = backend.GameLines.boxed('item_foot', 3, ['N' => '${Items.eggWins(item)}', 'NEED' => '${Items.EGG_WINS}']);
+				else if (item.on) foot2.text = backend.GameLines.boxed('item_foot', 4);
 		}
 	}
 
@@ -993,32 +1001,50 @@ class InventorySubState extends MusicBeatSubstate
 		var id:String = focus == 'offer_wait' || focus == 'offer_done' ? offered : offerItem().id;
 		var loud:String = Items.info(id).name.toUpperCase();
 		UndertaleUI.setFrame(bigIcon, id);
+		var unique:Bool = Items.info(id).unique == true;
+		var odds:Map<String, String> = ['LOUD' => loud, 'CURSE' => curse, 'WORKS' => '${100 - Curses.OFFER_FAIL}', 'FAILS' => '${Curses.OFFER_FAIL}'];
 		switch (focus)
 		{
+			case 'offer_ask' if (unique):
+				title.text = '* ' + backend.GameLines.at('offer_ask', 0, odds);
+				body.text = backend.GameLines.boxed('offer_ask', 1);
+				// el segundo renglon, de su color: no hay otro
+				foot.color = UNIQUE;
+				foot.y = body.y + body.textField.textHeight;
+				foot.text = backend.GameLines.boxed('offer_ask', 2);
+				paintAnswers();
 			case 'offer_ask':
-				title.text = '* Offer your $loud?';
-				body.text = '  ${100 - Curses.OFFER_FAIL}%: the curse is lifted.\n  ${Curses.OFFER_FAIL}%: it fails, and your item is gone too.';
+				title.text = '* ' + backend.GameLines.at('offer_ask', 0, odds);
+				body.text = backend.GameLines.boxed('offer_ask', 3, odds);
 				paintAnswers();
 			case 'offer_wait':
-				title.text = '* You offer your $loud...';
+				title.text = '* ' + backend.GameLines.at('offer_end', 0, odds);
 			case 'offer_done' if (lifted):
-				title.text = '* The $curse is gone!';
+				title.text = '* ' + backend.GameLines.at('offer_end', 1, odds);
 				title.color = UndertaleUI.YELLOW;
-				body.text = '  Your offering was accepted.';
+				body.text = backend.GameLines.boxed('offer_end', 2);
 			case 'offer_done':
-				title.text = '* The offering failed.';
-				body.text = '  Your $loud is gone, and the\n  curse is still here.';
+				title.text = '* ' + backend.GameLines.at('offer_end', 3);
+				body.text = backend.GameLines.boxed('offer_end', 4, odds);
 				foot2.color = UndertaleUI.YELLOW;
-				foot2.text = Curses.offerings().length > 0 ? '  You can offer another one.' : '  You have nothing else to offer.';
+				foot2.text = backend.GameLines.boxed('offer_end', Curses.offerings().length > 0 ? 5 : 6);
 			default:
 				title.text = '* $loud';
 				title.color = UndertaleUI.YELLOW;
-				body.text = '  Give it up to lift the curse.\n  You lose it even if the offering fails.';
-				foot.text = '  ${Curses.OFFER_FAIL}% of offerings fail. You can try again.';
+				if (unique)
+				{
+					body.text = backend.GameLines.boxed('offer_item', 0);
+					foot.text = backend.GameLines.boxed('offer_item', 1, odds);
+				}
+				else
+				{
+				body.text = backend.GameLines.boxed('offer_item', 2);
+				foot.text = backend.GameLines.boxed('offer_item', 3, odds);
+				}
 				if (offerItem().on)
 				{
 					foot2.color = UndertaleUI.YELLOW;
-					foot2.text = "  You're using it right now.";
+					foot2.text = backend.GameLines.boxed('offer_item', 4);
 				}
 		}
 	}

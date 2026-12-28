@@ -109,8 +109,10 @@ class MarkovExtra extends SongExtra
 }
 
 /**
- * Las bombas de Whitty (Ballistic, W14; Overhead y su Erect, W1X): avisan, vuelan hacia BF y se devuelven con ESPACIO. En Ballistic, ademas, la mecha:
- * los fallos la acortan, las rachas la alargan y, al acabarse, explota; cada bomba que se escapa la acorta un buen trozo.
+ * Las bombas de Whitty (Ballistic, W14; Overhead y su Erect, W1X): avisan y vuelan hacia BF. En Ballistic se devuelven con ESPACIO y esta la mecha:
+ * los fallos la acortan, las rachas la alargan y, al acabarse, explota; cada bomba que se escapa la acorta un buen trozo. En Overhead (el, 27/12/2026) se
+ * esquivan con su animacion, avisan con la senal y el sonido de Last Course, no vuelven a Whitty y dan un 65 % de la vida; y, en vez de apagarse la farola,
+ * entran las barras negras de arriba y abajo.
  */
 class WhittyBombsExtra extends SongExtra
 {
@@ -123,9 +125,11 @@ class WhittyBombsExtra extends SongExtra
 	var bombs:SpaceAttacks;
 	var fuse:SongMeter;
 	var run:Int = 0;
-	/** La farola de Overhead. */
-	var night:FlxSprite;
-	var flickers:Array<Array<Float>> = [];
+	/** Las barras negras de Overhead: lo que miden y cuanto han entrado. */
+	static inline final BAR:Int = 78;
+	var bars:Array<FlxSprite> = [];
+	var barZones:Array<Array<Float>> = [];
+	var barsIn:Float = 0;
 
 	public function new(ballistic:Bool)
 	{
@@ -138,21 +142,34 @@ class WhittyBombsExtra extends SongExtra
 		for (sound in ['s3k/bumper', 's3k/boom']) Paths.sound(sound);
 		if (!ballistic)
 		{
-			flickers = SongExtras.zones(songName, 'flickers');
-			night = new FlxSprite().makeGraphic(1, 1, 0xFF04030A);
-			night.scale.set(FlxG.width, FlxG.height);
-			night.updateHitbox();
-			night.scrollFactor.set();
-			night.cameras = [camOther];
-			night.alpha = 0;
-			add(night);
+			barZones = SongExtras.zones(songName, 'bars');
+			for (i in 0...2) // las primeras del HUD: por debajo de las flechas y de la barra de vida
+			{
+				var bar:FlxSprite = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
+				bar.scale.set(FlxG.width + 400, BAR + 200);
+				bar.updateHitbox();
+				bar.x = -200;
+				bar.scrollFactor.set();
+				bar.cameras = [camHUD];
+				bar.visible = false;
+				play.insert(0, bar);
+				bars.push(bar);
+			}
 		}
-		bombs = new SpaceAttacks(play, 'w1x/bomb', SongExtras.times(songName, 'bombs'), ballistic ? 560 : 760, 2, 'TO SEND IT BACK!');
-		bombs.returns = true;
-		bombs.damage = ballistic ? 0.25 : 0.4;
+		if (ballistic) bombs = new SpaceAttacks(play, 'w1x/bomb', SongExtras.times(songName, 'bombs'), 560, 2, 'TO SEND IT BACK!');
+		else
+		{
+			bombs = new SpaceAttacks(play, 'w1x/bomb', SongExtras.times(songName, 'bombs'), 480, 2, 'TO DODGE!', 'last-course');
+			bombs.warns = 3;
+			bombs.flight = 760;
+			bombs.pose = 'dodge';
+			bombs.peek = 420;
+		}
+		bombs.returns = ballistic;
+		bombs.damage = ballistic ? 0.25 : 1.3;
 		bombs.arc = 190;
 		bombs.spin = 520;
-		bombs.onSave = function() FlxG.sound.play(Paths.sound('s3k/bumper'), 0.9);
+		if (ballistic) bombs.onSave = function() FlxG.sound.play(Paths.sound('s3k/bumper'), 0.9);
 		bombs.onReturn = function()
 		{
 			FlxG.sound.play(Paths.sound('s3k/boom'), 0.45);
@@ -187,18 +204,13 @@ class WhittyBombsExtra extends SongExtra
 		if (bombs == null) return;
 		bombs.update(elapsed);
 		if (fuse != null) fuse.update(elapsed);
-		if (night == null || paused) return;
-		// la farola: parpadea dos veces y se queda casi a oscuras
-		var want:Float = 0;
-		for (zone in flickers)
-		{
-			var at:Float = Conductor.songPosition - zone[0];
-			if (at < 0 || Conductor.songPosition > zone[1]) continue;
-			want = at < 700 ? (Std.int(at / 90) % 2 == 0 ? 0.7 : 0.15) : 0.8 + 0.08 * Math.sin(at / 60);
-			if (zone[1] - Conductor.songPosition < 300) want = Std.int(at / 60) % 2 == 0 ? 0.5 : 0;
-		}
-		if (play.distractionsHidden() || !playing()) want = 0;
-		night.alpha += (want - night.alpha) * Math.min(1, elapsed * (ClientPrefs.data.flashing ? 30 : 6));
+		if (bars.length < 2 || paused) return;
+		var want:Float = playing() && SongExtra.within(Conductor.songPosition, barZones) ? 1 : 0;
+		barsIn = FlxMath.bound(barsIn + (want > barsIn ? elapsed : -elapsed) / 0.55, 0, 1);
+		var shown:Float = BAR * FlxEase.quadInOut(barsIn);
+		bars[0].y = shown - bars[0].height;
+		bars[1].y = FlxG.height - shown;
+		bars[0].visible = bars[1].visible = barsIn > 0;
 	}
 
 	override function updatePost(elapsed:Float)
@@ -212,24 +224,9 @@ class WhittyBombsExtra extends SongExtra
  */
 class MesmerizerExtra extends SongExtra
 {
-	/** Por cada dibujo del video (la goma, el limon y la molecula), tres preguntas: sale una al azar. Pregunta, tres respuestas y la buena (0 a 2). */
-	static final QUESTIONS:Array<Array<Array<Dynamic>>> = [
-		[
-			['What is this called?', ['A hypnotist', 'An eraser', 'A sandwich'], 1],
-			['What does this one do?', ['It erases', 'It sings', 'It bites'], 0],
-			['What was before this one?', ['A lemon', 'A cat', 'A hat'], 2]
-		],
-		[
-			['What does it taste like?', ['Sweet', 'Salty', 'Sour'], 2],
-			['What color is it?', ['Purple', 'Yellow', 'Pink'], 1],
-			['What was before this one?', ['An eraser', 'A hat', 'A lemon'], 0]
-		],
-		[
-			['How many letters is that?', ['Two', 'Ten', 'Way too many'], 2],
-			['How are you feeling?', ['Fine', 'Mesmerized', 'Focused'], 1],
-			['Who is singing with Miku?', ['Kasane Teto', 'Reimu', 'Nobody'], 0]
-		]
-	];
+	/** La respuesta buena (0 a 2) de cada pregunta. Las preguntas, en data/game_lines.json (`mesmerizer`): [pregunta, A, B, C], tres por cada dibujo del
+	 *  video (la goma, el limon y la molecula), y de las tres sale una al azar. */
+	static final RIGHT:Array<Int> = [1, 0, 2, 2, 1, 0, 2, 1, 0];
 	static inline final TYPE:String = 'Quiz Note';
 	static inline final LOSS:Float = 0.9;
 
@@ -261,12 +258,14 @@ class MesmerizerExtra extends SongExtra
 		for (sound in ['w14/quiz', 'w14/right', 'w14/wrong']) Paths.sound(sound);
 		play.attackHits = 0;
 		var hits:Array<Float> = SongExtras.times('mesmerizer', 'quiz');
+		var questions:Array<Dynamic> = cast backend.GameLines.raw('mesmerizer');
 		for (i => ms in hits)
 		{
-			var data:Array<Dynamic> = FlxG.random.getObject(QUESTIONS[i]);
+			var pick:Int = i * 3 + FlxG.random.int(0, 2);
+			var data:Array<String> = cast questions[pick];
 			var lanes:Array<Int> = [0, 1, 2, 3];
 			lanes.splice(FlxG.random.int(0, 3), 1); // un carril se queda sin respuesta
-			var round:QuizRound = {time: ms, question: data[0], answers: data[1], right: data[2], notes: [], lanes: lanes, answered: false, cut: -1};
+			var round:QuizRound = {time: ms, question: data[0], answers: data.slice(1), right: RIGHT[pick], notes: [], lanes: lanes, answered: false, cut: -1};
 			if (backend.Items.count(backend.Items.LEMON) > 0) round.cut = FlxG.random.int(0, 2, [round.right]);
 			for (k in 0...3)
 			{

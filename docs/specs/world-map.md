@@ -17,12 +17,12 @@ de la tierra está bajo nubes. La lista de niveles (`level-list.md`) sigue siend
 | `source/objects/map/MapFog.hx` | Las nubes |
 | `source/objects/map/MapMarks.hx` | Las marcas y las líneas a trazos, pintadas píxel a píxel |
 | `assets/shared/data/overworld_chart.json` | Dónde va cada recuadro y cada rótulo de la carta |
-| `assets/shared/data/overworld_hints.json` | Las diez pistas (`tools/build_map_hints.py`; ahí se cambian los textos) |
+| `assets/shared/data/overworld_hints.json` | Las dieciocho pistas. **Los textos se cambian en `dialogos.bat`**: `tools/build_map_hints.py` escribiría encima, no ejecutarlo |
 | `source/states/ShopState.hx` | La fila de pistas de `TALK` |
 
 ## Dos vistas
 
-- **Carta**: se abre aquí, con el cursor en el mundo de BF. Los ocho mundos del mapa principal, en su sitio; los otros once, en recuadros alrededor,
+- **Carta**: se abre aquí, con el cursor en el mundo de BF. Los ocho mundos del mapa principal, en su sitio; los otros doce, en recuadros alrededor,
   unidos por líneas de trazos de puerta a puerta. Con poco visto se acerca sola (×1,5, ×1, ×0,75 o ×0,5).
 - **Mundo por dentro** (confirmar sobre uno): al mayor aumento que quepa (×3 como mucho), con el cursor de nodo en nodo.
 
@@ -35,6 +35,8 @@ quitar la ruta o cerrar; `ow_explore` (C), la banderita; `ow_levels` (L), la lis
 - **Una nube con su forma y `???`** si solo se ha visto una puerta que lleva a él.
 - **Un mundo visitado**: 30 px alrededor de los caminos abiertos y los nodos alcanzados; el resto, bajo nubes. Los nodos sin alcanzar no se dibujan.
 - **Un mundo entero**: sin nubes, cuando se ha llegado a todos sus niveles y tiendas (palacios incluidos).
+
+**La dificultad media de un mundo visitado** (él, 28/12/2026) sale en la columna con su barra de colores, y también en la cabecera de la lista de niveles (`level-list.md`): `OverworldData.worldDifficulty`, la media de sus canciones normales, sin los remixes.
 
 No se guarda nada de esto: sale de los caminos abiertos, lo superado y `isWorldVisited`. «Alcanzado» es poder ir andando desde donde está BF, o desde el
 nodo en que empieza la partida.
@@ -62,7 +64,7 @@ repite las que faltan por hacer. En el mapa, el nodo dice de quién es la marca,
 - Los mundos `zz_` no salen, y en ellos la tecla no hace nada.
 - **Abre al momento** (25/12/2026; antes se quedaba parado): sale la ventana con «Drawing the map...» y una barra, y los mundos se pintan de uno en uno, sin parar el juego; mientras, solo se puede cerrar.
   Los mundos pintados se guardan (unos 6 MB) y solo se repintan los que han cambiado (`WorldPicture.signature`: caminos, nodos y decorados de ese mundo). Medido en la debug: la ventana, 33 ms;
-  los 19 mundos la primera vez, 1,8 s; al volver sin cambios, nada. El editor los olvida (`forget`).
+  los 20 mundos la primera vez, 1,8 s; al volver sin cambios, nada. El editor los olvida (`forget`).
 
 ## Su tutorial
 
@@ -79,5 +81,6 @@ Cuatro hojas (`OverworldTutorialSubState`, `atlas` a `atlas-marks`; 25/12): qué
 
 ## Historial
 
+- 28/12/2026: la dificultad media de cada mundo; ocho pistas nuevas para los secretos de Crucify, Overhead, W2X, el Star Road y W13 (dieciocho en total); los recuadros del Star Road y de W4, que asomaban por fuera, en su sitio.
 - 25/12/2026: hecho. Forma elegida por el usuario: la carta (A) con las nubes de la D sobre lo no visto.
 - 25/12/2026: abre al momento, con aviso mientras dibuja, y solo repinta lo que ha cambiado.

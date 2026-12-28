@@ -99,8 +99,8 @@ class DanmakuData
 
 	static var skins:Dynamic = null;
 
-	/** Una bala de los dibujos de GPT (data/danmaku/bullets.json, lo genera tools/danmaku_gpt.py): anim, rate, face y size. */
-	public static function skin(name:String):Dynamic
+	/** Una bala de los dibujos de GPT (data/danmaku/bullets.json, lo genera tools/danmaku_gpt.py): anim, rate, face y size. `optional`: puede no tener ficha y no es un fallo. */
+	public static function skin(name:String, optional:Bool = false):Dynamic
 	{
 		if (skins == null)
 		{
@@ -110,7 +110,7 @@ class DanmakuData
 			if (skins != null && more != null) for (key in Reflect.fields(more)) Reflect.setField(skins, key, Reflect.field(more, key));
 		}
 		var info:Dynamic = skins == null ? null : Reflect.field(skins, name);
-		if (info == null) trace('DanmakuData: no hay dibujo "$name" en data/danmaku/bullets.json');
+		if (info == null && !optional) trace('DanmakuData: no hay dibujo "$name" en data/danmaku/bullets.json');
 		return info;
 	}
 

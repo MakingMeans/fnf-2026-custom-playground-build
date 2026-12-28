@@ -10,6 +10,7 @@ import states.OverworldState;
  * Gaster se ha mudado (docs/specs/task-killer.md, 25/12/2026). Raymond echa al jugador y BF se queda en Iron Blue, donde el agujero de la tienda queda
  * cerrado. La mudanza se ve la primera vez que vuelve a W0, venga por donde venga: hasta entonces su peninsula esta vacia (`pending`), y entonces la camara
  * va alli, se abre el agujero y crece su camino. El terreno esta siempre: es parte de la isla. Lo dispara OverworldState con BF parado.
+ * Mientras tanto, el hueco esta lleno de rocas (el usuario, 28/12/2026): decorados con `closesWith` en la tienda, que en esta escena se van.
  */
 @:access(states.OverworldState)
 class GasterArrives extends MapEvent
@@ -19,10 +20,18 @@ class GasterArrives extends MapEvent
 	public static inline final WORLD:String = 'world0';
 	public static inline final NODE:String = 'tienda';
 	static inline final PIECE_TIME:Float = 0.07;
+	static inline final ROCK_TIME:Float = 0.06;
 
 	/** Ya se ha mudado y el jugador aun no lo ha visto (quien ya le ha oido alli la otra mitad, lo ha visto). */
 	public static function pending(world:String):Bool
 		return world == WORLD && TaskKiller.moved() && TaskKiller.step < TaskKiller.TOLD && !MapEvents.has(ID);
+
+	/** Las rocas que ocupan su sitio en el mapa que esta puesto (OverworldState.buildDecor), para quitarlas al llegar. */
+	public static var rocks:Array<FlxSprite> = [];
+
+	/** Una roca de su sitio, con el ya mudado y sin que el jugador lo haya visto. */
+	public static function blocked(world:String, data:OverworldSpriteFile):Bool
+		return data.closesWith == NODE && pending(world);
 
 	/** Un camino que aun no se ve: el de la tienda, antes de la escena. */
 	public static function hides(world:String, pth:OverworldPathFile):Bool
@@ -48,6 +57,19 @@ class GasterArrives extends MapEvent
 			pose('walk_left');
 			OverworldMusic.duck(0.2, 0.6);
 		});
+		// las rocas se van de una en una, desde su lado hacia el camino
+		var blocks:Array<FlxSprite> = rocks.filter(rock -> rock.exists);
+		blocks.sort((a, b) -> Std.int(a.x - b.x));
+		var gone:Int = 0;
+		during(blocks.length * ROCK_TIME, function(t:Float)
+		{
+			while (gone < blocks.length && gone * ROCK_TIME <= t)
+			{
+				if (gone % 3 == 0) sound('gaster_shop/vanish', 0.35);
+				blocks[gone++].visible = false;
+			}
+		});
+		then(function() for (rock in blocks) rock.visible = false);
 		then(function()
 		{
 			hole.visible = true;

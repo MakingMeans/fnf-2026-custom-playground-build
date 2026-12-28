@@ -51,6 +51,7 @@ CHARS = {
     'pixelbf-new': 'ddto-bf-pixel',
     'pixelbfangry-new': 'ddto-bf-pixel-angry',
     'bf-pixel-dead': 'ddto-bf-pixel-dead',
+    'gameover-generic': 'ddto-doki-dead',
     'gf-pixel': 'ddto-gf-pixel',
     'nogf-pixel': 'ddto-nogf-pixel',
     'monika-pixelnew': 'ddto-monika-pixel',
@@ -154,12 +155,13 @@ GLITCHER_PIXEL_STEPS = [576, 1088, 1360, 1392, 1424, 1456]
 GLITCHER_NORMAL_STEPS = [832, 1343, 1376, 1408, 1440, 1472]
 WEEK_COLOR = [255, 184, 227]  # el rosa de Monika
 
-# game over por BF de la cancion: (personaje, sonido). El "bf" del mod (bf-doki) muere con el BF de siempre, como aqui
+# game over por BF de la cancion: (personaje, sonido). El "bf" del mod (bf-doki) muere con el BF de siempre; aqui, con la papelera de DDLC que el mod
+# trae para los personajes sin muerte propia (gameover-generic; el usuario pidio el de DDLC, 27/12/2026)
 GAME_OVER = {
     'pixelbf-new': ('ddto-bf-pixel-dead', 'ddto/fnf_loss_sfx-pixel'),
     'pixelbfangry-new': ('ddto-bf-pixel-dead', 'ddto/fnf_loss_sfx-pixel'),
     'playablesenpai': ('ddto-senpai', 'ddto/fnf_loss_sfx-senpai'),
-    'bf-doki': ('bf-dead', 'fnf_loss_sfx'),
+    'bf-doki': ('ddto-doki-dead', 'ddto/fnf_loss_sfx-doki'),
 }
 
 # cambios de personaje que el mod hace por codigo, por paso: (paso, 'Dad'|'BF', personaje del mod)

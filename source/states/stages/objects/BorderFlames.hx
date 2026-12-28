@@ -47,9 +47,9 @@ class BorderFlames
 		shown += (target - shown) * Math.min(1, elapsed * 3);
 		for (spr in [floor, sides[0], sides[1]]) spr.visible = shown > 0.01;
 		var tall:Float = floor.height * shown;
-		floor.setPosition(0, FlxG.height - tall);
+		floor.setPosition(0, FlxG.height - tall + 2); // la ultima fila va vacia (tools/build_w4_w5_art.py)
 		// giradas sobre su centro: 1280 de largo por 300 de alto, apoyadas en cada lado y menos altas que las de abajo
-		var side:Float = tall * 0.6;
+		var side:Float = tall * 0.6 - 2;
 		for (i => spr in sides)
 		{
 			var x:Float = i == 0 ? side - spr.height / 2 : FlxG.width - side + spr.height / 2;

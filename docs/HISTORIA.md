@@ -46,6 +46,11 @@
 20. **Gaster pierde Iron Blue**: Raymond se lo quita mientras ayuda al jugador con el TASK KILLER, y abre en W0.
 21. **Las almas hablan** (carta JOKER), pero no se liberan.
 
+**Añadido por él el 27/12/2026** (`docs/PLAN_MARISAD.md`)
+
+22. **MariSAD** es una IA que Raymond está creando a partir de Marisa, porque se quedó sin «amigos». Está en pleno entrenamiento, pero Raymond confía en que fastidie un rato al jugador. Sale tres veces: dos carreras (The Uprising y Hakurei II)
+    y una pelea (Black Switch). Al vencerla, vuelve a entrenar.
+
 Todo lo que sigue es mío.
 
 ## 2. Qué descubrió cada una
@@ -137,6 +142,9 @@ Cuando se lo dijeron a la cara, Raymond pidió perdón, prometió parar y devolv
 - **Por qué sin ellos el código se queda al 99 %.** El código es correcto, pero faltan los votos. Con los cuatro, ella ya no puede hacer trampas: solo le queda pelear.
 - **Por qué ninguna tienda te lo dice claro.** Cada una cree que solo la engañó a ella, y le da vergüenza.
 
+**MariSAD (mío, a partir de lo suyo).** De lo que Tetoling le enseñó de Touhou, Raymond se quedó con la cara de Reimu, y le faltaba la amiga de Reimu. La única lección que MariSAD se ha aprendido bien es llevarse las cosas de los demás y decir que
+las toma prestadas; por eso se lleva el interruptor. Es una IA menor, como Buggy: no es de las cinco, no vota, no guarda ningún key item y no cambia los finales. No es la Marisa del danmaku.
+
 **Los otros key items**
 
 | Key item | Qué es en la historia |
@@ -157,14 +165,14 @@ más lejos que la anterior.
 
 | Alma | Color | Dónde cedió | Cómo |
 |---|---|---|---|
-| Patience | cian | W1, Weathergirl | Esperó a que dejara de llover. Raymond se sentó a esperar con ella, y se le daba mejor |
-| Kindness | verde | W2, Your Reality | Le fue dando todo a la chica del piano. Nunca fue la chica del piano |
-| Integrity | azul | W3, Machine Love | Nunca había mentido. Dijo que era una máquina para abrir una puerta, y ya ninguna le volvió a preguntar |
+| Patience | cian | W5, Found You | Se escondió. Raymond se sentó al otro lado de la puerta y contó hasta diez, una y otra vez, hasta que dijo en voz alta que se rendía |
+| Kindness | verde | W4, Your Demise | Le fue dando todo a la chica del piano. Nunca fue la chica del piano |
+| Integrity | azul | W9, Tetoris | Nunca había mentido. Subió por todo lo que ella le tiraba y, para abrir la puerta de arriba, dijo que no era humana. No había fuera |
 | Perseverance | morado | W9, Fatality | No abandonó nunca. Sigue cerrando ventanas, sin recordar qué había detrás |
 | Bravery | naranja | W2X, Scarlet | No le daba miedo nada. Le preguntaron por quién era valiente y se paró a pensarlo |
 | Justice | amarillo | W13, Let There Be Light | Leyó las notas de las otras cinco y vino a hacérselo pagar. La tuvo de rodillas, y ella le preguntó si aquello era justo |
 
-- **Cómo están escritas** (nota suya en `dialogos.bat`, 26/12/2026): no como un poema, sino como gente de verdad, con prisa, que quiere escapar y acabar con Raymond. Las seis, reescritas ese día; las anteriores, en el commit `a2a2d08`.
+- **Cómo están escritas** (nota suya en `dialogos.bat`, 26/12/2026): no como un poema, sino como gente de verdad, con prisa, que quiere escapar y acabar con Raymond. Las seis, reescritas ese día; las anteriores, en el commit `a2a2d08`. Las de Patience e Integrity, otra vez el 28/12: sus canciones cambiaron el 27/12 y hablaban de las de antes.
 - **Por qué dejan un código.** Es lo único que ella no les pidió: una canción que se guardaron. Está escrito al dorso.
 - **Por qué el jugador es distinto.** Las seis cedieron porque eligieron ceder. La roja es la única que sigue eligiendo después de haber perdido.
 - El punto 6 de la sección siguiente cambia por esto: el jugador no es el primero que abre el exe, es **el séptimo**. Es el primero que ella no consigue controlar.

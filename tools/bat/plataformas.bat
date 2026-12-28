@@ -29,12 +29,18 @@ echo    3  W4  rojo                        11  World of Chaos  (la pluma)
 echo    4  W5  azul                        12  Hakurei II      (Raymond, al final)
 echo    5  W8  naranja                     13  El final de Hakurei II, directo a Raymond
 echo    6  W9  morado
-echo    7  W10 marron                      14  Marisa y la puerta con alas, y la carrera
+echo    7  W10 marron                      14  MariSAD y la puerta con alas, y la carrera
 echo    8  Lost World  negro               15  Directo a la carrera
+echo.
+echo   MARISAD
+echo   20  Se presenta (The Uprising)     21  La pelea del interruptor negro
 echo.
 echo   16  Editar los niveles o hacer uno nuevo
 echo.
-echo   PRUEBAS DE RAYMOND (los castillos, cuando tengas tus niveles)
+echo   LOS SUCESOS EN SU CASTILLO, desde el punto de control de antes
+echo   22  El incendio de Cataclysm       23  El puente de World of Chaos
+echo.
+echo   PRUEBAS DE RAYMOND, sueltas (empiezan pegadas al suceso)
 echo   17  El motor y las trampas          18  El incendio          19  El puente que se corta
 echo.
 echo   Con "all" detras, con los bloques de colores llenos: 10 all
@@ -64,7 +70,7 @@ for %%c in (w1 w2 w4 w5 w8 w9 w10 wl uprising cataclysm chaos hakurei) do (
 )
 if "%PICK%"=="13" (
   set "LEVEL=hakurei"
-  set "MORE=-platform-at 160"
+  set "MORE=-platform-at 216"
 )
 if "%PICK%"=="14" (
   set "LEVEL=hakurei"
@@ -82,6 +88,22 @@ if "%PICK%"=="16" (
 if "%PICK%"=="17" set "LEVEL=test_engine"
 if "%PICK%"=="18" set "LEVEL=test_fire"
 if "%PICK%"=="19" set "LEVEL=test_bridge"
+if "%PICK%"=="20" (
+  set "LEVEL=uprising"
+  set "MORE=-platform-at 350"
+)
+if "%PICK%"=="21" (
+  set "LEVEL=wl"
+  set "MORE=-platform-at 194"
+)
+if "%PICK%"=="22" (
+  set "LEVEL=cataclysm"
+  set "MORE=-platform-at 360 -platform-solid black"
+)
+if "%PICK%"=="23" (
+  set "LEVEL=chaos"
+  set "MORE=-platform-at 38"
+)
 if not defined LEVEL (
   echo No hay ningun nivel que se llame "%PICK%".
   pause

@@ -209,6 +209,8 @@ class RainShader extends FlxShader
 			uniform sampler2D uMask;
 			uniform sampler2D uLightMap;
 			uniform int numLights;
+			// el tinte de la lluvia (Dad Battle de ANIMANIA lo pone verde)
+			uniform vec3 uRainColor;
 
 			const int MAX_LIGHTS = 8;
 			UNIFORM Light lights[MAX_LIGHTS];
@@ -344,7 +346,7 @@ class RainShader extends FlxShader
 				}
 				*/
 
-				vec3 rainColor = vec3(0.4, 0.5, 0.8);
+				vec3 rainColor = uRainColor;
 				color += add;
 				color = mix(color, rainColor, 0.1 * rainSum);
 
@@ -452,7 +454,11 @@ class RainShader extends FlxShader
 		this.uPuddleScaleY.value = [0.0];
 		this.numLights.value = [0];
 		this.uScreenResolution.value = [FlxG.width, FlxG.height];
+		this.uRainColor.value = [0.4, 0.5, 0.8];
 	}
+
+	public function setRainColor(color:flixel.util.FlxColor)
+		this.uRainColor.value = [color.redFloat, color.greenFloat, color.blueFloat];
 
 	public function update(elapsed:Float):Void
 	{

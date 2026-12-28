@@ -252,5 +252,5 @@ Comparadas con un vídeo del juego original, en el mismo segundo (lámina 5). Ti
 
 - **Revisar lo de Raymond**: los dibujos, el ojo cerrado del hartazgo, las maldiciones, los rezos y el séptimo encuentro.
 - **Atrocity y Powerscaling**: imagen de alerta y sonidos. Basta con dejarlos en `assets/shared/images/<atrocity|powerscaling>/alert.png` y `assets/shared/sounds/<atrocity|powerscaling>/warn.ogg`, `dodge.ogg` y `hit.ogg`.
-- **Rot for Clout**: los textos que quiera cambiar, en `assets/shared/data/rot-for-clout/notices.txt`.
+- **Rot for Clout**: los textos que quiera cambiar, en `dialogos.bat`, «Avisos del móvil» (desde el 27/12/2026).
 - **`lock` y `skip_ticket`** rehechos: siguen los de antes.

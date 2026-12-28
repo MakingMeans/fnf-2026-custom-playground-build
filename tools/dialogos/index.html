@@ -10,6 +10,7 @@
 @font-face { font-family: 'bikini-krabbypatty'; src: url(/fuente/bikini-krabbypatty.otf); }
 @font-face { font-family: 'ddto-riffic'; src: url(/fuente/ddto-riffic.ttf); }
 @font-face { font-family: 'touhou-biolinum'; src: url(/fuente/touhou-biolinum.otf); }
+@font-face { font-family: 'vcr'; src: url(/fuente/vcr.ttf); }
 :root {
   color-scheme: dark;
   --fondo: #15141b; --panel: #1d1c26; --alto: #272533; --linea: #373446; --texto: #eceaf3; --suave: #a9a5ba; --acento: #f2b84b; --tinta: #1b1407;
@@ -156,8 +157,8 @@ dialog h3 { margin: 0 0 12px; }
 'use strict';
 const LLAVE = '{{LLAVE}}';
 const GRUPOS = {raymond: 'Raymond', gaster: 'Gaster', femme: 'Infemme', tetoling: 'Tetoling', phanes: 'Spongephanes', archivos: 'Los cinco archivos', danmaku: 'Danmaku, por castillo', almas: 'Almas y notas', mapa: 'Eventos y pistas del mapa', resto: 'Lo demás'};
-const NOMBRES = {raymond: 'Raymond', gaster: 'Gaster', femme: 'Infemme', tetoling: 'Tetoling', phanes: 'Spongephanes', gf: 'GF', alma: 'El alma', nadie: '', reimu: 'Reimu', marisa: 'Marisa'};
-const COLORES = {raymond: '#c9a2ff', gaster: '#e8e8f0', femme: '#ff8fb8', tetoling: '#ff8699', phanes: '#ffc428', gf: '#ff9a7a', reimu: '#ff8d7a', marisa: '#ffe07a'};
+const NOMBRES = {raymond: 'Raymond', gaster: 'Gaster', femme: 'Infemme', tetoling: 'Tetoling', phanes: 'Spongephanes', gf: 'GF', alma: 'El alma', nadie: '', reimu: 'Reimu', marisa: 'Marisa', marisad: 'MariSAD'};
+const COLORES = {raymond: '#c9a2ff', gaster: '#e8e8f0', femme: '#ff8fb8', tetoling: '#ff8699', phanes: '#ffc428', gf: '#ff9a7a', reimu: '#ff8d7a', marisa: '#ffe07a', marisad: '#ffe07a'};
 const ALMAS = {patience: '#42fcff', kindness: '#00c000', integrity: '#4b78ff', perseverance: '#d535d9', bravery: '#fca600', justice: '#ffff00'};
 const MODOS = {seguidas: 'Se dicen todas, una detrás de otra.', azar: 'Se dice una, al azar.', orden: 'Se dice una cada vez, en este orden.', primera: 'Solo se usa la primera.'};
 const TONOS = {'': 'voz normal', laugh: 'riéndose', creepy: 'voz lenta'};
@@ -166,7 +167,9 @@ const U = '8bit-jve';
 const CAJAS = {
   raymond: [U, 48, 2, 988, 3], opciones: [U, 48, 2, 988, 2], aceptas: [U, 48, 2, 988, 1], visita: [U, 48, 2, 988, 2], voz: [U, 48, 2, 1096, 3], casa: [U, 48, 2, 692, 2], caida: [U, 48, 2, 1096, 2], archivos: [U, 48, 2, 988, 2],
   alma: [U, 48, 2, 996, 3], nota: [U, 32, 2, 616, 1], gaster: [U, 40, 8, 666, 4], gaster_ask: [U, 40, 8, 666, 4], femme: ['femme-serif', 27, 0, 596, 3], femme_ask: ['femme-condensed', 27, 0, 516, 2],
-  tetoling: ['ddto-riffic', 27, 0, 336, 3], quiz: ['ddto-riffic', 26, 0, 486, 3], phanes: ['bikini-krabbypatty', 30, 0, 406, 4], danmaku: ['touhou-biolinum', 31, 0, 530, 3]
+  tetoling: ['ddto-riffic', 27, 0, 336, 3], quiz: ['ddto-riffic', 26, 0, 486, 3], phanes: ['bikini-krabbypatty', 30, 0, 406, 4], danmaku: ['touhou-biolinum', 31, 0, 530, 3],
+  // nombre y descripcion: el renglon va por el texto entero (InventorySubState, RaymondState y AchievementPopup)
+  carta: [U, 32, 2, 704, 3, 'todo'], objeto: [U, 32, 2, 704, 2, 'todo'], maldicion: [U, 32, 2, 452, 2, 'todo'], logro: ['vcr', 16, 0, 270, 4, 'todo']
 };
 const ICONOS = {sube: 'M12 19V5M5 12l7-7 7 7', baja: 'M12 5v14M5 12l7 7 7-7', mas: 'M12 5v14M5 12h14', borra: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6'};
 
@@ -299,6 +302,7 @@ function renglones(t, [letra, px, aparte, ancho]) {
 }
 function cajaDe(e, i) {
   if (['archivo', 'creditos', 'rotulo'].includes(e.caja) || e.formato === 'codigo') return null;
+  if (CAJAS[e.caja]?.[5]) return i % 2 ? e.caja : null; // los nombres van en su propia linea
   if (e.ultima && i === e.ahora.length - 1) return e.ultima;
   if (e.caja) return e.caja;
   if (e.formato === 'raymond') return e.ahora[i].c ? 'raymond' : 'voz';
@@ -308,6 +312,10 @@ function cajaDe(e, i) {
 function mideFrase(e, i) {
   const nombre = cajaDe(e, i), caja = CAJAS[nombre], t = llena(e.ahora[i].t);
   if (!caja || !t) return null;
+  if (caja[5]) { // nombre y descripcion
+    const [n, a] = renglones(nombre === 'logro' ? t.replace(/\n/g, ' ') : t, caja);
+    return a || n > caja[4] ? [`No cabe: ocupa ${n} renglones y hay sitio para ${caja[4]}.`, true] : [`${n} de ${caja[4]} renglones`, false];
+  }
   if (e.formato === 'campos') { // cada linea, por su cuenta
     const partes = t.split('\n'), malas = partes.filter(p => { const [n, a] = renglones(p, caja); return n > caja[4] || a; });
     if (nombre === 'nota' && partes.length > 7) return ['El papel tiene sitio para 7 líneas y hay ' + partes.length + '.', true];

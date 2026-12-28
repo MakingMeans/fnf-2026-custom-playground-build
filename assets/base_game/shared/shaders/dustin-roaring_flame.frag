@@ -32,7 +32,9 @@ float noise(vec2 n) {
 
 float fbm(vec2 n) {
     float total = 0.0, amplitude = 1.0;
-    for (int i = 0; i <5; i++) {
+    // el mod hacia siempre 5 vueltas, en nueve ruidos por pixel. Con la llama casi invisible (0,05) bastan 2, y a plena vista la quinta no se nota
+    int layers = intensitiy < 0.1 ? 2 : 4;
+    for (int i = 0; i < layers; i++) {
         total += noise(n) * amplitude;
         n += n*1.7;
         amplitude *= 0.47;

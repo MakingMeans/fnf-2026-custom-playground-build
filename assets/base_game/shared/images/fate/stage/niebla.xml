@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="niebla.png">
+	<!-- Created with Adobe Animate version 24.0.10.14 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Símbolo 29 instancia 10000" x="0" y="1727" width="1280" height="566" frameX="0" frameY="-15" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10001" x="0" y="2295" width="1280" height="566" frameX="0" frameY="-15" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10002" x="5128" y="2295" width="1280" height="565" frameX="0" frameY="-16" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10003" x="6410" y="2295" width="1280" height="565" frameX="0" frameY="-16" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10004" x="1282" y="2296" width="1280" height="565" frameX="0" frameY="-16" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10005" x="2564" y="2295" width="1280" height="566" frameX="0" frameY="-15" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10006" x="3846" y="2295" width="1280" height="566" frameX="0" frameY="-15" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10007" x="2564" y="1726" width="1280" height="567" frameX="0" frameY="-14" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10008" x="3846" y="1726" width="1280" height="567" frameX="0" frameY="-14" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10009" x="3846" y="1156" width="1280" height="568" frameX="0" frameY="-13" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10010" x="5128" y="1155" width="1280" height="569" frameX="0" frameY="-12" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10011" x="1282" y="1154" width="1280" height="570" frameX="0" frameY="-11" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10012" x="2564" y="1153" width="1280" height="571" frameX="0" frameY="-10" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10013" x="0" y="579" width="1280" height="573" frameX="0" frameY="-8" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10014" x="6410" y="578" width="1280" height="574" frameX="0" frameY="-7" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10015" x="3846" y="0" width="1280" height="576" frameX="0" frameY="-5" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10016" x="5128" y="0" width="1280" height="576" frameX="0" frameY="-5" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10017" x="0" y="0" width="1280" height="577" frameX="0" frameY="-4" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10018" x="1282" y="0" width="1280" height="577" frameX="0" frameY="-4" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10019" x="2564" y="0" width="1280" height="577" frameX="0" frameY="-4" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10020" x="6410" y="0" width="1280" height="576" frameX="0" frameY="-5" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10021" x="3846" y="578" width="1280" height="576" frameX="0" frameY="-5" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10022" x="5128" y="578" width="1280" height="575" frameX="0" frameY="-6" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10023" x="1282" y="579" width="1280" height="573" frameX="0" frameY="-8" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10024" x="2564" y="579" width="1280" height="572" frameX="0" frameY="-9" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10025" x="0" y="1154" width="1280" height="571" frameX="0" frameY="-10" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10026" x="6410" y="1154" width="1280" height="570" frameX="0" frameY="-11" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10027" x="1282" y="1726" width="1280" height="568" frameX="0" frameY="-13" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10028" x="5128" y="1726" width="1280" height="567" frameX="0" frameY="-14" frameWidth="1280" frameHeight="581" />
+	<SubTexture name="Símbolo 29 instancia 10029" x="6410" y="1726" width="1280" height="567" frameX="0" frameY="-14" frameWidth="1280" frameHeight="581" />
+</TextureAtlas>

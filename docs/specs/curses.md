@@ -3,13 +3,14 @@
 > Estado: hecho, pendiente de la prueba del usuario (**lo de Raymond lo va a revisar él**) · Última revisión: 26/12/2026
 > Detalle de sus charlas: `raymond.md` · Cartas: `cards.md` · Tienda: `shops.md`
 
-Desde el cuarto encuentro con Raymond, cada charla de castillo deja una maldición. Se acumulan. Cada una se quita de dos maneras: **ofreciendo un objeto corriente** en el inventario (falla el 15 % de las veces) o pagando un rezo a quien sepa quitarla (cada dueño de tienda quita solo las suyas, `shops.md`). El séptimo encuentro es aparte: susto,
+Desde el cuarto encuentro con Raymond, cada charla de castillo deja una maldición. Se acumulan. Cada una se quita de dos maneras: **ofreciendo un objeto** en el inventario (uno corriente falla el 20 % de las veces; uno único, nunca) o pagando un rezo a quien sepa quitarla (cada dueño de tienda quita solo las suyas, `shops.md`). El séptimo encuentro es aparte: susto,
 pantallazo negro y la carta más usada bajo llave.
 
 ## Archivos
 
 | Archivo | Papel |
 |---|---|
+| `assets/shared/data/descriptions.json` | El nombre y lo que hace cada una (`curses`; `backend/Descriptions`, 28/12/2026). Se editan en `dialogos.bat` |
 | `source/backend/Curses.hx` | La lista (`ALL`), las que se llevan (`mine`, `give`, `lift`), la ofrenda (`offer`, `offerings`, `OFFER_FAIL`), la carta más usada (`favorite`, `countCard`), cuál toca (`next`) y las que valen en la canción (`startSong`, `on`) |
 | `source/objects/CurseEffects.hx` | Lo que hacen durante la canción el veneno, el tajo, la EXP por fallo y la vuelta de las flechas; la lista de abajo a la derecha y los dibujos (`icon`) |
 | `source/backend/RaymondCastles.hx` | Qué encuentro es (`number`), qué maldición deja (`FIRST_CURSE`, `SEVENTH`, `giveCurse`) y las frases que se añaden |
@@ -45,10 +46,10 @@ pantallazo negro y la carta más usada bajo llave.
 - **Nunca la misma dos veces seguidas** (26/12/2026; `curseLast` en la partida), salvo que sea la única que se pueda quitar.
 - PRAY: 400 EXP cada rezo, una a una y con pregunta. **Quién quita cada una** (decisión del usuario, 24/12/2026): Gaster, Blind; Infemme, Sick, Hasty, Injured, Indebted y Robbed; Tetoling, Beggar y Deaf; Spongephanes, Wicked. La opción no sale hasta la primera maldición. Todos menos Gaster piden ganarse su ayuda antes (duelo o quiz).
 - **La ofrenda** (decisión del usuario, 26/12/2026; `Curses.offer`). En la página CURSES del inventario, elegir una maldición abre la lista de lo que se puede ofrecer:
-  - Solo objetos corrientes (los que no son `unique`). Los que se consiguen una sola vez no salen. Los que están en uso, sí, con el aviso «You're using it right now.».
-  - **El objeto se pierde siempre.** El 85 % de las veces la maldición se va; el 15 % se queda, y se puede ofrecer otro, las veces que haga falta.
+  - **Todos los objetos** (él, 28/12/2026; antes, los únicos no salían). Los únicos (`unique`) van con marco azul y «ONE OF A KIND», y su pregunta avisa en azul de que no vuelven. Los que están en uso, también, con el aviso «You're using it right now.».
+  - **El objeto se pierde siempre.** Con uno corriente, el 80 % de las veces la maldición se va y el 20 % se queda (`OFFER_FAIL`; era el 15 %), y se puede ofrecer otro, las veces que haga falta. **Con uno único se va siempre.**
   - Pregunta YES/NO con el corazón en NO. El resultado se decide y se guarda antes de la animación: cerrar el juego no da otra oportunidad.
-  - Sirve contra cualquiera, también con la del mendigo puesta (ofrecer no es usar). Sin objetos corrientes, lo dice y manda a las tiendas.
+  - Sirve contra cualquiera, también con la del mendigo puesta (ofrecer no es usar). Sin objetos, lo dice y manda a las tiendas.
   - Antes (25/12/2026) se iban solas al ganar tres canciones: quitado, por decisión suya. La pantalla de la EXP ya no habla de maldiciones.
 - **Dónde se le explica al jugador**: el cartel de Raymond al caer («Offer it an item to lift it.»), la hoja del tutorial del mapa (sale con la primera maldición, y una vez más a quien ya la hubiera visto sin la ofrenda), el pie de
   la página CURSES y la propia pregunta, con los dos porcentajes.
@@ -80,6 +81,7 @@ A mano y con sonido, `tools/bat/raymond-escenas.bat`: `m1` a `m9`, `j1` a `j9`, 
 
 | Fecha | Cambio |
 |---|---|
+| 28/12/2026 | Se pueden ofrecer los objetos únicos, que no fallan nunca; con los corrientes, el fallo sube del 15 al 20 % |
 | 26/12/2026 | Se quitan ofreciendo un objeto corriente, con un 15 % de fallo; ya no por ganar tres canciones |
 | 25/12/2026 | Se van también al ganar tres canciones con ellas encima |
 | 25/12/2026 | Con «Deaf», las canciones sin voces aparte ya suenan apagadas: el filtro iba a un sonido que no era el que se oye |

@@ -96,7 +96,10 @@ class PoolPartiStage extends BikiniStage
 		waterTime = 0;
 		flyTime = 2;
 		// la primera vez; no al reintentar ni empezando a mitad
-		if (!PlayState.seenCutscene && PlayState.startOnTime <= 0) setStartCallback(startIntro);
+		// (aqui la cuenta atras espera al video: la tarjeta de episodio va delante de el, en vez de como en las otras)
+		if (episode) setStartCallback(() -> states.stages.objects.EpisodeIntro.show(play, 'pool-parti', startIntro));
+		else if (!PlayState.seenCutscene && PlayState.startOnTime <= 0) setStartCallback(startIntro);
+		episode = false;
 
 		piece('phase1_0', -689, -550, 1.5, 0.3, 0.3, 'A');
 		piece('phase1_1', -578, -474, 1.5, 0.4, 0.4, 'A');

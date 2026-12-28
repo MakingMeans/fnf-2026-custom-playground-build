@@ -278,6 +278,9 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `backend/` | `Checkpoints` | Puntos de control (24/12/2026): al perder un duelo, volver al principio de la fase con lo que se llevaba. Usa lo de la jeringa (`RewindSubState.gearOf`, que guarda bloque, objetos y carta de quien juega) |
 | `objects/` | `EvenBackdrop` | Un `FlxBackdrop` que se repite sin costuras al escalarlo (24/12/2026; Unbeatable y Wet World): redondea el tamaño de la loseta al píxel |
 | `objects/` | `MapFilters` | Los filtros de W1X, W2X y W3X en una cámara propia por encima de BF, que suben y bajan con la vista (24/12/2026; `overworld-map.md`) |
+| `states/stages/objects/` | `EpisodeIntro` | Presentación de episodio de Bikini Horrors (27/12/2026). `wanted()` se pregunta en `create`, porque la cuenta atrás marca `seenCutscene`; `hold()` la pone con la cuenta atrás ya empezada y parada, porque esos escenarios colocan las flechas en `createPost` |
+| `PlayState` | `sawMechanic(nombre)`, `mechanics` | Lo llaman las piezas al salir de verdad (5 y 6 teclas, dibujo, alma, ESPACIO); `endSong` da los logros con ello (27/12/2026) |
+| `substates/` | `GameOverSubstate.DEFAULT_ZOOM` | El esqueleto de siempre, centrado y al mismo tamaño en todas las canciones (27/12/2026) |
 | `states/stages/objects/` | `RageBar`, `SongMeter`, `SongCounter` | La barra de rabia de Whitty (dibujo) y las dos cuentas que la usan o llevan unidades (24/12/2026) |
 | `substates/` | `GameOverCustom` | Base de los game over propios (ver arriba) |
 | `substates/` | `VocaloidGameOver` | El de las canciones de Vocaloid con el game over por defecto: un vídeo en bucle (`docs/specs/songs.md`). Lo pone solo `GameOverSubstate.useVocaloidVideo()` si el escenario no trae otro |
@@ -310,6 +313,10 @@ Aparte: los del incendio (`tools/build_world13_fire.py`) y los dos de plataforma
 
 ## Trampas conocidas
 
+- **El centro de giro de un atlas de Animate era un punto prestado** (28/12/2026): `PsychFlxAnimate.loadAtlasEx` ponía de `origin` el `transformationPoint` del símbolo, un `FlxPoint.weak` ya devuelto al montón, y cualquier otra cosa lo pisaba.
+  Se nota en los dibujos con escala, giro o volteo que no son personajes (la cabeza de Lord X salía en un sitio en Fate y en otro en Hellbent), y al destruirlo se devolvía dos veces. Ahora cada atlas tiene su punto, con el valor que trae. Regla: **nunca guardar un `FlxPoint.weak`**; se copia (`set`, `copyFrom`).
+- **El paso fijo de flixel sigue puesto en todo el juego** (27/12/2026, medido con `-film`): `FlxG.fixedTimestep = false` de `Main.hx` no hace nada, porque flixel reinicia sus ajustes al arrancar el juego, después de esa línea.
+  A los FPS puestos no se nota; por debajo, lo que no va con la música se mueve a cámara lenta y las notas se retrasan. Se arreglaría quitándolo en `FlxG.signals.preGameStart`, pero cambia el tiempo de todo. **Se queda así** (él, 27/12/2026): viene de Psych Engine, cuya base ya trae esa línea.
 - **La primera ventana del proceso no tiene por qué ser la del juego** (26/12/2026): `Native.getHandle` cogía un indicador de Windows y todo lo que mira la ventana contestaba de ella. Ahora prefiere la de clase `SDL_app`.
 - **`Paths.getSparrowAtlas` con un atlas que no está en el manifiesto cierra el juego** (26/12/2026): pasa a flixel la ruta y este la lee como si fuera el XML. Un atlas nuevo, probado solo con `aparte.sh` (que no rehace el manifiesto), se carga con `Paths.getAtlas`.
 - **Un .ogg cortado sin volver a codificar cierra el juego** (25/12/2026): lime reserva la memoria con lo que el archivo dice que dura y luego lee hasta el final; si salen más muestras, escribe fuera (0xc0000374, al momento o mucho después). Había siete: dos frases de la derrota de Found You (al morir ahí, 2 de cada 7 veces), una de Chaos,
@@ -387,6 +394,9 @@ Aparte: los del incendio (`tools/build_world13_fire.py`) y los dos de plataforma
   llevar valor inicial (se pisarían después); se inicializan dentro de `create()` (comentario en casi todas las stages).
 - **`startCountdown()` va antes del `createPost` de las stages** y pone `seenCutscene = true`: "primera vez" se mira
   en `create()` (comentario en `MajinStage`).
+- **Psych solo avisa del último paso si en un fotograma pasan varios**, y `beatHit` solo cuando ese paso es múltiplo de 4: un tirón se salta un
+  pulso entero. Lo que dependa de un pulso concreto recorre los pasos de uno en uno (`lastStep`; `AnimaniaStage.songBeat`). En Winter Horrorland
+  dejaba la pelea atascada hasta el final (27/12/2026).
 - **hxcpp + `haxe.Json.parse`**: leer un array más allá de su final da `0`, no `null` (y copiarlo a otro
   `Array<Dynamic>` tampoco lo arregla). `CodenameStage.parseParams` rellena con null hasta `PARAM_SLOTS`.
 - **Un `.ogg` puede cerrar el juego sin aviso al cargarlo** (acceso inválido dentro de `lime.ndll`, en el hilo de
@@ -407,3 +417,4 @@ Aparte: los del incendio (`tools/build_world13_fire.py`) y los dos de plataforma
   propio que llame a `addBySymbol` debe hacer lo mismo.
 - **`GameOverSubstate.custom` y los nombres de sonido `''`** se reinician en `resetVariables()`: la stage debe ponerlos
   en cada `create()`, no una sola vez.
+- `GameOverSubstate.centeredZoom` no vale con un game over hecho en atlas de Animate (sale en negro, visto en *Winter Horrorland*): ahí se mide el `camera_position` del personaje en el juego y se pone el zoom en el escenario.

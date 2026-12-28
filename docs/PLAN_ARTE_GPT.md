@@ -323,6 +323,9 @@ Dejó las texturas de Touhou 6 a 16 en `Downloads\fondos-touhou-danmaku` y me pi
 - **Carta**: cuadrada, de 256 a 512 px. El juego la estira, la oscurece y la hace girar en dos capas, así que son texturas o motivos redondos.
 - El campo va con el mundo y la carta con la jefa prevista en la sección 3. El marco (`frames/castleN`) se queda como está.
 
+**Desde el 28/12/2026 los campos son otros** (él: «los fondos de los danmakus deben ser también acordes a las stages de los personajes»): once se componen con las texturas del escenario de cada jefa en su juego, con `tools/danmaku_fields.py`
+(ahí dice cuál es cada uno). Los de Rin, Aya y Utsuho ya lo eran y se quedan. La columna «Campo» de la tabla es la de antes; la «Carta» no ha cambiado.
+
 | Nivel | Jefa | Campo | Carta |
 |---|---|---|---|
 | castle1 (W1) | Suwako | TH09 `world00`, hierba con flores | TH10 `cdbg07b`, las ranas, sobre morado oscuro |

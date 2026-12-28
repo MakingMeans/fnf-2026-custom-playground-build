@@ -35,6 +35,9 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 | Godspeed | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | Sanko, Kiv.FLP | no consta | GOD (*deducido*: versión de Sonic.exe de la comunidad) y Metal Sonic de SEGA; fuente `voidspeak.ttf` y vídeo `good speed.mp4` del mod |
 | Vanilla Milk | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | MeDicenKay (el mod añade una lista de nombres en broma) | no consta | Sunky (*deducido*: *Sunky the Game*, de LooneyDude); vídeos del mod en la tele y al final (`ahhhh`, `bestdayever`, `arin`) |
 | Chocolate Milk | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | Squeak | no consta | Sunky (*deducido*: *Sunky the Game*, de LooneyDude) |
+| Gotta Go | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | MeDicenKay | no consta | Lord X y Sonic.exe (*deducido*: de la comunidad de Sonic.exe); personajes de SEGA |
+| Fate | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | Juno, Vania, MarStarBro | no consta | Lord X (*deducido*: de la comunidad de Sonic.exe); fuente `sonicroco` del mod |
+| Yourself | *Vs Sonic.EXE* (restauración del Unofficial Dev Team) | Rogtary, Saster, MarStarBro | no consta | Vídeo de la intro y personajes del mod |
 | No Party | *Friday Night Funkin': Mario's Madness* V2 | Kenny L | SenshiZ | DJ Hallyboo (Mario Party DS); sprites de Marco Antonio; HUD y fondo de GP; voces de Juno; código de Atpx8 y Dewott; fuentes BIOSNormal y Arial Rounded MT Bold del repo del mod; marco DS hecho para este port |
 | Dictator | *Friday Night Funkin': Mario's Madness* V2 | Kenny L | Lemon aid | Basada en la serie "Secret Histories" de Mashed; sprites de Valenn, NateTDOM y Marco; fondo de VanScotch; voz de Nanno; código de Dewott |
 | Demise | *Friday Night Funkin': Mario's Madness* V2 | Kenny L | Lemon aid | Sprites de NateTDOM y Marco Antonio; fondos de Marco Antonio; voces de Sunset64 y Vampymatsu; código de Dewott y useraqua |
@@ -104,6 +107,9 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 | Mew 4 Mew (Meaner Mix) | *Mew4Mew* (`mew-mew`) | LunarzNova y adnerryee (rótulo de la canción) | Skiter | Los de Mew 4 Mew |
 | Too Slow | *Vs Sonic.EXE* (`vs-sonic-exe`) | no consta | no consta | Sonic.exe (Xeno) de la creepypasta de JC-the-Hyena (*deducido*) |
 | Hellbent | *Vs Sonic.EXE* (`vs-sonic-exe`, contenido «LORD X») | no consta | no consta | Lord X, versión de Sonic.exe de la comunidad (*deducido*) |
+| Happy Ending | *Vocaloid Cover* (2.2.5) | no consta | no consta | Hatsune Miku (Crypton Future Media) y Kasane Teto (TWINDRILL). El mod no dice quién hizo los sprites, el escenario, el público ni la portada; las franjas «Cinematics» son de RamenDominoes. La GF (`gf-allstars`, desde el 28/12/2026) es la de *All-Stars*, de *Friday Night Funkin': Mario's Madness* V2 (`AllStars_Girlfriend_Assets_v2`) |
+| Dad Battle | *ANIMANIA!* 0.6 (`animania060`), de KerSive | Leebert | PurSnake | Dirección y dibujo, KerSive; código, PurSnake; en sus créditos también d4rkwinged. La portada de Freeplay sale de la de su álbum |
+| Winter Horrorland | *ANIMANIA!* 0.6 (`animania060`), de KerSive | Leebert y simnsnd, con NicoisNXXT y KennyTheLyr1c1st | PurSk | Como en *Dad Battle*. Estilo de flechas de KerSive con arreglos de PurSnake |
 
 ## Base del juego
 
@@ -203,9 +209,12 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
     de delante de la tubería le tapa las piernas.
   - Los sonidos del mapa: `wz_move`, `smw_boom`, `gotolevel`, `wrong`, `cancelMenu` y
     `smw_feather_get`. (El de la tuberia, que aporto el usuario, se quito el 07/12/2026.)
+  - `overworld/shop_open` (27/12/2026), al abrirse una tienda: el que suena en su mapa al aparecer Golden Land (`GBSpawn`). `overworld/star`, al cumplir una misión: entrar en un cuadro de *Super Mario 64* (Nintendo; el archivo lo dio él, 27/12/2026).
   - Los sonidos del Freeplay: `scrollMenu` y `FREEPLAY_START`.
   - El código de su mapa (`WarpState.hx`) solo se estudió; el nuestro es propio.
 - **Autoría del mapa**: ningún texto la atribuye.
+- **Presentaciones de Bikini Horrors** (27/12/2026, `images/bikini/cards/`, `music/bikini/intros/`, `videos/bikini/bubbles`): tarjetas, músicas, burbujas y letra del mod; los nombres que salen en ellas son los suyos.
+- **Game over de DDLC** (`ddto-doki-dead`): de *Doki Doki Takeover Plus*. **Rayos del Master Spark**: *Touhou 6* y *Touhou 8* (ZUN).
   - Pixel art: *deducido*, GP. Hizo "most of the pixel art in the mod", y una animación del BF del
     mapa se llama "gp was here".
   - Código: *deducido*, DewottDev.
@@ -349,7 +358,8 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
   el fondo y la música Basement y los sonidos de siempre (salto, muelle, puerta, caída...), de *Petrifying Plumbers* (`power-star-archives`). **Raymond en SMW es la Reimu de Hartflip0218** («Please give credit if used»), recoloreada, y **Marisa**, la de su misma hoja. La música: *Hero of Ice Fairy*, *Vs Sonic.exe*,
   *Friday Night Dustin'* y *Amazing!Oneshots*; la tabla, en `docs/specs/platforming.md`.
 - La **tabla de los controles** de las plataformas (27/12/2026), de *Power Star Archives* (`power-star-archives`, `images/hub/floor1/hub.png`), sin sus teclas fijas.
-- El **marcador** de los niveles de plataformas (27/12/2026): el nombre de BF, la moneda y la «×», de *Petrifying Plumbers* (`power-star-archives`), los dos primeros recuperados de su vídeo `poststargamble.mp4`.
+- La foto de la Marisa triste del chiste de MariSAD (`platform/marisad_cry`, 28/12/2026): imagen que puso el usuario, solo reescalada; origen sin confirmar. Las columnas de luz de su pelea, con la textura del Master Spark de Touhou, y los sonidos de sus ataques propios, los del danmaku.
+- El **marcador** de los niveles de plataformas (27/12/2026): el nombre de BF, la moneda, los corazones (solo contra MariSAD) y la «×», de *Petrifying Plumbers* (`power-star-archives`), los dos primeros recuperados de su vídeo `poststargamble.mp4`.
 - Las **monedas** de los niveles de plataformas (26/12/2026): el dibujo y sus destellos, de *Super Mario World* (Nintendo), de la hoja que dio el usuario; el sonido, el de *Mario's Madness V2*.
 - **Celeste** (26/12/2026; *Celeste*, de Maddy Makes Games / Extremely OK Games), de las carpetas de sonidos y sprites que dio el usuario: los **sonidos** de los niveles de plataformas que antes no existían (pasos y caídas
   según el suelo, agacharse, chapoteo, vuelta, ambientes y los de cada pieza: cristales, burbujas, muelles de pared, bloques, casetes, nubes, tentáculos, pluma, llaves, puertas, interruptores, bloque con flecha y bloque con cara, la muerte, el aleteo de la puerta de Hakurei II y la voz de Marisa allí)
@@ -358,6 +368,7 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
   Hakurei II (`appear.ogg`, S3K_9C).
 - Como referencia de diseño (no está en el juego) se usó el mapa completo de SMW de Rick N. Bruns
   (vgmaps.com / snesmaps.com).
+- **La pelea contra MariSAD** (28/12/2026): los efectos `sounds/platform/smw_*.ogg`, de *Super Mario World*, tal como venían en *Petrifying Plumbers* (`power-star-archives`), *Mario's Madness* V2 y *FNF 2024 Copy-Paste*.
 
 ## Música de Touhou Project (ZUN / Team Shanghai Alice)
 
@@ -380,13 +391,14 @@ que documenta thtk). Todas son de ZUN:
 - *Extend Ash ~ Person of Hourai* (Touhou 8, *Imperishable Night*): W13 cuando arde.
 - *Love-Colored Master Spark* (Touhou 8, *Imperishable Night*): la carrera contra Marisa, en Hakurei II.
 - *Solar Sect of Mystic Wisdom ~ Nuclear Fusion* (Touhou 11, *Subterranean Animism*): el incendio de Cataclysm.
-- Niveles de plataformas: *Spring Lane ~ Colorful Path* y *White Flag of Usa Shrine* (Touhou 9, *Phantasmagoria of Flower View*), *Walking the Streets of a Former Hell* y *Green-Eyed Jealousy* (Touhou 11).
+- Niveles de plataformas: *Spring Lane ~ Colorful Path*, *White Flag of Usa Shrine* y *Oriental Dark Flight* (la pelea contra MariSAD; Touhou 9, *Phantasmagoria of Flower View*), *Walking the Streets of a Former Hell* y *Green-Eyed Jealousy* (Touhou 11).
 - *Aldea silenciosa* (幽寂村落, de *Hero of Ice Fairy*): W13 apagado. La eligió él el 26/12/2026.
 - *The Shining Needle Castle Sinking in the Air* (Touhou 14, *Double Dealing Character*): W14.
 - *Eastern Mystical Dream ~ Ancient Temple* (Touhou 7, *Perfect Cherry Blossom*): W1X.
 - *The Young Descendant of Tepes* (Touhou 6, *The Embodiment of Scarlet Devil*): W2X.
 - *Returning Home from the Sky ~ Sky Dream* (Touhou 12, *Undefined Fantastic Object*): W3X.
 - *UFO Romance in the Night Sky* (Touhou 12, *Undefined Fantastic Object*): Lost World.
+- *Eternal Night Vignette ~ Eastern Night* (Touhou 8, *Imperishable Night*; la del menú principal): Star Road (27/12/2026). El dibujo del Star Road es del usuario, con el terreno de *Super Mario World*.
 - *Awakening of the Earth Spirits* (Touhou 11, *Subterranean Animism*): título y menús.
 - *Flower Viewing Mound ~ Higan Retour* (Touhou 9, *Phantasmagoria of Flower View*): pantalla de códigos.
 - *The Sky Where Cherry Blossoms Flutter Down* (Touhou 16, *Hidden Star in Four Seasons*): opciones.
@@ -474,7 +486,7 @@ Reimu Hakurei, Marisa Kirisame y Daiyousei son de *Touhou Project* (ZUN / Team S
 - **Viñetas de los finales** (`images/raymond/vignettes/`): hechas por el usuario con Gemini (25 y 26/12/2026) a partir de sus bocetos; aquí solo se limpian y se le quita la cara a BF.
 - **Secciones de alma**: lanzas, fuego, arañas, rosquillas, cruasanes, Gaster Blaster, las almas de colores y sus sonidos son de *Undertale* (Toby Fox), por
   `Giaxeri/Determination-Battle-Simulator` (los originales, en `art/soul_source/`). El hielo y el huevo son nuestros, y los patrones también.
-- **Hojas de dibujo**: la idea es de *Vs FrickBears 3*; el papel, el lápiz, los dibujos y los sonidos son nuestros (`tools/build_sketches.py`).
+- **Hojas de dibujo**: la idea es de *Vs FrickBears 3*; y desde el 27/12/2026 también sus sonidos (dibujar, entregar bien, muy bien o mal, y coger el papel); el papel y los dibujos son nuestros (`tools/build_sketches.py`).
 - **Maldiciones**: iconos de GPT sobre los nuestros (24/12/2026). La campana del aviso, de *Undertale*.
 - **Cuchillo del game over** (`knife_death`): mezcla del golpe de *Entity* (`notes/slash_hit`) y del cuchillo de REQUITAL, de *Vs Sonic.exe*.
 - **Vídeos del game over de Vocaloid**: los memes del pack de Teto (`qsych-teto-pack/mods/teto`): Miku en *GTA San Andreas* y «Teto word of the day». El de Teto lleva la firma `annaberuuuu` en la imagen; del de Miku, el pack no dice de quién es. La mascota de Miku que se cae, de *Hatsune Miku: Project Funkin'*, con World is Mine. De YouTube: [Hatsune Miku is FINALLY in Fortnite](https://www.youtube.com/watch?v=1m2sYeTDWzc) (ThatOneGuy'sAnimations), [Eres como Miku?](https://www.youtube.com/shorts/i4pAxJMfM9A) y [Tulio no quiere a Miku](https://www.youtube.com/shorts/iesaXOi93hU) (MikuMex20), [Teto da una valiosa lección](https://www.youtube.com/shorts/PiisVbtfszg) (Teto Explica, Juega, Come y Reacciona), [Teto jockey animation meme](https://www.youtube.com/watch?v=paxfXEDBE80) (Kasane_teto958), [S-S-Six Seven](https://www.youtube.com/shorts/tUaFczjtlLk) y [The bench is wet](https://www.youtube.com/shorts/6CH9RR3HZ6Q) (Sonnick; audio del segundo, @barnakull0401).
@@ -546,3 +558,7 @@ de otros: *Touhou*, *Re:Zero*, *Frieren*, *Gumball*, FNF...).
 - **Muro de fuego**: *Sonic the Hedgehog 3* (SEGA / Sonic Team), el de Angel Island; hoja recortada por **Paraemon**. La mandó el usuario.
 - **Sonidos del fuego** (prende, ruge, crepita y se va): *Sonic 3 & Knuckles* (SEGA), extraídos por **Mr Lange**. Los mandó el usuario.
 - **Otros sonidos de *Sonic 3 & Knuckles*** (SEGA; extraídos por **Mr Lange**): los doce de `sounds/s3k/`, el checkpoint y la aparición de Raymond en plataformas. Los mandó y los eligió el usuario.
+
+## Iconos de Miku y Teto en la lista de niveles (27/12/2026)
+
+- `icon-ong-miku` e `icon-ong-teto`: de la semana «Happy Ending» del mod `vocaloid-cover` (`mods/Happy-ending/images/icons`); el mod no dice quién los dibujó. Hatsune Miku (Crypton Future Media) y Kasane Teto (TWINDRILL).

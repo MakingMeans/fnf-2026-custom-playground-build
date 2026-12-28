@@ -26,6 +26,8 @@ class GameOverSubstate extends MusicBeatSubstate
 	public static var custom:GameOverCustom = null;
 	/** Con BF en el centro desde el primer momento, derecho y con este zoom, muera donde muera (Funky Murder Night; el usuario, 27/12/2026). 0 = la camara de siempre. */
 	public static var centeredZoom:Float = 0;
+	/** El de la calavera por defecto: siempre en el centro y del mismo tamaño, sea cual sea el escenario (el usuario, 27/12/2026: Red Terror, Su Vecindad...). */
+	static inline final DEFAULT_ZOOM:Float = 0.8;
 
 	public static var instance:GameOverSubstate;
 	public function new(?playStateBoyfriend:Character = null)
@@ -107,6 +109,7 @@ class GameOverSubstate extends MusicBeatSubstate
 		boyfriend.skipDance = true;
 		add(boyfriend);
 		useVocaloidVideo();
+		if (custom == null && centeredZoom <= 0 && boyfriend.imageFile == MARIO_DEAD) centeredZoom = DEFAULT_ZOOM;
 		useMarioSounds();
 
 		// la calavera entra con el cuchillo clavandose, en su primer fotograma: se oye el tajo, y el golpe de siempre queda por debajo

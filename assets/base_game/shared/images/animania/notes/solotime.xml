@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="solotime.png">
+	<SubTexture name="blue0000" x="159" y="230" width="148" height="217" frameX="0" frameY="-1" frameWidth="148" frameHeight="224"/>
+	<SubTexture name="purple0000" x="1" y="1" width="157" height="225" frameX="-1" frameY="-2" frameWidth="161" frameHeight="233"/>
+	<SubTexture name="red0000" x="162" y="1" width="156" height="225" frameX="0" frameY="-2" frameWidth="161" frameHeight="233"/>
+	<SubTexture name="green0000" x="1" y="230" width="154" height="224" frameX="-4" frameY="-3" frameWidth="165" frameHeight="234"/>
+	<SubTexture name="purple hold piece0000" x="1" y="458" width="66" height="87" frameX="0" frameY="0" frameWidth="66" frameHeight="87"/>
+	<SubTexture name="purple hold end0000" x="71" y="458" width="66" height="87" frameX="0" frameY="0" frameWidth="66" frameHeight="87"/>
+	<SubTexture name="blue hold piece0000" x="141" y="458" width="66" height="87" frameX="0" frameY="0" frameWidth="66" frameHeight="87"/>
+	<SubTexture name="blue hold end0000" x="211" y="458" width="66" height="87" frameX="0" frameY="0" frameWidth="66" frameHeight="87"/>
+	<SubTexture name="green hold piece0000" x="281" y="458" width="66" height="87" frameX="0" frameY="0" frameWidth="66" frameHeight="87"/>
+	<SubTexture name="green hold end0000" x="1" y="549" width="66" height="87" frameX="0" frameY="0" frameWidth="66" frameHeight="87"/>
+	<SubTexture name="red hold piece0000" x="71" y="549" width="66" height="87" frameX="0" frameY="0" frameWidth="66" frameHeight="87"/>
+	<SubTexture name="red hold end0000" x="141" y="549" width="66" height="87" frameX="0" frameY="0" frameWidth="66" frameHeight="87"/>
+</TextureAtlas>

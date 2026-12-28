@@ -24,6 +24,9 @@ private typedef Walk = {order:Array<String>, came:Map<String, {before:String, st
  * hacen falta todas sus estrellas), sin mirar nada mas; con `-beta-all`, lo explora todo, lleva lo que pide cada mision, resuelve los candados del TASK KILLER,
  * escribe los codigos de las notas y busca el final bueno. `-beta-demos <carpeta>`: juega los niveles de plataformas con esas soluciones. `-beta-film`:
  * backend/BetaFilm.
+ *
+ * `-beta-curious` (28/12/2026): ademas, toquetea los menus como alguien que mira: ofrece objetos por las maldiciones, abre la lista de niveles y el mapa en cada
+ * mundo nuevo y pulsa cosas al azar, y a veces para una cancion y la sigue, la repite o se sale.
  */
 class BetaTester
 {
@@ -48,6 +51,8 @@ class BetaTester
 	static var route:Array<String> = null;
 	/** Lo explora todo. */
 	static final ALL:Bool = Sys.args().contains('-beta-all');
+	/** Toquetea los menus, las ofrendas y la pausa. */
+	static final CURIOUS:Bool = Sys.args().contains('-beta-curious');
 	/** Con estas ya puede con ella: no busca mas. */
 	static inline final ENOUGH:Int = 362;
 
@@ -304,7 +309,7 @@ class BetaTester
 	{
 		var play:PlayState = PlayState.instance;
 		note('LAB ${trial.join('|')} -> $why a los ${Math.round(playedTo / 1000)} s, ${Math.round(mark * 10) / 10}%, $fails fallos, vida ${Math.round(life * 100)}% (minimo ${Math.round(lowest * 100)}%), golpes ${play == null ? -1 : play.attackHits}, ${states.SongTester.memoryReport()}, '
-			+ 'activas ${Cards.active.join('+')} ${Items.active.join('+')} ${Curses.active.join('+')}, ${fails > 0 && fails < 12 ? 'fallos en ' + failsAt.join(' ') + ', ' : ''}${stops.length > 0 && stops.length < 15 ? 'parones ' + stops.join(' ') + ', ' : stops.length > 0 ? stops.length + ' parones, ' : ''}quedan ${[for (item in Items.bag()) item.id + (item.on ? '+' : '')].join(',')}');
+			+ 'activas ${Cards.active.join('+')} ${Items.active.join('+')} ${Curses.active.join('+')}, ${fails > 0 && fails < 12 ? 'fallos en ' + failsAt.join(' ') + ', ' : ''}$cleanings limpiezas de memoria (la mayor, ${Math.round(slowest)} ms), ${stops.length > 0 && stops.length < 15 ? 'parones ' + stops.join(' ') + ', ' : stops.length > 0 ? stops.length + ' parones, ' : ''}quedan ${[for (item in Items.bag()) item.id + (item.on ? '+' : '')].join(',')}');
 		trial = null;
 		cool = 0.5;
 	}
@@ -393,6 +398,9 @@ class BetaTester
 			case 'SoulNoteSubState': press('ow_accept', 1.5);
 			case 'ItemGetSubState': press(stuck > 12 ? 'ow_back' : 'ow_accept', 0.8);
 			case 'ShopState': shop(cast top);
+			case 'InventorySubState' if (CURIOUS): inventory(cast top);
+			case 'LevelListSubState' | 'WorldMapSubState' if (CURIOUS): poke(name);
+			case 'PauseSubState' if (CURIOUS): pause();
 			case 'TetoQuizState':
 				if (FlxG.random.bool(55)) press('ow_down', 0.4);
 				else press('ow_accept', 0.7);
@@ -408,6 +416,93 @@ class BetaTester
 				}
 		}
 	}
+
+	// ------------------------------------------------------------------ el curioso
+	static var pokes:Int = 0;
+	static var paused:Int = -1;
+
+	/** En el mapa, antes de decidir adonde va: true si ha abierto algo. */
+	@:access(states.OverworldState)
+	static function curious(state:states.OverworldState, world:String):Bool
+	{
+		if (!CURIOUS) return false;
+		var played:Int = Lambda.count(songsDone());
+		if (Curses.mine().length > 0 && Curses.offerings().length > 0 && remembered('poked', 'ofrenda $played') < 4) // hasta cuatro seguidas: con una maldicion, Raymond no canta
+		{
+			remember('poked', 'ofrenda $played', remembered('poked', 'ofrenda $played') + 1);
+			note('  va a ofrecer algo: lleva ${Curses.mine().join(', ')} y ${[for (item in Items.bag()) item.id].join(', ')}');
+			offering = null;
+			state.openSubState(new substates.InventorySubState(state.camHUD));
+			cool = 1;
+			return true;
+		}
+		var seen:Int = remembered('poked', world);
+		if (seen > 1) return false;
+		remember('poked', world, seen + 1);
+		pokes = FlxG.random.int(10, 18);
+		if (seen < 1) state.openSubState(new substates.LevelListSubState(state.camHUD, world));
+		else if (substates.WorldMapSubState.has(world)) state.openSubState(new substates.WorldMapSubState(state.camHUD, world, states.OverworldState.curNodeId));
+		else return false;
+		cool = 1;
+		return true;
+	}
+
+	/** Teclas al azar en la lista de niveles o en el mapa, y al final, atras. */
+	static function poke(name:String)
+	{
+		if (pokes-- > 0) press(FlxG.random.getObject(['ow_down', 'ow_up', 'ow_left', 'ow_right', 'ow_accept', 'ow_down', 'ow_right', name == 'WorldMapSubState' ? 'ow_explore' : 'ow_accept']), 0.3);
+		else press('ow_back', 0.5);
+	}
+
+	/** En la pausa: seguir, repetir o salirse, con las teclas. */
+	@:access(substates.PauseSubState)
+	static function pause()
+	{
+		var menu:substates.PauseSubState = Std.downcast(FlxG.state.subState, substates.PauseSubState);
+		if (menu == null) return press('accept', 0.8);
+		if (menu.confirming != null) return press('accept', 1.5);
+		if (paused < 0) paused = FlxG.random.int(0, 2);
+		var want:String = ['Resume', 'Restart Song', 'Exit to menu'][paused];
+		if (!menu.menuItems.contains(want)) want = 'Resume';
+		if (menu.menuItems[menu.curSelected] != want) return press('ui_down', 0.3);
+		note('  en la pausa de $songLast: $want');
+		press('accept', 1.5);
+	}
+
+	static var offering:String = null;
+
+	/** Una ofrenda entera por el inventario, con las mismas teclas que el jugador; uno corriente si lo hay, y si no, el unico. */
+	@:access(substates.InventorySubState)
+	static function inventory(menu:substates.InventorySubState)
+	{
+		if (Curses.mine().length < 1 && menu.focus != 'offer_done') return press('ow_back', 0.5);
+		switch (menu.focus)
+		{
+			case 'tabs':
+				if (offering != null) press('ow_back', 0.5);
+				else press(menu.onCurses ? 'ow_accept' : 'ow_down', 0.4);
+			case 'list': press(offering != null ? 'ow_back' : 'ow_accept', 0.5);
+			case 'offer':
+				var bag = Items.bag();
+				var common:Int = Lambda.findIndex(Curses.offerings(), slot -> Curses.failOf(bag[slot].id) > 0);
+				if (menu.curOffer != (common < 0 ? 0 : common)) press('ow_down', 0.3);
+				else press('ow_accept', 0.6);
+			case 'offer_ask':
+				if (menu.saidNo) return press('ow_left', 0.4);
+				offering = bagId(menu);
+				note('  ofrece $offering por ${Curses.mine()[substates.InventorySubState.curCurse]} (falla el ${Curses.failOf(offering)} %)');
+				press('ow_accept', 0.6);
+			case 'offer_wait': cool = 0.3;
+			case 'offer_done':
+				note('  la ofrenda ${menu.lifted ? 'funciona' : 'falla'}: le quedan ${Curses.mine().join(', ')}');
+				press('ow_accept', 0.8);
+			default: press('ow_back', 0.6);
+		}
+	}
+
+	@:access(substates.InventorySubState)
+	static function bagId(menu:substates.InventorySubState):String
+		return Items.bag()[Curses.offerings()[menu.curOffer]].id;
 
 	/** El menu de antes de la cancion: si lo que falta es el remix, el remix. */
 	static function preSong(menu:substates.PreSongSubState)
@@ -443,6 +538,19 @@ class BetaTester
 		#if VIDEOS_ALLOWED
 		if (CUT && play.videoCutscene != null) return play.videoCutscene.skip(); // cortar un video antes de que acabe de abrirse
 		#end
+		if (CURIOUS && play.startedCountdown && !play.inCutscene && !play.startingSong && !play.endingSong && !play.isDead && songLast != null
+			&& Conductor.songPosition > 15000 && remembered('paused', songLast) < 1)
+		{
+			remember('paused', songLast, 1);
+			if (FlxG.random.bool(30))
+			{
+				paused = -1;
+				play.openPauseMenu();
+				cool = 0.8;
+				return;
+			}
+		}
+		if (play.endingSong && play.betweenSongs != null) return press('accept', 0.5); // el cuadro de Raymond entre dos canciones seguidas (Fate y Gotta Go)
 		if (play.startedCountdown && !play.inCutscene) return;
 		if (songLast == 'ursed' && Conductor.songPosition > 0) return; // su derrota tarda medio segundo en salir: pulsar ahi la aceptaba al abrirse
 		press('accept', 0);
@@ -484,6 +592,16 @@ class BetaTester
 	static var clockAt:Float = 0;
 	static var updateTook:Float = 0;
 	static var drawTook:Float = 0;
+	/** Las limpiezas de memoria del motor en esta cancion y lo que tardo la mayor (ms). Un objeto que nadie usa las delata: tras una, ya no esta. */
+	static var cleanings:Int = 0;
+	static var slowest:Float = 0;
+	static var canary:cpp.vm.WeakRef<Dynamic>;
+	static function collected():Bool
+	{
+		if (canary != null && canary.get() != null) return false;
+		canary = new cpp.vm.WeakRef<Dynamic>({alive: true});
+		return true;
+	}
 	/** Imagenes y sonidos leidos del disco desde el ultimo fotograma (`Paths`). */
 	public static var loads:Array<String> = [];
 	static var life:Float = 1;
@@ -529,6 +647,8 @@ class BetaTester
 	{
 		held = [for (lane in 0...play.playerStrums.length) 0];
 		nextRoll = 0;
+		cleanings = 0;
+		slowest = 0;
 		lowest = 2;
 		songLast = Song.loadedSongName;
 		times = [for (note in play.unspawnNotes) if (note.mustPress && !note.isSustainNote && !note.ignoreNote) note.strumTime];
@@ -597,11 +717,17 @@ class BetaTester
 	public static function frame(play:PlayState)
 	{
 		var clock:Float = Sys.time();
+		var cleaned:Bool = collected();
+		if (cleaned && frameAt > 0)
+		{
+			cleanings++;
+			slowest = Math.max(slowest, (clock - frameAt) * 1000);
+		}
 		if (play.startingSong || play.paused) frameAt = 0;
 		else
 		{
 			if (frameAt > 0 && clock - frameAt > 0.15)
-				stops.push('${Math.round((clock - frameAt) * 1000)}ms@${Math.round(Conductor.songPosition / 100) / 10}(cuentas ${Math.round(updateTook * 1000)} dibujo ${Math.round(drawTook * 1000)}${loads.length > 0 ? ' ' + loads.slice(0, 4).join(' ') : ''})');
+				stops.push('${Math.round((clock - frameAt) * 1000)}ms@${Math.round(Conductor.songPosition / 100) / 10}(cuentas ${Math.round(updateTook * 1000)} dibujo ${Math.round(drawTook * 1000)}${cleaned ? ' limpieza de memoria' : ''}${loads.length > 0 ? ' ' + loads.slice(0, 4).join(' ') : ''})');
 			frameAt = clock;
 		}
 		updateTook = drawTook = 0;
@@ -882,6 +1008,7 @@ class BetaTester
 
 		if (ALL && RaymondFinale.ended) quit('FINAL BUENO visto: ${done()}', 4);
 		if (ALL && quest(state)) return true;
+		if (curious(state, world)) return true;
 		if (route != null && RaymondFinale.seen(2) + RaymondFinale.seen(3) > 0 || OverworldData.isCompleted('world14', 'castillo-final') && route != null && RaymondFinale.step == null)
 			quit('ha llegado al final: ${done()}', 4);
 

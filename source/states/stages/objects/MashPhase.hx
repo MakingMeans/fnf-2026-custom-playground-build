@@ -5,8 +5,8 @@ import backend.InputFormatter;
 /**
  * Dar cuerda (Lore, W13; 24/12/2026): cada cierto rato hay que pulsar ESPACIO unas cuantas veces antes de que se acabe el tiempo. Si no se llega, quita
  * vida. La llave gira con cada pulsacion y el circulo de alrededor es lo que queda.
- *  - Las que no se llegan van a `PlayState.attackHits` (mision 'dodge'). Carta cafe y Task Manager: se da sola, pero la mision la cuenta. Bloque cafe: se
- *    da sola y no cuenta. Cat Ears: medio segundo mas.
+ *  - Las que no se llegan van a `PlayState.attackHits` (mision 'dodge'). Carta y bloque cafe y Task Manager: se da sola, y
+ *    no cuenta como fallada. Cat Ears: medio segundo mas.
  */
 @:access(states.PlayState)
 class MashPhase
@@ -114,11 +114,7 @@ class MashPhase
 		bar.color = FlxColor.interpolate(0xFFFF4040, 0xFFFFD24A, 1 - time / all);
 		help.text = '$word  [${InputFormatter.actionName("dodge").toUpperCase()}] x ${Std.int(Math.max(0, presses - hits))}';
 		if (hits >= presses) finish(true);
-		else if (time > 0.4 && play.autoDodge())
-		{
-			if (play.cardDodgedLast) play.attackHits++;
-			finish(true);
-		}
+		else if (time > 0.4 && play.autoDodge()) finish(true);
 		else if (time >= all) finish(false);
 	}
 

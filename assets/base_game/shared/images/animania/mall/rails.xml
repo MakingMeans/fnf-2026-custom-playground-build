@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="rails.png">
+	<SubTexture name="1st rail0000" x="0" y="0" width="1088" height="442"/>
+	<SubTexture name="2nd rail0000" x="1088" y="0" width="3774" height="1255"/>
+	<SubTexture name="rail0000" x="0" y="1255" width="1917" height="1293"/>
+</TextureAtlas>

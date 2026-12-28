@@ -13,6 +13,7 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 |---|---|
 | `source/states/TitleState.hx` | Intro y portada |
 | `source/states/MainMenuState.hx` | Menú principal (`ALL`: id, nombre, descripción y visiones de cada opción; `OPTIONS`, las que se ven) |
+| `assets/shared/data/descriptions.json` | El nombre y la descripción de cada logro (`achievements`; 28/12/2026). `Achievements.init` solo dice cuáles hay (`own`), si van escondidos y hasta cuánto cuentan. Se editan en `dialogos.bat` |
 | `source/states/AchievementsMenuState.hx` | Logros: cuadrícula de iconos y ficha del elegido; `ResetAchievementSubstate` borra uno |
 | `source/objects/HakureiStyle.hx`, `source/objects/HakureiBackground.hx` | El estilo de Hakurei II, común con el Freeplay: colores, letras (Airnt y Eurostile), logo, barras, brillo y el fondo con su shader (`shaders/hakurei-menu.frag`) |
 | `source/backend/MenuBeat.hx` | El compás de `freakyMenu`: en qué golpe va la música y el latido del anillo |
@@ -88,7 +89,7 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
   se entra con el fundido de siempre. A los logros,
   el menú se aparta a la izquierda y se pasa sin fundido.
 - **Exit, y también ESC** (él, 25/12/2026: ESC ya no repite la intro): `ExitSubState` pregunta «¿seguro?» en un cuadro de Undertale. Con «sí», y si la primera sesión de Raymond ya ha pasado, ella dice, sin
-  dibujo, que lo estará esperando (`exit_first` la primera vez y `exit` después, en `raymond/script.json`), y el juego se cierra.
+  dibujo, que lo estará esperando (`exit_first` la primera vez y `exit` después, en `raymond/script.json`), y el juego se cierra. Al confirmar, la música se apaga en medio segundo y no vuelve (27/12/2026: el menú, debajo, la volvía a subir).
 
 ### Logros
 
@@ -102,10 +103,12 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
   a la primera; si la fila es corta, al último). El ratón elige el que tiene debajo. Salen los no ocultos y los ocultos ya conseguidos, por orden.
 - RESET pregunta y borra el elegido.
 - **La lista** (20/12/2026, `Achievements.init`, por grupos): canciones (Perfectionist pide un **99 %** desde el 26/12/2026, What a Funkin' Disaster! **menos del 30 %**;
-  fuera Toaster Gamer), exploración (Welcome to the Warp Zone, Click!, Open the Box, Something's Off...), cada mundo con su castillo, todo al 100 % y
+  fuera Toaster Gamer; desde el 27/12/2026, High Five, Sixth Sense, Art Class y Heart to Heart —la primera canción **ganada** con quinta tecla, con seis, con dibujo y con batalla de alma— y Warming Up, Handle With Care,
+  Fingers on Fire y Not Even Human —la primera de dificultad 7, 8, 9 y 10—), exploración (Welcome to the Warp Zone, Click!, Open the Box, Something's Off...), cada mundo con su castillo, todo al 100 % y
   su danmaku sin que te den y sin bombas (`world1_castle`, `_complete`, `_nohit`, `_nobomb`: Let There Be Victory, Pure Harmony, Untouched Wings,
   No Fireworks; W2 y W3 desde el 21/12/2026: Over the Edge, Not a Stone Unturned, Light on the Rocks, Bare Hands y Forged in Blue, Iron to the Core, Blue Steel, No Sparks Flew), de star power
-  (`star_power_1`, `_8`, `_30`, `_50`, `_67`, `_70` y `_120`: A Star Is Born, Star Collector, Constellation, Halfway to the Sky, Six Seven Stars, Seventy Shining, Every Star in the Sky; desde el 24/12/2026, `_200`, `_350` y `_420` (`_408` hasta el 25/12): Respect, Brighter Than Her y There Are No More Stars) y Raymond (sus cuatro finales, ocultos: `raymond_bad1` a `_bad3` y `raymond_good`; y Shady Download, `raymond_met`, oculto: con su primera sesión acabada, al llegar al menú principal, 24/12/2026) y muertes (First Blue Balls, Getting Used to It con 10, Still Standing? con 50 y Six Seven con 67, con contador; y desde el 24/12/2026 los de los vídeos del game over de Vocaloid, Number One Princess y Teto Territory, `songs.md`).
+  (`star_power_1`, `_8`, `_30`, `_50`, `_67`, `_70` y `_120`: A Star Is Born, Star Collector, Constellation, Halfway to the Sky, Six Seven Stars, Seventy Shining, Every Star in the Sky; desde el 24/12/2026, `_200`, `_350` y `_437` (`_408` hasta el 25/12 y `_420` hasta el 28/12: va con el total de estrellas): Respect, Brighter Than Her y There Are No More Stars) y Raymond (sus cuatro finales, ocultos: `raymond_bad1` a `_bad3` y `raymond_good`; y Shady Download, `raymond_met`, oculto: con su primera sesión acabada, al llegar al menú principal, 24/12/2026) y muertes (First Blue Balls, Getting Used to It con 10, Still Standing? con 50 y Six Seven con 67, con contador; y desde el 24/12/2026 los de los vídeos del game over de Vocaloid, Number One Princess y Teto Territory, `songs.md`).
+- Los de mecánicas (`first_*`): la canción avisa cuando sale (`PlayState.sawMechanic`) y se dan en `endSong`, sin bot, sin practice y sin las teclas de prueba. Los de dificultad, con la de `data/freeplay.json`.
 - Cuándo: los de exploración, los de star power (`OverworldData.starPower()` ≥ el escalón, `Achievements.STAR_POWER_STEPS`) y los de cada mundo, al entrar al mapa si la partida ya los cumple (`OverworldState.checkAchievements`; Open the Box,
   también al empezar una canción del mapa con objetos en uso o al usar el Skip Ticket); los del danmaku, al ganarlo (`DanmakuState.win`, el
   `castle<N>` de cada mundo, sin bot); las muertes, en cada game over de una canción sin botplay (`PlayState.countDeath`; no las del danmaku).
@@ -178,3 +181,4 @@ ningún menú nuevo usa `scrollMenu`, `confirmMenu` ni `cancelMenu`. Se quedan c
 | 21/12/2026 | Logros de W2 y W3 y siete de star power (el de 120 no se alcanza con las 50 estrellas de hoy) |
 | 26/12/2026 | Los sonidos de menú de Psych que quedaban (opciones, modificadores, pausas...) pasan a los de Touhou (`MenuSfx`) |
 | 25/12/2026 | CREDITS, escondido hasta ver un final; EXTRAS pasa a DANMAKUS; las 18 visiones, rehechas con el juego de hoy (mundos, canciones que eligió, bombas y créditos) |
+| 27/12/2026 | Opción PLATFORMING debajo de DANMAKUS (los niveles de los castillos amarillos, sueltos: `platforming.md`); ocho logros nuevos; EXIT calla la música |

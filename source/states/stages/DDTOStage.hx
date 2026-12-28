@@ -406,6 +406,7 @@ class DDTOStage extends BaseStage
 	override function createPost()
 	{
 		play.songCard = false; // el rotulo es el del mod (DDTOHUD)
+		if (!epiphany) GameOverSubstate.centeredZoom = 0.9; // en el centro desde el principio (el usuario, 27/12/2026); en Epiphany, Monika se coloca sola
 		play.isCameraOnForcedPos = true; // la camara la lleva updateCamera
 		play.pressMissDamage = 0.04;
 		var pauseArt:String = meta.pause != null ? Std.string(meta.pause) : 'monika';
@@ -1070,7 +1071,7 @@ class DDTOStage extends BaseStage
 		if (glitcherMods != null) glitcherMods.stop();
 		if (gloom != null) gloom.destroy();
 		if (festival || epiphany) camGame.filters = null;
-		if (camGame2 != null) FlxG.cameras.remove(camGame2);
+		if (camGame2 != null && FlxG.cameras.list.contains(camGame2)) FlxG.cameras.remove(camGame2); // al cambiar de estado ya la ha quitado flixel
 		super.destroy();
 	}
 }

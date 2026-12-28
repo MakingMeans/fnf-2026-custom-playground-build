@@ -1,6 +1,7 @@
 package objects.danmaku;
 
 import backend.DanmakuData;
+import objects.danmaku.DmPattern.DmMove;
 import objects.danmaku.DmSprite.DmTarget;
 
 /**
@@ -159,6 +160,27 @@ class DmBullet extends DmTarget
 	// la nota
 	var zigTimer:Float = 0;
 
+	/** A donde apuntan las que se giran a mitad (`moves` con `aim`): quien juega. Lo pone DanmakuState en cada paso. */
+	public static var targetX:Float = 0;
+	public static var targetY:Float = 0;
+	/** 1 o -1: el lado del espejo en el que salio (sus curvas y sus giros van al reves). */
+	public var hand:Float = 1;
+	/** La mano de la siguiente que nazca (DmEngine.shotFrom): tiene que saberla antes de su primer paso. */
+	public static var nextHand:Float = 1;
+	/** Que disparo de su grupo es (para los `moves` con `sync`), y el de la siguiente que nazca. */
+	public var order:Int = 0;
+	public static var nextOrder:Int = 0;
+	/** Las veces que aun puede rebotar en los lados o arriba. */
+	var bounces:Int = 0;
+	/** Lo que tiene que soltar ahora (un `emit` de sus `moves`); lo hace y lo vacia DanmakuState, que la borra si `ending`. */
+	public var release:DmPattern = null;
+	public var ending:Bool = false;
+	var course:Array<DmMove> = null; // sus `moves` (FlxSprite ya tiene un `moves`)
+	var moveIndex:Int = 0;
+	var moveTime:Float = -1; // < 0: el tramo no ha empezado
+	var moveFrom:Float = 0;
+	var pace:Float = 0;
+
 	// la sombra que estalla
 	var burstOut:Float = -1;
 
@@ -183,6 +205,8 @@ class DmBullet extends DmTarget
 		orbitMax = ORBIT_MAX;
 		noBounds = pattern.noBoundsTime;
 		bounceMargin = -1;
+		if (frosted) setColorTransform();
+		frosted = false;
 		alpha = 1;
 		visible = true;
 		color = FlxColor.WHITE;
@@ -277,6 +301,15 @@ class DmBullet extends DmTarget
 				frame = cels[0];
 			default:
 		}
+		course = pattern.moves;
+		moveIndex = 0;
+		moveTime = -1;
+		pace = speed;
+		hand = nextHand;
+		order = nextOrder;
+		bounces = pattern.bounces;
+		release = null;
+		ending = false;
 		if (bubble > 0) setBubble(3);
 		else if (cels != null) animate(cels, rate);
 		else frameTo(frame);
@@ -547,6 +580,7 @@ class DmBullet extends DmTarget
 				waitLeft -= dt;
 				if (waitLeft <= 0) setupProfile(dir, 0, [waitSpeed, waitRamp]);
 			}
+			if (course != null && (moveIndex < course.length || age <= dt)) flyMoves(dt);
 			if (gravity != 0) vy += gravity * DmPlayer.K * dt;
 			if (fountainOn)
 			{
@@ -585,6 +619,7 @@ class DmBullet extends DmTarget
 			}
 			cx += vx * dt;
 			cy += vy * dt;
+			if (bounces > 0) bounceOff(fieldW);
 			if (bounceMargin >= 0)
 			{
 				if (cx < bounceMargin && vx < 0)
@@ -632,6 +667,113 @@ class DmBullet extends DmTarget
 		if (noBounds > 0) noBounds -= dt;
 		sizeUp();
 		place();
+	}
+
+	/** `bounces`: al tocar un lado o el techo, sale reflejada. */
+	function bounceOff(fieldW:Float)
+	{
+		if ((cx < 0 && vx < 0) || (cx > fieldW && vx > 0))
+		{
+			cx = cx < 0 ? 0 : fieldW;
+			vx = -vx;
+			dir = Math.PI - dir;
+		}
+		else if (cy < 0 && vy < 0)
+		{
+			cy = 0;
+			vy = -vy;
+			dir = -dir;
+		}
+		else return;
+		bounces--;
+		if (turning) angle = dir * 180 / Math.PI + turnOff;
+	}
+
+	static var FROST:Map<String, Array<DmMove>> = new Map();
+	var frosted:Bool = false;
+
+	/** Cirno la congela: blanca y quieta `hold` segundos; luego se va por donde le da, cada vez mas deprisa hasta `to`. */
+	public function frostOver(hold:Float, to:Float)
+	{
+		plain();
+		var key:String = '$hold/$to';
+		if (!FROST.exists(key)) FROST.set(key, [new DmMove({set: 0, time: hold}), new DmMove({aim: true, jitter: Math.PI, set: 0, time: 1.8, to: to})]);
+		course = FROST.get(key);
+		moveIndex = 0;
+		moveTime = -1;
+		orbiting = spiralOn = flowerOn = fountainOn = false;
+		gravity = waitLeft = emitEvery = 0;
+		bounces = 0;
+		bounceMargin = -1;
+		vx = vy = 0;
+		frosted = true;
+		setColorTransform(0.45, 0.45, 0.45, alpha, 130, 140, 150);
+	}
+
+	/** Otro color u otro dibujo a mitad de vuelo; lo demas sigue igual. */
+	function redress(color:String, skin:String)
+	{
+		pattern = pattern.dyed(color != '' ? color : pattern.color, skin != '' ? skin : pattern.skin);
+		tone = pattern.color;
+		if (pattern.skin != '') dressUp();
+		else if (kind != 'star') frameTo(kind + '_' + pattern.color);
+		if (turning) angle = dir * 180 / Math.PI + turnOff;
+	}
+
+	/** Sus `moves`, uno detras de otro (DmMove). Los que no duran nada se hacen seguidos en el mismo paso. */
+	function flyMoves(dt:Float)
+	{
+		while (moveIndex < course.length)
+		{
+			var m:DmMove = course[moveIndex];
+			if (moveTime < 0)
+			{
+				moveTime = 0;
+				if (m.aim) dir = Math.atan2(targetY - cy, targetX - cx) + m.turn * hand;
+				else if (!Math.isNaN(m.head)) dir = m.head;
+				else dir += m.turn * hand;
+				if (m.jitter > 0) dir += (FlxG.random.float() * 2 - 1) * m.jitter;
+				if (!Math.isNaN(m.set)) pace = m.set;
+				else if (!Math.isNaN(m.setMul)) pace = speed * m.setMul;
+				moveFrom = pace;
+				if (m.color != '' || m.skin != '') redress(m.color, m.skin);
+				if (m.emit != null) release = m.emit;
+				if (m.end) ending = true;
+			}
+			var goal:Float = !Math.isNaN(m.to) ? m.to : (!Math.isNaN(m.mul) ? speed * m.mul : moveFrom);
+			var lasts:Float = m.sync == 0 ? m.time : m.time - m.sync * order;
+			if (lasts <= 0)
+			{
+				if (goal != moveFrom) pace = goal;
+				moveIndex++;
+				moveTime = -1;
+				if (release != null) break; // lo suelta donde esta, antes de seguir
+				continue;
+			}
+			moveTime += dt;
+			if (m.force != 0)
+			{
+				var ax:Float = Math.cos(dir) * pace + Math.cos(m.pull) * m.force * dt;
+				var ay:Float = Math.sin(dir) * pace + Math.sin(m.pull) * m.force * dt;
+				pace = Math.sqrt(ax * ax + ay * ay);
+				if (pace > 0.01) dir = Math.atan2(ay, ax);
+				if (m.max > 0 && pace > m.max) pace = m.max;
+			}
+			else
+			{
+				if (m.curve != 0) dir += m.curve * hand * dt;
+				if (goal != moveFrom) pace = moveFrom + (goal - moveFrom) * Math.min(1, moveTime / lasts);
+			}
+			if (moveTime >= lasts)
+			{
+				moveIndex++;
+				moveTime = -1;
+			}
+			break;
+		}
+		vx = Math.cos(dir) * pace * DmPlayer.K;
+		vy = Math.sin(dir) * pace * DmPlayer.K;
+		if (turning) angle = dir * 180 / Math.PI + turnOff;
 	}
 
 	function flySpiral(dt:Float)

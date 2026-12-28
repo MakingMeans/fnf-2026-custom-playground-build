@@ -3496,8 +3496,8 @@
 	"arrowSkin": "ddto/NOTE_assets",
 	"splashSkin": "ddto/NOTE_splashes_doki",
 	"disableNoteRGB": true,
-	"gameOverChar": "bf-dead",
-	"gameOverSound": "fnf_loss_sfx",
+	"gameOverChar": "ddto-doki-dead",
+	"gameOverSound": "ddto/fnf_loss_sfx-doki",
 	"gameOverLoop": "ddto/gameOver",
 	"gameOverEnd": "ddto/gameOverEnd"
 }

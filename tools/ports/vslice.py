@@ -284,7 +284,7 @@ def convert_character(mod, char_id, out_name, image_dir, *, anims=None, is_playe
         name = a['name']
         if anims is not None and name not in anims:
             continue
-        asset = a.get('assetPath', main)
+        asset = a.get('assetPath') or main   # algunos mods escriben "assetPath": null
         idx = add_image(asset)
         if idx is None:
             skipped.append(name)
@@ -327,7 +327,8 @@ def convert_character(mod, char_id, out_name, image_dir, *, anims=None, is_playe
         'position': [round(-W / 2 + goff[0] * scale), round(-H + goff[1] * scale)],
         # V-Slice enfoca el centro del personaje ya colocado (con sus offsets globales) + cameraOffsets
         'camera_position': [round(cam[0] + goff[0] * scale), round(-H / 2 + cam[1] + goff[1] * scale)],
-        'flip_x': flip != is_player,
+        # V-Slice le da la vuelta a BF (Stage.addCharacter: flipX = !data.flipX) y Psych hace lo mismo con el jugador: el valor es el del mod
+        'flip_x': flip,
         'no_antialiasing': bool(data.get('isPixel', False)),
         'healthbar_colors': color or ([102, 255, 51] if is_player else [255, 0, 0]),
         'vocals_file': '',

@@ -210,6 +210,7 @@ class VampStage extends VSliceStage
 	{
 		spaceReady = true;
 		play.spaceMisses = 0; // estrella 'space' del mapa
+		play.sawMechanic('5k');
 		Paths.sound('vamp/bloodNote');
 		// el receptor en medio de las flechas del jugador, que se separan 52 px a cada lado
 		var strums = play.playerStrums.members;
@@ -360,12 +361,7 @@ class VampStage extends VSliceStage
 			if (bot && pos >= t)
 				hit = i;
 			else if (!bot && pos >= t && backend.Cards.on('brown') && play.autoDodge())
-			{
-				// carta o bloque cafe (21/12/2026): la nota de ESPACIO se toca sola. Con la carta, la estrella 'space' la
-				// cuenta como fallada (como los rayos de Let There Be Light); con el bloque, no
-				hit = i;
-				if (play.cardDodgedLast && play.spaceMisses >= 0) play.spaceMisses++;
-			}
+				hit = i; // carta cafe (21/12/2026): la nota de ESPACIO se toca sola, y vale para la estrella 'space' (el, 27/12/2026)
 			else if (pos - t > HIT_WINDOW && pos - t < HIT_WINDOW + 1000 && !bot && play.autoDodge()) hit = i; // el bloque y el Task Manager, solo si ya se iba a fallar
 			else if (pos - t > HIT_WINDOW)
 			{

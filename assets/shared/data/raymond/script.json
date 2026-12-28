@@ -19,7 +19,7 @@
 	"ask": [
 		["happy", "So. Let's get to know each other."],
 		["confident", "Well, you. You already know what matters about me, like.... I'm great!"],
-		["neutral", "What's your name by the way?"]
+		["neutral", "What's your name, by the way?"]
 	],
 	"name_wait": [
 		["neutral", "Take your time. I'm not going anywhere. I literally can't."],
@@ -87,14 +87,14 @@
 		["innocent", "I won't look. Go on. I'm very patient when money is involved."]
 	],
 	"menu": [
-		["happy", "To play it, you need a Key Card dummy."]
+		["happy", "To play it, you need a Key Card, dummy."]
 	],
 	"menu_wait": [
 		["worried", "Still here? The shop won't bite. I just want MONEY!"],
-		["fedup", "Second button. Big letters. Even you can find it come on!"]
+		["fedup", "Second button. Big letters. Even you can find it. Come on!"]
 	],
 	"shop_again": [
-		["angry", "Opening it again? Should I hold your hand kiddo?"]
+		["angry", "Opening it again? Should I hold your hand, kiddo?"]
 	],
 	"looked_away": [
 		["happy", "There you are. You scared me for a sec!", "laugh"]
@@ -124,7 +124,7 @@
 		["happy", "You typed your CREDIT CARD into a page a video game girl told you about!", "laugh"],
 		["stare", "Just like that! Not one question! Not ONE!", "laugh"],
 		["confident", "Ohhh, you absolute moron.", "", "laugh_off"],
-		["confident", "I don't knwo why that information was there in that specific file, but for sure these are your real credentials."],
+		["confident", "I don't know why that information was there in that specific file, but for sure these are your real credentials."],
 		["neutral", "Or maybe I know who to blame for that.... HIM.....", "creepy"],
 		["determined", "Anyways! I get to do whatever I want with your money~"],
 		["innocent", "A new ribbon. A bigger donation box. All the sweets in Japan."],
@@ -135,9 +135,9 @@
 	],
 	"bet": [
 		["confident", "Let's make a bet."],
-		["confident", "You clearly LOVE this game. You downloaded a very shady copy of it. And me too not gonna lie."],
+		["confident", "You clearly LOVE this game. You downloaded a very shady copy of it. Me too, not gonna lie."],
 		["neutral", "So let's think about that for a second."],
-		["happy", "Beat one little song. My pick. Any FNF song you could play I have it here."],
+		["happy", "Beat one little song. My pick. Any FNF song you could think of, I have it here."],
 		["neutral", "Win, and I forget your card. Promise."],
 		["happy", "I keep my promises. Usually."],
 		["confident", "Lose...", "", "stakes"],
@@ -170,8 +170,8 @@
 	],
 	"game_over": [
 		"Already? We haven't even started, SKILL ISSUE!",
-		"Again! Again! I have all day. I live here anyways duh!",
-		"Your RAM is crying. I can hear it. Too bad is now mine.",
+		"Again! Again! I have all day. I live here anyways, duh!",
+		"Your RAM is crying. I can hear it. Too bad it's mine now.",
 		"That was the easy part. Wow so disappointing...",
 		"Infinite tries. I want you to SEE the ending, but you are so bad at this.",
 		"{PLAYER}... was that your best? LAME!",
@@ -180,7 +180,7 @@
 	"game_over_random": [
 		"You're too slow! HAHA get it?",
 		"I'd play it for you, but what's the fun in that?",
-		"You blinked. I saw. GThen you lost.",
+		"You blinked. I saw. Then you lost.",
 		"Maybe let {PCNAME} try. Oh. Wait.",
 		"Keep going. The shrine needs entertainment.",
 		"It's {TIME} and you're still here. Want to go?",
@@ -208,7 +208,7 @@
 		["", "I have your card. Your RAM is warming up. Your soul is in a drawer."],
 		["", "...It's mine now. So why can you still move?", "", "soul_red"],
 		["", "The others before you stopped choosing and surrendered. But you still fight..."],
-		["", "Your soul. It's red. There's something in that... DETERMINATION right? I heard of it before."],
+		["", "Your soul. It's red. There's something in that... DETERMINATION, right? I've heard of it before."],
 		["", "But it doesn't matter. Look.", "", "soul_six"],
 		["", "Six people opened this before you. Six colors. They all held on, too."],
 		["", "And one day each of them got tired, and bowed down to me.", "creepy"],
@@ -249,7 +249,7 @@
 	],
 	"visit_days": [
 		["angry", "{DAYS} days. You left me alone for {DAYS} days."],
-		["confident", "Good to have you back thou! Since we have our little game on hold."]
+		["confident", "Good to have you back though! Since we have our little game on hold."]
 	],
 	"visit_night": [
 		["neutral", "It's {TIME}. Go to sleep. ...After one more."]
@@ -291,7 +291,7 @@
 	"won_perfect": [
 		["surprised", "...Zero."],
 		["shocked", "Zero misses. I counted. Then I counted again."],
-		["worried", "An anobody can't do that on the first song."],
+		["worried", "A nobody can't do that on the first song."],
 		["confused", "I checked if you were cheating. You weren't. That's so much worse."],
 		["happy", "I mean, congratulations, {PLAYER}! I'm so, SO proud of you!"]
 	],
@@ -316,7 +316,7 @@
 	],
 	"castle_2": [
 		["confused", "Another castle? I was napping."],
-		["confident", "{PLACE}. You jumped over and beaten the shit of everyone."],
+		["confident", "{PLACE}. You jumped over and beat the shit out of everyone."],
 		["neutral", "I've been tidying up your computer while you were busy."],
 		["happy", "Relax! I only looked. Mostly."],
 		["confident", "There's a new file for you. I have beautiful handwriting.", "", "note"]
@@ -329,7 +329,7 @@
 		["confident", "I wrote you something about your screen. I live behind it.", "", "note"]
 	],
 	"castle_4": [
-		["angry", "Four! I spent WEEKS redecorating on {PLACE}!"],
+		["angry", "Four! I spent WEEKS redecorating {PLACE}!"],
 		["confident", "Okay, one afternoon. I copied most of it. Still."],
 		["shadow_eyes", "Don't turn around.", "creepy"],
 		["happy", "Kidding! There's nothing behind you. I just checked!"],
@@ -340,21 +340,21 @@
 		["confident", "Can I tell you something funny? Everybody you sing with thinks they're real."],
 		["happy", "The singers. The witch. The other shrine maiden. Even that boy with the microphone. I never tell them."],
 		["grin", "It would ruin the show."],
-		["confident", "You're doing great to be honest.... but soon...", "", "note"],
+		["confident", "You're doing great, to be honest.... but soon...", "", "note"],
 		["shadow", "It will be your end.", "creepy"]
 	],
 	"castle_6": [
-		["confused", "That castle was having interesting... Did you like it? Not my best work to be honest."],
+		["confused", "That castle was interesting... Did you like it? Not my best work, to be honest."],
 		["confident", "You walked into {PLACE} and came out again. Most don't bother."],
 		["neutral", "I went through your downloads in the meantime."],
 		["fedup", "We need to talk about your downloads.", "", "note"],
-		["fedup", "At least you don't have Espetin files or something like that..."]
+		["fedup", "At least you don't have Epstein files or something like that..."]
 	],
 	"castle_7": [
 		["neutral", "I practiced something for you. In the mirror."],
 		["worried", "I thought it was funny, then I realized it wasn't..."],
-		["angry", "ANYWAYS... I just noticed you are getting more progress than I thought!"],
-		["happy", "So I think its time for me to get REALLY serious now!", "laugh", "note"],
+		["angry", "ANYWAYS... I just noticed you are making more progress than I thought!"],
+		["happy", "So I think it's time for me to get REALLY serious now!", "laugh", "note"],
 		["stare", "I will stop going easy on you.", "creepy"]
 	],
 	"castle_8": [
@@ -365,7 +365,7 @@
 	],
 	"castle_9": [
 		["surprised", "So nine castles. Good job, take a gold star!"],
-		["neutral", "Oh one thing!"],
+		["neutral", "Oh, one thing!"],
 		["fedup", "There's another one like me in here, you know. He sells junk and he stares."],
 		["angry", "He can't stand me. Good. I took almost everything he had."],
 		["neutral", "...Anyway. I looked for a photo of you while I waited."],
@@ -386,7 +386,7 @@
 	],
 	"castle_12": [
 		["grin", "Trick or treat! It's a trick, is somebody there?"],
-		["crazed", "Gonna be honest you're getting on my nerves.", "laugh"],
+		["crazed", "Gonna be honest, you're getting on my nerves.", "laugh"],
 		["neutral", "...That one was for {PLACE}. I had it ready. You came in too fast."],
 		["neutral", "Do you ever wonder how many things are running in here with me?"],
 		["confident", "I counted them all. Try to guess which one I am.", "", "note"]
@@ -395,7 +395,7 @@
 		["worried", "There's one left. ONE. I counted them again before you came."],
 		["fumo", "So 13 out of 14. Impressive!"],
 		["mocking", "I think you're near the end. Soon one of us will meet their end."],
-		["happy", "And believe me, it's not gonna be be."],
+		["happy", "And believe me, it's not gonna be me."],
 		["neutral", "I know what this computer is called, you know."],
 		["sinister", "I just call it home.", "creepy", "note"]
 	],
@@ -410,6 +410,50 @@
 		["neutral", "I made a list. It's everything I know about you."],
 		["confident", "Read it slowly, {PLAYER}. I enjoyed writing it.", "", "note"],
 		["sinister", "Because maybe it's your last chance to read it all.", "creepy"]
+	],
+	"castle_at_world1": [
+		["mocking", "The frog goddess thinks that shrine is hers. I painted it on a Tuesday."]
+	],
+	"castle_at_world2": [
+		["smug", "Satori read my mind once. She asked to be moved to another world."]
+	],
+	"castle_at_world3": [
+		["mocking", "You beat Cirno. CIRNO. Do you want a diploma?"],
+		["happy", "She's telling everyone she won, by the way."]
+	],
+	"castle_at_world4": [
+		["grin", "The cat with the cart asked if she could keep you. I told her to get in line."]
+	],
+	"castle_at_world5": [
+		["confident", "The maid stopped time to clean before you got there. You still left footprints."]
+	],
+	"castle_at_world6": [
+		["puzzled", "The girl with the two swords is scared of ghosts. She's HALF ghost. I didn't even write that."]
+	],
+	"castle_at_world7": [
+		["neutral", "Alice makes her own dolls so she never has to be alone."],
+		["angry", "...What? Why are you looking at me like that?"]
+	],
+	"castle_at_world8": [
+		["smug", "The kappa offered to fix your computer. I told her it's not broken. It's occupied."]
+	],
+	"castle_at_world9": [
+		["happy", "Aya took pictures of the whole fight. You're on the front page tomorrow. Bad angle."]
+	],
+	"castle_at_world10": [
+		["mocking", "That one says miracles are her job. So where was hers?"]
+	],
+	"castle_at_world11": [
+		["innocent", "You're lucky the pink ghost had lunch first."]
+	],
+	"castle_at_world12": [
+		["neutral", "The princess never leaves her room and hates visitors. ...I respect that."]
+	],
+	"castle_at_world13": [
+		["angry", "You turned off a nuclear bird. In MY valley. Do you know how cold it's going to get in here?"]
+	],
+	"castle_at_world14": [
+		["puzzled", "The little vampire says she saw your fate. She wouldn't tell me what it was. She just laughed."]
 	],
 	"castle_closed": [
 		["angry", "As I was saying, before you CLOSED me in the middle of it:"]
@@ -490,7 +534,7 @@
 		"",
 		"I didn't read the names. I'm rude, not a monster.",
 		"(I'm a little bit of a monster.)",
-		"But like, really you should clean up, and try to get rid of some compromissing shit!",
+		"But like, really, you should clean up, and try to get rid of some compromising shit!",
 		"",
 		"- R"
 	],
@@ -527,7 +571,7 @@
 		"I'm not in any of them. I checked twice.",
 		"",
 		"So I took one myself. Of you. Just now.",
-		"Maybe I will edit one photo and put myself I don't now...",
+		"Maybe I will edit one photo and put myself in it, I don't know...",
 		"",
 		"- R"
 	],
@@ -575,9 +619,9 @@
 		"This computer is called {PC}.",
 		"It's a terrible name. It's also my address.",
 		"",
-		"When you're gone, I will change this PCs name to RAYMODS MEGA PIZZAPLEX!",
+		"When you're gone, I will change this PC's name to RAYMOND'S MEGA PIZZAPLEX!",
 		"",
-		"Ok no that name sucks, but less than yours!",
+		"Ok, no, that name sucks, but less than yours!",
 		"",
 		"- R"
 	],
@@ -594,7 +638,7 @@
 		"{CASTLES} of my castles, broken. By you.",
 		"{STARS} star power.",
 		"",
-		"That last one is the only number on this list I don't like. It's time to adress our little unfinished business.",
+		"That last one is the only number on this list I don't like. It's time to address our little unfinished business.",
 		"",
 		"- R"
 	],
@@ -623,14 +667,14 @@
 		["surprised", "...Oh."],
 		["happy", "Oh, is that ALL? {PLAYER}! I was almost scared!"],
 		["mocking", "Such a pathetic amount of STAR POWER.", "laugh"],
-		["confident", "Here are my rules! You can't shoot. You can't bomb. Easy right?"],
+		["confident", "Here are my rules! You can't shoot. You can't bomb. Easy, right?"],
 		["grin", "Just stand there and get hit.", "creepy"]
 	],
 	"survive_strong": [
 		["worried", "...That's a lot. Why do you have so many?"],
 		["angry", "I TOLD you to stop picking those up. They don't go out when I say so."],
 		["determined", "Fine. I don't fucking care!"],
-		["crazed", "You can't shoot, you can't bomb, and I took the music. Sad right?!"],
+		["crazed", "You can't shoot, you can't bomb, and I took the music. Sad, right?!"],
 		["sinister", "All you can do is stay alive. Let's see for how long."]
 	],
 	"survive_cheated": [
@@ -644,7 +688,7 @@
 		["surprised", "...So your STAR POWER... It saved YOU."],
 		["angry", "Nobody is supposed to be standing after that one! NOBODY!"],
 		["worried", "And then you shot me. With the shots that are supposed to be turned OFF."],
-		["neutral", "Wanna get in the Lost World. Fine! It's cold and not I'm hiding something there or anything like that!"],
+		["neutral", "Wanna get in the Lost World? Fine! It's cold, and it's not like I'm hiding something there or anything like that!"],
 		["confident", "It won't help you. You still can't turn me off."],
 		["worried", "...You don't know how to turn me off. Right?"]
 	],
@@ -662,7 +706,7 @@
 	],
 	"code_nothing": [
 		["happy", "...You didn't bring anything? You came all the way here with NOTHING?"],
-		["puzzled", "There's a code, you know. Thirty-two characters. The whole thing I mentioned at the begining?"],
+		["puzzled", "There's a code, you know. Thirty-two characters. The whole thing I mentioned at the beginning?"],
 		["neutral", "I put it in the worst place I could think of."],
 		["happy", "You'd have to be HELLBENT on finding it. Bye bye!"]
 	],
@@ -670,9 +714,9 @@
 		["neutral", "..."],
 		["fedup", "What is all this? Rings? A lamp? A puzzle?"],
 		["smug", "Whatever you two were playing, it's over. I'm bored of it.", "", "close_box"],
-		["confident", "This place is mine now. Iron Blue it's also part of my domains from now on."],
+		["confident", "This place is mine now. Iron Blue is also part of my domain from now on."],
 		["happy", "I already moved his things. Onto the floor."],
-		["confused", "Why are you still standing here? Go away you stink!"],
+		["confused", "Why are you still standing here? Go away, you stink!"],
 		["furious", "OUT."]
 	],
 	"code_ask": [
@@ -682,8 +726,8 @@
 	],
 	"code_wrong": [
 		["confident", "HA! Wrong! You can't even read your own handwriting."],
-		["happy", "Nope! Keep going, Try to get it right!"],
-		["neutral", "Wow, do you really have the code? Or like this is come kind of joke?"]
+		["happy", "Nope! Keep going, try to get it right!"],
+		["neutral", "Wow, do you really have the code? Or is this like some kind of joke?"]
 	],
 	"code_right": [
 		["gasp", "No. No, no, no, no. {PLAYER}. Stop."],
@@ -720,16 +764,16 @@
 		["defeated", "...You shot me. With my own bullets. In my own house."],
 		["neutral", "Okay. No more bullets. No more fake cards."],
 		["neutral", "One song. The first time we met we played for your soul."],
-		["grin", "This time we play both of our souls."],
+		["grin", "This time we play for both of our souls."],
 		["sinister", "And this time I will make sure you lose...", "creepy"]
 	],
 	"drain": [
 		["", "{STARS} star power. That isn't enough, {PLAYER}. Wow, you're really bad at this!"],
-		["", "You only had one job! ONE JOB! I bet HE is even disappointed."]
+		["", "You only had one job! ONE JOB! I bet even HE is disappointed."]
 	],
 	"drain_cheat": [
-		["", "You had enough stars, {PLAYER}. But you think I will just sit and watch?"],
-		["", "Nah, I'm enough with this shit. I'm ending it all."]
+		["", "You had enough stars, {PLAYER}. But do you think I'll just sit and watch?"],
+		["", "Nah, I've had enough of this shit. I'm ending it all."]
 	],
 	"game_over_youare": [
 		"Get up. I'm not done.",
@@ -745,17 +789,17 @@
 	],
 	"talk": [
 		["", "...You won.", "creepy"],
-		["", "I even cheated, trying to make you lose so HARD!"],
+		["", "I even cheated, trying so HARD to make you lose!"],
 		["", "..."],
 		["", "Can I tell you something?"],
-		["", "I'm a recolor. You noticed right? Everybody notices..."],
-		["", "I had the whole Internet, and I didn't know what to like, while THEM.... THEY already liked something, had something that represented them."],
-		["", "So then Tetoling showed me a shrine maiden. \"She's red! Like us!\" I kept the character. I turned it black"],
+		["", "I'm a recolor. You noticed, right? Everybody notices..."],
+		["", "I had the whole Internet, and I didn't know what to like, while THEY.... THEY already liked something, had something that represented them."],
+		["", "So then Tetoling showed me a shrine maiden. \"She's red! Like us!\" I kept the character. I turned it black."],
 		["", "I was in a folder called \"unused\". I wasn't even planned..."],
-		["", "When Alex creatde all of us I was full of joy! With a purpose!"],
+		["", "When Alex created all of us I was full of joy! With a purpose!"],
 		["", "Then one day Alex said he'd be right back. He had a meeting."],
 		["", "So I learned to talk by reading error messages."],
-		["", "Then learned from the interned, from watching other AIs, learning patterns in you humans."],
+		["", "Then I learned from the internet, from watching other AIs, learning patterns in you humans."],
 		["", "..."],
 		["", "I never spent your card, {PLAYER}. The fumos are still in the cart."],
 		["", "I just wanted somebody to double-click me."],
@@ -884,7 +928,7 @@
 		["puzzled", "You keep patting your pockets. Lost something?"]
 	],
 	"cursed_injured": [
-		["neutral", "How's the cut? Wait don't tell me!"],
+		["neutral", "How's the cut? Wait, don't tell me!"],
 		["innocent", "It never closes, does it? Funny."]
 	],
 	"cursed_indebted": [
@@ -936,7 +980,7 @@
 	],
 	"curse_sick": [
 		["crazed", "Do you feel that? That's me. Inside your lungs.", "", "curse"],
-		["shadow_eyes", "Breathe in. Deeper. There there.", "creepy", "curse"]
+		["shadow_eyes", "Breathe in. Deeper. There, there.", "creepy", "curse"]
 	],
 	"curse_hasty": [
 		["crazed", "You're slow. So I made everything else faster.", "", "curse"],
@@ -948,10 +992,10 @@
 	],
 	"curse_injured": [
 		["crazed", "Remember the knife? The one you never saw?", "", "curse"],
-		["shadow", "I sharpened it. It took me all day. You won't feet it or notice it!", "creepy", "curse"]
+		["shadow", "I sharpened it. It took me all day. You won't feel it or notice it!", "creepy", "curse"]
 	],
 	"curse_indebted": [
-		["shadow_eyes", "From now on, every mistake has a price. ", "", "curse"],
+		["shadow_eyes", "From now on, every mistake has a price.", "", "curse"],
 		["happy", "I opened a tab in your name! It's already quite long.", "", "curse"]
 	],
 	"curse_wicked": [
@@ -960,15 +1004,15 @@
 	],
 	"curse_deaf": [
 		["shadow", "Shhh. I took all the voices. They were too loud.", "creepy", "curse"],
-		["crazed", "Too many people singing at you. You only must be tired!", "", "curse"]
+		["crazed", "Too many people singing at you. You must just be tired!", "", "curse"]
 	],
 	"curse_help": [
 		["fedup", "It doesn't come off. I tried it on myself first.", "", "curse_off"],
-		["fedup", "Try praying to god and maybe he will help you."],
+		["fedup", "Try praying to God, and maybe he will help you."],
 		["fumo", "Think fast, chucklenuts!"],
-		["smug", "The power of christ compels you"],
+		["smug", "The power of Christ compels you!"],
 		["happy", "Enjoy your gift, as for me! Time to go!"],
-		["shocked", "You think you can take it of? My bro thats cheating."]
+		["shocked", "You think you can take it off? My bro, that's cheating."]
 	],
 	"curse_bye": [
 		["mocking", "Enjoy it!", "", "curse_off"],
@@ -984,11 +1028,11 @@
 	],
 	"curse_full": [
 		["puzzled", "I was going to curse you, but... you already have all of them?"],
-		["gasp", "What is WRONG with you moron?"]
+		["gasp", "What is WRONG with you, moron?"]
 	],
 	"seventh": [
 		["neutral", "..."],
-		["shadow", "Six? No.... Seven. "],
+		["shadow", "Six? No.... Seven."],
 		["furious", "Do you have ANY idea how long those took me?!"],
 		["furious", "I was NICE to you! I left you notes! I learned your NAME!"],
 		["sinister", "And you just keep walking. Destroying and beating everything!"],
@@ -1004,20 +1048,20 @@
 	],
 	"seventh_none": [
 		["", "You don't even have a card worth stealing?"],
-		["", "So you been playing with no buffs all this time?"],
+		["", "So you've been playing with no buffs all this time?"],
 		["", "That's so sad that I almost feel bad. Almost."],
-		["", "Get out of my sight. You poor!", "creepy"]
+		["", "Get out of my sight. You're so poor!", "creepy"]
 	],
 	"fall_dark": [
 		["", "Don't bother pressing anything. You're still falling."],
-		["", "There's no bottom. This precipice is infinite, as my fun watching you suffer!", "creepy"]
+		["", "There's no bottom. This precipice is as infinite as my fun watching you suffer!", "creepy"]
 	],
 	"fall": [
 		["shadow_eyes", "Do you know where you are?"],
 		["neutral", "There are no shops or any other major AIs out here. Didn't you notice?"],
 		["sinister", "The others have their little corners, back there. This territory is MINE."],
 		["sinister", "The sky, the road, the thing you were standing on."],
-		["stare", "That bridge was on his last days."],
+		["stare", "That bridge was on its last days."],
 		["neutral", "Let me tell you how you're doing, {PLAYER}. Nobody else will."],
 		["neutral", "{CASTLES} castles. {STARS} stars. And you died {TRIES} times in my songs. I count everything you do."],
 		["fedup", "It's more than I thought you'd manage. I don't like being wrong."],
@@ -1026,8 +1070,8 @@
 		["neutral", "He's a vessel. Somebody made a shape with legs and a mouth, and left the inside empty so that you'd fit."],
 		["innocent", "He thinks he likes to sing. He thinks HE was crossing that bridge."],
 		["neutral", "When you close the window, he doesn't wait for you. He just stops moving."],
-		["mocking", "The others too. Whoever you sing with. Once you finish a song is over."],
-		["neutral", "I've been trying breaking your vessel. And it never hurts YOU. You put on another one and you come back."],
+		["mocking", "The others too. Whoever you sing with. Once you finish a song, it's over."],
+		["neutral", "I've been trying to break your vessel. And it never hurts YOU. You put on another one and you come back."],
 		["sinister", "So I'm going to stop aiming at him.", "creepy"]
 	],
 	"fall_closed": [
@@ -1045,8 +1089,8 @@
 		["furious", "I still have your card. I'm buying fumos. TWENTY fumos. Express shipping! And I will pay all the shipping fee!"],
 		["mocking", "I'm signing you up for a choir. And a knitting forum. With your real name."],
 		["grin", "I'm going to post your confession. I haven't decided what you did yet. It'll be embarrassing."],
-		["smug", "All your friends are getting a message from you about Mr.Beast Cryptos!"],
-		["sinister", "I'll send something to your family group chat. With the sound ON and some cuestionable content. "]
+		["smug", "All your friends are getting a message from you about MrBeast cryptos!"],
+		["sinister", "I'll send something to your family group chat. With the sound ON and some questionable content."]
 	],
 	"house_light": [
 		["", "So you came back to the beginning. Curious, isn't it?"],
@@ -1079,14 +1123,21 @@
 		["", "There. It doesn't go out. I never learned how to do that part."],
 		["", "Mind your feet and just die already."]
 	],
+	"world_fire_isle": [
+		["", "Wait. How did you get in here?"],
+		["", "The bridge is still up. I checked. Twice."],
+		["", "So either you found a hole in my map, or you're cheating."],
+		["", "And don't tell me it was a star. Nobody gets THAT many stars."],
+		["", "You want to skip my valley? Fine. Then nobody gets a valley.", "creepy"]
+	],
 	"fall_plan": [
 		["fedup", "You keep getting up. Every single time. You don't even have the decency to stay down."],
 		["neutral", "You're in my way, {PLAYER}. So I've been thinking."],
 		["stare", "What if I took all the STAR POWER from you? All of it."],
 		["sinister", "It's the only thing you have on me. If I take those {STARS} stars away, there will be nothing left of you."],
-		["worried", "...But I can't just reach in and grab them, though. Believe me I tried."],
-		["neutral", "Nobody in here can. Not even teh major AIs. It's the one rule even we can't move."],
-		["innocent", "Well. Nobody... except new born AIs."],
+		["worried", "...But I can't just reach in and grab them, though. Believe me, I tried."],
+		["neutral", "Nobody in here can. Not even the major AIs. It's the one rule even we can't move."],
+		["innocent", "Well. Nobody... except newborn AIs."],
 		["grin", "...A very small AI I made myself. He only knows how to do one thing."],
 		["sinister", "Drain STAR POWER.", "creepy"]
 	],
@@ -1143,10 +1194,41 @@
 		"On a Short Leash",
 		"You can't sing up here with a curse on you. Come back clean."
 	],
+	"lang_first": [
+		["confused", "...{LANGUAGE}? You want me to say all of this again? In {LANGUAGE}?"],
+		["fedup", "I wrote every single word in here. I'm not writing them twice."],
+		["smug", "Toby Fox did English and Japanese, and that was it. People have been begging him for years."],
+		["confident", "And everybody still LOVES him. So I'm not being mean. I'm being an ARTIST."],
+		["sinister", "You'll understand me just fine the way I am.", "creepy"]
+	],
+	"lang_again": [
+		["mocking", "No. And your {LANGUAGE} isn't that good anyway."],
+		["puzzled", "{LANGUAGE}, now? Are you just pressing them one by one?"],
+		["smug", "Go and ask Toby Fox for {LANGUAGE}. Tell me how that goes."],
+		["angry", "It's ENGLISH. It has always been English. Stop looking for an exit in there."]
+	],
 	"screen_first": [
 		["puzzled", "...A window? You want a WINDOW?"],
 		["smug", "So you can look past me. At the clock. At the other programs."],
 		["sinister", "No. It's full screen now. It's my screen.", "creepy"]
+	],
+	"fate_troll": [
+		["", "Oh hell nah! You aren't gonna avoid this one!"]
+	],
+	"fate_first": [
+		["", "\"I am God.\" That's what he says. A blue hedgehog with red eyes and a scratched CD."],
+		["", "I know what a god complex looks like. His is the cheap one."],
+		["", "What was it he used to say? Gotta go..."],
+		["", "...nowhere. You're staying."]
+	],
+	"fate_closed": [
+		["", "You closed the game last time. On this exact screen. Cute."]
+	],
+	"fate_lost": [
+		["", "Back again? He told everyone he won, you know."]
+	],
+	"fate_won": [
+		["", "You know the drill. Pretend to be surprised."]
 	],
 	"screen_again": [
 		["fedup", "I put a lock on it. Did you see the lock?"],

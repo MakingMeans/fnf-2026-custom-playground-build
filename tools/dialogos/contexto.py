@@ -79,6 +79,15 @@ RAYMOND = [
           'Desde el cuarto, detrás suele dejar una maldición.' if n in (4, 5, 6) or n > 7 else '',
           f'-raymond castle -raymond-world world{n} -raymond-chats {n - 1}') for n in range(1, 15)
     ]),
+    ('Lo que dice de cada castillo', [
+        s(f'castle_at_world{n}', f'{lugar}: {jefa}', f'Dentro de la charla de ese castillo (sea el número que sea): tras su '
+          'primera frase (en la 2.ª, 4.ª, 6.ª, 7.ª y 8.ª charla, tras la segunda).', f'Si el castillo que se acaba de ganar es el de W{n}: {jefa}, con {cancion}.',
+          f'-raymond castle -raymond-world world{n} -raymond-chats {n - 1}')
+        for n, (lugar, jefa, cancion) in enumerate([('W1', 'Suwako', 'No Party'), ('W2', 'Satori', 'Flintstone'), ('W3', 'Cirno', 'Avulsion'), ('W4', 'Rin', 'Paranoia'),
+          ('W5', 'Sakuya', 'Found You'), ('W6', 'Youmu', 'Mondaylovania'), ('W7', 'Alice', 'Silly Billy'), ('W8', 'Nitori', 'Rempalago'), ('W9', 'Aya', 'Terminated'),
+          ('W10', 'Sanae', 'SteamUnlocked'), ('W11', 'Yuyuko', 'Bonetravaganza'), ('W12', 'Kaguya', 'Trick or Trouble'), ('W13', 'Utsuho', 'Let There Be Light'),
+          ('W14', 'Remilia', 'Triple Trouble')], 1)
+    ]),
     ('Cartas que deja en su carpeta', [
         s(f'note_{n}', f'Carta {n}', f'El archivo de texto que deja en VERY_IMPORTANT_STUFF con la charla del {n}.º castillo. La primera línea es el nombre del archivo.',
           'Si no puede saber un dato del PC (por ejemplo {DOWNLOADS}), esa línea no se escribe.', '', 'seguidas', 'archivo') for n in range(1, 15)
@@ -109,7 +118,9 @@ RAYMOND = [
     ] + [
         s('cursed_many', 'Llevas tres o más', 'Al empezar la charla de un castillo, en vez de las anteriores.', 'Con tres maldiciones o más encima.', '', 'azar'),
     ]),
-    ('Te quita la pantalla completa', [
+    ('Te quita la pantalla completa y el idioma', [
+        s('lang_first', 'Intentas cambiar el idioma', 'Al elegir en Opciones un idioma que no sea el inglés, la primera vez. No deja, y la lista vuelve al inglés. {LANGUAGE} es el que se ha elegido, en inglés.', 'Las amenazas de después de estas son las mismas que las de la pantalla completa.', '-practice -raymond-phase 9 -options language'),
+        s('lang_again', 'Pruebas con otro idioma', 'De la segunda a la quinta vez que se intenta, una cada vez y en este orden.', '', '', 'orden'),
         s('screen_first', 'Intentas quitar la pantalla completa', 'Al desactivarla en las opciones, la primera vez. Cuando la pantalla ya es suya, no deja.', ''),
         s('screen_again', 'Lo intentas otra vez', 'La segunda y la tercera vez que se intenta, una cada vez y en este orden.', '', '', 'orden'),
         s('threats', 'Amenazas', 'Desde la cuarta vez que se intenta, una cada vez y en este orden; al acabarse, vuelve a la primera.', '', '', 'orden'),
@@ -127,8 +138,10 @@ RAYMOND = [
         s('fall_buggy_back', 'Cerraste el juego en mitad de Star Gamble', 'Al volver a abrirlo. Después, Star Gamble desde el principio.', '', '', caja='caida'),
     ]),
     ('El incendio de W13', [
-        s('world_fire', 'Se harta de que llegues tan lejos', 'En W13, al ir hacia Thermal Shock o de la estrella a Hellbent (lo que pase primero), con el volcán apagado: habla ella, sin dibujo ni nombre: solo el color de su letra y su voz. Al acabar empieza el fuego.',
+        s('world_fire', 'Se harta de que llegues tan lejos', 'En W13, al ir hacia Thermal Shock, con el volcán apagado: habla ella, sin dibujo ni nombre: solo el color de su letra y su voz. Al acabar empieza el fuego.',
           'Una sola vez, después de la caída del puente.', '-practice -overworld world13 -event ray', caja='casa'),
+        s('world_fire_isle', 'Entras por la estrella, sin el incendio', 'En W13, si se llega por el Star Road y se va de la estrella a Hellbent con el volcán apagado: cree que haces trampa. Va en vez de «Se harta de que llegues tan lejos»; después, el mismo fuego.',
+          'Una sola vez, y solo si el incendio no ha pasado aún.', '-practice -overworld world13 -event ray -event-isle', caja='casa'),
         s('world_fire_end', 'Ya no se apaga', 'Con el mundo entero ardiendo. Se queda así para siempre.', '', '-practice -overworld world13 -event ray', caja='casa'),
     ]),
     ('La entrada de Hakurei II (Lost World)', [
@@ -142,6 +155,14 @@ RAYMOND = [
     ('La luz de casa (W1)', [
         s('house_light', 'La luz de casa', 'En W1, al volver andando desde W3X: atardece, se enciende la ventana de la casa y habla ella, sin dibujo ni nombre: solo el color de su letra y su voz.',
           'Una sola vez.', '-practice -overworld world1 -event w1', caja='casa'),
+    ]),
+    ('Entre Fate y Gotta Go (Star Road)', [
+        s('fate_troll', 'No te escapas de esta', 'Al ganar Fate por primera vez en el nodo 5 del Star Road, sobre el falso pantallazo azul: solo el cuadro de texto, sin ella. Detrás va «La primera vez, detrás». Al cerrarlo suena la vida extra de Touhou, la cuenta sube y empieza Gotta Go.',
+          'Solo la primera vez; en Freeplay no sale.', '-practice -song fate -level worlds::ws-5 -at 262 -botplay', caja='voz'),
+        s('fate_first', 'La primera vez, detrás', 'Seguido de «No te escapas de esta».', 'Solo la primera vez.', '-practice -song fate -level worlds::ws-5 -at 262 -botplay', caja='voz'),
+        s('fate_closed', 'La última vez cerraste el juego ahí', 'En ese mismo sitio, al volver a ganar Fate.', 'Si se cerró el juego con su cuadro delante.', '', caja='voz'),
+        s('fate_lost', 'Perdiste Gotta Go', 'En ese mismo sitio, al volver a ganar Fate.', 'Si se perdió Gotta Go o se salió de ella.', '', caja='voz'),
+        s('fate_won', 'Ya le ganaste', 'En ese mismo sitio, al volver a ganar Fate.', 'Si ya se ganó Gotta Go.', '', caja='voz'),
     ]),
     ('Final: Broken Reality', [
         s('stranger', 'No os conocéis', 'Delante de la primera escena del final.', 'Solo en partidas antiguas que nunca pasaron por la primera sesión.'),
@@ -264,17 +285,40 @@ ACTOS_TIENDA = {
 CHARLA_OTRA_VEZ = ('Cerraste en mitad de una charla de archivos', 'Al volver a abrir el juego: si es quien recibe, lo dice antes de repetir la charla.', 'Si se cerró el juego en mitad de una charla entre dos archivos.')
 
 # ---------------------------------------------------------------------------------------------- mischief.json
-# la carrera del final de Hakurei II (data/raymond/marisa.json)
+# MariSAD (data/raymond/marisa.json): las dos carreras y la pelea. Lo que dice al verte va por encuentros, no por niveles: a Hakurei II se puede llegar sin pasar por The Uprising
 MARISA = [
-    s('race_challenge', 'Marisa te reta', 'Después de Raymond, al llegar a la puerta: le salen alas, se va volando y cae Marisa del cielo. Al acabar empieza la carrera. Cada frase puede llevar una postura: idle, front, back, up, duck o point.',
+    s('meet_uprising', 'MariSAD se presenta', 'The Uprising, antes del castillo de W1X: Raymond acaba de decir que ha hecho a alguien, y ella cae del cielo. Cada frase puede llevar una postura: idle, front, back, up, duck o point.',
+      'Si aún no la has visto en ningún otro nivel.', '-practice -platform uprising -platform-at 353 -marisad 0', caja='voz'),
+    s('remote_take', 'Le coge el mando a Raymond', 'The Uprising, la primera vez: después de presentarse, se gira hacia Raymond.', 'Si aún no la has visto en ningún otro nivel.', '-practice -platform uprising -platform-at 353 -marisad 0 -suit black', caja='voz'),
+    s('remote_keep', 'Y no se lo devuelve', 'The Uprising, la primera vez: contesta a Raymond.', 'Si aún no la has visto en ningún otro nivel.', '-practice -platform uprising -platform-at 353 -marisad 0 -suit black', caja='voz'),
+    s('engine_go', 'A sus marcas', 'The Uprising: con las trampas ya encendidas y Raymond fuera. Después empieza la carrera.', 'En cada visita al nivel.', '-practice -platform uprising -platform-at 353 -marisad 0', caja='voz'),
+    s('meet_hakurei', 'MariSAD se presenta en Hakurei II', 'Al caer del cielo, delante de «MariSAD te reta».', 'Si llegas a Hakurei II sin haberla visto en The Uprising.', '-practice -platform hakurei -platform-race scene -marisad 0', caja='voz'),
+    s('meet_again', 'Ya os conocéis', 'Al caer del cielo, en la segunda carrera (la que toque), en vez de presentarse.', 'Si ya la has visto en otro nivel y no la has vencido.', '-practice -platform hakurei -platform-race scene -marisad 1', caja='voz'),
+    s('meet_after', 'Una carrera después de vencerla', 'Al caer del cielo, en vez de presentarse.', 'Si ya la has vencido en el Black Switch.', '-practice -platform uprising -platform-at 353 -marisad 2', caja='voz'),
+    s('race_challenge', 'MariSAD te reta', 'Hakurei II, después de Raymond, al llegar a la puerta: le salen alas, se va volando y cae MariSAD del cielo. Al acabar empieza la carrera. Cada frase puede llevar una postura: idle, front, back, up, duck o point.',
       'Una vez por visita al nivel: al caer o perder no se repite.', '-practice -platform hakurei -platform-race scene', caja='voz'),
-    s('race_lost', 'Marisa gana la carrera', 'Ya con la puerta aplastada. Una sola frase, que pasa sola al segundo y medio, y se vuelve a la salida.', 'Cada vez que ella llega antes. No repite hasta que las ha dicho todas.',
+    s('race_lost', 'MariSAD gana la carrera', 'Ya con la puerta aplastada. Una sola frase, que pasa sola al segundo y medio, y se vuelve a la salida.', 'Cada vez que ella llega antes. No repite hasta que las ha dicho todas.',
       '-practice -platform hakurei -platform-race', 'azar', 'voz'),
+    s('boss_take', 'Coge el interruptor', 'Black Switch, al llegar: con el interruptor encima de la cabeza, antes de tirarlo.', 'Una vez por visita al nivel, hasta vencerla. Si pierdes la pelea, no se repite.', '-practice -platform test_boss', caja='voz'),
+    s('boss_start', 'Empieza la pelea', 'Black Switch: ya lo ha tirado. Al acabar caen los pilares y suena su música.', 'Si ella nunca te ha ganado una carrera.', '-practice -platform test_boss -suit black', caja='voz'),
+    s('boss_start_score', 'Empieza la pelea (con sus cuentas)', 'Black Switch: en vez de la anterior. {N} son las carreras que lleváis y {M} las que ha ganado ella.', 'Si te ha ganado alguna carrera.', '-practice -platform test_boss -suit black', caja='voz'),
+    s('boss_got', 'Te da un golpe', 'En la pelea, encima de ella, sin parar nada.', 'Más o menos la mitad de las veces que te toca. Una al azar.', '-practice -platform test_boss -suit black', 'azar'),
+    s('boss_eat', 'Se come la seta', 'En la pelea, encima de ella.', 'Cuando la alcanza antes que tú. Una al azar.', '-practice -platform test_boss -suit black', 'azar'),
+    s('boss_half', 'A media vida', 'En la pelea, encima de ella.', 'Al quinto pisotón. Una al azar.', '-practice -platform test_boss -suit black', 'azar'),
+    s('boss_retry', 'Vuelves a intentarlo', 'En la pelea, encima de ella, al volver a empezar. {N} son las veces que has caído ante ella.', 'Después de perder. Una al azar.', '-practice -platform test_boss -suit black', 'azar'),
+    s('boss_beaten', 'La has vencido', 'Black Switch: quemada, antes de irse corriendo a entrenar. Posturas: burnt, hat, idle, front, back, duck o point.', 'Una vez: después el interruptor vuelve a caer.', '-practice -platform test_boss', caja='voz'),
 ]
 
-# lo que hace Raymond en los castillos de plataformas (data/raymond/castles.json): de momento solo en los niveles de prueba
+# lo que hace Raymond en los castillos de plataformas (data/raymond/castles.json). El fuego y el puente, de momento solo en los niveles de prueba
 CASTILLOS = [
-    s('engine', 'Enciende las trampas', 'The Uprising, cuando esté su nivel: colgada de la cuerda del motor, antes de tirar.', 'Una vez por partida.', '-practice -platform test_engine', caja='voz'),
+    s('engine_race', 'Presenta a MariSAD', 'The Uprising: aparece de golpe delante de BF. Después cae ella y se presenta.', 'Si aún no has visto a MariSAD.', '-practice -platform uprising -platform-at 353 -marisad 0', caja='voz'),
+    s('engine_race_again', 'Trae otra vez a MariSAD', 'The Uprising: en vez de la anterior.', 'Si ya la has visto en Hakurei II o la has vencido.', '-practice -platform uprising -platform-at 353 -marisad 1', caja='voz'),
+    s('suit_hakurei', 'No os conocíais', 'Hakurei II, si es la primera vez que la ves: Raymond vuelve a aparecer, extrañada, antes de dejarte elegir el traje.', 'Si no la has visto en The Uprising.', '-practice -platform hakurei -platform-race scene -marisad 0', caja='voz'),
+    s('suit_offer', 'Te deja elegirle el traje', 'El primer encuentro (The Uprising o Hakurei II): delante de los cinco trajes.', 'Una sola vez por partida.', '-practice -platform uprising -platform-at 353 -marisad 0', caja='voz'),
+    s('suit_sure', 'Pregunta si estás seguro', 'Al señalar un traje. Debajo, YES y NO.', 'Una sola vez por partida (otra, si dices que no).', '-practice -platform uprising -platform-at 353 -marisad 0', caja='voz'),
+    s('engine_remote', 'Contesta a MariSAD', 'The Uprising, la primera vez: cuando ella dice que le ha cogido el mando.', 'Si aún no la has visto en ningún otro nivel.', '-practice -platform uprising -platform-at 353 -marisad 0 -suit black', caja='voz'),
+    s('engine_order', 'Le manda encender las trampas', 'The Uprising: después de lo que dice MariSAD. Ella se cuelga de la cuerda del motor.', 'En cada visita al nivel.', '-practice -platform uprising -platform-at 353', caja='voz'),
+    s('engine', 'Enciende las trampas (sin carrera)', 'Ella misma, colgada de la cuerda del motor, antes de tirar. Ya no sale en el juego: The Uprising lleva las tres de arriba.', 'Solo en el nivel de prueba.', '-practice -platform test_engine', caja='voz'),
     s('fire', 'El incendio', 'Cataclysm, cuando esté su nivel: antes de tirar la antorcha.', 'Una vez por partida.', '-practice -platform test_fire', caja='voz'),
     s('bridge', 'Corta el puente', 'World of Chaos, cuando esté su nivel: al otro lado del puente, antes de cortarlo.', 'Una vez por partida.', '-practice -platform test_bridge', caja='voz'),
 ]
@@ -371,22 +415,136 @@ DANMAKU_CAMPOS = [('place', 'El sitio, en su rótulo'), ('subtitle', 'Bajo el t�
 # ---------------------------------------------------------------------------------------------- almas (codes.json)
 ALMAS = {'patience': 'Paciencia', 'kindness': 'Amabilidad', 'integrity': 'Integridad', 'perseverance': 'Perseverancia', 'bravery': 'Valentía', 'justice': 'Justicia'}
 
-# ---------------------------------------------------------------------------------------------- escrito en el codigo: solo lectura
-# (grupo, momento, titulo, quien habla, cuando, condicion, archivo .hx, que textos, para verlo). `que`: ver sacar_del_codigo en tools/dialogos.py
-CODIGO = [
-    ('mapa', 'Eventos del mapa', 'La cereza', 'femme', 'En W5, al ir de Prey al bar: el mundo se tambalea y la mano de Infemme levanta a BF creyendo que es una cereza.', 'Una sola vez.', 'objects/events/CherryHand.hx', 'for', '-practice -overworld world5 -event w5'),
-    ('mapa', 'Eventos del mapa', 'Código de vestimenta', 'tetoling', 'En W6, al ir de Bad Apple a la tienda: Tetoling pone taladros a los árboles, al castillo y a BF.', 'Una sola vez.', 'objects/events/DressCode.hx', 'line', '-practice -overworld world6 -event w6'),
-    ('mapa', 'Eventos del mapa', 'Los decorados', 'phanes', 'En W8, al pasar de Larping the Rooms: las palmeras caen como cartón, Spongephanes grita y todo se levanta.', 'Una sola vez.', 'objects/events/CardboardSet.hx', 'for', '-practice -overworld world8 -event w8'),
-    ('almas', 'Lo que contestan', 'La voz se corta', 'alma', 'Al volver al mapa después de ganar una canción en SOUL.', 'Si se fallaron más de 5 flechas negras.', 'substates/SoulTalkSubState.hx', 'lista:lines = lost', ''),
-    ('resto', 'Avisos', 'BEFORE YOU START', 'nadie', 'Antes que nada, la primera vez que se abre el juego: aceptar o cerrar.', 'Una sola vez.', 'states/NoticeState.hx', 'lista:TEXT', '-practice -title -notice'),
-    ('resto', 'Tutoriales del mapa', 'Los once tutoriales', 'nadie', 'En el mapa, cada uno la primera vez que hace falta (el mapa, estrellas, cartas, objetos, castillos, maldiciones, tiendas, key items, lista de niveles, remixes y mapa del mundo). Se releen en HELP.', '', 'substates/OverworldTutorialSubState.hx', 'casos', '-practice -overworld world1 -tutorial 1'),
-    ('resto', 'Tutoriales del mapa', 'Lo que dice HELP de cada uno', 'nadie', 'En el inventario del mapa, en HELP, al pasar por cada tutorial ya visto.', '', 'substates/OverworldTutorialSubState.hx', 'lista:ABOUT', ''),
+# ---------------------------------------------------------------------------------------------- game_lines.json: lo que antes estaba escrito en el codigo
+# (clave, grupo, momento, titulo, quien habla, cuando, condicion, para verlo, como). `como`: None, siempre las mismas lineas; 'libre', se pueden anadir y quitar;
+# una lista, lo que es cada una (tambien fijas)
+AYUDA = ['El mapa', 'Canciones y estrellas', 'Cartas y bloques', 'Objetos', 'Castillos', 'Maldiciones', 'Tiendas', 'Key items', 'Lista de niveles', 'Remixes', 'Mapa del mundo']
+_TUTO = 'En el mapa, en el tutorial de {}, la primera vez que hace falta. Se relee en HELP. Esta letra no tiene comas ni dos puntos, y los saltos de línea son los que se ven.'
+def _hoja(clave, titulo, tuto, set_, n):
+    return ('tutorial_' + clave, 'resto', 'Tutoriales del mapa', titulo, 'nadie', _TUTO.format(tuto), '', f'-practice -overworld world1 -tutorial-set {set_} -tutorial {n}', None)
+def _pieza(clave, titulo, n):
+    return ('piece_' + clave, 'resto', 'Plataformas: cada pieza, la primera vez', titulo, 'nadie', 'Un cuadro al acercarte a la primera, en el nivel que sea. Se va al usarla bien. La lista entera, en la pausa.',
+            'Una vez por partida (otra, si caes tres veces en ella).', '', ['Nombre', 'La frase', 'Junto a las teclas'][:n])
+
+# ---------------------------------------------------------------------------------------------- descriptions.json: nombre y descripcion de cada cosa (28/12/2026)
+# (grupo, momento, titulo, cuando, si, juego, caja, que ids: los que casen y no esten ya en una de antes)
+_DOS = ' Primero el nombre y debajo lo que hace. Los saltos de línea son los que se ven.'
+_LOGRO = 'En ACHIEVEMENTS, y en el aviso de arriba al conseguirlo (ahí el juego parte solo las líneas).' + _DOS
+_VER = '-practice -achievements -all'
+DESCRIPCIONES = [
+    ('cards', 'Cartas, objetos y maldiciones', 'Las ocho cartas', 'En CARDS, en el inventario del mapa; en Freeplay, y al pulsar su interruptor.' + _DOS, 'Solo describe la carta: lo que hace de verdad está en el juego.', '', 'carta', None),
+    ('items', 'Cartas, objetos y maldiciones', 'Los objetos únicos', 'En ITEMS y al recibirlos: los que da un nivel, uno de cada.' + _DOS, 'Solo describe el objeto: lo que hace de verdad está en el juego.', '', 'objeto',
+     'one_up|sunky|tarnished|paracetamol|tsundere|butcher|ham_|bible|rosary|old_ring|task_|cold_|dark_|security|stale|glow|real_|papyrus|cirno|moon_|pet_|leek|catnip|cat_ears|return|wind_|ice_|lemon'),
+    ('items', 'Cartas, objetos y maldiciones', 'Los objetos de las tiendas', 'En ITEMS y al recibirlos: los que se compran una y otra vez. Lo que pone al comprarlos es otro texto (Objetos de las tiendas).' + _DOS,
+     'Solo describe el objeto: lo que hace de verdad está en el juego.', '', 'objeto', None),
+    ('keys', 'Cartas, objetos y maldiciones', 'Los key items', 'En KEY ITEMS, en el inventario del mapa, y al recibirlos.' + _DOS, '', '', 'objeto', None),
+    ('curses', 'Cartas, objetos y maldiciones', 'Las maldiciones', 'En CURSES, en el inventario; cuando te cae, y en PRAY, en las tiendas (ahí «Curse of the Blind» sale como «The Blind»).' + _DOS, '', '-practice -overworld world1 -cursed blind -inventory curse:0', 'maldicion', None),
+    ('achievements', 'Logros', 'Los de cada mundo', _LOGRO, 'Castillo, todas las estrellas, danmaku sin que te den y danmaku sin bombas.', _VER, 'logro', 'world'),
+    ('achievements', 'Logros', 'Star power', _LOGRO, 'El número tiene que ser el de siempre: es el que pide.', _VER, 'logro', 'star_power'),
+    ('achievements', 'Logros', 'Morir', _LOGRO, 'El número tiene que ser el de siempre: es el que pide.', _VER, 'logro', 'death_|vocaloid_'),
+    ('achievements', 'Logros', 'Raymond y los finales', _LOGRO, 'Escondidos hasta que se consiguen.', _VER, 'logro', 'raymond_'),
+    ('achievements', 'Logros', 'Canciones, mapa y lo demás', _LOGRO, '', _VER, 'logro', None),
 ]
-PAGINAS = [
-    ('La web de Raymond', 'raymond', 'Al abrir su tienda desde el juego: portada, tarjetas, ayuda, galería, libro de visitas y «about us».', 'art/raymond/shop.html'),
-    ('Los ocho candados', 'gaster', 'Al resolver los candados del TASK KILLER, dentro del programa de Raymond.', 'art/raymond/arg.html'),
-    ('build_ritual.txt y las hojas rotas', 'gaster', 'Los archivos que aparecen en VERY_IMPORTANT_STUFF al escribir el código ARG_SYBER.', 'source/backend/TaskKiller.hx'),
+
+LINEAS = [
+    ('event_cherry', 'mapa', 'Eventos del mapa', 'La cereza', 'femme', 'En W5, al ir de Prey al bar: el mundo se tambalea y la mano de Infemme levanta a BF creyendo que es una cereza.', 'Una sola vez.', '-practice -overworld world5 -event w5', 'libre'),
+    ('event_dress', 'mapa', 'Eventos del mapa', 'Código de vestimenta', 'tetoling', 'En W6, al ir de Bad Apple a la tienda: Tetoling pone taladros a los árboles, al castillo y a BF. Los pone después de la segunda.', 'Una sola vez.', '-practice -overworld world6 -event w6', 'libre'),
+    ('event_cardboard', 'mapa', 'Eventos del mapa', 'Los decorados', 'phanes', 'En W8, al pasar de Larping the Rooms: las palmeras caen como cartón, Spongephanes grita y todo se levanta.', 'Una sola vez.', '-practice -overworld world8 -event w8', 'libre'),
+    ('soul_lost', 'almas', 'Lo que contestan', 'La voz se corta', 'alma', 'Al volver al mapa después de ganar una canción en SOUL.', 'Si se fallaron más flechas negras de la cuenta.', '', 'libre'),
+    ('soul_menu', 'almas', 'Lo que contestan', 'En el menú de antes de la canción', 'nadie', 'En la hoja SOUL del menú previo de una canción con alma.', '', '', ['Título', 'La misión', 'Sin la carta negra puesta', 'Si ya contestó', 'Si aún no ha contestado']),
+    ('notice', 'resto', 'Avisos', 'BEFORE YOU START', 'nadie', 'Antes que nada, la primera vez que se abre el juego: aceptar o cerrar. Las vacías separan. Tiene que seguir diciendo la verdad de lo que hace el juego.', 'Una sola vez.', '-practice -title -notice', None),
+    ('help', 'resto', 'Tutoriales del mapa', 'Lo que dice HELP de cada uno', 'nadie', 'En el inventario del mapa, en HELP, al pasar por cada tutorial ya visto.', '', '', AYUDA),
+    ('help_unseen', 'resto', 'Tutoriales del mapa', 'HELP: el que no se ha visto', 'nadie', 'En HELP, al pasar por un tutorial que aún no ha salido.', '', '', None),
+    _hoja('welcome', 'El mapa, 1: bienvenida', 'EL MAPA', 1, 0), _hoja('controls', 'El mapa, 2: las teclas', 'EL MAPA', 1, 1), _hoja('map', 'El mapa, 3: los niveles', 'EL MAPA', 1, 2), _hoja('explore', 'El mapa, 4: explorar e inventario', 'EL MAPA', 1, 3),
+    _hoja('before', 'Estrellas, 1: antes de una canción', 'CANCIONES Y ESTRELLAS', 2, 0), _hoja('stars', 'Estrellas, 2', 'CANCIONES Y ESTRELLAS', 2, 1),
+    ('tutorial_power', 'resto', 'Tutoriales del mapa', 'Estrellas, 3: star power', 'nadie', _TUTO.format('CANCIONES Y ESTRELLAS'), '', '-practice -overworld world1 -tutorial-set 2 -tutorial 2', ['Primera', 'Segunda', 'Tercera, si ya se conoce a Raymond', 'Tercera, si no']),
+    _hoja('cards', 'Cartas', 'CARTAS Y BLOQUES', 3, 0), _hoja('blocks', 'Bloques', 'CARTAS Y BLOQUES', 3, 1), _hoja('items', 'Objetos', 'OBJETOS', 4, 0), _hoja('castles', 'Castillos', 'CASTILLOS', 5, 0), _hoja('curses', 'Maldiciones', 'MALDICIONES', 6, 0),
+    _hoja('shops', 'Tiendas', 'TIENDAS', 7, 0), _hoja('keys', 'Key items', 'KEY ITEMS', 8, 0), _hoja('levels', 'La lista de niveles', 'LISTA DE NIVELES', 9, 0), _hoja('remixes', 'Remixes', 'REMIXES', 10, 0),
+    _hoja('atlas', 'El mapa del mundo, 1', 'MAPA DEL MUNDO', 11, 0), _hoja('atlas_keys', 'El mapa del mundo, 2: las teclas', 'MAPA DEL MUNDO', 11, 1), _hoja('atlas_route', 'El mapa del mundo, 3: la ruta', 'MAPA DEL MUNDO', 11, 2), _hoja('atlas_marks', 'El mapa del mundo, 4: las marcas', 'MAPA DEL MUNDO', 11, 3),
+    _pieza('walljump', 'Salto en la pared', 3),
+    _pieza('plank', 'Plataforma que se atraviesa', 3),
+    _pieza('spring', 'Muelle', 3),
+    _pieza('wallspring', 'Muelle de pared', 3),
+    _pieza('check', 'Punto de control', 2),
+    _pieza('key', 'Llave y puerta', 2),
+    _pieza('touch', 'Círculos y compuerta', 2),
+    _pieza('crystal', 'Cristal', 3),
+    _pieza('bubble', 'Burbuja', 3),
+    _pieza('feather', 'Pluma', 3),
+    _pieza('zip', 'Bloque de inercia', 3),
+    _pieza('mover', 'Bloque con flecha', 3),
+    _pieza('cloud', 'Nube azul', 3),
+    _pieza('puff', 'Nube rosa', 3),
+    _pieza('crumble', 'Suelo que se cae', 2),
+    _pieza('creep', 'Zarzas negras', 2),
+    _pieza('fall', 'Bloque que cae', 2),
+    _pieza('log', 'Tronco', 2),
+    _pieza('skewer', 'Pilar de pinchos', 2),
+    _pieza('press', 'Bloque con cara', 2),
+    _pieza('beat', 'Bloques con la música', 3),
+    _pieza('switch', 'Bloques de interruptor', 2),
+    _pieza('wind', 'Corriente de aire', 3),
+    ('platform_rows', 'resto', 'Plataformas', 'El menú de pausa', 'nadie', 'La pausa de un nivel de plataformas.', 'En cada pausa.', '-practice -platform w1 -platform-pause 2', ['Seguir', 'Al principio', 'La lista de piezas', 'Salir']),
+    ('platform_labels', 'resto', 'Plataformas', 'Dos títulos', 'nadie', 'El de la lista de piezas (en la pausa) y el del selector de traje de MariSAD.', '', '', ['La lista de piezas', 'El traje']),
+    ('switch_done', 'resto', 'Plataformas', 'El interruptor ya pulsado', 'nadie', 'Al volver a un nivel de plataformas cuyo interruptor ya pulsaste. {CARD} es la carta.', 'En cada visita.', '-practice -platform w1 -platform-again', ['El cuadro', 'Debajo']),
+    ('switch_got', 'resto', 'Plataformas', 'Al pulsar el interruptor', 'nadie', 'El cuadro de la carta que da. {CARD} es la carta; en medio va su descripción.', 'La primera vez, la primera línea; si ya la tenías, la segunda.', '-practice -platform w1 -platform-win 3', ['Si es nueva', 'Si ya la tenías', 'Abajo']),
+    ('platform_black', 'resto', 'Plataformas', 'Los bloques negros huecos', 'nadie', 'Cataclysm, a la segunda caída si no tienes puesto el interruptor negro.', 'Cada vez.', '-practice -platform cataclysm', ['El aviso']),
+    ('got_note', 'resto', 'Cuadros de los objetos', 'Encuentras una nota', 'nadie', 'Al volver al mapa con una nota de código.', '', '', ['Título', 'Texto']),
+    ('got_key', 'resto', 'Cuadros de los objetos', 'Recibes un key item', 'nadie', 'Al volver al mapa con un key item.', '', '', ['Título', 'Texto']),
+    ('got_item', 'resto', 'Cuadros de los objetos', 'Recibes un objeto', 'nadie', 'Al volver al mapa con el premio de una canción.', '', '', ['Título', 'Texto']),
+    ('got_full', 'resto', 'Cuadros de los objetos', 'El objeto te espera', 'nadie', 'Al ganar un objeto con la bolsa llena y dejarlo en el nodo.', '', '', ['Título', 'Texto']),
+    ('got_egg', 'resto', 'Cuadros de los objetos', 'El huevo de Yoshi se abre', 'nadie', 'Al ganar la tercera canción con el huevo puesto.', '', '', ['Título', 'Texto']),
+    ('bag_full', 'resto', 'Cuadros de los objetos', 'La bolsa está llena', 'nadie', 'Al ganar un objeto con ocho en la bolsa: elegir cuál se tira.', '', '-practice -overworld world1 -itemfull green_tea', ['Título', 'Debajo', 'La pregunta', 'Bajo la pregunta', 'Bajo el premio']),
+    ('bag_empty', 'resto', 'Inventario', 'La bolsa está vacía', 'nadie', 'En ITEMS, sin objetos.', '', '', ['Título', 'Texto']),
+    ('no_keys', 'resto', 'Inventario', 'Sin key items', 'nadie', 'En KEY ITEMS, sin ninguno.', '', '', ['Título', 'Texto']),
+    ('card_foot', 'resto', 'Inventario', 'Al pie de las cartas', 'nadie', 'En CARDS.', '', '', ['Una carta que aún no se tiene', 'La que se quedó Raymond (sigue quién la devuelve)', 'Sin el hueco de carta comprado']),
+    ('item_foot', 'resto', 'Inventario', 'Al pie de un objeto', 'nadie', 'En ITEMS, al pasar por un objeto.', '', '', ['Si es único', 'Lo que vale', 'Con la maldición del mendigo', 'El huevo de Yoshi, puesto', 'Un objeto puesto']),
+    ('ask_use', 'resto', 'Inventario', 'Usar un objeto', 'nadie', 'Al elegir un objeto de canción.', '', '', ['La pregunta', 'Debajo', 'Tras el aviso de un objeto con pega']),
+    ('ask_egg', 'resto', 'Inventario', 'Usar el huevo de Yoshi', 'nadie', 'Al elegir el huevo.', '', '', ['La pregunta', 'Debajo']),
+    ('ask_open', 'resto', 'Inventario', 'Abrir el bloque «?»', 'nadie', 'Al elegir el bloque.', '', '', ['La pregunta', 'Debajo', 'Lo que había']),
+    ('ask_balloon', 'resto', 'Inventario', 'Usar el globo P', 'nadie', 'Al elegir el globo.', '', '', ['La pregunta', 'Debajo']),
+    ('ask_here', 'resto', 'Inventario', 'Usar un objeto del mapa', 'nadie', 'Al elegir un objeto que se gasta en el mapa.', '', '', ['La pregunta', 'Debajo']),
+    ('ask_drop', 'resto', 'Inventario', 'Tirar un objeto', 'nadie', 'Al querer tirarlo.', '', '', ['La pregunta', 'Detrás, si está puesto', 'Debajo, si está puesto', 'Debajo, si es único', 'Debajo, si es corriente']),
+    ('item_warning', 'resto', 'Inventario', 'Avisos antes de ponerse uno', 'nadie', 'En ITEMS, al ir a usar un objeto que no va a servir o que va a doler. Una línea cada uno.', 'Solo con esa carta puesta, o con dos o más Skull.', '', ['Varios Skull', 'Lo tapa la morada', 'Paracetamol con la morada', 'Ya lo hace la café', 'Ya lo hace la roja', 'Ya lo hace la azul']),
+    ('no_use', 'resto', 'Inventario', 'No se puede usar', 'nadie', 'Al elegir un objeto que ahora no vale.', '', '', ['Aquí no', 'Ya está puesto', 'Debajo de ese', 'Ya hay tres', 'Debajo de ese']),
+    ('curse_foot', 'resto', 'Maldiciones y ofrendas', 'Al pie de una maldición', 'nadie', 'En CURSES, al pasar por una maldición.', '', '-practice -overworld world1 -cursed blind -inventory curse:0', ['La del ladrón: qué carta tiene', 'Cómo se quita con una ofrenda']),
+    ('offer_none', 'resto', 'Maldiciones y ofrendas', 'Nada que ofrecer', 'nadie', 'Al ofrecer con la bolsa vacía.', '', '', ['Título', 'Texto']),
+    ('offer_item', 'resto', 'Maldiciones y ofrendas', 'Al elegir la ofrenda', 'nadie', 'Al pasar por cada objeto que se puede ofrecer.', '', '-practice -overworld world1 -cursed blind -items green_tea,cold_lasagna -inventory curse:0:offer', ['Si es único', 'Al pie, si es único', 'Si es corriente', 'Al pie, si es corriente', 'Si está puesto']),
+    ('offer_ask', 'resto', 'Maldiciones y ofrendas', 'La pregunta de la ofrenda', 'nadie', 'Antes de entregarlo.', '', '-practice -overworld world1 -cursed blind -items cold_lasagna -inventory curse:0:ask', ['La pregunta', 'Si es único', 'Si es único, en azul', 'Si es corriente']),
+    ('offer_end', 'resto', 'Maldiciones y ofrendas', 'Cómo acaba la ofrenda', 'nadie', 'Después de entregarlo.', '', '-practice -overworld world1 -cursed blind -items green_tea -inventory curse:0:do', ['Mientras se espera', 'Sale bien', 'Debajo de ese', 'Sale mal', 'Debajo de ese', 'Si quedan objetos', 'Si no quedan']),
+    ('curse_hint', 'raymond', 'Maldiciones', 'Bajo la maldición que cae', 'nadie', 'En la ficha de la maldición, cuando Raymond la echa.', '', '', None),
+    ('phanes_dare', 'tiendas', 'Spongephanes · W8', 'Su reto, en el escenario', 'phanes', 'En el cartel de su reto, hasta que se le gana.', '', '', None),
+    ('quiz_again', 'tiendas', 'Tetoling · W6', 'Su examen, suspendido', 'tetoling', 'Al acabar el examen sin llegar a las que hacen falta.', '', '', None),
+    ('blackened_lies', 'resto', 'En las canciones', 'Las mentiras de Blackened (W13)', 'nadie', 'En los dos debates en rojo, una cada vez, por orden: hay que responder con ESPACIO.', '', '-practice -song blackened -botplay', 'libre'),
+    ('mesmerizer', 'resto', 'En las canciones', 'Las preguntas de Mesmerizer (W14)', 'nadie', 'Por cada dibujo del vídeo sale una de sus tres preguntas. La respuesta buena es siempre la del mismo sitio.', '', '-practice -song mesmerizer -botplay', 'quiz'),
+    ('bad_luck', 'resto', 'En las canciones', 'El espejo roto de Yourself (Star Road)', 'nadie', 'Al séptimo fallo ante el espejo: el rótulo de arriba, unos segundos.', '', '-practice -song yourself', None),
+    ('hakurei', 'resto', 'En las canciones', 'Reimu y Flandre en Hakurei II', 'nadie', 'Durante la canción, en los cuadros de las dos. Los textos son los del mod original.', '', '-practice -song hakurei-ii -botplay', ['Reimu', 'Reimu', 'Reimu', 'Reimu', 'Reimu', 'Flandre', 'Reimu', 'Flandre', 'Reimu', 'Flandre']),
+    ('card_file_top', 'raymond', 'Archivos que deja en el PC', 'El archivo de la tarjeta, arriba', 'nadie', 'En VERY_IMPORTANT_STUFF, encima de los datos de la tarjeta (que son inventados y no se cambian aquí).', '', '', 'carta'),
+    ('card_file_end', 'raymond', 'Archivos que deja en el PC', 'El archivo de la tarjeta, abajo', 'nadie', 'Debajo de los datos de la tarjeta.', '', '', 'carta'),
+    ('page_bubble', 'raymond', 'Archivos que deja en el PC', 'Su tienda: el bocadillo', 'raymond', 'En The Offering Box, junto a ella.', '', '', ['La primera vez', 'Después del susto']),
+    ('page_ticker', 'raymond', 'Archivos que deja en el PC', 'Su tienda: el rótulo que pasa', 'raymond', 'En The Offering Box, arriba.', '', '', ['La primera vez', 'Después del susto']),
+    ('task_in_use', 'raymond', 'Final: la última charla', 'No se deja cerrar', 'nadie', 'En la lista de tareas, al intentar cerrarla sin los cuatro objetos.', '', '', None),
+    ('credits_thanks', 'resto', 'Créditos cortos', 'La última línea', 'nadie', 'Al final de los créditos cortos.', '', '-practice -credits short', ['Tras el final bueno', 'Si no']),
+    ('tk_says', 'resto', 'TASK KILLER', 'Lo que contesta el juego', 'nadie', 'En el inventario (la primera) y en la pantalla de códigos (las demás).', '', '', ['El objeto glitcheado (sigue el código)', 'No se pudo escribir la carpeta', 'La primera vez (sigue la carpeta)', 'Otra vez (sigue la carpeta)', 'Falta el .env', 'Solo falla la octava']),
+    ('tk_ritual_head', 'resto', 'TASK KILLER', 'build_ritual.txt: arriba del todo', 'nadie', 'El archivo de los ocho candados. La almohadilla de cada línea la pone el juego.', '', '', 'carta'),
+    ('tk_ritual_top', 'resto', 'TASK KILLER', 'build_ritual.txt: antes de las órdenes', 'nadie', 'Explica dónde están los candados: sin eso no se puede resolver.', '', '', 'carta'),
+    ('tk_ritual_end', 'resto', 'TASK KILLER', 'build_ritual.txt: al final', 'nadie', 'Dice qué hacer con las ocho palabras y cuál es el segundo código: sin eso no se puede resolver.', '', '', 'carta'),
+    ('tk_env', 'resto', 'TASK KILLER', 'El archivo .env', 'nadie', 'Encima de las ocho claves.', '', '', 'carta'),
+    ('tk_page', 'resto', 'TASK KILLER', 'Las hojas rotas: principio y final', 'nadie', 'En los cuatro torn_page. La última línea es la pista de cómo se leen.', '', '', ['Arriba', 'Abajo']),
+    ('tk_night', 'resto', 'TASK KILLER', 'Las hojas rotas: el diario', 'nadie', 'Las frases de las hojas, dos por cada letra de la A a la Z. **La primera letra no puede cambiar**: con ella se lee el mensaje.', '', '', 'letras'),
 ]
+CODIGO = []
+# las dos paginas de Raymond (tools/dialogos/paginas.py): por pagina y trozo, titulo y cuando
+_PISTA = 'Es la pista de un candado: si cambia lo que dice, puede que ya no se pueda resolver.'
+PAGINAS = {
+    'shop.html': ('raymond', 'Su tienda (la página)', {
+        'marco': ('Lo que se ve siempre', 'El marco de la ventana, el menú, la alerta de arriba y el aviso al salir.'), 'home': ('Portada', 'En Home.'), 'shop': ('Key Cards', 'Donde se escriben los datos inventados de la tarjeta. Los avisos de seguridad no se tocan.'),
+        'help': ('Ayuda', 'En Help.'), 'gallery': ('Galería de fumos', 'En Fumo gallery.'), 'guestbook': ('Libro de visitas', 'En Guestbook. Lo que escribe ella sola después está en «Lo que va diciendo».'), 'about': ('Sobre nosotros', 'En About us.'),
+        'shutdown': ('El botón de apagarla', 'En Shut down, desde que asusta al jugador.'), 'programa': ('Lo que va diciendo', 'Por orden: los nombres de los fumos y de las páginas, avisos, el apagado falso, sus risas al fallar el código, lo que dice al cerrar o al abrir cada página y lo que escribe en el libro si nadie hace nada.')}),
+    'arg.html': ('gaster', 'Los ocho candados (la página)', {
+        'marco': ('Lo que se ve siempre', 'El título, el rótulo y el botón de salir.'), 'start': ('Cómo funciona', 'Al abrirla. Explica qué hacer con las ocho palabras.'), 'l1': ('I. El sello', _PISTA), 'l2': ('II. El asa', _PISTA), 'l3': ('III. El pulso', _PISTA), 'l4': ('IV. El guardián', _PISTA),
+        'l5': ('V. El cristal', _PISTA), 'l6': ('VI. El eco', _PISTA), 'l7': ('VII. El orden', _PISTA), 'l8': ('VIII. La última palabra', _PISTA), 'programa': ('Lo que va diciendo', 'Rótulos y lo que dice Gaster mientras se aguanta la segunda mitad del octavo candado.')}),
+}
 
 # campos que no son dialogos, para que la comprobacion no los eche en falta
 IGNORAR = {'staff_roll.json': {'_', 'offMap', 'raymond'}, 'mischief.json': {'mark', 'desktop'}, 'acts.json': {'chat_again'}, 'characters.json': {'files', 'back', 'shop', 'raymond_deleted', 'host', 'guest', 'chats'},
@@ -399,15 +557,17 @@ ACCIONES = {
     'double': 'saca el cartel del doble o nada', 'stake_win': 'añade lo que se gana', 'stake_lose': 'añade lo que se pierde', 'soul_red': 'enseña el alma del jugador', 'soul_six': 'enseña las seis almas',
     'souls_off': 'esconde las almas', 'open_shop': 'abre su web', 'note': 'deja la carta en su carpeta', 'close_box': 'cierra la ventana de los candados', 'curse': 'enseña la maldición que cae',
     'curse_off': 'quita la ficha de la maldición', 'snatch': 'alarga la mano y se queda con la carta', 'desktop': 'deja las notas en el escritorio', 'steam': 'cierra Steam', 'cast': 'desde aquí la maldición ya cae aunque se cierre el juego',
-    'idle': 'se queda de perfil, mirando a BF', 'front': 'mira hacia la pantalla', 'back': 'se pone de espaldas', 'up': 'mira hacia arriba', 'point': 'señala (Marisa)', 'duck': 'se agacha',
+    'idle': 'se queda de perfil, mirando a BF', 'front': 'mira hacia la pantalla', 'back': 'se pone de espaldas', 'up': 'mira hacia arriba', 'point': 'señala (MariSAD)', 'duck': 'se agacha', 'lift': 'levanta el interruptor sobre la cabeza (MariSAD)', 'burnt': 'quemada, después de la pelea (MariSAD)', 'cry': 'sale la imagen de la Marisa que llora (MariSAD)', 'cry?': 'a veces sale la imagen de la Marisa que llora (MariSAD)',
 }
 
 # los huecos: que ponen y lo mas largo que pueden llegar a ser (para medir si cabe)
 HUECOS = {
     'PLAYER': ('el nombre del jugador', 'MMMMMMMMMMMM'), 'PCNAME': ('el nombre de la cuenta de Windows', 'Christopher'), 'TIME': ('la hora', '12:59 AM'), 'RAM': ('la RAM del PC', '128'), 'TRIES': ('veces que ha muerto en sus canciones', '999'),
     'N': ('tarjetas equivocadas', '99'), 'DAYS': ('días sin abrir el juego', '365'), 'FOLDER': ('dónde está su carpeta', 'Right next to the game.'), 'SCROLL': ('Upscroll o Downscroll', 'Downscroll'), 'STARS': ('el star power', '420'),
-    'CASTLES': ('castillos finales superados', '14'), 'PLACE': ('el nombre del mundo', "Night Sparrow's Woods"), 'CARD': ('el color de la carta que se queda', 'orange'), 'CURSES': ('cuántas maldiciones lleva', '8'),
+    'LANGUAGE': ('el idioma que se ha elegido', 'Spanish'), 'CASTLES': ('castillos finales superados', '14'), 'PLACE': ('el nombre del mundo', "Night Sparrow's Woods"), 'CARD': ('el color de la carta que se queda', 'orange'), 'CURSES': ('cuántas maldiciones lleva', '8'),
     'HAVE': ('cuántos de los cuatro objetos lleva', '3'), 'SONG': ('la canción que dejó a medias', "It's Complicated (Sayori Mix)"), 'WORDS': ('lo que ha escrito en el archivo', 'lo que haya escrito, recortado'), 'MISSING': ('cartas que faltan', '14'),
     'CLOSED': ('veces que ha cerrado el juego', '99'), 'DELETED': ('veces que la ha borrado', '99'), 'GAME': ('el juego de Steam abierto', 'Goose Game'), 'ITEM': ('el objeto', 'Two-Faced Coin'), 'PRICE': ('el precio', '6767'),
     'QTY': ('cuántos', '8'), 'WHO': ('quién quita esa maldición', 'Spongephanes'), 'DONE': ('canciones de Vocaloid ganadas', '7'), 'NEED': ('las que hacen falta', '8'),
+    'MISSED': ('flechas negras falladas', '99'), 'LIMIT': ('las que se pueden fallar', '5'), 'SOUL': ('el nombre del alma', 'Perseverance'), 'KEY': ('la tecla de entrar', 'ENTER'), 'LOUD': ('el objeto, en mayúsculas', 'TWO-FACED COIN'), 'MINE': ('el objeto que se tira, en mayúsculas', 'TWO-FACED COIN'),
+    'CURSE': ('la maldición', 'Curse of the Banished'), 'WORKS': ('de cada cien, las que salen bien', '80'), 'FAILS': ('de cada cien, las que fallan', '20'), 'EXE': ('el nombre de su programa', 'OfferingBox.exe'), 'NUMBER': ('las cuatro cifras', '1234'),
 }

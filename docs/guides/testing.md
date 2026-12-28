@@ -5,15 +5,19 @@ Fuente de verdad: `source/Main.hx` (y los archivos citados en cada tabla). Todo 
 
 ## Teclas de prueba en las canciones (provisionales)
 
-Las pidió el usuario el 27/12/2026 para probar él, **también en la release**. `backend/TestKeys`; al acabar el juego se quitan (ese archivo y donde PlayState lo nombra).
+Las pidió el usuario el 27/12/2026 para probar él, **también en la release**. `backend/TestKeys`; al acabar el juego se quitan (ese archivo y donde lo nombran PlayState, OverworldState y OverworldData).
 
 | Tecla | Qué hace |
 |---|---|
 | CTRL + R | Game over al momento, aunque un objeto o una carta salve la vida |
 | CTRL + T | El bot, encendido o apagado. **Cuenta en el mapa** como si la hubiera tocado él: nodo, estrellas y EXP (él, 27/12/2026). No guarda récord ni da los logros de tocar bien, para no pisar los suyos |
 | CTRL + Y | Más rápido: x1,5, x2, x3 y otra vez normal |
+| CTRL + U | Gana la canción al momento, **sin estrellas** (solo la de «superarla», si el nodo la tiene). Cuenta en el mapa y da EXP; sin récord |
+| CTRL + I | La gana **con todas las estrellas del nodo**, también las del danmaku, las plataformas y Raymond, y con lo que dan (camino, objeto o llave) |
 
-Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11`, como si se pulsaran en esos segundos de la canción.
+En *Fate - Gotta Go*, CTRL + U o I gana la canción que suena y empieza la siguiente; al acabar la segunda vale la última tecla pulsada.
+
+Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11` (o `U@3`, `I@3`), como si se pulsaran en esos segundos de la canción.
 
 ## Cómo se leen los argumentos
 
@@ -46,11 +50,11 @@ Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11`, como si se pulsa
 | `-extras` | Menú EXTRAS (`ExtrasState`). | debug y release | Normal si se juega desde ahí (récords) |
 | `-mainmenu` | Menú principal directo (música del menú a volumen 0, `autoPause` off). | solo debug | No por sí mismo |
 | `-title` | La intro y la portada, como al abrir el juego. `-intro-at <s>`: empieza en ese segundo. `-intro-seen`: como si ya se hubiera visto (se puede saltar; solo con `-mute`). | solo debug | Apunta `introSeen` al acabar (no con `-mute`) |
-| `-achievements` | Los logros directamente. | solo debug | Solo si se borra uno (no con `-mute`) |
+| `-achievements` | Los logros directamente. Con `-all`, como si estuvieran todos conseguidos. | solo debug | Solo si se borra uno (no con `-mute`) |
 | `-credits <1 a 4\|short\|menu>`, `-credits-at <s>` | Los créditos largos de ese final (4, el bueno), desde ese segundo; los cortos de Raymond; o el menú para elegirlos (`docs/specs/credits.md`). `-credits-seen`: como si ya se hubieran visto (se pueden saltar; solo con `-mute`). | solo debug lo del segundo | No |
 | `-options` | Las opciones directamente. | solo debug | Guarda las opciones, como al entrar a mano (no con `-mute`) |
 | `-title`/`-mainmenu`/`-achievements`/`-options`/`-codes`/`-freeplay`/`-danmaku`/`-gaster-shop`/`-overworld` (sin `-shot`) con `-press "accept@3,back@8"` | A esos segundos la acción llega a los controles (`Main.menuPresses`, `Controls.testPresses`; sin teclas simuladas). Vale de una pantalla a otra. | solo debug | — |
-| `-song golden-land -scene` (o `cataclysm`) | La escena de entrada que solo sale la primera vez desde el mapa (`objects/MapScene.hx`). | solo debug | No |
+| `-song golden-land -scene` (o `cataclysm`) | La escena de entrada que solo sale la primera vez desde el mapa (`objects/MapScene.hx`). En las de Bikini Horrors, la presentación del episodio. | solo debug | No |
 | `-raymond <escena>` | Una escena de Raymond, con `-raymond-pc`, `-raymond-type`, `-raymond-phase`, `-raymond-world`, `-raymond-bot` y `-raymond-swap` (`docs/specs/raymond.md`, «Pruebas»). | solo debug | No (copia en memoria) |
 | `-codes -tk-route` | Recorre sin interfaz los dos códigos del TASK KILLER (`docs/specs/task-killer.md`); informe en `raymond_test/tk_report.txt`. Borra los archivos de `raymond_test/Documents/`. | solo debug, con `-mute` | No |
 | `-tk-seed <hex>`, `-tk-number <dddd>` | La semilla y el número del TASK KILLER. Con `-keys shutdown_note,glitched_item -codes -codes-try ARG_SYBER_<dddd>` (o `VERIFY_BUILD_…`) se prueban a mano; `-gaster-shop gaster_w3 -keys shutdown_note -xp 7000 -shop-buy 1` lo compra. | solo debug, con `-mute` | No |
@@ -60,8 +64,10 @@ Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11`, como si se pulsa
 | `-gaster-shop <tienda>` | Tienda de Gaster con `remember = false` (no apunta la visita). | solo debug | No |
 | `-gaster-shop <t> -forget` | Además borra la marca "ya visitada" de esa tienda. | solo debug | **Sí** (borra `gasterShops.<t>`) |
 | `-gaster-shop <t>` con `-shop-main`, `-shop-menu`, `-shop-buy [fila]`, `-shop-sell`, `-shop-pray`, `-shop-talk`, `-shop-duel [fila]`, `-shop-leave` | La tienda, ya en esa parte. `-shop-need <n>`: star power que hay; `-xp <n>`: EXP; `-shop-visits <n>`: visitas hechas; `-shop-fell`: como si ya se hubiera caído del puente de W12; `-shop-won`: como si ya se hubiera ganado a su dueño; `-teto-songs <n>`: canciones de Vocaloid superadas. `-duel-test <s>` y `-duel-lose <s>`: aceptado el reto, la canción empieza en ese segundo, con el bot (cuenta como ganar) o sin tocar nada. | solo debug | No |
-| `-platform <nivel>` | Un nivel de plataformas (`w1`, `w2`, `w4`, `w5`, `w8`, `w9`, `w10`, `wl`, `uprising`, `cataclysm`, `chaos`, `hakurei`). `-platform-solid <colores\|all>`: qué bloques están puestos; `-platform-at <columna>`: desde ahí; `-platform-again`: como al volver a un interruptor ya pulsado; `-platform-tour`: nueve paradas de segundo y medio, de punta a punta (para capturas); `-platform-win <s>`: se pasa solo en ese segundo; `-platform-demo <json>`: se juega solo con una solución de `tools/platform_check/check.py` (`docs/specs/platforming.md`); con bloques puestos, la `<nivel>_todos.json`), y `-platform-speed <n>`, n veces más rápido. `-platform-file <json> -platform-edit`: lo que abre su editor (`niveles.bat`); se recarga al cambiar el archivo y F5 lo empieza otra vez. Las caídas y si se ha pasado, en el txt de las capturas. `-platform-pause <s>`: la pausa. `-platform-keys`: con `-platform-demo`, también las teclas de ayuda sobre BF. | solo debug | Apunta la carta o el nivel (no con `-mute` ni `-practice`) |
-| `-platform hakurei -platform-race [scene]` | Directo a la carrera contra Marisa; con `scene`, desde la puerta con alas. Con `-platform-demo`, la juega con la solución `<nombre>_carrera.json` de al lado |
+| `-platform <nivel>` | Un nivel de plataformas (`w1`, `w2`, `w4`, `w5`, `w8`, `w9`, `w10`, `wl`, `uprising`, `cataclysm`, `chaos`, `hakurei`). `-platform-solid <colores\|all>`: qué bloques están puestos; `-platform-at <columna>`: desde ahí; `-platform-again`: como al volver a un interruptor ya pulsado; `-platform-tour`: nueve paradas de segundo y medio, de punta a punta (para capturas); `-platform-win <s>`: se pasa solo en ese segundo; `-platform-demo <json>`: se juega solo con una solución de `tools/platform_check/check.py` (`docs/specs/platforming.md`); con bloques puestos, la `<nivel>_todos.json`), y `-platform-speed <n>`, n veces más rápido. `-platform-trace`: con la demo, apunta cada medio segundo por dónde va BF, para compararlo con `FNF_CHECK_TRACE=1 python tools/platform_check/check.py --repasar <nivel>`. El txt de las capturas **se acumula** entre pruebas con la misma etiqueta: usar una nueva o mirar las últimas líneas. Sin `-platform-solid`, cuentan los interruptores de la partida. `-platform-file <json> -platform-edit`: lo que abre su editor (`niveles.bat`); se recarga al cambiar el archivo y F5 lo empieza otra vez. Las caídas y si se ha pasado, en el txt de las capturas. `-platform-pause <s>`: la pausa. `-platform-keys`: con `-platform-demo`, también las teclas de ayuda sobre BF. | solo debug | Apunta la carta o el nivel (no con `-mute` ni `-practice`) |
+| `-platform <hakurei \| uprising> -platform-race [scene]` | Directo a la carrera contra MariSAD; con `scene`, en Hakurei II, desde la puerta con alas. Con `-platform-demo`, la juega con la solución `<nombre>_carrera.json` de al lado |
+| `-marisad <0 \| 1 \| 2>` | Con `-platform`: lo que ya sabes de MariSAD. 0, no la has visto; 1, ya os conocéis; 2, ya la has vencido. La pelea sola, `-platform test_boss` |
+| `-suit <black \| white \| green \| purple \| blue>` | Con `-platform`: el traje de MariSAD, sin elegirlo ni guardarlo | solo debug | No |
 
 ## Capturas y pruebas automáticas
 
@@ -89,7 +95,7 @@ Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11`, como si se pulsa
 | `-missclick demon\|hola` | Sorry Missclick: fuerza una de sus dos ramas al azar (Josuke y el demonio, o Smallbob y Holabob). Con `-Extra "-missclick hola"`. | solo debug | — |
 | `-noshaders` | Con `-test`: `ClientPrefs.data.shaders = false` en esta partida. En el mapa: sin shaders del overworld. | solo debug | No se guarda |
 | `-downscroll` | Con `-test`: downscroll solo en esta partida. | solo debug (`-test`) | No se guarda |
-| `-middlescroll`, `-lowquality`, `-noflash`, `-rate <x>` | Con `-test`: flechas en el centro, calidad baja, sin destellos o a otra velocidad, solo en esta partida (23/12/2026). Con `-Extra "-lowquality -noflash"`. | solo debug (`-test`) | No se guarda |
+| `-middlescroll`, `-lowquality`, `-noflash`, `-flash`, `-rate <x>` | Con `-test`: flechas en el centro, calidad baja, sin destellos, con destellos (28/12/2026: las pruebas copian sus opciones; así, con destellos aunque estén apagados en ellas) o a otra velocidad, solo en esta partida (23/12/2026). Con `-Extra "-lowquality -noflash"`. | solo debug (`-test`) | No se guarda |
 | `-loadstress <n>` | Con `-test`: carga n canciones seguidas (las de `-song`, separadas por comas) sin jugarlas y apunta en `load_stress.txt` (junto al exe) cuántas van; si una no acaba en 30 s, escribe PARADO y se queda abierto para mirarlo (23/12/2026) | solo debug (`-test`) | No se guarda |
 | `-retired` | Con `-test`: apunta «RETIRADO A LA VISTA» si un personaje ya cambiado por otro se sigue viendo más de medio segundo (23/12/2026). Hay canciones que lo hacen a propósito, y con `-rate` alto salen avisos falsos (los fundidos no se aceleran). Con `-Extra "-retired"` | solo debug (`-test`) | No se guarda |
 | `-loadquit` | Con `-test`: se cierra en cuanto la canción ha cargado, para abrir y cargar muchas veces seguidas (23/12/2026) | solo debug (`-test`) | No se guarda |
@@ -187,6 +193,7 @@ Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11`, como si se pulsa
 | `-dm-lock <s>`, `-dm-count <s>` | Danmaku (UX bloque 1, 22/12/2026): alargan a `<s>` segundos el bloqueo de entrada de la pausa y el game over (normal, 0,5 s; barra fina de 4 px) y la cuenta atrás al reanudar (normal, 1 s), para poder capturarlos. Con `-dm-menu pause 5 -dm-lock 6`, la barra a medias a los ~3 s del menú; con `-press "accept@9" -dm-count 6`, la cuenta atrás tras elegir RESUME. | — |
 | `-dm-pad` | Danmaku: las leyendas de teclas (panel, elegir jugable, EXTRAS) y el rótulo «Hold ... to skip» del diálogo salen como si lo último usado fuera un mando. Sin mando conectado, los botones salen con los nombres de un mando desconocido («Action Down»). | — |
 | `-dm-talk <n>` | Danmaku (23/12/2026), solo debug: la jefa entra nada más empezar, sin oleadas ni jefa intermedia, y su diálogo arranca en la línea `n` (desde 0). Para ver los retratos y las caras de cada línea. | — |
+| `-dm-kill <s>` | Danmaku (27/12/2026), solo debug: rompe el ataque en curso a ese segundo, para ver la muerte de la jefa y el paso de un ataque a otro. | — |
 | `-dm-lives <n>`, `-dm-die <s>`, `-dm-help-seen`, `-dm-skip <s>` | Danmaku (UX bloque 2, 22/12/2026), solo debug: empezar con `n` vidas de reserva (con `0`, LAST LIFE desde el principio); perder una vida a ese segundo del nivel (`-dm-lives 1 -dm-die 8 -dm-god`: LAST LIFE y, 3 s después, el aro de la invulnerabilidad); dar por vistas las ayudas de la primera vez (línea de la tarjeta de entrada y pista del primer golpe; sin esta opción salen siempre en una prueba directa, porque lo visto va a un objeto suelto). El diálogo de la jefa: `-dm-from <s>` justo antes de que entre (castillo 3: `-dm-from 54`); `-dm-skip <s>` lo salta a esos segundos de empezar, para comprobar que lleva a la jefa (mantener ESPACIO de verdad no se puede simular: `-press` solo dura un fotograma). | — |
 | `-extras-at <n>`, `-dm-dim <v>` | Danmaku, solo debug: `-extras-at 7` empieza EXTRAS en ese castillo (0 es el primero), para capturar la lista desplazada sin pulsar nada; los no vistos salen como «? ? ?» y con `-extras-all` se abren todos; combinar con `-extras-records -mute` y moverse con `-press "ui_down@5.5,ui_down@6,..."` (las pulsaciones llegan a la pantalla unos segundos después de abrir la ventana y alguna se pierde: poner varias de más y capturar tarde). `-dm-dim 0.5` pone el «Danmaku Background Dim» (0, 0,25 o 0,5) solo en esa ejecución, sin tocar las opciones guardadas. Para ver el ajuste en Opciones: `-options -mute -press "ui_down@5,ui_down@5.4,ui_down@5.8,ui_down@6.2,accept@6.8,ui_down@12.6,..."` (en Visuals, 6 abajo desde la primera fila; la pantalla va ~4 s por detrás del reloj de la ventana). El STAGE CLEAR dura 13 s: `-dm-menu clear 4 -dm-attack 1` y capturar de los 15 a los 29 s de la ventana. | — |
 | `-extras-all` | Extras: enseña todos los niveles aunque no se hayan visto. | — |
@@ -267,9 +274,9 @@ Para probar sin jugar el mapa entero (18/12/2026). Se edita `partidas/partida.tx
 aparece en las listas queda cerrado. No hace copia de seguridad: toca la partida real** (`funkin.sol`, la misma en debug y en release).
 
 ```
-mundos = 1, 2, 3, 15        # 1-14 = W1..W14; 15 = W1X, 16 = W2X, 17 = W3X, 18 = Lost World (también "1-6", "todos", "ninguno")
+mundos = 1, 2, 3, 15        # 1-14 = W1..W14; 15 = W1X, 16 = W2X, 17 = W3X, 18 = Lost World, 19 = Star Road (también "1-6", "todos", "ninguno")
 interruptores = 1, 2        # 1-8 = las cartas 8, 9, 10, J, Q, K, A, JOKER (amarilla, verde, roja, azul, naranja, morada, café, negra)
-empezar_en =                # opcional: 0 = W0, 1-18 = ese mundo (en su nodo inicial); vacío = al principio del juego
+empezar_en =                # opcional: 0 = W0, 1-19 = ese mundo (en su nodo inicial); vacío = al principio del juego
 ```
 
 `partida.bat todo` y `partida.bat nada` usan `partidas/todo.txt` y `partidas/nada.txt`; también acepta una ruta. Código: `source/backend/ProgressSetter.hx`
@@ -373,7 +380,11 @@ Ninguno pasa `-mute`.
 
 En su pantalla no sale nada: el juego se abre en un escritorio de Windows aparte (`fnf_pruebas`) y **se hace las fotos él mismo** (`backend/SelfShots`, `-selfshots <carpeta/nombre> -selfshots-at <s,s,s>`, solo debug), con un txt de lo que va apuntando.
 `-selfshots-song` cuenta los segundos de la canción (no los del reloj), para comparar con un vídeo del mod, y `-at <s>`, con `-song`, la empieza en ese segundo.
+Con `-song`, `-level <mundo::nodo>` la juega como si se entrara a ese nodo del mapa (sus estrellas, la canción que va detrás y la vuelta al mapa); `-counts`: lo que gana el bot cuenta (en la copia de la partida de las pruebas, nunca en la del
+jugador); `-raymond-next`: su cuadro entre Fate y Gotta Go se cierra solo.
 Los eventos de antes se hacen todos de golpe, así que hay que entrar en el acto anterior al que se mira: entrando justo antes salen personajes, fundidos y avisos de la depuradora que en una partida no están.
+`-fpslog` apunta cada segundo, en `<carpeta/nombre>-fps.txt`, el de la canción, los fotogramas y el más largo (ms), sin tope de fotogramas: para comparar antes y después de tocar algo que vaya lento, con `-selfshots-size 1920x1080` y nada más abierto.
+
 `-selfshots-size 1920x1080` abre la ventana de ese tamaño, como a pantalla completa: hay fallos de dibujo que a 1280x720 no salen. Los scripts están en `.claude/lineas/` (local):
 
 | Script | Qué hace |
@@ -408,8 +419,9 @@ juega los danmakus y anota todo. Lleva **su propia partida** en un archivo; la d
 | `-beta-giveup <n>`, `-beta-hopeless <n>` | Muertes seguidas para dejar un nivel para luego (4) y para darlo por imposible (9) | solo debug | — |
 | `-beta-undo "world2x/castillo;~cataclysm;world14/*;>world2x/x2-4"` | Una sola vez, al seguir una partida: como si no hubiera ganado esos nodos (`*`, el mundo entero); con `~`, un nivel de plataformas, y con `>`, dónde está BF | solo debug | — |
 | `-beta-cut` | El tester salta cada vídeo de entrada nada más abrirse (26/12/2026: así se cerraba el juego) | solo debug | — |
+| `-beta-curious` | **Toquetea los menús** (28/12/2026): ofrece objetos por las maldiciones con las teclas del inventario, abre la lista de niveles y el mapa en cada mundo nuevo y pulsa al azar, y a veces pausa una canción y la sigue, la repite o se sale | solo debug | En su archivo |
 | `-beta-film <carpeta>` | **Graba la partida** (`backend/BetaFilm`): cada toma en su carpeta con fotogramas, sonido y rótulos, a velocidad normal; entre toma y toma sigue acelerado. Además, una foto de cada pantalla en `fotos/`. Se monta con `tools/video/partida.py` | solo debug | — |
-| `-beta-lab <lista>` | En vez de jugar, prueba combinaciones: `cancion\|inicio\|segundos\|cartas\|objetos\|maldiciones` por renglón (`-`, nada). Con `todo` en segundos, la canción entera y qué estrellas da. **Parones:** cada fotograma de más de 150 ms sale en su renglón con el segundo, lo que tardan las cuentas y el dibujo (lo que falte es la tarjeta gráfica) y lo que se leyó del disco; `SHADER@` es uno que se ha compilado con la canción en marcha. Para medirlos bien, `-beta-skill 1 -beta-speed 1` y nada más abierto |
+| `-beta-lab <lista>` | En vez de jugar, prueba combinaciones: `cancion\|inicio\|segundos\|cartas\|objetos\|maldiciones` por renglón (`-`, nada). Con `todo` en segundos, la canción entera y qué estrellas da. **Limpiezas de memoria** del motor: cuántas y lo que tarda la mayor (en debug van sin optimizar, más lentas que en la release). **Parones:** cada fotograma de más de 150 ms sale en su renglón con el segundo, lo que tardan las cuentas y el dibujo (lo que falte es la tarjeta gráfica) y lo que se leyó del disco; `SHADER@` es uno que se ha compilado con la canción en marcha. Para medirlos bien, `-beta-skill 1 -beta-speed 1` y nada más abierto |
 | `-beta-start "<mundos>;<interruptores>;<empezar_en>;<EXP>"` | Con una partida nueva: empieza más allá, con esos mundos hechos (los números de `partida.txt`), sus llaves y algo más de la mitad de sus misiones. Para repartir el juego entre varios a la vez. | solo debug | En su archivo |
 
 Códigos de salida: 0, fin de turno; 3, atascado; 4, no le queda nada; 5, da vueltas. Para tener varias debug abiertas a la vez hay que compilar con `-Dsin_depurador`: el depurador de hxcpp ocupa un puerto y la
@@ -426,3 +438,6 @@ apunta `-recsound`, y una franja debajo del juego lleva los rótulos. Los vídeo
 - **Una partida entera (26/12/2026)**: lo que graba `-beta-film` se monta con `python tools/video/partida.py trozos <carpeta> <trozos> "<título>" [--borrar]` (cada toma, a su mp4; se puede
   repetir mientras juega) y `python tools/video/partida.py unir <trozos> <salida.mp4> [toma-toma ...]`. Los rangos van en el orden en que se piden. Lo que pasa fuera del juego, con un cartel.
 - **Sin ventana (26/12/2026)**: `-platform-record <carpeta> <segundos>` graba desde dentro los niveles de plataformas, las canciones (en `horas.txt`, junto a cada fotograma, el ms de la canción) y también el mapa (`-overworld <mundo> -event <id> -recsound <archivo> ...`), a unos 28 fotogramas por segundo. Ejemplo, con dos versiones de un evento en un solo vídeo: `.claude/videos/incendio.py` (local). Es lo que hay que usar: ninguna ventana en su pantalla.
+- **Cualquier pantalla (27/12/2026)**: `-film <carpeta> <desde> <segundos>` graba desde dentro lo que haya (menús, danmaku, mapa, canciones), contando desde que se abre el juego. En `horas.txt`, junto a
+  cada fotograma, su hora, el ms de la canción y la pantalla. Con eso, `tools/video/revision.py` hace **un solo vídeo de repaso** con todo lo corregido: `grabar` las tomas, `lamina` para elegir los cortes y
+  `montar`, con un número por corrección para que él diga cuál está mal. Los cortes van en segundos de la toma o, con `cancion`, de la canción; los fotogramas se guardan sin comprimir y pasan a JPG al acabar (unos 200 MB por segundo mientras tanto). El guion del 27/12, en `.claude/videos/revision/` (local).

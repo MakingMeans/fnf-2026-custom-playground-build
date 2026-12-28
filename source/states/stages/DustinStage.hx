@@ -107,6 +107,8 @@ class DustinStage extends CodenameStage
 	/** false = el rotulo no sale solo al empezar (Thermal Shock lo saca en el paso 175). */
 	var autoTitleCard:Bool;
 	var strumScale:Float;
+	/** Separacion de las flechas del jugador (strumScale de su strumline en el chart de Codename; solo You Are lo tiene: 1,2). */
+	var playerSpacing:Float = 1;
 
 	// --- zoom (stage_camzooming.hx)
 	var lineZooms:Map<Int, Float>;
@@ -593,7 +595,7 @@ class DustinStage extends CodenameStage
 		}
 		else
 		{
-			layoutStrums(play.playerStrums, true, playerRatio, strumScale, 1 / strumScale, 50);
+			layoutStrums(play.playerStrums, true, playerRatio, strumScale, playerSpacing / strumScale, 50);
 			layoutStrums(play.opponentStrums, false, opponentRatio, strumScale, 1 / strumScale, 50);
 		}
 		for (note in play.unspawnNotes) applyNoteType(note);
@@ -1309,6 +1311,7 @@ class DustinStage extends CodenameStage
 		super.update(elapsed);
 		updateZoom(elapsed);
 		if (singers != null) singers.update();
+		skinPendingNotes();
 	}
 
 	override function updateBops() {} // los "bops" van en beatHit, como el mod
@@ -1383,6 +1386,18 @@ class DustinStage extends CodenameStage
 	{
 		super.eventCalled(eventName, value1, value2, flValue1, flValue2, strumTime);
 		if (eventName == 'Change Character') afterCharacterChange(value1);
+	}
+
+	/** La piel nueva de las flechas se lee al cargar la cancion y no al cambiarla, que daba un tiron (You Are, 232 s; 28/12/2026). */
+	override function eventPushedUnique(event:EventNote)
+	{
+		super.eventPushedUnique(event);
+		if (event.event != eventPrefix + 'Change Strum Skin') return;
+		var p:Array<Dynamic> = CodenameStage.parseParams(event.value1);
+		if (p == null || p.length == 0) return;
+		var key:String = 'dustin/notes/' + Std.string(p[0]);
+		Paths.image(key);
+		if (p[1] == true) Paths.image(key + '_ENDs');
 	}
 
 	override function codenameEvent(name:String, p:Array<Dynamic>, strumTime:Float)
@@ -1504,35 +1519,64 @@ class DustinStage extends CodenameStage
 				strum.setPosition(cx - strum.width / 2, cy - strum.height / 2);
 				strum.playAnim(anim, true);
 			}
-		var lists:Array<Array<Note>> = [play.unspawnNotes, play.notes.members];
-		for (list in lists)
-			for (note in list)
-			{
-				if (note == null || (note.noteType != null && note.noteType.length > 0 && note.noteType != 'No Animation')) continue;
-				if (pixel)
-				{
-					pixelNote(note, key);
-					continue;
-				}
-				var wasPixel:Bool = note.extraData.exists(PIXEL_NOTE);
-				var holdLength:Float = note.frameHeight * note.scale.y; // largo en pantalla de un trozo de nota larga
-				var sx:Float = note.scale.x;
-				var saved:Array<Float> = wasPixel ? note.extraData.get(PIXEL_NOTE) : null;
-				if (wasPixel) note.reloadNote(key); // la textura (el campo) no cambio al pasar a pixel
-				else note.texture = key;
-				note.antialiasing = ClientPrefs.data.antialiasing;
-				if (wasPixel)
-				{
-					// la escala y el offsetX que tenia antes de pasar a pixel (el cabo de una larga y las normales tambien)
-					var hold:Bool = note.isSustainNote && isHoldPiece(note);
-					note.scale.set(saved[1], hold ? holdLength / Math.max(1, note.frameHeight) : saved[2]);
-					if (note.isSustainNote) note.offsetX = saved[0];
-				}
-				else if (note.isSustainNote) note.scale.x = sx;
-				else note.scale.set(note.scale.x * strumScale, note.scale.y * strumScale);
-				note.updateHitbox();
-				note.extraData.remove(PIXEL_NOTE);
-			}
+		// Las notas que ya estan cerca, ahora; las demas, unas pocas en cada fotograma (skinPendingNotes).
+		skinKey = key;
+		skinPixel = pixel;
+		skinQueue = [];
+		var near:Float = Conductor.songPosition + 5000;
+		for (note in play.unspawnNotes)
+		{
+			if (note == null) continue;
+			if (note.strumTime < near) skinNote(note);
+			else skinQueue.push(note);
+		}
+		skinQueue.reverse(); // se sacan por el final: primero las mas cercanas
+		for (note in play.notes.members) if (note != null) skinNote(note);
+	}
+
+	/** "Change Strum Skin": notas lejanas que faltan. Cambiarlas todas de golpe dejaba la cancion parada hasta 0,7 s (Broken Reality, 144 s; 28/12/2026). */
+	var skinQueue:Array<Note> = [];
+	var skinKey:String = '';
+	var skinPixel:Bool = false;
+	static inline final SKINS_PER_FRAME:Int = 120;
+
+	function skinPendingNotes()
+	{
+		var done:Int = 0;
+		while (skinQueue.length > 0 && done++ < SKINS_PER_FRAME)
+		{
+			var note:Note = skinQueue.pop();
+			if (note.animation != null) skinNote(note); // null = ya destruida
+		}
+	}
+
+	function skinNote(note:Note)
+	{
+		if (note.noteType != null && note.noteType.length > 0 && note.noteType != 'No Animation') return;
+		if (skinPixel)
+		{
+			pixelNote(note, skinKey);
+			return;
+		}
+		var key:String = skinKey;
+		var wasPixel:Bool = note.extraData.exists(PIXEL_NOTE);
+		var holdLength:Float = note.frameHeight * note.scale.y; // largo en pantalla de un trozo de nota larga
+		var sx:Float = note.scale.x;
+		var saved:Array<Float> = wasPixel ? note.extraData.get(PIXEL_NOTE) : null;
+		if (wasPixel) note.reloadNote(key); // la textura (el campo) no cambio al pasar a pixel
+		else note.texture = key;
+		note.antialiasing = ClientPrefs.data.antialiasing;
+		if (wasPixel)
+		{
+			// la escala y el offsetX que tenia antes de pasar a pixel (el cabo de una larga y las normales tambien)
+			var hold:Bool = note.isSustainNote && isHoldPiece(note);
+			note.scale.set(saved[1], hold ? holdLength / Math.max(1, note.frameHeight) : saved[2]);
+			if (note.isSustainNote) note.offsetX = saved[0];
+		}
+		else if (note.isSustainNote) note.scale.x = sx;
+		else note.scale.set(note.scale.x * strumScale, note.scale.y * strumScale);
+		note.updateHitbox();
+		note.extraData.remove(PIXEL_NOTE);
 	}
 
 	/** extraData de una nota pasada a pixel: guarda su offsetX y su escala de antes (para volver). */
@@ -2068,7 +2112,7 @@ class DustinGameOver extends GameOverCustom
 
 	override function leave()
 	{
-		if (cam != null) FlxG.cameras.remove(cam);
+		if (cam != null && FlxG.cameras.list.contains(cam)) FlxG.cameras.remove(cam);
 		cam = null;
 	}
 }

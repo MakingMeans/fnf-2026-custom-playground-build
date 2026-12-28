@@ -1,15 +1,34 @@
 package options;
 
-import openfl.utils.Assets;
 import backend.MenuSfx;
+import backend.Raymond;
+import backend.Raymond.RaymondLine;
 
+/**
+ * El idioma (el usuario, 28/12/2026): el ingles arriba y un monton mas, con el aspecto de siempre de Psych. No se puede cambiar: al elegir otro, Raymond no
+ * deja, como con la pantalla completa (backend/ScreenGrip), y el juego sigue en ingles. Los nombres, solo con letras que tiene images/alphabet en negrita.
+ */
 class LanguageSubState extends MusicBeatSubstate
 {
 	#if TRANSLATIONS_ALLOWED
+	/** Lo que pone en la lista y como lo llama ella. */
+	static final LANGUAGES:Array<Array<String>> = [
+		['English (US)', 'English'], ['Español', 'Spanish'], ['Português', 'Portuguese'], ['Français', 'French'], ['Deutsch', 'German'], ['Italiano', 'Italian'],
+		['Japanese', 'Japanese'], ['Korean', 'Korean'], ['Chinese', 'Chinese'], ['Russian', 'Russian'], ['Arabic', 'Arabic'], ['Hindi', 'Hindi'],
+		['Polski', 'Polish'], ['Nederlands', 'Dutch'], ['Svenska', 'Swedish'], ['Norsk', 'Norwegian'], ['Suomi', 'Finnish'], ['Íslenska', 'Icelandic'],
+		['Magyar', 'Hungarian'], ['Türkçe', 'Turkish'], ['Greek', 'Greek'], ['Català', 'Catalan'], ['Euskara', 'Basque'], ['Galego', 'Galician'],
+		['Gaeilge', 'Irish'], ['Kiswahili', 'Swahili'], ['Quechua', 'Quechua'], ['Guaraní', 'Guarani'], ['Tagalog', 'Tagalog'], ['Hawaiian', 'Hawaiian'],
+		['Latin', 'Latin'], ['Esperanto', 'Esperanto'], ['Toki Pona', 'Toki Pona'], ['Pig Latin', 'Pig Latin'], ['Morse Code', 'Morse code'], ['Binary', 'binary'],
+		['English (Upside Down)', 'English, but upside down']
+	];
+	/** El que se acaba de pedir, para sus frases ({LANGUAGE}). */
+	public static var asked:String = 'Spanish';
+	/** Veces que se ha intentado en esta sesion: ella contesta a cada una. */
+	static var tries:Int = 0;
+
 	var grpLanguages:FlxTypedGroup<Alphabet> = new FlxTypedGroup<Alphabet>();
-	var languages:Array<String> = [];
-	var displayLanguages:Map<String, String> = [];
 	var curSelected:Int = 0;
+
 	public function new()
 	{
 		super();
@@ -21,81 +40,20 @@ class LanguageSubState extends MusicBeatSubstate
 		add(bg);
 		add(grpLanguages);
 
-		languages.push(ClientPrefs.defaultData.language); //English (US)
-		displayLanguages.set(ClientPrefs.defaultData.language, Language.defaultLangName);
-		var directories:Array<String> = Mods.directoriesWithFile(Paths.getSharedPath(), 'data/');
-		for (directory in directories)
+		for (num => lang in LANGUAGES)
 		{
-			for (file in FileSystem.readDirectory(directory))
-			{
-				if(file.toLowerCase().endsWith('.lang'))
-				{
-					var langFile:String = file.substring(0, file.length - '.lang'.length).trim();
-					if(!languages.contains(langFile))
-						languages.push(langFile);
-
-					if(!displayLanguages.exists(langFile))
-					{
-						var path:String = '$directory/$file';
-						#if MODS_ALLOWED 
-						var txt:String = File.getContent(path);
-						#else
-						var txt:String = Assets.getText(path);
-						#end
-
-						var id:Int = txt.indexOf('\n');
-						if(id > 0) //language display name shouldnt be an empty string or null
-						{
-							var name:String = txt.substr(0, id).trim();
-							if(!name.contains(':')) displayLanguages.set(langFile, name);
-						}
-						else if(txt.trim().length > 0 && !txt.contains(':')) displayLanguages.set(langFile, txt.trim());
-					}
-				}
-			}
-		}
-
-		languages.sort(function(a:String, b:String)
-		{
-			a = (displayLanguages.exists(a) ? displayLanguages.get(a) : a).toLowerCase();
-			b = (displayLanguages.exists(b) ? displayLanguages.get(b) : b).toLowerCase();
-			if (a < b) return -1;
-			else if (a > b) return 1;
-			return 0;
-		});
-
-		//trace(ClientPrefs.data.language);
-		curSelected = languages.indexOf(ClientPrefs.data.language);
-		if(curSelected < 0)
-		{
-			//trace('Language not found: ' + ClientPrefs.data.language);
-			ClientPrefs.data.language = ClientPrefs.defaultData.language;
-			curSelected = Std.int(Math.max(0, languages.indexOf(ClientPrefs.data.language)));
-		}
-
-		for (num => lang in languages)
-		{
-			var name:String = displayLanguages.get(lang);
-			if(name == null) name = lang;
-
-			var text:Alphabet = new Alphabet(0, 300, name, true);
+			var text:Alphabet = new Alphabet(0, 300, lang[0], true);
 			text.isMenuItem = true;
 			text.targetY = num;
 			text.changeX = false;
 			text.distancePerItem.y = 100;
-			if(languages.length < 7)
-			{
-				text.changeY = false;
-				text.screenCenter(Y);
-				text.y += (100 * (num - (languages.length / 2))) + 45;
-			}
 			text.screenCenter(X);
 			grpLanguages.add(text);
 		}
 		changeSelected();
+		for (text in grpLanguages) text.snapToPosition();
 	}
 
-	var changedLanguage:Bool = false;
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
@@ -110,30 +68,45 @@ class LanguageSubState extends MusicBeatSubstate
 
 		if(controls.BACK)
 		{
-			if(changedLanguage)
-			{
-				FlxTransitionableState.skipNextTransIn = true;
-				FlxTransitionableState.skipNextTransOut = true;
-				MusicBeatState.resetState();
-			}
-			else close();
+			close();
 			MenuSfx.back();
+			return;
 		}
 
-		if(controls.ACCEPT)
-		{
-			MenuSfx.ok();
-			ClientPrefs.data.language = languages[curSelected];
-			//trace(ClientPrefs.data.language);
-			ClientPrefs.saveSettings();
-			Language.reloadPhrases();
-			changedLanguage = true;
-		}
+		if(controls.ACCEPT) choose();
 	}
+
+	function choose()
+	{
+		MenuSfx.ok();
+		if (curSelected == 0) return; // ya esta en ingles
+		var lines = refusal();
+		// antes de que ella aparezca no hay quien lo diga: vuelve al ingles sin mas
+		if (Raymond.phase <= Raymond.NONE || lines.length < 1)
+		{
+			changeSelected(-curSelected);
+			return;
+		}
+		openSubState(new substates.RaymondInterrupt(lines, null, () -> changeSelected(-curSelected)));
+	}
+
+	/** Lo que dice: la primera vez, una escena; despues, otras frases, y al final, amenazas. */
+	static function refusal():Array<RaymondLine>
+	{
+		asked = LANGUAGES[current][1];
+		tries++;
+		if (tries == 1) return Raymond.lines('lang_first');
+		var again:Array<RaymondLine> = Raymond.lines('lang_again');
+		if (tries - 2 < again.length) return [again[tries - 2]];
+		var list:Array<RaymondLine> = Raymond.lines('threats');
+		return list.length < 1 ? again : [list[(tries - 2 - again.length) % list.length]];
+	}
+
+	static var current:Int = 0;
 
 	function changeSelected(change:Int = 0)
 	{
-		curSelected = FlxMath.wrap(curSelected + change, 0, languages.length-1);
+		curSelected = current = FlxMath.wrap(curSelected + change, 0, LANGUAGES.length-1);
 		for (num => lang in grpLanguages)
 		{
 			lang.targetY = num - curSelected;

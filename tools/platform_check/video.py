@@ -24,7 +24,7 @@ OUT = os.path.join(ROOT, '.claude', 'pruebas', 'plataformas_videos')
 FFMPEG = os.environ.get('FNF_FFMPEG', '')
 NAMES = {'w1': 'W1 · interruptor amarillo', 'w2': 'W2 · interruptor verde', 'w4': 'W4 · interruptor rojo', 'w5': 'W5 · interruptor azul',
          'w8': 'W8 · interruptor naranja', 'w9': 'W9 · interruptor morado', 'w10': 'W10 · interruptor marrón', 'wl': 'Lost World · interruptor negro',
-         'test_engine': 'Prueba · el motor de The Uprising', 'test_fire': 'Prueba · el incendio de Cataclysm', 'test_bridge': 'Prueba · el puente de World of Chaos',
+         'test_boss': 'La pelea contra MariSAD (Black Switch)', 'test_engine': 'Prueba · el motor de The Uprising', 'test_fire': 'Prueba · el incendio de Cataclysm', 'test_bridge': 'Prueba · el puente de World of Chaos',
          'uprising': 'The Uprising', 'cataclysm': 'Cataclysm (con el interruptor negro)', 'chaos': 'World of Chaos', 'hakurei': 'Hakurei II'}
 
 # lo que se ve en cada uno (el rotulo del video, para el usuario)
@@ -32,9 +32,9 @@ TEXTS = {'w1': 'Nuevo: salto en la pared. El primer pozo tiene suelo; se sube de
          'w4': 'Bloques que arrancan, suelo que se rompe y, nuevo, una chimenea sobre la lava (salto en la pared).', 'w5': 'Interruptores que abren compuertas, en tres pisos, y muelles de pared.',
          'w8': 'Burbujas que disparan a BF y nubes rosas de un solo uso.', 'w9': 'El viento, que sube o empuja, y los cristales que dan un salto más.',
          'w10': 'El bloque con flecha, que se dirige con arriba y abajo; troncos y tentáculos.', 'wl': 'Los bloques de casete, que se turnan al compás de la música, y cristales.',
-         'test_engine': 'Se cuelga de la cuerda y se encienden las trampas, que estaban apagadas.', 'test_fire': 'Tira la antorcha y el fuego persigue a BF hasta la meta.',
+         'test_boss': 'Se lleva el interruptor, caen dos pilares y hay que pisarla cinco veces.', 'test_engine': 'Se cuelga de la cuerda y se encienden las trampas, que estaban apagadas.', 'test_fire': 'Tira la antorcha y el fuego persigue a BF hasta la meta.',
          'test_bridge': 'Corta el puente, BF cae a otra parte del nivel y vuelve a subir.',
-         'uprising': 'Llaves y puertas cerradas; nuevo, se sube de pared en pared sobre el vacío.', 'cataclysm': 'Bloques que caen, arrancan y van por turnos. Dos huecos solo los cruza el negro.',
+         'uprising': 'Llaves y puertas cerradas. Al final, nuevo: Raymond presenta a MariSAD y se corre contra ella.', 'cataclysm': 'Bloques que caen, arrancan y van por turnos. Dos huecos solo los cruza el negro.',
          'chaos': 'La pluma, para volar un rato, con viento y nubes.', 'hakurei': 'Un repaso de todo (con el salto en la pared) y, al final, la aparición de Raymond.'}
 
 
@@ -48,7 +48,7 @@ def record(level, work, demo=None, extra=''):
     demo = demo or os.path.join(DEMOS, level + '.json')
     with open(demo, encoding='utf-8') as file: data = json.load(file)
     # grabando, el juego va mas despacio que de verdad (lo que se ve se rehace por pasos, abajo): margen de sobra, que al pasar el nivel se cierra solo
-    most = int(len(data['acts']) * data['hold'] / 10) + (90 if level == 'hakurei' else 30)  # hay niveles que grabando van a 11 pasos por segundo
+    most = int(len(data['acts']) * data['hold'] / 10) + (150 if level in ('hakurei', 'uprising') else 30)  # hay niveles que grabando van a 11 pasos por segundo
     args = '-platform %s -platform-solid %s -platform-demo %s -platform-record %s %d -recsound %s -raymond-pc Sam %s' % (
         level, 'black' if level == 'cataclysm' else '-', slashes(demo), slashes(frames), most, slashes(log), extra)
     done = subprocess.run([shutil.which('bash'), '.claude/lineas/carriles.sh', 'plataformas_v_%s|%s|%d' % (level, args, most + 40)], cwd=ROOT,

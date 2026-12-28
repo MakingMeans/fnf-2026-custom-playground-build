@@ -245,11 +245,27 @@ function pintaTerreno() {
   }
   return c;
 }
+// los suelos sin dibujo de colina llevan el mismo apaño que el juego (PlatformState.hillArt): su tierra, a oscuras y con el borde de arriba claro
+const COLINAS = ['w1', 'w2', 'w10', 'chaos'];
+function arteColina(arte) {
+  if (COLINAS.includes(nivel.theme)) return arte;
+  const c = document.createElement('canvas'); c.width = 96; c.height = 48;
+  const g = c.getContext('2d');
+  for (let f = 0; f < 2; f++) for (let l = 0; l < 2; l++) trozoTierra(g, arte, 64 + l * T, f * T, l == 1, l == 0, f == 1, true);
+  g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = 'rgba(0,0,8,0.45)';
+  g.fillRect(64, 5, 32, 43);
+  return c;
+}
 function pintaColina(g, arte, h, alto) {
+  arte = arteColina(arte);
   for (let f = 0; f < (alto - h.y) * 2; f++) for (let c = 0; c < h.w * 2; c++)
     g.drawImage(arte, 64 + (c == 0 ? 0 : c == h.w * 2 - 1 ? 24 : 8 + (c - 1) % 2 * 8), f < 2 ? f * 8 : 16 + f % 2 * 8, 8, 8, h.x * T + c * 8, h.y * T + f * 8, 8, 8);
 }
-const tabla = (g, estilo, w, x, y) => pieza(g, 'platform/things', `${estilo}_${Math.max(2, Math.min(5, w))}`, x, y);
+const tabla = (g, estilo, w, x, y) => { // mas de cinco, a trozos, como el juego
+  if (w <= 5) return pieza(g, 'platform/things', `${estilo}_${Math.max(2, w)}`, x, y);
+  for (let i = 0; i < w; i += 2) pieza(g, 'platform/things', `${estilo}_2`, x + Math.min(i, w - 2) * T, y);
+};
 function casilla(g, q, px, py, x = -9, y = -9) {
   const vec = (dx, dy) => x < -5 ? false : en(x + dx, y + dy) == q;
   if ('AVLR'.includes(q)) pieza(g, 'platform/things', 'spike_' + q, px, py);
@@ -354,6 +370,7 @@ function cuadro() {
     G.stroke();
   }
   for (const [c, x] of [['#ff9a5c', nivel.event?.at], ['#ff9a5c', nivel.scene], ['#ff6060', nivel.limit]]) if (x != null) { G.fillStyle = c; G.fillRect(x * T, 0, 1.5, alto * T); }
+  if (nivel.boss) { const b = nivel.boss, y = nivel.rows.findIndex(f => f.includes('B')); G.fillStyle = '#ffe07a55'; for (const x of [b.x - 2, b.x + b.w]) G.fillRect(x * T, 0, 2 * T, (y + 1) * T); }
   if (nivel.race) { G.strokeStyle = '#ffe07a'; G.lineWidth = 1.5; G.setLineDash([4, 3]); G.strokeRect(nivel.race.x * T - 8, (nivel.race.y - 2) * T, T + 16, 3 * T); G.setLineDash([]); }
   G.restore();
   const marca = (c, color) => { G.strokeStyle = color; G.lineWidth = 2 / zoom; G.strokeRect(c.x * T, c.y * T, c.w * T, c.h * T); };
@@ -604,6 +621,7 @@ function columnas(x, n) {
   }
   for (const k of ['scene', 'limit']) if (nivel[k] >= x) nivel[k] = Math.max(x, nivel[k] + n);
   if (nivel.race && nivel.race.x >= x) nivel.race.x = Math.max(x, nivel.race.x + n);
+  if (nivel.boss && nivel.boss.x >= x) nivel.boss.x = Math.max(x, nivel.boss.x + n);
   if (nivel.event && nivel.event.at >= x) nivel.event.at = Math.max(x, nivel.event.at + n);
   if (nivel.tip) nivel.tip = nivel.tip.map(v => v >= x ? Math.max(x, v + n) : v);
 }
@@ -677,7 +695,7 @@ function panel() {
       P.append(campo('Meta', n.goal, v => { n.goal = v; if (v == 'switch') n.color ||= 'yellow'; else delete n.color; n.rows = n.rows.map(f => f.replaceAll(v == 'door' ? 'B' : 'D', v == 'door' ? 'D' : 'B')); pastillas(); }, {opciones: [['door', 'puerta'], ['switch', 'interruptor']]}));
       if (n.goal == 'switch') P.append(campo('Color', n.color, v => { n.color = v; pastillas(); }, {opciones: DATOS.colores.map(c => [c, NOMBRE[c]])}));
     }
-    P.append(titulo('Tamaño'), campo('Columnas', ancho, v => { const d = v - ancho; n.rows = n.rows.map(f => d > 0 ? f + (f.endsWith('#') ? '#' : '.').repeat(d) : f.slice(0, v)); }, {min: 20, max: 500}),
+    P.append(titulo('Tamaño'), campo('Columnas', ancho, v => { const d = v - ancho; n.rows = n.rows.map(f => d > 0 ? f + (f.endsWith('#') ? '#' : '.').repeat(d) : f.slice(0, v)); }, {min: 20, max: 800}),
       campo('Alto', alto, v => filas(v - alto), {min: 11, max: 120}), nota('Las columnas se añaden al final y el alto, por arriba. Para abrir hueco en medio, elige una zona.'));
     if (n.tempo != null || /[12]/.test(n.rows.join(''))) P.append(titulo('Casetes'), campo('Pulsos por minuto', n.tempo ?? 120, v => n.tempo = v, {min: 30, max: 300}), campo('Desfase (1/60 s)', n.beat ?? 0, v => n.beat = v, {min: 0, max: 5000}), nota('Se turnan cada cuatro pulsos. En los niveles del juego ya van con su música.'));
     if (n.scene != null) P.append(titulo('Raymond'), campo('Aparece en la columna', n.scene, v => n.scene = v, {min: 0, max: ancho}), campo('No se pasa de la', n.limit ?? ancho, v => n.limit = v, {min: 0, max: ancho}));
@@ -687,9 +705,14 @@ function panel() {
       nota('420 obliga a correr casi siempre: BF andando va a 320, corriendo a 576 y a toda carrera a 768; desde 500, casi no hay quien lo pase. Si BF se aleja mucho, el fuego aprieta. Nunca se apaga: al morir, sale otra vez por detrás.')] : [nota(n.event.kind == 'bridge' ? 'Tiene que caer encima del puente. BF no muere: hace falta suelo debajo y una forma de volver a subir.'
       : 'De esa columna en adelante, los pinchos están escondidos y los pilares y los bloques con cara, quietos, hasta que ella tira de la cuerda. Hacen falta siete casillas libres por encima.')]));
     if (n.race) {
-      P.append(titulo('Carrera contra Marisa'), campo('La puerta que se va: columna', n.race.x, v => n.race.x = v, {min: 0, max: ancho}), campo('y fila', n.race.y, v => n.race.y = v, {min: 0, max: alto}),
-        nota('Ahí empieza la carrera, y acaba en la puerta de verdad. Detrás de esa columna, solo piezas que van con el reloj o que no se gastan: ella no comparte contigo ni tranvías ni bloques que se caen. Si cambias ese tramo, guarda y búscale otra vez el camino: tarda cerca de un minuto.'),
-        fila(['Buscarle el camino a Marisa', intenta(async () => { avisa('Marisa está buscando por dónde ir…'); const d = await pide('/hacer', {que: 'marisa', id: ident}); avisa(d.dice.join(' · '), true); })]));
+      P.append(titulo('Carrera contra MariSAD'), campo(n.event ? 'La salida: columna' : 'La puerta que se va: columna', n.race.x, v => n.race.x = v, {min: 0, max: ancho}), campo('y fila', n.race.y, v => n.race.y = v, {min: 0, max: alto}),
+        nota((n.event ? 'Raymond la presenta donde «salta» lo suyo, de cinco a siete casillas antes de la salida; hace falta suelo llano hasta trece casillas después de donde salta. ' : '') + 'Ahí empieza la carrera, y acaba en la puerta de verdad. Detrás de esa columna, solo piezas que van con el reloj o que no se gastan: ella no comparte contigo ni tranvías ni bloques que se caen. Si cambias ese tramo, guarda y búscale otra vez el camino: tarda cerca de un minuto.'),
+        fila(['Buscarle el camino a MariSAD', intenta(async () => { avisa('MariSAD está buscando por dónde ir…'); const d = await pide('/hacer', {que: 'marisa', id: ident}); avisa(d.dice.join(' · '), true); })]));
+    }
+    if (n.goal == 'switch') {
+      P.append(titulo('Pelea contra MariSAD'), campo('Delante del botón', n.boss ? 'si' : 'no', v => { const f = n.rows.find(f => f.includes('B')); if (v == 'no' || !f) delete n.boss; else n.boss = {x: Math.max(2, f.indexOf('B') - 10), y: 0, w: 13}; }, {opciones: [['no', 'no'], ['si', 'sí']]}));
+      if (n.boss) P.append(campo('Desde la columna', n.boss.x, v => n.boss.x = v, {min: 2, max: ancho}), campo('Cuánto mide', n.boss.w, v => n.boss.w = v, {min: 12, max: 30}),
+        nota('Al llegar BF, ella coge el botón y lo tira, y a los lados caen dos pilares (las franjas amarillas). Hace falta suelo llano entre los dos y diez casillas de alto libres. El botón, en la mitad derecha.'));
     }
     if (n.tip) P.append(titulo('Pista del salto en la pared'), campo('Desde la columna', n.tip[0], v => n.tip = [v, n.tip[1]], {min: 0, max: ancho}), campo('Hasta la', n.tip[1], v => n.tip = [n.tip[0], v], {min: 0, max: ancho}));
   }
@@ -722,7 +745,7 @@ function pastillas() {
     return [c, t, a, g => muestra(g, c, c == 'C' ? 12 : c == '*' ? (nivel.goal == 'door' ? 10 : 2) : c == '<' ? 18 : c == 'S' ? 3 : 0, h - 16), w, h]; });
   const pie = l => l.map(k => { const [t, a, v] = PIEZAS[k], w = Math.max(v.w * 16, ['bubble', 'feather', 'cloud', 'puff'].includes(k) ? v.w * 16 + 16 : 20), h = k == 'skewer' ? 56 : Math.max((v.h || 1) * 16, 24);
     return [k, t, a, g => { const p = {kind: k, ...v, h: k == 'skewer' ? 3 : v.h}; g.translate(Math.round((w - v.w * 16) / 2), Math.round((h - (p.h || 1) * 16) / 2)); dibuja(g, {...p, x: 0, y: 0}); }, w, h]; });
-  const colinas = ['w1', 'w2', 'w10', 'chaos'].includes(nivel.theme); // los demas suelos no tienen su dibujo
+  const colinas = COLINAS.includes(nivel.theme); // los demas suelos no tienen su dibujo
   grupo('Suelo', [...cas(['#', '=']), ...(!colinas ? [] : [['colina', 'Colina', 'Se atraviesa andando y se pisa por arriba. Baja hasta el fondo.', g => { const a = img('platform/' + nivel.theme); if (a) pintaColina(g, a, {x: 0, y: 0, w: 2}, 2); }, 32, 32]]), ...pie(['creep', 'crumble', 'fall', 'slide', 'log', 'bridge'])]);
   grupo('Para moverse', [...cas(['^', '>', '<']), ...pie(['zip', 'mover', 'cloud', 'puff', 'crystal', 'bubble', 'feather']),
     ['viento', 'Corriente de aire', 'Empuja a BF hacia donde se diga. Tira de su esquina para agrandarla.', g => { g.strokeStyle = '#c8eaff'; g.lineWidth = 2; for (const x of [6, 16, 26]) { g.beginPath(); g.moveTo(x, 28); g.lineTo(x, 5); g.moveTo(x - 4, 10); g.lineTo(x, 4); g.lineTo(x + 4, 10); g.stroke(); } }, 32, 32]]);

@@ -172,6 +172,18 @@ class GorefieldStage extends CodenameStage
 		GameOverSubstate.custom = new GorefieldGameOver();
 	}
 
+	/** El game over de Cat Patella, para las canciones que no traen el suyo y a las que se lo ha puesto el usuario (Mew4Mew Cutie y Atrocity, 27/12/2026). */
+	public static function sansfieldGameOver()
+	{
+		GameOverSubstate.characterName = 'cat-patella-bf-black';
+		GameOverSubstate.deathSoundName = '';
+		GameOverSubstate.loopSoundName = 'gorefield/gameover_sansfield_loop';
+		GameOverSubstate.endSoundName = 'gorefield/gameover_sansfield_end';
+		var death:GorefieldGameOver = new GorefieldGameOver();
+		death.musicBpm = 148;
+		GameOverSubstate.custom = death;
+	}
+
 	override function createPost()
 	{
 		super.createPost();

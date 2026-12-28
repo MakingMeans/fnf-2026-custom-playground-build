@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Cwy.png">
+	<!-- Created with Adobe Animate version 22.0.1.105 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="idle0000" x="0" y="0" width="360" height="473" frameX="0" frameY="-16" frameWidth="360" frameHeight="489"/>
+	<SubTexture name="idle0001" x="0" y="0" width="360" height="473" frameX="0" frameY="-16" frameWidth="360" frameHeight="489"/>
+	<SubTexture name="idle0002" x="360" y="0" width="356" height="479" frameX="-3" frameY="-10" frameWidth="360" frameHeight="489"/>
+	<SubTexture name="idle0003" x="360" y="0" width="356" height="479" frameX="-3" frameY="-10" frameWidth="360" frameHeight="489"/>
+	<SubTexture name="idle0004" x="716" y="0" width="353" height="483" frameX="-6" frameY="-6" frameWidth="360" frameHeight="489"/>
+	<SubTexture name="idle0005" x="716" y="0" width="353" height="483" frameX="-6" frameY="-6" frameWidth="360" frameHeight="489"/>
+	<SubTexture name="idle0006" x="1069" y="0" width="347" height="487" frameX="-10" frameY="-2" frameWidth="360" frameHeight="489"/>
+	<SubTexture name="idle0007" x="1069" y="0" width="347" height="487" frameX="-10" frameY="-2" frameWidth="360" frameHeight="489"/>
+	<SubTexture name="idle0008" x="1416" y="0" width="347" height="489" frameX="-10" frameY="0" frameWidth="360" frameHeight="489"/>
+	<SubTexture name="idle0009" x="1416" y="0" width="347" height="489" frameX="-10" frameY="0" frameWidth="360" frameHeight="489"/>
+</TextureAtlas>

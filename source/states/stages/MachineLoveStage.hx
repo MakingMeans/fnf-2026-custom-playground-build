@@ -2,12 +2,11 @@ package states.stages;
 
 /**
  * Machine Love (pack Vocaloid V10, W3; 23/12/2026, mecanica elegida por el usuario: docs/PLAN_W4_EN_ADELANTE.md, seccion 16; el mod no tiene
- * nada de esto): **captcha**. Cinco veces (`TIMES`, elegidas con el chart: al empezar un hueco o un tramo con pocas notas) sale la ventana
+ * nada de esto): **captcha**. Diez veces, el doble desde el 27/12/2026 porque pidio mas (`TIMES`, elegidas con el chart: al empezar un hueco o un tramo con pocas notas) sale la ventana
  * «I'm not a robot» a la izquierda de las flechas; hay `LIMIT` segundos para pulsar ESPACIO. Si no, se bloquean las teclas de las flechas con
  * los candados de la carta naranja (`PlayState.forceKeyLock`) hasta pulsarlo.
  *  - Carta o bloque cafe (`play.autoDodge()`): la casilla se marca sola.
- *  - Para la mision 'dodge' (`play.attackHits`): cuenta cada captcha que se pasa de tiempo y, como en los rayos de Let There Be Light, tambien
- *    los que marca la carta cafe (no los del bloque).
+ *  - Para la mision 'dodge' (`play.attackHits`): cuenta cada captcha que se pasa de tiempo.
  *  - Cat Ears (23/12/2026): la ventana sale medio segundo antes, con el mismo final (hay ese rato de mas para marcarla).
  *  - El bot la marca al 1,2 s. En la debug, con `-nododge` no la marca (se ve el bloqueo) y lo quita 3 s despues.
  *
@@ -17,7 +16,7 @@ package states.stages;
 class MachineLoveStage extends VocaloidVideoStage
 {
 	/** Segundos de cancion en que sale la ventana. */
-	static final TIMES:Array<Float> = [37.0, 64.4, 108.35, 152.2, 195.0];
+	static final TIMES:Array<Float> = [25.6, 37.0, 50.7, 64.4, 94.2, 108.35, 137.1, 152.2, 178.2, 195.0];
 	static inline final LIMIT:Float = 4;
 	static inline final X:Int = 24;
 	static inline final Y:Int = 284;
@@ -133,11 +132,7 @@ class MachineLoveStage extends VocaloidVideoStage
 				if (noDodge) bot = false;
 				#end
 				if (space && !play.cpuControlled || bot) solve();
-				else if (time >= 0.6 && time - elapsed < 0.6 && play.autoDodge())
-				{
-					if (play.cardDodgedLast) play.attackHits++; // con la carta cuenta para la estrella (como los rayos)
-					solve();
-				}
+				else if (time >= 0.6 && time - elapsed < 0.6 && play.autoDodge()) solve();
 				else if (time >= limit) fail();
 			case LOCKED:
 				#if debug

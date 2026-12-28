@@ -26,10 +26,10 @@ typedef ProgressSpec =
  */
 class ProgressSetter
 {
-	/** El numero de la lista `mundos` -> el mundo (1-14: W1..W14; 15 W1X, 16 W2X, 17 W3X, 18 el Lost World). */
+	/** El numero de la lista `mundos` -> el mundo (1-14: W1..W14; 15 W1X, 16 W2X, 17 W3X, 18 el Lost World, 19 el Star Road). */
 	public static final WORLDS:Array<String> = [
 		'world1', 'world2', 'world3', 'world4', 'world5', 'world6', 'world7', 'world8', 'world9', 'world10', 'world11', 'world12',
-		'world13', 'world14', 'world1x', 'world2x', 'world3x', 'worldl'
+		'world13', 'world14', 'world1x', 'world2x', 'world3x', 'worldl', 'worlds'
 	];
 
 	/** Donde escribe lo que ha hecho (junto al exe, que arranca en su carpeta). */
@@ -83,6 +83,7 @@ class ProgressSetter
 		'raymondPerfect', 'raymondCastle', 'raymondChats', 'raymondSaid', 'raymondFall', 'raymondCursedAt', 'starGambleSeen', 'raymondExits', // las charlas de los castillos (backend/RaymondCastles)
 		'raymondFinale', 'raymondParked', 'raymondBad1', 'raymondBad2', 'raymondBad3', 'raymondBad4', 'raymondBad5', 'raymondGood', 'raymondCheated', 'raymondYouAre', 'raymondTriesYouAre', 'creditsSeen', // su final (backend/RaymondFinale)
 		'platformsDone', 'platformEvents', 'platformKeys', // los niveles de plataformas de los castillos, lo que hace Raymond en ellos y las teclas ya explicadas
+		'secondSongs', // Gotta Go, detras de Fate (backend/SecondSong)
 		'mapEvents', 'mapHints', 'mapFlag', // los eventos vistos, las pistas dadas y la banderita del mapa (25/12/2026)
 		'curses', 'curseWins', 'curseLast', 'offeringTold', 'cursedCard', 'cardUses', 'shopWon', 'shopVisits', 'shopAsked', 'shopKeepsake', 'shopChapters', // las maldiciones y las cuatro tiendas (24/12/2026)
 		'characterFiles', 'fileHurt', 'fileGrudge', // los archivos de personaje (25/12/2026, backend/CharacterFiles)

@@ -1,6 +1,6 @@
 # Catálogo de mundos
 
-> Estado: los 19 mundos hechos, con los números y los nombres que eligió el usuario; pendiente de su prueba · Última revisión: 13/12/2026
+> Estado: los 20 mundos hechos, con los números y los nombres que eligió el usuario; pendiente de su prueba · Última revisión: 27/12/2026
 > Manual del mapa y del editor: `docs/OVERWORLD.md` · Cómo se abren los caminos y las uniones: `world-graph.md`
 
 Qué mapas existen, cómo se unen y quién los genera. Story Mode abre `OverworldData.DEFAULT_WORLD` = **`world1`**.
@@ -22,7 +22,7 @@ El número da el orden recomendado para jugar; el archivo se llama como el núme
 | W6 | Mad Forest | W4 | | W2X | Belmont Pass | W-1 |
 | W7 | Lament of Innocence | W5 | | W3X | Rondo of Return | W3X |
 | W8 · secreto | Tropic of LARPing | WD | | WL | Lost World REFLUX | Lost World |
-| W9 · secreto | Niagara Falls | WC | | | | |
+| W9 · secreto | Niagara Falls | WC | | WS · secreto | Star Road (27/12/2026) | |
 
 La columna «Antes» sirve para leer el historial, las decisiones, los commits y las maquetas de `art/world_sketches/`, que
 conservan los números viejos (solo `2_CONEXIONES.png` está al día). La partida guardada se convierte sola (`overworld-data.md`).
@@ -37,16 +37,18 @@ world2x ──cueva──▶ world14 (final; sin salida a otro mundo)
 world3 ◀──río y cueva (a nado)──▶ world6      world7 ◀──a nado──▶ world8      world11 ◀──tubería helada──▶ world1x
 world7 ──tubería verde oscuro──▶ world10 ──camino (ciudad)──▶ world1x ──hueco──▶ world13 ──escalera (hueco)──▶ world2x
 world2x ──tubería morada──▶ world5 (el trozo de la izquierda) ──tubería morada──▶ world2x
-world12 ──estrella──▶ world1x (isla de la estrella) ──a nado──▶ world8 ──puente──▶ world9 ──estrella──▶ world13 (isla de Bowser)
-  ──camino──▶ worldl ──tubería dorada──▶ world3x ──islote (se trepa)──▶ world1 (la casa azul)
+world8 ──puente──▶ world9 ──estrella──▶ worlds (Star Road) ──estrella de la montaña──▶ world13 (isla de Bowser)
+world2x (dos), world1x y world12 ──estrella──▶ worlds
+world4 (secreto de Crucify) ──tubería naranja──▶ world1x (la isla roja de abajo) ──a nado──▶ world8
+world13 (isla de Bowser) ──camino──▶ worldl ──tubería dorada──▶ world3x ──islote (se trepa)──▶ world1 (la casa azul)
 
 world0 ──tuberia-N──▶ tubería gris de worldN      (W1 a W14; la abre el castillo de worldN)
 ```
 
 La flecha sale del mundo que abre la unión; las de dos puntas se abren desde cualquiera. **Una vez abiertas, todas valen en los dos
 sentidos.** Dibujado y con lo que tiene cada mundo (castillos, palacio del "!", tienda):
-`art/world_sketches/2_CONEXIONES.png`. La isla de la estrella de W1X y la de Bowser de W13 están en su mundo, pero no se llega a ellas
-desde el resto de él.
+`art/world_sketches/2_CONEXIONES.png` (sin el Star Road todavía). La isla de la tubería naranja de W1X y la de Bowser de W13 están en su mundo, pero no se llega a ellas
+desde el resto de él: a la de W1X, desde W4 (27/12/2026; hasta entonces era morada, con una estrella de W12).
 
 **La partida nueva empieza en la casa azul de W1** (`w1-2`). Al ganarla se abren los dos lados: el nivel rojo (`w1-1`, que lleva al
 interruptor amarillo) y `w1-3`. La bajada a W3X solo se abre desde abajo: hasta que se supera el castillo de
@@ -56,8 +58,8 @@ W3X no se ven ni el montículo ni la escalera, y la costa de W1 está entera (`c
 gris, el castillo de su mundo.
 
 Los mundos del W1 al W14 tienen **exactamente una tubería gris**, la que va a W0 (los de X y el Lost World no tienen). La abre el
-castillo del cartel de ese mundo, aunque no esté a su lado, y con ella se abre la de W0. En W2 la abre el otro castillo, el de la
-derecha, que es por donde se llega a ella. Las verdes y las estrellas llevan a otros mundos. El castillo del cartel es la torre de SMW
+castillo final de ese mundo, el del cartel con su número, aunque no esté a su lado, y con ella se abre la de W0. **También en W2** (él, 27/12/2026: hasta entonces la abría Paracetamol,
+el castillo que tiene al lado). Las verdes y las estrellas llevan a otros mundos. El castillo del cartel es la torre de SMW
 con su número; los demás, el castillo clásico gris.
 
 ## El mapa principal (región `main`)
@@ -113,23 +115,24 @@ La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 |---|---|---|---|---|
 | `world0` | Meseta roja con 14 tuberías grises y sus carteles, impares arriba y pares abajo | — | Tienda provisional de Gaster (`tienda`, en una península a la izquierda que está siempre), solo desde que Raymond le quita la de W3; su agujero y su camino salen la primera vez que se vuelve a W0 | `tuberia-1`..`tuberia-14` |
 | `world1` | Pradera, con tres islotes en el mar | `w1-2` (la casa azul, donde empieza la partida) → `w1-3` → ... → `w1-6` → castillo final → puente → `w1-7` (casa, en el islote) → `w1-8` (en el agua) → W2. Con todas las estrellas: de `w1-2`, `w1-1`; de `w1-8`, `w1-9` (en el anillo de rocas) → castillo del islote → W6 | Let There Be Light, Red Terror | Yellow Switch (`palacio`), lo abre `w1-1`. De la casa se baja a W3X cuando se ha llegado desde allí |
-| `world2` | Volcán marrón con agua: una cascada baja del cráter al mar | `w2-1` → `w2-2` (en el puente) → `w2-3` → castillo → tubería gris, y `w2-4` (en el lago) → `w2-5` (rojo) → `w2-6` → castillo final → tubería verde | Falls Castle, Cliff Castle | Green Switch (`palacio`), justo encima de `w2-5`, que lo abre. Los caminos cerrados están tapados por rocas, menos en el agua |
+| `world2` | Volcán marrón con agua: una cascada baja del cráter al mar | `w2-1` → `w2-2` (en el puente) → `w2-3` → castillo → `w2-4` (en el lago) → `w2-5` (rojo) → `w2-6` → castillo final → tubería verde y tubería gris | Falls Castle, Cliff Castle | Green Switch (`palacio`), justo encima de `w2-5`, que lo abre. Los caminos cerrados están tapados por rocas, menos en el agua |
 | `world3` | Subterráneo con cristales de hielo | `w3-1` → ... → `w3-8` (`w3-3` y `w3-4` rojos, `w3-4` de tierra roja, `w3-1` y `w3-6` de tierra amarilla, `w3-7` casa) → castillo | Avulsion (el nodo se llama como su canción) | Tienda `gaster_w3`, la abre `w3-4`. De `w3-3`, en el puente del río, se nada a la cueva que sale en W6 |
-| `world4` | Infierno. Se llega por la tubería verde de W1X | `w4-1` (rojo) → `w4-2` (tierra amarilla) → ... → castillo → `w4-6` → `w4-7` (casa) → castillo final → estrella; y, con todas las estrellas de `w4-1`, `w4-8` → palacio | Ash Castle, Inferno Castle | Red Switch. Los caminos cerrados están tapados por rocas, solo en el suelo |
+| `world4` | Infierno. Se llega por la tubería verde de W1X | `w4-1` (rojo) → `w4-2` (tierra amarilla) → ... → castillo → `w4-6` → `w4-7` (casa) → castillo final → estrella; y, con todas las estrellas de `w4-1`, `w4-8` → palacio; con todas las de Crucify, a la izquierda, la tubería naranja a W1X | Ash Castle, Inferno Castle | Red Switch. Los caminos cerrados están tapados por rocas, solo en el suelo. La franja de la izquierda (32 px, 27/12/2026) lleva catorce rocas |
 | `world5` | Fortaleza sobre veneno morado | `w5-1` (amarillo) → ... → `w5-4` (tierra roja; con todas sus estrellas, el palacio) → `w5-5` → `w5-6` → castillo → estrella. Aparte, a la izquierda: tubería morada → `w5-7` (rojo) → tienda y la otra tubería morada | Iron Fortress | Blue Switch. El trozo de la izquierda solo se alcanza por las tuberías moradas de W2X. Tienda `gaster_w5`, la abre `w5-7` |
 | `world6` | Bosque con un entrante de mar en medio, que se cruza por el puente | `w6-1` → `w6-2` → `w6-3` (rojo) → `w6-4` (abre la tienda) y `w6-5` (abre el castillo) | Forest Castle | Tienda `gaster_w6`, en su islote. Del castillo sale el camino a W7. De `w6-5` (rojo) se nada a la cueva de la laguna, que sale en W3 |
 | `world7` | Bosque oscuro | `w7-1` (nada más cruzar el puente) → ... → `w7-4` (rojo) → `w7-5` → `w7-6` (rojo) → `w7-7` → castillo → puente → estrella | Dark Forest Castle | El puente del castillo pasa por encima de otro camino. De `w7-4` se nada a W8. Tubería verde oscuro (`tuberia-oscura`) a W10, la abre `w7-6`. Los caminos cerrados están tapados por árboles, menos al pie del castillo y a su derecha (los dos que tachó el usuario) |
 | `world8` | Islas tropicales, en el mapa principal | `w8-1` (rojo) → `w8-2` → `w8-3` (rojo, en el anillo) → castillo final → `w8-4` → puente a W9 | Lagoon Castle | Orange Switch, lo abre `w8-1` con todas sus estrellas (23/12/2026); la tienda `gaster_w8`, `w8-5` (amarillo, en su isla, unido también a la escalera de `w8-3`; 23/12/2026, sin puente desde `w8-1`). Se llega a nado desde W7 (a `w8-5`) o desde la isla de W1X (a `w8-1`) |
-| `world9` | Montaña de las cataratas, con el cielo detrás | `w9-1` → `w9-2` (rojo) → `w9-3` → castillo → `w9-4` → ... → `w9-7` → castillo final → estrella a W13 | Cascade Keep, Glacier Castle | Purple Switch, lo abre `w9-2` con todas sus estrellas (23/12/2026). Se entra por abajo, por el puente que sube de W8. La tubería gris está encima de la colina del castillo: BF trepa por ella sin escalera a la vista (zona `vine`) |
-| `world10` | Pantano de tuberías viejas. Se llega desde W7 por la tubería verde oscuro | `w10-1` → `w10-2` → castillo → `w10-3` → `w10-4` (rojo) → `w10-5` → castillo final → salida a la ciudad de W1X | Rusty Castle, Sunken Castle | Brown Switch, lo abre `w10-4` (dentro de la ciénaga): se sale por la derecha y se trepa. De las tuberías viejas, la gris es la única que funciona: se baja a ella desde `w10-2` |
+| `world9` | Montaña de las cataratas, con el cielo detrás | `w9-1` → `w9-2` (rojo) → `w9-3` → castillo → `w9-4` → ... → `w9-7` → castillo final → estrella al Star Road | Cascade Keep, Glacier Castle | Purple Switch, lo abre `w9-2` con todas sus estrellas (23/12/2026). Se entra por abajo, por el puente que sube de W8. La tubería gris está encima de la colina del castillo: BF trepa por ella sin escalera a la vista (zona `vine`) |
+| `world10` | Pantano de tuberías viejas. Se llega desde W7 por la tubería verde oscuro | `w10-1` → `w10-2` → castillo → `w10-3` → `w10-4` (rojo) → `w10-5` → castillo final → salida a la ciudad de W1X | Rusty Castle, Sunken Castle | `w10-5` (Dictator) no tiene secreto ni camino aparte (él, 27/12/2026). Brown Switch, lo abre `w10-4` (dentro de la ciénaga): se sale por la derecha y se trepa. De las tuberías viejas, la gris es la única que funciona: se baja a ella desde `w10-2` |
 | `world11` | Nieve | `w11-1` → `w11-2` (casa) → `w11-3` (rojo) → castillo → `w11-4` → `w11-5` → castillo final → estrella a W12 | Frost Castle, Snow Tower | De `w11-3`, tubería azul hielo a la isla nevada de W1X |
-| `world12` | Cielo de estrellas morado | `w12-1` → ... → `w12-3` → castillo → enredadera → `w12-4` (la luna) → `w12-5` (rojo, en el puente) → estrella a W2X, o enredadera → estrella a W1X | Star Castle | Las dos enredaderas moradas crecen con su camino y no se ven antes; `w12-5` sale con su puente. La meseta de la segunda estrella nace del suelo. La luna es el nivel: su nodo no lleva punto |
-| `world13` | Valle de lava con el castillo de Bowser en su isla | `w13-1` → `w13-2` → `w13-3` (casa) → ... → `w13-5` → castillo → `w13-6` → `w13-7` → castillo final → escalera a W2X. En la isla: estrella → castillo → castillo de Bowser → camino al Lost World | Ember Keep, Skull Castle, Gate Castle, Bowser's Castle | Se entra por el camino de la derecha, desde W1X. A la isla solo se llega por la estrella, desde W9 |
+| `world12` | Cielo de estrellas morado | `w12-1` → ... → `w12-3` → castillo → enredadera → `w12-4` (la luna) → `w12-5` (rojo, en el puente) → estrella a W2X, o, con todas las estrellas de `w12-5`, enredadera → estrella al Star Road | Star Castle | Las dos enredaderas moradas crecen con su camino y no se ven antes; `w12-5` sale con su puente. La meseta de la segunda estrella nace del suelo. La luna es el nivel: su nodo no lleva punto |
+| `world13` | Valle de lava con el castillo de Bowser en su isla | `w13-1` → `w13-2` → `w13-3` (casa) → ... → `w13-5` → castillo → `w13-6` → `w13-7` → castillo final → escalera a W2X. En la isla: estrella → castillo → castillo de Bowser → camino al Lost World | Ember Keep, Skull Castle, Gate Castle, Bowser's Castle | Se entra por el camino de la derecha, desde W1X. A la isla solo se llega por la estrella, desde la montaña del Star Road |
 | `world14` | Noche del castillo de Bowser | `w14-1` → ... → `w14-5` → castillo → `w14-6` → ... → `w14-9` → castillo con el 14 (`castillo-14`) → castillo final | Black Keep, Dread Castle, Bowser's Castle | Mundo final |
-| `world1x` | El cruce: siete islas en el mar con los colores del primer volcán, el rojo; la ciudad en ruinas, la nevada y la de la estrella, con los del mundo al que llevan | desde W3: `x1-1` → a nado → `x1-3` → hueco a W13. `x1-4` (en la punta de tierra que sube de la isla de abajo; con la torre suelta de Lost Castle; hasta el 25/12 era un punto rojo en el agua) une `x1-3`, la tubería a W4, a pie, y la isla nevada de W11. Desde W10: ciudad → `x1-2` (en el puente) → `x1-1`. Aparte: estrella de W12 → a nado a W8 | La torre suelta de `x1-4`, sin nombre propio | Calcado del dibujo del usuario, después compactado. Los caminos entre sus niveles los abre cualquiera de sus puntas (`unlockedBy: "*"`) |
+| `world1x` | El cruce: siete islas en el mar con los colores del primer volcán, el rojo; la ciudad en ruinas y la nevada, con los del mundo al que llevan | desde W3: `x1-1` → a nado → `x1-3` (rojo desde el 27/12/2026) → `x1-4`; con todas las estrellas de `x1-3`, el hueco a W13. `x1-4` (en la punta de tierra que sube de la isla de abajo; con la torre suelta de Lost Castle; hasta el 25/12 era un punto rojo en el agua) lleva a la tubería de W4, a pie, y, con todas sus estrellas, a la isla nevada de W11 (él, 27/12/2026). Desde W10: ciudad → `x1-2` (en el puente) → `x1-1`. Con todas las estrellas de `x1-2`, una liana baja del puente a un islote plano con una estrella del Star Road. Aparte: tubería naranja (desde W4) → a nado a W8 | La torre suelta de `x1-4`, sin nombre propio | Calcado del dibujo del usuario, después compactado. Los caminos entre sus niveles los abre cualquiera de sus puntas (`unlockedBy: "*"`) |
 | `world2x` | Mesetas rojas y la cueva de Bowser en el mar | desde W5: `x2-1` → `x2-2`; desde W12: `x2-3` → `x2-4`; desde W13 (el hueco): `x2-6` → tubería morada → W5 → la otra morada → castillo; las tres → castillo (hundido en el agua desde el 23/12/2026, donde estaba `x2-5`) → cueva; `x2-5`, en la isla de abajo, también lleva a él | Fossil Castle, como el del Lost World y sin cartel | Dos estrellas de llegada; la cueva es un `exit` a W14 y su isla sale del mar con un terremoto. La isla de abajo es simétrica y un desprendimiento de rocas separa las dos tuberías moradas |
 | `world3x` | Dos islas nevadas y un islote verde, debajo de W1 en el mapa principal. Es la vuelta al principio desde el Lost World | tubería dorada → `x3-1` → `x3-2` (las setas) → a nado → castillo → puente → `x3-3` (en el islote) → casa azul de W1 | Homeward Castle, como el del Lost World | Calcado del dibujo del usuario. El islote (`mound`) sale con un terremoto al superar el castillo |
 | `worldl` | Lost World: el camino de la captura del usuario sobre el cielo negro, con menos nodos. BF anda a 72 px/s | `wl-1` → ... → `wl-4` → castillo → palacio → tubería dorada a W3X | Lost Castle, con la torre suelta del castillo de Bowser (`smw_lost_castle`) | Black Switch. Se llega desde W13 por detrás del castillo de Bowser. Las estrellas que forman las letras parpadean (`twinkle()`) |
+| `worlds` | Star Road: el dibujo del usuario, con un cielo que parpadea (`tools/star_road_art.py`). Cinco puntas, cinco nodos en anillo cerrado y una montaña en medio. **Que en `ws-5` van dos canciones es un secreto** (28/12/2026, suyo; `backend/SecondSong`): hasta llegar a la segunda, en todas partes es solo «Fate», con un 6 y la mitad de sus misiones en «???»; después, «Fate - Gotta Go», con un 8 | `ws-1` a `ws-5`, cada uno entre dos puntas, con la numeración de él: `ws-1` Yourself, `ws-2` Dad Battle, `ws-3` Happy Ending, `ws-4` Winter Horrorland y `ws-5` (el único rojo) **Fate - Gotta Go**, dos canciones seguidas (`nextSong`) | | Puntas, y el nodo al que lleva cada una: W2X Flowering Night (`ws-2`), W1X Overhead (`ws-3`), W2X Scarlet (`ws-4`), W12 Godspeed (`ws-5`) y W9 Terminated (`ws-1`). **El camino de cada estrella a su nodo está siempre abierto**, y ganar un nodo abre el de la estrella siguiente, en el sentido del reloj. La estrella de lo alto de la montaña lleva a W13 y es el secreto de `ws-5`: se abre con sus tres estrellas; se sube sin escalera a la vista (`vine`). Llegar a un mundo por su estrella **no abre nada en él**: su nivel y el camino que los une siguen cerrados hasta ganarlo por donde toca (regla suya) |
 
 - Desde el 23/12/2026 **todos los niveles tienen su canción**. Las de prueba (`tutorialN` con `quick-end.lua`: acaban solas a
   los 3 s y cuentan sin fallos) solo quedan en los nodos de los interruptores, que no la usan. Qué canciones hay hechas y dónde están puestas: `docs/CANCIONES.md`. IDs neutros para cambiar las canciones sin renombrar nada.
@@ -150,7 +153,7 @@ Lo eligió el usuario (`docs/PLAN_W1.md`). 27 estrellas con la del interruptor (
 | `w1-1` | Parish | Combo completo | — |
 | `palacio` | — (Yellow Switch) | — | — |
 | `w1-3` | Poems n' Thorns | — | Un 1-Up (25/12/2026), para llegar con ayuda a Ursed |
-| `w1-4` | Weathergirl (hasta el 23/12/2026, Miku) | Más del 90 % de precisión; con la carta morada | La nota TEAL TWINTAILS, que abre Miku (`codes.md`) |
+| `w1-4` | Weathergirl (hasta el 23/12/2026, Miku) | Más del 90 % de precisión; las dos hojas de dibujo con un 60 % o más (27/12/2026) | — (la nota TEAL TWINTAILS, en W5 `castillo` desde el 27/12/2026: `souls.md`) |
 | `w1-5` | Chocolate Milk | Superar el remix, Vanilla Milk; más del 95 % de precisión (jugando cualquiera de las dos) | Sunky's Cereal |
 | `w1-6` | World Is Mine | — | Un Super Mushroom, el rojo (él, 26/12/2026; del 25 al 26/12, otro 1-Up) |
 | `castillo-final` | No Party (hasta el 23/12/2026, Let There Be Light, que va en W13) | El danmaku; todas las palabras con 80 o más (`dodge` con id `words`); menos de 15 fallos | — |
@@ -159,38 +162,41 @@ Lo eligió el usuario (`docs/PLAN_W1.md`). 27 estrellas con la del interruptor (
 | `w1-9` | High School Conflict | Bad + Shit + fallos: 10 o menos en total (`sloppy` 10) | — |
 | `castillo-islote` | Red Terror | Menos de 15 fallos (antes 30); combo completo | Tarnished Oil |
 
-## Las 12 misiones de carta (25/12/2026)
+## Las misiones de carta (25/12/2026)
 
-Con ellas el juego tiene **420 estrellas**, el total que quería el usuario (412 en canciones y 8 de los interruptores). Son `{"type": "with", "key": "<color>"}`: ganar con esa carta puesta desde el principio, en la normal o en el remix.
+**Total: 437 estrellas** (429 en canciones y 8 de los interruptores). El 28/12/2026 él sumó ocho, dos misiones en cada nodo del Star Road del 1 al 4 (abajo). Antes, 429: las 422 de antes, la de superar cada uno de los cinco nodos del Star Road y las dos misiones de `ws-5` (esquivar los cinco tajos de Fate; las dos canciones con 10 fallos o menos). Eran 420, el total que quería el usuario, con doce misiones de carta. El 27/12/2026 él quitó las de Weathergirl, Promenade y Vamp (−3), eligió dos nuevas
+(+2: aprobar los dos dibujos en Weathergirl y un combo de 100 en Promenade; Vamp se queda sin misión) y pidió la de pasar el nivel de plataformas en los cuatro castillos amarillos que lo tienen (+4), aunque se pasara de 420. Ese mismo día quitó también la de la carta roja en Heatwave (−1). El último escalón del star power sigue en 420.
+
+Quedan ocho. Son `{"type": "with", "key": "<color>"}`: ganar con esa carta puesta desde el principio, en la normal o en el remix.
 
 | Carta | Canciones |
 |---|---|
 | Amarilla (W1) | Rot for Clout (`w4-5`), Launch Sequence (`w5-3`) |
-| Verde (W2) | Promenade (`w2-3`), Birdbrain (`w3-8`) |
-| Roja (W4) | Heatwave (`w4-6`); y Your Demise (`w4-8`), que ya la tenía |
-| Azul (W5) | Vamp (`w2-1`), I'm Talking to You (`w7-3`) |
+| Verde (W2) | Birdbrain (`w3-8`) |
+| Roja (W4) | Your Demise (`w4-8`) |
+| Azul (W5) | I'm Talking to You (`w7-3`) |
 | Naranja (W8) | Rolling Girl (`w7-5`), Retry Now (`x1-3`) |
-| Morada (W9) | Weathergirl (`w1-4`), Laughing Fit (`w13-4`) |
+| Morada (W9) | Laughing Fit (`w13-4`) |
 | Café (W10) | Machine Love (`w3-5`) |
 
-Weathergirl y Machine Love dan una nota con todas sus estrellas, así que Miku y Human no se abren hasta tener la carta morada y la café.
+Miku, Spoken For y Human se abren con las notas de Found You, Your Demise y Tetoris (27/12/2026; `souls.md`).
 
 ## W4 y W5, con canciones (23/12/2026)
 
 Elegidas con el usuario, canción por canción (`docs/PLAN_W4_EN_ADELANTE.md`, sección 5). Sus mecánicas, en `songs.md`; las misiones, en `pre-song-menu.md`.
 
-**W4 · Paths of Ruin**, 29 estrellas:
+**W4 · Paths of Ruin**, 28 estrellas:
 
 | Nodo | Canción | Estrellas, además de superarla | Con todas |
 |---|---|---|---|
 | `w4-1` | Atrocity | Combo de 200; que te den 3 huesos o menos; ganar con la Skull en uso | El camino a `w4-8` |
-| `w4-8` | Your Demise | Ganar con la carta roja; sin cartas ni objetos | — (superarla abre el Red Switch) |
+| `w4-8` | Your Demise | Ganar con la carta roja; sin cartas ni objetos | La nota ALREADY TAKEN (superarla abre el Red Switch) |
 | `w4-2` | Teto the 31st | No soltar antes más de 5 notas largas | — |
 | `w4-3` | Execution Clap | Fallar 3 palmadas o menos | — |
 | `w4-4` | Crucify (Yuri Mix) | 10 teclas al aire o menos; menos de 15 fallos | Bible |
 | `w4-5` | Rot for Clout | Acabar con 10.000 seguidores; con la carta amarilla | — |
 | `castillo` | Bite | No bajar nunca del 30 % de vida; tocarle la nariz a Freddy 5 veces | — |
-| `w4-6` | Heatwave | 3 golpes o menos en la batalla final; con la carta roja | — |
+| `w4-6` | Heatwave | 3 golpes o menos en la batalla final | — |
 | `w4-7` | Gospel | No bajar nunca del 30 % de vida (solo sale con la carta azul o el Rosary; el menú previo lo dice) | Rosary |
 | `castillo-final` | Paranoia | El danmaku; más del 90 %; 2 caparazones o menos | — |
 
@@ -201,10 +207,10 @@ Elegidas con el usuario, canción por canción (`docs/PLAN_W4_EN_ADELANTE.md`, s
 | `w5-1` | MARIO SING AND GAME RYTHM 9 | Acabar con 8 anillos | Old Ring |
 | `w5-2` | Kyu-kurarin (remix: Kyu-kurarin Sekai) | El remix; más del 92 % | — |
 | `w5-3` | Launch Sequence | Que el calor no pase del 50 %; con la carta amarilla | — |
-| `w5-4` | Fight or Flight | Que el miedo no pase del 25 % | El Blue Switch |
+| `w5-4` | Fight or Flight | Que el miedo no pase del 67 % | El Blue Switch |
 | `w5-5` | Split Dance | Combo de 150; menos de 67 fallos | Task Manager |
 | `w5-6` | Cornered | No bajar nunca del 30 % de vida; menos de 15 fallos | — |
-| `castillo` | Found You | El danmaku; más del 50 % de vida al acabar; sin cartas ni objetos | — |
+| `castillo` | Found You | El danmaku; más del 50 % de vida al acabar; sin cartas ni objetos | La nota TEAL TWINTAILS |
 | `w5-7` | Prey | Acabar con 20 anillos; menos de 25 fallos | — (superarla abre la tienda) |
 
 ## W6 y W7, con canciones (23/12/2026)
@@ -256,7 +262,7 @@ Igual: elegidas con el usuario, canción por canción.
 |---|---|---|---|
 | `w9-1` | Looping the Rooms | 5 ecos o menos; ni un eco | — |
 | `w9-2` | Sorry Missclick | Combo de 150; encontrar la llave escondida | **Purple Switch** (camino secreto a `palacio`) |
-| `w9-3` | Tetoris | No pasar de 6 filas; acabar con el tablero vacío | — |
+| `w9-3` | Tetoris | No pasar de 6 filas; acabar con el tablero vacío | La nota NOT A ROBOT |
 | `castillo` | Fatality | Nunca más de 8 ventanas abiertas; sin cartas ni objetos | Nota BLUE SCREEN |
 | `w9-4` | Zavodila | No bajar nunca del 40 % de vida; ganar después de que te salve un 1-Up | — |
 | `w9-5` | Fantasy Girl 01 | Fallar 3 palmas o menos; acertarlas todas | Glow Stick |
@@ -339,9 +345,9 @@ Igual: elegidas con el usuario, canción por canción.
 | Nodo | Canción | Estrellas, además de superarla | Premio |
 |---|---|---|---|
 | `x1-1` | Su Vecindad | Acabar con más del 75 % de vida; menos de 13 fallos | Ham Sandwich |
-| `x1-2` | Overhead (remix: Overhead Erect) | El remix; «Send every bomb back»; menos de 5 fallos | — |
-| `x1-3` | Retry Now | Combo completo; con la carta naranja | — |
-| `x1-4` | The Uprising | No bajar nunca del 50 % de vida; «Never get hit in the heart» | Heart Locket (key item) |
+| `x1-2` | Overhead (remix: Overhead Erect). **Nodo rojo** desde el 28/12/2026: abre el camino a Su Vecindad | El remix; «Dodge every bomb»; menos de 5 fallos | La liana a la estrella del Star Road |
+| `x1-3` | Retry Now | Combo completo; con la carta naranja | El hueco a W13 |
+| `x1-4` | The Uprising | El nivel de plataformas; no bajar nunca del 50 % de vida; «Get hit in the heart once at most» | Heart Locket (key item) y el camino a W11 |
 
 **W2X**
 
@@ -353,7 +359,17 @@ Igual: elegidas con el usuario, canción por canción.
 | `x2-4` | Scarlet | «Don't touch a single Flandre note»; menos de 25 fallos | nota CHOMASTERED |
 | `x2-5` | Too Slow | «Don't miss a single Static Note»; menos de 20 fallos | — |
 | `x2-6` | Ievan Polkka (remix: Ievan Polkka BF Mix) | El remix; «Spin the leek every single time»; menos de 25 fallos | Leek |
-| `castillo` | Cataclysm | Más del 85 %; no bajar nunca del 20 % de vida; «Take 3 hits or fewer to the heart» | Garfield's Plush (key item) |
+| `castillo` | Cataclysm | El nivel de plataformas; más del 85 %; no bajar nunca del 20 % de vida; «Take 3 hits or fewer to the heart» | Garfield's Plush (key item) |
+
+**Star Road** (las de los nodos 1 a 4, del 28/12/2026: las propuse yo y él las aprobó)
+
+| Nodo | Canción | Estrellas, además de superarla | Premio |
+|---|---|---|---|
+| `ws-1` | Yourself | «Don't crack the mirror»; combo de 150 | — |
+| `ws-2` | Dad Battle | Acabar con más del 50 % de vida; «Hit 12 of the 15 notes in the solo» | — |
+| `ws-3` | Happy Ending | «Never miss a duet note»; más del 95 % | — |
+| `ws-4` | Winter Horrorland | «Dodge and hit back every time»; menos de 10 fallos | — |
+| `ws-5` | Fate - Gotta Go | «Dodge every slash in Fate»; las dos con 10 fallos o menos (antes de saber que son dos, «???») | La montaña a W13 |
 
 **Lost World**
 
@@ -363,7 +379,7 @@ Igual: elegidas con el usuario, canción por canción.
 | `wl-2` | OEEA | Más del 75 % | Catnip |
 | `wl-3` | Night of Nights (remix: Night of Nights (Classic)) | El remix; «Touch 3 Flandre notes or fewer» | — |
 | `wl-4` | Rabbit Hole (remix: Rabbit Hole Metal) | El remix; «Touch 3 broken hearts or fewer»; menos de 60 fallos | — |
-| `castillo` | Hakurei II | «Finish with 4 life stars or more»; «Win without using a bomb» | Yin-Yang Orb (key item) |
+| `castillo` | Hakurei II | El nivel de plataformas; «Finish with 4 life stars or more»; «Win without using a bomb» | Yin-Yang Orb (key item) |
 
 **W3X**
 
@@ -448,3 +464,10 @@ Hasta la última fila, con los números de antes (tabla de arriba).
 | 25/12/2026 | Repaso del usuario de W6 a W10: punto grande en `w7-4` (rojo), `w8-4`, `w9-7` y `w10-1`; `w7-2` pasa a casa fantasma |
 | 25/12/2026 | Repaso del usuario de W11 a Lost World: punto grande en `w11-4`, `w12-3`, `w13-2` y `w13-6`; casas en `w11-2`, `x2-2` y `x2-4`; setas color teja en `x1-1`; la isla de abajo de W1X llega hasta `x1-4`, que lleva la torre suelta (es un castillo: sin Skip Ticket) |
 | 25/12/2026 | W0: nodo `tienda`, puesto a mano; oculto hasta que hace falta (`needs`) |
+| 27/12/2026 | Sus pruebas de W1, W2, W3 y W1X: la tubería gris de W2 la abre Flintstone; `x1-3` pasa a rojo, con el hueco a W13 como secreto; el camino a W11, secreto de `x1-4`; el puente de `x1-2`, con el pilar entero; fuera tres misiones de carta y cuatro nuevas de plataformas (421 estrellas) |
+| 27/12/2026 | Misiones nuevas en Weathergirl y Promenade, elegidas por él: 423 estrellas |
+| 27/12/2026 | **Star Road** (`worlds`), idea y dibujo suyos: cinco nodos en anillo y la montaña que lleva a W13; estrellas nuevas en W2X (dos) y W10, y las de W9 y W12 pasan a ir allí |
+| 27/12/2026 | Heatwave se queda sin la misión de la carta roja, decisión suya: 422 estrellas. La página para revisarlo todo, `docs/MAPA_DE_MUNDOS.html` (`tools/bat/mapa.bat`) |
+| 27/12/2026 | **Uniones nuevas, suyas** (`tools/map_links.py`): W4 y W1X por una tubería naranja (secreto de Crucify); la estrella de W1X en un islote, bajo el puente de Overhead; Dictator, sin secreto, y su punta del Star Road, para W9; cada estrella del Star Road abre solo su camino; la isla morada de W1X, roja, y los dos islotes señalados, 40 px más abajo |
+| 27/12/2026 | El Star Road, con la organización de él: Yourself, Dad Battle, Happy Ending, Winter Horrorland y Fate - Gotta Go (seguidas); la montaña, secreto del nodo 5; música del menú de Touhou 8; 429 estrellas |
+| 28/12/2026 | Ocho misiones en los nodos 1 a 4 del Star Road: **437 estrellas**. Fate - Gotta Go, secreto hasta llegar a la segunda. Overhead (`x1-2`), nodo rojo que abre el camino a `x1-1`. En W0, rocas (`closesWith`, `overworld-data.md`) donde va la tienda de Gaster, hasta que llega |

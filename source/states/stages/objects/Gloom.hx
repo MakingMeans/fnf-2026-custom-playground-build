@@ -105,7 +105,7 @@ class Gloom
 	public function destroy()
 	{
 		if (on && play.camGame != null && play.camGame.filters == filters) play.camGame.filters = usual;
-		if (cam != null) FlxG.cameras.remove(cam);
+		if (cam != null && FlxG.cameras.list.contains(cam)) FlxG.cameras.remove(cam);
 		cam = null;
 	}
 }

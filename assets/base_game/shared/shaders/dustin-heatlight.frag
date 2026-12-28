@@ -5,6 +5,9 @@ uniform float threshold;
 const vec2 center = vec2(0.5, 0.5);
 
 const int nsamples = 130;
+// cada muestra pesa un 17 % menos que la anterior: de la 30 en adelante, todas juntas suman menos de 1/255. El mod las hacia todas,
+// a pantalla completa y en cada pixel, y con Mettaton la cancion se arrastraba (27/12/2026)
+const int used = 30;
 
 vec4 preproccess_tex(vec2 uv) {
 
@@ -36,7 +39,7 @@ vec4 crepuscular_rays(vec2 texCoords, vec2 pos) {
     vec4 color = preproccess_tex(tc.xy) * vec4(0.1);
 	
     tc += deltaTexCoord * (fract( sin(dot(texCoords.xy, vec2(12.9898, 78.233)))* 43758.5453) * .9);
-    for (int i = 0; i < nsamples; i++)
+    for (int i = 0; i < used; i++)
 	{
         tc -= deltaTexCoord;
         vec4 sampl = preproccess_tex(tc.xy) * vec4(0.4);

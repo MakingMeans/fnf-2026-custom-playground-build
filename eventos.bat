@@ -123,10 +123,11 @@ cls
 echo  PLATAFORMAS
 echo.
 echo   boton     El interruptor amarillo (W1)
-echo   negro     El interruptor negro (Lost World)
+echo   uprising  The Uprising: Raymond presenta a MariSAD, y la carrera (W1X)
+echo   negro     El interruptor negro: la pelea contra MariSAD (Lost World)
 echo   muro      Cataclysm sin el negro (W2X)
 echo   cataclysm Cataclysm con el negro (W2X)
-echo   hakurei   Hakurei II, con Raymond al final (Lost World)
+echo   hakurei   Hakurei II, con Raymond y la carrera contra MariSAD al final (Lost World)
 goto choose
 
 :group6
@@ -147,6 +148,7 @@ echo   k2        Los ocho candados
 echo   k3        Raymond echa a Gaster
 echo   k4        Gaster abre en W0
 echo   k5        El segundo codigo
+echo   fate      Fate y Gotta Go, con Raymond entre medias (Star Road)
 goto choose
 
 :group8
@@ -251,18 +253,20 @@ if /i "%PICK%"=="isla" set "DO=Ve a la derecha, hacia Hellbent. Es el mismo: si 
 if /i "%PICK%"=="steam" set "DO=Nada: sale al llegar."
 if /i "%PICK%"=="suerte" set "DO=Sube, hacia el castillo."
 if /i "%PICK%"=="boton" set "DO=ENTER en el interruptor."
-if /i "%PICK%"=="negro" set "DO=ENTER en el interruptor. Con los otros siete colores ya puestos."
+if /i "%PICK%"=="uprising" set "DO=ENTER en el castillo. Raymond y MariSAD estan al final del nivel, detras de la ultima puerta con llave."
+if /i "%PICK%"=="negro" set "DO=ENTER en el interruptor. Con los otros siete colores ya puestos. MariSAD esta al final."
 if /i "%PICK%"=="muro" set "DO=ENTER en el castillo: no se puede pasar. ESC para salir."
 if /i "%PICK%"=="cataclysm" set "DO=ENTER en el castillo. Pasado una vez, ya no vuelve a salir."
 if /i "%PICK%"=="hakurei" set "DO=ENTER en el castillo."
-if /i "%PICK%"=="nota" set "DO=Nada: te da la nota de Weathergirl."
-if /i "%PICK%"=="soul" set "DO=ENTER en Weathergirl y elige SOUL. Si la ganas, contesta."
-if /i "%PICK%"=="sexta" set "DO=ENTER en Weathergirl y elige SOUL. Si la ganas, contestan todas."
+if /i "%PICK%"=="nota" set "DO=Nada: te da la nota de Your Demise."
+if /i "%PICK%"=="soul" set "DO=ENTER en Your Demise y elige SOUL. Si la ganas, contesta."
+if /i "%PICK%"=="sexta" set "DO=ENTER en Your Demise y elige SOUL. Si la ganas, contestan todas."
 if /i "%PICK%"=="k1" set "DO=ENTER en la tienda y BUY. Su descripcion da el primer codigo, que se escribe en CODES."
 if /i "%PICK%"=="k2" set "DO=Abre la carpeta (opcion C): OfferingBox.exe trae los candados, y el .env se rellena alli."
 if /i "%PICK%"=="k3" set "DO=ENTER en la tienda: los siete primeros ya estan puestos."
 if /i "%PICK%"=="k4" set "DO=ENTER en su tienda nueva."
 if /i "%PICK%"=="k5" set "DO=build_ritual.txt, en la carpeta (opcion C), explica el codigo. Se escribe en CODES, en el menu principal."
+if /i "%PICK%"=="fate" set "DO=ENTER en el nodo rojo. Al acabar Fate habla Raymond, y sigue Gotta Go."
 if /i "%PICK%"=="f1" set "DO=ENTER en el castillo. Al ganarla, ella."
 if /i "%PICK%"=="maldito" set "DO=ENTER en el castillo: ni te deja cantar."
 if /i "%PICK%"=="f2" set "DO=La primera vez ella hace trampa."

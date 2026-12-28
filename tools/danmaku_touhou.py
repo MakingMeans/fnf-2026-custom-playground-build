@@ -1,6 +1,7 @@
 """El combate del danmaku con los sprites de Touhou 6 a 11 (decision del usuario, 23/12/2026, maqueta «B: todo de Touhou»).
 
-Uso:  python -B tools/danmaku_touhou.py [copiar]
+Uso:  python -B tools/danmaku_touhou.py [copiar] [hoja]
+  hoja     solo la hoja y los muros de Evil-Sealing Circle, sin rehacer los demas efectos ni los dibujos de antes
   copiar   trae a art/touhou_combate/ las hojas que hacen falta de la carpeta que preparo el usuario (Downloads/sprites-batalla-th06-th11, solo lectura)
 
 Escribe images/danmaku/sprites.png/.xml con LOS MISMOS NOMBRES que la hoja de pixel art (art/danmaku_pixel/, la que hace build_danmaku.py) y al DOBLE del tamano
@@ -20,11 +21,11 @@ OUT = os.path.join(ROOT, 'assets', 'shared', 'images', 'danmaku')
 FOLDER = os.path.expanduser('~/Downloads/sprites-batalla-th06-th11')
 K = 2 * 320 / 384  # de pixeles de Touhou a pixeles de la hoja
 SHEETS = {
-    'th06': 'stg1enm2_rumia stg2enm_daiyousei+hadas stg3enm_meiling+hadas stg6enm2_remilia etama3_balas',
+    'th06': 'stg1enm2_rumia stg2enm_daiyousei+hadas stg3enm_meiling+hadas stg6enm2_remilia etama3_balas player00_reimu player01_marisa',
     'th07': 'etama2_balas stg3enm_hadas+koakuma+patchouli+alice stg4enm_hadas+lunasa+merlin+lyrica+lily-white+prismriver-notas player00_reimu',
-    'th08': 'stg9enm_sk_sakuya stg9enm_ym_youmu stg9enm_al_alice stg9enm_yy_yuyuko stg7enm2_kaguya stg9enm_rm_remilia stg2enm_mystia etama2_balas etama6_balas enemy_enemigos',
+    'th08': 'stg9enm_sk_sakuya stg9enm_ym_youmu stg9enm_al_alice stg9enm_yy_yuyuko stg7enm2_kaguya stg9enm_rm_remilia stg2enm_mystia etama2_balas etama6_balas enemy_enemigos player00b_reimu player01b_marisa',
     'th09': 'pl05_bs_cirno',
-    'th10': 'stg7enm_suwako stg3enm_nitori stg4enm_aya stg5enm_sanae etama2_balas etama6_balas etama_balas enemy_enemigos pl00_reimu',
+    'th10': 'stg7enm_suwako stg3enm_nitori stg4enm_aya stg5enm_sanae stg7enm2_suwako-rana etama2_balas etama6_balas etama_balas enemy_enemigos pl00_reimu',
     'th11': 'stg4enm_orin-gato+satori stg5enm_orin stg6enm_utsuho etama_balas etama2_balas etama6_balas etama8_balas enemy_enemigos enemy2_enemigos pl00_reimu pl01_marisa',
 }
 cache = {}
@@ -52,6 +53,17 @@ def tight(im):
     if b is None: return im
     dx, dy = min(b[0], im.width - b[2]), min(b[1], im.height - b[3])
     return im.crop((dx, dy, im.width - dx, im.height - dy))
+def rim(im, color, px=2):
+    """Un borde claro: el murcielago, negro y rojo, no se veia sobre el castillo de Remilia. No cuenta para el choque."""
+    out = Image.new('RGBA', (im.width + 2 * px, im.height + 2 * px)); alpha = im.getchannel('A').point(lambda a: 255 if a > 90 else 0)
+    solid = Image.new('RGBA', im.size, color + (255,))
+    for dx in range(-px, px + 1):
+        for dy in range(-px, px + 1):
+            if 0 < dx * dx + dy * dy <= px * px: out.paste(solid, (px + dx, px + dy), alpha)
+    out.alpha_composite(im, (px, px))
+    return out
+
+
 def fit(im, w, h):
     """El dibujo, sin aire, a `w` x `h` del CAMPO (sin deformar si uno es None)."""
     im = im.crop(im.getbbox()); k = [2 * a / b for a, b in ((w, im.width), (h, im.height)) if a]
@@ -164,7 +176,10 @@ def build(old):
                 for mask, how in steps: im = paint(im, mask, **how)
                 return up(hair(raw, im) if who == 'marisa' else im)  # Reimu se queda con el pelo negro de Touhou 11 (decision del usuario, 23/12/2026)
             for i in range(8): F[f'{who}_{fit_}_{i:02d}'] = dress(cut(sheet, i * 32, 0, 32, 48))
-            strip(f'lean_{who}_{fit_}', [dress(cut(sheet, 128 + i * 32, 48, 32, 48)) for i in range(4)])
+            # a cada lado, 4 fotogramas para inclinarse (uno por fotograma del juego, como alli) y 4 inclinada; las dos filas son dibujos distintos (27/12/2026)
+            for tag, y in (('', 48), ('r', 96)):
+                strip(f'turn{tag}_{who}_{fit_}', [dress(cut(sheet, i * 32, y, 32, 48)) for i in range(4)])
+                strip(f'lean{tag}_{who}_{fit_}', [dress(cut(sheet, 128 + i * 32, y, 32, 48)) for i in range(4)])
     if PLAYERS == 'gpt':
         for n in list(F): F[n] = zun(old[n])
     # ---- las jefas: 4 quieta y 4 yendo a la derecha
@@ -220,7 +235,7 @@ def build(old):
     strip('alice_lanza', [fit(cut(E6, 128, 96, 32), None, 26)] * 6); strip('alice_muneca', [up(cut('th07/stg3enm_hadas+koakuma+patchouli+alice', x * 32, 160, 32), .72) for x in (0, 2)])
     strip('aya_hoja', [turn(up(cut('th11/etama2_balas', 32, 224, 32), .8), i * 45) for i in range(8)]); strip('aya_pluma', [turn(fit(small(80, 'gray'), None, 26), 180)] * 4)
     strip('nitori_burbuja', [fade(fit(big(32, 'cyan'), s, s), .8) for s in (24, 25, 24)]); strip('nitori_gota', [fit(small(128, 'blue'), None, 17)] * 3)
-    strip('remilia_murcielago', [fit(cut('th08/stg9enm_rm_remilia', x * 64, 80, 64, 32), 24, None) for x in (0, 2)]); strip('remilia_bala_roja', [up(cut('th11/etama2_balas', x * 32, 144, 32), .95) for x in range(3)])
+    strip('remilia_murcielago', [rim(fit(cut('th08/stg9enm_rm_remilia', x * 64, 80, 64, 32), 26, None), (255, 190, 215)) for x in (0, 2)]); strip('remilia_bala_roja', [up(cut('th11/etama2_balas', x * 32, 144, 32), .95) for x in range(3)])
     spear = over(fade(fit(big(128, 'red'), 16, 64), .7), fit(cut(E6, 32, 96, 32), 12, 60)); strip('remilia_lanza', [spear] * 3)
     strip('sanae_estrella_azul', [turn(up(small(160, 'blue')), i * 18) for i in range(4)]); strip('sanae_estrella_verde', [turn(up(small(160, 'green')), i * 18) for i in range(4)])
     strip('sanae_serpiente', [fit(small(96, 'green'), None, 17)] * 2)
@@ -239,7 +254,7 @@ def build(old):
     amulet = turn(cut('th11/pl00_reimu', 0, 144), -90); strip('reimu_ofuda', [up(amulet)] * 4); strip('reimu_buscador', [turn(up(cut('th11/pl00_reimu', 0, 160)), i * 22.5) for i in range(4)])
     strip('reimu_yin_yang', [turn(up(cut('th11/pl00_reimu', 80, 144)), i * 90) for i in range(4)])
     for n, (x, y) in (('rojo', (128, 16)), ('azul', (192, 16)), ('verde', (64, 80))): strip('reimu_sello_' + n, [turn(up(cut('th11/etama2_balas', x, y, 64)), i * 22.5) for i in range(16)])
-    strip('marisa_laser', [size(cut('th11/pl01_marisa', 0, 160, 16), 18, 64)] * 4); strip('marisa_estrella', [turn(up(cut('th11/pl01_marisa', 16, 160)), i * 24) for i in range(3)])
+    strip('marisa_laser', [size(cut('th11/pl01_marisa', 0, 160, 16), 18, 124)] * 4); strip('marisa_estrella', [turn(up(cut('th11/pl01_marisa', 16, 160)), i * 24) for i in range(3)])
     strip('marisa_orbe', [turn(up(cut('th11/pl01_marisa', 176, 144)), i * 22.5) for i in range(4)])
     # ---- los objetos y el punto de impacto
     I = 'th11/etama2_balas'
@@ -249,7 +264,55 @@ def build(old):
     F['shadow'] = shadow(); F['magic_circle'] = up(cut(I, 128, 80, 128), 1.15)
     F.update(danmaku_raymond.frames())  # las balas y el sprite de Raymond (24/12/2026)
     F.update(second_shot())
+    F.update(raymond_balas(F))
+    # ---- las estrellas en que se deshacen las balas y las hojas de arce de Touhou 11 (la muerte de la jefa y el fin de cada ataque)
+    F['item_cancel'] = up(cut(I, 128, 0), 1.1); strip('leaf', [up(cut(I, x, 224, 32), .7) for x in (0, 32)])
+    F['puff'] = up(cut(I, 64, 224, 32), .8)
     return F
+
+
+def tone_paint(im, body, rim):
+    """El dibujo de Touhou en dos tonos: lo oscuro a `body`, lo medio a `rim` y los brillos, casi blancos."""
+    a = np.asarray(im.convert('RGBA')).astype(float); lum = (a[..., 0] * .3 + a[..., 1] * .59 + a[..., 2] * .11) / 255; out = a.copy()
+    for i in range(3): out[..., i] = np.interp(lum, (0, .55, 1), (body[i], rim[i], 250))
+    return Image.fromarray(out.astype(np.uint8), 'RGBA')
+
+
+def raymond_balas(F):
+    """Las balas de Raymond, con las piezas de Touhou tenidas de sus colores (27/12/2026, el usuario: en el danmaku, solo dibujos de Touhou): mismos nombres
+    y tamanos que las que dibujaba tools/danmaku_raymond.py."""
+    out = {}
+    amulet = turn(cut('th11/pl00_reimu', 0, 144), -90); needle = cut('th10/pl00_reimu', 66, 176, 60, 8).rotate(90, expand=True); yinyang = cut('th11/pl00_reimu', 80, 144); orb = small(32, 'gray')
+    for tone, (body, rim) in danmaku_raymond.TONES.items():
+        def put(name, im):
+            old = F[name]; out[name] = over(Image.new('RGBA', old.size), fit_box(tone_paint(im, body, rim), old.width, old.height))
+        put('raymond_ofuda_' + tone + '_0', amulet); put('raymond_aguja_' + tone + '_0', needle); put('raymond_orbe_' + tone + '_0', orb)
+        for i in range(4): put('raymond_yin_%s_%d' % (tone, i), turn(yinyang, i * 90))
+    return out
+
+
+def fit_box(im, w, h):
+    """El dibujo, sin aire y sin deformarlo, lo mas grande que quepa en `w` x `h` pixeles de la hoja."""
+    im = im.crop(im.getbbox()); k = min(w / im.width, h / im.height)
+    return size(im, im.width * k, im.height * k)
+
+
+def twins(F):
+    """Lo que quedaba del pixel art en la hoja (los faroles, las ranas, el reloj y piezas que ningun nivel usa ya): su pareja de Touhou (27/12/2026)."""
+    flames = [cut('th06/etama3_balas', x * 32, 192, 32) for x in range(4)]
+    frog = fit_box(cut('th10/stg7enm2_suwako-rana', 0, 0, 256, 256), 64, 64)
+    frogs = lambda hue: [paint(f, lambda h, s, v: s > .05, hue=hue, val=1.35) for f in (frog, size(frog, frog.width * 1.08, frog.height * .86))]
+    gear = cut('th11/etama2_balas', 68, 36, 56)
+    heart = lambda x: cut('th11/etama8_balas', x * 32, 0, 32)
+    beam = cut('th06/player01_marisa', 0, 160, 32, 96)
+    T = {'lantern': flames, 'mokou_fuego': flames, 'mokou_fenix': flames, 'mokou_talisman': [cut('th11/pl00_reimu', 0, 144)],
+         'suwako_rana': frogs(75), 'sanae_rana': frogs(135), 'sakuya_reloj': [turn(gear, i * 45) for i in range(8)],
+         'koishi_corazon_rosa': [heart(2)], 'koishi_corazon_verde': [heart(5)], 'koishi_rosa': [turn(F['purpleflower'], i * 45) for i in range(8)],
+         'meiling_flor': [F['sunflower']], 'flandre_espada': [F['ovallaser']], 'marisa_rayo_base': [beam.crop((0, 48, 32, 96))],
+         'marisa_rayo_tramo': [beam.crop((0, 16, 32, 48))], 'marisa_rayo_punta': [beam.crop((0, 0, 32, 32))]}
+    for c, en in (('amarillo', 'yellow'), ('azul', 'blue'), ('cian', 'cyan'), ('naranja', 'orange'), ('rojo', 'red'), ('verde', 'green'), ('violeta', 'purple')):
+        T['flandre_cristal_' + c] = [big(128, en)]
+    return T
 
 
 def second_shot():
@@ -265,8 +328,22 @@ def second_shot():
     strip('marisa_humo', [up(turn(cut('th11/pl01_marisa', 192, 192), i * 90), .9) for i in range(4)])
     strip('marisa_estallido', [up(cut('th11/pl01_marisa', 128 + i * 32, 224, 32), 1.2) for i in range(4)])
     strip('marisa_orbe_b', [turn(up(cut('th11/pl01_marisa', 160, 144)), i * 22.5) for i in range(4)])
-    for i, c in enumerate(('yellow', 'red', 'blue', 'green', 'purple', 'cyan')): F[f'marisa_reverie_{i}'] = up(big(0, c), 1.25)
+    # 27/12/2026, como en Touhou: el disparo de frente de Marisa, lo que queda al acertar (tres fotogramas), los orbes de Fantasy Seal (Touhou 8), la estrella de
+    # Stardust Reverie y el destello (Touhou 6). Los tres ultimos van en gris: el juego les da el color
+    flame = lambda x: up(cut('th11/pl01_marisa', x, 144, 32, 16).rotate(90, expand=True)); strip('marisa_llama', [flame(0)]); strip('marisa_llama_r', [flame(32), flame(64), flame(96)])
+    strip('reimu_ofuda_r', [up(turn(cut('th11/pl00_reimu', x, 144), -90)) for x in (16, 32, 48)]); strip('reimu_buscador_r', [up(cut('th11/pl00_reimu', x, 160)) for x in (16, 32, 48)])
+    orb = cut('th08/player00b_reimu', 0, 0, 96); strip('reimu_orbe', [up(orb.crop(orb.getbbox()))])
+    strip('marisa_gran_estrella', [up(cut('th06/player01_marisa', 32, 96, 64), 2)]); strip('destello', [up(cut('th06/player00_reimu', 0, 96, 64))])
     return F
+
+
+def seal_wall():
+    """El muro de luz de Evil-Sealing Circle: el degradado de rayas de Touhou 6, repetido a lo alto del campo. El canto brillante, a la izquierda; el negro, transparente."""
+    a = np.asarray(cut('th06/player00_reimu', 64, 96, 64)).astype(float); light = a[..., :3].mean(-1) * a[..., 3] / 255
+    strip = Image.fromarray(np.clip(light, 0, 255).astype(np.uint8), 'L').resize((160, 128), Image.BICUBIC)
+    wall = Image.new('L', (160, 768))
+    for i in range(6): wall.paste(strip if i % 2 == 0 else strip.transpose(Image.FLIP_TOP_BOTTOM), (0, i * 128))
+    im = Image.new('RGBA', wall.size, (255, 255, 255, 0)); im.putalpha(wall); im.save(os.path.join(OUT, 'effects', 'sealwall.png'), optimize=True)
 
 
 def aura(r):
@@ -324,14 +401,34 @@ def effects():
             im.alpha_composite(one, (round(64 + math.cos(a) * q - one.width / 2), round(64 + math.sin(a) * q - one.height / 2)))
         sheet.alpha_composite(im, (i * cell, 0))
     save(sheet, 'effects/bosscharge')
-    # Master Spark: nucleo blanco, arcoiris palido a los lados y borde azulado que ondula
-    w, h = 188, 576; out = Image.new('RGBA', (w * 2, h)); y, x = np.mgrid[0:h, 0:w].astype(float)
-    for f in range(2):
-        ph = f * math.pi; half = 74 + 5 * np.sin(y / 21 + ph) + 3 * np.sin(y / 9.5 - ph * 1.7); near = np.clip((h - y) / 34, 0, 1) ** .5; tip = np.clip(y / 26, 0, 1) ** .5; half = half * near * (.55 + .45 * tip)
-        u = np.abs(x - w / 2 + .5) / np.maximum(half, 1); hue = np.clip((u - .28) / .6, 0, 1) * 235; sat = np.clip((u - .22) / .45, 0, 1) * .62
-        c = rgb(hue, sat, np.ones_like(u)); a = np.clip((1.12 - u) / .3, 0, 1) * 255; streak = 1 + .05 * np.sin(x * .9 + y / 60 + ph); a = np.clip(a * streak, 0, 255)
-        out.paste(Image.fromarray(np.dstack([c, a]).astype(np.uint8), 'RGBA'), (f * w, 0))
+    # Master Spark: el rayo arcoiris de Touhou 6, con la textura del de Touhou 8 sumada subiendo por dentro (27/12/2026)
+    w, h, n = 188, 576, 4; body = np.asarray(size(cut('th06/player01_marisa', 0, 160, 32, 96), w, h)).astype(float)
+    tex = cut('th08/player01b_marisa', 0, 0, 256, 128); tex = tex.crop(tex.getbbox()).rotate(90, expand=True)
+    mid = tex.crop((0, tex.height // 5, tex.width, tex.height * 3 // 5)).resize((w, 192), Image.BICUBIC)
+    loop = np.concatenate([np.asarray(mid), np.asarray(mid)[::-1]]).astype(float)  # ida y vuelta: se repite sin costura
+    u = np.abs(np.arange(w) - w / 2 + .5) / (w / 2); out = Image.new('RGBA', (w * n, h))
+    # su borde, a esta medida: ampliado seis veces iba a escalones (27/12/2026). Lo ancho que es en cada fila, suavizado, y una caida de 9 pixeles
+    solid = body[..., 3] > 110; wide = solid.sum(1) / 2; mean = np.array([wide[max(0, y - 20):y + 21].mean() for y in range(h)])
+    mean[-90:] = np.sqrt(np.arange(89, -1, -1) / 89) * mean[-90]
+    edge = np.clip((mean[:, None] + 3 - np.abs(np.arange(w) - w / 2 + .5)[None, :]) / 9, 0, 1); edge = edge * edge * (3 - 2 * edge) * 245
+    for y in range(h):  # y el color, estirado hasta el borde nuevo
+        xs = np.flatnonzero(solid[y])
+        if len(xs) == 0: body[y, :, :3] = 255; continue
+        a, b = xs[0] + 3, xs[-1] - 3
+        if a < b: body[y, :a, :3] = body[y, a, :3]; body[y, b + 1:, :3] = body[y, b, :3]
+    for f in range(n):
+        t = loop[(np.arange(h) + f * len(loop) // n) % len(loop)]
+        light = t[..., :3].mean(-1) * t[..., 3] / 255
+        frame = body.copy()
+        frame[..., :3] = frame[..., :3] + (light[..., None] - 110) * .55 + (np.clip(1 - u / .42, 0, 1) * 200)[None, :, None]
+        frame[..., 3] = edge
+        out.paste(Image.fromarray(np.clip(frame, 0, 255).astype(np.uint8), 'RGBA'), (f * w, 0))
     save(out, 'masterspark')
+    # el aro que se abre al romperse un ataque y al caer la jefa
+    # solo su borde: entero, a lo grande y sumando luz, tapaba el campo de blanco
+    big_ring = np.asarray(size(rings[3], 256, 256)).astype(float).copy(); gy, gx = np.mgrid[0:256, 0:256]
+    big_ring[..., 3] *= np.clip((np.hypot(gx - 127.5, gy - 127.5) / 127.5 - .74) / .14, 0, 1) * np.clip((1 - np.hypot(gx - 127.5, gy - 127.5) / 127.5) / .1, 0, 1)  # y sin llegar al borde: se veia el recuadro
+    save(Image.fromarray(big_ring.astype(np.uint8), 'RGBA'), 'effects/ring')
     # la onda del grito y del canon (la misma medida de antes: el juego la escala)
     old = 336; g = Image.new('RGBA', (old * 4, old * 4)); d = ImageDraw.Draw(g)
     for i in range(24): d.ellipse((8 + i, 8 + i, old * 4 - 9 - i, old * 4 - 9 - i), outline=(255, 255, 255, round(255 * math.sin(math.pi * (i + 1) / 25))), width=2)
@@ -393,21 +490,27 @@ def pack(F, width=2048):
 def main():
     old = read_pixel(); new = build(old); left = []; touhou = {re.sub(r'_\d+$', '', k) for k in new if re.search(r'_\d+$', k)}
     for n in list(new):
-        if n not in old and not re.match(r'(boss|bossmove)_|mandragora|fairycannon|youmu_petalo|raymond_|reimu_(aguja|circulo|yin_yang_b)|marisa_(misil|humo|estallido|orbe_b|reverie)', n): print('nombre que no existia:', n)
+        if n not in old and not re.match(r'(boss|bossmove|turnr?|leanr)_|mandragora|fairycannon|youmu_petalo|raymond_|jellybean_red|magic_circle|item_cancel|leaf_|puff|reimu_(aguja|circulo|yin_yang_b|ofuda_r|buscador_r|orbe)|marisa_(misil|humo|estallido|orbe_b|llama|gran_estrella)|destello', n): print('nombre que no existia:', n)
+    T = twins(new)
     for n, im in old.items():
         if n in new: continue
         base = re.sub(r'_?\d+$', '', n)
         if n == base and n + '_0' in new: new[n] = new.pop(n + '_0'); continue  # sueltos sin numero
         if base in touhou: continue  # la animacion de Touhou tiene menos fotogramas
-        left.append(base); new[n] = smooth2x(im)
+        if base == 'warning' or base == 'marisa_hakkero': continue  # el aviso es el rotulo «Enemy» y el rayo ya no lleva hakkero
+        if base not in T: left.append(base); continue
+        i = int(n[len(base) + 1:] or 0) if len(n) > len(base) else 0
+        new[n] = fit_box(T[base][i % len(T[base])], im.width * 2, im.height * 2)
     sheet, place = pack(new); sheet.save(os.path.join(OUT, 'sprites.png'), optimize=True)
     write_xml(os.path.join(OUT, 'sprites.xml'), place)
-    print(sheet.size, len(place), 'nombres; del pixel art:', ' '.join(sorted(set(left))))
+    print(sheet.size, len(place), 'nombres; sin pareja en Touhou (fuera de la hoja):', ' '.join(sorted(set(left))) or 'ninguno')
     return new, old
 
 
 if __name__ == '__main__':
     if 'copiar' in sys.argv: copy_sheets()
     main()
-    effects()
-    original()
+    seal_wall()
+    if 'hoja' not in sys.argv:
+        effects()
+        original()

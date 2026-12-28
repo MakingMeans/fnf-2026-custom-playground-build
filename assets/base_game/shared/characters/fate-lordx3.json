@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				129,
+				-12
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "LX up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				108,
+				-224
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "LX left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				115,
+				-185
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "LX down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				173,
+				-221
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "LX right",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [
+				110,
+				-219
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "idle",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/fate/lordx3",
+	"position": [
+		-90,
+		-70
+	],
+	"healthicon": "fate-lordx3",
+	"flip_x": false,
+	"healthbar_colors": [
+		43,
+		36,
+		72
+	],
+	"camera_position": [
+		-30,
+		260
+	],
+	"sing_duration": 13,
+	"scale": 1.1
+}

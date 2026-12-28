@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-223.8,
+				1310.9
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "go",
+			"indices": [],
+			"name": "go"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/gotta-go/go",
+	"position": [
+		-555,
+		-240
+	],
+	"healthicon": "gotta-go-redglove",
+	"flip_x": false,
+	"healthbar_colors": [
+		39,
+		39,
+		184
+	],
+	"camera_position": [
+		-330,
+		-40
+	],
+	"sing_duration": 8,
+	"scale": 1.44
+}

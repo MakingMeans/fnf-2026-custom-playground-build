@@ -1,0 +1,313 @@
+{
+	"directory": "",
+	"defaultZoom": 0.46,
+	"isPixelStage": false,
+	"stageUI": "normal",
+	"hide_girlfriend": true,
+	"boyfriend": [
+		1110,
+		900
+	],
+	"opponent": [
+		130,
+		885
+	],
+	"girlfriend": [
+		1870,
+		490
+	],
+	"camera_boyfriend": [
+		-250,
+		-200
+	],
+	"camera_opponent": [
+		100,
+		-150
+	],
+	"camera_girlfriend": [
+		0,
+		-50
+	],
+	"camera_speed": 1,
+	"vslice": {
+		"props": [
+			{
+				"name": "bgMist1",
+				"x": -1400,
+				"y": -50,
+				"zIndex": 3,
+				"scroll": [
+					0.8,
+					0.8
+				],
+				"alpha": 0.4,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					2.0,
+					2.0
+				],
+				"factor": 0.5,
+				"image": "animania/alley/bg_mist"
+			},
+			{
+				"name": "stageBG",
+				"x": -1595,
+				"y": -1580,
+				"zIndex": 15,
+				"scroll": [
+					0.95,
+					0.95
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1.25,
+					1.25
+				],
+				"factor": 0.8,
+				"image": "animania/alley/bg"
+			},
+			{
+				"name": "vendingLight",
+				"x": 1370,
+				"y": -205,
+				"zIndex": 20,
+				"scroll": [
+					0.95,
+					0.95
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "add",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"image": "animania/alley/vending_machine_lights"
+			},
+			{
+				"name": "fgMist",
+				"x": -1450,
+				"y": 500,
+				"zIndex": 35,
+				"scroll": [
+					1.2,
+					1.2
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					2.0,
+					2.0
+				],
+				"factor": 0.5,
+				"image": "animania/alley/fg_mist"
+			},
+			{
+				"name": "fgRedOverlay",
+				"x": -2400,
+				"y": -250,
+				"zIndex": 100,
+				"scroll": [
+					1.1,
+					1.1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					4.0,
+					4.0
+				],
+				"factor": 0.25,
+				"image": "animania/alley/red_stuff"
+			},
+			{
+				"name": "phillyCars",
+				"x": 0,
+				"y": 250,
+				"zIndex": 9,
+				"scroll": [
+					0.9,
+					1
+				],
+				"alpha": 1,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "car1",
+						"prefix": "car1",
+						"fps": 24,
+						"loop": false,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					},
+					{
+						"name": "car2",
+						"prefix": "car2",
+						"fps": 24,
+						"loop": false,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					},
+					{
+						"name": "car3",
+						"prefix": "car3",
+						"fps": 24,
+						"loop": false,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					},
+					{
+						"name": "car4",
+						"prefix": "car4",
+						"fps": 24,
+						"loop": false,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": false
+					}
+				],
+				"startAnim": "car1",
+				"image": "animania/alley/bg_cars_assets"
+			},
+			{
+				"name": "phillyCars2",
+				"x": 0,
+				"y": 250,
+				"zIndex": 8,
+				"scroll": [
+					0.9,
+					1
+				],
+				"alpha": 0.5,
+				"flipX": false,
+				"flipY": false,
+				"angle": 0,
+				"blend": "",
+				"danceEvery": 0,
+				"antialias": true,
+				"scale": [
+					1,
+					1
+				],
+				"anims": [
+					{
+						"name": "car1",
+						"prefix": "car1",
+						"fps": 24,
+						"loop": false,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": true
+					},
+					{
+						"name": "car2",
+						"prefix": "car2",
+						"fps": 24,
+						"loop": false,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": true
+					},
+					{
+						"name": "car3",
+						"prefix": "car3",
+						"fps": 24,
+						"loop": false,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": true
+					},
+					{
+						"name": "car4",
+						"prefix": "car4",
+						"fps": 24,
+						"loop": false,
+						"indices": [],
+						"offsets": [
+							0,
+							0
+						],
+						"flipX": true
+					}
+				],
+				"startAnim": "car1",
+				"image": "animania/alley/bg_cars_assets"
+			}
+		],
+		"overlays": [],
+		"zIndex": {
+			"bf": 22,
+			"dad": 23,
+			"gf": -19
+		},
+		"scroll": {},
+		"camera": {
+			"bf": [
+				650,
+				375
+			],
+			"dad": [
+				350,
+				350
+			]
+		}
+	}
+}

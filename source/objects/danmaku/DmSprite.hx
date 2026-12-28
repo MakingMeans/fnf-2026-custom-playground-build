@@ -48,9 +48,9 @@ class DmSprite extends FlxSprite
 	}
 
 	/** Una bala de los dibujos de GPT por su nombre (`reimu_ofuda`); devuelve sus datos. */
-	public function wearSkin(name:String):Dynamic
+	public function wearSkin(name:String, optional:Bool = false):Dynamic
 	{
-		var info:Dynamic = DanmakuData.skin(name);
+		var info:Dynamic = DanmakuData.skin(name, optional);
 		if (info != null) animate(cast info.anim, info.rate);
 		return info;
 	}

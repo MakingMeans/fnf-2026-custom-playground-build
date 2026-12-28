@@ -94,8 +94,8 @@ class RaymondInterrupt extends MusicBeatSubstate
 		}
 		leaving = true;
 		talk.arrow = false;
-		FlxTween.tween(her, {alpha: 0}, 0.3);
-		new FlxTimer().start(0.5, function(_)
+		FlxTween.tween(her, {alpha: 0}, 0.25);
+		new FlxTimer().start(0.35, function(_)
 		{
 			talk.visible = false;
 			FlxTween.tween(shade, {alpha: 0}, 0.25, {onComplete: function(_)

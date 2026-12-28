@@ -270,8 +270,58 @@ class MewMods extends ArrowMods
 		ArrowMods.wx = ArrowMods.wy = 0;
 		if (!started) return;
 		ArrowMods.wy = distance * (depth - 1); // las notas, tan juntas como pide la profundidad
+		var drawn:Float = note.frameHeight * note.scale.y; // con la que Note ha calculado su altura (la del fotograma anterior)
+		if (note.isSustainNote) straighten(note);
 		if (strength <= 0) return;
 		var field:Int = fieldOf(note.mustPress);
+		if (note.isSustainNote) lay(note, field, distance, drawn);
+		else
+		{
+			var at = away(note, field, distance);
+			ArrowMods.wx = at.x;
+			ArrowMods.wy = at.y - distance;
+		}
+		var sudden:Float = m(field, 'sudden') * strength;
+		if (sudden > 0)
+		{
+			var seen:Float = Math.max(160, 420 - 100 * m(field, 'suddenOffset'));
+			note.alpha *= 1 - sudden * (1 - FlxMath.bound((seen - Math.abs(distance)) / 90, 0, 1));
+		}
+	}
+
+	function straighten(note:Note)
+	{
+		note.laidPast = -1;
+		note.angle = 0;
+		if (note.frameHeight > 0) note.scale.y = note.height / note.frameHeight;
+	}
+
+	/**
+	 * Una nota larga va de donde esta su principio a donde esta su final: si el campo se da la vuelta, gira o se tumba, cada trozo con el
+	 * (antes se dibujaban siempre derechos y la nota se partia; el usuario, 27/12/2026).
+	 */
+	function lay(note:Note, field:Int, distance:Float, drawn:Float)
+	{
+		var down:Bool = ClientPrefs.data.downScroll;
+		var length:Float = note.height / depth;
+		if (length <= 0) return;
+		var way:Float = down ? -1 : 1;
+		var from = away(note, field, distance);
+		var until = away(note, field, distance + way * length);
+		var dx:Float = until.x - from.x;
+		var dy:Float = until.y - from.y;
+		// el principio del trozo sin baile: el borde de arriba, o el de abajo en downscroll
+		var startY:Float = note.y - distance + (down ? drawn : 0);
+		ArrowMods.wx = (from.x + until.x) / 2;
+		ArrowMods.wy = startY + (from.y + until.y) / 2 - note.height / 2 - note.y;
+		note.scale.y = Math.max(0.001, Math.sqrt(dx * dx + dy * dy) / note.frameHeight);
+		note.angle = Math.atan2(dy * way, dx * way) * flixel.math.FlxAngle.TO_DEG - 90;
+		note.laidPast = FlxMath.bound(-way * distance / length, 0, 1);
+	}
+
+	/** Donde cae, respecto a su flecha, lo que esta a `distance` de ella. */
+	function away(note:Note, field:Int, distance:Float):{x:Float, y:Float}
+	{
 		var lane:Int = note.noteData % 4;
 		var d:Float = distance;
 		var far:Float = Math.abs(distance);
@@ -294,13 +344,6 @@ class MewMods extends ArrowMods
 		if (spiral != 0) x += far * spiral * 0.1 * Math.cos(far * (m(field, 'spiralXPeriod') + 1) * 0.01);
 		spiral = m(field, 'spiralY');
 		if (spiral != 0) y += far * spiral * 0.1 * Math.sin(far * (m(field, 'spiralYPeriod') + 1) * 0.01) * (ClientPrefs.data.downScroll ? -1 : 1);
-		ArrowMods.wx = x * depth * strength;
-		ArrowMods.wy = distance * (depth - 1) + y * depth * strength;
-		var sudden:Float = m(field, 'sudden') * strength;
-		if (sudden > 0)
-		{
-			var seen:Float = Math.max(160, 420 - 100 * m(field, 'suddenOffset'));
-			note.alpha *= 1 - sudden * (1 - FlxMath.bound((seen - far) / 90, 0, 1));
-		}
+		return {x: x * depth * strength, y: distance * depth + y * depth * strength};
 	}
 }

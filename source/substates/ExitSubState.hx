@@ -23,14 +23,15 @@ class ExitSubState extends MusicBeatSubstate
 
 	var talk:RaymondDialogue;
 	var queue:Array<RaymondLine> = [];
-	/** Ya ha dicho que si. */
-	var leaving:Bool = false;
+	/** Ya ha dicho que si: la musica se calla (el menu, debajo, no la vuelve a subir). */
+	public static var leaving(default, null):Bool = false;
 	var closed:Void->Void;
 
 	public function new(closed:Void->Void)
 	{
 		super();
 		this.closed = closed;
+		leaving = false;
 	}
 
 	override function create()
@@ -116,7 +117,7 @@ class ExitSubState extends MusicBeatSubstate
 		FlxG.sound.play(Paths.sound('touhou/menu_ok'));
 		for (text in words.concat(dim).concat(lit)) FlxTween.tween(text, {alpha: 0}, 0.25);
 		FlxTween.tween(dark, {alpha: 1}, 0.4);
-		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(0.5, 0);
+		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(0.5, 0, _ -> FlxG.sound.music.pause());
 		queue = goodbye();
 		if (queue.length < 1)
 		{

@@ -146,6 +146,7 @@ PIPES = {
     'smw_pipe_purple': ((192, 112, 240), (112, 40, 176)),  # morada: entre W5 y W2X
     'smw_pipe_ice': ((152, 216, 248), (64, 136, 208)),     # azul hielo: entre W11 y W1X
     'smw_pipe_gold': ((248, 216, 72), (208, 144, 16)),     # dorada: entre el Lost World y W3X
+    'smw_pipe_orange': ((248, 160, 56), (208, 80, 8)),     # naranja: entre W4 y W1X, por donde se nada a W8 (27/12/2026)
 }
 PIPE_GREENS = ((140, 214, 0), (16, 148, 0))
 # los interruptores que no trae SMW (13/12/2026, a peticion del usuario; con los cuatro de SMW, ocho): el amarillo con otro

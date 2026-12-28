@@ -33,6 +33,7 @@ class MainMenuState extends MusicBeatState
 		{id: 'freeplay', name: 'Freeplay', about: 'Play any song you have unlocked', visions: ['song1', 'song2', 'song3', 'song4']},
 		{id: 'codes', name: 'Codes', about: 'Type a code and see what happens', visions: ['codes']}, // pantalla de codigos (CodesState)
 		{id: 'extras', name: 'Danmakus', about: 'Every castle battle you have seen', visions: ['extras1', 'extras2', 'extras3']}, // minijuegos (ExtrasState)
+		{id: 'platforming', name: 'Platforming', about: 'Every platform level you have beaten', visions: ['platform1', 'platform2', 'platform3']}, // PlatformListState (el usuario, 27/12/2026)
 		#if ACHIEVEMENTS_ALLOWED {id: 'achievements', name: 'Achievements', about: 'Everything you have earned so far', visions: ['achievements']}, #end
 		// sin Mods (18/12/2026): la pantalla de mods de Psych ya no sale en el menu
 		// escondida hasta ver un final (24/12/2026); se elige entre los estilos que hay (CreditsMenuState)
@@ -44,7 +45,10 @@ class MainMenuState extends MusicBeatState
 	static var OPTIONS:Array<MenuOption> = ALL;
 	static inline var LIST_X:Float = 55;
 	static inline var LIST_Y:Float = 182;
-	static inline var STEP_Y:Float = 62;
+	/** De una opcion a la siguiente: con CREDITS son nueve y se juntan para caber. */
+	static var STEP_Y(get, never):Float;
+	static inline function get_STEP_Y():Float
+		return OPTIONS.length > 8 ? 56 : 62;
 	static inline var LOGO_X:Float = 45;
 	static inline var LOGO_Y:Float = 26;
 	/** Centro del anillo, y de la vision que va dentro. */
@@ -168,7 +172,8 @@ class MainMenuState extends MusicBeatState
 
 	override function update(elapsed:Float)
 	{
-		if (FlxG.sound.music.volume < 0.8)
+		// con la despedida de Raymond delante, la musica se queda callada (substates/ExitSubState)
+		if (FlxG.sound.music.volume < 0.8 && !substates.ExitSubState.leaving)
 			FlxG.sound.music.volume = Math.min(FlxG.sound.music.volume + 0.5 * elapsed, 0.8);
 
 		if (!selectedSomethin)
@@ -345,6 +350,8 @@ class MainMenuState extends MusicBeatState
 				MusicBeatState.switchState(new CodesState());
 			case 'extras':
 				MusicBeatState.switchState(new ExtrasState());
+			case 'platforming':
+				MusicBeatState.switchState(new PlatformListState());
 			#if ACHIEVEMENTS_ALLOWED
 			case 'achievements':
 				seamless(new AchievementsMenuState());

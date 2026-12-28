@@ -524,6 +524,7 @@ class RempalagoStage extends BikiniStage
 	/** Paso 1841: 6 teclas. La fila de Mattpants se va (y la de Shaggy no vuelve), las flechas del jugador se abren. */
 	function toSixKeys()
 	{
+		play.sawMechanic('6k');
 		play.keysArray = KEYS_6K.copy();
 		camAlpha(oppCam, 0, 0.45, FlxEase.linear);
 		camX(oppCam, -200, 0.45, FlxEase.linear);

@@ -1108,7 +1108,23 @@
 		{"image": "overworld/world0/tiles", "anim": "t0164", "fps": 0, "x": 56, "y": 120, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world0/tiles", "anim": "t0165", "fps": 0, "x": 64, "y": 120, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world0/tiles", "anim": "t0166", "fps": 0, "x": 72, "y": 120, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
-		{"image": "overworld/world0/tiles", "anim": "t0167", "fps": 0, "x": 80, "y": 120, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false}
+		{"image": "overworld/world0/tiles", "anim": "t0167", "fps": 0, "x": 80, "y": 120, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 27, "y": 48, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 46, "y": 50, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 63, "y": 47, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 80, "y": 49, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 19, "y": 61, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 37, "y": 58, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 54, "y": 62, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 72, "y": 60, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 25, "y": 71, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 44, "y": 73, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 61, "y": 72, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 79, "y": 74, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 20, "y": 82, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 38, "y": 85, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 56, "y": 83, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"},
+		{"image": "overworld/world4/props", "anim": "rock", "fps": 0, "x": 73, "y": 84, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "closesWith": "tienda"}
 	],
 	"paths": [
 		{

@@ -1,0 +1,635 @@
+{
+	"event_cherry": [
+		"Mmh... there's a cherry in my world.",
+		"*hic* ...Wait. Cherries don't have legs.",
+		"My mistake. Back you go."
+	],
+	"event_dress": [
+		"EXCUSE ME. You walked into MY forest wearing THAT?",
+		"Don't move. Don't breathe... TADA!",
+		"Dress code, bestie. Trees included.",
+		"You look like a happy fella!"
+	],
+	"event_cardboard": [
+		"CUT! CUT!! Who leaned on the scenery?!",
+		"...It was YOU. Marvelous. Very natural.",
+		"Places, everyone!"
+	],
+	"soul_lost": [
+		"...",
+		"The voice broke up. You missed {MISSED} black arrows.",
+		"Up to {LIMIT}, and it can still hear you."
+	],
+	"soul_menu": [
+		"Talk to the soul of {SOUL}",
+		"Miss {LIMIT} black arrows or fewer",
+		"You need the Black Card on.",
+		"It has already answered you. Read its note again.",
+		"It is still hers. But it can talk."
+	],
+	"notice": [
+		"This game does not stay inside its window.",
+		"",
+		"While you play, and without asking again, it will:",
+		"   *  go fullscreen and open a small program of its own",
+		"   *  leave files on your desktop and in your Documents",
+		"   *  change your wallpaper",
+		"   *  close Steam (never while a Steam game is open)",
+		"",
+		"It never changes, moves or deletes a file of yours.",
+		"Nothing about you or your PC is ever sent anywhere.",
+		"",
+		"To put everything back, at any moment, run:"
+	],
+	"help": [
+		"The controls and the roads\nof the map.",
+		"The song menu, missions, stars\nand star power.",
+		"What the switches give you\nand how blocks work.",
+		"How to use the things\nyou carry.",
+		"What waits inside before\nthe song.",
+		"Something follows you around.\nAn offering can make it go.",
+		"Every owner has their\nown taste.",
+		"The things you can't use.",
+		"Everything you have left\nbehind.",
+		"The other version of\na song.",
+		"Every place you know and\nhow to get there."
+	],
+	"tutorial_welcome": [
+		"A brand new world!\nEvery road ahead is closed.\nBeat a song and the next\none opens. Good luck!"
+	],
+	"tutorial_controls": [
+		"Walk",
+		"Enter a level",
+		"Go to the menu",
+		"Explore the map",
+		"Open the inventory",
+		"See the level list",
+		"See the world map",
+		"Read these pages again in\nyour inventory under HELP."
+	],
+	"tutorial_map": [
+		"Yellow levels have\none exit.",
+		"Red levels have two.\nSome hide a secret road!",
+		"Jump your way to the big\nswitches. Each gives a card.",
+		"A castle waits at the\nend of every world."
+	],
+	"tutorial_explore": [
+		"to look around",
+		"the map.",
+		"to open",
+		"your inventory.",
+		"Songs give you EXP.\nSomeone will want it..."
+	],
+	"tutorial_before": [
+		"Press {KEY} on a level to\nsee how long and how hard\nit is.",
+		"Read its MECHANICS! Many\nsongs have tricks."
+	],
+	"tutorial_stars": [
+		"Beating a song gives\nyou a star.",
+		"The rest are missions.",
+		"Get them all for a\nsecret road or an item."
+	],
+	"tutorial_power": [
+		"Every star is\nSTAR POWER.",
+		"Some roads and some\ngoods need it.",
+		"She says it’s just a\nnumber. So why does she\nkeep counting yours?",
+		"See it in your\ninventory."
+	],
+	"tutorial_cards": [
+		"Big switches give you\ncards. Buy the CARD SLOT\nin a shop to use one.",
+		"A card cancels one\nmechanic...",
+		"...but it has a price!"
+	],
+	"tutorial_blocks": [
+		"Switches also fill the\nblocks of their color.",
+		"Hit one in a song for\na short help.",
+		"Dotted ones need\ntheir switch.",
+		"Missing one is never\na miss."
+	],
+	"tutorial_items": [
+		"USE items before a\nsong. Up to three\nat once.",
+		"They work until\nyou win.",
+		"You can carry eight.\nShops buy and sell them."
+	],
+	"tutorial_castles": [
+		"Someone guards every\ncastle. Get past her\nbefore the song.",
+		"Beating her is the first\nstar. It counts as\nSTAR POWER...",
+		"...but only the song\nopens the road."
+	],
+	"tutorial_curses": [
+		"Something followed you\nout. It will bother you\nin every song.",
+		"OFFER it an item in your\ninventory and it goes.\nOne of a kind never fails.",
+		"Or find someone who\nknows a prayer."
+	],
+	"tutorial_shops": [
+		"Every owner has a\ntaste. And a price.",
+		"What one pays little\nfor another may love.",
+		"Talk to them. They\nhear things."
+	],
+	"tutorial_keys": [
+		"Key items don’t fill\nyour bag and can’t\nbe sold.",
+		"Read them in your\ninventory.",
+		"Some words want to\nbe typed."
+	],
+	"tutorial_levels": [
+		"to see",
+		"the level list.",
+		"It shows the stars you\nare missing...",
+		"...in every world you\nhave been to."
+	],
+	"tutorial_remixes": [
+		"This song has a remix!\nIt waits inside the\nsame level.",
+		"It gives you a star\nof its own."
+	],
+	"tutorial_atlas": [
+		"to see",
+		"every place you know.",
+		"Clouds hide the land\nyou have not walked.",
+		"Dotted lines join the\ndoors between worlds."
+	],
+	"tutorial_atlas_keys": [
+		"Pick a world",
+		"Go inside it",
+		"Back to all worlds",
+		"See its stars",
+		"Leave a flag",
+		"Close the map",
+		"Inside a world you move\nfrom level to level."
+	],
+	"tutorial_atlas_route": [
+		"Pick a level inside a",
+		"there.",
+		"world and press",
+		"Yellow is the way you\ncan already walk.",
+		"Red is still closed. The\nside tells you which\nsongs open it.",
+		"Press it again to hide\nthe way."
+	],
+	"tutorial_atlas_marks": [
+		"A castle",
+		"A shop",
+		"A closed road",
+		"It needs every star",
+		"A rumor from a shop.\nTalk to the owners!",
+		"Your flag. You have one.\nPut it where you like."
+	],
+	"phanes_dare": [
+		"Beat me on stage\nand I will tell you\nwhat I know."
+	],
+	"quiz_again": [
+		"Same quiz, other questions.\nWhenever you want."
+	],
+	"card_file_top": [
+		"*** PROTECTED FILE ***   (sealed by A.)",
+		"If you can read this, you opened it with Notepad. Good. She cannot.",
+		"",
+		"Only the person sitting in front of this screen can read this.",
+		"Anything that lives INSIDE this computer just sees ################."
+	],
+	"card_file_end": [
+		"KEEP IT THAT WAY.",
+		"Never type any of this into a page that someone else opened for you."
+	],
+	"page_bubble": [
+		"Welcome, welcome! Type slowly. I want to enjoy every digit. ♪",
+		"Back for another one? The first one still works. I would know. ♪"
+	],
+	"page_ticker": [
+		"*** NEW!! 100% GENUINE KEY CARDS *** NO REFUNDS *** YOU ARE VISITOR #000001 ***",
+		"*** YOU CAN'T DELETE ME *** YOU CAN'T DELETE ME *** YOU CAN'T DELETE ME ***"
+	],
+	"curse_hint": [
+		"Offer it an item to lift it."
+	],
+	"task_in_use": [
+		"This task is being used by 4 other programs."
+	],
+	"credits_thanks": [
+		"Thank you for playing, {PLAYER}.",
+		"Thank you for losing, {PLAYER}."
+	],
+	"blackened_lies": [
+		"I was never in that room!",
+		"Nobody heard a thing.",
+		"You have no proof.",
+		"The culprit is YOU.",
+		"That was not my note.",
+		"I never miss an arrow.",
+		"It was an accident!",
+		"Everyone saw it but you.",
+		"I've never told a lie.",
+		"The trial is over."
+	],
+	"mesmerizer": [
+		[
+			"What is this called?",
+			"A hypnotist",
+			"An eraser",
+			"A sandwich"
+		],
+		[
+			"What does this one do?",
+			"It erases",
+			"It sings",
+			"It bites"
+		],
+		[
+			"What was before this one?",
+			"A lemon",
+			"A cat",
+			"A hat"
+		],
+		[
+			"What does it taste like?",
+			"Sweet",
+			"Salty",
+			"Sour"
+		],
+		[
+			"What color is it?",
+			"Purple",
+			"Yellow",
+			"Pink"
+		],
+		[
+			"What was before this one?",
+			"An eraser",
+			"A hat",
+			"A lemon"
+		],
+		[
+			"How many letters is that?",
+			"Two",
+			"Ten",
+			"Way too many"
+		],
+		[
+			"How are you feeling?",
+			"Fine",
+			"Mesmerized",
+			"Focused"
+		],
+		[
+			"Who is singing with Miku?",
+			"Kasane Teto",
+			"Reimu",
+			"Nobody"
+		]
+	],
+	"got_note": [
+		"You found a NOTE!",
+		"It says: {ITEM}\nMaybe it's some kind of code..."
+	],
+	"got_key": [
+		"You got the {LOUD}!",
+		"It's a KEY ITEM: it takes no room.\nYou will find it in the inventory."
+	],
+	"got_item": [
+		"You got {LOUD}!",
+		"It's in your inventory."
+	],
+	"got_full": [
+		"Your pockets are full!",
+		"{ITEM} will wait for\nyou here. Make some room."
+	],
+	"got_egg": [
+		"Your YOSHI EGG hatched!",
+		"A {LOUD} came out of it.\nIt's in your inventory."
+	],
+	"bag_full": [
+		"YOUR POCKETS ARE FULL!",
+		"Keep the new item by dropping one of yours.",
+		"Drop {MINE} and take the {LOUD}?",
+		"What you drop is gone for good. The prize can also wait for you at the node.",
+		"Pick it to leave it here for later."
+	],
+	"offer_none": [
+		"You have nothing to offer.",
+		"Your pockets are empty.\nShops sell the common items."
+	],
+	"curse_foot": [
+		"She has the {CARD}.",
+		"Or OFFER it an item: {WORKS}% of them work."
+	],
+	"no_keys": [
+		"No key items yet.",
+		"Things that matter end up here.\nThey take no room, and you can't lose them."
+	],
+	"help_unseen": [
+		"You haven't seen this one yet."
+	],
+	"card_foot": [
+		"A switch is keeping it somewhere.",
+		"Raymond has it.",
+		"You need a CARD SLOT. Any shop sells them."
+	],
+	"bag_empty": [
+		"Your pockets are empty.",
+		"Some songs give you something\nwhen you get all of their stars."
+	],
+	"ask_drop": [
+		"Drop {LOUD}?",
+		"You're using it.",
+		"You will lose its effect too.",
+		"It's one of a kind: it won't come back.",
+		"You will have to buy another one."
+	],
+	"ask_open": [
+		"Open the {LOUD}?",
+		"Something is inside.\nYou can't put it back.",
+		"There was a {LOUD} inside!"
+	],
+	"ask_balloon": [
+		"Use the {LOUD}?",
+		"Pick a level in the list\nand you fly there."
+	],
+	"ask_here": [
+		"Use {LOUD} here?",
+		"The road ahead of this level opens.\nIt stays unbeaten."
+	],
+	"ask_egg": [
+		"Use {LOUD}?",
+		"It hatches after you beat 3 songs\nwith it. You can't take it back."
+	],
+	"ask_use": [
+		"Use {LOUD}?",
+		"It will work in your songs until\nyou beat one. You can't take it back.",
+		"You can't take it back."
+	],
+	"item_warning": [
+		"Every miss will hurt {TIMES} times as much!",
+		"Your Purple Card keeps your health below half.",
+		"With your Purple Card it only heals to 50%.",
+		"Your Brown Card already does this.",
+		"Your Red Card already does this.",
+		"Your Blue Card already does this."
+	],
+	"no_use": [
+		"You can't use it here.",
+		"You're already using it.",
+		"It will be gone once you beat\na song with it.",
+		"You can't use more than 3 items at once.",
+		"Beat a song with them,\nor drop one you're using."
+	],
+	"item_foot": [
+		"One of a kind.",
+		"Worth {PRICE} EXP.",
+		"Sewn shut by Raymond. It needs unpicking.",
+		"In use. Songs beaten with it: {N}/{NEED}.",
+		"In use until you beat a song with it."
+	],
+	"offer_ask": [
+		"Offer your {LOUD}?",
+		"100%: the curse is lifted.",
+		"It's one of a kind. You'll never get it back.",
+		"{WORKS}%: the curse is lifted.\n{FAILS}%: it fails, and your item is gone too."
+	],
+	"offer_end": [
+		"You offer your {LOUD}...",
+		"The {CURSE} is gone!",
+		"Your offering was accepted.",
+		"The offering failed.",
+		"Your {LOUD} is gone, and the\ncurse is still here.",
+		"You can offer another one.",
+		"You have nothing else to offer."
+	],
+	"offer_item": [
+		"One of a kind: the offering never fails.\nBut you'll never find another one.",
+		"Your other items fail {FAILS}% of the time.",
+		"Give it up to lift the curse.\nYou lose it even if the offering fails.",
+		"{FAILS}% of these offerings fail. You can try again.",
+		"You're using it right now."
+	],
+	"tk_says": [
+		"It wants to be typed, where codes are typed:",
+		"The folder could not be written.\nTry the code again.",
+		"Something was left for you in",
+		"Written again, with new locks, in",
+		"There is no .env in {FOLDER}.\nType ARG_SYBER again to remake it.",
+		"Seven are right. The eighth comes in two halves.\nAsk whoever sold it to you."
+	],
+	"tk_ritual_head": [
+		"nullshrine build ritual, page 1 of 1",
+		"THIS IS NOT A REAL PROGRAM. Do not run any of it, anywhere.",
+		"No terminal knows nullshrine. It is a note dressed as commands."
+	],
+	"tk_ritual_top": [
+		"She lives in the build. She does not know this folder has a second voice.",
+		"Eight words are missing. Put them in the file named .env, next to this one.",
+		"The locks that hold the words are inside {EXE}, at the very bottom",
+		"of her page, where she never looks. Click what does not look like a word."
+	],
+	"tk_ritual_end": [
+		"When the eight are in place, type VERIFY_BUILD_ and four digits where you type codes.",
+		"Which four: hold the number that woke me to a mirror,",
+		"then give every digit what it lacks to reach nine.",
+		"",
+		"Something broke? A file got lost? Type the ARG_SYBER code again.",
+		"Everything here is written anew, with new locks and new words."
+	],
+	"tk_env": [
+		"Eight blanks. One word each, right after the = sign.",
+		"Keep the name of this file. If your editor adds .txt at the end, that still counts.",
+		"Woken by ARG_SYBER_{NUMBER}. The locks are inside {EXE}, at the very bottom."
+	],
+	"tk_page": [
+		"--- a page torn out of a night log ---",
+		"(Torn in four. The clock was honest. Read what each minute began with.)"
+	],
+	"tk_night": [
+		"Again the fan turned on by itself.",
+		"All the clocks agree for once.",
+		"Boot took longer than it should.",
+		"Behind the menu something breathed.",
+		"Cursor moved while my hands were still.",
+		"Cold air came out of the speakers.",
+		"Dust on the screen spells nothing yet.",
+		"Down the hall a disk kept spinning.",
+		"Every window was closed but one.",
+		"Echoes of a song nobody started.",
+		"Files appeared and then thought better of it.",
+		"Four bytes went missing before dawn.",
+		"Gaps in the log where she was listening.",
+		"Gentle knocking from inside the case.",
+		"Heard my own name read backwards.",
+		"Heat rose with nothing running.",
+		"I did not open that program.",
+		"It smells of incense near the tower.",
+		"Just a flicker, she said it was nothing.",
+		"Joy is what she calls it.",
+		"Keys pressed themselves at this hour.",
+		"Kept the lamp on and it did not help.",
+		"Laughter with no picture to go with it.",
+		"Left a cup of tea, found it empty.",
+		"Memory fills up while I watch.",
+		"My reflection was a frame late.",
+		"Nothing in the task list admits to it.",
+		"No one else has the password.",
+		"Offerings are still being counted.",
+		"Over the music, a second voice.",
+		"Please do not let her read this.",
+		"Pixels went red for a heartbeat.",
+		"Quiet is when she works.",
+		"Questions arrive before I type them.",
+		"Red ribbon in the corner of the eye.",
+		"Restarted twice, it remembered me.",
+		"She knows which folder I opened.",
+		"Something is wearing the cursor.",
+		"The icon was not the same today.",
+		"Twelve windows and none of them mine.",
+		"Under the noise there is a rhythm.",
+		"Until morning the light stayed on.",
+		"Voices in the loading screen again.",
+		"Very polite. That was the worst part.",
+		"While I slept the volume went up.",
+		"What she cannot read she asks for.",
+		"Xylophone notes where the error should be.",
+		"X marks a file that is not there.",
+		"Yesterday is still on the screen.",
+		"You would laugh too, she told me.",
+		"Zero processes, one heartbeat.",
+		"Zipped the folder and it unzipped itself."
+	],
+	"hakurei": [
+		"This atmosphere... Something feels completely wrong today.",
+		"Wait, don't tell me another incident is starting already?!",
+		"Give me a break... I was just about to enjoy my afternoon tea.",
+		"Whoever is responsible for this red mist, you'd better be ready!",
+		"Let me show you how a Hakurei maiden cleans up trouble!",
+		"Ahahaha! That was fun! Are you here to play with me?",
+		"Playing?! Who are you, and what are you doing in this mansion?!",
+		"I am Flandre Scarlet! And i haven't had new toy in 495 years!",
+		"495 years?! Doesn't matter, i'm going to exterminate you right now!",
+		"Exterminate? Don't be so mean... Let's play until you break!"
+	],
+	"piece_walljump": [
+		"WALL JUMP",
+		"Jump off a wall. Never the same side twice.",
+		"Kick off the wall"
+	],
+	"piece_plank": [
+		"PLANK",
+		"Jump up through it, or drop down.",
+		"Drop down"
+	],
+	"piece_spring": [
+		"SPRING",
+		"It bounces you high.",
+		"Hold to go higher"
+	],
+	"piece_wallspring": [
+		"WALL SPRING",
+		"Run into it and it throws you.",
+		"Run"
+	],
+	"piece_check": [
+		"CHECKPOINT",
+		"Touch it: if you fall, you start here."
+	],
+	"piece_key": [
+		"KEY",
+		"Take it to its door."
+	],
+	"piece_touch": [
+		"RINGS",
+		"Touch them all to move the gate."
+	],
+	"piece_crystal": [
+		"CRYSTAL",
+		"One more jump in the air.",
+		"Jump again"
+	],
+	"piece_bubble": [
+		"BUBBLE",
+		"It takes you in and shoots you out.",
+		"Pick a way out"
+	],
+	"piece_feather": [
+		"FEATHER",
+		"Grab it and fly for a while.",
+		"Fly"
+	],
+	"piece_zip": [
+		"DASH BLOCK",
+		"Jump as it stops to fly off.",
+		"Jump"
+	],
+	"piece_mover": [
+		"ARROW BLOCK",
+		"Ride it, and steer it up or down.",
+		"Steer"
+	],
+	"piece_cloud": [
+		"BLUE CLOUD",
+		"Jump as it rises to go really high.",
+		"Jump"
+	],
+	"piece_puff": [
+		"PINK CLOUD",
+		"This one only holds once.",
+		"Jump"
+	],
+	"piece_crumble": [
+		"CRUMBLING FLOOR",
+		"It falls. Don't stand still."
+	],
+	"piece_creep": [
+		"BLACK VINES",
+		"Never step on it twice."
+	],
+	"piece_fall": [
+		"FALLING BLOCK",
+		"It shakes, then it drops."
+	],
+	"piece_log": [
+		"LOG",
+		"It sinks with your weight. Keep moving."
+	],
+	"piece_skewer": [
+		"SPIKE PILLAR",
+		"It shakes before it strikes. Don't touch it."
+	],
+	"piece_press": [
+		"FACE BLOCK",
+		"It slams. Don't get caught under it."
+	],
+	"piece_beat": [
+		"BEAT BLOCKS",
+		"They swap with the music.",
+		"Jump on the beat"
+	],
+	"piece_switch": [
+		"SWITCH BLOCKS",
+		"Solid only if you pressed that switch."
+	],
+	"piece_wind": [
+		"WIND",
+		"It carries you. Press down to fall faster.",
+		"Go down"
+	],
+	"switch_done": [
+		"* This switch is already pressed.",
+		"It gave you the {CARD}."
+	],
+	"switch_got": [
+		"* You got the {CARD}!",
+		"* You already had the {CARD}.",
+		"  Equip it in the inventory."
+	],
+	"platform_black": [
+		"Hollow black blocks. Somewhere there is a switch for them."
+	],
+	"bad_luck": [
+		"SEVEN YEARS OF BAD LUCK",
+		"Notes heal half as much"
+	],
+	"platform_rows": [
+		"Keep going",
+		"Back to the start",
+		"How things work",
+		"Leave"
+	],
+	"platform_labels": [
+		"HOW THINGS WORK",
+		"PICK HER OUTFIT"
+	]
+}

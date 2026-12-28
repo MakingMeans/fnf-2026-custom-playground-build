@@ -56,6 +56,33 @@ class LoadingState extends MusicBeatState
 	static final loadedLock:Mutex = new Mutex();
 	static var threadPool:FixedThreadPool = null;
 
+	/** Entre Fate y Gotta Go (27/12/2026, pedido por el): en vez de esta pantalla, el pantallazo azul de las dos, con su tanto por ciento subiendo desde aqui.
+	 * -1: la de siempre. Gotta Go sigue contando desde donde se quede (`takeBlue`). */
+	public static var blue:Int = -1;
+	var bluePercent:FlxText;
+	var blueNext:Float = 0;
+
+	/** Por donde va la cuenta del pantallazo, y se olvida; -1: no se viene de el. */
+	public static function takeBlue():Int
+	{
+		var percent:Int = blue;
+		blue = -1;
+		return percent;
+	}
+
+	/** El pantallazo azul de Fate y Gotta Go: el dibujo y su «N% complete». */
+	public static function bluePicture(percent:Int):Array<FlxSprite>
+	{
+		var picture:FlxSprite = new FlxSprite().loadGraphic(Paths.image('gotta-go/bluescreen'));
+		picture.setGraphicSize(FlxG.width, FlxG.height);
+		picture.updateHitbox();
+		picture.antialiasing = ClientPrefs.data.antialiasing;
+		var text:FlxText = new FlxText(136.67, 401.67, 0, '$percent% complete', 28);
+		text.font = Paths.font('fatality-ubuntusans.ttf');
+		text.antialiasing = ClientPrefs.data.antialiasing;
+		return [picture, text];
+	}
+
 	function new(target:FlxState, stopMusic:Bool)
 	{
 		this.target = target;
@@ -102,6 +129,16 @@ class LoadingState extends MusicBeatState
 	override function create()
 	{
 		persistentUpdate = true;
+		if (blue >= 0)
+		{
+			mutex.acquire();
+			var picture:Array<FlxSprite> = bluePicture(blue);
+			mutex.release();
+			for (spr in picture) add(spr);
+			bluePercent = cast picture[1];
+			super.create();
+			return;
+		}
 		barGroup = new FlxSpriteGroup();
 		add(barGroup);
 
@@ -222,9 +259,17 @@ class LoadingState extends MusicBeatState
 		super.update(elapsed);
 		if (dontUpdate) return;
 
+		if (bluePercent != null && !transitioning && (blueNext -= elapsed) <= 0 && blue < 70)
+		{
+			// a saltos, como el de verdad; el resto, hasta el 100, lo cuenta Gotta Go
+			blueNext = FlxG.random.float(0.08, 0.25);
+			blue = Std.int(Math.min(70, blue + FlxG.random.int(2, 8)));
+			bluePercent.text = '$blue% complete';
+		}
 		if (!transitioning)
 		{
-			if (!finishedLoading && checkLoaded())
+			// con el azul, no antes de que la cuenta se haya visto subir: preparar la cancion la deja quieta unos segundos
+			if (!finishedLoading && checkLoaded() && (bluePercent == null || blue >= 55))
 			{
 				if(stateChangeDelay <= 0)
 				{
@@ -236,6 +281,7 @@ class LoadingState extends MusicBeatState
 			}
 			intendedPercent = loadMax > 0 ? Math.min(1, loaded / loadMax) : 1;
 		}
+		if (bluePercent != null) return;
 
 		if (curPercent != intendedPercent)
 		{
@@ -348,7 +394,8 @@ class LoadingState extends MusicBeatState
 		if (stopMusic && FlxG.sound.music != null)
 			FlxG.sound.music.stop();
 
-		FlxG.camera.visible = false;
+		if (bluePercent != null) FlxTransitionableState.skipNextTransOut = true; // y el azul se queda puesto hasta que lo pinte la cancion
+		else FlxG.camera.visible = false;
 		MusicBeatState.switchState(target);
 		transitioning = true;
 		finishedLoading = true;

@@ -87,12 +87,14 @@ class RaymondCastles
 	static function chat():Array<RaymondLine>
 	{
 		casting = false;
-		var out:Array<RaymondLine> = fromMap ? [] : PlayerActs.closedLines('castle_closed');
+		// abierta suelta para verla (`-raymond castle`), como si viniera del mapa; la de haber cerrado a mitad, con `-left`
+		var loose:Bool = Main.isTestRun() && Sys.args().contains('-raymond-world') && !Sys.args().contains('-left');
+		var out:Array<RaymondLine> = fromMap || loose ? [] : PlayerActs.closedLines('castle_closed');
 		var given:Bool = FlxG.save.data.raymondCursedAt == pending;
 		var mine:Array<String> = Curses.mine();
 		if (mine.length > 0 && !given)
 			out = out.concat(mine.length > 2 ? one('cursed_many') : one('cursed_' + FlxG.random.getObject(mine)));
-		out = out.concat(Raymond.lines('castle_${number()}'));
+		out = out.concat(withPlace(Raymond.lines('castle_${number()}')));
 		curse = null;
 		if (given || number() < FIRST_CURSE || number() == SEVENTH || !Curses.canPray()) return out;
 		curse = Curses.next(number() > SEVENTH);
@@ -102,6 +104,17 @@ class RaymondCastles
 		if (before.length > 0 && before[0].act == '') before[0].act = 'cast';
 		return out.concat(before).concat(one('curse_$curse'))
 			.concat(first ? Raymond.lines('curse_help') : one('curse_bye'));
+	}
+
+	/** En estas charlas, lo del castillo va tras la segunda frase, para no cortarle la idea. */
+	static final AFTER_TWO:Array<Int> = [2, 4, 6, 7, 8];
+
+	/** Mete en la charla lo que dice del castillo que se acaba de ganar (`castle_at_<mundo>`; el usuario, 28/12/2026). */
+	static function withPlace(talk:Array<RaymondLine>):Array<RaymondLine>
+	{
+		var own:Array<RaymondLine> = pending == null ? [] : Raymond.lines('castle_at_$pending');
+		var at:Int = Std.int(Math.min(talk.length, AFTER_TWO.contains(number()) ? 2 : 1));
+		return talk.slice(0, at).concat(own).concat(talk.slice(at));
 	}
 
 	/** Ya la esta anunciando: si se cierra el juego ahora, es para librarse (backend/PlayerActs). */

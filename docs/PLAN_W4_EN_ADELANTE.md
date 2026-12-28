@@ -273,7 +273,7 @@ La fortaleza de Sonic CD: cuatro de Sonic, dos de máquinas, Undyne y un vídeo.
 | 1 | MARIO SING AND GAME RYTHM 9 | acabar con 8 anillos | **Old Ring** | 5 amarillos |
 | 2 | Kyu-kurarin | el remix · más del 92 % | — | — |
 | 3 | Launch Sequence | que el calor no pase del 50 % | — | 2 amarillos |
-| 4 | Fight or Flight | que el miedo no pase del 25 % | **Abre el Blue Switch** | 2 azules y 2 amarillos |
+| 4 | Fight or Flight | que el miedo no pase del 67 % (25 % hasta el 28/12) | **Abre el Blue Switch** | 2 azules y 2 amarillos |
 | 5 | Split Dance | combo de 150 · menos de 67 fallos | **Task Manager** | — |
 | 6 | Cornered | no bajar nunca del 30 % de vida · menos de 15 fallos | — | — |
 | 7 | Found You | el danmaku · acabar con más del 50 % de vida · sin cartas ni objetos | — | — |
@@ -293,7 +293,7 @@ La fortaleza de Sonic CD: cuatro de Sonic, dos de máquinas, Undyne y un vídeo.
 - **Orden y dibujos, elegidos por él** (22/12): Kyu-kurarin y Launch Sequence cambian de sitio, **Found You es el castillo** y Prey pasa al trozo aislado, y **Cornered** sustituye a Fatality, que ocupa su castillo en W9. `w5-1` es el punto amarillo grande y `w5-4`, tierra roja.
 - **Mecánicas, dificultades, misiones y objetos, elegidos por él** (22/12), canción por canción. El Blue Switch pide **todas las estrellas** de Fight or Flight.
 - **Somari**: la carta amarilla pasa a valer también con cero anillos, y cinco bloques amarillos dan un anillo cada uno. Los primeros van antes del segundo 12, cuando aún no ha salido ningún anillo. Simulado con 8 fallos: sin nada se acaba el 49 % de las veces; con los bloques, el 73 %; con la carta, el 88 %. Con la carta puesta, sus bloques no dan nada, como en las demás.
-- **Fight or Flight** hoy es mucho más dura de lo que parece: con 10 fallos solo se acaba 1 de cada 10 veces. Con el miedo más justo (acertar baja 0,3 en vez de 0,1; el fallo sigue subiendo 5) se acaba con 20 fallos y no con 30. «Miedo ≤ 25 %» sale el 91 % de las veces con 10 fallos y el 28 % con 15.
+- **Fight or Flight** hoy es mucho más dura de lo que parece: con 10 fallos solo se acaba 1 de cada 10 veces. Con el miedo más justo (acertar baja 0,3 en vez de 0,1; el fallo sigue subiendo 5) se acaba con 20 fallos y no con 30. «Miedo ≤ 25 %» sale el 91 % de las veces con 10 fallos y el 28 % con 15. **28/12: él lo rebaja a 0,14** y la estrella pasa a «≤ 67 %»: sale en todas las partidas que se acaban hasta con 6 fallos, en el 17 % con 7 y nunca con 8.
 - **Launch Sequence**: el calor va de 0 a 100. Números míos, para ajustar jugando: fallo +12, shit +8, bad +4, SICK −1. Simulado: con unos 13 fallos se acaba el 96 % de las veces; con 23, el 6 %. Con la carta amarilla, el 93 %.
 - **Found You**, de castillo, lleva el danmaku y hay que ganarla para salir de W5. Cada fallo quita el 5 % y cada una de las dos subidas da el 25 %: aguanta unos 26 fallos de 1.485 notas, y «más del 50 %» sale hasta con 18. Las notas largas no curan, y lo que cura de los objetos se decide al programarla.
 - **Prey**: con 40 anillos, un solo golpe perdía la estrella 2 de cada 3 veces; con 20, la mitad.
@@ -922,7 +922,7 @@ Las que ya existen cubren casi todo. Hacen falta nueve tipos más, todos pequeñ
 | `combo` | Reach a 150 combo | 14 | el mejor combo, que ya se guarda (`Items.bestCombo`) |
 | `bad` | Don't hit any Flandre note · Hit 3 Phantom Notes or fewer | 9 | un contador nuevo junto a `cardIgnoresBadNote`, con la carta roja también |
 | `steady` | Never drop below 30% health | 6 | el mínimo de vida de la canción |
-| `gauge` | Keep the fear under 25% · Keep the heat under 50% · Never let 9 error windows open · Never let the board pass 6 rows | 5 | el máximo del contador de la canción (miedo, calor, ventanas, agua, filas) |
+| `gauge` | Keep the fear under 67% · Keep the heat under 50% · Never let 9 error windows open · Never let the board pass 6 rows | 5 | el máximo del contador de la canción (miedo, calor, ventanas, agua, filas) |
 | `own` | Finish with 8 rings · Boop Freddy's nose 5 times · Finish with 10,000 followers | 6 | un número que da el escenario al acabar |
 | `secret` | Collect the 7 Chaos Emeralds | 1 | ya se guarda (`OverworldState.songSecret`) |
 | `with` | Win with a Skull in use · Win with the Red Card on | 4 | `Items.active` y `Cards.active` |

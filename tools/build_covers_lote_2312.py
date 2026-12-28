@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portadas del Freeplay de las canciones de Mew4Mew, Too Slow y Hellbent: el rival (primer fotograma de reposo de su
+"""Portadas del Freeplay de las canciones de Mew4Mew: el rival (primer fotograma de reposo de su
 atlas portado) sobre un recorte de su escenario; la portada del grupo Mew4Mew, el logo del mod sobre su colegio.
 
 uso: python -I tools/build_covers_lote_2312.py"""
@@ -85,12 +85,7 @@ def main():
     night = load(os.path.join(MOD, 'Mew School', 'School Night.png'))
     save(portrait(square(night, 300, 0.33, 0.45, 1.3), 'characters/mew-mew/pink', 'pink idle'),
          'songs', 'mew-4-mew-(meaner-mix).png')
-    slow = load(os.path.join(IMAGES, 'too-slow', 'stage', 'bg1.png'))
-    sky = load(os.path.join(IMAGES, 'too-slow', 'stage', 'fondo.png'))
-    sky.alpha_composite(slow.resize(sky.size))
-    save(portrait(square(sky, 300), 'characters/too-slow/xeno', 'idle'), 'songs', 'too-slow.png')
-    # Hellbent: su rival es un atlas de Animate, asi que su portada es un recorte de una captura sin HUD
-    # (tools/run_songtest.ps1 -Song hellbent -WinShots 60 -Extra -nohud; cuadrado de 330 con centro en 624, 355)
+    # Too Slow y Hellbent usan desde el 28/12/2026 las portadas del Freeplay de su mod (tools/build_freeplay_art.py)
 
 
 if __name__ == '__main__':

@@ -232,6 +232,7 @@ class KinemortoStage extends DustinStage
 		burst.screenCenter();
 		burst.cameras = charCams;
 		burst.visible = false;
+		burst.animation.stop(); // stageSprite la arranca: acababa sola, sin verse, y dejaba el telon negro puesto hasta el segundo 5
 		burst.animation.finishCallback = function(name:String)
 		{
 			burst.visible = false;

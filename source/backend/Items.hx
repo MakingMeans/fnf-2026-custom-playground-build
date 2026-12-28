@@ -92,62 +92,69 @@ class Items
 	public static inline final GRAY_P_SWITCH:String = 'gray_p_switch';
 	public static inline final P_BALLOON:String = 'p_balloon';
 
-	/** Lo que paga Gaster por uno: la sexta parte de lo que cuesta en su tienda (data/gaster_shop/items.json). */
-	public static final ALL:Array<ItemInfo> = [
-		{id: ONE_UP, name: '1-Up', text: 'When you would lose, you come back\nwith half of your health. Once.', sell: 75},
-		{id: CEREAL, name: "Sunky's Cereal", text: 'Soggy, but filling. Heals 2% of your\nhealth every second.', sell: 540, unique: true},
-		{id: OIL, name: 'Tarnished Oil', text: 'It stains everything. Singing heals\nyou 35% more.', sell: 390, unique: true},
-		{id: PARACETAMOL, name: 'Paracetamol', text: 'At 20% health or less, you heal\nup to 60%. Once.', sell: 516, unique: true},
-		{id: CUPCAKE, name: 'Tsundere Cupcake', text: "It's not like it likes you. Your\nBAD and SHIT hits count as GOOD.", sell: 218, unique: true},
-		{id: KNIFE, name: "Butcher's Knife", text: 'Every 10 misses, your health\nrefills to 50%, up to 3 times.', sell: 326, unique: true},
-		{id: SANDWICH, name: 'Ham Sandwich', text: 'Below half of your health, it\nheals you 3% every second.', sell: 370, unique: true},
-		{id: BIBLE, name: 'Bible', text: 'The card you wear costs you\nnothing: only its good side.', sell: 348, unique: true},
-		{id: ROSARY, name: 'Rosary', text: "Your rival can't drain you below\n40% health. Misses still can.", sell: 308, unique: true},
-		{id: OLD_RING, name: 'Old Ring', text: 'Every 50 notes give you a ring (up\nto 3). A ring takes a miss for you.', sell: 350, unique: true},
-		{id: TASK_MANAGER, name: 'Task Manager', text: 'It ends the first 3 SPACE attacks\nbefore they reach you.', sell: 352, unique: true},
-		{id: LASAGNA, name: 'Cold Lasagna', text: 'Your health can go over 100%:\nup to 25% more, in orange.', sell: 328, unique: true},
-		{id: DARK_EMERALD, name: 'Dark Emerald', text: 'At a 100 combo: 10 seconds of double\nhealing and no damage. Once.', sell: 426, unique: true},
-		{id: BADGE, name: 'Security Badge', text: 'In the last 20 seconds of the\nsong, nothing hurts you.', sell: 442, unique: true},
-		{id: POPCORN, name: 'Stale Popcorn', text: 'Win with 90% health or more:\nyou get 50% more EXP.', sell: 446, unique: true},
-		{id: GLOW_STICK, name: 'Glow Stick', text: 'The higher your combo, the more notes\nheal: up to 50% more, at 200.', sell: 354, unique: true},
-		{id: REAL_LIKE, name: 'Real Like', text: 'The first hit that would take more\nthan 20% of your health takes none.', sell: 672, unique: true},
-		{id: SPAGHETTI, name: "Papyrus' Spaghetti", text: 'You eat while your rival sings:\n3% health every second.', sell: 386, unique: true},
-		{id: CIRNO_9, name: "Cirno's 9", text: 'The first 9 bad notes you hit\ndo nothing. She counted them.', sell: 188, unique: true},
-		{id: MOON_DIAL, name: 'Moon Dial', text: 'It slows the night down: your timing\ncan be 20% looser.', sell: 456, unique: true},
-		{id: PET_ROCK, name: 'Pet Rock', text: 'It does nothing. It looks at you\nwhile you sing.', sell: 1788, unique: true},
-		{id: LEEK, name: 'Leek', text: 'Long notes heal you twice\nas much.', sell: 616, unique: true},
-		{id: CATNIP, name: 'Catnip', text: 'It does nothing. A cat spins to\nthe beat of the song.', sell: 320, unique: true},
-		{id: CAT_EARS, name: 'Cat Ears', text: 'You hear SPACE attacks coming\nhalf a second sooner.', sell: 630, unique: true},
-		{id: RETURN, name: 'Return by Death Syringe', text: 'When you would lose, the song goes\nback 15 seconds. Once.', sell: 884, unique: true},
-		{id: WIND_KEY, name: 'Wind-up Key', text: 'The counter of a song (heat, fear,\nbattery...) starts 25% in your favor.', sell: 470, unique: true},
-		{id: ICE_FLOWER, name: 'Ice Flower', text: 'Where nothing can heal you, your\nnotes still heal half.', sell: 650, unique: true},
-		{id: LEMON, name: 'Lemon', text: 'Sour. It crosses out one wrong\nanswer in Quiz Time.', sell: 436, unique: true},
-		{id: GREEN_TEA, name: 'Green Tea', text: 'Singing heals you 10% more.', sell: 50},
-		{id: HOT_TEA, name: 'Hot Tea', text: 'Singing heals you 25% more.', sell: 100},
-		{id: PLASTER, name: 'Plaster', text: 'Misses hurt you 10% less.', sell: 50},
-		{id: IRON_PLATE, name: 'Iron Plate', text: 'Misses hurt you 25% less.', sell: 100},
-		{id: LUCKY_PENNY, name: 'Lucky Penny', text: 'You get 10% more EXP\nfrom the song.', sell: 41},
-		{id: GOLD_COIN, name: 'Gold Coin', text: 'You get 25% more EXP\nfrom the song.', sell: 83},
-		{id: POCKET_WATCH, name: 'Pocket Watch', text: 'It ticks when the song has\n20 seconds left.', sell: 16},
-		{id: ERASER, name: 'Eraser', text: 'Your first 10 misses are erased:\nno health lost, combo kept.', sell: 66},
-		{id: ENERGY_DRINK, name: 'Energy Drink', text: 'You start the song with\nfull health.', sell: 58},
-		{id: SKIP_TICKET, name: 'Skip Ticket', text: 'Use it on a level of the map: its\npath opens. No EXP, no stars.', sell: 250, onMap: true},
-		{id: TWO_FACED_COIN, name: 'Two-Faced Coin', text: 'When you win: double EXP, or\nnothing. A sound tells you which.', sell: 50},
-		{id: SUPER_MUSHROOM, name: 'Super Mushroom', text: 'A shield: it takes the first 25%\nof health you would lose.', sell: 66},
-		{id: FIRE_FLOWER, name: 'Fire Flower', text: 'Your SICK! hits heal you twice\nas much.', sell: 58},
-		{id: CAPE_FEATHER, name: 'Cape Feather', text: "Let go of a long note early: it's\nnot a miss, and it still heals.", sell: 50},
-		{id: STARMAN, name: 'Starman', text: 'At 15% health or less, nothing\nhurts you for 8 seconds. Once.', sell: 83},
-		{id: P_SWITCH, name: 'P-Switch', text: 'After your first miss, every note\nfor 10 seconds gives you 3 EXP.', sell: 41},
-		{id: NOTE_BLOCK, name: 'Note Block', text: "Misses don't break your combo.", sell: 41},
-		{id: YOSHI_EGG, name: 'Yoshi Egg', text: 'Beat 3 songs with it in use\nand a 1-Up hatches from it.', sell: 50},
-		{id: QUESTION_BLOCK, name: '? Block', text: 'Open it and find out\nwhat is inside.', sell: 33, onMap: true},
-		{id: RED_BERRY, name: 'Red Berry', text: 'Every 10 notes in a row\nheal you 3%.', sell: 20},
-		{id: PINK_BERRY, name: 'Pink Berry', text: 'When you win: 1 EXP for every\n20 notes of your best combo.', sell: 20},
-		{id: GREEN_BERRY, name: 'Green Berry', text: 'When you win: 20 more EXP.', sell: 25},
-		{id: SKULL, name: 'Skull', text: 'Misses hurt you twice as much,\nbut you get double EXP.', sell: 50},
-		{id: GRAY_P_SWITCH, name: 'Gray P-Switch', text: 'When you win: 5 EXP for every\nSICK! in the last 30 seconds.', sell: 83},
-		{id: P_BALLOON, name: 'P-Balloon', text: 'On the map: fly to any open level.\nYou pick it from the level list.', sell: 50, onMap: true}
+	/** `sell`, lo que paga Gaster por uno: la sexta parte de lo que cuesta en su tienda (data/gaster_shop/items.json). */
+	static final TABLE:Array<{id:String, sell:Int, ?unique:Bool, ?onMap:Bool}> = [
+		{id: ONE_UP, sell: 75},
+		{id: CEREAL, sell: 540, unique: true},
+		{id: OIL, sell: 390, unique: true},
+		{id: PARACETAMOL, sell: 516, unique: true},
+		{id: CUPCAKE, sell: 218, unique: true},
+		{id: KNIFE, sell: 326, unique: true},
+		{id: SANDWICH, sell: 370, unique: true},
+		{id: BIBLE, sell: 348, unique: true},
+		{id: ROSARY, sell: 308, unique: true},
+		{id: OLD_RING, sell: 350, unique: true},
+		{id: TASK_MANAGER, sell: 352, unique: true},
+		{id: LASAGNA, sell: 328, unique: true},
+		{id: DARK_EMERALD, sell: 426, unique: true},
+		{id: BADGE, sell: 442, unique: true},
+		{id: POPCORN, sell: 446, unique: true},
+		{id: GLOW_STICK, sell: 354, unique: true},
+		{id: REAL_LIKE, sell: 672, unique: true},
+		{id: SPAGHETTI, sell: 386, unique: true},
+		{id: CIRNO_9, sell: 188, unique: true},
+		{id: MOON_DIAL, sell: 456, unique: true},
+		{id: PET_ROCK, sell: 1788, unique: true},
+		{id: LEEK, sell: 616, unique: true},
+		{id: CATNIP, sell: 320, unique: true},
+		{id: CAT_EARS, sell: 630, unique: true},
+		{id: RETURN, sell: 884, unique: true},
+		{id: WIND_KEY, sell: 470, unique: true},
+		{id: ICE_FLOWER, sell: 650, unique: true},
+		{id: LEMON, sell: 436, unique: true},
+		{id: GREEN_TEA, sell: 50},
+		{id: HOT_TEA, sell: 100},
+		{id: PLASTER, sell: 50},
+		{id: IRON_PLATE, sell: 100},
+		{id: LUCKY_PENNY, sell: 41},
+		{id: GOLD_COIN, sell: 83},
+		{id: POCKET_WATCH, sell: 16},
+		{id: ERASER, sell: 66},
+		{id: ENERGY_DRINK, sell: 58},
+		{id: SKIP_TICKET, sell: 250, onMap: true},
+		{id: TWO_FACED_COIN, sell: 50},
+		{id: SUPER_MUSHROOM, sell: 66},
+		{id: FIRE_FLOWER, sell: 58},
+		{id: CAPE_FEATHER, sell: 50},
+		{id: STARMAN, sell: 83},
+		{id: P_SWITCH, sell: 41},
+		{id: NOTE_BLOCK, sell: 41},
+		{id: YOSHI_EGG, sell: 50},
+		{id: QUESTION_BLOCK, sell: 33, onMap: true},
+		{id: RED_BERRY, sell: 20},
+		{id: PINK_BERRY, sell: 20},
+		{id: GREEN_BERRY, sell: 25},
+		{id: SKULL, sell: 50},
+		{id: GRAY_P_SWITCH, sell: 83},
+		{id: P_BALLOON, sell: 50, onMap: true}
 	];
+
+	/** Todos, en su orden. El nombre y lo que hacen, en data/descriptions.json (Descriptions). */
+	public static var ALL(get, never):Array<ItemInfo>;
+	static var all:Array<ItemInfo> = null;
+
+	static function get_ALL():Array<ItemInfo>
+		return all ??= [for (row in TABLE) {id: row.id, name: Descriptions.name('items', row.id), text: Descriptions.text('items', row.id), sell: row.sell, unique: row.unique, onMap: row.onMap}];
 
 	/**
 	 * Lo que hay que saber antes de ponerse uno (25/12/2026): que no va a servir con la carta que se lleva, o cuanto dolera cada fallo con
@@ -163,15 +170,15 @@ class Items
 			var skulls:Int = worn.filter(other -> other == SKULL).length + 1;
 			if (skulls < 2) return null;
 			var times:Int = Std.int(Math.pow(SKULL_DAMAGE, skulls)) * (card == 'red' && !free ? 3 : 1);
-			return 'Every miss will hurt $times times as much!';
+			return GameLines.at('item_warning', 0, ['TIMES' => '$times']);
 		}
 		return switch (id)
 		{
-			case ENERGY_DRINK | LASAGNA | POPCORN if (card == 'purple' && !free): 'Your Purple Card keeps your health below half.';
-			case PARACETAMOL if (card == 'purple' && !free): 'With your Purple Card it only heals to 50%.';
-			case TASK_MANAGER if (card == 'brown'): 'Your Brown Card already does this.';
-			case CIRNO_9 if (card == 'red'): 'Your Red Card already does this.';
-			case ROSARY if (card == 'blue'): 'Your Blue Card already does this.';
+			case ENERGY_DRINK | LASAGNA | POPCORN if (card == 'purple' && !free): GameLines.at('item_warning', 1);
+			case PARACETAMOL if (card == 'purple' && !free): GameLines.at('item_warning', 2);
+			case TASK_MANAGER if (card == 'brown'): GameLines.at('item_warning', 3);
+			case CIRNO_9 if (card == 'red'): GameLines.at('item_warning', 4);
+			case ROSARY if (card == 'blue'): GameLines.at('item_warning', 5);
 			default: null;
 		}
 	}
@@ -432,16 +439,23 @@ class Items
 	/** Los cuatro del secreto: sin ellos, el codigo no puede con Raymond. */
 	public static final SECRET_KEYS:Array<String> = ['heart_locket', 'garfields_plush', 'yin_yang_orb', 'love_letter'];
 	public static inline final BOOKMARK:String = 'spell_bookmark'; // en el game over del danmaku, reintentar desde la jefa (DanmakuState)
-	public static final KEY_ITEMS:Array<{id:String, name:String, text:String}> = [
-		{id: 'heart_locket', name: 'Heart Locket', text: "There's a tiny picture inside.\nThe uprising was for them."},
-		{id: 'garfields_plush', name: "Garfield's Plush", text: 'It smells like lasagna. It has\nnever forgiven a single Monday.'},
-		{id: 'yin_yang_orb', name: 'Yin-Yang Orb', text: "A shrine maiden's heirloom. She\nwill want it back. Probably."},
-		{id: 'love_letter', name: 'Love Letter', text: "Sealed with a kiss. You should\nnot open someone else's mail."},
-		{id: BOOKMARK, name: 'Spell Bookmark', text: "Fell to a castle's boss? It opens\nthe fight again on that very page."},
-		{id: NOTE_OF_CODE, name: 'Shutdown Note', text: 'A page torn out of hell. Thirty-two\ncharacters, and a scribble.'},
-		{id: GLITCHED, name: 'G#1tch3d 1t#m', text: 'It has no name and no price tag. The\nshopkeeper refused to look at it.'},
-		{id: TASK_KILLER, name: 'TASK KILLER', text: 'It ends what refuses to end. All\nfive of them. It only works once.'}
+	static final KEY_IDS:Array<String> = [
+		'heart_locket',
+		'garfields_plush',
+		'yin_yang_orb',
+		'love_letter',
+		BOOKMARK,
+		NOTE_OF_CODE,
+		GLITCHED,
+		TASK_KILLER
 	];
+
+	/** Los objetos clave, en su orden, con sus textos de data/descriptions.json. */
+	public static var KEY_ITEMS(get, never):Array<{id:String, name:String, text:String}>;
+	static var keyItems:Array<{id:String, name:String, text:String}> = null;
+
+	static function get_KEY_ITEMS():Array<{id:String, name:String, text:String}>
+		return keyItems ??= [for (id in KEY_IDS) {id: id, name: Descriptions.name('keys', id), text: Descriptions.text('keys', id)}];
 
 	public static function keyInfo(id:String)
 		return Lambda.find(KEY_ITEMS, item -> item.id == id);

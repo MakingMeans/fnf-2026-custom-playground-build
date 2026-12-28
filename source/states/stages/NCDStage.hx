@@ -49,13 +49,15 @@ class NCDStage extends SonicStage
 	/** amyIcon.lua: el icono de Amy aparece en este pulso. */
 	static inline final AMY_ICON_BEAT:Int = 648;
 	/**
-	 * Plano final (revision del 16/12/2026): desde el ultimo "cameracenter true" (344 s) el mod abre mucho el plano, en
-	 * un video ~0,63 del nuestro (1,2 -> ~0,8). La regla esta compilada en el exe (el chart no pone ningun zoom ahi:
-	 * el ultimo es 1,6 a los 342,7 s), asi que el valor es medido. Se pone como zoom por defecto y la camara llega sola
-	 * con el suavizado de Psych (~1 s).
+	 * El evento "cameracenter true" del mod no lleva la camara al punto medio de cameraSettings.json (900, 760 a 1,2): abre
+	 * mucho el plano. La regla esta compilada en el exe (el chart no pone ahi ningun zoom), asi que el punto y el zoom
+	 * estan medidos en un video del mod (28/12/2026), iguales en 1:53, 4:24 y 5:50. Los "Tweening Camera" de 1:57 parten
+	 * de aqui: con el punto de cameraSettings la camara acababa mirando al suelo (lo vio el usuario). El arranque
+	 * ("MiddleCamera") si usa el de cameraSettings.
 	 */
-	static inline final END_CENTER_TIME:Float = 340000;
-	static inline final END_ZOOM:Float = 0.8;
+	static inline final WIDE_X:Float = 954;
+	static inline final WIDE_Y:Float = 570;
+	static inline final WIDE_ZOOM:Float = 0.75;
 	/** StartScreen.lua (NORMALCD): el rotulo entra en el pulso 40 y se va 8 pulsos despues; pixel art a x3. */
 	static inline final CARD_BEAT:Int = 40;
 	static inline final CARD_BEATS:Int = 8;
@@ -67,12 +69,6 @@ class NCDStage extends SonicStage
 	 */
 	static final TV_CORNER:Array<Float> = [252.0, -2.0];
 	static final ROBOT_CORNER:Array<Float> = [-0.1, 0.0];
-	/**
-	 * Cuanto mas abajo va el robot. Lo pone el makeBackground de ncd.hx (dentro del exe, no se puede leer); comparado con
-	 * un video del mod (16/12/2026, mismo fotograma a los 0,5 s) el nuestro salia ~284 px mas arriba: el brazo y la
-	 * garra quedaban encima de Amy y el cuerpo fuera de plano, en vez de inclinado detras de ella.
-	 */
-	static final ROBOT_SHIFT:Array<Float> = [0, 284];
 	/** La puerta ("doorbangin", 24 fps, desde su fotograma 5): sigue a la cancion, no al reloj (ver updatePost). */
 	static inline final DOOR_FPS:Float = 24;
 	static inline final DOOR_FIRST_FRAME:Int = 5;
@@ -222,7 +218,6 @@ class NCDStage extends SonicStage
 		dadShadow = sprite('shadow2', dad.x + 460, dad.y + 468);
 		dadShadow.alpha = 0;
 		robot = atlasProp('robot', 1030, 420, 'robot', 'robot', false, 0.55, ROBOT_CORNER);
-		robot.offset.subtract(ROBOT_SHIFT[0], ROBOT_SHIFT[1]);
 		for (obj in [bfShadow, dadShadow]) insert(members.indexOf(gfGroup), obj);
 		insert(members.indexOf(gfGroup), robot);
 
@@ -606,12 +601,14 @@ class NCDStage extends SonicStage
 	// ------------------------------------------------------------------ eventos
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)
 	{
+		if (eventName == 'cameracenter' && value1.trim() == 'true')
+		{
+			middleCam.set(WIDE_X, WIDE_Y);
+			middleZoom = WIDE_ZOOM;
+		}
 		super.eventCalled(eventName, value1, value2, flValue1, flValue2, strumTime);
 		switch (eventName)
 		{
-			case 'cameracenter':
-				if (cameraCenter && strumTime >= END_CENTER_TIME) play.defaultCamZoom = END_ZOOM;
-
 			case 'foundYouEvents':
 				var args:Array<String> = [for (part in value2.split(',')) part.trim()];
 				foundYouEvent(value1.trim(), args);

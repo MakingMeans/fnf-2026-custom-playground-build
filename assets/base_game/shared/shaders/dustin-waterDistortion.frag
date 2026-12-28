@@ -25,5 +25,5 @@ void main()
     p_d.y += time * 0.1;
     vec2 dst_offset = (vec4(noise(p_d * vec2(30))).xy - vec2(0.3, 0.3)) * strength * 0.03;
 
-    gl_FragColor = flixel_texture2D(bitmap, openfl_TextureCoordv.st + dst_offset);
+    gl_FragColor = flixel_texture2D(bitmap, min(openfl_TextureCoordv.st + dst_offset, vec2(1.0) - 2.0 / openfl_TextureSize));
 }

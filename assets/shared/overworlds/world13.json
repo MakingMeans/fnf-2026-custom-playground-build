@@ -372,7 +372,6 @@
 					"value": 0
 				}
 			],
-			"note": "PIPIPI CRIES",
 			"note": "PIPIPI CRIES"
 		},
 		{
@@ -408,11 +407,11 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 8,
-			"name": "Niagara Falls",
+			"name": "Star Road",
 			"song": "",
 			"week": "",
 			"difficulty": "",
-			"world": "world9",
+			"world": "worlds",
 			"unlocked": false,
 			"unlocks": [],
 			"needLevels": 0,
@@ -421,7 +420,8 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"pair": "estrella-w13"
 		},
 		{
 			"id": "castillo-isla",

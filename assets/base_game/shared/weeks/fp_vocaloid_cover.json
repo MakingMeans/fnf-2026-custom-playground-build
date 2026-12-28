@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Happy Ending",
+			"ong-miku",
+			[
+				226,
+				153,
+				195
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Vocaloid Cover",
+	"weekBefore": "",
+	"weekName": "Vocaloid Cover",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

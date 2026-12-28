@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				110,
+				-219
+			],
+			"indices": [],
+			"fps": 12,
+			"anim": "idle",
+			"loop": true,
+			"name": "SÃ­mbolo 28"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/fate/lordxm",
+	"position": [
+		-90,
+		-70
+	],
+	"healthicon": "fate-lordx2",
+	"flip_x": false,
+	"healthbar_colors": [
+		86,
+		90,
+		103
+	],
+	"camera_position": [
+		-30,
+		260
+	],
+	"sing_duration": 8,
+	"scale": 1.1
+}

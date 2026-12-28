@@ -59,7 +59,7 @@ class MapStorm extends FlxBasic
 		glow.scrollFactor.set();
 		glow.blend = BlendMode.ADD;
 		glow.color = LIGHT;
-		for (sound in ['near1', 'near2', 'near3', 'far']) Paths.sound('overworld/thunder_$sound');
+		for (sound in ['near', 'far']) Paths.sound('overworld/thunder_$sound');
 
 		#if debug
 		var at:Int = Sys.args().indexOf('-storm');
@@ -159,7 +159,7 @@ class MapStorm extends FlxBasic
 		if (thunder >= 0 && time >= thunder)
 		{
 			thunder = -1;
-			FlxG.sound.play(Paths.sound('overworld/thunder_' + (far ? 'far' : 'near' + FlxG.random.int(1, 3))));
+			FlxG.sound.play(Paths.sound(far ? 'overworld/thunder_far' : 'overworld/thunder_near'));
 		}
 		if (time < 1.8 || frozen >= 0) return;
 		time = -1;

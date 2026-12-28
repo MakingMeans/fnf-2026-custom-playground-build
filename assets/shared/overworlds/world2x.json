@@ -91,7 +91,9 @@
 				"castillo"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"estrella-ws-b"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
@@ -190,7 +192,9 @@
 				"castillo"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"estrella-ws"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
@@ -414,6 +418,9 @@
 			"keyItem": "garfields_plush",
 			"missions": [
 				{
+					"type": "platform"
+				},
+				{
 					"type": "accuracy",
 					"value": 85
 				},
@@ -427,6 +434,56 @@
 					"text": "Take 3 hits or fewer to the heart"
 				}
 			]
+		},
+		{
+			"image": "overworld/star",
+			"anim": "idle",
+			"animDone": "",
+			"fps": 8,
+			"id": "estrella-ws-b",
+			"x": 288,
+			"y": 174,
+			"type": "warp",
+			"name": "Star Road",
+			"song": "",
+			"week": "",
+			"difficulty": "",
+			"world": "worlds",
+			"unlocked": false,
+			"unlocks": [],
+			"needLevels": 0,
+			"secretUnlocks": [],
+			"secretMode": "fc",
+			"secretMisses": 0,
+			"secretAccuracy": 95,
+			"key": "",
+			"shop": "",
+			"pair": "estrella-w2x-b"
+		},
+		{
+			"image": "overworld/star",
+			"anim": "idle",
+			"animDone": "",
+			"fps": 8,
+			"id": "estrella-ws",
+			"x": -40,
+			"y": 65,
+			"type": "warp",
+			"name": "Star Road",
+			"song": "",
+			"week": "",
+			"difficulty": "",
+			"world": "worlds",
+			"unlocked": false,
+			"unlocks": [],
+			"needLevels": 0,
+			"secretUnlocks": [],
+			"secretMode": "fc",
+			"secretMisses": 0,
+			"secretAccuracy": 95,
+			"key": "",
+			"shop": "",
+			"pair": "estrella-w2x"
 		}
 	],
 	"sprites": [
@@ -1365,6 +1422,46 @@
 		{"image": "overworld/world2x/tiles", "anim": "t0354", "fps": 0, "x": 336, "y": 304, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world2x/tiles", "anim": "t0356", "fps": 0, "x": 344, "y": 304, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world2x/tiles", "anim": "t0357", "fps": 0, "x": 352, "y": 304, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/world2x/islets", "anim": "i0000", "fps": 0, "x": -56, "y": 43, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0001", "fps": 0, "x": -48, "y": 43, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0002", "fps": 0, "x": -40, "y": 43, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0003", "fps": 0, "x": -32, "y": 43, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0004", "fps": 0, "x": -56, "y": 51, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0005", "fps": 0, "x": -48, "y": 51, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0006", "fps": 0, "x": -40, "y": 51, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0007", "fps": 0, "x": -32, "y": 51, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0008", "fps": 0, "x": -56, "y": 59, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0009", "fps": 0, "x": -48, "y": 59, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0010", "fps": 0, "x": -40, "y": 59, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0011", "fps": 0, "x": -32, "y": 59, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0012", "fps": 0, "x": -56, "y": 67, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0013", "fps": 0, "x": -48, "y": 67, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0014", "fps": 0, "x": -40, "y": 67, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0015", "fps": 0, "x": -32, "y": 67, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0016", "fps": 0, "x": -56, "y": 75, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0017", "fps": 0, "x": -48, "y": 75, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0018", "fps": 0, "x": -40, "y": 75, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0019", "fps": 0, "x": -32, "y": 75, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0000", "fps": 0, "x": 272, "y": 152, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0001", "fps": 0, "x": 280, "y": 152, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0002", "fps": 0, "x": 288, "y": 152, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0003", "fps": 0, "x": 296, "y": 152, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0004", "fps": 0, "x": 272, "y": 160, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0005", "fps": 0, "x": 280, "y": 160, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0006", "fps": 0, "x": 288, "y": 160, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0007", "fps": 0, "x": 296, "y": 160, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0008", "fps": 0, "x": 272, "y": 168, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0009", "fps": 0, "x": 280, "y": 168, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0010", "fps": 0, "x": 288, "y": 168, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0011", "fps": 0, "x": 296, "y": 168, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0012", "fps": 0, "x": 272, "y": 176, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0013", "fps": 0, "x": 280, "y": 176, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0014", "fps": 0, "x": 288, "y": 176, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0015", "fps": 0, "x": 296, "y": 176, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0016", "fps": 0, "x": 272, "y": 184, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0017", "fps": 0, "x": 280, "y": 184, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0018", "fps": 0, "x": 288, "y": 184, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
+		{"image": "overworld/world2x/islets", "anim": "i0019", "fps": 0, "x": 296, "y": 184, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ground"},
 		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 105, "y": 62, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "opensWith": "cueva"},
 		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 89, "y": 70, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "opensWith": "cueva"},
 		{"image": "overworld/props/smw_green", "anim": "rock_sea", "fps": 0, "x": 121, "y": 70, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "opensWith": "cueva"},
@@ -1665,6 +1762,30 @@
 			"secret": false,
 			"road": true,
 			"move": "walk"
+		},
+		{
+			"a": "x2-2",
+			"b": "estrella-ws-b",
+			"points": [],
+			"dots": "overworld/dot",
+			"dotAnim": "idle",
+			"dotSpacing": 16,
+			"unlockedBy": "x2-2",
+			"secret": true,
+			"road": true,
+			"move": "swim"
+		},
+		{
+			"a": "x2-4",
+			"b": "estrella-ws",
+			"points": [],
+			"dots": "overworld/dot",
+			"dotAnim": "idle",
+			"dotSpacing": 16,
+			"unlockedBy": "x2-4",
+			"secret": true,
+			"road": true,
+			"move": "swim"
 		}
 	],
 	"roads": {

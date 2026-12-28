@@ -29,6 +29,9 @@ clases Haxe de escenario y se compila todo. Cada una tiene su script de importac
 | Chocolate Milk | `fp_sonic_exe` | `sanic` SUNKY | `ChocolateMilkStage` (`sunkeh`, base `SunkyStage`) | `sonic_exe_extras.py` |
 | Too Slow | `fp_sonic_exe` | `vs-sonic-exe` STORY MODE | `TooSlowStage` (`tooslow`, base `SonicStage`) | `sonic_exe_extras.py --only=too-slow` |
 | Hellbent | `fp_sonic_exe` | `vs-sonic-exe` LORD X | `HellbentStage` (`hellbent`, base `SonicStage`) | `sonic_exe_extras.py --only=hellbent` |
+| Gotta Go | `fp_sonic_exe` | `vs-sonic-exe` LORD X | `GottaGoStage` (`gottago`, base `SonicStage`) | `sonic_exe_extras.py --only=gotta-go` |
+| Fate | `fp_sonic_exe` | `vs-sonic-exe` LORD X | `FateStage` (`fate`, base `SonicStage`) | `sonic_exe_extras.py --only=fate` |
+| Yourself | `fp_sonic_exe` | `vs-sonic-exe` STORY MODE | `YourselfStage` (`yourself`, base `SonicStage`) | `sonic_exe_extras.py --only=yourself` |
 | Cutie Mew Mew Magic | `fp_mew_mew` | `mew-mew` | `MewCutieStage` (`mewCutie`, base `MewStage`) | `mew_mew.py` |
 | Mew 4 Mew | `fp_mew_mew` | `mew-mew` | `Mew4MewStage` (`mewSchool`, base `MewStage`) | `mew_mew.py` |
 | Mew 4 Mew (Meaner Mix) | `fp_mew_mew` | `mew-mew` | `MewMeanerStage` (`mewNight`, base `MewStage`) | `mew_mew.py` |
@@ -99,6 +102,8 @@ clases Haxe de escenario y se compila todo. Cada una tiene su script de importac
 | Su Vecindad, Blackened, Daisuki, Power Hour | `fp_copy_paste` | `fnf-2024-copy-paste` (`mods/Zmemes`; Power Hour, `mods/Main`) | `VecindadStage` (`cp-vecindad`), `TrialgroundsStage` (`cp-trialgrounds`), `SakuraStage` (`cp-sakura`), `BedroomPowerStage` (`cp-bedroom`); base `CopyPasteStage` | `copy_paste_songs.py` |
 | Perfect Math | `fp_cirno_funky` | `cirno-funky` (Psych 0.6.2, la lógica en el exe) | `PerfectMathStage` (`pmath`) | `cirno_funky.py` |
 | High School Conflict, Your Reality, Poems n' Thorns, Your Demise, Beathoven, It's Complicated, Crucify, Glitcher, Epiphany (y Lyrics) | `fp_ddto` | `doki-doki-takeover-plus` (motor propio, Kade) | `DDTOStage` (`ddto-school`, `ddto-school-evil`, `ddto-festival`, `ddto-glitcher`, `ddto-epiphany`) | `ddto.py` |
+| Dad Battle | `fp_animania` | `animania060` (ANIMANIA!, V-Slice propio) | `AnimaniaDadStage` (`animania-alley`, base `AnimaniaStage` sobre `VSliceStage`) | `animania.py` |
+| Winter Horrorland | `fp_animania` | `animania060` | `AnimaniaWinterStage` (`animania-mall`, base `AnimaniaStage`) | `animania.py` |
 
 Además: `tutorial` (semana `tutorial`) y `tutorial1..5` (semana `test_levels`, niveles de prueba de 3 s). Las clases
 están en `source/states/stages/` y se registran en el `switch (curStage)` de `PlayState`.
@@ -110,13 +115,14 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - **W4 y W5** (23/12/2026, elegidas con el usuario; `docs/PLAN_W4_EN_ADELANTE.md`). Las piezas, en `source/states/stages/objects/`:
   - `SpaceAttacks`: algo que vuela hacia BF y se esquiva con ESPACIO, con aviso dos pulsos antes. **Atrocity**: 15 huesos, en los turnos del rival (`AtrocityStage.BONES`, en pulsos). Desde el 24/12: `flight` (vuela más rápido sin mover el aviso ni el golpe), `lean`
     (se esquiva echándose atrás, más pequeño, en vez de saltar) y avisos propios de cada canción si están en su carpeta: `images/<carpeta>/alert.png` y `sounds/<carpeta>/warn|dodge|hit.ogg`
-    (Atrocity en `atrocity`, Powerscaling en `powerscaling`). El hueso de Atrocity es el de sus esqueletos y cambia con ellos en el paso 1529.
-    **Paranoia**: 7 caparazones entre 1:12 y 1:33 (`ParanoiaStage.SHELLS`). Cuentan en `attackHits`; prueba, `-nododge`.
+    (Powerscaling en `powerscaling`; **Atrocity lleva desde el 27/12/2026 los de Last Course**, con tres avisos, uno por pulso, y el golpe en el cuarto: `warns` y el último argumento de `SpaceAttacks`). El hueso de Atrocity es el de sus esqueletos y cambia con ellos en el paso 1529.
+    **Paranoia**: 7 caparazones entre 1:12 y 1:33 (`ParanoiaStage.SHELLS`). Desde el 27/12/2026 (él), con la señal y los sonidos de Last Course, la señal y el caparazón en el rojo del escenario (`reddened` en `tools/build_mechanics_art.py`), y **van de tubería a tubería**: salen de la izquierda y entran
+    en la derecha, rectos, a ras de suelo y sin rebotar (`SpaceAttacks.lane`, unos 4.000 px por segundo); BF los salta con su pose de arriba (`jumpPose`) y, si le da, el caparazón sigue. Cuentan en `attackHits`; prueba, `-nododge`.
   - `SpaceNotes`: notas de ESPACIO sueltas. **Execution Clap** (`ExecutionClapStage.CLAPS`): solo donde la canción da palmas (medidas en el audio) y nunca pegadas a una nota del jugador: entrada, antes de cada estribillo, segunda estrofa y final. Desde el 25/12/2026 (él) se ven como los **anillos de Triple Trouble**, sin su efecto, en Execution Clap, Fantasy Girl 01 y Future Sound; los puerros de Ievan Polkka siguen siendo puerros. Los tres suenan a `sounds/ring_note.ogg`, una palmada fuerte hecha por código, que él eligió entre ocho (25/12; `tools/build_ring_note_sound.py`), y no el del anillo. Los dibujos de palmas de antes se guardan hasta que él lo apruebe.
     Fallarla cuenta también como fallo y en `spaceMisses`; prueba, `-spacemiss <n>`.
   - `ArrowEraser`: **Your Demise**, Monika borra una flecha 8 s al empezar cada turno tuyo (`DDTOStage.ERASED`); las notas siguen llegando y se pueden tocar.
   - `GhostNotes`: **Crucify**, una de cada tres notas (nunca las largas) se hace transparente a mitad de camino. Además, pulsar sin nota quita un 2,5 % de la barra (`DDTOStage.ghostTap`). Cuatro tramos en penumbra (`objects/Gloom`, `DDTOStage.GLOOM`), sin tapar las flechas.
-  - `ClosingDark`: **Paranoia**, cada fallo cierra la oscuridad y el combo la abre. `PhoneNotices`: **Rot for Clout**, notificaciones que nunca tapan las flechas. `BorderFlames`:
+  - `ClosingDark`: **Paranoia**, cada fallo cierra la oscuridad y el combo la abre. `PhoneNotices`: **Rot for Clout**, notificaciones que nunca tapan las flechas; sus mensajes los cambia él en `dialogos.bat` («Avisos del móvil»; están en `data/rot_notices.json`). `BorderFlames`:
     **Gospel**, llamas en los bordes, más altas con menos vida; por detrás de las notas y sin quitar nada.
   - **Teto the 31st** (`Teto31Stage`): solo curan las largas (la cabeza, un 1 %; cada trozo, un 0,55 %). Dejar pasar una larga entera **no es un fallo en ninguna canción**, como en el engine (decisión del usuario, 24/12/2026): `PlayState.ignoredLong(note)` lo dice a los escenarios que cobran algo propio.
   - **Rot for Clout** (`RotForCloutStage`): seguidores, de 10 a más por acierto según el combo, −250 por fallo. Con 10.000 al final hay estrella (salen con unos 7 fallos o menos).
@@ -125,7 +131,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   - **Launch Sequence**: calor de 0 a 100 (fallo +12, shit +8, bad +4, SICK −1); a 100 se pierde. Pita desde 70. El 1-Up lo deja en 50.
   - **TR-BK**: las notas del robot quitan vida sin matar; entrada saltable la primera vez.
   - **Killbind**: las notas del robot quitan vida sin matar, hay X que no se pueden pulsar y desde 96,5 s no se puede morir (final obligado, `PlayState.noDeath`).
-  - **Fight or Flight**: acertar baja el miedo 0,3 (antes 0,1) y nunca pasa por debajo de 0. La primera vez, desde el mapa, sale su vídeo de entrada (`OverworldData.firstScene`, `scenesSeen`; ESPACIO mantenido lo salta).
+  - **Fight or Flight**: acertar baja el miedo 0,14 (en el mod, 0,1; él, 28/12/2026; antes 0,3) y nunca pasa por debajo de 0. La primera vez, desde el mapa, sale su vídeo de entrada (`OverworldData.firstScene`, `scenesSeen`; ESPACIO mantenido lo salta).
   - **Split Dance** (`SplitDanceStage`): tramos con dos flechas a cada lado (`ArrowMods` `split`) y otros en espejo (`mirror`), con aviso un compás antes; soltar una larga quita el doble.
   - **Found You**: no se cura. Empieza con toda la vida; +25 % a los 3:36 y a los 4:40; cada fallo quita el 5 % y el rival no quita nada (`NCDStage`, `noHealing`).
   - **Somari** y **Prey**: los anillos al acabar son su misión (`ownScore`). La amarilla también salva a Somari con cero anillos.
@@ -179,8 +185,8 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
     mecha (fallo 4, bomba 18, 15 seguidas la alargan 4); Ego Renegade Boy, el ego (fallo −6, 14 seguidas +5; por debajo de la mitad, estática); Future Sound, los aplausos. Lo peor que ha llegado, en `gaugePeak`.
   - **Vidas propias**: Shotgun Shell, 6 cartuchos (25 seguidas devuelven uno; 8 escopetazos con ESPACIO); So Sorry, 12 HP (fallo −1, 20 seguidas +1, corazón roto −3).
   - **Notas malas** (`TrapNotes`, siempre las mismas): Young Girl A 46, Override 34 (27 en su Sekai), Medicine 25, Markov 43 (quitan casi media barra), Unbeatable 27, Cataclysm 13, Rabbit Hole 30 (25 en Metal), So Sorry 39 y World of Chaos 37.
-  - **Tapan** (verde): It's Complicated, 11 nubes; Markov, sus ojos; World of Chaos, el HUD roto; Toxic Gossip Train, los mensajes; Hito Mania con poca batería; Overhead, la farola que se apaga.
-  - **ESPACIO**: Monitoring, la mirilla (11, esconderse); Lore, dar cuerda (7); Blackened, 8 mentiras que objetar y 3 cajas del corazón; Shotgun Shell; Demise, 14 pisotones; Ballistic (12) y Overhead (8, 9 en Erect), **bombas que se devuelven**; Ievan Polkka,
+  - **Tapan** (verde): It's Complicated, 11 nubes; Markov, sus ojos; World of Chaos, el HUD roto; Toxic Gossip Train, los mensajes; Hito Mania con poca batería.
+  - **ESPACIO**: Monitoring, la mirilla (11, esconderse); Lore, dar cuerda (7); Blackened, 8 mentiras que objetar y 3 cajas del corazón; Shotgun Shell; Demise, 14 pisotones; Ballistic (12), **bombas que se devuelven**; Overhead (8, 9 en Erect), bombas que se esquivan (−65 %, él, 27/12/2026); Ievan Polkka,
     30 puerros; Future Sound, 39 palmas.
   - **Flechas que se mueven** (morada): Laughing Fit (6 risas), Mesmerizer (3 espirales), Rabbit Hole, Ievan Polkka, Cataclysm y Unbeatable.
   - **Medicine**: las notas de siempre no curan; curan 38 pastillas rojas y blancas (8 % de la barra cada una).
@@ -251,7 +257,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   los estribillos 51-70, 116-135 y 207-245 s; cambia de lado cada ocho compases). Verde: sin lluvia. Morada: sin viento.
 - **World is Mine** (`WorldIsMineStage`, 23/12/2026): notas con **corona** (`world-is-mine/crown`, dibujo propio): curan el triple y fallarlas quita el doble. Se eligen
   sin azar (1/8 por nota en los estribillos 65-90, 145-183 y 207-231 s; 1/12 fuera).
-- **Machine Love** (`MachineLoveStage`, 23/12/2026): **captcha** «I'm not a robot» a la izquierda de las flechas en 37; 64,4; 108,35; 152,2 y 195 s; 4 s para ESPACIO
+- **Machine Love** (`MachineLoveStage`, 23/12/2026): **captcha** «I'm not a robot» a la izquierda de las flechas, diez veces (cinco hasta el 27/12/2026): 25,6; 37; 50,7; 64,4; 94,2; 108,35; 137,1; 152,2; 178,2 y 195 s; 4 s para ESPACIO
   (o la tecla de esquivar) y, si no, `PlayState.forceKeyLock(1)` (los candados de la naranja) hasta pulsarlo. Café: se marca sola. `attackHits`: los pasados de
   tiempo y los de la carta café. Bot: la marca al 1,2 s (`-nododge`: deja que bloquee y lo quita a los 3 s).
 - Llave escondida en Bad Day (`SuperBad.spawnKey`, `world1_key`).
@@ -375,6 +381,9 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Mew4Mew (`MewStage` y sus tres subclases): HUD propio, rótulo, letra y coros, sombras, sombreadores de tono y aberración, frases al
   morir y modcharts (`MewMods`, quietos con la carta morada). Cutie: dos tramos tocando las flechas de Pink (`Mew Swap`, campos
   cruzados y aviso «You») y el tercer carril de Maddie.
+- Dad Battle (`AnimaniaDadStage`): las notas del padre quitan vida sin matar, sus flechas están en el escenario y el solo es un vídeo con notas que
+  no restan. Winter Horrorland (`AnimaniaWinterStage`): media barra al empezar, «dodge» y «attack» con ESPACIO en el último pulso de la cuenta y las
+  flechas del rival nunca a la vista. En las dos, la vida va como en V-Slice (`AnimaniaStage.modHealth`).
 
 ## El BF y la GF por defecto (23/12/2026)
 

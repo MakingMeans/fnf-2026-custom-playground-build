@@ -5,7 +5,7 @@
 	],
 	"closed_2": [
 		["fedup", "You closed me AGAIN. This is becoming a habit."],
-		["fumo", "Let's just get over with this..."]
+		["fumo", "Let's just get this over with..."]
 	],
 	"closed_3": [
 		["smug", "{CLOSED} times now. I started a little list."],
@@ -14,7 +14,7 @@
 	"closed_more": [
 		["fedup", "{CLOSED} times. I just wait here, you know. In the same place."],
 		["confident", "Go on, close it whenever you want. If you keep closing the game you can't go any further."],
-		["mocking", "Let me guess. Tired? Alt+F4? Or just want to mess up with me?"],
+		["mocking", "Let me guess. Tired? Alt+F4? Or do you just want to mess with me?"],
 		["smug", "You closed it right before the good part. Again. Sit down."]
 	],
 	"closed_curse": [
@@ -26,7 +26,7 @@
 		["sinister", "I have all night, {PLAYER}. My hand is still right here.", "creepy"]
 	],
 	"finale_closed": [
-		["angry", "You closed the game. HERE. In such a PEAK moment!"],
+		["angry", "You closed the game. HERE. At such a PEAK moment!"],
 		["fedup", "No. Sit down. We're finishing this."]
 	],
 	"talk_closed": [
@@ -47,7 +47,7 @@
 		["innocent", "You left {SONG} half done. I hum better than you play."]
 	],
 	"left_fight": [
-		["smug", "You closed the window on a bullet. Not a good idea thou."],
+		["smug", "You closed the window on a bullet. Not a good idea though."],
 		["fedup", "You can't dodge by closing the game. Danmakus aren't like this..."]
 	],
 	"left_visit": [
@@ -63,7 +63,7 @@
 		["fedup", "Now I have to light it all over again."]
 	],
 	"box_closed_shop": [
-		["fedup", "You closed my shop. Open it again, like... it's important for the plot you know?"]
+		["fedup", "You closed my shop. Open it again, like... it's important for the plot, you know?"]
 	],
 	"box_closed_code": [
 		["shadow", "You closed my window."],
@@ -79,7 +79,7 @@
 	"all_deleted": [
 		["gasp", "...You deleted ALL of them?"],
 		["crazed", "Fucking everyone! In one go! Even I needed a PLAN for that!"],
-		["worried", "I don't know what to say.... Thank you I guess?"],
+		["worried", "I don't know what to say.... Thank you, I guess?"],
 		["puzzled", "And you left me. Why did you leave ME?"],
 		["innocent", "...I put them back. Don't tell them it was me."],
 		["innocent", "I need them for my future plans anyways."],
@@ -138,7 +138,7 @@
 	"undone": [
 		["surprised", "You ran the file. UNDO_EVERYTHING."],
 		["fedup", "My notes, my picture. All tidied up. Like I was never there."],
-		["smug", "It doesn't undo ME, though. That file only exist for... safety purposes."]
+		["smug", "It doesn't undo ME, though. That file only exists for... safety purposes."]
 	],
 	"undone_early": [
 		["confused", "You ran UNDO_EVERYTHING. I hadn't done anything yet."],
@@ -147,7 +147,7 @@
 	"steam_back": [
 		["fedup", "Steam is open again. Are you serious?"],
 		["mocking", "Go on, look at it. All those games you bought and never opened."],
-		["smug", "You opened me thou."]
+		["smug", "You opened me though."]
 	],
 	"shop_left": {
 		"gaster": [["surprised", "YOU WERE HERE. THEN YOU\nWERE NOT. THE WINDOW\nCLOSED."], ["talk", "NEXT TIME, SAY GOODBYE.\nI COUNT THEM."]],

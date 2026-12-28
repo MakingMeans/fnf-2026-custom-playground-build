@@ -194,7 +194,6 @@ class TurmoilSweep extends MarioStage
 				{
 					if (play.autoDodge()) // carta o bloque cafe
 					{
-						if (play.cardDodgedLast) play.attackHits++; // con la carta, para la estrella cuenta como golpe
 						boyfriend.playAnim('dodge', true);
 						boyfriend.specialAnim = true;
 						button.animation.play('press');

@@ -26,7 +26,7 @@ class SoulTalkSubState extends MusicBeatSubstate
 		cameras = [camera];
 		this.soul = soul;
 		lost = answer == null;
-		lines = lost ? ['...', 'The voice broke up. You missed ${BlackNotes.missed} black arrows.', 'Up to ${BlackNotes.LIMIT}, and it can still hear you.'] : answer.split('\n');
+		lines = lost ? backend.GameLines.list('soul_lost', ['MISSED' => '${BlackNotes.missed}', 'LIMIT' => '${BlackNotes.LIMIT}']) : answer.split('\n');
 	}
 
 	override function create()

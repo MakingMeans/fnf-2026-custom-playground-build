@@ -83,6 +83,7 @@ NAMES = {
     'world2x': ('W2X', 'Belmont Pass'),
     'world3x': ('W3X', 'Rondo of Return'),
     'worldl': ('WL', 'Lost World REFLUX'),
+    'worlds': ('WS', 'Star Road'),
 }
 
 
@@ -995,8 +996,38 @@ def worldl():
     return w
 
 
+def worlds():
+    """El Star Road (27/12/2026): el dibujo del usuario, el de Super Mario World. Cinco estrellas en las puntas y cinco niveles en un anillo
+    cerrado, cada uno entre dos estrellas; en la punta de la montana, la que lleva a W13, que se abre al superar los cinco (`needLevels`) y a la que
+    se trepa sin que se vea escalera, como a la tuberia gris de W9. El terreno y el cielo los saca de su dibujo tools/star_road_art.py. Las canciones
+    las pondra el: de momento, el tutorial. Las estrellas de los otros mundos las puso tools/star_road.py."""
+    w = Drawn('worlds', 'ws-1', fixed=True)
+    w.roads('ECEC8D')
+    w.terrain(['8D73BB', '4A336A'], ['6A62C5', '251F42', '7C96BB'], zones=[(118, 54, 36, 41, 'vine')])
+    for star, x, y, world, pair in STAR_ROAD:
+        w.warp(star, x, y, k.STAR, world, pair=pair)
+    ring = [('ws-1', 104, 56, 'estrella-w2x', 'estrella-w12'), ('ws-2', 168, 56, 'estrella-w12', 'estrella-w10'),
+            ('ws-3', 184, 88, 'estrella-w10', 'estrella-w9'), ('ws-4', 136, 104, 'estrella-w9', 'estrella-w2x-b'),
+            ('ws-5', 88, 88, 'estrella-w2x-b', 'estrella-w2x')]
+    for node, x, y, a, b in ring:
+        w.node(node, x, y, 'Tutorial', song='tutorial', look=LEVEL_RED, unlocks=[a, b], unlocked=True)
+    corner = {('ws-3', 'estrella-w9'): [(184, 104)], ('estrella-w2x-b', 'ws-5'): [(88, 104)]}
+    for node, x, y, a, b in ring:
+        for ends in ((a, node), (node, b)):
+            w.bend(ends[0], ends[1], corner.get(ends, []), r=3)
+    w.nodes[[n['id'] for n in w.nodes].index('estrella-w13')]['needLevels'] = 5
+    w.path('ws-4', 'estrella-w13')
+    return w
+
+
+# las estrellas del Star Road: (id, x, y, mundo, estrella de alla)
+STAR_ROAD = (('estrella-w2x', 56, 56, 'world2x', 'estrella-ws'), ('estrella-w12', 136, 24, 'world12', 'estrella-w1x'),
+             ('estrella-w10', 216, 56, 'world10', 'estrella-ws'), ('estrella-w9', 216, 136, 'world9', 'estrella-w13'),
+             ('estrella-w2x-b', 56, 136, 'world2x', 'estrella-ws-b'), ('estrella-w13', 136, 57, 'world13', 'estrella'))
+
+
 WORLDS = {f.__name__: f for f in (world0, world1, world2, world3, world4, world5, world6, world7, world8, world9, world10, world11, world12, world13,
-                                  world14, world1x, world2x, world3x, worldl)}
+                                  world14, world1x, world2x, world3x, worldl, worlds)}
 
 
 def main(args):

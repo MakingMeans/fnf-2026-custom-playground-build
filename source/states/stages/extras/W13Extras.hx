@@ -217,9 +217,6 @@ class ThermalShockExtra extends SongExtra
  */
 class BlackenedExtra extends SongExtra
 {
-	static final LIES:Array<String> = ['I was never in that room!', 'Nobody heard a thing.', 'You have no proof.', 'The culprit is YOU.', 'That was not my note.',
-		'I never miss an arrow.', 'It was an accident!', 'Everyone saw it but you.', "I've never told a lie.", 'The trial is over.'];
-
 	var cues:SpaceCues;
 	var soul:SoulPhase;
 	var soulZones:Array<Array<Float>>;
@@ -249,10 +246,11 @@ class BlackenedExtra extends SongExtra
 		cues = new SpaceCues(play, SongExtras.times('blackened', 'lies'), 'TO OBJECT!', 392, true);
 		cues.window = 1.4;
 		cues.damage = 0.4;
+		var lies:Array<String> = backend.GameLines.list('blackened_lies');
 		cues.onShow = function(i:Int)
 		{
 			slide = 0;
-			quote.text = '"' + LIES[i % LIES.length] + '"';
+			quote.text = '"' + lies[i % lies.length] + '"';
 			FlxG.sound.play(Paths.sound('w13/lie'), 0.8);
 		};
 		cues.onSafe = function(_)

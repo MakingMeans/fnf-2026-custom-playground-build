@@ -12,30 +12,30 @@
 	"bossTitle": "Native Faith (Touhou 10: Mountain of Faith)",
 	"bossAt": 51,
 	"waves": [
-		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 2.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 6.5, "enemy": "fairy_green", "path": "turn-right", "x": [60], "y": -16, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 7, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 40], "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S3_FAIRY_AIMED_GREEN_E"]},
-		{"at": 9.5, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 40], "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S3_FAIRY_AIMED_GREEN_E"]},
-		{"at": 13.5, "enemy": "mandragora", "path": "mandragora", "x": [128], "y": -10, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
-		{"at": 14.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
-		{"at": 17, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 40], "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S3_FAIRY_AIMED_GREEN_E"]},
-		{"at": 20, "enemy": "mandragora", "path": "mandragora", "x": [40, 216], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
-		{"at": 21, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 40], "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S3_FAIRY_AIMED_GREEN_E"]},
-		{"at": 23, "enemy": "fairy_green", "path": "turn-left", "x": [196], "y": -16, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 26, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 60, "patterns": ["S1_MOTH_ORB_EASY"]},
-		{"at": 28.5, "enemy": "bubblefairy", "path": "descend", "x": [128], "y": -16, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
-		{"at": 31.5, "enemy": "fairy_blue", "path": "straight", "x": [40, 92], "y": -16, "count": 2, "gap": 0.3, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 31.5, "enemy": "fairy_red", "path": "straight", "x": [216, 164], "y": -16, "count": 2, "gap": 0.3, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 33.5, "enemy": "moth", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["S1_MOTH_ORB_EASY"]},
-		{"at": 35, "enemy": "bubblefairy", "path": "descend", "x": [60, 196], "y": -16, "count": 2, "gap": 0.6, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
-		{"at": 39, "enemy": "fairy_blue", "path": "straight", "x": [40, 164], "y": -16, "count": 2, "gap": 0.6, "hp": 14, "patterns": ["S3_CIRCLE_BALL_PURPLE_EN"]},
-		{"at": 39.3, "enemy": "fairy_red", "path": "straight", "x": [92, 216], "y": -16, "count": 2, "gap": 0.6, "hp": 14, "patterns": ["S3_CIRCLE_BALL_GREEN_EN"]},
-		{"at": 41.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
-		{"at": 43, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 100], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 43, "enemy": "fairy_red", "path": "turn-left", "x": [216, 156], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 45.5, "enemy": "moth", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["S1_MOTH_ORB_EASY"]},
-		{"at": 46, "enemy": "fairy_red", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["S3_CIRCLE_BALL_GREEN_EN"]}
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["SH_FAIRY_FAN_BLUE"]},
+		{"at": 2.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["SH_FAIRY_FAN_RED"]},
+		{"at": 6.5, "enemy": "fairy_green", "path": "turn-right", "x": [60], "y": -16, "hp": 9, "patterns": ["SH_FAIRY_PAIR_GREEN"]},
+		{"at": 7, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 40], "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH_FAIRY_PAIR_GREEN"]},
+		{"at": 9.5, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 40], "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH_FAIRY_PAIR_GREEN"]},
+		{"at": 13.5, "enemy": "mandragora", "path": "mandragora", "x": [128], "y": -10, "hp": 34, "patterns": ["SH_MANDRAGORA_BLOOM"]},
+		{"at": 14.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH_MANDRAGORA_BLOOM"]},
+		{"at": 17, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 40], "count": 5, "gap": 0.5, "hp": 9, "patterns": ["SH_FAIRY_PAIR_GREEN"]},
+		{"at": 20, "enemy": "mandragora", "path": "mandragora", "x": [40, 216], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH_MANDRAGORA_BLOOM"]},
+		{"at": 21, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 40], "count": 5, "gap": 0.5, "hp": 9, "patterns": ["SH_FAIRY_PAIR_GREEN"]},
+		{"at": 23, "enemy": "fairy_green", "path": "turn-left", "x": [196], "y": -16, "hp": 9, "patterns": ["SH_FAIRY_PAIR_GREEN"]},
+		{"at": 26, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 60, "patterns": ["SH_MOTH_WHEEL"]},
+		{"at": 28.5, "enemy": "bubblefairy", "path": "descend", "x": [128], "y": -16, "hp": 26, "patterns": ["SH_BUBBLE_SPLASH"]},
+		{"at": 31.5, "enemy": "fairy_blue", "path": "straight", "x": [40, 92], "y": -16, "count": 2, "gap": 0.3, "hp": 9, "patterns": ["SH_FAIRY_FAN_BLUE"]},
+		{"at": 31.5, "enemy": "fairy_red", "path": "straight", "x": [216, 164], "y": -16, "count": 2, "gap": 0.3, "hp": 9, "patterns": ["SH_FAIRY_FAN_RED"]},
+		{"at": 33.5, "enemy": "moth", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["SH_MOTH_WHEEL"]},
+		{"at": 35, "enemy": "bubblefairy", "path": "descend", "x": [60, 196], "y": -16, "count": 2, "gap": 0.6, "hp": 26, "patterns": ["SH_BUBBLE_SPLASH"]},
+		{"at": 39, "enemy": "fairy_blue", "path": "straight", "x": [40, 164], "y": -16, "count": 2, "gap": 0.6, "hp": 14, "patterns": ["SH_FAIRY_RING_BLUE"]},
+		{"at": 39.3, "enemy": "fairy_red", "path": "straight", "x": [92, 216], "y": -16, "count": 2, "gap": 0.6, "hp": 14, "patterns": ["SH_FAIRY_RING_RED"]},
+		{"at": 41.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH_MANDRAGORA_BLOOM"]},
+		{"at": 43, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 100], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH_FAIRY_FAN_BLUE"]},
+		{"at": 43, "enemy": "fairy_red", "path": "turn-left", "x": [216, 156], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH_FAIRY_FAN_RED"]},
+		{"at": 45.5, "enemy": "moth", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["SH_MOTH_WHEEL"]},
+		{"at": 46, "enemy": "fairy_red", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["SH_FAIRY_RING_RED"]}
 	],
 	"dialogue": {
 		"reimu": [
@@ -56,7 +56,9 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 420, "time": 30, "drift": 95, "every": 8, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["SW_DAIYOUSEI_GREEN_HELIX_1", "SW_DAIYOUSEI_GREEN_HELIX_2", "SW_DAIYOUSEI_YELLOW_HELIX_1", "SW_DAIYOUSEI_YELLOW_HELIX_2", "SW_DAIYOUSEI_SUNFLOWER_CIRCLE", "SW_DAIYOUSEI_JELLYBEAN_HELIX_N"]},
-		{"bar": 0, "name": "Earth Sign \"Puddle Jumping Season\"", "hp": 380, "time": 35, "drift": 40, "every": 8, "drops": {"point": 4}, "patterns": ["SW_DAIYOUSEI_SUNFLOWER_BOUNCE_EN", "SW_DAIYOUSEI_CIRCLE_ARROWHEAD", "SW_DAIYOUSEI_CIRCLE_AIMED_1"]}
+		{"bar": 0, "hp": 330, "time": 30, "drift": 60, "every": 3.1, "moveAt": 2.1, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH_SUWAKO_WEAVE", "SH_SUWAKO_CROAK"]},
+		{"bar": 0, "name": "Earth Sign \"Puddle Jumping Season\"", "hp": 340, "time": 35, "drift": 50, "every": 2.9, "moveAt": 1.0, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH_SUWAKO_HOPPERS", "SH_SUWAKO_DRIZZLE"]},
+		{"bar": 1, "hp": 330, "time": 30, "drift": 36, "every": 3.82, "moveAt": 3.15, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH_SUWAKO_RIPPLES", "SH_SUWAKO_RINGS"]},
+		{"bar": 1, "name": "Frog Sign \"Choir Under the Lily Pads\"", "hp": 400, "time": 40, "drift": 44, "every": 2.9, "moveAt": 2.05, "keep": true, "drops": {"point": 6}, "patterns": ["SH_SUWAKO_LILY", "SH_SUWAKO_CHOIR"]}
 	]
 }

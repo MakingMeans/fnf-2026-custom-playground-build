@@ -30,6 +30,6 @@ void main() {
     //reduce effect towards Y top
     if (!even) dst_offset *= p_m.t;
     
-    vec2 dist_tex_coord = p_m.st + dst_offset;
+    vec2 dist_tex_coord = min(p_m.st + dst_offset, vec2(1.0) - 2.0 / openfl_TextureSize); // la ultima columna y la ultima fila de la camara vienen vacias
     gl_FragColor = flixel_texture2D(bitmap, dist_tex_coord); 
 }

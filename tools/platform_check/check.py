@@ -8,6 +8,7 @@
 - Cada nivel se puede pasar sin ningun interruptor, con un BF un 6 % peor que el de verdad, y tambien con todos los demas pulsados.
 - Cataclysm solo se puede con el negro: con los otros siete, no.
 - Los niveles con casetes (`tempo`), entrando en cuatro momentos distintos del compas.
+- La pelea contra MariSAD (`boss`), dentro del recorrido y sin recibir un golpe. Lo que le cuesta a una persona, con duel.py.
 - Desde cada punto de control (`C`), tambien: se juega la solucion hasta tocarlo, se cae, y se busca desde ahi.
 Deja las soluciones en .claude/plataformas/ (para verlas en el juego: -platform <nivel> -platform-demo).
 """
@@ -23,12 +24,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LEVELS = os.path.join(ROOT, 'assets', 'shared', 'data', 'platform')
 DEMOS = os.path.join(ROOT, '.claude', 'plataformas')
 COLORS = ['yellow', 'green', 'red', 'blue', 'orange', 'purple', 'brown', 'black']
-LIMIT = 600000  # por tramo
+LOW = getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0)  # con prioridad baja: que no estorbe a quien este jugando mientras tanto
+LIMIT = 1500000  # por tramo (con la carrera guardada hay mas caminos que probar: el puente de pruebas pide 1,2 millones)
 def build(folder):
     source = os.path.join(folder, 'src', 'backend', 'platform')  # aparte: el import.hx de source/ trae flixel
     os.makedirs(source)
-    shutil.copy(os.path.join(ROOT, 'source', 'backend', 'platform', 'PlatformWorld.hx'), source)
-    shutil.copy(os.path.join(ROOT, 'tools', 'platform_check', 'Check.hx'), os.path.join(folder, 'src'))
+    for name in ('PlatformWorld.hx', 'PlatformBoss.hx'): shutil.copy(os.path.join(ROOT, 'source', 'backend', 'platform', name), source)
+    for name in ('Check.hx', 'Duel.hx'): shutil.copy(os.path.join(ROOT, 'tools', 'platform_check', name), os.path.join(folder, 'src'))
     out = os.path.join(folder, 'check.js')
     subprocess.run(['haxe', '-cp', os.path.join(folder, 'src'), '-main', 'Check', '-js', out, '-D', 'js-es=6', '-D', 'analyzer-optimize'], check=True, cwd=folder)
     return out
@@ -126,11 +128,12 @@ def replay(names):
                 if not os.path.isfile(demo): continue
                 with open(path, encoding='utf-8') as file: level = json.load(file)
                 if solid is None: solid = COLORS if name == 'cataclysm' else [c for c in COLORS if c != level.get('color')]
-                options = {'replay': demo, **({'race': 0} if '_carrera' in demo else {})}
+                options = {'replay': demo, **({'race': 0} if '_carrera' in demo else {}), **({'trace': 1} if os.environ.get('FNF_CHECK_TRACE') else {})}
                 with open(demo, encoding='utf-8') as file: skill = json.load(file).get('skill', 940)  # los niveles que cambia el autor se miran sin margen
-                result = subprocess.run(['node', script, path, ','.join(solid) or '-', '0', str(skill), '-', '-', json.dumps(options)], capture_output=True, text=True)
+                result = subprocess.run(['node', script, path, ','.join(solid) or '-', '0', str(skill), '-', '-', json.dumps(options)], capture_output=True, text=True, creationflags=LOW)
                 fine = result.returncode == 0 and json.loads(result.stdout)['ok']
                 bad += not fine
+                if 'trace' in options: print(result.stderr) # FNF_CHECK_TRACE=1: por donde va BF, para compararlo con el juego (-platform-trace)
                 print('%-4s %-10s %-24s %s' % ('ok' if fine else 'MAL', name, os.path.basename(demo), result.stdout.strip() or result.stderr[-300:]), flush=True)
     print('mal:', bad)
     return bad
@@ -147,7 +150,7 @@ def trim(names):
                 with open(path, encoding='utf-8') as file: level = json.load(file)
                 if solid is None: solid = COLORS if name == 'cataclysm' else [c for c in COLORS if c != level.get('color')]
                 args = ['node', script, path, ','.join(solid) or '-', '0', '940', '-', '-', json.dumps({'trim': demo})]
-                result = subprocess.run(args, capture_output=True, text=True)
+                result = subprocess.run(args, capture_output=True, text=True, creationflags=LOW)
                 print('%-10s %-22s %s' % (name, os.path.basename(demo), result.stdout.strip() or result.stderr[-300:]), flush=True)
 
 
@@ -175,10 +178,12 @@ def main(names):
             mine, solved = ['black'] if name == 'cataclysm' else [], demo + '.json'
             checks = sorted((x, y) for y, row in enumerate(level['rows']) for x, char in enumerate(row) if char == 'C')
             route = None if level.get('edited') else level.get('route')  # por donde se pasa (tools/build_platform_levels.py); si lo ha cambiado el en su editor, ya no vale
-            if level.get('race'):  # la carrera de Hakurei II, aparte: desde su salida
+            if level.get('race'):  # la carrera contra MariSAD, aparte: desde su salida
                 jobs.append((name, 'la carrera', [], 940, demo + '_carrera.json', True, {'race': 0, 'fast': 300}, []))
-            if level.get('event'):  # con lo de Raymond ya hecho: el puente caido, las trampas encendidas o el fuego detras desde el principio
-                jobs.append((name, 'con el evento hecho', mine, 940, '-', True, {'event': 1}, []))
+            # el fuego, no: el juego nunca empieza con el encendido (PlatformEvent, `kind != 'fire'`); morir con el detras ya lo miran los de cada punto de control
+            if level.get('event') and level['event']['kind'] != 'fire' and not level.get('race'):  # (con carrera, la escena sale siempre) con lo de Raymond ya hecho: el puente caido o las trampas encendidas
+                # (con el puente caido se va por el mismo sitio, y sin la ruta la busqueda no sabe que tiene que dejarse caer)
+                jobs.append((name, 'con el evento hecho', mine, 940, '-', True, {'event': 1}, (route or []) if level['event']['kind'] == 'bridge' else []))
             if level.get('tempo'):  # las otras tres cuartas partes de dos turnos
                 period = 28800 / level['tempo']
                 jobs += [(name, 'entrando en %d/4' % k, mine, 940, '-', True, {'phase': level.get('beat', 0) + round(k * period / 4)}) for k in (1, 2, 3)]
@@ -189,7 +194,11 @@ def main(names):
                 if route:
                     near = min(range(len(route)), key=lambda k: abs(route[k][0] - x) + abs(route[k][1] - (len(level['rows']) - y - 1)))
                     rest = route[near + 1:]
-                after.append((name, 'desde el punto %d' % (i + 1), mine, 940, '-', True, {'from': solved, 'check': i}, rest))
+                options = {'from': solved, 'check': i}
+                if level.get('race') and x > level['race']['x']:  # de dentro de la carrera: se llega con su solucion
+                    options.update({'from': demo + '_carrera.json', 'lap': 0, 'fast': 300})
+                    rest = []
+                after.append((name, 'desde el punto %d' % (i + 1), mine, 940, '-', True, options, rest))
 
         def run(job):
             name, what, solid, skill, demo, wanted = job[:6]
@@ -197,7 +206,7 @@ def main(names):
             route = job[7] if len(job) > 7 else routes.get(name)
             args = ['node', '--max-old-space-size=1800', script, paths[name], ','.join(solid) or '-', str(LIMIT * ((60 if level_tempo.get(name) else 12) if route else 1)), str(skill), demo,
                     json.dumps(route) if route else '-', json.dumps(options)]
-            result = subprocess.run(args, capture_output=True, text=True)
+            result = subprocess.run(args, capture_output=True, text=True, creationflags=LOW)
             return job, json.loads(result.stdout) if result.returncode == 0 else {'ok': None, 'error': result.stderr[-300:]}
 
         with ThreadPoolExecutor(int(os.environ.get('FNF_CHECK_JOBS', 3))) as pool:  # con el a la vez, en 1: cada uno se come hasta 1,8 GB

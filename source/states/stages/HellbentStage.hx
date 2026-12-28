@@ -72,6 +72,13 @@ class HellbentStage extends SonicStage
 		strumsReady = false;
 		assist = wasBot = false;
 
+		// La muerte del mod es la de Lord X, la misma de Fate; el chart solo trae la musica.
+		GameOverSubstate.characterName = 'fate-dead';
+		GameOverSubstate.deathSoundName = 'fate/crushDeath';
+		GameOverSubstate.loopSoundName = 'hellbent/gameOver';
+		GameOverSubstate.endSoundName = 'hellbent/gameOverEnd';
+		GameOverSubstate.custom = new states.stages.FateStage.FateGameOver();
+
 		night = [still('GUARDIAN-N', -1000, -430), still('BG-N1', -1080, -430)];
 		night[0].scrollFactor.set(0.7, 0.7);
 		fires = [];
@@ -565,6 +572,7 @@ class HellbentStage extends SonicStage
 	// ---------------------------------------------------------------- pausa y final
 	override function openSubState(SubState:flixel.FlxSubState)
 	{
+		if (Std.isOfType(SubState, GameOverSubstate)) camGame.filters = []; // el bloom de la cancion no sigue en la muerte
 		#if VIDEOS_ALLOWED
 		if (video != null && video.visible && hell)
 		{

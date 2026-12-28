@@ -28,8 +28,9 @@ import substates.GameOverSubstate;
  *  - Mr. Virtual cambia de personaje sin precargar (LazyCharacters): el diálogo es un atlas de 8000 px.
  *  - Botplay: el logo de Luigi de Virtual Boy parpadeando en vez del texto.
  *  - Game over: ParanoiaGameOver (abajo).
- *  - De la casa (W4, 23/12/2026): cada fallo cierra la pantalla y el combo la abre (ClosingDark), y los koopas tiran caparazones que se
- *    saltan con ESPACIO mientras estan en escena (SpaceAttacks), en los huecos en que el jugador no tiene notas.
+ *  - De la casa (W4, 23/12/2026): cada fallo cierra la pantalla y el combo la abre (ClosingDark), y pasan caparazones que se saltan con
+ *    ESPACIO (SpaceAttacks), en los huecos en que el jugador no tiene notas. Desde el 27/12 (el usuario) salen de la tuberia de la izquierda y entran en la
+ *    de la derecha, rectos y deprisa, con la senal de Last Course en el rojo del escenario; antes los tiraban los koopas.
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 @:access(states.PlayState)
@@ -49,8 +50,9 @@ class ParanoiaStage extends MarioStage
 	/** Los pulsos en que llega cada caparazon (a 145 BPM, de 1:13 a 1:32). */
 	static final SHELLS:Array<Int> = [179, 183, 187, 190, 214, 218, 222];
 	static inline final BEAT:Float = 60000 / 145;
+	/** La boca de la tuberia grande de la izquierda y la de la derecha (x, en front-pipes). */
+	static final PIPES:Array<Float> = [-640, 2070];
 	var shells:SpaceAttacks;
-	var shellSide:Int;
 	var dark:ClosingDark;
 
 	var mosaic:MosaicShader;
@@ -212,19 +214,12 @@ class ParanoiaStage extends MarioStage
 
 		lazyChars = LazyCharacters.create(play);
 		dark = new ClosingDark(play);
-		shellSide = 0;
-		shells = new SpaceAttacks(play, 'paranoia/shell', [for (beat in SHELLS) beat * BEAT], BEAT * 2);
-		shells.spin = 540;
-		shells.bounces = true;
+		shells = new SpaceAttacks(play, 'paranoia/shell', [for (beat in SHELLS) beat * BEAT], BEAT, 2, 'TO DODGE!', 'last-course', 'paranoia/warning');
+		shells.warns = 3;
+		shells.flight = BEAT;
 		shells.damage = 0.5;
-		// los koopas van con otro scroll: se pasa su sitio al de BF
-		shells.from = function()
-		{
-			var koopa:FlxSprite = shellSide++ % 2 == 0 ? turtle2 : turtle;
-			var gap:Float = 1 - koopa.scrollFactor.x;
-			return [koopa.getMidpoint().x + camGame.scroll.x * gap, koopa.getMidpoint().y + 110 + camGame.scroll.y * gap];
-		}
-		shells.to = function() return [boyfriend.getMidpoint().x, boyfriend.y + boyfriend.height - 40];
+		shells.jumpPose = 'singUP';
+		shells.lane = function() return [PIPES[0], PIPES[1], boyfriend.y - shells.lift + boyfriend.height - 62];
 
 		// el logo de botplay de Virtual Boy (luigiV), donde las flechas
 		luigiLogo = new FlxSprite().loadGraphic(Paths.image('paranoia/luigiV'));

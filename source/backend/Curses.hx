@@ -19,22 +19,19 @@ typedef CurseInfo =
  */
 class Curses
 {
-	public static final ALL:Array<CurseInfo> = [
-		{id: 'blind', name: 'Curse of the Blind', text: 'No HUD. Only the arrows.'},
-		{id: 'robbed', name: 'Curse of the Robbed', text: 'Your most used card is locked.'},
-		{id: 'sick', name: 'Curse of the Sick', text: 'Poison, all song long.'},
-		{id: 'hasty', name: 'Curse of the Hasty', text: 'The notes come 15% faster.'},
-		{id: 'beggar', name: 'Curse of the Beggar', text: 'Your items are sewn shut.'},
-		{id: 'injured', name: 'Curse of the Injured', text: 'She cuts you once per song.'},
-		{id: 'indebted', name: 'Curse of the Indebted', text: 'Every miss costs you 5 EXP.'},
-		{id: 'wicked', name: 'Curse of the Wicked', text: 'Halfway, the arrows flip.'},
-		{id: 'deaf', name: 'Curse of the Deaf', text: 'No voices, or music behind a wall.'}
-	];
+	static final IDS:Array<String> = ['blind', 'robbed', 'sick', 'hasty', 'beggar', 'injured', 'indebted', 'wicked', 'deaf'];
+
+	/** Todas, en su orden. El nombre y lo que hacen, en data/descriptions.json (Descriptions). */
+	public static var ALL(get, never):Array<CurseInfo>;
+	static var all:Array<CurseInfo> = null;
+
+	static function get_ALL():Array<CurseInfo>
+		return all ??= [for (id in IDS) {id: id, name: Descriptions.name('curses', id), text: Descriptions.text('curses', id)}];
 
 	/** Lo que cuesta quitarse una. */
 	public static inline final PRAYER:Int = 400;
-	/** Las ofrendas que fallan, en %: el objeto se pierde y la maldicion se queda (el usuario, 26/12/2026). */
-	public static inline final OFFER_FAIL:Int = 15;
+	/** Las ofrendas de un objeto corriente que fallan, en %: el objeto se pierde y la maldicion se queda (el usuario, 26/12/2026; del 15 al 20 el 28/12). */
+	public static inline final OFFER_FAIL:Int = 20;
 	/** `hasty`: cuanto mas rapido.  `sick`: barra por segundo y donde se para.  `indebted`: EXP por fallo. */
 	public static inline final HASTE:Float = 1.15;
 	public static inline final POISON:Float = 0.008;
@@ -77,23 +74,25 @@ class Curses
 		if (Cards.equipped().length > 0 && Cards.on(Cards.equipped()[0])) countCard(Cards.equipped()[0]);
 	}
 
-	/** Los huecos de la bolsa que se pueden ofrecer: los objetos corrientes. Los que solo salen una vez, no. */
+	/** Los huecos de la bolsa que se pueden ofrecer: todos, tambien los objetos unicos (el usuario, 28/12/2026). */
 	public static function offerings():Array<Int>
-	{
-		var bag = Items.bag();
-		return [for (i in 0...bag.length) if (Items.info(bag[i].id).unique != true) i];
-	}
+		return [for (i in 0...Items.bag().length) i];
+
+	/** Lo que falla la ofrenda de ese objeto, en %: uno unico no falla nunca, y no se vuelve a conseguir. */
+	public static inline function failOf(item:String):Int
+		return Items.info(item).unique == true ? 0 : OFFER_FAIL;
 
 	/** Ofrece el objeto de ese hueco por esa maldicion: el objeto se pierde siempre. Devuelve si se ha ido la maldicion. */
 	public static function offer(id:String, slot:Int):Bool
 	{
 		if (!has(id) || !offerings().contains(slot)) return false;
+		var fail:Int = failOf(Items.bag()[slot].id);
 		Items.remove(slot);
-		var works:Bool = FlxG.random.int(1, 100) > OFFER_FAIL;
+		var works:Bool = FlxG.random.int(1, 100) > fail;
 		#if debug
 		// -offer yes|no: como sale (para las capturas)
 		var at:Int = Sys.args().indexOf('-offer');
-		if (at > -1) works = Sys.args()[at + 1] != 'no';
+		if (at > -1 && fail > 0) works = Sys.args()[at + 1] != 'no';
 		#end
 		if (works) lift(id);
 		return works;

@@ -453,12 +453,10 @@ class TerminationStage extends BaseStage
 		});
 	}
 
-	/** Si no se ha esquivado, lo hacen solos la carta o el bloque cafe; con la carta, la mision lo cuenta como golpe (24/12/2026). */
+	/** Si no se ha esquivado, lo hacen solos la carta o el bloque cafe. */
 	function saveMe()
 	{
-		if (dodging || !play.autoDodge()) return;
-		dodge();
-		if (play.cardDodgedLast) play.attackHits++;
+		if (!dodging && play.autoDodge()) dodge();
 	}
 
 	function sawHit(instaKill:Bool)

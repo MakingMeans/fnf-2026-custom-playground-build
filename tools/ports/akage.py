@@ -104,6 +104,12 @@ def idle_frame_size(data):
     return (float(pick.get('frameWidth', pick['width'])), float(pick.get('frameHeight', pick['height'])))
 
 
+# El tramo de Miku (80-114 s), medido en el video del mod (28/12/2026): V-Slice suma los offsets del personaje dos veces (sin escalar al colocarlo y
+# escalados al pintar) y el escenario se ajusto a ojo solo para Teto y BF, asi que las Miku salian hasta 300 px arriba y a la izquierda.
+MIKU_SECTION = {'miku', 'aishite1', 'mikuaishite2', 'miku motto', 'mikuaishi3', 'miku kuroshi', 'miku hodo', 'miku miiii', 'tetohappy'}
+MIKU_SHIFT = (280, 45)
+
+
 def port_char(cid):
     data = vs.read_json(os.path.join(MOD, 'data', 'characters', cid + '.json'))
     is_player = cid in PLAYER
@@ -123,13 +129,16 @@ def port_char(cid):
     idle = idle_frame_size(data)
     W, H = idle[0] * scale, idle[1] * scale  # caja de V-Slice (ver idle_frame_size); anim_offsets sigue con `old`
     out = char_name(cid)
+    position = [round(-W / 2 + goff[0] * scale), round(-H + goff[1] * scale)]
+    if cid in MIKU_SECTION:
+        position = [round(position[0] + goff[0] + MIKU_SHIFT[0]), round(position[1] + goff[1] + MIKU_SHIFT[1])]
     cn.write_json(os.path.join(vs.SHARED, 'characters', out + '.json'), {
         'animations': anims,
         'image': image,
         'scale': scale / f,
         'sing_duration': data.get('singTime', 8.0),
         'healthicon': 'bf' if is_player else ICON,
-        'position': [round(-W / 2 + goff[0] * scale), round(-H + goff[1] * scale)],
+        'position': position,
         'camera_position': [round(cam[0]), round(-H / 2 + cam[1])],
         # igual que en V-Slice, tambien en el jugador: alli Stage.addCharacter lo gira (flipX = !flipX) y aqui lo hace Character
         'flip_x': bool(data.get('flipX', False)),

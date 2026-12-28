@@ -2793,6 +2793,7 @@ Rueda = bajar, shift+rueda = bajar rapido.';
 		{label: 'Tub. morada', image: 'overworld/nodes/smw_pipe_purple', anim: 'idle', done: '', fps: 0},
 		{label: 'Tub. helada', image: 'overworld/nodes/smw_pipe_ice', anim: 'idle', done: '', fps: 0},
 		{label: 'Tub. dorada', image: 'overworld/nodes/smw_pipe_gold', anim: 'idle', done: '', fps: 0},
+		{label: 'Tub. naranja', image: 'overworld/nodes/smw_pipe_orange', anim: 'idle', done: '', fps: 0},
 		{label: 'Tub. SMW', image: 'overworld/nodes/smw_pipe', anim: 'idle', done: '', fps: 0},
 		{label: 'Puerta azul', image: 'overworld/nodes/smw_door', anim: 'closed', done: 'open', fps: 0},
 		{label: 'Vacio GB', image: 'overworld/gb_void', anim: 'closed', done: 'open', fps: 6},

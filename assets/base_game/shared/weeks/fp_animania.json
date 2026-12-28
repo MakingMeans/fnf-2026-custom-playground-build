@@ -1,0 +1,35 @@
+{
+	"songs": [
+		[
+			"Dad Battle",
+			"amtake-dad",
+			[
+				175,
+				102,
+				206
+			]
+		],
+		[
+			"Winter Horrorland",
+			"amtake-monster",
+			[
+				210,
+				87,
+				167
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Animania!",
+	"weekBefore": "",
+	"weekName": "Animania!",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

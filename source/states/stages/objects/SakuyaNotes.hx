@@ -18,10 +18,23 @@ private typedef Thrown =
 	var shown:Bool;
 }
 
+/** Un cuchillo que Sakuya lanza a BF: cuando llega, de dónde sale y adónde va. */
+private typedef Shot =
+{
+	var time:Float;
+	var spr:FlxSprite;
+	var x0:Float;
+	var y0:Float;
+	var x1:Float;
+	var y1:Float;
+}
+
 /**
  * Las notas de Sakuya, iguales en sus cuatro canciones (Lunadial, Flowering Night, Night of Nights y la Classic). Los cuchillos y lo de frenar las flechas son de
  * Touhou Funkin'; la parada del tiempo, del 26/12/2026 (la maqueta la eligio el usuario):
  *  - Cuchillo (y el rojo): hay que darle. Acertarlo cura y BF esquiva; fallarlo quita `hurt` de vida.
+ *    Con los de cuchillo, Sakuya le lanza uno que llega justo con la flecha y pasa de largo (28/12/2026).
+ *  - `look`: el parón solo a la vista, sin tocar las flechas (los "Invert" de Flowering Night y Night of Nights, 28/12/2026).
  *  - Reloj: hay que darle. Fallarlo para el tiempo: los colores del reves salen de Sakuya, el escenario se queda gris y quieto (solo ella se mueve) y la musica,
  *    apagada. Mientras tanto coloca KNIVES cuchillos alrededor de BF, que son las siguientes flechas normales: cada uno sale hacia el cuando llega su nota.
  *    Ademas, como en el mod, las flechas bajan a 0,6 de velocidad hasta que se le da a otro reloj. Darle a uno con el tiempo parado lo echa a andar.
@@ -57,6 +70,14 @@ class SakuyaNotes
 	var still:Array<FlxSprite> = [];
 	var thrown:Array<Thrown> = [];
 	var lowpass:ALFilter;
+	/** Las flechas de cuchillo del chart, por hora (las que se vuelven cuchillo al parar el tiempo ya tienen el suyo). */
+	var incoming:Array<Note> = [];
+	var next:Int = 0;
+	var shots:Array<Shot> = [];
+	var spares:Array<FlxSprite> = [];
+	var lastShot:Float = Math.NEGATIVE_INFINITY;
+	/** El parón solo a la vista, en marcha. */
+	var held:Bool = false;
 
 	/** Si el tiempo esta parado (para lo que cada escenario mueva por su cuenta). */
 	public var stopped(default, null):Bool = false;
@@ -80,8 +101,10 @@ class SakuyaNotes
 		{
 			if (note.mustPress && isKnife(note)) play.attackHits = 0; // los cuchillos fallados (mision 'dodge')
 			dress(note);
+			if (note.mustPress && note.noteType == 'Knife Note' && !note.isSustainNote) incoming.push(note);
 			#if debug if (note.mustPress && note.noteType == 'Clock Note' && Sys.args().contains('-miss-clocks')) { note.blockHit = true; toMiss.push(note); } #end
 		}
+		incoming.sort((a, b) -> a.strumTime < b.strumTime ? -1 : a.strumTime > b.strumTime ? 1 : 0);
 	}
 
 	#if debug
@@ -178,6 +201,12 @@ class SakuyaNotes
 	function stop()
 	{
 		var now:Float = Conductor.songPosition;
+		if (held) // un reloj fallado dentro de un parón a la vista (no los hay en los charts): manda el de verdad
+		{
+			held = false;
+			release();
+			endEffect();
+		}
 		speed(0.6, 2);
 		if (!stopped) started = now; // otro reloj fallado con el tiempo parado: solo dura mas
 		resumed = now + OUT + BACK + STILL;
@@ -186,12 +215,47 @@ class SakuyaNotes
 		if (stopped) return;
 		stopped = effect = true;
 		FlxG.camera.shake(0.01, 0.3);
-		still = scenery.filter(spr -> spr.active);
-		for (spr in still) spr.active = false;
 		for (char in [play.boyfriend, play.gf]) if (char != null) char.frozen = true;
 		muffle(true);
+		freeze();
+	}
+
+	/** Lo que se ve: los que bailan, quietos, y el escenario pasando por el filtro. */
+	function freeze()
+	{
+		still = scenery.filter(spr -> spr.active);
+		for (spr in still) spr.active = false;
 		if (filter != null) play.camGame.filters = (play.camGame.filters == null ? [] : play.camGame.filters).concat([filter]);
 		else play.camGame.color = 0xFF8C98BE; // sin shaders, el escenario se oscurece
+	}
+
+	/** El parón solo a la vista: la misma esfera y el mismo gris que con un reloj; las flechas siguen como iban y BF no se toca. */
+	public function look(on:Bool)
+	{
+		if (on == held || stopped) return;
+		held = on;
+		var now:Float = Conductor.songPosition;
+		if (on)
+		{
+			if (effect) endEffect();
+			started = now;
+			resumed = Math.POSITIVE_INFINITY;
+			effect = true;
+			sound('timestop');
+			freeze();
+		}
+		else
+		{
+			resumed = now; // el color vuelve desde ella
+			release();
+		}
+	}
+
+	function endEffect()
+	{
+		effect = false;
+		if (filter == null) play.camGame.color = FlxColor.WHITE;
+		else if (play.camGame.filters != null) play.camGame.filters = play.camGame.filters.filter((one:BitmapFilter) -> one != filter);
 	}
 
 	function resume()
@@ -218,6 +282,54 @@ class SakuyaNotes
 		if (stopped && now >= resumed) resume();
 		if (effect) draw(now);
 		if (thrown.length > 0) fly(now);
+		while (next < incoming.length && incoming[next].strumTime - now <= FLIGHT) shoot(incoming[next++], now);
+		if (shots.length > 0) flyShots(now);
+	}
+
+	/** Sakuya lanza un cuchillo: llega con su flecha, BF lo esquiva y pasa de largo. Con las muy seguidas, uno solo. */
+	function shoot(note:Note, now:Float)
+	{
+		if (note.strumTime - now < FLIGHT / 2 || note.strumTime - lastShot < 90 || play.isDead) return; // saltada (empezar a mitad) o pegada a otra
+		lastShot = note.strumTime;
+		var anim:String = play.dad.getAnimationName();
+		if (anim == null || !anim.startsWith('sing') || anim == 'singRIGHT') // su pose del brazo estirado con los cuchillos; cantando, no se corta
+		{
+			play.dad.playAnim('singRIGHT', true);
+			play.dad.holdTimer = 0;
+		}
+		var spr:FlxSprite = spares.pop();
+		if (spr == null) spr = knifeSprite();
+		var from:FlxPoint = play.dad.getMidpoint();
+		var to:FlxPoint = play.boyfriend.getGraphicMidpoint();
+		var shot:Shot = {
+			time: note.strumTime,
+			spr: spr,
+			x0: from.x + play.dad.width * 0.3,
+			y0: from.y - play.dad.height * 0.2,
+			x1: to.x,
+			y1: to.y + FlxG.random.float(-60, 60)
+		};
+		from.put();
+		to.put();
+		spr.angle = Math.atan2(shot.y1 - shot.y0, shot.x1 - shot.x0) * 180 / Math.PI + 180; // el dibujo mira a la izquierda
+		spr.alpha = 1;
+		spr.setPosition(shot.x0 - spr.width / 2, shot.y0 - spr.height / 2);
+		play.add(spr);
+		shots.push(shot);
+	}
+
+	function flyShots(now:Float)
+	{
+		for (shot in shots.copy())
+		{
+			var way:Float = 1 - (shot.time - now) / FLIGHT;
+			shot.spr.setPosition(shot.x0 + (shot.x1 - shot.x0) * way - shot.spr.width / 2, shot.y0 + (shot.y1 - shot.y0) * way - shot.spr.height / 2);
+			shot.spr.alpha = way > 1 ? Math.max(0, 1 - (way - 1) * 2.5) : 1;
+			if (way < 1.4) continue;
+			shots.remove(shot);
+			play.remove(shot.spr, true);
+			spares.push(shot.spr);
+		}
 	}
 
 	function draw(now:Float)
@@ -226,9 +338,7 @@ class SakuyaNotes
 		var after:Float = now - resumed;
 		if (after >= RESUME)
 		{
-			effect = false;
-			if (filter == null) play.camGame.color = FlxColor.WHITE;
-			else play.camGame.filters = play.camGame.filters.filter((one:BitmapFilter) -> one != filter);
+			endEffect();
 			return;
 		}
 		if (filter == null)
@@ -304,8 +414,7 @@ class SakuyaNotes
 		}
 	}
 
-	/** El dibujo del cuchillo, esperando alrededor de BF y apuntandole. */
-	function place(note:Note, index:Int)
+	function knifeSprite():FlxSprite
 	{
 		var spr:FlxSprite = new FlxSprite();
 		spr.frames = Paths.getSparrowAtlas('$KEY/NOTE_knife');
@@ -314,6 +423,13 @@ class SakuyaNotes
 		spr.antialiasing = ClientPrefs.data.antialiasing;
 		spr.scale.set(1.15, 1.15);
 		spr.updateHitbox();
+		return spr;
+	}
+
+	/** El dibujo del cuchillo, esperando alrededor de BF y apuntandole. */
+	function place(note:Note, index:Int)
+	{
+		var spr:FlxSprite = knifeSprite();
 		spr.visible = false;
 		var mid:FlxPoint = play.boyfriend.getGraphicMidpoint();
 		var angle:Float = [200, 158, 232, 124][index % 4] * Math.PI / 180;
@@ -352,8 +468,12 @@ class SakuyaNotes
 
 	public function destroy()
 	{
-		if (stopped) release();
-		stopped = effect = false;
+		if (stopped || held) release();
+		stopped = effect = held = false;
 		thrown = [];
+		for (spr in spares) spr.destroy(); // los que estan en el estado se van con el
+		spares = [];
+		shots = [];
+		incoming = [];
 	}
 }

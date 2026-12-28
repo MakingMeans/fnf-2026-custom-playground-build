@@ -7,7 +7,7 @@ diálogos de todos los personajes, saber en qué contexto lo dicen y ver si lo e
 
 ## `eventos.bat`: una partida justo antes de cada evento
 
-Un menú con 69 eventos (el principio, los catorce castillos, tiendas, duelos, eventos del mapa, almas, TASK KILLER, finales y archivos). Cada uno prepara una partida y dice qué hay que hacer. También suelto:
+Un menú con 72 eventos (el principio, los catorce castillos, tiendas, duelos, eventos del mapa, almas, TASK KILLER, finales y archivos). Cada uno prepara una partida y dice qué hay que hacer. También suelto:
 `eventos.bat puente`. Funciona con la debug y con la release.
 
 - **No es una prueba** (`Main.isTestRun` es false): suena, se juega con las teclas y se guarda. Pero en **otro archivo**, `funkin_eventos.sol`, con las opciones y los récords copiados del suyo. `funkin.sol` no se escribe:
@@ -25,7 +25,7 @@ Un menú con 69 eventos (el principio, los catorce castillos, tiendas, duelos, e
 | `-evento seguir` | La abre como se dejó. Es también lo que usa Raymond al cerrar y abrir el juego tras el susto |
 | `-de-verdad` | Las travesuras, en el PC |
 | `-callado` | Sin sonido, en ventana y sin pausa al perder el foco: para capturas |
-| `-evento comprobar -callado` | Solo debug: prepara todos, mira que cada uno esté justo antes de lo suyo y lo escribe en `eventos/comprobacion.txt` |
+| `-evento comprobar -callado` | Solo debug: prepara todos, mira que cada uno esté justo antes de lo suyo y lo escribe en `eventos/comprobacion.txt` y se cierra. Tarda unos 45 s y **no lleva `-mute`** (con él, `-evento` no hace nada) |
 
 ### Archivos
 

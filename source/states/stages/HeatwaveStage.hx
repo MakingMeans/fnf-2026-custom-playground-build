@@ -283,7 +283,7 @@ class HeatwaveStage extends DustinStage
 			fog.setFloatArray('res', [FlxG.width, FlxG.height]);
 			fog.setFloatArray('FOG_COLOR', [41 / 255, 21 / 255, 7 / 255]);
 			fog.setFloatArray('BG', [0.1, 0, 0]);
-			fog.setInt('OCTAVES', 8);
+			fog.setInt('OCTAVES', 5); // el mod, 8: las tres ultimas cambian menos de 2/255 y a pantalla completa pesan (27/12/2026)
 			fog.setInt('FEATHER', 200);
 		}
 		chromWarp = makeShader('dustin-chromaticWarp', ['distortion' => 0.0]);

@@ -112,6 +112,22 @@ class UndertaleUI
 		return pixelated(spr, scale);
 	}
 
+	/** El color de una dificultad de 1 a 10: verde con 1, amarillo a la mitad y rojo con 10. */
+	public static function difficultyColor(level:Float):FlxColor
+		return FlxColor.fromHSB((1 - (level - 1) / 9) * 122.4, 0.82, 0.95 - 0.08 * (level - 1) / 9);
+
+	/** La barra de dificultad del menu previo: diez cuadros de un solo color. `step`: de uno al siguiente. */
+	public static function difficultyBar(x:Float, y:Float, level:Float, ?color:FlxColor, step:Int = 20, width:Int = 15, height:Int = 17):Array<FlxSprite>
+	{
+		if (color == null) color = difficultyColor(level);
+		return [for (i in 0...10)
+		{
+			var square:FlxSprite = new FlxSprite(x + i * step, y).makeGraphic(width, height, i < Math.round(level) ? color : 0xFF2C2C36);
+			square.scrollFactor.set();
+			square;
+		}];
+	}
+
 	/** Una imagen entera, ampliada sin suavizar. */
 	public static function picture(x:Float, y:Float, image:String, scale:Float):FlxSprite
 		return pixelated(new FlxSprite(x, y).loadGraphic(Paths.image(image)), scale);

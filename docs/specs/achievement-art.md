@@ -69,6 +69,11 @@ descripción van en el menú.
 | `hype` | canciones | la estrella de SMW (`starman_1`) | |
 | `vocaloid_miku`, `vocaloid_teto` | morir | el puerro (`items/items`, `leek`) y el pan (`smw_objects/baguette.png`, nuestro, de 16x16), 2 px más arriba | |
 | `two_keys` | canciones | dos notas de pixel, izquierda y derecha (`juntas()`) | |
+| `first_5k`, `first_6k` | canciones | la flecha de pixel de abajo y la de la derecha, pintadas como en el juego | `5K`, `6K` abajo |
+| `first_drawing` | canciones | un lápiz de 14x14 (`lapiz()`, nuestro) | |
+| `first_soul` | canciones | el corazón rojo de la carta (`atlas_corazon()`) | |
+| `difficulty_7` a `difficulty_10` | canciones | la calavera de los objetos (`items/items`, `skull`) | el número, abajo |
+| `raymond_met` | ocultos | la Raymond de los niveles de plataformas (`platform/raymond.png`, estilo SMW), de frente y centrada | |
 | `debugger` | ocultos | el bloque de mensaje de SMW (`message_block`) | |
 | `pessy_easter_egg` | ocultos | la baya rosa de SMW (`pink_berry`) | |
 | `star_power_1`, `_8`, `_30`, `_50`, `_67`, `_70`, `_120` | star power | la estrella llena del menú previo (`items/stars`, `menu_full`), 10 px más arriba | el número, abajo y centrado |
@@ -87,7 +92,7 @@ descripción van en el menú.
 
 ## Cómo se prueba
 
-`python -I tools/build_achievements.py --out <carpeta>` los escribe fuera para mirarlos. En el juego: `-achievements -mute` y una captura.
+`python -I tools/build_achievements.py --out <carpeta>` los escribe fuera para mirarlos: **después hay que ejecutarlo sin `--out`** y pasar `--comprobar`, que dice qué logros del juego no tienen imagen (salen con un «?»; pasó el 27/12/2026 con los ocho nuevos). En el juego: `-achievements -mute` y una captura.
 
 ## Historial
 
@@ -97,3 +102,4 @@ descripción van en el menú.
 | 21/12/2026 | Los ocho de Psych, a este estilo: grupos nuevos «canciones» (violeta, con pentagrama) y «ocultos» (turquesa); las flechas de pixel del juego pintadas con su paleta |
 | 21/12/2026 | Los cuatro de W2 y de W3 (chapa naranja y azul violáceo) y los siete de star power (grupo nuevo, rosa); `logros()` los genera con un bucle por mundo |
 | 23/12/2026 | Los cuatro de W4 y de W5, y los `nohit` de W1 a W3 rehechos con la Reimu nueva. El de castillo (`_castle`) lo da la torre con danmaku, no el primer castillo del mundo |
+| 27/12/2026 | Ocho nuevos (5 y 6 teclas, dibujo, alma y dificultades 7 a 10); el de Raymond, con su dibujo de SMW centrado, y los `_nohit` y `_nobomb` con Reimu y la bomba de Touhou 11 (los píxeles de GPT, solo en las tiendas: decisión suya) |

@@ -4,9 +4,10 @@ Cada logro es un cuadro de 30x30 pixeles de pixel art ampliado a 150x150 (x5): m
 relieve, fondo tramado (Bayer 4x4) de ese color y, encima, un dibujo del propio juego ampliado por un entero. Las reglas para
 disenar los que falten estan en docs/specs/achievement-art.md: seguirlas para que todos se vean iguales.
 
-uso: python -I tools/build_achievements.py [--out DIR]   (por defecto, assets/shared/images/achievements)"""
+uso: python -I tools/build_achievements.py [--out DIR] [--comprobar]   (por defecto, assets/shared/images/achievements)"""
 import math
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -34,7 +35,7 @@ TACHA = (232, 40, 50)
 
 # la letra de 3x5 (y la W y el % de 5 de ancho)
 F35 = {'0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001',
-       '5': '111100111001111', '6': '111100111101111', '7': '111001001010010', '8': '111101111101111', '9': '111101111001111', 'x': '101101010101101', 'l': '100100100100111'}
+       '5': '111100111001111', '6': '111100111101111', '7': '111001001010010', '8': '111101111101111', '9': '111101111001111', 'x': '101101010101101', 'l': '100100100100111', 'K': '101101110101101'}
 ANCHAS = {'W': ['10001', '10001', '10101', '10101', '01010'], '%': ['11001', '11010', '00100', '01011', '10011']}
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
@@ -44,7 +45,29 @@ def mezcla(a, b, t):
 
 
 # ---------------------------------------------------------------------------------------------- los dibujos del juego
-VIEJOS = '../../../art/danmaku_original/sprites'  # los dibujos del danmaku de antes: fuera del juego desde el 26/12/2026, pero estos logros son suyos
+
+
+def lapiz():
+    """Un lapiz de 14x14 en diagonal, con la punta abajo a la izquierda (nuestro)."""
+    im = Image.new('RGBA', (14, 14))
+    colores = [(255, 214, 64), (244, 164, 36), (196, 116, 20)]
+    for i in range(14):
+        for j, dentro in ((-2, NEGRO), (-1, colores[0]), (0, colores[1]), (1, colores[2]), (2, NEGRO)):
+            x, y = i + (j + 1) // 2, 13 - i + j // 2
+            if not (0 <= x < 14 and 0 <= y < 14): continue
+            c = dentro
+            if i < 2: c = (40, 40, 52) if abs(j) < 2 else NEGRO
+            elif i < 4 and dentro != NEGRO: c = (250, 220, 176)
+            elif i > 11 and dentro != NEGRO: c = (240, 110, 140)
+            elif i == 11 and dentro != NEGRO: c = (190, 196, 210)
+            im.putpixel((x, y), c + (255,))
+    return im
+
+
+def raymond():
+    """La Raymond de los niveles de plataformas (estilo SMW), de frente."""
+    return recorte(imagen('platform/raymond.png').crop((84, 0, 102, 30)))
+
 
 
 def atlas(ruta, prefijo, n=0):
@@ -233,10 +256,10 @@ def logros():
         if n != '1x': mundos['world%s_castle' % n] = logro('mapa', atlas('overworld/nodes/smw_castle', ''), 100, mundo=n)
         mundos['world%s_complete' % n] = logro('mapa', atlas('items/stars', 'menu_full'), 80, -10, mundo=n, abajo='100%')
         if isinstance(n, str): continue  # los de X y el Lost World no tienen danmaku
-        mundos['world%d_nohit' % n] = logro('danmaku', atlas(VIEJOS, 'reimu_default_'), 100, mundo=n)
-        mundos['world%d_nobomb' % n] = logro('danmaku', atlas(VIEJOS, 'item_bomb'), 80, mundo=n, tachado=True)
+        mundos['world%d_nohit' % n] = logro('danmaku', atlas('danmaku/sprites', 'reimu_default_'), 100, mundo=n)
+        mundos['world%d_nobomb' % n] = logro('danmaku', atlas('danmaku/sprites', 'item_bomb'), 80, mundo=n, tachado=True)
     # star power (21/12/2026): la estrella llena del menu previo y el numero; escalones = Achievements.STAR_POWER_STEPS
-    poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120, 200, 350, 420)}
+    poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120, 200, 350, 437)}
     return {**mundos, **poder, **logros_otros(bf)}
 
 
@@ -260,8 +283,14 @@ def logros_otros(bf):
         'oversinging': logro('canciones', smw('note_block'), 90, numero='10'),
         'hype': logro('canciones', smw('starman_1'), 90),
         'two_keys': logro('canciones', juntas(flecha(0), flecha(3)), 60),
-        # Raymond (24/12/2026): la pequeña del «Girls are now playing...» de sus visitas
-        'raymond_met': logro('oculto', recorte(imagen('raymond/girls.png').crop((0, 0, 48, 48))), 100),
+        # la primera vez con cada mecanica y con cada dificultad de las altas (el usuario, 27/12/2026)
+        'first_5k': logro('canciones', flecha(1), 80, -10, abajo='5K'),
+        'first_6k': logro('canciones', flecha(3), 80, -10, abajo='6K'),
+        'first_drawing': logro('canciones', lapiz(), 90),
+        'first_soul': logro('canciones', atlas_corazon(), 90),
+        **{'difficulty_%d' % n: logro('canciones', atlas('items/items', 'skull'), 80, -10, abajo=str(n)) for n in (7, 8, 9, 10)},
+        # Raymond (24/12/2026): la de SMW, de frente y centrada (el, 27/12/2026; antes, la pequeña de espaldas, que no quedaba en el centro)
+        'raymond_met': logro('oculto', raymond(), 100),
         # sus finales: el alma en la campana, la barra al 99 %, el error y lo que se borra
         'raymond_bad1': logro('oculto', atlas_corazon(), 100, abajo='1'),
         'raymond_bad2': logro('oculto', imagen('raymond/stake_ram.png'), 60, -14, abajo='99%'),
@@ -274,7 +303,19 @@ def logros_otros(bf):
     }
 
 
+def faltan():
+    """Los logros del juego que no tienen su imagen (27/12/2026: ocho nuevos salieron con el «?» porque solo se habian dibujado con --out)."""
+    texto = open(os.path.join(REPO, 'source', 'backend', 'Achievements.hx'), encoding='utf-8').read()
+    nombres = re.findall(r"\bown\('(\w+)'", texto)
+    base = os.path.join(REPO, 'assets', 'base_game', 'shared', 'images', 'achievements')
+    return len(nombres), [n for n in nombres if not any(os.path.isfile(os.path.join(d, n + '.png')) for d in (OUT, base))]
+
+
 def main():
+    if '--comprobar' in sys.argv:
+        total, sin = faltan()
+        print(total, 'logros;', 'sin imagen: ' + ', '.join(sin) if sin else 'todos con su imagen')
+        sys.exit(1 if sin else 0)
     out = OUT
     if '--out' in sys.argv: out = sys.argv[sys.argv.index('--out') + 1]
     os.makedirs(out, exist_ok=True)

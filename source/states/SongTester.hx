@@ -171,6 +171,7 @@ class SongTester extends FlxBasic
 		if (args.contains('-middlescroll')) ClientPrefs.data.middleScroll = true;
 		if (args.contains('-lowquality')) ClientPrefs.data.lowQuality = true;
 		if (args.contains('-noflash')) ClientPrefs.data.flashing = false;
+		if (args.contains('-flash')) ClientPrefs.data.flashing = true; // las pruebas copian sus opciones: con esto, siempre con destellos (como -noflash, sin ellos)
 		var rateIndex:Int = args.indexOf('-rate');
 		if (rateIndex > -1 && rateIndex + 1 < args.length) ClientPrefs.data.gameplaySettings.set('songspeed', Std.parseFloat(args[rateIndex + 1]));
 

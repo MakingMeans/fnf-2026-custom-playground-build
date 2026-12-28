@@ -1,8 +1,8 @@
 """Las piezas de los niveles de plataformas (docs/specs/platforming.md), de las hojas de SMW que paso el usuario (25/12/2026): images/platform/things (tablas, muelle,
-puertas y lo del fondo de los precipicios), bf (el BF de Power Star), raymond (la Reimu de Hartflip0218, con los colores de Raymond) y marisa (la suya); y sus sonidos de siempre. Lo de
+puertas y lo del fondo de los precipicios), bf (el BF de Power Star), raymond (la Reimu de Hartflip0218, con los colores de Raymond), marisa (la suya) y marisad (la de la pelea); y sus sonidos de siempre. Lo de
 Celeste, tools/build_platform_celeste.py.
 
-    python tools/build_platform_art.py      (los suelos, build_platform_tiles.py; los fondos, build_platform_backs.py)
+    python tools/build_platform_art.py [marisa marisad ...]      (sin nada, todas; los suelos, build_platform_tiles.py; los fondos, build_platform_backs.py)
 """
 import os
 import re
@@ -124,6 +124,39 @@ def raymond():
     return pack(frames, 'raymond', 128)
 
 
+# MariSAD (el, 28/12/2026): su piel es la de Raymond, y el jugador le elige el traje en el primer encuentro. De cada hoja suya salen la del negro (el de siempre) y
+# las otras cuatro, con la tela teñida: (lo negro de la tela, su brillo). El azul, del tono del de la Marisa del danmaku. Ver objects/platform/PlatformRace.sheet.
+SUITS = {'white': ((150, 158, 190), (232, 236, 250)), 'green': ((18, 84, 48), (52, 160, 88)), 'purple': ((74, 34, 112), (140, 80, 196)), 'blue': ((10, 24, 78), (22, 48, 116))}
+SKIN = {(248, 192, 160): (248, 208, 184), (208, 136, 96): (212, 150, 130)}
+
+
+def suit(im, cloth):
+    """Solo cambia la ropa: el negro que es tela (dentro del cuerpo, junto a su brillo y lejos de la cara) y el brillo; el pelo, la piel, el contorno y el delantal, como estan."""
+    art = np.array(im.convert('RGBA'))
+    body, rgb = art[..., 3] > 0, art[..., :3]
+    pad = np.pad(body, 1)
+    inside = pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:]
+    black = (rgb == 0).all(2) & body
+    shine = (rgb == (48, 48, 64)).all(2) & body
+    near = np.zeros_like(shine)
+    around = np.pad(shine, 1)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1): near |= around[1 + dy:around.shape[0] - 1 + dy, 1 + dx:around.shape[1] - 1 + dx]
+    skin = np.pad((rgb == (248, 192, 160)).all(2) & body, 1)
+    face = skin[:-2, 1:-1] | skin[2:, 1:-1] | skin[1:-1, :-2] | skin[1:-1, 2:]
+    art[black & inside & near & ~face, :3] = cloth[0]
+    art[shine & inside, :3] = cloth[1]
+    art[shine & ~inside, :3] = 0  # el borde, negro como en el original
+    return Image.fromarray(art)
+
+
+def pale(im):
+    art = np.array(im.convert('RGBA'))
+    old = art.copy()
+    for a, b in SKIN.items(): art[(old[..., :3] == a).all(2) & (old[..., 3] > 0), :3] = b
+    return Image.fromarray(art)
+
+
 def marisa():
     """Marisa, de la misma hoja y del mismo autor (26/12/2026, la carrera de Hakurei II), con sus colores. Sus posturas van cada 24 pixeles. Y lo demas de la carrera: las
     alas de SMW para la puerta (abierta y plegada, la izquierda) y las dos cabezas del marcador."""
@@ -141,18 +174,115 @@ def marisa():
     low = ('jump', 'fall')  # la punta del pie llega una fila mas abajo (26/12/2026: salia cortada)
     frames = [(name, girl(419 + 24 * k, 134, 443 + 24 * k, 168 if name in low else 167), -1, 0 if name in low else -1, 26, 34) for name, k in poses.items()]
     frames.append(('point', girl(636, 201, 662, 231), 0, -4, 26, 34))
-    for k, n in enumerate((1, 3)): frames.append(('wing%04d' % k, Image.open(os.path.join(OLD, 'sprites', 'smw_objects', 'wing_%d.png' % n)).convert('RGBA')))
-    for name, im, tall in (('head_marisa', frames[0][1], 15), ('head_bf', bf_idle(), 13)):
-        im = im.crop(im.getbbox())
-        im = im.crop((0, 0, im.width, tall))
-        frames.append((name, im.crop(im.getbbox())))
-    return pack(frames, 'marisa', 128)
+    frames.append(('lift0000', girl(620, 511, 644, 545), -1, 0, 26, 34))  # con los brazos en alto: colgada de la cuerda del motor (27/12/2026)
+    wings = [('wing%04d' % k, Image.open(os.path.join(OLD, 'sprites', 'smw_objects', 'wing_%d.png' % n)).convert('RGBA')) for k, n in enumerate((1, 3))]
+    for colour, cloth in [('', None), *SUITS.items()]:
+        dressed = [(name, pale(suit(im, cloth) if cloth else im), *box) for name, im, *box in frames] + wings
+        for name, im, tall in (('head_marisa', dressed[0][1], 15), ('head_bf', bf_idle(), 13)):
+            im = im.crop(im.getbbox())
+            im = im.crop((0, 0, im.width, tall))
+            dressed.append((name, im.crop(im.getbbox())))
+        out = pack(dressed, 'marisa_' + colour if colour else 'marisa', 128)
+        if not colour: first = out
+    return first
 
 
 GREENS = [(0, 0, 0), (0, 200, 0), (0, 128, 0), (0, 248, 0), (232, 240, 248), (184, 168, 96)]
 # los arbustos de su hoja, con los colores del suelo de cada mundo (como cambia SMW de paleta): contorno, claro, oscuro, vivo, brillo y mota
 PLANTS = {'w1': GREENS, 'w10': [(16, 20, 8), (74, 98, 44), (44, 62, 26), (104, 128, 60), (184, 168, 96), (136, 120, 56)]}
 PATCHES = {'w1': (224, 160), 'w10': (768, 160), 'w2': (224, 520), 'chaos': (768, 520)}
+
+
+def marisad():
+    """MariSAD en la pelea del Black Switch (27/12/2026, docs/PLAN_MARISAD.md): las posturas de `marisa`, las de llevar algo en alto, tirar, el sombrero, la capa, quemada y el
+    traje de la flor de fuego, de la misma hoja; y lo que tira, de SMW. Sin borde claro (el, 28/12/2026: «ese bordeado no me gusta»)."""
+    src = np.array(Image.open(os.path.join(SRC, 'smw_reimu_marisa.png')).convert('RGB')).astype(int)
+    black = [(0, 96, 184), (0, 0, 0), (248, 248, 248), (160, 168, 200), (48, 48, 64), (248, 192, 160), (208, 136, 96), (248, 216, 120), (208, 152, 56), (136, 88, 40), (88, 64, 24)]
+    # el traje de la flor de fuego: en la hoja son los mismos dibujos, pero la compresion les ha comido el rojo; los suyos de siempre, con esos colores
+    red = {(48, 48, 64): (216, 40, 48), (160, 168, 200): (248, 184, 192)}
+    cape = black + [(248, 248, 0), (240, 136, 40)]
+
+    def girl(x0, y0, x1, y1, inks=black):
+        """Recortada a lo que ocupa, con los pies abajo; `x0` y `x1` marcan su centro."""
+        ink = np.array(inks)
+        part = src[y0:y1, x0:x1]
+        near = np.abs(part[:, :, None] - ink[None, None]).sum(3).argmin(2)
+        near[(part[..., 0] > 150) & (part[..., 1] < 90) & (part[..., 2] > 120)] = 0  # unas motas moradas que trae la hoja
+        left = near > 0  # y las sueltas de la compresion: todo lo que no este pegado a ella
+        while left.any():
+            spots, stack = set(), [tuple(np.argwhere(left)[0])]
+            while stack:
+                y, x = stack.pop()
+                if not (0 <= y < left.shape[0] and 0 <= x < left.shape[1]) or not left[y, x]: continue
+                left[y, x] = False
+                spots.add((y, x))
+                stack += [(y + dy, x + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+            if len(spots) < 20:
+                for y, x in spots: near[y, x] = 0
+        out = np.zeros(part.shape[:2] + (4,), np.uint8)
+        out[near > 0] = np.concatenate([ink[near[near > 0]], np.full(((near > 0).sum(), 1), 255)], 1)
+        for y, x in np.argwhere(near > 0):
+            if (near[max(0, y - 1):y + 2, max(0, x - 1):x + 2] > 0).sum() < 3: out[y, x] = 0
+        return Image.fromarray(out)
+
+    WIDE, HIGH = 44, 48
+    frames = []
+
+    def add(name, im):
+        box = im.getbbox()
+        cut = im.crop(box)
+        left = (WIDE - im.width) // 2 + box[0]
+        frames.append((name, cut, -left, -(HIGH - cut.height), WIDE, HIGH))  # los pies, en el suelo
+
+    cell = lambda k, y0, y1: girl(419 + 24 * k, y0, 443 + 24 * k, y1)
+    for name, k in {'idle': 0, 'walk0000': 0, 'walk0001': 1, 'walk0002': 2, 'duck': 4, 'jump': 5, 'fall': 6, 'run0000': 7, 'run0001': 8, 'run0002': 9, 'leap': 10, 'skid': 11, 'front': 12, 'back': 13}.items():
+        add(name, cell(k, 134, 168 if name in ('jump', 'fall') else 167))
+    add('point', girl(636, 201, 662, 231))
+    for k in range(4): add('lift%04d' % k, girl(620 + 24 * k, 511, 644 + 24 * k, 545))
+    add('throw', girl(741, 511, 765, 545))
+    add('puff', girl(441, 231, 471, 265))
+    for k in range(2):
+        add('hat%04d' % k, girl(564 + 24 * k, 231, 588 + 24 * k, 265))
+        add('burnt%04d' % k, girl(636 + 24 * k, 231, 660 + 24 * k, 265))
+    add('soar', girl(420, 269, 444, 313, cape))
+    add('dive', girl(446, 277, 474, 313, cape))
+    add('glide0000', girl(551, 277, 585, 311, cape))
+    add('glide0001', girl(592, 277, 626, 311, cape))
+    def dye(im):
+        art = np.array(im.crop(im.getbbox()))
+        full = np.pad(art[..., 3] > 0, 1)
+        inside = full[:-2, 1:-1] & full[2:, 1:-1] & full[1:-1, :-2] & full[1:-1, 2:]
+        art[(art[..., :3] == (48, 48, 64)).all(2) & ~inside & (np.arange(len(art))[:, None] > 11)] = (0, 0, 0, 255)  # el borde, negro
+        dress = (art[..., :3] == 0).all(2) & inside & (np.arange(len(art))[:, None] > 17) & (np.arange(len(art))[:, None] < 28)
+        art[dress] = (168, 24, 36, 255)
+        for a, b in red.items(): art[(art[..., :3] == a).all(2) & (art[..., 3] > 0)] = b + (255,)
+        out = Image.new('RGBA', im.size)
+        out.paste(Image.fromarray(art), im.getbbox()[:2])
+        return out
+    add('red', dye(cell(0, 134, 167)))
+    add('redthrow', dye(girl(636, 201, 662, 231)))
+    # lo que tira y lo que le sale encima
+    old = os.path.join(OLD, 'sprites', 'smw_objects')
+    worn = len(frames)  # hasta aqui es ella: lo que cambia de traje
+    for name, file in (('egg', 'yoshi_egg'), ('pumpkin', 'beanstalk_pumpkin_1'), ('key', 'key'), ('ball', 'gray_ball'), ('mushroom', 'mushroom'), ('flower', 'fire_flower_1'),
+                       ('feather', 'cape_feather'), *(('star%04d' % k, 'starman_%d' % (k + 1)) for k in range(4))):
+        im = Image.open(os.path.join(old, file + '.png')).convert('RGBA')
+        frames.append((name, im.crop(im.getbbox())))
+    # la bola de fuego: la bola naranja de los fuegos artificiales del final de SMW (la de la flor no la tenemos)
+    fire = Image.open(os.path.join(OLD, 'smw_animated_sprite_objects.png')).convert('RGBA')
+    for name, box in (('flame0000', (408, 104, 416, 112)), ('flame0001', (408, 113, 416, 120))):
+        art = np.array(fire.crop(box))
+        art[(art[..., 0] > 200) & (art[..., 1] < 60) & (art[..., 2] > 200)] = 0
+        im = Image.fromarray(art)
+        frames.append((name, im.crop(im.getbbox())))
+    for colour, cloth in [('', None), *SUITS.items()]:
+        dressed = []
+        for i, (name, im, *box) in enumerate(frames):
+            if i < worn: im = pale(suit(im, cloth) if cloth and not name.startswith(('burnt', 'red')) else im)
+            dressed.append((name, im, *box))
+        out = pack(dressed, 'marisad_' + colour if colour else 'marisad', 256)
+        if not colour: first = out
+    return first
 
 
 def plants():
@@ -213,6 +343,9 @@ SOUNDS = {'jump': 'smw_jump', 'spring': 'smw_spring', 'bump': 'smw_kick', 'door'
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
+    if sys.argv[1:]:  # solo esas hojas
+        for name in sys.argv[1:]: print(name, globals()[name]().size)
+        sys.exit()
     fronts()
     to = os.path.join(ROOT, 'assets', 'shared', 'sounds', 'platform')
     os.makedirs(to, exist_ok=True)
@@ -222,6 +355,7 @@ if __name__ == '__main__':
     shutil.copy(os.path.join(ROOT, 'assets', 'shared', 'sounds', 'events', 'snow_step.ogg'), os.path.join(to, 'step.ogg'))
     a, c = things(), raymond()
     marisa()
+    marisad()
     plants()
     folder = os.path.join(mod_dir('power-star-archives'), 'assets', 'images', 'characters')
     for end in ('png', 'xml'): shutil.copy(os.path.join(folder, 'bfsmwpixel.' + end), os.path.join(OUT, 'bf.' + end))

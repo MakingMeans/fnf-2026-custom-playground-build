@@ -32,3 +32,5 @@ fp_copy_paste
 fp_cirno_funky
 fp_mew_mew
 fp_power_star
+fp_vocaloid_cover
+fp_animania

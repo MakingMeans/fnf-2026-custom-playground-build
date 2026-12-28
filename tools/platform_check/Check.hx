@@ -1,3 +1,4 @@
+import backend.platform.PlatformBoss;
 import backend.platform.PlatformWorld;
 
 typedef Spot = {state:PlatformState, parent:Spot, act:Int, cost:Int, done:Int};
@@ -7,9 +8,11 @@ typedef Spot = {state:PlatformState, parent:Spot, act:Int, cost:Int, done:Int};
  * node check.js <nivel.json> <interruptores|-> <limite> <habilidad> <solucion.json|-> <ruta JSON|-> [opciones JSON: {phase, from, check, trim}]
  *  - phase: con que paso del reloj de los casetes se empieza.
  *  - race: la carrera de Hakurei II, desde su salida, y `race` casillas mas adelante. after: {file, column, rest}: antes juega esa solucion hasta pisar tierra en esa
- *    columna y se queda quieto `rest` turnos (los descansos de Marisa: tools/platform_check/marisa.py). Lo que se guarda es todo seguido.
+ *    columna y se queda quieto `rest` turnos (con `column` mayor que el nivel, la juega entera). Lo que se guarda es todo seguido.
+ *  - to: [columna, altura], solo con `fast`: la meta no es la puerta sino quedarse de pie ahi (los tropiezos de MariSAD: tools/platform_check/marisa.py).
  *  - fast: a por el menor tiempo, siguiendo a tantos a la vez.
  *  - start: [columna, altura], con la ruta: un tramo suelto. Empieza de pie ahi y vale con llegar al ultimo sitio. got: los interruptores que ya tiene (sus numeros de pieza).
+ *  - boss: la pelea de ese nivel, aparte: `boss` jugadores corrientes (Duel.player), con `slow` y `clumsy`. Sin eso, la pelea va al final de la solucion, sin un golpe.
  *  - from y check: juega primero esa solucion hasta tocar ese punto de control, cae, y busca desde ahi.
  */
 class Check
@@ -26,7 +29,7 @@ class Check
 		var limit:Int = Std.parseInt(args[2]);
 		var options:Dynamic = args[6] == null ? {} : haxe.Json.parse(args[6]);
 		if (options.fast != null) limit *= 6;
-		if (options.race != null) file.tempo = null; // en la carrera no hay casetes: sin el compas, dos esperas distintas son lo mismo
+		if (options.race != null || options.lap != null) file.tempo = null; // en la carrera no hay casetes: sin el compas, dos esperas distintas son lo mismo
 		var world:PlatformWorld = new PlatformWorld(file, solid);
 		world.skill = Std.parseInt(args[3]);
 		var route:Array<Array<Float>> = args[5] == null || args[5] == '-' ? [] : haxe.Json.parse(args[5]);
@@ -43,13 +46,13 @@ class Check
 			return [0, 1, 2, 3, 4, 5, 6, 7];
 		}
 		var kicked:Bool = false; // en ese turno lo ha despedido un muelle
-		/** Un turno entero con lo mismo pulsado. */
-		function play(from:PlatformState, act:Int):PlatformState
+		/** Un turno entero con lo mismo pulsado. `frames`: lo que dura el turno de una solucion guardada con otra duracion (`hold`), como la lee el juego. */
+		function play(from:PlatformState, act:Int, ?frames:Int):PlatformState
 		{
 			world.state = PlatformWorld.copy(from);
 			var keys:Array<Bool> = PlatformWorld.ACTS[act];
 			kicked = false;
-			for (_ in 0...HOLD)
+			for (_ in 0...(frames != null ? frames : HOLD))
 			{
 				world.step(keys[0], keys[1], keys[2], keys[3], true, keys[4], keys[5]);
 				if (world.heard.indexOf('wall') > -1 || world.heard.indexOf('spring') > -1 || world.heard.indexOf('kickleft') > -1 || world.heard.indexOf('kickright') > -1) kicked = true;
@@ -58,13 +61,14 @@ class Check
 			return world.state;
 		}
 
+		if (options.lap != null) world.startRace(options.lap); // un punto de control de dentro de la carrera: la solucion que lo toca es la de la carrera
 		if (options.from != null)
 		{
-			var demo:{acts:Array<Int>} = haxe.Json.parse(fs.readFileSync(options.from, 'utf8'));
+			var demo:{acts:Array<Int>, ?hold:Int} = haxe.Json.parse(fs.readFileSync(options.from, 'utf8'));
 			for (act in demo.acts)
 			{
-				play(world.state, act);
-				if (world.state.check >= options.check || world.state.dead || world.state.won) break;
+				play(world.state, act, demo.hold);
+				if (world.state.check == options.check || world.state.dead || world.state.won) break;
 			}
 			if (world.state.check != options.check)
 			{
@@ -72,6 +76,11 @@ class Check
 				return;
 			}
 			world.restart();
+		}
+		if (options.boss != null)
+		{
+			crowd(world, options);
+			return;
 		}
 		if (options.race != null) world.startRace(options.race);
 		if (options.event != null) world.arm(); // lo de Raymond ya ha pasado: como despues de caerse, o al volver otro dia
@@ -85,10 +94,10 @@ class Check
 		var before:Array<Int> = [];
 		if (options.after != null)
 		{
-			var first:{acts:Array<Int>} = haxe.Json.parse(fs.readFileSync(options.after.file, 'utf8'));
+			var first:{acts:Array<Int>, ?hold:Int} = haxe.Json.parse(fs.readFileSync(options.after.file, 'utf8'));
 			for (act in first.acts)
 			{
-				var s:PlatformState = play(world.state, act);
+				var s:PlatformState = play(world.state, act, first.hold);
 				before.push(act);
 				if (s.x >> 12 >= options.after.column && s.air == 0 && s.ride == -1 && world.at((s.x >> 8) + 5 >> 4, (s.y >> 8) + 24 >> 4) == '#') break;
 			}
@@ -106,10 +115,11 @@ class Check
 		var opening:PlatformState = PlatformWorld.copy(world.state); // de donde parte la busqueda
 		if (options.replay != null) // no buscar: solo jugar una solucion ya guardada
 		{
-			var saved:{acts:Array<Int>} = haxe.Json.parse(fs.readFileSync(options.replay, 'utf8'));
+			var saved:{acts:Array<Int>, ?hold:Int} = haxe.Json.parse(fs.readFileSync(options.replay, 'utf8'));
 			for (act in saved.acts)
 			{
-				play(world.state, act);
+				play(world.state, act, saved.hold);
+				if (options.trace != null) js.html.Console.error('PASO ${world.state.frame} ${world.state.x} ${world.state.y} ${world.state.vx} ${world.state.vy}'); // para compararla con el juego (-platform-trace)
 				if (world.state.dead || world.state.won) break;
 			}
 			Sys_print(haxe.Json.stringify({ok: world.state.won, seconds: world.state.frame / 60, column: world.state.x >> 12}));
@@ -117,18 +127,32 @@ class Check
 		}
 		if (options.trim != null) // no buscar: solo quitarle las esperas a una solucion ya guardada
 		{
-			var saved:{acts:Array<Int>} = haxe.Json.parse(fs.readFileSync(options.trim, 'utf8'));
-			var short:Array<Int> = tighten(saved.acts, opening, play, file);
+			var saved:{acts:Array<Int>, ?hold:Int} = haxe.Json.parse(fs.readFileSync(options.trim, 'utf8'));
+			if (saved.hold != null && saved.hold != HOLD) // fotograma a fotograma: sin turnos que quitar
+			{
+				Sys_print(haxe.Json.stringify({ok: true, before: saved.acts.length * saved.hold / 60, seconds: saved.acts.length * saved.hold / 60}));
+				return;
+			}
+			var short:Array<Int> = tighten(saved.acts, opening, (from, act) -> play(from, act), file);
 			fs.writeFileSync(options.trim, haxe.Json.stringify({hold: HOLD, acts: short}));
 			Sys_print(haxe.Json.stringify({ok: true, before: saved.acts.length * HOLD / 60, seconds: short.length * HOLD / 60}));
 			return;
 		}
 
 		// ------------------------------------------------------------ a donde ir: primero lo que abre el camino
-		var goal:Array<Int> = world.buttonAt() != null ? [world.buttonAt()[0], world.buttonAt()[1] - 2] : world.doorAt();
+		var goal:Array<Int> = world.boss != null ? [file.boss.x + PlatformBoss.NEAR, file.boss.y] : world.buttonAt() != null ? [world.buttonAt()[0], world.buttonAt()[1] - 2] : world.doorAt();
+		var to:Array<Float> = options.to;
+		if (to != null) goal = [Std.int(to[0]), world.lines - 1 - Std.int(to[1])];
+		/** Ha llegado a donde se le pide. */
+		function arrived(s:PlatformState):Bool
+			return to == null ? there(s) : s.air == 0 && !s.dead && Math.abs(s.x / 4096 + 0.3 - to[0]) <= 1.5 && Math.abs(world.lines - s.y / 4096 - 1.25 - to[1]) <= 0.5;
 		var errands:Array<{index:Int, at:Array<Int>}> = []; // en el orden en que estan en el nivel
+		// en la carrera, las llaves de antes ya dan igual, y antes de ella, las suyas (28/12/2026); y yendo a un sitio, las que quedan mas alla
+		var racing:Bool = options.race != null || options.lap != null;
+		var since:Float = racing ? file.race.x : -1;
+		var until:Float = to != null ? to[0] : file.race != null && file.event == null && !racing ? file.race.x : world.columns;
 		for (i => thing in file.things)
-			if (thing.kind == 'touch' || thing.kind == 'key' || thing.kind == 'lock')
+			if (thing.x > since && thing.x < until && (thing.kind == 'touch' || thing.kind == 'key' || thing.kind == 'lock'))
 				errands.push({index: i, at: [Std.int(thing.x), Std.int(thing.y) + (thing.kind == 'lock' ? (thing.h == null ? 1 : thing.h) - 1 : 0)]});
 
 		function field(to:Array<Int>):Array<Int>
@@ -293,12 +317,12 @@ class Check
 						var s = play(spot.state, i);
 						if (s.dead || s.y / 4096 + 1.25 > deep[Std.int(Math.max(0, Math.min(world.columns - 1, s.x / 4096)))] + 0.3) continue;
 						var used:String = '';
-						for (k => thing in file.things) if (thing.kind == 'crystal' && s.memory[k] > 0) used += ',$k:${s.memory[k] >> 3}';
+						for (k => thing in file.things) if ((thing.kind == 'crystal' || thing.kind == 'key' || thing.kind == 'lock') && s.memory[k] > 0) used += ',$k:${s.memory[k] >> 3}';
 						var key:String = '${s.x >> 10},${s.y >> 10},${Std.int(s.vx / 96)},${Std.int(s.vy / 200)},${s.air > 6 ? 7 : s.air > 0 ? 1 : 0},${s.held ? 1 : 0}${more(file, s)}$used';
 						if (met.has(key)) continue;
 						met.add(key);
 						var next:Spot = {state: s, parent: spot, act: i, cost: rate(s) * 16 - ((s.x >> 8) + 5 & 15) - (s.vx >> 6), done: 0};
-						if (s.won) won = next;
+						if (arrived(s)) won = next;
 						if (next.cost < best) best = next.cost;
 						all.push(next);
 					}
@@ -314,6 +338,9 @@ class Check
 					line.push(spot);
 					if (line.length >= options.fast) break;
 				}
+				var far:Int = 0; // por donde va el que mas lejos ha llegado, para `log`: si no llega, ahi esta el problema
+				for (spot in line) far = Std.int(Math.max(far, spot.state.x >> 12));
+				if (stops.length < 1 || stops[stops.length - 1] != '$far') stops.push('$far');
 			}
 		}
 		else if (route.length > 0)
@@ -337,7 +364,7 @@ class Check
 						var s = play(spot.state, i);
 						if (s.dead) continue;
 						var next:Spot = {state: s, parent: spot, act: i, cost: 0, done: passed(s, spot.done)};
-						if (s.won || options.start != null && next.done >= route.length) won = next;
+						if (there(s) || options.start != null && next.done >= route.length) won = next;
 						var things:String = '';
 						for (k => errand in errands) things += s.memory[errand.index] > 0 ? '1' : '0';
 						var key:String = '${s.x >> 10},${s.y >> 10},${Std.int(s.vx / 96)},${Std.int(s.vy / 200)},${s.air > 6 ? 7 : s.air > 0 ? 1 : 0},${s.held ? 1 : 0},${next.done},$things${more(file, s)}';
@@ -357,6 +384,7 @@ class Check
 				}
 				// con casetes hay que poder esperar el turno: se guardan tambien los que van varios sitios por detras, cada sitio con su cupo. Y por casilla, unos pocos:
 				// si no, los que estan mas cerca del sitio (pegados a una pared, por ejemplo) no dejan probar a dar el rodeo
+				for (spot in line) spot.state = null; // ya abiertos: del camino solo hace falta lo pulsado, y en los niveles largos la memoria no daba
 				line = [];
 				for (list in [ground, air])
 				{
@@ -391,7 +419,7 @@ class Check
 				var s = play(spot.state, i);
 				if (s.dead) continue;
 				var next:Spot = {state: s, parent: spot, act: i, cost: spot.cost + 1, done: passed(s, spot.done)};
-				if (s.won)
+				if (there(s))
 				{
 					won = next;
 					break;
@@ -413,7 +441,19 @@ class Check
 			path.unshift(walk.act);
 			walk = walk.parent;
 		}
-		if (won != null && options.fast == null) path = tighten(path, opening, play, file);
+		if (won != null && options.fast == null) path = tighten(path, opening, (from, act) -> play(from, act), file);
+		if (won != null && world.boss != null)
+		{
+			var s:PlatformState = opening;
+			for (act in path) s = play(s, act);
+			var fight:Array<Int> = Duel.solve(world, s, 160);
+			if (fight == null)
+			{
+				Sys_print(haxe.Json.stringify({ok: false, done: true, error: 'la pelea no se gana sin un golpe'}));
+				return;
+			}
+			path = path.concat(fight);
+		}
 		if (won != null && args[4] != null && args[4] != '-') fs.writeFileSync(args[4], haxe.Json.stringify({hold: HOLD, acts: before.concat(path)}));
 		if (options.log != null) Sys_print(stops.join(' | '));
 		Sys_print(haxe.Json.stringify({ok: won != null, done: tries < limit, tries: total, seconds: (before.length + path.length) * HOLD / 60, stuck: won != null ? '' : stops[stops.length - 1], left: best}));
@@ -434,7 +474,7 @@ class Check
 				var s:PlatformState = play(marks[marks.length - 1], act);
 				marks.push(s);
 				if (s.dead) return 0;
-				if (s.won) return i + 1;
+				if (there(s)) return i + 1;
 			}
 			return 0;
 		}
@@ -476,6 +516,25 @@ class Check
 		return path;
 	}
 
+	/** La meta de la busqueda: ganar, o llegar a la pelea, que se juega aparte (Duel). */
+	static function there(s:PlatformState):Bool
+		return s.won || s.fight != null && s.fight.act != PlatformBoss.AWAY;
+
+	/** Muchos jugadores corrientes contra ella. */
+	static function crowd(world:PlatformWorld, options:Dynamic)
+	{
+		world.state.x = (world.file.boss.x + PlatformBoss.NEAR) * 4096;
+		world.state.y = (world.file.boss.y + 1) * 4096 - PlatformWorld.HEIGHT * 256;
+		var from:PlatformState = PlatformWorld.copy(world.state);
+		for (_ in 0...options.boss)
+		{
+			world.state = PlatformWorld.copy(from);
+			for (_ in 0..._ * 7 % 13) world.step(false, false, false, false);
+			var one = Duel.player(world, world.state, options.slow, options.clumsy, _ + 1, 30);
+			Sys_print(haxe.Json.stringify(one));
+		}
+	}
+
 	static inline function abs(a:Int):Int return a < 0 ? -a : a;
 
 	/** Lo que las piezas nuevas anaden al estado, para no dar por iguales dos que no lo son. */
@@ -488,6 +547,7 @@ class Check
 				out += ',k$i:${thing.kind == 'creep' ? s.memory[i] : s.memory[i] >> 3}';
 		if (s.lifted > 0) out += ',i${s.lifted >> 2}';
 		if (s.meter > 27) out += ',m${Std.int(s.meter / 28)}';
+		if (s.keeping > 0 && abs(s.vx) < s.kept) out += ',v${s.kept >> 7}:${s.keeping >> 3}'; // con la carrera guardada no es lo mismo
 		if (s.event > 0) out += ',e${s.event > PlatformWorld.CALM + 40 ? 99 : s.event >> 2}' + (file.event.kind == 'fire' ? ':${(s.x - s.fire) >> 11}' : '');
 		if (file.tempo != null) out += ',c${Std.int(s.clock * file.tempo % (PlatformWorld.TURN_UNITS * 2) / (file.tempo * 12))}';
 		return out;

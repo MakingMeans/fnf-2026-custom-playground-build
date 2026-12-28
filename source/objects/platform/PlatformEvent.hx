@@ -13,13 +13,15 @@ import openfl.geom.Rectangle;
 import states.PlatformState;
 
 /**
- * Lo que hace Raymond en los castillos de plataformas (26/12/2026, ideas suyas; docs/specs/platforming.md). Al pisar la columna `event.at` del nivel, aparece, dice una
- * frase y hace una de estas tres cosas, que se quedan hechas:
- *  - 'bridge' (World of Chaos): corta con el cuchillo el final del puente por el que va BF. Las tablas se caen una a una hacia el. No mata: abajo sigue el nivel.
+ * Lo que hace Raymond en los castillos de plataformas (26/12/2026, ideas suyas; docs/specs/platforming.md). Al pisar la columna `event.at` del nivel, aparece; BF, que
+ * venia andando, frena entonces (el, 27/12/2026: en ese orden). Dice una frase y hace una de estas tres cosas, que se quedan hechas:
+ *  - 'bridge' (World of Chaos): le da un pisoton al final del puente por el que va BF, con la puerta del castillo justo enfrente (el, 28/12/2026; antes lo cortaba con un
+ *    cuchillo). Las tablas se caen en cadena hacia el. No mata: abajo esta el camino de vuelta, una escalada larga.
  *  - 'fire' (Cataclysm): tira una antorcha y el muro de fuego de W13 persigue a BF hasta la meta. No se apaga nunca: al morir, sale otra vez por detras.
- *  - 'engine' (The Uprising): se cuelga de la cuerda del motor de SMW y las trampas, que hasta entonces no hacian nada, se encienden.
+ *  - 'engine' (The Uprising): se cuelga de la cuerda del motor de SMW y las trampas, que hasta entonces no hacian nada, se encienden. Con una carrera en el nivel
+ *    (27/12/2026), la cuerda la coge MariSAD, a la que presenta ahi mismo, y al acabar se corre contra ella (PlatformRace). Entonces la escena sale en cada visita.
  * La escena sale una vez por partida. Lo que mata y lo que se pisa lo lleva PlatformWorld (asi tools/platform_check lo cuenta); aqui, lo que se ve y se oye.
- * De momento solo en los niveles de prueba (`test_*`): los de los castillos los disena el.
+ * El puente y el fuego, de momento solo en los niveles de prueba (`test_*`): los de los castillos los disena el.
  */
 @:access(states.PlatformState)
 class PlatformEvent
@@ -38,12 +40,17 @@ class PlatformEvent
 	static inline final SLOPE:Float = 2.1;
 	/** El motor: lo que cuelga sobre el suelo su punta de arriba. */
 	static inline final HANG:Int = 105;
+	/** Con carrera: donde sale Raymond, donde cae MariSAD y donde esta el motor, en pixeles desde `event.at`. */
+	static inline final STANDS:Int = 104;
+	static inline final DROPS:Int = 152;
+	static inline final FURTHER:Int = 184;
 
 	/** La escena en marcha: el nivel se para. */
 	public var frozen(default, null):Bool = false;
 
 	final state:PlatformState;
 	final kind:String;
+	final withRace:Bool;
 	var spikes:Array<{spr:FlxSprite, x:Float, y:Float, dx:Int, dy:Int}> = [];
 	var engine:FlxSprite;
 	var engineY:Float = 0;
@@ -78,7 +85,8 @@ class PlatformEvent
 	{
 		this.state = state;
 		kind = world().file.event.kind;
-		if (kind != 'fire' && PlatformLevels.seen(state.level)) world().arm();
+		withRace = PlatformRace.ready(state);
+		if (kind != 'fire' && !racing() && PlatformLevels.seen(state.level)) world().arm();
 		if (kind != 'engine') return;
 		for (y in 0...world().lines)
 			for (x in 0...world().columns)
@@ -91,6 +99,9 @@ class PlatformEvent
 			}
 	}
 
+	/** Acaba en la carrera contra MariSAD. */
+	inline function racing():Bool return withRace;
+
 	/** Ella, el motor y lo que lleva en la mano: detras de BF. */
 	public function build()
 	{
@@ -98,16 +109,17 @@ class PlatformEvent
 		if (kind == 'engine')
 		{
 			engine = state.sprite('platform/things', [['still', 'engine0000', 1], ['go', 'engine000', 14]]);
-			ground = floorAt(at + 6);
+			var far:Int = racing() ? FURTHER : 96;
+			ground = floorAt(at + Std.int(far / TILE));
 			engineY = ground - HANG;
-			engine.setPosition(at * TILE + 96, engineY);
+			engine.setPosition(at * TILE + far, engineY);
 			state.add(engine);
 		}
 		state.her = state.sprite('platform/raymond', [['idle', 'idle', 1], ['front', 'front', 1], ['back', 'back', 1], ['jump', 'jump', 1], ['fall', 'fall', 1], ['up', 'up', 1], ['duck', 'duck', 1]]);
 		state.her.visible = false;
 		state.add(state.her);
-		if (kind == 'engine') return;
-		prop = state.sprite('platform/things', kind == 'fire' ? [['still', 'torch000', 10]] : [['still', 'knife', 1]]);
+		if (kind != 'fire') return;
+		prop = state.sprite('platform/things', [['still', 'torch000', 10]]);
 		prop.visible = false;
 		state.add(prop);
 	}
@@ -140,18 +152,23 @@ class PlatformEvent
 	public function follow()
 	{
 		var s:PlatformState0 = world().state;
-		if (s.event > 0 && s.event <= PlatformWorld.CALM) state.brake();
+		if (s.event > PlatformWorld.REACT && s.event <= PlatformWorld.CALM) state.brake();
 		if (s.event == 1) startle();
+		else if (s.event == PlatformWorld.REACT + 1 && state.her.visible) state.pose = 'skid'; // ya la ha visto: frena derrapando, y luego el susto (el, 26 y 27/12/2026)
 		else if (s.event == PlatformWorld.CALM && !frozen) play();
 		if (kind == 'bridge' && s.event > PlatformWorld.CALM && s.event < PlatformWorld.OVER && s.ride < 0 && state.pose == 'oh') state.pose = null;
-		if (kind == 'engine' && !risen && s.event > PlatformWorld.CALM && s.event < PlatformWorld.OVER)
-		{
-			risen = true;
-			PlatformSounds.play('press_hit', 0.8);
-			PlatformSounds.play('crack', 0.7);
-			state.shake(0.008, 0.3);
-		}
+		if (kind == 'engine' && s.event > PlatformWorld.CALM && s.event < PlatformWorld.OVER) rise();
 		if (lit) aim();
+	}
+
+	/** Los pinchos, de golpe. */
+	function rise()
+	{
+		if (risen) return;
+		risen = true;
+		PlatformSounds.play('press_hit', 0.8);
+		PlatformSounds.play('crack', 0.7);
+		state.shake(0.008, 0.3);
 	}
 
 	function aim()
@@ -162,16 +179,40 @@ class PlatformEvent
 		if (Math.abs(front - frontWas) > 24) frontWas = front;
 	}
 
+	/** Ha llegado: ella aparece de golpe donde no habia nadie (como en Hakurei II), con el todavia andando. */
 	function startle()
 	{
 		state.facing = true;
 		state.hintTime = 0;
-		if (!PlatformLevels.seen(state.level))
+		OverworldMusic.duck(kind == 'fire' || racing() ? 0 : 0.35, 0.6);
+		if (PlatformLevels.seen(state.level) && !racing()) return;
+		state.barsIn();
+		ground = state.feetY();
+		var look:String = 'idle';
+		switch (kind)
 		{
-			state.barsIn();
-			state.pose = 'skid'; // frena derrapando; al aparecer ella, el susto (el, 26/12/2026)
+			case 'engine' if (racing()):
+				state.herX = world().file.event.at * TILE + STANDS;
+				state.herY = ground = floorAt(world().file.event.at + Std.int(STANDS / TILE));
+			case 'engine':
+				ground = floorAt(world().file.event.at + 6);
+				state.herX = engine.x + 15;
+				state.herY = ground - 12;
+				look = 'jump';
+			case 'fire':
+				state.herX = state.feetX() + Math.min(148, state.stopping() + 88);
+				state.herY = ground;
+			default:
+				var bridge:PlatformThing = null;
+				for (thing in world().file.things) if (thing.kind == 'bridge') bridge = thing;
+				state.herX = (bridge.x + bridge.w) * TILE + 20;
+				state.herY = bridge.y * TILE;
 		}
-		OverworldMusic.duck(kind == 'fire' ? 0 : 0.35, 0.6);
+		PlatformSounds.play('appear', 0.8);
+		state.her.visible = true;
+		state.her.flipX = true;
+		state.her.animation.play(look);
+		state.placeHer();
 	}
 
 	/** Al volver de una caida: el fuego, otra vez por detras. */
@@ -194,52 +235,90 @@ class PlatformEvent
 		frozen = state.locked = true;
 		var brief:Bool = PlatformLevels.seen(state.level);
 		PlatformLevels.see(state.level);
-		ground = state.feetY();
-		var here:Float = state.feetX();
 		switch (kind)
 		{
-			case 'engine':
-				ground = floorAt(world().file.event.at + 6);
-				state.herX = engine.x + 15;
-				state.herY = ground - 12;
-				meet('jump', 'engine', yank);
-			case 'fire':
-				if (brief)
-				{
-					blaze();
-					return;
-				}
-				state.herX = here + 88;
-				state.herY = ground;
-				meet('idle', 'fire', throwTorch);
-			default:
-				var bridge:PlatformThing = null;
-				for (thing in world().file.things) if (thing.kind == 'bridge') bridge = thing;
-				state.herX = (bridge.x + bridge.w) * TILE + 20;
-				state.herY = bridge.y * TILE;
-				meet('idle', 'bridge', chop);
+			case 'engine' if (racing()): meet(PlatformLevels.marisad(state.level) == 0 ? 'engine_race' : 'engine_race_again', () -> state.pickSuit(present));
+			case 'engine': meet('engine', yank);
+			case 'fire' if (brief): blaze();
+			case 'fire': meet('fire', throwTorch);
+			default: meet('bridge', stomp);
 		}
 	}
 
-	/** Aparece de golpe (como en Hakurei II) y dice lo suyo. BF se queda en el centro; si ella queda muy lejos (un puente largo), la vista se corre lo justo. */
-	function meet(look:String, lines:String, then:Void->Void)
+	/** El susto, y dice lo suyo. BF se queda en el centro; si ella queda muy lejos (un puente largo), la vista se corre lo justo. */
+	function meet(lines:String, then:Void->Void)
 	{
 		var from:Float = state.focusNow(), to:Float = Math.max(from, state.herX - PlatformState.ASIDE), t:Float = 0;
+		state.pose = 'oh';
 		state.act(function(dt:Float)
 		{
 			t += dt;
 			if (to > from) state.focus = FlxMath.lerp(from, to, FlxEase.sineInOut(Math.min(1, t / 0.6)));
-			return t > 0.75;
+			return t > (to > from ? 0.75 : 0.5);
 		}, function()
 		{
-			PlatformSounds.play('appear', 0.8);
-			state.her.visible = true;
-			state.her.flipX = true;
-			state.her.animation.play(look);
-			state.pose = 'oh'; // el susto
-			var wait:Float = 0;
-			state.act(dt -> (wait += dt) > 0.5, () -> state.speak(Raymond.read(Reflect.field(haxe.Json.parse(Paths.getTextFromFile('data/raymond/castles.json')), lines) ?? []), then));
+			state.pose = null; // el susto dura lo que tarda en hablar: luego, de pie
+			tellIt(lines, then);
 		});
+	}
+
+	/** Lo que dice ella en `castles.json`. */
+	function tellIt(lines:String, then:Void->Void)
+		state.speak(Raymond.read(Reflect.field(haxe.Json.parse(Paths.getTextFromFile('data/raymond/castles.json')), lines) ?? []), then);
+
+	// ------------------------------------------------------------------ The Uprising: MariSAD, el motor y la carrera
+	/** Cae del cielo, dice quien es y Raymond le manda encender las trampas. */
+	function present()
+	{
+		var race:PlatformRace = state.race;
+		var from:Float = state.focusNow(), to:Float = Math.max(from, world().file.event.at * TILE + DROPS - PlatformState.ASIDE + 20), t:Float = 0;
+		state.act(function(dt:Float)
+		{
+			t += dt;
+			state.focus = FlxMath.lerp(from, to, FlxEase.sineInOut(Math.min(1, t / 0.5)));
+			return t > 0.5;
+		}, function()
+		{
+			state.her.flipX = false; // se vuelve a mirarla
+			var first:Bool = PlatformLevels.marisad(state.level) == 0;
+			var order = function()
+			{
+				state.her.flipX = true;
+				tellIt('engine_order', () -> race.pullCord(engine.x + 15, ground, started, onYourMarks));
+			};
+			race.drop(world().file.event.at * TILE + DROPS, ground, () -> race.introduce(function()
+			{
+				if (!first)
+				{
+					order();
+					return;
+				}
+				state.her.flipX = true; // la primera vez, le discute a la casera
+				race.tell('remote_take', () -> tellIt('engine_remote', () -> race.tell('remote_keep', order)));
+			}));
+		});
+	}
+
+	/** Lo que baja la cuerda mientras MariSAD tira de ella. */
+	public inline function sag(by:Float) pull = by;
+
+	/** El motor arranca: el nivel deja de estar parado y salen los pinchos. */
+	function started()
+	{
+		engine.animation.play('go');
+		PlatformSounds.play('mover', 0.8);
+		state.shake(0.005, 0.8);
+		frozen = false;
+		rise();
+	}
+
+	/** Raymond se va y se colocan los dos. */
+	function onYourMarks()
+	{
+		PlatformSounds.play('appear', 0.6);
+		state.her.visible = false;
+		state.pose = null;
+		state.race.lineUp();
 	}
 
 	/** Tira de la cuerda y el motor arranca. */
@@ -310,31 +389,46 @@ class PlatformEvent
 		}, () -> goBack(state.her.visible));
 	}
 
-	/** Le da al final del puente. */
-	function chop()
+	/** Salta, cae a plomo sobre el final del puente y lo revienta; del rebote vuelve a tierra firme. Las tablas empiezan a caer con el golpe, no al acabar la escena. */
+	function stomp()
 	{
-		var t:Float = 0, hit:Bool = false;
-		prop.visible = true;
-		prop.origin.set(2, 14); // por el mango
+		var bridge:PlatformThing = null;
+		for (thing in world().file.things) if (thing.kind == 'bridge') bridge = thing;
+		var t:Float = 0, hit:Bool = false, back:Float = state.herX, floor:Float = state.herY;
+		var onto:Float = (bridge.x + bridge.w) * TILE - 12;
+		state.her.animation.play('jump');
+		PlatformSounds.play('jump', 0.6);
 		state.act(function(dt:Float)
 		{
 			t += dt;
-			prop.setPosition(PlatformState.fine(state.herX - 12), PlatformState.fine(state.herY - 26));
-			prop.angle = t < 0.45 ? 20 * t / 0.45 : FlxMath.lerp(20, -115, FlxEase.quadIn(Math.min(1, (t - 0.45) / 0.12)));
-			if (!hit && t > 0.57)
+			if (!hit)
 			{
+				var up:Float = FlxEase.quadOut(Math.min(1, t / 0.34)), down:Float = FlxEase.quadIn(FlxMath.bound((t - 0.46) / 0.1, 0, 1));
+				state.herX = FlxMath.lerp(back, onto, up);
+				state.herY = floor - 54 * up * (1 - down);
+				if (down > 0) state.her.animation.play('fall');
+				if (down < 1) return false;
 				hit = true;
+				t = 0;
 				state.her.animation.play('duck');
-				PlatformSounds.play('crack', 0.9);
-				PlatformSounds.play('press_hit', 0.4);
-				state.shake(0.007, 0.2);
-				state.fx.debris(state.herX - 26, state.herY, 12, 0xFFD8A038, 8);
+				frozen = false; // el puente se cae ya
+				PlatformSounds.play('press_hit', 1);
+				PlatformSounds.play('crack', 1);
+				PlatformSounds.play('mover_break', 0.8);
+				state.shake(0.018, 0.55);
+				if (ClientPrefs.data.flashing) state.cam.flash(0x66FFFFFF, 0.2);
+				for (i in 0...bridge.w) state.fx.debris((bridge.x + i) * TILE, floor, TILE, 0xFFD8A038, 3);
+				state.fx.dust(onto, floor, 20, 0xFFE8E8F0, 80);
+				return false;
 			}
-			return t > 0.95;
+			// aplastada un momento, y de un salto a tierra, antes de que se caiga lo de debajo
+			var hop:Float = FlxMath.bound((t - 0.12) / 0.34, 0, 1);
+			state.herX = FlxMath.lerp(onto, back, hop);
+			state.herY = floor - Math.sin(hop * Math.PI) * 26;
+			if (hop > 0) state.her.animation.play(hop < 0.5 ? 'jump' : hop < 1 ? 'fall' : 'front');
+			return t > 0.6;
 		}, function()
 		{
-			prop.visible = false;
-			state.her.animation.play('front');
 			goBack(false);
 			state.pose = 'oh'; // hasta que se quede sin suelo
 			goes = 1.6;
@@ -357,7 +451,7 @@ class PlatformEvent
 		state.act(function(dt:Float)
 		{
 			t += dt;
-			if (from >= 0) state.focus = FlxMath.lerp(from, state.feetX(), FlxEase.sineInOut(Math.min(1, t / 0.45)));
+			if (from >= 0) state.focus = FlxMath.lerp(from, state.homeFocus(), FlxEase.sineInOut(Math.min(1, t / 0.45)));
 			return t > 0.45;
 		}, function()
 		{

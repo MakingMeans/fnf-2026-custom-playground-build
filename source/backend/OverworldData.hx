@@ -22,6 +22,8 @@ typedef OverworldMission =
 	@:optional var key:String;
 	/** Lo que lee el jugador, en ingles, cuando el texto de su tipo no vale (los rayos son de una cancion; los huesos, de otra). */
 	@:optional var text:String;
+	/** En un nodo con dos canciones, lo que lee mientras no sabe que hay una segunda (backend/SecondSong). */
+	@:optional var before:String;
 	/** Para tener dos misiones del mismo tipo en un nodo (21/12/2026): su clave de progreso es `#star-tipo#id`. Sin id, `#star-tipo` como siempre. */
 	@:optional var id:String;
 }
@@ -83,6 +85,8 @@ typedef OverworldNodeFile =
 	@:optional var danmaku:String; // castillo: nivel danmaku (data/danmaku/<id>.json) que se juega antes de
 	                               // su cancion la primera vez (states/DanmakuSelectState.hx)
 	@:optional var remix:String;  // 'level': la otra version de su cancion; se abre al superar la normal (menu previo)
+	@:optional var nextSong:String; // 'level': otra cancion que va detras de la suya, sin pasar por el mapa (Fate y Gotta Go, en el Star Road: 27/12/2026)
+	@:optional var together:Int; // con `nextSong`: la dificultad de las dos seguidas, cuando ya se sabe que son dos (backend/SecondSong)
 	@:optional var missions:Array<OverworldMission>; // 'level': sus estrellas, ademas de la de superar la cancion. Con alguna,
 	                               // la salida secreta la sacan todas las estrellas y no `secretMode`
 	@:optional var item:String;   // 'level': el objeto que da con todas las estrellas, una sola vez (backend/Items.hx)
@@ -743,7 +747,7 @@ class OverworldData
 	/** Sufijo de la clave de progreso de cada estrella que no es la primera ("mundo::nodo#star-remix"). */
 	public static inline final STAR:String = '#star-';
 	public static final MISSION_TYPES:Array<String> = ['remix', 'accuracy', 'misses', 'key', 'dodge', 'space', 'fc', 'hearts', 'sloppy', 'nogear', 'health', 'nohit', 'danmaku',
-		'combo', 'bad', 'steady', 'gauge', 'own', 'secret', 'with', 'holds', 'ghost', 'revive', 'raymond'];
+		'combo', 'bad', 'steady', 'gauge', 'own', 'secret', 'with', 'holds', 'ghost', 'revive', 'raymond', 'platform'];
 
 	/** Si una mision lleva id (dos del mismo tipo en un nodo). */
 	public static inline function hasId(star:OverworldMission):Bool
@@ -768,11 +772,44 @@ class OverworldData
 		if (node == null || node.type != 'level') return [];
 		if (switchCard(node) != null) return [NORMAL_STAR];
 		if (node.song == null || node.song.length < 1) return [];
-		if (node.missions == null) return [NORMAL_STAR];
-		// «Beat the danmaku» (22/12/2026) va en la primera fila, encima de la cancion. Es solo el orden en que se ven: los
-		// caminos y todo lo que depende de «superar el nivel» miran la clave del nodo (`isCompleted(world, node.id)`), no esta lista.
-		var danmaku:Array<OverworldMission> = node.missions.filter(m -> m.type == 'danmaku');
-		return danmaku.concat([NORMAL_STAR]).concat(node.missions.filter(m -> m.type != 'danmaku'));
+		if (node.missions == null) return node.song == DEFAULT_SONG ? [] : [NORMAL_STAR]; // con el tutorial de relleno (los del Star Road, hasta que tengan cancion) no hay estrella
+		// «Beat the danmaku» (22/12/2026) y «Beat the platform level» (27/12/2026) van en la primera fila, encima de la cancion. Es solo el orden en que
+		// se ven: los caminos y todo lo que depende de «superar el nivel» miran la clave del nodo (`isCompleted(world, node.id)`), no esta lista.
+		var before:Array<OverworldMission> = node.missions.filter(isGate);
+		return before.concat([NORMAL_STAR]).concat(node.missions.filter(m -> !isGate(m)));
+	}
+
+	/** Las canciones que se tocan al jugar un nivel, en orden: la suya y, si la lleva, la que va detras (`nextSong`). */
+	public static function songsOf(node:OverworldNodeFile):Array<String>
+		return node.nextSong == null || node.nextSong.length < 1 ? [node.song] : [node.song, node.nextSong];
+
+	/** Las estrellas que se ganan antes de la cancion: el danmaku o el nivel de plataformas de un castillo. */
+	static inline function isGate(star:OverworldMission):Bool
+		return star.type == 'danmaku' || star.type == 'platform';
+
+	/** Pasar el nivel de plataformas de un castillo desde el mapa (`PlatformState.enterDoor`): apunta su estrella y devuelve su nombre si es nueva. */
+	public static function takePlatformStar(world:String, node:OverworldNodeFile):String
+	{
+		var star:OverworldMission = node == null || node.type != 'level' || node.missions == null ? null : Lambda.find(node.missions, m -> m.type == 'platform');
+		if (star == null || hasStar(world, node, star)) return null;
+		setCompleted(world, starKey(node, star), true, false);
+		if (allStars(world, node)) setCompleted(world, node.id + SECRET, true, false);
+		FlxG.save.flush();
+		return starName(star);
+	}
+
+	/**
+	 * Al abrir la partida (Main), lo que cambio el 27/12/2026: el nivel de plataformas ya pasado (o su castillo, ganado antes de que lo hubiera) da la estrella
+	 * nueva, y la de Cat Patella «ni fallos ni golpes» vale por la de ahora, «ni un fallo». No hace falta marca: si ya la tiene, no hace nada.
+	 */
+	public static function migrateStars()
+	{
+		for (world => node in ['world1x' => 'x1-4', 'world2x' => 'castillo', 'world3x' => 'castillo', 'worldl' => 'castillo'])
+			if (isCompleted(world, node) || backend.platform.PlatformLevels.passed(world, node)) takePlatformStar(world, findNode(loadCached(world), node));
+		var old:String = 'w3-3' + STAR + 'nohit';
+		if (!isCompleted('world3', old)) return;
+		setCompleted('world3', old, false, false);
+		setCompleted('world3', 'w3-3' + STAR + 'fc');
 	}
 
 	/** La mision «Beat the danmaku» del nodo (solo la de un castillo con `danmaku`), o null. */
@@ -865,7 +902,8 @@ class OverworldData
 		'holds' => 'largas',
 		'ghost' => 'aire',
 		'revive' => 'salvado',
-		'raymond' => 'raymond'
+		'raymond' => 'raymond',
+		'platform' => 'plataformas'
 	];
 
 	/** Las estrellas de un nodo en una linea, para el editor: "remix vanilla-milk, precision 80, fallos 30, objeto sunky_cereal". */
@@ -879,7 +917,7 @@ class OverworldData
 					case 'remix': ' ' + (node.remix != null ? node.remix : '');
 					case 'key' | 'with': ' ' + (star.key != null ? star.key : '');
 					case 'dodge' | 'space': dodgeLimit(star) > 0 ? ' ' + dodgeLimit(star) : '';
-					case 'fc' | 'nogear' | 'nohit' | 'danmaku' | 'secret' | 'revive' | 'raymond': '';
+					case 'fc' | 'nogear' | 'nohit' | 'danmaku' | 'secret' | 'revive' | 'raymond' | 'platform': '';
 					default: ' ' + star.value;
 				});
 		if (node.item != null && node.item.length > 0) parts.push('objeto ' + node.item);
@@ -920,7 +958,7 @@ class OverworldData
 			else if (word == 'nota' && value.length > 0) node.note = states.CodesState.normalize(value);
 			else if ((type == 'dodge' || type == 'space') && !Lambda.exists(missions, same) && (value.length < 1 || !Math.isNaN(Std.parseFloat(value))))
 				missions.push(make(value.length < 1 ? {type: type} : {type: type, value: Std.parseFloat(value)}));
-			else if ((type == 'fc' || type == 'nogear' || type == 'nohit' || type == 'danmaku' || type == 'secret' || type == 'revive' || type == 'raymond') && !Lambda.exists(missions, same) && value.length < 1)
+			else if ((type == 'fc' || type == 'nogear' || type == 'nohit' || type == 'danmaku' || type == 'secret' || type == 'revive' || type == 'raymond' || type == 'platform') && !Lambda.exists(missions, same) && value.length < 1)
 				missions.push(make({type: type}));
 			else if (type == null || value.length < 1 || Lambda.exists(missions, same)) wrong.push(part);
 			else if (type == 'remix')
@@ -953,11 +991,13 @@ class OverworldData
 			var world:String = key.substr(0, at);
 			var id:String = key.substr(at + 2);
 			var star:Int = id.indexOf(STAR);
+			var which:String = star > -1 ? id.substr(star + STAR.length) : null;
 			if (star > -1) id = id.substr(0, star);
 			else if (id.indexOf('#') > -1) continue; // salida secreta, llave...
 			var node:OverworldNodeFile = findNode(loadCached(world), id);
 			if (node == null) continue;
-			if (star > -1 ? node.missions != null : stars(node).length > 0) total++;
+			// una mision que ya no esta en el nodo no cuenta (27/12/2026: se quitaron tres de llevar una carta)
+			if (which != null ? node.missions != null && Lambda.exists(node.missions, m -> starName(m) == which) : stars(node).length > 0) total++;
 		}
 		return total;
 	}
@@ -1063,9 +1103,15 @@ class OverworldData
 				case 'ghost': stats != null && stats.ghost <= star.value;
 				case 'revive': stats != null && stats.revived;
 				case 'raymond': false; // se da al sobrevivir (`takeRaymondStar`)
-				case 'danmaku': false; // se gana en el minijuego (`takeDanmakuStar`, desde el mapa), no con la cancion
+				case 'danmaku' | 'platform': false; // se ganan antes de la cancion (`takeDanmakuStar` y `takePlatformStar`)
 				default: false;
 			};
+			if (TestKeys.plainWin) done = star.type == 'normal' ? !remix : star.type == 'remix' && remix; // las teclas de prueba, provisionales
+			else if (TestKeys.fullWin)
+			{
+				done = true;
+				if (star.type == 'key') giveKey(star.key);
+			}
 			if (!done) continue;
 			setCompleted(world, starKey(node, star), true, false);
 			taken.push(starName(star));
@@ -1220,10 +1266,14 @@ class OverworldData
 			for (node in file.nodes)
 			{
 				if (node.type != 'level' || node.song == null || node.song.length < 1) continue;
-				var song:String = Paths.formatToSongPath(node.song);
 				// un nodo abierto desde el principio no basta: hay que haber llegado a su mundo (23/12/2026), o haberlo superado
-				if (isCompleted(world, node.id) || (isWorldVisited(world) && isUnlocked(world, file, node))) open.set(song, true);
-				else locked.set(song, true);
+				var reached:Bool = isCompleted(world, node.id) || (isWorldVisited(world) && isUnlocked(world, file, node));
+				for (name in songsOf(node))
+				{
+					var song:String = Paths.formatToSongPath(name);
+					if (reached) open.set(song, true);
+					else locked.set(song, true);
+				}
 				// el remix, al superar la normal: lo mismo que en el menu previo
 				if (node.remix == null || node.remix.length < 1) continue;
 				var remix:String = Paths.formatToSongPath(node.remix);
@@ -1624,6 +1674,22 @@ class OverworldData
 			if (isCompleted(world, node.id)) done++;
 		}
 		return [done, total];
+	}
+
+	/** La dificultad media de un mundo: la de las canciones de sus nodos, sin remixes ni interruptores (28/12/2026, el usuario); 0 si no tiene ninguna. */
+	public static function worldDifficulty(file:OverworldFile):Float
+	{
+		var sum:Int = 0;
+		var count:Int = 0;
+		if (file != null) for (node in file.nodes)
+		{
+			if (node.type != 'level' || switchCard(node) != null || node.song == null || node.song.length < 1 || node.song == DEFAULT_SONG) continue;
+			var level:Int = SecondSong.difficulty(node);
+			if (level < 1) continue;
+			sum += level;
+			count++;
+		}
+		return count > 0 ? sum / count : 0;
 	}
 
 	// ------------------------------------------------------------- revision del grafo
@@ -2555,6 +2621,8 @@ class OverworldData
 
 			if (node.type == 'level' && (node.song == null || node.song.length < 1))
 				warn(node.id, '"${node.id}": es un nivel sin cancion.');
+			if (node.type == 'level' && node.nextSong != null && node.nextSong.length > 0 && Paths.formatToSongPath(node.nextSong) == Paths.formatToSongPath(node.song))
+				warn(node.id, '"${node.id}": detras de su cancion va otra vez la misma.');
 			if (node.type == 'door' && (node.key == null || node.key.length < 1))
 				warn(node.id, '"${node.id}": es una puerta sin "Llave": no se abre nunca.');
 			if (node.type == 'shop' && (node.shop == null || node.shop.length < 1))

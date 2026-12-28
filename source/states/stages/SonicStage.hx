@@ -75,6 +75,24 @@ class SonicStage extends BaseStage
 	// HealthStuff.lua
 	var healthDamage:Float;
 
+	/** x de cuatro flechas repartidas a lo ancho (la cuenta de los guiones del mod: flechas de 112 y 50 px entre ellas). */
+	public static final SPREAD_X:Array<Float> = [241, 403, 765, 926];
+	/** Sitio y alfa normales de los ocho receptores (`rememberStrums`); null = todavia no existen. */
+	var homeStrumX:Array<Float>;
+	var homeStrumY:Array<Float>;
+	var homeStrumAlpha:Array<Float>;
+	/** Las dos franjas de "Cinematics (With HUD)" y la hoja de "FlashCamera"; se crean la primera vez. */
+	var cinemaBars:Array<FlxSprite>;
+	var flashSheet:FlxSprite;
+	/** `OverrideZoom` del motor del mod: un "Tween Camera Zoom" manda sobre el zoom del plano hasta el siguiente `restZoom`. */
+	var overrideZoom:Bool;
+
+	/** Lo que dice cameraSettings.json de la cancion (null = no lo tiene). */
+	var cameraSettings:Dynamic;
+	/** `cpuAssist`: hay un trozo en marcha en el que las notas se tocan solas, y si el bot ya estaba puesto antes. */
+	var assisting:Bool;
+	var botBefore:Bool;
+
 	override function create()
 	{
 		bfCam = FlxPoint.get();
@@ -94,6 +112,11 @@ class SonicStage extends BaseStage
 		splashHoldSkin = 'noteSplashesHOLD';
 		splashStyle = null;
 		pauseMini = null;
+		cameraSettings = null;
+		assisting = botBefore = overrideZoom = false;
+		homeStrumX = homeStrumY = homeStrumAlpha = null;
+		cinemaBars = null;
+		flashSheet = null;
 		loadCameraSettings();
 	}
 
@@ -101,7 +124,7 @@ class SonicStage extends BaseStage
 	{
 		var path:String = 'data/${songName}/cameraSettings.json';
 		if (!Paths.fileExists(path, openfl.utils.AssetType.TEXT)) return;
-		var json:Dynamic = haxe.Json.parse(Paths.getTextFromFile(path));
+		var json:Dynamic = cameraSettings = haxe.Json.parse(Paths.getTextFromFile(path));
 		inline function num(field:String, fallback:Float):Float
 		{
 			var value:Dynamic = Reflect.field(json, field);
@@ -121,6 +144,154 @@ class SonicStage extends BaseStage
 	}
 
 	var hasCameraSettings:Bool;
+
+	/** El plano del principio de cameraSettings.json: centrado ("MiddleCamera") y sin el bote de cada compas ("AutoZoomBump": false). */
+	function useStartPlan()
+	{
+		if (cameraSettings == null) return;
+		cameraCenter = cameraSettings.MiddleCamera == true;
+		if (cameraSettings.AutoZoomBump == false) play.camZoomingMult = 0;
+		restZoom();
+	}
+
+	/** El `cpuAssist` del motor del mod: mientras esta puesto, las notas de BF se tocan solas. */
+	function cpuAssist(on:Bool)
+	{
+		if (on == assisting) return;
+		assisting = on;
+		if (on) botBefore = play.cpuControlled;
+		play.cpuControlled = on || botBefore;
+	}
+
+	/** Una camara nueva por detras de todas las que hay (flixel 5.6 no tiene cameras.insert): se quitan y se vuelven a poner. */
+	function cameraBehind():flixel.FlxCamera
+	{
+		var list = FlxG.cameras.list.copy();
+		var drawn = [for (cam in list) @:privateAccess FlxG.cameras.defaults.contains(cam)];
+		for (cam in list) FlxG.cameras.remove(cam, false);
+		var back = new flixel.FlxCamera();
+		FlxG.cameras.add(back, false);
+		for (i => cam in list) FlxG.cameras.add(cam, drawn[i]);
+		return back;
+	}
+
+	// ---------------------------------------------------------------- piezas que solo usan algunas canciones
+	/** Guarda el sitio normal de los receptores, la primera vez que existen. */
+	function rememberStrums():Bool
+	{
+		if (homeStrumX != null || play.strumLineNotes.length < 8) return false;
+		var all = play.strumLineNotes.members;
+		homeStrumX = [for (strum in all) strum.x];
+		homeStrumY = [for (strum in all) ClientPrefs.data.downScroll ? FlxG.height - 150 : 50];
+		homeStrumAlpha = [for (i in 0...8) i > 3 ? 1.0 : !ClientPrefs.data.opponentStrums ? 0.0 : ClientPrefs.data.middleScroll ? 0.35 : 1.0];
+		return true;
+	}
+
+	/** Un tween de un receptor (0-3 el rival, 4-7 BF); corta los que tuviera en esas propiedades. */
+	function moveStrum(i:Int, to:Dynamic, time:Float, ?ease:Float->Float)
+	{
+		var strum = play.strumLineNotes.members[i];
+		if (strum == null) return;
+		FlxTween.cancelTweensOf(strum, Reflect.fields(to));
+		FlxTween.tween(strum, to, Math.max(0.001, time / play.playbackRate), {ease: ease});
+	}
+
+	static function animFrame(char:Character):Int
+	{
+		if (char == null || char.isAnimationNull()) return 0;
+		return char.isAnimateAtlas ? char.atlas.anim.curFrame : char.animation.curAnim.curFrame;
+	}
+
+	/** `copy` hace lo mismo que `from`, fotograma a fotograma; `name` es la animacion que le toca. */
+	static function copyAnim(copy:Character, from:Character, name:String)
+	{
+		if (!copy.hasAnimation(name)) return;
+		if (copy.getAnimationName() != name) copy.playAnim(name, true);
+		var frame:Int = animFrame(from);
+		if (copy.isAnimateAtlas) copy.atlas.anim.curFrame = Std.int(Math.min(frame, copy.atlas.anim.length - 1));
+		else if (copy.animation.curAnim != null) copy.animation.curAnim.curFrame = Std.int(Math.min(frame, copy.animation.curAnim.numFrames - 1));
+		copy.holdTimer = 0;
+	}
+
+	/** "Set customCamera Position": v1 = bf, dad o middle; v2 = "x, y". */
+	function customCameraPosition(value1:String, value2:String)
+	{
+		var pos:Array<String> = value2.split(',');
+		var x:Float = Std.parseFloat(pos[0]);
+		var y:Float = pos.length > 1 ? Std.parseFloat(pos[1]) : Math.NaN;
+		if (Math.isNaN(x) || Math.isNaN(y)) return;
+		switch (value1.trim().toLowerCase())
+		{
+			case 'bf' | 'boyfriend': bfCam.set(x, y);
+			case 'gf' | 'girlfriend': gfCam.set(x, y);
+			case 'middle': middleCam.set(x, y);
+			default: dadCam.set(x, y);
+		}
+	}
+
+	/** "Set customCamera Zoom": v1 = OGZoom o MiddleZoom. */
+	function customCameraZoom(which:String, zoom:Float)
+	{
+		if (Math.isNaN(zoom)) return;
+		if (which.trim() == 'MiddleZoom') middleZoom = zoom;
+		else ogZoom = zoom;
+		if (!overrideZoom) restZoom();
+	}
+
+	/** "Cinematics (With HUD)": v1 = segundos, v2 = alto de las franjas (0 = fuera). */
+	function cinematics(value1:String, value2:String)
+	{
+		var time:Float = Std.parseFloat(value1);
+		var distance:Float = Std.parseFloat(value2);
+		if (Math.isNaN(time) || Math.isNaN(distance)) return;
+		if (cinemaBars == null)
+			cinemaBars = [for (y in [-350, FlxG.height])
+			{
+				var bar:FlxSprite = new FlxSprite(-110, y).makeGraphic(1500, 350, FlxColor.BLACK);
+				bar.cameras = [camOther];
+				add(bar);
+				bar;
+			}];
+		for (i => bar in cinemaBars)
+		{
+			FlxTween.cancelTweensOf(bar, ['y']);
+			FlxTween.tween(bar, {y: i == 0 ? -350 + distance : FlxG.height - distance}, Math.max(0.001, time / play.playbackRate),
+				{ease: distance > 0 ? FlxEase.quadOut : FlxEase.quadIn});
+		}
+	}
+
+	/** "FlashCamera": v1 = "color, alfa"; v2 = "segundos, mezcla". */
+	function flashCamera(value1:String, value2:String)
+	{
+		if (!ClientPrefs.data.flashing) return;
+		var first:Array<String> = value1.split(',');
+		var second:Array<String> = value2.split(',');
+		if (flashSheet == null)
+		{
+			flashSheet = fullBlock(camOther, FlxColor.WHITE, 0);
+			add(flashSheet);
+		}
+		FlxTween.cancelTweensOf(flashSheet);
+		var alpha:Float = first.length > 1 ? Std.parseFloat(first[1]) : 1;
+		var time:Float = Std.parseFloat(second[0]);
+		flashSheet.color = CoolUtil.colorFromString(first[0].trim());
+		flashSheet.blend = LuaUtils.blendModeFromString(second.length > 1 ? second[1].trim() : 'normal');
+		flashSheet.alpha = Math.isNaN(alpha) ? 1 : alpha;
+		FlxTween.tween(flashSheet, {alpha: 0}, Math.isNaN(time) ? 1 : Math.max(0.001, time / play.playbackRate));
+	}
+
+	/** Un color que tapa entera la vista de una camara, sea cual sea su zoom. */
+	function fullBlock(cam:flixel.FlxCamera, color:FlxColor, alpha:Float):FlxSprite
+	{
+		var spr:FlxSprite = new FlxSprite().makeGraphic(1, 1, color);
+		spr.scale.set(FlxG.width * 6, FlxG.height * 6);
+		spr.updateHitbox();
+		spr.screenCenter();
+		spr.scrollFactor.set();
+		spr.cameras = [cam];
+		spr.alpha = alpha;
+		return spr;
+	}
 
 	override function createPost()
 	{
@@ -268,6 +439,7 @@ class SonicStage extends BaseStage
 	function restZoom()
 	{
 		var zoom:Float = cameraCenter ? middleZoom : ogZoom;
+		overrideZoom = false;
 		if (tweenCamZoom) zoomAfterTween = zoom;
 		else play.defaultCamZoom = zoom;
 	}
@@ -281,6 +453,7 @@ class SonicStage extends BaseStage
 		if (zoomTween != null) zoomTween.cancel();
 		zoomTween = null;
 		zoomAfterTween = Math.NaN;
+		overrideZoom = true;
 		if (parts.length > 1 && parts[1].trim().length > 0)
 		{
 			var opts:Array<String> = value2.split(',');

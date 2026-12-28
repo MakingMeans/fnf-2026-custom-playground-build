@@ -13,7 +13,7 @@ vez**, también iguales; las cartas van aparte (`cards.md`). Solo valen en las c
 | **Sunky's Cereal** (`sunky_cereal`) | Cura el 2 % de la vida cada segundo | Todas las estrellas de Chocolate Milk (W1). Único | 540 |
 | **Tarnished Oil** (`tarnished_oil`) | Cada nota cura un 35 % más | Todas las estrellas de Red Terror (W1). Único | 390 |
 | **Paracetamol** (`paracetamol`) | Una vez: cuando la vida baja al 20 % o menos, sube al 60 % (`itemsHealth`, antes que el Starman; solo donde la vida es la barra) | Todas las estrellas de Paracetamol (W2, castillo). Único | 516 (el doble de su EXP, 258; antes 442 con la dificultad 3) |
-| **Butcher's Knife** (`butcher_knife`; el cuchillo de pixel art 16x16 de `art/items/butcher_knife.png`, 21/12/2026) | Cada 10 fallos de la canción (los que borra la goma también cuentan), la vida se rellena hasta la mitad de la barra si estaba por debajo (`PlayState.itemsKnife`: `health = max(health, 1.0)`; suena el `extend` y el objeto salta en el HUD). Tres veces por canción como mucho (`KNIFE_SAVES`, 25/12/2026, decisión del usuario); con dos puestos no se suman | Todas las estrellas de Butcher Vanity (W3, `w3-7`: ganarla y el combo completo). Único | 326 (el doble de su EXP, 163) |
+| **Butcher's Knife** (`butcher_knife`; el cuchillo de pixel art 16x16 de `art/items/butcher_knife.png`, 21/12/2026) | Cada 10 fallos de la canción (los que borra la goma también cuentan aquí), la vida se rellena hasta la mitad de la barra si estaba por debajo (`PlayState.itemsKnife`: `health = max(health, 1.0)`; suena el `extend` y el objeto salta en el HUD). Tres veces por canción como mucho (`KNIFE_SAVES`, 25/12/2026, decisión del usuario); con dos puestos no se suman | Todas las estrellas de Butcher Vanity (W3, `w3-7`: ganarla y el combo completo). Único | 326 (el doble de su EXP, 163) |
 
 **Especiales de W4 en adelante** (23/12/2026, elegidos con el usuario; `docs/PLAN_W4_EN_ADELANTE.md`, sección 6). Los veintitrés, programados y colocados (los de W10 a W3X, el 24/12). Son únicos y se venden por el doble de la EXP de su nodo. Lo que hacen en la
 canción está en `source/objects/SpecialItems.hx`; la Return by Death Syringe, en `source/substates/RewindSubState.hx`.
@@ -23,8 +23,8 @@ canción está en `source/objects/SpecialItems.hx`; la Return by Death Syringe, 
 | **Ham Sandwich** (`ham_sandwich`) | Por debajo de media barra, cura un 3 % por segundo | W1X, Su Vecindad | 370 |
 | **Bible** (`bible`) | Las cartas puestas no cobran nada (`Cards`: ninguna de sus pegas); lo que esquiva la café sigue contando para las misiones | **W4, Crucify (Yuri Mix)** | 348 |
 | **Rosary** (`rosary`) | El rival no puede bajarte del 40 % (`rosaryStops`); los fallos sí | **W4, Gospel** | 308 |
-| **Old Ring** (`old_ring`) | Cada 50 notas, un anillo (3 como mucho); cada uno se come un fallo | **W5, MARIO SING AND GAME RYTHM 9** | 350 |
-| **Task Manager** (`task_manager`) | Los 3 primeros ataques de ESPACIO se esquivan solos (cuentan como golpe para la misión). En el final de Avulsion no hace nada: no es un ataque, es un drenaje | **W5, Split Dance** | 352 |
+| **Old Ring** (`old_ring`) | Cada 50 notas, un anillo (3 como mucho); cada uno se come un fallo, que tampoco cuenta para las estrellas (él, 27/12/2026) | **W5, MARIO SING AND GAME RYTHM 9** | 350 |
+| **Task Manager** (`task_manager`) | Los 3 primeros ataques de ESPACIO se esquivan solos (limpio para las estrellas desde el 27/12/2026, como la carta café). En el final de Avulsion no hace nada: no es un ataque, es un drenaje | **W5, Split Dance** | 352 |
 | **Tsundere Cupcake** (`tsundere_cupcake`) | Los BAD y los SHIT cuentan como GOOD. Son las Safety Goggles de antes, con otro nombre y dibujo | **W6, Beathoven (Natsuki Mix)** | 218 |
 | **Cold Lasagna** (`cold_lasagna`) | La vida puede pasar del 100 %: hasta un 25 % de reserva, en naranja (`healthExtra`) | **W6, Mondaylovania** | 328 |
 | **Dark Emerald** (`dark_emerald`) | Al llegar a 100 de combo, 10 s de cura doble y sin perder vida. Una vez | **W7, Chaos** | 426 |
@@ -79,7 +79,7 @@ las alas del Skip Ticket y el 1-Up salen de las hojas de SMW (`art/overworld_sou
 | **Plaster** / **Iron Plate** | Lo que quita un fallo baja un 10 % / 25 % | 300 / 600 | 50 / 100 |
 | **Lucky Penny** / **Gold Coin** | Un 10 % / 25 % más de EXP al ganar | 250 / 500 | 41 / 83 |
 | **Pocket Watch** | En los últimos 20 s de la canción suena un tic cada segundo, bajito (`danmaku/timeout` al 40 %) | 100 | 16 |
-| **Eraser** | Los 10 primeros fallos no quitan vida, puntos ni combo (sí cuentan como fallos). Vale también para pulsar sin nota y para las notas de ESPACIO (`PlayState.stageMiss`) y, desde el 26/12/2026, para los fallos que cuenta un escenario por su cuenta (`missSpared`: Fatality, Dictator, Suffering Siblings, Ursed, Somari, Prey...); no para los ataques que se esquivan | 400 | 66 |
+| **Eraser** | Los 10 primeros fallos no quitan vida, puntos ni combo, y **no cuentan para las estrellas** (`fc`, `misses`, `sloppy`, `nohit`; él, 27/12/2026; `PlayState.forgivenMisses`, `starMisses`). Con varias puestas, para la estrella solo vale la primera (10 fallos). El contador de la pantalla los sigue enseñando. Vale también para pulsar sin nota y para las notas de ESPACIO (`PlayState.stageMiss`) y, desde el 26/12/2026, para los fallos que cuenta un escenario por su cuenta (`missSpared`: Fatality, Dictator, Suffering Siblings, Ursed, Somari, Prey...); no para los ataques que se esquivan | 400 | 66 |
 | **Energy Drink** | Empieza la canción con la vida llena (donde la vida es propia, no hace nada) | 350 | 58 |
 | **Two-Faced Coin** | Al ganar, cara: el doble de EXP (suena el `extend`); cruz: nada de EXP (suena `overworld/wrong`) | 300 | 50 |
 | **Skip Ticket** | Se usa **en el mapa**, parado en un nivel cerrado del todo: se abre el camino de delante como si se hubiera superado, y el nivel sigue sin superar (`#skip`). No vale en castillos ni interruptores | 1500 | 250 |
@@ -108,7 +108,7 @@ dibujo es el sprite de SMW tal cual (`art/overworld_source/sprites/smw_objects/`
 
 - La EXP fija (P-Switch, Gray P-Switch, bayas rosa y verde, `Items.bonusXP`) se suma aparte: las monedas, la calavera y la de dos caras no la tocan.
 - Los que curan o protegen la barra (Super Mushroom, Starman, Fire Flower, Red Berry) no hacen nada en las canciones con vida propia (`itemHealRate` = 0).
-- **Cualquier objeto corriente sirve de ofrenda** contra una maldición (26/12/2026; `Curses.offer`, `curses.md`): se pierde, y falla el 15 % de las veces. Los que se consiguen una sola vez (`unique`) no se ofrecen.
+- **Cualquier objeto sirve de ofrenda** contra una maldición (`Curses.offer`, `curses.md`): se pierde. Uno corriente falla el 20 % de las veces; uno único (`unique`), nunca, y la pregunta avisa de que no vuelve (él, 28/12/2026).
 - La **llave** de Bad Day (`stages/SuperBad`) es la de SMW (`images/items/key.png`) y la **nota** con un código, el bloque de mensaje de SMW.
 Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se gaste, se tire, se venda o se reinicie el mundo.
 
@@ -116,7 +116,8 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 
 | Archivo | Papel |
 |---|---|
-| `source/backend/Items.hx` | La lista (`ALL`), el inventario (`bag`, `give`, `use`, `remove`), el objeto de cada nodo y los de la canción (`startSong`, `spendLife`, `songWon`) |
+| `assets/shared/data/descriptions.json` | Nombre y descripción de cada objeto (`items`) y key item (`keys`), que lee `backend/Descriptions` (28/12/2026). Se editan en `dialogos.bat`; un objeto nuevo necesita el suyo ahí |
+| `source/backend/Items.hx` | La lista (`ALL`, con `TABLE`: lo que vale, si es único y si se usa en el mapa), el inventario (`bag`, `give`, `use`, `remove`), el objeto de cada nodo y los de la canción (`startSong`, `spendLife`, `songWon`) |
 | `source/objects/SpecialItems.hx` | Lo que hacen en la canción los especiales de W4 en adelante (23/12/2026) |
 | `source/backend/ItemLife.hx` | Los que curan en las canciones con vida propia contada en enteros |
 | `source/states/PlayState.hx` | `updateItems` (cereal, reloj, Starman, P-Switch y la barra del Super Mushroom), `healthGain`/`healthLoss` (aceite, tés, tirita, placa y calavera), la goma (`eraseMiss`) y el Note Block en `noteMissCommon` y en `stageMiss` (los fallos de ESPACIO que lleva un escenario; `missSpared` dice si un objeto se comió el último), la pluma en `noteMiss`, la bebida en `startCountdown`, `itemSavesLife` (1-Up), `itemsHealth` (Super Mushroom y Starman, desde `set_health`), `itemsNoteHit` (bayas y P-Switch) y `flowerHeal` |

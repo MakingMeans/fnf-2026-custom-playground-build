@@ -13,49 +13,54 @@
 	"power": 3,
 	"bossAt": 56,
 	"waves": [
-		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["S3_FAIRY_AIMED_GREEN_H"]},
-		{"at": 4.5, "enemy": "fairy_green", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["S3_FAIRY_AIMED_GREEN_H"]},
-		{"at": 7.5, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
-		{"at": 11, "enemy": "spirit_purple", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["S3_SPIRIT_FAN_H", "S1_SPIRAL_PURPLE_2"]},
-		{"at": 16, "enemy": "mandragora", "path": "mandragora", "x": [50, 128, 206], "y": -10, "count": 3, "gap": 0, "hp": 38, "patterns": ["S3_MANDRAGORA_H"]},
-		{"at": 19, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["S1_SPREAD_ARROWHEAD_BLUE_3"]},
-		{"at": 22, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 30, "patterns": ["S3_BUBBLEFAIRY_H"]},
-		{"at": 26, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["S3_FAIRYCANNON_FIRE_H"]},
-		{"at": 28, "enemy": "fairy_red", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["S3_CIRCLE_BALL_GREEN_H"]},
-		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["S3_CIRCLE_BALL_PURPLE_H"]},
-		{"at": 33, "enemy": "spirit_red", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S1_SPIRAL_BALL_RED_3"]},
-		{"at": 37, "enemy": "spinning_red", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.35, "stop": [0, 70], "patterns": ["S2_SPINNING_JELLY_CIRCLE_NH"]},
-		{"at": 41, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["S3_CIRCLE_PURPLE_BALL_C"]},
-		{"at": 44, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["S3_CIRCLE_PURPLE_BALL_C"]},
-		{"at": 48, "enemy": "nenuphar", "path": "nenuphar", "x": [60, 196], "y": -16, "count": 2, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
-		{"at": 50, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 16, "patterns": ["S3_CIRCLE_BALL_GREEN_H"]}
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["SH10_FAN"]},
+		{"at": 4.5, "enemy": "fairy_green", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["SH10_FAN"]},
+		{"at": 7.5, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["SH10_LOTUS"]},
+		{"at": 11, "enemy": "spirit_purple", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["SH10_COIL"]},
+		{"at": 16, "enemy": "mandragora", "path": "mandragora", "x": [50, 128, 206], "y": -10, "count": 3, "gap": 0, "hp": 38, "patterns": ["SH10_BLOOM"]},
+		{"at": 19, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["SH10_SPARK"]},
+		{"at": 22, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 30, "patterns": ["SH10_SPLASH"]},
+		{"at": 26, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["SH10_CANNON"]},
+		{"at": 28, "enemy": "fairy_red", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["SH10_RING"]},
+		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["SH10_RING"]},
+		{"at": 33, "enemy": "spirit_red", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["SH10_COIL"]},
+		{"at": 37, "enemy": "spinning_red", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.35, "stop": [0, 70], "patterns": ["SH10_SPIN"]},
+		{"at": 41, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["SH10_WISP"]},
+		{"at": 44, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["SH10_WISP"]},
+		{"at": 48, "enemy": "nenuphar", "path": "nenuphar", "x": [60, 196], "y": -16, "count": 2, "gap": 0.3, "patterns": ["SH10_LOTUS"]},
+		{"at": 50, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 16, "patterns": ["SH10_PAIR"]}
 	],
 	"midboss": {"at": 25.5, "boss": "mystia", "name": "Mystia Lorelei", "color": "#C070FF", "phases": [
-		{"bar": 0, "hp": 400, "time": 30, "move": "sides", "drift": 85, "every": 3.5, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_RAIN_BALL_GREEN_L", "S3_MYSTIA_BOSS_RAIN_ORB_PURPLE_L", "S3_MYSTIA_BOSS_FEATHER_CIRCLE_L"]}
+		{"bar": 0, "name": "Song Sign \"Requests Are Not Accepted\"", "hp": 380, "time": 30, "drift": 60, "every": 3.72, "moveAt": 1.5, "veil": {"lanterns": 0, "rise": 0, "light": 74, "grow": 150}, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH10_MELODY", "SH10_REFRAIN"]}
 	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "happy", "text": "Welcome! First visit to our swamp branch?"},
-			{"who": "player", "face": "confused", "text": "You opened a shrine in a swamp?"},
-			{"who": "boss", "face": "confident", "text": "Free frogs, free snakes, one miracle per household!"},
-			{"who": "player", "face": "neutral", "text": "I passed your choir. It tried to kill me."},
-			{"who": "boss", "face": "worried", "text": "Ah, Mystia is... still in training."},
-			{"who": "player", "face": "angry", "text": "This is about the donations, isn't it?"},
-			{"who": "boss", "face": "determined", "text": "It is about faith! ...And, yes, the donations."}
+			{"who": "boss", "face": "happy", "text": "Good evening! Do you have a minute to talk about frogs?"},
+			{"who": "player", "face": "neutral", "text": "No."},
+			{"who": "boss", "face": "confident", "text": "Wonderful! It's a short pamphlet. Only forty pages."},
+			{"who": "player", "face": "angry", "text": "You put a donation box in a swamp."},
+			{"who": "boss", "face": "worried", "text": "It floats! ...It used to float."},
+			{"who": "player", "face": "confused", "text": "How much was in it?"},
+			{"who": "boss", "face": "neutral", "text": "Two buttons and a very sincere tadpole."},
+			{"who": "player", "face": "happy", "text": "That's more than I got this month."},
+			{"who": "boss", "face": "determined", "text": "Then let's settle whose shrine gets the swamp!"}
 		],
 		"marisa": [
-			{"who": "boss", "face": "happy", "text": "Marisa! Would you like to hear about our lady and lord?"},
-			{"who": "player", "face": "neutral", "text": "Do they lend books?"},
-			{"who": "boss", "face": "confused", "text": "They... grant miracles?"},
-			{"who": "player", "face": "confident", "text": "Then make one o' those books appear, ze."},
-			{"who": "boss", "face": "angry", "text": "A miracle isn't a vending machine!"},
-			{"who": "player", "face": "happy", "text": "So it doesn't work. Got it."},
-			{"who": "boss", "face": "determined", "text": "Oh, it works. Look up. Those stars are mine!"}
+			{"who": "boss", "face": "surprised", "text": "Oh! A real witch! Where I come from, you're a costume!"},
+			{"who": "player", "face": "confused", "text": "A costume? Of me?"},
+			{"who": "boss", "face": "happy", "text": "Of every witch! With a plastic broom!"},
+			{"who": "player", "face": "angry", "text": "PLASTIC?"},
+			{"who": "boss", "face": "worried", "text": "The cat was plastic too. I should stop."},
+			{"who": "player", "face": "confident", "text": "Show me one o' those miracles and I'll forgive ya."},
+			{"who": "boss", "face": "neutral", "text": "It takes faith, patience and thirty minutes of chanting."},
+			{"who": "player", "face": "happy", "text": "Got any that take ten seconds, ze?"},
+			{"who": "boss", "face": "determined", "text": "One. It's mostly stars. Please look directly up!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 420, "time": 34, "drift": 45, "every": 8, "drops": {"point": 3, "bomb": 1}, "patterns": ["DM_SANAE_ARMS_GREEN", "DM_SANAE_ARMS_BLUE", "DM_SANAE_FROGS"]},
-		{"bar": 0, "name": "Miracle Sign \"Five Stars Out of Five\"", "hp": 500, "time": 42, "at": [128, 72], "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["DM_SANAE_STAR_GREEN_0", "DM_SANAE_STAR_GREEN_1", "DM_SANAE_STAR_GREEN_2", "DM_SANAE_STAR_GREEN_3", "DM_SANAE_STAR_GREEN_4", "DM_SANAE_STAR_GREEN_5", "DM_SANAE_STAR_GREEN_6", "DM_SANAE_STAR_GREEN_7", "DM_SANAE_STAR_GREEN_8", "DM_SANAE_STAR_BLUE_0", "DM_SANAE_STAR_BLUE_1", "DM_SANAE_STAR_BLUE_2", "DM_SANAE_STAR_BLUE_3", "DM_SANAE_STAR_BLUE_4", "DM_SANAE_STAR_BLUE_5", "DM_SANAE_STAR_BLUE_6", "DM_SANAE_STAR_BLUE_7", "DM_SANAE_STAR_BLUE_8", "DM_SANAE_WISH"]},
-		{"bar": 1, "name": "Divine Sign \"Frog Weather, Snake Weather\"", "hp": 560, "time": 50, "move": "sides", "drift": 55, "every": 4.8, "cycle": [["DM_SANAE_FROGS", "DM_SANAE_SNAKES"], ["DM_SANAE_STAR_GREEN_0", "DM_SANAE_STAR_GREEN_1", "DM_SANAE_STAR_GREEN_2", "DM_SANAE_STAR_GREEN_3", "DM_SANAE_STAR_GREEN_4", "DM_SANAE_STAR_GREEN_5", "DM_SANAE_STAR_GREEN_6", "DM_SANAE_STAR_GREEN_7", "DM_SANAE_STAR_GREEN_8", "DM_SANAE_SNAKES"], ["DM_SANAE_FROGS", "DM_SANAE_STAR_BLUE_0", "DM_SANAE_STAR_BLUE_1", "DM_SANAE_STAR_BLUE_2", "DM_SANAE_STAR_BLUE_3", "DM_SANAE_STAR_BLUE_4", "DM_SANAE_STAR_BLUE_5", "DM_SANAE_STAR_BLUE_6", "DM_SANAE_STAR_BLUE_7", "DM_SANAE_STAR_BLUE_8"]], "cycleTime": [4.8, 4.8, 4.8], "drops": {"point": 4, "life": 1}, "patterns": ["DM_SANAE_FROGS", "DM_SANAE_SNAKES", "DM_SANAE_STAR_GREEN_0", "DM_SANAE_STAR_GREEN_1", "DM_SANAE_STAR_GREEN_2", "DM_SANAE_STAR_GREEN_3", "DM_SANAE_STAR_GREEN_4", "DM_SANAE_STAR_GREEN_5", "DM_SANAE_STAR_GREEN_6", "DM_SANAE_STAR_GREEN_7", "DM_SANAE_STAR_GREEN_8", "DM_SANAE_STAR_BLUE_0", "DM_SANAE_STAR_BLUE_1", "DM_SANAE_STAR_BLUE_2", "DM_SANAE_STAR_BLUE_3", "DM_SANAE_STAR_BLUE_4", "DM_SANAE_STAR_BLUE_5", "DM_SANAE_STAR_BLUE_6", "DM_SANAE_STAR_BLUE_7", "DM_SANAE_STAR_BLUE_8"]}
+		{"bar": 0, "hp": 380, "time": 32, "drift": 50, "every": 2.99, "moveAt": 2.3, "keep": true, "drops": {"point": 3, "bomb": 1}, "patterns": ["SH10_STARS", "SH10_BREEZE"]},
+		{"bar": 0, "name": "Miracle Sign \"Rated Five Stars by the Local Frogs\"", "hp": 430, "time": 40, "stars": {"at": 0.4, "every": 2.62, "time": 0.9, "size": 42, "steps": 45, "spots": [[-62, 8], [62, 8]], "pattern": "SH10_STROKE"}, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH10_WISHES", "SH10_ANSWER"]},
+		{"bar": 1, "hp": 390, "time": 32, "drift": 50, "every": 2.58, "moveAt": 1.5, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH10_SNAKES", "SH10_FROGS", "SH10_DRIZZLE"]},
+		{"bar": 1, "name": "Divine Sign \"Forecast: Frogs, Then Faith\"", "hp": 480, "time": 44, "drift": 50, "every": 3.1, "moveAt": 1.6, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH10_PILLARS", "SH10_HALO", "SH10_LATE_FROGS"]}
 	]
 }

@@ -1,6 +1,6 @@
 # El grafo de los mundos
 
-> Estado: descrito y comprobado con `tools/world_graph.py`; pendiente de que el usuario lo dé por bueno · Última revisión: 13/12/2026
+> Estado: descrito y comprobado con `tools/world_graph.py`; pendiente de que el usuario lo dé por bueno · Última revisión: 27/12/2026 (el Star Road y la tubería naranja de W4; los recuentos de abajo son de antes: los de hoy los dice el script)
 > Qué mundos hay y cómo se unen: `worlds.md` · Las reglas en el código: `overworld-data.md`, "Reglas de apertura"
 
 Cómo funciona el mapa visto como un grafo: por dónde se anda, quién abre cada camino y qué tiene que cumplirse siempre.
@@ -53,7 +53,7 @@ abrir. Están en W3, W6, W7, W8, W11 y W1X, entre la entrada normal y el nivel r
 Son 42: las 14 tuberías grises de W0 y otras 28. De esas 28:
 
 - **3 se abren desde los dos lados**, porque tienen un nivel en cada orilla: W3 ↔ W6 (el río), W7 ↔ W8 (a nado) y W11 ↔ W1X (la
-  tubería helada). **El río pide todas las estrellas de una de sus dos orillas** (Cat Patella o Worship; él, 25/12/2026): basta con una, y queda abierto en los dos sentidos. Los otros dos
+  tubería helada). Desde el 27/12/2026, por el lado de W1X, la tubería helada pide todas las estrellas de The Uprising (`x1-4`). **El río pide todas las estrellas de una de sus dos orillas** (Cat Patella o Worship; él, 25/12/2026): basta con una, y queda abierto en los dos sentidos. Los otros dos
   siguen abriéndose al ganar: la tubería helada ya da un objeto con sus estrellas, y el del mar está sin decidir.
 - **25 se abren desde un solo lado.** Da igual que sean una tubería, una estrella o una salida a pie: la abre un nivel de su mundo, y
   la puerta del otro se abre sola a la vez. En 17 no se nota, porque al otro lado no se llega de otra forma. En estas **8 se puede
@@ -84,6 +84,16 @@ puente sin abrir: el mapa no enseña un camino que aún no se puede usar.
    y `w4-8` son secretos (19 y 23/12/2026): las tuberías de W0 a W1 y a W4 dan en ese trozo; sin el secreto solo se puede volver. Se quedan así (decisión del usuario, 23/12/2026).
 5. Cada tubería gris la abre un castillo de su mundo, y cada salida, el nivel que tiene al lado.
 
+### El Star Road (27/12/2026)
+
+- Se entra por cualquiera de sus cinco puntas, pero cada una se abre **desde su mundo**: W9, al ganar su castillo final; W2X (dos), W1X y W12, con todas las estrellas de la canción que tienen al lado.
+- **El camino de cada estrella a su nodo está siempre abierto**, y ganar un nodo abre el camino a la estrella siguiente en el sentido del reloj (él, 27/12/2026; al principio el anillo estaba abierto entero). Se puede salir por cualquier punta a la que se llegue.
+- En el otro mundo se aparece en la estrella y **no se abre nada**: el camino a su nivel pide ganar ese nivel (`unlockedBy`, con `secret` si pide sus estrellas), así que solo se puede volver. Por eso el script
+  dice que esas cinco puertas «llevan a un sitio cerrado»: es lo que pidió él, y se suman a las tres excepciones del punto 4.
+- La montaña es el secreto del nodo 5 (Fate - Gotta Go): se abre con todas sus estrellas (él, 27/12/2026; antes pedía los cinco nodos).
+- El primer final (Broken Reality) pide como poco **33 niveles** (27 hasta el 28/12/2026, que Su Vecindad también abría Overhead; ahora se llega saliendo de W10): el camino más corto entra por la estrella de Overhead, en W1X, y pasa por los nodos 3, 4 y 5, este con todas sus estrellas.
+- Se llega a los 257 nodos: la isla roja de W1X, por la tubería naranja de W4, y de ahí, a nado, a la orilla del oeste de W8.
+
 Las cuatro primeras las comprueba `python tools/world_graph.py` (un minuto y medio): juega 300 partidas ganando los niveles en un
 orden al azar y, además, una sin cada uno de los niveles. La salida secreta de un nivel (todas sus estrellas) cuenta como un paso aparte. Se ejecuta al cambiar un camino, un desbloqueo o una unión.
 
@@ -91,7 +101,7 @@ orden al azar y, además, una sin cada uno de los niveles. La salida secreta de 
 
 - **Andar**: grafo no dirigido. BF puede recorrer la componente conexa en la que está, que solo crece.
 - **Abrir**: grafo dirigido con condiciones «o»: un nodo con varios que lo abren se abre con el primero que se gane. Hoy no hay
-  ninguna condición «y»; para eso está `needLevels` (abrirse con N niveles ganados), que no usa ningún mundo.
+  ninguna condición «y»; para eso está `needLevels` (abrirse con N niveles ganados), que hoy no usa ningún nodo.
 - **Ciclos**: los atajos. El más largo es el de la vuelta: W1 → W6 → W7 → W11 → W12 → W1X (isla) → W8 → W9 → W13 (isla) → WL →
   W3X → W1.
 - **Pasos obligados**: los mundos con una sola entrada son W2, W4, W9, W10, W12, W14, WL y W3X. W5 y W13 tienen dos, pero cada una da
@@ -117,3 +127,4 @@ la isla de W1X, a la que no se llega hasta que se abre su estrella.
 | 23/12/2026 | Los interruptores de W8 y W9 (`palacio`) se abren con todas las estrellas de `w8-1` y `w9-2`: siete salidas secretas. Lo demás, igual |
 | 25/12/2026 | Nodo `tienda` de W0: no abre ni cierra ningún camino |
 | 25/12/2026 | El río de W3 a W6 pasa a ser secreto por las dos orillas: once salidas secretas. Comprobado con `world_graph.py`: se llega a todo y siempre hay vuelta. Probado también, en copias, con el mar y la tubería helada: tampoco encierran a nadie |
+| 27/12/2026 | La tubería gris de W2 la abre el castillo final; el hueco a W13 y la isla de W11 pasan a ser secretos de `x1-3` y `x1-4`: trece salidas secretas. Comprobado con `world_graph.py`: se llega a todo y las 300 partidas al azar acaban |

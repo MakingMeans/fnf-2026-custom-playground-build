@@ -62,9 +62,13 @@ class PsychFlxAnimate extends OriginalFlxAnimate
 		}
 
 		anim._loadAtlas(animJson);
+		// _loadAtlas deja en `origin` el centro de giro del atlas, y al poner los fotogramas se pierde. No vale asignar
+		// `symbol.transformationPoint`: es un FlxPoint.weak ya devuelto al monton, y el siguiente que pida un punto lo pisa (la cabeza de Lord X salia
+		// en un sitio distinto en Fate y en Hellbent, 28/12/2026). Solo se nota en los dibujos con escala, giro o volteo.
+		var pivotX:Float = origin.x, pivotY:Float = origin.y;
 		if(!isXml) frames = FlxAnimateFrames.fromSpriteMap(cast myData, img);
 		else frames = FlxAnimateFrames.fromSparrow(cast myData, img);
-		origin = anim.curInstance.symbol.transformationPoint;
+		origin.set(pivotX, pivotY);
 	}
 
 	override function draw()

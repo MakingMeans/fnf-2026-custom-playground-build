@@ -164,6 +164,7 @@ class EventSave
 		data.pcNotice = data.introSeen = true;
 		data.overworldTutorial = true;
 		data.overworldTutorials = [for (i in 2...substates.OverworldTutorialSubState.NAMES.length + 1) i];
+		data.offeringTold = true; // el de las maldiciones cambio con las ofrendas (OverworldTutorialSubState.due)
 		data.overworldXP = 5000;
 		data.gasterItems = {card_pocket: true};
 		data.cards = [];
@@ -311,10 +312,11 @@ class EventSave
 			{
 				var entry = Lambda.find(MapEvents.ALL, entry -> entry.id == one.event);
 				var file:OverworldFile = OverworldData.loadCached(entry.world);
-				var road = Lambda.find(file.paths, path -> path.a == entry.from && path.b == entry.to || path.b == entry.from && path.a == entry.to);
-				if (road == null || !OverworldData.isPathUnlocked(entry.world, file, road)) wrong.push('camino cerrado: ${entry.from} a ${entry.to}');
-				if (MapEvents.dueFor(entry.world, entry.from, OverworldData.findNode(file, entry.to)) == null) wrong.push('el evento ${one.event} no saldria');
-				if (one.at != '${entry.world}::${entry.from}' && one.event != 'w1') wrong.push('BF no sale de ${entry.from}');
+				var from:String = one.id == 'isla' ? 'estrella' : entry.from, to:String = one.id == 'isla' ? 'castillo-isla' : entry.to; // el incendio, por el otro lado
+				var road = Lambda.find(file.paths, path -> path.a == from && path.b == to || path.b == from && path.a == to);
+				if (road == null || !OverworldData.isPathUnlocked(entry.world, file, road)) wrong.push('camino cerrado: $from a $to');
+				if (MapEvents.dueFor(entry.world, from, OverworldData.findNode(file, to)) == null) wrong.push('el evento ${one.event} no saldria');
+				if (one.at != '${entry.world}::$from' && one.event != 'w1') wrong.push('BF no sale de $from');
 			}
 			if (wrong.length > 0) bad++;
 			out.push((wrong.length > 0 ? 'FALLA ' : 'OK    ') + '${one.id}: star power ${OverworldData.starPower()}, almas ${Souls.found().length}' + (wrong.length > 0 ? ' -> ' + wrong.join('; ') : ''));

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El mapa y el Star Road</title>
+<style>
+:root{--bg:#15161c;--panel:#1d1f28;--line:#2d303d;--ink:#e8e8ee;--soft:#a9acbd;--accent:#f2c230;--ok:#4cc27a}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif;margin:0 auto;max-width:1120px;padding:22px 16px 90px}
+h1{font-size:25px;margin:0 0 4px}h2{font-size:20px;margin:44px 0 6px}h3{font-size:16px;margin:0}
+p{color:var(--soft);margin:4px 0 12px;max-width:75ch}
+button,label.sw{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover,label.sw:hover{border-color:#565b72}button:focus-visible,textarea:focus-visible,.w:focus-visible,.pin:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#101117}
+#carta{position:relative;width:1000px;height:572px;margin:0 auto}
+#carta svg{position:absolute;inset:0;pointer-events:none}
+#carta img{image-rendering:pixelated;display:block}
+#fondo{position:absolute;opacity:.95}
+.w{position:absolute;padding:0;border:2px solid transparent;border-radius:6px;background:none;cursor:pointer;overflow:visible}
+.w.suelto{border-color:#3a3e50}
+.w:hover,.w.sel{border-color:var(--accent)}
+.w b{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;background:#101117e6;border-radius:5px;padding:0 6px}
+.w.dentro b{bottom:auto;top:50%;transform:translate(-50%,-50%)}
+.w.bien b{color:var(--ok)}
+.w.nota b::after{content:" ✎";color:var(--accent)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.pills button{padding:3px 10px;font-size:13px}.pills .sel{background:var(--accent);color:#1b1500;border-color:var(--accent);font-weight:600}.pills .bien:not(.sel){color:var(--ok)}
+#mundo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.foto{position:relative;margin:0 auto;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:100%}
+.foto img{width:100%;display:block;image-rendering:pixelated}
+.pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #101117;font:700 11px/18px system-ui;text-align:center;color:#101117;cursor:default;padding:0}
+.pin.on{transform:translate(-50%,-50%) scale(1.45);z-index:3}
+.k-nivel{background:#ffd84d}.k-castillo{background:#ff8d7a}.k-interruptor{background:#8fe08f}.k-tienda{background:#d9a2ff}.k-estrella{background:#fff}.k-tuberia,.k-gris{background:#7cc7ff}.k-pie{background:#c9ccd8}.k-cruce{background:#6b6f82}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:13px}tr.on td{background:#262936}td small,li small{color:var(--soft)}
+td .num{display:inline-block;min-width:22px;height:22px;border-radius:11px;font:700 11px/22px system-ui;text-align:center;color:#101117}
+ul{margin:0;padding-left:17px}a{color:#8cc4ff;cursor:pointer;text-decoration:underline}
+.falta{color:var(--accent)}.caja{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.caja+.caja{margin-top:10px}.caja p{margin-bottom:8px}
+textarea{width:100%;min-height:54px;background:#101117;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;resize:vertical}
+.ok{display:inline-flex;gap:8px;align-items:center;cursor:pointer;margin:2px 0 8px}.ok input,label.sw input{width:16px;height:16px;accent-color:var(--ok)}
+#pie{position:fixed;left:0;right:0;bottom:0;background:#101117f2;border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+#pie span{color:var(--soft)}#pie button{background:var(--accent);color:#1b1500;border-color:var(--accent);font-weight:600}
+.clave{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--soft);font-size:13px;margin:8px 0 0}.clave i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+<h1>El mapa y el Star Road</h1>
+<p id="resumen"></p>
+
+<h2>1. Todo junto</h2>
+<p>Pulsa un mundo para verlo por dentro, más abajo. Las líneas van de puerta a puerta. Los ocho del centro son un solo mapa: entre ellos se anda.</p>
+<div class="bar"><label class="sw"><input type="checkbox" id="grises"> Ver también las 14 tuberías grises de W0</label></div>
+<div class="scroll"><div id="carta"><svg></svg></div></div>
+<div class="clave"><span><i style="background:#fff"></i>Estrella</span><span><i style="background:#7cc7ff"></i>Tubería</span><span><i style="background:#c9ccd8"></i>A pie o a nado</span></div>
+
+<h2 id="dentro">2. Un mundo por dentro</h2>
+<div class="pills" id="lista"></div>
+<div id="mundo"></div>
+
+<h2>3. El Star Road, punto por punto</h2>
+<p>Cinco puntas y cinco nodos en anillo, con una montaña en medio. Llegar a un mundo por su estrella no abre nada en él.</p>
+<div id="starfoto"></div>
+<div class="tabla"><table id="puntas"></table></div>
+<div id="dudas" style="margin-top:14px"></div>
+
+<h2>4. Todas las puertas entre mundos</h2>
+<p>Quién abre cada una. Si solo la abre un lado, desde el otro se ve cerrada hasta entonces.</p>
+<div class="tabla"><table id="puertas"></table></div>
+
+<div id="pie"><span id="cuenta"></span><button id="copiar">Copiar mis notas</button></div>
+<script>
+const D = /*DATOS*/null;
+const $ = s => document.querySelector(s), M = Object.fromEntries(D.worlds.map(w => [w.id, w]));
+const COLOR = {estrella: '#ffffff', tuberia: '#7cc7ff', gris: '#7f8bb0', pie: '#c9ccd8'};
+const QUE = {nivel: 'Nivel', castillo: 'Castillo', interruptor: 'Interruptor', tienda: 'Tienda', estrella: 'Estrella', tuberia: 'Tubería', gris: 'Tubería gris', pie: 'Salida a pie', cruce: 'Cruce'};
+const DUDAS = [
+  ['ws-dibujo', 'El dibujo y el cielo', '¿Te gusta como ha quedado? El dibujo es el tuyo, con el cielo parpadeando.'],
+  ['ws-orden', 'Las cinco puntas', 'W2X ocupa dos (Flowering Night y Scarlet); las otras tres, W1X (Overhead), W12 (Godspeed) y W9 (Terminated). El camino de cada una a su nodo está siempre abierto; ganar un nodo abre la punta siguiente.'],
+  ['ws-montana', 'La montaña del centro', 'Es el secreto del nodo 5: se abre con sus tres estrellas (ganar Fate y Gotta Go, esquivar los cinco tajos de Fate y acabar las dos con 10 fallos o menos) y lleva a la isla de W13.'],
+  ['ws-canciones', 'Las canciones', 'Tu organización: 1 Yourself, 2 Dad Battle, 3 Happy Ending, 4 Winter Horrorland y 5 Fate - Gotta Go, seguidas y con Raymond entre medias. Solo el 5 es rojo.'],
+  ['ws-musica', 'La música del mundo', 'La del menú principal de Touhou 8, como pediste.'],
+  ['naranja', 'La tubería naranja de W4 a W1X', 'Es el secreto de Crucify: por la izquierda, entre rocas, hasta la tubería, que sale en la isla de abajo de W1X (ahora roja). De ahí se nada a W8.'],
+  ['liana', 'La liana de Overhead', 'Con todas sus estrellas baja del puente a un islote con una estrella del Star Road. Los dos islotes que señalaste están 40 px más abajo que antes.']
+];
+let notas = {};
+try { notas = JSON.parse(localStorage.getItem('mapa-notas')) || {}; } catch (e) {}
+const nota = k => notas[k] || (notas[k] = {t: '', ok: false});
+const guarda = () => { try { localStorage.setItem('mapa-notas', JSON.stringify(notas)); } catch (e) {} cuenta(); };
+const h = (t, a = {}, ...c) => { const e = document.createElement(t); for (const k in a) k.startsWith('on') ? e.addEventListener(k.slice(2), a[k]) : k === 'class' ? e.className = a[k] : e.setAttribute(k, a[k]); e.append(...c.filter(x => x != null)); return e; };
+let sel = 'worlds';
+
+function cuenta() {
+  const n = Object.values(notas), bien = D.worlds.filter(w => nota(w.id).ok).length;
+  $('#cuenta').textContent = `${bien} de ${D.worlds.length} mundos vistos · ${n.filter(x => x.t.trim()).length} notas`;
+  for (const w of D.worlds) for (const e of document.querySelectorAll(`[data-w="${w.id}"]`)) { e.classList.toggle('bien', nota(w.id).ok); e.classList.toggle('nota', !!nota(w.id).t.trim()); }
+}
+
+function carta() {
+  const c = $('#carta'), s = D.scale;
+  c.append(h('img', {id: 'fondo', src: D.region.pic.src, alt: 'Los ocho mundos del mapa principal', style: `left:${D.region.x}px;top:${D.region.y}px;width:${D.region.pic.w * s}px`}));
+  for (const w of D.worlds) {
+    const b = h('button', {class: 'w ' + (w.main ? 'dentro' : 'suelto'), 'data-w': w.id, 'aria-label': `${w.code} ${w.name}`, style: `left:${w.x}px;top:${w.y}px;width:${w.pic.w * s}px;height:${w.pic.h * s}px`, onclick: () => { abre(w.id); $('#dentro').scrollIntoView({behavior: 'smooth'}); }},
+      w.main ? null : h('img', {src: w.pic.src, alt: '', style: 'width:100%'}), h('b', {}, w.main ? w.code : `${w.code} ${w.name}`));
+    c.append(b);
+  }
+  lineas();
+}
+function sitio([w, n]) { const m = M[w], x = m.nodes.find(q => q.id === n); return [m.x + x.x * D.scale, m.y + x.y * D.scale]; }
+function lineas() {
+  const svg = $('#carta svg'), gris = $('#grises').checked; svg.setAttribute('viewBox', '0 0 1000 572'); svg.style.zIndex = 2;
+  svg.innerHTML = D.doors.filter(d => gris || !d.gray).map(d => {
+    const [a, b] = [sitio(d.a), sitio(d.b)], dx = b[0] - a[0], dy = b[1] - a[1], largo = Math.hypot(dx, dy), k = Math.min(36, largo * .14);
+    const mx = (a[0] + b[0]) / 2 - dy / (largo || 1) * k, my = (a[1] + b[1]) / 2 + dx / (largo || 1) * k, mia = d.a[0] === sel || d.b[0] === sel;
+    return `<path d="M${a} Q${mx},${my} ${b}" fill="none" stroke="${COLOR[d.k]}" stroke-width="${mia ? 2.6 : 1.4}" stroke-dasharray="6 5" opacity="${mia ? 1 : .38}"/><circle cx="${a[0]}" cy="${a[1]}" r="${mia ? 4 : 2.5}" fill="${COLOR[d.k]}"/><circle cx="${b[0]}" cy="${b[1]}" r="${mia ? 4 : 2.5}" fill="${COLOR[d.k]}"/>`;
+  }).join('');
+}
+const irA = (id, t) => h('a', {onclick: () => { abre(id); $('#dentro').scrollIntoView({behavior: 'smooth'}); }}, t || `${M[id].code} ${M[id].name}`);
+const dif = d => d == null ? '' : ` · dif. ${d}`;
+
+function cajaNota(k, titulo, texto, vale) {
+  const n = nota(k), area = h('textarea', {placeholder: 'Escribe aquí lo que quieras cambiar', 'aria-label': 'Nota: ' + titulo, oninput: function () { n.t = this.value; guarda(); }}); area.value = n.t;
+  const c = h('input', {type: 'checkbox', onchange: function () { n.ok = this.checked; guarda(); }}); c.checked = n.ok;
+  return h('div', {class: 'caja'}, h('h3', {}, titulo), texto ? h('p', {}, texto) : null, h('label', {class: 'ok'}, c, vale), area);
+}
+
+function abre(id) {
+  sel = id; const w = M[id], sitio = $('#mundo'); sitio.textContent = '';
+  for (const b of document.querySelectorAll('[data-w]')) b.classList.toggle('sel', b.dataset.w === id);
+  const foto = h('div', {class: 'foto', style: `max-width:${Math.min(w.pic.w * 3, 1080)}px`}, h('img', {src: w.pic.src, alt: `${w.code} ${w.name}, entero y con todo abierto`})), cuerpo = h('tbody');
+  const enciende = (n, si) => { for (const e of sitio.querySelectorAll(`[data-n="${n}"]`)) e.classList.toggle('on', si); };
+  w.nodes.filter(n => n.k !== 'cruce').forEach((n, i) => {
+    const oye = {'data-n': n.id, onmouseenter: () => enciende(n.id, true), onmouseleave: () => enciende(n.id, false)};
+    foto.append(h('span', {class: 'pin k-' + n.k, style: `left:${n.x / w.pic.w * 100}%;top:${n.y / w.pic.h * 100}%`, title: n.n, ...oye}, String(i + 1)));
+    const que = h('td', {}, h('b', {}, n.to ? irA(n.to) : n.f ? `Nodo ${i + 1}` : n.n), h('br'), h('small', {}, QUE[n.k] + (n.c ? `: ${n.c}` : '') + (n.ow ? ` de ${n.ow}` : '') + dif(n.d)));
+    if (n.r) que.append(h('br'), h('small', {}, `Remix: ${n.r}${dif(n.rd)}`));
+    if (n.f) que.append(h('br'), h('small', {class: 'falta'}, 'Falta su canción'));
+    const da = h('td');
+    if (n.s && n.s.length) da.append(h('ul', {}, ...n.s.map(x => h('li', {}, x))));
+    const extra = [n.i && `Premio: ${n.i}`, n.ki && `Objeto clave: ${n.ki}`, n.no && `Nota: ${n.no}`, n.go && n.go.length && `Abre: ${n.go.join(', ')}`, n.sg && n.sg.length && `Con todas sus estrellas abre: ${n.sg.join(', ')}`].filter(Boolean);
+    if (n.side) extra.push(`La abre ${n.side}`);
+    da.append(...extra.map(x => h('div', {}, h('small', {}, x))));
+    cuerpo.append(h('tr', oye, h('td', {}, h('span', {class: 'num k-' + n.k}, String(i + 1))), que, h('td', {}, n.by || 'desde que se llega al mundo'), da));
+  });
+  const orden = D.worlds.map(x => x.id), aqui = orden.indexOf(id), paso = d => irAl(orden[(aqui + d + orden.length) % orden.length]);
+  const irAl = abre;
+  sitio.append(h('div', {class: 'bar'}, h('h3', {style: 'font-size:19px;margin-right:auto'}, `${w.code} ${w.name}`), h('span', {style: 'color:var(--soft)'}, w.stars ? `${w.stars} estrellas` : 'sin estrellas por ahora'), h('button', {onclick: () => paso(-1)}, '← Anterior'), h('button', {onclick: () => paso(1)}, 'Siguiente →')),
+    foto, h('div', {class: 'tabla'}, h('table', {}, h('thead', {}, h('tr', {}, ...['', 'Qué hay', 'Cuándo se abre', 'Estrellas y qué da'].map(x => h('th', {}, x)))), cuerpo)),
+    cajaNota(id, `Tu nota de ${w.code}`, '', 'Está bien así'));
+  lineas(); cuenta();
+}
+
+function star() {
+  const t = $('#puntas'), w = M.worlds, puntas = w.nodes.filter(n => n.to), dentro = n => D.doors.find(d => d.a[0] === 'worlds' && d.a[1] === n.id || d.b[0] === 'worlds' && d.b[1] === n.id);
+  t.append(h('thead', {}, h('tr', {}, ...['Punta', 'Lleva a', 'Se abre desde fuera', 'Se abre desde dentro'].map(x => h('th', {}, x)))));
+  const c = h('tbody'); t.append(c);
+  for (const n of puntas) {
+    const d = dentro(n), fuera = d.a[0] === 'worlds' ? d.ob : d.oa, aqui = d.a[0] === 'worlds' ? d.oa : d.ob, num = w.nodes.filter(x => x.k !== 'cruce').indexOf(n) + 1;
+    c.append(h('tr', {}, h('td', {}, h('span', {class: 'num k-estrella'}, String(num))), h('td', {}, irA(n.to)), h('td', {}, fuera || '—'), h('td', {}, aqui || '—')));
+  }
+  const foto = h('div', {class: 'foto', style: 'max-width:560px'}, h('img', {src: w.pic.src, alt: 'El Star Road, entero y con todo abierto'}));
+  w.nodes.filter(n => n.k !== 'cruce').forEach((n, i) => foto.append(h('span', {class: 'pin k-' + n.k, style: `left:${n.x / w.pic.w * 100}%;top:${n.y / w.pic.h * 100}%`, title: n.to ? M[n.to].name : `Nodo ${i + 1}`}, String(i + 1))));
+  $('#starfoto').append(foto);
+  for (const [k, titulo, texto] of DUDAS) $('#dudas').append(cajaNota(k, titulo, texto, 'Me vale'));
+}
+
+function puertas() {
+  const t = $('#puertas'), c = h('tbody');
+  t.append(h('thead', {}, h('tr', {}, ...['De', 'A', 'Por', 'Quién la abre'].map(x => h('th', {}, x)))), c);
+  for (const d of D.doors) {
+    let [a, b, oa, ob] = [d.a, d.b, d.oa, d.ob];
+    if (!oa && ob) [a, b, oa, ob] = [b, a, ob, oa];
+    c.append(h('tr', {}, h('td', {}, irA(a[0])), h('td', {}, irA(b[0])), h('td', {}, QUE[d.k]), h('td', {}, oa ? `${M[a[0]].code}, ${oa}` : 'Hoy no la abre nada', ob ? h('div', {}, h('small', {}, `También ${M[b[0]].code}, ${ob}`)) : null)));
+  }
+}
+
+$('#resumen').textContent = `${D.worlds.length} mundos, ${D.worlds.reduce((n, w) => n + w.nodes.filter(x => x.s).length, 0)} niveles y ${D.total} estrellas. Marca lo que esté bien, apunta lo que no y, al acabar, copia tus notas y pégamelas en el chat.`;
+$('#lista').append(...D.worlds.map(w => h('button', {'data-w': w.id, title: w.name, onclick: () => abre(w.id)}, w.code)));
+$('#grises').addEventListener('change', lineas);
+$('#copiar').addEventListener('click', async function () {
+  const fila = (k, t) => notas[k] && (notas[k].t.trim() || notas[k].ok) ? `- ${t}: ${notas[k].ok ? 'bien. ' : ''}${notas[k].t.trim()}` : null;
+  const texto = ['MIS NOTAS DEL MAPA', ...D.worlds.map(w => fila(w.id, `${w.code} ${w.name}`)), ...DUDAS.map(d => fila(d[0], d[1]))].filter(Boolean).join('\n');
+  try { await navigator.clipboard.writeText(texto); } catch (e) { const a = h('textarea'); a.value = texto; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  this.textContent = 'Copiadas'; setTimeout(() => this.textContent = 'Copiar mis notas', 1600);
+});
+carta(); star(); puertas(); abre('worlds');
+</script>
+</html>

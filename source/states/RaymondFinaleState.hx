@@ -76,12 +76,11 @@ class RaymondFinaleState extends RaymondState
 		else super.openMusic();
 	}
 
-	/** Todo a negro de golpe, sin ella; su cuadro, un momento despues. */
+	/** Todo a negro: ella se borra con la luz; su cuadro, un momento despues. */
 	function blackout()
 	{
 		vanish();
-		dark.visible = true;
-		dark.alpha = 1;
+		lightsOff();
 		stopMusic(0.4);
 	}
 
@@ -638,7 +637,7 @@ class RaymondFinaleState extends RaymondState
 		FlxG.sound.play(Paths.sound('dustin/undertale/snd_hurt1'), 0.8);
 		RaymondFinale.cheat(3, 'talk');
 		var title:FlxText = UndertaleUI.text(0, 96, FlxG.width, 'ACCESS DENIED', RaymondState.RED, CENTER, 64);
-		var why:FlxText = UndertaleUI.text(0, 472, FlxG.width, 'This task is being used by 4 other programs.', UndertaleUI.GRAY, CENTER, 32);
+		var why:FlxText = UndertaleUI.text(0, 472, FlxG.width, backend.GameLines.at('task_in_use'), UndertaleUI.GRAY, CENTER, 32);
 		add(title);
 		var rows = taskList('IN USE', TASKS.length - 1);
 		for (i => row in rows)

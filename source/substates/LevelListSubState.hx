@@ -40,8 +40,9 @@ class LevelListSubState extends MusicBeatSubstate
 	static final NONE:FlxColor = 0xFF6E6E78;
 	/** Un premio que aun no se tiene: oscurecido. */
 	static final DARK:FlxColor = 0xFF4A4A4A;
-	/** El icono que no tienen las canciones sin rival propio (las de video del pack Vocaloid). */
-	static inline final MIKU_ICON:String = 'pf-miku';
+	/** Miku y Teto en la lista, con los iconos de «Happy Ending» (mod vocaloid-cover; el usuario, 27/12/2026). El de Miku es también el de las canciones sin rival propio. */
+	static inline final MIKU_ICON:String = 'ong-miku';
+	static inline final TETO_ICON:String = 'ong-teto';
 
 	/** cancion -> icono de la barra de vida, de las semanas (WeekData), como el Freeplay de antes. */
 	static var songIcons:Map<String, String> = null;
@@ -91,10 +92,11 @@ class LevelListSubState extends MusicBeatSubstate
 		load(world);
 	}
 
-	/** El orden de los mundos: W0, W1... W14, los X y Lost World; lo que no es un mundo del juego (pruebas), fuera. */
+	/** El orden de los mundos: W0, W1... W14, los X, Lost World y Star Road; lo que no es un mundo del juego (pruebas), fuera. */
 	static function order(name:String):Int
 	{
 		if (name == 'worldl') return 200;
+		if (name == 'worlds') return 201;
 		if (!name.startsWith('world')) return 1000;
 		var rest:String = name.substr(5);
 		if (rest.endsWith('x'))
@@ -106,10 +108,11 @@ class LevelListSubState extends MusicBeatSubstate
 		return n == null ? 1000 : n;
 	}
 
-	/** "WORLD 1" y "W1" (Lost World: "LOST WORLD" y "LW"). */
+	/** "WORLD 1" y "W1" (Lost World: "LOST WORLD" y "LW"; Star Road, igual). */
 	static function label(name:String, short:Bool):String
 	{
 		if (name == 'worldl') return short ? 'LW' : 'LOST WORLD';
+		if (name == 'worlds') return short ? 'SR' : 'STAR ROAD';
 		var n:String = name.startsWith('world') ? name.substr(5).toUpperCase() : name.toUpperCase();
 		return short ? 'W' + n : 'WORLD ' + n;
 	}
@@ -125,6 +128,7 @@ class LevelListSubState extends MusicBeatSubstate
 		{
 			// los interruptores, siempre al final de la lista (21/12/2026)
 			nodes = [for (node in file.nodes) if (OverworldData.stars(node).length > 0 && OverworldData.switchCard(node) == null) node];
+			if (nodes.length < 1) nodes = [for (node in file.nodes) if (node.type == 'level') node]; // el Star Road, mientras sus niveles no tengan misiones
 			for (node in file.nodes) if (OverworldData.stars(node).length > 0 && OverworldData.switchCard(node) != null) nodes.push(node);
 		}
 		cur = Std.int(FlxMath.bound(cur, 0, Math.max(0, nodes.length - 1)));
@@ -157,7 +161,8 @@ class LevelListSubState extends MusicBeatSubstate
 		var hub:Bool = world == OverworldData.HUB_WORLD && onPick == null;
 		text(340, 30, 600, label(world, false), UndertaleUI.YELLOW, 32, CENTER, UndertaleUI.HUD_FONT);
 		// el nombre guardado lleva el prefijo del mundo ("W3 Iron Blue") y ya esta en "WORLD 3": sin el prefijo repetido (21/12/2026)
-		var shown:String = file.displayName != null ? ~/^W(\d+X?|L)\s+/.replace(file.displayName, '').toUpperCase() : '';
+		var shown:String = file.displayName != null ? ~/^W(\d+X?|L|S)\s+/.replace(file.displayName, '').toUpperCase() : '';
+		if (shown == label(world, false)) shown = '';
 		text(340, 68, 600, shown, FlxColor.WHITE, 24, CENTER, UndertaleUI.HUD_FONT);
 		var count:Array<Int> = OverworldData.worldStars(world, file);
 		if (!hub) // la Warp Zone no tiene estrellas propias
@@ -184,6 +189,14 @@ class LevelListSubState extends MusicBeatSubstate
 			{name: 'SECRETS', x: COL_ACC}] : [{name: 'STARS', x: COL_STARS}, {name: 'BEST', x: COL_BEST}, {name: 'ACCURACY', x: COL_ACC},
 			{name: 'MISSES', x: COL_MISS}, {name: 'REWARD', x: COL_REWARD - 10}];
 		for (head in heads) text(head.x, 146, 200, head.name, UndertaleUI.GRAY, SMALL);
+		// la dificultad media de sus canciones, en el hueco de la izquierda (28/12/2026, el usuario); con el P-Balloon ahi va PICK A LEVEL
+		var level:Float = hub || onPick != null ? 0 : OverworldData.worldDifficulty(file);
+		if (level > 0)
+		{
+			text(86, 146, 200, 'DIFFICULTY', UndertaleUI.GRAY, SMALL);
+			text(232, 146, 60, oneDecimal(level), FlxColor.WHITE, SMALL);
+			for (square in UndertaleUI.difficultyBar(304, 153, level, null, 18, 13, 16)) put(square);
+		}
 
 		for (i in 0...Std.int(Math.min(ROWS, nodes.length - top)))
 			if (hub) pipeRow(nodes[top + i], LIST_Y + i * ROW_H, top + i == cur);
@@ -193,6 +206,13 @@ class LevelListSubState extends MusicBeatSubstate
 
 		if (hub) text(70, 640, 900, nodes.length > 0 ? 'Only the warps you have opened are listed.' : 'No warp is open yet.', NONE, SMALL);
 		else details(nodes[cur]);
+	}
+
+	/** 7 -> "7.0", 3.24 -> "3.2". */
+	public static function oneDecimal(value:Float):String
+	{
+		var tenths:Int = Math.round(value * 10);
+		return '${Std.int(tenths / 10)}.${tenths % 10}';
 	}
 
 	/** Una tuberia de la Warp Zone que lleva a otro mundo. */
@@ -260,7 +280,12 @@ class LevelListSubState extends MusicBeatSubstate
 
 		var name:String = MapRoute.nameOf(node);
 		if (onPick != null && isHere(node)) name += ' (HERE)'; // P-Balloon: alli ya esta BF
-		text(COL_NAME, y, 410, name, selected ? UndertaleUI.YELLOW : FlxColor.WHITE);
+		var written:FlxText = text(COL_NAME, y, 410, name, selected ? UndertaleUI.YELLOW : FlxColor.WHITE);
+		if (written.textField.numLines > 1) // un nombre que no cabe se partia y pisaba la fila de abajo: con la letra pequena
+		{
+			written.size = SMALL;
+			written.y += 4;
+		}
 
 		var x:Float = COL_STARS;
 		var stars:Array<OverworldMission> = OverworldData.stars(node);
@@ -285,12 +310,13 @@ class LevelListSubState extends MusicBeatSubstate
 			text(COL_MISS, y, 128, played ? best[2] : '---', played ? FlxColor.WHITE : NONE);
 		}
 
-		var prize:FlxSprite = reward(node);
-		if (prize != null)
+		var prizes = rewards(node);
+		for (i => prize in prizes)
 		{
-			prize.setPosition(Math.round(COL_REWARD + 18 - prize.width / 2), Math.round(y + 17 - prize.height / 2));
-			if (!rewardTaken(node)) prize.color = DARK;
-			put(prize);
+			var middle:Float = COL_REWARD + 18 + (i - (prizes.length - 1) / 2) * 42;
+			prize.icon.setPosition(Math.round(middle - prize.icon.width / 2), Math.round(y + 17 - prize.icon.height / 2));
+			if (!prize.taken) prize.icon.color = DARK;
+			put(prize.icon);
 		}
 	}
 
@@ -316,25 +342,22 @@ class LevelListSubState extends MusicBeatSubstate
 		return [flixel.util.FlxStringUtil.formatMoney(score, false), '${CoolUtil.floorDecimal(rating, 2)}%', misses > -1 ? '$misses' : '-'];
 	}
 
-	/** El dibujo del premio de tener todas las estrellas: la carta, el objeto, la nota o el camino secreto. */
-	function reward(node:OverworldNodeFile):FlxSprite
+	/** Lo que da un nivel, con su dibujo: la carta, el objeto, el key item o la nota, y ademas el camino secreto si lo abre (las dos cosas, 27/12/2026). */
+	function rewards(node:OverworldNodeFile):Array<{icon:FlxSprite, taken:Bool}>
 	{
 		var card:String = OverworldData.switchCard(node);
-		if (card != null) return UndertaleUI.card(0, 0, card, 0.7);
-		if (node.item != null && Items.info(node.item) != null) return UndertaleUI.item(0, 0, node.item, 2);
-		if (node.note != null && node.note.length > 0) return UndertaleUI.item(0, 0, 'note', 2);
-		if (OverworldData.hasSecret(file, node)) return UndertaleUI.picture(0, 0, 'items/secret_path', 2); // el del menu previo
-		return null;
+		if (card != null) return [{icon: UndertaleUI.card(0, 0, card, 0.7), taken: Cards.has(card)}];
+		var list:Array<{icon:FlxSprite, taken:Bool}> = [];
+		if (hasKeyItem(node)) list.push({icon: UndertaleUI.item(0, 0, node.keyItem, 2), taken: Items.hasKey(node.keyItem)});
+		else if (node.item != null && Items.info(node.item) != null) list.push({icon: UndertaleUI.item(0, 0, node.item, 2), taken: Items.nodeGave(world, node.id)});
+		else if (node.note != null && node.note.length > 0) list.push({icon: UndertaleUI.item(0, 0, 'note', 2), taken: states.CodesState.notes().contains(node.note)});
+		if (OverworldData.hasSecret(file, node)) // el dibujo del menu previo
+			list.push({icon: UndertaleUI.picture(0, 0, 'items/secret_path', 2), taken: OverworldData.isSecretCompleted(world, node.id)});
+		return list;
 	}
 
-	function rewardTaken(node:OverworldNodeFile):Bool
-	{
-		var card:String = OverworldData.switchCard(node);
-		if (card != null) return Cards.has(card);
-		if (node.item != null && Items.info(node.item) != null) return Items.nodeGave(world, node.id);
-		if (node.note != null && node.note.length > 0) return states.CodesState.notes().contains(node.note);
-		return OverworldData.isSecretCompleted(world, node.id);
-	}
+	static inline function hasKeyItem(node:OverworldNodeFile):Bool
+		return node.keyItem != null && Items.keyInfo(node.keyItem) != null;
 
 	/** Abajo: las estrellas de la fila elegida, lo que da tenerlas todas y, si tiene remix, su record. */
 	function details(node:OverworldNodeFile)
@@ -355,7 +378,7 @@ class LevelListSubState extends MusicBeatSubstate
 		{
 			var has:Bool = OverworldData.hasStar(world, node, star);
 			icons.push(put(UndertaleUI.star(x, 640, has ? 'menu_full' : 'menu_empty', 2)));
-			lines.push(text(x + 30, 636, 900, card != null ? 'Press the switch' : PreSongSubState.describe(star), has ? FlxColor.WHITE : 0xFFCDCDD6, SMALL));
+			lines.push(text(x + 30, 636, 900, card != null ? 'Press the switch' : backend.SecondSong.missionText(node, star), has ? FlxColor.WHITE : 0xFFCDCDD6, SMALL));
 		}
 		// a 24 si caben todas en el renglon; si no, a 16
 		function taken():Float
@@ -383,15 +406,14 @@ class LevelListSubState extends MusicBeatSubstate
 		if (card != null) prize = 'Gives the ${Cards.info(card).name} and 1 star power';
 		else
 		{
-			var what:String = null;
-			if (node.item != null && Items.info(node.item) != null) what = Items.info(node.item).name;
-			else if (node.note != null && node.note.length > 0) what = 'a note with a code';
-			else if (OverworldData.hasSecret(file, node)) what = OverworldData.secretOpenAlready(world, node) ? 'a secret path (already open)' : 'a secret path';
-			if (what != null)
-			{
-				var byStars:Bool = node.missions != null && node.missions.length > 0;
-				prize = (byStars ? 'All stars: ' : 'Secret exit: ') + what;
-			}
+			var all:Array<String> = [];
+			if (hasKeyItem(node)) all.push(Items.keyInfo(node.keyItem).name);
+			else if (node.item != null && Items.info(node.item) != null) all.push(Items.info(node.item).name);
+			if (OverworldData.hasSecret(file, node)) all.push(OverworldData.secretOpenAlready(world, node) ? 'a secret path (already open)' : 'a secret path');
+			var parts:Array<String> = [];
+			if (node.note != null && node.note.length > 0) parts.push('Beat it: a note with a code'); // sale al superarlo, no con las estrellas
+			if (all.length > 0) parts.push((node.missions != null && node.missions.length > 0 ? 'All stars: ' : 'Secret exit: ') + all.join(' and '));
+			if (parts.length > 0) prize = parts.join('   ');
 		}
 		if (prize != null) text(70, 666, 700, prize, UndertaleUI.GRAY, SMALL);
 
@@ -434,7 +456,8 @@ class LevelListSubState extends MusicBeatSubstate
 			}
 		}
 		var icon:String = songIcons.get(Paths.formatToSongPath(song));
-		if (icon == null || icon == 'face' || icon == 'vocaloid' || !iconExists(icon)) return MIKU_ICON;
+		if (icon == null || icon == 'face' || icon == 'vocaloid' || icon == 'pf-miku' || !iconExists(icon)) return MIKU_ICON;
+		if (icon == 'akage-teto') return TETO_ICON;
 		return icon;
 	}
 

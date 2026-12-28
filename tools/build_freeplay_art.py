@@ -245,6 +245,10 @@ def build_mod_covers(report):
                                        0.92, 0.8, 0.5),
                             "logo mainmenu/pplogo.png sobre el pasillo de la cancion")
 
+    # --- ANIMANIA!: la portada de album del propio mod (el volumen 1, con su logo)
+    covers["animania"] = (cover_crop(load(M("animania060", "assets", "images", "animania-freeplay", "albumRoll", "animania05.png")), MOD_SIZE),
+                          "portada de album albumRoll/animania05.png")
+
     # --- Vocaloid: collage de los álbumes del pack + rótulo oficial "Vocaloid Pack"
     ar = M("vocaloid-pack", "images", "freeplay", "albumroll")
     tiles = [f for f in sorted(os.listdir(ar)) if f.endswith(".png") and not f.endswith("-text.png")]
@@ -429,12 +433,19 @@ def song_sources():
         "chocolate-milk": "freeplayassets/covers/chocolate-milk.webp",
         "you-cant-run": "cover/you-cant-run.webp",
         "triple-trouble": "cover/triple-trouble.webp",
+        "fate": "freeplayassets/covers/fate.webp",
+        "gotta-go": "freeplayassets/covers/gotta-go.webp",
+        "yourself": "cover/yourself.webp",
+        "too-slow": "cover/too-slow.webp",
+        "hellbent": "freeplayassets/covers/hellbent.webp",
     }.items():
         S[sid] = (os.path.join(sx, *rel.split("/")), (0.5, 0.5), 1.0, "Sonic.exe " + rel)
     # foco a mano donde el centro corta la cara
     S["found-you"] = (S["found-you"][0], (0.62, 0.5), 1.0, S["found-you"][3])
     S["prey"] = (S["prey"][0], (0.5, 0.5), 1.0, S["prey"][3])
     S["fight-or-flight"] = (S["fight-or-flight"][0], (0.5, 0.5), 1.0, S["fight-or-flight"][3])
+    S["fate"] = (S["fate"][0], (0.62, 0.5), 1.0, S["fate"][3])
+    S["yourself"] = (S["yourself"][0], (0.55, 0.5), 1.0, S["yourself"][3])
     S["triple-trouble"] = (S["triple-trouble"][0], (0.55, 0.5), 1.0, S["triple-trouble"][3])
 
     # Bikini Horrors
@@ -499,6 +510,9 @@ def song_sources():
     # Ghost Train y Hakurei II
     S["ghost-train"] = (M("ghost-train", "images", "freeplay", "albumRoll", "GhostTrain.png"), (0.5, 0.5), 1.0, "Ghost Train albumRoll/GhostTrain.png")
     S["hakurei-ii"] = (M("hakurei-ii", "images", "covers", "hakurei2.png"), (0.5, 0.5), 1.0, "Hakurei II covers/hakurei2.png")
+    # ANIMANIA!: la portada de su album, para las dos
+    for sid in ("dad-battle", "winter-horrorland"):
+        S[sid] = (M("animania060", "assets", "images", "animania-freeplay", "albumRoll", "animania05.png"), (0.5, 0.5), 1.0, "ANIMANIA! albumRoll/animania05.png")
     # Evil B01-K1LL3R: el álbum de su semana
     for sid in ("launch-sequence", "tr-bk", "killbind"):
         S[sid] = (M("evil-b01-k1ll3r", "images", "menu", "freeplay", "album", "ebk", "album.png"), (0.5, 0.5), 1.0, "Evil BK album/ebk/album.png")

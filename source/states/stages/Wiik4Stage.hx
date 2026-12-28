@@ -40,6 +40,7 @@ class Wiik4Stage extends CopyPasteStage
 		tints = [];
 		play.songCard = false; // el rotulo es el del mod
 		lost = 0;
+		substates.GameOverSubstate.endSoundName = 'touhou-funkin/retry'; // Sakuya da la vuelta al reloj, como en las otras tres
 		useCinematics();
 	}
 

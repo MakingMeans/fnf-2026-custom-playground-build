@@ -7,6 +7,7 @@ Es una PROPUESTA reproducible: no toca ningún mundo ni el código del juego. Es
 Uso:
     python tools/song_difficulty.py              # imprime la tabla y la fórmula
     python tools/song_difficulty.py --write      # además escribe assets/shared/data/freeplay.json
+    python tools/song_difficulty.py --write --pisar   # aunque cambie lo que ya hay de una canción (sin --pisar, no escribe)
     python tools/song_difficulty.py --orden      # en ese archivo, solo el orden de los grupos y de sus canciones
     python tools/song_difficulty.py --csv ruta   # además guarda la tabla en CSV
 
@@ -74,7 +75,7 @@ GROUPS = [
     ('sonic_exe', 'Vs Sonic.exe', [
         (s, SONIC) for s in (
         'too-slow', 'you-cant-run', 'triple-trouble', 'hellbent', 'endless-us', 'endless-jp', 'vanilla-milk', 'chocolate-milk',
-        'chaos', 'godspeed', 'fatality', 'prey', 'fight-or-flight', 'found-you')]),
+        'chaos', 'godspeed', 'fatality', 'prey', 'fight-or-flight', 'found-you', 'yourself', 'fate', 'gotta-go')]),
     ('dustin', "Friday Night Dustin'", [
         (s, DUSTIN) for s in (
         'perseverance', 'kinemorto', 'cornered', 'heatwave', 'avulsion', 'broken-reality', 'the-uprising', 'you-are',
@@ -125,6 +126,7 @@ GROUPS = [
     ('evil_bk', 'Evil B01-K1LL3R', [(s, 'Evil B01-K1LL3R') for s in ('tr-bk', 'killbind', 'launch-sequence')]),
     # la de Buggy (25/12/2026): un mod de una canción, pero con su portada
     ('power_star', 'Petrifying Plumbers', [('star-gamble', 'Petrifying Plumbers')]),
+    ('animania', 'ANIMANIA!', [('dad-battle', 'ANIMANIA!'), ('winter-horrorland', 'ANIMANIA!')]),
     ('extras', 'Extras', [
         ('akage-reimagined', 'Akage Reimagined'), ('oeea', 'Vs OEEA Cat'), ('ghost-train', 'Ghost Train'),
         ('hakurei-ii', 'Hakurei II'), ('termination', 'QT'), ('atrocity', 'Atrocity Fan Sprites'),
@@ -133,7 +135,7 @@ GROUPS = [
         ('laughing-fit', VOC), ('ievan-polkka-bf-mix', VOC),
         ('perfect-math', "Cirno's Funky Rappin'"),
         # sin grupo propio en la lista del usuario: mods de una sola canción
-        ('yararara', 'Teto (YARARARA)'), ('world-of-chaos', 'ClubP Literature')]),
+        ('yararara', 'Teto (YARARARA)'), ('world-of-chaos', 'ClubP Literature'), ('happy-ending', 'Vocaloid Cover')]),
 ]
 
 # Canciones de la base o de pruebas que Freeplay no debe enseñar nunca (Test, desde que se quitó su código, 19/12/2026).
@@ -159,12 +161,14 @@ TRAMPA = {'Bad Poison', 'Phantom Note', 'Ring Note', 'Glitch', 'GlitchAltSing', 
 
 # ---------------------------------------------------------------------------------------------------------------
 # Mecánicas: canción -> [(etiqueta para el jugador, penalización a la dificultad)]. Salen de docs/CANCIONES.md.
-# Las etiquetas (máx. 3 por canción, las tres primeras) van al freeplay.json; la suma de las penalizaciones (tope 2,5)
+# Las etiquetas van todas al freeplay.json, en este orden; la suma de las penalizaciones (tope 2,5)
 # entra en la fórmula. Una penalización 0 es una etiqueta informativa. No se anotan cosas que no son de jugar
 # («saltar el vídeo con ESPACIO», decorados, filtros...).
 # ---------------------------------------------------------------------------------------------------------------
 MECANICAS = {
     'star-gamble': [('Dodge with SPACE', 1), ('Star power drain', 1.2), ('Moving arrows', 0.5)],
+    'dad-battle': [('Moving arrows', 0.5), ('Health drain', 0.3)],
+    'winter-horrorland': [('Dodge with SPACE', 1), ('Half health', 0.6), ('Hidden enemy arrows', 0.1)],
     'pool-parti': [('Four phases', 0.6), ('Moving arrows', 0.5), ('Videos', 0)],
     'swings-hell-tequilla': [('Misses x2', 0.6), ('Health drain', 0.4), ('Moving arrows', 0.5)],
     'fatality': [('Mouse popups', 1.2), ('Moving window', 0.5)],
@@ -271,6 +275,9 @@ DECIDIDAS.update({'chocolate-milk': 3, 'vanilla-milk': 5})
 DECIDIDAS.update({'bad-day': 6})
 # (27/12/2026) suyas, al cerrar W1
 DECIDIDAS.update({'red-terror': 5, 'no-party': 5, 'high-school-conflict': 3})
+# (28/12/2026) suyas, de sus pruebas de la release (docs/PLAN_NOCHE_2026-12-28.md)
+DECIDIDAS.update({'flowering-night': 10, 'winter-horrorland': 5, 'yourself': 4, 'mario-sing-and-game-rythm-9': 5,
+                  'launch-sequence': 5, 'cornered': 6, 'found-you': 8, 'fate': 6})
 MECANICAS['paranoia'] = [('Closing darkness', 0.0), ('Jump shells: SPACE', 0.0), ('Mirrored screen', 0.5)]
 MECANICAS['glitcher-(monika-mix)'] = [('Swapping sides', 0.0), ('Pixel flips', 0.0)]
 MECANICAS['cutie-mew-mew-magic'] = [('Moving arrows', 0.0), ('Swapped sides', 0.2)]
@@ -318,15 +325,72 @@ for _s, _tags in {
     'terminated': ['No healing in fire'],
 }.items():
     MECANICAS[_s] = MECANICAS.get(_s, []) + [(_t, 0.0) for _t in _tags]
+# las tres del Star Road (27/12/2026)
+for _s, _tags in {'yourself': ['Misses crack the mirror', 'Moving arrows', 'Swapped sides'], 'happy-ending': ['Golden notes count double'], 'fate': ['Dodge with SPACE', 'Moving arrows'], 'gotta-go': ['Fake notes', 'Moving arrows']}.items():
+    MECANICAS[_s] = [(_t, 0.0) for _t in _tags]
 # plan del 24/12/2026: almas, hojas de dibujo, 6 teclas a mitad y Bite sin cura
 for _tag, _list in {
     'Soul battle': 'cornered kinemorto world-of-chaos birdbrain perseverance mondaylovania',
     'Tracing pages': 'weathergirl teto-the-31st bake-no-hana ievan-polkka-bf-mix terminated',
-    '6 keys halfway': 'scarlet oeea night-of-nights rabbit-hole lunadial',
+    '6 keys halfway': 'scarlet casanova miku paracetamol pop-a-corn',  # las que las tienen (docs/specs/song-sections.md)
     'No healing': 'bite',
 }.items():
     for _s in _list.split():
         MECANICAS[_s] = MECANICAS.get(_s, []) + [(_tag, 0.0)]
+
+# Lo que había en freeplay.json el 27/12/2026 y aquí no, por retoques hechos a mano sobre el JSON: manda el JSON.
+DECIDIDAS.update({
+    'the-uprising': 5, 'paracetamol': 5, 'flintstone': 6, 'retry-now': 4, 'birdbrain': 4, 'machine-love': 3,
+    'glitcher-(monika-mix)': 4, 'overhead': 5, 'overhead-erect': 8, 'night-of-nights-(classic)': 5, 'su-vecindad': 5,
+    'cutie-mew-mew-magic': 6,
+})
+# Segundos puestos a mano; las demás, los de su Inst.ogg
+LARGOS = {'pool-parti': 528}
+# La lista entera de etiquetas, tal cual sale en Freeplay (puede llevar cuatro). El castigo de cada canción no cambia.
+for _s, _tags in {
+    'ballistic': ['Burning fuse', 'Return bombs'],
+    'baumkuchen-end-credits': ['No healing in the rain'],
+    'blackened': ['Object with SPACE', 'Soul battle'],
+    'cataclysm': ['Moving arrows', 'Health drain', 'Bad lasagna', 'Soul battle'],
+    'cornered': ['Misses x2', 'Spinning notes', 'Health drain', 'Soul battle'],
+    'demise': ['Dodge with SPACE'],
+    'ego-renegade-boy': ['Ego meter'],
+    'future-sound': ['Applause', 'SPACE claps'],
+    'golden-land': ['No healing'],
+    'hellbent': ['Forced botplay', 'Health drain', 'No healing'],
+    'hito-mania': ['Phone battery'],
+    'ievan-polkka': ['SPACE leeks', 'Circling arrows'],
+    'ievan-polkka-bf-mix': ['SPACE leeks', 'Circling arrows', 'Tracing pages'],
+    'its-complicated-(sayori-mix)': ['Rain clouds'],
+    'kinemorto': ['Misses x2', 'Bouncing arrows', 'Stolen notes', 'Soul battle'],
+    'laughing-fit': ['Shaking arrows'],
+    'lore': ['Wind up with SPACE'],
+    'markov': ['Markov notes', 'Covering eyes'],
+    'medicine': ['Only the pills heal'],
+    'mesmerizer': ['Hypnosis', 'Quiz Time'],
+    'monitoring': ['Hide with SPACE'],
+    'monitoring-best-friend-remix': ['Hide with SPACE'],
+    'overhead': ['Dodge bombs: SPACE'],
+    'overhead-erect': ['Dodge bombs: SPACE'],
+    'override': ['Error notes'],
+    'override-sekai': ['Error notes'],
+    'parasite': ['Health drain'],
+    'rabbit-hole': ['Broken hearts', 'Circling arrows'],
+    'rabbit-hole-metal': ['Broken hearts', 'Circling arrows'],
+    'retry-now': ['Hidden notes', 'No healing'],
+    'shotgun-shell': ['6 shells', 'Dodge with SPACE'],
+    'so-sorry': ['12 HP', 'Broken hearts'],
+    'swings-hell-tequilla': ['Health drain', 'Moving notes', 'Double miss damage'],
+    'the-uprising': ['Misses x2', 'No healing', 'Soul battle'],
+    'thermal-shock': ['Misses x2', 'Weak healing', 'Thermometer', 'Soul battle'],
+    'toxic-gossip-train': ['Rumors'],
+    'unbeatable': ['No-miss section', 'Health hits', 'Everything at once'],
+    'world-of-chaos': ['Markov notes', 'Broken HUD', 'Soul battle'],
+    'yararara': ['Health drain'],
+    'young-girl-a': ['Crossed-out notes'],
+}.items():
+    _pen = sum(p for _, p in MECANICAS.get(_s, []))
+    MECANICAS[_s] = [(_t, 0.0 if _i else _pen) for _i, _t in enumerate(_tags)]
 
 ETIQUETAS = ['Fácil', 'Normal', 'Difícil', 'Muy difícil', 'Extrema']
 
@@ -477,7 +541,7 @@ def calcular():
             pen = min(3.0, 1.4 * sum(p for _, p in MECANICAS.get(s, [])))
             p = puntuar(m, dur, pen)
             res[s] = dict(group=gid, mod=mod, dur=dur, m=m, p=p, diff=DECIDIDAS.get(s) or int(clip(round(suave(p['bruta'])), 1, 10)),
-                          tags=[t for t, _ in MECANICAS.get(s, [])][:3], doc=docs.get(s, ''))
+                          tags=[t for t, _ in MECANICAS.get(s, [])], doc=docs.get(s, ''))
     return res
 
 
@@ -572,15 +636,36 @@ def reordenar():
         print('%-24s %s' % (g['name'], ', '.join(g['songs'])))
 
 
+def cambios(nuevo):
+    """Lo que al escribir cambiaría o desaparecería de las canciones que ya están en freeplay.json."""
+    if not os.path.exists(OUT):
+        return []
+    with open(OUT, encoding='utf-8') as f:
+        antes = json.load(f)['songs']
+    out = []
+    for s, a in antes.items():
+        n = nuevo.get(s)
+        if n is None:
+            out.append('  %s: desaparecería' % s)
+        else:
+            out += ['  %s, %s: %r -> %r' % (s, k, a.get(k), n.get(k)) for k in sorted(set(a) | set(n)) if a.get(k) != n.get(k)]
+    return out
+
+
 def escribir(res):
     data = {'hidden': OCULTAS, 'groups': grupos_json(), 'songs': {}}
     for gid, _, songs in GROUPS:
         for s, _ in songs:
             r = res[s]
-            data['songs'][s] = {'mod': r['mod'], 'difficulty': r['diff'], 'length': int(round(r['dur'])),
+            data['songs'][s] = {'mod': r['mod'], 'difficulty': r['diff'], 'length': LARGOS.get(s) or int(round(r['dur'])),
                                 'mechanics': r['tags']}
             if s in SIN_NODO:  # campo opcional: se desbloquea al superar la canción gemela (ver PROPUESTA_MUNDOS.md)
                 data['songs'][s]['unlocksWith'] = SIN_NODO[s]
+    pisado = cambios(data['songs'])
+    if pisado and '--pisar' not in sys.argv:
+        raise SystemExit('\nNO escrito. Esto cambiaría lo que ya hay en freeplay.json:\n%s\n'
+                         'Si es un retoque a mano del JSON, pásalo a las tablas del script; si el cambio es el que '
+                         'quieres, repite con --write --pisar.' % '\n'.join(pisado))
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write('\n')

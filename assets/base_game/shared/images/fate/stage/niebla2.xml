@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="niebla 2.png">
+	<!-- Created with Adobe Animate version 24.0.10.14 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Símbolo 34 instancia 10000" x="0" y="0" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10001" x="0" y="759" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10002" x="0" y="1518" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10003" x="0" y="2277" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10004" x="0" y="3036" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10005" x="0" y="3795" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10006" x="1478" y="0" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10007" x="2956" y="0" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10008" x="4434" y="0" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10009" x="1478" y="759" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10010" x="2956" y="759" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10011" x="4434" y="759" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10012" x="1478" y="1518" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10013" x="1478" y="2277" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10014" x="1478" y="3036" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10015" x="1478" y="3795" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10016" x="2956" y="1518" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10017" x="4434" y="1518" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10018" x="2956" y="2277" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10019" x="4434" y="2277" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10020" x="2956" y="3036" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10021" x="2956" y="3795" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10022" x="4434" y="3036" width="1476" height="757"/>
+	<SubTexture name="Símbolo 34 instancia 10023" x="4434" y="3795" width="1476" height="757"/>
+</TextureAtlas>

@@ -21,10 +21,10 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
 - Nodo: `remix` (la otra versión), `missions` (las estrellas que no son la primera), `item`, `note` (un código: `codes.md`) y `secretUnlocks` (lo que dan todas). Formato en `overworld-data.md`.
 - Misiones: `remix` (superarlo), `accuracy` (pasar de `value` %), `misses` (menos de `value` fallos), `key` (tener la llave `key` al acabar),
   `dodge` (que no le dé ningún ataque del rival: `PlayState.attackHits` a 0; su escenario los cuenta y, si la canción no tiene, vale -1 y no se gana),
-  `space` (fallar `value` notas de ESPACIO o menos, o ninguna sin `value`: `PlayState.spaceMisses`, que cuenta `VampStage`; las que toca sola la
-  carta café cuentan como falladas, las del bloque café no). `misses` con `value` 1 se lee «Don't miss a single note».
+  `space` (fallar `value` notas de ESPACIO o menos, o ninguna sin `value`: `PlayState.spaceMisses`, que cuenta `VampStage`; las que tocan solas la
+  carta o el bloque café valen, desde el 27/12/2026). `misses` con `value` 1 se lee «Don't miss a single note».
   **Desde el 21/12/2026** (`OverworldData.takeStars`, que recibe además un `SongStats` que arma `PlayState.songStats()`):
-  `fc` (combo completo: 0 fallos; «Get a full combo»), `hearts` (acabar con `value` corazones o menos; `PlayState.heartsLeft`, que lleva
+  `fc` (combo completo: 0 fallos, sin contar los que borra la primera Eraser o se come el Old Ring, desde el 27/12/2026, igual que en `misses`, `sloppy` y `nohit`; «Get a full combo»), `hearts` (acabar con `value` corazones o menos; `PlayState.heartsLeft`, que lleva
   `UrsedStage`: 0,5 = medio corazón, 3 = los tres; «Win with only half a heart left»), `sloppy` (bad + shit + fallos ≤ `value`),
   `danmaku` (**«Beat the danmaku»**, 22/12/2026: la estrella de un castillo con `danmaku`; la da `DanmakuState.win` al ganarlo **desde el mapa**, no `takeStars`; ver `danmaku.md`; va en la **primera fila**, encima de «Beat the song normally»), `nogear` (ningún objeto ni carta en uso: `Items.active`/`Cards.active` vacíos al acabar) y `health` (vida al acabar, de 0 a 100 %, por
   encima de `value`; la barra va de 0 a 2). `dodge` habla de **rayos** («Take 5 lightning hits or less» / «Dodge every lightning bolt»): hoy
@@ -35,6 +35,8 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
   (encontrar el secreto de la canción), `with` (ganar con la carta o el objeto `key` en uso), `holds` (soltar `value` notas largas o menos; `holdsLost`) y `ghost` (pulsar en
   vacío `value` veces o menos; `ghostTaps`). Y una más ese día, por Zavodila: `revive` («Win after a 1-Up saves you»), ganar en la misma partida en que un 1-Up te ha salvado
   (`PlayState.livesSpent`, que suma `itemSavesLife`); en el editor, `salvado`.
+  **`platform`** (27/12/2026, él): «Beat the platform level», en los cuatro castillos amarillos con nivel (The Uprising, Cataclysm, World of Chaos y Hakurei II). La da pasar el nivel **desde el mapa**; va la primera, como la del danmaku.
+  El orden es el mismo que con el danmaku: **menú de la canción → nivel, solo si no se ha pasado nunca → canción** (antes salía el nivel sin avisar). Quien ya lo tenía pasado la recibe al entrar en el mapa.
   **`raymond`** (24/12/2026, solo Broken Reality): «Survive Raymond». Como `danmaku`, no la da `takeStars`: la da `RaymondFinale.survive()` al aguantar su batalla (`raymond.md`). Mientras falte, superar la canción no abre `unlocks`.
 - **Texto propio** (23/12/2026): `text`, opcional, cambia lo que se lee (en inglés): los huesos de Atrocity, los caparazones de Paranoia, las palmadas, los anillos...
   Sin él, sale el texto general del tipo.
@@ -54,8 +56,10 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
   (también junto al nombre en el mapa y en la lista de niveles): **los caminos y todo lo que depende de «superar el nivel» siguen mirando la clave del nodo** (la canción), nunca la
   estrella del danmaku. Con 4 filas ya cabía (`buildStars`, paso 46); con 5 (Silly Billy, 23/12/2026), paso 38.
 - Con todas las estrellas, el nodo abre su camino secreto o da su objeto o su key item (`keyItem`, `items.md`; 23/12/2026). Un nodo sin misiones sigue con la salida secreta de antes (`secretMode`).
+- **Si da las dos cosas, se ven las dos**, una encima de la otra (él, 27/12/2026; antes solo el camino): *The Uprising* (Heart Locket) y *Crucify* (Bible), con «ALL STARS» arriba; *Scarlet*, la nota con «BEAT IT» y el camino con «ALL STARS» (`buildBothPrizes`).
 - **Si ese camino ya está abierto desde la otra orilla** (el río de W3 a W6; `OverworldData.secretOpenAlready`), el menú dice «Road already open!», la lista de niveles, «(already open)», y el mapa lo explica. Sus estrellas siguen contando para el star power (él, 25/12/2026).
 - La dificultad son cuadritos de un solo color según el nivel, de verde (1) a rojo (10).
+- **Un nodo con dos canciones** (`nextSong`; Fate y Gotta Go, 27/12/2026): el menú suma la duración y la EXP, enseña la dificultad del conjunto (`together`; si no, la mayor), las mecánicas de las dos y la precisión de cada una. Las misiones miran las dos juntas. **Hasta que se llega a la segunda, no se dice** (28/12/2026; `backend/SecondSong`, partida `secondSongs`): el menú es el de la primera, y las misiones enseñan su texto `before` («???» la que hablaría de las dos).
 - **EXP** = segundos × multiplicador por dificultad (×0,5 con 1, ×1 con 5, ×1,5 con 10), por canción: el remix da la suya. Repetir da el 20 %, y entonces la de la primera vez
   sale tachada.
 - Abajo a la derecha, sin texto, de 0 a 3 objetos en uso y de 0 a 2 cartas.
@@ -82,6 +86,7 @@ y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. Con `-check-worlds` se a
 
 | Fecha | Cambio |
 |---|---|
+| 28/12/2026 | El secreto de los nodos con dos canciones (`before` y `together` en el nodo) y ocho misiones en los nodos 1 a 4 del Star Road: 437 estrellas |
 | 25/12/2026 | `SOUL`, detrás de NORMAL, en los seis nodos de las almas (`souls.md`) |
 | 25/12/2026 | Doce misiones `with` de carta: 420 estrellas en total (`worlds.md`) |
 | 25/12/2026 | Gospel: bajo «Never drop below 30% health», mientras falte, «Needs the Blue Card or the Rosary» (`note(star)`). Tocando perfecto, Sarvente la baja al 20 % |
@@ -99,3 +104,5 @@ y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. Con `-check-worlds` se a
 | 21/12/2026 | Misiones `karma` (que el karma cubra `value` % de la vida que queda; `PlayState.karmaPeak`, solo Cat Patella: «Let karma poison 70% of your remaining health») y `nohit` (ni un fallo ni un golpe del alma: `misses == 0` y `attackHits <= 0`; «Don't miss a note or get hit by the soul's attacks») |
 | 22/12/2026 | Misión `danmaku` («Beat the danmaku») en los castillos de W1, W2 y W3: primera fila, +1 de star power, no abre caminos |
 | 21/12/2026 | Modo «solo mirar» (`viewOnly`) para la lista de niveles: sin PLAY, solo BACK |
+| 27/12/2026 | Misión `platform` y el menú antes del nivel de plataformas en los castillos amarillos |
+| 27/12/2026 | Weathergirl: `own` 60, la peor de sus dos hojas de dibujo (`PlayState.ownScore`, de `SketchPages`). Promenade: `combo` 100. La café, la roja y el Task Manager ya no gastan la estrella |

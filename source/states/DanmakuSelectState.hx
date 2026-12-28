@@ -27,7 +27,7 @@ class DanmakuSelectState extends MusicBeatState
 		'reimu_kourindou' => 'KOURINDOU OUTFIT', 'reimu_pc98' => 'PC-98 OUTFIT', 'marisa_kourindou' => 'KOURINDOU OUTFIT', 'marisa_pc98' => 'PC-98 OUTFIT'
 	];
 	/** Los dos disparos de cada una (26/12/2026). El segundo se elige con izquierda y derecha en el paso del traje. */
-	static final SHOTS:Map<String, Array<String>> = ['reimu' => ['Homing Amulets', 'Straight Needles'], 'marisa' => ['Straight Lasers', 'Magic Missiles']];
+	static final SHOTS:Map<String, Array<String>> = ['reimu' => ['Homing Amulets', 'Persuasion Needles'], 'marisa' => ['Illusion Lasers', 'Magic Missiles']];
 	static final SPEEDS:Map<String, Int> = ['reimu' => 3, 'marisa' => 4]; // de 5
 	/** El retrato: su alto y donde empieza en cada paso. */
 	static inline final FIGURE_H:Float = 746;
@@ -58,6 +58,11 @@ class DanmakuSelectState extends MusicBeatState
 	/** 0: la jugable; 1: su traje. */
 	var step:Int = 0;
 	var leaving:Bool = false;
+	/** Lo que tarda en levantarse el negro al llegar desde el mapa, y en caer al volver a el (27/12/2026: la pantalla aparecia de golpe). */
+	static inline final MAP_IN:Float = 0.8;
+	static inline final MAP_OUT:Float = 0.45;
+	/** Una camara por encima de todas, solo para ese negro. */
+	var curtain:FlxCamera;
 
 	var camFigure:FlxCamera;
 	var camSide:FlxCamera;
@@ -99,7 +104,9 @@ class DanmakuSelectState extends MusicBeatState
 	{
 		var slideIn:Bool = fromList;
 		fromList = false;
-		if (slideIn) FlxTransitionableState.skipNextTransOut = true;
+		// desde el mapa (que ya acaba en negro) no vale el fundido de siempre: solo taparia la ultima camara, la de la muestra
+		var mapIn:Bool = fromMap && !slideIn && backTo == null;
+		if (slideIn || mapIn) FlxTransitionableState.skipNextTransOut = true;
 		persistentUpdate = true;
 		if (Main.fpsVar != null) Main.fpsVar.visible = false;
 		data = DanmakuData.load(levelId);
@@ -161,10 +168,12 @@ class DanmakuSelectState extends MusicBeatState
 		figureAt = FIGURE_X.get(who)[step];
 		refresh();
 		figureIn = 1;
-		if (!slideIn) return;
+		curtain = layer();
+		if (!slideIn && !mapIn) return;
 		leaving = true;
 		slide(1);
-		FlxTween.num(1, 0, SLIDE, {ease: FlxEase.quadOut, onComplete: function(_:FlxTween) leaving = false}, slide);
+		if (mapIn) curtain.fade(FlxColor.BLACK, MAP_IN, true);
+		FlxTween.num(1, 0, mapIn ? MAP_IN : SLIDE, {ease: FlxEase.quadOut, onComplete: function(_:FlxTween) leaving = false}, slide);
 	}
 
 	function layer():FlxCamera
@@ -409,8 +418,14 @@ class DanmakuSelectState extends MusicBeatState
 			}
 			else if (fromMap)
 			{
-				OverworldState.reopenMenu = OverworldState.curNodeId;
-				OverworldState.backFromShop();
+				// se va por donde vino, a negro, y el mapa sale de ese negro
+				if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(MAP_OUT, 0);
+				FlxTween.num(0, 1, MAP_OUT, {ease: FlxEase.quadIn}, slide);
+				curtain.fade(FlxColor.BLACK, MAP_OUT, false, function()
+				{
+					OverworldState.reopenMenu = OverworldState.curNodeId;
+					OverworldState.backFromShop();
+				});
 			}
 			else FlxTween.num(0, 1, SLIDE, {ease: FlxEase.quadIn, onComplete: function(_:FlxTween)
 			{
@@ -553,7 +568,8 @@ private class ShotView
 		player.x = W / 2;
 		player.y = PLAYER_Y;
 		cam.scroll.set(0, PLAYER_Y + 28 - H);
-		player.shots.cameras = [cam];
+		player.beams.cameras = player.shots.cameras = [cam];
+		state.add(player.beams);
 		state.add(player.shots);
 		enemy = new DmTarget(Paths.getSparrowAtlas(DanmakuData.art('sprites')));
 		enemy.animation.addByPrefix('fly', 'fairy_blue_', 8, true);

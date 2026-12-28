@@ -161,6 +161,7 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
+			"note": "NOT A ROBOT",
 			"missions": [
 				{
 					"type": "gauge",
@@ -413,11 +414,11 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 8,
-			"name": "Valley of Despair",
+			"name": "Star Road",
 			"song": "",
 			"week": "",
 			"difficulty": "",
-			"world": "world13",
+			"world": "worlds",
 			"unlocked": false,
 			"unlocks": [],
 			"needLevels": 0,
@@ -426,7 +427,8 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"pair": "estrella-w9"
 		},
 		{
 			"id": "tuberia",

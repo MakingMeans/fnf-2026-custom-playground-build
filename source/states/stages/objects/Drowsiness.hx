@@ -8,7 +8,7 @@ import flixel.sound.FlxSoundGroup;
  * Quedarse dormido (Power Hour, W9; 23/12/2026, docs/PLAN_W4_EN_ADELANTE.md). De vez en cuando entra el sueno: la pantalla y el audio se apagan poco
  * a poco y hay que pulsar ESPACIO (el de esquivar) muchas veces hasta despertarse del todo. Dormirse del todo es perder la cancion.
  *  - `PlayState.gaugePeak`: lo mas oscuro que ha llegado, de 0 a 100 (mision 'gauge').
- *  - Carta o bloque cafe: despiertan solos a poco de empezar. Con la carta, la mision lo cuenta como dormirse (como los golpes); con el bloque, no.
+ *  - Carta o bloque cafe: despiertan solos a poco de empezar. Para la mision, limpio.
  *  - Cat Ears: suena un aviso medio segundo antes de cada sueno.
  *  - 1-Up, estrella y modo practica: si no se pierde, se despierta de golpe.
  *
@@ -133,7 +133,6 @@ class Drowsiness
 		}
 		if (level >= CARD_AT && play.autoDodge())
 		{
-			if (play.cardDodgedLast) play.trackGauge(100);
 			wake(true);
 			return;
 		}

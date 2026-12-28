@@ -43,36 +43,6 @@ class TaskKiller
 	/** Desde esta palabra, su fila del ultimo candado no sale en la pagina: la dice Gaster. */
 	static inline final HALF:Int = 4;
 
-	/** Las frases de las hojas sueltas, por su primera letra (A-Z). */
-	static final LINES:Array<Array<String>> = [
-		['Again the fan turned on by itself.', 'All the clocks agree for once.'],
-		['Boot took longer than it should.', 'Behind the menu something breathed.'],
-		['Cursor moved while my hands were still.', 'Cold air came out of the speakers.'],
-		['Dust on the screen spells nothing yet.', 'Down the hall a disk kept spinning.'],
-		['Every window was closed but one.', 'Echoes of a song nobody started.'],
-		['Files appeared and then thought better of it.', 'Four bytes went missing before dawn.'],
-		['Gaps in the log where she was listening.', 'Gentle knocking from inside the case.'],
-		['Heard my own name read backwards.', 'Heat rose with nothing running.'],
-		['I did not open that program.', 'It smells of incense near the tower.'],
-		['Just a flicker, she said it was nothing.', 'Joy is what she calls it.'],
-		['Keys pressed themselves at this hour.', 'Kept the lamp on and it did not help.'],
-		['Laughter with no picture to go with it.', 'Left a cup of tea, found it empty.'],
-		['Memory fills up while I watch.', 'My reflection was a frame late.'],
-		['Nothing in the task list admits to it.', 'No one else has the password.'],
-		['Offerings are still being counted.', 'Over the music, a second voice.'],
-		['Please do not let her read this.', 'Pixels went red for a heartbeat.'],
-		['Quiet is when she works.', 'Questions arrive before I type them.'],
-		['Red ribbon in the corner of the eye.', 'Restarted twice, it remembered me.'],
-		['She knows which folder I opened.', 'Something is wearing the cursor.'],
-		['The icon was not the same today.', 'Twelve windows and none of them mine.'],
-		['Under the noise there is a rhythm.', 'Until morning the light stayed on.'],
-		['Voices in the loading screen again.', 'Very polite. That was the worst part.'],
-		['While I slept the volume went up.', 'What she cannot read she asks for.'],
-		['Xylophone notes where the error should be.', 'X marks a file that is not there.'],
-		['Yesterday is still on the screen.', 'You would laugh too, she told me.'],
-		['Zero processes, one heartbeat.', 'Zipped the folder and it unzipped itself.']
-	];
-
 	// ------------------------------------------------------------------ la partida
 
 	public static inline function done():Bool
@@ -201,7 +171,7 @@ class TaskKiller
 
 	/** Lo que dice el inventario del objeto glitcheado (dos lineas de unos 45 caracteres). */
 	public static function describe():String
-		return 'It wants to be typed, where codes are typed:\nARG_SYBER_' + number();
+		return GameLines.at('tk_says', 0) + '\nARG_SYBER_' + number();
 
 	/** La palabra de la tele apagada de la pantalla de codigos; null: la tele no dice nada. */
 	public static function screenWord():String
@@ -301,17 +271,17 @@ class TaskKiller
 		Raymond.leave(ENV_FILE, blankEnv());
 		for (i => content in tornPages(fresh)) Raymond.leave('torn_page_${i + 1}.txt', content);
 
-		if (!written(COMMANDS_FILE)) return 'The folder could not be written.\nTry the code again.';
-		return (old == null ? 'Something was left for you in\n' : 'Written again, with new locks, in\n') + FOLDER + '.';
+		if (!written(COMMANDS_FILE)) return GameLines.at('tk_says', 1);
+		return GameLines.at('tk_says', old == null ? 2 : 3) + '\n' + FOLDER + '.';
 	}
 
 	/** Comprueba el `.env` y, si las ocho estan bien, da el TASK KILLER. */
 	static function verify():String
 	{
 		var marks:Array<Bool> = checkValues();
-		if (marks == null) return 'There is no .env in ${FOLDER}.\nType ARG_SYBER again to remake it.';
+		if (marks == null) return GameLines.at('tk_says', 4, ['FOLDER' => FOLDER]);
 		var wrong:Int = marks.filter(right -> !right).length;
-		if (wrong == 1 && !marks[7] && step < TOLD) return 'Seven are right. The eighth comes in two halves.\nAsk whoever sold it to you.';
+		if (wrong == 1 && !marks[7] && step < TOLD) return GameLines.at('tk_says', 5);
 		if (wrong > 0) return '$wrong of ${KEYS.length} values ${wrong == 1 ? 'is' : 'are'} wrong.';
 
 		Items.giveKey(Items.TASK_KILLER);
@@ -416,19 +386,18 @@ class TaskKiller
 
 	// ------------------------------------------------------------------ lo que se deja en la carpeta
 
+	/** Unos renglones de `game_lines.json`, siempre como comentario: la almohadilla la pone el juego, para que ninguno sea nunca una orden. */
+	static function notes(key:String):String
+		return [for (text in GameLines.list(key, ['EXE' => OfferingBox.EXE, 'NUMBER' => number()])) StringTools.rtrim('# ' + text.split('\n').join(' '))].join('\r\n');
+
 	/** Los comandos son decorado: el programa no existe y ninguna linea lleva nada que una terminal pueda ejecutar o redirigir. */
 	static function commands():String
 		return [
 			'# ==========================================================',
-			'# nullshrine build ritual, page 1 of 1',
-			'# THIS IS NOT A REAL PROGRAM. Do not run any of it, anywhere.',
-			'# No terminal knows nullshrine. It is a note dressed as commands.',
+			notes('tk_ritual_head'),
 			'# ==========================================================',
 			'#',
-			'# She lives in the build. She does not know this folder has a second voice.',
-			'# Eight words are missing. Put them in the file named .env, next to this one.',
-			'# The locks that hold the words are inside ${OfferingBox.EXE}, at the very bottom',
-			'# of her page, where she never looks. Click what does not look like a word.',
+			notes('tk_ritual_top'),
 			'',
 			'nullshrine wake --build this --as quiet',
 			'nullshrine bind --seal [TK_SEAL] --handle [TK_HANDLE]',
@@ -439,20 +408,13 @@ class TaskKiller
 			'nullshrine sort --order [TK_ORDER]',
 			'nullshrine finish --last-word [TK_LASTWORD]',
 			'',
-			'# When the eight are in place, type VERIFY_BUILD_ and four digits where you type codes.',
-			'# Which four: hold the number that woke me to a mirror,',
-			'# then give every digit what it lacks to reach nine.',
-			'#',
-			'# Something broke? A file got lost? Type the ARG_SYBER code again.',
-			'# Everything here is written anew, with new locks and new words.',
+			notes('tk_ritual_end'),
 			''
 		].join('\r\n');
 
 	static function blankEnv():String
 		return [
-			'# Eight blanks. One word each, right after the = sign.',
-			'# Keep the name of this file. If your editor adds .txt at the end, that still counts.',
-			'# Woken by ARG_SYBER_${number()}. The locks are inside ${OfferingBox.EXE}, at the very bottom.',
+			notes('tk_env'),
 			''
 		].concat([for (key in KEYS) '$key=']).concat(['']).join('\r\n');
 
@@ -476,14 +438,14 @@ class TaskKiller
 		for (n in 0...sentence.length)
 		{
 			minute += 2 + rnd(seed, 'gap', n, 6);
-			var options:Array<String> = LINES[sentence.charCodeAt(n) - 'A'.code];
+			var letter:Int = (sentence.charCodeAt(n) - 'A'.code) * 2; // dos frases por letra, de la A a la Z
 			var time:String = StringTools.lpad('${Std.int(minute / 60)}', '0', 2) + ':' + StringTools.lpad('${minute % 60}', '0', 2);
-			sheets[page[n]].push('[$time] ' + options[rnd(seed, 'line', n, options.length)]);
+			sheets[page[n]].push('[$time] ' + GameLines.at('tk_night', letter + rnd(seed, 'line', n, 2)));
 		}
 		return [
 			for (n => lines in sheets)
-				['--- a page torn out of a night log ---', ''].concat(lines)
-					.concat(['', '(Torn in four. The clock was honest. Read what each minute began with.)', '']).join('\r\n')
+				[GameLines.at('tk_page', 0), ''].concat(lines)
+					.concat(['', GameLines.at('tk_page', 1), '']).join('\r\n')
 		];
 	}
 

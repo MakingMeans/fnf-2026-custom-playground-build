@@ -14,7 +14,7 @@
 		[
 			"do_not_open_this_one.txt",
 			"You opened it.",
-			"So here is your punishment. ",
+			"So here is your punishment.",
 			"67676767676767"
 		],
 		[
@@ -29,7 +29,7 @@
 		],
 		[
 			"i_lost_count.txt",
-			"This is the 6th or 7th txt?",
+			"Is this the 6th or the 7th txt?",
 			"I just got distracted."
 		],
 		[
@@ -52,7 +52,7 @@
 		[
 			"turn_around.txt",
 			"Not you. The page.",
-			"There is nothing on the other side thou."
+			"There is nothing on the other side though."
 		]
 	],
 	"desktop_lines": [
@@ -130,11 +130,11 @@
 		],
 		[
 			"mocking",
-			"{GAME}! Did you lose a bet with other AI or what?"
+			"{GAME}! Did you lose a bet with another AI or what?"
 		],
 		[
 			"worried",
-			"Such a bad taste btw."
+			"Such bad taste, btw."
 		],
 		[
 			"fedup",

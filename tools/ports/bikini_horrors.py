@@ -1267,15 +1267,7 @@ def port_song(song):
         'songLength': round(length),
     }
     write_json('data/%s/bikini.json' % name, config)
-    card = {
-        'title': song['title'], 'subtitle': song['card'].get('subtitle', ''), 'style': 'banner',
-        'font': FONT, 'titleSize': 56, 'color': '#1B3A8A', 'accent': '#FCFF5E', 'textColor': '#FCFF5E',
-        'subtitleColor': '#FFFFFF',
-    }
-    if tcards.get('musicians'):
-        card['subtitle'] = (card['subtitle'] + ' - ' if card['subtitle'] else '') + 'Music: ' + ', '.join(tcards['musicians'])
-    card.update(song['card'].get('extra', {}))
-    write_json('data/%s/songcard.json' % name, card)
+    # sin songcard.json: el rotulo por defecto, como todas (el, 27/12/2026); la presentacion del mod, en bikini_intros.py
     song['_registered'] = [c for c in char_map.values()]
     return stats
 

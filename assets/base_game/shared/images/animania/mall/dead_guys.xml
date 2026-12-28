@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="dead_guys.png">
+	<SubTexture name="castle0000" x="1" y="1" width="480" height="572" frameX="0" frameY="0" frameWidth="482" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0001" x="1" y="1" width="480" height="572" frameX="0" frameY="0" frameWidth="482" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0002" x="1" y="1" width="480" height="572" frameX="0" frameY="0" frameWidth="482" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0003" x="1" y="1" width="480" height="572" frameX="0" frameY="0" frameWidth="482" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0004" x="1" y="1" width="480" height="572" frameX="0" frameY="0" frameWidth="482" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0005" x="482" y="1" width="480" height="571" frameX="-1" frameY="-1" frameWidth="482" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0006" x="482" y="1" width="480" height="571" frameX="-1" frameY="-1" frameWidth="482" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0007" x="482" y="1" width="480" height="571" frameX="-1" frameY="-1" frameWidth="482" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0008" x="482" y="1" width="480" height="571" frameX="-1" frameY="-1" frameWidth="482" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0009" x="482" y="1" width="480" height="571" frameX="-1" frameY="-1" frameWidth="482" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0010" x="962" y="1" width="481" height="570" frameX="-2" frameY="-1" frameWidth="483" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0011" x="962" y="1" width="481" height="570" frameX="-2" frameY="-1" frameWidth="483" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0012" x="962" y="1" width="481" height="570" frameX="-2" frameY="-1" frameWidth="483" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0013" x="962" y="1" width="481" height="570" frameX="-2" frameY="-1" frameWidth="483" frameHeight="572" rotated="false"/>
+	<SubTexture name="castle0014" x="962" y="1" width="481" height="570" frameX="-2" frameY="-1" frameWidth="483" frameHeight="572" rotated="false"/>
+	<SubTexture name="dude0000" x="1444" y="1" width="222" height="727" frameX="0" frameY="0" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0001" x="1444" y="1" width="222" height="727" frameX="0" frameY="0" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0002" x="1444" y="1" width="222" height="727" frameX="0" frameY="0" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0003" x="1444" y="1" width="222" height="727" frameX="0" frameY="0" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0004" x="1444" y="1" width="222" height="727" frameX="0" frameY="0" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0005" x="1667" y="1" width="219" height="728" frameX="-2" frameY="-1" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0006" x="1667" y="1" width="219" height="728" frameX="-2" frameY="-1" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0007" x="1667" y="1" width="219" height="728" frameX="-2" frameY="-1" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0008" x="1667" y="1" width="219" height="728" frameX="-2" frameY="-1" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0009" x="1667" y="1" width="219" height="728" frameX="-2" frameY="-1" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0010" x="1886" y="1" width="220" height="729" frameX="-2" frameY="0" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0011" x="1886" y="1" width="220" height="729" frameX="-2" frameY="0" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0012" x="1886" y="1" width="220" height="729" frameX="-2" frameY="0" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0013" x="1886" y="1" width="220" height="729" frameX="-2" frameY="0" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dude0014" x="1886" y="1" width="220" height="729" frameX="-2" frameY="0" frameWidth="223" frameHeight="729" rotated="false"/>
+	<SubTexture name="dummy0000" x="2107" y="1" width="232" height="625" frameX="0" frameY="0" frameWidth="232" frameHeight="626" rotated="false"/>
+	<SubTexture name="dummy0001" x="2107" y="1" width="232" height="625" frameX="0" frameY="0" frameWidth="232" frameHeight="626" rotated="false"/>
+	<SubTexture name="dummy0002" x="2107" y="1" width="232" height="625" frameX="0" frameY="0" frameWidth="232" frameHeight="626" rotated="false"/>
+	<SubTexture name="dummy0003" x="2107" y="1" width="232" height="625" frameX="0" frameY="0" frameWidth="232" frameHeight="626" rotated="false"/>
+	<SubTexture name="dummy0004" x="2107" y="1" width="232" height="625" frameX="0" frameY="0" frameWidth="232" frameHeight="626" rotated="false"/>
+	<SubTexture name="dummy0005" x="1" y="730" width="231" height="624" frameX="-1" frameY="-3" frameWidth="232" frameHeight="627" rotated="false"/>
+	<SubTexture name="dummy0006" x="1" y="730" width="231" height="624" frameX="-1" frameY="-3" frameWidth="232" frameHeight="627" rotated="false"/>
+	<SubTexture name="dummy0007" x="1" y="730" width="231" height="624" frameX="-1" frameY="-3" frameWidth="232" frameHeight="627" rotated="false"/>
+	<SubTexture name="dummy0008" x="1" y="730" width="231" height="624" frameX="-1" frameY="-3" frameWidth="232" frameHeight="627" rotated="false"/>
+	<SubTexture name="dummy0009" x="1" y="730" width="231" height="624" frameX="-1" frameY="-3" frameWidth="232" frameHeight="627" rotated="false"/>
+	<SubTexture name="dummy0010" x="232" y="730" width="231" height="622" frameX="-1" frameY="-4" frameWidth="232" frameHeight="626" rotated="false"/>
+	<SubTexture name="dummy0011" x="232" y="730" width="231" height="622" frameX="-1" frameY="-4" frameWidth="232" frameHeight="626" rotated="false"/>
+	<SubTexture name="dummy0012" x="232" y="730" width="231" height="622" frameX="-1" frameY="-4" frameWidth="232" frameHeight="626" rotated="false"/>
+	<SubTexture name="dummy0013" x="232" y="730" width="231" height="622" frameX="-1" frameY="-4" frameWidth="232" frameHeight="626" rotated="false"/>
+	<SubTexture name="dummy0014" x="232" y="730" width="231" height="622" frameX="-1" frameY="-4" frameWidth="232" frameHeight="626" rotated="false"/>
+	<SubTexture name="muffin0000" x="464" y="730" width="272" height="653" frameX="0" frameY="0" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0001" x="464" y="730" width="272" height="653" frameX="0" frameY="0" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0002" x="464" y="730" width="272" height="653" frameX="0" frameY="0" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0003" x="464" y="730" width="272" height="653" frameX="0" frameY="0" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0004" x="464" y="730" width="272" height="653" frameX="0" frameY="0" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0005" x="737" y="730" width="273" height="652" frameX="-1" frameY="-1" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0006" x="737" y="730" width="273" height="652" frameX="-1" frameY="-1" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0007" x="737" y="730" width="273" height="652" frameX="-1" frameY="-1" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0008" x="737" y="730" width="273" height="652" frameX="-1" frameY="-1" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0009" x="737" y="730" width="273" height="652" frameX="-1" frameY="-1" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0010" x="1011" y="730" width="271" height="651" frameX="-1" frameY="-2" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0011" x="1011" y="730" width="271" height="651" frameX="-1" frameY="-2" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0012" x="1011" y="730" width="271" height="651" frameX="-1" frameY="-2" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0013" x="1011" y="730" width="271" height="651" frameX="-1" frameY="-2" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="muffin0014" x="1011" y="730" width="271" height="651" frameX="-1" frameY="-2" frameWidth="274" frameHeight="653" rotated="false"/>
+	<SubTexture name="zona0000" x="1283" y="730" width="347" height="670"/>
+	<SubTexture name="zona0001" x="1283" y="730" width="347" height="670"/>
+	<SubTexture name="zona0002" x="1283" y="730" width="347" height="670"/>
+	<SubTexture name="zona0003" x="1283" y="730" width="347" height="670"/>
+	<SubTexture name="zona0004" x="1283" y="730" width="347" height="670"/>
+	<SubTexture name="zona0005" x="1630" y="730" width="346" height="666" frameX="0" frameY="-1" frameWidth="346" frameHeight="669" rotated="false"/>
+	<SubTexture name="zona0006" x="1630" y="730" width="346" height="666" frameX="0" frameY="-1" frameWidth="346" frameHeight="669" rotated="false"/>
+	<SubTexture name="zona0007" x="1630" y="730" width="346" height="666" frameX="0" frameY="-1" frameWidth="346" frameHeight="669" rotated="false"/>
+	<SubTexture name="zona0008" x="1630" y="730" width="346" height="666" frameX="0" frameY="-1" frameWidth="346" frameHeight="669" rotated="false"/>
+	<SubTexture name="zona0009" x="1630" y="730" width="346" height="666" frameX="0" frameY="-1" frameWidth="346" frameHeight="669" rotated="false"/>
+	<SubTexture name="zona0010" x="1977" y="730" width="344" height="668" frameX="-2" frameY="-1" frameWidth="346" frameHeight="669" rotated="false"/>
+	<SubTexture name="zona0011" x="1977" y="730" width="344" height="668" frameX="-2" frameY="-1" frameWidth="346" frameHeight="669" rotated="false"/>
+	<SubTexture name="zona0012" x="1977" y="730" width="344" height="668" frameX="-2" frameY="-1" frameWidth="346" frameHeight="669" rotated="false"/>
+	<SubTexture name="zona0013" x="1977" y="730" width="344" height="668" frameX="-2" frameY="-1" frameWidth="346" frameHeight="669" rotated="false"/>
+	<SubTexture name="zona0014" x="1977" y="730" width="344" height="668" frameX="-2" frameY="-1" frameWidth="346" frameHeight="669" rotated="false"/>
+</TextureAtlas>

@@ -7,7 +7,7 @@ color. De cada uno sale `assets/shared/images/sketch/<nombre>.png` (se ve tal cu
 encima) y, en `assets/shared/data/sketches.json`, `done` y `todo`: listas de trazos [x, y, x, y...] en px de la hoja, para puntuar y para el bot.
 Una imagen con varios dibujos sueltos se parte en `PARTS`, sin tocar la suya.
 Uno nuevo: dejar su .jpg o .png en esa carpeta, ejecutar esto y ponerlo en `song_extras.json` (y en `tools/song_extras.py`).
-Con `--arte`, ademas la hoja y los sonidos. Con un .png, una lamina con todos para verlos.
+Con `--arte`, ademas la hoja y los sonidos (los suyos, de art/raymond/sketch/sonidos/). Con un .png, una lamina con todos para verlos.
 """
 import json
 import math
@@ -15,8 +15,6 @@ import os
 import random
 import subprocess
 import sys
-import tempfile
-import wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -56,8 +54,9 @@ PARTS = {'icons': {'icon_vbuck': (0, 0, 512, 540), 'icon_reimu': (512, 0, 1024, 
                    'icon_lol': (512, 540, 752, 1024), 'icon_valorant': (752, 540, 1024, 1024)}}
 
 
-def sheet(path, part=None):
-    """La imagen del dibujo (o su trozo) puesta en la hoja (un png del tamano de la hoja) y sus trazos, ya en px de la hoja."""
+def sheet(path, part=None, smooth=False):
+    """La imagen del dibujo (o su trozo) puesta en la hoja (un png del tamano de la hoja) y sus trazos, ya en px de la hoja.
+    Con `smooth`, lo que se ve sale de la imagen encogida tal cual y no de los trazos: la letra pequena se lee (los dibujos del 27/12/2026)."""
     image = Image.open(path).convert('RGB')
     rgb = np.asarray(image.crop(part) if part else image).astype(int)
     high, low = rgb.max(2), rgb.min(2)
@@ -73,6 +72,10 @@ def sheet(path, part=None):
 
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     lines = {}
+    if smooth:
+        little = np.asarray(Image.fromarray(rgb.astype(np.uint8)).crop(box).resize((w, h), Image.LANCZOS)).astype(float)
+        strong, weak = little.max(2), little.min(2)
+        tint = np.clip((strong - weak - 14) / 40, 0, 1)[..., None]  # de tinta a rojo, segun lo que tenga de color
     for name, mask, ink in (('todo', color, TODO), ('done', black, DONE)):
         full = Image.fromarray((mask * 255).astype(np.uint8)).crop(box)
         if k < .7:
@@ -84,6 +87,10 @@ def sheet(path, part=None):
         placed.paste(one, (ox, oy))
         layer.alpha_composite(placed)
         lines[name] = [[(ox + x + .5, oy + y + .5) for x, y in s] for s in strokes(thin(small > .22))]
+    if smooth:
+        picture = np.dstack([np.array(DONE) * (1 - tint) + np.array(TODO) * tint, np.clip((250 - weak) / 150, 0, 1) * 255]).astype(np.uint8)
+        layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        layer.paste(Image.fromarray(picture, 'RGBA'), (ox, oy))
     return layer, lines['done'], ordered(lines['todo'])
 
 
@@ -164,39 +171,17 @@ def paper():
     out.save(os.path.join(IMAGES, 'paper.png'), optimize=True)
 
 
-def sound(name, data):
-    out = os.path.join(ROOT, 'assets', 'shared', 'sounds', 'sketch')
-    os.makedirs(out, exist_ok=True)
-    data = np.clip(data / max(1e-6, np.abs(data).max()) * .7, -1, 1)
-    with tempfile.TemporaryDirectory() as tmp:
-        path = os.path.join(tmp, 'a.wav')
-        with wave.open(path, 'wb') as w:
-            w.setnchannels(1)
-            w.setsampwidth(2)
-            w.setframerate(RATE)
-            w.writeframes((data * 32767).astype('<i2').tobytes())
-        subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', path, '-ac', '2', '-c:a', 'vorbis', '-strict', '-2', '-q:a', '5', os.path.join(out, name + '.ogg')], check=True)
-
-
-def tones(notes, each, tail):
-    out = np.zeros(int((len(notes) * each + tail) * RATE))
-    for i, f in enumerate(notes):
-        t = np.arange(int((each + tail) * RATE)) / RATE
-        note = (np.sin(2 * np.pi * f * t) + .35 * np.sin(4 * np.pi * f * t) + .12 * np.sin(6 * np.pi * f * t)) * np.exp(-t * 7) * np.minimum(1, t * 300)
-        at = int(i * each * RATE)
-        out[at:at + len(note)] += note[:len(out) - at]
-    return out
+# los de «Blank» (Frickbear's 3), que trajo el (27/12/2026): como se llaman en el juego y cuanto suben o bajan (dB) para sonar parejos
+SOUNDS = {'draw': ('dibujar-bucle', 15), 'good': ('enviar-correcto', -4), 'great': ('enviar-correcto-increible', 0),
+          'bad': ('enviar-incorrecto', -4), 'page': ('levantar-papel', 2)}
 
 
 def sounds():
-    rnd = np.random.default_rng(24)
-    t = np.arange(int(.8 * RATE)) / RATE
-    hiss = np.diff(rnd.normal(size=len(t) + 1))
-    flutter = np.clip(np.sin(2 * np.pi * (9 + 16 * t) * t), 0, 1) ** 2
-    thud = np.sin(2 * np.pi * 85 * t) * np.exp(-((t - .27) / .05) ** 2) * 3
-    sound('page', hiss * (.25 + flutter) * np.exp(-t * 4.5) + thud)
-    sound('good', tones([523.25, 659.25, 783.99, 1046.5], .085, .6))
-    sound('bad', tones([311.13, 261.63, 196.0], .16, .6))
+    out = os.path.join(ROOT, 'assets', 'shared', 'sounds', 'sketch')
+    os.makedirs(out, exist_ok=True)
+    for name, (file, gain) in SOUNDS.items():
+        subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', os.path.join(SOURCE, 'sonidos', file + '.wav'), '-af', 'volume=%ddB,alimiter=limit=0.9' % gain,
+                        '-ar', str(RATE), '-ac', '2', '-c:a', 'vorbis', '-strict', '-2', '-q:a', '5', os.path.join(out, name + '.ogg')], check=True)
 
 
 def main():
@@ -212,7 +197,7 @@ def main():
         if name in SKIP or kind.lower() not in ('.jpg', '.png'):
             continue
         for key, part in PARTS.get(name, {name: None}).items():
-            layers[key], done, todo = sheet(os.path.join(SOURCE, file), part)
+            layers[key], done, todo = sheet(os.path.join(SOURCE, file), part, name.startswith('meme_'))
             layers[key].save(os.path.join(IMAGES, key + '.png'), optimize=True)
             data[key] = {'image': 'sketch/' + key, 'art': True, 'done': flat(done), 'todo': flat(todo)}
             print(key, 'hecho', sum(len(s) // 2 for s in data[key]['done']) * STEP, 'px; por hacer', sum(len(s) // 2 for s in data[key]['todo']) * STEP, 'px')

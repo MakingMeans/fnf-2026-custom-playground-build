@@ -144,6 +144,7 @@ class SixKeys
 		if (!on && ms >= from)
 		{
 			on = true;
+			play.sawMechanic('6k');
 			play.keysArray = RempalagoStage.KEYS_6K.copy();
 			for (lane in 0...4) play.playerStrums.members[lane].playAnim('static'); // una tecla mantenida en el cambio ya no es de ese carril
 		}

@@ -1525,9 +1525,8 @@ class CrossedOutStage extends BaseStage
 	/** Si el ataque se esquiva: se ha pulsado, lo hace el bot (con `-nododge`, no) o lo hacen la carta o el bloque cafe. */
 	function dodgesIt():Bool
 	{
-		var alone:Bool = pressedSpace || (play.autoMechanics && !noDodge);
-		var dodged:Bool = alone || play.autoDodge();
-		if (!dodged || (!alone && play.cardDodgedLast)) play.attackHits++; // la carta esquiva sola, pero la mision lo cuenta
+		var dodged:Bool = pressedSpace || (play.autoMechanics && !noDodge) || play.autoDodge();
+		if (!dodged) play.attackHits++;
 		#if debug
 		trace('ESQUIVA $dodgeType a ${Math.round(Conductor.songPosition) / 1000}s: ${dodged ? 'si' : 'NO'}');
 		#end

@@ -55,6 +55,8 @@ class HexStage extends VSliceStage
 		if (ClientPrefs.data.shaders)
 		{
 			addRim(boyfriend, 'bf-old-glitcher', 6);
+			// el BF que vuelve de la parte de cable es otro (lo carga "Change Character"): el mismo borde, o sale sin la luz del escenario
+			for (other in play.boyfriendMap) if (other != boyfriend && other.curCharacter == boyfriend.curCharacter) addRim(other, 'bf-old-glitcher', 6);
 			addRim(gf, 'gf-old-glitcher', 4);
 		}
 		barsCam = new FlxCamera();

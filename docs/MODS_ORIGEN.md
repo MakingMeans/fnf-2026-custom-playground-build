@@ -117,6 +117,20 @@ o `HeatwaveStage`; nunca se copia el código tal cual ni se ejecuta el exe. Lo q
 - **No se ha tomado**: `localrotateX/Y/Z` (girar la fila en 3D: las notas largas se deforman y el recorte de las largas de Psych no lo aguanta), `sudden`/`receptorScroll`
   (cambian de qué lado vienen las notas), el movimiento de la ventana y los shaders de bloom y `warp` (ya hay cromática y cortes de imagen en `ScreenFx`).
 
+## Descargas del 27/12/2026
+
+| Carpeta | Mod | Qué se usa |
+|---|---|---|
+| `vocaloid-cover` | Vocaloid Cover 2.2.5 (Psych recompilado, sin firmar; revisado sin abrirlo: `PROPUESTA_VOCALOID_COVER.md`) | La canción *Happy Ending* (nodo 3 del Star Road) y sus iconos de Miku y Teto. Lo demás, descartado por él |
+| `animania060` | ANIMANIA! 0.6 de KerSive (GameBanana 563168; V-Slice propio, sin firmar; revisado sin abrirlo) | *Dad Battle* y *Winter Horrorland* (nodos 2 y 4 del Star Road) |
+
+**`animania060`** (843 MB): diez canciones (Tutorial, Bopeebo, Fresh, Dad Battle, Cocoa, Eggnog, Winter Horrorland, Manager, Phone Call y Test) en
+formato de V-Slice (`chart` y `metadata` aparte), con guiones por canción, personaje, escenario y módulo. Revisión ligera (27/12/2026): Defender no
+encontró nada (sin quitar nada); `Animania.exe` y `lime.ndll`, sin firma; `libvlc.dll` y `libvlccore.dll`, firmadas por VideoLAN e iguales a las de
+otros mods, como las 360 DLL de `plugins/`; sin guiones de sistema ni dobles extensiones; sus guiones no hacen nada peligroso. El exe lleva las
+direcciones de su repositorio (mira versión y noticias) y de GameJolt; **no se ha ejecutado**. No se subió nada a ninguna web. SHA-256 del exe:
+`6f17e89af5b734e9f0a0edac5814a9c63b422f195d6d5c38182db27390bf5314`.
+
 ## Canciones de cada mod descargado
 
 Sacado del listado de cada comprimido, sin descomprimir. ✔ = ya portada. ★ = estaba en sus sugerencias. Lo que eligió el

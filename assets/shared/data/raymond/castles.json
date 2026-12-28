@@ -2,17 +2,43 @@
 	"engine": [
 		[
 			"",
-			"This level seems kinda easy you know?"
+			"This level seems kinda easy, you know?"
 		],
 		[
 			"",
 			"Luckily for you, this old thing runs every trap in the castle. Let me turn it on for you."
 		]
 	],
+	"engine_race": [
+		[
+			"",
+			"This level seems kinda easy you know?"
+		],
+		[
+			"",
+			"I'm busy, so I made someone to keep you company."
+		]
+	],
+	"engine_race_again": [
+		[
+			"",
+			"This level seems kinda easy you know?"
+		],
+		[
+			"",
+			"You two have already met. She wouldn't stop asking."
+		]
+	],
+	"engine_order": [
+		[
+			"",
+			"...Just turn it on. Before I change my mind about you."
+		]
+	],
 	"fire": [
 		[
 			"",
-			"You keep getting back up, getting ahead of yourself?"
+			"You keep getting back up. Getting ahead of yourself?"
 		],
 		[
 			"",
@@ -31,6 +57,42 @@
 		[
 			"",
 			"Yeah, obviously I will!"
+		]
+	],
+	"suit_offer": [
+		[
+			"",
+			"She's an AI. I'm still training her."
+		],
+		[
+			"",
+			"She doesn't have a dress yet. You can pick one. See? I can be nice."
+		]
+	],
+	"suit_sure": [
+		[
+			"",
+			"That one? You're stuck with it until the end. Sure?"
+		]
+	],
+	"suit_hakurei": [
+		[
+			"",
+			"Huh. You two haven't met yet?"
+		],
+		[
+			"",
+			"That's weird. I had it all planned. There was a castle. And an entrance!"
+		],
+		[
+			"",
+			"You weren't supposed to meet her HERE."
+		]
+	],
+	"engine_remote": [
+		[
+			"",
+			"That's not how borrowing works."
 		]
 	]
 }

@@ -12,46 +12,52 @@
 	"bossTitle": "Tomboyish Girl in Love (Touhou 6: The Embodiment of Scarlet Devil)",
 	"bossAt": 56,
 	"waves": [
-		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
-		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
-		{"at": 7, "enemy": "fairy_green", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["S2_GRAVITY_NH"]},
-		{"at": 9, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 40], "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S2_SGRAVITY_NH"]},
-		{"at": 11.5, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 40], "count": 5, "gap": 0.5, "hp": 9, "patterns": ["S2_SGRAVITY_NH"]},
-		{"at": 14, "enemy": "bubblefairy", "path": "descend", "x": [128], "y": -16, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
-		{"at": 16, "enemy": "fairy_blue", "path": "straight", "x": [40, 216], "y": -16, "count": 4, "gap": 0.4, "hp": 12, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 19, "enemy": "icebutterfly", "path": "butterfly", "x": [128], "y": 310, "hp": 120, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_SECONDCIRCLE_NH", "S2_ICEBUTTERFLY_SNOWFLAKE_HL", "S2_ICEBUTTERFLY_GRAYBURST_NH"]},
-		{"at": 27, "enemy": "fairy_red", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S2_GRAVITY_NH"]},
-		{"at": 27, "enemy": "fairy_blue", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["S2_GRAVITY_NH"]},
-		{"at": 30.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
-		{"at": 32, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
-		{"at": 34, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 36, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["S2_FAIRY_AIMED_CYAN_NORMAL"]},
-		{"at": 39, "enemy": "icebutterfly", "path": "butterfly", "x": [70], "y": 310, "hp": 120, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_SECONDCIRCLE_NH", "S2_ICEBUTTERFLY_SNOWFLAKE_HL", "S2_ICEBUTTERFLY_GRAYBURST_NH"]},
-		{"at": 41, "enemy": "icebutterfly", "path": "butterfly", "x": [186], "y": 310, "hp": 120, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_SECONDCIRCLE_NH", "S2_ICEBUTTERFLY_SNOWFLAKE_HL", "S2_ICEBUTTERFLY_GRAYBURST_NH"]},
-		{"at": 48, "enemy": "bubblefairy", "path": "descend", "x": [60, 196], "y": -16, "count": 2, "gap": 0.6, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
-		{"at": 50, "enemy": "fairy_green", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["S2_SGRAVITY_NH"]}
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["SH3_FAN"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 9, "patterns": ["SH3_FAN"]},
+		{"at": 7, "enemy": "fairy_green", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["SH3_RING"]},
+		{"at": 9, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [25, 40], "count": 5, "gap": 0.5, "hp": 9, "patterns": ["SH3_RING"]},
+		{"at": 11.5, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [25, 40], "count": 5, "gap": 0.5, "hp": 9, "patterns": ["SH3_PAIR"]},
+		{"at": 14, "enemy": "bubblefairy", "path": "descend", "x": [128], "y": -16, "hp": 26, "patterns": ["SH3_SPLASH"]},
+		{"at": 16, "enemy": "fairy_blue", "path": "straight", "x": [40, 216], "y": -16, "count": 4, "gap": 0.4, "hp": 12, "patterns": ["SH3_PAIR"]},
+		{"at": 19, "enemy": "icebutterfly", "path": "butterfly", "x": [128], "y": 310, "hp": 120, "patterns": ["SH3_WINGS"]},
+		{"at": 27, "enemy": "fairy_red", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH3_ARCH"]},
+		{"at": 27, "enemy": "fairy_blue", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH3_ARCH"]},
+		{"at": 30.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH3_BLOOM"]},
+		{"at": 32, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["SH3_FAN"]},
+		{"at": 34, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["SH3_FAN"]},
+		{"at": 36, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["SH3_RING"]},
+		{"at": 39, "enemy": "icebutterfly", "path": "butterfly", "x": [70], "y": 310, "hp": 120, "patterns": ["SH3_WINGS"]},
+		{"at": 41, "enemy": "icebutterfly", "path": "butterfly", "x": [186], "y": 310, "hp": 120, "patterns": ["SH3_WINGS"]},
+		{"at": 48, "enemy": "bubblefairy", "path": "descend", "x": [60, 196], "y": -16, "count": 2, "gap": 0.6, "hp": 26, "patterns": ["SH3_SPLASH"]},
+		{"at": 50, "enemy": "fairy_green", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["SH3_RING"]}
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "confident", "text": "Halt! You stand before the strongest!"},
-			{"who": "player", "face": "neutral", "text": "Where? I only see a fairy."},
-			{"who": "boss", "face": "angry", "text": "I froze this whole cave myself! Count the crystals! All nine!"},
-			{"who": "player", "face": "confident", "text": "There are way more than nine."},
-			{"who": "boss", "face": "confident", "text": "Nine is the biggest number. Everyone knows that."},
-			{"who": "player", "face": "neutral", "text": "...I'll make this quick."}
+			{"who": "boss", "face": "confident", "text": "Stop! This cave is closed! I closed it! With ice!"},
+			{"who": "player", "face": "neutral", "text": "It's a cave. It was cold before you got here."},
+			{"who": "boss", "face": "angry", "text": "It was only a LITTLE cold! I did the important part!"},
+			{"who": "player", "face": "confused", "text": "And the bats?"},
+			{"who": "boss", "face": "happy", "text": "Frozen! The water? Frozen! My lunch? Also frozen!"},
+			{"who": "player", "face": "worried", "text": "...Have you eaten today?"},
+			{"who": "boss", "face": "worried", "text": "It's very hard. The lunch, I mean."},
+			{"who": "player", "face": "confident", "text": "Thaw the path and I'll buy you something."},
+			{"who": "boss", "face": "determined", "text": "The strongest can't be bribed! ...What kind of something?"}
 		],
 		"marisa": [
-			{"who": "boss", "face": "confident", "text": "A witch! Perfect. I need a witness to my strongness!"},
-			{"who": "player", "face": "confident", "text": "Sure. Do the frog thing again."},
-			{"who": "boss", "face": "angry", "text": "That was ONE time!"},
-			{"who": "player", "face": "happy", "text": "Alright, alright. Show me what ya got, baka."},
-			{"who": "boss", "face": "angry", "text": "Who are you calling baka?! I'll freeze you into a frog!"}
+			{"who": "boss", "face": "confident", "text": "Ha! You walked right into my trap, witch!"},
+			{"who": "player", "face": "confused", "text": "What trap? I slipped on the way in, that's all."},
+			{"who": "boss", "face": "happy", "text": "That's the trap!"},
+			{"who": "player", "face": "happy", "text": "Huh. Not bad, actually."},
+			{"who": "boss", "face": "surprised", "text": "R-really? Nobody ever says that."},
+			{"who": "player", "face": "confident", "text": "Sure. So, what's part two of the plan?"},
+			{"who": "boss", "face": "confused", "text": "...There's a part two?"},
+			{"who": "player", "face": "determined", "text": "There is now. It's called dodgin', ze!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 420, "time": 30, "drift": 40, "every": 7, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["CIRNO_ICE_HELIX_H", "CIRNO_ICE_HELIX_CW_H"]},
-		{"bar": 0, "name": "Ice Sign \"Icicle Homing Missile\"", "hp": 420, "time": 40, "drift": 50, "every": 7, "drops": {"point": 3, "bomb": 1}, "patterns": ["CIRNO_AIMED_ICECUBES_H", "CIRNO_CIRCLE_CRISTALS_H", "CIRNO_SIMPLE_CIRCLE_H"]},
-		{"bar": 1, "hp": 420, "time": 35, "drift": 40, "every": 2.2, "drops": {"point": 4}, "patterns": ["CIRNO_GRAVITY_ICECUBES_H", "CIRNO_BLUE_CIRCLE_H", "CIRNO_SPECIAL_SPREAD_H"]},
-		{"bar": 1, "name": "Frost Sign \"Lattice of Winter\"", "hp": 480, "time": 45, "drift": 40, "every": 3, "drops": {"point": 5, "bomb": 1}, "cycle": [["DM_CIRNO_LATTICE_A", "DM_CIRNO_LATTICE_B", "DM_CIRNO_LATTICE_SNOW"], ["DM_CIRNO_LATTICE_A", "DM_CIRNO_LATTICE_CUBES", "DM_CIRNO_LATTICE_SNOW"]], "cycleTime": 5, "patterns": ["DM_CIRNO_LATTICE_A", "DM_CIRNO_LATTICE_B", "DM_CIRNO_LATTICE_SNOW", "DM_CIRNO_LATTICE_CUBES"]}
+		{"bar": 0, "hp": 340, "time": 30, "drift": 46, "every": 2.7, "moveAt": 1.75, "keep": true, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["SH3_SPRAY", "SH3_HAIL"]},
+		{"bar": 0, "name": "Ice Sign \"Nobody Leaves Without an Icicle\"", "hp": 360, "time": 36, "drift": 44, "every": 2.86, "moveAt": 1.6, "keep": true, "drops": {"point": 3, "bomb": 1}, "patterns": ["SH3_ICICLES", "SH3_SNOWFALL", "SH3_FLAKES"]},
+		{"bar": 1, "hp": 360, "time": 32, "drift": 40, "every": 3.8, "moveAt": 2.0, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH3_CUBES", "SH3_RINGS"]},
+		{"bar": 1, "name": "Frost Sign \"Window With a Terrible View\"", "hp": 420, "time": 42, "drift": 40, "every": 6.38, "moveAt": 4.6, "frost": {"every": 6.38, "at": 3.9, "time": 1.0, "to": 54}, "keep": true, "drops": {"point": 5, "bomb": 1}, "patterns": ["SH3_WINDOW", "SH3_STARFLAKE"]}
 	]
 }

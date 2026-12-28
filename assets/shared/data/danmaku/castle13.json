@@ -13,46 +13,50 @@
 	"power": 4,
 	"bossAt": 42,
 	"waves": [
-		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["S3_FAIRY_AIMED_GREEN_L"]},
-		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["S3_FAIRY_AIMED_GREEN_L"]},
-		{"at": 8, "enemy": "fairycannon", "path": "cannon", "x": [50, 128, 206], "y": -20, "count": 3, "gap": 0, "patterns": ["S3_FAIRYCANNON_FIRE_L"]},
-		{"at": 13, "enemy": "spinning_blue", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.3, "stop": [0, 70], "patterns": ["S2_SPINNING_JELLY_CIRCLE_L"]},
-		{"at": 17, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
-		{"at": 21, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["S1_SPIRAL_BALL_RED_3"]},
-		{"at": 25, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 32, "patterns": ["S3_BUBBLEFAIRY_L"]},
-		{"at": 29, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["S3_CIRCLE_BALL_GREEN_L"]},
-		{"at": 31, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["S3_CIRCLE_BALL_PURPLE_L"]},
-		{"at": 34, "enemy": "spirit_blue", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_LUNA"]}
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["SH13_FAN"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["SH13_FAN"]},
+		{"at": 8, "enemy": "fairycannon", "path": "cannon", "x": [50, 128, 206], "y": -20, "count": 3, "gap": 0, "patterns": ["SH13_CANNON"]},
+		{"at": 13, "enemy": "spinning_blue", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.3, "stop": [0, 70], "patterns": ["SH13_SPIN"]},
+		{"at": 17, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["SH13_LOTUS"]},
+		{"at": 21, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["SH13_COIL"]},
+		{"at": 25, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 32, "patterns": ["SH13_SPLASH"]},
+		{"at": 29, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH13_RING"]},
+		{"at": 31, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH13_RING"]},
+		{"at": 34, "enemy": "spirit_blue", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["SH13_COIL"]}
 	],
 	"midboss": {"at": 20.3, "boss": "meiling", "name": "Hong Meiling", "color": "#5CE070", "phases": [
-		{"bar": 0, "hp": 420, "time": 32, "drift": 60, "every": 3.2, "cycle": [["S3_MEILING_BOSS_P5_RING_RED", "S3_MEILING_BOSS_P5_RING_PURPLE", "S3_MEILING_BOSS_P5_RING_BLUE", "S3_MEILING_BOSS_P5_RING_CYAN", "S3_MEILING_BOSS_P5_RING_GREEN", "S3_MEILING_BOSS_P5_RING_YELLOW", "S3_MEILING_BOSS_P5_RING_ORANGE", "S3_MEILING_BOSS_P5_BALL_N"], ["S3_MEILING_BOSS_P5_RING_REV_RED", "S3_MEILING_BOSS_P5_RING_REV_PURPLE", "S3_MEILING_BOSS_P5_RING_REV_BLUE", "S3_MEILING_BOSS_P5_RING_REV_CYAN", "S3_MEILING_BOSS_P5_RING_REV_GREEN", "S3_MEILING_BOSS_P5_RING_REV_YELLOW", "S3_MEILING_BOSS_P5_RING_REV_ORANGE", "S3_MEILING_BOSS_P5_BALL_N"]], "cycleTime": 1.4, "drops": {"point": 4}, "patterns": ["S3_MEILING_BOSS_P5_RING_RED", "S3_MEILING_BOSS_P5_RING_PURPLE", "S3_MEILING_BOSS_P5_RING_BLUE", "S3_MEILING_BOSS_P5_RING_CYAN", "S3_MEILING_BOSS_P5_RING_GREEN", "S3_MEILING_BOSS_P5_RING_YELLOW", "S3_MEILING_BOSS_P5_RING_ORANGE", "S3_MEILING_BOSS_P5_BALL_N", "S3_MEILING_BOSS_P5_RING_REV_RED", "S3_MEILING_BOSS_P5_RING_REV_PURPLE", "S3_MEILING_BOSS_P5_RING_REV_BLUE", "S3_MEILING_BOSS_P5_RING_REV_CYAN", "S3_MEILING_BOSS_P5_RING_REV_GREEN", "S3_MEILING_BOSS_P5_RING_REV_YELLOW", "S3_MEILING_BOSS_P5_RING_REV_ORANGE"]}
+		{"bar": 0, "name": "Color Sign \"Overtime in Seven Shades\"", "hp": 380, "time": 32, "drift": 60, "every": 4.2, "moveAt": 2.0, "keep": true, "drops": {"point": 4}, "patterns": ["SH13_COLORS", "SH13_KICK"]}
 	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "confident", "text": "Halt! Only authorized shrine maidens past this point!"},
-			{"who": "player", "face": "neutral", "text": "I am a shrine maiden."},
-			{"who": "boss", "face": "confused", "text": "Oh. ...Are you authorized?"},
-			{"who": "player", "face": "confident", "text": "Yes."},
-			{"who": "boss", "face": "happy", "text": "Okay! Go right... wait. Satori said you would say that."},
-			{"who": "player", "face": "worried", "text": "What is that thing on your arm?"},
-			{"who": "boss", "face": "confident", "text": "The third leg! It is for people who say that!"}
+			{"who": "boss", "face": "confident", "text": "Caution! Caution! Step behind the yellow line!"},
+			{"who": "player", "face": "neutral", "text": "There is no yellow line."},
+			{"who": "boss", "face": "confused", "text": "It melted."},
+			{"who": "player", "face": "worried", "text": "The floor is melting too."},
+			{"who": "boss", "face": "happy", "text": "That means it's working! Want to press the button?"},
+			{"who": "player", "face": "confused", "text": "What does the button do?"},
+			{"who": "boss", "face": "neutral", "text": "I pressed it and forgot to look."},
+			{"who": "player", "face": "angry", "text": "Turn it off. Now."},
+			{"who": "boss", "face": "surprised", "text": "There's an OFF?! You're trying to trick me!"}
 		],
 		"marisa": [
-			{"who": "boss", "face": "happy", "text": "Visitor! Do you want to see me make a sun?"},
-			{"who": "player", "face": "surprised", "text": "Indoors?!"},
-			{"who": "boss", "face": "confident", "text": "It's a very small one! It only melts mountains."},
-			{"who": "player", "face": "happy", "text": "...Can ya teach me that?"},
-			{"who": "boss", "face": "confused", "text": "Um. First you swallow a god. Then I forget."},
-			{"who": "player", "face": "confident", "text": "I'll just take the reactor home, then."},
-			{"who": "boss", "face": "angry", "text": "No taking the reactor! That's rule one! And two!"}
+			{"who": "boss", "face": "happy", "text": "Hi! I'm in charge of the sun! What do you do?"},
+			{"who": "player", "face": "confident", "text": "I'm in charge o' lasers."},
+			{"who": "boss", "face": "surprised", "text": "We should have lunch!"},
+			{"who": "player", "face": "happy", "text": "Is there lunch down here?"},
+			{"who": "boss", "face": "neutral", "text": "There was. It's a shadow on the wall now."},
+			{"who": "player", "face": "worried", "text": "...How hot does this thing get?"},
+			{"who": "boss", "face": "confident", "text": "The numbers stop at some point. It keeps going!"},
+			{"who": "player", "face": "determined", "text": "My kinda power! Let's see whose is bigger, ze!"},
+			{"who": "boss", "face": "happy", "text": "Mine! It's a STAR! That's the biggest size they make!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 440, "time": 30, "drift": 50, "every": 4.5, "cycle": [["DM_UTSUHO_ARMS_CW", "DM_UTSUHO_SUN_AIM"], ["DM_UTSUHO_ARMS_CCW", "DM_UTSUHO_SUN_AIM"]], "cycleTime": 4.5, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["DM_UTSUHO_ARMS_CW", "DM_UTSUHO_SUN_AIM", "DM_UTSUHO_ARMS_CCW"]},
-		{"bar": 0, "name": "Fusion Sign \"Small Sun, Big Mistake\"", "hp": 520, "time": 40, "at": [128, 60], "drops": {"point": 3, "life": 1}, "patterns": ["DM_UTSUHO_SUNS", "DM_UTSUHO_FLARE"]},
-		{"bar": 1, "hp": 460, "time": 32, "drift": 55, "every": 7, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["DM_UTSUHO_VOLLEY", "DM_UTSUHO_SUN_RAIN"]},
-		{"bar": 1, "name": "Atomic Sign \"Core Temperature Rising\"", "hp": 560, "time": 44, "at": [128, 50], "drops": {"point": 3, "bomb": 1}, "patterns": ["DM_UTSUHO_RODS", "DM_UTSUHO_HEAT"]},
-		{"bar": 2, "name": "Hell Sign \"Everything Falls Into the Furnace\"", "hp": 580, "time": 45, "at": [128, 60], "drops": {"point": 3, "life": 1}, "patterns": ["DM_UTSUHO_DRILL", "DM_UTSUHO_CORE"]},
-		{"bar": 3, "name": "Sun Sign \"Someone Left the Sun On\"", "hp": 600, "time": 50, "move": "stops", "stops": [[128, 60], [84.5, 60], [128, 60], [171.5, 60]], "every": 3, "cycle": [["DM_UTSUHO_BOUNCE", "DM_UTSUHO_RAYS"], ["DM_UTSUHO_BOUNCE", "DM_UTSUHO_PROMINENCE"]], "cycleTime": 6, "drops": {"point": 5, "life": 1}, "patterns": ["DM_UTSUHO_BOUNCE", "DM_UTSUHO_RAYS", "DM_UTSUHO_PROMINENCE"]}
+		{"bar": 0, "hp": 390, "time": 30, "drift": 50, "every": 2.78, "moveAt": 2.1, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH13_SPARKS", "SH13_FIREBALL"]},
+		{"bar": 0, "name": "Fusion Sign \"Somebody Fed the Sun\"", "hp": 450, "time": 38, "drift": 36, "every": 7.2, "moveAt": 3.0, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH13_SUNLETS", "SH13_FEEDING"]},
+		{"bar": 1, "hp": 410, "time": 30, "drift": 50, "every": 4.2, "moveAt": 1.6, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH13_ERUPTION", "SH13_ASH"]},
+		{"bar": 1, "name": "Reactor Sign \"Please Do Not Lean on the Rods\"", "hp": 480, "time": 42, "at": [128, 56], "drops": {"point": 3, "bomb": 1}, "patterns": ["SH13_RODS", "SH13_HEAT", "SH13_STEAM"]},
+		{"bar": 2, "name": "Furnace Sign \"Every Road Ends at the Chimney\"", "hp": 500, "time": 42, "at": [128, 64], "drops": {"point": 3, "life": 1}, "patterns": ["SH13_INTAKE", "SH13_EXHAUST"]},
+		{"bar": 3, "name": "Sun Sign \"The Day Nobody Turned Off\"", "hp": 540, "time": 50, "drift": 40, "every": 5.68, "moveAt": 1.9, "pull": {"force": 34}, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH13_LOOSE_SUNS", "SH13_FLARES", "SH13_NOON"]}
 	]
 }

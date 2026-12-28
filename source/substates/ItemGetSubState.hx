@@ -76,25 +76,26 @@ class ItemGetSubState extends MusicBeatSubstate
 		var y:Float = 262;
 		add(UndertaleUI.box(x, y, WIDTH, HEIGHT));
 		var info:ItemInfo = Items.info(item);
-		var title:String = '* You found a NOTE!';
-		var body:String = '  It says: $item\n  Maybe it\'s some kind of code...';
+		var said:String = 'got_note';
+		var name:String = item;
 		if (from == KEY)
 		{
-			title = '* You got the ${Items.keyInfo(item).name.toUpperCase()}!';
-			body = '  It\'s a KEY ITEM: it takes no room.\n  You will find it in the inventory.';
+			said = 'got_key';
+			name = Items.keyInfo(item).name;
 		}
 		else if (!note)
 		{
-			title = got ? '* You got ${info.name.toUpperCase()}!' : '* Your pockets are full!';
-			body = got
-				? '  It\'s in your inventory.'
-				: '  ${info.name} will wait for\n  you here. Make some room.';
+			said = got ? 'got_item' : 'got_full';
+			name = info.name;
 		}
 		if (from == Items.YOSHI_EGG)
 		{
-			title = '* Your YOSHI EGG hatched!';
-			body = '  A ${info.name.toUpperCase()} came out of it.\n  It\'s in your inventory.';
+			said = 'got_egg';
+			name = info.name;
 		}
+		var holes:Map<String, String> = ['ITEM' => name, 'LOUD' => name.toUpperCase()];
+		var title:String = '* ' + backend.GameLines.at(said, 0, holes);
+		var body:String = backend.GameLines.boxed(said, 1, holes);
 		add(UndertaleUI.item(x + 34, y + 58, note ? 'note' : item, 5));
 		add(UndertaleUI.text(x + 144, y + 26, 560, title, UndertaleUI.YELLOW));
 		add(UndertaleUI.text(x + 144, y + 66, 560, body));
@@ -113,8 +114,8 @@ class ItemGetSubState extends MusicBeatSubstate
 	function buildGrid()
 	{
 		add(UndertaleUI.box(200, 20, 880, 100));
-		add(UndertaleUI.text(200, 38, 880, 'YOUR POCKETS ARE FULL!', UndertaleUI.YELLOW, CENTER, 32, UndertaleUI.HUD_FONT));
-		add(UndertaleUI.text(200, 82, 880, 'Keep the new item by dropping one of yours.', FlxColor.WHITE, CENTER, 16));
+		add(UndertaleUI.text(200, 38, 880, backend.GameLines.at('bag_full', 0), UndertaleUI.YELLOW, CENTER, 32, UndertaleUI.HUD_FONT));
+		add(UndertaleUI.text(200, 82, 880, backend.GameLines.at('bag_full', 1), FlxColor.WHITE, CENTER, 16));
 		add(UndertaleUI.box(200, 134, 880, 290));
 
 		for (i in 0...9)
@@ -159,19 +160,19 @@ class ItemGetSubState extends MusicBeatSubstate
 		if (confirming)
 		{
 			var dropped:ItemInfo = Items.info(bag[cur].id);
-			put(UndertaleUI.text(230, 454, 820, 'Drop ${dropped.name.toUpperCase()} and take the ${prize.name.toUpperCase()}?', FlxColor.WHITE));
+			put(UndertaleUI.text(230, 454, 820, backend.GameLines.at('bag_full', 2, ['MINE' => dropped.name.toUpperCase(), 'LOUD' => prize.name.toUpperCase()]), FlxColor.WHITE));
 			put(UndertaleUI.text(290, 540, 340, 'YES, DROP IT', confirmYes ? UndertaleUI.YELLOW : FlxColor.WHITE));
 			put(UndertaleUI.text(660, 540, 400, 'NO, LEAVE THE PRIZE', confirmYes ? FlxColor.WHITE : UndertaleUI.YELLOW));
 			var mark:FlxSprite = put(UndertaleUI.heart(2));
 			mark.setPosition(confirmYes ? 250 : 620, 548);
-			put(UndertaleUI.text(230, 590, 820, 'What you drop is gone for good. The prize can also wait for you at the node.', UndertaleUI.GRAY, LEFT, 16));
+			put(UndertaleUI.text(230, 590, 820, backend.GameLines.at('bag_full', 3), UndertaleUI.GRAY, LEFT, 16));
 			return;
 		}
 		if (cur == 8)
 		{
 			put(UndertaleUI.text(230, 454, 820, 'PRIZE: ${prize.name.toUpperCase()}', UndertaleUI.YELLOW));
 			put(UndertaleUI.text(230, 494, 820, prize.text));
-			put(UndertaleUI.text(230, 588, 820, 'Pick it to leave it here for later.', UndertaleUI.GRAY, LEFT, 16));
+			put(UndertaleUI.text(230, 588, 820, backend.GameLines.at('bag_full', 4), UndertaleUI.GRAY, LEFT, 16));
 		}
 		else
 		{

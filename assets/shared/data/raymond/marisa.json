@@ -1,4 +1,92 @@
 {
+	"meet_uprising": [
+		[
+			"",
+			"Name's MariSAD! It's like Marisa, but sad.",
+			"",
+			"front"
+		],
+		[
+			"",
+			"...",
+			"",
+			"cry"
+		],
+		[
+			"",
+			"...Pfft, just kiddin'! I ain't been sad a day in my life, ze!",
+			"laugh",
+			"point"
+		],
+		[
+			"",
+			"Well, I've only been alive for three days.",
+			"",
+			"front"
+		]
+	],
+	"meet_hakurei": [
+		[
+			"",
+			"Name's MariSAD! It's like Marisa, but sad.",
+			"",
+			"front"
+		],
+		[
+			"",
+			"...",
+			"",
+			"cry"
+		],
+		[
+			"",
+			"...Pfft, just kiddin'! I ain't been sad a day in my life, ze!",
+			"laugh",
+			"point"
+		],
+		[
+			"",
+			"Raymond built me. She was runnin' low on friends.",
+			"",
+			"front"
+		]
+	],
+	"meet_again": [
+		[
+			"",
+			"You again! I've been practicin'.",
+			"",
+			"point"
+		],
+		[
+			"",
+			"N-not that I needed to. I just had a free night.",
+			"",
+			"front"
+		]
+	],
+	"meet_after": [
+		[
+			"",
+			"Oh, it's you. The one who jumps on people.",
+			"",
+			"idle"
+		],
+		[
+			"",
+			"I ain't mad. I just remember every single one. Race ya, ze!",
+			"",
+			"point"
+		]
+	],
+	"engine_go": [
+		[
+			"",
+			"First one through the door wins. No cryin', ze!",
+			"",
+			"point"
+		]
+	],
 	"race_challenge": [
 		[
 			"",
@@ -26,17 +114,113 @@
 		],
 		[
 			"",
-			"Ready? Try to keep up kiddo!",
+			"Ready? Try to keep up, kiddo!",
 			"",
 			"point"
 		]
 	],
 	"race_lost": [
-		"Oops. I won GG EZ.",
+		"Oops. I won. GG EZ.",
 		"You're too slow! I even stopped to wait for you.",
-		"I'd say sorry, but I nah.",
+		"I'd say sorry, but nah.",
 		"Don't cry. Maybe you'll get another chance!",
 		"Good race! Well, mine was.",
 		"Were you looking at the scenery?"
+	],
+	"boss_take": [
+		[
+			"",
+			"Oh, this switch? I'm borrowin' it.",
+			"",
+			"lift"
+		]
+	],
+	"boss_start": [
+		[
+			"",
+			"Ya beat me at the castle. Ya beat me at the shrine.",
+			"",
+			"idle"
+		],
+		[
+			"",
+			"I ain't mad! I just wrote it down. Twice. In red.",
+			"",
+			"front"
+		],
+		[
+			"",
+			"Today I'm puttin' ya in your place, ze!",
+			"",
+			"point"
+		]
+	],
+	"boss_beaten": [
+		[
+			"",
+			"...Okay. That one was practice.",
+			"",
+			"burnt"
+		],
+		[
+			"",
+			"...",
+			"",
+			"cry?"
+		],
+		[
+			"",
+			"Best two outta three? Hey! Where are ya goin'?!"
+		]
+	],
+	"remote_take": [
+		[
+			"",
+			"Hey, landlady! I borrowed your remote.",
+			"",
+			"point"
+		]
+	],
+	"remote_keep": [
+		[
+			"",
+			"I'll give it back when I die!",
+			"laugh",
+			"front"
+		]
+	],
+	"boss_start_score": [
+		[
+			"",
+			"{N} races, and I won {M}. I counted.",
+			"",
+			"front"
+		],
+		[
+			"",
+			"Now let's see how ya do when the finish line hits back!",
+			"",
+			"point"
+		]
+	],
+	"boss_retry": [
+		"Back already? I didn't even finish my mushroom.",
+		"That's {N} for me. Want me to go easy? ...Too bad!",
+		"Again? I ain't even warmed up!",
+		"Ya came back. I like that. Still gonna win."
+	],
+	"boss_got": [
+		"Gotcha!",
+		"Too slow!",
+		"That one's goin' in my notebook.",
+		"Borrowed your heart, ze!"
+	],
+	"boss_eat": [
+		"Mmm. Borrowed health!",
+		"Finders keepers!"
+	],
+	"boss_half": [
+		"Hey! Watch the hat!",
+		"Okay. No more holdin' back!"
 	]
 }

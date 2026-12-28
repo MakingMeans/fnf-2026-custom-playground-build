@@ -130,6 +130,10 @@ def flames():
         stops = [(0.0, (60, 0, 8, 0)), (0.12, (120, 6, 14, 130)), (0.3, (205, 26, 22, 220)), (0.52, (248, 96, 26, 240)), (0.78, (255, 188, 60, 248)), (1.1, (255, 246, 190, 255))]
         pos = [s[0] for s in stops]
         rgba = np.stack([np.interp(heat, pos, [s[1][c] for s in stops]) for c in range(4)], axis=-1)
+        # arriba del todo, a nada (salian cortadas en plano), y vacias la primera y la ultima fila: al suavizar, el borde de un fotograma
+        # cogia el del de al lado y se veia una linea fina alrededor de la pantalla (Gospel; el usuario, 27/12/2026)
+        rgba[..., 3] *= np.clip((np.arange(h) - 1) / 22, 0, 1)[:, None]
+        rgba[-1, :, 3] = 0
         sheet.paste(Image.fromarray(rgba.astype(np.uint8), 'RGBA'), (0, f * h))
     save(sheet, 'w4/flames.png')
 

@@ -26,12 +26,12 @@ No escribe nada en la partida. Lee el mundo (`OverworldData.loadCached`), lo sup
   vecinos ya visitados); en medio, los niveles (12 filas, se desplaza); abajo, lo que pide cada estrella del elegido, su premio y el récord del remix.
 - Columnas: nombre con su icono, estrellas (llenas o vacías), mejor puntuación, precisión, menos fallos y premio. Con cinco estrellas (Silly Billy, 23/12/2026) van más juntas, y abajo los huecos entre misiones se encogen para que quepan.
 - **Iconos** (corrección del usuario, 20/12/2026): los de la barra de vida del rival, los que usaba el Freeplay antes de las portadas
-  (`HealthIcon`). Sin icono propio (las de Vocaloid, `face` o ninguno): el de Miku de Project Funkin' (`pf-miku`); las doce que son sobre todo de Teto llevan el de Akage (`akage-teto`, desde su semana; lista `TETO_SONGS` de `tools/ports/vocaloid.py`; decisión del usuario, 24/12/2026: antes, el de Yararara, que ahora solo lleva Yararara). Los interruptores, su dibujo del mapa.
+  (`HealthIcon`). Sin icono propio (las de Vocaloid, `face` o ninguno): el de Miku (`ong-miku`). Las canciones de Teto (`akage-teto` en su semana: las de `TETO_SONGS` de `tools/ports/vocaloid.py` y Akage) llevan `ong-teto`, y las de `pf-miku`, `ong-miku`: los dos iconos son de «Happy Ending», del mod `vocaloid-cover`, y solo cambian en esta lista (la barra de vida sigue igual; usuario, 27/12/2026). Yararara conserva el suyo. Los interruptores, su dibujo del mapa.
 - **Interruptores** (corrección del usuario): una estrella, la de pulsarlo («Press the switch»), y PRESSED o `---`.
 - **Para el P-Balloon** (decisión del usuario, 20/12/2026; `items.md`): la misma pantalla con `onPick`. En la cabecera de la lista, a la izquierda, «PICK A LEVEL TO FLY TO»;
   el nodo donde está BF lleva «(HERE)». Aceptar en un nivel abierto que no sea ese lo elige (BF vuela allí sin entrar); en uno cerrado o en el
   suyo, el sonido de error. Volver la cierra sin elegir y el globo se queda. Solo se puede elegir un nivel al que BF ya puede llegar andando (`MapRoute.reached`, 25/12).
-- **Premio** (corrección del usuario): la carta, el objeto, la nota o el camino secreto, con su color si ya se tiene y oscurecido si no; sin «GOT!».
+- **Premio** (corrección del usuario): la carta, el objeto, la nota o el camino secreto, con su color si ya se tiene y oscurecido si no; sin «GOT!». Si un nivel da algo **y** abre un camino (*Crucify*, *Scarlet*, *The Uprising*), salen los dos dibujos, y el renglón de abajo nombra los dos (27/12/2026). Los key items también salen, y la nota dice «Beat it», que es cuando se da.
 - Un nivel que no está abierto ni superado sale como `? ? ?`.
 - **ENTER sobre un nivel** (21/12/2026) lo abre en el menú previo, solo para mirarlo (`pre-song-menu.md`, `viewOnly`): sin PLAY, con su récord y precisión. Sobre un
   `? ? ?` suena el «no se puede»; sobre un interruptor no hace nada (no tienen menú previo). Volver o la tecla L cierran la lista. En la cabecera, a la izquierda, `[ENTER] VIEW LEVEL`.
@@ -60,6 +60,8 @@ No escribe nada en la partida. Lee el mundo (`OverworldData.loadCached`), lo sup
 
 | Fecha | Cambio |
 |---|---|
+| 28/12/2026 | La dificultad media del mundo, en la cabecera, con su barra de colores (él). Comprobado que no tapa nada, tampoco en W1 y W13, las listas más largas |
+| 27/12/2026 | Miku y Teto, con los iconos de «Happy Ending» |
 | 25/12/2026 | La letra pequeña pasa de 16 a 24 px donde cabe (`SMALL`); se abre también desde el mapa (`world-map.md`), con L sobre un mundo |
 | 22/12/2026 | Cuenta la estrella «Beat the danmaku» de los castillos sin cambios en el código (primera de sus estrellas, `describe` y `hasStar` la leen solos) |
 | 21/12/2026 | ENTER mira el nivel (menú previo sin PLAY), los interruptores al final y la lista de tuberías de W0, solo de consulta |

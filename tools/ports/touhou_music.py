@@ -10,7 +10,7 @@ TH06 es distinto: cada pista es un wav suelto (bgm/), con el principio y el fina
 lo que el wav trae despues del final del bucle no se usa.
 
 Que pista es cada una sale del musiccmt.txt de cada juego (la sala de musica), y su titulo va al lado en TRACKS. Las de los 19
-mundos las eligio el usuario el 14/12/2026.
+mundos las eligio el usuario el 14/12/2026, y la del Star Road, el 27/12/2026.
 
 Las pasa a OGG Vorbis con el ffmpeg de Krita (no hay otro; solo trae el codificador vorbis nativo, experimental) a un volumen
 medio parecido al de las demas (-16 dB, sin pasar de -0,5 dB de pico) y las copia a las builds que existan. Sin --force no rehace
@@ -69,6 +69,7 @@ TRACKS = [
     (TH06, 'th06_12.wav', 'overworld/world2x', 'No.12  The Young Descendant of Tepes'),
     (TH12, 'th12_21.wav', 'overworld/world3x', 'No.17  Returning Home from the Sky ~ Sky Dream'),
     (TH12, 'th12_18.wav', 'overworld/worldl', 'No.14  UFO Romance in the Night Sky'),
+    (TH08, 'th08_01.wav', 'overworld/worlds', 'No.1  Eternal Night Vignette ~ Eastern Night'),  # el Star Road: la del menu principal de Touhou 8 (el, 27/12/2026)
     # menus
     (TH11, 'th11_00.wav', 'freakyMenu', 'No.1  Awakening of the Earth Spirits'),
     (TH09, 'th09_00.wav', 'codes', 'No.1  Flower Viewing Mound ~ Higan Retour'),

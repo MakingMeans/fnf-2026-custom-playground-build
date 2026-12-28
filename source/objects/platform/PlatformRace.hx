@@ -2,23 +2,29 @@ package objects.platform;
 
 import backend.OverworldMusic;
 import backend.Raymond;
+import backend.platform.PlatformLevels;
 import backend.platform.PlatformWorld;
 import flixel.math.FlxRect;
 import objects.UndertaleUI;
 import states.PlatformState;
 
 /**
- * La carrera contra Marisa, al final de Hakurei II (26/12/2026, idea suya; docs/specs/platforming.md). Al llegar a la puerta le salen alas y se va volando; cae Marisa y
- * reta a BF: el primero que entre. Ya no hay mas puntos de control. Si llega ella, entra, la puerta acaba aplastada y se vuelve a la salida, sin repetir la escena.
+ * Las carreras contra MariSAD, la IA que Raymond esta creando a partir de Marisa (26 y 27/12/2026, ideas suyas; docs/specs/platforming.md, docs/PLAN_MARISAD.md):
+ *  - Al final de Hakurei II: al llegar a la puerta le salen alas y se va volando; cae ella y reta a BF.
+ *  - En The Uprising: la presenta Raymond (PlatformEvent), enciende las trampas del castillo y se corre con ellas en marcha.
+ * Gana el primero que entre. Ya no hay mas puntos de control. Si llega ella, entra, la puerta acaba aplastada y se vuelve a la salida, sin repetir la escena.
+ * No se teletransporta (el, 27/12/2026; eso es solo de Raymond): llega cayendo, corriendo o volando.
  *
  * Ella corre de verdad: es otro PlatformWorld del mismo nivel, con las mismas reglas que BF, al que se le dan las teclas de una solucion grabada
  * (data/platform/race/<nivel>.json, de tools/platform_check/marisa.py). Lo que ella toca no le cambia nada a BF, asi que en ese tramo solo hay piezas que van con el reloj.
+ * Menos las puertas cerradas (el, 28/12/2026): coge su llave, se le ve llevarla, y la puerta que abre queda abierta para BF. La de BF sigue en su sitio.
+ * No espera a nadie, pero se equivoca (el, 27/12/2026): hay varias carreras grabadas, cada una con sus tropiezos, y en cada intento sale una distinta.
  */
 @:access(states.PlatformState)
 class PlatformRace
 {
 	public static inline final MUSIC:String = 'platform/hakurei_race';
-	public static inline final NAME:String = 'Marisa';
+	public static inline final NAME:String = 'MariSAD';
 	public static inline final COLOR:FlxColor = 0xFFFFE070;
 	/** Su voz: el sonido, desde que numero, hasta cual y el volumen (RaymondDialogue.samples). */
 	public static final VOICE:Array<Dynamic> = ['platform/marisa_', 1, 4, 0.55];
@@ -39,7 +45,10 @@ class PlatformRace
 	public var on(default, null):Bool = false;
 
 	final state:PlatformState;
-	final track:{hold:Int, acts:Array<Int>};
+	final track:{hold:Int, acts:Array<Int>, ?runs:Array<Array<Int>>};
+	/** La carrera que le toca esta vez. */
+	var acts:Array<Int>;
+	var picked:Int = -1;
 	var rival:PlatformWorld;
 	var at:Int = 0;
 	var lastX:Float = 0;
@@ -54,6 +63,9 @@ class PlatformRace
 	var pose:String = null;
 
 	var her:FlxSprite;
+	/** Su llave, siguiendola, y las puertas cerradas de la carrera. */
+	var carried:FlxSprite;
+	var locks:Array<Int> = [];
 	var wings:Array<FlxSprite> = [];
 	/** El pilar que aplasta la puerta, de arriba abajo, y los trozos de la puerta. */
 	var pillar:Array<FlxSprite> = [];
@@ -63,6 +75,10 @@ class PlatformRace
 
 	/** Lo que dice al ganar: todas antes de repetir. */
 	var taunts:Array<Int> = [];
+
+	/** El nivel lleva carrera y su camino esta buscado: sin el, se juega como si no la hubiera. */
+	public static function ready(state:PlatformState):Bool
+		return state.world.file.race != null && Paths.fileExists('data/platform/race/${state.level}.json', TEXT);
 
 	public function new(state:PlatformState)
 	{
@@ -94,10 +110,23 @@ class PlatformRace
 			wings.push(wing);
 			state.add(wing);
 		}
-		her = state.sprite('platform/marisa', [['idle', 'idle', 1], ['walk', 'walk', 9], ['run', 'run', 15], ['up', 'up', 1], ['duck', 'duck', 1], ['jump', 'jump', 1], ['fall', 'fall', 1],
-			['leap', 'leap', 1], ['skid', 'skid', 1], ['front', 'front', 1], ['back', 'back', 1], ['point', 'point', 1]]);
+		her = state.sprite(PlatformLevels.dressed('platform/marisa'), [['idle', 'idle', 1], ['walk', 'walk', 9], ['run', 'run', 15], ['up', 'up', 1], ['duck', 'duck', 1], ['jump', 'jump', 1], ['fall', 'fall', 1],
+			['leap', 'leap', 1], ['skid', 'skid', 1], ['front', 'front', 1], ['back', 'back', 1], ['point', 'point', 1], ['lift', 'lift0000', 1]]);
 		her.visible = false;
 		state.add(her);
+		for (i => thing in state.world.file.things) if (thing.kind == 'lock' && thing.x > state.world.file.race.x) locks.push(i);
+		carried = state.sprite('platform/celeste', [['idle', 'key0', 10]]);
+		carried.animation.play('idle');
+		carried.visible = false;
+		state.add(carried);
+	}
+
+	/** Con el traje que le acaban de elegir: ella y su cabeza del marcador. */
+	public function dress()
+	{
+		var sheet:String = PlatformLevels.dressed('platform/marisa');
+		PlatformState.swap(her, sheet);
+		if (heads.length > 0) PlatformState.swap(heads[0], sheet);
 	}
 
 	/** El marcador va en la camara de los menus, debajo del velo: se crea cuando ya esta el resto. */
@@ -108,7 +137,7 @@ class PlatformRace
 		bar.push(new FlxSprite(left, BAR_Y).makeGraphic(BAR_W, 6, FlxColor.WHITE));
 		for (name in ['head_marisa', 'head_bf'])
 		{
-			var head:FlxSprite = state.sprite('platform/marisa', [['still', name, 1]]);
+			var head:FlxSprite = state.sprite(PlatformLevels.dressed('platform/marisa'), [['still', name, 1]]);
 			head.scale.set(HEAD, HEAD);
 			head.updateHitbox();
 			heads.push(head);
@@ -134,7 +163,7 @@ class PlatformRace
 
 	/** BF ha llegado a la puerta que parece la meta. */
 	public function reached():Bool
-		return !met && state.world.state.air == 0 && Math.abs(state.world.state.y / 256 + PlatformWorld.HEIGHT - ground()) < 4 && middle() >= spotX() - 22;
+		return !met && state.event == null && state.world.state.air == 0 && Math.abs(state.world.state.y / 256 + PlatformWorld.HEIGHT - ground()) < 4 && middle() >= spotX() - 22;
 
 	public function meet()
 	{
@@ -229,10 +258,107 @@ class PlatformRace
 		}
 	}
 
-	/** Cae del cielo. */
+	/** Donde sale ella: unas casillas por delante de BF. */
+	inline function herStart():Float
+		return (state.world.file.race.x + AHEAD) * TILE + 3 + PlatformWorld.WIDTH / 2;
+
+	/** Hakurei II: cae del cielo y reta a BF. Lo primero que dice, segun lo que sepa de el. */
 	function land()
 	{
-		var x:Float = (state.world.file.race.x + AHEAD) * TILE + 3 + PlatformWorld.WIDTH / 2;
+		var known:Int = PlatformLevels.marisad(state.level);
+		PlatformLevels.see('marisad_' + state.level);
+		state.pickSuit(() -> drop(herStart(), ground(), () -> say(known == 0 ? 'meet_hakurei' : known == 1 ? 'meet_again' : 'meet_after', -1, () -> say('race_challenge', -1, set))),
+			known == 0 ? 'suit_hakurei' : null);
+	}
+
+	/** The Uprising: quien es, o que ya se conocen. */
+	public function introduce(then:Void->Void)
+	{
+		var known:Int = PlatformLevels.marisad(state.level);
+		PlatformLevels.see('marisad_' + state.level);
+		say(known == 0 ? 'meet_uprising' : known == 1 ? 'meet_again' : 'meet_after', -1, then);
+	}
+
+	/** The Uprising: va corriendo a la cuerda del motor, se cuelga y tira (`on`, cuando arranca). `rope`: donde cuelga. */
+	public function pullCord(rope:Float, floor:Float, on:Void->Void, then:Void->Void)
+	{
+		walkTo(rope, floor, function()
+		{
+			var t:Float = 0, going:Bool = false;
+			PlatformSounds.play('jump', 0.35);
+			her.animation.play('jump');
+			state.act(function(dt:Float)
+			{
+				t += dt;
+				var held:Float = t - 0.22; // colgada
+				var low:Float = held < 0 ? 0 : held < 0.16 ? 9 * held / 0.16 : Math.max(0, 9 - (held - 0.16) * 30);
+				state.event.sag(low);
+				if (held >= 0 && her.animation.name != 'lift') her.animation.play('lift');
+				place(rope, t < 0.22 ? floor - 12 * Math.sin(t / 0.22 * Math.PI / 2) : held < 0.7 ? floor - 12 + low : Math.min(floor, floor - 12 + (held - 0.7) * 90));
+				if (held > 0 && held - dt <= 0) PlatformSounds.play('zip_go', 0.7);
+				if (!going && held > 0.2)
+				{
+					going = true;
+					on();
+				}
+				if (going && Std.int(t * 8) != Std.int((t - dt) * 8)) state.fx.dust(rope - 3, floor - 100, 2, 0xFFE8E8F0, 20);
+				if (held > 0.84 && her.animation.name != 'front') her.animation.play('front');
+				return held > 1.5;
+			}, then);
+		});
+	}
+
+	/** Va hasta ahi, corriendo si esta lejos, y se para. */
+	function walkTo(to:Float, floor:Float, then:Void->Void)
+	{
+		var x:Float = her.x + her.frameWidth / 2, fast:Bool = Math.abs(to - x) > 40, steps:Float = 0;
+		her.flipX = to < x;
+		if (Math.abs(to - x) > 2) her.animation.play(fast ? 'run' : 'walk');
+		state.act(function(dt:Float)
+		{
+			var by:Float = dt * (fast ? 118 : 60);
+			x = to > x ? Math.min(to, x + by) : Math.max(to, x - by);
+			if ((steps += dt) > (fast ? 0.17 : 0.3))
+			{
+				steps = 0;
+				PlatformSounds.play('step', 0.35);
+			}
+			place(x, floor);
+			return x == to;
+		}, function()
+		{
+			her.animation.play('idle');
+			then();
+		});
+	}
+
+	/** The Uprising: los dos a la salida, y ya. */
+	public function lineUp()
+	{
+		met = true;
+		var from:Float = state.focusNow(), t:Float = 0;
+		walkTo(herStart(), ground(), function()
+		{
+			her.flipX = true;
+			state.act(function(dt:Float)
+			{
+				t += dt;
+				var off:Float = spotX() - middle();
+				state.steer = Math.abs(off) < 7 ? 0 : off > 0 ? 1 : -1;
+				if (state.steer != 0) state.facing = off > 0;
+				state.focus = FlxMath.lerp(from, middle(), FlxEase.sineInOut(Math.min(1, t / 0.6)));
+				return t > 0.7 && state.steer == 0 && state.world.state.vx == 0;
+			}, function()
+			{
+				state.facing = true;
+				say('engine_go', -1, set);
+			});
+		});
+	}
+
+	/** Cae del cielo. */
+	public function drop(x:Float, floor:Float, then:Void->Void)
+	{
 		var y:Float = state.viewY - 6, vy:Float = 60;
 		her.visible = true;
 		her.flipX = true;
@@ -240,9 +366,9 @@ class PlatformRace
 		state.act(function(dt:Float)
 		{
 			vy = Math.min(330, vy + dt * 700);
-			y = Math.min(ground(), y + vy * dt);
+			y = Math.min(floor, y + vy * dt);
 			place(x, y);
-			return y >= ground();
+			return y >= floor;
 		}, function()
 		{
 			state.sounds.land(state.sounds.ground, true);
@@ -258,13 +384,17 @@ class PlatformRace
 				if (wait > 0.3 && her.animation.name == 'duck') her.animation.play('idle');
 				if (wait > 0.6) state.pose = null;
 				return wait > 1;
-			}, () -> say('race_challenge', -1, ready));
+			}, then);
 		});
 	}
 
 	/** data/raymond/marisa.json, con la forma de los guiones de Raymond: se cambian en dialogos.bat. */
 	static function lines(key:String):Array<RaymondLine>
 		return Raymond.read(Reflect.field(haxe.Json.parse(Paths.getTextFromFile('data/raymond/marisa.json')), key) ?? []);
+
+	/** Para PlatformEvent: lo que dice ella de `key`. */
+	public function tell(key:String, then:Void->Void)
+		say(key, -1, then);
 
 	/** Sus frases: todas las de `key`, o solo la numero `one`. */
 	function say(key:String, one:Int, then:Void->Void)
@@ -277,7 +407,7 @@ class PlatformRace
 	}
 
 	/** Se da la vuelta y suena su musica: a correr. */
-	function ready()
+	function set()
 	{
 		her.animation.play('idle');
 		her.flipX = false;
@@ -312,7 +442,15 @@ class PlatformRace
 	{
 		if (rival == null) return;
 		on = true;
-		rival.restart();
+		carried.visible = false;
+		acts = track.acts;
+		if (track.runs != null && track.runs.length > 1) // otra distinta de la de antes
+		{
+			var next:Int = FlxG.random.int(0, track.runs.length - 1);
+			if (next == picked) next = (next + 1) % track.runs.length;
+			acts = track.runs[picked = next];
+		}
+		rival.raceAgain(); // y no restart: ella tambien toca los puntos de control, y saldria del ultimo
 		at = still = skid = 0;
 		dusty = 0;
 		stride = 0;
@@ -329,27 +467,40 @@ class PlatformRace
 		for (wing in wings) wing.visible = false;
 	}
 
+	/** BF vuelve a su bandera con la carrera en marcha: los pilares y las tablas, por donde los lleva ella, que si no se la veria atravesarlos. */
+	public function pace()
+		state.world.state.frame = rival.state.frame;
+
 	/** Un paso de ella. BF ya ha dado el suyo: si llegan a la vez, gana el. */
 	public function step()
 	{
 		if (!on) return;
+		for (i in locks) // tambien tras caerse, que BF vuelve a como estaba todo en su bandera
+			if (rival.state.memory[i] > 0 && state.world.state.memory[i] == 0) state.world.openFor(i, rival.state.memory[i]);
 		lastX = rival.state.x;
 		lastY = rival.state.y;
+		if (rival.state.won) finish(); // ha llegado con BF en el aire o cayendose: en cuanto se pueda
 		if (rival.state.won || rival.state.dead) return;
 		var act:Int = Std.int(at++ / track.hold);
-		var keys:Array<Bool> = PlatformWorld.ACTS[act < track.acts.length ? track.acts[act] : 4];
+		var keys:Array<Bool> = PlatformWorld.ACTS[act < acts.length ? acts[act] : 4];
 		if (keys[0] != keys[1] && rival.state.lock == 0) facing = keys[1];
 		var speed:Int = rival.state.vy;
 		rival.step(keys[0], keys[1], keys[2], keys[3], true, keys[4], keys[5]);
 		var s:PlatformState0 = rival.state;
 		still = s.air == 0 && s.vx == 0 ? still + 1 : 0;
-		var wish:Int = (keys[1] ? 1 : 0) - (keys[0] ? 1 : 0), next:Int = act + 1 < track.acts.length ? track.acts[act + 1] : 0;
+		var wish:Int = (keys[1] ? 1 : 0) - (keys[0] ? 1 : 0), next:Int = act + 1 < acts.length ? acts[act + 1] : 0;
 		var brakes:Bool = s.vx * wish < 0 || (keys == PlatformWorld.ACTS[4] && next == 4); // un toque suelto sin teclas no es frenar
 		if (s.air == 0 && brakes && Math.abs(s.vx) > (skid == 0 ? 300 : 40)) slip(s.vx > 0 ? 1 : -1);
 		else skid = 0;
 		if (Math.abs(x() - state.viewX - PlatformState.VIEW_W / 2) < PlatformState.VIEW_W / 2 + 12) listen(speed);
 		#if debug if (s.dead) backend.SelfShots.note('CARRERA: Marisa se ha matado en la columna ${Std.int(s.x / 256 / TILE)}: hay que volver a pasar tools/platform_check/marisa.py'); #end
-		if (s.won && !state.falling && !state.leaving && !state.world.state.won && !state.world.state.dead) lose();
+		if (s.won) finish();
+	}
+
+	/** Ella esta en la puerta: se ha perdido, si BF no esta a medias de caerse, de irse o de ganar. */
+	function finish()
+	{
+		if (on && !state.falling && !state.leaving && !state.world.state.won && !state.world.state.dead) lose();
 	}
 
 	/** Derrapa, con el polvo por delante de los pies. */
@@ -371,6 +522,10 @@ class PlatformRace
 				case 'jump': PlatformSounds.play('jump', 0.22);
 				case 'spring': PlatformSounds.play('spring', 0.3);
 				case 'wall': PlatformSounds.play('wallspring', 0.3);
+				case 'key':
+					PlatformSounds.play('key', 0.35);
+					state.fx.burst(x(), s.y / 256 + 8, 0xFFFFE060, 8, 45);
+				case 'unlock': PlatformSounds.play('unlock', 0.4);
 				case 'kickleft' | 'kickright':
 					facing = what == 'kickleft';
 					PlatformSounds.play(what == 'kickleft' ? 'walljump_left' : 'walljump_right', 0.4);
@@ -400,11 +555,35 @@ class PlatformRace
 		her.flipX = skid != 0 ? skid < 0 : !facing;
 		place(FlxMath.lerp(lastX, s.x, k) / 256 + PlatformWorld.WIDTH / 2, FlxMath.lerp(lastY, s.y, k) / 256 + PlatformWorld.HEIGHT);
 
+		drawKey();
+
 		var from:Float = spotX(), far:Float = goalX() - from, left:Float = BAR_X;
 		for (i => at in [x(), middle()])
 		{
 			var share:Float = FlxMath.bound((at - from) / far, 0, 1);
 			heads[i].setPosition(Math.round(left + BAR_W * share - heads[i].width / 2), BAR_Y + 3 - heads[i].height / 2 - (i == 0 ? 8 : -8));
+		}
+	}
+
+	/** Su llave: a rastras detras de la cabeza, como la de BF, y volando a la cerradura al abrir. */
+	function drawKey()
+	{
+		var before:Bool = carried.visible;
+		carried.visible = on && her.visible && rival.keysHeld(rival.state) > 0;
+		var toX:Float = her.x + her.frameWidth / 2 - carried.frameWidth / 2 + (her.flipX ? 12 : -12), toY:Float = her.y - 6 + Math.sin(state.time * 4) * 2;
+		if (carried.visible)
+		{
+			if (!before) carried.setPosition(toX, toY);
+			else carried.setPosition(carried.x + (toX - carried.x) * 0.15, carried.y + (toY - carried.y) * 0.15);
+			return;
+		}
+		for (i in locks)
+		{
+			var used:Int = rival.state.memory[i];
+			if (!on || used < 1 || used > PlatformState.LOCK_KEY) continue;
+			var thing = rival.file.things[i], go:Float = FlxEase.quadIn(used / PlatformState.LOCK_KEY);
+			carried.visible = true;
+			carried.setPosition(PlatformState.fine(FlxMath.lerp(toX, thing.x * TILE + 16 - carried.frameWidth / 2, go)), PlatformState.fine(FlxMath.lerp(toY, thing.y * TILE + 16 - carried.frameHeight / 2, go)));
 		}
 	}
 
@@ -425,7 +604,8 @@ class PlatformRace
 	// ------------------------------------------------------------------ ha llegado ella antes
 	function lose()
 	{
-		on = false;
+		on = carried.visible = false;
+		PlatformLevels.bump('mari_won');
 		state.locked = true;
 		state.sliding = false;
 		state.sounds.rubbing(false);

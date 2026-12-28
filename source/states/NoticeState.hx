@@ -8,20 +8,9 @@ import objects.UndertaleUI;
  */
 class NoticeState extends MusicBeatState
 {
-	static final TEXT:Array<String> = [
-		'This game does not stay inside its window.',
-		'',
-		'While you play, and without asking again, it will:',
-		'   *  go fullscreen and open a small program of its own',
-		'   *  leave files on your desktop and in your Documents',
-		'   *  change your wallpaper',
-		'   *  close Steam (never while a Steam game is open)',
-		'',
-		'It never changes, moves or deletes a file of yours.',
-		'Nothing about you or your PC is ever sent anywhere.',
-		'',
-		'To put everything back, at any moment, run:'
-	];
+	/** Una linea por renglon; las vacias separan. */
+	static var TEXT(get, never):Array<String>;
+	static function get_TEXT():Array<String> return backend.GameLines.list('notice');
 	static inline final WHERE:String = 'Documents \\ VERY_IMPORTANT_STUFF \\ UNDO_EVERYTHING.bat';
 
 	var options:Array<FlxText> = [];

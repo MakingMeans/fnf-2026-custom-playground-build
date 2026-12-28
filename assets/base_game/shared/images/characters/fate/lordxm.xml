@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Funkin Packer v0.1.3 https://neeeoo.github.io/funkin-packer/
+-->
+<TextureAtlas imagePath="cuerpoM.png" width="3003" height="3171">
+	<SubTexture name="SÃ­mbolo 28 instancia 10000.png" x="625" y="1708" width="620" height="426" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10001.png" x="0" y="1709" width="620" height="425" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10002.png" x="1872" y="1281" width="623" height="425" rotated="true" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10003.png" x="2504" y="1253" width="425" height="622" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10004.png" x="1880" y="427" width="624" height="425" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10005.png" x="0" y="1282" width="623" height="425" rotated="true" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10006.png" x="0" y="428" width="624" height="425" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10007.png" x="2506" y="627" width="425" height="624" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10008.png" x="626" y="0" width="625" height="425" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10009.png" x="0" y="0" width="624" height="426" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10010.png" x="1253" y="0" width="625" height="425" rotated="true" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10011.png" x="626" y="854" width="624" height="425" rotated="true" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10012.png" x="1880" y="0" width="625" height="425" rotated="true" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10013.png" x="2507" y="0" width="425" height="625" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10014.png" x="626" y="427" width="625" height="425" rotated="true" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10015.png" x="1252" y="854" width="624" height="425" rotated="true" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10016.png" x="1253" y="427" width="625" height="425" rotated="true" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10017.png" x="1878" y="854" width="624" height="425" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10018.png" x="0" y="855" width="624" height="425" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10019.png" x="626" y="1281" width="624" height="425" frameX="-4" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10020.png" x="1252" y="1281" width="618" height="429" rotated="true" frameX="-0" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10021.png" x="1247" y="1712" width="618" height="426" rotated="true" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10022.png" x="2493" y="1877" width="426" height="616" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10023.png" x="1236" y="2140" width="615" height="426" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10024.png" x="0" y="2564" width="615" height="426" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10025.png" x="617" y="2564" width="615" height="426" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10026.png" x="1853" y="2564" width="615" height="426" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10027.png" x="0" y="2136" width="616" height="426" rotated="true" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10028.png" x="1234" y="2568" width="615" height="426" rotated="true" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10029.png" x="618" y="2136" width="616" height="426" rotated="true" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626"/>
+	<SubTexture name="SÃ­mbolo 28 instancia 10030.png" x="1867" y="2136" width="616" height="426" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+	<SubTexture name="SÃ­mbolo 28 instancia 10031.png" x="1872" y="1708" width="619" height="426" frameX="-3" frameY="-0" frameWidth="429" frameHeight="626" rotated="true" />
+</TextureAtlas>

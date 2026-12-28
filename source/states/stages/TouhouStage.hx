@@ -61,6 +61,7 @@ class TouhouStage extends BaseStage
 		}
 
 		GameOverSubstate.loopSoundName = '$KEY/gameOver';
+		GameOverSubstate.endSoundName = '$KEY/retry'; // Sakuya da la vuelta al reloj (antes, el de FNF)
 		PauseSubState.songName = '$KEY/tea-time';
 		for (snd in ['death', 'shot']) Paths.sound('$KEY/$snd');
 	}
@@ -127,6 +128,7 @@ class TouhouStage extends BaseStage
 		for (char in [boyfriend, dad, gf]) if (char != null) char.blend = blend;
 		play.triggerEvent('Alt Idle Animation', 'BF', inverted ? '-frozen' : '', strumTime);
 		boyfriend.dance();
+		sakuya.look(inverted); // el parón de los relojes, solo a la vista (28/12/2026, pedido por el usuario)
 	}
 
 	override function updatePost(elapsed:Float)

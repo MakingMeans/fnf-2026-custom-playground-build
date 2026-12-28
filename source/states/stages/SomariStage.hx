@@ -37,9 +37,13 @@ class SomariStage extends MarioStage
 	/** Qué punto de la cámara (en la escala del mod) cae en el centro de la ventana (800x600 de x1.125 por unidad). */
 	static inline var VIEW_CENTER_X:Float = 355.5;
 	static inline var VIEW_CENTER_Y:Float = 146.5;
-	/** Posición de la cámara del juego: el centro de la GF más su camera_position, como la dejaba el mod al empezar. */
-	public static inline var CAM_X:Float = 810;
-	public static inline var CAM_Y:Float = 507;
+	/**
+	 * Posición de la cámara del juego: como la dejaba el mod al empezar. Es el centro del dibujo sin escalar de la GF
+	 * (x + 14,5 e y + 16) en el sitio del escenario del mod ([922, 283] + [0, 390]; el script.lua la mueve después),
+	 * más su camera_position [-170, -230]. Comparada con un vídeo del mod el 28/12/2026 (antes 810, 507).
+	 */
+	public static inline var CAM_X:Float = 766.5;
+	public static inline var CAM_Y:Float = 459;
 	static inline var HURT_SECONDS:Float = 3;
 	static inline var MAX_SCORE:Int = 1999999;
 
@@ -58,6 +62,7 @@ class SomariStage extends MarioStage
 	public var rings:Int;
 	var hurt:Bool;
 	var goodRating:Bool;
+	var strumsPlaced:Bool;
 	var cardLife:CardLife;
 	var itemLife:backend.ItemLife;
 	var ringSounds:Bool;
@@ -70,6 +75,8 @@ class SomariStage extends MarioStage
 		rings = 1; // las ocho primeras notas llegan antes que el primer anillo (25/12/2026, decision del usuario)
 		hurt = false;
 		goodRating = false;
+		strumsPlaced = false;
+		play.skipArrowStartTween = true; // como en el mod, las flechas están desde el principio
 		botplaySine = 0;
 		cardLife = new CardLife();
 		play.ownLife = true;
@@ -267,9 +274,38 @@ class SomariStage extends MarioStage
 		}
 	}
 
+	/**
+	 * Las flechas donde las dejaba el modchart del mod (modchart/Modcharts.hx, "mario sing and game rythm 9"):
+	 * transformX -24 a las de BF y +76 a las del rival, y 10 más arriba sin downscroll. Con middlescroll el mod
+	 * escondía las del rival; las de BF se quedan en el centro de Psych.
+	 */
+	function placeStrums()
+	{
+		if (strumsPlaced || play.playerStrums.length < 4 || play.opponentStrums.length < 4) return;
+		strumsPlaced = true;
+		var middle:Bool = ClientPrefs.data.middleScroll;
+		var up:Float = downScroll ? 0 : -10;
+		for (strum in play.playerStrums.members)
+		{
+			strum.x += middle ? 0 : -24;
+			strum.y += up;
+		}
+		for (strum in play.opponentStrums.members)
+		{
+			strum.y += up;
+			if (!middle) strum.x += 76;
+			else
+			{
+				FlxTween.cancelTweensOf(strum);
+				strum.alpha = 0;
+			}
+		}
+	}
+
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
+		placeStrums();
 		play.botplayTxt.visible = false; // el mod mostraba el logo de Luigi, no el texto
 		if (play.songScore > MAX_SCORE) play.songScore = MAX_SCORE;
 		play.scoreTxt.text = Std.string(Math.round(play.songScore)).lpad('0', 6);

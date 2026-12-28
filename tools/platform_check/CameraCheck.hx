@@ -13,7 +13,8 @@ class CameraCheck
 		var world:PlatformWorld = new PlatformWorld(file, args[2] == '-' ? [] : args[2].split(','));
 		world.skill = demo.skill != null ? demo.skill : 940; // sus niveles, sin margen: a el le salen
 		var camera:PlatformCamera = new PlatformCamera();
-		var rows:Array<String> = ['paso,bf_x,pies,suelo,camara_x,camara_y,oido'];
+		camera.fence(file.rows);
+		var rows:Array<String> = ['paso,bf_x,pies,suelo,camara_x,camara_y,parada,oido'];
 
 		function eye():PlatformEye
 		{
@@ -30,7 +31,9 @@ class CameraCheck
 		function note()
 		{
 			var at = eye();
-			rows.push([world.state.frame, at.x, at.feet, world.state.air == 0 ? 1 : 0, camera.x, camera.y].join(',') + ',' + world.heard.join(' '));
+			var free:Float = at.x - PlatformCamera.VIEW_W / 2;
+			var stopped:Int = (camera.pinned() ? 1 : 0) + (Math.abs(camera.x - free) > 0.001 ? 2 : 0); // 1, de arriba abajo; 2, de lado
+			rows.push([world.state.frame, at.x, at.feet, world.state.air == 0 ? 1 : 0, camera.x, camera.y, stopped].join(',') + ',' + world.heard.join(' '));
 		}
 
 		camera.reset(eye());

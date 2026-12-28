@@ -11,8 +11,8 @@ import states.stages.objects.TotEye;
  * fuerte (1680-1950), un pasillo tranquilo y una vuelta del estribillo (2096-2700). Los tiempos de abajo estan medidos sobre su musica (energia por compas).
  *  - Los ojos de Trick or Trouble (`TotEye`, el mismo dibujo y animaciones que en TrickOrTroubleStage), pegados a los lados de la pantalla (nunca sobre las
  *    flechas), que se abren en los golpes fuertes y se cierran en las pausas (`EYES`).
- *  - Pajaros de la hoja de animaciones de SMW (`birdbrain/birds`, `tools/build_birdbrain_birds.py`): bandadas que cruzan la pantalla por detras de las notas
- *    y, de tarde en tarde, otras que cruzan por delante (`FLOCKS`).
+ *  - Pajaros de la hoja de animaciones de SMW (`birdbrain/birds`, `tools/build_birdbrain_birds.py`): bandadas que cruzan la pantalla **por encima de las flechas y
+ *    las notas** (todas desde el 27/12/2026, a peticion del usuario) y, de tarde en tarde, otras mas grandes y rapidas.
  *  - Las flechas del jugador se mueven un poco toda la cancion (`updateArrows`, 23/12/2026) y bailan como en Sorry Missclick cuando la musica lo
  *    pide: cuatro saltos (uno por pulso) al final de cada cuatro compases del estribillo, y mas seguidos en los golpes fuertes (`danceBars`,
  *    modificador `hop` de `ArrowMods`). Ademas: un salto de una flecha por cada nota del silbido (`WHISTLE`, la flecha segun lo agudo), un temblor
@@ -41,7 +41,7 @@ class BirdBrainStage extends VocaloidVideoStage
 	static final EYE_SPOTS:Array<Array<Float>> = [[-40, 30, 0.4], [1110, 50, 0.36], [-70, 300, 0.46], [1090, 320, 0.4], [20, 520, 0.32], [1130, 540, 0.32],
 		[240, 10, 0.26]];
 	static final BIRD_COLORS:Array<String> = ['green', 'red', 'blue', 'yellow'];
-	/** Aparecen bandadas (por detras de las notas) cada dos compases en el estribillo, cada compas en el tramo fuerte y en el hueco. */
+	/** Aparecen bandadas cada dos compases en el estribillo, cada compas en el tramo fuerte y en el hueco. */
 	static inline final POOL_BACK:Int = 30;
 	static inline final POOL_FRONT:Int = 10;
 
@@ -120,20 +120,12 @@ class BirdBrainStage extends VocaloidVideoStage
 		spr.antialiasing = false;
 		spr.scrollFactor.set();
 		spr.exists = false;
-		if (front)
-		{
-			spr.cameras = [camHUD];
-			play.add(spr);
-		}
-		else
-		{
-			spr.cameras = [camGame];
-			add(spr);
-		}
+		spr.cameras = [camHUD];
+		play.add(spr);
 		return {spr: spr, front: front, vx: 0, y: 0, bob: 0, freq: 0, phase: 0, t: 0, x: 0};
 	}
 
-	/** Una bandada de `count` pajaros que cruza la pantalla desde un lado (por delante del HUD o por detras). */
+	/** Una bandada de `count` pajaros que cruza la pantalla desde un lado (`front`: mas grandes y rapidas). */
 	function flock(count:Int, front:Bool, fromLeft:Bool)
 	{
 		var color:String = BIRD_COLORS[FlxG.random.int(0, BIRD_COLORS.length - 1)];
@@ -299,7 +291,7 @@ class BirdBrainStage extends VocaloidVideoStage
 		if (strong || bar % 2 == 0)
 		{
 			flock(strong ? 8 : 6, false, bar % 4 < 2);
-			// por delante de las notas: una cada ocho compases con notas y mas seguidas donde no hay notas
+			// las grandes: una cada ocho compases con notas y mas seguidas donde no hay notas
 			if (inGap ? bar % 4 == 0 : bar % 8 == 4) flock(inGap ? 7 : 5, true, bar % 8 < 4);
 		}
 		if (DROPS.contains(curStep)) flock(9, false, true);

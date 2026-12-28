@@ -65,7 +65,7 @@ class StaffRollState extends MusicBeatState
 	static inline final LETTER_W:Float = 955;
 	static inline final CARD_GAP:Float = 244;
 	/** El orden del viaje: W14, el ultimo; el Lost World, entre W2X y W3X, porque su tuberia lleva a W3X. */
-	static final WORLDS:Array<String> = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '1x', '2x', 'l', '3x', '14'];
+	static final WORLDS:Array<String> = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '1x', '2x', 's', 'l', '3x', '14'];
 	static final NUMBERS:Array<String> = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen',
 		'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 

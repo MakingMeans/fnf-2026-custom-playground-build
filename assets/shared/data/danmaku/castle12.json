@@ -13,45 +13,50 @@
 	"power": 4,
 	"bossAt": 40,
 	"waves": [
-		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["S1_FAIRY_LUNA"]},
-		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["S1_FAIRY_LUNA"]},
-		{"at": 8, "enemy": "spirit_purple", "path": "pass-left", "x": [280], "y": [40], "patterns": ["S1_SPIRAL_PURPLE_2"]},
-		{"at": 9.5, "enemy": "spirit_purple", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["S1_SPIRAL_PURPLE_2"]},
-		{"at": 13, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 12, "gap": 0.18, "patterns": ["S1_SPREAD_ARROWHEAD_BLUE_3"]},
-		{"at": 17, "enemy": "moth", "path": "rise", "x": [64, 192], "y": 300, "count": 2, "gap": 0, "hp": 80, "patterns": ["S1_MOTH_ORB_HARD", "S1_MOTH_SIDE_LEFT_2_H", "S1_MOTH_SIDE_RIGHT_2_H"]},
-		{"at": 23, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["S1_SPIRAL_BALL_RED_3", "S1_RED_SPIRIT_BONUS"]},
-		{"at": 28, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["S1_SPREAD_RICE_3"]},
-		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["S1_SPREAD_RICE_3"]},
-		{"at": 33, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.6, "patterns": ["S1_SPIRIT_CIRCLE_LUNA"]},
-		{"at": 35, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.6, "patterns": ["S1_SPIRIT_CIRCLE_LUNA"]}
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["SH12_FAN"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 12, "patterns": ["SH12_FAN"]},
+		{"at": 8, "enemy": "spirit_purple", "path": "pass-left", "x": [280], "y": [40], "patterns": ["SH12_WISP"]},
+		{"at": 9.5, "enemy": "spirit_purple", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["SH12_WISP"]},
+		{"at": 13, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 12, "gap": 0.18, "patterns": ["SH12_SPARK"]},
+		{"at": 17, "enemy": "moth", "path": "rise", "x": [64, 192], "y": 300, "count": 2, "gap": 0, "hp": 80, "patterns": ["SH12_WHEEL"]},
+		{"at": 23, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["SH12_COIL"]},
+		{"at": 28, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH12_RING"]},
+		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH12_RING"]},
+		{"at": 33, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.6, "patterns": ["SH12_WISP"]},
+		{"at": 35, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.6, "patterns": ["SH12_WISP"]}
 	],
 	"midboss": {"at": 22.3, "boss": "rumia", "name": "Rumia", "color": "#B080FF", "phases": [
-		{"bar": 0, "hp": 440, "time": 30, "drift": 60, "every": 7, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["RUMIA_STARWHEEL", "RUMIA_STARWHEEL_CCW", "RUMIA_JELLYBEAN_SPIRAL_3", "RUMIA_ORB_RINGS_L"]}
+		{"bar": 0, "name": "Moon Sign \"Who Ate the Other Half\"", "hp": 400, "time": 30, "drift": 60, "every": 4.92, "moveAt": 1.8, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH12_ECLIPSE", "SH12_FANGS"]}
 	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "neutral", "text": "You are the first visitor in a very long night."},
-			{"who": "player", "face": "neutral", "text": "It's only nine o'clock."},
-			{"who": "boss", "face": "confident", "text": "It has been nine for quite a while."},
-			{"who": "player", "face": "angry", "text": "You stopped the clock? Again?"},
-			{"who": "boss", "face": "happy", "text": "I dislike goodbyes. Did you bring my five gifts?"},
-			{"who": "player", "face": "confused", "text": "I didn't bring one."},
-			{"who": "boss", "face": "confident", "text": "Neither did the princes. They were terribly embarrassed."}
+			{"who": "boss", "face": "neutral", "text": "Did you knock? I may have slept through a decade."},
+			{"who": "player", "face": "neutral", "text": "The sky was open."},
+			{"who": "boss", "face": "happy", "text": "It always is. We keep meaning to have it fixed."},
+			{"who": "player", "face": "confused", "text": "Where are the stars?"},
+			{"who": "boss", "face": "confident", "text": "Put away. They were making the night look its age."},
+			{"who": "player", "face": "angry", "text": "Put them back. Some of us get up tomorrow."},
+			{"who": "boss", "face": "neutral", "text": "Tomorrow. Everyone speaks so highly of it."},
+			{"who": "player", "face": "determined", "text": "I'll introduce you."},
+			{"who": "boss", "face": "determined", "text": "Very well. Five gifts, and I will allow a sunrise."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "neutral", "text": "A suitor? How unusual. The hat is a bold choice."},
-			{"who": "player", "face": "surprised", "text": "S-suitor? I'm here for the jewels, ze!"},
-			{"who": "boss", "face": "happy", "text": "Direct. The others wrote poems first."},
-			{"who": "player", "face": "happy", "text": "I can rhyme! 'Moon'... 'soon'... hand 'em over."},
-			{"who": "boss", "face": "confused", "text": "That was dreadful."},
-			{"who": "player", "face": "confident", "text": "So? Do I win?"},
-			{"who": "boss", "face": "confident", "text": "You may keep any jewel you catch. With your face."}
+			{"who": "boss", "face": "confident", "text": "Kneel, state your name, and present your treasure."},
+			{"who": "player", "face": "happy", "text": "Marisa. I'm here to pick some up, actually."},
+			{"who": "boss", "face": "confused", "text": "That is the wrong way around."},
+			{"who": "player", "face": "confident", "text": "Works for me every time, ze."},
+			{"who": "boss", "face": "neutral", "text": "Five princes failed to bring what I asked for."},
+			{"who": "player", "face": "confused", "text": "Ever try askin' for somethin' normal? Like soup?"},
+			{"who": "boss", "face": "surprised", "text": "...In a thousand years, no one has suggested soup."},
+			{"who": "player", "face": "happy", "text": "See? Free advice. That'll be one jewel."},
+			{"who": "boss", "face": "determined", "text": "Take it, then. It is the one heading for your forehead."}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 460, "time": 34, "drift": 50, "every": 4.2, "cycle": [["DM_KAGUYA_RING_CW_ROJA", "DM_KAGUYA_RING_CW_AZUL", "DM_KAGUYA_RING_CW_VERDE", "DM_KAGUYA_RING_CW_AMARILLA", "DM_KAGUYA_RING_CW_BLANCA"], ["DM_KAGUYA_RING_CCW_ROJA", "DM_KAGUYA_RING_CCW_AZUL", "DM_KAGUYA_RING_CCW_VERDE", "DM_KAGUYA_RING_CCW_AMARILLA", "DM_KAGUYA_RING_CCW_BLANCA", "DM_KAGUYA_BAMBOO_AIM"]], "cycleTime": 4.2, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["DM_KAGUYA_RING_CW_ROJA", "DM_KAGUYA_RING_CW_AZUL", "DM_KAGUYA_RING_CW_VERDE", "DM_KAGUYA_RING_CW_AMARILLA", "DM_KAGUYA_RING_CW_BLANCA", "DM_KAGUYA_RING_CCW_ROJA", "DM_KAGUYA_RING_CCW_AZUL", "DM_KAGUYA_RING_CCW_VERDE", "DM_KAGUYA_RING_CCW_AMARILLA", "DM_KAGUYA_RING_CCW_BLANCA", "DM_KAGUYA_BAMBOO_AIM"]},
-		{"bar": 0, "name": "Impossible Gift \"Bamboo That Grows Downward\"", "hp": 500, "time": 42, "at": [128, 50], "drops": {"point": 3, "bomb": 1}, "patterns": ["DM_KAGUYA_GROVE_A", "DM_KAGUYA_GROVE_B", "DM_KAGUYA_MOONLIGHT", "DM_KAGUYA_GOLD"]},
-		{"bar": 1, "name": "Impossible Gift \"Five Presents, No Receipts\"", "hp": 540, "time": 46, "move": "stops", "stops": [[128, 56], [80, 56], [128, 56], [176, 56], [128, 56]], "every": 2.7, "moveTime": 0.6, "cycle": [["DM_KAGUYA_GIFT_RED"], ["DM_KAGUYA_GIFT_BLUE"], ["DM_KAGUYA_GIFT_GREEN"], ["DM_KAGUYA_GIFT_YELLOW"], ["DM_KAGUYA_GIFT_WHITE"]], "cycleTime": 2.7, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": ["DM_KAGUYA_GIFT_RED", "DM_KAGUYA_GIFT_BLUE", "DM_KAGUYA_GIFT_GREEN", "DM_KAGUYA_GIFT_YELLOW", "DM_KAGUYA_GIFT_WHITE"]},
-		{"bar": 2, "name": "Eternal Sign \"The Night That Forgot to End\"", "hp": 640, "time": 60, "at": [128, 72], "drops": {"point": 5}, "patterns": ["DM_KAGUYA_ORBIT_RED", "DM_KAGUYA_ORBIT_BLUE", "DM_KAGUYA_STILL", "DM_KAGUYA_BAMBOO_RING"]}
+		{"bar": 0, "hp": 420, "time": 32, "drift": 50, "every": 3.8, "moveAt": 1.8, "keep": true, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH12_JEWELS", "SH12_SPLINTERS"]},
+		{"bar": 0, "name": "Impossible Request \"Bamboo, but Upside Down\"", "hp": 460, "time": 40, "drift": 30, "every": 4.2, "moveAt": 2.0, "keep": true, "drops": {"point": 3, "bomb": 1}, "patterns": ["SH12_GROVE_A", "SH12_GROVE_B", "SH12_MOON", "SH12_GOLD"]},
+		{"bar": 1, "hp": 420, "time": 32, "drift": 44, "every": 2.6, "moveAt": 1.3, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH12_TRADE_A", "SH12_TRADE_B", "SH12_GOLD"]},
+		{"bar": 1, "name": "Impossible Request \"Five Gifts and One Refund\"", "hp": 500, "time": 45, "move": "stops", "stops": [[128, 56], [92, 56], [128, 56], [164, 56], [128, 56]], "every": 3.0, "moveTime": 0.6, "cycle": [["SH12_GIFT_FIRE"], ["SH12_GIFT_DRAGON"], ["SH12_GIFT_BOWL"], ["SH12_GIFT_SHELL"], ["SH12_GIFT_BRANCH"]], "cycleTime": 3.0, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": ["SH12_GIFT_FIRE", "SH12_GIFT_DRAGON", "SH12_GIFT_BOWL", "SH12_GIFT_SHELL", "SH12_GIFT_BRANCH"]},
+		{"bar": 2, "name": "Eternal Sign \"One More Minute of Moonlight\"", "hp": 580, "time": 55, "at": [128, 72], "last": true, "drops": {"point": 6}, "patterns": ["SH12_ETERNAL", "SH12_MINUTES", "SH12_SECOND_HAND"]}
 	]
 }

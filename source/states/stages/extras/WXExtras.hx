@@ -19,9 +19,9 @@ import states.stages.objects.TrapNotes;
  */
 class RetryNowExtra extends SongExtra
 {
-	/** A partir de aqui (px hasta la receptora) una nota empieza a verse, y donde se ve entera. */
-	static inline final FAR:Float = 330;
-	static inline final NEAR:Float = 170;
+	/** Los ms antes de tocarla a los que una nota empieza a verse, y a los que ya se ve entera: con tiempo de reaccionar (el, 27/12/2026: antes, casi encima de la flecha). */
+	static inline final FAR:Float = 380;
+	static inline final NEAR:Float = 260;
 	static inline final GHOST:Float = 0.05;
 
 	var zones:Array<Array<Float>>;
@@ -47,7 +47,7 @@ class RetryNowExtra extends SongExtra
 		{
 			if (!note.mustPress || note.blockColor.length > 0) continue;
 			var full:Float = note.isSustainNote ? 0.6 : 1;
-			var away:Float = Math.abs(note.strumTime - Conductor.songPosition) * 0.45 * play.songSpeed;
+			var away:Float = Math.abs(note.strumTime - Conductor.songPosition) / play.playbackRate;
 			var seen:Float = FlxMath.bound((FAR - away) / (FAR - NEAR), GHOST, 1);
 			note.multAlpha = full * FlxMath.lerp(1, seen, dark);
 		}

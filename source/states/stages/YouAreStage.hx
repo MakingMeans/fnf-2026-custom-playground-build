@@ -117,6 +117,7 @@ class YouAreStage extends DustinStage
 		playerLine = 1; // BF
 		opponentLine = 0; // su reflejo (flechas ocultas)
 		autoTitleCard = false; // el rotulo es YOUAREtitlecard (paso 258)
+		playerSpacing = 1.2; // las flechas van igual de grandes, pero mas separadas (134 px): el mod
 		play.skipCountdown = true; // onCountdown: countdown.cancel()
 		lastStep = -1;
 		replaySteps = true;

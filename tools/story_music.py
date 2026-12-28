@@ -66,8 +66,9 @@ def tracks():
         'danmaku/raymond2_boss': (*ice('reimu/reimu-preludio', 80300), FIGHT),
         # los doce niveles de plataformas, elegidas por el el 25/12/2026 y, seis de ellas, otra vez el 26/12
         **{'platform/' + level: (*song, TALK) for level, song in PLATFORMS().items()},
-        # las que entran a mitad de nivel (26/12/2026): la carrera contra Marisa, su tema de siempre; y el incendio de Cataclysm, el de Utsuho (el 26/12; antes, el de Mokou)
+        # las que entran a mitad de nivel (26/12/2026): las carreras contra MariSAD, su tema de siempre; y el incendio de Cataclysm, el de Utsuho (el 26/12; antes, el de Mokou)
         'platform/hakurei_race': (*th('08', '10'), FIGHT),  # Love-Colored Master Spark
+        'platform/marisad_boss': (*th('09', '03'), FIGHT),  # la pelea contra MariSAD en el Black Switch (27/12/2026): Oriental Dark Flight
         'platform/cataclysm_fire': (*th('11', '13'), FIGHT),  # Solar Sect of Mystic Wisdom ~ Nuclear Fusion
         'shops/femme': (os.path.join(DOWNLOADS, FEMME), 0, TALK),
         'shops/tetoling': (*ice('rabbit-time/rabbit-time-bucle-a', 1230), TALK),

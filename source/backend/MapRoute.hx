@@ -213,13 +213,18 @@ class MapRoute
 	{
 		if (node == null) return '???';
 		if (TaskKiller.left(node.shop)) return 'Dead Shop'; // la de Gaster en Iron Blue, cuando ya no esta (el usuario, 26/12/2026)
-		if (node.name != null && node.name.length > 0) return node.name;
+		if (node.name != null && node.name.length > 0) return SecondSong.nameOf(node);
 		return node.song != null && node.song.length > 0 ? SongRewards.songName(node.song) : 'this level';
 	}
 
-	/** "World 7", "Lost World". */
+	/** "World 7", "Lost World", "Star Road". */
 	public static function worldName(world:String):String
-		return world == 'worldl' ? 'Lost World' : (world == OverworldData.HUB_WORLD ? 'Warp Zone' : 'World ' + world.substr(5).toUpperCase());
+		return switch (world)
+		{
+			case 'worldl': 'Lost World';
+			case 'worlds': 'Star Road';
+			default: world == OverworldData.HUB_WORLD ? 'Warp Zone' : 'World ' + world.substr(5).toUpperCase();
+		}
 
 	/** La ruta en tres pasos como mucho, uno por mundo. */
 	public static function describe(route:Array<RouteStep>, goal:String):Array<String>

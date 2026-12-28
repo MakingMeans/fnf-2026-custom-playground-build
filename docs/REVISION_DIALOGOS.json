@@ -8,7 +8,7 @@
 				"all_deleted"
 			],
 			"revisada": true,
-			"firma": "af8a6a88434f",
+			"firma": "b536a01199b7",
 			"fecha": "2026-12-26 11:13",
 			"antes": [
 				[
@@ -32,7 +32,7 @@
 					"It was too quiet. That's all. Now play."
 				]
 			],
-			"cambiada": "2026-12-26 12:22"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"acts/box_closed_code": {
 			"titulo": "Cierras su programa (código)",
@@ -58,7 +58,7 @@
 				"box_closed_shop"
 			],
 			"revisada": true,
-			"firma": "17050298b776",
+			"firma": "a24ff42d15c3",
 			"fecha": "2026-12-26 03:40",
 			"antes": [
 				[
@@ -66,7 +66,7 @@
 					"You closed my shop. Open it again. I can wait. I hate waiting."
 				]
 			],
-			"cambiada": "2026-12-26 03:41"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"acts/closed_2": {
 			"titulo": "La cierras otra vez",
@@ -75,7 +75,7 @@
 				"closed_2"
 			],
 			"revisada": true,
-			"firma": "efd582c0a119",
+			"firma": "58307d43450d",
 			"fecha": "2026-12-26 03:34",
 			"antes": [
 				[
@@ -87,7 +87,7 @@
 					"Do you walk out of restaurants like that too? In the middle of the soup?"
 				]
 			],
-			"cambiada": "2026-12-26 03:41"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"acts/closed_3": {
 			"titulo": "Y otra",
@@ -116,7 +116,7 @@
 				"closed_more"
 			],
 			"revisada": true,
-			"firma": "286859ecc72d",
+			"firma": "c1043eeab6fe",
 			"fecha": "2026-12-26 03:36",
 			"antes": [
 				[
@@ -136,7 +136,7 @@
 					"You closed it right before the good part. Again. Sit down."
 				]
 			],
-			"cambiada": "2026-12-26 03:41"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"acts/closed_seventh": {
 			"titulo": "Cerraste para que no cogiera la carta",
@@ -269,7 +269,7 @@
 				"finale_closed"
 			],
 			"revisada": true,
-			"firma": "e9608c90b1c2",
+			"firma": "b289f1242830",
 			"fecha": "2026-12-26 03:37",
 			"antes": [
 				[
@@ -281,7 +281,7 @@
 					"No. Sit down. We're finishing this."
 				]
 			],
-			"cambiada": "2026-12-26 03:41"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"acts/folder_deleted": {
 			"titulo": "Borras la carpeta entera",
@@ -343,7 +343,7 @@
 				"left_fight"
 			],
 			"revisada": true,
-			"firma": "314877993fda",
+			"firma": "476985038e7a",
 			"fecha": "2026-12-26 03:39",
 			"antes": [
 				[
@@ -355,7 +355,7 @@
 					"You can't dodge by closing the game. Well. You can. But it's UGLY."
 				]
 			],
-			"cambiada": "2026-12-26 03:41"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"acts/left_fire": {
 			"titulo": "Cerraste mientras ardía W13",
@@ -508,7 +508,7 @@
 				"steam_back"
 			],
 			"revisada": true,
-			"firma": "12f6e4138bc3",
+			"firma": "88685a8f8e37",
 			"fecha": "2026-12-26 12:21",
 			"antes": [
 				[
@@ -524,7 +524,7 @@
 					"You opened me."
 				]
 			],
-			"cambiada": "2026-12-26 12:22"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"acts/talk_closed": {
 			"titulo": "Cerraste en la última charla",
@@ -543,7 +543,7 @@
 				"undone"
 			],
 			"revisada": true,
-			"firma": "7ae98d04b25f",
+			"firma": "af428dd9e610",
 			"fecha": "2026-12-26 12:21",
 			"antes": [
 				[
@@ -559,7 +559,7 @@
 					"It doesn't undo ME, though. Read the name again."
 				]
 			],
-			"cambiada": "2026-12-26 12:22"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"acts/undone_early": {
 			"titulo": "Lo usas antes de tiempo",
@@ -589,13 +589,13 @@
 			"cambiada": "2026-12-26 18:30"
 		},
 		"castles/engine": {
-			"titulo": "Enciende las trampas",
+			"titulo": "Enciende las trampas (sin carrera)",
 			"archivo": "assets/shared/data/raymond/castles.json",
 			"ruta": [
 				"engine"
 			],
 			"revisada": true,
-			"firma": "fd5ebade0e9b",
+			"firma": "8bd5e1c9df08",
 			"fecha": "2026-12-26 18:29",
 			"antes": [
 				[
@@ -603,7 +603,7 @@
 					"This old thing runs every trap in the castle. Let me wake it up for you."
 				]
 			],
-			"cambiada": "2026-12-26 18:30"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"castles/fire": {
 			"titulo": "El incendio",
@@ -612,7 +612,7 @@
 				"fire"
 			],
 			"revisada": true,
-			"firma": "4b704783ffd3",
+			"firma": "7d9c5aece913",
 			"fecha": "2026-12-26 18:29",
 			"antes": [
 				[
@@ -620,7 +620,7 @@
 					"You keep getting back up. Let's see how fast you can run."
 				]
 			],
-			"cambiada": "2026-12-26 18:30"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"characters/raymond_deleted": {
 			"titulo": "Borras su archivo",
@@ -717,12 +717,12 @@
 				"says"
 			],
 			"revisada": true,
-			"firma": "6ef6fb449725",
+			"firma": "62441cde9b27",
 			"fecha": "2026-12-26 18:44",
 			"antes": [
 				"The code is real. It is not enough.\nIt closes a window.\nIt does not end anything."
 			],
-			"cambiada": "2026-12-26 18:45"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"codes/codes/2/text": {
 			"titulo": "Su nota: Integridad",
@@ -804,48 +804,56 @@
 			],
 			"nota": "neceisto que no suenen como poermas, que suenen m,as como perosnas reales, en el contesxtod e escape y urgencia, querer derrotar a raymond"
 		},
-		"codigo/CardboardSet.hx/for": {
+		"game_lines/event_cardboard": {
 			"titulo": "Los decorados",
-			"archivo": "source/objects/events/CardboardSet.hx",
-			"ruta": [],
+			"archivo": "assets/shared/data/game_lines.json",
+			"ruta": [
+				"event_cardboard"
+			],
 			"revisada": true,
-			"firma": "bf702e7ef4d1",
+			"firma": "fa283a132f35",
 			"fecha": "2026-12-26 13:19"
 		},
-		"codigo/CherryHand.hx/for": {
+		"game_lines/event_cherry": {
 			"titulo": "La cereza",
-			"archivo": "source/objects/events/CherryHand.hx",
-			"ruta": [],
-			"nota": "\"My mistake, sugar. Back you go.\" a \"My mistake. Back you go.\"",
+			"archivo": "assets/shared/data/game_lines.json",
+			"ruta": [
+				"event_cherry"
+			],
+			"nota": "\"My mistake, sugar. Back you go.\" a \"My mistake. Back you go.\" [HECHO el 28/12/2026]",
 			"revisada": true,
-			"firma": "f2b804c808b4",
+			"firma": "59eb6221f60a",
 			"fecha": "2026-12-26 13:19"
 		},
-		"codigo/DressCode.hx/line": {
+		"game_lines/event_dress": {
 			"titulo": "Código de vestimenta",
-			"archivo": "source/objects/events/DressCode.hx",
-			"ruta": [],
-			"nota": "Agregar un dialogo al finall donde diga \"You look like a happy fella!\"",
+			"archivo": "assets/shared/data/game_lines.json",
+			"ruta": [
+				"event_dress"
+			],
+			"nota": "Agregar un dialogo al finall donde diga \"You look like a happy fella!\" [HECHO el 28/12/2026]",
 			"revisada": true,
-			"firma": "e46b739f1fbd",
+			"firma": "d81cc3174100",
 			"fecha": "2026-12-26 13:19"
 		},
-		"codigo/SoulTalkSubState.hx/lista:lines = lost": {
+		"game_lines/soul_lost": {
 			"titulo": "La voz se corta",
-			"archivo": "source/substates/SoulTalkSubState.hx",
-			"ruta": [],
+			"archivo": "assets/shared/data/game_lines.json",
+			"ruta": [
+				"soul_lost"
+			],
 			"revisada": true,
-			"firma": "7c9ebfce2b6c",
+			"firma": "82ddf647ce5d",
 			"fecha": "2026-12-26 13:20"
 		},
 		"marisa/race_challenge": {
-			"titulo": "Marisa te reta",
+			"titulo": "MariSAD te reta",
 			"archivo": "assets/shared/data/raymond/marisa.json",
 			"ruta": [
 				"race_challenge"
 			],
 			"revisada": true,
-			"firma": "53534b0cefd8",
+			"firma": "730c4185c098",
 			"fecha": "2026-12-26 18:27",
 			"antes": [
 				[
@@ -879,16 +887,16 @@
 					"point"
 				]
 			],
-			"cambiada": "2026-12-26 18:30"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"marisa/race_lost": {
-			"titulo": "Marisa gana la carrera",
+			"titulo": "MariSAD gana la carrera",
 			"archivo": "assets/shared/data/raymond/marisa.json",
 			"ruta": [
 				"race_lost"
 			],
 			"revisada": true,
-			"firma": "dd95210cbaa3",
+			"firma": "aa72958537cc",
 			"fecha": "2026-12-26 18:28",
 			"antes": [
 				"Oops. That was the only door.",
@@ -898,7 +906,7 @@
 				"Good race! Well, mine was.",
 				"Were you looking at the scenery?"
 			],
-			"cambiada": "2026-12-26 18:30"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"mischief/desktop/0": {
 			"titulo": "Nota 1 del escritorio: hello_from_out_here.txt",
@@ -942,14 +950,14 @@
 				2
 			],
 			"revisada": true,
-			"firma": "aeb1c14c1ef2",
+			"firma": "071400da78c5",
 			"fecha": "2026-12-26 12:27",
 			"antes": [
 				"do_not_open_this_one.txt",
 				"You opened it.",
 				"You always open it."
 			],
-			"cambiada": "2026-12-26 12:32"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"mischief/desktop/3": {
 			"titulo": "Nota 4 del escritorio: nice_wallpaper.txt",
@@ -986,21 +994,21 @@
 			"cambiada": "2026-12-26 12:32"
 		},
 		"mischief/desktop/5": {
-			"titulo": "Nota 6 del escritorio: ribbon.txt",
+			"titulo": "Nota 6 del escritorio: i_lost_count.txt",
 			"archivo": "assets/shared/data/raymond/mischief.json",
 			"ruta": [
 				"desktop",
 				5
 			],
 			"revisada": true,
-			"firma": "79a60004de4c",
+			"firma": "e4c9e6bcd8bb",
 			"fecha": "2026-12-26 12:29",
 			"antes": [
 				"ribbon.txt",
 				"I left a ribbon behind your screen.",
 				"You will not find it. It is a very good ribbon."
 			],
-			"cambiada": "2026-12-26 12:32"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"mischief/desktop/6": {
 			"titulo": "Nota 7 del escritorio: shopping_list.txt",
@@ -1061,14 +1069,14 @@
 				9
 			],
 			"revisada": true,
-			"firma": "597d93875538",
+			"firma": "a5f269638ef6",
 			"fecha": "2026-12-26 12:32",
 			"antes": [
 				"turn_around.txt",
 				"Not you. The page.",
 				"There is nothing on the other side. I checked."
 			],
-			"cambiada": "2026-12-26 12:32"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"mischief/desktop_done": {
 			"titulo": "Te decora el escritorio (sin usar)",
@@ -1142,7 +1150,7 @@
 				"steam_game"
 			],
 			"revisada": true,
-			"firma": "ac003b0cada1",
+			"firma": "f393b0a91d65",
 			"fecha": "2026-12-26 12:25",
 			"antes": [
 				[
@@ -1167,7 +1175,7 @@
 					"creepy"
 				]
 			],
-			"cambiada": "2026-12-26 12:32"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"mischief/steam_game_unknown": {
 			"titulo": "Un juego que no reconoce",
@@ -1399,8 +1407,8 @@
 				"after"
 			],
 			"revisada": true,
-			"firma": "c52064b24ced",
-			"fecha": "2026-12-26 03:31",
+			"firma": "006074131aca",
+			"fecha": "2026-12-28 11:02",
 			"antes": [
 				[
 					"",
@@ -1502,7 +1510,7 @@
 					"creepy"
 				]
 			],
-			"cambiada": "2026-12-26 03:31"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/ask": {
 			"titulo": "Te pregunta el nombre",
@@ -1511,7 +1519,7 @@
 				"ask"
 			],
 			"revisada": true,
-			"firma": "748cad7e9f8a",
+			"firma": "e307e4b0e63d",
 			"fecha": "2026-12-26 02:57",
 			"antes": [
 				[
@@ -1527,7 +1535,7 @@
 					"What's your name?"
 				]
 			],
-			"cambiada": "2026-12-26 03:01"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/banned_again": {
 			"titulo": "Y te lo vuelve a preguntar",
@@ -1605,7 +1613,7 @@
 				"bet"
 			],
 			"revisada": true,
-			"firma": "ef82bb39ece2",
+			"firma": "23d4ec8b501c",
 			"fecha": "2026-12-26 03:17",
 			"antes": [
 				[
@@ -1661,7 +1669,7 @@
 					"Don't worry. It's not a big one. I checked."
 				]
 			],
-			"cambiada": "2026-12-26 03:20"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/castle_1": {
 			"titulo": "1.º castillo",
@@ -1760,7 +1768,7 @@
 				"castle_12"
 			],
 			"revisada": true,
-			"firma": "729750c63926",
+			"firma": "2fb1ceb9291e",
 			"fecha": "2026-12-26 16:19",
 			"antes": [
 				[
@@ -1782,7 +1790,7 @@
 					"note"
 				]
 			],
-			"cambiada": "2026-12-26 16:23"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/castle_13": {
 			"titulo": "13.º castillo",
@@ -1791,7 +1799,7 @@
 				"castle_13"
 			],
 			"revisada": true,
-			"firma": "6756b8e38e89",
+			"firma": "48c9dc3fd154",
 			"fecha": "2026-12-26 16:21",
 			"antes": [
 				[
@@ -1813,7 +1821,7 @@
 					"note"
 				]
 			],
-			"cambiada": "2026-12-26 16:23"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"script/castle_14": {
 			"titulo": "14.º castillo",
@@ -1874,8 +1882,8 @@
 				"castle_2"
 			],
 			"revisada": true,
-			"firma": "0862b2e0c6be",
-			"fecha": "2026-12-26 16:08",
+			"firma": "b9b196948049",
+			"fecha": "2026-12-28 11:02",
 			"antes": [
 				[
 					"confused",
@@ -1900,7 +1908,7 @@
 					"note"
 				]
 			],
-			"cambiada": "2026-12-26 16:23"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/castle_3": {
 			"titulo": "3.º castillo",
@@ -1944,7 +1952,7 @@
 				"castle_4"
 			],
 			"revisada": true,
-			"firma": "01df8e0adea9",
+			"firma": "e51b49d6ec77",
 			"fecha": "2026-12-26 16:10",
 			"antes": [
 				[
@@ -1971,7 +1979,7 @@
 					"note"
 				]
 			],
-			"cambiada": "2026-12-26 16:23"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/castle_5": {
 			"titulo": "5.º castillo",
@@ -1980,7 +1988,7 @@
 				"castle_5"
 			],
 			"revisada": true,
-			"firma": "814481d55e5c",
+			"firma": "12db0eed5e11",
 			"fecha": "2026-12-26 16:11",
 			"antes": [
 				[
@@ -2006,7 +2014,7 @@
 					"note"
 				]
 			],
-			"cambiada": "2026-12-26 16:23"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/castle_6": {
 			"titulo": "6.º castillo",
@@ -2015,7 +2023,7 @@
 				"castle_6"
 			],
 			"revisada": true,
-			"firma": "f8304344970f",
+			"firma": "a417c7739aec",
 			"fecha": "2026-12-26 16:12",
 			"antes": [
 				[
@@ -2037,7 +2045,7 @@
 					"note"
 				]
 			],
-			"cambiada": "2026-12-26 16:23"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/castle_7": {
 			"titulo": "7.º castillo",
@@ -2046,7 +2054,7 @@
 				"castle_7"
 			],
 			"revisada": true,
-			"firma": "ba303d6f700f",
+			"firma": "03835412df6c",
 			"fecha": "2026-12-26 16:15",
 			"antes": [
 				[
@@ -2068,7 +2076,7 @@
 					"note"
 				]
 			],
-			"cambiada": "2026-12-26 16:23"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/castle_8": {
 			"titulo": "8.º castillo",
@@ -2108,7 +2116,7 @@
 				"castle_9"
 			],
 			"revisada": true,
-			"firma": "2fcdf4a6f6e4",
+			"firma": "5e5f02c08f63",
 			"fecha": "2026-12-26 16:17",
 			"antes": [
 				[
@@ -2134,7 +2142,7 @@
 					"note"
 				]
 			],
-			"cambiada": "2026-12-26 16:23"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/castle_closed": {
 			"titulo": "La cerraste en una charla de castillo",
@@ -2340,7 +2348,7 @@
 				"code_nothing"
 			],
 			"revisada": true,
-			"firma": "b25b2d64af56",
+			"firma": "3b8823aa079d",
 			"fecha": "2026-12-26 18:32",
 			"antes": [
 				[
@@ -2360,7 +2368,7 @@
 					"You'd have to be HELLBENT on finding it. Bye bye!"
 				]
 			],
-			"cambiada": "2026-12-26 18:37"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"script/code_right": {
 			"titulo": "Código correcto",
@@ -2390,7 +2398,7 @@
 				"code_wrong"
 			],
 			"revisada": true,
-			"firma": "55cc3e2d52e7",
+			"firma": "0893850ab65b",
 			"fecha": "2026-12-26 18:33",
 			"antes": [
 				[
@@ -2406,7 +2414,7 @@
 					"That one just turned your lamp off. Not me."
 				]
 			],
-			"cambiada": "2026-12-26 18:37"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/curse_again": {
 			"titulo": "Otra maldición",
@@ -2470,7 +2478,7 @@
 				"curse_deaf"
 			],
 			"revisada": true,
-			"firma": "24ef1ca138dc",
+			"firma": "75e95a01fd6c",
 			"fecha": "2026-12-26 17:55",
 			"antes": [
 				[
@@ -2486,7 +2494,7 @@
 					"curse"
 				]
 			],
-			"cambiada": "2026-12-26 18:00"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/curse_first": {
 			"titulo": "Tu primera maldición",
@@ -2505,7 +2513,7 @@
 				"curse_full"
 			],
 			"revisada": true,
-			"firma": "99b07096e92e",
+			"firma": "4ba433016f6d",
 			"fecha": "2026-12-26 18:00",
 			"antes": [
 				[
@@ -2517,7 +2525,7 @@
 					"What is WRONG with you?"
 				]
 			],
-			"cambiada": "2026-12-26 18:00"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/curse_hasty": {
 			"titulo": "Te cae: Hasty",
@@ -2536,7 +2544,7 @@
 				"curse_help"
 			],
 			"revisada": true,
-			"firma": "13db1f5b8316",
+			"firma": "bd2f36f4eea7",
 			"fecha": "2026-12-26 17:57",
 			"nota": "Aqui puse variantes para estas frases",
 			"antes": [
@@ -2547,7 +2555,7 @@
 					"curse_off"
 				]
 			],
-			"cambiada": "2026-12-26 18:00"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/curse_indebted": {
 			"titulo": "Te cae: Indebted",
@@ -2556,7 +2564,7 @@
 				"curse_indebted"
 			],
 			"revisada": true,
-			"firma": "0fb057a59a90",
+			"firma": "4064fcd66065",
 			"fecha": "2026-12-26 16:45",
 			"antes": [
 				[
@@ -2572,7 +2580,7 @@
 					"curse"
 				]
 			],
-			"cambiada": "2026-12-26 16:46"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/curse_injured": {
 			"titulo": "Te cae: Injured",
@@ -2581,7 +2589,7 @@
 				"curse_injured"
 			],
 			"revisada": true,
-			"firma": "64b6bc4118f8",
+			"firma": "2e6f3569214f",
 			"fecha": "2026-12-26 16:45",
 			"antes": [
 				[
@@ -2597,7 +2605,7 @@
 					"curse"
 				]
 			],
-			"cambiada": "2026-12-26 16:46"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"script/curse_robbed": {
 			"titulo": "Te cae: Robbed",
@@ -2631,7 +2639,7 @@
 				"curse_sick"
 			],
 			"revisada": true,
-			"firma": "6e780cd4ef6d",
+			"firma": "ecaacbb95999",
 			"fecha": "2026-12-26 16:44",
 			"antes": [
 				[
@@ -2647,7 +2655,7 @@
 					"curse"
 				]
 			],
-			"cambiada": "2026-12-26 16:46"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/curse_wicked": {
 			"titulo": "Te cae: Wicked",
@@ -2787,7 +2795,7 @@
 				"cursed_injured"
 			],
 			"revisada": true,
-			"firma": "965195ea1e61",
+			"firma": "466c112cba57",
 			"fecha": "2026-12-26 18:00",
 			"antes": [
 				[
@@ -2799,7 +2807,7 @@
 					"It never closes, does it? Funny."
 				]
 			],
-			"cambiada": "2026-12-26 18:02"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/cursed_many": {
 			"titulo": "Llevas tres o más",
@@ -2848,7 +2856,7 @@
 				"drain"
 			],
 			"revisada": true,
-			"firma": "6038af134798",
+			"firma": "af9869401e4c",
 			"fecha": "2026-12-26 12:39",
 			"antes": [
 				[
@@ -2856,7 +2864,7 @@
 					"{STARS} star power. That isn't enough, {PLAYER}."
 				]
 			],
-			"cambiada": "2026-12-26 12:42"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/drain_cheat": {
 			"titulo": "You Are, con trampas",
@@ -2865,7 +2873,7 @@
 				"drain_cheat"
 			],
 			"revisada": true,
-			"firma": "a0d276251c9b",
+			"firma": "0996ed7cc560",
 			"fecha": "2026-12-26 12:40",
 			"antes": [
 				[
@@ -2873,7 +2881,7 @@
 					"You had enough stars, {PLAYER}. So I'm cheating."
 				]
 			],
-			"cambiada": "2026-12-26 12:42"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/exit": {
 			"titulo": "Las demás veces",
@@ -2902,7 +2910,7 @@
 				"fall"
 			],
 			"revisada": true,
-			"firma": "7ff9259ca9dd",
+			"firma": "9291f3833cdc",
 			"fecha": "2026-12-26 18:07",
 			"antes": [
 				[
@@ -2972,7 +2980,7 @@
 					"creepy"
 				]
 			],
-			"cambiada": "2026-12-26 18:10"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/fall_again": {
 			"titulo": "Vuelves a caer",
@@ -3032,7 +3040,7 @@
 				"fall_dark"
 			],
 			"revisada": true,
-			"firma": "00f83e3af02d",
+			"firma": "bad816c1b206",
 			"fecha": "2026-12-26 18:05",
 			"antes": [
 				[
@@ -3045,7 +3053,7 @@
 					"creepy"
 				]
 			],
-			"cambiada": "2026-12-26 18:10"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/fall_plan": {
 			"titulo": "Le va a quitar las estrellas",
@@ -3054,7 +3062,7 @@
 				"fall_plan"
 			],
 			"revisada": true,
-			"firma": "8062f0111116",
+			"firma": "ba0d054de1d1",
 			"fecha": "2026-12-26 18:10",
 			"antes": [
 				[
@@ -3091,7 +3099,7 @@
 					"creepy"
 				]
 			],
-			"cambiada": "2026-12-26 18:10"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/game_over": {
 			"titulo": "Mueres en sus canciones (las primeras veces)",
@@ -3100,7 +3108,7 @@
 				"game_over"
 			],
 			"revisada": true,
-			"firma": "b2f95aaadb28",
+			"firma": "962b8331cafa",
 			"fecha": "2026-12-26 03:24",
 			"antes": [
 				"Already? I haven't even started.",
@@ -3111,7 +3119,7 @@
 				"{PLAYER}... was that your best?",
 				"I'm counting these, you know. {TRIES} so far."
 			],
-			"cambiada": "2026-12-26 03:31"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/game_over_random": {
 			"titulo": "Mueres en sus canciones (después)",
@@ -3120,7 +3128,7 @@
 				"game_over_random"
 			],
 			"revisada": true,
-			"firma": "89cb8b5bff71",
+			"firma": "d437fa39f37f",
 			"fecha": "2026-12-26 03:26",
 			"antes": [
 				"Your fingers are slow. Are they yours?",
@@ -3131,7 +3139,7 @@
 				"It's {TIME} and you're still here. For ME.",
 				"Quit? There's no button for that. I ate it."
 			],
-			"cambiada": "2026-12-26 03:31"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"script/game_over_youare": {
 			"titulo": "Mueres en You Are",
@@ -3237,7 +3245,7 @@
 				"iron_blue"
 			],
 			"revisada": true,
-			"firma": "55881733a27b",
+			"firma": "22b407188aac",
 			"fecha": "2026-12-26 03:58",
 			"antes": [
 				[
@@ -3271,7 +3279,7 @@
 					"OUT."
 				]
 			],
-			"cambiada": "2026-12-26 03:58"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/keycard": {
 			"titulo": "Hace falta una Key Card",
@@ -3343,7 +3351,7 @@
 				"laugh"
 			],
 			"revisada": true,
-			"firma": "bd443e44bad2",
+			"firma": "7df4adbc36da",
 			"fecha": "2026-12-26 03:15",
 			"antes": [
 				[
@@ -3407,7 +3415,7 @@
 					"...I'm a businesswoman."
 				]
 			],
-			"cambiada": "2026-12-26 03:20"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"script/liar": {
 			"titulo": "Dices que no",
@@ -3471,7 +3479,7 @@
 				"menu"
 			],
 			"revisada": true,
-			"firma": "a3b49af7550c",
+			"firma": "c65ce54231fa",
 			"fecha": "2026-12-26 03:04",
 			"antes": [
 				[
@@ -3479,7 +3487,7 @@
 					"To play it, you need a Key Card."
 				]
 			],
-			"cambiada": "2026-12-26 03:20"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/menu_wait": {
 			"titulo": "No eliges nada",
@@ -3488,7 +3496,7 @@
 				"menu_wait"
 			],
 			"revisada": true,
-			"firma": "c30dc941889c",
+			"firma": "a1dd0b95d125",
 			"fecha": "2026-12-26 03:05",
 			"antes": [
 				[
@@ -3500,7 +3508,7 @@
 					"Second button. Big letters. Even you can find it."
 				]
 			],
-			"cambiada": "2026-12-26 03:20"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/name_changed": {
 			"titulo": "Borras lo que habías puesto",
@@ -3619,7 +3627,7 @@
 				"note_13"
 			],
 			"revisada": true,
-			"firma": "fb850f8b5d07",
+			"firma": "0ba65933d90f",
 			"fecha": "2026-12-26 16:28",
 			"antes": [
 				"home.txt",
@@ -3633,7 +3641,7 @@
 				"",
 				"- R"
 			],
-			"cambiada": "2026-12-26 16:30"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/note_14": {
 			"titulo": "Carta 14",
@@ -3642,7 +3650,7 @@
 				"note_14"
 			],
 			"revisada": true,
-			"firma": "fb4b9a9891a7",
+			"firma": "ad41a1d4fa27",
 			"fecha": "2026-12-26 16:28",
 			"antes": [
 				"everything_i_know.txt",
@@ -3661,7 +3669,7 @@
 				"",
 				"- R"
 			],
-			"cambiada": "2026-12-26 16:30"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"script/note_2": {
 			"titulo": "Carta 2",
@@ -3738,7 +3746,7 @@
 				"note_6"
 			],
 			"revisada": true,
-			"firma": "5d1d27d6b9f9",
+			"firma": "cac99bf10f14",
 			"fecha": "2026-12-26 16:26",
 			"antes": [
 				"about_your_downloads.txt",
@@ -3754,7 +3762,7 @@
 				"",
 				"- R"
 			],
-			"cambiada": "2026-12-26 16:30"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/note_7": {
 			"titulo": "Carta 7",
@@ -3783,7 +3791,7 @@
 				"note_9"
 			],
 			"revisada": true,
-			"firma": "ebcb33029dff",
+			"firma": "f604e9e70a98",
 			"fecha": "2026-12-26 16:27",
 			"antes": [
 				"family_album.txt",
@@ -3797,7 +3805,7 @@
 				"",
 				"- R"
 			],
-			"cambiada": "2026-12-26 16:30"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/nothing": {
 			"titulo": "No hay nada detrás",
@@ -3996,7 +4004,7 @@
 				"seventh"
 			],
 			"revisada": true,
-			"firma": "9fba2bb859bd",
+			"firma": "833c49a2fbb0",
 			"fecha": "2026-12-26 03:54",
 			"antes": [
 				[
@@ -4031,7 +4039,7 @@
 					"creepy"
 				]
 			],
-			"cambiada": "2026-12-26 03:58"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/seventh_card": {
 			"titulo": "Se queda tu carta",
@@ -4066,7 +4074,7 @@
 				"seventh_none"
 			],
 			"revisada": true,
-			"firma": "b72abb512f31",
+			"firma": "b8fcacbf001e",
 			"fecha": "2026-12-26 03:55",
 			"antes": [
 				[
@@ -4083,7 +4091,7 @@
 					"creepy"
 				]
 			],
-			"cambiada": "2026-12-26 03:58"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/shop_again": {
 			"titulo": "Abres la tienda por tercera vez",
@@ -4092,7 +4100,7 @@
 				"shop_again"
 			],
 			"revisada": true,
-			"firma": "2963a26b6f9a",
+			"firma": "fce296b8c506",
 			"fecha": "2026-12-26 03:06",
 			"antes": [
 				[
@@ -4100,7 +4108,7 @@
 					"Opening it again? Should I hold your hand? I won't."
 				]
 			],
-			"cambiada": "2026-12-26 03:20"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/song": {
 			"titulo": "Antes de You Are",
@@ -4130,9 +4138,9 @@
 					"It's called You Are. Don't ask me who."
 				]
 			],
-			"cambiada": "2026-12-26 18:37",
+			"cambiada": "2026-12-28 11:49",
 			"revisada": true,
-			"firma": "833843aa1695",
+			"firma": "50ff74465ef2",
 			"fecha": "2026-12-26 18:37"
 		},
 		"script/start": {
@@ -4257,7 +4265,7 @@
 				"survive_strong"
 			],
 			"revisada": true,
-			"firma": "c14d3a367fc7",
+			"firma": "d77dd2d91e10",
 			"fecha": "2026-12-26 18:18",
 			"antes": [
 				[
@@ -4277,7 +4285,7 @@
 					"All you can do is stay alive. Let's see for how long."
 				]
 			],
-			"cambiada": "2026-12-26 18:25"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/survive_weak": {
 			"titulo": "No llevas bastantes estrellas",
@@ -4286,7 +4294,7 @@
 				"survive_weak"
 			],
 			"revisada": true,
-			"firma": "41ec8a38fd43",
+			"firma": "2fe643594b09",
 			"fecha": "2026-12-26 18:17",
 			"antes": [
 				[
@@ -4306,7 +4314,7 @@
 					"You just stand there and get hit."
 				]
 			],
-			"cambiada": "2026-12-26 18:25"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/survived": {
 			"titulo": "Has sobrevivido",
@@ -4315,7 +4323,7 @@
 				"survived"
 			],
 			"revisada": true,
-			"firma": "95c7a3f10489",
+			"firma": "617962bb89c9",
 			"fecha": "2026-12-26 18:25",
 			"antes": [
 				[
@@ -4343,7 +4351,7 @@
 					"...You don't know how to turn me off. Right?"
 				]
 			],
-			"cambiada": "2026-12-26 18:25"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/talk": {
 			"titulo": "La última charla",
@@ -4352,7 +4360,7 @@
 				"talk"
 			],
 			"revisada": true,
-			"firma": "52d97bd0a4a0",
+			"firma": "cd4ec02bd331",
 			"fecha": "2026-12-26 18:40",
 			"antes": [
 				[
@@ -4409,7 +4417,7 @@
 					"Go on. I won't look."
 				]
 			],
-			"cambiada": "2026-12-26 18:41"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/threats": {
 			"titulo": "Amenazas",
@@ -4418,7 +4426,7 @@
 				"threats"
 			],
 			"revisada": true,
-			"firma": "ae3cdce6c887",
+			"firma": "bd2297641c73",
 			"fecha": "2026-12-26 03:56",
 			"antes": [
 				[
@@ -4442,7 +4450,7 @@
 					"I'll send something to your family group chat. With the sound ON. You know what kind."
 				]
 			],
-			"cambiada": "2026-12-26 03:58"
+			"cambiada": "2026-12-28 11:49"
 		},
 		"script/valid": {
 			"titulo": "Tarjeta buena",
@@ -4461,7 +4469,7 @@
 				"visit_days"
 			],
 			"revisada": true,
-			"firma": "69abb9e014bc",
+			"firma": "630b9fed8bbd",
 			"fecha": "2026-12-26 03:42",
 			"antes": [
 				[
@@ -4469,7 +4477,7 @@
 					"{DAYS} days. You left me alone for {DAYS} days."
 				]
 			],
-			"cambiada": "2026-12-26 03:46"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"script/visit_night": {
 			"titulo": "Es de madrugada",
@@ -4666,7 +4674,7 @@
 				"won_perfect"
 			],
 			"revisada": true,
-			"firma": "4bebbba9db9b",
+			"firma": "32e65f52d79c",
 			"fecha": "2026-12-26 03:20",
 			"antes": [
 				[
@@ -4690,7 +4698,7 @@
 					"I mean, congratulations, {PLAYER}! I'm so, SO proud of you!"
 				]
 			],
-			"cambiada": "2026-12-26 03:20"
+			"cambiada": "2026-12-28 11:01"
 		},
 		"script/won_slash": {
 			"titulo": "El tajo del final",

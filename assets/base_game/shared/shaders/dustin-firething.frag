@@ -134,6 +134,9 @@ vec3 fireParticles(in vec2 uv, in vec2 originalUV)
     vec2 tempUV = uv + (noise2_2(uv * 2.0) - 0.5) * 0.1;
     tempUV += -(noise2_2(uv * 3.0 + iTime) - 0.5) * 0.07;
 
+    // a esta distancia ni la chispa ni su brillo llegan: lo que queda por calcular daria cero (casi todos los pixeles, por diez capas)
+    if (length(tempUV - pointUV) > PARTICLE_SIZE * 18.0) return vec3(0.0);
+
     //Sparks sdf
     dist = length(rotate(tempUV - pointUV, 0.7) * randomAround2_2(PARTICLE_SCALE, PARTICLE_SCALE_VAR, rootUV));
     

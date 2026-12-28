@@ -605,6 +605,7 @@ class TripleTroubleStage extends SonicStage
 			var strum = play.playerStrums.members[i];
 			if (strum != null) strum.x = playerHomeX(i) + (i < 2 ? -56 : 56);
 		}
+		play.sawMechanic('5k');
 		ringStrum = new FlxSprite();
 		ringStrum.frames = Paths.getSparrowAtlas('triple-trouble/ring');
 		ringStrum.animation.addByPrefix('pressed', 'note circle', 24, false);

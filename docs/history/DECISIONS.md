@@ -610,9 +610,93 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Chocolate Milk, dificultad 3; Vanilla Milk, 5. World Is Mine no da un 1-Up: da el Red Mushroom (Super Mushroom) | 26/12/2026 |
 | Red Terror y No Party, dificultad 5; High School Conflict, 3. El game over de las canciones de Murder Drones, centrado. Con eso, **todo W1 queda listo** | 27/12/2026 |
 | Raymond: el cuadro de texto tapa siempre el corte de sus dibujos; y, como ley general, cuando se desvanece se va primero su dibujo y luego el cuadro | 27/12/2026 |
+| Raymond, al irse: su dibujo no desaparece tan rápido y el cuadro la sigue mucho más de cerca, siempre después de ella (0,25 s y 0,1 s; `specs/raymond.md`) | 28/12/2026 |
 | Los candados de la carta café, con su dibujo. Su documento de Word de la release no se sube al repo | 27/12/2026 |
 | Plataformas: el marcador de *Petrifying Plumbers*, sin GF ni corazones; vidas infinitas, y a las cien monedas no pasa nada. Los pilares con púas, siempre enteros desde su origen | 27/12/2026 |
 | Teclas de prueba para él, también en la release: CTRL + R (game over), CTRL + T (bot) y CTRL + Y (más rápido). **Con el bot, la canción cuenta en el mapa.** Se quitan al final | 27/12/2026 |
 | Fuera el Practice Mode de la pausa de Doki Doki: para practicar sin morir está el de Freeplay | 27/12/2026 |
 | En Freeplay se puede llevar una carta de las ya conseguidas. Los bloques «!» siguen sin salir allí, y eso no cambia | 27/12/2026 |
 | Plataformas: agachado y saltando se baja, solo por las que se suben desde abajo; y la tabla de controles de *Power Star Archives*, con las teclas del jugador | 27/12/2026 |
+| Las estrellas pueden pasar de 420: pidió la misión de plataformas en los castillos amarillos aunque se pasara. Con las tres misiones que faltan por elegir serán 424 | 27/12/2026 |
+| Las tuberías grises solo se abren con el castillo final de su mundo (el del cartel con el número) | 27/12/2026 |
+| Castillos amarillos: menú de la canción, plataformas (una vez) y canción, y un modo libre de plataformas en el menú principal | 27/12/2026 |
+| Retry Now va en nodo rojo, aunque sea de Vocaloid | 27/12/2026 |
+| ~~Las rocas pueden tapar caminos y nodos normales, nunca una estructura~~. Lo revirtió él el mismo día: las rocas de W4, como estaban antes | 27/12/2026 |
+| Overhead y su remix: BF no salta, la bomba no vuelve y quita el 65 %; barras negras en vez de oscurecer la pantalla | 27/12/2026 |
+| Bikini Horrors: el rótulo de siempre y las presentaciones de episodio, que se pueden saltar | 27/12/2026 |
+| Los logros de una mecánica saltan solo al ganar una canción que la tenga | 27/12/2026 |
+| Las notas de las almas van en canciones difíciles: son el sitio donde murieron | 27/12/2026 |
+| Raymond sale siempre al abrir el juego, y la música calla en su despedida | 27/12/2026 |
+| Danmaku: la canción de la jefa empieza después del diálogo; combate solo con dibujos de Touhou (los pixel de GPT, solo en las tiendas de trajes); velocidades, disparos, muertes y transiciones, como en Touhou | 27/12/2026 |
+| Su Word de la release se ordena por mundos y canciones, con sitio para los que faltan | 27/12/2026 |
+| El paso fijo se queda: viene de Psych Engine (la base original ya trae la línea que no hace nada) y él no quiere tocar lo que es del motor | 27/12/2026 |
+| La papelera de DDLC es el game over de las cuatro mixes de Doki Doki | 27/12/2026 |
+| La música de la jefa entra durante el diálogo, como en Touhou (corrige la decisión de antes: al acabar). Mía: con la segunda frase de ella, como en las fases 4 y 5 de Touhou 11 | 27/12/2026 |
+| Las dificultades de W2 y W3, buenas todas | 27/12/2026 |
+| Misiones nuevas: aprobar los dos dibujos en Weathergirl y combo de 100 en Promenade; Vamp, sin misión. 423 estrellas | 27/12/2026 |
+| Las almas se quedan en Found You, Your Demise y Tetoris; Cat Patella, como está; el tutorial del star power, con la imagen de ahora | 27/12/2026 |
+| La carta café ayuda también con las estrellas de ESPACIO, la roja con las de «no toques ni una» y el Task Manager, igual que la café. No se añaden objetos nuevos para el principio de la partida | 27/12/2026 |
+| Lo que borra la Eraser y lo que se come el Old Ring no cuenta para las estrellas de «sin fallos» ni de «menos de X fallos»; con varias Eraser, solo vale la primera (10 fallos). Corrige una decisión mía del 20/12 | 27/12/2026 |
+| Los patrones de bala de todos los danmakus se sienten flojos: rehacerlos aprendiendo de los Touhou originales, sin calcarlos. Primero, una muestra en el castillo de W1 | 27/12/2026 |
+| Danmaku: los catorce castillos en la dificultad **Normal** de Touhou (no sube a Hard) | 27/12/2026 |
+| Danmaku: visto el vídeo de la muestra de W1, se rehacen así los otros trece, y de paso los diálogos y los nombres de las cartas | 27/12/2026 |
+| El sonido de una estrella en el mapa es el de entrar en un cuadro de *Super Mario 64* (el archivo lo dio él) | 27/12/2026 |
+| Atrocity: la alarma de esquivar es la de Last Course, dibujo y sonidos. Con eso, Atrocity y Teto the 31st están listas | 27/12/2026 |
+| Star World: un mundo nuevo en anillo que une W2X (dos estrellas), W9 y dos mundos por decidir; desde su montaña se va a W13, y la estrella de W9 pasa a llevar allí. En la montaña no se ven escaleras, como en la de W9. Primero, maquetas | 27/12/2026 |
+| El Star World se llama **Star Road**. Puntas: W2X (Scarlet y Flowering Night), W9, W10 (Dictator) y W12 (Godspeed). La montaña se abre con los cinco nodos; las estrellas de W2X, W10 y W12, con todas las de su canción | 27/12/2026 |
+| El islote morado de W1X y la orilla del oeste de W8 se quedan en el mapa aunque ya no se llegue: decide luego | 27/12/2026 |
+| Llegar a un mundo por su estrella del Star Road no abre el nivel de al lado ni su camino: se gana por donde siempre | 27/12/2026 |
+| Los disparos y las bombas de Reimu y Marisa se ajustan a Touhou de forma fiel, como los patrones de los castillos | 27/12/2026 |
+| También su movimiento, el daño, las propiedades y el aspecto de los disparos | 27/12/2026 |
+| Las jefas hacen lo suyo de Touhou de verdad y no solo con las balas (el tiempo parado de Sakuya, la cámara lenta de Youmu...): los danmakus tienen que ser muy fieles | 27/12/2026 |
+| **MariSAD**: la Marisa de las plataformas es una IA que Raymond está creando porque se quedó sin «amigos»; sigue entrenando. Tres encuentros: carrera en The Uprising, carrera en Hakurei II y jefe en el Black Switch (`PLAN_MARISAD.md`) | 27/12/2026 |
+| MariSAD no se teletransporta: eso es solo de Raymond. Al vencerla, vuelve a entrenar | 27/12/2026 |
+| Cuando aparece Raymond en una plataforma, primero aparece y después BF deja de andar (hasta ahora, al revés) | 27/12/2026 |
+| La pelea contra MariSAD: cinco pisotones, BF aguanta tres golpes, y ataques como los de los hacks de Mario World «contra otro personaje» (flor de fuego, capa...), pero más fáciles | 27/12/2026 |
+| La pelea contra MariSAD no es en un cuarto: se llega al sitio y caen dos paredes. Los tres corazones de BF, en el centro del marcador y con el dibujo de Power Star. La seta, aprobada | 27/12/2026 |
+| Atrocity acaba con el game over de Cat Patella | 27/12/2026 |
+| Heatwave, sin la misión de la carta roja y sin otra a cambio: 422 estrellas | 27/12/2026 |
+| Los caparazones de Paranoia van de la tubería izquierda a la derecha, rectos y rápidos, con la alarma de Last Course en rojo; BF los esquiva | 27/12/2026 |
+| La GF de las canciones de Whitty es la de siempre: probó la primera de «Faker», de *VS. Sonic.exe*, y se arrepintió | 27/12/2026 |
+| Las hojas de dibujo suenan como «Blank», de *Frickbear's 3* | 27/12/2026 |
+| De `vocaloid-cover` entran los iconos de Miku y Teto de «Happy Ending» (lista de niveles) y, como canción, solo Happy Ending | 27/12/2026 |
+| W4 y W1X se unen por una **tubería** naranja, no por una estrella: secreto de Crucify, a la izquierda, con la zona llena de rocas. La isla morada de W1X pasa a roja, y los dos islotes que señaló bajan (40 px; con 64, «quedó muy abajo») | 27/12/2026 |
+| Dictator se queda sin secreto ni camino aparte. La punta del Star Road que era de W10 es para la estrella de W9, y la de Overhead (W1X) entra como quinta | 27/12/2026 |
+| En el Star Road, cada estrella abre solo el camino a un nodo | 27/12/2026 |
+| Los nodos del Star Road: 1 Yourself, 2 Dad Battle, 3 Happy Ending, 4 Winter Horrorland y 5 Fate - Gotta Go. Solo el 5 tiene secreto (rojo; los demás, amarillos). El camino de cada estrella a su nodo, siempre abierto | 27/12/2026 |
+| La montaña del Star Road se abre con todas las estrellas del nodo 5, que lleva dos misiones nuevas: los cinco tajos de Fate y las dos canciones con 10 fallos o menos (429 estrellas) | 27/12/2026 |
+| Fate y Gotta Go van seguidas: Raymond corta el falso pantallazo con un cuadro de texto, suena la vida extra de Touhou y la cuenta vuelve a subir. Perder en Gotta Go repite solo Gotta Go | 27/12/2026 |
+| La música del Star Road es la del menú principal de Touhou 8 | 27/12/2026 |
+| De Animania (`animania060`), Dad Battle y Winter Horrorland | 27/12/2026 |
+| Un nivel que da un objeto y abre un camino enseña los dos, no solo el camino | 27/12/2026 |
+| Las dos estrellas de W2X hacia el Star Road, en islotes bajos como el de W1X, separados de lo demás | 27/12/2026 |
+| Dos teclas de prueba más: CTRL + U (ganar) y CTRL + I (ganar con todas las estrellas). Se quitan al final, como las otras | 27/12/2026 |
+| Fight or Flight: acertar baja el miedo 1,4 veces lo del mod (0,14), no el triple como desde el 22/12, y su estrella pasa a «miedo ≤ 67 %» | 28/12/2026 |
+| Fight or Flight: la cura ×1,4 **se queda**, sabiendo que aun sin fallar una nota se acaba con un 5 % de vida (antes, un 15 %) | 28/12/2026 |
+| Star Road: dos misiones por canción en los nodos 1 a 4 (437 estrellas en total) | 28/12/2026 |
+| Mecánicas nuevas: en Yourself, el espejo que se agrieta con los fallos; en Happy Ending, las notas de dúo, que curan y quitan el doble | 28/12/2026 |
+| Fate - Gotta Go: que son dos canciones es un secreto hasta llegar a la segunda. Antes se ve solo Fate, con un 6; después, las dos, con un 8. Raymond recuerda si es la primera vez, si se cerró el juego o si ya se ganó | 28/12/2026 |
+| Dificultades: Flowering Night 10, Winter Horrorland 5, Yourself 4; Dad Battle, lista en 8 | 28/12/2026 |
+| Overhead: nodo rojo; se llega desde W10, y el camino a Su Vecindad lo abre el propio Overhead | 28/12/2026 |
+| Happy Ending: GF, la de All-Stars (Mario's Madness), la que canta | 28/12/2026 |
+| W13: yendo a Hellbent sin que haya pasado el incendio, Raymond habla distinto, más agresiva, como si se hiciera trampa | 28/12/2026 |
+| Todos los diálogos del juego se tienen que poder editar y revisar en `dialogos.bat`, también los nuevos; los que él ya revisó o creó no se tocan, salvo las notas de las almas que dejaron de valer al moverlas | 28/12/2026 |
+| Plataformas: sus siete niveles (W1, W2, W4, W5, W8, W9 y W10) ya no se tocan; los cinco nuestros se revisan otra vez, buscando que sean dinámicos y fluidos. Hecho esa noche: The Uprising, Cataclysm, World of Chaos, Hakurei II y el del interruptor negro, con su pelea (`docs/specs/platforming.md`) | 28/12/2026 |
+| Plataformas: la primera vez que sale cada mecánica, un cuadro abajo que la explica, con su nombre, su dibujo y sus teclas. | 28/12/2026 |
+| Ofrendas: también valen los objetos únicos, dejando claro que lo son, y con ellos la maldición se va siempre. Con los corrientes, el fallo sube del 15 al 20 % | 28/12/2026 |
+| Raymond, al ganar un castillo: a lo que dice por cuántos se llevan se le suma algo del castillo que se acaba de ganar | 28/12/2026 |
+| La dificultad media de cada mundo se ve en la lista de niveles y en el mapa, siempre que no tape ni descoloque nada (sobre todo en la lista de W1) | 28/12/2026 |
+| Cámara de las plataformas: BF sigue en el centro, **menos en los bordes del nivel**, donde la vista se para para no llenar la pantalla de tierra. Matiza la regla del 26/12, no la quita. | 28/12/2026 |
+| MariSAD: en el primer encuentro el jugador le elige el traje (negro, blanco, verde, morado o el azul oscuro del danmaku), con confirmación, y se queda para toda la partida. | 28/12/2026 |
+| MariSAD: con la piel de Raymond, más clara, y sin el borde azul que llevaban ella y lo que tira. | 28/12/2026 |
+| MariSAD: hace el chiste de que es una Marisa triste, con la imagen que mandó él, pero es como la Marisa de verdad: alegre, retadora y con ganas de fastidiar, sobre todo en la pelea final. | 28/12/2026 |
+| Notas de dúo de Happy Ending, doradas enteras, y pistas nuevas de los tenderos para los secretos nuevos | 28/12/2026 |
+| OPTIONS → Language: el inglés arriba y otros muchos idiomas; al elegir otro, Raymond se niega como con la pantalla completa, con una referencia a Toby Fox, que tampoco quiere traducir sus juegos | 28/12/2026 |
+| De los diálogos que él ya revisó o editó no se corrige la ortografía: se le da la lista y decide (`docs/ORTOGRAFIA_DIALOGOS.md`) | 28/12/2026 |
+| De esa lista, las 26 erratas claras se corrigen; las otras 68 frases, enseñárselas antes (`docs/FRASES_POR_DECIDIR.html`) | 28/12/2026 |
+| De esas 68, se cambian 66 como se propuso; «I won by W.» y «You should wear it ok like....» se quedan como él las escribió | 28/12/2026 |
+| El trueno de W14, siempre el de Super Mario World | 28/12/2026 |
+| Las carreras contra MariSAD llevan también llaves y puertas | 28/12/2026 |
+| Los dos diálogos que cambiaron por una errata (`script/after` y `script/castle_2`) se quedan corregidos | 28/12/2026 |
+| Las descripciones de cartas, objetos y logros también se editan en `dialogos.bat` | 28/12/2026 |
+| Cornered: las flechas amarillas de Undyne avisan un poco antes que en el mod (0,5 s antes de tocarlas, no 0,34) | 28/12/2026 |

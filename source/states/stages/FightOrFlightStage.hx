@@ -29,7 +29,7 @@ import substates.GameOverSubstate;
  *    no). Las flechas del rival fuera de la pantalla y las del jugador en medio (script.lua; con la carta morada, no se
  *    mueven).
  *  - StartScreen.lua (tipo slide) y su game over (FightOrFlightGameOver: video de la muerte y otro en bucle).
- * De la casa (W5, 23/12/2026): acertar baja el miedo 0,3 (en el mod, 0,1), la carta amarilla decide si un fallo no lo sube o lo sube el
+ * De la casa (W5, 23/12/2026): acertar baja el miedo 0,14 (en el mod, 0,1; hasta el 28/12/2026, 0,3), la carta amarilla decide si un fallo no lo sube o lo sube el
  * doble, cada bloque amarillo lo baja 15 y su punto mas alto es la mision 'gauge'.
  * El video de intro del mod solo salia en el modo historia: aqui, la primera vez que se entra desde el mapa (`OverworldData.firstScene`) y
  * se salta manteniendo ESPACIO.
@@ -303,7 +303,7 @@ class FightOrFlightStage extends SonicStage
 	override function goodNoteHit(note:Note)
 	{
 		super.goodNoteHit(note);
-		if (!note.isSustainNote) fear = Math.max(0, fear - 0.3); // sin bajar de 0: el miedo es un contador de 0 a 100
+		if (!note.isSustainNote) fear = Math.max(0, fear - 0.14); // sin bajar de 0: el miedo es un contador de 0 a 100 (en el mod, 0,1: el usuario, 28/12/2026)
 	}
 
 	override function opponentNoteHit(note:Note)

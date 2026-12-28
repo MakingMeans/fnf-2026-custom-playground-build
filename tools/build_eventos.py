@@ -17,7 +17,7 @@ def upto(n):
     return ['world%d' % i for i in range(1, n + 1)]
 
 
-ALL = upto(14) + ['world1x', 'world2x', 'world3x', 'worldl']
+ALL = upto(14) + ['world1x', 'world2x', 'world3x', 'worldl', 'worlds']
 MID = upto(9) + ['world1x']
 CASTLES = {1: 'castillo-final', 2: 'castillo-final', 3: 'castillo-final', 4: 'castillo-final', 5: 'castillo', 6: 'castillo', 7: 'castillo', 8: 'castillo-final',
            9: 'castillo-final', 10: 'castillo-final', 11: 'castillo-final', 12: 'castillo', 13: 'castillo-final', 14: 'castillo-14'}
@@ -77,22 +77,24 @@ event('puente', 'La caida del puente (W12)', 'Ve a la derecha, por el puente. En
       set={'raymondFall': None, 'prankWallpaper': None})
 event('buggy', 'Buggy: Star Gamble', 'Nada: es la partida que se cerro a mitad de esa cancion.', boot='title', worlds=upto(12) + ['world1x', 'world2x'], at='world12::w12-5', set={'raymondFall': 3})
 event('incendio', 'El incendio (W13)', 'Ve a la izquierda, hacia Thermal Shock. Se queda ardiendo para siempre.', worlds=upto(13) + ['world1x', 'world2x'], at='world13::w13-4', event='ray')
-event('isla', 'El incendio, camino de Hellbent (W13)', 'Ve a la derecha, hacia Hellbent. Es el mismo: si ya ha saltado, no se repite.', worlds=upto(9) + ['world1x'], at='world13::estrella', event='ray')
+event('isla', 'El incendio, camino de Hellbent (W13)', 'Ve a la derecha, hacia Hellbent. Es el mismo: si ya ha saltado, no se repite.', worlds=upto(12) + ['world1x', 'world2x', 'worlds'], at='world13::estrella', event='ray')
 event('steam', 'Raymond cierra Steam (W14)', 'Nada: sale al llegar.', worlds=ALL, at='world14::w14-1', set={'prankSteam': None})
 event('suerte', 'Las estrellas de la suerte (Lost World)', 'Sube, hacia el castillo.', worlds=ALL, at='worldl::wl-4', event='lw')
 
 group('PLATAFORMAS')
 event('boton', 'El interruptor amarillo (W1)', 'ENTER en el interruptor.', worlds=['world1'], but=['world1::palacio'], at='world1::palacio')
-event('negro', 'El interruptor negro (Lost World)', 'ENTER en el interruptor. Con los otros siete colores ya puestos.', worlds=ALL, but=['worldl::palacio'], at='worldl::palacio')
+event('uprising', 'The Uprising: Raymond presenta a MariSAD, y la carrera (W1X)', 'ENTER en el castillo. Raymond y MariSAD estan al final del nivel, detras de la ultima puerta con llave.', worlds=MID,
+      but=['world1x::x1-4'], at='world1x::x1-4')
+event('negro', 'El interruptor negro: la pelea contra MariSAD (Lost World)', 'ENTER en el interruptor. Con los otros siete colores ya puestos. MariSAD esta al final.', worlds=ALL, but=['worldl::palacio'], at='worldl::palacio')
 event('muro', 'Cataclysm sin el negro (W2X)', 'ENTER en el castillo: no se puede pasar. ESC para salir.', worlds=ALL, but=['worldl::palacio', 'world2x::castillo'], at='world2x::castillo')
 event('cataclysm', 'Cataclysm con el negro (W2X)', 'ENTER en el castillo. Pasado una vez, ya no vuelve a salir.', worlds=ALL, but=['world2x::castillo'], at='world2x::castillo')
-event('hakurei', 'Hakurei II, con Raymond al final (Lost World)', 'ENTER en el castillo.', worlds=ALL, but=['worldl::castillo'], at='worldl::castillo')
+event('hakurei', 'Hakurei II, con Raymond y la carrera contra MariSAD al final (Lost World)', 'ENTER en el castillo.', worlds=ALL, but=['worldl::castillo'], at='worldl::castillo')
 
 group('LAS SEIS ALMAS')
-event('nota', 'La nota de un alma', 'Nada: te da la nota de Weathergirl.', worlds=upto(9) + ['world1x'], at='world1::w1-4', noNotes=['TEAL TWINTAILS'])
-event('soul', 'Hablar con un alma (SOUL)', 'ENTER en Weathergirl y elige SOUL. Si la ganas, contesta.', worlds=ALL, at='world1::w1-4', equip='black', noKeys=NO_KILLER)
-event('sexta', 'La ultima de las seis', 'ENTER en Weathergirl y elige SOUL. Si la ganas, contestan todas.', worlds=ALL, at='world1::w1-4', equip='black', noKeys=NO_KILLER,
-      heard=['kindness', 'integrity', 'perseverance', 'bravery', 'justice'])
+event('nota', 'La nota de un alma', 'Nada: te da la nota de Your Demise.', worlds=upto(9) + ['world1x'], at='world4::w4-8', noNotes=['ALREADY TAKEN'])
+event('soul', 'Hablar con un alma (SOUL)', 'ENTER en Your Demise y elige SOUL. Si la ganas, contesta.', worlds=ALL, at='world4::w4-8', equip='black', noKeys=NO_KILLER)
+event('sexta', 'La ultima de las seis', 'ENTER en Your Demise y elige SOUL. Si la ganas, contestan todas.', worlds=ALL, at='world4::w4-8', equip='black', noKeys=NO_KILLER,
+      heard=['patience', 'integrity', 'perseverance', 'bravery', 'justice'])
 
 group('EL TASK KILLER')
 event('k1', 'Gaster vende el Glitched Item', 'ENTER en la tienda y BUY. Su descripcion da el primer codigo, que se escribe en CODES.', worlds=ALL, at='world3::tienda', noKeys=NO_KILLER)
@@ -100,6 +102,8 @@ event('k2', 'Los ocho candados', 'Abre la carpeta (opcion C): OfferingBox.exe tr
 event('k3', 'Raymond echa a Gaster', 'ENTER en la tienda: los siete primeros ya estan puestos.', worlds=ALL, at='world3::tienda', lock='seven', noKeys=['task_killer'])
 event('k4', 'Gaster abre en W0', 'ENTER en su tienda nueva.', worlds=ALL, at='world0::tienda', lock='cut', noKeys=['task_killer'])
 event('k5', 'El segundo codigo', 'build_ritual.txt, en la carpeta (opcion C), explica el codigo. Se escribe en CODES, en el menu principal.', worlds=ALL, at='world0::tienda', lock='eight', noKeys=['task_killer'])
+
+event('fate', 'Fate y Gotta Go, con Raymond entre medias (Star Road)', 'ENTER en el nodo rojo. Al acabar Fate habla Raymond, y sigue Gotta Go.', worlds=ALL, but=['worlds::ws-5'], at='worlds::ws-5')
 
 group('EL FINAL')
 LATE = [w for w in ALL if w != 'worldl']

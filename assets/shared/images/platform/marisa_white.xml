@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="marisa_white.png">
+	<SubTexture name="idle0000" x="0" y="0" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="walk0000" x="25" y="0" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="walk0001" x="50" y="0" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="walk0002" x="75" y="0" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="up0000" x="100" y="0" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="duck0000" x="0" y="34" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="jump0000" x="25" y="34" width="24" height="34" frameX="-1" frameY="0" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="fall0000" x="50" y="34" width="24" height="34" frameX="-1" frameY="0" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="run0000" x="75" y="34" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="run0001" x="100" y="34" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="run0002" x="0" y="69" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="leap0000" x="25" y="69" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="skid0000" x="50" y="69" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="front0000" x="75" y="69" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="back0000" x="100" y="69" width="24" height="33" frameX="-1" frameY="-1" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="point0000" x="0" y="103" width="26" height="30" frameX="0" frameY="-4" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="lift0000" x="27" y="103" width="24" height="34" frameX="-1" frameY="0" frameWidth="26" frameHeight="34"/>
+	<SubTexture name="wing0000" x="52" y="103" width="13" height="16"/>
+	<SubTexture name="wing0001" x="66" y="103" width="8" height="8"/>
+	<SubTexture name="head_marisa0000" x="75" y="103" width="16" height="15"/>
+	<SubTexture name="head_bf0000" x="92" y="103" width="16" height="13"/>
+</TextureAtlas>

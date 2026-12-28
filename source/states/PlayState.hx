@@ -198,6 +198,11 @@ class PlayState extends MusicBeatState
 	public var guitarHeroSustains:Bool = false;
 	public var instakillOnMiss:Bool = false;
 	public var cpuControlled:Bool = false;
+	/** Las mecanicas con logro que han salido en esta cancion ('5k', '6k', 'drawing', 'soul'): se dan al ganarla. */
+	var mechanics:Array<String> = [];
+	public function sawMechanic(name:String)
+		if (!mechanics.contains(name)) mechanics.push(name);
+
 	/** Las mecanicas (esquivas, alma, ESPACIO...) las hace el bot: con botplay, o el beta tester (backend/BetaTester) cuando esta atento. */
 	public var autoMechanics(get, never):Bool;
 	inline function get_autoMechanics():Bool return cpuControlled #if debug || backend.BetaTester.reacts() #end;
@@ -217,6 +222,11 @@ class PlayState extends MusicBeatState
 	public var songScore:Int = 0;
 	public var songHits:Int = 0;
 	public var songMisses:Int = 0;
+	/** Los fallos que se ha comido un objeto (la primera Eraser y los anillos del Old Ring): para las estrellas no cuentan (el, 27/12/2026). */
+	public var forgivenMisses:Int = 0;
+	/** Los fallos que miran las misiones del mapa. */
+	public inline function starMisses():Int
+		return Std.int(Math.max(0, songMisses - forgivenMisses));
 	public var scoreTxt:FlxText;
 	var timeTxt:FlxText;
 	var scoreTxtTween:FlxTween;
@@ -450,6 +460,9 @@ class PlayState extends MusicBeatState
 			case 'prey': new PreyStage(); //Prey (Vs Sonic.exe)
 			case 'tooslow': new TooSlowStage(); //Too Slow (Vs Sonic.exe)
 			case 'hellbent': new HellbentStage(); //Hellbent (Vs Sonic.exe)
+			case 'gottago': new GottaGoStage(); //Gotta Go (Vs Sonic.exe)
+			case 'fate': new FateStage(); //Fate (Vs Sonic.exe)
+			case 'yourself': new YourselfStage(); //Yourself (Vs Sonic.exe)
 			case 'mewCutie': new MewCutieStage(); //Cutie Mew Mew Magic (Mew4Mew)
 			case 'mewSchool': new Mew4MewStage(); //Mew 4 Mew (Mew4Mew)
 			case 'mewNight': new MewMeanerStage(); //Mew 4 Mew (Meaner Mix) (Mew4Mew)
@@ -480,6 +493,8 @@ class PlayState extends MusicBeatState
 			case 'bikini-circus': new PopACornStage(); //Pop-a-Corn (Bikini Horrors, Codename Engine)
 			case 'bikini-missclick': new SorryMissclickStage(); //Sorry Missclick (Bikini Horrors, Codename Engine)
 			case 'bikini-flintstone': new FlintstoneStage(); //Flintstone (Bikini Horrors, Codename Engine)
+			case 'animania-alley': new AnimaniaDadStage(); //Dad Battle (ANIMANIA!, V-Slice)
+			case 'animania-mall': new AnimaniaWinterStage(); //Winter Horrorland (ANIMANIA!)
 			case 'vocaloid-video': //Pack Vocaloid V10: las 43 canciones de video
 				switch (Paths.formatToSongPath(SONG.song))
 				{
@@ -510,6 +525,7 @@ class PlayState extends MusicBeatState
 			case 'touhou-mansion': new TouhouStage(); //Lunadial, Flowering Night, Night of Nights y Scarlet (Touhou Funkin', Psych 0.5.2h)
 			case 'hit-single-isaac': new UrsedStage(); //Ursed (Hit Single, V-Slice)
 			case 'vocaloid-miku': new VocaloidMikuStage(); //Laughing Fit e Ievan Polkka BF Mix (pack Vocaloid V10, Miku de Project Funkin)
+			case 'happy-ending': new HappyEndingStage(); //Happy Ending (mod vocaloid-cover: Teto y Miku)
 			case 'ddto-school' | 'ddto-school-evil' | 'ddto-festival' | 'ddto-glitcher' | 'ddto-epiphany': new DDTOStage(); //Doki Doki Takeover Plus (colegio pixel, festival y Epiphany)
 			case 'be-markov': new BadEndingStage(); //Doki Doki Takeover BAD ENDING (Markov)
 			case 'pibby-lab': new PibbyStage(); //Pibby: Apocalypse (Suffering Siblings)
@@ -1933,13 +1949,15 @@ class PlayState extends MusicBeatState
 
 	/** Ataques del rival que han dado a BF en esta cancion (los cuenta su escenario). -1: la cancion no tiene. */
 	public var attackHits:Int = -1;
+	/** Lo que pasa entre esta cancion y la que va detras en su nodo del mapa (`nextSong`): lo pone el escenario y llama a lo que le dan para seguir. */
+	public var betweenSongs:(Void->Void)->Void = null;
 	/** Notas de ESPACIO falladas (VS VAMP; las cuenta VampStage), para la estrella 'space'. -1: la cancion no tiene. */
 	public var spaceMisses:Int = -1;
 	/** Corazones que le quedan a BF (Ursed, de 0,5 a 3; lo lleva UrsedStage), para la mision 'hearts'. -1: la cancion no tiene. */
 	public var heartsLeft:Float = -1;
 
 	// ------------------------------------------------------------------ lo que miran las misiones nuevas (23/12/2026)
-	/** El mejor combo ('combo'), las notas malas tocadas ('bad'; con la carta roja tambien, con un bloque rojo no), las notas largas
+	/** El mejor combo ('combo'), las notas malas tocadas ('bad'; las que anula algo, no), las notas largas
 		soltadas antes de tiempo ('holds') y las teclas pulsadas sin nota ('ghost'). */
 	public var bestCombo:Int = 0;
 	public var badHits:Int = 0;
@@ -1964,11 +1982,11 @@ class PlayState extends MusicBeatState
 	{
 		var bads:Int = ratingsData != null && ratingsData.length > 3 ? ratingsData[2].hits + ratingsData[3].hits : 0;
 		return {
-			misses: songMisses,
+			misses: starMisses(),
 			accuracy: ratingPercent,
 			hits: attackHits,
 			space: spaceMisses,
-			sloppy: songMisses + bads,
+			sloppy: starMisses() + bads,
 			health: health / 2,
 			hearts: heartsLeft,
 			gearUsed: gearStart.length > 0,
@@ -2069,7 +2087,7 @@ class PlayState extends MusicBeatState
 
 	/**
 	 * Se ha tocado una nota mala: la cuenta para la mision 'bad' y dice si algo la anula (la carta roja, un bloque rojo o Cirno's 9).
-	 * Con el bloque o con el 9 no cuenta. La llama cardIgnoresBadNote; un escenario que mira el las pulsaciones (Gorefield) la llama el.
+	 * Lo que se anula no cuenta (con la carta, desde el 27/12/2026: lo pidio el). La llama cardIgnoresBadNote; un escenario que mira el las pulsaciones (Gorefield) la llama el.
 	 */
 	public function badNoteTouched(note:Note):Bool
 	{
@@ -2084,7 +2102,6 @@ class PlayState extends MusicBeatState
 			else badHits++;
 			return stopped;
 		}
-		badHits++;
 		if (cardHud != null) cardHud.use('red');
 		return true;
 	}
@@ -2529,21 +2546,11 @@ class PlayState extends MusicBeatState
 		return true;
 	}
 
-	/** Si el ultimo autoDodge() lo hizo la carta cafe (true) o el bloque (false): la carta cuenta para las estrellas. */
-	public var cardDodgedLast(default, null):Bool = false;
-
-	/** Carta o bloque cafe: los escenarios con ataques que se esquivan con ESPACIO lo preguntan al llegar uno. Primero
-		gasta el bloque, como RayAttacks (21/12/2026). */
+	/** Carta, bloque cafe o Task Manager: los escenarios con ataques que se esquivan con ESPACIO lo preguntan al llegar uno. Primero
+		gasta el bloque, como RayAttacks (21/12/2026). Lo que esquivan **es limpio para las estrellas** (el, 27/12/2026; antes, con la
+		carta y el Task Manager, la mision lo contaba como golpe). */
 	public function autoDodge():Bool
-	{
-		if (blockDodges())
-		{
-			cardDodgedLast = false;
-			return true;
-		}
-		cardDodgedLast = cardDodges();
-		return cardDodgedLast;
-	}
+		return blockDodges() || cardDodges();
 
 	function updateBlocks(elapsed:Float)
 	{
@@ -3765,8 +3772,11 @@ class PlayState extends MusicBeatState
 
 	public var transitioning = false;
 	/** Si ganar cuenta: sin el practice ni el bot de Freeplay. El de las teclas de prueba si cuenta (el usuario, 27/12/2026). */
-	inline function counts():Bool
+	function counts():Bool
+	{
+		#if debug if (Sys.args().contains('-counts')) return true; #end // el bot de las pruebas, como si jugara el (docs/guides/testing.md)
 		return !ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay');
+	}
 
 	/** Guarda la puntuacion y los fallos de esta vez, si son mejores que los de antes. */
 	function saveBest()
@@ -3812,7 +3822,8 @@ class PlayState extends MusicBeatState
 
 		#if ACHIEVEMENTS_ALLOWED
 		var weekNoMiss:String = WeekData.getWeekFileName() + '_nomiss';
-		checkForAchievement([weekNoMiss, 'ur_bad', 'ur_good', 'hype', 'two_keys' #if BASE_GAME_FILES, 'debugger' #end]);
+		checkForAchievement([weekNoMiss, 'ur_bad', 'ur_good', 'hype', 'two_keys', 'first_5k', 'first_6k', 'first_drawing', 'first_soul',
+			'difficulty_' + backend.SongRewards.difficulty(Song.loadedSongName) #if BASE_GAME_FILES, 'debugger' #end]);
 		#end
 
 		var ret:Dynamic = callOnScripts('onEndSong', null, true);
@@ -3921,6 +3932,14 @@ class PlayState extends MusicBeatState
 				if (xp > 0) showExpGain(xp, backend.Shops.duelOver.bind(fair));
 				else backend.Shops.duelOver(fair);
 			}
+			else if (states.OverworldState.followUp() != null)
+			{
+				// un nodo con dos canciones: la segunda, sin volver al mapa (el escenario puede contar algo entre medias)
+				canResync = false;
+				states.OverworldState.firstPartDone(states.OverworldState.followUp(), songStats(), totalPlayed, counts());
+				if (betweenSongs != null) betweenSongs(states.OverworldState.playFollowUp);
+				else states.OverworldState.playFollowUp();
+			}
 			else if (states.OverworldState.fromOverworld)
 			{
 				trace('WENT BACK TO THE OVERWORLD');
@@ -3929,10 +3948,11 @@ class PlayState extends MusicBeatState
 
 				canResync = false;
 				var xp:Int = 0;
-				if(counts())
+				if(counts() && states.OverworldState.firstPartFair())
 				{
 					Items.endHealth = health; // Stale Popcorn
-					xp = states.OverworldState.completeCurrentNode(songMisses, ratingPercent, attackHits, spaceMisses, songStats()); // fallos y precision: salida secreta
+					var stats = states.OverworldState.wholeStats(songStats(), totalPlayed);
+					xp = states.OverworldState.completeCurrentNode(stats.misses, stats.accuracy, stats.hits, stats.space, stats); // fallos y precision: salida secreta
 					Curses.songWon();
 				}
 
@@ -4452,6 +4472,7 @@ class PlayState extends MusicBeatState
 		if (eraseMiss())
 		{
 			missSpared = true;
+			if (!endingSong && erasedMisses <= Items.ERASER_MISSES) forgivenMisses++;
 			return;
 		}
 		if (Items.count(Items.NOTE_BLOCK) < 1) combo = 0;
@@ -4459,6 +4480,7 @@ class PlayState extends MusicBeatState
 		{
 			damage = 0;
 			missSpared = true;
+			if (!endingSong) forgivenMisses++;
 		}
 		else if (curses != null && !endingSong) curses.missed();
 		health -= damage;
@@ -4472,7 +4494,7 @@ class PlayState extends MusicBeatState
 	public function spareMiss():Bool
 		return eraseMiss() || special != null && special.takeMiss();
 
-	/** Eraser: los primeros fallos no quitan vida, ni puntos, ni el combo, ni precision; si cuentan como fallos (misiones). */
+	/** Eraser: los primeros fallos no quitan vida, ni puntos, ni el combo, ni precision; se siguen viendo en el contador de fallos. */
 	function eraseMiss():Bool
 	{
 		if (erasedMisses >= Items.erasable() || instakillOnMiss) return false;
@@ -4557,6 +4579,7 @@ class PlayState extends MusicBeatState
 		if (eraseMiss())
 		{
 			missSpared = true;
+			if (!endingSong && erasedMisses <= Items.ERASER_MISSES) forgivenMisses++; // con varias gomas, solo la primera
 			vocals.volume = 0;
 			return;
 		}
@@ -4565,6 +4588,7 @@ class PlayState extends MusicBeatState
 		{
 			subtract = 0;
 			missSpared = true;
+			if (!endingSong) forgivenMisses++;
 		}
 		else if (curses != null && !endingSong) curses.missed(); // maldicion del endeudado: cada fallo, su EXP
 
@@ -5222,7 +5246,7 @@ class PlayState extends MusicBeatState
 				switch(name)
 				{
 					case 'ur_bad': // 20/12/2026: del 20 % al 30 %
-						unlock = (ratingPercent < 0.3 && !practiceMode);
+						unlock = (ratingPercent < 0.3 && !practiceMode && !backend.TestKeys.used);
 
 					case 'ur_good': // 26/12/2026, el: del 95 % al 99 %
 						unlock = (ratingPercent >= 0.99 && !usedPractice);
@@ -5235,6 +5259,12 @@ class PlayState extends MusicBeatState
 
 					case 'two_keys':
 						unlock = (!usedPractice && keysPressed.length <= 2);
+
+					case 'first_5k' | 'first_6k' | 'first_drawing' | 'first_soul':
+						unlock = (!usedPractice && mechanics.contains(name.substr(6)));
+
+					case 'difficulty_7' | 'difficulty_8' | 'difficulty_9' | 'difficulty_10':
+						unlock = !usedPractice;
 
 					#if BASE_GAME_FILES
 					case 'debugger':

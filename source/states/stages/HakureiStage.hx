@@ -13,7 +13,7 @@ import substates.HakureiPauseSubState;
 import hxvlc.flixel.FlxVideoSprite;
 #end
 
-typedef HakureiLine = {step:Int, speaker:String, emotion:String, text:String};
+typedef HakureiLine = {step:Int, speaker:String, emotion:String};
 typedef HakureiFairy = {step:Int, color:String, sx:Float, sy:Float, tx:Float, ty:Float, pattern:String};
 typedef HakureiCloneMotion = {vx:Float, vy:Float, phase:Float, change:Float};
 
@@ -98,17 +98,18 @@ class HakureiStage extends CodenameStage
 
 	static final SING_ANIMS:Array<String> = ['singLEFT', 'singDOWN', 'singUP', 'singRIGHT'];
 
+	/** Cuando habla cada una y con que cara; lo que dicen, en data/game_lines.json (`hakurei`), por orden. */
 	static final DIALOGUE:Array<HakureiLine> = [
-		{step: 0, speaker: 'reimu', emotion: 'calm', text: 'This atmosphere... Something feels completely wrong today.'},
-		{step: 28, speaker: 'reimu', emotion: 'ops', text: "Wait, don't tell me another incident is starting already?!"},
-		{step: 56, speaker: 'reimu', emotion: 'sad', text: 'Give me a break... I was just about to enjoy my afternoon tea.'},
-		{step: 84, speaker: 'reimu', emotion: 'angry', text: "Whoever is responsible for this red mist, you'd better be ready!"},
-		{step: 112, speaker: 'reimu', emotion: 'card', text: 'Let me show you how a Hakurei maiden cleans up trouble!'},
-		{step: 1184, speaker: 'flandre', emotion: 'happy', text: 'Ahahaha! That was fun! Are you here to play with me?'},
-		{step: 1232, speaker: 'reimu', emotion: 'angry', text: 'Playing?! Who are you, and what are you doing in this mansion?!'},
-		{step: 1280, speaker: 'flandre', emotion: 'card', text: "I am Flandre Scarlet! And i haven't had new toy in 495 years!"},
-		{step: 1328, speaker: 'reimu', emotion: 'card', text: "495 years?! Doesn't matter, i'm going to exterminate you right now!"},
-		{step: 1376, speaker: 'flandre', emotion: 'sad', text: "Exterminate? Don't be so mean... Let's play until you break!"}
+		{step: 0, speaker: 'reimu', emotion: 'calm'},
+		{step: 28, speaker: 'reimu', emotion: 'ops'},
+		{step: 56, speaker: 'reimu', emotion: 'sad'},
+		{step: 84, speaker: 'reimu', emotion: 'angry'},
+		{step: 112, speaker: 'reimu', emotion: 'card'},
+		{step: 1184, speaker: 'flandre', emotion: 'happy'},
+		{step: 1232, speaker: 'reimu', emotion: 'angry'},
+		{step: 1280, speaker: 'flandre', emotion: 'card'},
+		{step: 1328, speaker: 'reimu', emotion: 'card'},
+		{step: 1376, speaker: 'flandre', emotion: 'sad'}
 	];
 
 	static var fairyWaves:Array<HakureiFairy>;
@@ -787,7 +788,7 @@ class HakureiStage extends CodenameStage
 			FlxTween.tween(other, {x: reimu ? rightX + 25 : leftX - 25}, 0.25, {ease: FlxEase.quadOut});
 			tintPortrait(other, 0xFF666666, 0.6);
 		}
-		targetText = line.text;
+		targetText = backend.GameLines.at('hakurei', DIALOGUE.indexOf(line));
 		typedChars = 0;
 		typeTimer = 0;
 		dialogueText.text = '';
@@ -1419,7 +1420,7 @@ class HakureiGameOver extends GameOverCustom
 
 	override function leave()
 	{
-		if (overlayCam != null) FlxG.cameras.remove(overlayCam);
+		if (overlayCam != null && FlxG.cameras.list.contains(overlayCam)) FlxG.cameras.remove(overlayCam);
 		overlayCam = null;
 	}
 }

@@ -30,6 +30,7 @@ sys.dont_write_bytecode = True
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'dialogos'))
 import contexto as C  # noqa: E402
+import paginas as P  # noqa: E402
 
 REPO = os.path.dirname(AQUI)
 RAIZ = REPO
@@ -39,9 +40,11 @@ D = 'assets/shared/data/danmaku/'
 CODES = 'assets/base_game/shared/data/codes.json'
 HINTS = 'assets/shared/data/overworld_hints.json'
 ROLL = 'assets/shared/data/staff_roll.json'
+LINES = 'assets/shared/data/game_lines.json'
+DESC = 'assets/shared/data/descriptions.json'
 REVISION = 'docs/REVISION_DIALOGOS.json'
 EXE = 'export/debug/windows/bin/FNF2026Playground.exe'
-FUENTES = ['femme-serif.ttf', 'femme-condensed.ttf', 'bikini-krabbypatty.otf', 'ddto-riffic.ttf', 'touhou-biolinum.otf']
+FUENTES = ['femme-serif.ttf', 'femme-condensed.ttf', 'bikini-krabbypatty.otf', 'ddto-riffic.ttf', 'touhou-biolinum.otf', 'vcr.ttf']
 CERROJO = threading.Lock()
 
 
@@ -214,7 +217,7 @@ def a_valor(escena, frases, viejo):
 class Escenas:
     def __init__(self):
         self.lista, self.fallos, self.textos = [], [], {}
-        for hacer in (self.raymond, self.tiendas, self.archivos, self.danmaku, self.almas, self.mapa, self.resto, self.codigo):
+        for hacer in (self.raymond, self.tiendas, self.archivos, self.danmaku, self.almas, self.mapa, self.resto, self.lineas, self.descripciones, self.codigo):
             hacer()
         self.por_id = {e['id']: e for e in self.lista}
         if len(self.por_id) < len(self.lista):
@@ -278,7 +281,7 @@ class Escenas:
                           aviso='Las tres primeras líneas de este rótulo son las que elegiste para los finales.' if c['clave'] in ('ending1_card', 'ending2_card') else '')
             if momento.startswith('La entrada de Hakurei II'):
                 for c in C.MARISA:
-                    self.mete('raymond', momento, R + 'marisa.json', [c['clave']], 'raymond', c, quien='marisa')
+                    self.mete('raymond', momento, R + 'marisa.json', [c['clave']], 'raymond', c, quien='marisad')
                 self.faltan('marisa.json', list(self.json(R + 'marisa.json')), [c['clave'] for c in C.MARISA])
                 for c in C.CASTILLOS:
                     self.mete('raymond', momento, R + 'castles.json', [c['clave']], 'raymond', c, quien='raymond')
@@ -502,9 +505,43 @@ class Escenas:
                   campos=[([k], r) for k, r in C.CREDITOS_SUELTOS])
         self.mete('resto', 'Créditos cortos', R + 'credits.json', ['lines'], 'creditos', C.s('', 'Los créditos cortos', 'En CREDITS, en el menú principal. «ella» es lo que dice Raymond entre los nombres.', '', '-practice -credits short', caja='creditos'), quien='nadie',
                   aviso='Este archivo lo rehace una herramienta (build_raymond_credits.py). Si cambias algo aquí, deja también una nota para que no se pierda.')
+        self.mete('resto', 'Avisos del móvil', 'assets/shared/data/rot_notices.json', ['notices'], 'lineas', C.s('', 'Los avisos de Rot for Clout (W4)', 'Caen sobre las flechas durante la canción, en este orden, y vuelven a empezar. Cada línea es «Quién | mensaje» (la raya | separa los dos). En el mensaje caben unos 45 caracteres.', '', '-practice -song rot-for-clout -at 24', caja='rotulo'), quien='nadie')
         objetos = self.json(T + 'items.json')['items']
         self.mete('resto', 'Objetos de las tiendas', T + 'items.json', ['items'], 'campos', C.s('', 'Lo que pone de cada objeto', 'En BUY, al pasar por cada cosa. En mayúsculas como habla Gaster; en las otras tiendas el juego lo escribe normal.', '', '-practice -raymond-phase 9 -gaster-shop gaster_w3 -shop-menu'), quien='nadie',
                   campos=[(['items', i, 'text'], o['name']) for i, o in enumerate(objetos)])
+
+    # -------------------------------------------------- descriptions.json: cartas, objetos, key items, maldiciones y logros
+    def descripciones(self):
+        todo = self.json(DESC)
+        self.faltan('descriptions.json', list(todo), list(dict.fromkeys(x[0] for x in C.DESCRIPCIONES)))
+        puestos = {}
+        for grupo, momento, titulo, cuando, si, juego, caja, cuales in C.DESCRIPCIONES:
+            ids = [i for i in todo.get(grupo, {}) if (cuales is None or re.match(cuales, i)) and (grupo, i) not in puestos]
+            if not ids:
+                self.fallos.append(f'descriptions.json: «{titulo}» se queda sin nada')
+                continue
+            puestos.update(dict.fromkeys((grupo, i) for i in ids))
+            self.mete('resto', momento, DESC, [grupo], 'campos', C.s('', titulo, cuando, si, juego, caja=caja), quien='nadie', id=f'descriptions/{grupo}/{ids[0]}',
+                      campos=[([grupo, i, n], f'{todo[grupo][i][0]}: ' + ('qué hace' if n else 'nombre')) for i in ids for n in (0, 1)])
+        self.fallos += [f'descriptions.json: «{g}/{i}» no sale en ninguna escena' for g, de in todo.items() for i in de if (g, i) not in puestos]
+
+    # -------------------------------------------------- game_lines.json: tutoriales, eventos cortos, objetos, ofrendas...
+    def lineas(self):
+        todo = self.json(LINES)
+        self.faltan('game_lines.json', list(todo), [x[0] for x in C.LINEAS])
+        for clave, grupo, momento, titulo, quien, cuando, si, juego, como in C.LINEAS:
+            if clave not in todo:
+                continue
+            ctx = C.s('', titulo, cuando, si, juego, caja='archivo' if como == 'carta' or clave == 'notice' else '')
+            if como == 'quiz':
+                rotulos = [(f'Dibujo {i // 3 + 1}, pregunta {i % 3 + 1}' if k == 0 else 'ABC'[k - 1]) for i in range(len(todo[clave])) for k in range(4)]
+                self.mete(grupo, momento, LINES, [clave], 'campos', ctx, quien=quien, campos=[([clave, n // 4, n % 4], r) for n, r in enumerate(rotulos)])
+            elif isinstance(como, list):
+                if len(como) != len(todo[clave]):
+                    self.fallos.append(f'game_lines.json: «{clave}» tiene {len(todo[clave])} líneas y {len(como)} rótulos')
+                self.mete(grupo, momento, LINES, [clave], 'campos', ctx, quien=quien, campos=[([clave, i], r) for i, r in enumerate(como)])
+            else:
+                self.mete(grupo, momento, LINES, [clave], 'lineas', ctx, quien=quien, fija=como in (None, 'letras'), letras=como == 'letras')
 
     # -------------------------------------------------- lo que esta en el codigo: se ensena y ya
     def codigo(self):
@@ -516,9 +553,17 @@ class Escenas:
                 self.lista.append({'id': f'codigo/{os.path.basename(archivo)}/{nombre or que}', 'grupo': grupo, 'momento': momento, 'titulo': nombre or titulo, 'cuando': cuando, 'si': si, 'modo': 'seguidas', 'archivo': 'source/' + archivo,
                                    'ruta': [], 'formato': 'codigo', 'caja': '', 'ultima': '', 'juego': juego, 'quien': quien, 'fija': True, 'aviso': '', 'firma': firma(textos),
                                    'frases': [{'o': i, 'q': '', 'c': '', 't': t, 'v': v, 'a': '', 'linea': l} for i, (t, l, v) in enumerate(textos)]})
-        for titulo, quien, cuando, archivo in C.PAGINAS:
-            self.lista.append({'id': 'pagina/' + os.path.basename(archivo), 'grupo': 'resto', 'momento': 'Páginas y archivos', 'titulo': titulo, 'cuando': cuando, 'si': '', 'modo': 'seguidas', 'archivo': archivo, 'ruta': [], 'formato': 'codigo',
-                               'caja': '', 'ultima': '', 'juego': '', 'quien': quien, 'fija': True, 'aviso': '', 'firma': '', 'frases': []})
+        for nombre, (quien, momento, partes) in C.PAGINAS.items():
+            todos = P.trozos(leer(P.ARCHIVOS[nombre][0]))
+            if [x[4] for x in todos] != [x[4] for x in P.trozos(leer(P.ARCHIVOS[nombre][1]))]:
+                self.fallos.append(f'{nombre}: la de art/raymond y la del juego no dicen lo mismo (tools/build_raymond.py o build_task_killer.py)')
+            self.faltan(nombre, dict.fromkeys(x[0] for x in todos), partes)
+            for parte, (titulo, cuando) in partes.items():
+                suyos = [i for i, x in enumerate(todos) if x[0] == parte]
+                textos = [todos[i][4].strip() for i in suyos]
+                self.lista.append({'id': f'pagina/{nombre}/{parte}', 'grupo': 'raymond' if quien == 'raymond' else 'resto', 'momento': momento, 'titulo': titulo, 'cuando': cuando + ' Trozos sueltos, por orden: cada uno se cambia en su sitio.', 'si': '', 'modo': 'seguidas',
+                                   'archivo': P.ARCHIVOS[nombre][0], 'ruta': [], 'formato': 'lineas', 'caja': 'archivo', 'ultima': '', 'juego': '', 'quien': quien, 'fija': True, 'aviso': '', 'pagina': nombre, 'trozos': suyos,
+                                   'firma': firma(textos), 'frases': a_frases('lineas', textos)})
 
 
 def literales(t, i=0, hasta=None):
@@ -762,6 +807,13 @@ def revisar_frase(e, f, caras_):
         raise Error(f'«{e["titulo"]}»: hay un texto demasiado largo o con caracteres raros.')
     if e['formato'] in ('raymond', 'charla', 'danmaku') or e['formato'] == 'texto' and e['caja'] == 'archivo':
         limpia['t'] = limpia['t'].replace('\n', ' ')
+    if e['id'].startswith('game_lines/tutorial_'):  # la letra de Mario de los tutoriales solo sabe dibujar esto
+        limpia['t'] = limpia['t'].replace("'", '’')
+        raro = re.search('[^A-Za-z0-9 !#()\\-.?’{}\n]', limpia['t'])
+        if raro:
+            raise Error(f'«{e["titulo"]}»: la letra de los tutoriales no tiene el signo {raro[0]} (ni comas ni dos puntos).')
+    if 'pagina' in e:
+        limpia['t'] = limpia['t'].replace('\n', ' ')
     vacio_vale = e['caja'] in ('archivo', 'creditos') or 'campos' in e  # en las cartas y en los creditos, una linea vacia es un hueco
     if not limpia['t'].strip() and not vacio_vale:
         raise Error(f'«{e["titulo"]}»: hay una frase vacía. Escríbela o bórrala.')
@@ -788,7 +840,7 @@ def guardar(cambios):
         if e['firma'] != cambio.get('firma'):
             raise Error(f'«{e["titulo"]}» ha cambiado fuera de esta página. Recárgala para verla como está ahora (copia antes lo que hayas escrito).')
         vieja = datos['escenas'].get(e['id'], {}).get('antes') if cambio.get('restaurar') is True else None
-        if vieja is not None and 'campos' not in e:  # tal cual estaba, con lo que la pagina no ensena
+        if vieja is not None and 'campos' not in e and 'pagina' not in e:  # tal cual estaba, con lo que la pagina no ensena
             t = textos.setdefault(e['archivo'], leer(e['archivo']))
             antes[e['id']] = (e, sacar(json.loads(t), e['ruta']))
             textos[e['archivo']] = poner(t, e['ruta'], vieja)
@@ -800,6 +852,19 @@ def guardar(cambios):
             raise Error(f'«{e["titulo"]}» se queda sin frases. Para que desaparezca, marca «Pedir a Claude que quite la escena entera»: el juego la espera y hay que quitarla en el código.')
         archivo = e['archivo']
         t = textos.setdefault(archivo, leer(archivo))
+        if 'pagina' in e:  # el mismo cambio en la de art/ y en la del juego
+            if len(frases) != len(e['trozos']):
+                raise Error(f'«{e["titulo"]}» lleva siempre {len(e["trozos"])} trozos.')
+            cambia = {i: f['t'] for i, f, v in zip(e['trozos'], frases, e['frases']) if f['t'].strip() != v['t']}
+            if any(not x.strip() for x in cambia.values()):
+                raise Error(f'«{e["titulo"]}»: hay un trozo vacío.')
+            for uno in P.ARCHIVOS[e['pagina']]:
+                try:
+                    textos[uno] = P.cambiar(textos.setdefault(uno, leer(uno)), cambia)
+                except ValueError as x:
+                    raise Error(f'«{e["titulo"]}»: {x}')
+            antes[e['id']] = (e, [f['t'] for f in e['frases']])
+            continue
         if 'campos' in e:
             if len(frases) != len(e['campos']):
                 raise Error('Faltan campos.')
@@ -821,6 +886,8 @@ def guardar(cambios):
             if e['fija'] and len(frases) != len(e['frases']):
                 raise Error(f'«{e["titulo"]}» lleva siempre {len(e["frases"])} líneas.')
             nuevo = a_valor(e, frases, valor)
+            if e.get('letras') and any(a[:1] != b[:1] for a, b in zip(valor, nuevo)):
+                raise Error(f'«{e["titulo"]}»: la primera letra de cada frase no puede cambiar, con ella se lee el mensaje.')
             if nuevo != valor:
                 t = poner(t, e['ruta'], nuevo)
         json.loads(t)
@@ -836,7 +903,7 @@ def guardar(cambios):
     for i, (e, valor) in antes.items():
         f, nueva = ficha(datos, e), ahora.por_id[i]
         f.setdefault('antes', valor)
-        actual = [x['t'] for x in nueva['frases']] if 'campos' in nueva else sacar(ahora.json(e['archivo']), e['ruta'])
+        actual = [x['t'] for x in nueva['frases']] if 'campos' in nueva or 'pagina' in nueva else sacar(ahora.json(e['archivo']), e['ruta'])
         if f['antes'] == actual:
             del f['antes']
         f['cambiada'] = time.strftime('%Y-%m-%d %H:%M')
@@ -1007,6 +1074,11 @@ def comprobar():
             continue
         # guardar sin cambios no puede cambiar ni una letra
         t = leer(e['archivo'])
+        if 'pagina' in e:
+            igual = P.cambiar(t, {i: f['t'] for i, f in zip(e['trozos'], e['frases'])})
+            if [x[4] for x in P.trozos(igual)] != [x[4] for x in P.trozos(t)]:
+                fallos.append(e['id'] + ': guardar sin cambios cambiaría la página')
+            continue
         if 'campos' in e:
             for ruta, _, opcional in e['campos']:
                 try:
@@ -1024,6 +1096,13 @@ def comprobar():
     fallos += ['acción sin explicar: ' + a for a in sorted(acciones - set(C.ACCIONES))]
     editables = [e for e in todas.lista if e['formato'] != 'codigo']
     print(f'{len(editables)} escenas y {sum(len(e["frases"]) for e in editables)} frases que se pueden cambiar; {len(todas.lista) - len(editables)} escenas y {sum(len(e["frases"]) for e in todas.lista if e["formato"] == "codigo")} frases, solo lectura.')
+    # las que el autor dio por revisadas: ninguna puede cambiar por otro lado sin que se note
+    fichas = revision()['escenas']
+    for i, f in fichas.items():
+        if i not in todas.por_id:
+            fallos.append(f'{i}: tiene notas o revisión suya y la escena ya no existe')
+        elif f.get('revisada') and f.get('firma') != todas.por_id[i]['firma']:
+            print(f'AVISO {i}: la dio por revisada el {f.get("fecha")} y ha cambiado fuera de la página')
     for f in fallos:
         print('FALLO', f)
     print('Todo bien.' if not fallos else f'{len(fallos)} fallos.')

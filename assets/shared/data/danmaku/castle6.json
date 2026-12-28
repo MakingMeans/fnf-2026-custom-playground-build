@@ -13,49 +13,54 @@
 	"power": 2,
 	"bossAt": 56,
 	"waves": [
-		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 10, "patterns": ["S3_FAIRY_AIMED_GREEN_N"]},
-		{"at": 4.5, "enemy": "fairy_green", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 10, "patterns": ["S3_FAIRY_AIMED_GREEN_N"]},
-		{"at": 7.5, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [40, 60], "count": 3, "gap": 0.8, "patterns": ["S3_SPIRIT_FAN_N"]},
-		{"at": 11, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 8, "gap": 0.25, "patterns": ["S1_SPREAD_ARROWHEAD_BLUE_2"]},
-		{"at": 14, "enemy": "nenuphar", "path": "nenuphar", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["S2_NENUPHAR_ORBS_N"]},
-		{"at": 17.5, "enemy": "spirit_purple", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S1_SPIRAL_PURPLE_1", "S3_SPIRIT_FAN_N"]},
-		{"at": 22, "enemy": "fairy_red", "path": "diagonal-left", "x": [272], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S3_CIRCLE_BALL_GREEN_EN"]},
-		{"at": 24, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S3_CIRCLE_BALL_PURPLE_EN"]},
-		{"at": 27, "enemy": "spinning_red", "path": "spin", "x": [60, 196], "y": -16, "count": 2, "gap": 0.3, "stop": [0, 70], "patterns": ["S2_SPINNING_JELLY_CIRCLE_NH"]},
-		{"at": 31, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [45, 65], "count": 3, "gap": 0.8, "patterns": ["S3_SPIRIT_FAN_N"]},
-		{"at": 34, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 26, "patterns": ["S3_BUBBLEFAIRY_EN"]},
-		{"at": 38, "enemy": "minispirit", "path": "straight", "x": [226, 30], "y": -16, "count": 8, "gap": 0.25, "patterns": ["S1_ACCEL_NORMAL"]},
-		{"at": 41, "enemy": "spirit_red", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S1_SPIRAL_BALL_RED_2"]},
-		{"at": 45, "enemy": "mandragora", "path": "mandragora", "x": [50, 128, 206], "y": -10, "count": 3, "gap": 0, "hp": 34, "patterns": ["S3_MANDRAGORA_N"]},
-		{"at": 49, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["S3_FAIRY_AIMED_GREEN_N"]},
-		{"at": 49, "enemy": "fairy_green", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["S3_FAIRY_AIMED_GREEN_N"]}
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.5, "hp": 10, "patterns": ["SH6_FAN"]},
+		{"at": 4.5, "enemy": "fairy_green", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.5, "hp": 10, "patterns": ["SH6_FAN"]},
+		{"at": 7.5, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [40, 60], "count": 3, "gap": 0.8, "patterns": ["SH6_WISP"]},
+		{"at": 11, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 8, "gap": 0.25, "patterns": ["SH6_SPARK"]},
+		{"at": 14, "enemy": "nenuphar", "path": "nenuphar", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["SH6_LOTUS"]},
+		{"at": 17.5, "enemy": "spirit_purple", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["SH6_COIL"]},
+		{"at": 22, "enemy": "fairy_red", "path": "diagonal-left", "x": [272], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["SH6_RING"]},
+		{"at": 24, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [25, 45], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["SH6_RING"]},
+		{"at": 27, "enemy": "spinning_red", "path": "spin", "x": [60, 196], "y": -16, "count": 2, "gap": 0.3, "stop": [0, 70], "patterns": ["SH6_SPIN"]},
+		{"at": 31, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [45, 65], "count": 3, "gap": 0.8, "patterns": ["SH6_WISP"]},
+		{"at": 34, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 26, "patterns": ["SH6_SPLASH"]},
+		{"at": 38, "enemy": "minispirit", "path": "straight", "x": [226, 30], "y": -16, "count": 8, "gap": 0.25, "patterns": ["SH6_SPARK"]},
+		{"at": 41, "enemy": "spirit_red", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["SH6_COIL"]},
+		{"at": 45, "enemy": "mandragora", "path": "mandragora", "x": [50, 128, 206], "y": -10, "count": 3, "gap": 0, "hp": 34, "patterns": ["SH6_BLOOM"]},
+		{"at": 49, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["SH6_PAIR"]},
+		{"at": 49, "enemy": "fairy_green", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["SH6_PAIR"]}
 	],
 	"midboss": {"at": 30, "boss": "mystia", "name": "Mystia Lorelei", "color": "#FF70B0", "phases": [
-		{"bar": 0, "hp": 360, "time": 30, "move": "sides", "drift": 85, "every": 3.5, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["S3_MYSTIA_BOSS_RAIN_BALL_GREEN_L", "S3_MYSTIA_BOSS_RAIN_ORB_PURPLE_L", "S3_MYSTIA_BOSS_FEATHER_CIRCLE_L"]}
+		{"bar": 0, "name": "Night Sign \"Chorus of the Closed Window\"", "hp": 340, "time": 30, "drift": 56, "every": 2.7, "moveAt": 1.8, "veil": {"lanterns": 0, "rise": 0, "light": 74, "grow": 150}, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH6_WINGBEAT", "SH6_CHIRP"]}
 	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "determined", "text": "Halt. The songbird is off-limits after dark."},
-			{"who": "player", "face": "neutral", "text": "She attacked me first. With a lullaby."},
-			{"who": "boss", "face": "neutral", "text": "She was rehearsing. My mistress ordered dinner and a show."},
-			{"who": "player", "face": "confident", "text": "So you guard a snack stand now?"},
-			{"who": "boss", "face": "angry", "text": "I guard whatever Lady Yuyuko is hungry for!"},
-			{"who": "player", "face": "confused", "text": "That sounds like a full-time job."},
-			{"who": "boss", "face": "worried", "text": "...You have no idea. En garde!"}
+			{"who": "boss", "face": "determined", "text": "Stop there. This path is being trimmed."},
+			{"who": "player", "face": "confused", "text": "At midnight? In somebody else's forest?"},
+			{"who": "boss", "face": "neutral", "text": "The hedges looked at me. I acted first."},
+			{"who": "player", "face": "neutral", "text": "You got lost on an errand, didn't you."},
+			{"who": "boss", "face": "worried", "text": "...I was sent for grilled lamprey. Four hours ago."},
+			{"who": "player", "face": "happy", "text": "The stall is behind you. It always was."},
+			{"who": "boss", "face": "surprised", "text": "THAT was the enemy I was circling?!"},
+			{"who": "player", "face": "confident", "text": "Want me to walk you there?"},
+			{"who": "boss", "face": "angry", "text": "A swordswoman does not need directions! Draw!"}
 		],
 		"marisa": [
-			{"who": "boss", "face": "determined", "text": "Another trespasser. State your business."},
-			{"who": "player", "face": "happy", "text": "Mushrooms! Best ones grow in the dark, ze."},
-			{"who": "boss", "face": "surprised", "text": "In the d-dark? Alone? With all these ghosts around?"},
-			{"who": "player", "face": "confused", "text": "Aren't ya half ghost yerself?"},
-			{"who": "boss", "face": "worried", "text": "That half never listens to me either!"},
-			{"who": "player", "face": "confident", "text": "Then both of ya step aside."},
-			{"who": "boss", "face": "determined", "text": "There is little these two swords cannot step on!"}
+			{"who": "boss", "face": "determined", "text": "Who goes there? Answer, or be sliced!"},
+			{"who": "player", "face": "happy", "text": "Boo."},
+			{"who": "boss", "face": "worried", "text": "EEK! ...I mean. Nice try. I was ready."},
+			{"who": "player", "face": "confused", "text": "Ya just cut down a tree, ze."},
+			{"who": "boss", "face": "angry", "text": "It moved at the same time I did!"},
+			{"who": "player", "face": "confident", "text": "Relax! It's only me and whatever's standin' behind ya."},
+			{"who": "boss", "face": "surprised", "text": "W-what is standing behind me?"},
+			{"who": "player", "face": "happy", "text": "Your other half. Geez."},
+			{"who": "boss", "face": "determined", "text": "You will regret that! Both of us say so!"}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 380, "time": 34, "move": "stops", "stops": [[38, 60], [218, 60]], "every": 0.65, "moveTime": 0.45, "cycle": [["YM_S3_MYSTIA_BOSS_P3_FEATHER_E"], ["YM_S3_MYSTIA_BOSS_P3_ORB_VOLLEY_E"]], "cycleTime": [2.6, 3.0], "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["YM_S3_MYSTIA_BOSS_P3_FEATHER_E", "YM_S3_MYSTIA_BOSS_P3_ORB_VOLLEY_E"]},
-		{"bar": 0, "name": "Sword Sign \"Slash of the Empty Scabbard\"", "hp": 460, "time": 42, "move": "sides", "drift": 70, "every": 3.6, "cycle": [["DM_YOUMU_SLASH_AIM", "DM_YOUMU_PETALS", "DM_YOUMU_GHOSTS"], ["DM_YOUMU_SLASH_AIM", "DM_YOUMU_PETALS_REV", "DM_YOUMU_GHOSTS"]], "cycleTime": 5.5, "drops": {"point": 4, "bomb": 1}, "patterns": ["DM_YOUMU_SLASH_AIM", "DM_YOUMU_PETALS", "DM_YOUMU_GHOSTS", "DM_YOUMU_PETALS_REV"]},
-		{"bar": 1, "name": "Half-Ghost Sign \"Two Hearts, One Cut\"", "hp": 520, "time": 46, "move": "stops", "stops": [[128, 55], [70, 60], [128, 55], [186, 60]], "every": 3.9, "moveTime": 0.8, "partners": [{"boss": "ghosthalf", "frames": "youmu_fantasma_", "x": 46, "y": 0, "spin": 1.1, "patterns": ["DM_YOUMU_HALF_RING"]}], "cycle": [["DM_YOUMU_CROSS_L", "DM_YOUMU_PETALS"], ["DM_YOUMU_CROSS_R", "DM_YOUMU_PETALS_REV"], ["DM_YOUMU_SLASH_AIM", "DM_YOUMU_CROSS_L", "DM_YOUMU_CROSS_R"]], "cycleTime": [3.9, 3.9, 3.9], "drops": {"point": 5, "bomb": 1}, "patterns": ["DM_YOUMU_CROSS_L", "DM_YOUMU_PETALS", "DM_YOUMU_CROSS_R", "DM_YOUMU_PETALS_REV", "DM_YOUMU_SLASH_AIM"]}
+		{"bar": 0, "hp": 340, "time": 30, "drift": 56, "every": 2.74, "moveAt": 1.85, "keep": true, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH6_PETALS", "SH6_SLASH"]},
+		{"bar": 0, "name": "Sword Sign \"The Cut Arrives Before the Sword\"", "hp": 380, "time": 36, "drift": 40, "every": 5.2, "moveAt": 1.6, "slow": {"every": 5.2, "at": 3.95, "time": 0.9, "to": 0.35, "dash": 84, "cut": "SH6_PARTED"}, "keep": true, "drops": {"point": 4, "bomb": 1}, "patterns": ["SH6_CUT_LONG", "SH6_CUT_SHORT", "SH6_GHOSTS"]},
+		{"bar": 1, "hp": 360, "time": 32, "drift": 50, "every": 2.7, "moveAt": 1.9, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH6_DRAFT", "SH6_QUICKDRAW"]},
+		{"bar": 1, "name": "Half-Ghost Sign \"One Gardener, Two Shifts\"", "hp": 440, "time": 42, "drift": 36, "every": 6.2, "moveAt": 2.8, "partners": [{"boss": "ghosthalf", "frames": "youmu_fantasma_", "x": 46, "y": 0, "spin": 1.1, "patterns": ["SH6_OTHER"]}], "slow": {"every": 6.2, "at": 2.85, "time": 0.8, "to": 0.4}, "keep": true, "drops": {"point": 6, "bomb": 1}, "patterns": ["SH6_WHOLE", "SH6_CROSS"]}
 	]
 }

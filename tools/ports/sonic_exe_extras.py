@@ -1,16 +1,16 @@
-"""Importa "You Can't Run" y "Triple Trouble" (STORY MODE), "Fight or Flight" (STARVED), "Fatality" (FATAL), "Godspeed" (EXE)
-y "Vanilla Milk" y "Chocolate Milk" (SUNKY) de Vs Sonic.exe (carpeta sanic) a este juego, solo para Freeplay (semana fp_sonic_exe).
+"""Importa "You Can't Run", "Triple Trouble", "Too Slow" y "Yourself" (STORY MODE), "Hellbent", "Gotta Go" y "Fate" (LORD X), "Fight or Flight"
+(STARVED), "Fatality" (FATAL), "Godspeed" (EXE) y "Vanilla Milk" y "Chocolate Milk" (SUNKY) de Vs Sonic.exe (carpeta sanic) a este juego, solo para Freeplay (semana fp_sonic_exe).
 
 Uso:  python tools/ports/sonic_exe_extras.py [carpeta sanic] [--only=cancion[,cancion]]
       (por defecto <MODS>/vs-sonic-exe (antes sanic))
       --only=fatality: solo esas canciones (you-cant-run, fight-or-flight, fatality, triple-trouble, godspeed, vanilla-milk,
-      chocolate-milk)
+      chocolate-milk, too-slow, hellbent, gotta-go, fate, yourself)
 Necesita Pillow y numpy. Usa las piezas de tools/ports/sonic_exe.py (lectura del exe, recortes de las .webp, atlas de
 Animate, pausa y splashes), como prey.py.
 
 La logica de cada cancion va en Haxe: source/states/stages/YouCantRunStage.hx, FightOrFlightStage.hx, FatalityStage.hx y
-TripleTroubleStage.hx, GodspeedStage.hx y SunkyStage.hx con VanillaMilkStage.hx y ChocolateMilkStage.hx (todas heredan de
-SonicStage). No se copia ningun Lua: lo que el mod tenia en scripts (stages/*.hx, data/<cancion>/*.lua
+TripleTroubleStage.hx, GodspeedStage.hx, TooSlowStage.hx, HellbentStage.hx, GottaGoStage.hx, FateStage.hx, YourselfStage.hx y
+SunkyStage.hx con VanillaMilkStage.hx y ChocolateMilkStage.hx (todas heredan de SonicStage). No se copia ningun Lua: lo que el mod tenia en scripts (stages/*.hx, data/<cancion>/*.lua
 y *.hx, custom_events y custom_notetypes) esta en esas clases.
 Es idempotente: se puede volver a ejecutar. Anade las canciones a fp_sonic_exe.json, los escenarios a stageList.txt y los
 personajes a characterList.txt.
@@ -18,6 +18,7 @@ personajes a characterList.txt.
 import io
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,6 +39,20 @@ def image(mod, src_noext, dst_noext):
         return
     _ported_images.add(dst_noext)
     S.port_image(mod, src_noext, dst_noext)
+
+
+def fill_empty_frames(rel):
+    """Los fotogramas de 0x0 de un atlas Sparrow pasan a ser un pixel transparente: flixel avisa de cada uno y, en debug, abre la consola encima de la cancion."""
+    path = os.path.join(S.SHARED, 'images', rel + '.xml')
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        text = f.read()
+    box = '%s%s x="0" y="0" width="1" height="1" frameX="0" frameY="0"'
+    fixed = re.sub(r'(<SubTexture )(name="[^"]*") x="\d+" y="\d+" width="0" height="0" frameX="-?\d+" frameY="-?\d+"', lambda m: box % m.groups(), text)
+    if fixed != text:
+        from PIL import Image
+        assert Image.open(path[:-4] + '.png').getchannel('A').getpixel((0, 0)) == 0
+        with open(path, 'w', encoding='utf-8', newline='') as f:
+            f.write(fixed)
 
 
 def character(mod, json_id, name, image_src, image_dst, icon, icon_src=None, edit=None):
@@ -1053,8 +1068,178 @@ def port_hellbent(mod):
     print('hellbent: %d notas, %d eventos' % (notes, events))
 
 
+# ---------------------------------------------------------------- Gotta Go (LORD X)
+GG = 'gotta-go'
+GG_CHARACTERS = {'bf': 'you-cant-run-bf', 'RedGlove': 'gotta-go-redglove', 'go': 'gotta-go-go',
+                 'redglovegameover': 'gotta-go-dead'}
+
+
+def lord_x_common(mod):
+    """Lo que comparten Gotta Go y Fate con Hellbent: su marco de la barra, los splashes de sangre y el pantallazo azul."""
+    image(mod, LORDX + 'images/hud/hud_lord_x', 'hellbent/hud')
+    image(mod, LORDX + 'images/fate/bluescreen', 'gotta-go/bluescreen')
+    copy(mod, LORDX + 'shaders/bsodGlitch.frag', 'shaders/gotta-go-bsodGlitch.frag')
+    blood_splashes(mod)
+
+
+def port_gotta_go(mod):
+    names = GG_CHARACTERS
+    notes, events = chart(mod, LORDX + 'data/gotta-go/gotta-go.json', GG, names, 'gottago', 'sonic_exe/NOTE_assets', {
+        # stages/gottago.hx: el personaje y el sonido de la muerte (la musica la pone el escenario: '' no cabe en el chart)
+        'gameOverChar': names['redglovegameover'], 'gameOverSound': 'gotta-go/gameOverStart',
+        'gameOverEnd': 'gotta-go/gameOverEnd'}, exe_event)
+    copy(mod, LORDX + 'data/gotta-go/cameraSettings.json', 'data/gotta-go/cameraSettings.json')
+    stage_json(mod, LORDX + 'stages/gottago.json', 'gottago', stageUI='normal')
+
+    # BF no sale (alpha 0): el general del mod, por su icono
+    character(mod, 'assets/shared/characters/bf.json', names['bf'], 'assets/shared/images/characters/bfUnofficial',
+              'you-cant-run/bf', names['bf'], 'assets/shared/images/icons/icon-bf')
+    character(mod, LORDX + 'characters/RedGlove.json', names['RedGlove'], LORDX + 'images/characters/RedGlove',
+              'gotta-go/redglove', names['RedGlove'], LORDX + 'images/icons/red')
+    character(mod, LORDX + 'characters/go.json', names['go'], LORDX + 'images/characters/go', 'gotta-go/go', names['RedGlove'])
+    character(mod, LORDX + 'characters/redglovegameover.json', names['redglovegameover'], LORDX + 'images/gameovers/RED-GLOVES',
+              'gotta-go/dead', names['bf'])
+    for name in ('bg', 'ring', 'gottagolyrics', 'illegalinstruction'):
+        image(mod, LORDX + 'images/gottago/' + name, 'gotta-go/' + name)
+    for name in ('bg', 'ring'):  # la escena en azul del game over
+        image(mod, LORDX + 'images/gameovers/' + name, 'gotta-go/gameover/' + name)
+    image(mod, 'contents/images/VG', 'sonic_exe/VG')
+    lord_x_common(mod)
+    pause_minis(mod, GG, ['gotta-go'])
+    for name in ('AntiPiracyShader', 'CloneImageError', 'fisheye', 'glitch', 'individualGlitches', 'pixel'):
+        copy(mod, LORDX + 'shaders/%s.frag' % name, 'shaders/gotta-go-%s.frag' % name)
+    copy(mod, LORDX + 'music/gameOverStartGo.ogg', 'sounds/gotta-go/gameOverStart.ogg')
+    copy(mod, LORDX + 'music/gameOverGo.ogg', 'music/gotta-go/gameOver.ogg')
+    copy(mod, LORDX + 'music/gameOverEndGo.ogg', 'music/gotta-go/gameOverEnd.ogg')
+    S.port_audio(mod, 'LORD X', GG, ['Inst.ogg', 'Voices.ogg', 'Voices-Opponent.ogg'])
+    S.port_week_and_lists([('Gotta Go', names['RedGlove'], [39, 39, 184])], ['gottago'], list(names.values()), 'fp_sonic_exe')
+    print('gotta-go: %d notas, %d eventos' % (notes, events))
+
+
+# ---------------------------------------------------------------- Fate (LORD X)
+FATE = 'fate'
+FATE_CHARACTERS = {'bf': 'you-cant-run-bf', 'lord x v1': 'fate-lordx1', 'lord x m': 'fate-lordxm', 'lord x podrido': 'fate-lordx2',
+                   'lord x p3largo': 'fate-lordx3', 'lord x p3scream': 'fate-lordx4', 'bfo': 'fate-bfo', 'bf085': 'fate-bf',
+                   'bf-perspective-right': 'fate-bf-right', 'lordx-death': 'fate-dead'}
+
+
+def port_fate(mod):
+    names = FATE_CHARACTERS
+    notes, events = chart(mod, LORDX + 'data/fate/fate.json', FATE, names, 'fate', 'sonic_exe/NOTE_assets', {
+        'gfVersion': names['lord x m'],
+        'gameOverChar': names['lordx-death'], 'gameOverSound': 'fate/crushDeath', 'gameOverLoop': 'hellbent/gameOver',
+        'gameOverEnd': 'hellbent/gameOverEnd'}, exe_event)
+    copy(mod, LORDX + 'data/fate/cameraSettings.json', 'data/fate/cameraSettings.json')
+    stage_json(mod, LORDX + 'stages/fate.json', 'fate', stageUI='normal')
+
+    chars, images, icons = LORDX + 'characters/', LORDX + 'images/characters/', LORDX + 'images/icons/'
+    character(mod, 'assets/shared/characters/bf.json', names['bf'], 'assets/shared/images/characters/bfUnofficial',
+              'you-cant-run/bf', names['bf'], 'assets/shared/images/icons/icon-bf')
+    character(mod, chars + 'bf085.json', names['bf085'], 'assets/shared/images/characters/bfUnofficial', 'you-cant-run/bf', names['bf'])
+    character(mod, chars + 'lord x v1.json', names['lord x v1'], images + 'LordXFATEP1', 'fate/lordx1', 'fate-lordx2', icons + 'lordx-p2',
+              edit=flat_symbols)
+    character(mod, chars + 'lord x m.json', names['lord x m'], images + 'cuerpoM', 'fate/lordxm', 'fate-lordx2')
+    character(mod, chars + 'lord x podrido.json', names['lord x podrido'], images + 'lordx po', 'fate/lordx2', 'fate-lordx2')
+    character(mod, chars + 'lord x p3largo.json', names['lord x p3largo'], images + 'fateP33larga', 'fate/lordx3', 'fate-lordx3',
+              icons + 'lordx-p3')
+    character(mod, chars + 'lord x p3scream.json', names['lord x p3scream'], images + 'LORDXFUCKINGDIES', 'fate/lordx4', 'fate-lordx3')
+    character(mod, chars + 'bfo.json', names['bfo'], images + 'BFO', 'fate/bfo', names['bf'])
+    character(mod, chars + 'bf-perspective-right.json', names['bf-perspective-right'], images + 'pbfright', 'fate/bf-right',
+              'fate-bf-right', icons + 'icon-bfperpective')
+    character(mod, chars + 'lordx-death.json', names['lordx-death'], LORDX + 'images/gameovers/LORD-X-DEATH', 'fate/dead', names['bf'])
+    S.port_atlas(mod, LORDX + 'images/gameovers/LORD-X-DEATH-HEAD', 'fate/gameover/head')
+
+    fate = LORDX + 'images/fate/'
+    for name in ('cells', 'cover1', 'cover2', 'cover3', 'cover4', 'cover5', 'cover6', 'upCovers', 'ground-dark', 'land'):
+        image(mod, fate + 'YOUR-FATE/' + name, 'fate/stage/' + name)
+    for name in ('niebla', 'niebla 2', 'overlay', 'finalGround', 'spacebar', 'fog', 'illegalinstruction', 'eas'):
+        image(mod, fate + name, 'fate/stage/' + name.replace(' ', ''))
+    for name in ('lets_pixel', 'lets_normal', 'begin_pixel', 'begin_normal'):
+        image(mod, fate + 'lets-begin/' + name, 'fate/stage/' + name)
+    image(mod, images + 'mordida', 'fate/stage/bite')
+    for name, to in (('caraM', 'm-face'), ('ojosM', 'm-pupils'), ('ojosM2', 'm-eyes')):  # lord x m.lua
+        image(mod, images + name, 'fate/stage/' + to)
+    image(mod, images + 'bf void', 'fate/stage/bffall')
+    S.port_atlas(mod, fate + 'fate', 'fate/stage/exes')
+    image(mod, LORDX + 'images/daSTAT', 'hellbent/static')
+    lord_x_common(mod)
+    start_screen(mod, 'fate', FATE)
+    pause_minis(mod, FATE, ['fate'] + ['fate-%d' % i for i in range(2, 6)])
+    for name in ('chromabber', 'blackwhite', 'brightness', 'pseudo', 'DropShadowShader', 'NewGlitch2', 'wavyDistortion',
+                 'individualGlitches', 'invert', 'ChromaticAbberation', 'pixel'):
+        copy(mod, LORDX + 'shaders/%s.frag' % name, 'shaders/fate-%s.frag' % name)
+    copy(mod, LORDX + 'sounds/crushDeath.ogg', 'sounds/fate/crushDeath.ogg')
+    copy(mod, LORDX + 'sounds/fatewhip.ogg', 'sounds/fate/whip.ogg')
+    copy(mod, 'assets/shared/sounds/Metronome_Tick.ogg', 'sounds/fate/tick.ogg')
+    for i in range(1, 6):
+        copy(mod, LORDX + 'sounds/voicelines/%d.ogg' % i, 'sounds/fate/voice%d.ogg' % i)
+    for name in ('gameOver', 'gameOverEnd'):
+        copy(mod, LORDX + 'music/%s.ogg' % name, 'music/hellbent/%s.ogg' % name)
+    with open(os.path.join(mod.root, *(LORDX + 'fonts/sonic-roco.ttf').split('/')), 'rb') as f:  # fuera del exe
+        S.write(os.path.join(S.ROOT, 'assets', 'fonts', 'fate-sonicroco.ttf'), f.read())
+    S.port_audio(mod, 'LORD X', FATE, ['Inst.ogg', 'Voices.ogg'])
+    S.port_week_and_lists([('Fate', 'fate-lordx2', [86, 90, 103])], ['fate'], list(names.values()), 'fp_sonic_exe')
+    print('fate: %d notas, %d eventos' % (notes, events))
+
+
+# ---------------------------------------------------------------- Yourself (STORY MODE)
+YS = 'yourself'
+YS_CHARACTERS = {'bf': 'you-cant-run-bf', 'dark gf': 'yourself-gf', 'mirror look2': 'yourself-mirror', 'LookALike': 'yourself-lookalike',
+                 'sillybg': 'yourself-sillybg', 'mirror lookbg': 'yourself-mirrorbg', 'bfyourself-dead': 'yourself-dead'}
+
+
+def port_yourself(mod):
+    names = YS_CHARACTERS
+    notes, _ = chart(mod, STORY + 'data/yourself/yourself.json', YS, names, 'yourself', 'sonic_exe/NOTE_assets', {
+        'gfVersion': names['dark gf'],
+        'gameOverChar': names['bfyourself-dead'], 'gameOverSound': 'yourself/dead', 'gameOverLoop': 'yourself/gameOver',
+        'gameOverEnd': 'yourself/gameOverEnd'}, exe_event)
+    events = events_file(mod, STORY + 'data/yourself/events.json', YS, names, exe_event)
+    copy(mod, STORY + 'data/yourself/cameraSettings.json', 'data/yourself/cameraSettings.json')
+    stage_json(mod, STORY + 'stages/yourself.json', 'yourself', stageUI='normal')
+
+    chars, images = STORY + 'characters/', STORY + 'images/characters/'
+    character(mod, 'assets/shared/characters/bf.json', names['bf'], 'assets/shared/images/characters/bfUnofficial',
+              'you-cant-run/bf', names['bf'], 'assets/shared/images/icons/icon-bf')
+    character(mod, chars + 'dark gf.json', names['dark gf'], images + 'dark gf', 'yourself/gf', 'gf')
+    character(mod, chars + 'mirror look2.json', names['mirror look2'], images + 'lookAlike mirror', 'yourself/mirror', 'yourself-minilook',
+              STORY + 'images/icons/minilook')
+    character(mod, chars + 'LookALike.json', names['LookALike'], images + 'lookalike', 'yourself/lookalike', 'yourself-lookalike',
+              STORY + 'images/icons/lookalike')
+    character(mod, chars + 'sillybg.json', names['sillybg'], images + 'Lookalike bg character', 'yourself/sillybg', 'yourself-minilook')
+    character(mod, chars + 'mirror lookbg.json', names['mirror lookbg'], images + 'lookAlike mirror', 'yourself/mirror', 'yourself-minilook')
+    fill_empty_frames('characters/yourself/mirror')
+    character(mod, chars + 'bfyourself-dead.json', names['bfyourself-dead'], STORY + 'images/gameovers/yourself/lookalike gameover',
+              'yourself/dead', names['bf'])
+
+    eye = STORY + 'images/eye/'
+    for name in ('back/0-bg', 'back/1-azul', 'normal/1-black', 'normal/2-azul', 'normal/3-reflection', 'normal/4-glass',
+                 'normal/5-shading', 'normal/6-glass', 'normal/7-structure', 'broken/1-glassBroken', 'broken/2-sharpBroken',
+                 'broken/3-reflectionBroken', 'broken/4-azulBroken', 'broken/5-shadingBroken', 'buddies/1-og', 'buddies/2-jacket',
+                 'buddies/3-damn', 'buddies/4-small', 'buddies/5-horn', 'buddies/6-uh', 'buddies/7-white'):
+        image(mod, eye + 'yourself/' + name, 'yourself/stage/' + name)
+    for name, here in (('tinas', 'curtain'), ('cor', 'curtains'), ('xcxc', 'lights'), ('spotlight', 'spotlight'), ('lyer', 'city-layer'),
+                       ('edificio_fondo', 'city-back'), ('edificio_de_adelante', 'city-front'), ('bg', 'city-floor')):
+        image(mod, eye + name, 'yourself/stage/' + here)
+    image(mod, STORY + 'images/hud/hud_lookalike', 'yourself/hud')
+    blood_splashes(mod)
+    pause_minis(mod, YS, ['yourself', 'yourself-2', 'yourself-3', 'yourself-4'])
+    for name in ('chromabber', 'blackwhite', 'brightness', 'DropShadowShader'):
+        copy(mod, STORY + 'shaders/%s.frag' % name, 'shaders/yourself-%s.frag' % name)
+    copy(mod, 'contents/shaders/pixelsplash.frag', 'shaders/yourself-pixelsplash.frag')
+    copy(mod, STORY + 'sounds/deathSounds/yourself-sfx.ogg', 'sounds/yourself/dead.ogg')
+    copy(mod, STORY + 'music/deathSongs/yourself.ogg', 'music/yourself/gameOver.ogg')
+    copy(mod, STORY + 'music/deathSongs/yourself-retry.ogg', 'music/yourself/gameOverEnd.ogg')
+    for name, here in (('EYE_TO_EYE intro', 'intro'), ('EYE FOR EYE', 'break')):  # mudos: suena el Inst
+        S.write(os.path.join(S.ROOT, 'assets', 'videos', YS, here + '.mp4'), mod.read(STORY + 'videos/%s.mp4' % name))
+    S.port_audio(mod, 'STORY MODE', YS, ['Inst.ogg', 'Voices.ogg'])
+    S.port_week_and_lists([('Yourself', 'yourself-lookalike', [67, 106, 144])], ['yourself'], list(names.values()), 'fp_sonic_exe')
+    print('yourself: %d notas, %d eventos' % (notes, events))
+
+
 SONGS = {YCR: port_you_cant_run, FOF: port_fight_or_flight, FAT: port_fatality, TT: port_triple_trouble,
-         GOD: port_godspeed, VM: port_vanilla_milk, CM: port_chocolate_milk, TS: port_too_slow, HB: port_hellbent}
+         GOD: port_godspeed, VM: port_vanilla_milk, CM: port_chocolate_milk, TS: port_too_slow, HB: port_hellbent,
+         GG: port_gotta_go, FATE: port_fate, YS: port_yourself}
 
 
 def main():

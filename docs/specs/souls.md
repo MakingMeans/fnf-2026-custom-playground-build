@@ -1,10 +1,25 @@
 # Las seis almas: SOUL y las flechas negras
 
-> Estado: programado, pendiente de la prueba del usuario · Última revisión: 25/12/2026
+> Estado: programado, pendiente de la prueba del usuario · Última revisión: 27/12/2026
 > Diseño: `docs/PLAN_INTERRUPTOR_NEGRO.md`, sección 1. Historia: `docs/HISTORIA.md`.
 
 Con la carta JOKER (interruptor negro) se vuelve a las seis canciones donde cedió cada alma. `SOUL`, en el menú previo, es la misma canción con flechas negras añadidas;
 si se fallan pocas, el alma contesta qué hacer.
+
+## Dónde están
+
+Las seis, en canciones **difíciles**: son donde cada una cedió (él, 27/12/2026). Las tres primeras estaban en Weathergirl, Your Reality y Machine Love; las notas de Paciencia e Integridad, reescritas el 28/12 para su canción de ahora. Dónde va cada una de esas tres, mío, sin confirmar.
+
+| Alma | Nota (código) | Canción | Nodo | Dificultad |
+|---|---|---|---|---|
+| Bondad (verde) | ALREADY TAKEN | Your Demise: «la chica del piano» es Monika | W4 `w4-8` | 7 |
+| Paciencia (celeste) | TEAL TWINTAILS | Found You: esperó escondida y la encontraron | W5 `castillo` | 7 |
+| Perseverancia (morada) | BLUE SCREEN | Fatality | W9 `castillo` | 7 |
+| Integridad (azul) | NOT A ROBOT | Tetoris | W9 `w9-3` | 7 |
+| Valentía (naranja) | CHOMASTERED | Scarlet | W2X `x2-4` | 6 |
+| Justicia (amarilla) | PIPIPI CRIES | Let There Be Light | W13 `castillo-final` | 7 |
+
+El nodo lleva la nota (`note` en su mundo) y `tools/black_notes.py` sus flechas negras: al mover una, cambiar los dos, `tools/build_eventos.py` y `tools/bat/raymond-escenas.bat`.
 
 ## Archivos
 
@@ -45,4 +60,5 @@ si se fallan pocas, el alma contesta qué hacer.
 
 | Fecha | Cambio |
 |---|---|
+| 27/12/2026 | Tres almas pasan de canciones fáciles a difíciles (Your Demise, Found You y Tetoris) |
 | 25/12/2026 | Primera versión |

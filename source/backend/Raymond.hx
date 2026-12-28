@@ -174,8 +174,9 @@ class Raymond
 		return data.overworldXP != null && data.overworldXP > 0 || Cards.owned().length > 0;
 	}
 
-	static function visitDue():Bool
-		return PlayerActs.visiting() || daysAway >= 3 || FlxG.random.bool(25);
+	/** Cada vez que se abre el juego (el usuario, 27/12/2026; antes, una de cada cuatro). */
+	static inline function visitDue():Bool
+		return true;
 
 	/** Lo que dice en una visita: los dias sin abrir el juego, la hora o, casi siempre, una de las demas (sin repetir hasta decirlas todas). */
 	public static function visitLines():Array<RaymondLine>
@@ -258,6 +259,7 @@ class Raymond
 		'SONG' => PlayerActs.song,
 		'WORDS' => () -> PlayerActs.words,
 		'MISSING' => () -> '${PlayerActs.missing}',
+		'LANGUAGE' => () -> options.LanguageSubState.asked, // el que se ha pedido en Opciones
 		'CLOSED' => () -> '${counted('raymondClosed')}',
 		'DELETED' => () -> '${counted('deleted_raymond')}'
 	];
@@ -484,19 +486,14 @@ class Raymond
 		var number:String = card().number;
 		drop('your_card_info.txt'); // como se llamaba hasta el 25/12/2026
 		leave(CARD_FILE, [
-			'*** PROTECTED FILE ***   (sealed by A.)',
-			'If you can read this, you opened it with Notepad. Good. She cannot.',
-			'',
-			'Only the person sitting in front of this screen can read this.',
-			'Anything that lives INSIDE this computer just sees ################.',
+			GameLines.list('card_file_top').join('\r\n'),
 			'',
 			'CARD HOLDER : ${holder()}',
 			'CARD NUMBER : ' + [for (i in 0...4) number.substr(i * 4, 4)].join(' '),
 			'EXPIRES     : ${card().expiry.substr(0, 2)}/${card().expiry.substr(2)}',
 			'CVV         : ${card().cvv}',
 			'',
-			'KEEP IT THAT WAY.',
-			'Never type any of this into a page that someone else opened for you.',
+			GameLines.list('card_file_end').join('\r\n'),
 			''
 		].join('\r\n'));
 	}
@@ -504,6 +501,10 @@ class Raymond
 	/** Abre «The Offering Box», su programa (backend/OfferingBox). */
 	public static function openShop()
 		OfferingBox.open('shop');
+
+	/** Una frase de `game_lines.json` para la pagina: solo texto, nunca etiquetas. La primera es la de antes del susto. */
+	static function onPage(key:String, later:Bool):String
+		return StringTools.htmlEscape(GameLines.at(key, later ? 1 : 0)).replace('♪', '&#9834;');
 
 	/** La pagina de su tienda. Desde el susto lleva el boton de apagarla. */
 	public static function shopPage():String
@@ -516,8 +517,8 @@ class Raymond
 			'LOCKS' => TaskKiller.started() ? 'yes' : 'no',
 			'CHECK' => hash('check', cardText()),
 			'SHUTDOWN' => hash('off', code()),
-			'BUBBLE' => later ? 'Back for another one? The first one still works. I would know. &#9834;' : 'Welcome, welcome! Type slowly. I want to enjoy every digit. &#9834;',
-			'TICKER' => later ? '*** YOU CAN\'T DELETE ME *** YOU CAN\'T DELETE ME *** YOU CAN\'T DELETE ME ***' : '*** NEW!! 100% GENUINE KEY CARDS *** NO REFUNDS *** YOU ARE VISITOR #000001 ***'
+			'BUBBLE' => onPage('page_bubble', later),
+			'TICKER' => onPage('page_ticker', later)
 		];
 		for (key => value in values) html = html.replace('{{$key}}', value);
 		return html;

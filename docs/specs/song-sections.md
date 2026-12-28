@@ -36,12 +36,24 @@ Tres cosas que cambian por un rato cómo se juega una canción. Las tres se colo
 ## Hojas de dibujo
 
 - **Antes de cada hoja, «DRAW!» en grande** (él, 26/12/2026), con el sonido de «Go», y debajo «TRACE THE RED LINES» (que se calca lo rojo; también es el título de la hoja): entra 0,45 s antes del hueco (siempre hay al menos eso sin notas) y la hoja cae 0,5 s después de su hora.
-- **Los dibujos son suyos, hechos con su Gemini** (26/12/2026): 24 hojas (siete fumos, doce imágenes de los códigos y cinco iconos), sus imágenes sin tocar en `art/raymond/sketch/`; la de los iconos (`icons.jpg`) la parte en cinco `build_sketches.py` (`PARTS`). La hoja los enseña tal cual, lo hecho en negro y lo que en su imagen va de color, en rojo, **para repasarlo encima con un lápiz gordo**: no hace falta ir fino. Cada hueco tiene tres o cuatro y sale uno al azar, sin repetir en la canción: Weathergirl 1 (`carried_away_1`, `carried_away_2`, el de pie o `good_end`), Weathergirl 2 (el clásico, `fatherson`, `fernfern` o `happy_crima`), Teto the 31st (el kart, `carried_away_3` o la troll face), Ievan BF Mix 1 (la entrevista, `best_movie` o Valorant), Ievan 2 (el carné, `3_forms` o la cabeza de fumo), Bake no Hana (el gohei, `carried_away_4` o el V-Buck) y Terminated (la oficina, `crima_again`, LoL o `carried_away_5`). Las que más hay que dibujar van en los huecos largos. Se cambia en `song_extras.py` y `song_extras.json`.
+- **Los dibujos son suyos, hechos con su Gemini** (26 y 27/12/2026): 30 hojas (siete fumos, doce imágenes de los códigos, cinco iconos y seis nuevas, `meme_*`), sus imágenes sin tocar en `art/raymond/sketch/`; la de los iconos (`icons.jpg`) la parte en cinco `build_sketches.py` (`PARTS`). La hoja los enseña tal cual, lo hecho en negro y lo que en su imagen va de color, en rojo, **para repasarlo encima con un lápiz gordo**: no hace falta ir fino. Cada hueco tiene tres o cuatro y sale uno al azar, sin repetir en la canción: Weathergirl 1 (`carried_away_1`, `carried_away_2`, el de pie o `good_end`), Weathergirl 2 (el clásico, `fatherson`, `fernfern` o `happy_crima`), Teto the 31st (el kart, `carried_away_3` o la troll face), Ievan BF Mix 1 (la entrevista, `best_movie` o Valorant), Ievan 2 (el carné, `3_forms` o la cabeza de fumo), Bake no Hana (el gohei, `carried_away_4` o el V-Buck) y Terminated (la oficina, `crima_again`, LoL o `carried_away_5`). Las que más hay que dibujar van en los huecos largos. Se cambia en `song_extras.py` y `song_extras.json`.
 - **El cursor es el ratón de Windows** (él, 26/12/2026: nada de lápiz). Con mando o con el bot, que no tienen ratón que seguir, la flecha roja de No Party.
 - **Castigo y premio** (la barra entera es 2; él, 26/12/2026): una hoja en blanco quita el **55 %** de la barra, así que **dos sin dibujar matan** (y una sola, si se llega con menos del 55 %); 30 %, −27,5 %; 59 %, casi nada; de 60 a 85 %, nada (**se aprueba con 60**); de 85 a 100 %, cura hasta un 17,5 %. No cuenta como fallo y no toca las misiones; los objetos que salvan la vida valen.
 - Cae una hoja con un calco **a medio hacer** (él, 26/12/2026: como el minijuego de «Blank» en *Frickbear's 3*): una parte ya está en tinta y **se completa lo que falta**, que va en rojo. Se hace con el ratón (o con la tableta) y el botón derecho empieza de nuevo. **Al acabarse el tiempo se entrega sola con lo que lleve** (él, 26/12/2026); ESPACIO la entrega antes (con mando, el botón de aceptar; el aviso dice el que toque), pero no si está en blanco.
 - La nota sale en porcentaje con un comentario y **cuenta solo lo que había que completar**; repasar lo ya hecho ni suma ni resta. Menos del 60 % quita vida y puede matar; más del 85 % cura. No cambia ninguna misión. El trazo cuenta si pasa a menos de 12 px de la línea, y a más de 20 px de cualquier línea es tinta fuera (`COVER`, `STRAY`, `PASS`; más margen desde el 26/12, con el lápiz gordo). Además, **si menos de tres cuartas partes de la tinta van por lo que falta, la nota baja al cuadrado** (él, 26/12/2026: garabatear la hoja entera sin mirar daba 60 % o más en casi todas; `AIM`, y `BESIDE`: repasar lo negro a menos de 6 px no cuenta). Calcar temblando o sin levantar el ratón puntúa igual que antes. El papel es blanco.
+- **Las seis del 27/12**: `meme_kitasan` en Weathergirl 1 y `meme_fusion` en Weathergirl 2, `meme_evolution` en Teto the 31st, `meme_circus` y `meme_cirno` en Ievan BF Mix y `meme_number` en Terminated. Salen al azar con las que ya había en ese hueco; para ver una, `-sketch <nombre>`.
+- **Los sonidos son los de «Blank» de *Frickbear's 3*, que trajo él** (27/12/2026; sin tocar en `art/raymond/sketch/sonidos/`): `page` al caer el papel, `draw` en bucle solo mientras se dibuja, y al entregar `bad`, `good` o `great`. Su tabla tenía los cortes en 20, 40 y 60 %;
+  aquí van con los que ya cobran o curan: menos de 60, mal; de 60 a 85, bien; más de 85, increíble.
+- La peor nota de las hojas va a `PlayState.ownScore`: la misión `own` de Weathergirl (las dos con un 60 % o más; 27/12/2026).
 - Weathergirl (dos hojas), Teto the 31st, Bake no Hana, Ievan Polkka BF Mix (dos) y Terminated. En Ievan, los puerros que caían en esos segundos se quitaron.
+
+## El espejo de Yourself y las notas de dúo (28/12/2026, ideas mías aprobadas por él)
+
+- En `source/states/stages/extras/StarRoadExtras.hx`; sus dibujos y sonidos, con `tools/build_star_road_songs.py` (del espejo de *Hit Single*).
+- **Yourself, el espejo**: mientras la pantalla está partida (hasta `YourselfStage.MIRROR_UNTIL`), cada fallo abre una grieta más en el cristal. Con siete se rompe («SEVEN YEARS OF BAD LUCK») y, hasta el final, acertar cura la mitad; un corazón partido junto a la barra lo recuerda.
+  Las cuenta la misión «Don't crack the mirror» (`gauge` 0). Un fallo que tapa un objeto o una carta tampoco agrieta.
+- **Happy Ending, el dúo**: las notas en que BF y GF cantan a la vez (`GFBF Character Sing`) van **doradas enteras** (5B, él), curan el doble y quitan el doble. Las falladas las cuenta «Never miss a duet note».
+- Ninguna carta quita ninguna de las dos.
 
 ## 6 teclas
 
@@ -72,6 +84,7 @@ y 35 secuencias al azar de saltos, puertas, dobles y golpes de pared; ninguna se
 
 | Fecha | Cambio |
 |---|---|
+| 28/12/2026 | El espejo que se agrieta en Yourself y las notas de dúo en Happy Ending |
 | 26/12/2026 | «DRAW!» en grande antes de cada hoja |
 | 26/12/2026 | Los dibujos son los de su Gemini (fumos y códigos), se repasan encima con un lápiz gordo y hay varios por hueco (antes: calcos míos en puntos) |
 | 26/12/2026 | Los dibujos son calcos de las imágenes de fumo, con la imagen debajo, y el cursor es el ratón (antes: fumos dibujados a mano y un lápiz) |
@@ -83,3 +96,4 @@ y 35 secuencias al azar de saltos, puertas, dobles y golpes de pared; ninguna se
 | 24/12/2026 | Cinco modos de alma en once canciones, hojas de dibujo en cinco y 6 teclas en otras cinco |
 | 25/12/2026 | El alma tiene sus teclas (SOUL, en Controles) y sus golpes quitan el doble |
 | 26/12/2026 | Lanzada contra una pared, el alma azul no recibe golpes hasta que llega: el jugador no la maneja y podía cruzar un hueso |
+| 27/12/2026 | Seis hojas nuevas (30) y los sonidos de «Blank», traídos por él |

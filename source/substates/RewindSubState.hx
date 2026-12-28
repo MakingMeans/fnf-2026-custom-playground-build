@@ -13,6 +13,7 @@ typedef RewindSnap =
 	var score:Int;
 	var hits:Int;
 	var misses:Int;
+	var forgiven:Int;
 	var combo:Int;
 	var played:Int;
 	var notesHit:Float;
@@ -124,6 +125,7 @@ class RewindSubState extends MusicBeatSubstate
 		play.songScore = snap.score;
 		play.songHits = snap.hits;
 		play.songMisses = snap.misses;
+		play.forgivenMisses = snap.forgiven;
 		play.combo = snap.combo;
 		play.totalPlayed = snap.played;
 		play.totalNotesHit = snap.notesHit;
@@ -160,7 +162,7 @@ class RewindSubState extends MusicBeatSubstate
 	public static function snapshot(play:PlayState, time:Float):RewindSnap
 	{
 		return {
-			time: time, health: play.health, score: play.songScore, hits: play.songHits, misses: play.songMisses, combo: play.combo, played: play.totalPlayed,
+			time: time, health: play.health, score: play.songScore, hits: play.songHits, misses: play.songMisses, forgiven: play.forgivenMisses, combo: play.combo, played: play.totalPlayed,
 			notesHit: play.totalNotesHit, ratings: [for (rating in play.ratingsData) rating.hits], bestCombo: play.bestCombo, badHits: play.badHits,
 			holdsLost: play.holdsLost, ghostTaps: play.ghostTaps, attackHits: play.attackHits, spaceMisses: play.spaceMisses, lowest: play.lowestHealth,
 			gauge: play.gaugePeak, switchXP: Items.switchXP, lateSicks: Items.lateSicks, itemCombo: Items.bestCombo, knife: play.knifeMisses,

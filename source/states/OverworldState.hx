@@ -133,6 +133,7 @@ class OverworldState extends MusicBeatState
 	static inline final SFX_ENTER:String = 'overworld/enter';   // solo si un warp no tiene su sonido (entrar ya no suena)
 	static inline final SFX_WRONG:String = 'overworld/wrong';   // no se puede: cerrado o sin destino
 	static inline final SFX_BACK:String = 'overworld/back';     // salir del mapa
+	static inline final SFX_SHOP:String = 'overworld/shop_open'; // aparece una tienda
 
 	static inline function sfx(key:String, ?volume:Float = 1):FlxSound
 		return FlxG.sound.play(Paths.sound(key), volume);
@@ -220,8 +221,8 @@ class OverworldState extends MusicBeatState
 
 	/** Las estrellas que se acaban de sacar (`type`), para llenarlas a la vista al volver al mapa. */
 	static var newStars:Array<String> = [];
-	/** La estrella del danmaku recien ganada (`DanmakuState.win`): se llena a la vista al volver de la cancion del castillo, con las demas. */
-	public static var danmakuStarName:String = null;
+	/** La estrella del danmaku o del nivel de plataformas recien ganada (`DanmakuState.win`, `PlatformState.goToSong`): se llena a la vista al volver de la cancion del castillo, con las demas. */
+	public static var gateStar:String = null;
 
 	/**
 	 * Llamado al terminar una cancion lanzada desde el overworld: marca el nivel como superado, da sus estrellas (`hits`: los
@@ -245,11 +246,11 @@ class OverworldState extends MusicBeatState
 		}
 		var firstTime:Bool = !OverworldData.isCompleted(curWorld, lastLevelNode);
 		newStars = OverworldData.takeStars(curWorld, node, playingRemix, misses, accuracy, hits, space, stats);
-		if (danmakuStarName != null)
+		if (gateStar != null)
 		{
 			// solo si se vuelve del propio castillo: ganado el danmaku se puede salir de la cancion y superar despues otro nivel
-			if (OverworldData.danmakuStar(node) != null && !newStars.contains(danmakuStarName)) newStars.unshift(danmakuStarName);
-			danmakuStarName = null;
+			if (node.missions != null && Lambda.exists(node.missions, m -> OverworldData.starName(m) == gateStar) && !newStars.contains(gateStar)) newStars.unshift(gateStar);
+			gateStar = null;
 		}
 		if (!playingRemix)
 		{
@@ -262,7 +263,7 @@ class OverworldState extends MusicBeatState
 		var byStars:Bool = node != null && node.missions != null && node.missions.length > 0;
 		var secretNow:Bool = misses >= 0 && node != null && OverworldData.hasSecret(file, node)
 			&& !OverworldData.isSecretCompleted(curWorld, node.id)
-			&& (byStars ? OverworldData.allStars(curWorld, node) : OverworldData.secretAchieved(node, misses, accuracy, songSecret));
+			&& (byStars ? OverworldData.allStars(curWorld, node) : (backend.TestKeys.fullWin || !backend.TestKeys.plainWin && OverworldData.secretAchieved(node, misses, accuracy, songSecret)));
 		silentStar = false;
 		if (secretNow)
 		{
@@ -284,7 +285,84 @@ class OverworldState extends MusicBeatState
 			FlxG.sound.play(Paths.sound(multiplier > 0 ? 'touhou/extend' : 'overworld/wrong'));
 		var bonus:Int = Items.bonusXP(); // P-Switch, Gray P-Switch y bayas: EXP fija, aparte
 		Items.songWon();
-		return (node != null && node.type == 'level') ? OverworldData.awardLevelXP(playingRemix ? node.remix : node.song, multiplier, bonus) : 0;
+		if (node == null || node.type != 'level') return 0;
+		var gained:Int = OverworldData.awardLevelXP(playingRemix ? node.remix : node.song, multiplier, bonus);
+		if (firstPart != null)
+		{
+			gained += OverworldData.awardLevelXP(node.nextSong, multiplier);
+			backend.SecondSong.mark(node, 'won');
+		}
+		firstPart = null;
+		return gained;
+	}
+
+	// ------------------------------------------------------------------ dos canciones seguidas en un nodo (`nextSong`, 27/12/2026)
+	/** Lo hecho en la primera de las dos; null: no hay ninguna a medias. Se queda al reintentar la segunda y se olvida al entrar en otro nivel. */
+	static var firstPart:{next:String, stats:backend.OverworldData.SongStats, notes:Float, fair:Bool} = null;
+
+	/** Se esta tocando la segunda de las dos. */
+	public static inline function onSecondSong():Bool
+		return firstPart != null;
+
+	/** El nodo de la cancion que se esta tocando. */
+	public static function songNode():OverworldNodeFile
+		return OverworldData.findNode(OverworldData.loadCached(curWorld), lastLevelNode);
+
+	/** La cancion que va detras de la que se esta tocando, o null. */
+	public static function followUp():String
+	{
+		if (!fromOverworld || lastLevelNode == null || playingRemix || playingSoul != null || firstPart != null) return null;
+		var node:OverworldNodeFile = songNode();
+		return backend.SecondSong.has(node) ? node.nextSong : null;
+	}
+
+	/** Ganada la primera: se guarda como ha ido (`notes`: las notas que cuentan para la precision). */
+	public static function firstPartDone(next:String, stats:backend.OverworldData.SongStats, notes:Float, fair:Bool)
+	{
+		firstPart = {next: Paths.formatToSongPath(next), stats: stats, notes: notes, fair: fair};
+	}
+
+	/** A la segunda, sin fundidos ni pasar por el mapa. */
+	public static function playFollowUp()
+	{
+		backend.SecondSong.mark(songNode(), 'playing');
+		Song.loadFromJson(Highscore.formatSong(firstPart.next, PlayState.storyDifficulty), firstPart.next);
+		FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
+		LoadingState.prepareToSong();
+		LoadingState.loadAndSwitchState(new PlayState());
+	}
+
+	/** Si la primera de las dos vale para el mapa (ni practica ni bot). */
+	public static inline function firstPartFair():Bool
+		return firstPart == null || firstPart.fair;
+
+	/** El resultado de las dos juntas, que es el que miran las misiones; sin primera, el mismo. */
+	public static function wholeStats(now:backend.OverworldData.SongStats, notes:Float):backend.OverworldData.SongStats
+	{
+		if (firstPart == null) return now;
+		var first = firstPart.stats;
+		inline function sum(a:Int, b:Int):Int return a < 0 ? b : b < 0 ? a : a + b; // -1: esa cancion no lo tiene
+		var all:Float = firstPart.notes + notes;
+		return {
+			misses: first.misses + now.misses,
+			accuracy: all > 0 ? (first.accuracy * firstPart.notes + now.accuracy * notes) / all : now.accuracy,
+			hits: sum(first.hits, now.hits),
+			space: sum(first.space, now.space),
+			sloppy: sum(first.sloppy, now.sloppy),
+			health: now.health,
+			hearts: now.hearts < 0 ? first.hearts : now.hearts,
+			gearUsed: first.gearUsed || now.gearUsed,
+			combo: Std.int(Math.max(first.combo, now.combo)),
+			bad: first.bad + now.bad,
+			lowest: Math.min(first.lowest, now.lowest),
+			gauge: Math.max(first.gauge, now.gauge),
+			own: Math.max(first.own, now.own),
+			secret: first.secret || now.secret,
+			gear: now.gear.concat([for (name in first.gear) if (!now.gear.contains(name)) name]),
+			holds: first.holds + now.holds,
+			ghost: first.ghost + now.ghost,
+			revived: first.revived || now.revived
+		};
 	}
 
 	/** Se ha sobrevivido a Raymond: al volver al mapa se llena su estrella y se abre el camino que esperaba por ella. */
@@ -652,6 +730,7 @@ class OverworldState extends MusicBeatState
 	override function create()
 	{
 		fromOverworld = false;
+		objects.events.GasterArrives.rocks = [];
 		backend.Shops.dueling = null;
 		// al volver de una cancion o del danmaku se suelta todo lo suyo (16/12/2026); al cruzar de mundo no, que el mapa se reutiliza
 		if (Paths.freeOnNextMenu) Paths.clearAllMemory();
@@ -1188,6 +1267,7 @@ class OverworldState extends MusicBeatState
 	static function decorGone(world:String, data:OverworldSpriteFile):Bool
 	{
 		if (data.closesWith == null || data.closesWith.length < 1) return false;
+		if (objects.events.GasterArrives.blocked(world, data)) return false; // las rocas de W0, hasta que se le ve llegar
 		var closer = OverworldData.closerOf(world, data);
 		if (closer == null || (world != curWorld && closer.world == curWorld)) return false;
 		return OverworldData.isUnlocked(closer.world, OverworldData.loadCached(closer.world), closer.node);
@@ -1221,6 +1301,7 @@ class OverworldState extends MusicBeatState
 			}
 			if (decorGone(world, data)) continue;
 			var spr:FlxSprite = buildSprite(data.image, data.anim, data.fps);
+			if (objects.events.GasterArrives.blocked(world, data)) objects.events.GasterArrives.rocks.push(spr);
 			spr.setPosition(data.x, data.y);
 			spr.flipX = data.flipX;
 			spr.flipY = data.flipY;
@@ -1906,6 +1987,11 @@ class OverworldState extends MusicBeatState
 		spr.animation.addByPrefix('open', entry.node.animDone, fps, true);
 		spr.animation.finishCallback = function(name:String) if (name == 'unlock') spr.animation.play('open');
 		spr.animation.play('unlock');
+		if (entry.node.type != 'shop') return;
+		// una tienda que se abre suena como la Golden Land del mapa de Mario's Madness (GBSpawn; el, 27/12/2026): sin musica mientras, como alli
+		sfx(SFX_SHOP, 0.9);
+		OverworldMusic.duck(0.1, 0.3);
+		new FlxTimer().start(6.5, _ -> OverworldMusic.duck(1, 2.5));
 	}
 
 	/** Marca como superados los nodos 'world' cuyo mundo ya esta completo y devuelve sus ids. */
@@ -3110,7 +3196,7 @@ class OverworldState extends MusicBeatState
 	/**
 	 * Un trozo de puente de SMW en la muestra `i`, alineado con el mapa (dos caminos sobre el mismo puente casan).
 	 * En horizontal, la columna del pilar que toca en esa x; donde el puente se apoya en el suelo sigue hasta acabar el
-	 * pilar (nunca queda un tronco cortado: como mucho pisa un poco la orilla) y, donde el camino gira a vertical, sigue
+	 * pilar (nunca queda un tronco cortado: como mucho pisa un poco la orilla), igual que debajo de un nivel que esta en medio, y, donde el camino gira a vertical, sigue
 	 * 7 px mas y acaba el pilar, por encima del vertical. En vertical, la fila de peldanos que toca en esa y; donde se
 	 * apoya en el suelo acaba el peldano y pone una fila negra entera; cerca de un tramo horizontal (o de un nodo sobre
 	 * un puente horizontal) no se pinta, asi el horizontal queda por encima en las esquinas y los cruces.
@@ -3157,6 +3243,12 @@ class OverworldState extends MusicBeatState
 			var dir:Int = travelSign(samples, i, 0);
 			if (groundAfter) extend(dir, 0);
 			if (groundBefore) extend(-dir, 0);
+			// un nivel en medio del puente: el pilar de debajo, entero aunque el otro lado no este abierto (Overhead; el, 27/12/2026)
+			if (bridgeEnds != null)
+			{
+				if (i == last && bridgeEnds[1]) extend(dir, 0);
+				if (i == 0 && bridgeEnds[0]) extend(-dir, 0);
+			}
 			// donde el camino sigue en vertical por el puente, se alarga por encima del vertical
 			for (side in [-1, 1])
 			{
@@ -3627,6 +3719,8 @@ class OverworldState extends MusicBeatState
 		if (quaking) quakeTime -= poppingStars.length * STAR_POP_TIME + 0.3;
 	}
 
+	var starSound:FlxSound = null;
+
 	function updateNewStars(elapsed:Float)
 	{
 		starTimer -= elapsed;
@@ -3637,7 +3731,13 @@ class OverworldState extends MusicBeatState
 		star.scale.set(5, 5);
 		FlxTween.tween(star.scale, {x: 3, y: 3}, 0.3, {ease: FlxEase.backOut});
 		if (silentStar && poppingStars.length < 1) silentStar = false;
-		else sfx('overworld/smw_feather_get', 0.7);
+		else
+		{
+			// el de entrar en un cuadro de Super Mario 64, que trajo el (27/12/2026): dura mas que una estrella, y la siguiente lo corta
+			if (starSound != null) starSound.stop();
+			starSound = sfx('overworld/star', 0.8);
+		}
+		if (poppingStars.length < 1) starSound = null;
 	}
 
 	// ------------------------------------------------------------------ el objeto de un nivel
@@ -3859,12 +3959,17 @@ class OverworldState extends MusicBeatState
 				bmp.draw(FlxG.stage);
 				if (fullMap)
 				{
-					var s:Float = FlxG.game.scaleX;
+					var s:Float = FlxG.scaleMode.scale.x; // con la ventana mas grande que 1280x720, el mapa sale ampliado: abajo se deja a escala 1
 					var w:Int = Std.int(Math.ceil(shotArea[2]) * s);
 					var h:Int = Std.int(Math.ceil(shotArea[3]) * s);
 					var crop:openfl.display.BitmapData = new openfl.display.BitmapData(w, h, false, 0xFF000000);
 					crop.copyPixels(bmp, new openfl.geom.Rectangle(FlxG.game.x, FlxG.game.y, w, h), new openfl.geom.Point(0, 0));
 					bmp = crop;
+					if (s != 1)
+					{
+						bmp = new openfl.display.BitmapData(Std.int(Math.ceil(shotArea[2])), Std.int(Math.ceil(shotArea[3])), false, 0xFF000000);
+						bmp.draw(crop, new openfl.geom.Matrix(1 / s, 0, 0, 1 / s), null, null, null, false);
+					}
 				}
 				sys.io.File.saveBytes('world_shot.png', bmp.encode(bmp.rect, new openfl.display.PNGEncoderOptions()));
 				// con -test-key, lo que se ha abierto en este mundo (de prueba) no se queda en la partida
@@ -4693,9 +4798,7 @@ class OverworldState extends MusicBeatState
 					showError('This level has no song assigned');
 					return;
 				}
-				var gate:String = backend.platform.PlatformLevels.pending(curWorld, node.id);
-				if (gate != null) enterPlatform(node, gate); // los castillos de los key items: primero, su nivel de plataformas
-				else openPreSong(node);
+				openPreSong(node);
 
 			case 'warp':
 				warpTo(node);
@@ -5041,8 +5144,10 @@ class OverworldState extends MusicBeatState
 				backend.RaymondFinale.open();
 				return;
 			}
-			// el danmaku de un castillo va antes de su cancion, solo hasta ganarlo
-			if (!remix && backend.DanmakuData.pendingFor(node, curWorld)) startDanmaku(node);
+			// el danmaku de un castillo, o su nivel de plataformas (el, 27/12/2026: el mismo orden), va antes de su cancion, solo hasta ganarlo
+			var gate:String = backend.platform.PlatformLevels.pending(curWorld, node.id);
+			if (!remix && gate != null) enterPlatform(node, gate);
+			else if (!remix && backend.DanmakuData.pendingFor(node, curWorld)) startDanmaku(node);
 			else startLevel(node, remix, remix && menu.soul != null ? menu.soul.soul : null);
 		});
 		openSubState(menu);
@@ -5117,6 +5222,7 @@ ${e.message}';
 		curNodeId = node.id;
 		playingRemix = remix;
 		playingSoul = null;
+		firstPart = null;
 		return null;
 	}
 
@@ -5127,6 +5233,7 @@ ${e.message}';
 		lastLevelNode = null;
 		playingRemix = false;
 		playingSoul = null;
+		firstPart = null;
 	}
 
 	/** Cambia a la cancion preparada con `prepareSong`. */

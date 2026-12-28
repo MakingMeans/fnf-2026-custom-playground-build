@@ -245,14 +245,12 @@ class RayAttacks
 		new FlxTimer().start(HIT_DELAY / play.playbackRate, function(_) if (!saved()) hit(teach));
 	}
 
-	/** Si no le da: esta esquivando, o lo esquivan solos el bloque (no cuenta como golpe) o la carta cafe (la estrella 'dodge' si lo
-		cuenta: decision del usuario, 20/12). */
+	/** Si no le da: esta esquivando, o lo esquivan solos el bloque o la carta cafe (para la estrella 'dodge', limpio: el, 27/12/2026). */
 	function saved():Bool
 	{
 		if (dodging) return true;
 		if (play.isDead || play.endingSong || !play.autoDodge()) return false;
 		dodge();
-		if (play.cardDodgedLast) play.attackHits++;
 		return true;
 	}
 

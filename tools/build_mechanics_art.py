@@ -202,6 +202,15 @@ def gate(eyes):
 CELLS = (('purple', 0, 176, 191), ('blue', 712, 191, 175), ('green', 1484, 191, 175), ('red', 2256, 176, 191))
 
 
+def reddened(im):
+    """Como el escenario de Paranoia: negro y rojo, segun lo clara que sea cada parte."""
+    a = np.array(im.convert('RGBA')).astype(float)
+    light = (a[..., :3] @ [.299, .587, .114]) / 255
+    a[..., 0] = np.interp(light, [0, .12, .35, .62, 1], [0, 70, 139, 215, 255])
+    a[..., 1] = a[..., 2] = np.interp(light, [0, .85, 1], [0, 0, 40])
+    return Image.fromarray(a.astype(np.uint8), 'RGBA')
+
+
 def from_mods():
     mm = mod_dir('mamami') + '/assets/'
     bh = mod_dir('sponge') + '/mods/bikini-horrors/images/'
@@ -226,8 +235,9 @@ def from_mods():
             lines.append('\t<SubTexture name="%s%04d" x="%d" y="%d" width="160" height="160"/>' % (color, k, (0, 1, 2, 1)[k // 4] * 162, i * 162))
     lines.append('</TextureAtlas>')
     open(os.path.join(IMAGES, 'w14', 'duck.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
-    # 7. el caparazon rojo
-    save(cell(fit(Image.open(mm + 'images/modstuff/redshell.png').convert('RGBA'), 160, 136), 194, 140), 'paranoia/shell')
+    # 7. el caparazon rojo y la senal de Last Course, con el rojo y negro del escenario (el usuario, 27/12/2026)
+    save(reddened(cell(fit(Image.open(mm + 'images/modstuff/redshell.png').convert('RGBA'), 160, 136), 194, 140)), 'paranoia/shell')
+    save(reddened(Image.open(os.path.join(IMAGES, '..', '..', 'base_game', 'shared', 'images', 'last-course', 'warning.png'))), 'paranoia/warning')
     # 9. las interferencias: la nota de Pibby, temblando, y la banda
     pibby = mod_dir('pibby-apocalypse') + '/images/GlitchNOTE_assets.png'
     parts = frames(pibby)

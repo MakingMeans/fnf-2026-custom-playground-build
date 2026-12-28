@@ -1,0 +1,31 @@
+{
+	"directory": "",
+	"defaultZoom": 0.61,
+	"isPixelStage": false,
+	"boyfriend": [
+		1500,
+		-530
+	],
+	"girlfriend": [
+		900,
+		-650
+	],
+	"opponent": [
+		650,
+		-550
+	],
+	"hide_girlfriend": false,
+	"camera_boyfriend": [
+		-40,
+		-50
+	],
+	"camera_opponent": [
+		200,
+		100
+	],
+	"camera_girlfriend": [
+		-10,
+		100
+	],
+	"camera_speed": 2.5
+}

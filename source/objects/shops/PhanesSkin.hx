@@ -224,7 +224,7 @@ class PhanesSkin extends ShopSkin
 			splat(frame, FRAME_X, FRAME_Y, 320, 240, 0xFFFF5A78);
 			label(frame, FRAME_X, FRAME_Y - 44, 'POOL', FONT, 84, CREAM, 'm', INK, 5);
 			label(frame, FRAME_X, FRAME_Y + 42, 'PARTI', FONT, 84, 0xFFFFE43C, 'm', INK, 5);
-			label(page, MIDDLE, 230, 'Beat me on stage\nand I will tell you\nwhat I know.', FONT, 38, INK, 'm');
+			label(page, MIDDLE, 230, backend.GameLines.at('phanes_dare'), FONT, 38, INK, 'm');
 		}
 		else
 		{

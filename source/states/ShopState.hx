@@ -573,7 +573,7 @@ class ShopState extends MusicBeatState
 		for (id in Curses.mine())
 		{
 			var info = Curses.info(id);
-			var name:String = 'The ' + info.name.substr('Curse of the '.length);
+			var name:String = StringTools.replace(info.name, 'Curse of the', 'The');
 			if (owner.id == 'gaster') name = name.toUpperCase();
 			var text:String = owner.id == 'gaster' ? info.text.toUpperCase() : info.text;
 			if (owner.heals.contains(id)) his.push({name: name, price: coins(Curses.PRAYER), text: text, picture: 'curse:$id', pick: pray.bind(id, name)});

@@ -221,7 +221,7 @@ class TetoQuizState extends MusicBeatState
 		label(900, 202, won ? 'THE CLOSET IS OPEN' : 'THE CLOSET STAYS SHUT', 34, TetolingSkin.INK, 0, null, 620);
 		if (!won)
 		{
-			label(900, 480, 'Same quiz, other questions.\nWhenever you want.', 30, TetolingSkin.CREAM, 4, TetolingSkin.INK);
+			label(900, 480, backend.GameLines.at('quiz_again'), 30, TetolingSkin.CREAM, 4, TetolingSkin.INK);
 			return;
 		}
 		FlxG.sound.play(Paths.sound('touhou/extend'), 0.8);

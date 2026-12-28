@@ -118,7 +118,7 @@ class CherryHand extends MapEvent
 			held.visible = true;
 		});
 		inline function bob() grip = [HELD_X, HELD_Y + 6 * Math.sin(time * 2.2)];
-		for (text in ["Mmh... there's a cherry in my world.", "*hic* ...Wait. Cherries don't have legs.", 'My mistake, sugar. Back you go.'])
+		for (text in backend.GameLines.list('event_cherry'))
 			line(speech, text, t -> bob());
 		var back:Array<Float> = null;
 		during(1.1, function(t:Float)

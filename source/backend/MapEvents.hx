@@ -106,6 +106,7 @@ class MapEvents
 			if (!here) continue;
 			var event:MapEvent = entry.make();
 			event.id = entry.id;
+			if (isle) cast(event, WorldFire).isle = true;
 			return event;
 		}
 		return null;

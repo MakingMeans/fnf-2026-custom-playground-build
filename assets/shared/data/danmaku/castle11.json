@@ -14,49 +14,55 @@
 	"bossAt": 58,
 	"wind": {"force": 35, "period": 9, "flakes": 40},
 	"waves": [
-		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
-		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
-		{"at": 8, "enemy": "spinning_blue", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.35, "stop": [0, 70], "patterns": ["S2_SPINNING_VOLLEY_2"]},
-		{"at": 12, "enemy": "icebutterfly", "path": "butterfly", "x": [70], "y": 310, "hp": 150, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_SECONDCIRCLE_NH", "S2_ICEBUTTERFLY_SNOWFLAKE_HL", "S2_ICEBUTTERFLY_GRAYBURST_NH"]},
-		{"at": 14, "enemy": "icebutterfly", "path": "butterfly", "x": [186], "y": 310, "hp": 150, "patterns": ["S2_ICEBUTTERFLY_FIRSTCIRCLE_NH", "S2_ICEBUTTERFLY_SECONDCIRCLE_NH", "S2_ICEBUTTERFLY_SNOWFLAKE_HL", "S2_ICEBUTTERFLY_GRAYBURST_NH"]},
-		{"at": 23, "enemy": "spirit_blue", "path": "pass-left", "x": [280], "y": [40], "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_LUNA"]},
-		{"at": 24.5, "enemy": "spirit_blue", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_LUNA"]},
-		{"at": 28, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["S2_SGRAVITY_NH"]},
-		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["S2_GRAVITY_NH"]},
-		{"at": 33, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["S2_NENUPHAR_ORBS_H"]},
-		{"at": 36, "enemy": "fairycannon", "path": "cannon", "x": [60, 196], "y": -20, "count": 2, "gap": 0, "patterns": ["S3_FAIRYCANNON_FIRE_L"]},
-		{"at": 40, "enemy": "spirit_purple", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S3_SPIRIT_FAN_L"]},
-		{"at": 44, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["S1_ACCEL_LUNA"]},
-		{"at": 47, "enemy": "spinning_red", "path": "spin", "x": [90, 166], "y": -16, "count": 2, "gap": 0.3, "stop": [0, 65], "patterns": ["S2_SSPINNING_VOLLEY_2"]},
-		{"at": 50, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]},
-		{"at": 50, "enemy": "fairy_red", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["S2_FAIRY_AIMED_CYAN_HARD"]}
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["SH11_FAN"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["SH11_FAN"]},
+		{"at": 8, "enemy": "spinning_blue", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.35, "stop": [0, 70], "patterns": ["SH11_SPIN"]},
+		{"at": 12, "enemy": "icebutterfly", "path": "butterfly", "x": [70], "y": 310, "hp": 150, "patterns": ["SH11_WINGS"]},
+		{"at": 14, "enemy": "icebutterfly", "path": "butterfly", "x": [186], "y": 310, "hp": 150, "patterns": ["SH11_WINGS"]},
+		{"at": 23, "enemy": "spirit_blue", "path": "pass-left", "x": [280], "y": [40], "patterns": ["SH11_WISP"]},
+		{"at": 24.5, "enemy": "spirit_blue", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["SH11_WISP"]},
+		{"at": 28, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["SH11_RING"]},
+		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["SH11_RING"]},
+		{"at": 33, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["SH11_LOTUS"]},
+		{"at": 36, "enemy": "fairycannon", "path": "cannon", "x": [60, 196], "y": -20, "count": 2, "gap": 0, "patterns": ["SH11_CANNON"]},
+		{"at": 40, "enemy": "spirit_purple", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["SH11_COIL"]},
+		{"at": 44, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["SH11_SPARK"]},
+		{"at": 47, "enemy": "spinning_red", "path": "spin", "x": [90, 166], "y": -16, "count": 2, "gap": 0.3, "stop": [0, 65], "patterns": ["SH11_SPIN"]},
+		{"at": 50, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["SH11_PAIR"]},
+		{"at": 50, "enemy": "fairy_red", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["SH11_PAIR"]}
 	],
 	"midboss": {"at": 22, "boss": "cirno", "name": "Cirno", "color": "#80E0FF", "phases": [
-		{"bar": 0, "hp": 320, "time": 28, "drift": 50, "every": 7, "drops": {"point": 3, "powermini": 6, "bomb": 1}, "patterns": ["CIRNO_AIMED_ICECUBES_L", "CIRNO_CIRCLE_CRISTALS_L", "CIRNO_SIMPLE_CIRCLE_H"]}
+		{"bar": 0, "name": "Ice Sign \"Still Not a Snowman\"", "hp": 330, "time": 28, "drift": 50, "every": 4.32, "moveAt": 2.0, "keep": true, "drops": {"point": 3, "powermini": 6, "bomb": 1}, "patterns": ["SH11_FLURRY", "SH11_CUBES"]}
 	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "happy", "text": "Oh my, you climbed all those stairs. Hungry?"},
-			{"who": "player", "face": "neutral", "text": "Cold. Why are there cherry petals in a blizzard?"},
-			{"who": "boss", "face": "neutral", "text": "I asked nicely. The tree could not say no."},
-			{"who": "player", "face": "confused", "text": "There is no tree up here."},
-			{"who": "boss", "face": "confident", "text": "Not one you can see. Yet."},
-			{"who": "player", "face": "worried", "text": "I don't like the way you said that."},
-			{"who": "boss", "face": "happy", "text": "Stay for the blossoms. Everyone does, in the end."}
+			{"who": "boss", "face": "happy", "text": "Welcome, welcome. Mind the last step. It isn't there."},
+			{"who": "player", "face": "neutral", "text": "I noticed. I fly."},
+			{"who": "boss", "face": "neutral", "text": "How sensible. Most guests only learn to afterwards."},
+			{"who": "player", "face": "worried", "text": "After what?"},
+			{"who": "boss", "face": "happy", "text": "After dinner, of course."},
+			{"who": "player", "face": "confused", "text": "Why are there petals in the snow?"},
+			{"who": "boss", "face": "confident", "text": "An old tree is dreaming. I came up to listen."},
+			{"who": "player", "face": "determined", "text": "Wake it up. People down there are freezing."},
+			{"who": "boss", "face": "neutral", "text": "If it woke, dear, they would stop feeling the cold."}
 		],
 		"marisa": [
-			{"who": "boss", "face": "happy", "text": "A guest! And she brought a hat full of snow cones."},
-			{"who": "player", "face": "confused", "text": "That's just snow."},
-			{"who": "boss", "face": "worried", "text": "...No syrup? Not even a little?"},
-			{"who": "player", "face": "happy", "text": "Is food all ya ever think about?"},
-			{"who": "boss", "face": "neutral", "text": "Of course not. Sometimes I think about death."},
-			{"who": "player", "face": "worried", "text": "Can we go back to the snow cones?"},
-			{"who": "boss", "face": "confident", "text": "Too late. The flowers have already been served."}
+			{"who": "boss", "face": "happy", "text": "Is that a mushroom in your hat, or a snack?"},
+			{"who": "player", "face": "confident", "text": "Mushroom. It ain't for eatin', ze."},
+			{"who": "boss", "face": "worried", "text": "Everything is for eating. Some things only once."},
+			{"who": "player", "face": "surprised", "text": "You'd die!"},
+			{"who": "boss", "face": "neutral", "text": "I would have to get in line behind myself."},
+			{"who": "player", "face": "confused", "text": "I never know if you're jokin'."},
+			{"who": "boss", "face": "confident", "text": "Neither do the petals. They fall where I laugh."},
+			{"who": "player", "face": "determined", "text": "Then laugh this way. I brought a broom!"},
+			{"who": "boss", "face": "happy", "text": "Oh, good. Someone should sweep up when we finish."}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 400, "time": 32, "drift": 50, "every": 7.6, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["DM_YUYUKO_RING_PINK", "DM_YUYUKO_RING_CYAN"]},
-		{"bar": 0, "name": "Soul Sign \"Invitation Without a Return Address\"", "hp": 480, "time": 40, "at": [128, 70], "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": ["DM_YUYUKO_WALTZ_PINK", "DM_YUYUKO_WALTZ_CYAN", "DM_YUYUKO_SOULS"]},
-		{"bar": 1, "name": "Blossom Sign \"Full Bloom at the Top of the Stairs\"", "hp": 600, "time": 50, "at": [128, 78], "drops": {"point": 4, "life": 1}, "patterns": ["DM_YUYUKO_BLOOM_PINK_0", "DM_YUYUKO_BLOOM_PINK_1", "DM_YUYUKO_BLOOM_PINK_2", "DM_YUYUKO_BLOOM_PINK_3", "DM_YUYUKO_BLOOM_PINK_4", "DM_YUYUKO_BLOOM_PINK_5", "DM_YUYUKO_BLOOM_PINK_6", "DM_YUYUKO_BLOOM_PINK_7", "DM_YUYUKO_BLOOM_CYAN_0", "DM_YUYUKO_BLOOM_CYAN_1", "DM_YUYUKO_BLOOM_CYAN_2", "DM_YUYUKO_BLOOM_CYAN_3", "DM_YUYUKO_BLOOM_CYAN_4", "DM_YUYUKO_BLOOM_CYAN_5", "DM_YUYUKO_BLOOM_CYAN_6", "DM_YUYUKO_BLOOM_CYAN_7", "DM_YUYUKO_SOUL_RAIN"]}
+		{"bar": 0, "hp": 390, "time": 32, "drift": 50, "every": 3.0, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH11_BUTTERFLIES", "SH11_SOULS", "SH11_INCENSE"]},
+		{"bar": 0, "name": "Soul Sign \"An Evening Walk, One Way\"", "hp": 430, "time": 40, "drift": 40, "every": 5.6, "moveAt": 2.4, "keep": true, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": ["SH11_STROLL", "SH11_ESCORT"]},
+		{"bar": 1, "hp": 400, "time": 32, "drift": 46, "every": 2.72, "moveAt": 1.8, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH11_WALTZ", "SH11_SLEEVE"]},
+		{"bar": 1, "name": "Blossom Sign \"The Tree That Blooms for Nobody\"", "hp": 540, "time": 48, "drift": 36, "every": 5.58, "moveAt": 1.7, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH11_CHERRY", "SH11_FALLING", "SH11_LAST_GUESTS"]},
+		{"bar": 2, "name": "Farewell Sign \"Stay Until the Last Petal\"", "hp": 100, "time": 34, "at": [128, 76], "survive": true, "cycle": [["SH11_STAY"], ["SH11_STAY", "SH11_REMEMBER"], ["SH11_STAY", "SH11_REMEMBER", "SH11_GOODBYE"]], "cycleTime": [9.0, 12.0, 14.0], "drops": {"point": 8}, "patterns": ["SH11_STAY", "SH11_REMEMBER", "SH11_GOODBYE"]}
 	]
 }

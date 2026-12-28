@@ -6,6 +6,7 @@ import backend.OverworldData;
 import backend.OverworldMusic;
 import backend.Raymond;
 import backend.platform.PlatformCamera;
+import objects.platform.PlatformSuit;
 import backend.platform.PlatformLevels;
 import backend.platform.PlatformWorld;
 import flixel.FlxCamera;
@@ -18,10 +19,13 @@ import objects.UndertaleUI;
 import objects.platform.PlatformCoins;
 import objects.platform.PlatformHud;
 import objects.platform.PlatformDecor;
+import objects.platform.PlatformDuel;
 import objects.platform.PlatformFx;
 import objects.platform.PlatformEvent;
 import objects.platform.PlatformPrompts;
+import objects.platform.PlatformLearn;
 import objects.platform.PlatformRace;
+import objects.platform.PlatformRim;
 #if debug import objects.platform.PlatformRecorder; #end
 import objects.platform.PlatformSounds;
 import openfl.display.BitmapData;
@@ -62,7 +66,7 @@ class PlatformState extends MusicBeatState
 	static final LOCKS:Array<Int> = [8, 7, 6, 5, 5, 4, 3];
 	static inline final LOCK_GAP:Float = 3;
 	/** Pasos que tarda la llave en volar a la cerradura. Luego salta el candado y a los 11 cuadros la puerta revienta, que es cuando se puede pasar: el sonido va con eso. */
-	static inline final LOCK_KEY:Int = 12;
+	public static inline final LOCK_KEY:Int = 12;
 	/** Lo que tarda BF en hacerse bola, y lo que salta hacia atras al morir de un golpe, antes de las bolas. */
 	static inline final RECOIL:Float = 0.24;
 
@@ -123,6 +127,8 @@ class PlatformState extends MusicBeatState
 	var placedBefore:Array<Array<Float>> = [];
 
 	var bf:FlxSprite;
+	/** El borde verde de cuando tiene un salto en el aire guardado. */
+	var rim:PlatformRim;
 	var facing:Bool = true;
 	var pose:String = null;
 	/** De que ha muerto (null, de caerse), y lo que le ha tirado el golpe. */
@@ -151,6 +157,9 @@ class PlatformState extends MusicBeatState
 	var door:FlxSprite;
 	var doorMark:FlxSprite;
 	var prompts:PlatformPrompts;
+	/** El cuadro de cada mecanica, la primera vez; y la lista de la pausa. */
+	var learning:PlatformLearn;
+	var sheet:FlxSpriteGroup;
 	/** Las teclas que BF lleva pulsadas en este paso: se hunden en los avisos. */
 	var pushed:Array<String> = [];
 	var coins:PlatformCoins;
@@ -172,6 +181,10 @@ class PlatformState extends MusicBeatState
 	var veil:FlxSprite;
 
 	var race:PlatformRace;
+	/** La pelea contra MariSAD (27/12/2026). */
+	var duel:PlatformDuel;
+	/** La musica del nivel. */
+	var tune:String;
 	/** Lo que hace Raymond en los castillos: cortar un puente, el incendio o las trampas. */
 	var event:PlatformEvent;
 	var fx:PlatformFx;
@@ -206,6 +219,16 @@ class PlatformState extends MusicBeatState
 	/** Ya tiene la carta: aceptar vuelve al mapa. */
 	var finished:Bool = false;
 
+	/** Suelto, desde PLATFORMING del menu principal (PlatformListState): no da nada y al acabar se vuelve a la lista. */
+	var free:Bool = false;
+
+	public static function solo(level:String):PlatformState
+	{
+		var state:PlatformState = new PlatformState(level, null, null, PlatformLevels.switchOf(level));
+		state.free = true;
+		return state;
+	}
+
 	/** `card`: el del interruptor de ese color; null, el de un castillo. */
 	public function new(level:String, mapWorld:String, nodeId:String, ?card:String)
 	{
@@ -231,7 +254,8 @@ class PlatformState extends MusicBeatState
 		_psychCameraInitialized = true; // la suya la quitaria
 
 		world = new PlatformWorld(PlatformLevels.load(level), PlatformLevels.solid());
-		var again:Bool = info != null && OverworldData.isCompleted(mapWorld, nodeId) && Cards.has(info.id);
+		var again:Bool = !free && info != null && OverworldData.isCompleted(mapWorld, nodeId) && Cards.has(info.id);
+		if (free && info != null) world.solid.remove(info.id); // sus bloques, vacios hasta pulsarlo, como la primera vez
 		#if debug again = again || info != null && Sys.args().contains('-platform-again'); #end
 		if (again)
 		{
@@ -241,6 +265,7 @@ class PlatformState extends MusicBeatState
 			facing = world.state.x / 256 < world.buttonAt()[0] * TILE;
 		}
 		lens = new PlatformCamera();
+		lens.fence(world.file.rows);
 		sounds = new PlatformSounds(world.file.theme, world.file.plank);
 
 		makeBack();
@@ -257,19 +282,24 @@ class PlatformState extends MusicBeatState
 		makeFlags();
 		makeGoal();
 		makeThings();
-		if (world.file.race != null && Paths.fileExists('data/platform/race/$level.json', TEXT)) race = new PlatformRace(this);
+		if (PlatformRace.ready(this)) race = new PlatformRace(this);
 		event?.build();
-		add(bf = sprite('platform/bf', [
+		bf = sprite('platform/bf', [
 			['idle', 'MarioIdle', 1], ['walk', 'MarioRight', 12], ['run', 'MarioRunRight', 16], ['jump', 'MarioJumpRight0000', 1], ['fall', 'MarioJumpRight0001', 1],
-			['leap', 'MarioJumpRunRight', 1], ['duck', 'MarioDuck', 1], ['front', 'MarioFront', 1], ['back', 'MarioBack', 1], ['win', 'MarioVictory', 1], ['oh', 'MarioJumpRight0001', 1], ['skid', 'MarioThrow', 1]]));
+			['leap', 'MarioJumpRunRight', 1], ['duck', 'MarioDuck', 1], ['front', 'MarioFront', 1], ['back', 'MarioBack', 1], ['win', 'MarioVictory', 1], ['oh', 'MarioJumpRight0001', 1], ['skid', 'MarioThrow', 1]]);
+		if (world.boss != null && !world.pressed) duel = new PlatformDuel(this);
+		add(rim = new PlatformRim(bf));
+		add(bf);
 		makeBall();
 		makeCreepers();
 		add(carried = sprite('platform/celeste', [['idle', 'key0', 10]]));
 		carried.visible = false;
 		add(fx = new PlatformFx());
+		duel?.cover();
 		makeFront();
 		event?.cover();
 		makeHud();
+		duel?.reset();
 		race?.makeBar();
 		veil = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 		veil.cameras = [hud];
@@ -282,14 +312,15 @@ class PlatformState extends MusicBeatState
 		draw0();
 		look();
 		fx.breathe(world.file.theme, viewX, viewY);
-		var tune:String = Paths.fileExists('music/platform/$level.ogg', SOUND) ? level : world.file.theme; // los niveles de pruebas no tienen la suya
+		tune = Paths.fileExists('music/platform/$level.ogg', SOUND) ? level : world.file.theme; // los niveles de pruebas no tienen la suya
 		OverworldMusic.play('platform/$tune');
 		sounds.start();
 
 		if (again)
 		{
 			finished = locked = true;
-			say('* This switch is already pressed.', FlxColor.WHITE, 'It gave you the ${info.name}.');
+			var card:Map<String, String> = ['CARD' => info.name];
+			say(backend.GameLines.at('switch_done', 0, card), FlxColor.WHITE, backend.GameLines.at('switch_done', 1, card));
 		}
 
 		#if debug
@@ -358,11 +389,14 @@ class PlatformState extends MusicBeatState
 		inline function earth(x:Int, y:Int):Bool
 			return PlatformDecor.earth(world, x, y);
 		if (world.file.hills != null)
+		{
+			var land:BitmapData = hillArt(art);
 			for (hill in world.file.hills)
 			{
 				var from:Int = hill.x <= 0 ? -OUT_X : hill.x, to:Int = hill.x + hill.w >= world.columns ? world.columns + OUT_X : hill.x + hill.w; // las del borde siguen
-				hillAt(out, art, from + OUT_X, hill.y + OUT_Y, to - from, world.lines - hill.y + OUT_Y);
+				hillAt(out, land, from + OUT_X, hill.y + OUT_Y, to - from, world.lines - hill.y + OUT_Y);
 			}
+		}
 		for (y in -OUT_Y...world.lines + OUT_Y)
 			for (x in -OUT_X...world.columns + OUT_X)
 				if (earth(x, y))
@@ -387,6 +421,18 @@ class PlatformState extends MusicBeatState
 			var at:FlxRect = Paths.getSparrowAtlas('platform/plants').getByName('patch_${world.file.theme}0000').frame;
 			for (spot in spots) out.copyPixels(plants, new Rectangle(at.x, at.y, at.width, at.height), new Point((spot.x + OUT_X) * TILE, (spot.y + OUT_Y) * TILE), null, null, true);
 		}
+		return out;
+	}
+
+	/** El dibujo de las colinas: el suyo si el tema lo trae (W1, W2, W10 y World of Chaos). Si no, uno hecho con su tierra, a oscuras y con el borde de arriba claro: sin el, se pisaban sin verse (el, 28/12/2026). */
+	static function hillArt(art:BitmapData):BitmapData
+	{
+		for (x in 64...96)
+			if (art.getPixel32(x, 4) >>> 24 > 0) return art;
+		var out:BitmapData = new BitmapData(96, 48, true, 0);
+		for (row in 0...2)
+			for (side in 0...2) tileAt(out, art, 64 + side * TILE, row * TILE, side == 1, side == 0, row == 1, true);
+		out.colorTransform(new Rectangle(64, 5, 32, 43), new openfl.geom.ColorTransform(0.55, 0.55, 0.62));
 		return out;
 	}
 
@@ -485,14 +531,14 @@ class PlatformState extends MusicBeatState
 			}
 	}
 
-	/** Un bloque suelto de la tierra del nivel, agrietado: los que se caen. */
-	function cracked(wide:Int, high:Int):BitmapData
+	/** Un bloque suelto de la tierra del nivel, agrietado: los que se caen. Sin grietas, los pilares de la pelea contra MariSAD. */
+	function cracked(wide:Int, high:Int, broken:Bool = true):BitmapData
 	{
 		var out:BitmapData = new BitmapData(wide * TILE, high * TILE, true, 0);
 		var art:BitmapData = theme();
 		for (y in 0...high)
 			for (x in 0...wide) tileAt(out, art, x * TILE, y * TILE, x > 0, x < wide - 1, y > 0, y < high - 1);
-		for (k in 0...wide) // una grieta en cada casilla, en zigzag
+		if (broken) for (k in 0...wide) // una grieta en cada casilla, en zigzag
 		{
 			var x:Int = k * TILE + 4 + (k * 7) % 6, y:Int = 3;
 			for (i in 0...Std.int(Math.min(12, high * TILE - 6)))
@@ -583,9 +629,26 @@ class PlatformState extends MusicBeatState
 
 	function plank(style:String, wide:Int, x:Float, y:Float):FlxSprite
 	{
-		var spr:FlxSprite = sprite('platform/things', [['still', '${style}_${Std.int(FlxMath.bound(wide, 2, 5))}0', 1]]);
+		var spr:FlxSprite = wide > 5 ? new FlxSprite().loadGraphic(longPlank(style, wide))
+			: sprite('platform/things', [['still', '${style}_${Std.int(FlxMath.bound(wide, 2, 5))}0', 1]]);
+		spr.antialiasing = false;
 		spr.setPosition(x, y);
 		return spr;
+	}
+
+	/** Una tabla de mas de cinco casillas, con trozos de la de cinco: el primero, el de en medio repetido y el ultimo. Antes se dibujaban cinco y el resto se pisaba sin verse. */
+	static function longPlank(style:String, wide:Int):BitmapData
+	{
+		var from:Rectangle = pieceAt('${style}_5');
+		var out:BitmapData = new BitmapData(wide * TILE, Std.int(from.height), true, 0);
+		var left:Float = from.x;
+		for (i in 0...wide)
+		{
+			from.x = left + TILE * (i == 0 ? 0 : i == wide - 1 ? 4 : 2);
+			from.width = TILE;
+			out.copyPixels(piecesArt(), from, new Point(i * TILE, 0));
+		}
+		return out;
 	}
 
 	/** Una casilla de un bloque de Celeste: cuatro trozos de 8 de su cuadro de 24x24 (celeste_tiles), segun lo que tenga al lado. */
@@ -860,6 +923,9 @@ class PlatformState extends MusicBeatState
 			prompts = new PlatformPrompts();
 			prompts.cameras = [hud];
 			add(prompts);
+			learning = new PlatformLearn(this);
+			learning.cameras = [hud];
+			add(learning);
 		}
 		if (info == null) return;
 		card = UndertaleUI.card(0, CARD_Y, info.id, CARD_SCALE);
@@ -905,10 +971,18 @@ class PlatformState extends MusicBeatState
 
 		var alone:Float = #if debug demo != null ? 1.8 : #end speakAlone;
 		if (alone > 0 && talk != null && menu == null && talk.finished && (read += elapsed) > alone) sayNext();
+		#if debug
+		if (chooser != null && talk == null && demo != null && (read += elapsed) > 1.8)
+		{
+			read = 0;
+			chooser.auto();
+		}
+		#end
 		if (menu != null) menuKeys();
 		else if (!leaving)
 		{
 			if (talk != null) talkKeys();
+			else if (chooser != null) chooser.keys(controls);
 			else if (finished)
 			{
 				card.y = CARD_Y + Math.round(Math.sin(time * 2.4) * 2) * CARD_SCALE / 2;
@@ -934,6 +1008,8 @@ class PlatformState extends MusicBeatState
 				advance();
 				race?.step();
 				settle();
+				var scene:Bool = barred || talk != null || chooser != null || box != null && box.visible;
+				lens.lift = scene ? Math.min(1, lens.lift + 0.05) : Math.max(0, lens.lift - 0.05);
 				lens.step(eye());
 				if (focus >= 0) lens.hold(focus);
 				if (focusFeet >= 0) lens.holdFeet(focusFeet, focusMuch);
@@ -941,6 +1017,7 @@ class PlatformState extends MusicBeatState
 			animate(elapsed);
 		}
 		if (prompts != null) prompts.show(needed(), pushed, locked || leaving || falling || menu != null, elapsed);
+		learning?.watch(locked || leaving || menu != null, elapsed);
 		draw0();
 		look();
 	}
@@ -948,15 +1025,7 @@ class PlatformState extends MusicBeatState
 	/** El aviso de teclas que hace falta justo ahora, si hace falta alguno. */
 	function needed():String
 	{
-		var s:PlatformState0 = world.state;
-		if (s.bubble > -1) return 'aim';
-		if (s.fly > 0) return 'fly';
-		if (steering()) return 'steer';
-		if (s.air > 0 && world.windAt(s)[1] < 0) return 'wind';
-		if (door != null && world.atDoor() && !PlatformLevels.doorKnown()) return 'door';
-		if (ducking && world.loose(s)) return 'drop';
-		var tip:Array<Int> = world.file.tip;
-		return tip != null && s.x / 256 >= tip[0] * TILE && s.x / 256 < tip[1] * TILE ? 'wall' : null;
+		return door != null && world.atDoor() && !PlatformLevels.doorKnown() ? 'door' : null;
 	}
 
 	/** Lo que acaba de hacer BF, para no volver a explicarselo. */
@@ -970,6 +1039,8 @@ class PlatformState extends MusicBeatState
 		if (steering() && up != down) prompts.did('steer');
 		if (s.fly > 0 && (left || right || up || down)) prompts.did('fly');
 		else if (down && s.air > 0 && world.windAt(s)[1] < 0) prompts.did('wind');
+		for (what in world.heard)
+			learning?.heard(what);
 		for (what in world.heard)
 			switch (what)
 			{
@@ -989,6 +1060,7 @@ class PlatformState extends MusicBeatState
 		lastGlideY = glideY;
 		lastCamX = lens.x;
 		lastCamY = lens.y;
+		duel?.remember();
 		for (i in 0...placed.length) placedBefore[i] = placed[i];
 	}
 
@@ -1068,7 +1140,7 @@ class PlatformState extends MusicBeatState
 
 	function advance()
 	{
-		if (event != null && event.frozen) return; // con lo de Raymond, el nivel se para
+		if ((event != null && event.frozen) || (duel != null && duel.frozen)) return; // en sus escenas, el nivel se para
 		if (walk != null) // una escena: el nivel sigue, y a BF lo lleva ella (`steer`)
 		{
 			world.step(steer < 0, steer > 0, false, false);
@@ -1092,7 +1164,9 @@ class PlatformState extends MusicBeatState
 		if (demo != null && !locked)
 		{
 			var act:Int = Std.int(demoAt++ / demo.hold);
-			var keys:Array<Bool> = PlatformWorld.ACTS[act < demo.acts.length ? demo.acts[act] : 4];
+			// la escena de antes de la carrera frena a BF, y la solucion no llega a la puerta: lo que falta, corriendo
+			var toRace:Bool = race != null && !race.on && sceneSeen;
+			var keys:Array<Bool> = PlatformWorld.ACTS[act < demo.acts.length ? demo.acts[act] : toRace ? 0 : 4];
 			left = keys[0];
 			right = keys[1];
 			jump = keys[2];
@@ -1111,16 +1185,18 @@ class PlatformState extends MusicBeatState
 		var speedX:Int = s.vx, speedY:Int = s.vy;
 		var before:Array<Int> = s.memory.copy();
 		world.step(left && !ducking, right && !ducking, jump, run, enter, up, down);
+		#if debug if (demo != null && s.frame % 30 == 0 && Sys.args().contains('-platform-trace')) backend.SelfShots.note('PASO ${world.state.frame} ${world.state.x} ${world.state.y} ${world.state.vx} ${world.state.vy}'); #end
 		coins.touch();
 		score.count(coins.count);
 		practise(left, right, jump, run, up || enter, down);
 		cause = null;
 		for (what in world.heard)
 		{
-			if (what == 'spiked' || what == 'crushed' || what == 'grabbed' || what == 'burnt') cause = what;
+			if (what == 'spiked' || what == 'crushed' || what == 'grabbed' || what == 'burnt' || what == 'beaten') cause = what;
 			react(what, speedY);
 		}
 		event?.follow();
+		duel?.follow();
 		scrape();
 		watch(before);
 		stamps();
@@ -1500,6 +1576,7 @@ class PlatformState extends MusicBeatState
 		sliding = false;
 		sounds.rubbing(false);
 		falls++;
+		learning?.fell();
 		#if debug backend.SelfShots.note('NIVEL $level: ${cause ?? 'se cae'} en la columna ${Std.int(world.state.x / 256 / TILE)}, paso ${world.state.frame}'); #end
 		if (cause != null)
 		{
@@ -1556,7 +1633,11 @@ class PlatformState extends MusicBeatState
 	/** Con la pantalla en negro: de pie en el ultimo sitio al que se vuelve (al caer, o al perder la carrera). */
 	function comeBack()
 	{
-		world.restart();
+		// en la carrera, con un punto de control ya tocado y ella sin llegar, se vuelve a el y la carrera sigue: caerse cuesta tiempo (el, 28/12/2026: morir devuelve cerca)
+		var carryOn:Bool = world.racing && race != null && race.on && world.raceChecked();
+		if (world.racing && !carryOn) world.raceAgain();
+		else world.restart();
+		if (carryOn) race.pace();
 		facing = true;
 		pose = cause = null;
 		knockX = knockY = rush = 0;
@@ -1565,9 +1646,10 @@ class PlatformState extends MusicBeatState
 		recentre();
 		coins.back();
 		score.count(coins.count);
-		race?.reset();
+		if (!carryOn) race?.reset();
 		event?.reset();
-		if (world.racing) startLap();
+		duel?.reset();
+		if (world.racing && !carryOn) startLap();
 		bf.visible = true;
 		draw0();
 		look();
@@ -1576,7 +1658,7 @@ class PlatformState extends MusicBeatState
 		fx.death(feetX(), feetY() - 10, HAIR, true);
 		FlxTween.tween(veil, {alpha: 0}, 0.25);
 		// lo que no se puede cruzar todavia, dicho sin rodeos: se puede volver mas tarde
-		if (falls > 1 && level == 'cataclysm' && !world.solid.contains('black')) tell('Hollow black blocks. Somewhere there is a switch for them.', 5);
+		if (falls > 1 && level == 'cataclysm' && !world.solid.contains('black')) tell(backend.GameLines.at('platform_black'), 5);
 	}
 
 	/** Jugando solo, la carrera tiene su propia solucion (`<nivel>_carrera`), desde el principio cada vez que se sale. */
@@ -1597,6 +1679,7 @@ class PlatformState extends MusicBeatState
 
 	function win()
 	{
+		if (race != null && race.on) PlatformLevels.bump('mari_lost'); // MariSAD lleva la cuenta
 		#if debug
 		backend.SelfShots.note('NIVEL $level: pasado en el paso ${world.state.frame}, con $falls caidas');
 		PlatformRecorder.wrap(info != null ? 6 : 1); // la puerta funde a negro y se va al mapa
@@ -1629,7 +1712,8 @@ class PlatformState extends MusicBeatState
 		drawY = fine(y);
 		feetNow = y;
 		bf.setPosition(drawX - fine(bf.frameWidth / 2) + fine(knockX), drawY - bf.frameHeight + fine(knockY));
-		bf.color = s.extra ? 0xFFB8FFC8 : FlxColor.WHITE; // con un salto en el aire guardado
+		rim.visible = s.extra && !falling; // con un salto en el aire guardado
+		if (rim.visible) rim.beat(time);
 		if (rush > 0 && menu == null)
 		{
 			rush = s.air == 0 ? 0 : rush - FlxG.elapsed;
@@ -1652,6 +1736,7 @@ class PlatformState extends MusicBeatState
 
 		race?.draw(k);
 		event?.draw(k);
+		duel?.draw(k);
 		for (i => spr in things) drawThing(i, spr, k);
 		for (block in blocks) block.spr.y = block.y - fine(Math.sin(Math.PI * block.bump / 0.14) * 4);
 		for (one in planks) one.spr.y = one.y * TILE + fine(one.sink * 2);
@@ -1854,7 +1939,7 @@ class PlatformState extends MusicBeatState
 				if (used <= LOCK_KEY)
 				{
 					if (spr.animation.name != 'shut') spr.animation.play('shut');
-					if (used > 0 && !locked)
+					if (used > 0 && !locked && s.aux[i] == 0) // la que abre MariSAD, con la suya (PlatformRace)
 					{
 						var go:Float = FlxEase.quadIn(used / LOCK_KEY);
 						carried.visible = true;
@@ -1956,8 +2041,8 @@ class PlatformState extends MusicBeatState
 		var k:Float = Math.min(1, clock / STEP);
 		var x:Float = fine(FlxMath.lerp(lastCamX, lens.x, k)), y:Float = FlxMath.lerp(lastCamY, lens.y, k);
 		// con BF, y no por su cuenta: si cada uno se redondeara por su lado, temblaria un pixel
-		if (focus < 0) x = drawX - VIEW_W / 2;
-		y = focusFeet < 0 ? drawY - fine(feetNow - y) : fine(y);
+		if (focus < 0) x = fine(lens.sideways(drawX - VIEW_W / 2, feetNow));
+		y = focusFeet < 0 && !lens.pinned() ? drawY - fine(feetNow - y) : fine(y); // parada en un borde, el fondo no baila con BF
 		if (quakeLeft > 0)
 		{
 			quakeLeft -= FlxG.elapsed;
@@ -1998,7 +2083,7 @@ class PlatformState extends MusicBeatState
 		world.state.y += TILE * 256;
 		world.state.vx = world.state.vy = 0; // con carrerilla, al soltarlo se salia del boton
 		recentreBF();
-		var isNew:Bool = OverworldState.pressSwitch(mapWorld, nodeId, info.id);
+		var isNew:Bool = !free && OverworldState.pressSwitch(mapWorld, nodeId, info.id);
 		FlxG.sound.play(Paths.sound('bad-day/smw_thud'));
 		shake(0.012, 0.35);
 		if (ClientPrefs.data.flashing) cam.flash(info.color, 0.5); // sin tenir las barras
@@ -2063,7 +2148,7 @@ class PlatformState extends MusicBeatState
 				time = 0;
 				finished = true;
 				FlxG.sound.play(Paths.sound('cards/message'));
-				say(isNew ? '* You got the ${info.name}!' : '* You already had the ${info.name}.', info.color, wide(info.text), '  Equip it in the inventory.');
+				say(backend.GameLines.at('switch_got', isNew ? 0 : 1, ['CARD' => info.name]), info.color, wide(info.text), backend.GameLines.at('switch_got', 2));
 			}});
 		}});
 	}
@@ -2109,7 +2194,7 @@ class PlatformState extends MusicBeatState
 		pose = 'back';
 		if (world.atDoor()) world.state.x = Std.int((world.doorAt()[0] * TILE + 8 - PlatformWorld.WIDTH / 2) * 256); // en medio de la puerta
 		recentreBF();
-		PlatformLevels.pass(level);
+		if (!free) PlatformLevels.pass(level);
 		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(0.7, 0);
 		sounds.fade(0, 0.8);
 		PlatformSounds.play('door', 0.8);
@@ -2118,9 +2203,38 @@ class PlatformState extends MusicBeatState
 		new FlxTimer().start(1, function(_)
 		{
 			#if debug if (EDITING) return reload(false); #end
-			OverworldState.reopenMenu = nodeId; // del otro lado, la cancion
-			OverworldState.backFromPlatform();
+			if (free) back();
+			else goToSong();
 		});
+	}
+
+	/** Del otro lado de la puerta, la cancion del castillo, como tras un danmaku (el, 27/12/2026). La estrella del nivel se llena al volver al mapa. */
+	function goToSong()
+	{
+		var node:OverworldNodeFile = OverworldData.findNode(OverworldData.loadCached(mapWorld), nodeId);
+		var star:String = OverworldData.takePlatformStar(mapWorld, node);
+		if (star != null) OverworldState.gateStar = star;
+		if (node == null || OverworldState.prepareSong(node) != null)
+		{
+			back();
+			return;
+		}
+		FlxTransitionableState.skipNextTransIn = true;
+		OverworldState.goToSong();
+	}
+
+	/** Al mapa o, si se juega suelto, a la lista. */
+	function back()
+	{
+		if (!free)
+		{
+			OverworldState.backFromPlatform();
+			return;
+		}
+		if (FlxG.sound.music != null) FlxG.sound.music.stop();
+		OverworldMusic.forget();
+		FlxTransitionableState.skipNextTransIn = true;
+		MusicBeatState.switchState(new PlatformListState(level));
 	}
 
 	/** Los cuadros de SMW al entrar y salir de un nivel, los mismos con los que se cierra el mapa. Con los shaders apagados, solo el fundido. */
@@ -2147,12 +2261,12 @@ class PlatformState extends MusicBeatState
 				return;
 			}
 			#end
-			OverworldState.backFromPlatform();
+			back();
 		}});
 	}
 
 	// ------------------------------------------------------------------ el menu
-	static final ROWS:Array<String> = ['Keep going', 'Back to the start', 'Leave'];
+	static inline final ROWS:Int = 4; // sus nombres, en game_lines.json (platform_rows)
 	static inline final MENU_Y:Float = 136;
 
 	function openMenu()
@@ -2163,7 +2277,7 @@ class PlatformState extends MusicBeatState
 		var dark:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xA0000000);
 		menu.add(dark);
 		menu.add(UndertaleUI.box(380, MENU_Y, 520, 248));
-		for (i => name in ROWS) menu.add(UndertaleUI.text(484, MENU_Y + 36 + i * 60, 0, name, FlxColor.WHITE, LEFT, 48));
+		for (i => name in backend.GameLines.list('platform_rows')) menu.add(UndertaleUI.text(440, MENU_Y + 26 + i * 52, 0, name, FlxColor.WHITE, LEFT, 32));
 		// y las teclas, todas: en el nivel solo salen la primera vez que hacen falta
 		menu.add(UndertaleUI.box(230, MENU_Y + 272, 820, 176));
 		var list:FlxSpriteGroup = new FlxSpriteGroup();
@@ -2177,14 +2291,22 @@ class PlatformState extends MusicBeatState
 	}
 
 	function placeHeart()
-		heart.setPosition(430, MENU_Y + 36 + row * 60 + 10);
+		heart.setPosition(404, MENU_Y + 26 + row * 52 + 8);
 
 	function menuKeys()
 	{
+		if (sheet != null)
+		{
+			if (!controls.justPressed('ow_back') && !controls.justPressed('ow_accept')) return;
+			MenuSfx.back();
+			menu.remove(sheet, true).destroy();
+			sheet = null;
+			return;
+		}
 		var move:Int = (controls.justPressed('ow_down') ? 1 : 0) - (controls.justPressed('ow_up') ? 1 : 0);
 		if (move != 0)
 		{
-			row = FlxMath.wrap(row + move, 0, ROWS.length - 1);
+			row = FlxMath.wrap(row + move, 0, ROWS - 1);
 			placeHeart();
 			MenuSfx.move();
 		}
@@ -2192,6 +2314,11 @@ class PlatformState extends MusicBeatState
 		if (!back && !controls.justPressed('ow_accept')) return;
 		if (back) MenuSfx.back();
 		else MenuSfx.ok();
+		if (!back && row == 2)
+		{
+			menu.add(sheet = PlatformLearn.sheet());
+			return;
+		}
 		remove(menu, true).destroy();
 		menu = null;
 		tapped = upTapped = false;
@@ -2201,7 +2328,7 @@ class PlatformState extends MusicBeatState
 			case 1:
 				falls--;
 				fall();
-			case 2:
+			case 3:
 				locked = true;
 				leave();
 			default:
@@ -2233,26 +2360,128 @@ class PlatformState extends MusicBeatState
 		facing = true;
 		var ground:Float = world.state.y / 256 + PlatformWorld.HEIGHT;
 		var here:Float = world.state.x / 256 + PlatformWorld.WIDTH / 2;
-		her = sprite('platform/raymond', [['idle', 'idle', 1], ['walk', 'walk', 7], ['run', 'run', 15], ['front', 'front', 1], ['back', 'back', 1], ['jump', 'jump', 1], ['fall', 'fall', 1], ['up', 'up', 1]]);
-		insert(members.indexOf(bf), her);
-		herX = here + 92;
+		makeRaymond();
+		herX = here + Math.min(148, stopping() + 92);
 		herY = ground;
 		her.flipX = true;
-		her.visible = false;
+		// de golpe, con BF todavia andando: donde no habia nadie, esta ella. Sin luces ni parpadeos (el, 26/12/2026); y luego frena el, no al reves (el, 27/12/2026)
+		PlatformSounds.play('appear', 0.8);
+		placeHer();
 		barsIn();
-		OverworldMusic.duck(0, 1.2);
+		OverworldMusic.duck(0, 0.6);
 		sounds.fade(0.5, 1.2);
 		var t:Float = 0;
+		steer = world.state.vx > 0 ? 1 : 0;
 		act(function(dt:Float)
 		{
 			t += dt;
+			if (t * 60 < PlatformWorld.REACT) return false;
+			steer = 0;
+			if (pose == null) pose = 'skid';
 			brake();
-			return t > 2; // un instante de silencio
-		}, appear);
+			var cut:Int = Std.int(24 * 60 * dt);
+			world.state.vx = world.state.vx > 0 ? Std.int(Math.max(0, world.state.vx - cut)) : Std.int(Math.min(0, world.state.vx + cut));
+			return world.state.vx == 0;
+		}, startled);
 	}
+
+	function makeRaymond()
+	{
+		her = sprite('platform/raymond', [['idle', 'idle', 1], ['walk', 'walk', 7], ['run', 'run', 15], ['front', 'front', 1], ['back', 'back', 1], ['jump', 'jump', 1], ['fall', 'fall', 1], ['up', 'up', 1]]);
+		insert(members.indexOf(bf), her);
+	}
+
+	// ------------------------------------------------------------------ el traje de MariSAD
+	var chooser:PlatformSuit;
+
+	/**
+	 * MariSAD aun no tiene vestido: Raymond deja que lo elija el jugador (el, 28/12/2026) y con lo elegido se sigue en `then`. Si Raymond no esta, sale de golpe detras de BF y
+	 * despues se va. `key`: lo que dice antes de ofrecerlo (data/raymond/castles.json), o nada.
+	 */
+	function pickSuit(then:Void->Void, ?key:String)
+	{
+		if (PlatformLevels.suit() != null)
+		{
+			then();
+			return;
+		}
+		var came:Bool = her == null || !her.visible;
+		if (came)
+		{
+			if (her == null) makeRaymond();
+			her.visible = true;
+			her.flipX = false;
+			her.animation.play('idle');
+			facing = false;
+			herX = feetX() - 40;
+			herY = feetY();
+			placeHer();
+			PlatformSounds.play('appear', 0.8);
+		}
+		var offer = function() speak(said('suit_offer'), function()
+		{
+			chooser = new PlatformSuit(() -> speak(said('suit_sure'), () -> chooser.confirm(), her), function()
+			{
+				PlatformLevels.wear(chooser.picked);
+				remove(chooser, true).destroy();
+				chooser = null;
+				dressHer();
+				if (came)
+				{
+					her.visible = false;
+					facing = true;
+					PlatformSounds.play('appear', 0.6);
+				}
+				then();
+			});
+			chooser.cameras = [hud];
+			insert(members.indexOf(veil), chooser);
+			walk = _ -> false;
+		}, her);
+		if (key == null) offer();
+		else speak(said(key), offer, her);
+	}
+
+	function said(key:String):Array<RaymondLine>
+		return Raymond.read(Reflect.field(haxe.Json.parse(Paths.getTextFromFile('data/raymond/castles.json')), key) ?? []);
+
+	/** Ya tiene traje: sus dibujos, con el. */
+	function dressHer()
+	{
+		race?.dress();
+		duel?.dress();
+		score?.dress();
+	}
+
+	/** Cambia la hoja de un dibujo por otra con las mismas posturas. */
+	public static function swap(spr:FlxSprite, sheet:String)
+	{
+		var was = [for (anim in spr.animation.getAnimationList()) {name: anim.name, frames: anim.frames.copy(), rate: anim.frameRate, loop: anim.looped}];
+		var playing:String = spr.animation.name;
+		spr.frames = Paths.getSparrowAtlas(sheet);
+		for (anim in was) spr.animation.add(anim.name, anim.frames, anim.rate, anim.loop);
+		if (playing != null) spr.animation.play(playing, true);
+		spr.updateHitbox();
+		spr.antialiasing = false;
+	}
+
+	/** Lo que va a andar BF desde que la ve hasta que se para, en pixeles. */
+	function stopping():Float
+	{
+		var speed:Float = Math.abs(world.state.vx);
+		return (PlatformWorld.REACT * speed + speed * speed / 80) / 256;
+	}
+
+	/** Ella, donde diga `herX` y `herY`. */
+	function placeHer()
+		her.setPosition(fine(herX - her.frameWidth / 2), fine(herY - her.frameHeight));
+
+	/** Con las barras de una escena puestas. */
+	var barred:Bool = false;
 
 	function barsIn()
 	{
+		barred = true;
 		for (i in 0...2)
 		{
 			if (bars.length <= i)
@@ -2270,6 +2499,7 @@ class PlatformState extends MusicBeatState
 
 	function barsOut()
 	{
+		barred = false;
 		for (i => bar in bars) FlxTween.tween(bar, {y: i == 0 ? -BARS : FlxG.height}, 0.6, {ease: FlxEase.quadIn});
 		showScore(1);
 	}
@@ -2281,11 +2511,9 @@ class PlatformState extends MusicBeatState
 		FlxTween.tween(score, {alpha: alpha}, 0.4);
 	}
 
-	/** De golpe: donde no habia nadie, esta ella, con el sonido. Sin luces ni parpadeos (el, 26/12/2026). */
-	function appear()
+	/** El susto, un instante de silencio y habla. */
+	function startled()
 	{
-		PlatformSounds.play('appear', 0.8);
-		her.visible = true;
 		pose = 'oh';
 		var wait:Float = 0;
 		act(function(dt:Float)
@@ -2300,7 +2528,7 @@ class PlatformState extends MusicBeatState
 	{
 		if (walk == null) return;
 		if (walk(Math.min(elapsed, 0.1))) next(); // `next` pone lo que viene, o suelta al jugador
-		if (her != null) her.setPosition(fine(herX - her.frameWidth / 2), fine(herY - her.frameHeight));
+		if (her != null) placeHer();
 	}
 
 	/** Lo mas lejos de la mitad de la vista que se deja a quien hay que ver en una escena. */
@@ -2308,6 +2536,10 @@ class PlatformState extends MusicBeatState
 
 	function focusNow():Float
 		return viewX + VIEW_W / 2;
+
+	/** El centro de la vista cuando vuelve a BF: junto a un borde del nivel, no llega a centrarlo. */
+	function homeFocus():Float
+		return lens.sideways(feetX() - VIEW_W / 2, feetNow) + VIEW_W / 2;
 
 	function act(what:Float->Bool, then:Void->Void)
 	{
@@ -2334,14 +2566,40 @@ class PlatformState extends MusicBeatState
 		var line:RaymondLine = sceneLines.shift();
 		if (line == null)
 		{
+			sadFace(false);
 			remove(talk, true).destroy();
 			talk = null;
 			walk = null;
 			next();
 			return;
 		}
+		if (line.act == 'cry?' && FlxG.random.bool(50)) // el gag, solo a veces
+		{
+			sayNext();
+			return;
+		}
+		sadFace(line.act == 'cry' || line.act == 'cry?');
 		if (line.act != '' && speaker.animation.exists(line.act)) speaker.animation.play(line.act); // su postura: idle, front, up o back
 		talk.say(Raymond.fill(line.text), line.tone);
+	}
+
+	var sad:FlxSpriteGroup;
+
+	/** El chiste de la Marisa triste (el, 28/12/2026): su imagen, tal cual, en un cuadro, mientras dura esa frase. */
+	function sadFace(on:Bool)
+	{
+		if (sad == null)
+		{
+			if (!on) return;
+			sad = new FlxSpriteGroup();
+			sad.add(UndertaleUI.box(840, 190, 280, 280));
+			var picture:FlxSprite = new FlxSprite(852, 202).loadGraphic(Paths.image('platform/marisad_cry'));
+			picture.antialiasing = ClientPrefs.data.antialiasing;
+			sad.add(picture);
+			sad.cameras = [hud];
+			insert(members.indexOf(veil), sad);
+		}
+		sad.visible = on;
 	}
 
 	function talkKeys()
@@ -2394,7 +2652,7 @@ class PlatformState extends MusicBeatState
 					her.visible = false;
 					var quiet:Float = 0;
 					var far:Float = focus;
-					var home:Float = feetX();
+					var home:Float = homeFocus();
 					act(function(dt:Float)
 					{
 						quiet += dt;

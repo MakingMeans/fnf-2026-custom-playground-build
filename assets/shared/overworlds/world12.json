@@ -330,11 +330,11 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 8,
-			"name": "Twilight Pass",
+			"name": "Star Road",
 			"song": "",
 			"week": "",
 			"difficulty": "",
-			"world": "world1x",
+			"world": "worlds",
 			"unlocked": false,
 			"unlocks": [],
 			"needLevels": 0,
@@ -343,7 +343,8 @@
 			"secretMisses": 0,
 			"secretAccuracy": 95,
 			"key": "",
-			"shop": ""
+			"shop": "",
+			"pair": "estrella-w12"
 		}
 	],
 	"sprites": [
@@ -850,8 +851,8 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "",
-			"secret": false,
+			"unlockedBy": "w12-5",
+			"secret": true,
 			"road": true,
 			"move": "walk"
 		}

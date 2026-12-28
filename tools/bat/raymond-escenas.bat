@@ -63,6 +63,8 @@ echo   f15 Despues del final bueno: RAYMOND espera en el nodo de Unbeatable (arr
 echo   f16 Buggy: Star Gamble con 250 estrellas  f17 El incendio de W13 (BF anda solo)
 echo   f18 Broken Reality con una maldicion      f19 Final secreto de Buggy    f20 Final secreto maldito
 echo   f21 Final bueno, con las seis almas        f22 Lo de despues de Daisuki (el lazo)
+echo   f23 El incendio de W13 llegando por la estrella (BF anda solo)
+echo   f24 Entre Fate y Gotta Go (juega el bot)   f25 Los idiomas (Options, Language: elige otro)
 echo   t1 a t3  sus trampas: la primera vez, aunque lo tengas todo, sale ese final malo
 echo   v1 a v3  y la vuelta desde el nodo, cuando ya no puede
 echo.
@@ -157,6 +159,9 @@ if /i "%PICK%"=="f17" set "ARGS=-practice -overworld world13 -node w13-4 -event 
 if /i "%PICK%"=="f18" set "ARGS=-practice -overworld world13 -node castillo-bowser -cursed sick"
 if /i "%PICK%"=="f19" set "ARGS=-raymond ending4"
 if /i "%PICK%"=="f20" set "ARGS=-raymond ending5"
+if /i "%PICK%"=="f23" set "ARGS=-practice -overworld world13 -event ray -event-isle"
+if /i "%PICK%"=="f24" set "ARGS=-practice -song fate -level worlds::ws-5 -at 262 -botplay"
+if /i "%PICK%"=="f25" set "ARGS=-practice -options -raymond-phase 9"
 for %%c in (w1 w2 w4 w5 w8 w9 w10 wl uprising cataclysm chaos hakurei) do (
   if /i "%PICK%"=="%%c" set "ARGS=-practice -platform %%c"
   if /i "%PICK%"=="%%c all" set "ARGS=-practice -platform %%c -platform-solid all"
@@ -175,7 +180,7 @@ for %%c in ("TEAL TWINTAILS" "ALREADY TAKEN" "NOT A ROBOT" "BLUE SCREEN" "CHOMAS
 )
 if /i "%PICK%"=="notas" set ARGS=-practice -overworld world2 -inventory key:0 -notes "TEAL TWINTAILS,ALREADY TAKEN,NOT A ROBOT,BLUE SCREEN,CHOMASTERED,PIPIPI CRIES"
 
-if /i "%PICK%"=="soul" set ARGS=-practice -overworld world1 -node w1-4 -stars world1::w1-4 -notes "TEAL TWINTAILS" -cards black -equip black -presong
+if /i "%PICK%"=="soul" set ARGS=-practice -overworld world4 -node w4-8 -stars world4::w4-8 -notes "ALREADY TAKEN" -cards black -equip black -presong
 if /i "%PICK%"=="seis" set "ARGS=-raymond talk -power 400 -keys %SECRET%,task_killer -raymond-seen 123 -souls-heard all"
 if /i "%PICK%"=="aviso" set "ARGS=-practice -title -notice"
 if /i "%PICK%"=="i1" set "ARGS=-raymond iron_blue"

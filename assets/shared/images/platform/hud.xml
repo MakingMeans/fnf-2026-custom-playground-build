@@ -3,4 +3,6 @@
 	<SubTexture name="bf0000" x="0" y="0" width="15" height="8"/>
 	<SubTexture name="coin0000" x="16" y="0" width="8" height="8"/>
 	<SubTexture name="x0000" x="25" y="0" width="7" height="7"/>
+	<SubTexture name="heart0000" x="33" y="0" width="11" height="14"/>
+	<SubTexture name="empty0000" x="45" y="0" width="11" height="14"/>
 </TextureAtlas>

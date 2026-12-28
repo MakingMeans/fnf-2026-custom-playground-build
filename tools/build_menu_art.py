@@ -33,6 +33,7 @@ VISIONS = {
     'song1': (330, 340, 560), 'song2': (370, 340, 480), 'song3': (390, 350, 560), 'song4': (520, 360, 520),  # godrays, heatwave, chaos, zavodila
     'codes': (200, 425, 440),
     'extras1': (330, 380, 560), 'extras2': (400, 400, 500), 'extras3': (800, 320, 600),  # la carta de una jefa, la bomba de Reimu y Stage Select
+    'platform1': (640, 400, 560), 'platform2': (640, 420, 560), 'platform3': (620, 420, 560),  # w1, chaos y uprising (tools/build_platform_previews.py)
     'achievements': (640, 216, 330), 'options': (385, 340, 500),
     'credits1': (760, 420, 560), 'credits2': (640, 474, 640), 'credits3': (440, 300, 480),  # los largos, los de Raymond y su carta
     'exit1': (640, 360, 560), 'exit2': (640, 360, 560),  # no son capturas: las pinta way_out

@@ -14,9 +14,9 @@ import world_graph
 
 NAMES = {'a': 'amarilla', 'v': 'verde', 'r': 'roja', 'z': 'azul', 'n': 'naranja', 'm': 'morada', 'c': 'café', 'k': 'negra'}
 BLOCK = {'yellow': 'a', 'green': 'v', 'red': 'r', 'blue': 'z', 'orange': 'n', 'purple': 'm', 'brown': 'c', 'black': 'k'}
-ORDER = ['world%s' % n for n in list(range(1, 15)) + ['1x', '2x', '3x', 'l']]
+ORDER = ['world%s' % n for n in list(range(1, 15)) + ['1x', '2x', 's', '3x', 'l']]
 # por orden: W1X es el cruce que lleva a W4, y W2X el que lleva a W14
-RANK = ['world%s' % n for n in (0, 1, 2, 3, '1x', 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, '2x', 14, 'l', '3x')]
+RANK = ['world%s' % n for n in (0, 1, 2, 3, '1x', 4, 5, 6, 7, 8, 9, 10, 11, 12, 's', 13, '2x', 14, 'l', '3x')]
 USE = dict(line.split('=') for line in '''
 lo-fight=|lo-fight-erect=|parish=|poems-n-thorns=z|weathergirl=vm|chocolate-milk=zv|vanilla-milk=z|world-is-mine=|no-party=|ursed=an|bad-day=vrm|high-school-conflict=|red-terror=zm
 vamp=z|your-reality=|promenade=v|paracetamol=m|violent=zc|vivacious=zc|godrays=v|flintstone=v
@@ -32,10 +32,11 @@ parasite=z|baumkuchen-end-credits=vn|kinemorto=vm|its-complicated-(sayori-mix)=v
 override=r|override-sekai=r|monitoring=c|monitoring-best-friend-remix=c|ultra-field=rm|trick-or-trouble=rc|lunadial=r|godspeed=nmv
 yararara=z|lore=c|medicine=rn|laughing-fit=m|thermal-shock=an|suffering-siblings=za|suffering-siblings-v3=za|blackened=c|shotgun-shell=ac|let-there-be-light=mc|hellbent=znm|broken-reality=zmc
 akage-reimagined=zn|no-hero-remix=rz|toxic-gossip-train=av|you-cant-run=rzm|markov=vr|termination=rzmc|ballistic=ac|mesmerizer=m|epiphany-(lyrics)=|epiphany=r|demise=c|triple-trouble=rzmavc|unbeatable=vrzm
-su-vecindad=z|overhead=vc|overhead-erect=vc|retry-now=vn|the-uprising=n
+su-vecindad=z|overhead=c|overhead-erect=c|retry-now=vn|the-uprising=n
 ego-renegade-boy=av|flowering-night=r|crossed-out=vrcn|crossed-out-nightmare=vrmcn|scarlet=rm|too-slow=vzm|ievan-polkka=mc|ievan-polkka-bf-mix=mc|cataclysm=vrzm
 so-sorry=ar|mew-4-mew=m|mew-4-mew-(meaner-mix)=m|world-of-chaos=vrm|future-sound=ac
 ghost-train=vm|oeea=m|night-of-nights=r|night-of-nights-(classic)=rzm|rabbit-hole=rm|rabbit-hole-metal=rm|hakurei-ii=ar
+yourself=zm|dad-battle=vzm|winter-horrorland=vzc|happy-ending=|fate=zmc|gotta-go=zm
 '''.replace('\n', '|').strip('|').split('|'))
 
 
@@ -48,6 +49,8 @@ def worlds():
             switch = 'smw_switch' in (node.get('image') or '')
             if node['type'] == 'level' and (switch or node.get('song')):
                 rows.append((node['id'], None if switch else node['song'], node.get('remix'), 1 if switch else 1 + len(node.get('missions') or []), node.get('anim') if switch else None))
+                if node.get('nextSong'):  # Fate - Gotta Go: dos canciones en un nodo
+                    rows.append((node['id'], node['nextSong'], None, 0, None))
         out[world] = rows
     return out
 
@@ -59,7 +62,7 @@ COLOR = {'a': '#f2c230', 'v': '#3fbf5c', 'r': '#e5484d', 'z': '#3f8cf2', 'n': '#
 
 
 def code(world):
-    return 'W' + world[5:].upper() if world != 'worldl' else 'Lost World'
+    return {'worldl': 'Lost World', 'worlds': 'Star Road'}.get(world, 'W' + world[5:].upper())
 
 
 def page(data, blocks, songs, rows):

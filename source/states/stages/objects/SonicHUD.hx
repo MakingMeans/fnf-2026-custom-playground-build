@@ -33,6 +33,8 @@ class SonicHUD
 	 * desde la izquierda, y los iconos cambian de lado (y de sentido). Ver flip().
 	 */
 	public var flipped(default, null):Bool = false;
+	/** Un texto que ocupa el sitio de la puntuacion (la letra de Gotta Go); null = la puntuacion. */
+	public var takenText:String = null;
 
 	var play:PlayState;
 	var frameOffset:FlxPoint;
@@ -183,6 +185,7 @@ class SonicHUD
 				[FlxStringUtil.formatMoney(play.songScore, false), play.songMisses]);
 			if (play.cpuControlled) text = Language.getPhrase('sunky_is_playing', 'SUNKY IS PLAYING').toUpperCase();
 			else scoreText.color = FlxColor.WHITE;
+			if (takenText != null) text = takenText;
 			if (text != oldText)
 			{
 				scoreText.text = text;

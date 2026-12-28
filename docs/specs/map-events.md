@@ -46,6 +46,7 @@ Además, **la mudanza de Gaster** (`GasterArrives`, id `w0-gaster`), que no va p
 | `source/backend/MapEvents.hx` | La lista, qué evento toca en cada paseo, lo ya visto y lo que dejó |
 | `source/objects/events/MapEvent.hx` | La base: tiempos, bloqueo de BF, música, sonidos y `remains()` (lo que queda) |
 | `source/objects/events/EventSpeech.hx` | El cuadro de texto sobre el mapa |
+| `assets/shared/data/game_lines.json` | Lo que dicen la cereza, el código de vestimenta y el decorado (`event_*`, 28/12/2026); los demás, en `raymond/script.json`. Se editan en `dialogos.bat` |
 | `source/objects/events/*.hx` | Una clase por evento (y `HeatShader`, el calor de W13) |
 | `source/shaders/SwayShader.hx` | El vaivén del mundo en el de Infemme |
 | `assets/shared/data/overworld_events.json` | Los árboles de W7, las estrellas de Lost World y los decorados de W8 |
@@ -66,6 +67,7 @@ Además, **la mudanza de Gaster** (`GasterArrives`, id `w0-gaster`), que no va p
 
 ## Historial
 
+- 28/12/2026: el incendio de W13 habla distinto si se llega por el islote de Hellbent (por la estrella de la montaña) sin haber pasado por el valle: más agresiva, como si se hiciera trampa (`world_fire_isle`; él). «Código de vestimenta» acaba con una frase más y la cereza pierde el «sugar» (sus notas del 26/12).
 - 26/12/2026: el muro del incendio pasa a ser el de Sonic 3 y se queda mientras ella habla; fuera las llamas sueltas (él).
 - 26/12/2026: el de W13, con la paleta, el calor y el muro de llamas de Angel Island (él); el de `lw` mueve el letrero abajo a la izquierda, sin pisar la tubería, los nodos ni los caminos (`GoodLuckStars.SIGN_X`, `GOOD_Y`, `LUCK_Y`).
 - 25/12/2026: el de W10 pasa de la sombra que nadaba (`SwampShadow`) a un temblor y burbujas, y el de W13 salta también camino de Hellbent (los dos, del usuario).

@@ -65,7 +65,7 @@ La clave del Vigenère está en la pantalla de códigos porque es el sitio al qu
 - Los «comandos» de `build_ritual.txt` son de un programa que no existe (`nullshrine`); toda línea empieza por `#` o por él y no lleva `& | < > ; $ % ` `` ` ``. Las líneas de las hojas empiezan por `[hora]`.
 - El juego solo escribe en `VERY_IMPORTANT_STUFF` (con `Raymond.leave`) y en la partida. Nada personal en esos archivos. Ninguna imagen de Raymond.
 - `rnd`, las respuestas y el último candado están en dos sitios (`TaskKiller.hx` y `arg.html`): se cambian a la vez.
-- `WORDS` solo lleva letras inglesas; cada letra de `A` a `Z` tiene frases en `LINES`.
+- `WORDS` solo lleva letras inglesas; cada letra de `A` a `Z` tiene frases en `tk_night` de `game_lines.json` (28/12/2026: todos los textos de las hojas se editan en `dialogos.bat`, que no deja cambiar esa primera letra).
 
 ## Cómo se prueba
 

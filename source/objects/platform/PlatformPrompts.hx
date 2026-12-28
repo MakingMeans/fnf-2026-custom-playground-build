@@ -64,7 +64,7 @@ class PlatformPrompts extends FlxSpriteGroup
 		return testKnown.contains(what) || (list != null && list.contains(what));
 	}
 
-	static function learn(what:String)
+	public static function learn(what:String)
 	{
 		if (known(what)) return;
 		if (Main.isTestRun())

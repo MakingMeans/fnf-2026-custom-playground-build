@@ -294,6 +294,7 @@ class SoulPhase
 		// se entra a mitad (la jeringa de Return by Death o un punto de control): los ataques, desde ahora, no todos los atrasados de golpe
 		var now:Float = Conductor.songPosition / 1000;
 		if (now - start > 0.5) start = now;
+		play.sawMechanic('soul');
 		active = play.phase = true;
 		mode = modes[current % modes.length];
 		boxW = mode == 'green' ? GREEN_BOX : BOX_W;

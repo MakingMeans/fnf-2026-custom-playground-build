@@ -4,6 +4,7 @@ import objects.Character;
 import objects.Note;
 import objects.StrumNote;
 import states.stages.objects.MewMods;
+import substates.GameOverSubstate;
 
 /**
  * Cutie Mew Mew Magic (Mew4Mew): el cafe, con Kris contra Pink y Maddie flotando detras con su propio carril. Port de su
@@ -97,6 +98,9 @@ class MewCutieStage extends MewStage
 		maddie.y += maddie.positionArray[1];
 
 		super.createPost();
+		// el mod no le pone game over propio: el de Cat Patella (el usuario, 27/12/2026)
+		GorefieldStage.sansfieldGameOver();
+		voiceAsked = true; // sin las frases de Mew4Mew
 		insert(members.indexOf(white) - 1, maddie);
 		if (!ClientPrefs.data.lowQuality)
 		{

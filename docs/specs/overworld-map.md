@@ -17,7 +17,7 @@ mapas por salidas, tuberías y estrellas. Al superar un nivel se revelan los cam
 | `source/backend/OverworldMusic.hx` | La música del mapa: qué suena y cómo se funde al cambiar de mundo |
 | `source/backend/OverworldRegions.hx` | Las regiones: mundos que comparten mar y se ven juntos (`data/overworld_regions.json`) |
 | `source/shaders/IrisShader.hx`, `MosaicShader.hx` | Iris (tuberías, mundos) y mosaico (entrar a un nivel) |
-| `source/objects/map/MapStorm.hx`, `tools/build_storm.py` | Los truenos de W14 y sus cuatro sonidos (25/12/2026) |
+| `source/objects/map/MapStorm.hx`, `tools/build_storm.py` | Los truenos de W14 y sus dos sonidos (25/12/2026) |
 | `source/objects/MapFilters.hx`, `shaders/MapFilterShader.hx` | Los filtros de W1X, W2X y W3X (23/12/2026) |
 | `assets/shared/overworlds/*.json` | Los mundos (catálogo en `worlds.md`) |
 | `assets/shared/images/overworld/` | BF (`overworld_bf`), nodos, puntitos, decorados, tilesets, marco `overworld_overlay` |
@@ -44,7 +44,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 **Truenos de W14** (25/12/2026, los pidió él; `MapStorm`)
 
 - Cada 9 a 16 segundos (al azar) cae un rayo por el cielo, detrás del terreno y del castillo, el mapa se ilumina con dos destellos seguidos y el trueno suena un poco después. Uno de cada tres es lejano: solo un resplandor suave y el retumbo.
-- Los sonidos salen de los truenos de Mario's Madness (`smw_thunder1-3`) y de un golpe de Bad Day. Suenan fuertes, unos 8 dB por encima de la música de W14, y **la música no baja** (él, 25/12): el volumen va en el propio archivo (`LOUD` en `tools/build_storm.py`).
+- **Suena siempre el trueno de Super Mario World** (él, 28/12/2026; `smw_thunder1` de Mario's Madness; antes salía uno de tres). El lejano es ese mismo, más lento y sin agudos. Suenan fuertes, unos 8 dB por encima de la música de W14, y **la música no baja** (él, 25/12): el volumen va en el propio archivo (`LOUD` en `tools/build_storm.py`).
 - El rayo se dibuja nuevo cada vez, píxel a píxel, en uno de seis sitios del cielo (`SKIES`); no repite el anterior. Para otro mundo, añadir ahí sus sitios.
 - Con «Flashing Lights» apagado no hay destellos, solo un resplandor lento. No cae ninguno con una pantalla encima, durante un evento ni al entrar en un nivel. No depende de los shaders.
 - Prueba: `-storm <s>` deja un rayo parado en ese segundo suyo (0,03, primer destello; 0,2, el segundo; 0,32, apagándose).
@@ -81,12 +81,13 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 - **Música entre mundos** (13/12/2026, petición del usuario): la que suena se apaga en 0,9 s y la nueva entra en 1,2 s, sin
   corte (`OverworldMusic.play`). Al cruzar andando se funden a la vez; si la pantalla se cierra (tubería, estrella, salida
   con iris) la vieja se apaga mientras (`leaveFor`) y la nueva entra al llegar. Con la misma música en los dos, sigue.
+- **Al abrirse una tienda** suena `overworld/shop_open`, el de Mario's Madness al abrir Golden Land, y **al cumplir una misión**, `overworld/star`, el de entrar en un cuadro de *Super Mario 64* (el archivo lo dio él; dura 2,4 s y, si se llenan varias estrellas seguidas, cada una corta el de la anterior) (27/12/2026).
 - Las tuberías no suenan (07/12/2026, el usuario quitó su sonido); la estrella, con el de la pluma de SMW.
 - Tiendas sin `key`: se ven como las de llave (blanco → `unlock` → `open` al verse su camino).
 
 **Rocas o árboles sobre los caminos cerrados** (13/12/2026, petición del usuario: rocas en W2 y W4, y árboles en W7)
 - Si el mundo tiene `rocks`, cada camino cerrado y cada nivel cerrado van tapados por rocas (`findPathRocks`). En el agua solo
-  si `rocks` trae dibujos para ella (`water`): W2 ya no los lleva, a petición suya. No pisan los caminos abiertos, las tuberías, los castillos ni las paredes; los caminos que salen
+  si `rocks` trae dibujos para ella (`water`): W2 ya no los lleva, a petición suya. No pisan los caminos abiertos, las tuberías, los castillos ni las paredes (el 27/12/2026 se probó a que tampoco taparan casas y él lo revirtió); los caminos que salen
   a otro mundo no llevan, salvo que la salida la abra un nivel de aquí (la de W7 a W8). En una orilla, la roca se mete hacia tierra para no asomar sobre el agua o la lava. Con `skip` se
   dejan zonas sin ninguna.
 - Al revelarse el camino, cada roca se deshace en humo cuando llega a ella (`breakRocksUnder`); si se salta la animación,

@@ -36,9 +36,13 @@ class CorneredStage extends DustinStage
 	/** boneHealth.hx: la vida baja 0.1 por segundo (de 2) hasta el 55 % y mientras esta el hueso los aciertos curan x0.75. */
 	static inline final BONE_DRAIN:Float = 0.1;
 	static inline final BONE_HIT_MULT:Float = 0.75;
-	/** NOTE_undyne: la ventana del mod (hitWindow 250 x 0.7, la mitad) y 255 ms de viaje antes. */
-	static inline final UNDYNE_FINISH:Float = 87.5;
-	static inline final UNDYNE_START:Float = 87.5 + 255;
+	/**
+	 * NOTE_undyne: la ventana del mod (hitWindow 250 x 0.7, la mitad) y 255 ms de viaje antes. Aqui empiezan 160 ms antes que en el mod (0,5 s antes de la
+	 * linea y no 0,34; el usuario, 28/12/2026: mas tiempo para reaccionar); el giro dura lo mismo.
+	 */
+	static inline final UNDYNE_EARLY:Float = 160;
+	static inline final UNDYNE_FINISH:Float = 87.5 + UNDYNE_EARLY;
+	static inline final UNDYNE_START:Float = UNDYNE_FINISH + 255;
 	/** NOTE_undyne: baseScrollFactor 0.35 frente al 0.45 de las demas notas (como en Bonetravaganza). */
 	static inline final UNDYNE_SCROLL:Float = 0.35 / 0.45;
 	static final FADE_TAGS:Array<String> = ['bg', 'bg_front', 'wall_left', 'wall_right', 'bridge', 'shards', 'cracks', 'bones'];

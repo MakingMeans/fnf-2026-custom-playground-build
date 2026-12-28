@@ -32,7 +32,7 @@ private enum abstract RaymondMode(Int)
  *   'won'     ganada la primera cancion: la felicita (con algo mas si no fallo ninguna), niega lo del tajo, hace como que cumple y propone un todo o nada
  *   'lost'    tras el final obligado de Killbind: se rie, el susto, y el juego se cierra y se abre con otro titulo e icono
  *   'after'   ya abierto otra vez: su voz sobre negro; despues, la intro de siempre
- *   'visit'   de vez en cuando, antes de la intro
+ *   'visit'   cada vez que se abre el juego, antes de la intro
  *   'castle'  al superar el castillo final de un mundo: la charla de ese mundo y el txt que deja; despues, el mapa
  *   'iron_blue'  corta a Gaster en el octavo candado: Iron Blue ya es suyo, y echa a BF a W0 (backend/TaskKiller)
  * Ninguna frase pasa sola: todas esperan a ENTER (el usuario, 24/12/2026). Los sonidos de los menus son los de Undertale.
@@ -383,19 +383,38 @@ class RaymondState extends MusicBeatState
 		if (music != null && music.playing) music.fadeOut(fade, 0, _ -> music.stop());
 	}
 
-	/** Siempre que se va: primero ella y, un momento despues, su cuadro (el usuario, 27/12/2026). */
-	function vanish(?then:Void->Void)
+	/**
+	 * Siempre que se va: primero ella, que se borra en un momento, y casi detras su cuadro (el usuario, 27 y 28/12/2026: ella no de golpe, y el cuadro
+	 * enseguida). `fade`: lo que tarda en borrarse ella.
+	 */
+	function vanish(?then:Void->Void, fade:Float = HER_FADE)
 	{
-		her.visible = false;
+		FlxTween.cancelTweensOf(her, ['alpha']);
+		FlxTween.tween(her, {alpha: 0}, fade, {onComplete: function(_)
+		{
+			her.visible = false;
+			her.alpha = 1;
+		}});
 		dialogue.arrow = false;
-		delay(BOX_STAYS, function()
+		delay(fade + BOX_STAYS - HER_FADE, function()
 		{
 			dialogue.visible = voice.visible = false;
 			dialogue.arrow = true;
 			if (then != null) then();
 		});
 	}
+	static inline final HER_FADE:Float = 0.25;
+	/** Desde que empieza a irse hasta que se quita el cuadro. */
 	static inline final BOX_STAYS:Float = 0.35;
+
+	/** Se apaga la luz a la vez que ella se borra: de golpe, no se la veia irse. */
+	function lightsOff()
+	{
+		if (!dark.visible) dark.alpha = 0;
+		dark.visible = true;
+		FlxTween.cancelTweensOf(dark, ['alpha']);
+		FlxTween.tween(dark, {alpha: 1}, HER_FADE);
+	}
 
 	inline function delay(seconds:Float, then:Void->Void)
 		new FlxTimer().start(seconds, _ -> then());
@@ -1025,16 +1044,15 @@ class RaymondState extends MusicBeatState
 		floor.scale.set(FlxG.width, 130);
 		floor.updateHitbox();
 		var glow:FlxSprite = new FlxSprite(1091, 575).loadGraphic(Paths.image('raymond/girls_glow'));
-		var small:FlxSprite = new FlxSprite(1138, 612).loadGraphic(Paths.image('raymond/girls'), true, 48, 48);
-		small.animation.add('idle', [0, 1, 2, 3], 8);
-		small.animation.play('idle');
+		// el yin-yang de Reimu de Touhou 11, dando vueltas, como en sus pantallas de carga (el usuario, 27/12/2026; antes, ella en pequeno)
+		var small:FlxSprite = new FlxSprite(1146, 620).loadGraphic(Paths.image('raymond/orb'));
 		small.antialiasing = false;
-		small.scale.set(2, 2);
+		small.scale.set(3, 3);
 		small.updateHitbox();
+		small.angularVelocity = 150;
 		var girls:FlxText = UndertaleUI.text(400, 640, 716, 'Girls are now playing...', 0xFFF0ECFF, RIGHT, 48);
 		var parts:Array<FlxSprite> = [floor, glow, small, girls];
 		for (spr in parts) insert(members.indexOf(dark), spr);
-		FlxTween.tween(small, {y: 604}, 0.7, {ease: FlxEase.sineInOut, type: PINGPONG});
 
 		herX = 520;
 		herY = VISIT_Y;
@@ -1047,11 +1065,11 @@ class RaymondState extends MusicBeatState
 			play(lines, function()
 			{
 				dialogue.arrow = false;
-				FlxTween.tween(her, {alpha: 0}, 0.35, {onComplete: _ -> vanish(function()
+				vanish(function()
 				{
 					dark.visible = true;
 					FlxTween.tween(dark, {alpha: 1}, 0.7, {onComplete: _ -> toTitle()});
-				})});
+				}, 0.35);
 			});
 		}});
 		playMusic(0.9);
@@ -1073,8 +1091,7 @@ class RaymondState extends MusicBeatState
 		{
 			vanish();
 			sound('impact');
-			dark.visible = true;
-			dark.alpha = 1;
+			lightsOff();
 			stopMusic(0.4);
 			delay(1.4, OverworldState.thrownOut);
 		});
@@ -1088,8 +1105,7 @@ class RaymondState extends MusicBeatState
 		backend.Mischief.deskDone();
 		vanish();
 		sound('noise');
-		dark.visible = true;
-		dark.alpha = 1;
+		lightsOff();
 		stopMusic(0.6);
 		delay(0.8 + BOX_STAYS, fromMap ? OverworldState.backToOverworld : toTitle);
 	}
@@ -1110,7 +1126,7 @@ class RaymondState extends MusicBeatState
 		var info = Curses.info(id);
 		addStakePart(UndertaleUI.box(STAKES_X, STAKES_Y, 500, 380));
 		// como se quita, a la vista desde que cae (el usuario, 26/12/2026)
-		addStakePart(UndertaleUI.text(STAKES_X + 20, STAKES_Y + 332, 460, 'Offer it an item to lift it.', UndertaleUI.GRAY, CENTER, 24, UndertaleUI.HUD_FONT));
+		addStakePart(UndertaleUI.text(STAKES_X + 20, STAKES_Y + 332, 460, backend.GameLines.at('curse_hint'), UndertaleUI.GRAY, CENTER, 24, UndertaleUI.HUD_FONT));
 		var icon:FlxSprite = objects.CurseEffects.icon(0, STAKES_Y + 30, id, 9);
 		icon.x = STAKES_X + (500 - icon.width) / 2;
 		addStakePart(icon);

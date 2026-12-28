@@ -138,6 +138,9 @@
 			"keyItem": "love_letter",
 			"missions": [
 				{
+					"type": "platform"
+				},
+				{
 					"type": "misses",
 					"value": 6
 				},

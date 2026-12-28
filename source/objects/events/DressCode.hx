@@ -118,8 +118,8 @@ class DressCode extends MapEvent
 			pose(t > 0.5 && t < 1.2 ? 'walk_left' : t >= 1.2 && t < 1.9 ? 'walk_right' : 'walk_down');
 		});
 		then(() -> pose('walk_left'));
-		line(speech, 'EXCUSE ME. You walked into MY forest wearing THAT?');
-		line(speech, "Don't move. Don't breathe... TADA!");
+		line(speech, backend.GameLines.at('event_dress', 0));
+		line(speech, backend.GameLines.at('event_dress', 1));
 		during(0.9, function(t:Float)
 		{
 			flash.alpha = Math.max(0, 1 - t / 0.3);
@@ -129,7 +129,8 @@ class DressCode extends MapEvent
 			pose('walk_down');
 			sound('w9/clap', 1, 1.15);
 		});
-		line(speech, 'Dress code, bestie. Trees included.');
+		// de la tercera en adelante, seguidas
+		for (text in backend.GameLines.list('event_dress').slice(2)) line(speech, text);
 		then(function()
 		{
 			MapEvents.add(MapEvents.WIG);

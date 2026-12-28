@@ -10,6 +10,7 @@ class Language
 	public static function reloadPhrases()
 	{
 		#if TRANSLATIONS_ALLOWED
+		ClientPrefs.data.language = ClientPrefs.defaultData.language; // siempre en ingles: Raymond no deja cambiarlo (options/LanguageSubState)
 		var langFile:String = ClientPrefs.data.language;
 		var loadedText:Array<String> = Mods.mergeAllTextsNamed('data/$langFile.lang');
 		//trace(loadedText);

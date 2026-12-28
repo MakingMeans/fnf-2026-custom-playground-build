@@ -4,7 +4,7 @@
 > Las viñetas de los finales tienen su visto bueno en el enfoque (25/12); sus frases y los textos de los créditos son **provisionales** (míos): los define él. El TASK KILLER está en `docs/specs/task-killer.md`; sus dos batallas, en `docs/specs/danmaku.md`; el reparto, en `docs/PLAN_RAYMOND.md`.
 
 La Reimu negra vive en esta copia del juego. En una partida sin empezar sale ella en vez de la intro: pregunta el nombre, pide una key card falsa, apuesta una canción (TR-BK, que se puede
-ganar) y, al ganarla, un todo o nada con otra (Killbind, que no); después da un susto y le cambia el nombre y el icono al juego. Luego sale la intro de siempre y, de vez en cuando, una visita suya. Desde
+ganar) y, al ganarla, un todo o nada con otra (Killbind, que no); después da un susto y le cambia el nombre y el icono al juego. Luego sale la intro de siempre y, **cada vez que se abre el juego**, una visita suya antes. Desde
 entonces, al superar el castillo final de cada mundo hay una charla con ella, que deja un txt en Documentos. Al final, Hellbent da el código que la apaga y Broken Reality y Unbeatable acaban en ella, con cuatro finales. Todo lo que dice va en inglés.
 
 ## Archivos
@@ -55,7 +55,7 @@ con el pico en −5 dB): `squeak` al moverse o decir que no, `select` al elegir,
 | 6 | Todo o nada hecho | Lo comenta y va a Killbind |
 | 7 | Killbind perdida | Se ríe y da el susto |
 | 8 | Susto dado: título, icono y portada nuevos | Habla sobre negro |
-| 9 | Acabada | La charla de un castillo, si quedó a medias; si no, la intro y, en una de cada cuatro veces o tras tres días sin abrirlo, una visita |
+| 9 | Acabada | La charla de un castillo, si quedó a medias; si no, **siempre** una visita y después la intro (él, 27/12/2026; antes, una de cada cuatro). Abajo, «Girls are now playing...» con el yin-yang de Reimu de Touhou 11 dando vueltas (`raymond/orb.png`) |
 
 - `Raymond.due()` lo decide en `TitleState`, una sola vez por arranque. El aviso de luces parpadeantes de Psych sale antes que ella en una instalación nueva.
 - «Reimu», «Raymond» y «Gaster» (y sus nombres enteros; el de Gaster, también «Alabaster») cierran el juego en el acto. Se guarda solo cuál fue, para comentarlo al volver.
@@ -120,6 +120,7 @@ Con la primera sesión acabada, al superar **por primera vez el castillo final d
 el jugador y deja un txt en `VERY_IMPORTANT_STUFF`. Los textos, en `script.json`: `castle_world<n>` (la charla) y `note_world<n>` (el nombre del txt y sus líneas). **`<n>` es la charla número n, no el mundo** (24/12/2026): cuenta cuántos castillos
 finales se llevan, se hagan en el orden que se hagan, y `{PLACE}` dice de cuál viene. Ninguna frase se repite de una charla a otra, y ella no da pistas: ni de los rezos, ni de los finales, ni de cuántas estrellas hacen falta.
 
+- **Y algo del castillo que se acaba de ganar** (28/12/2026, suyo): entre lo de siempre y la despedida, las frases de `castle_at_world<mundo>`, aquí sí por mundo (`RaymondCastles.withPlace`). Catorce, de ejemplo.
 - El mundo queda apuntado (`raymondCastle`) hasta que acaba la charla: si se cierra el juego, sale al volver a abrirlo. Los ya hechos, en `raymondChats`.
 - Cada txt presume de algo del PC, y el de W14 lo junta todo: cosas en el escritorio (W1), GB libres (W2), pantalla (W3), horas encendido (W4), núcleos y RAM (W5), Descargas (W6), batería (W7), nombre (W8), Imágenes (W9), papelera (W10),
   días de Windows (W11), procesos (W12) y nombre del equipo (W13).
@@ -148,12 +149,22 @@ El logro oculto **Shady Download** (`raymond_met`) se da al llegar al menú prin
 - **El cuadro de texto le tapa siempre el corte de abajo**: sus dibujos se desvanecen por abajo, cada uno a una altura. `objects/RaymondFace` sabe hasta qué fila está entero cada uno (`SOLID`; los demás, 516) y
   la baja lo justo (`drop`) para que eso quede detrás del cuadro, esté donde esté. Lo usan sus escenas, `RaymondInterrupt` y las charlas de los archivos. Un dibujo nuevo que acabe antes, a esa lista.
   `python tools/raymond_faces.py` lo comprueba con todos, también que ninguno se salga del cuadro por los lados.
-- **Cuando se va, primero ella y después el cuadro** (`RaymondState.vanish`, 0,35 s): al irse a la canción, tras una charla de castillo o una visita, en los finales, en la caída del puente, al interrumpir en
+- **Cuando se va, primero ella y después el cuadro, casi detrás** (`RaymondState.vanish`; 28/12/2026, suyo: antes ella se quitaba de golpe y el cuadro tardaba 0,35 s). Ella se desvanece en 0,25 s y el cuadro la sigue 0,1 s después: al irse a la canción, tras una charla de castillo o una visita, en los finales, en la caída del puente, al interrumpir en
   otra pantalla y en las charlas de los archivos. Solo se corta todo a la vez en el susto del séptimo encuentro, que lo tapa entero.
+
+## Entre Fate y Gotta Go (27/12/2026, idea suya)
+
+- En el nodo 5 del Star Road (`ws-5`), Fate acaba con su falso pantallazo azul y detrás va Gotta Go, sin volver al mapa. Encima del azul sale **solo el cuadro de texto** de Raymond, sin ella (`FateStage.raymondStops`, frase
+  `fate_troll` de `script.json`); al cerrarlo suena la vida extra de Touhou, la cuenta del pantallazo empieza a subir y ya no se corta: la pantalla de carga es ese mismo azul (`LoadingState.blue`) y Gotta Go sigue contando hasta el 100 %.
+  La cuenta sube a saltos y no se pasa a Gotta Go antes del 55 %: preparar la canción la deja quieta un momento. Para verlo sin recorrer el mapa: `eventos.bat fate`.
+- **Se acuerda** (28/12/2026; `backend/SecondSong.scene`): la primera vez, `fate_troll` y `fate_first`; después, según cómo acabó la última: `fate_closed` (se cerró el juego con el cuadro delante), `fate_lost` (se quedó en Gotta Go) o `fate_won`.
+- Sale cada vez que se gana Fate en ese nodo. Al morir en Gotta Go se repite solo Gotta Go, sin esta escena; al salir al mapa, se vuelve a empezar por Fate. En Freeplay son dos canciones sueltas y no sale.
+- Lo hecho en las dos se suma para las estrellas y la EXP (`OverworldState.firstPart`, `wholeStats`; campo `nextSong` del nodo, `overworld-data.md`).
 
 ## La pantalla es suya (25/12/2026)
 
 - Desde que se presenta, el juego va a **pantalla completa** y ni Opciones ni Alt+Enter la quitan (`backend/ScreenGrip`): ella se niega con una frase. Alt+Tab, Alt+F4 y la tecla Windows no se tocan nunca.
+- **El idioma tampoco** (28/12/2026, suyo; `options/LanguageSubState`): la lista de OPTIONS tiene el inglés arriba y otros muchos, y al elegir uno ella se niega (`lang_first`, `lang_again`), con un guiño a Toby Fox, que tampoco traduce sus juegos. Antes de conocerla, el cursor vuelve al inglés sin más.
 - Pasa sola a ventana cuando le hace falta: su programa (sale de la pantalla completa **antes** de abrirlo, `offering-box.md`) y las cartas del escritorio. Al acabar, vuelve.
 - `substates/RaymondInterrupt`: ella asoma por la derecha y habla encima de cualquier pantalla, del mismo tamaño que en sus escenas.
 - Lo que toca del PC en W5, W12 y W14, en `docs/specs/mischief.md`. Los personajes como archivos, en `docs/specs/character-files.md`.

@@ -13,50 +13,55 @@
 	"power": 2,
 	"bossAt": 58,
 	"waves": [
-		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S1_FAIRY_HARD"]},
-		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.45, "hp": 10, "patterns": ["S1_FAIRY_HARD"]},
-		{"at": 7, "enemy": "spirit_purple", "path": "pass-left", "x": [280], "y": [40], "patterns": ["S1_SPIRAL_PURPLE_1"]},
-		{"at": 8.5, "enemy": "spirit_purple", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["S1_SPIRAL_PURPLE_1"]},
-		{"at": 12, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["S1_SPREAD_ARROWHEAD_BLUE_2"]},
-		{"at": 15, "enemy": "moth", "path": "rise", "x": [64], "y": 300, "hp": 70, "patterns": ["S1_MOTH_ORB_HARD", "S1_MOTH_SIDE_LEFT_1_H"]},
-		{"at": 16, "enemy": "moth", "path": "rise", "x": [192], "y": 300, "hp": 70, "patterns": ["S1_MOTH_ORB_HARD", "S1_MOTH_SIDE_RIGHT_1_H"]},
-		{"at": 20, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "patterns": ["S1_SPIRAL_BALL_RED_3"]},
-		{"at": 25, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["S3_FAIRYCANNON_FIRE_H"]},
-		{"at": 27, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.4, "hp": 10, "patterns": ["S1_SPREAD_RICE_2"]},
-		{"at": 29, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.4, "hp": 10, "patterns": ["S1_SPREAD_RICE_2"]},
-		{"at": 32, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["S1_SPIRIT_CIRCLE_HARD"]},
-		{"at": 35, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["S1_SPIRIT_CIRCLE_HARD"]},
-		{"at": 39, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 38, "patterns": ["S3_MANDRAGORA_H"]},
-		{"at": 42, "enemy": "spirit_blue", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["S2_BLUESPIRIT_VOLLEY_CIRCLE_HARD"]},
-		{"at": 46, "enemy": "minispirit", "path": "straight", "x": [226, 30], "y": -16, "count": 10, "gap": 0.2, "patterns": ["S1_ACCEL_HARD"]},
-		{"at": 50, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 70, "patterns": ["S1_MOTH_ORB_HARD"]}
+		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 5, "gap": 0.45, "hp": 10, "patterns": ["SH7_FAN"]},
+		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 5, "gap": 0.45, "hp": 10, "patterns": ["SH7_FAN"]},
+		{"at": 7, "enemy": "spirit_purple", "path": "pass-left", "x": [280], "y": [40], "patterns": ["SH7_WISP"]},
+		{"at": 8.5, "enemy": "spirit_purple", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["SH7_WISP"]},
+		{"at": 12, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["SH7_SPARK"]},
+		{"at": 15, "enemy": "moth", "path": "rise", "x": [64], "y": 300, "hp": 70, "patterns": ["SH7_WHEEL"]},
+		{"at": 16, "enemy": "moth", "path": "rise", "x": [192], "y": 300, "hp": 70, "patterns": ["SH7_WHEEL"]},
+		{"at": 20, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "patterns": ["SH7_COIL"]},
+		{"at": 25, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["SH7_CANNON"]},
+		{"at": 27, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.4, "hp": 10, "patterns": ["SH7_RING"]},
+		{"at": 29, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.4, "hp": 10, "patterns": ["SH7_RING"]},
+		{"at": 32, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["SH7_WISP"]},
+		{"at": 35, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["SH7_WISP"]},
+		{"at": 39, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 38, "patterns": ["SH7_BLOOM"]},
+		{"at": 42, "enemy": "spirit_blue", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["SH7_COIL"]},
+		{"at": 46, "enemy": "minispirit", "path": "straight", "x": [226, 30], "y": -16, "count": 10, "gap": 0.2, "patterns": ["SH7_SPARK"]},
+		{"at": 50, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 70, "patterns": ["SH7_WHEEL"]}
 	],
 	"midboss": {"at": 24.5, "boss": "rumiadark", "name": "Rumia's Shadow", "color": "#9A5CFF", "phases": [
-		{"bar": 0, "name": "Dark Sign \"Night Fog Miasma\"", "hp": 380, "time": 36, "drift": 75, "every": 6, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["RUMIA_ROSE_3", "RUMIA_SHADOW_CIRCLE_2", "RUMIA_VOLLEY_2"]}
+		{"bar": 0, "name": "Dark Sign \"The Shape Under the Bed\"", "hp": 350, "time": 32, "drift": 70, "every": 5.1, "moveAt": 2.0, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH7_GLOOM", "SH7_BITE"]}
 	]},
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "neutral", "text": "Watch the threads. You're standing on four of them."},
-			{"who": "player", "face": "confused", "text": "I can't see my own feet in here. What threads?"},
-			{"who": "boss", "face": "happy", "text": "Exactly. It's the best workshop in the woods."},
-			{"who": "player", "face": "neutral", "text": "And the shadow that jumped me on the way in?"},
-			{"who": "boss", "face": "confident", "text": "The neighborhood watch. She works for snacks."},
-			{"who": "player", "face": "angry", "text": "Then who do I charge for my sleeve?"},
-			{"who": "boss", "face": "determined", "text": "The dolls handle complaints. All of them."}
+			{"who": "boss", "face": "neutral", "text": "Close the door. You're letting the light in."},
+			{"who": "player", "face": "confused", "text": "There's no door. It's a forest."},
+			{"who": "boss", "face": "happy", "text": "There is now. Shanghai built it while you fell over."},
+			{"who": "player", "face": "angry", "text": "I didn't fall. Something bit my sleeve."},
+			{"who": "boss", "face": "confident", "text": "That was Rumia's shadow. It wanders when she naps."},
+			{"who": "player", "face": "neutral", "text": "Does anything normal live here?"},
+			{"who": "boss", "face": "neutral", "text": "I do. I sew, I bake, I own two very large dolls."},
+			{"who": "player", "face": "worried", "text": "How large?"},
+			{"who": "boss", "face": "determined", "text": "You are standing in one's hand. Up, darling!"}
 		],
 		"marisa": [
-			{"who": "boss", "face": "angry", "text": "Marisa. My grimoire. Now."},
-			{"who": "player", "face": "happy", "text": "I'm borrowin' it! Just 'til I die, ze."},
-			{"who": "boss", "face": "neutral", "text": "You said that about the other nine."},
-			{"who": "player", "face": "confident", "text": "An' I'm still alive, so we're good!"},
-			{"who": "boss", "face": "determined", "text": "That can be arranged. Shanghai, Hourai: places!"},
-			{"who": "player", "face": "surprised", "text": "H-hey, that one's got a lance!"},
-			{"who": "boss", "face": "happy", "text": "They all have lances. It's a theme."}
+			{"who": "boss", "face": "neutral", "text": "Wipe your feet."},
+			{"who": "player", "face": "confused", "text": "We're outside, Alice."},
+			{"who": "boss", "face": "angry", "text": "You are in my workshop. The moss is alphabetized."},
+			{"who": "player", "face": "happy", "text": "Ya alphabetized moss? ...Can I see the M's?"},
+			{"who": "boss", "face": "worried", "text": "The M's are gone. I wonder who visited last week."},
+			{"who": "player", "face": "worried", "text": "W-wow. Thieves these days, ze."},
+			{"who": "boss", "face": "confident", "text": "She left a hair on the shelf. Blonde."},
+			{"who": "player", "face": "determined", "text": "Could be yours!"},
+			{"who": "boss", "face": "determined", "text": "I do not shed. Dolls, show our guest the exit. All of it."}
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 400, "time": 34, "drift": 45, "every": 8.1, "drops": {"point": 3, "powermini": 4}, "patterns": ["DM_ALICE_DOLLS", "DM_ALICE_DOLLS_AIM", "DM_ALICE_THREADS"]},
-		{"bar": 0, "name": "Puppet Sign \"Lantern Parade After Dark\"", "hp": 480, "time": 45, "drift": 65, "every": 4.8, "veil": {"lanterns": 3, "ring": 17, "ringSpeed": 40, "balls": 3, "rise": 2.4, "bossLight": 46}, "drops": {"point": 3, "life": 1}, "patterns": ["DM_ALICE_PARADE"]},
-		{"bar": 1, "name": "Grand Puppet \"Theater of Two Giants\"", "hp": 520, "time": 50, "drift": 30, "every": 6, "partners": [{"boss": "alicedoll", "x": -72, "y": 14, "patterns": ["DM_ALICE_GIANT_FAN", "DM_ALICE_GIANT_RING"]}, {"boss": "alicedoll", "x": 72, "y": 14, "mirror": true, "patterns": ["DM_ALICE_GIANT_FAN_LATE"]}], "cycle": [["DM_ALICE_THREADS", "DM_ALICE_DOLLS_AIM"], ["DM_ALICE_THREADS_REV", "DM_ALICE_DOLLS"]], "cycleTime": 5.4, "drops": {"point": 4, "bomb": 1}, "patterns": ["DM_ALICE_THREADS", "DM_ALICE_DOLLS_AIM", "DM_ALICE_THREADS_REV", "DM_ALICE_DOLLS"]}
+		{"bar": 0, "hp": 350, "time": 32, "drift": 45, "every": 3.1, "moveAt": 2.4, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH7_DOLLS", "SH7_THREADS"]},
+		{"bar": 0, "name": "Puppet Sign \"Small Lights on Long Strings\"", "hp": 400, "time": 40, "drift": 60, "every": 4.6, "moveAt": 2.0, "veil": {"lanterns": 3, "ring": 17, "ringSpeed": 40, "balls": 3, "rise": 0, "bossLight": 50}, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH7_PARADE", "SH7_LAMPLIGHT"]},
+		{"bar": 1, "hp": 360, "time": 32, "drift": 40, "every": 3.3, "moveAt": 2.6, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH7_GUNNERS", "SH7_LACE"]},
+		{"bar": 1, "name": "Grand Puppet \"Two Giants, One Pair of Hands\"", "hp": 450, "time": 44, "drift": 30, "every": 5.8, "moveAt": 2.0, "partners": [{"boss": "alicedoll", "x": -72, "y": 14, "patterns": ["SH7_GIANT_L"]}, {"boss": "alicedoll", "x": 72, "y": 14, "mirror": true, "patterns": ["SH7_GIANT_R"]}], "keep": true, "drops": {"point": 6, "bomb": 1}, "patterns": ["SH7_STRINGS"]}
 	]
 }

@@ -52,3 +52,8 @@ PATTERNS.update(_BOSSES)
 from danmaku_raymond import PATTERNS as _RAYMOND  # noqa: E402
 
 PATTERNS.update(_RAYMOND)
+
+# los de estilo Touhou, con capas y espejo (27/12/2026)
+from danmaku_shots import PATTERNS as _SHOTS  # noqa: E402
+
+PATTERNS.update(_SHOTS)

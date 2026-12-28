@@ -10,8 +10,8 @@ import flixel.group.FlxSpriteGroup;
 @:access(states.PlayState)
 class PhoneNotices
 {
-	/** Los textos: `Quien | mensaje`, uno por linea. Los edita el usuario (24/12/2026). */
-	static inline final FILE:String = 'rot-for-clout/notices';
+	/** Los textos: `Quien | mensaje`, y salen en ese orden. Los edita el usuario en `dialogos.bat` (24 y 27/12/2026). */
+	static inline final FILE:String = 'data/rot_notices.json';
 	static inline final STAY:Float = 2.6;
 	static inline final FIRST:Float = 26;
 
@@ -24,10 +24,10 @@ class PhoneNotices
 	public function new(play:PlayState)
 	{
 		this.play = play;
-		for (line in CoolUtil.coolTextFile(Paths.txt(FILE)))
+		for (line in (cast haxe.Json.parse(Paths.getTextFromFile(FILE)).notices : Array<String>))
 		{
 			var cut:Int = line.indexOf('|');
-			if (cut > 0 && !line.startsWith('#')) texts.push([line.substr(0, cut).trim(), line.substr(cut + 1).trim()]);
+			if (cut > 0) texts.push([line.substr(0, cut).trim(), line.substr(cut + 1).trim()]);
 		}
 		Paths.sound('w4/notice');
 		var time:Float = FIRST;

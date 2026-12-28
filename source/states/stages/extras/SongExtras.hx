@@ -5,6 +5,7 @@ import states.stages.extras.W11Extras;
 import states.stages.extras.W12Extras;
 import states.stages.extras.W13Extras;
 import states.stages.extras.W14Extras;
+import states.stages.extras.StarRoadExtras;
 import states.stages.extras.WXExtras;
 
 /** Que mecanica propia lleva cada cancion (24/12/2026) y sus datos medidos en el chart (`data/song_extras.json`). */
@@ -84,6 +85,9 @@ class SongExtras
 			case 'ego-renegade-boy': new EgoExtra();
 			case 'ievan-polkka' | 'ievan-polkka-bf-mix': new IevanExtra();
 			case 'cataclysm': new CataclysmExtra();
+			// Star Road (28/12/2026)
+			case 'yourself': new MirrorExtra();
+			case 'happy-ending': new DuetExtra();
 			// Lost World
 			case 'rabbit-hole' | 'rabbit-hole-metal': new RabbitHoleExtra();
 			// W3X
